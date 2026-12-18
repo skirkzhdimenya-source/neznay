@@ -4828,3 +4828,38 @@ The exact second string xref is `0x10B895688` (in `__const`). The earlier report
 The route `LocalPlayerSaveGame +0x28 -> LocalPlayer -> LocalPlayer +0x30` returning from the reflected `GetLocalPlayerController` implementation, together with the separate `LocalPlayerController` metadata entries typed through `/Game/PlayerController`, makes `LocalPlayer +0x30 -> /Game/PlayerController` a stronger, high-confidence hypothesis. It is still not a direct proof that the returned qword from `LocalPlayer +0x30` itself passes the `/Game/PlayerController` class check, nor that the matching metadata entry declares that exact offset.
 
 Next inspect the remaining `LocalPlayerController` xref at `0x10BB82890` and the adjacent `sub_103F82C84` reference at `0x10BB82940`, including their parent/owner metadata and neighboring records. Keep static analysis only; no LLDB attach and no new process dump.
+
+## 108. LocalPlayerSaveGame.OwningPlayer is confirmed at +0x28; qualify LocalPlayerController metadata
+
+The user shared `SilverPalace_IDA_PlayerController8.txt`. This yields a directly supported property declaration for the first object link and requires a qualification of the earlier interpretation of the `LocalPlayerController` name record. No IDA renames were made.
+
+### 108.1. Confirmed LocalPlayerSaveGame.OwningPlayer property
+
+In the LocalPlayerSaveGame reflected property metadata block:
+- `0x10BB82E50` points to the string `OwningPlayer`.
+- `0x10BB82E80` contains `0x0000000000280001`, whose encoded field offset is consistent with `+0x28`.
+- `0x10BB82E88` points to `sub_104189CAC`, the class accessor registering Engine `/LocalPlayer`.
+
+This is direct reflected metadata support that `LocalPlayerSaveGame.OwningPlayer` is a `/LocalPlayer` reference at offset `+0x28). The instance initializer `sub_103F83D5C` independently zeroes the qword at object offset `+0x28`. The chain root `LocalPlayerSaveGame +0x28 -> LocalPlayer` is now confirmed.
+
+### 108.2. Qualification of the LocalPlayerController metadata record
+
+The third `LocalPlayerController` name record at `0x10BB82890` is grouped with nearby names `SaveGameClass`, `SlotName`, and `ReturnValue`. The adjacent descriptor at `0x10BB82968` points to `sub_103F82D88`, and `0x10BB82978` names `LoadOrCreateSaveGameForLocalPlayer`. This strongly suggests the `LocalPlayerController` entry belongs to a function parameter/return metadata group rather than being a `ULocalPlayer` instance property.
+
+The name record has a nearby class accessor `sub_10443DA1C`, which registers `/Game/PlayerController`. Thus the record supports the declared type of that parameter/entry, but it does not establish that the `LocalPlayer +0x30` storage field has this type. Earlier §107 wording describing it as a typed property should be read with this qualification; owner and relation to `LocalPlayer +0x30` are unresolved.
+
+The exact function/parameter association still needs to be validated by inspecting `sub_103F82D88` and the complete function metadata record.
+
+### 108.3. Current candidate chain
+
+```
+LocalPlayerSaveGame +0x28 = OwningPlayer -> /LocalPlayer   [CONFIRMED]
+LocalPlayer +0x30 -> likely /Game/PlayerController         [HYPOTHESIS; not directly type-checked]
+PlayerController +0x2D0 -> Pawn                             [SUPPORTED by K2_GetPawn / class checks]
+Pawn +0x1A0 -> RootComponent                                [SUPPORTED by K2_GetRootComponent]
+RootComponent +0x210 -> 24-byte location result             [SUPPORTED by K2_GetActorLocation wrapper]
+```
+
+### 108.4. Next bounded step
+
+Inspect `sub_103F82D88`, its xrefs and callers, and the complete metadata record around `0x10BB82800-0x10BB829B0) to confirm whether `LocalPlayerController` is a parameter of `LoadOrCreateSaveGameForLocalPlayer`. Do not infer the owning class or a `LocalPlayer +0x30` declaration from the type resolver alone. Continue static analysis only; no LLDB attach and no new process dump.
