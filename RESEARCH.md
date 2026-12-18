@@ -5350,3 +5350,42 @@ The earlier offline reader read the core at the un-slid IDA EAs. Consequently, t
 Re-read every candidate global at `IDA_EA + 0x4D0000` using the existing core's LC_SEGMENT_64 map. Pointers read from those locations should be treated as runtime VAs already and checked directly against file-backed core mappings; do not add the slide a second time to pointer values. Recheck the UObject chunk table using `qword_10D535EB8` and `dword_10D535ECC`: code references establish a chunked object lookup with upper 16 index bits selecting an 8-byte chunk pointer, lower 16 bits selecting a 0x18-byte item, item object pointer at +0, flags at +8, and serial at +0x10. This layout is well supported by `sub_101444AD4`, but runtime global values are not yet verified.
 
 Do not use the earlier incorrect global-read output for further SDK work. Do not create a new core dump.
+
+
+## 124. Existing core dump confirms the chunked UObject array globals are live and mapped
+
+### 124.1. Corrected runtime addresses
+
+The existing `/Users/denisrazuvaev/sp.multikey.core` was read using the main-image slide `0x4D0000`: for an IDA image EA, read the core at `IDA_EA + 0x4D0000`. Values stored in pointers are already runtime VAs and must not receive the slide again.
+
+The corrected read produced:
+- `qword_10D535EB8` → `0x78B3777B0`, a mapped pointer to a chunk-pointer table.
+- `dword_10D535ECC` → `379591` (`0x5CAC7`), the upper object-index bound used by the static lookup routines.
+- `qword_10D57B620` → `0x7885AA410`, a mapped object-like pointer candidate; its identity is not yet established.
+- `dword_10D535EA8` → `49448`; adjacent `dword_10D535EAC` → `49447`. Their exact semantics remain unresolved.
+
+### 124.2. Runtime chunk table evidence
+
+The bound `379591` requires six 65,536-entry chunks (ceil(379591 / 65536) = 6). All six chunk pointers read from the table at `0x78B3777B0` point into mapped, file-backed regions of the existing core. The first sampled entries in each chunk contain mapped object pointers and mapped class/outer pointers. Entries are spaced at `0x18` bytes, matching the stride and field offsets used by the static weak-object resolver `sub_101444AD4`:
+- item +0x00: object pointer;
+- item +0x08: flags;
+- item +0x10: serial number.
+
+This is strong runtime confirmation that `qword_10D535EB8` and `dword_10D535ECC` are the chunk-table pointer and its index bound used by the object registry. The exact flag-bit semantics and whether every sampled row is live/valid have not been independently established.
+
+### 124.3. Object-like global candidate remains unconfirmed
+
+The value behind `qword_10D57B620` is `0x7885AA410`. Its first word points into the main executable's mapped image region. Interpreting its header as the common UObject layout gives:
+- +0x08 dword flags = `0x40`;
+- +0x0C dword internal index = `0xC129` (49449);
+- +0x10 class pointer = `0x78BA48010`, mapped;
+- +0x18 qword = `0x7FFFFBF10003D501`;
+- +0x20 outer pointer = `0x78ADF9910`, mapped.
+
+This is compatible with a UObject-like header, but the object is **not yet proven to be GEngine**. Its internal index must be checked against the object-array row at index 49449, and the class/name metadata must be decoded before assigning an Engine identity. In particular, do not interpret the upper half of the +0x18 qword as a valid FName number until the build's exact name representation is confirmed.
+
+### 124.4. Supersession and next step
+
+This runtime output supersedes the invalid raw reads described in sections 121 and 122; section 123 correctly explains the missing-slide mistake. The new data validates the chunk table globals, but does not yet identify GEngine, GWorld, PlayerController, or the active Pawn.
+
+Next, compare the candidate pointer `0x7885AA410` with the table entry at index `0xC129` (49449), and verify that the object's internal index at +0x0C equals its array index. Also check a few neighboring indices and the index/header consistency of their objects. Use only the existing core dump; do not create another dump or attach to the live process.
