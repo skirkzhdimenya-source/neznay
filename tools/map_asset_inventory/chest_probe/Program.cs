@@ -331,6 +331,78 @@ void DumpImport(IoPackage package, GameFile sourceFile, int rawIndex, string pro
 
                                 try
                                 {
+                                    if (candidate.Reader.IsEncrypted)
+                                    {
+                                        var containerGuid = candidate.Reader.EncryptionKeyGuid;
+                                        var containerGuidMappings = keys
+                                            .Where(item => new FGuid(item.Guid).Equals(containerGuid))
+                                            .ToArray();
+                                        Add("      AESContainerEncrypted=true");
+                                        Add("      AESContainerEncryptionKeyGuid=" + containerGuid);
+                                        Add("      AESContainerHasDirectoryIndex=" + candidate.Reader.HasDirectoryIndex);
+                                        Add("      AESContainerEncryptionMethod=" + candidate.Reader.TocResource.EncryptionMethod);
+                                        Add("      AESMappingsForContainerGuid=" + containerGuidMappings.Length);
+                                        Add("      AESContainerProviderKeyPresent=" + provider.Keys.ContainsKey(containerGuid));
+                                        Add("      AESContainerReaderKeyAssigned=" + (candidate.Reader.AesKey is not null));
+
+                                        if (candidate.Reader.HasDirectoryIndex)
+                                        {
+                                            var uniqueAesCandidates = keys
+                                                .GroupBy(item => item.Key, StringComparer.OrdinalIgnoreCase)
+                                                .Select(group => new
+                                                {
+                                                    Key = group.Key,
+                                                    Guids = group.Select(item => item.Guid).Distinct(StringComparer.OrdinalIgnoreCase).ToArray()
+                                                })
+                                                .ToArray();
+                                            var verifiedAesCandidates = new List<(string Key, string[] Guids)>();
+                                            var aesKeyTestErrors = new List<string>();
+                                            foreach (var aesCandidate in uniqueAesCandidates)
+                                            {
+                                                try
+                                                {
+                                                    if (candidate.Reader.TestAesKey(new FAesKey(aesCandidate.Key)))
+                                                        verifiedAesCandidates.Add((aesCandidate.Key, aesCandidate.Guids));
+                                                }
+                                                catch (Exception ex)
+                                                {
+                                                    aesKeyTestErrors.Add(ex.GetType().Name + ": " + ex.Message);
+                                                    break;
+                                                }
+                                            }
+
+                                            Add("      AESUniqueKeysTested=" + uniqueAesCandidates.Length);
+                                            Add("      AESVerifiedUniqueKeyMatches=" + verifiedAesCandidates.Count);
+                                            foreach (var verified in verifiedAesCandidates)
+                                                Add("      AESVerifiedKeyGUIDs=" + string.Join(",", verified.Guids));
+                                            Add("      AESKeyTestErrors=" + aesKeyTestErrors.Count);
+                                            foreach (var error in aesKeyTestErrors.Take(5))
+                                                Add("      AES_KEY_TEST_ERROR " + error);
+
+                                            if (verifiedAesCandidates.Count == 1)
+                                            {
+                                                candidate.Reader.AesKey = new FAesKey(verifiedAesCandidates[0].Key);
+                                                Add("      AESKeyRecovery=one verified existing key assigned to this reader for this probe");
+                                            }
+                                            else if (verifiedAesCandidates.Count > 1)
+                                            {
+                                                Add("      AESKeyRecovery=ambiguous; no key assigned");
+                                            }
+                                            else
+                                            {
+                                                Add("      AESKeyRecovery=no existing key passed the container directory-index test");
+                                            }
+                                        }
+                                        else
+                                        {
+                                            Add("      AESKeyRecovery=not tested; container has no directory index for key validation");
+                                        }
+                                    }
+                                    else
+                                    {
+                                        Add("      AESContainerEncrypted=false");
+                                    }
+
                                     var loadedPackage = provider.LoadPackage(candidate.File);
                                     if (loadedPackage is not IoPackage importedPackage)
                                     {
