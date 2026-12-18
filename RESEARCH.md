@@ -2052,3 +2052,42 @@ Chunk types в FIoChunkId:
 2. Начать с нескольких `.umap` package chunks и проверить UE package header, package names, export/import tables и World Partition metadata.
 3. Сопоставить generated cells с actor descriptors / external actor packages и найти `SPPuzzleInstanceActor`, `SPPuzzleObjectActor`, `InteractingActor`, POI region actors и связанные transforms.
 4. Проверить trailing 8 bytes Directory Index по точному layout CUE4Parse/UE5 и зафиксировать, является ли это ещё одним serialized field или padding.
+
+## 36. Сессия 30 — один обнаруженный ключ открыл часть контейнеров; требуется multi-key scan
+
+### 36.1. Разбор предоставленного j.txt
+
+В `j.txt` отражён полный цикл предыдущего поиска:
+- процесс `SilverPalaceClient` был активен;
+- `gcore` создал дамп `~/sp.core` размером около 9.2 GiB;
+- сканер нашёл один кандидат 32-byte AES key на смещении 9 303 766 608 в дампе;
+- после этого пользователь удалил `~/sp.core`, поэтому повторно исследовать старый dump нельзя.
+
+Ключ в журнал не записывается. В `j.txt` он присутствует в открытом виде; поскольку репозиторий `skirkzhdimenya-source/neznay` имеет public visibility, файл раскрывает игровой AES key публично. Рекомендуется удалить/редактировать `j.txt` и при необходимости очистить историю git, не оставляя ключ в будущих commits.
+
+### 36.2. Результат CUE4Parse с одним ключом
+
+Пользователь применил один найденный ключ ко всем пяти `RequiredKeys` GUID:
+- 3FEBD8A74EEA2F23693A25AC580E109F;
+- 827A20E9485DE60D67445CA98363F7F1;
+- DFF44F9B4A8BAC7CDCF9BD8667AD5578;
+- 9B33EAD742842A7192AC18ADAF5E8CE7;
+- 63563F404F7B05279A0FF283E7093E3B.
+
+До SubmitKey: 10 unloaded VFS. После SubmitKey: 8 unloaded VFS, 2 mounted VFS, 3 849 files.
+
+Остались закрытыми 8 VFS записей, соответствующих четырём GUID (пары .pak/.utoc для трёх групп и .utoc для audio):
+- 3FEBD8A74EEA2F23693A25AC580E109F — pakchunk13-mapswp;
+- 63563F404F7B05279A0FF283E7093E3B — pakchunk31-artresenvres;
+- 827A20E9485DE60D67445CA98363F7F1 — pakchunk31bb-artresenvresgenericassetprop;
+- DFF44F9B4A8BAC7CDCF9BD8667AD5578 — pakchunk41-audio.
+
+GUID 9B33EAD742842A7192AC18ADAF5E8CE7 не появляется в оставшемся unloaded list после SubmitKey, что согласуется с гипотезой, что предыдущий ключ подходит к контейнеру с этим GUID. Точное соответствие следует подтвердить по TOC headers и provider logs.
+
+### 36.3. Следующий шаг
+
+Повторить read-only process snapshot и изменить сканер: вместо одного контрольного TOC проверять каждый encrypted+indexed UTOC версии 7 в каталоге `Normal-1.0.0.1-005`. Для каждого TOC извлекать GUID, DirectoryIndex offset/size и первые 16 ciphertext bytes; найденный candidate считать совпадением только если AES-ECB decrypt даёт корректный FString MountPoint с правдоподобным относительным путём.
+
+Результаты выводить без печати самих ключей; каждый найденный ключ сохранять локально в macOS Keychain под сервисом, привязанным к GUID. После этого передавать ключи в CUE4Parse по их конкретным GUID, а не присваивать один и тот же ключ всем RequiredKeys.
+
+Если новые GUID-ключи не находятся, повторить snapshot после того, как игра загрузит соответствующие области/ресурсы; ключ может появляться в памяти только после инициализации соответствующего контейнера.
