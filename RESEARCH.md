@@ -6103,3 +6103,40 @@ Build/run instructions are in `HUD_README.md`. The user should compile both prog
 
 
 Reader source was additionally hardened to create its temporary output with `mkstemp` rather than a predictable temporary filename, then set mode 0644 and atomically rename it. This avoids following a pre-created predictable symlink in `/tmp`.
+
+## 140. Architectural direction: in-process dylib for world puzzle markers
+
+### 140.1. Recommendation
+
+For the long-term goal of displaying puzzle markers inside the game viewport, prefer a custom PlayCover user dylib over making the external Swift panel the final rendering solution. Keep the existing external C reader + Swift HUD as a known-good diagnostic/fallback until the in-process implementation is validated.
+
+PlayCover's current source contains user-dylib management: it stores user plugins by app bundle identifier, validates/converts Mach-O architecture where necessary, syncs them into the app's `Frameworks/UserPlugins` directory, fixes executable permissions, and signs the copied dylib. Current PlayCover 4.0+ usage examples expose this through Settings → Misc → Add custom dylib. This is evidence that the injection mechanism exists; it does not guarantee that any arbitrary plugin will load or remain stable in this specific game.
+
+### 140.2. Why in-process is a better fit
+
+A dylib loaded into the Silver Palace process can potentially inspect the already validated GameEngine/WorldContext/LocalPlayer/PlayerController/Pawn chain directly, without calling external `task_for_pid` for every read. It can also access camera/viewport state in the same process, which is important for projecting world coordinates into the game viewport.
+
+The dylib itself does not automatically create a good overlay. The difficult part is choosing a stable render/UI extension point in this exact UE build and safely drawing there. UE supports viewport HUD drawing (Canvas) and UI layers; world-space Widget Components are rendered in world space and can be occluded, while screen-space widgets are not occluded. The correct method for this title must be established from its binary/runtime, not assumed from generic UE documentation.
+
+### 140.3. Puzzle coordinate sources
+
+The encrypted/cooked game archives may contain useful puzzle assets and level data. If a puzzle is placed as an actor in a cooked map, its transform may be serialized in the level/actor data. Other puzzles may be represented by DataAssets/tables, be dynamically spawned, stream with sublevels, or be configured by runtime/server data. Therefore archive extraction is a plausible research path, not proof that every puzzle position can be recovered statically.
+
+Any extracted candidate location must be validated against live UWorld actors or in-game observations. A transform may be relative to a parent/level instance and require conversion before it is treated as absolute world coordinates.
+
+### 140.4. Proposed staged implementation
+
+1. Preserve the existing external HUD as a backup and test harness.
+2. Build the smallest possible arm64 custom PlayCover dylib: load confirmation and non-invasive log output only. First prove that it loads on app launch and can be disabled/removed without damaging the existing PlayCover install.
+3. Inside the dylib, resolve the GameEngine and reproduce the proven live pointer chain. Confirm X/Y/Z and Pawn changes on party-character switching from inside the process.
+4. Reverse the camera/view-projection path and identify a stable viewport render callback or UE UI insertion point. Start with one test marker at a known world coordinate.
+5. Extract puzzle/level candidate locations from archives and validate them against runtime actors. Preserve source, confidence, and coordinate space for every location.
+6. Implement projected screen-space markers (icon, label, distance, edge indicator, category toggles). Decide separately whether markers should be occluded by world geometry or remain visible through walls.
+7. Only then add a map panel/compass and package a tested dylib build.
+
+### 140.5. Risks / limits
+
+- An in-process dylib runs within the game's address space; a bad hook, invalid pointer, or incompatible ABI can crash the game. Begin with a load-only proof and keep a reversible disable path.
+- PlayCover's support for custom dylib loading is a mechanism, not a guarantee of compatibility with this particular UE game or its iOS/arm64 binary.
+- The existing external reader remains useful for comparing coordinates and diagnosing the dylib without replacing a working fallback prematurely.
+- No dylib has been built or injected yet. No game code or assets have been modified.
