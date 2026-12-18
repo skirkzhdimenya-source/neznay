@@ -3591,3 +3591,37 @@ No player coordinate address, UObject pointer, GWorld pointer, or live-memory va
 ### 72.4. Next bounded inspection
 
 Continue offline against the executable: inspect the actual `LC_SYMTAB` fields and `nm` output counts, check for adjacent `.dSYM`/debug-symbol files and DWARF sections, then target UE metadata/string references such as `UObjectBase`, `FUObjectArray`, `World`, `GameInstance`, and `LocalPlayer`. Avoid broad live-memory scans and further LLDB attachment until the user confirms the game's audio recovered after restarting it.
+
+## 73. Symbol table and debug-symbol inspection
+
+### 73.1. LC_SYMTAB and nm results
+
+User ran `otool -l`, `nm -arch arm64 -m`, and saved the symbol listing to `/tmp/SilverPalace_nm.txt`.
+
+Observed `LC_SYMTAB` fields:
+- `symoff = 221277584`;
+- `nsyms = 28433`;
+- `stroff = 221750104`.
+
+`nm -arch arm64 -m` produced 28,432 output lines. The first 30 entries shown are undefined external Swift/Foundation symbols imported from `libswiftFoundation`. The UE-oriented name filter did not find `UObject`, `UWorld`, `AActor`, `APawn`, `ACharacter`, `APlayerController`, `FEngineLoop`, `GUObjectArray`, `GWorld`, `CoreUObject`, `LocalPlayer`, or `GameInstance`. Its only match was `_OBJC_CLASS_$_GKLocalPlayer` imported from GameKit, which is not an Unreal Engine class.
+
+The existence of `LC_SYMTAB` and 28,433 symbol entries does not establish that useful internal game/engine symbols remain. The observed `nm` output is dominated, at least in its first displayed portion, by undefined imports. Exact defined/undefined counts have not yet been measured.
+
+### 73.2. DWARF and UUID
+
+`otool -l` produced no matches for `__DWARF`, `__debug_info`, `__debug_line`, `__apple_names`, or `__apple_types`.
+
+`dwarfdump --uuid` reported:
+`149022EB-5FDB-350F-8818-F8AB7AE9DAA0 (arm64)` for the `SilverPalaceClient` executable.
+
+A search under the app bundle (depth limit 6) found no `.dSYM`, `.bcsymbolmap`, or `.dwarf` files. The UUID is a build/debug-symbol matching identifier; it does not imply that DWARF data or a matching dSYM is present locally.
+
+### 73.3. Interpretation and limits
+
+The current executable and app bundle do not expose DWARF sections or an accompanying debug-symbol bundle in the searched location, and the tested UE function/class names are absent from the `nm` results. This strongly limits ordinary symbolic navigation. However, because exact symbol-table defined/undefined counts have not yet been measured and the dSYM search was limited to the app bundle, do not claim that all symbols are stripped or that no matching dSYM exists elsewhere on disk.
+
+No player coordinate address, UObject pointer, GWorld pointer, or live-memory value has been identified. This pass was offline; it did not attach to the game, read process memory, alter the executable, or create a new dump.
+
+### 73.4. Next bounded inspection
+
+Measure defined versus undefined symbol counts and inspect the complete `LC_DYSYMTAB` ranges to understand what the symbol table actually contains. Continue with offline inspection only. Do not reconnect LLDB until the user confirms that restarting the game restored audio. Do not perform broad live-memory scans, inject code, alter entitlements/signatures, disable SIP, or create another process dump.
