@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using CUE4Parse.Encryption.Aes;
 using CUE4Parse.FileProvider;
+using CUE4Parse.FileProvider.Objects;
 using CUE4Parse.UE4.Assets;
 using CUE4Parse.UE4.Assets.Exports;
 using CUE4Parse.UE4.Assets.Objects;
@@ -127,7 +128,7 @@ string DescribeResolved(ResolvedObject? resolved)
     return name;
 }
 
-void DumpImport(IoPackage package, int rawIndex, string propertyName)
+void DumpImport(IoPackage package, GameFile sourceFile, int rawIndex, string propertyName)
 {
     if (rawIndex >= 0)
     {
@@ -169,9 +170,9 @@ void DumpImport(IoPackage package, int rawIndex, string propertyName)
 
         try
         {
-            if (chosen is not FIoStoreEntry sourceIoEntry)
+            if (sourceFile is not FIoStoreEntry sourceIoEntry)
             {
-                Add("    SourceContainer=(chosen file is not an FIoStoreEntry: " + chosen.GetType().Name + ")");
+                Add("    SourceContainer=(chosen file is not an FIoStoreEntry: " + sourceFile.GetType().Name + ")");
             }
             else
             {
@@ -276,7 +277,7 @@ void DumpImport(IoPackage package, int rawIndex, string propertyName)
                                         {
                                             var exportObject = ((IPackage) importedPackage).GetExport(exportIndex);
                                             if (exportObject is not null)
-                                                DumpObject(exportObject, importedPackage, 1, new HashSet<string>(StringComparer.Ordinal));
+                                                DumpObject(exportObject, importedPackage, candidate.File, 1, new HashSet<string>(StringComparer.Ordinal));
                                         }
                                         catch (Exception ex)
                                         {
@@ -318,7 +319,7 @@ void DumpImport(IoPackage package, int rawIndex, string propertyName)
     }
 }
 
-void DumpObject(UObject obj, IoPackage ownerPackage, int depth, HashSet<string> visited)
+void DumpObject(UObject obj, IoPackage ownerPackage, GameFile sourceFile, int depth, HashSet<string> visited)
 {
     var objectId = obj.GetFullName();
     if (!visited.Add(objectId))
@@ -348,9 +349,9 @@ void DumpObject(UObject obj, IoPackage ownerPackage, int depth, HashSet<string> 
             var resolved = index.ResolvedObject;
             Add(line + "Index=" + index.Index + " | " + DescribeResolved(resolved));
             if (index.Index < 0)
-                DumpImport(ownerPackage, index.Index, prop.Name.Text);
+                DumpImport(ownerPackage, sourceFile, index.Index, prop.Name.Text);
             if (depth < 2 && resolved?.TryLoad(out var child) == true)
-                DumpObject(child, ownerPackage, depth + 1, visited);
+                DumpObject(child, ownerPackage, sourceFile, depth + 1, visited);
         }
         else if (tag is ArrayProperty arrayProperty)
         {
@@ -365,7 +366,7 @@ void DumpObject(UObject obj, IoPackage ownerPackage, int depth, HashSet<string> 
                     var resolved = index.ResolvedObject;
                     Add(pad + "    ARRAY_REF[" + childCount + "] Index=" + index.Index + " | " + DescribeResolved(resolved));
                     if (depth < 1 && childCount < 24 && resolved?.TryLoad(out var child) == true)
-                        DumpObject(child, ownerPackage, depth + 1, visited);
+                        DumpObject(child, ownerPackage, sourceFile, depth + 1, visited);
                 }
                 else
                 {
@@ -476,7 +477,7 @@ else
         {
             Add("TARGET ACTOR DETAIL");
             Add("-------------------");
-            DumpObject(target, importPackage, 0, new HashSet<string>(StringComparer.Ordinal));
+            DumpObject(target, importPackage, chosen, 0, new HashSet<string>(StringComparer.Ordinal));
         }
 
         Add("");
@@ -490,7 +491,7 @@ else
         foreach (var candidate in otherCandidates)
         {
             Add("");
-            DumpObject(candidate, importPackage, 0, new HashSet<string>(StringComparer.Ordinal));
+            DumpObject(candidate, importPackage, chosen, 0, new HashSet<string>(StringComparer.Ordinal));
         }
 
         Add("");
