@@ -1923,3 +1923,40 @@ Conditions:
 2. Сопоставить контейнеры tabledata, logicres, project, chapter0, munin, hugin, uijson, scriptrelease с доступными package names и содержимым; не полагаться только на имена контейнеров.
 3. Если целевые config/level packages окажутся закрыты, начать адресный поиск AES key path в бинарнике/конфигурации/runtime, а не случайный поиск 32-байтовых последовательностей.
 4. После получения data assets/таблиц извлечь puzzle IDs, POI region IDs, map/level association и transforms.
+
+## 33. Сессия 27 — GetEncryptionKey symbols оказались CRI ADX audio API
+
+### 33.1. Результат nm
+
+После поиска экспортированных символов командой `nm -arch arm64 -m` найдены:
+- `0x0000000100D939B8 (__TEXT,__text) external _criAdxDecCore_SetEncryptionKey`;
+- `0x0000000100D939C8 (__TEXT,__text) external _criAdxDecCore_GetEncryptionKey`.
+
+Это не Unreal `GetEncryptionKey` / `SetEncryptionKey`: имена принадлежат `criAdxDecCore` — CRI ADX decoder API. Предыдущая гипотеза, что эти символы ведут к ключу PAK/IoStore, была преждевременной.
+
+### 33.2. Отличие CRI ADX encryption от Unreal AES
+
+CRI ADX — аудиоформат/аудиотехнология CRI Middleware. Для классического ADX описана отдельная схема шифрования scale values с использованием XOR и последовательности линейного конгруэнтного генератора; это не AES-256 и не IoStore/Pak encryption.
+
+Справочные материалы:
+- MultimediaWiki: CRI ADX ADPCM — описание ADX frame encryption и LCG/XOR.
+- Wikipedia: ADX file format — отдельная схема шифрования CRI ADX.
+- Официальное руководство CRI: ADX / CRI Audio migration guide.
+
+Следовательно, экспортированные CRI функции могут быть связаны с ключом аудиоданных, но не дают свидетельства о ключе зашифрованных PAK/IoStore контейнеров. Не тратить на них основной цикл реверса puzzle/map content.
+
+### 33.3. Что остаётся интересным в предыдущем сканировании
+
+- `AES-256` / `AES256` ASCII/UTF-16 совпадения находятся в диапазонах __TEXT, но без анализа соседних строк и Xrefs нельзя определить, относятся ли они к PAK/IoStore, TLS/HTTPS, SDK или другому компоненту.
+- `FAES` встречается в строках Mach-O, но одно имя не доказывает call path от IoStore/Pak loader.
+- `FPakPlatformFile::Initialize` и строки `LogPakFile` / `LogIoStore` — более подходящие anchors для следующей проверки.
+- `PlatformCrypto` может быть общим платформенным криптографическим слоем; его связь с чтением игровых контейнеров ещё не установлена.
+- Поиск конфигов прошёл по 53 найденным текстовым файлам общим объёмом 53 860 байт и не дал crypto/key matches; это узкий охват, не доказательство отсутствия runtime key configuration.
+
+### 33.4. Следующий шаг
+
+Вернуться к runtime container loader, а не аудио API:
+1. В IDA открыть `FPakPlatformFile::Initialize` по соответствующему строковому anchor и посмотреть вызываемые функции / Xrefs.
+2. Найти и проанализировать `LogIoStore` и `LogPakFile` string references, чтобы выявить initialization/error paths для encrypted containers.
+3. Исследовать ASCII/UTF-16 строки `AES-256`, `AES256`, `FAES` в __TEXT и определить их владельцев по Xrefs; не считать их связанными с контейнерами, пока не найдена цепочка вызовов.
+4. Проверить, передаёт ли приложение ключ в IoStore/Pak loader через callback/config/keychain, или ключовой путь встроен/обфусцирован.
