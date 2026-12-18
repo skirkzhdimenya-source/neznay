@@ -1,8 +1,42 @@
 # Silver Palace IoStore AES-256 keys
 # Format: EncryptionKeyGuid = AES-256 hex
+# Each comment identifies the container associated with the GUID.
+# Original key set
 
+# Main World Partition map chunk A-M (initial container)
 9B33EAD742842A7192AC18ADAF5E8CE7 = e9c0a04f449b87b472d3df8c2c75cf2ddb59b7f10170f7f0a9643dbf3f5ec43b
+
+# Additional map container
 3FEBD8A74EEA2F23693A25AC580E109F = c11d10f2c59e7ea82cdcd3b5ffee8a334b302212e928e8b27ad4d343a72b78e6
+
+# Art environment resources
 63563F404F7B05279A0FF283E7093E3B = 79e1d6c2eeece219a05203349eb095ce9f28a47433b6d000ca7e4958fc7e966d
+
+# Art resource generic asset properties
 827A20E9485DE60D67445CA98363F7F1 = f38ce426b8ba01256ac766bb7671fa5b54ec80d0c700652a4cbd766c477d6cbe
+
+# Audio container
 DFF44F9B4A8BAC7CDCF9BD8667AD5578 = 4382f99846931267be8832ea9897b99f0ba25f161e081f09b7d6b9b66a1334ee
+
+# Additional World Partition map chunks recovered from the same 64-MiB dump region
+
+# Cell group A-M | Normal-1.0.0.31-001 | pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_19_p.utoc
+BB452E334604D7415835D0A22675330E = 5dddebcee0dcd87d8fdf00c8f9d4d7316d628530bb9feffd4ca8aaa3fb39f3a9
+
+# Cell group N-Z | Normal-1.0.0.31-001 | pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_19_p.utoc
+983C849440F85B16828C0A8079197E2E = 2062e027539bb10cf02f2925eac100807ebbac94cc7e6a7b99ec0e2291ecbb3d
+
+# Cell group 0-1 | Normal-1.0.0.31-001 | pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_19_p.utoc
+DF68C1A441D0F830EA6D6D92071A7269 = 1ecd76305f5d5bb470b08391a40e6ce7324eea41405c4b69222c907a4cacc517
+
+# Cell group 2-3 | Normal-1.0.0.27-001 | pakchunk8ab-mapswpsp_ow_main_two_and_three-iosclient_15_p.utoc
+53A87B514B525D1F72B7E4B13453E875 = 9e1b389b0a27b728ae01d919779be6b27db1bf174ef90419361d7ecfbcd4504a
+
+# Cell group 4-5 | Normal-1.0.0.27-001 | pakchunk8ac-mapswpsp_ow_main_four_and_five-iosclient_15_p.utoc
+BA26AE6045153EA6B40B7E8B7F642014 = 0d73a0daa9a647324bd783976467d2d2b074330ad80edc59c0a48418384749a9
+
+# Cell group 6-7 | Normal-1.0.0.31-001 | pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_19_p.utoc
+0CF4A5CB4A9772A25334B69852ECE8B8 = 56a5687fd30a5f44ebc8e15a13c33bd3dadfdb95ea745248e51f46db6255f50b
+
+# Cell group 8-9 | Normal-1.0.0.31-001 | pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_19_p.utoc
+2B4008574A927AEBB9E74896AFF3E1FD = 1f650500bcf5a1d264c9cfba7c1344cd0cef295af5cbf41a0c0f6ae3993f1184
