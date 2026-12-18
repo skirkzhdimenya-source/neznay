@@ -3398,3 +3398,36 @@ The previous command listed only files in the process's `txt` mapping class, so 
 Use `lsof -p 31182` without restricting to `-d txt`, filter for the Silver Palace PAK directory and `.utoc`, `.ucas`, `.pak` files, and separately list the exact contents/sizes of the four `1.0.0.33` version directories. This may identify open container handles. If the game closes file descriptors after mounting, absence from `lsof` does not mean a container is unused; in that case compare the current 1.0.0.33 inventory against the known CUE4Parse mount inventory and inspect process memory only after selecting a specific, justified target. Do not create a new full process dump for this inventory step.
 
 No memory dump or live memory scan was performed. No game files were modified. `AES_Key.txt` remains at 342 entries; current-build key compatibility has not yet been revalidated.
+
+## 67. Open file handles of the running Silver Palace process
+
+### 67.1. Lsof snapshot
+
+While Silver Palace remained running, user queried `lsof -p 31182` and filtered for PersistentDownloadDir/Paks and Unreal container extensions.
+
+Observed process PID: `31182` (`SilverPal...`, executable path remains the installed PlayCover app's `SilverPalaceClient`).
+
+The process had open UCAS handles in several older versioned directories, including:
+- `Normal-1.0.0.17-001` (map chunk 8aa and other map split chunks);
+- `Normal-1.0.0.11-001` (map chunk 10 and other files);
+- `Normal-1.0.0.10-001` (map and environment asset chunks);
+- multiple original baseline folders such as `Normal-1.0.0.1-001`, `-002`, `-003`, `-004`, `-005`, `-006`, `-007`, `-008`, `-009`, `-010`, `-011`, `-012`, `-013`, `-014`, `-015`;
+- `Normal-1.0.0.26-001` and `Normal-1.0.0.27-001` (newer map split chunks);
+- `BaseSpecial` folders from versions `1.0.0.10`, `.12`, `.14`, `.20`, `.22`, `.26`, `.27`;
+- `DLC-1.0.0.23-Common-001` and `Normal-1.0.0.20-001` audio/content chunks.
+
+Global app-bundle containers also had open handles, including project, hugin, logicres, and chapter0 UCAS files. The process had the large app-bundle `pakchunk0-project-iosclient.pak` mapped as `txt` and open as fd 57r.
+
+No open handle in this lsof snapshot pointed into `Normal-1.0.0.33-001`, `Base-1.0.0.33-Script_Release-*`, or `BaseSpecial-1.0.0.33-001`. This is a point-in-time descriptor snapshot only; it does not prove that the runtime never read those patch files, because files can be read and closed or content can be cached/mapped by other means. Do not conclude that the game reverted to an earlier build.
+
+### 67.2. Version 1.0.0.33 files seen on disk
+
+The user's listing confirms that the new Normal directory contains small patch containers for map splits (8aa, 8ad, 8ae, chunk 10, chunk 11), plus effect, animation, audio, extra, and environment static-mesh resources. Associated BaseSpecial 1.0.0.33 includes extern, logicres, and project containers. Base script-release directories contain small PAK patch files.
+
+The fact that these new files exist and the process currently has handles to older base UCAS files is consistent with a patch-over-base IoStore layout, but the exact active container precedence and runtime use remain unverified.
+
+### 67.3. Next step for coordinate HUD
+
+Do not scan or dump the full process yet. First inspect the running process's memory map summary (`vmmap -summary 31182`) and determine whether an authorized read-only live-memory access path is available on this macOS/PlayCover process. After that, identify the UE player/controller/pawn and its live world transform; only then connect a small coordinate reader to the existing external AppKit overlay.
+
+No game files modified. No process dump created. No AES key material exposed. `AES_Key.txt` remains at 342 confirmed mappings pending validation against the 1.0.0.33 patch containers.
