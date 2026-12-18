@@ -5212,3 +5212,29 @@ Future bounded IDA scripts should automatically apply names where evidence is su
 ### 117.4. Next bounded step
 
 Inspect `sub_104128514` and `sub_10140DFEC` to identify the class checked in the `this +0xB0` route and the exact behavior of the class-validation helper. Include enough direct caller context to determine what object `sub_103A58CAC` accepts and what the returned `+0xC0` member represents. Automatically name only confirmed functions and use `HYP_` for any tentative resolver interpretation. Continue toward the live World/PlayerController/Character pointer chain; do not prioritize party-switch code yet, and do not attach LLDB or create a new process dump.
+
+
+## 118. World-context resolver uses ULevel metadata; do not assume its +0xC0 result is UWorld
+
+### 118.1. Confirmed class metadata
+
+The IDA script automatically named several previously unnamed routines. It preserved the user's existing name `Engine_World_StaticClass` at `0x104828FD0`.
+
+`sub_104128514` is the reflected class accessor for `/Engine/Level`, registered under package `Engine`, with reported object size `0x480` and alignment `8`. Its chosen name should be `Engine_Level_StaticClass`. It is distinct from `Engine_World_StaticClass`.
+
+### 118.2. Class/outer-chain resolver interpretation
+
+`sub_10140DFEC` receives an object-like wrapper and target class metadata. It starts from the pointer stored at wrapper offset `+0x20`, inspects the object's class metadata, and follows links at object offset `+0x20` while searching for the requested class. This is consistent with testing the object and its Outer chain for an object of the requested class. Keep its eventual descriptive name prefixed with `HYP_` until the exact object/Outer interpretation and metadata traversal are independently confirmed.
+
+`sub_103A58CAC` validates the handle-like input, asks the previous helper to find an `Engine.Level` object, then returns the matched object plus `0xC0`. It is not yet proven that this `+0xC0` member is a `UWorld*`; preserve the existing `HYP_Resolve_ContextObject_FromHandle` name and do not relabel the result as World.
+
+### 118.3. Coordinate investigation priority
+
+The statically supported coordinate suffix remains:
+`PlayerController +0x2D0 -> Pawn/Character; Character +0x1A0 -> RootComponent; RootComponent +0x210 -> 24-byte location vector.`
+
+The next bottleneck is obtaining a genuine runtime World/WorldContextObject and then live PlayerController/Character pointers. Several gameplay routines call a virtual method at vtable byte offset `+0x190` on their current object and immediately pass the return value to `GameplayStatics_GetPlayerController_Lookup` with index zero. These are promising static acquisition paths, but their returned runtime pointers have not been observed.
+
+### 118.4. Next bounded step
+
+Inspect `sub_1047937E4` (called with the engine singleton and a world-context candidate) and `sub_1067E9FD0` (which obtains a world-like object through virtual slot `+0x190`, then resolves PlayerController index zero). Also inspect data references and nearby function-table metadata for `sub_1067E9FD0` to identify its owning class or subsystem. Automatically name only confirmed routines; use `HYP_` for any tentative resolver names. Do not reverse party switching yet, do not claim `Level+0xC0` is World, and do not attach LLDB or create another process dump.
