@@ -5292,3 +5292,29 @@ This matches the previously established RootComponent location layout and proves
 ### 120.5. Next bounded step
 
 Inspect `sub_1076A7454`, `sub_105F91C8C`, `sub_10504A520`, `sub_10506B0CC`, and `sub_10506B290` to identify the selector's candidate type and the checked-cast target. Also inspect the constant/function-table neighborhood and caller context for `sub_106565DFC` and `sub_1067ED750` to establish whether their owner is `USpInputAssist` or another class. Prioritize a verified PlayerController/Pawn route for the active character; do not treat this location copy as that route until its object identity is proved. No LLDB attach and no new process dump.
+
+
+## 121. Existing Mach-O core dump is readable, but the presumed engine singleton global is not validated
+
+### 121.1. Core format and memory map
+
+The existing `/Users/denisrazuvaev/sp.multikey.core` is a Mach-O 64-bit ARM64 core file (`MH_CORE`), 11,733,532,672 bytes (10.93 GiB). Its header reports 9,804 load commands, including 9,736 file-backed segment mappings and 66 thread-state commands. Summed file-backed segment size is also 10.93 GiB. The dump can therefore be used as an offline source of saved virtual memory; do not create a replacement dump unless explicitly necessary.
+
+The core map contains the same virtual address range used by the current IDA database. A minimal reader that parses `LC_SEGMENT_64` load commands and maps a virtual address to `fileoff + (address - vmaddr)` successfully read several globals without scanning the full 11-GiB file.
+
+### 121.2. qword_10D57B620 is not confirmed as an Engine singleton
+
+The previous static hypothesis that `qword_10D57B620` is an engine singleton candidate is not supported by its saved value. In the 08:40 core snapshot, the qword at virtual address `0x10D57B620` contains `0x10AE12F88`. That pointer is file-backed, but bytes at its target begin with UTF-16 text resembling `FParameters\0BinkParameters\0...`, not an apparent polymorphic engine object/vtable. Thus do not name or use this global as `GEngine` based on the prior call pattern alone. It may be a string/name/metadata-related pointer, a different global, or the database/global interpretation may need revalidation against the loaded-image map.
+
+### 121.3. Other candidate globals remain unresolved
+
+At the same snapshot:
+- `qword_10D535EB8` contains `0xC159261146F5FE10`, which is not a file-backed user-space pointer in this core.
+- `dword_10D535ECC` contains `3723183126`, not a plausible ordinary chunk count under the current assumed interpretation.
+- `byte_10D5244C8` contains `0xBB`; known call sites test bit 0, so this may be a bitfield/flag byte rather than a Boolean.
+
+Do not infer that the UObject chunk table or FName system is found from these globals yet. Recheck the globals' module ownership, actual use, representation, and whether their addresses correspond to the expected loaded image.
+
+### 121.4. Next bounded step
+
+Use LLDB only to open the existing core offline (not attach to the live process) and obtain the loaded-image list with paths, load addresses, and UUIDs. Verify which image contains `0x10D57B620` and whether the IDA database's image/slide matches the core. Then revisit candidate globals using verified module ownership. Do not scan 11 GiB blindly, do not overwrite the core, and do not call `qword_10D57B620` GEngine until object identity is proven.
