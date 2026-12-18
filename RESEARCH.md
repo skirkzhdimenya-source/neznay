@@ -2801,3 +2801,79 @@ Provider сообщил:
 3. После этого перейти от общего списка cell packages к разбору actor exports в доступных generated cell packages, начиная с gameplay/POI-кандидатов.
 
 Новый memory dump не создавался. Содержимое AES-ключей в `RESEARCH.md` не копировалось.
+
+## 57. Первый проход по акторам World Partition cell-пакетов
+
+### 57.1. Что проверили
+
+Локальный CUE4Parse-инструмент использовал уже опубликованные 342 AES mapping, повторно зарегистрировал UTOC и загрузил выборку из 12 доступных cell packages:
+- SewerEntrance — 3;
+- AndLogicOperator — 3;
+- MainGrid — 2;
+- Middle — 2;
+- Near — 2.
+
+Выборка сделана по первым лексикографически отсортированным именам cell ID внутри каждой сетки. Это разведочная, а не случайная или репрезентативная выборка.
+
+### 57.2. Результат
+
+- AES mappings проверено: 342;
+- UTOC найдено: 518;
+- дополнительно зарегистрировано UTOC: 512;
+- начальные монтирования: 83;
+- новых монтирований от ключей: 347;
+- Mounted VFS: 430;
+- Unloaded VFS: 93;
+- виртуальных файлов: 475 845;
+- экспортов main map: 54 839;
+- World Partition cells: 16 885;
+- cell packages в выборке: 12;
+- суммарно экспортов в 12 пакетах: 179;
+- ULevel: 12;
+- Actor references: 51;
+- разрешено ссылок на акторы: 36;
+- не разрешено ссылок: 15;
+- акторных записей в итоговом CSV: 36.
+
+### 57.3. Обнаруженные классы
+
+| ExportType / class | Count |
+|---|---:|
+| WorldSettings | 12 |
+| BP_OW_Night_Buildinglight_PointLight_C | 12 |
+| PVSGridActor | 4 |
+| SpotLight | 2 |
+| StaticMeshActor | 2 |
+| BoxReflectionCapture | 1 |
+| PostProcessVolume | 1 |
+| SPInstancedActor | 1 |
+| UObject | 1 |
+
+Примечательные записи:
+- В SewerEntrance cell 02JWPTL1S7BAKRBHM7BPZF0B1 найдено 12 объектов BP_OW_Night_Buildinglight_PointLight_C, с root-component coordinates приблизительно X=107 331.9–109 700.9, Y=32 522.25–33 175.17, Z=30 671.09–31 185. Это выглядит как ночные источники света; это вывод по class name, не проверка runtime-поведения.
+- В SewerEntrance cell 0BN9LP9MIV6VZ4AHJKW35MQHC найден actor export с именем BP_CloseDoorTrigger_C_UAID_10FFE06F43B6C00603_1765323009_ceff5bec1f529b36. Парсер представил его как UObject, а не как конкретный Blueprint class. Имя указывает на вероятный триггер закрытия двери, но поведение и связь с дверью не подтверждены.
+- В AndLogicOperator cell 05B1SI75OX8CGG6KWMS6PH30H найден StaticMeshActor с label SM_Gen_Prop_Chair_Sofa_A_Merge_Wood_02, coordinates X=122 488.1, Y=112 125.4, Z=32 388.
+- В AndLogicOperator cell 0U59WRNOED5LYX0W2WXRU5D7P обнаружены SpotLight с label LGT_Night_Stall_SpotLight_001, StaticMeshActor с label HorseCollision01 и mobile-only прожектор.
+- Четыре PVSGridActor в одном Middle cell похожи на техническую сетку visibility. Не считать их gameplay POI.
+- WorldSettings присутствует в каждой из 12 ячеек и не имеет root transform в текущем CSV.
+
+### 57.4. Ограничения
+
+1. Выборка специально ограничена 12 ячейками, выбранными по сортировке ID. Отсутствие игровых акторов в нескольких MainGrid/Middle/Near пакетах ничего не говорит об остальных ячейках.
+2. 15 Actor references не были разрешены CUE4Parse. Их причины пока неизвестны; не считать их отсутствующими акторами.
+3. BP_CloseDoorTrigger_C разрешился в объект базового типа UObject; нужно осмотреть class export / properties и попробовать получить class mapping.
+4. Координаты в CSV получены из root component transform и записаны как Unreal units (cm). Их мировую интерпретацию отдельно проверить, особенно для объектов с нулевой или необычной позицией.
+5. Сканер пока выводит имена свойств, но не полный набор property values, вложенные компоненты, referenced objects и связи акторов.
+
+### 57.5. Локальные отчёты
+
+- Summary: /tmp/SilverPalace_CellActors_Sample.txt
+- CSV: /tmp/SilverPalace_CellActors_Sample.csv
+
+### 57.6. Следующий шаг
+
+Провести полный actor inventory не по случайным первым ячейкам, а по всем доступным пакетам двух выбранных сеток:
+- SewerEntrance — 102 cell records;
+- AndLogicOperator — 95 cell records.
+
+Сохранить actor class/name/label, package path, root transform, список property names и неразрешённые Actor references. После этого отдельно исследовать BP_CloseDoorTrigger_C, классы с Door/Trigger/Interact/Puzzle/Safe/Chest/Key/Lock в именах и их ссылки. Не открывать и не изменять исходные игровые контейнеры; новый memory dump не создавать.
