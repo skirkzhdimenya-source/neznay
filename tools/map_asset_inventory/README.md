@@ -82,3 +82,15 @@ Only run this after the scanner created a non-empty candidate manifest:
 The validator creates a fresh isolated CUE4Parse provider for each candidate and registers only its exact target UTOC. A candidate is confirmed only when it was initially unloaded, `SubmitKey` mounts at least one VFS, and the exact expected UTOC path appears in `MountedVfs`. Only a uniquely successful candidate is promoted to the normal macOS Keychain service `SilverPalace-IoStore-GUID`. Failed candidates are removed from the staging service. Ambiguous or runtime-error candidates are not promoted.
 
 The validator does **not** edit `AES_Key.txt`. Publish a mapping only after reviewing the report and rerunning the current inventory with the confirmed key.
+
+### Python environment for the current-map probe
+
+The scanner uses NumPy and PyCryptodome. Keep these dependencies isolated from system Python and IDA:
+
+    cd ~/SilverPalaceMapInventory
+    python3.11 -m venv .venv-map-probe
+    .venv-map-probe/bin/python -m pip install --upgrade pip
+    .venv-map-probe/bin/python -m pip install numpy pycryptodome
+    .venv-map-probe/bin/python ProbeCurrent33MapKeys.py
+
+Use the same `.venv-map-probe/bin/python` command for repeat runs. Do not install packages into IDA's embedded Python.
