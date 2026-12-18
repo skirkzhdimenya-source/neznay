@@ -3377,3 +3377,24 @@ No new process dump or memory scan was performed for this HUD test. Preserve `/U
 ### 66.4. AES inventory status
 
 A fresh GitHub fetch confirmed that `AES_Key.txt` still contains 342 AES mapping entries. No new key was found or validated during this HUD/version transition, so `AES_Key.txt` is unchanged. Existing key mappings should be treated as candidate keys for the new build until mounted against the current containers.
+
+### 66.5. Read-only inspection of the running 1.0.0.33 environment
+
+User ran `/tmp/sp_check_current_build.sh` while Silver Palace was running. Results:
+
+- Process PID: `31182`.
+- Main executable mapped by the process: `.../Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient`.
+- App bundle identifier: `com.elementagames.silverpalace.apple`.
+- Installed app bundle metadata: `CFBundleShortVersionString=1001.0.1`, `CFBundleVersion=1`. These values are the wrapper/app bundle metadata; they do not represent the version labels of the downloaded content containers.
+- Downloaded PAK root remains `~/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks`.
+- The PAK directory contains versioned folders for `Normal-1.0.0.33-001`, `Base-1.0.0.33-Script_Release-001`, `Base-1.0.0.33-Script_Release-002`, and `BaseSpecial-1.0.0.33-001`.
+- Across the entire persistent PAK tree: 522 `.utoc`, 522 `.ucas`, and 552 `.pak` files. This is the accumulated multi-version inventory, not a count of the files actively used by the current process.
+- The global container directory exists in the installed app bundle at `.../cookeddata/silverpalace/content/paks`; `global.utoc` is 1,055 bytes and `global.ucas` is 4,647,008 bytes. Other global/project/chapter/logic resource containers are present there.
+
+The previous command listed only files in the process's `txt` mapping class, so it did not establish which downloaded UTOC/UCAS/PAK files are currently open or mounted by the running process. Also, the sampled PAK file modification timestamps all appeared as the same value (`315529200`), so they are not useful for determining which patch was downloaded most recently.
+
+### 66.6. Next read-only check before live coordinate work
+
+Use `lsof -p 31182` without restricting to `-d txt`, filter for the Silver Palace PAK directory and `.utoc`, `.ucas`, `.pak` files, and separately list the exact contents/sizes of the four `1.0.0.33` version directories. This may identify open container handles. If the game closes file descriptors after mounting, absence from `lsof` does not mean a container is unused; in that case compare the current 1.0.0.33 inventory against the known CUE4Parse mount inventory and inspect process memory only after selecting a specific, justified target. Do not create a new full process dump for this inventory step.
+
+No memory dump or live memory scan was performed. No game files were modified. `AES_Key.txt` remains at 342 entries; current-build key compatibility has not yet been revalidated.
