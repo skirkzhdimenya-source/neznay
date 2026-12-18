@@ -4763,3 +4763,40 @@ These metadata locations are promising candidates for recovering the declared `L
 ### 105.5. Next bounded step
 
 Inspect the data records surrounding `0x10BB82248`, `0x10BB895688`, and `0x10B8814B8` (at least `0x80` bytes before and `0xA0` bytes after each reference), including every qword target and nearby function pointers. Also inspect `sub_10418A25C` and `sub_10443D88C`. The objective is to identify the owner class and property metadata associated with `LocalPlayerController` and determine whether it names the `LocalPlayer +0x30` field. Continue static analysis only; no LLDB attach and no new process dump.
+
+## 106. LocalPlayer initialization and unresolved reflected property records
+
+The user shared `SilverPalace_IDA_PlayerController6.txt`. This resolves the two registration callbacks and decodes several nearby metadata records, but it does not yet directly confirm the type of `LocalPlayer +0x30`. No IDA renames were made.
+
+### 106.1. LocalPlayer initializer
+
+`sub_10418A25C` is the initializer callback passed from the `/LocalPlayer` class-registration path via `sub_104189C14`. It calls `sub_10443DBDC`, initializes the returned object's vtable and multiple fields, then initializes additional members in the original object at offsets `+0x138` through `+0x2AC`. It stores a result from `sub_104454694` at original-object offset `+0xC0`.
+
+This confirms the routine is an object/subobject initialization path. The current disassembly does not identify a `PlayerController` pointer at `LocalPlayer +0x30`; do not rename the routine as a controller getter or infer the meaning of its initialized fields solely from offsets.
+
+### 106.2. Parent-class registration callback resolves /Player
+
+`sub_10443D88C`, reached through thunk `sub_104189CA8`, lazily registers Engine class `/Player` with reported object size `0x48` and alignment `8`. The fact that this callback is supplied in the `/LocalPlayer` registration sequence is consistent with `/Player` being its parent class. The exact registration-argument role should remain qualified until the registration helper's callback signature is independently confirmed.
+
+### 106.3. LocalPlayerController reflected record
+
+The qword record around `0x10BB82248` places the `LocalPlayerController` name in a sequence of reflected metadata entries that also includes `SaveGameClass` and `SlotName`. At `0x10BB82240` (immediately before the name pointer) is a function pointer to `sub_103F82C84`; the record also contains encoded flags/type-like values. This is a useful property-metadata lead, but this dump alone does not establish the owning class, the property's declared type, or that it describes `ULocalPlayer +0x30`.
+
+The other purported `LocalPlayerController` xref needs address verification: the string xref output says `0x10B895688`, while the previous scan dumped around `0x10BB894E8`. These are different addresses. Treat the second metadata record as unresolved until the exact xref address and segment are checked.
+
+### 106.4. Additional LocalPlayer metadata leads
+
+The `LocalPlayer` string at `0x10B8814B8` is in a metadata record whose nearby callback pointer at `0x10B8814F0` targets `sub_104189CAC`. Two other strings, `LocalPlayerClass` at `0x10B919090` and `LocalPlayerClassName` at `0x10B9190D8`, appear in nearby records; the latter record also references `sub_104189CAC` at `0x10B9190D0`. These associations make `sub_104189CAC` and the surrounding records useful next inspection targets, but they do not yet identify a runtime controller pointer or confirm the `+0x30` field type.
+
+### 106.5. Current status and next bounded step
+
+The static downstream chain remains:
+```
+LocalPlayerSaveGame +0x28 -> LocalPlayer
+LocalPlayer +0x30 -> likely /Game/PlayerController (high-confidence hypothesis; not directly type-checked)
+PlayerController +0x2D0 -> Pawn
+Pawn +0x1A0 -> RootComponent
+RootComponent +0x210 -> 24-byte location result
+```
+
+Next inspect `sub_104189CAC`, `sub_103F82C84`, `sub_10443DA1C`, and the exact xref address `0x10B895688` (including its segment and surrounding qwords). The objective is to decode the owner/type information for the `LocalPlayerController` and `LocalPlayer` metadata entries. Continue static analysis only; do not attach LLDB or create another process dump.
