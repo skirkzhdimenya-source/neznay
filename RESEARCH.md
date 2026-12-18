@@ -4080,3 +4080,57 @@ No new IDA names were changed in this step. Preserve the mandatory `HYP_` prefix
 ### 91.4. Next bounded step
 
 Inspect `sub_1047B04C4` and `InitFunc_17711` pseudocode, then inspect the raw data-reference records for `GetActorLocation`, `GetPlayerController`, `K2_GetPawn`, `RootComponent`, and `LocalPlayerController`. Trace any candidate pointer that resolves into an executable `__TEXT,__text` address. The objective remains the chain `UWorld -> ULocalPlayer -> APlayerController -> Pawn/Character -> RootComponent -> FVector location`; do not spend time deeply reversing unrelated type wrappers unless they block this path.
+
+
+## 92. Runtime UE SDK dumper feasibility under PlayCover (tool assessment, not a game finding)
+
+This section evaluates candidate tooling only. It does **not** establish any new Silver Palace address, offset, class layout, or live pointer. No IDA function names were changed.
+
+### 92.1. PlayCover custom dylib support is real, but platform conversion is limited
+
+The current PlayCover source contains a per-app **Custom Plugins** UI. Its implementation copies a selected dylib into a per-bundle-ID plugin store, validates it, converts the Mach-O if it is not already marked as Mac Catalyst, synchronizes it into the app's `Frameworks/UserPlugins` directory, and signs the copied library. The conversion code selects the ARM64 slice and replaces the Mach-O build-version command with `PLATFORM_MACCATALYST`; it also rewrites a specific `libswiftUIKit` path. This is evidence that PlayCover intentionally accepts suitable iOS dylibs, but it is not a general iOS-to-macOS recompilation or proof that arbitrary iOS APIs will work.
+
+Sources:
+- https://github.com/PlayCover/PlayCover/blob/develop/PlayCover/Utils/PlayTools.swift
+- https://github.com/PlayCover/PlayCover/blob/develop/PlayCover/Utils/Macho.swift
+- https://github.com/PlayCover/PlayCover/blob/develop/PlayCover/Views/AppSettingsView.swift
+
+PlayCover's own English localization explicitly warns that custom plugins are arbitrary code with full access to the app process. Therefore a runtime dumper must be treated as in-process code, not as a read-only sandboxed viewer.
+
+### 92.2. Aethereux/iOS-Dumper-7 is not a good drop-in for this UE5 target
+
+Repository: https://github.com/Aethereux/iOS-Dumper-7
+
+The README lists UE 4.17–4.26 as the verified range. The checked-in settings use `#define UEVERSION 426` by default. Although the README includes a UE5-style chunked UObject-array example, that example alone does not establish full UE5 compatibility. The Xcode target is built against the iPhoneOS SDK and does not advertise Mac Catalyst support. No evidence was found that this exact dumper has been tested with PlayCover or Silver Palace.
+
+Assessment: do not inject this project unchanged into the current UE5 process.
+
+### 92.3. MJx0/MobileDumper-7 is the stronger candidate, but it also needs adaptation
+
+Repository: https://github.com/MJx0/MobileDumper-7
+
+The project advertises iOS standalone-dylib deployment, ARM64 support, automatic GObjects/GNames and layout discovery, per-game decryption profiles, and SDK/IDA/JSON outputs. Its current README claims broad UE support without publishing a precise tested UE-version matrix. The repository's v3.0.0 commit is dated 2026-12-13.
+
+A concrete PlayCover blocker exists in the checked-in iOS entry point: `IsUnrealGame()` rejects a bundle path unless it contains `/containers/Bundle/Application/`. The known Silver Palace executable path is under `~/Library/Containers/io.playcover.PlayCover/Applications/...`, so the published gate is not satisfied by the path already observed in this project. The entry point returns before creating its UI. This condition would need a deliberate PlayCover-compatible adjustment and a rebuild; it is not sufficient to merely add the stock dylib in PlayCover.
+
+Relevant source:
+- https://github.com/MJx0/MobileDumper-7/blob/main/Dumper/main_ios.mm
+- https://github.com/MJx0/MobileDumper-7/blob/main/Dumper/Memory/MemoryiOS.mm
+- https://github.com/MJx0/MobileDumper-7/blob/main/CMakeLists.txt
+
+The optional `Suspend Threads` feature suspends other process threads while dumping. Keep it disabled for any first test. The iOS memory backend also contains a write helper in its generic interface; do not describe the plugin as an isolated external read-only inspector merely because its normal purpose is memory scanning.
+
+### 92.4. Frida / LLDB are not the safer shortcut here
+
+Frida's official macOS documentation says attaching requires authorization for `task_for_pid` and may require disabling SIP in some cases. Do not disable SIP for this work. The previous LLDB attach already caused an audio side effect that cleared only after restarting the game. There is no reason to switch to Frida and repeat a live-instrumentation experiment before the static route is exhausted.
+
+Source: https://frida.re/docs/examples/macos/
+
+### 92.5. Decision and next step
+
+- Continue the existing static IDA investigation for now; it does not modify or inject into the game.
+- Do not use Aethereux/iOS-Dumper-7 unchanged: its verified UE range does not cover the known UE5 target.
+- Keep MobileDumper-7 as a possible later accelerator, not as a proven drop-in. Before any full dump, first make a minimal, benign ARM64 plugin smoke test to validate PlayCover's actual load path, then adapt the MobileDumper bundle-path gate and validate startup. Preserve a recoverable copy of the app state first.
+- If the dumper is eventually tested, leave `Suspend Threads` disabled initially and produce only the outputs needed for the player chain. A successful SDK dump would provide class metadata and offsets; it would **not** automatically create the external X/Y/Z HUD. The player instance still needs to be identified and its RootComponent/location read correctly.
+- No source found proves that Silver Palace accepts this plugin without crashing or triggering any game-side integrity response. Account/anti-cheat safety remains unknown; do not promise it is safe.
+
