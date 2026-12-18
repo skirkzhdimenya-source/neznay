@@ -7,6 +7,7 @@ using CUE4Parse.UE4.Assets.Exports;
 using CUE4Parse.UE4.Assets.Objects;
 using CUE4Parse.UE4.Assets.Objects.Properties;
 using CUE4Parse.UE4.Objects.Core.Misc;
+using CUE4Parse.UE4.IO;
 using CUE4Parse.UE4.IO.Objects;
 using CUE4Parse.UE4.Objects.UObject;
 using CUE4Parse.UE4.Versions;
@@ -168,67 +169,142 @@ void DumpImport(IoPackage package, int rawIndex, string propertyName)
 
         try
         {
-            var sourcePackageId = FPackageId.FromName(package.Name);
-            var storeEntry = provider.TryFindStoreEntry(sourcePackageId);
-            if (storeEntry is null)
+            if (chosen is not FIoStoreEntry sourceIoEntry)
             {
-                Add("    SourceStoreEntry=(not found)");
+                Add("    SourceContainer=(chosen file is not an FIoStoreEntry: " + chosen.GetType().Name + ")");
             }
             else
             {
-                var importedIds = storeEntry.ImportedPackages ?? [];
-                Add("    SourceImportedPackageCount=" + importedIds.Length);
-                if (importRef.ImportedPackageIndex >= importedIds.Length)
+                var sourceReader = sourceIoEntry.IoStoreReader;
+                var sourceHeader = sourceReader.ContainerHeader;
+                Add("    SourceContainer=" + sourceReader.Name);
+                Add("    SourceContainerReadOrder=" + sourceReader.ReadOrder);
+
+                if (sourceHeader is null)
                 {
-                    Add("    ImportedPackageId=(index out of range)");
+                    Add("    SourceContainerHeader=(unavailable)");
                 }
                 else
                 {
-                    var importedPackageId = importedIds[importRef.ImportedPackageIndex];
-                    Add("    ImportedPackageId=0x" + importedPackageId.id.ToString("X16"));
-                    Add("    ImportedPackageIdDecimal=" + importedPackageId.id);
+                    var sourcePackageId = FPackageId.FromName(package.Name);
+                    var sourcePackageIds = sourceIoEntry.IsOptionalPackage
+                        ? sourceHeader.OptionalSegmentPackageIds ?? []
+                        : sourceHeader.PackageIds;
+                    var sourceStoreEntries = sourceIoEntry.IsOptionalPackage
+                        ? sourceHeader.OptionalSegmentStoreEntries ?? []
+                        : sourceHeader.StoreEntries;
+                    var sourceStoreIndex = Array.IndexOf(sourcePackageIds, sourcePackageId);
 
-                    if (provider.FilesById.TryGetValue(importedPackageId, out var importedFile))
-                        Add("    ImportedPackageFile=" + importedFile.Path);
-                    else
-                        Add("    ImportedPackageFile=(not present in mounted FilesById)");
+                    Add("    SourcePackageId=0x" + sourcePackageId.id.ToString("X16"));
+                    Add("    SourceStoreEntryIndex=" + sourceStoreIndex);
 
-                    if (provider.TryLoadPackage(importedPackageId, out var importedPackage))
+                    if (sourceStoreIndex < 0 || sourceStoreIndex >= sourceStoreEntries.Length)
                     {
-                        Add("    ImportedPackage=" + importedPackage.Name);
-                        Add("    ImportedPackageExports=" + importedPackage.ExportMap.Length);
-
-                        if (expectedPublicExportHash is ulong publicExportHash)
-                        {
-                            var matchingExports = Enumerable.Range(0, importedPackage.ExportMap.Length)
-                                .Where(i => importedPackage.ExportMap[i].PublicExportHash == publicExportHash)
-                                .ToArray();
-
-                            Add("    PublicExportHashMatches=" + matchingExports.Length);
-                            foreach (var exportIndex in matchingExports.Take(8))
-                            {
-                                var exportEntry = importedPackage.ExportMap[exportIndex];
-                                var exportName = importedPackage.CreateFNameFromMappedName(exportEntry.ObjectName).Text;
-                                Add("    MATCHED_EXPORT Index=" + exportIndex + " | Name=" + exportName + " | Hash=0x" + exportEntry.PublicExportHash.ToString("X16"));
-                                var exportObject = ((IPackage) importedPackage).GetExport(exportIndex);
-                                if (exportObject is not null)
-                                    DumpObject(exportObject, importedPackage, 1, new HashSet<string>(StringComparer.Ordinal));
-                            }
-
-                            if (matchingExports.Length == 0)
-                                Add("    PublicExportHash did not match any export in the imported package.");
-                        }
+                        Add("    SourceStoreEntry=(not present in the chosen file's own container header)");
                     }
                     else
                     {
-                        Add("    ImportedPackage=(package id not loadable from mounted FilesById)");
+                        var importedIds = sourceStoreEntries[sourceStoreIndex].ImportedPackages ?? [];
+                        Add("    SourceImportedPackageCount=" + importedIds.Length);
+                        if (importRef.ImportedPackageIndex >= importedIds.Length)
+                        {
+                            Add("    ImportedPackageId=(index out of range)");
+                        }
+                        else
+                        {
+                            var importedPackageId = importedIds[importRef.ImportedPackageIndex];
+                            Add("    ImportedPackageId=0x" + importedPackageId.id.ToString("X16"));
+                            Add("    ImportedPackageIdDecimal=" + importedPackageId.id);
+
+                            var targetCandidates = provider.MountedVfs
+                                .OfType<IoStoreReader>()
+                                .Where(reader => reader.PackageIdIndex.ContainsKey(importedPackageId))
+                                .Select(reader => new
+                                {
+                                    Reader = reader,
+                                    File = reader.PackageIdIndex[importedPackageId]
+                                })
+                                .OrderByDescending(candidate => candidate.Reader.ReadOrder)
+                                .ThenBy(candidate => candidate.File.Path, StringComparer.OrdinalIgnoreCase)
+                                .ToArray();
+
+                            Add("    ImportedPackageCandidates=" + targetCandidates.Length);
+                            if (targetCandidates.Length == 0)
+                            {
+                                Add("    ImportedPackageFile=(no mounted IoStore package with this package ID)");
+                            }
+
+                            var matchedCandidateCount = 0;
+                            foreach (var candidate in targetCandidates.Take(20))
+                            {
+                                Add("    TARGET_PACKAGE_CANDIDATE Container=" + candidate.Reader.Name +
+                                    " | ReadOrder=" + candidate.Reader.ReadOrder +
+                                    " | File=" + candidate.File.Path);
+
+                                try
+                                {
+                                    var loadedPackage = provider.LoadPackage(candidate.File);
+                                    if (loadedPackage is not IoPackage importedPackage)
+                                    {
+                                        Add("      CandidateLoadResult=unexpected package type " + loadedPackage.GetType().Name);
+                                        continue;
+                                    }
+
+                                    Add("      ImportedPackage=" + importedPackage.Name);
+                                    Add("      ImportedPackageExports=" + importedPackage.ExportMap.Length);
+
+                                    if (expectedPublicExportHash is not ulong publicExportHash)
+                                    {
+                                        Add("      PublicExportHash=(unavailable; cannot match export)");
+                                        continue;
+                                    }
+
+                                    var matchingExports = Enumerable.Range(0, importedPackage.ExportMap.Length)
+                                        .Where(i => importedPackage.ExportMap[i].PublicExportHash == publicExportHash)
+                                        .ToArray();
+
+                                    Add("      PublicExportHashMatches=" + matchingExports.Length);
+                                    foreach (var exportIndex in matchingExports.Take(8))
+                                    {
+                                        matchedCandidateCount++;
+                                        var exportEntry = importedPackage.ExportMap[exportIndex];
+                                        var exportName = importedPackage.CreateFNameFromMappedName(exportEntry.ObjectName).Text;
+                                        Add("      MATCHED_EXPORT Index=" + exportIndex + " | Name=" + exportName +
+                                            " | Hash=0x" + exportEntry.PublicExportHash.ToString("X16"));
+
+                                        try
+                                        {
+                                            var exportObject = ((IPackage) importedPackage).GetExport(exportIndex);
+                                            if (exportObject is not null)
+                                                DumpObject(exportObject, importedPackage, 1, new HashSet<string>(StringComparer.Ordinal));
+                                        }
+                                        catch (Exception ex)
+                                        {
+                                            Add("      MATCHED_EXPORT_LOAD_ERROR=" + ex.GetType().Name + ": " + ex.Message);
+                                        }
+                                    }
+
+                                    if (matchingExports.Length == 0)
+                                        Add("      PublicExportHash did not match this package version.");
+                                }
+                                catch (Exception ex)
+                                {
+                                    Add("      CANDIDATE_LOAD_ERROR=" + ex.GetType().Name + ": " + ex.Message);
+                                }
+                            }
+
+                            if (targetCandidates.Length > 20)
+                                Add("    TARGET_PACKAGE_CANDIDATES_TRUNCATED at 20");
+                            if (matchedCandidateCount == 0)
+                                Add("    No candidate package version contained the requested public export hash.");
+                        }
                     }
                 }
             }
         }
         catch (Exception ex)
         {
-            Add("    ImportedPackageLoadError=" + ex.GetType().Name + ": " + ex.Message);
+            Add("    ImportedPackageResolutionError=" + ex.GetType().Name + ": " + ex.Message);
         }
     }
 
