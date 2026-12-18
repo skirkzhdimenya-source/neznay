@@ -6312,3 +6312,38 @@ Both helper sources have been fetched back from GitHub to verify their committed
 3. Treat a key as confirmed only after the exact GUID/key pair makes the relevant current UTOC mount in CUE4Parse. Keep key bytes in macOS Keychain and `AES_Key.txt`; never print or add them to `RESEARCH.md`. Do not add the two old `NO_NEW_MOUNT` candidates without a successful new mount.
 4. Rerun the current 1.0.0.33 inventory with only the newly confirmed mappings added. Verify that the five map-split containers mount and that the map-specific package set is now visible.
 5. Run `ReviewCandidates.py`, inspect high-confidence world-level and POI results, then decode only a small, selected set of map assets. Keep the MainMapProbe HLOD BaseColor tile reconstruction path separate until its layout and coverage are validated.
+
+## 145. Keychain check for current 1.0.0.33 unresolved GUIDs
+
+### 145.1. User-run Keychain check
+
+On 18 December 2026, the user ran `tools/map_asset_inventory/CheckMissingKeys.py` against the 14 non-zero unresolved GUIDs from the current `Normal-1.0.0.33-001` inventory. The helper reported:
+- 12 GUIDs: `NO_RECORD`;
+- `37866CFC47150995B7423487A04AF9E9`: `FOUND_VALID`, fingerprint prefix `317d783ebcb38007`;
+- `3455B7BA4BBC2BC46365C39BE37765EB`: `FOUND_VALID`, fingerprint prefix `a8cece43e18e4757`;
+- all 14 GUIDs remain absent from the committed 342-entry `AES_Key.txt`.
+
+The two Keychain hits are exactly the two candidates recorded in §53.3 as `NO_NEW_MOUNT` after the previous CUE4Parse all-candidate validation. Their presence and valid 64-hex formatting do not overturn that result. Keep both excluded from `AES_Key.txt` unless a new exact-container mapping and successful mount test establishes them.
+
+### 145.2. Current main-map key status
+
+All five unresolved current map-split GUIDs returned `NO_RECORD`:
+- `84A55B6B46DAB9648C5683A2D599D1A1` — `pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_20_p`;
+- `2BFCDB0E480E819DBAB850BC5A6DCA58` — `pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_20_p`;
+- `4F03C3784F88EBBFF5E3B394E0AB3036` — `pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_20_p`;
+- `39385EBC4446E9C66C70D4982C98DF00` — `pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_20_p`;
+- `40588EEA478A80BEF4C2808F145AF0D6` — `pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_20_p`.
+
+Therefore the currently published 342 mappings are still the confirmed set, but they do not include the encryption keys for these five current .33 map patch containers. Older .31 map GUIDs already in `AES_Key.txt` are different GUIDs and do not unlock these .33 UTOCs automatically.
+
+### 145.3. Next step: targeted scan of the existing dump
+
+Reuse the existing `/Users/denisrazuvaev/sp.multikey.core` only. Prior validated scan window (§49–52):
+- start offset: `9,730,785,280`;
+- length: `67,108,864` bytes (64 MiB).
+
+Target only the five current map GUIDs listed in §145.2. Preserve the existing dump; do not run `gcore`, overwrite it, or repeat the full 11.7-GB scan. Treat any scanner hit as a candidate until it has (a) the expected adjacent GUID relationship / correct FGuid byte order where applicable, (b) the exact current UTOC path association, and (c) a successful new CUE4Parse mount for that GUID. Only then add a mapping to `AES_Key.txt`.
+
+If no candidate is found in the prior 64-MiB window, record that as a bounded negative result only; it does not prove that the key is absent from the entire dump or that it was resident when the dump was created. Check whether the current .33 content was already present in the process at dump time before widening the search.
+
+No AES key bytes were added to this research entry. No new dump was created.
