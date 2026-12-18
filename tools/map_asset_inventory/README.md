@@ -54,3 +54,7 @@ Run from the existing `~/SilverPalaceMapInventory` folder:
 The report is saved to `/tmp/SilverPalace_TreasureChest_Probe.txt` and copied to the clipboard when `pbcopy` is available. It includes the cell's mounted-container provenance, actor-like exports, the target actor's class/outer/template, its component references, resolved component properties (including the skeletal mesh), and any other chest/interaction-named actors in the same cell. The first run may take a little time because the provider registers and mounts the installed non-.33 UTOCs.
 
 The result must distinguish a visual chest mesh from a gameplay actor/component that actually owns interaction or puzzle behavior. Do not label the chest as interactable unless the actor/class/component evidence supports that conclusion.
+
+### Follow-up: print the unresolved SkeletalMesh import
+
+If `SkeletalMesh` / `SkinnedAsset` show an unresolved negative package index, download the refreshed `Program.cs` again and rerun the same command. The refreshed report additionally prints the matching `ImportMap` row, `ClassPackage`, `ClassName`, `ObjectName`, `PackageName`, `OuterIndex`, and reconstructed import path. This can identify the referenced mesh asset even when CUE4Parse cannot currently resolve or load it.
