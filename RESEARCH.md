@@ -1151,3 +1151,78 @@ Keyword scan дал 27 816 совпадений, потому что искал 
 4. Не смешивать стандартные плагины и собственные модули Silver Palace.
 5. Вывести ограниченную по размеру сводку и сохранить полный отфильтрованный список в отдельный CSV/текстовый файл. Исходный CSV не изменять.
 
+
+
+## 24. Сессия 18 — выделение собственных игровых подсистем
+
+### 24.1. Сводка модулей
+
+Повторная обработка `/tmp/SilverPalace_ScriptObjects.csv` с восстановлением имени модуля непосредственно из `full_name` прошла успешно.
+
+- Прочитано строк: **71 844**.
+- Записей путей `/Script/Module`: **71 844**.
+- Уникальных модулей: **751**.
+- Отфильтрованных совпадений по игровым ключевым словам только в пяти выбранных проектных модулях: **6 487**. Это широкая выборка, не число игровых функций: фильтр захватывает вложенные объекты, Default__-объекты и разные сущности с общими словами в имени.
+
+Крупнейшие проектные модули из вывода:
+- `SPGameFramework`: **15 432** записи.
+- `SPLevelEditor`: **1 834**.
+- `MainGame`: **1 085**.
+- `SPCharAutoGen`: **557**.
+- `SPGameDataDefinition`: **170**.
+- `SPGameCore`: **150**.
+
+### 24.2. Карта основных подсистем
+
+**SPGameFramework (15 432 записи)** — крупнейший найденный собственный модуль. Верхние root-группы:
+- `ScenarioPlayerManager` (220), `SPRoleManagerSystem` (204), `SPPlotActorManagerSystem` (152);
+- `NPCFlowManager` (138), `CScenarioPlayer` (137), `SPCharacterInfoFacade` (131);
+- `NPCMonsterManager` (88), `SPSequenceManager` (80), `InteractingActor` (75);
+- `SPGameUIManager` (75), `SPInputHubSystem` (75), `ElevatorActorBase` (69);
+- `SPCameraDebuggerSystem` (68), `SPBluePrintComponentBase` (67), `SPUIFunctionLibrary` (65);
+- `BigWorldNPCManagerSystem` (63), `SPTableViewBase` (60), `SPUserWidgetBase` (59);
+- `SPBattleFieldSystem` (56), `SPElevatorSystem` (56), `SPLEInstanceManager` (55);
+- `SPGameLuaFunctionLibrary` (53), `ScenarioPlayer` (52), `SPFunctionLibrary` (51);
+- `SPAudioSystem` (50), `SPPhotoSystem` (49), `SPGameMVVMViewModel` (48);
+- `SPGameBattleAreaSystem` (47), `SPBattleMonsterSystem` (43), `SPSystemFunctionLibrary` (43);
+- `SPEnterExitBattleSystem` (31), `SPWorldStateManager` (31), `SPPlayerTutorialSystem` (30).
+
+**MainGame (1 085 записей)** по верхним root-группам заметно ориентирован на персонажей и отдельный race/horse gameplay:
+- `SPRaceCharacterManagerSystem` (56), `SPHorseRaceGamePlaySystem` (30), `RaceCharacterInstance` (21);
+- `SPRaceCharacterBuffComponent`, `SPRaceCharacter`, `SPRaceCharacterController`, `SPRaceCharacterGameplayComp`;
+- `AAS_SkillProcess`, `AAG_MementoMori_Skill_Structed`, `AAG_SkillAttack_Structed`, а также anim layers/proxy для skill process, debuff и combat locomotion;
+- имеются horse stamina, drift, flying mode, jump, boost и NPC race path методы.
+
+Это указывает на конкретную систему гоночных персонажей/лошадей и анимационные слои боя, но по одному имени модуля нельзя считать `MainGame` единственной или главной точкой всей логики приложения.
+
+**SPGameCore (150 записей)** содержит более базовые системные и skill-типы:
+- `SPGlobalTimeSystem` (16), `SPGameSystemManager` (10), `SPGameSystem` (6);
+- `SPGameCharacterBase`, `SPGameDefaultPawn`;
+- `SPSkillBase`, `SPSkillStateBase`, `SPSkillStateChangeTaskBase`, `SPSkillTaskAllocator`, `SPSkillTaskBase`;
+- enum `ESkillState`, `ESkillTaskType`, `ESPSkillType`, `ESPSkillCDType`, `ESPSkillGroupType` и другие.
+
+**SPCharAutoGen (557 записей)** выглядит как инфраструктура сборки/конфигурации персонажей:
+- `SPCAGAsset`, `SPCAGTemplate_Hero`, `SPCAGTemplate_Boss`, `SPCAGTemplate_Elite`;
+- `SPCAGAvatarHeroAsset`, `SPCAGAvatarHeroInBattleAsset`, `SPCAGAvatarHeroOutBattleAsset`;
+- конфигурации body parts, mesh, avatar, visibility groups, weapon auto-assembly, mob/monster/boss custom assets.
+
+**SPGameDataDefinition (170 записей)** по именам больше связан со сценариями и постановкой сцен:
+- `ScenarioConfig`, `ScenarioInstanceIDConfig`, `ScenarioSingleConfig`;
+- `PlotAnimDataAsset`, `PlotAvatarDataAsset`, `PlotMoveDataAsset`, `PlotPartConfigDataAsset`;
+- типы эмоций, действий, look-at, media playback и plot actor states.
+
+### 24.3. Важные ограничения интерпретации
+
+1. Числа рядом с root-группами — количество ScriptObject-записей под этим корнем, а не количество C++ классов или машинных функций.
+2. Имена вроде `SPBattleFieldSystem`, `SPBattleMonsterSystem` и `SPEnterExitBattleSystem` — хорошие кандидаты для следующего анализа, но пока не доказано, что именно они реализуют весь бой.
+3. `RUNTIME / UNKNOWN` в пользовательском отчёте — не классификация runtime. Скрипт помечал как EDITOR только заранее перечисленные имена. Неизвестные модули, включая очевидно editor-подобные по имени `SPAIEditor`, `SPGuideEditor`, `SPEditorExcel`, нельзя считать runtime до отдельной проверки.
+4. `MainGame` имеет много race/horse сущностей; не следует автоматически отождествлять его с общей логикой игрового процесса.
+5. ScriptObjects дают отражённые имена и отношения объектов, а не тела C++-функций и не исходники Lua.
+
+### 24.4. Следующий шаг
+
+Использовать локальный CSV, не переизвлекая контейнер:
+1. Извлечь все строки из `SPGameFramework` для целевых root-классов: `SPBattleFieldSystem`, `SPBattleMonsterSystem`, `SPGameBattleAreaSystem`, `SPEnterExitBattleSystem`, `SPRoleManagerSystem`, `SPCharacterInfoFacade`, `SPGameLuaFunctionLibrary`.
+2. Для каждого root показать вложенные имена/пути, отделяя функции, свойства, enum/структуры и `Default__` объекты там, где это возможно по структуре пути и типам записи.
+3. Отдельно извлечь весь список `SPGameCore/SPSkill*` и перечислить его поля/методы, а также все skill-related roots в `SPGameFramework`.
+4. Сохранить результат в отдельный CSV и вывести только компактные выборки. Затем выбрать один конкретный класс и перейти от metadata к поиску его реализации в основном Mach-O или Lua-слое.
