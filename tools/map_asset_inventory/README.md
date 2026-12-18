@@ -51,7 +51,7 @@ Run from the existing `~/SilverPalaceMapInventory` folder:
     curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/Program.cs" -o Program.cs
     rm -f /tmp/SilverPalace_TreasureChest_Probe.txt
     dotnet run --project ChestProbe.csproj -- /tmp/SilverPalace_AES_Key_All342.txt /tmp/SilverPalace_TreasureChest_Probe.txt
-    grep -A8 -E 'IMPORT_DETAIL (SkeletalMesh|SkinnedAsset)' /tmp/SilverPalace_TreasureChest_Probe.txt
+    grep -A35 -E 'IMPORT_DETAIL (SkeletalMesh|SkinnedAsset)' /tmp/SilverPalace_TreasureChest_Probe.txt
 
 The report is saved to `/tmp/SilverPalace_TreasureChest_Probe.txt` and copied to the clipboard when `pbcopy` is available. It includes the cell's mounted-container provenance, actor-like exports, the target actor's class/outer/template, its component references, resolved component properties (including the skeletal mesh), and any other chest/interaction-named actors in the same cell. The first run may take a little time because the provider registers and mounts the installed non-.33 UTOCs.
 
@@ -59,4 +59,4 @@ The result must distinguish a visual chest mesh from a gameplay actor/component 
 
 ### Follow-up: print the unresolved SkeletalMesh import
 
-If `SkeletalMesh` / `SkinnedAsset` show an unresolved negative package index, download the refreshed `Program.cs` again and rerun the same command. The target cell is an IoStore Zen package (`IoPackage`), so its import table contains `FPackageObjectIndex` entries rather than classic `FObjectImport` rows. The refreshed report prints the Zen import type, raw `TypeAndId`, value, package-import indices, imported public export hash, imported package name when available, and CUE4Parse's resolved object path. This can identify the referenced mesh even when CUE4Parse cannot fully load it.
+If `SkeletalMesh` / `SkinnedAsset` show an unresolved negative package index, download the refreshed `Program.cs` again and rerun the same command. The target cell is an IoStore Zen package (`IoPackage`), so its import table contains `FPackageObjectIndex` entries rather than classic `FObjectImport` rows. For `PackageImport`, the probe now follows the source cell's `FFilePackageStoreEntry.ImportedPackages` array to obtain the package ID at `ImportedPackageIndex`, locates and loads that package through the mounted provider, then matches `ImportedPublicExportHash` against its export map. The report prints the imported package ID/path/name, matching export index/name, and the matched export's properties. This identifies the actual mesh object without relying on CUE4Parse's initially unresolved convenience resolver.
