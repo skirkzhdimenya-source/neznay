@@ -1,0 +1,349 @@
+using System.Text;
+using System.Text.RegularExpressions;
+using CUE4Parse.Encryption.Aes;
+using CUE4Parse.FileProvider;
+using CUE4Parse.UE4.Assets;
+using CUE4Parse.UE4.Assets.Exports;
+using CUE4Parse.UE4.Assets.Objects;
+using CUE4Parse.UE4.Assets.Objects.Properties;
+using CUE4Parse.UE4.Objects.UObject;
+using CUE4Parse.UE4.Versions;
+using Newtonsoft.Json;
+
+const string cellId = "C5LWPP9V9I7E9ZNNV0CQWBD0D";
+const string actorToken = "1707409925";
+const string excludedVersion = "Normal-1.0.0.33-001";
+
+var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+var documents = Path.Combine(home, "Library", "Containers", "com.elementagames.silverpalace.apple", "Data", "Documents", "SilverPalace");
+var pakRoot = Path.Combine(documents, "PersistentDownloadDir", "Paks");
+var playCoverPakRoot = Path.Combine(home, "Library", "Containers", "io.playcover", "PlayCover", "Applications", "com.elementagames.silverpalace.apple.app", "cookeddata", "silverpalace", "content", "paks");
+if (!Directory.Exists(playCoverPakRoot))
+{
+    playCoverPakRoot = Path.Combine(home, "Library", "Containers", "io.playcover.PlayCover", "Applications", "com.elementagames.silverpalace.apple.app", "cookeddata", "silverpalace", "content", "paks");
+}
+var globalUtoc = Path.Combine(playCoverPakRoot, "global.utoc");
+var aesFile = args.Length > 0 ? Path.GetFullPath(args[0]) : "/tmp/SilverPalace_AES_Key_All342.txt";
+var output = args.Length > 1 ? Path.GetFullPath(args[1]) : "/tmp/SilverPalace_TreasureChest_Probe.txt";
+
+foreach (var path in new[] { documents, pakRoot, playCoverPakRoot, globalUtoc, aesFile })
+{
+    if (!File.Exists(path) && !Directory.Exists(path))
+        throw new Exception("Required path not found: " + path);
+}
+
+var keyMatches = Regex.Matches(
+    File.ReadAllText(aesFile),
+    @"(?m)^([0-9A-Fa-f]{32})\s*=\s*([0-9A-Fa-f]{64})\s*$");
+var keys = keyMatches.Cast<Match>()
+    .Select(m => (Guid: m.Groups[1].Value.ToUpperInvariant(), Key: m.Groups[2].Value))
+    .ToArray();
+
+if (keys.Length != 342 || keys.Select(x => x.Guid).Distinct(StringComparer.OrdinalIgnoreCase).Count() != 342)
+    throw new Exception($"AES validation failed: entries={keys.Length}, unique GUIDs={keys.Select(x => x.Guid).Distinct(StringComparer.OrdinalIgnoreCase).Count()}");
+
+var utocs = Directory.GetFiles(pakRoot, "*.utoc", SearchOption.AllDirectories)
+    .Where(p => !p.Contains(Path.DirectorySeparatorChar + excludedVersion + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+    .Concat(Directory.GetFiles(playCoverPakRoot, "*.utoc", SearchOption.AllDirectories))
+    .Select(Path.GetFullPath)
+    .Distinct(StringComparer.OrdinalIgnoreCase)
+    .Where(p => !p.Equals(Path.GetFullPath(globalUtoc), StringComparison.OrdinalIgnoreCase))
+    .OrderBy(p => p, StringComparer.OrdinalIgnoreCase)
+    .ToArray();
+
+var provider = new DefaultFileProvider(
+    pakRoot,
+    SearchOption.TopDirectoryOnly,
+    new VersionContainer(EGame.GAME_SilverPalace),
+    StringComparer.OrdinalIgnoreCase);
+
+provider.Initialize();
+provider.ReadScriptData = true;
+provider.RegisterVfs(globalUtoc);
+
+var registerErrors = new List<string>();
+var registered = 0;
+foreach (var path in utocs)
+{
+    try
+    {
+        provider.RegisterVfs(path);
+        registered++;
+    }
+    catch (Exception ex)
+    {
+        registerErrors.Add(Path.GetFileName(path) + " | " + ex.GetType().Name + ": " + ex.Message);
+    }
+}
+
+var initialMounts = provider.Mount();
+var mountedByKeys = 0;
+var keyErrors = new List<string>();
+foreach (var item in keys)
+{
+    try
+    {
+        mountedByKeys += provider.SubmitKey(new FGuid(item.Guid), new FAesKey(item.Key));
+    }
+    catch (Exception ex)
+    {
+        keyErrors.Add(item.Guid + " | " + ex.GetType().Name + ": " + ex.Message);
+    }
+}
+provider.Mount();
+
+var lines = new List<string>();
+void Add(string value = "") => lines.Add(value);
+string SafeJson(object? value, int max = 1800)
+{
+    if (value is null) return "(null)";
+    try
+    {
+        var json = JsonConvert.SerializeObject(value, Formatting.None, new JsonSerializerSettings
+        {
+            ReferenceLoopHandling = ReferenceLoopHandling.Ignore,
+            MaxDepth = 8
+        });
+        return json.Length > max ? json[..max] + "...[TRUNCATED]" : json;
+    }
+    catch (Exception ex)
+    {
+        return value.GetType().Name + " | JSON_ERROR=" + ex.GetType().Name + " | " + value;
+    }
+}
+
+string DescribeResolved(ResolvedObject? resolved)
+{
+    if (resolved is null) return "(unresolved)";
+    var name = resolved.GetFullName();
+    try
+    {
+        if (resolved.TryLoad(out var obj))
+            return name + " | loadedType=" + obj.ExportType + " | package=" + obj.Owner?.Name;
+    }
+    catch (Exception ex)
+    {
+        return name + " | loadError=" + ex.GetType().Name + ": " + ex.Message;
+    }
+    return name;
+}
+
+void DumpObject(UObject obj, int depth, HashSet<string> visited)
+{
+    var objectId = obj.GetFullName(true);
+    if (!visited.Add(objectId))
+    {
+        Add(new string(' ', depth * 2) + "REFERENCE_ALREADY_DUMPED " + objectId);
+        return;
+    }
+
+    var pad = new string(' ', depth * 2);
+    Add(pad + "OBJECT " + obj.GetFullName(true, true));
+    Add(pad + "  Name=" + obj.Name);
+    Add(pad + "  ExportType=" + obj.ExportType);
+    Add(pad + "  Class=" + DescribeResolved(obj.Class));
+    Add(pad + "  Super=" + DescribeResolved(obj.Super));
+    Add(pad + "  Outer=" + DescribeResolved(obj.Outer));
+    Add(pad + "  Template=" + DescribeResolved(obj.Template));
+    Add(pad + "  Flags=" + obj.Flags);
+    Add(pad + "  PropertyCount=" + obj.Properties.Count);
+
+    foreach (var prop in obj.Properties)
+    {
+        var tag = prop.Tag;
+        var line = pad + "  PROP " + prop.Name.Text + " | " + prop.PropertyType.Text + " | ";
+        if (tag is ObjectProperty objectProperty)
+        {
+            var index = objectProperty.Value;
+            var resolved = index.ResolvedObject;
+            Add(line + "Index=" + index.Index + " | " + DescribeResolved(resolved));
+            if (depth < 2 && resolved?.TryLoad(out var child) == true)
+                DumpObject(child, depth + 1, visited);
+        }
+        else if (tag is ArrayProperty arrayProperty)
+        {
+            var items = arrayProperty.Value?.Properties ?? [];
+            Add(line + "Count=" + items.Count);
+            var childCount = 0;
+            foreach (var item in items)
+            {
+                if (item.Tag is ObjectProperty arrayObject)
+                {
+                    var index = arrayObject.Value;
+                    var resolved = index.ResolvedObject;
+                    Add(pad + "    ARRAY_REF[" + childCount + "] Index=" + index.Index + " | " + DescribeResolved(resolved));
+                    if (depth < 1 && childCount < 24 && resolved?.TryLoad(out var child) == true)
+                        DumpObject(child, depth + 1, visited);
+                }
+                else
+                {
+                    Add(pad + "    ARRAY_ITEM[" + childCount + "] " + item.Name.Text + " | " + item.PropertyType.Text + " | " + SafeJson(item.Tag, 900));
+                }
+                childCount++;
+                if (childCount >= 80)
+                {
+                    Add(pad + "    ARRAY_ITEMS_TRUNCATED at 80");
+                    break;
+                }
+            }
+        }
+        else
+        {
+            Add(line + SafeJson(tag, 1800));
+        }
+    }
+}
+
+Add("SILVER PALACE TREASURE CHEST CELL PROBE");
+Add("======================================");
+Add("Excluded content directory: " + excludedVersion);
+Add("AES mappings loaded: " + keys.Length + " (values not printed)");
+Add("UTOCs discovered/registered: " + utocs.Length + "/" + registered);
+Add("UTOC registration errors: " + registerErrors.Count);
+Add("Initial VFS mounts: " + initialMounts);
+Add("VFS mounted by keys: " + mountedByKeys);
+Add("Mounted VFS: " + provider.MountedVfs.Count);
+Add("Unloaded VFS: " + provider.UnloadedVfs.Count);
+Add("Virtual files: " + provider.Files.Count);
+Add("");
+
+var mountedSources = provider.MountedVfs
+    .SelectMany(reader => reader.Files.Values
+        .Where(file => file.Path.Contains(cellId, StringComparison.OrdinalIgnoreCase))
+        .Select(file => new
+        {
+            Reader = reader,
+            File = file
+        }))
+    .ToArray();
+
+Add("CELL FILES BY CONTAINER");
+Add("-----------------------");
+foreach (var entry in mountedSources)
+    Add(entry.Reader.Name + " | ReadOrder=" + entry.Reader.ReadOrder + " | " + entry.File.Path + " | " + entry.File.Extension + " | " + entry.File.Size);
+Add("");
+
+var files = provider.Files.Values
+    .Where(file => file.Path.Contains(cellId, StringComparison.OrdinalIgnoreCase))
+    .OrderBy(file => file.Extension.Equals("umap", StringComparison.OrdinalIgnoreCase) ? 0 : 1)
+    .ThenBy(file => file.Path, StringComparer.OrdinalIgnoreCase)
+    .ToArray();
+
+if (files.Length == 0)
+{
+    Add("ERROR: target cell package not present in the mounted provider.");
+    Add("Files with cell token in mounted readers: " + mountedSources.Length);
+}
+else
+{
+    var chosen = files.FirstOrDefault(file => file.Extension.Equals("umap", StringComparison.OrdinalIgnoreCase)) ?? files[0];
+    Add("CHOSEN PACKAGE");
+    Add(chosen.Path + " | " + chosen.Extension + " | " + chosen.Size);
+    Add("");
+
+    try
+    {
+        var package = provider.LoadPackage(chosen);
+        var exports = package.GetExports().ToArray();
+        Add("PACKAGE SUMMARY");
+        Add("Name=" + package.Name);
+        Add("Imports=" + package.ImportMapLength);
+        Add("Exports=" + package.ExportMapLength);
+        Add("Materialized exports=" + exports.Length);
+        Add("");
+
+        var actors = exports
+            .Where(obj => obj.Properties.Any(prop => prop.Name.Text.Equals("RootComponent", StringComparison.OrdinalIgnoreCase)) ||
+                          obj.Properties.Any(prop => prop.Name.Text.Equals("SkeletalMeshComponent", StringComparison.OrdinalIgnoreCase)) ||
+                          obj.Properties.Any(prop => prop.Name.Text.Equals("StaticMeshComponent", StringComparison.OrdinalIgnoreCase)))
+            .ToArray();
+
+        Add("ACTOR-LIKE EXPORTS (" + actors.Length + ")");
+        Add("---------------------");
+        foreach (var actor in actors)
+        {
+            var className = actor.Class?.Name.Text ?? actor.ExportType;
+            var hasRoot = actor.Properties.Any(prop => prop.Name.Text.Equals("RootComponent", StringComparison.OrdinalIgnoreCase));
+            var isCandidate = Regex.IsMatch(actor.Name + " " + className, "(?i)treasure|chest|puzzle|poi|interact|safe|lock|door|key|clue|task|loot|container");
+            Add((isCandidate ? "[MATCH] " : "") + className + " | " + actor.Name + " | RootComponent=" + hasRoot + " | Props=" + actor.Properties.Count);
+        }
+        Add("");
+
+        var target = exports.FirstOrDefault(obj => obj.Name.Contains(actorToken, StringComparison.OrdinalIgnoreCase))
+                     ?? exports.FirstOrDefault(obj => obj.Name.Contains("TreasureChest", StringComparison.OrdinalIgnoreCase));
+        if (target is null)
+        {
+            Add("TARGET ACTOR NOT FOUND BY NAME TOKEN: " + actorToken);
+            Add("TREASURE/CHEST NAME MATCHES:");
+            foreach (var obj in exports.Where(obj => Regex.IsMatch(obj.Name + " " + (obj.Class?.Name.Text ?? ""), "(?i)treasure|chest")))
+                Add((obj.Class?.Name.Text ?? obj.ExportType) + " | " + obj.Name);
+        }
+        else
+        {
+            Add("TARGET ACTOR DETAIL");
+            Add("-------------------");
+            DumpObject(target, 0, new HashSet<string>(StringComparer.Ordinal));
+        }
+
+        Add("");
+        Add("OTHER GAMEPLAY-NAMED ACTOR DETAILS");
+        Add("----------------------------------");
+        var otherCandidates = actors
+            .Where(obj => obj != target && Regex.IsMatch(obj.Name + " " + (obj.Class?.Name.Text ?? ""), "(?i)treasure|chest|puzzle|poi|interact|safe|lock|door|key|clue|task|loot|container"))
+            .Take(20)
+            .ToArray();
+        if (otherCandidates.Length == 0) Add("(none found in the actor-like export set)");
+        foreach (var candidate in otherCandidates)
+        {
+            Add("");
+            DumpObject(candidate, 0, new HashSet<string>(StringComparer.Ordinal));
+        }
+
+        Add("");
+        Add("ALL EXPORTS WITH TREASURE/CHEST TOKENS");
+        Add("--------------------------------------");
+        foreach (var obj in exports.Where(obj => Regex.IsMatch(obj.Name + " " + (obj.Class?.Name.Text ?? ""), "(?i)treasure|chest")))
+            Add((obj.Class?.Name.Text ?? obj.ExportType) + " | " + obj.GetFullName(true, true) + " | Properties=" + obj.Properties.Count);
+    }
+    catch (Exception ex)
+    {
+        Add("PACKAGE LOAD ERROR: " + ex.GetType().Name + ": " + ex.Message);
+        Add(ex.StackTrace ?? "");
+    }
+}
+
+Add("");
+Add("UNLOADED CONTAINERS");
+foreach (var reader in provider.UnloadedVfs.OrderBy(reader => reader.Name, StringComparer.OrdinalIgnoreCase))
+    Add(reader.Name + " | GUID=" + reader.EncryptionKeyGuid + " | " + reader.Path);
+Add("");
+Add("REGISTER ERRORS (first 30)");
+foreach (var error in registerErrors.Take(30)) Add(error);
+Add("");
+Add("KEY SUBMISSION ERRORS (first 30; GUID only)");
+foreach (var error in keyErrors.Take(30)) Add(error);
+
+Directory.CreateDirectory(Path.GetDirectoryName(output)!);
+File.WriteAllText(output, string.Join(Environment.NewLine, lines) + Environment.NewLine, new UTF8Encoding(false));
+Console.WriteLine(string.Join(Environment.NewLine, lines));
+Console.WriteLine();
+Console.WriteLine("REPORT: " + output);
+
+try
+{
+    using var process = new System.Diagnostics.Process();
+    process.StartInfo = new System.Diagnostics.ProcessStartInfo("/usr/bin/pbcopy")
+    {
+        RedirectStandardInput = true,
+        UseShellExecute = false
+    };
+    process.Start();
+    process.StandardInput.Write(File.ReadAllText(output));
+    process.StandardInput.Close();
+    process.WaitForExit();
+    Console.WriteLine("REPORT COPIED TO CLIPBOARD");
+}
+catch
+{
+    Console.WriteLine("Clipboard copy unavailable");
+}
