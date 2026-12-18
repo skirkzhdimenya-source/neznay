@@ -584,3 +584,73 @@ Epic описывает панель Crypto, генерацию ключей и 
 3. Просканировать строки Mach-O на API и символы загрузки ключей: FPakPlatformFile, GetPakEncryptionKey, FEncryptionKeyManager, FKeyChain, CryptoKeys, DefaultCrypto и связанные идентификаторы.
 4. Сравнить защиту PAK с UTOC/UCAS контейнерами: форматы и key metadata там отдельные, не переносить выводы о PAK автоматически на IoStore.
 5. Только после этой инвентаризации решить, какой контейнер имеет смысл исследовать дальше.
+
+
+## 14. Сессия 8 — инвентаризация PAK и первые признаки IoStore
+
+### 14.1. Результаты PAK scan
+
+Скрипт просмотрел все .pak в каталоге paks. У крупных архивов получены одинаковые основные параметры защиты:
+
+| PAK | Размер | Индекс зашифрован | Key GUID |
+|---|---:|---:|---|
+| audioandmovie | 440 459 198 | 1 | нулевой |
+| project | 940 396 841 | 1 | нулевой |
+| tabledata | 104 139 406 | 1 | нулевой |
+| uijson | 6 603 733 | 1 | нулевой |
+| scriptrelease | 18 901 094 | 1 | нулевой |
+
+Для крупных PAK в footer указан compression slot Oodle.
+
+Ещё пять файлов с названиями chapter0, extern, hugin, logicres и munin имеют размер всего 365 байт. Скрипт нашёл в них похожие на PAK v11 footer поля, но IndexOffset=0 и IndexSize=112. Их нельзя трактовать как полноценные архивы с данными, пока не будет отдельно проверено, являются ли они пустыми/stub PAK или служебными companion-файлами к IoStore.
+
+Raw SHA-1 на диске не совпал с IndexHash ни у одного PAK. При bEncryptedIndex=1 это ожидаемо возможно, так как хэш относится к открытому индексу до AES-шифрования; raw ciphertext hash не является валидной проверкой целостности открытого индекса.
+
+### 14.2. Поиск конфигурации и key API
+
+- Поиск по выбранным .ini, .cfg, .json, .xml, .plist, .txt не нашёл строк с полями crypto/encryption/pak/aes/keyguid по заданным шаблонам. Это не полный поиск по любым бинарным или вложенным данным.
+- В строках основного Mach-O из набора имён FPakPlatformFile, GetPakEncryptionKey, FEncryptionKeyManager, FKeyChain, FNamedAESKey, CryptoKeys, DefaultCrypto, EncryptionKeyGuid, bEncryptedIndex, FAES найдено только FPakPlatformFile::Initialize и несколько несвязанных имён с подстрокой Faessy.
+- Это **не доказывает**, что механизм ключа отсутствует. Функции могли быть встроены/переименованы, имена могли не попасть в строки или ключевой путь может относиться к IoStore, а не PakFile.
+- Epic API подтверждает существование FPakPlatformFile::GetPakEncryptionKey(OutKey, InEncryptionKeyGuid) как helper для получения Pak encryption key: https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/PakFile/FPakPlatformFile/GetPakEncryptionKey?application_version=5.5.
+
+### 14.3. Первые признаки IoStore в UTOC
+
+Во всех проверенных .utoc в первых 16 байтах присутствует сигнатура:
+
+-==--==--==--==--==--==--==-
+
+Сразу после неё байт версии равен 7, а header size в поле по смещению 0x14 равен 0x90 (144 байта). Это соответствует распознанному формату IoStore TOC header version 7.
+
+Публичное описание структуры CUE4Parse/ReverseEngineering.wiki указывает, что:
+- UTOC magic находится по 0x00;
+- version — 0x10;
+- header size — 0x14;
+- ContainerId — 0x38;
+- EncryptionKeyGuid — 0x40;
+- ContainerFlags — 0x50.
+- Флаг Encrypted — бит 0x02 в ContainerFlags.
+
+Источник: https://reverseengineering.wiki/index.php/Format%3AUnreal_IoStore. Сверять с конкретной версией нужно по фактической структуре заголовка.
+
+Пока из предоставленного hex-вывода подтверждены magic, version 7 и header size 0x90. Поля ContainerId, EncryptionKeyGuid и ContainerFlags в коротком выводе не показаны; их значения ещё неизвестны и не должны угадываться.
+
+### 14.4. Текущий вывод
+
+- Все пять крупных PAK имеют зашифрованный индекс и нулевой GUID.
+- В проверенных текстовых конфигурациях не нашлось явных полей CryptoKeys.
+- Из конкретных key-related строк Mach-O найден только FPakPlatformFile::Initialize; конкретный getter/key manager не обнаружен по этим именам.
+- .utoc явно принадлежат формату Unreal IoStore version 7. Следующий приоритет — прочитать их EncryptionKeyGuid и ContainerFlags. IoStore может использовать другой ключ/путь, чем PAK.
+- Не следует пока искать один универсальный ключ на все контейнеры: PAK и IoStore имеют отдельные настройки и идентификаторы.
+
+### 14.5. Следующая проверка
+
+Разобрать заголовки всех UTOC строго по смещениям:
+- 0x10 version (byte);
+- 0x14 header size (uint32);
+- 0x18 entry count;
+- 0x1C compressed-block count;
+- 0x38 container ID;
+- 0x40 encryption key GUID (16 bytes);
+- 0x50 container flags (byte).
+
+Для каждого UTOC вывести только метаданные контейнера и булевы биты Compressed/Encrypted/Signed/Indexed. Не выводить содержимое UCAS и не пытаться расшифровывать его до понимания флагов.
