@@ -2221,3 +2221,18 @@ Fingerprint — короткий префикс SHA-256 candidate key, не са
 ### 41.2. Следующий шаг
 
 Сначала извлечь первые package error и типы/сообщения исключений из `/tmp/SilverPalace_MapPackageExports.txt`. По фактическому сообщению определить, является ли проблема путём/именем пакета, чтением IoStore payload, сериализацией unversioned properties, отсутствующими mappings или иным несовпадением CUE4Parse. Не менять массовый парсер до получения диагностики.
+### 41.3. Установлена причина Invalid bool value (13)
+
+Сверена реализация CUE4Parse upstream:
+- В `EGame.cs` существует отдельное значение `GAME_SilverPalace = GAME_UE5_4 + 3`.
+- В `FIoContainerHeader.cs` перед чтением SoftPackageReferences для `GAME_SilverPalace` выполняется `Ar.Position += 8`.
+- Программа использовала `new VersionContainer(EGame.GAME_UE5_4)`, поэтому специальный 8-байтовый пропуск не выполнялся.
+- Это согласуется с одинаковым `ParserException: Invalid bool value (13)` во всех 158 пакетах и контекстом `FByteArchive Info: ContainerHeader | Pos:170624 Length:170632`.
+
+Вывод: первичная причина — неверно выбран game profile для CUE4Parse, а не 158 повреждённых UMAP.
+
+Исходники:
+- `https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/UE4/Versions/EGame.cs`
+- `https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/UE4/IO/Objects/FIoContainerHeader.cs`
+
+Следующая проверка: использовать `EGame.GAME_SilverPalace` и сначала загрузить только `SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main.umap`, вывести exports и полный stack trace в случае ошибки. После успешной проверки повторить инвентаризацию остальных map packages.
