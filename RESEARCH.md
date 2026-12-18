@@ -5701,3 +5701,68 @@ Raw bytes: `55 71 3D 0A 47 9F 02 41 AA 9A 82 AB 3F 7A E2 40 7D 5A 77 28 F2 74 DF
 В IDA исследовать xrefs к глобальному указателю GameEngine (ранее найденный `qword_10D57B620`; IDA EA `0x10D57B620`) и найти функции, читающие offsets `+0x14B8`, `+0x10D0`, GameInstance `+0x38`, LocalPlayer `+0x30`. Сопоставить вызовы с `GetWorld_FromContextObject` и `GameplayStatics_GetPlayerController_Lookup`. Отдельно оценить безопасный способ получать live memory без нового core dump и без LLDB attach; не предполагать, что core VA можно использовать как live VA в новом процессе.
 
 Новый core не создавался; память игры не изменялась. LLDB использовался только для чтения существующего core offline.
+
+## 132. Full GameEngine xref report: correct offset filtering and WorldContext call paths
+
+### 132.1. Full report retrieved from GitHub
+
+Пользователь предоставил полный файл `sp_engine_field_xrefs.txt` из репозитория. Файл содержит около 2.5 млн символов и 57 079 строк; SHA blob: `21cf72f269be82a3166abb705ed8fb262abeabc3`. Это полный файл, в отличие от предыдущего короткого `j.txt`, который был обрезан по лимиту вывода.
+
+Основные данные:
+- `qword_10D57B620`: 2 987 xref entries.
+- 1 197 уникальных функций встречаются в REF-блоках этих xrefs.
+- Report script сообщил 1 381 unique functions в совокупном наборе global xrefs + найденных offset matches; это не количество xref-функций отдельно.
+
+### 132.2. Correction: literal displacement filters were noisy
+
+Предыдущий скрипт искал substring `14b8` / `10d0` в тексте всех operand strings. Поэтому:
+- Напечатанные `950` matches для `0x14B8` не означают 950 обращений к полю. При точной проверке memory operand `[#0x14B8]` найдено только 11 инструкций.
+- Эти 11 инструкций находятся в 11 функциях в диапазоне `0x100EC76E8`–`0x100EDFFF8`; ни одна из этих 11 функций не найдена среди функций, имеющих REF-блоки на `qword_10D57B620`. Поэтому нельзя связывать эти обращения с GameEngine+0x14B8.
+- Вывод `526254` совпадений для `0x10D0` также ложный из-за substring matching. При точной фильтрации было только 6 строк с `#0x10D0`, и это обращения к stack locals по шаблону `[SP,#0x10D0+var_...]`, а не поля объекта GameEngine.
+- Следовательно, этот полный report пока не подтверждает статическое чтение GameEngine offsets `+0x14B8` или `+0x10D0`.
+
+### 132.3. Confirmed callers pass the GameEngine global into GetWorld_FromContextObject
+
+Xref contexts показывают, что несколько функций загружают `qword_10D57B620` и передают его первым аргументом в уже идентифицированный `GetWorld_FromContextObject` (`0x1047A5700`). Например:
+
+- `sub_103FA05B4`:
+  - Загружает `qword_10D57B620` в `X0`.
+  - Перемещает исходный аргумент контекста в `X1`.
+  - Устанавливает `W2 = 1`.
+  - Вызывает `GetWorld_FromContextObject`.
+  - При успехе читает поле результата `+0x2B0`.
+- `sub_103FA2818`: загружает global GameEngine, устанавливает `W2 = 1`, вызывает `GetWorld_FromContextObject`, затем передаёт возвращённый объект в `sub_10482FCC8`.
+- `sub_103FA4DB0`: аналогично вызывает `GetWorld_FromContextObject`, затем читает результат `+0x230`.
+- Также аналогичный вызов виден в `sub_103FA6248` и `sub_103FA9744`.
+
+Эти callers подтверждают, что global GameEngine используется как WorldContextObject для стандартного world-context helper. Это статическая связь между global и helper; конкретный возвращаемый UWorld в snapshot подтверждается отдельно ранее выполненными runtime цепочками §§129–131.
+
+### 132.4. Separate Engine helper candidate
+
+В ряде функций из диапазона `0x1047A...` виден отдельный вызов `sub_1047876E8` с аргументами:
+- `X0 = qword_10D57B620` (GameEngine);
+- `W1 = 0`.
+
+Примеры callers:
+- `sub_1047A2584`;
+- `sub_1047A5ED8`;
+- `sub_1047A5F80`;
+- `sub_1047A6064`;
+- `sub_1047A700C`;
+- `sub_1047A7300`;
+- `sub_1047A8290`;
+- `sub_1047AD7FC`.
+
+После возврата разные callers читают поля результата, в том числе `+0x208`, или пару `+0x210/+0x218`, похожую на TArray header. Вызов helper с GEngine и index 0 выглядит перспективным маршрутом к default/first world context, но назначение и тип возвращаемого объекта пока не доказаны. Не называть `sub_1047876E8` GetWorld или WorldContext accessor до декомпиляции и проверки его caller/callee graph.
+
+### 132.5. Next focused IDA step
+
+Не повторять широкое сканирование всего executable image. Адресно декомпилировать:
+- `sub_1047876E8` (candidate helper);
+- callers `sub_1047A2584`, `sub_1047A5F80`, `sub_1047A6064`, `sub_1047A7300`, `sub_1047A8290`;
+- representative direct wrapper `sub_103FA05B4`;
+- previously identified `GetWorld_FromContextObject` (`0x1047A5700`).
+
+Сравнить arguments, return value usage, offsets `+0x208`, `+0x210`, `+0x218`, и выяснить, является ли возвращаемый объект `FWorldContext`, `UWorld` или другой context wrapper. Все новые имена до подтверждения должны иметь префикс `HYP_`.
+
+Новый core не создавался; чтение отчёта было offline. В этом шаге не было live attach, изменения памяти игры или инъекции.
