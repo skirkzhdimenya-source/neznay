@@ -260,3 +260,28 @@ Next action: fetch the latest `Program.cs` by its exact commit URL, remove the o
 
 
 The user's next build caught one API mismatch: `IoPackage` does not expose `GetExport(int)` as a concrete class member, although the pinned CUE4Parse `IPackage` interface provides that accessor. The probe now calls `((IPackage) importedPackage).GetExport(exportIndex)` after the import package was loaded. The correction is committed and fetched back from GitHub; this specific build has not yet been rerun on macOS.
+
+
+## 15. Correct the package-store lookup to use the source IoStore container
+
+The user's macOS run of the previous revision built successfully and confirmed the target cell and chest component again. It still did not resolve the mesh import. The report ended with:
+
+`ImportedPackageLoadError=ParserException: Invalid bool value (1799253300)`
+
+The failure occurred before the report could print `SourceImportedPackageCount`, `ImportedPackageId`, or a candidate file path. Therefore the error was in the package-store lookup path, not evidence that the chest mesh itself is corrupt.
+
+Code review of the exact pinned CUE4Parse source (`a7e32148`) identified the unsafe lookup: the probe called `provider.TryFindStoreEntry(FPackageId.FromName(package.Name))`. That method iterates all mounted IoStore readers and accesses each reader's lazy `ContainerHeader` until it finds the package ID. This is unnecessary for a package already loaded from a known `FIoStoreEntry`, and can touch unrelated container headers or a conflicting entry from another mounted patch. The CUE4Parse package loader itself is given the source file's own `IoStoreReader.ContainerHeader`.
+
+Updated `tools/map_asset_inventory/chest_probe/Program.cs` to:
+- obtain `sourceIoEntry.IoStoreReader.ContainerHeader` from the exact selected cell file;
+- locate the cell's package ID in that container's `PackageIds` / `StoreEntries` arrays (or the optional-segment arrays when applicable);
+- read the requested `ImportedPackages[ImportedPackageIndex]` value from that exact store entry;
+- search all mounted `IoStoreReader.PackageIdIndex` dictionaries for candidate files with the imported package ID;
+- try candidates in descending `ReadOrder`, loading each through its own `GameFile` entry so CUE4Parse uses that candidate's own container header;
+- compare each candidate's export map with `ImportedPublicExportHash`, and report candidate-specific failures instead of aborting the whole resolution attempt.
+
+This also avoids relying on the provider-wide package-ID index for the target dependency, which can be ambiguous when several patch containers contain the same package ID. The pinned source confirms that `FIoStoreEntry.IoStoreReader`, `IoStoreReader.ContainerHeader`, `IoStoreReader.PackageIdIndex`, and `FFilePackageStoreEntry.ImportedPackages` are accessible APIs.
+
+The `.33` exclusion remains unchanged. The new probe code, README explanation, and this journal entry have been committed and fetched back for verification. The new revision has not yet been compiled or run on macOS; no mesh package name or export has been claimed.
+
+Next action: run the revised focused probe and inspect `SourceContainer`, `SourceStoreEntryIndex`, `ImportedPackageId`, `ImportedPackageCandidates`, and any `MATCHED_EXPORT` line. Continue only with the package candidate(s) and export hash shown by that run.
