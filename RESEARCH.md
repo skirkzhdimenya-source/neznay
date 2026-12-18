@@ -2963,3 +2963,60 @@ CUE4Parse прошёл все cell packages, для которых в этих �
 5. найти ссылки на соседние Door actors и определить, какой именно объект закрывается.
 
 После проверки триггеров перейти к BP_InteractiveWaterSurface_A01_C и затем расширить Actor inventory на остальные gameplay-oriented Grid. Никаких изменений игровых файлов и нового memory dump не делалось.
+
+## 59. Глубокий осмотр экземпляров BP_CloseDoorTrigger_C
+
+### 59.1. Подтверждённые общие свойства
+
+Пользователь передал полный вывод /tmp/SilverPalace_CloseDoorTrigger_Details.txt для всех 12 найденных экземпляров в SewerEntrance.
+
+Во всех 12 экземплярах:
+- экспорт сериализован как базовый UObject;
+- actor.Class, имя класса и Super на текущем уровне CUE4Parse не разрешились (null);
+- bEnable = false;
+- есть SceneRootComponent, MeshCollisionComponent, DirectionVisComponent, TransitionBoxCollisionComponent и RootComponent;
+- у части экземпляров есть массив Tags с одним NameProperty, но само значение ещё не извлечено.
+
+bEnable=false — значение сериализованного состояния карты. Нельзя заключать, что триггер отключён во время игрового сеанса: игровой код может менять его в runtime.
+
+### 59.2. Компонентная структура
+
+- SceneRootComponent обычно является корнем.
+- MeshCollisionComponent — StaticMeshComponent, прикреплён к SceneRootComponent.
+- DirectionVisComponent фактически имеет object name MainLightDirectionVisComponent, type SceneComponent, также прикреплён к корню.
+- TransitionBoxCollisionComponent — BoxComponent, прикреплён к корню; его transform даёт полезные координаты области перехода.
+
+### 59.3. Координаты нескольких TransitionBoxCollisionComponent
+
+В выводе CUE4Parse GetComponentTransform().Translation получены следующие значения (сантиметры):
+- cell 0BN9LP9MIV6VZ4AHJKW35MQHC: X=108693.016, Y=33172.281, Z=31516.879;
+- cell 25NGRNR1UZF1B2S87K3B34LN4: X=56977.527, Y=99112.906, Z=31589.967;
+- cell 6535YLTDNEQ72D8S4Y7QETEOP: X=157733.979, Y=44430.882, Z=31116.191;
+- cell 7OJ51SQPIZFHLOWKETO8K548R: X=164283.516, Y=19505.219, Z=30087.140;
+- cell CH78Q3T5BNAO2QQZA17CP6PV1: X=157637.344, Y=30577.744, Z=30927.258;
+- cell DDKT2PJUF9SHSQGAB4OPQE0Q5: X=109286.928, Y=87125.022, Z=31712.820.
+
+Некоторые экземпляры имеют корневые/компонентные координаты около (0,0,0) или отрицательное Z, в то время как их TransitionBoxCollisionComponent хранит large offset и даёт world-like coordinate. Поэтому для пространственной карты нужно использовать transform конкретной BoxComponent, а не только RootComponent. Полная интерпретация этих transform всё ещё нуждается в проверке на соседних объектах.
+
+### 59.4. Ограничения текущего чтения
+
+CUE4Parse не восстановил class metadata для actor exports: Class=null, несмотря на узнаваемое object name BP_CloseDoorTrigger_C... и распарсенные свойства. Это препятствует чтению Blueprint-specific наследования и логики. Не считать ExportType=UObject реальным классом актора — это fallback-представление парсера.
+
+Ещё не извлечены:
+- raw FExportMapEntry.ClassIndex, SuperIndex, TemplateIndex и результат разрешения этих индексов;
+- фактическое содержимое массива Tags;
+- значения StaticMesh у MeshCollisionComponent;
+- BoxExtent и collision settings TransitionBoxCollisionComponent;
+- полные component tags / attach data;
+- соседние Door actors и object references.
+
+### 59.5. Следующий шаг
+
+Провести более глубокий CUE4Parse probe на этих 12 trigger actors:
+1. получить из IoPackage.ExportMap raw ClassIndex, SuperIndex, TemplateIndex и результат IoPackage.ResolveObjectIndex;
+2. распарсить Tags как FName[];
+3. у MeshCollisionComponent прочитать StaticMesh reference и collision-related properties;
+4. у TransitionBoxCollisionComponent прочитать BoxExtent, CollisionProfileName, CollisionEnabled, relative/world transform;
+5. вывести ComponentTags и AttachParent для всех связанных компонентов.
+
+Не делать вывод о назначении триггера до установления Blueprint class / связанных объектов. Новый dump не создавался; игровые файлы не изменялись.
