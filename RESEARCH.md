@@ -162,3 +162,22 @@ Reader обновляет данные примерно каждые 200 ms; HUD
 ---
 
 Подробная последовательность старых экспериментов, промежуточных ошибок и исправлений удалена из текущего справочника. Git-история репозитория сохраняет предыдущие версии RESEARCH.md.
+
+## 11. Focused review of the existing actor inventory prepared
+
+Added tools/map_asset_inventory/ReviewActorInventory.py to classify the already extracted Actors.csv without repeating CUE4Parse archive registration or package loading.
+
+The helper:
+- detects likely CSV columns from the header and prints the chosen mapping;
+- ranks candidate rows using actor class, object name, actor label, package path, property names and component names;
+- retains grid, cell, package and XYZ fields in the output CSV;
+- excludes obvious technical actor classes unless stronger gameplay-specific signals are present;
+- saves a ranked shortlist and a text report, and copies the report to the macOS clipboard when pbcopy is available.
+
+Expected input is the existing /tmp/SilverPalace_MainMiddleNear/Actors.csv. Outputs:
+- /tmp/SilverPalace_MainMiddleNear/ReviewActors/GameplayActorShortlist.csv
+- /tmp/SilverPalace_MainMiddleNear/ReviewActors/ReviewActors_Report.txt
+
+The helper and revised README were committed and fetched back from GitHub to verify their contents. The helper has not yet been run against the user's local CSV, so no new actor classification result is claimed.
+
+Next action: run ReviewActorInventory.py against the existing actor CSV and review the report's detected columns, candidate classes and top candidate instances. Then choose one concrete Blueprint class/package for a focused CUE4Parse property/component extraction. Do not start another broad archive or memory scan for this review.
