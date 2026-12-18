@@ -4800,3 +4800,31 @@ RootComponent +0x210 -> 24-byte location result
 ```
 
 Next inspect `sub_104189CAC`, `sub_103F82C84`, `sub_10443DA1C`, and the exact xref address `0x10B895688` (including its segment and surrounding qwords). The objective is to decode the owner/type information for the `LocalPlayerController` and `LocalPlayer` metadata entries. Continue static analysis only; do not attach LLDB or create another process dump.
+
+## 107. LocalPlayerController metadata type points to /Game/PlayerController
+
+The user shared `SilverPalace_IDA_PlayerController7.txt`. This provides a stronger type-level link for the reflected name `LocalPlayerController`, and corrects the address typo in the earlier report. No IDA renames were made.
+
+### 107.1. LocalPlayer class registration details
+
+`sub_104189CAC` is the lazy class accessor/registration routine for Engine class `/LocalPlayer`. It passes object size `0x2B0` (688 bytes), alignment `8`, and the previously studied initialization callbacks to `sub_1012849E4`. Its callback sequence includes `sub_104189C14`, `sub_104189C20`, and `sub_104189CA8`. This reconfirms the LocalPlayer class size; the initializer `sub_10418A25C` still does not expose a direct `+0x30` field declaration.
+
+### 107.2. LocalPlayerController type metadata
+
+Two metadata records contain the string `LocalPlayerController`:
+- At `0x10BB82248`, the class-resolver pointer at `+0x38` from the name is `sub_10443DA1C`.
+- At `0x10B895688`, the class-resolver pointer at `+0x38` from the name is also `sub_10443DA1C`.
+
+`sub_10443DA1C` lazily registers game class `/Game/PlayerController`, with reported object size `0x858` and alignment `8`. Under the recurring reflected-metadata record layout, this is strong evidence that the `LocalPlayerController` property/entry is typed as `/Game/PlayerController`. It does not by itself identify the owning class or prove that this entry is specifically the storage field at `LocalPlayer +0x30`.
+
+The nearby `sub_103F82C84` accessor registers Engine class `/LocalPlayerSaveGame` (size `0x58`, alignment `8`) and occurs elsewhere in this metadata region. Do not mistake that class accessor for the `LocalPlayerController` entry's type: the relevant resolver at the name record's `+0x38) position is `sub_10443DA1C`.
+
+### 107.3. Corrected xref address
+
+The exact second string xref is `0x10B895688` (in `__const`). The earlier report's `0x10BB895688` was an address transcription error; that alternative range is not loaded. The exact record also has a resolver pointer `sub_10443DA1C` at `0x10B8956C0`.
+
+### 107.4. Updated confidence and next step
+
+The route `LocalPlayerSaveGame +0x28 -> LocalPlayer -> LocalPlayer +0x30` returning from the reflected `GetLocalPlayerController` implementation, together with the separate `LocalPlayerController` metadata entries typed through `/Game/PlayerController`, makes `LocalPlayer +0x30 -> /Game/PlayerController` a stronger, high-confidence hypothesis. It is still not a direct proof that the returned qword from `LocalPlayer +0x30` itself passes the `/Game/PlayerController` class check, nor that the matching metadata entry declares that exact offset.
+
+Next inspect the remaining `LocalPlayerController` xref at `0x10BB82890` and the adjacent `sub_103F82C84` reference at `0x10BB82940`, including their parent/owner metadata and neighboring records. Keep static analysis only; no LLDB attach and no new process dump.
