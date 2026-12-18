@@ -95,16 +95,22 @@ The scanner uses NumPy and PyCryptodome. Keep these dependencies isolated from s
 
 Use the same `.venv-map-probe/bin/python` command for repeat runs. Do not install packages into IDA's embedded Python.
 
-## Search the complete existing core for only the five current map GUIDs
+## Fresh current-build core capture required before searching .33 map GUIDs
 
-The first targeted pass searched only the previously known 64-MiB key cluster and found no candidates for the five .33 map GUIDs. This does not justify another generic multi-key scan. The follow-up helper searches the existing 11.7-GB core sequentially, read-only, for only the five exact FGuid byte sequences immediately followed by 32 bytes. It does not enumerate arbitrary AES-like values or create a new dump.
+The old `~/sp.multikey.core` was captured while the game was still on `1.0.0.31`. It must not be used to search for keys belonging to the five new `1.0.0.33` map-patch containers. The earlier no-candidate result from the old 64-MiB scan is not evidence that the .33 keys are absent.
 
-Use the already-created isolated Python environment:
+Capture a new core only after the current game is open in the 1.0.0.33 world and the process has open files from the exact `Normal-1.0.0.33-001` directory:
+
+    cd ~/SilverPalaceMapInventory
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/CaptureCurrent33Core.sh" -o CaptureCurrent33Core.sh
+    bash CaptureCurrent33Core.sh
+
+The capture script performs preflight checks before deleting the old core: exactly one game process must exist, the process must have visible open files under the .33 content root, LLDB must be available, and projected free disk space must be sufficient. It then uses LLDB `process save-core`, detaches, verifies that the output is a nonempty Mach-O file, fixes local file ownership/permissions, and writes `/tmp/SilverPalace_Current33_CoreCapture.txt` as evidence. If preflight fails, the old core is left intact.
+
+Only after the new core and metadata file exist may the targeted full-dump scanner be run:
 
     cd ~/SilverPalaceMapInventory
     curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/ProbeCurrent33MapKeysFullDump.py" -o ProbeCurrent33MapKeysFullDump.py
     .venv-map-probe/bin/python ProbeCurrent33MapKeysFullDump.py
 
-The scan opens `~/sp.multikey.core` read-only and requires the previously validated exact file size. It searches only the five current map GUIDs, applies the existing encrypted Directory Index first-block check to the 32 bytes after each GUID, and stages passing candidates under separate candidate-only Keychain services. It writes no key bytes to disk or terminal.
-
-If the manifest contains candidates, validate them against their exact UTOC using the existing `key_validator` instructions above. A key is not confirmed just because its adjacent bytes pass the first-block check.
+The scanner checks the capture metadata version, exact core path and byte size, and confirms that the capture metadata lists open files under the .33 content root. It then reads the new core sequentially and searches only the five target GUIDs. Any passing candidate still requires isolated CUE4Parse validation against the exact UTOC.
