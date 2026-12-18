@@ -322,3 +322,12 @@ Next action: build the updated probe, then run it once. Inspect `PackageIdIndexC
 
 
 Implementation refinement: the raw-TOC fallback now ignores `FIoStoreEntry.IsOptionalSegmentPackage` chunks and records `IgnoredOptionalSegmentChunks` separately. The import is being resolved against the base package export, so trying optional-segment chunks as independent base package candidates would be misleading. The README documents this filter. This final refinement is committed; the whole fallback is still pending a local build and run.
+
+
+## 18. Fix List.Length compile error in raw-TOC candidate scan
+
+The user's build of the raw-TOC fallback revision failed with CS1061 at `Program.cs:338`: `targetCandidates` is a `List<(IoStoreReader Reader, GameFile File, string Discovery, int TocEntryIndex)>`, but the truncation diagnostic still used `targetCandidates.Length`. All other references in the new candidate block already used `.Count`.
+
+Changed the remaining check to `targetCandidates.Count > 20`. Fetched the updated `Program.cs` back from GitHub and inspected every `targetCandidates` use: there are no remaining `.Length` or `.LongLength` accesses, and all list-count checks use `.Count`. The raw-TOC scan, `ExportBundleData` filter and optional-segment exclusion are unchanged.
+
+Updated README to note the corrected collection API. Program and README are committed and verified. The user's latest build has not yet been rerun; next action is compile only, then run only after a successful build.
