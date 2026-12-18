@@ -2236,3 +2236,24 @@ Fingerprint — короткий префикс SHA-256 candidate key, не са
 - `https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/UE4/IO/Objects/FIoContainerHeader.cs`
 
 Следующая проверка: использовать `EGame.GAME_SilverPalace` и сначала загрузить только `SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main.umap`, вывести exports и полный stack trace в случае ошибки. После успешной проверки повторить инвентаризацию остальных map packages.
+### 41.4. Следующая блокировка — GlobalData и global.utoc
+
+После перехода на `EGame.GAME_SilverPalace` предыдущая ошибка заголовка исчезла, все 10 игровых VFS смонтированы, но `provider.LoadPackage(SP_OW_Main.umap)` теперь выдаёт:
+`ParserException: Found IoStore Package but global data is missing, can't serialize`.
+
+Проверен upstream CUE4Parse:
+- `IoPackage.cs` в конструкторе требует `provider.GlobalData` и бросает указанное исключение, если значение null (line 100 в просмотренной версии).
+- `AbstractVfsFileProvider.VerifyGlobalData` создаёт `IoGlobalData` только для IoStoreReader с именем `global.utoc` или `global_console_win.utoc`.
+- `Mount()` вызывает `VerifyGlobalData(reader)` для всех зарегистрированных unloaded readers.
+- `SubmitKeysAsync` вызывает `VerifyGlobalData` только для readers, чьи EncryptionKeyGuid совпадает с одним из поданных GUID. Нулевой/нешифрованный global reader не попадёт в эту выборку автоматически.
+- `DefaultFileProvider.Initialize` сканирует только предоставленную папку (в тесте: `Normal-1.0.0.1-005`) с SearchOption.TopDirectoryOnly. До этого в ней регистрировались ровно 10 VFS — пять игровых `.pak/.utoc` пар; global container там не фигурировал.
+
+В ранних сессиях отдельно подтверждён `global.utoc/global.ucas`: один ScriptObjects chunk, global.utoc flags 0x00, zero key GUID, `global.utoc` около 1 055 байт и `global.ucas` около 4 647 008 байт. Точный локальный каталог в журнале не сохранился.
+
+Следующий шаг:
+1. Найти фактический локальный путь к `global.utoc` и `global.ucas` в app container / PlayCover app bundle.
+2. Добавить global.utoc в provider через `RegisterVfs(path)` (с соответствующим `.ucas` рядом, который IoStoreReader открывает по имени) или зарегистрировать содержащую каталог дополнительную директорию.
+3. Вызвать `provider.Mount()` до SubmitKey; проверить, что `provider.GlobalData != null`.
+4. Затем подать пять GUID-ключей и повторить загрузку только `SP_OW_Main.umap`.
+
+Не переизвлекать ScriptObjects chunk вручную: CUE4Parse уже умеет собрать IoGlobalData напрямую из global.utoc/global.ucas. Не создавать новый memory dump.
