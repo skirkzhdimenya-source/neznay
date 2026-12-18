@@ -1960,3 +1960,56 @@ CRI ADX — аудиоформат/аудиотехнология CRI Middleware
 2. Найти и проанализировать `LogIoStore` и `LogPakFile` string references, чтобы выявить initialization/error paths для encrypted containers.
 3. Исследовать ASCII/UTF-16 строки `AES-256`, `AES256`, `FAES` в __TEXT и определить их владельцев по Xrefs; не считать их связанными с контейнерами, пока не найдена цепочка вызовов.
 4. Проверить, передаёт ли приложение ключ в IoStore/Pak loader через callback/config/keychain, или ключовой путь встроен/обфусцирован.
+
+## 34. Сессия 28 — успешная расшифровка Directory Index карты SP_OW_Main
+
+### 34.1. Кандидат AES-256 успешно прошёл структурную проверку
+
+Пользователь получил 32-байтовый candidate key из дампа процесса и применил его к IoStore TOC:
+`pakchunk10-mapswpsp_ow_main_a_to_m-iosclient.utoc`
+
+Проверенный заголовок:
+- TOC version = 7;
+- ContainerFlags = 0x0B (Compressed + Encrypted + Indexed, без Signed);
+- EntryCount = 3 850;
+- CompressedBlockCount = 23 733;
+- DirectoryIndexSize = 181 536 байт, кратен 16.
+
+После AES-ECB decrypt Directory Index парсер прочитал:
+- MountPoint: `../../../SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/`;
+- DirectoryEntries = 1;
+- FileEntries = 3 849;
+- StringTable entries = 3 849;
+- все 3 849 file-name indices корректны;
+- все 3 849 UserData references находятся в диапазоне ChunkIds;
+- после сериализованных данных осталось 8 байт.
+
+MountPoint и согласованные размеры таблиц/индексов представляют очень сильное подтверждение, что candidate key подходит к encrypted Directory Index именно этого TOC. Финальная верификация структуры должна дополнительно пройти linked traversal директорий/файлов по `FirstChildEntry`, `NextSiblingEntry`, `FirstFileEntry`, `NextFileEntry`, как это делает CUE4Parse.
+
+Структура подтверждается CUE4Parse `IoStoreReader.ProcessIndex`: после decrypt reader последовательно читает FString MountPoint, массивы FIoDirectoryIndexEntry и FIoFileIndexEntry, затем FString string table, а далее строит пути через linked entries. Источник: https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/UE4/IO/IoStoreReader.cs (ProcessIndex / ReadIndex).
+
+### 34.2. Что это означает для поиска объектов карты
+
+MountPoint прямо указывает на generated World Partition content карты `SP_OW_Main`. Это первая непосредственная связь с level/map content, а не только с классами runtime.
+
+FileEntries содержат 3 849 hashed resource names с расширениями вроде `.umap` и `.ubulk`. Имена случайно выглядят сгенерированными/переименованными, поэтому название карты или puzzle ID пока нельзя извлечь простым чтением имён.
+
+Прежний фильтр `map|puzzle|poi|...` дал 3 330 совпадений, но его `map` совпадает с расширением `.umap`. Это число нельзя трактовать как число puzzles/POIs. Требуется отдельная статистика расширений и извлечение внутренних package/object names.
+
+### 34.3. Границы текущего подтверждения
+
+- Подтверждена расшифровка Directory Index данного `pakchunk10-mapswpsp_ow_main_a_to_m` TOC; это ещё не доказывает автоматически, что тот же ключ подходит всем контейнерам игры.
+- Сами payload blocks в парном UCAS ещё не извлекались и не декомпрессировались.
+- Наличие `.umap` в списке говорит о map package resources, но не раскрывает координаты акторов или идентификаторы puzzle.
+- 8 trailing bytes за последней разобранной структурой пока не классифицированы; проверить их значения и сопоставить с padding/serialisation details, не считать ошибкой автоматически.
+
+### 34.4. Следующий шаг
+
+Создать строгий инвентаризатор расшифрованного Directory Index, который:
+1. Полностью проходит directory/file linked lists и проверяет, что каждый file entry посещён ровно один раз.
+2. Строит полный Virtual Path = MountPoint + directory path + filename.
+3. Считает расширения `.umap`, `.ubulk`, `.uasset`, `.uexp` и прочие отдельно.
+4. Для каждой записи сохраняет `UserData`, соответствующий FIoChunkId (ID/index/type), offset/length и диапазон compression blocks.
+5. Сохраняет CSV/JSON без вывода AES key.
+
+После проверки реального UCAS можно перейти к чтению map package payloads и извлечению внутренних FNames / actor exports / World Partition metadata для поиска puzzle, safe, chest, POI и координат.
