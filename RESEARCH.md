@@ -6398,3 +6398,28 @@ This is an environment/dependency error only:
 Updated `tools/map_asset_inventory/README.md` with an isolated Python 3.11 virtual-environment setup using NumPy and PyCryptodome. This avoids changing system Python or IDA's embedded Python. The README change was committed and fetched back from GitHub to verify it.
 
 Next action: create `~/SilverPalaceMapInventory/.venv-map-probe`, install `numpy` and `pycryptodome` inside it, then rerun the exact current-map probe with that environment's Python. The scanner must not be described as having found or failed to find keys until it completes.
+
+## 148. Five current map GUIDs not found in the prior 64-MiB key cluster
+
+### 148.1. Completed bounded scan
+
+The user completed `ProbeCurrent33MapKeys.py` using the isolated Python environment. It confirmed the existing core size (11,733,532,672 bytes), derived exactly one previously scanned 64-MiB block from the earlier scanner report, and searched that block for the five current .33 map keys using:
+- the expected FGuid word byte order;
+- the exact 16-byte target GUID immediately before a 32-byte key candidate;
+- the encrypted Directory Index first-block plausibility check.
+
+Result: zero candidates for all five target GUIDs. This is a bounded negative result for that one 64-MiB memory region only. It does not show that the keys are absent from the remainder of the core dump.
+
+### 148.2. Narrow full-dump follow-up prepared
+
+Added `tools/map_asset_inventory/ProbeCurrent33MapKeysFullDump.py`. Instead of another general AES candidate scan, this helper reads the existing `~/sp.multikey.core` sequentially in 64-MiB chunks, read-only, and searches only the five exact target FGuid byte patterns immediately followed by 32 bytes. It checks every such value against the corresponding UTOC Directory Index first block and stages only passing candidates under candidate-only Keychain service names. It does not create, truncate, or modify the dump, does not scan for arbitrary keys, and does not print or write AES bytes.
+
+The helper rechecks the exact expected dump size before starting. Its manifest contains only GUID, container path, fingerprint, offset, source, adjacency status, and Keychain service. Candidate values still require isolated CUE4Parse exact-UTOC validation using `key_validator/` before they can be promoted to the active Keychain service.
+
+The helper and README instructions have been committed and fetched back from GitHub to verify the contents. It has not yet been run on the user's Mac.
+
+### 148.3. Next step
+
+Run `ProbeCurrent33MapKeysFullDump.py` with the existing `.venv-map-probe` Python environment. If it finds candidates, run the isolated validator. If it finds none, the retained 08:40 core snapshot does not contain any key values in the confirmed GUID-adjacent record layout for these five current UTOCs. In that case, the next investigation should establish whether the game process had loaded these .33 containers by 08:40 and, only if needed, plan a new live read/dump after the target map content is loaded. Do not silently repeat generic full-memory scans.
+
+No new dump was created. No AES values were added to `AES_Key.txt`.
