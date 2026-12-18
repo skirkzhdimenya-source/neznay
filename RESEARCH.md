@@ -4934,3 +4934,40 @@ The already established coordinate suffix remains `PlayerController +0x2D0 -> Pa
 ### 110.5. Next bounded step
 
 Inspect `sub_103F8419C` and `sub_103F84088), including their callers and any references to `sub_103F85630). Determine whether the SaveGame creation/load path assigns `OwningPlayer` and how it selects or validates the save slot. Continue static analysis only; no LLDB attach and no new process dump.
+
+## 111. SaveGame class validation and virtual dispatch; OwningPlayer setter not yet traced
+
+The user shared `SilverPalace_IDA_PlayerController11.txt`. This report clarifies the next stage of the SaveGame path, but it does not show a direct assignment to `OwningPlayer` or a direct call to its setter. No IDA renames were made.
+
+### 111.1. LocalPlayer virtual method at +0x350
+
+In `sub_103F83E1C`, after resolving `LocalPlayer` from the supplied `PlayerController`, the code invokes a virtual method through the LocalPlayer vtable at byte offset `+0x350` (slot 106). The returned value is passed with the slot-name argument to `sub_103F84088), then into the SaveGame selection/load operation. `sub_103F84470`, the async counterpart, also invokes the same LocalPlayer virtual slot `+0x350`.
+
+The method's semantic name is not established by this report. Record it as a confirmed virtual dispatch at LocalPlayer vtable byte offset `+0x350), not as a named getter or field.
+
+### 111.2. SaveGame-class validation and virtual slot +0x340
+
+`sub_103F8419C` checks its first object argument against the registered `/LocalPlayerSaveGame` class using class-hierarchy metadata. When the check succeeds, it invokes a virtual method on that first argument at byte offset `+0x340` (slot 104), passing the LocalPlayer as another argument. This is consistent with a SaveGame-class operation, but the exact virtual method semantics are unresolved.
+
+The method can fall back to `sub_103F84A34` when validation fails. Its callers include `sub_103F83E1C` and two paths in `sub_103FE0160` / `sub_103FE0204`; those external callers should be considered when tracing the common helper.
+
+### 111.3. OwningPlayer setter evidence remains limited
+
+`sub_103F85630` stores its second argument at object offset `+0x28), matching the reflected `OwningPlayer` property. Its only xref in the report is its pointer in the LocalPlayerSaveGame vtable at `0x10BB83498`; there is no direct `BL` caller shown. It may be invoked indirectly through the reflected/vtable mechanism, but this report does not establish that the current load/create path calls it or assigns `OwningPlayer`.
+
+The getter `sub_103F85628` similarly reads the qword at `+0x28), and is installed at vtable table entry `0x10BB83490).
+
+### 111.4. Current conclusion and next bounded step
+
+The SaveGame path now establishes:
+```
+PlayerController +0x330 -> LocalPlayer                  [type-checked]
+LocalPlayer vtable +0x350 -> per-player save context   [virtual call; semantic not yet confirmed]
+SaveGameClass-like object -> type-checked as /LocalPlayerSaveGame
+that object's vtable +0x340 -> virtual operation       [semantic unresolved]
+SaveGame.OwningPlayer +0x28 -> LocalPlayer             [reflected field confirmed]
+```
+
+The report still does not resolve `LocalPlayer +0x30) or provide a live PlayerController/LocalPlayer instance address. Keep that reverse pointer a hypothesis and do not rename any of these unresolved virtual methods.
+
+Next inspect `sub_103F8480C`, `sub_103F84A34), and `sub_103FB4BB4`, plus the call sites in `sub_103FE0160) and `sub_103FE0204). Determine how the SaveGame object is created or loaded and whether any path invokes the `OwningPlayer` setter indirectly. Continue static analysis only; no LLDB attach and no new process dump.
