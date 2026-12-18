@@ -201,7 +201,7 @@ void DumpImport(IoPackage package, GameFile sourceFile, int rawIndex, string pro
 
                     if (sourceStoreIndex < 0 || sourceStoreIndex >= sourceStoreEntries.Length)
                     {
-                        Add("    SourceStoreEntry=(not present in the chosen file's own container header)");
+                        Add("    SourceStoreEntry=(not present in the source file's own container header)");
                     }
                     else
                     {
@@ -232,6 +232,7 @@ void DumpImport(IoPackage package, GameFile sourceFile, int rawIndex, string pro
                             if (targetCandidates.Count == 0)
                             {
                                 var rawTocMatches = 0;
+                                var ignoredOptionalSegmentChunks = 0;
                                 foreach (var reader in provider.MountedVfs.OfType<IoStoreReader>())
                                 {
                                     var chunkIds = reader.TocResource.ChunkIds;
@@ -242,8 +243,14 @@ void DumpImport(IoPackage package, GameFile sourceFile, int rawIndex, string pro
                                             chunkId.ChunkType != (byte) EIoChunkType5.ExportBundleData)
                                             continue;
 
-                                        rawTocMatches++;
                                         var syntheticFile = new FIoStoreEntry(reader, (uint) tocIndex);
+                                        if (syntheticFile.IsOptionalSegmentPackage)
+                                        {
+                                            ignoredOptionalSegmentChunks++;
+                                            continue;
+                                        }
+
+                                        rawTocMatches++;
                                         targetCandidates.Add((
                                             Reader: reader,
                                             File: (GameFile) syntheticFile,
@@ -253,6 +260,7 @@ void DumpImport(IoPackage package, GameFile sourceFile, int rawIndex, string pro
                                 }
 
                                 Add("    RawTOCChunkCandidates=" + rawTocMatches);
+                                Add("    IgnoredOptionalSegmentChunks=" + ignoredOptionalSegmentChunks);
                             }
 
                             targetCandidates = targetCandidates
