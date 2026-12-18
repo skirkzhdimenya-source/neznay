@@ -94,3 +94,17 @@ The scanner uses NumPy and PyCryptodome. Keep these dependencies isolated from s
     .venv-map-probe/bin/python ProbeCurrent33MapKeys.py
 
 Use the same `.venv-map-probe/bin/python` command for repeat runs. Do not install packages into IDA's embedded Python.
+
+## Search the complete existing core for only the five current map GUIDs
+
+The first targeted pass searched only the previously known 64-MiB key cluster and found no candidates for the five .33 map GUIDs. This does not justify another generic multi-key scan. The follow-up helper searches the existing 11.7-GB core sequentially, read-only, for only the five exact FGuid byte sequences immediately followed by 32 bytes. It does not enumerate arbitrary AES-like values or create a new dump.
+
+Use the already-created isolated Python environment:
+
+    cd ~/SilverPalaceMapInventory
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/ProbeCurrent33MapKeysFullDump.py" -o ProbeCurrent33MapKeysFullDump.py
+    .venv-map-probe/bin/python ProbeCurrent33MapKeysFullDump.py
+
+The scan opens `~/sp.multikey.core` read-only and requires the previously validated exact file size. It searches only the five current map GUIDs, applies the existing encrypted Directory Index first-block check to the 32 bytes after each GUID, and stages passing candidates under separate candidate-only Keychain services. It writes no key bytes to disk or terminal.
+
+If the manifest contains candidates, validate them against their exact UTOC using the existing `key_validator` instructions above. A key is not confirmed just because its adjacent bytes pass the first-block check.
