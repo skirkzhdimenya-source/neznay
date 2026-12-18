@@ -6168,3 +6168,37 @@ This sequencing reduces risk: map extraction, puzzle discovery, coordinate calib
 - Do not assume map pixels have a linear one-to-one relationship with world XY; test region-specific transforms and possible map distortion.
 - Mark source and confidence for every POI; runtime actor/name/transform confirmation is stronger evidence than an unvalidated static string or guessed position.
 - Keep the in-game overlay as a later presentation layer, not a prerequisite for building a useful interactive map.
+
+
+## 142. Map asset investigation resumes from the existing World Partition inventory
+
+### 142.1. Recovered prior extraction status
+
+A review of §§30–65 and the archived reports confirms that substantial map/actor work already exists; do not repeat it blindly.
+
+- 342 non-zero AES GUID/key mappings are present in `AES_Key.txt`.
+- In the all-key CUE4Parse pass (§56), 518 UTOCs were inventoried, 342 mappings mounted 347 additional VFS, and the provider exposed 475,845 virtual files.
+- Main map `SP_OW_Main.umap` contained 54,839 exports and 16,885 typed World Partition cells; 16,883 cell WorldAsset packages were present in that inventory, 0 were missing, and 2 had no WorldAsset.
+- Actor extraction across MainGrid/Middle/Near (§61) processed 12,161 cell packages, producing 39,204 resolved actor records. This was an actor inventory, not a fully curated puzzle/POI list.
+- Earlier targeted grid work included 196 SewerEntrance/AndLogicOperator packages (§58).
+- Puzzle/POI reflected systems and editor classes were identified in §§30–32, including `SPPuzzleSystem`, `SPPuzzleComponent`, `SPGamePOITaskRegionSystem`, `SPLEPuzzleInstanceActor`, `SPLEPuzzleObjectActor`, and `SPLEPOIFlagActor`. Their concrete placed instances and reliable world coordinates have not yet been comprehensively catalogued.
+- `SilverPalace_MainMapProbe.txt` is an export-type/name report for the persistent map. It lists World Partition streaming objects and HLOD tile textures, but it does not contain an extracted world-map image or a verified map texture.
+- The available reports `SilverPalace_MainMiddleNear/Actors.csv`, `SilverPalace_CellActors_SewerAndLogic.csv`, and related detailed outputs were stored locally under `/tmp` and are not currently in the GitHub tree.
+
+### 142.2. Build-version caveat
+
+Section 66 records the user's update to content version `1.0.0.33`, whereas the 342-key World Partition inventory and most actor extraction evidence was generated against earlier content inventory (including Normal `1.0.0.31`). Keep these results as a baseline, but verify the current `1.0.0.33` content/container inventory before treating any map texture, package path, actor transform, or POI list as current.
+
+### 142.3. External visual reference
+
+A currently available community map page explicitly describes its city map image as assembled from the game's own map tiles. It shows a separate city/sewer presentation and is useful as a visual reference for expected coverage and map orientation. It is not a substitute for extracting the user's local game assets, and its image or point database should not be copied into this project as if it were original game data.
+
+### 142.4. Next technical step
+
+Do not rescan AES keys and do not repeat the 16,885-cell extraction. First locate the user's existing working CUE4Parse project/toolchain and current local asset directories. Use that known-good Silver Palace game profile and the existing 342 mappings to build a read-only asset-path inventory over the current 1.0.0.33 VFS. Prioritize:
+- map/minimap/world-map/atlas/tile/background texture assets;
+- world-map and district UI packages;
+- puzzle/POI/task-region data tables, data assets, JSON/Lua resources;
+- the existing MainGrid/Middle/Near actor export CSVs if still available locally.
+
+The first deliverable should be a ranked candidate list with exact virtual paths, file types/sizes, source container/version, and a separate list of puzzle/POI-related paths. Only then decode a small set of map-texture candidates and compare them visually with the external reference. Avoid decoding every texture or loading every asset package in one pass.
