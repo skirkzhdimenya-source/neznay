@@ -2180,3 +2180,27 @@ Fingerprint — короткий префикс SHA-256 candidate key, не са
 4. После инвентаризации начать пакетный разбор выбранных .umap через provider.LoadPackage(...), извлекать export/object class names, а затем transforms и связи World Partition actors.
 
 Повторно снимать memory dump или искать уже найденные пять AES-ключей для этого этапа не требуется.
+## 40. Сессия 34 — инвентаризация всех смонтированных ресурсов
+
+### 40.1. Полный file inventory
+
+Пользователь запустил повторную инвентаризацию CUE4Parse после подачи индивидуальных AES-ключей из macOS Keychain. Все контейнеры снова смонтированы успешно: 10 VFS.
+
+Подтверждённые итоги:
+- Всего virtual files: 23 241.
+- `.uasset`: 16 229.
+- `.umap`: 3 934.
+- `.ubulk`: 3 078.
+
+Разбивка по корневым каталогам:
+- `SilverPalace/Content/Audio`: 9 980 файлов.
+- `SilverPalace/Content/ArtRes`: 8 686 файлов.
+- `SilverPalace/Content/Maps`: 4 575 файлов.
+
+Полный локальный отчёт пользователя: `/tmp/SilverPalace_FileInventory.txt`. Файл пока не загружен в GitHub.
+
+### 40.2. Интерпретация и следующий шаг
+
+Основная цель исследования — puzzle/POI/safe/chest/interacting objects и координаты. Поэтому Audio временно не исследуется. Следующий приоритет — разобрать map packages в `SilverPalace/Content/Maps`, сначала `.umap` вне `/_Generated_/`, чтобы определить основные карты/уровни и World Partition structure до массового анализа тысяч generated cells.
+
+Для каждого выбранного пакета использовать `provider.LoadPackage(path).GetExports()`; сохранять путь пакета и для каждого export его `ExportType` и `Name`. Затем выделить UWorld, ULevel, UWorldPartition, runtime hash/cell и actor exports, после чего перейти к actor transforms и связям puzzle/POI.
