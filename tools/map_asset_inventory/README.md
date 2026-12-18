@@ -66,3 +66,7 @@ The raw-TOC candidate collection is a `List`, so candidate-count and truncation 
 
 
 The follow-up raw-TOC resolver scans both mounted and unloaded registered readers. It does not treat `RawTOCChunkCandidates=0` as definitive unless the report also confirms that all registered readers were scanned and shows zero TOC scan errors. `RawTOCUnloadedChunkMatches` and `TARGET_PACKAGE_CANDIDATE Discovery=RawTOC-Unloaded` identify matches found in containers that were not mounted into the provider.
+
+### Follow-up: verify existing AES mappings against the located package container
+
+When a raw-TOC match is found but `LoadPackage` reports `InvalidAesKeyException`, the probe records the candidate container's encryption flag, encryption-key GUID, directory-index availability, encryption method, and whether the provider already has a key for that GUID. If the container has a directory index, it verifies the already supplied AES mappings against that one reader using CUE4Parse's `TestAesKey` check. It reports only matching mapping GUIDs and counts, never AES bytes. A unique verified key is assigned only to that in-memory reader for this probe; ambiguous matches are not assigned. Containers without a directory index are explicitly reported as untestable by this mount-point check.
