@@ -5885,3 +5885,30 @@ The same World Context object independently points at `SP_OW_Main` via `+0x2C0`,
 Stop investigating how to reach UWorld: the snapshot chain is now complete. Shift effort to the live-read method. First inspect PlayCover process launch/runtime details and available read permissions without attaching, dumping, injecting, modifying the target process, or changing SIP/code-signing settings. If OS permissions make passive memory reading unavailable, explain the blocker before proposing any intrusive alternative. In parallel, prepare a minimal reusable pointer-chain specification based on the verified offsets above, but never reuse the old core's heap addresses in a new process; only the static global slot/offsets can be relocated using the current image slide and validated again.
 
 Новый core не создавался; LLDB был использован только offline на уже существующем core.
+
+
+## 135. Live read-only probe: macOS did not grant a task port
+
+### 135.1. Test performed
+
+Пользователь запустил ранее собранный read-only C probe против текущего процесса `SilverPalaceClient` (PID 32023, UID 501). До чтения целевой памяти probe вызвал:
+
+`task_for_pid(mach_task_self(), pid, &task)`
+
+Результат:
+
+`TASK_FOR_PID_FAILED: 5 ((os/kern) failure)`
+
+### 135.2. What this establishes
+
+- macOS не выдала вызывающей программе Mach task port для процесса игры.
+- Probe завершился на этапе получения task port; ни один адрес из live процесса не читался.
+- Это не подтверждает и не опровергает корректность pointer chain из существующего core snapshot (§§129–134).
+- Код probe был read-only; он не вызывал task_suspend и не записывал память процесса.
+- Причина отказа пока не изолирована: одного `KERN_FAILURE (5)` недостаточно, чтобы отличить ограничения taskgated/code-signing/entitlement от иных причин политики доступа.
+
+### 135.3. Next safe check
+
+Повторить тот же уже собранный read-only probe с повышенными правами администратора, не меняя подпись приложения, SIP или настройки безопасности. Если task port по-прежнему недоступен, остановить попытки прямого чтения через этот путь и исследовать доступные неинвазивные интерфейсы PlayCover/самой игры. Не делать новый core dump и не возвращаться к LLDB attach без отдельного обоснования.
+
+Ни память игры, ни приложение не изменялись; новый core не создавался.
