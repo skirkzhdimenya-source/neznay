@@ -4043,3 +4043,40 @@ This is a user-confirmed change to the actual IDA database, not merely a propose
 ### Naming policy reaffirmed
 
 All unconfirmed semantic function names must include `HYP_` in the actual IDA name. Do not remove the prefix until later evidence confirms the exact role. For every future rename, record the EA, old and new names, evidence, and confidence here. Leave uninspected helpers as `sub_...` for now; when assigning a tentative role, use `HYP_...` from the start.
+
+
+## 91. First static search for the player-to-coordinate chain
+
+The user ran `SilverPalace_IDA_PlayerChain.py` against the existing analyzed `SilverPalaceClient` database (image base `0x100000000`). The script reported 111 matching strings and 34 referencing functions. The pasted clipboard report is truncated at 14,000 characters, so only the visible subset is treated as evidence; the full report remains on the user's Mac at `/tmp/SilverPalace_IDA_PlayerChain.txt`.
+
+### 91.1. Useful visible findings
+
+| Item | EA / function | Observed evidence | Interpretation / confidence |
+|---|---|---|---|
+| `RootComponent` | string `0x10A2B70F9`; code xref in `sub_1047B04C4` (`0x1047B04C4-0x1047B177C`) | One code xref at `0x1047B16E4`; string is referenced from an instruction inside this function. | Candidate function to inspect. It may register a reflected property/class rather than read the live actor component. Role not yet confirmed; do not rename yet. |
+| `GetComponentToWorld`, `GetWorldVelocity` | `InitFunc_17711` (`0x10519ED88-0x1051A01F8`) | Function contains references to both names. | Likely reflected function registration/metadata initializer, but this remains a hypothesis until decompilation is reviewed. |
+| `GetActorLocation`, `K2_GetActorLocation`, `K2_SetActorLocation` | strings around `0x10A2B667B`–`0x10A2B671A` | Each has data references, but zero code xrefs in the current IDA report. | Likely names held in Unreal reflection/registration data; absence of direct code xrefs does not mean the native functionality is absent. Need inspect the referenced data records and neighboring pointers. |
+| `GetPlayerController`, `GetLocalPlayerController`, `K2_GetPawn`, `Possess` | strings in `__cstring` around `0x10A2C114A`, `0x10A2D08AD`, `0x10A2CC9C9`, `0x10A2CCA21` | The report showed data references but zero code xrefs for these entries. | Candidate reflection records; not yet mapped to implementations. |
+| `PlayerController` | string `0x10A266CBE` | 60 total references, zero counted code xrefs. | High reference count likely reflects data/metadata tables rather than a single implementation function. Investigate table layout before assigning functions. |
+| `LocalPlayer` | string `0x10A153DF2` | Objective-C selector reference through `_objc_msgSend$localPlayer`. Separate reflected string `LocalPlayer` at `0x10A27FBD5` has only data references in visible report. | The Objective-C `localPlayer` selector is not proof of Unreal `ULocalPlayer` access; keep distinct. |
+| `FVector`, `FTransform` validation/type strings | e.g. `sub_104D67E30`, `sub_104D5F81C`, `sub_104D5FC30`, `sub_104D614EC`, `sub_104D5CAF4` | Functions reference type names and strings such as `invalid FVector` and `invalid FTransform A/B/C`. | Likely type conversion/validation or reflection wrappers, not evidence of live player coordinates. Inspect only if needed to decode reflected property records. |
+| `FCharacterMovementComponentAsyncCallback` | `sub_109F1CC08` | One code xref to the type name. | Likely a type-registration reference; not yet evidence of character movement implementation. |
+
+### 91.2. Important distinction
+
+The current search groups string references, but many Unreal reflected UFUNCTION/property names are referenced from metadata/data tables. A zero-code-xref result is therefore not a negative result for the game feature. The next step is to inspect the data-reference source addresses, their containing Mach-O sections, and adjacent pointer/record contents. In particular, inspect the records for `GetActorLocation`, `GetPlayerController`, `GetPawn`, `RootComponent`, and `LocalPlayerController`, and determine whether any record contains a function pointer into `__TEXT,__text`.
+
+### 91.3. Current candidate list and naming status
+
+| EA | Current IDA name | Candidate role | Status |
+|---|---|---|---|
+| `0x1047B04C4` | `sub_1047B04C4` | `HYP_Actor_RootComponent_Reflection` | Hypothesis only: code references the `RootComponent` name. Do not rename until the function's pseudocode shows its registration semantics. |
+| `0x10519ED88` | `InitFunc_17711` | `HYP_Component_WorldTransform_FunctionRegistration` | Hypothesis only: references `GetComponentToWorld` and `GetWorldVelocity`. Inspect before renaming. |
+| `0x104D67E30` | `sub_104D67E30` | `HYP_FVector_ReflectionOrConversion` | Hypothesis only; type-name and invalid-value strings. Not a player-position getter. |
+| `0x104D5F81C` | `sub_104D5F81C` | `HYP_FTransform_ValidationOrConversion` | Hypothesis only; type-validation strings. Not a player-transform getter. |
+
+No new IDA names were changed in this step. Preserve the mandatory `HYP_` prefix for every future tentative semantic rename.
+
+### 91.4. Next bounded step
+
+Inspect `sub_1047B04C4` and `InitFunc_17711` pseudocode, then inspect the raw data-reference records for `GetActorLocation`, `GetPlayerController`, `K2_GetPawn`, `RootComponent`, and `LocalPlayerController`. Trace any candidate pointer that resolves into an executable `__TEXT,__text` address. The objective remains the chain `UWorld -> ULocalPlayer -> APlayerController -> Pawn/Character -> RootComponent -> FVector location`; do not spend time deeply reversing unrelated type wrappers unless they block this path.
