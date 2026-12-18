@@ -7,6 +7,7 @@ using CUE4Parse.UE4.Assets.Exports;
 using CUE4Parse.UE4.Assets.Objects;
 using CUE4Parse.UE4.Assets.Objects.Properties;
 using CUE4Parse.UE4.Objects.Core.Misc;
+using CUE4Parse.UE4.IO.Objects;
 using CUE4Parse.UE4.Objects.UObject;
 using CUE4Parse.UE4.Versions;
 using Newtonsoft.Json;
@@ -125,49 +126,64 @@ string DescribeResolved(ResolvedObject? resolved)
     return name;
 }
 
-string ImportPath(CUE4Parse.UE4.Assets.Package package, int importTableIndex, HashSet<int>? visited = null)
-{
-    visited ??= new HashSet<int>();
-    if (importTableIndex < 0 || importTableIndex >= package.ImportMap.Length || !visited.Add(importTableIndex))
-        return "[invalid/cyclic import " + importTableIndex + "]";
-    var item = package.ImportMap[importTableIndex];
-    var outerIndex = item.OuterIndex?.Index ?? 0;
-    var prefix = "";
-    if (outerIndex < 0)
-        prefix = ImportPath(package, -outerIndex - 1, visited);
-    else if (outerIndex > 0)
-        prefix = "[export " + (outerIndex - 1) + "]";
-    var objectName = item.ObjectName.Text;
-    if (string.IsNullOrEmpty(prefix))
-        return objectName;
-    return prefix + "." + objectName;
-}
-
-void DumpImport(CUE4Parse.UE4.Assets.Package package, int rawIndex, string propertyName)
+void DumpImport(IoPackage package, int rawIndex, string propertyName)
 {
     if (rawIndex >= 0)
     {
         Add("  IMPORT_DETAIL " + propertyName + ": not an import index (" + rawIndex + ")");
         return;
     }
+
     var importTableIndex = -rawIndex - 1;
     if (importTableIndex < 0 || importTableIndex >= package.ImportMap.Length)
     {
         Add("  IMPORT_DETAIL " + propertyName + ": out of range; raw=" + rawIndex + " tableIndex=" + importTableIndex);
         return;
     }
+
     var item = package.ImportMap[importTableIndex];
     Add("  IMPORT_DETAIL " + propertyName);
     Add("    RawIndex=" + rawIndex + " | ImportMap[" + importTableIndex + "]");
-    Add("    ObjectName=" + item.ObjectName.Text);
-    Add("    ClassPackage=" + item.ClassPackage.Text);
-    Add("    ClassName=" + item.ClassName.Text);
-    Add("    PackageName=" + item.PackageName.Text);
-    Add("    OuterIndex=" + (item.OuterIndex?.Index.ToString() ?? "(null)"));
-    Add("    ImportPath=" + ImportPath(package, importTableIndex));
+    Add("    Type=" + item.Type);
+    Add("    TypeAndId=0x" + item.TypeAndId.ToString("X16"));
+    Add("    Value=0x" + item.Value.ToString("X16") + " (" + item.Value + ")");
+
+    if (item.IsPackageImport)
+    {
+        var importRef = item.AsPackageImportRef;
+        Add("    ImportedPackageIndex=" + importRef.ImportedPackageIndex);
+        Add("    ImportedPublicExportHashIndex=" + importRef.ImportedPublicExportHashIndex);
+
+        try
+        {
+            var importedPackages = package.ImportedPackages.Value;
+            if (importRef.ImportedPackageIndex < importedPackages.Length)
+            {
+                var importedPackage = importedPackages[importRef.ImportedPackageIndex];
+                Add("    ImportedPackage=" + (importedPackage?.Name ?? "(unresolved)"));
+            }
+            else
+            {
+                Add("    ImportedPackage=(index out of range; count=" + importedPackages.Length + ")");
+            }
+        }
+        catch (Exception ex)
+        {
+            Add("    ImportedPackageLoadError=" + ex.GetType().Name + ": " + ex.Message);
+        }
+    }
+
+    try
+    {
+        Add("    ResolvedObject=" + DescribeResolved(package.ResolveObjectIndex(item)));
+    }
+    catch (Exception ex)
+    {
+        Add("    ResolveError=" + ex.GetType().Name + ": " + ex.Message);
+    }
 }
 
-void DumpObject(UObject obj, CUE4Parse.UE4.Assets.Package ownerPackage, int depth, HashSet<string> visited)
+void DumpObject(UObject obj, IoPackage ownerPackage, int depth, HashSet<string> visited)
 {
     var objectId = obj.GetFullName();
     if (!visited.Add(objectId))
@@ -285,8 +301,8 @@ else
     try
     {
         var package = provider.LoadPackage(chosen);
-        if (package is not CUE4Parse.UE4.Assets.Package importPackage)
-            throw new InvalidOperationException("Expected a classic UAsset Package with ImportMap, got " + package.GetType().FullName);
+        if (package is not IoPackage importPackage)
+            throw new InvalidOperationException("Expected an IoStore IoPackage with Zen ImportMap, got " + package.GetType().FullName);
         var exports = package.GetExports().ToArray();
         Add("PACKAGE SUMMARY");
         Add("Name=" + package.Name);
