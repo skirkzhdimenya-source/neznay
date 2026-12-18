@@ -1606,3 +1606,90 @@ IDA разделила первый UTF-16LE символ `U` в отдельн�
 ### 29.5. Следующая конкретная проверка
 
 Запустить отдельный read-only поиск в `ScriptObjects.csv` по названиям загадок, сейфов, замков, сокрытых предметов и взаимодействий, сохранив полный набор совпадений в отдельный CSV. Затем по самым специфичным project module/root names найти соответствующие source-path и log-string anchors в `SilverPalaceClient`.
+
+
+## 30. Сессия 24 — обнаружены puzzle / lockpicking / POI подсистемы
+
+### 30.1. Результат широкого поиска по ScriptObjects
+
+Пользователь запустил поиск по `/tmp/SilverPalace_ScriptObjects.csv` с несколькими тематическими категориями. Результат:
+- Всего ScriptObjects: **71 844**.
+- Совпадений по широкому поисковому regex: **5 147** в 218 модулях.
+- Сильные категории PUZZLE / SAFE_LOCK / TREASURE / MAP_OBJECT: **2 810** записей.
+
+Широкая regex выборка содержит много ложных совпадений: например, `ACLSafe`, `QuartzClockHandle`, engine cache/point/navigation API и editor tools. Эти совпадения не считать игровыми сейфами, сокровищами или загадками без project module/root evidence.
+
+### 30.2. Наиболее перспективные runtime-like roots в SPGameFramework
+
+Результат группировки внутри собственного модуля:
+- `SPPuzzleSystem`: **36** записей.
+- `InteractingObjectManager`: **40**.
+- `SafeZoneController`: **23**.
+- `SPLockpickingActor`: **23**.
+- `SPLockTargetSystem`: **23**.
+- `SPGamePOITaskRegionSystem`: **11**.
+- `SPPuzzleComponent`: **8**.
+- `InteractingActor`: **75**.
+- `InteractingPhysicsActor`: **47**.
+- `InteractingPlotActor`: **33**.
+- `InteractingObjectStateFlowLoader`: **11**.
+- `SPResetPointSystem`: **14**.
+- `SPInteractingResetBoxSystem`: **7**.
+- `SPCaseInspectAlternateLightSystem`: **5**.
+
+Предварительная интерпретация:
+- `SPPuzzleSystem` — главный кандидат на центральную runtime систему загадок.
+- `SPPuzzleComponent` — возможный компонент отдельного puzzle object/actor.
+- `SPLockpickingActor` + `SPLockTargetSystem` — сильные кандидаты на механику вскрытия замков/lock interaction. Прямая связь с сейфами ещё не установлена.
+- `SPGamePOITaskRegionSystem` — кандидат на POI/task-region слой карты.
+- `InteractingObjectManager` и Interacting* actors — общая инфраструктура интерактивных объектов.
+- `SafeZoneController` по имени может иметь отношение к safe zones / зонам безопасности, но само название не подтверждает, что это сейфы.
+
+### 30.3. Редакторская инфраструктура загадок в SPLevelEditor
+
+Выявлены проектные editor roots:
+- `SPLEPuzzleInstanceActor`;
+- `SPLEPuzzleObjectActor`;
+- `SPLEPuzzleChildObjectActor`;
+- `SPLEPuzzleCommonFuncObjectActor`;
+- `SPLEPuzzleRuleObjectComponent`;
+- `SPLEPuzzleActionCameraComponent`;
+- `SPLEPuzzleActionTriggerDamageComponent`;
+- `SPLEPuzzleActionPlayScenarioComponent`;
+- `SPLEPuzzleActionPlayScenarioWithParamComponent`;
+- `SPLEPuzzleActionTeleportPlayerComponent`;
+- `SPLEPuzzleActionSetCameraLimitComponent`;
+- condition components: `SPLEPuzzleConditionLevelSequenceCallEventComponent`, `SPLEPuzzleConditionLevelSequencePlayFinishComponent`, `SPLEPuzzleConditionMessageComponent`, `SPLEPuzzleConditionMultiRangeComponent`, `SPLEPuzzleConditionPlayerInRangeComponent`, `SPLEPuzzleConditionPuzzleStateComponent`, `SPLEPuzzleConditionRangeComponent`, `SPLEPuzzleConditionScenarioFinishComponent`, `SPLEPuzzleConditionSphereComponent`, `SPLEPuzzleConditionStateComponent`;
+- `SPLEPOIFlagActor`, `SPLEPOITaskRegionEditor`;
+- `SPLECollectionObjectActor` и collection edit tools.
+
+Это поддерживает рабочую гипотезу, что puzzle content строится композиционно: instance/object/child object + rule + condition/action components. Требуется проверить реальные runtime classes и data assets; editor type names сами по себе не описывают конкретные загадки на карте.
+
+### 30.4. Дополнительные конфигурационные зацепки в SPEditorExcel
+
+Найдены roots:
+- `SPChildPuzzleSelectConfig`;
+- `SPPuzzleBatteryConfig`;
+- `SPPuzzleIDConfig`;
+- `SPPuzzleObjectSelectConfig`;
+- `SPSavePointEditorConfig`;
+- `SPSpecialMoveInteractingObjectIDConfig`;
+- `SPHouseObjectItem`;
+- `SPTeleportPointEditorConfig`.
+
+Это может указывать на Excel/data-table workflow для определения ID, составных puzzle объектов и сопутствующих map actors. Самих строк таблиц/экземпляров/координат в ScriptObjects metadata нет.
+
+### 30.5. Важное различие
+
+- `SPLevelEditor` / `SPEditorExcel` выглядят как инструменты авторинга/редактирования. Их задача — дать разработчикам создавать и настраивать контент.
+- `SPGameFramework` содержит наиболее перспективные runtime-facing системы/actors для проверки поведения в собранной игре.
+- ScriptObjects сообщает имена типов и вложенных отражённых объектов; он не показывает список всех размещённых на игровых картах экземпляров и их координаты.
+
+### 30.6. Следующая проверка
+
+Работать только с целевыми roots и не печатать ещё 2 810 широких совпадений:
+1. Полностью извлечь все nested names для `SPPuzzleSystem`, `SPPuzzleComponent`, `SPLockpickingActor`, `SPLockTargetSystem`, `SPGamePOITaskRegionSystem`, `InteractingObjectManager`, `InteractingObjectStateFlowLoader`.
+2. Полностью извлечь editor hierarchy roots из `SPLevelEditor`: puzzle instance/object/child/rule, все puzzle condition/action components и POI actors.
+3. Из `SPEditorExcel` извлечь все puzzle config roots и их nested names.
+4. По наиболее специфичным runtime class/method names искать C++ source paths и log message templates в `SilverPalaceClient`.
+5. После этого перейти к подходящим data assets / DataTables / Lua / level packages и найти реальные puzzle IDs, map names и transforms. Не делать вывод о координатах до извлечения level/content data.
