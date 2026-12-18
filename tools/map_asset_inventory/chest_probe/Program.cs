@@ -220,26 +220,59 @@ void DumpImport(IoPackage package, GameFile sourceFile, int rawIndex, string pro
                             var targetCandidates = provider.MountedVfs
                                 .OfType<IoStoreReader>()
                                 .Where(reader => reader.PackageIdIndex.ContainsKey(importedPackageId))
-                                .Select(reader => new
+                                .Select(reader => (
+                                    Reader: reader,
+                                    File: reader.PackageIdIndex[importedPackageId],
+                                    Discovery: "PackageIdIndex",
+                                    TocEntryIndex: -1))
+                                .ToList();
+
+                            Add("    PackageIdIndexCandidates=" + targetCandidates.Count);
+
+                            if (targetCandidates.Count == 0)
+                            {
+                                var rawTocMatches = 0;
+                                foreach (var reader in provider.MountedVfs.OfType<IoStoreReader>())
                                 {
-                                    Reader = reader,
-                                    File = reader.PackageIdIndex[importedPackageId]
-                                })
+                                    var chunkIds = reader.TocResource.ChunkIds;
+                                    for (var tocIndex = 0; tocIndex < chunkIds.Length; tocIndex++)
+                                    {
+                                        var chunkId = chunkIds[tocIndex];
+                                        if (chunkId.ChunkId != importedPackageId.id ||
+                                            chunkId.ChunkType != (byte) EIoChunkType5.ExportBundleData)
+                                            continue;
+
+                                        rawTocMatches++;
+                                        var syntheticFile = new FIoStoreEntry(reader, (uint) tocIndex);
+                                        targetCandidates.Add((
+                                            Reader: reader,
+                                            File: (GameFile) syntheticFile,
+                                            Discovery: "RawTOC",
+                                            TocEntryIndex: tocIndex));
+                                    }
+                                }
+
+                                Add("    RawTOCChunkCandidates=" + rawTocMatches);
+                            }
+
+                            targetCandidates = targetCandidates
                                 .OrderByDescending(candidate => candidate.Reader.ReadOrder)
                                 .ThenBy(candidate => candidate.File.Path, StringComparer.OrdinalIgnoreCase)
-                                .ToArray();
+                                .ToList();
 
-                            Add("    ImportedPackageCandidates=" + targetCandidates.Length);
-                            if (targetCandidates.Length == 0)
+                            Add("    ImportedPackageCandidates=" + targetCandidates.Count);
+                            if (targetCandidates.Count == 0)
                             {
-                                Add("    ImportedPackageFile=(no mounted IoStore package with this package ID)");
+                                Add("    ImportedPackageFile=(package ID absent from PackageIdIndex and mounted TOC ExportBundleData chunks)");
                             }
 
                             var matchedCandidateCount = 0;
                             foreach (var candidate in targetCandidates.Take(20))
                             {
-                                Add("    TARGET_PACKAGE_CANDIDATE Container=" + candidate.Reader.Name +
+                                Add("    TARGET_PACKAGE_CANDIDATE Discovery=" + candidate.Discovery +
+                                    " | Container=" + candidate.Reader.Name +
                                     " | ReadOrder=" + candidate.Reader.ReadOrder +
+                                    " | TocEntryIndex=" + candidate.TocEntryIndex +
                                     " | File=" + candidate.File.Path);
 
                                 try
