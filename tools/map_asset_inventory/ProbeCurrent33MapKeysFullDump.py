@@ -13,7 +13,8 @@ MANIFEST = Path("/tmp/SilverPalace_Current33_MapKeyCandidates.tsv")
 REPORT = Path("/tmp/SilverPalace_Current33_MapKeyProbe.txt")
 CHUNK = 64 * 1024 * 1024
 USER = getpass.getuser()
-EXPECTED_SIZE = 11733532672
+META = Path("/tmp/SilverPalace_Current33_CoreCapture.txt")
+EXPECTED_CONTENT_ROOT = "Normal-1.0.0.33-001"
 
 TARGETS = [
     ("A-M", "Normal-1.0.0.33-001", "pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_20_p.utoc"),
@@ -101,11 +102,25 @@ def stage_candidate(target, key, absolute_offset):
 if not CORE.is_file():
     raise SystemExit("Existing dump not found: " + str(CORE))
 dump_size = CORE.stat().st_size
-if dump_size != EXPECTED_SIZE:
+if not META.is_file():
     raise SystemExit(
-        f"Existing dump size mismatch: expected={EXPECTED_SIZE}, actual={dump_size}. "
-        "No scan performed."
+        "Fresh current-build capture metadata is missing. "
+        "Run CaptureCurrent33Core.sh first. No scan performed."
     )
+
+metadata = META.read_text(encoding="utf-8", errors="replace")
+expected_bytes_match = re.search(r"(?m)^CoreBytes=(\\d+)$", metadata)
+core_path_match = re.search(r"(?m)^CorePath=(.+)$", metadata)
+content_root_match = re.search(r"(?m)^CaptureVersion=(.+)$", metadata)
+
+if not expected_bytes_match or int(expected_bytes_match.group(1)) != dump_size:
+    raise SystemExit("Core size does not match the fresh capture metadata. No scan performed.")
+if not core_path_match or Path(core_path_match.group(1)).resolve() != CORE.resolve():
+    raise SystemExit("Core path does not match the fresh capture metadata. No scan performed.")
+if not content_root_match or content_root_match.group(1).strip() != EXPECTED_CONTENT_ROOT:
+    raise SystemExit("Capture metadata is not for content version 1.0.0.33. No scan performed.")
+if EXPECTED_CONTENT_ROOT + "/" not in metadata:
+    raise SystemExit("Capture metadata does not list open files from the .33 content root. No scan performed.")
 
 targets = [load_target(*item) for item in TARGETS]
 by_raw_guid = {t["raw_guid"]: t for t in targets}
