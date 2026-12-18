@@ -3738,3 +3738,18 @@ User confirmed that game audio returned after restarting Silver Palace. The earl
 ### 76.4. Next bounded step
 
 Use an offline disassembler (IDA or Ghidra) on the on-disk executable and inspect cross-references to the mapped strings, starting with `UWorld::InitializeActorsForPlay`, `UObjectArray.cpp`, `UObjectBase.cpp`, and `TheWorld`. Identify only code/data references and surrounding function boundaries; do not infer player-coordinate offsets from string addresses. Do not reconnect to the live process until a specific static-analysis question justifies it. No memory read, write, injection, new dump, executable modification, or game-file modification occurred in this pass.
+
+## 77. IDA headless executable availability
+
+### 77.1. Tool discovery
+
+User checked `/Applications/IDA Professional 9.4.app/Contents/MacOS` and found the actual IDA command-line executable at:
+`/Applications/IDA Professional 9.4.app/Contents/MacOS/idat`.
+
+The `find` command also listed `ida` in the same directory, plus IDA Python modules and plugins. No `analyzeHeadless` executable was found under `/Applications` or the user's home directory at the searched depth (maximum 6).
+
+### 77.2. Interpretation and next step
+
+IDA's `idat` is the available candidate for batch/offline analysis of the on-disk `SilverPalaceClient`. Exact supported flags and batch-script invocation syntax have not yet been confirmed for this installed IDA Pro 9.4 build. Query the executable's own help/version output before writing or running an IDAPython script. Ghidra headless is not currently located.
+
+No IDA database was created and no executable analysis was launched in this discovery pass. The live game process was not attached; no memory was read or written. User previously confirmed game audio returned after restarting Silver Palace.
