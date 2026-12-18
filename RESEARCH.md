@@ -5333,3 +5333,20 @@ The saved qword at `0x10D57B620` is `0x10AE12F88`. LLDB resolves that target to 
 ### 122.3. Remaining global candidates are unverified
 
 LLDB has not yet validated `qword_10D535EB8` or `dword_10D535ECC` as a chunked UObject table and count. Their previously read raw values are incompatible with that simple interpretation. Examine their actual callers and any encoding/initialization logic before using them as SDK roots. Continue using the old core only; do not generate a new dump.
+
+
+## 123. Critical correction: apply the Mach-O image slide when mapping IDA EAs into the core dump
+
+### 123.1. Previous core reads used the wrong virtual addresses
+
+The existing core's LLDB image list reports `SilverPalaceClient` load slide `0x4D0000`. LLDB lookup of the un-slid input `0x10D57B620` translated it to image address `0x10D0AB620`, proving that the queried address was treated as a runtime VA and LLDB subtracted the slide to locate the corresponding image address. Therefore, IDA image EAs must be translated to the core's runtime VAs by adding the slide:
+
+`core_va = ida_ea + 0x4D0000`.
+
+The earlier offline reader read the core at the un-slid IDA EAs. Consequently, the values reported for `qword_10D57B620`, `qword_10D535EB8`, `dword_10D535ECC`, and `byte_10D5244C8` came from the wrong runtime locations and cannot support conclusions about those globals. In particular, retract the prior claim that `qword_10D57B620` points into `__ustring`; that conclusion was based on reading a different location. Also retract the conclusion that the UObject chunk table/count values are invalid.
+
+### 123.2. Corrected next step
+
+Re-read every candidate global at `IDA_EA + 0x4D0000` using the existing core's LC_SEGMENT_64 map. Pointers read from those locations should be treated as runtime VAs already and checked directly against file-backed core mappings; do not add the slide a second time to pointer values. Recheck the UObject chunk table using `qword_10D535EB8` and `dword_10D535ECC`: code references establish a chunked object lookup with upper 16 index bits selecting an 8-byte chunk pointer, lower 16 bits selecting a 0x18-byte item, item object pointer at +0, flags at +8, and serial at +0x10. This layout is well supported by `sub_101444AD4`, but runtime global values are not yet verified.
+
+Do not use the earlier incorrect global-read output for further SDK work. Do not create a new core dump.
