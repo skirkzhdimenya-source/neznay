@@ -5043,3 +5043,68 @@ This identifies a real in-engine function that returns a controller pointer at r
 ### 113.5. Next bounded step
 
 Inspect `sub_1044669C8` and `sub_10443DFD8` directly to document the exact class/reference validation. Inspect sibling GameplayStatics functions `sub_103FA5DDC` (GetPlayerCharacter), `sub_103FA5C44` (GetPlayerCameraManager), and `sub_103FA6248` (GetPlayerControllerFromID), then a small number of direct callers of `sub_103FA6050` to identify a real WorldContextObject source in the game's own gameplay code. Continue static analysis; do not attach LLDB or create a new process dump.
+
+
+## 114. GetPlayerCharacter confirms the static coordinate suffix; caller contexts use player index 0
+
+The user shared `SilverPalace_IDA_WorldController2.txt`. This directly validates the PlayerController class check and LocalPlayer reference helper, and inspects sibling GameplayStatics methods plus several direct callers of `sub_103FA6050`. No IDA renames were made.
+
+### 114.1. PlayerController class validation is an IsA-style test
+
+`sub_1044669C8(candidate)` reads the class pointer at `candidate +0x140`, then compares that class's inheritance-chain array against the registered `/Game/PlayerController` class at `qword_10D576758`. On success, the function returns the class pointer read from `candidate +0x140`; on failure it returns null.
+
+Therefore, the callers use this helper as a boolean type-validation operation. It does not return the PlayerController candidate itself. The exact internal representation is an inheritance-chain array reached through the candidate's class metadata; do not rename the helper beyond a hypothesis until its role and class layout are independently established.
+
+### 114.2. PlayerController LocalPlayer reference validation
+
+`sub_10443DFD8(controller)` reads the pointer at `controller +0x330`. If non-null, it passes the address of that field to `sub_10135EF34` along with the class metadata returned by `sub_104189B60`; it returns the stored pointer only when that validation succeeds.
+
+This confirms that `PlayerController +0x330` is a type-checked LocalPlayer reference. The helper is widely reused across gameplay code (52 xrefs in this report). It is not a PlayerController getter.
+
+### 114.3. GetPlayerCharacter confirms the Pawn-to-Character path
+
+The reflected GameplayStatics implementation `sub_103FA5DDC` extracts WorldContextObject and PlayerIndex through the same parameter-handling machinery used by the sibling GameplayStatics functions, then calls `sub_103FA6050(WorldContextObject, PlayerIndex)`.
+
+If a controller is returned, it reads `controller +0x2D0`. The resulting pointer is checked against the registered `/Game/Character` class through `sub_103C8B228` and the class hierarchy metadata. Only a valid Character pointer is written to the return slot.
+
+This independently confirms the useful suffix:
+```
+PlayerController +0x2D0 -> Character/Pawn
+Character +0x1A0 -> RootComponent
+RootComponent +0x210 -> 24-byte GetActorLocation result
+```
+The `+0x210` location copy and its 24-byte size were established in the earlier Actor wrapper analysis. The actual live pointers and coordinate values remain unknown.
+
+### 114.4. Camera manager and GetPlayerControllerFromID are separate paths
+
+`sub_103FA5C44` resolves a controller through `sub_103FA6050`, then reads `controller +0x348` and stores that pointer as the PlayerCameraManager result (with an optional reference-management call). This confirms a separate controller field but does not advance the character-coordinate chain.
+
+`sub_103FA6248` (`GetPlayerControllerFromID`) instead resolves WorldContextObject to World, obtains the handle collection at `World +0x320`, resolves weak handles through `sub_101444AD4`, and compares a value returned by `sub_10444DA10` with the supplied ID. The meaning of that comparison helper and the exact handle-owner type remain unresolved; do not treat this as the same algorithm as `GetPlayerController`.
+
+### 114.5. Direct gameplay callers establish index-0 usage, not yet a live local pointer
+
+Several game-code functions call `sub_103FA6050` with PlayerIndex 0:
+
+- `sub_10506FD98` uses `a1 +0xB8` as its context when non-null; otherwise it obtains a fallback context from `sub_103CECAA8(a1)`. It then passes the returned controller to a virtual method at byte offset `+0x528` on `a1`.
+- `sub_1067E9FD0` obtains a World-like pointer by calling the virtual method at byte offset `+0x190` on its `a1` object, then passes that pointer with index 0 to `sub_103FA6050`.
+- `sub_1072B826C` follows the same virtual `+0x190` context path before requesting index 0.
+- `sub_1066199B4` has a fallback path that calls `sub_103CECAA8` when its stored context pointer is null, then requests index 0.
+- `sub_1071EF6F0` obtains a context through `sub_10720FF80`, requests index 0, and stores the result in a weak-handle field at `a1 +0x558`.
+
+These call sites establish that player index 0 is used by real gameplay code. They do not, by themselves, prove that every such context selects the currently controlled local player in every game state. Do not claim a live controller address or runtime coordinates from this static evidence.
+
+### 114.6. Current conclusion and next bounded step
+
+The static path from a controller to the coordinate storage is now independently supported by both reflected GameplayStatics logic and the earlier Actor wrappers:
+
+```
+WorldContextObject
+  -> GetWorld virtual at vtable byte offset +0x190
+  -> sub_103FA6050(WorldContextObject, 0)
+  -> PlayerController
+  -> +0x2D0 Character/Pawn
+  -> +0x1A0 RootComponent
+  -> +0x210 location vector (24 bytes)
+```
+
+The remaining gap is identifying a reliable WorldContextObject source and, ultimately, obtaining a live object pointer without disrupting the game. Next inspect the small caller `sub_10506FD98` together with `sub_103CECAA8` and `sub_103CED360`; determine the class/role of its context field at `+0xB8` and whether the fallback helper returns the current World or another WorldContext-capable object. Do not branch back into SaveGame analysis. Continue static analysis; no LLDB attach and no new process dump.
