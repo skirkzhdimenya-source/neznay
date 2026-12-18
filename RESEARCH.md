@@ -4027,3 +4027,19 @@ The user clarified the required convention: when renaming a function whose purpo
 - Remove `HYP_` only after subsequent analysis confirms the function's role; record why the hypothesis was promoted.
 
 This section supersedes any earlier instruction to use unprefixed semantic names for the two current candidates.
+
+
+## 90. Applied HYP_ function names in the existing IDA database
+
+The user ran `/tmp/SilverPalace_IDA_RenameHypotheses.py` from the already-open and analyzed `SilverPalaceClient` database. The script reported successful renames and verified the resulting names through IDA's name lookup:
+
+| EA | Previous IDA name | Actual IDA name now applied | Evidence / status |
+|---|---|---|---|
+| `0x101182B5C` | `sub_101182B5C` | `HYP_NameRegistry_Init` | Rename succeeded. Initialization of 256 shard-like structures and seeding built-in name IDs is strongly supported; exact identity as stock UE5 FNamePool/global name subsystem remains unconfirmed. Keep `HYP_`. |
+| `0x10118438C` | `sub_10118438C` | `HYP_NameRegistry_FindOrAdd` | Rename succeeded. Hash/metadata generation, shard write lock, open-addressed lookup, string comparison, insertion on miss, count update, and resize near 90% load are visible in decompilation. Exact subsystem identity remains unconfirmed. Keep `HYP_`. |
+
+This is a user-confirmed change to the actual IDA database, not merely a proposed rename in this journal. The two functions are now searchable by the `HYP_` names in the existing IDA session/database. No other function names were changed by this step.
+
+### Naming policy reaffirmed
+
+All unconfirmed semantic function names must include `HYP_` in the actual IDA name. Do not remove the prefix until later evidence confirms the exact role. For every future rename, record the EA, old and new names, evidence, and confidence here. Leave uninspected helpers as `sub_...` for now; when assigning a tentative role, use `HYP_...` from the start.
