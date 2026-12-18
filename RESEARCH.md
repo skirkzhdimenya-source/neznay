@@ -4466,7 +4466,7 @@ The user shared `SilverPalace_IDA_PlayerController1.txt`. This section records t
 
 The reflected metadata table associates:
 - String `K2_GetPawn` at `0x10A2CC9C9`
-- Exec wrapper `sub_103E50094` at `0x103E50094` (metadata record around `0x10BB468B0`
+- Exec wrapper `sub_103E50094` at `0x103E50094` (metadata record around `0x10BB468B0`)
 - Lazy UFunction metadata accessor `sub_103E500C8` at `0x103E500C8` (record around `0x10BB46CE8`).
 
 The actual exec wrapper `sub_103E50094` is only 0x1C bytes and performs:
@@ -4515,7 +4515,7 @@ The first scan found one data reference to the exact string `LocalPlayer` at `0x
 Inspect:
 - `sub_103F8331C` callers / enclosing UFunction metadata and class ownership to establish the dynamic receiver class for `GetLocalPlayerController`;
 - `sub_103FA6050` and wrapper `sub_103FA5F84` to understand the WorldContextObject/player-index route through GameplayStatics;
-- the `GetLocalPlayerController` metadata records around `0x10BB82530`, `0x10BB82D60`, and `0x10BB83040`, plus `sub_103F82D88`,  to identify the owning class;
+- the `GetLocalPlayerController` metadata records around `0x10BB82530`, `0x10BB82D60`, and `0x10BB83040`, plus `sub_103F82D88`, to identify the owning class;
 - only then look for the actual `ULocalPlayer` or GameInstance object source.
 
 The now-established static suffix is:
