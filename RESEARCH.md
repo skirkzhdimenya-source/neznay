@@ -6489,16 +6489,13 @@ Next diagnostic:
 The old 1.0.0.31 core remains intact. No new core has been captured, and no AES mappings were changed.
 
 
-## 151. .33 CONTAINERS ARE NOT A CAPTURE PREREQUISITE
+## 151. IGNORE UNUSED .33 CONTAINERS; REUSE EXISTING CORE
 
-User clarified the practical goal after the timestamp audit: do not assume the five map containers in `Normal-1.0.0.33-001` are necessarily required for the map investigation or for a useful current-process snapshot.
+User's explicit instruction after the process/container audit:
 
-Evidence:
-- Current process PID 32023 started at 2026-12-18 16:26:54.
-- The .33 asset directory and the five `mapswpsp_ow_main` UCAS/UTOC pairs were created/changed at 2026-12-18 11:37:04, before the process start.
-- Despite this, the earlier audit found no currently open or mapped .33 map container files in PID 32023; open package handles were observed for older `Normal-1.0.0.x` directories.
-- This does NOT establish that the current executable is an older build, nor that the .33 map containers are definitely irrelevant. It only means their presence on disk is not proof they are being used by the running session.
-- The five .33 map-container keys should no longer be treated as a mandatory prerequisite for capturing the active process. They remain one potential map-content source whose actual usage/relevance is unconfirmed.
-- Revised priority: capture the currently running game process while the open world is loaded, then inspect its memory for keys/runtime objects actually present in that process. Verify the resulting core's Mach-O validity, PID/process metadata, size, and capture log before treating it as the replacement snapshot.
-- The capture script must not require `lsof` to show an open file under `Normal-1.0.0.33-001`. Record the container-open audit as observational metadata only. Do not label a capture as .33 solely because that directory exists.
-- Keep the existing .31 core until the replacement capture's preconditions are satisfied; do not run the .33-only full-dump key scanner against the .31 core. Once a current-process snapshot is successfully captured and validated, the old .31 core can be replaced as intended.
+- Completely ignore the files under `Normal-1.0.0.33-001` for the current investigation. The running client is not using those .33 containers yet. Do not search their keys, do not wait for them to be opened, and do not use them to determine the active content version.
+- Treat the containers actually observed in the running process as the relevant source. The PID 32023 audit showed 97 open package-container files from older `Normal-1.0.0.x` directories; no .33 handles were present. This is consistent with the user's statement that .33 files are not currently in use by the client.
+- An existing core already exists at `~/sp.multikey.core` (about 11 GB), captured from the earlier .31 client session. Reuse this existing core for the current reverse-engineering work as directed; do not make a new core capture or delete/replace this file as part of the .33 investigation.
+- The previous plan to capture a replacement .33 core was based on the incorrect assumption that the client should be using the .33 files. That plan is cancelled.
+- Do not run `ProbeCurrent33MapKeysFullDump.py` against the existing core: it is explicitly .33-specific and rejects a core without current .33 capture metadata. Instead, adapt/create a version-agnostic analysis path for the existing core and the package/container versions actually relevant to the client.
+- Keep the .33 inventory as historical/on-disk inventory only. It is not evidence of runtime use and is out of scope until the client actually mounts or loads those files.
