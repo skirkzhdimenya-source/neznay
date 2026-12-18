@@ -2204,3 +2204,20 @@ Fingerprint — короткий префикс SHA-256 candidate key, не са
 Основная цель исследования — puzzle/POI/safe/chest/interacting objects и координаты. Поэтому Audio временно не исследуется. Следующий приоритет — разобрать map packages в `SilverPalace/Content/Maps`, сначала `.umap` вне `/_Generated_/`, чтобы определить основные карты/уровни и World Partition structure до массового анализа тысяч generated cells.
 
 Для каждого выбранного пакета использовать `provider.LoadPackage(path).GetExports()`; сохранять путь пакета и для каждого export его `ExportType` и `Name`. Затем выделить UWorld, ULevel, UWorldPartition, runtime hash/cell и actor exports, после чего перейти к actor transforms и связям puzzle/POI.
+## 41. Сессия 35 — первая попытка разбора обычных UMAP завершилась ошибками
+
+### 41.1. Результат попытки
+
+После успешного монтирования всех 10 VFS инвентаризатор выбрал 158 файлов `.umap` из `SilverPalace/Content/Maps/`, исключив пути `/_Generated_/`.
+
+Попытка вызвать `provider.LoadPackage(path).GetExports()` для каждого из 158 путей завершилась без единого успешно разобранного пакета:
+- Выбрано: 158 `.umap` вне `/_Generated_/`.
+- Успешно: 0.
+- Ошибок: 158.
+- Отчёт локально: `/tmp/SilverPalace_MapPackageExports.txt`.
+
+Причина пока не установлена: текст исключений из отчёта ещё не просмотрен. Нельзя пока заключать, что пакеты повреждены или что проблема точно в версии UE.
+
+### 41.2. Следующий шаг
+
+Сначала извлечь первые package error и типы/сообщения исключений из `/tmp/SilverPalace_MapPackageExports.txt`. По фактическому сообщению определить, является ли проблема путём/именем пакета, чтением IoStore payload, сериализацией unversioned properties, отсутствующими mappings или иным несовпадением CUE4Parse. Не менять массовый парсер до получения диагностики.
