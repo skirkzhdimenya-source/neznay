@@ -285,6 +285,8 @@ else
     try
     {
         var package = provider.LoadPackage(chosen);
+        if (package is not CUE4Parse.UE4.Assets.Package importPackage)
+            throw new InvalidOperationException("Expected a classic UAsset Package with ImportMap, got " + package.GetType().FullName);
         var exports = package.GetExports().ToArray();
         Add("PACKAGE SUMMARY");
         Add("Name=" + package.Name);
@@ -323,7 +325,7 @@ else
         {
             Add("TARGET ACTOR DETAIL");
             Add("-------------------");
-            DumpObject(target, package, 0, new HashSet<string>(StringComparer.Ordinal));
+            DumpObject(target, importPackage, 0, new HashSet<string>(StringComparer.Ordinal));
         }
 
         Add("");
@@ -337,7 +339,7 @@ else
         foreach (var candidate in otherCandidates)
         {
             Add("");
-            DumpObject(candidate, package, 0, new HashSet<string>(StringComparer.Ordinal));
+            DumpObject(candidate, importPackage, 0, new HashSet<string>(StringComparer.Ordinal));
         }
 
         Add("");
