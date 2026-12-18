@@ -3305,3 +3305,43 @@ GeneratedClass.ComponentTemplates содержит 0 элементов, но SC
 - конечный rotation call, target и связь вращающихся элементов с игровыми событиями требуют последнего участка UberGraph bytecode.
 
 Новых AES keys не обнаружено; `AES_Key.txt` остаётся с 342 записями. Новый memory dump не создавался; игровые файлы не изменялись.
+
+## 65. MoonPhases — подтверждённая цель вращения и ось
+
+### 65.1. Конечный узел Event Graph
+
+Полный хвост псевдокода ExecuteUbergraph_BP_PD_BLDN_Tower_RingTower_A_MoonPhases (строки 286–345 локального отчёта) показывает:
+
+1. Из RotationSpeed извлекаются Roll, Pitch и Yaw.
+2. Каждый компонент умножается на K2Node_Event_DeltaSeconds.
+3. Результаты приводятся к float и собираются в MakeRotator.
+4. Выполняется конечный вызов:
+
+   DefaultSceneRoot->K2_AddLocalRotation(CallFunc_MakeRotator_ReturnValue, false, ..., false)
+
+Значит, поворачивается корневой SceneComponent, а не отдельно один из StaticMesh компонентов. SCS показывает DefaultSceneRoot как root node, а два mesh-компонента — как его дочерние узлы. Они наследуют поворот корня и вращаются вместе:
+- SM_PD_BLDN_Tower_RingTower_A_MoonPhases_Metal_01;
+- SM_FX_Plane_100_B002.
+
+Это локальное вращение корня, к которому прикреплены обе визуальные компоненты.
+
+### 65.2. Правильная интерпретация оси и скорости
+
+Важное уточнение: запись FRotator(P=0, Y=5, R=0) означает Yaw=5, а не вращение вокруг оси Y. В Unreal FRotator Yaw соответствует вращению вокруг вертикальной оси Z. В graph yaw-компонент явно умножается на DeltaSeconds и передаётся третьим аргументом в MakeRotator (Yaw).
+
+Следовательно:
+- CDO: Yaw speed = 10°/с;
+- три размещённых экземпляра: Yaw speed = 5°/с каждый;
+- фактический runtime вызов: AddLocalRotation на DefaultSceneRoot, с приращением за кадр RotationSpeed * DeltaSeconds.
+
+### 65.3. Gameplay interpretation
+
+В исследованном Blueprint найдены ReceiveTick и ExecuteUbergraph; graph каждый Tick прибавляет локальный поворот к DefaultSceneRoot. В этом Blueprint не обнаружены обработчики взаимодействия игрока, переключение фаз, timeline или отдельные puzzle/input events.
+
+**Подтверждено:** три размещённых MoonPhases actors автоматически вращают свою корневую иерархию по локальному Yaw со скоростью 5°/с.
+
+**Не подтверждено:** что эти объекты являются частью головоломки, что вращение меняет игровое состояние или что существует способ управлять ими через игрока. По текущим данным это следует классифицировать как автоматически вращающийся визуальный элемент RingTower, а не как установленную puzzle mechanic.
+
+### 65.4. AES inventory and dump status
+
+Повторно проверен AES_Key.txt: ровно 342 AES mapping entries. В этом Blueprint-проходе новых ключей или новых GUID→key соответствий не найдено, поэтому файл ключей не изменялся. Существующий sp.multikey.core не читался и новый memory dump не создавался.
