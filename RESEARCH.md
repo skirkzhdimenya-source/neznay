@@ -4248,3 +4248,24 @@ This section records the next analysis target after §94. The available user rep
 
 ### Next inspection
 Inspect `sub_1036795AC`, the field-iterator initializer used by `sub_1036244BC`; inspect the indirect-call instruction sequence using vtable displacement `0x1C0` inside `sub_1047B04C4`; and review the other callers of `sub_1036244BC` to see how its returned field pointer is used elsewhere. This should clarify the iterator layout and narrow down the virtual slot's semantic role.
+
+
+## 96. Confirmed IDA rename: reflected field lookup helper
+
+The user executed the corrected IDAPython rename script in the already-open IDA Pro 9.4 database. The result was pasted back from IDA and confirms the live database name:
+
+- EA: `0x1036244BC`
+- Previous name: `sub_1036244BC`
+- Current IDA name: `HYP_UStruct_FindFieldByName`
+
+The first attempt failed before changing the name because `SN_FORCE` was incorrectly accessed as `idc.SN_FORCE`. The corrected script imported `ida_name` and passed `ida_name.SN_FORCE` to `idc.set_name`. The user then verified the resulting name as `0x1036244bc | HYP_UStruct_FindFieldByName`.
+
+### Interpretation and confidence
+
+- The function's observed behavior is a generic reflected-field search by name: it traverses fields, compares the FName-like value at field offset `+32`, filters field flags, and proceeds to a parent struct through a virtual method at byte offset `720` when needed.
+- The behavioral label `HYP_UStruct_FindFieldByName` is therefore retained as a hypothesis-marked name. The prefix must remain until the exact engine/API identity is independently established.
+- This rename does not identify the local player or provide its coordinates.
+
+### Next bounded step
+
+Inspect the property virtual call already observed in `sub_1047B04C4`: it loads a function pointer from the reflected field object's vtable at byte offset `448` (`0x1C0`, slot 56) and calls it with the candidate object pointer and zero. Determine the target virtual implementation and verify whether it reads an object-property value. Also inspect `sub_1036795AC` and the metadata layout, without assuming that any particular member is named `Offset_Internal` until the data flow confirms it.
