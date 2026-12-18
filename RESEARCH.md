@@ -371,3 +371,21 @@ Thus the package chunk is present in the installed non-.33 container set. The cu
 Updated the focused probe to inspect only the exact candidate reader before retrying package load. It reports encryption state, encryption-key GUID, directory-index presence, encryption method, whether the 342-key mapping set contains that GUID, and whether the provider/reader currently has a key. When a directory index exists, it tests distinct AES values from the existing 342 mappings using CUE4Parse's public `TestAesKey` check against this reader only. The report emits only successful mapping GUIDs and counts, never key bytes. It assigns a key to the reader for this process only when exactly one distinct AES value validates; it does not guess when there are zero or multiple matches. If there is no directory index, it reports that this validation path is unavailable.
 
 The strict exclusion of all paths containing `1.0.0.33-001` remains unchanged. No new key extraction, process attachment, memory modification, or core dump is performed. Next step is to build/run this focused revision and inspect `AESContainer*`, `AESMappingsForContainerGuid`, `AESUniqueKeysTested`, `AESVerifiedUniqueKeyMatches`, and whether the package now loads and matches public export hash `0xB442F028C4D9B907`.
+
+## 19. TreasureChest mesh package located; container uses Unreal's zero-GUID default key
+
+The raw TOC scan located the imported package ID 0xB8370B8A4A333DA8 in the previously unloaded pakchunk0-extern-iosclient.utoc, TOC entry 22025, at NonIndexed/0xB8370B8A4A333DA8.uasset. The candidate reader reports IsEncrypted=true, EncryptionMethod=AES, HasDirectoryIndex=true, but EncryptionKeyGuid=00000000000000000000000000000000. The 342 existing GUID-labelled AES mappings contain no zero-GUID entry, and testing all 342 unique key values against this reader's directory index produced zero matches.
+
+Interpretation: the all-zero GUID is not an ordinary missing mapping. Unreal uses it for the special Default AES key path; the engine can obtain that key through GetPakEncryptionKeyDelegate. FNamedAESKey exposes Guid, Key, and Name, and Epic's documented runtime-loading example registers a key named Default with an empty GUID. References:
+- https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Misc/FNamedAESKey
+- https://forums.unrealengine.com/t/knowledge-base-primer-loading-content-and-pak-files-at-runtime/536669
+
+The focused probe now performs a one-pass, read-only scan of the already existing ~/sp.multikey.core for plausible AES-256 byte arrays adjacent to zero-GUID FNamedAESKey-style layouts. This is only candidate discovery: each candidate must pass CUE4Parse TestAesKey against the specific container's encrypted directory index. The scanner records offsets and counts only; it never prints or commits key bytes, does not generate another core, and does not inspect .33 content. A single validated candidate is assigned only to that reader for the current probe process. Multiple matches are treated as ambiguous.
+
+Current verified facts:
+- Package ID and TOC entry are confirmed.
+- The 342 GUID-labelled candidates all failed the directory-index validation.
+- The special default-key candidate scan is implemented but has not yet been built or run on the user's Mac.
+- No conclusion is yet possible about whether the key exists in the core or whether the pakchunk0-extern container is used by the running client.
+
+Next step: download/build/run the refreshed probe in one command. If the existing core yields no validated candidate, trace the default-key callback path in the client binary or inspect the keychain/config provenance. Do not create a new core and do not rescan .33.
