@@ -1854,3 +1854,72 @@ Conditions:
 5. Map/level assets с placement instances для `SPLEPuzzleInstanceActor`, `SPLEPuzzleObjectActor`, `SPLEPOIFlagActor`.
 
 Следующий рабочий шаг — найти для перечисленных runtime classes C++ source paths, log templates и имена config/DataTable/JSON assets в основном Mach-O и в доступных cooked resource metadata; отдельно проверить `SPPuzzleSystem`, `SPLockpickingActor`, `SPCaseInspectAlternateLightSystem`, `SPGamePOITaskRegionSystem`, `InteractingObjectStateFlowLoader`. Только после этого определять конкретный контейнер/пакет и извлекать instance IDs/transforms. Не выводить фактические координаты из типов классов.
+
+## 32. Сессия 26 — бинарные anchors для puzzle / POI / lockpick и вопрос IoStore AES
+
+### 32.1. Результат поиска ASCII-строк в SilverPalaceClient
+
+Поиск по основному Mach-O нашёл 204 совпадения. Важные группы:
+
+**Puzzle runtime и конфигурация**
+- PuzzleID, PuzzleObjectMap, PuzzleInstanceUID, InteractingObjectUID;
+- SPPuzzleInstanceHandle, PuzzleObjectID;
+- CreatePuzzleInstance, DestroyPuzzleInstance, GetPuzzleInstanceByInteractingObjectUID;
+- GetPuzzleProgress, SetPuzzleProgressByInteractingObject, SetPuzzleFailReasonByInteractingObject;
+- PuzzleInstanceMap, PuzzleInstances, PuzzleObjects;
+- SPPuzzleInstanceCommonEventsConfig.
+
+**Interacting objects / state flow**
+- InteractingObjectID, InteractingObjectInstanceID, InteractingObjectTypeID;
+- InteractingObjectTemplateID, InteractingObjectInfoMap;
+- InteractingObjectStateFlowConfig, StateFlowConfig;
+- ImportStateFlowLoaderFromJsonString, ResetStateFlowIndex;
+- enum states Active, Closed; reset reasons Failure, Manual, ObjectOutOfBoundary, Restart, PuzzleAction, OutOfResetBox;
+- Lua events OnCreateInteractingObjectFinish, OnDestroyInteractingObjectFinish, OnInteractingObjectPlotLoaded, OnInteractingObjectLogicEvent.
+
+**POI/task regions**
+- SPPOITaskRegionConfig, SPPOITaskRegionData, POITaskRegionData;
+- IsInPOITaskRegion, OnPOITaskRegionSystemDataLoaded;
+- Lua events OnPOITaskRegionSystemLoadFinish, OnCharacterChangePOITaskRegionState, OnPOITaskRegionDeatived.
+
+**Lockpicking**
+- параметры InCorrectLockpickAngle, InLockpickViberateMaxAngle, InLockpickViberateFrequency, InLockpickMouseSensitivity, InLockpickMaxRotationSpeed, InLockpickRotationAngleMin, InLockpickRotationAngleMax;
+- runtime properties CurrentLockpickDurability, CorrectLockpickAngle, LockpickPitch, LockpickRotationAngleMin/Max, LockpickMaxRotationSpeed;
+- статусы ESPLockpickStatus::Perfect, Good, Failed;
+- Lua events OnLockPickSuccess, OnLockPickBroken, OnLockPickRestartFinish, OnLockPickSuccessAnimFinish.
+
+Другие примечательные строки: SlotAsSafeBoxSlot и CallInteractingObjectCreateOver. Название слота само по себе ещё не доказывает конкретный тип мирового сейфа.
+
+### 32.2. Source-path anchors в бинарнике
+
+В строках Mach-O найдены пути исходников:
+- .../System/InteractingObject/InteractingObjectManager.cpp;
+- .../System/InteractingObject/InteractingObjectStateLoader.cpp;
+- .../System/InteractingObject/InteractingActor.cpp;
+- .../System/POITaskRegion/SPGamePOITaskRegionSystem.cpp;
+- .../System/Puzzle/SPPuzzleComponent.cpp;
+- .../System/Puzzle/SPPuzzleInstanceActor.cpp;
+- .../System/Puzzle/SPPuzzleSystem.cpp.
+
+Это подтверждает принадлежность имён к project runtime modules и даёт ориентиры для поиска callsites/log records. Пути — строки сборки, а не доступные исходные файлы.
+
+### 32.3. Что это доказывает и чего не доказывает
+
+- Бинарник содержит отражённые имена структур/свойств, состояния и событий для puzzle, interacting objects, POI regions и lockpicking.
+- SPPOITaskRegionConfig / SPPOITaskRegionData и SPPuzzleInstanceCommonEventsConfig — более конкретные имена конфигурационных типов для последующего поиска.
+- Эти строки не содержат сами записи конфигов, полный список размещённых puzzle instances или координаты.
+- Offset вида a43f90f из strings -t x — это file offset, не runtime VA и не адрес функции.
+- ASCII-команда завершилась и выдала 204 совпадения. Следующий вызов strings -e l завершился с ненулевым кодом в Python subprocess; UTF-16 поиск поэтому не подтверждён и не должен считаться пустым.
+
+### 32.4. Вывод по AES / IoStore
+
+Текущие данные делают AES-ключ вероятным практическим препятствием для извлечения реальных map placements и конфигов, но пока не доказывают, что нужные ресурсы находятся только в зашифрованных контейнерах или что все контейнеры используют один ключ. Глобальный ScriptObjects chunk уже удалось прочитать; это не означает, что прочитаны все DataTables / DataAssets / level packages.
+
+Не переходить к brute force. Сначала составить точную таблицу по каждому целевому .utoc/.ucas и .pak: encrypted-index/content flags, key GUID, доступные имена/metadata и какие группы ресурсов в нём находятся. Затем определить, какие именно контейнеры содержат нужные puzzle/POI/level data. Только для подтверждённо зашифрованных целевых контейнеров исследовать штатные места хранения/передачи ключа в сборке и runtime.
+
+### 32.5. Следующий шаг
+
+1. Составить инвентаризацию IoStore/PAK контейнеров и их encryption metadata по отдельности.
+2. Сопоставить контейнеры tabledata, logicres, project, chapter0, munin, hugin, uijson, scriptrelease с доступными package names и содержимым; не полагаться только на имена контейнеров.
+3. Если целевые config/level packages окажутся закрыты, начать адресный поиск AES key path в бинарнике/конфигурации/runtime, а не случайный поиск 32-байтовых последовательностей.
+4. После получения data assets/таблиц извлечь puzzle IDs, POI region IDs, map/level association и transforms.
