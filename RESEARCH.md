@@ -5969,3 +5969,49 @@ This is a live position candidate for the Pawn reached from the current LocalPla
 ### 136.5. Next validation
 
 Run the same probe again after moving the character, and compare the X/Y/Z values. Then switch to another party character and repeat. Check whether the Pawn pointer changes and whether the coordinates follow the newly selected character. Only after these checks should the pointer chain be considered validated for the active party character and used as the basis for a polling reader/HUD.
+
+
+## 137. Second live sample confirms changing RootComponent position
+
+### 137.1. Second read from the same live process
+
+Пользователь повторил тот же read-only probe с `sudo` примерно через две минуты, для того же PID `32023`. Повторно успешно получен Mach task port; main image, ASLR slide и адрес global GameEngine slot остались теми же.
+
+Повторно пройдена та же цепочка. Все показанные runtime pointers совпали с первым live sample (§136.2), включая Pawn и RootComponent:
+
+- GameEngine: `0x8B465C010`.
+- WorldContext[0]: `0x8B47BC010`.
+- GameInstance: `0x8BE97AA90`.
+- UWorld: `0x8AA667010`.
+- LocalPlayer: `0x8B41E1810`.
+- PlayerController: `0x8D1C65E10`.
+- Pawn: `0x8F6701810`.
+- RootComponent: `0x8F5DDF110`.
+
+### 137.2. Coordinate comparison
+
+First sample (§136.3):
+
+- X = `166004.626525546`
+- Y = `31918.340666593`
+- Z = `32220.793261653`
+
+Second sample:
+
+- X = `165760.708649986`
+- Y = `32875.009863180`
+- Z = `32220.742940551`
+
+Delta (second minus first):
+
+- ΔX = `-243.917875560`
+- ΔY = `+956.669196587`
+- ΔZ = `-0.050321102`
+
+The position vector at `RootComponent + 0x210` changed between two independent reads while the pointer chain remained stable. This is strong live-read evidence that the field is a changing world-position candidate, rather than a stale value copied from the old core. The two samples alone do not prove that the values track the currently selected party member; no character-switch test has yet been reported.
+
+### 137.3. Next validation
+
+Repeat the probe after switching to a different party character. Compare the Pawn pointer and the resulting position. If the Pawn pointer changes and its RootComponent position corresponds to the selected character, that will validate the active-party-character part of the chain. Do not implement or claim a finished HUD yet; the current utility is still a one-shot read-only probe.
+
+The two reads used `sudo`; the original non-root attempt failed at `task_for_pid`. No new core dump, LLDB attach, task suspension, target-memory write, injection, SIP change, or code-signing change was performed.
