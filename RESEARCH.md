@@ -5612,3 +5612,40 @@ Raw bytes: `55 71 3D 0A 47 9F 02 41 AA 9A 82 AB 3F 7A E2 40 7D 5A 77 28 F2 74 DF
 Проверить Outer цепочку `SPPlayerController → PersistentLevel → UWorld`, чтобы установить, к какому именно из 400 World объектов относится этот controller, и сопоставить его с root `SP_OW_Main` или нужным World Partition cell. Затем подготовить безопасный повторяемый runtime reader для актуальных координат без нового dump/LLDB attach, после чего отдельно проектировать HUD. Не объявлять core snapshot live-позиционированием.
 
 Новый core не создавался; LLDB attach не выполнялся; память игры не изменялась.
+## 130. SPPlayerController однозначно сопоставлен с корневым UWorld SP_OW_Main
+
+### 130.1. Outer chain контроллера
+
+Пользователь запустил read-only `sp_controller_world_match.py` на существующем core. Получена следующая цепочка:
+
+- `SPPlayerController` `0x7A3408A10` (index `119191`) имеет Outer `PersistentLevel` `0x77BFF3710` (index `117219`).
+- Этот `PersistentLevel` имеет Outer `0x7872FC010`.
+- Указатель `0x7872FC010` совпадает с ранее найденным корневым `UWorld` объектом `SP_OW_Main` (index `117222`).
+- Следовательно, controller → PersistentLevel → Outer является `SP_OW_Main` в текущем core snapshot.
+
+### 130.2. Взаимные ссылки UWorld и PersistentLevel
+
+Проверка полей дала точные взаимные ссылки:
+- `UWorld SP_OW_Main + 0x30` → `PersistentLevel` `0x77BFF3710`.
+- `PersistentLevel + 0x20` → `UWorld SP_OW_Main` `0x7872FC010`.
+- `PersistentLevel + 0xC0` → `UWorld SP_OW_Main` `0x7872FC010`.
+
+Это непосредственно подтверждает связь root World и его PersistentLevel. В частности, для данного объекта доказано, что `PersistentLevel + 0xC0` возвращает owning `UWorld`; это также конкретизирует ранее отмеченную неопределённость относительно использования `Level+0xC0` в `sub_103A58D8C`. Не обобщать этот offset на все subclasses/levels без проверки.
+
+### 130.3. Связанные PlayerController pointers повторно подтверждены
+
+- `SPPlayerController + 0x2D0` → `SPCharacter_Munin_1001` `0x7C738B810` (index `332334`).
+- `SPPlayerController + 0x330` → `LocalPlayer` `0x788244310` (index `49640`).
+- `SPPlayerController + 0x348` → `SPPlayerCameraManager` `0x786864010` (index `119185`).
+
+Эти значения совпадают с независимой проверкой из предыдущего §129. Controller object, PersistentLevel, root UWorld, Pawn, LocalPlayer и CameraManager образуют согласованную цепочку в одном core snapshot.
+
+Примечание по выводу скрипта: строка `WORLD OBJECTS IN THE SAME PACKAGE: 0` возникла из-за неверного названия локальной переменной `package_ptr`. На самом деле `PersistentLevel.Outer` указывает непосредственно на UWorld, а не на package. Это не противоречит найденной связи; root world был отдельно распознан по тому же адресу `0x7872FC010`.
+
+### 130.4. Текущий вывод и следующий шаг
+
+С высокой уверенностью найденный `SPPlayerController` относится к корневому миру `SP_OW_Main` в момент создания core. Это устраняет необходимость выбирать один из 400 World объектов по одному имени.
+
+Далее нужно подтвердить, что WorldContext/GameEngine global route возвращает именно этот `UWorld`, после чего исследовать способ безопасно читать актуальный `SPPlayerController` и его `Pawn` без нового core dump и без LLDB attach. Координаты §129 остаются корректным результатом именно для snapshot; они не являются live HUD.
+
+Новый core не создавался; LLDB attach и запись в память игры не выполнялись.
