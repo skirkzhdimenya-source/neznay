@@ -6383,3 +6383,18 @@ The new scanner, validator source, and README instructions have been committed a
 4. If no candidates are found in the previously scanned memory block(s), treat that as a bounded negative result only. It does not prove that the keys are absent from the entire dump or that they were resident in the process at dump time.
 
 No new dump was created. No AES values were added to this research entry.
+
+## 147. Current map key probe stopped before scanning because Python dependency was missing
+
+On 18 December 2026, the user downloaded `ProbeCurrent33MapKeys.py` and attempted to run it with the shell's `python3`. Execution stopped immediately at `from Crypto.Cipher import AES` with `ModuleNotFoundError: No module named 'Crypto'`.
+
+This is an environment/dependency error only:
+- the scanner did not begin reading the core dump;
+- no memory blocks were scanned;
+- no candidate keys were staged in Keychain;
+- `~/sp.multikey.core` was not modified;
+- no AES mappings were added or changed.
+
+Updated `tools/map_asset_inventory/README.md` with an isolated Python 3.11 virtual-environment setup using NumPy and PyCryptodome. This avoids changing system Python or IDA's embedded Python. The README change was committed and fetched back from GitHub to verify it.
+
+Next action: create `~/SilverPalaceMapInventory/.venv-map-probe`, install `numpy` and `pycryptodome` inside it, then rerun the exact current-map probe with that environment's Python. The scanner must not be described as having found or failed to find keys until it completes.
