@@ -2257,3 +2257,12 @@ Fingerprint — короткий префикс SHA-256 candidate key, не са
 4. Затем подать пять GUID-ключей и повторить загрузку только `SP_OW_Main.umap`.
 
 Не переизвлекать ScriptObjects chunk вручную: CUE4Parse уже умеет собрать IoGlobalData напрямую из global.utoc/global.ucas. Не создавать новый memory dump.
+## 42. Сессия 36 — обнаружен глобальный IoStore-контейнер
+
+Пользователь выполнил поиск `global.utoc` и `global.ucas`. Оба файла найдены в каталоге cookeddata основного PlayCover app bundle:
+- `/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/cookeddata/silverpalace/content/paks/global.utoc`
+- `/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/cookeddata/silverpalace/content/paks/global.ucas`
+
+Проверен upstream CUE4Parse `IoStoreReader`: регистрация `global.utoc` через `provider.RegisterVfs(globalUtocPath)` открывает соседний `global.ucas` по тому же basename. Для этого отдельного reader CUE4Parse распознаёт имя `global.utoc` в `VerifyGlobalData`, создаёт `IoGlobalData` и читает ScriptObjects chunk. `provider.Mount()` вызывает `VerifyGlobalData(reader)` перед `TryMountReader(reader)`; поэтому global reader с отсутствующим Directory Index всё равно загружает GlobalData, хотя сам не считается обычным смонтированным VFS.
+
+Следующая проверка: с `EGame.GAME_SilverPalace` вызвать `provider.RegisterVfs(globalUtocPath)`, затем `provider.Mount()`, проверить `provider.GlobalData != null`, `GlobalNameMap.Length` и `ScriptObjectEntriesMap.Count`; после этого подать пять уже сохранённых Keychain keys и повторно загрузить `SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main.umap`. Сам memory dump и AES scan не нужны.
