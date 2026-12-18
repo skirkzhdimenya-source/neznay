@@ -2431,3 +2431,91 @@ Probe использует `FSoftObjectPath.TryLoad(provider, out UObject)`. П�
 Interpretation: absence is broad across every grid tier, not concentrated in one contiguous grid. This establishes that the currently mounted VFS has only 3,329 of the referenced cell packages; it does not yet establish why. Main hypotheses still open: additional containers or nested PAK/IoStore directories not mounted (current provider was initialized against the `Normal-1.0.0.1-005` directory using `SearchOption.TopDirectoryOnly`), game-downloaded/optional content elsewhere, or a partial client content set. Do not assert which explanation is correct until inspecting all relevant directories and container files.
 
 Next diagnostic: enumerate `.pak`, `.utoc`, and `.ucas` recursively under the game's `PersistentDownloadDir` and PlayCover app's `cookeddata/silverpalace/content` roots, with path and size. Then mount any newly discovered containers only after assessing their role. No new memory dump required.
+
+## 49. Сессия 42 — найдены и подтверждены ещё семь AES-ключей для World Partition map chunks
+
+### 49.1. Поиск в уже существующем memory dump
+
+Использован прежний файл `~/sp.multikey.core` (11 733 532 672 байта, размер не изменился). Новый `gcore` не создавался.
+
+Сканер `~/scan_multikey.py` был изучен; для адресной проверки создан отдельный `~/scan_multikey_targets.py`, который проверял семь выбранных UTOC и только тот 64-MiB блок памяти, в котором предыдущий scan уже нашёл ключи.
+
+Проверенный диапазон дампа:
+- Start: 9 730 785 280;
+- Length: 67 108 864;
+- все семь ключей найдены в том же блоке, методом `aligned-memory`;
+- все семь записей успешно сохранены в macOS Keychain (`Keychain: OK`).
+
+### 49.2. Подтверждённые GUID → контейнеры
+
+| Группа ячеек | Версия каталога | UTOC | EncryptionKeyGuid | Offset в dump | SHA-256 fingerprint prefix |
+|---|---|---|---|---:|---|
+| A–M | Normal-1.0.0.31-001 | pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_19_p.utoc | `BB452E334604D7415835D0A22675330E` | 9 794 781 776 | `a6a88a959b7e7565` |
+| N–Z | Normal-1.0.0.31-001 | pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_19_p.utoc | `983C849440F85B16828C0A8079197E2E` | 9 794 782 784 | `1524887a31349fe9` |
+| 0–1 | Normal-1.0.0.31-001 | pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_19_p.utoc | `DF68C1A441D0F830EA6D6D92071A7269` | 9 794 798 800 | `0333cbc3dea0b72d` |
+| 2–3 | Normal-1.0.0.27-001 | pakchunk8ab-mapswpsp_ow_main_two_and_three-iosclient_15_p.utoc | `53A87B514B525D1F72B7E4B13453E875` | 9 794 799 360 | `a8e6a071ea63154e` |
+| 4–5 | Normal-1.0.0.27-001 | pakchunk8ac-mapswpsp_ow_main_four_and_five-iosclient_15_p.utoc | `BA26AE6045153EA6B40B7E8B7F642014` | 9 794 799 920 | `e9a6723f72d8238a` |
+| 6–7 | Normal-1.0.0.31-001 | pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_19_p.utoc | `0CF4A5CB4A9772A25334B69852ECE8B8` | 9 794 800 928 | `30b0184cd9f8a4e3` |
+| 8–9 | Normal-1.0.0.31-001 | pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_19_p.utoc | `2B4008574A927AEBB9E74896AFF3E1FD` | 9 794 801 936 | `7f758956a19cba65` |
+
+Fingerprints — только короткие префиксы SHA-256 найденных ключей; сами AES-ключи в журнал не записываются.
+
+### 49.3. Проверка ключей через CUE4Parse
+
+Все семь новых GUID были поданы через `provider.SubmitKey` с соответствующими значениями, прочитанными из Keychain. Каждый вызов сообщил `newly mounted: 1`. Это подтверждает, что ключ принят и соответствующий UTOC смонтирован; для этих семи выбранных патч-контейнеров дополнительная пара .pak/.utoc не добавлялась как две отдельные записи.
+
+Итоговый вывод:
+- Additional map UTOCs зарегистрировано: 115;
+- начальных монтирований до подачи ключей: 0;
+- предыдущие пять GUID смонтировали по 2 VFS каждый;
+- семь новых GUID смонтировали по 1 VFS каждый;
+- Provider files: 23 262 (было 23 241);
+- Mounted VFS: 17;
+- Unloaded VFS: 109;
+- Still required AES GUIDs: 108;
+- Generated UMAP files: 3 350 (было 3 329);
+- Main map exports: 54 797;
+- typed World Partition cells: 16 871;
+- cells with WorldAsset: 16 869;
+- cell packages present: 3 345 (было 3 329);
+- cell packages missing: 13 524 (было 13 540).
+
+Распределение доступных cell packages после подачи семи новых ключей:
+- MainGrid: 1 131 / 5 973;
+- Middle: 701 / 3 497;
+- Near: 542 / 2 691;
+- ProbeGINight: 293 / 1 486;
+- ProbeGI: 318 / 1 486;
+- HLOD0_64m_399m: 212 / 1 083;
+- ProjectionMask: 64 / 270;
+- SewerEntrance: 16 / 101;
+- HLOD1_256m_599m: 27 / 98;
+- AndLogicOperator: 16 / 95;
+- ProbeGIUnderground: 7 / 52;
+- FoliageLarge: 18 / 37.
+
+Контрольные ячейки:
+- `C47916XRIVCBP878CZWQYLOKV` по-прежнему FOUND;
+- `3FI5PEAMJG9CI5XIIBK3OO72U` по-прежнему MISSING.
+
+### 49.4. Интерпретация и ограничения
+
+Семь ключей подтверждены сканером по корректной структуре зашифрованного Directory Index и затем приняты CUE4Parse; это не только кандидаты, прошедшие быструю проверку первых 16 байт.
+
+Однако они открыли только выбранные патч-контейнеры соответствующих диапазонов, а не все поколения map chunks. Число доступных cell packages выросло лишь на 16, а в VFS появилось 21 новый generated UMAP. Это согласуется с тем, что у базовых split-контейнеров и последующих patch-версий собственные GUID/ключи. Нельзя считать, что весь диапазон A–M, N–Z или другой группы теперь полностью открыт.
+
+`Required AES GUIDs: 108` — это оставшиеся ключи у всего набора подключённых VFS, а не утверждение, что нужны ровно 108 дополнительных map keys: среди readers есть и другие типы ресурсов.
+
+Файлы отчёта:
+- `/tmp/SilverPalace_LatestMapKeyProbe.txt`;
+- `/tmp/SilverPalace_CellPackageAvailability_SelectedMapKeys.txt`.
+
+### 49.5. Следующий шаг
+
+1. Добавить семь извлечённых пар GUID/AES-256 в `AES_Key.txt` после получения их значений из локального macOS Keychain; не публиковать ключи в `RESEARCH.md`.
+2. Сопоставить ещё не смонтированные UTOC с базовыми map split chunks и историей patch-контейнеров.
+3. Продолжить адресное извлечение ключей из уже существующего `~/sp.multikey.core`, сначала для базовых map chunks, необходимых для missing World Partition cells.
+4. После открытия новых контейнеров повторить cell-package availability audit и затем разбирать содержимое доступных ячеек на gameplay actors, POIs и puzzle-related objects.
+
+Новый memory dump не создавался.
+
