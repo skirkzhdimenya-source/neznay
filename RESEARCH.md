@@ -4322,3 +4322,60 @@ Interpretation:
 Search the executable segment for other virtual calls loading the function pointer at vtable displacement `0x1C0`, then compare the contexts and argument shapes. Also inspect the three direct data records for `K2_GetRootComponent` and the property-related metadata around them. The goal is to identify the slot's concrete implementation or property class without guessing.
 
 Keep the main objective unchanged: find a verified path from the local player/controller to the Actor/Pawn instance, then read its RootComponent and world-space X/Y/Z. Do not treat the current generic Actor/property processing function as evidence that its input is the local player.
+
+
+## 98. RootComponent6 report: distinguish true vtable calls and inspect K2_GetRootComponent thunk
+
+The user shared `SilverPalace_IDA_RootComponent6.txt` from the repository. This report contains the first broad search for the instruction byte pattern corresponding to `LDR X8, [X8,#0x1C0]`, the surrounding metadata records for `K2_GetRootComponent`, and additional field-lookup callers. No further IDA renames were made.
+
+### 98.1. Raw 464 byte-pattern matches are not 464 virtual calls
+
+- The script found 464 aligned code heads containing the raw byte pattern.
+- Some hits are ordinary page-relative global loads, not vtable calls. Example: `0x100066FCC` follows an `ADRP X8, #qword_...@PAGE` and loads a global using its `@PAGEOFF`. The numeric page offset happens to be `0x1C0`.
+- Therefore the raw count is not meaningful as a count of virtual slots. A valid candidate needs data-flow evidence that the first load gets an object vtable, the next load reads the relevant slot, and an indirect call follows.
+
+### 98.2. Useful true virtual-call contexts found
+
+The report includes multiple code patterns with a vtable load followed by `BLR X8`, including:
+- `0x10379F7E8–0x10379F7F8`: prior reflected field lookup, then virtual slot `+0x1C0`, called with container object in `X1` and zero in `X2`; result is checked and then type-validated.
+- `0x103CE54B4–0x103CE54C4` and `0x103CE57AC–0x103CE57BC`: same pattern immediately after `HYP_UStruct_FindFieldByName`.
+- `0x1045C6BA8–0x1045C6BB8`: another reflected lookup followed by the same accessor call and a SceneComponent class check.
+- `0x103CE58F0–0x103CE5920`: field lookup and the same slot call in a comparison/binding path.
+- Other `+0x1C0` calls have different argument/return shapes (for example float-returning accessors or Swift metadata loads) and must not be conflated with the reflected-property accessor merely because the slot displacement is identical.
+
+Interpretation:
+- The repeated field-lookup → vtable-slot-`0x1C0` → object result → class check structure is strong evidence that the relevant property class's slot reads an object-valued property from a container.
+- A likely semantic category is an object-property value getter, but the precise engine method name and concrete property subclass are still unconfirmed. Keep all semantic naming hypotheses prefixed by `HYP_`.
+
+### 98.3. `K2_GetRootComponent` metadata points to native wrapper functions
+
+The `K2_GetRootComponent` string at `0x10A2B66BB` has three data xrefs. In particular:
+- Record at `0x10BA6C3A8` associates it with code address `0x103A6E830` (range `0x103A6E830–0x103A6E84C`).
+- Record at `0x10BA6E390` associates it with `0x103A6E84C` (range `0x103A6E84C–0x103A6E890`).
+- Neighboring records pair other reflected function names with adjacent code addresses in the `0x103A6E...` region.
+
+Interpretation:
+- These are concrete code pointers associated with the reflected function metadata table, making them high-value candidates to inspect.
+- The report does not yet establish which pointer is the native implementation, exec thunk, or registration callback. Do not label `sub_103A6E830` as the actual getter until decompiled.
+- Inspect both functions and their callers/xrefs, alongside adjacent wrappers for `K2_GetActorLocation`, to determine the registration pattern.
+
+### 98.4. Other field-lookup callers reinforce the generic property-access pattern
+
+The `sub_103624234`, `sub_103CE544C`, `sub_103CE5744`, and `sub_103CE5838` callers:
+- Resolve field names using `HYP_UStruct_FindFieldByName`.
+- Invoke the field object's virtual slot at `+0x1C0) with the container object and index/selector zero.
+- Use the returned object or follow-up metadata in subsequent type/class validation or binding work.
+
+These are generic metadata/property workflows; they do not prove the container object is the local player.
+
+### 98.5. Next bounded step
+
+In the open IDA database, decompile and disassemble:
+- `sub_103A6E830` (`K2_GetRootComponent` metadata-associated pointer),
+- `sub_103A6E84C` (second associated pointer),
+- `sub_103A6E4F0` and `sub_103A6E53C` (neighboring `K2_GetActorLocation` pair, to compare the metadata registration pattern),
+- optionally `sub_103A16C2C` and `sub_103A67D60` from the separate record at `0x10BA692E0).
+
+Also decompile `sub_10379F864) and inspect the call at `0x10379F7F8` as a second independent reflected-property accessor example. Do not infer the virtual slot's exact API name until the wrapper/property-class evidence supports it.
+
+Primary target remains unchanged: identify the local player's Actor/Pawn instance, obtain its RootComponent, and then obtain world-space X/Y/Z.
