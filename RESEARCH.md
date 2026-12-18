@@ -6423,3 +6423,39 @@ The helper and README instructions have been committed and fetched back from Git
 Run `ProbeCurrent33MapKeysFullDump.py` with the existing `.venv-map-probe` Python environment. If it finds candidates, run the isolated validator. If it finds none, the retained 08:40 core snapshot does not contain any key values in the confirmed GUID-adjacent record layout for these five current UTOCs. In that case, the next investigation should establish whether the game process had loaded these .33 containers by 08:40 and, only if needed, plan a new live read/dump after the target map content is loaded. Do not silently repeat generic full-memory scans.
 
 No new dump was created. No AES values were added to `AES_Key.txt`.
+
+## 149. Correction: the retained 08:40 core is from game version 1.0.0.31
+
+The user clarified that `~/sp.multikey.core` was captured while Silver Palace was running version `1.0.0.31`, not the current `1.0.0.33`.
+
+This changes the interpretation of §§146–148:
+- The five target GUIDs belong to current `Normal-1.0.0.33-001` map patch containers.
+- The previous 64-MiB probe's zero matches are expected to be uninformative for these .33 containers because the snapshot was taken on .31.
+- The proposed full 11.7-GB scan of that old core is cancelled and must not be run.
+- The old core may still contain useful .31 data, but it is not the correct snapshot for finding keys that first appeared in .33.
+
+### 149.1. Fresh capture procedure added
+
+Added `tools/map_asset_inventory/CaptureCurrent33Core.sh`. Before deleting the existing `~/sp.multikey.core`, it checks:
+1. the `Normal-1.0.0.33-001` content directory exists;
+2. exactly one `SilverPalaceClient` process is running;
+3. that process has visible open files under the exact .33 content directory;
+4. LLDB is available;
+5. projected free disk after removing the old core is at least 12,500,000 KB.
+
+Only after all preflight checks and sudo authentication does it delete the old core and capture a replacement using LLDB `process save-core`, then detach. It sets the resulting core to the current user with mode 0600, checks that the output is a nonempty Mach-O file, and writes `/tmp/SilverPalace_Current33_CoreCapture.txt` with the capture version, timestamp, PID, path, byte size, file type and visible open .33 files. If preflight fails, the old core remains untouched.
+
+### 149.2. Scanner now requires proof of a fresh .33 capture
+
+Updated `ProbeCurrent33MapKeysFullDump.py` so it refuses to scan unless:
+- `/tmp/SilverPalace_Current33_CoreCapture.txt` exists;
+- it records `CaptureVersion=Normal-1.0.0.33-001`;
+- the metadata core path exactly matches `~/sp.multikey.core`;
+- metadata byte size exactly matches the current file;
+- the metadata lists open files under `Normal-1.0.0.33-001/`.
+
+The README now instructs the user to capture the current .33 process first. The capture script, scanner change, README, and this correction have been committed and fetched back from GitHub to verify their contents.
+
+Next step: open the current .33 game, enter the open world and allow it to finish loading, then run `CaptureCurrent33Core.sh`. Do not run any old-dump scan.
+
+No new core has been captured by the assistant. The user must run the local capture script. No AES values were added to `AES_Key.txt`.
