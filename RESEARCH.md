@@ -2386,3 +2386,19 @@ Probe использует `FSoftObjectPath.TryLoad(provider, out UObject)`. П�
 Локальный вывод пользователя: `/tmp/SilverPalace_CellContentProbe.txt`. Предупреждения компилятора `CS8321` (неиспользуемая локальная функция Csv) и `CS8600` (nullable conversion) не помешали запуску.
 
 Никакой новый memory dump не делался; AES keys повторно не искались.
+
+## 47. Сессия 41 — подтверждено: пример неудачной WorldAsset-ссылки отсутствует в VFS
+
+Пользователь запустил диагностический probe для успешной ячейки `C47916XRIVCBP878CZWQYLOKV` и неудачной `3FI5PEAMJG9CI5XIIBK3OO72U`.
+
+Подтверждённое:
+- Provider успешно собрал 23 241 доступный файл после монтирования пяти контейнерных групп.
+- `C479...` существует как `SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/C47916XRIVCBP878CZWQYLOKV.umap`; обычный `provider.LoadPackage(file)` успешно парсит пакет и возвращает 11 exports. Среди них две `BP_OW_Night_Buildinglight_PointLight` и их `PointLightComponent`.
+- `3FI5...` не найден ни одним совпадением в `provider.Files.Keys`; `provider.TryGetGameFile(packagePath, out file)` возвращает false (`PACKAGE FILE NOT FOUND`). Это не ошибка парсера и не доказательство пустой ячейки: ссылающийся на неё persistent map содержит ссылку, но сам cell package отсутствует среди текущих 23 241 mounted files.
+- `FSoftObjectPath.TryLoad` скрывал фактическую причину, поскольку внутри в конечном счёте `TryLoadPackageObject` вызывает `SafeLoadPackageObject`, который ловит исключения и возвращает null.
+
+Следующий шаг: сделать полный инвентарный pass по всем 16 871 typed cells, используя `provider.TryGetGameFile(packagePath, out file)` для каждой `WorldAsset` ссылки. Посчитать существующие и отсутствующие cell packages в целом и по grid; вывести примеры present/missing. Отдельно подсчитать все имеющиеся `.umap` в `/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/`. Это установит, насколько неполон текущий комплект PAK/UTOC, до массового разбора содержимого.
+
+Пока не делать вывод, что все 40 предыдущих ошибок — missing file: проверен только один неудачный пример. Нужен полный file-existence audit.
+
+Новый memory dump не нужен; ключи остаются в Keychain.
