@@ -3551,3 +3551,43 @@ LLDB attach and detach both succeeded again. The user reported that game audio d
 Inspect the main executable offline (without attaching to the live process): check Mach-O sections, symbol availability, and a narrow set of UE-related symbol/string indicators. Do not modify the executable, change its signature/entitlements, scan or dump live memory, inject code, or create a new process dump.
 
 No process memory contents were read in this module-list pass. No memory writes, breakpoints, injection, entitlement/SIP changes, new dump, or game-file modifications were performed.
+
+## 72. Offline Mach-O inspection of SilverPalaceClient
+
+### 72.1. Binary format and image layout
+
+User inspected the on-disk executable at the PlayCover app bundle path with `file`, `otool -hv`, and `otool -l`.
+
+Observed:
+- `Mach-O 64-bit executable arm64` (thin ARM64 executable).
+- Header: `MH_MAGIC_64`, filetype `EXECUTE`, 101 load commands, `sizeofcmds = 12232`.
+- Flags include `NOUNDEFS`, `DYLDLINK`, `TWOLEVEL`, `WEAK_DEFINES`, `BINDS_TO_WEAK`, `PIE`, and `MH_HAS_TLV_DESCRIPTORS`.
+- `__TEXT` VM address `0x100000000`, VM size `0x0b580000` (about 181.5 MiB), initial protection `r-x`.
+- `__DATA_CONST` VM address `0x10b580000`, size `0x019d0000` (about 25.8 MiB), initial protection `rw-` as reported in the load command.
+- `__DATA` VM address `0x10cf50000`, size `0x00690000` (about 6.56 MiB).
+- `__LINKEDIT` VM address `0x10d5e0000`, size `0x0042c000` (about 4.17 MiB).
+- Load commands include `LC_SYMTAB`, `LC_DYSYMTAB`, and `LC_FUNCTION_STARTS`.
+
+The `__TEXT` preferred base `0x100000000` plus the LLDB image slide `0x4c8000` matches the previously observed live image address `0x1004c8000`.
+
+### 72.2. Symbol and string findings
+
+The user's `nm -arch arm64 -m` filter did not return names matching `UObject`, `UWorld`, `AActor`, `APawn`, `ACharacter`, `APlayerController`, `FEngineLoop`, `GUObjectArray`, `GWorld`, `Unreal`, or `CoreUObject`. This does not establish that the complete symbol table is empty; it only establishes that those readable name patterns were not found in the filtered output.
+
+The `strings -a` filter did find UE source-path strings, including:
+- `Runtime/CoreUObject/Private/UObject/UObjectBase.cpp`;
+- `Runtime/Engine/Private/GameInstance.cpp`;
+- `Runtime/Engine/Private/LocalPlayer.cpp`;
+- numerous UE5 Engine/CoreUObject and game/plugin source paths.
+
+The embedded build path includes `/Users/happyelements/UE5/Builds/LSJ-0102001009/G/IOS_1.0_official_Weekly_Global_Game/`, providing strong build-provenance evidence for a UE5 iOS project. The source-path strings are useful component-name clues but do not by themselves establish function addresses or prove that full DWARF debug information is present.
+
+### 72.3. Interpretation and limits
+
+The executable is consistent with a monolithic UE5/Catalyst build: no separate UE runtime image appeared in the previous LLDB image list, and this executable contains UE source-path strings. This remains a working conclusion until code/section metadata or a debug symbol companion gives stronger confirmation. The presence of `LC_SYMTAB` only means a symbol-table load command exists; it does not guarantee useful UE names survived stripping or are exposed to `nm`.
+
+No player coordinate address, UObject pointer, GWorld pointer, or live-memory value has been identified. No live process was attached or read during this offline inspection. No game binary was modified and no new dump was created.
+
+### 72.4. Next bounded inspection
+
+Continue offline against the executable: inspect the actual `LC_SYMTAB` fields and `nm` output counts, check for adjacent `.dSYM`/debug-symbol files and DWARF sections, then target UE metadata/string references such as `UObjectBase`, `FUObjectArray`, `World`, `GameInstance`, and `LocalPlayer`. Avoid broad live-memory scans and further LLDB attachment until the user confirms the game's audio recovered after restarting it.
