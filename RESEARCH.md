@@ -3784,3 +3784,20 @@ User clarified that the same on-disk `SilverPalaceClient` executable is already 
 Reuse the user's existing analyzed GUI database. Do not execute the earlier standalone `idat -A -L... -o... -S...` command unless a later reason requires a separate batch database. Prepare a GUI-safe IDAPython script that does not call `ida_pro.qexit`, does not close the active database, and writes its report to a distinct `/tmp` output path. First confirm the active database input path and image base from IDA's Python console, then enumerate references to the known UE strings in that existing database.
 
 No new IDA database was created and no analysis was repeated after the user's clarification. No live process attach, process-memory access, binary modification, new dump, or game-file modification occurred.
+
+## 80. IDA 9.4 Scripts window and Python CLI identification
+
+### 80.1. Screenshot review
+
+User shared a screenshot of the GUI IDA Pro 9.4 session for SilverPalaceClient. The foreground dialog title is `Scripts - Snippets`; its left navigation contains Search, Snippets (selected), Scripts, and Examples. The scripting-language selector shows `IDC`. This is IDA 9.4's unified Scripts/Snippets manager, not an interactive Python console.
+
+At the bottom of the main IDA window, below the Output pane, the screenshot clearly shows a command-line input row with a `Python` selector/button at the left. This is the IDA CLI input line; clicking the language selector switches the command-line interpreter. The user can close the Scripts dialog and enter a short Python statement in the blank command-line field to verify the active database.
+
+### 80.2. Corrected interaction path
+
+Do not direct the user to `View > Open subviews > Python` as a required menu item in this IDA 9.4 setup. Instead:
+1. Close the foreground Scripts dialog using its red close control.
+2. Use the existing bottom command-line row; its left selector already displays `Python`.
+3. Click the blank input area to the right of `Python`, execute a one-line database identity check, and inspect the output in IDA's Output area.
+
+Alternatively, the unified Scripts window can run external scripts from its Scripts tab, but the bottom Python CLI is simpler for the initial two-value check. Do not create another IDA database or repeat auto-analysis. No script has yet been run in the current GUI database.
