@@ -3846,3 +3846,40 @@ This confirms that the active GUI database is for the expected on-disk SilverPal
 ### 83.2. Next step
 
 Query Xrefs in this existing, already analyzed GUI database using the confirmed static EAs (`0x100000000 + file offset`). Verify the bytes at each expected string EA before querying references, then record reference source addresses, containing functions, and disassembly. Save the full report under `/tmp` and copy a size-bounded summary to the clipboard. Do not start a second IDA database or repeat auto-analysis. No live process attach or memory access is required.
+
+## 84. First IDA Xref results
+
+### 84.1. Run context
+
+User ran the IDAPython Xref script in the already-open and analyzed GUI database. It verified all 12 hard-coded strings against bytes at `image_base + file_offset` with image base `0x100000000`. All 12 targets matched exactly. The script reported 93 total Xrefs.
+
+### 84.2. Code references worth inspecting
+
+- `UWorld::InitializeActorsForPlay` at `0x10a2f31b5`: one Xref from instruction `ADRL X1, aUworldInitiali` at `0x1048377c0`, inside `sub_10483778C` (`0x10483778c–0x1048380d0`).
+- `TheWorld` at `0x10a244dfc`: one code Xref from `ADRL X1, aTheworld` at `0x101183928`, inside `sub_101182B5C` (`0x101182b5c–0x10118438c`).
+- `VectorProperty` at `0x10a244940`: one code Xref from `ADRL X1, aVectorproperty` at `0x101182d70`, inside the same `sub_101182B5C`; two additional data Xrefs at `0x10b7f7e68` and `0x10caf4890`.
+- `RotatorProperty` at `0x10a24494f`: one code Xref from `ADRL X1, aRotatorpropert` at `0x101182d88`, inside `sub_101182B5C`; one additional data Xref at `0x10caf4950`.
+- `MoveActor` at `0x10a244e54`: one code Xref from `ADRL X1, aMoveactor` at `0x101183a00`, inside `sub_101182B5C`; two additional data Xrefs at `0x10c1e5498` and `0x10c1e55e8`.
+- `BlueprintGeneratedClass` at `0x10a247ac2`: one code Xref from `0x109e702a0`, inside `sub_109E70280` (`0x109e70280–0x109e702c4`).
+- `FName` at `0x10a30c21a`: four Xrefs, three in code: `0x104d3a894` and `0x104d3a8c8` in `sub_104D3A87C` (`0x104d3a87c–0x104d3a924`), `0x104d3b42c` in `sub_104D3B414` (`0x104d3b414–0x104d3b554`), and `0x104d3b558` in `sub_104D3B554` (`0x104d3b554–0x104d3b564`).
+- `UWorld` at `0x10a30c2c8`: two code Xrefs at `0x104d41c3c` and `0x104d41c80`, both in `sub_104D41C24` (`0x104d41c24–0x104d41d24`).
+- `UObject` at `0x10a30b493`: three code Xrefs: `0x104cfe94c` in `sub_104CFE570` (`0x104cfe570–0x104cff33c`), and `0x104d2b4fc`, `0x104d2b548` in `sub_104D2B4E4` (`0x104d2b4e4–0x104d2b5b4`).
+
+### 84.3. Data-only source-path Xrefs
+
+The source-path strings produce many references in data rather than code:
+- `UObjectArray.cpp`: 16 Xrefs at `0x10b6431b8–0x10b643398`, spaced `0x20` bytes apart; all displayed as `DCQ aRuntimeCoreuob_55` and outside an IDA function.
+- `UObjectBase.cpp`: 13 Xrefs at `0x10b6433f0–0x10b643530` plus `0x10b6441c0` and `0x10b6441e0`; displayed as `DCQ aRuntimeCoreuob_56`, outside an IDA function.
+- `UObjectGlobals.cpp`: 44 Xrefs, primarily entries from `0x10b643650` through `0x10b643950` and `0x10b643c40` through `0x10b643e20`, plus `0x10b6440a8`, `0x10b6440c8`, `0x10b6440e8`; displayed as `DCQ aRuntimeCoreuob_57`, outside an IDA function.
+
+These appear to be references in data tables/metadata; they are not yet identified as executable implementations of those source files. Their enclosing data structures and segment should be inspected separately if needed.
+
+### 84.4. Interpretation and limits
+
+The most promising immediate function for inspection is `sub_101182B5C`, because it references `TheWorld`, `VectorProperty`, `RotatorProperty`, and `MoveActor` from code. This suggests a common registration, reflection, metadata, or binding routine, but the Xrefs alone do not prove its exact purpose. `sub_10483778C` is a separate candidate associated with the `UWorld::InitializeActorsForPlay` source/function-name string; this string reference alone does not prove that the function implements `InitializeActorsForPlay`.
+
+The `UWorld` and `UObject` string references in the `0x104C...–0x104D...` range provide further candidate functions to inspect. No player coordinate address, player pawn instance, `GWorld` pointer, or live-memory value has been identified.
+
+### 84.5. Next bounded step
+
+Export pseudocode and disassembly for `sub_101182B5C`, `sub_10483778C`, `sub_109E70280`, `sub_104D3A87C`, `sub_104D3B414`, `sub_104D41C24`, `sub_104CFE570`, and `sub_104D2B4E4` from the existing GUI database. Include function names, start/end EAs, incoming/outgoing call xrefs, and strings referenced by each function. Save the full report under `/tmp` and copy a size-bounded summary to clipboard. No need to rerun auto-analysis or create a new database. No live process attach, process-memory access, binary patching, code injection, or new dump occurred during this Xref pass.
