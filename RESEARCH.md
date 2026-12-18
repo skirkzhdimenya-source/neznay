@@ -3706,3 +3706,35 @@ No player coordinate address, player pawn instance, `UWorld` pointer, or live-me
 ### 75.4. Next bounded inspection
 
 Continue offline: query the Mach-O section/load-command mapping for the file range around `0xa244000–0xa30d000`, extract a focused window of adjacent UE strings, and inspect references to the known strings in the executable. Prefer small, targeted output rather than another broad `strings` dump. Before resuming LLDB use, obtain confirmation that the game audio recovered after restarting Silver Palace.
+
+## 76. Mach-O cstring mapping and audio recovery
+
+### 76.1. String-to-section mapping
+
+User ran a small read-only Mach-O parser over the on-disk `SilverPalaceClient` executable and mapped eight UE string file offsets to section VM addresses. Every tested string lies in `__TEXT,__cstring`.
+
+The reported `__TEXT,__cstring` section starts at preferred VM address `0x10a187b40` and has size `0x36c599`. For each tested target, the parser returned `preferred VM address = 0x100000000 + file offset`, consistent with the Mach-O `__TEXT` preferred base plus the section-relative file/VM delta.
+
+Mapped examples:
+- file offset `0xa2448b3` (`ByteProperty`) → preferred VM `0x10a2448b3`;
+- `0xa247ac2` (`BlueprintGeneratedClass`) → `0x10a247ac2`;
+- `0xa2494e1` (`UObjectArray.cpp`) → `0x10a2494e1`;
+- `0xa249518` (`UObjectBase.cpp`) → `0x10a249518`;
+- `0xa2f31b5` (`UWorld::InitializeActorsForPlay`) → `0x10a2f31b5`;
+- `0xa30b493` (`UObject`) → `0x10a30b493`;
+- `0xa30c21a` (`FName`) → `0x10a30c21a`;
+- `0xa30c2c8` (`UWorld`) → `0x10a30c2c8`.
+
+The nearby string window revealed additional useful UE names, including `VectorProperty`, `RotatorProperty`, `Transform`, `Transform3f`, `Transform3d`, `Camera`, `Actor`, `Pawn`, `Components`, `TheWorld`, `MoveActor`, `Rotation`, and the reflection property-bag enums/types. The `0xa244000–0xa245800` cluster contains contiguous property/type names; the `0xa247800–0xa24b000` cluster contains CoreUObject source paths and metadata names.
+
+### 76.2. Address interpretation
+
+These are static preferred virtual addresses derived from the executable's Mach-O segment/section mapping, not live process addresses. The image slide must be added to obtain runtime addresses for a particular launch, and the slide can change after restart. The current task is to use the preferred addresses for static cross-reference analysis.
+
+### 76.3. Audio recovery
+
+User confirmed that game audio returned after restarting Silver Palace. The earlier audio loss occurred after the LLDB attach/status/detach test; debugger suspension may have interrupted audio state, but causation remains unproven. Because the restart restored audio, no persistent game audio damage is indicated by the available evidence.
+
+### 76.4. Next bounded step
+
+Use an offline disassembler (IDA or Ghidra) on the on-disk executable and inspect cross-references to the mapped strings, starting with `UWorld::InitializeActorsForPlay`, `UObjectArray.cpp`, `UObjectBase.cpp`, and `TheWorld`. Identify only code/data references and surrounding function boundaries; do not infer player-coordinate offsets from string addresses. Do not reconnect to the live process until a specific static-analysis question justifies it. No memory read, write, injection, new dump, executable modification, or game-file modification occurred in this pass.
