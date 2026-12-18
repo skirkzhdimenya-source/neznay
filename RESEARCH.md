@@ -134,3 +134,74 @@
 - Объяснять новые команды и термины простыми словами прямо по ходу исследования.
 - Не изменять оригинальное приложение без отдельной необходимости; эксперименты проводить на копиях.
 - Не записывать в журнал секреты, токены, пароли и персональные данные.
+
+
+## 8. Сессия 2 — полное дерево Mach-O и ресурсы
+
+### 8.1. Что проверили
+
+- Общий размер пакета приложения.
+- Крупнейшие файлы и каталоги.
+- Все файлы внутри приложения на предмет формата Mach-O.
+- Файлы с именами, содержащими названия нескольких известных движков и форматы ресурсов.
+
+### 8.2. Подтверждённые результаты
+
+1. **Размер пакета приложения — около 3,4 ГБ.**
+2. Каталог cookeddata/silverpalace/content/paks занимает около **3,2 ГБ**.
+3. Среди крупнейших ресурсов обнаружены:
+   - pakchunk0-extern-iosclient.ucas — около 1,1 ГБ.
+   - pakchunk0-project-iosclient.pak — около 901 МБ.
+   - pakchunk0-audioandmovie-iosclient.pak — около 421 МБ.
+   - pakchunk0-chapter0-iosclient.ucas — около 336 МБ.
+   - pakchunk0-munin-iosclient.ucas — около 125 МБ.
+   - pakchunk0-hugin-iosclient.ucas — около 125 МБ.
+   - pakchunk0-tabledata-iosclient.pak — около 99 МБ.
+   - pakchunk0-project-iosclient.ucas — около 93 МБ.
+   - pakchunk0-logicres-iosclient.ucas — около 85 МБ.
+   - pakchunk0_scriptrelease-iosclient.pak — около 18 МБ.
+   - pakchunk0-uijson-iosclient.pak — около 6,3 МБ.
+4. Найдены файлы с расширениями .utoc рядом с соответствующими .ucas, например pakchunk0-extern-iosclient.utoc и pakchunk0-logicres-iosclient.utoc.
+5. **Всего найдено 3 Mach-O-файла:**
+   - SilverPalaceClient — arm64 executable, 223 521 760 байт (примерно 213 MiB).
+   - Frameworks/Interpose.framework/Interpose — arm64 dynamic library, 68 976 байт.
+   - PlugIns/AKInterface.bundle/Contents/MacOS/AKInterface — universal bundle, архитектуры x86_64 и arm64, 311 424 байта.
+6. По шаблонам имён *unity*, *unreal*, *cocos*, *il2cpp*, *godot*, *.metallib, *.lua, *.jsbundle характерных файлов не найдено. Результат ограничен только этими шаблонами имён и не является проверкой содержимого бинарников.
+
+### 8.3. Вывод о движке
+
+**Сильное свидетельство Unreal Engine:**
+
+- Внутри приложения находится крупный каталог cookeddata/.../content/paks.
+- Одновременно присутствуют контейнеры .utoc и .ucas.
+- Документация Epic Games описывает .utoc / .ucas как формат контейнеров Unreal Engine Io Store; .pak также является форматом упаковки контента Unreal Engine.
+- Официальная документация: [Project Section — Packaging (Epic Games)](https://dev.epicgames.com/documentation/unreal-engine/project-section-of-the-unreal-engine-project-settings?lang=en-US), [Zenserver Streaming — container files (Epic Games)](https://dev.epicgames.com/documentation/en-us/unreal-engine/how-to-use-zenserver-streaming-to-play-on-target-in-unreal-engine).
+
+Это делает Unreal Engine **практически подтверждённым рабочим выводом**, хотя точную версию движка и конфигурацию сборки пока не установили. Наличие одновременно .pak и .utoc / .ucas не следует трактовать как противоречие: в одном пакете могут сосуществовать разные контейнеры/группы ресурсов.
+
+### 8.4. Что означают новые термины
+
+- **Cooked data** — ресурсы проекта, предварительно подготовленные (скомпилированные/преобразованные) для целевой платформы. Это уже не исходные файлы редактора.
+- **PAK** — архивный контейнер Unreal Engine для упакованных ресурсов.
+- **IoStore** — система Unreal Engine для хранения и чтения упакованных ресурсов.
+- **UTOC** — таблица/индекс контейнера IoStore; помогает движку находить данные.
+- **UCAS** — файл с содержимым контейнера IoStore.
+- **Chunk** — часть упакованного контента. Названия extern, project, audioandmovie, chapter0, munin, hugin, tabledata, logicres, scriptrelease, uijson выглядят как логические группы, но их точное назначение ещё предстоит подтвердить.
+- **Monolithic executable** — сборка, где значительная часть кода движка и игры может быть скомпонована в один исполняемый файл вместо множества отдельных динамических библиотек.
+
+### 8.5. Обновлённые гипотезы
+
+- Рабочая гипотеза: Silver Palace использует Unreal Engine.
+- Основной исполняемый файл SilverPalaceClient размером около 213 MiB может содержать большую часть кода игры и статически скомпонованные компоненты движка. Это предстоит проверить по строкам, символам и метаданным.
+- Имена контейнеров могут указывать на отдельные подсистемы контента, но пока нельзя утверждать, какие из них содержат скрипты, таблицы или игровую логику.
+- Отсутствие отдельной UnrealEngine/UE4/UE5 библиотеки не опровергает Unreal: код движка может быть скомпонован с главным Mach-O.
+
+### 8.6. Следующее действие
+
+Проверить основной SilverPalaceClient на признаки Unreal Engine:
+
+1. Извлечь строки из бинарника и поискать характерные Unreal-имена (FEngineLoop, UObject, FName, LogInit, LogCore, Unreal Engine, EngineVersion и похожие).
+2. Посмотреть таблицу символов и проверить, сохранились ли имена функций/классов.
+3. Проверить строки и метаданные контейнеров .utoc / .ucas без изменения оригинальных файлов.
+4. Только после этого выбрать первый бинарник и конкретные функции для анализа в IDA/Ghidra.
+
