@@ -3801,3 +3801,15 @@ Do not direct the user to `View > Open subviews > Python` as a required menu ite
 3. Click the blank input area to the right of `Python`, execute a one-line database identity check, and inspect the output in IDA's Output area.
 
 Alternatively, the unified Scripts window can run external scripts from its Scripts tab, but the bottom Python CLI is simpler for the initial two-value check. Do not create another IDA database or repeat auto-analysis. No script has yet been run in the current GUI database.
+
+## 81. Use Shift-F2 Scripts manager and clipboard report
+
+### 81.1. User workflow feedback
+
+User clarified that `Shift+F2` opens the IDA 9.4 Scripts manager and that the Python command-line field at the bottom of the main window is inconvenient for transferring results into chat. The previously suggested Python CLI is therefore not the preferred interaction route.
+
+### 81.2. Corrected workflow
+
+Use the existing GUI database and the `Shift+F2` Scripts manager. Select the `Scripts` section in the dialog's left navigation (not `Snippets`), import a small `.py` script, and press `Run`. A first script should write the active database identity to a `/tmp` text report and copy the same short report to the macOS clipboard using `pbcopy`, so the user can paste the result directly into chat. Do not close the active database or call `ida_pro.qexit`.
+
+For subsequent Xref collection, use the same Scripts-tab workflow and copy a size-bounded report to the clipboard, while also retaining the full report on disk. Do not request long command-line output from the user or create a separate IDA database. No IDA script has yet been run in the current GUI database.
