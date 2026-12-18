@@ -2877,3 +2877,89 @@ Provider сообщил:
 - AndLogicOperator — 95 cell records.
 
 Сохранить actor class/name/label, package path, root transform, список property names и неразрешённые Actor references. После этого отдельно исследовать BP_CloseDoorTrigger_C, классы с Door/Trigger/Interact/Puzzle/Safe/Chest/Key/Lock в именах и их ссылки. Не открывать и не изменять исходные игровые контейнеры; новый memory dump не создавать.
+
+## 58. Полный Actor inventory сеток SewerEntrance и AndLogicOperator
+
+### 58.1. Объём обработки
+
+CUE4Parse прошёл все cell packages, для которых в этих двух Grid удалось получить путь и найти файл в виртуальном индексе:
+- AndLogicOperator: 95 packages;
+- SewerEntrance: 101 package;
+- всего обработано: 196 из 197 cell records этих Grid (по общему World Partition аудиту в каждой из них была одна запись без WorldAsset path только в SewerEntrance; AndLogicOperator обработана полностью).
+
+Ошибок загрузки cell packages: 0.
+
+### 58.2. Actor reference resolution
+
+- Actor references из ULevel: 1 011;
+- разрешены в UObject: 781;
+- не разрешены: 230;
+- actor records, добавленные в инвентарь: 781.
+
+Неразрешённые ссылки сохранены отдельно, с Grid, Cell, package path, сырым индексом FPackageIndex, типом ссылки и краткой ошибкой. Их нельзя считать отсутствующими акторами: часть ссылок может указывать на внешние imports / классы / зависимости, требующие отдельного разрешения.
+
+### 58.3. Классы
+
+| ExportType / class | Records |
+|---|---:|
+| BP_OW_Night_Buildinglight_PointLight_C | 198 |
+| WorldSettings | 196 |
+| SpotLight | 148 |
+| StaticMeshActor | 76 |
+| SPInstancedActor | 30 |
+| NiagaraActor | 23 |
+| PointLight | 22 |
+| UObject | 13 |
+| BoxReflectionCapture | 12 |
+| BP_OW_Night_Buildinglight_SpotLight_C | 12 |
+| PostProcessVolume | 12 |
+| BP_WaterDrip_001_C | 11 |
+| PCGRiver | 11 |
+| BP_Waterfall_C01_C | 10 |
+| BP_InteractiveWaterSurface_A01_C | 4 |
+| BP_PD_Prop_Decorate_Candle_A_Merge_Wood_OUT_04_C | 1 |
+| BP_Waterfall_B01_C | 1 |
+| PCGLake | 1 |
+
+### 58.4. Интересные gameplay-кандидаты
+
+Автоматический фильтр по имени класса, имени объекта, ActorLabel и именам свойств выделил 17 записей:
+- 12 actor records с именем BP_CloseDoorTrigger_C... (парсер классифицировал их как базовый UObject);
+- 4 BP_InteractiveWaterSurface_A01_C;
+- 1 SPInstancedActor с AndLogicOperator в имени.
+
+Наиболее важные свойства для последующего анализа BP_CloseDoorTrigger_C:
+- bEnable;
+- SceneRootComponent;
+- MeshCollisionComponent;
+- DirectionVisComponent;
+- TransitionBoxCollisionComponent;
+- RootComponent;
+- Tags (есть не во всех экземплярах).
+
+Это подтверждает, что за именем триггера лежит объект с набором collision/visibility-related компонентов и enable-флагом. Его точная функция, событие закрытия двери и связи с конкретной дверью пока не установлены.
+
+Идентичные/похожие координаты встречаются у нескольких trigger records, например X=162851, Y=30646.47, Z=28591.19; у других координаты равны (0,0,0), (0,0,-500) или (0,0,-1050). Пока нельзя считать все эти значения корректной мировой позицией триггера: следует прочитать компоненты и их relative/world transforms, а также проверить class/import mapping.
+
+Четыре BP_InteractiveWaterSurface_A01_C выглядят как интерактивные водные поверхности по имени класса и содержат свойства GroundShapeSplineComponent, StaticMeshComponent, PCGComponent, AddBorder и дополнительные параметры материала. Их игровая функция пока не исследована.
+
+### 58.5. Технические и декоративные классы
+
+Основную массу инвентаря составляют освещение, статические/инстансные меши, Niagara, PCG, отражения и PostProcess. Они полезны для реконструкции окружения, но сами по себе не свидетельствуют о головоломках.
+
+### 58.6. Локальные результаты
+
+- Summary: /tmp/SilverPalace_CellActors_SewerAndLogic.txt
+- Actors CSV: /tmp/SilverPalace_CellActors_SewerAndLogic.csv
+- Unresolved references CSV: /tmp/SilverPalace_CellActors_SewerAndLogic_Unresolved.csv
+
+### 58.7. Следующий шаг
+
+Точечно разобрать экземпляры BP_CloseDoorTrigger_C:
+1. прочитать полные class / outer / super references;
+2. извлечь типы и значения всех property tags, особенно bEnable, Tags и component references;
+3. загрузить SceneRootComponent, MeshCollisionComponent, DirectionVisComponent, TransitionBoxCollisionComponent и RootComponent;
+4. получить их object names, export types, relative transforms и world transforms, где доступны;
+5. найти ссылки на соседние Door actors и определить, какой именно объект закрывается.
+
+После проверки триггеров перейти к BP_InteractiveWaterSurface_A01_C и затем расширить Actor inventory на остальные gameplay-oriented Grid. Никаких изменений игровых файлов и нового memory dump не делалось.
