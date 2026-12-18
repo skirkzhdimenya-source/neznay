@@ -3345,3 +3345,35 @@ GeneratedClass.ComponentTemplates содержит 0 элементов, но SC
 ### 65.4. AES inventory and dump status
 
 Повторно проверен AES_Key.txt: ровно 342 AES mapping entries. В этом Blueprint-проходе новых ключей или новых GUID→key соответствий не найдено, поэтому файл ключей не изменялся. Существующий sp.multikey.core не читался и новый memory dump не создавался.
+
+## 66. Game update to 1.0.0.33 and first coordinates HUD test
+
+### 66.1. Version transition — user-reported, pending local metadata verification
+
+During the coordinate HUD experiment, the user reported that Silver Palace had updated to version 1.0.0.33. This records the version shown/reported in the running game; the installed PlayCover bundle metadata, executable build identity, and updated PAK/IoStore inventory have not yet been independently checked.
+
+Consequently, all previously extracted map/Blueprint data, including the 342-key AES inventory and RingTower MoonPhases results, remains valid evidence for the earlier extracted build only. Do not assume that assets, package layouts, offsets, or memory structures are unchanged in 1.0.0.33 until compared. Do not discard the earlier results: they remain a baseline for version-diff analysis.
+
+### 66.2. First external HUD prototype
+
+A minimal macOS AppKit overlay was compiled and launched from:
+- source: `/tmp/SPCoordsOverlay.swift`;
+- executable: `/tmp/SPCoordsOverlay`.
+
+The user confirmed that the panel appeared over Silver Palace. It displays placeholder fields X/Y/Z; it does not yet read game memory, process state, or coordinates. It is a standalone macOS window and was not injected into Silver Palace or used to modify the game executable.
+
+The prototype uses a high window level (`.screenSaver`) and the `canJoinAllSpaces` / `fullScreenAuxiliary` collection behavior. The user observed that it remains above unrelated applications such as the browser when switching away from PlayCover. This is expected from the current window configuration and is a known prototype limitation. Later, scope its visibility/ordering to the PlayCover window or replace the global overlay with a less intrusive presentation.
+
+### 66.3. Safe next step: identify the current installed build
+
+Before reading live coordinates, perform read-only inventory of the currently running PlayCover/Silver Palace process and installed bundle:
+1. identify the process PID and executable path;
+2. read the installed app's Info.plist version/build fields;
+3. identify the current active PAK/IoStore directories and compare file counts, names, sizes, and modification times with the previous inventory;
+4. only after build identity and container changes are understood, decide whether old AES keys can mount the updated containers and whether new asset parsing is required.
+
+No new process dump or memory scan was performed for this HUD test. Preserve `/Users/denisrazuvaev/sp.multikey.core` as the earlier snapshot; do not create a replacement dump just to identify the new build. Do not publish AES key material in reports or terminal output.
+
+### 66.4. AES inventory status
+
+A fresh GitHub fetch confirmed that `AES_Key.txt` still contains 342 AES mapping entries. No new key was found or validated during this HUD/version transition, so `AES_Key.txt` is unchanged. Existing key mappings should be treated as candidate keys for the new build until mounted against the current containers.
