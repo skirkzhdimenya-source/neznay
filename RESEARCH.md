@@ -3502,3 +3502,26 @@ The embedded entitlement plist includes `com.apple.security.app-sandbox = true`,
 If continuing, perform a minimal LLDB attach/detach capability test on the existing PID `31182`, with no breakpoints, memory reads, register changes, code injection, or writes. The test should immediately detach after confirming attach and process status. If macOS denies attach, record the exact error and do not attempt to weaken system protections or alter game entitlements. A failed attach means the current external-reader approach is blocked under the present permissions; investigate supported alternatives before proceeding.
 
 No process memory contents were read in this pass; `vmmap` and `codesign` inspected metadata only. No new memory dump was created and no game files were modified.
+
+## 70. LLDB live-task attach / detach verified
+
+### 70.1. Attach test
+
+User ran `xcrun lldb --batch` against existing `SilverPalaceClient` PID `31182` with commands `process attach --pid 31182`, `process status`, and `process detach`.
+
+Observed result:
+- `process attach` succeeded; LLDB reported `Process 31182 stopped`.
+- Main thread stopped with `signal SIGSTOP` at `libsystem_kernel.dylib` symbol `mach_msg2_trap + 8`.
+- LLDB identified the target as `arm64-apple-ios-macabi` and resolved the executable path to the PlayCover app bundle's `SilverPalaceClient`.
+- `process status` confirmed the process was stopped.
+- `process detach` succeeded and reported `Process 31182 detached`.
+
+### 70.2. Interpretation
+
+This verifies that LLDB can acquire a live task/debugging session for this process under the current macOS/PlayCover setup. It makes read-only live-memory inspection technically viable. It does not yet verify that specific memory ranges can be read, nor does it locate UE objects or player coordinates.
+
+The target was stopped only for the brief attach/status/detach test. No memory read, breakpoint, register modification, memory write, code injection, entitlement change, SIP change, or new process dump was performed. The existing dump `/Users/denisrazuvaev/sp.multikey.core` was not touched.
+
+### 70.3. Next step
+
+Proceed with a read-only LLDB inventory: enumerate loaded images/modules and inspect selected VM region metadata, then detach. Do not scan broad memory or guess coordinate addresses until the module layout and candidate data regions are understood.
