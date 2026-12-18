@@ -6347,3 +6347,39 @@ Target only the five current map GUIDs listed in §145.2. Preserve the existing 
 If no candidate is found in the prior 64-MiB window, record that as a bounded negative result only; it does not prove that the key is absent from the entire dump or that it was resident when the dump was created. Check whether the current .33 content was already present in the process at dump time before widening the search.
 
 No AES key bytes were added to this research entry. No new dump was created.
+
+## 146. Targeted current 1.0.0.33 map-key probe prepared
+
+### 146.1. Timing caveat from the user's file metadata
+
+The retained `~/sp.multikey.core` is 11,733,532,672 bytes and its modification timestamp is 2026-12-18 08:40:23. The five current `Normal-1.0.0.33-001` map UTOCs are present, but macOS reports their modification timestamps as `1980-01-01 00:00:00` and their sizes are only 454–886 bytes. That timestamp is a package/container metadata value and does not establish when the current UTOCs were downloaded. Therefore the available file metadata cannot prove whether the .33 map assets were present in the process when the 08:40 dump was taken.
+
+### 146.2. Targeted candidate scanner
+
+Added `tools/map_asset_inventory/ProbeCurrent33MapKeys.py` as a separate read-only dump scanner. It targets only the five current map-split GUIDs:
+- `84A55B6B46DAB9648C5683A2D599D1A1` — A–M;
+- `2BFCDB0E480E819DBAB850BC5A6DCA58` — N–Z;
+- `4F03C3784F88EBBFF5E3B394E0AB3036` — 0–1;
+- `39385EBC4446E9C66C70D4982C98DF00` — 6–7;
+- `40588EEA478A80BEF4C2808F145AF0D6` — 8–9.
+
+It reuses the already known successful 64-MiB scan block(s), derived from `/tmp/SilverPalace_MultiKeyScan.txt`; it checks the exact existing core size and never invokes `gcore`. For aligned-memory candidates it additionally requires the exact target GUID in the 16 bytes immediately preceding the candidate key, with the FGuid word byte order recorded in §§51–52, before accepting the key as a high-confidence candidate. Hex/Base64 candidates are also tested against the existing first-Directory-Index-block plausibility check, but are marked as lacking adjacent-GUID evidence.
+
+Candidate values are staged in macOS Keychain under a separate `SilverPalace-Candidate-IoStore-...` service. They are not written to the regular active `SilverPalace-IoStore-GUID` service and are never printed or written as plaintext. The scanner writes a manifest containing only GUID, container path, fingerprint, offset, source, adjacency status, and staging-service name.
+
+### 146.3. Isolated CUE4Parse validator
+
+Added `tools/map_asset_inventory/key_validator/KeyValidator.csproj` and `Program.cs`. For every staged candidate, the validator creates a fresh empty provider root, registers only the exact target UTOC, confirms that this reader was initially unloaded, submits the candidate under the exact GUID, then requires both a positive `SubmitKey` mount result and the exact UTOC path appearing in `MountedVfs`.
+
+Only one uniquely successful key per GUID is promoted from the staging Keychain service to the regular `SilverPalace-IoStore-GUID` service. Failed no-mount candidates are removed from staging. Ambiguous results and runtime errors are not promoted. This utility does not edit `AES_Key.txt`.
+
+The new scanner, validator source, and README instructions have been committed and fetched back from GitHub to verify their contents. They have **not** yet been run on the user's Mac; no candidate or new .33 key has been confirmed at this point.
+
+### 146.4. Next step and safety boundary
+
+1. Run `ProbeCurrent33MapKeys.py` against the existing dump and paste its report.
+2. If candidates are staged, run the isolated CUE4Parse validator and review exact-UTOC mount results.
+3. Add only uniquely mounted mappings to `AES_Key.txt`, then rerun the current .33 asset inventory to confirm the five map-split containers and inspect the now-visible map packages.
+4. If no candidates are found in the previously scanned memory block(s), treat that as a bounded negative result only. It does not prove that the keys are absent from the entire dump or that they were resident in the process at dump time.
+
+No new dump was created. No AES values were added to this research entry.
