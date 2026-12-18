@@ -4379,3 +4379,62 @@ In the open IDA database, decompile and disassemble:
 Also decompile `sub_10379F864) and inspect the call at `0x10379F7F8` as a second independent reflected-property accessor example. Do not infer the virtual slot's exact API name until the wrapper/property-class evidence supports it.
 
 Primary target remains unchanged: identify the local player's Actor/Pawn instance, obtain its RootComponent, and then obtain world-space X/Y/Z.
+
+
+## 99. K2_GetRootComponent and K2_GetActorLocation wrappers expose static offsets
+
+The user ran `/tmp/SilverPalace_IDA_RootComponent7.py`. The output maps reflected Unreal function names to concrete exec-wrapper code addresses and exposes two useful object offsets. This is static analysis of the current Silver Palace binary; no runtime player instance has been identified yet.
+
+### 99.1. `K2_GetRootComponent` wrapper at `0x103A6E830`
+
+The metadata table at `0x10BA6C368` associates:
+- String `K2_GetRootComponent` at `0x10A2B66BB`
+- Function pointer `0x103A6E830`
+
+The wrapper body is:
+
+- `LDR X8, [X0,#0x1A0]`
+- `STR X8, [X2]`
+- `RET`
+
+The other instructions update the value at `X1 + 0x20`, consistent with generated/exec-wrapper frame bookkeeping; they do not alter the returned component pointer.
+
+Interpretation:
+- For the context object passed in `X0`, this wrapper returns the qword at object offset `0x1A0`.
+- Given the reflected function name and the matching return behavior, this is high-confidence evidence that the `RootComponent` member offset for this binary's Actor layout is `0x1A0` (decimal 416).
+- It is still a static layout fact for this exact binary/version/build, not a universal UE5 offset and not proof that a particular runtime object is the local player.
+- Candidate IDA label if applied: `HYP_Actor_ExecK2_GetRootComponent`. Keep `HYP_` because the exact wrapper ABI/type naming has not been independently source-matched.
+
+### 99.2. `K2_GetActorLocation` wrapper at `0x103A6E4F0`
+
+The metadata table associates:
+- String `K2_GetActorLocation` at `0x10A2B667B`
+- Function pointer `0x103A6E4F0`
+
+Observed behavior:
+- Loads root component pointer from `[X0 + 0x1A0]`.
+- If non-null, loads 16 bytes from `[RootComponent + 0x210]` and another 8 bytes from `[RootComponent + 0x220]`.
+- Writes those 24 bytes to the result buffer `X2`.
+- If the component is null, writes a 24-byte default vector from a global constant.
+
+Interpretation:
+- This matches the reflected `K2_GetActorLocation` function and is strong evidence that the Actor location result is copied from a 24-byte vector at RootComponent-relative offset `0x210) (decimal 528).
+- The adjacent 8-byte load at `+0x220` completes the 24-byte value. The output is consistent with the three-double `FVector` representation used by this arm64 UE build, although the exact type should remain a strongly supported inference until confirmed through additional callers or type metadata.
+- Practical static read chain for this binary: `Actor + 0x1A0 -> RootComponent`; then `RootComponent + 0x210 -> 24-byte location vector`.
+- Do not yet label this as a verified live world-space player position: the wrapper is named `K2_GetActorLocation`, but we have not identified the runtime Actor pointer or independently checked the transform semantics in this build.
+- Candidate IDA label if applied: `HYP_Actor_ExecK2_GetActorLocation`.
+
+### 99.3. The second metadata pointers are lazy function-metadata accessors
+
+- `sub_103A6E84C`, paired with `K2_GetRootComponent` in the adjacent metadata record, lazily initializes and returns `qword_10D324158` using `sub_10141D614). It is not the RootComponent getter itself.
+- `sub_103A6E53C), paired with `K2_GetActorLocation`, similarly lazily initializes and returns `qword_10D324140). It is not the ActorLocation implementation.
+- `sub_103A16C2C) registers/resolves the `SceneComponent` class and `sub_103A67D60) is a generic lazy metadata initializer used by many records; neither is the player coordinate getter.
+
+### 99.4. Next bounded step
+
+Inspect reflected metadata records and their exec-wrapper pointers for:
+- `GetPlayerController` (`0x10A2C114A`)
+- `K2_GetPawn` (`0x10A2CC9C9`)
+- `GetLocalPlayerController` (`0x10A2D08AD`)
+
+Decompile the wrapper candidates and compare them with class metadata to establish how to reach a PlayerController/Pawn. The current coordinate chain is a verified static accessor route, but the live local-player object pointer remains the missing link.
