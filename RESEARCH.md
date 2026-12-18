@@ -4593,3 +4593,71 @@ The two candidate routes to a PlayerController are now distinguished:
 - `WorldContextObject + PlayerIndex -> GameplayStatics helper sub_103FA6050 -> PlayerController`: likely the more direct route, but the world-context object and complete helper logic remain open.
 
 Next inspect the complete decompilation/disassembly of `sub_103FA6050`, plus `sub_1047A5700` and the candidate-object helpers `sub_1044669C8` and `sub_10443DFD8`. Do not assume the runtime world context or rename these helpers until their data flow is established.
+
+## 103. LocalPlayerSaveGame slot 90 resolves through field +0x28; WorldContext helper identified
+
+The user shared `SilverPalace_IDA_PlayerController3.txt`. This report resolves the concrete target of the `LocalPlayerSaveGame` virtual slot and confirms the semantics of the WorldContext-to-UWorld helper. No IDA renames were made.
+
+### 103.1. LocalPlayerSaveGame virtual slot 90 target
+
+The instance initializer `sub_103F83D5C` installs `off_10BB831B8` as the first qword of the object. The table contains code pointers. At byte offset `0x2D0` (slot 90), address `0x10BB83488` contains pointer `0x103F85614`.
+
+The target function `sub_103F85614` is:
+
+- `LDR X0, [X0,#0x28]`
+- if non-null, sets `X1 = 0` and branches to `sub_10443DF04`
+- otherwise returns null.
+
+Equivalent behavior: read qword `LocalPlayerSaveGame + 0x28`; if non-null, call `sub_10443DF04(field_value, 0)`.
+
+This confirms the actual implementation reached by `GetLocalPlayerController`'s virtual slot, but does **not** yet prove the type or meaning of the field at `+0x28`, nor the output type of `sub_10443DF04`. Do not rename the field or helper until that function is inspected.
+
+### 103.2. WorldContext-to-UWorld resolver identified
+
+The helper `sub_1047A5700` contains the literal diagnostic:
+
+`No world was found for object (%s) passed in to UEngine::GetWorldFromContextObject().`
+
+For the `GetPlayerController` call path, it is invoked as:
+
+`sub_1047A5700(qword_10D57B620, WorldContextObject, 1)`
+
+Its mode-1 path:
+- rejects a null WorldContextObject (and logs a null-context diagnostic);
+- invokes the context object's virtual method at vtable byte offset `0x190` (slot 50);
+- treats a null result as a failed World lookup and emits the above diagnostic;
+- returns the resolved world pointer on success.
+
+Thus the second argument to the GameplayStatics wrapper is indeed a WorldContextObject expected to implement the world getter at vtable slot 50. The first argument is the global at `qword_10D57B620`, passed as the engine receiver; the global itself was not read by IDA because its address is not file-backed/loaded in the static database. Do not infer its runtime value from the static report.
+
+### 103.3. GameplayStatics controller search structure
+
+The `sub_103FA6050(WorldContextObject, PlayerIndex)` path:
+- resolves a UWorld through `sub_1047A5700`;
+- checks a world subobject at offset `+0x2B0` and may enumerate a pointer array at subobject offsets `+0x38` / `+0x40`, returning a pointer at candidate offset `+0x30`;
+- otherwise examines another world-owned structure at `+0x238`, including an array-like object at offsets `+0x2A8` / `+0x2B0`;
+- validates candidates through `sub_1044669C8`, which reads candidate offset `+0x140` and verifies that the referenced object's class derives from the game's `/Game/PlayerController` class;
+- in one branch calls `sub_10443DFD8` to validate an additional pointer/weak-reference-like member at candidate PlayerController offset `+0x330`;
+- has a further fallback enumeration path through `sub_104838B14` and `sub_101444AD4`.
+
+This establishes that the helper searches world-owned/player-related collections and validates the returned object's class as the game's custom `PlayerController`. The exact meanings of the world offsets and collection element types are still not proven; do not label them as NetDriver, GameState, PlayerArray, or similar without more evidence.
+
+### 103.4. Character class is explicitly named
+
+The accessor `sub_103C8B228` registers class `/Game/Character`, with reported object size `0x670` and alignment `0x10`. Thus the validation in the `GetPlayerCharacter` wrapper is specifically against the game's `Character` class (or its inheritance chain), not an unspecified generic class.
+
+### 103.5. Next bounded step
+
+Inspect:
+- `sub_10443DF04` (the target of LocalPlayerSaveGame slot 90);
+- the functions around `sub_103F84E9C`, `sub_103F8508C`, and `sub_103F85614`, plus their reflected metadata, to understand the `LocalPlayerSaveGame + 0x28` field;
+- `sub_104838B14` and `sub_101444AD4` only if needed to identify the fallback player enumeration.
+
+The two candidate routes remain:
+- `LocalPlayerSaveGame + 0x28 -> sub_10443DF04(..., 0) -> possible PlayerController` (now narrowed to one concrete helper call, but still unconfirmed);
+- `WorldContextObject -> vtable slot 50 -> UWorld -> GameplayStatics player search -> custom /Game/PlayerController`.
+
+The already established suffix remains:
+`PlayerController + 0x2D0 -> Pawn`;
+`Pawn + 0x1A0 -> RootComponent`;
+`RootComponent + 0x210 -> 24-byte location result`.
