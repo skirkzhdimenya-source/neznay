@@ -5912,3 +5912,60 @@ Stop investigating how to reach UWorld: the snapshot chain is now complete. Shif
 Повторить тот же уже собранный read-only probe с повышенными правами администратора, не меняя подпись приложения, SIP или настройки безопасности. Если task port по-прежнему недоступен, остановить попытки прямого чтения через этот путь и исследовать доступные неинвазивные интерфейсы PlayCover/самой игры. Не делать новый core dump и не возвращаться к LLDB attach без отдельного обоснования.
 
 Ни память игры, ни приложение не изменялись; новый core не создавался.
+
+
+## 136. Successful live read-only memory access and current Pawn coordinates
+
+### 136.1. Task-port access
+
+Пользователь повторил read-only probe для текущего процесса `SilverPalaceClient` с повышенными правами через `sudo`.
+
+- PID: `32023`.
+- `task_for_pid`: успешно, выдан task port.
+- Загружено образов: `1147`.
+- Main image: `.../silverpalace.apple.app/SilverPalaceClient`.
+- Image header: `0x1048F8000`.
+- Mach-O `__TEXT vmaddr`: `0x100000000`.
+- Runtime slide: `0x48F8000`.
+- Runtime address global GameEngine slot (IDA EA `0x10D57B620` relocated by current slide): `0x111E73620`.
+
+Предыдущий отказ без sudo был на этапе выдачи task port (`KERN_FAILURE (5)`). С повышенными правами тот же read-only probe прошёл этот этап. Это подтверждает, что для данного запуска и процесса доступ через Mach task API возможен с root privileges; не доказывает, что такой доступ будет работать без sudo или для любого другого процесса.
+
+### 136.2. Live pointer chain observed
+
+В этом live-сеансе прочитаны следующие runtime pointers:
+
+- GameEngine: `0x8B465C010`.
+- GameEngine WorldContexts data: `0x8B8491DD0`, Num=1, Max=4.
+- WorldContext[0]: `0x8B47BC010`.
+- WorldContext + `0x208` GameInstance: `0x8BE97AA90`.
+- WorldContext + `0x2C0` UWorld: `0x8AA667010`.
+- GameInstance LocalPlayers data: `0x8B897E810`, Num=1, Max=4.
+- LocalPlayer: `0x8B41E1810`.
+- PlayerController: `0x8D1C65E10`.
+- Pawn: `0x8F6701810`.
+- RootComponent: `0x8F5DDF110`.
+
+The pointer chain and offsets previously derived from the existing core were successfully traversed again in a separate live process address space. Runtime heap addresses differ from those in the old core, as expected.
+
+### 136.3. Live position sample
+
+The probe read 24 bytes at `RootComponent + 0x210` and interpreted them as three little-endian doubles:
+
+- X = `166004.626525546`
+- Y = `31918.340666593`
+- Z = `32220.793261653`
+
+This is a live position candidate for the Pawn reached from the current LocalPlayer's PlayerController. The vector interpretation is consistent with the earlier core snapshot, but the probe has so far captured only one live sample. Movement correlation and party-character switching still need to be tested before treating it as a verified continuously updating player-position feed.
+
+### 136.4. Safety and limitations
+
+- The operation was read-only; the probe did not call `task_suspend` or write target memory.
+- No new core dump was created.
+- No LLDB attach, dylib injection, SIP change, or code-signing change was performed.
+- `sudo` was sufficient for this observed task-port acquisition. Keep the probe read-only and do not persist or expose the task port.
+- A persistent polling reader / external HUD has not yet been implemented.
+
+### 136.5. Next validation
+
+Run the same probe again after moving the character, and compare the X/Y/Z values. Then switch to another party character and repeat. Check whether the Pawn pointer changes and whether the coordinates follow the newly selected character. Only after these checks should the pointer chain be considered validated for the active party character and used as the basis for a polling reader/HUD.
