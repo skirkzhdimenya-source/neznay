@@ -4269,3 +4269,56 @@ The first attempt failed before changing the name because `SN_FORCE` was incorre
 ### Next bounded step
 
 Inspect the property virtual call already observed in `sub_1047B04C4`: it loads a function pointer from the reflected field object's vtable at byte offset `448` (`0x1C0`, slot 56) and calls it with the candidate object pointer and zero. Determine the target virtual implementation and verify whether it reads an object-property value. Also inspect `sub_1036795AC` and the metadata layout, without assuming that any particular member is named `Offset_Internal` until the data flow confirms it.
+
+
+## 97. RootComponent property value is fetched through a reflected-field virtual method
+
+The user ran `/tmp/SilverPalace_IDA_RootComponent5.py`. This report provides the exact instruction sequence for the Actor `RootComponent` path and clarifies the field iterator. No additional IDA renames were made.
+
+### 97.1. Exact virtual call at `sub_1047B04C4`
+
+Relevant instructions:
+
+- `0x1047B1704`: calls `HYP_UStruct_FindFieldByName` with the Actor's class and the FName for `RootComponent`.
+- `0x1047B170C`: loads the field object's vtable.
+- `0x1047B1710`: loads virtual function pointer from vtable byte offset `0x1C0` (slot 56).
+- `0x1047B1718`: places the Actor-like object pointer in `X1`.
+- `0x1047B171C`: sets `X2 = 0`.
+- `0x1047B1720`: calls the virtual function.
+- `0x1047B1724`: checks the returned pointer for null.
+- `0x1047B172C` onward: resolves the `SceneComponent` class and validates the returned object's class/super chain.
+
+Interpretation:
+- The virtual method is invoked on the reflected field/property object, with the Actor-like container pointer and array index zero.
+- Its returned pointer is subsequently tested as a `SceneComponent`.
+- This is strong evidence that the slot implements a property-value access operation for this object-valued field, returning the RootComponent object pointer (or a value used as that pointer).
+- The exact virtual method name and exact property class are **not yet confirmed**. Do not rename the slot to `GetObjectPropertyValue` or similar until its implementation/signature is independently established.
+- The passed Actor-like object is still not proven to be the local player's Actor.
+
+### 97.2. `sub_1036795AC` is a reflected-field iterator initializer
+
+Observed behavior:
+- Stores the initial struct pointer at iterator offset `+0`.
+- Stores the initial field-chain pointer from struct offset `+0x50` at iterator offset `+8`.
+- Initializes an array/index cursor at iterator offset `+0x10` to `-1`.
+- Stores iterator flags at offsets `+0x14`, `+0x15`, and `+0x16`.
+- Walks linked fields through the field's `+0x18` link; the lookup helper reads the FName-like member at field offset `+0x20`.
+- Filters fields using flags from the field's associated type/class metadata and the field flags byte at `+0x3B`.
+- Depending on iterator flags, can enumerate an additional struct-owned array/list using struct offsets `+0x358` and `+0x360`.
+- When the current fields are exhausted and the iterator's include-super flag is enabled, follows the parent struct through a virtual method at vtable byte offset `0x2D0` (slot 90), then resumes from that struct's field head at `+0x50`.
+
+Interpretation:
+- This is consistent with a generic reflected-field iterator over a struct/class and optionally its inherited fields. Keep its original IDA name until the exact engine API identity is verified.
+- Together with §96, it supports the hypothesis that `HYP_UStruct_FindFieldByName` searches a reflected field sequence and inherited parent structures.
+
+### 97.3. Additional metadata clue
+
+- The string `K2_GetRootComponent` exists at `0x10A2B66BB`, but the scan found only three references, all in data records (`DCQ`), not direct code references.
+- This is a useful candidate for a later reflection-registration/metadata trace, but it does not yet expose an implementation or prove a direct getter call.
+- The name registry also contains `ObjectProperty`, `InterfaceProperty`, `LazyObjectProperty`, and `SoftObjectProperty`. Their presence in the NameRegistry initializer is evidence those property type names are registered, not enough to identify the runtime class of the specific `RootComponent` field.
+
+### 97.4. Next bounded step
+
+Search the executable segment for other virtual calls loading the function pointer at vtable displacement `0x1C0`, then compare the contexts and argument shapes. Also inspect the three direct data records for `K2_GetRootComponent` and the property-related metadata around them. The goal is to identify the slot's concrete implementation or property class without guessing.
+
+Keep the main objective unchanged: find a verified path from the local player/controller to the Actor/Pawn instance, then read its RootComponent and world-space X/Y/Z. Do not treat the current generic Actor/property processing function as evidence that its input is the local player.
