@@ -2266,3 +2266,59 @@ Fingerprint — короткий префикс SHA-256 candidate key, не са
 Проверен upstream CUE4Parse `IoStoreReader`: регистрация `global.utoc` через `provider.RegisterVfs(globalUtocPath)` открывает соседний `global.ucas` по тому же basename. Для этого отдельного reader CUE4Parse распознаёт имя `global.utoc` в `VerifyGlobalData`, создаёт `IoGlobalData` и читает ScriptObjects chunk. `provider.Mount()` вызывает `VerifyGlobalData(reader)` перед `TryMountReader(reader)`; поэтому global reader с отсутствующим Directory Index всё равно загружает GlobalData, хотя сам не считается обычным смонтированным VFS.
 
 Следующая проверка: с `EGame.GAME_SilverPalace` вызвать `provider.RegisterVfs(globalUtocPath)`, затем `provider.Mount()`, проверить `provider.GlobalData != null`, `GlobalNameMap.Length` и `ScriptObjectEntriesMap.Count`; после этого подать пять уже сохранённых Keychain keys и повторно загрузить `SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main.umap`. Сам memory dump и AES scan не нужны.
+
+## 43. Сессия 37 — SP_OW_Main.umap успешно разобран, обнаружена структура World Partition
+
+### 43.1. Успешная загрузка главной карты
+
+Пользователь запустил CUE4Parse после регистрации глобального контейнера и подачи пяти уже найденных AES-ключей из macOS Keychain. Подтверждённый вывод:
+- `global.utoc`: 1 055 bytes; `global.ucas`: 4 647 008 bytes.
+- `GlobalData загружена: True`.
+- GlobalNameMap: 66 201 entries; ScriptObject entries: 71 844.
+- Все пять GUID обработаны; каждый добавил 2 монтирования.
+- Provider: 5 keys, 0 Required GUIDs, 10 mounted VFS, 1 unloaded VFS (глобальный reader), 23 241 files.
+- `SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main.umap` загрузилась успешно.
+- `GetExports()` вернул 54 797 exports; исключение при разборе карты больше не возникает.
+
+Полный вывод пользователя сохранён в `SilverPalace_MainMapProbe.txt` в корне репозитория.
+
+### 43.2. Что находится в 54 797 exports
+
+Отчёт содержит 67 различных ExportType. Главная карта как persistent World Partition package в основном содержит описания/ссылки на runtime cells, а не все объекты этих ячеек:
+- 16 871 `WorldPartitionRuntimeLevelStreamingCell`;
+- 16 869 `WorldPartitionLevelStreamingDynamic`;
+- 16 871 `WorldPartitionRuntimeCellDataSpatialHash`;
+- 57 `LevelInstanceTrigger_C`;
+- 33 `LevelInstance`;
+- 137 `SPInstancedActor`;
+- 1 `SPEnvInteractionComponent`;
+- 1 019 `InstancedStaticMeshComponent`;
+- 1 767 `StaticMeshComponent`.
+
+Поиск строк `puzzle`, `safe`, `lock`, `chest`, `treasure`, `interact`, `quest`, `clue` и других простых англоязычных названий не нашёл явных gameplay exports. Это **не** доказывает отсутствие POI/головоломок/сейфов: большинство содержимого World Partition хранится в отдельных ячейках и ещё не загружено из соответствующих world assets.
+
+### 43.3. Подтверждённый путь к содержимому ячеек
+
+Проверен upstream CUE4Parse source (`a7e32148515693b0ec6debe4ca69141e2ca8b78c`):
+- `UWorldPartitionRuntimeLevelStreamingCell` наследуется от `UWorldPartitionRuntimeCell` и имеет `FPackageIndex? LevelStreaming`.
+- `UWorldPartitionRuntimeCell` имеет `bIsSpatiallyLoaded`, `DataLayers` и `FPackageIndex? RuntimeCellData`.
+- `ULevelStreaming` имеет `FSoftObjectPath? WorldAsset` и `FName? PackageName`.
+- `UWorldPartitionRuntimeCellDataSpatialHash` содержит `Position` и `Extent`; базовый `UWorldPartitionRuntimeCellData` содержит `ContentBounds`, `CellBounds`, `GridName`, `Priority`, `HierarchicalLevel`, `DebugName`.
+- Пример самого CUE4Parse Conversion DTO подтверждает цепочку: `runtimeCell.LevelStreaming?.TryLoad<ULevelStreaming>(out var level)` → `level.WorldAsset?.TryLoad<UWorld>(out var world)`.
+
+Исходники:
+- https://github.com/FabianFG/CUE4Parse/blob/a7e32148515693b0ec6debe4ca69141e2ca8b78c/CUE4Parse/UE4/Assets/Exports/WorldPartition/UWorldPartitionRuntimeCell.cs
+- https://github.com/FabianFG/CUE4Parse/blob/a7e32148515693b0ec6debe4ca69141e2ca8b78c/CUE4Parse/UE4/Objects/Engine/ULevelStreaming.cs
+- https://github.com/FabianFG/CUE4Parse/blob/a7e32148515693b0ec6debe4ca69141e2ca8b78c/CUE4Parse-Conversion/Dto/ActorStreamingDto.cs
+
+### 43.4. Следующий шаг
+
+Сделать отдельный read-only probe, который для каждого `UWorldPartitionRuntimeLevelStreamingCell` извлечёт:
+1. имя/ID cell;
+2. `LevelStreaming` → `ULevelStreaming.WorldAsset.AssetPathName.Text` и `PackageName`;
+3. `RuntimeCellData` → `Position`, `Extent`, `ContentBounds`, `CellBounds`, `GridName`, `DebugName`;
+4. `DataLayers`.
+
+Сначала сохранить компактную таблицу `cell ID → world asset path → координаты/bounds → grid/data layers`, не загружая сразу все 16,8 тыс. world assets. Затем определить, какие пакеты являются содержимым игровых ячеек, и разбирать их экспорт-классы/actor transforms. Отдельно изучить 33 LevelInstance и 57 LevelInstanceTrigger_C: их ссылки могут вести на отдельные подуровни или интерактивные зоны.
+
+Никакой новый memory dump и повторный поиск AES-ключей для этого этапа не нужны.
