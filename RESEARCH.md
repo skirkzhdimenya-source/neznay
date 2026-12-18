@@ -3883,3 +3883,15 @@ The `UWorld` and `UObject` string references in the `0x104C...–0x104D...` rang
 ### 84.5. Next bounded step
 
 Export pseudocode and disassembly for `sub_101182B5C`, `sub_10483778C`, `sub_109E70280`, `sub_104D3A87C`, `sub_104D3B414`, `sub_104D41C24`, `sub_104CFE570`, and `sub_104D2B4E4` from the existing GUI database. Include function names, start/end EAs, incoming/outgoing call xrefs, and strings referenced by each function. Save the full report under `/tmp` and copy a size-bounded summary to clipboard. No need to rerun auto-analysis or create a new database. No live process attach, process-memory access, binary patching, code injection, or new dump occurred during this Xref pass.
+
+## 85. Follow-up function decompilation targets
+
+The next GUI IDAPython pass should export pseudocode and focused disassembly/call references from the existing analyzed database for these function starts:
+- `sub_101182B5C` — references `TheWorld`, `VectorProperty`, `RotatorProperty`, and `MoveActor`; highest-priority candidate for registration/reflection/binding logic (exact role unconfirmed).
+- `sub_10483778C` — code reference to the `UWorld::InitializeActorsForPlay` name string (name-string xref alone does not establish implementation identity).
+- `sub_109E70280` — reference to `BlueprintGeneratedClass`.
+- `sub_104D3A87C`, `sub_104D3B414`, and `sub_104D3B554` — references to `FName`.
+- `sub_104D41C24` — references to `UWorld`.
+- `sub_104CFE570` and `sub_104D2B4E4` — references to `UObject`.
+
+For each function, collect its resolved start/end EAs, decompiler output if available, instruction windows around known string-reference sites, incoming callers, and outgoing direct calls. Save complete results under `/tmp` and copy a size-bounded summary to clipboard. Keep the existing GUI database open and analyzed; do not create a second database, rerun auto-analysis, or attach to the live game.
