@@ -5539,3 +5539,36 @@ Only after the class and object names are decoded should the global at `qword_10
 Сначала извлечь из CSV все строки классов `SPPlayerController`, `PlayerController`, `LocalPlayer`, `GameInstance`, `SPGameInstance`, `SPPlayerCameraManager`, `PlayerCameraManager`, `SPCharacter`, `SPGameCharacterBase` и все 400 `World`; затем исследовать UObject pointer fields и возможные TArray/FWorldContext записи внутри GameEngine и корневого `SP_OW_Main`. Отдельно просканировать указатели в статическом writable data segment образа на совпадения с World object pointers, чтобы найти глобальные ссылки на активный World. До проверки не назначать корневой `SP_OW_Main` активным миром и не выбирать произвольный PlayerController.
 
 Новый memory dump не создавался; LLDB attach не выполнялся.
+## 128. Runtime candidates for the active LocalPlayer, SPPlayerController and camera manager
+
+### 128.1. Candidate relationship probe
+
+Пользователь запустил read-only `sp_world_context_probe.py` на существующем core и candidate CSV. В shortlist попало 6 702 объектов; class/outer labels были декодированы ранее подтверждённым NameRegistry.
+
+Результат по основным типам:
+- `GameInstance`-related rows: 9, включая CDO и subsystem objects;
+- `LocalPlayer`-related rows: 6, включая CDO/subsystems и один runtime `LocalPlayer`;
+- `PlayerController`-related rows: 6, включая CDO и один runtime `SPPlayerController`;
+- `PlayerCameraManager`-related rows: 3, включая CDO и один runtime `SPPlayerCameraManager`;
+- `World`: 400; `Level`: 400;
+- `Character/Pawn` filtered candidates: 1 102 (широкий фильтр, включает CDO и gameplay helper classes; это не количество живых персонажей).
+
+### 128.2. Non-CDO runtime candidates
+
+Из выведенных объектов, отличающихся от `Default__` class defaults:
+- `LocalPlayer`: UObject index `49640`, pointer `0x788244310`, Outer `GameEngine`;
+- `BP_SPLuaGameInstanceDev_C`: UObject index `49543`, pointer `0x79299D690`, Outer `GameEngine`;
+- `SPPlayerController`: UObject index `119191`, pointer `0x7A3408A10`, Outer `PersistentLevel`;
+- `SPPlayerCameraManager`: UObject index `119185`, pointer `0x786864010`, Outer `PersistentLevel`.
+
+Наличие этих не-CDO объектов в UObject array подтверждено общим inventory: каждый из 375 561 non-null entries имел читаемый UObject header, matching InternalIndex и декодируемое имя. `LocalPlayer` и GameInstance candidate имеют Outer `GameEngine`; `SPPlayerController` и camera manager имеют Outer `PersistentLevel`.
+
+### 128.3. Limits
+
+Эти Outer relationships ещё не доказывают, что все четыре объекта образуют одну активную цепочку. В особенности `SPPlayerController` нельзя автоматически считать контроллером найденного LocalPlayer, а `PersistentLevel` пока не сопоставлен с конкретным `UWorld` pointer. Сам отчёт `sp_world_context_probe.txt` имеет 563 752 символа, но пользовательский вывод был ограничен первым фрагментом; результаты последующих direct/indirect pointer scans и static image data scan пока не рассмотрены.
+
+### 128.4. Next step
+
+Извлечь из полного `/tmp/sp_world_context_probe.txt` оставшиеся секции: `ROOT MAP WORLD`, прямые ссылки GameEngine/корневого SP_OW_Main World, обе `INDIRECT BUFFER SCAN` секции и `STATIC IMAGE DATA REFERENCES`. Использовать их для сопоставления root World и объектов `GameInstance`, `LocalPlayer`, `SPPlayerController`, `SPPlayerCameraManager`. Не назначать `SP_OW_Main` активным миром, пока не найдена связь через WorldContext/GameEngine. После сопоставления исследовать только один подтверждённый controller: поле Pawn по offset `+0x2D0`, затем Character RootComponent `+0x1A0` и location `+0x210`.
+
+Новый core не создавался; LLDB attach и запись в память игры не выполнялись.
