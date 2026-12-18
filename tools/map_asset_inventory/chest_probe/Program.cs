@@ -18,11 +18,7 @@ const string excludedVersion = "Normal-1.0.0.33-001";
 var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
 var documents = Path.Combine(home, "Library", "Containers", "com.elementagames.silverpalace.apple", "Data", "Documents", "SilverPalace");
 var pakRoot = Path.Combine(documents, "PersistentDownloadDir", "Paks");
-var playCoverPakRoot = Path.Combine(home, "Library", "Containers", "io.playcover", "PlayCover", "Applications", "com.elementagames.silverpalace.apple.app", "cookeddata", "silverpalace", "content", "paks");
-if (!Directory.Exists(playCoverPakRoot))
-{
-    playCoverPakRoot = Path.Combine(home, "Library", "Containers", "io.playcover.PlayCover", "Applications", "com.elementagames.silverpalace.apple.app", "cookeddata", "silverpalace", "content", "paks");
-}
+var playCoverPakRoot = Path.Combine(home, "Library", "Containers", "io.playcover.PlayCover", "Applications", "com.elementagames.silverpalace.apple.app", "cookeddata", "silverpalace", "content", "paks");
 var globalUtoc = Path.Combine(playCoverPakRoot, "global.utoc");
 var aesFile = args.Length > 0 ? Path.GetFullPath(args[0]) : "/tmp/SilverPalace_AES_Key_All342.txt";
 var output = args.Length > 1 ? Path.GetFullPath(args[1]) : "/tmp/SilverPalace_TreasureChest_Probe.txt";
