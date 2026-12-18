@@ -13,7 +13,7 @@ using Newtonsoft.Json;
 
 const string cellId = "C5LWPP9V9I7E9ZNNV0CQWBD0D";
 const string actorToken = "1707409925";
-const string excludedVersion = "Normal-1.0.0.33-001";
+const string excludedVersionToken = "1.0.0.33-001";
 
 var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
 var documents = Path.Combine(home, "Library", "Containers", "com.elementagames.silverpalace.apple", "Data", "Documents", "SilverPalace");
@@ -40,10 +40,10 @@ if (keys.Length != 342 || keys.Select(x => x.Guid).Distinct(StringComparer.Ordin
     throw new Exception($"AES validation failed: entries={keys.Length}, unique GUIDs={keys.Select(x => x.Guid).Distinct(StringComparer.OrdinalIgnoreCase).Count()}");
 
 var utocs = Directory.GetFiles(pakRoot, "*.utoc", SearchOption.AllDirectories)
-    .Where(p => !p.Contains(Path.DirectorySeparatorChar + excludedVersion + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
     .Concat(Directory.GetFiles(playCoverPakRoot, "*.utoc", SearchOption.AllDirectories))
     .Select(Path.GetFullPath)
     .Distinct(StringComparer.OrdinalIgnoreCase)
+    .Where(p => !p.Split(Path.DirectorySeparatorChar).Any(part => part.Contains(excludedVersionToken, StringComparison.OrdinalIgnoreCase)))
     .Where(p => !p.Equals(Path.GetFullPath(globalUtoc), StringComparison.OrdinalIgnoreCase))
     .OrderBy(p => p, StringComparer.OrdinalIgnoreCase)
     .ToArray();
@@ -167,7 +167,7 @@ void DumpImport(CUE4Parse.UE4.Assets.Package package, int rawIndex, string prope
     Add("    ImportPath=" + ImportPath(package, importTableIndex));
 }
 
-void DumpObject(UObject obj, int depth, HashSet<string> visited)
+void DumpObject(UObject obj, CUE4Parse.UE4.Assets.Package ownerPackage, int depth, HashSet<string> visited)
 {
     var objectId = obj.GetFullName();
     if (!visited.Add(objectId))
@@ -196,10 +196,10 @@ void DumpObject(UObject obj, int depth, HashSet<string> visited)
             var index = objectProperty.Value;
             var resolved = index.ResolvedObject;
             Add(line + "Index=" + index.Index + " | " + DescribeResolved(resolved));
-            if (index.Index < 0 && obj.Owner is CUE4Parse.UE4.Assets.Package ownerPackage)
+            if (index.Index < 0)
                 DumpImport(ownerPackage, index.Index, prop.Name.Text);
             if (depth < 2 && resolved?.TryLoad(out var child) == true)
-                DumpObject(child, depth + 1, visited);
+                DumpObject(child, ownerPackage, depth + 1, visited);
         }
         else if (tag is ArrayProperty arrayProperty)
         {
@@ -214,7 +214,7 @@ void DumpObject(UObject obj, int depth, HashSet<string> visited)
                     var resolved = index.ResolvedObject;
                     Add(pad + "    ARRAY_REF[" + childCount + "] Index=" + index.Index + " | " + DescribeResolved(resolved));
                     if (depth < 1 && childCount < 24 && resolved?.TryLoad(out var child) == true)
-                        DumpObject(child, depth + 1, visited);
+                        DumpObject(child, ownerPackage, depth + 1, visited);
                 }
                 else
                 {
@@ -237,7 +237,7 @@ void DumpObject(UObject obj, int depth, HashSet<string> visited)
 
 Add("SILVER PALACE TREASURE CHEST CELL PROBE");
 Add("======================================");
-Add("Excluded content directory: " + excludedVersion);
+Add("Excluded content version token: " + excludedVersionToken + " (all matching directories)");
 Add("AES mappings loaded: " + keys.Length + " (values not printed)");
 Add("UTOCs discovered/registered: " + utocs.Length + "/" + registered);
 Add("UTOC registration errors: " + registerErrors.Count);
@@ -323,7 +323,7 @@ else
         {
             Add("TARGET ACTOR DETAIL");
             Add("-------------------");
-            DumpObject(target, 0, new HashSet<string>(StringComparer.Ordinal));
+            DumpObject(target, package, 0, new HashSet<string>(StringComparer.Ordinal));
         }
 
         Add("");
@@ -337,7 +337,7 @@ else
         foreach (var candidate in otherCandidates)
         {
             Add("");
-            DumpObject(candidate, 0, new HashSet<string>(StringComparer.Ordinal));
+            DumpObject(candidate, package, 0, new HashSet<string>(StringComparer.Ordinal));
         }
 
         Add("");
