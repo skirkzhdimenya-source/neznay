@@ -5389,3 +5389,41 @@ This is compatible with a UObject-like header, but the object is **not yet prove
 This runtime output supersedes the invalid raw reads described in sections 121 and 122; section 123 correctly explains the missing-slide mistake. The new data validates the chunk table globals, but does not yet identify GEngine, GWorld, PlayerController, or the active Pawn.
 
 Next, compare the candidate pointer `0x7885AA410` with the table entry at index `0xC129` (49449), and verify that the object's internal index at +0x0C equals its array index. Also check a few neighboring indices and the index/header consistency of their objects. Use only the existing core dump; do not create another dump or attach to the live process.
+
+
+## 125. UObject membership of the global object candidate is confirmed
+
+### 125.1. Exact object-array membership check
+
+The user ran the offline verifier against the existing `/Users/denisrazuvaev/sp.multikey.core` dump, using the corrected main-image slide `0x4D0000`. It compared the pointer stored in `qword_10D57B620` with its object-array row and checked the object's internal index:
+
+- Global pointer value: `0x7885AA410`.
+- Candidate object's `InternalIndex` at `+0x0C`: `49449` (`0xC129`).
+- The object-array row at index `49449` points to exactly `0x7885AA410`.
+- The row's object pointer and the object's internal index agree: `INDEX MATCH: YES`, `CANDIDATE POINTER MATCH: YES`.
+- The candidate's `ClassPrivate` pointer is `0x78BA48010`; interpreted as a UObject-style object, its internal index is `1913` (`0x779`), its class pointer is `0x78C3EA410`, and its outer pointer is `0x78B377990`.
+
+This is strong confirmation that the value stored in `qword_10D57B620` is a real object registered in the live UObject array captured by the core. It is no longer merely a pointer that happens to look like a UObject header.
+
+### 125.2. What is and is not established
+
+Established:
+- The corrected object array, chunk pointers, item stride, object pointer field, and UObject internal-index relationship are mutually consistent.
+- `qword_10D57B620` points to a UObject-array member.
+- The candidate's `ClassPrivate` points to a second object with a plausible UObject/Class-style header.
+
+Not established:
+- The candidate's concrete class name or object name.
+- Whether this object is `GEngine`, an engine singleton, or another global UObject.
+- Whether the 64-bit value at candidate `+0x18` is represented as a plain stock UE `FName`; the observed high 32 bits are not yet understood and must not be interpreted as the FName number.
+- The runtime identity of `0x78C3EA410` and the outer object `0x78ADF9910`.
+
+### 125.3. Next step
+
+Use the already identified `HYP_NameRegistry_Init` / `HYP_NameRegistry_FindOrAdd` work as a lead, not as proof that the registry is identical to stock UE `FNamePool`. Determine the exact in-memory name representation used by UObject headers, then decode the names of:
+- candidate object `0x7885AA410`;
+- its class object `0x78BA48010`;
+- that class object's class pointer `0x78C3EA410`;
+- their outer/package objects.
+
+Only after the class and object names are decoded should the global at `qword_10D57B620` receive an Engine/GEngine identity. Continue using the existing core; do not make a new dump or attach to the live process.
