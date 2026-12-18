@@ -3753,3 +3753,22 @@ The `find` command also listed `ida` in the same directory, plus IDA Python modu
 IDA's `idat` is the available candidate for batch/offline analysis of the on-disk `SilverPalaceClient`. Exact supported flags and batch-script invocation syntax have not yet been confirmed for this installed IDA Pro 9.4 build. Query the executable's own help/version output before writing or running an IDAPython script. Ghidra headless is not currently located.
 
 No IDA database was created and no executable analysis was launched in this discovery pass. The live game process was not attached; no memory was read or written. User previously confirmed game audio returned after restarting Silver Palace.
+
+## 78. IDA text-mode and autonomous script options
+
+### 78.1. Executable and help output
+
+User ran `/Applications/IDA Professional 9.4.app/Contents/MacOS/idat -h`.
+
+- `idat` is a Mach-O 64-bit ARM64 executable.
+- `-h` printed IDA's command-line help and returned exit code 2; this is the expected help invocation result, not evidence that IDA is broken.
+- Help confirms text-interface invocation as `idat input-file`.
+- `-A` enables autonomous mode without dialog boxes and is designed to be combined with `-S`.
+- `-S<file>` executes a script when the database is opened; the script extension determines the language, and arguments may follow the script name.
+- `-o<file>` specifies the output database and implies `-c`; `-c` creates a new database (deleting an existing one at that path).
+- `-L<file>` selects the log file.
+- Help notes that ordinary plugins are not automatically loaded in batch mode, but the IDAPython extension is installed in the IDA application bundle.
+
+### 78.2. Next bounded step
+
+Use `idat` text mode with autonomous script execution to load the on-disk SilverPalaceClient into a dedicated temporary IDA database, wait for auto-analysis, locate the retained UE strings by content, and enumerate their code/data cross-references. Keep database and logs under `/tmp`; do not overwrite existing user IDA databases. Inspect string references only; do not attach to the live game, read/write process memory, patch the executable, inject code, or create a new dump.
