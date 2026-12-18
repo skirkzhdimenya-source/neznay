@@ -30,3 +30,14 @@ The project uses the actual `Normal-1.0.0.33-001` folder as its active root, reg
 - `MountedContainers.csv`: container provenance, mount point, read order, key GUID, file count and encrypted-index metadata.
 
 Candidate matching is intentionally broad and is not a classification of every result as a real map or puzzle. Duplicate paths across old and patched containers are retained with their container provenance so version precedence can be evaluated. No texture decoding or mass package loading is performed in this first pass.
+
+
+## Review the existing candidate CSVs
+
+After the first inventory run has created the CSVs, download the review helper and run it without rescanning the archives:
+
+    cd ~/SilverPalaceMapInventory
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/ReviewCandidates.py" -o ReviewCandidates.py
+    python3 ReviewCandidates.py /tmp/SilverPalace_MapAssetInventory
+
+It writes ranked, deduplicated shortlists and `Review_Summary.txt` into the inventory directory. The ranking is a triage aid, not proof that an asset is a map or a puzzle. Check the exact asset path and container provenance before extracting it.
