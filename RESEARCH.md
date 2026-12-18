@@ -6255,7 +6255,7 @@ The new project has not yet been compiled or run on the user's Mac. First run th
 Do not repeat AES scanning or the 16,885-cell World Partition extraction. Preserve the existing sptool and its prior outputs.
 
 
-## 144. Current 1.0.0.33 asset inventory completed; candidate paths need precision filtering
+## 144. Current 1.0.0.33 asset inventory completed; new map encryption GUIDs identified
 
 ### 144.1. Successful current-build pass
 
@@ -6264,31 +6264,51 @@ The user ran `tools/map_asset_inventory/MapAssetInventory.csproj` on the Mac aga
 Recorded results:
 - 532 UTOCs discovered; 520 additional UTOCs registered beyond the active-root provider initialization.
 - 0 UTOC registration errors.
-- 83 initial VFS mounts and 342 additional VFS mounts after submitting the 342 validated AES GUID/key mappings; total mounted VFS = 425.
-- 118 VFS readers remained in the provider's UnloadedVfs collection. The transcript reports zero GUIDs for these entries; this is not yet a diagnosis of why they remain unloaded. There were no registration errors and no key-submission exceptions in the report. Do not invent missing keys or assume these are all active content.
-- 475,845 virtual files visible through the mounted provider.
+- 83 initial VFS mounts and 342 additional VFS mounts after submitting the existing 342 validated AES GUID/key mappings; total mounted VFS = 425.
+- 118 VFS readers remained in the provider's UnloadedVfs collection.
+- 93 of the 118 unloaded records show zero EncryptionKeyGuid. Prior investigations (§§13 and 53) establish that a zero GUID is a special/default-key case and must not be interpreted as "unencrypted" or as an ordinary missing GUID.
+- The other 25 unloaded records contain 14 distinct non-zero GUIDs. None of those 14 GUIDs appears in the current repository `AES_Key.txt` (342 mappings). There were no key-submission exceptions for the 342 supplied mappings; this does not mean the 14 unknown GUIDs were tried.
+- 475,845 virtual files are visible through the 425 mounted VFS.
 - Candidate rows retained per container (including duplicate virtual paths across patch containers): 195 broad map-name matches, 10,571 broad puzzle/POI/task-region matches, and 2,075 non-generated `/Maps/` UMAP package matches.
 - Extension counts: 364,965 `uasset`, 85,375 `ubulk`, and 25,505 `umap`.
 
-This current-build inventory is the first successful broad VFS path pass for version 1.0.0.33. Do not repeat the 342-key discovery or the entire VFS inventory without a reason.
+The inventory succeeded as a broad current-build pass, but it is **not complete for the main world map** until the 14 non-zero GUIDs are checked and the map-specific containers are mounted.
 
-### 144.2. Candidate-quality finding
+### 144.2. Unmounted current map and POI containers
+
+Five of the unresolved GUIDs belong to current `_20_p` map-split containers:
+
+| GUID | Current container group |
+|---|---|
+| `84A55B6B46DAB9648C5683A2D599D1A1` | `pakchunk10-mapswpsp_ow_main_a_to_m` |
+| `2BFCDB0E480E819DBAB850BC5A6DCA58` | `pakchunk11-mapswpsp_ow_main_n_to_z` |
+| `4F03C3784F88EBBFF5E3B394E0AB3036` | `pakchunk8aa-mapswpsp_ow_main_zero_and_one` |
+| `39385EBC4446E9C66C70D4982C98DF00` | `pakchunk8ad-mapswpsp_ow_main_six_and_seven` |
+| `40588EEA478A80BEF4C2808F145AF0D6` | `pakchunk8ae-mapswpsp_ow_main_eight_and_nine` |
+
+These are later patch containers than the older map chunks investigated in §49. The seven earlier map-split keys (for example, their `_19_p` / `_15_p` versions) do not automatically unlock these current `_20_p` GUIDs.
+
+Other unresolved GUIDs map to open-world POI static meshes, boss/effect/animation/audio/extra content. Two GUIDs, `3455B7BA4BBC2BC46365C39BE37765EB` and `37866CFC47150995B7423487A04AF9E9`, were already listed in §53.3 as `NO_NEW_MOUNT` candidates and were correctly excluded from the published key file. They must not be treated as valid until a new explicit mount check succeeds.
+
+The full GUID-to-container mapping is present in the user's `j.txt` transcript. No AES values are recorded in this section.
+
+### 144.3. Candidate-quality finding and review helper
 
 The first rows in the broad candidate report demonstrate substantial false positives:
 - Map-name matches include Wwise audio assets under `Audio/WwiseAudio/.../Amb_Map`, cinematic/sequence levels under `ArtRes/SeqRes/.../Map`, and investigation-scene packages under `CaseInspect/*_Map.umap`.
 - Puzzle/POI matches include character animation assets under `ArtRes/AnimRes` because words such as `Puzzle`, `Chest`, and related tokens occur in animation names.
-- Therefore, the raw counts are matching paths, not counts of real map images or placed puzzle instances. No map texture has yet been decoded, and no new puzzle location/XYZ has been established by this pass.
+- Raw counts are matching paths, not counts of real map images or placed puzzle instances. No map texture has yet been decoded, and no new puzzle location/XYZ has been established by this pass.
 
-### 144.3. Ranked candidate review helper
+Added two read-only helpers:
+- `tools/map_asset_inventory/ReviewCandidates.py`: groups duplicate paths, filters known audio/animation/cinematic noise, and emits ranked map, POI, and world-level shortlists.
+- `tools/map_asset_inventory/CheckMissingKeys.py`: checks the 14 unresolved non-zero GUID service names in macOS Keychain and prints only status plus a short SHA-256 fingerprint, never AES bytes.
 
-Added `tools/map_asset_inventory/ReviewCandidates.py`. It reads the already-created local CSVs, groups duplicate virtual asset paths while retaining container provenance, filters known audio/animation/cinematic noise, and emits:
-- `MapShortlist.csv`
-- `PuzzlePOIShortlist.csv`
-- `WorldLevelShortlist.csv`
-- `Review_Summary.txt` (also copied to clipboard when `pbcopy` is available)
-
-The helper has been fetched back from GitHub to verify its committed contents. It has not yet been run on the user's Mac, so shortlist contents and ranking quality remain unvalidated.
+Both helper sources have been fetched back from GitHub to verify their committed contents. They have not yet been run on the user's Mac, so their runtime output remains unvalidated.
 
 ### 144.4. Next step
 
-Run the candidate review helper against `/tmp/SilverPalace_MapAssetInventory`. Inspect the ranked world-level shortlist for `SP_OW_Main`, MainGrid/Middle/Near, sewer, and other open-world packages; inspect the ranked puzzle list for explicit puzzle actors, POI flags, task regions, and data assets. Use exact current container provenance before loading any asset. Then decode only a small, high-confidence set of map candidates and inspect the resulting images. Keep the existing MainMapProbe HLOD BaseColor tiles as a separate reconstruction path; their map layout and texture coverage are still unverified.
+1. Run `CheckMissingKeys.py` first. Some earlier scanner candidates were intentionally not published because they did not cause a new CUE4Parse mount; check the Keychain status rather than assuming records are absent.
+2. For current map GUIDs with no Keychain record, reuse the existing `~/sp.multikey.core` and the previously validated 64-MiB scan range from §§49–53. Target the 14 current GUIDs. Do not create a new dump, overwrite the saved core, or repeat the broad 11.7-GB scan unless a specific blocker justifies it.
+3. Treat a key as confirmed only after the exact GUID/key pair makes the relevant current UTOC mount in CUE4Parse. Keep key bytes in macOS Keychain and `AES_Key.txt`; never print or add them to `RESEARCH.md`. Do not add the two old `NO_NEW_MOUNT` candidates without a successful new mount.
+4. Rerun the current 1.0.0.33 inventory with only the newly confirmed mappings added. Verify that the five map-split containers mount and that the map-specific package set is now visible.
+5. Run `ReviewCandidates.py`, inspect high-confidence world-level and POI results, then decode only a small, selected set of map assets. Keep the MainMapProbe HLOD BaseColor tile reconstruction path separate until its layout and coverage are validated.
