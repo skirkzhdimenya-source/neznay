@@ -2735,3 +2735,69 @@ CUE4Parse принял подавляющее большинство пар и �
 Файл: [AES_Key.txt](https://github.com/skirkzhdimenya-source/neznay/blob/main/AES_Key.txt).
 
 Секретные AES-значения в этот журнал не копировались. Использовался уже существующий дамп `/Users/denisrazuvaev/sp.multikey.core`; новый дамп не создавался.
+
+## 56. Повторный аудит World Partition со всеми 342 опубликованными AES-ключами
+
+Пользователь запустил повторный аудит `SP_OW_Main` с полным набором из публичного `AES_Key.txt`. Список AES перед запуском скачан с GitHub; программа проверила 342 записи и 342 уникальных GUID.
+
+### 56.1. Инвентарь и provider
+
+- Обнаружено UTOC: 518 (сканировались `SilverPalace` и PlayCover; отсутствующая на этой установке папка `Saved/Paks` в инвентарь не включалась).
+- Активный каталог provider: 5 UTOC.
+- Дополнительно зарегистрировано: 512 UTOC.
+- Начальный `Mount()`: 83 VFS.
+- Все 342 переданных ключа дали хотя бы одно новое монтирование; суммарно `SubmitKey` смонтировал 347 VFS.
+- Финальный `Mount()`: 0.
+- Mounted VFS: 430; Unloaded VFS: 93.
+- Required AES GUIDs: 4.
+- Virtual files: 475 845.
+
+Число VFS здесь ниже, чем в предыдущем all-candidate validation, потому что публичный список намеренно исключает special zero GUID; его отдельный кандидат ранее дал 95 новых монтирований. Не добавлять zero GUID в обычную таблицу только ради уменьшения RequiredKeys — его назначение пока не установлено.
+
+### 56.2. Main map и World Partition
+
+- Экспортов main map: 54 839.
+- Typed World Partition cells: 16 885.
+- `PRESENT`: 16 883.
+- `MISSING`: 0.
+- `NO_WORLD_ASSET`: 2.
+
+По Grid:
+- MainGrid: 5 974 всего, 5 973 PRESENT, 1 NO_WORLD_ASSET.
+- Middle: 3 497 / 3 497 PRESENT.
+- Near: 2 691 / 2 691 PRESENT.
+- ProbeGINight: 1 486 / 1 486 PRESENT.
+- ProbeGI: 1 486 / 1 486 PRESENT.
+- HLOD0_64m_399m: 1 083 / 1 083 PRESENT.
+- ProjectionMask: 270 / 270 PRESENT.
+- SewerEntrance: 102 всего, 101 PRESENT, 1 NO_WORLD_ASSET.
+- HLOD1_256m_599m: 98 / 98 PRESENT.
+- AndLogicOperator: 95 / 95 PRESENT.
+- ProbeGIUnderground: 52 / 52 PRESENT.
+- FoliageLarge: 51 / 51 PRESENT.
+
+Важно: `PRESENT` означает, что `provider.TryGetGameFile(WorldAssetPath)` нашёл пакет в виртуальном индексе. Это проверка доступности пути/файла, а не доказательство того, что каждый cell package уже полностью разобран и все его actor exports классифицированы.
+
+Два `NO_WORLD_ASSET` результата находятся в сетках MainGrid и SewerEntrance; в отчёте имя cell стало `UNKNOWN`, путь пустой. Следующий анализ должен вывести сами cell export names и сериализованные свойства, чтобы установить, почему не получен `LevelStreaming.WorldAsset`.
+
+### 56.3. Оставшиеся Required AES GUIDs
+
+Provider сообщил:
+- `BF7360B0442EE6D1C8139BA6455AFB3F` — новый GUID, отсутствующий в публичном наборе из 342 ключей;
+- `37866CFC47150995B7423487A04AF9E9` — прежний кандидат `NO_NEW_MOUNT`;
+- `3455B7BA4BBC2BC46365C39BE37765EB` — прежний кандидат `NO_NEW_MOUNT`;
+- `00000000000000000000000000000000` — special/zero GUID, исключённый из публичного обычного списка.
+
+Список `KEYS WITH ZERO NEW MOUNTS` пуст: каждый из 342 опубликованных ключей дал хотя бы одно новое монтирование. Новый GUID `BF7360B0442EE6D1C8139BA6455AFB3F` нужно сопоставить с конкретным UTOC в локальном scanner report и проверить, присутствует ли его key candidate в уже выполненном участке дампа; не делать новый dump без необходимости.
+
+### 56.4. Локальные отчёты и следующий шаг
+
+- Summary: `/tmp/SilverPalace_CellPackageAvailability_All342.txt`.
+- CSV: `/tmp/SilverPalace_CellPackageAvailability_All342.csv`.
+
+Следующие действия:
+1. По scanner report найти все UTOC, чей EncryptionKeyGuid — `BF7360B0442EE6D1C8139BA6455AFB3F`, и определить назначение контейнера.
+2. Отдельно разобрать два cell export с `NO_WORLD_ASSET` через их export names/properties.
+3. После этого перейти от общего списка cell packages к разбору actor exports в доступных generated cell packages, начиная с gameplay/POI-кандидатов.
+
+Новый memory dump не создавался. Содержимое AES-ключей в `RESEARCH.md` не копировалось.
