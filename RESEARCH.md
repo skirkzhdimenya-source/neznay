@@ -2013,3 +2013,42 @@ FileEntries содержат 3 849 hashed resource names с расширения
 5. Сохраняет CSV/JSON без вывода AES key.
 
 После проверки реального UCAS можно перейти к чтению map package payloads и извлечению внутренних FNames / actor exports / World Partition metadata для поиска puzzle, safe, chest, POI и координат.
+
+## 35. Сессия 29 — полный обход Directory Index карты SP_OW_Main
+
+### 35.1. Результат linked traversal
+
+Пользователь запустил инвентаризатор, использующий candidate AES-256 key, который ранее успешно расшифровал Directory Index TOC карты `SP_OW_Main`. Дерево было полностью пройдено:
+- Directories: 1/1;
+- Files: 3 849/3 849;
+- MountPoint: `../../../SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/`;
+- trailing bytes: 8, hex `490000002e2e2f2e`.
+
+Результат по расширениям:
+- `.umap`: 3 329;
+- `.ubulk`: 520.
+
+Chunk types в FIoChunkId:
+- type 1 (ExportBundleData / package-related chunk category as read by this parser): 3 329;
+- type 2 (BulkData): 520.
+
+Парный UCAS найден: `pakchunk10-mapswpsp_ow_main_a_to_m-iosclient.ucas`, размер 474 341 024 байта.
+
+### 35.2. Интерпретация
+
+Это подтверждает, что зашифрованный Directory Index полностью разобран и все 3 849 file entries имеют валидные string indices и UserData references. Основная масса ресурсов — 3 329 `.umap`, плюс 520 `.ubulk`; вероятно, это многочисленные World Partition generated map packages/cells и их bulk payloads, но соответствие каждого имени конкретной ячейке ещё не определено.
+
+Важно: парсер сообщил один directory entry и все 3 849 файлов в его file chain. Trailing bytes `49 00 00 00 2e 2e 2f 2e` пока не объяснены; не игнорировать без проверки точной версии структуры Directory Index.
+
+Список hashed names и UserData/Chunk IDs сохранён локально пользователем в `/tmp/SilverPalace_SP_OW_Main_a_to_m_files.csv`; полный текстовый отчёт — `/tmp/SilverPalace_SP_OW_Main_a_to_m_report.txt`. Эти локальные файлы не загружены в репозиторий.
+
+### 35.3. Работа с ключом
+
+Кандидатный ключ подтверждён для расшифровки Directory Index именно этого TOC и не должен автоматически считаться универсальным для всех PAK/IoStore containers. Сам ключ в журнал не записывать. В последующих локальных скриптах не требовать повторного интерактивного ввода; использовать локальный источник ключа с ограниченными правами доступа либо явно передаваемую пользователем переменную окружения.
+
+### 35.4. Следующий шаг
+
+1. Извлечь/декомпрессировать выбранные `.umap` и их `.ubulk` из UCAS, используя `UserData` → chunk ID → TOC offset/length → compression blocks.
+2. Начать с нескольких `.umap` package chunks и проверить UE package header, package names, export/import tables и World Partition metadata.
+3. Сопоставить generated cells с actor descriptors / external actor packages и найти `SPPuzzleInstanceActor`, `SPPuzzleObjectActor`, `InteractingActor`, POI region actors и связанные transforms.
+4. Проверить trailing 8 bytes Directory Index по точному layout CUE4Parse/UE5 и зафиксировать, является ли это ещё одним serialized field или padding.
