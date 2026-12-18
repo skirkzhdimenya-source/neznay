@@ -74,13 +74,8 @@ foreach (var candidate in rows)
         provider.ReadScriptData = true;
         provider.RegisterVfs(candidate.ContainerPath);
         var before = provider.Mount();
-        var newlyMounted = provider.SubmitKey(
-            new FGuid(candidate.Guid),
-            new FAesKey(keyHex));
-        provider.Mount();
-
         var expectedPath = Path.GetFullPath(candidate.ContainerPath);
-        var exactMounted = provider.MountedVfs.Any(reader =>
+        var targetWasUnloaded = provider.UnloadedVfs.Any(reader =>
         {
             try
             {
@@ -94,13 +89,34 @@ foreach (var candidate in rows)
             }
         });
 
+        var newlyMounted = provider.SubmitKey(
+            new FGuid(candidate.Guid),
+            new FAesKey(keyHex));
+        provider.Mount();
+
+        var exactMounted = newlyMounted > 0 &&
+            targetWasUnloaded &&
+            provider.MountedVfs.Any(reader =>
+            {
+                try
+                {
+                    return Path.GetFullPath(reader.Path).Equals(
+                        expectedPath,
+                        StringComparison.OrdinalIgnoreCase);
+                }
+                catch
+                {
+                    return false;
+                }
+            });
+
         results.Add(new Result(
             candidate,
             exactMounted ? "EXACT_UTOC_MOUNTED" : "NO_EXACT_UTOC_MOUNT",
             newlyMounted,
             exactMounted,
             provider.Files.Count,
-            $"InitialMount={before}; MountedVfs={provider.MountedVfs.Count}; UnloadedVfs={provider.UnloadedVfs.Count}"
+            $"InitialMount={before}; TargetWasUnloaded={targetWasUnloaded}; MountedVfs={provider.MountedVfs.Count}; UnloadedVfs={provider.UnloadedVfs.Count}"
         ));
     }
     catch (Exception ex)
