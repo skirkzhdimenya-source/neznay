@@ -53,48 +53,9 @@ Before starting another scan, check whether any of the 14 unresolved GUIDs alrea
 
 The helper prints only Keychain status and a short SHA-256 fingerprint. It does not print, copy, or save AES key bytes. The two older candidates that previously produced no new CUE4Parse mount still require a fresh successful mount before they can be published.
 
-## Probe the five current 1.0.0.33 main-map containers
+## Historical 64-MiB probe — superseded
 
-This is a bounded follow-up to the previous validated memory scan. It reuses the already existing `~/sp.multikey.core` and only the 64-MiB block(s) whose offsets were present in `/tmp/SilverPalace_MultiKeyScan.txt`. It never creates or overwrites a dump.
-
-Download and run the scanner:
-
-    cd ~/SilverPalaceMapInventory
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/ProbeCurrent33MapKeys.py" -o ProbeCurrent33MapKeys.py
-    python3 ProbeCurrent33MapKeys.py
-
-The scanner targets only the five current `Normal-1.0.0.33-001` map-split UTOCs. For aligned-memory candidates it requires the exact target GUID immediately before the 32-byte key, using the confirmed FGuid byte order, and also checks the encrypted Directory Index's first block. Hex/Base64 hits are marked as lacking adjacent-GUID evidence. Every candidate is only staged under a separate `SilverPalace-Candidate-IoStore-...` Keychain service; the normal active key services and `AES_Key.txt` are not modified.
-
-Outputs:
-- `/tmp/SilverPalace_Current33_MapKeyCandidates.tsv`: candidate manifest with fingerprints and Keychain service names, but no key bytes.
-- `/tmp/SilverPalace_Current33_MapKeyProbe.txt`: clipboard-ready readable report.
-
-### Validate candidates against the exact UTOC
-
-Only run this after the scanner created a non-empty candidate manifest:
-
-    mkdir -p ~/SilverPalaceMapInventory/key_validator
-    cd ~/SilverPalaceMapInventory/key_validator
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/key_validator/KeyValidator.csproj" -o KeyValidator.csproj
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/key_validator/Program.cs" -o Program.cs
-    dotnet run --project KeyValidator.csproj -- /tmp/SilverPalace_Current33_MapKeyCandidates.tsv
-
-The validator creates a fresh isolated CUE4Parse provider for each candidate and registers only its exact target UTOC. A candidate is confirmed only when it was initially unloaded, `SubmitKey` mounts at least one VFS, and the exact expected UTOC path appears in `MountedVfs`. Only a uniquely successful candidate is promoted to the normal macOS Keychain service `SilverPalace-IoStore-GUID`. Failed candidates are removed from the staging service. Ambiguous or runtime-error candidates are not promoted.
-
-The validator does **not** edit `AES_Key.txt`. Publish a mapping only after reviewing the report and rerunning the current inventory with the confirmed key.
-
-### Python environment for the current-map probe
-
-The scanner uses NumPy and PyCryptodome. Keep these dependencies isolated from system Python and IDA:
-
-    cd ~/SilverPalaceMapInventory
-    python3.11 -m venv .venv-map-probe
-    .venv-map-probe/bin/python -m pip install --upgrade pip
-    .venv-map-probe/bin/python -m pip install numpy pycryptodome
-    .venv-map-probe/bin/python ProbeCurrent33MapKeys.py
-
-Use the same `.venv-map-probe/bin/python` command for repeat runs. Do not install packages into IDA's embedded Python.
-
+The earlier limited probe searched one memory block from the retained `1.0.0.31` core. Its zero-match result does not test the five `1.0.0.33` map GUIDs. Do not run `ProbeCurrent33MapKeys.py` for current-build key discovery. Use the guarded fresh capture and metadata-gated full-dump steps below.
 ## Fresh current-build core capture required before searching .33 map GUIDs
 
 The old `~/sp.multikey.core` was captured while the game was still on `1.0.0.31`. It must not be used to search for keys belonging to the five new `1.0.0.33` map-patch containers. The earlier no-candidate result from the old 64-MiB scan is not evidence that the .33 keys are absent.
