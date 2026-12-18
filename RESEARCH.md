@@ -6202,3 +6202,54 @@ Do not rescan AES keys and do not repeat the 16,885-cell extraction. First locat
 - the existing MainGrid/Middle/Near actor export CSVs if still available locally.
 
 The first deliverable should be a ranked candidate list with exact virtual paths, file types/sizes, source container/version, and a separate list of puzzle/POI-related paths. Only then decode a small set of map-texture candidates and compare them visually with the external reference. Avoid decoding every texture or loading every asset package in one pass.
+
+
+## 143. Current-build map asset inventory tool prepared
+
+### 143.1. User environment and existing toolchain confirmed
+
+The user confirmed the following from the Mac:
+- .NET SDKs installed: `8.0.414` and `11.0.101`.
+- CUE4Parse checkout: `~/CUE4Parse`, Git HEAD `a7e32148`, working tree clean.
+- Existing Silver Palace analysis program: `~/sptool/sptool.csproj`, targeting `net11.0`, with a direct ProjectReference to the local CUE4Parse source.
+- Existing `sptool/Program.cs` uses `EGame.GAME_SilverPalace`, global IoStore registration, recursive UTOC registration, and 342 mappings from `/tmp/SilverPalace_AES_Key_All342.txt`.
+- The old tool hardcodes active root `Normal-1.0.0.1-005` and loads a RingTower MoonPhases Blueprint. It must not be used unchanged for the current 1.0.0.33 inventory.
+- Current 1.0.0.33 folders:
+  - `Base-1.0.0.33-Script_Release-001`: 0 UTOC, 0 UCAS, 1 PAK.
+  - `Base-1.0.0.33-Script_Release-002`: 0 UTOC, 0 UCAS, 1 PAK.
+  - `BaseSpecial-1.0.0.33-001`: 3 UTOC, 3 UCAS, 3 PAK.
+  - `Normal-1.0.0.33-001`: 11 UTOC, 11 UCAS, 11 PAK.
+- Existing local extraction artifacts remain available: Main/Middle/Near Actors.csv (~21 MB), GameplayCandidates.csv (~5.2 MB), Sewer/Logic actor CSV (~389 KB), all-342 cell availability CSV (~2.2 MB), and WorldPartitionCells.csv (~8.6 MB).
+
+### 143.2. Existing persistent-map texture report reviewed
+
+The archived `SilverPalace_MainMapProbe.txt` was parsed again:
+- 54,804 export records in the report.
+- 99 `Texture2D` exports; all 99 names follow the `SP_OW_Main_HLOD1_256m_599m_L0_X..._Y..._Mobile_Texture_BaseColor` HLOD naming pattern.
+- No texture export names matched direct `map/minimap/worldmap/atlas/POI/puzzle/task-region/navigation/location/compass/radar` patterns.
+- These HLOD BaseColor textures are plausible ingredients for reconstructing a terrain/world mosaic, but they are not yet evidence of a dedicated 2D world map/minimap asset. Their UV/layout orientation and coverage have not been decoded.
+
+### 143.3. New isolated read-only inventory tool
+
+Added a separate tool so the existing `sptool` is not overwritten:
+- `tools/map_asset_inventory/MapAssetInventory.csproj`
+- `tools/map_asset_inventory/Program.cs`
+- `tools/map_asset_inventory/README.md`
+
+The project targets `net11.0` and references the user's sibling local checkout at `../CUE4Parse/CUE4Parse/CUE4Parse.csproj`. It:
+- selects current active root `Normal-1.0.0.33-001`;
+- uses `EGame.GAME_SilverPalace`;
+- registers the global container and recursively enumerates downloaded and PlayCover UTOCs;
+- validates that the existing key file contains exactly 342 unique GUID→AES entries without printing any key bytes;
+- submits each exact GUID/key pair to CUE4Parse;
+- enumerates files per mounted VFS reader, preserving container name/path, mount point, read order, key GUID, file path, extension, size, encryption state and compression method;
+- exports `MapVisualCandidates.csv`, `PuzzlePOICandidates.csv`, `WorldLevelPackages.csv`, `MountedContainers.csv`, and `Summary.txt`;
+- performs no payload extraction, texture decoding, mass package loading, game-memory read, or game-file write in this first inventory pass.
+
+The AES mapping regex in the source was rechecked/fixed to use whitespace tokens correctly. The three source files were fetched back from GitHub after creation; project-reference, target-framework, current-root, per-container provenance, no-key-print, and output-file markers all verified.
+
+### 143.4. Validation status and immediate next step
+
+The new project has not yet been compiled or run on the user's Mac. First run the documented `dotnet run` command with the existing `/tmp/SilverPalace_AES_Key_All342.txt`. Review mount counts, remaining unloaded UTOC GUIDs, and the ranked candidate CSVs before attempting texture decoding or loading individual assets.
+
+Do not repeat AES scanning or the 16,885-cell World Partition extraction. Preserve the existing sptool and its prior outputs.
