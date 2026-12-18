@@ -205,3 +205,34 @@ The probe registers the installed UTOCs recursively while explicitly excluding `
 The helper and README instructions were committed and fetched back from GitHub to verify their contents. The focused probe has not yet been run on the user's Mac, so component/class resolution and the presence of a gameplay interaction object remain unknown.
 
 Next action: run the documented `ChestProbe.csproj` command from `tools/map_asset_inventory/README.md` and review `/tmp/SilverPalace_TreasureChest_Probe.txt`. Determine whether the chest is a visual-only SkeletalMeshActor or is connected to a separate interaction/puzzle actor/component. Then extract only the relevant Blueprint/class package if found.
+
+## 13. TreasureChest cell package inspected; SkeletalMesh import is the next unresolved link
+
+The user ran `ChestProbe` successfully against cell `C5LWPP9V9I7E9ZNNV0CQWBD0D`.
+
+Provider results:
+- 520/520 non-.33 UTOCs registered; 0 registration errors.
+- 83 initial VFS mounts; 342 VFS mounts added by the existing AES mappings.
+- 425 mounted VFS, 96 unloaded VFS, 475,845 virtual files.
+- The target cell package was found in `pakchunk10-mapswpsp_ow_main_a_to_m-iosclient.utoc` (ReadOrder 3); package contains 40 exports and 77 imports.
+- No `.33` content directory was registered by the probe.
+
+Target actor:
+- `SkeletalMeshActor_UAID_10FFE083E33E098C02_1707409925` / label `AN_INT_OPW_TreasureChest_02_Close`.
+- Native class `/Script/Engine.SkeletalMeshActor`, Outer is the cell's `PersistentLevel`; no custom Blueprint actor class or actor template was resolved.
+- Actor has only two serialized properties: `SkeletalMeshComponent` and `RootComponent`; both point to the same component `SkeletalMeshComponent0`.
+- Component is a native `SkeletalMeshComponent`, outer is the actor, and it has seven properties.
+- `AnimationMode = EAnimationMode::AnimationSingleNode`; `AnimationData.AnimToPlay = null`.
+- Both `SkeletalMesh` and `SkinnedAsset` refer to raw import index `-56`, currently unresolved by CUE4Parse.
+- Component `RelativeLocation` = (52099.613, 42409.766, 38762.547) cm; `RelativeRotation` = (Pitch 0, Yaw 114.34744, Roll 0). Since this component is the actor's root, its serialized transform is the best available placed-object coordinate in this cell, but world-space/parent interpretation remains to be validated.
+
+Cell context:
+- 40 exports total; nine actor-like exports were identified, including this chest and seven lights.
+- No other chest/treasure/puzzle/POI/interaction/safe/lock/door/key/clue/task/loot/container-named actor was found in this cell.
+- The seven lights are environmental lighting; they do not evidence chest logic.
+
+Interpretation: current evidence supports a visual placed skeletal-mesh actor, not a proven interactable chest. The actor has no custom class or animation asset assigned in the serialized component data. The unresolved import `-56` is the immediate next target: its ImportMap entry may identify the precise skeletal mesh asset and package even if the asset cannot yet be loaded. Absence of a second gameplay actor in this one cell does not rule out interaction logic in a separate system/actor elsewhere.
+
+Updated `tools/map_asset_inventory/chest_probe/Program.cs` to print the ImportMap record for unresolved negative object-property indices, including ObjectName, ClassPackage, ClassName, PackageName, OuterIndex and reconstructed outer path. Updated README accordingly. These changes were fetched back from GitHub and verified. The follow-up build/run has not yet been performed locally.
+
+Next action: download the refreshed Program.cs and rerun the same one-cell probe. Inspect `IMPORT_DETAIL SkeletalMesh` and the reconstructed ImportPath. Then locate/load the referenced skeletal mesh asset if it exists in the mounted non-.33 content, and search only for related gameplay Blueprint classes or interaction actors once the mesh path is known.
