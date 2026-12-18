@@ -3936,3 +3936,28 @@ No player location, coordinate value, `GWorld` pointer, player pawn address, or 
 ### 86.5. Next bounded step
 
 Export the complete pseudocode of `sub_101182B5C` to a file, along with focused ARM64 disassembly windows around `0x101182d70`, `0x101182d88`, `0x101183928`, and `0x101183a00`. Also include nearby code around any direct calls in those windows and the full body of `sub_10483778C` if the report remains manageable. Save the full report under `/tmp` and copy a size-bounded portion to clipboard. Keep using the current analyzed GUI database; no re-analysis or LLDB attach is needed.
+
+## 87. Deep inspection of name-table initializer
+
+### 87.1. Strong evidence from `sub_101182B5C`
+
+The user's clipboard report contains the first portion of the full pseudocode for `sub_101182B5C` (344 pseudocode lines total, although the pasted clipboard excerpt only showed the initial portion). Confirmed details in the visible code:
+- `v3` is an `unsigned int *` pointing to `a1 + 131328`; the code clears `0xAFC` bytes at that address.
+- It repeatedly calls `sub_10118438C(a1, string, length)` and stores each returned value in `v3[index]`.
+- Examples: `v3[0]` receives the ID for `None`; `v3[1]` ByteProperty; `v3[2]` IntProperty; `v3[3]` BoolProperty; `v3[4]` FloatProperty; `v3[11]` VectorProperty; `v3[12]` RotatorProperty; `v3[218]` TheWorld; and `v3[227]` MoveActor.
+- The first argument to `sub_10118438C` is the same `a1` context pointer; the second is a string; the third is its explicit length. Its return is stored as a 32-bit value in the `v3` array.
+- Initialization also sets up 256 slot-like structures across the 64 KiB region beginning near `a1 + 65792` (loop step `0x100`), initializes rwlocks, allocates a 1 KiB buffer per slot, clears each buffer, and stores the context pointer and initial value `255` in each slot.
+
+This strongly suggests an internal string/name registry with cached 32-bit IDs, possibly the game's UE FName/name-table implementation or an engine-compatible wrapper. The exact data structure and exact correspondence to stock UE `FNamePool` are not yet proven. The function is not itself identified as a player/world coordinate accessor.
+
+### 87.2. Why `sub_10118438C` is the next target
+
+`sub_10118438C` is the repeated helper that receives `(context, string, length)` and returns the numeric IDs stored in the initializer's table. Understanding it should show whether the implementation hashes, searches, allocates, deduplicates, or appends names, and may clarify how name IDs map to entries in the per-slot buffers.
+
+### 87.3. Limits of the pasted report
+
+The primary report included the full function line count, but clipboard output only included the beginning/context of `sub_101182B5C` and function headers/selected pseudocode for other functions. The full body of `sub_101182B5C` and `sub_10483778C` has not yet been reviewed from the saved disk report. No claim is made about their unshown code.
+
+### 87.4. Next bounded step
+
+Decompile `sub_10118438C` in the same GUI database and collect its callers, call targets, and string references. In a separate bounded output, inspect `sub_100F83F30` and `sub_104CB6A88`, which appeared in the type-descriptor helpers for `FName`, `UWorld`, and `UObject`; their exact relation to the name registry is unconfirmed. Keep output saved to `/tmp` and copy a short summary to clipboard. No need to rerun auto-analysis or reconnect to the live process.
