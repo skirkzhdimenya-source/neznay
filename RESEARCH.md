@@ -6083,7 +6083,7 @@ Reader:
 - каждые 200 ms заново traverses pointer chain:
   `GameEngine → WorldContext → GameInstance → LocalPlayer → PlayerController → Pawn → RootComponent`;
 - reads three doubles from `RootComponent + 0x210`;
-- writes one JSON sample via temp file + atomic rename to `/tmp/sp_live_position.json`;
+- writes one JSON sample through a unique `mkstemp` file, sets it readable by the HUD user, and atomically renames it to `/tmp/sp_live_position.json`;
 - on pointer/read failure writes an error state rather than leaving the HUD to display old coordinates;
 - does not suspend or write target memory and does not inject code.
 
@@ -6100,3 +6100,6 @@ The three files were fetched back from GitHub after creation and key implementat
 Implementation currently follows first WorldContext and first LocalPlayer, matching all observed runtime samples. It dynamically resolves the Pawn and RootComponent every poll, so the party-switch behavior demonstrated in §138 should be handled without a restart. Character UObject names are not displayed yet.
 
 Build/run instructions are in `HUD_README.md`. The user should compile both programs first, run the reader with `sudo` in one Terminal window, and run the AppKit overlay in another. No SIP change, code-signing change, LLDB attach, new core dump, injection, task suspension, or target-memory write is part of this implementation.
+
+
+Reader source was additionally hardened to create its temporary output with `mkstemp` rather than a predictable temporary filename, then set mode 0644 and atomically rename it. This avoids following a pre-created predictable symlink in `/tmp`.
