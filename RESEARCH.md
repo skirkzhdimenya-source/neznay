@@ -3109,3 +3109,66 @@ Unique actor records включают 12,144 WorldSettings. Значение 14,
 5. AES_Key.txt не изменялся: в этом проходе новые AES keys не обнаружены или не подтверждены.
 
 Новый memory dump не создавался; игровые файлы не изменялись.
+
+
+## 62. Очистка candidate inventory и RingTower MoonPhases
+
+### 62.1. Результат предварительной классификации
+
+Локальный Review по `Actors.csv` дал:
+- 39,204 actor rows;
+- 1,325 строк вне предварительного списка технических классов;
+- 2,740 строк с совпадениями широкого keyword pattern;
+- 234 distinct groups.
+
+Эти значения не являются количеством интерактивных объектов. Широкий поиск по всем полям намеренно захватывает ложные совпадения: например, StaticMeshActor с label `HookLockRoom...` и большие группы painting/environment assets.
+
+### 62.2. RingTower MoonPhases — подтверждённые экземпляры
+
+В cell package `3Y90EBZKBRR31S998FQL2BLNB` найдены три экземпляра одного Blueprint класса:
+
+`/Game/ArtRes/EnvRes/OpenWorld/PeerageDistrict/Blueprints/RingTower/BP_PD_BLDN_Tower_RingTower_A_MoonPhases.BP_PD_BLDN_Tower_RingTower_A_MoonPhases_C`
+
+| Actor label | X | Y | Z |
+|---|---:|---:|---:|
+| BP_PD_BLDN_Tower_RingTower_A_MoonPhases3 | 84389.29 | 96285.65 | 33469.73 |
+| BP_PD_BLDN_Tower_RingTower_A_MoonPhases | 84389.29 | 96285.65 | 33810.34 |
+| BP_PD_BLDN_Tower_RingTower_A_MoonPhases2 | 84389.29 | 96285.65 | 34101.48 |
+
+У каждого MoonPhases actor в таблице свойств отмечены:
+- `SM_FX_Plane_100_B002`;
+- `SM_PD_BLDN_Tower_RingTower_A_MoonPhases_Metal_01`;
+- `DefaultSceneRoot`;
+- `RotationSpeed`;
+- `RootComponent`;
+- `BlueprintCreatedComponents`.
+
+Все три находятся в одной точке XY и на разных высотах, что согласуется с гипотезой о трёх отдельных вертикально расположенных кольцевых/дисковых элементах башни. Значения RotationSpeed, мешевые ссылки, component transforms и Blueprint implementation пока не извлечены. Это интересный объект для проверки, но puzzle semantics ещё не подтверждена.
+
+### 62.3. Соседние RingTower actors и эффекты
+
+В той же зоне найдены:
+- NiagaraActor с label `NS_OWP_RingTower_loop_011`, позиция X=83788.7, Y=95758.6, Z=45818.82;
+- NiagaraActor `NS_OPW_Ring_Tower_001`, X=84389.29, Y=96285.65, Z=55558.88;
+- NiagaraActor `NS_OPW_Ring_Tower_7`, X=88237.98, Y=91899.89, Z=34091.74;
+- несколько StaticMeshActor на XY=84389.29, Y=96285.65, в диапазоне высот примерно 36,869–50,513 см;
+- дополнительные NiagaraActor около основания башни, в том числе в packages `9VVZ61TTIDF03U6JXWSR55705`, `AKSYUMYOHG6ETZBX1D9XUOAYJ` и `ESUDABDABXC0IMG1THB6NVK9B`.
+
+Это показывает, что башня собрана из множества cell-level объектов и визуальных эффектов. Нужно объединить соседние cell exports и изучить StaticMesh/Blueprint refs до вывода о механике.
+
+### 62.4. Пересмотр других кандидатов
+
+- `BP_Gen_BLDN_Note_Fence_A01_C` ссылается на `PCGPlacement_Presets/Fence`, имеет SplineComponent, MeshInstances и spline-generation properties. Вероятнее всего, это процедурный тип ограждения, а не записка/collectible note.
+- `BP_ProjectionMaskTrigger_C` находится в `Blueprints/Weather` и содержит DebugVolume/Box; вероятнее всего, это weather/render volume. Его puzzle-назначение не подтверждено.
+- `BP_InteractiveWaterSurface_A01_C` находится в `PCGPlacement_Presets/Water`, что указывает на процедурную водную поверхность; интерактивность может быть визуальной/физической, но gameplay relevance пока неизвестна.
+- `BP_Int_Gen_Taskline_Cheque_A_Paper_01_C` — один экземпляр в MainGrid, label совпадает с именем ассета, mesh `SK_Int_Gen_Taskline_Cheque_A_Paper_01`, package `67L4O3A5BDNZ7SD7PDJCLMACJ`. Из-за пути `SeqRes/Templete_BP_Res/Prop` это может быть сюжетный/sequence prop; его точное назначение неизвестно.
+- Painting Blueprint families содержат поля `Frame`, `Painting`, `图案索引` (pattern index), иногда `开启框` (open frame). Пока это только параметры оформления картин, не доказательство кодов/головоломок.
+
+### 62.5. Следующий шаг
+
+1. Снять полные свойства трёх MoonPhases actors: RotationSpeed, StaticMesh, transforms, component references и значения Blueprint-created properties.
+2. Прочитать соседние exports в cell `3Y90EBZKBRR31S998FQL2BLNB` и связанных RingTower cells, включая Niagara systems и StaticMesh assets.
+3. Проверить class Blueprint asset на defaults/functions/serialized references, если CUE4Parse предоставляет эти данные.
+4. После RingTower проверить Cheque prop и paintings, затем искать другие доказанные gameplay actors по Blueprint class path, а не только по словам в label.
+
+Новых AES-ключей в этом исследовании не найдено; `AES_Key.txt` не менялся. Нового memory dump не создавали, игровые файлы не изменяли.
