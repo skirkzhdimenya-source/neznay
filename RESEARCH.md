@@ -319,3 +319,6 @@ Updated `tools/map_asset_inventory/chest_probe/Program.cs` so that, only when no
 The source APIs were checked against CUE4Parse commit `a7e32148`; the new Program.cs and README were committed and fetched back for verification. This new raw-TOC fallback has not yet been compiled or run on macOS. No claim is made yet that the mesh package has been located.
 
 Next action: build the updated probe, then run it once. Inspect `PackageIdIndexCandidates`, `RawTOCChunkCandidates`, `TARGET_PACKAGE_CANDIDATE Discovery=RawTOC`, `CANDIDATE_LOAD_ERROR`, and `MATCHED_EXPORT`. If raw TOC matches are also zero, the next investigation should be limited to which mounted/unloaded container owns the package ID, not another all-assets scan.
+
+
+Implementation refinement: the raw-TOC fallback now ignores `FIoStoreEntry.IsOptionalSegmentPackage` chunks and records `IgnoredOptionalSegmentChunks` separately. The import is being resolved against the base package export, so trying optional-segment chunks as independent base package candidates would be misleading. The README documents this filter. This final refinement is committed; the whole fallback is still pending a local build and run.
