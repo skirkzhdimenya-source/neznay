@@ -5572,3 +5572,43 @@ Only after the class and object names are decoded should the global at `qword_10
 Извлечь из полного `/tmp/sp_world_context_probe.txt` оставшиеся секции: `ROOT MAP WORLD`, прямые ссылки GameEngine/корневого SP_OW_Main World, обе `INDIRECT BUFFER SCAN` секции и `STATIC IMAGE DATA REFERENCES`. Использовать их для сопоставления root World и объектов `GameInstance`, `LocalPlayer`, `SPPlayerController`, `SPPlayerCameraManager`. Не назначать `SP_OW_Main` активным миром, пока не найдена связь через WorldContext/GameEngine. После сопоставления исследовать только один подтверждённый controller: поле Pawn по offset `+0x2D0`, затем Character RootComponent `+0x1A0` и location `+0x210`.
 
 Новый core не создавался; LLDB attach и запись в память игры не выполнялись.
+## 129. Первый runtime снимок координат управляемого персонажа успешно прочитан
+
+### 129.1. Связи PlayerController подтверждены реальными указателями
+
+Пользователь запустил read-only `sp_direct_player_coordinates.py` на существующем `/Users/denisrazuvaev/sp.multikey.core`. Скрипт проверил UObject headers, декодированные имена и membership в UObject array для контроллера, LocalPlayer, CameraManager, Pawn и RootComponent.
+
+Подтверждённая структура:
+- `SPPlayerController`: `0x7A3408A10`, index `119191`, class `SPPlayerController`, Array membership YES.
+- `SPPlayerController + 0x330` → `LocalPlayer` `0x788244310`, index `49640`, class `LocalPlayer`, Outer `GameEngine`, Array membership YES.
+- `SPPlayerController + 0x348` → `SPPlayerCameraManager` `0x786864010`, index `119185`, class `SPPlayerCameraManager`, Array membership YES.
+- `SPPlayerController + 0x2D0` → Pawn `0x7C738B810`, object `SPCharacter_Munin_1001`, class `SPCharacter`, index `332334`, Array membership YES.
+- `Pawn + 0x1A0` → RootComponent `0x7DCEC5510`, object `CollisionCylinder`, class `CapsuleComponent`, index `332333`, Array membership YES.
+
+Каждый из пяти проверенных объектов найден по своему InternalIndex в UObject array. Это подтверждает, что controller, LocalPlayer, camera manager, pawn и root component — реальные согласованные UObject в снимке, а не случайные адреса.
+
+### 129.2. Прочитана позиция из RootComponent
+
+Согласно уже изученной статической цепочке, location vector находится по `RootComponent + 0x210` и занимает 24 байта. Runtime address прочитан: `0x7DCEC5720`.
+
+Raw bytes: `55 71 3D 0A 47 9F 02 41 AA 9A 82 AB 3F 7A E2 40 7D 5A 77 28 F2 74 DF 40`.
+
+Интерпретация этих 24 байт как трёх little-endian IEEE-754 doubles дала:
+- X = `152552.88000000516`;
+- Y = `37841.98968630035`;
+- Z = `32211.783719862335`.
+
+Интерпретация тех же байтов как шести float дала неразумный набор значений, тогда как три double дают правдоподобную координату игрового мира. Это согласуется с подтверждённым 24-byte vector layout и UE5 Large World Coordinates (`FVector` на double precision). Поэтому текущий рабочий результат: X≈152552.88, Y≈37841.99, Z≈32211.78 Unreal units (обычно сантиметры).
+
+### 129.3. Ограничения результата
+
+- Это координаты из существующего core snapshot, а не live-read текущей позиции после времени создания дампа.
+- Имя `SPCharacter_Munin_1001` идентифицирует Pawn в момент snapshot. Этот результат сам по себе не доказывает, что в более позднем live-сеансе персонаж остаётся тем же после переключения партии.
+- Offset `+0x210` принят по ранее исследованной статической обёртке location getter; последующая live-сверка или независимая проверка API вызова может дополнительно подтвердить семантику world-space location.
+- HUD ещё не реализован; это offline extraction координат из core.
+
+### 129.4. Следующий шаг
+
+Проверить Outer цепочку `SPPlayerController → PersistentLevel → UWorld`, чтобы установить, к какому именно из 400 World объектов относится этот controller, и сопоставить его с root `SP_OW_Main` или нужным World Partition cell. Затем подготовить безопасный повторяемый runtime reader для актуальных координат без нового dump/LLDB attach, после чего отдельно проектировать HUD. Не объявлять core snapshot live-позиционированием.
+
+Новый core не создавался; LLDB attach не выполнялся; память игры не изменялась.
