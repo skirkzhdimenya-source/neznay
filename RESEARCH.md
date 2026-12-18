@@ -5238,3 +5238,28 @@ The next bottleneck is obtaining a genuine runtime World/WorldContextObject and 
 ### 118.4. Next bounded step
 
 Inspect `sub_1047937E4` (called with the engine singleton and a world-context candidate) and `sub_1067E9FD0` (which obtains a world-like object through virtual slot `+0x190`, then resolves PlayerController index zero). Also inspect data references and nearby function-table metadata for `sub_1067E9FD0` to identify its owning class or subsystem. Automatically name only confirmed routines; use `HYP_` for any tentative resolver names. Do not reverse party switching yet, do not claim `Level+0xC0` is World, and do not attach LLDB or create another process dump.
+
+
+## 119. A gameplay routine directly reads a Pawn-like RootComponent location path
+
+### 119.1. Engine array lookup is not yet a World resolver
+
+IDA analysis of `sub_1047937E4` shows a compact array search. It reads a signed count from `a1+0xFD8`, an element-pointer array from `a1+0xFD0`, and compares each element's qword at `+0x2C0` with `a2`. It returns the matching element or null. This proves the search mechanics, but does not identify the array owner, element type, or meaning of `element+0x2C0`; do not name it as a WorldContext lookup until a caller or class layout confirms that interpretation.
+
+### 119.2. Level outer lookup and +0xC0 remain unresolved
+
+`sub_103A58D64` calls `Engine_Level_StaticClass` and `HYP_FindOuterObjectByClass`, returning the matching Level object itself. `sub_103A58D8C` performs additional handle/validity checks, finds the same Level class in the outer chain, reads `Level+0xC0`, and tail-calls `sub_1048373D0` with that value. The semantic identity of `Level+0xC0` and the role of `sub_1048373D0` are still unproven. Do not equate this field with UWorld yet.
+
+### 119.3. Strong new coordinate-read candidate at sub_1067ED750
+
+`sub_1067ED750` obtains a value through `sub_10767735C` and stores it in its object field `+0x1F8`. Later it loads that pointer, reads a pointer at `+0x1A0`, then accesses the object at `+0x1A0` using offsets `+0x210` and `+0x220`. This layout matches the already established suffix `Pawn/Character+0x1A0 -> RootComponent; RootComponent+0x210 -> 24-byte location vector`. It is therefore a strong candidate for a code path that reads a Pawn-like object's location. It is not yet proven that the value stored at `this+0x1F8` is the currently controlled Pawn, or even that it is the same semantic object type; the source helper and validation helper must be traced first.
+
+The same routine obtains `GameplayStatics_GetPlayerController_Lookup(context, 0)` via a virtual call at byte offset `+0x190`, and stores the returned controller at `this+0x200`. That makes the function a useful point of comparison between its separately stored object at `+0x1F8` and the PlayerController result.
+
+### 119.4. Other +0x190 callers
+
+`sub_1067E9FD0`, `sub_1067EB71C`, `sub_1067EC940`, and `sub_1067ED750` all invoke a virtual method at vtable byte offset `+0x190` before calling `GameplayStatics_GetPlayerController_Lookup` with index zero. Their exact owning classes and context-return semantics are not yet established. The constant data around their function entries provides candidate class/vtable context, but no confirmed owning type yet.
+
+### 119.5. Next bounded step
+
+Inspect `sub_10767735C`, `sub_105D87AFC`, and the relevant tail of `sub_1067ED750` to determine the exact source and type of the object stored at `this+0x1F8`, and whether the `+0x1A0/+0x210` access is its RootComponent location. Also inspect `sub_1048373D0` before assigning meaning to the Level `+0xC0` field. Continue static analysis toward live PlayerController/Character pointers; do not switch to party-switch internals, do not claim runtime coordinates are known, and do not attach LLDB or create another process dump.
