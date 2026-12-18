@@ -5137,3 +5137,47 @@ The function is widely reused (58 code call sites in the report) and appears in 
 ### 115.4. Next bounded step
 
 Inspect `sub_103A58CAC` and `sub_104828FD0` directly: disassembly, pseudocode, strings/class registrations referenced by each, and a bounded sample of their callers. Determine whether the first path extracts a World/context from the `+0xB0` candidate and identify the class registered by the second path. Continue static analysis; do not attach LLDB or create a new process dump. Keep the coordinate investigation on the WorldContext -> PlayerController -> Character -> RootComponent path.
+
+
+## 116. WorldContext fallback confirms the Engine World class check
+
+The user shared `SilverPalace_IDA_WorldContext4.txt`. This directly identifies the class accessor used by the secondary fallback route and further decodes the first route's wrapper. No IDA renames were made in this report.
+
+### 116.1. The secondary candidate is validated as Engine /World
+
+`sub_104828FD0` is a lazy class accessor. It registers and returns the class metadata for path `/Engine/World` (class name `World`), caching the result in `qword_10D57C130`. The registered class size is `0xBA0`, alignment 8.
+
+In `sub_103CECAA8(this)`, the secondary candidate is read from `this +0x20` and passed to `sub_10140DFEC(candidate, sub_104828FD0())`. The helper then returns the candidate itself only when this type check succeeds. This is strong direct evidence that the `+0x20` fallback candidate is a World-class object, not merely an arbitrary context object. Keep the owner type and field's semantic name unresolved until the owning class is identified.
+
+The class accessor is sufficiently confirmed for an IDA name such as `Engine_World_StaticClass`; this is not a hypothesis. Do not assign an unprefixed semantic name to the owner field `+0x20` yet.
+
+### 116.2. The primary +0xB0 route remains only partly decoded
+
+`sub_103CECAA8` checks the object at `this +0xB0` for null and flag bit `0x10`, then calls `sub_103A58CAC`. That helper validates a nested object-handle-like field at offset `+0x20`, including an index lookup through the global object table and object-item flags. It then calls `sub_10140DFEC` with the class returned by `sub_104128514`; if successful, it returns the qword at the resulting object's `+0xC0`.
+
+The exact class returned by `sub_104128514`, the semantic meaning of the object returned by `sub_10140DFEC`, and the meaning of its `+0xC0` field are not yet established. Therefore, do not rename `sub_103A58CAC` as a World getter yet. A hypothesis-prefixed name is required if a tentative interpretation is recorded in IDA.
+
+### 116.3. Implication for the coordinate route
+
+The already-confirmed coordinate chain remains:
+```
+WorldContextObject
+  -> GetWorld virtual at vtable byte offset +0x190
+  -> World
+  -> GetPlayerController(WorldContextObject, 0)
+  -> PlayerController +0x2D0 -> Character/Pawn
+  -> Character +0x1A0 -> RootComponent
+  -> RootComponent +0x210 -> 24-byte location vector
+```
+
+This section confirms a concrete World-class fallback source in one owner layout. It still does not produce a live object address or coordinate values.
+
+### 116.4. Game model and active-party switching are now explicit investigation constraints
+
+The user clarified that Silver Palace is an open-world action RPG with a multi-character party and real-time character switching. Public game materials likewise describe Silver Palace as an Unreal Engine 5 open-world ARPG with real-time character switching. Treat that gameplay model as confirmed context, but do not assume the internal implementation of switching.
+
+The coordinate target is the currently active/on-field controllable character, not every party member or a reserve character. `GameplayStatics.GetPlayerCharacter` currently provides the best static route because it resolves PlayerController and returns the validated Character at `PlayerController +0x2D0`. It remains to be verified in this particular game whether switching changes the possessed Pawn at `+0x2D0`, swaps a controller/reference, or uses another custom active-character state. The investigation must trace the actual switch path before concluding that PlayerController index 0 always maps to the currently visible party member.
+
+### 116.5. Next bounded step
+
+Inspect `sub_104128514` and `sub_10140DFEC` with a small number of callers to resolve the primary `+0xB0) path. In parallel within the same bounded IDA pass, search function metadata and strings for `Possess`, `UnPossess`, `OnPossess`, `SetPawn`, `SwitchCharacter`, `ChangeCharacter`, `ActiveCharacter`, and related character-switch names. Prefer exact reflected function registrations and call sites over guessed names. The goal is to determine how the active member becomes the PlayerController's Pawn and keep coordinates tied to that active character. Continue static analysis; no LLDB attach and no new process dump.
