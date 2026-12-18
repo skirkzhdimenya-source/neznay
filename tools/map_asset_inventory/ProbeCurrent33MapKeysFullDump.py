@@ -109,7 +109,7 @@ if not META.is_file():
     )
 
 metadata = META.read_text(encoding="utf-8", errors="replace")
-expected_bytes_match = re.search(r"(?m)^CoreBytes=(\\d+)$", metadata)
+expected_bytes_match = re.search(r"(?m)^CoreBytes=(\d+)$", metadata)
 core_path_match = re.search(r"(?m)^CorePath=(.+)$", metadata)
 content_root_match = re.search(r"(?m)^CaptureVersion=(.+)$", metadata)
 
