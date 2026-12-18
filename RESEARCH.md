@@ -1226,3 +1226,105 @@ Keyword scan дал 27 816 совпадений, потому что искал 
 2. Для каждого root показать вложенные имена/пути, отделяя функции, свойства, enum/структуры и `Default__` объекты там, где это возможно по структуре пути и типам записи.
 3. Отдельно извлечь весь список `SPGameCore/SPSkill*` и перечислить его поля/методы, а также все skill-related roots в `SPGameFramework`.
 4. Сохранить результат в отдельный CSV и вывести только компактные выборки. Затем выбрать один конкретный класс и перейти от metadata к поиску его реализации в основном Mach-O или Lua-слое.
+
+
+## 25. Сессия 19 — детализация боевых систем и character facade
+
+### 25.1. Результат выборки классов
+
+Локальный parser прочитал `/tmp/SilverPalace_ScriptObjects.csv` и отобрал записи семи root-классов в `SPGameFramework`:
+- `SPBattleFieldSystem`: 56 записей.
+- `SPBattleMonsterSystem`: 43.
+- `SPGameBattleAreaSystem`: 47.
+- `SPEnterExitBattleSystem`: 31.
+- `SPRoleManagerSystem`: 204.
+- `SPCharacterInfoFacade`: 131.
+- `SPGameLuaFunctionLibrary`: 53.
+- Всего: **565 записей**.
+
+Отдельно найдено 36 записей по skill-терминам в `SPGameCore`, 1 457 записей по skill/buff/effect/battle-терминам внутри `SPGameFramework` (1 082 различных root-имени). Последняя выборка широкая: она включает не только исполняемую логику, но и структуры/конфиги/анимационные объекты.
+
+### 25.2. SPBattleFieldSystem — управление боевым полем
+
+Вложенные method-like имена:
+- Конфигурация и загрузка: `AddBattleFieldAffixCfg`, `AddBattleSpecialCfg`, `AddConfigData`, `AddSpawnDeviceConfig`, `AddSpawnDeviceGroupConfig`, `AddStageConfigData`, `AsyncLoadBattleFieldSystemConfigData`, `AsyncLoadElementStateConfig`.
+- Сброс/выгрузка/завершение: `ClearBattleAssets`, `ClearBattleFieldConfigData`, `ClearSystemData`, `DestroyCurrentBattle`, `EndCurrentBattleField`, `FinishCurrentBattle`, `UnLoadBattleFieldSystemConfigData`, `UnloadElementStateConfig`.
+- Монстры и волны: `DestroyBattleMonster`, `GetAllKilledMonsters`, `GetAllMonsterInstID`, `GetKilledMonsterNumOfCurrentBattleLevel`, `GetKilledMonsterNumOfCurrentBattleWave`, `GetMonsterNumOfCurrentBattleLevel`, `GetMonsterNumOfCurrentBattleWave`.
+- Текущий бой и время: `GetCurrentBattleField`, `GetCurrentBattleFieldID`, `GetCurrentBattleLevel`, `GetBattleLevelIsRunning`, `GetBattleDeltaTime`, `GetDungeonBattleTime`, `GetTimeDilationValue`.
+- Spawn/pool: `PreSpawnMonsterToPool`, `SetBattleLevelSpawnPositions`, `SetFirstMonsterHiddenInGame`, `DestroyBattleGeneratedObjects`.
+- Есть debug-методы, включая `DebugGM_AshleyBossEnableAI`, `DebugReleaseBossSkill`, `DebugSetDungeonBattleTime`.
+
+**Интерпретация:** это сильный кандидат на координатор конкретного боевого поля/сессии: хранение состояния, подготовка ресурсов и точек появления, управление монстрами и завершением столкновения. Это вывод по reflected names, а не подтверждённое описание тел методов.
+
+### 25.3. SPBattleMonsterSystem — состояние и идентификация монстров
+
+Найденные имена:
+- Идентификаторы: `GetAllBattleMonsterUIDs`, `GetBattleMonsterArcheTypeIDByInstanceID`, `GetBattleMonsterArcheTypeIDByUID`, `GetBattleMonsterInstanceIDByUID`, `GetMonsterIDsByActor`.
+- Состояния: `GetIsMonsterExecutableByInstanceID`, `GetIsMonsterStunByInstanceID`, `GetIsMonsterWeakByInstanceID`, `GetMonsterAttackWarningType`.
+- Параметры/позиции: `GetMonsterCurrentLocation`, `GetMonsterPosition`, `GetMonsterFinalLevel`, `GetMonsterHealthPercent`, `GetMonsterDefaultFightAttributeID`, `GetMonsterDefaultInherentAttributeID`, `GetMonsterStunPercentByInstanceID`.
+- Жизненный цикл/кэш: `ActivateSystem`, `DeactivateSystem`, `DestroyAllCachedMonsters`, `GetCacheMonsterNum`, `GetCacheMonsterNumByInstanceID`, `KillAllCachedMonsters`, `SetMaxMonsterNum`.
+- Есть debug-инструменты для скорости ходов, AI и wave state.
+
+**Интерпретация:** система отделяет идентификацию экземпляра монстра от его archetype ID и предоставляет агрегированные запросы по боевому состоянию/здоровью. Связи с конкретным AI и источниками атрибутов пока неизвестны.
+
+### 25.4. SPGameBattleAreaSystem — загрузка и активация арены/зоны
+
+Найдены:
+- Поиск зоны: `FindBattleAreaForEnterBattle`, `FindNearBattleArea`, `FindValidBattleArea`.
+- Создание и запуск: `CreateBattleArea`, `CreateAndActiveBattleArea`, `CreateBattleAreaForDungeon_Lua`, `StartBattleArea`, `StartBattleAreaWithParam`, `ActiveBattleArea`, `DeactiveBattleArea`, `DestroyBattleArea`.
+- Проверки: `CheckBattleAreaForEnterBattle`, `CheckBattleAreaState`, `CheckCanStartBattleArea`, `IsTargetInBattleArea`, `InCurrentBattleArea`.
+- Streaming/конфигурация: `LoadBattleAreaSystemData`, `LoadTargetBattleArea`, `CheckAllLevelLoadedBattleAreaLoadOver`, `GetPreloadBattleAreaIDs`, `GetLevelBattleAreaIDs`, `GetLoadingState`, `OnBattleAreaLoadOver`.
+- Пространственные данные: `GetBattleAreaTransform`, `RefreshBattleAreaTransform`, `RefreshBattleAreaSpawnPositions`, `RefreshBattleAreaStableGrids`.
+
+**Интерпретация:** вероятно, отдельный менеджер геометрических/загружаемых боевых областей. По именам заметна связь с streaming и выбором зоны до входа в бой.
+
+### 25.5. SPEnterExitBattleSystem — переходы между миром и боем
+
+Найдены:
+- `CanEnterBattle`, `NormalEnterBattle`, `SpecialEnterBattle`, `ForceEnterBattle`, `EnterBattleOnHorse`, `ExposeEnterBattle`.
+- `NormalExitBattle`, `SpecialExitBattle`, `ForceExitBattle`, `TryExitBattle`.
+- Состояния: `IsEnteringBattle`, `IsInBattleProcess`, `IsRoleCancelable`, `IsRoleTransitioning`, `GetExitBattleReason`, `SetExitBattleReason`.
+- Системные callbacks: `LuaInitializeSystem`, `LuaActiveSystem`, `LuaDeactivateSystem`, `LuaUninitializeSystem`, `OnConfigLoaded`, `StartBattleBegin`.
+- Подготовка игровых эффектов: `PreloadGameEffects`, `UnloadGameEffects`, `PlayerPreExitBattleGE`, `SetPrewarmOnSkillAssemble`.
+
+**Интерпретация:** это отдельный контроллер перехода в боевой режим и обратно; переходы могут иметь normal/special/forced/exposed варианты. Наличие Lua lifecycle hooks показывает предусмотренную интеграцию класса с Lua, но само по себе не доказывает, что вся логика переходов находится в Lua.
+
+### 25.6. SPCharacterInfoFacade — игровой API для состояния персонажей
+
+В 131 записи есть method-like имена, связанные с:
+- Навыками: `CheckCurrentCharacterCanCastSkill`, `CheckCurrentCharacterCanCastSkillGroup`, `ConsumeCurrentCharacterSkillEnd`, `FindSkillGroupID`, `IsPlayerCastingSkill`, `IsPlayerCastingSkillByPlayerID`, `IsPlayerCastingSkillGroup`.
+- Здоровьем/защитой/эффектами: `GetCharacterHealthInfo`, `GetCharacterShieldInfo`, `GetCharacterBuffList`, `HasAnyHealthyCharacter`, `IsEnemyCastingSkill`.
+- Командой и персонажами: `GetCurrentTeamCharacterInstIDs`, `GetCharacterUID`, `GetCurrentCharacterPawnID`, `GetCurrentCharacterTransform`, `GetPossessedCharacterWeakPtr`.
+- Оружием и ресурсами: `GetWeaponAmmoInfo`, `GetCharacterWeaponAmmoDepot`, `GetUltimateAmmoDepot`, `GetTeamResourcesStamina`, `GetTeamResourcesPursuit`.
+- Персонажными особенностями: Ashley, Grimm, Cynthia, Argos, Bensen, Faessy, Firtho, Morgane, Munin, Nikke и Tinsley.
+
+**Интерпретация:** facade выглядит как удобный общий интерфейс чтения состояния игрового персонажа и отдельных hero-specific параметров. Это хороший ориентир для поиска связи UI/скриптов с настоящими объектами персонажей.
+
+### 25.7. SPRoleManagerSystem и SPGameLuaFunctionLibrary
+
+`SPRoleManagerSystem` (204 записи) содержит имена операций:
+- получение/смена персонажа: `Ca_GetCurrentCharacter`, `Ca_GetCurrentCharacterID`, `CanChangeCharacter`, `ForceSwitchCharacter`, `CreateProtagonist`, `CreateCharacterFromLuaData`, `ResetCurrentCharacter`;
+- атрибуты/аффиксы/баффы: `InitBattleAttributePropertyList`, `InitCharacterAffix`, `InitCharacterAttribute`, `InitPlayerBuffEffectInitData`, `ReleaseCharacterAffixByInstID`, `CallRegisteredPlayerBuffEffectList`;
+- эффекты и preload: `PlayGameEffect`, `PlayGameEffectAt`, `PlayGameEffectLooping`, `PreloadGameEffects`, `PreloadHeroSkin`;
+- skill/resource state: `ChargeDepot`, `ChargeReactor`, `ChargeUltimate`, `GetPawnHasFreeChainSkillWindow`, `GetPawnHasFreeSupportSkillWindow`, `IsUltimateFullyCharged`;
+- есть многочисленные Lua lifecycle hooks и методы, связанные с транспортом/лошадьми.
+
+`SPGameLuaFunctionLibrary` (53 записи) включает bridge/helper-функции: получение игровых систем, уровня, позиции и расстояний; screen/world projection; debug drawing; input; запуск URL; MD5; restart app и вспомогательные функции SDK.
+
+### 25.8. Что найдено по SPGameCore skill types
+
+36 записей, отобранных по skill-related именам:
+- Базовые типы: `SPSkillBase`, `SPSkillStateBase`, `SPSkillStateChangeTaskBase`, `SPSkillTaskAllocator`, `SPSkillTaskBase`.
+- Runtime/context/debug: `SPCurrentRunningSkillInfo`, `SPSkillHandle`, `SPSkillRunTimeDebugInfo`, `SPSkillStateRunTimeDebugInfo`, `SPSkillStateTaskRunTimeDebugInfo`, `SkillRunTimeActorInfo`, `SkillRunTimeContext`.
+- Структуры task/event: `SkillStateChangeTask`, `SkillStateChangeTaskEventPoint`, `SkillTaskEventPoint`, `SPSkillDepotCondItem`, `SP_SkillClosedInfo`, `SkillKey`, `SkillKeyInfo`.
+- Из method-like записей у `SPSkillBase` в показанном списке обнаружен `GetExpectedHitCount`.
+
+Это не означает, что skill-реализация ограничена одним методом: базовый тип может быть абстрактным/не содержать reflected методов, а конкретные skill tasks могут находиться в других модулях, данных или Lua.
+
+### 25.9. Ограничения и следующие шаги
+
+- Пути вида `Class/Name` и parent `OuterID` показывают вложенность в ScriptObjects. Имена выглядят как имена методов, но сам FScriptObjectEntry не содержит машинного адреса, тела функции или полной сигнатуры.
+- Повторение OuterID родительского root GlobalID для вложенных записей согласуется с построенным outer hierarchy; это не является адресом в Mach-O.
+- `CDO=FFFFFFFFFFFFFFFF` у показанных method-like записей — Null PackageObjectIndex, а не указание на адрес или отсутствие тела функции.
+- Следующий приоритет: детально извлечь `SPSkillManageSystem`, `SPBuffSystem`, `GameEffectSystem`, `SPMonsterSkillGroupBase`, `SPAttackHitEffectSystem`, а также roots с именами `ANConfig*Skill*` и `ANConfig*Buff*`.
+- Затем сопоставить найденные reflected имена с строками/регистрационными таблицами в `SilverPalaceClient` и с Lua/ресурсным слоем. До такого сопоставления не назначать GlobalID как будто это VA или file offset.
