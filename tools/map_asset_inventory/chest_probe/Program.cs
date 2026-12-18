@@ -229,11 +229,26 @@ void DumpImport(IoPackage package, GameFile sourceFile, int rawIndex, string pro
 
                             Add("    PackageIdIndexCandidates=" + targetCandidates.Count);
 
-                            if (targetCandidates.Count == 0)
+                            var mountedTocReaders = provider.MountedVfs.OfType<IoStoreReader>().ToArray();
+                            var unloadedTocReaders = provider.UnloadedVfs.OfType<IoStoreReader>().ToArray();
+                            var allTocReaders = mountedTocReaders.Concat(unloadedTocReaders).Distinct().ToArray();
+                            var mountedTocReaderSet = new HashSet<IoStoreReader>(mountedTocReaders);
+                            var indexedCandidateReaders = new HashSet<IoStoreReader>(
+                                targetCandidates.Select(candidate => candidate.Reader));
+
+                            var rawTocMountedChunkMatches = 0;
+                            var rawTocUnloadedChunkMatches = 0;
+                            var rawTocCandidates = 0;
+                            var ignoredOptionalSegmentChunks = 0;
+                            var rawTocReaderErrors = new List<string>();
+                            var rawTocEntryErrors = new List<string>();
+
+                            foreach (var reader in allTocReaders)
                             {
-                                var rawTocMatches = 0;
-                                var ignoredOptionalSegmentChunks = 0;
-                                foreach (var reader in provider.MountedVfs.OfType<IoStoreReader>())
+                                if (indexedCandidateReaders.Contains(reader))
+                                    continue;
+
+                                try
                                 {
                                     var chunkIds = reader.TocResource.ChunkIds;
                                     for (var tocIndex = 0; tocIndex < chunkIds.Length; tocIndex++)
@@ -243,25 +258,56 @@ void DumpImport(IoPackage package, GameFile sourceFile, int rawIndex, string pro
                                             chunkId.ChunkType != (byte) EIoChunkType5.ExportBundleData)
                                             continue;
 
-                                        var syntheticFile = new FIoStoreEntry(reader, (uint) tocIndex);
-                                        if (syntheticFile.IsOptionalSegmentPackage)
-                                        {
-                                            ignoredOptionalSegmentChunks++;
-                                            continue;
-                                        }
+                                        if (mountedTocReaderSet.Contains(reader))
+                                            rawTocMountedChunkMatches++;
+                                        else
+                                            rawTocUnloadedChunkMatches++;
 
-                                        rawTocMatches++;
-                                        targetCandidates.Add((
-                                            Reader: reader,
-                                            File: (GameFile) syntheticFile,
-                                            Discovery: "RawTOC",
-                                            TocEntryIndex: tocIndex));
+                                        try
+                                        {
+                                            var syntheticFile = new FIoStoreEntry(reader, (uint) tocIndex);
+                                            if (syntheticFile.IsOptionalSegmentPackage)
+                                            {
+                                                ignoredOptionalSegmentChunks++;
+                                                continue;
+                                            }
+
+                                            rawTocCandidates++;
+                                            targetCandidates.Add((
+                                                Reader: reader,
+                                                File: (GameFile) syntheticFile,
+                                                Discovery: mountedTocReaderSet.Contains(reader)
+                                                    ? "RawTOC-Mounted"
+                                                    : "RawTOC-Unloaded",
+                                                TocEntryIndex: tocIndex));
+                                        }
+                                        catch (Exception ex)
+                                        {
+                                            rawTocEntryErrors.Add(reader.Name + " | TOC[" + tocIndex + "] | " +
+                                                ex.GetType().Name + ": " + ex.Message);
+                                        }
                                     }
                                 }
-
-                                Add("    RawTOCChunkCandidates=" + rawTocMatches);
-                                Add("    IgnoredOptionalSegmentChunks=" + ignoredOptionalSegmentChunks);
+                                catch (Exception ex)
+                                {
+                                    rawTocReaderErrors.Add(reader.Name + " | " +
+                                        ex.GetType().Name + ": " + ex.Message);
+                                }
                             }
+
+                            Add("    TOCReadersScanned=" + allTocReaders.Length +
+                                " | Mounted=" + mountedTocReaders.Length +
+                                " | Unloaded=" + unloadedTocReaders.Length);
+                            Add("    RawTOCMountedChunkMatches=" + rawTocMountedChunkMatches);
+                            Add("    RawTOCUnloadedChunkMatches=" + rawTocUnloadedChunkMatches);
+                            Add("    RawTOCChunkCandidates=" + rawTocCandidates);
+                            Add("    IgnoredOptionalSegmentChunks=" + ignoredOptionalSegmentChunks);
+                            Add("    RawTOCReaderErrors=" + rawTocReaderErrors.Count);
+                            foreach (var error in rawTocReaderErrors.Take(20))
+                                Add("      RAW_TOC_READER_ERROR " + error);
+                            Add("    RawTOCEntryErrors=" + rawTocEntryErrors.Count);
+                            foreach (var error in rawTocEntryErrors.Take(20))
+                                Add("      RAW_TOC_ENTRY_ERROR " + error);
 
                             targetCandidates = targetCandidates
                                 .OrderByDescending(candidate => candidate.Reader.ReadOrder)
@@ -271,7 +317,7 @@ void DumpImport(IoPackage package, GameFile sourceFile, int rawIndex, string pro
                             Add("    ImportedPackageCandidates=" + targetCandidates.Count);
                             if (targetCandidates.Count == 0)
                             {
-                                Add("    ImportedPackageFile=(package ID absent from PackageIdIndex and mounted TOC ExportBundleData chunks)");
+                                Add("    ImportedPackageFile=(no candidate found in mounted PackageIdIndex or scanned registered TOC ExportBundleData chunks; check scan-error counts)");
                             }
 
                             var matchedCandidateCount = 0;
