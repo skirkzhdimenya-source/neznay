@@ -3525,3 +3525,29 @@ The target was stopped only for the brief attach/status/detach test. No memory r
 ### 70.3. Next step
 
 Proceed with a read-only LLDB inventory: enumerate loaded images/modules and inspect selected VM region metadata, then detach. Do not scan broad memory or guess coordinate addresses until the module layout and candidate data regions are understood.
+
+## 71. Loaded image inventory from live LLDB session
+
+### 71.1. Procedure and result
+
+User attached LLDB to the existing SilverPalaceClient PID 31182, ran `image list -o -f`, and detached. Both attach and detach succeeded. Output was saved locally as `/tmp/SilverPalace_LLDB_Modules.txt`.
+
+The list contains 1,164 image entries. Relevant non-system/app-specific entries visible in the output include:
+- Main executable: `.../com.elementagames.silverpalace.apple.app/SilverPalaceClient`;
+- `.../Frameworks/Interpose.framework/Interpose`;
+- `.../PlugIns/AKInterface.bundle/Contents/MacOS/AKInterface`;
+- `~/Library/Frameworks/PlayTools.framework/Versions/A/PlayTools`.
+
+The remaining visible entries are overwhelmingly Apple system libraries/frameworks and dyld shared-cache images. The output does not show a separately named `UnrealEngine`, `UE5`, `CoreUObject`, or `Engine` dynamic library.
+
+### 71.2. Interpretation and limits
+
+The absence of a separately named Unreal Engine dynamic library is consistent with a monolithic iOS/Catalyst build in which engine and game code are linked into the main executable. This is a working hypothesis, not yet proof: the executable's symbol table, section layout, and/or binary strings still need inspection. The module list alone does not establish whether symbols are stripped or where UE runtime structures reside.
+
+LLDB attach and detach both succeeded again. The user reported that game audio disappeared after the earlier attach test. The debugger stop may have interrupted the app's audio session/thread state, but causation is not proven. Avoid further live attach tests until the user restarts the game and confirms audio has returned. Prefer offline/static inspection of the main executable next.
+
+### 71.3. Next bounded step
+
+Inspect the main executable offline (without attaching to the live process): check Mach-O sections, symbol availability, and a narrow set of UE-related symbol/string indicators. Do not modify the executable, change its signature/entitlements, scan or dump live memory, inject code, or create a new process dump.
+
+No process memory contents were read in this module-list pass. No memory writes, breakpoints, injection, entitlement/SIP changes, new dump, or game-file modifications were performed.
