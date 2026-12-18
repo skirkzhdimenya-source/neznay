@@ -5477,3 +5477,65 @@ Only after the class and object names are decoded should the global at `qword_10
 ### 126.5. Следующий шаг
 
 Провести read-only полный или индексированный проход по UObject array, декодируя имя объекта и имя его класса через уже подтверждённый NameRegistry. Сначала отобрать объекты и классы с именами `World`, `GameInstance`, `LocalPlayer`, `PlayerController`, `PlayerCameraManager`, `Pawn`, `Character`, `Level`, `GameViewportClient` и близкими UE типами; для найденных кандидатов вывести InternalIndex, object/class/outer pointers и outer-chain. Затем проверить путь от GameEngine к WorldContext/World и PlayerController. Не выполнять массовый rename и не назначать `GEngine` глобальному слоту до проверки соответствующих ссылок/использований.
+
+## 127. Полный runtime UObject inventory: обнаружены 400 UWorld и кандидаты активной игровой связки
+
+### 127.1. Полнота сканирования
+
+Пользователь запустил read-only полный inventory существующего `/Users/denisrazuvaev/sp.multikey.core`, используя проверенный NameRegistry и chunked UObject array.
+
+Итоги:
+- Object limit: `379591` (6 chunks).
+- Non-null object rows: `375561`.
+- Все `375561` object headers читаются.
+- `InternalIndex` каждого считанного объекта совпал с индексом соответствующей строки массива; несовпадений `0`.
+- Ошибок декодирования имён `0`.
+- Уникальных декодированных Name IDs: `125964`.
+- Уникальных class pointers: `8535`.
+- Объект-кандидат по глобальному указателю `qword_10D57B620` повторно найден под индексом `49449`, с именем `GameEngine` и классом `GameEngine`.
+
+Это даёт сильную целостную проверку адресации UObject array, UObject header, имени через NameRegistry и ClassPrivate для всего доступного массива в этом core snapshot.
+
+### 127.2. World Partition миры
+
+Счётчик объектов по имени класса показал:
+- `World`: 400;
+- `Level`: 400;
+- `WorldSettings`: 400.
+
+Среди найденных `World`-объектов выделяется корневой world главной карты:
+- Object name: `SP_OW_Main`;
+- class name: `World`;
+- UObject index: `117222`;
+- pointer: `0x7872FC010`;
+- outer package: `/Game/Maps/WP/SP_OW_Main/SP_OW_Main`.
+
+Также присутствуют сотни `SP_OW_Main` World-объектов, чьи Outer packages имеют вид `/Game/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/...`, что согласуется с отдельными World Partition cell packages, ранее найденными в IoStore.
+
+Корневой `SP_OW_Main` — сильный кандидат на основной persistent UWorld карты, однако сам факт наличия объекта в core ещё не доказывает, что он является активным WorldContext текущего PlayerController. Это требуется подтвердить через GameEngine/WorldContext связи.
+
+### 127.3. Кандидаты игровой связки по именам классов
+
+В inventory найдены следующие runtime class counts (числа — количество объектов, чьё ClassPrivate указывает на соответствующий класс):
+- `SPPlayerController`: 2;
+- `PlayerController`: 1;
+- `SPPlayerCameraManager`: 2;
+- `PlayerCameraManager`: 1;
+- `LocalPlayer`: 2;
+- `GameInstance`: 1;
+- `SPGameInstance`: 1;
+- `SPCharacter`: 5;
+- `SPGameCharacterBase`: 1;
+- `SPGameDefaultPawn`: 1;
+- `GameState`: 2;
+- `PlayerState`: 2;
+- `Pawn`: 1;
+- `Character`: 1.
+
+Имена игровых типов дают чёткие runtime кандидаты, но class counts сами по себе не позволяют выбрать активный экземпляр. Для этого нужно сопоставить object pointers с GameEngine WorldContexts, UWorld, GameInstance, LocalPlayer, PlayerController, Pawn и PlayerCameraManager.
+
+### 127.4. Следующий шаг
+
+Сначала извлечь из CSV все строки классов `SPPlayerController`, `PlayerController`, `LocalPlayer`, `GameInstance`, `SPGameInstance`, `SPPlayerCameraManager`, `PlayerCameraManager`, `SPCharacter`, `SPGameCharacterBase` и все 400 `World`; затем исследовать UObject pointer fields и возможные TArray/FWorldContext записи внутри GameEngine и корневого `SP_OW_Main`. Отдельно просканировать указатели в статическом writable data segment образа на совпадения с World object pointers, чтобы найти глобальные ссылки на активный World. До проверки не назначать корневой `SP_OW_Main` активным миром и не выбирать произвольный PlayerController.
+
+Новый memory dump не создавался; LLDB attach не выполнялся.
