@@ -181,3 +181,27 @@ Expected input is the existing /tmp/SilverPalace_MainMiddleNear/Actors.csv. Outp
 The helper and revised README were committed and fetched back from GitHub to verify their contents. The helper has not yet been run against the user's local CSV, so no new actor classification result is claimed.
 
 Next action: run ReviewActorInventory.py against the existing actor CSV and review the report's detected columns, candidate classes and top candidate instances. Then choose one concrete Blueprint class/package for a focused CUE4Parse property/component extraction. Do not start another broad archive or memory scan for this review.
+
+## 12. Actor inventory review: TreasureChest placed actor selected for focused inspection
+
+The user ran `ReviewActorInventory.py` against the existing `/tmp/SilverPalace_MainMiddleNear/Actors.csv`.
+
+Confirmed report:
+- Source rows: 39,204.
+- Detected CSV columns correctly: `Grid`, `Cell`, `PackagePath`, `ActorType`, `ClassName`, `ClassPath`, `ActorName`, `ActorLabel`, `ActorPath`, `RootComponent`, `X_cm`, `Y_cm`, `Z_cm`, `RootRelativeX/Y/Z`, and `PropertyNames`.
+- Ranked candidates: 907 (1 high, 221 medium, 685 low). This is only a triage list; most candidates are paintings or interactive water-surface actors, not established puzzles.
+- The single HIGH candidate is `AN_INT_OPW_TreasureChest_02_Close`, with actor name `SkeletalMeshActor_UAID_10FFE083E33E098C02_1707409925`, in `MainGrid` cell `C5LWPP9V9I7E9ZNNV0CQWBD0D`.
+- Serialized root location from the CSV: X=52099.61 cm, Y=42409.77 cm, Z=38762.55 cm.
+- CSV class is `SkeletalMeshActor`; properties listed are `SkeletalMeshComponent` and `RootComponent`.
+
+Interpretation: this proves a placed skeletal-mesh actor whose label names the closed TreasureChest asset. It does NOT prove that this actor owns interaction, that it can be opened, or that its coordinates alone represent the gameplay interaction point. It may be only the visual mesh. The distinction must be resolved from its class/outer/template, component references, skeletal mesh asset and nearby actor exports.
+
+Added focused CUE4Parse tool:
+- `tools/map_asset_inventory/chest_probe/ChestProbe.csproj`
+- `tools/map_asset_inventory/chest_probe/Program.cs`
+
+The probe registers the installed UTOCs recursively while explicitly excluding `Normal-1.0.0.33-001`, submits the existing 342 AES mappings without printing key bytes, and loads only the target World Partition cell package. It reports mounted container provenance, actor-like exports, the target actor's properties and resolved object references, and any other chest/interaction-named actors in the same cell. It does not inspect or attach to the live process and does not create or alter a core dump.
+
+The helper and README instructions were committed and fetched back from GitHub to verify their contents. The focused probe has not yet been run on the user's Mac, so component/class resolution and the presence of a gameplay interaction object remain unknown.
+
+Next action: run the documented `ChestProbe.csproj` command from `tools/map_asset_inventory/README.md` and review `/tmp/SilverPalace_TreasureChest_Probe.txt`. Determine whether the chest is a visual-only SkeletalMeshActor or is connected to a separate interaction/puzzle actor/component. Then extract only the relevant Blueprint/class package if found.
