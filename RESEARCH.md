@@ -3231,3 +3231,77 @@ Unique actor records включают 12,144 WorldSettings. Значение 14,
 3. функции/event graph, особенно Tick/rotation logic, timeline, interaction/input events и любые ссылки на другие puzzle/quest actors.
 
 В этом проходе новых AES keys не обнаружено. `AES_Key.txt` проверен: 342 записи, файл не изменялся. Новый memory dump не создавался; игровые файлы не изменялись.
+
+
+## 64. Blueprint MoonPhases — Tick и расчёт угловой скорости
+
+### 64.1. Blueprint package и exports
+
+Прочитан пакет:
+`/Game/ArtRes/EnvRes/OpenWorld/PeerageDistrict/Blueprints/RingTower/BP_PD_BLDN_Tower_RingTower_A_MoonPhases`
+
+CUE4Parse с `ReadScriptData=true` вернул 11 exports, среди которых:
+- `UBlueprintGeneratedClass BP_PD_BLDN_Tower_RingTower_A_MoonPhases_C`;
+- `Default__BP_PD_BLDN_Tower_RingTower_A_MoonPhases_C` (CDO);
+- `UFunction ExecuteUbergraph_BP_PD_BLDN_Tower_RingTower_A_MoonPhases`;
+- `UFunction ReceiveTick`;
+- `USimpleConstructionScript`, три `USCS_Node` и три component templates.
+
+Base class: `Actor`. У класса установлены `CLASS_CompiledFromBlueprint` и `CLASS_HasInstancedReference`.
+
+### 64.2. Отличие CDO от placed instances
+
+В Class Default Object сериализовано:
+- `RotationSpeed = FRotator(P=0, Y=10, R=0)`;
+- `PrimaryActorTick.bCanEverTick = true`.
+
+В трёх размещённых в мире экземплярах из cell `3Y90EBZKBRR31S998FQL2BLNB` ранее извлечено:
+- `RotationSpeed = FRotator(P=0, Y=5, R=0)`.
+
+Следовательно, значение свойства экземпляров отличается от дефолта класса: в размещённых объектах Y override равен 5 вместо CDO Y=10. Для дальнейших выводов о скорости runtime использовать instance value, а не только CDO.
+
+### 64.3. ReceiveTick и обработка DeltaSeconds
+
+В class function map присутствует `ReceiveTick`:
+- flags: `FUNC_Event | FUNC_Public | FUNC_BlueprintEvent`;
+- 4 bytecode statements;
+- сохраняет `K2Node_Event_DeltaSeconds` в persistent frame;
+- вызывает `ExecuteUbergraph_BP_PD_BLDN_Tower_RingTower_A_MoonPhases(10)`;
+- затем возвращает управление.
+
+В `ExecuteUbergraph`:
+- flags: `FUNC_Final | FUNC_UbergraphFunction | FUNC_HasDefaults`;
+- 18 bytecode statements;
+- execution entry point 10 вызывает `BreakRotator` для `RotationSpeed`;
+- извлекаются Roll, Pitch и Yaw;
+- bytecode содержит умножения `DeltaSeconds` на соответствующие компоненты `RotationSpeed`.
+
+Это подтверждает, что Blueprint выполняет каждый Tick и вычисляет угловое приращение из RotationSpeed с учётом DeltaSeconds. По видимой части decompile/bytecode пока нельзя надёжно назвать конечный вызываемый rotation node и его target component: участок после вычисления произведений требуется вывести полностью. Поэтому пока не фиксировать в качестве доказанного `AddActorLocalRotation`, `AddLocalRotation` или вращение конкретного mesh component.
+
+### 64.4. Component templates и StaticMesh assets
+
+Simple Construction Script содержит три узла:
+- `DefaultSceneRoot`;
+- `SM_PD_BLDN_Tower_RingTower_A_MoonPhases_Metal_01`;
+- `SM_FX_Plane_100_B002`.
+
+Metal component template ссылается на mesh:
+`/Game/ArtRes/EnvRes/OpenWorld/PeerageDistrict/StaticMesh/Building/Tower/PD_BLDN_Tower_RingTower/Meshes/SM_PD_BLDN_Tower_RingTower_A_MoonPhases_Metal_01`
+и имеет 3 StaticMaterials.
+
+FX plane component template ссылается на:
+`/Game/ArtRes/EffectRes/Assets/Meshes/Static/SM_FX_Plane_100_B002`
+и содержит `RelativeScale3D = (7.35, 7.35, 1.0)`, одну OverrideMaterials entry. Это широкая плоскость, назначение материала/эффекта ещё не проверено.
+
+GeneratedClass.ComponentTemplates содержит 0 элементов, но SCS имеет 3 AllNodes и успешно разрешённые ComponentTemplate refs на самих SCS nodes. Это не отсутствие компонентов в Blueprint.
+
+### 64.5. Значение для гипотезы о механике
+
+Теперь подтверждено автоматическое frame-based вычисление поворота в MoonPhases Blueprint. Три map instances имеют одинаковую serialized Y speed 5, но разные начальные yaw и высоты; class default Y speed 10 переопределён на instance-level.
+
+Это сильнее поддерживает интерпретацию MoonPhases как автоматически вращающихся декоративных/визуальных элементов башни. При этом:
+- взаимодействие с игроком не обнаружено в полученном function map;
+- наличие головоломки или управления фазами Луны пока не подтверждено;
+- конечный rotation call, target и связь вращающихся элементов с игровыми событиями требуют последнего участка UberGraph bytecode.
+
+Новых AES keys не обнаружено; `AES_Key.txt` остаётся с 342 записями. Новый memory dump не создавался; игровые файлы не изменялись.
