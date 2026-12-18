@@ -1,225 +1,155 @@
-Last login: Fri Dec 18 11:58:24 on ttys002
-denisrazuvaev@MacBook-Pro ~ % PID="$(pgrep -f '[S]ilverPalaceClient' | head -n 1)"
+Last login: Fri Dec 18 11:59:32 on ttys001
+denisrazuvaev@MacBook-Pro ~ % >....                                             
+mes.silverpalace.apple.app/SilverPalaceClient"
 
-if [ -z "$PID" ]; then
-    echo "SilverPalaceClient not found"
+if [ -z "$PID" ] || [ ! -f "$BIN" ]; then
+    echo "Process or executable not found"
     exit 1
 fi
 
-echo "========== PROCESS =========="
-ps -p "$PID" -o pid=,comm=
+echo "========== HEAP MEMORY REGIONS =========="
+vmmap -interleaved "$PID" 2>&1 | grep -E 'MALLOC_(SMALL|LARGE|TINY|OTHER)|VM_ALLOCATE' | head -n 100
 
 echo
-echo "========== MEMORY SUMMARY =========="
-vmmap -summary "$PID" 2>&1 | head -n 100
+echo "========== GRAPHICS MEMORY =========="
+vmmap -interleaved "$PID" 2>&1 | grep 'IOAccelerator (graphics)' | head -n 15
 
 echo
-echo "========== IMPORTANT MEMORY REGIONS =========="
-vmmap "$PID" 2>&1 | grep -E '__TEXT|__DATA|MALLOC|VM_ALLOCATE|Stack|SilverPalaceClient' | head -n 100
-========== PROCESS ==========
-31182 /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applicatio
+echo "========== CODE SIGNING =========="
+codesign -dv --verbose=4 "$BIN" 2>&1 | grep -E 'Identifier=|Format=|CodeDirectory|Signature|TeamIdentifier=|Runtime Version=|flags='
 
-========== MEMORY SUMMARY ==========
-Process:         SilverPalaceClient [31182]
-Path:            /Users/USER/Library/Containers/io.playcover.PlayCover/*/com.elementagames.silverpalace.apple.app/SilverPalaceClient
-Load Address:    0x1004c8000
-Identifier:      com.elementagames.silverpalace.apple
-Version:         1001.0.1 (1)
-Code Type:       ARM64
-Platform:        Catalyst
-Parent Process:  launchd [1]
-Target Type:     live task
-
-Date/Time:       2026-12-18 11:59:36.464 +0100
-Launch Time:     2026-12-18 11:38:01.651 +0100
-OS Version:      macOS 26.5 (25F71)
-Report Version:  7
-Analysis Tool:   /usr/bin/vmmap
-
-Physical footprint:         3.0G
-Physical footprint (peak):  3.2G
-Idle exit:                  untracked
-----
-
-ReadOnly portion of Libraries: Total=2.1G resident=363.6M(17%) swapped_out_or_unallocated=1.7G(83%)
-Writable regions: Total=3.8G written=2.2G(58%) resident=1.1G(29%) swapped_out=2.2G(58%) unallocated=481.2M(12%)
-
-                                VIRTUAL RESIDENT    DIRTY  SWAPPED VOLATILE   NONVOL    EMPTY   REGION 
-REGION TYPE                        SIZE     SIZE     SIZE     SIZE     SIZE     SIZE     SIZE    COUNT (non-coalesced) 
-===========                     ======= ========    =====  ======= ========   ======    =====  ======= 
-Accelerate framework               128K     128K       0K     128K       0K     128K       0K        1 
-Activity Tracing                   256K      48K      48K       0K       0K      48K       0K        1 
-AttributeGraph Data               1024K       0K       0K       0K       0K       0K       0K        1 
-CG image                           272K       0K       0K     272K       0K       0K       0K       15 
-ColorSync                           16K       0K       0K      16K       0K       0K       0K        1 
-CoreAnimation                     2784K     704K     128K    2016K       0K     704K     640K      146 
-CoreGraphics                        32K      32K      32K       0K       0K       0K       0K        2 
-CoreServices                       768K       0K       0K     624K       0K       0K       0K        3 
-CoreUI image data                 1632K       0K       0K    1632K       0K       0K       0K       14 
-Foundation                         160K      80K      16K      64K       0K      64K      48K        3 
-IOAccelerator                     4000K    4000K    4000K       0K       0K       0K       0K       84 
-IOAccelerator (graphics)         817.1M   680.2M   262.5M   417.7M       0K   680.2M    86.7M     4765 
-IOKit                              128K      64K      64K       0K       0K      16K       0K        8 
-IOSurface                         24.0M    23.8M    23.8M       0K       0K    23.8M       0K       15 
-Image IO                          13.8M    13.8M       0K    13.8M       0K    13.8M       0K        2 
-Kernel Alloc Once                   32K      16K      16K       0K       0K       0K       0K        1 
-MALLOC                            10.0M      64K      64K     320K       0K       0K       0K        3 
-MALLOC (empty)                     157K      16K      16K     141K       0K       0K       0K        6 
-MALLOC guard page                 3920K       0K       0K       0K       0K       0K       0K        4 
-MALLOC metadata                   10.2M    5984K    5984K    3776K       0K       0K       0K       27 
-MALLOC_LARGE                     239.0M    6160K    6160K   230.1M       0K       0K       0K       26         see MALLOC ZONE table below
-MALLOC_LARGE (empty)             101.9M    19.5M    19.5M    82.3M       0K       0K       0K        5         see MALLOC ZONE table below
-MALLOC_NANO metadata               128K      80K      80K      32K       0K       0K       0K        4         see MALLOC ZONE table below
-MALLOC_OTHER                       3328       0K       0K     3328       0K       0K       0K        1         see MALLOC ZONE table below
-MALLOC_SMALL                       1.9G   288.8M   288.8M     1.4G       0K       0K       0K      592         see MALLOC ZONE table below
-MALLOC_SMALL (empty)              80.5M     208K     208K    6176K       0K       0K       0K       43         see MALLOC ZONE table below
-MALLOC_TINY                       4096K     224K     224K      80K       0K       0K       0K        1         see MALLOC ZONE table below
-Memory Tag 22                     64.0M      48K      48K     144K       0K       0K       0K        1 
-SQLite page cache                 1792K      32K       0K      32K       0K      32K    1536K       14 
-STACK GUARD                       57.1M       0K       0K       0K       0K       0K       0K       69 
-Skywalk Networking                 112K       0K       0K       0K       0K       0K       0K        1 
-Skywalk Networking (network)        16K       0K       0K       0K       0K       0K       0K        1 
-Stack                             44.6M    1152K    1152K     832K       0K       0K       0K       70 
-VM_ALLOCATE                      128.1M      64K      64K    63.0M       0K       0K       0K        7 
-VM_ALLOCATE (reserved)           198.2M       0K       0K       0K       0K       0K       0K        4         reserved VM address space (unallocated)
-__AUTH                            6805K    1046K     254K     707K       0K       0K       0K      707 
-__AUTH_CONST                      99.3M    15.5M     485K    3233K       0K       0K       0K     1125 
-__CTF                               824      824       0K       0K       0K       0K       0K        1 
-__DATA                            45.7M    7823K    4630K    2775K       0K       0K       0K     1075 
-__DATA_CONST                      63.6M    29.8M     141K     425K       0K       0K       0K     1136 
-__DATA_DIRTY                      9795K    1515K    1466K    1380K       0K       0K       0K      974 
-__FONT_DATA                        2352     2352       0K       0K       0K       0K       0K        1 
-__LINKEDIT                       584.0M    9248K       0K       0K       0K       0K       0K        9 
-__OBJC_RO                         79.1M    36.8M       0K       0K       0K       0K       0K        1 
-__OBJC_RW                         2599K    1239K      55K       0K       0K       0K       0K        1 
-__TEXT                             1.5G   354.6M       0K       0K       0K       0K       0K     1165 
-__TPRO_CONST                       128K      48K      48K      48K       0K       0K       0K        2 
-mapped file                        1.6G   106.3M       0K     608K       0K       0K       0K     1359 
-owned unmapped                   159.8M    81.1M       0K       0K       0K       0K       0K     1278 
-owned unmapped (graphics)         3728K    3728K    3728K       0K       0K       0K       0K       21 
-owned unmapped (network)            16K      16K       0K       0K       0K       0K       0K        1 
-page table in kernel              3173K    3173K    3173K       0K       0K       0K       0K        1 
-shared memory                     2624K    1728K    1728K     240K       0K       0K       0K       23 
-unused but dirty shlib __DATA     27.5M    1598K    1001K    6184K       0K       0K       0K     1380 
-===========                     ======= ========    =====  ======= ========   ======    =====  ======= 
-TOTAL                              7.8G     1.7G   628.8M     2.2G       0K   718.8M    88.9M    16201 
-TOTAL, minus reserved VM space     7.6G     1.7G   628.8M     2.2G       0K   718.8M    88.9M    16201 
-
-                                             VIRTUAL   RESIDENT      DIRTY    SWAPPED ALLOCATION      BYTES DIRTY+SWAP          REGION
-MALLOC ZONE                                     SIZE       SIZE       SIZE       SIZE      COUNT  ALLOCATED  FRAG SIZE  % FRAG   COUNT
-===========                                  =======  =========  =========  =========  =========  =========  =========  ======  ======
-DefaultMallocZone_0x10e320000                   2.2G     300.3M     300.3M       1.6G    5425981       1.8G     143.2M      8%     622
-caulk::audio_buffer_resource_0xc3a696a18       10.0M        48K        48K       304K         38       323K        29K      9%       2
-QuartzCore_0x1163a0000                         1440K       704K       704K       624K       3790       317K      1011K     77%      58
-caulk::global_page_cache_0xc356bdd18            147K        16K        16K       131K          0         0K       147K    100%       6
-LSBindingEvaluator_0x10e3ec000                   64K         0K         0K        64K          0         0K        64K    100%       3
-caulk::realtime_safe_resource_0xc356bde18        45K        16K        16K        29K          3       3344        41K     93%       3
-AttributeGraph graph data_0x30e4ac000            32K         0K         0K        32K          0         0K        32K    100%       2
-DefaultPurgeableMallocZone_0x170138000            0K         0K         0K         0K          0         0K         0K      0%       0
-AttributeGraph_0xc6fd67710                        0K         0K         0K         0K          0         0K         0K      0%       0
-unnamed_zone_0x1171f8000                          0K         0K         0K         0K          0         0K         0K      0%       0
-===========                                  =======  =========  =========  =========  =========  =========  =========  ======  ======
-TOTAL                                           2.2G     301.0M     301.0M       1.6G    5429812       1.8G     144.5M      8%     696
-
-========== IMPORTANT MEMORY REGIONS ==========
-Process:         SilverPalaceClient [31182]
-Path:            /Users/USER/Library/Containers/io.playcover.PlayCover/*/com.elementagames.silverpalace.apple.app/SilverPalaceClient
-Virtual Memory Map of process 31182 (SilverPalaceClient)
-__TEXT                      1004c8000-10ba48000    [181.5M  88.4M     0K     0K] r-x/r-x SM=COW          /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
-__DATA_CONST                10ba48000-10d418000    [ 25.8M  14.4M     0K     0K] r--/rw- SM=COW          /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
-__LINKEDIT                  10daa8000-10ded4000    [ 4272K    48K     0K     0K] r--/r-- SM=COW          /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
-__TEXT                      10dee8000-10def0000    [   32K    16K     0K     0K] r-x/rwx SM=COW          /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/Frameworks/Interpose.framework/Interpose
-__TEXT                      10df80000-10df8c000    [   48K    16K     0K     0K] r-x/rwx SM=COW          /usr/lib/libobjc-trampolines.dylib
-__TEXT                      10e0b0000-10e0bc000    [   48K    32K     0K     0K] r-x/rwx SM=COW          /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/PlugIns/AKInterface.bundle/Contents/MacOS/AKInterface
-__DATA_CONST                10e0bc000-10e0c0000    [   16K    16K    16K     0K] r--/rwx SM=COW          /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/PlugIns/AKInterface.bundle/Contents/MacOS/AKInterface
-MALLOC guard page           10e14c000-10e320000    [ 1872K     0K     0K     0K] ---/--- SM=SHM  
-MALLOC metadata             10e360000-10e364000    [   16K    16K    16K     0K] r--/rwx SM=PRV  
-MALLOC guard page           10e420000-10e618000    [ 2016K     0K     0K     0K] ---/--- SM=SHM  
-__TEXT                      10e7bc000-10e9e8000    [ 2224K   496K     0K     0K] r-x/rwx SM=COW          /Users/denisrazuvaev/Library/Frameworks/PlayTools.framework/Versions/A/PlayTools
-__DATA_CONST                10e9e8000-10ea0c000    [  144K    32K     0K     0K] r--/rw- SM=COW          /Users/denisrazuvaev/Library/Frameworks/PlayTools.framework/Versions/A/PlayTools
-MALLOC guard page           10ee40000-10ee44000    [   16K     0K     0K     0K] ---/rwx SM=SHM  
-MALLOC guard page           10f244000-10f248000    [   16K     0K     0K     0K] ---/rwx SM=SHM  
-__TEXT                      124f04000-125708000    [ 8208K  2208K     0K     0K] r-x/rwx SM=COW          /System/Library/Extensions/AGXMetalG14X.bundle/Contents/MacOS/AGXMetalG14X
-mapped file                 129f68000-129f6c000    [   16K     0K     0K     0K] r--/r-- SM=COW          /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+echo
+echo "========== ENTITLEMENTS =========="
+codesign -d --entitlements :- "$BIN" 2>&1
+========== HEAP MEMORY REGIONS ==========
+VM_ALLOCATE                 10df60000-10df68000    [   32K     0K     0K    32K] rw-/rwx SM=PRV  
+VM_ALLOCATE (reserved)      10e620000-10e7b4000    [ 1616K     0K     0K     0K] rw-/rwx SM=NUL          reserved VM address space (unallocated)
+MALLOC_TINY                 10ee44000-10f244000    [ 4096K   224K   224K    80K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+VM_ALLOCATE (reserved)      113250000-113450000    [ 2048K     0K     0K     0K] rw-/rwx SM=NUL          reserved VM address space (unallocated)
+VM_ALLOCATE                 1243f8000-1243fc000    [   16K     0K     0K    16K] rw-/rwx SM=PRV  
+MALLOC_OTHER                127a80100-127a80e00    [  3328     0K     0K   3328] rw-/rwx SM=PRV          caulk::global_page_cache_0xc356bdd18
+VM_ALLOCATE                 12a60c000-12a610000    [   16K    16K    16K     0K] rw-/rwx SM=PRV  
+VM_ALLOCATE                 1694f8000-1694fc000    [   16K    16K    16K     0K] rw-/rwx SM=PRV  
 VM_ALLOCATE                 1699b8000-1699bc000    [   16K     0K     0K     0K] r--/r-- SM=PRV  
-__TEXT                      1729ec000-172b28000    [ 1264K   272K     0K     0K] r-x/rwx SM=COW          /System/Library/Components/CoreAudio.component/Contents/MacOS/CoreAudio
-__DATA_CONST                172b28000-172b40000    [   96K    64K    64K    32K] r--/rwx SM=COW          /System/Library/Components/CoreAudio.component/Contents/MacOS/CoreAudio
-__TEXT                      174e0c000-175570000    [ 7568K    64K     0K     0K] r-x/rwx SM=COW          /System/Library/Components/AudioDSP.component/Contents/MacOS/AudioDSP
-__DATA_CONST                175570000-1755cc000    [  368K     0K     0K   368K] r--/rwx SM=COW          /System/Library/Components/AudioDSP.component/Contents/MacOS/AudioDSP
-__TEXT                      18da58000-18daab000    [  332K   332K     0K     0K] r-x/r-x SM=COW          /usr/lib/libobjc.A.dylib
-__TEXT                      18daab000-18dae0000    [  212K   116K     0K     0K] r-x/r-x SM=COW          /usr/lib/system/libdyld.dylib
-__TEXT                      18dae0000-18db87000    [  668K   668K     0K     0K] r-x/r-x SM=COW          /usr/lib/dyld
-__TEXT                      18db87000-18db8b000    [   16K    16K     0K     0K] r-x/r-x SM=COW          /usr/lib/system/libsystem_blocks.dylib
-__TEXT                      18db8b000-18dbe0000    [  340K   340K     0K     0K] r-x/r-x SM=COW          /usr/lib/system/libxpc.dylib
-__TEXT                      18dbe0000-18dc01000    [  132K   132K     0K     0K] r-x/r-x SM=COW          /usr/lib/system/libsystem_trace.dylib
-__TEXT                      18dc01000-18dcb0000    [  700K   684K     0K     0K] r-x/r-x SM=COW          /usr/lib/system/libcorecrypto.dylib
-__TEXT                      18dcb0000-18dd01000    [  324K   324K     0K     0K] r-x/r-x SM=COW          /usr/lib/system/libsystem_malloc.dylib
-__TEXT                      18dd01000-18dd49000    [  288K   288K     0K     0K] r-x/r-x SM=COW          /usr/lib/system/libdispatch.dylib
-__TEXT                      18dd49000-18dd4c000    [   12K    12K     0K     0K] r-x/r-x SM=COW          /usr/lib/system/libsystem_featureflags.dylib
-__TEXT                      18dd4c000-18ddcd000    [  516K   484K     0K     0K] r-x/r-x SM=COW          /usr/lib/system/libsystem_c.dylib
-__TEXT                      18ddcd000-18de5e000    [  580K   436K     0K     0K] r-x/r-x SM=COW          /usr/lib/libc++.1.dylib
-__TEXT                      18de5e000-18de79000    [  108K   108K     0K     0K] r-x/r-x SM=COW          /usr/lib/libc++abi.dylib
-__TEXT                      18de79000-18deb7000    [  248K   232K     0K     0K] r-x/r-x SM=COW          /usr/lib/system/libsystem_kernel.dylib
-__TEXT                      18deb7000-18dec4000    [   52K    52K     0K     0K] r-x/r-x SM=COW          /usr/lib/system/libsystem_pthread.dylib
-__TEXT                      18dec4000-18decd000    [   36K    36K     0K     0K] r-x/r-x SM=COW          /usr/lib/system/libsystem_platform.dylib
-__TEXT                      18decd000-18defd000    [  192K   176K     0K     0K] r-x/r-x SM=COW          /usr/lib/system/libsystem_info.dylib
-__TEXT                      18defd000-18e45c000    [ 5500K  4828K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
-__TEXT                      18e45c000-18e777000    [ 3180K  2204K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/LaunchServices
-__TEXT                      18e777000-18e960000    [ 1956K     4K     0K     0K] r-x/r-x SM=COW          /System/Library/PrivateFrameworks/MetalTools.framework/Versions/A/MetalTools
-__TEXT                      18e960000-18f15b000    [ 8172K   124K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib
-__TEXT                      18f15b000-18f26b000    [ 1088K   560K     0K     0K] r-x/r-x SM=COW          /System/Library/PrivateFrameworks/Lexicon.framework/Versions/A/Lexicon
-__TEXT                      18f26b000-18f3d9000    [ 1464K     8K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libSparse.dylib
-__TEXT                      18f3d9000-18f46d000    [  592K   416K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration
-__TEXT                      18f46d000-18f4a2000    [  212K    20K     0K     0K] r-x/r-x SM=COW          /usr/lib/libCRFSuite.dylib
-__TEXT                      18f4a2000-18f76a000    [ 2848K    32K     0K     0K] r-x/r-x SM=COW          /usr/lib/libmecabra.dylib
-__TEXT                      18f76a000-19074d000    [ 15.9M  10.0M     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
-__TEXT                      19074d000-1908fc000    [ 1724K    12K     0K     0K] r-x/r-x SM=COW          /System/Library/PrivateFrameworks/LanguageModeling.framework/Versions/A/LanguageModeling
-__TEXT                      1908fc000-190a1d000    [ 1156K   164K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/CoreDisplay.framework/Versions/A/CoreDisplay
-__TEXT                      190a1d000-190de0000    [ 3852K   892K     0K     0K] r-x/r-x SM=COW          /System/Library/PrivateFrameworks/AudioToolboxCore.framework/Versions/A/AudioToolboxCore
-__TEXT                      190de0000-191009000    [ 2212K  1604K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/CoreText.framework/Versions/A/CoreText
-__TEXT                      191009000-19179f000    [ 7768K  2984K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/CoreAudio.framework/Versions/A/CoreAudio
-__TEXT                      19179f000-191bbe000    [ 4220K  3180K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/Security.framework/Versions/A/Security
-__TEXT                      191bbe000-191e94000    [ 2904K  2472K     0K     0K] r-x/r-x SM=COW          /usr/lib/libicucore.A.dylib
-__TEXT                      191e94000-191e9e000    [   40K    40K     0K     0K] r-x/r-x SM=COW          /usr/lib/system/libsystem_darwin.dylib
-__TEXT                      191e9e000-192196000    [ 3040K   944K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/CarbonCore
-__TEXT                      192196000-1921d6000    [  256K   256K     0K     0K] r-x/r-x SM=COW          /System/Library/PrivateFrameworks/CoreServicesInternal.framework/Versions/A/CoreServicesInternal
-__TEXT                      1921d6000-192216000    [  256K   224K     0K     0K] r-x/r-x SM=COW          /System/Library/PrivateFrameworks/CoreServicesStore.framework/Versions/A/CoreServicesStore
-__TEXT                      192216000-1922ff000    [  932K   676K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit
-__TEXT                      1922ff000-192312000    [   76K    76K     0K     0K] r-x/r-x SM=COW          /usr/lib/system/libsystem_notify.dylib
-__TEXT                      192312000-19236f000    [  372K   340K     0K     0K] r-x/r-x SM=COW          /usr/lib/libsandbox.1.dylib
-__TEXT                      19236f000-193a92000    [ 23.1M  15.2M     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/AppKit.framework/Versions/C/AppKit
-__TEXT                      193a92000-193c4b000    [ 1764K  1380K     0K     0K] r-x/r-x SM=COW          /System/Library/PrivateFrameworks/UIFoundation.framework/Versions/A/UIFoundation
-__TEXT                      193c4b000-193c62000    [   92K    92K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/UniformTypeIdentifiers.framework/Versions/A/UniformTypeIdentifiers
-__TEXT                      193c62000-193eb6000    [ 2384K  1632K     0K     0K] r-x/r-x SM=COW          /System/Library/PrivateFrameworks/DesktopServicesPriv.framework/Versions/A/DesktopServicesPriv
-__TEXT                      193f0c000-19413d000    [ 2244K  1684K     0K     0K] r-x/r-x SM=COW          /System/Library/PrivateFrameworks/CoreDuet.framework/Versions/A/CoreDuet
-__TEXT                      19413d000-194216000    [  868K   788K     0K     0K] r-x/r-x SM=COW          /usr/lib/libboringssl.dylib
-__TEXT                      194216000-1945cc000    [ 3800K  2920K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork
-__TEXT                      1945cc000-1945e7000    [  108K    92K     0K     0K] r-x/r-x SM=COW          /usr/lib/system/libsystem_networkextension.dylib
-__TEXT                      1945e7000-1945e9000    [    8K     8K     0K     0K] r-x/r-x SM=COW          /usr/lib/libenergytrace.dylib
-__TEXT                      1945e9000-194669000    [  512K   384K     0K     0K] r-x/r-x SM=COW          /usr/lib/libMobileGestalt.dylib
-__TEXT                      194669000-194681000    [   96K    96K     0K     0K] r-x/r-x SM=COW          /usr/lib/system/libsystem_asl.dylib
-__TEXT                      194681000-1946a5000    [  144K   144K     0K     0K] r-x/r-x SM=COW          /System/Library/PrivateFrameworks/TCC.framework/Versions/A/TCC
-__TEXT                      1946a5000-194c5c000    [ 5852K  4668K     0K     0K] r-x/r-x SM=COW          /System/Library/PrivateFrameworks/SkyLight.framework/Versions/A/SkyLight
-__TEXT                      194c5c000-1953b2000    [ 7512K  2888K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics
-__TEXT                      1953b2000-19555a000    [ 1696K   768K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/ColorSync.framework/Versions/A/ColorSync
-__TEXT                      19555a000-1955c6000    [  432K   320K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/HIServices.framework/Versions/A/HIServices
-__TEXT                      1956c3000-1958b8000    [ 2004K    84K     0K     0K] r-x/r-x SM=COW          /System/Library/PrivateFrameworks/Montreal.framework/Versions/A/Montreal
-__TEXT                      1958b8000-1959ae000    [  984K    24K     0K     0K] r-x/r-x SM=COW          /System/Library/PrivateFrameworks/NLP.framework/Versions/A/NLP
-__TEXT                      1959ae000-195d9c000    [ 4024K  2888K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/CoreData.framework/Versions/A/CoreData
-__TEXT                      195d9c000-195db8000    [  112K    80K     0K     0K] r-x/r-x SM=COW          /System/Library/PrivateFrameworks/ProtocolBuffer.framework/Versions/A/ProtocolBuffer
-__TEXT                      195db8000-195fa1000    [ 1956K  1364K     0K     0K] r-x/r-x SM=COW          /usr/lib/libsqlite3.dylib
-__TEXT                      195fa1000-19602c000    [  556K   428K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/Accounts.framework/Versions/A/Accounts
-__TEXT                      19602c000-196043000    [   92K    76K     0K     0K] r-x/r-x SM=COW          /System/Library/PrivateFrameworks/CommonUtilities.framework/Versions/A/CommonUtilities
-__TEXT                      196043000-196135000    [  968K   872K     0K     0K] r-x/r-x SM=COW          /System/Library/PrivateFrameworks/BaseBoard.framework/Versions/A/BaseBoard
-__TEXT                      196135000-1961a1000    [  432K   416K     0K     0K] r-x/r-x SM=COW          /System/Library/PrivateFrameworks/RunningBoardServices.framework/Versions/A/RunningBoardServices
-__TEXT                      1961a1000-196215000    [  464K   336K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/AE.framework/Versions/A/AE
-__TEXT                      196215000-196227000    [   72K    72K     0K     0K] r-x/r-x SM=COW          /usr/lib/libdns_services.dylib
-__TEXT                      196227000-196230000    [   36K     4K     0K     0K] r-x/r-x SM=COW          /usr/lib/system/libsystem_symptoms.dylib
-__TEXT                      196230000-197a4e000    [ 24.1M  10.7M     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/Network.framework/Versions/A/Network
-__TEXT                      197a4e000-197a7e000    [  192K   160K     0K     0K] r-x/r-x SM=COW          /System/Library/PrivateFrameworks/CoreAnalytics.framework/Versions/A/CoreAnalytics
-__TEXT                      197a7e000-197a80000    [    8K     8K     0K     0K] r-x/r-x SM=COW          /usr/lib/libDiagnosticMessagesClient.dylib
-__TEXT                      197a80000-197aed000    [  436K   372K     0K     0K] r-x/r-x SM=COW          /System/Library/PrivateFrameworks/MetadataUtilities.framework/Versions/A/MetadataUtilities
-__TEXT                      197aed000-197b79000    [  560K   432K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Metadata
-__TEXT                      197b79000-197b83000    [   40K    40K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/DiskArbitration.framework/Versions/A/DiskArbitration
-__TEXT                      197b83000-197fa8000    [ 4244K   980K     0K     0K] r-x/r-x SM=COW          /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vImage.framework/Versions/A/vImage
+VM_ALLOCATE                 16b188000-16b190000    [   32K    32K    32K     0K] rw-/rwx SM=PRV  
+VM_ALLOCATE (reserved)      173f08000-173fc8000    [  768K     0K     0K     0K] rw-/rwx SM=NUL          reserved VM address space (unallocated)
+VM_ALLOCATE                 31e9b0000-3269ac000    [128.0M     0K     0K  62.9M] rw-/rwx SM=PRV  
+VM_ALLOCATE (reserved)      3269ac000-332b80000    [193.8M     0K     0K     0K] rw-/rwx SM=NUL          reserved VM address space (unallocated)
+MALLOC_SMALL                482000000-482400000    [ 4096K   656K   656K  3120K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                482400000-4824bc000    [  752K   240K   240K   320K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                4824bc000-4824c4000    [   32K    32K    32K     0K] rw-/rwx SM=PRV          QuartzCore_0x1163a0000
+MALLOC_SMALL                4824c4000-482518000    [  336K   176K   176K   160K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                482518000-48251c000    [   16K     0K     0K    16K] rw-/rwx SM=PRV          QuartzCore_0x1163a0000
+MALLOC_SMALL                48251c000-482520000    [   16K     0K     0K    16K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                482520000-482524000    [   16K    16K    16K     0K] rw-/rwx SM=PRV          QuartzCore_0x1163a0000
+MALLOC_SMALL (empty)        482524000-482544000    [  128K    16K    16K    16K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                482544000-482548000    [   16K    16K    16K     0K] rw-/rwx SM=PRV          QuartzCore_0x1163a0000
+MALLOC_SMALL                482548000-48260c000    [  784K   160K   160K   544K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL (empty)        48260c000-482610000    [   16K     0K     0K    16K] rw-/rwx SM=PRV          QuartzCore_0x1163a0000
+MALLOC_SMALL                482610000-48272c000    [ 1136K   112K   112K   976K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                48272c000-482730000    [   16K     0K     0K    16K] rw-/rwx SM=PRV          QuartzCore_0x1163a0000
+MALLOC_SMALL (empty)        482730000-482734000    [   16K     0K     0K    16K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                482734000-482740000    [   48K     0K     0K    48K] rw-/rwx SM=PRV          QuartzCore_0x1163a0000
+MALLOC_SMALL                482740000-482800000    [  768K   144K   144K   624K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL (empty)        482800000-482c00000    [ 4096K   160K   160K     0K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL (empty)        482c00000-483000000    [ 4096K     0K     0K     0K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                483000000-4832fc000    [ 3056K   288K   288K  2768K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                483400000-483c04000    [ 8208K   544K   544K  7664K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                484000000-484400000    [ 4096K   192K   192K   832K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                484400000-484518000    [ 1120K    80K    80K  1040K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL (empty)        484518000-48451c000    [   16K     0K     0K    16K] rw-/rwx SM=PRV          QuartzCore_0x1163a0000
+MALLOC_SMALL                48451c000-484800000    [ 2960K   272K   272K  1488K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                484800000-484ba4000    [ 3728K     0K     0K  3728K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                484c00000-485004000    [ 4112K   464K   464K  3648K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                485400000-485c88000    [ 8736K  2528K  2528K  6208K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL (empty)        486000000-486400000    [ 4096K     0K     0K   176K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                486400000-487784000    [ 19.5M     0K     0K  19.5M] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                487800000-487cf8000    [ 5088K     0K     0K  5088K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                488000000-488608000    [ 6176K     0K     0K  6176K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                488800000-488aa4000    [ 2704K     0K     0K  2704K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                488c00000-488fc4000    [ 3856K     0K     0K  3856K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                489000000-48a144000    [ 17.3M     0K     0K  17.3M] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                48a400000-48b0f4000    [ 13.0M     0K     0K  13.0M] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                48b400000-48b7e8000    [ 4000K     0K     0K  4000K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE (empty)        48b800000-48ba44000    [ 2320K     0K     0K  2320K] rw-/rwx SM=PRV  
+MALLOC_LARGE (empty)        48bc00000-48be44000    [ 2320K     0K     0K  2320K] rw-/rwx SM=PRV  
+MALLOC_LARGE (empty)        48c000000-48c284000    [ 2576K     0K     0K  2576K] rw-/rwx SM=PRV  
+MALLOC_LARGE                48c400000-48cadc000    [ 7024K     0K     0K  6816K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                48d000000-48d3e4000    [ 3984K  1152K  1152K  2832K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                48d400000-48d98c000    [ 5680K     0K     0K  5680K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                48dc00000-48df30000    [ 3264K     0K     0K  3264K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                48f000000-48f6dc000    [ 7024K     0K     0K  6816K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                48f800000-48fc00000    [ 4096K    16K    16K    64K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                48fc00000-493218000    [ 54.1M     0K     0K  54.1M] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                493800000-494b84000    [ 19.5M     0K     0K  19.5M] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                494c00000-494f84000    [ 3600K   144K   144K  3456K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                496000000-49645c000    [ 4464K     0K     0K  3248K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                497800000-497e84000    [ 6672K   384K   384K  6288K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                498000000-498734000    [ 7376K   400K   400K  6352K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE (empty)        498800000-499b84000    [ 19.5M  19.5M  19.5M     0K] rw-/rwx SM=PRV  
+MALLOC_LARGE                49b800000-49c758000    [ 15.3M     0K     0K  14.6M] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE                49fc00000-49ffe0000    [ 3968K     0K     0K  3968K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_LARGE (empty)        4a4c00000-4a974c000    [ 75.3M     0K     0K  75.3M] rw-/rwx SM=PRV  
+MALLOC_SMALL                c08800000-c08c00000    [ 4096K   464K   464K  1280K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c08c00000-c09000000    [ 4096K  1728K  1728K  2368K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c09000000-c09400000    [ 4096K  1408K  1408K  2432K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c09400000-c09800000    [ 4096K  1168K  1168K  2896K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c09800000-c09c00000    [ 4096K  1424K  1424K  2672K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c09c00000-c0a000000    [ 4096K   864K   864K  3232K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0a000000-c0a400000    [ 4096K   512K   512K  3584K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0a400000-c0a800000    [ 4096K   272K   272K  3824K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0a800000-c0ac00000    [ 4096K   768K   768K  3328K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0ac00000-c0b000000    [ 4096K  1328K  1328K  2768K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0b000000-c0b400000    [ 4096K   352K   352K  3744K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0b400000-c0b800000    [ 4096K   816K   816K  3056K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0b800000-c0bc00000    [ 4096K   800K   800K  1696K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0bc00000-c0c000000    [ 4096K  1344K  1344K   960K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0c000000-c0c400000    [ 4096K  2352K  2352K  1504K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0c400000-c0c800000    [ 4096K  1968K  1968K  2000K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0c800000-c0cc00000    [ 4096K     0K     0K    32K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0cc00000-c0d000000    [ 4096K   256K   256K   560K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0d000000-c0d400000    [ 4096K  1264K  1264K  2832K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0d400000-c0d800000    [ 4096K  1232K  1232K  2704K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0d800000-c0dc00000    [ 4096K  1200K  1200K  2208K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0dc00000-c0e000000    [ 4096K   416K   416K  2512K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0e000000-c0e400000    [ 4096K   672K   672K  2928K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0e400000-c0e800000    [ 4096K   288K   288K  3632K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0e800000-c0ec00000    [ 4096K   320K   320K  3616K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0ec00000-c0f000000    [ 4096K   576K   576K  2656K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0f000000-c0f400000    [ 4096K   384K   384K  1456K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0f400000-c0f800000    [ 4096K   384K   384K  1936K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0f800000-c0fc00000    [ 4096K   272K   272K  1840K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c0fc00000-c10000000    [ 4096K   320K   320K  2384K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c10000000-c10400000    [ 4096K   368K   368K  2016K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+MALLOC_SMALL                c10400000-c10800000    [ 4096K   528K   528K  2384K] rw-/rwx SM=PRV          DefaultMallocZone_0x10e320000
+
+========== GRAPHICS MEMORY ==========
+IOAccelerator (graphics)    10e7b8000-10e7bc000    [   16K    16K     0K    16K] rw-/rw- SM=SHM PURGE=N  
+IOAccelerator (graphics)    11324c000-113250000    [   16K    16K     0K    16K] rw-/rw- SM=SHM PURGE=N  
+IOAccelerator (graphics)    117268000-11726c000    [   16K    16K     0K    16K] rw-/rw- SM=SHM PURGE=N  
+IOAccelerator (graphics)    123a14000-123a24000    [   64K    64K    64K     0K] rw-/rw- SM=SHM PURGE=N  
+IOAccelerator (graphics)    1243d4000-1243dc000    [   32K     0K     0K     0K] rw-/rw- SM=SHM PURGE=E  
+IOAccelerator (graphics)    1243dc000-1243e4000    [   32K    32K    32K     0K] rw-/rw- SM=SHM PURGE=N  
+IOAccelerator (graphics)    1243e4000-1243ec000    [   32K     0K     0K     0K] rw-/rw- SM=SHM PURGE=E  
+IOAccelerator (graphics)    1243ec000-1243f4000    [   32K    32K    32K     0K] rw-/rw- SM=SHM PURGE=N  
+IOAccelerator (graphics)    124404000-124408000    [   16K    16K     0K    16K] rw-/rw- SM=SHM PURGE=N  
+IOAccelerator (graphics)    12674c000-126750000    [   16K    16K     0K    16K] rw-/rw- SM=SHM PURGE=N  
+IOAccelerator (graphics)    127e7c000-127e80000    [   16K    16K     0K    16K] rw-/rw- SM=SHM PURGE=N  
+IOAccelerator (graphics)    127f10000-127f20000    [   64K    64K    64K     0K] rw-/rw- SM=SHM PURGE=N  
+IOAccelerator (graphics)    1282a0000-1282a4000    [   16K    16K    16K     0K] rw-/rw- SM=SHM PURGE=N  
+IOAccelerator (graphics)    1282a4000-1282a8000    [   16K    16K     0K    16K] rw-/rw- SM=SHM PURGE=N  
+IOAccelerator (graphics)    1282a8000-1282ac000    [   16K    16K    16K     0K] rw-/rw- SM=SHM PURGE=N  
+
+========== CODE SIGNING ==========
+Identifier=com.elementagames.silverpalace.apple
+Format=app bundle with Mach-O thin (arm64)
+CodeDirectory v=20400 size=436029 flags=0x2(adhoc) hashes=13615+7 location=embedded
+Executable Segment flags=0x1
+Signature=adhoc
+TeamIdentifier=not set
+
+========== ENTITLEMENTS ==========
+Executable=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+warning: Specifying ':' in the path is deprecated and will not work in a future release
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "https://www.apple.com/DTDs/PropertyList-1.0.dtd"><plist version="1.0"><dict><key>com.apple.security.app-sandbox</key><true/><key>com.apple.security.assets.movies.read-write</key><true/><key>com.apple.security.assets.music.read-write</key><true/><key>com.apple.security.assets.pictures.read-write</key><true/><key>com.apple.security.device.audio-input</key><true/><key>com.apple.security.device.bluetooth</key><true/><key>com.apple.security.device.camera</key><true/><key>com.apple.security.device.microphone</key><true/><key>com.apple.security.device.usb</key><true/><key>com.apple.security.files.downloads.read-write</key><true/><key>com.apple.security.files.user-selected.read-write</key><true/><key>com.apple.security.network.client</key><true/><key>com.apple.security.network.server</key><true/><key>com.apple.security.personal-information.addressbook</key><true/><key>com.apple.security.personal-information.calendars</key><true/><key>com.apple.security.personal-information.location</key><true/><key>com.apple.security.print</key><true/><key>com.apple.security.temporary-exception.sbpl</key><array><string>(allow user-preference-write (preference-domain &quot;.GlobalPreferences&quot;))</string><string>(allow user-preference-read (preference-domain &quot;.GlobalPreferences&quot;))</string><string>(allow file* file-read* file-write* file-write-data file-read-metadata file-ioctl (subpath &quot;/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover&quot;))</string><string>(allow file* file-read* file-read-metadata file-ioctl (subpath &quot;/Users/denisrazuvaev/Library/Frameworks/PlayTools.framework&quot;))</string><string>(allow file* file-read* (subpath &quot;/Users/denisrazuvaev/Library/Group Containers/&quot;))</string><string>(allow network* ipc-posix*)</string><string>(deny process-fork)</string><string>(deny file* file-read* file-read-metadata file-ioctl (literal &quot;/bin/bash&quot;))</string><string>(deny file* file-read* file-read-metadata file-ioctl (literal &quot;/usr/sbin/sshd&quot;))</string><string>(deny file* file-read* file-read-metadata file-ioctl (literal &quot;/usr/libexec/ssh-keysign&quot;))</string><string>(deny file* file-read* file-read-metadata file-ioctl (literal &quot;/bin/sh&quot;))</string><string>(deny file* file-read* file-read-metadata file-ioctl (literal &quot;/etc/ssh/sshd_config&quot;))</string><string>(deny file* file-read* file-read-metadata file-ioctl (literal &quot;/usr/libexec/sftp-server&quot;))</string><string>(deny file* file-read* file-read-metadata file-ioctl (literal &quot;/usr/bin/ssh&quot;))</string></array></dict></plist>
 denisrazuvaev@MacBook-Pro ~ % 
