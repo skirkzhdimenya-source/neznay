@@ -3172,3 +3172,62 @@ Unique actor records включают 12,144 WorldSettings. Значение 14,
 4. После RingTower проверить Cheque prop и paintings, затем искать другие доказанные gameplay actors по Blueprint class path, а не только по словам в label.
 
 Новых AES-ключей в этом исследовании не найдено; `AES_Key.txt` не менялся. Нового memory dump не создавали, игровые файлы не изменяли.
+
+
+## 63. Полный соседний inventory RingTower и параметры MoonPhases
+
+### 63.1. Объём прохода
+
+Результат сохранён пользователем в `j.txt`. Targeted extraction охватил 266 cell packages в радиусе 15,000 см от центра башни (XY=84389.29, 96285.65):
+- AES keys: 342; UTOC: 518; mounted VFS: 430; virtual files: 475,845.
+- Пакетов обработано: 266; package errors: 0.
+- Actor references: 2,925; разрешено 1,316 акторов; 819 ссылок остались unresolved.
+- Подробно выгружены свойства 76 объектов.
+- Выборка не является полным world inventory: часть actor references не разрешена; фильтрация координат и лимит детального вывода ограничивают охват.
+
+### 63.2. Три MoonPhases instances — извлечённые значения
+
+Все три экземпляра в cell package `3Y90EBZKBRR31S998FQL2BLNB` относятся к Blueprint class:
+`/Game/ArtRes/EnvRes/OpenWorld/PeerageDistrict/Blueprints/RingTower/BP_PD_BLDN_Tower_RingTower_A_MoonPhases.BP_PD_BLDN_Tower_RingTower_A_MoonPhases_C`
+
+| Actor label | X | Y | Z | Root yaw |
+|---|---:|---:|---:|---:|
+| MoonPhases3 | 84389.29 | 96285.65 | 33469.73 | 40.37811° |
+| MoonPhases | 84389.29 | 96285.65 | 33810.34 | 173.5531° |
+| MoonPhases2 | 84389.29 | 96285.65 | 34101.48 | 41.143997° |
+
+У всех трёх экспортировано точное поле `RotationSpeed = FRotator(P=0, Y=5, R=0)`. Это подтверждает одинаково заданный параметр поворота по yaw. Единицы и применение параметра (например, вращение каждый Tick) нельзя утверждать без чтения Blueprint graph/function implementation. Пока не установлено, вращаются ли в runtime сами mesh components, весь actor или только визуальный элемент.
+
+Каждый actor содержит ссылки на компоненты `SM_PD_BLDN_Tower_RingTower_A_MoonPhases_Metal_01`, `SM_FX_Plane_100_B002` и `DefaultSceneRoot`. `BlueprintCreatedComponents` у каждого экземпляра содержит три ссылки: root, Metal_01 component и FX Plane component. В выгруженных instance-компонентах видны `PrimitiveCustomTag=25`, `BodyInstance`, `AttachParent`; статический mesh непосредственно в component instance properties не выведен. Для определения реальных mesh assets и локальных transforms нужно проверить Blueprint SCS/component templates и CDO.
+
+### 63.3. Геометрия башни на тех же координатах
+
+В cell `3Y90EBZKBRR31S998FQL2BLNB` обнаружены отдельные StaticMeshActor с XY=84389.29, 96285.65:
+- `SM_FX_Ring_Tower_Spiral_Bottom_0301`, Z=36869;
+- `SM_FX_Ring_Tower_Wings_Bottom_0300`, Z=37183.484;
+- `SM_FX_Ring_Tower_Wings_Bottom_0303`, Z=37260.625;
+- `SM_FX_Ring_Tower_Spiral_Middle_0302`, Z=45894;
+- `SM_FX_Ring_Tower_Wings_Middle_0301` и `...Wings_Middle_0304`, Z=46062;
+- `SM_FX_Ring_Tower_Spiral_Top_0303`, Z=50513;
+- `SM_FX_Ring_Tower_Wings_Top_0302` и `...Wings_Top_0305`, Z=50410.
+
+Имена mesh assets относятся к Ring_Tower и задают нижний, средний и верхний уровни конструкции. Это согласуется с вертикальным расположением трёх MoonPhases actors на высотах примерно 33,470–34,101 см; однако непосредственная связь каждого MoonPhases component с определённой геометрической секцией ещё не доказана.
+
+### 63.4. Niagara effects RingTower
+
+Найдены два релевантных NiagaraActor:
+- `NS_OWP_RingTower_loop_001` на XY центра башни, Z=32836.676. Система: `/Game/ArtRes/EffectRes/Env/OpenWorld/RingTower/Particles/NS_OWP_RingTower_loop_001`; grade S, 11 emitter handles, fixed bounds Min=(-2000,-2000,-2000), Max=(2000,2000,20000).
+- Actor label `NS_OWP_RingTower_loop_12` в позиции (85006.18, 96826.99, 45818.82) ссылается на asset `NS_OWP_RingTower_loop_011`; grade C, 2 emitter handles. Label actor и имя Niagara asset различаются.
+
+Эти effects являются частью визуального оформления зоны; их gameplay назначение не установлено.
+
+### 63.5. Вывод и следующий шаг
+
+Теперь подтверждено, что RingTower содержит три вертикально расположенных MoonPhases Blueprint instances с одинаковым serialized RotationSpeed и множество отдельных RingTower mesh/effect actors. Рабочая гипотеза о вращающихся элементах стала сильнее, но считать их puzzle mechanism нельзя до проверки Blueprint graph.
+
+Следующий проход должен открыть Blueprint asset `BP_PD_BLDN_Tower_RingTower_A_MoonPhases` и извлечь:
+1. Blueprint generated class, CDO и Simple Construction Script component templates;
+2. реальные StaticMesh assets и component relative transforms;
+3. функции/event graph, особенно Tick/rotation logic, timeline, interaction/input events и любые ссылки на другие puzzle/quest actors.
+
+В этом проходе новых AES keys не обнаружено. `AES_Key.txt` проверен: 342 записи, файл не изменялся. Новый memory dump не создавался; игровые файлы не изменялись.
