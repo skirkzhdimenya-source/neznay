@@ -3467,3 +3467,38 @@ The summary establishes that the process is live and has substantial native heap
 Request the interleaved per-region list filtered specifically for `MALLOC_SMALL`, `MALLOC_LARGE`, `VM_ALLOCATE`, and graphics allocations, because the prior grep piped the first 100 matches and was dominated by executable/library mappings. Separately inspect the executable's code-signing flags and entitlements to determine whether a read-only debugger/task port is available. Do not alter entitlements, disable SIP, inject code, write into the process, or create a new dump during this check.
 
 No process memory contents were read or scanned; `vmmap` only reported region metadata. No new dump was created. No game files were modified.
+
+## 69. Heap region map and code-signing / entitlement inspection
+
+### 69.1. Heap and VM region details
+
+User ran `vmmap -interleaved 31182` and filtered allocator/VM regions. The selected output includes:
+- `VM_ALLOCATE` region `0x31e9b0000–0x3269ac000`, size 128.0 MiB (resident 0K, swapped 62.9 MiB in that snapshot);
+- many `MALLOC_SMALL` regions, including 4 MiB allocator segments around `0x482000000` and `0xc08800000` onward;
+- `MALLOC_LARGE` regions, e.g. `0x48fc00000–0x493218000` (54.1 MiB) and `0x4a4c00000–0x4a974c000` (75.3 MiB empty);
+- `MALLOC_TINY` `0x10ee44000–0x10f244000` (4 MiB);
+- graphics `IOAccelerator` regions shown separately.
+
+These region classes are generic allocator/graphics categories. Their presence, size, and address alone do not identify UE objects or player coordinate fields. Some regions are largely swapped or empty, so a future reader must account for page residency and permissions. Do not select one region as the player object without independent evidence.
+
+### 69.2. Code signature
+
+User ran `codesign -dv --verbose=4` against the main executable:
+- Identifier: `com.elementagames.silverpalace.apple`;
+- Format: app bundle with Mach-O thin (arm64);
+- CodeDirectory version `20400`; flags `0x2 (adhoc)`;
+- Signature: `adhoc`;
+- TeamIdentifier: `not set`;
+- executable segment flags `0x1`.
+
+### 69.3. Entitlements
+
+The embedded entitlement plist includes `com.apple.security.app-sandbox = true`, several user-data/device/network capabilities, and temporary exception sandbox rules. No `com.apple.security.get-task-allow` entitlement was present in the displayed executable entitlements. No debugger/task-port permission was established by this inspection.
+
+`vmmap` was able to report the live task's map metadata, but that is not proof that LLDB or an external tool can attach and read arbitrary memory. Code-signing/entitlement inspection alone also does not conclusively determine runtime task-port access; macOS developer-tools authorization, taskgated policy, process state, and platform restrictions can still affect attach.
+
+### 69.4. Next bounded test
+
+If continuing, perform a minimal LLDB attach/detach capability test on the existing PID `31182`, with no breakpoints, memory reads, register changes, code injection, or writes. The test should immediately detach after confirming attach and process status. If macOS denies attach, record the exact error and do not attempt to weaken system protections or alter game entitlements. A failed attach means the current external-reader approach is blocked under the present permissions; investigate supported alternatives before proceeding.
+
+No process memory contents were read in this pass; `vmmap` and `codesign` inspected metadata only. No new memory dump was created and no game files were modified.
