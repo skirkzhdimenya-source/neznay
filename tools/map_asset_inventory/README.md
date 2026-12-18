@@ -41,3 +41,14 @@ After the first inventory run has created the CSVs, download the review helper a
     python3 ReviewCandidates.py /tmp/SilverPalace_MapAssetInventory
 
 It writes ranked, deduplicated shortlists and `Review_Summary.txt` into the inventory directory. The ranking is a triage aid, not proof that an asset is a map or a puzzle. Check the exact asset path and container provenance before extracting it.
+
+
+## Check the unresolved current-build AES GUIDs
+
+Before starting another scan, check whether any of the 14 unresolved GUIDs already have entries in macOS Keychain:
+
+    cd ~/SilverPalaceMapInventory
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/CheckMissingKeys.py" -o CheckMissingKeys.py
+    python3 CheckMissingKeys.py
+
+The helper prints only Keychain status and a short SHA-256 fingerprint. It does not print, copy, or save AES key bytes. The two older candidates that previously produced no new CUE4Parse mount still require a fresh successful mount before they can be published.
