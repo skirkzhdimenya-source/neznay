@@ -4230,3 +4230,21 @@ Confidence:
 Inspect the property virtual call at `0x1047B04C4` (vtable byte offset `448`, slot `56`) and identify whether it is an object-property value getter. Inspect the helper `sub_1036795AC` and the property metadata layout, especially the field/property member holding the value offset (likely an `Offset_Internal`-like field, but do not assume its location). Also inspect the nearby call setup and data flow for `v112`/ `v113`.
 
 The practical target is to recover a robust static way to identify the RootComponent property's field offset, then continue from a verified Actor/Pawn instance to its SceneComponent and world location. Do not infer the player's identity from this function alone.
+
+
+## 95. Follow-up: confirm the field iterator and isolate the RootComponent value virtual call
+
+This section records the next analysis target after §94. The available user report confirms the inherited field lookup and a value-read call, but the exact virtual method at property vtable slot 56 is not identified yet. No IDA renames were made in this step.
+
+### Confirmed from the current report
+- `sub_1036244BC` walks reflected fields, compares the FName stored at field offset `+32`, filters field flags, and proceeds to a parent struct through a virtual method at vtable byte offset `720`. This strongly supports a generic inherited `UStruct` field lookup by FName.
+- In `sub_1047B04C4`, the Actor-gated `RootComponent` path resolves that field and calls its virtual slot 56 (byte offset `448`) with the UObject/container pointer and a zero argument. The returned pointer is then validated against `SceneComponent`.
+- Thus a reflected `RootComponent` object value is read on this path. The path is not a direct coordinate read and does not establish that the object is the local player.
+
+### Candidate names, still not applied
+- `0x1036244BC`: `HYP_UStruct_FindFieldByName` — high-confidence behavioral hypothesis; exact engine type/API naming still not externally established.
+- `0x1047B04C4`: `HYP_Actor_RootComponent_Reflection` remains too broad and is not yet renamed because the whole routine's purpose is still unknown.
+- The function pointer loaded from a reflected field object's vtable at `+0x1C0` remains unidentified. Do not label it as a specific Unreal getter until its behavior is confirmed.
+
+### Next inspection
+Inspect `sub_1036795AC`, the field-iterator initializer used by `sub_1036244BC`; inspect the indirect-call instruction sequence using vtable displacement `0x1C0` inside `sub_1047B04C4`; and review the other callers of `sub_1036244BC` to see how its returned field pointer is used elsewhere. This should clarify the iterator layout and narrow down the virtual slot's semantic role.
