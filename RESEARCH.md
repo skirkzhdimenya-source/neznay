@@ -3772,3 +3772,15 @@ User ran `/Applications/IDA Professional 9.4.app/Contents/MacOS/idat -h`.
 ### 78.2. Next bounded step
 
 Use `idat` text mode with autonomous script execution to load the on-disk SilverPalaceClient into a dedicated temporary IDA database, wait for auto-analysis, locate the retained UE strings by content, and enumerate their code/data cross-references. Keep database and logs under `/tmp`; do not overwrite existing user IDA databases. Inspect string references only; do not attach to the live game, read/write process memory, patch the executable, inject code, or create a new dump.
+
+## 79. Existing GUI IDA database reuse
+
+### 79.1. User clarification
+
+User clarified that the same on-disk `SilverPalaceClient` executable is already open and has completed analysis in the IDA Pro 9.4 graphical application. Therefore, a separate `idat` invocation and second temporary IDA database are not needed for the planned string cross-reference work.
+
+### 79.2. Workflow adjustment
+
+Reuse the user's existing analyzed GUI database. Do not execute the earlier standalone `idat -A -L... -o... -S...` command unless a later reason requires a separate batch database. Prepare a GUI-safe IDAPython script that does not call `ida_pro.qexit`, does not close the active database, and writes its report to a distinct `/tmp` output path. First confirm the active database input path and image base from IDA's Python console, then enumerate references to the known UE strings in that existing database.
+
+No new IDA database was created and no analysis was repeated after the user's clarification. No live process attach, process-memory access, binary modification, new dump, or game-file modification occurred.
