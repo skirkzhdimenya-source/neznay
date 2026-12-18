@@ -203,10 +203,21 @@ static void write_json(const char *path, pid_t pid, uint64_t seq, const char *er
                        uint64_t gameinstance, uint64_t localplayer,
                        uint64_t controller, uint64_t pawn, uint64_t root) {
     char temp_path[PATH_MAX];
-    if (snprintf(temp_path, sizeof(temp_path), "%s.tmp", path) >= (int)sizeof(temp_path)) return;
+    if (snprintf(temp_path, sizeof(temp_path), "%s.tmp.XXXXXX", path) >= (int)sizeof(temp_path)) return;
 
-    FILE *f = fopen(temp_path, "w");
-    if (!f) return;
+    int temp_fd = mkstemp(temp_path);
+    if (temp_fd < 0) return;
+    if (fchmod(temp_fd, 0644) != 0) {
+        close(temp_fd);
+        unlink(temp_path);
+        return;
+    }
+    FILE *f = fdopen(temp_fd, "w");
+    if (!f) {
+        close(temp_fd);
+        unlink(temp_path);
+        return;
+    }
     if (error) {
         fprintf(f, "{\"status\":\"error\",\"pid\":%d,\"sequence\":%" PRIu64
                    ",\"unix_time\":%.6f,\"error\":\"%s\"}\n",
