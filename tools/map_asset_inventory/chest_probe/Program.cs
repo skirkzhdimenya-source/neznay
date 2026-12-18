@@ -335,7 +335,7 @@ void DumpImport(IoPackage package, GameFile sourceFile, int rawIndex, string pro
                                 }
                             }
 
-                            if (targetCandidates.Length > 20)
+                            if (targetCandidates.Count > 20)
                                 Add("    TARGET_PACKAGE_CANDIDATES_TRUNCATED at 20");
                             if (matchedCandidateCount == 0)
                                 Add("    No candidate package version contained the requested public export hash.");
