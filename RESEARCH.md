@@ -3831,3 +3831,18 @@ The output pane in the screenshot shows that `idc.get_input_file_path()` succeed
 Write `/tmp/SilverPalace_IDA_DB_Info.py` with the corrected imports and API. In the GUI, close the Recent Scripts dialog, choose `File > Script file...`, select that exact path, and open it. The script should write a compact database identity report under `/tmp` and copy the same text to the macOS clipboard with `pbcopy`; the user can paste it into chat with Cmd+V. It must not close the active database or call `ida_pro.qexit`.
 
 Continue using the already open and analyzed SilverPalaceClient database. Do not start a second `idat` process or repeat analysis. No Xref scan has run yet.
+
+## 83. Active IDA database identity confirmed
+
+### 83.1. GUI database identity
+
+User ran the corrected GUI script through IDA's `File > Script file...` workflow. Output:
+- Input: `.../com.elementagames.silverpalace.apple.app/SilverPalaceClient` under the PlayCover container path;
+- Image base: `0x100000000`;
+- IDA version: `9.4`.
+
+This confirms that the active GUI database is for the expected on-disk SilverPalaceClient executable and that its preferred image base matches the base used to translate the earlier `__TEXT,__cstring` file offsets to static virtual addresses.
+
+### 83.2. Next step
+
+Query Xrefs in this existing, already analyzed GUI database using the confirmed static EAs (`0x100000000 + file offset`). Verify the bytes at each expected string EA before querying references, then record reference source addresses, containing functions, and disassembly. Save the full report under `/tmp` and copy a size-bounded summary to the clipboard. Do not start a second IDA database or repeat auto-analysis. No live process attach or memory access is required.
