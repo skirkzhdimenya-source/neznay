@@ -773,3 +773,31 @@ https://reverseengineering.wiki/index.php/Format%3AUnreal_IoStore.
 5. имена compression methods и chunk meta.
 
 Цель — определить точный диапазон ScriptObjects внутри global.ucas и способ его блокового сжатия. Пока не объявлять chunk raw/plaintext только на основании ContainerFlags=0.
+
+
+## 17. Сессия 11 — уточнение UTOC v7 body layout
+
+### 17.1. Подтверждённое чтение Chunk ID
+
+Пользователь прочитал chunk ID начиная с offset 0x90. Для global.utoc единственная 12-байтовая запись имеет Type=5 (ScriptObjects), что подтверждается EIoChunkType в официальной документации Epic.
+
+FIoChunkId — 12 байт: uint64 ID, uint16 Index, byte Padding, byte Type. Все поля читаются little-endian как часть UTOC; предыдущий короткий скрипт печатал Index как big-endian, но все обнаруженные значения Index равны 0, так что показанные значения не изменились.
+
+### 17.2. Порядок данных в UTOC v7 после 144-байтового header
+
+По описанию формата и структуре CUE4Parse после заголовка следуют:
+1. Chunk IDs — EntryCount * 12 байт.
+2. ChunkOffsetAndLength — EntryCount * 10 байт, два 5-байтовых big-endian числа.
+3. Perfect hash seeds — количество из header offset 0x54, по uint32.
+4. Chunks without perfect hash — количество из header offset 0x60, по uint32.
+5. Compressed block entries — CompressedBlockEntryCount * 12 байт.
+6. Compression method names — CompressionMethodNameCount * CompressionMethodNameLength.
+7. Подписи, только если Signed.
+8. Directory index, только если Indexed.
+9. Chunk metadata.
+
+Источник: https://reverseengineering.wiki/index.php/Format%3AUnreal_IoStore и FIoStore TOC structure, см. CUE4Parse implementation reference in that page.
+
+### 17.3. Следующая задача
+
+Для global.utoc распарсить header fields, единственный 12-byte ChunkId, 10-byte offset/length pair, counts perfect-hash arrays, compressed block records and compression method names. Сопоставить диапазон chunk с размером global.ucas. Пока не извлекать данные и не считать их готовым Lua source; цель — определить формат и расположение ScriptObjects chunk.
