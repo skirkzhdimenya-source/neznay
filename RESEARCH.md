@@ -3431,3 +3431,39 @@ The fact that these new files exist and the process currently has handles to old
 Do not scan or dump the full process yet. First inspect the running process's memory map summary (`vmmap -summary 31182`) and determine whether an authorized read-only live-memory access path is available on this macOS/PlayCover process. After that, identify the UE player/controller/pawn and its live world transform; only then connect a small coordinate reader to the existing external AppKit overlay.
 
 No game files modified. No process dump created. No AES key material exposed. `AES_Key.txt` remains at 342 confirmed mappings pending validation against the 1.0.0.33 patch containers.
+
+## 68. Live process VM map inspection
+
+### 68.1. Process identity
+
+User ran `vmmap -summary 31182` and selected region listing against the currently running `SilverPalaceClient` process.
+
+- PID: `31182`.
+- Executable: PlayCover app bundle `.../com.elementagames.silverpalace.apple.app/SilverPalaceClient`.
+- Identifier: `com.elementagames.silverpalace.apple`.
+- Reported bundle version: `1001.0.1 (1)`.
+- Code type: ARM64.
+- Platform: Catalyst.
+- Target type: live task.
+- Load address: `0x1004c8000`.
+- Report date: `2026-12-18 11:59:36 +0100`.
+- Process launch time: `2026-12-18 11:38:01 +0100`.
+
+### 68.2. VM summary
+
+Reported totals:
+- Physical footprint: `3.0G`, peak `3.2G`.
+- Total virtual memory: `7.8G`; resident `1.7G`; dirty `628.8M`; swapped `2.2G`.
+- `MALLOC_SMALL`: `1.9G` virtual, `288.8M` resident, `1.4G` swapped, 592 non-coalesced regions.
+- `MALLOC_LARGE`: `239.0M` virtual, `6160K` resident, `230.1M` swapped, 26 regions.
+- `VM_ALLOCATE`: `128.1M` virtual, `64K` resident, 7 regions.
+- `IOAccelerator (graphics)`: `817.1M` virtual, `680.2M` resident, 4,765 regions.
+- Main executable `__TEXT`: mapped `0x1004c8000–0x10ba48000` (181.5M).
+
+The summary establishes that the process is live and has substantial native heap/graphics memory, but it does not identify Unreal objects, the player pawn, or any coordinate address. The listed memory classes are allocation categories, not proof that a particular region contains player coordinates.
+
+### 68.3. Next diagnostic
+
+Request the interleaved per-region list filtered specifically for `MALLOC_SMALL`, `MALLOC_LARGE`, `VM_ALLOCATE`, and graphics allocations, because the prior grep piped the first 100 matches and was dominated by executable/library mappings. Separately inspect the executable's code-signing flags and entitlements to determine whether a read-only debugger/task port is available. Do not alter entitlements, disable SIP, inject code, write into the process, or create a new dump during this check.
+
+No process memory contents were read or scanned; `vmmap` only reported region metadata. No new dump was created. No game files were modified.
