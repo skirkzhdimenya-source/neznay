@@ -331,3 +331,27 @@ The user's build of the raw-TOC fallback revision failed with CS1061 at `Program
 Changed the remaining check to `targetCandidates.Count > 20`. Fetched the updated `Program.cs` back from GitHub and inspected every `targetCandidates` use: there are no remaining `.Length` or `.LongLength` accesses, and all list-count checks use `.Count`. The raw-TOC scan, `ExportBundleData` filter and optional-segment exclusion are unchanged.
 
 Updated README to note the corrected collection API. Program and README are committed and verified. The user's latest build has not yet been rerun; next action is compile only, then run only after a successful build.
+
+## 19. Correct the raw-TOC search scope: include registered but unloaded containers
+
+The user's successful run of commit `9a585ec20507e8f183ae9381060cded61116c96f` built and executed, but the mesh import remained unresolved:
+- source cell container: `pakchunk10-mapswpsp_ow_main_a_to_m-iosclient.utoc`;
+- imported package ID: `0xB8370B8A4A333DA8`;
+- mounted `PackageIdIndex` candidates: 0;
+- raw TOC candidates: 0;
+- provider state: 517/517 discovered UTOCs registered, 425 mounted VFS and 93 unloaded VFS (plus the separately registered global reader).
+
+Code review found a concrete scope bug in the raw-TOC fallback: it iterated only `provider.MountedVfs`. The output's 93 unloaded readers were listed for diagnostics but were never searched for the imported package ID. Therefore the zero-candidate result did not establish that the package ID was absent from all registered container TOCs. In particular, the unloaded list included open-world static-mesh resource containers, so excluding those readers from the search was material.
+
+Corrected `tools/map_asset_inventory/chest_probe/Program.cs` to:
+- continue to use mounted `PackageIdIndex` entries when present;
+- build a deduplicated reader set from both `provider.MountedVfs` and `provider.UnloadedVfs`;
+- scan raw `TocResource.ChunkIds` in every registered reader not already represented by a package-index candidate, so raw fallback can also find alternate/unmounted package copies when mounted candidates exist;
+- preserve the exact `ExportBundleData` and base-package (non-optional-segment) filters;
+- label matches as `RawTOC-Mounted` or `RawTOC-Unloaded`;
+- report mounted/unloaded reader counts, match counts, candidate counts, and per-reader/per-entry scan errors separately;
+- catch failures per reader and per matching entry so one malformed/unavailable TOC does not abort the remaining scan.
+
+The strict exclusion of all path components containing `1.0.0.33-001` remains unchanged. This fix does not inspect `.33` content, attach to the game, read/write process memory, or create a core dump.
+
+The previous zero result must be treated as incomplete, not as evidence that the mesh package is missing. Next step after committing this revision is only to build and run this narrowed probe, then inspect `TOCReadersScanned`, `RawTOCUnloadedChunkMatches`, `RawTOCReaderErrors`, candidate container paths and the expected public-export-hash match. No new broad asset inventory is warranted.
