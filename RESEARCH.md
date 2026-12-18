@@ -4134,3 +4134,49 @@ Source: https://frida.re/docs/examples/macos/
 - If the dumper is eventually tested, leave `Suspend Threads` disabled initially and produce only the outputs needed for the player chain. A successful SDK dump would provide class metadata and offsets; it would **not** automatically create the external X/Y/Z HUD. The player instance still needs to be identified and its RootComponent/location read correctly.
 - No source found proves that Silver Palace accepts this plugin without crashing or triggering any game-side integrity response. Account/anti-cheat safety remains unknown; do not promise it is safe.
 
+
+
+## 93. Review of PlayerChain2 report: candidate functions remain unclassified
+
+The user ran `/tmp/SilverPalace_IDA_PlayerChain2.py` in the already-open IDA database. This report does not yet reveal the player coordinate chain. No IDA renames were made.
+
+### 93.1. `sub_1047B04C4` (0x1047B04C4–0x1047B177C)
+
+Observed:
+- The function contains a code reference to the reflected string `RootComponent`.
+- IDA reports 9 direct callers:
+  `sub_103204E14`, `sub_103D3D390`, `sub_1086DB970`, `sub_1086E95B0`, `sub_1086F3C54`, `sub_1086F4298`, `sub_1086F6670`, `sub_1086F73AC`, and `sub_108AC6354`.
+- Function size is 4,792 bytes.
+
+Interpretation:
+- A string reference alone does not establish that this function reads an actor's live RootComponent. It could be a reflection/property-registration helper or a generic metadata routine called by multiple initializers.
+- The pasted pseudocode excerpt contains only Hex-Rays local declarations, not the executable statement body. Thus the callee's role is still **unconfirmed**.
+- Do not rename yet. Candidate label remains `HYP_Actor_RootComponent_Reflection`, but it is a hypothesis, not a confirmed description.
+
+### 93.2. `InitFunc_17711` (0x10519ED88–0x1051A01F8)
+
+Observed:
+- Size is 5,232 bytes.
+- IDA reports 0 ordinary direct callers.
+- The prior string scan associated it with `GetComponentToWorld` and `GetWorldVelocity`.
+- The pasted pseudocode likewise ends during the local-variable declarations and does not show the actual statements.
+
+Interpretation:
+- The `InitFunc_...` naming pattern, no direct callers, and function size are consistent with a registration/initializer function, but this is not yet a proof of its exact role. It may be invoked indirectly from an initializer table.
+- It is not evidence that the game is calling `GetComponentToWorld` on the local player's live component.
+- Keep the original IDA name `InitFunc_17711` until the executable body or initializer-table context is inspected.
+
+### 93.3. Data-record output remains incomplete
+
+The user-provided `DATA RECORD SUMMARY` contains only the target string addresses:
+`RootComponent` 0x10A2B70F9, `K2_GetActorLocation` 0x10A2B667B, `K2_SetActorLocation` 0x10A2B6706, `GetPlayerController` 0x10A2C114A, `K2_GetPawn` 0x10A2CC9C9, `Possess` 0x10A2CCA21, `GetLocalPlayerController` 0x10A2D08AD, `LocalPlayerController` 0x10A28162E, `PlayerController` 0x10A266CBE, `LocalPlayer` 0x10A27FBD5, `GetComponentToWorld` 0x10A321790, and `GetWorldVelocity` 0x10A321DC5. It does not show the incoming xref source addresses, surrounding qwords, segment names, or candidate function pointers. No pointer-to-code mapping can be inferred from this summary.
+
+### 93.4. Next bounded step
+
+Re-run a focused IDAPython report that:
+1. decompiles the two functions but omits their leading local-variable declaration block so the executable statement body is visible;
+2. prints each string's incoming data-xref source EA, containing function, and segment;
+3. prints a small qword window around each xref source, resolving each qword into its Mach-O segment and function where possible;
+4. saves the complete report under `/tmp` and copies a compact, bounded summary to the clipboard.
+
+Only after seeing that body and the actual data-reference records should any `HYP_` rename be proposed. The investigation remains focused on `UWorld -> ULocalPlayer -> APlayerController -> Pawn/Character -> RootComponent -> FVector location`.
