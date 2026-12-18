@@ -2322,3 +2322,25 @@ Fingerprint — короткий префикс SHA-256 candidate key, не са
 Сначала сохранить компактную таблицу `cell ID → world asset path → координаты/bounds → grid/data layers`, не загружая сразу все 16,8 тыс. world assets. Затем определить, какие пакеты являются содержимым игровых ячеек, и разбирать их экспорт-классы/actor transforms. Отдельно изучить 33 LevelInstance и 57 LevelInstanceTrigger_C: их ссылки могут вести на отдельные подуровни или интерактивные зоны.
 
 Никакой новый memory dump и повторный поиск AES-ключей для этого этапа не нужны.
+
+## 44. Сессия 38 — успешно извлечены все World Partition cells главной карты
+
+Пользователь запустил `SilverPalace_WorldPartitionCells` probe после исправления `GetExports()` через `.ToArray()`.
+
+Подтверждённый итог:
+- GlobalData загружена; GlobalNameMap 66 201, ScriptObjects 71 844.
+- Все пять Keychain AES keys приняты, каждый смонтировал 2 VFS.
+- Главная карта: 54 797 exports.
+- Типизированных `UWorldPartitionRuntimeLevelStreamingCell`: 16 871.
+- Обработано / записано в CSV: 16 871 / 16 871.
+- Уникальных WorldAsset paths: 16 869.
+- Ячеек с координатами: 16 871.
+- Ошибок: 0.
+
+Локальные результаты:
+- `/tmp/SilverPalace_WorldPartitionCells.csv` — полная CSV-таблица ячеек, ссылок, координат, bounds, grid и data layers.
+- `/tmp/SilverPalace_WorldPartitionCells_Summary.txt` — сводка, TOP 100 путей, grid counts, первые 40 ячеек и ошибки.
+
+Следующий шаг — прочитать Summary и первые строки CSV, чтобы изучить реальные форматы путей WorldAsset, распределение по grid/DataLayers и координаты. По этим данным выбрать стратегию: загружать уникальные world assets, проверить их содержимое и найти gameplay actors/POI, либо сначала пройти отдельные LevelInstance/Trigger уровни. Пока не запускать массовую загрузку всех ~16,9 тыс. пакетов до проверки объёма уникальных путей и структуры.
+
+Память процесса не переснималась; AES-ключи повторно не искались.
