@@ -3625,3 +3625,30 @@ No player coordinate address, UObject pointer, GWorld pointer, or live-memory va
 ### 73.4. Next bounded inspection
 
 Measure defined versus undefined symbol counts and inspect the complete `LC_DYSYMTAB` ranges to understand what the symbol table actually contains. Continue with offline inspection only. Do not reconnect LLDB until the user confirms that restarting the game restored audio. Do not perform broad live-memory scans, inject code, alter entitlements/signatures, disable SIP, or create another process dump.
+
+## 74. Defined and undefined symbol inventory
+
+### 74.1. LC_DYSYMTAB ranges
+
+User inspected `LC_DYSYMTAB` and reported:
+- `ilocalsym = 0`, `nlocalsym = 1`;
+- `iextdefsym = 1`, `nextdefsym = 25592`;
+- `iundefsym = 25593`, `nundefsym = 2840`;
+- `nindirectsyms = 4397`;
+- no TOC, module table, external-reference table, or relocation entries in the reported fields.
+
+These fields indicate 25,592 external defined symbols and 2,840 undefined symbols, plus one local symbol in the Mach-O symbol table.
+
+### 74.2. nm counts and content
+
+The user's `nm -arch arm64 -m` listing contains 28,432 output lines: 2,840 marked `(undefined)` and 25,592 other/defined symbol lines. The defined sample is largely Swift-mangled names from embedded third-party frameworks/SDKs, including FirebaseCoreInternal, GTMAppAuth, and FBSDKCoreKit.
+
+The follow-up broad grep for `UObject|UWorld|Actor|Pawn|Character|Player|Engine|World|GameInstance|LocalPlayer` returned Facebook SDK symbol names such as `dataExtractor` and `featureExtractor`. These are false positives because the substring `actor` occurs inside the word `extractor`; the displayed hits do not establish the presence of UE actor/player classes or game gameplay functions.
+
+No named UE runtime symbols such as `UObject`, `UWorld`, `AActor`, `APawn`, `ACharacter`, `APlayerController`, `FEngineLoop`, `GUObjectArray`, or `GWorld` were demonstrated by this output. This should not be overstated as proof that no UE code is present: the existing UE source-path strings remain evidence of UE5 build provenance, while symbols may be stripped, hidden, or absent from the external symbol table.
+
+### 74.3. Interpretation and next step
+
+The Mach-O symbol table has a substantial defined-symbol range, but the inspected names are predominantly SDK/framework symbols rather than useful UE gameplay symbols. The one local-symbol count and the `nm` line count should be kept distinct; do not conflate output-line counts with every internal symbol-table record.
+
+Next, classify the defined symbols by actual mangling/name families (Swift `$s`, C++ Itanium `_Z`, Objective-C metadata/method symbols, and other C names) and inspect targeted UE reflection/type/property strings with file offsets. This remains an offline-only step. No LLDB session, process-memory read, memory write, new dump, executable modification, or game-file change occurred in this inspection.
