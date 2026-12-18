@@ -355,3 +355,19 @@ Corrected `tools/map_asset_inventory/chest_probe/Program.cs` to:
 The strict exclusion of all path components containing `1.0.0.33-001` remains unchanged. This fix does not inspect `.33` content, attach to the game, read/write process memory, or create a core dump.
 
 The previous zero result must be treated as incomplete, not as evidence that the mesh package is missing. Next step after committing this revision is only to build and run this narrowed probe, then inspect `TOCReadersScanned`, `RawTOCUnloadedChunkMatches`, `RawTOCReaderErrors`, candidate container paths and the expected public-export-hash match. No new broad asset inventory is warranted.
+## 20. Located the chest mesh package in an unloaded external container; AES gate remains
+
+The user's run of the mounted+unloaded TOC revision completed successfully and changed the result materially:
+- all 518 registered readers were scanned: 425 mounted and 93 unloaded;
+- `RawTOCMountedChunkMatches=0`;
+- `RawTOCUnloadedChunkMatches=1`;
+- no TOC reader or entry scan errors;
+- the exact package ID `0xB8370B8A4A333DA8` is in `pakchunk0-extern-iosclient.utoc`, TOC entry 22025;
+- CUE4Parse synthesized path `NonIndexed/0xB8370B8A4A333DA8.uasset` for the raw TOC entry;
+- loading the candidate failed with `InvalidAesKeyException: Reading encrypted data requires a valid aes key`.
+
+Thus the package chunk is present in the installed non-.33 container set. The current blocker is decryption, not discovery. The unloaded-container listing printed an all-zero encryption-key GUID for `pakchunk0-extern-iosclient.utoc`, but that fact alone does not establish whether the AES key is absent from the existing 342-key set or whether the container's directory index permits key validation.
+
+Updated the focused probe to inspect only the exact candidate reader before retrying package load. It reports encryption state, encryption-key GUID, directory-index presence, encryption method, whether the 342-key mapping set contains that GUID, and whether the provider/reader currently has a key. When a directory index exists, it tests distinct AES values from the existing 342 mappings using CUE4Parse's public `TestAesKey` check against this reader only. The report emits only successful mapping GUIDs and counts, never key bytes. It assigns a key to the reader for this process only when exactly one distinct AES value validates; it does not guess when there are zero or multiple matches. If there is no directory index, it reports that this validation path is unavailable.
+
+The strict exclusion of all paths containing `1.0.0.33-001` remains unchanged. No new key extraction, process attachment, memory modification, or core dump is performed. Next step is to build/run this focused revision and inspect `AESContainer*`, `AESMappingsForContainerGuid`, `AESUniqueKeysTested`, `AESVerifiedUniqueKeyMatches`, and whether the package now loads and matches public export hash `0xB442F028C4D9B907`.
