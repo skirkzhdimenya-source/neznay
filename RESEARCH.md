@@ -3026,3 +3026,86 @@ CUE4Parse не восстановил class metadata для actor exports: Class
 При чтении component transforms видно, что RootComponent не всегда даёт полезное положение области триггера: у нескольких actors он расположен около (0,0,-500/-1050), а TransitionBoxCollisionComponent имеет крупный относительный offset, который после композиции с root даёт world-like координаты. В следующих отчётах координаты BoxComponent необходимо считать отдельно от координат actor root.
 
 Исходный Blueprint class пока не разрешён CUE4Parse, поэтому основной следующий диагностический источник — raw FExportMapEntry в IoPackage: ClassIndex, SuperIndex, TemplateIndex, PackageImport / ScriptImport и их resolved paths. Также нужно вывести фактическое содержимое Tags, mesh reference и BoxExtent/collision properties. До этого связь между триггером и дверью остаётся неустановленной.
+
+
+## 61. Полный Actor inventory для MainGrid, Middle и Near
+
+### 61.1. Объём разбора
+
+Пользователь запустил полный CUE4Parse inventory с 342 ранее проверенными AES-ключами. Все 518 найденных UTOC и 512 дополнительных UTOC были зарегистрированы; было смонтировано 430 VFS, в виртуальной файловой системе доступно 475,845 файлов. Главная карта прочитана: 54,839 exports и 16,885 World Partition cells.
+
+Для текущего прохода отобраны доступные cell packages трёх основных сеток:
+
+| Grid | Packages processed |
+|---|---:|
+| MainGrid | 5,973 |
+| Middle | 3,497 |
+| Near | 2,691 |
+| **Total** | **12,161** |
+
+Один MainGrid cell не вошёл в доступную выборку, так как у него отсутствовал пригодный WorldAsset path. Этот проход не включал 196 уже разобранных пакетов SewerEntrance + AndLogicOperator.
+
+### 61.2. Итоги actor extraction
+
+- Пакетов обработано: 12,161.
+- Ошибок загрузки пакетов: 17.
+- Пакетов без ULevel: 0.
+- Actor references: 69,344.
+- Разрешено ссылок: 39,204.
+- Не разрешено ссылок: 30,140.
+- Уникальных actor records записано: 39,204.
+- Совпадений broad gameplay keyword filter: 14,156.
+
+Unique actor records включают 12,144 WorldSettings. Значение 14,156 — только предварительный keyword-match count, а не количество реальных головоломок/интерактивных объектов: фильтр намеренно широкий и требует очистки.
+
+### 61.3. Часто встречающиеся классы
+
+Наибольшие группы включают техническое освещение и декорации:
+- WorldSettings — 12,144;
+- StaticMeshActor — 3,510;
+- PointLight — 3,348;
+- PVSGridActor — 3,136;
+- BP_OW_Night_Buildinglight_PointLight_C — 3,068;
+- SPInstancedActor — 2,967;
+- BP_OW_Night_SpotLight_Far_C — 2,118;
+- BP_OW_Night_Buildinglight_SpotLight_C — 2,099;
+- SpotLight — 2,032.
+
+Эти группы в основном технические/визуальные и не должны автоматически трактоваться как gameplay objects.
+
+### 61.4. Интересные классы-кандидаты
+
+В class inventory замечены классы, которые следует проверить отдельно:
+- BP_PD_BLDN_Tower_RingTower_A_MoonPhases_C — 3 экземпляра. Название MoonPhases делает их приоритетными кандидатами на объекты, связанные с фазами Луны, но puzzle mechanics пока не подтверждены.
+- BP_Gen_BLDN_Note_Fence_A01_C — 8 экземпляров. Вероятно, оформительский/информационный объект с названием Note; требуется проверить mesh, материалы и свойства.
+- BP_Int_Gen_Taskline_Cheque_A_Paper_01_C — 1 экземпляр. Похоже на бумажный игровой/сюжетный объект; назначение пока неизвестно.
+- BP_PD_POI_MidsummerNightsBar_In_A_Balustrade_Stone_04_C — 34 экземпляра; название указывает на декорацию POI Midsummer Nights Bar, не на интерактивный объект само по себе.
+- BP_PD_POI_MemoirBar_Out_A_Wall_Glass_03_C — 1 экземпляр; вероятно, часть окружения POI Memoir Bar.
+- BP_InteractiveWaterSurface_A01_C — 204 экземпляра; проверить, являются ли они только визуально-интерактивными поверхностями или имеют игровые эффекты.
+- BP_ProjectionMaskTrigger_C — 18 экземпляров; кандидат на исследование назначения ProjectionMask.
+- TriggerBox — 9 экземпляров.
+- BP_ParentBlueprintPreset_Painting_* — 580 экземпляров суммарно по классам Painting A–P, перечисленным в inventory. Потенциально важны для поиска визуальных подсказок/картин, но пока не доказано, что они содержат загадки.
+
+### 61.5. Ограничения
+
+30,140 unresolved actor references и 17 package errors означают, что inventory неполный на уровне ссылок и некоторых cell packages. Кроме того, broad keyword filter даёт высокий шум и не может использоваться как финальный список POI/puzzles. Для части exports class metadata может быть недоступна, и ExportType=UObject не всегда отражает фактический Blueprint class.
+
+### 61.6. Локальные результаты
+
+Результаты лежат на Mac пользователя:
+- `/tmp/SilverPalace_MainMiddleNear/Summary.txt`
+- `/tmp/SilverPalace_MainMiddleNear/Actors.csv`
+- `/tmp/SilverPalace_MainMiddleNear/GameplayCandidates.csv`
+- `/tmp/SilverPalace_MainMiddleNear/UnresolvedReferences.csv`
+- `/tmp/SilverPalace_MainMiddleNear/PackageErrors.csv`
+- `/tmp/SilverPalace_MainMiddleNear/CellSummary.csv`
+
+### 61.7. Следующий шаг
+
+1. Очистить candidate list от освещения и массовых декораций; вывести агрегированные классы и имена actors, содержащие gameplay-oriented terms.
+2. Приоритетно исследовать BP_PD_BLDN_Tower_RingTower_A_MoonPhases_C и BP_Int_Gen_Taskline_Cheque_A_Paper_01_C.
+3. Проверить Painting actors и BP_Gen_BLDN_Note_Fence_A01_C на текстовые/визуальные данные, привязанные к POI.
+4. После этого расширить inventory на остальные grid types, а unresolved references отдельно исследовать по их импортам.
+5. AES_Key.txt не изменялся: в этом проходе новые AES keys не обнаружены или не подтверждены.
+
+Новый memory dump не создавался; игровые файлы не изменялись.
