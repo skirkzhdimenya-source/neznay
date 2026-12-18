@@ -918,3 +918,89 @@ https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/FS
 3. Получить версионно-совместимый parser LoadNameBatch и FScriptObjectEntry, либо использовать UnrealPakViewer/CUE4Parse, который умеет читать global container этой сборки.
 4. Не пытаться определять число объектов простым чтением первого int32, пока не установлен точный конец NameBatch.
 5. Если reference parser сообщает ошибку, сохранить сообщение и позицию архива, чтобы сверить UTOC parsing и NameBatch version.
+
+
+## 20. Сессия 14 — найден точный формат NameBatch в CUE4Parse
+
+### 20.1. Ключевое открытие
+
+Прочитан исходник CUE4Parse:
+- CUE4Parse/UE4/Objects/UObject/FNameEntrySerialized.cs
+- CUE4Parse/UE4/IO/IoGlobalData.cs
+- CUE4Parse/UE4/IO/Objects/FScriptObjectEntry.cs
+- CUE4Parse/UE4/IO/Objects/FMappedName.cs
+- CUE4Parse/UE4/IO/Objects/FPackageObjectIndex.cs
+
+Источники:
+- https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/UE4/Objects/UObject/FNameEntrySerialized.cs
+- https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/UE4/IO/IoGlobalData.cs
+- https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/UE4/IO/Objects/FScriptObjectEntry.cs
+- https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/UE4/IO/Objects/FMappedName.cs
+- https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/UE4/IO/Objects/FPackageObjectIndex.cs
+
+### 20.2. Структура NameBatch по CUE4Parse
+
+Для UE5 функция FNameEntrySerialized.LoadNameBatch(FArchive) читает:
+1. int32 NumNames;
+2. uint32 NumStringBytes;
+3. uint64 HashVersion;
+4. NumNames * uint64 hashes;
+5. NumNames * FSerializedNameHeader (2 bytes each);
+6. строки в порядке заголовков: UTF-8 или UTF-16LE в зависимости от IsUtf16; размер определяется полем Length.
+
+FSerializedNameHeader:
+- первый байт bit 7 — IsUtf16;
+- длина = (первый байт & 0x7F) << 8 | второй байт.
+
+### 20.3. Сверка с первыми байтами Silver Palace
+
+Фактические первые байты пользователя:
+99 02 01 00 C8 B9 19 00 00 00 64 C1 00 00 00 00 ...
+
+По структуре CUE4Parse это означает:
+- NumNames = 0x00010299 = 66 201;
+- NumStringBytes = 0x0019B9C8 = 1 685 960;
+- HashVersion = 0x00000000C1640000.
+
+Это выглядит как корректные первые три поля NameBatch, а не random ciphertext. Следовательно, отсутствие строк в прежнем strings-выводе объясняется тем, что там перед строковым массивом идут hash table и массив двухбайтовых name headers; сами строки начинаются только после этих структур. Дополнительное AES-шифрование для объяснения результата не требуется.
+
+Расчёт ожидаемых границ:
+- NameBatch header: 16 bytes.
+- Hash array: 66 201 * 8 = 529 608 bytes.
+- Name headers: 66 201 * 2 = 132 402 bytes.
+- Начало string payload: 16 + 529 608 + 132 402 = 662 026.
+- String payload size: 1 685 960 bytes.
+- Ожидаемая позиция следующего поля после строк: 2 347 986 (0x23C9B2).
+
+### 20.4. Структура FScriptObjectEntry
+
+По CUE4Parse FScriptObjectEntry — 32-byte sequential struct:
+- FMappedName ObjectName (8 bytes);
+- FPackageObjectIndex GlobalIndex (8 bytes);
+- FPackageObjectIndex OuterIndex (8 bytes);
+- FPackageObjectIndex CDOClassIndex (8 bytes).
+
+FMappedName:
+- uint32 NameIndexAndType; lower 30 bits — NameIndex, upper 2 bits — type;
+- uint32 ExtraIndex.
+- Type 0 Package, 1 Container, 2 Global.
+
+FPackageObjectIndex:
+- uint64 TypeAndId; upper 2 bits — type, lower 62 bits — index/id.
+- Types: Export=0, ScriptImport=1, PackageImport=2, Null=3 (all-ones).
+
+### 20.5. Текущий вывод
+
+С высокой уверенностью найдено объяснение непрозрачного strings-вывода: ScriptObjects chunk начинается с бинарного NameBatch, содержащего 66 201 записей имён, хэши и компактные заголовки; строки начинаются только после них. Нет оснований считать, что chunk зашифрован, поскольку его UTOC не имеет ContainerFlags.Encrypted и его первые поля совпадают с сериализацией NameBatch CUE4Parse.
+
+### 20.6. Следующее действие
+
+Написать и выполнить локальный read-only Python parser для:
+1. проверки NumNames / NumStringBytes / hash version;
+2. чтения hashes и name headers;
+3. декодирования UTF-8/UTF-16LE имён;
+4. проверки, что суммарная длина decoded strings равна NumStringBytes;
+5. чтения следующего int32 NumScriptObjects;
+6. чтения 32-byte FScriptObjectEntry массива;
+7. разрешения ObjectName через GlobalNameMap и построения Outer hierarchy.
+Сохранять результат в отдельный CSV/JSON; оригинальные global.utoc/global.ucas не изменять.
