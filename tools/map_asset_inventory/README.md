@@ -49,7 +49,9 @@ Run from the existing `~/SilverPalaceMapInventory` folder:
     cd chest_probe
     curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/ChestProbe.csproj" -o ChestProbe.csproj
     curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/Program.cs" -o Program.cs
+    rm -f /tmp/SilverPalace_TreasureChest_Probe.txt
     dotnet run --project ChestProbe.csproj -- /tmp/SilverPalace_AES_Key_All342.txt /tmp/SilverPalace_TreasureChest_Probe.txt
+    grep -A8 -E 'IMPORT_DETAIL (SkeletalMesh|SkinnedAsset)' /tmp/SilverPalace_TreasureChest_Probe.txt
 
 The report is saved to `/tmp/SilverPalace_TreasureChest_Probe.txt` and copied to the clipboard when `pbcopy` is available. It includes the cell's mounted-container provenance, actor-like exports, the target actor's class/outer/template, its component references, resolved component properties (including the skeletal mesh), and any other chest/interaction-named actors in the same cell. The first run may take a little time because the provider registers and mounts the installed non-.33 UTOCs.
 
