@@ -1328,3 +1328,94 @@ Keyword scan дал 27 816 совпадений, потому что искал 
 - `CDO=FFFFFFFFFFFFFFFF` у показанных method-like записей — Null PackageObjectIndex, а не указание на адрес или отсутствие тела функции.
 - Следующий приоритет: детально извлечь `SPSkillManageSystem`, `SPBuffSystem`, `GameEffectSystem`, `SPMonsterSkillGroupBase`, `SPAttackHitEffectSystem`, а также roots с именами `ANConfig*Skill*` и `ANConfig*Buff*`.
 - Затем сопоставить найденные reflected имена с строками/регистрационными таблицами в `SilverPalaceClient` и с Lua/ресурсным слоем. До такого сопоставления не назначать GlobalID как будто это VA или file offset.
+
+
+## 26. Сессия 20 — сопоставление ScriptObjects с путями исходников в Mach-O
+
+### 26.1. Обработка skill/buff/effect metadata
+
+Локальный вывод по `SPGameFramework` дал следующие корни и количества:
+- `GameEffectSystem`: 11 записей.
+- `SPBuffSystem`: 10.
+- `SPMIEffectManager`: 6.
+- `SPAttackHitEffectSystem`: 5.
+- `SPSkillManageSystem`: 5.
+- `SPMonsterSkillGroupBase`: 2.
+- Также `SPBattleRecorder` (9), `SPBattleVerifyReporter` (11), `SPCombatTutorialSystem` (18), `InteractiveDamageManager` (10).
+
+Встречаются типы/конфиги для:
+- buff application/removal, damage, heal, shield, attribute effects;
+- skill groups, skill factories/tasks, cached command checks, skill state timeout, death skill;
+- effects, effect tasks, Niagara/MIEffect application, effect handles;
+- affix expression actions: Add/Remove/Modify Buff, reduce Skill CD, try release/chain skill, close skill;
+- monster skill selection/release;
+- battle events SkillCast, SkillCancel, SkillEnd, AddBuff, RemoveBuff и TeamBuffNotify.
+
+### 26.2. Конкретные API-имена систем
+
+`SPSkillManageSystem` отражает:
+- `DebugForceActivateCurrentCharacterSkill`;
+- `GetCurrentCharacterSkillIDList`;
+- `GetSkillDescription`;
+- `OnSystemConfigLoadFinish`.
+
+`SPBuffSystem` отражает:
+- `K2_PlayerApplyBuffToAll`;
+- `K2_PlayerApplyBuffToAllEnemy`;
+- `K2_PlayerApplyBuffToSelf`;
+- `K2_PlayerRemoveBuff`;
+- `K2_GetActorBuffDisplayList`;
+- `IsInBuffGameEffectBlackList` и `SetBuffGameEffectBlackList`.
+
+`GameEffectSystem` отражает:
+- `BPLoadGameEffect`;
+- `BPPlayGameEffectByMetaDataKey`;
+- `BPPlayGameEffectByMetaDataKeyWithHandle`;
+- `BPStopGameEffectByHandle`;
+- несколько GM-команд hot reload.
+
+Это имена отражённых объектов и API; они не раскрывают сигнатуры, аргументы или фактическое поведение реализаций.
+
+### 26.3. Ключевое открытие: пути C++-исходников внутри SilverPalaceClient
+
+Выполнена команда `strings -a -t x` на основном Mach-O. Вывод содержит следующие строки (значения слева — **file offsets**, шестнадцатеричные смещения внутри файла):
+
+| File offset | Найденная строка |
+|---|---|
+| `0x0A42A0B0` | `.../System/AI/BattleMonster/SPBattleMonsterSystem.cpp` |
+| `0x0A42A16F` | `USPBattleMonsterSystem::CheckBattleAreaKillBox` |
+| `0x0A42A803` | `USPBattleMonsterSystem` |
+| `0x0A42BF77` | `.../System/AI/SPMonsterSkillGroupBase.cpp` |
+| `0x0A42F7C6` | `.../System/AttackHitEffect/SPAttackHitEffectSystem.cpp` |
+| `0x0A432598` | `.../System/BattleArea/SPGameBattleAreaSystem.cpp` |
+| `0x0A432E2F` | `.../System/BattleField/SPBattleFieldSystem.cpp` |
+| `0x0A432F2A` | `USPBattleFieldSystem` |
+| `0x0A432F69` | `GetDungeonBattleTime_CPP` |
+| `0x0A434789` | `.../System/CharacterInfo/SPCharacterInfoFacade.cpp` |
+| `0x0A437A11` | `USPCharacterInfoFacade` |
+| `0x0A438FE2` | `.../System/EnterExitBattle/SPEnterExitBattleSystem.cpp` |
+| `0x0A4397F0` | `.../System/GameEffect/GameEffectSystem.cpp` |
+| `0x0A439964` | `.../System/GameEffect/GameEffectSystem.h` |
+| `0x0A439ADE` | `.../System/GameEffect/SPGameEffectSystemData.cpp` |
+| `0x0A4417B8` | `.../System/RoleManager/SPRoleManagerSystem.cpp` |
+| `0x0A441A2C` | `USPRoleManagerSystem` |
+| `0x0A443D7B` | `.../System/Skill/SPSkillManageSystem.cpp` |
+
+Также в бинарнике найдены строки reflected/API имён, включая `GetExpectedHitCount`, `GetMonsterHealthPercent`, `GetCurrentBattleFieldID`, `GetDungeonBattleTime`, `IsPlayerCastingSkill`, `NormalEnterBattle`, `CreateBattleArea`, `ForceSwitchCharacter`, `PlayGameEffectAt` и `PlayGameEffectLooping`.
+
+### 26.4. Что это доказывает и чего не доказывает
+
+1. **Подтверждено:** Mach-O содержит текстовые абсолютные пути из исходного дерева разработчика, имена нескольких C++ классов и имён функций/методов.
+2. Это согласуется с тем, что сборка сохранила часть диагностических/регистрационных/компиляторных строк, связанных с исходными единицами трансляции.
+3. Это **не означает**, что C++ исходники или текст функций доступны в приложении. В найденных строках нет тел функций.
+4. Строка имени метода сама по себе может быть emitted для диагностики, RTTI, логирования или регистрации; пока не установлено, где именно она используется.
+5. Все значения из `strings -t x` — file offsets. Они **не являются VA/RVA IDA автоматически** и не являются адресами функций.
+6. По имени `USPBattleMonsterSystem::CheckBattleAreaKillBox` есть кандидат на реальную C++ сущность рядом с путем исходника, но его адрес/реализация ещё не найдены.
+
+### 26.5. Следующая проверка — правильная адресация и xrefs
+
+1. Получить из `otool -l` load commands `LC_SEGMENT_64` главного Mach-O, особенно `__TEXT` и секции с указанными fileoff/vmaddr/filesize/vmsize.
+2. Перевести интересующие file offsets в IDA image addresses через соответствующий сегмент: `VA = vmaddr + (file_offset - segment_fileoff)`, если file offset лежит в file-backed диапазоне данного сегмента. Учесть preferred image base/IDA rebase отдельно.
+3. В IDA открыть строки по правильному адресу, найти Xrefs и определить, какая функция/таблица ссылается на каждую строку.
+4. Приоритетные якоря: путь `SPBattleFieldSystem.cpp`, `USPBattleFieldSystem`, `GetDungeonBattleTime_CPP`, `SPBuffSystem.cpp`, `SPSkillManageSystem.cpp`.
+5. Не считать file offset или GlobalID из ScriptObjects адресом кода.
