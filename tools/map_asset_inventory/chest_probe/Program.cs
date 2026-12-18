@@ -178,7 +178,7 @@ void DumpObject(UObject obj, int depth, HashSet<string> visited)
                 }
                 else
                 {
-                    Add(pad + "    ARRAY_ITEM[" + childCount + "] " + item.Name.Text + " | " + item.PropertyType.Text + " | " + SafeJson(item.Tag, 900));
+                    Add(pad + "    ARRAY_ITEM[" + childCount + "] " + arrayProperty.Value.InnerType + " | " + SafeJson(item, 900));
                 }
                 childCount++;
                 if (childCount >= 80)
