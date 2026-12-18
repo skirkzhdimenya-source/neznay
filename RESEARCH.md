@@ -4971,3 +4971,31 @@ SaveGame.OwningPlayer +0x28 -> LocalPlayer             [reflected field confirme
 The report still does not resolve `LocalPlayer +0x30) or provide a live PlayerController/LocalPlayer instance address. Keep that reverse pointer a hypothesis and do not rename any of these unresolved virtual methods.
 
 Next inspect `sub_103F8480C`, `sub_103F84A34), and `sub_103FB4BB4`, plus the call sites in `sub_103FE0160) and `sub_103FE0204). Determine how the SaveGame object is created or loaded and whether any path invokes the `OwningPlayer` setter indirectly. Continue static analysis only; no LLDB attach and no new process dump.
+
+## 112. SaveGame creation/load paths reach virtual slot +0x340 on different object roles
+
+The user shared `SilverPalace_IDA_PlayerController12.txt`. This expands the SaveGame path and clarifies that the same byte offset `+0x340` is dispatched through different object roles in the creation and loaded-object branches. No IDA renames were made.
+
+### 112.1. SaveGame-class creation branch
+
+`sub_103F8419C` receives a SaveGameClass argument and validates that its class hierarchy derives from Engine `/LocalPlayerSaveGame`. On the successful class branch it invokes a virtual method at byte offset `+0x340` on that class object, passing the LocalPlayer, a copied slot-name string, and a mode value of `1`. The current evidence supports describing this as a class-object virtual dispatch used in the create/initialize route; do not yet name it as a particular constructor or factory API.
+
+### 112.2. Existing SaveGame object branch
+
+`sub_103F84A34` first calls `sub_103F84C0C` to obtain an object, then validates the returned object's class against `/LocalPlayerSaveGame`. When valid, it copies the slot name and dispatches through the returned object's vtable at byte offset `+0x340`, passing the LocalPlayer and mode value `0`. This is a separate dispatch on the loaded/obtained SaveGame object, not the class-object dispatch in §112.1. The semantic name of this instance virtual method is still unresolved.
+
+### 112.3. Async storage route
+
+`sub_103F8480C` is used by the asynchronous path from `sub_103F84470). It queries a storage/provider object through vtable byte offset `+0x48), then uses another virtual call at `+0x50) to initiate an operation with callback `sub_103FE470C`. The function also has a fallback callback route through a vtable slot at `+0x68). These offsets belong to the storage/provider interface, not to LocalPlayer or PlayerController.
+
+### 112.4. NewObject-related helper
+
+`sub_103FB4BB4` contains an explicit Unreal diagnostic about `NewObject` with an empty name and the restriction on creating default subobjects during a UObject-derived class constructor. It also calls `sub_1013FE1FC` and constructs an object-initializer-style structure. This strongly associates the helper with UObject creation/initialization, but the exact object class and role should not be named until the target at `sub_1013FE1FC) and its inputs are decoded.
+
+### 112.5. OwningPlayer is still not assigned in this trace
+
+The inspected functions do not directly call `sub_103F85630) or write `SaveGame +0x28). The setter remains installed in the LocalPlayerSaveGame virtual table; no direct assignment from the current save create/load branch has been demonstrated. Do not claim that SaveGame creation necessarily sets `OwningPlayer` here.
+
+### 112.6. Next bounded step
+
+Inspect `sub_103F84C0C` (the object returned before the existing SaveGame instance type-check), `sub_103F84144` (the caller immediately before `sub_103F8419C)), and `sub_1013FE1FC` with its immediate callers. The goal is to identify how a SaveGame instance is found/created and whether its `OwningPlayer) field gets populated indirectly. Continue static analysis only; no LLDB attach and no new process dump.
