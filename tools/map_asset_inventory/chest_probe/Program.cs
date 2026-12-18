@@ -304,7 +304,7 @@ else
         Add("ALL EXPORTS WITH TREASURE/CHEST TOKENS");
         Add("--------------------------------------");
         foreach (var obj in exports.Where(obj => Regex.IsMatch(obj.Name + " " + (obj.Class?.Name.Text ?? ""), "(?i)treasure|chest")))
-            Add((obj.Class?.Name.Text ?? obj.ExportType) + " | " + obj.GetFullName(true, true) + " | Properties=" + obj.Properties.Count);
+            Add((obj.Class?.Name.Text ?? obj.ExportType) + " | " + obj.GetFullName(null, true) + " | Properties=" + obj.Properties.Count);
     }
     catch (Exception ex)
     {
