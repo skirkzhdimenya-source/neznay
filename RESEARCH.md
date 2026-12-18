@@ -301,3 +301,21 @@ Corrected `Program.cs` by passing the originating `GameFile` explicitly through 
 This makes the import resolver's source-container context explicit at every object boundary and avoids relying on lexical access to `chosen`. Confirmed the pinned CUE4Parse namespace for `GameFile` is `CUE4Parse.FileProvider.Objects`, which is now imported. The source IoStore APIs and their signatures were checked against the project's pinned CUE4Parse revision `a7e32148`.
 
 Fix commits: `4286b93fad3e02fbd61e26e6eafca375b73f6345` (scope and source-file propagation) and `ae88671cfa5777f42a9480a68f4d063e49609ddf` (diagnostic wording). README was updated to describe source-file propagation. These revisions were fetched back from GitHub and inspected for all `DumpObject` call sites. The environment used to inspect the repository has no .NET SDK, so a local compile could not be performed here; do not claim a verified build. The next local run must use the exact latest immutable commit URL and should first reveal whether any further compile-time API mismatch remains.
+
+
+## 17. Imported package ID is absent from path indexes; add a raw mounted-TOC fallback
+
+The user's run of the corrected resolver completed and reported, for both `SkeletalMesh` and `SkinnedAsset`:
+- source container: `pakchunk10-mapswpsp_ow_main_a_to_m-iosclient.utoc`;
+- source store-entry index: `2339`;
+- source imported-package array count: `23`;
+- imported package ID: `0xB8370B8A4A333DA8`;
+- mounted `PackageIdIndex` candidates: `0`.
+
+This confirms the source container/store-entry path now works. A zero `PackageIdIndex` result does not prove that the package data is absent: the package chunk can exist in the IoStore TOC without an indexed virtual path. In the pinned CUE4Parse source, `IoStoreReader.TocResource.ChunkIds` exposes the raw chunk IDs, and `FIoStoreEntry(IoStoreReader, uint tocEntryIndex)` constructs a readable synthetic entry for a TOC item. `FIoChunkId` exposes the 64-bit `ChunkId` and `ChunkType`; for Silver Palace's UE5 IoStore package data the relevant type is `EIoChunkType5.ExportBundleData`.
+
+Updated `tools/map_asset_inventory/chest_probe/Program.cs` so that, only when no path-index candidate exists, it scans the already-mounted IoStore readers' raw TOC arrays for `ChunkId == importedPackageId.id` and `ChunkType == ExportBundleData`. Each match becomes an `FIoStoreEntry` from that exact reader and TOC index, then follows the same candidate load and public-export-hash match path. The report now distinguishes `PackageIdIndexCandidates` from `RawTOCChunkCandidates` and shows `Discovery`, container, read order, TOC index and file path for each candidate. It does not expand the UTOC set or touch `.33` content.
+
+The source APIs were checked against CUE4Parse commit `a7e32148`; the new Program.cs and README were committed and fetched back for verification. This new raw-TOC fallback has not yet been compiled or run on macOS. No claim is made yet that the mesh package has been located.
+
+Next action: build the updated probe, then run it once. Inspect `PackageIdIndexCandidates`, `RawTOCChunkCandidates`, `TARGET_PACKAGE_CANDIDATE Discovery=RawTOC`, `CANDIDATE_LOAD_ERROR`, and `MATCHED_EXPORT`. If raw TOC matches are also zero, the next investigation should be limited to which mounted/unloaded container owns the package ID, not another all-assets scan.
