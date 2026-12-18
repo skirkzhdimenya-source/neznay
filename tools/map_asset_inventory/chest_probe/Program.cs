@@ -135,6 +135,7 @@ bool IsPlausibleDefaultAesKey(ReadOnlySpan<byte> candidateKey)
         return false;
 
     Span<int> counts = stackalloc int[256];
+    counts.Clear();
     var distinct = 0;
     foreach (var value in candidateKey)
     {
