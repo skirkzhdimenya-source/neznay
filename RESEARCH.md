@@ -5427,3 +5427,53 @@ Use the already identified `HYP_NameRegistry_Init` / `HYP_NameRegistry_FindOrAdd
 - their outer/package objects.
 
 Only after the class and object names are decoded should the global at `qword_10D57B620` receive an Engine/GEngine identity. Continue using the existing core; do not make a new dump or attach to the live process.
+
+## 126. Runtime NameRegistry успешно прочитан; глобальный объект идентифицирован как GameEngine
+
+### 126.1. NameRegistry из существующего core
+
+Пользователь запустил read-only декодер на `/Users/denisrazuvaev/sp.multikey.core`. Использован подтверждённый Mach-O slide `0x4D0000`:
+
+- NameRegistry IDA EA: `0x10D1EDE00`.
+- Runtime/core VA: `0x10D6BDE00`.
+- Инициализационный флаг по runtime VA `0x10D6E0E90` равен `1`.
+- Registry header и таблица страниц отображаются в core; первые восемь page pointers ненулевые и mapped.
+- Формула из статического кода подтверждена реальными строками: `page = NameId >> 16`, `offset = (NameId & 0xFFFF) * 2`; заголовок записи содержит длину в `header >> 6` и признак wide encoding в младшем бите.
+- Декодированы ASCII/8-bit строки, совпадающие с ожидаемыми UE именами и package paths: `GameEngine`, `Class`, `Package`, `Object`, `Actor`, `/Script/Engine`, `/Script/CoreUObject`, `/Engine/Transient`, а также игровые/движковые классы `SPBattleGenericIDManager`, `TypedElementRegistry`, `ObjectElementAssetDataInterface`.
+
+Это прямо подтверждает, что структура `unk_10D1EDE00` в runtime является инициализированным NameRegistry, а механизм декодирования ID в строки работает на живых UObject из core. Точное тождество этой реализации со стандартным UE5 FNamePool по-прежнему не требуется и не утверждается.
+
+### 126.2. Идентификация глобального объекта
+
+Указатель, считанный из `qword_10D57B620`, ведёт на UObject по адресу `0x7885AA410`. Ранее подтверждено, что объект находится в UObject array под индексом `49449`, и InternalIndex совпадает с индексом массива.
+
+Теперь его Name ID `0x0003D501` декодирован в строку `GameEngine`. Его ClassPrivate (`0x78BA48010`) также имеет имя `GameEngine`; объект класса этого ClassPrivate (`0x78C3EA410`) имеет имя `Class`. Outer объекта `0x7885AA410` (`0x78ADF9910`) декодируется в `/Engine/Transient`.
+
+Следовательно, `qword_10D57B620` с высокой уверенностью указывает на экземпляр `GameEngine` в transient package. Это надёжно идентифицирует объект как GameEngine; использование термина `GEngine` для самого глобального слота остаётся высоковероятной, но отдельно ещё не подтверждённой интерпретацией.
+
+### 126.3. Другие декодированные объекты
+
+Сэмплы UObject array подтвердили:
+- индекс 2: package `/Script/Engine`;
+- индекс 0: package `/Script/CoreUObject`;
+- индекс 1: `Object`;
+- индекс 3: `Actor`;
+- индекс 4: `HUD`;
+- индекс 9: `ScriptStruct`;
+- индекс 10: `UserDefinedStruct`;
+- индекс 49448: `OnlineEngineInterfaceImpl`;
+- индекс 49450: `TypedElementRegistry`;
+- индекс 49447: `SPBattleGenericIDManager`.
+
+Набор и согласованность имён дополнительно подтверждают правильность NameRegistry page mapping и UObject header offsets, по крайней мере для этих объектов.
+
+### 126.4. Ограничения
+
+- Для обычных UObject примеров low 32 bits qword по `+0x18` дают корректный Name ID. Старшие 32 bits у части runtime instances содержат значения вида `0x7FFFFBF1`; их точную семантику пока не устанавливать как FName.Number. Для декодирования базового имени использовались только младшие 32 bits.
+- Не установлены ещё UWorld, UGameInstance, ULocalPlayer, PlayerController и актуальный Pawn.
+- Числовые координаты персонажа пока не получены.
+- Все результаты получены из существующего core; новый dump и LLDB attach не выполнялись.
+
+### 126.5. Следующий шаг
+
+Провести read-only полный или индексированный проход по UObject array, декодируя имя объекта и имя его класса через уже подтверждённый NameRegistry. Сначала отобрать объекты и классы с именами `World`, `GameInstance`, `LocalPlayer`, `PlayerController`, `PlayerCameraManager`, `Pawn`, `Character`, `Level`, `GameViewportClient` и близкими UE типами; для найденных кандидатов вывести InternalIndex, object/class/outer pointers и outer-chain. Затем проверить путь от GameEngine к WorldContext/World и PlayerController. Не выполнять массовый rename и не назначать `GEngine` глобальному слоту до проверки соответствующих ссылок/использований.
