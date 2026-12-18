@@ -654,3 +654,63 @@ Raw SHA-1 на диске не совпал с IndexHash ни у одного PA
 - 0x50 container flags (byte).
 
 Для каждого UTOC вывести только метаданные контейнера и булевы биты Compressed/Encrypted/Signed/Indexed. Не выводить содержимое UCAS и не пытаться расшифровывать его до понимания флагов.
+
+
+## 15. Сессия 9 — результаты чтения IoStore ContainerFlags
+
+### 15.1. Проверенное соответствие битов
+
+Сверили маску ContainerFlags с официальным enum Epic Games EIoContainerFlags:
+- 0x01 — Compressed
+- 0x02 — Encrypted
+- 0x04 — Signed
+- 0x08 — Indexed
+- 0x10 — OnDemand
+
+Источник: Epic API EIoContainerFlags и формат UTOC: https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/EIoContainerFlags?lang=en-US, https://reverseengineering.wiki/index.php/Format%3AUnreal_IoStore.
+
+### 15.2. Классификация UTOC из вывода пользователя
+
+**Зашифрованы, сжаты и имеют directory index (ContainerFlags = 0x0B):**
+- pakchunk0-chapter0-iosclient.utoc — 9 444 entries, 15 482 compressed blocks, DirectoryIndexSize 594 304.
+- pakchunk0-extern-iosclient.utoc — 35 809 entries, 59 005 compressed blocks, DirectoryIndexSize 2 061 728.
+- pakchunk0-hugin-iosclient.utoc — 3 506 entries, 4 983 compressed blocks, DirectoryIndexSize 199 104.
+- pakchunk0-logicres-iosclient.utoc — 25 544 entries, 33 879 compressed blocks, DirectoryIndexSize 1 503 776.
+- pakchunk0-munin-iosclient.utoc — 4 738 entries, 6 299 compressed blocks, DirectoryIndexSize 260 256.
+- pakchunk0-project-iosclient.utoc — 16 280 entries, 20 123 compressed blocks, DirectoryIndexSize 631 120.
+
+**Не зашифрованы и не помечены как Compressed, но имеют Indexed (ContainerFlags = 0x08):**
+- pakchunk0-audioandmovie-iosclient.utoc — 1 entry, 1 compressed-block record, DirectoryIndexSize 34.
+- pakchunk0-tabledata-iosclient.utoc — 1 entry, 1 compressed-block record, DirectoryIndexSize 34.
+- pakchunk0-uijson-iosclient.utoc — 1 entry, 1 compressed-block record, DirectoryIndexSize 34.
+
+**Особый global container (ContainerFlags = 0x00):**
+- global.utoc — ContainerId = 0xFFFFFFFFFFFFFFFF, 1 entry, 71 compressed-block records, DirectoryIndexSize 0, zero key GUID.
+- В текущем заголовке не выставлены ContainerFlags Compressed, Encrypted, Signed, Indexed или OnDemand.
+- Публичные описания IoStore относят global.utoc к специальному контейнеру с глобальными script-object metadata/name map. Это нужно подтвердить чтением его единственного FIoChunkId; нельзя считать, что весь global.ucas — это Lua-код.
+
+### 15.3. Общие наблюдения
+
+- Все показанные EncryptionKeyGuid нулевые. Для контейнеров с Encrypted=1 это не означает, что AES-ключ равен нулю; GUID — идентификатор ключа, а не сами ключевые байты.
+- Все 6 основных контейнеров с flags 0x0B используют одновременно ContainerFlags Compressed, Encrypted и Indexed.
+- Три UTOC с flags 0x08 сами по себе не требуют AES для чтения их TOC/directory-index согласно ContainerFlags. Однако это не гарантирует, что одноимённый .pak файл не зашифрован: PAK и IoStore — разные форматы, и флаги одного нельзя переносить на другой.
+- Для UTOC с DirectoryIndexSize=34 и EntryCount=1 каталог очень мал. Сначала надо проверить фактический chunk type и содержимое мини-индекса; возможно, он не содержит обычного списка игровых файлов.
+- global.utoc с ContainerId all-ones — специальный контейнер. Следующая проверка — определить его единственный chunk type. Для UE5 enum ScriptObjects имеет значение 5.
+- Маленькие PAK-файлы размером 365 байт (chapter0, extern, hugin, logicres, munin) похожи на stub/placeholder companions к IoStore, но это пока гипотеза. Нужно проверить их наличие/назначение отдельно.
+- Одинаковые имена .pak и .utoc не означают, что это один и тот же контейнер. В отчёте всегда указывать расширение и проверенный формат.
+
+### 15.4. Новые термины
+
+- **ContainerFlags** — битовая маска свойств конкретного IoStore-контейнера.
+- **Directory index** — таблица путей внутри UTOC, которая связывает человеческие имена ресурсов с внутренними chunk IDs.
+- **Chunk ID** — идентификатор отдельного блока/ресурса IoStore; запись имеет 12 байт.
+- **Chunk type** — последний байт Chunk ID; в UE5 значение 5 соответствует ScriptObjects.
+- **Global container** — специальный IoStore-контейнер с глобальными метаданными, нужными загрузчику Unreal.
+
+### 15.5. Следующая проверка
+
+1. Разобрать 12-байтовые Chunk IDs, начиная с offset 0x90 каждого UTOC.
+2. Вывести для каждого контейнера первые несколько Chunk IDs и типы; особое внимание — global.utoc (проверить, действительно ли type=5 ScriptObjects).
+3. Получить точный список файлов .pak/.utoc/.ucas и размеров, чтобы не путать одноимённые форматы.
+4. Для трех UTOC с flags 0x08 выяснить, содержит ли их 34-байтовый DirectoryIndex хоть какие-нибудь имена ресурсов.
+5. Если global.utoc содержит ScriptObjects chunk, отдельно исследовать metadata/name map как потенциально незашифрованный способ получить имена native Unreal-классов. Это не заменяет поиск Lua-скриптов.
