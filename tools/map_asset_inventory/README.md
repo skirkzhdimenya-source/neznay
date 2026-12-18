@@ -70,3 +70,12 @@ The follow-up raw-TOC resolver scans both mounted and unloaded registered reader
 ### Follow-up: verify existing AES mappings against the located package container
 
 When a raw-TOC match is found but `LoadPackage` reports `InvalidAesKeyException`, the probe records the candidate container's encryption flag, encryption-key GUID, directory-index availability, encryption method, and whether the provider already has a key for that GUID. If the container has a directory index, it verifies the already supplied AES mappings against that one reader using CUE4Parse's `TestAesKey` check. It reports only matching mapping GUIDs and counts, never AES bytes. A unique verified key is assigned only to that in-memory reader for this probe; ambiguous matches are not assigned. Containers without a directory index are explicitly reported as untestable by this mount-point check.
+
+### Follow-up: resolve the zero-GUID default AES key
+
+The located pakchunk0-extern-iosclient.utoc reports EncryptionKeyGuid=00000000000000000000000000000000. In Unreal, an all-zero GUID is the special Default key path: the engine can request that key through GetPakEncryptionKeyDelegate, rather than treating it as one of the ordinary GUID-labelled secondary keys. Therefore the 342 GUID-to-key mappings do not by themselves prove that the default key is absent. See the Unreal FNamedAESKey API and the Epic example that registers a key named Default with an empty GUID:
+
+- https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Misc/FNamedAESKey
+- https://forums.unrealengine.com/t/knowledge-base-primer-loading-content-and-pak-files-at-runtime/536669
+
+The focused probe now checks the already existing ~/sp.multikey.core for plausible key-byte candidates adjacent to zero-GUID FNamedAESKey-style layouts, then validates every candidate against this one container using CUE4Parse TestAesKey. The layout scan is a candidate generator only; no candidate is accepted unless the directory-index mount-point validation succeeds. It reads the existing core read-only, does not create another core, and never prints or writes AES key bytes. A unique verified key is assigned only to the matching in-memory reader for that probe run. If no candidate verifies, the next step is to trace the client's default-key callback in the existing binary/core rather than re-running the 342 GUID-key test.
