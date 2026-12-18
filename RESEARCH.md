@@ -4661,3 +4661,71 @@ The already established suffix remains:
 `PlayerController + 0x2D0 -> Pawn`;
 `Pawn + 0x1A0 -> RootComponent`;
 `RootComponent + 0x210 -> 24-byte location result`.
+
+## 104. LocalPlayerSaveGame slot 90 resolves to LocalPlayer +0x30
+
+The user shared the full output of `SilverPalace_IDA_PlayerController4.txt`. This refines §103.1 and establishes the concrete pointer chain implemented by the reflected `GetLocalPlayerController` method. No IDA renames were made.
+
+### 104.1. Exact data flow
+
+The candidate `LocalPlayerSaveGame` instance table installed by `sub_103F83D5C` has the function pointer `sub_103F85614` at byte offset `0x2D0` (slot 90):
+
+```
+LocalPlayerSaveGame vtable + 0x2D0 -> sub_103F85614
+```
+
+The function does:
+
+```
+LDR X0, [X0,#0x28]
+CBZ X0, return null
+MOV X1, #0
+B sub_10443DF04
+```
+
+The helper `sub_10443DF04` has a direct null-second-argument branch:
+
+```
+if (a2 == 0)
+    return *(QWORD *)(a1 + 0x30);
+```
+
+Therefore the exact result path is:
+
+```
+LocalPlayerSaveGame + 0x28 -> LocalPlayer candidate
+that object's +0x30 -> returned pointer
+```
+
+The field at `LocalPlayerSaveGame + 0x28` is read by adjacent getter `sub_103F85628` and written by setter `sub_103F85630`. The setter performs `STR X19, [X20,#0x28]`. The naming of the reflected method and the class relationships below strongly suggest that the field is the associated `LocalPlayer`, but the field's own reflection/property type metadata has not yet been extracted.
+
+### 104.2. LocalPlayer class identity and reciprocal PlayerController association
+
+The class accessor `sub_104189B60` registers the Engine class `/LocalPlayer` with reported object size `0x2B0` and alignment `8`. This gives an explicit class accessor used by the object-reference validators.
+
+The helper `sub_10443DFD8` checks an object candidate's qword at offset `+0x330` against this `LocalPlayer` class using `sub_10135EF34`. If it passes, the helper returns the pointer stored at candidate `+0x330`; otherwise it returns null.
+
+Separately, `sub_1044669C8` validates a candidate's member at `+0x140` as deriving from the game class `/Game/PlayerController`. In `sub_103FA6050`, these helpers are used while examining PlayerController candidates. Thus the game PlayerController has a member at `+0x330` that is expected to reference a `LocalPlayer`.
+
+Combining these observations with the reflected name `GetLocalPlayerController`, the result `LocalPlayer + 0x30` is **high-confidence** as the associated PlayerController pointer. It is not yet a direct proof that the value at `LocalPlayer + 0x30` passes the `/Game/PlayerController` class check; that reverse-side validation remains a useful final confirmation. No field or function should be renamed solely from this inference.
+
+### 104.3. Updated candidate pointer chain
+
+```
+LocalPlayerSaveGame + 0x28 -> LocalPlayer
+LocalPlayer + 0x30 -> likely /Game/PlayerController
+PlayerController + 0x330 -> LocalPlayer
+PlayerController + 0x2D0 -> Pawn
+Pawn + 0x1A0 -> RootComponent
+RootComponent + 0x210 -> 24-byte location result
+```
+
+The first relation is supported by the save-game getter/setter and the slot-90 implementation; the `LocalPlayer + 0x30` target is high-confidence but still needs class validation. The `PlayerController + 0x330` back-reference is explicitly validated against `/LocalPlayer` by `sub_10443DFD8`. The downstream Pawn/RootComponent/location suffix remains as recorded in §§98–103.
+
+### 104.4. GameplayStatics route remains independent
+
+The alternative route through `sub_103FA6050` is still valid as a separate static path: it resolves a World through `sub_1047A5700`, then searches world-owned/player-related collections and validates custom `/Game/PlayerController` candidates. `sub_1047A5700` obtains the World by invoking the WorldContextObject's virtual method at byte offset `0x190` (slot 50). The actual runtime WorldContextObject and the runtime instance of `LocalPlayerSaveGame` are both still to be located.
+
+### 104.5. Next bounded step
+
+Inspect the callers and metadata associated with `sub_103F85630` / `sub_103F85628` to determine how the `LocalPlayerSaveGame + 0x28` reference is populated, and inspect `sub_104189C14`, `sub_104189C20`, and `sub_104189CA8` plus their references to determine whether the `LocalPlayer + 0x30` field has recoverable reflected type metadata. If that does not expose a type, cross-check candidates loaded from `LocalPlayer + 0x30` against `/Game/PlayerController` in a separate static path. Do not use LLDB or create a new process dump for this step.
