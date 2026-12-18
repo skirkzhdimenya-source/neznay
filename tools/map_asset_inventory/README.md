@@ -52,3 +52,33 @@ Before starting another scan, check whether any of the 14 unresolved GUIDs alrea
     python3 CheckMissingKeys.py
 
 The helper prints only Keychain status and a short SHA-256 fingerprint. It does not print, copy, or save AES key bytes. The two older candidates that previously produced no new CUE4Parse mount still require a fresh successful mount before they can be published.
+
+## Probe the five current 1.0.0.33 main-map containers
+
+This is a bounded follow-up to the previous validated memory scan. It reuses the already existing `~/sp.multikey.core` and only the 64-MiB block(s) whose offsets were present in `/tmp/SilverPalace_MultiKeyScan.txt`. It never creates or overwrites a dump.
+
+Download and run the scanner:
+
+    cd ~/SilverPalaceMapInventory
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/ProbeCurrent33MapKeys.py" -o ProbeCurrent33MapKeys.py
+    python3 ProbeCurrent33MapKeys.py
+
+The scanner targets only the five current `Normal-1.0.0.33-001` map-split UTOCs. For aligned-memory candidates it requires the exact target GUID immediately before the 32-byte key, using the confirmed FGuid byte order, and also checks the encrypted Directory Index's first block. Hex/Base64 hits are marked as lacking adjacent-GUID evidence. Every candidate is only staged under a separate `SilverPalace-Candidate-IoStore-...` Keychain service; the normal active key services and `AES_Key.txt` are not modified.
+
+Outputs:
+- `/tmp/SilverPalace_Current33_MapKeyCandidates.tsv`: candidate manifest with fingerprints and Keychain service names, but no key bytes.
+- `/tmp/SilverPalace_Current33_MapKeyProbe.txt`: clipboard-ready readable report.
+
+### Validate candidates against the exact UTOC
+
+Only run this after the scanner created a non-empty candidate manifest:
+
+    mkdir -p ~/SilverPalaceMapInventory/key_validator
+    cd ~/SilverPalaceMapInventory/key_validator
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/key_validator/KeyValidator.csproj" -o KeyValidator.csproj
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/key_validator/Program.cs" -o Program.cs
+    dotnet run --project KeyValidator.csproj -- /tmp/SilverPalace_Current33_MapKeyCandidates.tsv
+
+The validator creates a fresh isolated CUE4Parse provider for each candidate and registers only its exact target UTOC. A candidate is confirmed only when it was initially unloaded, `SubmitKey` mounts at least one VFS, and the exact expected UTOC path appears in `MountedVfs`. Only a uniquely successful candidate is promoted to the normal macOS Keychain service `SilverPalace-IoStore-GUID`. Failed candidates are removed from the staging service. Ambiguous or runtime-error candidates are not promoted.
+
+The validator does **not** edit `AES_Key.txt`. Publish a mapping only after reviewing the report and rerunning the current inventory with the confirmed key.
