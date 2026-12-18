@@ -2344,3 +2344,22 @@ Fingerprint — короткий префикс SHA-256 candidate key, не са
 Следующий шаг — прочитать Summary и первые строки CSV, чтобы изучить реальные форматы путей WorldAsset, распределение по grid/DataLayers и координаты. По этим данным выбрать стратегию: загружать уникальные world assets, проверить их содержимое и найти gameplay actors/POI, либо сначала пройти отдельные LevelInstance/Trigger уровни. Пока не запускать массовую загрузку всех ~16,9 тыс. пакетов до проверки объёма уникальных путей и структуры.
 
 Память процесса не переснималась; AES-ключи повторно не искались.
+
+## 45. Сессия 39 — интерпретация World Partition Summary и выбор выборки ячеек
+
+Пользователь прислал полный файл `SilverPalace_WorldPartitionCells_Summary.txt`. Подтверждено:
+- Всего 16 871 typed runtime cells; 16 869 имеют WorldAssetPath и все 16 869 путей уникальны.
+- Все 16 871 имеют RuntimeCellData и Position; 0 ошибок.
+- Все WorldAssetPath находятся в `/Game/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/...` и заканчиваются на `.SP_OW_Main`, то есть это generated World Partition cell packages одной главной карты, а не 16 869 отдельных сюжетных карт.
+- Grid counts: MainGrid 5 974; Middle 3 497; Near 2 691; ProbeGINight 1 486; ProbeGI 1 486; HLOD0_64m_399m 1 083; ProjectionMask 270; SewerEntrance 102; HLOD1_256m_599m 98; AndLogicOperator 95; ProbeGIUnderground 52; FoliageLarge 37.
+- Примеры координат Position: (204800,41600,0), (32000,70400,0), (160000,76800,0); координаты сохранены как Unreal units (обычно сантиметры).
+- DataLayers присутствуют у части ячеек, значения пока в основном непрозрачные GUID-имена `DataLayer_<hex>`.
+
+Интерпретация с ограничением уверенности:
+- MainGrid/Middle/Near выглядят как обычные дистанционные сетки World Partition; их точное назначение требует проверки содержимого.
+- ProbeGI/ProbeGINight/ProbeGIUnderground и HLOD-сетки вероятно обслуживают освещение/LOD, поэтому пока вторичный приоритет.
+- SewerEntrance (102 cells) и AndLogicOperator (95 cells) — необычные отдельные именованные сетки; это кандидаты для первичной выборки, но названия сами по себе не доказывают назначение ячеек.
+
+Следующий шаг: read-only sample probe, который выберет небольшое равномерное количество ячеек из SewerEntrance, AndLogicOperator, MainGrid, Middle, Near и нескольких вторичных grid; через LevelStreaming.WorldAsset попробует открыть соответствующие UWorld package и выведет число exports, типы, имена actor-like/gameplay exports и ошибки. Не загружать все 16 869 пакетов до проверки выборки.
+
+Новый memory dump и повторный поиск AES-ключей не требуются.
