@@ -168,7 +168,7 @@ void DumpObject(UObject obj, int depth, HashSet<string> visited)
             var childCount = 0;
             foreach (var item in items)
             {
-                if (item.Tag is ObjectProperty arrayObject)
+                if (item is ObjectProperty arrayObject)
                 {
                     var index = arrayObject.Value;
                     var resolved = index.ResolvedObject;
