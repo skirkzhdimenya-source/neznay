@@ -4895,3 +4895,42 @@ The accessor `sub_103F82D88` is referenced by many metadata entries and is not i
 ### 109.4. Next bounded step
 
 Inspect `sub_103F83E1C` and the lazy UFunction accessor `sub_103F83630`. The immediate objective is to see how the extracted LocalPlayer is used to retrieve/create a LocalPlayerSaveGame and whether its `OwningPlayer +0x28) field is assigned there. Continue static analysis only; no LLDB attach and no new process dump.
+
+## 110. SaveGame helper receives the LocalPlayer extracted from PlayerController
+
+The user shared `SilverPalace_IDA_PlayerController10.txt`. This traces the `LoadOrCreateSaveGameForLocalPlayer` path one level further. No IDA renames were made.
+
+### 110.1. Argument flow into the SaveGame helper
+
+In `sub_103F83674`, the reflected `LocalPlayerController` argument is passed to `sub_10443DFD8`. That helper validates the object's qword at `+0x330` as Engine `/LocalPlayer` and returns the LocalPlayer pointer. The implementation then calls `sub_103F83E1C` with:
+- a pointer to the SaveGameClass argument,
+- the LocalPlayer returned from `sub_10443DFD8`,
+- the SlotName argument structure.
+
+This confirms the controller is used in this route to resolve the LocalPlayer; the next helper operates on the LocalPlayer, not directly on the controller.
+
+### 110.2. Behavior visible in sub_103F83E1C
+
+`sub_103F83E1C` rejects a null LocalPlayer, obtains the supplied SaveGameClass pointer, and verifies its class relationship against the registered Engine `/LocalPlayerSaveGame` class. It then invokes a virtual method on the LocalPlayer at vtable byte offset `+0x350` (slot 106), passes the result with the SlotName structure to `sub_103F84088`, and eventually delegates the main operation to `sub_103F8419C`.
+
+The exact semantic name of the LocalPlayer virtual method at `+0x350` is not established by this report. Do not assign a semantic name to it or to `sub_103F83E1C` yet. The code shown does not access `LocalPlayer +0x30`.
+
+### 110.3. OwningPlayer field remains separately confirmed
+
+The LocalPlayerSaveGame reflected metadata and instance initialization from §108 establish `OwningPlayer` at object offset `+0x28), typed as `/LocalPlayer`. This report does not yet show where `sub_103F8419C` assigns or uses that field. The getter/setter implementations `sub_103F85628` and `sub_103F85630` continue to read/write the qword at `SaveGame +0x28).
+
+### 110.4. Updated static chain
+
+```
+/Game/PlayerController +0x330 -> /LocalPlayer             [CONFIRMED type check]
+LocalPlayer -> passed to sub_103F83E1C                    [CONFIRMED call flow]
+LocalPlayer vtable +0x350 -> virtual method result        [CONFIRMED call; semantic unknown]
+LocalPlayerSaveGame +0x28 = OwningPlayer -> /LocalPlayer  [CONFIRMED reflected metadata]
+LocalPlayer +0x30 -> /Game/PlayerController               [UNCONFIRMED; keep HYPOTHESIS]
+```
+
+The already established coordinate suffix remains `PlayerController +0x2D0 -> Pawn +0x1A0 -> RootComponent +0x210`; it is a separate static path and does not by itself reveal a runtime instance.
+
+### 110.5. Next bounded step
+
+Inspect `sub_103F8419C` and `sub_103F84088), including their callers and any references to `sub_103F85630). Determine whether the SaveGame creation/load path assigns `OwningPlayer` and how it selects or validates the save slot. Continue static analysis only; no LLDB attach and no new process dump.
