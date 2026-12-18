@@ -714,3 +714,62 @@ Raw SHA-1 на диске не совпал с IndexHash ни у одного PA
 3. Получить точный список файлов .pak/.utoc/.ucas и размеров, чтобы не путать одноимённые форматы.
 4. Для трех UTOC с flags 0x08 выяснить, содержит ли их 34-байтовый DirectoryIndex хоть какие-нибудь имена ресурсов.
 5. Если global.utoc содержит ScriptObjects chunk, отдельно исследовать metadata/name map как потенциально незашифрованный способ получить имена native Unreal-классов. Это не заменяет поиск Lua-скриптов.
+
+
+## 16. Сессия 10 — подтверждение global ScriptObjects и классификация контейнеров
+
+### 16.1. Подтверждённый global chunk
+
+Вывод парсера пользователя для global.utoc:
+- Version = 7
+- ContainerFlags = 0x00
+- EntryCount = 1
+- единственный FIoChunkId: ID=0000000000000000, Index=0, Type=5 (ScriptObjects)
+- global.ucas размером 4 647 008 байт
+- global.utoc размером 1 055 байт
+
+Значение типа 5 = ScriptObjects подтверждается официальным enum Epic Games EIoChunkType:
+https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/EIoChunkType.
+
+Это подтверждает, что global.utoc содержит один chunk ScriptObjects. Это глобальные metadata нативных Unreal script objects, которые используются системой пакетов/импортов; это не равнозначно Lua source code. Описание структуры IoStore также отмечает, что global.utoc содержит ScriptObjects и в некоторых версиях global name map:
+https://reverseengineering.wiki/index.php/Format%3AUnreal_IoStore.
+
+### 16.2. Типы chunk в основных контейнерах
+
+- chapter0: 7 382 ExportBundleData, 150 BulkData, 1 911 MemoryMappedBulkData, 1 ContainerHeader.
+- extern: 29 919 ExportBundleData, 4 812 BulkData, 1 077 MemoryMappedBulkData, 1 ContainerHeader.
+- hugin: 2 292 ExportBundleData, 66 BulkData, 1 147 MemoryMappedBulkData, 1 ContainerHeader.
+- logicres: 25 513 ExportBundleData, 30 MemoryMappedBulkData, 1 ContainerHeader.
+- munin: 3 203 ExportBundleData, 209 BulkData, 1 325 MemoryMappedBulkData, 1 ContainerHeader.
+- project: 16 145 ExportBundleData, 134 BulkData, 1 ContainerHeader.
+- audioandmovie, tabledata, uijson: по одному ContainerHeader и больше никаких игровых chunk типов в их TOC.
+
+### 16.3. Важное уточнение по трём незашифрованным UTOC
+
+Контейнеры audioandmovie, tabledata и uijson имеют flags 0x08 (Indexed, но без Compressed/Encrypted), однако каждый содержит только один chunk типа ContainerHeader. Их .ucas имеют размер 64 байта. Это не похоже на отдельные незашифрованные IoStore-хранилища игровых ресурсов.
+
+При этом одноимённые .pak — самостоятельные файлы больших размеров:
+- audioandmovie PAK — 440 459 198 байт;
+- tabledata PAK — 104 139 406 байт;
+- uijson PAK — 6 603 733 байта.
+
+Следовательно, флаги 0x08 их UTOC нельзя переносить на одноимённые PAK. Содержимое PAK и IoStore — разные форматы. Эти три пары пока не дают очевидного незашифрованного пути к ресурсам.
+
+### 16.4. Текущий вывод
+
+- Наличие global ScriptObjects chunk подтверждено.
+- global.utoc не помечен как Encrypted; однако global.ucas может содержать сжатые блоки. Нужно распарсить offset/length и compression-block metadata перед извлечением/интерпретацией chunk.
+- Основные игровые контейнеры содержат большое число ExportBundleData/BulkData/MemoryMappedBulkData и имеют flags 0x0B.
+- Три маленьких IoStore UCAS с flags 0x08 содержат только ContainerHeader, а большие ресурсы в соответствующих именованных PAK не становятся открытыми из-за этого.
+- ScriptObjects — полезный путь для восстановления метаданных нативных Unreal-классов, но не замена Lua script extraction.
+
+### 16.5. Следующая проверка — разобрать global.utoc layout
+
+Для global.utoc нужно прочитать:
+1. заголовочные поля CompressionMethodNameCount (0x24), CompressionMethodNameLength (0x28), CompressionBlockSize (0x2C), TocChunkPerfectHashSeedsCount (0x54), TocChunksWithoutPerfectHashCount (0x60);
+2. один 12-байтовый FIoChunkId с offset 0x90;
+3. один 10-байтовый FIoOffsetAndLength сразу после ChunkIds. По актуальному описанию формата это две 5-байтовые величины в big-endian; дополнительно проверить, какой вариант даёт допустимый диапазон в global.ucas;
+4. массив CompressionBlocks с учётом counts из заголовка;
+5. имена compression methods и chunk meta.
+
+Цель — определить точный диапазон ScriptObjects внутри global.ucas и способ его блокового сжатия. Пока не объявлять chunk raw/plaintext только на основании ContainerFlags=0.
