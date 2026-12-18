@@ -1,77 +1,37 @@
-# Silver Palace map asset inventory
+# Silver Palace map and actor inventory helpers
 
-This utility reuses the known-good local CUE4Parse checkout and game profile `EGame.GAME_SilverPalace`. It does not modify game files and never prints AES key bytes.
+This directory contains read-only helpers for reviewing previously extracted Silver Palace data. The package inventory project is a historical first-pass tool; its active content root is pinned to one downloaded content directory. Do not use it as the next live-content scan without deliberately retargeting and validating that root.
 
-## Requirements
+## Review the existing World Partition actor inventory
 
-- The existing checkout at `~/CUE4Parse` (the tested source revision is `a7e32148`).
-- .NET SDK 11.
-- Current downloaded container directories and PlayCover `global.utoc/global.ucas`.
-- The local 342-key file used by the existing sptool: `/tmp/SilverPalace_AES_Key_All342.txt`.
+This is the current next step. It reuses the already generated actor CSV and does not reopen game containers, inspect the running process, or create a memory dump.
 
-## Build and run
+Expected input:
+- \`/tmp/SilverPalace_MainMiddleNear/Actors.csv\`
 
-Download these two files into `~/SilverPalaceMapInventory`, so the project reference resolves to the sibling `~/CUE4Parse` checkout:
+Download and run:
 
     mkdir -p ~/SilverPalaceMapInventory
     cd ~/SilverPalaceMapInventory
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/MapAssetInventory.csproj" -o MapAssetInventory.csproj
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/Program.cs" -o Program.cs
-    dotnet run --project MapAssetInventory.csproj -- /tmp/SilverPalace_AES_Key_All342.txt /tmp/SilverPalace_MapAssetInventory
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/ReviewActorInventory.py" -o ReviewActorInventory.py
+    python3 ReviewActorInventory.py /tmp/SilverPalace_MainMiddleNear
 
-The project uses the actual `Normal-1.0.0.33-001` folder as its active root, registers the global IoStore container, enumerates UTOCs from the downloaded Silver Palace tree and PlayCover bundle, and submits each exact GUID/key pair to CUE4Parse.
+Outputs are written to:
 
-## Outputs
+- \`/tmp/SilverPalace_MainMiddleNear/ReviewActors/ReviewActors_Report.txt\`
+- \`/tmp/SilverPalace_MainMiddleNear/ReviewActors/GameplayActorShortlist.csv\`
 
-- `Summary.txt`: mount status, remaining unloaded UTOC GUIDs, extension counts, and first candidate paths.
-- `MapVisualCandidates.csv`: map/minimap/atlas/tile/UI map name candidates.
-- `PuzzlePOICandidates.csv`: puzzle, POI, task-region, clue, treasure and related candidates.
-- `WorldLevelPackages.csv`: non-generated map UMAP packages.
-- `MountedContainers.csv`: container provenance, mount point, read order, key GUID, file count and encrypted-index metadata.
+The report is copied to the macOS clipboard when \`pbcopy\` is available. Paste the report into the chat for review.
 
-Candidate matching is intentionally broad and is not a classification of every result as a real map or puzzle. Duplicate paths across old and patched containers are retained with their container provenance so version precedence can be evaluated. No texture decoding or mass package loading is performed in this first pass.
+The helper detects columns from the CSV header and prints the detected mapping. If a column is not recognized, the full header is included in the report so the mapping can be corrected without rerunning the expensive archive extraction.
 
+Scores are only a triage aid. A high score is not proof that an actor is a puzzle or reward. Every candidate must be checked against its Blueprint class, source package, cell, component references, serialized transforms, and, where possible, live gameplay.
 
-## Review the existing candidate CSVs
+## Historical package inventory project
 
-After the first inventory run has created the CSVs, download the review helper and run it without rescanning the archives:
+- \`MapAssetInventory.csproj\` and \`Program.cs\` perform a broad CUE4Parse inventory pass.
+- \`ReviewCandidates.py\` ranks path/name candidates from that inventory.
+- \`CheckMissingKeys.py\` checks whether selected GUIDs already have entries in macOS Keychain without printing key bytes.
+- The current-map key-probe/capture helpers are retained for historical reproducibility only and are not part of the current workflow.
 
-    cd ~/SilverPalaceMapInventory
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/ReviewCandidates.py" -o ReviewCandidates.py
-    python3 ReviewCandidates.py /tmp/SilverPalace_MapAssetInventory
-
-It writes ranked, deduplicated shortlists and `Review_Summary.txt` into the inventory directory. The ranking is a triage aid, not proof that an asset is a map or a puzzle. Check the exact asset path and container provenance before extracting it.
-
-
-## Check the unresolved current-build AES GUIDs
-
-Before starting another scan, check whether any of the 14 unresolved GUIDs already have entries in macOS Keychain:
-
-    cd ~/SilverPalaceMapInventory
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/CheckMissingKeys.py" -o CheckMissingKeys.py
-    python3 CheckMissingKeys.py
-
-The helper prints only Keychain status and a short SHA-256 fingerprint. It does not print, copy, or save AES key bytes. The two older candidates that previously produced no new CUE4Parse mount still require a fresh successful mount before they can be published.
-
-## Historical 64-MiB probe — superseded
-
-The earlier limited probe searched one memory block from the retained `1.0.0.31` core. Its zero-match result does not test the five `1.0.0.33` map GUIDs. Do not run `ProbeCurrent33MapKeys.py` for current-build key discovery. Use the guarded fresh capture and metadata-gated full-dump steps below.
-## Fresh current-build core capture required before searching .33 map GUIDs
-
-The old `~/sp.multikey.core` was captured while the game was still on `1.0.0.31`. It must not be used to search for keys belonging to the five new `1.0.0.33` map-patch containers. The earlier no-candidate result from the old 64-MiB scan is not evidence that the .33 keys are absent.
-
-Capture a new core only after the current game is open in the 1.0.0.33 world and the process has open files from the exact `Normal-1.0.0.33-001` directory:
-
-    cd ~/SilverPalaceMapInventory
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/CaptureCurrent33Core.sh" -o CaptureCurrent33Core.sh
-    bash CaptureCurrent33Core.sh
-
-The capture script performs preflight checks before deleting the old core: exactly one game process must exist, the process must have visible open files under the .33 content root, LLDB must be available, and projected free disk space must be sufficient. It then uses LLDB `process save-core`, detaches, verifies that the output is a nonempty Mach-O file, fixes local file ownership/permissions, and writes `/tmp/SilverPalace_Current33_CoreCapture.txt` as evidence. If preflight fails, the old core is left intact.
-
-Only after the new core and metadata file exist may the targeted full-dump scanner be run:
-
-    cd ~/SilverPalaceMapInventory
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/ProbeCurrent33MapKeysFullDump.py" -o ProbeCurrent33MapKeysFullDump.py
-    .venv-map-probe/bin/python ProbeCurrent33MapKeysFullDump.py
-
-The scanner checks the capture metadata version, exact core path and byte size, and confirms that the capture metadata lists open files under the .33 content root. It then reads the new core sequentially and searches only the five target GUIDs. Any passing candidate still requires isolated CUE4Parse validation against the exact UTOC.
+Never print or commit AES key bytes. Record only GUID, container provenance, mount status, and non-secret fingerprints.
