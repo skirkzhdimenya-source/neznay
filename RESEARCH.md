@@ -4524,3 +4524,72 @@ The now-established static suffix is:
 `RootComponent + 0x210 -> 24-byte location result`.
 
 The missing portion remains the runtime path to the local PlayerController/Pawn instance.
+
+## 102. GetLocalPlayerController receiver is LocalPlayerSaveGame; GameplayStatics route narrowed
+
+The user shared the output of `/tmp/SilverPalace_IDA_PlayerController2.py`. This resolves the class context of `GetLocalPlayerController` and provides the first substantial control-flow view of the GameplayStatics helper. No IDA renames were made.
+
+### 102.1. The `GetLocalPlayerController` UFunction belongs to `LocalPlayerSaveGame`
+
+Evidence from the class initializer at `0x103F83BE8`:
+
+- It registers the class name `LocalPlayerSaveGame` using `sub_1012849E4`, with parent-class initializer `sub_103F82B58` (which registers `SaveGame`).
+- After class registration, it calls `sub_10128F6A4` with `off_10BB82D50` and count `0x10`, registering the class's function table.
+- That function table includes `GetLocalPlayerController` at `0x10BB82D90`, paired with exec wrapper `sub_103F8331C` at `0x103F8331C`. The same table contains local-save-game operations such as `AsyncSaveGameToSlotForLocalPlayer`, `LoadOrCreateSaveGameForLocalPlayer`, `GetPlatformUserId`, and `GetPlatformUserIndex`.
+- The adjacent metadata/accessor records at `0x10BB82530`–`0x10BB82720` and `0x10BB83040`–`0x10BB83100` contain the same reflected function names and matching wrapper/accessor pointers.
+
+Therefore the receiver passed in `X0` to `sub_103F8331C` is an instance of `LocalPlayerSaveGame` (or a class derived from it), not evidence of a `ULocalPlayer` receiver. This corrects the unresolved receiver-type note in §101.2.
+
+The wrapper itself calls the receiver's vtable function at byte offset `0x2D0` (slot 90), then returns that call's result. The reflected method name suggests that result is intended to be a local PlayerController pointer, but the actual virtual implementation and runtime receiver instance have not yet been identified. Do not treat this as a direct `ULocalPlayer -> PlayerController` field path.
+
+### 102.2. The LocalPlayerSaveGame class metadata helpers
+
+- `sub_103F82B58` registers the base `SaveGame` class; it is separate from the `LocalPlayerSaveGame` class initializer.
+- `sub_103F83D5C` is the class instance-initialization callback passed while registering `LocalPlayerSaveGame`; it calls `sub_101416798`, installs `off_10BB831B8` into the instance's first qword, and initializes several fields.
+- `sub_103F83D9C` returns zero.
+- `sub_103F82D88` lazily initializes and returns `qword_10D56E120` using `off_10BB83168`. It is referenced by many metadata records in this region. Its precise metadata role is not needed to establish the owning class, so it remains unnamed.
+- No additional IDA function renames should be made from these observations alone.
+
+### 102.3. GameplayStatics GetPlayerController route
+
+The reflected GameplayStatics-like table at `0x10BB97A90` associates `GetPlayerController` with wrapper `sub_103FA5F84`. That wrapper extracts two arguments and passes them to `sub_103FA6050`:
+
+1. WorldContextObject (pointer)
+2. PlayerIndex (32-bit integer)
+
+The helper `sub_103FA6050` begins by calling:
+
+```
+sub_1047A5700(qword_10D57B620, WorldContextObject, 1)
+```
+
+It then walks controller/player-related arrays and checks candidate objects. The current report truncates the decompiler output after 85 lines, so the complete selection logic and the exact role of `sub_1047A5700` still need inspection.
+
+This makes GameplayStatics the more direct static route to investigate: identify a valid world-context object, then pass player index zero to the helper. The runtime world-context pointer is still unknown.
+
+### 102.4. Independent PlayerController-to-Character cross-check
+
+The `GetPlayerCharacter` wrapper `sub_103FA5DDC` calls the same `sub_103FA6050` helper. When a controller is returned, it reads the qword at controller offset `+0x2D0`, then validates that object against a class returned by `sub_103C8B228` before returning it.
+
+This independently supports the relationship already observed in §101.1:
+
+`PlayerController + 0x2D0 -> Pawn/Character pointer`
+
+The exact class represented by `sub_103C8B228` should be confirmed before assigning it a narrower class name. This remains a build-specific static offset, not a live-object read.
+
+### 102.5. Updated object chain and next bounded step
+
+Current static suffix for this binary:
+
+```
+PlayerController + 0x2D0 -> Pawn
+Pawn + 0x1A0 -> RootComponent
+RootComponent + 0x210 -> 24-byte location result
+```
+
+The two candidate routes to a PlayerController are now distinguished:
+
+- `LocalPlayerSaveGame -> virtual slot 90 -> GetLocalPlayerController result`: reflected receiver class is known, but locating a live LocalPlayerSaveGame instance and resolving the virtual implementation remain open.
+- `WorldContextObject + PlayerIndex -> GameplayStatics helper sub_103FA6050 -> PlayerController`: likely the more direct route, but the world-context object and complete helper logic remain open.
+
+Next inspect the complete decompilation/disassembly of `sub_103FA6050`, plus `sub_1047A5700` and the candidate-object helpers `sub_1044669C8` and `sub_10443DFD8`. Do not assume the runtime world context or rename these helpers until their data flow is established.
