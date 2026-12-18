@@ -801,3 +801,57 @@ FIoChunkId — 12 байт: uint64 ID, uint16 Index, byte Padding, byte Type. В
 ### 17.3. Следующая задача
 
 Для global.utoc распарсить header fields, единственный 12-byte ChunkId, 10-byte offset/length pair, counts perfect-hash arrays, compressed block records and compression method names. Сопоставить диапазон chunk с размером global.ucas. Пока не извлекать данные и не считать их готовым Lua source; цель — определить формат и расположение ScriptObjects chunk.
+
+
+## 18. Сессия 12 — ScriptObjects chunk можно читать напрямую
+
+### 18.1. Разобранный диапазон
+
+По выводу пользователя для global.utoc:
+- ContainerFlags = 0x00: флаг Encrypted не установлен.
+- EntryCount = 1, единственный chunk type = 5 (ScriptObjects).
+- ChunkOffset = 0.
+- ChunkLength = 4 646 998 байт (0x46E856).
+- global.ucas physical size = 4 647 008 байт.
+- После chunk range остаётся 10 байт, не включённых в ChunkOffset/Length. Их назначение пока неизвестно; не добавлять эти байты к chunk без проверки формата.
+
+### 18.2. Блоки данных
+
+- CompressionBlockSize = 65 536 (0x10000).
+- CompressedBlockCount = 71.
+- CompressionMethodNameCount = 0.
+- Все 71 CompressionMethodIndex равны 0.
+- Во всех блоках CompressedSize совпадает с UncompressedSize.
+- Сумма размеров блоков равна 4 646 998 байтам.
+- Максимальный конец блока по UCAS offset равен 4 646 998, то есть соответствует концу ScriptObjects chunk.
+
+По формату IoStore compression method index 0 означает None; пользовательский вывод подтверждает отсутствие сжатия, так как размеры каждого блока совпадают. Поэтому именно этот global ScriptObjects chunk не требует Oodle-декомпрессии. Поскольку ContainerFlags не содержит Encrypted, этот chunk также не помечен как AES-зашифрованный.
+
+Источники:
+- https://reverseengineering.wiki/index.php/Format%3AUnreal_IoStore
+- https://github.com/r6e/paksmith/blob/main/docs/formats/container/iostore-ucas.md
+- https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/UE4/IO/IoStoreReader.cs
+
+### 18.3. Вывод
+
+**Для чтения global ScriptObjects AES-ключ не требуется.** По заголовку контейнера и блочным записям можно напрямую собрать диапазон [0, 4 646 998) из global.ucas. Это относится только к global ScriptObjects; основные игровые IoStore-контейнеры с ContainerFlags 0x0B по-прежнему зашифрованы и сжаты.
+
+### 18.4. Структура ScriptObjects по reference parser
+
+Пример UnrealPakViewer читает ScriptObjects chunk так:
+1. Вызывает LoadNameBatch для восстановления GlobalNameMap.
+2. Читает int32 NumScriptObjects.
+3. Следом обрабатывает массив FScriptObjectEntry.
+4. Для каждой записи использует GlobalIndex, Mapped name и OuterIndex; затем строит полное имя через outer chain.
+
+Источник: https://github.com/jashking/UnrealPakViewer/blob/master/PakAnalyzer/Private/IoStoreAnalyzer.cpp (InitializeScriptObjects, строки около 2530-2614). Epic описывает поля FScriptObjectEntry: GlobalIndex, OuterIndex, CDOClassIndex, ObjectName/Mapped:
+https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/FScriptObjectEntry.
+
+Это reference implementation для структуры формата; конкретные размеры/версии сериализации Silver Palace нужно проверить по фактическим данным.
+
+### 18.5. Следующее действие
+
+1. Собрать ScriptObjects chunk в отдельный временный файл, не меняя оригинальные global.utoc/global.ucas.
+2. Вывести первые 256 байт, размер и SHA-256 извлечённого файла.
+3. Извлечь printable ASCII и UTF-16LE строки как предварительный просмотр name batch; не трактовать это как полный парсинг.
+4. По результату определить сериализацию LoadNameBatch и затем корректно разобрать NumScriptObjects и FScriptObjectEntry, проверяя границы и количество записей.
