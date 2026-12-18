@@ -44,6 +44,7 @@ The focused CUE4Parse probe loads only that cell package after mounting the inst
 
 Run from the existing `~/SilverPalaceMapInventory` folder:
 
+    cd ~/SilverPalaceMapInventory
     mkdir -p chest_probe
     cd chest_probe
     curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/ChestProbe.csproj" -o ChestProbe.csproj
