@@ -3989,8 +3989,8 @@ It also initializes 256 shard-like structures, each on a `0x100`-byte stride wit
 
 | Address | Current symbol | Proposed label | Status and evidence |
 |---|---|---|---|
-| `0x101182B5C` | `sub_101182B5C` | `NameRegistry_Init` | High confidence for initialization: creates 256 shard structures and seeds built-in name IDs. Stock UE FNamePool identity remains a hypothesis. |
-| `0x10118438C` | `sub_10118438C` | `NameRegistry_FindOrAdd` | High confidence: hash, shard lock, lookup/compare, insert-on-miss, resize, return existing/new ID. |
+| `0x101182B5C` | `sub_101182B5C` | `HYP_NameRegistry_Init` | High confidence for initialization: creates 256 shard structures and seeds built-in name IDs. Stock UE FNamePool identity remains a hypothesis. |
+| `0x10118438C` | `sub_10118438C` | `HYP_NameRegistry_FindOrAdd` | High confidence: hash, shard lock, lookup/compare, insert-on-miss, resize, return existing/new ID. |
 | `0x1011822D8` | `sub_1011822D8` | `HYP_NameRegistry_HashMode0` | Hypothesis from call site: one of two hash/metadata generation paths selected by bit 32 of argument 3. Exact algorithm and mode meaning unknown. |
 | `0x101182984` | `sub_101182984` | `HYP_NameRegistry_HashMode1` | Hypothesis from call site: alternate hash/metadata generation path selected by bit 32 of argument 3. Exact algorithm and mode meaning unknown. |
 | `0x10118D4AC` | `sub_10118D4AC` | `HYP_NameRegistry_AppendString` | Hypothesis from call site: called only on insert path and returns packed storage metadata. Exact page/chunk layout unknown. |
@@ -4000,8 +4000,30 @@ It also initializes 256 shard-like structures, each on a `0x100`-byte stride wit
 
 ### 88.4. IDA naming policy
 
-Apply the two high-confidence names `NameRegistry_Init` and `NameRegistry_FindOrAdd` now, with repeatable/non-repeatable function comments that explain the evidence and explicitly state that stock UE5 `FNamePool` equivalence is unconfirmed. Keep the helper candidates marked with `HYP_` until each implementation is inspected. Every future rename must be recorded here with old name, new name, EA, evidence, and confidence. Avoid global mass-renaming based solely on nearby string names.
+The user clarified that every unconfirmed semantic name must carry the literal `HYP_` prefix in the actual IDA function name, not merely in this journal. Therefore the two candidate names below must also retain `HYP_` until the subsystem identity and exact function role are sufficiently confirmed. Every future rename must be recorded here with old name, new name, EA, evidence, and confidence. Do not remove `HYP_` based only on a plausible call-site interpretation. Avoid global mass-renaming based solely on nearby string names.
 
 ### 88.5. Next bounded step
 
 Inspect the six helper candidates `sub_1011822D8`, `sub_101182984`, `sub_10118D4AC`, `sub_10118A944`, `sub_100FB2270`, and `sub_100FB22D0`. Use their decompilation and disassembly to confirm or reject the `HYP_` names. Preserve the existing GUI database and do not rerun auto-analysis or reconnect to the live process. No process memory was read or written during this analysis.
+
+
+## 89. Explicit HYP_ prefix in actual IDA function names
+
+The user clarified the required convention: when renaming a function whose purpose is not yet confirmed, the function's actual name in IDA itself must include the literal `HYP_` prefix. A separate hypothesis note in `RESEARCH.md` is not sufficient.
+
+### 89.1. Candidate renames for the current name-registry analysis
+
+| EA | Current IDA name | Proposed IDA name | Evidence | Confidence / caveat |
+|---|---|---|---|---|
+| `0x101182B5C` | `sub_101182B5C` | `HYP_NameRegistry_Init` | Initializes 256 shard-like slots and repeatedly calls the name insertion/lookup helper to seed built-in IDs such as `VectorProperty`, `RotatorProperty`, `TheWorld`, and `MoveActor`. | High confidence in the initializer role; exact identity as the stock UE5 FNamePool/global name subsystem remains unconfirmed. Keep `HYP_`. |
+| `0x10118438C` | `sub_10118438C` | `HYP_NameRegistry_FindOrAdd` | Uses hash/metadata helpers, takes a shard rwlock, probes a table, compares stored names, inserts on miss, increments count, and triggers growth near 90% load. | High confidence in find-or-add behavior; exact class/subsystem identity remains unconfirmed. Keep `HYP_`. |
+
+### 89.2. Rules going forward
+
+- Every unconfirmed semantic rename in IDA starts with `HYP_`, for example `HYP_NameRegistry_FindOrAdd`.
+- Do not use a bare semantic name until evidence confirms the exact role; high confidence alone does not remove the prefix.
+- Rename only functions whose behavior has enough direct evidence. Leave unresolved helpers as their original `sub_...` names until inspected; later use `HYP_` when assigning a tentative role.
+- For each rename, record the EA, previous name, new name, concrete evidence, and confidence in this journal.
+- Remove `HYP_` only after subsequent analysis confirms the function's role; record why the hypothesis was promoted.
+
+This section supersedes any earlier instruction to use unprefixed semantic names for the two current candidates.
