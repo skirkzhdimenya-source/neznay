@@ -6459,3 +6459,31 @@ The README now instructs the user to capture the current .33 process first. The 
 Next step: open the current .33 game, enter the open world and allow it to finish loading, then run `CaptureCurrent33Core.sh`. Do not run any old-dump scan.
 
 No new core has been captured by the assistant. The user must run the local capture script. No AES values were added to `AES_Key.txt`.
+
+## 150. Live process audit: current .33 map patch containers are not visibly open
+
+The user ran a complete read-only process audit for PID `32023` (SilverPalaceClient).
+
+Observed:
+- Process executable is the PlayCover-installed `SilverPalaceClient`.
+- 97 open package-container files were reported.
+- Open `Normal-` content roots range from `Normal-1.0.0.1-001` through `Normal-1.0.0.20-001`.
+- Open main-world map UCAS files come from versions `1.0.0.1`, `1.0.0.10`, `1.0.0.11`, and `1.0.0.17`.
+- No open files are reported under `Normal-1.0.0.33-001`.
+- The VM map shows mapped PlayCover `pakchunk0-project-iosclient.pak` and memory-backed files, but no mappings for the five current .33 map split UTOCs/UCAS files.
+- The five current .33 map split file groups do exist on disk. Their UTOCs are 454–886 bytes; their UCAS files are 168,864–253,856 bytes; their PAK stubs are 365 bytes.
+- The recent-log grep returned no lines for version 1.0.0.33, the five map names, IoStore or Pak mount records.
+
+Interpretation:
+- This does not prove that the game client binary itself is .31. The process executable path alone does not disclose its content version.
+- It does show that the current process is not visibly holding any of the five .33 map UCAS files open, while it has older main-map UCAS files open.
+- Therefore the previous capture preflight's "open file under .33 directory" test was correctly conservative, but too simplistic to distinguish "not currently opened" from "data already read and closed." However the current audit also lacks independent evidence that the five .33 map keys have been loaded into memory.
+- A fresh core from the current PID may still be useful, but it is not yet demonstrated that the target .33 map keys are resident. Do not equate current UI version with target-container mount state.
+
+Next diagnostic:
+1. Check the process start time for PID 32023 and compare it with when the current .33 content was installed/downloaded.
+2. Confirm whether the game process was launched/relaunched after the .33 update. If not, a normal game restart is the safest way to force the process to initialize from current on-disk content.
+3. After relaunch, enter the open world and repeat only the targeted `lsof` check for the five map UCAS files. Do not delete the old core or capture a new one until the process provenance is understood.
+4. If the files still do not appear open, investigate game asset-container mount state by other means before creating a replacement core.
+
+The old 1.0.0.31 core remains intact. No new core has been captured, and no AES mappings were changed.
