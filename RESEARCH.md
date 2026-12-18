@@ -5108,3 +5108,32 @@ WorldContextObject
 ```
 
 The remaining gap is identifying a reliable WorldContextObject source and, ultimately, obtaining a live object pointer without disrupting the game. Next inspect the small caller `sub_10506FD98` together with `sub_103CECAA8` and `sub_103CED360`; determine the class/role of its context field at `+0xB8` and whether the fallback helper returns the current World or another WorldContext-capable object. Do not branch back into SaveGame analysis. Continue static analysis; no LLDB attach and no new process dump.
+
+
+## 115. Gameplay fallback resolves a WorldContext-capable object from owner fields
+
+The user shared `SilverPalace_IDA_WorldContext3.txt`. This report identifies the fallback used by `sub_10506FD98` when its direct context field at `+0xB8` is null. No IDA renames were made.
+
+### 115.1. Small gameplay caller prefers its direct context field
+
+`sub_10506FD98(this)` first calls `sub_103CED360(this)`, then reads `this +0xB8`. If non-null, that pointer is passed to `sub_103FA6050(context, 0)`. If null, it calls `sub_103CECAA8(this)` and passes the returned pointer with PlayerIndex 0. When a PlayerController is returned, the caller dispatches a virtual method on `this` at vtable byte offset `+0x528), with the controller as an argument.
+
+This confirms a real gameplay-code path that uses either a direct stored context or a fallback context to obtain PlayerController index 0. It does not by itself establish the class of `this` or the exact semantics of the virtual method at `+0x528`.
+
+### 115.2. Fallback helper has two candidate sources
+
+`sub_103CECAA8(this)` first reads `this +0xB0`. If that pointer is non-null and its flags DWORD at `+0x8` do not contain bit `0x10`, the helper passes it to `sub_103A58CAC`. If that call returns non-null, the returned pointer is returned immediately.
+
+If the first route fails, the helper reads `this +0x20`. A non-null candidate is accepted only when its class metadata inheritance chain (reached through candidate `+0x10`) contains the class returned by `sub_104828FD0`. On successful validation, the candidate at `this +0x20` is returned; otherwise null is returned.
+
+Thus `sub_103CECAA8` is a fallback object/context resolver with two paths. The current report does not yet prove that either stored field is itself a raw UWorld pointer, nor does it decode the semantic role of the two helper functions. Do not assign a World/UWorld field name or remove `HYP_` from any future tentative names on this evidence alone.
+
+### 115.3. Initialization helper is not the context source
+
+`sub_103CED360(this)` checks flags in metadata reached through `this +0x10`. When the masked flags do not equal `0x80`, it calls a virtual method on `this` at byte offset `+0x270`, passing a value returned by `sub_1013F0804` and a zero third argument. It then sets bit `0x20000000` in the qword at `this +0x94`.
+
+The function is widely reused (58 code call sites in the report) and appears in common object/method setup paths. Its implementation does not read or return a WorldContextObject. Its exact high-level role remains unresolved and should not be conflated with `sub_103CECAA8`.
+
+### 115.4. Next bounded step
+
+Inspect `sub_103A58CAC` and `sub_104828FD0` directly: disassembly, pseudocode, strings/class registrations referenced by each, and a bounded sample of their callers. Determine whether the first path extracts a World/context from the `+0xB0` candidate and identify the class registered by the second path. Continue static analysis; do not attach LLDB or create a new process dump. Keep the coordinate investigation on the WorldContext -> PlayerController -> Character -> RootComponent path.
