@@ -5829,3 +5829,59 @@ Xref contexts показывают, что несколько функций з�
 Goal: determine how to retrieve an existing context from `GameEngine + 0xFD0`, and which field resolves to the current UWorld. Do not treat calls to the create helper as a live lookup.
 
 Новый core не создавался. Присланный результат получен из статической IDA database/decompiler; live attach и изменение памяти игры не выполнялись.
+
+## 134. Registered World Context in core directly links GameInstance and active SP_OW_Main UWorld
+
+### 134.1. GameEngine context array header
+
+Пользователь запустил read-only `sp_core_worldcontexts.py` через LLDB, открыв существующий core `/Users/denisrazuvaev/sp.multikey.core`. Подтверждено:
+- GameEngine runtime pointer: `0x7885AA410`.
+- `GameEngine + 0xFD0` → context array data `0x78DDEA350`.
+- `GameEngine + 0xFD8` → Num = 1.
+- `GameEngine + 0xFDC` → Max = 4.
+- `GameEngine + 0xFE0` → ID/counter = 1.
+
+Эти значения совпадают с точным layout, который виден в constructor/create helper decompilation в §133: array data pointer, Num, capacity, отдельный counter.
+
+### 134.2. The only registered World Context object
+
+Единственный array element:
+- Context pointer: `0x788685B10`.
+- First byte `+0x00` = 1 (WorldType-like byte; конкретное enum name/value interpretation пока не требуется для позиции).
+- Qword `+0xA0` = `0x10009E976` (opaque context handle/identifier, не считать pointer).
+- Qword `+0x208` → `BP_SPLuaGameInstanceDev_C` `0x79299D690`.
+- Qword `+0x2C0` → `UWorld SP_OW_Main` `0x7872FC010`.
+- Internal 16-byte entries TArray at `+0x210/+0x218` is empty: data pointer 0, Num 0, Max 0.
+
+Это direct pointer evidence from the core: `GameEngine → context array → context object → GameInstance and UWorld`.
+
+### 134.3. End-to-end chain now observed in one snapshot
+
+С учётом ранее зафиксированных §§129–131, один coherent runtime snapshot подтверждает цепочку:
+
+`qword_10D57B620` (global GameEngine pointer slot)
+→ `GameEngine` object
+→ `GameEngine + 0xFD0` World Context array (`Num=1`)
+→ `WorldContext[0]` `0x788685B10`
+→ `WorldContext + 0x208` `BP_SPLuaGameInstanceDev_C`
+→ `GameInstance + 0x38` LocalPlayer array (`Num=1`)
+→ `LocalPlayer + 0x30` `SPPlayerController`
+→ `PlayerController + 0x2D0` `SPCharacter_Munin_1001`
+→ `Pawn + 0x1A0` `CollisionCylinder` RootComponent
+→ `RootComponent + 0x210` 24-byte location vector, interpreted as three doubles.
+
+The same World Context object independently points at `SP_OW_Main` via `+0x2C0`, and the controller Outer/PersistentLevel chain was already shown to lead to that same UWorld. This closes the world-context linkage for the captured snapshot.
+
+### 134.4. Limits
+
+- All pointers and fields above are from the existing core snapshot, not current live process memory.
+- Context `+0x208` and `+0x2C0` semantics are strongly supported by exact pointers to the known GameInstance and UWorld; do not generalize every field offset to all engine versions without checking.
+- The context's `+0x210/+0x218` array is empty in this snapshot; do not confuse it with the GameEngine-owned World Context pointer array at `GameEngine + 0xFD0`.
+- The qword at `WorldContext + 0xA0` is opaque; its numeric value resembles neither a mapped pointer nor a known UObject and must not be dereferenced.
+- No live coordinate reader or HUD has been implemented yet.
+
+### 134.5. Next step
+
+Stop investigating how to reach UWorld: the snapshot chain is now complete. Shift effort to the live-read method. First inspect PlayCover process launch/runtime details and available read permissions without attaching, dumping, injecting, modifying the target process, or changing SIP/code-signing settings. If OS permissions make passive memory reading unavailable, explain the blocker before proposing any intrusive alternative. In parallel, prepare a minimal reusable pointer-chain specification based on the verified offsets above, but never reuse the old core's heap addresses in a new process; only the static global slot/offsets can be relocated using the current image slide and validated again.
+
+Новый core не создавался; LLDB был использован только offline на уже существующем core.
