@@ -172,7 +172,7 @@ void DumpImport(IoPackage package, GameFile sourceFile, int rawIndex, string pro
         {
             if (sourceFile is not FIoStoreEntry sourceIoEntry)
             {
-                Add("    SourceContainer=(chosen file is not an FIoStoreEntry: " + sourceFile.GetType().Name + ")");
+                Add("    SourceContainer=(source file is not an FIoStoreEntry: " + sourceFile.GetType().Name + ")");
             }
             else
             {
