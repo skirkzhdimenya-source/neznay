@@ -4438,3 +4438,21 @@ Inspect reflected metadata records and their exec-wrapper pointers for:
 - `GetLocalPlayerController` (`0x10A2D08AD`)
 
 Decompile the wrapper candidates and compare them with class metadata to establish how to reach a PlayerController/Pawn. The current coordinate chain is a verified static accessor route, but the live local-player object pointer remains the missing link.
+
+
+## 100. Confirmed IDA names for Actor RootComponent and location exec wrappers
+
+The user executed the rename script in the already-open IDA database and pasted back both resulting names. This confirms the names in IDA's current database:
+
+- `0x103A6E830`: `sub_103A6E830` -> `HYP_Actor_ExecK2_GetRootComponent`
+- `0x103A6E4F0`: `sub_103A6E4F0` -> `HYP_Actor_ExecK2_GetActorLocation`
+
+These names deliberately retain `HYP_`. The confirmed behavior is the wrapper-level data flow:
+- Actor offset `+0x1A0) is read and returned as the RootComponent pointer by the function registered under `K2_GetRootComponent`.
+- The function registered under `K2_GetActorLocation` reads 24 bytes from RootComponent-relative offset `+0x210) (split as a 16-byte and an 8-byte load) into the output buffer, or emits a default vector when RootComponent is null.
+
+The exact universal UE source/API identity and the live local-player object are not established. These offsets are specific to the analyzed Silver Palace binary/build.
+
+### Next investigation
+
+Use reflection metadata records to trace `GetPlayerController`, `K2_GetPawn`, and `GetLocalPlayerController`. For each string, enumerate its data xrefs, inspect the adjacent metadata qwords, resolve any pointers into executable functions, and decompile only those wrapper candidates. The desired object chain remains `ULocalPlayer -> APlayerController -> Pawn/Character -> Actor`, after which the already identified static RootComponent/location wrappers may be applied.
