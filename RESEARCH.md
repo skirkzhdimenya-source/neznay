@@ -4180,3 +4180,53 @@ Re-run a focused IDAPython report that:
 4. saves the complete report under `/tmp` and copies a compact, bounded summary to the clipboard.
 
 Only after seeing that body and the actual data-reference records should any `HYP_` rename be proposed. The investigation remains focused on `UWorld -> ULocalPlayer -> APlayerController -> Pawn/Character -> RootComponent -> FVector location`.
+
+
+## 94. RootComponent is actually resolved and read from an Actor-like object
+
+The user ran `/tmp/SilverPalace_IDA_RootComponent4.py` against the existing IDA database. This materially strengthens the RootComponent lead. No IDA renames have been made yet.
+
+### 94.1. `sub_1036244BC` is a reflected-field lookup helper
+
+Observed pseudocode:
+- It rejects a null name argument.
+- Calls `sub_1036795AC(&v9, a1)` to initialize a field traversal over the supplied class/struct.
+- Traverses a linked chain using the field's `+24` link.
+- Compares `*(_QWORD *)(result + 32)` against the requested name value.
+- Applies property/field flag filters.
+- On exhaustion, follows the owning struct's parent/super through a virtual method at vtable offset `720`, then continues searching the parent.
+
+Interpretation:
+- This is strong evidence for a generic inherited reflected-field lookup by FName, not a game-specific RootComponent getter.
+- Candidate rename: `HYP_UStruct_FindFieldByName` at `0x1036244BC`. Keep `HYP_` until independently confirmed against class layouts/source-level semantics. Do not apply a rename without the user's run of an IDAPython rename script.
+
+### 94.2. `sub_1047B04C4` does read the RootComponent property value
+
+Observed in the user-provided decompilation:
+- The function first validates the passed object/class against the Actor type returned by `sub_103A72250`.
+- When `*(_BYTE *)(a3 + 4) == 1`, it forms a name for the literal `RootComponent` using `sub_101185C68`.
+- It calls `sub_1036244BC` with the object's class (`v5`) and that name, receiving a reflected field/property pointer `v112`.
+- It then invokes the virtual method at byte offset `448` (vtable slot 56) on that field/property, passing the object `a2` and zero; the returned value is `v113`.
+- The returned value is checked against the `SceneComponent` class from `sub_103A1D164`, using its UObject class/super chain.
+
+Interpretation:
+- This is not a direct coordinate getter and the entire 4.7 KB function appears to be a larger object/property-processing routine.
+- However, it contains a concrete conditional path that resolves the reflected `RootComponent` field on an Actor-like object's class and reads its value, then checks that the result is a SceneComponent. This is a genuine live-object property access pattern and is directly relevant to the desired player chain.
+- It may provide a route to recover the RootComponent property metadata and its `Offset_Internal`, or identify the property-value virtual method. It is not yet proven that the object passed as `a2` is the local player Actor.
+
+### 94.3. Caller evidence indicates generic object operations, not player-specific code
+
+The nine callers include several routines that initialize option/flag records via `sub_1047B0484` and `sub_1047B04B0`, then call `sub_1047B04C4` with object pairs. Several callers subsequently copy object fields or arrays, and one caller invokes another virtual operation. This supports classifying `sub_1047B04C4` as a general object/property comparison, copy, or processing routine with special Actor/RootComponent handling, rather than a dedicated player-position routine.
+
+Confidence:
+- `sub_1036244BC` inherited reflected-field lookup by name: high.
+- `sub_1047B04C4` reads an Actor-like object's RootComponent value on a gated path: high.
+- Exact high-level purpose of `sub_1047B04C4`: unconfirmed.
+- Identity of the object `a2` as the local player's Actor: unconfirmed.
+- Virtual method at property vtable slot 56: unconfirmed.
+
+### 94.4. Next bounded step
+
+Inspect the property virtual call at `0x1047B04C4` (vtable byte offset `448`, slot `56`) and identify whether it is an object-property value getter. Inspect the helper `sub_1036795AC` and the property metadata layout, especially the field/property member holding the value offset (likely an `Offset_Internal`-like field, but do not assume its location). Also inspect the nearby call setup and data flow for `v112`/ `v113`.
+
+The practical target is to recover a robust static way to identify the RootComponent property's field offset, then continue from a verified Actor/Pawn instance to its SceneComponent and world location. Do not infer the player's identity from this function alone.
