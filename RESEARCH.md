@@ -5263,3 +5263,32 @@ The same routine obtains `GameplayStatics_GetPlayerController_Lookup(context, 0)
 ### 119.5. Next bounded step
 
 Inspect `sub_10767735C`, `sub_105D87AFC`, and the relevant tail of `sub_1067ED750` to determine the exact source and type of the object stored at `this+0x1F8`, and whether the `+0x1A0/+0x210` access is its RootComponent location. Also inspect `sub_1048373D0` before assigning meaning to the Level `+0xC0` field. Continue static analysis toward live PlayerController/Character pointers; do not switch to party-switch internals, do not claim runtime coordinates are known, and do not attach LLDB or create another process dump.
+
+
+## 120. Coordinate copy is confirmed, but the selected object is not yet proven to be the active player
+
+### 120.1. sub_10767735C is a multi-branch object selector
+
+The IDA pseudocode for `sub_10767735C` shows it writes an object pointer through its X8 output parameter. It first examines a chain rooted at `owner+0xA8` and a table at a nested object around `+0x140`; a matching table entry can select an object via `owner+0x128 -> +0x40`. Otherwise it examines `owner+0x130`, calls `sub_1076A7454`, validates/converts the result through `sub_105D87AFC`, and may select an object through `owner+0xC0 -> +0x30`. In the general fallback it writes the candidate pointer itself. The precise meaning of these fields and table entries remains unresolved. Do not name this helper as a player-character getter.
+
+### 120.2. sub_105D87AFC performs a class validation/conversion
+
+`sub_105D87AFC` obtains class metadata via `sub_10504A520`, calls `sub_10506B0CC`, checks the returned object's class hierarchy against the requested metadata, then calls `sub_105F91C8C` and `sub_10506B290`. This is consistent with a checked class conversion/cast, rather than a raw pointer dereference. The exact target class returned by `sub_105F91C8C` and the semantics of the conversion are not yet identified.
+
+### 120.3. Direct 24-byte location copy in sub_1067ED750
+
+The path is confirmed at instruction level:
+- `this+0x1F8` is loaded as a candidate object pointer.
+- The code loads `candidate+0x1A0`.
+- If non-null, it reads `QWORD/DWORD-sized data` from the 24-byte region beginning at `root+0x210`: `LDR Q1, [root+0x210]` and `LDR D0, [root+0x220]`.
+- It then stores those 24 bytes in the owning structure at `this+0x138` and `this+0x148`.
+
+This matches the previously established RootComponent location layout and proves this code copies a location-like 24-byte vector. It does not prove that the candidate object is the currently controlled Pawn. The routine also appears in a function-table neighborhood containing the string `USpInputAssist`; investigate the owning class before treating this as the authoritative player-coordinate source.
+
+### 120.4. sub_1048373D0 does not establish that Level+0xC0 is UWorld
+
+`sub_1048373D0` reads `a1+0x2B0`; if non-null it returns the qword at `a1+0x2B0+0xF0`, otherwise it returns the qword at `a1+0x688`. This is a conditional field accessor. Since `sub_103A58D8C` passes the value read from `Level+0xC0` into it, the returned pointer is a nested field selected from that object, not proof that `Level+0xC0` itself is a World pointer. Keep the field's semantics unresolved.
+
+### 120.5. Next bounded step
+
+Inspect `sub_1076A7454`, `sub_105F91C8C`, `sub_10504A520`, `sub_10506B0CC`, and `sub_10506B290` to identify the selector's candidate type and the checked-cast target. Also inspect the constant/function-table neighborhood and caller context for `sub_106565DFC` and `sub_1067ED750` to establish whether their owner is `USpInputAssist` or another class. Prioritize a verified PlayerController/Pawn route for the active character; do not treat this location copy as that route until its object identity is proved. No LLDB attach and no new process dump.
