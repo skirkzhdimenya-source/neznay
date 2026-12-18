@@ -5181,3 +5181,34 @@ The coordinate target is the currently active/on-field controllable character, n
 ### 116.5. Next bounded step
 
 Inspect `sub_104128514` and `sub_10140DFEC` with a small number of callers to resolve the primary `+0xB0) path. In parallel within the same bounded IDA pass, search function metadata and strings for `Possess`, `UnPossess`, `OnPossess`, `SetPawn`, `SwitchCharacter`, `ChangeCharacter`, `ActiveCharacter`, and related character-switch names. Prefer exact reflected function registrations and call sites over guessed names. The goal is to determine how the active member becomes the PlayerController's Pawn and keep coordinates tied to that active character. Continue static analysis; no LLDB attach and no new process dump.
+
+
+## 117. Prioritize obtaining the live Character pointer; party switching is a validation step
+
+The user clarified that the immediate goal is to find the current coordinate values, not to reverse the party-switching feature for its own sake. The investigation priority is therefore corrected.
+
+### 117.1. Coordinate path is already statically established
+
+The current static chain remains:
+```
+WorldContextObject
+  -> GetWorld at vtable byte offset +0x190
+  -> World
+  -> GameplayStatics GetPlayerController(WorldContextObject, 0)
+  -> PlayerController +0x2D0 -> Character/Pawn
+  -> Character +0x1A0 -> RootComponent
+  -> RootComponent +0x210 -> 24-byte location vector
+```
+The next milestone is to establish a reliable source of a live WorldContextObject / World and obtain the live object pointers needed to traverse this chain. Static offsets alone do not provide runtime addresses or coordinate values.
+
+### 117.2. Party switching is not a prerequisite for finding coordinates
+
+The game has an open-world party model with multiple playable characters and real-time switching, as clarified by the user. Reversing the switching code is not required to locate the coordinate field or read a Character's location. It is only a later validation task: determine whether the same PlayerController's `+0x2D0` Pawn pointer changes when the active party member changes, or whether the game uses a different active-character reference. Do not divert the immediate investigation into the full switching implementation before obtaining the live pointer path.
+
+### 117.3. Automation for IDA naming
+
+Future bounded IDA scripts should automatically apply names where evidence is sufficient, and prefix every unresolved semantic hypothesis with `HYP_`. The user has already named `sub_104828FD0` as `Engine_World_StaticClass`; do not ask them to rename it again or overwrite their chosen name. Because the assistant cannot directly operate the user's local IDA instance, such changes are to be made by an IDAPython script run in the already-open database. Preserve existing non-auto names and avoid overwriting user-authored names.
+
+### 117.4. Next bounded step
+
+Inspect `sub_104128514` and `sub_10140DFEC` to identify the class checked in the `this +0xB0` route and the exact behavior of the class-validation helper. Include enough direct caller context to determine what object `sub_103A58CAC` accepts and what the returned `+0xC0` member represents. Automatically name only confirmed functions and use `HYP_` for any tentative resolver interpretation. Continue toward the live World/PlayerController/Character pointer chain; do not prioritize party-switch code yet, and do not attach LLDB or create a new process dump.
