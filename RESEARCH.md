@@ -855,3 +855,66 @@ https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/FS
 2. Вывести первые 256 байт, размер и SHA-256 извлечённого файла.
 3. Извлечь printable ASCII и UTF-16LE строки как предварительный просмотр name batch; не трактовать это как полный парсинг.
 4. По результату определить сериализацию LoadNameBatch и затем корректно разобрать NumScriptObjects и FScriptObjectEntry, проверяя границы и количество записей.
+
+
+## 19. Сессия 13 — raw ScriptObjects извлечён, но строки не читаются
+
+### 19.1. Результат извлечения
+
+Пользователь запустил скрипт извлечения и получил:
+- Chunk type: ScriptObjects
+- Blocks: 71
+- Extracted size: 4 646 998 байт
+- SHA-256: 1ac66d94ef7b43e8130d0341f3e62f4952cce13eb1c7e223e5981e7d2252be56
+- Output: /tmp/SilverPalace_ScriptObjects.bin
+
+Первые байты:
+99 02 01 00 C8 B9 19 00 00 00 64 C1 00 00 00 00 AD F0 57 A0 ...
+
+Обычные ASCII/UTF-16LE сканы дали в основном короткие случайно выглядящие фрагменты; осмысленные имена классов не проявились.
+
+### 19.2. Что подтверждено и что НЕ подтверждено
+
+Подтверждено:
+- UTOC показывает ContainerFlags=0 и ScriptObjects chunk type 5.
+- Chunk range начинается с offset 0 и имеет длину 4 646 998 байт.
+- 71 block record прочитан; method index=0, compressed size equals uncompressed size у всех блоков.
+- Полученный байтовый файл создан и имеет ожидаемую длину.
+
+Не подтверждено:
+- Что ScriptObjects payload полностью plain-text или что имена должны напрямую находиться через strings.
+- Что отсутствие читаемых строк доказывает дополнительное шифрование.
+- Что полученный payload уже разобран на GlobalNameMap и FScriptObjectEntry.
+
+**Важная поправка к предыдущему разделу:** мы можем извлечь chunk без IoStore container-level AES/decompression по наблюдаемым флагам и блокам, но это ещё не означает, что внутреннее содержимое является обычным текстом. Нужен корректный parser для сериализации Unreal NameBatch.
+
+### 19.3. Сверка с reference implementation
+
+В UnrealPakViewer InitializeGlobalReader:
+1. Читает chunk id (0, 0, ScriptObjects) из global IoStore.
+2. Создаёт FLargeMemoryReader.
+3. Вызывает LoadNameBatch(ScriptObjectsArchive).
+4. Читает int32 NumScriptObjects.
+5. Интерпретирует последующие байты как массив FScriptObjectEntry.
+6. Для каждой записи использует GlobalIndex, Mapped name и OuterIndex; затем строит FullName через Outer chain.
+
+Источник: https://github.com/jashking/UnrealPakViewer/blob/master/PakAnalyzer/Private/IoStoreAnalyzer.cpp, участок InitializeGlobalReader.
+Официальная API-документация LoadNameBatch описывает функцию как загрузчик имён и предварительно вычисленных hash из архива:
+https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/LoadNameBatch?lang=en-US.
+Поля FScriptObjectEntry подтверждены API Epic:
+https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/FScriptObjectEntry.
+
+### 19.4. Возможные причины непрозрачных байтов
+
+- NameBatch — бинарная сериализация имён и hash, поэтому прямой strings-скан не обязан показывать содержимое.
+- Сериализация конкретной версии UE5 может отличаться от ожидаемой версией/reference parser.
+- В собственном процессе извлечения мог быть пропущен форматный нюанс chunk/block mapping, несмотря на совпадение суммарных размеров.
+- Дополнительная custom-обработка/обфускация возможна, но не подтверждена и не должна становиться первым предположением.
+
+### 19.5. Следующая проверка
+
+1. Проверить entropy/byte distribution по нескольким диапазонам raw chunk. Высокая энтропия сама по себе не доказывает шифрование, но поможет отличить обычные структурированные данные от почти равномерного потока.
+2. Сверить первые байты и layout с версией Unreal, которую использует игра (путь в Mach-O содержит UE5, но точный minor version неизвестен).
+3. Получить версионно-совместимый parser LoadNameBatch и FScriptObjectEntry, либо использовать UnrealPakViewer/CUE4Parse, который умеет читать global container этой сборки.
+4. Не пытаться определять число объектов простым чтением первого int32, пока не установлен точный конец NameBatch.
+5. Если reference parser сообщает ошибку, сохранить сообщение и позицию архива, чтобы сверить UTOC parsing и NameBatch version.
