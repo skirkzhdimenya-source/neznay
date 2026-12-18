@@ -5318,3 +5318,18 @@ Do not infer that the UObject chunk table or FName system is found from these gl
 ### 121.4. Next bounded step
 
 Use LLDB only to open the existing core offline (not attach to the live process) and obtain the loaded-image list with paths, load addresses, and UUIDs. Verify which image contains `0x10D57B620` and whether the IDA database's image/slide matches the core. Then revisit candidate globals using verified module ownership. Do not scan 11 GiB blindly, do not overwrite the core, and do not call `qword_10D57B620` GEngine until object identity is proven.
+
+
+## 122. LLDB confirms core addresses belong to SilverPalaceClient; global qword_10D57B620 points into string data
+
+### 122.1. Main image and slide
+
+Opening the existing core offline in LLDB succeeds. The loaded-image list identifies image `[0]` as the expected PlayCover `SilverPalaceClient` executable, with load offset/slide `0x4D0000`. `image lookup -a 0x10D57B620` resolves the queried loaded address to `SilverPalaceClient.__DATA.__data + 540384`; therefore the address is in the main image's data section. The IDA database addresses under investigation already correspond to the loaded/core virtual-address range (the core's first main-image segment begins at `0x1004D0000)); do not blindly add the slide again when reading these rebased IDA EAs from the core.
+
+### 122.2. The qword target is string data
+
+The saved qword at `0x10D57B620` is `0x10AE12F88`. LLDB resolves that target to `SilverPalaceClient.__TEXT.__ustring + 801726`. The core reader also sees UTF-16 text beginning around `FParameters\0BinkParameters\0...` at that address. This independently confirms that this particular global points into the executable's UTF-16 string section rather than to an apparent Engine/UObject instance. Do not treat `qword_10D57B620` as GEngine or an Engine singleton.
+
+### 122.3. Remaining global candidates are unverified
+
+LLDB has not yet validated `qword_10D535EB8` or `dword_10D535ECC` as a chunked UObject table and count. Their previously read raw values are incompatible with that simple interpretation. Examine their actual callers and any encoding/initialization logic before using them as SDK roots. Continue using the old core only; do not generate a new dump.
