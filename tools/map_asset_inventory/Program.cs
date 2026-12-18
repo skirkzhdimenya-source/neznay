@@ -26,7 +26,7 @@ if (!Directory.Exists(activePakDir))
 
 var keyMatches = Regex.Matches(
     File.ReadAllText(aesFile),
-    @"(?m)^([0-9A-Fa-f]{32})\\s*=\\s*([0-9A-Fa-f]{64})\\s*$"
+    @"(?m)^([0-9A-Fa-f]{32})\s*=\s*([0-9A-Fa-f]{64})\s*$"
 );
 var keys = keyMatches.Cast<Match>()
     .Select(m => new
