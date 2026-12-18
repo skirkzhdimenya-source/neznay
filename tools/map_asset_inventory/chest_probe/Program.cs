@@ -210,7 +210,7 @@ void DumpImport(IoPackage package, int rawIndex, string propertyName)
                                 var exportEntry = importedPackage.ExportMap[exportIndex];
                                 var exportName = importedPackage.CreateFNameFromMappedName(exportEntry.ObjectName).Text;
                                 Add("    MATCHED_EXPORT Index=" + exportIndex + " | Name=" + exportName + " | Hash=0x" + exportEntry.PublicExportHash.ToString("X16"));
-                                var exportObject = importedPackage.GetExport(exportIndex);
+                                var exportObject = ((IPackage) importedPackage).GetExport(exportIndex);
                                 if (exportObject is not null)
                                     DumpObject(exportObject, importedPackage, 1, new HashSet<string>(StringComparer.Ordinal));
                             }
