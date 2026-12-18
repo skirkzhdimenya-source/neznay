@@ -285,3 +285,19 @@ This also avoids relying on the provider-wide package-ID index for the target de
 The `.33` exclusion remains unchanged. The new probe code, README explanation, and this journal entry have been committed and fetched back for verification. The new revision has not yet been compiled or run on macOS; no mesh package name or export has been claimed.
 
 Next action: run the revised focused probe and inspect `SourceContainer`, `SourceStoreEntryIndex`, `ImportedPackageId`, `ImportedPackageCandidates`, and any `MATCHED_EXPORT` line. Continue only with the package candidate(s) and export hash shown by that run.
+
+
+## 16. Fix the source-file scope error in the Zen import resolver
+
+The user's run of commit `5dc444e3a86b89511a56905a2cb29f3fea054ad6` failed at compile time with CS0103 because `DumpImport` referenced the local variable `chosen`, which exists only in the later top-level package-loading block and is out of scope inside the local function. The previous revision was not buildable and must not be used.
+
+Corrected `Program.cs` by passing the originating `GameFile` explicitly through the dumper:
+- `DumpObject` now receives `GameFile sourceFile` alongside the owning `IoPackage`;
+- `DumpImport` receives that same `sourceFile` and derives the `FIoStoreEntry`/`IoStoreReader`/`ContainerHeader` from it;
+- recursive component/object dumps preserve the same source file;
+- when the matched mesh export is dumped, it receives the candidate package's own `candidate.File`, not the original cell file;
+- initial cell actor dumps and sibling candidate actor dumps receive the selected cell `chosen` file at the call site, where that variable is in scope.
+
+This makes the import resolver's source-container context explicit at every object boundary and avoids relying on lexical access to `chosen`. Confirmed the pinned CUE4Parse namespace for `GameFile` is `CUE4Parse.FileProvider.Objects`, which is now imported. The source IoStore APIs and their signatures were checked against the project's pinned CUE4Parse revision `a7e32148`.
+
+Fix commits: `4286b93fad3e02fbd61e26e6eafca375b73f6345` (scope and source-file propagation) and `ae88671cfa5777f42a9480a68f4d063e49609ddf` (diagnostic wording). README was updated to describe source-file propagation. These revisions were fetched back from GitHub and inspected for all `DumpObject` call sites. The environment used to inspect the repository has no .NET SDK, so a local compile could not be performed here; do not claim a verified build. The next local run must use the exact latest immutable commit URL and should first reveal whether any further compile-time API mismatch remains.
