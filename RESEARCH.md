@@ -1035,3 +1035,77 @@ For Silver Palace:
 ### 21.3. Next action
 
 Implement a Python parser that verifies all calculated boundaries before reading names or object entries, decodes the name map, then parses each 32-byte FScriptObjectEntry. Resolve ObjectName through GlobalNameMap and OuterIndex through a dictionary keyed by GlobalIndex, building full outer paths. Save all parsed records to CSV; output only a bounded sample and keyword matches to the terminal.
+
+
+## 22. Сессия 16 — успешный разбор GlobalNameMap и ScriptObjects
+
+### 22.1. Результат запуска парсера
+
+Пользователь запустил локальный Python parser для /tmp/SilverPalace_ScriptObjects.bin. Получено:
+
+- Name count: 66 201.
+- String bytes: 1 685 960.
+- HashVersion: 0xC1640000.
+- Decoded names: 66 201.
+- NumScriptObjects: 71 844.
+- Entries offset: 0x23D3D6.
+- Entry size: 32 bytes.
+- Keyword matches: 27 816.
+- Trailing bytes after final entry: 0.
+- CSV output: /tmp/SilverPalace_ScriptObjects.csv.
+
+Первые имена включают:
+- Default__NiagaraDataChannelAssetFactoryNew
+- ACLCompressionLevel
+- ACLPhantomTrackMode
+- ACLRotationFormat
+- ACLVectorFormat
+- ACLVisualFidelity
+- AnimationCompressionLibraryDatabase
+- AnimBoneCompressionCodec_ACL
+- /Script/ACLPluginEditor
+- /Script/ActionableMessage
+- /Script/ActorLayerUtilities
+- /Script/ActorSequence
+
+### 22.2. Первые project-specific зацепки
+
+В первых записях обнаружен модуль AdvancedEditorUtilities и имена:
+- SPAttackInfoValidationCommandlet
+- SPBattleMetaExportCommandlet
+- SPBattleMetaExportLibrary
+- SPBattleMetaExportLibrary/ExportKinds
+- SPBattleMetaExportLibrary/GetCapabilities
+- AEUGameEffectConfigValidator
+- AEUOffensiveAssistConfigValidator (если присутствует в полном CSV; в предоставленном терминальном выводе явно показан только объект с именем AEUGameEffectConfigValidator и Default__AEUOffensiveAssistConfigValidator в другом фрагменте следует проверять точное имя по CSV).
+
+Это интересные имена, похожие на проектные editor/developer tools и валидаторы данных боя. По одним именам нельзя заключить, что эти commandlet-функции доступны в production runtime или что они содержат игровые механики. Надо установить, какие именно runtime-модули и классы есть в полном списке.
+
+### 22.3. Проверка корректности структуры
+
+- Число декодированных имён совпало с объявленным NumNames.
+- Проверка суммы байтов NameHeaders прошла (иначе скрипт завершился бы с ошибкой).
+- Количество ScriptObjects признано допустимым.
+- Для каждой записи ObjectName.NameIndex оказался в пределах NameMap, иначе скрипт аварийно завершился бы.
+- Массив из 71 844 записей по 32 байта полностью укладывается в исходный chunk.
+- Trailing bytes = 0.
+
+Это сильные проверки согласованности структуры NameBatch и ScriptObject array. Это не криптографическое доказательство подлинности каждого поля, но парсер согласован по размерам и ссылкам на имена.
+
+### 22.4. Исправление отображения FullName
+
+В выводе видны пути вида //Script/ACLPluginEditor/..., то есть двойной начальный slash. Это косметическая ошибка Python helper: корневое имя уже начиналось с /Script, а full_name дополнительно добавлял начальный slash. Сами ObjectName, GlobalIndex, OuterIndex и CDOClassIndex от этого не меняются. Для отчётов нормализовать начальный путь до /Script/...
+
+### 22.5. Ограничение первого keyword scan
+
+Keyword scan дал 27 816 совпадений, потому что искал общие слова character, player, game, battle, effect, widget, actor и т. п. В вывод отправлены только первые 250 результатов в исходном порядке объектов; в начале списка преобладают стандартные Engine/Plugin модули (ACL, Niagara, AI, AkAudio). Поэтому пока нельзя по этому output определить полный состав игровых модулей или сделать вывод, что собственных классов мало.
+
+### 22.6. Следующая проверка — сводка модулей
+
+Использовать уже созданный CSV /tmp/SilverPalace_ScriptObjects.csv:
+1. Нормализовать FullName, убрать лишний начальный slash.
+2. Сгруппировать объекты по корневому модулю /Script/ModuleName.
+3. Вывести полный список модулей с количеством объектов, отсортированный по количеству и имени.
+4. Отдельно вывести названия/пути, содержащие вероятные project-specific маркеры SP, Silver, Battle, Character, Skill, Effect, Combat, Inventory, Quest, UI.
+5. Сохранить сводку в отдельный CSV/текстовый файл, не менять исходный ScriptObjects CSV.
+6. По списку модулей отделить стандартные UE/Marketplace plugins от модулей, которые выглядят специфичными для Silver Palace. Классификацию помечать как предварительную.
