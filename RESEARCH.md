@@ -3020,3 +3020,9 @@ CUE4Parse не восстановил class metadata для actor exports: Class
 5. вывести ComponentTags и AttachParent для всех связанных компонентов.
 
 Не делать вывод о назначении триггера до установления Blueprint class / связанных объектов. Новый dump не создавался; игровые файлы не изменялись.
+
+## 60. Результаты первичного component probe дверных триггеров — уточнение
+
+При чтении component transforms видно, что RootComponent не всегда даёт полезное положение области триггера: у нескольких actors он расположен около (0,0,-500/-1050), а TransitionBoxCollisionComponent имеет крупный относительный offset, который после композиции с root даёт world-like координаты. В следующих отчётах координаты BoxComponent необходимо считать отдельно от координат actor root.
+
+Исходный Blueprint class пока не разрешён CUE4Parse, поэтому основной следующий диагностический источник — raw FExportMapEntry в IoPackage: ClassIndex, SuperIndex, TemplateIndex, PackageImport / ScriptImport и их resolved paths. Также нужно вывести фактическое содержимое Tags, mesh reference и BoxExtent/collision properties. До этого связь между триггером и дверью остаётся неустановленной.
