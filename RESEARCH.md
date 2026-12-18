@@ -4863,3 +4863,35 @@ RootComponent +0x210 -> 24-byte location result             [SUPPORTED by K2_Get
 ### 108.4. Next bounded step
 
 Inspect `sub_103F82D88`, its xrefs and callers, and the complete metadata record around `0x10BB82800-0x10BB829B0) to confirm whether `LocalPlayerController` is a parameter of `LoadOrCreateSaveGameForLocalPlayer`. Do not infer the owning class or a `LocalPlayer +0x30` declaration from the type resolver alone. Continue static analysis only; no LLDB attach and no new process dump.
+
+## 109. LoadOrCreateSaveGameForLocalPlayer consumes a typed PlayerController and resolves its LocalPlayer
+
+The user shared `SilverPalace_IDA_PlayerController9.txt`. This directly clarifies the role of the `LocalPlayerController` name record and strengthens the reverse association from PlayerController to LocalPlayer. No IDA renames were made.
+
+### 109.1. Function and parameter mapping
+
+The LocalPlayerSaveGame function table at `0x10BB82DF0` maps the reflected method name `LoadOrCreateSaveGameForLocalPlayer` to implementation `sub_103F83674`. Its reflected parameter-name group at `0x10BB82948` through `0x10BB82960` contains `SaveGameClass`, `LocalPlayerController`, `SlotName`, and `ReturnValue`. The LocalPlayerController parameter's associated type resolver is `sub_10443DA1C`, which registers `/Game/PlayerController`.
+
+Therefore the `LocalPlayerController` metadata entry is part of the method's parameter group, not evidence for a `ULocalPlayer` member declaration. This resolves the ambiguity raised in §108.
+
+### 109.2. The method extracts LocalPlayer from the supplied controller
+
+In `sub_103F83674`, the implementation retrieves three input values from its parameter wrapper. The second value is held in `v16`; the function passes it to `sub_10443DFD8`. That helper validates the candidate's qword at offset `+0x330) as an instance of Engine class `/LocalPlayer` and returns the pointer only when the class check succeeds.
+
+The returned LocalPlayer pointer is then passed to `sub_103F83E1C` together with the other method arguments. This confirms the runtime/static logic of the method is: take a `/Game/PlayerController` argument, obtain its associated `/LocalPlayer` through `+0x330), and use that LocalPlayer in the save-game operation.
+
+This is strong direct code-path confirmation of:
+```
+/Game/PlayerController +0x330 -> /LocalPlayer
+```
+The type-check is performed by `sub_10443DFD8` via `sub_10135EF34`; it is not merely inferred from a field name.
+
+### 109.3. What remains unresolved
+
+This report does not establish that `LocalPlayer +0x30) stores the reverse `/Game/PlayerController` pointer. The `LocalPlayerController` parameter metadata belongs to `LoadOrCreateSaveGameForLocalPlayer`, not to a field declaration in `ULocalPlayer`. Keep `LocalPlayer +0x30 -> PlayerController` as a hypothesis until a separate property/type declaration or a direct validated use is found.
+
+The accessor `sub_103F82D88` is referenced by many metadata entries and is not itself the implementation of `LoadOrCreateSaveGameForLocalPlayer`; that method's implementation is `sub_103F83674`. Its shared metadata-helper role should be investigated separately if needed.
+
+### 109.4. Next bounded step
+
+Inspect `sub_103F83E1C` and the lazy UFunction accessor `sub_103F83630`. The immediate objective is to see how the extracted LocalPlayer is used to retrieve/create a LocalPlayerSaveGame and whether its `OwningPlayer +0x28) field is assigned there. Continue static analysis only; no LLDB attach and no new process dump.
