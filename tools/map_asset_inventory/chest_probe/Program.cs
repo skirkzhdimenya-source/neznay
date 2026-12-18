@@ -6,6 +6,7 @@ using CUE4Parse.UE4.Assets;
 using CUE4Parse.UE4.Assets.Exports;
 using CUE4Parse.UE4.Assets.Objects;
 using CUE4Parse.UE4.Assets.Objects.Properties;
+using CUE4Parse.UE4.Objects.Core.Misc;
 using CUE4Parse.UE4.Objects.UObject;
 using CUE4Parse.UE4.Versions;
 using Newtonsoft.Json;
@@ -130,7 +131,7 @@ string DescribeResolved(ResolvedObject? resolved)
 
 void DumpObject(UObject obj, int depth, HashSet<string> visited)
 {
-    var objectId = obj.GetFullName(true);
+    var objectId = obj.GetFullName();
     if (!visited.Add(objectId))
     {
         Add(new string(' ', depth * 2) + "REFERENCE_ALREADY_DUMPED " + objectId);
@@ -138,7 +139,7 @@ void DumpObject(UObject obj, int depth, HashSet<string> visited)
     }
 
     var pad = new string(' ', depth * 2);
-    Add(pad + "OBJECT " + obj.GetFullName(true, true));
+    Add(pad + "OBJECT " + obj.GetFullName(null, true));
     Add(pad + "  Name=" + obj.Name);
     Add(pad + "  ExportType=" + obj.ExportType);
     Add(pad + "  Class=" + DescribeResolved(obj.Class));
