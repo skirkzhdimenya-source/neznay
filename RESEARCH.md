@@ -4729,3 +4729,37 @@ The alternative route through `sub_103FA6050` is still valid as a separate stati
 ### 104.5. Next bounded step
 
 Inspect the callers and metadata associated with `sub_103F85630` / `sub_103F85628` to determine how the `LocalPlayerSaveGame + 0x28` reference is populated, and inspect `sub_104189C14`, `sub_104189C20`, and `sub_104189CA8` plus their references to determine whether the `LocalPlayer + 0x30` field has recoverable reflected type metadata. If that does not expose a type, cross-check candidates loaded from `LocalPlayer + 0x30` against `/Game/PlayerController` in a separate static path. Do not use LLDB or create a new process dump for this step.
+
+## 105. LocalPlayer +0x30 lookup and reflected LocalPlayerController metadata leads
+
+The user shared `SilverPalace_IDA_PlayerController5.txt`. This confirms more of the `LocalPlayer` reference relationship, but the static report does not yet expose the reflected type of `LocalPlayer + 0x30`. No IDA renames were made.
+
+### 105.1. Confirmed LocalPlayer class metadata
+
+`sub_104189B60` lazily registers Engine class `/LocalPlayer` with reported object size `0x2B0` and alignment `8`. Its registration passes helper callbacks `sub_104189C14`, `sub_104189C20`, and `sub_104189CA8`; the first delegates to `sub_10418A25C`, the second returns zero, and the third is a thunk to `sub_10443D88C`. The current output does not show the implementation of `sub_10418A25C` or `sub_10443D88C`, so their metadata roles remain unresolved.
+
+The LocalPlayer initializer does not directly show a field declaration for offset `+0x30`; it registers the class and its callbacks. Do not infer the property's reflected type only from the class size or initialization routine.
+
+### 105.2. Exact behavior of the LocalPlayerSaveGame slot 90 path
+
+`sub_103F85614` reads `LocalPlayerSaveGame + 0x28`. When non-null it calls `sub_10443DF04(field_value, 0)`. The helper's null-second-argument branch returns `*(QWORD *)(a1 + 0x30)`. Thus the reflected `GetLocalPlayerController` method returns the qword at offset `+0x30` of the associated object.
+
+The `LocalPlayerSaveGame + 0x28` member is also read by `sub_103F85628` and written by `sub_103F85630`. The class initializer sets it to null before the setter populates it.
+
+### 105.3. Reciprocal PlayerController-to-LocalPlayer association
+
+`sub_10443DFD8` checks a candidate object's qword at `+0x330` against the registered `/LocalPlayer` class using `sub_10135EF34`. It returns that qword only when the class check succeeds.
+
+The PlayerController candidate validator `sub_1044669C8` separately checks candidate member `+0x140` against `/Game/PlayerController`; `sub_103FA6050` invokes both helpers while processing player-controller candidates. This supports a reciprocal association in which the game PlayerController refers back to a `LocalPlayer` at `+0x330`.
+
+The reflected name `GetLocalPlayerController`, the getter path through `LocalPlayer +0x30`, and the reverse reference used by PlayerController validation make `LocalPlayer +0x30 -> /Game/PlayerController` a high-confidence hypothesis. The current report does **not** show a direct class check on the value read from `LocalPlayer +0x30`; retain the hypothesis marker and do not rename the field/function.
+
+### 105.4. New metadata search lead
+
+The string scan found `LocalPlayerController` at `0x10A28162E`, with data references at `0x10BB82248` and `0x10BB895688`. It also found the general `LocalPlayer` string at `0x10A27FBD5` referenced from `0x10B8814B8`, plus `LocalPlayerClass` and `LocalPlayerClassName` strings at `0x10A28DFF0` and `0x10A28E001`.
+
+These metadata locations are promising candidates for recovering the declared `LocalPlayerController` property type and owner class, but their surrounding records have not yet been decoded. The string names alone are not sufficient to assign the field to `ULocalPlayer` or confirm its offset.
+
+### 105.5. Next bounded step
+
+Inspect the data records surrounding `0x10BB82248`, `0x10BB895688`, and `0x10B8814B8` (at least `0x80` bytes before and `0xA0` bytes after each reference), including every qword target and nearby function pointers. Also inspect `sub_10418A25C` and `sub_10443D88C`. The objective is to identify the owner class and property metadata associated with `LocalPlayerController` and determine whether it names the `LocalPlayer +0x30` field. Continue static analysis only; no LLDB attach and no new process dump.
