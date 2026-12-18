@@ -5649,3 +5649,55 @@ Raw bytes: `55 71 3D 0A 47 9F 02 41 AA 9A 82 AB 3F 7A E2 40 7D 5A 77 28 F2 74 DF
 Далее нужно подтвердить, что WorldContext/GameEngine global route возвращает именно этот `UWorld`, после чего исследовать способ безопасно читать актуальный `SPPlayerController` и его `Pawn` без нового core dump и без LLDB attach. Координаты §129 остаются корректным результатом именно для snapshot; они не являются live HUD.
 
 Новый core не создавался; LLDB attach и запись в память игры не выполнялись.
+
+## 131. GameEngine → UWorld и LocalPlayer → PlayerController цепочки найдены в core
+
+### 131.1. GameEngine direct fields
+
+Пользователь запустил read-only LLDB core probe `sp_lldb_core_probe.py` на существующем `/Users/denisrazuvaev/sp.multikey.core`. Результат:
+
+- Runtime GameEngine object: `0x7885AA410`.
+- `GameEngine + 0x10D0` содержит указатель на `BP_SPLuaGameInstanceDev_C` `0x79299D690`.
+- `GameEngine + 0x14B8` содержит указатель на root `UWorld SP_OW_Main` `0x7872FC010`.
+- `GameEngine + 0x1098` содержит self-reference на GameEngine; назначение этого поля не определено.
+
+В контексте уже проверенной структуры UObject это прямые указатели на объекты из того же core snapshot. Поля `+0x10D0` и `+0x14B8` являются подтверждёнными offsets для этого runtime объекта, но не следует без статического анализа объявлять их точными полями SDK-класса.
+
+### 131.2. Independent LocalPlayer → PlayerController route
+
+В этом же снимке:
+
+- `BP_SPLuaGameInstanceDev_C + 0x38` выглядит как TArray: data pointer `0x78DDEBDD0`, Num=1, Max=4.
+- Первый элемент этого массива — `LocalPlayer` `0x788244310`.
+- `LocalPlayer + 0x20` содержит обратную ссылку на GameEngine `0x7885AA410`.
+- `LocalPlayer + 0x30` указывает на `SPPlayerController` `0x7A3408A10`.
+
+По структуре (data pointer + Num + Max) и содержимому поле GameInstance+0x38 с высокой вероятностью является массивом LocalPlayers. Требуется подтвердить точную семантику поля через IDA / reflected metadata; пока именовать его только как HYP_LocalPlayersArray.
+
+### 131.3. Сходимость с уже подтверждёнными маршрутами
+
+Независимый маршрут из LocalPlayer приводит к тому же SPPlayerController, что и ранее проверенный controller chain:
+
+- `SPPlayerController + 0x2D0` → `SPCharacter_Munin_1001` `0x7C738B810`.
+- `SPPlayerController + 0x330` → `LocalPlayer` `0x788244310`.
+- `SPPlayerController + 0x348` → `SPPlayerCameraManager` `0x786864010`.
+- Controller Outer `PersistentLevel` `0x77BFF3710`.
+- `PersistentLevel + 0x20` и `+0xC0` → `SP_OW_Main` `0x7872FC010`.
+- `SP_OW_Main + 0x30` → тот же PersistentLevel.
+
+Следовательно, в core snapshot сходятся обе цепочки:
+`GameEngine → SP_OW_Main` и `GameEngine → GameInstance → LocalPlayer → SPPlayerController → Pawn`, а Controller/Level relationship ведёт к тому же UWorld.
+
+### 131.4. Ограничения probe
+
+- Результаты получены из старого core snapshot, а не из live процесса.
+- Прямые поля GameEngine и UObject references подтверждены по памяти; точные C++/UE field names для `+0x10D0`, `+0x14B8` и GameInstance `+0x38` ещё требуют статического подтверждения.
+- Первый элемент массива LocalPlayers — единственный обнаруженный в этом конкретном snapshot; это не доказывает, что в иных режимах или в live-сеансе LocalPlayer всегда один.
+- Эвристика TArray в probe основана на чтении data pointer / Num / Max и сама по себе может находить ложные кандидаты; в этом случае содержимое первого элемента непосредственно совпало с известным LocalPlayer, что существенно усиливает вывод.
+- Никакой live HUD и live coordinate reader ещё не реализован.
+
+### 131.5. Следующий шаг
+
+В IDA исследовать xrefs к глобальному указателю GameEngine (ранее найденный `qword_10D57B620`; IDA EA `0x10D57B620`) и найти функции, читающие offsets `+0x14B8`, `+0x10D0`, GameInstance `+0x38`, LocalPlayer `+0x30`. Сопоставить вызовы с `GetWorld_FromContextObject` и `GameplayStatics_GetPlayerController_Lookup`. Отдельно оценить безопасный способ получать live memory без нового core dump и без LLDB attach; не предполагать, что core VA можно использовать как live VA в новом процессе.
+
+Новый core не создавался; память игры не изменялась. LLDB использовался только для чтения существующего core offline.
