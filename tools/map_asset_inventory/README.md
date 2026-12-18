@@ -59,4 +59,4 @@ The result must distinguish a visual chest mesh from a gameplay actor/component 
 
 ### Follow-up: print the unresolved SkeletalMesh import
 
-If `SkeletalMesh` / `SkinnedAsset` show an unresolved negative package index, download the refreshed `Program.cs` again and rerun the same command. The refreshed report additionally prints the matching `ImportMap` row, `ClassPackage`, `ClassName`, `ObjectName`, `PackageName`, `OuterIndex`, and reconstructed import path. This can identify the referenced mesh asset even when CUE4Parse cannot currently resolve or load it.
+If `SkeletalMesh` / `SkinnedAsset` show an unresolved negative package index, download the refreshed `Program.cs` again and rerun the same command. The target cell is an IoStore Zen package (`IoPackage`), so its import table contains `FPackageObjectIndex` entries rather than classic `FObjectImport` rows. The refreshed report prints the Zen import type, raw `TypeAndId`, value, package-import indices, imported public export hash, imported package name when available, and CUE4Parse's resolved object path. This can identify the referenced mesh even when CUE4Parse cannot fully load it.
