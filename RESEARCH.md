@@ -3961,3 +3961,47 @@ The primary report included the full function line count, but clipboard output o
 ### 87.4. Next bounded step
 
 Decompile `sub_10118438C` in the same GUI database and collect its callers, call targets, and string references. In a separate bounded output, inspect `sub_100F83F30` and `sub_104CB6A88`, which appeared in the type-descriptor helpers for `FName`, `UWorld`, and `UObject`; their exact relation to the name registry is unconfirmed. Keep output saved to `/tmp` and copy a short summary to clipboard. No need to rerun auto-analysis or reconnect to the live process.
+
+## 88. NameRegistry behavior, hypothesis ledger, and IDA rename plan
+
+### 88.1. Confirmed behavior of `sub_10118438C`
+
+The full decompilation supplied by the user shows that `sub_10118438C(context, string, flags_and_length)` implements a concurrent string/name lookup-or-insert path:
+1. It selects one of two hash helpers based on bit 32 (`0x100000000`) of the third argument: `sub_1011822D8` or `sub_101182984`.
+2. The helper returns multiple values in ARM64 result registers; the current Hex-Rays pseudocode uses those values as the shard selector/hash metadata.
+3. It computes a shard address from the context plus a `0x100`-byte shard stride and the base offset `65792`, then takes that shard's pthread rwlock in write mode.
+4. It obtains a hash-table mask and table pointer from the shard, probes entries with `(index + 1) & mask` when an occupied slot does not match (open-addressing/linear-probe behavior).
+5. It checks packed entry metadata, resolves the stored string from the shard's backing pages, compares the stored length, then compares the string using one of `sub_100FB2270` / `sub_100FB22D0` depending on the flag branch.
+6. If it finds a match, it returns the existing ID from the packed entry (`entry & 0x1fffffff`).
+7. If not found, it calls `sub_10118D4AC` to append/store the string, packs the returned metadata and hash flags into the table entry, increments the shard entry count, and updates counters.
+8. When `10 * count > 9 * mask + 9`, it calls `sub_10118A944` with a larger table size (`2 * mask + 2`), consistent with growth at roughly 90% load.
+9. It releases the rwlock before returning.
+
+This supports a high-confidence semantic name `NameRegistry_FindOrAdd` for the function. It is not yet proven to be byte-for-byte or structurally identical to the stock UE5 `FNamePool`; use the neutral term `NameRegistry` until that equivalence is established.
+
+### 88.2. Confirmed behavior of `sub_101182B5C`
+
+The visible decompilation establishes that this function initializes the shared registry context and interns a large set of built-in names through `sub_10118438C`, storing returned 32-bit IDs in a table at context offset `a1 + 131328`. Confirmed examples include `None`, `ByteProperty`, `IntProperty`, `BoolProperty`, `FloatProperty`, `VectorProperty`, `RotatorProperty`, `TheWorld`, and `MoveActor`.
+
+It also initializes 256 shard-like structures, each on a `0x100`-byte stride within a `0x10000`-byte region beginning at context offset `a1 + 65792`. Each shard receives a rwlock, a 1 KiB initial table buffer, and initialized bookkeeping fields. This supports a high-confidence semantic name `NameRegistry_Init`.
+
+### 88.3. Hypothesis ledger
+
+| Address | Current symbol | Proposed label | Status and evidence |
+|---|---|---|---|
+| `0x101182B5C` | `sub_101182B5C` | `NameRegistry_Init` | High confidence for initialization: creates 256 shard structures and seeds built-in name IDs. Stock UE FNamePool identity remains a hypothesis. |
+| `0x10118438C` | `sub_10118438C` | `NameRegistry_FindOrAdd` | High confidence: hash, shard lock, lookup/compare, insert-on-miss, resize, return existing/new ID. |
+| `0x1011822D8` | `sub_1011822D8` | `HYP_NameRegistry_HashMode0` | Hypothesis from call site: one of two hash/metadata generation paths selected by bit 32 of argument 3. Exact algorithm and mode meaning unknown. |
+| `0x101182984` | `sub_101182984` | `HYP_NameRegistry_HashMode1` | Hypothesis from call site: alternate hash/metadata generation path selected by bit 32 of argument 3. Exact algorithm and mode meaning unknown. |
+| `0x10118D4AC` | `sub_10118D4AC` | `HYP_NameRegistry_AppendString` | Hypothesis from call site: called only on insert path and returns packed storage metadata. Exact page/chunk layout unknown. |
+| `0x10118A944` | `sub_10118A944` | `HYP_NameRegistry_ResizeShard` | Hypothesis from call site: called after load factor reaches about 90%, with a larger capacity argument. Need inspect implementation to confirm. |
+| `0x100FB2270` | `sub_100FB2270` | `HYP_NameRegistry_CompareMode0` | Hypothesis from call site: compares stored string bytes with the input in one flag mode. |
+| `0x100FB22D0` | `sub_100FB22D0` | `HYP_NameRegistry_CompareMode1` | Hypothesis from call site: alternate string comparison routine in the other flag mode. |
+
+### 88.4. IDA naming policy
+
+Apply the two high-confidence names `NameRegistry_Init` and `NameRegistry_FindOrAdd` now, with repeatable/non-repeatable function comments that explain the evidence and explicitly state that stock UE5 `FNamePool` equivalence is unconfirmed. Keep the helper candidates marked with `HYP_` until each implementation is inspected. Every future rename must be recorded here with old name, new name, EA, evidence, and confidence. Avoid global mass-renaming based solely on nearby string names.
+
+### 88.5. Next bounded step
+
+Inspect the six helper candidates `sub_1011822D8`, `sub_101182984`, `sub_10118D4AC`, `sub_10118A944`, `sub_100FB2270`, and `sub_100FB22D0`. Use their decompilation and disassembly to confirm or reject the `HYP_` names. Preserve the existing GUI database and do not rerun auto-analysis or reconnect to the live process. No process memory was read or written during this analysis.
