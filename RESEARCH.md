@@ -3813,3 +3813,21 @@ User clarified that `Shift+F2` opens the IDA 9.4 Scripts manager and that the Py
 Use the existing GUI database and the `Shift+F2` Scripts manager. Select the `Scripts` section in the dialog's left navigation (not `Snippets`), import a small `.py` script, and press `Run`. A first script should write the active database identity to a `/tmp` text report and copy the same short report to the macOS clipboard using `pbcopy`, so the user can paste the result directly into chat. Do not close the active database or call `ida_pro.qexit`.
 
 For subsequent Xref collection, use the same Scripts-tab workflow and copy a size-bounded report to the clipboard, while also retaining the full report on disk. Do not request long command-line output from the user or create a separate IDA database. No IDA script has yet been run in the current GUI database.
+
+## 82. Correct IDA 9.4 script-file execution workflow
+
+### 82.1. Screenshot review and correction
+
+User's latest screenshot shows the dialog titled `Scripts - Recent scripts`, with an empty recent-script list and blank editor. The prior suggestion to use the `Scripts` tab and an `Import` button was incorrect: this chooser does not expose a normal Import button, and the empty list gives the user nothing to select. The earlier `Shift+F2` invocation opens Script Command/snippet functionality, not the standalone script-file loader.
+
+Official Hex-Rays UI documentation identifies `File > Script file...` as the way to run a standalone `.py` file; the `Alt+F7` shortcut is also documented. The Recent Scripts chooser supports `Ins` to browse for a new script, but the simpler path for this task is `File > Script file...`.
+
+### 82.2. Previous Python API error
+
+The output pane in the screenshot shows that `idc.get_input_file_path()` succeeded and printed the SilverPalaceClient executable path, then the test failed with `AttributeError: module 'ida_idc' has no attribute 'get_imagebase'`. In this IDAPython build, `get_imagebase()` is in `ida_nalt`, not `idc`. The corrected script must use `ida_nalt.get_imagebase()`.
+
+### 82.3. Corrected workflow
+
+Write `/tmp/SilverPalace_IDA_DB_Info.py` with the corrected imports and API. In the GUI, close the Recent Scripts dialog, choose `File > Script file...`, select that exact path, and open it. The script should write a compact database identity report under `/tmp` and copy the same text to the macOS clipboard with `pbcopy`; the user can paste it into chat with Cmd+V. It must not close the active database or call `ida_pro.qexit`.
+
+Continue using the already open and analyzed SilverPalaceClient database. Do not start a second `idat` process or repeat analysis. No Xref scan has run yet.
