@@ -6140,3 +6140,31 @@ Any extracted candidate location must be validated against live UWorld actors or
 - PlayCover's support for custom dylib loading is a mechanism, not a guarantee of compatibility with this particular UE game or its iOS/arm64 binary.
 - The existing external reader remains useful for comparing coordinates and diagnosing the dylib without replacing a working fallback prematurely.
 - No dylib has been built or injected yet. No game code or assets have been modified.
+
+
+## 141. Build an independent interactive map before in-game dylib integration
+
+### 141.1. Architectural decision
+
+Prefer a standalone interactive world map as the next product milestone, while preserving the working external live-coordinate HUD. Do not start by implementing a full in-process puzzle overlay. The standalone map lets the map image, puzzle dataset, world-to-map calibration, filtering, discovery state, and route logic be developed and validated independently from PlayCover/dylib rendering.
+
+### 141.2. Data pipeline
+
+1. Extract/identify world-map, minimap, region, and location textures from the game's cooked archives. Determine whether the world is one continuous map, multiple regions, layered floors, or a collection of streamed level pieces. Do not assume a single map image exists.
+2. Build a structured point database for puzzle candidates and other points of interest. For each point retain a stable ID, category, candidate world XYZ, source asset/object/class, region or level, coordinate-space notes, confidence/validation status, and discovered/completed state. Distinguish statically extracted candidate positions from runtime-verified locations.
+3. Calibrate world XY to map image pixels using recognizable control points observed both on the map texture and in live gameplay. First test an affine transform (scale, translation, rotation, possible axis inversion); use separate transforms per region/level if required. Validate with held-out points instead of trusting only the points used to fit the transform.
+4. Implement a standalone interactive map with pan/zoom, categories/layers, search, selected-point details, completed/discovered toggles, current live player position, distance-to-point, and optional route/path overlays. Treat Z as a separate height/floor dimension and avoid collapsing vertically distinct locations into one marker unless a floor filter is available.
+5. Keep map/puzzle data and most business logic outside the game. Later, expose a small stable feed/API of nearby or enabled markers to the in-process dylib. The dylib should initially be responsible only for obtaining in-process game/camera state and rendering screen-space markers at verified world positions.
+
+### 141.3. Relationship to the existing HUD and future dylib
+
+The current external C reader + Swift HUD remains the known-good live-position source and diagnostic fallback. The standalone map can consume the same JSON position feed, so it can be developed before any dylib work. Once the map and point database are validated, a separate dylib milestone can project world-space puzzle coordinates through the game's active camera into the viewport and draw markers in-game.
+
+This sequencing reduces risk: map extraction, puzzle discovery, coordinate calibration, and map interaction are independently testable. It also avoids tying progress on the puzzle database to fragile UE rendering hooks.
+
+### 141.4. Validation requirements
+
+- Do not claim all puzzle coordinates are recoverable from the game archives until asset formats and actor placement data are inspected.
+- Do not assume map pixels have a linear one-to-one relationship with world XY; test region-specific transforms and possible map distortion.
+- Mark source and confidence for every POI; runtime actor/name/transform confirmation is stronger evidence than an unvalidated static string or guessed position.
+- Keep the in-game overlay as a later presentation layer, not a prerequisite for building a useful interactive map.
