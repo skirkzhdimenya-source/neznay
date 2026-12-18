@@ -1004,3 +1004,34 @@ FPackageObjectIndex:
 6. чтения 32-byte FScriptObjectEntry массива;
 7. разрешения ObjectName через GlobalNameMap и построения Outer hierarchy.
 Сохранять результат в отдельный CSV/JSON; оригинальные global.utoc/global.ucas не изменять.
+
+
+## 21. Сессия 15 — точная семантика FMappedName и ObjectIndex
+
+### 21.1. Дополнительная сверка исходника CUE4Parse
+
+- FNameEntrySerialized.cs confirms FNameEntrySerialized.LoadNameBatch for UE5 reads NumNames, NumStringBytes, HashVersion, uint64 hash array, two-byte FSerializedNameHeader array, then UTF-8/UTF-16LE name payload.
+- FName.cs confirms the mapped name display semantics: FName(FMappedName, nameMap) resolves NameIndex and ExtraIndex; Text appends "_" + (Number - 1) when Number != 0.
+- FMappedName.cs confirms NameIndex = low 30 bits of first uint32; Type = top two bits; ExtraIndex is second uint32; enum values Package=0, Container=1, Global=2.
+- FPackageObjectIndex.cs confirms a uint64 TypeAndId with high two bits representing type and low 62 bits the ID/value. Types are Export=0, ScriptImport=1, PackageImport=2, Null=3.
+- FScriptObjectEntry.cs confirms a sequential 32-byte layout: FMappedName ObjectName, then GlobalIndex, OuterIndex, CDOClassIndex (each uint64-sized).
+
+Sources:
+- https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/UE4/Objects/UObject/FName.cs
+- https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/UE4/Objects/UObject/FNameEntrySerialized.cs
+- https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/UE4/IO/Objects/FMappedName.cs
+- https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/UE4/IO/Objects/FPackageObjectIndex.cs
+- https://github.com/FabianFG/CUE4Parse/blob/master/CUE4Parse/UE4/IO/Objects/FScriptObjectEntry.cs
+
+### 21.2. Interpretation of the first values
+
+For Silver Palace:
+- 0x00010299 = 66 201 name entries.
+- 0x0019B9C8 = 1 685 960 serialized name bytes.
+- The eight-byte HashVersion is 0x00000000C1640000.
+- Name payload starts at offset 662 026 (0xA1A8A) and ends at offset 2 347 986 (0x23C9B2), if the decoded header lengths sum to NumStringBytes.
+- The next int32 should be NumScriptObjects.
+
+### 21.3. Next action
+
+Implement a Python parser that verifies all calculated boundaries before reading names or object entries, decodes the name map, then parses each 32-byte FScriptObjectEntry. Resolve ObjectName through GlobalNameMap and OuterIndex through a dictionary keyed by GlobalIndex, building full outer paths. Save all parsed records to CSV; output only a bounded sample and keyword matches to the terminal.
