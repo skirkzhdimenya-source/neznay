@@ -6015,3 +6015,49 @@ The position vector at `RootComponent + 0x210` changed between two independent r
 Repeat the probe after switching to a different party character. Compare the Pawn pointer and the resulting position. If the Pawn pointer changes and its RootComponent position corresponds to the selected character, that will validate the active-party-character part of the chain. Do not implement or claim a finished HUD yet; the current utility is still a one-shot read-only probe.
 
 The two reads used `sudo`; the original non-root attempt failed at `task_for_pid`. No new core dump, LLDB attach, task suspension, target-memory write, injection, SIP change, or code-signing change was performed.
+
+
+## 138. Pawn chain follows party-character switch
+
+### 138.1. Live probe after switching party character
+
+Пользователь переключился на другого персонажа отряда и повторил тот же read-only probe с `sudo` против PID `32023`. Mach task port снова получен; main image и slide совпали с предыдущими измерениями.
+
+Unchanged upper chain:
+
+- GameEngine: `0x8B465C010`.
+- WorldContext[0]: `0x8B47BC010`.
+- GameInstance: `0x8BE97AA90`.
+- UWorld: `0x8AA667010`.
+- LocalPlayer: `0x8B41E1810`.
+- PlayerController: `0x8D1C65E10`.
+
+Changed character-specific pointers:
+
+- Previous Pawn (§136–137): `0x8F6701810`.
+- New Pawn after character switch: `0x904C7E810`.
+- Previous RootComponent: `0x8F5DDF110`.
+- New RootComponent: `0x8F9DA1C10`.
+
+New Pawn position read from `RootComponent + 0x210`:
+
+- X = `152656.297409475`
+- Y = `39076.307044693`
+- Z = `32214.067148552`
+
+### 138.2. Interpretation
+
+The stable GameEngine → WorldContext → GameInstance → LocalPlayer → PlayerController prefix resolves to the same controller, while Pawn and RootComponent both changed after the reported party-character switch. The position vector was also read successfully from the new RootComponent.
+
+This is strong runtime evidence that `PlayerController + 0x2D0` follows the Pawn currently controlled by that LocalPlayer, rather than permanently pointing to the previous party character. This supports the active-character interpretation for this tested switch. The exact character UObject name/class was not included in this probe output, so do not identify the new Pawn's specific character class from its address alone.
+
+### 138.3. Status and next step
+
+The read-only pointer chain is validated across:
+1. a separate live process address space from the old core snapshot;
+2. repeated reads with changing coordinates and stable Pawn pointers;
+3. a party-character switch where Pawn and RootComponent pointers both changed while the upper controller chain stayed stable.
+
+This is sufficient to begin a minimal continuously polling external coordinate reader based on the verified offsets, with runtime pointer validation on every update and clean failure handling. It is not yet a completed HUD; UI rendering and robustness still need implementation and testing.
+
+No target-memory writes, task suspension, injection, new core dump, LLDB attach, SIP change, or code-signing change was performed. The task-port read continued to require `sudo` in the observed setup.
