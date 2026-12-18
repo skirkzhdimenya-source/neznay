@@ -6253,3 +6253,42 @@ The AES mapping regex in the source was rechecked/fixed to use whitespace tokens
 The new project has not yet been compiled or run on the user's Mac. First run the documented `dotnet run` command with the existing `/tmp/SilverPalace_AES_Key_All342.txt`. Review mount counts, remaining unloaded UTOC GUIDs, and the ranked candidate CSVs before attempting texture decoding or loading individual assets.
 
 Do not repeat AES scanning or the 16,885-cell World Partition extraction. Preserve the existing sptool and its prior outputs.
+
+
+## 144. Current 1.0.0.33 asset inventory completed; candidate paths need precision filtering
+
+### 144.1. Successful current-build pass
+
+The user ran `tools/map_asset_inventory/MapAssetInventory.csproj` on the Mac against the active `Normal-1.0.0.33-001` tree and uploaded the terminal transcript as `j.txt`.
+
+Recorded results:
+- 532 UTOCs discovered; 520 additional UTOCs registered beyond the active-root provider initialization.
+- 0 UTOC registration errors.
+- 83 initial VFS mounts and 342 additional VFS mounts after submitting the 342 validated AES GUID/key mappings; total mounted VFS = 425.
+- 118 VFS readers remained in the provider's UnloadedVfs collection. The transcript reports zero GUIDs for these entries; this is not yet a diagnosis of why they remain unloaded. There were no registration errors and no key-submission exceptions in the report. Do not invent missing keys or assume these are all active content.
+- 475,845 virtual files visible through the mounted provider.
+- Candidate rows retained per container (including duplicate virtual paths across patch containers): 195 broad map-name matches, 10,571 broad puzzle/POI/task-region matches, and 2,075 non-generated `/Maps/` UMAP package matches.
+- Extension counts: 364,965 `uasset`, 85,375 `ubulk`, and 25,505 `umap`.
+
+This current-build inventory is the first successful broad VFS path pass for version 1.0.0.33. Do not repeat the 342-key discovery or the entire VFS inventory without a reason.
+
+### 144.2. Candidate-quality finding
+
+The first rows in the broad candidate report demonstrate substantial false positives:
+- Map-name matches include Wwise audio assets under `Audio/WwiseAudio/.../Amb_Map`, cinematic/sequence levels under `ArtRes/SeqRes/.../Map`, and investigation-scene packages under `CaseInspect/*_Map.umap`.
+- Puzzle/POI matches include character animation assets under `ArtRes/AnimRes` because words such as `Puzzle`, `Chest`, and related tokens occur in animation names.
+- Therefore, the raw counts are matching paths, not counts of real map images or placed puzzle instances. No map texture has yet been decoded, and no new puzzle location/XYZ has been established by this pass.
+
+### 144.3. Ranked candidate review helper
+
+Added `tools/map_asset_inventory/ReviewCandidates.py`. It reads the already-created local CSVs, groups duplicate virtual asset paths while retaining container provenance, filters known audio/animation/cinematic noise, and emits:
+- `MapShortlist.csv`
+- `PuzzlePOIShortlist.csv`
+- `WorldLevelShortlist.csv`
+- `Review_Summary.txt` (also copied to clipboard when `pbcopy` is available)
+
+The helper has been fetched back from GitHub to verify its committed contents. It has not yet been run on the user's Mac, so shortlist contents and ranking quality remain unvalidated.
+
+### 144.4. Next step
+
+Run the candidate review helper against `/tmp/SilverPalace_MapAssetInventory`. Inspect the ranked world-level shortlist for `SP_OW_Main`, MainGrid/Middle/Near, sewer, and other open-world packages; inspect the ranked puzzle list for explicit puzzle actors, POI flags, task regions, and data assets. Use exact current container provenance before loading any asset. Then decode only a small, high-confidence set of map candidates and inspect the resulting images. Keep the existing MainMapProbe HLOD BaseColor tiles as a separate reconstruction path; their map layout and texture coverage are still unverified.
