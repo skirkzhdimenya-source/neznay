@@ -125,6 +125,48 @@ string DescribeResolved(ResolvedObject? resolved)
     return name;
 }
 
+string ImportPath(CUE4Parse.UE4.Assets.Package package, int importTableIndex, HashSet<int>? visited = null)
+{
+    visited ??= new HashSet<int>();
+    if (importTableIndex < 0 || importTableIndex >= package.ImportMap.Length || !visited.Add(importTableIndex))
+        return "[invalid/cyclic import " + importTableIndex + "]";
+    var item = package.ImportMap[importTableIndex];
+    var outerIndex = item.OuterIndex?.Index ?? 0;
+    var prefix = "";
+    if (outerIndex < 0)
+        prefix = ImportPath(package, -outerIndex - 1, visited);
+    else if (outerIndex > 0)
+        prefix = "[export " + (outerIndex - 1) + "]";
+    var objectName = item.ObjectName.Text;
+    if (string.IsNullOrEmpty(prefix))
+        return objectName;
+    return prefix + "." + objectName;
+}
+
+void DumpImport(CUE4Parse.UE4.Assets.Package package, int rawIndex, string propertyName)
+{
+    if (rawIndex >= 0)
+    {
+        Add("  IMPORT_DETAIL " + propertyName + ": not an import index (" + rawIndex + ")");
+        return;
+    }
+    var importTableIndex = -rawIndex - 1;
+    if (importTableIndex < 0 || importTableIndex >= package.ImportMap.Length)
+    {
+        Add("  IMPORT_DETAIL " + propertyName + ": out of range; raw=" + rawIndex + " tableIndex=" + importTableIndex);
+        return;
+    }
+    var item = package.ImportMap[importTableIndex];
+    Add("  IMPORT_DETAIL " + propertyName);
+    Add("    RawIndex=" + rawIndex + " | ImportMap[" + importTableIndex + "]");
+    Add("    ObjectName=" + item.ObjectName.Text);
+    Add("    ClassPackage=" + item.ClassPackage.Text);
+    Add("    ClassName=" + item.ClassName.Text);
+    Add("    PackageName=" + item.PackageName.Text);
+    Add("    OuterIndex=" + (item.OuterIndex?.Index.ToString() ?? "(null)"));
+    Add("    ImportPath=" + ImportPath(package, importTableIndex));
+}
+
 void DumpObject(UObject obj, int depth, HashSet<string> visited)
 {
     var objectId = obj.GetFullName();
@@ -154,6 +196,8 @@ void DumpObject(UObject obj, int depth, HashSet<string> visited)
             var index = objectProperty.Value;
             var resolved = index.ResolvedObject;
             Add(line + "Index=" + index.Index + " | " + DescribeResolved(resolved));
+            if (index.Index < 0 && obj.Owner is CUE4Parse.UE4.Assets.Package ownerPackage)
+                DumpImport(ownerPackage, index.Index, prop.Name.Text);
             if (depth < 2 && resolved?.TryLoad(out var child) == true)
                 DumpObject(child, depth + 1, visited);
         }
