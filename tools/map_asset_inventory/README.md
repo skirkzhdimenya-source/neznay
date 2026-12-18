@@ -35,3 +35,21 @@ Scores are only a triage aid. A high score is not proof that an actor is a puzzl
 - The current-map key-probe/capture helpers are retained for historical reproducibility only and are not part of the current workflow.
 
 Never print or commit AES key bytes. Record only GUID, container provenance, mount status, and non-secret fingerprints.
+
+## Inspect the TreasureChest actor in its World Partition cell
+
+The shortlist identified one high-priority candidate: actor name `SkeletalMeshActor_UAID_10FFE083E33E098C02_1707409925`, label `AN_INT_OPW_TreasureChest_02_Close`, in cell `C5LWPP9V9I7E9ZNNV0CQWBD0D`. Its CSV row classifies it as `SkeletalMeshActor`, so this is not yet proof of an interactive chest.
+
+The focused CUE4Parse probe loads only that cell package after mounting the installed IoStore containers. It explicitly excludes `Normal-1.0.0.33-001`, uses the existing 342-key local file without printing key bytes, and never attaches to the game or creates a core dump.
+
+Run from the existing `~/SilverPalaceMapInventory` folder:
+
+    mkdir -p chest_probe
+    cd chest_probe
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/ChestProbe.csproj" -o ChestProbe.csproj
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/Program.cs" -o Program.cs
+    dotnet run --project ChestProbe.csproj -- /tmp/SilverPalace_AES_Key_All342.txt /tmp/SilverPalace_TreasureChest_Probe.txt
+
+The report is saved to `/tmp/SilverPalace_TreasureChest_Probe.txt` and copied to the clipboard when `pbcopy` is available. It includes the cell's mounted-container provenance, actor-like exports, the target actor's class/outer/template, its component references, resolved component properties (including the skeletal mesh), and any other chest/interaction-named actors in the same cell. The first run may take a little time because the provider registers and mounts the installed non-.33 UTOCs.
+
+The result must distinguish a visual chest mesh from a gameplay actor/component that actually owns interaction or puzzle behavior. Do not label the chest as interactable unless the actor/class/component evidence supports that conclusion.
