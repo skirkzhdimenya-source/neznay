@@ -153,6 +153,11 @@ void DumpImport(IoPackage package, int rawIndex, string propertyName)
         var importRef = item.AsPackageImportRef;
         Add("    ImportedPackageIndex=" + importRef.ImportedPackageIndex);
         Add("    ImportedPublicExportHashIndex=" + importRef.ImportedPublicExportHashIndex);
+        var exportHashes = package.ImportedPublicExportHashes;
+        if (exportHashes != null && importRef.ImportedPublicExportHashIndex < exportHashes.Length)
+            Add("    ImportedPublicExportHash=0x" + exportHashes[importRef.ImportedPublicExportHashIndex].ToString("X16"));
+        else
+            Add("    ImportedPublicExportHash=(unavailable)");
 
         try
         {
