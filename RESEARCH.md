@@ -4999,3 +4999,47 @@ The inspected functions do not directly call `sub_103F85630) or write `SaveGame 
 ### 112.6. Next bounded step
 
 Inspect `sub_103F84C0C` (the object returned before the existing SaveGame instance type-check), `sub_103F84144` (the caller immediately before `sub_103F8419C)), and `sub_1013FE1FC` with its immediate callers. The goal is to identify how a SaveGame instance is found/created and whether its `OwningPlayer) field gets populated indirectly. Continue static analysis only; no LLDB attach and no new process dump.
+
+
+## 113. GameplayStatics GetPlayerController resolves controllers from World-owned collections
+
+The user shared `SilverPalace_IDA_WorldController1.txt`. This is the first direct analysis of the GameplayStatics controller lookup branch after deliberately setting the SaveGame path aside. No IDA renames were made.
+
+### 113.1. Entry point and World resolution
+
+`sub_103FA5F84` is the reflected wrapper for `GameplayStatics.GetPlayerController`. It extracts the WorldContextObject and PlayerIndex arguments, then calls `sub_103FA6050(WorldContextObject, PlayerIndex)` and stores the returned pointer as the result.
+
+`sub_103FA6050` calls `sub_1047A5700(qword_10D57B620, WorldContextObject, 1)`. The helper invokes a virtual method on the context object at vtable byte offset `+0x190` (slot 50) to obtain a UWorld. When the context is null or no World is returned, the lookup yields null and the strict mode-1 path emits the corresponding diagnostic.
+
+### 113.2. Candidate selection from World-owned structures
+
+Once it has the World, `sub_103FA6050` examines several World-relative structures. One branch starts at `World +0x2B0`; after validating a back-reference to the same World, it iterates an array-like structure and obtains candidate pointers from entries at offset `+0x30).
+
+Another branch starts from `World +0x238`. The pointed-to structure has an array-like data pointer at `+0x2A8) and count at `+0x2B0). Candidates are passed to `sub_1044669C8`, which was previously established as the `/Game/PlayerController` class check. Depending on the branch, candidates with a non-null validated `LocalPlayer` reference via `sub_10443DFD8` may be skipped. The function counts qualifying candidates and returns the one matching the requested PlayerIndex.
+
+Do not assign class names or UE field names to the World offsets `+0x2B0`, `+0x238`, or the nested offsets yet; their exact owning structure types have not been independently established.
+
+### 113.3. World-owned object-handle fallback
+
+If the earlier candidate paths do not select a controller, `sub_104838B14(World)` simply returns `World +0x320`. In this use, the returned structure is traversed as an array-like collection of handles. Each entry is resolved by `sub_101444AD4`.
+
+`sub_101444AD4` interprets the entry as a two-part weak object handle: an object index and serial value. It resolves the index through the chunk table rooted at `qword_10D535EB8), checks the serial and item flags, and returns the UObject pointer only when the handle is still valid. This is a general weak-handle resolution helper, not itself a PlayerController getter.
+
+### 113.4. What is and is not solved
+
+Confirmed static lookup route:
+```
+WorldContextObject
+  -> virtual call at +0x190
+  -> World
+  -> World-owned controller candidate collections
+  -> /Game/PlayerController class validation
+  -> requested PlayerIndex
+  -> PlayerController pointer returned
+```
+
+This identifies a real in-engine function that returns a controller pointer at runtime. It does not yet provide a runtime WorldContextObject, a live PlayerController address, or the actual coordinate values. The existing static suffix remains `PlayerController +0x2D0 -> Pawn +0x1A0 -> RootComponent +0x210`.
+
+### 113.5. Next bounded step
+
+Inspect `sub_1044669C8` and `sub_10443DFD8` directly to document the exact class/reference validation. Inspect sibling GameplayStatics functions `sub_103FA5DDC` (GetPlayerCharacter), `sub_103FA5C44` (GetPlayerCameraManager), and `sub_103FA6248` (GetPlayerControllerFromID), then a small number of direct callers of `sub_103FA6050` to identify a real WorldContextObject source in the game's own gameplay code. Continue static analysis; do not attach LLDB or create a new process dump.
