@@ -2402,3 +2402,32 @@ Probe использует `FSoftObjectPath.TryLoad(provider, out UObject)`. П�
 Пока не делать вывод, что все 40 предыдущих ошибок — missing file: проверен только один неудачный пример. Нужен полный file-existence audit.
 
 Новый memory dump не нужен; ключи остаются в Keychain.
+
+## 48. Сессия 41 — полный аудит доступности World Partition cell packages
+
+Пользователь запустил file-existence audit по всем `UWorldPartitionRuntimeLevelStreamingCell` в `SP_OW_Main`. Для каждой ссылки `WorldAsset` извлечён package path и вызван `provider.TryGetGameFile(packagePath, out file)`.
+
+Результаты:
+- Provider inventory: 23 241 файлов.
+- Typed cells: 16 871; cells с WorldAsset: 16 869.
+- Cell packages present: 3 329 (19.7%).
+- Cell packages missing: 13 540 (80.3%).
+- Число найденных `.umap` в `/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/`: 3 329, совпадает с числом доступных cell packages.
+
+Распределение:
+- MainGrid: 5 973 total, 1 127 present, 4 846 missing.
+- Middle: 3 497 total, 701 present, 2 796 missing.
+- Near: 2 691 total, 542 present, 2 149 missing.
+- ProbeGINight: 1 486 total, 293 present, 1 193 missing.
+- ProbeGI: 1 486 total, 318 present, 1 168 missing.
+- HLOD0_64m_399m: 1 083 total, 212 present, 871 missing.
+- ProjectionMask: 270 total, 64 present, 206 missing.
+- SewerEntrance: 101 total, 16 present, 85 missing.
+- HLOD1_256m_599m: 98 total, 27 present, 71 missing.
+- AndLogicOperator: 95 total, 16 present, 79 missing.
+- ProbeGIUnderground: 52 total, 7 present, 45 missing.
+- FoliageLarge: 37 total, 6 present, 31 missing.
+
+Interpretation: absence is broad across every grid tier, not concentrated in one contiguous grid. This establishes that the currently mounted VFS has only 3,329 of the referenced cell packages; it does not yet establish why. Main hypotheses still open: additional containers or nested PAK/IoStore directories not mounted (current provider was initialized against the `Normal-1.0.0.1-005` directory using `SearchOption.TopDirectoryOnly`), game-downloaded/optional content elsewhere, or a partial client content set. Do not assert which explanation is correct until inspecting all relevant directories and container files.
+
+Next diagnostic: enumerate `.pak`, `.utoc`, and `.ucas` recursively under the game's `PersistentDownloadDir` and PlayCover app's `cookeddata/silverpalace/content` roots, with path and size. Then mount any newly discovered containers only after assessing their role. No new memory dump required.
