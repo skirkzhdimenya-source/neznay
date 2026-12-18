@@ -3652,3 +3652,57 @@ No named UE runtime symbols such as `UObject`, `UWorld`, `AActor`, `APawn`, `ACh
 The Mach-O symbol table has a substantial defined-symbol range, but the inspected names are predominantly SDK/framework symbols rather than useful UE gameplay symbols. The one local-symbol count and the `nm` line count should be kept distinct; do not conflate output-line counts with every internal symbol-table record.
 
 Next, classify the defined symbols by actual mangling/name families (Swift `$s`, C++ Itanium `_Z`, Objective-C metadata/method symbols, and other C names) and inspect targeted UE reflection/type/property strings with file offsets. This remains an offline-only step. No LLDB session, process-memory read, memory write, new dump, executable modification, or game-file change occurred in this inspection.
+
+## 75. UE5 reflection strings and C++ symbol families
+
+### 75.1. Symbol-family counts
+
+User classified defined symbols from `nm -arch arm64 -m` using name-family heuristics and observed:
+- Swift-mangled (`_$s`): 9,452;
+- C++ Itanium (`__Z` prefix as represented by Darwin `nm` output): 2,087;
+- Objective-C metadata (`_OBJC_`): 2,578;
+- Objective-C methods (the chosen `external [-+]\[` pattern): 0;
+- other defined symbols: 11,475.
+
+These are heuristic classifications by textual pattern and should not be read as a definitive semantic classification of every symbol. The non-Swift symbol sample and the first C++ sample mostly show platform/third-party components such as AFSDK, OpenSSL, SQLite/AK, Lua, Eigen, CRIWARE audio/media, DeviceInfo, SDKMsgQueue, and APM/MMKV. No clearly named UE core/gameplay function appeared in the displayed C++ sample.
+
+### 75.2. UE reflection/property strings
+
+User ran `strings -a -t x` against the on-disk main executable. The output includes UE reflection/type/property indicators with these file offsets:
+- `0xa2448b3` `ByteProperty`;
+- `0xa2448c0` `IntProperty`;
+- `0xa2448cc` `BoolProperty`;
+- `0xa2448d9` `FloatProperty`;
+- `0xa2448e7` `ObjectProperty`;
+- `0xa2448f6` `NameProperty`;
+- `0xa244903` `DelegateProperty`;
+- `0xa244923` `ArrayProperty`;
+- `0xa244931` `StructProperty`;
+- `0xa244978` `InterfaceProperty`;
+- `0xa2449b7` `SoftObjectProperty`;
+- `0xa244a2e` `MapProperty`;
+- `0xa244a3a` `SetProperty`;
+- `0xa244a5e` `EnumProperty`.
+
+Additional named reflection/runtime strings:
+- `0xa247ac2` `BlueprintGeneratedClass`;
+- `0xa2f31b5` `UWorld::InitializeActorsForPlay`;
+- `0xa30b493` `UObject`;
+- `0xa30b49b` `UClass`;
+- `0xa30c21a` `FName`;
+- `0xa30c2c8` `UWorld`;
+- `0xa2494e1` `./Runtime/CoreUObject/Private/UObject/UObjectArray.cpp`;
+- `0xa249518` `./Runtime/CoreUObject/Private/UObject/UObjectBase.cpp`;
+- `0xa24959c` `./Runtime/CoreUObject/Private/UObject/UObjectGlobals.cpp`.
+
+The binary also contains Lua binding diagnostics mentioning invalid UObject pointers, TArray, and a validation string for `APlayerController`. These are evidence that Lua/native integration references UE object concepts, but the strings alone do not prove which runtime code path uses them.
+
+### 75.3. Interpretation and limits
+
+The UE5 build contains retained runtime/reflection-related type and source strings despite the absence of readable UE names in the filtered public symbol table. This supports an offline static-analysis path: use these strings as anchors, identify their containing Mach-O section and code/data references, and recover the associated runtime registration/type metadata. The `strings -t x` values are file offsets, not runtime virtual addresses; mapping them to runtime addresses requires the corresponding segment/section file-offset and VM-address relationship, plus the image slide where relevant.
+
+No player coordinate address, player pawn instance, `UWorld` pointer, or live-memory value has been identified. No process attach or memory read occurred in this pass. The game binary was inspected read-only; no patching, code injection, new dump, or game-file modification was performed.
+
+### 75.4. Next bounded inspection
+
+Continue offline: query the Mach-O section/load-command mapping for the file range around `0xa244000–0xa30d000`, extract a focused window of adjacent UE strings, and inspect references to the known strings in the executable. Prefer small, targeted output rather than another broad `strings` dump. Before resuming LLDB use, obtain confirmation that the game audio recovered after restarting Silver Palace.
