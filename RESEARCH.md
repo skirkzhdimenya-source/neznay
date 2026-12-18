@@ -5766,3 +5766,66 @@ Xref contexts показывают, что несколько функций з�
 Сравнить arguments, return value usage, offsets `+0x208`, `+0x210`, `+0x218`, и выяснить, является ли возвращаемый объект `FWorldContext`, `UWorld` или другой context wrapper. Все новые имена до подтверждения должны иметь префикс `HYP_`.
 
 Новый core не создавался; чтение отчёта было offline. В этом шаге не было live attach, изменения памяти игры или инъекции.
+
+## 133. Correction: sub_1047876E8 creates/registers a new World Context; GameEngine WorldContexts array identified
+
+### 133.1. Definitive behavior from decompilation
+
+Пользователь прислал полный IDA decompilation функции `0x1047876E8`, ранее временно названной `HYP_EngineWorldContextLookup`. Декомпиляция показывает, что эта функция НЕ ищет существующий World Context:
+
+- Allocates a new object via `operator new(0x2C8)`.
+- Initializes most fields to zero/default values.
+- Stores the second argument byte at object offset `+0x00`.
+- Appends the new object pointer to an engine-owned dynamic array.
+- Increments a separate engine counter.
+- Builds a generated string with prefix `"C"` and the counter value; passes it through `sub_101185BE8`.
+- Stores the generated identifier/result at new object offset `+0xA0`.
+- Returns the newly allocated object.
+
+По структуре и роли это с высокой уверенностью соответствует Unreal-style `UEngine::CreateNewWorldContext(EWorldType::Type)` или эквивалентной обёртке/модифицированной реализации. Точное имя native API пока не доказано; IDA name должен оставаться с `HYP_` prefix до окончательной проверки.
+
+### 133.2. GameEngine WorldContexts storage layout confirmed
+
+Из кода создания:
+- `GameEngine + 0xFD0` — data pointer массива указателей на WorldContext objects.
+- `GameEngine + 0xFD8` — Num.
+- `GameEngine + 0xFDC` — Max/capacity.
+- `GameEngine + 0xFE0` — отдельный counter, используемый при генерации строкового идентификатора.
+- Массив расширяется через `sub_100FEB250(engine + 0xFD0, old_num)` при необходимости.
+- Новый Context pointer записывается по `data + 8 * old_num`.
+
+Точные физические offsets и операции полностью видны в decompile, поэтому это уже не эвристическое TArray-предположение.
+
+### 133.3. Why callers passed 0
+
+Предыдущая гипотеза, что вызов `HYP_EngineWorldContextLookup(GameEngine, 0)` означает поиск World Context с индексом 0, была неверной. После выяснения реальной роли функции, второй аргумент передаётся как type/tag byte для создаваемого контекста (вероятно enum-like WorldType). Точные enum значения в этой сборке ещё не подтверждены.
+
+Функции вроде `sub_1047A5F80` и `sub_1047A6064` сначала обходят engine-owned array (pointer `+0xFD0`, Num `+0xFD8`), ищут подходящий существующий context по одному из его полей; только при отсутствии подходящего объекта создают fallback context через `HYP_EngineWorldContextLookup(GameEngine, 0)`. В частности, поиск в `sub_1047A5F80` сравнивает параметр `a2` с field `ContextCandidate + 0x2C0`; точное значение этого поля/ключа пока не установлено.
+
+### 133.4. Context object internal array
+
+Из callers и decompilation:
+- Context object `+0x210` — data pointer внутреннего массива.
+- Context object `+0x218` — Num этого массива.
+- Callers индексируют записи с шагом `0x10`, поэтому это массив 16-byte entries (not pointer array with 8-byte stride).
+- Context object `+0x208` используется в нескольких callers как pointer на UObject/related context object; точное semantic field name пока не установлено.
+- Context object `+0x2C0` — ключ, с которым некоторые функции сравнивают входной аргумент при поиске соответствующего context.
+
+Не отождествлять поля `+0x208`, `+0x210`, `+0x218`, `+0x2C0` с UWorld или LocalPlayer без отдельной проверки.
+
+### 133.5. Important independent chain already established
+
+Ранее в core snapshot подтверждена связь:
+`GameEngine → GameInstance → LocalPlayer → SPPlayerController → Pawn → RootComponent → FVector`
+и связанный `SP_OW_Main UWorld`. Этот факт не меняется. Нынешнее уточнение касается именно роли вспомогательной функции создания World Context и engine-owned context registry, а не опровергает координаты/объекты из §§129–131.
+
+### 133.6. Next focused IDA step
+
+Переименовать `0x1047876E8` только в гипотетическое имя `HYP_UEngine_CreateNewWorldContext` (сохранить HYP_ до подтверждения). Затем адресно декомпилировать:
+- `sub_1047A5BA4` — uses the engine context array and loops over internal 16-byte entries;
+- `sub_1047A5F80` and `sub_1047A6064` — lookup helpers with fallback creation;
+- `sub_1047A6C1C` — receives a newly created/found context and additional argument;
+- `sub_1047A6A88`, `sub_1047A6640` — context-dependent worker routines.
+Goal: determine how to retrieve an existing context from `GameEngine + 0xFD0`, and which field resolves to the current UWorld. Do not treat calls to the create helper as a live lookup.
+
+Новый core не создавался. Присланный результат получен из статической IDA database/decompiler; live attach и изменение памяти игры не выполнялись.
