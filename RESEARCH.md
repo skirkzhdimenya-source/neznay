@@ -4448,8 +4448,8 @@ The user executed the rename script in the already-open IDA database and pasted 
 - `0x103A6E4F0`: `sub_103A6E4F0` -> `HYP_Actor_ExecK2_GetActorLocation`
 
 These names deliberately retain `HYP_`. The confirmed behavior is the wrapper-level data flow:
-- Actor offset `+0x1A0) is read and returned as the RootComponent pointer by the function registered under `K2_GetRootComponent`.
-- The function registered under `K2_GetActorLocation` reads 24 bytes from RootComponent-relative offset `+0x210) (split as a 16-byte and an 8-byte load) into the output buffer, or emits a default vector when RootComponent is null.
+- Actor offset `+0x1A0`) is read and returned as the RootComponent pointer by the function registered under `K2_GetRootComponent`.
+- The function registered under `K2_GetActorLocation` reads 24 bytes from RootComponent-relative offset `+0x210`) (split as a 16-byte and an 8-byte load) into the output buffer, or emits a default vector when RootComponent is null.
 
 The exact universal UE source/API identity and the live local-player object are not established. These offsets are specific to the analyzed Silver Palace binary/build.
 
@@ -4466,7 +4466,7 @@ The user shared `SilverPalace_IDA_PlayerController1.txt`. This section records t
 
 The reflected metadata table associates:
 - String `K2_GetPawn` at `0x10A2CC9C9`
-- Exec wrapper `sub_103E50094` at `0x103E50094` (metadata record around `0x10BB468B0))
+- Exec wrapper `sub_103E50094` at `0x103E50094` (metadata record around `0x10BB468B0`
 - Lazy UFunction metadata accessor `sub_103E500C8` at `0x103E500C8` (record around `0x10BB46CE8`).
 
 The actual exec wrapper `sub_103E50094` is only 0x1C bytes and performs:
@@ -4515,7 +4515,7 @@ The first scan found one data reference to the exact string `LocalPlayer` at `0x
 Inspect:
 - `sub_103F8331C` callers / enclosing UFunction metadata and class ownership to establish the dynamic receiver class for `GetLocalPlayerController`;
 - `sub_103FA6050` and wrapper `sub_103FA5F84` to understand the WorldContextObject/player-index route through GameplayStatics;
-- the `GetLocalPlayerController` metadata records around `0x10BB82530`, `0x10BB82D60`, and `0x10BB83040`, plus `sub_103F82D88), to identify the owning class;
+- the `GetLocalPlayerController` metadata records around `0x10BB82530`, `0x10BB82D60`, and `0x10BB83040`, plus `sub_103F82D88`,  to identify the owning class;
 - only then look for the actual `ULocalPlayer` or GameInstance object source.
 
 The now-established static suffix is:
