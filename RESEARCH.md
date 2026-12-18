@@ -1693,3 +1693,164 @@ IDA разделила первый UTF-16LE символ `U` в отдельн�
 3. Из `SPEditorExcel` извлечь все puzzle config roots и их nested names.
 4. По наиболее специфичным runtime class/method names искать C++ source paths и log message templates в `SilverPalaceClient`.
 5. После этого перейти к подходящим data assets / DataTables / Lua / level packages и найти реальные puzzle IDs, map names и transforms. Не делать вывод о координатах до извлечения level/content data.
+
+
+## 31. Сессия 25 — подробная карта puzzle runtime, clues, lockpicking и POI
+
+### 31.1. Runtime: SPPuzzleSystem
+
+Извлечено 37 ScriptObject-записей:
+- `AddPuzzleObject`;
+- `BeginPuzzleFinishing`, `TryBeginPuzzleFinishing`;
+- `CheckPuzzleIsValid`;
+- `CreatePuzzleInstance`, `DestroyPuzzleInstance`;
+- `GetPuzzleContainer`, `GetPuzzleInstanceByInteractingObjectUID`;
+- `GetPuzzleProgress`, `GetPuzzleFailReason`;
+- `LoadPuzzleSystemData`;
+- `SetPuzzleFailReasonByInteractingObject`;
+- `SetPuzzleProgressByInteractingObject`;
+- `UpdatePuzzleInstanceProperty`, `UpdatePuzzleObjectProperty`;
+- `SetFloatParameterValue`, `SetRotatorParameterValue`, `SetVectorParameterValue`;
+- `ConsumeMessageData`, `ConsumeParameterValues`, `ConsumePhysicsSleepData`.
+
+`SPPuzzleComponent` (9 records):
+- `CompleteFinishingTask`;
+- `GetBlackboardValue`, `SetBlackboardValue`;
+- `GetConditionParameters`;
+- `GetPuzzleContainerTransform`, `GetPuzzleID`, `GetSplineComponent`.
+
+**Интерпретация:** puzzle runtime поддерживает создание/удаление экземпляров, идентификацию по ID и UID взаимодействующего объекта, прогресс/ошибку, параметры и завершение. Это достаточно сильная карта жизненного цикла загадки, но конкретные puzzle IDs/активности/координаты в глобальном ScriptObjects не находятся.
+
+### 31.2. Runtime: InteractingActor и InteractingObjectManager
+
+`InteractingActor` (76 records) включает:
+- идентификаторы: `GetInteractingObjectInstanceID`, `GetInteractingObjectTypeID`, `GetSPActorInfoUniqueID`;
+- геометрия/позиция игрока и камеры: `GetActorDistanceToPlayer`, `GetActorDistanceToCamera`, `GetActorToPlayerVector`, `GetAngleToPlayer`, `GetCurrentCameraTransform`, `GetValidLocation`;
+- состояние: `IsInteractingObjectActive`, `K2_OnActionStateChanged`, `K2_OnActiveStateChange`, `K2_OnDisableLogicChange`;
+- логические события: `SendLogicEvent`, `ConsumePendingLogicEvents`, `SetLogicEventReady`;
+- reset: `ForceResetSafePosition`, `ResetSafePosition`, `SetOverlapResetBox`;
+- действия объекта: `K2_OnInteractiveDamage`, `K2_OnNotifyMessage`, `SetIdentifiedString`.
+
+`InteractingObjectManager` (41 records) включает:
+- `CreateInteractingEntry`, `CreateInteractingEntry_ByInstanceID`, `CreateInteractingEntry_ByTransform`;
+- `DestroyInteractingEntry`, `DestroyAllInteractingEntry`;
+- `AsyncLoadPhysicsConfigDTPath`;
+- `SetInteractingObjectDisableLogic`, `SetInteractingObjectHideInGame`;
+- `SetInteractingObjectNeedTickDistanceToPlayer`, `SetInteractingObjectNeedTickDistanceToCamera`;
+- `StartLoadPlotActor`, `StartLoadSequence`, `OnPlotActorAssetReady`;
+- `RegisterResetVFX`, `SpawnResetAppearVFX`, `SpawnResetDisappearVFX`.
+
+**Интерпретация:** взаимодействующие объекты имеют ID/type ID, собственные состояния, logic events и reset lifecycle; manager умеет создавать entry по instance ID или transform. Это перспективный мост к экземплярам объектов на карте и их идентификаторам.
+
+### 31.3. Runtime: InteractingObjectStateFlowLoader
+
+12 records:
+- `ImportFromJson`, `ImportFromJsonString`, `ImportStateFlowLoaderFromJsonString`;
+- `ExportToJson`, `ExportToJsonString`;
+- `GetConditionGroupSwitchToIndex`;
+- `GetFromStateToStateConditions`, `GetLeaveStateConditions`, `GetToStateConditions`;
+- `ResetStateFlowIndex`.
+
+Это прямой признак сериализуемых state-flow описаний взаимодействующих объектов. Не установлено, где именно JSON хранится в cooked content, но этот класс даёт конкретное направление для поиска соответствующих JSON/assets.
+
+### 31.4. Runtime: lockpicking и отличие от target lock
+
+`SPLockpickingActor` (27 records вместе с Default__ и component subobjects):
+- `AdvanceLockpickRotation`;
+- `CalculateJammedAngle`;
+- `CheckUnlockStatus`;
+- `GetLockLocation`, `GetLockMesh`, `GetLockPickMesh`;
+- `GetLockpickDeviationCoefficient`;
+- `InitializeLockPickGameplay`;
+- `PlayLockPickBrokenAnim`, `PlayLockPickRestartAnim`, `PlayLockPickSuccessAnimation`;
+- `SetCurrentLockpickDurability`;
+- `SyncLockpickTargetRotation`;
+- `UpdateLockpickRotationFromMouseDelta`, `UpdateLockpickViberateRotation`, `UpdateModifiedLockRotation`;
+- default components: `LockShape`, `LockpickRotation_Root`.
+
+Это убедительно указывает на отдельную механику lockpicking (вращение от мыши/ввода, заедание, прочность отмычки, состояние успеха/поломки). Её связь именно с сейфами пока не подтверждена.
+
+**Важная поправка по ложным совпадениям:**
+- `SPLockTargetSystem` — это combat target locking: HardLock/SoftLock, lock target, focus/camera, skill soft lock. Это не lockpicking/safe system.
+- `SafeZoneController` — экранные safe-area margins/fold state/mobile DPI, а не сейфы.
+- Ранее полученные строки с этими двумя именами не включать в кандидаты сейфов.
+
+### 31.5. Runtime: POI/task regions
+
+`SPGamePOITaskRegionSystem` (12 records):
+- `ActiveRegion`, `DeactiveRegion`;
+- `CheckCharacterState`;
+- `CheckPlayerInRegion`, `CheckPlayerInRegionByTaskID`;
+- `IsInPOIRange`, `IsInPOITaskRegion`;
+- `InitConfig`, `OnPOITaskRegionSystemDataLoaded`, `ShowDebugDraw`.
+
+Это сильная зацепка на регионы карты/точки интереса, но конкретные POI names/IDs/координаты ещё не найдены.
+
+### 31.6. Runtime: alternate-light hidden clues
+
+`SPCaseInspectAlternateLightSystem` (20 records):
+- `AddHiddenClueTarget`;
+- `ClearHiddenClueTargets`;
+- `CollectValidHitClueIDs`;
+- `SetClueTargetDetectionEnabled`;
+- `SetAlternateLightActor`;
+- `SetDetectionEnabled`, `SetDetectionModeParams`;
+- `BeginSession`, `EndSession`;
+- `GetMouseWorldDirection`, `GetWorldDirectionByScreenPosition`;
+- `SetItemLightPose`, `SetLightParams`, `UpdateLightPose`.
+
+Это свидетельствует о механизме обнаружения скрытых clue targets с alternate light actor / detection parameters. Возможная связь с расследованиями/головоломками остаётся гипотезой, но это один из самых перспективных отдельных механик поиска.
+
+### 31.7. Editor authoring: puzzle conditions/actions
+
+В `SPLevelEditor` обнаружены редакторские компоненты. Actions:
+- `SPLEPuzzleActionLogicKeyComponent`;
+- `SPLEPuzzleActionCustomEventComponent`;
+- `SPLEPuzzleActionCountdownComponent`;
+- `SPLEPuzzleActionMultiTransformComponent`;
+- `SPLEPuzzleActionPlayLevelSequenceComponent`;
+- `SPLEPuzzleActionPlayScenarioComponent`, `...WithParamComponent`;
+- `SPLEPuzzleActionReleaseExternalSequenceComponent`;
+- `SPLEPuzzleActionSetObjectParameterComponent`;
+- `SPLEPuzzleActionSetPhysicsStateComponent`;
+- `SPLEPuzzleActionSetPuzzleStateComponent`;
+- `SPLEPuzzleActionShowToastWidgetComponent`;
+- `SPLEPuzzleActionTeleportPlayerComponent`;
+- `SPLEPuzzleActionTransformComponent`;
+- `SPLEPuzzleActionTriggerDamageComponent`;
+- `SPLEPuzzleActionTryResetObjectComponent`;
+- `SPLEPuzzleActionCameraComponent`.
+
+Conditions:
+- `SPLEPuzzleConditionLevelSequenceCallEventComponent`;
+- `SPLEPuzzleConditionLevelSequencePlayFinishComponent`;
+- `SPLEPuzzleConditionMessageComponent`;
+- `SPLEPuzzleConditionMultiRangeComponent`;
+- `SPLEPuzzleConditionPlayerInRangeComponent`;
+- `SPLEPuzzleConditionPuzzleStateComponent`;
+- `SPLEPuzzleConditionRangeComponent`;
+- `SPLEPuzzleConditionRotationComponent`;
+- `SPLEPuzzleConditionScenarioFinishComponent`;
+- `SPLEPuzzleConditionSphereComponent`;
+- `SPLEPuzzleConditionStateComponent`.
+
+Также:
+- `SPLEPuzzleInstanceActor` имеет `ValidRange`, preview activate/finish state;
+- `SPLEPuzzleObjectActor` — AddAction, AddCondition, AddSpline;
+- `SPLEPuzzleRuleObjectComponent`;
+- `SPLEPuzzleChildObjectActor`, `SPLEPuzzleCommonFuncObjectActor`;
+- `SPLEPOIFlagActor`, `SPLEPOITaskRegionEditor`;
+- `SPLECollectionObjectActor` — CanEditCollectionObjectParam, CanEditUnlockType, GetRegionIDs, GetUnlockTypes.
+
+Предварительная схема authoring: PuzzleInstance / PuzzleObject / ChildObject + Rule + Condition components + Action components. Это схема редактора, не гарантированный layout конкретного runtime asset.
+
+### 31.8. Новые направления для поиска реальных загадок и координат
+
+Приоритетные data leads:
+1. `SPPuzzleIDConfig`, `SPPuzzleObjectSelectConfig`, `SPChildPuzzleSelectConfig`, `SPPuzzleBatteryConfig` в SPEditorExcel.
+2. JSON/state flow, который читает `InteractingObjectStateFlowLoader`.
+3. Конфиги, которые читает `SPPuzzleSystem::LoadPuzzleSystemData`.
+4. POI/task region data, читаемые `SPGamePOITaskRegionSystem::InitConfig`.
+5. Map/level assets с placement instances для `SPLEPuzzleInstanceActor`, `SPLEPuzzleObjectActor`, `SPLEPOIFlagActor`.
+
+Следующий рабочий шаг — найти для перечисленных runtime classes C++ source paths, log templates и имена config/DataTable/JSON assets в основном Mach-O и в доступных cooked resource metadata; отдельно проверить `SPPuzzleSystem`, `SPLockpickingActor`, `SPCaseInspectAlternateLightSystem`, `SPGamePOITaskRegionSystem`, `InteractingObjectStateFlowLoader`. Только после этого определять конкретный контейнер/пакет и извлекать instance IDs/transforms. Не выводить фактические координаты из типов классов.
