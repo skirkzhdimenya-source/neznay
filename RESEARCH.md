@@ -4456,3 +4456,71 @@ The exact universal UE source/API identity and the live local-player object are 
 ### Next investigation
 
 Use reflection metadata records to trace `GetPlayerController`, `K2_GetPawn`, and `GetLocalPlayerController`. For each string, enumerate its data xrefs, inspect the adjacent metadata qwords, resolve any pointers into executable functions, and decompile only those wrapper candidates. The desired object chain remains `ULocalPlayer -> APlayerController -> Pawn/Character -> Actor`, after which the already identified static RootComponent/location wrappers may be applied.
+
+
+## 101. PlayerController K2_GetPawn offset and LocalPlayerController virtual accessor
+
+The user shared `SilverPalace_IDA_PlayerController1.txt`. This section records the strongest specific findings from the report. No additional IDA renames were made.
+
+### 101.1. `K2_GetPawn` is a direct pointer-field getter
+
+The reflected metadata table associates:
+- String `K2_GetPawn` at `0x10A2CC9C9`
+- Exec wrapper `sub_103E50094` at `0x103E50094` (metadata record around `0x10BB468B0))
+- Lazy UFunction metadata accessor `sub_103E500C8` at `0x103E500C8` (record around `0x10BB46CE8`).
+
+The actual exec wrapper `sub_103E50094` is only 0x1C bytes and performs:
+- `LDR X8, [X0,#0x2D0]`
+- `STR X8, [X2]`
+- `RET`
+
+The other instructions update the exec-frame bookkeeping at `X1 + 0x20`.
+
+Interpretation:
+- For the class context associated with `K2_GetPawn` (the PlayerController function table around `0x10BB468B0`), this wrapper returns the qword at object offset `+0x2D0`.
+- Thus the static property/accessor route for this analyzed build is `PlayerController + 0x2D0 -> Pawn`.
+- This is a build-specific offset and static wrapper behavior; it does not identify a live PlayerController instance or prove the Pawn currently exists.
+
+### 101.2. `GetLocalPlayerController` is a virtual accessor, not a direct field getter
+
+The reflected metadata associates:
+- String `GetLocalPlayerController` at `0x10A2D08AD`
+- Exec wrapper `sub_103F8331C` at `0x103F8331C`
+- A companion lazy metadata accessor `sub_103F83358` at `0x103F83358`.
+
+The exec wrapper:
+- updates the exec-frame field at `a2 + 0x20`;
+- loads `[a1]` as the vtable;
+- loads the function pointer at vtable byte offset `0x2D0` (slot 90);
+- calls it with `a1`;
+- stores the returned pointer in the return-value output buffer.
+
+Interpretation:
+- This wrapper calls a virtual method at vtable slot 90 on its input object and returns the result.
+- The identical numeric displacement `0x2D0` in §§101.1 and 101.2 represents different things: in `K2_GetPawn` it is an object data-member offset; in `GetLocalPlayerController` it is a vtable function-pointer offset. Do not conflate them.
+- The class/type of the object passed as `a1` is not yet resolved. Do not assume it is `ULocalPlayer` solely from the reflected method name.
+
+### 101.3. `GetPlayerController` Blueprint wrapper needs further tracing
+
+The `GetPlayerController` metadata in the GameplayStatics-like function table around `0x10BB97A90` associates it with `sub_103FA5F84`. This wrapper consumes exec parameters and delegates to `sub_103FA6050`; it is not itself a simple direct pointer-field getter. The table also has `GetPlayerCharacter` at `sub_103FA5DDC` and nearby functions for camera manager, controller-by-ID, and platform-user lookup.
+
+The separate `GetPlayerController` records in CheatManager-related metadata around `0x10BAD...` must not be mistaken for the GameplayStatics wrapper.
+
+### 101.4. Important caution about the `LocalPlayer` string
+
+The first scan found one data reference to the exact string `LocalPlayer` at `0x10A27FBD5`, in a separate metadata area around `0x10B8814B8`. That record is not yet proven to describe the engine's `ULocalPlayer` class. Do not use the literal string by itself as evidence of a `ULocalPlayer` instance.
+
+### 101.5. Next bounded step
+
+Inspect:
+- `sub_103F8331C` callers / enclosing UFunction metadata and class ownership to establish the dynamic receiver class for `GetLocalPlayerController`;
+- `sub_103FA6050` and wrapper `sub_103FA5F84` to understand the WorldContextObject/player-index route through GameplayStatics;
+- the `GetLocalPlayerController` metadata records around `0x10BB82530`, `0x10BB82D60`, and `0x10BB83040`, plus `sub_103F82D88), to identify the owning class;
+- only then look for the actual `ULocalPlayer` or GameInstance object source.
+
+The now-established static suffix is:
+`PlayerController + 0x2D0 -> Pawn`;
+`Pawn + 0x1A0 -> RootComponent`;
+`RootComponent + 0x210 -> 24-byte location result`.
+
+The missing portion remains the runtime path to the local PlayerController/Pawn instance.
