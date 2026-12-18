@@ -2363,3 +2363,26 @@ Fingerprint — короткий префикс SHA-256 candidate key, не са
 Следующий шаг: read-only sample probe, который выберет небольшое равномерное количество ячеек из SewerEntrance, AndLogicOperator, MainGrid, Middle, Near и нескольких вторичных grid; через LevelStreaming.WorldAsset попробует открыть соответствующие UWorld package и выведет число exports, типы, имена actor-like/gameplay exports и ошибки. Не загружать все 16 869 пакетов до проверки выборки.
 
 Новый memory dump и повторный поиск AES-ключей не требуются.
+
+## 46. Сессия 40 — первая выборка содержимого World Partition cells
+
+Пользователь запустил выборочный probe на 46 уникальных generated cell packages из сеток SewerEntrance, AndLogicOperator, MainGrid, Middle, Near, ProbeGI*, ProjectionMask и FoliageLarge.
+
+Результат:
+- Main map exports: 54 797; typed cells: 16 871; cells с LevelStreaming + RuntimeCellData: 16 869.
+- Выбрано 46 пакетов; успешно загружено 6; `WorldAsset could not be loaded` для 40; суммарно 67 exports в шести успешно загруженных пакетах.
+- Успешные ячейки: SewerEntrance — 1 (`C47916XRIVCBP878CZWQYLOKV`), AndLogicOperator — 4 (`C61LE0GC7V3IWWJV5FOEU1HP8`, `BK6RGRCMXAP44WG5XBZDD3XQM`, `BUSVTYPHR1LZS6CKKRTIQQG8I`, `CXAJ8PHWJRP5NO52EPRE5O5CH`), MainGrid — 1 (`APK8IVVN56LW48XEIGW8NE1NW`). В выбранных выборках остальных сеток успехов нет.
+- `C479...`: 11 exports, среди содержимого две `BP_OW_Night_Buildinglight_PointLight` и PointLightComponents.
+- `APK8...`: 20 exports, пять UObject с именами `BP_OW_Night_Buildinglight_PointLight`, несколько SceneComponent/PointLightComponent и SpotLightComponent.
+- `C61...`, `BK6...`, `BUSV...`, `CXAJ...`: 6–12 exports каждый; присутствует `SPFastGeoContainer`, в двух из этих пакетов также SpotLight/SpotLightComponent и StaticMeshActor/Component.
+- На этом этапе прямых признаков сейфов, головоломок, сундуков, lockpicking или clue actors не найдено. Это лишь маленькая выборка и не является доказательством отсутствия этих сущностей на карте.
+
+### 46.1. Важное ограничение ошибки
+
+Probe использует `FSoftObjectPath.TryLoad(provider, out UObject)`. По исходнику CUE4Parse `FSoftObjectPath.TryLoad` вызывает `provider.TryLoadPackageObject`, а реализация `TryLoadPackageObject` вызывает `SafeLoadPackageObject`, который ловит исключения и возвращает false/null. Следовательно, сообщение `WorldAsset could not be loaded` скрывает исходную причину (пакет не найден, ошибка чтения/десериализации, объект не найден или иной exception). Это **не** означает, что ячейка пуста или в ней нет игровых объектов.
+
+Следующая диагностика: взять один успешный и один неуспешный `WorldAssetPath`; разделить строку на package path (до последней точки) и object name (после неё, ожидаемо `SP_OW_Main`); проверить `provider.Files` наличие фактического package path, затем вызвать обычный `provider.LoadPackage(packagePath)` с полным выводом exception и посмотреть `GetExports()`. Только после выяснения причины решить, как массово читать generated cells.
+
+Локальный вывод пользователя: `/tmp/SilverPalace_CellContentProbe.txt`. Предупреждения компилятора `CS8321` (неиспользуемая локальная функция Csv) и `CS8600` (nullable conversion) не помешали запуску.
+
+Никакой новый memory dump не делался; AES keys повторно не искались.
