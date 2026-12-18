@@ -521,3 +521,66 @@ EncryptionKeyGuid — идентификатор ключа, а не сами б
 2. Если scriptrelease PAK остаётся нужным источником, исследовать только легитимно доступный механизм ключа: конфигурационные данные пакета и параметры, передаваемые приложению при штатной загрузке контейнера. Не запускать перебор ключей.
 3. Проверить, какие версии PAK v11 и AES поддерживает выбранный инструмент чтения, не изменяя оригинал.
 4. После получения доступа к открытому индексу проверить SHA-1 именно на тех байтах и по тому алгоритму, который использует соответствующая версия движка.
+
+
+## 13. Сессия 7 — уточнение SHA-1 и источника ключа по Unreal PAK
+
+### 13.1. Уточнение по SHA-1 mismatch
+
+Ранее в разделе 12 было указано, что mismatch хэша ciphertext возможен для зашифрованного индекса. Теперь найдено более конкретное объяснение в описании процесса создания PAK:
+
+В примере реализации CreatePakFile:
+1. Формируется открытый primary index.
+2. Если включено bEncryptedIndex, индекс дополняется нулями до границы AES block size.
+3. SHA-1 вычисляется по дополненным открытым байтам индекса.
+4. После этого вызывается FAES::EncryptData.
+5. В PAK записываются уже зашифрованные байты, а в footer остаётся SHA-1 открытого индекса.
+
+Источник: [UE PAK encryption analysis — CreatePakFile sequence](https://imzlp.com/posts/88478/).
+
+Следовательно, для этого порядка операций ожидаемо, что SHA-1 напрямую считанных с диска зашифрованных байтов не совпадёт с IndexHash из footer. Для проверки нужно сначала получить открытый индекс и вычислить SHA-1 от него с учётом padding.
+
+Это объяснение лучше подтверждено конкретным фрагментом реализации упаковки, чем прежняя гипотеза. Точное поведение нужно соотнести с веткой/версией UE в Silver Palace.
+
+### 13.2. Что означает нулевой EncryptionKeyGuid
+
+- EncryptionKeyGuid — GUID идентификатора ключа, а не сам ключ.
+- Публикация о runtime reorganization scheme для Pak указывает, что пустой GUID означает использование embedded/default key.
+- Epic документирует helper FPakPlatformFile::GetPakEncryptionKey(OutKey, InEncryptionKeyGuid), который получает ключ для указанного GUID.
+- Поэтому нулевой GUID в нашем footer не означает, что PAK не зашифрован или что ключ состоит из нулей. Он указывает на default-key path в соответствующей реализации.
+
+Источники:
+- [Unreal Engine PAK runtime reorganization — EncryptionKeyGuid](https://en.imzlp.com/posts/12188/)
+- [Epic API: FPakPlatformFile::GetPakEncryptionKey](https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/PakFile/FPakPlatformFile/GetPakEncryptionKey?application_version=5.5)
+
+### 13.3. Концептуальные варианты загрузки ключа
+
+В Unreal-проектах ключи могут поступать из CryptoKeys/configuration, key chain или проектного default/embedded key path. Само наличие одного из механизмов в Unreal не доказывает, какой из них использован Silver Palace.
+
+Epic описывает панель Crypto, генерацию ключей и опцию Encrypt Pak Index в Unreal Engine 4.19 release notes:
+[Encryption/Signing Key Generator](https://www.unrealengine.com/blog/unreal-engine-4-19-released).
+
+### 13.4. Текущие подтверждённые сведения и неизвестное
+
+Подтверждено:
+- scriptrelease PAK version 11;
+- bEncryptedIndex = 1;
+- EncryptionKeyGuid — 16 нулевых байт;
+- IndexOffset и IndexSize прочитаны из footer;
+- IndexHash не совпадает с SHA-1 ciphertext на диске;
+- в Unreal есть default-key helper и CryptoKeys workflow.
+
+Не установлено:
+- точный AES-ключ этой сборки;
+- точный способ, которым Silver Palace передаёт ключ в PAK loader;
+- одинаковая ли схема шифрования применяется ко всем PAK и IoStore-контейнерам;
+- зашифрованы ли payload-записи scriptrelease PAK независимо от индекса;
+- являются ли Lua-скрипты из scriptrelease PAK единственным источником игровой Lua-логики.
+
+### 13.5. Следующая проверка
+
+1. Инвентаризировать все PAK footer в приложении: версия, bEncryptedIndex, EncryptionKeyGuid, IndexOffset/IndexSize, compression methods и raw hash match. Raw hash mismatch при bEncryptedIndex=1 не считать повреждением.
+2. Найти в именах конфигурационных файлов упоминания Engine/Game/Crypto/Pak; отображать только имена файлов и названия найденных полей, не выводить значения возможных ключей.
+3. Просканировать строки Mach-O на API и символы загрузки ключей: FPakPlatformFile, GetPakEncryptionKey, FEncryptionKeyManager, FKeyChain, CryptoKeys, DefaultCrypto и связанные идентификаторы.
+4. Сравнить защиту PAK с UTOC/UCAS контейнерами: форматы и key metadata там отдельные, не переносить выводы о PAK автоматически на IoStore.
+5. Только после этой инвентаризации решить, какой контейнер имеет смысл исследовать дальше.
