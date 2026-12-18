@@ -3895,3 +3895,44 @@ The next GUI IDAPython pass should export pseudocode and focused disassembly/cal
 - `sub_104CFE570` and `sub_104D2B4E4` — references to `UObject`.
 
 For each function, collect its resolved start/end EAs, decompiler output if available, instruction windows around known string-reference sites, incoming callers, and outgoing direct calls. Save complete results under `/tmp` and copy a size-bounded summary to clipboard. Keep the existing GUI database open and analyzed; do not create a second database, rerun auto-analysis, or attach to the live game.
+
+## 86. First UE5 function decompilation results
+
+### 86.1. `sub_101182B5C`
+
+IDA reports function range `0x101182b5c–0x10118438c` (6,192 bytes), 243 outgoing call references and 22 incoming call references. Confirmed code Xrefs in this function:
+- `TheWorld` at `0x101183928`;
+- `VectorProperty` at `0x101182d70`;
+- `RotatorProperty` at `0x101182d88`;
+- `MoveActor` at `0x101183a00`.
+
+The visible beginning of the decompilation initializes a large structure relative to `a1`: it initializes a pthread rwlock at `a1`, zeroes a region at `a1 + 200`, calls `sub_100FF3B5C(0x20000, 2)`, and stores the result at `a1 + 208`. It then iterates through a region starting at `a1 + 65792` in `0x10000` bytes of `0x100`-byte steps, initializing a pthread rwlock for each slot and zeroing fields at offsets +200/+216/+232. It also zeroes `0xAFC` bytes at `a1 + 131328`, and initializes fields near `a1 + 142336`.
+
+This supports the observation that the function initializes substantial internal state and has later code references to UE-ish names. It is not yet possible to determine the exact purpose from the truncated pseudocode. A UE reflection/registration or Lua/native binding subsystem is a hypothesis only, not a confirmed identification.
+
+### 86.2. Type-name helper functions
+
+The decompiled functions show a repeated type-registration/cache pattern:
+- `sub_104D3A87C` references `FName`, converts/looks up the type name via `sub_100F83F30` and `sub_104CB6A88`, and when not already present allocates `0x58` bytes and calls `sub_104D3ABB8`.
+- `sub_104D41C24` follows a similar pattern for `UWorld`, allocating `0x58` bytes when the lookup returns zero and setting up the new record with the string `UWorld`.
+- `sub_104D2B4E4` does the same lookup/allocation pattern for `UObject`.
+- `sub_104D3B414` also references `FName` and appears to initialize/resolve additional metadata via helper calls; the pasted pseudocode is truncated before its full logic.
+- `sub_104D3B554` is a 16-byte wrapper that calls `sub_100F83F30` with the string `FName`.
+
+The repeated string lookup, cache lookup, and `0x58` allocation suggest type metadata/descriptor registration rather than direct access to live instances of these UE classes. Exact structure semantics remain unconfirmed.
+
+### 86.3. Other candidate functions
+
+- `sub_109E70280` (68 bytes) uses a once-only guard and calls `sub_107C06AAC` with `BlueprintGeneratedClass`; likely initializes/registers a type-name descriptor.
+- `sub_10483778C` (2,372 bytes) contains a code reference to the name string `UWorld::InitializeActorsForPlay`; do not equate the label string with proof that this function is the engine implementation. Its decompilation output was only partially pasted.
+- `sub_104CFE570` (3,532 bytes) references `UObject`, initializes pthread mutexes, and invokes several helpers. Its body was truncated, so its function role is unresolved.
+
+### 86.4. Interpretation and limits
+
+The current strongest evidence points to a group of generated/static type descriptor registration helpers plus a larger structure initializer that references UE property names and Lua/actor-style API names. This is compatible with a reflection or scripting bridge, but the exact subsystem has not been proven. The function names displayed by IDA remain automatically generated names (`sub_...`) unless explicitly renamed by analysis.
+
+No player location, coordinate value, `GWorld` pointer, player pawn address, or live-memory data was found in this pass. The work was performed in the existing offline IDA database; no live process attach, memory access, injection, binary patching, or new dump occurred.
+
+### 86.5. Next bounded step
+
+Export the complete pseudocode of `sub_101182B5C` to a file, along with focused ARM64 disassembly windows around `0x101182d70`, `0x101182d88`, `0x101183928`, and `0x101183a00`. Also include nearby code around any direct calls in those windows and the full body of `sub_10483778C` if the report remains manageable. Save the full report under `/tmp` and copy a size-bounded portion to clipboard. Keep using the current analyzed GUI database; no re-analysis or LLDB attach is needed.
