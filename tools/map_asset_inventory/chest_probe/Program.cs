@@ -128,6 +128,121 @@ string DescribeResolved(ResolvedObject? resolved)
     return name;
 }
 
+
+bool IsPlausibleDefaultAesKey(ReadOnlySpan<byte> candidateKey)
+{
+    if (candidateKey.Length != 32)
+        return false;
+
+    Span<int> counts = stackalloc int[256];
+    var distinct = 0;
+    foreach (var value in candidateKey)
+    {
+        if (counts[value]++ == 0)
+            distinct++;
+    }
+
+    if (distinct < 18)
+        return false;
+
+    double entropy = 0;
+    foreach (var count in counts)
+    {
+        if (count == 0) continue;
+        var probability = count / 32.0;
+        entropy -= probability * Math.Log2(probability);
+    }
+
+    return entropy >= 3.75;
+}
+
+List<(long Offset, string Key)> ScanDefaultAesKeyCandidates(
+    string corePath,
+    out int zeroGuidPatternRuns,
+    out long coreLength)
+{
+    zeroGuidPatternRuns = 0;
+    coreLength = 0;
+    var candidates = new List<(long Offset, string Key)>();
+    if (!File.Exists(corePath))
+        return candidates;
+
+    coreLength = new FileInfo(corePath).Length;
+    const int blockSize = 64 * 1024 * 1024;
+    const int tailSize = 96;
+    const int keySize = 32;
+    var zeroGuidPattern = new byte[16];
+    var candidateOffsets = new[] { 16, 32, 48, 64 };
+    var seenKeys = new HashSet<string>(StringComparer.Ordinal);
+    var buffer = new byte[blockSize + tailSize];
+
+    using var stream = new FileStream(
+        corePath,
+        FileMode.Open,
+        FileAccess.Read,
+        FileShare.Read,
+        blockSize,
+        FileOptions.SequentialScan);
+
+    var carry = 0;
+    long bufferFileOffset = 0;
+    while (true)
+    {
+        var bytesRead = stream.Read(buffer, carry, blockSize);
+        var available = carry + bytesRead;
+        var searchOffset = 0;
+
+        while (searchOffset <= available - tailSize)
+        {
+            var relativeMatch = buffer.AsSpan(searchOffset, available - searchOffset)
+                .IndexOf(zeroGuidPattern);
+            if (relativeMatch < 0)
+                break;
+
+            var zeroStart = searchOffset + relativeMatch;
+            zeroGuidPatternRuns++;
+
+            foreach (var keyOffset in candidateOffsets)
+            {
+                var keyStart = zeroStart + keyOffset;
+                if (keyStart + keySize > available)
+                    continue;
+
+                var keyBytes = buffer.AsSpan(keyStart, keySize);
+                if (!IsPlausibleDefaultAesKey(keyBytes))
+                    continue;
+
+                var keyText = Convert.ToHexString(keyBytes);
+                if (seenKeys.Add(keyText))
+                    candidates.Add((bufferFileOffset + keyStart, keyText));
+            }
+
+            var zeroRunLength = 0;
+            while (zeroStart + zeroRunLength < available &&
+                   buffer[zeroStart + zeroRunLength] == 0)
+                zeroRunLength++;
+
+            searchOffset = zeroStart + Math.Max(zeroRunLength, zeroGuidPattern.Length);
+        }
+
+        if (bytesRead == 0)
+            break;
+
+        carry = Math.Min(tailSize, available);
+        Buffer.BlockCopy(buffer, available - carry, buffer, 0, carry);
+        bufferFileOffset += available - carry;
+    }
+
+    return candidates;
+}
+
+List<(long Offset, string Key)>? defaultAesCoreCandidatesCache = null;
+int defaultAesCoreZeroGuidRunsCache = 0;
+long defaultAesCoreLengthCache = 0;
+bool defaultAesCoreScanAttempted = false;
+var defaultAesReaderTestCache = new Dictionary<IoStoreReader,
+    (int Tested, int Errors, List<(long Offset, string Key)> Matches)>();
+
 void DumpImport(IoPackage package, GameFile sourceFile, int rawIndex, string propertyName)
 {
     if (rawIndex >= 0)
@@ -390,7 +505,75 @@ void DumpImport(IoPackage package, GameFile sourceFile, int rawIndex, string pro
                                             }
                                             else
                                             {
-                                                Add("      AESKeyRecovery=no existing key passed the container directory-index test");
+                                                Add("      AESKeyRecovery=no existing GUID-mapped key passed the container directory-index test");
+                                            }
+
+                                            if (containerGuid == new FGuid(0) && verifiedAesCandidates.Count == 0)
+                                            {
+                                                var coreDumpPath = Path.Combine(home, "sp.multikey.core");
+                                                if (!defaultAesReaderTestCache.TryGetValue(candidate.Reader, out var defaultAesTest))
+                                                {
+                                                    if (!defaultAesCoreScanAttempted)
+                                                    {
+                                                        defaultAesCoreCandidatesCache = ScanDefaultAesKeyCandidates(
+                                                            coreDumpPath,
+                                                            out defaultAesCoreZeroGuidRunsCache,
+                                                            out defaultAesCoreLengthCache);
+                                                        defaultAesCoreScanAttempted = true;
+                                                    }
+
+                                                    var defaultKeyMatches = new List<(long Offset, string Key)>();
+                                                    var defaultKeyTestErrors = 0;
+                                                    var defaultKeysTested = 0;
+                                                    foreach (var defaultKeyCandidate in defaultAesCoreCandidatesCache ?? [])
+                                                    {
+                                                        defaultKeysTested++;
+                                                        try
+                                                        {
+                                                            if (candidate.Reader.TestAesKey(new FAesKey(defaultKeyCandidate.Key)))
+                                                                defaultKeyMatches.Add(defaultKeyCandidate);
+                                                        }
+                                                        catch
+                                                        {
+                                                            defaultKeyTestErrors++;
+                                                        }
+                                                    }
+
+                                                    defaultAesTest = (
+                                                        Tested: defaultKeysTested,
+                                                        Errors: defaultKeyTestErrors,
+                                                        Matches: defaultKeyMatches);
+                                                    defaultAesReaderTestCache[candidate.Reader] = defaultAesTest;
+                                                }
+
+                                                Add("      AESDefaultKeyProbe=existing-core zero-GUID FNamedAESKey layout candidates; all matches require TestAesKey");
+                                                Add("      AESDefaultKeyCorePath=" + coreDumpPath);
+                                                Add("      AESDefaultKeyCoreExists=" + File.Exists(coreDumpPath));
+                                                Add("      AESDefaultKeyCoreBytes=" + defaultAesCoreLengthCache);
+                                                Add("      AESDefaultKeyZeroGuidPatternRuns=" + defaultAesCoreZeroGuidRunsCache);
+                                                Add("      AESDefaultKeyCandidatesFound=" + (defaultAesCoreCandidatesCache?.Count ?? 0));
+                                                Add("      AESDefaultKeyUniqueCandidatesTested=" + defaultAesTest.Tested);
+                                                Add("      AESDefaultKeyTestErrors=" + defaultAesTest.Errors);
+                                                foreach (var match in defaultAesTest.Matches.Take(8))
+                                                    Add("      AESDefaultKeyVerifiedCandidateOffset=0x" + match.Offset.ToString("X"));
+
+                                                if (defaultAesTest.Matches.Count == 1)
+                                                {
+                                                    candidate.Reader.AesKey = new FAesKey(defaultAesTest.Matches[0].Key);
+                                                    Add("      AESDefaultKeyRecovery=one candidate from the existing core passed the directory-index test and was assigned to this reader");
+                                                }
+                                                else if (defaultAesTest.Matches.Count > 1)
+                                                {
+                                                    Add("      AESDefaultKeyRecovery=ambiguous; no key assigned");
+                                                }
+                                                else
+                                                {
+                                                    Add("      AESDefaultKeyRecovery=no candidate from the existing core passed the directory-index test; trace the default-key callback next");
+                                                }
+                                            }
+                                            else if (containerGuid == new FGuid(0))
+                                            {
+                                                Add("      AESDefaultKeyProbe=skipped because a GUID-mapped key already passed the directory-index test");
                                             }
                                         }
                                         else
