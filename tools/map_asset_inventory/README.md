@@ -40,7 +40,7 @@ Never print or commit AES key bytes. Record only GUID, container provenance, mou
 
 The shortlist identified one high-priority candidate: actor name `SkeletalMeshActor_UAID_10FFE083E33E098C02_1707409925`, label `AN_INT_OPW_TreasureChest_02_Close`, in cell `C5LWPP9V9I7E9ZNNV0CQWBD0D`. Its CSV row classifies it as `SkeletalMeshActor`, so this is not yet proof of an interactive chest.
 
-The focused CUE4Parse probe loads only that cell package after mounting the installed IoStore containers. It explicitly excludes `Normal-1.0.0.33-001`, uses the existing 342-key local file without printing key bytes, and never attaches to the game or creates a core dump.
+The focused CUE4Parse probe loads only that cell package after mounting the installed IoStore containers. It excludes every UTOC whose parent path contains `1.0.0.33-001` (including both `Normal` and `BaseSpecial` directories), uses the existing 342-key local file without printing key bytes, and never attaches to the game or creates a core dump.
 
 Run from the existing `~/SilverPalaceMapInventory` folder:
 
