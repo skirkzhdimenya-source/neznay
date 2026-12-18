@@ -6061,3 +6061,42 @@ The read-only pointer chain is validated across:
 This is sufficient to begin a minimal continuously polling external coordinate reader based on the verified offsets, with runtime pointer validation on every update and clean failure handling. It is not yet a completed HUD; UI rendering and robustness still need implementation and testing.
 
 No target-memory writes, task suspension, injection, new core dump, LLDB attach, SIP change, or code-signing change was performed. The task-port read continued to require `sudo` in the observed setup.
+
+
+## 139. First functional polling reader and macOS HUD source added
+
+### 139.1. Existing HUD status correction
+
+Пользователь напомнил, что HUD-интерфейс обсуждался/готовился ранее. В актуальном дереве repository `neznay` до этой записи находились только исследовательские отчёты и дамп/текстовые артефакты; исходников рабочего HUD и непрерывного reader в репозитории не было. Поэтому прежний интерфейс следует считать заготовкой, а не работающим live HUD. Не утверждать, что старый HUD уже был подключён к координатам.
+
+### 139.2. New source files committed
+
+Добавлен первый implementation source set:
+
+- `tools/sp_live_position_reader.c` — отдельный C reader для macOS Mach API.
+- `hud/SilverPalaceHUD.swift` — минимальное оконное приложение на AppKit.
+- `HUD_README.md` — инструкции по сборке и запуску.
+
+Reader:
+- obtains the task port using `task_for_pid` (в наблюдавшейся конфигурации нужен `sudo`);
+- находит main image `SilverPalaceClient` через `TASK_DYLD_INFO`, читает Mach-O `__TEXT` и рассчитывает runtime address глобального GameEngine slot с учётом текущего ASLR slide;
+- каждые 200 ms заново traverses pointer chain:
+  `GameEngine → WorldContext → GameInstance → LocalPlayer → PlayerController → Pawn → RootComponent`;
+- reads three doubles from `RootComponent + 0x210`;
+- writes one JSON sample via temp file + atomic rename to `/tmp/sp_live_position.json`;
+- on pointer/read failure writes an error state rather than leaving the HUD to display old coordinates;
+- does not suspend or write target memory and does not inject code.
+
+HUD:
+- runs as a normal user process (does not need Mach task port);
+- polls the JSON file every 200 ms;
+- displays X/Y/Z, PID, current Pawn pointer, and live/error/stale status;
+- uses a click-through floating panel with a menu-bar item to hide/show or quit.
+
+### 139.3. Validation status / limitations
+
+The three files were fetched back from GitHub after creation and key implementation markers were verified. They have **not** been compiled or run on the user's Mac from this environment; the first local compile and execution are still required. Do not describe this as a tested release or claim the HUD is already running.
+
+Implementation currently follows first WorldContext and first LocalPlayer, matching all observed runtime samples. It dynamically resolves the Pawn and RootComponent every poll, so the party-switch behavior demonstrated in §138 should be handled without a restart. Character UObject names are not displayed yet.
+
+Build/run instructions are in `HUD_README.md`. The user should compile both programs first, run the reader with `sudo` in one Terminal window, and run the AppKit overlay in another. No SIP change, code-signing change, LLDB attach, new core dump, injection, task suspension, or target-memory write is part of this implementation.
