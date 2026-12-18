@@ -1419,3 +1419,62 @@ Keyword scan дал 27 816 совпадений, потому что искал 
 3. В IDA открыть строки по правильному адресу, найти Xrefs и определить, какая функция/таблица ссылается на каждую строку.
 4. Приоритетные якоря: путь `SPBattleFieldSystem.cpp`, `USPBattleFieldSystem`, `GetDungeonBattleTime_CPP`, `SPBuffSystem.cpp`, `SPSkillManageSystem.cpp`.
 5. Не считать file offset или GlobalID из ScriptObjects адресом кода.
+
+
+## 27. Сессия 21 — распознаны статические Unreal log records
+
+### 27.1. Структура массива в __const
+
+В IDA пользователь открыл записи вокруг `__const:0x10C772810`. Каждая запись начинается через `0x20` байт и имеет наблюдаемый layout:
+
+| Offset | Наблюдаемые данные | Интерпретация |
+|---|---|---|
+| +0x00 | `DCQ aUsersHappyelem_930` | указатель File на source path |
+| +0x08 | `DCB 0x3A, 0, 0, 0` | Line = 0x3A = 58 |
+| +0x0C | `DCB 2, 0, 0, 0` | Verbosity = 2 |
+| +0x10 | `DCQ unk_10D455347` | DynamicData pointer/reference |
+| +0x18 | `DCQ aU_4862` / message label | Format pointer |
+| total | 0x20 bytes | размер одной записи |
+
+Структура соответствует полям Unreal `FStaticLogRecord` / `FStaticBasicLogRecord`: File, Line, Verbosity, DynamicData, Format. Epic API docs:
+- https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Logging/FStaticLogRecord?application_version=5.5
+- https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Logging/FStaticBasicLogRecord?application_version=5.5
+
+Для `ELogVerbosity::Type` значение 2 соответствует `Error`:
+- https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/ELogVerbosity__Type?lang=en-US
+
+### 27.2. Расшифрованные сообщения
+
+IDA разделила первый UTF-16LE символ `U` в отдельную метку `aU_4862`, а остаток строки показала на следующем адресе. Указатель Format на `aU_4862` начинает полную строку, которую следует читать слитно.
+
+Пользователь подтвердил следующие сообщения:
+- `USPBattleFieldSystem::OnInitialize Create USPCombatRegulationManager Failed.`
+- `USPBattleFieldSystem::OnInitialize Create USPBattleTimeManager Failed.`
+- `USPBattleFieldSystem::OnInitialize Create USPBattleFieldCameraManager Failed.`
+- `USPBattleFieldSystem::OnInitialize Create USPFieldWarningSystem Failed.`
+- `USPBattleFieldSystem::OnInitialize Create USPBattleDataManager Failed.`
+
+Среди соседних сообщений есть:
+- `LoadAssetsForBattleField Can't load BattleFieldID = ...` с форматными полями для Tag, BattleType, BattlePlayID, PreSpawnNum, World, ConfigNum, GameplayDataNum, PendingHandle, CurrentHandle, NextHandle, LoadRecordsNum и ConfigLoadFinish.
+- сообщения об отсутствии AITemplate / AITemplateParamDataAsset;
+- сообщение о том, что у BattleField отсутствует GroupAIRule;
+- `GetMonsterValueAsObject Current BattleField is null`.
+
+Первые записи указывают номера строк исходника: 0x3A (58), 0x44 (68), 0x4E (78); шаг между соседними line numbers в этих примерах равен 10. Уровень 2 — Error по Unreal ELogVerbosity.
+
+### 27.3. Связь со скомпилированным кодом — важный xref
+
+Для полей Format IDA показывает DATA XREF из одной функции:
+- `off_10C772828` (Format pointer первой записи) ← `sub_1070AE55C+0x1A4`;
+- `off_10C772848` (Format pointer следующей записи) ← `sub_1070AE55C+0x278`;
+- `off_10C772868` (Format pointer следующей записи) ← `sub_1070AE55C+0x350`.
+
+Это сильная зацепка: функция `sub_1070AE55C` обращается к нескольким статическим записям сообщений, относящимся к `USPBattleFieldSystem::OnInitialize`. Поэтому она может оказаться реализацией/путём инициализации этого класса, но это нужно подтвердить анализом ассемблера или псевдокода. Xref к log record не является автоматическим доказательством имени функции.
+
+### 27.4. Следующий шаг
+
+1. В IDA открыть xref `sub_1070AE55C+0x1A4` (адрес инструкции: `0x1070AE700`) двойным щелчком в окне Xrefs.
+2. Посмотреть окружающий ассемблер и при наличии декомпилятора открыть псевдокод функции `sub_1070AE55C`.
+3. Установить, какие проверки/вызовы предшествуют логам о создании managers. Это позволит проверить, действительно ли функция — `USPBattleFieldSystem::OnInitialize`.
+4. Проверить соседние xrefs `+0x278` (адрес `0x1070AE7D4`) и `+0x350` (адрес `0x1070AE8AC`) в той же функции.
+5. Не считать, что перечисленные ошибки происходили во время реального запуска: пока найдены только статические log templates с verbosity Error.
