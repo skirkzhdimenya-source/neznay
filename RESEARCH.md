@@ -412,3 +412,10 @@ The first broad report should not be used to conclude that the Default callback 
 
 
 Implementation follow-up: the focused IDA helper was tightened to explicitly search `TryGetKey`, `ContainsKey`, and `GetPrincipalEncryptionKey` in addition to the callback/registration APIs. This prevents the earlier search from overlooking the manager-first branch described above. Final helper commit: `238f592ddaf0e8eb7fa7dbd0186a6e299528dd41`. The README's immutable download URL was updated to that commit.
+
+
+## 22. Fix IDA 9.4 segment-class API incompatibility
+
+The user's first execution of `ida_iostore_key_path.py` stopped before the analysis because IDA 9.4 does not expose `idc.get_segm_class()`. Removed both calls to that API. Segment diagnostics now report only the segment name and address range; this information is sufficient for the candidate/xref trace and does not change the search logic.
+
+Fixed helper commit: `7c4f068bd9680e1649b623b0a130d18fc03f87c3`. The file was fetched from that exact commit and verified: no `get_segm_class` references remain and both segment-reporting locations use the compatible output. README download URL was updated. This fixes the reported exception; the helper still needs to be executed in IDA to discover whether any further version-specific API mismatch occurs. No callback or AES key is claimed as found.
