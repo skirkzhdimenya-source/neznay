@@ -27,6 +27,16 @@ DATA_WINDOWS = [
     ("Actor class table B: rotation entry", 0x10BA6C388),
     ("SceneComponent method table A: rotation entry", 0x10BA2DEE0),
     ("SceneComponent method table B: rotation entry", 0x10BA2EBF8),
+    ("PlayerController method table: rotation and view methods", 0x10BB46820),
+    ("PlayerController secondary method table: rotation and view methods", 0x10BB46C58),
+    ("PlayerController reflected GetControlRotation record", 0x10BB45A48),
+    ("PlayerCameraManager GetViewRotation method table", 0x10B87B5A0),
+    ("PlayerCameraManager secondary method table", 0x10B87B6A0),
+    ("ActorRotation property descriptor", 0x10C207B28),
+    ("CtrlRotation property descriptor", 0x10C2B4338),
+    ("ViewRotation property descriptor", 0x10C348D68),
+    ("WorldRotation property descriptor", 0x10C342E00),
+    ("RelativeRotation property descriptor", 0x10C536680),
 ]
 
 STRING_EAS = [
@@ -35,6 +45,15 @@ STRING_EAS = [
     ("K2_GetActorLocation", 0x10A2B667B),
     ("K2_GetComponent", 0x10A2AD7DB),
     ("GetActorForwardVector", 0x10A2B614E),
+    ("GetControlRotation", 0x10A2CC940),
+    ("GetDesiredRotation", 0x10A2CC953),
+    ("GetPlayerViewPoint", 0x10A2CC966),
+    ("GetViewRotation", 0x10A27F062),
+    ("ActorRotation", 0x10A38834B),
+    ("CtrlRotation", 0x10A395DD7),
+    ("ViewRotation", 0x10A287B71),
+    ("WorldRotation", 0x10A3ACDE1),
+    ("RelativeRotation", 0x10A2A049F),
 ]
 
 RENAMES = [
@@ -50,6 +69,30 @@ RENAMES = [
         "CONFIRMED",
         "The SceneComponent reflected method table at 0x10BA2DEE0 contains the exact K2_GetComponentRotation name pointer followed by this function pointer. This is the registered exec adapter for that reflected method."
     ),
+    (
+        0x103E4FB1C,
+        "PlayerController_ExecGetControlRotation",
+        "CONFIRMED",
+        "The PlayerController method table at 0x10BB46820 contains the exact GetControlRotation name pointer followed by this function pointer. Its body invokes the PlayerController virtual method at vtable byte offset +0x780 and writes a three-double Rotator result."
+    ),
+    (
+        0x103E4FBA0,
+        "PlayerController_ExecGetDesiredRotation",
+        "CONFIRMED",
+        "The PlayerController method table at 0x10BB46820 contains the exact GetDesiredRotation name pointer followed by this function pointer. This is the registered exec adapter for that reflected method."
+    ),
+    (
+        0x103E4FC24,
+        "PlayerController_ExecGetPlayerViewPoint",
+        "CONFIRMED",
+        "The PlayerController method table at 0x10BB46820 contains the exact GetPlayerViewPoint name pointer followed by this function pointer. Its body prepares two output buffers and dispatches through the PlayerController vtable at byte offset +0x818."
+    ),
+    (
+        0x103727E48,
+        "PlayerCameraManager_ExecGetViewRotation",
+        "CONFIRMED",
+        "The PlayerCameraManager method table at 0x10B87B5A0 contains the exact GetViewRotation name pointer followed by this function pointer. This is the registered exec adapter for the camera-manager view-rotation method."
+    ),
 ]
 
 TARGETS = [
@@ -60,9 +103,17 @@ TARGETS = [
     ("SceneComponent Exec K2_GetComponentRotation", 0x103A1B25C),
     ("SceneComponent K2_GetComponentRotation registration accessor", 0x103A1B294),
     ("SceneComponent table-A previous K2_GetComponent entry", 0x103A1B1E0),
-    ("Rotation conversion helper called by Actor getter", 0x1010A9CBC),
+    ("Quaternion-to-Rotator conversion helper", 0x1010A9CBC),
     ("Actor GetActorForwardVector exec adapter", 0x103A69970),
     ("Native helper called by Actor GetActorForwardVector", 0x103DBB0D0),
+    ("PlayerController Exec GetControlRotation", 0x103E4FB1C),
+    ("PlayerController secondary GetControlRotation handler", 0x103E4FB5C),
+    ("PlayerController Exec GetDesiredRotation", 0x103E4FBA0),
+    ("PlayerController secondary GetDesiredRotation handler", 0x103E4FBE0),
+    ("PlayerController Exec GetPlayerViewPoint", 0x103E4FC24),
+    ("PlayerController secondary GetPlayerViewPoint handler", 0x103E4FD14),
+    ("PlayerCameraManager Exec GetViewRotation", 0x103727E48),
+    ("PlayerCameraManager secondary GetViewRotation handler", 0x103727E90),
 ]
 
 lines = []
@@ -326,7 +377,7 @@ def main():
     add("Read-only native analysis; only two guarded IDB function names/comments may be updated. No instruction patches, app writes, process attachment, live memory reads, or core scan.")
     add("Known reader location: RootComponent +0x210, three doubles.")
     add("Actor K2_GetActorRotation handler reads 32 bytes from RootComponent +0x1F0 before its conversion helper.")
-    add("This probe tests the transform/quaternion interpretation and corrects method-table address mapping.")
+    add("This probe tests the transform/quaternion interpretation, corrects method-table address mapping, and compares actor facing against controller/camera view rotation.")
     add("")
 
     if imagebase != EXPECTED_IMAGEBASE:
@@ -354,6 +405,7 @@ def main():
     add("String xrefs requested=%d" % len(STRING_EAS))
     add("Target functions requested=%d" % len(TARGETS))
     add("IDB rename delta requested=%d" % len(RENAMES))
+    add("This pass compares Actor RootComponent rotation, forward vector, PlayerController control/desired/view rotation, and PlayerCameraManager view rotation.")
     add("No executable instructions or game-process memory were modified.")
     add("END OF PROBE")
 

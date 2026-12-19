@@ -1195,3 +1195,27 @@ Do not use the older candidate labels for addresses `0x103A6E53C` and `0x103A1B1
 ### Next step
 
 Run the new probe in the existing IDA database. Use the conversion helper to confirm the quaternion field order and the exact yaw conversion before changing the C reader. Do not repeat the broad string/xref trace or rerun the MiniMap PNG exporter.
+
+## 34. Compare actor facing with controller/camera view rotation — 2026-12-19
+
+### Why the next IDA pass was expanded
+
+The map marker needs to face the direction the character is actually looking, which may be different from the Pawn/RootComponent body rotation (for example, when the camera pitches or the character aims independently). Do not assume ActorRotation and ControlRotation are interchangeable.
+
+The reflection tables in the already uploaded follow-up provide exact primary function-pointer pairs:
+- PlayerController `GetControlRotation`: `0x103E4FB1C` in method table `0x10BB46820`; its body invokes a PlayerController vtable method at byte offset `+0x780` and returns three doubles.
+- PlayerController `GetDesiredRotation`: `0x103E4FBA0` in the same table.
+- PlayerController `GetPlayerViewPoint`: `0x103E4FC24` in the same table; its body prepares two output buffers and dispatches through vtable byte offset `+0x818`.
+- PlayerCameraManager `GetViewRotation`: `0x103727E48` in method table `0x10B87B5A0`.
+
+### Expanded single-run probe
+
+Updated `archive/source/tools/map_asset_inventory/chest_probe/ida_root_component_transform_rotation_probe.py` so one IDA execution also dumps those controller/camera handlers, the secondary table variants, and the ActorRotation/CtrlRotation/ViewRotation/WorldRotation/RelativeRotation descriptors. The small guarded rename delta now covers the exact Actor, SceneComponent, PlayerController and PlayerCameraManager primary registrations.
+
+This lets the next report compare:
+1. Pawn/RootComponent actor Rotation (body heading);
+2. Actor forward vector;
+3. Controller ControlRotation and DesiredRotation;
+4. PlayerController viewpoint and CameraManager ViewRotation.
+
+The probe must still inspect the Quaternion-to-Rotator helper at `0x1010A9CBC` before the C reader is changed. No rotation offset or yaw formula has been added to the reader. The script has not yet been executed in the user's IDA session, and the rename manifest is not updated until the report confirms the actual IDA delta results.
