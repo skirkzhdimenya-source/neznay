@@ -728,3 +728,16 @@ Expected output folder: `~/SilverPalaceMapInventory/chest_probe/mesh_export`. Fi
 The user's first local build of `ChestMeshExport` successfully restored the project and built `CUE4Parse-Conversion`, but failed at `ioPackage.GetExport(exportIndex)`: `IoPackage` does not expose that method directly. In the exact CUE4Parse revision `a7e32148`, `GetExport(int)` is declared on `IPackage`, and `provider.LoadPackage(GameFile)` returns `IPackage`. Corrected the call to `package.GetExport(exportIndex)` while retaining the `IoPackage` runtime type check. The updated file was fetched back from commit `e8a564358bd8f89d4accaec44e384fdccbc913fd` and checked for the interface call and absence of the invalid class call. It still needs a local rebuild and export run.
 
 The local build also emitted NuGet vulnerability warnings for `SixLabors.ImageSharp 3.1.12` from the external CUE4Parse-Conversion dependency. Those warnings did not cause the single compiler error; they are recorded separately and have not been changed in the user's external `~/CUE4Parse` checkout.
+
+
+### Confirmed: treasure-chest SkeletalMesh exported successfully to GLB
+
+User ran `ChestMeshExport.csproj` locally. Restore succeeded; `CUE4Parse-Conversion net10.0` and `ChestMeshExport net11.0` both built successfully. The run mounted the exact `pakchunk0-extern-iosclient.utoc` reader with the same verified zero-GUID key, resolved exactly one `PackageIdIndex` entry for package ID `0xB8370B8A4A333DA8`, loaded it as `IoPackage`, and matched exactly one export by `PublicExportHash = 0xB442F028C4D9B907`.
+
+The matched export deserialized as `CUE4Parse.UE4.Assets.Exports.SkeletalMesh.USkeletalMesh` with object name `SK_PD_INT_Box_A_Metal_02`. CUE4Parse-Conversion reported `Mesh export success: True` and one successful result. Output:
+
+```text
+~/SilverPalaceMapInventory/chest_probe/mesh_export/SilverPalace/Content/ArtRes/EnvRes/OpenWorld/PeerageDistrict/Interaction/Reward/PD_INT_Box/Meshes/SK_PD_INT_Box_A_Metal_02.glb
+```
+
+This first export used binary glTF (GLB) with material export disabled and sockets disabled; geometry export succeeded. The actual GLB has not been uploaded to GitHub and has not yet been visually inspected. The run printed NuGet vulnerability warnings for `SixLabors.ImageSharp 3.1.12` inherited from the user's external CUE4Parse-Conversion checkout; these warnings did not prevent restore, build, or export. No changes were made to that external dependency.
