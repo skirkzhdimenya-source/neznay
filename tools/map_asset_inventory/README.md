@@ -260,3 +260,20 @@ Then use File → Script file… and select `/tmp/ida_iostore_provider_vtable_tr
 
 
 Correction: `ida_iostore_provider_vtable_trace.py` does not rename IDA functions or modify the IDB; it only reads disassembly/data and writes the report/clipboard.
+
+
+### Follow-up: trace the concrete zero-GUID provider callback
+
+The latest IDA report resolves the final provider wrapper vtable:
+
+- `+0x38` points to `sub_1010FCD80`, which always returns `1`.
+- `+0x60` points to `sub_1010FCF78`, which invokes the callback stored at wrapper object offset `+0x18`, passing the caller's output buffer.
+- `InitFunc_83958` passes `sub_107D14EBC` to `sub_1010ECB74`, which stores it at `+0x18`.
+
+Thus `sub_107D14EBC` is the concrete callback that fills the provider's 32-byte output buffer. Its implementation still needs to be traced; the AES-256 Default key is not yet recovered.
+
+Added `chest_probe/ida_iostore_provider_callback_trace.py` at commit `7f44f9760b5aa6c1ab77d7db7673b07c0a2c2041`. Download:
+
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/7f44f9760b5aa6c1ab77d7db7673b07c0a2c2041/tools/map_asset_inventory/chest_probe/ida_iostore_provider_callback_trace.py" -o /tmp/ida_iostore_provider_callback_trace.py
+
+Then use IDA → File → Script file… and select `/tmp/ida_iostore_provider_callback_trace.py`. Report: `/tmp/SilverPalace_IoStore_Provider_Callback_Trace.txt`. The helper does not rename functions or modify the IDB, attach to the process, read live memory, or scan the core.
