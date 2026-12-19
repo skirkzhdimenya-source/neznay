@@ -569,3 +569,23 @@ Added `tools/map_asset_inventory/chest_probe/ida_iostore_default_key_provider_tr
 The helper inspects `sub_1010EAF38`, `sub_107C06564`, `sub_107C06660`, `sub_10109EA80`, `sub_104FAB868`, and the two virtual call sites `+0x38`/`+0x60`, alongside subscriber and key insertion paths. It also examines xrefs to the relevant globals and `RegisterPakKey` diagnostic format objects. ImageBase must match `0x100000000`; a rename occurs only if the current name exactly matches IDA's auto-generated `sub_<EA>`; custom user names are never overwritten. All labels retain `HYP_` pending confirmation.
 
 README documentation was appended at commit `28b6e7a5f4598d7075dcd582e22de6fcf93f4eb3`. The new helper is committed but has not yet been executed in IDA. Run it in the existing SilverPalaceClient database using File → Script file. The report path is `/tmp/SilverPalace_IoStore_DefaultKey_Provider_Trace.txt`. Continue excluding `1.0.0.33-001`; do not create a new core or repeat the wide core scan. After provider identity and method implementation are known, recover/observe its 32-byte output through a permitted offline/static route and test that exact value against the existing target IoStore directory-index validator before claiming success.
+
+
+## 29. Provider singleton and initialization path narrowed further
+
+Reviewed the user's `SILVER PALACE IOSTORE DEFAULT KEY PROVIDER TRACE` output. The accessor previously called `HYP_IAS_KeyMaterialProvider_GetSingleton` is a standard guarded-static accessor:
+- Object/global storage: `0x10D1DF698`.
+- Initialization guard: `0x10D1DF418`.
+- Accessor: `0x1010EAF38`.
+- Static initialization thunk: `0x107C06444`, called when the guard is not initialized.
+
+The provider accessor is called from the zero-GUID registry constructor at `0x10110B470` and `0x10110B49C`, and also from two other non-constructor functions: `sub_10237E650` (`0x10237E6F4`, `0x10237E718`) and `sub_10238D078` (`0x10238D6DC`, `0x10238D700`). The latter also calls the GUID/key registry accessor at `0x10238D258` and `0x10238D6B8`. These two functions are now the first-priority provider consumers to inspect alongside the static constructor.
+
+The zero-GUID construction path is now clear at the interface level: `HYP_IAS_GuidKeyRegistry_InitializeDefaultKey` invokes provider vtable `+0x38` as an availability/check method, then vtable `+0x60` with a 32-byte output buffer. It tests all 32 bytes and, if nonzero, stores the 32-byte value under a zeroed 16-byte GUID through `HYP_IAS_GuidKeyRegistry_StoreAndNotify`. That is a strong candidate for the engine's Default AES key path, but the object class, the actual `+0x60` implementation, the bytes, and their match to the target IoStore directory index are still unverified. Do not claim AES key recovery yet.
+
+Added `tools/map_asset_inventory/chest_probe/ida_iostore_provider_init_consumers.py` at commit `e33a6ead8cd1400bb33f36c2827447aec10ecc62`. It follows branch targets from the provider static-init thunk and adjacent static-init thunks, dumps the two provider consumers and other registry callers, inspects data references to `0x10D1DF698` and guard `0x10D1DF418`, and dumps focused callsite context. Guarded HYP_ rename suggestions:
+- `0x107C06444` → `HYP_IAS_KeyMaterialProvider_StaticInitThunk`.
+- `0x1010EAE64` → `HYP_IAS_KeySubscriberList_GetSingleton`.
+- `0x10110B79C` → `HYP_IAS_GuidKeyRegistry_RegisterObserver`.
+
+Rename logic requires ImageBase `0x100000000`, an exact function start, and the current exact auto-generated `sub_<EA>` name; existing user/custom names are preserved. Added README note at commit `826922bb31ca5ff32485ea17662bab78cfd7501a`. The helper is committed but not yet run by the user in IDA. Do not scan `.33` resources, create a new core, attach LLDB, or repeat the existing broad core scan.
