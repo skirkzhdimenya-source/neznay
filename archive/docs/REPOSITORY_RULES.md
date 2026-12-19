@@ -38,6 +38,16 @@ Before every repository change:
 
 A change is not complete until the root-layout check passes. If an upload or prior commit has left an artifact in the root, move it into the correct `archive/` directory before proceeding with the research task.
 
-## 4. Current investigation
+## 4. Response and work-session time limit
 
-These repository-layout rules also apply to the Silver Palace reverse-engineering and map/HUD research. Keep IDA scripts and analysis outputs in their existing `archive/source/` and `archive/reports/` locations. Keep Lua bytecode bundles and other binary evidence in `archive/evidence/`.
+**One assistant response/work cycle must never consume more than 20 minutes.**
+
+- Treat 20 minutes as a hard maximum for all research, tool calls, coding, repository operations, and verification performed for one answer. Do not silently roll the work into the same answer beyond that limit.
+- When the limit is approaching, stop extending the current cycle and return the useful, verified results already obtained, even if the task is not fully complete.
+- State clearly what was completed, what remains unverified, and the next concrete step.
+- Continue unfinished work only in a subsequent response/work cycle. Do not promise background work or a later delivery.
+- For interactive repository-development sessions, check elapsed time after each meaningful action and provide a clear status before ending the cycle.
+
+## 5. Current investigation
+
+These repository-layout and time-limit rules also apply to the Silver Palace reverse-engineering and map/HUD research. Keep IDA scripts and analysis outputs in their existing `archive/source/` and `archive/reports/` locations. Keep Lua bytecode bundles and other binary evidence in `archive/evidence/`.
