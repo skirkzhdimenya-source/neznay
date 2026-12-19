@@ -1453,3 +1453,48 @@ The highest-value next file is the exported JSON for `DT_WorldSubRegionDataTable
 - Strong hypothesis: `HorseMap` is a region-specific/horse-race UI asset family.
 - Unresolved: whether any `T_HorseMap` image feeds the regular live world map, and which internal IDs correspond to Felix and Riverside.
 - No complete live world-map base image is confirmed.
+
+
+## 42. User supplied DT_WorldSubRegionDataTable rows — 2026-12-19
+
+The user supplied the JSON export for `/Game/LogicRes/DevelopGame/WorldSubRegion/DT_WorldSubRegionDataTable`, with 21 rows and row struct `SPBrushRegionSerializeData`.
+
+### Schema and what it proves
+
+Each row contains:
+- `ID`;
+- `OriginData` with X/Y/Z;
+- `BoxList`, a list of axis-aligned Min/Max rectangles;
+- `RoughBoxData`, an overall Min/Max bound;
+- `AverageGroundSurface`;
+- `Priority`.
+
+Every displayed rectangle has Z=0 and the XY edges are quantized in increments of 8. This is serialized 2D spatial geometry, not image pixels and not a texture reference. The data can potentially reconstruct region/brush footprints as vector geometry, once the coordinate semantics of `OriginData` and `BoxList` are verified.
+
+A cautious illustrative calculation: row `100001001001` has `OriginData=(1332,200,0)` and `RoughBoxData.Min=(-284,-168,0)`, `Max=(284,168,0)`. If `RoughBoxData` is local to `OriginData`, its translated bounding rectangle would be X=[1048,1616], Y=[32,368]. This is only a coordinate-space hypothesis, not a confirmed UE world-space extent. Do not mix it with the live player LWC coordinates until a transform/scale relationship is established.
+
+### ID families observed
+
+The 21 rows fall into three visible numeric families:
+- 15 rows with IDs beginning `100001...`, priorities 101–115 and nonzero `AverageGroundSurface` values around 32k–36k;
+- 2 rows beginning `101001...`, priorities 1–2 and zero `AverageGroundSurface`;
+- 4 rows beginning `103001...`, priorities 1–4 and zero `AverageGroundSurface`.
+
+The distinct prefixes/priorities/surface values suggest these are not all interchangeable regions in one flat set. Their exact roles remain unknown; do not assign the `101` or `103` family to particular floors, districts, or map modes without tracing the consumers.
+
+### Consequence for map reconstruction
+
+This table is potentially a source of vector region silhouettes and alignment landmarks. It does not contain:
+- localized region names (Northern Church District, Felix, Riverside);
+- image/texture asset paths;
+- an explicit link to `T_HorseMap_*` or `SP_WP_*`;
+- a declared pixel scale or transform into the map widget.
+
+Therefore it cannot by itself identify the current map background. The names and unlock-state link likely live in a separate config/table/widget path. The most useful next data source is the exported `DT_POITaskRegion` JSON (324 rows, row struct `SPPOITaskRegionConfig`), followed by the active large-map widget's region/resource binding. Use those to match localized region names or region IDs against the 21 geometry rows.
+
+### Confirmed / hypothesis / unresolved
+
+- Confirmed: 21 rows of `SPBrushRegionSerializeData` with 2D rectangle geometry and rough bounds were supplied by the user.
+- Strong hypothesis: rows encode region/brush footprints used by a world-region/map subsystem.
+- Unresolved: exact coordinate space, transformation, region display names, unlock-state linkage, and relation to visual map textures.
+- No current full-map background is confirmed by this table alone.
