@@ -96,9 +96,22 @@ Use the narrower read-only helper `chest_probe/ida_iostore_key_path.py`. Unlike 
 
 Download:
 
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/7c4f068bd9680e1649b623b0a130d18fc03f87c3/tools/map_asset_inventory/chest_probe/ida_iostore_key_path.py" -o /tmp/ida_iostore_key_path.py
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/95454ed843ae267b6fdc01b6813e0ce23fb28e8f/tools/map_asset_inventory/chest_probe/ida_iostore_key_path.py" -o /tmp/ida_iostore_key_path.py
 
 Then in IDA use File -> Script file and select `/tmp/ida_iostore_key_path.py`. The report is written to `/tmp/SilverPalace_IoStore_KeyPath_IDA.txt` and copied to the clipboard when `pbcopy` is available. The script has been committed and fetched back for content verification; it has not yet been executed inside the user's IDA database. No callback address or AES key is confirmed yet.
 
 
-IDA 9.4 compatibility fix: the focused helper no longer calls the unavailable `idc.get_segm_class()`. Segment diagnostics use only segment name and address range. The fixed script was fetched back from commit `7c4f068bd9680e1649b623b0a130d18fc03f87c3` and verified to contain no remaining `get_segm_class` call.
+IDA 9.4 compatibility fix: the focused helper no longer calls the unavailable `idc.get_segm_class()`. Segment diagnostics use only segment name and address range. The fixed script was fetched back from commit `95454ed843ae267b6fdc01b6813e0ce23fb28e8f` and verified to contain no remaining `get_segm_class` call.
+
+
+### Follow-up: resolve Pak/IoStore symbol references to actual code
+
+The prior xref report identified useful UE source-path and USTRING symbol labels, but did not follow references from those symbols through their constant records to code. It also truncated full functions at 100 instructions. Use the focused helper `chest_probe/ida_pak_iostore_xrefs.py` next.
+
+This pass reads the actual C/UTF-16 text behind matching IDA names, enumerates every xref to Pak/IoStore/AES/key-related symbols, follows data-record pointer fields to their own xrefs, maps code references to owning functions, and emits longer disassembly. It also fully inspects the two already observed startup candidates `0x104A3DE18` and `0x104A36CC0`. It is read-only and does not attach to the game, inspect memory, scan the core, rename IDA items, or patch the binary.
+
+Download:
+
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/95454ed843ae267b6fdc01b6813e0ce23fb28e8f/tools/map_asset_inventory/chest_probe/ida_pak_iostore_xrefs.py" -o /tmp/ida_pak_iostore_xrefs.py
+
+Run it in the existing SilverPalaceClient IDA database with File -> Script file. The report is written to `/tmp/SilverPalace_Pak_IoStore_Xrefs_IDA.txt` and copied to clipboard when `pbcopy` is available. The helper is newly committed; it has not yet been executed in IDA.
