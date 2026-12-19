@@ -384,3 +384,42 @@ The latest diagnostic run showed that both CUE4Parse header parses fail for all 
 
 
 Trace helper refinement in commit a5d5f7edcecc9963d8bb67f93d2c603169c15362: the field-layout tracer now reports store-entry array counts explicitly and uses local alignment arithmetic, avoiding an extra extension-method dependency. The diagnostic remains gated by `--header-diagnostic`; no parser fix or successful PNG export is claimed yet.
+
+
+### Follow-up: trace the first package-load failure after the temporary ContainerHeader bypass
+
+The user's temporary test changed the local CUE4Parse Silver Palace header cursor to the final four bytes of each ContainerHeader. That let the header parser continue, but all 17 map-cell package candidates then failed with `IndexOutOfRangeException`. The old helper printed only exception type and message, so the failing CUE4Parse method is not yet known. The local CUE4Parse source was restored automatically at the end of the test; the cursor change is not a permanent fix.
+
+The updated helper adds `--package-diagnostic`. It prints the parsed ContainerHeader array counts and SoftPackageReferences fields for the five main-world split readers, then loads only the first candidate and prints the complete exception stack. The diagnostic returns before inspecting HLOD exports or writing PNGs.
+
+Download the helper and run the same guarded temporary test (the script restores the CUE4Parse source even if the build or run fails):
+
+    set -euo pipefail
+    cd ~/SilverPalaceMapInventory/chest_probe
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/9883d95590909f6e25cc3a4be293ff733d5977f4/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
+    PROJECT_DIR="$HOME/SilverPalaceMapInventory/chest_probe"
+    CUE_FILE="$HOME/CUE4Parse/CUE4Parse/UE4/IO/Objects/FIoContainerHeader.cs"
+    BACKUP="$(mktemp)"
+    cp "$CUE_FILE" "$BACKUP"
+    restore() {
+        cp "$BACKUP" "$CUE_FILE"
+        rm -f "$BACKUP"
+        echo "CUE4PARSE_SOURCE_RESTORED"
+    }
+    trap restore EXIT
+    python3 - "$CUE_FILE" <<'PY'
+    import sys
+    from pathlib import Path
+    path = Path(sys.argv[1])
+    source = path.read_text()
+    old = "            if (Ar.Game is GAME_SilverPalace)\\n                Ar.Position += 8;"
+    new = "            if (Ar.Game is GAME_SilverPalace && Version == EIoContainerHeaderVersion.SoftPackageReferences)\\n                Ar.Position = Ar.Length - 4;"
+    if source.count(old) != 1:
+        raise SystemExit("Expected parser code was not found exactly once; refusing to patch.")
+    path.write_text(source.replace(old, new))
+    print("TEMPORARY_HEADER_PATCH_APPLIED")
+    PY
+    cd "$PROJECT_DIR"
+    dotnet run -v:q --project MainMapTextureExport.csproj -- --package-diagnostic
+
+The helper remains pinned to `Normal-1.0.0.31-001`, uses the existing 342-entry local AES mapping file without printing key bytes, and never scans `.33`. The final four-byte zero is still only a candidate false flag; do not make the cursor patch permanent unless the package-load trace and format evidence justify it.
