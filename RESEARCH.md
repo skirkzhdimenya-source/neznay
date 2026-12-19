@@ -881,3 +881,26 @@ The next helper revision now emits:
 The helper and run instructions are documented in `tools/map_asset_inventory/README.md`. Source commit: `3d1be976f496465314fc92209746ca9952209de3`. README commit: `8b5a7dc359561a3fc5c44106f16e3fd63e6597f2`.
 
 Scope remains pinned to `Normal-1.0.0.31-001` plus the installed PlayCover `global.utoc`; the existing 342-entry AES mapping file is reused without printing its key values. No `.33` content is read or scanned. No new core dump, live process attachment, or memory modification is involved. No HLOD texture extraction or full-map claim is made by this diagnostic.
+
+
+## Raw World Partition package-header diagnostic — 2026-12-19
+
+Latest `j.txt` (228,159 chars; blob `343da1d05d7800ea2f68acd77e0a7ba48686e029`) confirms the Silver Palace version-4 ContainerHeader extension layout is now parsed correctly by the temporary local diagnostic patch:
+
+- The five map-split readers have base PackageIds / StoreEntries counts of 3332, 2388, 2178, 2253, and 2240.
+- Optional package arrays, container name maps, localized package tables, and redirect tables are empty in all five.
+- Each header extension has a 32-bit prefix value, a 32-bit ExportBundleData chunk count, that many 64-bit ChunkIds, and a final zero boolean.
+- The extension counts are 5, 3, 1, 3, and 5, matching the base ExportBundleData TOC entry counts; every listed 64-bit value matches a ChunkId in the same reader.
+- Parsed CUE4Parse headers report `hasSoftPackageReferences=False`, with zero soft-reference package IDs and indices.
+
+The previous `Invalid bool` was explained: CUE4Parse's generic Silver Palace `Ar.Position += 8` skipped the first two 32-bit fields but failed to skip the variable-length ChunkId array, leaving the cursor on the first ChunkId. This is now strongly evidenced by all five readers.
+
+With the temporary format-aware header adjustment, loading the first map-cell candidate now reaches `FZenPackageSummary` and fails at `FZenPackageSummary.cs:79` while reading `bHasVersioningInfo` (a 32-bit field). Full stack:
+`FZenPackageSummary..ctor -> IoPackage.ReadRealm -> IoPackage..ctor -> AbstractFileProvider.LoadPackage`.
+This does not yet establish whether the chunk bytes are empty/truncated, the wrong TOC entry/file mapping is being read, or the package header encoding differs. The diagnostic must inspect the selected `FIoStoreEntry` metadata and the decoded first 64 bytes before making a root-cause claim.
+
+New source commit `2ca9a4e974508b4f1154fd6da514529df2d2fc61` adds `PACKAGE_DIAGNOSTIC_ENTRY` (path, ChunkId/index/type, offset, size, encryption state) and `PACKAGE_DIAGNOSTIC_RAW` (decoded byte length, first uint32, first 64 bytes) before the package load attempt. It still inspects only the first candidate and exports no PNGs. README instructions are in commit `304f50c1542e2765be419cd159c5fb2c021de693`.
+
+Restore caveat discovered from the latest `j.txt`: the log contains `TEMPORARY_HEADER_LAYOUT_PATCH_APPLIED` but no `CUE4PARSE_SOURCE_RESTORED`. In an interactive Terminal shell, `trap restore EXIT` runs when the shell exits, not just when `dotnet run` returns to the prompt. The previous shell's `$BACKUP` variable may therefore still be live and local `FIoContainerHeader.cs` may still be temporarily patched. Before the next test, first restore it from that live `$BACKUP` if available; otherwise verify the original source line is already present. The next documented run does this check, applies a new temporary patch, explicitly calls `restore` immediately after `dotnet run`, and disables the traps.
+
+Scope remains pinned to `Normal-1.0.0.31-001` plus installed PlayCover `global.utoc`; it reuses the 342-entry local AES map without printing key bytes. No `.33` content is read or scanned. No new core dump, live process attachment, or memory modification is involved. No full map image or HLOD PNG export has been obtained.
