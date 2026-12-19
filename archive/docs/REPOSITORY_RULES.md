@@ -55,3 +55,17 @@ These repository-layout and time-limit rules also apply to the Silver Palace rev
 ## 6. User-pasted IDA reports
 
 When the user pastes an IDA/analysis report directly into chat, treat that text as the report input. The assistant must create and commit the corresponding report document itself under `archive/reports/ida/` (or the more specific existing report subdirectory when appropriate). Do not ask the user to upload or re-upload the pasted text to GitHub. Use a descriptive filename based on the report heading, preserve the supplied technical facts, and distinguish a concise analysis/summary from a verbatim raw trace. If the full raw trace is preserved, use the matching `.txt` filename; if only analyzed findings are retained, use an explicit `_Analysis.md` suffix. After saving, read back the file and verify the canonical path and repository layout before continuing the investigation.
+
+## 7. Mandatory IDA function naming
+
+Function naming is part of the required analysis workflow, not optional cleanup. The detailed rules live in [IDA_ANALYSIS_RULES.md](../source/tools/map_asset_inventory/chest_probe/IDA_ANALYSIS_RULES.md) and must be followed for every Silver Palace IDA task.
+
+- As soon as a function's purpose is established or a supported hypothesis is formed, rename it directly in the active IDA database. Do not stop at reporting a suggested name.
+- Use a normal semantic name for a confirmed purpose. Use the exact `HYP_` prefix for a supported but unconfirmed interpretation. Do not invent names for unknown functions.
+- Add an IDA function comment for every rename, recording `CONFIRMED` or `HYPOTHESIS` and the concrete evidence.
+- Every subsequent IDA script must carry forward the complete existing rename manifest and extend it. Preserve analyst-assigned names; do not silently revert names to `sub_XXXXXXXX` or omit earlier renames.
+- A naming/apply script must actually apply names and comments to the IDA database when run, verify the result, and report collisions or skipped names. A report that merely lists proposed names is not a substitute.
+- Keep reusable IDA naming/apply scripts under `archive/source/`; keep their analysis reports under `archive/reports/ida/`.
+- Renaming and comments modify IDA database metadata only. They do not authorize instruction patching, executable modification, process attachment, or live memory access.
+
+Before producing another trace, check the existing rename rules and manifest so the user is not sent through the same analysis or renaming work again.
