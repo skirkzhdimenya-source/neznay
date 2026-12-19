@@ -1049,7 +1049,7 @@ The PlayCover global pair was also present: `global.utoc` 1,055 bytes and `globa
 
 ### Current source change
 
-Updated `tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs` in commit `6c66af134e56b203e70dc4b341803294d67bedbe`. The helper no longer pins a single version directory. It now:
+Updated `tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs` in commit `92c69a0e3bdf3d030877f29896d27329d481b76c`. The helper no longer pins a single version directory. It now:
 - creates `DefaultFileProvider` at the Paks root with `SearchOption.TopDirectoryOnly`;
 - checks the eight exact UTOC files and each matching sibling UCAS before registration;
 - registers PlayCover `global.utoc` and only the eight explicit map UTOCs (no recursive directory registration);
