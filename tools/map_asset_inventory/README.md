@@ -277,3 +277,17 @@ Added `chest_probe/ida_iostore_provider_callback_trace.py` at commit `7f44f9760b
     curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/7f44f9760b5aa6c1ab77d7db7673b07c0a2c2041/tools/map_asset_inventory/chest_probe/ida_iostore_provider_callback_trace.py" -o /tmp/ida_iostore_provider_callback_trace.py
 
 Then use IDA → File → Script file… and select `/tmp/ida_iostore_provider_callback_trace.py`. Report: `/tmp/SilverPalace_IoStore_Provider_Callback_Trace.txt`. The helper does not rename functions or modify the IDB, attach to the process, read live memory, or scan the core.
+
+
+### Follow-up: verify the embedded zero-GUID Default material against the exact container
+
+The provider callback `sub_107D14EBC` copies a fixed 32-byte constant from `__const` at VA `0x10A8249F8` into the provider output buffer. The dedicated validator reads that constant directly from the installed Mach-O, then tests it with `IoStoreReader.TestAesKey` against `pakchunk0-extern-iosclient.utoc`. It prints only a SHA-256 fingerprint, never key bytes.
+
+Do not run the previous `ChestProbe.csproj` / `Program.cs` for this zero-GUID test: its no-match branch performs the already completed wide core scan. Use the isolated project instead; it explicitly excludes the existing `Program.cs`:
+
+    cd ~/SilverPalaceMapInventory/chest_probe
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/DefaultKeyProbe.csproj" -o DefaultKeyProbe.csproj
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/DefaultKeyProbe.cs" -o DefaultKeyProbe.cs
+    dotnet run --project DefaultKeyProbe.csproj
+
+The validator checks only the exact target UTOC name under the two known installed Paks roots and skips any path containing `1.0.0.33-001`. A `Directory-index validation: PASS` is the required confirmation; the fingerprint by itself is not evidence that the container key is correct. The helper has been committed and fetched back for content verification; it has not yet been built or run on the user's Mac.
