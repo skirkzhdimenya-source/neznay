@@ -1189,3 +1189,43 @@ The helper reuses all 18 selected sources and the proven Default-key check on th
 
 The final source was fetched back and statically checked against CUE4Parse revision `a7e32148`. The output directory is created before JSON writes; texture export is conditional without requiring an explicit result-type name. It has not yet been built or run on the user's Mac. A real map background/atlas is not confirmed until the PNGs are opened and their composition checked. No new process audit is needed; continue from these exact resource paths.
 
+## 35. Map-screen UI indexes opened; MapUI / POI / GlobalMap assets identified — 2026-12-19
+
+The revised MapUiResourceInventory report in repository-root `j.txt` was generated at `2026-12-19 09:29:43 +01:00`.
+
+### Verified mounts and limitations of the first search
+
+- Embedded Default key at PlayCover `SilverPalaceClient` VA `0x10A8249F8` passed `TestAesKey` against the exact `pakchunk0-extern-iosclient.utoc` directory index.
+- 9 zero-GUID readers mounted; no zero-GUID reader remained unloaded.
+- 17 total VFS readers mounted; 1 reader remained unloaded; 200,959 indexed files.
+- 61,926,055 text bytes read; 320 UE packages loaded; 0 package-load errors.
+
+Caution: the generic `navigation` text search matched unrelated `SP.UINavigation` widget metadata from AbyssEntrance UI first and hit a global 120-snippet cap. It also read only the first 2,000 sorted text files per source within a 64 MiB total text budget. Likewise, the package selection loaded only the first 80 sorted paths matching broad terms such as `atlas`, `mapping`, `navigation` and `map`. The lack of a world-map JSON/package result in that first inventory does **not** show that the actual map widget or map resources are absent.
+
+### Exact path candidates
+
+The `loaduisprites` index lists 10 entries under:
+
+`SilverPalace/Content/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/CBT2_Map/Mask/`
+
+Names: `SP_WP_Mask_1000`–`SP_WP_Mask_1005`, and `SP_WP_Mask_1020`–`SP_WP_Mask_1023`. Each listed `.uasset` was 148,497 bytes. This is the first specific MapUI / World Partition mask asset family found. It is a path-level identification, not yet proof that these textures alone form the complete map.
+
+Other exact candidates from mounted indexes:
+- `LogicRes/Configs/Data/DT_POITaskRegion.uasset` (156,106 bytes);
+- `LogicRes/DevelopGame/WorldSubRegion/DA_WorldSubRegionSystemDataAsset.uasset`;
+- `LogicRes/DevelopGame/WorldSubRegion/DT_WorldSubRegionDataTable.uasset` (89,242 bytes);
+- `LogicRes/DevelopGame/DungeonSubLevel/<id>/DA_RegionData_<id>.uasset`;
+- `LogicRes/DevelopGame/WPSewerSubLevel/<id>/DA_SewerRegionData_<id>.uasset`;
+- `Extern/ArtRes/EnvRes/Blueprints/BP_LFRegion.uasset` (48,957 bytes);
+- `Extern/ArtRes/EnvRes/MatLib/Landscape/Textures/GlobalMap/T_SatMap_D.uasset` (1,993 bytes plus `.ubulk`);
+- `Extern/ArtRes/EnvRes/MatLib/Landscape/Textures/GlobalMap/T_NewLandscapeWeight_Mask.uasset` (2,969 bytes plus `.ubulk`).
+
+`AffinityUI/Map/AffinityUI_Img_Map_1`, `_4`, `_5` and `Mask_group-2` also occur in the UI icon index. Those live in the separate Affinity UI tree; do not identify them as the open-world map without visual inspection.
+
+### Targeted export helper
+
+Added `tools/map_asset_inventory/chest_probe/MapWorldAssetsExport.cs` (source commit `428576b58aed024909c40e225e5c50478228bf84`) and `MapWorldAssetsExport.csproj` (commit `3486a702ac86cda60d639778d8ab0a7d6c1ccd55`).
+
+The helper reuses all 18 selected sources and the proven Default-key check on the exact Extern UTOC, then selects the exact paths above instead of taking the first 80 broad alphabetical matches. It attempts to load each target UE package, records export class/name pairs, exports `UTexture2D` objects to PNG through CUE4Parse-Conversion, and writes JSON for DataTables and relevant DataAssets/default objects. Output directory is `~/SilverPalaceMapInventory/map_image_probe/ui_map_resources/`, with a report and CSV manifest.
+
+The final source was fetched back and statically checked against CUE4Parse revision `a7e32148`. The output directory is created before package JSON writes and texture export is conditional without naming the result type. It has not yet been built or run on the user's Mac. A real complete map background/atlas is not confirmed until the PNGs are opened and their composition checked. No new process audit is needed; continue from these exact resource paths.
