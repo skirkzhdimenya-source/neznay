@@ -1574,3 +1574,42 @@ The exported data contains no localized names for Northern Church District, Feli
 - Hypothesis: the seven non-empty `InsideRegionPoints` arrays represent inner contours/insets in at least some cases.
 - Unresolved: exact meaning/units of RegionHeight, localized region mapping, live BigMap use, and relationship to the 21 brush-region records and candidate map textures.
 - No complete current open-world map background is confirmed by this table.
+
+## 44. Follow-up task/config discovery pass — 2026-12-19
+
+A review of the prior MapWorldAssetsExport.cs and its 09:56 export report found a concrete extraction gap.
+
+### What the prior report already contained
+
+The mounted LogicRes PlayCover source had 25,543 indexed files and the mounted TableData PlayCover PAK had 87,401 indexed files. The prior exporter's target-path regex did not search TableData at all and selected only the explicit DT_POITaskRegion table plus a small set of named region assets from LogicRes.
+
+The prior report did identify these potentially useful data assets:
+- /Game/LogicRes/DevelopGame/WorldSubRegion/DA_WorldSubRegionSystemDataAsset, exported class SPWorldSubRegionSystemDataAsset;
+- /Game/LogicRes/DevelopGame/DungeonSubLevel/*/DA_RegionData_*, class SPSubLevelRegionDataAsset;
+- /Game/LogicRes/DevelopGame/WPSewerSubLevel/*/DA_SewerRegionData_*, class SPWPSewerNetworkRegionDataAsset.
+
+However, only the BP_LFRegion default object was written as OBJECT_JSON. The Data Asset exports were reported as object=UObject, so the old predicate export.GetType().Name.Contains("DataAsset") did not recognize their actual export classes. Thus the relevant Data Assets were loaded but their contents were omitted from JSON.
+
+### Corrected exporter
+
+Updated:
+tools/map_asset_inventory/chest_probe/MapWorldAssetsExport.cs
+
+New source blob SHA:
+8b925d9d68753961bad245a58e985cbb607cbc2e
+
+Commit:
+f2d14189eb6d296708ef5566b7ae46fbe0ea53af
+
+The change:
+1. detects Data Assets using the resolved Unreal export class name (className) as well as the runtime CUE4Parse wrapper type;
+2. expands package-path discovery to semantic table/asset names containing Task, POI, Region, World, Map, Quest, Mission, Unlock, OpenWorld, Activity, Chapter, Area, City, Localization, or Language;
+3. thereby searches the already-mounted TableData and LogicRes indexes for likely task/config/region/localization tables, in addition to the prior map UI assets.
+
+The source was fetched back from GitHub after commit and the changed regex and Data Asset predicate were verified. It has not yet been compiled or run on the user's Mac; no new Data Asset JSON or task-name mapping is claimed at this stage.
+
+### Next evidence required
+
+Run the updated MapWorldAssetsExport.cs against the same installed-client sources. Review the resulting MapWorldAssetsExport_Report.txt for newly found TableData/LogicRes candidate packages, DATATABLE_JSON, OBJECT_JSON, and any package/serialization errors. The highest-priority object JSON is DA_WorldSubRegionSystemDataAsset; after that, inspect SPSubLevelRegionDataAsset and SPWPSewerNetworkRegionDataAsset only to determine whether their fields cross-reference the MapID/TaskID domains. Do not equate dungeon/sublevel or sewer MapIDs with open-world map regions without an explicit mapping.
+
+No new localized region-name-to-TaskID association is confirmed by this source-only update.
