@@ -1599,3 +1599,43 @@ The native `NSWindow` titlebar was in the standard separated titlebar layout, wh
 
 - GitHub read-back and repository root/tree checks follow the final commit.
 - AppKit rendering still needs the Mac-side runtime test; the Terminal-like continuity is the intended outcome but must be verified on screen.
+
+
+## 48. Fix vertical resize lock and empty space above map — 2026-12-19
+
+### User feedback preserved
+
+Exact user feedback is saved at:
+`archive/reports/probes/SilverPalaceHUD_Vertical_Resize_Failure_Feedback_20261219.txt`.
+The screenshot shows a very tall window with the map image relegated to the lower portion and a huge empty dark region above it. The user explicitly reports being unable to reduce the window height.
+
+### Root cause
+
+Two layout choices contributed:
+- The map view had a required height constraint derived directly from its width and the source image aspect ratio. This forced the window's vertical dimension to follow its width and prevented independent vertical resizing.
+- The map and footer were arranged in a vertical `NSStackView` pinned between top and bottom. Its fill distribution could leave surplus vertical space in the stack instead of keeping the map view directly attached to the available content area.
+
+### Change
+
+Updated `archive/source/hud/SilverPalaceHUD.swift`:
+- Removed the width-derived fixed map-view height constraint entirely.
+- Replaced the outer vertical stack with explicit anchors: map view starts below the native titlebar inset, stretches to the footer, and footer remains pinned to the bottom.
+- Kept the horizontal footer stack and its controls.
+- Kept the actual image aspect ratio for initial window sizing only; it no longer constrains resizing after launch.
+- Reduced the minimum window size to 360×220 points, independent of the window's width. This permits pulling the bottom edge upward.
+- The map image continues to use aspect-fit drawing within whatever map-view rectangle remains, preserving the full map without distortion or cropping.
+
+### Launcher
+
+The launcher is pinned to source commit `61be3759913c9b130f63343910246b7437d8d5c2` and verifies:
+- direct map-to-footer and footer-to-window anchors;
+- independent 360×220 minimum size;
+- initial image-ratio sizing;
+- absence of the old map-width-to-map-height constraint.
+
+Launcher commit: `d59cb771ffb37454d24fbcd55e30a4e59003bb53`.
+
+### Verification boundary
+
+- Source and launcher changes are committed and must be read back with full tree/root/j.txt checks.
+- AppKit runtime has not been run on the Mac. The expected behavior is: the map starts in a compact aspect-fit window; dragging the bottom resize edge upward reduces window height independently of width; the image scales to fit the smaller map area; the footer stays visible.
