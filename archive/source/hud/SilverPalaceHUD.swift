@@ -366,7 +366,8 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         panel.titleVisibility = .visible
         panel.titlebarSeparatorStyle = .none
         panel.toolbarStyle = .unified
-        panel.minSize = NSSize(width: 360, height: 220)
+        panel.minSize = NSSize(width: 360, height: 200)
+        panel.contentMinSize = NSSize(width: 360, height: 160)
         panel.maxSize = NSSize(width: 1600, height: 1400)
         panel.isReleasedWhenClosed = false
         panel.delegate = self
@@ -443,12 +444,10 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         effect.addSubview(mapView)
         effect.addSubview(footer)
 
-        let titlebarInset = max(0, panel.frame.height - panel.contentLayoutRect.maxY)
-
         NSLayoutConstraint.activate([
             mapView.leadingAnchor.constraint(equalTo: effect.leadingAnchor, constant: 9),
             mapView.trailingAnchor.constraint(equalTo: effect.trailingAnchor, constant: -9),
-            mapView.topAnchor.constraint(equalTo: effect.topAnchor, constant: titlebarInset + 10),
+            mapView.topAnchor.constraint(equalTo: panel.contentLayoutGuide.topAnchor, constant: 10),
             mapView.bottomAnchor.constraint(equalTo: footer.topAnchor, constant: -7),
 
             footer.leadingAnchor.constraint(equalTo: effect.leadingAnchor, constant: 9),
@@ -470,7 +469,8 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private func updateMapAspect(width: CGFloat, height: CGFloat) {
         guard width > 0, height > 0 else { return }
         let ratio = height / width
-        panel.minSize = NSSize(width: 360, height: 220)
+        panel.minSize = NSSize(width: 360, height: 200)
+        panel.contentMinSize = NSSize(width: 360, height: 160)
         if !hasSizedWindowForMap {
             let contentWidth = max(560, panel.contentView?.bounds.width ?? 560)
             let mapWidth = contentWidth - 18
