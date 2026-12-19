@@ -712,3 +712,12 @@ The package loaded as `IoPackage`:
 - Matched export: `SK_PD_INT_Box_A_Metal_02`
 
 This confirms the previously unresolved negative `SkeletalMesh` / `SkinnedAsset` package import from the target treasure-chest actor resolves to this concrete mesh export. The package is identified and loaded; the actual geometry has not yet been exported or visually inspected. Next step is a separate, narrowly scoped CUE4Parse-Conversion export to GLB, with materials disabled initially to avoid expanding the dependency set.
+
+
+### Focused GLB export helper added
+
+Added `tools/map_asset_inventory/chest_probe/ChestMeshExport.csproj` and `ChestMeshExport.cs`. This is separate from the already-tested zero-GUID/package-validation project so the working validator remains unchanged. It uses the same exact installed Mach-O constant, exact target UTOC, zero-GUID `SubmitKey` route, known package ID, and expected public-export hash. It then obtains the matched zero-based export via `IPackage.GetExport(index)`, requires an actual `USkeletalMesh` object, and uses the public `ExportSession.Add(UObject)` / `RunAsync` API from CUE4Parse-Conversion to write binary glTF (GLB) with material export disabled.
+
+The referenced API signatures were checked against CUE4Parse revision `a7e32148`: `IPackage.GetExport(int)`, `USkeletalMesh`, `ExportSession()`, `ExportSession.Add(UObject)`, `ExportSession.RunAsync(string, ExportOptions)`, `ExportOptions(EMeshFormat.Gltf2, exportMaterials:false, socketFormat:None)`, and `ExportResult.DiskFilePaths/Error`. The new project references the conversion project at `tools/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj`, alongside the existing CUE4Parse project reference. Source and project files were fetched back from GitHub and inspected. No claim is made that this new helper has compiled or exported on the user's Mac yet.
+
+Expected output folder: `~/SilverPalaceMapInventory/chest_probe/mesh_export`. First pass disables material export and prints the package compression method to keep the test scoped to geometry. No process attachment, live-memory access, core dump, or `.33` content scan is involved.
