@@ -216,7 +216,7 @@ try
     RequireFile(aesFile, "Existing 342-entry AES mapping file");
 
     var keyMatches = Regex.Matches(File.ReadAllText(aesFile), keyPattern);
-    var keys = keyMatches.Cast<Match>()
+    var allKeys = keyMatches.Cast<Match>()
         .Select(match => new
         {
             Guid = match.Groups[1].Value.ToUpperInvariant(),
@@ -224,9 +224,28 @@ try
         })
         .ToArray();
 
-    var uniqueKeyCount = keys.Select(entry => entry.Guid).Distinct(StringComparer.OrdinalIgnoreCase).Count();
-    if (keys.Length != 342 || uniqueKeyCount != 342)
-        throw new InvalidDataException("AES mapping validation failed. Expected 342 unique entries, found " + keys.Length + " entries and " + uniqueKeyCount + " unique GUIDs.");
+    var uniqueKeyCount = allKeys.Select(entry => entry.Guid).Distinct(StringComparer.OrdinalIgnoreCase).Count();
+    if (allKeys.Length != 342 || uniqueKeyCount != 342)
+        throw new InvalidDataException("AES mapping validation failed. Expected 342 unique entries, found " + allKeys.Length + " entries and " + uniqueKeyCount + " unique GUIDs.");
+
+    var provenMapKeyGuids = new[]
+    {
+        "3FEBD8A74EEA2F23693A25AC580E109F",
+        "9B33EAD742842A7192AC18ADAF5E8CE7",
+        "63563F404F7B05279A0FF283E7093E3B",
+        "DFF44F9B4A8BAC7CDCF9BD8667AD5578",
+        "827A20E9485DE60D67445CA98363F7F1"
+    };
+
+    var keysByGuid = allKeys.ToDictionary(entry => entry.Guid, StringComparer.OrdinalIgnoreCase);
+    var keys = provenMapKeyGuids
+        .Select(guid => keysByGuid.TryGetValue(guid, out var entry)
+            ? entry
+            : throw new InvalidDataException("A GUID from the previously successful MainMapProbe is missing from the 342-entry AES map."))
+        .ToArray();
+
+    if (keys.Length != 5)
+        throw new InvalidDataException("Expected exactly the five AES mappings used by the successful MainMapProbe.");
 
     var utocCount = Directory.GetFiles(activePakDir, "*.utoc", SearchOption.TopDirectoryOnly).Length;
     if (utocCount == 0)
@@ -271,389 +290,124 @@ try
 
     const string mainMapPackageName = "/Game/Maps/WP/SP_OW_Main/SP_OW_Main";
     var mainMapPackageId = FPackageId.FromName(mainMapPackageName);
-    Console.WriteLine("Main map package name: " + mainMapPackageName);
-    Console.WriteLine("Main map package ID: 0x" + mainMapPackageId.id.ToString("X16"));
-
     var readers = provider.MountedVfs
         .Concat(provider.UnloadedVfs)
         .OfType<IoStoreReader>()
         .Distinct()
         .ToArray();
 
-    var packageNameVariants = new[]
+    Console.WriteLine("PROVEN_MAIN_MAP_KEY_COUNT: " + keys.Length);
+    Console.WriteLine("MAIN_MAP_EXPECTED_PRIOR_MOUNTS: 10");
+    Console.WriteLine("MAIN_MAP_EXPECTED_PRIOR_INDEXED_FILES: 23241");
+    Console.WriteLine("MAIN_MAP_CURRENT_MOUNTS: " + provider.MountedVfs.Count);
+    Console.WriteLine("MAIN_MAP_CURRENT_INDEXED_FILES: " + provider.Files.Count);
+    Console.WriteLine("MAIN_MAP_PACKAGE_ID: 0x" + mainMapPackageId.id.ToString("X16"));
+
+    var mapFileCandidates = new List<FIoStoreEntry>();
+    foreach (var reader in readers)
     {
-        mainMapPackageName,
-        "SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main",
-        "/SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main",
-        "../../../SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main",
-        "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.umap"
-    };
-    var packageIdsByName = packageNameVariants
-        .Select(name => (Name: name, Id: FPackageId.FromName(name)))
-        .ToArray();
-    var packageNamesById = packageIdsByName
-        .GroupBy(item => item.Id.id)
-        .ToDictionary(group => group.Key, group => string.Join(" || ", group.Select(item => item.Name)));
+        if (reader.PackageIdIndex.TryGetValue(mainMapPackageId, out var indexedById) &&
+            indexedById is FIoStoreEntry ioFileById)
+            mapFileCandidates.Add(ioFileById);
 
-    Console.WriteLine("PACKAGE_NAME_HASH_VARIANTS:");
-    foreach (var variant in packageIdsByName)
-        Console.WriteLine("PACKAGE_NAME_HASH: " + variant.Name + " | 0x" + variant.Id.id.ToString("X16"));
-
-    var mapReaders = readers
-        .Where(reader => reader.Name.Contains("mapswpsp_ow_main", StringComparison.OrdinalIgnoreCase))
-        .OrderBy(reader => reader.Name, StringComparer.OrdinalIgnoreCase)
-        .ToArray();
-    var exactPackageIdAnyTypeMatches = 0;
-
-    Console.WriteLine("MAP-SPLIT READERS: " + mapReaders.Length);
-    foreach (var reader in mapReaders)
-    {
-        var ue5Reader = reader.Game >= EGame.GAME_UE5_0;
-        var expectedChunkType = ue5Reader
-            ? (byte)EIoChunkType5.ExportBundleData
-            : (byte)EIoChunkType.ExportBundleData;
-        var type = ue5Reader ? typeof(EIoChunkType5) : typeof(EIoChunkType);
-
-        Console.WriteLine(
-            "MAP_READER: " + reader.Name +
-            " | Game=" + reader.Game +
-            " | UE5ChunkLayout=" + ue5Reader +
-            " | expectedExportBundleType=" + expectedChunkType +
-            " | PackageIdIndex=" + reader.PackageIdIndex.Count +
-            " | OptionalSegmentPackageIdIndex=" + reader.OptionalSegmentPackageIdIndex.Count +
-            " | chunks=" + reader.TocResource.ChunkIds.Length);
-
-        if (reader.PackageIdIndex.TryGetValue(mainMapPackageId, out var indexedMapFile))
-            Console.WriteLine("MAP_PACKAGE_INDEX_MATCH: " + indexedMapFile.Path);
-        if (reader.OptionalSegmentPackageIdIndex.TryGetValue(mainMapPackageId, out var optionalMapFile))
-            Console.WriteLine("MAP_OPTIONAL_SEGMENT_INDEX_MATCH: " + optionalMapFile.Path);
-
-        for (var index = 0; index < reader.TocResource.ChunkIds.Length; index++)
+        foreach (var file in reader.PackageIdIndex.Values.OfType<FIoStoreEntry>())
         {
-            var chunk = reader.TocResource.ChunkIds[index];
-            var nameHint = packageNamesById.TryGetValue(chunk.ChunkId, out var names)
-                ? names
-                : "<no candidate-name hash match>";
-            var chunkTypeName = Enum.GetName(type, chunk.ChunkType) ?? "UNKNOWN";
-            if (chunk.ChunkId == mainMapPackageId.id)
-                exactPackageIdAnyTypeMatches++;
-
-            Console.WriteLine(
-                "MAP_TOC_CHUNK: " + reader.Name +
-                " | tocIndex=" + index +
-                " | ChunkId=0x" + chunk.ChunkId.ToString("X16") +
-                " | ChunkType=" + chunk.ChunkType + "(" + chunkTypeName + ")" +
-                " | ChunkIndex=" + chunk._chunkIndex +
-                " | nameHint=" + nameHint);
+            if (Path.GetFileName(file.Path).Equals("SP_OW_Main.umap", StringComparison.OrdinalIgnoreCase))
+                mapFileCandidates.Add(file);
         }
     }
 
-    Console.WriteLine("Exact main-map PackageId matches across all chunk types in map-split readers: " + exactPackageIdAnyTypeMatches);
-
-    if (args.Contains("--header-diagnostic", StringComparer.Ordinal))
+    foreach (var file in provider.Files.Values.OfType<FIoStoreEntry>())
     {
-        Console.WriteLine("CONTAINER_HEADER_PROFILE_DIAGNOSTICS:");
-        foreach (var reader in mapReaders)
-        {
-            try
-            {
-                var headerChunkType = reader.Game >= EGame.GAME_UE5_0
-                    ? (byte)EIoChunkType5.ContainerHeader
-                    : (byte)EIoChunkType.ContainerHeader;
-                var headerChunk = reader.TocResource.ChunkIds.FirstOrDefault(chunk => chunk.ChunkType == headerChunkType);
-                if (headerChunk.ChunkType != headerChunkType)
-                {
-                    Console.WriteLine("HEADER_CHUNK_MISSING: " + reader.Name);
-                    continue;
-                }
-    
-                var headerBytes = reader.Read(headerChunk);
-                var firstBytes = Convert.ToHexString(headerBytes.AsSpan(0, Math.Min(32, headerBytes.Length)));
-                var lastBytes = Convert.ToHexString(headerBytes.AsSpan(Math.Max(0, headerBytes.Length - 64)));
-                var rawVersion = headerBytes.Length >= 8 ? BitConverter.ToInt32(headerBytes, 4) : int.MinValue;
-    
-                TraceContainerHeaderLayout(headerBytes, reader.Name);
-    
-                Console.WriteLine(
-                    "HEADER_RAW: " + reader.Name +
-                    " | chunkId=0x" + headerChunk.ChunkId.ToString("X16") +
-                    " | bytes=" + headerBytes.Length +
-                    " | signature=0x" + (headerBytes.Length >= 4 ? BitConverter.ToUInt32(headerBytes, 0).ToString("X8") : "SHORT") +
-                    " | rawVersion=" + rawVersion +
-                    " | first32=" + firstBytes +
-                    " | last64=" + lastBytes);
-    
-                try
-                {
-                    var silverArchive = new FByteArchive(
-                        "ContainerHeader_SilverPalace",
-                        headerBytes,
-                        new VersionContainer(EGame.GAME_SilverPalace));
-                    var silverHeader = new FIoContainerHeader(silverArchive);
-                    Console.WriteLine(
-                        "HEADER_PARSE_SILVERPALACE: OK" +
-                        " | version=" + silverHeader.Version +
-                        " | packageIds=" + silverHeader.PackageIds.Length +
-                        " | storeEntries=" + silverHeader.StoreEntries.Length);
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine("HEADER_PARSE_SILVERPALACE: FAIL | " + ex.GetType().Name + " | " + ex.Message);
-                }
-    
-                try
-                {
-                    var standardArchive = new FByteArchive(
-                        "ContainerHeader_UE5_4",
-                        headerBytes,
-                        new VersionContainer(EGame.GAME_UE5_4));
-                    var standardHeader = new FIoContainerHeader(standardArchive);
-                    Console.WriteLine(
-                        "HEADER_PARSE_UE5_4: OK" +
-                        " | version=" + standardHeader.Version +
-                        " | packageIds=" + standardHeader.PackageIds.Length +
-                        " | storeEntries=" + standardHeader.StoreEntries.Length);
-                }
-                catch (Exception ex)
-                {
-                    Console.WriteLine("HEADER_PARSE_UE5_4: FAIL | " + ex.GetType().Name + " | " + ex.Message);
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("HEADER_RAW_READ_ERROR: " + reader.Name + " | " + ex.GetType().Name + " | " + ex.Message);
-            }
-        }
-    
-        Console.WriteLine("Header diagnostics complete. Package loading intentionally skipped.");
-            return;
+        if (Path.GetFileName(file.Path).Equals("SP_OW_Main.umap", StringComparison.OrdinalIgnoreCase))
+            mapFileCandidates.Add(file);
     }
 
-    var packageCandidates = new List<(IoStoreReader Reader, uint TocIndex, FIoStoreEntry File, FPackageId PackageId, string IndexedPath)>();
-    foreach (var reader in mapReaders)
+    mapFileCandidates = mapFileCandidates
+        .GroupBy(file => file.IoStoreReader.Name + "|" + file.Path, StringComparer.OrdinalIgnoreCase)
+        .Select(group => group.First())
+        .OrderByDescending(file => file.IoStoreReader.ReadOrder)
+        .ToList();
+
+    Console.WriteLine("MAIN_MAP_FILE_CANDIDATES: " + mapFileCandidates.Count);
+    foreach (var file in mapFileCandidates)
     {
-        var expectedChunkType = reader.Game >= EGame.GAME_UE5_0
-            ? (byte)EIoChunkType5.ExportBundleData
-            : (byte)EIoChunkType.ExportBundleData;
-
-        var chunks = reader.TocResource.ChunkIds;
-        for (var index = 0; index < chunks.Length; index++)
-        {
-            var chunk = chunks[index];
-            if (chunk.ChunkType != expectedChunkType || chunk._chunkIndex != 0)
-                continue;
-
-            var packageId = chunk.AsPackageId();
-            var tocIndex = checked((uint)index);
-            var indexedPath = reader.PackageIdIndex.TryGetValue(packageId, out var indexedFile)
-                ? indexedFile.Path
-                : "<not present in PackageIdIndex>";
-            var candidateFile = indexedFile as FIoStoreEntry ?? new FIoStoreEntry(reader, tocIndex);
-
-            Console.WriteLine(
-                "MAP_PACKAGE_INDEX_ENTRY: " + reader.Name +
-                " | PackageId=0x" + packageId.id.ToString("X16") +
-                " | tocIndex=" + tocIndex +
-                " | indexedPath=" + indexedPath);
-
-            packageCandidates.Add((reader, tocIndex, candidateFile, packageId, indexedPath));
-        }
+        Console.WriteLine(
+            "MAIN_MAP_FILE_CANDIDATE: " + file.IoStoreReader.Name +
+            " | readOrder=" + file.IoStoreReader.ReadOrder +
+            " | path=" + file.Path +
+            " | offset=" + file.Offset +
+            " | size=" + file.Size +
+            " | encrypted=" + file.IsEncrypted);
     }
 
-    Console.WriteLine("Map-split ExportBundleData package candidates: " + packageCandidates.Count);
-    if (packageCandidates.Count == 0)
-        throw new InvalidOperationException("The five map-split readers contain no base ExportBundleData package chunks.");
-
-    if (args.Contains("--package-diagnostic", StringComparer.Ordinal))
+    if (mapFileCandidates.Count == 0)
     {
-        Console.WriteLine("PACKAGE_DIAGNOSTIC_READER_STORAGE:");
-        foreach (var reader in mapReaders)
-        {
-            var tocHeader = reader.TocResource.Header;
-            var streams = string.Join(";", reader.ContainerStreams.Select(stream =>
-                Path.GetFileName(stream.Name) + "=" + stream.Length.ToString(CultureInfo.InvariantCulture)));
-            Console.WriteLine(
-                "PACKAGE_DIAGNOSTIC_STORAGE: " + reader.Name +
-                " | tocVersion=" + tocHeader.Version +
-                " | flags=" + tocHeader.ContainerFlags +
-                " | onDemand=" + tocHeader.ContainerFlags.HasFlag(EIoContainerFlags.OnDemand) +
-                " | tocEntries=" + tocHeader.TocEntryCount +
-                " | compressedBlocks=" + tocHeader.TocCompressedBlockEntryCount +
-                " | compressionBlockSize=" + tocHeader.CompressionBlockSize +
-                " | partitionCount=" + tocHeader.PartitionCount +
-                " | partitionSize=" + tocHeader.PartitionSize +
-                " | directoryIndexSize=" + tocHeader.DirectoryIndexSize +
-                " | streams=" + streams);
-        }
+        var relatedFiles = readers
+            .SelectMany(reader => reader.PackageIdIndex.Values)
+            .Where(file => file.Path.Contains("SP_OW_Main", StringComparison.OrdinalIgnoreCase))
+            .Select(file => file.Path)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(value => value, StringComparer.OrdinalIgnoreCase)
+            .Take(100)
+            .ToArray();
 
-        Console.WriteLine("PACKAGE_DIAGNOSTIC_MAP_CHUNKS:");
-        foreach (var candidate in packageCandidates.OrderBy(item => item.Reader.Name, StringComparer.OrdinalIgnoreCase)
-                     .ThenBy(item => item.TocIndex))
-        {
-            var chunk = candidate.Reader.TocResource.ChunkIds[checked((int)candidate.TocIndex)];
-            var offsetLength = candidate.Reader.TocResource.ChunkOffsetLengths[checked((int)candidate.TocIndex)];
-            Console.WriteLine(
-                "PACKAGE_DIAGNOSTIC_MAP_CHUNK: " + candidate.Reader.Name +
-                " | packageId=0x" + candidate.PackageId.id.ToString("X16") +
-                " | tocIndex=" + candidate.TocIndex +
-                " | chunkIndex=" + chunk._chunkIndex +
-                " | chunkType=" + chunk.ChunkType +
-                " | offset=" + offsetLength.Offset +
-                " | size=" + offsetLength.Length);
-        }
+        foreach (var file in relatedFiles)
+            Console.WriteLine("RELATED_MAIN_MAP_FILE: " + file);
 
-        Console.WriteLine("PACKAGE_DIAGNOSTIC_CROSS_READER_MATCHES:");
-        foreach (var candidate in packageCandidates.OrderBy(item => item.Reader.Name, StringComparer.OrdinalIgnoreCase)
-                     .ThenBy(item => item.TocIndex))
-        {
-            foreach (var reader in readers)
-            {
-                var chunkIds = reader.TocResource.ChunkIds;
-                for (var index = 0; index < chunkIds.Length; index++)
-                {
-                    if (chunkIds[index].ChunkId != candidate.PackageId.id)
-                        continue;
-
-                    var offsetLength = reader.TocResource.ChunkOffsetLengths[index];
-                    Console.WriteLine(
-                        "PACKAGE_DIAGNOSTIC_CROSS_MATCH: packageId=0x" + candidate.PackageId.id.ToString("X16") +
-                        " | sourceReader=" + candidate.Reader.Name +
-                        " | foundReader=" + reader.Name +
-                        " | tocIndex=" + index +
-                        " | chunkIndex=" + chunkIds[index]._chunkIndex +
-                        " | chunkType=" + chunkIds[index].ChunkType +
-                        " | offset=" + offsetLength.Offset +
-                        " | size=" + offsetLength.Length);
-                }
-            }
-        }
-
-        Console.WriteLine("PACKAGE_DIAGNOSTIC_CONTAINER_HEADERS:");
-        foreach (var reader in mapReaders)
-        {
-            try
-            {
-                var headerChunkType = reader.Game >= EGame.GAME_UE5_0
-                    ? (byte)EIoChunkType5.ContainerHeader
-                    : (byte)EIoChunkType.ContainerHeader;
-                var headerChunk = reader.TocResource.ChunkIds.FirstOrDefault(chunk => chunk.ChunkType == headerChunkType);
-                if (headerChunk.ChunkType == headerChunkType)
-                    TraceContainerHeaderLayout(reader.Read(headerChunk), reader.Name);
-
-                var header = reader.ContainerHeader;
-                if (header is null)
-                {
-                    Console.WriteLine("PACKAGE_DIAGNOSTIC_HEADER: " + reader.Name + " | NULL");
-                    continue;
-                }
-
-                var softReferences = header.SoftPackageReferences;
-                Console.WriteLine(
-                    "PACKAGE_DIAGNOSTIC_HEADER: " + reader.Name +
-                    " | containerId=0x" + header.ContainerId.Id.ToString("X16") +
-                    " | version=" + header.Version +
-                    " | packageIds=" + (header.PackageIds?.Length ?? -1) +
-                    " | storeEntries=" + (header.StoreEntries?.Length ?? -1) +
-                    " | optionalPackageIds=" + (header.OptionalSegmentPackageIds?.Length ?? -1) +
-                    " | optionalStoreEntries=" + (header.OptionalSegmentStoreEntries?.Length ?? -1) +
-                    " | nameMap=" + (header.ContainerNameMap?.Length ?? -1) +
-                    " | localized=" + (header.LocalizedPackages?.Length ?? -1) +
-                    " | redirects=" + (header.PackageRedirects?.Length ?? -1) +
-                    " | hasSoftPackageReferences=" + softReferences.bContainsSoftPackageReferences +
-                    " | softPackageIds=" + (softReferences.PackageIds?.Length ?? -1) +
-                    " | softPackageIndices=" + (softReferences.PackageIndices?.Length ?? -1));
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("PACKAGE_DIAGNOSTIC_HEADER_ERROR: " + reader.Name);
-                Console.WriteLine(ex.ToString());
-            }
-        }
-
-        var diagnosticCandidate = packageCandidates
-            .OrderByDescending(item => item.Reader.ReadOrder)
-            .First();
-
-        Console.WriteLine(
-            "PACKAGE_DIAGNOSTIC_TARGET: " + diagnosticCandidate.Reader.Name +
-            " | PackageId=0x" + diagnosticCandidate.PackageId.id.ToString("X16") +
-            " | tocIndex=" + diagnosticCandidate.TocIndex +
-            " | indexedPath=" + diagnosticCandidate.IndexedPath);
-
-        Console.WriteLine(
-            "PACKAGE_DIAGNOSTIC_ENTRY: " + diagnosticCandidate.File.Path +
-            " | chunkId=0x" + diagnosticCandidate.File.ChunkId.ChunkId.ToString("X16") +
-            " | chunkIndex=" + diagnosticCandidate.File.ChunkId._chunkIndex +
-            " | chunkType=" + diagnosticCandidate.File.ChunkId.ChunkType +
-            " | offset=" + diagnosticCandidate.File.Offset +
-            " | size=" + diagnosticCandidate.File.Size +
-            " | encrypted=" + diagnosticCandidate.File.IsEncrypted);
-
-        try
-        {
-            var rawPackageBytes = diagnosticCandidate.File.Read();
-            var firstPackageBytes = rawPackageBytes.AsSpan(0, Math.Min(64, rawPackageBytes.Length));
-            var firstPackageU32 = rawPackageBytes.Length >= sizeof(uint)
-                ? BitConverter.ToUInt32(rawPackageBytes, 0)
-                : uint.MaxValue;
-            Console.WriteLine(
-                "PACKAGE_DIAGNOSTIC_RAW: length=" + rawPackageBytes.Length +
-                " | firstU32=0x" + firstPackageU32.ToString("X8") +
-                " | first64=" + Convert.ToHexString(firstPackageBytes));
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine("PACKAGE_DIAGNOSTIC_RAW_READ: FAIL");
-            Console.WriteLine(ex.ToString());
-        }
-
-        try
-        {
-            var diagnosticPackage = provider.LoadPackage(diagnosticCandidate.File);
-            Console.WriteLine(
-                "PACKAGE_DIAGNOSTIC_LOAD: SUCCESS" +
-                " | type=" + diagnosticPackage.GetType().FullName);
-
-            if (diagnosticPackage is IoPackage diagnosticIoPackage)
-            {
-                Console.WriteLine("PACKAGE_DIAGNOSTIC_NAME: " + diagnosticIoPackage.Name);
-                Console.WriteLine("PACKAGE_DIAGNOSTIC_EXPORTS: " + diagnosticIoPackage.ExportMap.Length);
-            }
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine("PACKAGE_DIAGNOSTIC_LOAD: FAIL");
-            Console.WriteLine("PACKAGE_DIAGNOSTIC_EXCEPTION_BEGIN");
-            Console.WriteLine(ex.ToString());
-            Console.WriteLine("PACKAGE_DIAGNOSTIC_EXCEPTION_END");
-        }
-
-        Console.WriteLine("Package diagnostic complete. HLOD image export intentionally skipped.");
-        return;
+        throw new InvalidOperationException("The five-key MainMapProbe configuration did not expose SP_OW_Main.umap through its package indexes.");
     }
 
     IPackage? selectedPackage = null;
     IoPackage? selectedIoPackage = null;
     FIoStoreEntry? selectedMapFile = null;
 
-    foreach (var candidate in packageCandidates.OrderByDescending(item => item.Reader.ReadOrder))
+    if (args.Contains("--package-diagnostic", StringComparer.Ordinal))
     {
-        Console.WriteLine(
-            "MAP_PACKAGE_CANDIDATE: " + candidate.Reader.Name +
-            " | PackageId=0x" + candidate.PackageId.id.ToString("X16") +
-            " | readOrder=" + candidate.Reader.ReadOrder +
-            " | tocIndex=" + candidate.TocIndex +
-            " | indexedPath=" + candidate.IndexedPath +
-            " | loadPath=" + candidate.File.Path);
+        foreach (var candidate in mapFileCandidates)
+        {
+            try
+            {
+                var candidatePackage = provider.LoadPackage(candidate);
+                if (candidatePackage is not IoPackage candidateIoPackage)
+                {
+                    Console.WriteLine("MAIN_MAP_PACKAGE_DIAGNOSTIC: unexpected package type " + candidatePackage.GetType().FullName);
+                    continue;
+                }
 
+                var candidateTextures = Enumerable.Range(0, candidateIoPackage.ExportMap.Length)
+                    .Select(index => candidateIoPackage.CreateFNameFromMappedName(candidateIoPackage.ExportMap[index].ObjectName).Text)
+                    .Where(name =>
+                        name.StartsWith(tilePrefix, StringComparison.OrdinalIgnoreCase) &&
+                        name.EndsWith(tileSuffix, StringComparison.OrdinalIgnoreCase))
+                    .ToArray();
+
+                Console.WriteLine(
+                    "MAIN_MAP_PACKAGE_DIAGNOSTIC: " + candidate.Path +
+                    " | packageName=" + candidateIoPackage.Name +
+                    " | exports=" + candidateIoPackage.ExportMap.Length +
+                    " | hlodBaseColorExports=" + candidateTextures.Length);
+
+                foreach (var name in candidateTextures)
+                    Console.WriteLine("MAIN_MAP_HLOD_CANDIDATE: " + name);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("MAIN_MAP_PACKAGE_DIAGNOSTIC_ERROR: " + candidate.Path + " | " + ex);
+            }
+        }
+
+        Console.WriteLine("Main-map package diagnostic complete. PNG export intentionally skipped.");
+        return;
+    }
+
+    foreach (var candidate in mapFileCandidates)
+    {
         try
         {
-            var candidatePackage = provider.LoadPackage(candidate.File);
+            var candidatePackage = provider.LoadPackage(candidate);
             if (candidatePackage is not IoPackage candidateIoPackage)
-            {
-                Console.WriteLine("CANDIDATE_PACKAGE_TYPE: " + candidatePackage.GetType().FullName);
                 continue;
-            }
 
             var hasHlodTextures = Enumerable.Range(0, candidateIoPackage.ExportMap.Length)
                 .Select(index => candidateIoPackage.CreateFNameFromMappedName(candidateIoPackage.ExportMap[index].ObjectName).Text)
@@ -661,25 +415,26 @@ try
                     name.StartsWith(tilePrefix, StringComparison.OrdinalIgnoreCase) &&
                     name.EndsWith(tileSuffix, StringComparison.OrdinalIgnoreCase));
 
-            Console.WriteLine("CANDIDATE_PACKAGE_NAME: " + candidateIoPackage.Name);
-            Console.WriteLine("CANDIDATE_EXPORTS: " + candidateIoPackage.ExportMap.Length);
-            Console.WriteLine("CANDIDATE_HAS_HLOD_BASECOLOR: " + hasHlodTextures);
+            Console.WriteLine("MAIN_MAP_PACKAGE_NAME: " + candidateIoPackage.Name);
+            Console.WriteLine("MAIN_MAP_EXPORTS: " + candidateIoPackage.ExportMap.Length);
+            Console.WriteLine("MAIN_MAP_HAS_HLOD_BASECOLOR: " + hasHlodTextures);
+
             if (!hasHlodTextures)
                 continue;
 
             selectedPackage = candidatePackage;
             selectedIoPackage = candidateIoPackage;
-            selectedMapFile = candidate.File;
+            selectedMapFile = candidate;
             break;
         }
         catch (Exception ex)
         {
-            Console.WriteLine("CANDIDATE_LOAD_ERROR: " + ex.GetType().Name + " | " + ex.Message);
+            Console.WriteLine("MAIN_MAP_CANDIDATE_LOAD_ERROR: " + candidate.Path + " | " + ex.GetType().Name + " | " + ex.Message);
         }
     }
 
     if (selectedPackage is null || selectedIoPackage is null || selectedMapFile is null)
-        throw new InvalidOperationException("None of the base packages in the five map-split containers contained the expected HLOD BaseColor exports. See MAP_PACKAGE_INDEX_ENTRY and CANDIDATE_PACKAGE_NAME diagnostics.");
+        throw new InvalidOperationException("No indexed SP_OW_Main.umap package in the five-key provider contained the known HLOD BaseColor exports.");
 
     var package = selectedPackage;
     var ioPackage = selectedIoPackage;
