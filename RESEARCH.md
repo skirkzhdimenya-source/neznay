@@ -1613,3 +1613,109 @@ The source was fetched back from GitHub after commit and the changed regex and D
 Run the updated MapWorldAssetsExport.cs against the same installed-client sources. Review the resulting MapWorldAssetsExport_Report.txt for newly found TableData/LogicRes candidate packages, DATATABLE_JSON, OBJECT_JSON, and any package/serialization errors. The highest-priority object JSON is DA_WorldSubRegionSystemDataAsset; after that, inspect SPSubLevelRegionDataAsset and SPWPSewerNetworkRegionDataAsset only to determine whether their fields cross-reference the MapID/TaskID domains. Do not equate dungeon/sublevel or sewer MapIDs with open-world map regions without an explicit mapping.
 
 No new localized region-name-to-TaskID association is confirmed by this source-only update.
+
+
+## 45. World-subregion pointer, TaskGuideLine splines, and ResetPoint coordinates — 2026-12-19
+
+### Correction / completion of §44
+
+The corrected exporter was subsequently run successfully. The committed `j.txt` report (blob SHA `ec6c254276bdfc6b608c1d286ceefd26e6f57323`) is timestamped 2026-12-19 10:25:01 +01:00 and records:
+- 18 registered source containers;
+- 17 mounted VFS containers and 1 unloaded container;
+- 200,959 indexed files;
+- exact Extern UTOC default-key validation: PASS;
+- LogicRes PlayCover target scan: 180 candidates.
+
+Therefore §44's statement that the corrected exporter had not yet been run became stale after that report was generated. This section records the subsequent result; the earlier section is retained as a chronological note.
+
+### Newly committed JSON files
+
+The following files are now present in the repository root:
+
+| File | Blob SHA | Bytes |
+|---|---|---:|
+| `_Game_LogicRes_DevelopGame_WorldSubRegion_DA_WorldSubRegionSystemDataAsset_DA_WorldSubRegionSystemDataAsset.json` | `deb61073ac3ee4df30e757d9a8b026e593717fc1` | 726 |
+| `_Game_LogicRes_DevelopGame_TaskGuideLine_DA_TaskGuideLineConfig_DA_TaskGuideLineConfig.json` | `cc208b1fb02743466988e3fa75270e0a75b0af23` | 664 |
+| `_Game_LogicRes_Configs_Data_DT_TaskGuideLine_DT_TaskGuideLine.json` | `bd580f8c593d882ca3504057f590364aef38bc98` | 738,532 |
+| `_Game_LogicRes_Configs_Data_DT_ResetPoint_DT_ResetPoint.json` | `97fdb6694d5d3d28d1cfddb2bfd507ae14918030` | 141,168 |
+
+### Data Asset references
+
+`DA_WorldSubRegionSystemDataAsset` is a `SPWorldSubRegionSystemDataAsset`. Its `SubRegionData` property explicitly references:
+
+`/Game/LogicRes/DevelopGame/WorldSubRegion/DT_WorldSubRegionDataTable.0`
+
+It also contains `UpdateDistanceInterval=10.0` and `WorldOceanHorizonDataMap={"100":{"WorldOceanHorizon":32100.0}}`.
+
+This is a direct runtime object reference to the 21-row `DT_WorldSubRegionDataTable` discussed earlier. It confirms that this table is assigned to the world-subregion system; it does not by itself establish the table's coordinate transform into the BigMap image.
+
+`DA_TaskGuideLineConfig` is a `SPTaskGuidelineConfigDataAsset`. It references `DT_TaskGuideLine` through `TaskGuidelineDTClass` and references `/Game/ArtRes/TaskGuideLine/BP_TaskGuideLine.0` through `TaskGuideActorClass`. Thus the table is wired into the task-guideline system, rather than being an unrelated spline export.
+
+### DT_TaskGuideLine — 8 spline records
+
+Source package: `/Game/LogicRes/Configs/Data/DT_TaskGuideLine`  
+Row struct: `TaskGuideLineData`  
+Rows: 8
+
+Every row contains `SplineID`, `CoreSplineData`, and `CompletedSplineData`. The eight SplineIDs are:
+`1`, `2`, `110031200`, `1100206000`, `1101101100`, `1100203400`, `1100202800`, and `1100203100`.
+
+Stored `CompletedSplineData.SplineLength` values:
+- SplineID 1: -1 (not a completed/usable length value);
+- SplineID 2: 1,984.1704;
+- SplineID 110031200: 4,206.627;
+- SplineID 1100206000: 10,577.941;
+- SplineID 1101101100: 8,269.808;
+- SplineIDs 1100203400 / 1100202800 / 1100203100: 10,578.203 / 10,578.001 / 10,578.072.
+
+The three final records are near-duplicate variants: they share the same 17 local position points, XY transform, quaternion rotation, and scale, while their transform Z is 100 units lower than row 1100206000. Their stored lengths differ only slightly. Preserve them as separate SplineIDs; do not deduplicate them based only on their similar shape.
+
+The local spline points must be transformed by `SplineTransform`. The transforms have unit scale; several have non-identity Z-axis quaternions. Applying the transform to the stored control points gives these approximate control-point bounds in world coordinates (not a bound of the continuously interpolated curve):
+
+| SplineID | World X bounds | World Y bounds | World Z bounds |
+|---:|---:|---:|---:|
+| 2 | 134,169–135,418 | 33,401–34,502 | 32,199 |
+| 110031200 | 131,534–133,741 | 31,357–32,396 | 32,452–33,067 |
+| 1100206000 | 140,642–146,142 | 39,538–45,343 | 33,333–34,684 |
+| 1101101100 | 50,034–53,919 | 75,029–78,239 | 33,999–34,796 |
+| 1100203400 / 1100202800 / 1100203100 | 140,642–146,142 | 39,538–45,343 | 33,233–34,584 |
+
+These transformed positions are in the same broad coordinate magnitude as `DT_POITaskRegion` MapID 100 and several `DT_ResetPoint` groups. This makes a shared world-coordinate frame plausible, but there is no explicit cross-table coordinate-system declaration or common map-image transform in these JSONs.
+
+No SplineID equals any `DT_POITaskRegion.TaskID`. One spatial near-match was checked carefully: the control-point bounding box of SplineID 1100206000 and its three variants overlaps the bounding box of `InstanceID=90210203 / TaskID=9021 / MapID=100`. However, none of the spline control points is inside that polygon, and a 200-sample-per-segment Hermite approximation using the stored tangents also produced no point inside it. Treat this as a bounding-box proximity only, not a confirmed route-to-task-region association.
+
+### DT_ResetPoint — 185 records
+
+Source package: `/Game/LogicRes/Configs/Data/DT_ResetPoint`  
+Row struct: `SPResetPointData`  
+Rows: 185
+
+Volume-type distribution:
+- `ResetPoint`: 70;
+- `DeathVolume`: 77;
+- `PointData`: 38.
+
+The table contains 30 distinct values across `MapIDList`. These identifiers are long values such as `206001001001`; they are not the small `MapID` values (100, 103, 104, etc.) used by `DT_POITaskRegion`. Do not equate the two identifier domains without another explicit mapping.
+
+Some records occupy the same broad world-coordinate magnitude as MapID 100 task geometry. For example, the 22 records under `MapIDList=206001001001` have reset positions spanning approximately X=119,814–144,044, Y=37,526–65,450, Z=32,139–33,385. Additional high-coordinate clusters occur under `209001001001`, `219001001001`, `213001001001`, and `267001001001`. Other MapIDList groups use small or negative local-looking coordinates, so the table mixes multiple coordinate contexts.
+
+These are respawn/reset points, death volumes, and generic point data, not confirmed player-facing POI markers. The table can provide spatial anchors and coordinate-domain evidence, but it should not be rendered wholesale as map markers.
+
+### Repository status and next evidence
+
+At the current `main` branch, the recursive Git tree contains 60 entries and only one branch (`main`). It contains the four JSON files listed above, but does not contain:
+- `_Game_LogicRes_DevelopGame_WorldSubRegion_DT_WorldSubRegionDataTable_DT_WorldSubRegionDataTable.json`;
+- `_Game_LogicRes_Configs_Data_DT_BattleArea_DT_BattleArea.json`.
+
+The export report confirms that `DT_WorldSubRegionDataTable` (21 rows, `SPBrushRegionSerializeData`) and `DT_BattleArea` (1,021 rows, `SPGameBattleAreaConfig`) were discovered and their JSON output paths were generated locally. Their JSON contents are not present in the current GitHub tree. The 77 MB BattleArea file is not required for the next analysis pass; the smaller `DT_WorldSubRegionDataTable` JSON is the higher-priority missing repository artifact because the world-subregion Data Asset explicitly references it.
+
+### Confirmed / hypothesis / unresolved
+
+- Confirmed: the world-subregion Data Asset directly references `DT_WorldSubRegionDataTable`.
+- Confirmed: the task-guideline Data Asset directly references `DT_TaskGuideLine` and `BP_TaskGuideLine_C`.
+- Confirmed: the task-guideline table has 8 spline records, including three near-duplicate variants with distinct SplineIDs.
+- Confirmed: SplineID does not directly join to `DT_POITaskRegion.TaskID`; the examined TaskID 9021 overlap is only bounding-box proximity.
+- Confirmed: `DT_ResetPoint` has 185 records, 30 MapIDList values, and three different volume/point types.
+- Hypothesis: the transformed spline coordinates and some reset-point clusters use the same broad world-coordinate frame as `DT_POITaskRegion` MapID 100.
+- Unresolved: exact shared coordinate-system declaration, spline-to-task association, MapIDList-to-MapID mapping, world-subregion local-to-world transform, map-image pixel transform, localized region names, and the active BigMap background.
+- No complete player-facing map background or Northern Church District / Felix / Riverside name-to-geometry mapping is established by these files.
