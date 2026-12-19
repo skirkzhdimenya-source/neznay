@@ -96,6 +96,6 @@ Use the narrower read-only helper `chest_probe/ida_iostore_key_path.py`. Unlike 
 
 Download:
 
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/0ffd2d4e0bd82936b4ae70da5ea039a0fd1b76bc/tools/map_asset_inventory/chest_probe/ida_iostore_key_path.py" -o /tmp/ida_iostore_key_path.py
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/238f592ddaf0e8eb7fa7dbd0186a6e299528dd41/tools/map_asset_inventory/chest_probe/ida_iostore_key_path.py" -o /tmp/ida_iostore_key_path.py
 
 Then in IDA use File -> Script file and select `/tmp/ida_iostore_key_path.py`. The report is written to `/tmp/SilverPalace_IoStore_KeyPath_IDA.txt` and copied to the clipboard when `pbcopy` is available. The script has been committed and fetched back for content verification; it has not yet been executed inside the user's IDA database. No callback address or AES key is confirmed yet.
