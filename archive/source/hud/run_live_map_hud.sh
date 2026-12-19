@@ -1,0 +1,120 @@
+#!/bin/bash
+set -euo pipefail
+
+RAW="https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source"
+DIR="$HOME/SilverPalaceHUD"
+JSON="/tmp/sp_live_position.json"
+PRIV_DIR="/Library/PrivilegedHelperTools/SilverPalaceHUD"
+ROOT_READER="$PRIV_DIR/sp_live_position_reader"
+ROOT_START="$PRIV_DIR/start_reader"
+SUDOERS_DIR="/private/etc/sudoers.d"
+SUDOERS_FILE="$SUDOERS_DIR/com.silverpalace.hud"
+
+mkdir -p "$DIR"
+cd "$DIR"
+
+echo "Downloading current HUD source..."
+curl -fL "$RAW/hud/SilverPalaceHUD.swift" -o SilverPalaceHUD.swift
+
+echo "Building HUD..."
+swiftc -swift-version 5 -O -framework Cocoa -framework ImageIO -framework UniformTypeIdentifiers SilverPalaceHUD.swift -o SilverPalaceHUD
+
+if ! /usr/bin/grep -Eq '^[[:space:]]*#includedir[[:space:]]+/private/etc/sudoers[.]d([[:space:]]|$)' /etc/sudoers; then
+    if /usr/bin/grep -Eq '^[[:space:]]*#includedir[[:space:]]+/etc/sudoers[.]d([[:space:]]|$)' /etc/sudoers; then
+        SUDOERS_DIR="/etc/sudoers.d"
+        SUDOERS_FILE="$SUDOERS_DIR/com.silverpalace.hud"
+    else
+        echo "ERROR: /etc/sudoers does not include /private/etc/sudoers.d or /etc/sudoers.d."
+        echo "No sudoers configuration was changed."
+        exit 1
+    fi
+fi
+
+if [[ ! -x "$ROOT_READER" || ! -x "$ROOT_START" || ! -f "$SUDOERS_FILE" ]]; then
+    echo "One-time privileged reader setup is required."
+    echo "macOS will ask for your administrator password once to install a root-owned reader and a narrowly scoped launcher."
+    sudo -v
+
+    echo "Building the existing read-only C reader..."
+    curl -fL "$RAW/tools/sp_live_position_reader.c" -o sp_live_position_reader.c
+    clang -O2 -Wall sp_live_position_reader.c -o sp_live_position_reader
+
+    TMP_HELPER="$(mktemp)"
+    TMP_RULE="$(mktemp)"
+    cleanup() {
+        /bin/rm -f "$TMP_HELPER" "$TMP_RULE"
+    }
+    trap cleanup EXIT
+
+    cat > "$TMP_HELPER" <<'ROOT_HELPER'
+#!/bin/sh
+set -eu
+
+if [ "$(/usr/bin/id -u)" -ne 0 ]; then
+    echo "ERROR: privileged reader launcher must run as root."
+    exit 77
+fi
+
+READER="/Library/PrivilegedHelperTools/SilverPalaceHUD/sp_live_position_reader"
+JSON="/tmp/sp_live_position.json"
+LOG="/var/log/com.silverpalace.hud-reader.log"
+MATCH='sp_live_position_reader [0-9]+ /tmp/sp_live_position[.]json$'
+
+if [ ! -x "$READER" ]; then
+    echo "ERROR: installed read-only reader is missing."
+    exit 1
+fi
+
+/usr/bin/pkill -TERM -f "$MATCH" >/dev/null 2>&1 || true
+/usr/bin/sleep 0.3
+/usr/bin/pkill -KILL -f "$MATCH" >/dev/null 2>&1 || true
+/bin/rm -f "$JSON"
+
+PID="$(/usr/bin/pgrep -f '[S]ilverPalaceClient' | /usr/bin/head -n 1 || true)"
+if [ -z "$PID" ]; then
+    echo "ERROR: SilverPalaceClient is not running. Open Silver Palace in PlayCover first."
+    exit 1
+fi
+
+echo "SilverPalaceClient PID: $PID"
+/usr/bin/nohup "$READER" "$PID" "$JSON" > "$LOG" 2>&1 < /dev/null &
+READER_PID=$!
+
+i=0
+while [ "$i" -lt 30 ]; do
+    if [ -s "$JSON" ] && /usr/bin/grep -Eq '"status"[[:space:]]*:[[:space:]]*"ok"' "$JSON"; then
+        echo "Reader is active. JSON: $JSON"
+        exit 0
+    fi
+    /usr/bin/sleep 0.2
+    i=$((i + 1))
+done
+
+/bin/kill -TERM "$READER_PID" >/dev/null 2>&1 || true
+echo "ERROR: reader did not produce a valid coordinate sample."
+/bin/cat "$LOG" 2>/dev/null || true
+exit 1
+ROOT_HELPER
+
+    chmod 755 "$TMP_HELPER"
+    printf '%s ALL=(root) NOPASSWD: %s ""\n' "$(/usr/bin/id -un)" "$ROOT_START" > "$TMP_RULE"
+
+    sudo install -d -o root -g wheel -m 755 "$PRIV_DIR"
+    sudo install -o root -g wheel -m 755 "$DIR/sp_live_position_reader" "$ROOT_READER"
+    sudo install -o root -g wheel -m 755 "$TMP_HELPER" "$ROOT_START"
+    sudo install -d -o root -g wheel -m 755 "$SUDOERS_DIR"
+    sudo install -o root -g wheel -m 440 "$TMP_RULE" "$SUDOERS_FILE"
+
+    if ! sudo /usr/sbin/visudo -c; then
+        sudo rm -f "$SUDOERS_FILE"
+        echo "ERROR: sudoers validation failed. The new passwordless rule was removed."
+        exit 1
+    fi
+    echo "One-time setup completed. Future reader starts will not ask for a password."
+fi
+
+echo "Starting reader..."
+sudo -n "$ROOT_START"
+
+echo "Opening live map HUD..."
+exec "$DIR/SilverPalaceHUD" "$JSON"
