@@ -1253,3 +1253,29 @@ Next validation, in order:
 
 This is a research note only. No further process audit is required, and no "old map" conclusion has been proven.
 
+
+## 37. Follow the installed client's actual large-map UI — 2026-12-19
+
+The user's visual check is decisive for the current exported PNG set: every PNG was checked, the live map contains areas absent from all of them, and the in-game map continues beyond the apparent edge of those images. Therefore the currently exported PNGs are incomplete and must not be stitched or presented as a complete map.
+
+Correction to the research direction: third-party map websites are not evidence for which map resources the installed client currently uses. Do not use website map datasets to identify the current in-game background. The determination must come from the installed Silver Palace client files and their internal references.
+
+New direct findings from the installed-client inventory j.txt:
+
+- The mounted PlayCover UIJSON container is pakchunk0-uijson-iosclient.pak, with 3,080 indexed files.
+- The indexed UI JSON paths include a large-map family under SilverPalace/Content/UI/JSONContent/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/.
+- Key candidates include UMG_BigMap.json (58,550 bytes), UMG_BigMap_Panel.json (59,848 bytes), UMG_BigMap_Panel_New.json (165,866 bytes), and UMG_BigMap_Mask.json (889 bytes).
+- A distinct SubModule_MapUI directory includes UMG_MapView.json and UMG_MapSpline.json. The small-map configs also exist under MainModule_BigWorld/SM_BW_SmallMap and SM_BW_SmallMap_2K.
+
+These are names and sizes from the installed client's container index. They make SubModule_BigMap_2K the strongest current large-map UI candidate, but path names alone do not prove which JSON is instantiated for the open-world map or what its background layers are.
+
+Added focused extractor:
+
+- tools/map_asset_inventory/chest_probe/MapUiConfigExport.cs
+- tools/map_asset_inventory/chest_probe/MapUiConfigExport.csproj
+
+The helper registers the same 18 selected installed-client containers, validates the embedded zero-GUID Default key against the exact PlayCover Extern UTOC, and reads actual JSON payload bytes using CUE4Parse SaveAsset(GameFile). It exports every JSON under SubModule_BigMap_2K, SubModule_MapUI, SM_BW_SmallMap, and SM_BW_SmallMap_2K. It then searches each JSON for indexed MapUI sprite names and GlobalMap texture names, including SP_WP_Mask_* and T_SatMap_D / T_NewLandscapeWeight_Mask, and writes a manifest/report.
+
+Source API check: SaveAsset(GameFile) exists in the exact CUE4Parse revision a7e32148 used by this project. The new helper and csproj were fetched back from GitHub and statically checked for expected target paths, key-validation order, and balanced braces/parentheses. It has not been built or run on the user's Mac, so compilation and output remain unverified.
+
+Next step: inspect MapUiConfigExport_Report.txt and the exported UMG_BigMap JSON files. Follow the actual widget/resource references to the exact base-map texture, material, render target, or partition/region composition. Only then identify and export the complete current map. Do not ask the user to recheck the existing PNG set or repeat the process audit.
