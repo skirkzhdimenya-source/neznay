@@ -218,3 +218,18 @@ Download:
     curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/eda628c2e9c39797c15365553dcfbe5756431693/tools/map_asset_inventory/chest_probe/ida_iostore_default_key_provider_trace.py" -o /tmp/ida_iostore_default_key_provider_trace.py
 
 Run in the existing SilverPalaceClient IDA database using File → Script file and select `/tmp/ida_iostore_default_key_provider_trace.py`. The report is saved to `/tmp/SilverPalace_IoStore_DefaultKey_Provider_Trace.txt` and copied with `pbcopy` when available. The script has been committed but has not yet been executed in IDA.
+
+
+### Follow-up: provider singleton initializer and consumer tracing
+
+The user's `SILVER PALACE IOSTORE DEFAULT KEY PROVIDER TRACE` report confirms the guarded accessor `HYP_IAS_KeyMaterialProvider_GetSingleton` returns the address `0x10D1DF698`, guarded by `0x10D1DF418`. Its initialization thunk is `0x107C06444` (target still needs to be followed). Two non-constructor functions also call the provider accessor: `sub_10237E650` and `sub_10238D078`; the latter also calls the GUID/key registry accessor. The provider implementation and the code constructing its object/vtable are not yet resolved.
+
+Important correction to the interpretation: `sub_10110B414` calls virtual method `+0x60` with a 32-byte output buffer, checks the output for nonzero content, then stores it under an all-zero 16-byte GUID. This confirms the zero-GUID value is obtained through the provider interface, but not yet that the bytes are an AES key or that they match the encrypted IoStore container. Do not mark recovery complete before container validation.
+
+Added `chest_probe/ida_iostore_provider_init_consumers.py` (commit `e33a6ead8cd1400bb33f36c2827447aec10ecc62`). It traces the provider-init thunk and dynamically follows its branch target, compares the adjacent subscriber-list initializer, dumps the two provider consumers plus other GUID/key registry callers, inspects references to `0x10D1DF698` and its guard, and captures focused callsite disassembly. It also proposes guarded HYP_ renames for the provider static-init thunk, subscriber-list accessor, and registry observer-registration helper; existing custom names are preserved and the ImageBase guard must match `0x100000000`.
+
+Download:
+
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/e33a6ead8cd1400bb33f36c2827447aec10ecc62/tools/map_asset_inventory/chest_probe/ida_iostore_provider_init_consumers.py" -o /tmp/ida_iostore_provider_init_consumers.py
+
+Run in the existing SilverPalaceClient IDA database using File → Script file and select `/tmp/ida_iostore_provider_init_consumers.py`. Report: `/tmp/SilverPalace_IoStore_Provider_Init_Consumers.txt`. The script is committed but not yet executed in IDA. Continue excluding `1.0.0.33-001`; do not create a new core or repeat the wide core scan.
