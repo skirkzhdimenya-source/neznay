@@ -1,6 +1,7 @@
 import subprocess
 import traceback
 
+import ida_bytes
 import ida_funcs
 import ida_hexrays
 import ida_nalt
@@ -179,7 +180,7 @@ def dump_metadata():
     add("BASE=0x%X SIZE=0x%X" % (METADATA_BASE, METADATA_SIZE))
     for offset in range(0, METADATA_SIZE, 8):
         ea = METADATA_BASE + offset
-        value = idc.get_qword(ea)
+        value = ida_bytes.get_qword(ea)
         name = idc.get_name(value) if value else ""
         string = None
         if value:
