@@ -1,0 +1,6466 @@
+{
+  "Type": "DataTable",
+  "Name": "DT_ResetPoint",
+  "Flags": "RF_Public | RF_Standalone | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'DataTable'",
+  "Package": "/Game/LogicRes/Configs/Data/DT_ResetPoint",
+  "Properties": {
+    "RowStruct": {
+      "ObjectName": "Class'SPResetPointData'",
+      "ObjectPath": "/Script/SPGameFramework"
+    }
+  },
+  "Rows": {
+    "NewRow": {
+      "ID": 101,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 128705.0,
+            "Y": 37880.0,
+            "Z": 32575.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 25.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2500.0,
+            "Y": 2500.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 129103.0,
+        "Y": 37526.0,
+        "Z": 32208.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 138.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        206001001001
+      ]
+    },
+    "NewRow_0": {
+      "ID": 102,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 121267.375,
+            "Y": 39262.793,
+            "Z": 32245.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 5.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 3000.0,
+            "Y": 3000.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 122436.0,
+        "Y": 39092.0,
+        "Z": 32211.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 149.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        206001001001
+      ]
+    },
+    "NewRow_1": {
+      "ID": 103,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 120258.3,
+            "Y": 45117.125,
+            "Z": 32545.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 5.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1000.0,
+            "Y": 1000.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 119814.0,
+        "Y": 44751.0,
+        "Z": 32464.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 121.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        206001001001
+      ]
+    },
+    "NewRow_2": {
+      "ID": 104,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 128313.08,
+            "Y": 45184.402,
+            "Z": 32545.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 5.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1000.0,
+            "Y": 1000.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 128771.0,
+        "Y": 43729.0,
+        "Z": 32332.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 100.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        206001001001
+      ]
+    },
+    "NewRow_3": {
+      "ID": 105,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 132852.5,
+            "Y": 46364.527,
+            "Z": 32545.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 5.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1000.0,
+            "Y": 1000.0,
+            "Z": 50.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 132929.0,
+        "Y": 45835.0,
+        "Z": 32193.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 85.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        206001001001
+      ]
+    },
+    "NewRow_4": {
+      "ID": 106,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 122141.68,
+            "Y": 49481.477,
+            "Z": 32545.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -10.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2500.0,
+            "Y": 2000.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 122115.0,
+        "Y": 49412.0,
+        "Z": 32516.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 123.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        206001001001
+      ]
+    },
+    "NewRow_5": {
+      "ID": 107,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 124854.766,
+            "Y": 44181.945,
+            "Z": 32545.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 30.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1500.0,
+            "Y": 1500.0,
+            "Z": 600.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 125017.0,
+        "Y": 42557.0,
+        "Z": 32349.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        206001001001
+      ]
+    },
+    "NewRow_6": {
+      "ID": 108,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 125988.164,
+            "Y": 53517.973,
+            "Z": 32545.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -10.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2000.0,
+            "Y": 2000.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 125385.0,
+        "Y": 52270.0,
+        "Z": 32564.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 15.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        206001001001
+      ]
+    },
+    "NewRow_7": {
+      "ID": 109,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 129959.64,
+            "Y": 52142.438,
+            "Z": 32545.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -10.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 750.0,
+            "Y": 1000.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 130044.0,
+        "Y": 52422.0,
+        "Z": 32257.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -38.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        206001001001
+      ]
+    },
+    "NewRow_8": {
+      "ID": 110,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 123841.16,
+            "Y": 58998.773,
+            "Z": 32545.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -10.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1500.0,
+            "Y": 2000.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 124136.0,
+        "Y": 60864.0,
+        "Z": 32469.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 92.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        206001001001
+      ]
+    },
+    "NewRow_9": {
+      "ID": 111,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 132510.88,
+            "Y": 57239.742,
+            "Z": 32545.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1500.0,
+            "Y": 1500.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 130772.0,
+        "Y": 56447.0,
+        "Z": 32396.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 61.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        206001001001
+      ]
+    },
+    "NewRow_10": {
+      "ID": 112,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 134940.88,
+            "Y": 54374.742,
+            "Z": 33185.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1500.0,
+            "Y": 1000.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 134287.0,
+        "Y": 54275.0,
+        "Z": 33385.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -6.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        206001001001
+      ]
+    },
+    "NewRow_11": {
+      "ID": 113,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 134525.88,
+            "Y": 50509.742,
+            "Z": 32335.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1000.0,
+            "Y": 900.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 134116.0,
+        "Y": 49496.0,
+        "Z": 32210.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 56.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        206001001001
+      ]
+    },
+    "NewRow_12": {
+      "ID": 114,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 138377.39,
+            "Y": 48734.88,
+            "Z": 32335.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -10.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1500.0,
+            "Y": 1500.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 137817.0,
+        "Y": 48866.0,
+        "Z": 32186.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -10.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        206001001001
+      ]
+    },
+    "NewRow_13": {
+      "ID": 115,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 144044.0,
+            "Y": 48769.0,
+            "Z": 32208.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -45.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1500.0,
+            "Y": 1000.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 144044.0,
+        "Y": 48769.0,
+        "Z": 32208.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 52.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        206001001001
+      ]
+    },
+    "NewRow_14": {
+      "ID": 116,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 141041.78,
+            "Y": 51776.984,
+            "Z": 32335.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 55.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1500.0,
+            "Y": 500.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 141916.0,
+        "Y": 52780.0,
+        "Z": 32139.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 67.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        206001001001
+      ]
+    },
+    "NewRow_16": {
+      "ID": 117,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 144958.75,
+            "Y": 55722.766,
+            "Z": 32105.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 60.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1500.0,
+            "Y": 1500.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 143489.0,
+        "Y": 56651.0,
+        "Z": 32226.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 2.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        206001001001
+      ]
+    },
+    "NewRow_17": {
+      "ID": 118,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 138227.61,
+            "Y": 56624.09,
+            "Z": 32105.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 60.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1500.0,
+            "Y": 1500.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 139664.0,
+        "Y": 56975.0,
+        "Z": 32233.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 155.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        206001001001
+      ]
+    },
+    "NewRow_18": {
+      "ID": 119,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 139014.4,
+            "Y": 61806.793,
+            "Z": 32105.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 50.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1500.0,
+            "Y": 1500.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 139354.0,
+        "Y": 60738.0,
+        "Z": 32214.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 74.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        206001001001
+      ]
+    },
+    "NewRow_19": {
+      "ID": 120,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 141729.12,
+            "Y": 63634.742,
+            "Z": 32105.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 45.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1250.0,
+            "Y": 1000.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 141412.0,
+        "Y": 63460.0,
+        "Z": 32212.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 70.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        206001001001
+      ]
+    },
+    "NewRow_20": {
+      "ID": 121,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 140014.39,
+            "Y": 65752.53,
+            "Z": 32710.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 45.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1500.0,
+            "Y": 1500.0,
+            "Z": 500.0
+          }
+        },
+        {
+          "Position": {
+            "X": 138907.78,
+            "Y": 66859.15,
+            "Z": 32895.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 45.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1500.0,
+            "Y": 500.0,
+            "Z": 250.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 140077.0,
+        "Y": 65271.0,
+        "Z": 32801.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 137.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        206001001001
+      ]
+    },
+    "NewRow_21": {
+      "ID": 123,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 134873.73,
+            "Y": 64486.81,
+            "Z": 32440.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 45.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1000.0,
+            "Y": 1000.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 134554.0,
+        "Y": 65450.0,
+        "Z": 32160.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -71.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        206001001001
+      ]
+    },
+    "NewRow_20901": {
+      "ID": 20901,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 131154.11,
+            "Y": 97283.77,
+            "Z": 33297.492
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 275.0,
+            "Y": 375.0,
+            "Z": 250.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 131180.23,
+        "Y": 97273.695,
+        "Z": 33277.23
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        209001001001
+      ]
+    },
+    "NewRow_20902": {
+      "ID": 20902,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 128140.336,
+            "Y": 99707.375,
+            "Z": 32542.771
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 64.590126,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 450.0,
+            "Y": 450.0,
+            "Z": 575.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 128190.516,
+        "Y": 99750.414,
+        "Z": 32527.91
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 86.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        209001001001
+      ]
+    },
+    "NewRow_20903": {
+      "ID": 20903,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 126666.46,
+            "Y": 98597.79,
+            "Z": 33308.977
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 1.258646,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 200.0,
+            "Y": 550.0,
+            "Z": 300.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 126556.88,
+        "Y": 98581.66,
+        "Z": 33164.38
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -182.0275,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        209001001001
+      ]
+    },
+    "NewRow_20904": {
+      "ID": 20904,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 125753.32,
+            "Y": 96521.95,
+            "Z": 32684.33
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 1.072418,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 300.0,
+            "Y": 300.0,
+            "Z": 300.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 125956.31,
+        "Y": 96228.05,
+        "Z": 32616.492
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -267.3972,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        209001001001
+      ]
+    },
+    "NewRow_15": {
+      "ID": 131,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 918.0,
+            "Y": 760.0,
+            "Z": 5219.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2200.0,
+            "Y": 1800.0,
+            "Z": 800.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 297.0,
+        "Y": 748.0,
+        "Z": 4839.3955
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        232001001001
+      ]
+    },
+    "NewRow_27": {
+      "ID": 132,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 918.0,
+            "Y": 760.0,
+            "Z": 3095.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2200.0,
+            "Y": 1800.0,
+            "Z": 800.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 297.0,
+        "Y": 748.0,
+        "Z": 2797.2417
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        232001001001
+      ]
+    },
+    "NewRow_22": {
+      "ID": 133,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 4893.0,
+            "Y": 760.0,
+            "Z": 5597.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 3000.0,
+            "Y": 3800.0,
+            "Z": 1800.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 4208.0,
+        "Y": 954.0,
+        "Z": 4844.0747
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        232001001001
+      ]
+    },
+    "NewRow_23": {
+      "ID": 134,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 4893.0,
+            "Y": 760.0,
+            "Z": 3113.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 3000.0,
+            "Y": 3800.0,
+            "Z": 1800.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 4134.0,
+        "Y": 954.0,
+        "Z": 2589.6914
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        232001001001
+      ]
+    },
+    "NewRow_24": {
+      "ID": 135,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 4893.0,
+            "Y": 772.0,
+            "Z": 705.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 3000.0,
+            "Y": 3800.0,
+            "Z": 1800.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 4134.0,
+        "Y": 954.0,
+        "Z": -69.06374
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        232001001001
+      ]
+    },
+    "NewRow_25": {
+      "ID": 136,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 9859.0,
+            "Y": 772.0,
+            "Z": 5511.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 5000.0,
+            "Y": 5000.0,
+            "Z": 2000.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 9410.0,
+        "Y": 931.0,
+        "Z": 4841.101
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        232001001001
+      ]
+    },
+    "NewRow_26": {
+      "ID": 20501,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -6085.0,
+            "Y": -5.0,
+            "Z": -65.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 500.0,
+            "Y": 500.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -5544.1846,
+        "Y": 9.947071,
+        "Z": -48.72444
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        205001001001
+      ]
+    },
+    "NewRow_28": {
+      "ID": 1101501,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 96110.0,
+            "Y": 57090.0,
+            "Z": 33380.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 180.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 200.0,
+            "Y": 200.0,
+            "Z": 200.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 96840.586,
+        "Y": 56938.33,
+        "Z": 33378.133
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        219001001001
+      ]
+    },
+    "NewRow_29": {
+      "ID": 1101502,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 96496.016,
+            "Y": 56877.684,
+            "Z": 34169.973
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 90.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 150.0,
+            "Y": 150.0,
+            "Z": 150.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 95626.016,
+        "Y": 56802.414,
+        "Z": 33603.133
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        219001001001
+      ]
+    },
+    "NewRow_30": {
+      "ID": 1101503,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 96035.46,
+            "Y": 57889.73,
+            "Z": 34707.43
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 900.0,
+            "Y": 650.0,
+            "Z": 150.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 95589.9,
+        "Y": 56796.066,
+        "Z": 34578.668
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 144.05632,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        219001001001
+      ]
+    },
+    "NewRow_32": {
+      "ID": 1101505,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 99335.77,
+            "Y": 55952.246,
+            "Z": 33487.445
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 200.0,
+            "Y": 200.0,
+            "Z": 200.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 99334.21,
+        "Y": 56017.46,
+        "Z": 33305.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 90.58598,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        219001001001
+      ]
+    },
+    "NewRow_33": {
+      "ID": 218001,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -706.0,
+            "Y": 5826.0,
+            "Z": 304.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 700.0,
+            "Y": 1150.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -814.0,
+        "Y": 5695.0,
+        "Z": 206.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        218001001001
+      ]
+    },
+    "NewRow_34": {
+      "ID": 218002,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -1506.0,
+            "Y": 2543.0,
+            "Z": 666.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1400.0,
+            "Y": 750.0,
+            "Z": 600.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -1815.0,
+        "Y": 3049.0,
+        "Z": 161.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        218001001001
+      ]
+    },
+    "NewRow_35": {
+      "ID": 218003,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 484.0,
+            "Y": 908.0,
+            "Z": 1142.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 300.0,
+            "Y": 2500.0,
+            "Z": 300.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 312.98672,
+        "Y": 2521.2212,
+        "Z": 872.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        218001001001
+      ]
+    },
+    "NewRow_36": {
+      "ID": 218004,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 2956.0,
+            "Y": -3026.0,
+            "Z": 269.0001
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 300.0,
+            "Y": 400.0,
+            "Z": 400.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 1642.0,
+        "Y": -2538.0,
+        "Z": 162.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        218001001001
+      ]
+    },
+    "NewRow_37": {
+      "ID": 218005,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 4276.0,
+            "Y": -5669.0,
+            "Z": -92.527534
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 200.0,
+            "Y": 200.0,
+            "Z": 200.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 3276.0,
+        "Y": -5769.0,
+        "Z": 97.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        218001001001
+      ]
+    },
+    "NewRow_38": {
+      "ID": 218006,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -1102.0,
+            "Y": -2968.0,
+            "Z": -535.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 200.0,
+            "Y": 350.0,
+            "Z": 200.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -1331.0,
+        "Y": -2985.0,
+        "Z": -238.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        218001001001
+      ]
+    },
+    "NewRow_54": {
+      "ID": 1102801,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": 97168.78,
+        "Y": 7081.729,
+        "Z": 296.66638
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        222001001001
+      ]
+    },
+    "NewRow_55": {
+      "ID": 1102802,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": -25713.844,
+        "Y": 186.14572,
+        "Z": 4.963787
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        222002001001
+      ]
+    },
+    "NewRow_56": {
+      "ID": 1102803,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": 97179.25,
+        "Y": 9244.774,
+        "Z": 296.6663
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        222001001001
+      ]
+    },
+    "NewRow_57": {
+      "ID": 1102901,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": 29978.926,
+        "Y": -11685.73,
+        "Z": 22.000002
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": []
+    },
+    "NewRow_58": {
+      "ID": 1102902,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": 30042.027,
+        "Y": -10524.277,
+        "Z": 10.306603
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": []
+    },
+    "NewRow_59": {
+      "ID": 1102903,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": 29812.15,
+        "Y": -8791.8955,
+        "Z": 226.17084
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": []
+    },
+    "NewRow_60": {
+      "ID": 1102904,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": 30720.014,
+        "Y": -6487.243,
+        "Z": 226.17075
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": []
+    },
+    "NewRow_61": {
+      "ID": 1102905,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": 30005.037,
+        "Y": -2957.539,
+        "Z": 22.000105
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 134.72557,
+        "Roll": 0.0
+      },
+      "MapIDList": []
+    },
+    "NewRow_62": {
+      "ID": 1102906,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": 30476.025,
+        "Y": 429.1352,
+        "Z": 21.999979
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 91.901405,
+        "Roll": 0.0
+      },
+      "MapIDList": []
+    },
+    "NewRow_63": {
+      "ID": 1102907,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": 29369.875,
+        "Y": 4104.083,
+        "Z": 283.94138
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 98.33867,
+        "Roll": 0.0
+      },
+      "MapIDList": []
+    },
+    "NewRow_64": {
+      "ID": 1102908,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": 29381.943,
+        "Y": 8136.4053,
+        "Z": -1655.4491
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 68.6008,
+        "Roll": 0.0
+      },
+      "MapIDList": []
+    },
+    "NewRow_65": {
+      "ID": 1102909,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": 29668.115,
+        "Y": 14090.681,
+        "Z": -1652.1361
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 90.711395,
+        "Roll": 0.0
+      },
+      "MapIDList": []
+    },
+    "NewRow_66": {
+      "ID": 1102910,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": 29654.967,
+        "Y": 16234.067,
+        "Z": 8001.957
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": []
+    },
+    "NewRow_40": {
+      "ID": 218008,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -277.73016,
+            "Y": -5523.289,
+            "Z": -518.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -30.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 150.0,
+            "Y": 500.0,
+            "Z": 200.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -192.0,
+        "Y": -5403.0,
+        "Z": -619.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 160.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        218001001001
+      ]
+    },
+    "NewRow_39": {
+      "ID": 218009,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -5485.0,
+            "Y": -4294.0,
+            "Z": -689.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 350.0,
+            "Y": 450.0,
+            "Z": 250.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -1911.4517,
+        "Y": -4262.215,
+        "Z": -715.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        218001001001
+      ]
+    },
+    "NewRow_43": {
+      "ID": 218010,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -5169.316,
+            "Y": -4283.512,
+            "Z": -809.082
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 100.0,
+            "Y": 820.0,
+            "Z": 660.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -1911.4517,
+        "Y": -4262.215,
+        "Z": -715.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        218001001001
+      ]
+    },
+    "NewRow_44": {
+      "ID": 217001,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 1630.0,
+            "Y": 3030.0,
+            "Z": 68.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 750.0,
+            "Y": 750.0,
+            "Z": 750.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 1630.0,
+        "Y": 3030.0,
+        "Z": 158.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        217001001001
+      ]
+    },
+    "NewRow_41": {
+      "ID": 7012701,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 158592.69,
+            "Y": 55530.0,
+            "Z": 29310.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 200.0,
+            "Y": 200.0,
+            "Z": 200.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 158592.69,
+        "Y": 55530.0,
+        "Z": 29310.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -150.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        267001001001
+      ]
+    },
+    "NewRow_42": {
+      "ID": 7011201,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 2080.0,
+            "Y": 195.0,
+            "Z": 102.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 200.0,
+            "Y": 200.0,
+            "Z": 200.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 2080.0,
+        "Y": 195.0,
+        "Z": 102.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        228001001001
+      ]
+    },
+    "NewRow_31": {
+      "ID": 1102601,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 63620.0,
+            "Y": 20020.0,
+            "Z": 36210.8
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -10.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 300.0,
+            "Y": 300.0,
+            "Z": 300.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 0.0,
+        "Y": 0.0,
+        "Z": 0.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -10.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        233001001001
+      ]
+    },
+    "NewRow_45": {
+      "ID": 272001,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 14660.062,
+            "Y": -2153.5225,
+            "Z": 5370.3955
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 20.965773,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 100.0,
+            "Y": 820.0,
+            "Z": 660.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 19478.633,
+        "Y": -2567.9,
+        "Z": 2890.5872
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        272001001001
+      ]
+    },
+    "NewRow_46": {
+      "ID": 1131001,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 115178.32,
+            "Y": 171453.47,
+            "Z": 36040.543
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 300.0,
+            "Y": 100.0,
+            "Z": 150.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 115141.414,
+        "Y": 172018.6,
+        "Z": 35888.758
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        285001001001
+      ]
+    },
+    "NewRow_47": {
+      "ID": 1131002,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 115178.32,
+            "Y": 173368.75,
+            "Z": 35972.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 300.0,
+            "Y": 100.0,
+            "Z": 150.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 115198.23,
+        "Y": 173459.69,
+        "Z": 35881.26
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        285001001001
+      ]
+    },
+    "NewRow_48": {
+      "ID": 1130701,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 112421.98,
+            "Y": 170197.72,
+            "Z": 35928.91
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 300.0,
+            "Y": 150.0,
+            "Z": 200.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 112399.79,
+        "Y": 170133.12,
+        "Z": 35808.52
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        286001001001
+      ]
+    },
+    "NewRow_49": {
+      "ID": 1130702,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 115182.06,
+            "Y": 173360.62,
+            "Z": 35982.086
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 250.0,
+            "Y": 100.0,
+            "Z": 200.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 115182.06,
+        "Y": 173448.05,
+        "Z": 35982.086
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        286001001001
+      ]
+    },
+    "NewRow_50": {
+      "ID": 1130703,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 115841.14,
+            "Y": 171595.52,
+            "Z": 34603.41
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 100.0,
+            "Y": 250.0,
+            "Z": 200.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 115978.49,
+        "Y": 171595.52,
+        "Z": 34607.547
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        286001001001
+      ]
+    },
+    "NewRow_51": {
+      "ID": 1130704,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": 112078.41,
+        "Y": 172076.36,
+        "Z": 35737.09
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        286001001001
+      ]
+    },
+    "NewRow_52": {
+      "ID": 1130705,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 112023.01,
+            "Y": 173092.97,
+            "Z": 41381.656
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 10.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 200.0,
+            "Y": 400.0,
+            "Z": 200.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 112013.72,
+        "Y": 173116.22,
+        "Z": 41187.56
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 10.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        286001001001
+      ]
+    },
+    "NewRow_53": {
+      "ID": 8080101,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 158592.69,
+            "Y": 55530.0,
+            "Z": 29310.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 200.0,
+            "Y": 200.0,
+            "Z": 200.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 158592.69,
+        "Y": 55530.0,
+        "Z": 29310.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -150.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        267001001001
+      ]
+    },
+    "NewRow_67": {
+      "ID": 20502,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": -1465.0,
+        "Y": -109945.0,
+        "Z": -9973.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        205002001001
+      ]
+    },
+    "NewRow_68": {
+      "ID": 275001,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -5786.0,
+            "Y": -3312.0,
+            "Z": -2049.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2800.0,
+            "Y": 800.0,
+            "Z": 2500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -4052.0,
+        "Y": -2966.0,
+        "Z": 1033.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        275001001001
+      ]
+    },
+    "NewRow_69": {
+      "ID": 205001,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -5786.0,
+            "Y": -3312.0,
+            "Z": -2049.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 4400.0,
+            "Y": 1000.0,
+            "Z": 2500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -3308.0,
+        "Y": -2965.0,
+        "Z": 1304.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        205001001001
+      ]
+    },
+    "NewRow_70": {
+      "ID": 272003,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 13910.0,
+            "Y": -2120.0,
+            "Z": 5360.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 400.0,
+            "Y": 450.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 13360.0,
+        "Y": -2150.0,
+        "Z": 5288.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        272001001001
+      ]
+    },
+    "NewRow_71": {
+      "ID": 272004,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 15820.0,
+            "Y": -2180.0,
+            "Z": 5290.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 400.0,
+            "Y": 500.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 15330.0,
+        "Y": -2180.0,
+        "Z": 5288.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        272001001001
+      ]
+    },
+    "NewRow_72": {
+      "ID": 272005,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 16470.0,
+            "Y": -4520.0,
+            "Z": 4760.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 400.0,
+            "Y": 450.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 15090.0,
+        "Y": -3450.0,
+        "Z": 4698.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        272001001001
+      ]
+    },
+    "NewRow_73": {
+      "ID": 272006,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 18369.39,
+            "Y": -3449.192,
+            "Z": 5279.5024
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 500.0,
+            "Y": 500.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 18020.0,
+        "Y": -3450.0,
+        "Z": 5278.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        272001001001
+      ]
+    },
+    "NewRow_74": {
+      "ID": 272007,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 19478.633,
+            "Y": -2567.9,
+            "Z": 2980.5872
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 400.0,
+            "Y": 400.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 19330.0,
+        "Y": -2550.0,
+        "Z": 2888.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        272001001001
+      ]
+    },
+    "NewRow_75": {
+      "ID": 272008,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 18060.0,
+            "Y": -970.0,
+            "Z": 2760.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 300.0,
+            "Y": 300.0,
+            "Z": 600.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 18280.0,
+        "Y": -970.0,
+        "Z": 2778.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 175.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        272001001001
+      ]
+    },
+    "NewRow_76": {
+      "ID": 272002,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 10060.0,
+            "Y": -4780.0,
+            "Z": 5290.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 500.0,
+            "Y": 1000.0,
+            "Z": 600.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 9730.0,
+        "Y": -4990.0,
+        "Z": 5288.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 5.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        272001001001
+      ]
+    },
+    "NewRow_77": {
+      "ID": 1101506,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 96110.0,
+            "Y": 57090.0,
+            "Z": 33380.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 180.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 200.0,
+            "Y": 200.0,
+            "Z": 200.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 95798.33,
+        "Y": 58341.94,
+        "Z": 33378.133
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -91.117615,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        219001001001
+      ]
+    },
+    "NewRow_78": {
+      "ID": 207101,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 10.0,
+      "KillBoxCameraBlendTime": 1.0,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -8934.0,
+            "Y": -19690.0,
+            "Z": -2688.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1530.0,
+            "Y": 1085.0,
+            "Z": 200.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -7397.0,
+        "Y": -20330.0,
+        "Z": -1793.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 125.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        207002001001
+      ]
+    },
+    "NewRow_80": {
+      "ID": 207102,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 10.0,
+      "KillBoxCameraBlendTime": 1.0,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -8925.0,
+            "Y": -17920.0,
+            "Z": -3175.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1530.0,
+            "Y": 1355.0,
+            "Z": 200.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -10204.0,
+        "Y": -18331.0,
+        "Z": -2388.164
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 360.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        207002001001
+      ]
+    },
+    "NewRow_81": {
+      "ID": 207103,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 10.0,
+      "KillBoxCameraBlendTime": 1.0,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -9613.0,
+            "Y": -13493.0,
+            "Z": -3891.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2230.0,
+            "Y": 2020.0,
+            "Z": 200.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -8199.0,
+        "Y": -14411.0,
+        "Z": -3283.164
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 540.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        207002001001
+      ]
+    },
+    "NewRow_82": {
+      "ID": 207104,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 10.0,
+      "KillBoxCameraBlendTime": 1.0,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -8643.0,
+            "Y": -11748.0,
+            "Z": -3566.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1310.0,
+            "Y": 380.0,
+            "Z": 100.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -9150.0,
+        "Y": -12395.0,
+        "Z": -3040.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 720.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        207002001001
+      ]
+    },
+    "NewRow_83": {
+      "ID": 207105,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 10.0,
+      "KillBoxCameraBlendTime": 1.0,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -9136.0,
+            "Y": -12118.0,
+            "Z": -2211.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 365.15424,
+            "Y": 645.0,
+            "Z": 100.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -8899.0,
+        "Y": -11851.0,
+        "Z": -1665.6005
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 540.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        207002001001
+      ]
+    },
+    "NewRow_84": {
+      "ID": 207106,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 10.0,
+      "KillBoxCameraBlendTime": 1.0,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -8073.0,
+            "Y": -12118.0,
+            "Z": -2211.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 370.0,
+            "Y": 645.0,
+            "Z": 100.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -8899.0,
+        "Y": -11851.0,
+        "Z": -1665.6005
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 540.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        207002001001
+      ]
+    },
+    "NewRow_85": {
+      "ID": 207107,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 10.0,
+      "KillBoxCameraBlendTime": 1.0,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -10572.0,
+            "Y": -13666.0,
+            "Z": -2211.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 90.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2350.0,
+            "Y": 1075.0,
+            "Z": 100.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -10374.0,
+        "Y": -12596.0,
+        "Z": -1754.6005
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 630.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        207002001001
+      ]
+    },
+    "275001": {
+      "ID": 275001,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -8886.344,
+            "Y": 6245.068,
+            "Z": 1568.689
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 90.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2427.9724,
+            "Y": 971.6882,
+            "Z": 238.36214
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -7697.4927,
+        "Y": 6176.703,
+        "Z": 2643.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        277001001001
+      ]
+    },
+    "275002": {
+      "ID": 275002,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -10416.11,
+            "Y": 5967.7285,
+            "Z": 1828.4285
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1521.8492,
+            "Y": 2421.8552,
+            "Z": 269.02292
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -10045.343,
+        "Y": 6202.2837,
+        "Z": 2643.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 360.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        277001001001
+      ]
+    },
+    "275003": {
+      "ID": 275003,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -3582.255,
+            "Y": 939.0012,
+            "Z": 1463.2441
+          },
+          "Rotator": {
+            "Pitch": -12.682889,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 3074.6316,
+            "Y": 2609.2153,
+            "Z": 518.42645
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -612.81744,
+        "Y": 1143.8208,
+        "Z": 2688.368
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        278001001001
+      ]
+    },
+    "275004": {
+      "ID": 275004,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -8517.367,
+            "Y": -1289.2932,
+            "Z": 2672.925
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1897.994,
+            "Y": 1494.4364,
+            "Z": 551.64087
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -8715.555,
+        "Y": 1032.415,
+        "Z": 4954.59
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        278001001001
+      ]
+    },
+    "275005": {
+      "ID": 275005,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -11541.944,
+            "Y": 4681.9395,
+            "Z": 3849.0288
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 3263.214,
+            "Y": 4927.8125,
+            "Z": 432.014
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -8715.555,
+        "Y": 1032.415,
+        "Z": 4954.59
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        278001001001
+      ]
+    },
+    "275006": {
+      "ID": 275006,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -17630.252,
+            "Y": -11688.863,
+            "Z": 7317.7554
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 8645.748,
+            "Y": 9829.964,
+            "Z": 273.62958
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -8715.555,
+        "Y": 1032.415,
+        "Z": 4954.59
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        278001001001
+      ]
+    },
+    "275007": {
+      "ID": 275007,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -16837.87,
+            "Y": -6762.8022,
+            "Z": 8777.38
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 3.370758,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1394.4174,
+            "Y": 4945.151,
+            "Z": 317.01675
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -17395.037,
+        "Y": -1831.6569,
+        "Z": 9600.308
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        278001001001
+      ]
+    },
+    "275008": {
+      "ID": 275008,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -15149.342,
+            "Y": -12818.504,
+            "Z": 9405.874
+          },
+          "Rotator": {
+            "Pitch": -1.401178,
+            "Yaw": 23.44746,
+            "Roll": 3.226848
+          },
+          "BoxExtent": {
+            "X": 1394.4174,
+            "Y": 4945.151,
+            "Z": 317.01675
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -17395.037,
+        "Y": -1831.6569,
+        "Z": 9600.308
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        278001001001
+      ]
+    },
+    "NewRow_93": {
+      "ID": 272009,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": 16870.0,
+        "Y": -950.0,
+        "Z": 2778.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        272001001001
+      ]
+    },
+    "NewRow_94": {
+      "ID": 91003001,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": -4010.0242,
+        "Y": -9989.02,
+        "Z": 7.00821
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -179.24811,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        207002001001
+      ]
+    },
+    "NewRow_95": {
+      "ID": 91003002,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": -6704.6196,
+        "Y": -14108.447,
+        "Z": -1573.9867
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -89.896194,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        207002001001
+      ]
+    },
+    "NewRow_96": {
+      "ID": 91003003,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": -5683.8887,
+        "Y": -16727.697,
+        "Z": -1878.9868
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -88.99605,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        207002001001
+      ]
+    },
+    "NewRow_97": {
+      "ID": 91003004,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": -7334.057,
+        "Y": -20267.91,
+        "Z": -1874.9999
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 143.97438,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        207002001001
+      ]
+    },
+    "NewRow_98": {
+      "ID": 91003005,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": -10265.712,
+        "Y": -18287.113,
+        "Z": -2478.1628
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 38.16745,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        207002001001
+      ]
+    },
+    "NewRow_99": {
+      "ID": 91003006,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": -7951.88,
+        "Y": -14412.876,
+        "Z": -3425.2092
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -179.349,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        207002001001
+      ]
+    },
+    "NewRow_100": {
+      "ID": 91003007,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": -8954.734,
+        "Y": -11805.022,
+        "Z": -1755.6006
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -153.95178,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        207002001001
+      ]
+    },
+    "NewRow_101": {
+      "ID": 91003008,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": -15422.131,
+        "Y": -13690.154,
+        "Z": 759.3428
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -179.37833,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        207002001001
+      ]
+    },
+    "NewRow_102": {
+      "ID": 91003000,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": 747.0,
+        "Y": 657.0,
+        "Z": 150.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -140.19312,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        207001001001
+      ]
+    },
+    "NewRow_103": {
+      "ID": 20503,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": 571.5,
+        "Y": 7.5,
+        "Z": 10.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        205001001001
+      ]
+    },
+    "NewRow_104": {
+      "ID": 279001,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -19638.73,
+            "Y": 4429.019,
+            "Z": -3020.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -30.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2000.0,
+            "Y": 2000.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -20207.557,
+        "Y": 4793.66,
+        "Z": -1825.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -30.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_105": {
+      "ID": 279002,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -16809.076,
+            "Y": 1188.6068,
+            "Z": -2640.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -70.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 3700.0,
+            "Y": 2000.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -18553.45,
+        "Y": 3838.6602,
+        "Z": -1825.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -30.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_106": {
+      "ID": 279003,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -12755.32,
+            "Y": -4233.406,
+            "Z": -1855.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -55.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2000.0,
+            "Y": 1100.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -13621.857,
+        "Y": -2823.9624,
+        "Z": -1070.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -65.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_107": {
+      "ID": 279004,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -9981.483,
+            "Y": -5281.509,
+            "Z": -1280.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 30.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2500.0,
+            "Y": 1300.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -12157.495,
+        "Y": -4604.928,
+        "Z": -265.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -55.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_108": {
+      "ID": 279005,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -6543.363,
+            "Y": -3296.5085,
+            "Z": -1495.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 35.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2500.0,
+            "Y": 1300.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -7384.439,
+        "Y": -4127.0,
+        "Z": -325.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 30.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_109": {
+      "ID": 279006,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -5279.6724,
+            "Y": 2404.2927,
+            "Z": -3195.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 35.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2500.0,
+            "Y": 2500.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -6918.5044,
+        "Y": 645.4735,
+        "Z": -590.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 30.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_110": {
+      "ID": 279007,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -6162.9053,
+            "Y": 6606.6597,
+            "Z": -1745.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 30.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2100.0,
+            "Y": 2500.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -5352.7573,
+        "Y": 4615.077,
+        "Z": 770.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 95.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_111": {
+      "ID": 279008,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -9209.35,
+            "Y": 7734.218,
+            "Z": 35.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 110.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1500.0,
+            "Y": 2000.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -7335.0,
+        "Y": 7820.0,
+        "Z": 1235.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_112": {
+      "ID": 279009,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -11389.814,
+            "Y": 5731.7603,
+            "Z": 1515.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 130.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2000.0,
+            "Y": 2000.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -10175.0,
+        "Y": 7225.0,
+        "Z": 3020.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 235.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_113": {
+      "ID": 279010,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -11157.227,
+            "Y": 3735.0452,
+            "Z": 3850.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 220.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1000.0,
+            "Y": 1000.0,
+            "Z": 100.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -11949.645,
+        "Y": 4945.3555,
+        "Z": 4505.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -45.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_114": {
+      "ID": 279011,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -8234.352,
+            "Y": 3520.6052,
+            "Z": 3595.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 255.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1500.0,
+            "Y": 2500.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -11949.645,
+        "Y": 4945.3555,
+        "Z": 4505.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -45.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_115": {
+      "ID": 279012,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -6643.521,
+            "Y": 4937.135,
+            "Z": 7845.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -105.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1062.5,
+            "Y": 1250.0,
+            "Z": 100.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -5761.352,
+        "Y": 5253.7954,
+        "Z": 9360.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 50.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_116": {
+      "ID": 279013,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -4810.145,
+            "Y": 2603.0916,
+            "Z": 6750.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 255.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1000.0,
+            "Y": 1000.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -5990.0,
+        "Y": 3000.0,
+        "Z": 7305.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -15.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_117": {
+      "ID": 279014,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -2197.2908,
+            "Y": 2192.8567,
+            "Z": 6335.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 255.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2000.0,
+            "Y": 1500.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -3389.226,
+        "Y": 2165.937,
+        "Z": 7545.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -25.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_118": {
+      "ID": 279015,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -5794.129,
+            "Y": -2537.3923,
+            "Z": 6590.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -105.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 3875.0,
+            "Y": 6437.5,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -3656.0823,
+        "Y": 785.78265,
+        "Z": 7695.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -110.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_119": {
+      "ID": 279016,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -6720.4863,
+            "Y": 2524.859,
+            "Z": 7945.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 255.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1300.0,
+            "Y": 1000.0,
+            "Z": 100.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -6875.0,
+        "Y": 1705.0,
+        "Z": 8410.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 70.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_120": {
+      "ID": 279017,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 262.85556,
+            "Y": 4168.4404,
+            "Z": 6665.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 255.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 4300.0,
+            "Y": 1500.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -1905.7854,
+        "Y": 1378.6895,
+        "Z": 7560.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -25.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_121": {
+      "ID": 279018,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -2519.5752,
+            "Y": 7844.348,
+            "Z": 7175.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 4200.0,
+            "Y": 1500.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 446.72092,
+        "Y": 3500.5828,
+        "Z": 8105.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 65.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_122": {
+      "ID": 279019,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -4874.575,
+            "Y": 5704.348,
+            "Z": 7175.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 90.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1500.0,
+            "Y": 1500.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 395.0,
+        "Y": 7105.0,
+        "Z": 8130.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 145.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_123": {
+      "ID": 279020,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -5640.41,
+            "Y": 760.186,
+            "Z": 10296.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -105.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2100.0,
+            "Y": 3700.0,
+            "Z": 100.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -6503.015,
+        "Y": 3532.899,
+        "Z": 10500.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 250.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_124": {
+      "ID": 279021,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -4421.427,
+            "Y": 4729.955,
+            "Z": 11395.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 255.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2575.0,
+            "Y": 2500.0,
+            "Z": 100.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -3900.0,
+        "Y": 2800.0,
+        "Z": 11780.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 80.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_125": {
+      "ID": 279022,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -5269.635,
+            "Y": 1892.8143,
+            "Z": 12435.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 255.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 737.5,
+            "Y": 2500.0,
+            "Z": 100.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -6180.0,
+        "Y": 4015.0,
+        "Z": 12655.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 260.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_126": {
+      "ID": 279023,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -4917.8203,
+            "Y": 4133.0938,
+            "Z": 14350.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 255.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1500.0,
+            "Y": 1500.0,
+            "Z": 100.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -5231.159,
+        "Y": 3012.9602,
+        "Z": 14545.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 75.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "277001003": {
+      "ID": 277001003,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -14958.188,
+            "Y": 9264.174,
+            "Z": 3905.467
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 786.1491,
+            "Y": 2920.7913,
+            "Z": 93.1955
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -16088.714,
+        "Y": 6586.1523,
+        "Z": 4592.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 450.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        277001001001
+      ]
+    },
+    "277001005": {
+      "ID": 277001005,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -16448.918,
+            "Y": 9146.552,
+            "Z": 3905.467
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 786.1491,
+            "Y": 1691.7792,
+            "Z": 93.1955
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -16088.714,
+        "Y": 6586.1523,
+        "Z": 4592.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 450.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        277001001001
+      ]
+    },
+    "NewRow_130": {
+      "ID": 280001,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 3877.5723,
+            "Y": 2811.999,
+            "Z": -1146.3112
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -24.74194,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1382.5398,
+            "Y": 1257.2478,
+            "Z": 351.65
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 3823.7932,
+        "Y": 2046.4238,
+        "Z": -111.886765
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        280001001001
+      ]
+    },
+    "NewRow_156": {
+      "ID": 280000,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -893.6181,
+            "Y": -151.62878,
+            "Z": -2194.133
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -90.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 3433.9834,
+            "Y": 7200.6313,
+            "Z": 351.65
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 194.73,
+        "Y": -141.74626,
+        "Z": -122.64933
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 3.267104,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        280001001001
+      ]
+    },
+    "NewRow_131": {
+      "ID": 280002,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 6600.793,
+            "Y": 4093.1182,
+            "Z": -1146.3112
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -52.83945,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1159.6879,
+            "Y": 939.733,
+            "Z": 351.65
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 5961.297,
+        "Y": 5013.9863,
+        "Z": -72.52844
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -53.8299,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        280001001001
+      ]
+    },
+    "NewRow_155": {
+      "ID": 280003,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 8395.097,
+            "Y": -3216.0913,
+            "Z": -3957.412
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2695.0327,
+            "Y": 3369.687,
+            "Z": 351.65
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 7992.383,
+        "Y": -1527.5262,
+        "Z": -3520.8909
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        280001001001
+      ]
+    },
+    "NewRow_132": {
+      "ID": 280004,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 10940.985,
+            "Y": -2194.595,
+            "Z": -1547.7227
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1694.6505,
+            "Y": 1427.7957,
+            "Z": 351.65
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 8876.693,
+        "Y": -2065.1519,
+        "Z": -984.4902
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -6.0819,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        280001001001
+      ]
+    },
+    "NewRow_133": {
+      "ID": 280005,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 14322.648,
+            "Y": -2194.595,
+            "Z": -393.933
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1851.9172,
+            "Y": 1427.7957,
+            "Z": 351.65
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 11503.59,
+        "Y": -2153.463,
+        "Z": 40.069103
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 17.076405,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        280001001001
+      ]
+    },
+    "NewRow_128": {
+      "ID": 280006,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 19095.934,
+            "Y": -4434.406,
+            "Z": 1347.0316
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -17.145819,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 3732.4429,
+            "Y": 2512.3628,
+            "Z": 351.65
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 16903.508,
+        "Y": -4974.396,
+        "Z": 3008.8452
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 13.021912,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        280001001001
+      ]
+    },
+    "NewRow_134": {
+      "ID": 280007,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 14256.39,
+            "Y": 2501.5593,
+            "Z": -1146.3112
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -43.897,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 3155.9812,
+            "Y": 1949.2427,
+            "Z": 351.65
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 16224.19,
+        "Y": 333.64676,
+        "Z": 3544.3481
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 135.18239,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        280001001001
+      ]
+    },
+    "11030001": {
+      "ID": 11030001,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": -167.35114,
+        "Y": 4877.697,
+        "Z": -8431.035
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        901001001001
+      ]
+    },
+    "NewRow_social5_01": {
+      "ID": 281001,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -14717.281,
+            "Y": 2838.3738,
+            "Z": 1265.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 50.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2200.0,
+            "Y": 4000.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -15415.0,
+        "Y": 3975.0,
+        "Z": 2488.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -45.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        281001001001
+      ]
+    },
+    "NewRow_social5_02": {
+      "ID": 281002,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -10327.296,
+            "Y": -282.0215,
+            "Z": 1810.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 90.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2200.0,
+            "Y": 3400.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -13930.0,
+        "Y": 535.0,
+        "Z": 2968.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -25.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        281001001001
+      ]
+    },
+    "NewRow_social5_03": {
+      "ID": 281003,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -2908.81,
+            "Y": -1863.8656,
+            "Z": 505.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 20.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2200.0,
+            "Y": 3100.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -4360.0,
+        "Y": -135.0,
+        "Z": 2218.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        281001001001
+      ]
+    },
+    "NewRow_social5_04": {
+      "ID": 281004,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 1040.8912,
+            "Y": -5033.837,
+            "Z": 740.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 80.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1500.0,
+            "Y": 3100.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -738.30115,
+        "Y": -4718.553,
+        "Z": 1981.2616
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -60.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        281001001001
+      ]
+    },
+    "NewRow_social5_05": {
+      "ID": 281005,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 5589.6753,
+            "Y": -2617.008,
+            "Z": 540.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 80.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 6237.5,
+            "Y": 2437.5,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 5039.8145,
+        "Y": -5131.9424,
+        "Z": 1974.399
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 80.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        281001001001
+      ]
+    },
+    "NewRow_social5_06": {
+      "ID": 281006,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 8576.171,
+            "Y": 6590.826,
+            "Z": 1955.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -30.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 4212.5,
+            "Y": 2437.5,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 7812.1655,
+        "Y": 4848.6626,
+        "Z": 3828.118
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -30.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        281001001001
+      ]
+    },
+    "NewRow_social5_07": {
+      "ID": 281007,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 15130.374,
+            "Y": -1176.961,
+            "Z": 1955.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -30.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 6937.5,
+            "Y": 2437.5,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 8321.376,
+        "Y": 2445.4028,
+        "Z": 2637.7112
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -30.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        281001001001
+      ]
+    },
+    "NewRow_social5_08": {
+      "ID": 281008,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 23986.416,
+            "Y": -6497.845,
+            "Z": 2120.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -30.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 5000.0,
+            "Y": 3187.5,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 20200.0,
+        "Y": -4407.6797,
+        "Z": 4808.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -30.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        281001001001
+      ]
+    },
+    "NewRow_135": {
+      "ID": 282001,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -4240.2515,
+            "Y": 2659.1584,
+            "Z": -73.08694
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 2800.0,
+            "Y": 1500.0,
+            "Z": 200.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -1411.7559,
+        "Y": 1764.1367,
+        "Z": 485.88196
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 83.92399,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        282001001001
+      ]
+    },
+    "NewRow_136": {
+      "ID": 282002,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -6031.185,
+            "Y": -3473.9973,
+            "Z": 400.79077
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 750.0,
+            "Y": 1150.0,
+            "Z": 200.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -5915.6045,
+        "Y": -2674.1614,
+        "Z": 1429.0392
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 182.03421,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        282001001001
+      ]
+    },
+    "NewRow_137": {
+      "ID": 282003,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -5982.1685,
+            "Y": -9069.969,
+            "Z": -286.2903
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 700.0,
+            "Y": 1000.0,
+            "Z": 200.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -6083.2485,
+        "Y": -7808.4443,
+        "Z": 882.5229
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 179.91438,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        282001001001
+      ]
+    },
+    "NewRow_138": {
+      "ID": 282004,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -8495.128,
+            "Y": -15385.514,
+            "Z": 1024.4788
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 289.50464,
+            "Y": 700.0,
+            "Z": 200.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -7539.1655,
+        "Y": -15223.093,
+        "Z": 1384.8086
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 87.91366,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        282001001001
+      ]
+    },
+    "NewRow_139": {
+      "ID": 282005,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -7389.622,
+            "Y": -13655.331,
+            "Z": 733.2397
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 700.0,
+            "Y": 1500.0,
+            "Z": 276.95212
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -7539.1655,
+        "Y": -15223.093,
+        "Z": 1384.8086
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        282001001001
+      ]
+    },
+    "NewRow_140": {
+      "ID": 282006,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -8817.0,
+            "Y": -13094.147,
+            "Z": 874.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 843.9369,
+            "Y": 631.6487,
+            "Z": 191.88274
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -7844.509,
+        "Y": -13030.775,
+        "Z": 1344.7944
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 89.93861,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        282001001001
+      ]
+    },
+    "NewRow_141": {
+      "ID": 282007,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -10170.431,
+            "Y": -12942.138,
+            "Z": 1137.7441
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 500.0,
+            "Y": 200.0,
+            "Z": 100.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -10053.811,
+        "Y": -13493.79,
+        "Z": 1315.1477
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        282001001001
+      ]
+    },
+    "NewRow_142": {
+      "ID": 1101507,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": 98046.5,
+        "Y": 54257.766,
+        "Z": 33306.21
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        219001001001
+      ]
+    },
+    "NewRow_143": {
+      "ID": 91003009,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": -11690.823,
+        "Y": -13714.673,
+        "Z": -857.6328
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 180.41626,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        207002001001
+      ]
+    },
+    "277001006": {
+      "ID": 277001006,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -17320.367,
+            "Y": 8104.7036,
+            "Z": 2548.956
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1837.7836,
+            "Y": 1845.4762,
+            "Z": 93.1955
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -16088.714,
+        "Y": 6586.1523,
+        "Z": 4592.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 450.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        277001001001
+      ]
+    },
+    "NewRow_145": {
+      "ID": 111360011,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 92910.0,
+            "Y": 24950.0,
+            "Z": 30169.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 425.0,
+            "Y": 87.5,
+            "Z": 125.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 92570.0,
+        "Y": 24590.0,
+        "Z": 29450.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        402001001001
+      ]
+    },
+    "NewRow_146": {
+      "ID": 111360012,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 92950.0,
+            "Y": 23070.0,
+            "Z": 30030.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 62.5,
+            "Y": 87.5,
+            "Z": 87.5
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 93150.0,
+        "Y": 22850.0,
+        "Z": 30000.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        402001001001
+      ]
+    },
+    "NewRow_147": {
+      "ID": 111360013,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 92700.0,
+            "Y": 23680.0,
+            "Z": 29560.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 187.5,
+            "Y": 37.5,
+            "Z": 87.5
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 92850.0,
+        "Y": 23855.0,
+        "Z": 29530.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        402001001001
+      ]
+    },
+    "275009": {
+      "ID": 275009,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -17339.795,
+            "Y": -7319.8164,
+            "Z": 9600.085
+          },
+          "Rotator": {
+            "Pitch": -55.506653,
+            "Yaw": 0.451297,
+            "Roll": -8.888579
+          },
+          "BoxExtent": {
+            "X": 1174.1293,
+            "Y": 507.9217,
+            "Z": 200.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -17395.037,
+        "Y": -1831.6569,
+        "Z": 9600.308
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        278001001001
+      ]
+    },
+    "275010": {
+      "ID": 275010,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -15337.686,
+            "Y": -11767.935,
+            "Z": 9923.487
+          },
+          "Rotator": {
+            "Pitch": 2.304883,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1017.4269,
+            "Y": 876.58075,
+            "Z": 200.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -17395.037,
+        "Y": -1831.6569,
+        "Z": 9600.308
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        278001001001
+      ]
+    },
+    "275011": {
+      "ID": 275011,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -14978.776,
+            "Y": -13381.437,
+            "Z": 9749.675
+          },
+          "Rotator": {
+            "Pitch": 2.304883,
+            "Yaw": 0.0,
+            "Roll": 4.107701
+          },
+          "BoxExtent": {
+            "X": 1819.5573,
+            "Y": 836.7311,
+            "Z": 186.17085
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -17395.037,
+        "Y": -1831.6569,
+        "Z": 9600.308
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        278001001001
+      ]
+    },
+    "275012": {
+      "ID": 275012,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -13099.285,
+            "Y": -16482.523,
+            "Z": 10106.388
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 38.705242,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1819.5573,
+            "Y": 836.7311,
+            "Z": 186.17085
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -12464.998,
+        "Y": -17055.73,
+        "Z": 10680.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -50.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        278001001001
+      ]
+    },
+    "275013": {
+      "ID": 275013,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 2088.7358,
+            "Y": 709.9461,
+            "Z": 1134.185
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 700.0,
+            "Y": 700.0,
+            "Z": 700.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 2203.0667,
+        "Y": -437.3426,
+        "Z": 2698.0022
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        278001001001
+      ]
+    },
+    "277001007": {
+      "ID": 277001007,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -13016.222,
+            "Y": 12466.306,
+            "Z": 5274.998
+          },
+          "Rotator": {
+            "Pitch": 14.302765,
+            "Yaw": 22.721552,
+            "Roll": 3.868742
+          },
+          "BoxExtent": {
+            "X": 2657.7478,
+            "Y": 1948.2401,
+            "Z": 96.80614
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -15887.071,
+        "Y": 11757.307,
+        "Z": 5092.835
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 360.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        277001001001
+      ]
+    },
+    "275014": {
+      "ID": 275014,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -11736.48,
+            "Y": 4747.4927,
+            "Z": 3849.0288
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 3263.214,
+            "Y": 4927.8125,
+            "Z": 432.014
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -8715.555,
+        "Y": 1032.415,
+        "Z": 4954.59
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        278001001001
+      ]
+    },
+    "NewRow_157": {
+      "ID": 111360014,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 94190.0,
+            "Y": 24250.0,
+            "Z": 29719.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 100.0,
+            "Y": 550.0,
+            "Z": 275.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 94020.0,
+        "Y": 23890.0,
+        "Z": 29449.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 0.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        402001001001
+      ]
+    },
+    "NewRow_158": {
+      "ID": 111360015,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 92280.0,
+            "Y": 22370.0,
+            "Z": 29640.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 100.0,
+            "Y": 425.0,
+            "Z": 225.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 92200.0,
+        "Y": 22370.0,
+        "Z": 29520.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        402001001001
+      ]
+    },
+    "NewRow_159": {
+      "ID": 111360016,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 94110.0,
+            "Y": 21500.0,
+            "Z": 29930.5
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 100.0,
+            "Y": 112.5,
+            "Z": 87.5
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 93849.914,
+        "Y": 21357.127,
+        "Z": 29930.5
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        402001001001
+      ]
+    },
+    "NewRow_160": {
+      "ID": 111360017,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 92300.0,
+            "Y": 21890.0,
+            "Z": 30400.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 400.0,
+            "Y": 100.0,
+            "Z": 300.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 92300.0,
+        "Y": 21890.0,
+        "Z": 30400.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -90.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        402001001001
+      ]
+    },
+    "275015": {
+      "ID": 275015,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -16951.932,
+            "Y": 1178.9669,
+            "Z": 4763.3247
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 3263.214,
+            "Y": 2476.8223,
+            "Z": 432.014
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -13531.166,
+        "Y": 1118.5375,
+        "Z": 5552.0356
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        278001001001
+      ]
+    },
+    "275016": {
+      "ID": 275016,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 300.0,
+      "KillBoxCameraBlendTime": 1.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -6901.264,
+            "Y": 2509.946,
+            "Z": 2836.0488
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1079.3353,
+            "Y": 1172.1147,
+            "Z": 725.61755
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -5620.0,
+        "Y": 1050.0,
+        "Z": 3850.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        278001001001
+      ]
+    },
+    "NewRow_20905": {
+      "ID": 279024,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -5605.7983,
+            "Y": 5421.0327,
+            "Z": 8245.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -145.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 687.5,
+            "Y": 1250.0,
+            "Z": 450.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -5761.352,
+        "Y": 5253.7954,
+        "Z": 9360.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 140.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    },
+    "NewRow_79": {
+      "ID": 1100401,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": 130528.234,
+        "Y": 63721.766,
+        "Z": 32009.24
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -134.89325,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        213001001001
+      ]
+    },
+    "NewRow_86": {
+      "ID": 1000101,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": -3107.1584,
+        "Y": -2968.31,
+        "Z": 1211.6259
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 170.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        205001001001
+      ]
+    },
+    "NewRow_87": {
+      "ID": 1000102,
+      "VolumeType": "ESPResetPointVolumeType::PointData",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [],
+      "ResetPosition": {
+        "X": -8542.15,
+        "Y": -1408.54,
+        "Z": 1611.28
+      },
+      "ResetRotator": {
+        "Pitch": 5.194798,
+        "Yaw": 28.161118,
+        "Roll": 9.0601
+      },
+      "MapIDList": [
+        205001001001
+      ]
+    },
+    "NewRow_88": {
+      "ID": 112338011,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 76414.78,
+            "Y": 120908.13,
+            "Z": 35022.215
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 250.0,
+            "Y": 250.0,
+            "Z": 250.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 76414.78,
+        "Y": 120908.13,
+        "Z": 35022.215
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 18.338305,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        400001001001
+      ]
+    },
+    "NewRow_89": {
+      "ID": 112338012,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 75242.195,
+            "Y": 121735.36,
+            "Z": 35486.53
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 100.0,
+            "Y": 100.0,
+            "Z": 100.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 75242.195,
+        "Y": 121735.36,
+        "Z": 35486.53
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -70.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        400001001001
+      ]
+    },
+    "NewRow_90": {
+      "ID": 112560011,
+      "VolumeType": "ESPResetPointVolumeType::ResetPoint",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": 90980.0,
+            "Y": 70940.0,
+            "Z": 33030.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": 0.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 500.0,
+            "Y": 500.0,
+            "Z": 500.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": 90980.0,
+        "Y": 70940.0,
+        "Z": 33030.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": 180.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        401001002005
+      ]
+    },
+    "NewRow_20906": {
+      "ID": 279025,
+      "VolumeType": "ESPResetPointVolumeType::DeathVolume",
+      "KillBoxCameraDistance": 500.0,
+      "KillBoxCameraBlendTime": 0.5,
+      "CollisionDatas": [
+        {
+          "Position": {
+            "X": -4775.911,
+            "Y": 528.54285,
+            "Z": 11091.0
+          },
+          "Rotator": {
+            "Pitch": 0.0,
+            "Yaw": -105.0,
+            "Roll": 0.0
+          },
+          "BoxExtent": {
+            "X": 1462.5,
+            "Y": 1037.5,
+            "Z": 100.0
+          }
+        }
+      ],
+      "ResetPosition": {
+        "X": -6503.015,
+        "Y": 3532.899,
+        "Z": 10500.0
+      },
+      "ResetRotator": {
+        "Pitch": 0.0,
+        "Yaw": -110.0,
+        "Roll": 0.0
+      },
+      "MapIDList": [
+        279001001001
+      ]
+    }
+  }
+}

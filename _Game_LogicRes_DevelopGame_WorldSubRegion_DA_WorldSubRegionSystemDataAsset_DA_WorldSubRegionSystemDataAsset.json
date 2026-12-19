@@ -1,0 +1,22 @@
+{
+  "Type": "SPWorldSubRegionSystemDataAsset",
+  "Name": "DA_WorldSubRegionSystemDataAsset",
+  "Flags": "RF_Public | RF_Standalone | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'SPWorldSubRegionSystemDataAsset'",
+  "Package": "/Game/LogicRes/DevelopGame/WorldSubRegion/DA_WorldSubRegionSystemDataAsset",
+  "Properties": {
+    "SubRegionData": {
+      "ObjectName": "DataTable'DT_WorldSubRegionDataTable'",
+      "ObjectPath": "/Game/LogicRes/DevelopGame/WorldSubRegion/DT_WorldSubRegionDataTable.0"
+    },
+    "UpdateDistanceInterval": 10.0,
+    "WorldOceanHorizonDataMap": [
+      {
+        "Key": "100",
+        "Value": {
+          "WorldOceanHorizon": 32100.0
+        }
+      }
+    ]
+  }
+}

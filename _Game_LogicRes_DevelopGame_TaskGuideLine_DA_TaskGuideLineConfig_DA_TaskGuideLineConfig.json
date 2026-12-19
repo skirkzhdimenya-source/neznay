@@ -1,0 +1,17 @@
+{
+  "Type": "SPTaskGuidelineConfigDataAsset",
+  "Name": "DA_TaskGuideLineConfig",
+  "Flags": "RF_Public | RF_Standalone | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'SPTaskGuidelineConfigDataAsset'",
+  "Package": "/Game/LogicRes/DevelopGame/TaskGuideLine/DA_TaskGuideLineConfig",
+  "Properties": {
+    "TaskGuidelineDTClass": {
+      "ObjectName": "DataTable'DT_TaskGuideLine'",
+      "ObjectPath": "/Game/LogicRes/Configs/Data/DT_TaskGuideLine.0"
+    },
+    "TaskGuideActorClass": {
+      "ObjectName": "BlueprintGeneratedClass'BP_TaskGuideLine_C'",
+      "ObjectPath": "/Game/ArtRes/TaskGuideLine/BP_TaskGuideLine.0"
+    }
+  }
+}
