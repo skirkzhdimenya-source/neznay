@@ -41,26 +41,26 @@ if (keys.Length != 342 ||
 
 var sources = new List<ArchiveSource>();
 
-AddSource("Main World split 8ab", pakRoot, Path.Combine("Normal-1.0.0.1-001", "pakchunk8ab-mapswpsp_ow_main_two_and_three-iosclient.utoc"), false, false, false, false);
-AddSource("Main World split 10", pakRoot, Path.Combine("Normal-1.0.0.1-005", "pakchunk10-mapswpsp_ow_main_a_to_m-iosclient.utoc"), false, false, false, false);
-AddSource("Main World map package", pakRoot, Path.Combine("Normal-1.0.0.1-005", "pakchunk13-mapswp-iosclient.utoc"), false, false, false, false);
-AddSource("Main World split 11", pakRoot, Path.Combine("Normal-1.0.0.1-006", "pakchunk11-mapswpsp_ow_main_n_to_z-iosclient.utoc"), false, false, false, false);
-AddSource("Main World split 8aa", pakRoot, Path.Combine("Normal-1.0.0.1-008", "pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient.utoc"), false, false, false, false);
-AddSource("Main World split 8ad", pakRoot, Path.Combine("Normal-1.0.0.1-009", "pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient.utoc"), false, false, false, false);
-AddSource("Main World split 8ae", pakRoot, Path.Combine("Normal-1.0.0.1-010", "pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient.utoc"), false, false, false, false);
-AddSource("Main World split 8ac", pakRoot, Path.Combine("Normal-1.0.0.1-011", "pakchunk8ac-mapswpsp_ow_main_four_and_five-iosclient.utoc"), false, false, false, false);
+AddSource("Main World split 8ab", pakRoot, Path.Combine("Normal-1.0.0.1-001", "pakchunk8ab-mapswpsp_ow_main_two_and_three-iosclient.utoc"), false, false, false);
+AddSource("Main World split 10", pakRoot, Path.Combine("Normal-1.0.0.1-005", "pakchunk10-mapswpsp_ow_main_a_to_m-iosclient.utoc"), false, false, false);
+AddSource("Main World map package", pakRoot, Path.Combine("Normal-1.0.0.1-005", "pakchunk13-mapswp-iosclient.utoc"), false, false, false);
+AddSource("Main World split 11", pakRoot, Path.Combine("Normal-1.0.0.1-006", "pakchunk11-mapswpsp_ow_main_n_to_z-iosclient.utoc"), false, false, false);
+AddSource("Main World split 8aa", pakRoot, Path.Combine("Normal-1.0.0.1-008", "pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient.utoc"), false, false, false);
+AddSource("Main World split 8ad", pakRoot, Path.Combine("Normal-1.0.0.1-009", "pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient.utoc"), false, false, false);
+AddSource("Main World split 8ae", pakRoot, Path.Combine("Normal-1.0.0.1-010", "pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient.utoc"), false, false, false);
+AddSource("Main World split 8ac", pakRoot, Path.Combine("Normal-1.0.0.1-011", "pakchunk8ac-mapswpsp_ow_main_four_and_five-iosclient.utoc"), false, false, false);
 
-AddSource("UI icon resources", pakRoot, Path.Combine("Normal-1.0.0.1-002", "pakchunk1-loaduiicon-iosclient.utoc"), false, false, true, true);
-AddSource("UI sprite resources", pakRoot, Path.Combine("Normal-1.0.0.1-003", "pakchunk1-loaduisprites-iosclient.utoc"), false, false, true, true);
+AddSource("UI icon resources", pakRoot, Path.Combine("Normal-1.0.0.1-002", "pakchunk1-loaduiicon-iosclient.utoc"), false, false, true);
+AddSource("UI sprite resources", pakRoot, Path.Combine("Normal-1.0.0.1-003", "pakchunk1-loaduisprites-iosclient.utoc"), false, false, true);
 
-AddSource("UIJSON PlayCover", playCoverPakRoot, "pakchunk0-uijson-iosclient.pak", true, true, false, false);
-AddSource("UIJSON BaseSpecial 1.0.0.10", pakRoot, Path.Combine("BaseSpecial-1.0.0.10-001", "pakchunk0-uijson-iosclient_1_p.pak"), true, true, false, false);
-AddSource("UIJSON BaseSpecial 1.0.0.20", pakRoot, Path.Combine("BaseSpecial-1.0.0.20-001", "pakchunk0-uijson-iosclient_8_p.pak"), true, true, false, false);
+AddSource("UIJSON PlayCover", playCoverPakRoot, "pakchunk0-uijson-iosclient.pak", true, true, false);
+AddSource("UIJSON BaseSpecial 1.0.0.10", pakRoot, Path.Combine("BaseSpecial-1.0.0.10-001", "pakchunk0-uijson-iosclient_1_p.pak"), true, true, false);
+AddSource("UIJSON BaseSpecial 1.0.0.20", pakRoot, Path.Combine("BaseSpecial-1.0.0.20-001", "pakchunk0-uijson-iosclient_8_p.pak"), true, true, false);
 
-AddSource("TableData PlayCover", playCoverPakRoot, "pakchunk0-tabledata-iosclient.pak", true, true, true, true);
-AddSource("Project PAK PlayCover", playCoverPakRoot, "pakchunk0-project-iosclient.pak", false, false, true, true);
-AddSource("LogicRes PlayCover", playCoverPakRoot, "pakchunk0-logicres-iosclient.utoc", false, false, true, true);
-AddSource("Extern PlayCover", playCoverPakRoot, "pakchunk0-extern-iosclient.utoc", false, false, true, true);
+AddSource("TableData PlayCover", playCoverPakRoot, "pakchunk0-tabledata-iosclient.pak", true, true, true);
+AddSource("Project PAK PlayCover", playCoverPakRoot, "pakchunk0-project-iosclient.pak", false, false, true);
+AddSource("LogicRes PlayCover", playCoverPakRoot, "pakchunk0-logicres-iosclient.utoc", false, false, true);
+AddSource("Extern PlayCover", playCoverPakRoot, "pakchunk0-extern-iosclient.utoc", false, false, true);
 
 var provider = new DefaultFileProvider(
     pakRoot,
@@ -376,8 +376,7 @@ void AddSource(
     string relativePath,
     bool dumpAllPaths,
     bool scanTextFiles,
-    bool loadMatchingPackages,
-    bool includeAllPackagesInText)
+    bool loadMatchingPackages)
 {
     var fullPath = NormalizePath(Path.Combine(root, relativePath));
     RequireFile(fullPath, label);
@@ -421,5 +420,4 @@ sealed record ArchiveSource(
     string FullPath,
     bool DumpAllPaths,
     bool ScanTextFiles,
-    bool LoadMatchingPackages,
-    bool IncludeAllPackagesInText);
+    bool LoadMatchingPackages);
