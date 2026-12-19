@@ -267,7 +267,7 @@ try
             Csv(item.Name),
             item.X.ToString(CultureInfo.InvariantCulture),
             item.Y.ToString(CultureInfo.InvariantCulture),
-            Csv(mapFiles[0].Path)));
+            Csv(selectedMapFile.Path)));
     }
 
     var manifestPath = Path.Combine(outputRoot, "HLOD_Texture_Manifest.csv");
