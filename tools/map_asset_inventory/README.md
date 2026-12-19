@@ -303,3 +303,21 @@ Only replace the validator source and run it again from `~/SilverPalaceMapInvent
     dotnet run --project DefaultKeyProbe.csproj
 
 The previously downloaded `DefaultKeyProbe.csproj` does not need to change. The new output should include `Exact-path matching IoStore readers`, individual `Reader[n] directory-index validation` results, and the final `Directory-index validation: PASS/FAIL`. It still does not run the old broad probe/core scan, nor inspect `.33` content.
+
+
+## Zero-GUID Default AES key validation and mounting
+
+`chest_probe/DefaultKeyProbe.csproj` is the isolated project for validating the embedded zero-GUID Default AES material. It reads the 32-byte constant from the installed Mach-O at VA `0x10A8249F8`, prints only its SHA-256 fingerprint, finds the exact `pakchunk0-extern-iosclient.utoc`, and verifies the key with `IoStoreReader.TestAesKey`. It excludes paths containing `1.0.0.33-001`.
+
+A successful `Directory-index validation: PASS` confirms the key for that exact encrypted container. To mount it, the probe uses `provider.SubmitKey(new FGuid(0), key)`. Do not replace this with direct `reader.AesKey = key` followed by `provider.Mount()`: CUE4Parse's normal `Mount()` path skips encrypted readers when `CustomEncryption` is null.
+
+The current probe also checks that the exact reader is mounted, looks for package ID `0xB8370B8A4A333DA8`, loads the package, and checks for public export hash `0xB442F028C4D9B907`.
+
+Run from `~/SilverPalaceMapInventory/chest_probe`:
+
+```bash
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/DefaultKeyProbe.cs" -o DefaultKeyProbe.cs
+dotnet run --project DefaultKeyProbe.csproj
+```
+
+Do not use the older `ChestProbe.csproj` for this isolated check because its historical no-match branch can perform the already completed wide core scan. Do not inspect or process `.33` content; do not create another core dump.
