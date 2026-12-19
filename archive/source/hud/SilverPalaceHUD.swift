@@ -271,7 +271,7 @@ private final class MapOverlayView: NSView {
     private func drawPlayerMarker(at center: CGPoint) {
         guard let image = playerArrowImage else { return }
 
-        let markerSize = CGFloat(max(20.0, 23.0 / pow(Double(zoomScale), 0.06)))
+        let markerSize = CGFloat(max(21.0, 23.0 / pow(Double(zoomScale), 0.045)))
         let angle = CGFloat((playerYawDegrees ?? 0.0) + arrowBaseOrientationOffsetDegrees)
         let markerRect = NSRect(
             x: -markerSize * 0.5,
