@@ -1,0 +1,133 @@
+Last login: Sat Dec 19 18:02:19 on ttys000
+
+denisrazuvaev@MacBook-Pro \~ % set -euo pipefail
+
+curl -fL "[https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/2d24c72e710f45803eb843d5ab12ad6c0875e747/archive/source/tools/map_asset_inventory/ProbeCoreMapStatus.py](https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/2d24c72e710f45803eb843d5ab12ad6c0875e747/archive/source/tools/map_asset_inventory/ProbeCoreMapStatus.py)" -o /tmp/ProbeCoreMapStatus.py
+
+curl -fL "[https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/6fbd8a3705f6612537d96cc4180fa04ac910def4/archive/source/tools/map_asset_inventory/VerifyCoreMapStatusCandidates.py](https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/6fbd8a3705f6612537d96cc4180fa04ac910def4/archive/source/tools/map_asset_inventory/VerifyCoreMapStatusCandidates.py)" -o /tmp/VerifyCoreMapStatusCandidates.py
+
+python3 /tmp/VerifyCoreMapStatusCandidates.py
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+
+           Dload  Upload   Total   Spent    Left  Speed
+
+100 19714  100 19714    0     0  82434      0 --:--:-- --:--:-- --:--:-- 82141
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+
+           Dload  Upload   Total   Spent    Left  Speed
+
+100 13068  100 13068    0     0  34650      0 --:--:-- --:--:-- --:--:-- 34663
+
+SILVER PALACE SPMapStatus CANDIDATE VERIFICATION
+
+\================================================
+
+Core=/Users/denisrazuvaev/sp.multikey.core
+
+CoreBytes=11733532672
+
+Access=read-only mmap; no full pointer rescan; no process attach
+
+ExecutableSegmentHeaderCandidatesInspected=127
+
+ASLRSlide=0x4D0000
+
+SPMapStatusUClassPointer=0x78B5A6C10
+
+PreviousReportCandidates=28
+
+MainImageDataSegments=3
+
+MainImageExecutableSegments=1
+
+StrictValidatedUObjects=4
+
+ConfiguredMapObjects=3
+
+Object=0x7849BA590 | MapType=1 | Configured=YES | VTable=0x10C977FE8 (\_\_DATA_CONST, core prot=0x1) | ExecutableVTableEntries=8/8
+
+  InternalIndex=372937 FNameIndex=373074 ObjectFlags=0x0
+
+  ImageSize=(10240, 8192) WorldSize=(400000, 320000) WorldCenter=(95852.1902, 75424.9497) PixelSizeRate=39.0625
+
+  VTableCodePointers=0x10662A154, 0x10662A198, 0x1016D146C, 0x1018DC658, 0x1018DD300, 0x1016D11CC, 0x1018DF0EC, 0x1018DF108
+
+Object=0x786B23850 | MapType=2 | Configured=YES | VTable=0x10C977FE8 (\_\_DATA_CONST, core prot=0x1) | ExecutableVTableEntries=8/8
+
+  InternalIndex=290643 FNameIndex=373074 ObjectFlags=0x0
+
+  ImageSize=(10240, 8192) WorldSize=(400000, 320000) WorldCenter=(95852.1902, 75424.9497) PixelSizeRate=39.0625
+
+  VTableCodePointers=0x10662A154, 0x10662A198, 0x1016D146C, 0x1018DC658, 0x1018DD300, 0x1016D11CC, 0x1018DF0EC, 0x1018DF108
+
+Object=0x7692CD190 | MapType=3 | Configured=YES | VTable=0x10C977FE8 (\_\_DATA_CONST, core prot=0x1) | ExecutableVTableEntries=8/8
+
+  InternalIndex=291017 FNameIndex=373074 ObjectFlags=0x0
+
+  ImageSize=(51200, 51200) WorldSize=(4096000, 4096000) WorldCenter=(0, 0) PixelSizeRate=80
+
+  VTableCodePointers=0x10662A154, 0x10662A198, 0x1016D146C, 0x1018DC658, 0x1018DD300, 0x1016D11CC, 0x1018DF0EC, 0x1018DF108
+
+Object=0x788B10B50 | MapType=0 | Configured=NO | VTable=0x10C977FE8 (\_\_DATA_CONST, core prot=0x1) | ExecutableVTableEntries=8/8
+
+  InternalIndex=45911 FNameIndex=1711570 ObjectFlags=0x31
+
+  ImageSize=(0, 0) WorldSize=(0, 0) WorldCenter=(0, 0) PixelSizeRate=0
+
+  VTableCodePointers=0x10662A154, 0x10662A198, 0x1016D146C, 0x1018DC658, 0x1018DD300, 0x1016D11CC, 0x1018DF0EC, 0x1018DF108
+
+RejectedCandidates=24
+
+REJECT 0x10DA67838: vtable 0x78B5A6810 is not in a main-image data segment
+
+REJECT 0x769D5F808: vtable 0x7B8F1D890 is not in a main-image data segment
+
+REJECT 0x78865B1E0: vtable 0x78B5A6810 is not in a main-image data segment
+
+REJECT 0x789225320: vtable 0x78C3EAC10 is not in a main-image data segment
+
+REJECT 0x789225420: vtable 0x78C3EAC10 is not in a main-image data segment
+
+REJECT 0x789225520: vtable 0x78C3EAC10 is not in a main-image data segment
+
+REJECT 0x789225620: vtable 0x78C3EAC10 is not in a main-image data segment
+
+REJECT 0x789225720: vtable 0x78C3EAC10 is not in a main-image data segment
+
+REJECT 0x789225820: vtable 0x78C3EAC10 is not in a main-image data segment
+
+REJECT 0x789225920: vtable 0x78C3EAC10 is not in a main-image data segment
+
+REJECT 0x789225A20: vtable 0x78C3EAC10 is not in a main-image data segment
+
+REJECT 0x789225B20: vtable 0x78C3EAC10 is not in a main-image data segment
+
+REJECT 0x789225C20: vtable 0x78C3EAC10 is not in a main-image data segment
+
+REJECT 0x789225D20: vtable 0x78C3EAC10 is not in a main-image data segment
+
+REJECT 0x789225E20: vtable 0x78C3EAC10 is not in a main-image data segment
+
+REJECT 0x789225F20: vtable 0x78C3EAC10 is not in a main-image data segment
+
+REJECT 0x789226020: vtable 0x78C3EAC10 is not in a main-image data segment
+
+REJECT 0x789226120: vtable 0x78C3EAC10 is not in a main-image data segment
+
+REJECT 0x789226220: vtable 0x78C3EAC10 is not in a main-image data segment
+
+REJECT 0x789226320: vtable 0x78C3EAC10 is not in a main-image data segment
+
+REJECT 0x78FBDDFE0: vtable 0x78B5A6810 is not in a main-image data segment
+
+REJECT 0x79075ACD0: vtable 0x78B5A6810 is not in a main-image data segment
+
+REJECT 0x790CE2900: vtable 0x78B5A6410 is not in a main-image data segment
+
+REJECT 0x7916B9FE0: vtable 0x78B5A6810 is not in a main-image data segment
+
+STATUS=COMPLETE
+
+denisrazuvaev@MacBook-Pro \~ % 
