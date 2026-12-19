@@ -466,6 +466,68 @@ try
 
     if (args.Contains("--package-diagnostic", StringComparer.Ordinal))
     {
+        Console.WriteLine("PACKAGE_DIAGNOSTIC_READER_STORAGE:");
+        foreach (var reader in mapReaders)
+        {
+            var tocHeader = reader.TocResource.Header;
+            var streams = string.Join(";", reader.ContainerStreams.Select(stream =>
+                Path.GetFileName(stream.Name) + "=" + stream.Length.ToString(CultureInfo.InvariantCulture)));
+            Console.WriteLine(
+                "PACKAGE_DIAGNOSTIC_STORAGE: " + reader.Name +
+                " | tocVersion=" + tocHeader.Version +
+                " | flags=" + tocHeader.ContainerFlags +
+                " | onDemand=" + tocHeader.ContainerFlags.HasFlag(EIoContainerFlags.OnDemand) +
+                " | tocEntries=" + tocHeader.TocEntryCount +
+                " | compressedBlocks=" + tocHeader.TocCompressedBlockEntryCount +
+                " | compressionBlockSize=" + tocHeader.CompressionBlockSize +
+                " | partitionCount=" + tocHeader.PartitionCount +
+                " | partitionSize=" + tocHeader.PartitionSize +
+                " | directoryIndexSize=" + tocHeader.DirectoryIndexSize +
+                " | streams=" + streams);
+        }
+
+        Console.WriteLine("PACKAGE_DIAGNOSTIC_MAP_CHUNKS:");
+        foreach (var candidate in packageCandidates.OrderBy(item => item.Reader.Name, StringComparer.OrdinalIgnoreCase)
+                     .ThenBy(item => item.TocIndex))
+        {
+            var chunk = candidate.Reader.TocResource.ChunkIds[candidate.TocIndex];
+            var offsetLength = candidate.Reader.TocResource.ChunkOffsetLengths[candidate.TocIndex];
+            Console.WriteLine(
+                "PACKAGE_DIAGNOSTIC_MAP_CHUNK: " + candidate.Reader.Name +
+                " | packageId=0x" + candidate.PackageId.id.ToString("X16") +
+                " | tocIndex=" + candidate.TocIndex +
+                " | chunkIndex=" + chunk._chunkIndex +
+                " | chunkType=" + chunk.ChunkType +
+                " | offset=" + offsetLength.Offset +
+                " | size=" + offsetLength.Length);
+        }
+
+        Console.WriteLine("PACKAGE_DIAGNOSTIC_CROSS_READER_MATCHES:");
+        foreach (var candidate in packageCandidates.OrderBy(item => item.Reader.Name, StringComparer.OrdinalIgnoreCase)
+                     .ThenBy(item => item.TocIndex))
+        {
+            foreach (var reader in readers)
+            {
+                var chunkIds = reader.TocResource.ChunkIds;
+                for (var index = 0; index < chunkIds.Length; index++)
+                {
+                    if (chunkIds[index].ChunkId != candidate.PackageId.id)
+                        continue;
+
+                    var offsetLength = reader.TocResource.ChunkOffsetLengths[index];
+                    Console.WriteLine(
+                        "PACKAGE_DIAGNOSTIC_CROSS_MATCH: packageId=0x" + candidate.PackageId.id.ToString("X16") +
+                        " | sourceReader=" + candidate.Reader.Name +
+                        " | foundReader=" + reader.Name +
+                        " | tocIndex=" + index +
+                        " | chunkIndex=" + chunkIds[index]._chunkIndex +
+                        " | chunkType=" + chunkIds[index].ChunkType +
+                        " | offset=" + offsetLength.Offset +
+                        " | size=" + offsetLength.Length);
+                }
+            }
+        }
+
         Console.WriteLine("PACKAGE_DIAGNOSTIC_CONTAINER_HEADERS:");
         foreach (var reader in mapReaders)
         {
