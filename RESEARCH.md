@@ -666,3 +666,21 @@ Cause found in the validator: `DefaultFileProvider.Initialize()` already scans/r
 Updated `tools/map_asset_inventory/chest_probe/DefaultKeyProbe.cs` in commit `057c481ecc07c4a456a06887d2f09f50c1663969`. The updated file was fetched back and verified. It still reads the static bytes directly from the installed Mach-O, prints only the SHA-256 fingerprint, does not scan `sp.multikey.core`, and excludes all paths containing `1.0.0.33-001`.
 
 The validator has not been built or executed after this correction. The local analysis environment has no `dotnet` executable, so only source-level inspection and GitHub read-back verification were possible. Current recovery status remains candidate pending `TestAesKey` PASS on the exact target UTOC.
+
+
+### Confirmed: embedded zero-GUID Default material matches the exact target IoStore container
+
+The user's run of `DefaultKeyProbe.cs` resolved the Mach-O constant at VA `0x10A8249F8` and tested its 32 bytes with `IoStoreReader.TestAesKey` against the exact installed `pakchunk0-extern-iosclient.utoc`.
+
+Confirmed output:
+- Exactly one matching target UTOC was found in the installed PlayCover Paks root; it is encrypted with AES, has a directory index, and uses the all-zero encryption GUID.
+- Exactly one reader matched the exact UTOC path after eliminating the duplicate registration.
+- The target reader's directory-index test returned `PASS`.
+- Key SHA-256 fingerprint: `CEFEE79F9788A6A967ADF4CF77C838E3CFD5811B2D0E51BF864971435C6B131B`.
+- No key bytes are recorded here.
+
+The first mount follow-up assigned `reader.AesKey` directly and then called `provider.Mount()`; this returned zero and left the target reader unloaded. This was an API-use error, not a key failure. In the exact CUE4Parse checkout revision `a7e32148`, `Mount()` skips encrypted readers when `CustomEncryption == null`. The supported `SubmitKey(FGuid, FAesKey)` path selects unloaded readers by GUID and calls `MountTo` with the supplied key.
+
+Updated `chest_probe/DefaultKeyProbe.cs` to use `provider.SubmitKey(new FGuid(0), key)`, report any other unloaded zero-GUID readers, verify that the exact target reader moved to Mounted, locate package ID `0xB8370B8A4A333DA8`, load it, and compare its exports against public export hash `0xB442F028C4D9B907`. The updated probe is committed and fetched back for content verification; it has not yet been run on the user's Mac.
+
+Next step: download the updated `DefaultKeyProbe.cs` and run the isolated `DefaultKeyProbe.csproj`. Do not run `ChestProbe.csproj` for this test: its previous no-match path can repeat the prohibited core scan. Continue excluding all `.33` content and do not create a new core.
