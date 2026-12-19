@@ -1531,3 +1531,38 @@ Confirmed from `UMG_MiniMap_Pointer`:
 - Test first that the custom borderless window is movable from the header and resizable from its edge, and that the map fills the viewport without black bars.
 - Pan/zoom until the player marker leaves the visible map crop; the edge arrow should appear on the nearest border and point toward the player. Move it back into view; the indicator should fade away.
 - The next exact-art step is to export `bg_map_prompt_06` and `Img_BigMap_Select_1` from the already installed Icon/BigMap resources only; do not repeat broad map or MiniMap extraction.
+
+
+## 46. Revert custom window chrome and remove invented off-screen arrow — 2026-12-19
+
+### User feedback preserved
+
+The user's exact correction is stored verbatim at:
+`archive/reports/probes/SilverPalaceHUD_Rollback_Custom_Frame_And_Offscreen_Indicator_Feedback_20261219.txt`.
+
+The accompanying screenshot showed a minimal custom shell with three colored controls and no native titlebar. The user reported that the window could no longer be moved and explicitly rejected an assistant-invented off-screen arrow.
+
+### Corrective rollback
+
+- Restored the previous native AppKit window style from the pre-custom HUD source: `[.titled, .closable, .miniaturizable, .resizable]`, title `Silver Palace Map`, and the standard macOS close/minimize/zoom controls and draggable titlebar.
+- Removed the assistant-created borderless `HUDWindow`, `WindowDragView`, and green/yellow/red controls.
+- Removed the assistant-created `drawOffscreenIndicator`, pulse/fade state and 30 Hz redraw timer. No replacement arrow or guessed trigger condition remains in the HUD.
+- Kept the map image's actual aspect-ratio constraint, calculated from its pixel dimensions when loaded. This retains the intended fix for top/bottom letterboxing without altering the native window frame.
+- Preserved the existing zoom controls and map panning.
+
+### Source and launcher
+
+- Restored Swift source commit: `03be413afdcdaac9e499dd6ac7f3997776bc5d8c`.
+- The launcher is updated in the following commit to fetch exactly that Swift/C/helper source revision and to reject the borderless chrome or improvised off-screen indicator if they reappear.
+
+### Off-screen game behavior: analysis boundary
+
+- Previous asset evidence still confirms a hidden-by-default `Panel_Arrow` under `UMG_MiniMap_Pointer`, using the separate assets `bg_map_prompt_06` and `Img_BigMap_Select_1`, with `Track_In`, `Track_Out` and `Map_Loop` animation assets.
+- That evidence does not reveal the Blueprint execution branch which computes the off-screen direction, decides when to show `Panel_Arrow`, rotates its children, or starts/stops the animations.
+- The previous HUD edge pointer was an assistant-created approximation and is now removed. Do not recreate or substitute it. The next implementation requires tracing the actual Blueprint graph/function logic and using the exact game widget textures and animation bindings.
+- No claim is made that the in-game condition or direction math has been fully recovered yet.
+
+### Verification boundary
+
+- GitHub read-back confirms the native titled window, absence of custom window classes and assistant-created edge indicator, preservation of dynamic map aspect, zoom and panning.
+- The user's Mac AppKit build and actual window movement have not yet been rerun. The launcher in the next commit is the correct one to download for the Mac-side test.
