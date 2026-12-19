@@ -162,3 +162,30 @@ Download:
     curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/f29205dfde951fbf299c7f61efc5783e2edbe1f7/tools/map_asset_inventory/chest_probe/ida_iostore_key_manager_trace.py" -o /tmp/ida_iostore_key_manager_trace.py
 
 In the existing SilverPalaceClient IDA database, use File → Script file and select /tmp/ida_iostore_key_manager_trace.py. The report is written to /tmp/SilverPalace_IoStore_KeyManager_Trace.txt and copied to the clipboard when pbcopy is available. Review the initial GUARDED IDA FUNCTION RENAMES section to see which names were applied or skipped, then inspect the manager accessor and +0x68 virtual-call target evidence in the rest of the report.
+
+
+### Follow-up: inspect the IAS GUID-key registry APIs and subscriber dispatch
+
+The user's `j.txt` report from `ida_iostore_key_manager_trace.py` confirms that all five earlier HYP_ renames were applied. The report also exposes a registry-like chain behind the IAS GUID:key parser:
+
+- `sub_10110BC9C` returns a guarded global object at `0x10D1E4560`. The IAS parser passes that object, a 16-byte GUID and a 32-byte key to `sub_10110B55C`.
+- `sub_10110B55C` hashes the 16-byte GUID, checks the table for an existing GUID, inserts the `{GUID, key}` pair through `sub_10112598C` on a miss, then iterates registered objects and calls their virtual method at vtable offset `+0x68` with the GUID and key. The registry implementation and exact object interface are still not identified.
+- `sub_1010EAE64` returns a separate guarded global at `0x10D1DF708`; the parser also walks a list associated with this object and calls `+0x68` on entries. The relationship between these two global objects is not yet established.
+- `sub_100F9F588`, previously selected as a possible registry update helper, is a generic array/object cleanup routine with thousands of callers. Do not assign it a key-manager-specific name.
+
+Importantly, `sub_1023BA954` explicitly rejects an all-zero GUID before reaching the registry. Thus the IAS `GUID:key` configuration path is for nonzero GUID keys and cannot directly supply the Default key required by the target zero-GUID container. It may still be a related registration/notification framework, but it is not proof of `FEncryptionKeyManager` or the Default-key callback.
+
+Use `chest_probe/ida_iostore_registry_api_trace.py` for the next focused pass. It applies guarded HYP_ names to the GUID-key singleton accessor and store/notify routine, then inspects `sub_10110B414`, `sub_10110B79C`, `sub_10110B93C`, `sub_10112598C`, both guarded global accessors, their callers, and xrefs to the two global objects/guards. It also examines the two known `+0x68` call sites.
+
+Proposed names:
+
+- `0x10110BC9C` → `HYP_IAS_GuidKeyRegistry_GetSingleton`
+- `0x10110B55C` → `HYP_IAS_GuidKeyRegistry_StoreAndNotify`
+
+The rename logic verifies ImageBase `0x100000000`, exact function start, and that the current name is exactly IDA's auto-generated `sub_<EA>`; it preserves all existing custom names. New names retain `HYP_`. It changes IDB names only, not bytes or process state.
+
+Download:
+
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/c5d5a0acdb0b2a04eb0fad5f503e286c84e9eeb0/tools/map_asset_inventory/chest_probe/ida_iostore_registry_api_trace.py" -o /tmp/ida_iostore_registry_api_trace.py
+
+In the existing SilverPalaceClient IDA database, select File → Script file and run `/tmp/ida_iostore_registry_api_trace.py`. The report is written to `/tmp/SilverPalace_IoStore_Registry_API_Trace.txt` and copied when `pbcopy` is available. The script has been committed; run it in IDA before treating the new proposed names as applied.
