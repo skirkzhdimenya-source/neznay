@@ -655,3 +655,14 @@ Run from the existing `~/SilverPalaceMapInventory/chest_probe` folder:
 Expected report fields include target UTOC count, encryption GUID, encrypted/index flags, key SHA-256 fingerprint, directory-index PASS/FAIL, and whether CUE4Parse subsequently mounted the reader. A PASS is the required confirmation; a fingerprint alone is not proof.
 
 Until that exact test passes, record the AES-256 Default key as a candidate, not recovered. Continue excluding all `.33` content and do not create another core dump.
+
+
+## 34. Fix duplicate IoStoreReader registration in the isolated key validator
+
+The user's first validator run successfully read the 32-byte constant from Mach-O VA `0x10A8249F8`, found exactly one target file named `pakchunk0-extern-iosclient.utoc`, and computed fingerprint `CEFEE79F9788A6A967ADF4CF77C838E3CFD5811B2D0E51BF864971435C6B131B`. It stopped before `TestAesKey`: two IoStoreReader objects with the same filename were returned by the provider.
+
+Cause found in the validator: `DefaultFileProvider.Initialize()` already scans/registers archives in `providerRoot`; the code then explicitly called `provider.RegisterVfs(utocPath)` again. The duplicate explicit registration has been removed. Selection now uses the reader's normalized full `Path`, rather than the filename alone, and reports mounted/unloaded exact-path reader counts. If multiple reader instances for that exact path still exist, it tests the constant against each one and accepts only a positive directory-index result.
+
+Updated `tools/map_asset_inventory/chest_probe/DefaultKeyProbe.cs` in commit `057c481ecc07c4a456a06887d2f09f50c1663969`. The updated file was fetched back and verified. It still reads the static bytes directly from the installed Mach-O, prints only the SHA-256 fingerprint, does not scan `sp.multikey.core`, and excludes all paths containing `1.0.0.33-001`.
+
+The validator has not been built or executed after this correction. The local analysis environment has no `dotnet` executable, so only source-level inspection and GitHub read-back verification were possible. Current recovery status remains candidate pending `TestAesKey` PASS on the exact target UTOC.
