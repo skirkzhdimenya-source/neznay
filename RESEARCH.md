@@ -1416,3 +1416,40 @@ The UI JSON text scan reported zero literal asset-name matches for all 74 select
 4. Identify the runtime large-map widget's actual background source before declaring either group to be the current open-world map.
 
 No complete current open-world map is confirmed by this pass.
+
+
+## 41. User-confirmed opened world regions — 2026-12-19
+
+The user reports that the live world map has gradually unlockable regions and that the following are already open:
+- Северный церковный квартал (Northern Church District)
+- Феликс (Felix)
+- Риверсайд (Riverside)
+
+This is useful in-client evidence for resolving region IDs and separating current open-world map content from unrelated map UI assets.
+
+### Direct name/path correlation
+
+The installed-client texture inventory contains:
+
+`MapUI/HorseMap/ChurchNorthDistrict/T_HorseMap_07`
+
+The directory name is an exact semantic match for the user's opened Northern Church District region. This confirms that the HorseMap set is region-associated, but it does not establish that it is the live open-world map background. The same subtree contains `Normal`, `Disable`, `Small`, and `Tab` variants; the BigMap UI family also contains `UMG_BigMap_HorseRace.json`. Together, these are strong signs that the HorseMap assets may serve a horse-race/region-selection interface or regional previews, not necessarily the continuous world map.
+
+The user-provided names Felix and Riverside are not yet mapped to the other three HorseMap folders. Do not equate CompanyArea, FinancialDistrict, or TransportationZone with those localized names without a data reference.
+
+### Best next evidence
+
+The existing export produced:
+- `DT_WorldSubRegionDataTable`, row struct `SPBrushRegionSerializeData`, 21 rows;
+- `DT_POITaskRegion`, row struct `SPPOITaskRegionConfig`, 324 rows;
+- JSON files for both tables in `ui_map_resources_expanded`.
+
+The highest-value next file is the exported JSON for `DT_WorldSubRegionDataTable`, because its 21 rows may connect internal region IDs, region labels, unlock states, brush/region extents, and/or texture/resource IDs. Inspect that before generating another broad asset dump. Then compare the 21 row entries against the user's three known-open region names and the candidate texture IDs.
+
+### Status
+
+- User-confirmed: these three localized regions are open in the current game.
+- Confirmed path correlation: Northern Church District ↔ `HorseMap/ChurchNorthDistrict/T_HorseMap_07` by folder naming.
+- Strong hypothesis: `HorseMap` is a region-specific/horse-race UI asset family.
+- Unresolved: whether any `T_HorseMap` image feeds the regular live world map, and which internal IDs correspond to Felix and Riverside.
+- No complete live world-map base image is confirmed.
