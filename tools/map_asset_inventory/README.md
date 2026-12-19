@@ -359,7 +359,7 @@ dotnet run --project MainMapTextureExport.csproj
 ```
 
 
-PNG files and `HLOD_Texture_Manifest.csv` are written below `~/SilverPalaceMapInventory/map_image_probe/hlod_textures`. This is an exploratory extraction, not proof that the HLOD textures form the in-game full map. The helper has been source-checked against CUE4Parse revision `a7e32148` and fetched back from GitHub; local compilation and export are pending.
+The intended PNG output folder for the later texture-export run is `~/SilverPalaceMapInventory/map_image_probe/hlod_textures`. The current diagnostic run deliberately stops before package loading and PNG export. Even after extraction, these HLOD BaseColor textures must be visually checked; they are not yet confirmed to form the in-game full map.
 
 
 The first build exposed a missing namespace import for `IoPackage` and its package export interfaces. The source now imports `CUE4Parse.UE4.Assets` and `CUE4Parse.UE4.IO.Objects`, matching the already successfully built `DefaultKeyProbe` / `ChestMeshExport` projects. The updated source is pinned to commit `204bb2002284fa69b9286b15681e0adb9f6afd28`; a local rebuild is still required.
