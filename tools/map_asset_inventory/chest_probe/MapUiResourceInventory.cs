@@ -193,9 +193,12 @@ Add(report, "Mounted VFS: " + provider.MountedVfs.Count);
 Add(report, "Unloaded VFS: " + provider.UnloadedVfs.Count);
 Add(report, "Provider indexed files: " + provider.Files.Count);
 Add(report, "AES submission errors: " + keyErrors.Count);
-Add(report, "Zero-GUID encrypted readers identified: " + zeroGuidCandidateReaders);
-Add(report, "Zero-GUID AES map candidates tested: " + zeroGuidKeyAttempts);
-Add(report, "Zero-GUID readers mounted by candidate keys: " + zeroGuidMountedReaders.Count);
+Add(report, "Embedded Default key source VA: 0x" + defaultKeyVirtualAddress.ToString("X"));
+Add(report, "Embedded Default key exact Extern UTOC validation: " + (defaultKeyValidated ? "PASS" : "FAIL"));
+Add(report, "Unloaded zero-GUID encrypted readers before Default key: " + zeroGuidReadersBefore);
+Add(report, "VFS mounted by zero-GUID Default key: " + zeroGuidMountCount);
+Add(report, "Zero-GUID readers currently mounted: " + zeroGuidMountedReaders.Count);
+Add(report, "Zero-GUID readers still unloaded: " + zeroGuidReadersRemaining);
 Add(report, "");
 
 Add(report, "SOURCE CONTAINER STATUS");
