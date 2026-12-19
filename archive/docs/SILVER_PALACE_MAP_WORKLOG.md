@@ -689,7 +689,7 @@ pixelX = 5120 + (worldX - 95852.1902) / 39.0625
 pixelY = 4096 + (worldY - 75424.9497) / 39.0625
 ```
 
-This is the appropriate base-image mapping when overlaying the live XYZ marker on the complete unzoomed atlas. Do not substitute the per-widget `Offset` / `ScaleValue` into that static transform: those belong to the current displayed widget projection. The already confirmed `WorldPosToMap` screen/widget transform remains:
+This gives coordinates in the runtime MapImageOriginSize space. The actual already-assembled PNG dimensions/content still need to be matched to that origin before drawing the marker: the earlier Lua trace records an unresolved apparent grid discrepancy (assembled image described as 6×4 versus C_MapTable configs with TileRowNum=8 and TileColNum=10). Do not rebuild or re-extract the map. If the existing PNG is the same full extent merely resized, scale the above pixel coordinates by `pngWidth / 10240` and `pngHeight / 8192`; if it is cropped or contains a different tile subset, resolve that alignment first. This is the appropriate base-image mapping only after that extent match. Do not substitute the per-widget `Offset` / `ScaleValue` into that static transform: those belong to the current displayed widget projection. The already confirmed `WorldPosToMap` screen/widget transform remains:
 
 ```text
 mapPixelX = ((worldX - centerX) / worldWidth  + 0.5 - offsetX) * scale * imageWidth
