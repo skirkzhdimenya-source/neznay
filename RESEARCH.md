@@ -699,3 +699,16 @@ The follow-up probe now checks the exact reader's `PackageIdIndex` by `FPackageI
 ### Follow-up: compile correction for non-indexed IoStore package lookup
 
 The user's next local build reported two C# errors in the new fallback lookup: `GAME_UE5_0` was referenced as an unqualified identifier, and the local name `match` was redeclared within the enclosing scope. Both were corrected in commit `e6b8f128dc10419456260d95195c6a1e29fd4ea0`: the enum member is now `EGame.GAME_UE5_0`, and the selected tuple is named `selectedChunkMatch`. The enum declaration and member were checked in CUE4Parse revision `a7e32148`; the updated source was fetched back from the new commit and checked for both fixes. This is a source-level verification only; the user must rebuild locally before the next stage can be considered tested.
+
+
+### Confirmed: target actor's SkeletalMesh package import resolved and export hash matched
+
+User ran the corrected `DefaultKeyProbe.cs` successfully. The exact target UTOC's directory-index AES check passed again (fingerprint unchanged). `provider.SubmitKey` mounted 16 zero-GUID readers; the exact `pakchunk0-extern-iosclient.utoc` reader was present in `MountedVfs`. The target package ID `0xB8370B8A4A333DA8` was found exactly once in that reader's `PackageIdIndex`.
+
+The package loaded as `IoPackage`:
+- Path: `/Game/ArtRes/EnvRes/OpenWorld/PeerageDistrict/Interaction/Reward/PD_INT_Box/Meshes/SK_PD_INT_Box_A_Metal_02`
+- Export count: 2
+- Expected `PublicExportHash` `0xB442F028C4D9B907`: exactly one match
+- Matched export: `SK_PD_INT_Box_A_Metal_02`
+
+This confirms the previously unresolved negative `SkeletalMesh` / `SkinnedAsset` package import from the target treasure-chest actor resolves to this concrete mesh export. The package is identified and loaded; the actual geometry has not yet been exported or visually inspected. Next step is a separate, narrowly scoped CUE4Parse-Conversion export to GLB, with materials disabled initially to avoid expanding the dependency set.
