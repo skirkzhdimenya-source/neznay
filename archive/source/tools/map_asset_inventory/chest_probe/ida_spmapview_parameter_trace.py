@@ -274,5 +274,5 @@ except Exception as exc:
 print("Saved: " + OUTPUT + " | " + saved)
 print("Clipboard: " + clipboard)
 print("Report chars: %d | callbacks: %d | caller/init funcs: %d" % (
-    len(report), len(CALLBACKS), len(seen) if "seen" in globals() else 0
+    len(report), len(CALLBACKS), len(CALLER_FUNCTIONS)
 ))
