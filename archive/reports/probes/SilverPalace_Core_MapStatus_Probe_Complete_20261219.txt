@@ -260,7 +260,7 @@ Object=0x789225F20 | MapType=0 | score=5 | class_hits=1
   WidgetSize=(3.23785912e-319, 0) WorldSize=(0, 0)
   DuctMapPosList.Data=0x0 DuctMapDirList.Data=0x0
 
-Object=0x789226020 | MapType=0 | score=5
+Object=0x789226020 | MapType=0 | score=5 | class_hits=1
   UObject: VTable=0x78C3EAC10 ClassPrivate=0x78B5A6C10 ObjectFlags=0x5B1E7 InternalIndex=0 FName=(2300731152,7) Outer=0x7892208E0
   ScaleMin=0 ScaleMax=0 Alpha=1.5990693e-313
   Offset=(2.12199581e-314, 0) ImageSize=(0, 1.5990693e-313)
@@ -269,7 +269,7 @@ Object=0x789226020 | MapType=0 | score=5
   WidgetSize=(3.23785917e-319, 0) WorldSize=(0, 0)
   DuctMapPosList.Data=0x0 DuctMapDirList.Data=0x0
 
-Object=0x789226120 | MapType=0 | score=5
+Object=0x789226120 | MapType=0 | score=5 | class_hits=1
   UObject: VTable=0x78C3EAC10 ClassPrivate=0x78B5A6C10 ObjectFlags=0x5B1F3 InternalIndex=0 FName=(2300731408,7) Outer=0x789220910
   ScaleMin=0 ScaleMax=0 Alpha=1.59906933e-313
   Offset=(2.12199581e-314, 0) ImageSize=(0, 1.59906933e-313)
@@ -278,7 +278,7 @@ Object=0x789226120 | MapType=0 | score=5
   WidgetSize=(3.23785917e-319, 0) WorldSize=(0, 0)
   DuctMapPosList.Data=0x0 DuctMapDirList.Data=0x0
 
-Object=0x789226220 | MapType=0 | score=5
+Object=0x789226220 | MapType=0 | score=5 | class_hits=1
   UObject: VTable=0x78C3EAC10 ClassPrivate=0x78B5A6C10 ObjectFlags=0x5B1FF InternalIndex=0 FName=(2300731664,7) Outer=0x789220940
   ScaleMin=0 ScaleMax=0 Alpha=1.59906937e-313
   Offset=(2.12199581e-314, 0) ImageSize=(0, 1.59906937e-313)
