@@ -1045,7 +1045,7 @@ The user ran a read-only inventory of the exact map-related UTOC/UCAS pairs afte
 | `Normal-1.0.0.1-010` | `pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient.utoc` | 461,727 | 313,241,808 |
 | `Normal-1.0.0.1-011` | `pakchunk8ac-mapswpsp_ow_main_four_and_five-iosclient.utoc` | 450,812 | 293,118,144 |
 
-The PlayCover global pair was also present: `global.utoc` 1,055 bytes and `global.ucas` 4,647,008 bytes. The seventh? The table above deliberately lists seven `mapswpsp_ow_main` splits plus one `mapswp` container (`pakchunk13`); together they form the eight explicit map UTOCs in the new provider configuration.
+The PlayCover global pair was also present: `global.utoc` 1,055 bytes and `global.ucas` 4,647,008 bytes. The table lists seven `mapswpsp_ow_main` splits plus one `mapswp` container (`pakchunk13`); together they form the eight explicit map UTOCs in the new provider configuration.
 
 ### Current source change
 
