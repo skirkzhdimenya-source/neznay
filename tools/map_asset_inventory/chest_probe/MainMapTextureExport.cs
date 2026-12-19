@@ -45,7 +45,7 @@ try
     {
         var safeDirectories = Directory.Exists(pakRoot)
             ? Directory.GetDirectories(pakRoot, "Normal-*", SearchOption.TopDirectoryOnly)
-                .Select(Path.GetFileName)
+                .Select(path => Path.GetFileName(path))
                 .Where(name => name is not null && !name.Contains("1.0.0.33-001", StringComparison.OrdinalIgnoreCase))
                 .OrderBy(name => name, StringComparer.OrdinalIgnoreCase)
                 .ToArray()
