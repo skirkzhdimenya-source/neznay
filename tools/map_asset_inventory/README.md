@@ -322,5 +322,23 @@ dotnet run --project DefaultKeyProbe.csproj
 
 Do not use the older `ChestProbe.csproj` for this isolated check because its historical no-match branch can perform the already completed wide core scan. Do not inspect or process `.33` content; do not create another core dump.
 
+### Export the resolved treasure-chest SkeletalMesh to GLB
+
+The validated actor import resolves to the `USkeletalMesh` export `SK_PD_INT_Box_A_Metal_02` in package `/Game/ArtRes/EnvRes/OpenWorld/PeerageDistrict/Interaction/Reward/PD_INT_Box/Meshes/SK_PD_INT_Box_A_Metal_02`. The user-run package probe confirmed one exact match for `ImportedPublicExportHash = 0xB442F028C4D9B907`.
+
+Use the separate `ChestMeshExport.csproj` project. It references both the already-used CUE4Parse project and the matching `CUE4Parse-Conversion` project. It mounts only the installed top-level Paks directory, resolves the same zero-GUID key, verifies the same package ID and export hash, requires the export to deserialize as `USkeletalMesh`, then asks CUE4Parse-Conversion to export binary glTF (GLB). Material export is disabled for this first geometry pass; the output is written below `~/SilverPalaceMapInventory/chest_probe/mesh_export`.
+
+Run:
+
+```bash
+cd ~/SilverPalaceMapInventory/chest_probe
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/ChestMeshExport.csproj" -o ChestMeshExport.csproj
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/ChestMeshExport.cs" -o ChestMeshExport.cs
+dotnet run --project ChestMeshExport.csproj
+```
+
+The exporter prints the chunk compression method, the deserialized export type, and exact GLB output paths. The source/API signatures were checked against CUE4Parse revision `a7e32148`; this new conversion project has been committed and fetched back for source verification, but it has not yet been built or run on the user's Mac. If export fails, preserve the complete `MESH_EXPORT_ERROR` output for diagnosis. This helper does not scan process memory, read the core, or inspect the excluded `.33` content.
+
+
 
 `provider.SubmitKey` applies a zero-GUID key to every unloaded VFS reader registered with that GUID in the provider root, not just the target UTOC. The validation output reports the number of readers mounted by that call and the exact target reader's mounted state. In the first successful mount run, 16 zero-GUID readers were mounted and one remained unloaded; the target `pakchunk0-extern-iosclient.utoc` was among those mounted. This is in-memory provider state only.
