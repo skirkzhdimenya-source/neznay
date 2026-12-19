@@ -1300,3 +1300,40 @@ Tool corrections and scope:
 - The exact CUE4Parse a7e32148 source confirms `SaveAsset(GameFile)`, `VfsEntry.Vfs`, and `IVfsReader.Name`. The two helpers were fetched back and statically checked for these API members and basic delimiter/path invariants; neither was built or executed on the user's Mac.
 
 Next: compare the three source-specific `UMG_BigMap_Panel_New.json` copies and follow references to the `Img_BigMap_Bg_*`, `SP_WP_*`, boundary-line, and base-map assets. Inspect the newly exported PNGs from `ui_map_resources_expanded`. Only after identifying which source version and widget is actually active should a texture or assembled layer set be called the current complete map.
+
+
+## 39. Expanded map texture export results — 2026-12-19
+
+The user's latest repository-root `j.txt` was generated at `2026-12-19 09:56:22 +01:00` and fetched from GitHub blob `787ed31df7aaf622fa426b9eeefd8fc617fdcff4`.
+
+### Export integrity
+
+- 18 selected installed-client sources were registered; the exact embedded Default key passed validation against the installed Extern UTOC.
+- 17 VFS readers mounted; 200,959 indexed files.
+- The targeted selection found 121 UI icon packages, 74 UI sprite packages, 22 LogicRes packages, and 43 Extern packages.
+- Main World split selectors reported 0 targets. This is a limitation of this export's current path-selection rules, not evidence that the mounted Main World containers contain no map data.
+- 237 Texture2D objects were found; all 237 PNG exports succeeded, with 0 texture-export failures and 0 package-load errors.
+- Two DataTables were serialized: `DT_POITaskRegion` (324 rows) and `DT_WorldSubRegionDataTable` (21 rows). `BP_LFRegion` also produced a default-object JSON dump.
+
+### Strongest visual candidates in the exported set
+
+- `UI/Common/Atlas/Sprites/CommonSubModule/MapUI/Map/SP_WP_Block_Boundary_Line`: 3840 × 1920.
+- `UI/Common/Atlas/Sprites/CommonSubModule/MapUI/Map/SP_WP_Sub_Regions_Boundary_Line`: 3840 × 1920.
+
+These are the largest world-map-specific UI textures found in this report and are important full-footprint overlay candidates. Their names indicate boundary-line content; do not assume either is the base terrain image until the pixels are inspected.
+
+Other groups:
+- `MapUI/CBT2_Map/SP_WP_1000...` and `SP_WP_Mask_*` textures are 768 × 768 each. The non-mask `SP_WP_*` family must be examined separately from the masks; do not infer its role from the CBT2 folder name alone.
+- `UI/Common/Atlas/Icon/BigMap/Img_BigMap_Bg_32` is 700 × 972; `Img_BigMap_Bg_3` is only 158 × 158. The BigMap folder contains many UI assets of varying small dimensions, so names alone do not prove these are map-background tiles.
+- `T_NewLandscapeWeight_Mask` is 1024 × 1024; `T_SatMap_D` is 128 × 128. Keep these as landscape/material inputs, not confirmed map art.
+- `MapUI/HorseMap/*/T_HorseMap_*` images are separate horse-racing/area map resources, not the open-world map absent a direct widget reference.
+
+### Next verification
+
+1. Inspect the two 3840 × 1920 boundary-line PNGs visually and check alpha/nontransparent bounds.
+2. Inspect representative non-mask `SP_WP_1000` images and compare them separately with the previously checked `SP_WP_Mask_*` PNGs.
+3. Read the exported `DT_WorldSubRegionDataTable`, `DT_POITaskRegion`, and `BP_LFRegion` JSON for spatial extents, region IDs, transforms, or references to map layers.
+4. Use the source-aware `MapUiConfigExport` output to identify which current `UMG_BigMap` variant actually references each candidate. The asset export alone does not prove which images the live widget renders.
+5. Extend the Main World search independently; the current report selected no Main World package paths, so its result cannot resolve the missing background art.
+
+No complete V1.0 world-map image has been identified yet. Do not stitch, reclassify, or present the exported candidates as a complete map before these checks.
