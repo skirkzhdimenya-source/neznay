@@ -1,0 +1,1236 @@
+SILVER PALACE BIGMAP RECTANGLE INDICATOR CALLER + ANGLE HELPER PROBE
+====================================================================
+Database=SilverPalaceClient
+ImageBase=0x100000000
+IDB_METADATA_ONLY: one evidence-supported HYP_ name/comment delta is attempted; no code patches, process attachment, live-memory reads, core scans, or game writes.
+Existing persistent IDA names/comments are read and preserved; only NAME_DELTA for 0x100FAE7B4 is considered. No historical rename manifest is replayed.
+Question A: exact register/stack argument setup at the only direct call to USPMapSystem_CalcRectIndicator.
+Question B: exact operation, inputs, output axis convention, and sign of the angle helper at 0x100FAE7B4.
+Question C: how native CalcRectIndicator consumes the helper result and returns TargetAngle.
+
+============================================================================================================================
+INCREMENTAL IDA NAME/COMMENT DELTA
+TARGET=0x100FAE7B4 | DESIRED=HYP_CalcRectIndicator_ComputeAngleRadians | CONFIDENCE=HYPOTHESIS
+VERIFIED_NAME_AND_COMMENT 0x100FAE7B4 | HYP_CalcRectIndicator_ComputeAngleRadians
+STATUS=RENAMED | EVIDENCE=Called by USPMapSystem_CalcRectIndicator at 0x1073FB0D8; its returned scalar is multiplied by 57.296 and written to the TargetAngle output. This supports a radians-valued edge-angle helper. The exact formula, input axes, sign, and zero reference remain unverified.
+NAME_DELTA_COUNTS {'RENAMED': 1, 'ALREADY_CORRECT': 0, 'SKIP_NON_GENERIC_EXISTING_NAME': 0, 'SKIP_NOT_FUNCTION': 0, 'NAME_COLLISION_OR_ERROR': 0, 'COMMENT_ERRORS': 0, 'VERIFIED': 1}
+
+============================================================================================================================
+REQUESTED_FUNCTION 0x10615A338 | sole direct caller of USPMapSystem_CalcRectIndicator; inspect argument setup and upstream values
+FUNCTION=0x10615A338-0x10615A738 | sub_10615A338
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=<no type info>
+FUNCTION_COMMENT=<none>
+DIRECT_CALLERS=0
+DISASSEMBLY
+  0x10615A338  SUB SP, SP, #0x70
+  0x10615A33C  STP X24, X23, [SP,#0x60+var_30]
+  0x10615A340  STP X22, X21, [SP,#0x60+var_20]
+  0x10615A344  STP X20, X19, [SP,#0x60+var_10]
+  0x10615A348  STP X29, X30, [SP,#0x60+var_s0]
+  0x10615A34C  ADD X29, SP, #0x60
+  0x10615A350  MOV X19, X1
+  0x10615A354  STR WZR, [SP,#0x60+var_34]
+  0x10615A358  BL sub_1013B55F8
+  0x10615A35C  LDR X8, [X19,#0x20]
+  0x10615A360  CBZ X8, loc_10615A4E8
+  0x10615A364  LDR X1, [X19,#0x18]
+  0x10615A368  ADD X2, SP, #0x60+var_34
+  0x10615A36C  MOV X0, X19
+  0x10615A370  BL sub_1013EE720
+  0x10615A374  STR WZR, [SP,#0x60+var_38]
+  0x10615A378  BL sub_1013B55F8
+  0x10615A37C  LDR X8, [X19,#0x20]
+  0x10615A380  CBZ X8, loc_10615A510
+  0x10615A384  LDR X1, [X19,#0x18]
+  0x10615A388  ADD X2, SP, #0x60+var_38
+  0x10615A38C  MOV X0, X19
+  0x10615A390  BL sub_1013EE720
+  0x10615A394  STR WZR, [SP,#0x60+var_3C]
+  0x10615A398  BL sub_1013B55F8
+  0x10615A39C  LDR X8, [X19,#0x20]
+  0x10615A3A0  CBZ X8, loc_10615A538
+  0x10615A3A4  LDR X1, [X19,#0x18]
+  0x10615A3A8  ADD X2, SP, #0x60+var_3C
+  0x10615A3AC  MOV X0, X19
+  0x10615A3B0  BL sub_1013EE720
+  0x10615A3B4  STR WZR, [SP,#0x60+var_40]
+  0x10615A3B8  BL sub_1013B55F8
+  0x10615A3BC  LDR X8, [X19,#0x20]
+  0x10615A3C0  CBZ X8, loc_10615A560
+  0x10615A3C4  LDR X1, [X19,#0x18]
+  0x10615A3C8  ADD X2, SP, #0x60+var_40
+  0x10615A3CC  MOV X0, X19
+  0x10615A3D0  BL sub_1013EE720
+  0x10615A3D4  STR WZR, [SP,#0x60+var_44]
+  0x10615A3D8  BL sub_1013B55F8
+  0x10615A3DC  LDR X8, [X19,#0x20]
+  0x10615A3E0  CBZ X8, loc_10615A588
+  0x10615A3E4  LDR X1, [X19,#0x18]
+  0x10615A3E8  ADD X2, SP, #0x60+var_44
+  0x10615A3EC  MOV X0, X19
+  0x10615A3F0  BL sub_1013EE720
+  0x10615A3F4  STR WZR, [SP,#0x60+var_48]
+  0x10615A3F8  BL sub_1013B55F8
+  0x10615A3FC  LDR X8, [X19,#0x20]
+  0x10615A400  CBZ X8, loc_10615A5B0
+  0x10615A404  LDR X1, [X19,#0x18]
+  0x10615A408  ADD X2, SP, #0x60+var_48
+  0x10615A40C  MOV X0, X19
+  0x10615A410  BL sub_1013EE720
+  0x10615A414  STR WZR, [SP,#0x60+var_4C]
+  0x10615A418  BL sub_1013B55F8
+  0x10615A41C  LDR X8, [X19,#0x20]
+  0x10615A420  CBZ X8, loc_10615A5D8
+  0x10615A424  LDR X1, [X19,#0x18]
+  0x10615A428  ADD X2, SP, #0x60+var_4C
+  0x10615A42C  MOV X0, X19
+  0x10615A430  BL sub_1013EE720
+  0x10615A434  STR WZR, [SP,#0x60+var_50]
+  0x10615A438  BL sub_1013B55F8
+  0x10615A43C  LDR X8, [X19,#0x20]
+  0x10615A440  CBZ X8, loc_10615A600
+  0x10615A444  LDR X1, [X19,#0x18]
+  0x10615A448  ADD X2, SP, #0x60+var_50
+  0x10615A44C  MOV X0, X19
+  0x10615A450  BL sub_1013EE720
+  0x10615A454  STRB WZR, [SP,#0x60+var_51]
+  0x10615A458  MOV X21, X19
+  0x10615A45C  STP XZR, XZR, [X21,#0x38]!
+  0x10615A460  LDUR X8, [X21,#-0x18]
+  0x10615A464  CBZ X8, loc_10615A62C
+  0x10615A468  LDR X1, [X19,#0x18]
+  0x10615A46C  ADD X2, SP, #0x60+var_51
+  0x10615A470  MOV X0, X19
+  0x10615A474  BL sub_1013EE720
+  0x10615A478  LDR X20, [X19,#0x38]
+  0x10615A47C  STR WZR, [SP,#0x60+var_58]
+  0x10615A480  STP XZR, XZR, [X21]
+  0x10615A484  LDR X8, [X19,#0x20]
+  0x10615A488  CBZ X8, loc_10615A658
+  0x10615A48C  LDR X1, [X19,#0x18]
+  0x10615A490  ADD X2, SP, #0x60+var_58
+  0x10615A494  MOV X0, X19
+  0x10615A498  BL sub_1013EE720
+  0x10615A49C  LDR X22, [X19,#0x38]
+  0x10615A4A0  STR WZR, [SP,#0x60+var_5C]
+  0x10615A4A4  STP XZR, XZR, [X21]
+  0x10615A4A8  LDR X8, [X19,#0x20]
+  0x10615A4AC  CBZ X8, loc_10615A684
+  0x10615A4B0  LDR X1, [X19,#0x18]
+  0x10615A4B4  ADD X2, SP, #0x60+var_5C
+  0x10615A4B8  MOV X0, X19
+  0x10615A4BC  BL sub_1013EE720
+  0x10615A4C0  LDR X23, [X19,#0x38]
+  0x10615A4C4  STR WZR, [SP,#0x60+var_60]
+  0x10615A4C8  STP XZR, XZR, [X21]
+  0x10615A4CC  LDR X8, [X19,#0x20]
+  0x10615A4D0  CBZ X8, loc_10615A6B0
+  0x10615A4D4  LDR X1, [X19,#0x18]
+  0x10615A4D8  MOV X2, SP
+  0x10615A4DC  MOV X0, X19
+  0x10615A4E0  BL sub_1013EE720
+  0x10615A4E4  B loc_10615A6C8
+  0x10615A4E8  LDR X2, [X19,#0x88]
+  0x10615A4EC  LDR X8, [X2,#0x18]
+  0x10615A4F0  STR X8, [X19,#0x88]
+  0x10615A4F4  ADD X1, SP, #0x60+var_34
+  0x10615A4F8  MOV X0, X19
+  0x10615A4FC  BL sub_1013EE74C
+  0x10615A500  STR WZR, [SP,#0x60+var_38]
+  0x10615A504  BL sub_1013B55F8
+  0x10615A508  LDR X8, [X19,#0x20]
+  0x10615A50C  CBNZ X8, loc_10615A384
+  0x10615A510  LDR X2, [X19,#0x88]
+  0x10615A514  LDR X8, [X2,#0x18]
+  0x10615A518  STR X8, [X19,#0x88]
+  0x10615A51C  ADD X1, SP, #0x60+var_38
+  0x10615A520  MOV X0, X19
+  0x10615A524  BL sub_1013EE74C
+  0x10615A528  STR WZR, [SP,#0x60+var_3C]
+  0x10615A52C  BL sub_1013B55F8
+  0x10615A530  CBNZ X8, loc_10615A3A4
+  0x10615A534  B loc_10615A3B4
+  0x10615A538  LDR X2, [X19,#0x88]
+  0x10615A53C  LDR X8, [X2,#0x18]
+  0x10615A540  STR X8, [X19,#0x88]
+  0x10615A544  ADD X1, SP, #0x60+var_3C
+  0x10615A548  MOV X0, X19
+  0x10615A54C  BL sub_1013EE74C
+  0x10615A550  STR WZR, [SP,#0x60+var_40]
+  0x10615A554  BL sub_1013B55F8
+  0x10615A558  CBNZ X8, loc_10615A3C4
+  0x10615A55C  B loc_10615A3D4
+  0x10615A560  LDR X2, [X19,#0x88]
+  0x10615A564  LDR X8, [X2,#0x18]
+  0x10615A568  STR X8, [X19,#0x88]
+  0x10615A56C  ADD X1, SP, #0x60+var_40
+  0x10615A570  MOV X0, X19
+  0x10615A574  BL sub_1013EE74C
+  0x10615A578  STR WZR, [SP,#0x60+var_44]
+  0x10615A57C  BL sub_1013B55F8
+  0x10615A580  CBNZ X8, loc_10615A3E4
+  0x10615A584  B loc_10615A3F4
+  0x10615A588  LDR X2, [X19,#0x88]
+  0x10615A58C  LDR X8, [X2,#0x18]
+  0x10615A590  STR X8, [X19,#0x88]
+  0x10615A594  ADD X1, SP, #0x60+var_44
+  0x10615A598  MOV X0, X19
+  0x10615A59C  BL sub_1013EE74C
+  0x10615A5A0  STR WZR, [SP,#0x60+var_48]
+  0x10615A5A4  BL sub_1013B55F8
+  0x10615A5A8  CBNZ X8, loc_10615A404
+  0x10615A5AC  B loc_10615A414
+  0x10615A5B0  LDR X2, [X19,#0x88]
+  0x10615A5B4  LDR X8, [X2,#0x18]
+  0x10615A5B8  STR X8, [X19,#0x88]
+  0x10615A5BC  ADD X1, SP, #0x60+var_48
+  0x10615A5C0  MOV X0, X19
+  0x10615A5C4  BL sub_1013EE74C
+  0x10615A5C8  STR WZR, [SP,#0x60+var_4C]
+  0x10615A5CC  BL sub_1013B55F8
+  0x10615A5D0  CBNZ X8, loc_10615A424
+  0x10615A5D4  B loc_10615A434
+  0x10615A5D8  LDR X2, [X19,#0x88]
+  0x10615A5DC  LDR X8, [X2,#0x18]
+  0x10615A5E0  STR X8, [X19,#0x88]
+  0x10615A5E4  ADD X1, SP, #0x60+var_4C
+  0x10615A5E8  MOV X0, X19
+  0x10615A5EC  BL sub_1013EE74C
+  0x10615A5F0  STR WZR, [SP,#0x60+var_50]
+  0x10615A5F4  BL sub_1013B55F8
+  0x10615A5F8  CBNZ X8, loc_10615A444
+  0x10615A5FC  B loc_10615A454
+  0x10615A600  LDR X2, [X19,#0x88]
+  0x10615A604  LDR X8, [X2,#0x18]
+  0x10615A608  STR X8, [X19,#0x88]
+  0x10615A60C  ADD X1, SP, #0x60+var_50
+  0x10615A610  MOV X0, X19
+  0x10615A614  BL sub_1013EE74C
+  0x10615A618  STRB WZR, [SP,#0x60+var_51]
+  0x10615A61C  MOV X21, X19
+  0x10615A620  STP XZR, XZR, [X21,#0x38]!
+  0x10615A624  LDUR X8, [X21,#-0x18]
+  0x10615A628  CBNZ X8, loc_10615A468
+  0x10615A62C  LDR X2, [X19,#0x88]
+  0x10615A630  LDR X8, [X2,#0x18]
+  0x10615A634  STR X8, [X19,#0x88]
+  0x10615A638  ADD X1, SP, #0x60+var_51
+  0x10615A63C  MOV X0, X19
+  0x10615A640  BL sub_1013EE74C
+  0x10615A644  LDR X20, [X19,#0x38]
+  0x10615A648  STR WZR, [SP,#0x60+var_58]
+  0x10615A64C  STP XZR, XZR, [X21]
+  0x10615A650  LDR X8, [X19,#0x20]
+  0x10615A654  CBNZ X8, loc_10615A48C
+  0x10615A658  LDR X2, [X19,#0x88]
+  0x10615A65C  LDR X8, [X2,#0x18]
+  0x10615A660  STR X8, [X19,#0x88]
+  0x10615A664  ADD X1, SP, #0x60+var_58
+  0x10615A668  MOV X0, X19
+  0x10615A66C  BL sub_1013EE74C
+  0x10615A670  LDR X22, [X19,#0x38]
+  0x10615A674  STR WZR, [SP,#0x60+var_5C]
+  0x10615A678  STP XZR, XZR, [X21]
+  0x10615A67C  LDR X8, [X19,#0x20]
+  0x10615A680  CBNZ X8, loc_10615A4B0
+  0x10615A684  LDR X2, [X19,#0x88]
+  0x10615A688  LDR X8, [X2,#0x18]
+  0x10615A68C  STR X8, [X19,#0x88]
+  0x10615A690  ADD X1, SP, #0x60+var_5C
+  0x10615A694  MOV X0, X19
+  0x10615A698  BL sub_1013EE74C
+  0x10615A69C  LDR X23, [X19,#0x38]
+  0x10615A6A0  STR WZR, [SP,#0x60+var_60]
+  0x10615A4A4  STP XZR, XZR, [X21]
+  0x10615A6A8  LDR X8, [X19,#0x20]
+  0x10615A6AC  CBNZ X8, loc_10615A4D4
+  0x10615A6B0  LDR X2, [X19,#0x88]
+  0x10615A6B4  LDR X8, [X2,#0x18]
+  0x10615A6B8  STR X8, [X19,#0x88]
+  0x10615A6BC  MOV X1, SP
+  0x10615A6C0  MOV X0, X19
+  0x10615A6C4  BL sub_1013EE74C
+  0x10615A6C8  CMP X23, #0
+  0x10615A6CC  ADD X8, SP, #0x60+var_5C
+  0x10615A6D0  CSEL X2, X8, X23, EQ
+  0x10615A6D4  CMP X22, #0
+  0x10615A6D8  ADD X8, SP, #0x60+var_58
+  0x10615A6DC  CSEL X1, X8, X22, EQ
+  0x10615A6E0  CMP X20, #0
+  0x10615A6E4  ADD X8, SP, #0x60+var_51
+  0x10615A6E8  CSEL X0, X8, X20, EQ
+  0x10615A6EC  LDR X8, [X19,#0x38]
+  0x10615A6F0  CMP X8, #0
+  0x10615A6F4  MOV X9, SP
+  0x10615A6F8  CSEL X3, X9, X8, EQ
+  0x10615A6FC  LDR X8, [X19,#0x20]
+  0x10615A700  CMP X8, #0
+  0x10615A704  CINC X8, X8, NE
+  0x10615A708  STR X8, [X19,#0x20]
+  0x10615A70C  LDP S1, S0, [SP,#0x60+var_38]
+  0x10615A710  LDP S3, S2, [SP,#0x60+var_40]
+  0x10615A714  LDP S5, S4, [SP,#0x60+var_48]
+  0x10615A718  LDP S7, S6, [SP,#0x60+var_50]
+  0x10615A71C  BL USPMapSystem_CalcRectIndicator
+  0x10615A720  LDP X29, X30, [SP,#0x60+var_s0]
+  0x10615A724  LDP X20, X19, [SP,#0x60+var_10]
+  0x10615A728  LDP X22, X21, [SP,#0x60+var_20]
+  0x10615A72C  LDP X24, X23, [SP,#0x60+var_30]
+  0x10615A730  ADD SP, SP, #0x70 ; 'p'
+  0x10615A734  RET
+DIRECT_CODE_TARGETS=5
+  CALLEE 0x1013B55F8 | CALLSITE=0x10615A5F4 | sub_1013B55F8
+  CALLEE 0x1013EE720 | CALLSITE=0x10615A4E0 | sub_1013EE720
+  CALLEE 0x1013EE74C | CALLSITE=0x10615A6C4 | sub_1013EE74C
+  CALLEE 0x10615A338 | CALLSITE=0x10615A4E4 | sub_10615A338
+  CALLEE 0x1073FB0D8 | CALLSITE=0x10615A71C | USPMapSystem_CalcRectIndicator
+HEX-RAYS
+float __fastcall sub_10615A338(__int64 a1, _QWORD *a2)
+{
+  __int64 v3; // x0
+  __int64 v4; // x0
+  __int64 v5; // x0
+  __int64 v6; // x0
+  __int64 v7; // x0
+  __int64 v8; // x0
+  __int64 v9; // x0
+  _QWORD *v10; // x21
+  char *v11; // x20
+  float *v12; // x22
+  float *v13; // x23
+  __int64 v14; // x0
+  __int64 v15; // x0
+  __int64 v16; // x0
+  __int64 v17; // x0
+  __int64 v18; // x0
+  __int64 v19; // x0
+  __int64 v20; // x0
+  float *v21; // x2
+  float *v22; // x1
+  char *v23; // x0
+  float *v24; // x3
+  __int64 v25; // x8
+  int v27; // [xsp+0h] [xbp-60h] BYREF
+  int v28; // [xsp+4h] [xbp-5Ch] BYREF
+  int v29; // [xsp+8h] [xbp-58h] BYREF
+  char v30; // [xsp+Fh] [xbp-51h] BYREF
+  float v31; // [xsp+10h] [xbp-50h] BYREF
+  float v32; // [xsp+14h] [xbp-4Ch] BYREF
+  float v33; // [xsp+18h] [xbp-48h] BYREF
+  float v34; // [xsp+1Ch] [xbp-44h] BYREF
+  float v35; // [xsp+20h] [xbp-40h] BYREF
+  float v36; // [xsp+24h] [xbp-3Ch] BYREF
+  float v37; // [xsp+28h] [xbp-38h] BYREF
+  float v38; // [xsp+2Ch] [xbp-34h] BYREF
+
+  v38 = 0.0;
+  sub_1013B55F8(a1);
+  if ( a2[4] != 0 )
+  {
+    v3 = sub_1013EE720(a2, a2[3], &v38);
+    v37 = 0.0;
+    sub_1013B55F8(v3);
+    if ( a2[4] != 0 )
+      goto LABEL_3;
+  }
+  else
+  {
+    a2[17] = *(_QWORD *)(a2[17] + 24LL);
+    v14 = sub_1013EE74C(a2, &v38);
+    v37 = 0.0;
+    sub_1013B55F8(v14);
+    if ( a2[4] != 0 )
+    {
+LABEL_3:
+      v4 = sub_1013EE720(a2, a2[3], &v37);
+      v36 = 0.0;
+      sub_1013B55F8(v4);
+      if ( a2[4] != 0 )
+        goto LABEL_4;
+      goto LABEL_16;
+    }
+  }
+  a2[17] = *(_QWORD *)(a2[17] + 24LL);
+  v15 = sub_1013EE74C(a2, &v37);
+  v36 = 0.0;
+  sub_1013B55F8(v15);
+  if ( a2[4] != 0 )
+  {
+LABEL_4:
+    v5 = sub_1013EE720(a2, a2[3], &v36);
+    v35 = 0.0;
+    sub_1013B55F8(v5);
+    if ( a2[4] != 0 )
+      goto LABEL_5;
+    goto LABEL_17;
+  }
+LABEL_16:
+  a2[17] = *(_QWORD *)(a2[17] + 24LL);
+  v16 = sub_1013EE74C(a2, &v36);
+  v35 = 0.0;
+  sub_1013B55F8(v16);
+  if ( a2[4] != 0 )
+  {
+LABEL_5:
+    v6 = sub_1013EE720(a2, a2[3], &v35);
+    v34 = 0.0;
+    sub_1013B55F8(v6);
+    if ( a2[4] != 0 )
+      goto LABEL_6;
+    goto LABEL_18;
+  }
+LABEL_17:
+  a2[17] = *(_QWORD *)(a2[17] + 24LL);
+  v17 = sub_1013EE74C(a2, &v35);
+  v34 = 0.0;
+  sub_1013B55F8(v17);
+  if ( a2[4] != 0 )
+  {
+LABEL_6:
+    v7 = sub_1013EE720(a2, a2[3], &v34);
+    v33 = 0.0;
+    sub_1013B55F8(v7);
+    if ( a2[4] != 0 )
+      goto LABEL_7;
+    goto LABEL_19;
+  }
+LABEL_18:
+  a2[17] = *(_QWORD *)(a2[17] + 24LL);
+  v18 = sub_1013EE74C(a2, &v34);
+  v33 = 0.0;
+  sub_1013B55F8(v18);
+  if ( a2[4] != 0 )
+  {
+LABEL_7:
+    v8 = sub_1013EE720(a2, a2[3], &v33);
+    v32 = 0.0;
+    sub_1013B55F8(v8);
+    if ( a2[4] != 0 )
+      goto LABEL_8;
+    goto LABEL_20;
+  }
+LABEL_19:
+  a2[17] = *(_QWORD *)(a2[17] + 24LL);
+  v19 = sub_1013EE74C(a2, &v33);
+  v32 = 0.0;
+  sub_1013B55F8(v19);
+  if ( a2[4] != 0 )
+  {
+LABEL_8:
+    v9 = sub_1013EE720(a2, a2[3], &v32);
+    v31 = 0.0;
+    sub_1013B55F8(v9);
+    if ( a2[4] != 0 )
+      goto LABEL_9;
+    goto LABEL_21;
+  }
+LABEL_20:
+  a2[17] = *(_QWORD *)(a2[17] + 24LL);
+  v20 = sub_1013EE74C(a2, &v32);
+  v31 = 0.0;
+  sub_1013B55F8(v20);
+  if ( a2[4] != 0 )
+  {
+LABEL_9:
+    sub_1013EE720(a2, a2[3], &v31);
+    v30 = 0;
+    a2[7] = 0;
+    v10 = a2 + 7;
+    if ( a2[4] != 0 )
+      goto LABEL_10;
+    goto LABEL_22;
+  }
+LABEL_21:
+  a2[17] = *(_QWORD *)(a2[17] + 24LL);
+  sub_1013EE74C(a2, &v31);
+  v30 = 0;
+  a2[7] = 0;
+  v10 = a2 + 7;
+  if ( a2[4] != 0 )
+  {
+LABEL_10:
+    sub_1013EE720(a2, a2[3], &v30);
+    v11 = (char *)a2[7];
+    v29 = 0;
+    *v10 = 0;
+    v10[1] = 0;
+    if ( a2[4] != 0 )
+      goto LABEL_11;
+    goto LABEL_23;
+  }
+LABEL_22:
+  a2[17] = *(_QWORD *)(a2[17] + 24LL);
+  sub_1013EE74C(a2, &v30);
+  v11 = (char *)a2[7];
+  v29 = 0;
+  *v10 = 0;
+  v10[1] = 0;
+  if ( a2[4] != 0 )
+  {
+LABEL_11:
+    sub_1013EE720(a2, a2[3], &v29);
+    v12 = (float *)a2[7];
+    v28 = 0;
+    *v10 = 0;
+    v10[1] = 0;
+    if ( a2[4] != 0 )
+      goto LABEL_12;
+LABEL_24:
+    a2[17] = *(_QWORD *)(a2[17] + 24LL);
+    sub_1013EE74C(a2, &v28);
+    v13 = (float *)a2[7];
+    v27 = 0;
+    *v10 = 0;
+    v10[1] = 0;
+    if ( a2[4] != 0 )
+      goto LABEL_13;
+    goto LABEL_25;
+  }
+LABEL_23:
+  a2[17] = *(_QWORD *)(a2[17] + 24LL);
+  sub_1013EE74C(a2, &v29);
+  v12 = (float *)a2[7];
+  v28 = 0;
+  *v10 = 0;
+  v10[1] = 0;
+  if ( a2[4] == 0 )
+    goto LABEL_24;
+LABEL_12:
+  sub_1013EE720(a2, a2[3], &v28);
+  v13 = (float *)a2[7];
+  v27 = 0;
+  *v10 = 0;
+  v10[1] = 0;
+  if ( a2[4] != 0 )
+  {
+LABEL_13:
+    sub_1013EE720(a2, a2[3], &v27);
+    goto LABEL_26;
+  }
+LABEL_25:
+  a2[17] = *(_QWORD *)(a2[17] + 24LL);
+  sub_1013EE74C(a2, &v27);
+LABEL_26:
+  if ( v13 != nullptr )
+    v21 = v13;
+  else
+    v21 = (float *)&v28;
+  if ( v12 != nullptr )
+    v22 = v12;
+  else
+    v22 = (float *)&v29;
+  if ( v11 != nullptr )
+    v23 = v11;
+  else
+    v23 = &v30;
+  if ( a2[7] != 0 )
+    v24 = (float *)a2[7];
+  else
+    v24 = (float *)&v27;
+  v25 = a2[4];
+  if ( v25 != 0 )
+    ++v25;
+  a2[4] = v25;
+  return USPMapSystem_CalcRectIndicator(v23, v22, v21, v24, v38, v37, v36, v35, v34, v33, v32, v31);
+}
+
+
+============================================================================================================================
+REQUESTED_FUNCTION 0x100FAE7B4 | angle helper called by USPMapSystem_CalcRectIndicator; determine exact mathematical operation and axis convention
+FUNCTION=0x100FAE7B4-0x100FAE8A8 | HYP_CalcRectIndicator_ComputeAngleRadians
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=float(void)
+FUNCTION_COMMENT=[SPMAP-RE-NAME] HYPOTHESIS Evidence: Called by USPMapSystem_CalcRectIndicator at 0x1073FB0D8; its returned scalar is multiplied by 57.296 and written to the TargetAngle output. This supports a radians-valued edge-angle helper. The exact formula, input axes, sign, and zero reference remain unverified.
+DIRECT_CALLERS=67
+  CALLER 0x1010A808C | AT=0x1010A80F4 | sub_1010A808C | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x1010A808C | AT=0x1010A8114 | sub_1010A808C | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x1010A808C | AT=0x1010A8178 | sub_1010A808C | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x1010A808C | AT=0x1010A8194 | sub_1010A808C | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x1010A808C | AT=0x1010A82E4 | sub_1010A808C | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x1010A808C | AT=0x1010A831C | sub_1010A808C | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x101E1B8F0 | AT=0x101E1BB10 | sub_101E1B8F0 | B HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x101E2F2BC | AT=0x101E2F668 | sub_101E7F2BC | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x1022512C4 | AT=0x102251320 | sub_1022512C4 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x102AFB304 | AT=0x102AFB470 | sub_102AFB304 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x10373C3A0 | AT=0x10373C690 | sub_10373C3A0 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x10373C3A0 | AT=0x10373C6C0 | sub_10373C3A0 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x1038185C8 | AT=0x103818670 | sub_1038185C8 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x1038185C8 | AT=0x10381868C | sub_1038185C8 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x1038185C8 | AT=0x1038188F4 | sub_1038185C8 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x1038185C8 | AT=0x103818910 | sub_1038185C8 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x1038185C8 | AT=0x103818994 | sub_1038185C8 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x1038185C8 | AT=0x1038189B0 | sub_10615A338 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x1044914AC | AT=0x104491520 | sub_1044914AC | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x104491590 | AT=0x104491698 | sub_104491590 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x104491CAC | AT=0x104491E20 | sub_104491CAC | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x10457E168 | AT=0x10457E3F0 | sub_10457E168 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x1045806C4 | AT=0x1045808B8 | sub_1045806C4 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x1045806C4 | AT=0x104580918 | sub_1045806C4 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x10507E330 | AT=0x10507F328 | sub_1044914AC | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x10507E330 | AT=0x10507F33C | sub_10507E330 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x10507E330 | AT=0x10507F350 | sub_10507E330 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x10507E330 | AT=0x10507F364 | sub_10507E330 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x10507E330 | AT=0x105081554 | sub_105082074 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x10507E330 | AT=0x105081568 | sub_10507E330 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x10507E330 | AT=0x10508157C | sub_10507E330 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x10507E330 | AT=0x105081590 | sub_10507E330 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x10507E330 | AT=0x105082074 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x105082074 | AT=0x10508265C | sub_105082074 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x105082074 | AT=0x105082674 | sub_1082B8380 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x105082074 | AT=0x10508268C | sub_105082074 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x105082074 | AT=0x1050826A4 | sub_105082074 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x105082074 | AT=0x1050858E4 | sub_105082074 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x105082074 | AT=0x1050858FC | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x105082074 | AT=0x105085914 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x105082074 | AT=0x10508592C | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x105082074 | AT=0x105086048 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x105082074 | AT=0x105086060 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x105082074 | AT=0x105086078 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x105082074 | AT=0x105086090 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x10653030C | AT=0x106530428 | sub_10653030C | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x106851C74 | AT=0x106852168 | sub_106851C74 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x10692D3A0 | AT=0x10692D40C | sub_10692D3A0 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x10692D46C | AT=0x10692D4B8 | sub_10692D46C | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x106933558 | AT=0x10693395C | sub_106933558 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x106933D40 | AT=0x106933F78 | sub_106933D40 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x106B47528 | AT=0x106B476C0 | sub_106B47528 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x106C6B8EC | AT=0x106C6B9F8 | sub_106C6B9F8 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x1073FB0D8 | AT=0x1073FB1EC | USPMapSystem_CalcRectIndicator | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x1077F0214 | AT=0x1077F05CC | sub_1077F0214 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x1077F0214 | AT=0x1077F072C | sub_1077F0214 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x1078D2D28 | AT=0x1078D2F04 | sub_1078D2D28 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x10795C5AC | AT=0x10795C704 | sub_10795C5AC | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x107C05494 | AT=0x107C05494 | j_HYP_CalcRectIndicator_ComputeAngleRadians | B HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x1082B8380 | AT=0x1082B8538 | sub_1082B8380 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x1082B8380 | AT=0x1082B8564 | sub_1082B8380 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x108D83210 | AT=0x108D83230 | sub_108D83210 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x108D83274 | AT=0x108D83298 | sub_108D83274 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLER 0x108D83274 | AT=0x108D832B4 | BL HYP_CalcRectIndicator_ComputeAngleRadians
+DISASSEMBLY
+  0x100FAE7B4  FABS S3, S1
+  0x100FAE7B8  FABS S4, S0
+  0x100FAE7BC  FCMP S4, S3
+  0x100FAE7C0  FCSEL S5, S4, S3, GT
+  0x100FAE7C4  FMOV S2, WZR
+  0x100FAE7C8  FCMP S5, #0.0
+  0x100FAE7CC  B.NE loc_100FAE7D8
+  0x100FAE7D0  MOV V0.16B, V2.16B
+  0x100FAE7D4  RET
+  0x100FAE7D8  FCMP S4, S3
+  0x100FAE7DC  FCSEL S2, S3, S4, GT
+  0x100FAE7E0  FDIV S2, S2, S5
+  0x100FAE7E4  FMUL S3, S2, S2
+  0x100FAE7E8  MOV W8, #0x3BEC5A11
+  0x100FAE7F0  FMOV S4, W8
+  0x100FAE7F4  FMUL S4, S3, S4
+  0x100FAE7F8  MOV W8, #0xBD0F9ABD
+  0x100FAE800  FMOV S5, W8
+  0x100FAE804  FADD S4, S4, S5
+  0x100FAE808  FMUL S4, S3, S4
+  0x100FAE80C  MOV W8, #0x3DA745AF
+  0x100FAE814  FMOV S5, W8
+  0x100FAE818  FADD S4, S4, S5
+  0x100FAE81C  FMUL S4, S3, S4
+  0x100FAE820  MOV W8, #0xBE08F4DD
+  0x100FAE828  FMOV S5, W8
+  0x100FAE82C  FADD S4, S4, S5
+  0x100FAE830  FMUL S4, S3, S4
+  0x100FAE834  MOV W8, #0x3E4B54CA
+  0x100FAE83C  FMOV S5, W8
+  0x100FAE840  FADD S4, S4, S5
+  0x100FAE844  FMUL S4, S3, S4
+  0x100FAE848  MOV W8, #0xBEAA9FBE
+  0x100FAE850  FMOV S5, W8
+  0x100FAE854  FADD S4, S4, S5
+  0x100FAE858  FMUL S3, S3, S4
+  0x100FAE85C  FMOV S4, #1.0
+  0x100FAE860  FADD S3, S3, S4
+  0x100FAE864  FMUL S2, S2, S3
+  0x100FAE868  MOV W8, #0x3FC90FDB
+  0x100FAE870  FMOV S3, W8
+  0x100FAE874  FSUB S3, S3, S2
+  0x100FAE878  FCSEL S2, S3, S2, GT
+  0x100FAE87C  MOV W8, #0x40490FDB
+  0x100FAE884  FMOV S3, W8
+  0x100FAE888  FSUB S3, S3, S2
+  0x100FAE88C  FCMP S1, #0.0
+  0x100FAE890  FCSEL S1, S3, S2, MI
+  0x100FAE894  FNEG S2, S1
+  0x100FAE898  FCMP S0, #0.0
+  0x100FAE89C  FCSEL S2, S2, S1, MI
+  0x100FAE8A0  MOV V0.16B, V2.16B
+  0x100FAE8A4  RET
+DIRECT_CODE_TARGETS=0
+HEX-RAYS
+// [SPMAP-RE-NAME] HYPOTHESIS
+// Evidence: Called by USPMapSystem_CalcRectIndicator at 0x1073FB0D8; its returned scalar is multiplied by 57.296 and written to the TargetAngle output. This supports a radians-valued angle-helper hypothesis. The exact formula, input axes, sign, and zero reference remain unverified.
+double __fastcall HYP_CalcRectIndicator_ComputeAngleRadians(float a1, float a2, double a3)
+{
+  float v3; // s3
+  float v4; // s4
+  float v5; // s5
+  float v7; // s2
+  float v8; // s2
+  float v9; // s2
+  float v10; // s1
+
+  v3 = fabsf(a2);
+  v4 = fabsf(a1);
+  if ( v4 <= v3 )
+    v5 = v3;
+  else
+    v5 = v4;
+  LODWORD(a3) = 0;
+  if ( v5 == 0.0 )
+    return a3;
+  if ( v4 <= v3 )
+    v7 = v4;
+  else
+    v7 = v3;
+  v8 = v7 / v5;
+  v9 = v8
+     * (float)((float)((float)(v8 * v8)
+                     * (float)((float)((float)((float)(v8 * v8)
+                                     * (float)((float)((float)((float)(v8 * v8)
+                                                     * (float)((float)((float)((float)(v8 * v8)
+                                                                     * (float)((float)((float)(v8 * v8)
+                                                                                     * 0.0072129)
+                                                                             + -0.03506))
+                                                             + 0.081676))
+                                             + -0.13375))
+                             + 0.19857))
+             + -0.33325))
+             + 1.0);
+  if ( v4 > v3 )
+    v9 = 1.5708 - v9;
+  if ( a2 >= 0.0 )
+    v10 = v9;
+  else
+    v10 = 3.1416 - v9;
+  *(float *)&a3 = -v10;
+  if ( a1 >= 0.0 )
+    *(float *)&a3 = v10;
+  return a3;
+}
+
+
+============================================================================================================================
+REQUESTED_FUNCTION 0x1073FB0D8 | USPMapSystem_CalcRectIndicator; inspect exact helper callsite and native argument/output handling
+FUNCTION=0x1073FB0D8-0x1073FB218 | USPMapSystem_CalcRectIndicator
+SEGMENT=__text 0x100004000-0x109FD9FF0
+DIRECT_CALLERS=1
+  CALLER 0x10615A338 | AT=0x10615A71C | sub_10615A338 | BL USPMapSystem_CalcRectIndicator
+CALL_CONTEXT owner=0x10615A338 call=0x10615A71C radius=14
+     0x10615A6D4  CMP X22, #0
+     0x10615A6D8  ADD X8, SP, #0x60+var_58
+     0x10615A6DC  CSEL X1, X8, X22, EQ
+     0x10615A6E0  CMP X20, #0
+     0x10615A6E4  ADD X8, SP, #0x60+var_51
+     0x10615A6E8  CSEL X0, X8, X20, EQ
+     0x10615A6EC  LDR X8, [X19,#0x38]
+     0x10615A6F0  CMP X8, #0
+     0x10615A6F4  MOV X9, SP
+     0x10615A6F8  CSEL X3, X9, X8, EQ
+     0x10615A6FC  LDR X8, [X19,#0x20]
+     0x10615A700  CMP X8, #0
+     0x10615A704  CINC X8, X8, NE
+     0x10615A708  STR X8, [X19,#0x20]
+     0x10615A70C  LDP S1, S0, [SP,#0x60+var_38]
+     0x10615A710  LDP S3, S2, [SP,#0x60+var_40]
+     0x10615A714  LDP S5, S4, [SP,#0x60+var_48]
+     0x10615A718  LDP S7, S6, [SP,#0x60+var_50]
+  >> 0x10615A71C  BL USPMapSystem_CalcRectIndicator
+     0x10615A720  LDP X29, X30, [SP,#0x60+var_s0]
+     0x10615A724  LDP X20, X19, [SP,#0x60+var_10]
+     0x10615A728  LDP X22, X21, [SP,#0x60+var_20]
+     0x10615A72C  LDP X24, X23, [SP,#0x60+var_30]
+     0x10615A730  ADD SP, SP, #0x70 ; 'p'
+DISASSEMBLY
+  0x1073FB0D8  STP X20, X19, [SP,#-0x10+var_10]!
+  0x1073FB0DC  STP X29, X30, [SP,#0x10+var_s0]
+  0x1073FB0E0  ADD X29, SP, #0x10
+  0x1073FB0E4  MOV X19, X0
+  0x1073FB0E8  MOV V16.16B, V1.16B
+  0x1073FB0EC  FMUL S1, S4, S6
+  0x1073FB0F0  FMOV S4, #0.5
+  0x1073FB0F4  FMUL S1, S1, S4
+  0x1073FB0F8  FMUL S5, S5, S7
+  0x1073FB0FC  FMUL S5, S5, S4
+  0x1073FB100  FSUB S6, S2, S1
+  0x1073FB104  FADD S7, S2, S1
+  0x1073FB108  FSUB S4, S3, S5
+  0x1073FB10C  FADD S5, S3, S5
+  0x1073FB110  STR S0, [X1]
+  0x1073FB114  STR S16, [X2]
+  0x1073FB118  STR WZR, [X3]
+  0x1073FB11C  FCMP S16, S5
+  0x1073FB120  FCCMP S0, S6, #8, LS
+  0x1073FB124  FCCMP S0, S7, #2, GE
+  0x1073FB128  FCCMP S16, S4, #8, LS
+  0x1073FB12C  B.GE loc_1073FB188
+  0x1073FB130  MOV X20, X3
+  0x1073FB134  FSUB S1, S0, S2
+  0x1073FB138  FSUB S0, S16, S3
+  0x1073FB13C  FABS S16, S1
+  0x1073FB140  MOV W8, #0x322BCC77
+  0x1073FB148  FMOV S17, W8
+  0x1073FB14C  FCMP S16, S17
+  0x1073FB150  B.LS loc_1073FB19C
+  0x1073FB154  FCMP S1, #0.0
+  0x1073FB158  FCSEL S6, S7, S6, GT
+  0x1073FB15C  FSUB S6, S6, S2
+  0x1073FB160  FDIV S6, S6, S1
+  0x1073FB164  FABS S7, S0
+  0x1073FB168  MOV W8, #0x322BCC77
+  0x1073FB170  FMOV S16, W8
+  0x1073FB174  FCMP S7, S16
+  0x1073FB178  B.HI loc_1073FB1BC
+  0x1073FB17C  MOV W8, #0x7F7FFFFF
+  0x1073FB180  FMOV S4, W8
+  0x1073FB184  B loc_1073FB1CC
+  0x1073FB188  MOV W8, #1
+  0x1073FB18C  STRB W8, [X19]
+  0x1073FB190  LDP X29, X30, [SP,#0x10+var_s0]
+  0x1073FB194  LDP X20, X19, [SP+0x10+var_10],#0x20
+  0x1073FB198  RET
+  0x1073FB19C  MOV W8, #0x7F7FFFFF
+  0x1073FB1A0  FMOV S6, W8
+  0x1073FB1A4  FABS S7, S0
+  0x1073FB1A8  MOV W8, #0x322BCC77
+  0x1073FB1B0  FMOV S16, W8
+  0x1073FB1B4  FCMP S7, S16
+  0x1073FB1B8  B.LS loc_1073FB17C
+  0x1073FB1BC  FCMP S0, #0.0
+  0x1073FB1C0  FCSEL S4, S5, S4, GT
+  0x1073FB1C4  FSUB S4, S4, S3
+  0x1073FB1C8  FDIV S4, S4, S0
+  0x1073FB1CC  FCMP S6, S4
+  0x1073FB1D0  FCSEL S4, S6, S4, MI
+  0x1073FB1D4  FMUL S5, S1, S4
+  0x1073FB1D8  FADD S2, S2, S5
+  0x1073FB1DC  STR S2, [X1]
+  0x1073FB1E0  FMUL S2, S0, S4
+  0x1073FB1E4  FADD S2, S3, S2
+  0x1073FB1E8  STR S2, [X2]
+  0x1073FB1EC  BL HYP_CalcRectIndicator_ComputeAngleRadians
+  0x1073FB1F0  MOV W8, #0
+  0x1073FB1F4  MOV W9, #0x42652EE0
+  0x1073FB1FC  FMOV S1, W9
+  0x1073FB200  FMUL S0, S0, S1
+  0x1073FB204  STR S0, [X20]
+  0x1073FB208  STRB W8, [X19]
+  0x1073FB20C  LDP X29, X30, [SP,#0x10+var_s0]
+  0x1073FB210  LDP X20, X19, [SP+0x10+var_10],#0x20
+  0x1073FB214  RET
+DIRECT_CODE_TARGETS=2
+  CALLEE 0x100FAE7B4 | CALLSITE=0x1073FB1EC | HYP_CalcRectIndicator_ComputeAngleRadians
+  CALLEE 0x1073FB0D8 | CALLSITE=0x1073FB184 | USPMapSystem_CalcRectIndicator
+HEX-RAYS
+// [SPMAP-RE-NAME] CONFIRMED
+// Evidence: Registered by exact name/function-pointer pair CalcRectIndicator.
+float __fastcall USPMapSystem_CalcRectIndicator(
+        _BYTE *a1,
+        float *a2,
+        float *a3,
+        float *a4,
+        float result,
+        float a6,
+        float a7,
+        float a8,
+        float a9,
+        float a10,
+        float a11,
+        float a12)
+{
+  float v14; // s1
+  float v15; // s5
+  float v16; // s6
+  float v17; // s7
+  float v18; // s4
+  float v19; // s5
+  float v24; // s1
+  float v25; // s0
+  float v26; // s6
+  float v27; // s4
+
+  v14 = (float)(a9 * a11) * 0.5;
+  v15 = (float)(a10 * a12) * 0.5;
+  v16 = a7 - v14;
+  v17 = a7 + v14;
+  v18 = a8 - v15;
+  v19 = a8 + v15;
+  *a2 = result;
+  *a3 = a6;
+  *a4 = 0.0;
+  if ( a6 <= v19 && result >= v16 && result <= v17 && a6 >= v18 )
+  {
+    *a1 = 1;
+    return result;
+  }
+  v24 = result - a7;
+  v25 = a6 - a8;
+  if ( fabsf(v24) > 0.00000001 )
+  {
+    if ( v24 > 0.0 )
+      v16 = v17;
+    v26 = (float)(v16 - a7) / v24;
+    if ( fabsf(v25) <= 0.00000001 )
+      goto LABEL_16;
+LABEL_18:
+    if ( v25 > 0.0 )
+      v18 = v19;
+    v27 = (float)(v18 - a8) / v25;
+    goto LABEL_21;
+  }
+  v26 = 3.4028e38;
+  if ( fabsf(v25) > 0.00000001 )
+    goto LABEL_18;
+LABEL_16:
+  v27 = 3.4028e38;
+LABEL_21:
+  if ( v26 < v27 )
+    v27 = v26;
+  *a2 = a7 + (float)(v24 * v27);
+  *a3 = a8 + (float)(v25 * v27);
+  result = HYP_CalcRectIndicator_ComputeAngleRadians() * 57.296;
+  *a4 = result;
+  *a1 = 0;
+  return result;
+}
+
+
+============================================================================================================================
+EXPLICIT CALLSITE CHECKS
+
+CHECK | the only known direct caller -> native CalcRectIndicator | owner=0x10615A338 target=0x1073FB0D8
+MATCHING_CALLSITES=1
+CALL_CONTEXT owner=0x10615A338 call=0x10615A71C radius=18
+     0x10615A6D4  CMP X22, #0
+     0x10615A6D8  ADD X8, SP, #0x60+var_58
+     0x10615A6DC  CSEL X1, X8, X22, EQ
+     0x10615A6E0  CMP X20, #0
+     0x10615A6E4  ADD X8, SP, #0x60+var_51
+     0x10615A6E8  CSEL X0, X8, X20, EQ
+     0x10615A6EC  LDR X8, [X19,#0x38]
+     0x10615A6F0  CMP X8, #0
+     0x10615A6F4  MOV X9, SP
+     0x10615A6F8  CSEL X3, X9, X8, EQ
+     0x10615A6FC  LDR X8, [X19,#0x20]
+     0x10615A700  CMP X8, #0
+     0x10615A704  CINC X8, X8, NE
+     0x10615A708  STR X8, [X19,#0x20]
+     0x10615A70C  LDP S1, S0, [SP,#0x60+var_38]
+     0x10615A710  LDP S3, S2, [SP,#0x60+var_40]
+     0x10615A714  LDP S5, S4, [SP,#0x60+var_48]
+     0x10615A718  LDP S7, S6, [SP,#0x60+var_50]
+  >> 0x10615A71C  BL USPMapSystem_CalcRectIndicator
+  0x10615A720  LDP X29, X30, [SP,#0x60+var_s0]
+     0x10615A724  LDP X20, X19, [SP,#0x60+var_10]
+     0x10615A728  LDP X22, X21, [SP,#0x60+var_20]
+     0x10615A72C  LDP X24, X23, [SP,#0x60+var_30]
+     0x10615A730  ADD SP, SP, #0x70 ; 'p'
+     0x10615A734  RET
+
+CHECK | native CalcRectIndicator -> angle helper | owner=0x1073FB0D8 target=0x100FAE7B4
+MATCHING_CALLSITES=1
+CALL_CONTEXT owner=0x1073FB0D8 call=0x1073FB1EC radius=18
+     0x1073FB1A0  FMOV S6, W8
+     0x1073FB1A4  FABS S7, S0
+     0x1073FB1A8  MOV W8, #0x322BCC77
+     0x1073FB1B0  FMOV S16, W8
+     0x1073FB1B4  FCMP S7, S16
+     0x1073FB1B8  B.LS loc_1073FB17C
+     0x1073FB1BC  FCMP S0, #0.0
+     0x1073FB1C0  FCSEL S4, S5, S4, GT
+     0x1073FB1C4  FSUB S4, S4, S3
+     0x1073FB1C8  FDIV S4, S4, S0
+     0x1073FB1CC  FCMP S6, S4
+     0x1073FB1D0  FCSEL S4, S6, S4, MI
+     0x1073FB1D4  FMUL S5, S1, S4
+     0x1073FB1D8  FADD S2, S2, S5
+     0x1073FB1DC  STR S2, [X1]
+     0x1073FB1E0  FMUL S2, S0, S4
+     0x1073FB1E4  FADD S2, S3, S2
+     0x1073FB1E8  STR S2, [X2]
+  >> 0x1073FB1EC  BL HYP_CalcRectIndicator_ComputeAngleRadians
+     0x1073FB1F0  MOV W8, #0
+     0x1073FB1F4  MOV W9, #0x42652EE0
+     0x1073FB1FC  FMOV S1, W9
+     0x1073FB200  FMUL S0, S0, S1
+     0x1073FB204  STR S0, [X20]
+     0x1073FB208  STRB W8, [X19]
+     0x1073FB20C  LDP X29, X30, [SP,#0x10+var_s0]
+     0x1073FB210  LDP X20, X19, [SP+0x10+var_10],#0x20
+     0x1073FB214  RET
+
+============================================================================================================================
+RELATED STRINGS AND XREFS
+
+STRING 0x10A0EE148 | XREFS=1 | UIPointerInteractionDelegate
+  XREF 0x10D05B478 | OWNER=<data> | __objc2_prot <0, aUipointerinter, UIPointerInteractionDelegate_$prots,\
+
+STRING 0x10A0F9AB2 | XREFS=2 | removePointer:fromPointerArray:
+  XREF 0x10A018684 | OWNER=_objc_msgSend$removePointer:fromPointerArray: | LDR X1, [X1,#selRef_removePointer_fromPointerArray_@PAGEOFF]; "removePointer:fromPointerArray:" ...
+  XREF 0x10CFEE730 | OWNER=<data> | DCQ sel_removePointer_fromPointerArray_
+
+STRING 0x10A0F9CC3 | XREFS=1 | T@"NSPointerArray",R,V_decoratorsPointerArray
+  XREF 0x10CFC2A50 | OWNER=<data> | __objc2_prop <sel_decoratorsPointerArray, aTNspointerarra>; @property (readonly) NSPointerArray *decoratorsPointerArray;
+
+STRING 0x10A107267 | XREFS=2 | pointerAtIndex:
+  XREF 0x10A013A24 | OWNER=_objc_msgSend$pointerAtIndex: | LDR X1, [X1,#selRef_pointerAtIndex@PAGEOFF]; "pointerAtIndex:" ...
+  XREF 0x10CFED418 | OWNER=<data> | DCQ sel_pointerAtIndex_
+
+STRING 0x10A107BA4 | XREFS=1 | T@"NSPointerArray",&,N
+  XREF 0x10CFB7340 | OWNER=<data> | __objc2_prop <sel_apmStack, aTNspointerarra_0>; @property (retain, nonatomic) NSPointerArray *apmStack;
+
+STRING 0x10A115F18 | XREFS=1 | TQ,R,N,V_instructionPointer
+  XREF 0x10CFC4A50 | OWNER=<data> | __objc2_prop <sel_instructionPointer, aTqRNVInstructi>; @property (readonly, nonatomic) unsigned __int64 instructionPointer;
+
+STRING 0x10A11DAAE | XREFS=1 | _decoratorsPointerArray
+  XREF 0x10CFC29E8 | OWNER=<data> | __objc2_ivar <_OBJC_IVAR_$_GTMSessionFetcherService._decoratorsPointerArray,\; NSPointerArray *_decoratorsPointerArray;
+
+STRING 0x10A12086E | XREFS=1 | _instructionPointer
+  XREF 0x10CFC4A08 | OWNER=<data> | __objc2_ivar <_OBJC_IVAR_$_PLCrashReportStackFrameInfo.instructionPointer,\; unsigned __int64 _instructionPointer;
+
+STRING 0x10A1293A6 | XREFS=2 | addPointer:
+  XREF 0x109FE45A4 | OWNER=_objc_msgSend$addPointer: | LDR X1, [X1,#selRef_addPointer@PAGEOFF]; "addPointer:" ...
+  XREF 0x10CFE16E8 | OWNER=<data> | DCQ sel_addPointer
+
+STRING 0x10A12CB41 | XREFS=1 | arrowHeight
+  XREF 0x10CF968A8 | OWNER=<data> | __objc2_ivar <_OBJC_IVAR_$_FBSDKTooltipView.arrowHeight, aArrowheight,\
+
+STRING 0x10A12CB50 | XREFS=1 | arrowMidpoint
+  XREF 0x10CF96828 | OWNER=<data> | __objc2_ivar <_OBJC_IVAR_$_FBSDKTooltipView.arrowMidpoint, \
+
+STRING 0x10A138133 | XREFS=2 | decoratorsPointerArray
+  XREF 0x10CFC2A50 | OWNER=<data> | __objc2_prop <sel_decoratorsPointerArray, aTNspointerarra>; @property (readonly) NSPointerArray *decoratorsPointerArray;
+
+STRING 0x10A145514 | XREFS=2 | hashWithPointer:
+  XREF 0x109FFEA04 | OWNER=+[FBSDKMath hashWithInteger:]_0 | LDR X1, [X1,#selRef_hashWithPointer@PAGEOFF]; "hashWithPointer:" ...
+
+STRING 0x10A145765 | XREFS=2 | hiddenPointerStyle
+  XREF 0x100BA3DD4 | OWNER=-[SDL_uikitview pointerInteraction:styleForRegion:] | LDR X1, [X8,#selRef_hiddenPointerStyle@PAGEOFF]; "hiddenPointerStyle" ...
+
+STRING 0x10A14A505 | XREFS=2 | initWithInstructionPointer:symbolInfo:
+  XREF 0x10A0029C4 | OWNER=_objc_msgSend$initWithInstructionPointer_symbolInfo: | LDR X1, [X1,#selRef_initWithInstructionPointer_symbolInfo:PAGEOFF]; "initWithInstructionPointer_symbolInfo:" ...
+
+STRING 0x10A14E9EC | XREFS=3 | instructionPointer
+  XREF 0x10A005844 | OWNER=_objc_msgSend$instructionPointer | LDR X1, [X1,#selRef_instructionPointer@PAGEOFF]; "instructionPointer" ...
+
+STRING 0x10A15BFB9 | XREFS=1 | pointerInteraction:regionForRequest:defaultRegion:
+  XREF 0x10CFFC4E8 | OWNER=<data> | DCQ sel_pointerInteraction_regionForRequest_defaultRegion_
+
+STRING 0x10A15BFEC | XREFS=1 | pointerInteraction:styleForRegion:
+  XREF 0x10CFFC4F0 | OWNER=<data> | DCQ sel_pointerInteraction_styleForRegion_
+
+STRING 0x10A15C00F | XREFS=1 | pointerInteraction:willEnterRegion:animator:
+  XREF 0x10CFFDCA0 | OWNER=<data> | DCQ sel_pointerInteraction_willEnterRegion_animator_
+
+STRING 0x10A15C03C | XREFS=1 | pointerInteraction:willExitRegion:animator:
+  XREF 0x10CFFDCA8 | OWNER=<data> | DCQ sel_pointerInteraction_willExitRegion_animator_
+
+STRING 0x10A15C068 | XREFS=4 | pointerValue
+  XREF 0x100C2727C | OWNER=-[APMGPBDescriptor containingType] | LDR X1, [X8,#selRef_pointerValue@PAGEOFF]; "pointerValue" ...
+  XREF 0x100C28650 | OWNER=-[APMGPBFieldDescriptor textFormatName] | LDR X1, [X8,#selRef_pointerValue@PAGEOFF]; "pointerValue" ...
+  XREF 0x10A013A44 | OWNER=_objc_msgSend$pointerValue | LDR X1, [X1,#selRef_pointerValue@PAGEOFF]; "pointerValue" ...
+
+STRING 0x10A15CBE8 | XREFS=1 | prefersPointerLocked
+  XREF 0x10CFFC518 | OWNER=<data> | DCQ sel_prefersPointerLocked
+
+STRING 0x10A15CF5F | XREFS=1 | presentInView:withArrowPosition:direction:
+  XREF 0x10CFFAEF8 | OWNER=<data> | DCQ sel_presentInView_withArrowPosition_direction
+
+STRING 0x10A1615A4 | XREFS=2 | removePointerAtIndex:
+  XREF 0x10A0186A4 | OWNER=_objc_msgSend$removePointerAtIndex: | LDR X1, [X1,#selRef_removePointerAtIndex@PAGEOFF]; "removePointerAtIndex:" ...
+
+STRING 0x10A172EAC | XREFS=1 | setNeedsUpdateOfPrefersPointerLocked
+  XREF 0x10CFDDFC8 | OWNER=<data> | DCQ sel_setNeedsUpdateOfPrefersPointerLocked
+
+STRING 0x10A183C51 | XREFS=2 | uploadFetcherPointerArrayForBackgroundSessions
+  XREF 0x10A036604 | OWNER=_objc_msgSend$uploadFetcherPointerArrayForBackgroundSessions | LDR X1, [X1,#selRef_uploadFetcherPointerArrayForBackgroundSessions@PAGEOFF]; "uploadFetcherPointerArrayForBackgroundSessions" ...
+
+STRING 0x10A1855EA | XREFS=4 | valueWithPointer:
+  XREF 0x100C270BC | OWNER=-[APMGPBDescriptor setupExtraTextInfo:] | LDR X8, [X8,#selRef_valueWithPointer:PAGEOFF]; "valueWithPointer:" ...
+
+STRING 0x10A185DE1 | XREFS=2 | weakObjectsPointerArray
+  XREF 0x10A038244 | OWNER=_objc_msgSend$weakObjectsPointerArray | LDR X1, [X1,#selRef_weakObjectsPointerArray_@PAGEOFF]; "weakObjectsPointerArray" ...
+
+STRING 0x10A197A8F | XREFS=1 | null_pointer
+  XREF 0x1000DAF58 | OWNER=sub_1000DACB8 | ADRL X2, aNullPointer; "null_pointer"
+
+STRING 0x10A197BAB | XREFS=1 | stack_pointer
+  XREF 0x1000D9764 | OWNER=sub_1000D92C4 | ADRL X1, aStackPointer; "stack_pointer"
+
+STRING 0x10A19B9A7 | XREFS=1 | Attempted to dereference null pointer.
+  XREF 0x10CEEAA50 | OWNER=<data> | __CFString <___CFConstantStringClassReference, 0x7C8, aAttemptedToDer,\; "Attempted to dereference null pointer."
+
+STRING 0x10A19B9CE | XREFS=1 | Attempted to dereference garbage pointer %p.
+  XREF 0x10CEEAA70 | OWNER=<data> | __CFString <___CFConstantStringClassReference, 0x7C8, \; "Attempted to dereference garbage pointer %p."
+
+STRING 0x10A19EA99 | XREFS=1 | backArrow@2x
+  XREF 0x10CEEF090 | OWNER=<data> | __CFString <___CFConstantStringClassReference, 0x7C8, aBackarrow2x, \; "backArrow@2x"
+
+STRING 0x10A1A10F1 | XREFS=1 | upArrow@2x
+  XREF 0x10CEF2770 | OWNER=<data> | __CFString <___CFConstantStringClassReference, 0x7C8, aUparrow2x, 0xA>; "upArrow@2x"
+
+STRING 0x10A1A10FC | XREFS=1 | downArrow@2x
+  XREF 0x10CEF2790 | OWNER=<data> | __CFConstantStringClassReference, 0x7C8, aDownarrow2x, \; "downArrow@2x"
+
+STRING 0x10A1C1759 | XREFS=1 | lockPointer
+  XREF 0x10CFA4C28 | OWNER=<data> | DCQ aLockpointer
+
+STRING 0x10A1C2CD9 | XREFS=1 | RepToPointer
+  XREF 0x1004A63CC | OWNER=sub_1004A63AC | ADRL X0, aReptopointer; "RepToPointer"
+
+STRING 0x10A1C6C9D | XREFS=1 | <ERROR> Unable to initialize the array. Array pointer is NULL
+  XREF 0x1004DCDEC | OWNER=sub_1004DCDD0 | ADRL X0, aErrorUnableToI; "<ERROR> Unable to initialize the array."...
+
+STRING 0x10A1C6D1B | XREFS=1 | <ERROR> Unable to set bool. Destination pointer is NULL
+  XREF 0x1004DCEA8 | OWNER=sub_1004DCE88 | ADRL X0, aErrorUnableToS_0; "<ERROR> Unable to set bool. Destination"...
+
+STRING 0x10A1C6D54 | XREFS=1 | <ERROR> Unable to set uint32. Destination pointer is NULL
+  XREF 0x1004DCF20 | OWNER=sub_1004DCF00 | ADRL X0, aErrorUnableToS_1; "<ERROR> Unable to set uint32. Destinati"...
+
+STRING 0x10A1C6D8F | XREFS=1 | <ERROR> Unable to set uint64. Destination pointer is NULL
+  XREF 0x1004DCF94 | OWNER=sub_1004DCF74 | ADRL X0, aErrorUnableToS_2; "<ERROR> Unable to set uint64. Destinati"...
+
+STRING 0x10A1C6DCA | XREFS=1 | <ERROR> Unable to set float. Destination pointer is NULL
+  XREF 0x1004DD008 | OWNER=sub_1004DCFE8 | ADRL X0, aErrorUnableToS_3 | "<ERROR> Unable to set float. Destination pointer is NULL"
+
+STRING 0x10A1C6E04 | XREFS=1 | <ERROR> Unable to set double. Destination pointer is NULL
+  XREF 0x1004DD07C | OWNER=sub_1004DD05C | ADRL X0, aErrorUnableToS_4 | "<ERROR> Unable to set double. Destinati"...
+
+STRING 0x10A1C932C | XREFS=1 | align_pointer
+  XREF 0x1004F7228 | OWNER=sub_1004F6CC0 | ADRL X0, aAlignPointer; "align_pointer"
+
+STRING 0x10A1C9A9C | XREFS=1 | FILE pointer
+  XREF 0x10B5DB130 | OWNER=<data> | DCQ aFilepointer
+
+STRING 0x10A1D306D | XREFS=1 | bad arena pointer in AddToFreelist()
+  XREF 0x10054B340 | OWNER=sub_10054B334 | ADRL X8, aBadArenaPointer; "bad arena pointer in AddToFreelist()"
+
+STRING 0x10A1D327B | XREFS=1 | bad arena pointer in Next()
+  XREF 0x100539A94 | OWNER=sub_100539650 | ADRL X8, aBadArenaPointer_0; "bad arena pointer in Next()"
+
+STRING 0x10A1E6F9A | XREFS=1 | <ERROR> Unable to initialize the array. Array pointer is NULL
+  XREF 0x1005FDBC8 | OWNER=_nano_init_array_info | ADRL X0, aErrorUnableToI_0 | "<ERROR> Unable to initialize the array."...
+
+STRING 0x10A1E7016 | XREFS=1 | <ERROR> Unable to set bool. Destination pointer is NULL
+  XREF 0x1005FDC50 | OWNER=_nano_set_bool | ADRL X0, aErrorUnableToS_6 | "<ERROR> Unable to set bool. Destination pointer is NULL"
+
+STRING 0x10A1E704E | XREFS=1 | <ERROR> Unable to set uint32. Destination pointer is NULL
+  XREF 0x1005FDC9C | OWNER=_nano_set_uint32 | ADRL X0, aErrorUnableToS_7 | "<ERROR> Unable to set uint32. Destination pointer is NULL"
+
+STRING 0x10A1E7088 | XREFS=1 | <ERROR> Unable to set uint64. Destination pointer is NULL
+  XREF 0x1005FDCE4 | OWNER=_nano_set_uint64 | ADRL X0, aErrorUnableToS_8 | "<ERROR> Unable to set uint64. Destination pointer is NULL"
+
+STRING 0x10A1E70C2 | XREFS=1 | <ERROR> Unable to set float. Destination pointer is NULL
+  XREF 0x1005FDD34 | OWNER=_nano_set_float | ADRL X0, aErrorUnableToS_9 | "<ERROR> Unable to set float. Destination pointer is NULL"
+
+STRING 0x10A1E70FB | XREFS=1 | <ERROR> Unable to set double. Destination pointer is NULL
+  XREF 0x1005FDD84 | OWNER=_nano_set_double | ADRL X0, aErrorUnableToS_10 | "<ERROR> Unable to set double. Destination pointer is NULL"
+
+STRING 0x10A1F6566 | XREFS=2 | day-format-except-narrow
+  XREF 0x10077E968 | OWNER=sub_10077DB6C | ADRL X19, aDayFormatExcept; "day-format-except-narrow"
+  XREF 0x10B5B25E0 | OWNER=<data> | DCQ aDayFormatExcept
+
+STRING 0x10A1F657F | XREFS=2 | day-narrow
+  XREF 0x10077E978 | OWNER=sub_10077DB6C | ADRL X22, aDayNarrow; "day-narrow"
+
+STRING 0x10A1F658A | XREFS=2 | day-standalone-except-narrow
+  XREF 0x10077EA08 | OWNER=sub_10077DB6C | ADRL X1, aDayStandaloneExcept; "day-standalone-except-narrow"
+
+STRING 0x10A1F65B9 | XREFS=2 | era-narrow
+  XREF 0x10077EA50 | OWNER=sub_10077DB6C | ADRL X1, aEraNarrow; "era-narrow"
+
+STRING 0x10A1F65E1 | XREFS=2 | month-format-except-narrow
+  XREF 0x10077EAB0 | OWNER=sub_10077DB6C | ADRL X1, aMonthFormatExcept; "month-format-except-narrow"
+
+STRING 0x10A1F65FC | XREFS=2 | month-narrow
+  XREF 0x10077EAB0 | OWNER=sub_10077DB6C | ADRL X1, aMonthNarrow; "month-narrow"
+
+STRING 0x10A1F6609 | XREFS=2 | month-standalone-except-narrow
+  XREF 0x10077EAC8 | OWNER=sub_10077DB6C | ADRL X1, aMonthStandaloneExcept; "month-standalone-except-narrow"
+
+STRING 0x10A1F6712 | XREFS=1 | -narrow
+  XREF 0x10078FD08 | OWNER=sub_10078FCBC | ADRL X0, aNarrow; "-narrow"
+
+STRING 0x10A1F7E9E | XREFS=2 | Narrow
+  XREF 0x10082C728 | OWNER=sub_10082C4EC | ADRL X1, aNarrow_0; "Narrow"
+
+STRING 0x10A1FF8FB | XREFS=1 | pointer-type argument is NULL
+  XREF 0x10B5CF2B8 | OWNER=<data> | DCQ aPointerTypeArg
+
+STRING 0x10A21FC18 | XREFS=1 | invalid null pkcs12 pointer
+  XREF 0x10B5F3730 | OWNER=<data> | DCQ aInvalidNullPkcs
+
+STRING 0x10A220048 | XREFS=2 | invalid null pointer
+  XREF 0x10B5F3B00 | OWNER=<data> | DCQ aInvalidNullPointer
+  XREF 0x10B5F62A8 | OWNER=<data> | DCQ aInvalidNullPointer
+
+STRING 0x10A2269FB | XREFS=1 | E08062600H:Pointer was NULL.
+  XREF 0x100D958C8 | OWNER=sub_100D95894 | ADRL X1, aE08062600hPointer; "E08062600H:Pointer was NULL."
+
+STRING 0x10A226A18 | XREFS=1 | E08021402H:Bad pointer was appointed.
+  XREF 0x100D958BC | OWNER=sub_100D95894 | ADRL X1, aE08021402hBadPointer; "E08021402H:Bad pointer was appointed."
+
+STRING 0x10A2284A6 | XREFS=1 | W2008072100:CHeap::Pointer is NULL.
+  XREF 0x100DAA4DC | OWNER=_criCHeap_CreateWithCntrlErr | ADRL X1, aW2008072100Heap; "W2008072100:CHeap::Pointer is NULL."
+
+STRING 0x10A23C057 | XREFS=13 | : NULL pointer is passed.
+  XREF 0x100E6E450 | OWNER=_SJMEM_Destroy | ADRL X2, aNullPointerIsPassed; " : NULL pointer is passed."
+  XREF 0x100E6E51C | OWNER=_SJMEM_GetUuid | ADRL X2, aNullPointerIsPassed; " : NULL pointer is passed."
+  XREF 0x100E6E66C | OWNER=_SJMEM_GetChunk | ADRL X2, aNullPointerIsPassed; " : NULL pointer is passed."
+
+STRING 0x10A23CD65 | XREFS=1 | E10052103M:NULL pointer is passed from the MetaWorkCallback by app.
+  XREF 0x100E75C94 | OWNER=_criMvPly_DecodeHeader | ADRL X1, aE10052103mNull; "E10052103M:NULL pointer is passed from the MetaWorkCallback by app."
+
+STRING 0x10A23CDBE | XREFS=1 | E10052104M:NULL pointer is passed from the MetaWorkCallback by app.
+  XREF 0x100E75CDC | OWNER=_criMvPly_DecodeHeader | ADRL X1, aE10052104mNull; "E10052104M:NULL pointer is passed from the MetaWorkCallback by app."
+
+STRING 0x10A23D3D4 | XREFS=1 | E11120202M:Failed criVdec_ReleaseFramePointer().
+  XREF 0x100E7E270 | OWNER=_criVmpv_ReleaseFramePointer | ADRL X1, aE11120202mFail; "E11120202M:Failed criVdec_ReleaseFramePointer()"
+
+STRING 0x10A23DB5F | XREFS=1 | E2018041315M:Failed criVdec_ReleaseFramePointer().
+  XREF 0x100E7FD3C | OWNER=sub_100E7FD0C | ADRL X1, aE2018041315mFail; "E2018041315M:Failed criVdec_ReleaseFramePointer()"
+
+STRING 0x10A23F3C7 | XREFS=1 | E2024080937M:Failed criVdec_ReleaseFramePointer().
+  XREF 0x100EB6AEC | OWNER=sub_100EB6ABC | ADRL X1, aE2024080937mFail; "E2024080937M:Failed criVdec_ReleaseFramePointer()"
+
+STRING 0x10A244B26 | XREFS=1 | Pointer
+  XREF 0x101183160 | OWNER=HYP_NameRegistry_Init | ADRL X1, aPointer; "Pointer"
+
+STRING 0x10A24613D | XREFS=1 | StrongObjectPointer
+  XREF 0x10B61F640 | OWNER=<data> | DCQ aStrongObjectPointer
+
+STRING 0x10A246151 | XREFS=1 | SoftObjectPointer
+  XREF 0x10B61F680 | OWNER=<data> | DCQ aSoftObjectPointer
+
+STRING 0x10A246163 | XREFS=1 | WeakObjectPointer
+  XREF 0x10B61F700 | OWNER=<data> | DCQ aWeakObjectPointer
+
+STRING 0x10A24BAB8 | XREFS=1 | ETouchIndex::CursorPointerIndex
+  XREF 0x10B64BB90 | OWNER=<data> | DCQ aETouchIndexCursorPointerIndex
+
+STRING 0x10A24DDD0 | XREFS=12 | PointerEvent
+  XREF 0x10B653780 | OWNER=<data> | DCQ aPointerEvent
+  XREF 0x10B88D848 | OWNER=<data> | DCQ aPointerEvent
+  XREF 0x10B88D8D0 | OWNER=<data> | DCQ aPointerEvent
+  XREF 0x10B88D958 | OWNER=<data> | DCQ aPointerEvent
+  XREF 0x10B8921E8 | OWNER=<data> | DCQ aPointerEvent
+  XREF 0x10B8922F8 | OWNER=<data> | DCQ aPointerEvent
+  XREF 0x10B892410 | OWNER=<data> | DCQ aPointerEvent
+  XREF 0x10B8924E8 | OWNER=<data> | DCQ aPointerEvent
+  XREF 0x10B8925F8 | OWNER=<data> | DCQ aPointerEvent
+  XREF 0x10B892758 | OWNER=<data> | DCQ aPointerEvent
+  XREF 0x10B898B88 | OWNER=<data> | DCQ aPointerEvent
+  XREF 0x10BFD9CB0 | OWNER=<data> | DCQ aPointerEvent
+
+STRING_SUMMARY hits=80 listed_xrefs=130
+
+FINAL SUMMARY
+-------------
+Targets requested=3
+The report includes one guarded HYP_ name/comment delta; no executable code is modified.
+END OF PROBE
