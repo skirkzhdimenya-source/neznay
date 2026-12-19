@@ -50,9 +50,8 @@ def segment_info(ea):
     if seg is None:
         return "SEG=<none>"
     name = idc.get_segm_name(ea) or "?"
-    cls = idc.get_segm_class(ea) or "?"
-    return "SEG=%s CLASS=%s RANGE=0x%X-0x%X" % (
-        name, cls, seg.start_ea, seg.end_ea
+    return "SEG=%s RANGE=0x%X-0x%X" % (
+        name, seg.start_ea, seg.end_ea
     )
 
 def owner(ea):
@@ -134,11 +133,9 @@ def main():
         if seg is None:
             continue
         name = idc.get_segm_name(seg_ea) or "?"
-        cls = idc.get_segm_class(seg_ea) or "?"
-        if cls.lower() in ("code", "data") or "text" in name.lower() or "const" in name.lower():
-            add("0x%X-0x%X | %s | %s" % (
-                seg.start_ea, seg.end_ea, name, cls
-            ))
+        add("0x%X-0x%X | %s" % (
+            seg.start_ea, seg.end_ea, name
+        ))
     add("")
 
     string_records = []
