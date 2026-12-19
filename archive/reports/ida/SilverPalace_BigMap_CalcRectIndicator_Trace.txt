@@ -1,0 +1,719 @@
+SILVER PALACE BIGMAP RECTANGLE INDICATOR TRACE
+==============================================
+Database=SilverPalaceClient
+ImageBase=0x100000000
+READ_ONLY: no renames, patches, IDB writes, process attachment, live-memory reads, or game writes.
+Existing IDA names/comments are reused; the target is already named USPMapSystem_CalcRectIndicator.
+
+========================================================================================================================
+FUNCTION 0x1073FB0D8-0x1073FB218 | USPMapSystem_CalcRectIndicator
+REQUESTED_EA=0x1073FB0D8
+LABEL=USPMapSystem_CalcRectIndicator — exact native indicator calculation
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=<no type info>
+FUNCTION_COMMENT=[SPMAP-RE-NAME] CONFIRMED Evidence: Registered by exact name/function-pointer pair CalcRectIndicator.
+DIRECT_CALLERS=1
+  CALLER 0x10615A338 | at 0x10615A71C | sub_10615A338 | BL USPMapSystem_CalcRectIndicator
+  CALL_CONTEXT owner=0x10615A338 call=0x10615A71C
+       0x10615A708  STR X8, [X19,#0x20]
+       0x10615A70C  LDP S1, S0, [SP,#0x60+var_38]
+       0x10615A710  LDP S3, S2, [SP,#0x60+var_40]
+       0x10615A714  LDP S5, S4, [SP,#0x60+var_48]
+       0x10615A718  LDP S7, S6, [SP,#0x60+var_50]
+    >> 0x10615A71C  BL USPMapSystem_CalcRectIndicator
+       0x10615A720  LDP X29, X30, [SP,#0x60+var_s0]
+       0x10615A724  LDP X20, X19, [SP,#0x60+var_10]
+       0x10615A728  LDP X22, X21, [SP,#0x60+var_20]
+       0x10615A72C  LDP X24, X23, [SP,#0x60+var_30]
+       0x10615A730  ADD SP, SP, #0x70 ; 'p'
+DATA_REFS_TO_FUNCTION=1
+  DATA_REF 0x107419DFC | owner=USPMapSystem_RegisterLuaType | ADRL X2, USPMapSystem_CalcRectIndicator
+DISASSEMBLY
+  0x1073FB0D8  STP X20, X19, [SP,#-0x10+var_10]!
+  0x1073FB0DC  STP X29, X30, [SP,#0x10+var_s0]
+  0x1073FB0E0  ADD X29, SP, #0x10
+  0x1073FB0E4  MOV X19, X0
+  0x1073FB0E8  MOV V16.16B, V1.16B
+  0x1073FB0EC  FMUL S1, S4, S6
+  0x1073FB0F0  FMOV S4, #0.5
+  0x1073FB0F4  FMUL S1, S1, S4
+  0x1073FB0F8  FMUL S5, S5, S7
+  0x1073FB0FC  FMUL S5, S5, S4
+  0x1073FB100  FSUB S6, S2, S1
+  0x1073FB104  FADD S7, S2, S1
+  0x1073FB108  FSUB S4, S3, S5
+  0x1073FB10C  FADD S5, S3, S5
+  0x1073FB110  STR S0, [X1]
+  0x1073FB114  STR S16, [X2]
+  0x1073FB118  STR WZR, [X3]
+  0x1073FB11C  FCMP S16, S5
+  0x1073FB120  FCCMP S0, S6, #8, LS
+  0x1073FB124  FCCMP S0, S7, #2, GE
+  0x1073FB128  FCCMP S16, S4, #8, LS
+  0x1073FB12C  B.GE loc_1073FB188
+  0x1073FB130  MOV X20, X3
+  0x1073FB134  FSUB S1, S0, S2
+  0x1073FB138  FSUB S0, S16, S3
+  0x1073FB13C  FABS S16, S1
+  0x1073FB140  MOV W8, #0x322BCC77
+  0x1073FB148  FMOV S17, W8
+  0x1073FB14C  FCMP S16, S17
+  0x1073FB150  B.LS loc_1073FB19C
+  0x1073FB154  FCMP S1, #0.0
+  0x1073FB158  FCSEL S6, S7, S6, GT
+  0x1073FB15C  FSUB S6, S6, S2
+  0x1073FB160  FDIV S6, S6, S1
+  0x1073FB164  FABS S7, S0
+  0x1073FB168  MOV W8, #0x322BCC77
+  0x1073FB170  FMOV S16, W8
+  0x1073FB174  FCMP S7, S16
+  0x1073FB178  B.HI loc_1073FB1BC
+  0x1073FB17C  MOV W8, #0x7F7FFFFF
+  0x1073FB180  FMOV S4, W8
+  0x1073FB184  B loc_1073FB1CC
+  0x1073FB188  MOV W8, #1
+  0x1073FB18C  STRB W8, [X19]
+  0x1073FB190  LDP X29, X30, [SP,#0x10+var_s0]
+  0x1073FB194  LDP X20, X19, [SP+0x10+var_10],#0x20
+  0x1073FB198  RET
+  0x1073FB19C  MOV W8, #0x7F7FFFFF
+  0x1073FB1A0  FMOV S6, W8
+  0x1073FB1A4  FABS S7, S0
+  0x1073FB1A8  MOV W8, #0x322BCC77
+  0x1073FB1B0  FMOV S16, W8
+  0x1073FB1B4  FCMP S7, S16
+  0x1073FB1B8  B.LS loc_1073FB17C
+  0x1073FB1BC  FCMP S0, #0.0
+  0x1073FB1C0  FCSEL S4, S5, S4, GT
+  0x1073FB1C4  FSUB S4, S4, S3
+  0x1073FB1C8  FDIV S4, S4, S0
+  0x1073FB1CC  FCMP S6, S4
+  0x1073FB1D0  FCSEL S4, S6, S4, MI
+  0x1073FB1D4  FMUL S5, S1, S4
+  0x1073FB1D8  FADD S2, S2, S5
+  0x1073FB1DC  STR S2, [X1]
+  0x1073FB1E0  FMUL S2, S0, S4
+  0x1073FB1E4  FADD S2, S3, S2
+  0x1073FB1E8  STR S2, [X2]
+  0x1073FB1EC  BL sub_100FAE7B4
+  0x1073FB1F0  MOV W8, #0
+  0x1073FB1F4  MOV W9, #0x42652EE0
+  0x1073FB1FC  FMOV S1, W9
+  0x1073FB200  FMUL S0, S0, S1
+  0x1073FB204  STR S0, [X20]
+  0x1073FB208  STRB W8, [X19]
+  0x1073FB20C  LDP X29, X30, [SP,#0x10+var_s0]
+  0x1073FB210  LDP X20, X19, [SP+0x10+var_10],#0x20
+  0x1073FB214  RET
+DIRECT_CODE_TARGETS=2
+  TARGET 0x100FAE7B4 | callsite=0x1073FB1EC | sub_100FAE7B4
+  TARGET 0x1073FB0D8 | callsite=0x1073FB184 | USPMapSystem_CalcRectIndicator
+HEX-RAYS
+// [SPMAP-RE-NAME] CONFIRMED
+// Evidence: Registered by exact name/function-pointer pair CalcRectIndicator.
+float __fastcall USPMapSystem_CalcRectIndicator(
+        _BYTE *a1,
+        float *a2,
+        float *a3,
+        float *a4,
+        float result,
+        float a6,
+        float a7,
+        float a8,
+        float a9,
+        float a10,
+        float a11,
+        float a12)
+{
+  float v14; // s1
+  float v15; // s5
+  float v16; // s6
+  float v17; // s7
+  float v18; // s4
+  float v19; // s5
+  float v24; // s1
+  float v25; // s0
+  float v26; // s6
+  float v27; // s4
+
+  v14 = (float)(a9 * a11) * 0.5;
+  v15 = (float)(a10 * a12) * 0.5;
+  v16 = a7 - v14;
+  v17 = a7 + v14;
+  v18 = a8 - v15;
+  v19 = a8 + v15;
+  *a2 = result;
+  *a3 = a6;
+  *a4 = 0.0;
+  if ( a6 <= v19 && result >= v16 && result <= v17 && a6 >= v18 )
+  {
+    *a1 = 1;
+    return result;
+  }
+  v24 = result - a7;
+  v25 = a6 - a8;
+  if ( fabsf(v24) > 0.00000001 )
+  {
+    if ( v24 > 0.0 )
+      v16 = v17;
+    v26 = (float)(v16 - a7) / v24;
+    if ( fabsf(v25) <= 0.00000001 )
+      goto LABEL_16;
+LABEL_18:
+    if ( v25 > 0.0 )
+      v18 = v19;
+    v27 = (float)(v18 - a8) / v25;
+    goto LABEL_21;
+  }
+  v26 = 3.4028e38;
+  if ( fabsf(v25) > 0.00000001 )
+    goto LABEL_18;
+LABEL_16:
+  v27 = 3.4028e38;
+LABEL_21:
+  if ( v26 < v27 )
+    v27 = v26;
+  *a2 = a7 + (float)(v24 * v27);
+  *a3 = a8 + (float)(v25 * v27);
+  result = sub_100FAE7B4() * 57.296;
+  *a4 = result;
+  *a1 = 0;
+  return result;
+}
+
+
+========================================================================================================================
+FUNCTION 0x1073FA770-0x1073FA7CC | USPMapStatus_PosWorldToMap
+REQUESTED_EA=0x1073FA770
+LABEL=USPMapStatus_PosWorldToMap — coordinate input used by CalcRectIndicator wrapper
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=double __fastcall(double *, double *, double *, double, double)
+FUNCTION_COMMENT=[SPMAP-RE-NAME] CONFIRMED Evidence: Lua method registration and native body verified; performs world-position to map-position conversion.
+DIRECT_CALLERS=1
+  CALLER 0x106158FE4 | at 0x106159158 | USPMapStatus_Lua_PosWorldToMap | BL USPMapStatus_PosWorldToMap
+  CALL_CONTEXT owner=0x106158FE4 call=0x106159158
+       0x106159144  CMP X8, #0
+       0x106159148  CINC X8, X8, NE
+       0x10615914C  STR X8, [X20,#0x20]
+       0x106159150  LDP D1, D0, [SP,#0x40+var_30]
+       0x106159154  MOV X0, X19
+    >> 0x106159158  BL USPMapStatus_PosWorldToMap
+       0x10615915C  LDP X29, X30, [SP,#0x40+var_s0]
+       0x106159160  LDP X20, X19, [SP,#0x10+var_10]
+       0x106159164  LDP X22, X21, [SP,#0x20+var_20]
+       0x106159168  ADD SP, SP, #0x50 ; 'P'
+       0x10615916C  RET
+DATA_REFS_TO_FUNCTION=1
+  DATA_REF 0x1074140B4 | owner=USPMapStatus_RegisterLuaType | ADRL X2, USPMapStatus_PosWorldToMap
+DISASSEMBLY
+  0x1073FA770  LDP D2, D3, [X0,#0x68]
+  0x1073FA774  FSUB D0, D0, D2
+  0x1073FA778  FSUB D1, D1, D3
+  0x1073FA77C  LDP D2, D3, [X0,#0xB8]
+  0x1073FA780  FDIV D0, D0, D2
+  0x1073FA784  ADRL X8, xmmword_10D45AEF0
+  0x1073FA78C  FDIV D1, D1, D3
+  0x1073FA790  LDP D2, D3, [X8]
+  0x1073FA794  FADD D0, D0, D2
+  0x1073FA798  FADD D1, D1, D3
+  0x1073FA79C  LDP D2, D3, [X0,#0x48]
+  0x1073FA7A0  FSUB D0, D0, D2
+  0x1073FA7A4  FSUB D1, D1, D3
+  0x1073FA7A8  LDR D2, [X0,#0x80]
+  0x1073FA7AC  FMUL D0, D0, D2
+  0x1073FA7B0  FMUL D1, D1, D2
+  0x1073FA7B4  LDP D2, D3, [X0,#0x58]
+  0x1073FA7B8  FMUL D0, D0, D2
+  0x1073FA7BC  FMUL D1, D1, D3
+  0x1073FA7C0  STR D0, [X1]
+  0x1073FA7C4  STR D1, [X2]
+  0x1073FA7C8  RET
+DIRECT_CODE_TARGETS=0
+HEX-RAYS
+// [SPMAP-RE-NAME] CONFIRMED
+// Evidence: Lua method registration and native body verified; performs world-position to map-position conversion.
+double __fastcall USPMapStatus_PosWorldToMap(double *a1, double *a2, double *a3, double a4, double a5)
+{
+  double v5; // d2
+  double result; // d0
+  double v7; // d1
+
+  v5 = a1[16];
+  result = ((a4 - a1[13]) / a1[23] + *(double *)&xmmword_10D45AEF0 - a1[9]) * v5 * a1[11];
+  v7 = ((a5 - a1[14]) / a1[24] + *((double *)&xmmword_10D45AEF0 + 1) - a1[10]) * v5 * a1[12];
+  *a2 = result;
+  *a3 = v7;
+  return result;
+}
+
+
+========================================================================================================================
+FUNCTION 0x1073FAA78-0x1073FAA94 | USPMapStatus_GetCurMapFrameSize
+REQUESTED_EA=0x1073FAA78
+LABEL=USPMapStatus_GetCurMapFrameSize — map frame dimensions
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=double __fastcall(double *, double *, double *)
+FUNCTION_COMMENT=[SPMAP-RE-NAME] CONFIRMED Evidence: Previously traced function returns current map-frame dimensions.
+DIRECT_CALLERS=1
+  CALLER 0x106158A2C | at 0x106158B08 | sub_106158A2C | BL USPMapStatus_GetCurMapFrameSize
+CALL_CONTEXT owner=0x106158A2C call=0x106158B08
+       0x106158AF4  LDR X8, [X20,#0x20]
+       0x106158AF8  CMP X8, #0
+       0x106158AFC  CINC X8, X8, NE
+       0x106158B00  STR X8, [X20,#0x20]
+       0x106158B04  MOV X0, X19
+    >> 0x106158B08  BL USPMapStatus_GetCurMapFrameSize
+       0x106158B0C  LDP X29, X30, [SP,#0x30+var_s0]
+       0x106158B10  LDP X20, X19, [SP,#0x10+var_10]
+       0x106158B14  LDP X22, X21, [SP,#0x20+var_20]
+       0x106158B18  ADD SP, SP, #0x40 ; '@'
+       0x106158B1C  RET
+DATA_REFS_TO_FUNCTION=1
+  DATA_REF 0x1074142BC | owner=USPMapStatus_RegisterLuaType | ADRL X2, USPMapStatus_GetCurMapFrameSize
+DISASSEMBLY
+  0x1073FAA78  LDR D0, [X0,#0x80]
+  0x1073FAA7C  LDP D1, D2, [X0,#0x58]
+  0x1073FAA80  FMUL D1, D0, D1
+  0x1073FAA84  FMUL D0, D0, D2
+  0x1073FAA88  STR D1, [X1]
+  0x1073FAA8C  STR D0, [X2]
+  0x1073FAA90  RET
+DIRECT_CODE_TARGETS=0
+HEX-RAYS
+// [SPMAP-RE-NAME] CONFIRMED
+// Evidence: Previously traced function returns current map-frame dimensions.
+double __fastcall USPMapStatus_GetCurMapFrameSize(double *a1, double *a2, double *a3)
+{
+  double v3; // d0
+  double v4; // d1
+  double result; // d0
+
+  v3 = a1[16];
+  v4 = v3 * a1[11];
+  result = v3 * a1[12];
+  *a2 = v4;
+  *a3 = result;
+  return result;
+}
+
+
+========================================================================================================================
+FUNCTION 0x107419D4C-0x10741A1BC | USPMapSystem_RegisterLuaType
+REQUESTED_EA=0x107419D4C
+LABEL=USPMapSystem_RegisterLuaType — related Lua registration table; compare with CppMapSystem registration
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=__int64 *__fastcall(__int64 *)
+FUNCTION_COMMENT=[SPMAP-RE-NAME] CONFIRMED Evidence: Registers USPMapSystem methods using explicit Lua names and native function pointers.
+DIRECT_CALLERS=1
+  CALLER 0x10742D264 | at 0x10742D814 | InitFunc_73225 | BL USPMapSystem_RegisterLuaType
+DATA_REFS_TO_FUNCTION=0
+DISASSEMBLY
+  0x107419D4C  SUB SP, SP, #0x40
+  0x107419D50  STP X20, X19, [SP,#0x30+var_10]
+  0x107419D54  STP X29, X30, [SP,#0x30+var_s0]
+  0x107419D58  ADD X29, SP, #0x30
+  0x107419D5C  MOV X19, X0
+  0x107419D60  STR XZR, [X0]
+  0x107419D64  ADRL X1, aUspmapsystem; "USPMapSystem"
+  0x107419D6C  ADD X0, SP, #0x30+__p; int
+  0x107419D70  BL sub_100F83F30
+  0x107419D74  ADD X0, SP, #0x30+__p
+  0x107419D78  BL sub_104CB6A88
+  0x107419D7C  MOV X20, X0
+  0x107419D80  LDR X0, [SP,#0x30+__p]; __p
+  0x107419D84  CBZ X0, loc_107419D8C
+  0x107419D88  BL __ZdlPv_0; operator delete(void *)
+  0x107419D8C  CBNZ X20, loc_107419DEC
+  0x107419D90  MOV W0, #0x58 ; 'X'; __sz
+  0x107419D94  BL __Znwm; operator new(ulong)
+  0x107419D98  MOV X20, X0
+  0x107419D9C  ADRL X8, off_10BDCF170
+  0x107419DA4  STR X8, [X0],#8; int
+  0x107419DA8  ADRL X1, aUspmapsystem; "USPMapSystem"
+  0x107419DB0  BL sub_100F83F30
+  0x107419DB4  ADD X0, X20, #0x18; int
+  0x107419DB8  MOV X1, #0; __s
+  0x107419DBC  BL sub_100F83F30
+  0x107419DC0  MOVI V0.16B, #0
+  0x107419DC4  STUR Q0, [X20,#0x48]
+  0x107419DC8  STUR Q0, [X20,#0x38]
+  0x107419DCC  STUR Q0, [X20,#0x28]
+  0x107419DD0  ADRL X8, off_10C7922F0
+  0x107419DD8  STR X8, [X20]
+  0x107419DDC  STR X20, [X19]
+  0x107419DE0  MOV X0, X20
+  0x107419DE4  BL sub_104CB6854
+  0x107419DE8  LDR X20, [X19]
+  0x107419DEC  ADRL X1, aCalcrectindica; "CalcRectIndicator"
+  0x107419DF4  MOV X0, SP; int
+  0x107419DF8  BL sub_100F83F30
+  0x107419DFC  ADRL X2, USPMapSystem_CalcRectIndicator
+  0x107419E04  MOV X1, SP
+  0x107419E08  MOV X0, X20
+  0x107419E0C  BL sub_10741A1BC
+  0x107419E10  LDR X0, [SP,#0x30+var_30]; __p
+  0x107419E14  CBZ X0, loc_107419E1C
+  0x107419E18  BL __ZdlPv_0; operator delete(void *)
+  0x107419E1C  ADRL X1, aCreatemapstatu; "CreateMapStatus"
+  0x107419E24  MOV X0, SP; int
+  0x107419E28  BL sub_100F83F30
+  0x107419E2C  ADRL X2, USPMapSystem_CreateMapStatus
+  0x107419E34  MOV X1, SP
+  0x107419E38  MOV X0, X20
+  0x107419E3C  MOV X3, #0
+  0x107419E40  BL sub_10741A308
+  0x107419E44  LDR X0, [SP,#0x30+var_30]; __p
+  0x107419E48  CBZ X0, loc_107419E50
+  0x107419E4C  BL __ZdlPv_0; operator delete(void *)
+  0x107419E50  ADRL X1, aGetmapstatus; "GetMapStatus"
+  0x107419E58  MOV X0, SP; int
+  0x107419E5C  BL sub_100F83F30
+  0x107419E60  ADRL X2, USPMapSystem_GetMapStatus
+  0x107419E68  MOV X1, SP
+  0x107419E6C  MOV X0, X20
+  0x107419E70  MOV X3, #0
+  0x107419E74  BL sub_10741A444
+  0x107419E78  LDR X0, [SP,#0x30+var_30]; __p
+  0x107419E7C  CBZ X0, loc_107419E84
+  0x107419E80  BL __ZdlPv_0; operator delete(void *)
+  0x107419E84  ADRL X1, aDestroymapstat; "DestroyMapStatus"
+  0x107419E8C  MOV X0, SP; int
+  0x107419E90  BL sub_100F83F30
+  0x107419E94  ADRL X2, USPMapSystem_DestroyMapStatus
+  0x107419E9C  MOV X1, SP
+  0x107419EA0  MOV X0, X20
+  0x107419EA4  MOV X3, #0
+  0x107419EA8  BL sub_10741A580
+  0x107419EAC  LDR X0, [SP,#0x30+var_30]; __p
+  0x107419EB0  CBZ X0, loc_107419EB8
+  0x107419EB4  BL __ZdlPv_0; operator delete(void *)
+  0x107419EB8  ADRL X1, aCreatemapgrid; "CreateMapGrid"
+  0x107419EC0  MOV X0, SP; int
+  0x107419EC4  BL sub_100F83F30
+  0x107419EC8  ADRL X2, USPMapSystem_CreateMapGrid
+  0x107419ED0  MOV X1, SP
+  0x107419ED4  MOV X0, X20
+  0x107419ED8  MOV X3, #0
+  0x107419EDC  BL sub_10741A6BC
+  0x107419EE0  LDR X0, [SP,#0x30+var_30]; __p
+  0x107419EE4  CBZ X0, loc_107419EEC
+  0x107419EE8  BL __ZdlPv_0; operator delete(void *)
+  0x107419EEC  ADRL X1, aGetmapgrid; "GetMapGrid"
+  0x107419EF4  MOV X0, SP; int
+  0x107419EF8  BL sub_100F83F30
+  0x107419EFC  ADRL X2, USPMapSystem_GetMapGrid
+  0x107419F04  MOV X1, SP
+  0x107419F08  MOV X0, X20
+  0x107419F0C  MOV X3, #0
+  0x107419F10  BL sub_10741A7F8
+  0x107419F14  LDR X0, [SP,#0x30+var_30]; __p
+  0x107419F18  CBZ X0, loc_107419F20
+  0x107419F1C  BL __ZdlPv_0; operator delete(void *)
+  0x107419F20  ADRL X1, aDestroymapgrid; "DestroyMapGrid"
+  0x107419F28  MOV X0, SP; int
+  0x107419F2C  BL sub_100F83F30
+  0x107419F30  ADRL X2, USPMapSystem_DestroyMapGrid
+  0x107419F38  MOV X1, SP
+  0x107419F3C  MOV X0, X20
+  0x107419F40  MOV X3, #0
+  0x107419F44  BL sub_10741A580
+  0x107419F48  LDR X0, [SP,#0x30+var_30]; __p
+  0x107419F4C  CBZ X0, loc_107419F54
+  0x107419F50  BL __ZdlPv_0; operator delete(void *)
+  0x107419F54  ADRL X1, aDestroyallmapg; "DestroyAllMapGrid"
+  0x107419F5C  MOV X0, SP; int
+  0x107419F60  BL sub_100F83F30
+  0x107419F64  ADRL X2, USPMapSystem_DestroyAllMapGrid
+  0x107419F6C  MOV X1, SP
+  0x107419F70  MOV X0, X20
+  0x107419F74  MOV X3, #0
+  0x107419F78  BL sub_10741A934
+  0x107419F7C  LDR X0, [SP,#0x30+var_30]; __p
+  0x107419F80  CBZ X0, loc_107419F88
+  0x107419F84  BL __ZdlPv_0; operator delete(void *)
+  0x107419F88  ADRL X1, aQuerytagsdata; "QueryTagsData"
+  0x107419F90  MOV X0, SP; int
+  0x107419F94  BL sub_100F83F30
+  0x107419F98  ADRL X2, USPMapSystem_QueryTagsData
+  0x107419FA0  MOV X1, SP
+  0x107419FA4  MOV X0, X20
+  0x107419FA8  MOV X3, #0
+  0x107419FAC  BL sub_10741AA70
+  0x107419FB0  LDR X0, [SP,#0x30+var_30]; __p
+  0x107419FB4  CBZ X0, loc_107419FBC
+  0x107419FB8  BL __ZdlPv_0; operator delete(void *)
+  0x107419FBC  ADRL X1, aSettagtogrid; "SetTagToGrid"
+  0x107419FC4  MOV X0, SP; int
+  0x107419FC8  BL sub_100F83F30
+  0x107419FCC  ADRL X2, USPMapSystem_SetTagToGrid
+  0x107419FD4  MOV X1, SP
+  0x107419FD8  MOV X0, X20
+  0x107419FDC  MOV X3, #0
+  0x107419FE0  BL sub_10741ABAC
+  0x107419FE4  LDR X0, [SP,#0x30+var_30]; __p
+  0x107419FE8  CBZ X0, loc_107419FF0
+  0x107419FEC  BL __ZdlPv_0; operator delete(void *)
+  0x107419FF0  ADRL X1, aBuildmapgrid; "BuildMapGrid"
+  0x107419FF8  MOV X0, SP; int
+  0x107419FFC  BL sub_100F83F30
+  0x10741A000  ADRL X2, USPMapSystem_BuildMapGrid
+  0x10741A008  MOV X1, SP
+  0x10741A00C  MOV X0, X20
+  0x10741A010  MOV X3, #0
+  0x10741A014  BL sub_10741A580
+  0x10741A018  LDR X0, [SP,#0x30+var_30]; __p
+  0x10741A01C  CBZ X0, loc_10741A024
+  0x10741A020  BL __ZdlPv_0; operator delete(void *)
+  0x10741A024  ADRL X1, aCreatemapminig; "CreateMapMiniGrid"
+  0x10741A02C  MOV X0, SP; int
+  0x10741A030  BL sub_100F83F30
+  0x10741A034  ADRL X2, USPMapSystem_CreateMapMiniGrid
+  0x10741A03C  MOV X1, SP
+  0x10741A040  MOV X0, X20
+  0x10741A044  MOV X3, #0
+  0x10741A048  BL sub_10741ACE8
+  0x10741A04C  LDR X0, [SP,#0x30+var_30]; __p
+  0x10741A050  CBZ X0, loc_10741A058
+  0x10741A054  BL __ZdlPv_0; operator delete(void *)
+  0x10741A058  ADRL X1, aGetmapminigr; "GetMapMiniGrid"
+  0x10741A060  MOV X0, SP; int
+  0x10741A064  BL sub_100F83F30
+  0x10741A068  ADRL X2, USPMapSystem_GetMapMiniGrid
+  0x10741A070  MOV X1, SP
+  0x10741A074  MOV X0, X20
+  0x10741A078  MOV X3, #0
+  0x10741A07C  BL sub_10741AE24
+  0x10741A080  LDR X0, [SP,#0x30+var_30]; __p
+  0x10741A084  CBZ X0, loc_10741A08C
+  0x10741A088  BL __ZdlPv_0; operator delete(void *)
+  0x10741A08C  ADRL X1, aDestroymapmini; "DestroyMapMiniGrid"
+  0x10741A094  MOV X0, SP; int
+  0x10741A098  BL sub_100F83F30
+  0x10741A09C  ADRL X2, USPMapSystem_DestroyMapMiniGrid
+  0x10741A0A4  MOV X1, SP
+  0x10741A0A8  MOV X0, X20
+  0x10741A0AC  MOV X3, #0
+  0x10741A0B0  BL sub_10741A580
+  0x10741A0B4  LDR X0, [SP,#0x30+var_30]; __p
+  0x10741A0B8  CBZ X0, loc_10741A0C0
+  0x10741A0BC  BL __ZdlPv_0; operator delete(void *)
+  0x10741A0C0  ADRL X1, aDestroyallmapm; "DestroyAllMapMiniGrid"
+  0x10741A0C8  MOV X0, SP; int
+  0x10741A0CC  BL sub_100F83F30
+  0x10741A0D0  ADRL X2, USPMapSystem_DestroyAllMapMiniGrid
+  0x10741A0D8  MOV X1, SP
+  0x10741A0DC  MOV X0, X20
+  0x10741A0E0  MOV X3, #0
+  0x10741A0E4  BL sub_10741A934
+  0x10741A0E8  LDR X0, [SP,#0x30+var_30]; __p
+  0x10741A0EC  CBZ X0, loc_10741A0F4
+  0x10741A0F0  BL __ZdlPv_0; operator delete(void *)
+  0x10741A0F4  ADRL X1, aQuerymapminigr; "QueryMapMiniGridTagsData"
+  0x10741A0FC  MOV X0, SP; int
+  0x10741A100  BL sub_100F83F30
+  0x10741A104  ADRL X2, USPMapSystem_QueryMapMiniGridTagsData
+  0x10741A10C  MOV X1, SP
+  0x10741A110  MOV X0, X20
+  0x10741A114  MOV X3, #0
+  0x10741A118  BL sub_10741AA70
+  0x10741A11C  LDR X0, [SP,#0x30+var_30]; __p
+  0x10741A120  CBZ X0, loc_10741A128
+  0x10741A124  BL __ZdlPv_0; operator delete(void *)
+  0x10741A128  ADRL X1, aSettagtomapmin; "SetTagToMapMiniGrid"
+  0x10741A130  MOV X0, SP; int
+  0x10741A134  BL sub_100F83F30
+  0x10741A138  ADRL X2, USPMapSystem_SetTagToMapMiniGrid
+  0x10741A140  MOV X1, SP
+  0x10741A144  MOV X0, X20
+  0x10741A148  MOV X3, #0
+  0x10741A14C  BL sub_10741ABAC
+  0x10741A150  LDR X0, [SP,#0x30+var_30]; __p
+  0x10741A154  CBZ X0, loc_10741A15C
+  0x10741A158  BL __ZdlPv_0; operator delete(void *)
+  0x10741A15C  ADRL X1, aRemovetagfromm; "RemoveTagFromMiniGrid"
+  0x10741A164  MOV X0, SP; int
+  0x10741A168  BL sub_100F83F30
+  0x10741A16C  ADRL X2, USPMapSystem_RemoveTagFromMiniGrid
+  0x10741A174  MOV X1, SP
+  0x10741A178  MOV X0, X20
+  0x10741A17C  MOV X3, #0
+  0x10741A180  BL sub_10741ABAC
+  0x10741A184  LDR X0, [SP,#0x30+var_30]; __p
+  0x10741A188  CBZ X0, loc_10741A190
+  0x10741A18C  BL __ZdlPv_0; operator delete(void *)
+  0x10741A190  LDR X8, [X20]
+  0x10741A194  LDR X8, [X8,#0x18]
+  0x10741A198  ADRL X1, off_10C7922C0; "CalcEllipseIndicator_CPP"
+  0x10741A1A0  MOV X0, X20
+  0x10741A1A4  BLR X8
+  0x10741A1A8  MOV X0, X19
+  0x10741A1AC  LDP X29, X30, [SP,#0x30+var_s0]
+  0x10741A1B0  LDP X20, X19, [SP+0x30+var_10]
+  0x10741A1B4  ADD SP, SP, #0x40 ; '@'
+  0x10741A1B8  RET
+DIRECT_CODE_TARGETS=16
+  TARGET 0x100F83F30 | callsite=0x10741A168 | sub_100F83F30
+  TARGET 0x100FEB898 | callsite=0x10741A18C | __ZdlPv_0
+  TARGET 0x104CB6854 | callsite=0x107419DE4 | sub_104CB6854
+  TARGET 0x104CB6A88 | callsite=0x107419D78 | sub_104CB6A88
+  TARGET 0x10741A1BC | callsite=0x107419E0C | sub_10741A1BC
+  TARGET 0x10741A308 | callsite=0x107419E40 | sub_10741A308
+  TARGET 0x10741A444 | callsite=0x107419E74 | sub_10741A444
+  TARGET 0x10741A580 | callsite=0x10741A0B0 | sub_10741A580
+  TARGET 0x10741A6BC | callsite=0x107419EDC | sub_10741A6BC
+  TARGET 0x10741A7F8 | callsite=0x107419F10 | sub_10741A7F8
+  TARGET 0x10741A934 | callsite=0x10741A0E4 | sub_10741A934
+  TARGET 0x10741AA70 | callsite=0x10741A118 | sub_10741AA70
+  TARGET 0x10741ABAC | callsite=0x10741A180 | sub_10741ABAC
+  TARGET 0x10741ACE8 | callsite=0x10741A048 | sub_10741ACE8
+  TARGET 0x10741AE24 | callsite=0x10741A07C | sub_10741AE24
+  TARGET 0x107D14E50 | callsite=0x107419D94 | __Znwm
+HEX-RAYS
+// [SPMAP-RE-NAME] CONFIRMED
+// Evidence: Registers USPMapSystem methods using explicit Lua names and native function pointers.
+__int64 *__fastcall USPMapSystem_RegisterLuaType(__int64 *a1)
+{
+  __int64 v2; // x20
+  char *v3; // x20
+  void *v5[2]; // [xsp+0h] [xbp-30h] BYREF
+  void *__p[2]; // [xsp+10h] [xbp-20h] BYREF
+
+  *a1 = 0;
+  sub_100F83F30((__int64)__p, (int8x8_t *)"USPMapSystem");
+  v2 = sub_104CB6A88(__p);
+  if ( __p[0] != nullptr )
+    operator delete(__p[0]);
+  if ( v2 == 0 )
+  {
+    v3 = (char *)operator new(0x58u);
+    *(_QWORD *)v3 = off_10BDCF170;
+    sub_100F83F30((__int64)(v3 + 8), (int8x8_t *)"USPMapSystem");
+    sub_100F83F30((__int64)(v3 + 24), nullptr);
+    *(_OWORD *)(v3 + 72) = 0u;
+    *(_OWORD *)(v3 + 56) = 0u;
+    *(_OWORD *)(v3 + 40) = 0u;
+    *(_QWORD *)v3 = off_10C7922F0;
+    *a1 = (__int64)v3;
+    sub_104CB6854(v3);
+    v2 = *a1;
+  }
+  sub_100F83F30((__int64)v5, (int8x8_t *)"CalcRectIndicator");
+  sub_10741A1BC(v2, v5, USPMapSystem_CalcRectIndicator);
+  if ( v5[0] != nullptr )
+    operator delete(v5[0]);
+  sub_100F83F30((__int64)v5, (int8x8_t *)"CreateMapStatus");
+  sub_10741A308(v2, (__int64)v5, (__int64)USPMapSystem_CreateMapStatus, 0);
+  if ( v5[0] != nullptr )
+    operator delete(v5[0]);
+  sub_100F83F30((__int64)v5, (int8x8_t *)"GetMapStatus");
+  sub_10741A444(v2, (__int64)v5, (__int64)USPMapSystem_GetMapStatus, 0);
+  if ( v5[0] != nullptr )
+    operator delete(v5[0]);
+  sub_100F83F30((__int64)v5, (int8x8_t *)"DestroyMapStatus");
+  sub_10741A580(v2, v5, (__int64)USPMapSystem_DestroyMapStatus, 0);
+  if ( v5[0] != nullptr )
+    operator delete(v5[0]);
+  sub_100F83F30((__int64)v5, (int8x8_t *)"CreateMapGrid");
+  sub_10741A6BC(v2, v5, (__int64)USPMapSystem_CreateMapGrid, 0);
+  if ( v5[0] != nullptr )
+    operator delete(v5[0]);
+  sub_100F83F30((__int64)v5, (int8x8_t *)"GetMapGrid");
+  sub_10741A7F8(v2, v5, (__int64)USPMapSystem_GetMapGrid, 0);
+  if ( v5[0] != nullptr )
+    operator delete(v5[0]);
+  sub_100F83F30((__int64)v5, (int8x8_t *)"DestroyMapGrid");
+  sub_10741A580(v2, v5, (__int64)USPMapSystem_DestroyMapGrid, 0);
+  if ( v5[0] != nullptr )
+    operator delete(v5[0]);
+  sub_100F83F30((__int64)v5, (int8x8_t *)"DestroyAllMapGrid");
+  sub_10741A934(v2, v5, (__int64)USPMapSystem_DestroyAllMapGrid, 0);
+  if ( v5[0] != nullptr )
+    operator delete(v5[0]);
+  sub_100F83F30((__int64)v5, (int8x8_t *)"QueryTagsData");
+  sub_100F83F30((__int64)v5, (int8x8_t *)"SetTagToGrid");
+  sub_10741ABAC(v2, v5, (__int64)v5, 0);
+  if ( v5[0] != nullptr )
+    operator delete(v5[0]);
+  sub_100F83F30((__int64)v5, (int8x8_t *)"BuildMapGrid");
+  sub_10741A580(v2, v5, (__int64)USPMapSystem_BuildMapGrid, 0);
+  if ( v5[0] != nullptr )
+    operator delete(v5[0]);
+  sub_100F83F30((__int64)v5, (int8x8_t *)"CreateMapMiniGrid");
+  sub_10741ACE8(v2, v5, (__int64)v5, 0);
+  if ( v5[0] != nullptr )
+    operator delete(v5[0]);
+  sub_100F83F30((__int64)v5, (int8x8_t *)"GetMapMiniGrid");
+  sub_10741AE24(v2, v5, (__int64)v5, 0);
+  if ( v5[0] != nullptr )
+    operator delete(v5[0]);
+  sub_100F83F30((__int64)v5, (int8x8_t *)"DestroyMapMiniGrid");
+  sub_10741A580(v2, v5, (__int64)v5, 0);
+  if ( v5[0] != nullptr )
+    operator delete(v5[0]);
+  sub_100F83F30((__int64)v5, (int8x8_t *)"DestroyAllMapMiniGrid");
+  sub_10741A934(v2, v5, (__int64)v5, 0);
+  if ( v5[0] != nullptr )
+    operator delete(v5[0]);
+  sub_100F83F30((__int64)v5, (int8x8_t *)"QueryMapMiniGridTagsData");
+  sub_100F83F30((__int64)v5, (int8x8_t *)"SetTagToMapMiniGrid");
+  sub_10741ABAC(v2, v5, (__int64)v5, 0);
+  if ( v5[0] != nullptr )
+    operator delete(v5[0]);
+  sub_100F83F30((__int64)v5, (int8x8_t *)"RemoveTagFromMiniGrid");
+  sub_10741ABAC(v2, v5, (__int64)v5, 0);
+  if ( v5[0] != nullptr )
+    operator delete(v5[0]);
+  (*(void (__fastcall **)(__int64, char **))(*(_QWORD *)v2 + 24LL))(v2, &off_10C7922C0);
+  return a1;
+}
+
+
+========================================================================================================================
+RELATED STRING XREFS
+--------------------
+
+STRING 0x10A23D3D4 | xrefs=1 | E11120202M:Failed criVdec_ReleaseFramePointer().
+  XREF 0x100E7E270 | owner=_criVmpv_ReleaseFramePointer | ADRL X1, aE11120202mFail; "E11120202M:Failed criVdec_ReleaseFrameP"...
+
+STRING 0x10A23DB5F | xrefs=1 | E2018041315M:Failed criVdec_ReleaseFramePointer().
+  XREF 0x100E7FD3C | owner=sub_100E7FD0C | ADRL X1, aE2018041315mFa; "E2018041315M:Failed criVdec_ReleaseFram"...
+
+STRING 0x10A23F3C7 | xrefs=1 | E2024080937M:Failed criVdec_ReleaseFramePointer().
+  XREF 0x100EB6AEC | owner=sub_100EB6ABC | ADRL X1, aE2024080937mFa; "E2024080937M:Failed criVdec_ReleaseFram"...
+
+STRING 0x10A3D4C05 | xrefs=4 | PosWorldToMap
+  XREF 0x1074140A4 | owner=USPMapStatus_RegisterLuaType | ADRL X1, aPosworldtomap; "PosWorldToMap"
+  XREF 0x10C4A6F90 | owner=<data> | DCQ aPosworldtomap
+  XREF 0x10C4A7950 | owner=<data> | DCQ aPosworldtomap
+  XREF 0x10C4A7F10 | owner=<data> | DCQ aPosworldtomap
+
+STRING 0x10A3D4D8A | xrefs=1 | RectLengthRatio
+  XREF 0x10C4A84A0 | owner=<data> | DCQ aRectlengthrati
+
+STRING 0x10A3D4D9A | xrefs=1 | RectWidthRatio
+  XREF 0x10C4A84D8 | owner=<data> | DCQ aRectwidthrati
+
+STRING 0x10A3D4DBD | xrefs=4 | CalcRectIndicator
+  XREF 0x107419DEC | owner=USPMapSystem_RegisterLuaType | ADRL X1, aCalcrectindica; "CalcRectIndicator"
+  XREF 0x10C4A8668 | owner=<data> | DCQ aCalcrectindica
+  XREF 0x10C4A9518 | owner=<data> | DCQ aCalcrectindica
+  XREF 0x10C4A99A8 | owner=<data> | DCQ aCalcrectindica
+
+STRING 0x10A401A82 | xrefs=2 | LongAxisRatio
+  XREF 0x10C678BD0 | owner=<data> | DCQ aLongaxisratio
+  XREF 0x10C73A6D0 | owner=<data> | DCQ aLongaxisratio
+
+STRING 0x10A401A90 | xrefs=2 | MinorAxisRatio
+  XREF 0x10C678C08 | owner=<data> | DCQ aMinoraxisratio
+  XREF 0x10C73A708 | owner=<data> | DCQ aMinoraxisratio
+
+STRING 0x10A43CDB1 | xrefs=1 | CalcEllipseIndicator_CPP
+  XREF 0x10C7922C0 | owner=<data> | DCQ aCalcellipseind
+STRING_SUMMARY hits=10 xrefs=18
+
+FINAL SUMMARY
+-------------
+Primary native target: 0x1073FB0D8 (USPMapSystem_CalcRectIndicator)
+Purpose: recover the exact rectangle-boundary test, edge position, and TargetAngle returned to BigMap Lua.
+Compare native body with Lua call contract: mapX,mapY,centerX,centerY,widgetWidth,widgetHeight,RectLengthRatio,RectWidthRatio -> bInRect,targetX,targetY,targetAngle.
+END OF TRACE
