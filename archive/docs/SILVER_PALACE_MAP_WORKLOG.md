@@ -1481,3 +1481,52 @@ Updated \`archive/source/hud/SilverPalaceHUD.swift\`:
 - Source files are committed and must be read back along with the full repository tree.
 - The target macOS AppKit compile and in-game appearance/panning have not been run in this environment. Do not claim runtime validation until the user launches the new immutable launcher on the Mac.
 - The first visual test should check: map fills most of the window at default size; window can still move from the title bar and resize from its edge; wheel zoom is pointer-centred; left-drag pans the map without moving the window; Center resumes following the player; the arrow stays visually readable at 8×.
+
+
+## 45. Unified borderless HUD frame and animated off-screen player indicator — 2026-12-19
+
+### User feedback preserved
+
+The user's exact current feedback is saved verbatim at:
+`archive/reports/probes/SilverPalaceHUD_Titlebar_Offscreen_Indicator_Feedback_20261219.txt`.
+
+### Window chrome and map aspect
+
+Updated `archive/source/hud/SilverPalaceHUD.swift`:
+
+- Replaced the stock titled NSWindow with a borderless, resizable HUD window; the standard macOS titlebar strip and its squared lower corners are removed.
+- Added one continuous rounded visual-effect shell, a thin subtle border, a custom draggable header label, and compact green/yellow/red controls.
+- The green control toggles between the remembered window frame and a screen-sized frame; yellow hides the HUD; red quits it, allowing the launcher to stop the reader.
+- The map view aspect constraint is now based on the loaded map image's actual pixel width/height. The initial window content height is recalculated from that ratio, so the image fills its view without top/bottom letterbox bands caused by the old hard-coded 5:4 constraint.
+- The existing zoom, left-drag panning, player-follow and footer controls remain.
+
+### In-game off-screen widget evidence
+
+The already committed `archive/evidence/SP_MapWidget_Blueprints.zip` was parsed directly. Findings and limitations are documented in:
+`archive/reports/probes/SilverPalace_MiniMap_Offscreen_Indicator_Blueprint_Trace_20261219.md`.
+
+Confirmed from `UMG_MiniMap_Pointer`:
+- `Panel_Arrow` is a hidden-by-default CanvasPanel inside the tracking panel.
+- It contains `Img_Track_Arrow` with the distinct texture `bg_map_prompt_06` (18.75×12.5) and `Img_Track_Arrow_1` with `Img_BigMap_Select_1` (152×152).
+- `Track_In` / `Track_Out` animate `Panel_Track` over 15,000 ticks at 60,000 ticks/second (0.25 seconds); `Track_Out` has a 1→0 opacity curve.
+- `Map_Loop` runs for 120,000 ticks at 60,000 ticks/second (2 seconds), animating three tracking-ring elements with scale/opacity pulses.
+- The full Blueprint branch that toggles `Panel_Arrow` visibility was not recovered; the resource hierarchy and animation are proven, but the exact runtime condition is not.
+
+### HUD behavior now implemented
+
+- The HUD projects the player's raw normalized map coordinate even when it lies outside the map image or the zoomed viewport. The visible player marker is clipped to the map view; an edge indicator is placed along the viewport boundary toward that projected target.
+- The edge indicator fades in/out over 0.25 seconds and uses a two-second expanding/fading pulse; a 30 Hz UI timer drives the animation independently of the 5 Hz position JSON refresh.
+- The edge arrow currently reuses the already staged original `img_map_arrow.png` texture, rotated toward the off-screen target. It does **not** yet use the exact game-specific `bg_map_prompt_06` art or the `Img_BigMap_Select_1` layer. Those two distinct textures still need a small focused export/staging pass. The implementation is behaviorally similar and uses the confirmed game timing, but must not be represented as an exact sprite copy.
+
+### Source and launcher
+
+- Swift source commit: `06de28604fe519bf8a3f7020e93b487fd5d763b7`.
+- Launcher commit: `b921358d6bcda7b63069489d814f11a4530d2d88`.
+- Launcher pins Swift/C/helper downloads to the immutable Swift source commit and validates the borderless style, custom drag header, map aspect update, off-screen indicator, 0.25-second transition / 2-second pulse, and 30 Hz animation timer before compilation.
+
+### Verification boundary / next Mac test
+
+- GitHub source update and launcher content checks are verified. The AppKit build, window behavior, image fill, and in-game indicator have not been runtime-tested on the user's Mac.
+- Test first that the custom borderless window is movable from the header and resizable from its edge, and that the map fills the viewport without black bars.
+- Pan/zoom until the player marker leaves the visible map crop; the edge arrow should appear on the nearest border and point toward the player. Move it back into view; the indicator should fade away.
+- The next exact-art step is to export `bg_map_prompt_06` and `Img_BigMap_Select_1` from the already installed Icon/BigMap resources only; do not repeat broad map or MiniMap extraction.
