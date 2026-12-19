@@ -68,11 +68,11 @@ static void TraceContainerHeaderLayout(byte[] bytes, string label)
             " | containerId=0x" + containerId.Id.ToString("X16"));
         Report("after-fixed-header");
 
-        var baseArrays = ReadPackageArrays("base", version);
+        ReadPackageArrays("base", version);
         Report("after-base-package-arrays");
         if (version >= EIoContainerHeaderVersion.OptionalSegmentPackages)
         {
-            var optionalArrays = ReadPackageArrays("optional", version);
+            ReadPackageArrays("optional", version);
             Report("after-optional-package-arrays");
         }
 
