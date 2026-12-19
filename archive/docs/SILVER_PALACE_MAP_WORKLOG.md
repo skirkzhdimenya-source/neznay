@@ -1677,3 +1677,37 @@ Launcher commit: `e191e1f6528191ee6fd2d6418e754d8b6b85e135`.
 
 - Source and launcher changes are committed. Raw feedback is preserved. Final read-back and full tree/root/j.txt verification must complete before calling this done.
 - AppKit runtime is not available in this session. This change addresses the actual `contentMinSize` precedence and uses the documented contentLayoutGuide, but the Mac build and vertical drag-resize must still be exercised before claiming success.
+
+## 50. Fix Swift import type for NSWindow.contentLayoutGuide — 2026-12-19
+
+### User build result preserved
+
+The exact terminal output is stored at:
+`archive/reports/probes/SilverPalaceHUD_Compile_Error_contentLayoutGuide_20261219.txt`.
+The user's build downloaded sources successfully and stopped at Swift compilation, before building/running the native reader or opening the HUD.
+
+### Root cause
+
+AppKit declares `NSWindow.contentLayoutGuide` as nullable Objective-C `id`; Swift imports it as `Any?`, not statically as `NSLayoutGuide`. Therefore `panel.contentLayoutGuide.topAnchor` does not compile. Apple documentation exposes the imported type as `Any?` and describes it as the Auto Layout guide. A Swift bridge cast is required before accessing anchors.
+
+References:
+- Apple NSWindow.contentLayoutGuide: https://developer.apple.com/documentation/appkit/nswindow/contentlayoutguide — imported Swift property type is `Any?`.
+- Apple NSWindow fullSizeContentView: https://developer.apple.com/documentation/appkit/nswindow/stylemask-swift.struct/fullsizecontentview — use contentLayoutRect/contentLayoutGuide for content below the titlebar.
+- Example cast pattern: https://stackoverflow.com/questions/75751012/how-to-stop-content-starch-to-under-title-bar-in-making-a-nswindow — `window.contentLayoutGuide as? NSLayoutGuide`.
+
+### Correction
+
+Updated `archive/source/hud/SilverPalaceHUD.swift`:
+- Safely bridge-cast `panel.contentLayoutGuide as? NSLayoutGuide` in `buildPanel()`.
+- Fail immediately with a clear message if AppKit does not provide the guide.
+- Anchor the map top to the typed local guide's `topAnchor`.
+- Keep current `contentMinSize`, direct map/footer anchors, and independent vertical resizing configuration unchanged.
+
+Launcher update:
+- Launcher commit `cedf35bc40a22ddacd3a39b91a5b3300f24daa54` pins the updated Swift source `7befd1c6d7b1d6de90f4fd64b279e4434d4ada6c`.
+- It checks for the cast and the typed `contentLayoutGuide.topAnchor` expression before invoking `swiftc`.
+
+### Verification boundary
+
+- GitHub source update, launcher pin, and raw terminal report are committed.
+- Target Mac AppKit compilation has not yet been rerun. The compile-time `Any?` member-access error is addressed by the explicit bridge cast, but do not claim a successful build until the user runs the updated launcher.
