@@ -52,7 +52,7 @@ def main():
     if not BASE_PROBE.is_file():
         fail(f"Missing verified base helper: {BASE_PROBE}")
     base_bytes = BASE_PROBE.read_bytes()
-    actual_base_blob = hashlib.sha1(b"blob " + str(len(base_bytes)).encode() + b"\\0" + base_bytes).hexdigest()
+    actual_base_blob = hashlib.sha1(b"blob " + str(len(base_bytes)).encode() + b"\0" + base_bytes).hexdigest()
     if actual_base_blob != EXPECTED_BASE_PROBE_BLOB:
         fail(f"Unexpected base helper Git blob: {actual_base_blob}")
     if not BASE_REPORT.is_file():
