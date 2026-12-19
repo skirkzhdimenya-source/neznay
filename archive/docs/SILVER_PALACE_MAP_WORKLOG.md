@@ -701,3 +701,37 @@ mapPixelY = ((worldY - centerY) / worldHeight + 0.5 - offsetY) * scale * imageHe
 1. Tighten the core candidate validator before relying on its count: require the vtable address to lie in the embedded main image's mapped read-only data segments, and check that one or more vtable function entries resolve into executable main-image segments. Report the four same-vtable objects separately from heap-pointer false positives.
 2. Resolve the numeric `MapType.BigMap` / `MapType.MiniMap` enum mapping from the available enum table or bytecode constants. The current widget-size correlation is strong but not the final proof.
 3. Feed live reader X/Y into the static atlas formula above and compare against the existing full map image. Keep the existing live XYZ reader and Swift HUD intact; do not redo image extraction or recapture the core.
+
+## 21. Strict candidate verifier added; live reader/HUD paths reviewed — 2026-12-19
+
+### New focused verifier
+
+- Added `archive/source/tools/map_asset_inventory/VerifyCoreMapStatusCandidates.py`.
+- It consumes the existing local `/tmp/SilverPalace_Core_MapStatus_Probe.txt` and `~/sp.multikey.core`, imports the already verified base helper `/tmp/ProbeCoreMapStatus.py`, and validates only candidate addresses already present in the successful report.
+- It pins the base helper Git blob SHA to `17cba81e09ca117d12ce3732334175569776c356` and requires the previous report to contain the verified slide `0x4D0000` and UClass pointer `0x78B5A6C10`.
+- Strict checks: exact `ClassPrivate` match; vtable pointer must be in a file-backed, read-only, non-writable, non-executable segment of the embedded main image; at least one of the first eight vtable entries must point into a file-backed executable segment of that same image; UObject `InternalIndex` must be positive.
+- It separately labels configured map objects based on finite positive image/world dimensions, valid PixelSizeRate, and nonzero MapType.
+- It does not rescan all 11.7 GB for the UClass pointer, attach to the game, modify the core, or create a new dump.
+- Source was committed and fetched back for inspection. It has **not** been run on the user's Mac, and full Python syntax/runtime validation is not claimed here.
+- Run instructions are documented in `archive/source/tools/map_asset_inventory/README.md`.
+
+### Existing reader/HUD review
+
+- `archive/source/tools/sp_live_position_reader.c` remains unchanged. It writes JSON X/Y/Z samples to `/tmp/sp_live_position.json` every 200 ms.
+- `archive/source/hud/SilverPalaceHUD.swift` remains unchanged. It polls the JSON every 200 ms and displays coordinates in its existing always-on-top panel.
+- The next HUD implementation should consume this exact JSON contract; no reader rewrite or new process-memory chain is needed.
+- The current committed HUD source has no map image view yet. The user has already obtained the complete map image locally, but its local path and exact pixel dimensions are not recorded in this repository. Do not ask for map re-extraction. Implement the map pane with an explicit user-selected image path or file picker, and use the actual image dimensions to scale the runtime map-origin coordinates.
+
+### Numeric MapType enum status
+
+- Existing Lua evidence proves the MiniMap manager receives `DataEnumTypeConfig.MapType.MiniMap`; the BigMap module references `DataEnumTypeConfig.MapType.BigMap`.
+- Core evidence correlates raw `MapType=2` with a 275×275 widget and raw `MapType=1` with a 2560×1440 widget. This strongly suggests MiniMap=2 and BigMap=1.
+- The inspected committed IDA traces only establish the reflected MapType property/setter and do not provide the enum's underlying integer constants. Do not yet label the numeric mapping as directly confirmed.
+- The three high-coherence configured objects remain the candidates at `0x7849BA590` (1), `0x786B23850` (2), and `0x7692CD190` (3). The strict verifier is intended to rule out the other loose pointer matches.
+
+### Remaining map-HUD integration gates
+
+1. Run the lightweight candidate verifier and preserve its raw output.
+2. Resolve `DataEnumTypeConfig.MapType.BigMap/MiniMap` numeric values from their enum registration/data, or report the mapping as a strong runtime correlation rather than a confirmed enum value.
+3. Match the user's existing complete PNG extent/orientation to runtime `MapImageOriginSize=10240×8192`. Do not repeat image extraction. If it is the same full extent resized, normalized image coordinates can be scaled to the PNG dimensions; if cropped, account for the crop before overlaying the marker.
+4. Add an image+marker pane to the Swift HUD while preserving the working C reader and current JSON schema.
