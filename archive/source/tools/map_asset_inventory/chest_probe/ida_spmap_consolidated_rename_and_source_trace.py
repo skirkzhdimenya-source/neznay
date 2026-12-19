@@ -240,21 +240,20 @@ def apply_renames():
             old_comment = ida_funcs.get_func_cmt(f, 0) or ""
             owned_hypothesis = current.startswith("HYP_") and COMMENT_MARKER in old_comment
             if generic_name(current) or owned_hypothesis:
-            try:
-                ok = ida_name.set_name(ea, desired, ida_name.SN_CHECK)
-            except Exception as exc:
-                ok = False
-                add("SET_NAME_EXCEPTION 0x%X %s" % (ea, str(exc)))
-            if ok:
-                status = "RENAMED"
-                counts[status] += 1
+                try:
+                    ok = ida_name.set_name(ea, desired, ida_name.SN_CHECK)
+                except Exception as exc:
+                    ok = False
+                    add("SET_NAME_EXCEPTION 0x%X %s" % (ea, str(exc)))
+                if ok:
+                    status = "RENAMED"
+                    counts[status] += 1
+                else:
+                    status = "NAME_COLLISION_OR_ERROR"
+                    counts[status] += 1
             else:
-                status = "NAME_COLLISION_OR_ERROR"
+                status = "SKIP_NON_GENERIC_EXISTING_NAME"
                 counts[status] += 1
-        else:
-            status = "SKIP_NON_GENERIC_EXISTING_NAME"
-            counts[status] += 1
-
         try:
             comment_ok = write_function_comment(f, confidence, evidence)
             if not comment_ok:
