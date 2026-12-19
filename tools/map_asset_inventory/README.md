@@ -353,18 +353,21 @@ Use the isolated `MainMapTextureExport.csproj` and `MainMapTextureExport.cs` hel
 Run from the existing `~/SilverPalaceMapInventory/chest_probe` folder:
 
 ```bash
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/f40ea04776daf84ee27bce0f1916230fe5a5ab9f/tools/map_asset_inventory/chest_probe/MainMapTextureExport.csproj" -o MainMapTextureExport.csproj
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/f40ea04776daf84ee27bce0f1916230fe5a5ab9f/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/eadbf21032e83fc57d17652f5f2b73962c56a842/tools/map_asset_inventory/chest_probe/MainMapTextureExport.csproj" -o MainMapTextureExport.csproj
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/eadbf21032e83fc57d17652f5f2b73962c56a842/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
 dotnet run --project MainMapTextureExport.csproj
 ```
 
 PNG files and `HLOD_Texture_Manifest.csv` are written below `~/SilverPalaceMapInventory/map_image_probe/hlod_textures`. This is an exploratory extraction, not proof that the HLOD textures form the in-game full map. The helper has been source-checked against CUE4Parse revision `a7e32148` and fetched back from GitHub; local compilation and export are pending.
 
 
-The first build exposed a missing namespace import for `IoPackage` and its package export interfaces. The source now imports `CUE4Parse.UE4.Assets` and `CUE4Parse.UE4.IO.Objects`, matching the already successfully built `DefaultKeyProbe` / `ChestMeshExport` projects. The updated source is pinned to commit `f40ea04776daf84ee27bce0f1916230fe5a5ab9f`; a local rebuild is still required.
+The first build exposed a missing namespace import for `IoPackage` and its package export interfaces. The source now imports `CUE4Parse.UE4.Assets` and `CUE4Parse.UE4.IO.Objects`, matching the already successfully built `DefaultKeyProbe` / `ChestMeshExport` projects. The updated source is pinned to commit `eadbf21032e83fc57d17652f5f2b73962c56a842`; a local rebuild is still required.
 
 
-The first local run built successfully but found only 45 indexed files and no path-indexed `SP_OW_Main.umap`. The old path-based lookup was incorrect for this non-indexed IoStore package. The exporter now computes the package ID from `/Game/Maps/WP/SP_OW_Main/SP_OW_Main`, scans only the registered readers' TOC chunk IDs for the exact base `ExportBundleData` package chunk, and checks candidate packages for the expected HLOD BaseColor exports before exporting. This targeted correction is pinned to commit `f40ea04776daf84ee27bce0f1916230fe5a5ab9f`. The user must rerun the updated source; no successful map package lookup or PNG export is claimed yet.
+The first local run built successfully but found only 45 indexed files and no path-indexed `SP_OW_Main.umap`. The old path-based lookup was incorrect for this non-indexed IoStore package. The exporter now computes the package ID from `/Game/Maps/WP/SP_OW_Main/SP_OW_Main`, scans only the registered readers' TOC chunk IDs for the exact base `ExportBundleData` package chunk, and checks candidate packages for the expected HLOD BaseColor exports before exporting. This targeted correction is pinned to commit `eadbf21032e83fc57d17652f5f2b73962c56a842`. The user must rerun the updated source; no successful map package lookup or PNG export is claimed yet.
 
 
-The subsequent local build found one remaining CS0103 error: the CSV manifest still referenced the removed local variable `mapFiles`. The manifest now records `selectedMapFile.Path`, the exact non-indexed IoStore entry already selected and loaded by package ID. A full-source search confirmed there are no remaining `mapFiles` references. This source correction is pinned to commit `f40ea04776daf84ee27bce0f1916230fe5a5ab9f`; a local rebuild is still required.
+The subsequent local build found one remaining CS0103 error: the CSV manifest still referenced the removed local variable `mapFiles`. The manifest now records `selectedMapFile.Path`, the exact non-indexed IoStore entry already selected and loaded by package ID. A full-source search confirmed there are no remaining `mapFiles` references. This source correction is pinned to commit `eadbf21032e83fc57d17652f5f2b73962c56a842`; a local rebuild is still required.
+
+
+Latest diagnostic note: the user's local build succeeded, but the assumed main-map PackageId 0x5C8E4C274C87368E had zero base ExportBundleData matches. The five mapswpsp_ow_main UTOCs are present and mounted, but prior output did not expose raw chunk IDs/types/indices. The helper now prints those fields only for the five map-split readers, the package-index counts/direct match, and hashes for a small set of plausible package-name spellings. This is diagnostic only and does not scan unrelated containers. Source pinned to eadbf21032e83fc57d17652f5f2b73962c56a842; the diagnostic still needs a local run.
