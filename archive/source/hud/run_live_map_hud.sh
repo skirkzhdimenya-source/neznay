@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-SOURCE_REV="77684056b220a7255eabfb13e0d906dd4569f748"
+SOURCE_REV="33132d3aec1812d9dcfeaa5af54f0bb1c8562065"
 RAW="https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/$SOURCE_REV/archive/source"
 DIR="$HOME/SilverPalaceHUD"
 JSON="/tmp/sp_live_position.json"
@@ -52,7 +52,12 @@ if ! /usr/bin/grep -Fq 'transform.translateX(by: center.x, yBy: center.y)' Silve
    ! /usr/bin/grep -Fq 'arrowBaseOrientationOffsetDegrees = 270.0' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'applicationShouldTerminateAfterLastWindowClosed' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'override func scrollWheel(with event: NSEvent)' SilverPalaceHUD.swift ||
-   ! /usr/bin/grep -Fq 'styleMask: [.titled, .closable, .miniaturizable, .resizable]' SilverPalaceHUD.swift; then
+   ! /usr/bin/grep -Fq 'styleMask: [.titled, .closable, .miniaturizable, .resizable]' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'panel.isMovableByWindowBackground = false' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'override func mouseDragged(with event: NSEvent)' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'mapFocusPoint.x -= deltaX / imageWidth' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'let markerSize = CGFloat(max(20.0, 23.0 / pow(Double(zoomScale), 0.06)))' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq '@objc private func centerOnPlayer()' SilverPalaceHUD.swift; then
     echo "ERROR: downloaded HUD source failed its version/content checks."
     exit 1
 fi
