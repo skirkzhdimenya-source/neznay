@@ -268,7 +268,7 @@ try
 
         foreach (var reader in targetMountedReaders)
         {
-            var packageChunkType = reader.Game >= GAME_UE5_0
+            var packageChunkType = reader.Game >= EGame.GAME_UE5_0
                 ? (byte) EIoChunkType5.ExportBundleData
                 : (byte) EIoChunkType.ExportBundleData;
 
@@ -308,8 +308,8 @@ try
             return 7;
         }
 
-        var match = nonIndexedMatches[0];
-        targetPackageFile = new CUE4Parse.UE4.IO.Objects.FIoStoreEntry(match.Reader, match.TocIndex);
+        var selectedChunkMatch = nonIndexedMatches[0];
+        targetPackageFile = new CUE4Parse.UE4.IO.Objects.FIoStoreEntry(selectedChunkMatch.Reader, selectedChunkMatch.TocIndex);
     }
 
     Console.WriteLine("Target package file: " + targetPackageFile.Path + " | " + targetPackageFile.Extension + " | " + targetPackageFile.Size);
