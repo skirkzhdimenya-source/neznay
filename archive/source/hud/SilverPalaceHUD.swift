@@ -358,11 +358,15 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let size = NSSize(width: 560, height: 490)
         panel = NSWindow(
             contentRect: NSRect(origin: .zero, size: size),
-            styleMask: [.titled, .closable, .miniaturizable, .resizable],
+            styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
             backing: .buffered,
             defer: false
         )
         panel.title = "Silver Palace Map"
+        panel.titlebarAppearsTransparent = true
+        panel.titleVisibility = .visible
+        panel.titlebarSeparatorStyle = .none
+        panel.toolbarStyle = .unified
         panel.minSize = NSSize(width: 420, height: 390)
         panel.maxSize = NSSize(width: 1600, height: 1400)
         panel.isReleasedWhenClosed = false
@@ -382,8 +386,6 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         effect.blendingMode = .behindWindow
         effect.state = .active
         effect.wantsLayer = true
-        effect.layer?.cornerRadius = 10
-        effect.layer?.masksToBounds = true
         panel.contentView = effect
 
         stateLabel.font = NSFont.systemFont(ofSize: 10, weight: .semibold)
@@ -401,7 +403,6 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         mapInfoLabel.lineBreakMode = .byTruncatingMiddle
 
         mapView.wantsLayer = true
-        mapView.layer?.cornerRadius = 5
         mapView.layer?.masksToBounds = true
         mapView.translatesAutoresizingMaskIntoConstraints = false
         mapAspectConstraint = mapView.heightAnchor.constraint(equalTo: mapView.widthAnchor, multiplier: 0.8)
@@ -450,10 +451,12 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         stack.translatesAutoresizingMaskIntoConstraints = false
         effect.addSubview(stack)
 
+        let titlebarInset = max(0, panel.frame.height - panel.contentLayoutRect.maxY)
+
         NSLayoutConstraint.activate([
             stack.leadingAnchor.constraint(equalTo: effect.leadingAnchor, constant: 9),
             stack.trailingAnchor.constraint(equalTo: effect.trailingAnchor, constant: -9),
-            stack.topAnchor.constraint(equalTo: effect.topAnchor, constant: 10),
+            stack.topAnchor.constraint(equalTo: effect.topAnchor, constant: titlebarInset + 10),
             stack.bottomAnchor.constraint(equalTo: effect.bottomAnchor, constant: -10),
             mapView.widthAnchor.constraint(equalTo: stack.widthAnchor),
             footer.widthAnchor.constraint(equalTo: stack.widthAnchor),
