@@ -1,6 +1,6 @@
 SILVER PALACE TARGETED MAP WORLD ASSET EXPORT
 =============================================
-Generated: 2026-12-19 19:17:11 +01:00
+Generated: 2026-12-19 19:31:25 +01:00
 Source containers: 18
 Initial mounts: 0
 VFS mounted by named GUID keys: 8
@@ -44,14 +44,26 @@ SOURCE_TARGETS: Main World split 8ad | count=0
 SOURCE_TARGETS: Main World split 8ae | count=0
 SOURCE_TARGETS: Main World split 8ac | count=0
 SOURCE_TARGETS: UI icon resources | count=0
-SOURCE_TARGETS: UI sprite resources | count=0
+SOURCE_TARGETS: UI sprite resources | count=1
+TARGET_FILE: uasset | size=1657 | encrypted=True | source=pakchunk1-loaduisprites-iosclient.utoc | path=SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhizhen.uasset
 SOURCE_TARGETS: UIJSON PlayCover | count=0
 SOURCE_TARGETS: UIJSON BaseSpecial 1.0.0.10 | count=0
 SOURCE_TARGETS: UIJSON BaseSpecial 1.0.0.20 | count=0
 SOURCE_TARGETS: TableData PlayCover | count=0
 SOURCE_TARGETS: Project PAK PlayCover | count=0
 SOURCE_TARGETS: LogicRes PlayCover | count=0
-SOURCE_TARGETS: Extern PlayCover | count=9
+SOURCE_TARGETS: Extern PlayCover | count=20
+TARGET_FILE: uasset | size=6841 | encrypted=True | source=pakchunk0-extern-iosclient.utoc | path=SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/bg_xdt_mask.uasset
+TARGET_FILE: uasset | size=3312 | encrypted=True | source=pakchunk0-extern-iosclient.utoc | path=SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_arrow.uasset
+TARGET_FILE: uasset | size=15675 | encrypted=True | source=pakchunk0-extern-iosclient.utoc | path=SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_circle01.uasset
+TARGET_FILE: uasset | size=15001 | encrypted=True | source=pakchunk0-extern-iosclient.utoc | path=SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_circle02.uasset
+TARGET_FILE: uasset | size=17457 | encrypted=True | source=pakchunk0-extern-iosclient.utoc | path=SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_dipan.uasset
+TARGET_FILE: uasset | size=1473 | encrypted=True | source=pakchunk0-extern-iosclient.utoc | path=SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_east.uasset
+TARGET_FILE: uasset | size=1473 | encrypted=True | source=pakchunk0-extern-iosclient.utoc | path=SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_north.uasset
+TARGET_FILE: uasset | size=1473 | encrypted=True | source=pakchunk0-extern-iosclient.utoc | path=SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_south.uasset
+TARGET_FILE: uasset | size=1473 | encrypted=True | source=pakchunk0-extern-iosclient.utoc | path=SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_west.uasset
+TARGET_FILE: uasset | size=11081 | encrypted=True | source=pakchunk0-extern-iosclient.utoc | path=SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhezhao.uasset
+TARGET_FILE: uasset | size=3785 | encrypted=True | source=pakchunk0-extern-iosclient.utoc | path=SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhishi.uasset
 TARGET_FILE: uasset | size=2162 | encrypted=True | source=pakchunk0-extern-iosclient.utoc | path=SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_Map_List.uasset
 TARGET_FILE: uasset | size=781800 | encrypted=True | source=pakchunk0-extern-iosclient.utoc | path=SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap.uasset
 TARGET_FILE: uasset | size=68407 | encrypted=True | source=pakchunk0-extern-iosclient.utoc | path=SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Icon.uasset
@@ -64,6 +76,42 @@ TARGET_FILE: uasset | size=5134 | encrypted=True | source=pakchunk0-extern-ioscl
 
 TARGET PACKAGE LOADS
 --------------------
+PACKAGE: /Game/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/bg_xdt_mask | source=Extern PlayCover | exports=1 | imports=3
+  EXPORT: Texture2D | bg_xdt_mask | object=UTexture2D
+  TEXTURE_META: bg_xdt_mask | width=148 | height=148 | format=PF_ASTC_8x8
+PACKAGE: /Game/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_arrow | source=Extern PlayCover | exports=1 | imports=3
+  EXPORT: Texture2D | img_map_arrow | object=UTexture2D
+  TEXTURE_META: img_map_arrow | width=96 | height=96 | format=PF_ASTC_8x8
+PACKAGE: /Game/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_circle01 | source=Extern PlayCover | exports=1 | imports=3
+  EXPORT: Texture2D | img_map_circle01 | object=UTexture2D
+  TEXTURE_META: img_map_circle01 | width=240 | height=240 | format=PF_ASTC_8x8
+PACKAGE: /Game/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_circle02 | source=Extern PlayCover | exports=1 | imports=3
+  EXPORT: Texture2D | img_map_circle02 | object=UTexture2D
+  TEXTURE_META: img_map_circle02 | width=236 | height=228 | format=PF_ASTC_8x8
+PACKAGE: /Game/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_dipan | source=Extern PlayCover | exports=1 | imports=3
+  EXPORT: Texture2D | img_map_dipan | object=UTexture2D
+  TEXTURE_META: img_map_dipan | width=252 | height=252 | format=PF_ASTC_8x8
+PACKAGE: /Game/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_east | source=Extern PlayCover | exports=1 | imports=3
+  EXPORT: Texture2D | img_map_east | object=UTexture2D
+  TEXTURE_META: img_map_east | width=36 | height=36 | format=PF_ASTC_8x8
+PACKAGE: /Game/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_north | source=Extern PlayCover | exports=1 | imports=3
+  EXPORT: Texture2D | img_map_north | object=UTexture2D
+  TEXTURE_META: img_map_north | width=36 | height=36 | format=PF_ASTC_8x8
+PACKAGE: /Game/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_south | source=Extern PlayCover | exports=1 | imports=3
+  EXPORT: Texture2D | img_map_south | object=UTexture2D
+  TEXTURE_META: img_map_south | width=36 | height=36 | format=PF_ASTC_8x8
+PACKAGE: /Game/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_west | source=Extern PlayCover | exports=1 | imports=3
+  EXPORT: Texture2D | img_map_west | object=UTexture2D
+  TEXTURE_META: img_map_west | width=36 | height=36 | format=PF_ASTC_8x8
+PACKAGE: /Game/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhezhao | source=Extern PlayCover | exports=1 | imports=3
+  EXPORT: Texture2D | img_map_zhezhao | object=UTexture2D
+  TEXTURE_META: img_map_zhezhao | width=196 | height=196 | format=PF_ASTC_8x8
+PACKAGE: /Game/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhishi | source=Extern PlayCover | exports=1 | imports=3
+  EXPORT: Texture2D | img_map_zhishi | object=UTexture2D
+  TEXTURE_META: img_map_zhishi | width=104 | height=104 | format=PF_ASTC_8x8
+PACKAGE: /Game/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhizhen | source=UI sprite resources | exports=1 | imports=3
+  EXPORT: Texture2D | img_map_zhizhen | object=UTexture2D
+  TEXTURE_META: img_map_zhizhen | width=48 | height=48 | format=PF_ASTC_8x8
 PACKAGE: /Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_Map_List | source=Extern PlayCover | exports=7 | imports=21
   EXPORT: CanvasPanel | Panel_Map | object=UCanvasPanel
   EXPORT: UMG_Map_List_C | Default__UMG_Map_List_C | object=UObject
@@ -1713,12 +1761,36 @@ PACKAGE: /Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMa
   EXPORT: WidgetAudioPlayerDataExtension | WidgetAudioPlayerDataExtension_0 | object=UObject
   EXPORT: WidgetBlueprintGeneratedClass | UMG_MiniMap_Range_C | object=UWidgetBlueprintGeneratedClass
   EXPORT: WidgetTree | WidgetTree | object=UObject
+EXPORT_RESULT: True | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_east.img_map_east
+EXPORTED_FILE: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_east.png
+EXPORT_RESULT: True | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_circle01.img_map_circle01
+EXPORTED_FILE: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_circle01.png
+EXPORT_RESULT: True | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/bg_xdt_mask.bg_xdt_mask
+EXPORTED_FILE: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/bg_xdt_mask.png
+EXPORT_RESULT: True | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_dipan.img_map_dipan
+EXPORTED_FILE: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_dipan.png
+EXPORT_RESULT: True | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_arrow.img_map_arrow
+EXPORTED_FILE: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_arrow.png
+EXPORT_RESULT: True | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_south.img_map_south
+EXPORTED_FILE: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_south.png
+EXPORT_RESULT: True | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhishi.img_map_zhishi
+EXPORTED_FILE: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhishi.png
+EXPORT_RESULT: True | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhezhao.img_map_zhezhao
+EXPORTED_FILE: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhezhao.png
+EXPORT_RESULT: True | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_west.img_map_west
+EXPORTED_FILE: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_west.png
+EXPORT_RESULT: True | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_north.img_map_north
+EXPORTED_FILE: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_north.png
+EXPORT_RESULT: True | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhizhen.img_map_zhizhen
+EXPORTED_FILE: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhizhen.png
+EXPORT_RESULT: True | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_circle02.img_map_circle02
+EXPORTED_FILE: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_circle02.png
 
 TEXTURE EXPORT SUMMARY
 ----------------------
-Texture2D objects found: 0
-PNG export results: 0
-Successful PNG exports: 0
+Texture2D objects found: 12
+PNG export results: 12
+Successful PNG exports: 12
 Failed PNG exports: 0
 DataTables with JSON dumps: 0
 Other object JSON dumps: 9

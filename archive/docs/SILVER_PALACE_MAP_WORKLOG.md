@@ -1114,3 +1114,49 @@ These are direct in-client assets. The most likely directional player sprite is 
 - Updated `archive/source/tools/map_asset_inventory/README.md` to pin the corrected exporter and the focused IDA follow-up at the same immutable revision.
 - The operator command now reruns only `MapWorldAssetsExport.cs`; it does not repeat the already completed `MapUiConfigExport.cs` JSON pass.
 - The README also records the actual extra `MainModule/` path segment and clarifies that standalone PNG export is not yet guaranteed until the sprite/atlas objects are inspected.
+
+## 32. Original MiniMap arrow exported; HUD/reader lifecycle requirement — 2026-12-19
+
+### User-supplied reports preserved
+
+- Export report: `archive/reports/probes/MapWorldAssetsExport_Report.txt`.
+- Rotation follow-up report: `archive/reports/ida/SilverPalace_Player_Marker_Rotation_Followup.txt`.
+- Both reports are preserved verbatim from the user's upload. The temporary root-level upload paths are removed so the repository root remains exactly `archive/` and `j.txt`.
+
+### Original MiniMap arrow export confirmed
+
+- The focused exporter loaded the `img_map_arrow` package as a `UTexture2D`, dimensions **96×96**, format `PF_ASTC_8x8`.
+- The report confirms a successful PNG export at the local output path ending in `UPData/img_map_arrow.png`.
+- Export totals: 12 Texture2D objects found, 12 successful PNG exports, 0 failures, 0 package-load errors.
+- The user independently confirmed that `img_map_arrow.png` is present locally.
+- This completes extraction of the original arrow candidate. Do not rerun this asset export or recreate the marker artwork. Exact binding of this sprite to the live player-marker widget still needs to be validated against the UI/widget evidence before calling that relationship fully proven.
+
+### Rotation follow-up status
+
+- The uploaded read-only IDA follow-up inspected 15 function candidates, 15 data windows, and 13 string-xref entries.
+- It applied no IDA renames/comments, patches, or executable changes.
+- The output supplies additional bodies for Actor, SceneComponent, PlayerController, PlayerCameraManager, and forward-vector candidates, but does not yet establish a safe native yaw field offset and representation for the live Pawn/RootComponent reader.
+- Treat candidate addresses and object-relative values in the report as investigation leads, not as permission to add a guessed field read to the C reader. No rotation read was added to the reader.
+
+### Required next-version change: HUD and reader are one lifecycle
+
+**User requirement:** closing/quitting the HUD must also stop the reader it started. The user must not have to stop the reader in a separate Terminal command or leave an orphaned background reader.
+
+Current verified behavior:
+- `run_live_map_hud.sh` invokes the privileged helper.
+- The helper starts the root-owned C reader detached with `nohup ... &` and returns after the first valid sample.
+- The shell script then `exec`s the Swift HUD. There is no parent supervisor or termination callback linking the two process lifetimes.
+- Therefore, quitting the HUD alone leaves the reader polling and rewriting `/tmp/sp_live_position.json`.
+
+Acceptance criteria for the next HUD version:
+1. One launcher starts the HUD and its reader as one managed session.
+2. When the HUD quits/closes, or the launcher receives a termination signal, the exact reader process started for that HUD is sent SIGTERM automatically.
+3. Startup/build failures and HUD crashes must not leave the reader running. Use a tracked PID/session identity and a narrowly scoped privileged stop helper; do not use a broad `pkill -f` pattern that can terminate an unrelated reader.
+4. Escalate to SIGKILL only for that same tracked process if it ignores SIGTERM, then clean up its PID record and stale JSON after the process is confirmed stopped.
+5. The existing read-only XYZ reader logic and memory offsets remain unchanged unless separate evidence requires a change.
+6. The operator workflow is simply launch HUD / quit HUD. No second Terminal window, Ctrl+C, or manual reader-stop command should be part of normal use.
+
+Current-build manual stop (until that next version is implemented):
+`sudo pkill -TERM -x sp_live_position_reader`
+
+This lifecycle change is a recorded next-version requirement, not yet implemented in the current HUD source.

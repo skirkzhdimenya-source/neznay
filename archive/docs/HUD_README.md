@@ -82,7 +82,8 @@ No Offset or ScaleValue is applied: those values belong to the currently panned/
 - Player positions outside the configured world rectangle are not clamped to the map edge; the HUD reports PLAYER OUTSIDE MAP EXTENT.
 - The numeric enum values for MapType.BigMap and MapType.MiniMap remain a strong runtime correlation (1 and 2 respectively), not a direct enum declaration proof. Both use the same validated 10240×8192 map origin.
 - The Swift change has been committed and source-read back, but it has not yet been compiled or run on the target Mac. The first local build/run is the integration test. The assistant's Linux container could not resolve raw.githubusercontent.com, and it cannot compile AppKit code for macOS.
-- Stop the C reader with Ctrl+C in its Terminal window. The map HUD can be quit independently.
+- Current build limitation: `run_live_map_hud.sh` detaches the reader, so quitting the HUD alone does not stop it. Until the lifecycle fix is implemented, stop it manually with `sudo pkill -TERM -x sp_live_position_reader`.
+- Next-version requirement: the launcher must manage HUD and reader as one session; quitting the HUD or terminating the launcher must stop only the exact reader process it started, including on startup failure or HUD crash. Use a tracked PID/session identity and a narrowly scoped privileged stop helper; do not kill unrelated reader processes.
 ## One-command launch (first-time privileged setup, then no password prompts)
 
 Open Silver Palace in PlayCover first. In Terminal, run this single command:
