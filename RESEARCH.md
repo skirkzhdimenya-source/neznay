@@ -1060,3 +1060,27 @@ Updated `tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs` in commi
 Post-write GitHub fetch confirmed all eight explicit filenames, the global registration, the exact registration loop, sibling UCAS checks, reader reporting, and the diagnostic/no-PNG branch. **The source has not yet been built or run on the Mac.** The next step is to download this exact source and run `--package-diagnostic`; do not run the PNG export until the new mount/index/package output is reviewed.
 
 README instructions were replaced with the live-selected eight-container configuration in commit `8c48fcbe2d601e95ba762692a2390f01e503b603`. Current source is not equivalent to the previous one-directory helper; prior VFS/file counts are historical only and should not be imposed as expected results on this new provider.
+
+## HLOD texture export is not the world map — 2026-12-19
+
+The latest user-run `j.txt` diagnostic, generated with the explicit eight-UTOC provider, successfully loaded the persistent main-world package:
+- package: `SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main.umap`;
+- source reader: `pakchunk13-mapswp-iosclient.utoc`;
+- package export count: 54,797;
+- matching `Mobile_Texture_BaseColor` HLOD export names: 84.
+
+The corresponding PNG export produced individual surface/material textures. The user visually confirmed that these are not the in-game world map. This agrees with the earlier inventory: the `SP_OW_Main.umap` package contains 3D-world HLOD assets; the HLOD names and X/Y suffixes do not prove a top-down raster tile scheme, a map atlas, or the correct pixel alignment. **Do not stitch these PNGs by their X/Y suffixes or treat them as the final map background.**
+
+Current provider diagnostic values from `j.txt`:
+- 8 explicit map UTOCs registered;
+- 5 proven AES GUID mappings loaded;
+- 2 mounted VFS, 7 unloaded VFS;
+- 4,575 indexed files;
+- one `SP_OW_Main.umap` candidate in `pakchunk13-mapswp-iosclient.utoc`, offset 163,512,320, size 78,929,535, encrypted;
+- package load succeeded and exposed 54,797 exports.
+
+These results establish that the main-world package is readable and that the exporter selected HLOD texture assets. They do **not** establish that the UI world-map asset is absent: the helper registered only the eight Main World UTOCs plus PlayCover `global.utoc` and inspected the persistent world package, not the set of UI packages loaded when the map screen is opened.
+
+Next step: use the corrected read-only `ProcessContainerAudit.sh` while the player opens and interacts with the in-game world-map screen. Analyze the filesystem read events and identify which UI/resource containers are actually read during that screen. Then inventory candidate map widgets, background textures, layer textures, and map data from those specific packages. A top-down reconstruction from world geometry remains the fallback if the UI map is assembled procedurally or from non-raster layers.
+
+No complete map image or correctly aligned map atlas has been extracted or visually confirmed.
