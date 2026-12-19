@@ -324,7 +324,6 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private let stateLabel = NSTextField(labelWithString: "WAITING")
     private let mapInfoLabel = NSTextField(labelWithString: "NO MAP IMAGE SELECTED")
     private let mapView = MapOverlayView(frame: .zero)
-    private var mapAspectConstraint: NSLayoutConstraint?
     private var hasSizedWindowForMap = false
     private var selectedMapURL: URL?
     private var selectedMapPixelSize: NSSize?
@@ -367,7 +366,7 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         panel.titleVisibility = .visible
         panel.titlebarSeparatorStyle = .none
         panel.toolbarStyle = .unified
-        panel.minSize = NSSize(width: 420, height: 390)
+        panel.minSize = NSSize(width: 360, height: 220)
         panel.maxSize = NSSize(width: 1600, height: 1400)
         panel.isReleasedWhenClosed = false
         panel.delegate = self
@@ -405,8 +404,6 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         mapView.wantsLayer = true
         mapView.layer?.masksToBounds = true
         mapView.translatesAutoresizingMaskIntoConstraints = false
-        mapAspectConstraint = mapView.heightAnchor.constraint(equalTo: mapView.widthAnchor, multiplier: 0.8)
-        mapAspectConstraint?.isActive = true
         mapView.toolTip = "Scroll to zoom. Hold the left mouse button and drag to move the map."
 
         zoomLabel.font = NSFont.monospacedSystemFont(ofSize: 9, weight: .semibold)
@@ -443,23 +440,20 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         footer.spacing = 8
         footer.translatesAutoresizingMaskIntoConstraints = false
 
-        let stack = NSStackView(views: [mapView, footer])
-        stack.orientation = .vertical
-        stack.alignment = .leading
-        stack.distribution = .fill
-        stack.spacing = 7
-        stack.translatesAutoresizingMaskIntoConstraints = false
-        effect.addSubview(stack)
+        effect.addSubview(mapView)
+        effect.addSubview(footer)
 
         let titlebarInset = max(0, panel.frame.height - panel.contentLayoutRect.maxY)
 
         NSLayoutConstraint.activate([
-            stack.leadingAnchor.constraint(equalTo: effect.leadingAnchor, constant: 9),
-            stack.trailingAnchor.constraint(equalTo: effect.trailingAnchor, constant: -9),
-            stack.topAnchor.constraint(equalTo: effect.topAnchor, constant: titlebarInset + 10),
-            stack.bottomAnchor.constraint(equalTo: effect.bottomAnchor, constant: -10),
-            mapView.widthAnchor.constraint(equalTo: stack.widthAnchor),
-            footer.widthAnchor.constraint(equalTo: stack.widthAnchor),
+            mapView.leadingAnchor.constraint(equalTo: effect.leadingAnchor, constant: 9),
+            mapView.trailingAnchor.constraint(equalTo: effect.trailingAnchor, constant: -9),
+            mapView.topAnchor.constraint(equalTo: effect.topAnchor, constant: titlebarInset + 10),
+            mapView.bottomAnchor.constraint(equalTo: footer.topAnchor, constant: -7),
+
+            footer.leadingAnchor.constraint(equalTo: effect.leadingAnchor, constant: 9),
+            footer.trailingAnchor.constraint(equalTo: effect.trailingAnchor, constant: -9),
+            footer.bottomAnchor.constraint(equalTo: effect.bottomAnchor, constant: -10),
             footer.heightAnchor.constraint(equalToConstant: 28)
         ])
 
@@ -476,17 +470,12 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private func updateMapAspect(width: CGFloat, height: CGFloat) {
         guard width > 0, height > 0 else { return }
         let ratio = height / width
-        mapAspectConstraint?.isActive = false
-        let constraint = mapView.heightAnchor.constraint(equalTo: mapView.widthAnchor, multiplier: ratio)
-        constraint.isActive = true
-        mapAspectConstraint = constraint
-        let minimumWidth: CGFloat = 420
-        let minimumMapWidth = minimumWidth - 18
-        panel.minSize = NSSize(width: minimumWidth, height: minimumMapWidth * ratio + 55)
+        panel.minSize = NSSize(width: 360, height: 220)
         if !hasSizedWindowForMap {
             let contentWidth = max(560, panel.contentView?.bounds.width ?? 560)
             let mapWidth = contentWidth - 18
-            panel.setContentSize(NSSize(width: contentWidth, height: mapWidth * ratio + 55))
+            let mapHeight = mapWidth * ratio
+            panel.setContentSize(NSSize(width: contentWidth, height: mapHeight + 55))
             hasSizedWindowForMap = true
         }
         mapView.needsDisplay = true
