@@ -339,7 +339,8 @@ def main():
         return
 
     apply_name_delta()
-\n    for ea, label in TARGETS:
+
+    for ea, label in TARGETS:
         dump_function(ea, label, dump_callers=(ea != 0x100FAE7B4))
 
     add("")
