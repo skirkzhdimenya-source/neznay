@@ -314,7 +314,8 @@ Important distinction: a source script existing in GitHub does not prove that it
 | `ida_spmapview_config_application_trace.py` | `/tmp/SilverPalace_SPMapView_Config_Application_Trace.txt` | Yes | User-run raw report saved |
 | `ida_spmapview_size_binding_trace.py` | `/tmp/SilverPalace_SPMapView_Size_Binding_Trace.txt` | No | Script exists; execution/result not verifiable from archive |
 | `ida_spmapview_tile_placement_trace.py` | `/tmp/SilverPalace_SPMapView_Tile_Placement_Trace.txt` | No | User explicitly confirmed the script ran at 13:13; trace pasted in chat; raw report not archived verbatim |
-| `ida_spmapview_layout_operation_trace.py` | `/tmp/SilverPalace_SPMapView_Layout_Operation_Trace.txt` | Not run yet | New combined probe committed at `f68cfa48`; carries forward 97 manifest entries and adds 3 HYP_ entries (100 total); applies and verifies IDA names/comments before inspecting `0x1041E5EB8` and tile-widget construction. |
+| `ida_spmapview_layout_operation_trace.py` | `/tmp/SilverPalace_SPMapView_Layout_Operation_Trace.txt` | Report pasted in chat and transcript committed; byte-exact match not mechanically verified | User-run report confirms application of 3 new names and verification of all 100 names/comments (100/100, zero mismatches). Transcript is at archive/reports/ida/SilverPalace_SPMapView_Layout_Operation_Trace.txt; see preservation caveat in section 15. |
+| ida_spmapview_layout_record_dispatch_trace.py | /tmp/SilverPalace_SPMapView_Layout_Record_Dispatch_Trace.txt | No | New combined probe committed at 804bcfaf; extends the complete 100-entry manifest to 101 with HYP_LayoutUpdate_UpsertFloatRecord; inspects 0x1041E5AA0, array-growth helper 0x1041F69E8, and all alternate callers of 0x1041E5EB8. Not yet run in IDA. |
 | `ida_worldregion_asset_load_trace.py` | `/tmp/SilverPalace_WorldSubRegion_Asset_Load_Trace.txt` | Analysis only | Analysed result exists; raw trace not archived verbatim |
 | `ida_worldregion_query_mapid_trace.py` | `/tmp/SilverPalace_WorldRegion_QueryMapIDByWorldPosition_Trace.txt` | Yes | User-run raw report saved |
 | `ida_worldregion_query_mapid_impl_trace.py` | `/tmp/SilverPalace_WorldRegion_QueryMapIDByWorldPosition_Impl_Trace.txt` | Yes | User-run raw report saved |
@@ -416,3 +417,81 @@ The script is static IDA database analysis plus the explicitly required IDB meta
 - The user should download this new script and run it once in the existing SilverPalaceClient IDA database via File → Script file….
 - Review the rename apply/verify counts first. Then inspect the decompilation of `0x1041E5EB8` and the class evidence for the tile widget. Use that result to decide the correct next semantic names and the geometry path.
 - Do not rerun `ida_spmapview_tile_placement_trace.py` or `ida_spmapview_size_binding_trace.py` just to recover the same data; the new script performs a distinct, combined operation and targets the unresolved underlying helper.
+
+
+## 15. User-run SPMapView layout-operation trace completed — 2026-12-19
+
+### Report and IDA rename verification
+
+The user ran ida_spmapview_layout_operation_trace.py in the active SilverPalaceClient IDA database and pasted its output.
+
+The output proves:
+- ImageBase was 0x100000000.
+- Complete accumulated rename manifest contained 100 entries.
+- 3 new names were applied: 0x10615BE24, 0x104618848, and 0x106BB96BC.
+- 97 previous names were already correct.
+- Rename application errors/collisions/skips were all zero.
+- Actual IDA names and function comments were re-read and verified for all 100 entries: NAME_MATCH=100, COMMENT_MATCH=100, no mismatches, no missing functions.
+- This is direct proof that the 100 function names/comments are now applied in the user's working IDB. Do not describe this as merely a proposed rename list.
+
+The report transcript was committed at:
+- archive/reports/ida/SilverPalace_SPMapView_Layout_Operation_Trace.txt
+- Commit: 6ddddefa1f412b27418638c450b07bb63a993d7b
+- Blob: a2618a8d206b8cebc7dfaa7ba90f49af71ed5906
+- GitHub read-back: 114,475 characters, 2,613 lines; header and END OF TRACE footer present.
+
+Preservation caveat: the repository file was transcribed from the report pasted in chat; it was not mechanically compared byte-for-byte with the user's original message or the Mac /tmp output file. Do not claim that this archive file is a byte-identical raw capture. The user's pasted report in the conversation remains the authoritative source for exact wording. Preserve this caveat in any future description of the archived file.
+
+### New evidence from the trace
+
+0x1041E5EB8 is not yet demonstrated to be the final widget geometry setter. Its body has this structure:
+
+- Object state fields:
+  - record-array pointer at result + 0x278 (decimal 632);
+  - record count at result + 0x280 (decimal 640);
+  - record capacity at result + 0x284 (decimal 644).
+- Each record is 48 bytes (0x30).
+- Record key fields:
+  - QWORD at entry +0x00;
+  - byte discriminator at entry +0x08;
+  - DWORD discriminator at entry +0x0C.
+- Four stored float values at entry +0x10, +0x14, +0x18, and +0x1C.
+- The function searches for a matching key; if absent, it grows the array via 0x1041F69E8 when required and appends/initializes a new 48-byte entry.
+- If an existing record already has the same four float values, it returns without dispatch.
+- Otherwise it stores the four updated values and tail-branches to 0x1041E5AA0.
+- Therefore the strongest present description is a hypothesis: a keyed four-float record upsert/update operation followed by a dispatcher. The actual property meaning and the dispatch's relationship to Slate/UMG geometry remain unproven.
+
+0x1041EDA14 is a wrapper that constructs a 16-byte key-like structure:
+- QWORD = its second argument;
+- byte discriminator = 2;
+- DWORD discriminator = -1;
+then calls 0x1041E5EB8. It has many callers (80) and is used by AddTile, SetTileSize, SetTotalSize, and other unrelated systems. Do not assume its use is map-specific.
+
+The tile-side facts remain:
+- USPImageTileView_AddTile calculates two-dimensional tile placement from configured tile-size components and the supplied integer coordinates.
+- HYP_SPMapTile_CreateImageWidget remains a hypothesis; its exact reflected class is unresolved.
+- HYP_GenericHashTable_FindOrInsertEntry remains a hypothesis about a generic hash-table helper; exact container specialization/role unresolved.
+- 0x1041E5AA0 was not inspected by this report. No name is assigned to it yet.
+
+### Next combined IDA probe
+
+New source script:
+- archive/source/tools/map_asset_inventory/chest_probe/ida_spmapview_layout_record_dispatch_trace.py
+- Commit: 804bcfaf51d792d6549de43af68ef3fb74c71e30
+- Blob: f72b9acd2030c282a95b01f73b1f38d827a2eee8
+- Local destination: /tmp/ida_spmapview_layout_record_dispatch_trace.py
+- Report output: /tmp/SilverPalace_SPMapView_Layout_Record_Dispatch_Trace.txt
+- The source read-back has 101 rename entries: the full prior manifest plus 0x1041E5EB8 -> HYP_LayoutUpdate_UpsertFloatRecord.
+- It inspects:
+  - 0x1041E5AA0 — dispatcher called when the four-float tuple changes;
+  - 0x1041F69E8 — record-array growth helper;
+  - alternate callers 0x1041EAE2C, 0x1041EC188, 0x1041ED934, 0x1041EDA8C, and 0x1041EDB7C;
+  - prior tile functions to preserve continuity.
+- It applies and verifies the entire 101-entry manifest before analysis.
+- Script source is committed and statically checked for 101 manifest entries, 18 target functions, and the expected report path. A Python compile check has not yet been performed, and the script has not yet been run in IDA.
+
+### Current next action and constraints
+
+Run the new ida_spmapview_layout_record_dispatch_trace.py once in the existing IDA database, then paste its report. Do not rerun the previous layout-operation trace, tile-placement trace, or size-binding trace.
+
+Do not rename 0x1041E5AA0 until the new function body/callers show its role. Do not claim 0x1041E5EB8 is a direct SetPosition/SetSize function: current evidence only supports keyed record-upsert/update semantics and a tail dispatch.
