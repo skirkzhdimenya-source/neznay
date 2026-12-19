@@ -139,3 +139,26 @@ Use the next focused read-only helper:
     curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/0ced86ca16f6a678ca3cf4c2586495a48c2abd44/tools/map_asset_inventory/chest_probe/ida_iostore_ias_value_trace.py" -o /tmp/ida_iostore_ias_value_trace.py
 
 In the existing SilverPalaceClient IDA database, select File -> Script file and run `/tmp/ida_iostore_ias_value_trace.py`. It writes `/tmp/SilverPalace_IAS_EncryptionKey_Value_Trace.txt` and copies the report when `pbcopy` is available. It dumps `sub_1023BA954` (the value handler), `sub_10112CCCC` (configuration string lookup), and `sub_1023B8BEC` (the IoStoreOnDemand.ini fallback/config loader), including callers, direct calls, disassembly, and Hex-Rays pseudocode when available. It performs no renames, patches, process attachment, core inspection, or memory scan. The helper is committed and fetched back for content verification; it has not yet been executed in IDA.
+
+
+### Follow-up: trace the IAS key registry and apply guarded HYP_ names
+
+The user's ida_iostore_ias_value_trace.py report shows that sub_1023BA954 splits the Ias.EncryptionKey value on a colon, requires exactly two fields, parses the first as a GUID, parses the second as a 32-byte key, rejects an all-zero GUID, and dispatches the pair through an object virtual method at vtable offset +0x68. This is an IAS GUID-key registration/dispatch path candidate, not proof of the Unreal zero-GUID Default key route. The separate manager accessor and the meaning of the +0x68 method still need confirmation.
+
+Use chest_probe/ida_iostore_key_manager_trace.py for the next focused pass. It first applies five guarded function labels in the open SilverPalaceClient IDA database, then dumps the parser helpers, manager/registry candidates, callers/callees, relevant strings, symbol names, and the indirect virtual-call site.
+
+The five proposed names all retain the required HYP_ prefix:
+
+- 0x1023BA954 → HYP_IAS_ParseAndDispatchGuidKey
+- 0x1023B9E18 → HYP_IoStoreOnDemand_ProcessConfig
+- 0x1023B8BEC → HYP_IoStoreOnDemand_ParseConfigEntry
+- 0x1023BAC8C → HYP_IoStoreOnDemand_CheckSuspendAndProcessConfig
+- 0x10112CCCC → HYP_Config_QueryStringSetting
+
+The rename routine is deliberately conservative: it first verifies ImageBase 0x100000000, requires an exact function start, and renames only if the existing name is IDA's default sub_<EA>. It leaves every existing custom/user name untouched. All proposed labels retain HYP_ until independently confirmed. The script changes IDB names only; it does not patch bytes, attach to the game, read live process memory, or inspect/scan a core.
+
+Download:
+
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/f29205dfde951fbf299c7f61efc5783e2edbe1f7/tools/map_asset_inventory/chest_probe/ida_iostore_key_manager_trace.py" -o /tmp/ida_iostore_key_manager_trace.py
+
+In the existing SilverPalaceClient IDA database, use File → Script file and select /tmp/ida_iostore_key_manager_trace.py. The report is written to /tmp/SilverPalace_IoStore_KeyManager_Trace.txt and copied to the clipboard when pbcopy is available. Review the initial GUARDED IDA FUNCTION RENAMES section to see which names were applied or skipped, then inspect the manager accessor and +0x68 virtual-call target evidence in the rest of the report.
