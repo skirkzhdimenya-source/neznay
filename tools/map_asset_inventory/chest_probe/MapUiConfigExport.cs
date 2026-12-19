@@ -8,6 +8,7 @@ using CUE4Parse.FileProvider.Objects;
 using CUE4Parse.UE4.IO;
 using CUE4Parse.UE4.Objects.Core.Misc;
 using CUE4Parse.UE4.Versions;
+using CUE4Parse.UE4.VirtualFileSystem;
 
 const ulong defaultKeyVirtualAddress = 0x10A8249F8;
 const int defaultKeyLength = 32;
@@ -22,7 +23,7 @@ var playCoverPakRoot = Path.Combine(playCoverApp, "cookeddata", "silverpalace", 
 var aesFile = args.Length > 0 ? Path.GetFullPath(args[0]) : "/tmp/SilverPalace_AES_Key_All342.txt";
 var outputRoot = args.Length > 1
     ? Path.GetFullPath(args[1])
-    : Path.Combine(home, "SilverPalaceMapInventory", "map_image_probe", "map_ui_configs");
+    : Path.Combine(home, "SilverPalaceMapInventory", "map_image_probe", "map_ui_configs_by_container");
 
 RequireDirectory(pakRoot, "PersistentDownloadDir Paks root");
 RequireDirectory(playCoverPakRoot, "PlayCover Paks root");
@@ -125,6 +126,7 @@ var candidateAssets = provider.Files.Values
     .Where(file => file.Extension.Equals("uasset", StringComparison.OrdinalIgnoreCase))
     .Where(file =>
         file.Path.Contains("/CommonSubModule/MapUI/", StringComparison.OrdinalIgnoreCase) ||
+        file.Path.Contains("/Atlas/Icon/BigMap/", StringComparison.OrdinalIgnoreCase) ||
         file.Path.Contains("/Textures/GlobalMap/", StringComparison.OrdinalIgnoreCase) ||
         file.Path.EndsWith("/T_SatMap_D.uasset", StringComparison.OrdinalIgnoreCase) ||
         file.Path.EndsWith("/T_NewLandscapeWeight_Mask.uasset", StringComparison.OrdinalIgnoreCase))
@@ -151,15 +153,17 @@ Add(report, "Candidate texture/sprite assets indexed: " + candidateAssets.Length
 Add(report, "");
 
 var csv = new StringBuilder();
-csv.AppendLine("WidgetPath,Bytes,AssetNameMatches,SpecialMapReferences");
+csv.AppendLine("SourceContainer,WidgetPath,Bytes,SHA256,AssetNameMatches,SpecialMapReferences");
 var savedCount = 0;
 var failedCount = 0;
 
 foreach (var file in relevantFiles)
 {
+    var sourceContainer = file is VfsEntry sourceEntry ? sourceEntry.Vfs.Name : file.GetType().Name;
     try
     {
         var bytes = provider.SaveAsset(file);
+        var digest = Convert.ToHexString(SHA256.HashData(bytes));
         var text = Encoding.UTF8.GetString(bytes);
         var relative = file.Path;
         const string marker = "/UI/JSONContent/";
@@ -168,9 +172,11 @@ foreach (var file in relevantFiles)
             relative = relative[(markerIndex + marker.Length)..];
 
         relative = relative.Replace('\\', '/');
-        var destination = Path.GetFullPath(Path.Combine(outputRoot, relative));
-        if (!destination.StartsWith(Path.GetFullPath(outputRoot) + Path.DirectorySeparatorChar, StringComparison.Ordinal))
-            throw new InvalidOperationException("Resolved output path escaped output directory.");
+        var sourceDirectory = Regex.Replace(sourceContainer, @"[^A-Za-z0-9._-]+", "_");
+        var sourceRoot = Path.GetFullPath(Path.Combine(outputRoot, sourceDirectory));
+        var destination = Path.GetFullPath(Path.Combine(sourceRoot, relative));
+        if (!destination.StartsWith(sourceRoot + Path.DirectorySeparatorChar, StringComparison.Ordinal))
+            throw new InvalidOperationException("Resolved output path escaped source directory.");
 
         Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
         File.WriteAllBytes(destination, bytes);
@@ -182,14 +188,16 @@ foreach (var file in relevantFiles)
             var assetName = Path.GetFileNameWithoutExtension(asset.Path);
             if (assetName.Length >= 5 && text.Contains(assetName, StringComparison.OrdinalIgnoreCase))
             {
-                assetMatches.Add(asset.Path);
-                Add(report, "ASSET_NAME_REFERENCE: " + file.Path + " -> " + asset.Path);
+                var assetContainer = asset is VfsEntry assetEntry ? assetEntry.Vfs.Name : asset.GetType().Name;
+                assetMatches.Add(asset.Path + " [" + assetContainer + "]");
+                Add(report, "ASSET_NAME_REFERENCE: " + sourceContainer + " | " + file.Path + " -> " +
+                    asset.Path + " | assetContainer=" + assetContainer);
             }
         }
 
         var specialMatches = Regex.Matches(
                 text,
-                @"(?i)\b(?:SP_WP_Mask_[A-Za-z0-9_]+|T_[A-Za-z0-9_]*(?:Map|Mask)[A-Za-z0-9_]*)\b")
+                @"(?i)\\b(?:SP_WP_[A-Za-z0-9_]+|T_[A-Za-z0-9_]*(?:Map|Mask)[A-Za-z0-9_]*|Img_BigMap_[A-Za-z0-9_]+|bg_map_[A-Za-z0-9_]+|icon_map_world_[A-Za-z0-9_]+)\\b")
             .Cast<Match>()
             .Select(match => match.Value)
             .Distinct(StringComparer.OrdinalIgnoreCase)
@@ -197,30 +205,35 @@ foreach (var file in relevantFiles)
             .ToArray();
 
         foreach (var match in specialMatches)
-            Add(report, "MAP_TEXTURE_TOKEN: " + file.Path + " -> " + match);
+            Add(report, "MAP_TEXTURE_TOKEN: " + sourceContainer + " | " + file.Path + " -> " + match);
 
-        Add(report, "JSON_EXPORTED: " + file.Path + " | bytes=" + bytes.Length +
+        Add(report, "JSON_EXPORTED: " + sourceContainer + " | " + file.Path + " | bytes=" + bytes.Length +
+            " | SHA256=" + digest +
             " | assetNameMatches=" + assetMatches.Count +
             " | specialMapReferences=" + specialMatches.Length);
 
         csv.AppendLine(string.Join(",",
+            Csv(sourceContainer),
             Csv(file.Path),
             bytes.Length.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            digest,
             assetMatches.Count.ToString(System.Globalization.CultureInfo.InvariantCulture),
-            Csv(string.Join(";", specialMatches))));
+            Csv(string.Join(";", assetMatches.Concat(specialMatches)))));
     }
     catch (Exception exception)
     {
         failedCount++;
-        Add(report, "JSON_EXPORT_ERROR: " + file.Path + " | " + exception.GetType().Name + ": " + exception.Message);
+        Add(report, "JSON_EXPORT_ERROR: " + sourceContainer + " | " + file.Path + " | " +
+            exception.GetType().Name + ": " + exception.Message);
     }
 }
-
 Add(report, "");
 Add(report, "CANDIDATE MAP TEXTURE / SPRITE ASSETS");
 Add(report, "-------------------------------------");
 foreach (var asset in candidateAssets)
-    Add(report, "ASSET_INDEXED: " + asset.Path + " | bytes=" + asset.Size + " | encrypted=" + asset.IsEncrypted);
+    Add(report, "ASSET_INDEXED: " +
+        (asset is VfsEntry assetEntry ? assetEntry.Vfs.Name : asset.GetType().Name) +
+        " | " + asset.Path + " | bytes=" + asset.Size + " | encrypted=" + asset.IsEncrypted);
 
 Add(report, "");
 Add(report, "EXPORT SUMMARY");
