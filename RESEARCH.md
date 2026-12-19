@@ -538,3 +538,34 @@ Proposed names:
 Both remain hypotheses pending additional class/API evidence. The script renames only when ImageBase equals `0x100000000`, the function starts exactly at the specified EA, and its current name is IDA's default `sub_<EA>`. Custom/user names are preserved. It changes IDB names only, not program bytes, live process state, or core files.
 
 README documentation was appended to `tools/map_asset_inventory/README.md` (commit `8fbd5e969947afd682e6b20df3d55c2d61ff15ef`). After running the helper, inspect the callers and vtable target evidence to determine the exact consumer interface. Continue excluding `1.0.0.33-001`; do not create another core or repeat the broad core scan. The zero-GUID Default AES path remains unresolved and should be traced independently through the manager's zero-GUID lookup or Default callback registration.
+
+
+## 28. Zero-GUID 32-byte key source path found in GUID/key registry constructor
+
+Reviewed the user's `SilverPalace_IoStore_Registry_API_Trace.txt` output. The new finding is in `sub_10110B414`, whose only reported code reference is the static initializer thunk at `0x107C06564`; it initializes the global GUID/key registry object returned by `HYP_IAS_GuidKeyRegistry_GetSingleton` at `0x10D1E4560`.
+
+### Observed zero-GUID path
+
+`sub_10110B414` initializes the registry fields and then:
+1. Calls `sub_1010EAF38`, a guarded singleton accessor for a second object.
+2. Checks that the object exists and that its virtual method at vtable offset `+0x38` returns nonzero.
+3. Calls a virtual method at vtable offset `+0x60`, passing a zero-initialized 32-byte stack buffer (`v9` + `v10`) as output.
+4. Checks all eight 32-bit words of that output buffer. If every word is zero, it does not register anything; if at least one word is nonzero, it creates a zeroed 16-byte GUID and calls `HYP_IAS_GuidKeyRegistry_StoreAndNotify(registry, &zero_guid, &key32)`.
+5. Obtains the separate subscriber collection through `sub_1010EAE64` and registers the registry object itself through `sub_10110B79C`.
+
+This is the first concrete binary path in the investigation that passes a 32-byte nonzero value under an all-zero GUID to the GUID/key registry. It is a strong candidate for the Default AES key source used by the target zero-GUID IoStore container. However, the identity of the provider object returned by `sub_1010EAF38`, the implementation behind its `+0x60` virtual method, and the actual bytes returned remain unknown. No AES key has yet been recovered or verified against `pakchunk0-extern-iosclient.utoc`.
+
+### Separate nonzero-GUID Pak registration route
+
+`sub_104FF9480` is a separate path. Its log format strings referenced in the user's report identify `RegisterPakKey` diagnostics. The function parses a GUID, rejects it if all 128 bits are zero, decodes a key value and requires 32 bytes, notifies subscribers through `sub_1010EAE64` and the `+0x68` interface, then stores the accepted entry via `sub_10109EA80(a1 + 200, &guid, 0)`. This is consistent with ordinary named/nonzero Pak key registration and explains why this function is not the Default/zero-GUID supplier.
+
+### Next helper committed
+
+Added `tools/map_asset_inventory/chest_probe/ida_iostore_default_key_provider_trace.py` at commit `eda628c2e9c39797c15365553dcfbe5756431693` (blob SHA to be confirmed after final fetch). It proposes guarded HYP_ names:
+- `0x10110B414` → `HYP_IAS_GuidKeyRegistry_InitializeDefaultKey`
+- `0x1010EAF38` → `HYP_IAS_KeyMaterialProvider_GetSingleton`
+- `0x104FF9480` → `HYP_Pak_RegisterNonzeroGuidKey`
+
+The helper inspects `sub_1010EAF38`, `sub_107C06564`, `sub_107C06660`, `sub_10109EA80`, `sub_104FAB868`, and the two virtual call sites `+0x38`/`+0x60`, alongside subscriber and key insertion paths. It also examines xrefs to the relevant globals and `RegisterPakKey` diagnostic format objects. ImageBase must match `0x100000000`; a rename occurs only if the current name exactly matches IDA's auto-generated `sub_<EA>`; custom user names are never overwritten. All labels retain `HYP_` pending confirmation.
+
+README documentation was appended at commit `28b6e7a5f4598d7075dcd582e22de6fcf93f4eb3`. The new helper is committed but has not yet been executed in IDA. Run it in the existing SilverPalaceClient database using File → Script file. The report path is `/tmp/SilverPalace_IoStore_DefaultKey_Provider_Trace.txt`. Continue excluding `1.0.0.33-001`; do not create a new core or repeat the wide core scan. After provider identity and method implementation are known, recover/observe its 32-byte output through a permitted offline/static route and test that exact value against the existing target IoStore directory-index validator before claiming success.
