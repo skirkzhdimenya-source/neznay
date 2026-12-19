@@ -190,7 +190,7 @@ try
     var exportName = ioPackage.CreateFNameFromMappedName(ioPackage.ExportMap[exportIndex].ObjectName).Text;
     Console.WriteLine("Matched export: " + exportName + " | index=" + exportIndex);
 
-    var exportObject = ioPackage.GetExport(exportIndex);
+    var exportObject = package.GetExport(exportIndex);
     Console.WriteLine("Matched export object type: " + (exportObject?.GetType().FullName ?? "<null>"));
     if (exportObject is not USkeletalMesh skeletalMesh)
         throw new InvalidOperationException("The matched export did not deserialize as USkeletalMesh.");
