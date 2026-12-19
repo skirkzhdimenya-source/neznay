@@ -158,7 +158,6 @@ Add(report, "VFS mounted by zero-GUID Default key: " + mountedByDefaultKey);
 Add(report, "Mounted VFS: " + mountedReaders.Length);
 Add(report, "Unloaded VFS: " + unloadedReaders.Length);
 Add(report, "Indexed files: " + provider.Files.Count);
-Add(report, "Widget Blueprint packages selected: " + targetFiles.Count);
 Add(report, "");
 
 Add(report, "MOUNTED SOURCE STATUS");
@@ -205,6 +204,8 @@ foreach (var source in sources)
             targetFiles.Add((source.Label, file));
     }
 }
+Add(report, "");
+Add(report, "Widget Blueprint package files selected: " + targetFiles.Count);
 Add(report, "");
 
 Directory.CreateDirectory(outputRoot);
