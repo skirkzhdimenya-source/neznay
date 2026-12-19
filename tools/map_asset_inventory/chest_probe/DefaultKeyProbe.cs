@@ -1,0 +1,201 @@
+using System.Buffers.Binary;
+using System.Security.Cryptography;
+using System.Text;
+using CUE4Parse.Encryption.Aes;
+using CUE4Parse.FileProvider;
+using CUE4Parse.UE4.IO;
+using CUE4Parse.UE4.Versions;
+
+const ulong keyVirtualAddress = 0x10A8249F8;
+const int keyLength = 32;
+const string targetUtocName = "pakchunk0-extern-iosclient.utoc";
+const string excludedVersionToken = "1.0.0.33-001";
+
+var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+var documents = Path.Combine(home, "Library", "Containers", "com.elementagames.silverpalace.apple", "Data", "Documents", "SilverPalace");
+var pakRoot = Path.Combine(documents, "PersistentDownloadDir", "Paks");
+var playCoverApp = Path.Combine(home, "Library", "Containers", "io.playcover.PlayCover", "Applications", "com.elementagames.silverpalace.apple.app");
+var playCoverPakRoot = Path.Combine(playCoverApp, "cookeddata", "silverpalace", "content", "paks");
+var binaryPath = Path.Combine(playCoverApp, "SilverPalaceClient");
+
+static void RequireFile(string path, string label)
+{
+    if (!File.Exists(path))
+        throw new FileNotFoundException(label + " not found", path);
+}
+
+static long ResolveMachOFileOffset(string path, ulong virtualAddress, int length)
+{
+    using var stream = File.OpenRead(path);
+    using var reader = new BinaryReader(stream);
+    if (stream.Length < 32)
+        throw new InvalidDataException("Mach-O header is truncated.");
+
+    var header = reader.ReadBytes(32);
+    var magic = BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(0, 4));
+    if (magic != 0xFEEDFACF)
+        throw new InvalidDataException("Expected a little-endian 64-bit Mach-O image.");
+
+    var commandCount = BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(16, 4));
+    var commandBytes = BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(20, 4));
+    var commandStart = 32L;
+    if (commandStart + commandBytes > stream.Length)
+        throw new InvalidDataException("Mach-O load-command area exceeds file size.");
+
+    for (uint i = 0; i < commandCount; i++)
+    {
+        stream.Position = commandStart;
+        var prefix = reader.ReadBytes(8);
+        if (prefix.Length != 8)
+            throw new InvalidDataException("Truncated Mach-O load command.");
+
+        var command = BinaryPrimitives.ReadUInt32LittleEndian(prefix.AsSpan(0, 4));
+        var commandSize = BinaryPrimitives.ReadUInt32LittleEndian(prefix.AsSpan(4, 4));
+        if (commandSize < 8 || commandStart + commandSize > stream.Length)
+            throw new InvalidDataException("Invalid Mach-O load-command size.");
+
+        if (command == 0x19 && commandSize >= 72)
+        {
+            stream.Position = commandStart;
+            var segment = reader.ReadBytes(72);
+            var segmentName = Encoding.ASCII.GetString(segment, 8, 16).TrimEnd('\0');
+            var vmAddress = BinaryPrimitives.ReadUInt64LittleEndian(segment.AsSpan(24, 8));
+            var vmSize = BinaryPrimitives.ReadUInt64LittleEndian(segment.AsSpan(32, 8));
+            var fileOffset = BinaryPrimitives.ReadUInt64LittleEndian(segment.AsSpan(40, 8));
+            var fileSize = BinaryPrimitives.ReadUInt64LittleEndian(segment.AsSpan(48, 8));
+
+            var requestedEnd = checked(virtualAddress + (ulong)length);
+            var segmentFileBackedEnd = checked(vmAddress + fileSize);
+            var segmentVirtualEnd = checked(vmAddress + vmSize);
+            if (virtualAddress >= vmAddress &&
+                requestedEnd <= segmentFileBackedEnd &&
+                requestedEnd <= segmentVirtualEnd &&
+                fileOffset + (virtualAddress - vmAddress) + (ulong)length <= (ulong)stream.Length)
+            {
+                return checked((long)(fileOffset + virtualAddress - vmAddress));
+            }
+        }
+
+        commandStart += commandSize;
+    }
+
+    throw new InvalidDataException(
+        "No file-backed Mach-O segment contains VA 0x" + virtualAddress.ToString("X") +
+        " (length " + length + ").");
+}
+
+static byte[] ReadStaticKey(string binaryPath, ulong virtualAddress, int length)
+{
+    var offset = ResolveMachOFileOffset(binaryPath, virtualAddress, length);
+    using var stream = File.OpenRead(binaryPath);
+    stream.Position = offset;
+    var bytes = new byte[length];
+    stream.ReadExactly(bytes);
+    return bytes;
+}
+
+static IEnumerable<string> FindTargetUtocs(IEnumerable<string> roots)
+{
+    foreach (var root in roots.Where(Directory.Exists))
+    {
+        foreach (var path in Directory.EnumerateFiles(root, targetUtocName, SearchOption.AllDirectories))
+        {
+            var segments = path.Split(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            if (segments.Any(segment => segment.Contains(excludedVersionToken, StringComparison.OrdinalIgnoreCase)))
+                continue;
+            yield return Path.GetFullPath(path);
+        }
+    }
+}
+
+try
+{
+    RequireFile(binaryPath, "SilverPalaceClient executable");
+
+    var keyBytes = ReadStaticKey(binaryPath, keyVirtualAddress, keyLength);
+    if (keyBytes.Length != keyLength || keyBytes.All(value => value == 0))
+        throw new InvalidDataException("The selected static key material is empty or invalid.");
+
+    var keyHex = Convert.ToHexString(keyBytes);
+    var keyFingerprint = Convert.ToHexString(SHA256.HashData(keyBytes));
+    CryptographicOperations.ZeroMemory(keyBytes);
+
+    var targets = FindTargetUtocs(new[] { pakRoot, playCoverPakRoot })
+        .Distinct(StringComparer.OrdinalIgnoreCase)
+        .ToArray();
+
+    Console.WriteLine("SILVER PALACE ZERO-GUID DEFAULT KEY VALIDATION");
+    Console.WriteLine("Static key source VA: 0x" + keyVirtualAddress.ToString("X"));
+    Console.WriteLine("Key length: 32 bytes");
+    Console.WriteLine("Key SHA-256 fingerprint: " + keyFingerprint);
+    Console.WriteLine("Target UTOC matches: " + targets.Length);
+    if (targets.Length == 0)
+        throw new FileNotFoundException("Target UTOC was not found in the installed non-.33 Paks roots.");
+    if (targets.Length > 1)
+    {
+        Console.WriteLine("More than one target UTOC was found; refusing to choose implicitly.");
+        foreach (var target in targets)
+            Console.WriteLine("Candidate container: " + target);
+        return 2;
+    }
+
+    var utocPath = targets[0];
+    Console.WriteLine("Target container: " + Path.GetFileName(utocPath));
+    Console.WriteLine("Container path: " + utocPath);
+
+    var providerRoot = Path.GetDirectoryName(utocPath)!;
+    var provider = new DefaultFileProvider(
+        providerRoot,
+        SearchOption.TopDirectoryOnly,
+        new VersionContainer(EGame.GAME_SilverPalace),
+        StringComparer.OrdinalIgnoreCase);
+
+    provider.Initialize();
+    provider.ReadScriptData = false;
+    provider.RegisterVfs(utocPath);
+    provider.Mount();
+
+    var readers = provider.MountedVfs
+        .Concat(provider.UnloadedVfs)
+        .OfType<IoStoreReader>()
+        .Where(reader => reader.Name.Equals(Path.GetFileName(utocPath), StringComparison.OrdinalIgnoreCase))
+        .Distinct()
+        .ToArray();
+
+    Console.WriteLine("Matching IoStore readers: " + readers.Length);
+    if (readers.Length != 1)
+        throw new InvalidOperationException("Expected exactly one registered target IoStore reader.");
+
+    var targetReader = readers[0];
+    Console.WriteLine("Encryption GUID: " + targetReader.EncryptionKeyGuid);
+    Console.WriteLine("Encrypted: " + targetReader.IsEncrypted);
+    Console.WriteLine("Has directory index: " + targetReader.HasDirectoryIndex);
+    Console.WriteLine("Encryption method: " + targetReader.TocResource.EncryptionMethod);
+
+    if (!targetReader.IsEncrypted || targetReader.EncryptionKeyGuid != new CUE4Parse.UE4.Objects.Core.Misc.FGuid(0))
+        throw new InvalidOperationException("Target is not the expected encrypted zero-GUID IoStore container.");
+    if (!targetReader.HasDirectoryIndex)
+        throw new InvalidOperationException("Target has no encrypted directory index to validate.");
+
+    var valid = targetReader.TestAesKey(new FAesKey(keyHex));
+    Console.WriteLine("Directory-index validation: " + (valid ? "PASS" : "FAIL"));
+    if (!valid)
+    {
+        Console.WriteLine("Result: this embedded constant did not validate as the target container AES key.");
+        return 1;
+    }
+
+    targetReader.AesKey = new FAesKey(keyHex);
+    var mountedAfterKey = provider.Mount();
+    var targetMounted = provider.MountedVfs.OfType<IoStoreReader>()
+        .Any(reader => reader.Name.Equals(Path.GetFileName(utocPath), StringComparison.OrdinalIgnoreCase));
+    Console.WriteLine("Mount count after key assignment: " + mountedAfterKey);
+    Console.WriteLine("Target reader mounted: " + targetMounted);
+    Console.WriteLine("Result: embedded 32-byte material passed the exact target IoStore directory-index test.");
+    return targetMounted ? 0 : 3;
+}
+catch (Exception ex)
+{
+    Console.WriteLine("VALIDATION ERROR: " + ex.GetType().Name + ": " + ex.Message);
+    return 10;
+}
