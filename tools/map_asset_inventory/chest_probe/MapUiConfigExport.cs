@@ -197,7 +197,7 @@ foreach (var file in relevantFiles)
 
         var specialMatches = Regex.Matches(
                 text,
-                @"(?i)\\b(?:SP_WP_[A-Za-z0-9_]+|T_[A-Za-z0-9_]*(?:Map|Mask)[A-Za-z0-9_]*|Img_BigMap_[A-Za-z0-9_]+|bg_map_[A-Za-z0-9_]+|icon_map_world_[A-Za-z0-9_]+)\\b")
+                @"(?i)\b(?:SP_WP_[A-Za-z0-9_]+|T_[A-Za-z0-9_]*(?:Map|Mask)[A-Za-z0-9_]*|Img_BigMap_[A-Za-z0-9_]+|bg_map_[A-Za-z0-9_]+|icon_map_world_[A-Za-z0-9_]+)\b")
             .Cast<Match>()
             .Select(match => match.Value)
             .Distinct(StringComparer.OrdinalIgnoreCase)
