@@ -14,7 +14,7 @@ OUTPUT = "/tmp/SilverPalace_IoStore_KeyPath_IDA.txt"
 
 TARGET_STRING_RE = re.compile(
     r"(ReadPakEncryptionGuidDigits|GetPakEncryptionKey|GetRegisterEncryptionKey|"
-    r"RegisterEncryptionKey|FEncryptionKeyManager|FCoreDelegates|FNamedAESKey|"
+    r"RegisterEncryptionKey|TryGetKey|ContainsKey|GetPrincipalEncryptionKey|FEncryptionKeyManager|FCoreDelegates|FNamedAESKey|"
     r"pak.?encrypt|encrypt.?pak|encryption.?key|io.?store|"
     r"aes.?256|aes.?128|aes.?key|cryptokey|decrypt.?data)",
     re.IGNORECASE
@@ -25,7 +25,7 @@ SOURCE_PATH_RE = re.compile(
 )
 SYMBOL_RE = re.compile(
     r"(GetPakEncryptionKeyDelegate|GetRegisterEncryptionKeyMulticastDelegate|"
-    r"RegisterEncryptionKey|FEncryptionKeyManager|FNamedAESKey|"
+    r"RegisterEncryptionKey|TryGetKey|ContainsKey|GetPrincipalEncryptionKey|FEncryptionKeyManager|FNamedAESKey|"
     r"ReadPakEncryptionGuidDigits|IoStore|PakFile|EncryptionKey|AES.?Key|"
     r"DecryptData|DecryptBuffer)",
     re.IGNORECASE
