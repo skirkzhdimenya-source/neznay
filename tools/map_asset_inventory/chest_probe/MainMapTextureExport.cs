@@ -123,6 +123,76 @@ try
         .Distinct()
         .ToArray();
 
+    var packageNameVariants = new[]
+    {
+        mainMapPackageName,
+        "SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main",
+        "/SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main",
+        "../../../SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main",
+        "/Game/Maps/WP/SP_OW_Main/SP_OW_Main.umap"
+    };
+    var packageIdsByName = packageNameVariants
+        .Select(name => (Name: name, Id: FPackageId.FromName(name)))
+        .ToArray();
+    var packageNamesById = packageIdsByName
+        .GroupBy(item => item.Id.id)
+        .ToDictionary(group => group.Key, group => string.Join(" || ", group.Select(item => item.Name)));
+
+    Console.WriteLine("PACKAGE_NAME_HASH_VARIANTS:");
+    foreach (var variant in packageIdsByName)
+        Console.WriteLine("PACKAGE_NAME_HASH: " + variant.Name + " | 0x" + variant.Id.id.ToString("X16"));
+
+    var mapReaders = readers
+        .Where(reader => reader.Name.Contains("mapswpsp_ow_main", StringComparison.OrdinalIgnoreCase))
+        .OrderBy(reader => reader.Name, StringComparer.OrdinalIgnoreCase)
+        .ToArray();
+    var exactPackageIdAnyTypeMatches = 0;
+
+    Console.WriteLine("MAP-SPLIT READERS: " + mapReaders.Length);
+    foreach (var reader in mapReaders)
+    {
+        var ue5Reader = reader.Game >= EGame.GAME_UE5_0;
+        var expectedChunkType = ue5Reader
+            ? (byte)EIoChunkType5.ExportBundleData
+            : (byte)EIoChunkType.ExportBundleData;
+        var type = ue5Reader ? typeof(EIoChunkType5) : typeof(EIoChunkType);
+
+        Console.WriteLine(
+            "MAP_READER: " + reader.Name +
+            " | Game=" + reader.Game +
+            " | UE5ChunkLayout=" + ue5Reader +
+            " | expectedExportBundleType=" + expectedChunkType +
+            " | PackageIdIndex=" + reader.PackageIdIndex.Count +
+            " | OptionalSegmentPackageIdIndex=" + reader.OptionalSegmentPackageIdIndex.Count +
+            " | chunks=" + reader.TocResource.ChunkIds.Length);
+
+        if (reader.PackageIdIndex.TryGetValue(mainMapPackageId, out var indexedMapFile))
+            Console.WriteLine("MAP_PACKAGE_INDEX_MATCH: " + indexedMapFile.Path);
+        if (reader.OptionalSegmentPackageIdIndex.TryGetValue(mainMapPackageId, out var optionalMapFile))
+            Console.WriteLine("MAP_OPTIONAL_SEGMENT_INDEX_MATCH: " + optionalMapFile.Path);
+
+        for (var index = 0; index < reader.TocResource.ChunkIds.Length; index++)
+        {
+            var chunk = reader.TocResource.ChunkIds[index];
+            var nameHint = packageNamesById.TryGetValue(chunk.ChunkId, out var names)
+                ? names
+                : "<no candidate-name hash match>";
+            var chunkTypeName = Enum.GetName(type, chunk.ChunkType) ?? "UNKNOWN";
+            if (chunk.ChunkId == mainMapPackageId.id)
+                exactPackageIdAnyTypeMatches++;
+
+            Console.WriteLine(
+                "MAP_TOC_CHUNK: " + reader.Name +
+                " | tocIndex=" + index +
+                " | ChunkId=0x" + chunk.ChunkId.ToString("X16") +
+                " | ChunkType=" + chunk.ChunkType + "(" + chunkTypeName + ")" +
+                " | ChunkIndex=" + chunk._chunkIndex +
+                " | nameHint=" + nameHint);
+        }
+    }
+
+    Console.WriteLine("Exact main-map PackageId matches across all chunk types in map-split readers: " + exactPackageIdAnyTypeMatches);
+
     var packageCandidates = new List<(IoStoreReader Reader, uint TocIndex, FIoStoreEntry File)>();
     foreach (var reader in readers)
     {
