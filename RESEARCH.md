@@ -968,3 +968,37 @@ The audit intentionally does not filter version labels. The purpose is to establ
 README instructions are in commit `abd00d42f5c6e307584354e97e8460c98f832492`. The user must run the script on the Mac with Silver Palace running; preferably open the in-game world map during the 20-second trace so map-triggered resource reads are observable. The script was fetched back from GitHub and checked for PID selection, both lsof snapshots, vmmap, bounded fs_usage sampling, no version filtering, and clipboard reporting. Shell syntax passed `bash -n` in the working environment; macOS execution has not yet been performed.
 
 This audit supersedes assumptions about the active content root: use its output to decide which container directories to analyze next. Do not infer the full resource set from the install folder name alone.
+
+## Live process open-container audit — 2026-12-19 08:42 +0100
+
+The user ran `tools/map_asset_inventory/ProcessContainerAudit.sh` against the live process `SilverPalaceClient` PID 76913. This is a point-in-time process-handle/VM-map observation, not a full historical record of every asset ever loaded.
+
+### Open package-container handles observed
+
+The pre-trace and post-trace `lsof` snapshots showed matching sets of open `.ucas` files, including:
+
+- `Normal-1.0.0.1-001` through `Normal-1.0.0.1-015`: numerous asset containers. The Main World split set is represented across .1-005 (`pakchunk10`, `pakchunk13`), .1-006 (`pakchunk11`), .1-008 (`pakchunk8aa`), .1-009 (`pakchunk8ad`), .1-010 (`pakchunk8ae`), and .1-011 (`pakchunk8ac`). Other .1 subdirectories expose environment, character, animation, UI, effect, audio, vehicle and other resources.
+- `Normal-1.0.0.10-001`: Main World split resources `pakchunk10` and `pakchunk8aa` through `pakchunk8ae`, plus environment/character/effect/animation/extra assets.
+- `Normal-1.0.0.11-001`: Main World `pakchunk10`, `pakchunk11`, `pakchunk8aa`, `pakchunk8ab`, plus `artressplit02`.
+- `Normal-1.0.0.17-001`: Main World `pakchunk8aa`.
+- `Normal-1.0.0.20-001`: NPC, audio and extra resources.
+- `Normal-1.0.0.27-001`: Main World `pakchunk11`.
+- `BaseSpecial-1.0.0.10-001`, `.12-001`, `.20-001`, `.27-001`, and `.34-001`: extern/logicres/munin/project groups (not all categories exist in each patch).
+- `DLC-1.0.0.20-Japanese-001`, `DLC-1.0.0.23-Common-001`, and `DLC-1.0.0.29-Common-001`: chapter/localization containers.
+- `Data/Library/SilverPalace/Saved/Paks/BaseResource`: startup resource container.
+- PlayCover app `content/paks`: `pakchunk0-extern`, `hugin`, `logicres`, `munin`, and `project` UCAS/Pak files.
+
+### Important negative observations
+
+- No open handle whose path contains `Normal-1.0.0.31-001` appeared in either lsof snapshot.
+- No open handle whose path contains `Normal-1.0.0.33-001` appeared in either snapshot.
+- The VM map displayed four mappings of PlayCover's `pakchunk0-project-iosclient.pak`; it did not display a .31 or .33 mapped file.
+- The process did have open handles to multiple earlier Normal version directories and to BaseSpecial/DLC/PlayCover resources.
+
+These observations prove the process had those file handles open at the sample time. They do **not** prove that every open container was read during this exact 20-second interval, that no recently-read file was already closed, or that .31/.33 are never used in other states. Do not select .31 as the sole content root based on its directory label. The actual Main World package data appears distributed across several incremental `Normal-1.0.0.x` directories; inspect matching UTOC/UCAS pairs across the observed generations.
+
+### Filesystem-event trace limitation
+
+The 20-second `fs_usage` phase produced no lines matching resource paths. Therefore this run does not yet identify which of the open handles had active reads while the user was playing or when opening the world map. The raw `fs_usage_raw.txt` was retained locally but was not included in the pasted report; inspect that file before changing the tracing method.
+
+Source audit script: `tools/map_asset_inventory/ProcessContainerAudit.sh`, commit `045f978e121582db7e0b9b974867a050dc3b770e`. Report was produced at 2026-12-19 08:42:48 +0100 by PID 76913. Do not infer the current process's version solely from Info.plist or a single Normal directory. Keep `.33` excluded from extraction/search until actual client usage is established, but do not assume the .31 folder is active either.
