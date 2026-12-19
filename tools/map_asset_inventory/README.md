@@ -465,7 +465,7 @@ The first user run was generated at `2026-12-19 09:24:28 +01:00`. It registered 
 
 The helper initially submitted only the 342 GUID:key entries. That cannot resolve readers whose encryption GUID is all zero. The repo already contains a separate, previously validated `DefaultKeyProbe.cs`: it reads the embedded 32-byte Default material from the installed `SilverPalaceClient` at VA `0x10A8249F8`, validates it against the exact PlayCover `pakchunk0-extern-iosclient.utoc` directory index with `TestAesKey`, then calls `provider.SubmitKey(new FGuid(0), key)`. Its earlier successful run mounted 16 zero-GUID readers, including the target Extern reader.
 
-The revised Map UI helper now follows that proven sequence. It first validates the embedded key against the exact registered Extern reader and refuses to continue if validation fails. It then submits the verified zero-GUID Default key to the provider, records which zero-GUID readers mounted, and only then inventories UI paths/text/package exports. It does not brute-force the 342 nonzero-GUID map against empty GUID readers.
+The revised Map UI helper now follows that proven sequence. It first validates the embedded key against the exact registered Extern reader and refuses to continue if validation fails. It then submits the verified zero-GUID Default key to the provider, records which zero-GUID readers mounted, and only then inventories UI paths/text/package exports. It does not brute-force the 342 nonzero-GUID AES mappings against empty-GUID readers.
 
 Revised source: `tools/map_asset_inventory/chest_probe/MapUiResourceInventory.cs`, commit `39a7c2c9bba0d57734498ca48d9a3986e7346bc9`. Project file remains `MapUiResourceInventory.csproj`, commit `0eb36beeb15d4bbde92c65daba80de13de0701bc`.
 
