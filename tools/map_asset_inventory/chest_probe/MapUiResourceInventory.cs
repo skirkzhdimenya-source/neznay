@@ -1,3 +1,5 @@
+using System.Buffers.Binary;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using CUE4Parse.Encryption.Aes;
@@ -9,10 +11,16 @@ using CUE4Parse.UE4.Objects.Core.Misc;
 using CUE4Parse.UE4.Versions;
 using CUE4Parse.UE4.VirtualFileSystem;
 
+const ulong defaultKeyVirtualAddress = 0x10A8249F8;
+const int defaultKeyLength = 32;
+const string defaultKeyValidationContainer = "pakchunk0-extern-iosclient.utoc";
+
 var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+var playCoverApp = Path.Combine(home, "Library", "Containers", "io.playcover.PlayCover", "Applications", "com.elementagames.silverpalace.apple.app");
+var binaryPath = Path.Combine(playCoverApp, "SilverPalaceClient");
 var documents = Path.Combine(home, "Library", "Containers", "com.elementagames.silverpalace.apple", "Data", "Documents", "SilverPalace");
 var pakRoot = Path.Combine(documents, "PersistentDownloadDir", "Paks");
-var playCoverPakRoot = Path.Combine(home, "Library", "Containers", "io.playcover.PlayCover", "Applications", "com.elementagames.silverpalace.apple.app", "cookeddata", "silverpalace", "content", "paks");
+var playCoverPakRoot = Path.Combine(playCoverApp, "cookeddata", "silverpalace", "content", "paks");
 var aesFile = args.Length > 0 ? Path.GetFullPath(args[0]) : "/tmp/SilverPalace_AES_Key_All342.txt";
 var outputFile = args.Length > 1
     ? Path.GetFullPath(args[1])
@@ -20,6 +28,7 @@ var outputFile = args.Length > 1
 
 RequireDirectory(pakRoot, "PersistentDownloadDir Paks root");
 RequireDirectory(playCoverPakRoot, "PlayCover Paks root");
+RequireFile(binaryPath, "SilverPalaceClient executable");
 RequireFile(aesFile, "342-entry AES mapping file");
 
 var keyMatches = Regex.Matches(
@@ -93,44 +102,63 @@ foreach (var key in keys)
     }
 }
 
-var zeroGuid = new FGuid();
-var zeroGuidKeyAttempts = 0;
-var zeroGuidMountedReaders = new List<string>();
-var zeroGuidCandidateReaders = provider.UnloadedVfs.Count(reader =>
+var zeroGuid = new FGuid(0);
+var zeroGuidReadersBefore = provider.UnloadedVfs.Count(reader =>
     reader.IsEncrypted &&
     reader.EncryptionKeyGuid == zeroGuid &&
     reader.HasDirectoryIndex);
 
-foreach (var key in keys)
+var defaultKeyBytes = ReadStaticKey(binaryPath, defaultKeyVirtualAddress, defaultKeyLength);
+if (defaultKeyBytes.Length != defaultKeyLength || defaultKeyBytes.All(value => value == 0))
+    throw new InvalidDataException("The embedded zero-GUID Default key material is empty or invalid.");
+
+var defaultKeyHex = Convert.ToHexString(defaultKeyBytes);
+CryptographicOperations.ZeroMemory(defaultKeyBytes);
+
+var defaultKeyTargetPath = NormalizePath(Path.Combine(playCoverPakRoot, defaultKeyValidationContainer));
+var defaultKeyTargetReaders = provider.MountedVfs
+    .Concat(provider.UnloadedVfs)
+    .OfType<IoStoreReader>()
+    .Where(reader => NormalizePath(reader.Path).Equals(defaultKeyTargetPath, StringComparison.OrdinalIgnoreCase))
+    .ToArray();
+
+if (defaultKeyTargetReaders.Length != 1)
 {
-    var remainingZeroGuidReaders = provider.UnloadedVfs
-        .Where(reader =>
-            reader.IsEncrypted &&
-            reader.EncryptionKeyGuid == zeroGuid &&
-            reader.HasDirectoryIndex)
-        .ToArray();
-
-    if (remainingZeroGuidReaders.Length == 0)
-        break;
-
-    var mountedBefore = new HashSet<string>(
-        provider.MountedVfs.Select(reader => NormalizePath(reader.Path)),
-        StringComparer.OrdinalIgnoreCase);
-
-    zeroGuidKeyAttempts++;
-    provider.SubmitKey(zeroGuid, new FAesKey(key.Key));
-
-    var newlyMounted = provider.MountedVfs
-        .Where(reader => !mountedBefore.Contains(NormalizePath(reader.Path)))
-        .ToArray();
-
-    foreach (var reader in newlyMounted)
-    {
-        zeroGuidMountedReaders.Add(
-            reader.Name + " | matched AES map entry GUID=" + key.Guid +
-            " | indexed files=" + reader.FileCount);
-    }
+    throw new InvalidOperationException(
+        "Expected exactly one registered reader for the known Default-key validation container; found " +
+        defaultKeyTargetReaders.Length + ".");
 }
+
+var defaultKeyTargetReader = defaultKeyTargetReaders[0];
+if (!defaultKeyTargetReader.IsEncrypted ||
+    defaultKeyTargetReader.EncryptionKeyGuid != zeroGuid ||
+    !defaultKeyTargetReader.HasDirectoryIndex)
+{
+    throw new InvalidOperationException(
+        "The known Default-key validation container no longer has the expected encrypted zero-GUID directory index.");
+}
+
+var defaultKeyValidated = defaultKeyTargetReader.TestAesKey(new FAesKey(defaultKeyHex));
+if (!defaultKeyValidated)
+    throw new InvalidOperationException("The embedded Default key did not validate against the exact Extern UTOC directory index.");
+
+var zeroGuidMountCount = provider.SubmitKey(zeroGuid, new FAesKey(defaultKeyHex));
+var zeroGuidMountedReaders = provider.MountedVfs
+    .Where(reader => reader.IsEncrypted && reader.EncryptionKeyGuid == zeroGuid)
+    .Select(reader => reader.Name + " | indexed files=" + reader.FileCount)
+    .ToList();
+
+var zeroGuidReadersRemaining = provider.UnloadedVfs.Count(reader =>
+    reader.IsEncrypted &&
+    reader.EncryptionKeyGuid == zeroGuid &&
+    reader.HasDirectoryIndex);
+
+var defaultKeyTargetMounted = provider.MountedVfs
+    .OfType<IoStoreReader>()
+    .Any(reader => NormalizePath(reader.Path).Equals(defaultKeyTargetPath, StringComparison.OrdinalIgnoreCase));
+
+if (!defaultKeyTargetMounted)
+    throw new InvalidOperationException("The Default key passed directory-index validation but SubmitKey did not mount the exact Extern UTOC.");
 
 provider.Mount();
 
@@ -387,10 +415,10 @@ foreach (var source in sources)
 
 if (zeroGuidMountedReaders.Count > 0)
 {
-    Add(report, "ZERO-GUID AES MATCHES");
-    Add(report, "---------------------");
+    Add(report, "ZERO-GUID DEFAULT KEY MOUNTS");
+    Add(report, "----------------------------");
     foreach (var match in zeroGuidMountedReaders)
-        Add(report, "ZERO_GUID_AES_MATCH: " + match);
+        Add(report, "ZERO_GUID_DEFAULT_KEY_MOUNT: " + match);
     Add(report, "");
 }
 
@@ -413,9 +441,12 @@ Add(report, "Text bytes scanned: " + totalTextBytes);
 Add(report, "Text match snippets: " + totalTextMatches);
 Add(report, "UE packages loaded successfully: " + totalLoadedPackages);
 Add(report, "UE package load errors: " + totalPackageErrors);
-Add(report, "Zero-GUID encrypted readers identified: " + zeroGuidCandidateReaders);
-Add(report, "Zero-GUID AES candidates tested: " + zeroGuidKeyAttempts);
-Add(report, "Zero-GUID readers mounted: " + zeroGuidMountedReaders.Count);
+Add(report, "Embedded Default key source VA: 0x" + defaultKeyVirtualAddress.ToString("X"));
+Add(report, "Embedded Default key exact Extern UTOC validation: " + (defaultKeyValidated ? "PASS" : "FAIL"));
+Add(report, "Unloaded zero-GUID encrypted readers before Default key: " + zeroGuidReadersBefore);
+Add(report, "VFS mounted by zero-GUID Default key: " + zeroGuidMountCount);
+Add(report, "Zero-GUID readers currently mounted: " + zeroGuidMountedReaders.Count);
+Add(report, "Zero-GUID readers still unloaded: " + zeroGuidReadersRemaining);
 Add(report, "");
 Add(report, "END OF MAP UI RESOURCE INVENTORY");
 
@@ -456,6 +487,79 @@ void AddSource(
         dumpAllPaths,
         scanTextFiles,
         loadMatchingPackages));
+}
+
+static long ResolveMachOFileOffset(string path, ulong virtualAddress, int length)
+{
+    using var stream = File.OpenRead(path);
+    using var reader = new BinaryReader(stream);
+
+    if (stream.Length < 32)
+        throw new InvalidDataException("Mach-O header is truncated.");
+
+    var header = reader.ReadBytes(32);
+    var magic = BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(0, 4));
+    if (magic != 0xFEEDFACF)
+        throw new InvalidDataException("Expected a little-endian 64-bit Mach-O image.");
+
+    var commandCount = BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(16, 4));
+    var commandBytes = BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(20, 4));
+    var commandStart = 32L;
+
+    if (commandStart + commandBytes > stream.Length)
+        throw new InvalidDataException("Mach-O load-command area exceeds file size.");
+
+    for (uint i = 0; i < commandCount; i++)
+    {
+        stream.Position = commandStart;
+        var prefix = reader.ReadBytes(8);
+        if (prefix.Length != 8)
+            throw new InvalidDataException("Truncated Mach-O load command.");
+
+        var command = BinaryPrimitives.ReadUInt32LittleEndian(prefix.AsSpan(0, 4));
+        var commandSize = BinaryPrimitives.ReadUInt32LittleEndian(prefix.AsSpan(4, 4));
+
+        if (commandSize < 8 || commandStart + commandSize > stream.Length)
+            throw new InvalidDataException("Invalid Mach-O load-command size.");
+
+        if (command == 0x19 && commandSize >= 72)
+        {
+            stream.Position = commandStart;
+            var segment = reader.ReadBytes(72);
+            var vmAddress = BinaryPrimitives.ReadUInt64LittleEndian(segment.AsSpan(24, 8));
+            var vmSize = BinaryPrimitives.ReadUInt64LittleEndian(segment.AsSpan(32, 8));
+            var fileOffset = BinaryPrimitives.ReadUInt64LittleEndian(segment.AsSpan(40, 8));
+            var fileSize = BinaryPrimitives.ReadUInt64LittleEndian(segment.AsSpan(48, 8));
+
+            var requestedEnd = checked(virtualAddress + (ulong)length);
+            var segmentFileBackedEnd = checked(vmAddress + fileSize);
+            var segmentVirtualEnd = checked(vmAddress + vmSize);
+
+            if (virtualAddress >= vmAddress &&
+                requestedEnd <= segmentFileBackedEnd &&
+                requestedEnd <= segmentVirtualEnd &&
+                fileOffset + (virtualAddress - vmAddress) + (ulong)length <= (ulong)stream.Length)
+            {
+                return checked((long)(fileOffset + virtualAddress - vmAddress));
+            }
+        }
+
+        commandStart += commandSize;
+    }
+
+    throw new InvalidDataException(
+        "No file-backed Mach-O segment contains VA 0x" + virtualAddress.ToString("X") +
+        " (length " + length + ").");
+}
+
+static byte[] ReadStaticKey(string path, ulong virtualAddress, int length)
+{
+    var offset = ResolveMachOFileOffset(path, virtualAddress, length);
+    using var stream = File.OpenRead(path);
+    stream.Position = offset;
+    var bytes = new byte[length];
+    stream.ReadExactly(bytes);
+    return bytes;
 }
 
 static string NormalizePath(string path) => Path.GetFullPath(path);
