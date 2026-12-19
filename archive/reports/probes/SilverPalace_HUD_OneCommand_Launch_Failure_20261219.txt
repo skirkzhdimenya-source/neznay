@@ -1,0 +1,65 @@
+Last login: Sat Dec 19 18:33:52 on ttys000
+
+denisrazuvaev@MacBook-Pro ~ % >....                                            
+
+sudo -n "$DIR/sp_live_position_reader" "$PID" "$JSON" > "$DIR/reader.log" 2>&1 & 
+
+echo "Ожидаю первые координаты..."
+
+READY=0
+
+for i in {1..30}; do
+
+    if [ -s "$JSON" ] && grep -Eq '"status"[[:space:]]*:[[:space:]]*"ok"' "$JSON"; then
+
+        READY=1
+
+        break
+
+    fi
+
+    sleep 0.2
+
+done
+
+if [ "$READY" -ne 1 ]; then
+
+    echo "ОШИБКА: reader не выдал корректные координаты."
+
+    cat "$DIR/reader.log"
+
+    exit 1
+
+fi
+
+echo "Reader работает. Запускаю HUD..."
+
+pkill -x SilverPalaceHUD >/dev/null 2>&1 || true
+
+exec "$DIR/SilverPalaceHUD" "$JSON"
+
+Скачиваю исходники...
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+
+                                                                   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+
+100 13100  100 13100    0     0   43133      0 --:--:-- --:--:-- --:--:-- 43234
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+
+100 16727  100 16727    0     0   254k      0 --:--:-- --:--:-- --:--:-- 255k
+
+Собираю reader...
+
+Собираю HUD...
+
+Игра найдена: PID 48695
+
+Запрашиваю права для reader...
+
+Password:
+
+rm: /tmp/sp_live_position.json: Permission denied
+
+[Процесс завершен]
