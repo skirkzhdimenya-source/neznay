@@ -85,3 +85,19 @@ This rule applies to all project-related material the user sends directly in cha
 - After every save, read back the committed file and verify its canonical path, current `main` head, root layout, unchanged `j.txt`, and non-truncated recursive tree, following the mandatory workflow above.
 
 A task is not considered properly continued until the user's latest substantive text result has been persisted in the repository. This requirement applies to every Silver Palace research session, regardless of whether the result was pasted as a formal report or as ordinary chat text.
+
+## 9. Separate persistent worklogs for separate workstreams
+
+Do not use one undifferentiated memory/analysis document for unrelated project areas. Maintain a separate rolling worklog for each substantial task or subsystem.
+
+- A worklog is the assistant's persistent continuity record for that specific workstream: goal and acceptance criteria, current state, completed investigations, evidence links, exact script names/paths and whether they were actually run, confirmed findings, hypotheses, failed approaches, mistakes to avoid, IDA rename/application status where relevant, and the next concrete step.
+- Before continuing any workstream, find and reread its worklog. Do not rely only on chat memory, a prior answer, or a generic repository-wide summary.
+- After every substantive user result, new probe, correction, decision, or discovered failure, update the matching worklog. Preserve history and lessons; do not overwrite earlier conclusions without recording why they changed.
+- Preserve the user's raw supplied material separately under the correct `archive/` location as required by section 8. The worklog summarizes and links to evidence; it does not replace raw reports, logs, or data.
+- When the user switches to a different project task or subsystem, switch to that workstream's worklog. Create a new dedicated worklog when one does not exist, rather than mixing unrelated work into the map log.
+- Keep a small registry of active worklogs in this section so the correct document is easy to find. Add each new workstream document here when it is created.
+- A separate worklog is a rolling working-memory document, not a mandatory `_Analysis.md` sidecar for every incoming report. Do not create duplicate summaries when updating the relevant worklog is sufficient.
+
+### Active worklog registry
+
+- Silver Palace map and HUD: [SILVER_PALACE_MAP_WORKLOG.md](SILVER_PALACE_MAP_WORKLOG.md)
