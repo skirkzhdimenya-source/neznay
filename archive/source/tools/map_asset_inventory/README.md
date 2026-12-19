@@ -768,4 +768,4 @@ The current HUD uses the game's exported \`img_map_arrow.png\`, not a recreated 
 
 It copies that file into \`~/SilverPalaceHUD/img_map_arrow.png\`, builds the Swift HUD and C reader from the current sources, and updates the installed root-owned reader binary only when it differs from the freshly compiled version. The reader emits the confirmed RootComponent quaternion yaw as JSON field \`yaw\`; the HUD rotates the original texture from that value.
 
-The initial sprite offset is a calibration assumption. Verify it by turning in place through the four cardinal directions in-game; body yaw is implemented first and may differ from independent camera aim. The HUD still uses the existing map image and coordinate transform.
+The first in-game test showed that the sprite pointed exactly opposite to the character. The HUD base offset was therefore corrected by 180 degrees, from +90 to +270 degrees. Recheck the cardinal directions once after this adjustment; body yaw is implemented first and may differ from independent camera aim. The HUD still uses the existing map image and coordinate transform.

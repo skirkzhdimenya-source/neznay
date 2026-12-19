@@ -1391,3 +1391,22 @@ The existing local launcher is itself the old version and must be replaced once 
 ### Verification boundary
 
 The corrected launcher and exact GitHub Swift source can be read back and verified here. No claim is made that the Mac Swift build has passed; that remains the next user-side check.
+
+
+## 40. In-game arrow points exactly opposite; base offset corrected by 180 degrees — 2026-12-19
+
+### User's runtime feedback
+
+The user confirmed the live arrow is almost correct but points backwards: it faces exactly the opposite direction from the character. Raw feedback is preserved at \`archive/reports/probes/SilverPalaceHUD_Arrow_Orientation_Feedback_20261219.txt\`.
+
+### Calibration correction
+
+- The previously selected base offset was \`+90°\`.
+- An exactly reversed arrow requires a half-turn, not a change to the quaternion read, axis mapping, or player coordinates.
+- Changed \`arrowBaseOrientationOffsetDegrees\` from \`90.0\` to \`270.0\` (equivalent to adding 180 degrees).
+- No C reader or memory-reading changes were made. The JSON yaw continues to come from the already-confirmed RootComponent quaternion.
+- Updated the source README calibration note to record the observed in-game result and correction.
+
+### Next validation
+
+Rerun the same pinned launcher and confirm that the arrow now points in the character's facing direction while rotating. If it does, body-facing sprite calibration is complete; the remaining separate question is whether camera aim can diverge from body yaw.

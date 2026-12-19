@@ -27,7 +27,7 @@ private final class MapOverlayView: NSView {
     private var mapImage: NSImage?
     private var playerArrowImage: NSImage?
     private var playerYawDegrees: Double?
-    private let arrowBaseOrientationOffsetDegrees = 90.0
+    private let arrowBaseOrientationOffsetDegrees = 270.0
     private var playerPoint: CGPoint?
     private var playerOutsideMap = false
 
