@@ -14,7 +14,17 @@ using CUE4Parse.UE4.Versions;
 using CUE4Parse_Conversion;
 using CUE4Parse_Conversion.Options;
 
-const string contentVersion = "Normal-1.0.0.31-001";
+var mapUtocRelativePaths = new[]
+{
+    Path.Combine("Normal-1.0.0.1-001", "pakchunk8ab-mapswpsp_ow_main_two_and_three-iosclient.utoc"),
+    Path.Combine("Normal-1.0.0.1-005", "pakchunk10-mapswpsp_ow_main_a_to_m-iosclient.utoc"),
+    Path.Combine("Normal-1.0.0.1-005", "pakchunk13-mapswp-iosclient.utoc"),
+    Path.Combine("Normal-1.0.0.1-006", "pakchunk11-mapswpsp_ow_main_n_to_z-iosclient.utoc"),
+    Path.Combine("Normal-1.0.0.1-008", "pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient.utoc"),
+    Path.Combine("Normal-1.0.0.1-009", "pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient.utoc"),
+    Path.Combine("Normal-1.0.0.1-010", "pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient.utoc"),
+    Path.Combine("Normal-1.0.0.1-011", "pakchunk8ac-mapswpsp_ow_main_four_and_five-iosclient.utoc")
+};
 const string tilePrefix = "SP_OW_Main_HLOD1_256m_599m_L0_";
 const string tileSuffix = "_Mobile_Texture_BaseColor";
 const string keyPattern = @"(?m)^([0-9A-Fa-f]{32})\s*=\s*([0-9A-Fa-f]{64})\s*$";
@@ -188,32 +198,35 @@ try
     var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
     var documents = Path.Combine(home, "Library", "Containers", "com.elementagames.silverpalace.apple", "Data", "Documents", "SilverPalace");
     var pakRoot = Path.Combine(documents, "PersistentDownloadDir", "Paks");
-    var activePakDir = Path.Combine(pakRoot, contentVersion);
     var playCoverApp = Path.Combine(home, "Library", "Containers", "io.playcover.PlayCover", "Applications", "com.elementagames.silverpalace.apple.app");
     var playCoverPakRoot = Path.Combine(playCoverApp, "cookeddata", "silverpalace", "content", "paks");
     var globalUtoc = Path.Combine(playCoverPakRoot, "global.utoc");
     var aesFile = "/tmp/SilverPalace_AES_Key_All342.txt";
     var outputRoot = Path.Combine(home, "SilverPalaceMapInventory", "map_image_probe", "hlod_textures");
+    var mapUtocPaths = mapUtocRelativePaths.Select(path => Path.Combine(pakRoot, path)).ToArray();
 
     Console.WriteLine("SILVER PALACE MAIN MAP TEXTURE EXPORT");
-    Console.WriteLine("Content root: " + activePakDir);
+    Console.WriteLine("Map container root: " + pakRoot);
     Console.WriteLine("Global container: " + globalUtoc);
 
-    if (!Directory.Exists(activePakDir))
-    {
-        var safeDirectories = Directory.Exists(pakRoot)
-            ? Directory.GetDirectories(pakRoot, "Normal-*", SearchOption.TopDirectoryOnly)
-                .Select(path => Path.GetFileName(path))
-                .Where(name => name is not null && !name.Contains("1.0.0.33-001", StringComparison.OrdinalIgnoreCase))
-                .OrderBy(name => name, StringComparer.OrdinalIgnoreCase)
-                .ToArray()
-            : Array.Empty<string>();
-        Console.WriteLine("Available non-.33 content directories: " + string.Join(", ", safeDirectories));
-        throw new DirectoryNotFoundException("The previously researched 1.0.0.31 content directory was not found. No other version directory was scanned.");
-    }
+    if (!Directory.Exists(pakRoot))
+        throw new DirectoryNotFoundException("PersistentDownloadDir Paks root not found: " + pakRoot);
 
     RequireFile(globalUtoc, "Global IoStore UTOC");
+    RequireFile(Path.ChangeExtension(globalUtoc, ".ucas"), "Global IoStore UCAS");
     RequireFile(aesFile, "Existing 342-entry AES mapping file");
+
+    foreach (var utocPath in mapUtocPaths)
+    {
+        RequireFile(utocPath, "Map IoStore UTOC");
+        RequireFile(Path.ChangeExtension(utocPath, ".ucas"), "Map IoStore UCAS");
+        var utocInfo = new FileInfo(utocPath);
+        var ucasInfo = new FileInfo(Path.ChangeExtension(utocPath, ".ucas"));
+        Console.WriteLine(
+            "MAP_SOURCE_CONTAINER: " + Path.GetRelativePath(pakRoot, utocPath) +
+            " | UTOC=" + utocInfo.Length +
+            " | UCAS=" + ucasInfo.Length);
+    }
 
     var keyMatches = Regex.Matches(File.ReadAllText(aesFile), keyPattern);
     var allKeys = keyMatches.Cast<Match>()
@@ -247,12 +260,8 @@ try
     if (keys.Length != 5)
         throw new InvalidDataException("Expected exactly the five AES mappings used by the successful MainMapProbe.");
 
-    var utocCount = Directory.GetFiles(activePakDir, "*.utoc", SearchOption.TopDirectoryOnly).Length;
-    if (utocCount == 0)
-        throw new InvalidDataException("No UTOC files were found in the pinned 1.0.0.31 directory.");
-
     var provider = new DefaultFileProvider(
-        activePakDir,
+        pakRoot,
         SearchOption.TopDirectoryOnly,
         new VersionContainer(EGame.GAME_SilverPalace),
         StringComparer.OrdinalIgnoreCase);
@@ -260,6 +269,8 @@ try
     provider.Initialize();
     provider.ReadScriptData = true;
     provider.RegisterVfs(globalUtoc);
+    foreach (var utocPath in mapUtocPaths)
+        provider.RegisterVfs(utocPath);
 
     var initialMounts = provider.Mount();
     var mountedByKeys = 0;
@@ -279,7 +290,7 @@ try
 
     provider.Mount();
 
-    Console.WriteLine("Content UTOCs: " + utocCount);
+    Console.WriteLine("Explicit map UTOCs registered: " + mapUtocPaths.Length);
     Console.WriteLine("AES mappings loaded: " + keys.Length);
     Console.WriteLine("Initial mounts: " + initialMounts);
     Console.WriteLine("Mounts unlocked by AES mappings: " + mountedByKeys);
@@ -302,6 +313,14 @@ try
     Console.WriteLine("MAIN_MAP_CURRENT_MOUNTS: " + provider.MountedVfs.Count);
     Console.WriteLine("MAIN_MAP_CURRENT_INDEXED_FILES: " + provider.Files.Count);
     Console.WriteLine("MAIN_MAP_PACKAGE_ID: 0x" + mainMapPackageId.id.ToString("X16"));
+    foreach (var reader in readers.OrderBy(reader => reader.Name, StringComparer.OrdinalIgnoreCase))
+    {
+        Console.WriteLine(
+            "MAP_PROVIDER_READER: " + reader.Name +
+            " | readOrder=" + reader.ReadOrder +
+            " | indexedPackages=" + reader.PackageIdIndex.Count +
+            " | path=" + reader.Path);
+    }
 
     var mapFileCandidates = new List<FIoStoreEntry>();
     foreach (var reader in readers)
