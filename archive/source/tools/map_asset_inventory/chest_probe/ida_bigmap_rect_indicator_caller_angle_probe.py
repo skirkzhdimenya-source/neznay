@@ -154,8 +154,8 @@ def apply_name_delta():
         old_comment = ida_funcs.get_func_cmt(f, 0) or ""
         if COMMENT_MARKER in old_comment:
             old_comment = old_comment.split(COMMENT_MARKER, 1)[0].rstrip()
-        block = "%s %s\\nEvidence: %s" % (COMMENT_MARKER, confidence, evidence)
-        new_comment = (old_comment + "\\n\\n" + block).strip() if old_comment else block
+        block = "%s %s\nEvidence: %s" % (COMMENT_MARKER, confidence, evidence)
+        new_comment = (old_comment + "\n\n" + block).strip() if old_comment else block
         try:
             comment_ok = ida_funcs.set_func_cmt(f, new_comment, 0)
         except Exception as exc:
@@ -373,7 +373,7 @@ def main():
     add("FINAL SUMMARY")
     add("-------------")
     add("Targets requested=%d" % len(TARGETS))
-    add("The report is evidence collection only; no IDA metadata changes are made.")
+    add("The report includes one guarded HYP_ name/comment delta; no executable code is modified.")
     add("END OF PROBE")
 
 
