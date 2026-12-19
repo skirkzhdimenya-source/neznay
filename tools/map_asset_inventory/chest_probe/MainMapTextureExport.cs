@@ -270,7 +270,17 @@ try
     provider.ReadScriptData = true;
     provider.RegisterVfs(globalUtoc);
     foreach (var utocPath in mapUtocPaths)
-        provider.RegisterVfs(utocPath);
+    {
+        try
+        {
+            provider.RegisterVfs(utocPath);
+            Console.WriteLine("REGISTERED_MAP_UTOC: " + utocPath);
+        }
+        catch (Exception ex)
+        {
+            throw new InvalidOperationException("Failed to register selected map UTOC: " + utocPath, ex);
+        }
+    }
 
     var initialMounts = provider.Mount();
     var mountedByKeys = 0;
