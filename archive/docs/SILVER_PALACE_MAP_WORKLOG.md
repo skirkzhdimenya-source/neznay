@@ -837,3 +837,35 @@ The origin pixel coordinate is normalized by 10240×8192, then projected into th
 ### Next step after first Mac run
 
 Use the selected image's printed pixel dimensions and observed marker placement to decide whether the full image extent/orientation matches the 10240×8192 runtime map origin. If it does, keep the current transform. If it is cropped, offset, or rotated, add explicit crop/origin calibration rather than guessing. Do not re-extract the map and do not rewrite the reader.
+
+## 24. One-command launch and one-time privileged reader setup — 2026-12-19
+
+### User-reported failure preserved
+
+- The user's terminal transcript is saved verbatim in archive/reports/probes/SilverPalace_HUD_OneCommand_Launch_Failure_20261219.txt.
+- Report blob: 2f88ed76ba0226cad8f1cde4861a90c78a3f5bf3.
+- The previous launch command stopped at rm /tmp/sp_live_position.json with Permission denied. The old reader had created that file as root; the unprivileged shell could not unlink it from sticky /tmp.
+
+### New one-command launcher
+
+- Added archive/source/hud/run_live_map_hud.sh.
+- Source blob: 0e26036021a7f12287460dc0c70c7ea7cc53d805.
+- It downloads and builds the current Swift HUD on every invocation.
+- On first setup only, it builds the existing C reader and installs it root-owned under /Library/PrivilegedHelperTools/SilverPalaceHUD.
+- It installs a fixed-purpose root-owned start helper in the same protected directory.
+- It adds one sudoers rule for the current user, allowing only that helper with no command-line arguments. It checks that sudoers.d is included and runs visudo -c before starting the reader.
+- The helper finds the running SilverPalaceClient itself, terminates any previous reader targeting the fixed JSON path, removes the stale root-owned JSON as root, starts the protected reader, and waits for a successful status=ok sample.
+- On subsequent launches, the user's command runs the helper via sudo -n, so no password is requested. The ordinary user cannot modify the installed reader/helper.
+- The fixed helper only targets the SilverPalaceClient process and /tmp/sp_live_position.json. It does not expose an arbitrary PID or output path argument.
+- The memory-reading C source and its pointer chain are unchanged; the reader's existing 200 ms behavior remains intact.
+
+### Documentation and validation
+
+- Updated archive/docs/HUD_README.md with the one-command usage and explicit first-run versus subsequent-run behavior.
+- Bash syntax validation completed with bash -n; no macOS privileged setup or runtime launch has been executed in this environment.
+- First setup still requires one administrator authentication to authorize installation of the root-owned helper and sudoers exception. Removing all administrative authorization before setup is not possible for task_for_pid access.
+- The next user-side validation is to run the documented one-line command while Silver Palace is open in PlayCover. First run: one password prompt for setup. Later runs: no password prompt.
+
+### Important limitation
+
+- The sudoers exception applies only to the root-owned, no-argument launcher in /Library/PrivilegedHelperTools/SilverPalaceHUD. Do not broaden it to the user-writable ~/SilverPalaceHUD/sp_live_position_reader binary or a wildcard command rule.
