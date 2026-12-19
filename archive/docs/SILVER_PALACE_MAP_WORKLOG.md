@@ -791,3 +791,49 @@ The runtime geometry correlation remains:
 1. Close the numeric BigMap/MiniMap enum mapping if the enum metadata or bytecode constants can be resolved without repeating old traces.
 2. Match the user's already obtained full map image's exact extent and orientation to 10240×8192. The image file is local to the user and is not included in this repository; do not redo extraction or ask for another full export.
 3. Add a map pane and live player marker to the existing Swift HUD using the existing `/tmp/sp_live_position.json` X/Y feed and the established `WorldPosToMapOriginPos` transform. Keep the 200 ms reader and its memory access path unchanged.
+
+## 23. First live map-marker HUD implementation committed — 2026-12-19
+
+### Source change
+
+- Updated archive/source/hud/SilverPalaceHUD.swift; new blob: ca6e8dc77858bf7dea34c27e088c80f35c6f23f7.
+- The existing position JSON contract remains unchanged: the Swift app still reads /tmp/sp_live_position.json and consumes the existing status, timestamp, PID, sequence, X/Y/Z, and pawn values.
+- The existing C reader archive/source/tools/sp_live_position_reader.c remains unchanged at blob 5abae272d8e9bee4c176d895ec48da0eb82da2e9. Its 200 ms memory-read pipeline was not edited or replaced.
+
+### HUD behavior added
+
+- Enlarged the existing click-through, always-on-top panel to include a map canvas.
+- Added the menu-bar command SP HUD → Choose Map Image….
+- Uses ImageIO to load the selected local image and read its actual pixel width/height.
+- Stores the selected path in UserDefaults and attempts to restore it on subsequent launches.
+- Draws the image aspect-fit without stretching and overlays a red/white player marker.
+- Reads the existing X/Y values from the same JSON sample every 200 ms and updates the marker without adding a memory read.
+- Shows current map-origin pixel coordinates in the status row; does not clamp out-of-bounds player positions to the image edge.
+- Warns if the selected image aspect ratio differs by more than 1% from the runtime origin ratio (10240/8192 = 1.25). Even matching aspect ratio is not treated as proof of full uncropped geographic extent or correct orientation.
+
+### Coordinate mapping used
+
+The marker calculation is based on the already traced native USPMapStatus_WorldPosToMapOriginPos method and the two strictly validated map objects (raw MapType 1 and 2):
+
+~~~text
+mapPixelX = 5120 + (worldX - 95852.1902) / 39.0625
+mapPixelY = 4096 + (worldY - 75424.9497) / 39.0625
+~~~
+
+The origin pixel coordinate is normalized by 10240×8192, then projected into the selected image's aspect-fit rectangle. No live widget Offset / ScaleValue is used.
+
+### Documentation
+
+- Updated archive/docs/HUD_README.md with corrected canonical raw GitHub paths, build instructions, image-selection instructions, transform details, and the remaining calibration caveat.
+- Build now includes ImageIO and UniformTypeIdentifiers in addition to Cocoa.
+
+### Validation status
+
+- Swift source was committed and fetched back from GitHub.
+- The reader source blob is unchanged.
+- The assistant container has a Linux Swift 6.2.1 compiler but no AppKit/macOS SDK. Attempting to retrieve the committed source for a local parse/build failed because the container could not resolve raw.githubusercontent.com. Therefore the Swift source has NOT been compiled or run, and no UI behavior is claimed as tested.
+- The user's next integration test is to rebuild only the HUD executable, launch it with the existing JSON path, and select the already assembled image from the menu-bar item. The existing reader can remain running.
+
+### Next step after first Mac run
+
+Use the selected image's printed pixel dimensions and observed marker placement to decide whether the full image extent/orientation matches the 10240×8192 runtime map origin. If it does, keep the current transform. If it is cropped, offset, or rotated, add explicit crop/origin calibration rather than guessing. Do not re-extract the map and do not rewrite the reader.
