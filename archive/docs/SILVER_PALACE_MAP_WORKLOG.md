@@ -938,3 +938,25 @@ Use the selected image's printed pixel dimensions and observed marker placement 
 - The already installed root-owned helper is a copy from the old heredoc and will not update merely by downloading a corrected runner. Patch the installed helper's two path strings once with elevated `sed`, then invoke that existing no-argument helper through `sudo -n`.
 - After that repair, starts should not request a password because the scoped sudoers rule has already been installed and validated.
 - Do not rerun or reconfigure sudoers, and do not reinstall/recompile the privileged C reader unless new evidence shows it is damaged.
+
+
+## 27. Map image picker activation fixed — 2026-12-19
+
+### User-observed failure
+
+- The user reported that selecting `SP HUD → Choose Map Image…` produced no visible file chooser.
+- The active Swift HUD sets the application activation policy to `.accessory` at launch. Its picker used asynchronous `NSOpenPanel.begin(completionHandler:)` without first activating the application.
+- In this accessory/menu-bar-only state, the panel was not visibly presented when invoked from the status-item menu. The user has confirmed the HUD window is visible and the reader is active; this is isolated to presenting the file chooser.
+
+### Source correction
+
+- Updated `archive/source/hud/SilverPalaceHUD.swift`.
+- When the user selects Choose Map Image, the HUD temporarily changes its activation policy to `.regular`, activates itself with `activate(ignoringOtherApps: true)`, and presents `NSOpenPanel.runModal()` at `.modalPanel` level.
+- The prior activation policy is restored with `defer` when the dialog returns or is cancelled.
+- On successful selection, the existing `loadMapImage(from:savePath:)` path handles pixel-size inspection, image display, and UserDefaults persistence. The marker/coordinate transform and 200 ms reader are unchanged.
+
+### Validation status
+
+- Swift source read-back and source-level assertions confirm the old asynchronous `begin` path is gone and the temporary activation plus modal picker path is present.
+- The assistant environment cannot execute AppKit/macOS UI, so the file chooser still requires validation on the user's Mac.
+- Next: download the pinned updated Swift source, rebuild/relaunch only the HUD, and select Choose Map Image. Keep the existing root reader running; do not redo sudoers setup or restart the memory-reading chain.

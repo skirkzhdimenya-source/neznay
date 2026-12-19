@@ -1,0 +1,12 @@
+SILVER PALACE HUD — USER-REPORTED MAP IMAGE PICKER DOES NOT OPEN
+Date: 2026-12-19
+Repository base commit: f721f59036dd03626212e66ac71c74e33a12bb12
+
+USER OBSERVATION
+The user reports that clicking the menu-bar item "Choose Map Image" does not open a file chooser. The HUD window is already visible and the live position reader has successfully started and published /tmp/sp_live_position.json.
+
+SOURCE STATE AT FAILURE
+The HUD app sets NSApplication activation policy to .accessory. The menu item action constructed NSOpenPanel and called begin(completionHandler:) but did not activate the application first.
+
+CORRECTION
+Temporarily switch NSApplication to .regular, call activate(ignoringOtherApps: true), display NSOpenPanel using runModal() at .modalPanel level, and restore the previous activation policy with defer. Keep the existing image-loading function and coordinate feed unchanged.

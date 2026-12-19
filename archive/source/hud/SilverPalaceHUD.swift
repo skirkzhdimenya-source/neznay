@@ -317,6 +317,15 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc private func chooseMapImage() {
+        let app = NSApplication.shared
+        let previousPolicy = app.activationPolicy
+        app.setActivationPolicy(.regular)
+        app.activate(ignoringOtherApps: true)
+
+        defer {
+            app.setActivationPolicy(previousPolicy)
+        }
+
         let chooser = NSOpenPanel()
         chooser.title = "Select the existing Silver Palace map image"
         chooser.message = "Select the already assembled full map image. No map files will be modified."
@@ -324,10 +333,11 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate {
         chooser.canChooseFiles = true
         chooser.canChooseDirectories = false
         chooser.allowsMultipleSelection = false
-        chooser.begin { [weak self] response in
-            guard response == .OK, let url = chooser.url else { return }
-            self?.loadMapImage(from: url, savePath: true)
-        }
+        chooser.level = .modalPanel
+
+        let response = chooser.runModal()
+        guard response == .OK, let url = chooser.url else { return }
+        loadMapImage(from: url, savePath: true)
     }
 
     private func restoreMapImage() {
