@@ -621,3 +621,48 @@ pbcopy < ~/SilverPalaceMapInventory/map_image_probe/map_ui_configs/MapUiConfigEx
 ```
 
 The helper has been source-checked against CUE4Parse revision a7e32148 for the raw-file SaveAsset(GameFile) API and the existing Default-key validation sequence. It has not been built or run in the assistant environment. A direct widget-to-texture reference in the exported JSON will be stronger evidence than the folder name or an external map website, but the currently displayed V1.0 map still must be tied to the exact resource references before calling any texture the complete map.
+ 
+## Expanded pass: preserve source variants and export the complete BigMap candidate folders
+
+The previous JSON export showed that `UMG_BigMap_Panel_New.json` exists in three mounted UIJSON containers. Two copies were 165,882 bytes and one was 165,866 bytes. The old exporter wrote identical virtual paths to one destination, so different source-container variants could overwrite one another. The revised `MapUiConfigExport.cs` now writes each JSON beneath a source-container subfolder, includes source name and SHA-256 in the report/CSV, and includes the `UI/Common/Atlas/Icon/BigMap` asset family when scanning config references.
+
+The previous texture exporter omitted the entire `UI/Common/Atlas/Icon/BigMap/` family and omitted MapUI assets outside `CBT2_Map`. The revised `MapWorldAssetsExport.cs` now also targets:
+- `UI/Common/Atlas/Icon/BigMap/` (including `Img_BigMap_Bg_*`);
+- all of `UI/Common/Atlas/Sprites/CommonSubModule/MapUI/`, including `Map/SP_WP_Block_Boundary_Line`, `SP_WP_Sub_Regions_Boundary_Line`, and `T_BaseMap_Transparent`;
+- the previously selected GlobalMap, world-region, and POI data assets.
+
+The new texture output goes to a separate directory so the previous inspected PNGs are not overwritten:
+`~/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/`
+
+The source-aware JSON output goes to:
+`~/SilverPalaceMapInventory/map_image_probe/map_ui_configs_by_container/`
+
+Run from `~/SilverPalaceMapInventory/chest_probe`:
+
+```bash
+set -euo pipefail
+
+cd ~/SilverPalaceMapInventory/chest_probe
+
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d310c9498e3d8d724601eb640085a854d6ba4aaa/tools/map_asset_inventory/chest_probe/MapUiConfigExport.csproj" -o MapUiConfigExport.csproj
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d3f7997b6a5511115bbf8414b8aac8b54013c3a8/tools/map_asset_inventory/chest_probe/MapUiConfigExport.cs" -o MapUiConfigExport.cs
+
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/3486a702ac86cda60d639778d8ab0a7d6c1ccd55/tools/map_asset_inventory/chest_probe/MapWorldAssetsExport.csproj" -o MapWorldAssetsExport.csproj
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/b1ce5b75f660ecd8fa3c6e23b2e49a29ff36a545/tools/map_asset_inventory/chest_probe/MapWorldAssetsExport.cs" -o MapWorldAssetsExport.cs
+
+dotnet run -v:q --project MapUiConfigExport.csproj -- /tmp/SilverPalace_AES_Key_All342.txt ~/SilverPalaceMapInventory/map_image_probe/map_ui_configs_by_container
+
+dotnet run -v:q --project MapWorldAssetsExport.csproj -- /tmp/SilverPalace_AES_Key_All342.txt ~/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded
+
+{
+  printf '=== SOURCE-AWARE MAP UI CONFIG REPORT ===\n'
+  cat ~/SilverPalaceMapInventory/map_image_probe/map_ui_configs_by_container/MapUiConfigExport_Report.txt
+  printf '\n\n=== EXPANDED MAP TEXTURE REPORT ===\n'
+  cat ~/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/MapWorldAssetsExport_Report.txt
+} | pbcopy
+
+open ~/SilverPalaceMapInventory/map_image_probe/map_ui_configs_by_container
+open ~/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded
+```
+
+The new helper sources were fetched back from GitHub after editing and checked against the exact CUE4Parse revision `a7e32148` for `SaveAsset(GameFile)`, `VfsEntry.Vfs.Name`, and the `IVfsReader.Name` property. The helper code has balanced delimiters and the expected source/container targeting, but neither project has been built or run on the user's Mac yet. Do not treat any exported candidate image as the full live map until the source widget/resource relationship and visual coverage are established.
