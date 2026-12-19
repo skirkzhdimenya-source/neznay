@@ -372,20 +372,16 @@ Updated the focused probe to inspect only the exact candidate reader before retr
 
 The strict exclusion of all paths containing `1.0.0.33-001` remains unchanged. No new key extraction, process attachment, memory modification, or core dump is performed. Next step is to build/run this focused revision and inspect `AESContainer*`, `AESMappingsForContainerGuid`, `AESUniqueKeysTested`, `AESVerifiedUniqueKeyMatches`, and whether the package now loads and matches public export hash `0xB442F028C4D9B907`.
 
-## 19. TreasureChest mesh package located; container uses Unreal's zero-GUID default key
+## 19. TreasureChest mesh package located; zero-GUID Default AES key still unresolved
 
-The raw TOC scan located the imported package ID 0xB8370B8A4A333DA8 in the previously unloaded pakchunk0-extern-iosclient.utoc, TOC entry 22025, at NonIndexed/0xB8370B8A4A333DA8.uasset. The candidate reader reports IsEncrypted=true, EncryptionMethod=AES, HasDirectoryIndex=true, but EncryptionKeyGuid=00000000000000000000000000000000. The 342 existing GUID-labelled AES mappings contain no zero-GUID entry, and testing all 342 unique key values against this reader's directory index produced zero matches.
+The raw TOC scan located the imported package ID `0xB8370B8A4A333DA8` in the previously unloaded `pakchunk0-extern-iosclient.utoc`, TOC entry 22025, at `NonIndexed/0xB8370B8A4A333DA8.uasset`. The candidate reader reports `IsEncrypted=true`, `EncryptionMethod=AES`, `HasDirectoryIndex=true`, but `EncryptionKeyGuid=00000000000000000000000000000000`. The 342 existing GUID-labelled AES mappings contain no zero-GUID entry, and testing all 342 unique key values against this reader's directory index produced zero matches.
 
-Interpretation: the all-zero GUID is not an ordinary missing mapping. Unreal uses it for the special Default AES key path; the engine can obtain that key through GetPakEncryptionKeyDelegate. FNamedAESKey exposes Guid, Key, and Name, and Epic's documented runtime-loading example registers a key named Default with an empty GUID. References:
+Unreal treats an invalid/all-zero encryption GUID as the Default key path. Engine documentation identifies `FNamedAESKey` as containing `Guid`, `Key`, and `Name`; Epic's runtime-loading example creates an entry named `Default` with an empty GUID. Relevant references:
 - https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/Misc/FNamedAESKey
 - https://forums.unrealengine.com/t/knowledge-base-primer-loading-content-and-pak-files-at-runtime/536669
 
-The focused probe now performs a one-pass, read-only scan of the already existing ~/sp.multikey.core for plausible AES-256 byte arrays adjacent to zero-GUID FNamedAESKey-style layouts. This is only candidate discovery: each candidate must pass CUE4Parse TestAesKey against the specific container's encrypted directory index. The scanner records offsets and counts only; it never prints or commits key bytes, does not generate another core, and does not inspect .33 content. A single validated candidate is assigned only to that reader for the current probe process. Multiple matches are treated as ambiguous.
+The exploratory probe then scanned the existing `~/sp.multikey.core` read-only for 32-byte candidates at a limited set of offsets after 16-byte zero runs. It generated 1,475,665 unique candidates and tested all of them against the container directory index using CUE4Parse `TestAesKey`; zero candidates passed and there were zero test errors. The scanned core size was 11,733,532,672 bytes. No AES values were printed, written to disk, or committed. No new core was created.
 
-Current verified facts:
-- Package ID and TOC entry are confirmed.
-- The 342 GUID-labelled candidates all failed the directory-index validation.
-- The special default-key candidate scan is implemented but has not yet been built or run on the user's Mac.
-- No conclusion is yet possible about whether the key exists in the core or whether the pakchunk0-extern container is used by the running client.
+**Interpretation and limitation:** this is a negative result for the scanner's guessed in-memory layouts only. It is not proof that the Default key is absent from the core. The scanner is not a full parser for Unreal's `FNamedAESKey` or `FKeyChain/TMap` object layout, and the callback may derive, copy, or receive the key through a different buffer/layout. Do not repeat the expensive whole-core scan.
 
-Next step: download/build/run the refreshed probe in one command. If the existing core yields no validated candidate, trace the default-key callback path in the client binary or inspect the keychain/config provenance. Do not create a new core and do not rescan .33.
+**Next step:** inspect the Silver Palace client binary/IDA database for the callback bound to `FCoreDelegates::GetPakEncryptionKeyDelegate()` (or its inlined/delegate registration path), then trace the specific source of the returned 32-byte key. Once a concrete source address/buffer is identified, inspect only that region in the existing core. Do not create a new core, do not repeat broad AES candidate scans, and do not inspect `.33` content.
