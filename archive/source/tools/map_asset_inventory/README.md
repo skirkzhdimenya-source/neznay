@@ -666,3 +666,15 @@ open ~/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded
 ```
 
 The new helper sources were fetched back from GitHub after editing and checked against the exact CUE4Parse revision `a7e32148` for `SaveAsset(GameFile)`, `VfsEntry.Vfs.Name`, and the `IVfsReader.Name` property. The helper code has balanced delimiters and the expected source/container targeting, but neither project has been built or run on the user's Mac yet. Do not treat any exported candidate image as the full live map until the source widget/resource relationship and visual coverage are established.
+
+## Read SPMapStatus from the existing core (read-only)
+
+Use this for the already captured `~/sp.multikey.core` from Silver Palace 1.0.0.31. It does not create or replace a core, attach to the game, or write to the snapshot. It resolves the `SPMapStatus` UClass global using the Mach-O ASLR slide, then finds UObject instances by their `ClassPrivate` pointer and prints the known map fields.
+
+Run on the Mac that contains the existing core:
+
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/tools/map_asset_inventory/ProbeCoreMapStatus.py" -o /tmp/ProbeCoreMapStatus.py
+    python3 /tmp/ProbeCoreMapStatus.py
+
+The report is written to `/tmp/SilverPalace_Core_MapStatus_Probe.txt` and copied to the clipboard. The helper uses only the Python standard library; no sudo is required. It checks the recorded core file size before scanning and stops rather than scanning an unexpected file. Do not rerun the previous AES-key scan as part of this task.
+
