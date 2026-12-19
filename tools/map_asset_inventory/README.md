@@ -344,58 +344,36 @@ The exporter prints the chunk compression method, the deserialized export type, 
 `provider.SubmitKey` applies a zero-GUID key to every unloaded VFS reader registered with that GUID in the provider root, not just the target UTOC. The validation output reports the number of readers mounted by that call and the exact target reader's mounted state. In the first successful mount run, 16 zero-GUID readers were mounted and one remained unloaded; the target `pakchunk0-extern-iosclient.utoc` was among those mounted. This is in-memory provider state only.
 
 
-## First map-image extraction pass: main-world HLOD BaseColor textures
+## Main World map image extraction — live source containers
 
-The earlier `SilverPalace_MainMapProbe.txt` report lists 99 `Texture2D` exports named `SP_OW_Main_HLOD1_256m_599m_L0_X..._Y..._Mobile_Texture_BaseColor`. The names contain 84 unique X/Y coordinate pairs. These are HLOD BaseColor material textures; they are candidates to inspect, not a confirmed full-map image or a ready-to-stitch geographic atlas.
+The earlier `SilverPalace_MainMapProbe.txt` identified 99 `Texture2D` exports named `SP_OW_Main_HLOD1_256m_599m_L0_X..._Y..._Mobile_Texture_BaseColor`, with 84 unique X/Y coordinate pairs. These HLOD BaseColor textures are candidates to inspect; they are not yet a confirmed full-map background or a correctly aligned atlas.
 
-Use the isolated `MainMapTextureExport.csproj` and `MainMapTextureExport.cs` helper. It is pinned to the `Normal-1.0.0.31-001` content directory plus the installed PlayCover `global.utoc`, reads the existing 342-entry AES mapping file at `/tmp/SilverPalace_AES_Key_All342.txt`, and limits its package diagnostics to the five mounted `mapswpsp_ow_main` readers.
+### Live source confirmed from process reads and UTOC inventory — 2026-12-19
 
-> **Live-trace update — 2026-12-19 08:53 +0100:** the corrected 30-second `fs_usage` capture recorded 16 data-read events from Main World split UCAS files under `Normal-1.0.0.1-006`, `Normal-1.0.0.1-009`, `Normal-1.0.0.1-010`, and `Normal-1.0.0.1-011`. The current `MainMapTextureExport.cs` is still hard-pinned to `Normal-1.0.0.31-001`, so its input set does not match the map containers read in this capture. **Do not run the current exporter unchanged.** First inventory the UTOC/UCAS pairs in the exact `Normal-1.0.0.1` map-split directories listed in `RESEARCH.md`, add those readers plus PlayCover's `global.utoc`, and re-validate the five known AES GUID mappings against that provider configuration. The earlier five-key success under a different container set is not proof that this new input set will mount identically.
- The current diagnostic build reads each of those readers' decoded `ContainerHeader` chunk and tests header parsing under both `GAME_SilverPalace` and standard `GAME_UE5_4`. Package loading and PNG export are intentionally disabled for this diagnostic run. It does not recurse through other version directories, inspect `.33`, attach to the game, read the core, or export the chest mesh.
+A corrected 30-second `fs_usage` trace recorded 16 data-read events from these Main World split containers:
+- `Normal-1.0.0.1-006/pakchunk11-mapswpsp_ow_main_n_to_z-iosclient.ucas` — 4 reads.
+- `Normal-1.0.0.1-010/pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient.ucas` — 1 read.
+- `Normal-1.0.0.1-009/pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient.ucas` — 3 reads.
+- `Normal-1.0.0.1-011/pakchunk8ac-mapswpsp_ow_main_four_and_five-iosclient.ucas` — 8 reads.
 
-Run from the existing `~/SilverPalaceMapInventory/chest_probe` folder:
+The subsequent on-disk inventory confirmed eight complete UTOC/UCAS pairs selected for the map provider:
+1. `Normal-1.0.0.1-001/pakchunk8ab-mapswpsp_ow_main_two_and_three-iosclient.utoc`
+2. `Normal-1.0.0.1-005/pakchunk10-mapswpsp_ow_main_a_to_m-iosclient.utoc`
+3. `Normal-1.0.0.1-005/pakchunk13-mapswp-iosclient.utoc`
+4. `Normal-1.0.0.1-006/pakchunk11-mapswpsp_ow_main_n_to_z-iosclient.utoc`
+5. `Normal-1.0.0.1-008/pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient.utoc`
+6. `Normal-1.0.0.1-009/pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient.utoc`
+7. `Normal-1.0.0.1-010/pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient.utoc`
+8. `Normal-1.0.0.1-011/pakchunk8ac-mapswpsp_ow_main_four_and_five-iosclient.utoc`
 
-```bash
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/204bb2002284fa69b9286b15681e0adb9f6afd28/tools/map_asset_inventory/chest_probe/MainMapTextureExport.csproj" -o MainMapTextureExport.csproj
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/a5d5f7edcecc9963d8bb67f93d2c603169c15362/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
-dotnet run --project MainMapTextureExport.csproj -- --header-diagnostic
-```
+The provider also registers the installed PlayCover `global.utoc`. The current helper registers only those eight explicit UTOC paths plus `global.utoc`; it does not recursively register other downloaded directories. It validates the existing 342-entry local AES map, but submits only the five GUIDs proven by the earlier successful MainMapProbe:
+`3FEBD8A74EEA2F23693A25AC580E109F`, `9B33EAD742842A7192AC18ADAF5E8CE7`, `63563F404F7B05279A0FF283E7093E3B`, `DFF44F9B4A8BAC7CDCF9BD8667AD5578`, `827A20E9485DE60D67445CA98363F7F1`.
+The earlier 10-mounted-VFS / 23,241-indexed-file counts came from a different registered-container set and are historical reference only; the new provider counts must be evaluated from this run.
 
+### Current targeted package diagnostic
 
-The intended PNG output folder for the later texture-export run is `~/SilverPalaceMapInventory/map_image_probe/hlod_textures`. The current diagnostic run deliberately stops before package loading and PNG export. Even after extraction, these HLOD BaseColor textures must be visually checked; they are not yet confirmed to form the in-game full map.
-
-
-The first build exposed a missing namespace import for `IoPackage` and its package export interfaces. The source now imports `CUE4Parse.UE4.Assets` and `CUE4Parse.UE4.IO.Objects`, matching the already successfully built `DefaultKeyProbe` / `ChestMeshExport` projects. The updated source is pinned to commit `204bb2002284fa69b9286b15681e0adb9f6afd28`; a local rebuild is still required.
-
-
-The first local run built successfully but found only 45 indexed files and no path-indexed `SP_OW_Main.umap`. The old path-based lookup was incorrect for this non-indexed IoStore package. The exporter now computes the package ID from `/Game/Maps/WP/SP_OW_Main/SP_OW_Main`, scans only the registered readers' TOC chunk IDs for the exact base `ExportBundleData` package chunk, and checks candidate packages for the expected HLOD BaseColor exports before exporting. This targeted correction is pinned to commit `204bb2002284fa69b9286b15681e0adb9f6afd28`. The user must rerun the updated source; no successful map package lookup or PNG export is claimed yet.
-
-
-The subsequent local build found one remaining CS0103 error: the CSV manifest still referenced the removed local variable `mapFiles`. The manifest now records `selectedMapFile.Path`, the exact non-indexed IoStore entry already selected and loaded by package ID. A full-source search confirmed there are no remaining `mapFiles` references. This source correction is pinned to commit `204bb2002284fa69b9286b15681e0adb9f6afd28`; a local rebuild is still required.
-
-
-Latest diagnostic note: the user's local build succeeded, but the assumed main-map PackageId 0x5C8E4C274C87368E had zero base ExportBundleData matches. The five mapswpsp_ow_main UTOCs are present and mounted, but prior output did not expose raw chunk IDs/types/indices. The helper now prints those fields only for the five map-split readers, the package-index counts/direct match, and hashes for a small set of plausible package-name spellings. This is diagnostic only and does not scan unrelated containers. Source pinned to 204bb2002284fa69b9286b15681e0adb9f6afd28; the diagnostic still needs a local run.
-
-
-The user's latest diagnostic run showed that the five mounted `mapswpsp_ow_main` containers contain 17 base `ExportBundleData` chunks in total (per-reader package-index counts 5, 3, 1, 3, and 5), but none matched the guessed `/Game/Maps/WP/SP_OW_Main/SP_OW_Main` PackageId. The helper now enumerates those exact 17 entries from the five readers' `PackageIdIndex`, prints each PackageId and indexed package path, and attempts to load each package to report its decoded `IoPackage.Name` and export count. It selects a package for HLOD PNG export only when the expected `SP_OW_Main_HLOD1_..._Mobile_Texture_BaseColor` exports are present. This replaces guessing the root package name with direct identification of the map-container package entries. Source commit: 204bb2002284fa69b9286b15681e0adb9f6afd28. Local build and run are pending.
-
-
-The user's latest successful build then enumerated 17 base packages from the five map-split readers. Every attempt to load those packages failed before package parsing with the same `Invalid bool value` error, while parsing the reader's `ContainerHeader`. The current helper therefore stops after a targeted header diagnostic: it prints the raw header signature/version and first/last bytes, then attempts to parse the same decoded bytes with the Silver Palace and standard UE 5.4 profiles. The purpose is to verify the profile-specific 8-byte adjustment in CUE4Parse's `FIoContainerHeader` parser; that adjustment is a candidate explanation, not yet a confirmed root cause. Source is pinned to `5cbbcc2329bc72f562ea65aff2037230a1ddec25`; a local build and run are pending.
-
-
-The latest diagnostic run showed that both CUE4Parse header parses fail for all five map-split headers. Each has the expected signature and raw header version 4, but the current parsers reach invalid boolean values. A four-byte zero immediately before the current parser cursor in the tail bytes may be the actual soft-package-reference flag, suggesting the cursor may be four bytes too far forward even before the Silver Palace-specific eight-byte adjustment. This is only a hypothesis. The helper now traces the exact cursor after each base/optional package array, name map, localized table, and redirect table, then prints the int32 at the proposed cursor (`beforeSilverAdjustment - 4`) beside the current Silver Palace cursor. Run only the header diagnostic with the `--header-diagnostic` argument; package loads and PNG export remain disabled in that mode. Source commit: a5d5f7edcecc9963d8bb67f93d2c603169c15362.
-
-
-Trace helper refinement in commit a5d5f7edcecc9963d8bb67f93d2c603169c15362: the field-layout tracer now reports store-entry array counts explicitly and uses local alignment arithmetic, avoiding an extra extension-method dependency. The diagnostic remains gated by `--header-diagnostic`; no parser fix or successful PNG export is claimed yet.
-
-
-### Corrected main-map extraction path: reproduce the successful five-key probe
-
-**Do not use the previous all-342-key package diagnostic as evidence that the map payload is absent.** The newest `j.txt` was produced with all 342 AES mappings and mounted 20 VFS, but indexed only 45 files. Its 17 generated World Partition ExportBundleData entries all reported zero lengths. That run does not reproduce the earlier known-good provider state.
-
-The existing `SilverPalace_MainMapProbe.txt` records a successful run using five specific GUID mappings. Each of those five submissions mounted two VFS; the resulting provider had 10 mounted VFS, one unloaded VFS, 23,241 indexed files, and loaded `SP_OW_Main.umap` successfully with 54,797 exports. The new exporter now validates the 342-entry local AES map, selects only those same five GUIDs, and searches the main-map package indexes for `SP_OW_Main.umap`. It no longer tries to load the 17 empty generated-cell chunks from the map-split containers.
-
-Source commit: `67f98a8a27cab3a5ea81e747b56e1ee1c8be8ead`. The project file remains at `204bb2002284fa69b9286b15681e0adb9f6afd28`. The source was fetched back from the exact commit and checked for the five-key filter, main-map lookup, diagnostic mode, HLOD export path, and the .31-only content pin.
+Source: `tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs`, commit `6c66af134e56b203e70dc4b341803294d67bedbe`.
+Project file: `tools/map_asset_inventory/chest_probe/MainMapTextureExport.csproj`, unchanged source commit `204bb2002284fa69b9286b15681e0adb9f6afd28`.
 
 Run from the existing `~/SilverPalaceMapInventory/chest_probe` folder:
 
@@ -405,16 +383,16 @@ set -euo pipefail
 cd ~/SilverPalaceMapInventory/chest_probe
 
 curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/204bb2002284fa69b9286b15681e0adb9f6afd28/tools/map_asset_inventory/chest_probe/MainMapTextureExport.csproj" -o MainMapTextureExport.csproj
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/67f98a8a27cab3a5ea81e747b56e1ee1c8be8ead/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/6c66af134e56b203e70dc4b341803294d67bedbe/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
 
 dotnet run -v:q --project MainMapTextureExport.csproj -- --package-diagnostic
 ```
 
-This diagnostic does not patch CUE4Parse. It should report the five-key mount count, indexed-file count, all `SP_OW_Main.umap` candidates, package export count, and names of matching HLOD BaseColor exports. It deliberately skips PNG export so the package lookup can be confirmed first. Expected provider counts from the previous successful probe are 10 mounted VFS and 23,241 indexed files; deviations should be investigated rather than silently treated as equivalent.
+This is a diagnostic run, not PNG export. It checks every required UTOC and sibling UCAS, prints the exact container paths and sizes, registers those containers plus `global.utoc`, submits the five known AES GUID mappings, and reports mounted/unloaded VFS counts, indexed-file count, reader names/paths/package-index sizes, candidate `SP_OW_Main.umap` packages, decoded package names, export counts, and matching HLOD BaseColor export names. The `--package-diagnostic` mode intentionally exits before PNG export.
 
-After the diagnostic confirms the package and HLOD list, run the same command without `--package-diagnostic` to export PNGs to `~/SilverPalaceMapInventory/map_image_probe/hlod_textures`. These HLOD textures still require visual inspection; they are not yet proven to form the in-game full-map image.
+The Mac build and this new provider configuration have **not** yet been run. A successful old five-key probe does not establish that the new eight-UTOC provider will produce the same mount topology. Preserve the complete diagnostic output, including any candidate load exceptions. Do not remove the diagnostic flag or start PNG export until the package candidate and HLOD export list are verified.
 
-Scope remains pinned to `Normal-1.0.0.31-001` plus the installed PlayCover `global.utoc`. The local 342-entry mapping file is only the source from which the five already-proven GUID mappings are selected; the other 337 keys are not submitted. No `.33` content is read or scanned. No new core dump, live process attachment, or memory modification is involved.
+After the diagnostic proves the expected HLOD exports are available, the same command without `--package-diagnostic` can export PNG candidates to `~/SilverPalaceMapInventory/map_image_probe/hlod_textures`. Inspect the images before treating them as parts of the full in-game map; no stitched or complete map image has yet been confirmed.
 
 ### Read-only audit of resource containers opened by the live game process
 
