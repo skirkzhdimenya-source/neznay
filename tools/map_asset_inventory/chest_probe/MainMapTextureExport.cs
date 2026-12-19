@@ -123,32 +123,56 @@ static void TraceContainerHeaderLayout(byte[] bytes, string label)
 
         var beforeSilverAdjustment = archive.Position;
         Report("before-silver-adjustment");
-        var proposedBooleanOffset = beforeSilverAdjustment - 4;
-        var proposedBoolean = proposedBooleanOffset >= 0 && proposedBooleanOffset + 4 <= bytes.Length
-            ? BitConverter.ToInt32(bytes, checked((int)proposedBooleanOffset))
-            : int.MinValue;
-        Console.WriteLine(
-            "HEADER_LAYOUT_PROPOSED_BOOL: " + label +
-            " | offset=" + proposedBooleanOffset +
-            " | int32=" + proposedBoolean +
-            " | bytes=" + (proposedBooleanOffset >= 0 && proposedBooleanOffset + 4 <= bytes.Length
-                ? Convert.ToHexString(bytes.AsSpan(checked((int)proposedBooleanOffset), 4))
-                : "OUT_OF_RANGE"));
+
+        if (archive.Game is EGame.GAME_SilverPalace)
+        {
+            var extensionPrefix = BitConverter.ToInt32(bytes, checked((int)beforeSilverAdjustment));
+            var extensionCount = BitConverter.ToInt32(bytes, checked((int)(beforeSilverAdjustment + sizeof(int))));
+            var extensionIdsOffset = beforeSilverAdjustment + 2 * sizeof(int);
+            var expectedBooleanOffset = extensionIdsOffset + (long)extensionCount * sizeof(ulong);
+            var validExtension = extensionCount >= 0 &&
+                extensionCount <= 1024 &&
+                expectedBooleanOffset >= extensionIdsOffset &&
+                expectedBooleanOffset + sizeof(uint) <= bytes.Length;
+
+            Console.WriteLine(
+                "HEADER_LAYOUT_SILVERPALACE_EXTENSION: " + label +
+                " | prefixInt32=" + extensionPrefix +
+                " | exportBundleChunkCount=" + extensionCount +
+                " | chunkIdsOffset=" + extensionIdsOffset +
+                " | expectedBooleanOffset=" + expectedBooleanOffset +
+                " | valid=" + validExtension);
+
+            if (validExtension)
+            {
+                var chunkIds = Enumerable.Range(0, extensionCount)
+                    .Select(index => "0x" + BitConverter.ToUInt64(bytes, checked((int)(extensionIdsOffset + (long)index * sizeof(ulong)))).ToString("X16"));
+                Console.WriteLine(
+                    "HEADER_LAYOUT_SILVERPALACE_CHUNK_IDS: " + label +
+                    " | ids=" + string.Join(",", chunkIds));
+
+                Console.WriteLine(
+                    "HEADER_LAYOUT_EXPECTED_BOOL: " + label +
+                    " | offset=" + expectedBooleanOffset +
+                    " | int32=" + BitConverter.ToInt32(bytes, checked((int)expectedBooleanOffset)) +
+                    " | bytes=" + Convert.ToHexString(bytes.AsSpan(checked((int)expectedBooleanOffset), sizeof(uint))));
+            }
+        }
 
         if (archive.Game is EGame.GAME_SilverPalace)
             archive.Position += 8;
-        Report("after-current-silver-adjustment");
+        Report("after-existing-silver-adjustment");
 
-        var parserBooleanOffset = archive.Position;
-        var parserBoolean = parserBooleanOffset >= 0 && parserBooleanOffset + 4 <= bytes.Length
-            ? BitConverter.ToInt32(bytes, checked((int)parserBooleanOffset))
+        var existingCursorOffset = archive.Position;
+        var existingCursorValue = existingCursorOffset >= 0 && existingCursorOffset + 4 <= bytes.Length
+            ? BitConverter.ToInt32(bytes, checked((int)existingCursorOffset))
             : int.MinValue;
         Console.WriteLine(
-            "HEADER_LAYOUT_CURRENT_BOOL: " + label +
-            " | offset=" + parserBooleanOffset +
-            " | int32=" + parserBoolean +
-            " | bytes=" + (parserBooleanOffset >= 0 && parserBooleanOffset + 4 <= bytes.Length
-                ? Convert.ToHexString(bytes.AsSpan(checked((int)parserBooleanOffset), 4))
+            "HEADER_LAYOUT_AFTER_EXISTING_SILVER_SKIP: " + label +
+            " | offset=" + existingCursorOffset +
+            " | int32=" + existingCursorValue +
+            " | bytes=" + (existingCursorOffset >= 0 && existingCursorOffset + 4 <= bytes.Length
+                ? Convert.ToHexString(bytes.AsSpan(checked((int)existingCursorOffset), 4))
                 : "OUT_OF_RANGE"));
         Report("before-soft-package-reference-bool");
     }
