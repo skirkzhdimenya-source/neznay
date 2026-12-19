@@ -287,7 +287,7 @@ Do not run the previous `ChestProbe.csproj` / `Program.cs` for this zero-GUID te
 
     cd ~/SilverPalaceMapInventory/chest_probe
     curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/DefaultKeyProbe.csproj" -o DefaultKeyProbe.csproj
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/DefaultKeyProbe.cs" -o DefaultKeyProbe.cs
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/e6b8f128dc10419456260d95195c6a1e29fd4ea0/tools/map_asset_inventory/chest_probe/DefaultKeyProbe.cs" -o DefaultKeyProbe.cs
     dotnet run --project DefaultKeyProbe.csproj
 
 The validator checks only the exact target UTOC name under the two known installed Paks roots and skips any path containing `1.0.0.33-001`. A `Directory-index validation: PASS` is the required confirmation; the fingerprint by itself is not evidence that the container key is correct. The helper has been committed and fetched back for content verification; it has not yet been built or run on the user's Mac.
