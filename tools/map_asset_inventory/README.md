@@ -337,7 +337,7 @@ curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/e8a5643
 dotnet run --project ChestMeshExport.csproj
 ```
 
-The exporter prints the chunk compression method, the deserialized export type, and exact GLB output paths. The source/API signatures were checked against CUE4Parse revision `a7e32148`; this new conversion project has been committed and fetched back for source verification, but it has not yet been built or run on the user's Mac. If export fails, preserve the complete `MESH_EXPORT_ERROR` output for diagnosis. This helper does not scan process memory, read the core, or inspect the excluded `.33` content.
+The exporter prints the chunk compression method, the deserialized export type, and exact GLB output paths. The source/API signatures were checked against CUE4Parse revision `a7e32148`; this new conversion project has been committed and fetched back for source verification, but it has not yet been built or run on the user's Mac. If export fails, preserve the complete `MESH_EXPORT_ERROR` output for diagnosis. This helper does not scan process memory, read the core, or inspect the excluded `.33` content. The user has now run this exporter successfully: the package resolved to `USkeletalMesh` export `SK_PD_INT_Box_A_Metal_02`, and one GLB was written to `~/SilverPalaceMapInventory/chest_probe/mesh_export/SilverPalace/Content/ArtRes/EnvRes/OpenWorld/PeerageDistrict/Interaction/Reward/PD_INT_Box/Meshes/SK_PD_INT_Box_A_Metal_02.glb`. This first output has geometry but no exported materials; it has not yet been visually inspected or committed as a binary file.
 
 
 
