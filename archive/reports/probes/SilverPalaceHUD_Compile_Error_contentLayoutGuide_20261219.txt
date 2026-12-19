@@ -1,0 +1,41 @@
+Last login: Sat Dec 19 21:01:57 on ttys001
+
+denisrazuvaev@MacBook-Pro ~ % curl -fL "[https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/0a6add6e8eb10f964faa1a17835a631f37d2f7ff/archive/source/hud/run_live_map_hud.sh](https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/0a6add6e8eb10f964faa1a17835a631f37d2f7ff/archive/source/hud/run_live_map_hud.sh)" -o "$HOME/SilverPalaceHUD/run_live_map_hud.sh" &&
+
+chmod +x "$HOME/SilverPalaceHUD/run_live_map_hud.sh" &&
+
+"$HOME/SilverPalaceHUD/run_live_map_hud.sh"
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+
+100  8492  100  8492    0     0  31088      0 --:--:-- --:--:-- --:--:-- 30992
+
+Downloading HUD, reader, and privileged lifecycle helpers...
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+
+100 27028  100 27028    0     0  80927      0 --:--:-- --:--:-- --:--:-- 81165
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+
+100 14577  100 14577    0     0  59506      0 --:--:-- --:--:-- --:--:-- 59741
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+
+100  5997  100  5997    0     0  17980      0 --:--:-- --:--:-- --:--:-- 17955
+
+  % Total    % Xferd  Average Speed   Time    Time     Time  Current
+
+100  3520  100  3520    0     0  11059      0 --:--:-- --:--:-- --:--:-- 11069
+
+Building HUD...
+
+SilverPalaceHUD.swift:450:76: error: value of type 'Any?' has no member 'topAnchor'
+
+448 |             mapView.leadingAnchor.constraint(equalTo: effect.leadingAnchor, constant: 9),
+449 |             mapView.trailingAnchor.constraint(equalTo: effect.trailingAnchor, constant: -9),
+450 |             mapView.topAnchor.constraint(equalTo: panel.contentLayoutGuide.topAnchor, constant: 10),
+    |                                                                            `- error: value of type 'Any?' has no member 'topAnchor'
+451 |             mapView.bottomAnchor.constraint(equalTo: footer.topAnchor, constant: -7),
+
+denisrazuvaev@MacBook-Pro ~ %
