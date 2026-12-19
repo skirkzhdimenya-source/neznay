@@ -34,3 +34,16 @@ The current naming pass covers the already traced USPMapStatus, USPMapSystem, Lu
 ## Repository layout gate
 
 Before every GitHub change, follow [REPOSITORY_RULES.md](../../../../docs/REPOSITORY_RULES.md). The root must contain only `j.txt` and `archive/`; all reports, ZIPs, scripts, binaries, and documentation belong under `archive/`. Read back the changed paths and verify the root listing after committing.
+
+## Immediate application in the active IDA database
+
+The naming rules above must be carried out in the user's working IDA database as soon as the relevant evidence is available.
+
+1. For every function whose role is confirmed, immediately apply its semantic name in IDA and add a `CONFIRMED` function comment with the exact evidence (body behavior, registered name/function-pointer pair, or verified caller/callee relationship).
+2. For every supported but not yet proven role, immediately apply a semantic name prefixed with `HYP_` and add a `HYPOTHESIS` comment explaining both the supporting evidence and the unresolved part.
+3. Do not leave an understood or evidence-supported function as `sub_XXXXXXXX` merely because the current script is a trace script. Trace scripts must either apply the accumulated rename manifest themselves or be paired with the consolidated apply script in the same work cycle. A list of suggested names in a text report is not enough.
+4. Every new naming script must include the complete accumulated project rename manifest, not just functions from the newest trace. It must preserve existing analyst names and our previously assigned names, update comments when a hypothesis is promoted, and report name collisions/skips without overwriting unrelated analyst work.
+5. After applying, verify the actual IDA names and comments through the IDA API and include the verification result in the output report. Do not claim that IDA was renamed unless the script output proves it.
+6. Subsequent analysis scripts and reports must refer to already-renamed functions by their semantic names. Do not ask the user to rerun an already completed trace solely to recover names or comments that should have been retained in the IDB and manifest.
+
+This requirement is mandatory for all future Silver Palace IDA work. Function names and comments are persistent project state and must be maintained alongside the research reports.
