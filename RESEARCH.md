@@ -495,3 +495,46 @@ Added tools/map_asset_inventory/chest_probe/ida_iostore_key_manager_trace.py (co
 README documentation was updated in tools/map_asset_inventory/README.md (commit 0491cf4c98c2b863717b5563d2b35bcfbe8629f3). The helper and README changes were fetched back from GitHub and their content verified. The helper has not yet been executed in IDA, so no rename is claimed as applied locally.
 
 Next step: run ida_iostore_key_manager_trace.py in the same SilverPalaceClient IDA database. First inspect which guarded HYP_ names were applied/skipped. Then examine sub_1010EAE64's callers, the objects' vtable +0x68 implementation, and whether that registry shares implementation with Unreal's FEncryptionKeyManager. Separately continue tracing the all-zero-GUID route through TryGetKey/Default callback registration; the IAS GUID:key parser cannot service a zero GUID. Continue excluding 1.0.0.33-001, do not create another core, and do not repeat broad core scans.
+
+
+## 27. IAS GUID:key registry chain exposed; still separate from zero-GUID Default key
+
+Reviewed the user's `j.txt` report from `ida_iostore_key_manager_trace.py` (`SilverPalaceClient`, ImageBase `0x100000000`). Confirmed that the five earlier guarded HYP_ renames were applied in the user's IDA database:
+- `0x1023BA954` → `HYP_IAS_ParseAndDispatchGuidKey`
+- `0x1023B9E18` → `HYP_IoStoreOnDemand_ProcessConfig`
+- `0x1023B8BEC` → `HYP_IoStoreOnDemand_ParseConfigEntry`
+- `0x1023BAC8C` → `HYP_IoStoreOnDemand_CheckSuspendAndProcessConfig`
+- `0x10112CCCC` → `HYP_Config_QueryStringSetting`
+
+### Confirmed registry behavior
+
+`sub_10110BC9C` returns a guarded singleton-like global object at `0x10D1E4560`. The IAS parser passes that object, the parsed 16-byte GUID and the 32-byte key to `sub_10110B55C`.
+
+`sub_10110B55C` is more than a generic helper. Its pseudocode shows it:
+1. Acquires a lock on the object.
+2. Hashes the 16-byte GUID and checks the object's hash table for an existing identical GUID.
+3. If the GUID is already present, it releases the lock and returns without adding a second entry.
+4. If absent, it inserts the `{GUID, key}` pair through `sub_10112598C`.
+5. It walks a collection of registered objects and calls each object's virtual method at vtable offset `+0x68`, passing the same GUID and key. Expired/invalid collection entries are removed through generic container cleanup.
+
+This supports a provisional interpretation of `sub_10110BC9C` as the singleton accessor for a GUID-key registry and `sub_10110B55C` as its insert-and-notify operation. It does not yet establish the exact C++ class identity or prove that this is Unreal's `FEncryptionKeyManager`; retain `HYP_` on both labels.
+
+`sub_1010EAE64` returns a second guarded global at `0x10D1DF708`. The IAS parser separately iterates a list associated with this second object and also invokes vtable `+0x68` callbacks. Its relationship to the first registry and the exact callback interface remain unknown.
+
+`sub_100F9F588`, previously chosen as a possible registry-update routine, has 3,264 callers and its pseudocode is generic object/array cleanup and removal. Do not give it a key-registry-specific name.
+
+### Why this is not the Default AES key path
+
+`HYP_IAS_ParseAndDispatchGuidKey` checks the parsed GUID words with a vector reduction and rejects the value when all four words are zero. It also requires a decoded key length of exactly 32 bytes. Therefore `Ias.EncryptionKey=GUID:Key` is explicitly a nonzero-GUID secondary-key registration path. It cannot directly provide the zero-GUID Default key required by `pakchunk0-extern-iosclient.utoc`. This registry could still be related to an IAS/IoStore notification subsystem, but the report does not prove that it is Unreal's `FEncryptionKeyManager` or the zero-GUID callback provider.
+
+### Next focused IDA helper
+
+Added `tools/map_asset_inventory/chest_probe/ida_iostore_registry_api_trace.py` (commit `c5d5a0acdb0b2a04eb0fad5f503e286c84e9eeb0`; verified blob SHA pending the final fetch). It applies guarded HYP_ labels to `sub_10110BC9C` and `sub_10110B55C`, then dumps the adjacent registry methods `sub_10110B414`, `sub_10110B79C`, `sub_10110B93C`, generic insertion helper `sub_10112598C`, both global accessors, callers, and xrefs to the two global objects and their initialization guards. It also includes the two observed virtual-call `+0x68` sites.
+
+Proposed names:
+- `0x10110BC9C` → `HYP_IAS_GuidKeyRegistry_GetSingleton`
+- `0x10110B55C` → `HYP_IAS_GuidKeyRegistry_StoreAndNotify`
+
+Both remain hypotheses pending additional class/API evidence. The script renames only when ImageBase equals `0x100000000`, the function starts exactly at the specified EA, and its current name is IDA's default `sub_<EA>`. Custom/user names are preserved. It changes IDB names only, not program bytes, live process state, or core files.
+
+README documentation was appended to `tools/map_asset_inventory/README.md` (commit `8fbd5e969947afd682e6b20df3d55c2d61ff15ef`). After running the helper, inspect the callers and vtable target evidence to determine the exact consumer interface. Continue excluding `1.0.0.33-001`; do not create another core or repeat the broad core scan. The zero-GUID Default AES path remains unresolved and should be traced independently through the manager's zero-GUID lookup or Default callback registration.
