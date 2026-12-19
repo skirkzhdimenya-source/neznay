@@ -237,7 +237,7 @@ private final class MapOverlayView: NSView {
     private func drawOffscreenIndicator(toward target: CGPoint) {
         let margin: CGFloat = 25
         let visibleRect = bounds.insetBy(dx: margin, dy: margin)
-        let shouldShow = !visibleRect.contains(target)
+        let shouldShow = !bounds.contains(target)
         let now = ProcessInfo.processInfo.systemUptime
 
         if !edgeIndicatorHasState || shouldShow != edgeIndicatorTargetVisible {
