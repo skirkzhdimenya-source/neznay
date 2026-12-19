@@ -30,7 +30,7 @@ var playCoverPakRoot = Path.Combine(playCoverApp, "cookeddata", "silverpalace", 
 var aesFile = args.Length > 0 ? Path.GetFullPath(args[0]) : "/tmp/SilverPalace_AES_Key_All342.txt";
 var outputRoot = args.Length > 1
     ? Path.GetFullPath(args[1])
-    : Path.Combine(home, "SilverPalaceMapInventory", "map_image_probe", "ui_map_resources");
+    : Path.Combine(home, "SilverPalaceMapInventory", "map_image_probe", "ui_map_resources_expanded");
 
 RequireDirectory(pakRoot, "PersistentDownloadDir Paks root");
 RequireDirectory(playCoverPakRoot, "PlayCover Paks root");
@@ -142,8 +142,7 @@ var mountedPaths = new HashSet<string>(
 var outputReportPath = Path.Combine(outputRoot, "MapWorldAssetsExport_Report.txt");
 var report = new StringBuilder();
 var targetFiles = new List<(string Source, GameFile File)>();
-var targetPackagePattern = new Regex(
-    @"(?i)(/MapUI/CBT2_Map/|/AffinityUI/Map/|/Configs/Data/DT_POITaskRegion\.uasset$|/WorldSubRegion/(DA_WorldSubRegionSystemDataAsset|DT_WorldSubRegionDataTable)\.uasset$|/DungeonSubLevel/\d+/DA_RegionData_\d+\.uasset$|/WPSewerSubLevel/\d+/DA_SewerRegionData_\d+\.uasset$|/EnvRes/Blueprints/BP_LFRegion\.uasset$|/Textures/GlobalMap/(T_SatMap_D|T_NewLandscapeWeight_Mask)\.uasset$)",
+var targetPackagePattern = ne    @"(?i)(/UI/Common/Atlas/Icon/BigMap/|/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/|/Configs/Data/DT_POITaskRegion\.uasset$|/WorldSubRegion/(DA_WorldSubRegionSystemDataAsset|DT_WorldSubRegionDataTable)\.uasset$|/DungeonSubLevel/\d+/DA_RegionData_\d+\.uasset$|/WPSewerSubLevel/\d+/DA_SewerRegionData_\d+\.uasset$|/EnvRes/Blueprints/BP_LFRegion\.uasset$|/Textures/GlobalMap/(T_SatMap_D|T_NewLandscapeWeight_Mask)\.uasset$)uasset$)",
     RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
 Add(report, "SILVER PALACE TARGETED MAP WORLD ASSET EXPORT");
