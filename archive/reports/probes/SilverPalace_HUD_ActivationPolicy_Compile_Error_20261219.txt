@@ -1,0 +1,40 @@
+Last login: Sat Dec 19 18:49:15 on ttys001
+
+denisrazuvaev@MacBook-Pro ~ % set -euo pipefail
+
+DIR="$HOME/SilverPalaceHUD"
+
+cd "$DIR"
+
+curl -fL "[https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d60e1be96085fe8665ff7b83ed3ebf765dd9f65b/archive/source/hud/SilverPalaceHUD.swift](https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d60e1be96085fe8665ff7b83ed3ebf765dd9f65b/archive/source/hud/SilverPalaceHUD.swift)" -o SilverPalaceHUD.swift
+
+grep -q 'chooser.runModal()' SilverPalaceHUD.swift
+
+grep -q 'app.activate(ignoringOtherApps: true)' SilverPalaceHUD.swift
+
+swiftc -swift-version 5 -O -framework Cocoa -framework ImageIO -framework UniformTypeIdentifiers SilverPalaceHUD.swift -o SilverPalaceHUD.new
+
+pkill -x SilverPalaceHUD 2>/dev/null || true
+
+mv SilverPalaceHUD.new SilverPalaceHUD
+
+exec "$DIR/SilverPalaceHUD" /tmp/sp_live_position.json
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+100 16991  100 16991    0     0  60678      0 --:--:-- --:--:-- --:--:-- 60899
+
+SilverPalaceHUD.swift:326:37: error: function produces expected type 'NSApplication.ActivationPolicy'; did you mean to call it with '()'?
+
+324 |
+
+325 |         defer {
+
+326 |             app.setActivationPolicy(previousPolicy)
+
+    |                                     `- error: function produces expected type 'NSApplication.ActivationPolicy'; did you mean to call it with '()'?
+
+327 |         }
+
+328 |
+
+[Процесс завершен]

@@ -318,7 +318,7 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate {
 
     @objc private func chooseMapImage() {
         let app = NSApplication.shared
-        let previousPolicy = app.activationPolicy
+        let previousPolicy = app.activationPolicy()
         app.setActivationPolicy(.regular)
         app.activate(ignoringOtherApps: true)
 

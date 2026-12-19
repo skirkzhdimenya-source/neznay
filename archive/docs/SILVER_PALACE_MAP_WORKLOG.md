@@ -960,3 +960,25 @@ Use the selected image's printed pixel dimensions and observed marker placement 
 - Swift source read-back and source-level assertions confirm the old asynchronous `begin` path is gone and the temporary activation plus modal picker path is present.
 - The assistant environment cannot execute AppKit/macOS UI, so the file chooser still requires validation on the user's Mac.
 - Next: download the pinned updated Swift source, rebuild/relaunch only the HUD, and select Choose Map Image. Keep the existing root reader running; do not redo sudoers setup or restart the memory-reading chain.
+
+
+## 28. Swift activationPolicy method call corrected — 2026-12-19
+
+### Raw result preserved
+
+- The user's Mac compile output is preserved at `archive/reports/probes/SilverPalace_HUD_ActivationPolicy_Compile_Error_20261219.txt`.
+- The source downloaded by the user was the expected 16,991-byte HUD source from commit `d60e1be96085fe8665ff7b83ed3ebf765dd9f65b`; both source guards passed before `swiftc` ran.
+- Compilation then failed at the `defer` restoration call, before `pkill`, `mv`, or launching the HUD.
+
+### Exact cause and correction
+
+- The previous edit wrote `let previousPolicy = app.activationPolicy`, but AppKit exposes `activationPolicy()` as a method.
+- Swift inferred `previousPolicy` as a function value, not an `NSApplication.ActivationPolicy`, which caused the diagnostic at `app.setActivationPolicy(previousPolicy)`.
+- Corrected the source to `let previousPolicy = app.activationPolicy()`. The existing `defer { app.setActivationPolicy(previousPolicy) }` now receives the returned enum value.
+- This is a one-line Swift API invocation correction. The temporary .regular activation, NSOpenPanel.runModal(), return to the old activation policy, image decoding, marker transform, and JSON contract otherwise remain unchanged.
+
+### Validation status
+
+- GitHub source update and read-back are checked at the new commit.
+- The assistant environment does not have the macOS AppKit SDK, so it cannot independently run the target macOS Swift compilation. The corrected build still requires a user-side Mac compile.
+- The previous failed compile stopped before `pkill` or replacing the existing executable; the reader was not touched. On the next command, rebuild and replace only the HUD, leaving the working reader and NOPASSWD setup in place.
