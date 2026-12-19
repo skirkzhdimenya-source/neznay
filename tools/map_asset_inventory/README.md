@@ -412,8 +412,8 @@ Download the helper and run the same guarded temporary test (the script restores
     from pathlib import Path
     path = Path(sys.argv[1])
     source = path.read_text()
-    old = "            if (Ar.Game is GAME_SilverPalace)\\n                Ar.Position += 8;"
-    new = "            if (Ar.Game is GAME_SilverPalace && Version == EIoContainerHeaderVersion.SoftPackageReferences)\\n                Ar.Position = Ar.Length - 4;"
+    old = "            if (Ar.Game is GAME_SilverPalace)\n                Ar.Position += 8;"
+    new = "            if (Ar.Game is GAME_SilverPalace && Version == EIoContainerHeaderVersion.SoftPackageReferences)\n                Ar.Position = Ar.Length - 4;"
     if source.count(old) != 1:
         raise SystemExit("Expected parser code was not found exactly once; refusing to patch.")
     path.write_text(source.replace(old, new))
