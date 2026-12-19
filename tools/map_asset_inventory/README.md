@@ -348,17 +348,20 @@ The exporter prints the chunk compression method, the deserialized export type, 
 
 The earlier `SilverPalace_MainMapProbe.txt` report lists 99 `Texture2D` exports named `SP_OW_Main_HLOD1_256m_599m_L0_X..._Y..._Mobile_Texture_BaseColor`. The names contain 84 unique X/Y coordinate pairs. These are HLOD BaseColor material textures; they are candidates to inspect, not a confirmed full-map image or a ready-to-stitch geographic atlas.
 
-Use the isolated `MainMapTextureExport.csproj` and `MainMapTextureExport.cs` helper. It is pinned to the previously researched `Normal-1.0.0.31-001` content directory plus the installed `global.utoc`, reads the existing 342-entry AES mapping file at `/tmp/SilverPalace_AES_Key_All342.txt`, and loads only `SP_OW_Main.umap`. It does not recurse through other version directories, inspect `.33` content, attach to the game, read the core, or export the chest mesh.
+Use the isolated `MainMapTextureExport.csproj` and `MainMapTextureExport.cs` helper. It is pinned to the previously researched `Normal-1.0.0.31-001` content directory plus the installed `global.utoc`, reads the existing 342-entry AES mapping file at `/tmp/SilverPalace_AES_Key_All342.txt`, and resolves only the known `/Game/Maps/WP/SP_OW_Main/SP_OW_Main` package by hashing its exact package name and matching its `ExportBundleData` chunk in the registered IoStore TOCs. It no longer assumes the package must appear in `provider.Files` or the Directory Index. It does not recurse through other version directories, inspect `.33` content, attach to the game, read the core, or export the chest mesh.
 
 Run from the existing `~/SilverPalaceMapInventory/chest_probe` folder:
 
 ```bash
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/aa566e69bdee5d6e635f9c37959655949a8f0d44/tools/map_asset_inventory/chest_probe/MainMapTextureExport.csproj" -o MainMapTextureExport.csproj
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/aa566e69bdee5d6e635f9c37959655949a8f0d44/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/06cb3b854c0718baf18a0173939394dfdaf51c9b/tools/map_asset_inventory/chest_probe/MainMapTextureExport.csproj" -o MainMapTextureExport.csproj
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/06cb3b854c0718baf18a0173939394dfdaf51c9b/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
 dotnet run --project MainMapTextureExport.csproj
 ```
 
 PNG files and `HLOD_Texture_Manifest.csv` are written below `~/SilverPalaceMapInventory/map_image_probe/hlod_textures`. This is an exploratory extraction, not proof that the HLOD textures form the in-game full map. The helper has been source-checked against CUE4Parse revision `a7e32148` and fetched back from GitHub; local compilation and export are pending.
 
 
-The first build exposed a missing namespace import for `IoPackage` and its package export interfaces. The source now imports `CUE4Parse.UE4.Assets` and `CUE4Parse.UE4.IO.Objects`, matching the already successfully built `DefaultKeyProbe` / `ChestMeshExport` projects. The updated source is pinned to commit `aa566e69bdee5d6e635f9c37959655949a8f0d44`; a local rebuild is still required.
+The first build exposed a missing namespace import for `IoPackage` and its package export interfaces. The source now imports `CUE4Parse.UE4.Assets` and `CUE4Parse.UE4.IO.Objects`, matching the already successfully built `DefaultKeyProbe` / `ChestMeshExport` projects. The updated source is pinned to commit `06cb3b854c0718baf18a0173939394dfdaf51c9b`; a local rebuild is still required.
+
+
+The first local run built successfully but found only 45 indexed files and no path-indexed `SP_OW_Main.umap`. The old path-based lookup was incorrect for this non-indexed IoStore package. The exporter now computes the package ID from `/Game/Maps/WP/SP_OW_Main/SP_OW_Main`, scans only the registered readers' TOC chunk IDs for the exact base `ExportBundleData` package chunk, and checks candidate packages for the expected HLOD BaseColor exports before exporting. This targeted correction is pinned to commit `06cb3b854c0718baf18a0173939394dfdaf51c9b`. The user must rerun the updated source; no successful map package lookup or PNG export is claimed yet.

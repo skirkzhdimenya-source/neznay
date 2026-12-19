@@ -757,3 +757,17 @@ Expected output folder: `~/SilverPalaceMapInventory/map_image_probe/hlod_texture
 ### Map texture exporter compile fix: import IoPackage namespaces
 
 The user's first local build of `MainMapTextureExport` restored and built `CUE4Parse-Conversion`, then failed with CS0246 for `IoPackage` and two tuple-conversion errors caused by the unresolved package type. Compared the helper's imports against both already working projects, `DefaultKeyProbe.cs` and `ChestMeshExport.cs`. Added `using CUE4Parse.UE4.Assets;` and `using CUE4Parse.UE4.IO.Objects;`, which supply the same `IPackage`/Zen `IoPackage` namespaces used by the successful projects. The corrected file was fetched back from GitHub and verified to contain both imports, the `IoPackage` type check, and `package.GetExport(index)`. The README now pins the corrected source to commit `aa566e69bdee5d6e635f9c37959655949a8f0d44`. This is a source-level correction only; the Mac build and texture export have not yet been rerun.
+
+
+### Main-map lookup correction: resolve the exact IoStore PackageId instead of Directory Index paths
+
+The user's first local run of `MainMapTextureExport` compiled successfully. The provider registered 10 UTOCs from the pinned `Normal-1.0.0.31-001` directory plus the installed `global.utoc`; all 342 supplied key mappings were accepted, 20 VFS readers mounted, and the provider exposed 45 indexed files. The expected `SP_OW_Main.umap` did not appear in `provider.Files`. The output did include generated World Partition cell .umap paths. This is a package-discovery failure, not a build or AES failure, and no texture export had started.
+
+CUE4Parse source revision `a7e32148` confirms:
+- `FPackageId.FromName(string)` computes the Zen package ID from the lowercase package name.
+- `IoStoreReader.TocResource.ChunkIds` is the exact chunk-ID array from the container TOC.
+- `FIoChunkId.AsPackageId()` returns the chunk's FPackageId.
+- `FIoStoreEntry(IoStoreReader, tocIndex)` constructs a loadable non-indexed entry for an IoStore chunk.
+- A base package chunk is `ExportBundleData` with `_chunkIndex == 0`.
+
+Updated `MainMapTextureExport.cs` to resolve only the known package name `/Game/Maps/WP/SP_OW_Main/SP_OW_Main`, scan the already registered mounted and unloaded IoStore readers for that exact package ID and base ExportBundleData chunk, then attempt candidate package loads in descending ReadOrder and select only a package that actually contains the expected HLOD BaseColor exports. It no longer depends on `provider.Files` containing an indexed path. The correction is committed as `06cb3b854c0718baf18a0173939394dfdaf51c9b` and the file was fetched back from GitHub for source verification. Local rebuild and run are pending. It still uses only the pinned 1.0.0.31 content directory plus global.utoc, without scanning .33, attaching to the game, reading the core, or performing a broad inventory.
