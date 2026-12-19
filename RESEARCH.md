@@ -956,3 +956,15 @@ Updated run instructions: `tools/map_asset_inventory/README.md`, commit `5f2fd50
 Next action: run the README's `--package-diagnostic` command with the corrected source. Verify the provider is back near the previously observed 10 mounted VFS / 23,241 indexed files and that the main map package reports the expected export inventory before running PNG export. If the mount counts or file counts differ, investigate provider registration/key selection first; do not resume the 17 zero-length generated-cell path.
 
 All content access remains pinned to `Normal-1.0.0.31-001` plus the installed PlayCover `global.utoc`. The unused `.33` directory remains strictly excluded. No new core dump, live process attachment, memory modification, or permanent CUE4Parse patch was made. No full-map image has been extracted or visually confirmed yet.
+
+## Live process resource audit — 2026-12-19
+
+Added `tools/map_asset_inventory/ProcessContainerAudit.sh` (source commit `045f978e121582db7e0b9b974867a050dc3b770e`) to determine which resource containers the currently running `SilverPalaceClient` process actually opens.
+
+The script is observational and read-only. It resolves one target PID (or accepts an explicit PID), takes pre/post `lsof` snapshots for open `.utoc/.ucas/.pak` and Paks paths, checks `vmmap` for file-backed references, and samples PID-filtered `fs_usage` filesystem activity for 20 seconds. Raw and filtered reports are saved under `~/SilverPalaceMapInventory/process_audit/`; the summary is copied to the clipboard. It reads no container bytes, does not inspect game memory, attach a debugger, inject, or modify the process.
+
+The audit intentionally does not filter version labels. The purpose is to establish from actual process file handles and I/O events whether the game opens resources from `Normal-1.0.0.31-001`, another `Normal-1.0.0.x` directory, `.33`, or PlayCover's global Paks directory. It only reports filesystem activity observed during the sample; an absent path in a 20-second trace is not proof of never-used content.
+
+README instructions are in commit `abd00d42f5c6e307584354e97e8460c98f832492`. The user must run the script on the Mac with Silver Palace running; preferably open the in-game world map during the 20-second trace so map-triggered resource reads are observable. The script was fetched back from GitHub and checked for PID selection, both lsof snapshots, vmmap, bounded fs_usage sampling, no version filtering, and clipboard reporting. Shell syntax passed `bash -n` in the working environment; macOS execution has not yet been performed.
+
+This audit supersedes assumptions about the active content root: use its output to decide which container directories to analyze next. Do not infer the full resource set from the install folder name alone.
