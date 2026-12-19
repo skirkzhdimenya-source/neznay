@@ -1028,3 +1028,35 @@ The current `MainMapTextureExport.cs` still has `contentVersion = "Normal-1.0.0.
 The next diagnostic should enumerate and register the exact map-related UTOC/UCAS pairs from the observed `Normal-1.0.0.1` split directories (including the map group directories `-001`, `-005`, `-006`, `-008`, `-009`, `-010`, and `-011` where the lsof report lists Main World packages) together with the installed PlayCover `global.utoc`. The five GUID mappings from the earlier successful MainMapProbe must be tested against this different input set; the earlier 10-mounted-VFS / 23,241-indexed-file result does not automatically prove the same mount topology for these containers. First verify UTOC inventory, mounts, reader names and package-index results; only then resume package loading or PNG export.
 
 No full-map image has been extracted or visually confirmed. The 99 HLOD BaseColor exports / 84 coordinate pairs in the earlier report remain candidates, not a complete or correctly aligned map atlas.
+
+
+## Active Main World container inventory and exporter retarget — 2026-12-19 08:58 +0100
+
+The user ran a read-only inventory of the exact map-related UTOC/UCAS pairs after the valid live-process trace. All eight pairs were present:
+
+| Paks subdirectory | UTOC filename | UTOC bytes | UCAS bytes |
+|---|---|---:|---:|
+| `Normal-1.0.0.1-001` | `pakchunk8ab-mapswpsp_ow_main_two_and_three-iosclient.utoc` | 460,866 | 308,580,736 |
+| `Normal-1.0.0.1-005` | `pakchunk10-mapswpsp_ow_main_a_to_m-iosclient.utoc` | 685,958 | 474,341,024 |
+| `Normal-1.0.0.1-005` | `pakchunk13-mapswp-iosclient.utoc` | 250,249 | 183,999,120 |
+| `Normal-1.0.0.1-006` | `pakchunk11-mapswpsp_ow_main_n_to_z-iosclient.utoc` | 492,345 | 341,369,248 |
+| `Normal-1.0.0.1-008` | `pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient.utoc` | 457,177 | 295,998,112 |
+| `Normal-1.0.0.1-009` | `pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient.utoc` | 467,423 | 317,691,536 |
+| `Normal-1.0.0.1-010` | `pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient.utoc` | 461,727 | 313,241,808 |
+| `Normal-1.0.0.1-011` | `pakchunk8ac-mapswpsp_ow_main_four_and_five-iosclient.utoc` | 450,812 | 293,118,144 |
+
+The PlayCover global pair was also present: `global.utoc` 1,055 bytes and `global.ucas` 4,647,008 bytes. The seventh? The table above deliberately lists seven `mapswpsp_ow_main` splits plus one `mapswp` container (`pakchunk13`); together they form the eight explicit map UTOCs in the new provider configuration.
+
+### Current source change
+
+Updated `tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs` in commit `6c66af134e56b203e70dc4b341803294d67bedbe`. The helper no longer pins a single version directory. It now:
+- creates `DefaultFileProvider` at the Paks root with `SearchOption.TopDirectoryOnly`;
+- checks the eight exact UTOC files and each matching sibling UCAS before registration;
+- registers PlayCover `global.utoc` and only the eight explicit map UTOCs (no recursive directory registration);
+- validates the existing 342-entry local AES map and submits only the five GUIDs proven by the earlier successful MainMapProbe;
+- prints each selected UTOC/UCAS size and each registered IoStore reader's name, path, read order and package-index count;
+- retains `--package-diagnostic` to enumerate and attempt loading indexed `SP_OW_Main.umap` candidates and report HLOD BaseColor export names, without exporting PNGs.
+
+Post-write GitHub fetch confirmed all eight explicit filenames, the global registration, the exact registration loop, sibling UCAS checks, reader reporting, and the diagnostic/no-PNG branch. **The source has not yet been built or run on the Mac.** The next step is to download this exact source and run `--package-diagnostic`; do not run the PNG export until the new mount/index/package output is reviewed.
+
+README instructions were replaced with the live-selected eight-container configuration in commit `8c48fcbe2d601e95ba762692a2390f01e503b603`. Current source is not equivalent to the previous one-directory helper; prior VFS/file counts are historical only and should not be imposed as expected results on this new provider.
