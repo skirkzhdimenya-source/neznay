@@ -838,3 +838,16 @@ The header-layout trace was refined in commit a5d5f7edcecc9963d8bb67f93d2c603169
 Последний int32 каждого из пяти заголовков равен 0 и расположен ровно в конце ContainerHeader. Это сильный кандидат на `bContainsSoftPackageReferences = false`, но пока не доказано экспериментом. Следующий ограниченный тест — временно изменить только локальный `FIoContainerHeader.cs` для `GAME_SilverPalace` и версии 4 так, чтобы перед чтением этого флага курсор устанавливался на последние 4 байта заголовка; выполнить штатную загрузку main-world split packages; автоматически восстановить исходник CUE4Parse после запуска. Изменение не считать постоянным, пока package loading не подтвердит результат.
 
 Ни один пакет карты ещё не был загружен этим тестом; PNG экспорт не начинался. Вход всё ещё ограничен `Normal-1.0.0.31-001` и установленным `global.utoc`; .33 не используется.
+
+
+### Temporary end-of-header boolean test: ContainerHeader parsing proceeds, package loading still fails
+
+The user ran a guarded temporary patch against local CUE4Parse revision `a7e32148`. For `GAME_SilverPalace` / header version `SoftPackageReferences`, the test replaced the existing `Ar.Position += 8` with `Ar.Position = Ar.Length - 4`. The test built and ran; the final four-byte zero in each of the five map-split headers was then consumed as `bContainsSoftPackageReferences = false`, allowing the code to proceed beyond the earlier invalid-boolean failure.
+
+This is not yet a validated header-layout correction. The operation jumps over the entire remaining tail and assumes its last int32 is the boolean. The subsequent attempt to load each of the 17 World Partition package candidates failed with `IndexOutOfRangeException: Index was outside the bounds of the array.` The previous helper catch printed only exception type and message, not the stack trace, so the failing CUE4Parse method and data structure remain unknown. No candidate package name/export count was obtained and no PNG export started.
+
+The shell test reported `CUE4PARSE_SOURCE_RESTORED`; the local parser source was restored after the run. Do not retain the temporary cursor patch or infer that the full package header is now correct. The earlier warning set also contains NuGet advisories for the existing `SixLabors.ImageSharp 3.1.12` dependency; these are separate from the package-load exception.
+
+Added a focused `--package-diagnostic` mode to `MainMapTextureExport.cs` in commit `9883d95590909f6e25cc3a4be293ff733d5977f4`. It reports the parsed container-header array counts and soft-reference fields for the five map-split readers, then attempts exactly one candidate package load and prints `Exception.ToString()` to expose the full stack trace. It exits before HLOD inspection or PNG export. Source fetched back from that commit and checked for the diagnostic flag, full stack trace, and the unchanged .31 content pin.
+
+Next step: run the README's guarded temporary test command and inspect `PACKAGE_DIAGNOSTIC_HEADER`, `PACKAGE_DIAGNOSTIC_TARGET`, and the block between `PACKAGE_DIAGNOSTIC_EXCEPTION_BEGIN/END`. Only the stack trace should determine the next parser change. The active content source remains `Normal-1.0.0.31-001`; `.33` remains excluded.
