@@ -246,3 +246,14 @@ Added `chest_probe/ida_iostore_provider_lazy_factory_trace.py` at commit `793303
     curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/79330383e5ef1178d73e3e6b24d59243ddb4aab0/tools/map_asset_inventory/chest_probe/ida_iostore_provider_lazy_factory_trace.py" -o /tmp/ida_iostore_provider_lazy_factory_trace.py
 
 Select `/tmp/ida_iostore_provider_lazy_factory_trace.py` using File → Script file. Report: `/tmp/SilverPalace_IoStore_Provider_Lazy_Factory_Trace.txt`. This helper makes no IDB renames, patches, process attachment, live-memory reads, or core scans.
+
+
+### Follow-up: resolve concrete zero-GUID provider vtable methods
+
+The provider wrapper at `qword_10D1DF698` is initialized by `sub_1010ECB74` from `InitFunc_83958` (`0x107D15AF8`, callsite `0x107D15B34`). It installs final vtable `off_10B60ED38`, stores a helper result and the caller's `a1` at object offsets `+0x10`/`+0x18`, and is not itself the AES key derivation routine. Confirmed consumers call vtable `+0x38` to test availability and `+0x60` to write a 32-byte buffer. The new helper inspects these slots and traces their concrete implementations.
+
+Added `chest_probe/ida_iostore_provider_vtable_trace.py` at commit `cc3a468edc5be5fe6da8be8cdb586801a8eae2b7`. Download and run in IDA:
+
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/cc3a468edc5be5fe6da8be8cdb586801a8eae2b7/tools/map_asset_inventory/chest_probe/ida_iostore_provider_vtable_trace.py" -o /tmp/ida_iostore_provider_vtable_trace.py
+
+Then use File → Script file… and select `/tmp/ida_iostore_provider_vtable_trace.py`. Report: `/tmp/SilverPalace_IoStore_Provider_VTable_Trace.txt`.
