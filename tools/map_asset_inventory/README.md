@@ -590,3 +590,34 @@ dotnet run -v:q --project MapWorldAssetsExport.csproj
 
 open ~/SilverPalaceMapInventory/map_image_probe/ui_map_resources
 ```
+
+## Trace the installed client's large world-map UI
+
+The mounted PlayCover UIJSON index includes a distinct large-map widget family under:
+
+SilverPalace/Content/UI/JSONContent/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/
+
+High-priority config candidates include UMG_BigMap.json (58,550 bytes), UMG_BigMap_Panel.json (59,848 bytes), UMG_BigMap_Panel_New.json (165,866 bytes), and UMG_BigMap_Mask.json (889 bytes). A separate SubModule_MapUI folder contains UMG_MapView.json and UMG_MapSpline.json. These are path-index findings from the installed client's mounted UIJSON container; the payloads still need to be read before identifying the actual background or its texture sources.
+
+Added MapUiConfigExport.cs and MapUiConfigExport.csproj. This focused helper reuses the known 18 mounted containers and the same exact Extern UTOC zero-GUID Default-key validation. It exports the full JSON payloads for all files under SubModule_BigMap_2K, SubModule_MapUI, SM_BW_SmallMap, and SM_BW_SmallMap_2K. It scans those JSON payloads for references to the candidate MapUI sprites and GlobalMap textures, and writes a CSV manifest plus a text report. It does not attach to the game or read process memory.
+
+Output directory:
+
+~/SilverPalaceMapInventory/map_image_probe/map_ui_configs/
+
+Run from ~/SilverPalaceMapInventory/chest_probe:
+
+```bash
+set -euo pipefail
+
+cd ~/SilverPalaceMapInventory/chest_probe
+
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d310c9498e3d8d724601eb640085a854d6ba4aaa/tools/map_asset_inventory/chest_probe/MapUiConfigExport.csproj" -o MapUiConfigExport.csproj
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d310c9498e3d8d724601eb640085a854d6ba4aaa/tools/map_asset_inventory/chest_probe/MapUiConfigExport.cs" -o MapUiConfigExport.cs
+
+dotnet run -v:q --project MapUiConfigExport.csproj -- /tmp/SilverPalace_AES_Key_All342.txt ~/SilverPalaceMapInventory/map_image_probe/map_ui_configs
+
+pbcopy < ~/SilverPalaceMapInventory/map_image_probe/map_ui_configs/MapUiConfigExport_Report.txt
+```
+
+The helper has been source-checked against CUE4Parse revision a7e32148 for the raw-file SaveAsset(GameFile) API and the existing Default-key validation sequence. It has not been built or run in the assistant environment. A direct widget-to-texture reference in the exported JSON will be stronger evidence than the folder name or an external map website, but the currently displayed V1.0 map still must be tied to the exact resource references before calling any texture the complete map.
