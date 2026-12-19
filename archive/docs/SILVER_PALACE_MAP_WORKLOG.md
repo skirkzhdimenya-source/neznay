@@ -2,6 +2,15 @@
 
 Purpose: this is the rolling continuity journal for the map/HUD workstream. Read it before every map-related task, update it after every substantive result, and use it to avoid repeating probes, asking for the same output again, or losing decisions. This is an internal project worklog, not a replacement for raw reports or source evidence.
 
+## Current status correction — 2026-12-19
+
+- **User-confirmed: the complete map image has already been obtained.** This supersedes older historical statements below that said the exported image set was incomplete or that the map itself was still missing. Do not resume image extraction/stitching or ask the user to repeat the prior visual check.
+- The current HUD task is to read the active map parameters from the already existing local core, then connect the working live XYZ reader to the marker on the obtained image.
+- Existing core: `~/sp.multikey.core`, recorded size 11,733,532,672 bytes, captured 2026-12-18 while running Silver Palace 1.0.0.31. Do not delete, overwrite, replace, or recapture it.
+- The earlier 1,475,665-candidate core scan was specifically an AES-key experiment. It is not a map scan and must not be repeated.
+- The static IDA analysis identifies the SPMapStatus UClass global at IDA address `0x10D597848`; its runtime address must be adjusted by the captured image's ASLR slide.
+
+
 ## 1. Target and acceptance criteria
 
 Build the Silver Palace HUD with:
@@ -9,10 +18,11 @@ Build the Silver Palace HUD with:
 - live player X/Y/Z coordinates;
 - a player marker positioned at the correct map pixel and moving in sync with the character.
 
-The critical order is:
-1. reconstruct the complete correct map background/tiles;
-2. establish the exact world-XY-to-map-pixel transform and the origin/axis conventions;
-3. connect the live player position to the marker and validate it against the in-game map.
+The critical order is now:
+1. use the complete map image already obtained (completed; do not repeat extraction);
+2. read the runtime USPMapStatus parameters from the existing core;
+3. apply the confirmed world-XY-to-map-pixel transform, including the correct origin/axis conventions;
+4. connect the existing live player position to the marker and validate alignment in-game.
 
 Do not drift into POI systems, region lookup, WorldSubRegion, unrelated map APIs, or other game systems unless direct evidence shows they are required for these acceptance criteria.
 
@@ -23,7 +33,7 @@ Do not drift into POI systems, region lookup, WorldSubRegion, unrelated map APIs
 - IDA probes are read-only unless a specifically authorized IDB metadata operation is intended. Renaming functions and adding function comments are permitted IDA database metadata changes; do not patch executable instructions, attach to the game, read live process memory, or write game memory.
 - Use the content version already established by the project; do not switch to the unused `.33` content set.
 - IDA scripts and their output reports belong in `/tmp` on the Mac and in `archive/source/` in GitHub. The user launches scripts using IDA's File → Script file….
-- Reuse the accumulated function rename manifest. A useful next probe should preferably both apply all accumulated names/comments and perform the new inspection in the same run.
+- IDA probes are incremental: reuse existing names in the persistent IDB, and apply only new or explicitly corrected name/comment deltas. The full recovery manifest is not embedded or reapplied in ordinary probes.
 
 ## 3. Verified map-status layout and coordinate transforms
 
@@ -526,3 +536,38 @@ A workflow mistake was identified and corrected: earlier instructions required e
 
 **Next step**
 - The next probe must NOT contain the prior 101 entries. It should inspect the `SetMIParameterValue` dispatch/callback path and relevant callers, apply only new/corrected names supported by evidence, and verify only those delta entries.
+
+
+## 17. Existing core SPMapStatus runtime probe prepared — 2026-12-19
+
+### Current task boundary
+
+The user confirmed that the complete map image is already obtained. The older image-extraction status recorded in §§10.3 and 13 is historical and is superseded for the current HUD integration task. No more map-image extraction, HLOD stitching, or repeat visual checks are needed.
+
+The existing 11,733,532,672-byte `~/sp.multikey.core` from 2026-12-18 / Silver Palace 1.0.0.31 is the input. The prior 1,475,665-candidate AES scan was a separate investigation; do not repeat it.
+
+### Static evidence used by the probe
+
+- `SPMapStatus_GetOrRegisterUClass` at `0x106159FC8` stores/returns the SPMapStatus UClass through the IDA global `qword_10D597848` at `0x10D597848`.
+- The existing reflected-layout analysis gives the required field offsets: MapType `+0x28`; Offset `+0x48`; MapImageOriginSize `+0x58`; MapCenterPosInWorld `+0x68`; PixelSizeRate `+0x78`; ScaleValue `+0x80`; MaxOffset `+0x88`; MinOffset `+0x98`; MapWidgetSize `+0xA8`; MapSizeInWorld `+0xB8`; array fields `+0xC8` and `+0xD8`.
+- UE UObject ClassPrivate is read at `+0x10`. The probe does not assume a fixed runtime address: it derives the main-image ASLR slide from the embedded ARM64 Mach-O image before resolving the UClass global.
+- The probe reads a `0xE0`-byte prefix only to cover the known fields through `+0xD8`; this is not a claim about the full reflected class size.
+
+### New helper
+
+- Source: `archive/source/tools/map_asset_inventory/ProbeCoreMapStatus.py`
+- Local report: `/tmp/SilverPalace_Core_MapStatus_Probe.txt`
+- Local input: `~/sp.multikey.core`
+- The script opens the existing core read-only, resolves the UClass global, scans readable core segments for that exact ClassPrivate pointer, and validates candidates using a mapped UObject vtable and nonzero FName index. It reports raw MapType integers and all known coordinate/scale/size fields; it does not invent enum meanings or claim a candidate is necessarily the active MapID.
+- It does not attach to the game, read live process memory, write to the core, create another core, or scan for AES candidates.
+- The report is saved under `/tmp` and copied to the clipboard. The helper uses only Python's standard library and does not require sudo.
+
+### Validation status
+
+- `python3 -m py_compile`: passed.
+- Full synthetic Mach-O core test: passed, including ASLR slide derivation, resolution of the UClass global, exact pointer scan, candidate filtering, and extraction of the reflected fields.
+- The helper has **not** been run against the user's actual 11.7 GB core; that file is local to the user's Mac and is not available in the repository. No actual SPMapStatus candidate or runtime parameter value is claimed yet.
+
+### Next action
+
+Run the new helper once against the existing `~/sp.multikey.core` and provide its report. Use the resulting candidates to determine which instance corresponds to the required map; then calculate player-map pixels from the already confirmed XYZ reader and native transform. Do not capture another core, rerun the AES scan, or restart map-image extraction.
