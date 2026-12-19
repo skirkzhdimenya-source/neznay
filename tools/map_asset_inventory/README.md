@@ -394,7 +394,7 @@ The user has now built and run this provider configuration successfully. The lat
 
 **Important result:** the exported PNGs are individual HLOD surface/material textures, not the in-game world map. Their X/Y suffixes are not proof of geographic raster-tile coordinates. Do not stitch them by those suffixes or use them as the finished map background. This helper inspects the persistent world package only; it has not searched UI packages or assets loaded by the world-map screen.
 
-Next step for the actual map: run the read-only process-container audit while opening the in-game world-map screen, then use the observed file-read events to select the UI/resource containers for targeted inventory.
+The screen-open process audit has already been completed. Do **not** repeat it. In the 2026-12-19 08:53:04 +0100, 30-second trace (report committed as repository-root `j.txt` at commit `4a451c7eecf3e9c417e468788fa0d9da726fb6fa`), the user opened the in-game world map and the process generated `RdData[A]` reads from the UIJSON, load-UI sprite/icon, TableData, logicres and extern containers listed below. The next step is to inventory those exact resources, not to collect another process trace.
 
 After the diagnostic proves the expected HLOD exports are available, the same command without `--package-diagnostic` can export PNG candidates to `~/SilverPalaceMapInventory/map_image_probe/hlod_textures`. Inspect the images before treating them as parts of the full in-game map; no stitched or complete map image has yet been confirmed.
 
@@ -425,12 +425,19 @@ DURATION=45 ~/SilverPalaceMapInventory/ProcessContainerAudit.sh
 The script requests administrator authorization for `fs_usage`. During the 20-second trace, leave Silver Palace running and open the in-game world map; this makes resource reads triggered by opening the map more likely to appear. The full raw trace is retained at `~/SilverPalaceMapInventory/process_audit/fs_usage_raw.txt`, and the filtered resource events at `~/SilverPalaceMapInventory/process_audit/fs_usage_resources.txt`. To observe for a different duration, set `DURATION=40` before the command (allowed range 5–120 seconds). If multiple matching processes are running, the script prints candidates and stops rather than silently auditing the wrong PID.
 
 
-#### Capture the actual in-game world-map screen
+#### Already captured map-screen reads — do not repeat the audit
 
-For the next map-asset search, do this audit while the world-map screen is actively opened:
-1. Leave Silver Palace running in the open world.
-2. Start the 45-second audit command below.
-3. When Terminal prints `Starting 45-second filesystem trace`, open the in-game world map, pan or zoom once, and leave it open until the audit exits.
-4. The report is saved to `~/SilverPalaceMapInventory/process_audit/SilverPalace_ProcessResourceAudit.txt` and copied to the clipboard.
+The existing report is repository-root `j.txt`, from commit `4a451c7eecf3e9c417e468788fa0d9da726fb6fa`. It records the user's map-open session during a 30-second trace starting 2026-12-19 08:53:04 +0100.
 
-The timing matters: the audit only records filesystem events observed during its trace window. Opening the map before or after that window does not identify which assets were read by the map screen.
+| Container | Observed data reads | Trace time |
+|---|---:|---|
+| `Normal-1.0.0.1-003/pakchunk1-loaduisprites` | 78 | 08:53:21.518–08:53:36.134 |
+| `Normal-1.0.0.1-002/pakchunk1-loaduiicon` | 13 | 08:53:21.513–08:53:22.024 |
+| PlayCover `pakchunk0-uijson` | 9 | 08:53:21.588–08:53:21.647 |
+| `BaseSpecial-1.0.0.10-001/pakchunk0-uijson_1_p` | 2 | 08:53:21.635–08:53:21.669 |
+| `BaseSpecial-1.0.0.20-001/pakchunk0-uijson_8_p` | 1 | 08:53:21.646 |
+| PlayCover `pakchunk0-tabledata` | 6 | 08:53:24.186–08:53:24.369 |
+| PlayCover `pakchunk0-logicres` | 7 | 08:53:24.876–08:53:25.088 |
+| PlayCover `pakchunk0-extern` | 50 | 08:53:21.522–08:53:34.692 |
+
+The same trace also recorded 16 reads from Main World split UCAS files. These events identify the next exact container shortlist. They do not identify the individual map image yet; inspect file indexes and map-related asset paths within these sources.
