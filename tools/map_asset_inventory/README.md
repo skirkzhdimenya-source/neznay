@@ -84,3 +84,18 @@ The probe contains an exploratory, read-only scan of the existing ~/sp.multikey.
 ### Inspect the zero-GUID Default AES callback in IDA
 
 After the existing-core candidate scan returned no validated default-key candidate, do not repeat that whole-core scan. Use the read-only IDAPython helper \`chest_probe/ida_default_aes_callback.py\` against the open SilverPalaceClient database. It inventories xrefs from strings mentioning Pak/AES/encryption/KeyChain, likely Default strings, matching imported APIs, and named functions. It writes \`/tmp/SilverPalace_DefaultAES_Callback_IDA.txt\` and copies the report to the clipboard. It makes no IDA renames or patches. Review the strongest function xrefs first; the callback may be inlined, statically bound, or use a game-specific delegate registration path, so the script is triage rather than proof of a callback.
+
+
+### Follow-up: trace the actual IoStore encryption-key route
+
+The first IDA string/xref report was too broad: the generic word `Default` produced unrelated matches, the report truncated the function/symbol inventories, and it did not identify `FEncryptionKeyManager` or `GetPakEncryptionKeyDelegate`. Do not use that report as evidence that the callback or key source is absent.
+
+The Unreal 5.4.4 `FPakPlatformFile::Mount` reference implementation checks `FEncryptionKeyManager::Get().TryGetKey(EncryptionKeyGuid, EncryptionKey)` first. Only if that lookup fails, the GUID is invalid, and `FCoreDelegates::GetPakEncryptionKeyDelegate()` is bound does it enter the Default-key callback path. The public UE 5.5 API documents that callback as `TDelegate<void(uint8[32])>`. This means the binary investigation must separately test (1) a zero-GUID entry in the encryption-key manager and (2) callback registration/source. These are reference implementations and API documentation, not proof that Silver Palace uses the exact same engine revision or code path.
+
+Use the narrower read-only helper `chest_probe/ida_iostore_key_path.py`. Unlike the first pass, it does not search the generic word `Default`; it targets Pak/IoStore/AES engine strings and symbols, records non-function xref locations and their back-references, lists targeted symbol names, resolves crypto-import callsites, builds a function caller/callee graph, and disassembles candidate functions. It does not rename or patch IDA items, attach to the game, inspect the core, or print key bytes.
+
+Download:
+
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/0ffd2d4e0bd82936b4ae70da5ea039a0fd1b76bc/tools/map_asset_inventory/chest_probe/ida_iostore_key_path.py" -o /tmp/ida_iostore_key_path.py
+
+Then in IDA use File -> Script file and select `/tmp/ida_iostore_key_path.py`. The report is written to `/tmp/SilverPalace_IoStore_KeyPath_IDA.txt` and copied to the clipboard when `pbcopy` is available. The script has been committed and fetched back for content verification; it has not yet been executed inside the user's IDA database. No callback address or AES key is confirmed yet.
