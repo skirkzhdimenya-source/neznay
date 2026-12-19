@@ -634,3 +634,70 @@ The supplied report contains neither marker. Therefore this output does **not** 
 ### Next action
 
 Download the helper from the pinned source commit `2d24c72e710f45803eb843d5ab12ad6c0875e747`, compute its Git blob SHA-1 locally and require the exact expected blob `17cba81e09ca117d12ce3732334175569776c356` before execution. Only then run it against the same `~/sp.multikey.core`. The next report must include `ExecutableSegmentHeaderCandidatesInspected`; use that count and any subsequent failure point to choose the next diagnostic step.
+
+## 20. Successful existing-core SPMapStatus scan; three coherent map records — 2026-12-19
+
+### Raw result preserved
+
+- Full successful user-run report is stored at `archive/reports/probes/SilverPalace_Core_MapStatus_Probe_Complete_20261219.txt`.
+- Report blob after transcription correction: `341f28300f55b6d1b46c9e151240fade50f96987`.
+- The source/output mismatch in §19 is resolved: the report contains both diagnostic markers from the checked-in source, including `ExecutableSegmentHeaderCandidatesInspected=127`.
+
+### Confirmed runtime image and UClass resolution
+
+- The existing core still matches the recorded 11,733,532,672-byte snapshot; no new capture was made.
+- The corrected search inspected 127 Mach-O magic candidates in executable segments and identified exactly one matching embedded ARM64 `MH_EXECUTE` image.
+- Runtime main-image header: `0x1004D0000`; file offset `0x114000`; ASLR slide: `0x4D0000`.
+- IDA global `qword_10D597848` resolves at runtime to `0x10DA67848`.
+- The slot contains the `USPMapStatus` UClass pointer `0x78B5A6C10`.
+- Read-only pointer scan covered 9,736 readable file-backed segments / 11,732,402,176 bytes and found 46 occurrences / 46 aligned object-address candidates.
+
+### High-coherence map records
+
+Three candidates have the same main-image vtable pointer `0x10C977FE8`, the same outer pointer `0x78ADF9910`, and internally coherent map parameters:
+
+| Raw MapType | UObject address | ImageSize | WorldSize | WorldCenter | PixelSizeRate | WidgetSize |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | `0x7849BA590` | 10240 × 8192 | 400000 × 320000 | (95852.1902, 75424.9497) | 39.0625 | 2560 × 1440 |
+| 2 | `0x786B23850` | 10240 × 8192 | 400000 × 320000 | (95852.1902, 75424.9497) | 39.0625 | 275 × 275 |
+| 3 | `0x7692CD190` | 51200 × 51200 | 4096000 × 4096000 | (0, 0) | 80 | 318 × 318 |
+
+- MapType 1 and 2 share identical map image dimensions, world dimensions, world center, and pixel-size rate. Their runtime UI dimensions and view parameters differ.
+- The existing Lua trace confirms the MiniMap manager receives `MapType.MiniMap`; the BigMap module references `MapType.BigMap`. The 275×275 MapType 2 record is strongly consistent with MiniMap, and the 2560×1440 MapType 1 record is strongly consistent with BigMap. This remains a correlation, not a confirmed numeric enum mapping, because the enum's underlying integer values have not yet been read directly.
+- MapType 3 is a distinct 51200-square image / 4096000-square world coordinate domain centered at zero. Do not mix it with the 10240×8192 Silver Palace map without explicit evidence.
+
+### Candidate-filter limitation
+
+The script's `ValidatedSPMapStatusInstances=28` label is too permissive to treat all 28 as genuine UObjects. Its current filter checks that a candidate's vtable pointer is merely mapped and that its FName index is nonzero. Several listed candidates plainly fail semantic sanity: their alleged vtables point into heap objects, their internal indices are zero, and their map fields decode as denormal garbage.
+
+A particularly clear false positive is `Object=0x10DA67838`: it is exactly the runtime UClass global slot `0x10DA67848` minus the assumed UObject `ClassPrivate` offset `0x10`. Its alleged vtable pointer is `0x78B5A6810`, also inside the UClass object region, not the main-image vtable region.
+
+The three coherent records above share `VTable=0x10C977FE8`, which lies in the main image's read-only mapped region beginning at `0x10BA50000`; this is much stronger than the heap-pointer matches. One additional same-vtable object at `0x788B10B50` has a nonzero internal index but zero/default map fields and may be a CDO/template. Treat the three configured records as high-confidence candidates, not as a proof that every one is currently active.
+
+### Static map-image coordinate transform from the shared MapType 1/2 parameters
+
+For the common 10240×8192 image and 400000×320000 world bounds:
+
+- `PixelSizeRate=39.0625` world units per image pixel on both axes.
+- World center: `(95852.1902, 75424.9497)`.
+- Derived world bounds: X approximately `[-104147.8098, 295852.1902]`; Y approximately `[-84575.0503, 235424.9497]`.
+
+Using the already traced native `WorldPosToMapOriginPos` (normalized map-origin projection, without current widget pan/zoom), the static atlas coordinates are:
+
+```text
+pixelX = 5120 + (worldX - 95852.1902) / 39.0625
+pixelY = 4096 + (worldY - 75424.9497) / 39.0625
+```
+
+This is the appropriate base-image mapping when overlaying the live XYZ marker on the complete unzoomed atlas. Do not substitute the per-widget `Offset` / `ScaleValue` into that static transform: those belong to the current displayed widget projection. The already confirmed `WorldPosToMap` screen/widget transform remains:
+
+```text
+mapPixelX = ((worldX - centerX) / worldWidth  + 0.5 - offsetX) * scale * imageWidth
+mapPixelY = ((worldY - centerY) / worldHeight + 0.5 - offsetY) * scale * imageHeight
+```
+
+### Next concrete step
+
+1. Tighten the core candidate validator before relying on its count: require the vtable address to lie in the embedded main image's mapped read-only data segments, and check that one or more vtable function entries resolve into executable main-image segments. Report the four same-vtable objects separately from heap-pointer false positives.
+2. Resolve the numeric `MapType.BigMap` / `MapType.MiniMap` enum mapping from the available enum table or bytecode constants. The current widget-size correlation is strong but not the final proof.
+3. Feed live reader X/Y into the static atlas formula above and compare against the existing full map image. Keep the existing live XYZ reader and Swift HUD intact; do not redo image extraction or recapture the core.
