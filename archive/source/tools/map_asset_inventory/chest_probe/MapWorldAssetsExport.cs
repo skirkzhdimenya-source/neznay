@@ -144,7 +144,7 @@ var outputReportPath = Path.Combine(outputRoot, "MapWorldAssetsExport_Report.txt
 var report = new StringBuilder();
 var targetFiles = new List<(string Source, GameFile File)>();
 var targetPackagePattern = new Regex(
-    @"(?i)(/UI/Common/Atlas/Icon/BigMap/|/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/|/UI/Common/Atlas/Sprites/MainModule_BigWorld/BW_SmallMap/MiniMap/|/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap(?:_2K)?/|/Configs/Data/DT_POITaskRegion\.uasset$|/WorldSubRegion/(DA_WorldSubRegionSystemDataAsset|DT_WorldSubRegionDataTable)\.uasset$|/DungeonSubLevel/\d+/DA_RegionData_\d+\.uasset$|/WPSewerSubLevel/\d+/DA_SewerRegionData_\d+\.uasset$|/EnvRes/Blueprints/BP_LFRegion\.uasset$|/Textures/GlobalMap/(T_SatMap_D|T_NewLandscapeWeight_Mask)\.uasset$|/(DT|DA|BP)_[^/]*(Task|POI|Region|World|Map|Quest|Mission|Unlock|OpenWorld|Activity|Chapter|Area|City|Localization|Language)[^/]*\.uasset$)",
+    @"(?i)(/UI/Common/Atlas/Icon/BigMap/|/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/|/UI/Common/Atlas/Sprites/(?:MainModule/)?MainModule_BigWorld/BW_SmallMap/MiniMap/|/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap(?:_2K)?/|/Configs/Data/DT_POITaskRegion\.uasset$|/WorldSubRegion/(DA_WorldSubRegionSystemDataAsset|DT_WorldSubRegionDataTable)\.uasset$|/DungeonSubLevel/\d+/DA_RegionData_\d+\.uasset$|/WPSewerSubLevel/\d+/DA_SewerRegionData_\d+\.uasset$|/EnvRes/Blueprints/BP_LFRegion\.uasset$|/Textures/GlobalMap/(T_SatMap_D|T_NewLandscapeWeight_Mask)\.uasset$|/(DT|DA|BP)_[^/]*(Task|POI|Region|World|Map|Quest|Mission|Unlock|OpenWorld|Activity|Chapter|Area|City|Localization|Language)[^/]*\.uasset$)",
     RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
 Add(report, "SILVER PALACE TARGETED MAP WORLD ASSET EXPORT");

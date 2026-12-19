@@ -1081,3 +1081,29 @@ These are direct in-client assets. The most likely directional player sprite is 
 1. Correct the MiniMap sprite path regex in `MapWorldAssetsExport.cs`, then rerun the existing focused export; inspect the resulting sprite package/atlas references and only then identify the original player-arrow image.
 2. Run a small incremental IDA follow-up that dumps the specific candidate handler bodies and adjacent property/registration metadata; only name functions and add comments when their roles are supported by the new body evidence.
 3. Keep the existing XYZ reader intact. Add a yaw field only after a concrete native transform offset and representation are proven; then replace the temporary HUD circle with the actual game asset and a validated rotation convention.
+
+
+## 31. MiniMap sprite path filter fixed and focused IDA follow-up prepared — 2026-12-19
+
+### Exporter correction
+
+- Updated `archive/source/tools/map_asset_inventory/chest_probe/MapWorldAssetsExport.cs`.
+- The target-package regex now accepts both `/Atlas/Sprites/MainModule_BigWorld/...` and the actual installed-client path `/Atlas/Sprites/MainModule/MainModule_BigWorld/...`.
+- The focused MiniMap post-filter already matched the suffix `/MainModule_BigWorld/BW_SmallMap/MiniMap/`; only the earlier regex prevented the sprite package from entering the selected package list.
+- The correction makes the 3,312-byte `img_map_arrow.uasset` eligible for package loading. It does not yet prove that the sprite package exposes a standalone `UTexture2D` or guarantee an `img_map_arrow.png`; follow its atlas/object references after the next local export.
+- The C reader and its XYZ pipeline were not changed. The Swift HUD was not changed.
+
+### Focused IDA follow-up
+
+- Added `archive/source/tools/map_asset_inventory/chest_probe/ida_player_marker_rotation_followup.py`.
+- Output path: `/tmp/SilverPalace_Player_Marker_Rotation_Followup.txt`.
+- The probe inspects exact function candidates and adjacent reflection/method-table records from the previous trace for Actor, SceneComponent, PlayerController, PlayerCameraManager, plus the ActorRotation/CtrlRotation/ViewRotation/WorldRotation/RelativeRotation property descriptors and forward-vector alternatives.
+- It dumps function boundaries, IDA type strings, first bytes, callers, direct code targets, disassembly, and Hex-Rays pseudocode.
+- It is explicitly read-only: no renames/comments, patches, executable writes, process attachment, live-memory reads, or core scanning. Candidate functions will only be semantically renamed in a subsequent incremental delta after their bodies and registrations establish their exact roles.
+- This is a new narrow follow-up, not a rerun of the previous broad string/xref trace.
+
+### Validation state
+
+- Source-level path-filter check confirms the real indexed path with the extra `MainModule/` segment is now accepted and the earlier path remains supported.
+- The IDA script has not yet been executed in the user's IDA session. Its output and target-side Python/API behavior remain to be verified there.
+- The corrected exporter has not yet been built/run on the user's Mac. Its local output remains pending.
