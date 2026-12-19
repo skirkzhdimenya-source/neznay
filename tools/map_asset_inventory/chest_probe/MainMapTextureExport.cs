@@ -37,7 +37,7 @@ static void TraceContainerHeaderLayout(byte[] bytes, string label)
         Console.WriteLine("HEADER_LAYOUT: " + label + " | stage=" + stage + " | pos=" + archive.Position);
     }
 
-    (FPackageId[] PackageIds, FFilePackageStoreEntry[] StoreEntries) ReadPackageArrays(string stage, EIoContainerHeaderVersion version)
+    void ReadPackageArrays(string stage, EIoContainerHeaderVersion version)
     {
         var start = archive.Position;
         var packageIds = archive.ReadArray<FPackageId>();
@@ -50,9 +50,9 @@ static void TraceContainerHeaderLayout(byte[] bytes, string label)
             " | stage=" + stage +
             " | start=" + start +
             " | packageIds=" + packageIds.Length +
+            " | storeEntries=" + storeEntries.Length +
             " | storeEntriesSize=" + storeEntriesSize +
             " | end=" + archive.Position);
-        return (packageIds, storeEntries);
     }
 
     try
@@ -90,7 +90,7 @@ static void TraceContainerHeaderLayout(byte[] bytes, string label)
 
         if (version >= EIoContainerHeaderVersion.AlignedArrays)
         {
-            var padding = archive.Position.Align(sizeof(ulong)) - archive.Position;
+            var padding = (sizeof(ulong) - archive.Position % sizeof(ulong)) % sizeof(ulong);
             archive.Position += padding;
             var localizedCount = archive.Read<int>();
             var redirectCount = archive.Read<int>();
