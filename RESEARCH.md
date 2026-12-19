@@ -813,3 +813,28 @@ Next step: run the exact pinned helper with `dotnet run --project MainMapTexture
 
 
 The header-layout trace was refined in commit a5d5f7edcecc9963d8bb67f93d2c603169c15362: array tracing now prints both package-ID and store-entry counts, and the alignment step is computed directly rather than relying on an extension method. The helper is intended to compile against the pinned local CUE4Parse checkout; this refinement has not yet been compiled on the user's Mac. It still only reads the five main-world split container headers in diagnostic mode and performs no package loads.
+
+### ContainerHeader: обнаружен дополнительный хвост перед SoftPackageReferences
+
+Пользователь запустил диагностический helper из commit `a5d5f7edcecc9963d8bb67f93d2c603169c15362`. Оба проекта .NET собраны успешно; появились только предупреждения NuGet о версии `SixLabors.ImageSharp 3.1.12`, унаследованной от локального CUE4Parse-Conversion. Диагностический режим отработал на всех пяти main-world split readers.
+
+Все пять ContainerHeader имеют signature `0x496F436E`, raw version `4`, и успешно проходят ручной разбор вплоть до конца PackageRedirects. После этой точки наблюдается единый формат хвоста:
+
+| Контейнер | Первое int32 | Второе int32 | Количество следующих uint64 | Последний int32 |
+|---|---:|---:|---:|---:|
+| pakchunk10-mapswpsp_ow_main_a_to_m | 10 | 5 | 5 | 0 |
+| pakchunk11-mapswpsp_ow_main_n_to_z | 11 | 3 | 3 | 0 |
+| pakchunk8aa-mapswpsp_ow_main_zero_and_one | 8 | 1 | 1 | 0 |
+| pakchunk8ad-mapswpsp_ow_main_six_and_seven | 8 | 3 | 3 | 0 |
+| pakchunk8ae-mapswpsp_ow_main_eight_and_nine | 8 | 5 | 5 | 0 |
+
+Иными словами, после двух 32-битных значений следует массив 64-битных значений, количество элементов которого совпадает со вторым int32; в самом конце каждого заголовка остаётся ещё один 32-битный ноль. Семантика первого int32 и массива пока не установлена.
+
+Проверен исходник CUE4Parse revision `a7e32148`: `FArchive.ReadBoolean()` читает именно int32 и принимает только 0 или 1. Поэтому:
+- стандартный профиль UE5_4 ошибочно трактует первое значение хвоста (8, 10 или 11) как boolean;
+- профиль GAME_SilverPalace пропускает 8 байт, после чего начинает читать boolean внутри массива 64-битных значений;
+- предыдущая метка `HEADER_LAYOUT_PROPOSED_BOOL` была неверной: её offset указывал на уже прочитанное поле количества PackageRedirects. Гипотеза о boolean по адресу `beforeSilverAdjustment - 4` отвергнута.
+
+Последний int32 каждого из пяти заголовков равен 0 и расположен ровно в конце ContainerHeader. Это сильный кандидат на `bContainsSoftPackageReferences = false`, но пока не доказано экспериментом. Следующий ограниченный тест — временно изменить только локальный `FIoContainerHeader.cs` для `GAME_SilverPalace` и версии 4 так, чтобы перед чтением этого флага курсор устанавливался на последние 4 байта заголовка; выполнить штатную загрузку main-world split packages; автоматически восстановить исходник CUE4Parse после запуска. Изменение не считать постоянным, пока package loading не подтвердит результат.
+
+Ни один пакет карты ещё не был загружен этим тестом; PNG экспорт не начинался. Вход всё ещё ограничен `Normal-1.0.0.31-001` и установленным `global.utoc`; .33 не используется.
