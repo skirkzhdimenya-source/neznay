@@ -110,3 +110,13 @@ The current red/white circle is a temporary coordinate-alignment placeholder, no
 The correct next asset check is to run the updated `MapWorldAssetsExport` and `MapUiConfigExport` tools against the already mounted installed-client sources, then inspect the exported `img_map_arrow.png` and the UI JSON reference report. Do not recreate the icon.
 
 Heading rotation is deliberately not hardcoded yet. The working reader returns XYZ from RootComponent +0x210, but the archived trace does not prove a rotation offset. Run the new read-only `ida_player_marker_rotation_trace.py` in the existing IDA database before extending the reader with yaw. No guessed RootComponent offset should be added.
+
+## HUD and reader shutdown behavior
+
+Current-build limitation: the detached root reader continues after the HUD quits. Until the lifecycle update is installed, stop it manually with:
+
+~~~bash
+sudo pkill -TERM -x sp_live_position_reader
+~~~
+
+Next-version design: keep the launcher as a foreground supervisor of the HUD child. On HUD exit/crash or launcher termination, shell cleanup calls a fixed no-argument privileged stop helper. The helper uses a root-owned PID/session identity record, verifies the exact reader command line and process start identity, sends SIGTERM, and escalates only against that same verified process. It must not use a broad `pkill -f` cleanup. No lifecycle implementation is present in the current build yet.

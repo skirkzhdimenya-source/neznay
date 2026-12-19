@@ -1219,3 +1219,35 @@ This lets the next report compare:
 4. PlayerController viewpoint and CameraManager ViewRotation.
 
 The probe must still inspect the Quaternion-to-Rotator helper at `0x1010A9CBC` before the C reader is changed. No rotation offset or yaw formula has been added to the reader. The script has not yet been executed in the user's IDA session, and the rename manifest is not updated until the report confirms the actual IDA delta results.
+
+## 35. Concrete HUD/reader lifecycle implementation design — 2026-12-19
+
+The next launcher should own the reader's lifetime rather than merely start a detached process.
+
+### Process supervision
+
+- Keep `run_live_map_hud.sh` as a foreground supervisor. Start the Swift HUD as a child (do not `exec` it), retain its PID, and `wait` for it.
+- Install shell cleanup traps for `EXIT`, `INT`, `TERM`, and `HUP`. A normal menu-bar Quit, application crash, or forced quit of the HUD makes `wait` return; the trap then shuts down the reader. A launcher signal also closes the HUD child and runs the same cleanup.
+- The HUD's existing `NSApplication.terminate(nil)` menu action already exits the process, so the shell supervisor can be the authoritative lifecycle owner without coupling UI drawing code to privileged process control.
+- The shell cleanup must run after every successful reader start, including when HUD launch fails or compilation/initialization fails after the reader has started.
+
+### Privileged session identity
+
+- Add a fixed-purpose root-owned `stop_reader` helper and a separate no-argument sudoers rule for it; the current fixed-purpose `start_reader` rule remains.
+- The root-owned start helper records a small session file under `/Library/PrivilegedHelperTools/SilverPalaceHUD/` containing the reader PID, target game PID, and process start identity. The session file is root-owned and not writable by the normal user.
+- The stop helper accepts no PID or path arguments. It reads only the root-owned session file, validates numeric IDs, then confirms both the process start identity and the exact command line (installed reader executable + recorded game PID + fixed `/tmp/sp_live_position.json`) before signalling anything.
+- Send SIGTERM first. Recheck that the same PID still has the same start identity and exact command line before any escalation. Send SIGKILL only to that same verified process if it remains alive after the grace period.
+- Remove the root-owned session file and stale JSON only after the recorded reader is confirmed stopped or confirmed absent. If the PID has been reused or its command line does not match, do not signal it; report the identity mismatch and preserve safety.
+- Remove the current broad `pkill -f` startup cleanup. If an old untracked reader is found during migration, fail closed and ask for the one-time explicit cleanup rather than killing an unknown process.
+
+### Acceptance tests before release
+
+1. Start HUD, choose/hide/show map, then Quit HUD from the menu: reader exits and JSON stops updating.
+2. Force-quit/crash HUD: reader exits.
+3. Close the Terminal session or send HUP/TERM to launcher: HUD and reader both exit.
+4. Force a HUD startup/build failure after reader start: reader is still cleaned up.
+5. Call stop twice: second call is harmless and does not kill a reused PID.
+6. Simulate a stale or mismatched PID record and verify the helper refuses to signal another process.
+7. Confirm no other process with a similar name or another JSON path is affected.
+
+No lifecycle code has been changed in this commit; this records the concrete implementation and tests for the next HUD version.
