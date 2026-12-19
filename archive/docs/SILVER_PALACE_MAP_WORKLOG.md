@@ -314,6 +314,7 @@ Important distinction: a source script existing in GitHub does not prove that it
 | `ida_spmapview_config_application_trace.py` | `/tmp/SilverPalace_SPMapView_Config_Application_Trace.txt` | Yes | User-run raw report saved |
 | `ida_spmapview_size_binding_trace.py` | `/tmp/SilverPalace_SPMapView_Size_Binding_Trace.txt` | No | Script exists; execution/result not verifiable from archive |
 | `ida_spmapview_tile_placement_trace.py` | `/tmp/SilverPalace_SPMapView_Tile_Placement_Trace.txt` | No | User explicitly confirmed the script ran at 13:13; trace pasted in chat; raw report not archived verbatim |
+| `ida_spmapview_layout_operation_trace.py` | `/tmp/SilverPalace_SPMapView_Layout_Operation_Trace.txt` | Not run yet | New combined probe committed at `f68cfa48`; carries forward 97 manifest entries and adds 3 HYP_ entries (100 total); applies and verifies IDA names/comments before inspecting `0x1041E5EB8` and tile-widget construction. |
 | `ida_worldregion_asset_load_trace.py` | `/tmp/SilverPalace_WorldSubRegion_Asset_Load_Trace.txt` | Analysis only | Analysed result exists; raw trace not archived verbatim |
 | `ida_worldregion_query_mapid_trace.py` | `/tmp/SilverPalace_WorldRegion_QueryMapIDByWorldPosition_Trace.txt` | Yes | User-run raw report saved |
 | `ida_worldregion_query_mapid_impl_trace.py` | `/tmp/SilverPalace_WorldRegion_QueryMapIDByWorldPosition_Impl_Trace.txt` | Yes | User-run raw report saved |
@@ -373,3 +374,45 @@ After each user-pasted result, new probe, discovered fact, correction, or meanin
 - reread this worklog before the next map task.
 
 Do not rewrite away history. Add dated entries or update the relevant status sections while preserving the previous decisions and lessons.
+
+
+## 14. New combined IDA layout-operation probe prepared — 2026-12-19
+
+A new combined IDAPython script was committed after rereading the repository rules, this worklog, the IDA naming rules, and the current consolidated rename manifest.
+
+**Script**
+- Path: `archive/source/tools/map_asset_inventory/chest_probe/ida_spmapview_layout_operation_trace.py`
+- Commit: `f68cfa48c2708e5058075e0f12a92fe860bace62`
+- Blob: `fcc1b612211319fbc02d790d286612f2ae3465ba`
+- Local download destination: `/tmp/ida_spmapview_layout_operation_trace.py`
+- Report written by the script: `/tmp/SilverPalace_SPMapView_Layout_Operation_Trace.txt`
+
+**Rename manifest carried forward**
+- Original consolidated manifest contained 97 function entries.
+- New combined script includes every one of those 97 entries unchanged, plus three evidence-supported HYP_ entries, for 100 total:
+  - `0x10615BE24` → `HYP_SPMapView_AddTileFromGridIterator`: the body advances a view iterator, obtains two integer grid coordinates, and calls AddTile; full owning UI component is not proven.
+  - `0x104618848` → `HYP_SPMapTile_CreateImageWidget`: AddTile calls it and it allocates/initializes a vtable-backed image/widget object and wrapper; exact reflected class is not yet proven.
+  - `0x106BB96BC` → `HYP_GenericHashTable_FindOrInsertEntry`: the body hashes a 64-bit key and searches/inserts a bucket entry; exact specialization/use remains unresolved.
+- `0x1041E5EB8` was deliberately not assigned a name yet. Its purpose must come from the new body, callsites, decompiler output, and type/layout evidence.
+
+**What the script does**
+1. Checks the expected IDA image base `0x100000000`; aborts before renaming if it differs.
+2. Applies the complete 100-entry manifest using IDA's name API and adds/updates marked function comments with confidence/evidence.
+3. Preserves existing non-generic analyst-owned names; name collisions and skipped functions are reported rather than silently overwritten.
+4. Re-reads the names and comments through IDA APIs and reports per-entry and aggregate verification results.
+5. Dumps `0x1041E5EB8`, its direct callers, disassembly, type information, and Hex-Rays pseudocode; also inspects the wrapper `0x1041EDA14`, tile constructor `0x104618848`, the AddTile caller/handler, SetTileSize/SetTotalSize, the hash helper, and MapTile reflection registration.
+6. Inspects the relevant widget/layout/image strings and the vtable/interface references seen in the prior tile-construction trace.
+7. Writes the report to the unique /tmp path above and attempts to copy it to the clipboard.
+
+The script is static IDA database analysis plus the explicitly required IDB metadata operations (function names/comments). It contains no executable patching, process attachment, live-memory read, or game-memory write operations.
+
+**Verification status**
+- GitHub read-back confirmed the new script blob and full contents.
+- Static content checks confirmed all 97 prior manifest entries are carried forward, 100 total entries are present, all 11 intended target addresses occur, the apply and verification routines are present, and no known patch/attach/live-memory API calls appear.
+- A local Python compile check could not be completed in the assistant container because DNS resolution for `raw.githubusercontent.com` was unavailable. Therefore the script is **not yet claimed to have been compiled or run**.
+- The script has not yet been executed in the user's active IDA database. No IDA rename is claimed applied until its report shows the actual API verification counts.
+
+**Next action**
+- The user should download this new script and run it once in the existing SilverPalaceClient IDA database via File → Script file….
+- Review the rename apply/verify counts first. Then inspect the decompilation of `0x1041E5EB8` and the class evidence for the tile widget. Use that result to decide the correct next semantic names and the geometry path.
+- Do not rerun `ida_spmapview_tile_placement_trace.py` or `ida_spmapview_size_binding_trace.py` just to recover the same data; the new script performs a distinct, combined operation and targets the unresolved underlying helper.
