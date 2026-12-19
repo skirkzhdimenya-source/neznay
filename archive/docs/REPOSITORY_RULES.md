@@ -51,3 +51,7 @@ A change is not complete until the root-layout check passes. If an upload or pri
 ## 5. Current investigation
 
 These repository-layout and time-limit rules also apply to the Silver Palace reverse-engineering and map/HUD research. Keep IDA scripts and analysis outputs in their existing `archive/source/` and `archive/reports/` locations. Keep Lua bytecode bundles and other binary evidence in `archive/evidence/`.
+
+## 6. User-pasted IDA reports
+
+When the user pastes an IDA/analysis report directly into chat, treat that text as the report input. The assistant must create and commit the corresponding report document itself under `archive/reports/ida/` (or the more specific existing report subdirectory when appropriate). Do not ask the user to upload or re-upload the pasted text to GitHub. Use a descriptive filename based on the report heading, preserve the supplied technical facts, and distinguish a concise analysis/summary from a verbatim raw trace. If the full raw trace is preserved, use the matching `.txt` filename; if only analyzed findings are retained, use an explicit `_Analysis.md` suffix. After saving, read back the file and verify the canonical path and repository layout before continuing the investigation.
