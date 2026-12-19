@@ -769,3 +769,12 @@ The current HUD uses the game's exported \`img_map_arrow.png\`, not a recreated 
 It copies that file into \`~/SilverPalaceHUD/img_map_arrow.png\`, builds the Swift HUD and C reader from the current sources, and updates the installed root-owned reader binary only when it differs from the freshly compiled version. The reader emits the confirmed RootComponent quaternion yaw as JSON field \`yaw\`; the HUD rotates the original texture from that value.
 
 The first in-game test showed that the sprite pointed exactly opposite to the character. The HUD base offset was therefore corrected by 180 degrees, from +90 to +270 degrees. Recheck the cardinal directions once after this adjustment; body yaw is implemented first and may differ from independent camera aim. The HUD still uses the existing map image and coordinate transform.
+
+
+## HUD reader lifecycle and interactive map window
+
+The launcher runs the HUD as a supervised child process. The root-owned reader session is tracked by a fixed-purpose start helper and stopped by a separate no-argument stop helper. The stop helper validates the recorded process start identity and exact command line before sending signals; it uses SIGTERM first and only escalates to SIGKILL after revalidating the same process. No broad \`pkill\` is used. The HUD's Quit menu, window close, app exit/crash, or launcher INT/TERM/HUP path should trigger automatic cleanup.
+
+The HUD is a standard titled, movable, resizable window. The map retains its aspect ratio while the window changes size. Zoom is available using the mouse wheel/trackpad and the plus/minus/reset controls; it follows the current player position. The original MiniMap arrow shrinks slightly with higher zoom.
+
+The lifecycle helpers are stored in \`archive/source/hud/start_reader_root.sh\` and \`archive/source/hud/stop_reader_root.sh\`; the launcher installs them under \`/Library/PrivilegedHelperTools/SilverPalaceHUD/\` with no-argument sudoers permissions.

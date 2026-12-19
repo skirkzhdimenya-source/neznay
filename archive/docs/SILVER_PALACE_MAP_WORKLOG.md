@@ -1417,3 +1417,28 @@ Rerun the same pinned launcher and confirm that the arrow now points in the char
 - The in-game feedback correction is committed in \`414796ca01335b152c7a7e8c1850f54febfaaa4d\` with \`arrowBaseOrientationOffsetDegrees = 270.0\`.
 - Updated \`run_live_map_hud.sh\` to fetch both Swift and C sources from that immutable commit. This is necessary because the launcher intentionally does not download from the moving \`main\` ref.
 - The user must download this revised launcher once from the current immutable launcher commit; after that, its pinned source revision will fetch the corrected sprite orientation.
+
+
+## 42. Managed reader lifecycle, map zoom, and resizable HUD window — 2026-12-19
+
+### Lifecycle implementation
+
+- Added \`archive/source/hud/start_reader_root.sh\` and \`stop_reader_root.sh\`, both fixed-purpose no-argument privileged helpers.
+- The start helper writes a root-owned mode-600 \`reader.session\` record under the privileged helper directory. It records reader PID, game PID, and the reader process start identity obtained from \`ps\`; it verifies the exact command line before treating a process as the tracked reader.
+- The stop helper is idempotent when no tracked session exists. For a tracked session it checks PID, start identity, and exact executable/arguments before SIGTERM, rechecks identity before any SIGKILL escalation, and only removes the session/JSON after the recorded process is confirmed absent.
+- Start can adopt one exact old untracked HUD reader after verifying its command line and process identity. It refuses ambiguous or unexpected readers instead of killing them. Broad \`pkill\` startup cleanup has been removed.
+- The launcher installs narrowly scoped no-argument sudoers rules for both helpers, supervises the Swift HUD as a child (no \`exec\`), and invokes the stop helper from its EXIT trap on normal close, app crash/exit, or INT/TERM/HUP. The existing root-owned reader is updated only when changed.
+- Closing the window is configured to terminate the HUD application; the launcher then observes child exit and stops the reader.
+
+### Map interaction and window
+
+- Replaced the borderless mouse-ignoring NSPanel with a titled standard NSWindow using the resizable style mask and a minimum size. The title bar/background allows dragging; the resize frame is enabled.
+- The map keeps its original aspect ratio as the window changes size.
+- Added zoom-in, zoom-out, and reset buttons plus mouse-wheel/trackpad zoom. Zoom ranges from 1× to 8× and is centered on the current player position.
+- The actual exported \`img_map_arrow.png\` continues to be used. Its displayed size decreases gently as zoom rises, so it does not dominate the magnified map.
+
+### Verification boundary / next Mac tests
+
+- GitHub read-back, root layout, unchanged \`j.txt\`, and the complete recursive tree are checked in the implementation commit.
+- The target macOS launch, Swift/AppKit build, PlayCover Mach reader, and real process shutdown cannot be executed from this environment. Validate these on the Mac.
+- Required runtime checks: (1) Quit from menu and close the window; (2) force-quit the HUD; (3) send TERM/HUP to the launcher; in every case confirm the exact reader PID disappears and JSON stops updating; (4) zoom using wheel and buttons, confirm marker remains centered and gradually shrinks; (5) drag and resize window from the title bar and edge. If the helper sees a PID or command-line identity mismatch, it intentionally refuses to signal and retains the session record.

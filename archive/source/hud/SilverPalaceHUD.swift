@@ -30,8 +30,24 @@ private final class MapOverlayView: NSView {
     private let arrowBaseOrientationOffsetDegrees = 270.0
     private var playerPoint: CGPoint?
     private var playerOutsideMap = false
+    private(set) var zoomScale: CGFloat = 1.0
 
     override var isFlipped: Bool { true }
+
+    func adjustZoom(by factor: CGFloat) {
+        zoomScale = min(max(zoomScale * factor, 1.0), 8.0)
+        needsDisplay = true
+    }
+
+    func resetZoom() {
+        zoomScale = 1.0
+        needsDisplay = true
+    }
+
+    override func scrollWheel(with event: NSEvent) {
+        guard event.scrollingDeltaY != 0 else { return }
+        adjustZoom(by: event.scrollingDeltaY > 0 ? 1.12 : (1.0 / 1.12))
+    }
 
     func setMapImage(_ image: NSImage?) {
         mapImage = image
@@ -71,7 +87,24 @@ private final class MapOverlayView: NSView {
             return
         }
 
-        let imageRect = aspectFitRect(image.size, inside: bounds.insetBy(dx: 8, dy: 8))
+        let fittedRect = aspectFitRect(image.size, inside: bounds.insetBy(dx: 8, dy: 8))
+        let zoomedWidth = fittedRect.width * zoomScale
+        let zoomedHeight = fittedRect.height * zoomScale
+        let imageOrigin: CGPoint
+        if zoomScale > 1.001, let point = playerPoint {
+            imageOrigin = CGPoint(
+                x: bounds.midX - point.x * zoomedWidth,
+                y: bounds.midY - point.y * zoomedHeight
+            )
+        } else {
+            imageOrigin = fittedRect.origin
+        }
+        let imageRect = NSRect(
+            origin: imageOrigin,
+            size: NSSize(width: zoomedWidth, height: zoomedHeight)
+        )
+        let clipPath = NSBezierPath(rect: bounds)
+        clipPath.addClip()
         NSGraphicsContext.current?.imageInterpolation = .high
         image.draw(
             in: imageRect,
@@ -82,10 +115,12 @@ private final class MapOverlayView: NSView {
             hints: nil
         )
 
-        let border = NSBezierPath(roundedRect: imageRect, xRadius: 5, yRadius: 5)
-        border.lineWidth = 1
-        NSColor.white.withAlphaComponent(0.45).setStroke()
-        border.stroke()
+        if zoomScale <= 1.001 {
+            let border = NSBezierPath(roundedRect: imageRect, xRadius: 5, yRadius: 5)
+            border.lineWidth = 1
+            NSColor.white.withAlphaComponent(0.45).setStroke()
+            border.stroke()
+        }
 
         if let point = playerPoint {
             let center = CGPoint(
@@ -125,7 +160,7 @@ private final class MapOverlayView: NSView {
     private func drawPlayerMarker(at center: CGPoint) {
         guard let image = playerArrowImage else { return }
 
-        let markerSize: CGFloat = 26
+        let markerSize = CGFloat(max(12.0, 26.0 / pow(Double(zoomScale), 0.25)))
         let angle = CGFloat((playerYawDegrees ?? 0.0) + arrowBaseOrientationOffsetDegrees)
         let markerRect = NSRect(
             x: -markerSize * 0.5,
@@ -164,12 +199,13 @@ private final class MapOverlayView: NSView {
     }
 }
 
-final class HUDAppDelegate: NSObject, NSApplicationDelegate {
+final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private let outputURL: URL
     private let arrowImageURL: URL
     private var arrowImageLoaded = false
     private let mapImageDefaultsKey = "SilverPalaceHUD.MapImagePath"
-    private var panel: NSPanel!
+    private var panel: NSWindow!
+    private let zoomLabel = NSTextField(labelWithString: "ZOOM 100%")
     private var timer: Timer?
     private var statusItem: NSStatusItem!
     private let xLabel = NSTextField(labelWithString: "X  —")
@@ -203,23 +239,34 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate {
         timer?.invalidate()
     }
 
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        true
+    }
+
     private func buildPanel() {
-        let size = NSSize(width: 492, height: 520)
-        panel = NSPanel(
+        let size = NSSize(width: 560, height: 650)
+        panel = NSWindow(
             contentRect: NSRect(origin: .zero, size: size),
-            styleMask: [.borderless, .nonactivatingPanel],
+            styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered,
             defer: false
         )
+        panel.title = "Silver Palace Live Map"
+        panel.minSize = NSSize(width: 390, height: 470)
+        panel.maxSize = NSSize(width: 1600, height: 1400)
+        panel.isReleasedWhenClosed = false
+        panel.delegate = self
+        panel.isMovableByWindowBackground = true
         panel.isOpaque = false
         panel.backgroundColor = .clear
         panel.hasShadow = true
         panel.level = .screenSaver
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
         panel.hidesOnDeactivate = false
-        panel.ignoresMouseEvents = true
+        panel.ignoresMouseEvents = false
 
         let effect = NSVisualEffectView(frame: NSRect(origin: .zero, size: size))
+        effect.autoresizingMask = [.width, .height]
         effect.material = .hudWindow
         effect.blendingMode = .behindWindow
         effect.state = .active
@@ -251,7 +298,7 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate {
         mapView.layer?.cornerRadius = 8
         mapView.layer?.masksToBounds = true
         mapView.translatesAutoresizingMaskIntoConstraints = false
-        mapView.heightAnchor.constraint(equalToConstant: 371).isActive = true
+        mapView.heightAnchor.constraint(equalTo: mapView.widthAnchor, multiplier: 0.8).isActive = true
 
         let coordinateStack = NSStackView(views: [xLabel, yLabel, zLabel])
         coordinateStack.orientation = .horizontal
@@ -259,9 +306,25 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate {
         coordinateStack.distribution = .fillEqually
         coordinateStack.spacing = 8
 
+        zoomLabel.font = NSFont.monospacedSystemFont(ofSize: 10, weight: .semibold)
+        zoomLabel.textColor = .secondaryLabelColor
+        zoomLabel.alignment = .center
+        let zoomOutButton = NSButton(title: "−", target: self, action: #selector(zoomOut))
+        let zoomInButton = NSButton(title: "+", target: self, action: #selector(zoomIn))
+        let zoomResetButton = NSButton(title: "Reset", target: self, action: #selector(resetZoom))
+        for button in [zoomOutButton, zoomInButton, zoomResetButton] {
+            button.bezelStyle = .rounded
+            button.controlSize = .small
+        }
+        let zoomStack = NSStackView(views: [zoomOutButton, zoomLabel, zoomInButton, zoomResetButton])
+        zoomStack.orientation = .horizontal
+        zoomStack.alignment = .centerY
+        zoomStack.spacing = 6
+
         let stack = NSStackView(views: [
             title,
             coordinateStack,
+            zoomStack,
             mapView,
             mapInfoLabel,
             infoLabel,
@@ -289,6 +352,7 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate {
             ))
         }
         panel.orderFrontRegardless()
+        updateZoomLabel()
     }
 
     private func configureCoordinateLabel(_ label: NSTextField) {
@@ -436,6 +500,25 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    @objc private func zoomIn() {
+        mapView.adjustZoom(by: 1.25)
+        updateZoomLabel()
+    }
+
+    @objc private func zoomOut() {
+        mapView.adjustZoom(by: 1.0 / 1.25)
+        updateZoomLabel()
+    }
+
+    @objc private func resetZoom() {
+        mapView.resetZoom()
+        updateZoomLabel()
+    }
+
+    private func updateZoomLabel() {
+        zoomLabel.stringValue = "ZOOM \(Int((mapView.zoomScale * 100.0).rounded()))%"
+    }
+
     @objc private func togglePanel() {
         if panel.isVisible {
             panel.orderOut(nil)
@@ -478,6 +561,7 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate {
         zLabel.stringValue = String(format: "Z %12.3f", z)
 
         let mapPosition = mapView.setWorldPosition(x: x, y: y, yaw: sample.yaw)
+        updateZoomLabel()
         updateMapImageStatus()
 
         let pawn = sample.pawn ?? "unknown"

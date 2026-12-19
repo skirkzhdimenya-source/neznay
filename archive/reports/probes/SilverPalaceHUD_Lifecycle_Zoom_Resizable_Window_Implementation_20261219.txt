@@ -1,0 +1,21 @@
+SILVER PALACE HUD LIFECYCLE / ZOOM / RESIZABLE WINDOW IMPLEMENTATION
+Date: 2026-12-19
+
+This change replaces the detached reader launcher with a tracked reader session.
+A root-owned start helper records reader PID, target game PID, and process start
+identity in a root-owned session file. A separate no-argument stop helper checks
+the stored PID, start identity, and exact process command line before SIGTERM;
+it rechecks before SIGKILL and refuses to signal a process if the identity no
+longer matches. The launcher supervises the HUD child and invokes the stop
+helper on normal close, application crash/exit, and launcher INT/TERM/HUP.
+
+The start helper can adopt a single already-running reader only when its exact
+binary path, game PID argument, JSON path, and process start identity are
+verified. It refuses to spawn a second writer if multiple/unexpected readers
+target the same HUD JSON path. It does not use pkill.
+
+The Swift HUD becomes a titled, movable, resizable NSWindow. The map can be
+zoomed with the mouse wheel/trackpad and with +/-/Reset buttons. Zoom is centered
+on the player marker; the original MiniMap arrow gently shrinks as zoom increases.
+
+No in-game memory offsets or reader XYZ/yaw calculations are changed.
