@@ -1,0 +1,3910 @@
+SILVER PALACE SPMapView LAYOUT RECORD / DISPATCH TRACE
+=======================================================
+Database=SilverPalaceClient
+ImageBase=0x100000000
+The script applies function names/comments to the IDA database, then performs static inspection.
+It does not patch instructions, modify the app binary, attach to the game, read live memory, or write game memory.
+Existing analyst-owned non-generic names are preserved.
+Rename manifest entries=101
+
+A. APPLY COMPLETE ACCUMULATED FUNCTION RENAME MANIFEST
+------------------------------------------------------
+ALREADY_CORRECT 0x1073FA658 | requested=USPMapStatus_SetMapType | confidence=CONFIRMED | current=USPMapStatus_SetMapType
+ALREADY_CORRECT 0x1073FA660 | requested=USPMapStatus_SetScaleMin | confidence=CONFIRMED | current=USPMapStatus_SetScaleMin
+ALREADY_CORRECT 0x1073FA668 | requested=USPMapStatus_SetScaleMax | confidence=CONFIRMED | current=USPMapStatus_SetScaleMax
+ALREADY_CORRECT 0x1073FA670 | requested=USPMapStatus_SetAlpha | confidence=CONFIRMED | current=USPMapStatus_SetAlpha
+ALREADY_CORRECT 0x1073FA678 | requested=USPMapStatus_SetOffset | confidence=CONFIRMED | current=USPMapStatus_SetOffset
+ALREADY_CORRECT 0x1073FA680 | requested=USPMapStatus_SetMapImageOriginSize | confidence=CONFIRMED | current=USPMapStatus_SetMapImageOriginSize
+ALREADY_CORRECT 0x1073FA688 | requested=USPMapStatus_SetMapCenterPosInWorld | confidence=CONFIRMED | current=USPMapStatus_SetMapCenterPosInWorld
+ALREADY_CORRECT 0x1073FA690 | requested=USPMapStatus_SetPixelSizeRate | confidence=CONFIRMED | current=USPMapStatus_SetPixelSizeRate
+ALREADY_CORRECT 0x1073FA698 | requested=USPMapStatus_SetScaleValue | confidence=CONFIRMED | current=USPMapStatus_SetScaleValue
+ALREADY_CORRECT 0x1073FA6A0 | requested=USPMapStatus_SetMaxOffset | confidence=CONFIRMED | current=USPMapStatus_SetMaxOffset
+ALREADY_CORRECT 0x1073FA6A8 | requested=USPMapStatus_SetMinOffset | confidence=CONFIRMED | current=USPMapStatus_SetMinOffset
+ALREADY_CORRECT 0x1073FA6B0 | requested=USPMapStatus_SetMapWidgetSize | confidence=CONFIRMED | current=USPMapStatus_SetMapWidgetSize
+ALREADY_CORRECT 0x1073FA6B8 | requested=USPMapStatus_SetMapSizeInWorld | confidence=CONFIRMED | current=USPMapStatus_SetMapSizeInWorld
+ALREADY_CORRECT 0x1073FA770 | requested=USPMapStatus_PosWorldToMap | confidence=CONFIRMED | current=USPMapStatus_PosWorldToMap
+ALREADY_CORRECT 0x1073FA7CC | requested=USPMapStatus_PosMapToWorld | confidence=CONFIRMED | current=USPMapStatus_PosMapToWorld
+ALREADY_CORRECT 0x1073FA830 | requested=USPMapStatus_SizeMapToWorld | confidence=CONFIRMED | current=USPMapStatus_SizeMapToWorld
+ALREADY_CORRECT 0x1073FA868 | requested=USPMapStatus_SizeWorldToMap | confidence=CONFIRMED | current=USPMapStatus_SizeWorldToMap
+ALREADY_CORRECT 0x1073FA898 | requested=USPMapStatus_CalcOffsetMoveToViewPos | confidence=CONFIRMED | current=USPMapStatus_CalcOffsetMoveToViewPos
+ALREADY_CORRECT 0x1073FA8F8 | requested=USPMapStatus_WorldPosToMapOffset | confidence=CONFIRMED | current=USPMapStatus_WorldPosToMapOffset
+ALREADY_CORRECT 0x1073FA9E0 | requested=USPMapStatus_WorldPosToMapLocation | confidence=CONFIRMED | current=USPMapStatus_WorldPosToMapLocation
+ALREADY_CORRECT 0x1073FAA5C | requested=USPMapStatus_WidgetPosToMapLocation | confidence=CONFIRMED | current=USPMapStatus_WidgetPosToMapLocation
+ALREADY_CORRECT 0x1073FAA78 | requested=USPMapStatus_GetCurMapFrameSize | confidence=CONFIRMED | current=USPMapStatus_GetCurMapFrameSize
+ALREADY_CORRECT 0x1073FAB20 | requested=USPMapStatus_WorldPosToMapOriginPos | confidence=CONFIRMED | current=USPMapStatus_WorldPosToMapOriginPos
+ALREADY_CORRECT 0x1073FAB78 | requested=USPMapStatus_CalcDuctMapPoints | confidence=CONFIRMED | current=USPMapStatus_CalcDuctMapPoints
+ALREADY_CORRECT 0x106158E14 | requested=USPMapStatus_Lua_PosMapToWorld | confidence=CONFIRMED | current=USPMapStatus_Lua_PosMapToWorld
+ALREADY_CORRECT 0x106158FE4 | requested=USPMapStatus_Lua_PosWorldToMap | confidence=CONFIRMED | current=USPMapStatus_Lua_PosWorldToMap
+ALREADY_CORRECT 0x1061593D0 | requested=USPMapStatus_Lua_SizeMapToWorld | confidence=CONFIRMED | current=USPMapStatus_Lua_SizeMapToWorld
+ALREADY_CORRECT 0x1061595A0 | requested=USPMapStatus_Lua_SizeWorldToMap | confidence=CONFIRMED | current=USPMapStatus_Lua_SizeWorldToMap
+ALREADY_CORRECT 0x106159770 | requested=USPMapStatus_Lua_WidgetPosToMapLocation | confidence=CONFIRMED | current=USPMapStatus_Lua_WidgetPosToMapLocation
+ALREADY_CORRECT 0x106159940 | requested=USPMapStatus_Lua_WorldPosToMapLocation | confidence=CONFIRMED | current=USPMapStatus_Lua_WorldPosToMapLocation
+ALREADY_CORRECT 0x106159B10 | requested=USPMapStatus_Lua_WorldPosToMapOffset | confidence=CONFIRMED | current=USPMapStatus_Lua_WorldPosToMapOffset
+ALREADY_CORRECT 0x106159CE0 | requested=USPMapStatus_Lua_WorldPosToMapOriginPos | confidence=CONFIRMED | current=USPMapStatus_Lua_WorldPosToMapOriginPos
+ALREADY_CORRECT 0x10615A86C | requested=USPMapSystem_Lua_CreateMapStatus | confidence=CONFIRMED | current=USPMapSystem_Lua_CreateMapStatus
+ALREADY_CORRECT 0x10615ADE4 | requested=USPMapSystem_Lua_GetMapStatus | confidence=CONFIRMED | current=USPMapSystem_Lua_GetMapStatus
+ALREADY_CORRECT 0x10615AEB8 | requested=USPMapSystem_Lua_QueryMapMiniGridTagsData | confidence=CONFIRMED | current=USPMapSystem_Lua_QueryMapMiniGridTagsData
+ALREADY_CORRECT 0x10615B0A4 | requested=USPMapSystem_Lua_QueryTagsData | confidence=CONFIRMED | current=USPMapSystem_Lua_QueryTagsData
+ALREADY_CORRECT 0x10615B290 | requested=USPMapSystem_Lua_RemoveTagFromMiniGrid | confidence=CONFIRMED | current=USPMapSystem_Lua_RemoveTagFromMiniGrid
+ALREADY_CORRECT 0x10615B4C4 | requested=USPMapSystem_Lua_SetTagToGrid | confidence=CONFIRMED | current=USPMapSystem_Lua_SetTagToGrid
+ALREADY_CORRECT 0x10615B6F8 | requested=USPMapSystem_Lua_SetTagToMapMiniGrid | confidence=CONFIRMED | current=USPMapSystem_Lua_SetTagToMapMiniGrid
+ALREADY_CORRECT 0x1073FB0D8 | requested=USPMapSystem_CalcRectIndicator | confidence=CONFIRMED | current=USPMapSystem_CalcRectIndicator
+ALREADY_CORRECT 0x1073FB218 | requested=USPMapSystem_CreateMapStatus | confidence=CONFIRMED | current=USPMapSystem_CreateMapStatus
+ALREADY_CORRECT 0x1073FB3B4 | requested=USPMapSystem_GetMapStatus | confidence=CONFIRMED | current=USPMapSystem_GetMapStatus
+ALREADY_CORRECT 0x1073FB448 | requested=USPMapSystem_DestroyMapStatus | confidence=CONFIRMED | current=USPMapSystem_DestroyMapStatus
+ALREADY_CORRECT 0x1073FB580 | requested=USPMapSystem_CreateMapGrid | confidence=CONFIRMED | current=USPMapSystem_CreateMapGrid
+ALREADY_CORRECT 0x1073FB6EC | requested=USPMapSystem_GetMapGrid | confidence=CONFIRMED | current=USPMapSystem_GetMapGrid
+ALREADY_CORRECT 0x1073FB780 | requested=USPMapSystem_DestroyMapGrid | confidence=CONFIRMED | current=USPMapSystem_DestroyMapGrid
+ALREADY_CORRECT 0x1073FB8B8 | requested=USPMapSystem_DestroyAllMapGrid | confidence=CONFIRMED | current=USPMapSystem_DestroyAllMapGrid
+ALREADY_CORRECT 0x1073FB914 | requested=USPMapSystem_QueryTagsData | confidence=CONFIRMED | current=USPMapSystem_QueryTagsData
+ALREADY_CORRECT 0x1073FBAD0 | requested=USPMapSystem_SetTagToGrid | confidence=CONFIRMED | current=USPMapSystem_SetTagToGrid
+ALREADY_CORRECT 0x1073FBBC4 | requested=USPMapSystem_BuildMapGrid | confidence=CONFIRMED | current=USPMapSystem_BuildMapGrid
+ALREADY_CORRECT 0x1073FBCA0 | requested=USPMapSystem_CreateMapMiniGrid | confidence=CONFIRMED | current=USPMapSystem_CreateMapMiniGrid
+ALREADY_CORRECT 0x1073FBE0C | requested=USPMapSystem_GetMapMiniGrid | confidence=CONFIRMED | current=USPMapSystem_GetMapMiniGrid
+ALREADY_CORRECT 0x1073FBE80 | requested=USPMapSystem_DestroyMapMiniGrid | confidence=CONFIRMED | current=USPMapSystem_DestroyMapMiniGrid
+ALREADY_CORRECT 0x1073FBF8C | requested=USPMapSystem_DestroyAllMapMiniGrid | confidence=CONFIRMED | current=USPMapSystem_DestroyAllMapMiniGrid
+ALREADY_CORRECT 0x1073FBFE8 | requested=USPMapSystem_QueryMapMiniGridTagsData | confidence=CONFIRMED | current=USPMapSystem_QueryMapMiniGridTagsData
+ALREADY_CORRECT 0x1073FC158 | requested=USPMapSystem_SetTagToMapMiniGrid | confidence=CONFIRMED | current=USPMapSystem_SetTagToMapMiniGrid
+ALREADY_CORRECT 0x1073FC228 | requested=USPMapSystem_RemoveTagFromMiniGrid | confidence=CONFIRMED | current=USPMapSystem_RemoveTagFromMiniGrid
+ALREADY_CORRECT 0x1074139FC | requested=USPMapStatus_RegisterLuaType | confidence=CONFIRMED | current=USPMapStatus_RegisterLuaType
+ALREADY_CORRECT 0x107419D4C | requested=USPMapSystem_RegisterLuaType | confidence=CONFIRMED | current=USPMapSystem_RegisterLuaType
+ALREADY_CORRECT 0x107414F1C | requested=HYP_USPMapStatus_RegisterScalarMethodBridge | confidence=HYPOTHESIS | current=HYP_USPMapStatus_RegisterScalarMethodBridge
+ALREADY_CORRECT 0x107415058 | requested=HYP_USPMapStatus_RegisterPairMethodBridge | confidence=HYPOTHESIS | current=HYP_USPMapStatus_RegisterPairMethodBridge
+ALREADY_CORRECT 0x107416E64 | requested=HYP_USPMapStatus_ScalarMethodDispatchThunk | confidence=HYPOTHESIS | current=HYP_USPMapStatus_ScalarMethodDispatchThunk
+ALREADY_CORRECT 0x107417294 | requested=HYP_USPMapStatus_PairMethodDispatchThunk | confidence=HYPOTHESIS | current=HYP_USPMapStatus_PairMethodDispatchThunk
+ALREADY_CORRECT 0x107414390 | requested=HYP_USPMapStatus_RegisterMapTypeProperty | confidence=HYPOTHESIS | current=HYP_USPMapStatus_RegisterMapTypeProperty
+ALREADY_CORRECT 0x107414624 | requested=HYP_USPMapStatus_RegisterScalarProperty | confidence=HYPOTHESIS | current=HYP_USPMapStatus_RegisterScalarProperty
+ALREADY_CORRECT 0x1074148B8 | requested=HYP_USPMapStatus_RegisterVectorProperty | confidence=HYPOTHESIS | current=HYP_USPMapStatus_RegisterVectorProperty
+ALREADY_CORRECT 0x107414B4C | requested=HYP_USPMapStatus_RegisterArrayProperty | confidence=HYPOTHESIS | current=HYP_USPMapStatus_RegisterArrayProperty
+ALREADY_CORRECT 0x106159FC8 | requested=SPMapStatus_GetOrRegisterUClass | confidence=CONFIRMED | current=SPMapStatus_GetOrRegisterUClass
+ALREADY_CORRECT 0x10615A0AC | requested=SPMapStatus_EnsureUClass | confidence=CONFIRMED | current=SPMapStatus_EnsureUClass
+ALREADY_CORRECT 0x106159E6C | requested=SPMapStatus_RegisterCalcAlphaByScaleValue | confidence=CONFIRMED | current=SPMapStatus_RegisterCalcAlphaByScaleValue
+ALREADY_CORRECT 0x10615A070 | requested=HYP_SPMapStatus_InitializeInstanceFields | confidence=HYPOTHESIS | current=HYP_SPMapStatus_InitializeInstanceFields
+ALREADY_CORRECT 0x1061572C4 | requested=SPMapGrid_GetOrRegisterUClass | confidence=CONFIRMED | current=SPMapGrid_GetOrRegisterUClass
+ALREADY_CORRECT 0x106157168 | requested=SPMapGrid_InitializeReflectedClass | confidence=CONFIRMED | current=SPMapGrid_InitializeReflectedClass
+ALREADY_CORRECT 0x10615721C | requested=SPMapGrid_EnsureUClass | confidence=CONFIRMED | current=SPMapGrid_EnsureUClass
+ALREADY_CORRECT 0x10615737C | requested=SPMapGrid_GetOrRegisterUClassFromProperty | confidence=CONFIRMED | current=SPMapGrid_GetOrRegisterUClassFromProperty
+ALREADY_CORRECT 0x106157D48 | requested=SPMapMiniGrid_GetOrRegisterUClass | confidence=CONFIRMED | current=SPMapMiniGrid_GetOrRegisterUClass
+ALREADY_CORRECT 0x106157BEC | requested=SPMapMiniGrid_InitializeReflectedClass | confidence=CONFIRMED | current=SPMapMiniGrid_InitializeReflectedClass
+ALREADY_CORRECT 0x106157CA0 | requested=HYP_SPMapMiniGrid_AlternateUClassInitializer | confidence=HYPOTHESIS | current=HYP_SPMapMiniGrid_AlternateUClassInitializer
+ALREADY_CORRECT 0x106157E00 | requested=HYP_SPMapMiniGrid_PropertyUClassInitializer | confidence=HYPOTHESIS | current=HYP_SPMapMiniGrid_PropertyUClassInitializer
+ALREADY_CORRECT 0x10615D2DC | requested=SPMapTile_InitializeDescriptor | confidence=CONFIRMED | current=SPMapTile_InitializeDescriptor
+ALREADY_CORRECT 0x10615D574 | requested=SPMapTile_RegisterDescriptor | confidence=CONFIRMED | current=SPMapTile_RegisterDescriptor
+ALREADY_CORRECT 0x10615D5C4 | requested=HYP_SPMapTile_AllocateDescriptorTail | confidence=HYPOTHESIS | current=HYP_SPMapTile_AllocateDescriptorTail
+ALREADY_CORRECT 0x10615D5F4 | requested=HYP_SPMapTile_SetDescriptorFlag | confidence=HYPOTHESIS | current=HYP_SPMapTile_SetDescriptorFlag
+ALREADY_CORRECT 0x10615D600 | requested=HYP_SPMapTile_EnsureMetadataType | confidence=HYPOTHESIS | current=HYP_SPMapTile_EnsureMetadataType
+ALREADY_CORRECT 0x10607FD14 | requested=SPGameFramework_GetPackageDescriptor | confidence=CONFIRMED | current=SPGameFramework_GetPackageDescriptor
+ALREADY_CORRECT 0x106B832B8 | requested=USPImageTileView_SetTileSize | confidence=CONFIRMED | current=USPImageTileView_SetTileSize
+ALREADY_CORRECT 0x106B83504 | requested=USPImageTileView_SetTotalSize | confidence=CONFIRMED | current=USPImageTileView_SetTotalSize
+ALREADY_CORRECT 0x106B8373C | requested=USPImageTileView_AddTile | confidence=CONFIRMED | current=USPImageTileView_AddTile
+ALREADY_CORRECT 0x106BA8F48 | requested=USPImageTileView_RegisterLuaType | confidence=CONFIRMED | current=USPImageTileView_RegisterLuaType
+ALREADY_CORRECT 0x106BAF2CC | requested=USPMapView_RegisterLuaType | confidence=CONFIRMED | current=USPMapView_RegisterLuaType
+ALREADY_CORRECT 0x106B82CB4 | requested=HYP_SPMapView_ConfigureTileView | confidence=HYPOTHESIS | current=HYP_SPMapView_ConfigureTileView
+ALREADY_CORRECT 0x10481D208 | requested=HYP_USPImageTileView_RegisterReflectedProperties | confidence=HYPOTHESIS | current=HYP_USPImageTileView_RegisterReflectedProperties
+ALREADY_CORRECT 0x1047530E0 | requested=HYP_TextureProperty_InitializeDescriptor | confidence=HYPOTHESIS | current=HYP_TextureProperty_InitializeDescriptor
+ALREADY_CORRECT 0x1041EDE5C | requested=HYP_MaterialProperty_InitializeDescriptor | confidence=HYPOTHESIS | current=HYP_MaterialProperty_InitializeDescriptor
+ALREADY_CORRECT 0x107421EE4 | requested=HYP_GenericHashTable_InsertEntry | confidence=HYPOTHESIS | current=HYP_GenericHashTable_InsertEntry
+ALREADY_CORRECT 0x101415854 | requested=HYP_UObject_InitializeConstructionParams | confidence=HYPOTHESIS | current=HYP_UObject_InitializeConstructionParams
+ALREADY_CORRECT 0x10141589C | requested=HYP_UObject_ConstructFromInitializationParams | confidence=HYPOTHESIS | current=HYP_UObject_ConstructFromInitializationParams
+ALREADY_CORRECT 0x10615BE24 | requested=HYP_SPMapView_AddTileFromGridIterator | confidence=HYPOTHESIS | current=HYP_SPMapView_AddTileFromGridIterator
+ALREADY_CORRECT 0x104618848 | requested=HYP_SPMapTile_CreateImageWidget | confidence=HYPOTHESIS | current=HYP_SPMapTile_CreateImageWidget
+ALREADY_CORRECT 0x106BB96BC | requested=HYP_GenericHashTable_FindOrInsertEntry | confidence=HYPOTHESIS | current=HYP_GenericHashTable_FindOrInsertEntry
+RENAMED 0x1041E5EB8 | requested=HYP_LayoutUpdate_UpsertFloatRecord | confidence=HYPOTHESIS | current=HYP_LayoutUpdate_UpsertFloatRecord
+RENAME_APPLY_COUNTS {'RENAMED': 1, 'ALREADY_CORRECT': 100, 'SKIP_NON_GENERIC_EXISTING_NAME': 0, 'SKIP_NOT_FUNCTION': 0, 'NAME_COLLISION_OR_ERROR': 0, 'COMMENT_ERRORS': 0, 'MANIFEST_ERRORS': 0}
+RENAME_MANIFEST_ENTRIES=101
+
+B. VERIFY ACTUAL IDA NAMES AND FUNCTION COMMENTS
+------------------------------------------------
+VERIFY 0x1073FA658 | name=OK | comment=OK | actual=USPMapStatus_SetMapType
+VERIFY 0x1073FA660 | name=OK | comment=OK | actual=USPMapStatus_SetScaleMin
+VERIFY 0x1073FA668 | name=OK | comment=OK | actual=USPMapStatus_SetScaleMax
+VERIFY 0x1073FA670 | name=OK | comment=OK | actual=USPMapStatus_SetAlpha
+VERIFY 0x1073FA678 | name=OK | comment=OK | actual=USPMapStatus_SetOffset
+VERIFY 0x1073FA680 | name=OK | comment=OK | actual=USPMapStatus_SetMapImageOriginSize
+VERIFY 0x1073FA688 | name=OK | comment=OK | actual=USPMapStatus_SetMapCenterPosInWorld
+VERIFY 0x1073FA690 | name=OK | comment=OK | actual=USPMapStatus_SetPixelSizeRate
+VERIFY 0x1073FA698 | name=OK | comment=OK | actual=USPMapStatus_SetScaleValue
+VERIFY 0x1073FA6A0 | name=OK | comment=OK | actual=USPMapStatus_SetMaxOffset
+VERIFY 0x1073FA6A8 | name=OK | comment=OK | actual=USPMapStatus_SetMinOffset
+VERIFY 0x1073FA6B0 | name=OK | comment=OK | actual=USPMapStatus_SetMapWidgetSize
+VERIFY 0x1073FA6B8 | name=OK | comment=OK | actual=USPMapStatus_SetMapSizeInWorld
+VERIFY 0x1073FA770 | name=OK | comment=OK | actual=USPMapStatus_PosWorldToMap
+VERIFY 0x1073FA7CC | name=OK | comment=OK | actual=USPMapStatus_PosMapToWorld
+VERIFY 0x1073FA830 | name=OK | comment=OK | actual=USPMapStatus_SizeMapToWorld
+VERIFY 0x1073FA868 | name=OK | comment=OK | actual=USPMapStatus_SizeWorldToMap
+VERIFY 0x1073FA898 | name=OK | comment=OK | actual=USPMapStatus_CalcOffsetMoveToViewPos
+VERIFY 0x1073FA8F8 | name=OK | comment=OK | actual=USPMapStatus_WorldPosToMapOffset
+VERIFY 0x1073FA9E0 | name=OK | comment=OK | actual=USPMapStatus_WorldPosToMapLocation
+VERIFY 0x1073FAA5C | name=OK | comment=OK | actual=USPMapStatus_WidgetPosToMapLocation
+VERIFY 0x1073FAA78 | name=OK | comment=OK | actual=USPMapStatus_GetCurMapFrameSize
+VERIFY 0x1073FAB20 | name=OK | comment=OK | actual=USPMapStatus_WorldPosToMapOriginPos
+VERIFY 0x1073FAB78 | name=OK | comment=OK | actual=USPMapStatus_CalcDuctMapPoints
+VERIFY 0x106158E14 | name=OK | comment=OK | actual=USPMapStatus_Lua_PosMapToWorld
+VERIFY 0x106158FE4 | name=OK | comment=OK | actual=USPMapStatus_Lua_PosWorldToMap
+VERIFY 0x1061593D0 | name=OK | comment=OK | actual=USPMapStatus_Lua_SizeMapToWorld
+VERIFY 0x1061595A0 | name=OK | comment=OK | actual=USPMapStatus_Lua_SizeWorldToMap
+VERIFY 0x106159770 | name=OK | comment=OK | actual=USPMapStatus_Lua_WidgetPosToMapLocation
+VERIFY 0x106159940 | name=OK | comment=OK | actual=USPMapStatus_Lua_WorldPosToMapLocation
+VERIFY 0x106159B10 | name=OK | comment=OK | actual=USPMapStatus_Lua_WorldPosToMapOffset
+VERIFY 0x106159CE0 | name=OK | comment=OK | actual=USPMapStatus_Lua_WorldPosToMapOriginPos
+VERIFY 0x10615A86C | name=OK | comment=OK | actual=USPMapSystem_Lua_CreateMapStatus
+VERIFY 0x10615ADE4 | name=OK | comment=OK | actual=USPMapSystem_Lua_GetMapStatus
+VERIFY 0x10615AEB8 | name=OK | comment=OK | actual=USPMapSystem_Lua_QueryMapMiniGridTagsData
+VERIFY 0x10615B0A4 | name=OK | comment=OK | actual=USPMapSystem_Lua_QueryTagsData
+VERIFY 0x10615B290 | name=OK | comment=OK | actual=USPMapSystem_Lua_RemoveTagFromMiniGrid
+VERIFY 0x10615B4C4 | name=OK | comment=OK | actual=USPMapSystem_Lua_SetTagToGrid
+VERIFY 0x10615B6F8 | name=OK | comment=OK | actual=USPMapSystem_Lua_SetTagToMapMiniGrid
+VERIFY 0x1073FB0D8 | name=OK | comment=OK | actual=USPMapSystem_CalcRectIndicator
+VERIFY 0x1073FB218 | name=OK | comment=OK | actual=USPMapSystem_CreateMapStatus
+VERIFY 0x1073FB3B4 | name=OK | comment=OK | actual=USPMapSystem_GetMapStatus
+VERIFY 0x1073FB448 | name=OK | comment=OK | actual=USPMapSystem_DestroyMapStatus
+VERIFY 0x1073FB580 | name=OK | comment=OK | actual=USPMapSystem_CreateMapGrid
+VERIFY 0x1073FB6EC | name=OK | comment=OK | actual=USPMapSystem_GetMapGrid
+VERIFY 0x1073FB780 | name=OK | comment=OK | actual=USPMapSystem_DestroyMapGrid
+VERIFY 0x1073FB8B8 | name=OK | comment=OK | actual=USPMapSystem_DestroyAllMapGrid
+VERIFY 0x1073FB914 | name=OK | comment=OK | actual=USPMapSystem_QueryTagsData
+VERIFY 0x1073FBAD0 | name=OK | comment=OK | actual=USPMapSystem_SetTagToGrid
+VERIFY 0x1073FBBC4 | name=OK | comment=OK | actual=USPMapSystem_BuildMapGrid
+VERIFY 0x1073FBCA0 | name=OK | comment=OK | actual=USPMapSystem_CreateMapMiniGrid
+VERIFY 0x1073FBE0C | name=OK | comment=OK | actual=USPMapSystem_GetMapMiniGrid
+VERIFY 0x1073FBE80 | name=OK | comment=OK | actual=USPMapSystem_DestroyMapMiniGrid
+VERIFY 0x1073FBF8C | name=OK | comment=OK | actual=USPMapSystem_DestroyAllMapMiniGrid
+VERIFY 0x1073FBFE8 | name=OK | comment=OK | actual=USPMapSystem_QueryMapMiniGridTagsData
+VERIFY 0x1073FC158 | name=OK | comment=OK | actual=USPMapSystem_SetTagToMapMiniGrid
+VERIFY 0x1073FC228 | name=OK | comment=OK | actual=USPMapSystem_RemoveTagFromMiniGrid
+VERIFY 0x1074139FC | name=OK | comment=OK | actual=USPMapStatus_RegisterLuaType
+VERIFY 0x107419D4C | name=OK | comment=OK | actual=USPMapSystem_RegisterLuaType
+VERIFY 0x107414F1C | name=OK | comment=OK | actual=HYP_USPMapStatus_RegisterScalarMethodBridge
+VERIFY 0x107415058 | name=OK | comment=OK | actual=HYP_USPMapStatus_RegisterPairMethodBridge
+VERIFY 0x107416E64 | name=OK | comment=OK | actual=HYP_USPMapStatus_ScalarMethodDispatchThunk
+VERIFY 0x107417294 | name=OK | comment=OK | actual=HYP_USPMapStatus_PairMethodDispatchThunk
+VERIFY 0x107414390 | name=OK | comment=OK | actual=HYP_USPMapStatus_RegisterMapTypeProperty
+VERIFY 0x107414624 | name=OK | comment=OK | actual=HYP_USPMapStatus_RegisterScalarProperty
+VERIFY 0x1074148B8 | name=OK | comment=OK | actual=HYP_USPMapStatus_RegisterVectorProperty
+VERIFY 0x107414B4C | name=OK | comment=OK | actual=HYP_USPMapStatus_RegisterArrayProperty
+VERIFY 0x106159FC8 | name=OK | comment=OK | actual=SPMapStatus_GetOrRegisterUClass
+VERIFY 0x10615A0AC | name=OK | comment=OK | actual=SPMapStatus_EnsureUClass
+VERIFY 0x106159E6C | name=OK | comment=OK | actual=SPMapStatus_RegisterCalcAlphaByScaleValue
+VERIFY 0x10615A070 | name=OK | comment=OK | actual=HYP_SPMapStatus_InitializeInstanceFields
+VERIFY 0x1061572C4 | name=OK | comment=OK | actual=SPMapGrid_GetOrRegisterUClass
+VERIFY 0x106157168 | name=OK | comment=OK | actual=SPMapGrid_InitializeReflectedClass
+VERIFY 0x10615721C | name=OK | comment=OK | actual=SPMapGrid_EnsureUClass
+VERIFY 0x10615737C | name=OK | comment=OK | actual=SPMapGrid_GetOrRegisterUClassFromProperty
+VERIFY 0x106157D48 | name=OK | comment=OK | actual=SPMapMiniGrid_GetOrRegisterUClass
+VERIFY 0x106157BEC | name=OK | comment=OK | actual=SPMapMiniGrid_InitializeReflectedClass
+VERIFY 0x106157CA0 | name=OK | comment=OK | actual=HYP_SPMapMiniGrid_AlternateUClassInitializer
+VERIFY 0x106157E00 | name=OK | comment=OK | actual=HYP_SPMapMiniGrid_PropertyUClassInitializer
+VERIFY 0x10615D2DC | name=OK | comment=OK | actual=SPMapTile_InitializeDescriptor
+VERIFY 0x10615D574 | name=OK | comment=OK | actual=SPMapTile_RegisterDescriptor
+VERIFY 0x10615D5C4 | name=OK | comment=OK | actual=HYP_SPMapTile_AllocateDescriptorTail
+VERIFY 0x10615D5F4 | name=OK | comment=OK | actual=HYP_SPMapTile_SetDescriptorFlag
+VERIFY 0x10615D600 | name=OK | comment=OK | actual=HYP_SPMapTile_EnsureMetadataType
+VERIFY 0x10607FD14 | name=OK | comment=OK | actual=SPGameFramework_GetPackageDescriptor
+VERIFY 0x106B832B8 | name=OK | comment=OK | actual=USPImageTileView_SetTileSize
+VERIFY 0x106B83504 | name=OK | comment=OK | actual=USPImageTileView_SetTotalSize
+VERIFY 0x106B8373C | name=OK | comment=OK | actual=USPImageTileView_AddTile
+VERIFY 0x106BA8F48 | name=OK | comment=OK | actual=USPImageTileView_RegisterLuaType
+VERIFY 0x106BAF2CC | name=OK | comment=OK | actual=USPMapView_RegisterLuaType
+VERIFY 0x106B82CB4 | name=OK | comment=OK | actual=HYP_SPMapView_ConfigureTileView
+VERIFY 0x10481D208 | name=OK | comment=OK | actual=HYP_USPImageTileView_RegisterReflectedProperties
+VERIFY 0x1047530E0 | name=OK | comment=OK | actual=HYP_TextureProperty_InitializeDescriptor
+VERIFY 0x1041EDE5C | name=OK | comment=OK | actual=HYP_MaterialProperty_InitializeDescriptor
+VERIFY 0x107421EE4 | name=OK | comment=OK | actual=HYP_GenericHashTable_InsertEntry
+VERIFY 0x101415854 | name=OK | comment=OK | actual=HYP_UObject_InitializeConstructionParams
+VERIFY 0x10141589C | name=OK | comment=OK | actual=HYP_UObject_ConstructFromInitializationParams
+VERIFY 0x10615BE24 | name=OK | comment=OK | actual=HYP_SPMapView_AddTileFromGridIterator
+VERIFY 0x104618848 | name=OK | comment=OK | actual=HYP_SPMapTile_CreateImageWidget
+VERIFY 0x106BB96BC | name=OK | comment=OK | actual=HYP_GenericHashTable_FindOrInsertEntry
+VERIFY 0x1041E5EB8 | name=OK | comment=OK | actual=HYP_LayoutUpdate_UpsertFloatRecord
+RENAME_VERIFY_COUNTS {'NAME_MATCH': 101, 'NAME_MISMATCH': 0, 'COMMENT_MATCH': 101, 'COMMENT_MISMATCH': 0, 'FUNCTION_MISSING': 0}
+
+E. LAYOUT RECORD / DISPATCH — NEW TARGETED INSPECTION
+-----------------------------------------------------
+
+========================================================================================================================
+FUNCTION 0x1041E5EB8-0x1041E6008 | HYP_LayoutUpdate_UpsertFloatRecord
+REQUESTED_EA=0x1041E5EB8
+LABEL=underlying layout / widget operation called by the SPMapView placement wrapper
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=__int64 __fastcall(__int64 result, __int64 *, float, float, float, float)
+FUNCTION_COMMENT=[SPMAP-RE-NAME] HYPOTHESIS Evidence: Maintains a variable-length array of 48-byte records keyed by a pointer plus byte/dword discriminators; updates four float fields and invokes 0x1041E5AA0 when the tuple changes. Concrete widget property semantics and dispatch behavior remain unresolved.
+DIRECT_CALLERS=6
+  CALLER 0x1041EAE2C | at 0x1041EAF3C | sub_1041EAE2C | BL HYP_LayoutUpdate_UpsertFloatRecord
+  CALLER 0x1041EC188 | at 0x1041EC620 | sub_1041EC188 | BL HYP_LayoutUpdate_UpsertFloatRecord
+  CALLER 0x1041ED934 | at 0x1041EDA00 | sub_1041ED934 | BL HYP_LayoutUpdate_UpsertFloatRecord
+  CALLER 0x1041EDA14 | at 0x1041EDA38 | sub_1041EDA14 | BL HYP_LayoutUpdate_UpsertFloatRecord
+  CALLER 0x1041EDA8C | at 0x1041EDB64 | sub_1041EDA8C | BL HYP_LayoutUpdate_UpsertFloatRecord
+  CALLER 0x1041EDB7C | at 0x1041EDB7C | j_HYP_LayoutUpdate_UpsertFloatRecord | B HYP_LayoutUpdate_UpsertFloatRecord
+SELECTED_DISASSEMBLY
+  0x1041E5EE8  LDR W8, [X0,#0x280]
+  0x1041E5EF8  LDR W10, [X19,#0xC]
+  0x1041E5EFC  LDRB W11, [X19,#8]
+  0x1041E5F08  B loc_1041E5F18
+  0x1041E5F24  LDR W13, [X1,#0xC]
+  0x1041E5F30  LDRB W13, [X1,#8]
+  0x1041E5F40  LDR S0, [X1,#0x10]
+  0x1041E5F4C  LDR S0, [X1,#0x14]
+  0x1041E5F58  LDR S0, [X1,#0x18]
+  0x1041E5F64  LDR S0, [X1,#0x1C]
+  0x1041E5F90  STR W8, [X0,#0x280]
+  0x1041E5F94  LDR W9, [X0,#0x284]
+  0x1041E5FAC  BL sub_1041F69E8
+  0x1041E5FC8  STRB W8, [X1,#8]
+  0x1041E5FD0  STR W8, [X1,#0xC]
+  0x1041E5FD8  STP Q0, Q0, [X1,#0x10]
+  0x1041E5FE4  STP XZR, XZR, [X1,#0x20]
+  0x1041E5FE8  STP S11, S10, [X1,#0x10]
+  0x1041E5FEC  STP S9, S8, [X1,#0x18]
+  0x1041E6004  B sub_1041E5AA0
+DIRECT_CODE_TARGETS=3
+  TARGET 0x1041E5AA0 | callsite=0x1041E6004 | sub_1041E5AA0
+  TARGET 0x1041E5EB8 | callsite=0x1041E5F08 | HYP_LayoutUpdate_UpsertFloatRecord
+  TARGET 0x1041F69E8 | callsite=0x1041E5FAC | sub_1041F69E8
+HEX-RAYS
+// [SPMAP-RE-NAME] HYPOTHESIS
+// Evidence: Maintains a variable-length array of 48-byte records keyed by a pointer plus byte/dword discriminators; updates four float fields and invokes 0x1041E5AA0 when the tuple changes. Concrete widget property semantics and dispatch behavior remain unresolved.
+__int64 __fastcall HYP_LayoutUpdate_UpsertFloatRecord(
+        __int64 result,
+        __int64 *a2,
+        float a3,
+        float a4,
+        float a5,
+        float a6)
+{
+  __int64 *v11; // x20
+  int v12; // w8
+  __int64 v13; // x9
+  int v14; // w10
+  int v15; // w11
+  __int64 v16; // x12
+  __int64 v17; // x1
+  __int64 v18; // x21
+  unsigned int v19; // w8
+  __int64 v20; // x22
+
+  v11 = (__int64 *)(result + 632);
+  v12 = *(_DWORD *)(result + 640);
+  if ( v12 < 1 )
+    goto LABEL_13;
+  v13 = *a2;
+  v14 = *((_DWORD *)a2 + 3);
+  v15 = *((unsigned __int8 *)a2 + 8);
+  v16 = *(unsigned int *)(result + 640);
+  v17 = *v11;
+  while ( *(_QWORD *)v17 != v13 || *(_DWORD *)(v17 + 12) != v14 || *(unsigned __int8 *)(v17 + 8) != v15 )
+  {
+    v17 += 48;
+    if ( --v16 == 0 )
+      goto LABEL_13;
+  }
+  if ( v17 == 0 )
+  {
+LABEL_13:
+    v18 = v12;
+    v19 = v12 + 1;
+    *(_DWORD *)(result + 640) = v19;
+    if ( v19 > *(_DWORD *)(result + 644) )
+    {
+      v20 = result;
+      sub_1041F69E8(result + 632, v18);
+      result = v20;
+    }
+    v17 = *v11 + 48LL * (int)v18;
+    *(_QWORD *)v17 = 0;
+    *(_BYTE *)(v17 + 8) = 2;
+    *(_DWORD *)(v17 + 12) = -1;
+    *(_OWORD *)(v17 + 16) = 0u;
+    *(_OWORD *)(v17 + 32) = 0u;
+    *(_OWORD *)v17 = *(_OWORD *)a2;
+    *(_QWORD *)(v17 + 32) = 0;
+    *(_QWORD *)(v17 + 40) = 0;
+  }
+  else if ( *(float *)(v17 + 16) == a3
+         && *(float *)(v17 + 20) == a4
+         && *(float *)(v17 + 24) == a5
+         && *(float *)(v17 + 28) == a6 )
+  {
+    return result;
+  }
+  *(float *)(v17 + 16) = a3;
+  *(float *)(v17 + 20) = a4;
+  *(float *)(v17 + 24) = a5;
+  *(float *)(v17 + 28) = a6;
+  return sub_1041E5AA0(result);
+}
+
+
+========================================================================================================================
+FUNCTION 0x1041EDA14-0x1041EDA48 | sub_1041EDA14
+REQUESTED_EA=0x1041EDA14
+LABEL=thin wrapper used by AddTile to invoke the underlying layout operation
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=__int64 __fastcall(__int64, __int64)
+DIRECT_CALLERS=80
+  CALLER 0x103046AD8 | at 0x103046B74 | sub_103046AD8 | BL sub_1041EDA14
+  CALLER 0x1035A55A4 | at 0x1035A5770 | sub_1035A55A4 | BL sub_1041EDA14
+  CALLER 0x10373852C | at 0x10373859C | sub_10373852C | BL sub_1041EDA14
+  CALLER 0x10373BFC4 | at 0x10373C1F8 | sub_10373BFC4 | BL sub_1041EDA14
+  CALLER 0x1038EC0D8 | at 0x1038EC1A0 | sub_1038EC0D8 | BL sub_1041EDA14
+  CALLER 0x103D6C900 | at 0x103D6C98C | sub_103D6C900 | BL sub_1041EDA14
+  CALLER 0x103D6C900 | at 0x103D6CADC | sub_103D6C900 | BL sub_1041EDA14
+  CALLER 0x10539C290 | at 0x10539C2E0 | sub_10539C290 | BL sub_1041EDA14
+  CALLER 0x105486BD0 | at 0x105486D30 | sub_105486BD0 | BL sub_1041EDA14
+  CALLER 0x105486BD0 | at 0x105487674 | sub_105486BD0 | BL sub_1041EDA14
+  CALLER 0x1055DF16C | at 0x1055DF3D4 | sub_1055DF16C | BL sub_1041EDA14
+  CALLER 0x1055DF16C | at 0x1055DF450 | sub_1055DF16C | BL sub_1041EDA14
+  CALLER 0x105770638 | at 0x105770A14 | sub_105770638 | BL sub_1041EDA14
+  CALLER 0x105770638 | at 0x105770A28 | sub_105770638 | BL sub_1041EDA14
+  CALLER 0x105791934 | at 0x105791AB8 | sub_105791934 | BL sub_1041EDA14
+  CALLER 0x105791FBC | at 0x105792158 | sub_105791FBC | BL sub_1041EDA14
+  CALLER 0x105792A8C | at 0x105792B4C | sub_105792A8C | BL sub_1041EDA14
+  CALLER 0x1057937C0 | at 0x105793854 | sub_1057937C0 | BL sub_1041EDA14
+  CALLER 0x10688F0A4 | at 0x10688F308 | sub_10688F0A4 | BL sub_1041EDA14
+  CALLER 0x10688FBF0 | at 0x10688FE4C | sub_10688FBF0 | BL sub_1041EDA14
+  CALLER 0x106925A40 | at 0x106925DD0 | sub_106925A40 | BL sub_1041EDA14
+  CALLER 0x106AC6548 | at 0x106AC72F4 | sub_106AC6548 | BL sub_1041EDA14
+  CALLER 0x106AC6548 | at 0x106AC7728 | sub_106AC6548 | BL sub_1041EDA14
+  CALLER 0x106AC6548 | at 0x106AC79C8 | sub_106AC6548 | BL sub_1041EDA14
+  CALLER 0x106AC6548 | at 0x106AC8070 | sub_106AC6548 | BL sub_1041EDA14
+  CALLER 0x106B82CB4 | at 0x106B830E4 | HYP_SPMapView_ConfigureTileView | BL sub_1041EDA14
+  CALLER 0x106B832B8 | at 0x106B83408 | USPImageTileView_SetTileSize | BL sub_1041EDA14
+  CALLER 0x106B83504 | at 0x106B83628 | USPImageTileView_SetTotalSize | BL sub_1041EDA14
+  CALLER 0x106B8373C | at 0x106B83A18 | USPImageTileView_AddTile | BL sub_1041EDA14
+  CALLER 0x106B841F0 | at 0x106B84420 | sub_106B841F0 | BL sub_1041EDA14
+  CALLER 0x106B84524 | at 0x106B84634 | sub_106B84524 | B sub_1041EDA14
+  CALLER 0x106CB31B8 | at 0x106CB3354 | sub_106CB31B8 | BL sub_1041EDA14
+  CALLER 0x106CB43B8 | at 0x106CB45CC | sub_106CB43B8 | BL sub_1041EDA14
+  CALLER 0x106CB43B8 | at 0x106CB4618 | sub_106CB43B8 | BL sub_1041EDA14
+  CALLER 0x1072FC40C | at 0x1072FCCC8 | sub_1072FC40C | BL sub_1041EDA14
+  CALLER 0x1072FC40C | at 0x1072FCD38 | sub_1072FC40C | BL sub_1041EDA14
+  CALLER 0x1072FC40C | at 0x1072FCD78 | sub_1072FC40C | BL sub_1041EDA14
+  CALLER 0x1072FC40C | at 0x1072FCE54 | sub_1072FC40C | BL sub_1041EDA14
+  CALLER 0x107305AAC | at 0x107305ADC | sub_107305AAC | B sub_1041EDA14
+  CALLER 0x10730E46C | at 0x10730E704 | sub_10730E46C | BL sub_1041EDA14
+  CALLER 0x10730E46C | at 0x10730E718 | sub_10730E46C | BL sub_1041EDA14
+  CALLER 0x1073170C4 | at 0x10731739C | sub_1073170C4 | BL sub_1041EDA14
+  CALLER 0x1073170C4 | at 0x1073173B0 | sub_1073170C4 | BL sub_1041EDA14
+  CALLER 0x1073170C4 | at 0x1073173C4 | sub_1073170C4 | BL sub_1041EDA14
+  CALLER 0x1073170C4 | at 0x1073173D8 | sub_1073170C4 | BL sub_1041EDA14
+  CALLER 0x10733D5D8 | at 0x10733D608 | sub_10733D5D8 | BL sub_1041EDA14
+  CALLER 0x10733D5D8 | at 0x10733D61C | sub_10733D5D8 | BL sub_1041EDA14
+  CALLER 0x10733D7A4 | at 0x10733D7D4 | sub_10733D7A4 | BL sub_1041EDA14
+  CALLER 0x10733D7A4 | at 0x10733D7E8 | sub_10733D7A4 | BL sub_1041EDA14
+  CALLER 0x10733D7A4 | at 0x10733D7FC | sub_10733D7A4 | BL sub_1041EDA14
+  CALLER 0x10733D7A4 | at 0x10733D81C | sub_10733D7A4 | B sub_1041EDA14
+  CALLER 0x1073A6BE8 | at 0x1073A6D94 | sub_1073A6BE8 | BL sub_1041EDA14
+  CALLER 0x1073A6BE8 | at 0x1073A6EC8 | sub_1073A6BE8 | BL sub_1041EDA14
+  CALLER 0x107451D14 | at 0x107451DC4 | sub_107451D14 | BL sub_1041EDA14
+  CALLER 0x107451D14 | at 0x107451E08 | sub_107451D14 | BL sub_1041EDA14
+  CALLER 0x107452918 | at 0x107452A48 | sub_107452918 | BL sub_1041EDA14
+  CALLER 0x107452918 | at 0x107452A5C | sub_107452918 | BL sub_1041EDA14
+  CALLER 0x1078A4650 | at 0x1078A48CC | sub_1078A4650 | BL sub_1041EDA14
+  CALLER 0x1078A9780 | at 0x1078A989C | sub_1078A9780 | BL sub_1041EDA14
+  CALLER 0x1078A9780 | at 0x1078A98C0 | sub_1078A9780 | BL sub_1041EDA14
+  CALLER 0x107A505F0 | at 0x107A50A28 | sub_107A505F0 | BL sub_1041EDA14
+  CALLER 0x1081D9DD8 | at 0x1081D9E90 | sub_1081D9DD8 | BL sub_1041EDA14
+  CALLER 0x1081D9DD8 | at 0x1081D9ED0 | sub_1081D9DD8 | BL sub_1041EDA14
+  CALLER 0x1081DA088 | at 0x1081DA124 | sub_1081DA088 | BL sub_1041EDA14
+  CALLER 0x1081DA3A4 | at 0x1081DA460 | sub_1081DA3A4 | BL sub_1041EDA14
+  CALLER 0x1081DA4C4 | at 0x1081DA548 | sub_1081DA4C4 | BL sub_1041EDA14
+  CALLER 0x1081DA5A4 | at 0x1081DA62C | sub_1081DA5A4 | BL sub_1041EDA14
+  CALLER 0x1081DA6AC | at 0x1081DA734 | sub_1081DA6AC | BL sub_1041EDA14
+  CALLER 0x1081F4698 | at 0x1081F475C | sub_1081F4698 | BL sub_1041EDA14
+  CALLER 0x10826A5F4 | at 0x10826AA4C | sub_10826A5F4 | BL sub_1041EDA14
+  CALLER 0x10831E700 | at 0x10831E778 | sub_10831E700 | BL sub_1041EDA14
+  CALLER 0x10831E700 | at 0x10831E7DC | sub_10831E700 | BL sub_1041EDA14
+  CALLER 0x108327FF8 | at 0x1083280B4 | sub_108327FF8 | BL sub_1041EDA14
+  CALLER 0x108390224 | at 0x10839027C | sub_108390224 | BL sub_1041EDA14
+  CALLER 0x108390428 | at 0x108390480 | sub_108390428 | BL sub_1041EDA14
+  CALLER 0x1083B29E0 | at 0x1083B2A9C | sub_1083B29E0 | BL sub_1041EDA14
+  CALLER 0x108439AE0 | at 0x108439B4C | sub_108439AE0 | BL sub_1041EDA14
+  CALLER 0x108439B68 | at 0x108439BD4 | sub_108439B68 | BL sub_1041EDA14
+  CALLER 0x108E7873C | at 0x108E789A4 | sub_108E7873C | BL sub_1041EDA14
+  CALLER 0x108E7B550 | at 0x108E7B5F4 | sub_108E7B550 | BL sub_1041EDA14
+SELECTED_DISASSEMBLY
+  0x1041EDA38  BL HYP_LayoutUpdate_UpsertFloatRecord
+DIRECT_CODE_TARGETS=1
+  TARGET 0x1041E5EB8 | callsite=0x1041EDA38 | HYP_LayoutUpdate_UpsertFloatRecord
+HEX-RAYS
+__int64 __fastcall sub_1041EDA14(__int64 a1, __int64 a2)
+{
+  __int64 v3; // [xsp+0h] [xbp-10h] BYREF
+  char v4; // [xsp+8h] [xbp-8h]
+  int v5; // [xsp+Ch] [xbp-4h]
+
+  v3 = a2;
+  v4 = 2;
+  v5 = -1;
+  return HYP_LayoutUpdate_UpsertFloatRecord(a1, &v3);
+}
+
+
+========================================================================================================================
+FUNCTION 0x104618848-0x104618A98 | HYP_SPMapTile_CreateImageWidget
+REQUESTED_EA=0x104618848
+LABEL=tile image/widget construction helper called by AddTile
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=_QWORD *__usercall@<X0>(__int64@<X0>, _QWORD *@<X1>, __int128 *@<X2>, char@<W3>, char@<W4>, char@<W5>, __int128 *@<X6>, _QWORD *@<X8>)
+FUNCTION_COMMENT=[SPMAP-RE-NAME] HYPOTHESIS Evidence: Called by USPImageTileView_AddTile and allocates/initializes a vtable-backed image/widget object plus wrapper; exact reflected widget class identity is not yet proven.
+DIRECT_CALLERS=1
+  CALLER 0x106B8373C | at 0x106B837F8 | USPImageTileView_AddTile | BL HYP_SPMapTile_CreateImageWidget
+SELECTED_DISASSEMBLY
+  0x1046188A0  BL sub_10152CFE0
+  0x1046188AC  BL sub_10152D688
+  0x1046188DC  BL __Znwm; operator new(ulong)
+  0x104618904  STR X8, [X21,#0x10]!
+  0x104618908  STRH WZR, [X0,#0x18]
+  0x104618910  BL sub_101219348
+  0x104618934  STR X22, [X20,#0x20]
+  0x10461893C  STUR Q0, [X20,#0x68]
+  0x104618944  STUR Q0, [X20,#0x78]
+  0x10461894C  STUR Q0, [X20,#0x88]
+  0x104618954  STRH W8, [X20,#0x98]
+  0x10461895C  STUR Q0, [X20,#0x28]
+  0x104618964  STUR Q0, [X20,#0x38]
+  0x10461896C  STUR Q0, [X20,#0x48]
+  0x104618974  STUR Q0, [X20,#0x58]
+  0x10461897C  STR X0, [X20,#0xA0]
+  0x104618998  BL sub_1012DCEBC
+  0x10461899C  LDUR Q0, [X27,#0x88]
+  0x1046189A0  STUR Q0, [X20,#0xA8]
+  0x1046189A4  LDUR Q0, [X27,#0x91]
+  0x1046189A8  STUR Q0, [X20,#0xB1]
+  0x1046189B0  LDUR Q0, [X27,#0xA8]
+  0x1046189B4  STUR Q0, [X20,#0xC8]
+  0x1046189D4  B loc_1046189DC
+  0x1046189E4  BL __Znwm; operator new(ulong)
+  0x1046189EC  STR D0, [X0,#8]
+  0x1046189FC  STR X20, [X0,#0x10]
+  0x104618A00  STR X0, [X19,#8]
+  0x104618A34  BLR X8
+  0x104618A50  LDR X8, [X8,#0x10]
+  0x104618A58  BLR X8
+  0x104618A94  BL ___stack_chk_fail
+DIRECT_CODE_TARGETS=7
+  TARGET 0x101219348 | callsite=0x104618910 | sub_101219348
+  TARGET 0x1012DCEBC | callsite=0x104618998 | sub_1012DCEBC
+  TARGET 0x10152CFE0 | callsite=0x1046188A0 | sub_10152CFE0
+  TARGET 0x10152D688 | callsite=0x1046188AC | sub_10152D688
+  TARGET 0x104618848 | callsite=0x1046189D4 | HYP_SPMapTile_CreateImageWidget
+  TARGET 0x107D14E50 | callsite=0x1046189E4 | __Znwm
+  TARGET 0x109FDD074 | callsite=0x104618A94 | ___stack_chk_fail
+HEX-RAYS
+// [SPMAP-RE-NAME] HYPOTHESIS
+// Evidence: Called by USPImageTileView_AddTile and allocates/initializes a vtable-backed image/widget object plus wrapper; exact reflected widget class identity is not yet proven.
+_QWORD *__usercall HYP_SPMapTile_CreateImageWidget@<X0>(
+        __int64 a1@<X0>,
+        _QWORD *a2@<X1>,
+        __int128 *a3@<X2>,
+        char a4@<W3>,
+        char a5@<W4>,
+        char a6@<W5>,
+        __int128 *a7@<X6>,
+        _QWORD *a8@<X8>)
+{
+  char *v16; // x20
+  __int64 v17; // x0
+  __int64 v18; // x8
+  unsigned int *v19; // x8
+  unsigned int v20; // w9
+  unsigned int *v21; // x21
+  _QWORD *result; // x0
+  unsigned int *v23; // x8
+  unsigned int v24; // w9
+  unsigned int v25; // w9
+  unsigned int *v26; // x19
+  unsigned int v27; // w8
+  unsigned int v28; // w8
+  __int64 (__fastcall **v29)(); // [xsp+0h] [xbp-120h] BYREF
+  __int128 v30; // [xsp+8h] [xbp-118h]
+  __int128 v31; // [xsp+18h] [xbp-108h]
+  __int128 v32; // [xsp+28h] [xbp-F8h]
+  __int128 v33; // [xsp+38h] [xbp-E8h]
+  __int128 v34; // [xsp+48h] [xbp-D8h]
+  __int128 v35; // [xsp+58h] [xbp-C8h]
+  __int128 v36; // [xsp+68h] [xbp-B8h]
+  __int16 v37; // [xsp+78h] [xbp-A8h]
+  __int64 v38; // [xsp+80h] [xbp-A0h]
+  _QWORD v39[4]; // [xsp+88h] [xbp-98h]
+  __int128 v40; // [xsp+A8h] [xbp-78h]
+
+  sub_10152CFE0(&v29);
+  sub_10152D688(&v29, a1);
+  *((_QWORD *)&v30 + 1) = *a2;
+  v32 = *a3;
+  LOBYTE(v33) = 0;
+  v31 = *a7;
+  BYTE2(v30) = a4;
+  BYTE4(v30) = a5;
+  BYTE1(v30) = a6;
+  v16 = (char *)operator new(0xE0u);
+  *(_QWORD *)v16 = off_10BCB8598;
+  *((_QWORD *)v16 + 1) = &off_10B89EED0;
+  *((_QWORD *)v16 + 2) = off_10BB5C660;
+  *((_WORD *)v16 + 12) = 0;
+  sub_101219348(v16 + 16);
+  *(_QWORD *)v16 = off_10BCB7660;
+  *((_QWORD *)v16 + 1) = off_10BCB7698;
+  *((_QWORD *)v16 + 2) = off_10BCB76B8;
+  *((_QWORD *)v16 + 4) = off_10B651338;
+  *(_OWORD *)(v16 + 104) = v34;
+  *(_OWORD *)(v16 + 120) = v35;
+  *(_OWORD *)(v16 + 136) = v36;
+  *((_WORD *)v16 + 76) = v37;
+  *(_OWORD *)(v16 + 40) = v30;
+  *(_OWORD *)(v16 + 56) = v31;
+  *(_OWORD *)(v16 + 72) = v32;
+  *(_OWORD *)(v16 + 88) = v33;
+  v17 = v38;
+  *((_QWORD *)v16 + 20) = v38;
+  if ( byte_10D5244C8 == 1 && v17 != 0 )
+    sub_1012DCEBC(v17);
+  *(_OWORD *)(v16 + 168) = *(_OWORD *)v39;
+  *(_OWORD *)(v16 + 177) = *(_OWORD *)((char *)&v39[1] + 1);
+  v18 = *((_QWORD *)&v40 + 1);
+  *(_OWORD *)(v16 + 200) = v40;
+  if ( v18 != 0 )
+  {
+    v19 = (unsigned int *)(v18 + 8);
+    do
+      v20 = __ldxr(v19);
+    while ( __stxr(v20 + 1, v19) != 0 );
+    v21 = *((unsigned int **)&v40 + 1);
+  }
+  else
+  {
+    v21 = nullptr;
+  }
+  *a8 = v16;
+  result = operator new(0x18u);
+  result[1] = 0x100000001LL;
+  *result = off_10BCB9748;
+  result[2] = v16;
+  a8[1] = result;
+  v29 = off_10B651338;
+  if ( v21 != nullptr )
+  {
+    v23 = v21 + 2;
+    do
+    {
+      v24 = __ldaxr(v23);
+      v25 = v24 - 1;
+    }
+    while ( __stlxr(v25, v23) != 0 );
+    if ( v25 == 0 )
+    {
+      v26 = v21 + 3;
+      result = (_QWORD *)(**(__int64 (__fastcall ***)(unsigned int *))v21)(v21);
+      do
+      {
+        v27 = __ldaxr(v26);
+        v28 = v27 - 1;
+      }
+      while ( __stlxr(v28, v26) != 0 );
+      if ( v28 == 0 )
+        return (*(_QWORD *(__fastcall **)(unsigned int *))(*(_QWORD *)v21 + 16LL))(v21);
+    }
+  }
+  return result;
+}
+
+
+========================================================================================================================
+FUNCTION 0x10615BE24-0x10615BEFC | HYP_SPMapView_AddTileFromGridIterator
+REQUESTED_EA=0x10615BE24
+LABEL=map-view grid iterator caller of AddTile
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=__int64 __fastcall(__int64, _QWORD *, __int64 *)
+FUNCTION_COMMENT=[SPMAP-RE-NAME] HYPOTHESIS Evidence: The function advances a map-view iterator, obtains two integer grid coordinates, and passes them to USPImageTileView_AddTile at 0x106B8373C; the exact owning UI component role remains to be confirmed.
+DIRECT_CALLERS=0
+SELECTED_DISASSEMBLY
+  0x10615BE48  BL sub_1013B5030
+  0x10615BE4C  LDR X8, [X21,#0x20]
+  0x10615BE54  LDR X1, [X21,#0x18]
+  0x10615BE60  BL sub_1013EE720
+  0x10615BE68  BL sub_1013B5030
+  0x10615BE6C  LDR X8, [X21,#0x20]
+  0x10615BE74  LDR X1, [X21,#0x18]
+  0x10615BE80  BL sub_1013EE720
+  0x10615BE84  B loc_10615BEC8
+  0x10615BE88  LDR X2, [X21,#0x88]
+  0x10615BE8C  LDR X8, [X2,#0x18]
+  0x10615BE90  STR X8, [X21,#0x88]
+  0x10615BE9C  BL sub_1013EE74C
+  0x10615BEA4  BL sub_1013B5030
+  0x10615BEA8  LDR X8, [X21,#0x20]
+  0x10615BEB0  LDR X2, [X21,#0x88]
+  0x10615BEB4  LDR X8, [X2,#0x18]
+  0x10615BEB8  STR X8, [X21,#0x88]
+  0x10615BEC4  BL sub_1013EE74C
+  0x10615BEC8  LDR X8, [X21,#0x20]
+  0x10615BED4  STR X8, [X21,#0x20]
+  0x10615BEE0  BL USPImageTileView_AddTile
+DIRECT_CODE_TARGETS=5
+  TARGET 0x1013B5030 | callsite=0x10615BEA4 | sub_1013B5030
+  TARGET 0x1013EE720 | callsite=0x10615BE80 | sub_1013EE720
+  TARGET 0x1013EE74C | callsite=0x10615BEC4 | sub_1013EE74C
+  TARGET 0x10615BE24 | callsite=0x10615BE84 | HYP_SPMapView_AddTileFromGridIterator
+  TARGET 0x106B8373C | callsite=0x10615BEE0 | USPImageTileView_AddTile
+HEX-RAYS
+// [SPMAP-RE-NAME] HYPOTHESIS
+// Evidence: The function advances a map-view iterator, obtains two integer grid coordinates, and passes them to USPImageTileView_AddTile at 0x106B8373C; the exact owning UI component role remains to be confirmed.
+__int64 __fastcall HYP_SPMapView_AddTileFromGridIterator(__int64 a1, _QWORD *a2, __int64 *a3)
+{
+  __int64 v6; // x0
+  __int64 v7; // x0
+  __int64 v8; // x8
+  __int64 result; // x0
+  int v10; // [xsp+8h] [xbp-28h] BYREF
+  int v11; // [xsp+Ch] [xbp-24h] BYREF
+
+  v11 = 0;
+  sub_1013B5030(a1);
+  if ( a2[4] != 0 )
+  {
+    v6 = sub_1013EE720(a2, a2[3], &v11);
+    v10 = 0;
+    sub_1013B5030(v6);
+    if ( a2[4] != 0 )
+    {
+LABEL_3:
+      sub_1013EE720(a2, a2[3], &v10);
+      goto LABEL_6;
+    }
+  }
+  else
+  {
+    a2[17] = *(_QWORD *)(a2[17] + 24LL);
+    v7 = sub_1013EE74C(a2, &v11);
+    v10 = 0;
+    sub_1013B5030(v7);
+    if ( a2[4] != 0 )
+      goto LABEL_3;
+  }
+  a2[17] = *(_QWORD *)(a2[17] + 24LL);
+  sub_1013EE74C(a2, &v10);
+LABEL_6:
+  v8 = a2[4];
+  if ( v8 != 0 )
+    ++v8;
+  a2[4] = v8;
+  result = USPImageTileView_AddTile(a1, v11, v10);
+  *a3 = result;
+  return result;
+}
+
+
+========================================================================================================================
+FUNCTION 0x106B8373C-0x106B83AA0 | USPImageTileView_AddTile
+REQUESTED_EA=0x106B8373C
+LABEL=USPImageTileView AddTile native handler
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=__int64 __fastcall(__int64, int, int)
+FUNCTION_COMMENT=[SPMAP-RE-NAME] CONFIRMED Evidence: Exact AddTile method; body places each tile at TileSize * row/column and normalizes widget geometry.
+DIRECT_CALLERS=2
+  CALLER 0x10615BE24 | at 0x10615BEE0 | HYP_SPMapView_AddTileFromGridIterator | BL USPImageTileView_AddTile
+  CALLER 0x106B82CB4 | at 0x106B82FB0 | HYP_SPMapView_ConfigureTileView | BL USPImageTileView_AddTile
+SELECTED_DISASSEMBLY
+  0x106B83750  LDR X8, [X0,#0x2D8]
+  0x106B8376C  LDP D1, D2, [X0,#0x198]
+  0x106B83780  LDR X8, [X0,#0x1B8]
+  0x106B83790  LDRSW X9, [X19,#0x1D8]
+  0x106B83798  LDR X8, [X19,#0x1D0]
+  0x106B837A8  STR W8, [X19,#0x1D8]
+  0x106B837B0  BL sub_1058CFBB4
+  0x106B837F8  BL HYP_SPMapTile_CreateImageWidget
+  0x106B83850  BLR X8
+  0x106B8386C  LDR X8, [X8,#0x10]
+  0x106B83874  BLR X8
+  0x106B838A8  BLR X8
+  0x106B838C4  LDR X8, [X8,#0x10]
+  0x106B838CC  BLR X8
+  0x106B838D0  B loc_106B839B0
+  0x106B83934  B loc_106B83990
+  0x106B83948  BL sub_1040A3050
+  0x106B83978  BL sub_10106FB24
+  0x106B8397C  B loc_106B839B4
+  0x106B83990  BL sub_10106FB24
+  0x106B839B4  LDR X19, [X19,#0x2D8]
+  0x106B839D4  BL HYP_GenericHashTable_FindOrInsertEntry
+  0x106B839E0  LDR D0, [X19,#0x2B8]
+  0x106B839EC  LDR D3, [X19,#0x2C0]
+  0x106B839F4  LDR D4, [X19,#0x2A8]
+  0x106B839FC  LDR D5, [X19,#0x2B0]
+  0x106B83A00  LDR X1, [X19,#0x2C8]
+  0x106B83A18  BL sub_1041EDA14
+  0x106B83A24  BL sub_1015FD4BC
+  0x106B83A60  BLR X8
+  0x106B83A7C  LDR X8, [X8,#0x10]
+  0x106B83A84  BLR X8
+DIRECT_CODE_TARGETS=8
+  TARGET 0x10106FB24 | callsite=0x106B83990 | sub_10106FB24
+  TARGET 0x1015FD4BC | callsite=0x106B83A24 | sub_1015FD4BC
+  TARGET 0x1040A3050 | callsite=0x106B83948 | sub_1040A3050
+  TARGET 0x1041EDA14 | callsite=0x106B83A18 | sub_1041EDA14
+  TARGET 0x104618848 | callsite=0x106B837F8 | HYP_SPMapTile_CreateImageWidget
+  TARGET 0x1058CFBB4 | callsite=0x106B837B0 | sub_1058CFBB4
+  TARGET 0x106B8373C | callsite=0x106B8397C | USPImageTileView_AddTile
+  TARGET 0x106BB96BC | callsite=0x106B839D4 | HYP_GenericHashTable_FindOrInsertEntry
+HEX-RAYS
+// [SPMAP-RE-NAME] CONFIRMED
+// Evidence: Exact AddTile method; body places each tile at TileSize * row/column and normalizes widget geometry.
+__int64 __fastcall USPImageTileView_AddTile(__int64 a1, int a2, int a3)
+{
+  double v4; // d1
+  int v5; // w21
+  int v6; // w22
+  __int64 v7; // x9
+  __int64 v8; // x20
+  unsigned __int64 *v14; // x9
+  unsigned int *v15; // x20
+  unsigned int *v16; // x8
+  unsigned int v17; // w10
+  unsigned int v18; // w10
+  unsigned int v19; // w9
+  unsigned int v20; // w9
+  unsigned int *v21; // x21
+  unsigned int v22; // w8
+  unsigned int v23; // w8
+  unsigned int *v24; // x20
+  unsigned int *v25; // x8
+  unsigned int v26; // w9
+  unsigned int v27; // w9
+  unsigned int *v28; // x21
+  unsigned int v29; // w8
+  unsigned int v30; // w8
+  __int64 result; // x0
+  __int16 **v32; // x1
+  __int64 v33; // x19
+  unsigned int *v34; // x19
+  unsigned int *v35; // x8
+  unsigned int v36; // w9
+  unsigned int v37; // w9
+  __int64 v38; // x20
+  unsigned int *v39; // x21
+  unsigned int v40; // w8
+  unsigned int v41; // w8
+  __int128 v42; // [xsp+0h] [xbp-90h] BYREF
+  __int128 v43; // [xsp+10h] [xbp-80h] BYREF
+  float32x2_t v44; // [xsp+20h] [xbp-70h] BYREF
+  int v45; // [xsp+28h] [xbp-68h] BYREF
+  int v46; // [xsp+2Ch] [xbp-64h]
+  __int64 v47; // [xsp+30h] [xbp-60h]
+  __int64 v48; // [xsp+38h] [xbp-58h]
+  double v49; // [xsp+40h] [xbp-50h]
+  double v50; // [xsp+48h] [xbp-48h]
+  unsigned __int64 *v51; // [xsp+50h] [xbp-40h]
+  unsigned int *v52; // [xsp+58h] [xbp-38h]
+  __int128 *v53; // [xsp+60h] [xbp-30h] BYREF
+  int *v54; // [xsp+68h] [xbp-28h]
+
+  if ( *(_QWORD *)(a1 + 728) == 0 )
+  {
+    if ( (unsigned __int8)byte_10D44C050 < 2u )
+      return 0;
+    v32 = &off_10C73F5D8;
+LABEL_34:
+    sub_10106FB24(&byte_10D44C050, v32);
+    return 0;
+  }
+  v47 = 0;
+  v51 = nullptr;
+  v52 = nullptr;
+  v45 = a2;
+  v46 = a3;
+  v4 = *(double *)(a1 + 416) * (double)a3;
+  v49 = *(double *)(a1 + 408) * (double)a2;
+  v50 = v4;
+  if ( *(_QWORD *)(a1 + 440) == 0 )
+  {
+    if ( (unsigned __int8)byte_10D44C050 < 3u )
+      return 0;
+    v32 = &off_10C73F5F8;
+    goto LABEL_34;
+  }
+  v5 = a3;
+  v6 = a2;
+  v7 = *(int *)(a1 + 472);
+  if ( (_DWORD)v7 == 0 )
+  {
+    v8 = sub_1040A3050(a1, *(_QWORD *)(a1 + 440), 0, 0);
+    v48 = v8;
+    if ( v8 != 0 )
+      goto LABEL_5;
+LABEL_31:
+    if ( (unsigned __int8)byte_10D44C050 >= 3u )
+      sub_10106FB24(&byte_10D44C050, &off_10C73F618);
+    goto LABEL_37;
+  }
+  v8 = *(_QWORD *)(*(_QWORD *)(a1 + 464) + 8 * v7 - 8);
+  *(_DWORD *)(a1 + 472) = v7 - 1;
+  sub_1058CFBB4(a1 + 464);
+  v48 = v8;
+  if ( v8 == 0 )
+    goto LABEL_31;
+LABEL_5:
+  v44 = vcvt_f32_f64(*(float64x2_t *)(a1 + 408));
+  __asm { FMOV            V0.4S, #1.0 }
+  v43 = _Q0;
+  v42 = 0u;
+  HYP_SPMapTile_CreateImageWidget(v8, &v44, &v43, 0, 1, 3, &v42, &v53);
+  v14 = (unsigned __int64 *)v53;
+  v15 = (unsigned int *)v54;
+  if ( v54 != nullptr )
+  {
+    v16 = (unsigned int *)(v54 + 2);
+    do
+      v17 = __ldxr(v16);
+    while ( __stxr(v17 + 1, v16) != 0 );
+    do
+      v18 = __ldxr(v16);
+    while ( __stxr(v18 + 1, v16) != 0 );
+    v51 = v14;
+    v52 = v15;
+    do
+    {
+      v19 = __ldaxr(v16);
+      v20 = v19 - 1;
+    }
+    while ( __stlxr(v20, v16) != 0 );
+    if ( v20 == 0 )
+    {
+      v21 = v15 + 3;
+      (**(void (__fastcall ***)(unsigned int *))v15)(v15);
+      do
+      {
+        v22 = __ldaxr(v21);
+        v23 = v22 - 1;
+      }
+      while ( __stlxr(v23, v21) != 0 );
+      if ( v23 == 0 )
+        (*(void (__fastcall **)(unsigned int *))(*(_QWORD *)v15 + 16LL))(v15);
+    }
+    v24 = (unsigned int *)v54;
+    if ( v54 != nullptr )
+    {
+      v25 = (unsigned int *)(v54 + 2);
+      do
+      {
+        v26 = __ldaxr(v25);
+        v27 = v26 - 1;
+      }
+      while ( __stlxr(v27, v25) != 0 );
+      if ( v27 == 0 )
+      {
+        v28 = v24 + 3;
+        (**(void (__fastcall ***)(unsigned int *))v24)(v24);
+        do
+        {
+          v29 = __ldaxr(v28);
+          v30 = v29 - 1;
+        }
+        while ( __stlxr(v30, v28) != 0 );
+        if ( v30 == 0 )
+          (*(void (__fastcall **)(unsigned int *))(*(_QWORD *)v24 + 16LL))(v24);
+      }
+    }
+  }
+  else
+  {
+    v51 = (unsigned __int64 *)v53;
+  }
+  v6 = v45;
+  v5 = v46;
+LABEL_37:
+  v33 = *(_QWORD *)(a1 + 728);
+  *(_QWORD *)&v43 = __PAIR64__(v5, v6);
+  v53 = &v43;
+  v54 = &v45;
+  HYP_GenericHashTable_FindOrInsertEntry(v33 + 600, (unsigned __int64 **)&v53, 0);
+  if ( v48 != 0 )
+    sub_1041EDA14(v48, *(_QWORD *)(v33 + 712));
+  sub_1015FD4BC(v33, 2);
+  result = v48;
+  v34 = v52;
+  if ( v52 != nullptr )
+  {
+    v35 = v52 + 2;
+    do
+    {
+      v36 = __ldaxr(v35);
+      v37 = v36 - 1;
+    }
+    while ( __stlxr(v37, v35) != 0 );
+    if ( v37 == 0 )
+    {
+      v38 = result;
+      v39 = v34 + 3;
+      (**(void (__fastcall ***)(unsigned int *))v34)(v34);
+      do
+      {
+        v40 = __ldaxr(v39);
+        v41 = v40 - 1;
+      }
+      while ( __stlxr(v41, v39) != 0 );
+      if ( v41 == 0 )
+        (*(void (__fastcall **)(unsigned int *))(*(_QWORD *)v34 + 16LL))(v34);
+      return v38;
+    }
+  }
+  return result;
+}
+
+
+========================================================================================================================
+FUNCTION 0x106B82CB4-0x106B832B4 | HYP_SPMapView_ConfigureTileView
+REQUESTED_EA=0x106B82CB4
+LABEL=SPMapView initial tile setup and refresh path
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=__int64 __usercall@<X0>(__int64@<X0>, _QWORD *@<X8>)
+FUNCTION_COMMENT=[SPMAP-RE-NAME] HYPOTHESIS Evidence: Setup path calls SetTileSize and SetTotalSize, then iterates MapTile entries and calls AddTile; full caller/UI lifecycle not proven.
+DIRECT_CALLERS=0
+SELECTED_DISASSEMBLY
+  0x106B82CF0  BL sub_106B832B4
+  0x106B82D10  BL sub_106BB8DFC
+  0x106B82D1C  BL sub_1015FA9D8
+  0x106B82D50  STRB W10, [X21,#0x339]
+  0x106B82D84  STR Q0, [X8,#0x10]
+  0x106B82D88  STRB WZR, [X21,#0x368]
+  0x106B82D8C  LDRH W9, [X21,#0x30]
+  0x106B82D9C  LDR X8, [X8,#0x230]
+  0x106B82DA4  BLR X8
+  0x106B82DB0  LDRH W9, [X21,#0x30]
+  0x106B82DB8  B loc_106B82DC0
+  0x106B82DC8  STRH W9, [X21,#0x30]
+  0x106B82DCC  LDRH W9, [X8,#0x30]
+  0x106B82DD4  STRH W9, [X8,#0x30]
+  0x106B82DF8  STR X8, [X20,#0x2D8]
+  0x106B82DFC  LDR X22, [X20,#0x2E0]
+  0x106B82E08  STR X21, [X20,#0x2E0]
+  0x106B82E38  BLR X8
+  0x106B82E50  B loc_106B82EAC
+  0x106B82E80  BLR X8
+  0x106B82EA0  LDR X8, [X8,#0x10]
+  0x106B82EA8  BLR X8
+  0x106B82ED8  BLR X8
+  0x106B82EF4  LDR X8, [X8,#0x10]
+  0x106B82EFC  BLR X8
+  0x106B82F30  BLR X8
+  0x106B82F4C  LDR X8, [X8,#0x10]
+  0x106B82F54  BLR X8
+  0x106B82F5C  BL sub_1015EED6C
+  0x106B82F60  LDR X0, [X20,#0x2D8]
+  0x106B82F68  BL USPImageTileView_SetTileSize
+  0x106B82F6C  LDR X0, [X20,#0x2D8]
+  0x106B82F74  BL USPImageTileView_SetTotalSize
+  0x106B82F78  LDRSW X8, [X20,#0x190]
+  0x106B82F80  LDR X9, [X20,#0x188]
+  0x106B82F90  B loc_106B82FA4
+  0x106B82FB0  BL USPImageTileView_AddTile
+  0x106B82FB8  LDR X1, [X20,#0x1C0]
+  0x106B82FC0  BL sub_1041ED520
+  0x106B82FC4  B loc_106B82F94
+  0x106B82FCC  LDR W23, [X20,#0x208]
+  0x106B82FD4  LDR X8, [X20,#0x200]
+  0x106B8301C  B loc_106B831C4
+  0x106B83040  B loc_106B83074
+  0x106B83074  LDR X9, [X20,#0x1E0]
+  0x106B83080  LDR X21, [X20,#0x2D8]
+  0x106B83088  LDR D0, [X8,#8]!
+  0x106B830A0  BL HYP_GenericHashTable_FindOrInsertEntry
+  0x106B830A4  LDR X0, [X27,#0x18]
+  0x106B830AC  LDR D0, [X21,#0x2B8]
+  0x106B830B0  LDP D1, D2, [X27,#0x20]
+  0x106B830B8  LDR D3, [X21,#0x2C0]
+  0x106B830C0  LDR D4, [X21,#0x2A8]
+  0x106B830C8  LDR D5, [X21,#0x2B0]
+  0x106B830CC  LDR X1, [X21,#0x2C8]
+  0x106B830E4  BL sub_1041EDA14
+  0x106B830F0  BL sub_1015FD4BC
+  0x106B830F8  LDR X8, [X20,#0x200]
+  0x106B83104  LDR W8, [X20,#0x208]
+  0x106B83170  B loc_106B8306C
+  0x106B8317C  B loc_106B8306C
+  0x106B831C4  LDR W8, [X20,#0x1E8]
+  0x106B831C8  LDR W9, [X20,#0x214]
+  0x106B831D8  BL sub_106BB92C4
+  0x106B831E0  BL sub_106BB9490
+  0x106B831E4  LDR X9, [X20,#0x2D8]
+  0x106B831E8  LDR X20, [X20,#0x2E0]
+  0x106B83240  BLR X8
+  0x106B8325C  LDR X8, [X8,#0x10]
+  0x106B83264  BLR X8
+  0x106B83268  B loc_106B83274
+  0x106B832AC  B loc_106B82FF0
+  0x106B832B0  BL ___stack_chk_fail
+DIRECT_CODE_TARGETS=15
+  TARGET 0x1015EED6C | callsite=0x106B82F5C | sub_1015EED6C
+  TARGET 0x1015FA9D8 | callsite=0x106B82D1C | sub_1015FA9D8
+  TARGET 0x1015FD4BC | callsite=0x106B830F0 | sub_1015FD4BC
+  TARGET 0x1041ED520 | callsite=0x106B82FC0 | sub_1041ED520
+  TARGET 0x1041EDA14 | callsite=0x106B830E4 | sub_1041EDA14
+  TARGET 0x106B82CB4 | callsite=0x106B832AC | HYP_SPMapView_ConfigureTileView
+  TARGET 0x106B832B4 | callsite=0x106B82CF0 | sub_106B832B4
+  TARGET 0x106B832B8 | callsite=0x106B82F68 | USPImageTileView_SetTileSize
+  TARGET 0x106B83504 | callsite=0x106B82F74 | USPImageTileView_SetTotalSize
+  TARGET 0x106B8373C | callsite=0x106B82FB0 | USPImageTileView_AddTile
+  TARGET 0x106BB8DFC | callsite=0x106B82D10 | sub_106BB8DFC
+  TARGET 0x106BB92C4 | callsite=0x106B831D8 | sub_106BB92C4
+  TARGET 0x106BB9490 | callsite=0x106B831E0 | sub_106BB9490
+  TARGET 0x106BB96BC | callsite=0x106B830A0 | HYP_GenericHashTable_FindOrInsertEntry
+  TARGET 0x109FDD074 | callsite=0x106B832B0 | ___stack_chk_fail
+HEX-RAYS
+// [SPMAP-RE-NAME] HYPOTHESIS
+// Evidence: Setup path calls SetTileSize and SetTotalSize, then iterates MapTile entries and calls AddTile; full caller/UI lifecycle not proven.
+__int64 __usercall HYP_SPMapView_ConfigureTileView@<X0>(__int64 a1@<X0>, _QWORD *a2@<X8>)
+{
+  __int64 v3; // x21
+  float32x4_t *v4; // x8
+  int32x4_t v10; // q1
+  __int16 v11; // w9
+  __int16 v12; // w19
+  __int64 v13; // x8
+  unsigned int *v14; // x21
+  unsigned int *v15; // x9
+  unsigned int v16; // w10
+  unsigned int *v17; // x22
+  unsigned int *v18; // x8
+  unsigned int v19; // w9
+  unsigned int v20; // w9
+  unsigned int *v21; // x19
+  unsigned int v22; // w8
+  unsigned int v23; // w8
+  unsigned int *v24; // x8
+  unsigned int v25; // w9
+  unsigned int v26; // w9
+  unsigned int *v27; // x19
+  unsigned int v28; // w8
+  unsigned int v29; // w8
+  unsigned int *v30; // x8
+  unsigned int v31; // w9
+  unsigned int v32; // w9
+  unsigned int *v33; // x19
+  unsigned int v34; // w8
+  unsigned int v35; // w8
+  unsigned int *v36; // x21
+  unsigned int *v37; // x8
+  unsigned int v38; // w9
+  unsigned int v39; // w9
+  unsigned int *v40; // x19
+  unsigned int v41; // w8
+  unsigned int v42; // w8
+  __int64 result; // x0
+  int v44; // w8
+  __int64 v45; // x9
+  _QWORD *v46; // x19
+  _QWORD *v47; // x21
+  _QWORD *v48; // x22
+  int v49; // w23
+  int *v50; // x8
+  int v51; // w10
+  __int64 v52; // x25
+  int v53; // w24
+  __int64 v54; // x26
+  int v55; // w8
+  int v56; // w19
+  int v57; // w9
+  __int64 v58; // x27
+  __int64 v59; // x21
+  __int64 v60; // x0
+  __int64 v61; // x11
+  int v62; // w12
+  __int64 v63; // x12
+  int v64; // w9
+  int v65; // w9
+  bool v66; // cc
+  __int64 v67; // x10
+  int v68; // w9
+  __int64 v69; // x10
+  int *v70; // x11
+  int v71; // t1
+  int v72; // w9
+  __int64 v73; // x9
+  __int64 v74; // x9
+  unsigned int *v75; // x20
+  unsigned int *v76; // x8
+  unsigned int v77; // w10
+  unsigned int v78; // w9
+  unsigned int v79; // w9
+  unsigned int v80; // w9
+  unsigned int *v81; // x19
+  unsigned int v82; // w8
+  unsigned int v83; // w8
+  char v85; // [xsp+Fh] [xbp-221h] BYREF
+  __int64 v86; // [xsp+10h] [xbp-220h] BYREF
+  unsigned int *v87; // [xsp+18h] [xbp-218h]
+  unsigned __int64 *v88[53]; // [xsp+28h] [xbp-208h] BYREF
+
+  sub_106B832B4(v88);
+  sub_106BB8DFC(
+    &v86,
+    "SPSMapView",
+    "/Users/happyelements/UE5/Builds/LSJ-0102001009/G/IOS_1.0_official_Weekly_Global_Game/Project/Plugins/SPProject/SPGam"
+    "e/Source/SPGameFramework/LuaFlow/UIComponent/SPMapView/SPMapView.cpp",
+    13,
+    &v85);
+  sub_1015FA9D8(v86, v88);
+  v3 = v86;
+  v4 = (float32x4_t *)(v86 + 840);
+  __asm { FMOV            V0.4S, #1.0 }
+  *(_OWORD *)(v86 + 840) = _Q0;
+  *(_BYTE *)(v3 + 825) = 2;
+  v10.i64[0] = vshlq_u32((uint32x4_t)vdupq_n_s32(0xFF00FF00), (uint32x4_t)xmmword_10A62FD20).u64[0];
+  v10.i64[1] = 0xFFFF00FF00LL;
+  v4[1] = vmulq_f32(
+            vcvtq_f32_u32(vmovl_u16((uint16x4_t)(*(_QWORD *)&vmovn_s32(v10) & 0xFF00FF00FF00FFLL))),
+            (float32x4_t)vdupq_n_s32(0x3B808081u));
+  *(_BYTE *)(v3 + 872) = 0;
+  v11 = *(_WORD *)(v3 + 48);
+  v12 = 32;
+  if ( (v11 & 0x10) != 0 )
+  {
+    v13 = v3;
+  }
+  else
+  {
+    if ( (*(unsigned int (__fastcall **)(__int64))(*(_QWORD *)v3 + 560LL))(v3) != 0 )
+      v12 = 32;
+    else
+      v12 = 0;
+    v11 = *(_WORD *)(v3 + 48);
+    v13 = v86;
+  }
+  *(_WORD *)(v3 + 48) = v11 & 0xFFDF | v12;
+  *(_WORD *)(v13 + 48) |= 0x800u;
+  v14 = v87;
+  v86 = 0;
+  v87 = nullptr;
+  if ( v14 != nullptr )
+  {
+    v15 = v14 + 2;
+    do
+      v16 = __ldxr(v15);
+    while ( __stxr(v16 + 1, v15) != 0 );
+  }
+  *(_QWORD *)(a1 + 728) = v13;
+  v17 = *(unsigned int **)(a1 + 736);
+  if ( v14 != v17 )
+  {
+    *(_QWORD *)(a1 + 736) = v14;
+    if ( v17 == nullptr )
+      goto LABEL_27;
+    v18 = v17 + 2;
+    do
+    {
+      v19 = __ldaxr(v18);
+      v20 = v19 - 1;
+    }
+    while ( __stlxr(v20, v18) != 0 );
+    if ( v20 != 0 )
+      goto LABEL_27;
+    v21 = v17 + 3;
+    (**(void (__fastcall ***)(unsigned int *))v17)(v17);
+    do
+    {
+      v22 = __ldaxr(v21);
+      v23 = v22 - 1;
+    }
+    while ( __stlxr(v23, v21) != 0 );
+    if ( v23 != 0 )
+      goto LABEL_27;
+LABEL_26:
+    (*(void (__fastcall **)(unsigned int *))(*(_QWORD *)v17 + 16LL))(v17);
+    goto LABEL_27;
+  }
+  if ( v14 == nullptr )
+    goto LABEL_35;
+  v24 = v14 + 2;
+  do
+  {
+    v25 = __ldaxr(v24);
+    v26 = v25 - 1;
+  }
+  while ( __stlxr(v26, v24) != 0 );
+  if ( v26 == 0 )
+  {
+    v27 = v14 + 3;
+    (**(void (__fastcall ***)(unsigned int *))v14)(v14);
+    do
+    {
+      v28 = __ldaxr(v27);
+      v29 = v28 - 1;
+    }
+    while ( __stlxr(v29, v27) != 0 );
+    v17 = v14;
+    if ( v29 == 0 )
+      goto LABEL_26;
+  }
+LABEL_27:
+  if ( v14 != nullptr )
+  {
+    v30 = v14 + 2;
+    do
+    {
+      v31 = __ldaxr(v30);
+      v32 = v31 - 1;
+    }
+    while ( __stlxr(v32, v30) != 0 );
+    if ( v32 == 0 )
+    {
+      v33 = v14 + 3;
+      (**(void (__fastcall ***)(unsigned int *))v14)(v14);
+      do
+      {
+        v34 = __ldaxr(v33);
+        v35 = v34 - 1;
+      }
+      while ( __stlxr(v35, v33) != 0 );
+      if ( v35 == 0 )
+        (*(void (__fastcall **)(unsigned int *))(*(_QWORD *)v14 + 16LL))(v14);
+    }
+  }
+LABEL_35:
+  v36 = v87;
+  if ( v87 != nullptr )
+  {
+    v37 = v87 + 2;
+    do
+    {
+      v38 = __ldaxr(v37);
+      v39 = v38 - 1;
+    }
+    while ( __stlxr(v39, v37) != 0 );
+    if ( v39 == 0 )
+    {
+      v40 = v36 + 3;
+      (**(void (__fastcall ***)(unsigned int *))v36)(v36);
+      do
+      {
+        v41 = __ldaxr(v40);
+        v42 = v41 - 1;
+      }
+      while ( __stlxr(v42, v40) != 0 );
+      if ( v42 == 0 )
+        (*(void (__fastcall **)(unsigned int *))(*(_QWORD *)v36 + 16LL))(v36);
+    }
+  }
+  sub_1015EED6C(v88);
+  USPImageTileView_SetTileSize(*(_QWORD *)(a1 + 728), (_OWORD *)(a1 + 408));
+  result = USPImageTileView_SetTotalSize(*(_QWORD *)(a1 + 728), (_OWORD *)(a1 + 424));
+  v44 = *(_DWORD *)(a1 + 400);
+  if ( v44 != 0 )
+  {
+    v45 = *(_QWORD *)(a1 + 392);
+    v46 = (_QWORD *)(v45 + 56LL * v44);
+    v47 = (_QWORD *)(v45 + 8);
+    do
+    {
+      v48 = v47 - 1;
+      result = USPImageTileView_AddTile(a1, *((_DWORD *)v47 - 2), *((_DWORD *)v47 - 1));
+      if ( result != 0 )
+        result = sub_1041ED520(result, *(_QWORD *)(a1 + 448), *v47);
+      v47 += 7;
+    }
+    while ( v48 + 7 != v46 );
+  }
+  v49 = *(_DWORD *)(a1 + 520);
+  if ( v49 != 0 )
+  {
+    v50 = *(int **)(a1 + 512);
+    if ( v50 == nullptr )
+      v50 = (int *)(a1 + 496);
+    v51 = *v50;
+    if ( *v50 != 0 )
+    {
+      LODWORD(v52) = 0;
+      v53 = 0;
+    }
+    else
+    {
+      v72 = v49 - 1;
+      if ( v49 < 1 )
+        v72 = v49 + 30;
+      if ( v49 < 33 )
+        goto LABEL_85;
+      v73 = -(__int64)((v72 >> 5) & (unsigned int)~(v72 >> 31));
+      v53 = 32;
+      v52 = 1;
+      while ( 1 )
+      {
+        v51 = v50[v52];
+        if ( v51 != 0 )
+          break;
+        v53 += 32;
+        ++v52;
+        if ( v73 + v52 == 1 )
+          goto LABEL_85;
+      }
+    }
+    v54 = v51 & (unsigned int)-v51;
+    v55 = v53 - __clz((2 * v54) | 1) + 62;
+    if ( v55 >= v49 )
+      v55 = *(_DWORD *)(a1 + 520);
+    if ( v55 != v49 )
+    {
+      v56 = -1;
+      do
+      {
+        v59 = *(_QWORD *)(a1 + 728);
+        v58 = *(_QWORD *)(a1 + 480) + 72LL * v55;
+        v86 = *(_QWORD *)(v58 + 8);
+        v88[0] = (unsigned __int64 *)&v86;
+        v88[1] = (unsigned __int64 *)(v58 + 8);
+        HYP_GenericHashTable_FindOrInsertEntry(v59 + 600, v88, 0);
+        v60 = *(_QWORD *)(v58 + 24);
+        if ( v60 != 0 )
+          sub_1041EDA14(v60, *(_QWORD *)(v59 + 712));
+        result = sub_1015FD4BC(v59, 2);
+        v56 &= ~(_DWORD)v54;
+        if ( *(_QWORD *)(a1 + 512) != 0 )
+          v61 = *(_QWORD *)(a1 + 512);
+        else
+          v61 = a1 + 496;
+        v55 = *(_DWORD *)(a1 + 520);
+        v62 = *(_DWORD *)(v61 + 4LL * (int)v52) & v56;
+        if ( v62 != 0 )
+        {
+LABEL_60:
+          v54 = v62 & (unsigned int)-v62;
+          v57 = v53 - __clz((2 * v54) | 1) + 62;
+          if ( v57 < v55 )
+            v55 = v57;
+        }
+        else
+        {
+          v63 = (int)v52;
+          v64 = v55 - 1;
+          if ( v55 < 1 )
+            v64 = v55 + 30;
+          v65 = v64 >> 5;
+          v53 += 32;
+          v66 = (int)v52 < v65;
+          if ( (int)v52 > v65 )
+            v65 = v52;
+          if ( v66 )
+          {
+            v67 = v65;
+            v68 = v65 + 1;
+            LODWORD(v52) = v52 + 1;
+            v69 = v67 - v63;
+            v70 = (int *)(v61 + 4 * v63 + 4);
+            do
+            {
+              v71 = *v70++;
+              v62 = v71;
+              if ( v71 != 0 )
+              {
+                v56 = -1;
+                goto LABEL_60;
+              }
+              v53 += 32;
+              LODWORD(v52) = v52 + 1;
+              --v69;
+            }
+            while ( v69 != 0 );
+            v56 = -1;
+            LODWORD(v52) = v68;
+          }
+          else
+          {
+            LODWORD(v52) = v52 + 1;
+          }
+        }
+      }
+      while ( v55 != v49 );
+    }
+  }
+LABEL_85:
+  if ( *(_DWORD *)(a1 + 488) != *(_DWORD *)(a1 + 532) )
+  {
+    sub_106BB92C4(a1 + 480);
+    result = sub_106BB9490(a1 + 480);
+  }
+  v74 = *(_QWORD *)(a1 + 728);
+  v75 = *(unsigned int **)(a1 + 736);
+  if ( v75 != nullptr )
+  {
+    v76 = v75 + 2;
+    do
+      v77 = __ldxr(v76);
+    while ( __stxr(v77 + 1, v76) != 0 );
+    *a2 = v74;
+    a2[1] = v75;
+    do
+      v78 = __ldxr(v76);
+    while ( __stxr(v78 + 1, v76) != 0 );
+    do
+    {
+      v79 = __ldaxr(v76);
+      v80 = v79 - 1;
+    }
+    while ( __stlxr(v80, v76) != 0 );
+    if ( v80 == 0 )
+    {
+      v81 = v75 + 3;
+      result = (**(__int64 (__fastcall ***)(unsigned int *))v75)(v75);
+      do
+      {
+        v82 = __ldaxr(v81);
+        v83 = v82 - 1;
+      }
+      while ( __stlxr(v83, v81) != 0 );
+      if ( v83 == 0 )
+        return (*(__int64 (__fastcall **)(unsigned int *))(*(_QWORD *)v75 + 16LL))(v75);
+    }
+  }
+  else
+  {
+    *a2 = v74;
+    a2[1] = 0;
+  }
+  return result;
+}
+
+
+========================================================================================================================
+FUNCTION 0x106B832B8-0x106B83504 | USPImageTileView_SetTileSize
+REQUESTED_EA=0x106B832B8
+LABEL=USPImageTileView SetTileSize implementation
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=__int64 __fastcall(__int64, _OWORD *)
+FUNCTION_COMMENT=[SPMAP-RE-NAME] CONFIRMED Evidence: Exact setter target used by SPMapView setup and USPImageTileView Lua registration.
+DIRECT_CALLERS=2
+  CALLER 0x106B82CB4 | at 0x106B82F68 | HYP_SPMapView_ConfigureTileView | BL USPImageTileView_SetTileSize
+  CALLER 0x106B83FC4 | at 0x106B83FE0 | sub_106B83FC4 | B USPImageTileView_SetTileSize
+SELECTED_DISASSEMBLY
+  0x106B832E8  LDR W21, [X0,#0x280]
+  0x106B832F0  LDR X8, [X19,#0x278]
+  0x106B83338  B loc_106B834DC
+  0x106B83360  B loc_106B83390
+  0x106B83390  LDR X9, [X19,#0x258]
+  0x106B83398  LDP S0, S1, [X8,#8]
+  0x106B833A4  LDR D2, [X19,#0x2A8]
+  0x106B833B0  STR D0, [X8,#0x20]
+  0x106B833BC  LDR D2, [X19,#0x2B0]
+  0x106B833C8  STR D1, [X8,#0x28]
+  0x106B833CC  LDR X0, [X8,#0x18]
+  0x106B833D4  LDR D2, [X19,#0x2B8]
+  0x106B833DC  LDR D3, [X19,#0x2C0]
+  0x106B833E4  LDR D4, [X19,#0x2A8]
+  0x106B833EC  LDR D4, [X19,#0x2B0]
+  0x106B833F0  LDR X1, [X19,#0x2C8]
+  0x106B83408  BL sub_1041EDA14
+  0x106B83410  LDR X8, [X19,#0x278]
+  0x106B8341C  LDR W8, [X19,#0x280]
+  0x106B83488  B loc_106B83388
+  0x106B83494  B loc_106B83388
+  0x106B834FC  B sub_1015FD4BC
+  0x106B83500  B loc_106B8330C
+DIRECT_CODE_TARGETS=3
+  TARGET 0x1015FD4BC | callsite=0x106B834FC | sub_1015FD4BC
+  TARGET 0x1041EDA14 | callsite=0x106B83408 | sub_1041EDA14
+  TARGET 0x106B832B8 | callsite=0x106B83500 | USPImageTileView_SetTileSize
+HEX-RAYS
+// [SPMAP-RE-NAME] CONFIRMED
+// Evidence: Exact setter target used by SPMapView setup and USPImageTileView Lua registration.
+__int64 __fastcall USPImageTileView_SetTileSize(__int64 a1, _OWORD *a2)
+{
+  __int64 v3; // x20
+  int v4; // w21
+  int *v5; // x8
+  int v6; // w10
+  __int64 v7; // x23
+  int v8; // w22
+  __int64 v9; // x24
+  int v10; // w8
+  int v11; // w27
+  int v12; // w9
+  __int64 v13; // x8
+  int v14; // s1
+  __int64 v15; // x0
+  __int64 v16; // x11
+  int v17; // w12
+  __int64 v18; // x12
+  int v19; // w9
+  int v20; // w9
+  bool v21; // cc
+  __int64 v22; // x10
+  int v23; // w9
+  __int64 v24; // x10
+  int *v25; // x11
+  int v26; // t1
+  int v27; // w9
+  __int64 v28; // x9
+
+  *(_OWORD *)(a1 + 680) = *a2;
+  v3 = a1 + 616;
+  v4 = *(_DWORD *)(a1 + 640);
+  if ( v4 == 0 )
+    return sub_1015FD4BC(a1, 2);
+  v5 = *(int **)(a1 + 632);
+  if ( v5 == nullptr )
+    v5 = (int *)(a1 + 616);
+  v6 = *v5;
+  if ( *v5 != 0 )
+  {
+    LODWORD(v7) = 0;
+    v8 = 0;
+  }
+  else
+  {
+    v27 = v4 - 1;
+    if ( v4 < 1 )
+      v27 = v4 + 30;
+    if ( v4 < 33 )
+      return sub_1015FD4BC(a1, 2);
+    v28 = -(__int64)((v27 >> 5) & (unsigned int)~(v27 >> 31));
+    v8 = 32;
+    v7 = 1;
+    while ( 1 )
+    {
+      v6 = v5[v7];
+      if ( v6 != 0 )
+        break;
+      v8 += 32;
+      ++v7;
+      if ( v28 + v7 == 1 )
+        return sub_1015FD4BC(a1, 2);
+    }
+  }
+  v9 = v6 & (unsigned int)-v6;
+  v10 = v8 - __clz((2 * v9) | 1) + 62;
+  if ( v10 >= v4 )
+    v10 = *(_DWORD *)(a1 + 640);
+  if ( v10 != v4 )
+  {
+    v11 = -1;
+    do
+    {
+      v13 = *(_QWORD *)(a1 + 600) + 72LL * v10;
+      v14 = *(_DWORD *)(v13 + 12);
+      *(double *)(v13 + 32) = floor(*(double *)(a1 + 680) * (double)*(int *)(v13 + 8));
+      *(double *)(v13 + 40) = floor(*(double *)(a1 + 688) * (double)v14);
+      v15 = *(_QWORD *)(v13 + 24);
+      if ( v15 != 0 )
+        sub_1041EDA14(v15, *(_QWORD *)(a1 + 712));
+      v11 &= ~(_DWORD)v9;
+      if ( *(_QWORD *)(a1 + 632) != 0 )
+        v16 = *(_QWORD *)(a1 + 632);
+      else
+        v16 = v3;
+      v10 = *(_DWORD *)(a1 + 640);
+      v17 = *(_DWORD *)(v16 + 4LL * (int)v7) & v11;
+      if ( v17 != 0 )
+      {
+LABEL_13:
+        v9 = v17 & (unsigned int)-v17;
+        v12 = v8 - __clz((2 * v9) | 1) + 62;
+        if ( v12 < v10 )
+          v10 = v12;
+      }
+      else
+      {
+        v18 = (int)v7;
+        v19 = v10 - 1;
+        if ( v10 < 1 )
+          v19 = v10 + 30;
+        v20 = v19 >> 5;
+        v8 += 32;
+        v21 = (int)v7 < v20;
+        if ( (int)v7 > v20 )
+          v20 = v7;
+        if ( v21 )
+        {
+          v22 = v20;
+          v23 = v20 + 1;
+          LODWORD(v7) = v7 + 1;
+          v24 = v22 - v18;
+          v25 = (int *)(v16 + 4 * v18 + 4);
+          do
+          {
+            v26 = *v25++;
+            v17 = v26;
+            if ( v26 != 0 )
+            {
+              v11 = -1;
+              goto LABEL_13;
+            }
+            v8 += 32;
+            LODWORD(v7) = v7 + 1;
+            --v24;
+          }
+          while ( v24 != 0 );
+          v11 = -1;
+          LODWORD(v7) = v23;
+        }
+        else
+        {
+          LODWORD(v7) = v7 + 1;
+        }
+      }
+    }
+    while ( v10 != v4 );
+  }
+  return sub_1015FD4BC(a1, 2);
+}
+
+
+========================================================================================================================
+FUNCTION 0x106B83504-0x106B8373C | USPImageTileView_SetTotalSize
+REQUESTED_EA=0x106B83504
+LABEL=USPImageTileView SetTotalSize implementation
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=__int64 __fastcall(__int64, _OWORD *)
+FUNCTION_COMMENT=[SPMAP-RE-NAME] CONFIRMED Evidence: Exact SetTotalSize target used by SPMapView setup and USPImageTileView registration.
+DIRECT_CALLERS=2
+  CALLER 0x106B82CB4 | at 0x106B82F74 | HYP_SPMapView_ConfigureTileView | BL USPImageTileView_SetTotalSize
+  CALLER 0x106B8400C | at 0x106B84020 | sub_106B8400C | B USPImageTileView_SetTotalSize
+SELECTED_DISASSEMBLY
+  0x106B83534  LDR W21, [X0,#0x280]
+  0x106B8353C  LDR X8, [X19,#0x278]
+  0x106B83584  B loc_106B83714
+  0x106B835B0  B loc_106B835E0
+  0x106B835E0  LDR X10, [X19,#0x258]
+  0x106B835E8  LDR X0, [X9,#0x18]
+  0x106B835F0  LDR D0, [X19,#0x2B8]
+  0x106B835F4  LDP D1, D2, [X9,#0x20]
+  0x106B835FC  LDR D3, [X19,#0x2C0]
+  0x106B83604  LDR D4, [X19,#0x2A8]
+  0x106B8360C  LDR D5, [X19,#0x2B0]
+  0x106B83610  LDR X1, [X19,#0x2C8]
+  0x106B83628  BL sub_1041EDA14
+  0x106B8362C  LDR W8, [X19,#0x280]
+  0x106B83634  LDR X9, [X19,#0x278]
+  0x106B836B4  B loc_106B83714
+  0x106B836CC  B loc_106B83714
+  0x106B83734  B sub_1015FD4BC
+  0x106B83738  B loc_106B83558
+DIRECT_CODE_TARGETS=3
+  TARGET 0x1015FD4BC | callsite=0x106B83734 | sub_1015FD4BC
+  TARGET 0x1041EDA14 | callsite=0x106B83628 | sub_1041EDA14
+  TARGET 0x106B83504 | callsite=0x106B83738 | USPImageTileView_SetTotalSize
+HEX-RAYS
+// [SPMAP-RE-NAME] CONFIRMED
+// Evidence: Exact SetTotalSize target used by SPMapView setup and USPImageTileView registration.
+__int64 __fastcall USPImageTileView_SetTotalSize(__int64 a1, _OWORD *a2)
+{
+  __int64 v3; // x20
+  int v4; // w21
+  int *v5; // x8
+  int v6; // w10
+  __int64 v7; // x23
+  int v8; // w22
+  __int64 v9; // x24
+  int v10; // w8
+  int v11; // w9
+  int v12; // w27
+  int v13; // w8
+  __int64 v14; // x0
+  __int64 v15; // x11
+  int v16; // w12
+  __int64 v17; // x12
+  int v18; // w9
+  int v19; // w9
+  bool v20; // cc
+  int v21; // w10
+  __int64 v22; // x9
+  int *v23; // x11
+  int v24; // t1
+  int v25; // w9
+  __int64 v26; // x9
+
+  *(_OWORD *)(a1 + 696) = *a2;
+  v3 = a1 + 616;
+  v4 = *(_DWORD *)(a1 + 640);
+  if ( v4 == 0 )
+    return sub_1015FD4BC(a1, 6);
+  v5 = *(int **)(a1 + 632);
+  if ( v5 == nullptr )
+    v5 = (int *)(a1 + 616);
+  v6 = *v5;
+  if ( *v5 != 0 )
+  {
+    LODWORD(v7) = 0;
+    v8 = 0;
+  }
+  else
+  {
+    v25 = v4 - 1;
+    if ( v4 < 1 )
+      v25 = v4 + 30;
+    if ( v4 < 33 )
+      return sub_1015FD4BC(a1, 6);
+    v26 = -(__int64)((v25 >> 5) & (unsigned int)~(v25 >> 31));
+    v8 = 32;
+    v7 = 1;
+    while ( 1 )
+    {
+      v6 = v5[v7];
+      if ( v6 != 0 )
+        break;
+      v8 += 32;
+      ++v7;
+      if ( v26 + v7 == 1 )
+        return sub_1015FD4BC(a1, 6);
+    }
+  }
+  v9 = v6 & (unsigned int)-v6;
+  v10 = v8 - __clz((2 * v9) | 1) + 62;
+  if ( v10 >= v4 )
+    v11 = *(_DWORD *)(a1 + 640);
+  else
+    v11 = v10;
+  if ( v11 != v4 )
+  {
+    v12 = -1;
+    v13 = *(_DWORD *)(a1 + 640);
+    do
+    {
+      while ( 1 )
+      {
+        while ( 1 )
+        {
+          v14 = *(_QWORD *)(*(_QWORD *)(a1 + 600) + 72LL * v11 + 24);
+          if ( v14 != 0 )
+          {
+            sub_1041EDA14(v14, *(_QWORD *)(a1 + 712));
+            v13 = *(_DWORD *)(a1 + 640);
+          }
+          v12 &= ~(_DWORD)v9;
+          v15 = *(_QWORD *)(a1 + 632) != 0 ? *(_QWORD *)(a1 + 632) : v3;
+          v16 = *(_DWORD *)(v15 + 4LL * (int)v7) & v12;
+          if ( v16 == 0 )
+            break;
+LABEL_14:
+          v9 = v16 & (unsigned int)-v16;
+          v11 = v8 - __clz((2 * v9) | 1) + 62;
+          if ( v11 >= v13 )
+            v11 = v13;
+          if ( v11 == v4 )
+            return sub_1015FD4BC(a1, 6);
+        }
+        v17 = (int)v7;
+        v18 = v13 - 1;
+        if ( v13 < 1 )
+          v18 = v13 + 30;
+        v19 = v18 >> 5;
+        v8 += 32;
+        v20 = (int)v7 < v19;
+        if ( (int)v7 > v19 )
+          v19 = v7;
+        if ( v20 )
+          break;
+        v11 = v13;
+        LODWORD(v7) = v7 + 1;
+        if ( v13 == v4 )
+          return sub_1015FD4BC(a1, 6);
+      }
+      v21 = v19 + 1;
+      LODWORD(v7) = v7 + 1;
+      v22 = v19 - v17;
+      v23 = (int *)(v15 + 4 * v17 + 4);
+      do
+      {
+        v24 = *v23++;
+        v16 = v24;
+        if ( v24 != 0 )
+        {
+          v12 = -1;
+          goto LABEL_14;
+        }
+        v8 += 32;
+        LODWORD(v7) = v7 + 1;
+        --v22;
+      }
+      while ( v22 != 0 );
+      v12 = -1;
+      v11 = v13;
+      LODWORD(v7) = v21;
+    }
+    while ( v13 != v4 );
+  }
+  return sub_1015FD4BC(a1, 6);
+}
+
+
+========================================================================================================================
+FUNCTION 0x106BB96BC-0x106BB98CC | HYP_GenericHashTable_FindOrInsertEntry
+REQUESTED_EA=0x106BB96BC
+LABEL=hash-based lookup/insert helper used by tile paths
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=__int64 __fastcall(__int64, unsigned __int64 **, __int64)
+FUNCTION_COMMENT=[SPMAP-RE-NAME] HYPOTHESIS Evidence: The body hashes a 64-bit key and performs bucket lookup/insertion; the exact container specialization and its role in the tile path remain unresolved.
+DIRECT_CALLERS=2
+  CALLER 0x106B82CB4 | at 0x106B830A0 | HYP_SPMapView_ConfigureTileView | BL HYP_GenericHashTable_FindOrInsertEntry
+  CALLER 0x106B8373C | at 0x106B839D4 | USPImageTileView_AddTile | BL HYP_GenericHashTable_FindOrInsertEntry
+SELECTED_DISASSEMBLY
+  0x106BB96DC  BL sub_106BB98CC
+  0x106BB96F4  LDR X9, [X10,#0x20]
+  0x106BB96F8  STR X9, [X1,#0x28]
+  0x106BB96FC  STUR Q1, [X1,#0x18]
+  0x106BB9700  STUR Q0, [X1,#8]
+  0x106BB9704  LDR X9, [X10,#0x30]
+  0x106BB9708  LDUR Q0, [X10,#0x28]
+  0x106BB970C  STR Q0, [X1,#0x30]
+  0x106BB9730  STR W9, [X20,#0x40]
+  0x106BB97C4  BL sub_106BB99E0
+  0x106BB97D0  LDR W9, [X19,#8]
+  0x106BB97D4  LDR W10, [X19,#0x34]
+  0x106BB9858  LDR W10, [X19,#0x48]
+  0x106BB986C  STR W9, [X19,#0x48]
+  0x106BB9874  BL sub_106BB9BB0
+  0x106BB9898  LDR X10, [X19,#0x40]
+  0x106BB98AC  STP W11, W9, [X20,#0x40]
+DIRECT_CODE_TARGETS=3
+  TARGET 0x106BB98CC | callsite=0x106BB96DC | sub_106BB98CC
+  TARGET 0x106BB99E0 | callsite=0x106BB97C4 | sub_106BB99E0
+  TARGET 0x106BB9BB0 | callsite=0x106BB9874 | sub_106BB9BB0
+HEX-RAYS
+// [SPMAP-RE-NAME] HYPOTHESIS
+// Evidence: The body hashes a 64-bit key and performs bucket lookup/insertion; the exact container specialization and its role in the tile path remain unresolved.
+__int64 __fastcall HYP_GenericHashTable_FindOrInsertEntry(__int64 a1, unsigned __int64 **a2, __int64 a3)
+{
+  unsigned int v6; // w0
+  unsigned __int64 *v7; // x1
+  unsigned __int64 *v8; // x20
+  unsigned __int64 *v9; // x10
+  unsigned __int64 v10; // x8
+  __int128 v11; // q0
+  __int128 v12; // q1
+  unsigned __int64 v13; // x9
+  unsigned int *v14; // x8
+  unsigned int v15; // w9
+  unsigned __int64 v16; // x9
+  int v17; // w8
+  unsigned int v18; // w10
+  int v19; // w8
+  unsigned int v20; // w10
+  int v21; // w8
+  unsigned int v22; // w22
+  unsigned int v23; // w8
+  unsigned int v24; // w11
+  unsigned int v25; // w10
+  char v26; // w12
+  char v27; // w10
+  int v28; // w10
+  int v29; // w9
+  int v30; // w10
+  int v32; // w9
+  __int64 v33; // x10
+  unsigned int v34; // [xsp+Ch] [xbp-24h] BYREF
+
+  v6 = sub_106BB98CC();
+  v8 = v7;
+  v9 = a2[1];
+  v10 = **a2;
+  *v7 = v10;
+  v11 = *(_OWORD *)v9;
+  v12 = *((_OWORD *)v9 + 1);
+  v7[5] = v9[4];
+  *(_OWORD *)(v7 + 3) = v12;
+  *(_OWORD *)(v7 + 1) = v11;
+  v13 = v9[6];
+  *((_OWORD *)v7 + 3) = *(_OWORD *)(v9 + 5);
+  if ( v13 != 0 )
+  {
+    v14 = (unsigned int *)(v13 + 8);
+    do
+      v15 = __ldxr(v14);
+    while ( __stxr(v15 + 1, v14) != 0 );
+    v10 = *v7;
+  }
+  *((_DWORD *)v7 + 16) = -1;
+  v34 = v6;
+  v16 = HIDWORD(v10);
+  v17 = (v10 - HIDWORD(v10)) ^ (v10 >> 45);
+  v18 = (-1640531527 - v16 - v17) ^ (v17 << 8);
+  LODWORD(v16) = (v16 - v17 - v18) ^ (v18 >> 13);
+  v19 = (v17 - v18 - v16) ^ ((unsigned int)v16 >> 12);
+  v20 = (v18 - v16 - v19) ^ (v19 << 16);
+  LODWORD(v16) = (v16 - v19 - v20) ^ (v20 >> 5);
+  v21 = (v19 - v20 - v16) ^ ((unsigned int)v16 >> 3);
+  v22 = (v16 - v21 - ((v20 - v16 - v21) ^ (v21 << 10))) ^ (((v20 - (unsigned int)v16 - v21) ^ (v21 << 10)) >> 15);
+  if ( (sub_106BB99E0(a1, v22, v7, &v34, a3) & 1) != 0 )
+    return v34;
+  v23 = v34;
+  v24 = *(_DWORD *)(a1 + 8) - *(_DWORD *)(a1 + 52);
+  v25 = (v24 >> 1) + 7;
+  if ( v24 <= 0x1FFF1 )
+  {
+    v26 = 0;
+  }
+  else
+  {
+    v25 >>= 16;
+    v26 = 16;
+  }
+  if ( v25 > 0xFF )
+  {
+    v25 >>= 8;
+    v26 |= 8u;
+  }
+  if ( v25 > 0xF )
+  {
+    v25 >>= 4;
+    v26 |= 4u;
+  }
+  if ( v25 > 3 )
+  {
+    v25 >>= 2;
+    v26 |= 2u;
+  }
+  if ( v25 <= 1 )
+    v27 = v26;
+  else
+    v27 = v26 + 1;
+  v28 = 1 << (v27 + 1);
+  if ( v24 >= 4 )
+    v29 = v28;
+  else
+    v29 = 1;
+  v30 = *(_DWORD *)(a1 + 72);
+  if ( (int)v24 >= 1 && v30 < v29 )
+  {
+    *(_DWORD *)(a1 + 72) = v29;
+    sub_106BB9BB0(a1);
+    return v34;
+  }
+  v32 = (v30 - 1) & v22;
+  v33 = *(_QWORD *)(a1 + 64);
+  if ( v33 == 0 )
+    v33 = a1 + 56;
+  *((_DWORD *)v8 + 16) = *(_DWORD *)(v33 + 4LL * v32);
+  *((_DWORD *)v8 + 17) = v32;
+  *(_DWORD *)(v33 + 4LL * v32) = v23;
+  return v34;
+}
+
+
+========================================================================================================================
+FUNCTION 0x10615D2DC-0x10615D320 | SPMapTile_InitializeDescriptor
+REQUESTED_EA=0x10615D2DC
+LABEL=MapTile reflected descriptor initialization
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=__int64()
+FUNCTION_COMMENT=[SPMAP-RE-NAME] CONFIRMED Evidence: Initializes the MapTile reflected descriptor through sub_10141DE24 and qword_10D426160.
+DIRECT_CALLERS=0
+SELECTED_DISASSEMBLY
+  0x10615D30C  BL sub_10141DE24
+DIRECT_CODE_TARGETS=1
+  TARGET 0x10141DE24 | callsite=0x10615D30C | sub_10141DE24
+HEX-RAYS
+// [SPMAP-RE-NAME] CONFIRMED
+// Evidence: Initializes the MapTile reflected descriptor through sub_10141DE24 and qword_10D426160.
+__int64 SPMapTile_InitializeDescriptor()
+{
+  __int64 result; // x0
+
+  result = qword_10D426160;
+  if ( qword_10D426160 == 0 )
+  {
+    sub_10141DE24((__int64)&qword_10D426160, (__int64)&off_10C4ABA20);
+    return qword_10D426160;
+  }
+  return result;
+}
+
+
+========================================================================================================================
+FUNCTION 0x10615D574-0x10615D5C4 | SPMapTile_RegisterDescriptor
+REQUESTED_EA=0x10615D574
+LABEL=MapTile reflected type registration
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=__int64()
+FUNCTION_COMMENT=[SPMAP-RE-NAME] CONFIRMED Evidence: Registers reflected type MapTile in /Script/SPGameFramework.
+DIRECT_CALLERS=0
+SELECTED_DISASSEMBLY
+  0x10615D598  BL SPGameFramework_GetPackageDescriptor
+  0x10615D5B0  BL sub_10140D0D8
+DIRECT_CODE_TARGETS=2
+  TARGET 0x10140D0D8 | callsite=0x10615D5B0 | sub_10140D0D8
+  TARGET 0x10607FD14 | callsite=0x10615D598 | SPGameFramework_GetPackageDescriptor
+HEX-RAYS
+// [SPMAP-RE-NAME] CONFIRMED
+// Evidence: Registers reflected type MapTile in /Script/SPGameFramework.
+__int64 SPMapTile_RegisterDescriptor()
+{
+  __int64 result; // x0
+  __int64 PackageDescriptor; // x0
+
+  result = qword_10D426168;
+  if ( qword_10D426168 == 0 )
+  {
+    PackageDescriptor = SPGameFramework_GetPackageDescriptor();
+    result = sub_10140D0D8(SPMapTile_InitializeDescriptor, PackageDescriptor, L"MapTile");
+    qword_10D426168 = result;
+  }
+  return result;
+}
+
+
+========================================================================================================================
+FUNCTION 0x1041E5AA0-0x1041E5D3C | sub_1041E5AA0
+REQUESTED_EA=0x1041E5AA0
+LABEL=operation dispatcher called when an existing/new layout record changes
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=__int64 __fastcall(_QWORD)
+DIRECT_CALLERS=1
+  CALLER 0x1041E5EB8 | at 0x1041E6004 | HYP_LayoutUpdate_UpsertFloatRecord | B sub_1041E5AA0
+SELECTED_DISASSEMBLY
+  0x1041E5B20  LDR X8, [X8,#0x320]
+  0x1041E5B2C  BLR X8
+  0x1041E5B34  LDRB W8, [X0,#0x208]
+  0x1041E5B48  LDR X8, [X8,#0x3A8]
+  0x1041E5B54  BLR X8
+  0x1041E5B5C  BL sub_103F43BC0
+  0x1041E5B64  LDR X8, [X8,#0x1F8]
+  0x1041E5B68  BLR X8
+  0x1041E5B6C  LDR X8, [X20,#0x318]
+  0x1041E5B80  BL sub_100FF17D8
+  0x1041E5B88  BL sub_101A3C28C
+  0x1041E5BB8  BL sub_1041F5B70
+  0x1041E5BC8  BL sub_104200974
+  0x1041E5C04  BL sub_100FEE4B8
+  0x1041E5C24  BL sub_100FEB818
+  0x1041E5C30  STUR Q0, [X0,#8]
+  0x1041E5C34  STUR Q1, [X0,#0x18]
+  0x1041E5C44  STR X8, [X0,#0x28]
+  0x1041E5C7C  BL sub_101A3C6DC
+  0x1041E5C9C  LDR X8, [X8,#0x10]
+  0x1041E5CA0  BLR X8
+  0x1041E5CA4  B loc_1041E5BCC
+  0x1041E5CB4  BL sub_1041F5E54
+  0x1041E5CC4  STP Q0, Q1, [X0,#0x50]
+  0x1041E5CCC  STR X8, [X0,#0x70]
+  0x1041E5CD4  LDR X19, [X0,#0x80]
+  0x1041E5D00  BL sub_1041F6374
+  0x1041E5D1C  BL sub_100F63E14
+  0x1041E5D20  B loc_1041E5BCC
+  0x1041E5D28  BL sub_1041F6374
+  0x1041E5D2C  B loc_1041E5BCC
+  0x1041E5D30  BL sub_109F2C788
+  0x1041E5D34  B loc_1041E5AD8
+  0x1041E5D38  BL ___stack_chk_fail
+DIRECT_CODE_TARGETS=14
+  TARGET 0x100F63E14 | callsite=0x1041E5D1C | sub_100F63E14
+  TARGET 0x100FEB818 | callsite=0x1041E5C24 | sub_100FEB818
+  TARGET 0x100FEE4B8 | callsite=0x1041E5C04 | sub_100FEE4B8
+  TARGET 0x100FF17D8 | callsite=0x1041E5B80 | sub_100FF17D8
+  TARGET 0x101A3C28C | callsite=0x1041E5B88 | sub_101A3C28C
+  TARGET 0x101A3C6DC | callsite=0x1041E5C7C | sub_101A3C6DC
+  TARGET 0x103F43BC0 | callsite=0x1041E5B5C | sub_103F43BC0
+  TARGET 0x1041E5AA0 | callsite=0x1041E5D34 | sub_1041E5AA0
+  TARGET 0x1041F5B70 | callsite=0x1041E5BB8 | sub_1041F5B70
+  TARGET 0x1041F5E54 | callsite=0x1041E5CB4 | sub_1041F5E54
+  TARGET 0x1041F6374 | callsite=0x1041E5D28 | sub_1041F6374
+  TARGET 0x104200974 | callsite=0x1041E5BC8 | sub_104200974
+  TARGET 0x109F2C788 | callsite=0x1041E5D30 | sub_109F2C788
+  TARGET 0x109FDD074 | callsite=0x1041E5D38 | ___stack_chk_fail
+HEX-RAYS
+__int64 __fastcall sub_1041E5AA0(__int64 result, _OWORD *a2)
+{
+  unsigned int *v3; // x20
+  unsigned __int8 v4; // w8
+  unsigned int *v5; // x8
+  unsigned int v6; // w9
+  __int64 v7; // x0
+  __int64 v8; // x0
+  __int64 v9; // x0
+  __int64 v10; // x1
+  __int64 v11; // x19
+  __int64 *v12; // x0
+  __int64 *v13; // x0
+  __int64 (__fastcall *v14)(); // x0
+  __int64 v15; // x19
+  unsigned int *v16; // x20
+  unsigned int v17; // w8
+  unsigned int v18; // w8
+  unsigned int v19; // w8
+  _BYTE v20[40]; // [xsp+8h] [xbp-88h] BYREF
+  __int64 (__fastcall *v21)(); // [xsp+30h] [xbp-60h] BYREF
+  unsigned __int64 v22; // [xsp+38h] [xbp-58h]
+  __int64 *v23; // [xsp+40h] [xbp-50h]
+  __int64 v24; // [xsp+50h] [xbp-40h] BYREF
+
+  v3 = (unsigned int *)result;
+  v4 = atomic_load((unsigned __int8 *)&byte_10D0A3E40);
+  if ( (v4 & 1) == 0 )
+    result = sub_109F2C788();
+  if ( ((unsigned __int8)byte_10D501209 & (unsigned __int8)~byte_10D501218 & 1) == 0 && (byte_10D06B8D8 & 1) == 0 )
+  {
+    v5 = v3 + 224;
+    do
+      v6 = __ldaxr(v5);
+    while ( __stlxr(v6 | 2, v5) != 0 );
+    v21 = nullptr;
+    v22 = 0;
+    v7 = (*(__int64 (__fastcall **)(unsigned int *, __int64 (__fastcall **)()))(*(_QWORD *)v3 + 800LL))(v3, &v21);
+    if ( v7 != 0 && (unsigned int)*(unsigned __int8 *)(v7 + 520) - 6 <= 0xFFFFFFFD )
+    {
+      v7 = (*(__int64 (__fastcall **)(unsigned int *, __int64))(*(_QWORD *)v3 + 936LL))(v3, 25);
+      if ( (v7 & 1) == 0 )
+      {
+        v8 = sub_103F43BC0();
+        v7 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v8 + 504LL))(v8);
+      }
+    }
+    *(_QWORD *)v20 = *((_QWORD *)v3 + 99);
+    *(_OWORD *)&v20[8] = *a2;
+    *(_OWORD *)&v20[24] = a2[1];
+    v9 = sub_100FF17D8(v7);
+    if ( (_DWORD)v9 != 0 || (byte_10D540290 & 1) == 0 && (sub_100FEE4B8(v9, v10) & 1) != 0 )
+    {
+      v11 = sub_101A3C28C();
+      v21 = (__int64 (__fastcall *)())*(unsigned int *)&v20[8];
+      v22 = __PAIR64__(*(unsigned int *)&v20[20], *(unsigned int *)&v20[12]);
+      LOBYTE(v23) = v20[16];
+      sub_1041F5B70(*(_QWORD *)v20, &v21, &v20[24]);
+      return sub_104200974(*(_QWORD *)v20, v11, 0);
+    }
+    else if ( dword_10D540318 != 0 )
+    {
+      v12 = (__int64 *)sub_100FEB818(48, 8);
+      qmemcpy(v12 + 1, v20, 40);
+      *v12 = (__int64)off_10BC432F8;
+      v23 = v12;
+      v21 = sub_1041F6020;
+      result = sub_101A3C6DC(&dword_10D540340, L"SetMIParameterValue", &unk_10D0B9680, &v21);
+      if ( v21 != nullptr )
+      {
+        if ( v23 != nullptr )
+          v13 = v23;
+        else
+          v13 = &v24;
+        return (*(__int64 (__fastcall **)(__int64 *))(*v13 + 16))(v13);
+      }
+    }
+    else
+    {
+      sub_1041F5E54(&v21, 0, 255);
+      v14 = v21;
+      qmemcpy((char *)v21 + 80, v20, 40);
+      v15 = *((_QWORD *)v14 + 16);
+      if ( v15 != 0 )
+      {
+        v16 = (unsigned int *)(v15 + 56);
+        do
+          v17 = __ldaxr(v16);
+        while ( __stlxr(v17 + 1, v16) != 0 );
+        result = sub_1041F6374();
+        do
+        {
+          v18 = __ldaxr(v16);
+          v19 = v18 - 1;
+        }
+        while ( __stlxr(v19, v16) != 0 );
+        if ( v19 == 0 )
+          return sub_100F63E14(v15);
+      }
+      else
+      {
+        return sub_1041F6374();
+      }
+    }
+  }
+  return result;
+}
+
+
+========================================================================================================================
+FUNCTION 0x1041F69E8-0x1041F6A94 | sub_1041F69E8
+REQUESTED_EA=0x1041F69E8
+LABEL=dynamic record-array growth helper called by the layout record updater
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=__int64 __fastcall(_QWORD, _QWORD)
+DIRECT_CALLERS=3
+  CALLER 0x1041DEF38 | at 0x1041DF1D0 | sub_1041DEF38 | BL sub_1041F69E8
+  CALLER 0x1041E5EB8 | at 0x1041E5FAC | HYP_LayoutUpdate_UpsertFloatRecord | BL sub_1041F69E8
+  CALLER 0x1041E9524 | at 0x1041E9B20 | sub_1041E9524 | BL sub_1041F69E8
+SELECTED_DISASSEMBLY
+  0x1041F69F8  LDR W8, [X0,#8]
+  0x1041F6A0C  LDR W9, [X0,#0xC]
+  0x1041F6A48  BL sub_100FF3DD4
+  0x1041F6A68  STR W2, [X20,#0xC]
+  0x1041F6A88  B sub_100F8330C
+  0x1041F6A90  BL sub_100F83470
+DIRECT_CODE_TARGETS=3
+  TARGET 0x100F8330C | callsite=0x1041F6A88 | sub_100F8330C
+  TARGET 0x100F83470 | callsite=0x1041F6A90 | sub_100F83470
+  TARGET 0x100FF3DD4 | callsite=0x1041F6A48 | sub_100FF3DD4
+HEX-RAYS
+__int64 __fastcall sub_1041F69E8(__int64 a1, __int64 a2)
+{
+  unsigned __int64 v2; // x8
+  __int64 v4; // x21
+  unsigned __int64 v6; // x8
+  int v7; // w2
+
+  LODWORD(v2) = *(_DWORD *)(a1 + 8);
+  if ( (int)v2 < (int)a2 )
+    sub_100F83470(*(unsigned int *)(a1 + 8));
+  v4 = (int)v2;
+  if ( (unsigned int)v2 <= 4 )
+    LODWORD(v2) = 4;
+  v2 = (int)v2;
+  if ( *(_DWORD *)(a1 + 12) != 0 )
+    v2 = v4 + ((unsigned __int64)(3 * v4) >> 3) + 16;
+  v6 = sub_100FF3DD4(48 * v2, 4) / 0x30uLL;
+  if ( (int)v4 <= (int)v6 )
+    v7 = v6;
+  else
+    v7 = 0x7FFFFFFF;
+  *(_DWORD *)(a1 + 12) = v7;
+  return sub_100F8330C(a1, a2);
+}
+
+
+========================================================================================================================
+FUNCTION 0x1041EAE2C-0x1041EB048 | sub_1041EAE2C
+REQUESTED_EA=0x1041EAE2C
+LABEL=first alternate caller of the four-float record updater
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=<no type info>
+DIRECT_CALLERS=2
+  CALLER 0x102C8D330 | at 0x102C8D494 | sub_102C8D330 | BL sub_1041EAE2C
+  CALLER 0x1041EADAC | at 0x1041EAE18 | sub_1041EADAC | BL sub_1041EAE2C
+SELECTED_DISASSEMBLY
+  0x1041EAE58  LDRSW X8, [X1,#0x270]
+  0x1041EAE60  LDR X21, [X20,#0x268]
+  0x1041EAE78  B loc_1041EAE88
+  0x1041EAE8C  LDR S8, [X21,#0x10]
+  0x1041EAEA4  STUR Q0, [X23,#8]
+  0x1041EAEA8  STUR Q0, [X23,#0x18]
+  0x1041EAEAC  STUR XZR, [X23,#0x28]
+  0x1041EAEB8  BL sub_100F84AF0
+  0x1041EAEBC  STUR XZR, [X23,#0x50]
+  0x1041EAEC4  STP Q0, Q0, [X23,#0x30]
+  0x1041EAED0  BL sub_100F84AF0
+  0x1041EAEE0  BL sub_1041E5D3C
+  0x1041EAEEC  BL __ZdlPv_0; operator delete(void *)
+  0x1041EAEF8  BL __ZdlPv_0; operator delete(void *)
+  0x1041EAEFC  B loc_1041EAE7C
+  0x1041EAF00  LDRSW X8, [X20,#0x280]
+  0x1041EAF08  LDR X21, [X20,#0x278]
+  0x1041EAF20  LDP S0, S1, [X21,#0x10]
+  0x1041EAF24  LDP S2, S3, [X21,#0x18]
+  0x1041EAF3C  BL HYP_LayoutUpdate_UpsertFloatRecord
+  0x1041EAF4C  LDRSW X8, [X20,#0x290]
+  0x1041EAF54  LDR X21, [X20,#0x288]
+  0x1041EAF68  LDP D0, D1, [X21,#0x10]
+  0x1041EAF6C  LDP D2, D3, [X21,#0x20]
+  0x1041EAF84  BL sub_1041E6008
+  0x1041EAF94  LDRSW X8, [X20,#0x2A0]
+  0x1041EAF9C  LDR X21, [X20,#0x298]
+  0x1041EAFB4  LDR X2, [X21,#0x10]
+  0x1041EAFCC  BL sub_1041ED68C
+  0x1041EAFDC  LDRSW X8, [X20,#0x2D0]
+  0x1041EAFE4  LDR X20, [X20,#0x2C8]
+  0x1041EB008  LDR X2, [X20,#0x10]
+  0x1041EB00C  LDR W3, [X20,#0x18]
+  0x1041EB018  BL sub_1041E62E4
+DIRECT_CODE_TARGETS=8
+  TARGET 0x100F84AF0 | callsite=0x1041EAED0 | sub_100F84AF0
+  TARGET 0x100FEB898 | callsite=0x1041EAEF8 | __ZdlPv_0
+  TARGET 0x1041E5D3C | callsite=0x1041EAEE0 | sub_1041E5D3C
+  TARGET 0x1041E5EB8 | callsite=0x1041EAF3C | HYP_LayoutUpdate_UpsertFloatRecord
+  TARGET 0x1041E6008 | callsite=0x1041EAF84 | sub_1041E6008
+  TARGET 0x1041E62E4 | callsite=0x1041EB018 | sub_1041E62E4
+  TARGET 0x1041EAE2C | callsite=0x1041EAEFC | sub_1041EAE2C
+  TARGET 0x1041ED68C | callsite=0x1041EAFCC | sub_1041ED68C
+HEX-RAYS
+void __fastcall sub_1041EAE2C(__int64 a1, __int64 a2)
+{
+  __n128 v2; // q8
+  int v5; // w8
+  __int64 *v6; // x21
+  __int64 *v7; // x22
+  int v8; // w8
+  __int64 v9; // x21
+  __int64 v10; // x22
+  float v11; // s0
+  float v12; // s1
+  float v13; // s2
+  float v14; // s3
+  __int64 v15; // x8
+  __int64 *v16; // x21
+  __int64 *v17; // x22
+  double v18; // d0
+  double v19; // d1
+  double v20; // d2
+  double v21; // d3
+  int v22; // w8
+  __int64 *v23; // x21
+  __int64 *v24; // x22
+  __int64 v25; // x2
+  int v26; // w8
+  __int64 v27; // x20
+  __int64 v28; // x21
+  __int64 v29[3]; // [xsp+8h] [xbp-B8h] BYREF
+  __int128 v30; // [xsp+20h] [xbp-A0h] BYREF
+  __int64 v31; // [xsp+30h] [xbp-90h]
+  __int128 v32; // [xsp+38h] [xbp-88h]
+  __int128 v33; // [xsp+48h] [xbp-78h] BYREF
+  __int64 v34; // [xsp+58h] [xbp-68h]
+  __int64 v35; // [xsp+60h] [xbp-60h] BYREF
+  char v36; // [xsp+68h] [xbp-58h]
+  int v37; // [xsp+6Ch] [xbp-54h]
+
+  if ( a2 != 0 )
+  {
+    v5 = *(_DWORD *)(a2 + 624);
+    if ( v5 != 0 )
+    {
+      v6 = *(__int64 **)(a2 + 616);
+      v7 = (__int64 *)((char *)v6 + 36 * v5);
+      do
+      {
+        v2.n128_u32[0] = *((_DWORD *)v6 + 4);
+        v35 = *v6;
+        v36 = 2;
+        v37 = -1;
+        LOBYTE(v29[0]) = 0;
+        *(_OWORD *)&v29[1] = 0u;
+        v30 = 0u;
+        v31 = 0;
+        sub_100F84AF0((char *)&v30 + 8, 0);
+        v34 = 0;
+        v32 = 0u;
+        v33 = 0u;
+        sub_100F84AF0((char *)&v33 + 8, 0);
+        sub_1041E5D3C(a1, &v35, v2);
+        if ( *((_QWORD *)&v33 + 1) != 0 )
+          operator delete(*((void **)&v33 + 1));
+        if ( *((_QWORD *)&v30 + 1) != 0 )
+          operator delete(*((void **)&v30 + 1));
+        v6 = (__int64 *)((char *)v6 + 36);
+      }
+      while ( v6 != v7 );
+    }
+    v8 = *(_DWORD *)(a2 + 640);
+    if ( v8 != 0 )
+    {
+      v9 = *(_QWORD *)(a2 + 632);
+      v10 = v9 + 48LL * v8;
+      do
+      {
+        v11 = *(float *)(v9 + 16);
+        v12 = *(float *)(v9 + 20);
+        v13 = *(float *)(v9 + 24);
+        v14 = *(float *)(v9 + 28);
+        v29[0] = *(_QWORD *)v9;
+        LOBYTE(v29[1]) = 2;
+        HIDWORD(v29[1]) = -1;
+        HYP_LayoutUpdate_UpsertFloatRecord(a1, v29, v11, v12, v13, v14);
+        v9 += 48;
+      }
+      while ( v9 != v10 );
+    }
+    v15 = *(int *)(a2 + 656);
+    if ( (_DWORD)v15 != 0 )
+    {
+      v16 = *(__int64 **)(a2 + 648);
+      v17 = &v16[8 * v15];
+      do
+      {
+        v18 = *((double *)v16 + 2);
+        v19 = *((double *)v16 + 3);
+        v20 = *((double *)v16 + 4);
+        v21 = *((double *)v16 + 5);
+        v29[0] = *v16;
+        LOBYTE(v29[1]) = 2;
+        HIDWORD(v29[1]) = -1;
+        sub_1041E6008(a1, v29, v18, v19, v20, v21);
+        v16 += 8;
+      }
+      while ( v16 != v17 );
+    }
+    v22 = *(_DWORD *)(a2 + 672);
+    if ( v22 != 0 )
+    {
+      v23 = *(__int64 **)(a2 + 664);
+      v24 = &v23[5 * v22];
+      do
+      {
+        v25 = v23[2];
+        v29[0] = *v23;
+        LOBYTE(v29[1]) = 2;
+        HIDWORD(v29[1]) = -1;
+        sub_1041ED68C(a1, v29, v25);
+        v23 += 5;
+      }
+      while ( v23 != v24 );
+    }
+    v26 = *(_DWORD *)(a2 + 720);
+    if ( v26 != 0 )
+    {
+      v27 = *(_QWORD *)(a2 + 712);
+      v28 = v27 + 48LL * v26;
+      do
+      {
+        v29[0] = *(_QWORD *)v27;
+        LOBYTE(v29[1]) = 2;
+        HIDWORD(v29[1]) = -1;
+        sub_1041E62E4(a1, v29, *(_QWORD *)(v27 + 16), *(unsigned int *)(v27 + 24));
+        v27 += 48;
+      }
+      while ( v27 != v28 );
+    }
+  }
+}
+
+
+========================================================================================================================
+FUNCTION 0x1041EC188-0x1041EC918 | sub_1041EC188
+REQUESTED_EA=0x1041EC188
+LABEL=second alternate caller of the four-float record updater
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=<no type info>
+DIRECT_CALLERS=2
+  CALLER 0x1041AF8A0 | at 0x1041AF954 | sub_1041AF8A0 | BL sub_1041EC188
+  CALLER 0x1041EC074 | at 0x1041EC174 | sub_1041EC074 | BL sub_1041EC188
+SELECTED_DISASSEMBLY
+  0x1041EC1CC  LDR X8, [X8,#0x310]
+  0x1041EC1D0  BLR X8
+  0x1041EC1DC  LDR X8, [X8,#0x310]
+  0x1041EC1E4  BLR X8
+  0x1041EC200  BL sub_1041EEC6C
+  0x1041EC20C  BL sub_1041EEC6C
+  0x1041EC244  B loc_1041EC258
+  0x1041EC264  LDR W8, [X24,#0x270]
+  0x1041EC270  LDR X19, [X24,#0x268]
+  0x1041EC274  B loc_1041EC284
+  0x1041EC290  LDR W9, [X19,#0xC]
+  0x1041EC29C  LDRB W9, [X19,#8]
+  0x1041EC2AC  LDR X24, [X24,#0x1F0]
+  0x1041EC328  BL sub_1012849E4
+  0x1041EC330  LDR X9, [X24,#0x10]
+  0x1041EC334  LDRSW X10, [X8,#0x38]
+  0x1041EC338  LDR W11, [X9,#0x38]
+  0x1041EC348  LDR X9, [X9,#0x30]
+  0x1041EC360  LDR W8, [X24,#0x270]
+  0x1041EC36C  LDR X27, [X24,#0x268]
+  0x1041EC370  B loc_1041EC380
+  0x1041EC38C  LDR W9, [X27,#0xC]
+  0x1041EC398  LDRB W9, [X27,#8]
+  0x1041EC3A8  LDR X24, [X24,#0x1F0]
+  0x1041EC424  BL sub_1012849E4
+  0x1041EC42C  LDR X9, [X24,#0x10]
+  0x1041EC430  LDRSW X10, [X8,#0x38]
+  0x1041EC434  LDR W11, [X9,#0x38]
+  0x1041EC444  LDR X9, [X9,#0x30]
+  0x1041EC498  LDR X8, [X8,#0x440]
+  0x1041EC4AC  BLR X8
+  0x1041EC4C0  LDR S0, [X19,#0x10]
+  0x1041EC4CC  B loc_1041EC4E0
+  0x1041EC4DC  LDR S1, [X27,#0x10]
+  0x1041EC50C  STUR Q0, [X21,#8]
+  0x1041EC510  STUR Q0, [X21,#0x18]
+  0x1041EC514  STUR XZR, [X21,#0x28]
+  0x1041EC520  BL sub_100F84AF0
+  0x1041EC524  STUR XZR, [X21,#0x50]
+  0x1041EC52C  STP Q0, Q0, [X21,#0x30]
+  0x1041EC538  BL sub_100F84AF0
+  0x1041EC548  BL sub_1041E5D3C
+  0x1041EC554  BL __ZdlPv_0; operator delete(void *)
+  0x1041EC560  BL __ZdlPv_0; operator delete(void *)
+  0x1041EC564  B loc_1041EC248
+  0x1041EC56C  LDR S0, [X19,#0x10]
+  0x1041EC570  B loc_1041EC4DC
+  0x1041EC57C  B loc_1041EC464
+  0x1041EC594  BL sub_10109456C
+  0x1041EC5A0  BL sub_1041EEEA8
+  0x1041EC5AC  BL sub_1041EEEA8
+  0x1041EC5D8  B loc_1041EC634
+  0x1041EC5E0  LDR Q0, [X19,#0x10]
+  0x1041EC5E4  LDR Q1, [X27,#0x10]
+  0x1041EC620  BL HYP_LayoutUpdate_UpsertFloatRecord
+  0x1041EC640  LDR W8, [X21,#0x280]
+  0x1041EC64C  LDR X19, [X21,#0x278]
+  0x1041EC650  B loc_1041EC660
+  0x1041EC66C  LDR W9, [X19,#0xC]
+  0x1041EC678  LDRB W9, [X19,#8]
+  0x1041EC688  LDR X21, [X21,#0x1F0]
+  0x1041EC700  BL sub_1012849E4
+  0x1041EC708  LDR X9, [X21,#0x10]
+  0x1041EC70C  LDRSW X10, [X8,#0x38]
+  0x1041EC710  LDR W11, [X9,#0x38]
+  0x1041EC720  LDR X9, [X9,#0x30]
+  0x1041EC738  LDR W8, [X21,#0x280]
+  0x1041EC744  LDR X27, [X21,#0x278]
+  0x1041EC748  B loc_1041EC758
+  0x1041EC764  LDR W9, [X27,#0xC]
+  0x1041EC770  LDRB W9, [X27,#8]
+  0x1041EC780  LDR X21, [X21,#0x1F0]
+  0x1041EC7F8  BL sub_1012849E4
+  0x1041EC800  LDR X9, [X21,#0x10]
+  0x1041EC804  LDRSW X10, [X8,#0x38]
+  0x1041EC808  LDR W11, [X9,#0x38]
+  0x1041EC818  LDR X9, [X9,#0x30]
+  0x1041EC874  LDR X8, [X8,#0x440]
+  0x1041EC888  BLR X8
+  0x1041EC8A4  LDR Q0, [X19,#0x10]
+  0x1041EC8B8  B loc_1041EC5E8
+  0x1041EC8D0  B loc_1041EC5E8
+  0x1041EC8E4  B loc_1041EC840
+  0x1041EC8F0  BL __ZdlPv_0; operator delete(void *)
+DIRECT_CODE_TARGETS=9
+  TARGET 0x100F84AF0 | callsite=0x1041EC538 | sub_100F84AF0
+  TARGET 0x100FEB898 | callsite=0x1041EC8F0 | __ZdlPv_0
+  TARGET 0x10109456C | callsite=0x1041EC594 | sub_10109456C
+  TARGET 0x1012849E4 | callsite=0x1041EC7F8 | sub_1012849E4
+  TARGET 0x1041E5D3C | callsite=0x1041EC548 | sub_1041E5D3C
+  TARGET 0x1041E5EB8 | callsite=0x1041EC620 | HYP_LayoutUpdate_UpsertFloatRecord
+  TARGET 0x1041EC188 | callsite=0x1041EC8E4 | sub_1041EC188
+  TARGET 0x1041EEC6C | callsite=0x1041EC20C | sub_1041EEC6C
+  TARGET 0x1041EEEA8 | callsite=0x1041EC5AC | sub_1041EEEA8
+HEX-RAYS
+void __fastcall sub_1041EC188(__int64 a1, __int64 a2, __int64 a3, float a4)
+{
+  __n128 v4; // q8
+  __int64 v5; // x25
+  __int64 v6; // x19
+  __int64 v7; // x28
+  __int64 v8; // x22
+  __int64 v9; // x24
+  __int64 v10; // x8
+  __int64 v11; // x19
+  __int64 v12; // x8
+  __int64 v13; // x9
+  __int64 v14; // x10
+  __int64 v15; // x24
+  __int64 v16; // x8
+  __int64 v17; // x27
+  __int64 v18; // x8
+  __int64 v19; // x9
+  __int64 v20; // x10
+  int v21; // w24
+  char v22; // w25
+  float v23; // s1
+  float v24; // s0
+  __int64 v25; // x28
+  const char *v26; // x24
+  const __int16 *v27; // x25
+  float32x4_t v28; // q0
+  float32x4_t v29; // q1
+  float32x4_t v30; // q0
+  __int64 v31; // x22
+  __int64 v32; // x21
+  __int64 v33; // x8
+  float32x4_t *v34; // x19
+  __int64 v35; // x8
+  __int64 v36; // x9
+  __int64 v37; // x10
+  __int64 v38; // x21
+  __int64 v39; // x8
+  float32x4_t *v40; // x27
+  __int64 v41; // x8
+  __int64 v42; // x9
+  __int64 v43; // x10
+  const __int16 *v44; // x26
+  const char *v45; // x25
+  int v46; // w21
+  char v47; // w24
+  unsigned int v48; // w8
+  __int64 v49; // [xsp+38h] [xbp-128h]
+  __int64 v50; // [xsp+38h] [xbp-128h]
+  __int64 v51; // [xsp+40h] [xbp-120h]
+  __int64 v54; // [xsp+68h] [xbp-F8h]
+  __int64 v56; // [xsp+78h] [xbp-E8h] BYREF
+  int v57; // [xsp+80h] [xbp-E0h]
+  int v58; // [xsp+84h] [xbp-DCh]
+  char v59; // [xsp+88h] [xbp-D8h]
+  void *v60; // [xsp+90h] [xbp-D0h] BYREF
+  __int64 v61; // [xsp+98h] [xbp-C8h]
+  _BYTE v62[24]; // [xsp+A0h] [xbp-C0h] BYREF
+  __int128 v63; // [xsp+B8h] [xbp-A8h] BYREF
+  __int64 v64; // [xsp+C8h] [xbp-98h]
+  __int128 v65; // [xsp+D0h] [xbp-90h]
+  __int128 v66; // [xsp+E0h] [xbp-80h] BYREF
+  __int64 v67; // [xsp+F0h] [xbp-70h]
+
+  if ( a2 == 0 )
+    return;
+  v5 = a3;
+  if ( a3 == 0 )
+    return;
+  v6 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a2 + 784LL))(a2);
+  if ( v6 != (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v5 + 784LL))(v5) )
+    return;
+  v51 = v6;
+  v60 = nullptr;
+  v61 = 0;
+  sub_1041EEC6C(a2, &v60);
+  sub_1041EEC6C(v5, &v60);
+  v49 = (unsigned int)v61;
+  v54 = v5;
+  if ( (int)v61 >= 1 )
+  {
+    v7 = 0;
+    do
+    {
+      v8 = *((_QWORD *)v60 + v7);
+      v9 = a2;
+      while ( 1 )
+      {
+        v10 = *(unsigned int *)(v9 + 624);
+        if ( (int)v10 >= 1 )
+        {
+          v11 = *(_QWORD *)(v9 + 616);
+          while ( *(_QWORD *)v11 != v8 || *(_DWORD *)(v11 + 12) != -1 || *(_BYTE *)(v11 + 8) != 2 )
+          {
+            v11 += 36;
+            if ( --v10 == 0 )
+              goto LABEL_15;
+          }
+          if ( v11 != 0 )
+            break;
+        }
+LABEL_15:
+        v9 = *(_QWORD *)(v9 + 496);
+        if ( v9 != 0 )
+        {
+          v12 = qword_10D5712D0;
+          if ( qword_10D5712D0 == 0 )
+          {
+            *(_QWORD *)v62 = sub_1041D10B4;
+            sub_1012849E4(
+              "/",
+              L"MaterialInstance",
+              &qword_10D5712D0,
+              nullsub_18424,
+              904,
+              8,
+              268435457,
+              0,
+              L"Engine",
+              sub_1041D0F7C,
+              sub_1041D10AC,
+              v62,
+              sub_1039D00F8,
+              sub_1011EB5A8);
+            v12 = qword_10D5712D0;
+          }
+          v13 = *(_QWORD *)(v9 + 16);
+          v14 = *(int *)(v12 + 56);
+          if ( (int)v14 <= *(_DWORD *)(v13 + 56) && *(_QWORD *)(*(_QWORD *)(v13 + 48) + 8 * v14) == v12 + 48 )
+            continue;
+        }
+        v11 = 0;
+        break;
+      }
+      v15 = v5;
+      while ( 1 )
+      {
+        v16 = *(unsigned int *)(v15 + 624);
+        if ( (int)v16 >= 1 )
+        {
+          v17 = *(_QWORD *)(v15 + 616);
+          while ( *(_QWORD *)v17 != v8 || *(_DWORD *)(v17 + 12) != -1 || *(_BYTE *)(v17 + 8) != 2 )
+          {
+            v17 += 36;
+            if ( --v16 == 0 )
+              goto LABEL_29;
+          }
+          if ( v17 != 0 )
+            break;
+        }
+LABEL_29:
+        v15 = *(_QWORD *)(v15 + 496);
+        if ( v15 != 0 )
+        {
+          v18 = qword_10D5712D0;
+          if ( qword_10D5712D0 == 0 )
+          {
+            *(_QWORD *)v62 = sub_1041D10B4;
+            sub_1012849E4(
+              "/",
+              L"MaterialInstance",
+              &qword_10D5712D0,
+              nullsub_18424,
+              904,
+              8,
+              268435457,
+              0,
+              L"Engine",
+              sub_1041D0F7C,
+              sub_1041D10AC,
+              v62,
+              sub_1039D00F8,
+              sub_1011EB5A8);
+            v18 = qword_10D5712D0;
+          }
+          v19 = *(_QWORD *)(v15 + 16);
+          v20 = *(int *)(v18 + 56);
+          if ( (int)v20 <= *(_DWORD *)(v19 + 56) && *(_QWORD *)(*(_QWORD *)(v19 + 48) + 8 * v20) == v18 + 48 )
+            continue;
+        }
+        if ( v11 == 0 )
+          goto LABEL_6;
+        v17 = 0;
+        v21 = 0;
+        v22 = 1;
+        goto LABEL_36;
+      }
+      if ( v11 != 0 )
+      {
+        v24 = *(float *)(v11 + 16);
+        goto LABEL_43;
+      }
+      v22 = 0;
+      v21 = 1;
+LABEL_36:
+      v56 = (unsigned int)v8;
+      v57 = HIDWORD(v8);
+      v58 = -1;
+      v59 = 2;
+      BYTE8(v63) = -1;
+      LODWORD(v64) = -1;
+      BYTE4(v64) = 0;
+      if ( (*(unsigned int (__fastcall **)(__int64, _QWORD, __int64 *, _BYTE *, __int64))(*(_QWORD *)v51 + 1088LL))(
+             v51,
+             0,
+             &v56,
+             v62,
+             3) != 0 )
+        v23 = *(float *)v62;
+      else
+        v23 = 0.0;
+      if ( (v22 & 1) != 0 )
+      {
+        v24 = *(float *)(v11 + 16);
+        v5 = v54;
+        if ( (v21 & 1) == 0 )
+          goto LABEL_44;
+      }
+      else
+      {
+        v24 = v23;
+        v5 = v54;
+        if ( v21 == 0 )
+          goto LABEL_44;
+      }
+LABEL_43:
+      v23 = *(float *)(v17 + 16);
+LABEL_44:
+      v56 = v8;
+      v4.n128_f32[0] = v24 + (float)(a4 * (float)(v23 - v24));
+      LOBYTE(v57) = 2;
+      v58 = -1;
+      v62[0] = 0;
+      *(_OWORD *)&v62[8] = 0u;
+      v63 = 0u;
+      v64 = 0;
+      sub_100F84AF0((char *)&v63 + 8, 0);
+      v67 = 0;
+      v65 = 0u;
+      v66 = 0u;
+      sub_100F84AF0((char *)&v66 + 8, 0);
+      sub_1041E5D3C(a1, &v56, v4);
+      if ( *((_QWORD *)&v66 + 1) != 0 )
+        operator delete(*((void **)&v66 + 1));
+      if ( *((_QWORD *)&v63 + 1) != 0 )
+        operator delete(*((void **)&v63 + 1));
+LABEL_6:
+      ++v7;
+    }
+    while ( v7 != v49 );
+  }
+  LODWORD(v61) = 0;
+  if ( HIDWORD(v61) != 0 )
+    sub_10109456C(&v60, 0);
+  sub_1041EEEA8(a2, &v60);
+  sub_1041EEEA8(v5, &v60);
+  v50 = (unsigned int)v61;
+  if ( (int)v61 < 1 )
+    goto LABEL_98;
+  v25 = 0;
+  v26 = "/";
+  v27 = L"MaterialInstance";
+  while ( 2 )
+  {
+    v31 = *((_QWORD *)v60 + v25);
+    v32 = a2;
+    while ( 1 )
+    {
+      v33 = *(unsigned int *)(v32 + 640);
+      if ( (int)v33 >= 1 )
+      {
+        v34 = *(float32x4_t **)(v32 + 632);
+        while ( v34->i64[0] != v31 || v34->i32[3] != -1 || v34->i8[8] != 2 )
+        {
+          v34 += 3;
+          if ( --v33 == 0 )
+            goto LABEL_68;
+        }
+        if ( v34 != nullptr )
+          break;
+      }
+LABEL_68:
+      v32 = *(_QWORD *)(v32 + 496);
+      if ( v32 != 0 )
+      {
+        v35 = qword_10D5712D0;
+        if ( qword_10D5712D0 == 0 )
+        {
+          *(_QWORD *)v62 = sub_1041D10B4;
+          sub_1012849E4(
+            v26,
+            v27,
+            &qword_10D5712D0,
+            nullsub_18424,
+            904,
+            8,
+            268435457,
+            0,
+            L"Engine",
+            sub_1041D0F7C,
+            sub_1041D10AC,
+            v62,
+            sub_1039D00F8,
+            sub_1011EB5A8);
+          v35 = qword_10D5712D0;
+        }
+        v36 = *(_QWORD *)(v32 + 16);
+        v37 = *(int *)(v35 + 56);
+        if ( (int)v37 <= *(_DWORD *)(v36 + 56) && *(_QWORD *)(*(_QWORD *)(v36 + 48) + 8 * v37) == v35 + 48 )
+          continue;
+      }
+      v34 = nullptr;
+      break;
+    }
+    v38 = v54;
+    do
+    {
+      v39 = *(unsigned int *)(v38 + 640);
+      if ( (int)v39 >= 1 )
+      {
+        v40 = *(float32x4_t **)(v38 + 632);
+        while ( v40->i64[0] != v31 || v40->i32[3] != -1 || v40->i8[8] != 2 )
+        {
+          v40 += 3;
+          if ( --v39 == 0 )
+            goto LABEL_82;
+        }
+        if ( v40 != nullptr )
+        {
+          if ( v34 != nullptr )
+          {
+            v28 = v34[1];
+          }
+          else
+          {
+            v44 = v27;
+            v45 = v26;
+            v47 = 0;
+            v46 = 1;
+LABEL_89:
+            v56 = (unsigned int)v31;
+            v57 = HIDWORD(v31);
+            v58 = -1;
+            v59 = 2;
+            BYTE8(v63) = -1;
+            LODWORD(v64) = -1;
+            BYTE4(v64) = 0;
+            if ( (*(unsigned int (__fastcall **)(__int64, __int64, __int64 *, _BYTE *, __int64))(*(_QWORD *)v51 + 1088LL))(
+                   v51,
+                   1,
+                   &v56,
+                   v62,
+                   3) != 0 )
+              v48 = -1;
+            else
+              v48 = 0;
+            v29 = (float32x4_t)vandq_s8(*(int8x16_t *)v62, (int8x16_t)vdupq_n_s32(v48));
+            if ( (v47 & 1) != 0 )
+            {
+              v28 = v34[1];
+              v26 = v45;
+              v27 = v44;
+              if ( (v46 & 1) == 0 )
+                goto LABEL_58;
+            }
+            else
+            {
+              v28 = v29;
+              v26 = v45;
+              v27 = v44;
+              if ( v46 == 0 )
+                goto LABEL_58;
+            }
+          }
+          v29 = v40[1];
+LABEL_58:
+          v30 = vaddq_f32(v28, vmulq_n_f32(vsubq_f32(v29, v28), a4));
+          *(_QWORD *)v62 = v31;
+          v62[8] = 2;
+          *(_DWORD *)&v62[12] = -1;
+          HYP_LayoutUpdate_UpsertFloatRecord(a1, (__int64 *)v62, v30.f32[0], v30.f32[1], v30.f32[2], v30.f32[3]);
+          goto LABEL_59;
+        }
+      }
+LABEL_82:
+      v38 = *(_QWORD *)(v38 + 496);
+      if ( v38 == 0 )
+        break;
+      v41 = qword_10D5712D0;
+      if ( qword_10D5712D0 == 0 )
+      {
+        *(_QWORD *)v62 = sub_1041D10B4;
+        sub_1012849E4(
+          v26,
+          v27,
+          &qword_10D5712D0,
+          nullsub_18424,
+          904,
+          8,
+          268435457,
+          0,
+          L"Engine",
+          sub_1041D0F7C,
+          sub_1041D10AC,
+          v62,
+          sub_1039D00F8,
+          sub_1011EB5A8);
+        v41 = qword_10D5712D0;
+      }
+      v42 = *(_QWORD *)(v38 + 16);
+      v43 = *(int *)(v41 + 56);
+      if ( (int)v43 > *(_DWORD *)(v42 + 56) )
+        break;
+    }
+    while ( *(_QWORD *)(*(_QWORD *)(v42 + 48) + 8 * v43) == v41 + 48 );
+    if ( v34 != nullptr )
+    {
+      v44 = v27;
+      v45 = v26;
+      v40 = nullptr;
+      v46 = 0;
+      v47 = 1;
+      goto LABEL_89;
+    }
+LABEL_59:
+    if ( ++v25 != v50 )
+      continue;
+    break;
+  }
+LABEL_98:
+  if ( v60 != nullptr )
+    operator delete(v60);
+}
+
+
+========================================================================================================================
+FUNCTION 0x1041ED934-0x1041EDA14 | sub_1041ED934
+REQUESTED_EA=0x1041ED934
+LABEL=third alternate caller of the four-float record updater
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=<no type info>
+DIRECT_CALLERS=0
+SELECTED_DISASSEMBLY
+  0x1041ED950  BL sub_1013B4510
+  0x1041ED954  LDR X8, [X20,#0x20]
+  0x1041ED95C  LDR X1, [X20,#0x18]
+  0x1041ED968  BL sub_1013EE720
+  0x1041ED96C  BL sub_1013C8C54
+  0x1041ED970  LDR X8, [X20,#0x20]
+  0x1041ED978  LDR X1, [X20,#0x18]
+  0x1041ED984  BL sub_1013EE720
+  0x1041ED988  B loc_1041ED9C8
+  0x1041ED98C  LDR X2, [X20,#0x88]
+  0x1041ED990  LDR X8, [X2,#0x18]
+  0x1041ED994  STR X8, [X20,#0x88]
+  0x1041ED9A0  BL sub_1013EE74C
+  0x1041ED9A4  BL sub_1013C8C54
+  0x1041ED9A8  LDR X8, [X20,#0x20]
+  0x1041ED9B0  LDR X2, [X20,#0x88]
+  0x1041ED9B4  LDR X8, [X2,#0x18]
+  0x1041ED9B8  STR X8, [X20,#0x88]
+  0x1041ED9C4  BL sub_1013EE74C
+  0x1041ED9C8  LDR X8, [X20,#0x20]
+  0x1041ED9D4  STR X8, [X20,#0x20]
+  0x1041EDA00  BL HYP_LayoutUpdate_UpsertFloatRecord
+DIRECT_CODE_TARGETS=6
+  TARGET 0x1013B4510 | callsite=0x1041ED950 | sub_1013B4510
+  TARGET 0x1013C8C54 | callsite=0x1041ED9A4 | sub_1013C8C54
+  TARGET 0x1013EE720 | callsite=0x1041ED984 | sub_1013EE720
+  TARGET 0x1013EE74C | callsite=0x1041ED9C4 | sub_1013EE74C
+  TARGET 0x1041E5EB8 | callsite=0x1041EDA00 | HYP_LayoutUpdate_UpsertFloatRecord
+  TARGET 0x1041ED934 | callsite=0x1041ED988 | sub_1041ED934
+HEX-RAYS
+__int64 __fastcall sub_1041ED934(__int64 a1, _QWORD *a2)
+{
+  __int64 v4; // x0
+  __int64 v5; // x0
+  __int64 v6; // x8
+  float v8[4]; // [xsp+8h] [xbp-38h] BYREF
+  __int64 v9; // [xsp+18h] [xbp-28h] BYREF
+  __int64 v10; // [xsp+20h] [xbp-20h] BYREF
+  char v11; // [xsp+28h] [xbp-18h]
+  int v12; // [xsp+2Ch] [xbp-14h]
+
+  v9 = 0;
+  sub_1013B4510();
+  if ( a2[4] != 0 )
+  {
+    v4 = sub_1013EE720(a2, a2[3], &v9);
+    sub_1013C8C54(v4);
+    if ( a2[4] != 0 )
+    {
+LABEL_3:
+      sub_1013EE720(a2, a2[3], v8);
+      goto LABEL_6;
+    }
+  }
+  else
+  {
+    a2[17] = *(_QWORD *)(a2[17] + 24LL);
+    v5 = sub_1013EE74C(a2, &v9);
+    sub_1013C8C54(v5);
+    if ( a2[4] != 0 )
+      goto LABEL_3;
+  }
+  a2[17] = *(_QWORD *)(a2[17] + 24LL);
+  sub_1013EE74C(a2, v8);
+LABEL_6:
+  v6 = a2[4];
+  if ( v6 != 0 )
+    ++v6;
+  a2[4] = v6;
+  v10 = v9;
+  v11 = 2;
+  v12 = -1;
+  return HYP_LayoutUpdate_UpsertFloatRecord(a1, &v10, v8[0], v8[1], v8[2], v8[3]);
+}
+
+
+========================================================================================================================
+FUNCTION 0x1041EDA8C-0x1041EDB7C | sub_1041EDA8C
+REQUESTED_EA=0x1041EDA8C
+LABEL=fourth alternate caller of the four-float record updater
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=<no type info>
+DIRECT_CALLERS=0
+SELECTED_DISASSEMBLY
+  0x1041EDABC  STP XZR, XZR, [X1,#0x38]
+  0x1041EDAC0  LDR X8, [X1,#0x20]
+  0x1041EDAC8  LDR X1, [X20,#0x18]
+  0x1041EDAD4  BL sub_1013EE720
+  0x1041EDAD8  LDR X21, [X20,#0x38]
+  0x1041EDADC  BL sub_1013C8C54
+  0x1041EDAE0  LDR X8, [X20,#0x20]
+  0x1041EDAE8  LDR X1, [X20,#0x18]
+  0x1041EDAF4  BL sub_1013EE720
+  0x1041EDAF8  B loc_1041EDB3C
+  0x1041EDAFC  LDR X2, [X20,#0x88]
+  0x1041EDB00  LDR X8, [X2,#0x18]
+  0x1041EDB04  STR X8, [X20,#0x88]
+  0x1041EDB10  BL sub_1013EE74C
+  0x1041EDB14  LDR X21, [X20,#0x38]
+  0x1041EDB18  BL sub_1013C8C54
+  0x1041EDB1C  LDR X8, [X20,#0x20]
+  0x1041EDB24  LDR X2, [X20,#0x88]
+  0x1041EDB28  LDR X8, [X2,#0x18]
+  0x1041EDB2C  STR X8, [X20,#0x88]
+  0x1041EDB38  BL sub_1013EE74C
+  0x1041EDB48  LDR X8, [X20,#0x20]
+  0x1041EDB54  STR X8, [X20,#0x20]
+  0x1041EDB64  BL HYP_LayoutUpdate_UpsertFloatRecord
+DIRECT_CODE_TARGETS=5
+  TARGET 0x1013C8C54 | callsite=0x1041EDB18 | sub_1013C8C54
+  TARGET 0x1013EE720 | callsite=0x1041EDAF4 | sub_1013EE720
+  TARGET 0x1013EE74C | callsite=0x1041EDB38 | sub_1013EE74C
+  TARGET 0x1041E5EB8 | callsite=0x1041EDB64 | HYP_LayoutUpdate_UpsertFloatRecord
+  TARGET 0x1041EDA8C | callsite=0x1041EDAF8 | sub_1041EDA8C
+HEX-RAYS
+__int64 __fastcall sub_1041EDA8C(__int64 a1, _QWORD *a2)
+{
+  __int64 v4; // x0
+  __int64 *v5; // x21
+  __int64 v6; // x0
+  __int64 *v7; // x1
+  __int64 v8; // x8
+  float v10[4]; // [xsp+0h] [xbp-40h] BYREF
+  __int64 v11; // [xsp+10h] [xbp-30h] BYREF
+  char v12; // [xsp+18h] [xbp-28h]
+  int v13; // [xsp+1Ch] [xbp-24h]
+
+  v11 = 0;
+  v12 = 2;
+  v13 = -1;
+  a2[7] = 0;
+  a2[8] = 0;
+  if ( a2[4] != 0 )
+  {
+    v4 = sub_1013EE720(a2, a2[3], &v11);
+    v5 = (__int64 *)a2[7];
+    sub_1013C8C54(v4);
+    if ( a2[4] != 0 )
+    {
+LABEL_3:
+      sub_1013EE720(a2, a2[3], v10);
+      goto LABEL_6;
+    }
+  }
+  else
+  {
+    a2[17] = *(_QWORD *)(a2[17] + 24LL);
+    v6 = sub_1013EE74C(a2, &v11);
+    v5 = (__int64 *)a2[7];
+    sub_1013C8C54(v6);
+    if ( a2[4] != 0 )
+      goto LABEL_3;
+  }
+  a2[17] = *(_QWORD *)(a2[17] + 24LL);
+  sub_1013EE74C(a2, v10);
+LABEL_6:
+  if ( v5 != nullptr )
+    v7 = v5;
+  else
+    v7 = &v11;
+  v8 = a2[4];
+  if ( v8 != 0 )
+    ++v8;
+  a2[4] = v8;
+  return HYP_LayoutUpdate_UpsertFloatRecord(a1, v7, v10[0], v10[1], v10[2], v10[3]);
+}
+
+
+========================================================================================================================
+FUNCTION 0x1041EDB7C-0x1041EDB80 | j_HYP_LayoutUpdate_UpsertFloatRecord
+REQUESTED_EA=0x1041EDB7C
+LABEL=tail-call wrapper into the four-float record updater
+SEGMENT=__text 0x100004000-0x109FD9FF0
+TYPE=__int64 __fastcall(__int64 result, __int64 *, float, float, float, float)
+DIRECT_CALLERS=16
+  CALLER 0x103563608 | at 0x1035636DC | sub_103563608 | BL j_HYP_LayoutUpdate_UpsertFloatRecord
+  CALLER 0x1035A55A4 | at 0x1035A564C | sub_1035A55A4 | BL j_HYP_LayoutUpdate_UpsertFloatRecord
+  CALLER 0x1068588A0 | at 0x106858B50 | sub_1068588A0 | BL j_HYP_LayoutUpdate_UpsertFloatRecord
+  CALLER 0x1068588A0 | at 0x106858DB0 | sub_1068588A0 | BL j_HYP_LayoutUpdate_UpsertFloatRecord
+  CALLER 0x106859E3C | at 0x106859FF8 | sub_106859E3C | BL j_HYP_LayoutUpdate_UpsertFloatRecord
+  CALLER 0x10685A0DC | at 0x10685A564 | sub_10685A0DC | BL j_HYP_LayoutUpdate_UpsertFloatRecord
+  CALLER 0x10685A0DC | at 0x10685A7C8 | sub_10685A0DC | BL j_HYP_LayoutUpdate_UpsertFloatRecord
+  CALLER 0x10685AE88 | at 0x10685B0EC | sub_10685AE88 | BL j_HYP_LayoutUpdate_UpsertFloatRecord
+  CALLER 0x10685CA74 | at 0x10685CDF4 | sub_10685CA74 | BL j_HYP_LayoutUpdate_UpsertFloatRecord
+  CALLER 0x10685CA74 | at 0x10685D068 | sub_10685CA74 | BL j_HYP_LayoutUpdate_UpsertFloatRecord
+  CALLER 0x10685D66C | at 0x10685DCA8 | sub_10685D66C | BL j_HYP_LayoutUpdate_UpsertFloatRecord
+  CALLER 0x10685D66C | at 0x10685DD6C | sub_10685D66C | BL j_HYP_LayoutUpdate_UpsertFloatRecord
+  CALLER 0x10685E2FC | at 0x10685E81C | sub_10685E2FC | BL j_HYP_LayoutUpdate_UpsertFloatRecord
+  CALLER 0x10685E2FC | at 0x10685EC58 | sub_10685E2FC | BL j_HYP_LayoutUpdate_UpsertFloatRecord
+  CALLER 0x10686CBE0 | at 0x10686CD54 | sub_10686CBE0 | BL j_HYP_LayoutUpdate_UpsertFloatRecord
+  CALLER 0x10686E76C | at 0x10686EB0C | sub_10686E76C | BL j_HYP_LayoutUpdate_UpsertFloatRecord
+SELECTED_DISASSEMBLY
+  0x1041EDB7C  B HYP_LayoutUpdate_UpsertFloatRecord
+DIRECT_CODE_TARGETS=1
+  TARGET 0x1041E5EB8 | callsite=0x1041EDB7C | HYP_LayoutUpdate_UpsertFloatRecord
+HEX-RAYS
+// attributes: thunk
+__int64 __fastcall j_HYP_LayoutUpdate_UpsertFloatRecord(
+        __int64 result,
+        __int64 *a2,
+        float a3,
+        float a4,
+        float a5,
+        float a6)
+{
+  return HYP_LayoutUpdate_UpsertFloatRecord(result, a2, a3, a4, a5, a6);
+}
+
+
+========================================================================================================================
+C. TILE-CONSTRUCTION GLOBAL / VTABLE XREFS
+-------------------------------------------
+
+GLOBAL 0x10BCB7660 | vtable/interface constant observed in tile widget construction | name=off_10BCB7660 | segment=__const 0x10B580000-0x10CED5690
+XREF_COUNT=8
+  XREF 0x1046186C0 | owner=0x1046185D4 sub_1046185D4 | ADRL X8, off_10BCB7660
+  XREF 0x104618914 | owner=0x104618848 HYP_SPMapTile_CreateImageWidget | ADRL X8, off_10BCB7660
+  XREF 0x104626410 | owner=0x1046263FC sub_1046263FC | ADRL X8, off_10BCB7660
+  XREF 0x1046264CC | owner=0x1046264B8 sub_1046264B8 | ADRL X8, off_10BCB7660
+  XREF 0x104626590 | owner=0x10462657C sub_10462657C | ADRL X8, off_10BCB7660
+  XREF 0x104626640 | owner=0x10462662C sub_10462662C | ADRL X8, off_10BCB7660
+  XREF 0x1046266FC | owner=0x1046266EC sub_1046266EC | ADRL X8, off_10BCB7660
+  XREF 0x1046267B0 | owner=0x1046267A0 sub_1046267A0 | ADRL X8, off_10BCB7660
+
+GLOBAL 0x10B89EED0 | secondary vtable/interface constant observed in tile widget construction | name=off_10B89EED0 | segment=__const 0x10B580000-0x10CED5690
+XREF_COUNT=6
+  XREF 0x1037865BC | owner=0x103786430 sub_103786430 | ADRL X8, off_10B89EED0
+  XREF 0x104618698 | owner=0x1046185D4 sub_1046185D4 | ADRL X9, off_10B89EED0
+  XREF 0x1046188EC | owner=0x104618848 HYP_SPMapTile_CreateImageWidget | ADRL X9, off_10B89EED0
+  XREF 0x104640F3C | owner=0x104640EF0 sub_104640EF0 | ADRL X9, off_10B89EED0
+  XREF 0x104640FDC | owner=0x104640F94 sub_104640F94 | ADRL X9, off_10B89EED0
+  XREF 0x1049F4CE4 | owner=0x1049F4CAC sub_1049F4CAC | ADRL X8, off_10B89EED0
+
+GLOBAL 0x10BB5C660 | tertiary vtable/interface constant observed in tile widget construction | name=off_10BB5C660 | segment=__const 0x10B580000-0x10CED5690
+XREF_COUNT=253
+  XREF 0x10123DAF8 | owner=0x10123DABC sub_10123DABC | ADRL X8, off_10BB5C660
+  XREF 0x10123E4E0 | owner=0x10123DDE4 sub_10123DDE4 | ADRL X8, off_10BB5C660
+  XREF 0x1013714A4 | owner=0x1013711C0 sub_1013711C0 | ADRL X8, off_10BB5C660
+  XREF 0x101371684 | owner=0x1013711C0 sub_1013711C0 | ADRL X8, off_10BB5C660
+  XREF 0x10137323C | owner=0x1013711C0 sub_1013711C0 | ADRL X8, off_10BB5C660
+  XREF 0x101373268 | owner=0x1013711C0 sub_1013711C0 | ADRL X8, off_10BB5C660
+  XREF 0x101373614 | owner=0x1013735D8 sub_1013735D8 | ADRL X8, off_10BB5C660
+  XREF 0x1013736DC | owner=0x1013736B4 sub_1013736B4 | ADRL X8, off_10BB5C660
+  XREF 0x101380F68 | owner=0x101380F44 sub_101380F44 | ADRL X8, off_10BB5C660
+  XREF 0x101386018 | owner=0x101385FF0 sub_101385FF0 | ADRL X8, off_10BB5C660
+  XREF 0x1013860EC | owner=0x1013860B0 sub_1013860B0 | ADRL X8, off_10BB5C660
+  XREF 0x10138846C | owner=0x101388360 sub_101388360 | ADRL X8, off_10BB5C660
+  XREF 0x1014B34F8 | owner=0x1014B34D8 sub_1014B34D8 | ADRL X8, off_10BB5C660
+  XREF 0x1014B3BF4 | owner=0x1014B3A5C sub_1014B3A5C | ADRL X8, off_10BB5C660
+  XREF 0x1014D01A0 | owner=0x1014D0178 sub_1014D0178 | ADRL X8, off_10BB5C660
+  XREF 0x1014D0420 | owner=0x1014D0330 sub_1014D0330 | ADRL X8, off_10BB5C660
+  XREF 0x1014F614C | owner=0x1014F6138 sub_1014F6138 | ADRL X8, off_10BB5C660
+  XREF 0x1014F61FC | owner=0x1014F61E8 sub_1014F61E8 | ADRL X8, off_10BB5C660
+  XREF 0x1014FC990 | owner=0x1014FC73C sub_1014FC73C | ADRL X8, off_10BB5C660
+  XREF 0x101509A88 | owner=0x101509A74 sub_101509A74 | ADRL X8, off_10BB5C660
+  XREF 0x101509C2C | owner=0x101509B3C sub_101509B3C | ADRL X8, off_10BB5C660
+  XREF 0x101521238 | owner=0x101521214 sub_101521214 | ADRL X8, off_10BB5C660
+  XREF 0x101597CAC | owner=0x101597C54 sub_101597C54 | ADRL X8, off_10BB5C660
+  XREF 0x10205A414 | owner=0x10205A3EC sub_10205A3EC | ADRL X8, off_10BB5C660
+  XREF 0x10205AA00 | owner=0x10205A8C0 sub_10205A8C0 | ADRL X8, off_10BB5C660
+  XREF 0x102176B44 | owner=0x102176AFC sub_102176AFC | ADRL X8, off_10BB5C660
+  XREF 0x102176DF8 | owner=0x102176DB0 sub_102176DB0 | ADRL X8, off_10BB5C660
+  XREF 0x10217B688 | owner=0x10217B688 sub_10217B688 | ADRL X8, off_10BB5C660
+  XREF 0x1031A95C4 | owner=0x1031A959C sub_1031A959C | ADRL X8, off_10BB5C660
+  XREF 0x1031A97EC | owner=0x1031A9740 sub_1031A9740 | ADRL X8, off_10BB5C660
+  XREF 0x1031B568C | owner=0x1031B564C sub_1031B564C | ADRL X8, off_10BB5C660
+  XREF 0x1031CA978 | owner=0x1031CA950 sub_1031CA950 | ADRL X8, off_10BB5C660
+  XREF 0x1031CA9C4 | owner=0x1031CA99C sub_1031CA99C | ADRL X8, off_10BB5C660
+  XREF 0x103254300 | owner=0x1032542EC sub_1032542EC | ADRL X8, off_10BB5C660
+  XREF 0x103254390 | owner=0x10325436C sub_10325436C | ADRL X8, off_10BB5C660
+  XREF 0x103256490 | owner=0x103256480 sub_103256480 | ADRL X8, off_10BB5C660
+  XREF 0x1032564C0 | owner=0x1032564B0 sub_1032564B0 | ADRL X8, off_10BB5C660
+  XREF 0x10339733C | owner=0x103397314 sub_103397314 | ADRL X8, off_10BB5C660
+  XREF 0x103397830 | owner=0x1033976C8 sub_1033976C8 | ADRL X8, off_10BB5C660
+  XREF 0x10364BD84 | owner=0x10364BD74 sub_10364BD74 | ADRL X8, off_10BB5C660
+
+GLOBAL 0x10B651338 | base/interface constant observed in tile widget construction | name=off_10B651338 | segment=__const 0x10B580000-0x10CED5690
+XREF_COUNT=814
+  XREF 0x1014B30BC | owner=0x1014B306C sub_1014B306C | ADRL X8, off_10B651338
+  XREF 0x1014B3184 | owner=0x1014B3134 sub_1014B3134 | ADRL X8, off_10B651338
+  XREF 0x1014BAAEC | owner=0x1014BAADC sub_1014BAADC | ADRL X8, off_10B651338
+  XREF 0x1014BAB7C | owner=0x1014BAB6C sub_1014BAB6C | ADRL X8, off_10B651338
+  XREF 0x10152C508 | owner=0x10152C49C sub_10152C49C | ADRL X21, off_10B651338
+  XREF 0x10152C660 | owner=0x10152C650 sub_10152C650 | ADRL X8, off_10B651338
+  XREF 0x10152CAB4 | owner=0x10152CA94 sub_10152CA94 | ADRL X8, off_10B651338
+  XREF 0x10152CFE0 | owner=0x10152CFE0 sub_10152CFE0 | ADRL X8, off_10B651338
+  XREF 0x10152D090 | owner=0x10152D06C sub_10152D06C | ADRL X9, off_10B651338
+  XREF 0x10152D238 | owner=0x10152D210 sub_10152D210 | ADRL X9, off_10B651338
+  XREF 0x101536A80 | owner=0x101536A38 sub_101536A38 | ADRL X23, off_10B651338
+  XREF 0x1015372A8 | owner=0x101537240 sub_101537240 | ADRL X8, off_10B651338
+  XREF 0x10153785C | owner=0x101537824 sub_101537824 | ADRL X21, off_10B651338
+  XREF 0x101537D64 | owner=0x101537D40 sub_101537D40 | ADRL X8, off_10B651338
+  XREF 0x101537F98 | owner=0x101537F78 sub_101537F78 | ADRL X21, off_10B651338
+  XREF 0x1015380A8 | owner=0x101538074 sub_101538074 | ADRL X8, off_10B651338
+  XREF 0x10153830C | owner=0x1015382E0 sub_1015382E0 | ADRL X21, off_10B651338
+  XREF 0x101538574 | owner=0x101538534 sub_101538534 | ADRL X8, off_10B651338
+  XREF 0x1015387E0 | owner=0x1015387A0 sub_1015387A0 | ADRL X23, off_10B651338
+  XREF 0x101538DB4 | owner=0x101538DA4 sub_101538DA4 | ADRL X8, off_10B651338
+  XREF 0x101539318 | owner=0x10153930C sub_10153930C | ADRL X8, off_10B651338
+  XREF 0x101539578 | owner=0x101539558 sub_101539558 | ADRL X21, off_10B651338
+  XREF 0x101539704 | owner=0x1015396A8 sub_1015396A8 | ADRL X21, off_10B651338
+  XREF 0x10153A090 | owner=0x10153A084 sub_10153A084 | ADRL X8, off_10B651338
+  XREF 0x10153A260 | owner=0x10153A240 sub_10153A240 | ADRL X21, off_10B651338
+  XREF 0x10153A360 | owner=0x10153A334 sub_10153A334 | ADRL X8, off_10B651338
+  XREF 0x10153A6FC | owner=0x10153A6F4 sub_10153A6F4 | ADRL X8, off_10B651338
+  XREF 0x10153AB88 | owner=0x10153AB64 sub_10153AB64 | ADRL X8, off_10B651338
+  XREF 0x10153AFB0 | owner=0x10153AF94 sub_10153AF94 | ADRL X8, off_10B651338
+  XREF 0x10153B070 | owner=0x10153B030 sub_10153B030 | ADRL X23, off_10B651338
+  XREF 0x10153B7A0 | owner=0x10153B794 sub_10153B794 | ADRL X8, off_10B651338
+  XREF 0x10153B964 | owner=0x10153B944 sub_10153B944 | ADRL X21, off_10B651338
+  XREF 0x10153BA8C | owner=0x10153BA38 sub_10153BA38 | ADRL X21, off_10B651338
+  XREF 0x10153BC6C | owner=0x10153BC50 sub_10153BC50 | ADRL X8, off_10B651338
+  XREF 0x10153BCF4 | owner=0x10153BCEC sub_10153BCEC | ADRL X8, off_10B651338
+  XREF 0x10153C7C0 | owner=0x10153C7B4 sub_10153C7B4 | ADRL X9, off_10B651338
+  XREF 0x10153CE74 | owner=0x10153CE20 sub_10153CE20 | ADRL X21, off_10B651338
+  XREF 0x10153D268 | owner=0x10153D244 sub_10153D244 | ADRL X8, off_10B651338
+  XREF 0x10153D838 | owner=0x10153D828 sub_10153D828 | ADRL X9, off_10B651338
+  XREF 0x10153DB68 | owner=0x10153DB5C sub_10153DB5C | ADRL X8, off_10B651338
+
+GLOBAL 0x10BCB9748 | wrapper vtable observed in tile widget construction | name=off_10BCB9748 | segment=__const 0x10B580000-0x10CED5690
+XREF_COUNT=1
+  XREF 0x1046189F0 | owner=0x104618848 HYP_SPMapTile_CreateImageWidget | ADRL X8, off_10BCB9748
+
+========================================================================================================================
+D. WIDGET-LAYOUT / TILE / IMAGE RELATED STRINGS
+-----------------------------------------------
+
+STRING 0x10A1688AB | xrefs=2 | setAlignment:
+  XREF 0x10A01E164 | owner=0x10A01E160 _objc_msgSend$setAlignment: | LDR X1, [X1,#selRef_setAlignment_@PAGEOFF]; "setAlignment:" ...
+  DATA_XREF 0x10CFEFDE8 | DCQ sel_setAlignment_
+
+STRING 0x10A173AB9 | xrefs=2 | setPaddingConstraints:
+  XREF 0x10A027F64 | owner=0x10A027F60 _objc_msgSend$setPaddingConstraints: | LDR X1, [X1,#selRef_setPaddingConstraints_@PAGEOFF]; "setPaddingConstraints:" ...
+  DATA_XREF 0x10CFF2568 | DCQ sel_setPaddingConstraints_
+
+STRING 0x10A1742C9 | xrefs=2 | setPosition:
+  XREF 0x1009955A8 | owner=0x100995344 sub_100995344 | LDR X1, [X8,#selRef_setPosition_@PAGEOFF]; "setPosition:" ...
+  DATA_XREF 0x10CFDD638 | DCQ sel_setPosition_
+
+STRING 0x10A176F10 | xrefs=3 | setSize:
+  XREF 0x100BEBBF8 | owner=0x100BEBB50 -[MemoryCollectPerformance ioKitInfo:surfaceInfo:acceleratorInfo:iterCount:] | LDR X8, [X8,#selRef_setSize_@PAGEOFF]; "setSize:" ...
+  XREF 0x10A02B1C4 | owner=0x10A02B1C0 _objc_msgSend$setSize: | LDR X1, [X1,#selRef_setSize_@PAGEOFF]; "setSize:" ...
+  DATA_XREF 0x10CFF3208 | DCQ sel_setSize_
+
+STRING 0x10A24F009 | xrefs=1 | InsetPadding
+  DATA_XREF 0x10B658F58 | DCQ aInsetpadding
+
+STRING 0x10A27AF5B | xrefs=66 | SetPadding
+  DATA_XREF 0x10B846DD8 | DCQ aSetpadding
+  DATA_XREF 0x10B846EF0 | DCQ aSetpadding
+  DATA_XREF 0x10B847200 | DCQ aSetpadding
+  DATA_XREF 0x10B847750 | DCQ aSetpadding
+  DATA_XREF 0x10B847818 | DCQ aSetpadding
+  DATA_XREF 0x10B847938 | DCQ aSetpadding
+  DATA_XREF 0x10B8481B8 | DCQ aSetpadding
+  DATA_XREF 0x10B848388 | DCQ aSetpadding
+  DATA_XREF 0x10B8488E0 | DCQ aSetpadding
+  DATA_XREF 0x10B848E50 | DCQ aSetpadding
+  DATA_XREF 0x10B848F18 | DCQ aSetpadding
+  DATA_XREF 0x10B849038 | DCQ aSetpadding
+  DATA_XREF 0x10B84A1C8 | DCQ aSetpadding
+  DATA_XREF 0x10B84A290 | DCQ aSetpadding
+  DATA_XREF 0x10B84A3B0 | DCQ aSetpadding
+  DATA_XREF 0x10B85C8E8 | DCQ aSetpadding
+  DATA_XREF 0x10B85CAF0 | DCQ aSetpadding
+  DATA_XREF 0x10B85CDF8 | DCQ aSetpadding
+  DATA_XREF 0x10B85D7A0 | DCQ aSetpadding
+  DATA_XREF 0x10B85D8F0 | DCQ aSetpadding
+  DATA_XREF 0x10B85DA68 | DCQ aSetpadding
+  DATA_XREF 0x10B8675B0 | DCQ aSetpadding
+  DATA_XREF 0x10B867678 | DCQ aSetpadding
+  DATA_XREF 0x10B867798 | DCQ aSetpadding
+  DATA_XREF 0x10B86D810 | DCQ aSetpadding
+  DATA_XREF 0x10B86D8D8 | DCQ aSetpadding
+  DATA_XREF 0x10B86D9B0 | DCQ aSetpadding
+  DATA_XREF 0x10B86FF60 | DCQ aSetpadding
+  DATA_XREF 0x10B870028 | DCQ aSetpadding
+  DATA_XREF 0x10B870190 | DCQ aSetpadding
+  DATA_XREF 0x10B871668 | DCQ aSetpadding
+  DATA_XREF 0x10B871730 | DCQ aSetpadding
+  DATA_XREF 0x10B871850 | DCQ aSetpadding
+  DATA_XREF 0x10B87A978 | DCQ aSetpadding
+  DATA_XREF 0x10B87AAC8 | DCQ aSetpadding
+  DATA_XREF 0x10B87AC40 | DCQ aSetpadding
+  DATA_XREF 0x10B88B3C0 | DCQ aSetpadding
+  DATA_XREF 0x10B88B488 | DCQ aSetpadding
+  DATA_XREF 0x10B88B5A8 | DCQ aSetpadding
+  DATA_XREF 0x10B88B9E8 | DCQ aSetpadding
+
+STRING 0x10A27B045 | xrefs=9 | SetBrush
+  DATA_XREF 0x10B847D78 | DCQ aSetbrush
+  DATA_XREF 0x10B848308 | DCQ aSetbrush
+  DATA_XREF 0x10B848860 | DCQ aSetbrush
+  DATA_XREF 0x10B84CEB8 | DCQ aSetbrush
+  DATA_XREF 0x10B84D258 | DCQ aSetbrush
+  DATA_XREF 0x10B84D488 | DCQ aSetbrush
+  DATA_XREF 0x10B85DEB8 | DCQ aSetbrush
+  DATA_XREF 0x10B85E738 | DCQ aSetbrush
+  DATA_XREF 0x10B85E9F0 | DCQ aSetbrush
+
+STRING 0x10A27B05B | xrefs=3 | SetBrushColor
+  DATA_XREF 0x10B847E00 | DCQ aSetbrushcolor
+  DATA_XREF 0x10B848318 | DCQ aSetbrushcolor
+  DATA_XREF 0x10B848870 | DCQ aSetbrushcolor
+
+STRING 0x10A27B069 | xrefs=6 | SetBrushFromAsset
+  DATA_XREF 0x10B847E88 | DCQ aSetbrushfromas
+  DATA_XREF 0x10B848328 | DCQ aSetbrushfromas
+  DATA_XREF 0x10B848880 | DCQ aSetbrushfromas
+  DATA_XREF 0x10B85DF40 | DCQ aSetbrushfromas
+  DATA_XREF 0x10B85E748 | DCQ aSetbrushfromas
+  DATA_XREF 0x10B85EA00 | DCQ aSetbrushfromas
+
+STRING 0x10A27B07B | xrefs=6 | SetBrushFromMaterial
+  DATA_XREF 0x10B847F10 | DCQ aSetbrushfromma
+  DATA_XREF 0x10B848338 | DCQ aSetbrushfromma
+  DATA_XREF 0x10B848890 | DCQ aSetbrushfromma
+  DATA_XREF 0x10B85E098 | DCQ aSetbrushfromma
+  DATA_XREF 0x10B85E768 | DCQ aSetbrushfromma
+  DATA_XREF 0x10B85EA20 | DCQ aSetbrushfromma
+
+STRING 0x10A27B090 | xrefs=9 | SetBrushFromTexture
+  DATA_XREF 0x10B847F98 | DCQ aSetbrushfromte
+  DATA_XREF 0x10B848348 | DCQ aSetbrushfromte
+  DATA_XREF 0x10B8488A0 | DCQ aSetbrushfromte
+  DATA_XREF 0x10B84CF88 | DCQ aSetbrushfromte
+  DATA_XREF 0x10B84D268 | DCQ aSetbrushfromte
+  DATA_XREF 0x10B84D498 | DCQ aSetbrushfromte
+  DATA_XREF 0x10B85E388 | DCQ aSetbrushfromte
+  DATA_XREF 0x10B85E7A8 | DCQ aSetbrushfromte
+  DATA_XREF 0x10B85EA60 | DCQ aSetbrushfromte
+
+STRING 0x10A27B0DF | xrefs=3 | SetDesiredSizeScale
+  DATA_XREF 0x10B8480A8 | DCQ aSetdesiredsize
+  DATA_XREF 0x10B848368 | DCQ aSetdesiredsize
+  DATA_XREF 0x10B8488C0 | DCQ aSetdesiredsize
+
+STRING 0x10A27B4EF | xrefs=7 | SetAlignment
+  DATA_XREF 0x10B84B1F8 | DCQ aSetalignment_0
+  DATA_XREF 0x10B84B768 | DCQ aSetalignment_0
+  DATA_XREF 0x10B84B970 | DCQ aSetalignment_0
+  DATA_XREF 0x10C73E6F8 | DCQ aSetalignment_0
+  DATA_XREF 0x10C73ECF8 | DCQ aSetalignment_0
+  DATA_XREF 0x10C73EF60 | DCQ aSetalignment_0
+  DATA_XREF 0x10C7BC180 | DCQ aSetalignment_0
+
+STRING 0x10A27B506 | xrefs=7 | SetAnchors
+  DATA_XREF 0x10B84B280 | DCQ aSetanchors
+  DATA_XREF 0x10B84B778 | DCQ aSetanchors
+  DATA_XREF 0x10B84B980 | DCQ aSetanchors
+  DATA_XREF 0x10C73E780 | DCQ aSetanchors
+  DATA_XREF 0x10C73ED08 | DCQ aSetanchors
+  DATA_XREF 0x10C73EF70 | DCQ aSetanchors
+  DATA_XREF 0x10C7BC160 | DCQ aSetanchors
+
+STRING 0x10A27B51D | xrefs=7 | SetAutoSize
+  DATA_XREF 0x10B84B308 | DCQ aSetautosize
+  DATA_XREF 0x10B84B788 | DCQ aSetautosize
+  DATA_XREF 0x10B84B990 | DCQ aSetautosize
+  DATA_XREF 0x10C73E808 | DCQ aSetautosize
+  DATA_XREF 0x10C73ED18 | DCQ aSetautosize
+  DATA_XREF 0x10C73EF80 | DCQ aSetautosize
+  DATA_XREF 0x10C7BC1A0 | DCQ aSetautosize
+
+STRING 0x10A27B581 | xrefs=7 | SetOffsets
+  DATA_XREF 0x10B84B528 | DCQ aSetoffsets
+  DATA_XREF 0x10B84B7C8 | DCQ aSetoffsets
+  DATA_XREF 0x10B84B9D0 | DCQ aSetoffsets
+  DATA_XREF 0x10C73EA28 | DCQ aSetoffsets
+  DATA_XREF 0x10C73ED58 | DCQ aSetoffsets
+  DATA_XREF 0x10C73EFC0 | DCQ aSetoffsets
+  DATA_XREF 0x10C7BC140 | DCQ aSetoffsets
+
+STRING 0x10A27B597 | xrefs=13 | SetPosition
+  DATA_XREF 0x10B84B5B0 | DCQ aSetposition_0
+  DATA_XREF 0x10B84B7D8 | DCQ aSetposition_0
+  DATA_XREF 0x10B84B9E0 | DCQ aSetposition_0
+  DATA_XREF 0x10BA9B058 | DCQ aSetposition_0
+  DATA_XREF 0x10BA9B400 | DCQ aSetposition_0
+  DATA_XREF 0x10BA9B598 | DCQ aSetposition_0
+  DATA_XREF 0x10BB28200 | DCQ aSetposition_0
+  DATA_XREF 0x10BB28D78 | DCQ aSetposition_0
+  DATA_XREF 0x10BB2A700 | DCQ aSetposition_0
+  DATA_XREF 0x10C73EAB0 | DCQ aSetposition_0
+  DATA_XREF 0x10C73ED68 | DCQ aSetposition_0
+  DATA_XREF 0x10C73EFD0 | DCQ aSetposition_0
+  DATA_XREF 0x10C7BC100 | DCQ aSetposition_0
+
+STRING 0x10A27B5AA | xrefs=17 | SetSize
+  DATA_XREF 0x10B84B638 | DCQ aSetsize_0
+  DATA_XREF 0x10B84B7E8 | DCQ aSetsize_0
+  DATA_XREF 0x10B84B9F0 | DCQ aSetsize_0
+  DATA_XREF 0x10B85D828 | DCQ aSetsize_0
+  DATA_XREF 0x10B85D900 | DCQ aSetsize_0
+  DATA_XREF 0x10B85DA78 | DCQ aSetsize_0
+  DATA_XREF 0x10B872D58 | DCQ aSetsize_0
+  DATA_XREF 0x10B872D88 | DCQ aSetsize_0
+  DATA_XREF 0x10B872DF8 | DCQ aSetsize_0
+  DATA_XREF 0x10B87AA00 | DCQ aSetsize_0
+  DATA_XREF 0x10B87AAD8 | DCQ aSetsize_0
+  DATA_XREF 0x10B87AC50 | DCQ aSetsize_0
+  DATA_XREF 0x10C73EB38 | DCQ aSetsize_0
+  DATA_XREF 0x10C73ED78 | DCQ aSetsize_0
+  DATA_XREF 0x10C73EFE0 | DCQ aSetsize_0
+  DATA_XREF 0x10C7BC120 | DCQ aSetsize_0
+  DATA_XREF 0x10C7BC288 | DCQ aSetsize_0
+
+STRING 0x10A27C5EA | xrefs=3 | SetBrushFromAtlasInterface
+  DATA_XREF 0x10B85E010 | DCQ aSetbrushfromat
+  DATA_XREF 0x10B85E758 | DCQ aSetbrushfromat
+  DATA_XREF 0x10B85EA10 | DCQ aSetbrushfromat
+
+STRING 0x10A27C60C | xrefs=3 | SetBrushFromPathAsync
+  DATA_XREF 0x10B85E160 | DCQ aSetbrushfrompa
+  DATA_XREF 0x10B85E778 | DCQ aSetbrushfrompa
+  DATA_XREF 0x10B85EA30 | DCQ aSetbrushfrompa
+
+STRING 0x10A27C62F | xrefs=3 | SetBrushFromSoftMaterial
+  DATA_XREF 0x10B85E1E8 | DCQ aSetbrushfromso
+  DATA_XREF 0x10B85E788 | DCQ aSetbrushfromso
+  DATA_XREF 0x10B85EA40 | DCQ aSetbrushfromso
+
+STRING 0x10A27C654 | xrefs=3 | SetBrushFromSoftTexture
+  DATA_XREF 0x10B85E2B8 | DCQ aSetbrushfromso_0
+  DATA_XREF 0x10B85E798 | DCQ aSetbrushfromso_0
+  DATA_XREF 0x10B85EA50 | DCQ aSetbrushfromso_0
+
+STRING 0x10A27C66C | xrefs=3 | SetBrushFromTextureDynamic
+  DATA_XREF 0x10B85E458 | DCQ aSetbrushfromte_0
+  DATA_XREF 0x10B85E7B8 | DCQ aSetbrushfromte_0
+  DATA_XREF 0x10B85EA70 | DCQ aSetbrushfromte_0
+
+STRING 0x10A27C687 | xrefs=3 | SetBrushResourceObject
+  DATA_XREF 0x10B85E4E0 | DCQ aSetbrushresour
+  DATA_XREF 0x10B85E7C8 | DCQ aSetbrushresour
+  DATA_XREF 0x10B85EA80 | DCQ aSetbrushresour
+
+STRING 0x10A27C69E | xrefs=3 | SetBrushTintColor
+  DATA_XREF 0x10B85E568 | DCQ aSetbrushtintco
+  DATA_XREF 0x10B85E7D8 | DCQ aSetbrushtintco
+  DATA_XREF 0x10B85EA90 | DCQ aSetbrushtintco
+
+STRING 0x10A27C6BC | xrefs=3 | SetDesiredSizeOverride
+  DATA_XREF 0x10B85E678 | DCQ aSetdesiredsize_0
+  DATA_XREF 0x10B85E7F8 | DCQ aSetdesiredsize_0
+  DATA_XREF 0x10B85EAB0 | DCQ aSetdesiredsize_0
+
+STRING 0x10A27F70B | xrefs=8 | SetRenderScale
+  XREF 0x1068DC608 | owner=0x1068DC418 sub_1068DC418 | ADRL X1, aSetrenderscale; "SetRenderScale"
+  DATA_XREF 0x10B87E8C8 | DCQ aSetrenderscale
+  DATA_XREF 0x10B87F0D8 | DCQ aSetrenderscale
+  DATA_XREF 0x10B87FEE8 | DCQ aSetrenderscale
+  DATA_XREF 0x10C640BB8 | DCQ aSetrenderscale
+  DATA_XREF 0x10C641B28 | DCQ aSetrenderscale
+  DATA_XREF 0x10C641F40 | DCQ aSetrenderscale
+  DATA_XREF 0x10C7BC9F0 | DCQ aSetrenderscale
+
+STRING 0x10A27F77E | xrefs=4 | SetRenderTranslation
+  DATA_XREF 0x10B87EB68 | DCQ aSetrendertrans_2
+  DATA_XREF 0x10B87F128 | DCQ aSetrendertrans_2
+  DATA_XREF 0x10B87FF38 | DCQ aSetrendertrans_2
+  DATA_XREF 0x10C7BCA30 | DCQ aSetrendertrans_2
+
+STRING 0x10A27F997 | xrefs=2 | EWidgetGeometryMode
+  DATA_XREF 0x10B880518 | DCQ aEwidgetgeometr
+  DATA_XREF 0x10B880520 | DCQ aEwidgetgeometr
+
+STRING 0x10A28024C | xrefs=1 | EWidgetGeometryMode::Plane
+  DATA_XREF 0x10B8804E8 | DCQ aEwidgetgeometr_0
+
+STRING 0x10A280267 | xrefs=1 | EWidgetGeometryMode::Cylinder
+  DATA_XREF 0x10B8804F8 | DCQ aEwidgetgeometr_1
+
+STRING 0x10A281591 | xrefs=4 | SetAlignmentInViewport
+  DATA_XREF 0x10B8951A0 | DCQ aSetalignmentin
+  DATA_XREF 0x10B896198 | DCQ aSetalignmentin
+  DATA_XREF 0x10B897000 | DCQ aSetalignmentin
+  DATA_XREF 0x10C7BC5D8 | DCQ aSetalignmentin
+
+STRING 0x10A2815A8 | xrefs=4 | SetAnchorsInViewport
+  DATA_XREF 0x10B895228 | DCQ aSetanchorsinvi
+  DATA_XREF 0x10B8961A8 | DCQ aSetanchorsinvi
+  DATA_XREF 0x10B897010 | DCQ aSetanchorsinvi
+  DATA_XREF 0x10C7BC5C8 | DCQ aSetanchorsinvi
+
+STRING 0x10A2815D5 | xrefs=4 | SetDesiredSizeInViewport
+  DATA_XREF 0x10B895400 | DCQ aSetdesiredsize_1
+  DATA_XREF 0x10B8961D8 | DCQ aSetdesiredsize_1
+  DATA_XREF 0x10B897040 | DCQ aSetdesiredsize_1
+  DATA_XREF 0x10C7BC5B8 | DCQ aSetdesiredsize_1
+
+STRING 0x10A281665 | xrefs=4 | SetPositionInViewport
+  DATA_XREF 0x10B895900 | DCQ aSetpositioninv
+  DATA_XREF 0x10B896258 | DCQ aSetpositioninv
+  DATA_XREF 0x10B8970C0 | DCQ aSetpositioninv
+  DATA_XREF 0x10C7BC5A8 | DCQ aSetpositioninv
+
+STRING 0x10A281D5B | xrefs=3 | SetBrushResourceToMaterial
+  DATA_XREF 0x10B89AE80 | DCQ aSetbrushresour_0
+  DATA_XREF 0x10B89C0A8 | DCQ aSetbrushresour_0
+  DATA_XREF 0x10B89C430 | DCQ aSetbrushresour_0
+
+STRING 0x10A281D76 | xrefs=3 | SetBrushResourceToTexture
+  DATA_XREF 0x10B89AF50 | DCQ aSetbrushresour_1
+  DATA_XREF 0x10B89C0B8 | DCQ aSetbrushresour_1
+  DATA_XREF 0x10B89C440 | DCQ aSetbrushresour_1
+
+STRING 0x10A282003 | xrefs=3 | GetPlayerScreenWidgetGeometry
+  DATA_XREF 0x10B89CB98 | DCQ aGetplayerscree
+  DATA_XREF 0x10B89DB20 | DCQ aGetplayerscree
+  DATA_XREF 0x10B89DC98 | DCQ aGetplayerscree
+
+STRING 0x10A282042 | xrefs=3 | GetViewportWidgetGeometry
+  DATA_XREF 0x10B89CE00 | DCQ aGetviewportwid
+  DATA_XREF 0x10B89DB50 | DCQ aGetviewportwid
+  DATA_XREF 0x10B89DCC8 | DCQ aGetviewportwid
+
+STRING 0x10A2820E9 | xrefs=3 | SlotAsHorizontalBoxSlot
+  DATA_XREF 0x10B89D370 | DCQ aSlotashorizont
+  DATA_XREF 0x10B89DBB0 | DCQ aSlotashorizont
+  DATA_XREF 0x10B89DD28 | DCQ aSlotashorizont
+
+STRING 0x10A282101 | xrefs=3 | SlotAsOverlaySlot
+  DATA_XREF 0x10B89D440 | DCQ aSlotasoverlays
+  DATA_XREF 0x10B89DBC0 | DCQ aSlotasoverlays
+  DATA_XREF 0x10B89DD38 | DCQ aSlotasoverlays
+
+STRING 0x10A282174 | xrefs=3 | SlotAsVerticalBoxSlot
+  DATA_XREF 0x10B89D920 | DCQ aSlotasvertical
+  DATA_XREF 0x10B89DC20 | DCQ aSlotasvertical
+  DATA_XREF 0x10B89DD98 | DCQ aSlotasvertical
+
+STRING 0x10A2B96B1 | xrefs=3 | Montage_SetPosition
+  DATA_XREF 0x10BA853A8 | DCQ aMontageSetposi
+  DATA_XREF 0x10BA87BF8 | DCQ aMontageSetposi
+  DATA_XREF 0x10BA887F0 | DCQ aMontageSetposi
+
+STRING 0x10A2BBD12 | xrefs=3 | SetPositionWithPreviousTime
+  DATA_XREF 0x10BA9B160 | DCQ aSetpositionwit
+  DATA_XREF 0x10BA9B410 | DCQ aSetpositionwit
+  DATA_XREF 0x10BA9B5A8 | DCQ aSetpositionwit
+
+STRING 0x10A2DFAA4 | xrefs=1 | PerAssetSize
+  DATA_XREF 0x10BC48AC8 | DCQ aPerassetsize
+
+STRING 0x10A2F4469 | xrefs=1 | MiniMapTileSize
+  DATA_XREF 0x10BD1D9D8 | DCQ aMinimaptilesiz
+
+STRING 0x10A33D66D | xrefs=1 | _SETSIZE
+  XREF 0x1056B81F8 | owner=0x1056B81E8 sub_1056B81E8 | ADRL X1, aSetsize_1; "_SETSIZE"
+
+STRING 0x10A388A66 | xrefs=4 | OffsetPosition
+  DATA_XREF 0x10C20FF88 | DCQ aOffsetposition
+  DATA_XREF 0x10C2146F0 | DCQ aOffsetposition
+  DATA_XREF 0x10C23D7E8 | DCQ aOffsetposition
+  DATA_XREF 0x10C23E3C8 | DCQ aOffsetposition
+
+STRING 0x10A388A75 | xrefs=1 | bUseDefaultOffsetPosition
+  DATA_XREF 0x10C20FFC8 | DCQ aBusedefaultoff
+
+STRING 0x10A389514 | xrefs=2 | CanvasPanelSlotOffsetPositionMap
+  DATA_XREF 0x10C214AD0 | DCQ aCanvaspanelslo
+  DATA_XREF 0x10C214B90 | DCQ aCanvaspanelslo
+
+STRING 0x10A389535 | xrefs=1 | CanvasPanelSlotOffsetPositionMap_Key
+  DATA_XREF 0x10C214B50 | DCQ aCanvaspanelslo_0
+
+STRING 0x10A38955A | xrefs=2 | CanvasPanelSlotAlignmentMap
+  DATA_XREF 0x10C214BC8 | DCQ aCanvaspanelslo_1
+  DATA_XREF 0x10C214C88 | DCQ aCanvaspanelslo_1
+
+STRING 0x10A389576 | xrefs=1 | CanvasPanelSlotAlignmentMap_Key
+  DATA_XREF 0x10C214C48 | DCQ aCanvaspanelslo_2
+
+STRING 0x10A38A874 | xrefs=2 | PlotItemAttachOffsetPosition
+  DATA_XREF 0x10C21FA88 | DCQ aPlotitemattach_3
+  DATA_XREF 0x10C21FAC8 | DCQ aPlotitemattach_3
+
+STRING 0x10A3C88F0 | xrefs=3 | ExecuteLuaBinding_Image_SetBrushFromTexture_CPP
+  DATA_XREF 0x10C42A2C0 | DCQ aExecuteluabind_9
+  DATA_XREF 0x10C42C2A8 | DCQ aExecuteluabind_9
+  DATA_XREF 0x10C42C9B0 | DCQ aExecuteluabind_9
+
+STRING 0x10A3CEC85 | xrefs=8 | AddTile
+  XREF 0x106BA8FE8 | owner=0x106BA8F48 USPImageTileView_RegisterLuaType | ADRL X1, aAddtile; "AddTile"
+  XREF 0x106BAF36C | owner=0x106BAF2CC USPMapView_RegisterLuaType | ADRL X1, aAddtile; "AddTile"
+  DATA_XREF 0x10C46B3B8 | DCQ aAddtile
+  DATA_XREF 0x10C46B978 | DCQ aAddtile
+  DATA_XREF 0x10C46BD58 | DCQ aAddtile
+  DATA_XREF 0x10C4AA070 | DCQ aAddtile
+  DATA_XREF 0x10C4AAD90 | DCQ aAddtile
+  DATA_XREF 0x10C4AB3F0 | DCQ aAddtile
+
+STRING 0x10A3CECA7 | xrefs=8 | RemoveTile
+  XREF 0x106BA901C | owner=0x106BA8F48 USPImageTileView_RegisterLuaType | ADRL X1, aRemovetile; "RemoveTile"
+  XREF 0x106BAF3A0 | owner=0x106BAF2CC USPMapView_RegisterLuaType | ADRL X1, aRemovetile; "RemoveTile"
+  DATA_XREF 0x10C46B5C0 | DCQ aRemovetile
+  DATA_XREF 0x10C46B9A8 | DCQ aRemovetile
+  DATA_XREF 0x10C46BD88 | DCQ aRemovetile
+  DATA_XREF 0x10C4AA3D0 | DCQ aRemovetile
+  DATA_XREF 0x10C4AADE0 | DCQ aRemovetile
+  DATA_XREF 0x10C4AB440 | DCQ aRemovetile
+
+STRING 0x10A3CECD4 | xrefs=2 | TileSizeX
+  DATA_XREF 0x10C46B7F8 | DCQ aTilesizex
+  DATA_XREF 0x10C4AACD0 | DCQ aTilesizex
+
+STRING 0x10A3CECDE | xrefs=2 | TileSizeY
+  DATA_XREF 0x10C46B830 | DCQ aTilesizey
+  DATA_XREF 0x10C4AAD08 | DCQ aTilesizey
+
+STRING 0x10A3CECE8 | xrefs=7 | SetTileSize
+  XREF 0x106BA90B8 | owner=0x106BA8F48 USPImageTileView_RegisterLuaType | ADRL X1, aSettilesize; "SetTileSize"
+  DATA_XREF 0x10C46B888 | DCQ aSettilesize
+  DATA_XREF 0x10C46B9E8 | DCQ aSettilesize
+  DATA_XREF 0x10C46BDC8 | DCQ aSettilesize
+  DATA_XREF 0x10C4AAD60 | DCQ aSettilesize
+  DATA_XREF 0x10C4AAE80 | DCQ aSettilesize
+  DATA_XREF 0x10C4AB4E0 | DCQ aSettilesize
+
+STRING 0x10A3D5024 | xrefs=6 | SetMapSize
+  DATA_XREF 0x10C4AA718 | DCQ aSetmapsize
+  DATA_XREF 0x10C4AAE20 | DCQ aSetmapsize
+  DATA_XREF 0x10C4AB480 | DCQ aSetmapsize
+  DATA_XREF 0x10C6B0DA0 | DCQ aSetmapsize
+  DATA_XREF 0x10C6B0F40 | DCQ aSetmapsize
+  DATA_XREF 0x10C6B1208 | DCQ aSetmapsize
+
+STRING 0x10A3D5131 | xrefs=1 | MapTile
+  DATA_XREF 0x10C4ABA38 | DCQ aMaptile
+
+STRING 0x10A3DE892 | xrefs=7 | ResetPosition
+  DATA_XREF 0x10C503BB0 | DCQ aResetposition
+  DATA_XREF 0x10C504178 | DCQ aResetposition
+  DATA_XREF 0x10C5044F8 | DCQ aResetposition
+  DATA_XREF 0x10C53D498 | DCQ aResetposition
+  DATA_XREF 0x10CBB9808 | DCQ aResetposition
+  DATA_XREF 0x10CBB9E48 | DCQ aResetposition
+  DATA_XREF 0x10CBBDA08 | DCQ aResetposition
+
+STRING 0x10A41681F | xrefs=3 | SetSizePadding
+  DATA_XREF 0x10C7034B8 | DCQ aSetsizepadding
+  DATA_XREF 0x10C703890 | DCQ aSetsizepadding
+  DATA_XREF 0x10C704128 | DCQ aSetsizepadding
+
+STRING 0x10A41E64E | xrefs=9 | /Users/happyelements/UE5/Builds/LSJ-0102001009/G/IOS_1.0_official_Weekly_Global_Game/Project/Plugins/SPProject/SPGame/Source/SPGameFramework/LuaFlow/UIComponent/SPMapView/SPMapView.cpp
+  XREF 0x106B82CFC | owner=0x106B82CB4 HYP_SPMapView_ConfigureTileView | ADRL X2, aUsersHappyelem_586; "/Users/happyelements/UE5/Builds/LSJ-010"...
+  DATA_XREF 0x10C73F5E0 | DCQ aUsersHappyelem_586
+  DATA_XREF 0x10C73F600 | DCQ aUsersHappyelem_586
+  DATA_XREF 0x10C73F620 | DCQ aUsersHappyelem_586
+  DATA_XREF 0x10C73F640 | DCQ aUsersHappyelem_586
+  DATA_XREF 0x10C73F660 | DCQ aUsersHappyelem_586
+  DATA_XREF 0x10C73F680 | DCQ aUsersHappyelem_586
+  DATA_XREF 0x10C73F6A0 | DCQ aUsersHappyelem_586
+  DATA_XREF 0x10C73F6C0 | DCQ aUsersHappyelem_586
+
+STRING 0x10A41F0AA | xrefs=2 | USPMapView
+  XREF 0x106BAF2E4 | owner=0x106BAF2CC USPMapView_RegisterLuaType | ADRL X1, aUspmapview; "USPMapView"
+  XREF 0x106BAF328 | owner=0x106BAF2CC USPMapView_RegisterLuaType | ADRL X1, aUspmapview; "USPMapView"
+
+STRING 0x10A43CD92 | xrefs=1 | SetMapSizeInWorld
+  XREF 0x107413FA0 | owner=0x1074139FC USPMapStatus_RegisterLuaType | ADRL X1, aSetmapsizeinwo; "SetMapSizeInWorld"
+
+STRING 0x10A447CC5 | xrefs=2 | UButtonSlot_SetPadding
+  XREF 0x1079B8D44 | owner=0x1079B8C84 sub_1079B8C84 | ADRL X8, aUbuttonslotSet; "UButtonSlot_SetPadding"
+  XREF 0x1079B8D88 | owner=0x1079B8C84 sub_1079B8C84 | ADRL X8, aUbuttonslotSet; "UButtonSlot_SetPadding"
+
+STRING 0x10A447D16 | xrefs=1 | [UButtonSlot.SetPadding] argument #2 type mismatch: expected FMargin, got %s
+  XREF 0x1079B8DD0 | owner=0x1079B8C84 sub_1079B8C84 | ADRL X1, aUbuttonslotSet_0; "[UButtonSlot.SetPadding] argument #2 ty"...
+
+STRING 0x10A447F12 | xrefs=2 | UCanvasPanelSlot
+  XREF 0x1079B9498 | owner=0x1079B9480 sub_1079B9480 | ADRL X1, aUcanvaspanelsl; "UCanvasPanelSlot"
+  XREF 0x1079B94E4 | owner=0x1079B9480 sub_1079B9480 | ADRL X1, aUcanvaspanelsl; "UCanvasPanelSlot"
+
+STRING 0x10A447F59 | xrefs=2 | UCanvasPanelSlot_SetLayout
+  XREF 0x1079B9634 | owner=0x1079B9568 sub_1079B9568 | ADRL X8, aUcanvaspanelsl_0; "UCanvasPanelSlot_SetLayout"
+  XREF 0x1079B9678 | owner=0x1079B9568 sub_1079B9568 | ADRL X8, aUcanvaspanelsl_0; "UCanvasPanelSlot_SetLayout"
+
+STRING 0x10A447F74 | xrefs=18 | [%s] argument #1 must be a valid UCanvasPanelSlot; got type=%s
+  XREF 0x1079B9684 | owner=0x1079B9568 sub_1079B9568 | ADRL X1, aSArgument1Must_2; "[%s] argument #1 must be a valid UCanva"...
+  XREF 0x1079B97F0 | owner=0x1079B96E0 sub_1079B96E0 | ADRL X1, aSArgument1Must_2; "[%s] argument #1 must be a valid UCanva"...
+  XREF 0x1079B991C | owner=0x1079B9810 sub_1079B9810 | ADRL X1, aSArgument1Must_2; "[%s] argument #1 must be a valid UCanva"...
+  XREF 0x1079B9A74 | owner=0x1079B9978 sub_1079B9978 | ADRL X1, aSArgument1Must_2; "[%s] argument #1 must be a valid UCanva"...
+  XREF 0x1079B9BA4 | owner=0x1079B9A98 sub_1079B9A98 | ADRL X1, aSArgument1Must_2; "[%s] argument #1 must be a valid UCanva"...
+  XREF 0x1079B9CFC | owner=0x1079B9C00 sub_1079B9C00 | ADRL X1, aSArgument1Must_2; "[%s] argument #1 must be a valid UCanva"...
+  XREF 0x1079B9E30 | owner=0x1079B9D20 sub_1079B9D20 | ADRL X1, aSArgument1Must_2; "[%s] argument #1 must be a valid UCanva"...
+  XREF 0x1079B9F9C | owner=0x1079B9E8C sub_1079B9E8C | ADRL X1, aSArgument1Must_2; "[%s] argument #1 must be a valid UCanva"...
+  XREF 0x1079BA0D4 | owner=0x1079B9FC4 sub_1079B9FC4 | ADRL X1, aSArgument1Must_2; "[%s] argument #1 must be a valid UCanva"...
+  XREF 0x1079BA240 | owner=0x1079BA130 sub_1079BA130 | ADRL X1, aSArgument1Must_2; "[%s] argument #1 must be a valid UCanva"...
+  XREF 0x1079BA374 | owner=0x1079BA268 sub_1079BA268 | ADRL X1, aSArgument1Must_2; "[%s] argument #1 must be a valid UCanva"...
+  XREF 0x1079BA4CC | owner=0x1079BA3D0 sub_1079BA3D0 | ADRL X1, aSArgument1Must_2; "[%s] argument #1 must be a valid UCanva"...
+  XREF 0x1079BA618 | owner=0x1079BA4F0 sub_1079BA4F0 | ADRL X1, aSArgument1Must_2; "[%s] argument #1 must be a valid UCanva"...
+  XREF 0x1079BA724 | owner=0x1079BA638 sub_1079BA638 | ADRL X1, aSArgument1Must_2; "[%s] argument #1 must be a valid UCanva"...
+  XREF 0x1079BA868 | owner=0x1079BA744 sub_1079BA744 | ADRL X1, aSArgument1Must_2; "[%s] argument #1 must be a valid UCanva"...
+  XREF 0x1079BA974 | owner=0x1079BA888 sub_1079BA888 | ADRL X1, aSArgument1Must_2; "[%s] argument #1 must be a valid UCanva"...
+  XREF 0x1079BAAA0 | owner=0x1079BA994 sub_1079BA994 | ADRL X1, aSArgument1Must_2; "[%s] argument #1 must be a valid UCanva"...
+  XREF 0x1079BAC08 | owner=0x1079BAAFC sub_1079BAAFC | ADRL X1, aSArgument1Must_2; "[%s] argument #1 must be a valid UCanva"...
+
+STRING 0x10A447FB3 | xrefs=1 | [UCanvasPanelSlot.SetLayout] argument #2 type mismatch: expected FAnchorData, got %s
+  XREF 0x1079B96C0 | owner=0x1079B9568 sub_1079B9568 | ADRL X1, aUcanvaspanelsl_1; "[UCanvasPanelSlot.SetLayout] argument #"...
+
+STRING 0x10A448008 | xrefs=2 | UCanvasPanelSlot_GetLayout
+  XREF 0x1079B97A0 | owner=0x1079B96E0 sub_1079B96E0 | ADRL X8, aUcanvaspanelsl_2; "UCanvasPanelSlot_GetLayout"
+  XREF 0x1079B97E4 | owner=0x1079B96E0 sub_1079B96E0 | ADRL X8, aUcanvaspanelsl_2; "UCanvasPanelSlot_GetLayout"
+
+STRING 0x10A448057 | xrefs=2 | UCanvasPanelSlot_SetPosition
+  XREF 0x1079B98CC | owner=0x1079B9810 sub_1079B9810 | ADRL X8, aUcanvaspanelsl_3; "UCanvasPanelSlot_SetPosition"
+  XREF 0x1079B9910 | owner=0x1079B9810 sub_1079B9810 | ADRL X8, aUcanvaspanelsl_3; "UCanvasPanelSlot_SetPosition"
+
+STRING 0x10A448074 | xrefs=1 | [UCanvasPanelSlot.SetPosition] argument #2 type mismatch: expected FVector2D, got %s
+  XREF 0x1079B9958 | owner=0x1079B9810 sub_1079B9810 | ADRL X1, aUcanvaspanelsl_4; "[UCanvasPanelSlot.SetPosition] argument"...
+
+STRING 0x10A4480C9 | xrefs=2 | UCanvasPanelSlot_GetPosition
+  XREF 0x1079B9A38 | owner=0x1079B9978 sub_1079B9978 | ADRL X8, aUcanvaspanelsl_5; "UCanvasPanelSlot_GetPosition"
+  XREF 0x1079B9A68 | owner=0x1079B9978 sub_1079B9978 | ADRL X8, aUcanvaspanelsl_5; "UCanvasPanelSlot_GetPosition"
+
+STRING 0x10A4480E6 | xrefs=2 | UCanvasPanelSlot_SetSize
+  XREF 0x1079B9B54 | owner=0x1079B9A98 sub_1079B9A98 | ADRL X8, aUcanvaspanelsl_6; "UCanvasPanelSlot_SetSize"
+  XREF 0x1079B9B98 | owner=0x1079B9A98 sub_1079B9A98 | ADRL X8, aUcanvaspanelsl_6; "UCanvasPanelSlot_SetSize"
+
+STRING 0x10A4480FF | xrefs=1 | [UCanvasPanelSlot.SetSize] argument #2 type mismatch: expected FVector2D, got %s
+  XREF 0x1079B9BE0 | owner=0x1079B9A98 sub_1079B9A98 | ADRL X1, aUcanvaspanelsl_7; "[UCanvasPanelSlot.SetSize] argument #2 "...
+
+STRING 0x10A448150 | xrefs=2 | UCanvasPanelSlot_GetSize
+  XREF 0x1079B9CC0 | owner=0x1079B9C00 sub_1079B9C00 | ADRL X8, aUcanvaspanelsl_8; "UCanvasPanelSlot_GetSize"
+  XREF 0x1079B9CF0 | owner=0x1079B9C00 sub_1079B9C00 | ADRL X8, aUcanvaspanelsl_8; "UCanvasPanelSlot_GetSize"
+
+STRING 0x10A448169 | xrefs=2 | UCanvasPanelSlot_SetOffsets
+  XREF 0x1079B9DE0 | owner=0x1079B9D20 sub_1079B9D20 | ADRL X8, aUcanvaspanelsl_9; "UCanvasPanelSlot_SetOffsets"
+  XREF 0x1079B9E24 | owner=0x1079B9D20 sub_1079B9D20 | ADRL X8, aUcanvaspanelsl_9; "UCanvasPanelSlot_SetOffsets"
+
+STRING 0x10A448185 | xrefs=1 | [UCanvasPanelSlot.SetOffsets] argument #2 type mismatch: expected FMargin, got %s
+  XREF 0x1079B9E6C | owner=0x1079B9D20 sub_1079B9D20 | ADRL X1, aUcanvaspanelsl_10; "[UCanvasPanelSlot.SetOffsets] argument "...
+
+STRING 0x10A4481D7 | xrefs=2 | UCanvasPanelSlot_GetOffsets
+  XREF 0x1079B9F60 | owner=0x1079B9E8C sub_1079B9E8C | ADRL X8, aUcanvaspanelsl_11; "UCanvasPanelSlot_GetOffsets"
+  XREF 0x1079B9F90 | owner=0x1079B9E8C sub_1079B9E8C | ADRL X8, aUcanvaspanelsl_11; "UCanvasPanelSlot_GetOffsets"
+
+STRING 0x10A448226 | xrefs=2 | UCanvasPanelSlot_SetAnchors
+  XREF 0x1079BA084 | owner=0x1079B9FC4 sub_1079B9FC4 | ADRL X8, aUcanvaspanelsl_12; "UCanvasPanelSlot_SetAnchors"
+  XREF 0x1079BA0C8 | owner=0x1079B9FC4 sub_1079B9FC4 | ADRL X8, aUcanvaspanelsl_12; "UCanvasPanelSlot_SetAnchors"
+
+STRING 0x10A448242 | xrefs=1 | [UCanvasPanelSlot.SetAnchors] argument #2 type mismatch: expected FAnchors, got %s
+  XREF 0x1079BA110 | owner=0x1079B9FC4 sub_1079B9FC4 | ADRL X1, aUcanvaspanelsl_13; "[UCanvasPanelSlot.SetAnchors] argument "...
+
+STRING 0x10A448295 | xrefs=2 | UCanvasPanelSlot_GetAnchors
+  XREF 0x1079BA204 | owner=0x1079BA130 sub_1079BA130 | ADRL X8, aUcanvaspanelsl_14; "UCanvasPanelSlot_GetAnchors"
+  XREF 0x1079BA234 | owner=0x1079BA130 sub_1079BA130 | ADRL X8, aUcanvaspanelsl_14; "UCanvasPanelSlot_GetAnchors"
+
+STRING 0x10A4482B1 | xrefs=2 | UCanvasPanelSlot_SetAlignment
+  XREF 0x1079BA324 | owner=0x1079BA268 sub_1079BA268 | ADRL X8, aUcanvaspanelsl_15; "UCanvasPanelSlot_SetAlignment"
+  XREF 0x1079BA368 | owner=0x1079BA268 sub_1079BA268 | ADRL X8, aUcanvaspanelsl_15; "UCanvasPanelSlot_SetAlignment"
+
+STRING 0x10A4482CF | xrefs=1 | [UCanvasPanelSlot.SetAlignment] argument #2 type mismatch: expected FVector2D, got %s
+  XREF 0x1079BA3B0 | owner=0x1079BA268 sub_1079BA268 | ADRL X1, aUcanvaspanelsl_16; "[UCanvasPanelSlot.SetAlignment] argumen"...
+
+STRING 0x10A448325 | xrefs=2 | UCanvasPanelSlot_GetAlignment
+  XREF 0x1079BA490 | owner=0x1079BA3D0 sub_1079BA3D0 | ADRL X8, aUcanvaspanelsl_17; "UCanvasPanelSlot_GetAlignment"
+  XREF 0x1079BA4C0 | owner=0x1079BA3D0 sub_1079BA3D0 | ADRL X8, aUcanvaspanelsl_17; "UCanvasPanelSlot_GetAlignment"
+
+STRING 0x10A448343 | xrefs=1 | [%s] expected (valid UCanvasPanelSlot self, boolean bAutoSize), got count=%d and argument #2 type=%s
+  XREF 0x1079BA5D4 | owner=0x1079BA4F0 sub_1079BA4F0 | ADRL X1, aSExpectedValid_1; "[%s] expected (valid UCanvasPanelSlot s"...
+
+STRING 0x10A4483A8 | xrefs=2 | UCanvasPanelSlot_SetAutoSize
+  XREF 0x1079BA5C8 | owner=0x1079BA4F0 sub_1079BA4F0 | ADRL X8, aUcanvaspanelsl_18; "UCanvasPanelSlot_SetAutoSize"
+  XREF 0x1079BA60C | owner=0x1079BA4F0 sub_1079BA4F0 | ADRL X8, aUcanvaspanelsl_18; "UCanvasPanelSlot_SetAutoSize"
+
+STRING 0x10A4483C5 | xrefs=2 | UCanvasPanelSlot_GetAutoSize
+  XREF 0x1079BA6D4 | owner=0x1079BA638 sub_1079BA638 | ADRL X8, aUcanvaspanelsl_19; "UCanvasPanelSlot_GetAutoSize"
+  XREF 0x1079BA718 | owner=0x1079BA638 sub_1079BA638 | ADRL X8, aUcanvaspanelsl_19; "UCanvasPanelSlot_GetAutoSize"
+
+STRING 0x10A4483E2 | xrefs=1 | [%s] expected (valid UCanvasPanelSlot self, integer ZOrder), got count=%d and argument #2 type=%s
+  XREF 0x1079BA824 | owner=0x1079BA744 sub_1079BA744 | ADRL X1, aSExpectedValid_2; "[%s] expected (valid UCanvasPanelSlot s"...
+
+STRING 0x10A448444 | xrefs=2 | UCanvasPanelSlot_SetZOrder
+  XREF 0x1079BA818 | owner=0x1079BA744 sub_1079BA744 | ADRL X8, aUcanvaspanelsl_20; "UCanvasPanelSlot_SetZOrder"
+  XREF 0x1079BA85C | owner=0x1079BA744 sub_1079BA744 | ADRL X8, aUcanvaspanelsl_20; "UCanvasPanelSlot_SetZOrder"
+
+STRING 0x10A44845F | xrefs=2 | UCanvasPanelSlot_GetZOrder
+  XREF 0x1079BA924 | owner=0x1079BA888 sub_1079BA888 | ADRL X8, aUcanvaspanelsl_21; "UCanvasPanelSlot_GetZOrder"
+  XREF 0x1079BA968 | owner=0x1079BA888 sub_1079BA888 | ADRL X8, aUcanvaspanelsl_21; "UCanvasPanelSlot_GetZOrder"
+
+STRING 0x10A44847A | xrefs=2 | UCanvasPanelSlot_SetMinimum
+  XREF 0x1079BAA50 | owner=0x1079BA994 sub_1079BA994 | ADRL X8, aUcanvaspanelsl_22; "UCanvasPanelSlot_SetMinimum"
+  XREF 0x1079BAA94 | owner=0x1079BA994 sub_1079BA994 | ADRL X8, aUcanvaspanelsl_22; "UCanvasPanelSlot_SetMinimum"
+
+STRING 0x10A448496 | xrefs=1 | [UCanvasPanelSlot.SetMinimum] argument #2 type mismatch: expected FVector2D, got %s
+  XREF 0x1079BAADC | owner=0x1079BA994 sub_1079BA994 | ADRL X1, aUcanvaspanelsl_23; "[UCanvasPanelSlot.SetMinimum] argument "...
+
+STRING 0x10A4484EA | xrefs=2 | UCanvasPanelSlot_SetMaximum
+  XREF 0x1079BABB8 | owner=0x1079BAAFC sub_1079BAAFC | ADRL X8, aUcanvaspanelsl_24; "UCanvasPanelSlot_SetMaximum"
+  XREF 0x1079BABFC | owner=0x1079BAAFC sub_1079BAAFC | ADRL X8, aUcanvaspanelsl_24; "UCanvasPanelSlot_SetMaximum"
+
+STRING 0x10A448506 | xrefs=1 | [UCanvasPanelSlot.SetMaximum] argument #2 type mismatch: expected FVector2D, got %s
+  XREF 0x1079BAC44 | owner=0x1079BAAFC sub_1079BAAFC | ADRL X1, aUcanvaspanelsl_25; "[UCanvasPanelSlot.SetMaximum] argument "...
+
+STRING 0x10A44855A | xrefs=2 | UHorizontalBoxSlot
+  XREF 0x1079BACFC | owner=0x1079BACE4 sub_1079BACE4 | ADRL X1, aUhorizontalbox; "UHorizontalBoxSlot"
+  XREF 0x1079BAD48 | owner=0x1079BACE4 sub_1079BACE4 | ADRL X1, aUhorizontalbox; "UHorizontalBoxSlot"
+STRING_HITS_TRUNCATED_AT=100
+STRING_SUMMARY hits=100 xref_sites=373
+
+FINAL SUMMARY
+-------------
+Rename manifest entries=101
+Rename application counts={'RENAMED': 1, 'ALREADY_CORRECT': 100, 'SKIP_NON_GENERIC_EXISTING_NAME': 0, 'SKIP_NOT_FUNCTION': 0, 'NAME_COLLISION_OR_ERROR': 0, 'COMMENT_ERRORS': 0, 'MANIFEST_ERRORS': 0}
+Rename verification counts={'NAME_MATCH': 101, 'NAME_MISMATCH': 0, 'COMMENT_MATCH': 101, 'COMMENT_MISMATCH': 0, 'FUNCTION_MISSING': 0}
+Primary new target=0x1041E5AA0
+No semantic role is asserted for 0x1041E5AA0 until its body/callers/type evidence are inspected.
+Output path=/tmp/SilverPalace_SPMapView_Layout_Record_Dispatch_Trace.txt
+END OF TRACE
