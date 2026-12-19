@@ -603,3 +603,14 @@ Reviewed the latest user-posted `j.txt` report (blob SHA `1447b3e59cdc5c57a351c7
 Added `tools/map_asset_inventory/chest_probe/ida_iostore_provider_lazy_factory_trace.py` at commit `79330383e5ef1178d73e3e6b24d59243ddb4aab0`. It dumps `sub_1010EAF70`, `sub_1010ECB74`, `sub_109E6D790`, the main static initializer and accessor, both provider consumers (including the IoStore mount path), exact xrefs to the provider pointer/state/guard, and surrounding instructions for direct pointer xrefs. It does not rename IDA functions, patch bytes, attach to the process, read live memory, or scan the core.
 
 README updated in commit `adcbb90aaa239c72b48ff65c45ecb1a5e87269e9`. Helper not yet run by the user. AES-256 Default key remains unrecovered until a candidate passes the target container directory-index validation. Continue to ignore `.33` content and do not create another core dump.
+
+
+## 31. Provider wrapper construction is a dispatch object; resolve its virtual methods
+
+Reviewed the user-run provider lazy-factory report. `sub_1010ECB74` is not an AES-key generator: it initializes a wrapper/dispatch object in `qword_10D1DF698`. It manages state in `dword_10D1DF6A0`, invokes `sub_100F832A0` for storage setup, installs temporary vtable `off_10B60EDB8`, calls `sub_100F8F154`, then installs final vtable `off_10B60ED38` and stores the returned value and initializer argument `a1` at object offsets `+0x10` and `+0x18`. Its only direct caller is `InitFunc_83958` at `0x107D15AF8` (call at `0x107D15B34`). The cleanup callback `sub_1010EAF70` destroys/deallocates this wrapper payload.
+
+Important contract from confirmed callsites: code calls the final object's virtual method at vtable byte offset `+0x38` as an availability/boolean test; if true, it calls vtable byte offset `+0x60` with a zero-initialized 32-byte output buffer. This happens in the zero-GUID key path (`sub_10237E650`) and the IoStore mount path (`sub_10238D078`). The target methods in final vtable `off_10B60ED38` are therefore the immediate next targets; their implementations have not yet been resolved. `a1` from `InitFunc_83958` may identify the concrete callback/source object.
+
+Added `tools/map_asset_inventory/chest_probe/ida_iostore_provider_vtable_trace.py` at commit `cc3a468edc5be5fe6da8be8cdb586801a8eae2b7`. It dumps `InitFunc_83958`, wrapper construction/cleanup helpers, both vtables (`off_10B60ED38` and `off_10B60EDB8`), vtable slots 7 and 12 (`+0x38` and `+0x60`), implementation functions, data xrefs, and the mount/consumer callsites. It uses no process attachment, live-memory reads, or core scan. Script not yet run by the user.
+
+Current AES-256 Default key remains unrecovered; no candidate has passed target directory-index validation. Continue to ignore `.33` content and do not create another core dump.
