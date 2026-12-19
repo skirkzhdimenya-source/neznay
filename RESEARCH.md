@@ -634,3 +634,24 @@ The previously suspected helper `sub_100F8F154` is not key material: it atomical
 Added `tools/map_asset_inventory/chest_probe/ida_iostore_provider_callback_trace.py` at commit `7f44f9760b5aa6c1ab77d7db7673b07c0a2c2041`. It traces `sub_107D14EBC`, its direct callees, code/data/string references, and the static initializer. The helper is read-only to the IDB and does not attach to the process, read live memory, or scan the core. Awaiting the user-run report at `/tmp/SilverPalace_IoStore_Provider_Callback_Trace.txt`.
 
 Current AES-256 Default key remains unrecovered. Continue to ignore all `.33` content and do not create another core dump.
+
+
+## 33. Provider callback returns a static 32-byte constant; validate it against the target UTOC
+
+The user-run callback trace resolves `sub_107D14EBC` completely. Its instructions load two consecutive 16-byte vectors from `xmmword_10A8249F8` and store both to the caller's output buffer. There are no calls, branches, runtime inputs, derivation steps, or network/config reads in this function. The bytes are therefore a compile-time constant embedded in the Mach-O `__const` segment, not a value derived at runtime.
+
+The provider wrapper's `+0x60` method forwards the 32-byte output buffer to this callback. The provider availability method `+0x38` always returns true. This establishes the embedded constant as the provider's zero-GUID Default material source. It is a strong AES-256 candidate, but it is not considered a recovered container key until CUE4Parse's `IoStoreReader.TestAesKey` returns true for the exact target `pakchunk0-extern-iosclient.utoc` directory index.
+
+Do not print or commit key bytes. The focused validator reads the constant directly from the installed Mach-O by mapping its virtual address `0x10A8249F8` through the image's `LC_SEGMENT_64` load commands, computes only a SHA-256 fingerprint for the report, and tests the bytes against the exact target reader. It does not create a key file, submit mappings for other GUIDs, scan the process/core, or inspect any `.33` directory. It only searches the two known installed Paks roots for the exact target UTOC name and filters `1.0.0.33-001`.
+
+Added `tools/map_asset_inventory/chest_probe/DefaultKeyProbe.csproj` and `DefaultKeyProbe.cs`. The project excludes the existing broad `Program.cs`, whose previous zero-GUID fallback would repeat the prohibited core scan; do not run the old project for this test. The dedicated validator has been committed and fetched back for verification. It has not been built or executed on the user's Mac yet.
+
+Run from the existing `~/SilverPalaceMapInventory/chest_probe` folder:
+
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/DefaultKeyProbe.csproj" -o DefaultKeyProbe.csproj
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/DefaultKeyProbe.cs" -o DefaultKeyProbe.cs
+    dotnet run --project DefaultKeyProbe.csproj
+
+Expected report fields include target UTOC count, encryption GUID, encrypted/index flags, key SHA-256 fingerprint, directory-index PASS/FAIL, and whether CUE4Parse subsequently mounted the reader. A PASS is the required confirmation; a fingerprint alone is not proof.
+
+Until that exact test passes, record the AES-256 Default key as a candidate, not recovered. Continue excluding all `.33` content and do not create another core dump.
