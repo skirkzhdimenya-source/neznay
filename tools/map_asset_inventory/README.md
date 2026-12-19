@@ -419,7 +419,18 @@ set -euo pipefail
 
 curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/32143391c4beef6b4abb0fd355dac54de1519974/tools/map_asset_inventory/ProcessContainerAudit.sh" -o ~/SilverPalaceMapInventory/ProcessContainerAudit.sh
 chmod +x ~/SilverPalaceMapInventory/ProcessContainerAudit.sh
-~/SilverPalaceMapInventory/ProcessContainerAudit.sh
+DURATION=45 ~/SilverPalaceMapInventory/ProcessContainerAudit.sh
 ```
 
 The script requests administrator authorization for `fs_usage`. During the 20-second trace, leave Silver Palace running and open the in-game world map; this makes resource reads triggered by opening the map more likely to appear. The full raw trace is retained at `~/SilverPalaceMapInventory/process_audit/fs_usage_raw.txt`, and the filtered resource events at `~/SilverPalaceMapInventory/process_audit/fs_usage_resources.txt`. To observe for a different duration, set `DURATION=40` before the command (allowed range 5–120 seconds). If multiple matching processes are running, the script prints candidates and stops rather than silently auditing the wrong PID.
+
+
+#### Capture the actual in-game world-map screen
+
+For the next map-asset search, do this audit while the world-map screen is actively opened:
+1. Leave Silver Palace running in the open world.
+2. Start the 45-second audit command below.
+3. When Terminal prints `Starting 45-second filesystem trace`, open the in-game world map, pan or zoom once, and leave it open until the audit exits.
+4. The report is saved to `~/SilverPalaceMapInventory/process_audit/SilverPalace_ProcessResourceAudit.txt` and copied to the clipboard.
+
+The timing matters: the audit only records filesystem events observed during its trace window. Opening the map before or after that window does not identify which assets were read by the map screen.
