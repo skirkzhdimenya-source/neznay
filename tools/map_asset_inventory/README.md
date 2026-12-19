@@ -354,8 +354,8 @@ Run from the existing `~/SilverPalaceMapInventory/chest_probe` folder:
 
 ```bash
 curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/204bb2002284fa69b9286b15681e0adb9f6afd28/tools/map_asset_inventory/chest_probe/MainMapTextureExport.csproj" -o MainMapTextureExport.csproj
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/5cbbcc2329bc72f562ea65aff2037230a1ddec25/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
-dotnet run --project MainMapTextureExport.csproj
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/92ed7c9edfa915b4ce5e30040f865c1cf7e78554/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
+dotnet run --project MainMapTextureExport.csproj -- --header-diagnostic
 ```
 
 
@@ -378,3 +378,6 @@ The user's latest diagnostic run showed that the five mounted `mapswpsp_ow_main`
 
 
 The user's latest successful build then enumerated 17 base packages from the five map-split readers. Every attempt to load those packages failed before package parsing with the same `Invalid bool value` error, while parsing the reader's `ContainerHeader`. The current helper therefore stops after a targeted header diagnostic: it prints the raw header signature/version and first/last bytes, then attempts to parse the same decoded bytes with the Silver Palace and standard UE 5.4 profiles. The purpose is to verify the profile-specific 8-byte adjustment in CUE4Parse's `FIoContainerHeader` parser; that adjustment is a candidate explanation, not yet a confirmed root cause. Source is pinned to `5cbbcc2329bc72f562ea65aff2037230a1ddec25`; a local build and run are pending.
+
+
+The latest diagnostic run showed that both CUE4Parse header parses fail for all five map-split headers. Each has the expected signature and raw header version 4, but the current parsers reach invalid boolean values. A four-byte zero immediately before the current parser cursor in the tail bytes may be the actual soft-package-reference flag, suggesting the cursor may be four bytes too far forward even before the Silver Palace-specific eight-byte adjustment. This is only a hypothesis. The helper now traces the exact cursor after each base/optional package array, name map, localized table, and redirect table, then prints the int32 at the proposed cursor (`beforeSilverAdjustment - 4`) beside the current Silver Palace cursor. Run only the header diagnostic with the `--header-diagnostic` argument; package loads and PNG export remain disabled in that mode. Source commit: 92ed7c9edfa915b4ce5e30040f865c1cf7e78554.
