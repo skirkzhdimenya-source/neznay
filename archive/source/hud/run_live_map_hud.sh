@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-SOURCE_REV="61be3759913c9b130f63343910246b7437d8d5c2"
+SOURCE_REV="d4c11d741438a828341aa516e5a4897870c07fae"
 RAW="https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/$SOURCE_REV/archive/source"
 DIR="$HOME/SilverPalaceHUD"
 JSON="/tmp/sp_live_position.json"
@@ -63,16 +63,17 @@ if ! /usr/bin/grep -Fq 'transform.translateX(by: center.x, yBy: center.y)' Silve
    ! /usr/bin/grep -Fq 'panel.titlebarAppearsTransparent = true' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'panel.titlebarSeparatorStyle = .none' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'panel.toolbarStyle = .unified' SilverPalaceHUD.swift ||
-   ! /usr/bin/grep -Fq 'constant: titlebarInset + 10' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'mapView.topAnchor.constraint(equalTo: panel.contentLayoutGuide.topAnchor, constant: 10)' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'mapView.bottomAnchor.constraint(equalTo: footer.topAnchor, constant: -7)' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'footer.bottomAnchor.constraint(equalTo: effect.bottomAnchor, constant: -10)' SilverPalaceHUD.swift ||
-   ! /usr/bin/grep -Fq 'panel.minSize = NSSize(width: 360, height: 220)' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'panel.minSize = NSSize(width: 360, height: 200)' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'panel.contentMinSize = NSSize(width: 360, height: 160)' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'panel.setContentSize(NSSize(width: contentWidth, height: mapHeight + 55))' SilverPalaceHUD.swift; then
     echo "ERROR: downloaded HUD source failed its version/content checks."
     exit 1
 fi
 
-if /usr/bin/grep -Eq 'WindowDragView|HUDWindow|drawOffscreenIndicator|edgeIndicatorFromOpacity|animationTimer|toggleZoomState|styleMask: \\[.borderless, .resizable\\]|effect[.]layer[?]?[.]cornerRadius|mapView[.]layer[?]?[.]cornerRadius|mapAspectConstraint|mapView[.]heightAnchor[.]constraint[(]equalTo: mapView[.]widthAnchor' SilverPalaceHUD.swift; then
+if /usr/bin/grep -Eq 'WindowDragView|HUDWindow|drawOffscreenIndicator|edgeIndicatorFromOpacity|animationTimer|toggleZoomState|styleMask: \\[.borderless, .resizable\\]|effect[.]layer[?]?[.]cornerRadius|mapView[.]layer[?]?[.]cornerRadius|mapAspectConstraint|mapView[.]heightAnchor[.]constraint[(]equalTo: mapView[.]widthAnchor|titlebarInset' SilverPalaceHUD.swift; then
     echo "ERROR: HUD source contains custom titlebar/edge indicator code or nested rounded-card styling."
     exit 1
 fi
