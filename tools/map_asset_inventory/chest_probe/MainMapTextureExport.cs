@@ -13,7 +13,6 @@ using CUE4Parse_Conversion;
 using CUE4Parse_Conversion.Options;
 
 const string contentVersion = "Normal-1.0.0.31-001";
-const string mapFileName = "SP_OW_Main.umap";
 const string tilePrefix = "SP_OW_Main_HLOD1_256m_599m_L0_";
 const string tileSuffix = "_Mobile_Texture_BaseColor";
 const string keyPattern = @"(?m)^([0-9A-Fa-f]{32})\s*=\s*([0-9A-Fa-f]{64})\s*$";
@@ -214,7 +213,7 @@ try
     var ioPackage = selectedIoPackage;
 
     Console.WriteLine("Main map file: " + selectedMapFile.Path);
-    Console.WriteLine("Main map source container: " + selectedMapFile.Vfs.Name);
+    Console.WriteLine("Main map source container: " + selectedMapFile.IoStoreReader.Name);
     Console.WriteLine("Main map package type: " + package.GetType().Name);
     Console.WriteLine("Main map exports: " + ioPackage.ExportMap.Length);
 
