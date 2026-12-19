@@ -488,7 +488,7 @@ New source script:
   - alternate callers 0x1041EAE2C, 0x1041EC188, 0x1041ED934, 0x1041EDA8C, and 0x1041EDB7C;
   - prior tile functions to preserve continuity.
 - It applies and verifies the entire 101-entry manifest before analysis.
-- Script source is committed and statically checked for 101 manifest entries, 18 target functions, and the expected report path. A Python compile check has not yet been performed, and the script has not yet been run in IDA.
+- Script source is committed and statically checked for 101 manifest entries, all 100 prior manifest entries preserved, 18 target functions, the expected report path, the image-base guard, and absence of known patch/attach/live-memory APIs. An attempt to retrieve the committed script into the assistant container for py_compile failed because raw.githubusercontent.com DNS lookup failed (curl exit 6); Python compilation therefore remains unverified. The script has not yet been run in IDA.
 
 ### Current next action and constraints
 
