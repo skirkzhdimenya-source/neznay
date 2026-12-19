@@ -617,3 +617,20 @@ Current AES-256 Default key remains unrecovered; no candidate has passed target 
 
 
 Implementation note for section 31: the current, verified revision of `ida_iostore_provider_vtable_trace.py` is `8f8abb8438d6c17260480a0543fbaedac3cf9768`. It is strictly IDB read-only (no function renames), apart from writing the report and clipboard. The README download command points to this exact revision.
+
+
+## 32. Provider vtable resolves to a concrete zero-GUID key-material callback
+
+Reviewed the user-run provider vtable trace. The final provider wrapper vtable `off_10B60ED38` has the following confirmed methods:
+
+- Slot 7 / byte offset `+0x38` is `sub_1010FCD80`, which unconditionally returns `1`. The provider availability check therefore always reports true for this wrapper.
+- Slot 12 / byte offset `+0x60` is `sub_1010FCF78`. It loads the function pointer stored at wrapper object offset `+0x18` and tail-calls it with the caller-supplied output-buffer pointer.
+- `InitFunc_83958` at `0x107D15AF8` passes the address of `sub_107D14EBC` to `sub_1010ECB74`. The wrapper constructor stores that argument at object offset `+0x18`.
+
+This establishes `sub_107D14EBC` as the concrete callback invoked to populate the provider's 32-byte output buffer. It is the next function to inspect to determine whether the zero-GUID Default material is loaded, derived, or otherwise obtained. Do not yet label the callback as the recovered AES key source, and do not claim a key until the produced 32 bytes pass the exact target IoStore directory-index validator.
+
+The previously suspected helper `sub_100F8F154` is not key material: it atomically increments `qword_10D062E50` and returns the incremented counter, which is stored at wrapper offset `+0x10`.
+
+Added `tools/map_asset_inventory/chest_probe/ida_iostore_provider_callback_trace.py` at commit `7f44f9760b5aa6c1ab77d7db7673b07c0a2c2041`. It traces `sub_107D14EBC`, its direct callees, code/data/string references, and the static initializer. The helper is read-only to the IDB and does not attach to the process, read live memory, or scan the core. Awaiting the user-run report at `/tmp/SilverPalace_IoStore_Provider_Callback_Trace.txt`.
+
+Current AES-256 Default key remains unrecovered. Continue to ignore all `.33` content and do not create another core dump.
