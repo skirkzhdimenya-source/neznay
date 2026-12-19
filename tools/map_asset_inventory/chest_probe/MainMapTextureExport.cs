@@ -6,6 +6,7 @@ using CUE4Parse.FileProvider;
 using CUE4Parse.UE4.Assets.Exports.Texture;
 using CUE4Parse.UE4.IO;
 using CUE4Parse.UE4.IO.Objects;
+using CUE4Parse.UE4.Readers;
 using CUE4Parse.UE4.Assets;
 using CUE4Parse.UE4.Objects.Core.Misc;
 using CUE4Parse.UE4.Versions;
@@ -192,6 +193,80 @@ try
     }
 
     Console.WriteLine("Exact main-map PackageId matches across all chunk types in map-split readers: " + exactPackageIdAnyTypeMatches);
+
+    Console.WriteLine("CONTAINER_HEADER_PROFILE_DIAGNOSTICS:");
+    foreach (var reader in mapReaders)
+    {
+        try
+        {
+            var headerChunkType = reader.Game >= EGame.GAME_UE5_0
+                ? (byte)EIoChunkType5.ContainerHeader
+                : (byte)EIoChunkType.ContainerHeader;
+            var headerChunk = reader.TocResource.ChunkIds.FirstOrDefault(chunk => chunk.ChunkType == headerChunkType);
+            if (headerChunk.ChunkType != headerChunkType)
+            {
+                Console.WriteLine("HEADER_CHUNK_MISSING: " + reader.Name);
+                continue;
+            }
+
+            var headerBytes = reader.Read(headerChunk);
+            var firstBytes = Convert.ToHexString(headerBytes.AsSpan(0, Math.Min(32, headerBytes.Length)));
+            var lastBytes = Convert.ToHexString(headerBytes.AsSpan(Math.Max(0, headerBytes.Length - 64)));
+            var rawVersion = headerBytes.Length >= 8 ? BitConverter.ToInt32(headerBytes, 4) : int.MinValue;
+
+            Console.WriteLine(
+                "HEADER_RAW: " + reader.Name +
+                " | chunkId=0x" + headerChunk.ChunkId.ToString("X16") +
+                " | bytes=" + headerBytes.Length +
+                " | signature=0x" + (headerBytes.Length >= 4 ? BitConverter.ToUInt32(headerBytes, 0).ToString("X8") : "SHORT") +
+                " | rawVersion=" + rawVersion +
+                " | first32=" + firstBytes +
+                " | last64=" + lastBytes);
+
+            try
+            {
+                var silverArchive = new FByteArchive(
+                    "ContainerHeader_SilverPalace",
+                    headerBytes,
+                    new VersionContainer(EGame.GAME_SilverPalace));
+                var silverHeader = new FIoContainerHeader(silverArchive);
+                Console.WriteLine(
+                    "HEADER_PARSE_SILVERPALACE: OK" +
+                    " | version=" + silverHeader.Version +
+                    " | packageIds=" + silverHeader.PackageIds.Length +
+                    " | storeEntries=" + silverHeader.StoreEntries.Length);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("HEADER_PARSE_SILVERPALACE: FAIL | " + ex.GetType().Name + " | " + ex.Message);
+            }
+
+            try
+            {
+                var standardArchive = new FByteArchive(
+                    "ContainerHeader_UE5_4",
+                    headerBytes,
+                    new VersionContainer(EGame.GAME_UE5_4));
+                var standardHeader = new FIoContainerHeader(standardArchive);
+                Console.WriteLine(
+                    "HEADER_PARSE_UE5_4: OK" +
+                    " | version=" + standardHeader.Version +
+                    " | packageIds=" + standardHeader.PackageIds.Length +
+                    " | storeEntries=" + standardHeader.StoreEntries.Length);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("HEADER_PARSE_UE5_4: FAIL | " + ex.GetType().Name + " | " + ex.Message);
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("HEADER_RAW_READ_ERROR: " + reader.Name + " | " + ex.GetType().Name + " | " + ex.Message);
+        }
+    }
+
+    Console.WriteLine("Header diagnostics complete. Package loading intentionally skipped.");
+    return;
 
     var packageCandidates = new List<(IoStoreReader Reader, uint TocIndex, FIoStoreEntry File, FPackageId PackageId, string IndexedPath)>();
     foreach (var reader in mapReaders)
