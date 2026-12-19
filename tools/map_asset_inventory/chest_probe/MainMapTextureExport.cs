@@ -471,6 +471,13 @@ try
         {
             try
             {
+                var headerChunkType = reader.Game >= EGame.GAME_UE5_0
+                    ? (byte)EIoChunkType5.ContainerHeader
+                    : (byte)EIoChunkType.ContainerHeader;
+                var headerChunk = reader.TocResource.ChunkIds.FirstOrDefault(chunk => chunk.ChunkType == headerChunkType);
+                if (headerChunk.ChunkType == headerChunkType)
+                    TraceContainerHeaderLayout(reader.Read(headerChunk), reader.Name);
+
                 var header = reader.ContainerHeader;
                 if (header is null)
                 {
