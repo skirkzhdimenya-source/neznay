@@ -1516,12 +1516,13 @@ Confirmed from `UMG_MiniMap_Pointer`:
 
 - The HUD projects the player's raw normalized map coordinate even when it lies outside the map image or the zoomed viewport. The visible player marker is clipped to the map view; an edge indicator is placed along the viewport boundary toward that projected target.
 - The edge indicator fades in/out over 0.25 seconds and uses a two-second expanding/fading pulse; a 30 Hz UI timer drives the animation independently of the 5 Hz position JSON refresh.
-- The edge arrow currently reuses the already staged original `img_map_arrow.png` texture, rotated toward the off-screen target. It does **not** yet use the exact game-specific `bg_map_prompt_06` art or the `Img_BigMap_Select_1` layer. Those two distinct textures still need a small focused export/staging pass. The implementation is behaviorally similar and uses the confirmed game timing, but must not be represented as an exact sprite copy.
+- The edge arrow currently reuses the already staged original `img_map_arrow.png` texture, rotated toward the off-screen target.
+- The 0.25-second opacity transition interpolates from the current alpha, including when the show/hide state changes mid-transition; an initially in-view player no longer causes a brief false flash. It does **not** yet use the exact game-specific `bg_map_prompt_06` art or the `Img_BigMap_Select_1` layer. Those two distinct textures still need a small focused export/staging pass. The implementation is behaviorally similar and uses the confirmed game timing, but must not be represented as an exact sprite copy.
 
 ### Source and launcher
 
-- Swift source commit: `06de28604fe519bf8a3f7020e93b487fd5d763b7`.
-- Launcher commit: `b921358d6bcda7b63069489d814f11a4530d2d88`.
+- Swift source commit: `0669caf7601f1a564c185271ca4c99cef1797d0d`.
+- Launcher commit: `b5d5f60aa6ca503071518e88514b7045736299a0`.
 - Launcher pins Swift/C/helper downloads to the immutable Swift source commit and validates the borderless style, custom drag header, map aspect update, off-screen indicator, 0.25-second transition / 2-second pulse, and 30 Hz animation timer before compilation.
 
 ### Verification boundary / next Mac test
