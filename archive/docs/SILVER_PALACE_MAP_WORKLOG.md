@@ -1781,3 +1781,27 @@ Run the new script in the existing SilverPalaceClient IDA database through File 
 - The script preserves any existing non-generic analyst name. It writes the hypothesis name/comment only if the name is generic or is an existing assistant-owned `HYP_` entry; it verifies the final name/comment and reports counts.
 - `sub_10615A338` remains unnamed until the new body/callsite trace establishes its concrete role.
 - The cumulative `ida_function_rename_manifest.json` is intentionally unchanged. Add this entry only after the user runs the probe and its output confirms that the IDB rename/comment was successfully applied and verified.
+
+
+## 53. BigMap rectangle-indicator caller and angle-helper trace completed — 2026-12-19
+
+### User-run IDA result
+- The user ran `ida_bigmap_rect_indicator_caller_angle_probe.py` in the active `SilverPalaceClient` database.
+- ImageBase: `0x100000000`.
+- The incremental IDB operation succeeded: `0x100FAE7B4` was renamed to `HYP_CalcRectIndicator_ComputeAngleRadians`; its function comment was written and re-read successfully. Counts: RENAMED=1, VERIFIED=1, all error/collision/skip counts zero. This name is a hypothesis pending correction of its now-understood generic role.
+- No executable instructions, process memory, or game memory were modified.
+
+### Confirmed angle-helper behavior
+- The helper at `0x100FAE7B4` takes its two float inputs in `S0` and `S1`; its body uses absolute magnitudes, evaluates a polynomial approximation of `atan(min(|S0|,|S1|)/max(|S0|,|S1|))), then applies quadrant and sign corrections.
+- The result is equivalent to `atan2(S1, S0)` in radians (zero when S0 is positive and S1 is zero; signed quadrant handling is visible in the final conditional selects). It is therefore a generic fast atan2-style helper, not a BigMap-specific routine. It has 67 direct callers in this database.
+- In `USPMapSystem_CalcRectIndicator`, the helper is called after setting `S1 = mapX - centerX` and `S0 = mapY - centerY`. Consequently the BigMap angle is equivalent to `atan2(mapX-centerX, mapY-centerY)`, multiplied by 57.296 to degrees. Its zero direction is +Y; positive angles turn toward +X. This is the native coordinate convention; the final visual rotation convention still needs comparison with the widget's render transform.
+- The polynomial is an approximation, not a call to the platform `atan2f`.
+
+### Caller interpretation and remaining work
+- `0x10615A338` is the sole direct caller of `USPMapSystem_CalcRectIndicator`. Its body repeatedly extracts 12 arguments through the `sub_1013EE720` / `sub_1013EE74C` value-conversion paths, stages eight float arguments plus four output references, and forwards them to the native function.
+- This is consistent with a Lua/native binding adapter or generated argument-marshalling thunk. The trace alone does not establish that it is the BigMap widget's `UpdatePointer` callback, so it remains unnamed; do not label it as a BigMap controller without additional evidence.
+- The next investigation is the already identified BigMap Lua module `c_UMG_BigMap_Main.luac`: recover the `UpdatePointer` function's control flow and its call to `CalcRectIndicator`, then trace how `bInRect`, `targetX`, `targetY`, and `TargetAngle` drive `Panel_Arrow`, `Panel_Track`, visibility, and `SetRenderTransformAngle`. Continue to distinguish BigMap's controller logic from the reused `UMG_MiniMap_Pointer_C` child widget. No more native rectangle-calculation trace is needed.
+
+### Report archive note
+- The probe result was archived at `archive/reports/ida/SilverPalace_BigMap_RectIndicator_Caller_Angle_Probe.txt`.
+- The repository transcript is an assistant transcription of the pasted output and has not been mechanically compared byte-for-byte with the user's original paste. Use the user's chat paste as authoritative where an exact textual discrepancy matters.
