@@ -1,0 +1,358 @@
+SILVER PALACE EXISTING CORE — SPMapStatus INSTANCE PROBE
+=========================================================
+Core: /Users/denisrazuvaev/sp.multikey.core
+Access: read-only mmap; no process attach, no memory writes, no new core capture.
+Target: resolve IDA global qword_10D597848 and find UObject instances whose ClassPrivate is that UClass.
+Reads only the 0xE0-byte prefix needed for the known fields through +0xD8; this is not a class-size claim. Core segments are anonymous, so the embedded executable header is found by scanning executable segment contents, not by requiring a core segment name of __TEXT.
+
+CoreBytes=11733532672
+MachHeader: magic=0xFEEDFACF cpu=0x100000C filetype=4 ncmds=9804 sizeofcmds=721664
+FileBackedSegments=9736
+Segment inventory (first 80):
+  <anonymous>      vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 prot=0x5
+  <anonymous>      vm=0x10BA50000 vmsize=0x19D0000 fileoff=0xB694000 filesize=0x19D0000 prot=0x1
+  <anonymous>      vm=0x10D420000 vmsize=0x1B0000 fileoff=0xD064000 filesize=0x1B0000 prot=0x3
+  <anonymous>      vm=0x10D5D0000 vmsize=0x4E0000 fileoff=0xD214000 filesize=0x4E0000 prot=0x3
+  <anonymous>      vm=0x10DAB0000 vmsize=0x42C000 fileoff=0xD6F4000 filesize=0x42C000 prot=0x1
+  <anonymous>      vm=0x10DEDC000 vmsize=0x8000 fileoff=0xDB20000 filesize=0x8000 prot=0x3
+  <anonymous>      vm=0x10DEE4000 vmsize=0x8000 fileoff=0xDB28000 filesize=0x8000 prot=0x1
+  <anonymous>      vm=0x10DEEC000 vmsize=0x4000 fileoff=0xDB30000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x10DEF0000 vmsize=0x8000 fileoff=0xDB34000 filesize=0x8000 prot=0x5
+  <anonymous>      vm=0x10DEF8000 vmsize=0x4000 fileoff=0xDB3C000 filesize=0x4000 prot=0x3
+  <anonymous>      vm=0x10DEFC000 vmsize=0x8000 fileoff=0xDB40000 filesize=0x8000 prot=0x1
+  <anonymous>      vm=0x10E160000 vmsize=0x40000 fileoff=0xDB48000 filesize=0x40000 prot=0x3
+  <anonymous>      vm=0x10E1A0000 vmsize=0x4000 fileoff=0xDB88000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x10E1A4000 vmsize=0x8000 fileoff=0xDB8C000 filesize=0x8000 prot=0x3
+  <anonymous>      vm=0x10E1AC000 vmsize=0x80000 fileoff=0xDB94000 filesize=0x80000 prot=0x3
+  <anonymous>      vm=0x10E22C000 vmsize=0x4000 fileoff=0xDC14000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x10E230000 vmsize=0xC000 fileoff=0xDC18000 filesize=0xC000 prot=0x5
+  <anonymous>      vm=0x10E23C000 vmsize=0x8000 fileoff=0xDC24000 filesize=0x8000 prot=0x1
+  <anonymous>      vm=0x10E244000 vmsize=0x4000 fileoff=0xDC2C000 filesize=0x4000 prot=0x3
+  <anonymous>      vm=0x10E248000 vmsize=0xC000 fileoff=0xDC30000 filesize=0xC000 prot=0x5
+  <anonymous>      vm=0x10E254000 vmsize=0x4000 fileoff=0xDC3C000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x10E258000 vmsize=0x4000 fileoff=0xDC40000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x10E25C000 vmsize=0x4000 fileoff=0xDC44000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x10E378000 vmsize=0x14000 fileoff=0xDC48000 filesize=0x14000 prot=0x1
+  <anonymous>      vm=0x10E38C000 vmsize=0x4000 fileoff=0xDC5C000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x10E390000 vmsize=0x8000 fileoff=0xDC60000 filesize=0x8000 prot=0x3
+  <anonymous>      vm=0x10E398000 vmsize=0x10000 fileoff=0xDC68000 filesize=0x10000 prot=0x1
+  <anonymous>      vm=0x10E3A8000 vmsize=0x8000 fileoff=0xDC78000 filesize=0x8000 prot=0x1
+  <anonymous>      vm=0x10E3B0000 vmsize=0x4000 fileoff=0xDC80000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x10E418000 vmsize=0x400000 fileoff=0xDC84000 filesize=0x400000 prot=0x3
+  <anonymous>      vm=0x10E81C000 vmsize=0x40000 fileoff=0xE084000 filesize=0x40000 prot=0x1
+  <anonymous>      vm=0x10E85C000 vmsize=0x4000 fileoff=0xE0C4000 filesize=0x4000 prot=0x3
+  <anonymous>      vm=0x10E860000 vmsize=0x200000 fileoff=0xE0C8000 filesize=0x200000 prot=0x3
+  <anonymous>      vm=0x10EA60000 vmsize=0x10000 fileoff=0xE2C8000 filesize=0x10000 prot=0x1
+  <anonymous>      vm=0x10EA70000 vmsize=0xC000 fileoff=0xE2D8000 filesize=0xC000 prot=0x1
+  <anonymous>      vm=0x10EA7C000 vmsize=0x4000 fileoff=0xE2E4000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x10EA80000 vmsize=0x4000 fileoff=0xE2E8000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x10EA84000 vmsize=0x22C000 fileoff=0xE2EC000 filesize=0x22C000 prot=0x5
+  <anonymous>      vm=0x10ECB0000 vmsize=0x24000 fileoff=0xE518000 filesize=0x24000 prot=0x1
+  <anonymous>      vm=0x10ECD4000 vmsize=0x1C000 fileoff=0xE53C000 filesize=0x1C000 prot=0x3
+  <anonymous>      vm=0x10ECF0000 vmsize=0x18000 fileoff=0xE558000 filesize=0x18000 prot=0x3
+  <anonymous>      vm=0x10ED08000 vmsize=0x400000 fileoff=0xE570000 filesize=0x400000 prot=0x1
+  <anonymous>      vm=0x10F108000 vmsize=0x4004000 fileoff=0xE970000 filesize=0x4004000 prot=0x3
+  <anonymous>      vm=0x11310C000 vmsize=0x4000 fileoff=0x12974000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x113110000 vmsize=0x194000 fileoff=0x12978000 filesize=0x194000 prot=0x3
+  <anonymous>      vm=0x1132A4000 vmsize=0x21D0000 fileoff=0x12B0C000 filesize=0x21D0000 prot=0x1
+  <anonymous>      vm=0x115474000 vmsize=0x80000 fileoff=0x14CDC000 filesize=0x80000 prot=0x1
+  <anonymous>      vm=0x1154F4000 vmsize=0xD3C000 fileoff=0x14D5C000 filesize=0xD3C000 prot=0x3
+  <anonymous>      vm=0x116230000 vmsize=0x44000 fileoff=0x15A98000 filesize=0x44000 prot=0x3
+  <anonymous>      vm=0x116274000 vmsize=0x28000 fileoff=0x15ADC000 filesize=0x28000 prot=0x3
+  <anonymous>      vm=0x11629C000 vmsize=0x28000 fileoff=0x15B04000 filesize=0x28000 prot=0x3
+  <anonymous>      vm=0x1162C4000 vmsize=0x4000 fileoff=0x15B2C000 filesize=0x4000 prot=0x3
+  <anonymous>      vm=0x1162C8000 vmsize=0x3C000 fileoff=0x15B30000 filesize=0x3C000 prot=0x1
+  <anonymous>      vm=0x116304000 vmsize=0x14000 fileoff=0x15B6C000 filesize=0x14000 prot=0x1
+  <anonymous>      vm=0x116318000 vmsize=0x4000 fileoff=0x15B80000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x11631C000 vmsize=0xC000 fileoff=0x15B84000 filesize=0xC000 prot=0x5
+  <anonymous>      vm=0x116328000 vmsize=0x4000 fileoff=0x15B90000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x11632C000 vmsize=0x4000 fileoff=0x15B94000 filesize=0x4000 prot=0x3
+  <anonymous>      vm=0x116330000 vmsize=0x18000 fileoff=0x15B98000 filesize=0x18000 prot=0x1
+  <anonymous>      vm=0x116348000 vmsize=0x2C000 fileoff=0x15BB0000 filesize=0x2C000 prot=0x1
+  <anonymous>      vm=0x116374000 vmsize=0x24000 fileoff=0x15BDC000 filesize=0x24000 prot=0x1
+  <anonymous>      vm=0x116398000 vmsize=0x770000 fileoff=0x15C00000 filesize=0x770000 prot=0x1
+  <anonymous>      vm=0x116B08000 vmsize=0x670000 fileoff=0x16370000 filesize=0x670000 prot=0x1
+  <anonymous>      vm=0x117178000 vmsize=0x48000 fileoff=0x169E0000 filesize=0x48000 prot=0x1
+  <anonymous>      vm=0x1171C0000 vmsize=0x28000 fileoff=0x16A28000 filesize=0x28000 prot=0x3
+  <anonymous>      vm=0x1171E8000 vmsize=0x4000 fileoff=0x16A50000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x1171EC000 vmsize=0x4000 fileoff=0x16A54000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x1171F0000 vmsize=0x10000 fileoff=0x16A58000 filesize=0x10000 prot=0x3
+  <anonymous>      vm=0x117200000 vmsize=0xB0000 fileoff=0x16A68000 filesize=0xB0000 prot=0x1
+  <anonymous>      vm=0x1172B0000 vmsize=0x78C000 fileoff=0x16B18000 filesize=0x78C000 prot=0x1
+  <anonymous>      vm=0x117A3C000 vmsize=0xE4000 fileoff=0x172A4000 filesize=0xE4000 prot=0x1
+  <anonymous>      vm=0x117B20000 vmsize=0x98C0000 fileoff=0x17388000 filesize=0x98C0000 prot=0x1
+  <anonymous>      vm=0x1213E0000 vmsize=0x1F50000 fileoff=0x20C48000 filesize=0x1F50000 prot=0x1
+  <anonymous>      vm=0x123330000 vmsize=0x8000 fileoff=0x22B98000 filesize=0x8000 prot=0x3
+  <anonymous>      vm=0x123338000 vmsize=0x2AC000 fileoff=0x22BA0000 filesize=0x2AC000 prot=0x1
+  <anonymous>      vm=0x1235E4000 vmsize=0x1F4000 fileoff=0x22E4C000 filesize=0x1F4000 prot=0x1
+  <anonymous>      vm=0x1237D8000 vmsize=0x4000 fileoff=0x23040000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x1237DC000 vmsize=0x2C000 fileoff=0x23044000 filesize=0x2C000 prot=0x1
+  <anonymous>      vm=0x12380C000 vmsize=0x4000 fileoff=0x23070000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x123810000 vmsize=0x4000 fileoff=0x23074000 filesize=0x4000 prot=0x3
+  ... 9656 additional segments omitted from inventory
+ExecutableSegmentHeaderCandidatesInspected=127
+EmbeddedSilverPalaceClientImages=1
+MainImageHeaderRuntime=0x1004D0000
+MainImageHeaderFileOffset=0x114000
+CoreSegmentVMStart=0x1004D0000
+IDAImageBase=0x100000000
+ASLRSlide=0x4D0000
+SPMapStatusUClassGlobalIDA=0x10D597848
+SPMapStatusUClassGlobalRuntime=0x10DA67848
+SPMapStatusUClassPointer=0x78B5A6C10
+PointerScanSegments=9736
+PointerScanBytes=11732402176
+UClassPointerOccurrences=46
+UniqueClassPrivateObjectCandidates=46
+
+ValidatedSPMapStatusInstances=28
+Candidates ranked by map-field sanity (not by MapType meaning):
+Object=0x7849BA590 | MapType=1 | score=15 | class_hits=1
+  UObject: VTable=0x10C977FE8 ClassPrivate=0x78B5A6C10 ObjectFlags=0x0 InternalIndex=372937 FName=(373074,2147310703) Outer=0x78ADF9910
+  ScaleMin=0.625 ScaleMax=2.5999999 Alpha=0.600000024
+  Offset=(0.572690951, 0.333994893) ImageSize=(10240, 8192)
+  WorldCenter=(95852.1902, 75424.9497) PixelSizeRate=39.0625 ScaleValue=1.80999999
+  MaxOffset=(0.99, 0.99) MinOffset=(0.01, 0.01)
+  WidgetSize=(2560, 1440) WorldSize=(400000, 320000)
+  DuctMapPosList.Data=0x0 DuctMapDirList.Data=0x0
+
+Object=0x786B23850 | MapType=2 | score=15 | class_hits=1
+  UObject: VTable=0x10C977FE8 ClassPrivate=0x78B5A6C10 ObjectFlags=0x0 InternalIndex=290643 FName=(373074,2147398713) Outer=0x78ADF9910
+  ScaleMin=0.625 ScaleMax=2.5999999 Alpha=0.300000012
+  Offset=(0.630722784, 0.368767075) ImageSize=(10240, 8192)
+  WorldCenter=(95852.1902, 75424.9497) PixelSizeRate=39.0625 ScaleValue=1.21749999
+  MaxOffset=(0.99, 0.99) MinOffset=(0.01, 0.01)
+  WidgetSize=(275, 275) WorldSize=(400000, 320000)
+  DuctMapPosList.Data=0x0 DuctMapDirList.Data=0x0
+
+Object=0x7692CD190 | MapType=3 | score=15 | class_hits=1
+  UObject: VTable=0x10C977FE8 ClassPrivate=0x78B5A6C10 ObjectFlags=0x0 InternalIndex=291017 FName=(373074,2147398697) Outer=0x78ADF9910
+  ScaleMin=1.20000005 ScaleMax=9.17329979 Alpha=1
+  Offset=(0.536905822, 0.508887416) ImageSize=(51200, 51200)
+  WorldCenter=(0, 0) PixelSizeRate=80 ScaleValue=9.17329979
+  MaxOffset=(1, 1) MinOffset=(0, 0)
+  WidgetSize=(318, 318) WorldSize=(4096000, 4096000)
+  DuctMapPosList.Data=0x0 DuctMapDirList.Data=0x0
+
+Object=0x788B10B50 | MapType=0 | score=5 | class_hits=1
+  UObject: VTable=0x10C977FE8 ClassPrivate=0x78B5A6C10 ObjectFlags=0x31 InternalIndex=45911 FName=(1711570,0) Outer=0x78ADC81F0
+  ScaleMin=0 ScaleMax=0 Alpha=0
+  Offset=(0, 0) ImageSize=(0, 0)
+  WorldCenter=(0, 0) PixelSizeRate=0 ScaleValue=0
+  MaxOffset=(0, 0) MinOffset=(0, 0)
+  WidgetSize=(0, 0) WorldSize=(0, 0)
+  DuctMapPosList.Data=0x0 DuctMapDirList.Data=0x0
+
+Object=0x789225320 | MapType=0 | score=5 | class_hits=1
+  UObject: VTable=0x78C3EAC10 ClassPrivate=0x78B5A6C10 ObjectFlags=0x5B165 InternalIndex=0 FName=(2300727824,7) Outer=0x789220670
+  ScaleMin=0 ScaleMax=0 Alpha=1.5990689e-313
+  Offset=(2.12199581e-314, 0) ImageSize=(0, 1.5990689e-313)
+  WorldCenter=(0, 0) PixelSizeRate=0 ScaleValue=0
+  MaxOffset=(0, 0) MinOffset=(0, 4.45016576e-308)
+  WidgetSize=(3.23785921e-319, 0) WorldSize=(0, 0)
+  DuctMapPosList.Data=0x1066280F4 DuctMapDirList.Data=0x0
+
+Object=0x789225420 | MapType=0 | score=5 | class_hits=1
+  UObject: VTable=0x78C3EAC10 ClassPrivate=0x78B5A6C10 ObjectFlags=0x5B173 InternalIndex=0 FName=(2300728080,7) Outer=0x7892206A0
+  ScaleMin=0 ScaleMax=0 Alpha=1.59906891e-313
+  Offset=(2.1219958e-314, 0) ImageSize=(0, 1.59906891e-313)
+  WorldCenter=(1.59906891e-313, 0) PixelSizeRate=0 ScaleValue=0
+  MaxOffset=(0, 0) MinOffset=(0, 2.2250781e-308)
+  WidgetSize=(3.23785921e-319, 0) WorldSize=(0, 0)
+  DuctMapPosList.Data=0x1066282EC DuctMapDirList.Data=0x0
+
+Object=0x789225520 | MapType=0 | score=5 | class_hits=1
+  UObject: VTable=0x78C3EAC10 ClassPrivate=0x78B5A6C10 ObjectFlags=0x5B17D InternalIndex=0 FName=(2300728336,7) Outer=0x7892206D0
+  ScaleMin=0 ScaleMax=0 Alpha=1.59906896e-313
+  Offset=(2.12199581e-314, 0) ImageSize=(0, 1.59906896e-313)
+  WorldCenter=(0, 0) PixelSizeRate=0 ScaleValue=0
+  MaxOffset=(0, 0) MinOffset=(0, 8.90034849e-308)
+  WidgetSize=(3.95252517e-323, 0) WorldSize=(0, 0)
+  DuctMapPosList.Data=0x0 DuctMapDirList.Data=0x0
+
+Object=0x789225620 | MapType=0 | score=5 | class_hits=1
+  UObject: VTable=0x78C3EAC10 ClassPrivate=0x78B5A6C10 ObjectFlags=0x5B18A InternalIndex=0 FName=(2300728592,7) Outer=0x789220700
+  ScaleMin=0 ScaleMax=0 Alpha=1.59906898e-313
+  Offset=(2.1219958e-314, 0) ImageSize=(0, 1.59906898e-313)
+  WorldCenter=(0, 0) PixelSizeRate=0 ScaleValue=0
+  MaxOffset=(0, 0) MinOffset=(0, 2.22507863e-308)
+  WidgetSize=(3.95252517e-323, 0) WorldSize=(0, 0)
+  DuctMapPosList.Data=0x0 DuctMapDirList.Data=0x0
+
+Object=0x789225720 | MapType=0 | score=5 | class_hits=1
+  UObject: VTable=0x78C3EAC10 ClassPrivate=0x78B5A6C10 ObjectFlags=0x5B196 InternalIndex=0 FName=(2300728848,7) Outer=0x789220730
+  ScaleMin=0 ScaleMax=0 Alpha=1.59906904e-313
+  Offset=(2.12199582e-314, 0) ImageSize=(0, 1.5990689e-313)
+  WorldCenter=(0, 0) PixelSizeRate=0 ScaleValue=0
+  MaxOffset=(0, 0) MinOffset=(0, 1.78007309e-307)
+  WidgetSize=(3.23785921e-319, 0) WorldSize=(0, 0)
+  DuctMapPosList.Data=0x0 DuctMapDirList.Data=0x0
+
+Object=0x789225820 | MapType=0 | score=5 | class_hits=1
+  UObject: VTable=0x78C3EAC10 ClassPrivate=0x78B5A6C10 ObjectFlags=0x5B19D InternalIndex=0 FName=(2300729104,7) Outer=0x789220760
+  ScaleMin=0 ScaleMax=0 Alpha=1.59906906e-313
+  Offset=(2.12199582e-314, 0) ImageSize=(0, 1.59906906e-313)
+  WorldCenter=(0, 0) PixelSizeRate=0 ScaleValue=0
+  MaxOffset=(0, 0) MinOffset=(0, 2.22507864e-308)
+  WidgetSize=(3.23785921e-319, 0) WorldSize=(0, 0)
+  DuctMapPosList.Data=0x0 DuctMapDirList.Data=0x0
+
+Object=0x789225920 | MapType=0 | score=5 | class_hits=1
+  UObject: VTable=0x78C3EAC10 ClassPrivate=0x78B5A6C10 ObjectFlags=0x5B165 InternalIndex=0 FName=(2300729360,7) Outer=0x789220790
+  ScaleMin=0 ScaleMax=0 Alpha=1.59906911e-313
+  Offset=(2.12199582e-314, 0) ImageSize=(0, 1.59906911e-313)
+  WorldCenter=(0, 0) PixelSizeRate=0 ScaleValue=0
+  MaxOffset=(0, 0) MinOffset=(0, 2.22507864e-308)
+  WidgetSize=(3.23785921e-319, 0) WorldSize=(0, 0)
+  DuctMapPosList.Data=0x0 DuctMapDirList.Data=0x0
+
+Object=0x789225A20 | MapType=0 | score=5 | class_hits=1
+  UObject: VTable=0x78C3EAC10 ClassPrivate=0x78B5A6C10 ObjectFlags=0x5B1B2 InternalIndex=0 FName=(2300729616,7) Outer=0x7892207C0
+  ScaleMin=0 ScaleMax=0 Alpha=1.59906914e-313
+  Offset=(2.12199581e-314, 0) ImageSize=(0, 1.59906914e-313)
+  WorldCenter=(0, 0) PixelSizeRate=0 ScaleValue=0
+  MaxOffset=(0, 0) MinOffset=(0, 4.45016587e-308)
+  WidgetSize=(3.23785917e-319, 0) WorldSize=(0, 0)
+  DuctMapPosList.Data=0x0 DuctMapDirList.Data=0x0
+
+Object=0x789225B20 | MapType=0 | score=5 | class_hits=1
+  UObject: VTable=0x78C3EAC10 ClassPrivate=0x78B5A6C10 ObjectFlags=0x5B1BA InternalIndex=0 FName=(2300729872,7) Outer=0x7892207F0
+  ScaleMin=0 ScaleMax=0 Alpha=1.59906918e-313
+  Offset=(2.12199581e-314, 0) ImageSize=(0, 1.5990691e-313)
+  WorldCenter=(0, 0) PixelSizeRate=0 ScaleValue=0
+  MaxOffset=(0, 0) MinOffset=(0, 4.45016591e-308)
+  WidgetSize=(3.23785912e-319, 0) WorldSize=(0, 0)
+  DuctMapPosList.Data=0x0 DuctMapDirList.Data=0x0
+
+Object=0x789225C20 | MapType=0 | score=5 | class_hits=1
+  UObject: VTable=0x78C3EAC10 ClassPrivate=0x78B5A6C10 ObjectFlags=0x5B1C2 InternalIndex=0 FName=(2300730128,7) Outer=0x789220820
+  ScaleMin=0 ScaleMax=0 Alpha=1.5990692e-313
+  Offset=(2.1219958e-314, 0) ImageSize=(0, 1.5990692e-313)
+  WorldCenter=(0, 0) PixelSizeRate=0 ScaleValue=0
+  MaxOffset=(0, 0) MinOffset=(0, 3.33761715e-308)
+  WidgetSize=(3.23785921e-319, 0) WorldSize=(0, 0)
+  DuctMapPosList.Data=0x0 DuctMapDirList.Data=0x0
+
+Object=0x789225D20 | MapType=0 | score=5 | class_hits=1
+  UObject: VTable=0x78C3EAC10 ClassPrivate=0x78B5A6C10 ObjectFlags=0x5B1CC InternalIndex=0 FName=(2300730384,7) Outer=0x789220850
+  ScaleMin=0 ScaleMax=0 Alpha=1.59906921e-313
+  Offset=(2.12199579e-314, 0) ImageSize=(0, 1.59906921e-313)
+  WorldCenter=(0, 0) PixelSizeRate=0 ScaleValue=0
+  MaxOffset=(0, 0) MinOffset=(0, 1.11253905e-308)
+  WidgetSize=(3.23785917e-319, 0) WorldSize=(0, 0)
+  DuctMapPosList.Data=0x0 DuctMapDirList.Data=0x0
+
+Object=0x789225E20 | MapType=0 | score=5 | class_hits=1
+  UObject: VTable=0x78C3EAC10 ClassPrivate=0x78B5A6C10 ObjectFlags=0x5B1D7 InternalIndex=0 FName=(2300730640,7) Outer=0x789220880
+  ScaleMin=0 ScaleMax=0 Alpha=1.59906924e-313
+  Offset=(2.12199581e-314, 0) ImageSize=(0, 1.59906924e-313)
+  WorldCenter=(0, 0) PixelSizeRate=0 ScaleValue=0
+  MaxOffset=(0, 0) MinOffset=(0, 2.22507864e-308)
+  WidgetSize=(3.23785917e-319, 0) WorldSize=(0, 0)
+  DuctMapPosList.Data=0x0 DuctMapDirList.Data=0x0
+
+Object=0x789225F20 | MapType=0 | score=5 | class_hits=1
+  UObject: VTable=0x78C3EAC10 ClassPrivate=0x78B5A6C10 ObjectFlags=0x5B1DF InternalIndex=0 FName=(2300730896,7) Outer=0x7892208B0
+  ScaleMin=0 ScaleMax=0 Alpha=1.59906927e-313
+  Offset=(2.12199581e-314, 0) ImageSize=(0, 1.59906927e-313)
+  WorldCenter=(0, 0) PixelSizeRate=0 ScaleValue=0
+  MaxOffset=(0, 0) MinOffset=(0, 4.45016591e-308)
+  WidgetSize=(3.23785912e-319, 0) WorldSize=(0, 0)
+  DuctMapPosList.Data=0x0 DuctMapDirList.Data=0x0
+
+Object=0x789226020 | MapType=0 | score=5
+  UObject: VTable=0x78C3EAC10 ClassPrivate=0x78B5A6C10 ObjectFlags=0x5B1E7 InternalIndex=0 FName=(2300731152,7) Outer=0x7892208E0
+  ScaleMin=0 ScaleMax=0 Alpha=1.5990693e-313
+  Offset=(2.12199581e-314, 0) ImageSize=(0, 1.5990693e-313)
+  WorldCenter=(0, 0) PixelSizeRate=0 ScaleValue=0
+  MaxOffset=(0, 0) MinOffset=(0, 2.22507864e-308)
+  WidgetSize=(3.23785917e-319, 0) WorldSize=(0, 0)
+  DuctMapPosList.Data=0x0 DuctMapDirList.Data=0x0
+
+Object=0x789226120 | MapType=0 | score=5
+  UObject: VTable=0x78C3EAC10 ClassPrivate=0x78B5A6C10 ObjectFlags=0x5B1F3 InternalIndex=0 FName=(2300731408,7) Outer=0x789220910
+  ScaleMin=0 ScaleMax=0 Alpha=1.59906933e-313
+  Offset=(2.12199581e-314, 0) ImageSize=(0, 1.59906933e-313)
+  WorldCenter=(0, 0) PixelSizeRate=0 ScaleValue=0
+  MaxOffset=(0, 0) MinOffset=(0, 4.45016591e-308)
+  WidgetSize=(3.23785917e-319, 0) WorldSize=(0, 0)
+  DuctMapPosList.Data=0x0 DuctMapDirList.Data=0x0
+
+Object=0x789226220 | MapType=0 | score=5
+  UObject: VTable=0x78C3EAC10 ClassPrivate=0x78B5A6C10 ObjectFlags=0x5B1FF InternalIndex=0 FName=(2300731664,7) Outer=0x789220940
+  ScaleMin=0 ScaleMax=0 Alpha=1.59906937e-313
+  Offset=(2.12199581e-314, 0) ImageSize=(0, 1.59906937e-313)
+  WorldCenter=(0, 0) PixelSizeRate=0 ScaleValue=0
+  MaxOffset=(0, 0) MinOffset=(0, 3.33761715e-308)
+  WidgetSize=(3.23785917e-319, 0) WorldSize=(0, 0)
+  DuctMapPosList.Data=0x0 DuctMapDirList.Data=0x0
+
+Object=0x78FBDDFE0 | MapType=1509 | score=4 | class_hits=1
+  UObject: VTable=0x78B5A6810 ClassPrivate=0x78B5A6C10 ObjectFlags=0xFFFFFFFF InternalIndex=164 FName=(4294967295,877) Outer=0x78B5A7010
+  ScaleMin=1.60090767e-313 ScaleMax=2.97079415e-313 Alpha=1.60090772e-313
+  Offset=(1.69123065e-311, 1.60090777e-313) ImageSize=(1.81006241e-311, 1.60090783e-313)
+  WorldCenter=(1.90767422e-311, 1.60090788e-313) PixelSizeRate=3.36760732e-311 ScaleValue=1.60090793e-313
+  MaxOffset=(4.45619117e-312, 1.60090798e-313) MinOffset=(9.54898108e-313, 1.60090803e-313)
+  WidgetSize=(2.1686797e-311, 1.60090808e-313) WorldSize=(3.3803393e-311, 1.60090813e-313)
+  DuctMapPosList.Data=0x238FFFFFFFF DuctMapDirList.Data=0xBA0000058E
+
+Object=0x79075ACD0 | MapType=4463 | score=4 | class_hits=1
+  UObject: VTable=0x78B5A6810 ClassPrivate=0x78B5A6C10 ObjectFlags=0x9DF InternalIndex=164 FName=(223,877) Outer=0x78B5A7010
+  ScaleMin=1.60090767e-313 ScaleMax=2.97079431e-313 Alpha=1.60090772e-313
+  Offset=(1.68910865e-311, 1.60090777e-313) ImageSize=(6.1537878e-311, 1.60090783e-313)
+  WorldCenter=(1.90555222e-311, 1.60090788e-313) PixelSizeRate=7.7134547e-311 ScaleValue=1.60090793e-313
+  MaxOffset=(4.45619118e-312, 1.60090798e-313) MinOffset=(4.44133719e-311, 1.60090803e-313)
+  WidgetSize=(6.51452708e-311, 1.60090808e-313) WorldSize=(3.3803393e-311, 1.60090813e-313)
+  DuctMapPosList.Data=0x193FFFFFFFF DuctMapDirList.Data=0x7B8F12690
+
+Object=0x10DA67838 | MapType=2337959952 | score=4 | class_hits=1
+  UObject: VTable=0x78B5A6810 ClassPrivate=0x78B5A6C10 ObjectFlags=0x0 InternalIndex=0 FName=(2337958928,7) Outer=0x0
+  ScaleMin=1.60090762e-313 ScaleMax=0 Alpha=1.60090767e-313
+  Offset=(1.60090767e-313, 0) ImageSize=(1.60090772e-313, 1.60090772e-313)
+  WorldCenter=(0, 1.60090777e-313) PixelSizeRate=1.60090777e-313 ScaleValue=0
+  MaxOffset=(1.60090783e-313, 1.60090783e-313) MinOffset=(0, 1.60090788e-313)
+  WidgetSize=(1.60090788e-313, 0) WorldSize=(1.60090793e-313, 1.60090793e-313)
+  DuctMapPosList.Data=0x0 DuctMapDirList.Data=0x78B5A8C10
+
+Object=0x769D5F808 | MapType=2337960976 | score=4 | class_hits=1
+  UObject: VTable=0x7B8F1D890 ClassPrivate=0x78B5A6C10 ObjectFlags=0x53 InternalIndex=371 FName=(3102857584,7) Outer=0x16D0000010C
+  ScaleMin=1.63869862e-313 ScaleMax=3.18299369e-313 Alpha=1.60095579e-313
+  Offset=(1.63869863e-313, 4.98669011e-312) ImageSize=(1.60095584e-313, 1.6386987e-313)
+  WorldCenter=(7.55430502e-312, 1.60566022e-313) PixelSizeRate=1.63869871e-313 ScaleValue=4.90181028e-312
+  MaxOffset=(1.605603e-313, 1.63869872e-313) MinOffset=(2.63127478e-312, 1.64452946e-313)
+  WidgetSize=(1.60947869e-313, 6.49330712e-312) WorldSize=(1.60093884e-313, 1.63869876e-313)
+  DuctMapPosList.Data=0x193FFFFFFFF DuctMapDirList.Data=0x7B8F12690
+
+Object=0x790CE2900 | MapType=2337962000 | score=4 | class_hits=1
+  UObject: VTable=0x78B5A6410 ClassPrivate=0x78B5A6C10 ObjectFlags=0x8B5A6810 InternalIndex=7 FName=(2337959952,7) Outer=0x78B5A7410
+  ScaleMin=1.60090777e-313 ScaleMax=1.60090783e-313 Alpha=1.60090788e-313
+  Offset=(1.60090793e-313, 1.60090798e-313) ImageSize=(1.60090803e-313, 1.60090808e-313)
+  WorldCenter=(1.60090813e-313, 1.60090818e-313) PixelSizeRate=1.60089007e-313 ScaleValue=1.60090823e-313
+  MaxOffset=(1.60090828e-313, 1.60090833e-313) MinOffset=(1.60090838e-313, 1.60090843e-313)
+  WidgetSize=(1.60090848e-313, 1.60090853e-313) WorldSize=(1.60090858e-313, 1.60090863e-313)
+  DuctMapPosList.Data=0x78B5AC410 DuctMapDirList.Data=0x78B5ACC10
+
+Object=0x78865B1E0 | MapType=4294967295 | score=4 | class_hits=1
+  UObject: VTable=0x78B5A6810 ClassPrivate=0x78B5A6C10 ObjectFlags=0xFFFFFFFF InternalIndex=164 FName=(492,877) Outer=0x78B5A7C10
+  ScaleMin=1.60090788e-313 ScaleMax=1.19256163e-311 Alpha=1.60090798e-313
+  Offset=(9.54898106e-313, 1.60090808e-313) ImageSize=(1.20741561e-311, 1.60090828e-313)
+  WorldCenter=(1.18619565e-311, 1.60090833e-313) PixelSizeRate=1.93101617e-312 ScaleValue=1.60090853e-313
+  MaxOffset=(1.19468363e-311, 1.60090853e-313) MinOffset=(8.53042308e-312, 1.60090843e-313)
+  WidgetSize=(1.30502741e-311, 1.60091526e-313) WorldSize=(3.16177373e-312, 1.60091587e-313)
+  DuctMapPosList.Data=0xC0000000E9 DuctMapDirList.Data=0x390FFFFFFFF
+
+Object=0x7916B9FE0 | MapType=4294967295 | score=4 | class_hits=1
+  UObject: VTable=0x78B5A6810 ClassPrivate=0x78B5A6C10 ObjectFlags=0xFFFFFFFF InternalIndex=164 FName=(4294967295,4973) Outer=0x78B5A7010
+  ScaleMin=1.60090767e-313 ScaleMax=8.7214027e-311 Alpha=1.60090772e-313
+  Offset=(1.69123065e-311, 1.60090777e-313) ImageSize=(1.48476045e-310, 1.60090783e-313)
+  WorldCenter=(1.90767422e-311, 1.60090788e-313) PixelSizeRate=7.7134547e-311 ScaleValue=1.60090793e-313
+  MaxOffset=(9.13943587e-311, 1.60090798e-313) MinOffset=(1.3133032e-310, 1.60090803e-313)
+  WidgetSize=(1.52083438e-310, 1.60090808e-313) WorldSize=(3.38246129e-312, 1.60090808e-313)
+
+Interpretation notes:
+- MapType is reported as a raw integer; enum meanings are not assumed.
+- ImageSize, WorldCenter, Offset, ScaleValue, WidgetSize and WorldSize are read from the established object offsets.
+- Candidate filter requires a mapped UObject vtable and nonzero FName index to reject coincidental global-slot matches.
+- A candidate can be a default/template object; runtime ownership and active MapID are not inferred by this scan.
+- The probe is read-only and does not change the core or the running game.
+STATUS=COMPLETE
