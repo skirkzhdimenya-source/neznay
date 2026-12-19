@@ -34,6 +34,9 @@ private final class MapOverlayView: NSView {
     private var mapFocusPoint = CGPoint(x: 0.5, y: 0.5)
     private var followsPlayer = true
     private var lastDragPoint: CGPoint?
+    private var edgeIndicatorTargetVisible = false
+    private var edgeIndicatorTransitionStart = ProcessInfo.processInfo.systemUptime
+    private var edgeIndicatorHasState = false
 
     override var isFlipped: Bool { true }
 
@@ -43,7 +46,7 @@ private final class MapOverlayView: NSView {
         guard abs(newScale - oldScale) > 0.0001 else { return }
 
         if let image = mapImage {
-            let fittedRect = aspectFitRect(image.size, inside: bounds)
+            let baseRect = aspectFitRect(image.size, inside: bounds)
             let oldRect = displayedImageRect(imageSize: image.size)
             let anchorMapPoint: CGPoint? = {
                 guard let anchorPoint, oldRect.width > 0, oldRect.height > 0 else { return nil }
@@ -55,13 +58,13 @@ private final class MapOverlayView: NSView {
 
             zoomScale = newScale
             if let anchorMapPoint, let anchorPoint {
-                let newWidth = fittedRect.width * newScale
-                let newHeight = fittedRect.height * newScale
+                let newWidth = baseRect.width * newScale
+                let newHeight = baseRect.height * newScale
                 let desiredOriginX = anchorPoint.x - anchorMapPoint.x * newWidth
                 let desiredOriginY = anchorPoint.y - anchorMapPoint.y * newHeight
                 mapFocusPoint = CGPoint(
-                    x: (fittedRect.midX - desiredOriginX) / newWidth,
-                    y: (fittedRect.midY - desiredOriginY) / newHeight
+                    x: (baseRect.midX - desiredOriginX) / newWidth,
+                    y: (baseRect.midY - desiredOriginY) / newHeight
                 )
                 followsPlayer = false
             } else if oldScale <= 1.001 && newScale > 1.001 {
@@ -98,6 +101,10 @@ private final class MapOverlayView: NSView {
         needsDisplay = true
     }
 
+    func animateFrame() {
+        needsDisplay = true
+    }
+
     override func scrollWheel(with event: NSEvent) {
         guard event.scrollingDeltaY != 0 else { return }
         let anchor = convert(event.locationInWindow, from: nil)
@@ -124,9 +131,9 @@ private final class MapOverlayView: NSView {
         let deltaY = current.y - previous.y
         lastDragPoint = current
 
-        let fittedRect = aspectFitRect(image.size, inside: bounds)
-        let imageWidth = fittedRect.width * zoomScale
-        let imageHeight = fittedRect.height * zoomScale
+        let baseRect = aspectFitRect(image.size, inside: bounds)
+        let imageWidth = baseRect.width * zoomScale
+        let imageHeight = baseRect.height * zoomScale
         guard imageWidth > 0, imageHeight > 0 else { return }
 
         followsPlayer = false
@@ -162,16 +169,17 @@ private final class MapOverlayView: NSView {
         let normalizedX = pixelX / mapOriginWidth
         let normalizedY = pixelY / mapOriginHeight
 
-        let valid = normalizedX.isFinite && normalizedY.isFinite
+        let finite = normalizedX.isFinite && normalizedY.isFinite
+        let valid = finite
             && normalizedX >= 0.0 && normalizedX <= 1.0
             && normalizedY >= 0.0 && normalizedY <= 1.0
 
         playerOutsideMap = !valid
-        playerPoint = valid
+        playerPoint = finite
             ? CGPoint(x: CGFloat(normalizedX), y: CGFloat(normalizedY))
             : nil
 
-        if zoomScale > 1.001, followsPlayer, let playerPoint {
+        if zoomScale > 1.001, followsPlayer, let playerPoint, valid {
             mapFocusPoint = boundedFocusPoint(playerPoint, zoom: zoomScale)
         }
 
@@ -181,16 +189,16 @@ private final class MapOverlayView: NSView {
 
     override func draw(_ dirtyRect: NSRect) {
         NSColor(calibratedWhite: 0.045, alpha: 1.0).setFill()
-        dirtyRect.fill()
+        bounds.fill()
 
         guard let image = mapImage else {
             drawPlaceholder()
             return
         }
 
-        let fittedRect = aspectFitRect(image.size, inside: bounds)
         let imageRect = displayedImageRect(imageSize: image.size)
-        let clipPath = NSBezierPath(rect: fittedRect)
+        NSGraphicsContext.saveGraphicsState()
+        let clipPath = NSBezierPath(rect: bounds)
         clipPath.addClip()
 
         NSGraphicsContext.current?.imageInterpolation = .high
@@ -204,41 +212,124 @@ private final class MapOverlayView: NSView {
         )
 
         if zoomScale <= 1.001 {
-            let border = NSBezierPath(rect: fittedRect)
+            let border = NSBezierPath(rect: bounds.insetBy(dx: 0.5, dy: 0.5))
             border.lineWidth = 1
-            NSColor.white.withAlphaComponent(0.16).setStroke()
+            NSColor.white.withAlphaComponent(0.13).setStroke()
             border.stroke()
         }
 
+        var projectedPlayerPoint: CGPoint?
         if let point = playerPoint {
             let center = CGPoint(
                 x: imageRect.minX + point.x * imageRect.width,
                 y: imageRect.minY + point.y * imageRect.height
             )
+            projectedPlayerPoint = center
             drawPlayerMarker(at: center)
-        } else if playerOutsideMap {
-            let message = "PLAYER OUTSIDE MAP EXTENT"
-            let attributes: [NSAttributedString.Key: Any] = [
-                .font: NSFont.systemFont(ofSize: 10, weight: .bold),
-                .foregroundColor: NSColor.systemOrange
-            ]
-            (message as NSString).draw(
-                at: NSPoint(x: fittedRect.minX + 10, y: fittedRect.minY + 10),
-                withAttributes: attributes
-            )
+        }
+        NSGraphicsContext.restoreGraphicsState()
+
+        if let projectedPlayerPoint {
+            drawOffscreenIndicator(toward: projectedPlayerPoint)
         }
     }
 
-    private func displayedImageRect(imageSize: NSSize) -> NSRect {
-        let fittedRect = aspectFitRect(imageSize, inside: bounds)
-        guard zoomScale > 1.001 else { return fittedRect }
+    private func drawOffscreenIndicator(toward target: CGPoint) {
+        let margin: CGFloat = 25
+        let visibleRect = bounds.insetBy(dx: margin, dy: margin)
+        let shouldShow = !visibleRect.contains(target)
+        let now = ProcessInfo.processInfo.systemUptime
 
-        let width = fittedRect.width * zoomScale
-        let height = fittedRect.height * zoomScale
+        if !edgeIndicatorHasState || shouldShow != edgeIndicatorTargetVisible {
+            edgeIndicatorHasState = true
+            edgeIndicatorTargetVisible = shouldShow
+            edgeIndicatorTransitionStart = now
+        }
+
+        let transition = min(max((now - edgeIndicatorTransitionStart) / 0.25, 0.0), 1.0)
+        let opacity = CGFloat(edgeIndicatorTargetVisible ? transition : (1.0 - transition))
+        guard opacity > 0.01 else { return }
+
+        let center = CGPoint(x: bounds.midX, y: bounds.midY)
+        let dx = target.x - center.x
+        let dy = target.y - center.y
+        guard dx.isFinite, dy.isFinite, abs(dx) + abs(dy) > 0.001 else { return }
+
+        let availableX = max(1, bounds.width * 0.5 - margin)
+        let availableY = max(1, bounds.height * 0.5 - margin)
+        let scaleX = abs(dx) > 0.001 ? availableX / abs(dx) : CGFloat.greatestFiniteMagnitude
+        let scaleY = abs(dy) > 0.001 ? availableY / abs(dy) : CGFloat.greatestFiniteMagnitude
+        let rayScale = min(scaleX, scaleY)
+        let indicatorCenter = CGPoint(
+            x: center.x + dx * rayScale,
+            y: center.y + dy * rayScale
+        )
+
+        let pulse = (now.truncatingRemainder(dividingBy: 2.0)) / 2.0
+        let pulseRadius = CGFloat(10.0 + pulse * 12.0)
+        let pulseAlpha = CGFloat((1.0 - pulse) * 0.58) * opacity
+
+        NSGraphicsContext.saveGraphicsState()
+
+        let pulseRing = NSBezierPath(ovalIn: NSRect(
+            x: indicatorCenter.x - pulseRadius,
+            y: indicatorCenter.y - pulseRadius,
+            width: pulseRadius * 2,
+            height: pulseRadius * 2
+        ))
+        pulseRing.lineWidth = 1.8
+        NSColor(calibratedRed: 0.98, green: 0.78, blue: 0.38, alpha: pulseAlpha).setStroke()
+        pulseRing.stroke()
+
+        let halo = NSBezierPath(ovalIn: NSRect(
+            x: indicatorCenter.x - 12,
+            y: indicatorCenter.y - 12,
+            width: 24,
+            height: 24
+        ))
+        NSColor(calibratedWhite: 0.035, alpha: 0.86 * opacity).setFill()
+        halo.fill()
+        NSColor(calibratedRed: 0.96, green: 0.78, blue: 0.43, alpha: 0.9 * opacity).setStroke()
+        halo.lineWidth = 1
+        halo.stroke()
+
+        if let image = playerArrowImage {
+            let angle = CGFloat(atan2(Double(dy), Double(dx)) * 180.0 / Double.pi + arrowBaseOrientationOffsetDegrees)
+            drawRotatedArrow(image, at: indicatorCenter, angle: angle, size: 19.0, opacity: opacity)
+        } else {
+            drawFallbackDirectionArrow(at: indicatorCenter, dx: dx, dy: dy, opacity: opacity)
+        }
+
+        NSGraphicsContext.restoreGraphicsState()
+    }
+
+    private func drawFallbackDirectionArrow(at center: CGPoint, dx: CGFloat, dy: CGFloat, opacity: CGFloat) {
+        let angle = atan2(dy, dx)
+        let transform = NSAffineTransform()
+        transform.translateX(by: center.x, yBy: center.y)
+        transform.rotate(byDegrees: CGFloat(angle * 180.0 / .pi))
+        transform.concat()
+
+        let arrow = NSBezierPath()
+        arrow.move(to: NSPoint(x: 10, y: 0))
+        arrow.line(to: NSPoint(x: -5, y: 6))
+        arrow.line(to: NSPoint(x: -2, y: 0))
+        arrow.line(to: NSPoint(x: -5, y: -6))
+        arrow.close()
+        NSColor(calibratedRed: 0.98, green: 0.80, blue: 0.48, alpha: opacity).setFill()
+        arrow.fill()
+    }
+
+    private func displayedImageRect(imageSize: NSSize) -> NSRect {
+        let baseRect = aspectFitRect(imageSize, inside: bounds)
+        guard zoomScale > 1.001 else { return baseRect }
+
+        let width = baseRect.width * zoomScale
+        let height = baseRect.height * zoomScale
         let focus = boundedFocusPoint(mapFocusPoint, zoom: zoomScale)
         return NSRect(
-            x: fittedRect.midX - focus.x * width,
-            y: fittedRect.midY - focus.y * height,
+            x: baseRect.midX - focus.x * width,
+            y: baseRect.midY - focus.y * height,
             width: width,
             height: height
         )
@@ -270,14 +361,17 @@ private final class MapOverlayView: NSView {
 
     private func drawPlayerMarker(at center: CGPoint) {
         guard let image = playerArrowImage else { return }
-
         let markerSize = CGFloat(max(21.0, 23.0 / pow(Double(zoomScale), 0.045)))
         let angle = CGFloat((playerYawDegrees ?? 0.0) + arrowBaseOrientationOffsetDegrees)
+        drawRotatedArrow(image, at: center, angle: angle, size: markerSize, opacity: 1.0)
+    }
+
+    private func drawRotatedArrow(_ image: NSImage, at center: CGPoint, angle: CGFloat, size: CGFloat, opacity: CGFloat) {
         let markerRect = NSRect(
-            x: -markerSize * 0.5,
-            y: -markerSize * 0.5,
-            width: markerSize,
-            height: markerSize
+            x: -size * 0.5,
+            y: -size * 0.5,
+            width: size,
+            height: size
         )
 
         NSGraphicsContext.saveGraphicsState()
@@ -289,7 +383,7 @@ private final class MapOverlayView: NSView {
             in: markerRect,
             from: NSRect(origin: .zero, size: image.size),
             operation: .sourceOver,
-            fraction: 1.0,
+            fraction: opacity,
             respectFlipped: false,
             hints: nil
         )
@@ -310,6 +404,26 @@ private final class MapOverlayView: NSView {
     }
 }
 
+private final class HUDWindow: NSWindow {
+    override var canBecomeKey: Bool { true }
+    override var canBecomeMain: Bool { true }
+}
+
+private final class WindowDragView: NSView {
+    override var mouseDownCanMoveWindow: Bool { true }
+
+    override func draw(_ dirtyRect: NSRect) {
+        let attributes: [NSAttributedString.Key: Any] = [
+            .font: NSFont.systemFont(ofSize: 10, weight: .semibold),
+            .foregroundColor: NSColor.secondaryLabelColor
+        ]
+        ("SILVER PALACE  /  LIVE MAP" as NSString).draw(
+            at: NSPoint(x: 13, y: 8),
+            withAttributes: attributes
+        )
+    }
+}
+
 
 final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private let outputURL: URL
@@ -319,7 +433,11 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var panel: NSWindow!
     private let zoomLabel = NSTextField(labelWithString: "ZOOM 100%")
     private var timer: Timer?
+    private var animationTimer: Timer?
     private var statusItem: NSStatusItem!
+    private var mapAspectConstraint: NSLayoutConstraint?
+    private var hasSizedWindowForMap = false
+    private var restoreWindowFrame: NSRect?
     private let coordinateLabel = NSTextField(labelWithString: "X —   Y —   Z —")
     private let stateLabel = NSTextField(labelWithString: "WAITING")
     private let mapInfoLabel = NSTextField(labelWithString: "NO MAP IMAGE SELECTED")
@@ -342,10 +460,14 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         timer = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
             self?.refresh()
         }
+        animationTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 30.0, repeats: true) { [weak self] _ in
+            self?.mapView.animateFrame()
+        }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
         timer?.invalidate()
+        animationTimer?.invalidate()
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
@@ -353,15 +475,15 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     private func buildPanel() {
-        let size = NSSize(width: 560, height: 490)
-        panel = NSWindow(
+        let size = NSSize(width: 560, height: 500)
+        panel = HUDWindow(
             contentRect: NSRect(origin: .zero, size: size),
-            styleMask: [.titled, .closable, .miniaturizable, .resizable],
+            styleMask: [.borderless, .resizable],
             backing: .buffered,
             defer: false
         )
-        panel.title = "Silver Palace Map"
-        panel.minSize = NSSize(width: 420, height: 390)
+        panel.title = "Silver Palace Live Map"
+        panel.minSize = NSSize(width: 420, height: 400)
         panel.maxSize = NSSize(width: 1600, height: 1400)
         panel.isReleasedWhenClosed = false
         panel.delegate = self
@@ -380,9 +502,58 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         effect.blendingMode = .behindWindow
         effect.state = .active
         effect.wantsLayer = true
-        effect.layer?.cornerRadius = 10
+        effect.layer?.cornerRadius = 13
         effect.layer?.masksToBounds = true
+        effect.layer?.borderWidth = 1
+        effect.layer?.borderColor = NSColor.white.withAlphaComponent(0.12).cgColor
         panel.contentView = effect
+
+        let header = WindowDragView(frame: .zero)
+        header.wantsLayer = true
+        header.layer?.backgroundColor = NSColor.clear.cgColor
+        header.translatesAutoresizingMaskIntoConstraints = false
+        effect.addSubview(header)
+
+        let zoomButton = makeWindowButton(
+            symbol: "plus",
+            color: NSColor.systemGreen.withAlphaComponent(0.95),
+            action: #selector(toggleZoomState)
+        )
+        let minimizeButton = makeWindowButton(
+            symbol: "minus",
+            color: NSColor.systemYellow.withAlphaComponent(0.95),
+            action: #selector(hidePanel)
+        )
+        let closeButton = makeWindowButton(
+            symbol: "xmark",
+            color: NSColor.systemRed.withAlphaComponent(0.95),
+            action: #selector(quitHUD)
+        )
+        header.addSubview(zoomButton)
+        header.addSubview(minimizeButton)
+        header.addSubview(closeButton)
+
+        NSLayoutConstraint.activate([
+            header.leadingAnchor.constraint(equalTo: effect.leadingAnchor, constant: 7),
+            header.trailingAnchor.constraint(equalTo: effect.trailingAnchor, constant: -7),
+            header.topAnchor.constraint(equalTo: effect.topAnchor, constant: 4),
+            header.heightAnchor.constraint(equalToConstant: 28),
+
+            closeButton.trailingAnchor.constraint(equalTo: header.trailingAnchor, constant: -5),
+            closeButton.centerYAnchor.constraint(equalTo: header.centerYAnchor),
+            closeButton.widthAnchor.constraint(equalToConstant: 14),
+            closeButton.heightAnchor.constraint(equalToConstant: 14),
+
+            minimizeButton.trailingAnchor.constraint(equalTo: closeButton.leadingAnchor, constant: -7),
+            minimizeButton.centerYAnchor.constraint(equalTo: header.centerYAnchor),
+            minimizeButton.widthAnchor.constraint(equalToConstant: 14),
+            minimizeButton.heightAnchor.constraint(equalToConstant: 14),
+
+            zoomButton.trailingAnchor.constraint(equalTo: minimizeButton.leadingAnchor, constant: -7),
+            zoomButton.centerYAnchor.constraint(equalTo: header.centerYAnchor),
+            zoomButton.widthAnchor.constraint(equalToConstant: 14),
+            zoomButton.heightAnchor.constraint(equalToConstant: 14)
+        ])
 
         stateLabel.font = NSFont.systemFont(ofSize: 10, weight: .semibold)
         stateLabel.textColor = .systemOrange
@@ -399,11 +570,13 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         mapInfoLabel.lineBreakMode = .byTruncatingMiddle
 
         mapView.wantsLayer = true
-        mapView.layer?.cornerRadius = 5
+        mapView.layer?.cornerRadius = 0
         mapView.layer?.masksToBounds = true
         mapView.translatesAutoresizingMaskIntoConstraints = false
-        mapView.heightAnchor.constraint(equalTo: mapView.widthAnchor, multiplier: 0.8).isActive = true
         mapView.toolTip = "Scroll to zoom. Hold the left mouse button and drag to move the map."
+
+        mapAspectConstraint = mapView.heightAnchor.constraint(equalTo: mapView.widthAnchor, multiplier: 0.8)
+        mapAspectConstraint?.isActive = true
 
         zoomLabel.font = NSFont.monospacedSystemFont(ofSize: 9, weight: .semibold)
         zoomLabel.textColor = .secondaryLabelColor
@@ -443,15 +616,15 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         stack.orientation = .vertical
         stack.alignment = .leading
         stack.distribution = .fill
-        stack.spacing = 7
+        stack.spacing = 6
         stack.translatesAutoresizingMaskIntoConstraints = false
         effect.addSubview(stack)
 
         NSLayoutConstraint.activate([
-            stack.leadingAnchor.constraint(equalTo: effect.leadingAnchor, constant: 9),
-            stack.trailingAnchor.constraint(equalTo: effect.trailingAnchor, constant: -9),
-            stack.topAnchor.constraint(equalTo: effect.topAnchor, constant: 10),
-            stack.bottomAnchor.constraint(equalTo: effect.bottomAnchor, constant: -10),
+            stack.leadingAnchor.constraint(equalTo: effect.leadingAnchor, constant: 8),
+            stack.trailingAnchor.constraint(equalTo: effect.trailingAnchor, constant: -8),
+            stack.topAnchor.constraint(equalTo: header.bottomAnchor, constant: 4),
+            stack.bottomAnchor.constraint(equalTo: effect.bottomAnchor, constant: -8),
             mapView.widthAnchor.constraint(equalTo: stack.widthAnchor),
             footer.widthAnchor.constraint(equalTo: stack.widthAnchor),
             footer.heightAnchor.constraint(equalToConstant: 28)
@@ -467,10 +640,47 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         updateZoomLabel()
     }
 
-    private func configureCoordinateLabel(_ label: NSTextField) {
-        label.font = NSFont.monospacedSystemFont(ofSize: 9, weight: .medium)
-        label.textColor = .secondaryLabelColor
-        label.lineBreakMode = .byTruncatingTail
+    private func makeWindowButton(symbol: String, color: NSColor, action: Selector) -> NSButton {
+        let button = NSButton(title: "", target: self, action: action)
+        button.bezelStyle = .regularSquare
+        button.isBordered = false
+        button.image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)
+        button.image?.isTemplate = true
+        button.imagePosition = .imageOnly
+        button.imageScaling = .scaleProportionallyDown
+        button.contentTintColor = .white
+        button.wantsLayer = true
+        button.layer?.cornerRadius = 7
+        button.layer?.backgroundColor = color.cgColor
+        button.translatesAutoresizingMaskIntoConstraints = false
+        return button
+    }
+
+    private func updateMapAspect(width: CGFloat, height: CGFloat) {
+        guard width > 0, height > 0 else { return }
+        let ratio = height / width
+        mapAspectConstraint?.isActive = false
+        let constraint = mapView.heightAnchor.constraint(equalTo: mapView.widthAnchor, multiplier: ratio)
+        constraint.isActive = true
+        mapAspectConstraint = constraint
+
+        let minimumMapWidth: CGFloat = 420 - 16
+        panel.minSize = NSSize(
+            width: 420,
+            height: minimumMapWidth * ratio + 78
+        )
+
+        if !hasSizedWindowForMap {
+            let contentWidth = max(560, panel.contentView?.bounds.width ?? 560)
+            let mapWidth = contentWidth - 16
+            panel.setContentSize(NSSize(
+                width: contentWidth,
+                height: mapWidth * ratio + 78
+            ))
+            hasSizedWindowForMap = true
+        }
+
+        mapView.needsDisplay = true
     }
 
     private func buildMenuBarItem() {
@@ -574,6 +784,7 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         selectedMapURL = url
         selectedMapPixelSize = NSSize(width: pixelWidth, height: pixelHeight)
         mapView.setMapImage(image)
+        updateMapAspect(width: CGFloat(pixelWidth), height: CGFloat(pixelHeight))
 
         if savePath {
             UserDefaults.standard.set(url.path, forKey: mapImageDefaultsKey)
@@ -642,6 +853,20 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             panel.orderOut(nil)
         } else {
             panel.orderFrontRegardless()
+        }
+    }
+
+    @objc private func hidePanel() {
+        panel.orderOut(nil)
+    }
+
+    @objc private func toggleZoomState() {
+        if let restore = restoreWindowFrame {
+            panel.setFrame(restore, display: true, animate: true)
+            restoreWindowFrame = nil
+        } else if let visibleFrame = NSScreen.main?.visibleFrame {
+            restoreWindowFrame = panel.frame
+            panel.setFrame(visibleFrame.insetBy(dx: 42, dy: 54), display: true, animate: true)
         }
     }
 
