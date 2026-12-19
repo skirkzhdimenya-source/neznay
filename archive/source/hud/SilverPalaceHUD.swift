@@ -136,7 +136,7 @@ private final class MapOverlayView: NSView {
 
         NSGraphicsContext.saveGraphicsState()
         let transform = NSAffineTransform()
-        transform.translateX(by: center.x, y: center.y)
+        transform.translateX(by: center.x, yBy: center.y)
         transform.rotate(byDegrees: angle)
         transform.concat()
         image.draw(

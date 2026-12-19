@@ -1,0 +1,31 @@
+Last login: Sat Dec 19 19:34:45 on ttys001
+
+denisrazuvaev@MacBook-Pro ~ % mkdir -p "$HOME/SilverPalaceHUD" &&
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/hud/run_live_map_hud.sh" -o "$HOME/SilverPalaceHUD/run_live_map_hud.sh" &&
+chmod +x "$HOME/SilverPalaceHUD/run_live_map_hud.sh" &&
+"$HOME/SilverPalaceHUD/run_live_map_hud.sh"
+
+% Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  5000  100  5000    0     0  16365      0 --:--:-- --:--:-- --:--:-- 16393
+
+Downloading current HUD and reader sources...
+
+% Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 18707  100 18707    0     0  53748      0 --:--:-- --:--:-- --:--:-- 53910
+
+% Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 14577  100 14577    0     0  37120      0 --:--:-- --:--:-- --:--:-- 37186
+
+Building HUD...
+SilverPalaceHUD.swift:139:29: error: incorrect argument label in call (have 'by:y:', expected 'by:yBy:')
+137 |         NSGraphicsContext.saveGraphicsState()
+138 |         let transform = NSAffineTransform()
+139 |         transform.translateX(by: center.x, y: center.y)
+    |                             `- error: incorrect argument label in call (have 'by:y:', expected 'by:yBy:')
+140 |         transform.rotate(byDegrees: angle)
+141 |         transform.concat()
+
+denisrazuvaev@MacBook-Pro ~ %

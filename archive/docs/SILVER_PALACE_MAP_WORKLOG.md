@@ -1333,3 +1333,33 @@ Next implementation sequence: add a validated quaternion/yaw read to the existin
 ### Build/verification boundary
 
 The GitHub source update and repository integrity checks are performed in this commit. This environment cannot execute the target macOS Cocoa/Swift build or the privileged Mach reader against the running PlayCover process, so those runtime tests are not claimed as passed.
+
+
+## 38. macOS Swift compile failure and API-label correction — 2026-12-19
+
+### User-run terminal result
+
+The user downloaded the launcher, Swift HUD source, and C reader source successfully. The launcher reached `Building HUD...` and Swift compilation stopped at `SilverPalaceHUD.swift:139`:
+
+```text
+incorrect argument label in call (have 'by:y:', expected 'by:yBy:')
+transform.translateX(by: center.x, y: center.y)
+```
+
+The failure occurs before the launcher builds/updates the privileged reader or starts it. No reader or HUD process was started by this failed attempt.
+
+### Correction applied
+
+Changed the AppKit transform call to the API's required argument label:
+
+```swift
+transform.translateX(by: center.x, yBy: center.y)
+```
+
+The correction is a compile-time Swift API label fix only. It does not change yaw math, marker size, sprite offset, native reader behavior, or process lifecycle.
+
+Raw user terminal output is preserved at `archive/reports/probes/SilverPalaceHUD_Swift_Build_Error_20261219.txt`.
+
+### Next runtime check
+
+Rerun the same launcher command. Confirm that Swift compilation completes, then report any later build/runtime error. This environment can validate the GitHub source and tree but cannot run the macOS Cocoa compiler or attach the privileged Mach reader to the user's PlayCover process.
