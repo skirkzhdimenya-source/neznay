@@ -206,9 +206,12 @@ foreach (var source in sources)
 }
 Add(report, "");
 
+Directory.CreateDirectory(outputRoot);
+
 var textureExports = new List<(string Source, string Package, string Export, UTexture2D Texture)>();
 var targetDataTables = 0;
 var packageErrors = 0;
+var objectJsonExports = 0;
 
 Add(report, "TARGET PACKAGE LOADS");
 Add(report, "--------------------");
@@ -250,19 +253,34 @@ foreach (var target in targetFiles
 
                 if (rowCount > 0)
                 {
-                    var jsonPath = Path.Combine(outputRoot, SafeName(package.Name + "_" + dataTable.Name) + ".json");
-                    File.WriteAllText(jsonPath, JsonConvert.SerializeObject(dataTable, Formatting.Indented), new UTF8Encoding(false));
-                    Add(report, "  DATATABLE_JSON: " + jsonPath);
-                    targetDataTables++;
+                    try
+                    {
+                        var jsonPath = Path.Combine(outputRoot, SafeName(package.Name + "_" + dataTable.Name) + ".json");
+                        File.WriteAllText(jsonPath, JsonConvert.SerializeObject(dataTable, Formatting.Indented), new UTF8Encoding(false));
+                        Add(report, "  DATATABLE_JSON: " + jsonPath);
+                        targetDataTables++;
+                    }
+                    catch (Exception exception)
+                    {
+                        Add(report, "  DATATABLE_JSON_ERROR: " + dataTable.Name + " | " + exception.GetType().Name + ": " + exception.Message);
+                    }
                 }
             }
 
             if (export.Name.StartsWith("Default__", StringComparison.OrdinalIgnoreCase) ||
                 export.GetType().Name.Contains("DataAsset", StringComparison.OrdinalIgnoreCase))
             {
-                var jsonPath = Path.Combine(outputRoot, SafeName(package.Name + "_" + export.Name) + ".json");
-                File.WriteAllText(jsonPath, JsonConvert.SerializeObject(export, Formatting.Indented), new UTF8Encoding(false));
-                Add(report, "  OBJECT_JSON: " + jsonPath);
+                try
+                {
+                    var jsonPath = Path.Combine(outputRoot, SafeName(package.Name + "_" + export.Name) + ".json");
+                    File.WriteAllText(jsonPath, JsonConvert.SerializeObject(export, Formatting.Indented), new UTF8Encoding(false));
+                    Add(report, "  OBJECT_JSON: " + jsonPath);
+                    objectJsonExports++;
+                }
+                catch (Exception exception)
+                {
+                    Add(report, "  OBJECT_JSON_ERROR: " + export.Name + " | " + exception.GetType().Name + ": " + exception.Message);
+                }
             }
         }
     }
@@ -300,39 +318,44 @@ foreach (var item in textureExports
     exportSession.Add(item.Texture);
 }
 
-var exportResults = textureExports.Count > 0
-    ? await exportSession.RunAsync(outputRoot, new ExportOptions(exportMaterials: false))
-    : Array.Empty<ExportResult>();
+var exportResultCount = 0;
+var successfulExports = 0;
 
-var successfulExports = exportResults.Count(result => result.Success);
+if (textureExports.Count > 0)
+{
+    var exportResults = await exportSession.RunAsync(outputRoot, new ExportOptions(exportMaterials: false));
+    exportResultCount = exportResults.Count;
+    successfulExports = exportResults.Count(result => result.Success);
+
+    foreach (var result in exportResults)
+    {
+        Add(report, "EXPORT_RESULT: " + result.Success + " | " + result.ObjectPath);
+        if (result.DiskFilePaths is not null)
+        {
+            foreach (var filePath in result.DiskFilePaths)
+                Add(report, "EXPORTED_FILE: " + filePath);
+        }
+        if (result.Error is not null)
+            Add(report, "EXPORT_ERROR: " + result.Error);
+    }
+}
+
 Add(report, "");
 Add(report, "TEXTURE EXPORT SUMMARY");
 Add(report, "----------------------");
 Add(report, "Texture2D objects found: " + textureExports.Count);
-Add(report, "PNG export results: " + exportResults.Count);
+Add(report, "PNG export results: " + exportResultCount);
 Add(report, "Successful PNG exports: " + successfulExports);
-Add(report, "Failed PNG exports: " + (exportResults.Count - successfulExports));
+Add(report, "Failed PNG exports: " + (exportResultCount - successfulExports));
 Add(report, "DataTables with JSON dumps: " + targetDataTables);
+Add(report, "Other object JSON dumps: " + objectJsonExports);
 Add(report, "Package load errors: " + packageErrors);
 Add(report, "Manifest: " + manifestPath);
 Add(report, "Output directory: " + outputRoot);
 
-foreach (var result in exportResults)
-{
-    Add(report, "EXPORT_RESULT: " + result.Success + " | " + result.ObjectPath);
-    if (result.DiskFilePaths is not null)
-    {
-        foreach (var path in result.DiskFilePaths)
-            Add(report, "EXPORTED_FILE: " + path);
-    }
-    if (result.Error is not null)
-        Add(report, "EXPORT_ERROR: " + result.Error);
-}
-
 Add(report, "");
 Add(report, "END OF TARGETED MAP WORLD ASSET EXPORT");
 
-Directory.CreateDirectory(outputRoot);
 File.WriteAllText(outputReportPath, report.ToString(), new UTF8Encoding(false));
 
 Console.WriteLine("Targeted map-world asset export complete.");
@@ -341,8 +364,10 @@ Console.WriteLine("Mounted VFS: " + mountedReaders.Length);
 Console.WriteLine("Indexed files: " + provider.Files.Count);
 Console.WriteLine("Target packages: " + targetFiles.Count);
 Console.WriteLine("Texture2D objects: " + textureExports.Count);
+Console.WriteLine("PNG export results: " + exportResultCount);
 Console.WriteLine("Successful PNG exports: " + successfulExports);
 Console.WriteLine("DataTables with JSON dumps: " + targetDataTables);
+Console.WriteLine("Other object JSON dumps: " + objectJsonExports);
 Console.WriteLine("Package load errors: " + packageErrors);
 Console.WriteLine("Report: " + outputReportPath);
 Console.WriteLine("Output: " + outputRoot);
