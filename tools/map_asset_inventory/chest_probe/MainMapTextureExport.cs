@@ -440,6 +440,78 @@ try
     if (packageCandidates.Count == 0)
         throw new InvalidOperationException("The five map-split readers contain no base ExportBundleData package chunks.");
 
+    if (args.Contains("--package-diagnostic", StringComparer.Ordinal))
+    {
+        Console.WriteLine("PACKAGE_DIAGNOSTIC_CONTAINER_HEADERS:");
+        foreach (var reader in mapReaders)
+        {
+            try
+            {
+                var header = reader.ContainerHeader;
+                if (header is null)
+                {
+                    Console.WriteLine("PACKAGE_DIAGNOSTIC_HEADER: " + reader.Name + " | NULL");
+                    continue;
+                }
+
+                var softReferences = header.SoftPackageReferences;
+                Console.WriteLine(
+                    "PACKAGE_DIAGNOSTIC_HEADER: " + reader.Name +
+                    " | containerId=0x" + header.ContainerId.Id.ToString("X16") +
+                    " | version=" + header.Version +
+                    " | packageIds=" + (header.PackageIds?.Length ?? -1) +
+                    " | storeEntries=" + (header.StoreEntries?.Length ?? -1) +
+                    " | optionalPackageIds=" + (header.OptionalSegmentPackageIds?.Length ?? -1) +
+                    " | optionalStoreEntries=" + (header.OptionalSegmentStoreEntries?.Length ?? -1) +
+                    " | nameMap=" + (header.ContainerNameMap?.Length ?? -1) +
+                    " | localized=" + (header.LocalizedPackages?.Length ?? -1) +
+                    " | redirects=" + (header.PackageRedirects?.Length ?? -1) +
+                    " | hasSoftPackageReferences=" + softReferences.bContainsSoftPackageReferences +
+                    " | softPackageIds=" + (softReferences.PackageIds?.Length ?? -1) +
+                    " | softPackageIndices=" + (softReferences.PackageIndices?.Length ?? -1));
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("PACKAGE_DIAGNOSTIC_HEADER_ERROR: " + reader.Name);
+                Console.WriteLine(ex.ToString());
+            }
+        }
+
+        var diagnosticCandidate = packageCandidates
+            .OrderByDescending(item => item.Reader.ReadOrder)
+            .First();
+
+        Console.WriteLine(
+            "PACKAGE_DIAGNOSTIC_TARGET: " + diagnosticCandidate.Reader.Name +
+            " | PackageId=0x" + diagnosticCandidate.PackageId.id.ToString("X16") +
+            " | tocIndex=" + diagnosticCandidate.TocIndex +
+            " | indexedPath=" + diagnosticCandidate.IndexedPath);
+
+        try
+        {
+            var diagnosticPackage = provider.LoadPackage(diagnosticCandidate.File);
+            Console.WriteLine(
+                "PACKAGE_DIAGNOSTIC_LOAD: SUCCESS" +
+                " | type=" + diagnosticPackage.GetType().FullName);
+
+            if (diagnosticPackage is IoPackage diagnosticIoPackage)
+            {
+                Console.WriteLine("PACKAGE_DIAGNOSTIC_NAME: " + diagnosticIoPackage.Name);
+                Console.WriteLine("PACKAGE_DIAGNOSTIC_EXPORTS: " + diagnosticIoPackage.ExportMap.Length);
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("PACKAGE_DIAGNOSTIC_LOAD: FAIL");
+            Console.WriteLine("PACKAGE_DIAGNOSTIC_EXCEPTION_BEGIN");
+            Console.WriteLine(ex.ToString());
+            Console.WriteLine("PACKAGE_DIAGNOSTIC_EXCEPTION_END");
+        }
+
+        Console.WriteLine("Package diagnostic complete. HLOD image export intentionally skipped.");
+        return;
+    }
+
     IPackage? selectedPackage = null;
     IoPackage? selectedIoPackage = null;
     FIoStoreEntry? selectedMapFile = null;
