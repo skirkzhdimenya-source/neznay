@@ -20,6 +20,12 @@ MAX_PSEUDOCODE_CHARS = 14000
 MAX_XREFS = 100
 
 FUNCTIONS = [
+    (0x101356400, "CreateMapStatus object-creation context helper"),
+    (0x101418698, "CreateMapStatus helper receiving the NewObject diagnostic string"),
+    (0x101415854, "CreateMapStatus object parameter/name helper"),
+    (0x10141589C, "CreateMapStatus object construction helper"),
+    (0x107421EE4, "CreateMapStatus status-map insertion helper"),
+    (0x106159FC8, "SPMapStatus lazy Unreal class registration"),
     (0x106159E6C, "SPMapStatus class reflected initializer"),
     (0x106159F20, "SPMapStatus class metadata initializer"),
     (0x10615A070, "SPMapStatus class helper"),
