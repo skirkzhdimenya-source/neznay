@@ -66,7 +66,7 @@ if [ ! -x "$READER" ]; then
 fi
 
 /usr/bin/pkill -TERM -f "$MATCH" >/dev/null 2>&1 || true
-/usr/bin/sleep 0.3
+/bin/sleep 0.3
 /usr/bin/pkill -KILL -f "$MATCH" >/dev/null 2>&1 || true
 /bin/rm -f "$JSON"
 
@@ -86,7 +86,7 @@ while [ "$i" -lt 30 ]; do
         echo "Reader is active. JSON: $JSON"
         exit 0
     fi
-    /usr/bin/sleep 0.2
+    /bin/sleep 0.2
     i=$((i + 1))
 done
 

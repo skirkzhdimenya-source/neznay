@@ -906,3 +906,35 @@ Use the selected image's printed pixel dimensions and observed marker placement 
 - A macOS first-time privileged installation has not yet been run; this environment cannot validate the user's local sudoers configuration or task_for_pid authorization.
 - Next user run should repeat the same one-line downloader. The first successful setup is expected to request the administrator password once; subsequent invocations should use `sudo -n` without a prompt.
 
+
+
+## 26. Privileged reader helper sleep path corrected — 2026-12-19
+
+### Raw result preserved
+
+- The user's terminal output proving first-time setup completed and root-helper launch failed is preserved in `archive/reports/probes/SilverPalace_HUD_Root_Helper_Sleep_Path_Failure_20261219.txt`.
+- The archived copy redacts the local account name but retains the command, output, sudoers validation, and exact helper error.
+
+### What succeeded
+
+- The pinned corrected runner (commit `ace7d86ecd978723c880e1f23cfa84a64ab4c17b`, 4,147 bytes) was downloaded and its content guards passed on the user's Mac.
+- HUD compilation succeeded.
+- The one-time privileged setup ran successfully; the user supplied administrator authentication.
+- The read-only C reader was built and installed under `/Library/PrivilegedHelperTools/SilverPalaceHUD`.
+- The root-owned helper and sudoers drop-in were installed.
+- `visudo -c` confirmed both `/private/etc/sudoers` and `/private/etc/sudoers.d/silverpalacehud` parse successfully.
+- Therefore the scoped NOPASSWD rule is installed; do not redo initial setup or rebuild the C reader.
+
+### Exact runtime failure
+
+- The installed root helper invoked `/usr/bin/sleep` at line 20 (and has a second occurrence in its polling loop).
+- On macOS the system executable is `/bin/sleep`, not `/usr/bin/sleep`. This was confirmed against macOS-specific process/path evidence.
+- Because the helper runs with `set -e`, the missing executable terminates it immediately after its first TERM attempt. It has not yet reached the second termination pass, stale JSON cleanup, SilverPalaceClient PID lookup, or reader startup.
+- This is independent of sudoers. The NOPASSWD setup is valid.
+
+### Source correction and local recovery required
+
+- Update both root-helper sleep calls in `archive/source/hud/run_live_map_hud.sh` to `/bin/sleep`; leave the C reader source and memory-reading logic unchanged.
+- The already installed root-owned helper is a copy from the old heredoc and will not update merely by downloading a corrected runner. Patch the installed helper's two path strings once with elevated `sed`, then invoke that existing no-argument helper through `sudo -n`.
+- After that repair, starts should not request a password because the scoped sudoers rule has already been installed and validated.
+- Do not rerun or reconfigure sudoers, and do not reinstall/recompile the privileged C reader unless new evidence shows it is damaged.

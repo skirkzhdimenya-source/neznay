@@ -1,0 +1,54 @@
+SILVER PALACE HUD — USER-REPORTED ROOT HELPER START FAILURE
+Date: 2026-12-19
+Repository base commit: ace7d86ecd978723c880e1f23cfa84a64ab4c17b
+
+USER-SUPPLIED TERMINAL OUTPUT
+(The local macOS account name has been redacted in this archived copy.)
+
+Last login: Sat Dec 19 18:44:42 on ttys000
+
+<redacted-user>@MacBook-Pro ~ % curl -fL "[https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/ace7d86ecd978723c880e1f23cfa84a64ab4c17b/archive/source/hud/run_live_map_hud.sh](https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/ace7d86ecd978723c880e1f23cfa84a64ab4c17b/archive/source/hud/run_live_map_hud.sh)" -o "$HOME/SilverPalaceHUD-run.sh" && test "$(wc -c < "$HOME/SilverPalaceHUD-run.sh" | tr -d ' ')" = "4147" && grep -q 'sudo /usr/bin/grep -Eq' "$HOME/SilverPalaceHUD-run.sh" && ! grep -q '^if ! /usr/bin/grep -Eq' "$HOME/SilverPalaceHUD-run.sh" && /bin/bash "$HOME/SilverPalaceHUD-run.sh"
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+100  4147  100  4147    0     0  15618      0 --:--:-- --:--:-- --:--:-- 15649
+
+Downloading current HUD source...
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+100 16727  100 16727    0     0  66943      0 --:--:-- --:--:-- --:--:-- 67176
+
+Building HUD...
+
+One-time privileged reader setup is required.
+
+macOS will ask for your administrator password once to install a root-owned reader and a narrowly scoped launcher.
+
+Password:
+
+Building the existing read-only C reader...
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+100 13100  100 13100    0     0  57179      0 --:--:-- --:--:-- --:--:-- 56956
+
+/private/etc/sudoers: parsed OK
+/private/etc/sudoers.d/silverpalacehud: parsed OK
+
+One-time setup completed. Future reader starts will not ask for a password.
+
+Starting reader...
+
+/Library/PrivilegedHelperTools/SilverPalaceHUD/start_reader: line 20: /usr/bin/sleep: No such file or directory
+
+<redacted-user>@MacBook-Pro ~ %
+
+TECHNICAL FINDING
+The first-time privileged setup succeeded:
+- The C reader was downloaded and compiled.
+- The protected directory and root-owned reader/helper installation completed.
+- The sudoers drop-in was installed and validated by visudo.
+- The no-argument NOPASSWD rule is now present.
+
+The root helper then exited at its first delay because it invokes /usr/bin/sleep. On macOS, the system sleep executable is /bin/sleep, not /usr/bin/sleep. The helper stopped before the second termination pass, stale JSON removal, target PID discovery, and reader startup.
+
+RECOVERY
+No sudoers reconfiguration or C-reader rebuild is required. The installed root-owned helper needs its two sleep paths corrected once using administrator authorization. The launcher source also needs the same correction so fresh installations do not reproduce the fault.
