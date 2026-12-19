@@ -1337,3 +1337,44 @@ Other groups:
 5. Extend the Main World search independently; the current report selected no Main World package paths, so its result cannot resolve the missing background art.
 
 No complete V1.0 world-map image has been identified yet. Do not stitch, reclassify, or present the exported candidates as a complete map before these checks.
+
+
+## 39. Expanded installed-client texture export — 2026-12-19 09:56 +01:00
+
+The user ran the expanded MapWorldAssetsExport successfully against the installed PlayCover client. The uploaded `j.txt` report was generated at 09:56:22 +01:00 and has blob SHA `787ed31df7aaf622fa426b9eeefd8fc617fdcff4`.
+
+Verified exporter result:
+- All 18 selected containers registered; 17 mounted; 200,959 indexed files.
+- Embedded Default-key validation against the exact PlayCover Extern UTOC: PASS.
+- 237 Texture2D objects found; 237 PNG exports succeeded; 0 failed.
+- 2 DataTables dumped to JSON; 1 other object dumped to JSON; 0 package-load errors.
+
+Newly verified texture dimensions:
+- Base `SP_WP_1000`–`SP_WP_1005`, `1020`–`1025`, `1040`–`1045`, and `1060`–`1065`: 24 textures, each 768 × 768, stored under `MapUI/CBT2_Map/`.
+- `SP_WP_Mask_*`: 29 textures, each 768 × 768, under `MapUI/CBT2_Map/Mask/`. The mask family additionally includes IDs `10230`, `10240`, `10430`, `10440`, and `10630` beyond the 24 base-tile IDs.
+- `SP_WP_Block_Boundary_Line`: 3840 × 1920.
+- `SP_WP_Sub_Regions_Boundary_Line`: 3840 × 1920.
+- `Img_BigMap_Bg_32`: 700 × 972.
+- `T_NewLandscapeWeight_Mask`: 1024 × 1024.
+- `T_SatMap_D`: only 128 × 128.
+- `T_BaseMap_Transparent`: 96 × 96.
+- `T_HorseMap_06/07/08/10`: each 1536 × 820, clearly stored in separate HorseMap district folders; keep them distinct from the main open-world map until UI references prove otherwise.
+
+Interpretation:
+- The 24 square `SP_WP_*` textures, their 29 square masks, and two full 3840 × 1920 boundary-line textures form the strongest installed-client map-art candidate family found so far. The two boundary-line images are likely overlays, not the base terrain/background, based on their names; verify pixels before assigning roles.
+- `Img_BigMap_Bg_32` is a candidate UI image but at 700 × 972 is not evidence of a complete map by itself. Most `Img_BigMap_Bg_*` items have UI-sized dimensions.
+- `T_SatMap_D` (128 × 128) and `T_BaseMap_Transparent` (96 × 96) cannot reasonably be treated as the full raster map image based on dimensions alone. `T_NewLandscapeWeight_Mask` is a separate 1024 × 1024 landscape mask candidate, not established as UI map background.
+- This successful expanded export proves these textures exist in mounted client containers and can be decoded. It does not prove which ones the live BigMap widget uses, how the tile IDs map spatially, or whether the base tile set covers the complete current world map.
+
+Important report gap:
+- The uploaded `j.txt` contains the `SILVER PALACE TARGETED MAP WORLD ASSET EXPORT` report, not the separate source-aware `MapUiConfigExport_Report.txt` produced by `MapUiConfigExport`. It therefore does not yet show references from the source-specific `UMG_BigMap_Panel_New.json` copies to these texture families.
+- The MapWorldAssets report lists target counts of zero for UIJSON sources because this exporter is exporting texture/data packages; this is not evidence that no UI JSON exists.
+- Do not stitch the 24 textures based on lexical ID order. Do not mark the map complete based only on the boundary-line overlays or image dimensions.
+
+Next steps:
+1. Obtain the separate `map_ui_configs_by_container/MapUiConfigExport_Report.txt` and inspect the three source-distinguished `UMG_BigMap_Panel_New.json` copies (PlayCover, BaseSpecial 1.0.0.10, BaseSpecial 1.0.0.20). Determine exact referenced sprite names and which JSON source is active for the installed version.
+2. Inspect a compact visual contact sheet of the 24 `SP_WP_*` textures, 29 masks, and two boundary-line overlays, preserving filenames, alpha channels, and original dimensions. Compare landmarks with the user's live map observations.
+3. Use internal widget references and region/POI data to derive the tile layout, coordinate system, and any omitted/streamed regions. Do not infer the spatial layout from the numeric suffixes alone.
+4. Only after the above, identify the active full-map background source/layer set and determine whether any current-map areas are rendered from Main World geometry or other streamed data.
+
+The Mac-side run is now confirmed successful by the pasted report; this supersedes the earlier "not yet built/run" status in section 38 for this expanded exporter version.
