@@ -1,0 +1,617 @@
+{
+  "schema_version": 1,
+  "project": "Silver Palace / SilverPalaceClient",
+  "image_base": "0x100000000",
+  "purpose": "Canonical cumulative recovery registry for IDA function names/comments. Ordinary incremental probes must not embed or reapply this file.",
+  "state": "101 entries were applied and verified in the user's active IDA database by the 2026-12-19 SPMapView layout-record/dispatch trace.",
+  "source_script": "archive/source/tools/map_asset_inventory/chest_probe/ida_spmapview_layout_record_dispatch_trace.py",
+  "source_report": "archive/reports/ida/SilverPalace_SPMapView_Layout_Record_Dispatch_Trace.txt",
+  "entries": [
+    {
+      "ea": "0x1073FA658",
+      "name": "USPMapStatus_SetMapType",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered as SetMapType in USPMapStatus Lua bindings; target is the native setter."
+    },
+    {
+      "ea": "0x1073FA660",
+      "name": "USPMapStatus_SetScaleMin",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered as SetScaleMin in USPMapStatus Lua bindings; target is the native setter."
+    },
+    {
+      "ea": "0x1073FA668",
+      "name": "USPMapStatus_SetScaleMax",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered as SetScaleMax in USPMapStatus Lua bindings; target is the native setter."
+    },
+    {
+      "ea": "0x1073FA670",
+      "name": "USPMapStatus_SetAlpha",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered as SetAlpha in USPMapStatus Lua bindings; target is the native setter."
+    },
+    {
+      "ea": "0x1073FA678",
+      "name": "USPMapStatus_SetOffset",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered as SetOffset; setter writes the Offset pair at USPMapStatus +0x48."
+    },
+    {
+      "ea": "0x1073FA680",
+      "name": "USPMapStatus_SetMapImageOriginSize",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered as SetMapImageOriginSize; setter writes MapImageOriginSize at +0x58."
+    },
+    {
+      "ea": "0x1073FA688",
+      "name": "USPMapStatus_SetMapCenterPosInWorld",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered as SetMapCenterPosInWorld; setter writes MapCenterPosInWorld at +0x68."
+    },
+    {
+      "ea": "0x1073FA690",
+      "name": "USPMapStatus_SetPixelSizeRate",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered as SetPixelSizeRate; setter writes PixelSizeRate at +0x78."
+    },
+    {
+      "ea": "0x1073FA698",
+      "name": "USPMapStatus_SetScaleValue",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered as SetScaleValue; setter writes ScaleValue at +0x80."
+    },
+    {
+      "ea": "0x1073FA6A0",
+      "name": "USPMapStatus_SetMaxOffset",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered as SetMaxOffset; setter writes MaxOffset at +0x88."
+    },
+    {
+      "ea": "0x1073FA6A8",
+      "name": "USPMapStatus_SetMinOffset",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered as SetMinOffset; setter writes MinOffset at +0x98."
+    },
+    {
+      "ea": "0x1073FA6B0",
+      "name": "USPMapStatus_SetMapWidgetSize",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered as SetMapWidgetSize; setter writes MapWidgetSize at +0xA8."
+    },
+    {
+      "ea": "0x1073FA6B8",
+      "name": "USPMapStatus_SetMapSizeInWorld",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered as SetMapSizeInWorld; setter writes MapSizeInWorld at +0xB8."
+    },
+    {
+      "ea": "0x1073FA770",
+      "name": "USPMapStatus_PosWorldToMap",
+      "confidence": "CONFIRMED",
+      "evidence": "Lua method registration and native body verified; performs world-position to map-position conversion."
+    },
+    {
+      "ea": "0x1073FA7CC",
+      "name": "USPMapStatus_PosMapToWorld",
+      "confidence": "CONFIRMED",
+      "evidence": "Lua method registration and inverse native body verified; converts map position to world position."
+    },
+    {
+      "ea": "0x1073FA830",
+      "name": "USPMapStatus_SizeMapToWorld",
+      "confidence": "CONFIRMED",
+      "evidence": "Lua method registration and native body verified; converts map size to world size."
+    },
+    {
+      "ea": "0x1073FA868",
+      "name": "USPMapStatus_SizeWorldToMap",
+      "confidence": "CONFIRMED",
+      "evidence": "Lua method registration and native body verified; converts world size to map size."
+    },
+    {
+      "ea": "0x1073FA898",
+      "name": "USPMapStatus_CalcOffsetMoveToViewPos",
+      "confidence": "CONFIRMED",
+      "evidence": "Previously traced native function implements the offset/move-to-view-position calculation."
+    },
+    {
+      "ea": "0x1073FA8F8",
+      "name": "USPMapStatus_WorldPosToMapOffset",
+      "confidence": "CONFIRMED",
+      "evidence": "Lua method registration and native body verified; returns normalized offset from world position."
+    },
+    {
+      "ea": "0x1073FA9E0",
+      "name": "USPMapStatus_WorldPosToMapLocation",
+      "confidence": "CONFIRMED",
+      "evidence": "Lua method registration and native body verified; returns map location from world position."
+    },
+    {
+      "ea": "0x1073FAA5C",
+      "name": "USPMapStatus_WidgetPosToMapLocation",
+      "confidence": "CONFIRMED",
+      "evidence": "Lua method registration and native body verified; converts widget position to map location."
+    },
+    {
+      "ea": "0x1073FAA78",
+      "name": "USPMapStatus_GetCurMapFrameSize",
+      "confidence": "CONFIRMED",
+      "evidence": "Previously traced function returns current map-frame dimensions."
+    },
+    {
+      "ea": "0x1073FAB20",
+      "name": "USPMapStatus_WorldPosToMapOriginPos",
+      "confidence": "CONFIRMED",
+      "evidence": "Lua method registration and native body verified; derives map-origin position from world position."
+    },
+    {
+      "ea": "0x1073FAB78",
+      "name": "USPMapStatus_CalcDuctMapPoints",
+      "confidence": "CONFIRMED",
+      "evidence": "Previously traced native method calculates duct-map points."
+    },
+    {
+      "ea": "0x106158E14",
+      "name": "USPMapStatus_Lua_PosMapToWorld",
+      "confidence": "CONFIRMED",
+      "evidence": "Lua argument adapter parses map coordinates and calls native PosMapToWorld at 0x1073FA7CC."
+    },
+    {
+      "ea": "0x106158FE4",
+      "name": "USPMapStatus_Lua_PosWorldToMap",
+      "confidence": "CONFIRMED",
+      "evidence": "Lua argument adapter parses world coordinates and calls native PosWorldToMap at 0x1073FA770."
+    },
+    {
+      "ea": "0x1061593D0",
+      "name": "USPMapStatus_Lua_SizeMapToWorld",
+      "confidence": "CONFIRMED",
+      "evidence": "Lua argument adapter calls native SizeMapToWorld at 0x1073FA830."
+    },
+    {
+      "ea": "0x1061595A0",
+      "name": "USPMapStatus_Lua_SizeWorldToMap",
+      "confidence": "CONFIRMED",
+      "evidence": "Lua argument adapter calls native SizeWorldToMap at 0x1073FA868."
+    },
+    {
+      "ea": "0x106159770",
+      "name": "USPMapStatus_Lua_WidgetPosToMapLocation",
+      "confidence": "CONFIRMED",
+      "evidence": "Lua argument adapter calls native WidgetPosToMapLocation at 0x1073FAA5C."
+    },
+    {
+      "ea": "0x106159940",
+      "name": "USPMapStatus_Lua_WorldPosToMapLocation",
+      "confidence": "CONFIRMED",
+      "evidence": "Lua argument adapter calls native WorldPosToMapLocation at 0x1073FA9E0."
+    },
+    {
+      "ea": "0x106159B10",
+      "name": "USPMapStatus_Lua_WorldPosToMapOffset",
+      "confidence": "CONFIRMED",
+      "evidence": "Lua argument adapter calls native WorldPosToMapOffset at 0x1073FA8F8."
+    },
+    {
+      "ea": "0x106159CE0",
+      "name": "USPMapStatus_Lua_WorldPosToMapOriginPos",
+      "confidence": "CONFIRMED",
+      "evidence": "Lua argument adapter calls native WorldPosToMapOriginPos at 0x1073FAB20."
+    },
+    {
+      "ea": "0x10615A86C",
+      "name": "USPMapSystem_Lua_CreateMapStatus",
+      "confidence": "CONFIRMED",
+      "evidence": "Lua adapter parses a uint32 key and calls USPMapSystem CreateMapStatus at 0x1073FB218."
+    },
+    {
+      "ea": "0x10615ADE4",
+      "name": "USPMapSystem_Lua_GetMapStatus",
+      "confidence": "CONFIRMED",
+      "evidence": "Lua adapter parses a uint32 key and calls USPMapSystem GetMapStatus at 0x1073FB3B4."
+    },
+    {
+      "ea": "0x10615AEB8",
+      "name": "USPMapSystem_Lua_QueryMapMiniGridTagsData",
+      "confidence": "CONFIRMED",
+      "evidence": "Argument parser calls QueryMapMiniGridTagsData at 0x1073FBFE8; identified by callee, not adjacent metadata string."
+    },
+    {
+      "ea": "0x10615B0A4",
+      "name": "USPMapSystem_Lua_QueryTagsData",
+      "confidence": "CONFIRMED",
+      "evidence": "Argument parser calls QueryTagsData at 0x1073FB914."
+    },
+    {
+      "ea": "0x10615B290",
+      "name": "USPMapSystem_Lua_RemoveTagFromMiniGrid",
+      "confidence": "CONFIRMED",
+      "evidence": "Argument parser calls RemoveTagFromMiniGrid at 0x1073FC228."
+    },
+    {
+      "ea": "0x10615B4C4",
+      "name": "USPMapSystem_Lua_SetTagToGrid",
+      "confidence": "CONFIRMED",
+      "evidence": "Argument parser calls SetTagToGrid at 0x1073FBAD0."
+    },
+    {
+      "ea": "0x10615B6F8",
+      "name": "USPMapSystem_Lua_SetTagToMapMiniGrid",
+      "confidence": "CONFIRMED",
+      "evidence": "Argument parser calls SetTagToMapMiniGrid at 0x1073FC158."
+    },
+    {
+      "ea": "0x1073FB0D8",
+      "name": "USPMapSystem_CalcRectIndicator",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered by exact name/function-pointer pair CalcRectIndicator."
+    },
+    {
+      "ea": "0x1073FB218",
+      "name": "USPMapSystem_CreateMapStatus",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered by exact name/function-pointer pair CreateMapStatus."
+    },
+    {
+      "ea": "0x1073FB3B4",
+      "name": "USPMapSystem_GetMapStatus",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered by exact name/function-pointer pair GetMapStatus."
+    },
+    {
+      "ea": "0x1073FB448",
+      "name": "USPMapSystem_DestroyMapStatus",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered by exact name/function-pointer pair DestroyMapStatus."
+    },
+    {
+      "ea": "0x1073FB580",
+      "name": "USPMapSystem_CreateMapGrid",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered by exact name/function-pointer pair CreateMapGrid."
+    },
+    {
+      "ea": "0x1073FB6EC",
+      "name": "USPMapSystem_GetMapGrid",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered by exact name/function-pointer pair GetMapGrid."
+    },
+    {
+      "ea": "0x1073FB780",
+      "name": "USPMapSystem_DestroyMapGrid",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered by exact name/function-pointer pair DestroyMapGrid."
+    },
+    {
+      "ea": "0x1073FB8B8",
+      "name": "USPMapSystem_DestroyAllMapGrid",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered by exact name/function-pointer pair DestroyAllMapGrid."
+    },
+    {
+      "ea": "0x1073FB914",
+      "name": "USPMapSystem_QueryTagsData",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered by exact name/function-pointer pair QueryTagsData."
+    },
+    {
+      "ea": "0x1073FBAD0",
+      "name": "USPMapSystem_SetTagToGrid",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered by exact name/function-pointer pair SetTagToGrid."
+    },
+    {
+      "ea": "0x1073FBBC4",
+      "name": "USPMapSystem_BuildMapGrid",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered by exact name/function-pointer pair BuildMapGrid."
+    },
+    {
+      "ea": "0x1073FBCA0",
+      "name": "USPMapSystem_CreateMapMiniGrid",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered by exact name/function-pointer pair CreateMapMiniGrid."
+    },
+    {
+      "ea": "0x1073FBE0C",
+      "name": "USPMapSystem_GetMapMiniGrid",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered by exact name/function-pointer pair GetMapMiniGrid."
+    },
+    {
+      "ea": "0x1073FBE80",
+      "name": "USPMapSystem_DestroyMapMiniGrid",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered by exact name/function-pointer pair DestroyMapMiniGrid."
+    },
+    {
+      "ea": "0x1073FBF8C",
+      "name": "USPMapSystem_DestroyAllMapMiniGrid",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered by exact name/function-pointer pair DestroyAllMapMiniGrid."
+    },
+    {
+      "ea": "0x1073FBFE8",
+      "name": "USPMapSystem_QueryMapMiniGridTagsData",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered by exact name/function-pointer pair QueryMapMiniGridTagsData."
+    },
+    {
+      "ea": "0x1073FC158",
+      "name": "USPMapSystem_SetTagToMapMiniGrid",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered by exact name/function-pointer pair SetTagToMapMiniGrid."
+    },
+    {
+      "ea": "0x1073FC228",
+      "name": "USPMapSystem_RemoveTagFromMiniGrid",
+      "confidence": "CONFIRMED",
+      "evidence": "Registered by exact name/function-pointer pair RemoveTagFromMiniGrid."
+    },
+    {
+      "ea": "0x1074139FC",
+      "name": "USPMapStatus_RegisterLuaType",
+      "confidence": "CONFIRMED",
+      "evidence": "Registers reflected fields and methods under the Lua type name USPMapStatus."
+    },
+    {
+      "ea": "0x107419D4C",
+      "name": "USPMapSystem_RegisterLuaType",
+      "confidence": "CONFIRMED",
+      "evidence": "Registers USPMapSystem methods using explicit Lua names and native function pointers."
+    },
+    {
+      "ea": "0x107414F1C",
+      "name": "HYP_USPMapStatus_RegisterScalarMethodBridge",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Called for scalar methods such as SetScaleMin/SetScaleMax/SetAlpha; bridge-helper role is supported, exact generic semantics not fully proven."
+    },
+    {
+      "ea": "0x107415058",
+      "name": "HYP_USPMapStatus_RegisterPairMethodBridge",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Called for pair setters such as SetOffset/SetMapCenterPosInWorld; exact closure/bridge details remain partially unresolved."
+    },
+    {
+      "ea": "0x107416E64",
+      "name": "HYP_USPMapStatus_ScalarMethodDispatchThunk",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Identified as scalar-setter dispatch target in the registration path; exact ABI/dispatch semantics not fully reconstructed."
+    },
+    {
+      "ea": "0x107417294",
+      "name": "HYP_USPMapStatus_PairMethodDispatchThunk",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Identified as pair-setter dispatch target in the registration path; exact ABI/dispatch semantics not fully reconstructed."
+    },
+    {
+      "ea": "0x107414390",
+      "name": "HYP_USPMapStatus_RegisterMapTypeProperty",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Registration helper immediately follows reflected MapType property name; exact helper semantics need further inspection."
+    },
+    {
+      "ea": "0x107414624",
+      "name": "HYP_USPMapStatus_RegisterScalarProperty",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Registration helper is used for ScaleMin, ScaleMax, Alpha, PixelSizeRate, and ScaleValue properties."
+    },
+    {
+      "ea": "0x1074148B8",
+      "name": "HYP_USPMapStatus_RegisterVectorProperty",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Registration helper is used for Offset, MapImageOriginSize, MapCenterPosInWorld, MaxOffset, MinOffset, MapWidgetSize, and MapSizeInWorld."
+    },
+    {
+      "ea": "0x107414B4C",
+      "name": "HYP_USPMapStatus_RegisterArrayProperty",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Registration helper is used for DuctMapPosList and DuctMapDirList."
+    },
+    {
+      "ea": "0x106159FC8",
+      "name": "SPMapStatus_GetOrRegisterUClass",
+      "confidence": "CONFIRMED",
+      "evidence": "Lazily registers/returns the SPMapStatus UClass in qword_10D597848; class name and class size are explicit."
+    },
+    {
+      "ea": "0x10615A0AC",
+      "name": "SPMapStatus_EnsureUClass",
+      "confidence": "CONFIRMED",
+      "evidence": "Lazy SPMapStatus class-registration thunk referenced by MapStatusMap value metadata."
+    },
+    {
+      "ea": "0x106159E6C",
+      "name": "SPMapStatus_RegisterCalcAlphaByScaleValue",
+      "confidence": "CONFIRMED",
+      "evidence": "SPMapStatus reflected initializer registers CalcAlphaByScaleValue by name."
+    },
+    {
+      "ea": "0x10615A070",
+      "name": "HYP_SPMapStatus_InitializeInstanceFields",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Class initializer supplies this function as an object-init callback; observed zeroing of instance fields +0xC8 and +0xD8, full initialization role not yet mapped."
+    },
+    {
+      "ea": "0x1061572C4",
+      "name": "SPMapGrid_GetOrRegisterUClass",
+      "confidence": "CONFIRMED",
+      "evidence": "Lazy SPMapGrid class registration helper; called from CreateMapGrid path."
+    },
+    {
+      "ea": "0x106157168",
+      "name": "SPMapGrid_InitializeReflectedClass",
+      "confidence": "CONFIRMED",
+      "evidence": "SPMapGrid class initializer explicitly registers BuildGrid."
+    },
+    {
+      "ea": "0x10615721C",
+      "name": "SPMapGrid_EnsureUClass",
+      "confidence": "CONFIRMED",
+      "evidence": "Lazy SPMapGrid class-registration thunk using reflected initializer callback."
+    },
+    {
+      "ea": "0x10615737C",
+      "name": "SPMapGrid_GetOrRegisterUClassFromProperty",
+      "confidence": "CONFIRMED",
+      "evidence": "MapGridMap value descriptor references this lazy UClass initializer."
+    },
+    {
+      "ea": "0x106157D48",
+      "name": "SPMapMiniGrid_GetOrRegisterUClass",
+      "confidence": "CONFIRMED",
+      "evidence": "Lazy SPMapMiniGrid class-registration helper; called by CreateMapMiniGrid."
+    },
+    {
+      "ea": "0x106157BEC",
+      "name": "SPMapMiniGrid_InitializeReflectedClass",
+      "confidence": "CONFIRMED",
+      "evidence": "SPMapMiniGrid reflected initializer registers GetOverlappedCoords."
+    },
+    {
+      "ea": "0x106157CA0",
+      "name": "HYP_SPMapMiniGrid_AlternateUClassInitializer",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Performs the same SPMapMiniGrid UClass registration pattern as nearby helpers; reason for duplicate entry point is not resolved."
+    },
+    {
+      "ea": "0x106157E00",
+      "name": "HYP_SPMapMiniGrid_PropertyUClassInitializer",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Referenced by MapMiniGridMap value descriptor and performs lazy UClass registration; exact descriptor callback role needs more verification."
+    },
+    {
+      "ea": "0x10615D2DC",
+      "name": "SPMapTile_InitializeDescriptor",
+      "confidence": "CONFIRMED",
+      "evidence": "Initializes the MapTile reflected descriptor through sub_10141DE24 and qword_10D426160."
+    },
+    {
+      "ea": "0x10615D574",
+      "name": "SPMapTile_RegisterDescriptor",
+      "confidence": "CONFIRMED",
+      "evidence": "Registers reflected type MapTile in /Script/SPGameFramework."
+    },
+    {
+      "ea": "0x10615D5C4",
+      "name": "HYP_SPMapTile_AllocateDescriptorTail",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Allocates a 16-byte metadata object and writes descriptor vtable/constant; precise metadata structure not identified."
+    },
+    {
+      "ea": "0x10615D5F4",
+      "name": "HYP_SPMapTile_SetDescriptorFlag",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Sets byte +4 to 1 in a MapTile metadata object; semantic meaning of the flag is unknown."
+    },
+    {
+      "ea": "0x10615D600",
+      "name": "HYP_SPMapTile_EnsureMetadataType",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Lazily initializes qword_10D597898 from off_10C4ABF28; exact nested metadata type not yet decoded."
+    },
+    {
+      "ea": "0x10607FD14",
+      "name": "SPGameFramework_GetPackageDescriptor",
+      "confidence": "CONFIRMED",
+      "evidence": "Returns the /Script/SPGameFramework package descriptor."
+    },
+    {
+      "ea": "0x106B832B8",
+      "name": "USPImageTileView_SetTileSize",
+      "confidence": "CONFIRMED",
+      "evidence": "Exact setter target used by SPMapView setup and USPImageTileView Lua registration."
+    },
+    {
+      "ea": "0x106B83504",
+      "name": "USPImageTileView_SetTotalSize",
+      "confidence": "CONFIRMED",
+      "evidence": "Exact SetTotalSize target used by SPMapView setup and USPImageTileView registration."
+    },
+    {
+      "ea": "0x106B8373C",
+      "name": "USPImageTileView_AddTile",
+      "confidence": "CONFIRMED",
+      "evidence": "Exact AddTile method; body places each tile at TileSize * row/column and normalizes widget geometry."
+    },
+    {
+      "ea": "0x106BA8F48",
+      "name": "USPImageTileView_RegisterLuaType",
+      "confidence": "CONFIRMED",
+      "evidence": "Lua registration table for USPImageTileView exposes AddTile/RemoveTile/GetTileTexture/SetTileSize/SetTotalSize."
+    },
+    {
+      "ea": "0x106BAF2CC",
+      "name": "USPMapView_RegisterLuaType",
+      "confidence": "CONFIRMED",
+      "evidence": "Lua registration table for USPMapView exposes map-tile material operations."
+    },
+    {
+      "ea": "0x106B82CB4",
+      "name": "HYP_SPMapView_ConfigureTileView",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Setup path calls SetTileSize and SetTotalSize, then iterates MapTile entries and calls AddTile; full caller/UI lifecycle not proven."
+    },
+    {
+      "ea": "0x10481D208",
+      "name": "HYP_USPImageTileView_RegisterReflectedProperties",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Builds reflected Size/TileCount/TileSize/TileBorderSize properties; exact owning class still needs confirmation."
+    },
+    {
+      "ea": "0x1047530E0",
+      "name": "HYP_TextureProperty_InitializeDescriptor",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Referenced by MapTile Texture property metadata; exact generic property descriptor role inferred from type metadata."
+    },
+    {
+      "ea": "0x1041EDE5C",
+      "name": "HYP_MaterialProperty_InitializeDescriptor",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Referenced by MapTile Material property metadata; exact generic property descriptor role inferred from type metadata."
+    },
+    {
+      "ea": "0x107421EE4",
+      "name": "HYP_GenericHashTable_InsertEntry",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Observed as a generic 24-byte hash-table entry/bucket-chain insertion helper; concrete container specialization is unresolved."
+    },
+    {
+      "ea": "0x101415854",
+      "name": "HYP_UObject_InitializeConstructionParams",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Zeroes/initializes generic UObject construction parameters; helper is not map-specific."
+    },
+    {
+      "ea": "0x10141589C",
+      "name": "HYP_UObject_ConstructFromInitializationParams",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Generic UObject construction helper called by CreateMapStatus; exact allocator/constructor contract remains partly unresolved."
+    },
+    {
+      "ea": "0x10615BE24",
+      "name": "HYP_SPMapView_AddTileFromGridIterator",
+      "confidence": "HYPOTHESIS",
+      "evidence": "The function advances a map-view iterator, obtains two integer grid coordinates, and passes them to USPImageTileView_AddTile at 0x106B8373C; the exact owning UI component role remains to be confirmed."
+    },
+    {
+      "ea": "0x104618848",
+      "name": "HYP_SPMapTile_CreateImageWidget",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Called by USPImageTileView_AddTile and allocates/initializes a vtable-backed image/widget object plus wrapper; exact reflected widget class identity is not yet proven."
+    },
+    {
+      "ea": "0x106BB96BC",
+      "name": "HYP_GenericHashTable_FindOrInsertEntry",
+      "confidence": "HYPOTHESIS",
+      "evidence": "The body hashes a 64-bit key and performs bucket lookup/insertion; the exact container specialization and its role in the tile path remain unresolved."
+    },
+    {
+      "ea": "0x1041E5EB8",
+      "name": "HYP_LayoutUpdate_UpsertFloatRecord",
+      "confidence": "HYPOTHESIS",
+      "evidence": "Maintains a variable-length array of 48-byte records keyed by a pointer plus byte/dword discriminators; updates four float fields and invokes 0x1041E5AA0 when the tuple changes. Concrete widget property semantics and dispatch behavior remain unresolved."
+    }
+  ]
+}

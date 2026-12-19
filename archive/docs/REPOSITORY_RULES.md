@@ -58,17 +58,19 @@ When the user pastes an IDA/analysis report directly into chat, treat that text 
 
 ## 7. Mandatory IDA function naming
 
-Function naming is part of the required analysis workflow, not optional cleanup. The detailed rules live in [IDA_ANALYSIS_RULES.md](../source/tools/map_asset_inventory/chest_probe/IDA_ANALYSIS_RULES.md) and must be followed for every Silver Palace IDA task.
+Function naming is part of the required analysis workflow, not optional cleanup. The detailed rules live in [IDA_ANALYSIS_RULES.md](../source/tools/map_asset_inventory/chest_probe/IDA_ANALYSIS_RULES.md).
 
-- As soon as a function's purpose is established or a supported hypothesis is formed, rename it directly in the active IDA database. Do not stop at reporting a suggested name.
-- Use a normal semantic name for a confirmed purpose. Use the exact `HYP_` prefix for a supported but unconfirmed interpretation. Do not invent names for unknown functions.
-- Add an IDA function comment for every rename, recording `CONFIRMED` or `HYPOTHESIS` and the concrete evidence.
-- Every subsequent IDA script must carry forward the complete existing rename manifest and extend it. Preserve analyst-assigned names; do not silently revert names to `sub_XXXXXXXX` or omit earlier renames.
-- A naming/apply script must actually apply names and comments to the IDA database when run, verify the result, and report collisions or skipped names. A report that merely lists proposed names is not a substitute. Prefer combining the accumulated rename/comment application with the next useful IDA probe so one script run performs both; do not make the user rerun an already completed trace or run redundant scripts.
-- Keep reusable IDA naming/apply scripts under `archive/source/`; keep their analysis reports under `archive/reports/ida/`.
-- Renaming and comments modify IDA database metadata only. They do not authorize instruction patching, executable modification, process attachment, or live memory access.
+- As soon as a function's purpose is established or a supported hypothesis is formed, rename it directly in the active IDA database. Use a normal semantic name for confirmed behavior and the exact `HYP_` prefix for a supported hypothesis.
+- Add or update an IDA function comment for every new or corrected name, recording `CONFIRMED` or `HYPOTHESIS` and the concrete evidence.
+- **The active IDB is persistent.** Once a name/comment has been applied and verified, later scripts must rely on that existing database state. They must not reapply it.
+- **Every ordinary probe is incremental.** Its rename payload must contain only newly discovered names and explicitly corrected/promoted entries from that probe. Verify only those changed entries. Do not copy, embed, reapply, or re-verify the complete historical manifest in every script.
+- Keep the one cumulative recovery registry at `archive/source/tools/map_asset_inventory/chest_probe/ida_function_rename_manifest.json`. Update this registry when a new/corrected name is successfully applied. It is a backup/source of truth for rebuilding a lost or fresh IDB, not a per-probe payload.
+- Use the full registry only for an explicit IDB recovery/rebuild or when the user asks for restoration. That must be a dedicated one-time recovery operation, separate from ordinary analysis.
+- Preserve analyst-owned non-generic names; detect and report collisions/skips rather than overwriting unrelated work. Do not silently revert prior names to `sub_XXXXXXXX`.
+- A normal naming/probe script must apply its delta through IDA APIs, verify those delta entries, and report delta counts. Prefer combining a small useful naming delta with genuinely new analysis; never rerun completed probes or repeat bulk rename work.
+- Keep reusable IDA scripts under `archive/source/` and their reports under `archive/reports/ida/`. IDB metadata operations do not authorize instruction patching, executable modification, process attachment, or live-memory access.
 
-Before producing another trace, check the existing rename rules and manifest so the user is not sent through the same analysis or renaming work again.
+Before producing another trace, reread the existing IDA rules and the relevant worklog. Reuse existing IDB names; do not make the user repeat naming work.
 
 ## 8. Mandatory preservation of user-provided research material
 

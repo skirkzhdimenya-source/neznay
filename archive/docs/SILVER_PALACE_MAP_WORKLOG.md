@@ -495,3 +495,34 @@ New source script:
 Run the new ida_spmapview_layout_record_dispatch_trace.py once in the existing IDA database, then paste its report. Do not rerun the previous layout-operation trace, tile-placement trace, or size-binding trace.
 
 Do not rename 0x1041E5AA0 until the new function body/callers show its role. Do not claim 0x1041E5EB8 is a direct SetPosition/SetSize function: current evidence only supports keyed record-upsert/update semantics and a tail dispatch.
+
+
+## 16. Corrected IDA rename workflow — 2026-12-19
+
+A workflow mistake was identified and corrected: earlier instructions required embedding and reapplying the entire accumulated rename manifest in every new probe. That is unnecessary because the user's active IDB is persistent. Repeating all entries wastes time and can overwrite analyst edits.
+
+**New rule**
+- Routine IDA probes are incremental and contain only the rename/comment delta for newly established functions or explicit corrections/promotions.
+- Apply and API-verify only the entries changed by that probe. Previously applied names/comments remain in the active IDB and are referenced by their semantic names.
+- The complete recovery registry is kept once, separately, in `archive/source/tools/map_asset_inventory/chest_probe/ida_function_rename_manifest.json`; it is not embedded in normal scripts.
+- Use the full registry only to rebuild/restore a fresh or lost IDB, in a dedicated one-time recovery action.
+- Do not repeat, reapply, or verify historical entries in ordinary probes.
+
+**Canonical recovery registry**
+- `archive/source/tools/map_asset_inventory/chest_probe/ida_function_rename_manifest.json` contains 101 entries reconstructed from the last committed probe script and verified output.
+- The last IDA report explicitly records 101/101 name matches and 101/101 comment matches in the active database.
+- The registry stores EA, name, confidence, and evidence, separately from all analysis scripts.
+
+**Latest uploaded report and repository layout**
+- The user uploaded `SilverPalace_SPMapView_Layout_Record_Dispatch_Trace.txt` to the repository root.
+- The uploaded blob is moved unchanged to `archive/reports/ida/SilverPalace_SPMapView_Layout_Record_Dispatch_Trace.txt` (same Git blob SHA); root must return to exactly `j.txt` and `archive/`.
+- Upload commit before correction: `4c4c0a717dc8e8a3bd68e5827ef4b0c71843c352`.
+- Report confirms a 101-entry manifest run: 1 newly applied name, 100 already correct; 101/101 names and comments verified; zero collisions/errors/skips.
+
+**Interpretation correction from the new dispatcher evidence**
+- `0x1041E5EB8` was provisionally named `HYP_LayoutUpdate_UpsertFloatRecord`. This name is under review and likely misleading: it tail-calls `0x1041E5AA0`, whose body contains the explicit string `SetMIParameterValue` and material-parameter-style vector payload handling. The four-float record must not be described as established widget geometry.
+- Directly observed in `0x1041E5AA0`: it packages the prior record key plus 40 bytes of payload; has several dispatch branches; calls `sub_101A3C6DC` with literal `SetMIParameterValue`; and has a fallback callback `sub_1041F6020`. The precise meaning of MI and full dispatch semantics remain a hypothesis.
+- Do not rename `0x1041E5AA0` or promote the `0x1041E5EB8` hypothesis until helper/callback and caller arguments are sufficiently traced. A future corrective rename, if supported, belongs only in that probe's delta.
+
+**Next step**
+- The next probe must NOT contain the prior 101 entries. It should inspect the `SetMIParameterValue` dispatch/callback path and relevant callers, apply only new/corrected names supported by evidence, and verify only those delta entries.
