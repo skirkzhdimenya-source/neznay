@@ -333,7 +333,7 @@ Run:
 ```bash
 cd ~/SilverPalaceMapInventory/chest_probe
 curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/ChestMeshExport.csproj" -o ChestMeshExport.csproj
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/ChestMeshExport.cs" -o ChestMeshExport.cs
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/e8a564358bd8f89d4accaec44e384fdccbc913fd/tools/map_asset_inventory/chest_probe/ChestMeshExport.cs" -o ChestMeshExport.cs
 dotnet run --project ChestMeshExport.csproj
 ```
 
