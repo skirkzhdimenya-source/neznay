@@ -19,21 +19,21 @@ curl -fL "$RAW/hud/SilverPalaceHUD.swift" -o SilverPalaceHUD.swift
 echo "Building HUD..."
 swiftc -swift-version 5 -O -framework Cocoa -framework ImageIO -framework UniformTypeIdentifiers SilverPalaceHUD.swift -o SilverPalaceHUD
 
-if ! /usr/bin/grep -Eq '^[[:space:]]*#includedir[[:space:]]+/private/etc/sudoers[.]d([[:space:]]|$)' /etc/sudoers; then
-    if /usr/bin/grep -Eq '^[[:space:]]*#includedir[[:space:]]+/etc/sudoers[.]d([[:space:]]|$)' /etc/sudoers; then
-        SUDOERS_DIR="/etc/sudoers.d"
-        SUDOERS_FILE="$SUDOERS_DIR/com.silverpalace.hud"
-    else
-        echo "ERROR: /etc/sudoers does not include /private/etc/sudoers.d or /etc/sudoers.d."
-        echo "No sudoers configuration was changed."
-        exit 1
-    fi
-fi
-
 if [[ ! -x "$ROOT_READER" || ! -x "$ROOT_START" || ! -f "$SUDOERS_FILE" ]]; then
     echo "One-time privileged reader setup is required."
     echo "macOS will ask for your administrator password once to install a root-owned reader and a narrowly scoped launcher."
     sudo -v
+
+    if ! sudo /usr/bin/grep -Eq '^[[:space:]]*#includedir[[:space:]]+/private/etc/sudoers[.]d([[:space:]]|$)' /etc/sudoers; then
+        if sudo /usr/bin/grep -Eq '^[[:space:]]*#includedir[[:space:]]+/etc/sudoers[.]d([[:space:]]|$)' /etc/sudoers; then
+            SUDOERS_DIR="/etc/sudoers.d"
+            SUDOERS_FILE="$SUDOERS_DIR/silverpalacehud"
+        else
+            echo "ERROR: /etc/sudoers does not include /private/etc/sudoers.d or /etc/sudoers.d."
+            echo "No sudoers configuration was changed."
+            exit 1
+        fi
+    fi
 
     echo "Building the existing read-only C reader..."
     curl -fL "$RAW/tools/sp_live_position_reader.c" -o sp_live_position_reader.c

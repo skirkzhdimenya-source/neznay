@@ -875,3 +875,34 @@ Use the selected image's printed pixel dimensions and observed marker placement 
 - After reviewing the macOS sudoers manual, corrected the drop-in filename to /private/etc/sudoers.d/silverpalacehud (or /etc/sudoers.d/silverpalacehud on the fallback path). It deliberately contains no period because sudoers includedir skips filenames containing a dot.
 - Updated launcher commit: b013981e90abe16bf16733181dbb38996a7e27a6; current launcher blob: f9241f4cf4dbfd3c389590fe656c9b2559c2612c.
 - This correction is required for the NOPASSWD rule to be loaded by macOS sudo. Do not restore a dotted sudoers filename.
+
+
+## 25. One-command launch preflight check corrected — 2026-12-19
+
+### Raw result preserved
+
+- The user's second one-command launch failure is preserved in `archive/reports/probes/SilverPalace_HUD_Sudoers_Preflight_Failure_20261219.txt`.
+- This archived copy redacts the local macOS account name; command, download output, and error text are retained.
+- The observed error was two unprivileged reads of `/etc/sudoers` failing with `Permission denied`, followed by the launcher's incorrect conclusion that no sudoers include directory was configured.
+
+### Exact cause
+
+- `run_live_map_hud.sh` performed both `grep /etc/sudoers` checks before calling `sudo -v`.
+- macOS restricts ordinary reads of `/etc/sudoers`; the failed grep commands were interpreted as missing include directives.
+- The launcher exited before building/installing the privileged reader, creating the sudoers drop-in, running `visudo -c`, or starting the reader.
+- Thus the one-time no-password setup did not run at all. The user's intent is supported: one administrator authentication during initial installation, then normal launches without password prompts.
+
+### Corrected launcher
+
+- Updated `archive/source/hud/run_live_map_hud.sh`: move sudoers include-dir detection inside the first-time setup branch, immediately after `sudo -v`, and read `/etc/sudoers` using `sudo /usr/bin/grep`.
+- The ordinary launch path now skips sudoers inspection when the protected reader, root-owned launcher, and drop-in file are already installed; it invokes only `sudo -n "$ROOT_START"`.
+- Fixed the fallback drop-in filename to `silverpalacehud` without dots, matching the macOS sudo `includedir` filename requirement already recorded in §24.
+- The NOPASSWD rule remains restricted to the root-owned fixed-purpose `start_reader` helper with no command-line arguments. No wildcard or general passwordless sudo permission is introduced.
+- The C reader and its 200 ms memory-reading logic remain unchanged.
+
+### Validation state
+
+- Source-level checks verify no sudoers grep remains before `sudo -v`, both include-dir checks are elevated, and no dotted fallback drop-in filename remains.
+- A macOS first-time privileged installation has not yet been run; this environment cannot validate the user's local sudoers configuration or task_for_pid authorization.
+- Next user run should repeat the same one-line downloader. The first successful setup is expected to request the administrator password once; subsequent invocations should use `sudo -n` without a prompt.
+

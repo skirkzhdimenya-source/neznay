@@ -1,0 +1,36 @@
+SILVER PALACE HUD — USER-REPORTED ONE-COMMAND LAUNCH FAILURE
+Date: 2026-12-19
+Repository base commit: 95d06e4339ba1ae089967610167a416fb20efd9a
+
+USER-SUPPLIED TERMINAL OUTPUT
+(The local macOS account name has been redacted in this archived copy.)
+
+Last login: Sat Dec 19 18:35:54 on ttys000
+
+<redacted-user>@MacBook-Pro ~ % curl -fL "[https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/hud/run_live_map_hud.sh](https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/hud/run_live_map_hud.sh)" -o "$HOME/SilverPalaceHUD-run.sh" && /bin/bash "$HOME/SilverPalaceHUD-run.sh"
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  4102  100  4102    0     0  15822      0 --:--:-- --:--:-- --:--:-- 15837
+
+Downloading current HUD source...
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+100 16727  100 16727    0     0  44444      0 --:--:-- --:--:-- --:--:-- 44368
+
+Building HUD...
+
+grep: /etc/sudoers: Permission denied
+grep: /etc/sudoers: Permission denied
+
+ERROR: /etc/sudoers does not include /private/etc/sudoers.d or /etc/sudoers.d.
+
+No sudoers configuration was changed.
+
+<redacted-user>@MacBook-Pro ~ %
+
+TECHNICAL FINDING
+The launcher read /etc/sudoers as the unprivileged user before running sudo -v. macOS denied both grep reads with Permission denied. Because the checks failed, the script incorrectly reported that no sudoers include directory was configured and exited before the one-time privileged setup. The administrator authentication, protected reader installation, root launcher installation, sudoers rule creation, and reader startup were not reached in this run.
+
+SOURCE CORRECTION
+Move the sudoers include-dir checks into the first-time setup block, immediately after sudo -v, and run grep through sudo. Subsequent launches must skip these checks entirely when the protected binaries and sudoers drop-in already exist. Keep the NOPASSWD exception limited to the root-owned, no-argument start_reader helper. Keep the sudoers drop-in filename free of dots so sudo includedir does not skip it.
