@@ -1378,3 +1378,41 @@ Next steps:
 4. Only after the above, identify the active full-map background source/layer set and determine whether any current-map areas are rendered from Main World geometry or other streamed data.
 
 The Mac-side run is now confirmed successful by the pasted report; this supersedes the earlier "not yet built/run" status in section 38 for this expanded exporter version.
+
+
+## 40. HorseMap versus SP_WP base texture candidates — 2026-12-19
+
+The expanded installed-client export report `j.txt` (generated 2026-12-19 09:56:22 +01:00; blob `787ed31df7aaf622fa426b9eeefd8fc617fdcff4`) establishes the following:
+
+### HorseMap group
+
+Four directory-specific textures exist:
+- `MapUI/HorseMap/ChurchNorthDistrict/T_HorseMap_07`
+- `MapUI/HorseMap/CompanyArea/T_HorseMap_08`
+- `MapUI/HorseMap/FinancialDistrict/T_HorseMap_06`
+- `MapUI/HorseMap/TransportationZone/T_HorseMap_10`
+
+Each primary texture is 1536 × 820. Each directory also contains `Normal` and `Disable` variants at 1080 × 768 and `Small` / `Tab` variants around 312 × 200. This variant pattern strongly suggests stateful UI map cards/region views rather than the one continuous open-world map. A separate `UMG_BigMap_HorseRace.json` widget exists in the BigMap UI family (15,791 bytes in the earlier UI JSON export); this is a plausible consumer of the HorseMap set. However, the current evidence does not yet prove the exact inbound references, so record this as a high-confidence hypothesis, not a confirmed use.
+
+### Higher-priority open-world base candidates
+
+The same expanded export contains 24 non-mask textures under `MapUI/CBT2_Map/`:
+- `SP_WP_1000`–`SP_WP_1005`
+- `SP_WP_1020`–`SP_WP_1025`
+- `SP_WP_1040`–`SP_WP_1045`
+- `SP_WP_1060`–`SP_WP_1065`
+
+All 24 are 768 × 768. Their IDs form a repeated 4-row × 6-column-looking pattern, and the parallel `Mask/SP_WP_Mask_*` family uses corresponding IDs, with a few additional suffix variants. This is a stronger candidate for tiled base map imagery plus masks than the HorseMap set, but the numeric layout and current-client usage are not yet proven. The earlier inspection of the mask PNGs does not automatically settle the role of these non-mask base textures; keep the two families separate.
+
+### Important negative result / limitation
+
+The UI JSON text scan reported zero literal asset-name matches for all 74 selected JSON files. Therefore neither the `T_HorseMap_*` nor `SP_WP_*` textures have yet been tied to the live large-map widget by a direct literal path/name match. They may be selected indirectly through resource IDs, data tables, atlas metadata, or runtime code. Do not equate folder proximity with an inbound reference.
+
+### Next exact investigation
+
+1. Inspect the 24 non-mask `SP_WP_*` PNGs as a distinct set, ideally in a labeled contact sheet, and compare them against the corresponding masks; do not stitch based on ID order until spatial adjacency is established.
+2. Inspect `UMG_BigMap_HorseRace.json` separately. If it contains region/card/texture keys, compare those with the four HorseMap district assets.
+3. Search installed-client TableData and LogicRes assets for horse-race map IDs, `SP_WP` IDs, sprite/atlas identifiers, and region coordinate metadata. The current UI JSON literal-name scan did not resolve indirect references.
+4. Identify the runtime large-map widget's actual background source before declaring either group to be the current open-world map.
+
+No complete current open-world map is confirmed by this pass.
