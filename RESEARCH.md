@@ -589,3 +589,17 @@ Added `tools/map_asset_inventory/chest_probe/ida_iostore_provider_init_consumers
 - `0x10110B79C` → `HYP_IAS_GuidKeyRegistry_RegisterObserver`.
 
 Rename logic requires ImageBase `0x100000000`, an exact function start, and the current exact auto-generated `sub_<EA>` name; existing user/custom names are preserved. Added README note at commit `826922bb31ca5ff32485ea17662bab78cfd7501a`. The helper is committed but not yet run by the user in IDA. Do not scan `.33` resources, create a new core, attach LLDB, or repeat the existing broad core scan.
+
+
+## 30. Provider singleton is an empty lazy slot; static init does not create provider
+
+Reviewed the latest user-posted `j.txt` report (blob SHA `1447b3e59cdc5c57a351c73b3411a6c8f86ba665`). The report establishes:
+- `HYP_IAS_KeyMaterialProvider_GetSingleton` at `0x1010EAF38` returns the address `0x10D1DF698`; it does not dereference or populate the provider pointer.
+- Its static-init thunk `0x107C06444` branches to `sub_109E6D61C`.
+- `sub_109E6D61C` clears `qword_10D1DF698` and `dword_10D1DF6A0`, registers `sub_1010EAF70` as an `__cxa_atexit` callback, then completes the initialization guard. Thus the provider object is not constructed in this static initializer.
+- The report shows a non-accessor helper `sub_1010ECB74` as the only other direct code user of `qword_10D1DF698`, with references at `0x1010ECBA0`, `0x1010ECBA8`, `0x1010ECBC8`, `0x1010ECBEC`, and `0x1010ECC2C`. This makes it the next priority to determine whether it lazily constructs, obtains, or cleans up the provider object.
+- A second function `sub_109E6D790` also clears the provider pointer and likely participates in a cleanup/initialization path; its exact role is not yet confirmed.
+
+Added `tools/map_asset_inventory/chest_probe/ida_iostore_provider_lazy_factory_trace.py` at commit `79330383e5ef1178d73e3e6b24d59243ddb4aab0`. It dumps `sub_1010EAF70`, `sub_1010ECB74`, `sub_109E6D790`, the main static initializer and accessor, both provider consumers (including the IoStore mount path), exact xrefs to the provider pointer/state/guard, and surrounding instructions for direct pointer xrefs. It does not rename IDA functions, patch bytes, attach to the process, read live memory, or scan the core.
+
+README updated in commit `adcbb90aaa239c72b48ff65c45ecb1a5e87269e9`. Helper not yet run by the user. AES-256 Default key remains unrecovered until a candidate passes the target container directory-index validation. Continue to ignore `.33` content and do not create another core dump.
