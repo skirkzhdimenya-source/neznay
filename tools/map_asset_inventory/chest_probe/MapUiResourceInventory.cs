@@ -93,6 +93,45 @@ foreach (var key in keys)
     }
 }
 
+var zeroGuid = new FGuid();
+var zeroGuidKeyAttempts = 0;
+var zeroGuidMountedReaders = new List<string>();
+var zeroGuidCandidateReaders = provider.UnloadedVfs.Count(reader =>
+    reader.IsEncrypted &&
+    reader.EncryptionKeyGuid == zeroGuid &&
+    reader.HasDirectoryIndex);
+
+foreach (var key in keys)
+{
+    var remainingZeroGuidReaders = provider.UnloadedVfs
+        .Where(reader =>
+            reader.IsEncrypted &&
+            reader.EncryptionKeyGuid == zeroGuid &&
+            reader.HasDirectoryIndex)
+        .ToArray();
+
+    if (remainingZeroGuidReaders.Length == 0)
+        break;
+
+    var mountedBefore = new HashSet<string>(
+        provider.MountedVfs.Select(reader => NormalizePath(reader.Path)),
+        StringComparer.OrdinalIgnoreCase);
+
+    zeroGuidKeyAttempts++;
+    provider.SubmitKey(zeroGuid, new FAesKey(key.Key));
+
+    var newlyMounted = provider.MountedVfs
+        .Where(reader => !mountedBefore.Contains(NormalizePath(reader.Path)))
+        .ToArray();
+
+    foreach (var reader in newlyMounted)
+    {
+        zeroGuidMountedReaders.Add(
+            reader.Name + " | matched AES map entry GUID=" + key.Guid +
+            " | indexed files=" + reader.FileCount);
+    }
+}
+
 provider.Mount();
 
 var allReaders = provider.MountedVfs
@@ -126,6 +165,9 @@ Add(report, "Mounted VFS: " + provider.MountedVfs.Count);
 Add(report, "Unloaded VFS: " + provider.UnloadedVfs.Count);
 Add(report, "Provider indexed files: " + provider.Files.Count);
 Add(report, "AES submission errors: " + keyErrors.Count);
+Add(report, "Zero-GUID encrypted readers identified: " + zeroGuidCandidateReaders);
+Add(report, "Zero-GUID AES map candidates tested: " + zeroGuidKeyAttempts);
+Add(report, "Zero-GUID readers mounted by candidate keys: " + zeroGuidMountedReaders.Count);
 Add(report, "");
 
 Add(report, "SOURCE CONTAINER STATUS");
@@ -148,6 +190,7 @@ foreach (var source in sources)
         " | reader=" + reader.Name +
         " | mounted=" + isMounted +
         " | encryptedIndex/container=" + reader.IsEncrypted +
+        " | hasDirectoryIndex=" + reader.HasDirectoryIndex +
         " | encryptionGuid=" + reader.EncryptionKeyGuid +
         " | files=" + reader.FileCount +
         " | mountPoint=" + reader.MountPoint +
@@ -191,6 +234,13 @@ foreach (var source in sources)
 
     if (!mountedPaths.Contains(source.FullPath))
     {
+        if (!reader.HasDirectoryIndex && !reader.IsEncrypted)
+        {
+            Add(report, "Metadata-only reader has no encrypted directory index; no path listing is expected.");
+            Add(report, "");
+            continue;
+        }
+
         Add(report, "Reader is not mounted; indexed file paths are unavailable.");
         Add(report, "Check SOURCE status and UNRESOLVED AES GUIDS above.");
         Add(report, "");
@@ -335,6 +385,15 @@ foreach (var source in sources)
     Add(report, "");
 }
 
+if (zeroGuidMountedReaders.Count > 0)
+{
+    Add(report, "ZERO-GUID AES MATCHES");
+    Add(report, "---------------------");
+    foreach (var match in zeroGuidMountedReaders)
+        Add(report, "ZERO_GUID_AES_MATCH: " + match);
+    Add(report, "");
+}
+
 if (keyErrors.Count > 0)
 {
     Add(report, "AES SUBMISSION ERRORS");
@@ -354,6 +413,9 @@ Add(report, "Text bytes scanned: " + totalTextBytes);
 Add(report, "Text match snippets: " + totalTextMatches);
 Add(report, "UE packages loaded successfully: " + totalLoadedPackages);
 Add(report, "UE package load errors: " + totalPackageErrors);
+Add(report, "Zero-GUID encrypted readers identified: " + zeroGuidCandidateReaders);
+Add(report, "Zero-GUID AES candidates tested: " + zeroGuidKeyAttempts);
+Add(report, "Zero-GUID readers mounted: " + zeroGuidMountedReaders.Count);
 Add(report, "");
 Add(report, "END OF MAP UI RESOURCE INVENTORY");
 
