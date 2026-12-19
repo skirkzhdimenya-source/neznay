@@ -195,7 +195,7 @@ def dump_function(requested_ea, label, full=True):
         try:
             pseudo = str(ida_hexrays.decompile(start))
             if len(pseudo) > MAX_PSEUDOCODE_CHARS:
-                pseudo = pseudo[:MAX_PSEUDOCODE_CHARS] + "\\n...<pseudocode truncated>"
+                pseudo = pseudo[:MAX_PSEUDOCODE_CHARS] + "\n...<pseudocode truncated>"
             add(pseudo)
         except Exception as exc:
             add("DECOMPILE_ERROR: " + clean(exc))
