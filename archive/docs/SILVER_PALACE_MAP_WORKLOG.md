@@ -712,7 +712,7 @@ mapPixelY = ((worldY - centerY) / worldHeight + 0.5 - offsetY) * scale * imageHe
 - Strict checks: exact `ClassPrivate` match; vtable pointer must lie in a file-backed non-executable data segment of the embedded main image and its actual core mapping must be read-only/non-writable/non-executable; at least one of the first eight vtable entries must point into a file-backed executable segment of that same image and have an executable core mapping; UObject `InternalIndex` must be positive.
 - It separately labels configured map objects based on finite positive image/world dimensions, valid PixelSizeRate, and nonzero MapType.
 - It does not rescan all 11.7 GB for the UClass pointer, attach to the game, modify the core, or create a new dump.
-- Source was committed and fetched back for inspection. It has **not** been run on the user's Mac, and full Python syntax/runtime validation is not claimed here.
+- Source was committed and fetched back for inspection. The user successfully ran it on the existing Mac core; raw result and exact counts are recorded in §22.
 - Run instructions are documented in `archive/source/tools/map_asset_inventory/README.md`.
 
 ### Existing reader/HUD review
@@ -731,7 +731,63 @@ mapPixelY = ((worldY - centerY) / worldHeight + 0.5 - offsetY) * scale * imageHe
 
 ### Remaining map-HUD integration gates
 
-1. Run the lightweight candidate verifier and preserve its raw output.
+1. Lightweight strict candidate verification is complete; see §22 and the preserved raw output.
 2. Resolve `DataEnumTypeConfig.MapType.BigMap/MiniMap` numeric values from their enum registration/data, or report the mapping as a strong runtime correlation rather than a confirmed enum value.
 3. Match the user's existing complete PNG extent/orientation to runtime `MapImageOriginSize=10240×8192`. Do not repeat image extraction. If it is the same full extent resized, normalized image coordinates can be scaled to the PNG dimensions; if cropped, account for the crop before overlaying the marker.
 4. Add an image+marker pane to the Swift HUD while preserving the working C reader and current JSON schema.
+
+## 22. Strict candidate verification completed successfully — 2026-12-19
+
+### Raw result preserved
+
+- The complete terminal transcript supplied by the user is preserved at `archive/reports/probes/SilverPalace_Core_MapStatus_Candidate_Verification_20261219.txt`.
+- Report blob: `50600f0c4be63baf03785b1aba7349e7dc7d2a3f`.
+- It ends with `STATUS=COMPLETE`; the terminal prompt following that line is also preserved.
+
+### Strict verifier findings
+
+The user successfully ran `VerifyCoreMapStatusCandidates.py` against the same existing `~/sp.multikey.core`. The output confirms:
+
+- Core size: 11,733,532,672 bytes.
+- Header locator: 127 embedded Mach-O magic candidates inspected; slide remains `0x4D0000`.
+- `USPMapStatus` UClass pointer remains `0x78B5A6C10`.
+- Previous loose report candidates: 28.
+- Main-image file-backed data segments considered: 3; executable segments: 1.
+- Strictly validated UObject instances: **4**.
+- Configured map objects among those: **3**.
+- Rejected loose candidates: **24**.
+
+All four strict objects have:
+- The exact `ClassPrivate` pointer established by the previous probe.
+- The same vtable pointer `0x10C977FE8`, located in the main image's `__DATA_CONST` segment.
+- Actual core mapping protection `0x1` (read-only).
+- All first eight vtable entries (`8/8`) resolve into executable main-image code and executable core mappings.
+- Positive UObject internal indices.
+
+### Confirmed object set
+
+| UObject | Raw MapType | Configured | InternalIndex | MapImageOriginSize | MapSizeInWorld | MapWidgetSize |
+|---|---:|---|---:|---:|---:|---:|
+| `0x7849BA590` | 1 | YES | 372937 | 10240 × 8192 | 400000 × 320000 | 2560 × 1440 |
+| `0x786B23850` | 2 | YES | 290643 | 10240 × 8192 | 400000 × 320000 | 275 × 275 |
+| `0x7692CD190` | 3 | YES | 291017 | 51200 × 51200 | 4096000 × 4096000 | 318 × 318 |
+| `0x788B10B50` | 0 | NO | 45911 | 0 × 0 | 0 × 0 | not configured |
+
+The fourth is a genuine object of the same class/vtable but carries zero/default map geometry in this snapshot. It should be treated as an unconfigured/default/template-like instance; the probe does not establish its exact engine object role.
+
+All remaining 24 candidates were rejected because their vtable pointers do not lie in a data segment of the embedded main image. This includes the false positive `0x10DA67838`, whose alleged vtable pointed inside the runtime UClass object area.
+
+### Consequence
+
+The former `ValidatedSPMapStatusInstances=28` count was overinclusive. The strict result establishes **four genuine class instances under the verifier's independent vtable and runtime-protection checks, of which three are configured maps**. The previously identified MapType 1/2 map parameters are now supported by validated objects rather than merely plausible pointer matches.
+
+The runtime geometry correlation remains:
+- Raw MapType 1: 2560×1440, strongly consistent with BigMap.
+- Raw MapType 2: 275×275, strongly consistent with MiniMap.
+- Numeric enum values are still not directly proven from the enum declaration/registration; retain this as a high-confidence correlation, not an enum-level proof.
+
+### Next step
+
+1. Close the numeric BigMap/MiniMap enum mapping if the enum metadata or bytecode constants can be resolved without repeating old traces.
+2. Match the user's already obtained full map image's exact extent and orientation to 10240×8192. The image file is local to the user and is not included in this repository; do not redo extraction or ask for another full export.
+3. Add a map pane and live player marker to the existing Swift HUD using the existing `/tmp/sp_live_position.json` X/Y feed and the established `WorldPosToMapOriginPos` transform. Keep the 200 ms reader and its memory access path unchanged.
