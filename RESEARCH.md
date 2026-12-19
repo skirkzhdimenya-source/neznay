@@ -1719,3 +1719,69 @@ The export report confirms that `DT_WorldSubRegionDataTable` (21 rows, `SPBrushR
 - Hypothesis: the transformed spline coordinates and some reset-point clusters use the same broad world-coordinate frame as `DT_POITaskRegion` MapID 100.
 - Unresolved: exact shared coordinate-system declaration, spline-to-task association, MapIDList-to-MapID mapping, world-subregion local-to-world transform, map-image pixel transform, localized region names, and the active BigMap background.
 - No complete player-facing map background or Northern Church District / Felix / Riverside name-to-geometry mapping is established by these files.
+
+
+## 46. DT_WorldSubRegionDataTable JSON received and inspected — 2026-12-19
+
+The previously missing file is now present in the repository:
+
+`_Game_LogicRes_DevelopGame_WorldSubRegion_DT_WorldSubRegionDataTable_DT_WorldSubRegionDataTable.json`
+
+Blob SHA: `329ecb76ad3faa06eb5385a153e3563bd610eb0e`  
+Size: 138,062 bytes  
+Package: `/Game/LogicRes/DevelopGame/WorldSubRegion/DT_WorldSubRegionDataTable`  
+Row struct: `SPBrushRegionSerializeData`  
+Rows: 21
+
+This fills the missing-table item listed in §45. The file is a structured data table, not a texture/image and contains no image bytes or texture-object reference.
+
+### Actual contents
+
+Each row contains:
+- `ID` (also used as its DataTable row key in this dump);
+- `OriginData` (XYZ);
+- `BoxList`, a list of axis-aligned XY rectangles represented by `Min` and `Max` vectors;
+- `RoughBoxData`, an overall min/max extent;
+- `AverageGroundSurface`;
+- `Priority`.
+
+Across 21 rows there are 610 rectangles. Every rectangle has Z=0 at both endpoints. The row's BoxList coordinates are offsets around a small 2D coordinate domain; `OriginData` is a separate per-row origin field. The fields/class name strongly indicate a serialized brush/region footprint representation, likely used by the world-subregion system. It is suitable for reconstructing a coarse 2D region mask/footprint for analysis. Exact runtime interpretation of the origin/offset combination and the transform into world XY or map-image pixels remains unverified.
+
+Rows form three visible ID-prefix groups:
+- Prefix 100: 15 rows, 581 rectangles, Priority 101–115; most `AverageGroundSurface` values are between 32,248 and 36,127, while row 100001005002 has value 0.
+- Prefix 101: 2 rows, 4 rectangles, Priority 1–2; `AverageGroundSurface=0`.
+- Prefix 103: 4 rows, 25 rectangles, Priority 1–4; `AverageGroundSurface=0`.
+
+For the 15 prefix-100 rows, OriginData X spans 92–1,816 and Y spans 200–1,668. BoxList offsets are generally a few hundred units around each row origin. This coordinate magnitude is dramatically smaller than the tens/hundreds-of-thousands XY values in `DT_POITaskRegion` MapID 100. Do not combine these directly or assume OriginData is a map-pixel position without discovering the relevant conversion.
+
+### What these JSON files are — asset roles, not image files
+
+The inspected files fall into distinct roles:
+
+| Asset | What the extracted data represents | What it does not provide |
+|---|---|---|
+| `DA_WorldSubRegionSystemDataAsset` | Configuration object that points the subregion system at `DT_WorldSubRegionDataTable`; also stores update interval and ocean-horizon data | Map picture |
+| `DT_WorldSubRegionDataTable` | 21 coarse region/brush footprints encoded as rectangles plus per-row origin/metadata | Textured map/background or confirmed pixel transform |
+| `DT_POITaskRegion` | 324 task/activity region geometries with explicit XYZ vertices and small MapID values | Background image or POI marker catalogue |
+| `DA_TaskGuideLineConfig` | Configuration object that points at the task-guide table and actor Blueprint | Route picture |
+| `DT_TaskGuideLine` | 8 spline/path definitions, with local control points and transforms | Map background or labels |
+| `DT_ResetPoint` | Reset/respawn points, death volumes, and generic spatial records | Confirmed player-facing map markers |
+| `DT_BattleArea` | Export report identifies 1,021 rows of `SPGameBattleAreaConfig`; JSON content has not yet been inspected in this repository | No conclusion about its contents beyond the exported row struct/count |
+
+These JSONs are the *data/logic/overlay side* of a map reconstruction. A player-facing map normally also needs a raster/vector visual asset (texture/material/widget brush), plus the UI logic that places it and projects game coordinates onto it. Those image resources are separate assets and are not contained inside these JSON dumps.
+
+Previously discovered image candidates remain unconfirmed:
+- `SP_WP_*` textures in `MapUI/CBT2_Map` (24 non-mask 768×768 textures and separate mask textures);
+- the two `SP_WP_*Boundary_Line` textures (3840×1920), which look like boundary overlays rather than the base map;
+- `T_HorseMap_*` images (1536×820) associated with the horse-race UI family, not yet proven to be the normal BigMap background;
+- smaller UI map assets such as `Img_BigMap_Bg_32`.
+
+No direct widget-brush reference from the active `UMG_BigMap` chain to one of these candidate textures has yet been confirmed. Therefore the correct statement is not “the game has no map picture”; it is “the map picture has not yet been identified and tied to the active BigMap widget.” The JSON files inspected so far describe configuration, region geometry, route geometry, and spatial gameplay points, rather than the rendered background image.
+
+### Confirmed / hypothesis / unresolved
+
+- Confirmed: the newly committed 21-row table is the exact DataTable referenced by `DA_WorldSubRegionSystemDataAsset`.
+- Confirmed: it stores 610 XY rectangles, all with Z=0, plus per-row origin, rough bounds, priority, and average-ground-surface metadata.
+- Strongly suggested by schema/class/field names: the rectangles encode coarse brush/subregion footprints for the world-subregion system.
+- Unresolved: whether `OriginData` is local-world, map-space, or another subsystem coordinate; the exact box-to-world transform; ID-prefix meanings; names of the 21 regions; and the active BigMap's base image/texture reference.
+- The newly supplied file is useful for region geometry, but it is not itself the map picture.
