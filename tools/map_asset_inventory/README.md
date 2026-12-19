@@ -189,3 +189,32 @@ Download:
     curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/c5d5a0acdb0b2a04eb0fad5f503e286c84e9eeb0/tools/map_asset_inventory/chest_probe/ida_iostore_registry_api_trace.py" -o /tmp/ida_iostore_registry_api_trace.py
 
 In the existing SilverPalaceClient IDA database, select File → Script file and run `/tmp/ida_iostore_registry_api_trace.py`. The report is written to `/tmp/SilverPalace_IoStore_Registry_API_Trace.txt` and copied when `pbcopy` is available. The script has been committed; run it in IDA before treating the new proposed names as applied.
+
+
+### Follow-up: zero-GUID key material discovered during registry initialization
+
+The user's `SilverPalace_IoStore_Registry_API_Trace.txt` report reveals a materially new path in `sub_10110B414`, the constructor reached from the GUID/key registry singleton initializer:
+
+- It obtains a second singleton through `sub_1010EAF38`.
+- It checks a virtual method at vtable offset `+0x38`.
+- It calls another virtual method at `+0x60` with a 32-byte output buffer.
+- It checks all eight 32-bit words of that buffer and proceeds only when the 32-byte value is nonzero.
+- It creates an all-zero 16-byte GUID and calls `HYP_IAS_GuidKeyRegistry_StoreAndNotify` with that GUID and the 32-byte value.
+- It then obtains the subscriber-list singleton through `sub_1010EAE64` and registers the registry object as an observer through `sub_10110B79C`.
+
+This is the first concrete code path seen so far that supplies 32 bytes under the all-zero GUID. It is a strong candidate for the container's Default AES key path, but the provider's identity and the source of the bytes are not yet established. Do not claim the actual container key has been recovered until the provider implementation/value is verified against the target encrypted container.
+
+Separate comparison path: `sub_104FF9480` logs `RegisterPakKey` diagnostics, parses a GUID and a 32-byte value, rejects a zero GUID, notifies subscribers, then stores accepted nonzero-GUID entries. This explains why the normal Pak registration route does not itself populate the zero-GUID entry. Keep it separate from the initialization-time provider route.
+
+Added `chest_probe/ida_iostore_default_key_provider_trace.py` (commit `eda628c2e9c39797c15365553dcfbe5756431693`). It proposes guarded HYP_ renames for:
+- `0x10110B414` → `HYP_IAS_GuidKeyRegistry_InitializeDefaultKey`
+- `0x1010EAF38` → `HYP_IAS_KeyMaterialProvider_GetSingleton`
+- `0x104FF9480` → `HYP_Pak_RegisterNonzeroGuidKey`
+
+The script inspects the provider accessor, its initialization thunk/callers, vtable call sites `+0x38` and `+0x60`, the 32-byte value's insertion path, the subscriber list, the explicit `RegisterPakKey` comparison path, and the likely key-table insertion helper. All new names remain HYP_. Existing custom IDA names are protected by exact `sub_<EA>` checks and an ImageBase check of `0x100000000`.
+
+Download:
+
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/eda628c2e9c39797c15365553dcfbe5756431693/tools/map_asset_inventory/chest_probe/ida_iostore_default_key_provider_trace.py" -o /tmp/ida_iostore_default_key_provider_trace.py
+
+Run in the existing SilverPalaceClient IDA database using File → Script file and select `/tmp/ida_iostore_default_key_provider_trace.py`. The report is saved to `/tmp/SilverPalace_IoStore_DefaultKey_Provider_Trace.txt` and copied with `pbcopy` when available. The script has been committed but has not yet been executed in IDA.
