@@ -756,3 +756,16 @@ The same probe also compares Pawn/RootComponent body rotation with PlayerControl
 The user-run IDA probe confirms that Actor `K2_GetActorRotation` reads 32 bytes at `RootComponent+0x1F0` and converts them through a Quaternion-to-Rotator helper. With the current three-double Translation at `+0x210`, the quaternion is stored immediately before it in `x,y,z,w` order. The verified yaw formula is `atan2(2*(w*z+x*y), 1-2*(y*y+z*z))` (radians; convert to degrees).
 
 The reader currently outputs XYZ only; the Swift HUD still draws a temporary synthetic circle. The next implementation step is to add the quaternion/yaw fields to the reader JSON and draw the already-exported `img_map_arrow.png` rotated from the yaw. Camera/view rotation is separately available from PlayerCameraManager; compare it once before assuming body yaw is equivalent to independent camera aim.
+
+
+## Live MiniMap arrow rotation
+
+The current HUD uses the game's exported \`img_map_arrow.png\`, not a recreated marker. The launcher expects the existing focused-export PNG at:
+
+\`\`\`text
+~/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_arrow.png
+\`\`\`
+
+It copies that file into \`~/SilverPalaceHUD/img_map_arrow.png\`, builds the Swift HUD and C reader from the current sources, and updates the installed root-owned reader binary only when it differs from the freshly compiled version. The reader emits the confirmed RootComponent quaternion yaw as JSON field \`yaw\`; the HUD rotates the original texture from that value.
+
+The initial sprite offset is a calibration assumption. Verify it by turning in place through the four cardinal directions in-game; body yaw is implemented first and may differ from independent camera aim. The HUD still uses the existing map image and coordinate transform.

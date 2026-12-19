@@ -13,11 +13,24 @@ SUDOERS_FILE="$SUDOERS_DIR/silverpalacehud"
 mkdir -p "$DIR"
 cd "$DIR"
 
-echo "Downloading current HUD source..."
+echo "Downloading current HUD and reader sources..."
 curl -fL "$RAW/hud/SilverPalaceHUD.swift" -o SilverPalaceHUD.swift
+curl -fL "$RAW/tools/sp_live_position_reader.c" -o sp_live_position_reader.c
 
 echo "Building HUD..."
 swiftc -swift-version 5 -O -framework Cocoa -framework ImageIO -framework UniformTypeIdentifiers SilverPalaceHUD.swift -o SilverPalaceHUD
+
+echo "Building read-only position reader..."
+clang -O2 -Wall sp_live_position_reader.c -o sp_live_position_reader
+
+ARROW_SOURCE="$HOME/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_arrow.png"
+if [[ ! -s "$ARROW_SOURCE" ]]; then
+    echo "ERROR: the original exported img_map_arrow.png was not found:"
+    echo "$ARROW_SOURCE"
+    echo "Restore the already-exported PNG at the path above; the full MiniMap export is not needed again."
+    exit 1
+fi
+cp -f "$ARROW_SOURCE" "$DIR/img_map_arrow.png"
 
 if [[ ! -x "$ROOT_READER" || ! -x "$ROOT_START" || ! -f "$SUDOERS_FILE" ]]; then
     echo "One-time privileged reader setup is required."
@@ -34,10 +47,6 @@ if [[ ! -x "$ROOT_READER" || ! -x "$ROOT_START" || ! -f "$SUDOERS_FILE" ]]; then
             exit 1
         fi
     fi
-
-    echo "Building the existing read-only C reader..."
-    curl -fL "$RAW/tools/sp_live_position_reader.c" -o sp_live_position_reader.c
-    clang -O2 -Wall sp_live_position_reader.c -o sp_live_position_reader
 
     TMP_HELPER="$(mktemp)"
     TMP_RULE="$(mktemp)"
@@ -111,10 +120,17 @@ ROOT_HELPER
         exit 1
     fi
     echo "One-time setup completed. Future reader starts will not ask for a password."
+else
+    if ! cmp -s "$DIR/sp_live_position_reader" "$ROOT_READER"; then
+        echo "The installed privileged reader differs from the current source."
+        echo "Updating the root-owned read-only reader binary..."
+        sudo -v
+        sudo install -o root -g wheel -m 755 "$DIR/sp_live_position_reader" "$ROOT_READER"
+    fi
 fi
 
 echo "Starting reader..."
 sudo -n "$ROOT_START"
 
 echo "Opening live map HUD..."
-exec "$DIR/SilverPalaceHUD" "$JSON"
+exec "$DIR/SilverPalaceHUD" "$JSON" "$DIR/img_map_arrow.png"

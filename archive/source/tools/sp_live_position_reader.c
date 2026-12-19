@@ -27,6 +27,7 @@
 #define OFF_LOCALPLAYER_CONTROLLER 0x30
 #define OFF_CONTROLLER_PAWN 0x2D0
 #define OFF_PAWN_ROOT 0x1A0
+#define OFF_ROOT_ROTATION 0x1F0
 #define OFF_ROOT_LOCATION 0x210
 #define POLL_NS 200000000L
 
@@ -152,7 +153,7 @@ static const char *read_position(task_t task, uint64_t engine_slot,
                                  uint64_t *engine_out, uint64_t *context_out,
                                  uint64_t *gameinstance_out, uint64_t *localplayer_out,
                                  uint64_t *controller_out, uint64_t *pawn_out,
-                                 uint64_t *root_out, double xyz[3]) {
+                                 uint64_t *root_out, double xyz[3], double *yaw_degrees) {
     uint64_t engine = 0, contexts = 0, context = 0, gameinstance = 0;
     uint64_t localplayers = 0, localplayer = 0, controller = 0, pawn = 0, root = 0;
     uint32_t context_count = 0, localplayer_count = 0;
@@ -182,6 +183,33 @@ static const char *read_position(task_t task, uint64_t engine_slot,
         fabs(xyz[0]) > 1000000000.0 || fabs(xyz[1]) > 1000000000.0 ||
         fabs(xyz[2]) > 1000000000.0) return "Location vector failed sanity check";
 
+    if (yaw_degrees) *yaw_degrees = NAN;
+    double rotation[4] = {0.0, 0.0, 0.0, 0.0};
+    if (yaw_degrees && read_remote(task, root + OFF_ROOT_ROTATION, rotation, sizeof(rotation))) {
+        bool rotation_valid = true;
+        double norm_squared = 0.0;
+        for (size_t i = 0; i < 4; i++) {
+            if (!isfinite(rotation[i])) rotation_valid = false;
+            norm_squared += rotation[i] * rotation[i];
+        }
+        if (rotation_valid && isfinite(norm_squared) &&
+            norm_squared >= 0.25 && norm_squared <= 4.0) {
+            double inverse_norm = 1.0 / sqrt(norm_squared);
+            double qx = rotation[0] * inverse_norm;
+            double qy = rotation[1] * inverse_norm;
+            double qz = rotation[2] * inverse_norm;
+            double qw = rotation[3] * inverse_norm;
+            double yaw_radians = atan2(
+                2.0 * (qw * qz + qx * qy),
+                1.0 - 2.0 * (qy * qy + qz * qz)
+            );
+            double yaw = yaw_radians * 57.29577951308232;
+            if (isfinite(yaw)) {
+                *yaw_degrees = fmod(yaw + 360.0, 360.0);
+            }
+        }
+    }
+
     *engine_out = engine;
     *context_out = context;
     *gameinstance_out = gameinstance;
@@ -199,7 +227,7 @@ static double now_seconds(void) {
 }
 
 static void write_json(const char *path, pid_t pid, uint64_t seq, const char *error,
-                       double xyz[3], uint64_t engine, uint64_t context,
+                       double xyz[3], double yaw_degrees, uint64_t engine, uint64_t context,
                        uint64_t gameinstance, uint64_t localplayer,
                        uint64_t controller, uint64_t pawn, uint64_t root) {
     char temp_path[PATH_MAX];
@@ -218,18 +246,25 @@ static void write_json(const char *path, pid_t pid, uint64_t seq, const char *er
         unlink(temp_path);
         return;
     }
+    char yaw_text[64];
+    if (isfinite(yaw_degrees)) {
+        snprintf(yaw_text, sizeof(yaw_text), "%.9f", yaw_degrees);
+    } else {
+        strcpy(yaw_text, "null");
+    }
+
     if (error) {
         fprintf(f, "{\"status\":\"error\",\"pid\":%d,\"sequence\":%" PRIu64
                    ",\"unix_time\":%.6f,\"error\":\"%s\"}\n",
                 pid, seq, now_seconds(), error);
     } else {
         fprintf(f, "{\"status\":\"ok\",\"pid\":%d,\"sequence\":%" PRIu64
-                   ",\"unix_time\":%.6f,\"x\":%.9f,\"y\":%.9f,\"z\":%.9f"
+                   ",\"unix_time\":%.6f,\"x\":%.9f,\"y\":%.9f,\"z\":%.9f,\"yaw\":%s"
                    ",\"game_engine\":\"0x%llX\",\"world_context\":\"0x%llX\""
                    ",\"game_instance\":\"0x%llX\",\"local_player\":\"0x%llX\""
                    ",\"player_controller\":\"0x%llX\",\"pawn\":\"0x%llX\""
                    ",\"root_component\":\"0x%llX\"}\n",
-                pid, seq, now_seconds(), xyz[0], xyz[1], xyz[2],
+                pid, seq, now_seconds(), xyz[0], xyz[1], xyz[2], yaw_text,
                 (unsigned long long)engine, (unsigned long long)context,
                 (unsigned long long)gameinstance, (unsigned long long)localplayer,
                 (unsigned long long)controller, (unsigned long long)pawn,
@@ -292,22 +327,23 @@ int main(int argc, char **argv) {
     while (!g_stop) {
         if (kill(pid, 0) != 0 && errno == ESRCH) {
             write_json(output_path, pid, ++sequence, "SilverPalaceClient process exited",
-                       NULL, 0, 0, 0, 0, 0, 0, 0);
+                       NULL, NAN, 0, 0, 0, 0, 0, 0, 0);
             break;
         }
 
         double xyz[3] = {0, 0, 0};
+        double yaw_degrees = NAN;
         uint64_t engine = 0, context = 0, gameinstance = 0, localplayer = 0;
         uint64_t controller = 0, pawn = 0, root = 0;
         const char *error = read_position(task, engine_slot, &engine, &context,
                                           &gameinstance, &localplayer, &controller,
-                                          &pawn, &root, xyz);
-        write_json(output_path, pid, ++sequence, error, xyz, engine, context,
+                                          &pawn, &root, xyz, &yaw_degrees);
+        write_json(output_path, pid, ++sequence, error, xyz, yaw_degrees, engine, context,
                    gameinstance, localplayer, controller, pawn, root);
         nanosleep(&delay, NULL);
     }
 
-    write_json(output_path, pid, ++sequence, "Reader stopped", NULL, 0, 0, 0, 0, 0, 0, 0);
+    write_json(output_path, pid, ++sequence, "Reader stopped", NULL, NAN, 0, 0, 0, 0, 0, 0, 0);
     mach_port_deallocate(mach_task_self(), task);
     printf("Reader stopped.\n");
     return 0;

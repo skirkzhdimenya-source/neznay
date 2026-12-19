@@ -1308,3 +1308,28 @@ The existing C reader already has the PlayerController pointer in its traversal,
 - Reader/HUD lifecycle is still detached and not yet integrated with the documented supervised stop-helper design.
 
 Next implementation sequence: add a validated quaternion/yaw read to the existing C reader and JSON; load the exact exported arrow PNG in Swift and rotate it using yaw; test north/east/west turns against the live game to determine sprite base heading and sign. Compare the arrow to camera aim once, to decide whether RootComponent yaw matches the desired in-game behavior. Do not rebuild/re-export the map or rerun the completed IDA rotation probe.
+
+
+## 37. First body-yaw reader and original MiniMap arrow HUD implementation — 2026-12-19
+
+### Changes committed
+
+- \`archive/source/tools/sp_live_position_reader.c\` now reads four doubles from the proven \`RootComponent+0x1F0\` quaternion block, in the confirmed \`x,y,z,w\` order.
+- The reader validates all four components and a finite, non-degenerate quaternion norm, normalizes it, then calculates yaw with the IDA-confirmed expression:
+  \`atan2(2*(w*z+x*y), 1-2*(y*y+z*z))\`.
+- Yaw is converted to degrees in \`[0,360)\` and emitted as the optional JSON field \`yaw\`. A quaternion read/sanity failure leaves \`yaw:null\` but does not discard an otherwise valid XYZ sample.
+- \`archive/source/hud/SilverPalaceHUD.swift\` decodes that field and draws the actual exported \`img_map_arrow.png\` texture instead of the temporary synthetic circle/cross.
+- The initial drawing transform assumes the source sprite artwork points upward in its unrotated PNG. With the flipped map view and the confirmed world/map axes, the implementation adds a +90-degree base offset so yaw 0 initially points toward map +X. The offset/sign still require an in-game cardinal-direction check; this is a rendering calibration, not an IDA-derived fact.
+- \`run_live_map_hud.sh\` now downloads/builds the current C reader on each launch, stages the already-exported PNG from the known local export path, and replaces the root-owned reader binary only when the compiled binary differs. This ensures the new JSON field reaches the privileged reader already installed on the Mac.
+- The launcher passes the staged arrow image path to the Swift HUD. It does not re-export the MiniMap package or rebuild the full map.
+
+### Runtime checks still required on the Mac
+
+1. Run the updated launcher and confirm the JSON sample contains a numeric \`yaw\` field that changes while turning. \`yaw:null\` means the quaternion read failed its validation while XYZ remains available.
+2. Rotate in place through approximately 0°, 90°, 180°, and 270° and compare the original sprite with the character's in-game facing. Adjust the sprite base offset/sign only from that visual comparison.
+3. Compare body yaw against independent camera aim once. The reader intentionally uses the proven RootComponent quaternion first; it does not yet resolve PlayerCameraManager.
+4. Reader lifecycle remains the previously documented detached-process design. Automatic reader shutdown on HUD exit is not part of this implementation commit and remains a required pre-release task.
+
+### Build/verification boundary
+
+The GitHub source update and repository integrity checks are performed in this commit. This environment cannot execute the target macOS Cocoa/Swift build or the privileged Mach reader against the running PlayCover process, so those runtime tests are not claimed as passed.

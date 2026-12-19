@@ -11,6 +11,7 @@ struct PositionSample: Decodable {
     let x: Double?
     let y: Double?
     let z: Double?
+    let yaw: Double?
     let pawn: String?
     let root_component: String?
     let error: String?
@@ -24,6 +25,9 @@ private final class MapOverlayView: NSView {
     private let pixelSizeRate = 39.0625
 
     private var mapImage: NSImage?
+    private var playerArrowImage: NSImage?
+    private var playerYawDegrees: Double?
+    private let arrowBaseOrientationOffsetDegrees = 90.0
     private var playerPoint: CGPoint?
     private var playerOutsideMap = false
 
@@ -34,7 +38,13 @@ private final class MapOverlayView: NSView {
         needsDisplay = true
     }
 
-    func setWorldPosition(x: Double, y: Double) -> (Double, Double, Bool) {
+    func setPlayerArrowImage(_ image: NSImage?) {
+        playerArrowImage = image
+        needsDisplay = true
+    }
+
+    func setWorldPosition(x: Double, y: Double, yaw: Double?) -> (Double, Double, Bool) {
+        playerYawDegrees = yaw?.isFinite == true ? yaw : nil
         let pixelX = mapOriginWidth * 0.5 + (x - mapCenterX) / pixelSizeRate
         let pixelY = mapOriginHeight * 0.5 + (y - mapCenterY) / pixelSizeRate
         let normalizedX = pixelX / mapOriginWidth
@@ -113,34 +123,31 @@ private final class MapOverlayView: NSView {
     }
 
     private func drawPlayerMarker(at center: CGPoint) {
-        let outerSize: CGFloat = 18
-        let innerSize: CGFloat = 10
-        let outerRect = NSRect(
-            x: center.x - outerSize * 0.5,
-            y: center.y - outerSize * 0.5,
-            width: outerSize,
-            height: outerSize
-        )
-        let innerRect = NSRect(
-            x: center.x - innerSize * 0.5,
-            y: center.y - innerSize * 0.5,
-            width: innerSize,
-            height: innerSize
+        guard let image = playerArrowImage else { return }
+
+        let markerSize: CGFloat = 26
+        let angle = CGFloat((playerYawDegrees ?? 0.0) + arrowBaseOrientationOffsetDegrees)
+        let markerRect = NSRect(
+            x: -markerSize * 0.5,
+            y: -markerSize * 0.5,
+            width: markerSize,
+            height: markerSize
         )
 
-        NSColor.white.setFill()
-        NSBezierPath(ovalIn: outerRect).fill()
-        NSColor.systemRed.setFill()
-        NSBezierPath(ovalIn: innerRect).fill()
-
-        let cross = NSBezierPath()
-        cross.lineWidth = 1.5
-        cross.move(to: NSPoint(x: center.x - 12, y: center.y))
-        cross.line(to: NSPoint(x: center.x + 12, y: center.y))
-        cross.move(to: NSPoint(x: center.x, y: center.y - 12))
-        cross.line(to: NSPoint(x: center.x, y: center.y + 12))
-        NSColor.white.setStroke()
-        cross.stroke()
+        NSGraphicsContext.saveGraphicsState()
+        let transform = NSAffineTransform()
+        transform.translateX(by: center.x, y: center.y)
+        transform.rotate(byDegrees: angle)
+        transform.concat()
+        image.draw(
+            in: markerRect,
+            from: NSRect(origin: .zero, size: image.size),
+            operation: .sourceOver,
+            fraction: 1.0,
+            respectFlipped: false,
+            hints: nil
+        )
+        NSGraphicsContext.restoreGraphicsState()
     }
 
     private func drawPlaceholder() {
@@ -159,6 +166,8 @@ private final class MapOverlayView: NSView {
 
 final class HUDAppDelegate: NSObject, NSApplicationDelegate {
     private let outputURL: URL
+    private let arrowImageURL: URL
+    private var arrowImageLoaded = false
     private let mapImageDefaultsKey = "SilverPalaceHUD.MapImagePath"
     private var panel: NSPanel!
     private var timer: Timer?
@@ -173,8 +182,9 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate {
     private var selectedMapURL: URL?
     private var selectedMapPixelSize: NSSize?
 
-    init(outputPath: String) {
+    init(outputPath: String, arrowPath: String) {
         self.outputURL = URL(fileURLWithPath: outputPath)
+        self.arrowImageURL = URL(fileURLWithPath: arrowPath)
         super.init()
     }
 
@@ -182,6 +192,7 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate {
         buildPanel()
         buildMenuBarItem()
         restoreMapImage()
+        restorePlayerArrowImage()
         refresh()
         timer = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
             self?.refresh()
@@ -340,6 +351,23 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate {
         loadMapImage(from: url, savePath: true)
     }
 
+    private func restorePlayerArrowImage() {
+        guard let source = CGImageSourceCreateWithURL(arrowImageURL as CFURL, nil),
+              let cgImage = CGImageSourceCreateImageAtIndex(source, 0, nil),
+              cgImage.width > 0, cgImage.height > 0 else {
+            arrowImageLoaded = false
+            mapView.setPlayerArrowImage(nil)
+            return
+        }
+
+        let image = NSImage(
+            cgImage: cgImage,
+            size: NSSize(width: cgImage.width, height: cgImage.height)
+        )
+        mapView.setPlayerArrowImage(image)
+        arrowImageLoaded = true
+    }
+
     private func restoreMapImage() {
         guard let path = UserDefaults.standard.string(forKey: mapImageDefaultsKey) else {
             return
@@ -449,14 +477,22 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate {
         yLabel.stringValue = String(format: "Y %12.3f", y)
         zLabel.stringValue = String(format: "Z %12.3f", z)
 
-        let mapPosition = mapView.setWorldPosition(x: x, y: y)
+        let mapPosition = mapView.setWorldPosition(x: x, y: y, yaw: sample.yaw)
         updateMapImageStatus()
 
         let pawn = sample.pawn ?? "unknown"
         infoLabel.stringValue = "PID \(sample.pid ?? 0)   Pawn \(pawn)"
-        if mapPosition.2 {
-            stateLabel.stringValue = "LIVE  •  map px \(Int(mapPosition.0.rounded())), \(Int(mapPosition.1.rounded()))"
-            stateLabel.textColor = .systemGreen
+        if !arrowImageLoaded {
+            stateLabel.stringValue = "LIVE  •  ORIGINAL img_map_arrow.png NOT LOADED"
+            stateLabel.textColor = .systemOrange
+        } else if mapPosition.2 {
+            if let yaw = sample.yaw {
+                stateLabel.stringValue = "LIVE  •  map px \(Int(mapPosition.0.rounded())), \(Int(mapPosition.1.rounded()))  •  yaw \(Int(yaw.rounded()))°"
+                stateLabel.textColor = .systemGreen
+            } else {
+                stateLabel.stringValue = "LIVE  •  map position valid  •  HEADING UNAVAILABLE"
+                stateLabel.textColor = .systemOrange
+            }
         } else {
             stateLabel.stringValue = "LIVE  •  PLAYER OUTSIDE MAP EXTENT"
             stateLabel.textColor = .systemOrange
@@ -469,7 +505,10 @@ let outputPath = CommandLine.arguments.count > 1
     : "/tmp/sp_live_position.json"
 
 let app = NSApplication.shared
-let delegate = HUDAppDelegate(outputPath: outputPath)
+let arrowPath = CommandLine.arguments.count > 2
+    ? CommandLine.arguments[2]
+    : URL(fileURLWithPath: CommandLine.arguments[0]).deletingLastPathComponent().appendingPathComponent("img_map_arrow.png").path
+let delegate = HUDAppDelegate(outputPath: outputPath, arrowPath: arrowPath)
 app.setActivationPolicy(.accessory)
 app.delegate = delegate
 app.run()
