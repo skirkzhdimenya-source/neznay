@@ -1711,3 +1711,34 @@ Launcher update:
 
 - GitHub source update, launcher pin, and raw terminal report are committed.
 - Target Mac AppKit compilation has not yet been rerun. The compile-time `Any?` member-access error is addressed by the explicit bridge cast, but do not claim a successful build until the user runs the updated launcher.
+
+## 51. User-run BigMap rectangle-indicator native trace preserved — 2026-12-19
+
+### Raw IDA result
+
+- The user's complete IDA output is preserved at archive/reports/ida/SilverPalace_BigMap_CalcRectIndicator_Trace.txt.
+- Probe: archive/source/tools/map_asset_inventory/chest_probe/ida_bigmap_calc_rect_indicator_trace.py, run in the existing SilverPalaceClient IDA database.
+- The report confirms ImageBase 0x100000000 and explicitly identifies this as read-only: no renames, IDB writes, patches, process attachment, live-memory reads, or game writes.
+- USPMapSystem_CalcRectIndicator was already named and commented in the persistent IDB. This run made no IDA naming changes; the cumulative rename manifest is unchanged.
+
+### Confirmed native calculation
+
+- The exact Lua registration is CalcRectIndicator → USPMapSystem_CalcRectIndicator at 0x1073FB0D8, registered by USPMapSystem_RegisterLuaType.
+- The call-contract recorded in the trace is mapX,mapY,centerX,centerY,widgetWidth,widgetHeight,RectLengthRatio,RectWidthRatio → bInRect,targetX,targetY,targetAngle.
+- The native body calculates the rectangle half-extents as widgetWidth * RectLengthRatio / 2 and widgetHeight * RectWidthRatio / 2, then tests whether the input map point is inside the resulting center-based rectangle.
+- If the point is inside, it sets bInRect=1, leaves the target coordinates at the input map point, and sets the angle output to zero.
+- If the point is outside, it takes the ray from the rectangle center toward the map point, finds the first intersection with the rectangle boundary using the minimum valid X/Y edge parameter, writes that intersection as targetX,targetY, and sets bInRect=0.
+- The off-screen angle is returned from sub_100FAE7B4() multiplied by 57.296 (radians-to-degrees conversion). The helper's exact semantic identity and angle convention are not established by this report and must not be guessed or renamed yet.
+- USPMapStatus_PosWorldToMap is the already-named world-to-map conversion used upstream; USPMapStatus_GetCurMapFrameSize supplies the map-frame dimensions. Both existing IDA names/comments are reused.
+
+### Next investigation
+
+1. Trace the full body and argument setup of the sole direct caller sub_10615A338 to verify the Lua/native parameter order and where the BigMap widget dimensions and RectLengthRatio / RectWidthRatio values originate.
+2. Inspect sub_100FAE7B4 and its call ABI to establish the exact angle formula, axis convention, and sign before applying it to the external HUD.
+3. Follow the BigMap-specific Lua/Blueprint caller to determine how bInRect, targetX, targetY, and targetAngle control the actual on-screen indicator, including its visibility and original sprite/rotation. Do not substitute MiniMap-only evidence or invent an arrow asset.
+
+### Validation boundary
+
+- This native function establishes the rectangle clipping/intersection calculation and the returned angle conversion, but does not by itself identify the BigMap widget's visual sprite or display branch.
+- No new IDA function name was supported by this report beyond names already present in the persistent database. The next probe should carry only genuinely new naming deltas, if the next bodies prove any new function roles.
+
