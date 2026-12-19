@@ -468,3 +468,30 @@ Confirmed control flow:
 Added `tools/map_asset_inventory/chest_probe/ida_iostore_ias_value_trace.py` to inspect exactly the next layer: `sub_1023BA954` (key-value handler), `sub_10112CCCC` (setting lookup), and `sub_1023B8BEC` (IoStoreOnDemand.ini fallback/config loader). The helper records callers, direct branch/call targets, assembly, and Hex-Rays pseudocode when available. It is read-only and does not attach to the game or inspect/scan the core.
 
 Helper commit: `0ced86ca16f6a678ca3cf4c2586495a48c2abd44`; verified blob: `ef751cd4125371c5bb237746548afb53f574adba`. README instructions were updated. The helper has not yet been run in IDA. Next step: run it in the same `SilverPalaceClient` IDA database and inspect the exact transformation/storage performed by `sub_1023BA954`. Continue excluding `1.0.0.33-001`, do not create another core, and do not repeat broad core scans.
+
+
+## 26. IAS GUID:key parser identified; manager dispatch and zero-GUID path are next
+
+Reviewed the user's SILVER PALACE IAS ENCRYPTION KEY VALUE TRACE report for SilverPalaceClient (ImageBase 0x100000000).
+
+Confirmed behavior of sub_1023BA954:
+- It splits the supplied value on ':' and accepts exactly two components.
+- It parses the first component as a GUID into a 16-byte/four-word value.
+- It parses the second component as hexadecimal key material and accepts exactly 32 bytes.
+- It rejects the all-zero GUID: the SIMD reduction checks the parsed GUID words for any nonzero value before setting the valid flag.
+- It obtains a global object/list through sub_1010EAE64, then iterates registered entries and makes an indirect virtual call through vtable offset +0x68, passing the parsed GUID and 32-byte key.
+- The function is therefore a GUID:key parser plus dispatch into a registry-like collection. It is not the Default zero-GUID key provider for the target container, because the explicit nonzero-GUID validation excludes that input.
+
+Additional confirmed context:
+- sub_1023B9E18 calls sub_1023BA954 when Ias.EncryptionKey= is found.
+- sub_1023B8BEC parses the Cloud entry in IoStoreOnDemand.ini and independently invokes the same handler for a C field.
+- sub_10112CCCC is a generic configuration-string lookup helper; its 119 callers show it is shared broadly, not specific to encryption.
+- sub_1023BAC8C checks a global flag and otherwise tail-branches to the On-Demand config routine. The exact semantic identity of the flag remains partly inferred.
+
+Important distinction: this IAS config contains GUID:key pairs for nonzero GUIDs. It may populate a key registry used by some IoStore/IAS path, but there is currently no evidence that it supplies the all-zero-GUID Default key needed by pakchunk0-extern-iosclient.utoc. Do not treat this setting as the recovered AES key.
+
+Added tools/map_asset_inventory/chest_probe/ida_iostore_key_manager_trace.py (commit f29205dfde951fbf299c7f61efc5783e2edbe1f7; verified blob 9267662803d2fde4bb87adf056645904cf56d337). This helper applies five proposed function labels directly in IDA, then traces sub_1010EAE64, sub_10110BC9C, sub_10110B55C, sub_100F9F588, the GUID/hex parsers, the +0x68 virtual-call site, related strings, and relevant symbol names. The rename operation is guarded by the expected image base, exact function start, and an exact match to IDA's auto-generated sub_<EA> name; custom/user names are never overwritten. All new labels retain HYP_ because their semantics are not fully confirmed. The script only changes IDB names and emits a report; it does not patch program bytes, attach to the live process, read live memory, or inspect/scan a core.
+
+README documentation was updated in tools/map_asset_inventory/README.md (commit 0491cf4c98c2b863717b5563d2b35bcfbe8629f3). The helper and README changes were fetched back from GitHub and their content verified. The helper has not yet been executed in IDA, so no rename is claimed as applied locally.
+
+Next step: run ida_iostore_key_manager_trace.py in the same SilverPalaceClient IDA database. First inspect which guarded HYP_ names were applied/skipped. Then examine sub_1010EAE64's callers, the objects' vtable +0x68 implementation, and whether that registry shares implementation with Unreal's FEncryptionKeyManager. Separately continue tracing the all-zero-GUID route through TryGetKey/Default callback registration; the IAS GUID:key parser cannot service a zero GUID. Continue excluding 1.0.0.33-001, do not create another core, and do not repeat broad core scans.
