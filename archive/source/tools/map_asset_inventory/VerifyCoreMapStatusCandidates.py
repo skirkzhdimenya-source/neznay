@@ -110,19 +110,17 @@ def main():
             if class_pointer == 0 or class_pointer & 7:
                 fail(f"UClass pointer is invalid: 0x{class_pointer:X}")
 
-            image_readonly_data = [
+            image_data_segments = [
                 seg for seg in image_segments
-                if (seg.initprot & VM_PROT_READ)
-                and not (seg.initprot & (VM_PROT_WRITE | VM_PROT_EXECUTE))
-                and seg.filesize > 0
+                if not (seg.initprot & VM_PROT_EXECUTE) and seg.filesize > 0
             ]
             image_executable = [
                 seg for seg in image_segments
                 if (seg.initprot & VM_PROT_EXECUTE)
                 and seg.filesize > 0
             ]
-            if not image_readonly_data or not image_executable:
-                fail("Embedded image did not expose both file-backed read-only data and executable segments")
+            if not image_data_segments or not image_executable:
+                fail("Embedded image did not expose both file-backed data and executable segments")
 
             validated = []
             rejected = []
@@ -142,14 +140,24 @@ def main():
                     rejected.append((address, "unaligned/null vtable"))
                     continue
 
-                vtable_segment = find_segment(
+                vtable_image_segment = find_segment(
                     vtable_pointer,
-                    image_readonly_data,
+                    image_data_segments,
                     slide,
                     lambda segment: True
                 )
-                if vtable_segment is None:
-                    rejected.append((address, f"vtable 0x{vtable_pointer:X} is not in main-image read-only data"))
+                if vtable_image_segment is None:
+                    rejected.append((address, f"vtable 0x{vtable_pointer:X} is not in a main-image data segment"))
+                    continue
+                vtable_core_segment = find_segment(
+                    vtable_pointer,
+                    core_segments,
+                    0,
+                    lambda segment: (segment.initprot & VM_PROT_READ)
+                    and not (segment.initprot & (VM_PROT_WRITE | VM_PROT_EXECUTE))
+                )
+                if vtable_core_segment is None:
+                    rejected.append((address, "vtable is not currently mapped read-only in the core"))
                     continue
 
                 vtable_raw = probe.read_virtual(
@@ -168,7 +176,13 @@ def main():
                         slide,
                         lambda segment: True
                     )
-                    if function_segment is not None:
+                    core_code_segment = find_segment(
+                        entry,
+                        core_segments,
+                        0,
+                        lambda segment: (segment.initprot & VM_PROT_EXECUTE) != 0
+                    )
+                    if function_segment is not None and core_code_segment is not None:
                         executable_entries.append((entry, function_segment.name))
 
                 internal_index = struct.unpack_from("<i", raw, 0x0C)[0]
@@ -202,7 +216,8 @@ def main():
                     "address": address,
                     "map_type": map_type,
                     "vtable": vtable_pointer,
-                    "vtable_segment": vtable_segment.name,
+                    "vtable_segment": vtable_image_segment.name,
+                    "vtable_core_protection": vtable_core_segment.initprot,
                     "vtable_exec_entries": executable_entries,
                     "internal_index": internal_index,
                     "fname_index": fname_index,
@@ -223,7 +238,7 @@ def main():
             print(f"ASLRSlide=0x{slide:X}")
             print(f"SPMapStatusUClassPointer=0x{class_pointer:X}")
             print(f"PreviousReportCandidates={len(candidate_addresses)}")
-            print(f"MainImageReadOnlyDataSegments={len(image_readonly_data)}")
+            print(f"MainImageDataSegments={len(image_data_segments)}")
             print(f"MainImageExecutableSegments={len(image_executable)}")
             print(f"StrictValidatedUObjects={len(validated)}")
             print(f"ConfiguredMapObjects={sum(1 for item in validated if item['configured'])}")
@@ -234,7 +249,7 @@ def main():
                 print(
                     f"Object=0x{item['address']:X} | MapType={item['map_type']} | "
                     f"Configured={'YES' if item['configured'] else 'NO'} | "
-                    f"VTable=0x{item['vtable']:X} ({item['vtable_segment']}) | "
+                    f"VTable=0x{item['vtable']:X} ({item['vtable_segment']}, core prot=0x{item['vtable_core_protection']:X}) | "
                     f"ExecutableVTableEntries={len(item['vtable_exec_entries'])}/{VTABLE_SLOTS_TO_CHECK}"
                 )
                 print(
