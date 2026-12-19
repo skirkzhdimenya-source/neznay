@@ -469,3 +469,65 @@ The revised Map UI helper now follows that proven sequence. It first validates t
 
 Revised source: `tools/map_asset_inventory/chest_probe/MapUiResourceInventory.cs`, commit `39a7c2c9bba0d57734498ca48d9a3986e7346bc9`. Project file remains `MapUiResourceInventory.csproj`, commit `0eb36beeb15d4bbde92c65daba80de13de0701bc`.
 
+## Targeted Map World asset export — 2026-12-19
+
+The successful revised MapUiResourceInventory run (root `j.txt`, generated `2026-12-19 09:29:43 +01:00`) finally mounted the map-screen source containers:
+- embedded zero-GUID Default key validation against exact PlayCover `pakchunk0-extern-iosclient.utoc`: PASS;
+- 9 zero-GUID readers mounted, 0 remaining unloaded;
+- 17 total VFS mounted, 200,959 indexed files;
+- 61,926,055 text bytes read, 320 UE packages loaded, 0 package-load errors.
+
+**Concrete map-related resources found:**
+
+UI sprite index `pakchunk1-loaduisprites-iosclient.utoc` contains the following explicit MapUI path family in the printed index:
+`SilverPalace/Content/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/CBT2_Map/Mask/SP_WP_Mask_1000.uasset`,
+and `SP_WP_Mask_1001` through `SP_WP_Mask_1005`, plus `SP_WP_Mask_1020` through `SP_WP_Mask_1023` (10 matching entries). These are World Partition map-mask candidates; their exact visual role must still be confirmed by extraction.
+
+Other exact candidates in the mounted indexes:
+- `SilverPalace/Content/LogicRes/Configs/Data/DT_POITaskRegion.uasset`;
+- `SilverPalace/Content/LogicRes/DevelopGame/WorldSubRegion/DA_WorldSubRegionSystemDataAsset.uasset`;
+- `SilverPalace/Content/LogicRes/DevelopGame/WorldSubRegion/DT_WorldSubRegionDataTable.uasset`;
+- multiple `DA_RegionData_<id>.uasset` and `DA_SewerRegionData_<id>.uasset` assets;
+- `SilverPalace/Content/ArtRes/EnvRes/Blueprints/BP_LFRegion.uasset`;
+- `SilverPalace/Content/ArtRes/EnvRes/MatLib/Landscape/Textures/GlobalMap/T_SatMap_D.uasset` and `T_NewLandscapeWeight_Mask.uasset`.
+
+The separate `AffinityUI/Map/AffinityUI_Img_Map_1/4/5` textures are also listed, but they are a different UI feature and must not be assumed to be the open-world map.
+
+The first MapUiResourceInventory search is not proof of absence for unlisted widgets: its generic `navigation` text search hit unrelated directional-navigation JSON first and hit a 120-snippet cap; package loading also selected only the first 80 alphabetically sorted path matches, so it did not reach the MapUI packages. The targeted export helper below bypasses those broad alphabetical limits.
+
+### New helper
+
+Added:
+- `tools/map_asset_inventory/chest_probe/MapWorldAssetsExport.cs`, final source commit `428576b58aed024909c40e225e5c50478228bf84`;
+- `tools/map_asset_inventory/chest_probe/MapWorldAssetsExport.csproj`, project commit `3486a702ac86cda60d639778d8ab0a7d6c1ccd55`.
+
+The helper registers the same 18 known sources, validates the embedded zero-GUID Default key against the exact Extern UTOC before calling zero-GUID `SubmitKey`, and targets only the exact MapUI mask, region, POI, BP_LFRegion and GlobalMap packages identified above. It loads those exact UE packages, records export classes/names, writes DataTable and relevant DataAsset/default-object JSON, and sends discovered `UTexture2D` exports through CUE4Parse-Conversion to PNG. It writes a texture manifest with source/package/export/dimensions/pixel format. It refuses to include the excluded `1.0.0.33-001` path token.
+
+Output directory:
+`~/SilverPalaceMapInventory/map_image_probe/ui_map_resources/`
+
+Expected files:
+- `MapWorldAssetsExport_Report.txt`;
+- `MapWorldAssets_Manifest.csv`;
+- PNG files for exported Texture2D objects;
+- JSON files for exported region/POI DataTables and DataAssets.
+
+The helper source and project were fetched back from GitHub and statically checked against CUE4Parse revision `a7e32148` and the existing, locally proven Default-key extraction/mount sequence. The assistant environment has no local .NET SDK; **this new helper has not yet been built or run on the user's Mac**. PNG/JSON presence and the report must be checked before saying a usable map or atlas has been extracted. The map-screen process audit is already complete and must not be repeated.
+
+### Run targeted export
+
+Run from the existing `~/SilverPalaceMapInventory/chest_probe` folder:
+
+```bash
+set -euo pipefail
+
+cd ~/SilverPalaceMapInventory/chest_probe
+
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/3486a702ac86cda60d639778d8ab0a7d6c1ccd55/tools/map_asset_inventory/chest_probe/MapWorldAssetsExport.csproj" -o MapWorldAssetsExport.csproj
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/428576b58aed024909c40e225e5c50478228bf84/tools/map_asset_inventory/chest_probe/MapWorldAssetsExport.cs" -o MapWorldAssetsExport.cs
+
+dotnet run -v:q --project MapWorldAssetsExport.csproj
+
+open ~/SilverPalaceMapInventory/map_image_probe/ui_map_resources
+```
+
