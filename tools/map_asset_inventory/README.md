@@ -96,6 +96,9 @@ Use the narrower read-only helper `chest_probe/ida_iostore_key_path.py`. Unlike 
 
 Download:
 
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/238f592ddaf0e8eb7fa7dbd0186a6e299528dd41/tools/map_asset_inventory/chest_probe/ida_iostore_key_path.py" -o /tmp/ida_iostore_key_path.py
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/7c4f068bd9680e1649b623b0a130d18fc03f87c3/tools/map_asset_inventory/chest_probe/ida_iostore_key_path.py" -o /tmp/ida_iostore_key_path.py
 
 Then in IDA use File -> Script file and select `/tmp/ida_iostore_key_path.py`. The report is written to `/tmp/SilverPalace_IoStore_KeyPath_IDA.txt` and copied to the clipboard when `pbcopy` is available. The script has been committed and fetched back for content verification; it has not yet been executed inside the user's IDA database. No callback address or AES key is confirmed yet.
+
+
+IDA 9.4 compatibility fix: the focused helper no longer calls the unavailable `idc.get_segm_class()`. Segment diagnostics use only segment name and address range. The fixed script was fetched back from commit `7c4f068bd9680e1649b623b0a130d18fc03f87c3` and verified to contain no remaining `get_segm_class` call.
