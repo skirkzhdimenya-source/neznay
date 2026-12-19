@@ -982,3 +982,45 @@ Use the selected image's printed pixel dimensions and observed marker placement 
 - GitHub source update and read-back are checked at the new commit.
 - The assistant environment does not have the macOS AppKit SDK, so it cannot independently run the target macOS Swift compilation. The corrected build still requires a user-side Mac compile.
 - The previous failed compile stopped before `pkill` or replacing the existing executable; the reader was not touched. On the next command, rebuild and replace only the HUD, leaving the working reader and NOPASSWD setup in place.
+
+## 29. Original MiniMap arrow extraction and yaw trace prepared — 2026-12-19
+
+### User requirement
+
+The user confirmed the temporary red/white circle is not acceptable: the HUD marker must use the original in-game arrow, and the arrow must rotate to the direction the character is facing. The current reader and map position already work.
+
+### Asset evidence already present
+
+The preserved `MapUiScriptContainerProbe_Report.txt` records these PlayCover Extern UTOC assets:
+- `UI/Common/Atlas/Sprites/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_arrow.uasset` (3,312 bytes);
+- `img_map_circle01.uasset` and `img_map_circle02.uasset`;
+- `UMG_MiniMap_Icon.uasset` and `UMG_MiniMap_Pointer.uasset`;
+- corresponding 2K icon/pointer widget packages.
+The ScriptRelease PAK index also contains `c_UMG_MiniMap_Icon_Base.luac`.
+These are direct in-client assets. The most likely directional player sprite is `img_map_arrow`, but the exact widget reference is to be checked in source-aware UI JSON/asset exports; presence in the same folder alone is not final reference proof.
+
+### Exporter updates
+
+- `MapWorldAssetsExport.cs` now includes the `MainModule_BigWorld/BW_SmallMap/MiniMap` sprite folder and the regular/2K `UMG_MiniMap_Icon` / `UMG_MiniMap_Pointer` widget packages in its targeted package path filter. This makes the Sprite assets eligible for Texture2D-to-PNG export, while retaining the existing map export scope.
+- `MapUiConfigExport.cs` now searches those sprite/widget assets when matching the already-selected MiniMap UI JSON variants. The special token regex also recognizes `img_map_*` and `UMG_MiniMap_Icon/Pointer` references.
+- Both tools continue to use the exact previously validated installed-client Default-key check; no app attach, live memory read, binary patch, or game-file write is added.
+
+### Yaw evidence and limits
+
+- Existing C reader follows GameEngine → WorldContext → GameInstance → LocalPlayer → PlayerController → Pawn → RootComponent and reads three doubles from RootComponent +0x210 as world XYZ every 200 ms.
+- The archived RootComponent and PlayerController traces establish the object chain and getter metadata, but they do not prove a rotation/quaternion field offset. No guessed offset is to be added to the reader.
+- New incremental, read-only IDA probe: `archive/source/tools/map_asset_inventory/chest_probe/ida_player_marker_rotation_trace.py`.
+- Its output is `/tmp/SilverPalace_Player_Marker_Rotation_Trace.txt`. It searches reflected actor/component rotation and transform methods/properties, prints their reflection data windows and native function xrefs, and dumps the relevant functions. It does not rename, patch, attach, read live memory, or scan the core.
+- Run in the existing SilverPalaceClient IDA database. Reuse existing IDB names; if the report proves a new function semantic, apply only the corresponding incremental HYP_/confirmed rename and comment in a later delta.
+
+### HUD integration plan
+
+- Replace the temporary synthetic circle with the extracted original image resource. The Swift HUD will not be given a fabricated arrow art substitute.
+- Add a decoded marker-image property and render the image centered at the player coordinate, rotated using the verified game yaw. Do not decide the rotation sign or sprite base heading until the asset orientation and source quaternion/yaw convention are checked.
+- The existing X/Y JSON and 200 ms sampling stay unchanged; the reader will gain a yaw field only after the actual native transform rotation offset/format is proven.
+- First user validation after this stage: inspect the exported original arrow PNG and the source-aware JSON report; run the new IDA probe and provide its report. Then connect the confirmed yaw and replace the circle.
+
+### Current validation
+
+- Source-level path-filter checks are performed for both exporter updates and the new probe is statically checked for expected target names, output path, and absence of mutation/process/core APIs.
+- The exporters and IDA probe have not yet been executed on the user's Mac.

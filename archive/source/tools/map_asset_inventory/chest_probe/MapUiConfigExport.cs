@@ -126,6 +126,9 @@ var candidateAssets = provider.Files.Values
     .Where(file => file.Extension.Equals("uasset", StringComparison.OrdinalIgnoreCase))
     .Where(file =>
         file.Path.Contains("/CommonSubModule/MapUI/", StringComparison.OrdinalIgnoreCase) ||
+        file.Path.Contains("/MainModule_BigWorld/BW_SmallMap/MiniMap/", StringComparison.OrdinalIgnoreCase) ||
+        file.Path.Contains("/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/", StringComparison.OrdinalIgnoreCase) ||
+        file.Path.Contains("/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/", StringComparison.OrdinalIgnoreCase) ||
         file.Path.Contains("/Atlas/Icon/BigMap/", StringComparison.OrdinalIgnoreCase) ||
         file.Path.Contains("/Textures/GlobalMap/", StringComparison.OrdinalIgnoreCase) ||
         file.Path.EndsWith("/T_SatMap_D.uasset", StringComparison.OrdinalIgnoreCase) ||
@@ -149,7 +152,7 @@ Add(report, "Mounted VFS: " + provider.MountedVfs.Count);
 Add(report, "Unloaded VFS: " + provider.UnloadedVfs.Count);
 Add(report, "Indexed files: " + provider.Files.Count);
 Add(report, "Selected UI JSON files: " + relevantFiles.Length);
-Add(report, "Candidate texture/sprite assets indexed: " + candidateAssets.Length);
+Add(report, "Candidate map texture/sprite/widget assets indexed: " + candidateAssets.Length);
 Add(report, "");
 
 var csv = new StringBuilder();
@@ -197,7 +200,7 @@ foreach (var file in relevantFiles)
 
         var specialMatches = Regex.Matches(
                 text,
-                @"(?i)\b(?:SP_WP_[A-Za-z0-9_]+|T_[A-Za-z0-9_]*(?:Map|Mask)[A-Za-z0-9_]*|Img_BigMap_[A-Za-z0-9_]+|bg_map_[A-Za-z0-9_]+|icon_map_world_[A-Za-z0-9_]+)\b")
+                @"(?i)\b(?:SP_WP_[A-Za-z0-9_]+|T_[A-Za-z0-9_]*(?:Map|Mask)[A-Za-z0-9_]*|Img_BigMap_[A-Za-z0-9_]+|bg_map_[A-Za-z0-9_]+|icon_map_world_[A-Za-z0-9_]+|img_map_[A-Za-z0-9_]+|UMG_MiniMap_(?:Icon|Pointer)(?:_2K)?)\b")
             .Cast<Match>()
             .Select(match => match.Value)
             .Distinct(StringComparer.OrdinalIgnoreCase)
@@ -241,7 +244,7 @@ Add(report, "--------------");
 Add(report, "JSON files selected: " + relevantFiles.Length);
 Add(report, "JSON files saved: " + savedCount);
 Add(report, "JSON files failed: " + failedCount);
-Add(report, "Candidate map texture/sprite assets: " + candidateAssets.Length);
+Add(report, "Candidate map texture/sprite/widget assets: " + candidateAssets.Length);
 Add(report, "Output directory: " + outputRoot);
 Add(report, "CSV manifest: " + Path.Combine(outputRoot, "MapUiConfig_Manifest.csv"));
 Add(report, "Report: " + Path.Combine(outputRoot, "MapUiConfigExport_Report.txt"));
@@ -254,7 +257,7 @@ Console.WriteLine("Default key validation: " + (defaultKeyValidated ? "PASS" : "
 Console.WriteLine("Mounted VFS: " + provider.MountedVfs.Count);
 Console.WriteLine("Indexed files: " + provider.Files.Count);
 Console.WriteLine("Selected/saved/failed JSON: " + relevantFiles.Length + "/" + savedCount + "/" + failedCount);
-Console.WriteLine("Candidate map texture/sprite assets: " + candidateAssets.Length);
+Console.WriteLine("Candidate map texture/sprite/widget assets: " + candidateAssets.Length);
 Console.WriteLine("Output: " + outputRoot);
 Console.WriteLine("Report: " + Path.Combine(outputRoot, "MapUiConfigExport_Report.txt"));
 
