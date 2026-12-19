@@ -41,6 +41,7 @@ if (keys.Length != 342 ||
 
 var sources = new List<ArchiveSource>();
 
+AddSource("PlayCover global", playCoverPakRoot, "global.utoc", false, false, false);
 AddSource("Main World split 8ab", pakRoot, Path.Combine("Normal-1.0.0.1-001", "pakchunk8ab-mapswpsp_ow_main_two_and_three-iosclient.utoc"), false, false, false);
 AddSource("Main World split 10", pakRoot, Path.Combine("Normal-1.0.0.1-005", "pakchunk10-mapswpsp_ow_main_a_to_m-iosclient.utoc"), false, false, false);
 AddSource("Main World map package", pakRoot, Path.Combine("Normal-1.0.0.1-005", "pakchunk13-mapswp-iosclient.utoc"), false, false, false);
