@@ -193,8 +193,8 @@ try
 
     Console.WriteLine("Exact main-map PackageId matches across all chunk types in map-split readers: " + exactPackageIdAnyTypeMatches);
 
-    var packageCandidates = new List<(IoStoreReader Reader, uint TocIndex, FIoStoreEntry File)>();
-    foreach (var reader in readers)
+    var packageCandidates = new List<(IoStoreReader Reader, uint TocIndex, FIoStoreEntry File, FPackageId PackageId, string IndexedPath)>();
+    foreach (var reader in mapReaders)
     {
         var expectedChunkType = reader.Game >= EGame.GAME_UE5_0
             ? (byte)EIoChunkType5.ExportBundleData
@@ -204,34 +204,29 @@ try
         for (var index = 0; index < chunks.Length; index++)
         {
             var chunk = chunks[index];
-            if (chunk.AsPackageId().id != mainMapPackageId.id ||
-                chunk.ChunkType != expectedChunkType ||
-                chunk._chunkIndex != 0)
+            if (chunk.ChunkType != expectedChunkType || chunk._chunkIndex != 0)
                 continue;
 
+            var packageId = chunk.AsPackageId();
             var tocIndex = checked((uint)index);
-            packageCandidates.Add((reader, tocIndex, new FIoStoreEntry(reader, tocIndex)));
-        }
-    }
+            var indexedPath = reader.PackageIdIndex.TryGetValue(packageId, out var indexedFile)
+                ? indexedFile.Path
+                : "<not present in PackageIdIndex>";
+            var candidateFile = indexedFile as FIoStoreEntry ?? new FIoStoreEntry(reader, tocIndex);
 
-    Console.WriteLine("Registered IoStore readers scanned: " + readers.Length);
-    Console.WriteLine("Main map ExportBundleData chunk matches: " + packageCandidates.Count);
-    if (packageCandidates.Count == 0)
-    {
-        foreach (var reader in readers.OrderBy(item => item.Path, StringComparer.OrdinalIgnoreCase))
-        {
             Console.WriteLine(
-                "READER: " + reader.Name +
-                " | mounted=" + provider.MountedVfs.Contains(reader) +
-                " | encrypted=" + reader.IsEncrypted +
-                " | GUID=" + reader.EncryptionKeyGuid +
-                " | chunks=" + reader.TocResource.ChunkIds.Length +
-                " | path=" + reader.Path);
-        }
+                "MAP_PACKAGE_INDEX_ENTRY: " + reader.Name +
+                " | PackageId=0x" + packageId.id.ToString("X16") +
+                " | tocIndex=" + tocIndex +
+                " | indexedPath=" + indexedPath);
 
-        throw new InvalidOperationException(
-            "The exact main-map PackageId was not found in registered IoStore TOCs. No broad file scan was performed.");
+            packageCandidates.Add((reader, tocIndex, candidateFile, packageId, indexedPath));
+        }
     }
+
+    Console.WriteLine("Map-split ExportBundleData package candidates: " + packageCandidates.Count);
+    if (packageCandidates.Count == 0)
+        throw new InvalidOperationException("The five map-split readers contain no base ExportBundleData package chunks.");
 
     IPackage? selectedPackage = null;
     IoPackage? selectedIoPackage = null;
@@ -240,10 +235,12 @@ try
     foreach (var candidate in packageCandidates.OrderByDescending(item => item.Reader.ReadOrder))
     {
         Console.WriteLine(
-            "MAIN_MAP_CANDIDATE: " + candidate.Reader.Name +
+            "MAP_PACKAGE_CANDIDATE: " + candidate.Reader.Name +
+            " | PackageId=0x" + candidate.PackageId.id.ToString("X16") +
             " | readOrder=" + candidate.Reader.ReadOrder +
             " | tocIndex=" + candidate.TocIndex +
-            " | file=" + candidate.File.Path);
+            " | indexedPath=" + candidate.IndexedPath +
+            " | loadPath=" + candidate.File.Path);
 
         try
         {
@@ -260,6 +257,7 @@ try
                     name.StartsWith(tilePrefix, StringComparison.OrdinalIgnoreCase) &&
                     name.EndsWith(tileSuffix, StringComparison.OrdinalIgnoreCase));
 
+            Console.WriteLine("CANDIDATE_PACKAGE_NAME: " + candidateIoPackage.Name);
             Console.WriteLine("CANDIDATE_EXPORTS: " + candidateIoPackage.ExportMap.Length);
             Console.WriteLine("CANDIDATE_HAS_HLOD_BASECOLOR: " + hasHlodTextures);
             if (!hasHlodTextures)
@@ -277,7 +275,7 @@ try
     }
 
     if (selectedPackage is null || selectedIoPackage is null || selectedMapFile is null)
-        throw new InvalidOperationException("The main-map package ID was found, but no matching candidate contained the expected HLOD BaseColor exports.");
+        throw new InvalidOperationException("None of the base packages in the five map-split containers contained the expected HLOD BaseColor exports. See MAP_PACKAGE_INDEX_ENTRY and CANDIDATE_PACKAGE_NAME diagnostics.");
 
     var package = selectedPackage;
     var ioPackage = selectedIoPackage;
