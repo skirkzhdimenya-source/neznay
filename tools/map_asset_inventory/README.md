@@ -342,3 +342,20 @@ The exporter prints the chunk compression method, the deserialized export type, 
 
 
 `provider.SubmitKey` applies a zero-GUID key to every unloaded VFS reader registered with that GUID in the provider root, not just the target UTOC. The validation output reports the number of readers mounted by that call and the exact target reader's mounted state. In the first successful mount run, 16 zero-GUID readers were mounted and one remained unloaded; the target `pakchunk0-extern-iosclient.utoc` was among those mounted. This is in-memory provider state only.
+
+
+## First map-image extraction pass: main-world HLOD BaseColor textures
+
+The earlier `SilverPalace_MainMapProbe.txt` report lists 99 `Texture2D` exports named `SP_OW_Main_HLOD1_256m_599m_L0_X..._Y..._Mobile_Texture_BaseColor`. The names contain 84 unique X/Y coordinate pairs. These are HLOD BaseColor material textures; they are candidates to inspect, not a confirmed full-map image or a ready-to-stitch geographic atlas.
+
+Use the isolated `MainMapTextureExport.csproj` and `MainMapTextureExport.cs` helper. It is pinned to the previously researched `Normal-1.0.0.31-001` content directory plus the installed `global.utoc`, reads the existing 342-entry AES mapping file at `/tmp/SilverPalace_AES_Key_All342.txt`, and loads only `SP_OW_Main.umap`. It does not recurse through other version directories, inspect `.33` content, attach to the game, read the core, or export the chest mesh.
+
+Run from the existing `~/SilverPalaceMapInventory/chest_probe` folder:
+
+```bash
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/0f14ff768e879781f36552398abfddfbde3cc43e/tools/map_asset_inventory/chest_probe/MainMapTextureExport.csproj" -o MainMapTextureExport.csproj
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/0f14ff768e879781f36552398abfddfbde3cc43e/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
+dotnet run --project MainMapTextureExport.csproj
+```
+
+PNG files and `HLOD_Texture_Manifest.csv` are written below `~/SilverPalaceMapInventory/map_image_probe/hlod_textures`. This is an exploratory extraction, not proof that the HLOD textures form the in-game full map. The helper has been source-checked against CUE4Parse revision `a7e32148` and fetched back from GitHub; local compilation and export are pending.

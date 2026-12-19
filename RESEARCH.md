@@ -64,7 +64,7 @@
 
 ### 5.3. Текстуры карты
 
-Ранее найдено 99 Texture2D-экспортов, и все они имели имена вида SP_OW_Main_HLOD1_256m_599m_L0_X..._Y..._Mobile_Texture_BaseColor. Это HLOD BaseColor tiles, а не подтверждённый готовый atlas/minimap. В просмотренном inventory прямой очевидный main-map/minimap atlas не найден.
+Ранее найдено 99 Texture2D-экспортов с именами вида SP_OW_Main_HLOD1_256m_599m_L0_X..._Y..._Mobile_Texture_BaseColor. Из имён выделяются 84 уникальные пары координат X/Y. Это HLOD BaseColor-текстуры материалов 3D-мира, а не подтверждённый готовый atlas/minimap. Прямая картинка full map пока не найдена. Следующий ограниченный шаг — экспортировать эти Texture2D в PNG и визуально определить, можно ли использовать их для восстановления базовой карты; нельзя склеивать их по X/Y как географические тайлы без проверки.
 
 Следовательно, карту ещё нужно восстановить из реальных текстур/слоёв либо из доступных игровых представлений. Нельзя считать, что в ресурсах обязательно существует один готовый файл карты.
 
@@ -683,7 +683,7 @@ The first mount follow-up assigned `reader.AesKey` directly and then called `pro
 
 Updated `chest_probe/DefaultKeyProbe.cs` to use `provider.SubmitKey(new FGuid(0), key)`, report any other unloaded zero-GUID readers, verify that the exact target reader moved to Mounted, locate package ID `0xB8370B8A4A333DA8`, load it, and compare its exports against public export hash `0xB442F028C4D9B907`. The updated probe is committed and fetched back for content verification; it has not yet been run on the user's Mac.
 
-Next step: download the updated `DefaultKeyProbe.cs` and run the isolated `DefaultKeyProbe.csproj`. Do not run `ChestProbe.csproj` for this test: its previous no-match path can repeat the prohibited core scan. Continue excluding all `.33` content and do not create a new core.
+The old next-step note above is superseded: the isolated DefaultKeyProbe was subsequently run successfully, confirmed the zero-GUID key against the exact target UTOC, mounted that reader, and resolved the target mesh package. The completed result is recorded in the confirmed follow-up sections. Continue excluding all `.33` content and do not create another core.
 
 
 ### Default-key probe: target UTOC mounted; resolve non-indexed package via TOC
@@ -741,3 +741,14 @@ The matched export deserialized as `CUE4Parse.UE4.Assets.Exports.SkeletalMesh.US
 ```
 
 This first export used binary glTF (GLB) with material export disabled and sockets disabled; geometry export succeeded. The actual GLB has not been uploaded to GitHub and has not yet been visually inspected. The run printed NuGet vulnerability warnings for `SixLabors.ImageSharp 3.1.12` inherited from the user's external CUE4Parse-Conversion checkout; these warnings did not prevent restore, build, or export. No changes were made to that external dependency.
+
+
+## 35. First map-image extraction pass: inspect the main-world HLOD textures
+
+The existing `SilverPalace_MainMapProbe.txt` contains 99 `Texture2D` exports whose names follow `SP_OW_Main_HLOD1_256m_599m_L0_X..._Y..._Mobile_Texture_BaseColor`. Parsing the names yields 84 unique X/Y coordinate pairs. These are confirmed HLOD BaseColor texture exports, but they are not confirmed to be a top-down map or directly stitchable geographic tiles. No standalone full-map atlas has yet been confirmed.
+
+Added `tools/map_asset_inventory/chest_probe/MainMapTextureExport.csproj` and `MainMapTextureExport.cs` in commit `0f14ff768e879781f36552398abfddfbde3cc43e`. The helper pins its input to `Normal-1.0.0.31-001` and the installed PlayCover `global.utoc`, validates the existing 342-entry AES mapping file, loads `SP_OW_Main.umap`, selects only the named HLOD BaseColor `UTexture2D` exports, and writes PNGs plus a CSV manifest. It does not recurse through other content versions, touch `.33`, attach to the game, read the core, or modify the existing chest exporter.
+
+The source and project were fetched back from the exact commit and inspected. Relevant CUE4Parse APIs were checked against revision `a7e32148`: `DefaultFileProvider`, `SubmitKey`, `provider.Files.Values`, `LoadPackage(GameFile)`, `IoPackage.ExportMap`, `IPackage.GetExport(int)`, `ExportSession.Add(UObject)`, and `RunAsync(string, ExportOptions)`. No local build has been performed; the helper still requires the user's Mac run.
+
+Expected output folder: `~/SilverPalaceMapInventory/map_image_probe/hlod_textures`. The PNGs are for inspection only. Do not assume their X/Y names define a top-down geographic tile grid. If the exported images prove to be UV material atlases rather than map views, the next investigation should target the full-map UI widget/background or a proper top-down reconstruction source.
