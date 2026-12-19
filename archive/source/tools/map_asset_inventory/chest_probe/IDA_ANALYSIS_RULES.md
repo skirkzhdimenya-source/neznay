@@ -30,3 +30,7 @@ This is a required workflow rule for all Silver Palace IDA analysis scripts and 
 ## Scope of current map investigation
 
 The current naming pass covers the already traced USPMapStatus, USPMapSystem, Lua adapters, map-grid classes, MapTile metadata, and SPMapView/image-tile-view functions. The next source trace must continue searching for the runtime parameter application path from map-table data into USPMapStatus.
+
+## Repository layout gate
+
+Before every GitHub change, follow [REPOSITORY_RULES.md](../../../../docs/REPOSITORY_RULES.md). The root must contain only `j.txt` and `archive/`; all reports, ZIPs, scripts, binaries, and documentation belong under `archive/`. Read back the changed paths and verify the root listing after committing.

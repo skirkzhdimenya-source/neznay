@@ -1,0 +1,43 @@
+# Repository rules — neznay
+
+These rules are mandatory for every change to this repository, including uploads, reports, evidence archives, scripts, and documentation.
+
+## 1. Root layout is strict
+
+The repository root must contain exactly these two entries:
+
+- `j.txt`
+- `archive/`
+
+**`j.txt` is the only file allowed at the repository root.** The `archive/` directory is the only other root entry.
+
+Never create, upload, commit, or leave any report, ZIP, source file, README, temporary file, dataset, or other artifact directly in the root. Do not add any other root-level directories.
+
+## 2. Canonical locations
+
+Place all non-root project content under `archive/`:
+
+- Research and tool output reports: `archive/reports/` (use an existing topic subdirectory such as `probes/`, `ida/`, or `inventory/` where appropriate).
+- Evidence bundles and source-asset ZIPs: `archive/evidence/`.
+- Source code, scripts, and project tooling: their existing locations under `archive/source/`.
+- Extracted datasets and data files: `archive/data/`.
+- Documentation and workflow rules: `archive/docs/`.
+
+When preparing an upload instruction for the user, give the exact destination inside `archive/`; never tell them to upload a project artifact to the repository root.
+
+## 3. Mandatory GitHub workflow
+
+Before every repository change:
+
+1. Fetch the current `main` head and inspect the relevant paths. Do not rely on a remembered or stale commit SHA.
+2. Preserve existing project files and their history; move misplaced artifacts rather than deleting evidence.
+3. Commit every new or moved project artifact under its canonical `archive/` path.
+4. After the change, read back the changed files and verify the current `main` tree.
+5. Verify the root listing explicitly. It must contain exactly `j.txt` and `archive/`; `j.txt` must remain unchanged unless the user explicitly requests editing it.
+6. Verify that the recursive tree inspection is complete and not truncated. If GitHub truncates a recursive tree response, inspect the relevant subtrees separately rather than claiming the full tree was checked.
+
+A change is not complete until the root-layout check passes. If an upload or prior commit has left an artifact in the root, move it into the correct `archive/` directory before proceeding with the research task.
+
+## 4. Current investigation
+
+These repository-layout rules also apply to the Silver Palace reverse-engineering and map/HUD research. Keep IDA scripts and analysis outputs in their existing `archive/source/` and `archive/reports/` locations. Keep Lua bytecode bundles and other binary evidence in `archive/evidence/`.
