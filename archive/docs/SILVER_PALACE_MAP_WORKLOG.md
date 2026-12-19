@@ -1410,3 +1410,10 @@ The user confirmed the live arrow is almost correct but points backwards: it fac
 ### Next validation
 
 Rerun the same pinned launcher and confirm that the arrow now points in the character's facing direction while rotating. If it does, body-facing sprite calibration is complete; the remaining separate question is whether camera aim can diverge from body yaw.
+
+
+## 41. Pin launcher to the corrected 270-degree arrow calibration — 2026-12-19
+
+- The in-game feedback correction is committed in \`414796ca01335b152c7a7e8c1850f54febfaaa4d\` with \`arrowBaseOrientationOffsetDegrees = 270.0\`.
+- Updated \`run_live_map_hud.sh\` to fetch both Swift and C sources from that immutable commit. This is necessary because the launcher intentionally does not download from the moving \`main\` ref.
+- The user must download this revised launcher once from the current immutable launcher commit; after that, its pinned source revision will fetch the corrected sprite orientation.

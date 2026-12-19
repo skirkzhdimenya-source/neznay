@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-SOURCE_REV="3b90e060b8f7d73fc5083698f416df3e1688a7fb"
+SOURCE_REV="414796ca01335b152c7a7e8c1850f54febfaaa4d"
 RAW="https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/$SOURCE_REV/archive/source"
 DIR="$HOME/SilverPalaceHUD"
 JSON="/tmp/sp_live_position.json"
