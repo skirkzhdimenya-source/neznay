@@ -928,3 +928,31 @@ Source commit `5500602a856c008faaae46229e9640d74dcf4137` adds a targeted diagnos
 The helper exits before package loads and before PNG export. README instructions are in commit `19eae1bb71b7580cfb53b7c7556cecbc20eb302d`. The diagnostic checks the original CUE4Parse line is restored, applies the proven temporary header skip only for the run, then explicitly restores the source immediately after `dotnet run`; the EXIT trap is only an emergency fallback.
 
 Scope remains pinned to `Normal-1.0.0.31-001` plus installed PlayCover `global.utoc`; it reuses the 342-entry AES map without printing key bytes. No `.33` content is read or scanned. No new core dump, live process attachment, or memory modification is involved. No full map image or HLOD PNG export has been obtained.
+
+## Corrected main-map extraction setup — reproduce the known-good five-key provider — 2026-12-19
+
+The latest `j.txt` (blob `19b873d17b810d2a1e0164f0a1ae7d72a125b328`) was produced with all 342 AES mappings submitted. It reported 20 mounted VFS and only 45 indexed files. Its five `mapswpsp_ow_main` readers contained 17 base ExportBundleData chunk entries whose offset/length values were all zero; their OnDemand flag was false, and their opened UCAS stream lengths were 168,864–253,856 bytes. Cross-reader matching found no alternate nonzero copy of those exact chunk IDs among the readers registered in that run.
+
+**This does not prove that the local game install lacks the map data.** The 342-key run did not reproduce the provider state from the earlier successful `SilverPalace_MainMapProbe.txt`. That report records a much more specific setup:
+- exactly five AES GUID mappings were submitted;
+- each of the five key submissions mounted two VFS;
+- provider state was 10 mounted VFS, one unloaded VFS, and 23,241 indexed files;
+- `SP_OW_Main.umap` loaded successfully and exposed 54,797 exports.
+
+The five GUIDs from that successful run are:
+`3FEBD8A74EEA2F23693A25AC580E109F`,
+`9B33EAD742842A7192AC18ADAF5E8CE7`,
+`63563F404F7B05279A0FF283E7093E3B`,
+`DFF44F9B4A8BAC7CDCF9BD8667AD5578`,
+`827A20E9485DE60D67445CA98363F7F1`.
+These are GUID identifiers, not AES key values. The actual key material remains only in the user's local AES mapping file and is never printed or committed.
+
+The previous texture helper took the wrong branch: it submitted every key, mounted a different set of VFS, then attempted to load the generated World Partition cell chunks from the five map-split readers. The zero-length result belongs to that non-equivalent provider setup and must not be used to conclude the map bytes are missing.
+
+Corrected helper source commit: `67f98a8a27cab3a5ea81e747b56e1ee1c8be8ead`. It validates the existing 342-entry local map but submits only the five GUIDs above; then locates `SP_OW_Main.umap` through the indexed PackageId/path entries, reports matching HLOD BaseColor export names, and offers a diagnostic mode that skips PNG export. It no longer selects the 17 generated-cell chunks. The source was fetched back from the exact commit and checked for the five-key filter, main-map lookup, diagnostic mode, HLOD export path, and the .31-only content pin.
+
+Updated run instructions: `tools/map_asset_inventory/README.md`, commit `5f2fd509b5c661d5ff5fa6c0fd819c2f89696705`.
+
+Next action: run the README's `--package-diagnostic` command with the corrected source. Verify the provider is back near the previously observed 10 mounted VFS / 23,241 indexed files and that the main map package reports the expected export inventory before running PNG export. If the mount counts or file counts differ, investigate provider registration/key selection first; do not resume the 17 zero-length generated-cell path.
+
+All content access remains pinned to `Normal-1.0.0.31-001` plus the installed PlayCover `global.utoc`. The unused `.33` directory remains strictly excluded. No new core dump, live process attachment, memory modification, or permanent CUE4Parse patch was made. No full-map image has been extracted or visually confirmed yet.
