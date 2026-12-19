@@ -412,3 +412,29 @@ This diagnostic does not patch CUE4Parse. It should report the five-key mount co
 After the diagnostic confirms the package and HLOD list, run the same command without `--package-diagnostic` to export PNGs to `~/SilverPalaceMapInventory/map_image_probe/hlod_textures`. These HLOD textures still require visual inspection; they are not yet proven to form the in-game full-map image.
 
 Scope remains pinned to `Normal-1.0.0.31-001` plus the installed PlayCover `global.utoc`. The local 342-entry mapping file is only the source from which the five already-proven GUID mappings are selected; the other 337 keys are not submitted. No `.33` content is read or scanned. No new core dump, live process attachment, or memory modification is involved.
+
+### Read-only audit of resource containers opened by the live game process
+
+Use `tools/map_asset_inventory/ProcessContainerAudit.sh` to inspect the running `SilverPalaceClient` process instead of guessing which `Normal-1.0.0.x` directory is active.
+
+The script:
+- resolves exactly one process named `SilverPalaceClient`, or accepts an explicit PID argument;
+- records the process identity and snapshots open `.utoc`, `.ucas`, `.pak`, and Paks-directory file handles with `lsof`;
+- checks the process VM map for file-backed references to those containers;
+- records a 20-second `fs_usage` filesystem trace filtered to the target PID, then extracts events whose paths reference IoStore/Pak resources;
+- takes a second `lsof` snapshot after tracing;
+- saves the report to `~/SilverPalaceMapInventory/process_audit/SilverPalace_ProcessResourceAudit.txt` and copies it to the clipboard.
+
+The audit is observational only: it does not read container contents, attach a debugger, read/write game memory, inject code, or change process state. It does not filter any content version. That is deliberate: the report must show whether the running process actually opens a path containing `.33` or any other version label. Seeing an open handle or filesystem event is evidence of access during the observation window; absence during a 20-second sample is not proof that the process never uses that container.
+
+Run with the game already open:
+
+```bash
+set -euo pipefail
+
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/045f978e121582db7e0b9b974867a050dc3b770e/tools/map_asset_inventory/ProcessContainerAudit.sh" -o ~/SilverPalaceMapInventory/ProcessContainerAudit.sh
+chmod +x ~/SilverPalaceMapInventory/ProcessContainerAudit.sh
+~/SilverPalaceMapInventory/ProcessContainerAudit.sh
+```
+
+The script requests administrator authorization for `fs_usage`. During the 20-second trace, leave Silver Palace running and open the in-game world map; this makes resource reads triggered by opening the map more likely to appear. The full raw trace is retained at `~/SilverPalaceMapInventory/process_audit/fs_usage_raw.txt`, and the filtered resource events at `~/SilverPalaceMapInventory/process_audit/fs_usage_resources.txt`. To observe for a different duration, set `DURATION=40` before the command (allowed range 5–120 seconds). If multiple matching processes are running, the script prints candidates and stops rather than silently auditing the wrong PID.
