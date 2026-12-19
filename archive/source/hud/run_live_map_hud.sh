@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-SOURCE_REV="dc56bb9d75fc46f17b52c5191deaa7f14aff8b77"
+SOURCE_REV="61be3759913c9b130f63343910246b7437d8d5c2"
 RAW="https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/$SOURCE_REV/archive/source"
 DIR="$HOME/SilverPalaceHUD"
 JSON="/tmp/sp_live_position.json"
@@ -63,12 +63,16 @@ if ! /usr/bin/grep -Fq 'transform.translateX(by: center.x, yBy: center.y)' Silve
    ! /usr/bin/grep -Fq 'panel.titlebarAppearsTransparent = true' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'panel.titlebarSeparatorStyle = .none' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'panel.toolbarStyle = .unified' SilverPalaceHUD.swift ||
-   ! /usr/bin/grep -Fq 'constant: titlebarInset + 10' SilverPalaceHUD.swift; then
+   ! /usr/bin/grep -Fq 'constant: titlebarInset + 10' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'mapView.bottomAnchor.constraint(equalTo: footer.topAnchor, constant: -7)' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'footer.bottomAnchor.constraint(equalTo: effect.bottomAnchor, constant: -10)' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'panel.minSize = NSSize(width: 360, height: 220)' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'panel.setContentSize(NSSize(width: contentWidth, height: mapHeight + 55))' SilverPalaceHUD.swift; then
     echo "ERROR: downloaded HUD source failed its version/content checks."
     exit 1
 fi
 
-if /usr/bin/grep -Eq 'WindowDragView|HUDWindow|drawOffscreenIndicator|edgeIndicatorFromOpacity|animationTimer|toggleZoomState|styleMask: \\[.borderless, .resizable\\]|effect[.]layer[?]?[.]cornerRadius|mapView[.]layer[?]?[.]cornerRadius' SilverPalaceHUD.swift; then
+if /usr/bin/grep -Eq 'WindowDragView|HUDWindow|drawOffscreenIndicator|edgeIndicatorFromOpacity|animationTimer|toggleZoomState|styleMask: \\[.borderless, .resizable\\]|effect[.]layer[?]?[.]cornerRadius|mapView[.]layer[?]?[.]cornerRadius|mapAspectConstraint|mapView[.]heightAnchor[.]constraint[(]equalTo: mapView[.]widthAnchor' SilverPalaceHUD.swift; then
     echo "ERROR: HUD source contains custom titlebar/edge indicator code or nested rounded-card styling."
     exit 1
 fi
