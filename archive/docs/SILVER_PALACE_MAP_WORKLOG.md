@@ -88,9 +88,9 @@ Previously saved probe findings:
 
 Previous image/tile work was incomplete: the PNG/tile collage shown earlier omitted areas that exist on the in-game map, and the in-game map extends beyond the assembled image. Do not treat that collage as a complete map and do not rebuild it blindly.
 
-## 5. SPMapView tile-placement trace already run — do not repeat
+## 5. One specific SPMapView tile-placement trace already run — do not repeat
 
-The user explicitly reported that the same-named tile-placement script had already been run at **13:13 on 2026-12-19**. The resulting trace was pasted into chat. Do not ask the user to run that same script again or imply it is a new probe.
+The user explicitly reported that `ida_spmapview_tile_placement_trace.py` had already been run at **13:13 on 2026-12-19**. That is one entry in a much longer map investigation, not the complete history of map work. The resulting trace was pasted into chat. Do not ask the user to run that same script again or imply it is a new probe. The full audit of earlier asset, Lua, table, Blueprint, and IDA work is recorded in sections 10–13 below.
 
 Existing script in GitHub:
 - `archive/source/tools/map_asset_inventory/chest_probe/ida_spmapview_tile_placement_trace.py`
@@ -147,6 +147,221 @@ Prepare a **new combined IDA script**, not a rerun of the prior tile-placement t
 6. Verify all names and comments were applied in the IDB and report collisions/skips. Write the new report to a unique `/tmp/` path and commit the script under `archive/source/tools/map_asset_inventory/chest_probe/`.
 
 After that, resume the map-background reconstruction and exact world-XY-to-map-pixel validation. Do not change the existing live position reader unless a concrete problem appears.
+
+## 10. Full historical map-work audit — not just the 13:13 script
+
+This section was reconstructed by auditing the current GitHub tree, all map-related source scripts and evidence/report files, and the 1,788-line `archive/docs/RESEARCH.md`. It records the broader workstream so that the 13:13 tile probe is never mistaken for the only work done.
+
+### 10.1 Main World package and HLOD texture investigation
+
+**Earlier successful package probe**
+- `archive/reports/probes/SilverPalace_MainMapProbe.txt` is a saved report from the earlier Main World package probe. It shows a successful load of `SP_OW_Main.umap` and 54,797 exports.
+- The package contains 99 HLOD `Texture2D` exports named like `SP_OW_Main_HLOD1_256m_599m_L0_X…_Y…_Mobile_Texture_BaseColor`, yielding 84 distinct X/Y pairs.
+- These are HLOD BaseColor textures for the 3D world. They were never proven to be a top-down map atlas or directly stitchable geographic tiles.
+
+**MainMapTextureExport.cs investigation**
+- The helper was created to export the HLOD textures and went through multiple local build and package-resolution fixes. Important failures already encountered:
+  - missing `IoPackage` namespaces (fixed by adding the CUE4Parse asset/IoStore namespaces);
+  - relying on `provider.Files` / Directory Index paths did not find the persistent map package;
+  - guessed package-name hashes did not match the real base ExportBundleData chunk IDs;
+  - package loading failed while CUE4Parse parsed the Silver Palace `ContainerHeader` because its `SoftPackageReferences` boolean was read from the wrong offset;
+  - a temporary local parser experiment moved the cursor to `Ar.Length - 4`, allowing the boolean read to pass but then failing with `IndexOutOfRangeException` during package loading.
+- The temporary CUE4Parse edit was explicitly restored (`CUE4PARSE_SOURCE_RESTORED`). Do not reuse the temporary header patch as a validated fix and do not claim that it proved the full ContainerHeader layout.
+- Later investigation found the map-split headers had a common extra tail after PackageRedirects: two int32 values, an array of uint64 values whose count matched the second int32, and a final int32 zero. The first int32 / array semantics remain unresolved. The earlier proposed boolean offset was explicitly rejected.
+- The extraction investigation also identified a real mismatch between older .31-only helper assumptions and the installed map-split reader paths observed by the live filesystem audit. Do not blindly rerun an old .31-only MainMapTextureExport configuration as if it were the confirmed active source.
+
+**Important conclusion**
+- The HLOD export path is not a map-background solution. The exported PNG set was visually checked by the user; the live map contains areas absent from every exported PNG and extends beyond the apparent PNG coverage.
+- Do not stitch the HLOD PNGs by their X/Y names and do not return to this route as though it were a complete map source.
+
+Chronology and detailed parser experiments are retained in `archive/docs/RESEARCH.md`, especially sections 35 and the Main World ContainerHeader diagnostics through section 39.
+
+### 10.2 Live container audit and installed-client asset discovery
+
+**Live process/container audit**
+- The project already performed a point-in-time `lsof` / `vmmap` / `fs_usage` audit of the running game on 2026-12-19. It observed active Main World split-container reads and identified the relevant `mapswpsp_ow_main` container family.
+- Do not repeat the process audit merely to rediscover those files. It is not a complete historical record of every asset ever loaded, but it is adequate as the prior evidence for selecting the relevant container family.
+- The earlier successful MainMapProbe and later UI asset probes used different provider/mount configurations. Do not assume mount counts or package-index counts are interchangeable between reports.
+
+**MapUiResourceInventory.cs**
+- The script is present at `archive/source/tools/map_asset_inventory/chest_probe/MapUiResourceInventory.cs`.
+- Its report is preserved at `archive/reports/inventory/MapUiResourceInventory.txt`, generated 2026-12-19 09:24:28 +01:00.
+- The first run exposed an important AES distinction: the 342 named GUID:key mappings do not match a zero-GUID IoStore reader. The embedded 32-byte Default key at Mach-O VA `0x10A8249F8` was separately validated with `IoStoreReader.TestAesKey` against the exact PlayCover Extern UTOC, then submitted using the zero GUID. Do not try to brute-force the named 342 mappings against zero-GUID archives or repeat this key-discovery work.
+- The revised inventory reported successful zero-GUID mounting, 17 mounted VFS readers, 200,959 indexed files, and 320 packages loaded with zero package-load errors in its expanded pass. It discovered the MapUI / UIJSON / TableData asset families described below.
+
+**MapWorldAssetsExport.cs**
+- The script is present at `archive/source/tools/map_asset_inventory/chest_probe/MapWorldAssetsExport.cs`.
+- The successful expanded installed-client export is recorded in `archive/docs/RESEARCH.md` section 39 (generated 2026-12-19 09:56:22 +01:00).
+- Verified output: 18 source containers registered, 17 mounted, 200,959 indexed files; 237 Texture2D objects found and all 237 PNG exports succeeded; two DataTables and one other object serialized; no package-load errors.
+- The report discovered 24 non-mask `SP_WP_*` textures, 29 `SP_WP_Mask_*` textures, two 3840×1920 boundary-line textures, and other UI/landscape/horse-map candidates.
+- This successful export proves the assets exist and can be decoded. It does not prove which are referenced by the active BigMap widget or whether the tile family covers the entire current world map.
+
+**MapUiConfigExport.cs**
+- The source is present at `archive/source/tools/map_asset_inventory/chest_probe/MapUiConfigExport.cs`.
+- A user-run report recorded 74 selected UI JSON records exported with no errors. The first asset-name scan found zero literal matches, but the scan was incomplete because it omitted the separate `UI/Common/Atlas/Icon/BigMap/` family.
+- Another issue: `UMG_BigMap_Panel_New.json` exists in three source containers (PlayCover UIJSON and BaseSpecial 1.0.0.10 / 1.0.0.20). The earlier exporter could overwrite the same output path with different source variants. The helper was corrected to keep source-container-specific directories and hashes. Do not treat the earlier ambiguous single output copy as proof of the active widget configuration.
+- A zero literal-name search in the old scan does not prove that the widget has no image references. Resource IDs, atlas metadata, data tables, and runtime selection may be indirect.
+
+**MapUiScriptContainerProbe.cs**
+- The source is present at `archive/source/tools/map_asset_inventory/chest_probe/MapUiScriptContainerProbe.cs`.
+- Its user-run report is preserved as `archive/reports/probes/MapUiScriptContainerProbe_Report.txt`, generated 2026-12-19 14:23:22 +01:00.
+- The run inspected Project PAK, LogicRes UTOC, Extern UTOC, ScriptRelease PAK, UIJSON PAK, and TableData PAK. It reported zero-GUID Default-key validation PASS; 7,550 script-like files and 20,101 text/config files scanned; 71 files with target content; 7,340 files saved; no read errors.
+- The report found the `SPMinimapExtensions.uplugin`, relevant MiniMap icon/sprite assets, `SP_WP_1002`, `SP_WP_1023`, `T_BaseMap_Transparent`, and map-related TableData including `c_maptable.data`, `c_maptile_sp.data`, and `c_minimapconfigtable.data`.
+- The supporting archive `archive/evidence/ui_map_script_container_probe_upstream_7d38ec3.zip` contains 7,341 entries, including the WorldRegion and map UI Lua module family.
+
+### 10.3 Current large-map UI and image candidate families
+
+Installed-client UIJSON index findings:
+- Large-map widget family: `SilverPalace/Content/UI/JSONContent/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/`.
+- Important candidates include `UMG_BigMap.json`, `UMG_BigMap_Panel.json`, `UMG_BigMap_Panel_New.json`, and `UMG_BigMap_Mask.json`.
+- The distinct `SubModule_MapUI` family includes `UMG_MapView.json` and `UMG_MapSpline.json`.
+- Mini-map families also exist under `SM_BW_SmallMap` and `SM_BW_SmallMap_2K`.
+- Exact widget/texture references for the active open-world BigMap are not yet proven.
+
+Candidate image families and their current status:
+- `MapUI/CBT2_Map/SP_WP_1000`–`1005`, `1020`–`1025`, `1040`–`1045`, `1060`–`1065`: 24 base texture candidates, each 768×768. Their suffix pattern looks like a grid but does not prove row/column order or full coverage.
+- `MapUI/CBT2_Map/Mask/SP_WP_Mask_*`: 29 mask candidates, also 768×768. Keep masks separate from base textures.
+- `SP_WP_Block_Boundary_Line` and `SP_WP_Sub_Regions_Boundary_Line`: 3840×1920; strongest full-footprint overlay candidates, not proven terrain/base map images.
+- `Img_BigMap_Bg_*`: UI image family with varying dimensions. `Img_BigMap_Bg_32` is 700×972; this alone does not establish a world map.
+- `T_HorseMap_06/07/08/10`: 1536×820 region/horse-racing UI candidates; keep separate from the open-world map unless the active BigMap widget references them.
+- `T_SatMap_D` (128×128), `T_BaseMap_Transparent` (96×96), and `T_NewLandscapeWeight_Mask` (1024×1024) are not established as the complete map background.
+- Third-party CBT2 map sites are not evidence of which image the currently installed live client renders. The folder name `CBT2_Map` alone does not prove these assets are unused or current.
+
+**Non-negotiable image status:** no complete current V1.0 open-world map background has been identified. No active BigMap widget-to-base-texture reference has yet been confirmed. The user already visually checked the previously exported PNG set and confirmed that the in-game map extends beyond it; do not ask for that visual check again.
+
+### 10.4 TableData, Lua, and region/config investigations already completed
+
+Existing probe artifacts:
+- `archive/reports/probes/SilverPalace_Map_UI_TableData_Blueprint_Trace.txt` — generated 2026-12-19 12:26:03 +01:00. It covered the 18 selected sources, 87,401 TableData files and 35,808 Extern files; reported 60 focused widget packages found/loaded and 4,617 widget exports enumerated. Widget DataTables serialized by that particular probe: zero. It saved 15,845 candidate files. Do not confuse those zero DataTable serializations with the later dedicated MapWorldAssetsExport DataTable serialization.
+- `archive/reports/probes/MapUiLua_Runtime_MapConfig_Trace_20261219.md` — `UMG_MapView_Bind.InitMap(MapID, MapType, MapConfig)` obtains MapSystem/Cpp status, reads `MapImageOriginSize`, `TileSize`, and `MapImagePath`, calls `SPMapView:SetTileSize` and `SetMapSize`, and sizes the map frame/canvas. The binder's `WorldPosToMapLocation` calls `CppMapStatus:WorldPosToMapLocation(WorldPos.X, WorldPos.Y)`.
+- `archive/reports/probes/MapUiLua_MiniMap_WorldID_Trace_20261219.md` — MiniMap OnInitialize calls `WorldRegion:GetCurrentWorldID()`, stores it, and creates `MapViewMgr(WorldID, MapType.MiniMap, MapView)`.
+- `archive/reports/probes/MapUiLua_WorldRegion_CurrentWorldID_Trace_20261219.md` — WorldID is derived from EnterMapCore's current MapID; in a Sewer it uses SewerMapID, otherwise LogicMapID; WorldID is `floor(MapID / 1,000,000,000)`.
+- `archive/reports/probes/MapUiLua_C_WorldData_Decode_20261219.md` — decoded C_WorldData rows map groups of WorldIDs to MapCfgID 1 or 2; active live MapID/MapCfgID remains unknown.
+- The Lua source archive and these reports establish the broad config flow, not the exact active BigMap caller argument chain and not the player-marker update callback.
+
+Structured tables/data found but parked outside the current acceptance criteria:
+- `DT_POITaskRegion`: 324 task/activity-region geometry rows with explicit MapID and XYZ vertices. Useful later for overlays; not the map background.
+- `DT_WorldSubRegionDataTable`: 21 rows, 610 XY rectangles, all rectangle endpoint Z values zero, plus per-row origin and metadata. The system Data Asset references this table. It is coarse region/brush geometry, not an image.
+- `DT_TaskGuideLine`: eight spline records linked from `DA_TaskGuideLineConfig`; route geometry, not map art.
+- `DT_ResetPoint`: 185 reset/death-volume/point records; not a player-facing marker catalogue.
+- WorldRegion / WorldSubRegion native traces establish various region/query paths, but the current live MapID and its pixel/background relationship remain unresolved. This direction was over-explored relative to the actual acceptance goal; do not resume it unless a concrete map-background or coordinate-transform dependency appears.
+
+### 10.5 Native SPMapView / USPMapStatus IDA work already done
+
+Raw/analysed native reports currently in the repository:
+- `archive/reports/ida/SilverPalace_SPMapView_Native_Trace.txt` — raw native registration/string/xref trace.
+- `archive/reports/ida/SilverPalace_SPMapView_Config_Application_Trace.txt` — raw, very large scan of USPMapStatus field-offset references and candidate config application paths (1,040,837 functions / 40,178,172 instructions scanned; 79 functions dumped). It ranks candidates but did not prove the complete parameter-application path.
+- `archive/reports/ida/SilverPalace_SPMapView_Parameters_Trace_Analysis.md` — analysed findings from the user's parameter/caller report. The raw original parameter trace is not currently present in `archive/reports/ida/`; do not pretend the analysis file is the raw report.
+- `archive/reports/ida/SilverPalace_WorldRegion_QueryMapIDByWorldPosition_Trace.txt` and `..._Impl_Trace.txt` — raw region-query reports, now parked unless required.
+- WorldSubRegion asset-load and query analyses exist as `_Analysis.md` files, but their raw user-pasted traces are not present in the current report tree.
+
+Confirmed `USPMapStatus` work:
+- Native reflected layout and setters establish the field offsets recorded in section 3 of this worklog.
+- Native coordinate methods establish the World XY → normalized map position and map pixel formula recorded in section 3.
+- Global bias `0x10D45AEF0` is initialized to doubles (0.5, 0.5) by `InitFunc_73225`; raw BSS bytes are not runtime NaNs.
+- Lua `USPMapStatus_Lua_*` wrappers only parse Lua arguments and call native methods. They do not prove which UI marker callback updates the player marker.
+
+Confirmed `SPMapView` tile path from the user's tile-placement trace:
+- Initial setup path at `0x106B82CB4` calls SetTileSize, SetTotalSize, iterates configured MapTile entries and calls AddTile.
+- `0x10615BE24` is another observed AddTile caller taking two integer iterator coordinates.
+- `0x106B8373C` is the native AddTile handler; it multiplies the supplied tile coordinates by configured tile-size components, creates/obtains a tile widget, and applies its geometry.
+- `0x104618848` constructs/initializes the tile image/widget object and wrapper; exact class/semantic details are not fully established.
+- `0x1041EDA14` is only a thin wrapper to `0x1041E5EB8`. It is not yet proven to be the final SetPosition/SetSize implementation.
+- `0x1041E5EB8` is the next concrete function to inspect.
+- `0x106BB96BC` is a hash-based lookup/insert helper from the observed use; its precise cache/queue meaning is not proven.
+- The tile-placement trace has been pasted in chat and analysed, but its full raw text is not currently present as a standalone report in the repository. This is an archive gap; the script itself is present at `archive/source/tools/map_asset_inventory/chest_probe/ida_spmapview_tile_placement_trace.py`.
+
+### 10.6 Player-position source investigation is adjacent and already working
+
+- Raw reports `archive/reports/ida/SilverPalace_IDA_PlayerController1.txt` and `SilverPalace_IDA_RootComponent6.txt` contain earlier player-controller/root-component investigations.
+- The live position reader `archive/source/hud/sp_live_position_reader.c` and Swift HUD `archive/source/hud/SilverPalaceHUD.swift` already provide X/Y/Z at roughly 200 ms refresh and were reported working.
+- Treat that as a solved/working adjacent component. Do not restart PlayerController/RootComponent exploration or rewrite the reader unless a concrete position-data defect blocks the map marker.
+
+## 11. Map-related script and report inventory — execution status must be evidence-based
+
+Important distinction: a source script existing in GitHub does not prove that it was run; a matching saved report is stronger execution evidence. Where no output report exists in the repository, mark the run status **unverified from the current archive** rather than claiming either that it ran or that it did not run.
+
+### 11.1 Asset / extraction / Lua scripts
+
+| Script | Existing output/evidence | Status from current archive |
+|---|---|---|
+| `MainMapTextureExport.cs` | `SilverPalace_MainMapProbe.txt` plus detailed chronology in `RESEARCH.md` §§35–39 | Several user-run builds/diagnostics confirmed; HLOD route established as incomplete/not the final map |
+| `MapUiResourceInventory.cs` | `reports/inventory/MapUiResourceInventory.txt` | User-run report saved; first and corrected Default-key passes documented |
+| `MapWorldAssetsExport.cs` | `RESEARCH.md` §39 and map image/table results | Successful user-run expanded export documented: 237/237 PNGs |
+| `MapUiConfigExport.cs` | `RESEARCH.md` §§37–38 | User-run 74-JSON export documented; first scan incomplete; source-aware duplicate-container correction made |
+| `MapUiScriptContainerProbe.cs` | `reports/probes/MapUiScriptContainerProbe_Report.txt`, `evidence/ui_map_script_container_probe_upstream_7d38ec3.zip` | User-run report and supporting ZIP saved |
+| `MapWidgetBlueprintExport.cs` | `evidence/SP_MapWidget_Blueprints.zip` | Evidence bundle exists; individual local command/run transcript is not indexed as a separate report here |
+| `MapLuaModuleExport.cs` | `evidence/map_lua_priority.zip` and Lua probe reports | Extracted Lua bundle/evidence exists; do not re-extract blindly |
+| `MapUIDataSearch.cs` | Source exists | No matching output report found in the current archive; run status unverified |
+| `MapUIParameterAssetTrace.cs` | Source exists | No matching output report found in the current archive; run status unverified |
+| `MapUiResourceInventory.csproj`, `MapUiConfigExport.csproj`, `MapWorldAssetsExport.csproj`, and other project files | Source projects exist | Build/run status depends on the corresponding report above; project-file presence alone is not run evidence |
+
+### 11.2 IDA scripts
+
+| Script | Expected report path | Matching archived report? | Current status |
+|---|---|---:|---|
+| `ida_spmap_consolidated_rename_and_source_trace.py` | `/tmp/SilverPalace_Map_Rename_and_Source_Trace.txt` | No | Rename manifest exists in source; actual application in the current IDB is not verified from an archived result |
+| `ida_spmap_property_descriptor_trace.py` | `/tmp/SilverPalace_SPMap_Property_Descriptor_Trace.txt` | No | Script exists; execution/result not verifiable from archive |
+| `ida_spmapstatus_lua_registration_trace.py` | `/tmp/SilverPalace_SPMapStatus_Lua_Registration_Trace.txt` | No | Script exists; execution/result not verifiable from archive |
+| `ida_spmapstatus_parameter_source_trace.py` | `/tmp/SilverPalace_SPMapStatus_Parameter_Source_Trace.txt` | No | Script exists; execution/result not verifiable from archive |
+| `ida_spmapstatus_reflection_dataflow_trace.py` | `/tmp/SilverPalace_SPMapStatus_Reflection_Dataflow_Trace.txt` | No | Script exists; execution/result not verifiable from archive |
+| `ida_spmapstatus_reflection_maptile_trace.py` | `/tmp/SilverPalace_SPMapStatus_Reflection_MapTile_Trace.txt` | No | Script exists; execution/result not verifiable from archive |
+| `ida_spmapsystem_lifecycle_trace.py` | `/tmp/SilverPalace_SPMapSystem_Lifecycle_Trace.txt` | No | Script exists; execution/result not verifiable from archive |
+| `ida_spmapsystem_lua_factory_trace.py` | `/tmp/SilverPalace_SPMapSystem_Lua_Factory_Trace.txt` | No | Script exists; execution/result not verifiable from archive |
+| `ida_spmapview_coordinate_methods.py` | `/tmp/SilverPalace_SPMapView_Coordinate_Methods.txt` | No | Script exists; execution/result not verifiable from archive |
+| `ida_spmapview_native_trace.py` | `/tmp/SilverPalace_SPMapView_Native_Trace.txt` | Yes | User-run raw report saved |
+| `ida_spmapview_parameter_trace.py` | `/tmp/SilverPalace_SPMapView_Parameters_Trace.txt` | Analysis only | User report analysed; raw trace not archived verbatim |
+| `ida_spmapview_config_application_trace.py` | `/tmp/SilverPalace_SPMapView_Config_Application_Trace.txt` | Yes | User-run raw report saved |
+| `ida_spmapview_size_binding_trace.py` | `/tmp/SilverPalace_SPMapView_Size_Binding_Trace.txt` | No | Script exists; execution/result not verifiable from archive |
+| `ida_spmapview_tile_placement_trace.py` | `/tmp/SilverPalace_SPMapView_Tile_Placement_Trace.txt` | No | User explicitly confirmed the script ran at 13:13; trace pasted in chat; raw report not archived verbatim |
+| `ida_worldregion_asset_load_trace.py` | `/tmp/SilverPalace_WorldSubRegion_Asset_Load_Trace.txt` | Analysis only | Analysed result exists; raw trace not archived verbatim |
+| `ida_worldregion_query_mapid_trace.py` | `/tmp/SilverPalace_WorldRegion_QueryMapIDByWorldPosition_Trace.txt` | Yes | User-run raw report saved |
+| `ida_worldregion_query_mapid_impl_trace.py` | `/tmp/SilverPalace_WorldRegion_QueryMapIDByWorldPosition_Impl_Trace.txt` | Yes | User-run raw report saved |
+| `ida_worldregion_query_record_layout_trace.py` | `/tmp/SilverPalace_WorldRegion_QueryRecord_Layout_Trace.txt` | No | Script exists; execution/result not verifiable from archive |
+| `ida_worldregion_region_api_trace.py` | Output path to be checked in script | No matching report found | Script exists; execution/result not verifiable from archive |
+
+Do not interpret the rows marked “not verifiable” as a request to rerun them. They are archive/index gaps. First use the existing worklog, scripts, manifest, and later reports; only request a genuinely new probe when a specific unresolved fact requires it.
+
+## 12. Errors, false leads, and decisions to carry forward
+
+1. **The 13:13 tile-placement trace is not the whole map investigation.** It is one recent native tile-path probe among the extraction, UIJSON, Lua, TableData, USPMapStatus, and SPMapView work listed above.
+2. **HLOD BaseColor PNGs are not the current complete map.** User visually verified missing in-game areas and map coverage beyond the exports. Do not repeat that visual check or stitch the HLOD set.
+3. **Do not infer map tiles from numeric suffixes alone.** The 24 `SP_WP_*` IDs and 29 masks need visual and reference-based spatial proof.
+4. **Do not assume CBT2 means stale or active.** The folder name is provenance evidence only; current widget references determine actual usage.
+5. **Do not use third-party map websites to decide the installed client's active background.** Use current-client widget/config/resource references and the user's actual in-game map comparison.
+6. **Do not lose source-container identity for BigMap JSON.** `UMG_BigMap_Panel_New.json` existed in three containers; source-aware export was added to avoid silent overwrites.
+7. **Do not treat zero literal sprite-name matches as proof of no reference.** The first search omitted `UI/Common/Atlas/Icon/BigMap/` and did not cover indirect resource IDs/atlas metadata.
+8. **Do not repeat the 342 named AES key submission against zero-GUID readers.** The separately validated embedded Default key path has already been established.
+9. **Do not revive the temporary CUE4Parse ContainerHeader cursor patch.** It was a diagnostic experiment, later failed at package load, and was restored.
+10. **Do not conflate DataTable serialization counts across tools.** MapUI widget probe serialized zero DataTables in its widget-focused scope; the later MapWorldAssetsExport successfully serialized `DT_POITaskRegion` and `DT_WorldSubRegionDataTable`.
+11. **Do not equate WorldSubRegion geometry, POI/task geometries, ResetPoints, or TaskGuideLine splines with the map background.** They are possible later overlay/config evidence, not the raster base.
+12. **Do not equate Lua argument adapters with player-marker updates.** The marker's actual runtime update callback is still unresolved.
+13. **Do not claim a rename script changed the IDB just because the script is in GitHub.** The consolidated rename/apply output must verify actual names/comments in IDA.
+14. **Do not call `0x1041EDA14` the final geometry setter without inspecting `0x1041E5EB8`.** The former is a wrapper, and the latter is the concrete next native function.
+15. **Do not assume `0x106BB96BC` is a map queue from its former descriptive label.** It shows hash-based lookup/insert behavior; semantic role remains open.
+16. **Do not revisit PlayerController/RootComponent source discovery unless live XYZ reading breaks.** The existing Swift HUD and reader work.
+
+## 13. Current state after the full history audit
+
+The actual target still has two major unresolved outputs:
+
+**A. Complete correct background**
+- Strong candidate resources exist: `SP_WP_*` base textures, masks, boundary-line overlays, and BigMap UI asset families.
+- The exact active `UMG_BigMap` source variant and its background/texture/resource composition are not proven.
+- The earlier exported PNG set is incomplete; no complete live map image is confirmed.
+
+**B. Exact runtime map transform and marker path**
+- The native world-XY-to-map-pixel formula and USPMapStatus field layout are confirmed.
+- The map configuration values that populate the fields for the active BigMap are not fully traced.
+- The AddTile construction/placement chain is partly understood, but widget geometry helper `0x1041E5EB8` remains to inspect.
+- The player marker's actual Lua/Blueprint/native update chain is not proven. The existing live XYZ source is working, so only the marker mapping/update path needs new work.
+
+### Next work sequence
+
+1. **Next IDA run should be a combined, new script.** It must import/apply the full existing rename manifest and comments, verify names/comments, and then inspect `0x1041E5EB8` plus the type/registration evidence needed for `0x104618848`, `0x10615BE24`, and `0x106BB96BC`. Do not rerun `ida_spmapview_tile_placement_trace.py`.
+2. In parallel after that native helper is understood, follow the source-aware active BigMap JSON/widget references to determine the exact active background texture/material/layer set. Reuse the already exported source-specific JSON and textures; do not re-export the same broad containers.
+3. Use the existing tile/config geometry and USPMapStatus formulas to derive the tile coordinate layout and complete background composition.
+4. Only then validate the live player's X/Y against the map pixels and connect the existing X/Y/Z reader to a marker. Do not rewrite the reader or HUD.
 
 ## 9. Update protocol for this worklog
 
