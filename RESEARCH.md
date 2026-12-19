@@ -1057,7 +1057,7 @@ Updated `tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs` in commi
 - prints each selected UTOC/UCAS size and each registered IoStore reader's name, path, read order and package-index count;
 - retains `--package-diagnostic` to enumerate and attempt loading indexed `SP_OW_Main.umap` candidates and report HLOD BaseColor export names, without exporting PNGs.
 
-Post-write GitHub fetch confirmed all eight explicit filenames, the global registration, the exact registration loop, sibling UCAS checks, reader reporting, and the diagnostic/no-PNG branch. **The source has not yet been built or run on the Mac.** The next step is to download this exact source and run `--package-diagnostic`; do not run the PNG export until the new mount/index/package output is reviewed.
+Post-write GitHub fetch confirmed all eight explicit filenames, the global registration, the exact registration loop, sibling UCAS checks, reader reporting, and the diagnostic/no-PNG branch. At the time this note was first written, the new provider configuration had not yet been built or run. That status was superseded by the later successful user-run diagnostic and HLOD PNG export documented in the section “HLOD texture export is not the world map” below.
 
 README instructions were replaced with the live-selected eight-container configuration in commit `8c48fcbe2d601e95ba762692a2390f01e503b603`. Current source is not equivalent to the previous one-directory helper; prior VFS/file counts are historical only and should not be imposed as expected results on this new provider.
 
