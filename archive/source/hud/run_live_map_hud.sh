@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-SOURCE_REV="9ae7a6d0a0cf4ce189f8a692a5ccfab2d6cbef56"
+SOURCE_REV="06de28604fe519bf8a3f7020e93b487fd5d763b7"
 RAW="https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/$SOURCE_REV/archive/source"
 DIR="$HOME/SilverPalaceHUD"
 JSON="/tmp/sp_live_position.json"
@@ -52,12 +52,20 @@ if ! /usr/bin/grep -Fq 'transform.translateX(by: center.x, yBy: center.y)' Silve
    ! /usr/bin/grep -Fq 'arrowBaseOrientationOffsetDegrees = 270.0' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'applicationShouldTerminateAfterLastWindowClosed' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'override func scrollWheel(with event: NSEvent)' SilverPalaceHUD.swift ||
-   ! /usr/bin/grep -Fq 'styleMask: [.titled, .closable, .miniaturizable, .resizable]' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'styleMask: [.borderless, .resizable]' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'panel.isMovableByWindowBackground = false' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'override func mouseDragged(with event: NSEvent)' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'mapFocusPoint.x -= deltaX / imageWidth' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'let markerSize = CGFloat(max(21.0, 23.0 / pow(Double(zoomScale), 0.045)))' SilverPalaceHUD.swift ||
-   ! /usr/bin/grep -Fq '@objc private func centerOnPlayer()' SilverPalaceHUD.swift; then
+   ! /usr/bin/grep -Fq '@objc private func centerOnPlayer()' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'override var canBecomeKey: Bool { true }' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'override var mouseDownCanMoveWindow: Bool { true }' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'func drawOffscreenIndicator(toward target: CGPoint)' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'let shouldShow = !bounds.contains(target)' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'let pulse = (now.truncatingRemainder(dividingBy: 2.0)) / 2.0' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'updateMapAspect(width: CGFloat(pixelWidth), height: CGFloat(pixelHeight))' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'animationTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 30.0' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq '@objc private func toggleZoomState()' SilverPalaceHUD.swift; then
     echo "ERROR: downloaded HUD source failed its version/content checks."
     exit 1
 fi
