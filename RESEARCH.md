@@ -851,3 +851,33 @@ The shell test reported `CUE4PARSE_SOURCE_RESTORED`; the local parser source was
 Added a focused `--package-diagnostic` mode to `MainMapTextureExport.cs` in commit `9883d95590909f6e25cc3a4be293ff733d5977f4`. It reports the parsed container-header array counts and soft-reference fields for the five map-split readers, then attempts exactly one candidate package load and prints `Exception.ToString()` to expose the full stack trace. It exits before HLOD inspection or PNG export. Source fetched back from that commit and checked for the diagnostic flag, full stack trace, and the unchanged .31 content pin.
 
 Next step: run the README's guarded temporary test command and inspect `PACKAGE_DIAGNOSTIC_HEADER`, `PACKAGE_DIAGNOSTIC_TARGET`, and the block between `PACKAGE_DIAGNOSTIC_EXCEPTION_BEGIN/END`. Only the stack trace should determine the next parser change. The active content source remains `Normal-1.0.0.31-001`; `.33` remains excluded.
+
+
+## Silver Palace main-world ContainerHeader extension trace — 2026-12-19
+
+This investigation remains focused on obtaining the actual full-world map image. The HLOD BaseColor textures are still only candidate assets; no full map image or PNG export has been obtained.
+
+The five mounted `mapswpsp_ow_main` readers contain 17 base `ExportBundleData` package chunks, distributed 5, 3, 1, 3, and 5. Their decoded version-4 ContainerHeader chunks were manually traced through the standard fields: fixed header, base package/store-entry arrays, optional segment arrays, name map, localized package table, and redirects.
+
+The earlier hypothesis that the soft-reference boolean lived at `beforeSilverAdjustment - 4` was incorrect. That position is the zero-count `PackageRedirects` array's count field. The temporary test that set `Ar.Position = Ar.Length - 4` simply jumped to the final four zero bytes and bypassed the intervening data; it did not identify or parse the extension.
+
+The bytes immediately after the standard redirect table show a repeated extension layout:
+- one 32-bit prefix value (observed values 10, 11, 8, 8, 8; semantics not identified);
+- one 32-bit count;
+- exactly that many 64-bit values;
+- a final 32-bit zero.
+
+The count is 5, 3, 1, 3, and 5 respectively, exactly matching each reader's number of base `ExportBundleData` TOC entries. Each 64-bit value in the extension exactly matches one of that reader's `ExportBundleData` `ChunkId` values. This strongly indicates the variable-length region is an additional Silver Palace export-bundle chunk-ID table. Do not assign meaning to the first 32-bit prefix value yet.
+
+CUE4Parse's current Silver Palace special case skips only 8 bytes after the redirect table, then reads a boolean. That cursor lands at the first 64-bit chunk ID rather than the trailing zero, explaining the invalid boolean values. A format-aware diagnostic patch for version 4 is therefore to skip the first 32-bit prefix, read the 32-bit chunk count, skip `count * 8` bytes, and then let the existing parser read the trailing boolean. This is diagnostic only; the upstream CUE4Parse source must not be changed permanently until validation.
+
+The temporary EOF-4 bypass allowed the parser to proceed, but all 17 package candidates then failed with `IndexOutOfRangeException`. The output captured in `j.txt` only printed exception type and message, not a stack trace, so it does not identify whether the next failure is in Zen package summary parsing, store-entry lookup, or another CUE4Parse method. The local CUE4Parse source was restored automatically at the end of that run.
+
+The next helper revision now emits:
+- the extension prefix, count, 64-bit chunk IDs, and computed trailing-flag offset;
+- parsed ContainerHeader array lengths and soft-reference fields for the five readers;
+- the full exception stack from loading only the first map-cell package candidate.
+
+The helper and run instructions are documented in `tools/map_asset_inventory/README.md`. Source commit: `3d1be976f496465314fc92209746ca9952209de3`. README commit: `8b5a7dc359561a3fc5c44106f16e3fd63e6597f2`.
+
+Scope remains pinned to `Normal-1.0.0.31-001` plus the installed PlayCover `global.utoc`; the existing 342-entry AES mapping file is reused without printing its key values. No `.33` content is read or scanned. No new core dump, live process attachment, or memory modification is involved. No HLOD texture extraction or full-map claim is made by this diagnostic.
