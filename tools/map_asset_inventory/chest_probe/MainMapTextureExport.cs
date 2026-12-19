@@ -490,8 +490,8 @@ try
         foreach (var candidate in packageCandidates.OrderBy(item => item.Reader.Name, StringComparer.OrdinalIgnoreCase)
                      .ThenBy(item => item.TocIndex))
         {
-            var chunk = candidate.Reader.TocResource.ChunkIds[candidate.TocIndex];
-            var offsetLength = candidate.Reader.TocResource.ChunkOffsetLengths[candidate.TocIndex];
+            var chunk = candidate.Reader.TocResource.ChunkIds[checked((int)candidate.TocIndex)];
+            var offsetLength = candidate.Reader.TocResource.ChunkOffsetLengths[checked((int)candidate.TocIndex)];
             Console.WriteLine(
                 "PACKAGE_DIAGNOSTIC_MAP_CHUNK: " + candidate.Reader.Name +
                 " | packageId=0x" + candidate.PackageId.id.ToString("X16") +
