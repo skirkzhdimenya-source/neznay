@@ -31,6 +31,7 @@ var aesFile = args.Length > 0 ? Path.GetFullPath(args[0]) : "/tmp/SilverPalace_A
 var outputRoot = args.Length > 1
     ? Path.GetFullPath(args[1])
     : Path.Combine(home, "SilverPalaceMapInventory", "map_image_probe", "ui_map_resources_expanded");
+var miniMapMarkerOnly = args.Any(value => value.Equals("--minimap-marker-only", StringComparison.OrdinalIgnoreCase));
 
 RequireDirectory(pakRoot, "PersistentDownloadDir Paks root");
 RequireDirectory(playCoverPakRoot, "PlayCover Paks root");
@@ -158,6 +159,7 @@ Add(report, "VFS mounted by zero-GUID Default key: " + mountedByDefaultKey);
 Add(report, "Mounted VFS: " + mountedReaders.Length);
 Add(report, "Unloaded VFS: " + unloadedReaders.Length);
 Add(report, "Indexed files: " + provider.Files.Count);
+Add(report, "MiniMap marker-only mode: " + miniMapMarkerOnly);
 Add(report, "");
 
 Add(report, "MOUNTED SOURCE STATUS");
@@ -187,6 +189,10 @@ foreach (var source in sources)
 
     var matches = reader.Files.Values
         .Where(file => targetPackagePattern.IsMatch(file.Path))
+        .Where(file => !miniMapMarkerOnly ||
+            file.Path.Contains("/MainModule_BigWorld/BW_SmallMap/MiniMap/", StringComparison.OrdinalIgnoreCase) ||
+            file.Path.Contains("/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/", StringComparison.OrdinalIgnoreCase) ||
+            file.Path.Contains("/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/", StringComparison.OrdinalIgnoreCase))
         .OrderBy(file => file.Path, StringComparer.OrdinalIgnoreCase)
         .ToArray();
 

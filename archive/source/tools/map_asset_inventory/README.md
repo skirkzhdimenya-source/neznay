@@ -698,3 +698,35 @@ python3 /tmp/VerifyCoreMapStatusCandidates.py
 ```
 
 The expected report is a strict list of candidates whose vtable address lies in a non-executable data segment of the embedded main image, whose actual core mapping is read-only/non-writable/non-executable, and whose initial vtable entries point into main-image executable code with executable core mappings. A configured map object additionally needs finite, positive image/world dimensions and a positive MapType. The user ran this verifier successfully against the existing core on 2026-12-19. It reported 4 strict UObject instances, 3 configured map objects, and rejected 24 loose candidates. The raw transcript is preserved at `archive/reports/probes/SilverPalace_Core_MapStatus_Candidate_Verification_20261219.txt`; the detailed interpretation is in `archive/docs/SILVER_PALACE_MAP_WORKLOG.md` §22.
+
+
+## Focused original MiniMap marker export
+
+The regular and 2K MiniMap sprite/widget assets are now included in the targeted asset exporter. Use `--minimap-marker-only` to avoid re-exporting the broad map texture collection:
+
+- `MapWorldAssetsExport.cs` targets only `UI/Common/Atlas/Sprites/MainModule_BigWorld/BW_SmallMap/MiniMap/` and the regular/2K `UMG_MiniMap_Icon` / `UMG_MiniMap_Pointer` packages.
+- `MapUiConfigExport.cs` exports only the regular/2K MiniMap UI JSON variants and compares their references against the original sprite/widget packages, including `img_map_*`.
+
+Run from the existing `~/SilverPalaceMapInventory/chest_probe` directory, which already uses the CUE4Parse checkout at `~/SilverPalaceMapInventory/CUE4Parse`:
+
+~~~bash
+set -euo pipefail
+
+cd ~/SilverPalaceMapInventory/chest_probe
+
+REV="8faf5c2742ef339be8b4547d0c513569cdbce0d1"
+
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/$REV/archive/source/tools/map_asset_inventory/chest_probe/MapUiConfigExport.cs" -o MapUiConfigExport.cs
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/$REV/archive/source/tools/map_asset_inventory/chest_probe/MapWorldAssetsExport.cs" -o MapWorldAssetsExport.cs
+
+dotnet run -v:q --project MapUiConfigExport.csproj -- /tmp/SilverPalace_AES_Key_All342.txt ~/SilverPalaceMapInventory/map_image_probe/minimap_marker_configs --minimap-marker-only
+dotnet run -v:q --project MapWorldAssetsExport.csproj -- /tmp/SilverPalace_AES_Key_All342.txt ~/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets --minimap-marker-only
+
+open ~/SilverPalaceMapInventory/map_image_probe/minimap_marker_configs
+open ~/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets
+
+echo "Marker PNG candidates:"
+find ~/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets -iname '*img_map_arrow*.png' -o -iname '*img_map_circle*.png'
+~~~
+
+The JSON report in `minimap_marker_configs/MapUiConfigExport_Report.txt` records direct name matches between MiniMap widgets and sprites. The texture report records which package exports actually decoded to PNG. This is a focused extraction of the already mounted installed-client assets; no new key scan, broad map extraction, process attachment, or live-memory read is involved.

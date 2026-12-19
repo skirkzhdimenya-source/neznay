@@ -1024,3 +1024,11 @@ These are direct in-client assets. The most likely directional player sprite is 
 
 - Source-level path-filter checks are performed for both exporter updates. The first review of the IDA probe caught missing `global` declarations for its string/xref counters; this was corrected before the user run.
 - The probe is read-only and has no rename, patch, process-attach, live-memory, or core-scan calls. Python compile validation has not been run in the target IDA runtime, and the exporters/probe have not yet been executed on the user's Mac.
+
+### Focused MiniMap-only export mode added
+
+- Both map exporters now accept the optional `--minimap-marker-only` argument after the AES mapping and output-directory arguments.
+- In this mode, MapWorldAssetsExport selects only the original MiniMap sprite folder and regular/2K Icon/Pointer widget packages; MapUiConfigExport selects only regular/2K MiniMap UI JSON and the same marker sprite/widget packages for asset-name matching.
+- The output is separated into `~/SilverPalaceMapInventory/map_image_probe/minimap_marker_configs` and `minimap_marker_assets`, so existing map exports are not overwritten and the prior 237-texture export is not repeated.
+- The readme command downloads the current source pinned to commit `8faf5c2742ef339be8b4547d0c513569cdbce0d1`. The user can run these in the existing local CUE4Parse workspace.
+- The optional mode has been source-reviewed but not yet built or run on macOS.

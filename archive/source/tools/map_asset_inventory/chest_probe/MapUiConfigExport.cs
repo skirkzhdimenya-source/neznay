@@ -24,6 +24,7 @@ var aesFile = args.Length > 0 ? Path.GetFullPath(args[0]) : "/tmp/SilverPalace_A
 var outputRoot = args.Length > 1
     ? Path.GetFullPath(args[1])
     : Path.Combine(home, "SilverPalaceMapInventory", "map_image_probe", "map_ui_configs_by_container");
+var miniMapMarkerOnly = args.Any(value => value.Equals("--minimap-marker-only", StringComparison.OrdinalIgnoreCase));
 
 RequireDirectory(pakRoot, "PersistentDownloadDir Paks root");
 RequireDirectory(playCoverPakRoot, "PlayCover Paks root");
@@ -118,7 +119,7 @@ Directory.CreateDirectory(outputRoot);
 
 var relevantFiles = provider.Files.Values
     .Where(file => file.Extension.Equals("json", StringComparison.OrdinalIgnoreCase))
-    .Where(file => IsTargetUiJson(file.Path))
+    .Where(file => IsTargetUiJson(file.Path, miniMapMarkerOnly))
     .OrderBy(file => file.Path, StringComparer.OrdinalIgnoreCase)
     .ToArray();
 
@@ -133,6 +134,10 @@ var candidateAssets = provider.Files.Values
         file.Path.Contains("/Textures/GlobalMap/", StringComparison.OrdinalIgnoreCase) ||
         file.Path.EndsWith("/T_SatMap_D.uasset", StringComparison.OrdinalIgnoreCase) ||
         file.Path.EndsWith("/T_NewLandscapeWeight_Mask.uasset", StringComparison.OrdinalIgnoreCase))
+    .Where(file => !miniMapMarkerOnly ||
+        file.Path.Contains("/MainModule_BigWorld/BW_SmallMap/MiniMap/", StringComparison.OrdinalIgnoreCase) ||
+        file.Path.Contains("/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/", StringComparison.OrdinalIgnoreCase) ||
+        file.Path.Contains("/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/", StringComparison.OrdinalIgnoreCase))
     .OrderBy(file => file.Path, StringComparer.OrdinalIgnoreCase)
     .ToArray();
 
@@ -151,6 +156,7 @@ Add(report, "VFS mounted by zero-GUID Default key: " + mountedByDefaultKey);
 Add(report, "Mounted VFS: " + provider.MountedVfs.Count);
 Add(report, "Unloaded VFS: " + provider.UnloadedVfs.Count);
 Add(report, "Indexed files: " + provider.Files.Count);
+Add(report, "MiniMap marker-only mode: " + miniMapMarkerOnly);
 Add(report, "Selected UI JSON files: " + relevantFiles.Length);
 Add(report, "Candidate map texture/sprite/widget assets indexed: " + candidateAssets.Length);
 Add(report, "");
@@ -261,10 +267,14 @@ Console.WriteLine("Candidate map texture/sprite/widget assets: " + candidateAsse
 Console.WriteLine("Output: " + outputRoot);
 Console.WriteLine("Report: " + Path.Combine(outputRoot, "MapUiConfigExport_Report.txt"));
 
-bool IsTargetUiJson(string path)
+bool IsTargetUiJson(string path, bool markerOnly)
 {
     if (!path.Contains("/UI/JSONContent/", StringComparison.OrdinalIgnoreCase))
         return false;
+
+    if (markerOnly)
+        return path.Contains("/SM_BW_SmallMap/", StringComparison.OrdinalIgnoreCase) ||
+               path.Contains("/SM_BW_SmallMap_2K/", StringComparison.OrdinalIgnoreCase);
 
     return path.Contains("/SubModule_BigMap_2K/", StringComparison.OrdinalIgnoreCase) ||
            path.Contains("/SubModule_MapUI/", StringComparison.OrdinalIgnoreCase) ||
