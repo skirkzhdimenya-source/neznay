@@ -69,3 +69,19 @@ Function naming is part of the required analysis workflow, not optional cleanup.
 - Renaming and comments modify IDA database metadata only. They do not authorize instruction patching, executable modification, process attachment, or live memory access.
 
 Before producing another trace, check the existing rename rules and manifest so the user is not sent through the same analysis or renaming work again.
+
+## 8. Mandatory preservation of user-provided research material
+
+This rule applies to all project-related material the user sends directly in chat as text. It is not limited to IDA reports.
+
+- Treat every user-supplied project result or research artifact as source material to preserve: conclusions, findings, analysis notes, command output, logs, traces, dumps, tables, extracted metadata, configuration text, and similar technical results.
+- Save the material to a file in the correct canonical location under `archive/` and commit it to `main` before moving on to another analysis step or asking the user to repeat work. Do not leave substantive results only in chat context or memory.
+- Preserve the user's supplied facts faithfully. Prefer a verbatim raw file with a descriptive name and an appropriate extension (`.txt`, `.log`, `.json`, `.csv`, etc.) when the user has supplied a raw result. Do not silently replace raw evidence with an assistant-written summary.
+- When assistant analysis adds interpretation, confidence levels, implications, or next steps, store that as a separate clearly named `_Analysis.md` or equivalent analysis document, linked to the raw source where applicable. Clearly distinguish direct user-provided evidence from assistant interpretation.
+- Choose the canonical subdirectory by material type: reports and findings under `archive/reports/` (use `ida/`, `probes/`, or another existing topic folder as appropriate); evidence bundles under `archive/evidence/`; extracted data under `archive/data/`; reusable scripts and source under `archive/source/`; project documentation under `archive/docs/`.
+- Never ask the user to re-upload or re-paste material already present in the conversation. The assistant is responsible for creating the file, committing it, reading it back, and verifying its path.
+- Preserve every distinct result as a separate artifact or append it to an explicitly cumulative log without destroying prior evidence. Do not overwrite or discard earlier user-provided material.
+- Do not commit credentials, private keys, access tokens, or unrelated sensitive personal data. For such content, preserve a redacted project-safe version and state what was excluded.
+- After every save, read back the committed file and verify its canonical path, current `main` head, root layout, unchanged `j.txt`, and non-truncated recursive tree, following the mandatory workflow above.
+
+A task is not considered properly continued until the user's latest substantive text result has been persisted in the repository. This requirement applies to every Silver Palace research session, regardless of whether the result was pasted as a formal report or as ordinary chat text.
