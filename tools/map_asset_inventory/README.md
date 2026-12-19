@@ -421,18 +421,18 @@ The script:
 - resolves exactly one process named `SilverPalaceClient`, or accepts an explicit PID argument;
 - records the process identity and snapshots open `.utoc`, `.ucas`, `.pak`, and Paks-directory file handles with `lsof`;
 - checks the process VM map for file-backed references to those containers;
-- records a 20-second `fs_usage` filesystem trace filtered to the target PID, then extracts events whose paths reference IoStore/Pak resources;
+- records a 20-second `fs_usage` filesystem trace using the target PID as a positional selector and `-t` for the duration; a nonzero `fs_usage` exit is treated as a trace failure, not as an empty result;
 - takes a second `lsof` snapshot after tracing;
 - saves the report to `~/SilverPalaceMapInventory/process_audit/SilverPalace_ProcessResourceAudit.txt` and copies it to the clipboard.
 
-The audit is observational only: it does not read container contents, attach a debugger, read/write game memory, inject code, or change process state. It does not filter any content version. That is deliberate: the report must show whether the running process actually opens a path containing `.33` or any other version label. Seeing an open handle or filesystem event is evidence of access during the observation window; absence during a 20-second sample is not proof that the process never uses that container.
+The audit is observational only: it does not read container contents, attach a debugger, read/write game memory, inject code, or change process state. It does not filter content-version labels. The report records resource paths observed through process handles and filesystem events. Seeing an open handle or filesystem event is evidence of access during the observation window; absence during a 20-second sample is not proof that the process never uses that container.
 
 Run with the game already open:
 
 ```bash
 set -euo pipefail
 
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/045f978e121582db7e0b9b974867a050dc3b770e/tools/map_asset_inventory/ProcessContainerAudit.sh" -o ~/SilverPalaceMapInventory/ProcessContainerAudit.sh
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/32143391c4beef6b4abb0fd355dac54de1519974/tools/map_asset_inventory/ProcessContainerAudit.sh" -o ~/SilverPalaceMapInventory/ProcessContainerAudit.sh
 chmod +x ~/SilverPalaceMapInventory/ProcessContainerAudit.sh
 ~/SilverPalaceMapInventory/ProcessContainerAudit.sh
 ```
