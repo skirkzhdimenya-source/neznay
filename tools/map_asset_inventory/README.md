@@ -390,7 +390,11 @@ dotnet run -v:q --project MainMapTextureExport.csproj -- --package-diagnostic
 
 This is a diagnostic run, not PNG export. It checks every required UTOC and sibling UCAS, prints the exact container paths and sizes, registers those containers plus `global.utoc`, submits the five known AES GUID mappings, and reports mounted/unloaded VFS counts, indexed-file count, reader names/paths/package-index sizes, candidate `SP_OW_Main.umap` packages, decoded package names, export counts, and matching HLOD BaseColor export names. The `--package-diagnostic` mode intentionally exits before PNG export.
 
-The Mac build and this new provider configuration have **not** yet been run. A successful old five-key probe does not establish that the new eight-UTOC provider will produce the same mount topology. Preserve the complete diagnostic output, including any candidate load exceptions. Do not remove the diagnostic flag or start PNG export until the package candidate and HLOD export list are verified.
+The user has now built and run this provider configuration successfully. The latest report is in repository-root `j.txt` (current blob `092fcf982a5e46a87b15bf08618a895461d1ee33`). It registered all eight explicit map UTOCs plus `global.utoc`, loaded the five known AES mappings, mounted 2 VFS with 7 unloaded, and indexed 4,575 files. It found and loaded one `SP_OW_Main.umap` candidate in `pakchunk13-mapswp-iosclient.utoc`; the package contains 54,797 exports and 84 matching HLOD BaseColor names.
+
+**Important result:** the exported PNGs are individual HLOD surface/material textures, not the in-game world map. Their X/Y suffixes are not proof of geographic raster-tile coordinates. Do not stitch them by those suffixes or use them as the finished map background. This helper inspects the persistent world package only; it has not searched UI packages or assets loaded by the world-map screen.
+
+Next step for the actual map: run the read-only process-container audit while opening the in-game world-map screen, then use the observed file-read events to select the UI/resource containers for targeted inventory.
 
 After the diagnostic proves the expected HLOD exports are available, the same command without `--package-diagnostic` can export PNG candidates to `~/SilverPalaceMapInventory/map_image_probe/hlod_textures`. Inspect the images before treating them as parts of the full in-game map; no stitched or complete map image has yet been confirmed.
 
