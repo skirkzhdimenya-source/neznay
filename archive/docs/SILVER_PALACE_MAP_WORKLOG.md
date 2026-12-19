@@ -1449,3 +1449,35 @@ Rerun the same pinned launcher and confirm that the arrow now points in the char
 - The lifecycle helpers and updated Swift HUD source are committed in \`77684056b220a7255eabfb13e0d906dd4569f748\`.
 - The new launcher downloads its Swift, C, and helper sources from that immutable source commit; it no longer depends on a moving \`main\` raw URL.
 - The launcher itself is committed separately so the embedded source SHA always points to a commit that already contains the complete matching source set.
+
+
+## 44. Compact live-map HUD redesign and left-button map panning — 2026-12-19
+
+### User feedback preserved
+
+The user's exact visual/interaction feedback is stored verbatim at:
+\`archive/reports/probes/SilverPalaceHUD_Visual_Design_Feedback_20261219.txt\`.
+
+### HUD redesign
+
+Updated \`archive/source/hud/SilverPalaceHUD.swift\`:
+
+- Removed the oversized internal heading and the several diagnostic rows that were consuming window area around the map.
+- Replaced them with a compact one-line footer: live state, condensed X/Y/Z readout, zoom percentage, zoom out/in, Center, and 1:1 reset.
+- Resized the initial content area to 560×490 with the map view constrained to the source map's 5:4 aspect ratio; map occupies nearly all of the window's content area.
+- Kept a normal titled/resizable window. Window movement is now restricted to the native title bar; clicking/dragging the map no longer risks moving the whole window.
+- Reduced visual clutter with tighter insets, a subtle map edge, and compact labels/buttons.
+
+### Map controls and marker sizing
+
+- Scroll wheel and trackpad magnification zoom around the pointer position.
+- Holding the left mouse button and dragging pans the map while zoomed.
+- Manual panning disables player-follow so the user's map movement is retained; \`Center\` restores player-follow at the current zoom. \`1:1\` resets to the full map.
+- Zoom range remains 1×–8×. The original MiniMap arrow remains the same image and 270° calibration; its drawn size is now approximately 23 points at 1× and 21 points at 8× (a small ~9% reduction rather than aggressive shrinking).
+- The launcher checks for the new layout, map-drag handler, panning implementation, marker-size formula, and Center action before compiling. Its immutable source pin is \`9ae7a6d0a0cf4ce189f8a692a5ccfab2d6cbef56\`.
+
+### Verification boundary / next Mac test
+
+- Source files are committed and must be read back along with the full repository tree.
+- The target macOS AppKit compile and in-game appearance/panning have not been run in this environment. Do not claim runtime validation until the user launches the new immutable launcher on the Mac.
+- The first visual test should check: map fills most of the window at default size; window can still move from the title bar and resize from its edge; wheel zoom is pointer-centred; left-drag pans the map without moving the window; Center resumes following the player; the arrow stays visually readable at 8×.
