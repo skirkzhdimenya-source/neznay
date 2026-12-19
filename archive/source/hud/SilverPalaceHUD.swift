@@ -1,5 +1,7 @@
 import Cocoa
 import Foundation
+import ImageIO
+import UniformTypeIdentifiers
 
 struct PositionSample: Decodable {
     let status: String
@@ -14,16 +16,162 @@ struct PositionSample: Decodable {
     let error: String?
 }
 
+private final class MapOverlayView: NSView {
+    private let mapOriginWidth = 10240.0
+    private let mapOriginHeight = 8192.0
+    private let mapCenterX = 95852.1902
+    private let mapCenterY = 75424.9497
+    private let pixelSizeRate = 39.0625
+
+    private var mapImage: NSImage?
+    private var playerPoint: CGPoint?
+    private var playerOutsideMap = false
+
+    override var isFlipped: Bool { true }
+
+    func setMapImage(_ image: NSImage?) {
+        mapImage = image
+        needsDisplay = true
+    }
+
+    func setWorldPosition(x: Double, y: Double) -> (Double, Double, Bool) {
+        let pixelX = mapOriginWidth * 0.5 + (x - mapCenterX) / pixelSizeRate
+        let pixelY = mapOriginHeight * 0.5 + (y - mapCenterY) / pixelSizeRate
+        let normalizedX = pixelX / mapOriginWidth
+        let normalizedY = pixelY / mapOriginHeight
+
+        let valid = normalizedX.isFinite && normalizedY.isFinite
+            && normalizedX >= 0.0 && normalizedX <= 1.0
+            && normalizedY >= 0.0 && normalizedY <= 1.0
+
+        playerOutsideMap = !valid
+        playerPoint = valid
+            ? CGPoint(x: CGFloat(normalizedX), y: CGFloat(normalizedY))
+            : nil
+        needsDisplay = true
+        return (pixelX, pixelY, valid)
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        NSColor(calibratedWhite: 0.055, alpha: 0.97).setFill()
+        dirtyRect.fill()
+
+        guard let image = mapImage else {
+            drawPlaceholder()
+            return
+        }
+
+        let imageRect = aspectFitRect(image.size, inside: bounds.insetBy(dx: 8, dy: 8))
+        NSGraphicsContext.current?.imageInterpolation = .high
+        image.draw(
+            in: imageRect,
+            from: NSRect(origin: .zero, size: image.size),
+            operation: .sourceOver,
+            fraction: 1.0,
+            respectFlipped: true,
+            hints: nil
+        )
+
+        let border = NSBezierPath(roundedRect: imageRect, xRadius: 5, yRadius: 5)
+        border.lineWidth = 1
+        NSColor.white.withAlphaComponent(0.45).setStroke()
+        border.stroke()
+
+        if let point = playerPoint {
+            let center = CGPoint(
+                x: imageRect.minX + point.x * imageRect.width,
+                y: imageRect.minY + point.y * imageRect.height
+            )
+            drawPlayerMarker(at: center)
+        } else if playerOutsideMap {
+            let message = "PLAYER OUTSIDE MAP EXTENT"
+            let attributes: [NSAttributedString.Key: Any] = [
+                .font: NSFont.systemFont(ofSize: 10, weight: .bold),
+                .foregroundColor: NSColor.systemOrange
+            ]
+            (message as NSString).draw(
+                at: NSPoint(x: imageRect.minX + 8, y: imageRect.minY + 8),
+                withAttributes: attributes
+            )
+        }
+    }
+
+    private func aspectFitRect(_ imageSize: NSSize, inside rect: NSRect) -> NSRect {
+        guard imageSize.width > 0, imageSize.height > 0,
+              rect.width > 0, rect.height > 0 else {
+            return rect
+        }
+
+        let scale = min(rect.width / imageSize.width, rect.height / imageSize.height)
+        let size = NSSize(width: imageSize.width * scale, height: imageSize.height * scale)
+        return NSRect(
+            x: rect.midX - size.width * 0.5,
+            y: rect.midY - size.height * 0.5,
+            width: size.width,
+            height: size.height
+        )
+    }
+
+    private func drawPlayerMarker(at center: CGPoint) {
+        let outerSize: CGFloat = 18
+        let innerSize: CGFloat = 10
+        let outerRect = NSRect(
+            x: center.x - outerSize * 0.5,
+            y: center.y - outerSize * 0.5,
+            width: outerSize,
+            height: outerSize
+        )
+        let innerRect = NSRect(
+            x: center.x - innerSize * 0.5,
+            y: center.y - innerSize * 0.5,
+            width: innerSize,
+            height: innerSize
+        )
+
+        NSColor.white.setFill()
+        NSBezierPath(ovalIn: outerRect).fill()
+        NSColor.systemRed.setFill()
+        NSBezierPath(ovalIn: innerRect).fill()
+
+        let cross = NSBezierPath()
+        cross.lineWidth = 1.5
+        cross.move(to: NSPoint(x: center.x - 12, y: center.y))
+        cross.line(to: NSPoint(x: center.x + 12, y: center.y))
+        cross.move(to: NSPoint(x: center.x, y: center.y - 12))
+        cross.line(to: NSPoint(x: center.x, y: center.y + 12))
+        NSColor.white.setStroke()
+        cross.stroke()
+    }
+
+    private func drawPlaceholder() {
+        let paragraph = NSMutableParagraphStyle()
+        paragraph.alignment = .center
+        let attributes: [NSAttributedString.Key: Any] = [
+            .font: NSFont.systemFont(ofSize: 13, weight: .medium),
+            .foregroundColor: NSColor.secondaryLabelColor,
+            .paragraphStyle: paragraph
+        ]
+        let message = "Choose the existing full map image\nfrom the SP HUD menu"
+        let textRect = bounds.insetBy(dx: 18, dy: 18)
+        (message as NSString).draw(in: textRect, withAttributes: attributes)
+    }
+}
+
 final class HUDAppDelegate: NSObject, NSApplicationDelegate {
     private let outputURL: URL
+    private let mapImageDefaultsKey = "SilverPalaceHUD.MapImagePath"
     private var panel: NSPanel!
     private var timer: Timer?
     private var statusItem: NSStatusItem!
-    private var xLabel = NSTextField(labelWithString: "X  —")
-    private var yLabel = NSTextField(labelWithString: "Y  —")
-    private var zLabel = NSTextField(labelWithString: "Z  —")
-    private var infoLabel = NSTextField(labelWithString: "Waiting for reader…")
-    private var stateLabel = NSTextField(labelWithString: "NO DATA")
+    private let xLabel = NSTextField(labelWithString: "X  —")
+    private let yLabel = NSTextField(labelWithString: "Y  —")
+    private let zLabel = NSTextField(labelWithString: "Z  —")
+    private let infoLabel = NSTextField(labelWithString: "Waiting for reader…")
+    private let stateLabel = NSTextField(labelWithString: "NO DATA")
+    private let mapInfoLabel = NSTextField(labelWithString: "NO MAP IMAGE SELECTED")
+    private let mapView = MapOverlayView(frame: .zero)
+    private var selectedMapURL: URL?
+    private var selectedMapPixelSize: NSSize?
 
     init(outputPath: String) {
         self.outputURL = URL(fileURLWithPath: outputPath)
@@ -33,6 +181,7 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         buildPanel()
         buildMenuBarItem()
+        restoreMapImage()
         refresh()
         timer = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
             self?.refresh()
@@ -44,7 +193,7 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func buildPanel() {
-        let size = NSSize(width: 336, height: 158)
+        let size = NSSize(width: 492, height: 520)
         panel = NSPanel(
             contentRect: NSRect(origin: .zero, size: size),
             styleMask: [.borderless, .nonactivatingPanel],
@@ -68,7 +217,7 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate {
         effect.layer?.masksToBounds = true
         panel.contentView = effect
 
-        let title = NSTextField(labelWithString: "SILVER PALACE  /  LIVE POSITION")
+        let title = NSTextField(labelWithString: "SILVER PALACE  /  LIVE MAP")
         title.font = NSFont.systemFont(ofSize: 11, weight: .bold)
         title.textColor = .secondaryLabelColor
 
@@ -76,24 +225,50 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate {
         configureCoordinateLabel(yLabel)
         configureCoordinateLabel(zLabel)
 
+        mapInfoLabel.font = NSFont.monospacedSystemFont(ofSize: 8.5, weight: .regular)
+        mapInfoLabel.textColor = .secondaryLabelColor
+        mapInfoLabel.lineBreakMode = .byTruncatingMiddle
+
         infoLabel.font = NSFont.monospacedSystemFont(ofSize: 9, weight: .regular)
         infoLabel.textColor = .secondaryLabelColor
+        infoLabel.lineBreakMode = .byTruncatingMiddle
+
         stateLabel.font = NSFont.systemFont(ofSize: 9, weight: .semibold)
         stateLabel.textColor = .systemOrange
 
-        let stack = NSStackView(views: [title, xLabel, yLabel, zLabel, infoLabel, stateLabel])
+        mapView.wantsLayer = true
+        mapView.layer?.cornerRadius = 8
+        mapView.layer?.masksToBounds = true
+        mapView.translatesAutoresizingMaskIntoConstraints = false
+        mapView.heightAnchor.constraint(equalToConstant: 371).isActive = true
+
+        let coordinateStack = NSStackView(views: [xLabel, yLabel, zLabel])
+        coordinateStack.orientation = .horizontal
+        coordinateStack.alignment = .centerY
+        coordinateStack.distribution = .fillEqually
+        coordinateStack.spacing = 8
+
+        let stack = NSStackView(views: [
+            title,
+            coordinateStack,
+            mapView,
+            mapInfoLabel,
+            infoLabel,
+            stateLabel
+        ])
         stack.orientation = .vertical
         stack.alignment = .leading
         stack.distribution = .fill
-        stack.spacing = 4
+        stack.spacing = 6
         stack.translatesAutoresizingMaskIntoConstraints = false
         effect.addSubview(stack)
 
         NSLayoutConstraint.activate([
-            stack.leadingAnchor.constraint(equalTo: effect.leadingAnchor, constant: 15),
-            stack.trailingAnchor.constraint(lessThanOrEqualTo: effect.trailingAnchor, constant: -12),
+            stack.leadingAnchor.constraint(equalTo: effect.leadingAnchor, constant: 14),
+            stack.trailingAnchor.constraint(equalTo: effect.trailingAnchor, constant: -14),
             stack.topAnchor.constraint(equalTo: effect.topAnchor, constant: 12),
-            stack.bottomAnchor.constraint(lessThanOrEqualTo: effect.bottomAnchor, constant: -10)
+            stack.bottomAnchor.constraint(lessThanOrEqualTo: effect.bottomAnchor, constant: -10),
+            mapView.widthAnchor.constraint(equalTo: stack.widthAnchor)
         ])
 
         if let frame = NSScreen.main?.visibleFrame {
@@ -106,7 +281,7 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func configureCoordinateLabel(_ label: NSTextField) {
-        label.font = NSFont.monospacedSystemFont(ofSize: 15, weight: .medium)
+        label.font = NSFont.monospacedSystemFont(ofSize: 12, weight: .medium)
         label.textColor = .labelColor
         label.lineBreakMode = .byClipping
     }
@@ -116,14 +291,111 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate {
         statusItem.button?.title = "SP HUD"
 
         let menu = NSMenu()
-        let toggle = NSMenuItem(title: "Hide / Show HUD", action: #selector(togglePanel), keyEquivalent: "")
+
+        let chooseMap = NSMenuItem(
+            title: "Choose Map Image…",
+            action: #selector(chooseMapImage),
+            keyEquivalent: ""
+        )
+        chooseMap.target = self
+        menu.addItem(chooseMap)
+
+        let toggle = NSMenuItem(
+            title: "Hide / Show HUD",
+            action: #selector(togglePanel),
+            keyEquivalent: ""
+        )
         toggle.target = self
         menu.addItem(toggle)
+
         menu.addItem(NSMenuItem.separator())
+
         let quit = NSMenuItem(title: "Quit HUD", action: #selector(quitHUD), keyEquivalent: "")
         quit.target = self
         menu.addItem(quit)
         statusItem.menu = menu
+    }
+
+    @objc private func chooseMapImage() {
+        let chooser = NSOpenPanel()
+        chooser.title = "Select the existing Silver Palace map image"
+        chooser.message = "Select the already assembled full map image. No map files will be modified."
+        chooser.allowedContentTypes = [UTType.image]
+        chooser.canChooseFiles = true
+        chooser.canChooseDirectories = false
+        chooser.allowsMultipleSelection = false
+        chooser.begin { [weak self] response in
+            guard response == .OK, let url = chooser.url else { return }
+            self?.loadMapImage(from: url, savePath: true)
+        }
+    }
+
+    private func restoreMapImage() {
+        guard let path = UserDefaults.standard.string(forKey: mapImageDefaultsKey) else {
+            return
+        }
+        loadMapImage(from: URL(fileURLWithPath: path), savePath: false)
+    }
+
+    private func loadMapImage(from url: URL, savePath: Bool) {
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+              let cgImage = CGImageSourceCreateImageAtIndex(source, 0, nil) else {
+            mapInfoLabel.stringValue = "FAILED TO LOAD MAP IMAGE: \(url.lastPathComponent)"
+            mapInfoLabel.textColor = .systemRed
+            return
+        }
+
+        let pixelWidth = cgImage.width
+        let pixelHeight = cgImage.height
+        guard pixelWidth > 0, pixelHeight > 0 else {
+            mapInfoLabel.stringValue = "MAP IMAGE HAS INVALID PIXEL DIMENSIONS"
+            mapInfoLabel.textColor = .systemRed
+            return
+        }
+
+        let image = NSImage(
+            cgImage: cgImage,
+            size: NSSize(width: pixelWidth, height: pixelHeight)
+        )
+        selectedMapURL = url
+        selectedMapPixelSize = NSSize(width: pixelWidth, height: pixelHeight)
+        mapView.setMapImage(image)
+
+        if savePath {
+            UserDefaults.standard.set(url.path, forKey: mapImageDefaultsKey)
+        }
+
+        updateMapImageStatus()
+    }
+
+    private func updateMapImageStatus() {
+        guard let url = selectedMapURL,
+              let pixelSize = selectedMapPixelSize else {
+            mapInfoLabel.stringValue = "NO MAP IMAGE SELECTED — choose one from SP HUD menu"
+            mapInfoLabel.textColor = .systemOrange
+            return
+        }
+
+        let actualAspect = pixelSize.width / pixelSize.height
+        let expectedAspect = 10240.0 / 8192.0
+        let relativeDifference = abs(actualAspect / expectedAspect - 1.0)
+        if relativeDifference <= 0.01 {
+            mapInfoLabel.stringValue = String(
+                format: "%@ • %.0f×%.0f px • aspect matches; full extent assumed",
+                url.lastPathComponent,
+                pixelSize.width,
+                pixelSize.height
+            )
+            mapInfoLabel.textColor = .secondaryLabelColor
+        } else {
+            mapInfoLabel.stringValue = String(
+                format: "%@ • %.0f×%.0f px • ASPECT MISMATCH; alignment unverified",
+                url.lastPathComponent,
+                pixelSize.width,
+                pixelSize.height
+            )
+            mapInfoLabel.textColor = .systemOrange
+        }
     }
 
     @objc private func togglePanel() {
@@ -163,14 +435,22 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate {
             return
         }
 
-        xLabel.stringValue = String(format: "X  %14.3f", x)
-        yLabel.stringValue = String(format: "Y  %14.3f", y)
-        zLabel.stringValue = String(format: "Z  %14.3f", z)
+        xLabel.stringValue = String(format: "X %12.3f", x)
+        yLabel.stringValue = String(format: "Y %12.3f", y)
+        zLabel.stringValue = String(format: "Z %12.3f", z)
+
+        let mapPosition = mapView.setWorldPosition(x: x, y: y)
+        updateMapImageStatus()
 
         let pawn = sample.pawn ?? "unknown"
         infoLabel.stringValue = "PID \(sample.pid ?? 0)   Pawn \(pawn)"
-        stateLabel.stringValue = "LIVE  •  sample #\(sample.sequence ?? 0)"
-        stateLabel.textColor = .systemGreen
+        if mapPosition.2 {
+            stateLabel.stringValue = "LIVE  •  map px \(Int(mapPosition.0.rounded())), \(Int(mapPosition.1.rounded()))"
+            stateLabel.textColor = .systemGreen
+        } else {
+            stateLabel.stringValue = "LIVE  •  PLAYER OUTSIDE MAP EXTENT"
+            stateLabel.textColor = .systemOrange
+        }
     }
 }
 
