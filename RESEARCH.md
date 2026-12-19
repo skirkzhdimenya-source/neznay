@@ -1081,6 +1081,18 @@ Current provider diagnostic values from `j.txt`:
 
 These results establish that the main-world package is readable and that the exporter selected HLOD texture assets. They do **not** establish that the UI world-map asset is absent: the helper registered only the eight Main World UTOCs plus PlayCover `global.utoc` and inspected the persistent world package, not the set of UI packages loaded when the map screen is opened.
 
-Next step: use the corrected read-only `ProcessContainerAudit.sh` while the player opens and interacts with the in-game world-map screen. Analyze the filesystem read events and identify which UI/resource containers are actually read during that screen. Then inventory candidate map widgets, background textures, layer textures, and map data from those specific packages. A top-down reconstruction from world geometry remains the fallback if the UI map is assembled procedurally or from non-raster layers.
+The required screen-open audit has already been performed; do **not** ask the user to repeat it. Historical report: repository-root `j.txt` at commit `4a451c7eecf3e9c417e468788fa0d9da726fb6fa`, timestamp 2026-12-19 08:53:04 +0100, PID 76913, 30-second trace. The user confirmed the in-game world map was opened during that run.
+
+The trace's `RdData[A]` events identify these candidate UI/data sources during that same window:
+- `Normal-1.0.0.1-003/pakchunk1-loaduisprites-iosclient.ucas`: 78 reads, 08:53:21.518–08:53:36.134;
+- `Normal-1.0.0.1-002/pakchunk1-loaduiicon-iosclient.ucas`: 13 reads, 08:53:21.513–08:53:22.024;
+- PlayCover `pakchunk0-uijson-iosclient.pak`: 9 reads, 08:53:21.588–08:53:21.647;
+- `BaseSpecial-1.0.0.10-001/pakchunk0-uijson-iosclient_1_p.pak`: 2 reads, 08:53:21.635–08:53:21.669;
+- `BaseSpecial-1.0.0.20-001/pakchunk0-uijson-iosclient_8_p.pak`: 1 read, 08:53:21.646;
+- PlayCover `pakchunk0-tabledata-iosclient.pak`: 6 reads, 08:53:24.186–08:53:24.369;
+- PlayCover `pakchunk0-logicres-iosclient.ucas`: 7 reads, 08:53:24.876–08:53:25.088;
+- PlayCover `pakchunk0-extern-iosclient.ucas`: 50 reads, 08:53:21.522–08:53:34.692.
+
+The trace also captured 16 reads from four Main World map-split UCAS containers between 08:53:20.462 and 08:53:24.259. These observations provide a focused asset-source shortlist; they do not prove which individual file inside each container is the map background. Next step is a read-only inventory of these exact UIJSON, load-UI sprite/icon, TableData, logicres and extern containers, then inspect candidate widget definitions, textures and tables. Do not run another process audit unless a later, materially different screen interaction needs a separate trace.
 
 No complete map image or correctly aligned map atlas has been extracted or visually confirmed.
