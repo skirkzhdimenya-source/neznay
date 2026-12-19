@@ -869,3 +869,9 @@ Use the selected image's printed pixel dimensions and observed marker placement 
 ### Important limitation
 
 - The sudoers exception applies only to the root-owned, no-argument launcher in /Library/PrivilegedHelperTools/SilverPalaceHUD. Do not broaden it to the user-writable ~/SilverPalaceHUD/sp_live_position_reader binary or a wildcard command rule.
+
+### Sudoers drop-in filename correction
+
+- After reviewing the macOS sudoers manual, corrected the drop-in filename to /private/etc/sudoers.d/silverpalacehud (or /etc/sudoers.d/silverpalacehud on the fallback path). It deliberately contains no period because sudoers includedir skips filenames containing a dot.
+- Updated launcher commit: b013981e90abe16bf16733181dbb38996a7e27a6; current launcher blob: f9241f4cf4dbfd3c389590fe656c9b2559c2612c.
+- This correction is required for the NOPASSWD rule to be loaded by macOS sudo. Do not restore a dotted sudoers filename.
