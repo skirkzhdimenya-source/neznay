@@ -398,46 +398,63 @@ The screen-open process audit has already been completed. Do **not** repeat it. 
 
 After the diagnostic proves the expected HLOD exports are available, the same command without `--package-diagnostic` can export PNG candidates to `~/SilverPalaceMapInventory/map_image_probe/hlod_textures`. Inspect the images before treating them as parts of the full in-game map; no stitched or complete map image has yet been confirmed.
 
-### Read-only audit of resource containers opened by the live game process
+## Targeted Map UI resource inventory
 
-Use `tools/map_asset_inventory/ProcessContainerAudit.sh` to inspect the running `SilverPalaceClient` process instead of guessing which `Normal-1.0.0.x` directory is active.
+The 2026-12-19 08:53:04 +0100, 30-second process trace has already been completed while the user had the in-game map open. Do **not** repeat `ProcessContainerAudit.sh`.
 
-The script:
-- resolves exactly one process named `SilverPalaceClient`, or accepts an explicit PID argument;
-- records the process identity and snapshots open `.utoc`, `.ucas`, `.pak`, and Paks-directory file handles with `lsof`;
-- checks the process VM map for file-backed references to those containers;
-- records a 20-second `fs_usage` filesystem trace using the target PID as a positional selector and `-t` for the duration; a nonzero `fs_usage` exit is treated as a trace failure, not as an empty result;
-- takes a second `lsof` snapshot after tracing;
-- saves the report to `~/SilverPalaceMapInventory/process_audit/SilverPalace_ProcessResourceAudit.txt` and copies it to the clipboard.
+Existing report: repository-root `j.txt`, trace commit `4a451c7eecf3e9c417e468788fa0d9da726fb6fa`, PID 76913.
 
-The audit is observational only: it does not read container contents, attach a debugger, read/write game memory, inject code, or change process state. It does not filter content-version labels. The report records resource paths observed through process handles and filesystem events. Seeing an open handle or filesystem event is evidence of access during the observation window; absence during a 20-second sample is not proof that the process never uses that container.
+The trace recorded these actual data reads in the same observation window:
 
-Run with the game already open:
+| Container | `RdData[A]` reads | First–last observed time |
+|---|---:|---|
+| `Normal-1.0.0.1-003/pakchunk1-loaduisprites-iosclient.ucas` | 78 | 08:53:21.518–08:53:36.134 |
+| `Normal-1.0.0.1-002/pakchunk1-loaduiicon-iosclient.ucas` | 13 | 08:53:21.513–08:53:22.024 |
+| PlayCover `pakchunk0-uijson-iosclient.pak` | 9 | 08:53:21.588–08:53:21.647 |
+| `BaseSpecial-1.0.0.10-001/pakchunk0-uijson-iosclient_1_p.pak` | 2 | 08:53:21.635–08:53:21.669 |
+| `BaseSpecial-1.0.0.20-001/pakchunk0-uijson-iosclient_8_p.pak` | 1 | 08:53:21.646 |
+| PlayCover `pakchunk0-tabledata-iosclient.pak` | 6 | 08:53:24.186–08:53:24.369 |
+| PlayCover `pakchunk0-logicres-iosclient.ucas` | 7 | 08:53:24.876–08:53:25.088 |
+| PlayCover `pakchunk0-extern-iosclient.ucas` | 50 | 08:53:21.522–08:53:34.692 |
+| PlayCover `pakchunk0-project-iosclient.pak` | 1 | 08:53:24.104 |
+
+The same trace also recorded 16 data reads from four Main World split UCAS files. These events identify candidate sources, not the exact map-background file.
+
+### New inventory helper
+
+Added:
+- `tools/map_asset_inventory/chest_probe/MapUiResourceInventory.cs`, source commit `922c0a476fa6124bd9bb2341282dabac43414662`;
+- `tools/map_asset_inventory/chest_probe/MapUiResourceInventory.csproj`, project commit `0eb36beeb15d4bbde92c65daba80de13de0701bc`.
+
+The helper registers the exact 17 sources from the trace/inventory: all eight Main World map UTOCs, the `loaduiicon` and `loaduisprites` UTOCs, the three UIJSON PAKs, the TableData PAK, the PlayCover Project PAK, and the PlayCover LogicRes and Extern UTOCs. It checks each required file and each UTOC's sibling UCAS before registration. It reads the existing 342-entry AES map but never prints key bytes; unresolved AES GUIDs are reported by GUID only.
+
+The report includes:
+- registration/mount status, encryption GUID and file count for each source;
+- indexed paths from UIJSON and TableData PAKs;
+- map/world/region/navigation/POI-related paths in the IoStore indexes;
+- keyword matches from readable JSON/text/table/script resources;
+- export names and types from map-related candidate UE packages in the UI, TableData, Project, LogicRes and Extern sources;
+- package-load failures and unresolved AES GUIDs, rather than silently treating them as missing assets.
+
+This is an inventory pass, not a PNG exporter and not a claim that the map asset has already been found. The helper is new and has **not yet been built or run on the user's Mac**.
+
+### Run the targeted inventory
+
+Run from the existing `~/SilverPalaceMapInventory/chest_probe` folder:
 
 ```bash
 set -euo pipefail
 
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/32143391c4beef6b4abb0fd355dac54de1519974/tools/map_asset_inventory/ProcessContainerAudit.sh" -o ~/SilverPalaceMapInventory/ProcessContainerAudit.sh
-chmod +x ~/SilverPalaceMapInventory/ProcessContainerAudit.sh
-DURATION=45 ~/SilverPalaceMapInventory/ProcessContainerAudit.sh
+cd ~/SilverPalaceMapInventory/chest_probe
+
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/0eb36beeb15d4bbde92c65daba80de13de0701bc/tools/map_asset_inventory/chest_probe/MapUiResourceInventory.csproj" -o MapUiResourceInventory.csproj
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/922c0a476fa6124bd9bb2341282dabac43414662/tools/map_asset_inventory/chest_probe/MapUiResourceInventory.cs" -o MapUiResourceInventory.cs
+
+dotnet run -v:q --project MapUiResourceInventory.csproj
 ```
 
-The script requests administrator authorization for `fs_usage`. During the 20-second trace, leave Silver Palace running and open the in-game world map; this makes resource reads triggered by opening the map more likely to appear. The full raw trace is retained at `~/SilverPalaceMapInventory/process_audit/fs_usage_raw.txt`, and the filtered resource events at `~/SilverPalaceMapInventory/process_audit/fs_usage_resources.txt`. To observe for a different duration, set `DURATION=40` before the command (allowed range 5–120 seconds). If multiple matching processes are running, the script prints candidates and stops rather than silently auditing the wrong PID.
+The helper uses the existing `/tmp/SilverPalace_AES_Key_All342.txt` by default. It writes the report to:
 
+`~/SilverPalaceMapInventory/map_ui_inventory/MapUiResourceInventory.txt`
 
-#### Already captured map-screen reads — do not repeat the audit
-
-The existing report is repository-root `j.txt`, from commit `4a451c7eecf3e9c417e468788fa0d9da726fb6fa`. It records the user's map-open session during a 30-second trace starting 2026-12-19 08:53:04 +0100.
-
-| Container | Observed data reads | Trace time |
-|---|---:|---|
-| `Normal-1.0.0.1-003/pakchunk1-loaduisprites` | 78 | 08:53:21.518–08:53:36.134 |
-| `Normal-1.0.0.1-002/pakchunk1-loaduiicon` | 13 | 08:53:21.513–08:53:22.024 |
-| PlayCover `pakchunk0-uijson` | 9 | 08:53:21.588–08:53:21.647 |
-| `BaseSpecial-1.0.0.10-001/pakchunk0-uijson_1_p` | 2 | 08:53:21.635–08:53:21.669 |
-| `BaseSpecial-1.0.0.20-001/pakchunk0-uijson_8_p` | 1 | 08:53:21.646 |
-| PlayCover `pakchunk0-tabledata` | 6 | 08:53:24.186–08:53:24.369 |
-| PlayCover `pakchunk0-logicres` | 7 | 08:53:24.876–08:53:25.088 |
-| PlayCover `pakchunk0-extern` | 50 | 08:53:21.522–08:53:34.692 |
-
-The same trace also recorded 16 reads from Main World split UCAS files. These events identify the next exact container shortlist. They do not identify the individual map image yet; inspect file indexes and map-related asset paths within these sources.
+Open that report after the command completes. If a selected archive cannot be registered or mounted, preserve the complete output including `SOURCE_NOT_REGISTERED`, `UNRESOLVED AES GUIDS`, and `PACKAGE_LOAD_ERROR` lines. Do not repeat the process audit; use the inventory report to select the next exact asset packages.
