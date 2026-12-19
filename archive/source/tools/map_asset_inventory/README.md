@@ -707,7 +707,7 @@ The regular and 2K MiniMap sprite/widget assets are now included in the targeted
 - `MapWorldAssetsExport.cs` targets only `UI/Common/Atlas/Sprites/MainModule_BigWorld/BW_SmallMap/MiniMap/` and the regular/2K `UMG_MiniMap_Icon` / `UMG_MiniMap_Pointer` packages.
 - `MapUiConfigExport.cs` exports only the regular/2K MiniMap UI JSON variants and compares their references against the original sprite/widget packages, including `img_map_*`.
 
-Run from the existing `~/SilverPalaceMapInventory/chest_probe` directory, which already uses the CUE4Parse checkout at `~/SilverPalaceMapInventory/CUE4Parse`:
+Run from the existing `~/SilverPalaceMapInventory/chest_probe` directory used by the earlier successful MapWorldAssetsExport/MapUiConfigExport runs. Keep its existing local CUE4Parse project dependency layout unchanged:
 
 ~~~bash
 set -euo pipefail
@@ -722,11 +722,16 @@ curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/$REV/ar
 dotnet run -v:q --project MapUiConfigExport.csproj -- /tmp/SilverPalace_AES_Key_All342.txt ~/SilverPalaceMapInventory/map_image_probe/minimap_marker_configs --minimap-marker-only
 dotnet run -v:q --project MapWorldAssetsExport.csproj -- /tmp/SilverPalace_AES_Key_All342.txt ~/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets --minimap-marker-only
 
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/424bd6602c925ac3207b3f88d4631c1656d4ad19/archive/source/tools/map_asset_inventory/chest_probe/ida_player_marker_rotation_trace.py" -o /tmp/ida_player_marker_rotation_trace.py
+
 open ~/SilverPalaceMapInventory/map_image_probe/minimap_marker_configs
 open ~/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets
 
 echo "Marker PNG candidates:"
 find ~/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets -iname '*img_map_arrow*.png' -o -iname '*img_map_circle*.png'
+
+echo "IDA script: /tmp/ida_player_marker_rotation_trace.py"
+echo "In the existing SilverPalaceClient IDA database, run File → Script file and select the downloaded script."
 ~~~
 
 The JSON report in `minimap_marker_configs/MapUiConfigExport_Report.txt` records direct name matches between MiniMap widgets and sprites. The texture report records which package exports actually decoded to PNG. This is a focused extraction of the already mounted installed-client assets; no new key scan, broad map extraction, process attachment, or live-memory read is involved.

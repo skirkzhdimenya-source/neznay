@@ -1032,3 +1032,9 @@ These are direct in-client assets. The most likely directional player sprite is 
 - The output is separated into `~/SilverPalaceMapInventory/map_image_probe/minimap_marker_configs` and `minimap_marker_assets`, so existing map exports are not overwritten and the prior 237-texture export is not repeated.
 - The readme command downloads both exporter sources pinned to commit `05f9b375e1f899f224481b637e14ccba32f66119`, which includes the focused mode. The user can run these in the existing local CUE4Parse workspace.
 - The optional mode has been source-reviewed but not yet built or run on macOS.
+
+
+### Operator instruction correction
+
+- The focused export README no longer assumes a specific absolute location for the user's CUE4Parse checkout. It instructs the user to retain the already-working local project dependency layout from the previous successful exporter runs.
+- The focused command block now also downloads the IDA player-rotation probe by immutable commit URL.
