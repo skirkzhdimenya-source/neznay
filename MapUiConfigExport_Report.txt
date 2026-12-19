@@ -1,0 +1,88 @@
+SILVER PALACE CURRENT MAP UI CONFIG EXPORT
+==========================================
+Read-only extraction from installed game containers.
+No process attachment, memory read, injection, patch, or game-file write.
+Generated: 2026-12-19 19:17:08 +01:00
+AES mappings loaded: 342 (key bytes are not printed)
+Initial VFS mounts: 0
+VFS mounted by named GUID keys: 8
+Embedded Default key fingerprint SHA-256: CEFEE79F9788A6A967ADF4CF77C838E3CFD5811B2D0E51BF864971435C6B131B
+Exact Extern UTOC Default-key validation: PASS
+VFS mounted by zero-GUID Default key: 9
+Mounted VFS: 17
+Unloaded VFS: 1
+Indexed files: 200959
+MiniMap marker-only mode: True
+Selected UI JSON files: 9
+Candidate map texture/sprite/widget assets indexed: 21
+
+ASSET_NAME_REFERENCE: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_Map_List.json -> SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_Map_List.uasset | assetContainer=pakchunk0-extern-iosclient.utoc
+ASSET_NAME_REFERENCE: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_Map_List.json -> SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_Map_List.uasset | assetContainer=pakchunk0-extern-iosclient.utoc
+JSON_EXPORTED: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_Map_List.json | bytes=878 | SHA256=EFBC4C82FC0AEEF64DAB05EA510B7048599C8E6B04917A0568B13ACC99D1F4D6 | assetNameMatches=2 | specialMapReferences=0
+ASSET_NAME_REFERENCE: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap.json -> SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap.uasset | assetContainer=pakchunk0-extern-iosclient.utoc
+ASSET_NAME_REFERENCE: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap.json -> SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.uasset | assetContainer=pakchunk0-extern-iosclient.utoc
+ASSET_NAME_REFERENCE: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap.json -> SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.uasset | assetContainer=pakchunk0-extern-iosclient.utoc
+MAP_TEXTURE_TOKEN: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap.json -> UMG_MiniMap_Pointer
+JSON_EXPORTED: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap.json | bytes=24322 | SHA256=E0CCBDD1FF4EB864067141038C3504143A37E65E0E13286A557D53854736B152 | assetNameMatches=3 | specialMapReferences=1
+ASSET_NAME_REFERENCE: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Icon.json -> SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap.uasset | assetContainer=pakchunk0-extern-iosclient.utoc
+ASSET_NAME_REFERENCE: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Icon.json -> SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Icon.uasset | assetContainer=pakchunk0-extern-iosclient.utoc
+ASSET_NAME_REFERENCE: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Icon.json -> SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Icon.uasset | assetContainer=pakchunk0-extern-iosclient.utoc
+MAP_TEXTURE_TOKEN: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Icon.json -> UMG_MiniMap_Icon
+JSON_EXPORTED: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Icon.json | bytes=890 | SHA256=E109CEC12F0F7B893CCE5D5FE0B23429C0AC81FF202C0B160C4E2CEFE58B2762 | assetNameMatches=3 | specialMapReferences=1
+ASSET_NAME_REFERENCE: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.json -> SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap.uasset | assetContainer=pakchunk0-extern-iosclient.utoc
+ASSET_NAME_REFERENCE: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.json -> SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.uasset | assetContainer=pakchunk0-extern-iosclient.utoc
+ASSET_NAME_REFERENCE: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.json -> SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.uasset | assetContainer=pakchunk0-extern-iosclient.utoc
+MAP_TEXTURE_TOKEN: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.json -> UMG_MiniMap_Pointer
+JSON_EXPORTED: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.json | bytes=899 | SHA256=D4B135B90D4473B9EA6CD9576EF67E6E2216EB6398500A2011375829F00C02F1 | assetNameMatches=3 | specialMapReferences=1
+ASSET_NAME_REFERENCE: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_Map_List.json -> SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_Map_List.uasset | assetContainer=pakchunk0-extern-iosclient.utoc
+ASSET_NAME_REFERENCE: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_Map_List.json -> SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_Map_List.uasset | assetContainer=pakchunk0-extern-iosclient.utoc
+JSON_EXPORTED: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_Map_List.json | bytes=884 | SHA256=84FC4CD2F382419E55FE06CC3117A67362456BD94A470A3A1FCC893226AADC0F | assetNameMatches=2 | specialMapReferences=0
+ASSET_NAME_REFERENCE: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_Map_ViewIcon.json -> SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_Map_ViewIcon.uasset | assetContainer=pakchunk0-extern-iosclient.utoc
+JSON_EXPORTED: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_Map_ViewIcon.json | bytes=896 | SHA256=D3AD02B8E1293B14FC0F85E48324D8E6336241F8055AE7C5BA85B127B9473BBD | assetNameMatches=1 | specialMapReferences=0
+ASSET_NAME_REFERENCE: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Icon.json -> SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap.uasset | assetContainer=pakchunk0-extern-iosclient.utoc
+ASSET_NAME_REFERENCE: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Icon.json -> SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Icon.uasset | assetContainer=pakchunk0-extern-iosclient.utoc
+ASSET_NAME_REFERENCE: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Icon.json -> SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Icon.uasset | assetContainer=pakchunk0-extern-iosclient.utoc
+MAP_TEXTURE_TOKEN: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Icon.json -> UMG_MiniMap_Icon
+JSON_EXPORTED: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Icon.json | bytes=15240 | SHA256=F286495C3D8EBF8FFBDCE84DA16FA33D4C9C449BA3ADFFC0FC6F24C453FEC1F5 | assetNameMatches=3 | specialMapReferences=1
+ASSET_NAME_REFERENCE: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.json -> SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap.uasset | assetContainer=pakchunk0-extern-iosclient.utoc
+ASSET_NAME_REFERENCE: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.json -> SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.uasset | assetContainer=pakchunk0-extern-iosclient.utoc
+ASSET_NAME_REFERENCE: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.json -> SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.uasset | assetContainer=pakchunk0-extern-iosclient.utoc
+MAP_TEXTURE_TOKEN: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.json -> UMG_MiniMap_Pointer
+JSON_EXPORTED: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.json | bytes=13599 | SHA256=0CA9AA54331105B095F7FBF37C4FE9119563BC83BA9ECC4DE0FAF996D1311E48 | assetNameMatches=3 | specialMapReferences=1
+ASSET_NAME_REFERENCE: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Range.json -> SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap.uasset | assetContainer=pakchunk0-extern-iosclient.utoc
+ASSET_NAME_REFERENCE: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Range.json -> SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Range.uasset | assetContainer=pakchunk0-extern-iosclient.utoc
+JSON_EXPORTED: pakchunk0-uijson-iosclient.pak | SilverPalace/Content/UI/JSONContent/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Range.json | bytes=4627 | SHA256=EA9BCBD697375290298B12AF6BC6F21D2596C2D97A3C006CB492FC45F4C212F3 | assetNameMatches=2 | specialMapReferences=0
+
+CANDIDATE MAP TEXTURE / SPRITE ASSETS
+-------------------------------------
+ASSET_INDEXED: pakchunk0-extern-iosclient.utoc | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/bg_xdt_mask.uasset | bytes=6841 | encrypted=True
+ASSET_INDEXED: pakchunk0-extern-iosclient.utoc | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_arrow.uasset | bytes=3312 | encrypted=True
+ASSET_INDEXED: pakchunk0-extern-iosclient.utoc | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_circle01.uasset | bytes=15675 | encrypted=True
+ASSET_INDEXED: pakchunk0-extern-iosclient.utoc | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_circle02.uasset | bytes=15001 | encrypted=True
+ASSET_INDEXED: pakchunk0-extern-iosclient.utoc | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_dipan.uasset | bytes=17457 | encrypted=True
+ASSET_INDEXED: pakchunk0-extern-iosclient.utoc | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_east.uasset | bytes=1473 | encrypted=True
+ASSET_INDEXED: pakchunk0-extern-iosclient.utoc | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_north.uasset | bytes=1473 | encrypted=True
+ASSET_INDEXED: pakchunk0-extern-iosclient.utoc | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_south.uasset | bytes=1473 | encrypted=True
+ASSET_INDEXED: pakchunk0-extern-iosclient.utoc | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_west.uasset | bytes=1473 | encrypted=True
+ASSET_INDEXED: pakchunk0-extern-iosclient.utoc | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhezhao.uasset | bytes=11081 | encrypted=True
+ASSET_INDEXED: pakchunk0-extern-iosclient.utoc | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhishi.uasset | bytes=3785 | encrypted=True
+ASSET_INDEXED: pakchunk1-loaduisprites-iosclient.utoc | SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhizhen.uasset | bytes=1657 | encrypted=True
+ASSET_INDEXED: pakchunk0-extern-iosclient.utoc | SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_Map_List.uasset | bytes=2162 | encrypted=True
+ASSET_INDEXED: pakchunk0-extern-iosclient.utoc | SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap.uasset | bytes=781800 | encrypted=True
+ASSET_INDEXED: pakchunk0-extern-iosclient.utoc | SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Icon.uasset | bytes=68407 | encrypted=True
+ASSET_INDEXED: pakchunk0-extern-iosclient.utoc | SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.uasset | bytes=86213 | encrypted=True
+ASSET_INDEXED: pakchunk0-extern-iosclient.utoc | SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_Map_List.uasset | bytes=2162 | encrypted=True
+ASSET_INDEXED: pakchunk0-extern-iosclient.utoc | SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_Map_ViewIcon.uasset | bytes=5233 | encrypted=True
+ASSET_INDEXED: pakchunk0-extern-iosclient.utoc | SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Icon.uasset | bytes=159141 | encrypted=True
+ASSET_INDEXED: pakchunk0-extern-iosclient.utoc | SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.uasset | bytes=64020 | encrypted=True
+ASSET_INDEXED: pakchunk0-extern-iosclient.utoc | SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Range.uasset | bytes=5134 | encrypted=True
+
+EXPORT SUMMARY
+--------------
+JSON files selected: 9
+JSON files saved: 9
+JSON files failed: 0
+Candidate map texture/sprite/widget assets: 21
+Output directory: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_configs
+CSV manifest: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_configs/MapUiConfig_Manifest.csv
+Report: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_configs/MapUiConfigExport_Report.txt
