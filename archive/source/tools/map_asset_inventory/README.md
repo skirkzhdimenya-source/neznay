@@ -678,3 +678,7 @@ Run on the Mac that contains the existing core:
 
 The report is written to `/tmp/SilverPalace_Core_MapStatus_Probe.txt` and copied to the clipboard. The helper uses only the Python standard library; no sudo is required. It checks the recorded core file size before scanning and stops rather than scanning an unexpected file. Do not rerun the previous AES-key scan as part of this task.
 
+### Troubleshooting the first core-probe version
+
+If an earlier version printed `EmbeddedSilverPalaceClientImages=0` and the segment inventory showed `<anonymous>`, that was the old helper's segment-name assumption. The corrected helper searches the executable core-segment contents and uses the address of the embedded Mach-O header to derive ASLR. Re-download it from current `main` and rerun the same command above; do not capture another core.
+
