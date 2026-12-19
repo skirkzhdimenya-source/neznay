@@ -277,7 +277,7 @@ def describe_qword(value):
                 parts.append("name=" + clean(name, 180))
             f = owner(value)
             if f:
-                parts.append("function=0x%X-%0X %s" % (
+                parts.append("function=0x%X-0x%X %s" % (
                     f.start_ea, f.end_ea, clean(idc.get_func_name(f.start_ea), 180)
                 ))
             string = read_string(value)
@@ -553,6 +553,7 @@ def main():
     inspect_map_status_registration()
     apply_project_renames()
     add("")
+    add("TOTAL_RENAME_MANIFEST_ENTRIES=%d" % len(RENAMES))
     add("END OF TRACE")
 
 
