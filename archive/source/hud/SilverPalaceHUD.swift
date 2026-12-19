@@ -444,10 +444,14 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         effect.addSubview(mapView)
         effect.addSubview(footer)
 
+        guard let contentLayoutGuide = panel.contentLayoutGuide as? NSLayoutGuide else {
+            fatalError("NSWindow.contentLayoutGuide is unavailable")
+        }
+
         NSLayoutConstraint.activate([
             mapView.leadingAnchor.constraint(equalTo: effect.leadingAnchor, constant: 9),
             mapView.trailingAnchor.constraint(equalTo: effect.trailingAnchor, constant: -9),
-            mapView.topAnchor.constraint(equalTo: panel.contentLayoutGuide.topAnchor, constant: 10),
+            mapView.topAnchor.constraint(equalTo: contentLayoutGuide.topAnchor, constant: 10),
             mapView.bottomAnchor.constraint(equalTo: footer.topAnchor, constant: -7),
 
             footer.leadingAnchor.constraint(equalTo: effect.leadingAnchor, constant: 9),
