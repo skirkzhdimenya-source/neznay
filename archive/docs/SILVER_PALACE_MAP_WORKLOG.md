@@ -1442,3 +1442,10 @@ Rerun the same pinned launcher and confirm that the arrow now points in the char
 - GitHub read-back, root layout, unchanged \`j.txt\`, and the complete recursive tree are checked in the implementation commit.
 - The target macOS launch, Swift/AppKit build, PlayCover Mach reader, and real process shutdown cannot be executed from this environment. Validate these on the Mac.
 - Required runtime checks: (1) Quit from menu and close the window; (2) force-quit the HUD; (3) send TERM/HUP to the launcher; in every case confirm the exact reader PID disappears and JSON stops updating; (4) zoom using wheel and buttons, confirm marker remains centered and gradually shrinks; (5) drag and resize window from the title bar and edge. If the helper sees a PID or command-line identity mismatch, it intentionally refuses to signal and retains the session record.
+
+
+## 43. Immutable lifecycle/zoom launcher source pin — 2026-12-19
+
+- The lifecycle helpers and updated Swift HUD source are committed in \`77684056b220a7255eabfb13e0d906dd4569f748\`.
+- The new launcher downloads its Swift, C, and helper sources from that immutable source commit; it no longer depends on a moving \`main\` raw URL.
+- The launcher itself is committed separately so the embedded source SHA always points to a commit that already contains the complete matching source set.

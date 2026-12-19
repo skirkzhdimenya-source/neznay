@@ -1,27 +1,59 @@
 #!/bin/bash
 set -euo pipefail
 
-SOURCE_REV="414796ca01335b152c7a7e8c1850f54febfaaa4d"
+SOURCE_REV="77684056b220a7255eabfb13e0d906dd4569f748"
 RAW="https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/$SOURCE_REV/archive/source"
 DIR="$HOME/SilverPalaceHUD"
 JSON="/tmp/sp_live_position.json"
 PRIV_DIR="/Library/PrivilegedHelperTools/SilverPalaceHUD"
 ROOT_READER="$PRIV_DIR/sp_live_position_reader"
 ROOT_START="$PRIV_DIR/start_reader"
+ROOT_STOP="$PRIV_DIR/stop_reader"
 SUDOERS_DIR="/private/etc/sudoers.d"
 SUDOERS_FILE="$SUDOERS_DIR/silverpalacehud"
+TMP_RULE=""
+TMP_OLD_RULE=""
+HAD_OLD_RULE=0
+HUD_PID=""
+SESSION_MAY_EXIST=0
+
+cleanup() {
+    local status=$?
+    trap - EXIT INT TERM HUP
+    if [[ "$HUD_PID" =~ ^[0-9]+$ ]] && kill -0 "$HUD_PID" 2>/dev/null; then
+        kill -TERM "$HUD_PID" 2>/dev/null || true
+        wait "$HUD_PID" 2>/dev/null || true
+    fi
+    if [[ "$SESSION_MAY_EXIST" -eq 1 ]]; then
+        if ! sudo -n "$ROOT_STOP"; then
+            echo "WARNING: automatic reader stop helper reported an error. Check its identity-safe message above."
+        fi
+    fi
+    [[ -z "$TMP_RULE" ]] || /bin/rm -f "$TMP_RULE"
+    [[ -z "$TMP_OLD_RULE" ]] || /bin/rm -f "$TMP_OLD_RULE"
+    exit "$status"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+trap 'exit 129' HUP
 
 mkdir -p "$DIR"
 cd "$DIR"
 
-echo "Downloading current HUD and reader sources..."
+echo "Downloading HUD, reader, and privileged lifecycle helpers..."
 curl -fL "$RAW/hud/SilverPalaceHUD.swift" -o SilverPalaceHUD.swift
 curl -fL "$RAW/tools/sp_live_position_reader.c" -o sp_live_position_reader.c
+curl -fL "$RAW/hud/start_reader_root.sh" -o start_reader_root.sh
+curl -fL "$RAW/hud/stop_reader_root.sh" -o stop_reader_root.sh
+chmod 755 start_reader_root.sh stop_reader_root.sh
 
-if ! /usr/bin/grep -Fq 'transform.translateX(by: center.x, yBy: center.y)' SilverPalaceHUD.swift; then
-    echo "ERROR: the downloaded HUD source does not contain the fixed AppKit API call."
-    /usr/bin/grep -n 'translateX' SilverPalaceHUD.swift || true
-    echo "Expected the immutable source revision: $SOURCE_REV"
+if ! /usr/bin/grep -Fq 'transform.translateX(by: center.x, yBy: center.y)' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'arrowBaseOrientationOffsetDegrees = 270.0' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'applicationShouldTerminateAfterLastWindowClosed' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'override func scrollWheel(with event: NSEvent)' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'styleMask: [.titled, .closable, .miniaturizable, .resizable]' SilverPalaceHUD.swift; then
+    echo "ERROR: downloaded HUD source failed its version/content checks."
     exit 1
 fi
 
@@ -40,9 +72,19 @@ if [[ ! -s "$ARROW_SOURCE" ]]; then
 fi
 cp -f "$ARROW_SOURCE" "$DIR/img_map_arrow.png"
 
-if [[ ! -x "$ROOT_READER" || ! -x "$ROOT_START" || ! -f "$SUDOERS_FILE" ]]; then
-    echo "One-time privileged reader setup is required."
-    echo "macOS will ask for your administrator password once to install a root-owned reader and a narrowly scoped launcher."
+NEEDS_PRIVILEGED_SETUP=0
+if [[ ! -x "$ROOT_READER" || ! -x "$ROOT_START" || ! -x "$ROOT_STOP" || ! -f "$SUDOERS_FILE" ]]; then
+    NEEDS_PRIVILEGED_SETUP=1
+else
+    if ! sudo -n -l "$ROOT_START" >/dev/null 2>&1 ||
+       ! sudo -n -l "$ROOT_STOP" >/dev/null 2>&1; then
+        NEEDS_PRIVILEGED_SETUP=1
+    fi
+fi
+
+if [[ "$NEEDS_PRIVILEGED_SETUP" -eq 1 ]]; then
+    echo "Installing the identity-checked reader start/stop helpers."
+    echo "macOS will ask for your administrator password to update the privileged helper and sudoers rules."
     sudo -v
 
     if ! sudo /usr/bin/grep -Eq '^[[:space:]]*#includedir[[:space:]]+/private/etc/sudoers[.]d([[:space:]]|$)' /etc/sudoers; then
@@ -56,89 +98,61 @@ if [[ ! -x "$ROOT_READER" || ! -x "$ROOT_START" || ! -f "$SUDOERS_FILE" ]]; then
         fi
     fi
 
-    TMP_HELPER="$(mktemp)"
     TMP_RULE="$(mktemp)"
-    cleanup() {
-        /bin/rm -f "$TMP_HELPER" "$TMP_RULE"
-    }
-    trap cleanup EXIT
-
-    cat > "$TMP_HELPER" <<'ROOT_HELPER'
-#!/bin/sh
-set -eu
-
-if [ "$(/usr/bin/id -u)" -ne 0 ]; then
-    echo "ERROR: privileged reader launcher must run as root."
-    exit 77
-fi
-
-READER="/Library/PrivilegedHelperTools/SilverPalaceHUD/sp_live_position_reader"
-JSON="/tmp/sp_live_position.json"
-LOG="/var/log/com.silverpalace.hud-reader.log"
-MATCH='sp_live_position_reader [0-9]+ /tmp/sp_live_position[.]json$'
-
-if [ ! -x "$READER" ]; then
-    echo "ERROR: installed read-only reader is missing."
-    exit 1
-fi
-
-/usr/bin/pkill -TERM -f "$MATCH" >/dev/null 2>&1 || true
-/bin/sleep 0.3
-/usr/bin/pkill -KILL -f "$MATCH" >/dev/null 2>&1 || true
-/bin/rm -f "$JSON"
-
-PID="$(/usr/bin/pgrep -f '[S]ilverPalaceClient' | /usr/bin/head -n 1 || true)"
-if [ -z "$PID" ]; then
-    echo "ERROR: SilverPalaceClient is not running. Open Silver Palace in PlayCover first."
-    exit 1
-fi
-
-echo "SilverPalaceClient PID: $PID"
-/usr/bin/nohup "$READER" "$PID" "$JSON" > "$LOG" 2>&1 < /dev/null &
-READER_PID=$!
-
-i=0
-while [ "$i" -lt 30 ]; do
-    if [ -s "$JSON" ] && /usr/bin/grep -Eq '"status"[[:space:]]*:[[:space:]]*"ok"' "$JSON"; then
-        echo "Reader is active. JSON: $JSON"
-        exit 0
+    TMP_OLD_RULE="$(mktemp)"
+    if sudo test -f "$SUDOERS_FILE"; then
+        HAD_OLD_RULE=1
+        sudo /bin/cat "$SUDOERS_FILE" > "$TMP_OLD_RULE"
     fi
-    /bin/sleep 0.2
-    i=$((i + 1))
-done
-
-/bin/kill -TERM "$READER_PID" >/dev/null 2>&1 || true
-echo "ERROR: reader did not produce a valid coordinate sample."
-/bin/cat "$LOG" 2>/dev/null || true
-exit 1
-ROOT_HELPER
-
-    chmod 755 "$TMP_HELPER"
-    printf '%s ALL=(root) NOPASSWD: %s ""\n' "$(/usr/bin/id -un)" "$ROOT_START" > "$TMP_RULE"
+    printf '%s ALL=(root) NOPASSWD: %s "", %s ""\n' "$(/usr/bin/id -un)" "$ROOT_START" "$ROOT_STOP" > "$TMP_RULE"
+    sudo /usr/sbin/visudo -cf "$TMP_RULE"
 
     sudo install -d -o root -g wheel -m 755 "$PRIV_DIR"
     sudo install -o root -g wheel -m 755 "$DIR/sp_live_position_reader" "$ROOT_READER"
-    sudo install -o root -g wheel -m 755 "$TMP_HELPER" "$ROOT_START"
+    sudo install -o root -g wheel -m 755 "$DIR/start_reader_root.sh" "$ROOT_START"
+    sudo install -o root -g wheel -m 755 "$DIR/stop_reader_root.sh" "$ROOT_STOP"
     sudo install -d -o root -g wheel -m 755 "$SUDOERS_DIR"
     sudo install -o root -g wheel -m 440 "$TMP_RULE" "$SUDOERS_FILE"
 
     if ! sudo /usr/sbin/visudo -c; then
-        sudo rm -f "$SUDOERS_FILE"
-        echo "ERROR: sudoers validation failed. The new passwordless rule was removed."
+        if [[ "$HAD_OLD_RULE" -eq 1 ]]; then
+            sudo install -o root -g wheel -m 440 "$TMP_OLD_RULE" "$SUDOERS_FILE"
+        else
+            sudo rm -f "$SUDOERS_FILE"
+        fi
+        echo "ERROR: sudoers validation failed. Previous sudoers content was restored."
         exit 1
     fi
-    echo "One-time setup completed. Future reader starts will not ask for a password."
+    /bin/rm -f "$TMP_RULE" "$TMP_OLD_RULE"
+    TMP_RULE=""
+    TMP_OLD_RULE=""
+    echo "Privileged lifecycle helpers installed."
 else
-    if ! cmp -s "$DIR/sp_live_position_reader" "$ROOT_READER"; then
-        echo "The installed privileged reader differs from the current source."
-        echo "Updating the root-owned read-only reader binary..."
+    NEEDS_UPDATE=0
+    if ! cmp -s "$DIR/sp_live_position_reader" "$ROOT_READER" ||
+       ! cmp -s "$DIR/start_reader_root.sh" "$ROOT_START" ||
+       ! cmp -s "$DIR/stop_reader_root.sh" "$ROOT_STOP"; then
+        NEEDS_UPDATE=1
+    fi
+    if [[ "$NEEDS_UPDATE" -eq 1 ]]; then
+        echo "Updating changed root-owned helper files..."
         sudo -v
         sudo install -o root -g wheel -m 755 "$DIR/sp_live_position_reader" "$ROOT_READER"
+        sudo install -o root -g wheel -m 755 "$DIR/start_reader_root.sh" "$ROOT_START"
+        sudo install -o root -g wheel -m 755 "$DIR/stop_reader_root.sh" "$ROOT_STOP"
     fi
 fi
 
-echo "Starting reader..."
+echo "Starting tracked reader session..."
+SESSION_MAY_EXIST=1
 sudo -n "$ROOT_START"
 
-echo "Opening live map HUD..."
-exec "$DIR/SilverPalaceHUD" "$JSON" "$DIR/img_map_arrow.png"
+echo "Opening movable and resizable live map window..."
+"$DIR/SilverPalaceHUD" "$JSON" "$DIR/img_map_arrow.png" &
+HUD_PID=$!
+if wait "$HUD_PID"; then
+    HUD_STATUS=0
+else
+    HUD_STATUS=$?
+fi
+exit "$HUD_STATUS"
