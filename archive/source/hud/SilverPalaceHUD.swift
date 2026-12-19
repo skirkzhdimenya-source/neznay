@@ -31,22 +31,118 @@ private final class MapOverlayView: NSView {
     private var playerPoint: CGPoint?
     private var playerOutsideMap = false
     private(set) var zoomScale: CGFloat = 1.0
+    private var mapFocusPoint = CGPoint(x: 0.5, y: 0.5)
+    private var followsPlayer = true
+    private var lastDragPoint: CGPoint?
 
     override var isFlipped: Bool { true }
 
-    func adjustZoom(by factor: CGFloat) {
-        zoomScale = min(max(zoomScale * factor, 1.0), 8.0)
+    func adjustZoom(by factor: CGFloat, around anchorPoint: CGPoint? = nil) {
+        let oldScale = zoomScale
+        let newScale = min(max(oldScale * factor, 1.0), 8.0)
+        guard abs(newScale - oldScale) > 0.0001 else { return }
+
+        if let image = mapImage {
+            let fittedRect = aspectFitRect(image.size, inside: bounds)
+            let oldRect = displayedImageRect(imageSize: image.size)
+            let anchorMapPoint: CGPoint? = {
+                guard let anchorPoint, oldRect.width > 0, oldRect.height > 0 else { return nil }
+                return CGPoint(
+                    x: (anchorPoint.x - oldRect.minX) / oldRect.width,
+                    y: (anchorPoint.y - oldRect.minY) / oldRect.height
+                )
+            }()
+
+            zoomScale = newScale
+            if let anchorMapPoint {
+                let newWidth = fittedRect.width * newScale
+                let newHeight = fittedRect.height * newScale
+                let desiredOriginX = anchorPoint!.x - anchorMapPoint.x * newWidth
+                let desiredOriginY = anchorPoint!.y - anchorMapPoint.y * newHeight
+                mapFocusPoint = CGPoint(
+                    x: (fittedRect.midX - desiredOriginX) / newWidth,
+                    y: (fittedRect.midY - desiredOriginY) / newHeight
+                )
+                followsPlayer = false
+            } else if oldScale <= 1.001 && newScale > 1.001 {
+                followsPlayer = true
+                mapFocusPoint = playerPoint ?? CGPoint(x: 0.5, y: 0.5)
+            }
+
+            if newScale <= 1.001 {
+                zoomScale = 1.0
+                mapFocusPoint = CGPoint(x: 0.5, y: 0.5)
+                followsPlayer = true
+            } else {
+                mapFocusPoint = boundedFocusPoint(mapFocusPoint, zoom: zoomScale)
+            }
+        } else {
+            zoomScale = newScale
+        }
+
         needsDisplay = true
     }
 
     func resetZoom() {
         zoomScale = 1.0
+        mapFocusPoint = CGPoint(x: 0.5, y: 0.5)
+        followsPlayer = true
+        needsDisplay = true
+    }
+
+    func centerOnPlayer() {
+        followsPlayer = true
+        if let playerPoint {
+            mapFocusPoint = boundedFocusPoint(playerPoint, zoom: zoomScale)
+        }
         needsDisplay = true
     }
 
     override func scrollWheel(with event: NSEvent) {
         guard event.scrollingDeltaY != 0 else { return }
-        adjustZoom(by: event.scrollingDeltaY > 0 ? 1.12 : (1.0 / 1.12))
+        let anchor = convert(event.locationInWindow, from: nil)
+        let factor: CGFloat = event.scrollingDeltaY > 0 ? 1.12 : (1.0 / 1.12)
+        adjustZoom(by: factor, around: anchor)
+    }
+
+    override func magnify(with event: NSEvent) {
+        let anchor = convert(event.locationInWindow, from: nil)
+        adjustZoom(by: 1.0 + event.magnification, around: anchor)
+    }
+
+    override func mouseDown(with event: NSEvent) {
+        lastDragPoint = convert(event.locationInWindow, from: nil)
+        NSCursor.closedHand.set()
+    }
+
+    override func mouseDragged(with event: NSEvent) {
+        guard let previous = lastDragPoint,
+              let image = mapImage,
+              zoomScale > 1.001 else { return }
+        let current = convert(event.locationInWindow, from: nil)
+        let deltaX = current.x - previous.x
+        let deltaY = current.y - previous.y
+        lastDragPoint = current
+
+        let fittedRect = aspectFitRect(image.size, inside: bounds)
+        let imageWidth = fittedRect.width * zoomScale
+        let imageHeight = fittedRect.height * zoomScale
+        guard imageWidth > 0, imageHeight > 0 else { return }
+
+        followsPlayer = false
+        mapFocusPoint.x -= deltaX / imageWidth
+        mapFocusPoint.y -= deltaY / imageHeight
+        mapFocusPoint = boundedFocusPoint(mapFocusPoint, zoom: zoomScale)
+        needsDisplay = true
+    }
+
+    override func mouseUp(with event: NSEvent) {
+        lastDragPoint = nil
+        NSCursor.openHand.set()
+    }
+
+    override func resetCursorRects() {
+        addCursorRect(bounds, cursor: .openHand)
     }
 
     func setMapImage(_ image: NSImage?) {
@@ -74,12 +170,17 @@ private final class MapOverlayView: NSView {
         playerPoint = valid
             ? CGPoint(x: CGFloat(normalizedX), y: CGFloat(normalizedY))
             : nil
+
+        if zoomScale > 1.001, followsPlayer, let playerPoint {
+            mapFocusPoint = boundedFocusPoint(playerPoint, zoom: zoomScale)
+        }
+
         needsDisplay = true
         return (pixelX, pixelY, valid)
     }
 
     override func draw(_ dirtyRect: NSRect) {
-        NSColor(calibratedWhite: 0.055, alpha: 0.97).setFill()
+        NSColor(calibratedWhite: 0.045, alpha: 1.0).setFill()
         dirtyRect.fill()
 
         guard let image = mapImage else {
@@ -87,24 +188,11 @@ private final class MapOverlayView: NSView {
             return
         }
 
-        let fittedRect = aspectFitRect(image.size, inside: bounds.insetBy(dx: 8, dy: 8))
-        let zoomedWidth = fittedRect.width * zoomScale
-        let zoomedHeight = fittedRect.height * zoomScale
-        let imageOrigin: CGPoint
-        if zoomScale > 1.001, let point = playerPoint {
-            imageOrigin = CGPoint(
-                x: bounds.midX - point.x * zoomedWidth,
-                y: bounds.midY - point.y * zoomedHeight
-            )
-        } else {
-            imageOrigin = fittedRect.origin
-        }
-        let imageRect = NSRect(
-            origin: imageOrigin,
-            size: NSSize(width: zoomedWidth, height: zoomedHeight)
-        )
-        let clipPath = NSBezierPath(rect: bounds)
+        let fittedRect = aspectFitRect(image.size, inside: bounds)
+        let imageRect = displayedImageRect(imageSize: image.size)
+        let clipPath = NSBezierPath(rect: fittedRect)
         clipPath.addClip()
+
         NSGraphicsContext.current?.imageInterpolation = .high
         image.draw(
             in: imageRect,
@@ -116,9 +204,9 @@ private final class MapOverlayView: NSView {
         )
 
         if zoomScale <= 1.001 {
-            let border = NSBezierPath(roundedRect: imageRect, xRadius: 5, yRadius: 5)
+            let border = NSBezierPath(rect: fittedRect)
             border.lineWidth = 1
-            NSColor.white.withAlphaComponent(0.45).setStroke()
+            NSColor.white.withAlphaComponent(0.16).setStroke()
             border.stroke()
         }
 
@@ -135,10 +223,33 @@ private final class MapOverlayView: NSView {
                 .foregroundColor: NSColor.systemOrange
             ]
             (message as NSString).draw(
-                at: NSPoint(x: imageRect.minX + 8, y: imageRect.minY + 8),
+                at: NSPoint(x: fittedRect.minX + 10, y: fittedRect.minY + 10),
                 withAttributes: attributes
             )
         }
+    }
+
+    private func displayedImageRect(imageSize: NSSize) -> NSRect {
+        let fittedRect = aspectFitRect(imageSize, inside: bounds)
+        guard zoomScale > 1.001 else { return fittedRect }
+
+        let width = fittedRect.width * zoomScale
+        let height = fittedRect.height * zoomScale
+        let focus = boundedFocusPoint(mapFocusPoint, zoom: zoomScale)
+        return NSRect(
+            x: fittedRect.midX - focus.x * width,
+            y: fittedRect.midY - focus.y * height,
+            width: width,
+            height: height
+        )
+    }
+
+    private func boundedFocusPoint(_ point: CGPoint, zoom: CGFloat) -> CGPoint {
+        let halfVisible = CGFloat(0.5 / Double(max(zoom, 1.0)))
+        return CGPoint(
+            x: min(max(point.x, halfVisible), 1.0 - halfVisible),
+            y: min(max(point.y, halfVisible), 1.0 - halfVisible)
+        )
     }
 
     private func aspectFitRect(_ imageSize: NSSize, inside rect: NSRect) -> NSRect {
@@ -160,7 +271,7 @@ private final class MapOverlayView: NSView {
     private func drawPlayerMarker(at center: CGPoint) {
         guard let image = playerArrowImage else { return }
 
-        let markerSize = CGFloat(max(12.0, 26.0 / pow(Double(zoomScale), 0.25)))
+        let markerSize = CGFloat(max(20.0, 23.0 / pow(Double(zoomScale), 0.06)))
         let angle = CGFloat((playerYawDegrees ?? 0.0) + arrowBaseOrientationOffsetDegrees)
         let markerRect = NSRect(
             x: -markerSize * 0.5,
@@ -193,11 +304,12 @@ private final class MapOverlayView: NSView {
             .foregroundColor: NSColor.secondaryLabelColor,
             .paragraphStyle: paragraph
         ]
-        let message = "Choose the existing full map image\nfrom the SP HUD menu"
+        let message = "Choose the existing full map image\\nfrom the SP HUD menu"
         let textRect = bounds.insetBy(dx: 18, dy: 18)
         (message as NSString).draw(in: textRect, withAttributes: attributes)
     }
 }
+
 
 final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private let outputURL: URL
@@ -208,11 +320,8 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private let zoomLabel = NSTextField(labelWithString: "ZOOM 100%")
     private var timer: Timer?
     private var statusItem: NSStatusItem!
-    private let xLabel = NSTextField(labelWithString: "X  —")
-    private let yLabel = NSTextField(labelWithString: "Y  —")
-    private let zLabel = NSTextField(labelWithString: "Z  —")
-    private let infoLabel = NSTextField(labelWithString: "Waiting for reader…")
-    private let stateLabel = NSTextField(labelWithString: "NO DATA")
+    private let coordinateLabel = NSTextField(labelWithString: "X —   Y —   Z —")
+    private let stateLabel = NSTextField(labelWithString: "WAITING")
     private let mapInfoLabel = NSTextField(labelWithString: "NO MAP IMAGE SELECTED")
     private let mapView = MapOverlayView(frame: .zero)
     private var selectedMapURL: URL?
@@ -244,19 +353,19 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     private func buildPanel() {
-        let size = NSSize(width: 560, height: 650)
+        let size = NSSize(width: 560, height: 490)
         panel = NSWindow(
             contentRect: NSRect(origin: .zero, size: size),
             styleMask: [.titled, .closable, .miniaturizable, .resizable],
             backing: .buffered,
             defer: false
         )
-        panel.title = "Silver Palace Live Map"
-        panel.minSize = NSSize(width: 390, height: 470)
+        panel.title = "Silver Palace Map"
+        panel.minSize = NSSize(width: 420, height: 390)
         panel.maxSize = NSSize(width: 1600, height: 1400)
         panel.isReleasedWhenClosed = false
         panel.delegate = self
-        panel.isMovableByWindowBackground = true
+        panel.isMovableByWindowBackground = false
         panel.isOpaque = false
         panel.backgroundColor = .clear
         panel.hasShadow = true
@@ -271,78 +380,81 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         effect.blendingMode = .behindWindow
         effect.state = .active
         effect.wantsLayer = true
-        effect.layer?.cornerRadius = 13
+        effect.layer?.cornerRadius = 10
         effect.layer?.masksToBounds = true
         panel.contentView = effect
 
-        let title = NSTextField(labelWithString: "SILVER PALACE  /  LIVE MAP")
-        title.font = NSFont.systemFont(ofSize: 11, weight: .bold)
-        title.textColor = .secondaryLabelColor
+        stateLabel.font = NSFont.systemFont(ofSize: 10, weight: .semibold)
+        stateLabel.textColor = .systemOrange
+        stateLabel.lineBreakMode = .byTruncatingTail
+        stateLabel.setContentHuggingPriority(.required, for: .horizontal)
 
-        configureCoordinateLabel(xLabel)
-        configureCoordinateLabel(yLabel)
-        configureCoordinateLabel(zLabel)
+        coordinateLabel.font = NSFont.monospacedSystemFont(ofSize: 9, weight: .medium)
+        coordinateLabel.textColor = .secondaryLabelColor
+        coordinateLabel.lineBreakMode = .byTruncatingTail
+        coordinateLabel.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
 
-        mapInfoLabel.font = NSFont.monospacedSystemFont(ofSize: 8.5, weight: .regular)
+        mapInfoLabel.font = NSFont.monospacedSystemFont(ofSize: 8, weight: .regular)
         mapInfoLabel.textColor = .secondaryLabelColor
         mapInfoLabel.lineBreakMode = .byTruncatingMiddle
 
-        infoLabel.font = NSFont.monospacedSystemFont(ofSize: 9, weight: .regular)
-        infoLabel.textColor = .secondaryLabelColor
-        infoLabel.lineBreakMode = .byTruncatingMiddle
-
-        stateLabel.font = NSFont.systemFont(ofSize: 9, weight: .semibold)
-        stateLabel.textColor = .systemOrange
-
         mapView.wantsLayer = true
-        mapView.layer?.cornerRadius = 8
+        mapView.layer?.cornerRadius = 5
         mapView.layer?.masksToBounds = true
         mapView.translatesAutoresizingMaskIntoConstraints = false
         mapView.heightAnchor.constraint(equalTo: mapView.widthAnchor, multiplier: 0.8).isActive = true
+        mapView.toolTip = "Scroll to zoom. Hold the left mouse button and drag to move the map."
 
-        let coordinateStack = NSStackView(views: [xLabel, yLabel, zLabel])
-        coordinateStack.orientation = .horizontal
-        coordinateStack.alignment = .centerY
-        coordinateStack.distribution = .fillEqually
-        coordinateStack.spacing = 8
-
-        zoomLabel.font = NSFont.monospacedSystemFont(ofSize: 10, weight: .semibold)
+        zoomLabel.font = NSFont.monospacedSystemFont(ofSize: 9, weight: .semibold)
         zoomLabel.textColor = .secondaryLabelColor
         zoomLabel.alignment = .center
+        zoomLabel.setContentHuggingPriority(.required, for: .horizontal)
+
         let zoomOutButton = NSButton(title: "−", target: self, action: #selector(zoomOut))
         let zoomInButton = NSButton(title: "+", target: self, action: #selector(zoomIn))
-        let zoomResetButton = NSButton(title: "Reset", target: self, action: #selector(resetZoom))
-        for button in [zoomOutButton, zoomInButton, zoomResetButton] {
+        let centerButton = NSButton(title: "Center", target: self, action: #selector(centerOnPlayer))
+        let resetButton = NSButton(title: "1:1", target: self, action: #selector(resetZoom))
+        for button in [zoomOutButton, zoomInButton, centerButton, resetButton] {
             button.bezelStyle = .rounded
             button.controlSize = .small
         }
-        let zoomStack = NSStackView(views: [zoomOutButton, zoomLabel, zoomInButton, zoomResetButton])
+        zoomOutButton.toolTip = "Zoom out"
+        zoomInButton.toolTip = "Zoom in"
+        centerButton.toolTip = "Follow the player again"
+        resetButton.toolTip = "Reset zoom to 100%"
+
+        let zoomStack = NSStackView(views: [zoomOutButton, zoomLabel, zoomInButton, centerButton, resetButton])
         zoomStack.orientation = .horizontal
         zoomStack.alignment = .centerY
-        zoomStack.spacing = 6
+        zoomStack.spacing = 4
+        zoomStack.setContentHuggingPriority(.required, for: .horizontal)
 
-        let stack = NSStackView(views: [
-            title,
-            coordinateStack,
-            zoomStack,
-            mapView,
-            mapInfoLabel,
-            infoLabel,
-            stateLabel
-        ])
+        let spacer = NSView()
+        spacer.setContentHuggingPriority(.defaultLow, for: .horizontal)
+
+        let footer = NSStackView(views: [stateLabel, coordinateLabel, spacer, zoomStack])
+        footer.orientation = .horizontal
+        footer.alignment = .centerY
+        footer.distribution = .fill
+        footer.spacing = 8
+        footer.translatesAutoresizingMaskIntoConstraints = false
+
+        let stack = NSStackView(views: [mapView, footer])
         stack.orientation = .vertical
         stack.alignment = .leading
         stack.distribution = .fill
-        stack.spacing = 6
+        stack.spacing = 7
         stack.translatesAutoresizingMaskIntoConstraints = false
         effect.addSubview(stack)
 
         NSLayoutConstraint.activate([
-            stack.leadingAnchor.constraint(equalTo: effect.leadingAnchor, constant: 14),
-            stack.trailingAnchor.constraint(equalTo: effect.trailingAnchor, constant: -14),
-            stack.topAnchor.constraint(equalTo: effect.topAnchor, constant: 12),
-            stack.bottomAnchor.constraint(lessThanOrEqualTo: effect.bottomAnchor, constant: -10),
-            mapView.widthAnchor.constraint(equalTo: stack.widthAnchor)
+            stack.leadingAnchor.constraint(equalTo: effect.leadingAnchor, constant: 9),
+            stack.trailingAnchor.constraint(equalTo: effect.trailingAnchor, constant: -9),
+            stack.topAnchor.constraint(equalTo: effect.topAnchor, constant: 10),
+            stack.bottomAnchor.constraint(equalTo: effect.bottomAnchor, constant: -10),
+            mapView.widthAnchor.constraint(equalTo: stack.widthAnchor),
+            footer.widthAnchor.constraint(equalTo: stack.widthAnchor),
+            footer.heightAnchor.constraint(equalToConstant: 28)
         ])
 
         if let frame = NSScreen.main?.visibleFrame {
@@ -356,9 +468,9 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     private func configureCoordinateLabel(_ label: NSTextField) {
-        label.font = NSFont.monospacedSystemFont(ofSize: 12, weight: .medium)
-        label.textColor = .labelColor
-        label.lineBreakMode = .byClipping
+        label.font = NSFont.monospacedSystemFont(ofSize: 9, weight: .medium)
+        label.textColor = .secondaryLabelColor
+        label.lineBreakMode = .byTruncatingTail
     }
 
     private func buildMenuBarItem() {
@@ -498,6 +610,7 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             )
             mapInfoLabel.textColor = .systemOrange
         }
+        mapView.toolTip = "Scroll to zoom. Hold the left mouse button and drag to move the map.\n\(mapInfoLabel.stringValue)"
     }
 
     @objc private func zoomIn() {
@@ -516,7 +629,12 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     private func updateZoomLabel() {
-        zoomLabel.stringValue = "ZOOM \(Int((mapView.zoomScale * 100.0).rounded()))%"
+        zoomLabel.stringValue = "\(Int((mapView.zoomScale * 100.0).rounded()))%"
+    }
+
+    @objc private func centerOnPlayer() {
+        mapView.centerOnPlayer()
+        updateZoomLabel()
     }
 
     @objc private func togglePanel() {
@@ -534,16 +652,15 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private func refresh() {
         guard let data = try? Data(contentsOf: outputURL),
               let sample = try? JSONDecoder().decode(PositionSample.self, from: data) else {
-            stateLabel.stringValue = "WAITING FOR ROOT READER"
+            stateLabel.stringValue = "WAITING FOR READER"
             stateLabel.textColor = .systemOrange
-            infoLabel.stringValue = outputURL.path
+            coordinateLabel.stringValue = "X —   Y —   Z —"
             return
         }
 
         if sample.status != "ok" {
             stateLabel.stringValue = sample.error ?? "READ ERROR"
             stateLabel.textColor = .systemRed
-            infoLabel.stringValue = "PID \(sample.pid ?? 0)"
             return
         }
 
@@ -552,36 +669,34 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
               let x = sample.x, let y = sample.y, let z = sample.z else {
             stateLabel.stringValue = "STALE DATA"
             stateLabel.textColor = .systemOrange
-            infoLabel.stringValue = "Reader is not updating"
             return
         }
 
-        xLabel.stringValue = String(format: "X %12.3f", x)
-        yLabel.stringValue = String(format: "Y %12.3f", y)
-        zLabel.stringValue = String(format: "Z %12.3f", z)
+        coordinateLabel.stringValue = String(format: "X %.0f   Y %.0f   Z %.0f", x, y, z)
 
         let mapPosition = mapView.setWorldPosition(x: x, y: y, yaw: sample.yaw)
         updateZoomLabel()
-        updateMapImageStatus()
 
-        let pawn = sample.pawn ?? "unknown"
-        infoLabel.stringValue = "PID \(sample.pid ?? 0)   Pawn \(pawn)"
-        if !arrowImageLoaded {
-            stateLabel.stringValue = "LIVE  •  ORIGINAL img_map_arrow.png NOT LOADED"
+        if selectedMapURL == nil {
+            stateLabel.stringValue = "MAP IMAGE NEEDED"
+            stateLabel.textColor = .systemOrange
+        } else if !arrowImageLoaded {
+            stateLabel.stringValue = "ARROW NOT LOADED"
             stateLabel.textColor = .systemOrange
         } else if mapPosition.2 {
-            if let yaw = sample.yaw {
-                stateLabel.stringValue = "LIVE  •  map px \(Int(mapPosition.0.rounded())), \(Int(mapPosition.1.rounded()))  •  yaw \(Int(yaw.rounded()))°"
+            if sample.yaw != nil {
+                stateLabel.stringValue = "● LIVE"
                 stateLabel.textColor = .systemGreen
             } else {
-                stateLabel.stringValue = "LIVE  •  map position valid  •  HEADING UNAVAILABLE"
+                stateLabel.stringValue = "● LIVE  •  NO HEADING"
                 stateLabel.textColor = .systemOrange
             }
         } else {
-            stateLabel.stringValue = "LIVE  •  PLAYER OUTSIDE MAP EXTENT"
+            stateLabel.stringValue = "PLAYER OUTSIDE MAP"
             stateLabel.textColor = .systemOrange
         }
     }
+
 }
 
 let outputPath = CommandLine.arguments.count > 1
