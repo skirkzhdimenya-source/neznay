@@ -1279,3 +1279,24 @@ The helper registers the same 18 selected installed-client containers, validates
 Source API check: SaveAsset(GameFile) exists in the exact CUE4Parse revision a7e32148 used by this project. The new helper and csproj were fetched back from GitHub and statically checked for expected target paths, key-validation order, and balanced braces/parentheses. It has not been built or run on the user's Mac, so compilation and output remain unverified.
 
 Next step: inspect MapUiConfigExport_Report.txt and the exported UMG_BigMap JSON files. Follow the actual widget/resource references to the exact base-map texture, material, render target, or partition/region composition. Only then identify and export the complete current map. Do not ask the user to recheck the existing PNG set or repeat the process audit.
+ 
+## 38. BigMap UI asset family and container-version collision — 2026-12-19
+
+The user's MapUiConfigExport report confirmed:
+- 74 selected UI JSON records were exported and none failed.
+- The previous literal asset-name scan reported zero matches.
+- The candidate-asset scan at that time contained 79 entries, but it was scoped to CommonSubModule/MapUI and GlobalMap, and did not include the separate `UI/Common/Atlas/Icon/BigMap/` family. Therefore zero references did not prove that the BigMap JSON contains no image references; the relevant candidate names had not all been included in the search.
+- `UMG_BigMap_Panel_New.json` appeared three times in the mounted inventory: once in PlayCover UIJSON (165,866 bytes), once in BaseSpecial 1.0.0.10 UIJSON (165,882 bytes), and once in BaseSpecial 1.0.0.20 UIJSON (165,882 bytes). The prior JSON exporter wrote all of these to the same output path; the files could overwrite one another. Treat the prior single output file as source-ambiguous.
+
+Additional installed-client asset paths from the inventory:
+- `UI/Common/Atlas/Icon/BigMap/` contains a large family of map UI images, including many `Img_BigMap_Bg_*`; some package sizes are substantially larger than ordinary small icons (for example `Img_BigMap_Bg_3` 100,881 bytes and `Img_BigMap_Bg_32` 172,801 bytes). These are promising candidates but are not yet proven to be the open-world map background.
+- `UI/Common/Atlas/Sprites/CommonSubModule/MapUI/` contains assets outside the earlier `CBT2_Map/Mask` subset, including base `SP_WP_*` textures, `Map/SP_WP_Block_Boundary_Line`, `Map/SP_WP_Sub_Regions_Boundary_Line`, and `T_BaseMap_Transparent`.
+- The map resource set is therefore broader than the ten mask PNGs previously emphasized. Do not conclude that the complete live map is missing from the client simply because the first mask images have partial coverage.
+
+Tool corrections and scope:
+- `MapUiConfigExport.cs` now includes `UI/Common/Atlas/Icon/BigMap/` names in the config reference scan and writes each JSON beneath a directory named for its source container. It records source-container name and SHA-256 to prevent source variants with identical virtual paths from overwriting one another.
+- `MapWorldAssetsExport.cs` now exports textures from the full `UI/Common/Atlas/Icon/BigMap/` folder and the full `UI/Common/Atlas/Sprites/CommonSubModule/MapUI/` tree, in addition to prior region/POI/GlobalMap targets. Its default output directory is now `ui_map_resources_expanded`, preserving the older export folder.
+- New helper source commits: MapUiConfigExport.cs `d3f7997b6a5511115bbf8414b8aac8b54013c3a8`; MapWorldAssetsExport.cs `b1ce5b75f660ecd8fa3c6e23b2e49a29ff36a545`.
+- The exact CUE4Parse a7e32148 source confirms `SaveAsset(GameFile)`, `VfsEntry.Vfs`, and `IVfsReader.Name`. The two helpers were fetched back and statically checked for these API members and basic delimiter/path invariants; neither was built or executed on the user's Mac.
+
+Next: compare the three source-specific `UMG_BigMap_Panel_New.json` copies and follow references to the `Img_BigMap_Bg_*`, `SP_WP_*`, boundary-line, and base-map assets. Inspect the newly exported PNGs from `ui_map_resources_expanded`. Only after identifying which source version and widget is actually active should a texture or assembled layer set be called the current complete map.
