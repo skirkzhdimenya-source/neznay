@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import hashlib
 import importlib
 import math
 import re
@@ -10,6 +11,9 @@ CORE = Path.home() / "sp.multikey.core"
 BASE_PROBE = Path("/tmp/ProbeCoreMapStatus.py")
 BASE_REPORT = Path("/tmp/SilverPalace_Core_MapStatus_Probe.txt")
 EXPECTED_CORE_BYTES = 11_733_532_672
+EXPECTED_BASE_PROBE_BLOB = "17cba81e09ca117d12ce3732334175569776c356"
+EXPECTED_ASLR_SLIDE = "ASLRSlide=0x4D0000"
+EXPECTED_UCLASS_POINTER = "SPMapStatusUClassPointer=0x78B5A6C10"
 IDA_IMAGE_BASE = 0x100000000
 IDA_UCLASS_SLOT = 0x10D597848
 CLASS_PRIVATE_OFFSET = 0x10
@@ -47,6 +51,10 @@ def main():
         fail(f"Core size mismatch: expected {EXPECTED_CORE_BYTES}, got {CORE.stat().st_size}")
     if not BASE_PROBE.is_file():
         fail(f"Missing verified base helper: {BASE_PROBE}")
+    base_bytes = BASE_PROBE.read_bytes()
+    actual_base_blob = hashlib.sha1(b"blob " + str(len(base_bytes)).encode() + b"\\0" + base_bytes).hexdigest()
+    if actual_base_blob != EXPECTED_BASE_PROBE_BLOB:
+        fail(f"Unexpected base helper Git blob: {actual_base_blob}")
     if not BASE_REPORT.is_file():
         fail(f"Missing completed report from the previous probe: {BASE_REPORT}")
 
@@ -56,6 +64,8 @@ def main():
     report_text = BASE_REPORT.read_text(encoding="utf-8")
     if "STATUS=COMPLETE" not in report_text:
         fail("The previous SPMapStatus report is not complete")
+    if EXPECTED_ASLR_SLIDE not in report_text or EXPECTED_UCLASS_POINTER not in report_text:
+        fail("The previous report does not match the verified core image/USPMapStatus instance scan")
     matches = OBJECT_LINE.findall(report_text)
     if not matches:
         fail("No candidate Object= lines were found in the previous report")
