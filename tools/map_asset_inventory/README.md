@@ -372,7 +372,7 @@ The earlier 10-mounted-VFS / 23,241-indexed-file counts came from a different re
 
 ### Current targeted package diagnostic
 
-Source: `tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs`, commit `6c66af134e56b203e70dc4b341803294d67bedbe`.
+Source: `tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs`, commit `92c69a0e3bdf3d030877f29896d27329d481b76c`.
 Project file: `tools/map_asset_inventory/chest_probe/MainMapTextureExport.csproj`, unchanged source commit `204bb2002284fa69b9286b15681e0adb9f6afd28`.
 
 Run from the existing `~/SilverPalaceMapInventory/chest_probe` folder:
@@ -383,7 +383,7 @@ set -euo pipefail
 cd ~/SilverPalaceMapInventory/chest_probe
 
 curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/204bb2002284fa69b9286b15681e0adb9f6afd28/tools/map_asset_inventory/chest_probe/MainMapTextureExport.csproj" -o MainMapTextureExport.csproj
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/6c66af134e56b203e70dc4b341803294d67bedbe/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/92c69a0e3bdf3d030877f29896d27329d481b76c/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
 
 dotnet run -v:q --project MainMapTextureExport.csproj -- --package-diagnostic
 ```
