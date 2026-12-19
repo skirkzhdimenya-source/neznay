@@ -8,6 +8,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="MapLuaModuleExport.cs" />
-    <ProjectReference Include="../../CUE4Parse/CUE4Parse/CUE4Parse.csproj" />
+    <PackageReference Include="CUE4Parse" Version="1.2.2.202612" />
   </ItemGroup>
 </Project>
