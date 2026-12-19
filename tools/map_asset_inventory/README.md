@@ -128,3 +128,14 @@ Use the focused read-only helper:
     curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/8087453e1ed5867453f52bae940074ad498d92ab/tools/map_asset_inventory/chest_probe/ida_iostore_ias_config_trace.py" -o /tmp/ida_iostore_ias_config_trace.py
 
 In the existing SilverPalaceClient IDA database, select File -> Script file and run `/tmp/ida_iostore_ias_config_trace.py`. It writes `/tmp/SilverPalace_IoStore_IAS_Config_Trace.txt` and copies the report when `pbcopy` is available. It dumps the two candidate functions, their callers and direct call targets, assembly, and Hex-Rays pseudocode when available. It does not rename or patch IDA items, attach to the game, inspect the core, or scan process memory. The helper has been committed and fetched back for content verification; it has not yet been executed in IDA.
+
+
+### Follow-up: trace the actual Ias.EncryptionKey value consumer
+
+The user's execution of `ida_iostore_ias_config_trace.py` confirmed that `sub_1023B9E18` obtains `Ias.EncryptionKey=` through `sub_10112CCCC`. When the setting is present, it calls `sub_1023BA954(&value)` at `0x1023B9FAC`. The call has no return value check at the callsite, so inspect it as a side-effecting value handler first. The same routine independently reads `Ias.TocUrl=` and validates an `.iochunktoc` URL; do not assume the encryption setting is the TOC URL or that either value is the local container's Default AES key.
+
+Use the next focused read-only helper:
+
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/0ced86ca16f6a678ca3cf4c2586495a48c2abd44/tools/map_asset_inventory/chest_probe/ida_iostore_ias_value_trace.py" -o /tmp/ida_iostore_ias_value_trace.py
+
+In the existing SilverPalaceClient IDA database, select File -> Script file and run `/tmp/ida_iostore_ias_value_trace.py`. It writes `/tmp/SilverPalace_IAS_EncryptionKey_Value_Trace.txt` and copies the report when `pbcopy` is available. It dumps `sub_1023BA954` (the value handler), `sub_10112CCCC` (configuration string lookup), and `sub_1023B8BEC` (the IoStoreOnDemand.ini fallback/config loader), including callers, direct calls, disassembly, and Hex-Rays pseudocode when available. It performs no renames, patches, process attachment, core inspection, or memory scan. The helper is committed and fetched back for content verification; it has not yet been executed in IDA.
