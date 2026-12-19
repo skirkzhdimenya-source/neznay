@@ -706,10 +706,10 @@ mapPixelY = ((worldY - centerY) / worldHeight + 0.5 - offsetY) * scale * imageHe
 
 ### New focused verifier
 
-- Added `archive/source/tools/map_asset_inventory/VerifyCoreMapStatusCandidates.py`.
+- Added `archive/source/tools/map_asset_inventory/VerifyCoreMapStatusCandidates.py` (final source commit `6fbd8a3705f6612537d96cc4180fa04ac910def4`, blob `77cd4130824b237cb8fd3c713a47a8c483623922`).
 - It consumes the existing local `/tmp/SilverPalace_Core_MapStatus_Probe.txt` and `~/sp.multikey.core`, imports the already verified base helper `/tmp/ProbeCoreMapStatus.py`, and validates only candidate addresses already present in the successful report.
 - It pins the base helper Git blob SHA to `17cba81e09ca117d12ce3732334175569776c356` and requires the previous report to contain the verified slide `0x4D0000` and UClass pointer `0x78B5A6C10`.
-- Strict checks: exact `ClassPrivate` match; vtable pointer must be in a file-backed, read-only, non-writable, non-executable segment of the embedded main image; at least one of the first eight vtable entries must point into a file-backed executable segment of that same image; UObject `InternalIndex` must be positive.
+- Strict checks: exact `ClassPrivate` match; vtable pointer must lie in a file-backed non-executable data segment of the embedded main image and its actual core mapping must be read-only/non-writable/non-executable; at least one of the first eight vtable entries must point into a file-backed executable segment of that same image and have an executable core mapping; UObject `InternalIndex` must be positive.
 - It separately labels configured map objects based on finite positive image/world dimensions, valid PixelSizeRate, and nonzero MapType.
 - It does not rescan all 11.7 GB for the UClass pointer, attach to the game, modify the core, or create a new dump.
 - Source was committed and fetched back for inspection. It has **not** been run on the user's Mac, and full Python syntax/runtime validation is not claimed here.
