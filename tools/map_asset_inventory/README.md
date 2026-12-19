@@ -353,8 +353,8 @@ Use the isolated `MainMapTextureExport.csproj` and `MainMapTextureExport.cs` hel
 Run from the existing `~/SilverPalaceMapInventory/chest_probe` folder:
 
 ```bash
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/0f14ff768e879781f36552398abfddfbde3cc43e/tools/map_asset_inventory/chest_probe/MainMapTextureExport.csproj" -o MainMapTextureExport.csproj
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/0f14ff768e879781f36552398abfddfbde3cc43e/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/899e574f4a3ddb0781af577db139bc1499f9954e/tools/map_asset_inventory/chest_probe/MainMapTextureExport.csproj" -o MainMapTextureExport.csproj
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/899e574f4a3ddb0781af577db139bc1499f9954e/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
 dotnet run --project MainMapTextureExport.csproj
 ```
 
