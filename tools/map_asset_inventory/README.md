@@ -348,15 +348,16 @@ The exporter prints the chunk compression method, the deserialized export type, 
 
 The earlier `SilverPalace_MainMapProbe.txt` report lists 99 `Texture2D` exports named `SP_OW_Main_HLOD1_256m_599m_L0_X..._Y..._Mobile_Texture_BaseColor`. The names contain 84 unique X/Y coordinate pairs. These are HLOD BaseColor material textures; they are candidates to inspect, not a confirmed full-map image or a ready-to-stitch geographic atlas.
 
-Use the isolated `MainMapTextureExport.csproj` and `MainMapTextureExport.cs` helper. It is pinned to the previously researched `Normal-1.0.0.31-001` content directory plus the installed `global.utoc`, reads the existing 342-entry AES mapping file at `/tmp/SilverPalace_AES_Key_All342.txt`, and resolves only the known `/Game/Maps/WP/SP_OW_Main/SP_OW_Main` package by hashing its exact package name and matching its `ExportBundleData` chunk in the registered IoStore TOCs. It no longer assumes the package must appear in `provider.Files` or the Directory Index. It does not recurse through other version directories, inspect `.33` content, attach to the game, read the core, or export the chest mesh.
+Use the isolated `MainMapTextureExport.csproj` and `MainMapTextureExport.cs` helper. It is pinned to the `Normal-1.0.0.31-001` content directory plus the installed PlayCover `global.utoc`, reads the existing 342-entry AES mapping file at `/tmp/SilverPalace_AES_Key_All342.txt`, and limits its package diagnostics to the five mounted `mapswpsp_ow_main` readers. The current diagnostic build reads each of those readers' decoded `ContainerHeader` chunk and tests header parsing under both `GAME_SilverPalace` and standard `GAME_UE5_4`. Package loading and PNG export are intentionally disabled for this diagnostic run. It does not recurse through other version directories, inspect `.33`, attach to the game, read the core, or export the chest mesh.
 
 Run from the existing `~/SilverPalaceMapInventory/chest_probe` folder:
 
 ```bash
 curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/204bb2002284fa69b9286b15681e0adb9f6afd28/tools/map_asset_inventory/chest_probe/MainMapTextureExport.csproj" -o MainMapTextureExport.csproj
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/204bb2002284fa69b9286b15681e0adb9f6afd28/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/5cbbcc2329bc72f562ea65aff2037230a1ddec25/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
 dotnet run --project MainMapTextureExport.csproj
 ```
+
 
 PNG files and `HLOD_Texture_Manifest.csv` are written below `~/SilverPalaceMapInventory/map_image_probe/hlod_textures`. This is an exploratory extraction, not proof that the HLOD textures form the in-game full map. The helper has been source-checked against CUE4Parse revision `a7e32148` and fetched back from GitHub; local compilation and export are pending.
 
@@ -374,3 +375,6 @@ Latest diagnostic note: the user's local build succeeded, but the assumed main-m
 
 
 The user's latest diagnostic run showed that the five mounted `mapswpsp_ow_main` containers contain 17 base `ExportBundleData` chunks in total (per-reader package-index counts 5, 3, 1, 3, and 5), but none matched the guessed `/Game/Maps/WP/SP_OW_Main/SP_OW_Main` PackageId. The helper now enumerates those exact 17 entries from the five readers' `PackageIdIndex`, prints each PackageId and indexed package path, and attempts to load each package to report its decoded `IoPackage.Name` and export count. It selects a package for HLOD PNG export only when the expected `SP_OW_Main_HLOD1_..._Mobile_Texture_BaseColor` exports are present. This replaces guessing the root package name with direct identification of the map-container package entries. Source commit: 204bb2002284fa69b9286b15681e0adb9f6afd28. Local build and run are pending.
+
+
+The user's latest successful build then enumerated 17 base packages from the five map-split readers. Every attempt to load those packages failed before package parsing with the same `Invalid bool value` error, while parsing the reader's `ContainerHeader`. The current helper therefore stops after a targeted header diagnostic: it prints the raw header signature/version and first/last bytes, then attempts to parse the same decoded bytes with the Silver Palace and standard UE 5.4 profiles. The purpose is to verify the profile-specific 8-byte adjustment in CUE4Parse's `FIoContainerHeader` parser; that adjustment is a candidate explanation, not yet a confirmed root cause. Source is pinned to `5cbbcc2329bc72f562ea65aff2037230a1ddec25`; a local build and run are pending.
