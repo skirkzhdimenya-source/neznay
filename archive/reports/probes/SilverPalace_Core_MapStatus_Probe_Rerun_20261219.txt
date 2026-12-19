@@ -1,0 +1,97 @@
+SILVER PALACE EXISTING CORE — SPMapStatus INSTANCE PROBE
+=========================================================
+Core: /Users/denisrazuvaev/sp.multikey.core
+Access: read-only mmap; no process attach, no memory writes, no new core capture.
+Target: resolve IDA global qword_10D597848 and find UObject instances whose ClassPrivate is that UClass.
+Reads only the 0xE0-byte prefix needed for the known fields through +0xD8; this is not a class-size claim.
+
+CoreBytes=11733532672
+MachHeader: magic=0xFEEDFACF cpu=0x100000C filetype=4 ncmds=9804 sizeofcmds=721664
+FileBackedSegments=9736
+Segment inventory (first 80):
+  <anonymous>      vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 prot=0x5
+  <anonymous>      vm=0x10BA50000 vmsize=0x19D0000 fileoff=0xB694000 filesize=0x19D0000 prot=0x1
+  <anonymous>      vm=0x10D420000 vmsize=0x1B0000 fileoff=0xD064000 filesize=0x1B0000 prot=0x3
+  <anonymous>      vm=0x10D5D0000 vmsize=0x4E0000 fileoff=0xD214000 filesize=0x4E0000 prot=0x3
+  <anonymous>      vm=0x10DAB0000 vmsize=0x42C000 fileoff=0xD6F4000 filesize=0x42C000 prot=0x1
+  <anonymous>      vm=0x10DEDC000 vmsize=0x8000 fileoff=0xDB20000 filesize=0x8000 prot=0x3
+  <anonymous>      vm=0x10DEE4000 vmsize=0x8000 fileoff=0xDB28000 filesize=0x8000 prot=0x1
+  <anonymous>      vm=0x10DEEC000 vmsize=0x4000 fileoff=0xDB30000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x10DEF0000 vmsize=0x8000 fileoff=0xDB34000 filesize=0x8000 prot=0x5
+  <anonymous>      vm=0x10DEF8000 vmsize=0x4000 fileoff=0xDB3C000 filesize=0x4000 prot=0x3
+  <anonymous>      vm=0x10DEFC000 vmsize=0x8000 fileoff=0xDB40000 filesize=0x8000 prot=0x1
+  <anonymous>      vm=0x10E160000 vmsize=0x40000 fileoff=0xDB48000 filesize=0x40000 prot=0x3
+  <anonymous>      vm=0x10E1A0000 vmsize=0x4000 fileoff=0xDB88000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x10E1A4000 vmsize=0x8000 fileoff=0xDB8C000 filesize=0x8000 prot=0x3
+  <anonymous>      vm=0x10E1AC000 vmsize=0x80000 fileoff=0xDB94000 filesize=0x80000 prot=0x3
+  <anonymous>      vm=0x10E22C000 vmsize=0x4000 fileoff=0xDC14000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x10E230000 vmsize=0xC000 fileoff=0xDC18000 filesize=0xC000 prot=0x5
+  <anonymous>      vm=0x10E23C000 vmsize=0x8000 fileoff=0xDC24000 filesize=0x8000 prot=0x1
+  <anonymous>      vm=0x10E244000 vmsize=0x4000 fileoff=0xDC2C000 filesize=0x4000 prot=0x3
+  <anonymous>      vm=0x10E248000 vmsize=0xC000 fileoff=0xDC30000 filesize=0xC000 prot=0x5
+  <anonymous>      vm=0x10E254000 vmsize=0x4000 fileoff=0xDC3C000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x10E258000 vmsize=0x4000 fileoff=0xDC40000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x10E25C000 vmsize=0x4000 fileoff=0xDC44000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x10E378000 vmsize=0x14000 fileoff=0xDC48000 filesize=0x14000 prot=0x1
+  <anonymous>      vm=0x10E38C000 vmsize=0x4000 fileoff=0xDC5C000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x10E390000 vmsize=0x8000 fileoff=0xDC60000 filesize=0x8000 prot=0x3
+  <anonymous>      vm=0x10E398000 vmsize=0x10000 fileoff=0xDC68000 filesize=0x10000 prot=0x1
+  <anonymous>      vm=0x10E3A8000 vmsize=0x8000 fileoff=0xDC78000 filesize=0x8000 prot=0x1
+  <anonymous>      vm=0x10E3B0000 vmsize=0x4000 fileoff=0xDC80000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x10E418000 vmsize=0x400000 fileoff=0xDC84000 filesize=0x400000 prot=0x3
+  <anonymous>      vm=0x10E81C000 vmsize=0x40000 fileoff=0xE084000 filesize=0x40000 prot=0x1
+  <anonymous>      vm=0x10E85C000 vmsize=0x4000 fileoff=0xE0C4000 filesize=0x4000 prot=0x3
+  <anonymous>      vm=0x10E860000 vmsize=0x200000 fileoff=0xE0C8000 filesize=0x200000 prot=0x3
+  <anonymous>      vm=0x10EA60000 vmsize=0x10000 fileoff=0xE2C8000 filesize=0x10000 prot=0x1
+  <anonymous>      vm=0x10EA70000 vmsize=0xC000 fileoff=0xE2D8000 filesize=0xC000 prot=0x1
+  <anonymous>      vm=0x10EA7C000 vmsize=0x4000 fileoff=0xE2E4000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x10EA80000 vmsize=0x4000 fileoff=0xE2E8000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x10EA84000 vmsize=0x22C000 fileoff=0xE2EC000 filesize=0x22C000 prot=0x5
+  <anonymous>      vm=0x10ECB0000 vmsize=0x24000 fileoff=0xE518000 filesize=0x24000 prot=0x1
+  <anonymous>      vm=0x10ECD4000 vmsize=0x1C000 fileoff=0xE53C000 filesize=0x1C000 prot=0x3
+  <anonymous>      vm=0x10ECF0000 vmsize=0x18000 fileoff=0xE558000 filesize=0x18000 prot=0x3
+  <anonymous>      vm=0x10ED08000 vmsize=0x400000 fileoff=0xE570000 filesize=0x400000 prot=0x1
+  <anonymous>      vm=0x10F108000 vmsize=0x4004000 fileoff=0xE970000 filesize=0x4004000 prot=0x3
+  <anonymous>      vm=0x11310C000 vmsize=0x4000 fileoff=0x12974000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x113110000 vmsize=0x194000 fileoff=0x12978000 filesize=0x194000 prot=0x3
+  <anonymous>      vm=0x1132A4000 vmsize=0x21D0000 fileoff=0x12B0C000 filesize=0x21D0000 prot=0x1
+  <anonymous>      vm=0x115474000 vmsize=0x80000 fileoff=0x14CDC000 filesize=0x80000 prot=0x1
+  <anonymous>      vm=0x1154F4000 vmsize=0xD3C000 fileoff=0x14D5C000 filesize=0xD3C000 prot=0x3
+  <anonymous>      vm=0x116230000 vmsize=0x44000 fileoff=0x15A98000 filesize=0x44000 prot=0x3
+  <anonymous>      vm=0x116274000 vmsize=0x28000 fileoff=0x15ADC000 filesize=0x28000 prot=0x3
+  <anonymous>      vm=0x11629C000 vmsize=0x28000 fileoff=0x15B04000 filesize=0x28000 prot=0x3
+  <anonymous>      vm=0x1162C4000 vmsize=0x4000 fileoff=0x15B2C000 filesize=0x4000 prot=0x3
+  <anonymous>      vm=0x1162C8000 vmsize=0x3C000 fileoff=0x15B30000 filesize=0x3C000 prot=0x1
+  <anonymous>      vm=0x116304000 vmsize=0x14000 fileoff=0x15B6C000 filesize=0x14000 prot=0x1
+  <anonymous>      vm=0x116318000 vmsize=0x4000 fileoff=0x15B80000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x11631C000 vmsize=0xC000 fileoff=0x15B84000 filesize=0xC000 prot=0x5
+  <anonymous>      vm=0x116328000 vmsize=0x4000 fileoff=0x15B90000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x11632C000 vmsize=0x4000 fileoff=0x15B94000 filesize=0x4000 prot=0x3
+  <anonymous>      vm=0x116330000 vmsize=0x18000 fileoff=0x15B98000 filesize=0x18000 prot=0x1
+  <anonymous>      vm=0x116348000 vmsize=0x2C000 fileoff=0x15BB0000 filesize=0x2C000 prot=0x1
+  <anonymous>      vm=0x116374000 vmsize=0x24000 fileoff=0x15BDC000 filesize=0x24000 prot=0x1
+  <anonymous>      vm=0x116398000 vmsize=0x770000 fileoff=0x15C00000 filesize=0x770000 prot=0x1
+  <anonymous>      vm=0x116B08000 vmsize=0x670000 fileoff=0x16370000 filesize=0x670000 prot=0x1
+  <anonymous>      vm=0x117178000 vmsize=0x48000 fileoff=0x169E0000 filesize=0x48000 prot=0x1
+  <anonymous>      vm=0x1171C0000 vmsize=0x28000 fileoff=0x16A28000 filesize=0x28000 prot=0x3
+  <anonymous>      vm=0x1171E8000 vmsize=0x4000 fileoff=0x16A50000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x1171EC000 vmsize=0x4000 fileoff=0x16A54000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x1171F0000 vmsize=0x10000 fileoff=0x16A58000 filesize=0x10000 prot=0x3
+  <anonymous>      vm=0x117200000 vmsize=0xB0000 fileoff=0x16A68000 filesize=0xB0000 prot=0x1
+  <anonymous>      vm=0x1172B0000 vmsize=0x78C000 fileoff=0x16B18000 filesize=0x78C000 prot=0x1
+  <anonymous>      vm=0x117A3C000 vmsize=0xE4000 fileoff=0x172A4000 filesize=0xE4000 prot=0x1
+  <anonymous>      vm=0x117B20000 vmsize=0x98C0000 fileoff=0x17388000 filesize=0x98C0000 prot=0x1
+  <anonymous>      vm=0x1213E0000 vmsize=0x1F50000 fileoff=0x20C48000 filesize=0x1F50000 prot=0x1
+  <anonymous>      vm=0x123330000 vmsize=0x8000 fileoff=0x22B98000 filesize=0x8000 prot=0x3
+  <anonymous>      vm=0x123338000 vmsize=0x2AC000 fileoff=0x22BA0000 filesize=0x2AC000 prot=0x1
+  <anonymous>      vm=0x1235E4000 vmsize=0x1F4000 fileoff=0x22E4C000 filesize=0x1F4000 prot=0x1
+  <anonymous>      vm=0x1237D8000 vmsize=0x4000 fileoff=0x23040000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x1237DC000 vmsize=0x2C000 fileoff=0x23044000 filesize=0x2C000 prot=0x1
+  <anonymous>      vm=0x12380C000 vmsize=0x4000 fileoff=0x23070000 filesize=0x4000 prot=0x1
+  <anonymous>      vm=0x123810000 vmsize=0x4000 fileoff=0x23074000 filesize=0x4000 prot=0x1
+  ... 9656 additional segments omitted from inventory
+EmbeddedSilverPalaceClientImages=0
+STATUS=ABORTED
+REASON=RuntimeError: Could not identify exactly one embedded ARM64 MH_EXECUTE image with IDA __TEXT base 0x100000000; refusing to guess the ASLR slide.
+Core=/Users/denisrazuvaev/sp.multikey.core
+No core modifications or new captures were performed.
