@@ -1770,3 +1770,14 @@ Launcher update:
 ### Next step
 
 Run the new script in the existing SilverPalaceClient IDA database through File → Script file…, then provide the generated report. Analyze the caller/helper evidence before proceeding to the BigMap-specific Lua/Blueprint indicator presentation path. Do not substitute MiniMap-only behavior or guess the original sprite.
+
+
+### Incremental IDA naming delta added after review of the saved native trace
+
+- The probe was updated at commit `c57f4eaaa452074fce5bd475287dea735fd21060` (current source blob `0447838cc376faa369e50e2ac1db4e442f0bccf8`).
+- It now attempts exactly one guarded hypothesis rename: `0x100FAE7B4` → `HYP_CalcRectIndicator_ComputeAngleRadians`.
+- Evidence: the existing native trace shows the helper's returned scalar multiplied by approximately 57.296 before being written to the `TargetAngle` output of `USPMapSystem_CalcRectIndicator`. This supports a radians-valued angle-helper hypothesis.
+- The function's internal formula, input axes, rotation sign, and zero reference are still unverified. Therefore the name retains the `HYP_` prefix and the function comment records these limitations.
+- The script preserves any existing non-generic analyst name. It writes the hypothesis name/comment only if the name is generic or is an existing assistant-owned `HYP_` entry; it verifies the final name/comment and reports counts.
+- `sub_10615A338` remains unnamed until the new body/callsite trace establishes its concrete role.
+- The cumulative `ida_function_rename_manifest.json` is intentionally unchanged. Add this entry only after the user runs the probe and its output confirms that the IDB rename/comment was successfully applied and verified.
