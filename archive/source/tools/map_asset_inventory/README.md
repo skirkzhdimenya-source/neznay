@@ -692,9 +692,9 @@ Run on the same Mac:
 set -euo pipefail
 
 curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/2d24c72e710f45803eb843d5ab12ad6c0875e747/archive/source/tools/map_asset_inventory/ProbeCoreMapStatus.py" -o /tmp/ProbeCoreMapStatus.py
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/e2fdfe2d896c341011f5030e59a8f03a8db5b511/archive/source/tools/map_asset_inventory/VerifyCoreMapStatusCandidates.py" -o /tmp/VerifyCoreMapStatusCandidates.py
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/6fbd8a3705f6612537d96cc4180fa04ac910def4/archive/source/tools/map_asset_inventory/VerifyCoreMapStatusCandidates.py" -o /tmp/VerifyCoreMapStatusCandidates.py
 
 python3 /tmp/VerifyCoreMapStatusCandidates.py
 ```
 
-The expected report is a strict list of candidates whose vtable resides in main-image read-only data and whose initial vtable entries point into main-image executable code. A configured map object additionally needs finite, positive image/world dimensions and a positive MapType. The script's source has been fetched back from GitHub and inspected; it has not yet been run against the local core on the user's Mac.
+The expected report is a strict list of candidates whose vtable address lies in a non-executable data segment of the embedded main image, whose actual core mapping is read-only/non-writable/non-executable, and whose initial vtable entries point into main-image executable code with executable core mappings. A configured map object additionally needs finite, positive image/world dimensions and a positive MapType. The script's source has been fetched back from GitHub and inspected; it has not yet been run against the local core on the user's Mac.
