@@ -518,6 +518,33 @@ try
             " | tocIndex=" + diagnosticCandidate.TocIndex +
             " | indexedPath=" + diagnosticCandidate.IndexedPath);
 
+        Console.WriteLine(
+            "PACKAGE_DIAGNOSTIC_ENTRY: " + diagnosticCandidate.File.Path +
+            " | chunkId=0x" + diagnosticCandidate.File.ChunkId.ChunkId.ToString("X16") +
+            " | chunkIndex=" + diagnosticCandidate.File.ChunkId._chunkIndex +
+            " | chunkType=" + diagnosticCandidate.File.ChunkId.ChunkType +
+            " | offset=" + diagnosticCandidate.File.Offset +
+            " | size=" + diagnosticCandidate.File.Size +
+            " | encrypted=" + diagnosticCandidate.File.IsEncrypted);
+
+        try
+        {
+            var rawPackageBytes = diagnosticCandidate.File.Read();
+            var firstPackageBytes = rawPackageBytes.AsSpan(0, Math.Min(64, rawPackageBytes.Length));
+            var firstPackageU32 = rawPackageBytes.Length >= sizeof(uint)
+                ? BitConverter.ToUInt32(rawPackageBytes, 0)
+                : uint.MaxValue;
+            Console.WriteLine(
+                "PACKAGE_DIAGNOSTIC_RAW: length=" + rawPackageBytes.Length +
+                " | firstU32=0x" + firstPackageU32.ToString("X8") +
+                " | first64=" + Convert.ToHexString(firstPackageBytes));
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("PACKAGE_DIAGNOSTIC_RAW_READ: FAIL");
+            Console.WriteLine(ex.ToString());
+        }
+
         try
         {
             var diagnosticPackage = provider.LoadPackage(diagnosticCandidate.File);
