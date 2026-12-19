@@ -233,3 +233,16 @@ Download:
     curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/e33a6ead8cd1400bb33f36c2827447aec10ecc62/tools/map_asset_inventory/chest_probe/ida_iostore_provider_init_consumers.py" -o /tmp/ida_iostore_provider_init_consumers.py
 
 Run in the existing SilverPalaceClient IDA database using File → Script file and select `/tmp/ida_iostore_provider_init_consumers.py`. Report: `/tmp/SilverPalace_IoStore_Provider_Init_Consumers.txt`. The script is committed but not yet executed in IDA. Continue excluding `1.0.0.33-001`; do not create a new core or repeat the wide core scan.
+
+
+### Follow-up: identify the provider's lazy object creation path
+
+The latest user-posted `j.txt` confirms that the provider accessor `HYP_IAS_KeyMaterialProvider_GetSingleton` only returns the address of pointer storage `0x10D1DF698`. Its guarded static initializer `sub_109E6D61C` clears that pointer and adjacent state `0x10D1DF6A0`, registers `sub_1010EAF70` with `__cxa_atexit`, and completes the guard. It does not construct the provider object or populate key material.
+
+The report also exposes `sub_1010ECB74` as the only other function with direct references to `0x10D1DF698` (read/address references at `0x1010ECBA0`, `0x1010ECBA8`, `0x1010ECBC8`, `0x1010ECBEC`, and `0x1010ECC2C`), making it the highest-priority candidate for pointer retrieval or lazy construction. The new focused helper dumps it, the cleanup callback `sub_1010EAF70`, secondary initializer `sub_109E6D790`, exact data xrefs, and the zero-GUID IoStore mount consumer `sub_10238D078`.
+
+Added `chest_probe/ida_iostore_provider_lazy_factory_trace.py` at commit `79330383e5ef1178d73e3e6b24d59243ddb4aab0`. Download and run in IDA:
+
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/79330383e5ef1178d73e3e6b24d59243ddb4aab0/tools/map_asset_inventory/chest_probe/ida_iostore_provider_lazy_factory_trace.py" -o /tmp/ida_iostore_provider_lazy_factory_trace.py
+
+Select `/tmp/ida_iostore_provider_lazy_factory_trace.py` using File → Script file. Report: `/tmp/SilverPalace_IoStore_Provider_Lazy_Factory_Trace.txt`. This helper makes no IDB renames, patches, process attachment, live-memory reads, or core scans.
