@@ -1004,3 +1004,27 @@ The filesystem-event portion of this run is INVALID. The script invoked `/usr/bi
 The pre/post `lsof` snapshots and `vmmap` output are separate point-in-time observations and remain valid as such. They do not prove which handles had active reads during the observation window.
 
 Corrected source: `tools/map_asset_inventory/ProcessContainerAudit.sh`, commit `32143391c4beef6b4abb0fd355dac54de1519974`. README instructions were updated in commit `8e89263d755903f6148e8993228d4d11dfe66cdd`. The corrected script uses `fs_usage -w -f filesys -t DURATION PID` and treats a nonzero exit as a trace failure. Report timestamp: 2026-12-19 08:42:48 +0100; PID 76913. Do not infer the full resource set from a single directory or the install folder name alone.
+
+
+## Valid live filesystem trace identifies active Main World split reads — 2026-12-19 08:53 +0100
+
+The user uploaded the corrected audit report as `j.txt` (blob `4685544abb870bea32fd8db5d78f2a07786634db`; report commit `4a451c7eecf3e9c417e468788fa0d9da726fb6fa`). It records PID 76913, a 30-second observation beginning at 08:53:04 +0100, and a successful `fs_usage` phase with no startup/usage error.
+
+The trace reports 389 resource-path-matching lines overall. Among them are 16 `RdData[A]` events whose paths are Main World map-split UCAS files. They are grouped as follows:
+
+- `Normal-1.0.0.1-006/pakchunk11-mapswpsp_ow_main_n_to_z-iosclient.ucas`: 4 read events.
+- `Normal-1.0.0.1-010/pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient.ucas`: 1 read event.
+- `Normal-1.0.0.1-009/pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient.ucas`: 3 read events.
+- `Normal-1.0.0.1-011/pakchunk8ac-mapswpsp_ow_main_four_and_five-iosclient.ucas`: 8 read events.
+
+These are observed data-read events, not merely open handles. In the same sample, the lsof snapshots also listed Main World map-split handles under `Normal-1.0.0.10-001`, `Normal-1.0.0.11-001`, `Normal-1.0.0.17-001`, and `Normal-1.0.0.27-001`, but no map-split `RdData[A]` event from those generations appeared in the 30-second trace. Likewise, the map splits `pakchunk10`, `pakchunk8aa`, and `pakchunk8ab` had open handles in the snapshots but no matching read event in this observation window. Their absence in this short sample is not proof they are unused in other states or windows.
+
+The `fs_usage -w` process-name suffixes such as `.83625969` are thread IDs, not alternate process IDs; the macOS `fs_usage(1)` manual explicitly says wide mode appends the thread ID. The `D=0x...` field is a disk block number, not a byte offset within the UCAS file; `B=0x...` is the byte count. Reference: https://keith.github.io/xcode-man-pages/fs_usage.1.html.
+
+### Consequence for the extraction helper
+
+The current `MainMapTextureExport.cs` still has `contentVersion = "Normal-1.0.0.31-001"` and registers that one directory plus PlayCover's `global.utoc`. This input set does not match the map-split files that produced the observed reads. Do not treat the current helper's .31-only setup as the proven active map source or run it unchanged as the next extraction step.
+
+The next diagnostic should enumerate and register the exact map-related UTOC/UCAS pairs from the observed `Normal-1.0.0.1` split directories (including the map group directories `-001`, `-005`, `-006`, `-008`, `-009`, `-010`, and `-011` where the lsof report lists Main World packages) together with the installed PlayCover `global.utoc`. The five GUID mappings from the earlier successful MainMapProbe must be tested against this different input set; the earlier 10-mounted-VFS / 23,241-indexed-file result does not automatically prove the same mount topology for these containers. First verify UTOC inventory, mounts, reader names and package-index results; only then resume package loading or PNG export.
+
+No full-map image has been extracted or visually confirmed. The 99 HLOD BaseColor exports / 84 coordinate pairs in the earlier report remain candidates, not a complete or correctly aligned map atlas.
