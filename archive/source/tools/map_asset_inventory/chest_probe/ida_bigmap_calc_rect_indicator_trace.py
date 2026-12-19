@@ -47,7 +47,7 @@ def add(value=""):
 
 def clean(value, limit=1800):
     try:
-        text = str(value).replace("\\r", " ").replace("\\n", " ")
+        text = str(value).replace("\r", " ").replace("\n", " ")
     except Exception:
         text = "<?>"
     text = " ".join(text.split())
@@ -278,7 +278,7 @@ except Exception:
     add("FATAL SCRIPT ERROR")
     add(traceback.format_exc())
 
-report = "\\n".join(lines) + "\\n"
+report = "\n".join(lines) + "\n"
 try:
     with open(OUTPUT, "w", encoding="utf-8") as handle:
         handle.write(report)
