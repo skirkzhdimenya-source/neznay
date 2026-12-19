@@ -218,14 +218,73 @@ try
     }
 
     Console.WriteLine("Directory-index validation: PASS");
-    validReaders[0].AesKey = new FAesKey(keyHex);
-    var mountedAfterKey = provider.Mount();
-    var targetMounted = provider.MountedVfs.OfType<IoStoreReader>()
-        .Any(reader => IsSameFullPath(reader.Path, utocPath));
-    Console.WriteLine("Mount count after key assignment: " + mountedAfterKey);
+
+    var zeroGuidReaders = provider.UnloadedVfs
+        .Where(reader => reader.EncryptionKeyGuid == expectedGuid)
+        .ToArray();
+    Console.WriteLine("Unloaded readers with zero GUID before key submission: " + zeroGuidReaders.Length);
+    foreach (var reader in zeroGuidReaders)
+        Console.WriteLine("  ZERO_GUID_UNLOADED: " + reader.Name + " | " + reader.Path);
+
+    // SubmitKey is required for encrypted VFS readers. Mount() alone skips encrypted
+    // readers when CustomEncryption is null, even after assigning reader.AesKey.
+    var mountedByKeySubmission = provider.SubmitKey(expectedGuid, new FAesKey(keyHex));
+    var targetMountedReaders = provider.MountedVfs.OfType<IoStoreReader>()
+        .Where(reader => IsSameFullPath(reader.Path, utocPath))
+        .ToArray();
+    var targetMounted = targetMountedReaders.Length != 0;
+    var remainingZeroGuidReaders = provider.UnloadedVfs
+        .Count(reader => reader.EncryptionKeyGuid == expectedGuid);
+
+    Console.WriteLine("Mount count after SubmitKey: " + mountedByKeySubmission);
     Console.WriteLine("Target reader mounted: " + targetMounted);
-    Console.WriteLine("Result: embedded 32-byte material passed the exact target IoStore directory-index test.");
-    return targetMounted ? 0 : 3;
+    Console.WriteLine("Remaining unloaded readers with zero GUID: " + remainingZeroGuidReaders);
+
+    if (!targetMounted)
+    {
+        Console.WriteLine("Result: key passed the exact target directory-index test, but SubmitKey did not mount the target reader.");
+        return 3;
+    }
+
+    const string targetPackageIdToken = "B8370B8A4A333DA8";
+    const ulong expectedPublicExportHash = 0xB442F028C4D9B907;
+    var targetPackageFiles = targetMountedReaders
+        .SelectMany(reader => reader.Files.Values)
+        .Where(file => file.Path.Contains(targetPackageIdToken, StringComparison.OrdinalIgnoreCase))
+        .ToArray();
+
+    Console.WriteLine("Target package file matches: " + targetPackageFiles.Length);
+    foreach (var file in targetPackageFiles)
+        Console.WriteLine("  TARGET_PACKAGE_FILE: " + file.Path + " | " + file.Extension + " | " + file.Size);
+
+    if (targetPackageFiles.Length == 0)
+    {
+        Console.WriteLine("Result: target reader mounted, but the expected imported package ID was not present in its file index.");
+        return 4;
+    }
+
+    var loadedPackage = provider.LoadPackage(targetPackageFiles[0]);
+    Console.WriteLine("Target package load type: " + loadedPackage.GetType().Name);
+    if (loadedPackage is not IoPackage importedPackage)
+    {
+        Console.WriteLine("Result: target file loaded, but did not produce an IoPackage.");
+        return 5;
+    }
+
+    var matchingExports = Enumerable.Range(0, importedPackage.ExportMap.Length)
+        .Where(index => importedPackage.ExportMap[index].PublicExportHash == expectedPublicExportHash)
+        .ToArray();
+    Console.WriteLine("Imported package: " + importedPackage.Name);
+    Console.WriteLine("Imported package exports: " + importedPackage.ExportMap.Length);
+    Console.WriteLine("Expected public export hash matches: " + matchingExports.Length);
+    foreach (var index in matchingExports)
+    {
+        var exportName = importedPackage.CreateFNameFromMappedName(importedPackage.ExportMap[index].ObjectName).Text;
+        Console.WriteLine("  MATCHED_EXPORT: index=" + index + " | name=" + exportName + " | hash=0x" + expectedPublicExportHash.ToString("X16"));
+    }
+
+    Console.WriteLine("Result: embedded 32-byte material passed the exact target IoStore directory-index test and the target reader mounted.");
+    return matchingExports.Length != 0 ? 0 : 6;
 }
 catch (Exception ex)
 {
