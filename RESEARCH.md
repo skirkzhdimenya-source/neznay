@@ -920,7 +920,7 @@ The `FZenPackageSummary.cs:79` IndexOutOfRangeException is a downstream effect o
 
 The remaining unknown is where/if the payload data exists. The map-split readers may contain OnDemand placeholder entries, another mounted reader may hold the same package chunk, or the corresponding local UCAS partitions may contain no payload blocks. No one of these explanations is proved yet.
 
-Source commit `fde6ac7eb8817c6f8faee0347563cf25236e551c` adds a targeted diagnostic before package loading:
+Source commit `5500602a856c008faaae46229e9640d74dcf4137` adds a targeted diagnostic before package loading:
 - each map-split UTOC's flags (including OnDemand), version, chunk/compressed-block counts, compression block size, partition count/size, directory index size and opened UCAS stream lengths;
 - offset/length for each of the 17 map-split base ExportBundleData chunks;
 - matching package-id chunks (all chunk types and indices) across all currently mounted and unloaded IoStore readers, with each matching reader and payload offset/length.
