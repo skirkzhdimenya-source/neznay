@@ -1022,5 +1022,5 @@ These are direct in-client assets. The most likely directional player sprite is 
 
 ### Current validation
 
-- Source-level path-filter checks are performed for both exporter updates and the new probe is statically checked for expected target names, output path, and absence of mutation/process/core APIs.
-- The exporters and IDA probe have not yet been executed on the user's Mac.
+- Source-level path-filter checks are performed for both exporter updates. The first review of the IDA probe caught missing `global` declarations for its string/xref counters; this was corrected before the user run.
+- The probe is read-only and has no rename, patch, process-attach, live-memory, or core-scan calls. Python compile validation has not been run in the target IDA runtime, and the exporters/probe have not yet been executed on the user's Mac.

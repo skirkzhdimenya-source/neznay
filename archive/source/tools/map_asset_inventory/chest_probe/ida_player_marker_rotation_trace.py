@@ -184,6 +184,7 @@ def dump_function(start):
 
 
 def main():
+    global string_hit_count, xref_count
     add("SILVER PALACE PLAYER MARKER ROTATION TRACE")
     add("==========================================")
     add("Database=" + clean(ida_nalt.get_root_filename(), 500))
