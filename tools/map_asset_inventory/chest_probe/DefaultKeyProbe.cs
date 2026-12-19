@@ -152,43 +152,76 @@ try
 
     provider.Initialize();
     provider.ReadScriptData = false;
-    provider.RegisterVfs(utocPath);
-    provider.Mount();
 
-    var readers = provider.MountedVfs
-        .Concat(provider.UnloadedVfs)
-        .OfType<IoStoreReader>()
-        .Where(reader => reader.Name.Equals(Path.GetFileName(utocPath), StringComparison.OrdinalIgnoreCase))
-        .Distinct()
-        .ToArray();
+    // Initialize() already scans/registers archives in providerRoot.
+    // RegisterVfs(utocPath) here would register the same UTOC a second time.
+    var initialMounts = provider.Mount();
+    Console.WriteLine("Initial mount count: " + initialMounts);
 
-    Console.WriteLine("Matching IoStore readers: " + readers.Length);
-    if (readers.Length != 1)
-        throw new InvalidOperationException("Expected exactly one registered target IoStore reader.");
-
-    var targetReader = readers[0];
-    Console.WriteLine("Encryption GUID: " + targetReader.EncryptionKeyGuid);
-    Console.WriteLine("Encrypted: " + targetReader.IsEncrypted);
-    Console.WriteLine("Has directory index: " + targetReader.HasDirectoryIndex);
-    Console.WriteLine("Encryption method: " + targetReader.TocResource.EncryptionMethod);
-
-    if (!targetReader.IsEncrypted || targetReader.EncryptionKeyGuid != new CUE4Parse.UE4.Objects.Core.Misc.FGuid(0))
-        throw new InvalidOperationException("Target is not the expected encrypted zero-GUID IoStore container.");
-    if (!targetReader.HasDirectoryIndex)
-        throw new InvalidOperationException("Target has no encrypted directory index to validate.");
-
-    var valid = targetReader.TestAesKey(new FAesKey(keyHex));
-    Console.WriteLine("Directory-index validation: " + (valid ? "PASS" : "FAIL"));
-    if (!valid)
+    static bool IsSameFullPath(string candidate, string expected)
     {
+        try
+        {
+            return Path.GetFullPath(candidate).Equals(expected, StringComparison.OrdinalIgnoreCase);
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    var mountedReaders = provider.MountedVfs
+        .OfType<IoStoreReader>()
+        .Where(reader => IsSameFullPath(reader.Path, utocPath))
+        .ToArray();
+    var unloadedReaders = provider.UnloadedVfs
+        .OfType<IoStoreReader>()
+        .Where(reader => IsSameFullPath(reader.Path, utocPath))
+        .ToArray();
+    var readers = mountedReaders.Concat(unloadedReaders).ToArray();
+
+    Console.WriteLine("Exact-path matching IoStore readers: " + readers.Length);
+    Console.WriteLine("Exact-path readers already mounted: " + mountedReaders.Length);
+    Console.WriteLine("Exact-path readers still unloaded: " + unloadedReaders.Length);
+    if (readers.Length == 0)
+        throw new InvalidOperationException("No registered IoStore reader has the exact target UTOC path.");
+
+    var expectedGuid = new CUE4Parse.UE4.Objects.Core.Misc.FGuid(0);
+    for (var i = 0; i < readers.Length; i++)
+    {
+        var reader = readers[i];
+        Console.WriteLine("Reader[" + i + "] path: " + reader.Path);
+        Console.WriteLine("Reader[" + i + "] GUID: " + reader.EncryptionKeyGuid);
+        Console.WriteLine("Reader[" + i + "] encrypted: " + reader.IsEncrypted);
+        Console.WriteLine("Reader[" + i + "] directory index: " + reader.HasDirectoryIndex);
+        Console.WriteLine("Reader[" + i + "] encryption method: " + reader.TocResource.EncryptionMethod);
+
+        if (!reader.IsEncrypted || reader.EncryptionKeyGuid != expectedGuid || !reader.HasDirectoryIndex)
+            throw new InvalidOperationException("An exact-path target reader does not have the expected encrypted zero-GUID directory index.");
+    }
+
+    var validReaders = new List<IoStoreReader>();
+    for (var i = 0; i < readers.Length; i++)
+    {
+        var valid = readers[i].TestAesKey(new FAesKey(keyHex));
+        Console.WriteLine("Reader[" + i + "] directory-index validation: " + (valid ? "PASS" : "FAIL"));
+        if (valid)
+            validReaders.Add(readers[i]);
+    }
+
+    Console.WriteLine("Directory-index validation matches: " + validReaders.Count);
+    if (validReaders.Count == 0)
+    {
+        Console.WriteLine("Directory-index validation: FAIL");
         Console.WriteLine("Result: this embedded constant did not validate as the target container AES key.");
         return 1;
     }
 
-    targetReader.AesKey = new FAesKey(keyHex);
+    Console.WriteLine("Directory-index validation: PASS");
+    validReaders[0].AesKey = new FAesKey(keyHex);
     var mountedAfterKey = provider.Mount();
     var targetMounted = provider.MountedVfs.OfType<IoStoreReader>()
-        .Any(reader => reader.Name.Equals(Path.GetFileName(utocPath), StringComparison.OrdinalIgnoreCase));
+        .Any(reader => IsSameFullPath(reader.Path, utocPath));
     Console.WriteLine("Mount count after key assignment: " + mountedAfterKey);
     Console.WriteLine("Target reader mounted: " + targetMounted);
     Console.WriteLine("Result: embedded 32-byte material passed the exact target IoStore directory-index test.");
