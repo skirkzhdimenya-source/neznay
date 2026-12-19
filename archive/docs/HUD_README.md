@@ -1,52 +1,85 @@
-# Silver Palace live coordinate HUD
+# Silver Palace live map HUD
 
-This is the first functional HUD pipeline built on the pointer chain validated in RESEARCH.md §§136–138.
+The HUD consumes the existing read-only live-position reader and overlays the player marker on the already obtained map image. The C reader and its memory-reading chain are unchanged.
 
-## What it does
+## Live position pipeline
 
-- A read-only C process obtains the current SilverPalaceClient Mach task port.
-- It resolves the main image and ASLR slide at runtime.
-- Every 200 ms it re-reads the live chain:
-  GameEngine → WorldContext → GameInstance → LocalPlayer → PlayerController → Pawn → RootComponent.
-- It reads the three doubles at RootComponent + 0x210.
-- It atomically publishes a JSON sample to /tmp/sp_live_position.json.
-- The Swift/AppKit overlay reads that file and shows X/Y/Z in a click-through, always-on-top panel.
-- The Pawn pointer is shown so party-character switches can be observed.
+- The read-only C process obtains the current SilverPalaceClient Mach task port.
+- Every 200 ms it reads GameEngine → WorldContext → GameInstance → LocalPlayer → PlayerController → Pawn → RootComponent.
+- It reads X/Y/Z from RootComponent + 0x210 and atomically publishes /tmp/sp_live_position.json.
+- The Swift/AppKit HUD polls that JSON every 200 ms, displays X/Y/Z, and draws a marker on the selected map image.
+- The JSON schema and C reader remain unchanged.
 
 The privileged reader only reads target memory. It does not suspend the game, write target memory, inject code, create a dump, or alter SIP/code-signing settings. In the observed setup, macOS required the reader to be launched with sudo.
 
 ## Build
 
-On the target Mac, with Xcode Command Line Tools installed, run:
+On the target Mac, with Xcode Command Line Tools installed:
 
-    mkdir -p ~/SilverPalaceHUD
-    cd ~/SilverPalaceHUD
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/sp_live_position_reader.c" -o sp_live_position_reader.c
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/hud/SilverPalaceHUD.swift" -o SilverPalaceHUD.swift
-    clang -O2 -Wall sp_live_position_reader.c -o sp_live_position_reader
-    swiftc -swift-version 5 -O -framework Cocoa SilverPalaceHUD.swift -o SilverPalaceHUD
+~~~bash
+set -euo pipefail
+
+mkdir -p ~/SilverPalaceHUD
+cd ~/SilverPalaceHUD
+
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/tools/sp_live_position_reader.c" -o sp_live_position_reader.c
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/hud/SilverPalaceHUD.swift" -o SilverPalaceHUD.swift
+
+clang -O2 -Wall sp_live_position_reader.c -o sp_live_position_reader
+swiftc -swift-version 5 -O -framework Cocoa -framework ImageIO -framework UniformTypeIdentifiers SilverPalaceHUD.swift -o SilverPalaceHUD
+~~~
+
+The current map HUD requires AppKit, ImageIO, and UniformTypeIdentifiers. The C reader is the same existing source; rebuilding it is not required if the already working binary is present.
 
 ## Run
 
 1. Open Silver Palace in PlayCover.
-2. In Terminal window 1:
+2. Keep the existing reader running. If it is not running, start it in Terminal:
 
-    cd ~/SilverPalaceHUD
-    PID="$(pgrep -f '[S]ilverPalaceClient' | head -n 1)"
-    if [ -z "$PID" ]; then echo "SilverPalaceClient not found"; exit 1; fi
-    sudo ./sp_live_position_reader "$PID" /tmp/sp_live_position.json
+~~~bash
+cd ~/SilverPalaceHUD
+PID="$(pgrep -f '[S]ilverPalaceClient' | head -n 1)"
+if [ -z "$PID" ]; then echo "SilverPalaceClient not found"; exit 1; fi
+sudo ./sp_live_position_reader "$PID" /tmp/sp_live_position.json
+~~~
 
-3. In Terminal window 2:
+3. Quit the old HUD from the SP HUD menu if it is still running, then launch the rebuilt HUD in another Terminal:
 
-    cd ~/SilverPalaceHUD
-    ./SilverPalaceHUD /tmp/sp_live_position.json
+~~~bash
+cd ~/SilverPalaceHUD
+./SilverPalaceHUD /tmp/sp_live_position.json
+~~~
 
-The HUD appears near the top-right of the screen and is designed to remain above the game, including full-screen spaces. The menu-bar item SP HUD can hide/show or quit the overlay. Stop the reader with Ctrl+C in Terminal window 1.
+4. Open the macOS menu-bar item SP HUD → Choose Map Image… and select the already assembled full map image. The HUD stores the selected file path in UserDefaults, so it will be restored on later launches. If the file is moved, select it again.
+
+The HUD appears near the top-right and remains above the game, including full-screen spaces. The panel is click-through; image selection is performed from the menu-bar item. Hide / Show HUD controls the panel. Quit HUD exits the overlay.
+
+## Marker transform
+
+The selected image is treated as the full, uncropped map extent described by the validated MapType 1/2 runtime parameters:
+
+- MapImageOriginSize = 10240 × 8192
+- MapSizeInWorld = 400000 × 320000
+- MapCenterPosInWorld = (95852.1902, 75424.9497)
+- PixelSizeRate = 39.0625
+
+The marker uses the native WorldPosToMapOriginPos projection, with no widget pan/zoom:
+
+~~~text
+mapPixelX = 5120 + (worldX - 95852.1902) / 39.0625
+mapPixelY = 4096 + (worldY - 75424.9497) / 39.0625
+~~~
+
+These origin pixels are normalized by 10240×8192 and then projected into the selected image's pixel rectangle. The HUD shows the image's actual pixel dimensions and the current map-origin pixel coordinates.
+
+The image is drawn aspect-fit without being stretched. If its aspect ratio differs from 1.25 by more than 1%, the HUD warns ASPECT MISMATCH; alignment unverified. If the aspect ratio matches, it reports that the aspect matches but still labels the full image extent as assumed. A matching aspect ratio does not prove that the selected image is uncropped, correctly oriented, or geographically identical to the runtime map. Confirm those properties visually before treating the marker as calibrated.
+
+No Offset or ScaleValue is applied: those values belong to the currently panned/zoomed game widget, not the static full-map origin.
 
 ## Important limits
 
-- This initial version is a live coordinate reader and a minimal overlay, not a polished release.
-- It assumes the same SilverPalaceClient binary layout whose offsets were validated in RESEARCH.md. It checks every pointer on every poll and displays read errors instead of stale coordinates.
-- It currently follows the first WorldContext and first LocalPlayer, matching the runtime layout observed so far.
-- It does not yet identify the character by its UObject name/class.
-- It has not been compiled or run on the user's Mac from this repository environment; the first local compile/run is the integration test.
+- The HUD uses the existing first-WorldContext/first-LocalPlayer position reader. It does not identify the character by UObject name/class.
+- Player positions outside the configured world rectangle are not clamped to the map edge; the HUD reports PLAYER OUTSIDE MAP EXTENT.
+- The numeric enum values for MapType.BigMap and MapType.MiniMap remain a strong runtime correlation (1 and 2 respectively), not a direct enum declaration proof. Both use the same validated 10240×8192 map origin.
+- The Swift change has been committed and source-read back, but it has not yet been compiled or run on the target Mac. The first local build/run is the integration test. The assistant's Linux container could not resolve raw.githubusercontent.com, and it cannot compile AppKit code for macOS.
+- Stop the C reader with Ctrl+C in its Terminal window. The map HUD can be quit independently.
