@@ -423,13 +423,13 @@ The same trace also recorded 16 data reads from four Main World split UCAS files
 ### New inventory helper
 
 Added:
-- `tools/map_asset_inventory/chest_probe/MapUiResourceInventory.cs`, source commit `51e7596a1dd943a0757a3eed1463bf14914075c2`;
+- `tools/map_asset_inventory/chest_probe/MapUiResourceInventory.cs`, source commit `67deb372f339053b2d931ae6d39718a3b43b4555`;
 - `tools/map_asset_inventory/chest_probe/MapUiResourceInventory.csproj`, project commit `0eb36beeb15d4bbde92c65daba80de13de0701bc`.
 
-The helper registers the exact 18 sources from the trace/inventory, with PlayCover `global.utoc` first: all eight Main World map UTOCs, the `loaduiicon` and `loaduisprites` UTOCs, the three UIJSON PAKs, the TableData PAK, the PlayCover Project PAK, and the PlayCover LogicRes and Extern UTOCs. It checks each required file and each UTOC's sibling UCAS before registration. It reads the existing 342-entry AES map but never prints key bytes; unresolved AES GUIDs are reported by GUID only.
+The helper registers the exact 18 sources from the trace/inventory, with PlayCover `global.utoc` first: all eight Main World map UTOCs, the complete `loaduiicon` and `loaduisprites` indexes, the three UIJSON PAKs, the TableData PAK, the PlayCover Project PAK, and the PlayCover LogicRes and Extern UTOCs. It checks each required file and each UTOC's sibling UCAS before registration. It reads the existing 342-entry AES map but never prints key bytes; unresolved AES GUIDs are reported by GUID only.
 
 The report includes:
-- registration/mount status, encryption GUID and file count for each source;
+- registration/mount status, encryption GUID and file count for each source; full path indexes for the UI icon and sprite containers;
 - indexed paths from UIJSON and TableData PAKs;
 - map/world/region/navigation/POI-related paths in the IoStore indexes;
 - keyword matches from readable JSON/text/table/script resources;
@@ -448,7 +448,7 @@ set -euo pipefail
 cd ~/SilverPalaceMapInventory/chest_probe
 
 curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/0eb36beeb15d4bbde92c65daba80de13de0701bc/tools/map_asset_inventory/chest_probe/MapUiResourceInventory.csproj" -o MapUiResourceInventory.csproj
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/51e7596a1dd943a0757a3eed1463bf14914075c2/tools/map_asset_inventory/chest_probe/MapUiResourceInventory.cs" -o MapUiResourceInventory.cs
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/67deb372f339053b2d931ae6d39718a3b43b4555/tools/map_asset_inventory/chest_probe/MapUiResourceInventory.cs" -o MapUiResourceInventory.cs
 
 dotnet run -v:q --project MapUiResourceInventory.csproj
 ```
