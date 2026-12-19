@@ -236,7 +236,10 @@ def apply_renames():
         if current == desired:
             status = "ALREADY_CORRECT"
             counts[status] += 1
-        elif generic_name(current) or current.startswith("HYP_"):
+        else:
+            old_comment = ida_funcs.get_func_cmt(f, 0) or ""
+            owned_hypothesis = current.startswith("HYP_") and COMMENT_MARKER in old_comment
+            if generic_name(current) or owned_hypothesis:
             try:
                 ok = ida_name.set_name(ea, desired, ida_name.SN_CHECK)
             except Exception as exc:
