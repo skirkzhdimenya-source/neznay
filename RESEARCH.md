@@ -614,3 +614,6 @@ Important contract from confirmed callsites: code calls the final object's virtu
 Added `tools/map_asset_inventory/chest_probe/ida_iostore_provider_vtable_trace.py` at commit `cc3a468edc5be5fe6da8be8cdb586801a8eae2b7`. It dumps `InitFunc_83958`, wrapper construction/cleanup helpers, both vtables (`off_10B60ED38` and `off_10B60EDB8`), vtable slots 7 and 12 (`+0x38` and `+0x60`), implementation functions, data xrefs, and the mount/consumer callsites. It uses no process attachment, live-memory reads, or core scan. Script not yet run by the user.
 
 Current AES-256 Default key remains unrecovered; no candidate has passed target directory-index validation. Continue to ignore `.33` content and do not create another core dump.
+
+
+Implementation note for section 31: the current, verified revision of `ida_iostore_provider_vtable_trace.py` is `8f8abb8438d6c17260480a0543fbaedac3cf9768`. It is strictly IDB read-only (no function renames), apart from writing the report and clipboard. The README download command points to this exact revision.
