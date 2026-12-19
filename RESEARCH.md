@@ -1229,3 +1229,27 @@ Added `tools/map_asset_inventory/chest_probe/MapWorldAssetsExport.cs` (source co
 The helper reuses all 18 selected sources and the proven Default-key check on the exact Extern UTOC, then selects the exact paths above instead of taking the first 80 broad alphabetical matches. It attempts to load each target UE package, records export class/name pairs, exports `UTexture2D` objects to PNG through CUE4Parse-Conversion, and writes JSON for DataTables and relevant DataAssets/default objects. Output directory is `~/SilverPalaceMapInventory/map_image_probe/ui_map_resources/`, with a report and CSV manifest.
 
 The final source was fetched back and statically checked against CUE4Parse revision `a7e32148`. The output directory is created before package JSON writes and texture export is conditional without naming the result type. It has not yet been built or run on the user's Mac. A real complete map background/atlas is not confirmed until the PNGs are opened and their composition checked. No new process audit is needed; continue from these exact resource paths.
+
+## 36. CBT2_Map provenance versus current live-map usage — 2026-12-19
+
+The extracted candidate PNGs live under `UI/Common/Atlas/Sprites/CommonSubModule/MapUI/CBT2_Map/Mask/`. The `CBT2_Map` folder name is meaningful evidence of beta-era provenance, but it does not alone prove the textures are unused in the current client: legacy-named assets can remain referenced by a current widget or be reused as masks.
+
+External corroboration checked on 2026-12-19:
+- Prydwen's Silver Palace interactive map labels its marker data as based on CBT2: https://www.prydwen.gg/silver-palace/map
+- ProGuideGames labels its world-map dataset as CBT2 and explicitly describes a V1.0 live audit, including beta chest locations that shifted or were removed by the December 14, 2026 V1.0 launch. It gives the CBT2 atlas footprint as 2.4 × 1.6 km: https://proguidegames.com/en/map/
+
+These external references establish that CBT2 map data and V1.0 live map data should not be assumed identical. They do **not** establish that the exact exported `SP_WP_Mask_*` images are obsolete, nor that the current live game stopped using them. The 2.4 × 1.6 km value is a community atlas description, not verified internal game metadata.
+
+Interpretation of the local evidence:
+- `SP_WP_Mask_1000`–`1005` and `1020`–`1023` are explicitly stored in the `CBT2_Map/Mask` subtree. The `Mask` subfolder and `SP_WP_Mask` naming suggest map masks / partition overlays, not necessarily a complete rendered world-map background. This remains a hypothesis until the actual pixels and references are inspected.
+- The apparent smaller footprint of the extracted PNGs is consistent with several possibilities: one or more partial masks/regions, a map composed from multiple layers, a lower-resolution source later scaled by the UI, or genuinely older map coverage. It is not decisive by itself.
+- Do not stitch these PNGs by filename/index or treat any one as the current map background yet.
+
+Next validation, in order:
+1. Search the complete currently mounted UIJSON/widget configuration and relevant resource metadata for exact references to `SP_WP_Mask_*`, `CBT2_Map`, and the corresponding asset package paths. A direct current widget reference would prove the asset is used by the current client, though it would not prove its map coverage matches V1.0.
+2. Inspect every exported mask/GlobalMap PNG's real dimensions, alpha channel, nontransparent bounds, and visual content; keep `T_SatMap_D`, `T_NewLandscapeWeight_Mask`, and the `SP_WP_Mask_*` family distinct until their roles are established.
+3. Compare geographic coverage and recognizable coastlines/landmarks against the actual V1.0 in-game map, not the displayed pixel size alone. If masks are partial, inspect IDs and region metadata to determine tiling/layer composition.
+4. Only then decide whether to reuse the extracted art, combine layers, or reconstruct the map from current Main World geometry.
+
+This is a research note only. No further process audit is required, and no "old map" conclusion has been proven.
+
