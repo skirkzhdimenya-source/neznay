@@ -721,3 +721,10 @@ Added `tools/map_asset_inventory/chest_probe/ChestMeshExport.csproj` and `ChestM
 The referenced API signatures were checked against CUE4Parse revision `a7e32148`: `IPackage.GetExport(int)`, `USkeletalMesh`, `ExportSession()`, `ExportSession.Add(UObject)`, `ExportSession.RunAsync(string, ExportOptions)`, `ExportOptions(EMeshFormat.Gltf2, exportMaterials:false, socketFormat:None)`, and `ExportResult.DiskFilePaths/Error`. The new project references the conversion project at `tools/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj`, alongside the existing CUE4Parse project reference. Source and project files were fetched back from GitHub and inspected. No claim is made that this new helper has compiled or exported on the user's Mac yet.
 
 Expected output folder: `~/SilverPalaceMapInventory/chest_probe/mesh_export`. First pass disables material export and prints the package compression method to keep the test scoped to geometry. No process attachment, live-memory access, core dump, or `.33` content scan is involved.
+
+
+### GLB exporter compile fix: use the IPackage export accessor
+
+The user's first local build of `ChestMeshExport` successfully restored the project and built `CUE4Parse-Conversion`, but failed at `ioPackage.GetExport(exportIndex)`: `IoPackage` does not expose that method directly. In the exact CUE4Parse revision `a7e32148`, `GetExport(int)` is declared on `IPackage`, and `provider.LoadPackage(GameFile)` returns `IPackage`. Corrected the call to `package.GetExport(exportIndex)` while retaining the `IoPackage` runtime type check. The updated file was fetched back from commit `e8a564358bd8f89d4accaec44e384fdccbc913fd` and checked for the interface call and absence of the invalid class call. It still needs a local rebuild and export run.
+
+The local build also emitted NuGet vulnerability warnings for `SixLabors.ImageSharp 3.1.12` from the external CUE4Parse-Conversion dependency. Those warnings did not cause the single compiler error; they are recorded separately and have not been changed in the user's external `~/CUE4Parse` checkout.
