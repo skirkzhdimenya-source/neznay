@@ -106,10 +106,10 @@ var sourceFiles = new[]
 };
 
 var pathTerms = new[] { "UMG_MapView_Bind", "SubModule_MapUI", "MapView", "MiniMap" };
-var contentTerms = new[] { "UMG_MapView_Bind", "SubModule_MapUI", "MapView_Bind" };
+var contentTerms = new[] { "UMG_MapView_Bind", "SubModule_MapUI", "MapView_Bind", "UMG_MapView" };
 var scriptExtensions = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
 {
-    "lua", "luac", "bytes", "bin", "json", "txt"
+    "lua", "luac", "bytes", "bin", "dat", "script"
 };
 const long maxScanSize = 64L * 1024 * 1024;
 
