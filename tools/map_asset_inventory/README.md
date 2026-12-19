@@ -386,36 +386,68 @@ The latest diagnostic run showed that both CUE4Parse header parses fail for all 
 Trace helper refinement in commit a5d5f7edcecc9963d8bb67f93d2c603169c15362: the field-layout tracer now reports store-entry array counts explicitly and uses local alignment arithmetic, avoiding an extra extension-method dependency. The diagnostic remains gated by `--header-diagnostic`; no parser fix or successful PNG export is claimed yet.
 
 
-### Follow-up: identify the Silver Palace ContainerHeader extension and trace package loading
+### Next diagnostic: inspect raw World Partition package bytes
 
-The latest `j.txt` run establishes that the five main-world container headers all have version 4. The earlier hypothesis that the soft-reference boolean sat at `beforeSilverAdjustment - 4` was wrong: that offset is the zero-count `PackageRedirects` array length. The previous temporary `Ar.Position = Ar.Length - 4` change merely jumped over the remaining header bytes to the trailing zero; it was a diagnostic bypass, not a parser fix.
+The latest user run confirms the new ContainerHeader layout hypothesis. All five main-world split headers now parse under the temporary format-aware offset change. Their parsed arrays are consistent (base PackageIds / StoreEntries: 3332, 2388, 2178, 2253, and 2240; no optional package arrays, names, localized packages, or redirects), and each reports `hasSoftPackageReferences=False`.
 
-The bytes after the standard header tables have a consistent structure across all five containers: a 32-bit prefix value (not yet interpreted), a 32-bit count, that many 64-bit values, and a final 32-bit zero. The count equals the number of `ExportBundleData` chunks in that reader (5, 3, 1, 3, and 5), and the 64-bit values exactly match those readers' TOC `ChunkId` values. CUE4Parse's current Silver Palace adjustment skips the first two 32-bit fields but not this variable-length chunk-ID array, so it reads the first chunk ID as a boolean.
+The extension contains a 32-bit prefix value, a 32-bit count, that many 64-bit ChunkIds, and a final zero boolean. The count exactly matches the number of base ExportBundleData chunks in each reader, and every listed 64-bit value matches one corresponding TOC ChunkId. The original CUE4Parse `Ar.Position += 8` was therefore landing on the first ChunkId, not the boolean.
 
-The helper now prints the extension prefix/count, every listed chunk ID, and the expected final boolean offset. Its `--package-diagnostic` mode also reports the parsed container-header array lengths and loads only the first candidate while printing the complete exception stack. This distinguishes a remaining package parser error from the header-cursor error. It intentionally does not export PNGs.
+The remaining error is now isolated to the first Zen package header. The complete stack trace is:
+
+```
+System.IndexOutOfRangeException
+at CUE4Parse.UE4.IO.Objects.FZenPackageSummary..ctor(FArchive Ar)
+  ... FZenPackageSummary.cs:line 79
+at CUE4Parse.UE4.Assets.IoPackage.ReadRealm(...)
+at CUE4Parse.FileProvider.AbstractFileProvider.LoadPackage(...)
+```
+
+At line 79 in the pinned CUE4Parse revision `a7e32148`, the parser reads the first 32-bit field `bHasVersioningInfo`. This does not yet prove whether the package chunk is empty/truncated, the wrong TOC entry was selected, or the package bytes use a different header encoding. The next helper revision prints the exact FIoStoreEntry ChunkId/index, TOC offset/length, and the actual decoded first 64 bytes before calling `LoadPackage`. It still loads only the first candidate and does not export PNGs.
+
+**Important restore note:** the prior command used `trap restore EXIT` in an interactive Terminal shell. That trap does not run merely because `dotnet run` returns to the prompt; it normally waits until the interactive shell exits. The latest `j.txt` does not contain `CUE4PARSE_SOURCE_RESTORED`, so verify/restore the local CUE4Parse source before another run. The new command below first restores from the still-live `$BACKUP` variable when present, otherwise it verifies that the original source line is already present. It refuses to continue if neither condition is met. It then applies the diagnostic patch and explicitly restores the source immediately after `dotnet run`.
 
 Run from the existing `~/SilverPalaceMapInventory/chest_probe` folder:
 
 ```bash
 set -euo pipefail
 
+CUE_FILE="$HOME/CUE4Parse/CUE4Parse/UE4/IO/Objects/FIoContainerHeader.cs"
+
+if [ -n "${BACKUP:-}" ] && [ -f "$BACKUP" ]; then
+    cp "$BACKUP" "$CUE_FILE"
+    rm -f "$BACKUP"
+    unset BACKUP
+    trap - EXIT
+    echo "PREVIOUS_TEMPORARY_PATCH_RESTORED"
+else
+    python3 - "$CUE_FILE" <<'PY'
+import sys
+from pathlib import Path
+
+source = Path(sys.argv[1]).read_text()
+expected = "            if (Ar.Game is GAME_SilverPalace)\n                Ar.Position += 8;"
+if source.count(expected) != 1:
+    raise SystemExit("Previous backup is unavailable and the original CUE4Parse source was not found. Stop here; do not patch.")
+print("PREVIOUS_SOURCE_ALREADY_RESTORED")
+PY
+fi
+
 cd ~/SilverPalaceMapInventory/chest_probe
 
 curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/204bb2002284fa69b9286b15681e0adb9f6afd28/tools/map_asset_inventory/chest_probe/MainMapTextureExport.csproj" -o MainMapTextureExport.csproj
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/3d1be976f496465314fc92209746ca9952209de3/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/2ca9a4e974508b4f1154fd6da514529df2d2fc61/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
 
-PROJECT_DIR="$HOME/SilverPalaceMapInventory/chest_probe"
-CUE_FILE="$HOME/CUE4Parse/CUE4Parse/UE4/IO/Objects/FIoContainerHeader.cs"
 BACKUP="$(mktemp)"
 cp "$CUE_FILE" "$BACKUP"
 
 restore() {
     cp "$BACKUP" "$CUE_FILE"
     rm -f "$BACKUP"
+    unset BACKUP
     echo "CUE4PARSE_SOURCE_RESTORED"
 }
 
-trap restore EXIT
+trap restore EXIT INT TERM HUP
 
 python3 - "$CUE_FILE" <<'PY'
 import sys
@@ -444,8 +476,17 @@ path.write_text(source.replace(old, new))
 print("TEMPORARY_HEADER_LAYOUT_PATCH_APPLIED")
 PY
 
-cd "$PROJECT_DIR"
-dotnet run -v:q --project MainMapTextureExport.csproj -- --package-diagnostic
+if dotnet run -v:q --project MainMapTextureExport.csproj -- --package-diagnostic; then
+    RUN_STATUS=0
+else
+    RUN_STATUS=$?
+fi
+
+restore
+trap - EXIT INT TERM HUP
+echo "DIAGNOSTIC_EXIT_CODE=$RUN_STATUS"
 ```
 
-The temporary CUE4Parse edit is restored by the shell trap when the command exits, including when the build or run fails. The helper is pinned to `Normal-1.0.0.31-001`, uses the existing 342-entry local AES mapping file without printing key bytes, and never scans `.33`. Do not make the parser change permanent yet. The next output needed is the `HEADER_LAYOUT_SILVERPALACE_EXTENSION`, `HEADER_LAYOUT_SILVERPALACE_CHUNK_IDS`, `HEADER_LAYOUT_EXPECTED_BOOL`, `PACKAGE_DIAGNOSTIC_HEADER`, and `PACKAGE_DIAGNOSTIC_EXCEPTION` blocks.
+The explicit `restore` call is intentional; do not rely on the EXIT trap as the normal restore mechanism in an interactive shell. The new probe prints `PACKAGE_DIAGNOSTIC_ENTRY` and `PACKAGE_DIAGNOSTIC_RAW`. The next facts needed are raw byte length, first 32-bit word, first 64 bytes, and exact chunk offset/length.
+
+Scope remains pinned to `Normal-1.0.0.31-001` plus the installed PlayCover `global.utoc`; it reuses the existing 342-entry AES mapping file without printing key bytes and does not inspect `.33`. No new core dump, live process attachment, or memory modification is involved. No map texture export is claimed yet.
