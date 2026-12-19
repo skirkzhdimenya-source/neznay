@@ -1107,3 +1107,10 @@ These are direct in-client assets. The most likely directional player sprite is 
 - Source-level path-filter check confirms the real indexed path with the extra `MainModule/` segment is now accepted and the earlier path remains supported.
 - The IDA script has not yet been executed in the user's IDA session. Its output and target-side Python/API behavior remain to be verified there.
 - The corrected exporter has not yet been built/run on the user's Mac. Its local output remains pending.
+
+
+### Operator instructions synchronized
+
+- Updated `archive/source/tools/map_asset_inventory/README.md` to pin the corrected exporter and the focused IDA follow-up at the same immutable revision.
+- The operator command now reruns only `MapWorldAssetsExport.cs`; it does not repeat the already completed `MapUiConfigExport.cs` JSON pass.
+- The README also records the actual extra `MainModule/` path segment and clarifies that standalone PNG export is not yet guaranteed until the sprite/atlas objects are inspected.
