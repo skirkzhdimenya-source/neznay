@@ -54,11 +54,11 @@ private final class MapOverlayView: NSView {
             }()
 
             zoomScale = newScale
-            if let anchorMapPoint {
+            if let anchorMapPoint, let anchorPoint {
                 let newWidth = fittedRect.width * newScale
                 let newHeight = fittedRect.height * newScale
-                let desiredOriginX = anchorPoint!.x - anchorMapPoint.x * newWidth
-                let desiredOriginY = anchorPoint!.y - anchorMapPoint.y * newHeight
+                let desiredOriginX = anchorPoint.x - anchorMapPoint.x * newWidth
+                let desiredOriginY = anchorPoint.y - anchorMapPoint.y * newHeight
                 mapFocusPoint = CGPoint(
                     x: (fittedRect.midX - desiredOriginX) / newWidth,
                     y: (fittedRect.midY - desiredOriginY) / newHeight
@@ -304,7 +304,7 @@ private final class MapOverlayView: NSView {
             .foregroundColor: NSColor.secondaryLabelColor,
             .paragraphStyle: paragraph
         ]
-        let message = "Choose the existing full map image\\nfrom the SP HUD menu"
+        let message = "Choose the existing full map image\nfrom the SP HUD menu"
         let textRect = bounds.insetBy(dx: 18, dy: 18)
         (message as NSString).draw(in: textRect, withAttributes: attributes)
     }
