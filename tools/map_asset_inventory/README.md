@@ -386,98 +386,29 @@ The latest diagnostic run showed that both CUE4Parse header parses fail for all 
 Trace helper refinement in commit a5d5f7edcecc9963d8bb67f93d2c603169c15362: the field-layout tracer now reports store-entry array counts explicitly and uses local alignment arithmetic, avoiding an extra extension-method dependency. The diagnostic remains gated by `--header-diagnostic`; no parser fix or successful PNG export is claimed yet.
 
 
-### Next diagnostic: find where the zero-length World Partition chunks are stored
+### Corrected main-map extraction path: reproduce the successful five-key probe
 
-The latest user run confirms the preceding ContainerHeader issue is fixed: all five headers parse, the soft-package-reference flag is false, and the final flag offset is correct. The temporary CUE4Parse patch was explicitly restored at the end of the run (`CUE4PARSE_SOURCE_RESTORED`).
+**Do not use the previous all-342-key package diagnostic as evidence that the map payload is absent.** The newest `j.txt` was produced with all 342 AES mappings and mounted 20 VFS, but indexed only 45 files. Its 17 generated World Partition ExportBundleData entries all reported zero lengths. That run does not reproduce the earlier known-good provider state.
 
-The package load fails because the selected entry has no data:
-`offset=0 | size=0 | encrypted=True`, followed by `PACKAGE_DIAGNOSTIC_RAW: length=0`. The `IndexOutOfRangeException` in `FZenPackageSummary` is only a downstream symptom of reading that empty payload. The current evidence does not establish whether the map split UTOCs are OnDemand placeholders, whether the actual chunks occur in another mounted container, or whether the local partition files contain no corresponding payload blocks.
+The existing `SilverPalace_MainMapProbe.txt` records a successful run using five specific GUID mappings. Each of those five submissions mounted two VFS; the resulting provider had 10 mounted VFS, one unloaded VFS, 23,241 indexed files, and loaded `SP_OW_Main.umap` successfully with 54,797 exports. The new exporter now validates the 342-entry local AES map, selects only those same five GUIDs, and searches the main-map package indexes for `SP_OW_Main.umap`. It no longer tries to load the 17 empty generated-cell chunks from the map-split containers.
 
-The new helper revision adds a targeted storage report:
-- UTOC flags, including the OnDemand flag, TOC entry count, compressed block count and size, partition count/size, directory index size;
-- names and physical lengths of the `.ucas` partition streams already opened by each map-split reader;
-- offset/length for each of the 17 map-split base ExportBundleData entries;
-- cross-reader matches for each map package ID across every currently mounted or unloaded IoStore reader, showing the reader, chunk index/type and payload offset/length.
-
-No package loading or PNG export is performed before this diagnostic returns. It remains scoped to the five map-split source readers and the already enumerated registered IoStore readers; it does not scan arbitrary files or other version directories.
+Source commit: `67f98a8a27cab3a5ea81e747b56e1ee1c8be8ead`. The project file remains at `204bb2002284fa69b9286b15681e0adb9f6afd28`. The source was fetched back from the exact commit and checked for the five-key filter, main-map lookup, diagnostic mode, HLOD export path, and the .31-only content pin.
 
 Run from the existing `~/SilverPalaceMapInventory/chest_probe` folder:
 
 ```bash
 set -euo pipefail
 
-CUE_FILE="$HOME/CUE4Parse/CUE4Parse/UE4/IO/Objects/FIoContainerHeader.cs"
-
-python3 - "$CUE_FILE" <<'PY'
-import sys
-from pathlib import Path
-
-source = Path(sys.argv[1]).read_text()
-expected = "            if (Ar.Game is GAME_SilverPalace)\n                Ar.Position += 8;"
-if source.count(expected) != 1:
-    raise SystemExit("CUE4Parse source is not restored to the expected original line. Stop here.")
-print("CUE4PARSE_SOURCE_CLEAN")
-PY
-
 cd ~/SilverPalaceMapInventory/chest_probe
 
 curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/204bb2002284fa69b9286b15681e0adb9f6afd28/tools/map_asset_inventory/chest_probe/MainMapTextureExport.csproj" -o MainMapTextureExport.csproj
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/5500602a856c008faaae46229e9640d74dcf4137/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/67f98a8a27cab3a5ea81e747b56e1ee1c8be8ead/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
 
-PROJECT_DIR="$HOME/SilverPalaceMapInventory/chest_probe"
-CUE_FILE="$HOME/CUE4Parse/CUE4Parse/UE4/IO/Objects/FIoContainerHeader.cs"
-BACKUP="$(mktemp)"
-cp "$CUE_FILE" "$BACKUP"
-
-restore() {
-    cp "$BACKUP" "$CUE_FILE"
-    rm -f "$BACKUP"
-    unset BACKUP
-    echo "CUE4PARSE_SOURCE_RESTORED"
-}
-
-trap restore EXIT INT TERM HUP
-
-python3 - "$CUE_FILE" <<'PY'
-import sys
-from pathlib import Path
-
-path = Path(sys.argv[1])
-source = path.read_text()
-old = "            if (Ar.Game is GAME_SilverPalace)\n                Ar.Position += 8;"
-new = """            if (Ar.Game is GAME_SilverPalace && Version == EIoContainerHeaderVersion.SoftPackageReferences)
-            {
-                Ar.Position += sizeof(uint);
-                var silverPalaceExportBundleChunkCount = Ar.Read<int>();
-                var silverPalaceChunkIdsSize = checked((long)silverPalaceExportBundleChunkCount * sizeof(ulong));
-                if (silverPalaceExportBundleChunkCount < 0 ||
-                    silverPalaceExportBundleChunkCount > 1024 ||
-                    Ar.Position + silverPalaceChunkIdsSize > Ar.Length - sizeof(uint))
-                    throw new ParserException(Ar, "Invalid Silver Palace export-bundle chunk table.");
-
-                Ar.Position += silverPalaceChunkIdsSize;
-            }"""
-
-if source.count(old) != 1:
-    raise SystemExit("Expected parser code was not found exactly once; refusing to patch.")
-
-path.write_text(source.replace(old, new))
-print("TEMPORARY_HEADER_LAYOUT_PATCH_APPLIED")
-PY
-
-if dotnet run -v:q --project MainMapTextureExport.csproj -- --package-diagnostic; then
-    RUN_STATUS=0
-else
-    RUN_STATUS=$?
-fi
-
-restore
-trap - EXIT INT TERM HUP
-echo "DIAGNOSTIC_EXIT_CODE=$RUN_STATUS"
+dotnet run -v:q --project MainMapTextureExport.csproj -- --package-diagnostic
 ```
 
-This command checks that the original CUE4Parse source line is present before applying the temporary diagnostic patch. It then explicitly restores the file immediately after `dotnet run`; do not rely on the EXIT trap alone in an interactive Terminal shell.
+This diagnostic does not patch CUE4Parse. It should report the five-key mount count, indexed-file count, all `SP_OW_Main.umap` candidates, package export count, and names of matching HLOD BaseColor exports. It deliberately skips PNG export so the package lookup can be confirmed first. Expected provider counts from the previous successful probe are 10 mounted VFS and 23,241 indexed files; deviations should be investigated rather than silently treated as equivalent.
 
-The new output to inspect is `PACKAGE_DIAGNOSTIC_STORAGE`, `PACKAGE_DIAGNOSTIC_MAP_CHUNK`, and `PACKAGE_DIAGNOSTIC_CROSS_MATCH`. Those lines determine whether the payload is omitted from the local map containers, available in another already-mounted container, or absent from the opened local partitions.
+After the diagnostic confirms the package and HLOD list, run the same command without `--package-diagnostic` to export PNGs to `~/SilverPalaceMapInventory/map_image_probe/hlod_textures`. These HLOD textures still require visual inspection; they are not yet proven to form the in-game full-map image.
 
-The helper remains pinned to `Normal-1.0.0.31-001`, reuses the existing 342-entry AES map without printing key bytes, and never examines `.33`. No new core dump, live process attachment, or memory modification is involved. No full map image or PNG export is claimed yet.
+Scope remains pinned to `Normal-1.0.0.31-001` plus the installed PlayCover `global.utoc`. The local 342-entry mapping file is only the source from which the five already-proven GUID mappings are selected; the other 337 keys are not submitted. No `.33` content is read or scanned. No new core dump, live process attachment, or memory modification is involved.
