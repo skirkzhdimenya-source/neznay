@@ -291,3 +291,15 @@ Do not run the previous `ChestProbe.csproj` / `Program.cs` for this zero-GUID te
     dotnet run --project DefaultKeyProbe.csproj
 
 The validator checks only the exact target UTOC name under the two known installed Paks roots and skips any path containing `1.0.0.33-001`. A `Directory-index validation: PASS` is the required confirmation; the fingerprint by itself is not evidence that the container key is correct. The helper has been committed and fetched back for content verification; it has not yet been built or run on the user's Mac.
+
+
+### Validator correction: avoid registering the target UTOC twice
+
+The first run stopped before AES validation because it found two reader instances. The cause was calling `RegisterVfs(utocPath)` after `Initialize()`, even though `Initialize()` already scans/registers archives in the provider root. The current validator no longer registers the UTOC a second time; it matches the reader by full file path and reports mounted/unloaded counts. It also tests every exact-path match instead of assuming there can be only one reader object.
+
+Only replace the validator source and run it again from `~/SilverPalaceMapInventory/chest_probe`:
+
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/057c481ecc07c4a456a06887d2f09f50c1663969/tools/map_asset_inventory/chest_probe/DefaultKeyProbe.cs" -o DefaultKeyProbe.cs
+    dotnet run --project DefaultKeyProbe.csproj
+
+The previously downloaded `DefaultKeyProbe.csproj` does not need to change. The new output should include `Exact-path matching IoStore readers`, individual `Reader[n] directory-index validation` results, and the final `Directory-index validation: PASS/FAIL`. It still does not run the old broad probe/core scan, nor inspect `.33` content.
