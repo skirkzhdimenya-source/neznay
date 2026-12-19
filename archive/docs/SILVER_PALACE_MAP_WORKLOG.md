@@ -1566,3 +1566,36 @@ The accompanying screenshot showed a minimal custom shell with three colored con
 
 - GitHub read-back confirms the native titled window, absence of custom window classes and assistant-created edge indicator, preservation of dynamic map aspect, zoom and panning.
 - The user's Mac AppKit build and actual window movement have not yet been rerun. The launcher in the next commit is the correct one to download for the Mac-side test.
+
+
+## 47. Integrate native titlebar into one continuous Terminal-style window — 2026-12-19
+
+### User feedback and reference
+
+The user's requested correction is preserved verbatim at:
+`archive/reports/probes/SilverPalaceHUD_Unified_Titlebar_Gap_Feedback_20261219.txt`.
+The user supplied a Terminal screenshot as a visual reference and explicitly wants the native close/minimize/title controls to remain, but without a gap or second rounded rectangle around the map content.
+
+### Root cause
+
+The native `NSWindow` titlebar was in the standard separated titlebar layout, while the content view was a second `NSVisualEffectView` with its own `cornerRadius = 10` and clipping. The map view also had its own rounded corners. This produced a titlebar shell plus a distinct rounded content card with a visible gap, unlike Terminal's continuous window background.
+
+### Change
+
+- Kept the standard native `NSWindow` style mask, close/minimize/zoom controls, title text, and native draggable titlebar.
+- Added `.fullSizeContentView`, `titlebarAppearsTransparent = true`, `titleVisibility = .visible`, `titlebarSeparatorStyle = .none`, and `toolbarStyle = .unified` so content and titlebar share one visual surface.
+- Removed the content `NSVisualEffectView`'s independent corner radius and masks-to-bounds. The outer native window frame now owns the rounded silhouette.
+- Removed the map view's independent corner radius, leaving rectangular map edges inside the single window.
+- Offset the map/footer stack by the actual titlebar inset (`panel.frame.height - panel.contentLayoutRect.maxY`) so content starts below system controls and title text instead of overlapping them.
+- Left player marker, map zoom, and left-button panning unchanged. No improvised off-screen indicator code was introduced.
+
+### Source and launcher
+
+- Swift source commit: `dc56bb9d75fc46f17b52c5191deaa7f14aff8b77`.
+- Launcher commit: `86bd286b8d69db0d138c308896454c8ba21ce1f3`.
+- Launcher checks unified-titlebar options, full-size content, actual content inset, and absence of custom controls or nested rounded-card styling before compiling.
+
+### Validation boundary
+
+- GitHub read-back and repository root/tree checks follow the final commit.
+- AppKit rendering still needs the Mac-side runtime test; the Terminal-like continuity is the intended outcome but must be verified on screen.
