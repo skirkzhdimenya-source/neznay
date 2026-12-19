@@ -1498,3 +1498,79 @@ Therefore it cannot by itself identify the current map background. The names and
 - Strong hypothesis: rows encode region/brush footprints used by a world-region/map subsystem.
 - Unresolved: exact coordinate space, transformation, region display names, unlock-state linkage, and relation to visual map textures.
 - No current full-map background is confirmed by this table alone.
+
+
+## 43. DT_POITaskRegion — 324 task-area geometries — 2026-12-19
+
+The extracted JSON was added to the repository as:
+
+`_Game_LogicRes_Configs_Data_DT_POITaskRegion_DT_POITaskRegion.json`
+
+Source package: `/Game/LogicRes/Configs/Data/DT_POITaskRegion`  
+Row struct: `SPPOITaskRegionConfig`  
+Rows: 324  
+JSON blob SHA: `6e25fe195be495c4023a250ee73055125b5271cb`
+
+### Actual row schema and geometry
+
+Each row contains:
+- `InstanceID`;
+- `TaskID`;
+- `RegionHeight`;
+- `MapID`;
+- `RegionPoints`: ordered XYZ vertices;
+- `InsideRegionPoints`: optional second point set.
+
+This is world-coordinate geometry, not a list of POI marker positions and not map imagery. The 324 rows contain 2,180 outer vertices and 40 `InsideRegionPoints` vertices. Only 7 rows have a non-empty `InsideRegionPoints` array; 317 are empty.
+
+The outer-point coordinate bounds across the full table are:
+- X: 34,854.297 to 200,992.39
+- Y: 12,222.085 to 131,661.84
+- Z: 25,036.979 to 42,500.63
+
+The recorded `RegionHeight` values range from 20 to 8,000. The field name and values suggest a vertical extent/height parameter for the task region, but its exact runtime interpretation and unit have not yet been verified.
+
+Four rows contain exactly two `RegionPoints` vertices and have `RegionHeight=20`. These are line-like/degenerate relative to a polygon and must not be blindly closed and rendered as area polygons.
+
+### MapID distribution
+
+| MapID | Rows |
+|---:|---:|
+| 100 | 299 |
+| 103 | 13 |
+| 104 | 1 |
+| 105 | 2 |
+| 106 | 8 |
+| 400 | 1 |
+
+MapID 100 accounts for 299/324 rows (about 92.3%) and has outer-geometry bounds X=34,854.297–200,992.39, Y=12,222.085–131,661.84, Z=29,095.695–42,500.63. This makes MapID 100 the dominant map context in this table. It is not yet proven that every MapID 100 row should be displayed on the same player-facing large map, and the other MapIDs have not been mapped to localized map names.
+
+### Identifier caveat
+
+There are 309 distinct `TaskID` values for 324 rows. Fifteen TaskIDs occur more than once. Examples include:
+- TaskID 9018: two rows with different RegionHeight values and different point counts;
+- TaskID 11120702: two rows with different RegionHeight values;
+- TaskID 11140450: two separate geometries;
+- TaskID 11240403 and 11260401: each has a two-point, height-20 record as well as a separate multi-point record.
+
+Therefore `TaskID` is not a unique geometry key. Preserve the full DataTable row key, `InstanceID`, `TaskID`, and `MapID` when exporting or rendering. Do not deduplicate polygons on TaskID alone.
+
+Seven rows have non-empty `InsideRegionPoints`. These may encode an inner contour/inset or another special region boundary, but that meaning is not established by the table alone. Preserve these arrays separately rather than discarding or automatically treating them as polygon holes.
+
+### Relationship to DT_WorldSubRegionDataTable and map reconstruction
+
+This table is much more directly useful for map overlays than the 21-row `DT_WorldSubRegionDataTable`: it supplies explicit XYZ vertices in a much larger coordinate range and a MapID on every row. It can support a vector overlay of task/activity areas after the MapID and coordinate transform for the chosen map are validated.
+
+Do not yet join it to the 21 `SPBrushRegionSerializeData` rows or assume both tables share a coordinate system. The previously supplied `DT_WorldSubRegionDataTable` example uses small OriginData/BoxList values (for example OriginData around 1,332/200 and offsets of a few hundred), while this table uses coordinates in the tens or hundreds of thousands. No transform, shared ID, or direct reference between these two tables has been demonstrated. The corresponding `DT_WorldSubRegionDataTable` JSON is not present in the current GitHub tree, so this pass did not run a numeric cross-table join.
+
+The exported data contains no localized names for Northern Church District, Felix, or Riverside, no explicit link to `T_HorseMap_*` or `SP_WP_*`, and no pixel-space transform into the BigMap widget. It therefore does not identify the map background or establish which task polygons correspond to the three user-confirmed unlocked regions.
+
+### Confirmed / hypothesis / unresolved
+
+- Confirmed: 324 `SPPOITaskRegionConfig` rows with explicit MapID and XYZ point arrays.
+- Confirmed: MapID 100 is dominant (299 rows); five other MapIDs also occur.
+- Confirmed: these are task-region geometries and are suitable candidates for a separate vector-overlay layer once map context is resolved.
+- Confirmed: TaskID is not unique; preserve row identity and all metadata.
+- Hypothesis: the seven non-empty `InsideRegionPoints` arrays represent inner contours/insets in at least some cases.
+- Unresolved: exact meaning/units of RegionHeight, localized region mapping, live BigMap use, and relationship to the 21 brush-region records and candidate map textures.
+- No complete current open-world map background is confirmed by this table.
