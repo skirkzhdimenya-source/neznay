@@ -113,36 +113,109 @@ try
     Console.WriteLine("Unloaded VFS: " + provider.UnloadedVfs.Count);
     Console.WriteLine("Indexed files: " + provider.Files.Count);
 
-    var mapFiles = provider.Files.Values
-        .Where(file => Path.GetFileName(file.Path).Equals(mapFileName, StringComparison.OrdinalIgnoreCase))
-        .GroupBy(file => file.Path, StringComparer.OrdinalIgnoreCase)
-        .Select(group => group.First())
+    const string mainMapPackageName = "/Game/Maps/WP/SP_OW_Main/SP_OW_Main";
+    var mainMapPackageId = FPackageId.FromName(mainMapPackageName);
+    Console.WriteLine("Main map package name: " + mainMapPackageName);
+    Console.WriteLine("Main map package ID: 0x" + mainMapPackageId.id.ToString("X16"));
+
+    var readers = provider.MountedVfs
+        .Concat(provider.UnloadedVfs)
+        .OfType<IoStoreReader>()
+        .Distinct()
         .ToArray();
 
-    if (mapFiles.Length != 1)
+    var packageCandidates = new List<(IoStoreReader Reader, uint TocIndex, FIoStoreEntry File)>();
+    foreach (var reader in readers)
     {
-        Console.WriteLine("Main map file matches: " + mapFiles.Length);
-        foreach (var file in mapFiles)
-            Console.WriteLine("MAP_FILE_CANDIDATE: " + file.Path);
+        var expectedChunkType = reader.Game >= EGame.GAME_UE5_0
+            ? (byte)EIoChunkType5.ExportBundleData
+            : (byte)EIoChunkType.ExportBundleData;
 
-        var relatedPaths = provider.Files.Keys
-            .Where(path => path.Contains("SP_OW_Main", StringComparison.OrdinalIgnoreCase))
-            .Take(30)
-            .ToArray();
+        var chunks = reader.TocResource.ChunkIds;
+        for (var index = 0; index < chunks.Length; index++)
+        {
+            var chunk = chunks[index];
+            if (chunk.AsPackageId().id != mainMapPackageId.id ||
+                chunk.ChunkType != expectedChunkType ||
+                chunk._chunkIndex != 0)
+                continue;
 
-        foreach (var path in relatedPaths)
-            Console.WriteLine("RELATED_FILE: " + path);
-
-        throw new InvalidOperationException("Expected exactly one indexed SP_OW_Main.umap file.");
+            var tocIndex = checked((uint)index);
+            packageCandidates.Add((reader, tocIndex, new FIoStoreEntry(reader, tocIndex)));
+        }
     }
 
-    Console.WriteLine("Main map file: " + mapFiles[0].Path);
-    var package = provider.LoadPackage(mapFiles[0]);
+    Console.WriteLine("Registered IoStore readers scanned: " + readers.Length);
+    Console.WriteLine("Main map ExportBundleData chunk matches: " + packageCandidates.Count);
+    if (packageCandidates.Count == 0)
+    {
+        foreach (var reader in readers.OrderBy(item => item.Path, StringComparer.OrdinalIgnoreCase))
+        {
+            Console.WriteLine(
+                "READER: " + reader.Name +
+                " | mounted=" + provider.MountedVfs.Contains(reader) +
+                " | encrypted=" + reader.IsEncrypted +
+                " | GUID=" + reader.EncryptionKeyGuid +
+                " | chunks=" + reader.TocResource.ChunkIds.Length +
+                " | path=" + reader.Path);
+        }
+
+        throw new InvalidOperationException(
+            "The exact main-map PackageId was not found in registered IoStore TOCs. No broad file scan was performed.");
+    }
+
+    IPackage? selectedPackage = null;
+    IoPackage? selectedIoPackage = null;
+    FIoStoreEntry? selectedMapFile = null;
+
+    foreach (var candidate in packageCandidates.OrderByDescending(item => item.Reader.ReadOrder))
+    {
+        Console.WriteLine(
+            "MAIN_MAP_CANDIDATE: " + candidate.Reader.Name +
+            " | readOrder=" + candidate.Reader.ReadOrder +
+            " | tocIndex=" + candidate.TocIndex +
+            " | file=" + candidate.File.Path);
+
+        try
+        {
+            var candidatePackage = provider.LoadPackage(candidate.File);
+            if (candidatePackage is not IoPackage candidateIoPackage)
+            {
+                Console.WriteLine("CANDIDATE_PACKAGE_TYPE: " + candidatePackage.GetType().FullName);
+                continue;
+            }
+
+            var hasHlodTextures = Enumerable.Range(0, candidateIoPackage.ExportMap.Length)
+                .Select(index => candidateIoPackage.CreateFNameFromMappedName(candidateIoPackage.ExportMap[index].ObjectName).Text)
+                .Any(name =>
+                    name.StartsWith(tilePrefix, StringComparison.OrdinalIgnoreCase) &&
+                    name.EndsWith(tileSuffix, StringComparison.OrdinalIgnoreCase));
+
+            Console.WriteLine("CANDIDATE_EXPORTS: " + candidateIoPackage.ExportMap.Length);
+            Console.WriteLine("CANDIDATE_HAS_HLOD_BASECOLOR: " + hasHlodTextures);
+            if (!hasHlodTextures)
+                continue;
+
+            selectedPackage = candidatePackage;
+            selectedIoPackage = candidateIoPackage;
+            selectedMapFile = candidate.File;
+            break;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("CANDIDATE_LOAD_ERROR: " + ex.GetType().Name + " | " + ex.Message);
+        }
+    }
+
+    if (selectedPackage is null || selectedIoPackage is null || selectedMapFile is null)
+        throw new InvalidOperationException("The main-map package ID was found, but no matching candidate contained the expected HLOD BaseColor exports.");
+
+    var package = selectedPackage;
+    var ioPackage = selectedIoPackage;
+
+    Console.WriteLine("Main map file: " + selectedMapFile.Path);
+    Console.WriteLine("Main map source container: " + selectedMapFile.Vfs.Name);
     Console.WriteLine("Main map package type: " + package.GetType().Name);
-
-    if (package is not IoPackage ioPackage)
-        throw new InvalidOperationException("The main map did not load as an IoPackage.");
-
     Console.WriteLine("Main map exports: " + ioPackage.ExportMap.Length);
 
     var textureCandidates = new List<(int Index, string Name, int X, int Y, UTexture2D Texture)>();
