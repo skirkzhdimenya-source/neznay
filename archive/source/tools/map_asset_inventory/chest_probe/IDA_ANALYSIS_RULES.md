@@ -24,6 +24,8 @@ This is a required workflow rule for all Silver Palace IDA analysis scripts and 
 - Distinguish a Lua binding/argument adapter from the native method it invokes. Name the adapter accordingly.
 - Distinguish map texture-tile placement from world-to-map coordinate projection.
 - Mark unresolved C_MapTable/Lua configuration application paths as unresolved; do not claim a data-flow path until it is traced.
+- Every subsequent map-analysis script that changes or discovers function semantics must carry forward the complete project rename manifest and extend it with newly found functions. Do not make later scripts silently drop earlier confirmed or HYP_ names.
+- Re-audit all already discovered function names and comments during consolidated passes; retain the exact confidence distinction and never remove HYP_ without new proof.
 
 ## Scope of current map investigation
 
