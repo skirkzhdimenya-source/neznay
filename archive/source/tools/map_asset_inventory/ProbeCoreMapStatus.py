@@ -98,18 +98,22 @@ def parse_load_commands(data, base, ncmds, sizeofcmds, file_size,
     return segments
 
 
-def parse_embedded_main_image(data, core_segment):
-    if core_segment.name != "__TEXT" or core_segment.filesize < MACH_HEADER_64.size:
+def parse_embedded_main_image(data, core_segment, header_file_offset):
+    if core_segment.filesize < MACH_HEADER_64.size:
+        return None
+    if header_file_offset < core_segment.fileoff:
+        return None
+    if header_file_offset + MACH_HEADER_64.size > core_segment.file_end:
         return None
     try:
-        header = MACH_HEADER_64.unpack_from(data, core_segment.fileoff)
+        header = MACH_HEADER_64.unpack_from(data, header_file_offset)
     except (ValueError, struct.error):
         return None
     magic, cpu, subtype, filetype, ncmds, sizeofcmds, flags, reserved = header
     if magic != MH_MAGIC_64 or cpu != CPU_TYPE_ARM64 or filetype != MH_EXECUTE:
         return None
     try:
-        command_base = core_segment.fileoff + MACH_HEADER_64.size
+        command_base = header_file_offset + MACH_HEADER_64.size
         if command_base + sizeofcmds > core_segment.file_end:
             return None
         image_segments = parse_load_commands(
@@ -123,12 +127,42 @@ def parse_embedded_main_image(data, core_segment):
     preferred_text = text_segments[0].vmaddr
     if preferred_text != IDA_IMAGE_BASE:
         return None
+    runtime_header = core_segment.vmaddr + (header_file_offset - core_segment.fileoff)
     return {
         "preferred_text": preferred_text,
+        "runtime_header": runtime_header,
+        "header_file_offset": header_file_offset,
         "filetype": filetype,
         "ncmds": ncmds,
         "cpu": cpu,
     }
+
+
+def find_embedded_main_image(data, segments):
+    magic_bytes = struct.pack("<I", MH_MAGIC_64)
+    found = {}
+    inspected = 0
+    search_bytes = 16 * 1024 * 1024
+
+    for seg in segments:
+        if not (seg.initprot & 0x4):
+            continue
+        if seg.filesize < MACH_HEADER_64.size:
+            continue
+        search_end = min(seg.file_end, seg.fileoff + search_bytes)
+        pos = seg.fileoff
+        while pos < search_end:
+            hit = data.find(magic_bytes, pos, search_end)
+            if hit < 0:
+                break
+            inspected += 1
+            embedded = parse_embedded_main_image(data, seg, hit)
+            if embedded is not None:
+                key = (embedded["runtime_header"], embedded["preferred_text"])
+                found[key] = (seg, embedded)
+            pos = hit + 4
+
+    return list(found.values()), inspected
 
 
 def read_virtual(data, segments, address, size):
@@ -258,7 +292,7 @@ def run():
         f"Core: {CORE}",
         "Access: read-only mmap; no process attach, no memory writes, no new core capture.",
         "Target: resolve IDA global qword_10D597848 and find UObject instances whose ClassPrivate is that UClass.",
-        "Reads only the 0xE0-byte prefix needed for the known fields through +0xD8; this is not a class-size claim.",
+        "Reads only the 0xE0-byte prefix needed for the known fields through +0xD8; this is not a class-size claim. Core segments are anonymous, so the embedded executable header is found by scanning executable segment contents, not by requiring a core segment name of __TEXT.",
         "",
     ]
 
@@ -292,20 +326,19 @@ def run():
             if len(segments) > 80:
                 lines.append(f"  ... {len(segments) - 80} additional segments omitted from inventory")
 
-            main_candidates = []
-            for seg in segments:
-                embedded = parse_embedded_main_image(data, seg)
-                if embedded:
-                    slide = seg.vmaddr - embedded["preferred_text"]
-                    main_candidates.append((seg, embedded, slide))
+            main_candidates, header_hits = find_embedded_main_image(data, segments)
+            lines.append(f"ExecutableSegmentHeaderCandidatesInspected={header_hits}")
+            lines.append(f"EmbeddedSilverPalaceClientImages={len(main_candidates)}")
             if len(main_candidates) != 1:
-                lines.append(f"EmbeddedSilverPalaceClientImages={len(main_candidates)}")
                 raise RuntimeError(
-                    "Could not identify exactly one embedded ARM64 MH_EXECUTE image with IDA __TEXT base 0x100000000; refusing to guess the ASLR slide."
+                    "Could not identify exactly one embedded ARM64 MH_EXECUTE image with IDA __TEXT base 0x100000000 in executable core memory; refusing to guess the ASLR slide."
                 )
 
-            main_seg, image, slide = main_candidates[0]
-            lines.append(f"MainImageTextRuntime=0x{main_seg.vmaddr:X}")
+            main_seg, image = main_candidates[0]
+            slide = image["runtime_header"] - image["preferred_text"]
+            lines.append(f"MainImageHeaderRuntime=0x{image['runtime_header']:X}")
+            lines.append(f"MainImageHeaderFileOffset=0x{image['header_file_offset']:X}")
+            lines.append(f"CoreSegmentVMStart=0x{main_seg.vmaddr:X}")
             lines.append(f"IDAImageBase=0x{IDA_IMAGE_BASE:X}")
             lines.append(f"ASLRSlide=0x{slide:X}")
             runtime_slot = IDA_SP_MAP_STATUS_UCLASS_SLOT + slide
