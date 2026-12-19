@@ -1,0 +1,1159 @@
+SILVER PALACE WORLDSUBREGION QUERY IMPLEMENTATION TRACE
+================================================================
+Database=SilverPalaceClient
+ImageBase=0x100000000
+ExpectedImageBase=0x100000000
+Read-only IDA analysis. No renames, patches, function creation, process attachment, live memory reads, or game writes.
+
+========================================================================================================
+REFLECTED METADATA WINDOW
+BASE=0x10C66A698 SIZE=0x180
+  +0x000 [0x10C66A698] = 0x000000010A3FFFBA | name=aGetcurrentsubr; string='GetCurrentSubRegionAverageGroundSurface'
+  +0x008 [0x10C66A6A0] = 0x0000000106406308 | name=sub_106406308; func=0x106406308-0x1064063A4 sub_106406308
+  +0x010 [0x10C66A6A8] = 0x000000010A3FFFE2 | name=aGetcurrentworl_0; string='GetCurrentWorldOceanHorizon'
+  +0x018 [0x10C66A6B0] = 0x00000001064063F4 | name=sub_1064063F4; func=0x1064063F4-0x106406490 sub_1064063F4
+  +0x020 [0x10C66A6B8] = 0x000000010A3FFFFE | name=aGetcursubregio; string='GetCurSubRegionID'
+  +0x028 [0x10C66A6C0] = 0x00000001064064D4 | name=sub_1064064D4; func=0x1064064D4-0x1064064F0 sub_1064064D4; string='('
+  +0x030 [0x10C66A6C8] = 0x000000010A400010 | name=aGetsubregionby; string='GetSubRegionByPriority'
+  +0x038 [0x10C66A6D0] = 0x0000000106406534 | name=sub_106406534; func=0x106406534-0x1064065CC sub_106406534
+  +0x040 [0x10C66A6D8] = 0x000000010A400027 | name=aGetsubregionsb; string='GetSubRegionsByRange'
+  +0x048 [0x10C66A6E0] = 0x0000000106406610 | name=sub_106406610; func=0x106406610-0x106406734 sub_106406610
+  +0x050 [0x10C66A6E8] = 0x000000010A40003C | name=aGetworldoceanh; string='GetWorldOceanHorizonByWorldID'
+  +0x058 [0x10C66A6F0] = 0x0000000106406784 | name=sub_106406784; func=0x106406784-0x10640686C sub_106406784
+  +0x060 [0x10C66A6F8] = 0x000000010A1D115C | name=aInit_2; string='Init'
+  +0x068 [0x10C66A700] = 0x00000001064068B0 | name=sub_1064068B0; func=0x1064068B0-0x106406988 sub_1064068B0
+  +0x070 [0x10C66A708] = 0x000000010A40005A | name=aOnworldregionc; string='OnWorldRegionConfigLoaded'
+  +0x078 [0x10C66A710] = 0x00000001064069CC | name=sub_1064069CC; func=0x1064069CC-0x1064069E0 sub_1064069CC; string='('
+  +0x080 [0x10C66A718] = 0x000000010A400074 | name=aQuerymapidbywo; string='QueryMapIDByWorldPosition'
+  +0x088 [0x10C66A720] = 0x0000000106406A24 | name=sub_106406A24; func=0x106406A24-0x106406B04 sub_106406A24
+  +0x090 [0x10C66A728] = 0x000000010A40008E | name=aTryupdatecurre; string='TryUpdateCurrentSubRegion'
+  +0x098 [0x10C66A730] = 0x0000000106406B48 | name=sub_106406B48; func=0x106406B48-0x106406B5C sub_106406B48; string='('
+  +0x0A0 [0x10C66A738] = 0x000000010A4000A8 | name=aUninit_0; string='Uninit'
+  +0x0A8 [0x10C66A740] = 0x0000000106406BA0 | name=sub_106406BA0; func=0x106406BA0-0x106406BB4 sub_106406BA0; string='('
+  +0x0B0 [0x10C66A748] = 0x000000010A4000AF | name=aUpdatesubregio_0; string='UpdateSubRegionInstanceState'
+  +0x0B8 [0x10C66A750] = 0x0000000106406C04; func=0x106406C04-0x106406CD8 sub_106406C04
+  +0x0C0 [0x10C66A758] = 0x000000010A37D80D | name=aRolemanager; string='RoleManager'
+  +0x0C8 [0x10C66A760] = 0x0000000000000000 | NULL
+  +0x0D0 [0x10C66A768] = 0x0020080000002000 | unresolved pointer
+  +0x0D8 [0x10C66A770] = 0x0000004500000012 | unresolved pointer
+  +0x0E0 [0x10C66A778] = 0x0000000000000000 | NULL
+  +0x0E8 [0x10C66A780] = 0x0000000000000000 | NULL
+  +0x0F0 [0x10C66A788] = 0x0000000000500001 | small scalar
+  +0x0F8 [0x10C66A790] = 0x0000000106262A10 | name=sub_106262A10; func=0x106262A10-0x106262AC0 sub_106262A10
+  +0x100 [0x10C66A798] = 0x000000010A4000CC | name=aWorldsubregion; string='WorldSubRegionSystemDataAsset'
+  +0x108 [0x10C66A7A0] = 0x0000000000000000 | NULL
+  +0x110 [0x10C66A7A8] = 0x0020080000002000 | unresolved pointer
+  +0x118 [0x10C66A7B0] = 0x0000004500000012 | unresolved pointer
+  +0x120 [0x10C66A7B8] = 0x0000000000000000 | NULL
+  +0x128 [0x10C66A7C0] = 0x0000000000000000 | NULL
+  +0x130 [0x10C66A7C8] = 0x0000000000580001 | small scalar
+  +0x138 [0x10C66A7D0] = 0x0000000106405EE8 | name=sub_106405EE8; func=0x106405EE8-0x106405F98 sub_106405EE8
+  +0x140 [0x10C66A7D8] = 0x000000010A4000EA | name=aWorldsubregion_0; string='WorldSubRegionDataMap'
+  +0x148 [0x10C66A7E0] = 0x0000000000000000 | NULL
+  +0x150 [0x10C66A7E8] = 0x0000000000000000 | NULL
+  +0x158 [0x10C66A7F0] = 0x0000004500000019 | unresolved pointer
+  +0x160 [0x10C66A7F8] = 0x0000000000000000 | NULL
+  +0x168 [0x10C66A800] = 0x0000000000000000 | NULL
+  +0x170 [0x10C66A808] = 0x0000000000010001 | small scalar
+  +0x178 [0x10C66A810] = 0x0000000105F35FEC | name=sub_105F35FEC; func=0x105F35FEC-0x105F36030 sub_105F35FEC; string='\x08'
+
+========================================================================================================
+TARGET 0x106406A24 | QueryMapIDByWorldPosition reflected execution thunk
+FUNCTION=0x106406A24-0x106406B04 | sub_106406A24 | TARGET_OFFSET=0x0
+DISASSEMBLY
+  0x106406A24  SUB SP, SP, #0x50
+  0x106406A28  STP X22, X21, [SP,#0x40+var_20]
+  0x106406A2C  STP X20, X19, [SP,#0x40+var_10]
+  0x106406A30  STP X29, X30, [SP,#0x40+var_s0]
+  0x106406A34  ADD X29, SP, #0x40
+  0x106406A38  MOV X19, X2
+  0x106406A3C  MOV X21, X1
+  0x106406A40  MOV X20, X0
+  0x106406A44  STR WZR, [SP,#0x40+var_24]
+  0x106406A48  BL sub_1013B5030
+  0x106406A4C  LDR X8, [X21,#0x20]
+  0x106406A50  CBZ X8, loc_106406A84
+  0x106406A54  LDR X1, [X21,#0x18]
+  0x106406A58  ADD X2, SP, #0x40+var_24
+  0x106406A5C  MOV X0, X21
+  0x106406A60  BL sub_1013EE720
+  0x106406A64  STP XZR, XZR, [X21,#0x38]
+  0x106406A68  LDR X8, [X21,#0x20]
+  0x106406A6C  CBZ X8, loc_106406AA8
+  0x106406A70  LDR X1, [X21,#0x18]
+  0x106406A74  MOV X2, SP
+  0x106406A78  MOV X0, X21
+  0x106406A7C  BL sub_1013EE720
+  0x106406A80  B loc_106406AC0
+  0x106406A84  LDR X2, [X21,#0x88]
+  0x106406A88  LDR X8, [X2,#0x18]
+  0x106406A8C  STR X8, [X21,#0x88]
+  0x106406A90  ADD X1, SP, #0x40+var_24
+  0x106406A94  MOV X0, X21
+  0x106406A98  BL sub_1013EE74C
+  0x106406A9C  STP XZR, XZR, [X21,#0x38]
+  0x106406AA0  LDR X8, [X21,#0x20]
+  0x106406AA4  CBNZ X8, loc_106406A70
+  0x106406AA8  LDR X2, [X21,#0x88]
+  0x106406AAC  LDR X8, [X2,#0x18]
+  0x106406AB0  STR X8, [X21,#0x88]
+  0x106406AB4  MOV X1, SP
+  0x106406AB8  MOV X0, X21
+  0x106406ABC  BL sub_1013EE74C
+  0x106406AC0  LDR X8, [X21,#0x38]
+  0x106406AC4  CMP X8, #0
+  0x106406AC8  MOV X9, SP
+  0x106406ACC  CSEL X2, X9, X8, EQ
+  0x106406AD0  LDR X8, [X21,#0x20]
+  0x106406AD4  CMP X8, #0
+  0x106406AD8  CINC X8, X8, NE
+  0x106406ADC  STR X8, [X21,#0x20]
+  0x106406AE0  LDR W1, [SP,#0x40+var_24]
+  0x106406AE4  MOV X0, X20
+  0x106406AE8  BL sub_107868348
+  0x106406AEC  STR X0, [X19]
+  0x106406AF0  LDP X29, X30, [SP,#0x40+var_s0]
+  0x106406AF4  LDP X20, X19, [SP,#0x40+var_10]
+  0x106406AF8  LDP X22, X21, [SP+0x40+var_20],#0x20
+  0x106406AFC  ADD SP, SP, #0x50 ; 'P'
+  0x106406B00  RET
+INSTRUCTIONS_PRINTED=56
+HEX-RAYS
+__int64 __fastcall sub_106406A24(__int64 a1, _QWORD *a2, __int64 *a3)
+{
+  _BYTE *v6; // x2
+  __int64 v7; // x8
+  __int64 result; // x0
+  _BYTE v9[28]; // [xsp+0h] [xbp-40h] BYREF
+  unsigned int v10; // [xsp+1Ch] [xbp-24h] BYREF
+
+  v10 = 0;
+  sub_1013B5030(a1);
+  if ( a2[4] != 0 )
+  {
+    sub_1013EE720(a2, a2[3], &v10);
+    a2[7] = 0;
+    a2[8] = 0;
+    if ( a2[4] != 0 )
+    {
+LABEL_3:
+      sub_1013EE720(a2, a2[3], v9);
+      goto LABEL_6;
+    }
+  }
+  else
+  {
+    a2[17] = *(_QWORD *)(a2[17] + 24LL);
+    sub_1013EE74C(a2, &v10);
+    a2[7] = 0;
+    a2[8] = 0;
+    if ( a2[4] != 0 )
+      goto LABEL_3;
+  }
+  a2[17] = *(_QWORD *)(a2[17] + 24LL);
+  sub_1013EE74C(a2, v9);
+LABEL_6:
+  if ( a2[7] != 0 )
+    v6 = (_BYTE *)a2[7];
+  else
+    v6 = v9;
+  v7 = a2[4];
+  if ( v7 != 0 )
+    ++v7;
+  a2[4] = v7;
+  result = sub_107868348(a1, v10, v6);
+  *a3 = result;
+  return result;
+}
+
+
+XREFS TO 0x106406A24
+XREF_COUNT=1
+  DATA 0x10C66A720 | TYPE=1 | DCQ sub_106406A24
+DIRECT_CODE_CALLERS=0
+
+========================================================================================================
+TARGET 0x107868348 | direct native call target of QueryMapIDByWorldPosition thunk
+FUNCTION=0x107868348-0x107868670 | sub_107868348 | TARGET_OFFSET=0x0
+DISASSEMBLY
+  0x107868348  SUB SP, SP, #0xC0
+  0x10786834C  STP X26, X25, [SP,#0xB0+var_40]
+  0x107868350  STP X24, X23, [SP,#0xB0+var_30]
+  0x107868354  STP X22, X21, [SP,#0xB0+var_20]
+  0x107868358  STP X20, X19, [SP,#0xB0+var_10]
+  0x10786835C  STP X29, X30, [SP,#0xB0+var_s0]
+  0x107868360  ADD X29, SP, #0xB0
+  0x107868364  STUR W1, [X29,#var_44]
+  0x107868368  LDRB W8, [X0,#0x29]
+  0x10786836C  CMP W8, #1
+  0x107868370  B.NE loc_10786859C
+  0x107868374  LDR X9, [X0,#0x58]
+  0x107868378  CBZ X9, loc_10786859C
+  0x10786837C  MOV X8, X0
+  0x107868380  MOV X0, #0xFFFFFFFFFFFFFFFF
+  0x107868384  CMP W1, #1
+  0x107868388  B.LT loc_1078685A0
+  0x10786838C  LDR X9, [X9,#0x30]
+  0x107868390  CBZ X9, loc_1078685A0
+  0x107868394  LDR X10, [X2]
+  0x107868398  MOV X9, #0x7FF0000000000000
+  0x10786839C  BICS XZR, X9, X10
+  0x1078683A0  B.EQ loc_1078685A0
+  0x1078683A4  LDR X10, [X2,#8]
+  0x1078683A8  BICS XZR, X9, X10
+  0x1078683AC  B.EQ loc_1078685A0
+  0x1078683B0  LDR W9, [X8,#0xB8]
+  0x1078683B4  LDR W10, [X8,#0xE4]
+  0x1078683B8  CMP W9, W10
+  0x1078683BC  B.EQ loc_107868420
+  0x1078683C0  ADD X9, X8, #0xE8
+  0x1078683C4  LDR X10, [X8,#0xF0]
+  0x1078683C8  CMP X10, #0
+  0x1078683CC  CSEL X9, X9, X10, EQ
+  0x1078683D0  LDR W10, [X8,#0xF8]
+  0x1078683D4  MOV W11, #0x7FFFFFFF
+  0x1078683D8  ADD W10, W10, W11
+  0x1078683DC  AND W10, W10, W1
+  0x1078683E0  LDR W10, [X9,W10,UXTW#2]
+  0x1078683E4  CMN W10, #1
+  0x1078683E8  B.EQ loc_107868420
+  0x1078683EC  LDUR X9, [X8,#0xB0]
+  0x1078683F0  SXTW X10, W10
+  0x1078683F4  ADD X10, X9, X10,LSL#5
+  0x1078683F8  LDR W11, [X10]
+  0x1078683FC  CMP W11, W1
+  0x107868400  B.EQ loc_107868414
+  0x107868404  LDR W10, [X10,#0x18]
+  0x107868408  CMN W10, #1
+  0x10786840C  B.NE loc_1078683F0
+  0x107868410  B loc_107868420
+  0x107868414  CBZ X10, loc_107868420
+  0x107868418  ADD X19, X10, #8
+  0x10786841C  B loc_107868574
+  0x107868420  MOV X22, X2
+  0x107868424  SUB X9, X29, #-var_44
+  0x107868428  STR X9, [SP,#0xB0+var_B0]
+  0x10786842C  MOV X23, SP
+  0x107868430  MOV X20, X8
+  0x107868434  ADD X0, X8, #0xB0
+  0x107868438  MOV X1, SP
+  0x10786843C  MOV X2, #0
+  0x107868440  BL sub_107884108
+  0x107868444  LDR X8, [X20,#0xB0]
+  0x107868448  SXTW X9, W0
+  0x10786844C  ADD X8, X8, X9,LSL#5
+  0x107868450  ADD X19, X8, #8
+  0x107868454  STP XZR, XZR, [SP,#0xB0+var_58]
+  0x107868458  LDR X8, [X20,#0x58]
+  0x10786845C  LDR X0, [X8,#0x30]
+  0x107868460  ADRL X1, aQ_72; "Q"
+  0x107868468  ADD X2, SP, #0xB0+var_58
+  0x10786846C  BL sub_107868670
+  0x107868470  LDR X20, [SP,#0xB0+var_58]
+  0x107868474  LDRSW X8, [SP,#0xB0+var_50]
+  0x107868478  CBZ W8, loc_107868560
+  0x10786847C  LSL X24, X8, #3
+  0x107868480  MOV X25, #0x112E0BE826D694B3
+  0x107868490  MOV W26, #0x58 ; 'X'
+  0x107868494  MOV X2, X22
+  0x107868498  B loc_1078684AC
+  0x10786849C  MOV X2, X22
+  0x1078684A0  ADD X20, X20, #8
+  0x1078684A4  SUBS X24, X24, #8
+  0x1078684A8  B.EQ loc_107868558
+  0x1078684AC  LDR X0, [X20]
+  0x1078684B0  CBZ X0, loc_1078684A0
+  0x1078684B4  LDR X8, [X0,#8]
+  0x1078684B8  SMULH X8, X8, X25
+  0x1078684BC  LSR X9, X8, #0x3F ; '?'
+  0x1078684C0  LSR X8, X8, #0x1A
+  0x1078684C4  ADD W8, W8, W9
+  0x1078684C8  LDUR W9, [X29,#var_44]
+  0x1078684CC  CMP W9, W8
+  0x1078684D0  B.NE loc_1078684A0
+  0x1078684D4  MOV X8, SP
+  0x1078684D8  BL sub_107866E30
+  0x1078684DC  LDP W21, W8, [X19,#8]
+  0x1078684E0  SXTW X21, W21
+  0x1078684E4  ADD W9, W21, #1
+  0x1078684E8  STR W9, [X19,#8]
+  0x1078684EC  CMP W9, W8
+  0x1078684F0  B.LS loc_107868500
+  0x1078684F4  MOV X0, X19
+  0x1078684F8  MOV X1, X21
+  0x1078684FC  BL sub_107884610
+  0x107868500  LDR X8, [X19]
+  0x107868504  SMADDL X8, W21, W26, X8
+  0x107868508  LDR X9, [SP,#0xB0+var_B0]
+  0x10786850C  STP X9, XZR, [X8]
+  0x107868510  LDR X9, [SP,#0xB0+__p]
+  0x107868514  STR X9, [X8,#8]
+  0x107868518  STR XZR, [SP,#0xB0+__p]
+  0x10786851C  LDR D0, [SP,#0xB0+var_A0]
+  0x107868520  STR D0, [X8,#0x10]
+  0x107868524  STR XZR, [SP,#0xB0+var_A0]
+  0x107868528  LDUR Q0, [X23,#0x18]
+  0x10786852C  LDUR Q1, [X23,#0x28]
+  0x107868530  LDUR Q2, [X23,#0x38]
+  0x107868534  LDUR Q3, [X23,#0x48]
+  0x107868538  STUR Q3, [X8,#0x48]
+  0x10786853C  STUR Q2, [X8,#0x38]
+  0x107868540  STUR Q1, [X8,#0x28]
+  0x107868544  STUR Q0, [X8,#0x18]
+  0x107868548  LDR X0, [SP,#0xB0+__p]
+  0x10786854C  CBZ X0, loc_10786849C
+  0x107868550  BL __ZdlPv_0
+  0x107868554  B loc_10786849C
+  0x107868558  LDR X20, [SP,#0xB0+var_58]
+  0x10786855C  B loc_107868564
+  0x107868560  MOV X2, X22
+  0x107868564  CBZ X20, loc_107868574
+  0x107868568  MOV X0, X20
+  0x10786856C  BL __ZdlPv_0
+  0x107868570  MOV X2, X22
+  0x107868574  LDRSW X9, [X19,#8]
+  0x107868578  CBZ W9, loc_10786859C
+  0x10786857C  LDR X8, [X19]
+  0x107868580  MOV W10, #0x58 ; 'X'
+  0x107868584  SMADDL X9, W9, W10, X8
+  0x107868588  LDP D0, D1, [X2]
+  0x10786858C  MOV X0, #0xFFFFFFFFFFFFFFFF
+  0x107868590  MOV W11, #0x80000000
+  0x107868594  MOV W10, #0x38 ; '8'
+  0x107868598  B loc_1078685D0
+  0x10786859C  MOV X0, #0xFFFFFFFFFFFFFFFF
+  0x1078685A0  LDP X29, X30, [SP,#0xB0+var_s0]
+  0x1078685A4  LDP X20, X19, [SP,#0xB0+var_10]
+  0x1078685A8  LDP X22, X21, [SP,#0xB0+var_20]
+  0x1078685AC  LDP X24, X23, [SP,#0xB0+var_30]
+  0x1078685B0  LDP X26, X25, [SP,#0xB0+var_40]
+  0x1078685B4  ADD SP, SP, #0xC0
+  0x1078685B8  RET
+  0x1078685BC  LDR X0, [X8]
+  0x1078685C0  MOV X11, X12
+  0x1078685C4  ADD X8, X8, #0x58
+  0x1078685C8  CMP X8, X9
+  0x1078685CC  B.EQ loc_1078685A0
+  0x1078685D0  LDR D2, [X8,#0x18]
+  0x1078685D4  LDR D3, [X8,#0x30]
+  0x1078685D8  FCMP D0, D2
+  0x1078685DC  FCCMP D0, D3, #2, GE
+  0x1078685E0  B.HI loc_1078685C4
+  0x1078685E4  LDR D2, [X8,#0x20]
+  0x1078685E8  LDR D3, [X8,#0x38]
+  0x1078685EC  FCMP D1, D2
+  0x1078685F0  FCCMP D1, D3, #2, GE
+  0x1078685F4  B.HI loc_1078685C4
+  0x1078685F8  LDRSW X13, [X8,#0x10]
+  0x1078685FC  CBZ W13, loc_1078685C4
+  0x107868600  LDR X12, [X8,#8]
+  0x107868604  SMADDL X13, W13, W10, X12
+  0x107868608  B loc_107868618
+  0x10786860C  ADD X12, X12, #0x38
+  0x107868610  CMP X12, X13
+  0x107868614  B.EQ loc_1078685C4
+  0x107868618  LDR D2, [X12]
+  0x10786861C  LDR D3, [X12,#0x18]
+  0x107868620  FCMP D0, D2
+  0x107868624  FCCMP D0, D3, #2, GE
+  0x107868628  B.HI loc_10786860C
+  0x10786862C  LDR D2, [X12,#8]
+  0x107868630  FCMP D1, D2
+  0x107868634  B.LT loc_10786860C
+  0x107868638  LDR D2, [X12,#0x20]
+  0x10786863C  FCMP D1, D2
+  0x107868640  B.HI loc_10786860C
+  0x107868644  LDR W12, [X8,#0x54]
+  0x107868648  CMN X0, #1
+  0x10786864C  B.EQ loc_1078685BC
+  0x107868650  CMP W12, W11
+  0x107868654  B.GT loc_1078685BC
+  0x107868658  B.NE loc_1078685C4
+  0x10786865C  LDR X13, [X8]
+  0x107868660  MOV X12, X11
+  0x107868664  CMP X13, X0
+  0x107868668  B.LT loc_1078685BC
+  0x10786866C  B loc_1078685C4
+INSTRUCTIONS_PRINTED=198
+HEX-RAYS
+__int64 __fastcall sub_107868348(__int64 a1, int a2, double *a3)
+{
+  __int64 v3; // x9
+  __int64 result; // x0
+  __int64 v6; // x9
+  int v7; // w10
+  _DWORD *v8; // x10
+  __int64 v9; // x19
+  double *v10; // x22
+  __int64 v11; // x20
+  char *v12; // x20
+  __int64 v13; // x24
+  unsigned int v14; // w8
+  __int64 v15; // x21
+  __int64 v16; // x8
+  __int128 v17; // q0
+  __int128 v18; // q1
+  __int128 v19; // q2
+  int v20; // w9
+  __int64 v21; // x8
+  __int64 v22; // x9
+  double v23; // d0
+  double v24; // d1
+  __int64 v25; // x11
+  int v28; // w13
+  double *v29; // x12
+  double *v30; // x13
+  bool v31; // cc
+  __int64 v32; // x12
+  int *v33; // [xsp+0h] [xbp-B0h] BYREF
+  void *__p; // [xsp+8h] [xbp-A8h]
+  __int64 v35; // [xsp+10h] [xbp-A0h]
+  __int128 v36; // [xsp+18h] [xbp-98h]
+  __int128 v37; // [xsp+28h] [xbp-88h]
+  __int128 v38; // [xsp+38h] [xbp-78h]
+  __int128 v39; // [xsp+48h] [xbp-68h]
+  void *v40; // [xsp+58h] [xbp-58h] BYREF
+  __int64 v41; // [xsp+60h] [xbp-50h]
+  int v42; // [xsp+6Ch] [xbp-44h] BYREF
+
+  v42 = a2;
+  if ( *(_BYTE *)(a1 + 41) == 1 )
+  {
+    v3 = *(_QWORD *)(a1 + 88);
+    if ( v3 != 0 )
+    {
+      result = -1;
+      if ( a2 < 1
+        || *(_QWORD *)(v3 + 48) == 0
+        || (~*(_QWORD *)a3 & 0x7FF0000000000000LL) == 0
+        || (~*((_QWORD *)a3 + 1) & 0x7FF0000000000000LL) == 0 )
+      {
+        return result;
+      }
+      if ( *(_DWORD *)(a1 + 184) == *(_DWORD *)(a1 + 228) )
+        goto LABEL_16;
+      v6 = a1 + 232;
+      if ( *(_QWORD *)(a1 + 240) != 0 )
+        v6 = *(_QWORD *)(a1 + 240);
+      v7 = *(_DWORD *)(v6 + 4LL * ((*(_DWORD *)(a1 + 248) + 0x7FFFFFFF) & (unsigned int)a2));
+      if ( v7 == -1 )
+        goto LABEL_16;
+      while ( 1 )
+      {
+        v8 = (_DWORD *)(*(_QWORD *)(a1 + 176) + 32LL * v7);
+        if ( *v8 == a2 )
+          break;
+        v7 = v8[6];
+        if ( v7 == -1 )
+          goto LABEL_16;
+      }
+      if ( v8 == nullptr )
+      {
+LABEL_16:
+        v10 = a3;
+        v33 = &v42;
+        v11 = a1;
+        v9 = *(_QWORD *)(a1 + 176) + 32LL * (int)sub_107884108(a1 + 176, &v33, 0) + 8;
+        v40 = nullptr;
+        v41 = 0;
+        sub_107868670(*(_QWORD *)(*(_QWORD *)(v11 + 88) + 48LL), "Q", &v40);
+        v12 = (char *)v40;
+        if ( (_DWORD)v41 != 0 )
+        {
+          v13 = 8LL * (int)v41;
+          a3 = v10;
+          do
+          {
+            if ( *(_QWORD *)v12 != 0 && v42 == (unsigned int)(*(_QWORD *)(*(_QWORD *)v12 + 8LL) / 1000000000LL) )
+            {
+              sub_107866E30(&v33);
+              v14 = *(_DWORD *)(v9 + 12);
+              v15 = *(int *)(v9 + 8);
+              *(_DWORD *)(v9 + 8) = v15 + 1;
+              if ( (int)v15 + 1 > v14 )
+                sub_107884610(v9, v15);
+              v16 = *(_QWORD *)v9 + 88LL * (int)v15;
+              *(_QWORD *)v16 = v33;
+              *(_QWORD *)(v16 + 8) = 0;
+              *(_QWORD *)(v16 + 8) = __p;
+              __p = nullptr;
+              *(_QWORD *)(v16 + 16) = v35;
+              v35 = 0;
+              v17 = v36;
+              v18 = v37;
+              v19 = v38;
+              *(_OWORD *)(v16 + 72) = v39;
+              *(_OWORD *)(v16 + 56) = v19;
+              *(_OWORD *)(v16 + 40) = v18;
+              *(_OWORD *)(v16 + 24) = v17;
+              if ( __p != nullptr )
+                operator delete(__p);
+              a3 = v10;
+            }
+            v12 += 8;
+            v13 -= 8;
+          }
+          while ( v13 != 0 );
+          v12 = (char *)v40;
+        }
+        else
+        {
+          a3 = v10;
+        }
+        if ( v12 != nullptr )
+        {
+          operator delete(v12);
+          a3 = v10;
+        }
+      }
+      else
+      {
+        v9 = (__int64)(v8 + 2);
+      }
+      v20 = *(_DWORD *)(v9 + 8);
+      if ( v20 != 0 )
+      {
+        v21 = *(_QWORD *)v9;
+        v22 = *(_QWORD *)v9 + 88LL * v20;
+        v23 = *a3;
+        v24 = a3[1];
+        result = -1;
+        v25 = 0x80000000LL;
+        do
+        {
+          if ( v23 >= *(double *)(v21 + 24)
+            && v23 <= *(double *)(v21 + 48)
+            && v24 >= *(double *)(v21 + 32)
+            && v24 <= *(double *)(v21 + 56) )
+          {
+            v28 = *(_DWORD *)(v21 + 16);
+            if ( v28 != 0 )
+            {
+              v29 = *(double **)(v21 + 8);
+              v30 = &v29[7 * v28];
+              while ( 1 )
+              {
+                v31 = v23 < *v29 || v23 > v29[3];
+                if ( !v31 && v24 >= v29[1] && v24 <= v29[4] )
+                  break;
+                v29 += 7;
+                if ( v29 == v30 )
+                  goto LABEL_35;
+              }
+              v32 = *(unsigned int *)(v21 + 84);
+              if ( result == -1
+                || (int)v32 > (int)v25
+                || (_DWORD)v32 == (_DWORD)v25 && (v32 = v25, *(_QWORD *)v21 < result) )
+              {
+                result = *(_QWORD *)v21;
+                v25 = v32;
+              }
+            }
+          }
+LABEL_35:
+          v21 += 88;
+        }
+        while ( v21 != v22 );
+        return result;
+      }
+    }
+  }
+  return -1;
+}
+
+
+XREFS TO 0x107868348
+XREF_COUNT=1
+  CODE 0x106406AE8 | OWNER=0x106406A24-0x106406B04 sub_106406A24 | TYPE=17 | BL sub_107868348
+DIRECT_CODE_CALLERS=1
+  CALL 0x106406AE8 | OWNER=0x106406A24 sub_106406A24 | BL sub_107868348
+
+========================================================================================================
+TARGET 0x107867FBC | comparison target used by UpdateSubRegionInstanceState thunk
+FUNCTION=0x107867FBC-0x107868098 | sub_107867FBC | TARGET_OFFSET=0x0
+DISASSEMBLY
+  0x107867FBC  SUB SP, SP, #0x20
+  0x107867FC0  STP X29, X30, [SP,#0x10+var_s0]
+  0x107867FC4  ADD X29, SP, #0x10
+  0x107867FC8  STR X1, [SP,#0x10+var_8]
+  0x107867FCC  CBZ W2, loc_10786806C
+  0x107867FD0  LDR W8, [X0,#0x68]
+  0x107867FD4  LDR W9, [X0,#0x94]
+  0x107867FD8  CMP W8, W9
+  0x107867FDC  B.EQ loc_107868038
+  0x107867FE0  LSR X8, X1, #0x20
+  0x107867FE4  MOV W9, #0x17
+  0x107867FE8  MADD W8, W8, W9, W1
+  0x107867FEC  ADD X9, X0, #0x98
+  0x107867FF0  LDR X10, [X0,#0xA0]
+  0x107867FF4  CMP X10, #0
+  0x107867FF8  CSEL X9, X9, X10, EQ
+  0x107867FFC  LDR W10, [X0,#0xA8]
+  0x107868000  SUB W10, W10, #1
+  0x107868004  AND W8, W10, W8
+  0x107868008  LDR W10, [X9,W8,UXTW#2]
+  0x10786800C  CMN W10, #1
+  0x107868010  B.EQ loc_107868038
+  0x107868014  LDR X8, [X0,#0x60]
+  0x107868018  MOV W9, #0x68
+  0x10786801C  SMADDL X10, W10, W9, X8
+  0x107868020  LDR X11, [X10]
+  0x107868024  CMP X11, X1
+  0x107868028  B.EQ loc_10786807C
+  0x10786802C  LDR W10, [X10,#0x60]
+  0x107868030  CMN W10, #1
+  0x107868034  B.NE loc_10786801C
+  0x107868038  ADRP X8, #byte_10D59EC30@PAGE
+  0x10786803C  LDRB W8, [X8,#byte_10D59EC30@PAGEOFF]
+  0x107868040  CMP W8, #3
+  0x107868044  B.CC loc_107868060
+  0x107868048  STR X1, [SP,#0x10+var_10]
+  0x10786804C  ADRL X0, byte_10D59EC30
+  0x107868054  ADRL X1, off_10C7B5B78
+  0x10786805C  BL sub_10106FB24
+  0x107868060  LDP X29, X30, [SP,#0x10+var_s0]
+  0x107868064  ADD SP, SP, #0x20
+  0x107868068  RET
+  0x10786806C  ADD X0, X0, #0x100
+  0x107868070  LDP X29, X30, [SP,#0x10+var_s0]
+  0x107868074  ADD SP, SP, #0x20
+  0x107868078  B sub_106CA07A4
+  0x10786807C  ADD X0, X0, #0x100
+  0x107868080  ADD X1, SP, #0x10+var_8
+  0x107868084  MOV X2, #0
+  0x107868088  BL sub_101BF19EC
+  0x10786808C  LDP X29, X30, [SP,#0x10+var_s0]
+  0x107868090  ADD SP, SP, #0x20
+  0x107868094  RET
+INSTRUCTIONS_PRINTED=53
+HEX-RAYS
+__int64 __fastcall sub_107867FBC(__int64 result, __int64 a2, int a3)
+{
+  __int64 v3; // x9
+  int v4; // w10
+  __int64 v5; // x10
+  __int64 v6; // [xsp+8h] [xbp-8h] BYREF
+
+  v6 = a2;
+  if ( a3 == 0 )
+    return sub_106CA07A4(result + 256);
+  if ( *(_DWORD *)(result + 104) == *(_DWORD *)(result + 148) )
+    goto LABEL_8;
+  v3 = result + 152;
+  if ( *(_QWORD *)(result + 160) != 0 )
+    v3 = *(_QWORD *)(result + 160);
+  v4 = *(_DWORD *)(v3 + 4LL * ((*(_DWORD *)(result + 168) - 1) & (unsigned int)(a2 + 23 * HIDWORD(a2))));
+  if ( v4 == -1 )
+  {
+LABEL_8:
+    if ( (unsigned __int8)byte_10D59EC30 >= 3u )
+      return sub_10106FB24(&byte_10D59EC30, &off_10C7B5B78);
+  }
+  else
+  {
+    while ( 1 )
+    {
+      v5 = *(_QWORD *)(result + 96) + 104LL * v4;
+      if ( *(_QWORD *)v5 == a2 )
+        return sub_101BF19EC(result + 256, &v6, 0);
+      v4 = *(_DWORD *)(v5 + 96);
+      if ( v4 == -1 )
+        goto LABEL_8;
+    }
+  }
+  return result;
+}
+
+
+XREFS TO 0x107867FBC
+XREF_COUNT=1
+  CODE 0x106406CC4 | OWNER=0x106406C04-0x106406CD8 sub_106406C04 | TYPE=17 | BL sub_107867FBC
+DIRECT_CODE_CALLERS=1
+  CALL 0x106406CC4 | OWNER=0x106406C04 sub_106406C04
+
+========================================================================================================
+TARGET 0x10786715C | USPWorldSubRegionSystem Init implementation for class context
+FUNCTION=0x10786715C-0x107867590 | sub_10786715C | TARGET_OFFSET=0x0
+DISASSEMBLY
+  0x10786715C  SUB SP, SP, #0xA0
+  0x107867160  STP X22, X21, [SP,#0x90+var_20]
+  0x107867164  STP X20, X19, [SP,#0x90+var_10]
+  0x107867168  STP X29, X30, [SP,#0x90+var_s0]
+  0x10786716C  ADD X29, SP, #0x90
+  0x107867170  MOV X21, X2
+  0x107867174  MOV X20, X1
+  0x107867178  MOV X19, X0
+  0x10786717C  ADRP X22, #byte_10D59EC30@PAGE
+  0x107867180  LDRB W8, [X22,#byte_10D59EC30@PAGEOFF]
+  0x107867184  CMP W8, #5
+  0x107867188  B.CC loc_1078671A0
+  0x10786718C  ADRL X0, byte_10D59EC30
+  0x107867194  ADRL X1, off_10C7B5A78
+  0x10786719C  BL sub_10106FB24
+  0x1078671A0  STRB WZR, [X19,#0x29]
+  0x1078671A4  LDR W8, [X19,#0xF8]
+  0x1078671A8  ADD X0, X19, #0xB0
+  0x1078671AC  CMP W8, #1
+  0x1078671B0  B.LE loc_1078671D0
+  0x1078671B4  MOV W1, #0
+  0x1078671B8  BL sub_10640A6EC
+  0x1078671BC  MOV W8, #1
+  0x1078671C0  STR W8, [X19,#0xF8]
+  0x1078671C4  ADD X0, X19, #0xB0
+  0x1078671C8  BL sub_1078835DC
+  0x1078671CC  B loc_1078671E0
+  0x1078671D0  BL sub_107883410
+  0x1078671D4  ADD X0, X19, #0xB0
+  0x1078671D8  MOV W1, #0
+  0x1078671DC  BL sub_10640A6EC
+  0x1078671E0  STR X21, [X19,#0x30]
+  0x1078671E4  MOV X8, #0x112E0BE826D694B3
+  0x1078671F4  SMULH X8, X21, X8
+  0x1078671F8  LSR X9, X8, #0x3F
+  0x1078671FC  LSR X8, X8, #0x1A
+  0x107867200  ADD W8, W8, W9
+  0x107867204  STR W8, [X19,#0x38]
+  0x107867208  BL sub_10688E944
+  0x10786720C  BL sub_10506CEE0
+  0x107867210  CBZ X0, loc_107867508
+  0x107867214  MOV X21, X0
+  0x107867218  BL sub_10626EADC
+  0x10786721C  STUR X0, [X29,#var_40]
+  0x107867220  CBZ X0, loc_107867238
+  0x107867224  ADRL X8, byte_10D5244C8
+  0x10786722C  LDRB W8, [X8]
+  0x107867230  TBZ W8, #0, loc_107867238
+  0x107867234  BL sub_1012DCEBC
+  0x107867238  SUB X1, X29, #-var_40
+  0x10786723C  MOV X0, X21
+  0x107867240  BL sub_10506DB3C
+  0x107867244  CBZ X0, loc_107867278
+  0x107867248  MOV X21, X0
+  0x10786724C  BL sub_10626EADC
+  0x107867250  LDR X8, [X21,#0x10]
+  0x107867254  LDRSW X9, [X0,#0x38]
+  0x107867258  LDR W10, [X8,#0x38]
+  0x10786725C  CMP W9, W10
+  0x107867260  B.GT loc_107867278
+  0x107867264  ADD X10, X0, #0x30
+  0x107867268  LDR X8, [X8,#0x30]
+  0x10786726C  LDR X8, [X8,X9,LSL#3]
+  0x107867270  CMP X8, X10
+  0x107867274  B.EQ loc_10786727C
+  0x107867278  MOV X21, #0
+  0x10786727C  STR X21, [X19,#0x50]
+  0x107867280  MOVI V0.16B, #0
+  0x107867284  STP Q0, Q0, [X29,#var_40]
+  0x107867288  LDR X1, [X20]
+  0x10786728C  LDR W8, [X20,#8]
+  0x107867290  SUBS W8, W8, #1
+  0x107867294  CSEL W2, WZR, W8, CC
+  0x107867298  SUB X0, X29, #-var_40
+  0x10786729C  BL sub_1013FD298
+  0x1078672A0  LDUR X9, [X29,#var_40]
+  0x1078672A4  LDRB W8, [X22,#byte_10D59EC30@PAGEOFF]
+  0x1078672A8  CBZ X9, loc_107867538
+  0x1078672AC  CMP W8, #5
+  0x1078672B0  B.CC loc_1078672E4
+  0x1078672B4  LDR W8, [X20,#8]
+  0x1078672B8  LDR X9, [X20]
+  0x1078672BC  ADRL X10, word_10A89FC26
+  0x1078672C4  CMP W8, #0
+  0x1078672C8  CSEL X8, X10, X9, EQ
+  0x1078672CC  STR X8, [SP,#0x90+var_90]
+  0x1078672D0  ADRL X0, byte_10D59EC30
+  0x1078672D8  ADRL X1, off_10C7B5AD8
+  0x1078672E0  BL sub_10106FB24
+  0x1078672E4  ADD X8, SP, #0x90+var_48
+  0x1078672E8  BL sub_106FB3B60
+  0x1078672EC  LDR X8, [SP,#0x90+var_48]
+  0x1078672F0  CBZ X8, loc_107867570
+  0x1078672F4  STR XZR, [SP,#0x90+var_58]
+  0x1078672F8  STR WZR, [SP,#0x90+var_50]
+  0x1078672FC  MOV W21, #3
+  0x107867300  ADD X0, SP, #0x90+var_58
+  0x107867304  MOV W1, #0
+  0x107867308  MOV W2, #3
+  0x10786730C  MOV W3, #0x10
+  0x107867310  BL sub_100F832A0
+  0x107867314  STR W21, [SP,#0x90+var_50]
+  0x107867318  LDR X21, [SP,#0x90+var_58]
+  0x10786731C  ADRL X8, off_10BB5D8F0
+  0x107867324  STR X8, [X21]
+  0x107867328  BL sub_100F8F154
+  0x10786732C  ADRL X8, off_10C7B6930
+  0x107867334  STR X0, [X21,#0x10]
+  0x107867338  STR X8, [X21]
+  0x10786733C  STR WZR, [X21,#0x1C]
+  0x107867340  MOV X0, X21
+  0x107867344  STR WZR, [X0,#0x18]!
+  0x107867348  MOV X1, X19
+  0x10786734C  BL sub_101444904
+  0x107867350  ADRL X8, sub_107867590
+  0x107867358  STP X8, XZR, [X21,#0x20]
+  0x10786735C  LDR X21, [SP,#0x90+var_48]
+  0x107867360  STR XZR, [SP,#0x90+var_78]
+  0x107867364  STR WZR, [SP,#0x90+var_70]
+  0x107867368  ADD X0, SP, #0x90+var_78
+  0x10786736C  ADD X1, SP, #0x90+var_58
+  0x107867370  BL sub_100FCAE6C
+  0x107867374  ADRL X1, aWorldsubregion_2
+  0x10786737C  ADD X0, SP, #0x90+__p
+  0x107867380  BL sub_100F84164
+  0x107867384  ADD X22, SP, #0x90+var_68
+  0x107867388  ADD X8, SP, #0x90+var_68
+  0x10786738C  ADD X2, SP, #0x90+var_78
+  0x107867390  ADD X3, SP, #0x90+__p
+  0x107867394  MOV X0, X21
+  0x107867398  MOV X1, X20
+  0x10786739C  BL sub_106FBCFE0
+  0x1078673A0  ADD X8, X19, #0x40
+  0x1078673A4  CMP X8, X22
+  0x1078673A8  B.EQ loc_107867420
+  0x1078673AC  LDP X9, X8, [SP,#0x90+var_68]
+  0x1078673B0  STR X9, [X19,#0x40]
+  0x1078673B4  STR XZR, [SP,#0x90+var_68]
+  0x1078673B8  LDR X20, [X19,#0x48]
+  0x1078673BC  CMP X8, X20
+  0x1078673C0  B.EQ loc_107867420
+  0x1078673C4  STR XZR, [SP,#0x90+var_60]
+  0x1078673C8  STR X8, [X19,#0x48]
+  0x1078673CC  CBZ X20, loc_107867420
+  0x1078673D0  ADD X8, X20, #8
+  0x1078673D4  LDAXR W9, [X8]
+  0x1078673D8  SUBS W9, W9, #1
+  0x1078673DC  STLXR W10, W9, [X8]
+  0x1078673E0  CBNZ W10, loc_1078673D4
+  0x1078673E4  B.NE loc_107867420
+  0x1078673E8  MOV X19, X20
+  0x1078673EC  LDR X8, [X19],#0xC
+  0x1078673F0  LDR X8, [X8]
+  0x1078673F4  MOV X0, X20
+  0x1078673F8  BLR X8
+  0x1078673FC  LDAXR W8, [X19]
+  0x107867400  SUBS W8, W8, #1
+  0x107867404  STLXR W9, W8, [X19]
+  0x107867408  CBNZ W9, loc_1078673FC
+  0x10786740C  B.NE loc_107867420
+  0x107867410  LDR X8, [X20]
+  0x107867414  LDR X8, [X8,#0x10]
+  0x107867418  MOV X0, X20
+  0x10786741C  BLR X8
+  0x107867420  LDR X19, [SP,#0x90+var_60]
+  0x107867424  CBZ X19, loc_107867478
+  0x107867428  ADD X8, X19, #8
+  0x10786742C  LDAXR W9, [X8]
+  0x107867430  SUBS W9, W9, #1
+  0x107867434  STLXR W10, W9, [X8]
+  0x107867438  CBNZ W10, loc_10786742C
+  0x10786743C  B.NE loc_107867478
+  0x107867440  MOV X20, X19
+  0x107867444  LDR X8, [X20],#0xC
+  0x107867448  LDR X8, [X8]
+  0x10786744C  MOV X0, X19
+  0x107867450  BLR X8
+  0x107867454  LDAXR W8, [X20]
+  0x107867458  SUBS W8, W8, #1
+  0x10786745C  STLXR W9, W8, [X20]
+  0x107867460  CBNZ W9, loc_107867454
+  0x107867464  B.NE loc_107867478
+  0x107867468  LDR X8, [X19]
+  0x10786746C  LDR X8, [X8,#0x10]
+  0x107867470  MOV X0, X19
+  0x107867474  BLR X8
+  0x107867478  LDR X0, [SP,#0x90+__p]
+  0x10786747C  CBZ X0, loc_107867484
+  0x107867480  BL __ZdlPv_0
+  0x107867484  LDR W8, [SP,#0x90+var_70]
+  0x107867488  CBZ W8, loc_1078674B8
+  0x10786748C  LDR X0, [SP,#0x90+var_78]
+  0x107867490  CBZ X0, loc_1078674C4
+  0x107867494  LDR X8, [X0]
+  0x107867498  LDR X8, [X8]
+  0x10786749C  BLR X8
+  0x1078674A0  ADD X0, SP, #0x90+var_78
+  0x1078674A4  MOV W1, #0
+  0x1078674A8  MOV W2, #0
+  0x1078674AC  MOV W3, #0x10
+  0x1078674B0  BL sub_100F832A0
+  0x1078674B4  STR WZR, [SP,#0x90+var_70]
+  0x1078674B8  LDR X0, [SP,#0x90+var_78]
+  0x1078674BC  CBZ X0, loc_1078674C4
+  0x1078674C0  BL __ZdlPv_0
+  0x1078674C4  LDR W8, [SP,#0x90+var_50]
+  0x1078674C8  CBZ W8, loc_1078674F8
+  0x1078674CC  LDR X0, [SP,#0x90+var_58]
+  0x1078674D0  CBZ X0, loc_107867570
+  0x1078674D4  LDR X8, [X0]
+  0x1078674D8  LDR X8, [X8]
+  0x1078674DC  BLR X8
+  0x1078674E0  ADD X0, SP, #0x90+var_58
+  0x1078674E4  MOV W1, #0
+  0x1078674E8  MOV W2, #0
+  0x1078674EC  MOV W3, #0x10
+  0x1078674F0  BL sub_100F832A0
+  0x1078674F4  STR WZR, [SP,#0x90+var_50]
+  0x1078674F8  LDR X0, [SP,#0x90+var_58]
+  0x1078674FC  CBZ X0, loc_107867570
+  0x107867500  BL __ZdlPv_0
+  0x107867504  B loc_107867570
+  0x107867508  LDRB W8, [X22,#byte_10D59EC30@PAGEOFF]
+  0x10786750C  CMP W8, #2
+  0x107867510  B.CC loc_10786757C
+  0x107867514  ADRL X0, byte_10D59EC30
+  0x10786751C  ADRL X1, off_10C7B5A98
+  0x107867524  LDP X29, X30, [SP,#0x90+var_s0]
+  0x107867528  LDP X20, X19, [SP,#0x90+var_10]
+  0x10786752C  LDP X22, X21, [SP,#0x90+var_20]
+  0x107867530  ADD SP, SP, #0xA0
+  0x107867534  B sub_10106FB24
+  0x107867538  CMP W8, #2
+  0x10786753C  B.CC loc_107867570
+  0x107867540  LDR W8, [X20,#8]
+  0x107867544  LDR X9, [X20]
+  0x107867548  ADRL X10, word_10A89FC26
+  0x107867550  CMP W8, #0
+  0x107867554  CSEL X8, X10, X9, EQ
+  0x107867558  STR X8, [SP,#0x90+var_90]
+  0x10786755C  ADRL X0, byte_10D59EC30
+  0x107867564  ADRL X1, off_10C7B5AB8
+  0x10786756C  BL sub_10106FB24
+  0x107867570  LDUR X0, [X29,#var_30]
+  0x107867574  CBZ X0, loc_10786757C
+  0x107867578  BL __ZdlPv_0
+  0x10786757C  LDP X29, X30, [SP,#0x90+var_s0]
+  0x107867580  LDP X20, X19, [SP,#0x90+var_10]
+  0x107867584  LDP X22, X21, [SP,#0x90+var_20]
+  0x107867588  ADD SP, SP, #0xA0
+  0x10786758C  RET
+INSTRUCTIONS_PRINTED=251
+HEX-RAYS
+void __fastcall sub_10786715C(__int64 a1, __int64 a2, __int64 a3)
+{
+  __int64 v6; // x0
+  __int64 v7; // x0
+  __int64 v8; // x0
+  __int64 v9; // x0
+  __int64 v10; // x21
+  __int64 v11; // x0
+  __int64 v12; // x0
+  __int64 v13; // x21
+  __int64 v14; // x0
+  __int64 v15; // x8
+  __int64 v16; // x9
+  int v17; // w8
+  bool v18; // cf
+  unsigned int v19; // w8
+  __int64 v20; // x2
+  __int64 v21; // x0
+  _QWORD *v22; // x21
+  __int64 v23; // x21
+  unsigned int *v24; // x8
+  unsigned int *v25; // x20
+  unsigned int *v26; // x8
+  unsigned int v27; // w9
+  unsigned int v28; // w9
+  unsigned int *v29; // x19
+  unsigned int v30; // w8
+  unsigned int v31; // w8
+  unsigned int *v32; // x19
+  unsigned int *v33; // x8
+  unsigned int v34; // w9
+  unsigned int v35; // w9
+  unsigned int *v36; // x20
+  unsigned int v37; // w8
+  unsigned int v38; // w9
+  void *__p[2]; // [xsp+8h] [xbp-88h] BYREF
+  void *v40; // [xsp+18h] [xbp-78h] BYREF
+  int v41; // [xsp+20h] [xbp-70h]
+  __int64 v42; // [xsp+28h] [xbp-68h] BYREF
+  unsigned int *v43; // [xsp+30h] [xbp-60h]
+  void *v44; // [xsp+38h] [xbp-58h] BYREF
+  int v45; // [xsp+40h] [xbp-50h]
+  __int64 v46; // [xsp+48h] [xbp-48h] BYREF
+  __int128 v47; // [xsp+50h] [xbp-40h] BYREF
+  __int128 v48; // [xsp+60h] [xbp-30h]
+
+  if ( (unsigned __int8)byte_10D59EC30 >= 5u )
+    sub_10106FB24(&byte_10D59EC30, &off_10C7B5A78);
+  *(_BYTE *)(a1 + 41) = 0;
+  v6 = a1 + 176;
+  if ( *(int *)(a1 + 248) <= 1 )
+  {
+    sub_107883410(v6);
+    v7 = sub_10640A6EC(a1 + 176, 0);
+  }
+  else
+  {
+    sub_10640A6EC(v6, 0);
+    *(_DWORD *)(a1 + 248) = 1;
+    v7 = sub_1078835DC(a1 + 176);
+  }
+  *(_QWORD *)(a1 + 48) = a3;
+  *(_DWORD *)(a1 + 56) = a3 / 1000000000;
+  v8 = sub_10688E944(v7);
+  v9 = sub_10506CEE0(v8);
+  if ( v9 != 0 )
+  {
+    v10 = v9;
+    v11 = sub_10626EADC();
+    *(_QWORD *)&v47 = v11;
+    if ( v11 != 0 && (byte_10D5244C8 & 1) != 0 )
+      sub_1012DCEBC(v11);
+    v12 = sub_10506DB3C(v10, &v47);
+    if ( v12 == 0
+      || (v13 = v12,
+          v14 = sub_10626EADC(),
+          v15 = *(_QWORD *)(v13 + 16),
+          (int)(v16 = *(int *)(v14 + 56)) > *(_DWORD *)(v15 + 56))
+      || *(_QWORD *)(*(_QWORD *)(v15 + 48) + 8 * v16) != v14 + 48 )
+    {
+      v13 = 0;
+    }
+    *(_QWORD *)(a1 + 80) = v13;
+    v47 = 0u;
+    v48 = 0u;
+    v17 = *(_DWORD *)(a2 + 8);
+    v18 = v17 != 0;
+    v19 = v17 - 1;
+    if ( v18 )
+      v20 = v19;
+    else
+      v20 = 0;
+    v21 = sub_1013FD298(&v47, *(_QWORD *)a2, v20);
+    if ( (_QWORD)v47 == 0 )
+    {
+      if ( (unsigned __int8)byte_10D59EC30 >= 2u )
+        sub_10106FB24(&byte_10D59EC30, &off_10C7B5AB8);
+      goto LABEL_55;
+    }
+    if ( (unsigned __int8)byte_10D59EC30 >= 5u )
+      v21 = sub_10106FB24(&byte_10D59EC30, off_10C7B5AD8);
+    sub_106FB3B60(&v46, v21);
+    if ( v46 == 0 )
+      goto LABEL_55;
+    v44 = nullptr;
+    v45 = 0;
+    sub_100F832A0((__int64 *)&v44, 0, 3u, 16);
+    v45 = 3;
+    v22 = v44;
+    *(_QWORD *)v44 = off_10BB5D8F0;
+    v22[2] = sub_100F8F154();
+    *v22 = &off_10C7B6930;
+    *((_DWORD *)v22 + 7) = 0;
+    *((_DWORD *)v22 + 6) = 0;
+    sub_101444904((_DWORD *)v22 + 6, a1);
+    v22[4] = sub_107867590;
+    v22[5] = 0;
+    v23 = v46;
+    v40 = nullptr;
+    v41 = 0;
+    sub_100FCAE6C(&v40, &v44);
+    sub_100F84164(__p, L"WorldSubRegionEditMode_");
+    sub_106FBCFE0(&v42, v23, a2, &v40, __p);
+    if ( (__int64 *)(a1 + 64) != &v42 )
+    {
+      v24 = v43;
+      *(_QWORD *)(a1 + 64) = v42;
+      v42 = 0;
+      v25 = *(unsigned int **)(a1 + 72);
+      if ( v24 != v25 )
+      {
+        v43 = nullptr;
+        *(_QWORD *)(a1 + 72) = v24;
+        if ( v25 != nullptr )
+        {
+          v26 = v25 + 2;
+          do
+          {
+            v27 = __ldaxr(v26);
+            v28 = v27 - 1;
+          }
+          while ( __stlxr(v28, v26) != 0 );
+          if ( v28 == 0 )
+          {
+            v29 = v25 + 3;
+            (**(void (__fastcall ***)(unsigned int *))v25)(v25);
+            do
+            {
+              v30 = __ldaxr(v29);
+              v31 = v30 - 1;
+            }
+            while ( __stlxr(v31, v29) != 0 );
+            if ( v31 == 0 )
+              (*(void (__fastcall **)(unsigned int *))(*(_QWORD *)v25 + 16LL))(v25);
+          }
+        }
+      }
+    }
+    v32 = v43;
+    if ( v43 != nullptr )
+    {
+      v33 = v43 + 2;
+      do
+      {
+        v34 = __ldaxr(v33);
+        v35 = v34 - 1;
+      }
+      while ( __stlxr(v35, v33) != 0 );
+      if ( v35 == 0 )
+      {
+        v36 = v32 + 3;
+        (**(void (__fastcall ***)(unsigned int *))v32)(v32);
+        do
+        {
+          v37 = __ldaxr(v36);
+          v38 = v37 - 1;
+        }
+        while ( __stlxr(v38, v36) != 0 );
+        if ( v38 == 0 )
+          (*(void (__fastcall **)(unsigned int *))(*(_QWORD *)v32 + 16LL))(v32);
+      }
+    }
+    if ( __p[0] != nullptr )
+      operator delete(__p[0]);
+    if ( v41 != 0 )
+    {
+      if ( v40 == nullptr )
+      {
+LABEL_46:
+        if ( v45 == 0 )
+          goto LABEL_49;
+        if ( v44 != nullptr )
+        {
+          (**(void (__fastcall ***)(void *))v44)(v44);
+          sub_100F832A0((__int64 *)&v44, 0, 0, 16);
+          v45 = 0;
+LABEL_49:
+          if ( v44 != nullptr )
+            operator delete(v44);
+        }
+LABEL_55:
+        if ( (_QWORD)v48 != 0 )
+          operator delete((void *)v48);
+        return;
+      }
+      (**(void (__fastcall ***)(void *))v40)(v40);
+      sub_100F832A0((__int64 *)&v40, 0, 0, 16);
+      v41 = 0;
+    }
+    if ( v40 != nullptr )
+      operator delete(v40);
+    goto LABEL_46;
+  }
+  if ( (unsigned __int8)byte_10D59EC30 >= 2u )
+    sub_10106FB24(&byte_10D59EC30, &off_10C7B5A98);
+}
+
+
+XREFS TO 0x10786715C
+XREF_COUNT=1
+  CODE 0x106406968 | OWNER=0x1064068B0-0x106406988 sub_1064068B0 | TYPE=17 | BL sub_10786715C
+
+FINAL NOTES
+-----------
+0x106406A24 is the reflected execution thunk identified from the QueryMapIDByWorldPosition metadata.
+0x107868348 is the direct call target observed at 0x106406AE8; its implementation and callers must be verified from this report.
+0x107867FBC is included only as a comparison target for a different reflected method.
+No function is created and no IDA names or database contents are modified.
+END OF TRACE
