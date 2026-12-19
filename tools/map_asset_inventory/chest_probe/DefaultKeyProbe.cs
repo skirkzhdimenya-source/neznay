@@ -247,24 +247,73 @@ try
         return 3;
     }
 
-    const string targetPackageIdToken = "B8370B8A4A333DA8";
+    const ulong targetPackageId = 0xB8370B8A4A333DA8;
     const ulong expectedPublicExportHash = 0xB442F028C4D9B907;
-    var targetPackageFiles = targetMountedReaders
-        .SelectMany(reader => reader.Files.Values)
-        .Where(file => file.Path.Contains(targetPackageIdToken, StringComparison.OrdinalIgnoreCase))
+
+    var indexedPackageFiles = targetMountedReaders
+        .SelectMany(reader => reader.PackageIdIndex
+            .Where(pair => pair.Key.id == targetPackageId)
+            .Select(pair => pair.Value))
         .ToArray();
 
-    Console.WriteLine("Target package file matches: " + targetPackageFiles.Length);
-    foreach (var file in targetPackageFiles)
-        Console.WriteLine("  TARGET_PACKAGE_FILE: " + file.Path + " | " + file.Extension + " | " + file.Size);
+    Console.WriteLine("Target PackageIdIndex matches: " + indexedPackageFiles.Length);
 
-    if (targetPackageFiles.Length == 0)
+    CUE4Parse.FileProvider.Objects.GameFile? targetPackageFile =
+        indexedPackageFiles.FirstOrDefault();
+
+    if (targetPackageFile is null)
     {
-        Console.WriteLine("Result: target reader mounted, but the expected imported package ID was not present in its file index.");
-        return 4;
+        var nonIndexedMatches = new List<(IoStoreReader Reader, uint TocIndex)>();
+
+        foreach (var reader in targetMountedReaders)
+        {
+            var packageChunkType = reader.Game >= GAME_UE5_0
+                ? (byte) EIoChunkType5.ExportBundleData
+                : (byte) EIoChunkType.ExportBundleData;
+
+            for (var index = 0; index < reader.TocResource.ChunkIds.Length; index++)
+            {
+                var chunkId = reader.TocResource.ChunkIds[index];
+                if (chunkId.ChunkId == targetPackageId &&
+                    chunkId.ChunkType == packageChunkType &&
+                    chunkId._chunkIndex == 0)
+                {
+                    nonIndexedMatches.Add((reader, (uint) index));
+                }
+            }
+        }
+
+        Console.WriteLine("Target non-indexed TOC chunk matches: " + nonIndexedMatches.Count);
+
+        foreach (var match in nonIndexedMatches)
+        {
+            var chunk = match.Reader.TocResource.ChunkIds[match.TocIndex];
+            Console.WriteLine(
+                "  NON_INDEXED_PACKAGE_CHUNK: tocIndex=" + match.TocIndex +
+                " | id=0x" + chunk.ChunkId.ToString("X16") +
+                " | type=" + chunk.ChunkType +
+                " | path=NonIndexed/0x" + chunk.ChunkId.ToString("X8") + ".uasset");
+        }
+
+        if (nonIndexedMatches.Count == 0)
+        {
+            Console.WriteLine("Result: target reader mounted, but its package ID was not found in PackageIdIndex or the TOC chunk IDs.");
+            return 4;
+        }
+
+        if (nonIndexedMatches.Count > 1)
+        {
+            Console.WriteLine("Result: more than one base-realm TOC chunk matched the target package ID; refusing to choose implicitly.");
+            return 7;
+        }
+
+        var match = nonIndexedMatches[0];
+        targetPackageFile = new CUE4Parse.UE4.IO.Objects.FIoStoreEntry(match.Reader, match.TocIndex);
     }
 
-    var loadedPackage = provider.LoadPackage(targetPackageFiles[0]);
+    Console.WriteLine("Target package file: " + targetPackageFile.Path + " | " + targetPackageFile.Extension + " | " + targetPackageFile.Size);
+
+    var loadedPackage = provider.LoadPackage(targetPackageFile);
     Console.WriteLine("Target package load type: " + loadedPackage.GetType().Name);
     if (loadedPackage is not IoPackage importedPackage)
     {
