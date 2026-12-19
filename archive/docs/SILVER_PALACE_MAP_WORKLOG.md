@@ -571,3 +571,36 @@ The existing 11,733,532,672-byte `~/sp.multikey.core` from 2026-12-18 / Silver P
 ### Next action
 
 Run the new helper once against the existing `~/sp.multikey.core` and provide its report. Use the resulting candidates to determine which instance corresponds to the required map; then calculate player-map pixels from the already confirmed XYZ reader and native transform. Do not capture another core, rerun the AES scan, or restart map-image extraction.
+
+
+## 18. User run exposed anonymous Mach-O core segments; ASLR locator corrected — 2026-12-19
+
+### Raw result preserved
+
+- Exact user-run output is preserved in `archive/reports/probes/SilverPalace_Core_MapStatus_Probe_Failed_20261219.txt`.
+- Core path: `/Users/denisrazuvaev/sp.multikey.core`.
+- Core size matched the known snapshot: `11,733,532,672` bytes.
+- Header verified: 64-bit ARM64 Mach-O, `MH_CORE`, 9,804 load commands, 9,736 file-backed segment records.
+- The report shows the core segments as `<anonymous>`; their `LC_SEGMENT_64.segname` fields are empty.
+
+### Failure cause
+
+The first version of `ProbeCoreMapStatus.py` incorrectly required a core memory segment to have `segname == "__TEXT"` before checking it for an embedded executable Mach-O header. Core memory-map segment records are anonymous here, so all candidates were skipped and the helper reported `EmbeddedSilverPalaceClientImages=0`.
+
+This was a script bug, not evidence that the executable image or SPMapStatus objects are absent. The process stopped before deriving the slide, reading `qword_10D597848`, or scanning object instances. The core was only mapped read-only; it was not changed. No new core capture or AES-key scan occurred.
+
+### Corrected source
+
+- Updated source: `archive/source/tools/map_asset_inventory/ProbeCoreMapStatus.py`.
+- Commit: `2d24c72e710f45803eb843d5ab12ad6c0875e747`.
+- New blob: `17cba81e09ca117d12ce3732334175569776c356`.
+- The corrected locator searches executable core-segment contents (first 16 MiB per executable segment) for embedded ARM64 `MH_EXECUTE` headers, verifies the embedded image's `__TEXT` preferred address is `0x100000000`, and computes:
+  `runtime_header = core_segment.vmaddr + (header_file_offset - core_segment.fileoff)`;
+  `slide = runtime_header - preferred_text`.
+- It no longer expects a core segment itself to be named `__TEXT`.
+
+### Test status
+
+- A synthetic Mach-O core with an anonymous executable segment was tested against the corrected locator. One candidate was found and its derived slide was `0x4D0000`, matching the synthetic fixture.
+- This is a synthetic algorithm test only. The corrected helper has not yet been run against the real 11.7 GB core. A container-side `curl` attempt to retrieve the GitHub source for a complete local `py_compile` failed because this environment could not resolve `raw.githubusercontent.com`; do not claim that the updated full file was compiled here.
+- The next user run must re-download the latest `main` version of `ProbeCoreMapStatus.py` and execute it against the same existing core. Do not make a new core and do not repeat the prior AES scan.
