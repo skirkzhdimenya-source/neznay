@@ -1096,3 +1096,26 @@ The trace's `RdData[A]` events identify these candidate UI/data sources during t
 The trace also captured 16 reads from four Main World map-split UCAS containers between 08:53:20.462 and 08:53:24.259. These observations provide a focused asset-source shortlist; they do not prove which individual file inside each container is the map background. Next step is a read-only inventory of these exact UIJSON, load-UI sprite/icon, TableData, logicres and extern containers, then inspect candidate widget definitions, textures and tables. Do not run another process audit unless a later, materially different screen interaction needs a separate trace.
 
 No complete map image or correctly aligned map atlas has been extracted or visually confirmed.
+
+## Map UI resource inventory helper — 2026-12-19
+
+Added a separate read-only inventory project because the previous chest probe and MainMapTextureExport helper did not register the UIJSON/TableData PAKs observed in the completed map-screen filesystem trace.
+
+Source: `tools/map_asset_inventory/chest_probe/MapUiResourceInventory.cs`, final source commit `67deb372f339053b2d931ae6d39718a3b43b4555`.
+Project: `tools/map_asset_inventory/chest_probe/MapUiResourceInventory.csproj`, commit `0eb36beeb15d4bbde92c65daba80de13de0701bc`.
+
+The helper registers 18 explicit sources:
+- PlayCover `global.utoc`;
+- all eight Main World map UTOCs already inventoried;
+- `Normal-1.0.0.1-002/pakchunk1-loaduiicon` and `Normal-1.0.0.1-003/pakchunk1-loaduisprites` UTOCs;
+- three UIJSON PAKs: PlayCover and BaseSpecial 1.0.0.10 / 1.0.0.20;
+- PlayCover TableData and Project PAKs;
+- PlayCover LogicRes and Extern UTOCs.
+
+The helper validates the 342-entry local AES map, submits its mappings without printing key bytes, reports unresolved AES GUIDs, and prints reader registration/mount state. It lists all path entries (up to 3,000 each) from the UI icon and sprite indexes, all UIJSON and TableData PAK paths (up to 3,000 each), plus map-related path matches from the remaining IoStore sources. It searches readable JSON/text/CSV/XML/INI/Lua PAK entries for map/navigation/region terms, with a bounded 64 MiB total text-read budget. It also attempts to load map-named UE packages from UI, TableData, Project, LogicRes and Extern sources and records export names/types or full failure messages.
+
+Output path: `~/SilverPalaceMapInventory/map_ui_inventory/MapUiResourceInventory.txt`.
+
+Source and project have been fetched back from GitHub and inspected against the CUE4Parse API revision `a7e32148`. There is no local .NET SDK in the assistant's working environment, so **the helper has not been compiled or run on the user's Mac yet**. The first run must verify the selected archives mount and that the PAK indexes are readable. The process audit itself is already complete and must not be repeated.
+
+This is inventory work only: no game process attachment, core read, memory modification, injection, or content-version-wide recursive scan. The source list has an explicit rejection guard for the excluded `1.0.0.33-001` token. No full map image has been found yet.
