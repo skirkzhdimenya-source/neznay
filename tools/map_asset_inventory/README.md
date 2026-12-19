@@ -115,3 +115,16 @@ Download:
     curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/95454ed843ae267b6fdc01b6813e0ce23fb28e8f/tools/map_asset_inventory/chest_probe/ida_pak_iostore_xrefs.py" -o /tmp/ida_pak_iostore_xrefs.py
 
 Run it in the existing SilverPalaceClient IDA database with File -> Script file. The report is written to `/tmp/SilverPalace_Pak_IoStore_Xrefs_IDA.txt` and copied to clipboard when `pbcopy` is available. The helper is newly committed; it has not yet been executed in IDA.
+
+
+### Follow-up: trace the IoStore On-Demand IAS encryption setting
+
+The Pak/IoStore xref report `SilverPalace_Pak_IoStore_Xrefs_IDA.txt` revealed a more specific lead than the generic AES/OpenSSL references: the client contains the UTF-16 strings `IoStoreOnDemand.ini` at `0x10A9A5E14` and `Ias.EncryptionKey=` at `0x10A9A5EC0`. Both are referenced by `sub_1023B9E18` (`0x1023B9E18–0x1023BA954`). A related remote-disable message for the IoStoreOnDemand module points to `sub_1023BAC8C`.
+
+This establishes an IAS/IoStore On-Demand configuration path, but it does not yet prove that `Ias.EncryptionKey` is the Default AES key for `pakchunk0-extern-iosclient.utoc`. The broad report ranked 2,664 functions but emitted full disassembly for only 90, so the config consumer was not disassembled there.
+
+Use the focused read-only helper:
+
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/8087453e1ed5867453f52bae940074ad498d92ab/tools/map_asset_inventory/chest_probe/ida_iostore_ias_config_trace.py" -o /tmp/ida_iostore_ias_config_trace.py
+
+In the existing SilverPalaceClient IDA database, select File -> Script file and run `/tmp/ida_iostore_ias_config_trace.py`. It writes `/tmp/SilverPalace_IoStore_IAS_Config_Trace.txt` and copies the report when `pbcopy` is available. It dumps the two candidate functions, their callers and direct call targets, assembly, and Hex-Rays pseudocode when available. It does not rename or patch IDA items, attach to the game, inspect the core, or scan process memory. The helper has been committed and fetched back for content verification; it has not yet been executed in IDA.
