@@ -732,3 +732,19 @@ echo "IDA probe: /tmp/ida_player_marker_rotation_followup.py"
 In the existing `SilverPalaceClient` IDA database, run **File → Script file** and select `/tmp/ida_player_marker_rotation_followup.py`. Its report is saved to `/tmp/SilverPalace_Player_Marker_Rotation_Followup.txt` and copied to the clipboard when `pbcopy` is available. The probe is read-only and does not apply function renames; new semantic names/comments will be applied in a later incremental pass only after the actual bodies and registration records prove their roles.
 
 The exporter report records package selection, deserialized objects, texture export outcomes, and JSON/object dump paths. No new key scan, broad map extraction, process attachment, live-memory read, reader rewrite, or game-file write is involved.
+
+## Player marker rotation: RootComponent transform probe
+
+The focused asset export and previous IDA follow-up are complete. Do not rerun them.
+
+A corrected read of the previous follow-up's alternating reflection-table name/function pairs shows that two old target labels were shifted onto preceding methods. Use `chest_probe/ida_root_component_transform_rotation_probe.py` instead:
+
+~~~bash
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/tools/map_asset_inventory/chest_probe/ida_root_component_transform_rotation_probe.py" -o /tmp/ida_root_component_transform_rotation_probe.py
+~~~
+
+In the existing `SilverPalaceClient` IDA database, select **File → Script file** and run `/tmp/ida_root_component_transform_rotation_probe.py`.
+
+The report is written to `/tmp/SilverPalace_RootComponent_Transform_Rotation_Probe.txt` and copied to the clipboard when `pbcopy` is available. The script applies only two guarded function-name/comment deltas to the active IDB and inspects the actual Actor/SceneComponent rotation handlers, the quaternion-to-Rotator helper at `0x1010A9CBC`, and the actor forward-vector helper at `0x103DBB0D0`. It does not patch instructions, attach to the game, read live memory, or scan the core.
+
+Current structural lead: Actor `K2_GetActorRotation` reads 32 bytes at `RootComponent +0x1F0`; the working XYZ reader reads Translation at `RootComponent +0x210`. Treat the four-double quaternion interpretation as a strong hypothesis until the helper's body and output establish its component order and conversion formula. Do not add a guessed rotation read to the C reader.

@@ -1160,3 +1160,38 @@ Current-build manual stop (until that next version is implemented):
 `sudo pkill -TERM -x sp_live_position_reader`
 
 This lifecycle change is a recorded next-version requirement, not yet implemented in the current HUD source.
+
+## 33. RootComponent transform rotation path identified; corrected IDA method mapping — 2026-12-19
+
+### Corrected the previous follow-up's candidate labels
+
+The uploaded follow-up's data windows show exact alternating name/function-pointer pairs. The previous probe's target labels incorrectly shifted two candidates onto the preceding method entries:
+
+- Actor table A at `0x10BA6E360`: `K2_GetActorLocation` is followed by `0x103A6E53C`; the next pair is `K2_GetActorRotation` followed by the registration accessor at `0x103A6E69C`.
+- Actor table B at `0x10BA6C388`: exact `K2_GetActorRotation` name pointer is followed by handler `0x103A6E580`; the next `K2_GetComponentRotation` pair points to `0x103A6E6E0`.
+- SceneComponent table A at `0x10BA2DEE0`: the preceding `K2_GetComponent` pair points to `0x103A1B1E0`; exact `K2_GetComponentRotation` is the next pair and points to `0x103A1B25C`.
+- SceneComponent table B at `0x10BA2EBF8`: the corresponding `K2_GetComponentRotation` pair points to registration accessor `0x103A1B294`.
+
+Do not use the older candidate labels for addresses `0x103A6E53C` and `0x103A1B1E0`; they are not the rotation handlers.
+
+### Strong transform-layout evidence from the Actor rotation handler
+
+- Exact method registration maps `K2_GetActorRotation` to `0x103A6E580`.
+- Its body loads Actor.RootComponent from `Actor +0x1A0`.
+- It loads 32 bytes from `RootComponent +0x1F0` using `LDP Q0, Q1`.
+- The already-working reader reads three doubles from `RootComponent +0x210`.
+- `0x1F0 + 0x20 = 0x210`; the 32-byte block immediately precedes the known XYZ Translation field. This is strong structural evidence for the rotation component of a double-precision transform (likely four 64-bit quaternion components), but the quaternion component order and exact conversion/yaw formula remain unverified until the conversion helper `0x1010A9CBC` is inspected.
+- The handler calls `0x1010A9CBC` with that block and writes a 3-double result to its output, consistent with conversion to a Rotator. This helper is the next key target.
+- The Actor `GetActorForwardVector` wrapper at `0x103A69970` reads the same RootComponent pointer at `Actor +0x1A0` and calls `0x103DBB0D0`; this helper is included as an independent orientation cross-check.
+
+### New narrow IDA probe
+
+- Added `archive/source/tools/map_asset_inventory/chest_probe/ida_root_component_transform_rotation_probe.py`.
+- It corrects the name/function-pointer pair mappings, inspects the actual Actor and SceneComponent rotation handlers, registration accessors, the quaternion-to-Rotator conversion helper at `0x1010A9CBC`, and the forward-vector helper at `0x103DBB0D0`.
+- It applies only two guarded IDB metadata renames with comments: `0x103A6E580` → `Actor_ExecK2_GetActorRotation` and `0x103A1B25C` → `SceneComponent_ExecK2_GetComponentRotation`. It preserves non-generic existing names and uses the active IDB only. No cumulative rename-manifest update is claimed until the user runs the script and its report confirms those exact delta results.
+- Output: `/tmp/SilverPalace_RootComponent_Transform_Rotation_Probe.txt`.
+- The probe has not yet been executed in the user's IDA session. It makes no native reader changes, no game-process attachment or live reads, no patches, and no core scan.
+
+### Next step
+
+Run the new probe in the existing IDA database. Use the conversion helper to confirm the quaternion field order and the exact yaw conversion before changing the C reader. Do not repeat the broad string/xref trace or rerun the MiniMap PNG exporter.
