@@ -257,3 +257,6 @@ Added `chest_probe/ida_iostore_provider_vtable_trace.py` at commit `cc3a468edc5b
     curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/cc3a468edc5be5fe6da8be8cdb586801a8eae2b7/tools/map_asset_inventory/chest_probe/ida_iostore_provider_vtable_trace.py" -o /tmp/ida_iostore_provider_vtable_trace.py
 
 Then use File → Script file… and select `/tmp/ida_iostore_provider_vtable_trace.py`. Report: `/tmp/SilverPalace_IoStore_Provider_VTable_Trace.txt`.
+
+
+Correction: `ida_iostore_provider_vtable_trace.py` does not rename IDA functions or modify the IDB; it only reads disassembly/data and writes the report/clipboard.
