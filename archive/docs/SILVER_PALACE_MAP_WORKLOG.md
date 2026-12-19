@@ -1030,5 +1030,5 @@ These are direct in-client assets. The most likely directional player sprite is 
 - Both map exporters now accept the optional `--minimap-marker-only` argument after the AES mapping and output-directory arguments.
 - In this mode, MapWorldAssetsExport selects only the original MiniMap sprite folder and regular/2K Icon/Pointer widget packages; MapUiConfigExport selects only regular/2K MiniMap UI JSON and the same marker sprite/widget packages for asset-name matching.
 - The output is separated into `~/SilverPalaceMapInventory/map_image_probe/minimap_marker_configs` and `minimap_marker_assets`, so existing map exports are not overwritten and the prior 237-texture export is not repeated.
-- The readme command downloads the current source pinned to commit `8faf5c2742ef339be8b4547d0c513569cdbce0d1`. The user can run these in the existing local CUE4Parse workspace.
+- The readme command downloads both exporter sources pinned to commit `05f9b375e1f899f224481b637e14ccba32f66119`, which includes the focused mode. The user can run these in the existing local CUE4Parse workspace.
 - The optional mode has been source-reviewed but not yet built or run on macOS.

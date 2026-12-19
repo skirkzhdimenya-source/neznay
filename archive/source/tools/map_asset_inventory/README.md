@@ -714,7 +714,7 @@ set -euo pipefail
 
 cd ~/SilverPalaceMapInventory/chest_probe
 
-REV="8faf5c2742ef339be8b4547d0c513569cdbce0d1"
+REV="05f9b375e1f899f224481b637e14ccba32f66119"
 
 curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/$REV/archive/source/tools/map_asset_inventory/chest_probe/MapUiConfigExport.cs" -o MapUiConfigExport.cs
 curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/$REV/archive/source/tools/map_asset_inventory/chest_probe/MapWorldAssetsExport.cs" -o MapWorldAssetsExport.cs
