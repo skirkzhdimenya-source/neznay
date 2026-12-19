@@ -35,6 +35,7 @@ private final class MapOverlayView: NSView {
     private var followsPlayer = true
     private var lastDragPoint: CGPoint?
     private var edgeIndicatorTargetVisible = false
+    private var edgeIndicatorFromOpacity: CGFloat = 0.0
     private var edgeIndicatorTransitionStart = ProcessInfo.processInfo.systemUptime
     private var edgeIndicatorHasState = false
 
@@ -240,14 +241,26 @@ private final class MapOverlayView: NSView {
         let shouldShow = !bounds.contains(target)
         let now = ProcessInfo.processInfo.systemUptime
 
-        if !edgeIndicatorHasState || shouldShow != edgeIndicatorTargetVisible {
+        let elapsed = min(max((now - edgeIndicatorTransitionStart) / 0.25, 0.0), 1.0)
+        let previousTargetOpacity: CGFloat = edgeIndicatorTargetVisible ? 1.0 : 0.0
+        let currentOpacity = edgeIndicatorFromOpacity
+            + (previousTargetOpacity - edgeIndicatorFromOpacity) * CGFloat(elapsed)
+
+        if !edgeIndicatorHasState {
             edgeIndicatorHasState = true
+            edgeIndicatorFromOpacity = 0.0
+            edgeIndicatorTargetVisible = shouldShow
+            edgeIndicatorTransitionStart = now
+        } else if shouldShow != edgeIndicatorTargetVisible {
+            edgeIndicatorFromOpacity = currentOpacity
             edgeIndicatorTargetVisible = shouldShow
             edgeIndicatorTransitionStart = now
         }
 
         let transition = min(max((now - edgeIndicatorTransitionStart) / 0.25, 0.0), 1.0)
-        let opacity = CGFloat(edgeIndicatorTargetVisible ? transition : (1.0 - transition))
+        let targetOpacity: CGFloat = edgeIndicatorTargetVisible ? 1.0 : 0.0
+        let opacity = edgeIndicatorFromOpacity
+            + (targetOpacity - edgeIndicatorFromOpacity) * CGFloat(transition)
         guard opacity > 0.01 else { return }
 
         let center = CGPoint(x: bounds.midX, y: bounds.midY)
