@@ -254,7 +254,7 @@ The provider wrapper at `qword_10D1DF698` is initialized by `sub_1010ECB74` from
 
 Added `chest_probe/ida_iostore_provider_vtable_trace.py` at commit `cc3a468edc5be5fe6da8be8cdb586801a8eae2b7`. Download and run in IDA:
 
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/cc3a468edc5be5fe6da8be8cdb586801a8eae2b7/tools/map_asset_inventory/chest_probe/ida_iostore_provider_vtable_trace.py" -o /tmp/ida_iostore_provider_vtable_trace.py
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/8f8abb8438d6c17260480a0543fbaedac3cf9768/tools/map_asset_inventory/chest_probe/ida_iostore_provider_vtable_trace.py" -o /tmp/ida_iostore_provider_vtable_trace.py
 
 Then use File → Script file… and select `/tmp/ida_iostore_provider_vtable_trace.py`. Report: `/tmp/SilverPalace_IoStore_Provider_VTable_Trace.txt`.
 
