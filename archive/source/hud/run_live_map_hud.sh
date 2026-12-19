@@ -1,7 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
-RAW="https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source"
+SOURCE_REV="3b90e060b8f7d73fc5083698f416df3e1688a7fb"
+RAW="https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/$SOURCE_REV/archive/source"
 DIR="$HOME/SilverPalaceHUD"
 JSON="/tmp/sp_live_position.json"
 PRIV_DIR="/Library/PrivilegedHelperTools/SilverPalaceHUD"
@@ -16,6 +17,13 @@ cd "$DIR"
 echo "Downloading current HUD and reader sources..."
 curl -fL "$RAW/hud/SilverPalaceHUD.swift" -o SilverPalaceHUD.swift
 curl -fL "$RAW/tools/sp_live_position_reader.c" -o sp_live_position_reader.c
+
+if ! /usr/bin/grep -Fq 'transform.translateX(by: center.x, yBy: center.y)' SilverPalaceHUD.swift; then
+    echo "ERROR: the downloaded HUD source does not contain the fixed AppKit API call."
+    /usr/bin/grep -n 'translateX' SilverPalaceHUD.swift || true
+    echo "Expected the immutable source revision: $SOURCE_REV"
+    exit 1
+fi
 
 echo "Building HUD..."
 swiftc -swift-version 5 -O -framework Cocoa -framework ImageIO -framework UniformTypeIdentifiers SilverPalaceHUD.swift -o SilverPalaceHUD

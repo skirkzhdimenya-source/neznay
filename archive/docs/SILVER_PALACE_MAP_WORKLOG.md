@@ -1363,3 +1363,31 @@ Raw user terminal output is preserved at `archive/reports/probes/SilverPalaceHUD
 ### Next runtime check
 
 Rerun the same launcher command. Confirm that Swift compilation completes, then report any later build/runtime error. This environment can validate the GitHub source and tree but cannot run the macOS Cocoa compiler or attach the privileged Mach reader to the user's PlayCover process.
+
+
+## 39. Second macOS build attempt still downloaded stale Swift source — 2026-12-19
+
+### User-run terminal result
+
+The user reran the already-installed launcher. Both source downloads completed, but compilation again displayed the old call:
+
+\`\`\`text
+transform.translateX(by: center.x, y: center.y)
+error: incorrect argument label in call (have 'by:y:', expected 'by:yBy:')
+\`\`\`
+
+This is the second observed compile failure. The first correction commit \`3b90e060b8f7d73fc5083698f416df3e1688a7fb\` was independently read back from GitHub immediately before this second run; its Swift source contains exactly \`transform.translateX(by: center.x, yBy: center.y)\`, contains zero copies of the old call, and is stored under the expected blob SHA. The terminal still compiled the old line, so the mutable \`main\` raw URL returned stale content in the user's run (the precise caching layer is not independently identified).
+
+### Corrective change
+
+- The launcher now pins its Swift and C source downloads to immutable commit \`3b90e060b8f7d73fc5083698f416df3e1688a7fb\` instead of downloading from the moving \`main\` reference.
+- It checks the downloaded Swift file for the exact \`yBy:\` call before invoking \`swiftc\`. If a stale or unexpected file is received, the launcher exits with the actual matching source line and revision rather than repeating an opaque compiler failure.
+- The second user terminal transcript is preserved verbatim in \`archive/reports/probes/SilverPalaceHUD_Swift_Build_Error_Second_Run_20261219.txt\`.
+
+### Next operator action
+
+The existing local launcher is itself the old version and must be replaced once with the current launcher from \`main\`. Then run it. Its source URLs are pinned to the immutable correction commit and the pre-build validation must pass before compilation.
+
+### Verification boundary
+
+The corrected launcher and exact GitHub Swift source can be read back and verified here. No claim is made that the Mac Swift build has passed; that remains the next user-side check.
