@@ -392,8 +392,7 @@ void AddSource(
         fullPath,
         dumpAllPaths,
         scanTextFiles,
-        loadMatchingPackages,
-        includeAllPackagesInText));
+        loadMatchingPackages));
 }
 
 static string NormalizePath(string path) => Path.GetFullPath(path);
