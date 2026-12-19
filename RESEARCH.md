@@ -904,3 +904,27 @@ New source commit `2ca9a4e974508b4f1154fd6da514529df2d2fc61` adds `PACKAGE_DIAGN
 Restore caveat discovered from the latest `j.txt`: the log contains `TEMPORARY_HEADER_LAYOUT_PATCH_APPLIED` but no `CUE4PARSE_SOURCE_RESTORED`. In an interactive Terminal shell, `trap restore EXIT` runs when the shell exits, not just when `dotnet run` returns to the prompt. The previous shell's `$BACKUP` variable may therefore still be live and local `FIoContainerHeader.cs` may still be temporarily patched. Before the next test, first restore it from that live `$BACKUP` if available; otherwise verify the original source line is already present. The next documented run does this check, applies a new temporary patch, explicitly calls `restore` immediately after `dotnet run`, and disables the traps.
 
 Scope remains pinned to `Normal-1.0.0.31-001` plus installed PlayCover `global.utoc`; it reuses the 342-entry local AES map without printing key bytes. No `.33` content is read or scanned. No new core dump, live process attachment, or memory modification is involved. No full map image or HLOD PNG export has been obtained.
+
+
+## Zero-length World Partition package chunk discovered — 2026-12-19
+
+Latest `j.txt` (228,159 chars; blob `343da1d05d7800ea2f68acd77e0a7ba48686e029`) shows that the temporary format-aware ContainerHeader adjustment was successful and the original local CUE4Parse source was restored at the end of the run (`CUE4PARSE_SOURCE_RESTORED`, exit code 0).
+
+All five map-split headers parsed with the expected base package/store-entry array counts; all report `hasSoftPackageReferences=False`. The package load now fails because the first selected World Partition package entry is empty:
+- file path: generated World Partition cell under `SP_OW_Main`;
+- `ChunkId=0xFD890E08060DED88`, `chunkIndex=0`, `chunkType=1`;
+- `offset=0`, `size=0`, `encrypted=True`;
+- `PACKAGE_DIAGNOSTIC_RAW length=0`.
+
+The `FZenPackageSummary.cs:79` IndexOutOfRangeException is a downstream effect of attempting to parse the first uint32 from an empty chunk payload. Do not treat this as a Zen versioning/header field error. The chunk path is present in the map reader's package index, but that alone does not establish that the matching payload bytes are available in the local container.
+
+The remaining unknown is where/if the payload data exists. The map-split readers may contain OnDemand placeholder entries, another mounted reader may hold the same package chunk, or the corresponding local UCAS partitions may contain no payload blocks. No one of these explanations is proved yet.
+
+Source commit `fde6ac7eb8817c6f8faee0347563cf25236e551c` adds a targeted diagnostic before package loading:
+- each map-split UTOC's flags (including OnDemand), version, chunk/compressed-block counts, compression block size, partition count/size, directory index size and opened UCAS stream lengths;
+- offset/length for each of the 17 map-split base ExportBundleData chunks;
+- matching package-id chunks (all chunk types and indices) across all currently mounted and unloaded IoStore readers, with each matching reader and payload offset/length.
+
+The helper exits before package loads and before PNG export. README instructions are in commit `19eae1bb71b7580cfb53b7c7556cecbc20eb302d`. The diagnostic checks the original CUE4Parse line is restored, applies the proven temporary header skip only for the run, then explicitly restores the source immediately after `dotnet run`; the EXIT trap is only an emergency fallback.
+
+Scope remains pinned to `Normal-1.0.0.31-001` plus installed PlayCover `global.utoc`; it reuses the 342-entry AES map without printing key bytes. No `.33` content is read or scanned. No new core dump, live process attachment, or memory modification is involved. No full map image or HLOD PNG export has been obtained.
