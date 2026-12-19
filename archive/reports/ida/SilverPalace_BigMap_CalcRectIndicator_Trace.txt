@@ -610,57 +610,63 @@ __int64 *__fastcall USPMapSystem_RegisterLuaType(__int64 *a1)
   if ( v5[0] != nullptr )
     operator delete(v5[0]);
   sub_100F83F30((__int64)v5, (int8x8_t *)"DestroyMapStatus");
-  sub_10741A580(v2, v5, (__int64)USPMapSystem_DestroyMapStatus, 0);
+  sub_10741A580(v2, v5, USPMapSystem_DestroyMapStatus, 0);
   if ( v5[0] != nullptr )
     operator delete(v5[0]);
   sub_100F83F30((__int64)v5, (int8x8_t *)"CreateMapGrid");
-  sub_10741A6BC(v2, v5, (__int64)USPMapSystem_CreateMapGrid, 0);
+  sub_10741A6BC(v2, v5, USPMapSystem_CreateMapGrid, 0);
   if ( v5[0] != nullptr )
     operator delete(v5[0]);
   sub_100F83F30((__int64)v5, (int8x8_t *)"GetMapGrid");
-  sub_10741A7F8(v2, v5, (__int64)USPMapSystem_GetMapGrid, 0);
+  sub_10741A7F8(v2, v5, USPMapSystem_GetMapGrid, 0);
   if ( v5[0] != nullptr )
     operator delete(v5[0]);
   sub_100F83F30((__int64)v5, (int8x8_t *)"DestroyMapGrid");
-  sub_10741A580(v2, v5, (__int64)USPMapSystem_DestroyMapGrid, 0);
+  sub_10741A580(v2, v5, USPMapSystem_DestroyMapGrid, 0);
   if ( v5[0] != nullptr )
     operator delete(v5[0]);
   sub_100F83F30((__int64)v5, (int8x8_t *)"DestroyAllMapGrid");
-  sub_10741A934(v2, v5, (__int64)USPMapSystem_DestroyAllMapGrid, 0);
+  sub_10741A934(v2, v5, USPMapSystem_DestroyAllMapGrid, 0);
   if ( v5[0] != nullptr )
     operator delete(v5[0]);
   sub_100F83F30((__int64)v5, (int8x8_t *)"QueryTagsData");
+  sub_10741AA70(v2, v5, USPMapSystem_QueryTagsData, 0);
+  if ( v5[0] != nullptr )
+    operator delete(v5[0]);
   sub_100F83F30((__int64)v5, (int8x8_t *)"SetTagToGrid");
-  sub_10741ABAC(v2, v5, (__int64)v5, 0);
+  sub_10741ABAC(v2, v5, USPMapSystem_SetTagToGrid, 0);
   if ( v5[0] != nullptr )
     operator delete(v5[0]);
   sub_100F83F30((__int64)v5, (int8x8_t *)"BuildMapGrid");
-  sub_10741A580(v2, v5, (__int64)USPMapSystem_BuildMapGrid, 0);
+  sub_10741A580(v2, v5, USPMapSystem_BuildMapGrid, 0);
   if ( v5[0] != nullptr )
     operator delete(v5[0]);
   sub_100F83F30((__int64)v5, (int8x8_t *)"CreateMapMiniGrid");
-  sub_10741ACE8(v2, v5, (__int64)v5, 0);
+  sub_10741ACE8(v2, v5, USPMapSystem_CreateMapMiniGrid, 0);
   if ( v5[0] != nullptr )
     operator delete(v5[0]);
   sub_100F83F30((__int64)v5, (int8x8_t *)"GetMapMiniGrid");
-  sub_10741AE24(v2, v5, (__int64)v5, 0);
+  sub_10741AE24(v2, v5, USPMapSystem_GetMapMiniGrid, 0);
   if ( v5[0] != nullptr )
     operator delete(v5[0]);
   sub_100F83F30((__int64)v5, (int8x8_t *)"DestroyMapMiniGrid");
-  sub_10741A580(v2, v5, (__int64)v5, 0);
+  sub_10741A580(v2, v5, USPMapSystem_DestroyMapMiniGrid, 0);
   if ( v5[0] != nullptr )
     operator delete(v5[0]);
   sub_100F83F30((__int64)v5, (int8x8_t *)"DestroyAllMapMiniGrid");
-  sub_10741A934(v2, v5, (__int64)v5, 0);
+  sub_10741A934(v2, v5, USPMapSystem_DestroyAllMapMiniGrid, 0);
   if ( v5[0] != nullptr )
     operator delete(v5[0]);
   sub_100F83F30((__int64)v5, (int8x8_t *)"QueryMapMiniGridTagsData");
+  sub_10741AA70(v2, v5, USPMapSystem_QueryMapMiniGridTagsData, 0);
+  if ( v5[0] != nullptr )
+    operator delete(v5[0]);
   sub_100F83F30((__int64)v5, (int8x8_t *)"SetTagToMapMiniGrid");
-  sub_10741ABAC(v2, v5, (__int64)v5, 0);
+  sub_10741ABAC(v2, v5, USPMapSystem_SetTagToMapMiniGrid, 0);
   if ( v5[0] != nullptr )
     operator delete(v5[0]);
   sub_100F83F30((__int64)v5, (int8x8_t *)"RemoveTagFromMiniGrid");
-  sub_10741ABAC(v2, v5, (__int64)v5, 0);
+  sub_10741ABAC(v2, v5, USPMapSystem_RemoveTagFromMiniGrid, 0);
   if ( v5[0] != nullptr )
     operator delete(v5[0]);
   (*(void (__fastcall **)(__int64, char **))(*(_QWORD *)v2 + 24LL))(v2, &off_10C7922C0);
