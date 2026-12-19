@@ -4,8 +4,10 @@
     <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="MapUiConfigExport.cs" />
     <ProjectReference Include="../../CUE4Parse/CUE4Parse/CUE4Parse.csproj" />
   </ItemGroup>
 </Project>
