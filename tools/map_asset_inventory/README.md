@@ -353,9 +353,12 @@ Use the isolated `MainMapTextureExport.csproj` and `MainMapTextureExport.cs` hel
 Run from the existing `~/SilverPalaceMapInventory/chest_probe` folder:
 
 ```bash
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/899e574f4a3ddb0781af577db139bc1499f9954e/tools/map_asset_inventory/chest_probe/MainMapTextureExport.csproj" -o MainMapTextureExport.csproj
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/899e574f4a3ddb0781af577db139bc1499f9954e/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/aa566e69bdee5d6e635f9c37959655949a8f0d44/tools/map_asset_inventory/chest_probe/MainMapTextureExport.csproj" -o MainMapTextureExport.csproj
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/aa566e69bdee5d6e635f9c37959655949a8f0d44/tools/map_asset_inventory/chest_probe/MainMapTextureExport.cs" -o MainMapTextureExport.cs
 dotnet run --project MainMapTextureExport.csproj
 ```
 
 PNG files and `HLOD_Texture_Manifest.csv` are written below `~/SilverPalaceMapInventory/map_image_probe/hlod_textures`. This is an exploratory extraction, not proof that the HLOD textures form the in-game full map. The helper has been source-checked against CUE4Parse revision `a7e32148` and fetched back from GitHub; local compilation and export are pending.
+
+
+The first build exposed a missing namespace import for `IoPackage` and its package export interfaces. The source now imports `CUE4Parse.UE4.Assets` and `CUE4Parse.UE4.IO.Objects`, matching the already successfully built `DefaultKeyProbe` / `ChestMeshExport` projects. The updated source is pinned to commit `aa566e69bdee5d6e635f9c37959655949a8f0d44`; a local rebuild is still required.
