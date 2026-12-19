@@ -385,3 +385,12 @@ The exploratory probe then scanned the existing `~/sp.multikey.core` read-only f
 **Interpretation and limitation:** this is a negative result for the scanner's guessed in-memory layouts only. It is not proof that the Default key is absent from the core. The scanner is not a full parser for Unreal's `FNamedAESKey` or `FKeyChain/TMap` object layout, and the callback may derive, copy, or receive the key through a different buffer/layout. Do not repeat the expensive whole-core scan.
 
 **Next step:** inspect the Silver Palace client binary/IDA database for the callback bound to `FCoreDelegates::GetPakEncryptionKeyDelegate()` (or its inlined/delegate registration path), then trace the specific source of the returned 32-byte key. Once a concrete source address/buffer is identified, inspect only that region in the existing core. Do not create a new core, do not repeat broad AES candidate scans, and do not inspect `.33` content.
+
+
+## 20. Next static-analysis step: locate the Default AES callback
+
+Added \`tools/map_asset_inventory/chest_probe/ida_default_aes_callback.py\`. It is a read-only IDAPython triage helper for the already open SilverPalaceClient database. It inventories xrefs from strings related to Pak/AES/encryption/KeyChain and Default, likely crypto/key imports, and named functions/symbols. It writes a report to \`/tmp/SilverPalace_DefaultAES_Callback_IDA.txt\` and copies it to the clipboard. It does not rename functions, patch bytes, attach to the live process, or inspect/create a core.
+
+The purpose is to identify candidate call sites or registration routines for Unreal's invalid-GUID Default AES callback after the existing-core layout scan yielded 1,475,665 candidate byte arrays and zero CUE4Parse directory-index matches. The IDA report is triage only: the delegate getter may be inlined and the callback may be registered through a game-specific wrapper. No callback address has yet been confirmed.
+
+Next action: run this script in the open SilverPalaceClient IDA database, then inspect the highest-signal function xrefs and trace the 32-byte output buffer back to its source. Preserve existing function names and mark any unconfirmed IDA labels with HYP_. Do not repeat the expensive core scan or create a new core; continue excluding \`.33\`.
