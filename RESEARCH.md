@@ -419,3 +419,19 @@ Implementation follow-up: the focused IDA helper was tightened to explicitly sea
 The user's first execution of `ida_iostore_key_path.py` stopped before the analysis because IDA 9.4 does not expose `idc.get_segm_class()`. Removed both calls to that API. Segment diagnostics now report only the segment name and address range; this information is sufficient for the candidate/xref trace and does not change the search logic.
 
 Fixed helper commit: `7c4f068bd9680e1649b623b0a130d18fc03f87c3`. The file was fetched from that exact commit and verified: no `get_segm_class` references remain and both segment-reporting locations use the compatible output. README download URL was updated. This fixes the reported exception; the helper still needs to be executed in IDA to discover whether any further version-specific API mismatch occurs. No callback or AES key is claimed as found.
+
+
+## 23. First focused IDA key-path report: engine code confirmed, key route still unresolved
+
+Reviewed the user's `SilverPalace_Pak_IoStore_KeyPath_IDA.txt` output (8,543 lines; `SilverPalaceClient`, ImageBase `0x100000000`).
+
+Confirmed observations:
+- The binary contains embedded UE PakFile and IoStore source-path metadata, including `Runtime/PakFile/Private/IPlatformFilePak.cpp` (149 xrefs), `FilePackageStore.cpp`, `IoDispatcherFileBackend.cpp`, and `Runtime/Experimental/IoStoreOnDemand/Private/IoStoreOnDemand.cpp`. This confirms those engine subsystems are linked into this client build; it does not by itself identify encryption-key functions.
+- The targeted symbol list includes PakFile/IoStore status/log strings and AES-related names, but it does not expose symbols named `FEncryptionKeyManager`, `TryGetKey`, `RegisterEncryptionKey`, or `GetPakEncryptionKeyDelegate`.
+- `ReadPakEncryptionGuidDigits` has three xrefs, but all three point into `__const` data at `0x10BE740A8`, `0x10BE747A8`, and `0x10BE74910`; none is classified as a code xref in this report. This name is not yet a confirmed callable function or key-provider entry point.
+- `IoStoreOnDemand` at `0x10A2F875D` is referenced by `sub_104A3DE18` at `0x104A3DF98`. Disassembly shows this function is a general startup/init routine: platform pre-init, command-line/config setup, then IoStoreOnDemand registration/initialization. It is not evidence of an AES callback. Do not rename it as a key function.
+- The helper's candidate graph reached 93 functions, but many are unrelated AES/TLS/OpenSSL/SDK functions. The CommonCrypto calls route to SDK code, not proven IoStore decryption. No manager lookup, callback registration or 32-byte key source has been established.
+
+Added `tools/map_asset_inventory/chest_probe/ida_pak_iostore_xrefs.py` to close the missing xref step. The previous report showed Pak/IoStore-related USTRING symbol labels and constant records but did not enumerate references from those symbol names or follow pointer fields in the records back to callers; its function dumps also stopped after 100 instructions. The new helper reads C/UTF-16 strings, follows symbol xrefs and constant-record pointer xrefs, identifies owning functions, and dumps longer functions, including the two known startup candidates. It is read-only and does not inspect the core or attach to the process.
+
+The helper was committed as `95454ed843ae267b6fdc01b6813e0ce23fb28e8f` and the README was updated to its immutable URL. It has not yet been run in the user's IDA database. Next step is to run it and examine code references to actual Pak/IoStore status/error strings and their function owners. Keep all unconfirmed IDA names prefixed with `HYP_`; do not repeat broad memory scanning, create another core, or inspect any `1.0.0.33-001` assets.
