@@ -435,3 +435,19 @@ Confirmed observations:
 Added `tools/map_asset_inventory/chest_probe/ida_pak_iostore_xrefs.py` to close the missing xref step. The previous report showed Pak/IoStore-related USTRING symbol labels and constant records but did not enumerate references from those symbol names or follow pointer fields in the records back to callers; its function dumps also stopped after 100 instructions. The new helper reads C/UTF-16 strings, follows symbol xrefs and constant-record pointer xrefs, identifies owning functions, and dumps longer functions, including the two known startup candidates. It is read-only and does not inspect the core or attach to the process.
 
 The helper was committed as `95454ed843ae267b6fdc01b6813e0ce23fb28e8f` and the README was updated to its immutable URL. It has not yet been run in the user's IDA database. Next step is to run it and examine code references to actual Pak/IoStore status/error strings and their function owners. Keep all unconfirmed IDA names prefixed with `HYP_`; do not repeat broad memory scanning, create another core, or inspect any `1.0.0.33-001` assets.
+
+
+## 24. Pak/IoStore xref trace: IAS On-Demand encryption config lead
+
+Reviewed the user's `SilverPalace_Pak_IoStore_Xrefs_IDA.txt` from repository `main` (91,801 lines; `SilverPalaceClient`, ImageBase `0x100000000`). The committed report blob is `0c61dd11cdbe8c0d5b61eec9a906bbc82096beb9`.
+
+New observations:
+- The report contains the UTF-16 string `IoStoreOnDemand.ini` at `0x10A9A5E14`. Its code xref is `0x1023BA040`, inside `sub_1023B9E18` (`0x1023B9E18–0x1023BA954`).
+- The string `Ias.EncryptionKey=` is at `0x10A9A5EC0`. Its code xref is `0x1023B9F88`, in the same `sub_1023B9E18` function.
+- A related message, `The IoStoreOnDemand module has been remotely disabled by the 'ias.SuspendSystemEnabled' cvar`, is referenced through a constant record with a back-reference in `sub_1023BAC8C` at `0x1023BAC8C`. This is consistent with the same IoStore On-Demand / IAS subsystem.
+- The report's broad graph reached 2,664 functions but fully disassembled only the top 90. Therefore it did not provide the body of `sub_1023B9E18`; absence of that body from the report is a report-selection limit, not evidence that the function is irrelevant.
+- The report does not expose readable names for `FEncryptionKeyManager`, `TryGetKey`, or `GetPakEncryptionKeyDelegate`. The IAS setting is a concrete lead, but its semantics and relationship to the zero-GUID Default AES key for `pakchunk0-extern-iosclient.utoc` remain unconfirmed. Do not treat it as the recovered container key.
+
+Added `tools/map_asset_inventory/chest_probe/ida_iostore_ias_config_trace.py`. This read-only helper targets `sub_1023B9E18` and `sub_1023BAC8C`, records xrefs to the relevant strings and target function starts, lists direct branch/call targets, and emits disassembly plus Hex-Rays pseudocode when available. It does not rename or patch IDA, attach to the running game, inspect the existing core, or scan process memory.
+
+Helper commit: `8087453e1ed5867453f52bae940074ad498d92ab`; verified blob: `a31c9eb1f53fb946f96ae3520830a90749d96780`. README download instructions were added. The helper has only been fetched back and content-checked; it has not yet been run in IDA. Next step is to execute it in the same SilverPalaceClient IDA database and inspect the `Ias.EncryptionKey` value flow. Keep all unconfirmed IDA labels prefixed with `HYP_`; retain the exclusion of `1.0.0.33-001`, do not create another core, and do not repeat broad core scans.
