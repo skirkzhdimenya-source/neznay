@@ -451,3 +451,20 @@ New observations:
 Added `tools/map_asset_inventory/chest_probe/ida_iostore_ias_config_trace.py`. This read-only helper targets `sub_1023B9E18` and `sub_1023BAC8C`, records xrefs to the relevant strings and target function starts, lists direct branch/call targets, and emits disassembly plus Hex-Rays pseudocode when available. It does not rename or patch IDA, attach to the running game, inspect the existing core, or scan process memory.
 
 Helper commit: `8087453e1ed5867453f52bae940074ad498d92ab`; verified blob: `a31c9eb1f53fb946f96ae3520830a90749d96780`. README download instructions were added. The helper has only been fetched back and content-checked; it has not yet been run in IDA. Next step is to execute it in the same SilverPalaceClient IDA database and inspect the `Ias.EncryptionKey` value flow. Keep all unconfirmed IDA labels prefixed with `HYP_`; retain the exclusion of `1.0.0.33-001`, do not create another core, and do not repeat broad core scans.
+
+
+## 25. IAS config trace: the Ias.EncryptionKey value has a dedicated consumer
+
+Reviewed the user's `SILVER PALACE IOSTORE ON-DEMAND IAS CONFIG TRACE` output for `SilverPalaceClient`.
+
+Confirmed control flow:
+- `sub_1023B9E18` first queries `Ias.TocUrl=` using `sub_10112CCCC`. If a value exists, it validates an `http://` prefix and an `.iochunktoc` suffix, then processes the URL/path. This is the IAS TOC endpoint path.
+- Later, regardless of whether the TOC URL passed validation, it separately queries `Ias.EncryptionKey=` using the same `sub_10112CCCC` helper.
+- If the encryption-key setting exists, the code calls `sub_1023BA954(&value)` at `0x1023B9FAC`. The caller does not inspect a return value; treat this as a likely side-effecting handler until its body is understood.
+- `sub_1023B9E18` has one caller: `sub_1023BAC8C`. The latter checks a byte flag and, if the system is not disabled, branches to the config routine. The remote-disable log string therefore identifies the gate around this initialization path, not the key itself.
+- The code later initializes/updates an IoStoreOnDemand object and file-cache settings. This confirms the strings are part of the IAS/IoStore On-Demand configuration flow.
+- Crucially, the report does not yet show the body of `sub_1023BA954`. It remains unproven whether this handler parses a hex/base64 key, sets a global IAS transport key, registers an Unreal container key, or does something else. Therefore `Ias.EncryptionKey` is not yet confirmed as the Default AES key for `pakchunk0-extern-iosclient.utoc`.
+
+Added `tools/map_asset_inventory/chest_probe/ida_iostore_ias_value_trace.py` to inspect exactly the next layer: `sub_1023BA954` (key-value handler), `sub_10112CCCC` (setting lookup), and `sub_1023B8BEC` (IoStoreOnDemand.ini fallback/config loader). The helper records callers, direct branch/call targets, assembly, and Hex-Rays pseudocode when available. It is read-only and does not attach to the game or inspect/scan the core.
+
+Helper commit: `0ced86ca16f6a678ca3cf4c2586495a48c2abd44`; verified blob: `ef751cd4125371c5bb237746548afb53f574adba`. README instructions were updated. The helper has not yet been run in IDA. Next step: run it in the same `SilverPalaceClient` IDA database and inspect the exact transformation/storage performed by `sub_1023BA954`. Continue excluding `1.0.0.33-001`, do not create another core, and do not repeat broad core scans.
