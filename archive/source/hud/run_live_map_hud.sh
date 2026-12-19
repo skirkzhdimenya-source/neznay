@@ -8,7 +8,7 @@ PRIV_DIR="/Library/PrivilegedHelperTools/SilverPalaceHUD"
 ROOT_READER="$PRIV_DIR/sp_live_position_reader"
 ROOT_START="$PRIV_DIR/start_reader"
 SUDOERS_DIR="/private/etc/sudoers.d"
-SUDOERS_FILE="$SUDOERS_DIR/com.silverpalace.hud"
+SUDOERS_FILE="$SUDOERS_DIR/silverpalacehud"
 
 mkdir -p "$DIR"
 cd "$DIR"
