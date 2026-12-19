@@ -1038,3 +1038,46 @@ These are direct in-client assets. The most likely directional player sprite is 
 
 - The focused export README no longer assumes a specific absolute location for the user's CUE4Parse checkout. It instructs the user to retain the already-working local project dependency layout from the previous successful exporter runs.
 - The focused command block now also downloads the IDA player-rotation probe by immutable commit URL.
+
+
+## 30. MiniMap marker export and rotation trace reviewed — 2026-12-19
+
+### User-supplied raw reports preserved
+
+- The two MiniMap exporter reports and the IDA player-marker rotation trace were uploaded by the user at repository root.
+- Their original Git blobs were moved without rewriting their contents:
+  - `archive/reports/probes/MapUiConfigExport_Report.txt`
+  - `archive/reports/probes/MapWorldAssetsExport_Report.txt`
+  - `archive/reports/ida/SilverPalace_Player_Marker_Rotation_Trace.txt`
+- The root upload paths are removed so the strict root layout remains exactly `archive/` and `j.txt`.
+
+### Exact reason `img_map_arrow.png` was not produced
+
+- The user's `MapWorldAssetsExport_Report.txt` reports `img_map_arrow.uasset` as indexed in the installed Extern container, but this path does not appear in the report's selected `TARGET_FILE` package list.
+- The actual indexed path is `.../UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_arrow.uasset`.
+- The current `MapWorldAssetsExport.cs` target-package regular expression expects `.../UI/Common/Atlas/Sprites/MainModule_BigWorld/BW_SmallMap/MiniMap/` and therefore omits the extra `MainModule/` segment present in the real path.
+- Consequence confirmed by the report: only six widget packages were selected/loaded; `Texture2D objects found: 0`, `PNG export results: 0`. The absence of `img_map_arrow.png` is thus explained by package-selection filtering, not by an unsuccessful PNG conversion.
+- The marker-only post-filter `Contains("/MainModule_BigWorld/BW_SmallMap/MiniMap/")` does match the suffix in the real path; the defect is specifically the earlier regex. Correct that regex before rerunning the focused export.
+- Whether the loaded sprite package exposes a directly exportable `UTexture2D` or requires following an atlas reference remains untested. Do not promise that adding the regex alone guarantees a standalone PNG.
+- The UI config report confirms references from MiniMap JSON to `UMG_MiniMap_Pointer` / `UMG_MiniMap_Icon` widget packages, but does not yet prove the exact runtime player-marker-to-`img_map_arrow` reference.
+
+### IDA rotation trace findings and limits
+
+- The supplied trace is read-only and reports 312,184 strings, 257 xrefs/data windows, 387 discovered target functions, but only 36 function bodies dumped.
+- Reflected method/property names include `K2_GetActorRotation`, `K2_GetComponentRotation`, `GetControlRotation`, `SetControlRotation`, `GetViewRotation`, `ActorRotation`, `RelativeRotation`, `WorldRotation`, `Rotator`, and `Quat`.
+- Candidate function registrations are visible near the matching method-name metadata (including candidate handlers around `0x103A6E53C`, `0x103A6E69C`, and `0x103E4FB1C`), but these handler bodies were not included in the 36-function dump. The method table layout and native bodies still need direct inspection before assigning a semantic name or reading a field offset.
+- No RootComponent quaternion/rotation offset, PlayerController control-rotation offset, yaw convention, or sprite base heading is established by this trace. Do not add a guessed rotation read to the C reader.
+- No IDA renames/comments were applied by this read-only probe.
+
+### Why the JSON continues updating after the HUD closes
+
+- Current `run_live_map_hud.sh` invokes a root-owned helper, which starts the reader using `nohup ... > /var/log/com.silverpalace.hud-reader.log 2>&1 < /dev/null &`.
+- The helper returns after its initial sample; the launcher then `exec`s the separate Swift HUD process. There is no process-lifetime link or shutdown handler that sends a signal to the reader when the HUD closes.
+- The C reader polls and rewrites `/tmp/sp_live_position.json` every 200 ms. It exits when the target game process disappears or the reader receives SIGTERM/SIGINT. Closing the HUD alone does neither.
+- This is existing intentional detached-reader behavior, not a JSON writer hidden inside the HUD. The reader/XYZ chain was not modified.
+
+### Next technical steps
+
+1. Correct the MiniMap sprite path regex in `MapWorldAssetsExport.cs`, then rerun the existing focused export; inspect the resulting sprite package/atlas references and only then identify the original player-arrow image.
+2. Run a small incremental IDA follow-up that dumps the specific candidate handler bodies and adjacent property/registration metadata; only name functions and add comments when their roles are supported by the new body evidence.
+3. Keep the existing XYZ reader intact. Add a yaw field only after a concrete native transform offset and representation are proven; then replace the temporary HUD circle with the actual game asset and a validated rotation convention.
