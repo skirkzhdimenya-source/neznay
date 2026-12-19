@@ -1742,3 +1742,31 @@ Launcher update:
 - This native function establishes the rectangle clipping/intersection calculation and the returned angle conversion, but does not by itself identify the BigMap widget's visual sprite or display branch.
 - No new IDA function name was supported by this report beyond names already present in the persistent database. The next probe should carry only genuinely new naming deltas, if the next bodies prove any new function roles.
 
+
+
+## 52. Incremental BigMap caller and angle-helper probe prepared — 2026-12-19
+
+### New probe
+
+- Script: `archive/source/tools/map_asset_inventory/chest_probe/ida_bigmap_rect_indicator_caller_angle_probe.py`
+- Commit: `fe9481e13572dc98c7ff537f8183bfb06b745027`
+- Output: `/tmp/SilverPalace_BigMap_RectIndicator_Caller_Angle_Probe.txt`
+- Run method: IDA Pro → File → Script file…
+- This is a new incremental probe, not a rerun of the prior CalcRectIndicator trace or the tile-placement trace.
+
+### Exact evidence sought
+
+1. `sub_10615A338`, the sole direct caller of `USPMapSystem_CalcRectIndicator` at `0x1073FB0D8`: full body, argument setup, direct call context, register/stack values, callers, callees, and Hex-Rays pseudocode. This should establish where map coordinates, center, widget dimensions, and rectangle ratios come from.
+2. `sub_100FAE7B4`, the angle helper called by the native indicator function: full body, ABI/type, callers/callees, and Hex-Rays pseudocode. This should establish its exact formula and angle axis/sign convention.
+3. `USPMapSystem_CalcRectIndicator`: exact callsite to the angle helper and returned angle handling.
+4. Related strings/Xrefs for BigMap, pointer/arrow, rectangle ratios, and map-widget geometry terms.
+
+### Safety and naming boundary
+
+- Read-only evidence collection. No IDA names/comments are changed, no full rename manifest is replayed, and no executable/process/game memory is touched.
+- Reuse the already verified persistent IDA names. If a new function role becomes supported after examining the output, apply only that function's small naming delta in the next appropriate script and update the cumulative recovery manifest only after IDA verification.
+- The probe has been committed and read back from GitHub, but **has not yet been run in the user's active IDA database**. No new function behavior is claimed from the script's existence alone.
+
+### Next step
+
+Run the new script in the existing SilverPalaceClient IDA database through File → Script file…, then provide the generated report. Analyze the caller/helper evidence before proceeding to the BigMap-specific Lua/Blueprint indicator presentation path. Do not substitute MiniMap-only behavior or guess the original sprite.
