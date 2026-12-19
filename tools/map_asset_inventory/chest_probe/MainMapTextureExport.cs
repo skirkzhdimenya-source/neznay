@@ -9,6 +9,7 @@ using CUE4Parse.UE4.IO.Objects;
 using CUE4Parse.UE4.Readers;
 using CUE4Parse.UE4.Assets;
 using CUE4Parse.UE4.Objects.Core.Misc;
+using CUE4Parse.UE4.Objects.UObject;
 using CUE4Parse.UE4.Versions;
 using CUE4Parse_Conversion;
 using CUE4Parse_Conversion.Options;
@@ -26,6 +27,137 @@ static void RequireFile(string path, string label)
 }
 
 static string Csv(string value) => "\"" + value.Replace("\"", "\"\"") + "\"";
+
+static void TraceContainerHeaderLayout(byte[] bytes, string label)
+{
+    var archive = new FByteArchive(label + "_LayoutTrace", bytes, new VersionContainer(EGame.GAME_SilverPalace));
+
+    void Report(string stage)
+    {
+        Console.WriteLine("HEADER_LAYOUT: " + label + " | stage=" + stage + " | pos=" + archive.Position);
+    }
+
+    (FPackageId[] PackageIds, FFilePackageStoreEntry[] StoreEntries) ReadPackageArrays(string stage, EIoContainerHeaderVersion version)
+    {
+        var start = archive.Position;
+        var packageIds = archive.ReadArray<FPackageId>();
+        var storeEntriesSize = archive.Read<int>();
+        var storeEntriesEnd = checked(archive.Position + storeEntriesSize);
+        var storeEntries = archive.ReadArray(packageIds.Length, () => new FFilePackageStoreEntry(archive, version));
+        archive.Position = storeEntriesEnd;
+        Console.WriteLine(
+            "HEADER_LAYOUT_ARRAY: " + label +
+            " | stage=" + stage +
+            " | start=" + start +
+            " | packageIds=" + packageIds.Length +
+            " | storeEntriesSize=" + storeEntriesSize +
+            " | end=" + archive.Position);
+        return (packageIds, storeEntries);
+    }
+
+    try
+    {
+        Report("start");
+        var signature = archive.Read<uint>();
+        var version = archive.Read<EIoContainerHeaderVersion>();
+        var containerId = archive.Read<FIoContainerId>();
+        Console.WriteLine(
+            "HEADER_LAYOUT_FIXED: " + label +
+            " | signature=0x" + signature.ToString("X8") +
+            " | version=" + (int)version + "(" + version + ")" +
+            " | containerId=0x" + containerId.Id.ToString("X16"));
+        Report("after-fixed-header");
+
+        var baseArrays = ReadPackageArrays("base", version);
+        Report("after-base-package-arrays");
+        if (version >= EIoContainerHeaderVersion.OptionalSegmentPackages)
+        {
+            var optionalArrays = ReadPackageArrays("optional", version);
+            Report("after-optional-package-arrays");
+        }
+
+        if (version >= EIoContainerHeaderVersion.Initial)
+        {
+            var nameMapStart = archive.Position;
+            var nameMap = FNameEntrySerialized.LoadNameBatch(archive);
+            Console.WriteLine(
+                "HEADER_LAYOUT_NAMES: " + label +
+                " | start=" + nameMapStart +
+                " | count=" + nameMap.Length +
+                " | end=" + archive.Position);
+        }
+        Report("after-container-name-map");
+
+        if (version >= EIoContainerHeaderVersion.AlignedArrays)
+        {
+            var padding = archive.Position.Align(sizeof(ulong)) - archive.Position;
+            archive.Position += padding;
+            var localizedCount = archive.Read<int>();
+            var redirectCount = archive.Read<int>();
+            var refOnlyCount = archive.Read<int>();
+            archive.Position += sizeof(uint);
+            archive.Position += localizedCount * 16L;
+            archive.Position += redirectCount * 24L;
+            archive.Position += refOnlyCount * 8L;
+            Console.WriteLine("HEADER_LAYOUT_ALIGNED_TABLES: " + label + " | localized=" + localizedCount + " | redirects=" + redirectCount + " | refOnly=" + refOnlyCount);
+        }
+        else
+        {
+            if (version >= EIoContainerHeaderVersion.LocalizedPackages)
+            {
+                var localizedStart = archive.Position;
+                var localized = archive.ReadArray<FIoContainerHeaderLocalizedPackage>();
+                Console.WriteLine("HEADER_LAYOUT_LOCALIZED: " + label + " | start=" + localizedStart + " | count=" + localized.Length + " | end=" + archive.Position);
+            }
+
+            var redirectsStart = archive.Position;
+            var redirects = archive.ReadArray<FIoContainerHeaderPackageRedirect>();
+            Console.WriteLine("HEADER_LAYOUT_REDIRECTS: " + label + " | start=" + redirectsStart + " | count=" + redirects.Length + " | end=" + archive.Position);
+            if (version >= EIoContainerHeaderVersion.RefOnlyPackages)
+            {
+                var refOnlyStart = archive.Position;
+                var refOnly = archive.ReadArray<FPackageId>();
+                Console.WriteLine("HEADER_LAYOUT_REF_ONLY: " + label + " | start=" + refOnlyStart + " | count=" + refOnly.Length + " | end=" + archive.Position);
+            }
+        }
+
+        var beforeSilverAdjustment = archive.Position;
+        Report("before-silver-adjustment");
+        var proposedBooleanOffset = beforeSilverAdjustment - 4;
+        var proposedBoolean = proposedBooleanOffset >= 0 && proposedBooleanOffset + 4 <= bytes.Length
+            ? BitConverter.ToInt32(bytes, checked((int)proposedBooleanOffset))
+            : int.MinValue;
+        Console.WriteLine(
+            "HEADER_LAYOUT_PROPOSED_BOOL: " + label +
+            " | offset=" + proposedBooleanOffset +
+            " | int32=" + proposedBoolean +
+            " | bytes=" + (proposedBooleanOffset >= 0 && proposedBooleanOffset + 4 <= bytes.Length
+                ? Convert.ToHexString(bytes.AsSpan(checked((int)proposedBooleanOffset), 4))
+                : "OUT_OF_RANGE"));
+
+        if (archive.Game is EGame.GAME_SilverPalace)
+            archive.Position += 8;
+        Report("after-current-silver-adjustment");
+
+        var parserBooleanOffset = archive.Position;
+        var parserBoolean = parserBooleanOffset >= 0 && parserBooleanOffset + 4 <= bytes.Length
+            ? BitConverter.ToInt32(bytes, checked((int)parserBooleanOffset))
+            : int.MinValue;
+        Console.WriteLine(
+            "HEADER_LAYOUT_CURRENT_BOOL: " + label +
+            " | offset=" + parserBooleanOffset +
+            " | int32=" + parserBoolean +
+            " | bytes=" + (parserBooleanOffset >= 0 && parserBooleanOffset + 4 <= bytes.Length
+                ? Convert.ToHexString(bytes.AsSpan(checked((int)parserBooleanOffset), 4))
+                : "OUT_OF_RANGE"));
+        Report("before-soft-package-reference-bool");
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine("HEADER_LAYOUT_TRACE_ERROR: " + label + " | " + ex.GetType().Name + " | " + ex.Message);
+        Report("trace-error");
+    }
+}
 
 try
 {
@@ -194,79 +326,84 @@ try
 
     Console.WriteLine("Exact main-map PackageId matches across all chunk types in map-split readers: " + exactPackageIdAnyTypeMatches);
 
-    Console.WriteLine("CONTAINER_HEADER_PROFILE_DIAGNOSTICS:");
-    foreach (var reader in mapReaders)
+    if (args.Contains("--header-diagnostic", StringComparer.Ordinal))
     {
-        try
+        Console.WriteLine("CONTAINER_HEADER_PROFILE_DIAGNOSTICS:");
+        foreach (var reader in mapReaders)
         {
-            var headerChunkType = reader.Game >= EGame.GAME_UE5_0
-                ? (byte)EIoChunkType5.ContainerHeader
-                : (byte)EIoChunkType.ContainerHeader;
-            var headerChunk = reader.TocResource.ChunkIds.FirstOrDefault(chunk => chunk.ChunkType == headerChunkType);
-            if (headerChunk.ChunkType != headerChunkType)
-            {
-                Console.WriteLine("HEADER_CHUNK_MISSING: " + reader.Name);
-                continue;
-            }
-
-            var headerBytes = reader.Read(headerChunk);
-            var firstBytes = Convert.ToHexString(headerBytes.AsSpan(0, Math.Min(32, headerBytes.Length)));
-            var lastBytes = Convert.ToHexString(headerBytes.AsSpan(Math.Max(0, headerBytes.Length - 64)));
-            var rawVersion = headerBytes.Length >= 8 ? BitConverter.ToInt32(headerBytes, 4) : int.MinValue;
-
-            Console.WriteLine(
-                "HEADER_RAW: " + reader.Name +
-                " | chunkId=0x" + headerChunk.ChunkId.ToString("X16") +
-                " | bytes=" + headerBytes.Length +
-                " | signature=0x" + (headerBytes.Length >= 4 ? BitConverter.ToUInt32(headerBytes, 0).ToString("X8") : "SHORT") +
-                " | rawVersion=" + rawVersion +
-                " | first32=" + firstBytes +
-                " | last64=" + lastBytes);
-
             try
             {
-                var silverArchive = new FByteArchive(
-                    "ContainerHeader_SilverPalace",
-                    headerBytes,
-                    new VersionContainer(EGame.GAME_SilverPalace));
-                var silverHeader = new FIoContainerHeader(silverArchive);
+                var headerChunkType = reader.Game >= EGame.GAME_UE5_0
+                    ? (byte)EIoChunkType5.ContainerHeader
+                    : (byte)EIoChunkType.ContainerHeader;
+                var headerChunk = reader.TocResource.ChunkIds.FirstOrDefault(chunk => chunk.ChunkType == headerChunkType);
+                if (headerChunk.ChunkType != headerChunkType)
+                {
+                    Console.WriteLine("HEADER_CHUNK_MISSING: " + reader.Name);
+                    continue;
+                }
+    
+                var headerBytes = reader.Read(headerChunk);
+                var firstBytes = Convert.ToHexString(headerBytes.AsSpan(0, Math.Min(32, headerBytes.Length)));
+                var lastBytes = Convert.ToHexString(headerBytes.AsSpan(Math.Max(0, headerBytes.Length - 64)));
+                var rawVersion = headerBytes.Length >= 8 ? BitConverter.ToInt32(headerBytes, 4) : int.MinValue;
+    
+                TraceContainerHeaderLayout(headerBytes, reader.Name);
+    
                 Console.WriteLine(
-                    "HEADER_PARSE_SILVERPALACE: OK" +
-                    " | version=" + silverHeader.Version +
-                    " | packageIds=" + silverHeader.PackageIds.Length +
-                    " | storeEntries=" + silverHeader.StoreEntries.Length);
+                    "HEADER_RAW: " + reader.Name +
+                    " | chunkId=0x" + headerChunk.ChunkId.ToString("X16") +
+                    " | bytes=" + headerBytes.Length +
+                    " | signature=0x" + (headerBytes.Length >= 4 ? BitConverter.ToUInt32(headerBytes, 0).ToString("X8") : "SHORT") +
+                    " | rawVersion=" + rawVersion +
+                    " | first32=" + firstBytes +
+                    " | last64=" + lastBytes);
+    
+                try
+                {
+                    var silverArchive = new FByteArchive(
+                        "ContainerHeader_SilverPalace",
+                        headerBytes,
+                        new VersionContainer(EGame.GAME_SilverPalace));
+                    var silverHeader = new FIoContainerHeader(silverArchive);
+                    Console.WriteLine(
+                        "HEADER_PARSE_SILVERPALACE: OK" +
+                        " | version=" + silverHeader.Version +
+                        " | packageIds=" + silverHeader.PackageIds.Length +
+                        " | storeEntries=" + silverHeader.StoreEntries.Length);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("HEADER_PARSE_SILVERPALACE: FAIL | " + ex.GetType().Name + " | " + ex.Message);
+                }
+    
+                try
+                {
+                    var standardArchive = new FByteArchive(
+                        "ContainerHeader_UE5_4",
+                        headerBytes,
+                        new VersionContainer(EGame.GAME_UE5_4));
+                    var standardHeader = new FIoContainerHeader(standardArchive);
+                    Console.WriteLine(
+                        "HEADER_PARSE_UE5_4: OK" +
+                        " | version=" + standardHeader.Version +
+                        " | packageIds=" + standardHeader.PackageIds.Length +
+                        " | storeEntries=" + standardHeader.StoreEntries.Length);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine("HEADER_PARSE_UE5_4: FAIL | " + ex.GetType().Name + " | " + ex.Message);
+                }
             }
             catch (Exception ex)
             {
-                Console.WriteLine("HEADER_PARSE_SILVERPALACE: FAIL | " + ex.GetType().Name + " | " + ex.Message);
-            }
-
-            try
-            {
-                var standardArchive = new FByteArchive(
-                    "ContainerHeader_UE5_4",
-                    headerBytes,
-                    new VersionContainer(EGame.GAME_UE5_4));
-                var standardHeader = new FIoContainerHeader(standardArchive);
-                Console.WriteLine(
-                    "HEADER_PARSE_UE5_4: OK" +
-                    " | version=" + standardHeader.Version +
-                    " | packageIds=" + standardHeader.PackageIds.Length +
-                    " | storeEntries=" + standardHeader.StoreEntries.Length);
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine("HEADER_PARSE_UE5_4: FAIL | " + ex.GetType().Name + " | " + ex.Message);
+                Console.WriteLine("HEADER_RAW_READ_ERROR: " + reader.Name + " | " + ex.GetType().Name + " | " + ex.Message);
             }
         }
-        catch (Exception ex)
-        {
-            Console.WriteLine("HEADER_RAW_READ_ERROR: " + reader.Name + " | " + ex.GetType().Name + " | " + ex.Message);
-        }
+    
+        Console.WriteLine("Header diagnostics complete. Package loading intentionally skipped.");
+            return;
     }
-
-    Console.WriteLine("Header diagnostics complete. Package loading intentionally skipped.");
-    return;
 
     var packageCandidates = new List<(IoStoreReader Reader, uint TocIndex, FIoStoreEntry File, FPackageId PackageId, string IndexedPath)>();
     foreach (var reader in mapReaders)
