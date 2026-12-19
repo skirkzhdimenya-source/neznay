@@ -82,34 +82,24 @@ fi
 printf 'Starting %s-second filesystem trace for PID %s...\n' "$DURATION" "$PID"
 if command -v fs_usage >/dev/null 2>&1 && sudo -v; then
     if sudo python3 - "$PID" "$DURATION" "$RAW_TRACE" <<'PY'
-import signal
 import subprocess
 import sys
-import time
 
 pid, duration, output_path = sys.argv[1], int(sys.argv[2]), sys.argv[3]
 with open(output_path, "w", encoding="utf-8", errors="replace") as output:
-    process = subprocess.Popen(
-        ["/usr/bin/fs_usage", "-w", "-f", "filesys", "-p", pid],
+    result = subprocess.run(
+        ["/usr/bin/fs_usage", "-w", "-f", "filesys", "-t", str(duration), pid],
         stdout=output,
         stderr=subprocess.STDOUT,
         text=True,
-        start_new_session=True,
+        check=False,
     )
-    try:
-        time.sleep(duration)
-    finally:
-        if process.poll() is None:
-            process.send_signal(signal.SIGINT)
-            try:
-                process.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                process.terminate()
-                try:
-                    process.wait(timeout=2)
-                except subprocess.TimeoutExpired:
-                    process.kill()
-                    process.wait()
+if result.returncode != 0:
+    print(
+        f"fs_usage exited with status {result.returncode}; see {output_path}",
+        file=sys.stderr,
+    )
+    raise SystemExit(result.returncode)
 PY
     then
         grep -Ei '(\.utoc|\.ucas|\.pak|PersistentDownloadDir|/paks/)' "$RAW_TRACE" > "$MATCH_TRACE" || true
