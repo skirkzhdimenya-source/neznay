@@ -1119,3 +1119,32 @@ Output path: `~/SilverPalaceMapInventory/map_ui_inventory/MapUiResourceInventory
 Source and project have been fetched back from GitHub and inspected against the CUE4Parse API revision `a7e32148`. There is no local .NET SDK in the assistant's working environment, so **the helper has not been compiled or run on the user's Mac yet**. The first run must verify the selected archives mount and that the PAK indexes are readable. The process audit itself is already complete and must not be repeated.
 
 This is inventory work only: no game process attachment, core read, memory modification, injection, or content-version-wide recursive scan. The source list has an explicit rejection guard for the excluded `1.0.0.33-001` token. No full map image has been found yet.
+
+## Map UI inventory: first run diagnosis and Default-key correction — 2026-12-19
+
+User supplied the first full `MapUiResourceInventory.txt` report (generated 2026-12-19 09:24:28 +01:00; repo-root file `MapUiResourceInventory.txt`, blob `fe99193a5ab4baa105ae97af37fc8fe2bd64f531`).
+
+Observed:
+- All 18 selected sources were registered.
+- The eight nonzero-GUID Main World containers mounted successfully and produced 20,307 indexed files.
+- Ten remaining readers (global metadata, UI icon/sprite, three UIJSON PAKs, TableData, Project, LogicRes, Extern) remained unloaded.
+- Those encrypted UI/data readers reported all-zero `EncryptionKeyGuid`; the sole unresolved GUID was `00000000000000000000000000000000`.
+- Text scanning was zero bytes and no UI UE package was loaded. Therefore this run does not show that UI resources or the map background are absent; their encrypted indexes were not mounted.
+
+Root cause: the initial Map UI helper submitted the 342 GUID:key entries only. CUE4Parse `SubmitKeysAsync` selects readers by exact equality between the submitted GUID and `reader.EncryptionKeyGuid`; the 342-key file contains named/nonzero GUID entries, so none can match the zero GUID. The same behavior is visible in the pinned CUE4Parse revision `a7e32148`: `SubmitKeysAsync` filters unloaded readers by submitted GUID before attempting their mount.
+
+The project already has a previously validated separate `DefaultKeyProbe.cs`. It reads 32 bytes from the installed PlayCover `SilverPalaceClient` at VA `0x10A8249F8`, validates them with `IoStoreReader.TestAesKey` against the exact PlayCover `pakchunk0-extern-iosclient.utoc` directory index, then invokes `provider.SubmitKey(new FGuid(0), key)`. An earlier successful run mounted 16 zero-GUID readers and included the exact Extern reader. This is the established Default-key route; do not brute-force the 342 named keys against zero-GUID archives.
+
+Revised `MapUiResourceInventory.cs` now follows that exact validated sequence:
+1. Read the 32-byte value from the installed Mach-O using the same VA-to-file-offset method as `DefaultKeyProbe.cs`.
+2. Clear the temporary raw byte array immediately after converting it to the in-memory `FAesKey` representation; never print or write the key.
+3. Find exactly one registered reader at the full path of the PlayCover Extern UTOC and verify encrypted + zero GUID + directory index.
+4. Require `TestAesKey` to return true for that exact reader.
+5. Call `provider.SubmitKey(new FGuid(0), key)` once, then inventory all mounted/unmounted reader states and the selected files.
+
+Revised source commit: `39a7c2c9bba0d57734498ca48d9a3986e7346bc9`.
+README update commit: `4f1a21fe7f3532a0c2b6554cfb0cfced1c6c1ef0`.
+Project file remains `MapUiResourceInventory.csproj` at commit `0eb36beeb15d4bbde92c65daba80de13de0701bc`.
+
+The revised helper has been fetched back from GitHub and statically checked against CUE4Parse `a7e32148` and the existing DefaultKeyProbe implementation. It has not yet been built or run by the user. The process audit remains complete; do not repeat it. The next output must be checked for Default-key validation PASS, mounted zero-GUID UI readers, and nonzero text scanning before deciding which UI asset packages to load further.
+
