@@ -604,3 +604,33 @@ This was a script bug, not evidence that the executable image or SPMapStatus obj
 - A synthetic Mach-O core with an anonymous executable segment was tested against the corrected locator. One candidate was found and its derived slide was `0x4D0000`, matching the synthetic fixture.
 - This is a synthetic algorithm test only. The corrected helper has not yet been run against the real 11.7 GB core. A container-side `curl` attempt to retrieve the GitHub source for a complete local `py_compile` failed because this environment could not resolve `raw.githubusercontent.com`; do not claim that the updated full file was compiled here.
 - The next user run must re-download the latest `main` version of `ProbeCoreMapStatus.py` and execute it against the same existing core. Do not make a new core and do not repeat the prior AES scan.
+
+## 19. Second pasted core probe output is not verifiably from the corrected script — 2026-12-19
+
+### Raw result preserved
+
+- The second user-pasted output is preserved verbatim as supplied in `archive/reports/probes/SilverPalace_Core_MapStatus_Probe_Rerun_20261219.txt`.
+- Preservation commit: `10e94924c7f316b077f2396337baac21e0b53bc0`.
+- It again reports the same 11,733,532,672-byte core, ARM64 `MH_CORE`, 9,804 load commands, 9,736 file-backed segment records, and `EmbeddedSilverPalaceClientImages=0`.
+- It aborts before deriving the ASLR slide, reading `qword_10D597848`, or scanning UObject instances. The report itself states that there was no core modification or new capture.
+
+### Critical source/output mismatch
+
+The currently committed helper is `archive/source/tools/map_asset_inventory/ProbeCoreMapStatus.py`, blob `17cba81e09ca117d12ce3732334175569776c356`.
+
+That exact source contains two diagnostic markers absent from the complete pasted output:
+
+1. Its introductory report line explicitly says that anonymous core segments are searched for the embedded executable header.
+2. Immediately after the search it emits `ExecutableSegmentHeaderCandidatesInspected=<count>`.
+
+The supplied report contains neither marker. Therefore this output does **not** establish that the currently committed corrected search ran. It is not valid evidence that the corrected locator inspected the executable segment contents and found zero Mach-O header candidates. The report format is consistent with an older or otherwise different local script revision; the cause of the mismatch is not yet known.
+
+### What is established / what is not
+
+- Established: the existing core file and its Mach-O core header still match the previously recorded snapshot; the segment inventory is anonymous; no ASLR slide or runtime UClass pointer was resolved by this run.
+- Not established: whether the corrected executable-segment scan finds any Mach-O magic hits; whether the main-image header is present in the core; whether the SPMapStatus UClass or instances are present.
+- Do not change the scan algorithm again until the exact checked-in helper revision has been verified on the user's Mac. Do not recapture the core, rerun the AES scan, or repeat map extraction.
+
+### Next action
+
+Download the helper from the pinned source commit `2d24c72e710f45803eb843d5ab12ad6c0875e747`, compute its Git blob SHA-1 locally and require the exact expected blob `17cba81e09ca117d12ce3732334175569776c356` before execution. Only then run it against the same `~/sp.multikey.core`. The next report must include `ExecutableSegmentHeaderCandidatesInspected`; use that count and any subsequent failure point to choose the next diagnostic step.
