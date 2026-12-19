@@ -218,7 +218,7 @@ def main():
     add("=" * 104)
     add("Database=%s" % clean(idc.get_root_filename(), 500))
     add("ImageBase=0x%X" % ida_nalt.get_imagebase())
-    add("Read-only apart from report generation and guarded HYP_ function labels. No byte patches, process attachment, live-memory reads, or core scan.")
+    add("Read-only apart from report generation. No IDB function renames, byte patches, process attachment, live-memory reads, or core scan.")
     add("Goal: resolve the provider wrapper vtable methods called at object offsets +0x38 and +0x60, and identify the static initializer argument/source object.")
     add("")
 
