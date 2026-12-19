@@ -311,7 +311,7 @@ The previously downloaded `DefaultKeyProbe.csproj` does not need to change. The 
 
 A successful `Directory-index validation: PASS` confirms the key for that exact encrypted container. To mount it, the probe uses `provider.SubmitKey(new FGuid(0), key)`. Do not replace this with direct `reader.AesKey = key` followed by `provider.Mount()`: CUE4Parse's normal `Mount()` path skips encrypted readers when `CustomEncryption` is null.
 
-The current probe also checks that the exact reader is mounted, looks for package ID `0xB8370B8A4A333DA8`, loads the package, and checks for public export hash `0xB442F028C4D9B907`.
+The current probe checks that the exact reader is mounted, resolves package ID `0xB8370B8A4A333DA8` through `IoStoreReader.PackageIdIndex`, and, for this non-indexed package, falls back to matching its `ExportBundleData` chunk in `TocResource.ChunkIds`. It constructs the corresponding `FIoStoreEntry` using the exact reader and TOC index, passes that `GameFile` to `provider.LoadPackage`, and checks the package export map for public export hash `0xB442F028C4D9B907`. CUE4Parse source signatures for `PackageIdIndex`, `TocResource.ChunkIds`, `FIoChunkId`, `FIoStoreEntry`, and `LoadPackage(GameFile)` were checked against revision `a7e32148`; the revised probe still requires a local build and run.
 
 Run from `~/SilverPalaceMapInventory/chest_probe`:
 
@@ -321,3 +321,6 @@ dotnet run --project DefaultKeyProbe.csproj
 ```
 
 Do not use the older `ChestProbe.csproj` for this isolated check because its historical no-match branch can perform the already completed wide core scan. Do not inspect or process `.33` content; do not create another core dump.
+
+
+`provider.SubmitKey` applies a zero-GUID key to every unloaded VFS reader registered with that GUID in the provider root, not just the target UTOC. The validation output reports the number of readers mounted by that call and the exact target reader's mounted state. In the first successful mount run, 16 zero-GUID readers were mounted and one remained unloaded; the target `pakchunk0-extern-iosclient.utoc` was among those mounted. This is in-memory provider state only.
