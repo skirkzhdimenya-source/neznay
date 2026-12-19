@@ -750,3 +750,9 @@ The report is written to `/tmp/SilverPalace_RootComponent_Transform_Rotation_Pro
 Current structural lead: Actor `K2_GetActorRotation` reads 32 bytes at `RootComponent +0x1F0`; the working XYZ reader reads Translation at `RootComponent +0x210`. Treat the four-double quaternion interpretation as a strong hypothesis until the helper's body and output establish its component order and conversion formula. Do not add a guessed rotation read to the C reader.
 
 The same probe also compares Pawn/RootComponent body rotation with PlayerController `ControlRotation`, `DesiredRotation`, `GetPlayerViewPoint`, and PlayerCameraManager `GetViewRotation`. This is intentional: the overlay should follow the actual direction the player is looking, which can differ from body facing. Run the updated script once; do not run the older rotation follow-up again.
+
+## Confirmed RootComponent rotation source
+
+The user-run IDA probe confirms that Actor `K2_GetActorRotation` reads 32 bytes at `RootComponent+0x1F0` and converts them through a Quaternion-to-Rotator helper. With the current three-double Translation at `+0x210`, the quaternion is stored immediately before it in `x,y,z,w` order. The verified yaw formula is `atan2(2*(w*z+x*y), 1-2*(y*y+z*z))` (radians; convert to degrees).
+
+The reader currently outputs XYZ only; the Swift HUD still draws a temporary synthetic circle. The next implementation step is to add the quaternion/yaw fields to the reader JSON and draw the already-exported `img_map_arrow.png` rotated from the yaw. Camera/view rotation is separately available from PlayerCameraManager; compare it once before assuming body yaw is equivalent to independent camera aim.

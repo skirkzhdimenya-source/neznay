@@ -3,9 +3,9 @@
   "project": "Silver Palace / SilverPalaceClient",
   "image_base": "0x100000000",
   "purpose": "Canonical cumulative recovery registry for IDA function names/comments. Ordinary incremental probes must not embed or reapply this file.",
-  "state": "101 entries were applied and verified in the user's active IDA database by the 2026-12-19 SPMapView layout-record/dispatch trace.",
-  "source_script": "archive/source/tools/map_asset_inventory/chest_probe/ida_spmapview_layout_record_dispatch_trace.py",
-  "source_report": "archive/reports/ida/SilverPalace_SPMapView_Layout_Record_Dispatch_Trace.txt",
+  "state": "107 entries were applied and verified in the user's active IDA database by the 2026-12-19 RootComponent transform/rotation probe.",
+  "source_script": "archive/source/tools/map_asset_inventory/chest_probe/ida_root_component_transform_rotation_probe.py",
+  "source_report": "archive/reports/ida/SilverPalace_RootComponent_Transform_Rotation_Probe.txt",
   "entries": [
     {
       "ea": "0x1073FA658",
@@ -612,6 +612,42 @@
       "name": "HYP_LayoutUpdate_UpsertFloatRecord",
       "confidence": "HYPOTHESIS",
       "evidence": "Maintains a variable-length array of 48-byte records keyed by a pointer plus byte/dword discriminators; updates four float fields and invokes 0x1041E5AA0 when the tuple changes. Concrete widget property semantics and dispatch behavior remain unresolved."
+    },
+    {
+      "ea": "0x103A6E580",
+      "name": "Actor_ExecK2_GetActorRotation",
+      "confidence": "CONFIRMED",
+      "evidence": "The Actor reflected method table at 0x10BA6C388 contains the exact K2_GetActorRotation name pointer followed by this function pointer. The body reads Actor.RootComponent at Actor+0x1A0, loads 32 bytes from RootComponent+0x1F0, calls the quaternion-to-Rotator helper at 0x1010A9CBC, and writes a three-double rotation result."
+    },
+    {
+      "ea": "0x103A1B25C",
+      "name": "SceneComponent_ExecK2_GetComponentRotation",
+      "confidence": "CONFIRMED",
+      "evidence": "The SceneComponent reflected method table at 0x10BA2DEE0 contains the exact K2_GetComponentRotation name pointer followed by this function pointer. This is the registered exec adapter for that reflected method."
+    },
+    {
+      "ea": "0x103E4FB1C",
+      "name": "PlayerController_ExecGetControlRotation",
+      "confidence": "CONFIRMED",
+      "evidence": "The PlayerController method table at 0x10BB46820 contains the exact GetControlRotation name pointer followed by this function pointer. Its body invokes the PlayerController virtual method at vtable byte offset +0x780 and writes a three-double Rotator result."
+    },
+    {
+      "ea": "0x103E4FBA0",
+      "name": "PlayerController_ExecGetDesiredRotation",
+      "confidence": "CONFIRMED",
+      "evidence": "The PlayerController method table at 0x10BB46820 contains the exact GetDesiredRotation name pointer followed by this function pointer. This is the registered exec adapter for that reflected method; its body invokes the PlayerController virtual method at vtable byte offset +0x7C0."
+    },
+    {
+      "ea": "0x103E4FC24",
+      "name": "PlayerController_ExecGetPlayerViewPoint",
+      "confidence": "CONFIRMED",
+      "evidence": "The PlayerController method table at 0x10BB46820 contains the exact GetPlayerViewPoint name pointer followed by this function pointer. Its body prepares two output buffers and dispatches through the PlayerController vtable at byte offset +0x818."
+    },
+    {
+      "ea": "0x103727E48",
+      "name": "PlayerCameraManager_ExecGetViewRotation",
+      "confidence": "CONFIRMED",
+      "evidence": "The PlayerCameraManager method table at 0x10B87B5A0 contains the exact GetViewRotation name pointer followed by this function pointer. Its body reads the camera-manager cache chain at +0x1B0, then +0x340, and copies a three-double view rotation from +0xDE0."
     }
   ]
 }

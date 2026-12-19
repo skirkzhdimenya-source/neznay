@@ -1251,3 +1251,60 @@ The next launcher should own the reader's lifetime rather than merely start a de
 7. Confirm no other process with a similar name or another JSON path is affected.
 
 No lifecycle code has been changed in this commit; this records the concrete implementation and tests for the next HUD version.
+
+## 36. Rotation math and six verified IDA names — 2026-12-19
+
+### User-run IDA result
+
+The user executed `ida_root_component_transform_rotation_probe.py` in the persistent `SilverPalaceClient` database. The script reported six `RENAMED`, zero already-correct, zero skipped/collisions, and zero comment errors:
+
+- `0x103A6E580` — `Actor_ExecK2_GetActorRotation`
+- `0x103A1B25C` — `SceneComponent_ExecK2_GetComponentRotation`
+- `0x103E4FB1C` — `PlayerController_ExecGetControlRotation`
+- `0x103E4FBA0` — `PlayerController_ExecGetDesiredRotation`
+- `0x103E4FC24` — `PlayerController_ExecGetPlayerViewPoint`
+- `0x103727E48` — `PlayerCameraManager_ExecGetViewRotation`
+
+These six applied entries are appended to the cumulative recovery manifest. No historical names were re-applied.
+
+### Quaternion layout and yaw formula derived from the helper body
+
+`Actor_ExecK2_GetActorRotation` uses RootComponent at `Actor+0x1A0`, reads the transform's 32-byte rotation block at `RootComponent+0x1F0`, and calls `0x1010A9CBC`. The current reader already reads the three-double Translation at `RootComponent+0x210`.
+
+The callsite loads the 32-byte rotation block in four consecutive doubles. In `0x1010A9CBC`, the helper reads:
+- `a1[0]` and `a1[1]` from the first 16 bytes;
+- `a1[2]` and `a1[3]` from the next 16 bytes.
+
+Its arithmetic identifies the quaternion ordering as `x, y, z, w` and computes the yaw terms:
+- numerator: `2 * (w*z + x*y)`;
+- denominator: `1 - 2 * (y*y + z*z)`.
+
+Thus the native yaw is `atan2(2*(w*z+x*y), 1-2*(y*y+z*z))`, converted from radians to degrees by the helper. The same terms are the horizontal components of the transform's forward vector:
+- `forwardX = 1 - 2*(y*y + z*z)`;
+- `forwardY = 2*(x*y + w*z)`.
+
+This gives a direct, read-only reader calculation. It does not call code inside the game and does not write to game memory. The C reader still needs the rotation read and JSON field; Swift still needs to draw the exported arrow image rotated from that field.
+
+### Independent Forward Vector implementation
+
+The registered Actor `GetActorForwardVector` adapter at `0x103A69970` reads RootComponent from `Actor+0x1A0` and calls `0x103DBB0D0`. That helper reads the same quaternion block from `[RootComponent+0x1F0]` and performs quaternion-based vector math. This independently corroborates the quaternion source and the horizontal forward-vector formula.
+
+### Camera/view rotation remains a separate decision
+
+The report confirms that body facing and camera/view rotation have separate native sources:
+- PlayerController `GetControlRotation` wrapper calls the virtual slot at `+0x780`.
+- `GetDesiredRotation` calls virtual slot `+0x7C0`.
+- `GetPlayerViewPoint` calls virtual slot `+0x818`.
+- PlayerCameraManager `GetViewRotation` reads a cache pointer through object offsets `+0x1B0` and `+0x340`, then copies a 3-double Rotator from `+0xDE0`.
+
+The existing C reader already has the PlayerController pointer in its traversal, but it does not yet resolve the camera-manager pointer or camera cache. Do not assume body yaw and camera look yaw are identical. The direct RootComponent quaternion path is enough to implement body-facing first; only add the camera path if an in-game visual comparison shows the requested arrow must follow independent camera aiming.
+
+### Current implementation status
+
+- Existing world position read and map transform are working.
+- Original `img_map_arrow` is exported successfully as a 96×96 PNG; the focused exporter reported 12/12 successful PNG exports and no package-load errors.
+- Reader still writes XYZ only; no yaw/forward field yet.
+- Swift still draws the temporary synthetic circle/cross; it does not load or rotate `img_map_arrow.png`.
+- Reader/HUD lifecycle is still detached and not yet integrated with the documented supervised stop-helper design.
+
+Next implementation sequence: add a validated quaternion/yaw read to the existing C reader and JSON; load the exact exported arrow PNG in Swift and rotate it using yaw; test north/east/west turns against the live game to determine sprite base heading and sign. Compare the arrow to camera aim once, to decide whether RootComponent yaw matches the desired in-game behavior. Do not rebuild/re-export the map or rerun the completed IDA rotation probe.
