@@ -1,5 +1,9 @@
 # Silver Palace IoStore AES-256 keys
 # Format: EncryptionKeyGuid = AES-256 hex
+# Default AES-256 key (zero GUID), extracted from the installed client.
+# Validated against pakchunk0-extern-iosclient.utoc directory index; shared with zero-GUID UI sprite container.
+00000000000000000000000000000000 = 3389B9E5E78537D4E1F2A5955DDB390DE62A20AF5AED733E52B1FC7C93E2F6BA
+
 # Each comment identifies the container associated with the GUID.
 # Original key set
 
