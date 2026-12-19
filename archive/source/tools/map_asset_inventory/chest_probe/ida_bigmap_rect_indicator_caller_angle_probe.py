@@ -4,6 +4,7 @@ import traceback
 
 import ida_funcs
 import ida_nalt
+import ida_name
 import ida_segment
 import idautils
 import idc
@@ -26,6 +27,13 @@ MAX_CALLERS = 80
 MAX_CALLEES = 100
 MAX_STRING_HITS = 80
 MAX_STRING_XREFS = 24
+COMMENT_MARKER = "[SPMAP-RE-NAME]"
+NAME_DELTA = (
+    0x100FAE7B4,
+    "HYP_CalcRectIndicator_ComputeAngleRadians",
+    "HYPOTHESIS",
+    "Called by USPMapSystem_CalcRectIndicator at 0x1073FB0D8; its returned scalar is multiplied by 57.296 and written to the TargetAngle output. This supports a radians-valued edge-angle helper. The exact formula, input axes, sign, and zero reference remain unverified."
+)
 
 STRING_RE = re.compile(
     r"(CalcRectIndicator|RectLengthRatio|RectWidthRatio|BigMap|Big_Map|"
@@ -86,6 +94,90 @@ def segment_name(ea):
     except Exception:
         return "SEGMENT_ERROR"
 
+
+
+def generic_name(name):
+    if not name:
+        return True
+    prefixes = ("sub_", "nullsub_", "loc_", "unk_", "byte_", "word_", "dword_", "qword_", "off_", "unk", "FUN_")
+    return name.startswith(prefixes)
+
+
+def apply_name_delta():
+    ea, desired, confidence, evidence = NAME_DELTA
+    add("")
+    add("=" * 124)
+    add("INCREMENTAL IDA NAME/COMMENT DELTA")
+    add("TARGET=0x%X | DESIRED=%s | CONFIDENCE=%s" % (ea, desired, confidence))
+    counts = {
+        "RENAMED": 0,
+        "ALREADY_CORRECT": 0,
+        "SKIP_NON_GENERIC_EXISTING_NAME": 0,
+        "SKIP_NOT_FUNCTION": 0,
+        "NAME_COLLISION_OR_ERROR": 0,
+        "COMMENT_ERRORS": 0,
+        "VERIFIED": 0
+    }
+
+    f = ida_funcs.get_func(ea)
+    if f is None or f.start_ea != ea:
+        counts["SKIP_NOT_FUNCTION"] += 1
+        add("SKIP_NOT_FUNCTION 0x%X" % ea)
+        add("NAME_DELTA_COUNTS " + repr(counts))
+        return counts
+
+    current = idc.get_name(ea) or ""
+    old_comment = ida_funcs.get_func_cmt(f, 0) or ""
+    owned_hypothesis = current.startswith("HYP_") and COMMENT_MARKER in old_comment
+
+    if current == desired:
+        status = "ALREADY_CORRECT"
+        counts[status] += 1
+    elif generic_name(current) or owned_hypothesis:
+        try:
+            ok = ida_name.set_name(ea, desired, ida_name.SN_CHECK)
+        except Exception as exc:
+            ok = False
+            add("SET_NAME_EXCEPTION=" + clean(exc, 700))
+        if ok:
+            status = "RENAMED"
+            counts[status] += 1
+        else:
+            status = "NAME_COLLISION_OR_ERROR"
+            counts[status] += 1
+    else:
+        status = "SKIP_NON_GENERIC_EXISTING_NAME"
+        counts[status] += 1
+
+    final_name = idc.get_name(ea) or ""
+    if final_name == desired:
+        old_comment = ida_funcs.get_func_cmt(f, 0) or ""
+        if COMMENT_MARKER in old_comment:
+            old_comment = old_comment.split(COMMENT_MARKER, 1)[0].rstrip()
+        block = "%s %s\\nEvidence: %s" % (COMMENT_MARKER, confidence, evidence)
+        new_comment = (old_comment + "\\n\\n" + block).strip() if old_comment else block
+        try:
+            comment_ok = ida_funcs.set_func_cmt(f, new_comment, 0)
+        except Exception as exc:
+            comment_ok = False
+            add("COMMENT_WRITE_EXCEPTION=" + clean(exc, 700))
+        if not comment_ok:
+            counts["COMMENT_ERRORS"] += 1
+    else:
+        add("COMMENT_NOT_WRITTEN: desired name was not applied; existing name preserved.")
+
+    final_name = idc.get_name(ea) or ""
+    final_comment = ida_funcs.get_func_cmt(f, 0) or ""
+    if final_name == desired and COMMENT_MARKER in final_comment and evidence in final_comment:
+        counts["VERIFIED"] += 1
+        add("VERIFIED_NAME_AND_COMMENT 0x%X | %s" % (ea, final_name))
+    else:
+        add("VERIFY_FAILED 0x%X | FINAL_NAME=%s | HAS_MARKER=%s" % (
+            ea, final_name, COMMENT_MARKER in final_comment
+        ))
+    add("STATUS=%s | EVIDENCE=%s" % (status, evidence))
+    add("NAME_DELTA_COUNTS " + repr(counts))
+    return counts
 
 def dump_call_context(call_ea, owner_start, radius=12):
     try:
@@ -237,8 +329,8 @@ def main():
     add("Database=" + clean(ida_nalt.get_root_filename(), 500))
     imagebase = ida_nalt.get_imagebase()
     add("ImageBase=0x%X" % imagebase)
-    add("READ_ONLY: no IDA renames/comments, patches, IDB writes, process attachment, live-memory reads, core scans, or game writes.")
-    add("Existing persistent IDA names/comments are read and preserved; no historical rename manifest is replayed.")
+    add("IDB_METADATA_ONLY: one evidence-supported HYP_ name/comment delta is attempted; no code patches, process attachment, live-memory reads, core scans, or game writes.")
+    add("Existing persistent IDA names/comments are read and preserved; only NAME_DELTA for 0x100FAE7B4 is considered. No historical rename manifest is replayed.")
     add("Question A: exact register/stack argument setup at the only direct call to USPMapSystem_CalcRectIndicator.")
     add("Question B: exact operation, inputs, output axis convention, and sign of the angle helper at 0x100FAE7B4.")
     add("Question C: how native CalcRectIndicator consumes the helper result and returns TargetAngle.")
@@ -246,7 +338,8 @@ def main():
         add("ABORT: expected imagebase 0x%X, found 0x%X" % (EXPECTED_IMAGEBASE, imagebase))
         return
 
-    for ea, label in TARGETS:
+    apply_name_delta()
+\n    for ea, label in TARGETS:
         dump_function(ea, label, dump_callers=(ea != 0x100FAE7B4))
 
     add("")
