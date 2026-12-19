@@ -1805,3 +1805,24 @@ Run the new script in the existing SilverPalaceClient IDA database through File 
 ### Report archive note
 - The probe result was archived at `archive/reports/ida/SilverPalace_BigMap_RectIndicator_Caller_Angle_Probe.txt`.
 - The repository transcript is an assistant transcription of the pasted output and has not been mechanically compared byte-for-byte with the user's original paste. Use the user's chat paste as authoritative where an exact textual discrepancy matters.
+
+
+## 54. Focused BigMap Lua UpdatePointer decompile probe prepared — 2026-12-19
+
+### Script
+- Path: `archive/source/tools/map_asset_inventory/chest_probe/bigmap_updatepointer_lua_probe.py`
+- Commit: `4cbc9d59660f80066fb6a531a44e373bea890eed`
+- Blob: `ca6021e2267962406af7ee700dc3a64dc8e72f53`
+- The script is for macOS Terminal, not IDA. It is not yet run on the user's Mac.
+- The script downloads the already committed `archive/evidence/map_lua_priority.zip` at immutable repository commit `7b16588c67db7ec1efde43b91cdb93490939f145`, validates the archive's Git blob SHA-1, and extracts only `c_UMG_BigMap_Main.luac` using Python's standard `zipfile`.
+- It validates the Lua 5.4 chunk signature, downloads the cross-platform `unluac-1.3.0.jar` release, verifies the published SHA-256 digest, and uses Java to produce both source-decompiled Lua (with source annotations) and bytecode disassembly.
+- It does not use a custom ZIP parser, custom DEFLATE implementation, game process, live-memory access, binary patching, or IDA database writes.
+- It saves the complete Lua and disassembly outputs under `/tmp/SilverPalace_BigMap_UpdatePointer_Lua_Probe/`, creates a focused report with excerpts surrounding `UpdatePointer`, `CalcRectIndicator`, `Panel_Arrow`, `Panel_Track`, `TargetAngle`, visibility and render-angle setters, and copies that report to the macOS clipboard.
+- Required local prerequisite: Java 8 or newer on PATH. If unavailable, the script reports that explicitly and exits; it does not install software automatically.
+
+### Next step
+Run the script once from Terminal using the one-line download-and-run command supplied in chat. Then paste the report copied to the clipboard. Use the decompiled body and instruction listing to identify the exact BigMap branches and the function-prototype relationship around `UpdatePointer` / `CalcRectIndicator`. Do not repeat the native rectangle math, re-export the PAK, or use MiniMap-only behavior as a substitute.
+
+### Verification boundary
+- GitHub read-back confirms the script contents and pinned archive/decompiler digests.
+- The script has not been run on the user's Mac, so no Lua function body, visibility branch, sprite selection, or angle application is claimed as confirmed yet.
