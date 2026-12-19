@@ -139,7 +139,7 @@ var mountedPaths = new HashSet<string>(
     mountedReaders.Select(reader => NormalizePath(reader.Path)),
     StringComparer.OrdinalIgnoreCase);
 
-var outputReportPath = Path.Combine(outputRoot, "MapWorldAssetsExport_Report.txt");
+var outputReportPath = Path.Combine(outputRoot, "MapWidgetBlueprintExport_Report.txt");
 var report = new StringBuilder();
 var targetFiles = new List<(string Source, GameFile File)>();
 var targetPackagePattern = new Regex(
@@ -365,7 +365,7 @@ Add(report, "END OF TARGETED MAP WORLD ASSET EXPORT");
 
 File.WriteAllText(outputReportPath, report.ToString(), new UTF8Encoding(false));
 
-Console.WriteLine("Targeted map-world asset export complete.");
+Console.WriteLine("Map widget Blueprint export complete.");
 Console.WriteLine("Default key validation: " + (defaultKeyValidated ? "PASS" : "FAIL"));
 Console.WriteLine("Mounted VFS: " + mountedReaders.Length);
 Console.WriteLine("Indexed files: " + provider.Files.Count);
