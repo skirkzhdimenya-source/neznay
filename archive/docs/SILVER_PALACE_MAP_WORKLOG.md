@@ -1639,3 +1639,41 @@ Launcher commit: `d59cb771ffb37454d24fbcd55e30a4e59003bb53`.
 
 - Source and launcher changes are committed and must be read back with full tree/root/j.txt checks.
 - AppKit runtime has not been run on the Mac. The expected behavior is: the map starts in a compact aspect-fit window; dragging the bottom resize edge upward reduces window height independently of width; the image scales to fit the smaller map area; the footer stays visible.
+
+## 49. Correct vertical resize constraints and titlebar content guide — 2026-12-19
+
+### User feedback preserved
+
+Exact feedback is saved at:
+`archive/reports/probes/SilverPalaceHUD_Vertical_Resize_Second_Correction_Feedback_20261219.txt`.
+The preceding screenshot shows a very tall HUD with a compact map rendered in the lower part and a large empty area above. User reiterated that the window cannot be reduced vertically and rejected further speculative diagnosis.
+
+### Further diagnosis
+
+The prior attempted correction removed the map's width-derived height constraint, but it retained two weak points:
+- It computed titlebar padding manually from `panel.frame.height - panel.contentLayoutRect.maxY` once during window construction instead of anchoring to AppKit's live `contentLayoutGuide`.
+- It only changed `minSize`. AppKit exposes a separate `contentMinSize`, and Apple's documentation states that `contentMinSize` takes precedence over `minSize`. No explicit content minimum had been set.
+
+References:
+- Apple NSWindow.contentMinSize: https://developer.apple.com/documentation/appkit/nswindow/contentminsize — content minimum is enforced during user resizing and has precedence over minSize.
+- Apple NSWindow.contentLayoutRect: https://developer.apple.com/documentation/appkit/nswindow/contentlayoutrect — the unobscured content region in window coordinates.
+- Apple NSWindow.StyleMask.fullSizeContentView: https://developer.apple.com/documentation/appkit/nswindow/stylemask-swift.struct/fullsizecontentview — full-size content extends under titlebar; use contentLayoutRect/contentLayoutGuide for proper layout.
+
+### Change
+
+Updated `archive/source/hud/SilverPalaceHUD.swift`:
+- Map's top edge is now anchored to `panel.contentLayoutGuide.topAnchor` rather than a manually calculated one-time inset. This is AppKit's own guide for the area not covered by the titlebar/toolbar.
+- Set both `panel.minSize = 360×200` (frame size) and `panel.contentMinSize = 360×160` (content-view size). This explicitly permits a short vertical content area, instead of relying on minSize alone.
+- Map remains pinned directly above the footer; footer remains pinned to the bottom.
+- No width-to-height map constraint was reintroduced. No custom titlebar or improvised off-screen arrow is present.
+
+### Launcher
+
+Launcher commit: `e191e1f6528191ee6fd2d6418e754d8b6b85e135`.
+- Launcher pins to immutable Swift source revision `d4c11d741438a828341aa516e5a4897870c07fae`.
+- It checks the explicit content minimum, contentLayoutGuide top anchor, direct map/footer anchors and rejects the old manual titlebarInset.
+
+### Verification boundary
+
+- Source and launcher changes are committed. Raw feedback is preserved. Final read-back and full tree/root/j.txt verification must complete before calling this done.
+- AppKit runtime is not available in this session. This change addresses the actual `contentMinSize` precedence and uses the documented contentLayoutGuide, but the Mac build and vertical drag-resize must still be exercised before claiming success.
