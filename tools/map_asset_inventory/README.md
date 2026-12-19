@@ -396,7 +396,7 @@ The user has now built and run this provider configuration successfully. The lat
 
 The screen-open process audit has already been completed. Do **not** repeat it. In the 2026-12-19 08:53:04 +0100, 30-second trace (report committed as repository-root `j.txt` at commit `4a451c7eecf3e9c417e468788fa0d9da726fb6fa`), the user opened the in-game world map and the process generated `RdData[A]` reads from the UIJSON, load-UI sprite/icon, TableData, logicres and extern containers listed below. The next step is to inventory those exact resources, not to collect another process trace.
 
-After the diagnostic proves the expected HLOD exports are available, the same command without `--package-diagnostic` can export PNG candidates to `~/SilverPalaceMapInventory/map_image_probe/hlod_textures`. Inspect the images before treating them as parts of the full in-game map; no stitched or complete map image has yet been confirmed.
+The user has already inspected the resulting HLOD PNGs: they are individual surface/material textures, not the in-game map background. Do not rerun the exporter without `--package-diagnostic` or stitch these images by their X/Y suffixes.
 
 ## Targeted Map UI resource inventory
 
@@ -423,10 +423,10 @@ The same trace also recorded 16 data reads from four Main World split UCAS files
 ### New inventory helper
 
 Added:
-- `tools/map_asset_inventory/chest_probe/MapUiResourceInventory.cs`, source commit `922c0a476fa6124bd9bb2341282dabac43414662`;
+- `tools/map_asset_inventory/chest_probe/MapUiResourceInventory.cs`, source commit `51e7596a1dd943a0757a3eed1463bf14914075c2`;
 - `tools/map_asset_inventory/chest_probe/MapUiResourceInventory.csproj`, project commit `0eb36beeb15d4bbde92c65daba80de13de0701bc`.
 
-The helper registers the exact 17 sources from the trace/inventory: all eight Main World map UTOCs, the `loaduiicon` and `loaduisprites` UTOCs, the three UIJSON PAKs, the TableData PAK, the PlayCover Project PAK, and the PlayCover LogicRes and Extern UTOCs. It checks each required file and each UTOC's sibling UCAS before registration. It reads the existing 342-entry AES map but never prints key bytes; unresolved AES GUIDs are reported by GUID only.
+The helper registers the exact 18 sources from the trace/inventory, with PlayCover `global.utoc` first: all eight Main World map UTOCs, the `loaduiicon` and `loaduisprites` UTOCs, the three UIJSON PAKs, the TableData PAK, the PlayCover Project PAK, and the PlayCover LogicRes and Extern UTOCs. It checks each required file and each UTOC's sibling UCAS before registration. It reads the existing 342-entry AES map but never prints key bytes; unresolved AES GUIDs are reported by GUID only.
 
 The report includes:
 - registration/mount status, encryption GUID and file count for each source;
@@ -448,7 +448,7 @@ set -euo pipefail
 cd ~/SilverPalaceMapInventory/chest_probe
 
 curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/0eb36beeb15d4bbde92c65daba80de13de0701bc/tools/map_asset_inventory/chest_probe/MapUiResourceInventory.csproj" -o MapUiResourceInventory.csproj
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/922c0a476fa6124bd9bb2341282dabac43414662/tools/map_asset_inventory/chest_probe/MapUiResourceInventory.cs" -o MapUiResourceInventory.cs
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/51e7596a1dd943a0757a3eed1463bf14914075c2/tools/map_asset_inventory/chest_probe/MapUiResourceInventory.cs" -o MapUiResourceInventory.cs
 
 dotnet run -v:q --project MapUiResourceInventory.csproj
 ```
