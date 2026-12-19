@@ -694,3 +694,8 @@ User-run output after the `SubmitKey` correction:
 - The first post-mount lookup searched `reader.Files.Values` for the package-ID hex string and returned zero matches. This does not invalidate the key or mount: the target package is represented as a non-indexed IoStore chunk (`NonIndexed/0xB8370B8A4A333DA8.uasset`), not necessarily as a Directory Index path.
 
 The follow-up probe now checks the exact reader's `PackageIdIndex` by `FPackageId.id`, then falls back to its public `TocResource.ChunkIds` array for the matching base-realm `ExportBundleData` chunk. It constructs `FIoStoreEntry(reader, tocIndex)` and passes it to `provider.LoadPackage(GameFile)`, then checks `ImportedPublicExportHash = 0xB442F028C4D9B907`. These API signatures were checked against the exact CUE4Parse source revision `a7e32148`; the revised probe commit has been fetched back and source-checked, but it has not yet been built or run locally. Do not mark the chest mesh package as loaded until the next user-run output confirms it.
+
+
+### Follow-up: compile correction for non-indexed IoStore package lookup
+
+The user's next local build reported two C# errors in the new fallback lookup: `GAME_UE5_0` was referenced as an unqualified identifier, and the local name `match` was redeclared within the enclosing scope. Both were corrected in commit `e6b8f128dc10419456260d95195c6a1e29fd4ea0`: the enum member is now `EGame.GAME_UE5_0`, and the selected tuple is named `selectedChunkMatch`. The enum declaration and member were checked in CUE4Parse revision `a7e32148`; the updated source was fetched back from the new commit and checked for both fixes. This is a source-level verification only; the user must rebuild locally before the next stage can be considered tested.
