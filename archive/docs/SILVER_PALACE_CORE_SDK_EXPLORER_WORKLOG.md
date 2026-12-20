@@ -2957,8 +2957,8 @@ CP26 now provides a stable identity for the executable currently loaded in IDA:
 
 - This work returns to the primary Core SDK Explorer objective: build an offline read-only Reflection catalog from the already existing `~/sp.multikey.core` and committed UObject registry. The adjacent CP27 IDA-only trace of `sub_101071CF0` is deferred; it is not a prerequisite for the first catalog.
 - Added `archive/source/tools/core_sdk_explorer/reflection_catalog_export_probe.py`.
-- Final source commit: `9bf85145de69aa82564c8f65b9ea93ac181da355`.
-- Final source blob: `5658d29bcdfbd51276e40dbfa98c1bf421a397ee`; readback length 18,693 characters / 463 lines.
+- Final source commit: `de451173650e94c897408908f097c8f8c69d209a`.
+- Final source blob: `621d67c00b2fc8f71f88d49b3fb093c4f9434acf`; readback length 18,919 characters / 465 lines.
 - Parent dependency snapshot: `a96603482a4e0d2cab67befd72e5a72b3e0e4429`. The probe imports the existing validated read-only stack:
   - CP1 `core_address_space_probe.py`: `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`
   - CP3 `guobjectarray_discovery_probe.py`: `4bb17b8beb7ac35745a1a78aff1e6d4628077838`
@@ -2973,15 +2973,15 @@ CP26 now provides a stable identity for the executable currently loaded in IDA:
 
 - Intended output: gzip JSONL `/tmp/SilverPalace_Reflection_Catalog_Preliminary_<tag>.jsonl.gz` and text report `/tmp/SilverPalace_Reflection_Catalog_Preliminary_<tag>.txt`.
 - Preliminary target population from the validated dataset: 8,576 UCLASS + 8,956 USCRIPTSTRUCT + 23,141 UFUNCTION = 40,673 type records, plus the 132,274 already traversed ChildProperties FField records; expected total 172,947 JSONL rows if all rows are readable.
-- Type records contain registry index, object/class/Outer metadata and Outer path, direct SuperStruct reference, ChildProperties head and a bounded Next-chain listing, raw 0x120-byte type header, and explicitly raw candidate header qwords/dwords. ChildProperties rows represent each object's direct recorded head/Next chain; inheritance flattening is not claimed here.
-- Field records contain FName entry ID/raw number, FieldClass, tagged Owner, Next, raw FField flags, raw 0x60-byte extension, all decoded scalar candidates, raw pointer slots and the currently known target classifications for link, registry-reference and nested-FField candidates.
-- The script does not name +0x30 ElementSize, +0x38 PropertyFlags, +0x44 Offset_Internal, owner +0x58 PropertiesSize, owner +0x5C alignment or any of +0x48/+0x50/+0x58/+0x60 link members as confirmed layout fields. It preserves those as candidate/raw data. Two type-header offsets are emitted under neutral raw names, not as asserted UFunction/CDO semantics.
+- Type records contain registry index, object/class/Outer metadata and Outer path, direct SuperStruct reference, ChildProperties head and a bounded Next-chain listing, raw 0x60-byte type-header read window, and explicitly raw candidate header qwords/dwords. ChildProperties rows represent each object's direct recorded head/Next chain; inheritance flattening is not claimed here.
+- Field records contain FName entry ID/raw number, FieldClass, tagged Owner, Next, raw FField flags, a 0x60-byte extension read window, all decoded scalar candidates, raw pointer slots and target classifications when a pointer matches a known ChildProperties FField or a UObject registry entry. The extension's enclosing allocation extent is not independently validated; bytes are retained as a raw candidate window. Nested container FFields outside the ChildProperties set remain pointer candidates in CP27 and are not yet emitted as separate field rows.
+- The script does not name +0x30 ElementSize, +0x38 PropertyFlags, +0x44 Offset_Internal, owner +0x58 PropertiesSize, owner +0x5C alignment or any of +0x48/+0x50/+0x58/+0x60 link members as confirmed layout fields. It preserves those as candidate/raw data. The +0x28 type-header qword is emitted under a neutral raw name; no UFunction Next or other member meaning is asserted.
 - UFunction parameter direction/return/out flags and Func pointer native/exec-thunk/Blueprint interpreter classification are not decoded by this initial exporter.
 - It reopens the gzip JSONL and validates line endings, record type, sequential catalog_record_index and type/field totals. COMPLETE additionally requires exact coverage of all 40,673 expected UCLASS/USCRIPTSTRUCT/UFUNCTION records and 132,274 expected FFields, with no partial type rows or field/type read failures; otherwise it emits PARTIAL. The exporter itself always reports `FPropertyLayoutValidated=NO`.
 
 ### Validation and execution status
 
-- GitHub readback confirms source blob `5658d29bcdfbd51276e40dbfa98c1bf421a397ee`; targeted source inspections confirm raw candidate labels, CP19 slots, and CP18 extension decoding agree.
+- GitHub readback confirms source blob `621d67c00b2fc8f71f88d49b3fb093c4f9434acf`; targeted source inspections confirm raw candidate labels, CP19 slots, and CP18 extension decoding agree.
 - Assistant did not execute CP27 in a Mac environment and did not open the user's 11.7-GB core. Python syntax compilation, self-tests and actual core export remain **NOT RUN**.
 - **Status: PREPARED_NOT_RUN.** The next user action is one Terminal wrapper that downloads all eight exact immutable source files, verifies each Git blob, runs `py_compile` and the CP27 synthetic self-tests, executes the export, and automatically archives the full report, full terminal log and gzip JSONL to canonical GitHub paths. It must keep probe exit and archive/readback status distinct and verify root layout, unchanged `j.txt`, and non-truncated recursive tree.
 - Do not call the SDK export complete, do not claim a gzip artifact exists yet, and do not change `FPropertyLayoutValidated=NO` until the user supplies a successful run report.
