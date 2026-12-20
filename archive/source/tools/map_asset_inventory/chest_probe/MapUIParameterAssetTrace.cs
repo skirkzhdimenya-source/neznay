@@ -45,9 +45,6 @@ var keys = Regex.Matches(
 if (keys.Length != 342 || keys.Select(key => key.Guid).Distinct(StringComparer.OrdinalIgnoreCase).Count() != 342)
     throw new InvalidDataException("Expected 342 unique AES GUID mappings; found " + keys.Length + ".");
 
-var bigMapPointerSlotsOnly = args.Any(argument =>
-    argument.Equals("--bigmap-pointer-slots-only", StringComparison.OrdinalIgnoreCase));
-
 var sources = new List<ArchiveSource>();
 if (bigMapPointerSlotsOnly)
 {
