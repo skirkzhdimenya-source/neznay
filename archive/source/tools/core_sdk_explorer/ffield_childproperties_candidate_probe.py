@@ -350,7 +350,12 @@ def inspect_heads(space, objects, heads, blocks, current_block, current_cursor):
         samples = []
         for item in valid_by_category[category]:
             record = field_records.get(item["head_va"])
-            if record and record["next"] and pointer_status(space, record["next"]) == "FILE_BACKED":
+            if (
+                record
+                and record["source"]["source_va"] == item["source_va"]
+                and record["next"]
+                and pointer_status(space, record["next"]) == "FILE_BACKED"
+            ):
                 samples.append((item, record))
             if len(samples) >= MAX_CHAIN_SAMPLES_PER_CATEGORY:
                 break
@@ -470,8 +475,8 @@ def inspect_class_metadata(space, objects, groups):
                 function_next_anomalies.append((node, target))
 
     REPORT.extend(["", "SUPPLEMENTAL CLASSWITHIN DISTRIBUTION"])
-    REPORT.append("CLASSWITHIN_NAME_HISTOGRAM=" + format_histogram(within_names, 40))
-    REPORT.append("CLASSWITHIN_TYPE_HISTOGRAM=" + format_histogram(within_types, 20))
+    REPORT.append("CLASSWITHIN_NAME_HISTOGRAM=" + format_histogram(within_names, max(1, len(within_names))))
+    REPORT.append("CLASSWITHIN_TYPE_HISTOGRAM=" + format_histogram(within_types, max(1, len(within_types))))
     REPORT.append("CLASSWITHIN_UNRESOLVED=" + str(dict(within_unresolved)))
     REPORT.extend(["", "CORRECTED CLASSDEFAULTOBJECT OUTER CHECK"])
     for key, value in sorted(cdo_counts.items()):
