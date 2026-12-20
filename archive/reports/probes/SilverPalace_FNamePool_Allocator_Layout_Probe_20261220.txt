@@ -1,0 +1,384 @@
+SILVER PALACE FNAMEPOOL ALLOCATOR LAYOUT PROBE
+==============================================
+Purpose: CP2 hypothesis test; inspect allocator-shaped substructure and bounded name-entry samples.
+No bulk scan, no FName index decoding, no assumed block capacity or block size.
+Mode: existing core, read-only mmap; no process attach or game access.
+
+Core=/Users/denisrazuvaev/sp.multikey.core
+CoreBytes=11733532672
+NameRegistryVA=0x10D6BDE00
+AllocatorCandidateVA=0x10D6BDEC0
+MachMagic=0xFEEDFACF
+CPUType=0x100000C
+FileType=4 (MH_CORE)
+SegmentCommands=9736
+
+ALLOCATOR_HEADER_STATUS=READABLE
+AllocatorHeaderHex=00 00 00 00 4b 4c 57 52 ae 00 00 00 48 93 00 00 10 00 06 8d 07 00 00 00 10 c0 24 8d 07 00 00 00
+LockSizedQword=0x52574C4B00000000
+CurrentBlockCandidate=0xAE (174)
+CurrentByteCursorCandidate=0x9348 (37704)
+BlocksPointerTableCandidateVA=0x10D6BDED0
+PointerSlotsToInspect=175 range=0..174
+
+BLOCK_SLOT index=0 slotVA=0x10D6BDED0 pointer=0x000000078D060010 target=FILE_BACKED segment=9361 vm=[0x78D000000,0x78D400000) fileoff=0x253EC8000
+BLOCK_SLOT index=1 slotVA=0x10D6BDED8 pointer=0x000000078D24C010 target=FILE_BACKED segment=9361 vm=[0x78D000000,0x78D400000) fileoff=0x253EC8000
+BLOCK_SLOT index=2 slotVA=0x10D6BDEE0 pointer=0x000000078D30C010 target=FILE_BACKED segment=9361 vm=[0x78D000000,0x78D400000) fileoff=0x253EC8000
+BLOCK_SLOT index=3 slotVA=0x10D6BDEE8 pointer=0x000000078F064010 target=FILE_BACKED segment=9369 vm=[0x78F000000,0x78F400000) fileoff=0x255EC8000
+BLOCK_SLOT index=4 slotVA=0x10D6BDEF0 pointer=0x000000078F1D4010 target=FILE_BACKED segment=9369 vm=[0x78F000000,0x78F400000) fileoff=0x255EC8000
+BLOCK_SLOT index=5 slotVA=0x10D6BDEF8 pointer=0x000000078F21C010 target=FILE_BACKED segment=9369 vm=[0x78F000000,0x78F400000) fileoff=0x255EC8000
+BLOCK_SLOT index=6 slotVA=0x10D6BDF00 pointer=0x000000078F1F8010 target=FILE_BACKED segment=9369 vm=[0x78F000000,0x78F400000) fileoff=0x255EC8000
+BLOCK_SLOT index=7 slotVA=0x10D6BDF08 pointer=0x000000078F8FC010 target=FILE_BACKED segment=9371 vm=[0x78F800000,0x78FC00000) fileoff=0x2566C8000
+BLOCK_SLOT index=8 slotVA=0x10D6BDF10 pointer=0x000000078F96C010 target=FILE_BACKED segment=9371 vm=[0x78F800000,0x78FC00000) fileoff=0x2566C8000
+BLOCK_SLOT index=9 slotVA=0x10D6BDF18 pointer=0x000000078E588010 target=FILE_BACKED segment=9366 vm=[0x78E400000,0x78E800000) fileoff=0x2552C8000
+BLOCK_SLOT index=10 slotVA=0x10D6BDF20 pointer=0x0000000790798010 target=FILE_BACKED segment=9374 vm=[0x790400000,0x790800000) fileoff=0x2572C8000
+BLOCK_SLOT index=11 slotVA=0x10D6BDF28 pointer=0x00000007907BC010 target=FILE_BACKED segment=9374 vm=[0x790400000,0x790800000) fileoff=0x2572C8000
+BLOCK_SLOT index=12 slotVA=0x10D6BDF30 pointer=0x0000000790D90010 target=FILE_BACKED segment=9376 vm=[0x790C00000,0x791000000) fileoff=0x257AC8000
+BLOCK_SLOT index=13 slotVA=0x10D6BDF38 pointer=0x0000000790DB4010 target=FILE_BACKED segment=9376 vm=[0x790C00000,0x791000000) fileoff=0x257AC8000
+BLOCK_SLOT index=14 slotVA=0x10D6BDF40 pointer=0x0000000790E50010 target=FILE_BACKED segment=9376 vm=[0x790C00000,0x791000000) fileoff=0x257AC8000
+BLOCK_SLOT index=15 slotVA=0x10D6BDF48 pointer=0x0000000790EB4010 target=FILE_BACKED segment=9376 vm=[0x790C00000,0x791000000) fileoff=0x257AC8000
+BLOCK_SLOT index=16 slotVA=0x10D6BDF50 pointer=0x0000000790E74010 target=FILE_BACKED segment=9376 vm=[0x790C00000,0x791000000) fileoff=0x257AC8000
+BLOCK_SLOT index=17 slotVA=0x10D6BDF58 pointer=0x0000000790F08010 target=FILE_BACKED segment=9376 vm=[0x790C00000,0x791000000) fileoff=0x257AC8000
+BLOCK_SLOT index=18 slotVA=0x10D6BDF60 pointer=0x0000000790F2C010 target=FILE_BACKED segment=9376 vm=[0x790C00000,0x791000000) fileoff=0x257AC8000
+BLOCK_SLOT index=19 slotVA=0x10D6BDF68 pointer=0x0000000790E2C010 target=FILE_BACKED segment=9376 vm=[0x790C00000,0x791000000) fileoff=0x257AC8000
+BLOCK_SLOT index=20 slotVA=0x10D6BDF70 pointer=0x0000000791420010 target=FILE_BACKED segment=9378 vm=[0x791400000,0x791800000) fileoff=0x2582C8000
+BLOCK_SLOT index=21 slotVA=0x10D6BDF78 pointer=0x0000000790DD8010 target=FILE_BACKED segment=9376 vm=[0x790C00000,0x791000000) fileoff=0x257AC8000
+BLOCK_SLOT index=22 slotVA=0x10D6BDF80 pointer=0x0000000790DFC010 target=FILE_BACKED segment=9376 vm=[0x790C00000,0x791000000) fileoff=0x257AC8000
+BLOCK_SLOT index=23 slotVA=0x10D6BDF88 pointer=0x0000000791720010 target=FILE_BACKED segment=9378 vm=[0x791400000,0x791800000) fileoff=0x2582C8000
+BLOCK_SLOT index=24 slotVA=0x10D6BDF90 pointer=0x0000000791C9C010 target=FILE_BACKED segment=9380 vm=[0x791C00000,0x792000000) fileoff=0x258AC8000
+BLOCK_SLOT index=25 slotVA=0x10D6BDF98 pointer=0x0000000791FA8010 target=FILE_BACKED segment=9380 vm=[0x791C00000,0x792000000) fileoff=0x258AC8000
+BLOCK_SLOT index=26 slotVA=0x10D6BDFA0 pointer=0x000000078F37C010 target=FILE_BACKED segment=9369 vm=[0x78F000000,0x78F400000) fileoff=0x255EC8000
+BLOCK_SLOT index=27 slotVA=0x10D6BDFA8 pointer=0x0000000790CF8010 target=FILE_BACKED segment=9376 vm=[0x790C00000,0x791000000) fileoff=0x257AC8000
+BLOCK_SLOT index=28 slotVA=0x10D6BDFB0 pointer=0x0000000791E00010 target=FILE_BACKED segment=9380 vm=[0x791C00000,0x792000000) fileoff=0x258AC8000
+BLOCK_SLOT index=29 slotVA=0x10D6BDFB8 pointer=0x0000000791DDC010 target=FILE_BACKED segment=9380 vm=[0x791C00000,0x792000000) fileoff=0x258AC8000
+BLOCK_SLOT index=30 slotVA=0x10D6BDFC0 pointer=0x00000007947CC010 target=FILE_BACKED segment=9390 vm=[0x794400000,0x794800000) fileoff=0x25B2C8000
+BLOCK_SLOT index=31 slotVA=0x10D6BDFC8 pointer=0x0000000793B00010 target=FILE_BACKED segment=9387 vm=[0x793800000,0x793C00000) fileoff=0x25A6C8000
+BLOCK_SLOT index=32 slotVA=0x10D6BDFD0 pointer=0x0000000793B24010 target=FILE_BACKED segment=9387 vm=[0x793800000,0x793C00000) fileoff=0x25A6C8000
+BLOCK_SLOT index=33 slotVA=0x10D6BDFD8 pointer=0x0000000793B48010 target=FILE_BACKED segment=9387 vm=[0x793800000,0x793C00000) fileoff=0x25A6C8000
+BLOCK_SLOT index=34 slotVA=0x10D6BDFE0 pointer=0x0000000793B6C010 target=FILE_BACKED segment=9387 vm=[0x793800000,0x793C00000) fileoff=0x25A6C8000
+BLOCK_SLOT index=35 slotVA=0x10D6BDFE8 pointer=0x0000000793B90010 target=FILE_BACKED segment=9387 vm=[0x793800000,0x793C00000) fileoff=0x25A6C8000
+BLOCK_SLOT index=36 slotVA=0x10D6BDFF0 pointer=0x0000000793BB4010 target=FILE_BACKED segment=9387 vm=[0x793800000,0x793C00000) fileoff=0x25A6C8000
+BLOCK_SLOT index=37 slotVA=0x10D6BDFF8 pointer=0x0000000793BD8010 target=FILE_BACKED segment=9387 vm=[0x793800000,0x793C00000) fileoff=0x25A6C8000
+BLOCK_SLOT index=38 slotVA=0x10D6BE000 pointer=0x0000000794800010 target=FILE_BACKED segment=9391 vm=[0x794800000,0x794C00000) fileoff=0x25B6C8000
+BLOCK_SLOT index=39 slotVA=0x10D6BE008 pointer=0x0000000794824010 target=FILE_BACKED segment=9391 vm=[0x794800000,0x794C00000) fileoff=0x25B6C8000
+BLOCK_SLOT index=40 slotVA=0x10D6BE010 pointer=0x0000000794848010 target=FILE_BACKED segment=9391 vm=[0x794800000,0x794C00000) fileoff=0x25B6C8000
+BLOCK_SLOT index=41 slotVA=0x10D6BE018 pointer=0x000000079486C010 target=FILE_BACKED segment=9391 vm=[0x794800000,0x794C00000) fileoff=0x25B6C8000
+BLOCK_SLOT index=42 slotVA=0x10D6BE020 pointer=0x0000000794890010 target=FILE_BACKED segment=9391 vm=[0x794800000,0x794C00000) fileoff=0x25B6C8000
+BLOCK_SLOT index=43 slotVA=0x10D6BE028 pointer=0x00000007948B4010 target=FILE_BACKED segment=9391 vm=[0x794800000,0x794C00000) fileoff=0x25B6C8000
+BLOCK_SLOT index=44 slotVA=0x10D6BE030 pointer=0x00000007948D8010 target=FILE_BACKED segment=9391 vm=[0x794800000,0x794C00000) fileoff=0x25B6C8000
+BLOCK_SLOT index=45 slotVA=0x10D6BE038 pointer=0x00000007948FC010 target=FILE_BACKED segment=9391 vm=[0x794800000,0x794C00000) fileoff=0x25B6C8000
+BLOCK_SLOT index=46 slotVA=0x10D6BE040 pointer=0x0000000794920010 target=FILE_BACKED segment=9391 vm=[0x794800000,0x794C00000) fileoff=0x25B6C8000
+BLOCK_SLOT index=47 slotVA=0x10D6BE048 pointer=0x0000000793C00010 target=FILE_BACKED segment=9388 vm=[0x793C00000,0x794000000) fileoff=0x25AAC8000
+BLOCK_SLOT index=48 slotVA=0x10D6BE050 pointer=0x0000000795D04010 target=FILE_BACKED segment=9396 vm=[0x795C00000,0x796000000) fileoff=0x25CAC8000
+BLOCK_SLOT index=49 slotVA=0x10D6BE058 pointer=0x0000000796AA8010 target=FILE_BACKED segment=9399 vm=[0x796800000,0x796C00000) fileoff=0x25D6C8000
+BLOCK_SLOT index=50 slotVA=0x10D6BE060 pointer=0x0000000793718010 target=FILE_BACKED segment=9386 vm=[0x793400000,0x793800000) fileoff=0x25A2C8000
+BLOCK_SLOT index=51 slotVA=0x10D6BE068 pointer=0x00000007903D4010 target=FILE_BACKED segment=9373 vm=[0x790000000,0x790400000) fileoff=0x256EC8000
+BLOCK_SLOT index=52 slotVA=0x10D6BE070 pointer=0x0000000794B60010 target=FILE_BACKED segment=9391 vm=[0x794800000,0x794C00000) fileoff=0x25B6C8000
+BLOCK_SLOT index=53 slotVA=0x10D6BE078 pointer=0x0000000797B7C010 target=FILE_BACKED segment=9403 vm=[0x797800000,0x797C00000) fileoff=0x25E6C8000
+BLOCK_SLOT index=54 slotVA=0x10D6BE080 pointer=0x000000079E3BC010 target=FILE_BACKED segment=9429 vm=[0x79E000000,0x79E400000) fileoff=0x264EC8000
+BLOCK_SLOT index=55 slotVA=0x10D6BE088 pointer=0x0000000793E98010 target=FILE_BACKED segment=9388 vm=[0x793C00000,0x794000000) fileoff=0x25AAC8000
+BLOCK_SLOT index=56 slotVA=0x10D6BE090 pointer=0x0000000793EBC010 target=FILE_BACKED segment=9388 vm=[0x793C00000,0x794000000) fileoff=0x25AAC8000
+BLOCK_SLOT index=57 slotVA=0x10D6BE098 pointer=0x000000078FA64010 target=FILE_BACKED segment=9371 vm=[0x78F800000,0x78FC00000) fileoff=0x2566C8000
+BLOCK_SLOT index=58 slotVA=0x10D6BE0A0 pointer=0x0000000794B84010 target=FILE_BACKED segment=9391 vm=[0x794800000,0x794C00000) fileoff=0x25B6C8000
+BLOCK_SLOT index=59 slotVA=0x10D6BE0A8 pointer=0x0000000792760010 target=FILE_BACKED segment=9382 vm=[0x792400000,0x792800000) fileoff=0x2592C8000
+BLOCK_SLOT index=60 slotVA=0x10D6BE0B0 pointer=0x0000000792784010 target=FILE_BACKED segment=9382 vm=[0x792400000,0x792800000) fileoff=0x2592C8000
+BLOCK_SLOT index=61 slotVA=0x10D6BE0B8 pointer=0x0000000794A34010 target=FILE_BACKED segment=9391 vm=[0x794800000,0x794C00000) fileoff=0x25B6C8000
+BLOCK_SLOT index=62 slotVA=0x10D6BE0C0 pointer=0x0000000793EE0010 target=FILE_BACKED segment=9388 vm=[0x793C00000,0x794000000) fileoff=0x25AAC8000
+BLOCK_SLOT index=63 slotVA=0x10D6BE0C8 pointer=0x00000007AA190010 target=FILE_BACKED segment=9477 vm=[0x7AA000000,0x7AA400000) fileoff=0x270EC8000
+BLOCK_SLOT index=64 slotVA=0x10D6BE0D0 pointer=0x00000007AA1B4010 target=FILE_BACKED segment=9477 vm=[0x7AA000000,0x7AA400000) fileoff=0x270EC8000
+BLOCK_SLOT index=65 slotVA=0x10D6BE0D8 pointer=0x00000007AA1D8010 target=FILE_BACKED segment=9477 vm=[0x7AA000000,0x7AA400000) fileoff=0x270EC8000
+BLOCK_SLOT index=66 slotVA=0x10D6BE0E0 pointer=0x00000007AA1FC010 target=FILE_BACKED segment=9477 vm=[0x7AA000000,0x7AA400000) fileoff=0x270EC8000
+BLOCK_SLOT index=67 slotVA=0x10D6BE0E8 pointer=0x00000007AA220010 target=FILE_BACKED segment=9477 vm=[0x7AA000000,0x7AA400000) fileoff=0x270EC8000
+BLOCK_SLOT index=68 slotVA=0x10D6BE0F0 pointer=0x00000007AA244010 target=FILE_BACKED segment=9477 vm=[0x7AA000000,0x7AA400000) fileoff=0x270EC8000
+BLOCK_SLOT index=69 slotVA=0x10D6BE0F8 pointer=0x00000007AA268010 target=FILE_BACKED segment=9477 vm=[0x7AA000000,0x7AA400000) fileoff=0x270EC8000
+BLOCK_SLOT index=70 slotVA=0x10D6BE100 pointer=0x00000007AA28C010 target=FILE_BACKED segment=9477 vm=[0x7AA000000,0x7AA400000) fileoff=0x270EC8000
+BLOCK_SLOT index=71 slotVA=0x10D6BE108 pointer=0x00000007AA2B0010 target=FILE_BACKED segment=9477 vm=[0x7AA000000,0x7AA400000) fileoff=0x270EC8000
+BLOCK_SLOT index=72 slotVA=0x10D6BE110 pointer=0x00000007AA2D4010 target=FILE_BACKED segment=9477 vm=[0x7AA000000,0x7AA400000) fileoff=0x270EC8000
+BLOCK_SLOT index=73 slotVA=0x10D6BE118 pointer=0x00000007AA2F8010 target=FILE_BACKED segment=9477 vm=[0x7AA000000,0x7AA400000) fileoff=0x270EC8000
+BLOCK_SLOT index=74 slotVA=0x10D6BE120 pointer=0x0000000794B10010 target=FILE_BACKED segment=9391 vm=[0x794800000,0x794C00000) fileoff=0x25B6C8000
+BLOCK_SLOT index=75 slotVA=0x10D6BE128 pointer=0x0000000794B34010 target=FILE_BACKED segment=9391 vm=[0x794800000,0x794C00000) fileoff=0x25B6C8000
+BLOCK_SLOT index=76 slotVA=0x10D6BE130 pointer=0x00000007A43A8010 target=FILE_BACKED segment=9453 vm=[0x7A4000000,0x7A4400000) fileoff=0x26AEC8000
+BLOCK_SLOT index=77 slotVA=0x10D6BE138 pointer=0x00000007A43CC010 target=FILE_BACKED segment=9453 vm=[0x7A4000000,0x7A4400000) fileoff=0x26AEC8000
+BLOCK_SLOT index=78 slotVA=0x10D6BE140 pointer=0x0000000791E34010 target=FILE_BACKED segment=9380 vm=[0x791C00000,0x792000000) fileoff=0x258AC8000
+BLOCK_SLOT index=79 slotVA=0x10D6BE148 pointer=0x0000000791E58010 target=FILE_BACKED segment=9380 vm=[0x791C00000,0x792000000) fileoff=0x258AC8000
+BLOCK_SLOT index=80 slotVA=0x10D6BE150 pointer=0x000000079D874010 target=FILE_BACKED segment=9427 vm=[0x79D800000,0x79DC00000) fileoff=0x2646C8000
+BLOCK_SLOT index=81 slotVA=0x10D6BE158 pointer=0x000000079D898010 target=FILE_BACKED segment=9427 vm=[0x79D800000,0x79DC00000) fileoff=0x2646C8000
+BLOCK_SLOT index=82 slotVA=0x10D6BE160 pointer=0x000000079D8BC010 target=FILE_BACKED segment=9427 vm=[0x79D800000,0x79DC00000) fileoff=0x2646C8000
+BLOCK_SLOT index=83 slotVA=0x10D6BE168 pointer=0x000000079D8E0010 target=FILE_BACKED segment=9427 vm=[0x79D800000,0x79DC00000) fileoff=0x2646C8000
+BLOCK_SLOT index=84 slotVA=0x10D6BE170 pointer=0x000000079B800010 target=FILE_BACKED segment=9419 vm=[0x79B800000,0x79BC00000) fileoff=0x2626C8000
+BLOCK_SLOT index=85 slotVA=0x10D6BE178 pointer=0x000000079B824010 target=FILE_BACKED segment=9419 vm=[0x79B800000,0x79BC00000) fileoff=0x2626C8000
+BLOCK_SLOT index=86 slotVA=0x10D6BE180 pointer=0x000000079B848010 target=FILE_BACKED segment=9419 vm=[0x79B800000,0x79BC00000) fileoff=0x2626C8000
+BLOCK_SLOT index=87 slotVA=0x10D6BE188 pointer=0x000000079B86C010 target=FILE_BACKED segment=9419 vm=[0x79B800000,0x79BC00000) fileoff=0x2626C8000
+BLOCK_SLOT index=88 slotVA=0x10D6BE190 pointer=0x000000079B890010 target=FILE_BACKED segment=9419 vm=[0x79B800000,0x79BC00000) fileoff=0x2626C8000
+BLOCK_SLOT index=89 slotVA=0x10D6BE198 pointer=0x000000079B8B4010 target=FILE_BACKED segment=9419 vm=[0x79B800000,0x79BC00000) fileoff=0x2626C8000
+BLOCK_SLOT index=90 slotVA=0x10D6BE1A0 pointer=0x000000079B8D8010 target=FILE_BACKED segment=9419 vm=[0x79B800000,0x79BC00000) fileoff=0x2626C8000
+BLOCK_SLOT index=91 slotVA=0x10D6BE1A8 pointer=0x000000079B8FC010 target=FILE_BACKED segment=9419 vm=[0x79B800000,0x79BC00000) fileoff=0x2626C8000
+BLOCK_SLOT index=92 slotVA=0x10D6BE1B0 pointer=0x000000079B920010 target=FILE_BACKED segment=9419 vm=[0x79B800000,0x79BC00000) fileoff=0x2626C8000
+BLOCK_SLOT index=93 slotVA=0x10D6BE1B8 pointer=0x000000079DA90010 target=FILE_BACKED segment=9427 vm=[0x79D800000,0x79DC00000) fileoff=0x2646C8000
+BLOCK_SLOT index=94 slotVA=0x10D6BE1C0 pointer=0x000000079DAB4010 target=FILE_BACKED segment=9427 vm=[0x79D800000,0x79DC00000) fileoff=0x2646C8000
+BLOCK_SLOT index=95 slotVA=0x10D6BE1C8 pointer=0x000000079DAD8010 target=FILE_BACKED segment=9427 vm=[0x79D800000,0x79DC00000) fileoff=0x2646C8000
+BLOCK_SLOT index=96 slotVA=0x10D6BE1D0 pointer=0x000000079DAFC010 target=FILE_BACKED segment=9427 vm=[0x79D800000,0x79DC00000) fileoff=0x2646C8000
+BLOCK_SLOT index=97 slotVA=0x10D6BE1D8 pointer=0x000000079DB20010 target=FILE_BACKED segment=9427 vm=[0x79D800000,0x79DC00000) fileoff=0x2646C8000
+BLOCK_SLOT index=98 slotVA=0x10D6BE1E0 pointer=0x000000079DB44010 target=FILE_BACKED segment=9427 vm=[0x79D800000,0x79DC00000) fileoff=0x2646C8000
+BLOCK_SLOT index=99 slotVA=0x10D6BE1E8 pointer=0x000000079DB68010 target=FILE_BACKED segment=9427 vm=[0x79D800000,0x79DC00000) fileoff=0x2646C8000
+BLOCK_SLOT index=100 slotVA=0x10D6BE1F0 pointer=0x00000007A94D0010 target=FILE_BACKED segment=9474 vm=[0x7A9400000,0x7A9800000) fileoff=0x2702C8000
+BLOCK_SLOT index=101 slotVA=0x10D6BE1F8 pointer=0x000000078D1FC010 target=FILE_BACKED segment=9361 vm=[0x78D000000,0x78D400000) fileoff=0x253EC8000
+BLOCK_SLOT index=102 slotVA=0x10D6BE200 pointer=0x00000007A6C8C010 target=FILE_BACKED segment=9464 vm=[0x7A6C00000,0x7A7000000) fileoff=0x26DAC8000
+BLOCK_SLOT index=103 slotVA=0x10D6BE208 pointer=0x00000007AB71C010 target=FILE_BACKED segment=9482 vm=[0x7AB400000,0x7AB800000) fileoff=0x2722C8000
+BLOCK_SLOT index=104 slotVA=0x10D6BE210 pointer=0x000000079E21C010 target=FILE_BACKED segment=9429 vm=[0x79E000000,0x79E400000) fileoff=0x264EC8000
+BLOCK_SLOT index=105 slotVA=0x10D6BE218 pointer=0x00000007A9D7C010 target=FILE_BACKED segment=9476 vm=[0x79AC00000,0x7AA000000) fileoff=0x270AC8000
+BLOCK_SLOT index=106 slotVA=0x10D6BE220 pointer=0x00000007A8000010 target=FILE_BACKED segment=9469 vm=[0x7A8000000,0x7A8400000) fileoff=0x26EEC8000
+BLOCK_SLOT index=107 slotVA=0x10D6BE228 pointer=0x00000007AB66C010 target=FILE_BACKED segment=9482 vm=[0x7AB400000,0x7AB800000) fileoff=0x2722C8000
+BLOCK_SLOT index=108 slotVA=0x10D6BE230 pointer=0x00000007AC928010 target=FILE_BACKED segment=9487 vm=[0x7AC800000,0x7ACC00000) fileoff=0x2736C8000
+BLOCK_SLOT index=109 slotVA=0x10D6BE238 pointer=0x00000007A1538010 target=FILE_BACKED segment=9442 vm=[0x7A1400000,0x7A1800000) fileoff=0x2682C8000
+BLOCK_SLOT index=110 slotVA=0x10D6BE240 pointer=0x00000007ACF20010 target=FILE_BACKED segment=9488 vm=[0x7ACC00000,0x7AD000000) fileoff=0x273AC8000
+BLOCK_SLOT index=111 slotVA=0x10D6BE248 pointer=0x00000007A1670010 target=FILE_BACKED segment=9442 vm=[0x7A1400000,0x7A1800000) fileoff=0x2682C8000
+BLOCK_SLOT index=112 slotVA=0x10D6BE250 pointer=0x0000000790338010 target=FILE_BACKED segment=9373 vm=[0x790000000,0x790400000) fileoff=0x256EC8000
+BLOCK_SLOT index=113 slotVA=0x10D6BE258 pointer=0x000000079C730010 target=FILE_BACKED segment=9422 vm=[0x79C400000,0x79C800000) fileoff=0x2632C8000
+BLOCK_SLOT index=114 slotVA=0x10D6BE260 pointer=0x000000079BC6C010 target=FILE_BACKED segment=9420 vm=[0x79BC00000,0x79C000000) fileoff=0x262AC8000
+BLOCK_SLOT index=115 slotVA=0x10D6BE268 pointer=0x000000079BD84010 target=FILE_BACKED segment=9420 vm=[0x79BC00000,0x79C000000) fileoff=0x262AC8000
+BLOCK_SLOT index=116 slotVA=0x10D6BE270 pointer=0x000000079215C010 target=FILE_BACKED segment=9381 vm=[0x792000000,0x792400000) fileoff=0x258EC8000
+BLOCK_SLOT index=117 slotVA=0x10D6BE278 pointer=0x00000007A9114010 target=FILE_BACKED segment=9473 vm=[0x7A9000000,0x7A9400000) fileoff=0x26FEC8000
+BLOCK_SLOT index=118 slotVA=0x10D6BE280 pointer=0x00000007A7608010 target=FILE_BACKED segment=9466 vm=[0x7A7400000,0x7A7800000) fileoff=0x26E2C8000
+BLOCK_SLOT index=119 slotVA=0x10D6BE288 pointer=0x00000007AF924010 target=FILE_BACKED segment=9499 vm=[0x7AF800000,0x7AFC00000) fileoff=0x2766C8000
+BLOCK_SLOT index=120 slotVA=0x10D6BE290 pointer=0x000000079D99C010 target=FILE_BACKED segment=9427 vm=[0x79D800000,0x79DC00000) fileoff=0x2646C8000
+BLOCK_SLOT index=121 slotVA=0x10D6BE298 pointer=0x00000007ACE2C010 target=FILE_BACKED segment=9488 vm=[0x7ACC00000,0x7AD000000) fileoff=0x273AC8000
+BLOCK_SLOT index=122 slotVA=0x10D6BE2A0 pointer=0x00000007A7C44010 target=FILE_BACKED segment=9468 vm=[0x7A7C00000,0x7A8000000) fileoff=0x26EAC8000
+BLOCK_SLOT index=123 slotVA=0x10D6BE2A8 pointer=0x00000007AAAA0010 target=FILE_BACKED segment=9479 vm=[0x7AA800000,0x7AAC00000) fileoff=0x2716C8000
+BLOCK_SLOT index=124 slotVA=0x10D6BE2B0 pointer=0x00000007A8E90010 target=FILE_BACKED segment=9472 vm=[0x7A8C00000,0x7A9000000) fileoff=0x26FAC8000
+BLOCK_SLOT index=125 slotVA=0x10D6BE2B8 pointer=0x00000007A871C010 target=FILE_BACKED segment=9470 vm=[0x7A8400000,0x7A8800000) fileoff=0x26F2C8000
+BLOCK_SLOT index=126 slotVA=0x10D6BE2C0 pointer=0x00000007AD6EC010 target=FILE_BACKED segment=9490 vm=[0x7AD400000,0x7AD800000) fileoff=0x2742C8000
+BLOCK_SLOT index=127 slotVA=0x10D6BE2C8 pointer=0x00000007AD710010 target=FILE_BACKED segment=9490 vm=[0x7AD400000,0x7AD800000) fileoff=0x2742C8000
+BLOCK_SLOT index=128 slotVA=0x10D6BE2D0 pointer=0x00000007BC13C010 target=FILE_BACKED segment=9549 vm=[0x7BC000000,0x7BC400000) fileoff=0x282EC8000
+BLOCK_SLOT index=129 slotVA=0x10D6BE2D8 pointer=0x00000007BC160010 target=FILE_BACKED segment=9549 vm=[0x7BC000000,0x7BC400000) fileoff=0x282EC8000
+BLOCK_SLOT index=130 slotVA=0x10D6BE2E0 pointer=0x00000007AE800010 target=FILE_BACKED segment=9495 vm=[0x7AE800000,0x7AEC00000) fileoff=0x2756C8000
+BLOCK_SLOT index=131 slotVA=0x10D6BE2E8 pointer=0x00000007AE824010 target=FILE_BACKED segment=9495 vm=[0x7AE800000,0x7AEC00000) fileoff=0x2756C8000
+BLOCK_SLOT index=132 slotVA=0x10D6BE2F0 pointer=0x00000007B06E0010 target=FILE_BACKED segment=9502 vm=[0x7B0400000,0x7B0800000) fileoff=0x2772C8000
+BLOCK_SLOT index=133 slotVA=0x10D6BE2F8 pointer=0x00000007AFB5C010 target=FILE_BACKED segment=9499 vm=[0x7AF800000,0x7AFC00000) fileoff=0x2766C8000
+BLOCK_SLOT index=134 slotVA=0x10D6BE300 pointer=0x000000079A340010 target=FILE_BACKED segment=9413 vm=[0x79A000000,0x79A400000) fileoff=0x260EC8000
+BLOCK_SLOT index=135 slotVA=0x10D6BE308 pointer=0x000000079BF84010 target=FILE_BACKED segment=9420 vm=[0x79BC00000,0x79C000000) fileoff=0x262AC8000
+BLOCK_SLOT index=136 slotVA=0x10D6BE310 pointer=0x0000000799574010 target=FILE_BACKED segment=9410 vm=[0x799400000,0x799800000) fileoff=0x2602C8000
+BLOCK_SLOT index=137 slotVA=0x10D6BE318 pointer=0x0000000799FB0010 target=FILE_BACKED segment=9412 vm=[0x799C00000,0x79A000000) fileoff=0x260AC8000
+BLOCK_SLOT index=138 slotVA=0x10D6BE320 pointer=0x00000007BB56C010 target=FILE_BACKED segment=9546 vm=[0x7BB400000,0x7BB800000) fileoff=0x2822C8000
+BLOCK_SLOT index=139 slotVA=0x10D6BE328 pointer=0x000000079B388010 target=FILE_BACKED segment=9417 vm=[0x79B000000,0x79B400000) fileoff=0x261EC8000
+BLOCK_SLOT index=140 slotVA=0x10D6BE330 pointer=0x00000007ACCA0010 target=FILE_BACKED segment=9488 vm=[0x7ACC00000,0x7AD000000) fileoff=0x273AC8000
+BLOCK_SLOT index=141 slotVA=0x10D6BE338 pointer=0x000000078FEA4010 target=FILE_BACKED segment=9372 vm=[0x78FC00000,0x790000000) fileoff=0x256AC8000
+BLOCK_SLOT index=142 slotVA=0x10D6BE340 pointer=0x000000079AB48010 target=FILE_BACKED segment=9415 vm=[0x79A800000,0x79AC00000) fileoff=0x2616C8000
+BLOCK_SLOT index=143 slotVA=0x10D6BE348 pointer=0x00000007AC374010 target=FILE_BACKED segment=9485 vm=[0x7AC000000,0x7AC400000) fileoff=0x272EC8000
+BLOCK_SLOT index=144 slotVA=0x10D6BE350 pointer=0x00000007945A0010 target=FILE_BACKED segment=9390 vm=[0x794400000,0x794800000) fileoff=0x25B2C8000
+BLOCK_SLOT index=145 slotVA=0x10D6BE358 pointer=0x00000007996AC010 target=FILE_BACKED segment=9410 vm=[0x799400000,0x799800000) fileoff=0x2602C8000
+BLOCK_SLOT index=146 slotVA=0x10D6BE360 pointer=0x00000007AFB28010 target=FILE_BACKED segment=9499 vm=[0x7AF800000,0x7AFC00000) fileoff=0x2766C8000
+BLOCK_SLOT index=147 slotVA=0x10D6BE368 pointer=0x00000007995FC010 target=FILE_BACKED segment=9410 vm=[0x799400000,0x799800000) fileoff=0x2602C8000
+BLOCK_SLOT index=148 slotVA=0x10D6BE370 pointer=0x00000007C6A64010 target=FILE_BACKED segment=9591 vm=[0x7C6800000,0x7C6C00000) fileoff=0x28D6C8000
+BLOCK_SLOT index=149 slotVA=0x10D6BE378 pointer=0x0000000799C00010 target=FILE_BACKED segment=9412 vm=[0x799C00000,0x79A000000) fileoff=0x260AC8000
+BLOCK_SLOT index=150 slotVA=0x10D6BE380 pointer=0x000000079B464010 target=FILE_BACKED segment=9418 vm=[0x79B400000,0x79B800000) fileoff=0x2622C8000
+BLOCK_SLOT index=151 slotVA=0x10D6BE388 pointer=0x00000007A99C0010 target=FILE_BACKED segment=9475 vm=[0x7A9800000,0x7A9C00000) fileoff=0x2706C8000
+BLOCK_SLOT index=152 slotVA=0x10D6BE390 pointer=0x00000007A9538010 target=FILE_BACKED segment=9474 vm=[0x7A9400000,0x7A9800000) fileoff=0x2702C8000
+BLOCK_SLOT index=153 slotVA=0x10D6BE398 pointer=0x00000007969B8010 target=FILE_BACKED segment=9399 vm=[0x796800000,0x796C00000) fileoff=0x25D6C8000
+BLOCK_SLOT index=154 slotVA=0x10D6BE3A0 pointer=0x000000079A964010 target=FILE_BACKED segment=9415 vm=[0x79A800000,0x79AC00000) fileoff=0x2616C8000
+BLOCK_SLOT index=155 slotVA=0x10D6BE3A8 pointer=0x00000007CFA94010 target=FILE_BACKED segment=9627 vm=[0x7CF800000,0x7CFC00000) fileoff=0x2966C8000
+BLOCK_SLOT index=156 slotVA=0x10D6BE3B0 pointer=0x00000007AABAC010 target=FILE_BACKED segment=9479 vm=[0x7AA800000,0x7AAC00000) fileoff=0x2716C8000
+BLOCK_SLOT index=157 slotVA=0x10D6BE3B8 pointer=0x00000007CF5EC010 target=FILE_BACKED segment=9626 vm=[0x7CF400000,0x7CF800000) fileoff=0x2962C8000
+BLOCK_SLOT index=158 slotVA=0x10D6BE3C0 pointer=0x00000007CE9D4010 target=FILE_BACKED segment=9623 vm=[0x7CE800000,0x7CEC00000) fileoff=0x2956C8000
+BLOCK_SLOT index=159 slotVA=0x10D6BE3C8 pointer=0x00000007CF400010 target=FILE_BACKED segment=9626 vm=[0x7CF400000,0x7CF800000) fileoff=0x2962C8000
+BLOCK_SLOT index=160 slotVA=0x10D6BE3D0 pointer=0x0000000796B3C010 target=FILE_BACKED segment=9399 vm=[0x796800000,0x796C00000) fileoff=0x25D6C8000
+BLOCK_SLOT index=161 slotVA=0x10D6BE3D8 pointer=0x00000007D30A8010 target=FILE_BACKED segment=9641 vm=[0x7D3000000,0x7D3400000) fileoff=0x299EC8000
+BLOCK_SLOT index=162 slotVA=0x10D6BE3E0 pointer=0x0000000797A9C010 target=FILE_BACKED segment=9403 vm=[0x797800000,0x797C00000) fileoff=0x25E6C8000
+BLOCK_SLOT index=163 slotVA=0x10D6BE3E8 pointer=0x00000007CBB48010 target=FILE_BACKED segment=9611 vm=[0x7CB800000,0x7CBC00000) fileoff=0x2926C8000
+BLOCK_SLOT index=164 slotVA=0x10D6BE3F0 pointer=0x00000007CE9A8010 target=FILE_BACKED segment=9623 vm=[0x7CE800000,0x7CEC00000) fileoff=0x2956C8000
+BLOCK_SLOT index=165 slotVA=0x10D6BE3F8 pointer=0x00000007A1608010 target=FILE_BACKED segment=9442 vm=[0x7A1400000,0x7A1800000) fileoff=0x2682C8000
+BLOCK_SLOT index=166 slotVA=0x10D6BE400 pointer=0x00000007C9BDC010 target=FILE_BACKED segment=9603 vm=[0x7C9800000,0x7C9C00000) fileoff=0x2906C8000
+BLOCK_SLOT index=167 slotVA=0x10D6BE408 pointer=0x00000007A385C010 target=FILE_BACKED segment=9451 vm=[0x7A3800000,0x7A3C00000) fileoff=0x26A6C8000
+BLOCK_SLOT index=168 slotVA=0x10D6BE410 pointer=0x00000007C8C00010 target=FILE_BACKED segment=9600 vm=[0x7C8C00000,0x7C9000000) fileoff=0x28FAC8000
+BLOCK_SLOT index=169 slotVA=0x10D6BE418 pointer=0x00000007C8448010 target=FILE_BACKED segment=9598 vm=[0x7C8400000,0x7C8800000) fileoff=0x28F2C8000
+BLOCK_SLOT index=170 slotVA=0x10D6BE420 pointer=0x00000007AFBD0010 target=FILE_BACKED segment=9499 vm=[0x7AF800000,0x7AFC00000) fileoff=0x2766C8000
+BLOCK_SLOT index=171 slotVA=0x10D6BE428 pointer=0x00000007D151C010 target=FILE_BACKED segment=9634 vm=[0x7D1400000,0x7D1800000) fileoff=0x2982C8000
+BLOCK_SLOT index=172 slotVA=0x10D6BE430 pointer=0x00000007C811C010 target=FILE_BACKED segment=9597 vm=[0x7C8000000,0x7C8400000) fileoff=0x28EEC8000
+BLOCK_SLOT index=173 slotVA=0x10D6BE438 pointer=0x00000007DF3D8010 target=FILE_BACKED segment=9689 vm=[0x7DF000000,0x7DF400000) fileoff=0x2A5EC8000
+BLOCK_SLOT index=174 slotVA=0x10D6BE440 pointer=0x00000007C9C60010 target=FILE_BACKED segment=9604 vm=[0x7C9C00000,0x7CA000000) fileoff=0x290AC8000
+
+POINTER_TABLE_COUNTS
+SlotsRead=175
+NullPointers=0
+FileBackedTargets=175
+UnmappedTargets=0
+NotFileBackedTargets=0
+AmbiguousTargets=0
+OtherSlotFailures=0
+UniqueNonzeroPointers=175
+
+BLOCK_SAMPLE index=0 pointer=0x78D060010 mapping=segment=9361 vm=[0x78D000000,0x78D400000) fileoff=0x253EC8000 read=OK bytes=256
+  HEX +0x000: 1e 01 4e 6f 6e 65 10 03 42 79 74 65 50 72 6f 70
+  HEX +0x010: 65 72 74 79 c0 02 49 6e 74 50 72 6f 70 65 72 74
+  HEX +0x020: 79 00 34 03 42 6f 6f 6c 50 72 6f 70 65 72 74 79
+  HEX +0x030: 76 03 46 6c 6f 61 74 50 72 6f 70 65 72 74 79 00
+ENTRY_SEQUENCE label=Blocks[0] base=0x78D060010 sample_bytes=256
+  ENTRY index=0 offset=0x0 header=0x011E length=4 wide=0 decode=OK text='None' payload_end=0x6 next_aligned=0x6 padding=NONE
+  ENTRY index=1 offset=0x6 header=0x0310 length=12 wide=0 decode=OK text='ByteProperty' payload_end=0x14 next_aligned=0x14 padding=NONE
+  ENTRY index=2 offset=0x14 header=0x02C0 length=11 wide=0 decode=OK text='IntProperty' payload_end=0x21 next_aligned=0x22 padding=00
+  ENTRY index=3 offset=0x22 header=0x0334 length=12 wide=0 decode=OK text='BoolProperty' payload_end=0x30 next_aligned=0x30 padding=NONE
+  ENTRY index=4 offset=0x30 header=0x0376 length=13 wide=0 decode=OK text='FloatProperty' payload_end=0x3F next_aligned=0x40 padding=00
+  ENTRY index=5 offset=0x40 header=0x03B2 length=14 wide=0 decode=OK text='ObjectProperty' payload_end=0x50 next_aligned=0x50 padding=NONE
+  ENTRY index=6 offset=0x50 header=0x0304 length=12 wide=0 decode=OK text='NameProperty' payload_end=0x5E next_aligned=0x5E padding=NONE
+  ENTRY index=7 offset=0x5E header=0x042C length=16 wide=0 decode=OK text='DelegateProperty' payload_end=0x70 next_aligned=0x70 padding=NONE
+  ENTRY index=8 offset=0x70 header=0x0388 length=14 wide=0 decode=OK text='DoubleProperty' payload_end=0x80 next_aligned=0x80 padding=NONE
+  ENTRY index=9 offset=0x80 header=0x036E length=13 wide=0 decode=OK text='ArrayProperty' payload_end=0x8F next_aligned=0x90 padding=00
+  ENTRY index=10 offset=0x90 header=0x03A2 length=14 wide=0 decode=OK text='StructProperty' payload_end=0xA0 next_aligned=0xA0 padding=NONE
+  ENTRY index=11 offset=0xA0 header=0x0396 length=14 wide=0 decode=OK text='VectorProperty' payload_end=0xB0 next_aligned=0xB0 padding=NONE
+  ENTRY index=12 offset=0xB0 header=0x03CE length=15 wide=0 decode=OK text='RotatorProperty' payload_end=0xC1 next_aligned=0xC2 padding=00
+  ENTRY index=13 offset=0xC2 header=0x02E2 length=11 wide=0 decode=OK text='StrProperty' payload_end=0xCF next_aligned=0xD0 padding=00
+  ENTRY index=14 offset=0xD0 header=0x030C length=12 wide=0 decode=OK text='TextProperty' payload_end=0xDE next_aligned=0xDE padding=NONE
+  ENTRY index=15 offset=0xDE header=0x044E length=17 wide=0 decode=OK text='InterfaceProperty' payload_end=0xF1 next_aligned=0xF2 padding=00
+ENTRY_SEQUENCE_RESULT decoded_entries=16 next_offset=0xF2
+
+BLOCK_SAMPLE index=1 pointer=0x78D24C010 mapping=segment=9361 vm=[0x78D000000,0x78D400000) fileoff=0x253EC8000 read=OK bytes=256
+  HEX +0x000: 82 04 41 6e 69 6d 4e 6f 64 65 5f 53 50 57 68 65
+  HEX +0x010: 65 6c 49 4b 32 05 46 6f 6f 74 56 69 72 74 75 61
+  HEX +0x020: 6c 50 6c 61 6e 65 44 61 74 61 5e 05 48 65 69 67
+  HEX +0x030: 68 74 46 69 65 6c 64 52 65 73 75 6c 74 55 6e 69
+ENTRY_SEQUENCE label=Blocks[1] base=0x78D24C010 sample_bytes=256
+  ENTRY index=0 offset=0x0 header=0x0482 length=18 wide=0 decode=OK text='AnimNode_SPWheelIK' payload_end=0x14 next_aligned=0x14 padding=NONE
+  ENTRY index=1 offset=0x14 header=0x0532 length=20 wide=0 decode=OK text='FootVirtualPlaneData' payload_end=0x2A next_aligned=0x2A padding=NONE
+  ENTRY index=2 offset=0x2A header=0x055E length=21 wide=0 decode=OK text='HeightFieldResultUnit' payload_end=0x41 next_aligned=0x42 padding=b4
+  ENTRY index=3 offset=0x42 header=0x0448 length=17 wide=0 decode=OK text='HeightFieldResult' payload_end=0x55 next_aligned=0x56 padding=00
+  ENTRY index=4 offset=0x56 header=0x0560 length=21 wide=0 decode=OK text='BasicIK_GeneralConfig' payload_end=0x6D next_aligned=0x6E padding=00
+  ENTRY index=5 offset=0x6E header=0x0484 length=18 wide=0 decode=OK text='PFIK_GeneralConfig' payload_end=0x82 next_aligned=0x82 padding=NONE
+  ENTRY index=6 offset=0x82 header=0x04E8 length=19 wide=0 decode=OK text='PFIK_OffsetCurveSet' payload_end=0x97 next_aligned=0x98 padding=00
+  ENTRY index=7 offset=0x98 header=0x0522 length=20 wide=0 decode=OK text='PFIK_RuntimeOverride' payload_end=0xAE next_aligned=0xAE padding=NONE
+  ENTRY index=8 offset=0xAE header=0x0510 length=20 wide=0 decode=OK text='PFIK_RuntimeProperty' payload_end=0xC4 next_aligned=0xC4 padding=NONE
+  ENTRY index=9 offset=0xC4 header=0x05C0 length=23 wide=0 decode=OK text='BasicIK_RuntimeProperty' payload_end=0xDD next_aligned=0xDE padding=0a
+  ENTRY index=10 offset=0xDE header=0x02A8 length=10 wide=0 decode=OK text='SP_BasicIK' payload_end=0xEA next_aligned=0xEA padding=NONE
+  STOP offset=0xEA header=0x078E length=30 wide=0 reason=SAMPLE_TRUNCATED payload_end=0x10A
+ENTRY_SEQUENCE_RESULT decoded_entries=11 next_offset=0xEA
+
+BLOCK_SAMPLE index=2 pointer=0x78D30C010 mapping=segment=9361 vm=[0x78D000000,0x78D400000) fileoff=0x253EC8000 read=OK bytes=256
+  HEX +0x000: 9a 01 62 61 6c 6c 5f 6c 9a 01 62 61 6c 6c 5f 72
+  HEX +0x010: d2 03 4c 6f 67 53 50 5f 41 41 53 5f 42 65 48 69
+  HEX +0x020: 74 be 78 05 53 50 4c 4f 47 5f 41 41 53 5f 46 6c
+  HEX +0x030: 69 67 68 74 54 72 61 63 6b 39 10 05 53 50 4c 4f
+ENTRY_SEQUENCE label=Blocks[2] base=0x78D30C010 sample_bytes=256
+  ENTRY index=0 offset=0x0 header=0x019A length=6 wide=0 decode=OK text='ball_l' payload_end=0x8 next_aligned=0x8 padding=NONE
+  ENTRY index=1 offset=0x8 header=0x019A length=6 wide=0 decode=OK text='ball_r' payload_end=0x10 next_aligned=0x10 padding=NONE
+  ENTRY index=2 offset=0x10 header=0x03D2 length=15 wide=0 decode=OK text='LogSP_AAS_BeHit' payload_end=0x21 next_aligned=0x22 padding=be
+  ENTRY index=3 offset=0x22 header=0x0578 length=21 wide=0 decode=OK text='SPLOG_AAS_FlightTrack' payload_end=0x39 next_aligned=0x3A padding=39
+  ENTRY index=4 offset=0x3A header=0x0510 length=20 wide=0 decode=OK text='SPLOG_AAS_HandHoldIK' payload_end=0x50 next_aligned=0x50 padding=NONE
+  ENTRY index=5 offset=0x50 header=0x0232 length=8 wide=0 decode=OK text='HandHold' payload_end=0x5A next_aligned=0x5A padding=NONE
+  ENTRY index=6 offset=0x5A header=0x05F8 length=23 wide=0 decode=OK text='SPLOG_AAS_NarrowWalking' payload_end=0x73 next_aligned=0x74 padding=0a
+  ENTRY index=7 offset=0x74 header=0x03B6 length=14 wide=0 decode=OK text='LogSP_AAS_PABP' payload_end=0x84 next_aligned=0x84 padding=NONE
+  ENTRY index=8 offset=0x84 header=0x0642 length=25 wide=0 decode=OK text='LogSP_AAS_ParseFootIkData' payload_end=0x9F next_aligned=0xA0 padding=00
+  ENTRY index=9 offset=0xA0 header=0x06F4 length=27 wide=0 decode=OK text='SPLOG_AAS_PresentalRoleBase' payload_end=0xBD next_aligned=0xBE padding=00
+  ENTRY index=10 offset=0xBE header=0x0796 length=30 wide=0 decode=OK text='SPLOG_AAS_QuadrupedStrafePivot' payload_end=0xDE next_aligned=0xDE padding=NONE
+  ENTRY index=11 offset=0xDE header=0x0590 length=22 wide=0 decode=OK text='SPLog_AAS_SkillProcess' payload_end=0xF6 next_aligned=0xF6 padding=NONE
+  STOP offset=0xF6 header=0x0586 length=22 wide=0 reason=SAMPLE_TRUNCATED payload_end=0x10E
+ENTRY_SEQUENCE_RESULT decoded_entries=12 next_offset=0xF6
+
+BLOCK_SAMPLE index=3 pointer=0x78F064010 mapping=segment=9369 vm=[0x78F000000,0x78F400000) fileoff=0x255EC8000 read=OK bytes=256
+  HEX +0x000: 6a 04 53 65 74 46 6f 72 63 65 64 4c 6f 64 4d 6f
+  HEX +0x010: 64 65 6c 00 40 04 53 65 74 52 65 76 65 72 73 65
+  HEX +0x020: 43 75 6c 6c 69 6e 67 00 44 03 53 65 74 53 74 61
+  HEX +0x030: 74 69 63 4d 65 73 68 00 74 09 53 65 74 57 6f 72
+ENTRY_SEQUENCE label=Blocks[3] base=0x78F064010 sample_bytes=256
+  ENTRY index=0 offset=0x0 header=0x046A length=17 wide=0 decode=OK text='SetForcedLodModel' payload_end=0x13 next_aligned=0x14 padding=00
+  ENTRY index=1 offset=0x14 header=0x0440 length=17 wide=0 decode=OK text='SetReverseCulling' payload_end=0x27 next_aligned=0x28 padding=00
+  ENTRY index=2 offset=0x28 header=0x0344 length=13 wide=0 decode=OK text='SetStaticMesh' payload_end=0x37 next_aligned=0x38 padding=00
+  ENTRY index=3 offset=0x38 header=0x0974 length=37 wide=0 decode=OK text='SetWorldPositionOffsetDisableDistance' payload_end=0x5F next_aligned=0x60 padding=13
+  ENTRY index=4 offset=0x60 header=0x0A28 length=40 wide=0 decode=OK text='UpdateInitialEvaluateWorldPositionOffset' payload_end=0x8A next_aligned=0x8A padding=NONE
+  ENTRY index=5 offset=0x8A header=0x02EA length=11 wide=0 decode=OK text='AddInstance' payload_end=0x97 next_aligned=0x98 padding=00
+  ENTRY index=6 offset=0x98 header=0x033C length=12 wide=0 decode=OK text='AddInstances' payload_end=0xA6 next_aligned=0xA6 padding=NONE
+  ENTRY index=7 offset=0xA6 header=0x0556 length=21 wide=0 decode=OK text='AddInstanceWorldSpace' payload_end=0xBD next_aligned=0xBE padding=c0
+  ENTRY index=8 offset=0xBE header=0x0754 length=29 wide=0 decode=OK text='BatchUpdateInstancesTransform' payload_end=0xDD next_aligned=0xDE padding=00
+  ENTRY index=9 offset=0xDE header=0x07B0 length=30 wide=0 decode=OK text='BatchUpdateInstancesTransforms' payload_end=0xFE next_aligned=0xFE padding=NONE
+  STOP offset=0xFE header=0x03BE length=14 wide=0 reason=SAMPLE_TRUNCATED payload_end=0x10E
+ENTRY_SEQUENCE_RESULT decoded_entries=10 next_offset=0xFE
+
+BLOCK_SAMPLE index=4 pointer=0x78F1D4010 mapping=segment=9369 vm=[0x78F000000,0x78F400000) fileoff=0x255EC8000 read=OK bytes=256
+  HEX +0x000: 48 05 4d 75 6c 74 69 70 6c 79 5f 56 65 63 74 6f
+  HEX +0x010: 72 56 65 63 74 6f 72 7a 3c 03 4d 75 6c 74 69 70
+  HEX +0x020: 6c 79 42 79 50 69 ca 06 4d 75 6c 74 69 70 6c 79
+  HEX +0x030: 4d 75 6c 74 69 70 6c 79 5f 46 6c 6f 61 74 46 6c
+ENTRY_SEQUENCE label=Blocks[4] base=0x78F1D4010 sample_bytes=256
+  ENTRY index=0 offset=0x0 header=0x0548 length=21 wide=0 decode=OK text='Multiply_VectorVector' payload_end=0x17 next_aligned=0x18 padding=7a
+  ENTRY index=1 offset=0x18 header=0x033C length=12 wide=0 decode=OK text='MultiplyByPi' payload_end=0x26 next_aligned=0x26 padding=NONE
+  ENTRY index=2 offset=0x26 header=0x06CA length=27 wide=0 decode=OK text='MultiplyMultiply_FloatFloat' payload_end=0x43 next_aligned=0x44 padding=7a
+  ENTRY index=3 offset=0x44 header=0x05A8 length=22 wide=0 decode=OK text='NearlyEqual_FloatFloat' payload_end=0x5C next_aligned=0x5C padding=NONE
+  ENTRY index=4 offset=0x5C header=0x07B6 length=30 wide=0 decode=OK text='NearlyEqual_TransformTransform' payload_end=0x7C next_aligned=0x7C padding=NONE
+  ENTRY index=5 offset=0x7C header=0x0252 length=9 wide=0 decode=OK text='Negated2D' payload_end=0x87 next_aligned=0x88 padding=a0
+  ENTRY index=6 offset=0x88 header=0x0350 length=13 wide=0 decode=OK text='NegateRotator' payload_end=0x97 next_aligned=0x98 padding=ee
+  ENTRY index=7 offset=0x98 header=0x0304 length=12 wide=0 decode=OK text='NegateVector' payload_end=0xA6 next_aligned=0xA6 padding=NONE
+  ENTRY index=8 offset=0xA6 header=0x0230 length=8 wide=0 decode=OK text='Normal2D' payload_end=0xB0 next_aligned=0xB0 padding=NONE
+  ENTRY index=9 offset=0xB0 header=0x02EA length=11 wide=0 decode=OK text='Normalize2D' payload_end=0xBD next_aligned=0xBE padding=18
+  ENTRY index=10 offset=0xBE header=0x0374 length=13 wide=0 decode=OK text='NormalizeAxis' payload_end=0xCD next_aligned=0xCE padding=3a
+  ENTRY index=11 offset=0xCE header=0x05BC length=22 wide=0 decode=OK text='NormalizedDeltaRotator' payload_end=0xE6 next_aligned=0xE6 padding=NONE
+  ENTRY index=12 offset=0xE6 header=0x0434 length=16 wide=0 decode=OK text='NormalizeToRange' payload_end=0xF8 next_aligned=0xF8 padding=NONE
+  STOP offset=0xF8 header=0x032E length=12 wide=0 reason=SAMPLE_TRUNCATED payload_end=0x106
+ENTRY_SEQUENCE_RESULT decoded_entries=13 next_offset=0xF8
+
+BLOCK_SAMPLE index=5 pointer=0x78F21C010 mapping=segment=9369 vm=[0x78F000000,0x78F400000) fileoff=0x255EC8000 read=OK bytes=256
+  HEX +0x000: 1e 06 4f 6e 50 72 6f 6a 65 63 74 69 6c 65 53 74
+  HEX +0x010: 6f 70 43 61 6c 6c 62 61 63 6b 80 03 53 65 74 43
+  HEX +0x020: 61 6d 65 72 61 4c 69 6d 69 74 56 03 53 65 74 43
+  HEX +0x030: 61 6e 43 6f 6e 74 72 6f 6c 6e a4 04 53 65 74 4c
+ENTRY_SEQUENCE label=Blocks[5] base=0x78F21C010 sample_bytes=256
+  ENTRY index=0 offset=0x0 header=0x061E length=24 wide=0 decode=OK text='OnProjectileStopCallback' payload_end=0x1A next_aligned=0x1A padding=NONE
+  ENTRY index=1 offset=0x1A header=0x0380 length=14 wide=0 decode=OK text='SetCameraLimit' payload_end=0x2A next_aligned=0x2A padding=NONE
+  ENTRY index=2 offset=0x2A header=0x0356 length=13 wide=0 decode=OK text='SetCanControl' payload_end=0x39 next_aligned=0x3A padding=6e
+  ENTRY index=3 offset=0x3A header=0x04A4 length=18 wide=0 decode=OK text='SetLastReleaseType' payload_end=0x4E next_aligned=0x4E padding=NONE
+  ENTRY index=4 offset=0x4E header=0x06A0 length=26 wide=0 decode=OK text='SetTrajectoryPreviewParams' payload_end=0x6A next_aligned=0x6A padding=NONE
+  ENTRY index=5 offset=0x6A header=0x052E length=20 wide=0 decode=OK text='InteractingPlotActor' payload_end=0x80 next_aligned=0x80 padding=NONE
+  ENTRY index=6 offset=0x80 header=0x0508 length=20 wide=0 decode=OK text='DoAnimActionByString' payload_end=0x96 next_aligned=0x96 padding=NONE
+  ENTRY index=7 offset=0x96 header=0x0400 length=16 wide=0 decode=OK text='DoAnimBodyAction' payload_end=0xA8 next_aligned=0xA8 padding=NONE
+  ENTRY index=8 offset=0xA8 header=0x056A length=21 wide=0 decode=OK text='DoAnimBodyStateAction' payload_end=0xBF next_aligned=0xC0 padding=16
+  ENTRY index=9 offset=0xC0 header=0x0770 length=29 wide=0 decode=OK text='DoAnimBodyStateActionByString' payload_end=0xDF next_aligned=0xE0 padding=73
+  ENTRY index=10 offset=0xE0 header=0x03A8 length=14 wide=0 decode=OK text='GetObserveInfo' payload_end=0xF0 next_aligned=0xF0 padding=NONE
+  ENTRY index=11 offset=0xF0 header=0x030A length=12 wide=0 decode=OK text='GetPlotActor' payload_end=0xFE next_aligned=0xFE padding=NONE
+  STOP offset=0xFE header=0x0372 length=13 wide=0 reason=SAMPLE_TRUNCATED payload_end=0x10D
+ENTRY_SEQUENCE_RESULT decoded_entries=12 next_offset=0xFE
+
+BLOCK_SAMPLE index=174 pointer=0x7C9C60010 mapping=segment=9604 vm=[0x7C9C00000,0x7CA000000) fileoff=0x290AC8000 read=OK bytes=256
+  HEX +0x000: 80 13 2e 2e 2f 2e 2e 2f 2e 2e 2f 53 69 6c 76 65
+  HEX +0x010: 72 50 61 6c 61 63 65 2f 43 6f 6e 74 65 6e 74 2f
+  HEX +0x020: 41 75 64 69 6f 2f 47 65 6e 65 72 61 74 65 64 53
+  HEX +0x030: 6f 75 6e 64 42 61 6e 6b 73 2f 4d 65 64 69 61 2f
+ENTRY_SEQUENCE label=Blocks[174] base=0x7C9C60010 sample_bytes=256
+  ENTRY index=0 offset=0x0 header=0x1380 length=78 wide=0 decode=OK text='../../../SilverPalace/Content/Audio/GeneratedSoundBanks/Media/53/539211161.wem' payload_end=0x50 next_aligned=0x50 padding=NONE
+  ENTRY index=1 offset=0x50 header=0x1AF4 length=107 wide=0 decode=OK text='../../../SilverPalace/Content/Audio/GeneratedSoundBanks/Event/32/AKE_Play_Sys_UI_Menu_Pop_Role_Skill_In.bnk' payload_end=0xBD next_aligned=0xBE padding=2a
+  STOP offset=0xBE header=0x14A6 length=82 wide=0 reason=SAMPLE_TRUNCATED payload_end=0x112
+ENTRY_SEQUENCE_RESULT decoded_entries=2 next_offset=0xBE
+
+ACTIVE_BLOCK_CURSOR_CANDIDATE
+ActiveSlotIndexCandidate=174
+ActiveSlotPointer=0x00000007C9C60010
+ActiveSlotTarget=FILE_BACKED segment=9604 vm=[0x7C9C00000,0x7CA000000) fileoff=0x290AC8000
+CursorPrecedingRead VA=0x7C9C69318 size=64 status=OK bytes=64/64
+CursorPrecedingHex=72 50 61 6c 61 63 65 2f 43 6f 6e 74 65 6e 74 2f 41 75 64 69 6f 2f 47 65 6e 65 72 61 74 65 64 53 6F 75 6E 64 42 61 6E 6B 73 2f 4D 65 64 69 61 2f 36 35 2f 36 35 34 31 36 37 38 38 37 2e 77 65 6D
+CursorAtRead VA=0x7C9C69358 size=64 status=OK bytes=64/64 failureVA=0x0
+CursorAtHex=09 00 09 00 09 00 09 00 09 00 09 00 09 00 09 00 09 00 7b 00 0d 00 0a 00 09 00 09 00 09 00 09 00 09 00 09 00 09 00 09 00 09 00 09 00 22 00 62 00 53 00 74 00 6f 00 70 00 49 00 66 00
+
+INTERPRETATION GUARDRAILS
+
+- CurrentBlockCandidate and CurrentByteCursorCandidate are field-position hypotheses until pointer slot and cursor checks agree.
+- BlocksPointerTableCandidate is tested only through slot 0..CurrentBlockCandidate; no capacity or maximum block count is assumed.
+- Sample decoder tests uint16 header, length=header>>6, wide=(header&1), and 2-byte next-entry alignment; it does not establish FNameEntryId indexing.
+- A parse stop or invalid string is reported as evidence; no bytes are skipped or replaced with zeros.
+- No full block dump, block-size assumption, bulk name extraction, or FName value decoding is performed.
+
+READ STATISTICS
+ReadRequests=185
+ReadSuccesses=185
+ReadFailures=0
+BytesReturned=3352
+SampleBlocksRead=7
+SampleBlocksDecodedCounts=[16, 11, 12, 10, 13, 12, 2]
+CoreAccess=read-only
+CoreModified=NO
+NewCoreCapture=NO
+ProcessAttached=NO
+GameMemoryWritten=NO
+IDAChanged=NO
+FNamePoolLayoutValidated=NO
+FNameDecodingPerformed=NO
+PROBE_STATUS=COMPLETE
+ALLOCATOR_LAYOUT_STATUS=PROVISIONAL
+ENTRY_HEADER_STATUS=PROVISIONAL
+REPORT_PATH=/tmp/SilverPalace_FNamePool_Allocator_Layout_Probe.txt
+CLIPBOARD_STATUS=EXIT_0
