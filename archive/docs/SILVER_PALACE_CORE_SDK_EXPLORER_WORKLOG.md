@@ -2126,3 +2126,44 @@ Download these six files from immutable revision 9a9219bdda452f9883bfc8ba9fcb433
 
 Run python3 -m py_compile on all six, then ffield_property_payload_probe.py --self-test, then the actual read-only probe. Preserve the resulting full report and a separately labelled terminal receipt under archive/reports/probes/, read them back from main, and verify root layout, unchanged j.txt, and a complete non-truncated recursive tree.
 
+
+
+## CP17 — first FProperty payload sample pass completed (2026-12-20)
+
+### User-run execution and archived evidence
+
+- The user ran \`ffield_property_payload_probe.py\` from immutable revision \`9a9219bdda452f9883bfc8ba9fcb4330a868fc50\`. All six dependencies compiled and the CP17 self-tests passed; the read-only payload probe completed with exit 0.
+- Full raw report: \`archive/reports/probes/SilverPalace_FProperty_Payload_Probe_20261220_124735.txt\`; 211,387 bytes; SHA-256 \`551893cfe11617d2d3f3265d85183bf46e286539e7504acc6429789f3eb0ce35\`; Git blob \`c234cf7db37e13f4d8be819617b3b95996ba80be\`.
+- Terminal receipt: \`archive/reports/probes/SilverPalace_FProperty_Payload_Probe_Terminal_20261220_124735.txt\`; user-reported SHA-256 \`12c937d85cba6bda4c357ff12c8259cdfa6ff0cd5331e2ad08af0c5f31a09321\`. Both files were read back from main.
+- Archive commit: \`45ad9be7ddc2bc7ea7e731e5fb33ca4962c23ffc\`.
+- Existing core and registry identities matched. Probe read 391,895/391,895 requests successfully, zero failures, 13,512,315 bytes. It traversed 32,726 valid property chains and 132,274 distinct FField nodes; one registry-UObject false head was skipped. All chains reached NULL. It emitted 139 raw payload samples covering 31 FFieldClass names, including all 15 SPMapStatus fields. No capture, attach, live read, game write or IDA mutation.
+
+### Build-specific FProperty layout candidates from CP17
+
+The extension bytes begin immediately after the validated 0x30-byte FField header. The following are candidates, not yet promoted final member names:
+
+- \`+0x30\` dword: strongly correlates with the property's value storage size. Examples in independent classes include IntProperty=4, DoubleProperty=8, StructProperty=16, ArrayProperty=16, MapProperty=80, SetProperty=80, OptionalProperty=32 and LazyObjectProperty=24. Candidate: \`ElementSize\`.
+- \`+0x38\` qword: varies with property flags and is shared across the same concrete properties as a coherent 64-bit value. Candidate: \`PropertyFlags\`.
+- \`+0x44\` signed dword: in SPMapStatus, the values for the 15 fields are exactly 40, 48, 56, 64, 72, 88, 104, 120, 128, 136, 152, 168, 184, 200 and 216. These offsets are consistent with the declared types and element sizes, including alignment gaps. Candidate: \`Offset_Internal\`.
+- \`+0x48\` qword: for SPMapStatus, each value points to the next property node in the same list (MapType → ScaleMin → ... → DuctMapPosList → DuctMapDirList → NULL). Candidate property-link pointer; compare it exhaustively with the FField \`Next +0x18\` link before naming it.
+- \`+0x34\` dword and \`+0x40\` dword were zero throughout the 15 SPMapStatus examples and should remain unnamed pending broader histograms. Do not assume ArrayDim or replication metadata offsets from a generic engine layout.
+
+### Subclass-specific pointer leads
+
+- \`StructProperty +0x70\` resolved to a registry UObject in all 11 captured samples.
+- \`ObjectProperty +0x70\` resolved to a registry UObject in all four samples.
+- \`ByteProperty +0x70\` and \`EnumProperty +0x78\` each resolved to registry UObjects in all four samples of their respective classes.
+- \`ClassProperty +0x70/+0x78\` and delegate property \`+0x70\` also produced registry UObject targets in the captured samples.
+- \`ArrayProperty +0x78\`, \`MapProperty +0x70/+0x78\`, \`SetProperty +0x70\), and \`OptionalProperty +0x70\) produced file-backed non-registry pointer candidates. These may reference nested FFields; they have not yet been dereferenced/validated.
+- All payload reads were limited to 0x60 bytes after each sampled FField header. The probe explicitly warns that object allocation extents are not known; some bytes could belong to adjacent allocations. Cross-sample consistency is strong evidence for further validation, not proof by itself.
+
+### Current state
+
+- \`ChildProperties\` and the common FField header remain validated for the existing 1.0.0.31 core.
+- CP17 is a discovery/capture pass only: \`FPropertyLayoutValidated=NO\`.
+- Important repository chronology: CP17 archive commit \`45ad9be...\` verified the historical \`j.txt\` blob \`2539ded92b4f009a6e123df2ecd36fa98def0aa7\`. After that, a separate user-authored commit \`51c60942ded5e03602c881ee8f6ccbadd4f8d204\` titled \`Update j.txt\` changed the root file to blob \`70311b15082063398da7535b36c4591f872ec126\` (219,416 bytes). Current main still has exactly \`archive/\` and \`j.txt\`, and its recursive tree is complete (281 entries, not truncated). Do not revert or alter this user-authored j.txt update; use the current blob as the new baseline for future repository checks.
+
+### Next step
+
+- CP18 will test the common-field candidates across every one of the 132,274 distinct FField nodes, compare \`+0x48\` with \`Next +0x18\`, histogram \`+0x30/+0x34/+0x38/+0x40/+0x44\`, and classify property-class-specific pointer slots against the complete UObject registry.
+- It will dereference only bounded nested-property candidates (Array/Map/Set/Optional) and candidate UObject metadata links (Struct/Object/Enum/Class/delegate families), retaining all unresolved and non-file-backed outcomes. It will continue to leave FProperty member names/layout as candidates until cross-category validation supports promotion.
