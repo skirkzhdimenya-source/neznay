@@ -24,6 +24,7 @@ struct CellMatch {
 let fileManager = FileManager.default
 let home = fileManager.homeDirectoryForCurrentUser
 let selectedURL = home.appendingPathComponent("Desktop/SP_WP_map_candidate_6x4.png")
+let expectedSelectedSHA256 = "e1a55dafbb53ed7bb2fc146335f23ab8009c69307464a24d56d10e4caed8f14d"
 let assetRoot = home.appendingPathComponent("SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded")
 let cellSize = 768
 let expectedRows = [
@@ -144,7 +145,7 @@ func bestMatch(for cellPixels: [UInt8], assets: [TileAsset]) -> CellMatch? {
     return best
 }
 
-func printGrid(_ title: String, image: CGImage, assets: [TileAsset], reverseY: Bool) throws -> [[CellMatch]] {
+func printGrid(_ title: String, image: CGImage, assets: [TileAsset], reverseY: Bool, reverseX: Bool) throws -> [[CellMatch]] {
     print("")
     print(title)
     var grid: [[CellMatch]] = []
@@ -154,7 +155,8 @@ func printGrid(_ title: String, image: CGImage, assets: [TileAsset], reverseY: B
         var labels: [String] = []
         for col in 0..<6 {
             let cropRow = reverseY ? 3 - row : row
-            let rect = CGRect(x: CGFloat(col * cellSize), y: CGFloat(cropRow * cellSize), width: CGFloat(cellSize), height: CGFloat(cellSize))
+            let cropCol = reverseX ? 5 - col : col
+            let rect = CGRect(x: CGFloat(cropCol * cellSize), y: CGFloat(cropRow * cellSize), width: CGFloat(cellSize), height: CGFloat(cellSize))
             guard let crop = image.cropping(to: rect) else {
                 throw NSError(domain: "MapTilePNGProbe", code: 3, userInfo: [NSLocalizedDescriptionKey: "Cannot crop row \(row), column \(col)"])
             }
@@ -203,6 +205,10 @@ func run() throws {
     let selectedHash = try sha256(selectedURL)
     let selectedImage = try loadCGImage(selectedURL)
     print("SELECTED_SHA256=\(selectedHash)")
+    print("EXPECTED_SELECTED_SHA256=\(expectedSelectedSHA256)")
+    guard selectedHash == expectedSelectedSHA256 else {
+        throw NSError(domain: "MapTilePNGProbe", code: 10, userInfo: [NSLocalizedDescriptionKey: "Selected map image SHA-256 differs from the previously recorded selection"])
+    }
     print("SELECTED_DIMENSIONS=\(selectedImage.width)x\(selectedImage.height)")
     guard selectedImage.width == 4608 && selectedImage.height == 3072 else {
         throw NSError(domain: "MapTilePNGProbe", code: 7, userInfo: [NSLocalizedDescriptionKey: "Selected image dimensions differ from the expected 4608x3072"])
@@ -262,8 +268,10 @@ func run() throws {
         throw NSError(domain: "MapTilePNGProbe", code: 9, userInfo: [NSLocalizedDescriptionKey: "Not all 24 expected source texture IDs were found"])
     }
 
-    let increasing = try printGrid("GRID_A: crop y increases with displayed row index", image: selectedImage, assets: assets, reverseY: false)
-    let decreasing = try printGrid("GRID_B: crop y decreases with displayed row index", image: selectedImage, assets: assets, reverseY: true)
+    let normal = try printGrid("GRID_A: normal top-down rows and left-right columns", image: selectedImage, assets: assets, reverseY: false, reverseX: false)
+    let reverseY = try printGrid("GRID_B: reversed vertical order", image: selectedImage, assets: assets, reverseY: true, reverseX: false)
+    let reverseX = try printGrid("GRID_C: reversed horizontal order", image: selectedImage, assets: assets, reverseY: false, reverseX: true)
+    let reverseBoth = try printGrid("GRID_D: both axes reversed", image: selectedImage, assets: assets, reverseY: true, reverseX: true)
 
     func matchesExpected(_ grid: [[CellMatch]]) -> Bool {
         for row in 0..<4 {
@@ -274,14 +282,19 @@ func run() throws {
         return true
     }
 
-    let gridAExact = increasing.flatMap { $0 }.allSatisfy { $0.exactPixelRate == 1.0 && $0.meanError == 0.0 && !$0.ambiguous }
-    let gridBExact = decreasing.flatMap { $0 }.allSatisfy { $0.exactPixelRate == 1.0 && $0.meanError == 0.0 && !$0.ambiguous }
-    let aConfirmed = gridAExact && matchesExpected(increasing)
-    let bConfirmed = gridBExact && matchesExpected(decreasing)
+    func allUniqueExact(_ grid: [[CellMatch]]) -> Bool {
+        grid.flatMap { $0 }.allSatisfy { $0.exactPixelRate == 1.0 && $0.meanError == 0.0 && !$0.ambiguous }
+    }
+    let aConfirmed = allUniqueExact(normal) && matchesExpected(normal)
+    let bConfirmed = allUniqueExact(reverseY) && matchesExpected(reverseY)
+    let cConfirmed = allUniqueExact(reverseX) && matchesExpected(reverseX)
+    let dConfirmed = allUniqueExact(reverseBoth) && matchesExpected(reverseBoth)
     print("")
-    print("FINAL_GRID_A_EXACT_EXPECTED_ORDER=\(aConfirmed)")
-    print("FINAL_GRID_B_EXACT_EXPECTED_ORDER=\(bConfirmed)")
-    print("INTERPRETATION=Only a true value above confirms that the selected PNG contains the 24 source tiles in the expected row-major order for the tested pixel-coordinate orientation.")
+    print("FINAL_GRID_A_NORMAL_EXACT_EXPECTED_ORDER=\(aConfirmed)")
+    print("FINAL_GRID_B_REVERSE_Y_EXACT_EXPECTED_ORDER=\(bConfirmed)")
+    print("FINAL_GRID_C_REVERSE_X_EXACT_EXPECTED_ORDER=\(cConfirmed)")
+    print("FINAL_GRID_D_REVERSE_BOTH_EXACT_EXPECTED_ORDER=\(dConfirmed)")
+    print("INTERPRETATION=Only a true value above confirms that the exact selected PNG contains all 24 source tiles in the expected row-major order for that tested horizontal/vertical orientation.")
 }
 
 do {
