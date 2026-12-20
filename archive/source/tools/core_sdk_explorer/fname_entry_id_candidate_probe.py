@@ -23,6 +23,8 @@ OBJECTS = (
 OFFSET_BITS_CANDIDATES = tuple(range(12, 21))
 OFFSET_MULTIPLIERS = (1, 2)
 MAX_ENTRY_LENGTH = 0x3FF
+MAX_CURRENT_BLOCK = 4096
+MAX_CURRENT_CURSOR = 16 * 1024 * 1024
 REPORT = [
     "SILVER PALACE FNAMEENTRYID CANDIDATE PROBE",
     "==========================================",
@@ -128,6 +130,10 @@ def run():
                 fail(f"allocator read failed: {allocator.status} bytes={len(allocator.data)}/32")
             current_block = struct.unpack_from("<I", allocator.data, 8)[0]
             current_cursor = struct.unpack_from("<I", allocator.data, 12)[0]
+            if current_block >= MAX_CURRENT_BLOCK:
+                fail(f"current block exceeds safety cap {MAX_CURRENT_BLOCK}: {current_block}")
+            if current_cursor > MAX_CURRENT_CURSOR:
+                fail(f"current cursor exceeds safety cap {MAX_CURRENT_CURSOR}: 0x{current_cursor:X}")
             REPORT.extend([
                 f"CurrentBlock={current_block}",
                 f"CurrentByteCursor=0x{current_cursor:X}",
