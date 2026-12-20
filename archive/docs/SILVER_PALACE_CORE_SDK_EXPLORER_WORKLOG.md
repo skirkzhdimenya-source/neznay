@@ -138,7 +138,7 @@ GitHub tracking issue: https://github.com/skirkzhdimenya-source/neznay/issues/1
 - Adds negative/unavailable-range and, where a safe unambiguous test range exists, vmsize-only and adjacent-segment boundary tests.
 - This is a CP1 mapping probe only. It does not read or interpret FNamePool, GUObjectArray, or reflection structures.
 - **Execution status: NOT RUN.** The assistant has not accessed the user's Mac file. Do not claim CP1 passed until the user runs this exact source and supplies the report.
-- Static syntax validation is still pending at the time this worklog entry is written.
+- Static syntax validation was attempted by downloading the immutable raw source into the assistant container, but container DNS resolution for raw.githubusercontent.com failed (`curl: (6) Could not resolve host`). Therefore no successful py_compile result exists; do not claim syntax validation passed. GitHub read-back did match the complete committed source content.
 
 - Создать новый source namespace: archive/source/tools/core_sdk_explorer/.
 - Написать read-only mapping probe; предпочтительный первый source: core_address_space_probe.py.
@@ -182,6 +182,6 @@ GitHub tracking issue: https://github.com/skirkzhdimenya-source/neznay/issues/1
 
 - Цель заведена. CP1 source создан в `archive/source/tools/core_sdk_explorer/core_address_space_probe.py` (blob `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`), но ещё не запускался на Mac пользователя.
 - Существующий ProbeCoreMapStatus.py и два core reports — отправная точка; не перезапускать прежние сканы без причины.
-- Первый следующий task: проверить синтаксис CP1 source, затем пользователь запускает его на существующем core и присылает отчёт. Разобрать ошибки/расхождения и довести CP1 до COMPLETE. Не пытаться извлекать FNamePool в том же скрипте.
+- Первый следующий task: пользователь скачивает exact immutable source revision и запускает `python3 /tmp/core_address_space_probe.py` на существующем core. Если Python выдаёт исключение, сохранить полный traceback. После отчёта проверить фактический CP1 результат/контрольные чтения, исправить mapping-reader только по evidence и довести CP1 до COMPLETE. Не пытаться извлекать FNamePool в том же скрипте.
 - Все новые исходники класть в archive/source/tools/core_sdk_explorer/, все результаты пользователя — в archive/reports/probes/, этот continuity log обновлять после каждой стадии/результата.
 - Сессии соблюдать по REPOSITORY_RULES.md: максимум 20 минут на один рабочий цикл, давать короткий статус между существенными действиями.
