@@ -383,6 +383,7 @@ def scan_child_properties(space, objects, groups, blocks, current_block, current
             next_b = struct.unpack_from("<Q", raw, 0x20)[0]
             name_b = struct.unpack_from("<II", raw, 0x28)
             flags_b = struct.unpack_from("<I", raw, 0x30)[0]
+            owner_tag_byte = raw[0x18]
 
             vtable_status = pointer_status(space, vtable)
             class_status = pointer_status(space, class_private)
@@ -416,7 +417,7 @@ def scan_child_properties(space, objects, groups, blocks, current_block, current
             if class_status == "FILE_BACKED":
                 all_fieldclass_pointers[class_private] += 1
 
-            if sample_emitted[category] < MAX_EXAMPLES_PER_CATEGORY:
+            if sample_emitted[category] < MAX_EXAMPLES_PER_CATEGORY or node["name"] == "SPMapStatus":
                 sample_emitted[category] += 1
                 REPORT.append(
                     f"FIELD_SAMPLE category={category} source={node['name']!r} "
@@ -430,7 +431,8 @@ def scan_child_properties(space, objects, groups, blocks, current_block, current
                     f"flags_A=0x{flags_a:08X} "
                     f"next_B=0x{next_b:X} next_B_status={next_b_status} "
                     f"name_B_id=0x{name_b[0]:08X} name_B={name_b_value!r} "
-                    f"flags_B=0x{flags_b:08X} raw={raw.hex()}"
+                    f"flags_B=0x{flags_b:08X} owner_tag_byte=0x{owner_tag_byte:02X} "
+                    f"raw={raw.hex()}"
                 )
 
     for category in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION"):
@@ -463,8 +465,12 @@ def scan_child_properties(space, objects, groups, blocks, current_block, current
     chain_totals = collections.defaultdict(collections.Counter)
     for category in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION"):
         chosen = []
-        for node, head in candidate_records[category]:
-            if len(chosen) >= 6:
+        ordered_candidates = sorted(
+            candidate_records[category],
+            key=lambda item: (item[0]["name"] != "SPMapStatus", item[0]["index"]),
+        )
+        for node, head in ordered_candidates:
+            if len(chosen) >= 6 and node["name"] != "SPMapStatus":
                 break
             raw, rr = read_exact(space, head, 0x38)
             if raw is None:
