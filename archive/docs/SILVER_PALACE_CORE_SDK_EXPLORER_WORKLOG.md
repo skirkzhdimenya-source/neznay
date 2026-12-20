@@ -2799,3 +2799,55 @@ The `+0x38` analysis is only raw-bit correlation between linked and null fields.
 - CP25 should determine whether the existing `HYP_UStruct_FindFieldByName` hypothesis is correct end-to-end, expose the registration dispatcher's full data flow, and identify what data structure owns the `FField::AddCppProperty` method-name pointer cell.
 - Keep any eventual IDA rename/comment promotion separate and incremental, only after full pseudocode and direct call/dataflow evidence establish the behavior.
 - Do not repeat CP23's broad displacement census. Other candidate heads/links remain unresolved. Keep the existing core 1.0.0.31 versus current IDA input version association explicitly unconfirmed until an exact executable identity is captured.
+
+
+## CP25 user result reviewed — targeted Reflection lookup, property registration and diagnostic source record (2026-12-20)
+
+### Preserved raw report and repository state
+
+- User uploaded `SilverPalace_Reflection_Targeted_Trace_IDA_20261220_163757.txt` (4,162 lines; Git tree size 192,939 bytes; Git blob `93be81275c52a609d4c511ae4a61dd33bedb608e`).
+- It was initially uploaded at repository root. The full UTF-8 content was copied into `archive/reports/ida/SilverPalace_Reflection_Targeted_Trace_IDA_20261220_163757.txt`; readback returned the same Git blob SHA, then the misplaced root copy was deleted. No separate terminal transcript was uploaded or inferred.
+- Canonical report: https://github.com/skirkzhdimenya-source/neznay/blob/main/archive/reports/ida/SilverPalace_Reflection_Targeted_Trace_IDA_20261220_163757.txt
+- Current main after move: `1de4645b690c03910aa8697152ec3e3a8cdeb652`. Recursive tree: 305 entries, `truncated=false`; root exactly `archive/` and `j.txt`; `j.txt` blob unchanged at `373cef88ca2876c342b2a778cafdeff4b2d68986`.
+
+### CP25 run identity and safety
+
+- IDA image base `0x100000000`; input binary size 223,521,760 bytes; bundle `com.elementagames.silverpalace.apple`; `CFBundleShortVersionString=1001.0.1`, `CFBundleVersion=1`.
+- Exact Mach-O UUID and executable hash were not collected. Do not equate this IDA image with the core dataset's internal 1.0.0.31 build or the later 1.0.0.33 build.
+- 15 target functions were requested. Hex-Rays status was OK for the target functions; `sub_1047B04C4` pseudocode was truncated by the probe's 26,000-character cap (26,157 total). Do not treat that caller's report as a complete decompilation.
+- Static IDA only. Report says `IDB_MODIFIED=NO`, zero renames/comments/patches/type changes, no process attach, no live-memory read and no game-memory write. `FPropertyLayoutValidated=NO` remains mandatory.
+
+### Confirmed field-lookup behavior
+
+- `HYP_UStruct_FindFieldByName` at `0x1036244BC..0x1036246A4` is now strongly confirmed as a UStruct field-name lookup routine, not merely an offset hypothesis:
+  - It rejects a null requested name, initializes iteration state through `sub_1036795AC`, compares the requested FName against the FField name pair at `FField +0x20`, and returns the matching FField.
+  - It advances through FField nodes by loading `FField +0x18` (Next).
+  - The iterator helper seeds the first node from `UStruct +0x50` (ChildProperties).
+  - It checks FFieldClass flags through `FFieldClass +0x10` using mask `0x4018001`, and applies an additional byte-flag filter at `FField +0x3B` bit 5. The meanings of these flag bits are not decoded here.
+  - The helper records options from the third argument bits; observed behavior gates superclass traversal through virtual slot `+0x2D0`, a secondary 16-byte-stride pointer/count sequence at `UStruct +0x358/+0x360`, and the deprecated-field filter. Do not assign named enum constants or a definitive member name to the secondary sequence yet.
+- Therefore `UStruct.ChildProperties +0x50`, `FField.Next +0x18`, and the already established `FField.Name +0x20` are directly corroborated together by full lookup/helper pseudocode. This evidence is scoped to the current IDA input binary; no IDB rename has yet been applied.
+- `sub_1036795AC` initializes the iterator state (owner, current ChildProperties head, index and traversal/filter bits) and handles next-structure/interface-list transitions. Its role is supported strongly enough for a semantic name in the next incremental IDA naming pass.
+- Five direct callers were confirmed: `sub_103624234`, `sub_103CE544C`, `sub_103CE5744`, `sub_103CE5838`, and `sub_1047B04C4`. The latter contains `CopyPropertiesForUnrelatedObjects: Old/New` diagnostic strings, but its pseudocode is truncated; do not promote its name from this trace alone.
+- Planned incremental IDA delta (not yet applied): rename `0x1036244BC` to `UStruct_FindFFieldByName` and `0x1036795AC` to `UStruct_InitFieldIterator`, with comments recording the exact evidence and remaining unknown flag semantics. Apply only if current IDB names are still the expected HYP_/generic names; preserve any analyst-owned names. After successful IDA verification, update the cumulative rename registry and verify only these delta entries.
+
+### Property registration path — useful but not FProperty layout proof
+
+- `sub_10139C710` (`FArrayProperty`) forwards descriptor storage at `v0+184`, type name, flags `0x200000` / `0x208001`, another metadata address at `v0+120`, and callback `sub_10137B0E8`.
+- `sub_10139C768` (`FObjectPropertyBase`) forwards `v0+232`, type name, flags `0x4000000` / `0x4008001`, `v0+104`, and callback `sub_101382050`.
+- `sub_10132AE30` (`FFieldPathProperty`) forwards `v1+544`, type name, flags `0x10000000000000` / `0x10000000008001`, the incoming argument, and callback `sub_1012DB9E4`.
+- `sub_1012D6800` is a one-instruction forwarding thunk to `sub_1012D9708`. The latter is the shared generic registration-descriptor path: it initializes a record from name/flags/metadata/callback arguments, parses the type name, appends the descriptor to a global growable array (`qword_10D21A500`, count/capacity state at `qword_10D21A508`), and inserts it into a global lookup structure (`qword_10D21A840`).
+- The three callbacks allocate distinct descriptor-like objects (128 bytes for the array path; 120 bytes for object and field-path paths), initialize vtables/metadata and return. Their exact C++ names and full descriptor member semantics remain unresolved.
+- This is evidence for a shared FProperty type-registration system, not evidence that owner offsets `+0x70/+0x78/+0x80/+0x88` or FProperty link slots `+0x48/+0x50/+0x58/+0x60` have particular member names. Keep `FPropertyLayoutValidated=NO`.
+
+### FField::AddCppProperty data-anchor result
+
+- The string pointer cell `0x10B62EC78` contains a pointer to the `FField::AddCppProperty` string at `0x10A8E8998`; its only direct cell xref is an address load at `0x1012DA2B0` inside `sub_1012DA2A8`.
+- The adjacent qword record includes a pointer to `./Runtime/CoreUObject/Private/UObject/Field.cpp`, a packed-looking value `0x10000021F`, and pointer `0x10D213940`. Neighboring records reference `FieldPath.cpp` and diagnostic strings such as `Serialized null owner for property` and `Failed to resolve property owner from Property`.
+- This neighborhood is more consistent with generated assertion/diagnostic source metadata than a vtable or method implementation table, but the schema is not proven. The xref only proves that `sub_1012DA2A8` loads the string address; it does not prove a call or implementation of `FField::AddCppProperty`.
+- `sub_1012DA2A8` itself was not among the 15 decompiled targets. Next narrow trace should inspect this function and its callers/callees to establish what consumes the source-record pointer and whether it is an assertion/log helper.
+
+### Next step
+
+1. Produce a small incremental IDA pass that applies and verifies only the two supported semantic renames above, after checking current names in the persistent IDB. Add short repeatable comments with the evidence and note unresolved filter bits/secondary sequence semantics. Update the cumulative rename manifest only after successful IDA verification.
+2. In the same narrow pass (or a tightly scoped follow-up), inspect `sub_1012DA2A8` around `0x1012DA2B0`, its full pseudocode and direct callers to identify the diagnostic/source-record consumer. Do not label the record as a vtable or an AddCppProperty implementation without this evidence.
+3. Do not repeat CP23's broad offset scan. Keep all other owner-head/FProperty-link candidates unpromoted; keep `FPropertyLayoutValidated=NO`. Preserve the IDA/core binary version mismatch as unresolved until UUID/hash evidence exists.
