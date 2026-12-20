@@ -500,6 +500,8 @@ def run():
                 f"FirstCandidateSlot=0x{SLOT_START:X}",
                 f"SlotStep=0x{SLOT_STEP:X}",
                 "CandidateInterpretation=NONE; address/type correlation only",
+                "ObjectAllocationExtent=UNKNOWN; slots may extend beyond an object's true allocation",
+                "AdjacentAllocationNoise=REVIEW_REQUIRED for high offsets until class sizes are established",
                 "FNameSecondWordInterpretation=NONE_RAW_ONLY",
             ])
 
