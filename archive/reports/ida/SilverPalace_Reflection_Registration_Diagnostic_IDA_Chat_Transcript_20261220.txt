@@ -1,0 +1,229 @@
+SILVER PALACE REFLECTION REGISTRATION / DIAGNOSTIC RECORD TRACE — CP26
+=====================================================================
+Purpose: apply a guarded incremental naming delta for CP25-confirmed lookup and registration functions, and inspect the consumer of the FField::AddCppProperty source-record pointer.
+Only function names and function comments in this explicit delta may be changed. No instruction bytes, types, structures, app files, process memory or game memory are changed.
+ExpectedImageBase=0x100000000
+ACTUAL_IMAGEBASE=0x100000000
+IMAGEBASE_CHECK=PASS
+
+A. GUARDED INCREMENTAL IDA FUNCTION-NAME / COMMENT DELTA
+--------------------------------------------------------
+RENAMED ea=0x1036244BC old='HYP_UStruct_FindFieldByName' final='UStruct_FindFFieldByName' desired='UStruct_FindFFieldByName' verified=True
+RENAMED ea=0x1036795AC old='sub_1036795AC' final='UStruct_InitFieldIterator' desired='UStruct_InitFieldIterator' verified=True
+RENAMED ea=0x1012D9708 old='sub_1012D9708' final='FProperty_RegisterTypeDescriptor' desired='FProperty_RegisterTypeDescriptor' verified=True
+SKIP_NON_GENERIC_EXISTING_NAME ea=0x1012D6800 old='j_FProperty_RegisterTypeDescriptor' final='j_FProperty_RegisterTypeDescriptor' desired='FProperty_RegisterTypeDescriptor_Thunk' verified=False
+RENAMED ea=0x10139C710 old='sub_10139C710' final='FArrayProperty_RegisterTypeDescriptor' desired='FArrayProperty_RegisterTypeDescriptor' verified=True
+RENAMED ea=0x10139C768 old='sub_10139C768' final='FObjectPropertyBase_RegisterTypeDescriptor' desired='FObjectPropertyBase_RegisterTypeDescriptor' verified=True
+RENAMED ea=0x10132AE30 old='sub_10132AE30' final='FFieldPathProperty_RegisterTypeDescriptor' desired='FFieldPathProperty_RegisterTypeDescriptor' verified=True
+RENAMED ea=0x10137B0E8 old='sub_10137B0E8' final='FArrayProperty_CreateRegistrationDescriptor' desired='FArrayProperty_CreateRegistrationDescriptor' verified=True
+RENAMED ea=0x101382050 old='sub_101382050' final='FObjectPropertyBase_CreateRegistrationDescriptor' desired='FObjectPropertyBase_CreateRegistrationDescriptor' verified=True
+RENAMED ea=0x1012DB9E4 old='sub_1012DB9E4' final='FFieldPathProperty_CreateRegistrationDescriptor' desired='FFieldPathProperty_CreateRegistrationDescriptor' verified=True
+RENAME_DELTA_COUNTS {'RENAMED': 9, 'ALREADY_CORRECT': 0, 'SKIP_NON_GENERIC_EXISTING_NAME': 1, 'SKIP_NOT_FUNCTION': 0, 'NAME_COLLISION_OR_ERROR': 0, 'COMMENT_ERRORS': 0, 'VERIFIED': 9}
+RENAME_DELTA_REQUESTED=10
+RENAME_DELTA_VERIFIED=9
+
+B. IDA INPUT BINARY IDENTITY
+----------------------------
+IDA_DATABASE=SilverPalaceClient
+INPUT_FILE=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+INPUT_FILE_SIZE=223521760
+INPUT_FILE_MTIME_NS=1797662045261650644
+INPUT_SHA256=978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b
+INPUT_MACHO_UUID=149022EB-5FDB-350F-8818-F8AB7AE9DAA0
+INPUT_MACHO_UUID_STATUS=CPU_TYPE_0x100000C
+BUNDLE_INFO_PATH=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/Info.plist
+CFBundleIdentifier='com.elementagames.silverpalace.apple'
+CFBundleName='Silver Palace'
+CFBundleShortVersionString='1001.0.1'
+CFBundleVersion='1'
+BUNDLE_INFO_STATUS=READ_ONLY_OK
+
+C. FField::AddCppProperty SOURCE-RECORD DATA WINDOW
+--------------------------------------------------
+DATA_SEGMENT='__const' range=0x10B580000-0x10CED5690
+DATA_WINDOW=0x10B62EBF8-0x10B62ED00
+QWORD cell=0x10B62EBF8 value=0x300000232 name='<unnamed>' string=''
+QWORD cell=0x10B62EC00 value=0x10D21393F name='unk_10D21393F' string=''
+QWORD cell=0x10B62EC08 value=0x0 name='<unnamed>' string=''
+QWORD cell=0x10B62EC10 value=0x0 name='<unnamed>' string=''
+QWORD cell=0x10B62EC18 value=0x1012DA038 name='nullsub_1459' string=''
+  CELL_XREF from=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C instruction=ADRL X8, off_10B62EC18
+  CELL_XREF from=0x1012D9FB8 function=0x1012D9FB8:sub_1012D9FB8 instruction=ADRL X8, off_10B62EC18
+  VALUE_XREF from=0x10B62EC18 function=<none> instruction=DCQ nullsub_1459
+QWORD cell=0x10B62EC20 value=0x1012DA03C name='j___ZdlPv_416' string=''
+  VALUE_XREF from=0x10B62EC20 function=<none> instruction=DCQ j___ZdlPv_416
+QWORD cell=0x10B62EC28 value=0x1012DA0E4 name='sub_1012DA0E4' string=''
+  VALUE_XREF from=0x101378B04 function=0x101378AE8:sub_101378AE8 instruction=BL sub_1012DA0E4
+  VALUE_XREF from=0x10B62EC28 function=<none> instruction=DCQ sub_1012DA0E4
+QWORD cell=0x10B62EC30 value=0x1012DA0D8 name='sub_1012DA0D8' string=''
+  VALUE_XREF from=0x10B628150 function=<none> instruction=DCQ sub_1012DA0D8
+  VALUE_XREF from=0x10B62A3A0 function=<none> instruction=DCQ sub_1012DA0D8
+  VALUE_XREF from=0x10B62A700 function=<none> instruction=DCQ sub_1012DA0D8
+  VALUE_XREF from=0x10B62A940 function=<none> instruction=DCQ sub_1012DA0D8
+  VALUE_XREF from=0x10B62AC00 function=<none> instruction=DCQ sub_1012DA0D8
+  VALUE_XREF from=0x10B62AE40 function=<none> instruction=DCQ sub_1012DA0D8
+  VALUE_XREF from=0x10B62B160 function=<none> instruction=DCQ sub_1012DA0D8
+  VALUE_XREF from=0x10B62B3A0 function=<none> instruction=DCQ sub_1012DA0D8
+  VALUE_XREF from=0x10B62B620 function=<none> instruction=DCQ sub_1012DA0D8
+  VALUE_XREF from=0x10B62B860 function=<none> instruction=DCQ sub_1012DA0D8
+  VALUE_XREF from=0x10B62BB60 function=<none> instruction=DCQ sub_1012DA0D8
+  VALUE_XREF from=0x10B62BDA0 function=<none> instruction=DCQ sub_1012DA0D8
+  VALUE_XREFS_TRUNCATED shown=12 total=87
+QWORD cell=0x10B62EC38 value=0x1012D8338 name='nullsub_1457' string=''
+  VALUE_XREF from=0x10137B4BC function=0x10137B4A8:sub_10137B4A8 instruction=BL nullsub_1457
+  VALUE_XREF from=0x1013A09EC function=0x1013A09D4:sub_1013A09D4 instruction=BL nullsub_1457
+  VALUE_XREF from=0x1013A9618 function=0x1013A9604:sub_1013A9604 instruction=BL nullsub_1457
+  VALUE_XREF from=0x1013B87EC function=0x1013B87D8:sub_1013B87D8 instruction=BL nullsub_1457
+  VALUE_XREF from=0x1013C25EC function=0x1013C25D8:sub_1013C25D8 instruction=BL nullsub_1457
+  VALUE_XREF from=0x1013C9254 function=0x1013C923C:sub_1013C923C instruction=BL nullsub_1457
+  VALUE_XREF from=0x10B628158 function=<none> instruction=DCQ nullsub_1457
+  VALUE_XREF from=0x10B62A3A8 function=<none> instruction=DCQ nullsub_1457
+  VALUE_XREF from=0x10B62A708 function=<none> instruction=DCQ nullsub_1457
+  VALUE_XREF from=0x10B62A948 function=<none> instruction=DCQ nullsub_1457
+  VALUE_XREF from=0x10B62AC08 function=<none> instruction=DCQ nullsub_1457
+  VALUE_XREF from=0x10B62AE48 function=<none> instruction=DCQ nullsub_1457
+  VALUE_XREFS_TRUNCATED shown=12 total=79
+QWORD cell=0x10B62EC40 value=0x1012DA174 name='nullsub_1461' string=''
+  VALUE_XREF from=0x101382348 function=0x1013822F8:sub_1013822F8 instruction=BL nullsub_1461
+  VALUE_XREF from=0x1013A5224 function=0x1013A51D4:sub_1013A51D4 instruction=BL nullsub_1461
+  VALUE_XREF from=0x1013A5E1C function=0x1013A5DCC:sub_1013A5DCC instruction=BL nullsub_1461
+  VALUE_XREF from=0x1013B30EC function=0x1013B309C:sub_1013B309C instruction=BL nullsub_1461
+  VALUE_XREF from=0x10B628160 function=<none> instruction=DCQ nullsub_1461
+  VALUE_XREF from=0x10B62A3B0 function=<none> instruction=DCQ nullsub_1461
+  VALUE_XREF from=0x10B62A710 function=<none> instruction=DCQ nullsub_1461
+  VALUE_XREF from=0x10B62A950 function=<none> instruction=DCQ nullsub_1461
+  VALUE_XREF from=0x10B62AC10 function=<none> instruction=DCQ nullsub_1461
+  VALUE_XREF from=0x10B62AE50 function=<none> instruction=DCQ nullsub_1461
+  VALUE_XREF from=0x10B62B170 function=<none> instruction=DCQ nullsub_1461
+  VALUE_XREF from=0x10B62B3B0 function=<none> instruction=DCQ nullsub_1461
+  VALUE_XREFS_TRUNCATED shown=12 total=63
+QWORD cell=0x10B62EC48 value=0x1012D7634 name='sub_1012D7634' string=''
+  VALUE_XREF from=0x10137E50C function=0x10137E4F8:sub_10137E4F8 instruction=BL sub_1012D7634
+  VALUE_XREF from=0x1013828E0 function=0x1013828A0:sub_1013828A0 instruction=B sub_1012D7634
+  VALUE_XREF from=0x1013A0F94 function=0x1013A0F54:sub_1013A0F54 instruction=B sub_1012D7634
+  VALUE_XREF from=0x1013A5178 function=0x1013A50F8:sub_1013A50F8 instruction=B sub_1012D7634
+  VALUE_XREF from=0x1013A6AEC function=0x1013A6AAC:sub_1013A6AAC instruction=B sub_1012D7634
+  VALUE_XREF from=0x1013AE064 function=0x1013AE050:sub_1013AE050 instruction=BL sub_1012D7634
+  VALUE_XREF from=0x1013B3358 function=0x1013B32D8:sub_1013B32D8 instruction=B sub_1012D7634
+  VALUE_XREF from=0x1013B86BC function=0x1013B86A8:sub_1013B86A8 instruction=BL sub_1012D7634
+  VALUE_XREF from=0x1013C3F7C function=0x1013C3F68:sub_1013C3F68 instruction=BL sub_1012D7634
+  VALUE_XREF from=0x1013C9424 function=0x1013C93E4:sub_1013C93E4 instruction=B sub_1012D7634
+  VALUE_XREF from=0x10B628168 function=<none> instruction=DCQ sub_1012D7634
+  VALUE_XREF from=0x10B62A3B8 function=<none> instruction=DCQ sub_1012D7634
+  VALUE_XREFS_TRUNCATED shown=12 total=55
+QWORD cell=0x10B62EC50 value=0x1012DA2A8 name='sub_1012DA2A8' string=''
+  VALUE_XREF from=0x10B628170 function=<none> instruction=DCQ sub_1012DA2A8
+  VALUE_XREF from=0x10B62A3C0 function=<none> instruction=DCQ sub_1012DA2A8
+  VALUE_XREF from=0x10B62A720 function=<none> instruction=DCQ sub_1012DA2A8
+  VALUE_XREF from=0x10B62A960 function=<none> instruction=DCQ sub_1012DA2A8
+  VALUE_XREF from=0x10B62AC20 function=<none> instruction=DCQ sub_1012DA2A8
+  VALUE_XREF from=0x10B62AE60 function=<none> instruction=DCQ sub_1012DA2A8
+  VALUE_XREF from=0x10B62B180 function=<none> instruction=DCQ sub_1012DA2A8
+  VALUE_XREF from=0x10B62B3C0 function=<none> instruction=DCQ sub_1012DA2A8
+  VALUE_XREF from=0x10B62B640 function=<none> instruction=DCQ sub_1012DA2A8
+  VALUE_XREF from=0x10B62B880 function=<none> instruction=DCQ sub_1012DA2A8
+  VALUE_XREF from=0x10B62BB80 function=<none> instruction=DCQ sub_1012DA2A8
+  VALUE_XREF from=0x10B62BDC0 function=<none> instruction=DCQ sub_1012DA2A8
+  VALUE_XREFS_TRUNCATED shown=12 total=77
+QWORD cell=0x10B62EC58 value=0x1012DA0D4 name='nullsub_1460' string=''
+  VALUE_XREF from=0x10B628178 function=<none> instruction=DCQ nullsub_1460
+  VALUE_XREF from=0x10B62A3C8 function=<none> instruction=DCQ nullsub_1460
+  VALUE_XREF from=0x10B62A728 function=<none> instruction=DCQ nullsub_1460
+  VALUE_XREF from=0x10B62BBDC
+QWORD cell=0x10B62EC60 value=0x1012DA59C name='nullsub_1462' string=''
+  VALUE_XREF from=0x101378D98 function=0x101378D68:sub_101378D68 instruction=B nullsub_1462
+  VALUE_XREF from=0x10137B560 function=0x10137B4EC:sub_10137B4EC instruction=BL nullsub_1462
+  VALUE_XREF from=0x1013827D0 function=0x101382750:sub_101382750 instruction=B nullsub_1462
+  VALUE_XREF from=0x10B62EC60 function=<none> instruction=DCQ nullsub_1462
+QWORD cell=0x10B62EC68 value=0x10129EE88 name='sub_10129EE88' string=''
+  VALUE_XREF from=0x10B628188 function=<none> instruction=DCQ sub_10129EE88
+  VALUE_XREF from=0x10B62A3D8 function=<none> instruction=DCQ sub_10129EE88
+  VALUE_XREF from=0x10B62A738 function=<none> instruction=DCQ sub_10129EE88
+  VALUE_XREF from=0x10B62A978 function=<none> instruction=DCQ sub_10129EE88
+  VALUE_XREF from=0x10B62AC38 function=<none> instruction=DCQ sub_10129EE88
+  VALUE_XREF from=0x10B62AE78 function=<none> instruction=DCQ sub_10129EE88
+  VALUE_XREF from=0x10B62B198 function=<none> instruction=DCQ sub_10129EE88
+  VALUE_XREF from=0x10B62B3D8 function=<none> instruction=DCQ sub_10129EE88
+  VALUE_XREF from=0x10B62B658 function=<none> instruction=DCQ sub_10129EE88
+  VALUE_XREF from=0x10B62B898 function=<none> instruction=DCQ sub_10129EE88
+  VALUE_XREF from=0x10B62BB98 function=<none> instruction=DCQ sub_10129EE88
+  VALUE_XREF from=0x10B62BDD8 function=<none> instruction=DCQ sub_10129EE88
+  VALUE_XREFS_TRUNCATED shown=12 total=77
+QWORD cell=0x10B62EC70 value=0x10129EE90 name='nullsub_1397' string=''
+  VALUE_XREF from=0x10B628190 function=<none> instruction=DCQ nullsub_1397
+  VALUE_XREF from=0x10B62A3E0 function=<none> instruction=DCQ nullsub_1397
+  VALUE_XREF from=0x10B62A740 function=<none> instruction=DCQ nullsub_1397
+  VALUE_XREF from=0x10B62A980 function=<none> instruction=DCQ nullsub_1397
+  VALUE_XREF from=0x10B62AC40 function=<none> instruction=DCQ nullsub_1397
+  VALUE_XREF from=0x10B62AE80 function=<none> instruction=DCQ nullsub_1397
+  VALUE_XREF from=0x10B62B1A0 function=<none> instruction=DCQ nullsub_1397
+  VALUE_XREF from=0x10B62B3E0 function=<none> instruction=DCQ nullsub_1397
+  VALUE_XREF from=0x10B62B660 function=<none> instruction=DCQ nullsub_1397
+  VALUE_XREF from=0x10B62BB A
+QWORD cell=0x10B62EC78 value=0x10A8E8998 name='aFfieldAddcpppr' string='FField::AddCppProperty'
+  CELL_XREF from=0x1012DA2B0 function=0x1012DA2A8:sub_1012DA2A8 instruction=ADRL X1, off_10B62EC78; "FField::AddCppProperty"
+  VALUE_XREF from=0x10B62EC78 function=<none> instruction=DCQ aFfieldAddcpppr
+QWORD cell=0x10B62EC80 value=0x10A248513 name='aRuntimeCoreuob_21' string='./Runtime/CoreUObject/Private/UObject/Field.cpp'
+  VALUE_XREF from=0x10B62EC80 function=<none> instruction=DCQ aRuntimeCoreuob_21
+QWORD cell=0x10B62EC88 value=0x10000021F name='<unnamed>' string=''
+QWORD cell=0x10B62EC90 value=0x10D213940 name='unk_10D213940' string=''
+QWORD cell=0x10B62EC98 value=0x10A8E89C6 name='aF_1589' string='F'
+  CELL_XREF from=0x1012DABB8 function=0x1012DAB2C:sub_1012DAB2C instruction=ADRL X1, off_10B62EC98; "F"
+  VALUE_XREF from=0x10B62EC98 function=<none> instruction=DCQ aF_1589
+QWORD cell=0x10B62ECA0 value=0x10A248543 name='aRuntimeCoreuob_22' string='./Runtime/CoreUObject/Private/UObject/FieldPath.cpp'
+  VALUE_XREF from=0x10B62ECA0 function=<none> instruction=DCQ aRuntimeCoreuob_22
+  VALUE_XREF from=0x10B62ECC0 function=<none> instruction=DCQ aRuntimeCoreuob_22
+  VALUE_XREF from=0x10B62ECE0 function=<none> instruction=DCQ aRuntimeCoreuob_22
+  VALUE_XREF from=0x10B62ED00 function=<none> instruction=DCQ aRuntimeCoreuob_22
+QWORD cell=0x10B62ECA8 value=0x6000000AA name='<unnamed>' string=''
+QWORD cell=0x10B62ECB0 value=0x10D213941 name='unk_10D213941' string=''
+QWORD cell=0x10B62ECB8 value=0x10A8E8A4A name='aN_649' string='N'
+  CELL_XREF from=0x1012DB8AC function=0x1012DB590:sub_1012DB590 instruction=ADRL X1, off_10B62ECB8; "N"
+QWORD cell=0x10B62ECC0 value=0x10A248543 name='aRuntimeCoreuob_22' string='./Runtime/CoreUObject/Private/UObject/FieldPath.cpp'
+QWORD cell=0x10B62ECC8 value=0x60000014E name='<unnamed>' string=''
+QWORD cell=0x10B62ECD0 value=0x10D213942 name='unk_10D213942' string=''
+QWORD cell=0x10B62ECD8 value=0x10A8E8AC0 name='aSerializedNull' string='Serialized null owner for property "%s'
+QWORD cell=0x10B62ECE0 value=0x10A248543 name='aRuntimeCoreuob_22' string='./Runtime/CoreUObject/Private/UObject/FieldPath.cpp'
+QWORD cell=0x10B62ECE8 value=0x600000167 name='<unnamed>' string=''
+QWORD cell=0x10B62ECF0 value=0x10D213943 name='unk_10D213943' string=''
+QWORD cell=0x10B62ECF8 value=0x10A8E8B10 name='aFailedToResolv_2' string='Failed to resolve property owner from Path "%s"'
+  CELL_XREF from=0x1012DB968 function=0x1012DB590:sub_1012DB590 instruction=ADRL X1, off_10B62ECF8; "Failed to resolve property owner from P"...
+  VALUE_XREF from=0x10B62ECF8 function=<none> instruction=DCQ aFailedToResolv_2
+  VALUE_XREF from=0x10B62ED00 function=<none> instruction=DCQ aRuntimeCoreuob_22
+ADD_CPP_PROPERTY_CELL_XREF_COUNT=1
+
+========================================================================================================
+TARGET_FUNCTION label='function_loading_FField_AddCppProperty_source_record' requested_ea=0x1012DA2A8
+FUNCTION=0x1012DA2A8-0x1012DA2BC size=0x14 name='sub_1012DA2A8'
+FUNCTION_COMMENT=
+DIRECT_CALLERS=0
+DISASSEMBLY_BEGIN
+  0x1012DA2A8: ADRL X0, byte_10D5240C0
+  0x1012DA2B0: ADRL X1, off_10B62EC78; "FField::AddCppProperty"
+  0x1012DA2B8: B sub_101071CF0
+DISASSEMBLY_INSTRUCTIONS_SHOWN=3
+DIRECT_CALLEE_FUNCTIONS=1
+  CALLEE ea=0x101071CF0 callsite=0x1012DA2B8 name='sub_101071CF0'
+DECOMPILER_STATUS=OK
+PSEUDOCODE_BEGIN
+__int64 sub_1012DA2A8()
+{
+  return sub_101071CF0(&byte_10D5240C0, &off_10B62EC78);
+}
+
+PSEUDOCODE_END
+
+FINAL SAFETY / STATUS
+---------------------
+RENAME_DELTA_SIZE=10
+IDB_CHANGES_LIMITED_TO_EXPLICIT_FUNCTION_NAME_COMMENT_DELTA=YES
+BYTES_PATCHED=0
+TYPE_INFO_CHANGED=NO
+STRUCTURES_CHANGED=NO
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+GAME_MEMORY_WRITTEN=NO
+APP_BINARY_MODIFIED=NO
+CORE_CAPTURED_OR_MODIFIED=NO
+FPropertyLayoutValidated=NO
+CP26_STATUS=READ_ONLY_DIAGNOSTIC_TRACE_WITH_GUARDED_IDB_NAME_COMMENT_DELTA
