@@ -2029,3 +2029,37 @@ Inspect the generated report and the two PNGs. If both exact packages resolve to
 - The arrow notch remains unresolved. The exact layout for the Panel_Track-to-CanvasPanel_34 slot, Panel_Arrow's slot inside Panel_Track, and Img_Track_Arrow's slot inside Panel_Arrow is still missing.
 - Next probe must enumerate every CanvasPanelSlot export in the exact 2K pointer package into one collision-free report. Each entry must carry its export index, full object path, Outer.ObjectPath, Content.ObjectPath, anchors, offsets, alignment, auto-size, and ZOrder. Do not write files by export name alone and do not rerun the previous broad scan merely to recover these fields.
 - After the unique slot mapping is recovered, inspect/export only `bg_map_prompt_04` if its PNG is not already present locally. Keep the HUD unchanged until the rendered silhouette is accounted for.
+
+
+## 64. Focused collision-free BigMap 2K CanvasPanelSlot probe added — 2026-12-20
+
+### Source change
+- Added `--bigmap-pointer-slots-only` to [MapUIParameterAssetTrace.cs](../source/tools/map_asset_inventory/chest_probe/MapUIParameterAssetTrace.cs).
+- In this mode, the provider registers only `pakchunk0-extern-iosclient.utoc` from PlayCover. It still validates the embedded zero-GUID Default AES key against that exact Extern UTOC and mounts it before reading the widget.
+- It selects exactly one package whose file path ends with `/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.uasset`. If zero or multiple matches are found, it stops and prints candidate paths instead of guessing.
+- It loads only that package and serializes every `CanvasPanelSlot` export into one report. Each section includes the zero-based `GetExports()` enumeration index, export name/class, `Outer.ObjectPath`, `Properties.Parent.ObjectPath`, `Properties.Content.ObjectPath`, and the complete object JSON (including LayoutData, offsets, anchors, alignment, auto-size and ZOrder when present).
+- The mode writes `BigMapPointer_CanvasPanelSlot_Trace.txt` to the requested output directory and copies it to the clipboard when `/usr/bin/pbcopy` is available.
+- The previous default execution path is kept in the `else` branch with its original 18-source registration and existing TableData/widget scanning. The new flag returns before the TableData scan and regular widget-package loop, so it avoids both broad scans and the old filename collision pattern.
+
+### Verification status
+- The source was read back from `main`; the flag has exactly one declaration, its true branch registers only Extern, the exact 2K package suffix is present, and all four identity fields (export index, Outer path, Parent path, Content path) are emitted.
+- The latest recursive tree check was complete (173 entries, not truncated); root remains exactly `archive/` and `j.txt`; the `j.txt` blob SHA remains `59543ab61e427998ea6c7c80a2a90d4d8617a319`.
+- This environment did not run the CUE4Parse project against the user's local PlayCover files and did not verify a macOS build. The new mode's execution result remains pending the user's local run; do not describe the trace as generated yet.
+
+### Run the focused probe on the user's Mac
+```bash
+set -euo pipefail
+
+cd ~/SilverPalaceMapInventory/chest_probe
+
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/tools/map_asset_inventory/chest_probe/MapUIParameterAssetTrace.cs" -o MapUIParameterAssetTrace.cs
+
+OUT="$HOME/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_slots_only_20261220"
+
+dotnet run -v:q --project MapUIParameterAssetTrace.csproj -- /tmp/SilverPalace_AES_Key_All342.txt "$OUT" --bigmap-pointer-slots-only
+
+open "$OUT"
+```
+
+- Expected output file: `$OUT/BigMapPointer_CanvasPanelSlot_Trace.txt`. The user should paste its complete contents; preserve it verbatim in a new report and then identify the exact three slots for `Panel_Track`, `Panel_Arrow`, and `Img_Track_Arrow`.
+- No HUD edits, texture exports, asset changes, or live-game access are part of this probe.
