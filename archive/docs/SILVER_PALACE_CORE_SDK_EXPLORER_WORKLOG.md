@@ -410,3 +410,60 @@ Next action: user runs the two source files from that same revision on the exist
 - **Execution status: NOT RUN.**
 
 Next: user runs this source together with `core_address_space_probe.py` from that same immutable revision on the existing `~/sp.multikey.core`. Acceptance requires the complete active-block walk to land exactly at `0x9348` without decode errors, and at least one independent wide entry to decode strictly as UTF-16LE. If either fails, preserve exact first failure and do not force a layout.
+
+
+## CP2 active-block boundary validated; wide entries not found in bounded prefixes (2026-12-20)
+
+### User-run output preserved
+- User ran `fname_pool_active_block_validation_probe.py` from immutable revision `0acdbf936f6bdcab02fbda57bef70babe3dfae28`; both downloads completed, both sources passed `python3 -m py_compile`, the probe completed, and clipboard returned exit 0.
+- Raw report saved at `archive/reports/probes/SilverPalace_FNamePool_Active_Block_Validation_Probe_20261220.txt` and read back.
+- Source report evidence includes first 8 and last 16 records of the active block, all eight look-ahead slots, block-prefix scan counters, cursor bytes, read counters, and statuses.
+
+### Strong confirmation of CurrentBlock / CurrentByteCursor
+- Header read again reports `CurrentBlockCandidate=174` and `CurrentByteCursorCandidate=0x9348` (37,704 bytes).
+- Look-ahead pointer slots 175..182 are all exactly zero; all eight slot reads are successful and classify as NULL. This supports 174 being the current last initialized block in this snapshot. It does not establish total table capacity.
+- Active slot 174 resolves to `0x7C9C60010`, classified FILE_BACKED.
+- A single full read of exactly 37,704 bytes from the active block succeeded.
+- Sequential parser walked the entire interval `[0, 0x9348)`:
+  - 660 records;
+  - 660 narrow, 0 wide;
+  - 0 decode errors;
+  - next aligned entry offset is exactly `0x9348`;
+  - stop reason `EXACT_END_BOUNDARY`;
+  - final record index 659 begins at offset `0x92F8`, header `0x13AA`, length 78, and ends exactly at `0x9348`.
+- **Conclusion:** the field at allocator + 0x0C is strongly confirmed as the active block's byte cursor for this snapshot, and allocator + 0x08 is strongly confirmed as current block index 174. This is no longer merely a candidate based on a single preceding path and an arbitrary following memory region: the complete sequential entry walk ends exactly at the stored cursor with no trailing bytes or parser error.
+- The 64-byte read after cursor at `0x7C9C69358` still begins UTF-16-like tab/JSON text. It is outside `[0, CurrentByteCursor)`; do not treat it as another entry or as evidence against the exact boundary.
+
+### Wide-encoding search result — bounded negative only
+- The probe read the first 512 bytes from each of blocks 0..174:
+  - requested blocks: 175;
+  - successfully read: 175;
+  - unreadable: 0;
+  - parsed entries across prefixes: 1,831;
+  - wide entries: 0;
+  - decode errors: 0;
+  - prefixes ending due to the fixed 512-byte sample boundary: 168;
+  - other stops: 0.
+- **No wide entry was found in the first 512 bytes of any initialized block.** This does not prove that no wide FNameEntry exists later in those blocks or elsewhere in captured memory. Wide format remains unverified.
+- Active block's entire current prefix through cursor also has only narrow entries (660/660).
+
+### Counters and status
+- Total reads: 362; successes: 362; failures: 0; bytes returned: 128,872.
+- Eight look-ahead slots are all NULL; all 175 initialized block pointers remain confirmed from the preceding probe.
+- Existing core opened read-only; no new capture, process attach, game write, or IDA change.
+- Probe emitted `PROBE_STATUS=COMPLETE`, while `ACTIVE_CURSOR_STATUS=PROVISIONAL` and `WIDE_ENTRY_STATUS=PROVISIONAL` remain source-level status labels. Analyst assessment: cursor/index semantics are strongly supported by exact full walk; wide flag remains untested.
+
+### Current CP2 confidence update
+- `NameRegistry=0x10D6BDE00` already-runtime/core VA: **high confidence**.
+- Allocator-like structure at `0x10D6BDEC0`, leading lock-sized word, two uint32 fields, and pointer table at `+0x10): **strongly supported**.
+- `CurrentBlock=174`: **strongly supported / operationally confirmed for this snapshot** by all 175 valid pointer slots 0..174 plus eight NULL look-ahead slots.
+- `CurrentByteCursor=0x9348`: **strongly supported / operationally confirmed for this snapshot** by exact sequential walk of 660 entries to the stored boundary.
+- Narrow FNameEntry header/payload/alignment: **strongly validated on the tested samples and all 660 active-block entries**.
+- Wide FNameEntry encoding: **not yet validated**; none found in 1,831 bounded prefix entries.
+- FNameEntryId block/offset bit split, index unit/packing, FName field layout, Number semantics, DisplayIndex/case preservation, EName mapping and complete FNamePool semantics: **not validated**.
+
+### Next concrete step
+- Do not repeat the cursor walk or 175-slot pointer validation; those are now established for this core snapshot.
+- Investigate FNameEntryId packing with a targeted cross-check against the known UObject control objects already archived by CP1. Preserve the raw 32-bit words and candidate formulas side by side; don't assume high-16/low-16 until several independent object-name indices resolve to coherent entries in the validated block table.
+- Separately investigate wide entries with an evidence-driven strategy. The first 512 bytes of each block are negative only; before broadening the scan, infer each captured data allocation's safe readable extent from neighboring pointer layout / mapped segment bounds and explicitly cap each read. Do not equate the 4-MiB segment mapping with a FName block's logical capacity.
+- Once FNameEntryId mapping is confirmed, test FName's raw comparison/display/number fields using multiple objects and duplicate-number examples, then establish EName mapping independently. No bulk name export yet.
