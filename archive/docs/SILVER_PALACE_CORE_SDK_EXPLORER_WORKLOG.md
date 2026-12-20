@@ -2606,7 +2606,7 @@ The `+0x38` analysis is only raw-bit correlation between linked and null fields.
 ### Source and immutable revision
 
 - Added `archive/source/tools/core_sdk_explorer/ffield_native_use_ida_probe.py`.
-- Optimized immutable source revision: `712c849602c57563966f508ac8a8e0b5eec476d9`; Git blob: `de29474adfcdd6dd0d1e036299b189c902484bf3`.
+- Initial optimized source revision: `712c849602c57563966f508ac8a8e0b5eec476d9` (blob `de29474adfcdd6dd0d1e036299b189c902484bf3`). Final ambiguity-corrected immutable source revision: `4a54132196ecd72c1038ae129876db14e19b8397`; Git blob: `f87bcae0867dc9bb2fbe5271d034170a219a8c17`.
 - Source was read back from current `main`; Git blob matches the locally syntax-checked source. The scan stores only exact target-offset memory operands, formats disassembly lazily for selected windows, and caps retained pair examples to avoid unbounded sample memory growth.
 - The script is designed for the existing IDA Pro 9.4 ARM64 database with image base `0x100000000`. It refuses the scan if the image base differs.
 
@@ -2617,7 +2617,7 @@ The `+0x38` analysis is only raw-bit correlation between linked and null fields.
 - Report read/write counts and number of functions touching each offset, plus the highest-scoring functions with exact references.
 - Compare owner-head loads to later FField-link loads when the owner load's destination register equals the later link-load base register within 16 decoded instructions. This is a candidate register-flow heuristic only: it does not track intervening register clobbers and is not semantic proof.
 - Report self-based FField-link loads where the destination register is also the memory base register; include bounded disassembly windows, exact EAs and existing reflection-related function names to aid manual review.
-- Exact displacement operands only. Register-index/phrase memory operands are not treated as exact offset evidence. The scan does not infer a C++ member name from offsets alone.
+- Exact displacement operands only. Register-index/phrase memory operands are not treated as exact offset evidence. Offset `+0x50` belongs to both the owner-head and FField-link candidate domains; each matching operand is counted in both roles and must be disambiguated from the actual object/register context. The scan does not infer a C++ member name from offsets alone.
 - Full scan covers IDA's current defined function list and prints progress every 5,000 functions. Disassembly strings are produced only around selected matches, not for every decoded instruction.
 
 ### Safety and execution status
