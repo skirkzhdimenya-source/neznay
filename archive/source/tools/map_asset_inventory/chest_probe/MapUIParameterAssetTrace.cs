@@ -48,6 +48,7 @@ if (keys.Length != 342 || keys.Select(key => key.Guid).Distinct(StringComparer.O
 var sources = new List<ArchiveSource>();
 if (bigMapPointerSlotsOnly)
 {
+    AddSource("PlayCover global", playCoverPakRoot, "global.utoc");
     AddSource("Extern PlayCover", playCoverPakRoot, "pakchunk0-extern-iosclient.utoc");
 }
 else
@@ -118,6 +119,10 @@ if (externMountedReader is null)
 
 if (bigMapPointerSlotsOnly)
 {
+    if (provider.GlobalData is null)
+        throw new InvalidOperationException(
+            "CUE4Parse IoStore GlobalData is missing; PlayCover global.utoc was not loaded.");
+
     const string targetSuffix = "/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.uasset";
     var targetFiles = externMountedReader.Files.Values
         .Where(file => file.Path.Replace('\\', '/').EndsWith(targetSuffix, StringComparison.OrdinalIgnoreCase))
@@ -140,7 +145,8 @@ if (bigMapPointerSlotsOnly)
     slotReport.AppendLine("SILVER PALACE BIGMAP 2K POINTER CANVASPANELSLOT TRACE");
     slotReport.AppendLine("====================================================");
     slotReport.AppendLine("Generated: " + DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss zzz"));
-    slotReport.AppendLine("Mode: one exact Widget package; Extern PlayCover UTOC only");
+    slotReport.AppendLine("Mode: one exact Widget package; PlayCover global + Extern UTOCs only");
+    slotReport.AppendLine("IoStore GlobalData: initialized from PlayCover global.utoc");
     slotReport.AppendLine("Package: " + targetPackage.Name);
     slotReport.AppendLine("File: " + targetFile.Path);
     slotReport.AppendLine("Exports in package: " + targetPackage.ExportMapLength);
