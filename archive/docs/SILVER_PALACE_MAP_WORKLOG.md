@@ -2586,3 +2586,25 @@ open "$OUT"
 - The parent BigMap pointer placement remains an alignment-centered auto-size widget at local position (1280,720) inside the full-size `FramePointer` layer. No evidence yet establishes the main map root canvas as exactly 2560×1440.
 - Next inspect `WidgetTree.View.json` and `View.CanvasPanelSlot_0.json` (plus any additional `View.CanvasPanelSlot_*` records). This closes the last uninspected nested center subpanel; then decide whether the serialized layout is sufficient to calculate the root desired size or whether an actual Slate prepass/runtime geometry measurement is required. Do not invent a size.
 - No Swift HUD, live reader, Lua, or runtime widget has been changed in this work cycle.
+
+
+## 86. View / Radius subpanel confirmed collapsed; no missing root-size evidence — 2026-12-20
+
+### User-supplied result and preservation
+- The user's 05:06:24 terminal output, including both complete JSON objects (`View` and `View.CanvasPanelSlot_0`), is preserved at `archive/reports/probes/SilverPalace_BigMap_Pointer_View_Radius_Layout_Trace_20261220.txt`.
+- Report readback from main succeeded; current report blob: `4e0193e40c88c2396cff66f34883b7190bf739df`.
+- `j.txt` remains unchanged at blob `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
+
+### Confirmed nested View geometry
+- `View` is a child of the central `Pointer` CanvasPanel via `Pointer.CanvasPanelSlot_2`; that parent slot is centered with fixed 125×125 offsets.
+- `View` has exactly one exported child: `Radius` in `View.CanvasPanelSlot_0`.
+- `View` initial visibility is `Collapsed`. Its child `Radius` slot is centered at min/max anchors=(0.5,0.5), Alignment=(0.5,0.5), AutoSize=true, offsets Left=1, Top=-44, Bottom=37.5 (Right omitted/default). The slot does not specify a fixed width or height.
+- `Radius` brush is 125×125 and references `img_map_zhishi` (already recorded in section 85). This is an auxiliary central radius/view overlay, not `Img_BigMap_Arrow_1`.
+- Because `View` is initially Collapsed, this branch is not a visible contributor to the initial pointer display. If runtime Lua or animation changes its visibility, its later layout state may differ; no such state change is established by this JSON result.
+
+### Desired-size / research status
+- The View branch is now fully traced, and it does not supply a new explicit size for the outer `UMG_MiniMap_Pointer_C`.
+- The authentic off-screen arrow remains `Img_Track_Arrow` in `Panel_Arrow`, whose parent track and arrow panels are full-parent stretched. The separate center `point` / `View` / `Radius` branch is not the arrow.
+- The serialized Pointer root still has no explicit Width/Height/DesiredSize. The BigMap root still has no explicit design-size metadata in the extracted WidgetTree / generated class / CDO JSON. Do not equate any inner brush size or the 1280×720 centered placement with the full map viewport dimensions.
+- At this point another indiscriminate JSON dump is unlikely to resolve the question. The correct remaining evidence is either (a) an explicit size constraint/desired-size property in a different parent/widget metadata path or (b) actual runtime Slate geometry after a layout prepass, for the root BigMap canvas and the Pointer widget instance. The runtime measurement must be read-only and should record `CanvasPanel_Map`, `FramePointer`, `Pointer`, and `CanvasPanel_34` allotted/local geometries in the same frame.
+- No Swift HUD, live reader, Lua, or runtime widget has been changed in this work cycle.
