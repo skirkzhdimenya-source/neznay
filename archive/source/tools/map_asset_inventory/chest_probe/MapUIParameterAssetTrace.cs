@@ -161,9 +161,9 @@ if (bigMapPointerSlotsOnly)
         slotCount++;
         var json = JsonConvert.SerializeObject(export, Formatting.Indented);
         var objectJson = Newtonsoft.Json.Linq.JObject.Parse(json);
-        var outerPath = objectJson.SelectToken("Outer.ObjectPath")?.Value<string>() ?? "(missing)";
-        var parentPath = objectJson.SelectToken("Properties.Parent.ObjectPath")?.Value<string>() ?? "(missing)";
-        var contentPath = objectJson.SelectToken("Properties.Content.ObjectPath")?.Value<string>() ?? "(missing)";
+        var outerPath = objectJson.SelectToken("Outer.ObjectPath")?.ToString() ?? "(missing)";
+        var parentPath = objectJson.SelectToken("Properties.Parent.ObjectPath")?.ToString() ?? "(missing)";
+        var contentPath = objectJson.SelectToken("Properties.Content.ObjectPath")?.ToString() ?? "(missing)";
 
         slotReport.AppendLine("========== CANVASPANELSLOT " + slotCount + " ==========");
         slotReport.AppendLine("EXPORT_INDEX_ZERO_BASED=" + currentIndex);
