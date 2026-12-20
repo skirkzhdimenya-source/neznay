@@ -2566,3 +2566,36 @@ The `+0x38` analysis is only raw-bit correlation between linked and null fields.
 - It includes self-tests for null-terminated, cyclic and missing-target chains plus owner/ancestor/unrelated classification, and reruns the inherited CP21/CP20/CP19/CP18/CP15/CP14 checks.
 - No IDA mutation, live memory, process attach, game write, new capture, property member naming or CPF decoding. Owner allocation extents remain unvalidated; qword hits are candidate references only. Keep FPropertyLayoutValidated=NO.
 - User run block must pin all nine imported dependency files and this source to one immutable commit, compile and self-test, then automatically archive full raw report and terminal log into archive/reports/probes/ and verify byte readback, unchanged j.txt, root layout and non-truncated tree.
+
+
+## CP22 corrected user run results — owner-head / FProperty-link coverage (2026-12-20)
+
+### Execution and archive verification
+
+- User ran CP22 source commit `11b8f48e2c49c815d5e091b51462c6fbfe2aca44`, source blob `d8a78386814f16e1621c4f20c3c0c3b254e30b10`. Source hashes verified, `COMPILE_STATUS=0`, all CP22 chain/owner-classifier self-tests passed, and the inherited CP21/CP20/CP19/CP18/CP15/CP14 test suite passed (`CP22_SELF_TEST=PASS`).
+- Existing core and registry were reused. CP22 reconstructed 32,726 owner sequences and 132,274 FFields; it read all 32,726 owner qword regions successfully. Total reads 610,162/610,162, zero failures, 28,980,795 bytes returned. `PROBE_STATUS=COMPLETE`, exit 0.
+- Safety flags: `CoreModified=NO`, `NewCoreCapture=NO`, `ProcessAttached=NO`, `LiveMemoryRead=NO`, `GameMemoryWritten=NO`, `IDAChanged=NO`. `FPropertyLayoutValidated=NO` and `CP22_OWNER_HEAD_LINKS_CANDIDATES_ONLY=YES` remain.
+- The report and terminal log are present on current `main`, exact Git blob identities and sizes match the user-side upload receipt:
+  - Raw report: `archive/reports/probes/SilverPalace_Owner_Head_Link_Coverage_20261220_143936_27354.txt`, 378,676 bytes, local SHA-256 `f4df2cd758dbf1f917acf6b346b44e02fb4eb980686f18dbf571487a32010d83`, Git blob `6f50f74f1a50b171fae50f2dffa500c5aa029bab`.
+  - Terminal log: `archive/reports/probes/SilverPalace_Owner_Head_Link_Coverage_Terminal_20261220_143936_27354.txt`, 382,631 bytes, local SHA-256 `a2b27d5c92ac80584827bc2cee4b873be12575050bb73dc99429687136c84bab`, Git blob `a42c66dbcd441364b524afd47ecbb2534f4e6244`.
+  - User receipt: both readbacks VERIFIED, `GITHUB_ARCHIVE_STATUS=SUCCESS`, `J_TXT_UNCHANGED=YES`, root entries `archive,j.txt`, `ROOT_LAYOUT_VALID=YES`, `TREE_TRUNCATED=false`. Current `j.txt` blob before this worklog update is `373cef88ca2876c342b2a778cafdeff4b2d68986`.
+
+### CP22 result — candidate owner-head / per-field link correspondences
+
+- All 32,726 owner qword reads succeeded. Across 164 reported owner-class × owner-offset × link-offset groups, every matched chain was null-terminated: 348,108/348,108; zero cycles, missing field targets, outside-scope nodes or rank inversions. The sample chains were confined to the owner plus its true SuperStruct ancestry.
+- Strong, repeated candidate correspondence pattern (all listed source-node coverage ratios are 100% within the reported non-empty subsets):
+  - Owner qword `+0x70` → per-FField link `+0x48`: Class 4,350 complete owners / 109,207 of 109,207 sources; ScriptStruct 6,433 / 38,258; BlueprintGeneratedClass 108 / 11,538; WidgetBlueprintGeneratedClass 534 / 39,327; AnimBlueprintGeneratedClass 34 / 3,488; UserDefinedStruct 26 / 236.
+  - Owner qword `+0x78` → per-FField link `+0x50`: Class 2,844 / 25,646; ScriptStruct 1,355 / 6,144; BlueprintGeneratedClass 105 / 2,931; WidgetBlueprintGeneratedClass 534 / 16,288; AnimBlueprintGeneratedClass 34 / 1,162; UserDefinedStruct 7 / 12.
+  - Owner qword `+0x80` → per-FField link `+0x58`: ScriptStruct 1,934 / 7,238; BlueprintGeneratedClass 46 / 147; WidgetBlueprintGeneratedClass 89 / 269; AnimBlueprintGeneratedClass 34 / 2,752; UserDefinedStruct 3 / 7. Class has no non-empty +0x58 source subset in this dataset.
+  - Owner qword `+0x88` → per-FField link `+0x60`: Class 887 / 2,679; ScriptStruct 57 / 4,139; BlueprintGeneratedClass 103 / 2,210; WidgetBlueprintGeneratedClass 488 / 4,996; AnimBlueprintGeneratedClass 34 / 2,805.
+- The already validated UStruct `ChildProperties` head at owner `+0x50` independently shows the same complete +0x48-linked source sets: Class 4,350 owners / 109,207 sources; ScriptStruct 6,433 / 38,258; BlueprintGeneratedClass 108 / 11,538; WidgetBlueprintGeneratedClass 534 / 39,327; AnimBlueprintGeneratedClass 34 / 3,488; UserDefinedStruct 26 / 236. This makes +0x50 a useful control for the +0x70/+0x48 candidate relation.
+- Cross-owner ancestry is relevant: e.g. some +0x78/+0x80 candidates point to a SuperStruct ancestor's FField head, yet the resulting chain still covers the full flattened owner-plus-ancestor source set. Do not treat every ancestor head as an invalid pointer.
+- **Aliasing prevents a one-to-one member assignment from CP22 alone.** In `BP_InteractableActorCheckpointBase_C`, owner offsets +0x50, +0x70, +0x80 and +0x88 all contain the exact same FField address `0x75E2F0DD0` (`UberGraphFrame`), while +0x78 contains a distinct head `0x75E2F3990` (`StaticMesh`). Similar repeated pointer values occur in other Blueprint/Widget examples. Therefore a coverage match is evidence for a candidate relation, not proof that each scanned owner offset is a distinct UStruct member or an independent confirmation.
+- The owner allocation extents were not independently validated; fixed qword scan values can still be adjacent fields/data. CP22 does not establish a unique one-to-one mapping between owner qword offsets and FProperty member names. No Unreal member names or CPF bits are promoted.
+
+### Interpretation and next step
+
+- CP22 materially narrows the layout: the candidate owner slots +0x70/+0x78/+0x80/+0x88 repeatedly pair with the candidate FField links +0x48/+0x50/+0x58/+0x60, respectively, and each combination has complete source-node coverage in the reported populations. The known ChildProperties head +0x50 also produces a complete +0x48 chain.
+- Treat this as a high-confidence **structural correspondence hypothesis**, not a confirmed set of C++ member names. The aliasing and allocation-boundary caveats are unresolved.
+- Next: use the existing IDA database/native code to inspect the read/iteration sites for each candidate owner qword and each FProperty link slot. Confirm which offsets are loaded together, how each list is traversed, and whether the same pointer is intentionally reused for multiple lists. Use a small targeted probe only if IDA's native-use path identifies a specific missing sample. Do not repeat another broad qword scan first.
+- Once the four relationships are semantically confirmed, validate the remaining FProperty scalar members (+0x30/+0x38/+0x44 and owner +0x58/+0x5C), including the UnLua `PropertyCollector` exception. Keep `FPropertyLayoutValidated=NO` until these checks pass. Then proceed to UFunction parameter/flags/Func classification and the reproducible streaming Reflection/SDK exporter. Results remain scoped to core version 1.0.0.31; validate 1.0.0.33 independently.
