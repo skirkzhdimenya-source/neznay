@@ -27,6 +27,7 @@ REPORT = [
     "===============================================================",
     "Audits ChildProperties ordering, four candidate link relations, raw +0x38 bit correlation,",
     "and owner-object qword references to known FFields.",
+    "Owner-object qword hits are candidates only; allocation extents are not independently validated, so the scan may include adjacent bytes.",
     "Reuses the existing core and committed UObject registry; read-only only.",
     "No Unreal member names or CPF bit meanings are promoted by this probe.",
 ]
@@ -331,6 +332,10 @@ def audit_link_order(objects, fields, owner_sequences, lineage_cache):
     REPORT.append(
         f"OWNER_POINTER_SCAN_RANGE=+0x{OWNER_SCAN_START:X}..+0x{OWNER_SCAN_END - 8:X} "
         f"qword_stride=8 owners={len(owner_sequences)}"
+    )
+    REPORT.append(
+        "OWNER_POINTER_SCAN_CAVEAT=Exact FField address matches are candidate references only; "
+        "object allocation extents are not independently validated and the range may include adjacent bytes."
     )
 
 
