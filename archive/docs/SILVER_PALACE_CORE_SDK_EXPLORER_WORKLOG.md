@@ -2277,3 +2277,27 @@ Run \`python3 -m py_compile\` on all six, then \`ffield_property_layout_candidat
 - Promote `+0x30` only after a CP19 cross-check against reflected storage sizes; continue treating `+0x38` and `+0x44` as strong but not yet independently proven candidates.
 - CP19 should focus on semantics rather than repeat the same census: (1) dereference and owner-classify +0x48/+0x50/+0x58/+0x60 candidate links and build separate FField property-link graphs; (2) compare +0x48 link targets to FField::Next and parent/outer relationships, preserving the 5,344/29 anomalies; (3) validate nested Array/Map/Set/Optional children and test `nested.Owner == parent FField VA` with tag 0; (4) add InterfaceProperty and exhaustively validate all registry pointer slots; (5) establish the owning UClass/UScriptStruct PropertiesSize source and check `Offset_Internal + ElementSize` bounds for every applicable property; (6) cross-check StructProperty element sizes against referenced UScriptStruct sizes where safely available; (7) decode flags only against concrete Silver Palace binary evidence, not generic guessed bit positions.
 - Do not rerun CP18 unchanged. Reuse its report and read-only initialization helpers; the next pass should be a focused CP19 relation/size/flags validation.
+## CP19 — focused FProperty semantic relation validation probe prepared (not run)
+
+### Source and immutable revision
+
+- Added `archive/source/tools/core_sdk_explorer/ffield_property_semantic_relation_validation_probe.py`.
+- The source imports CP15 (`ffield_full_chain_validation_probe.py`) and corrected CP18 (`ffield_property_layout_candidate_validation_probe.py`) and reuses their exact read-only initialization, UObject registry verification, FName decoding, FField decoding, ChildProperties head collection and payload decoder.
+- CP19 source blob: `023c27669ffa2b44ee6883eddec4ed2cccfd5734`.
+- CP19 deliberately does not repeat the 132,274-node raw histogram census. It collects the validated ChildProperties FFields once, then focuses on semantics of four possible FProperty link slots, nested child fields, size bounds and metadata references.
+
+### Planned checks
+
+- Candidate links at `FField +0x48`, `+0x50`, `+0x58`, `+0x60`: classify each non-null target as known ChildProperties FField, external valid FField, UObject, unmapped, or invalid signature; compare target Owner tag and normalized Owner against the parent property's UObject owner and parent field address; construct within-ChildProperties functional graphs and detect cycles. No member name is promoted by the probe.
+- Nested FField slots: Array `+0x78`, Map `+0x70/+0x78`, Set `+0x70`, Optional `+0x70`. CP19 attempts every non-null file-backed candidate, reuses a target cache and checks the nested FField Owner tag 0 and normalized Owner equals the containing parent FField address. It also compares nested names with parent names and `_Key`/`_Value` naming for MapProperty.
+- StructProperty `+0x70`: for registry ScriptStruct/UserDefinedStruct targets, compare the raw dword at target `+0x58` and `+0x5C` against the parent StructProperty `+0x30` ElementSize candidate. These are raw candidate offsets, not pre-assigned member names.
+- Owner layout size candidates: group top-level fields by UClass/UScriptStruct owner and compare `Offset_Internal + ElementSize` maxima with raw dwords at owner `+0x58` and `+0x5C`. This is a semantic test for a possible PropertiesSize slot; no name is emitted as confirmed.
+- Class-specific registry targets: reuse the CP18 target slots and add `InterfaceProperty +0x70` as an explicit candidate to audit. Counts remain raw registry target classifications.
+- `+0x38` flags remain raw values; CP19 does not guess CPF bit labels without concrete binary evidence.
+
+### Safety and execution status
+
+- Existing `~/sp.multikey.core` and committed UObject registry only; read-only mmap, no process attach, live read, game write, new capture or IDA mutation.
+- User-side `py_compile`, self-test and runtime have NOT been run. `FPropertyLayoutValidated=NO` remains mandatory even if CP19 completes; findings need analyst review before promotion.
+- Output: `/tmp/SilverPalace_FProperty_Semantic_Relation_Validation_<tag>.txt`; `SP_REPORT_TAG` is supported to avoid overwriting prior output.
+- Next step: download the seven source dependencies from the immutable CP19 commit, compile and self-test, then run CP19 on the existing core and archive both full report and terminal log.
