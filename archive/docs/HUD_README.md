@@ -1,6 +1,6 @@
 # Silver Palace live map HUD
 
-The HUD consumes the existing read-only live-position reader and draws the original player marker on a user-selected map image. The current source is a historical pre-edge-indicator snapshot, restored after the experimental edge-arrow renderer caused regressions. The user has since tested this restored snapshot and reported that the displayed position is still wrong. It is therefore **not a validated working build**, and no successful runtime alignment is claimed. The unverified BigMap edge arrow and guessed radius overlay remain disabled; the C reader source, memory-reading chain, and JSON schema are unchanged.
+The HUD consumes the existing read-only live-position reader and draws the original player marker on the verified SP_WP 6×4 tile image. The marker crop is now derived from the exact 24-tile pixel layout, the Lua/native tile-axis path, and the MapCfg selected by the saved world-position sample. This source update has not yet been compiled or run on the target Mac; successful build/runtime alignment is not claimed until that local test. The unverified BigMap edge arrow remains disabled; the C reader source, memory-reading chain, and JSON schema are unchanged.
 
 ## Live position pipeline
 
@@ -26,10 +26,10 @@ curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/ar
 curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/hud/SilverPalaceHUD.swift" -o SilverPalaceHUD.swift
 
 clang -O2 -Wall sp_live_position_reader.c -o sp_live_position_reader
-swiftc -swift-version 5 -O -framework Cocoa -framework ImageIO -framework UniformTypeIdentifiers SilverPalaceHUD.swift -o SilverPalaceHUD
+swiftc -swift-version 5 -O -framework Cocoa -framework ImageIO -framework UniformTypeIdentifiers -framework CryptoKit SilverPalaceHUD.swift -o SilverPalaceHUD
 ~~~
 
-The current map HUD requires AppKit, ImageIO, and UniformTypeIdentifiers. The C reader is the same existing source; rebuilding it is not required if the already working binary is present. The one-command launcher stages only the already exported original `img_map_arrow.png` player-marker texture.
+The current map HUD requires AppKit, ImageIO, UniformTypeIdentifiers, and CryptoKit. The C reader is the same existing source; rebuilding it is not required if the already working binary is present. The one-command launcher stages only the already exported original `img_map_arrow.png` player-marker texture.
 
 ## Run
 
@@ -58,36 +58,56 @@ The HUD appears near the top-right and remains above the game, including full-sc
 
 ## Marker transform
 
-The selected image is treated as the full, uncropped map extent described by the validated MapType 1/2 runtime parameters:
+The verified selected image is a 6-column × 4-row crop of the 10×8 runtime map origin. The runtime geometry for the resolved WorldID 100 / MapCfgID 1 sample is:
 
 - MapImageOriginSize = 10240 × 8192
 - MapSizeInWorld = 400000 × 320000
 - MapCenterPosInWorld = (95852.1902, 75424.9497)
 - PixelSizeRate = 39.0625
+- Configured tile size = 1024 × 1024 origin pixels
 
-The marker uses the native WorldPosToMapOriginPos projection, with no widget pan/zoom:
+The native WorldPosToMapOriginPos projection remains unchanged:
 
 ~~~text
-mapPixelX = 5120 + (worldX - 95852.1902) / 39.0625
-mapPixelY = 4096 + (worldY - 75424.9497) / 39.0625
+atlasX = 5120 + (worldX - 95852.1902) / 39.0625
+atlasY = 4096 + (worldY - 75424.9497) / 39.0625
 ~~~
 
-These origin pixels are normalized by 10240×8192 and then projected into the selected image's pixel rectangle. The HUD shows the image's actual pixel dimensions and the current map-origin pixel coordinates.
+The selected PNG starts at configured column 2, row 2. Each configured tile is 1024 × 1024 origin pixels and each exported source tile is 768 × 768 PNG pixels. The selected-image projection is therefore:
 
-The image is drawn aspect-fit without being stretched. If its aspect ratio differs from 1.25 by more than 1%, the HUD warns ASPECT MISMATCH; alignment unverified. If the aspect ratio matches, it reports that the aspect matches but still labels the full image extent as assumed. A matching aspect ratio does not prove that the selected image is uncropped, correctly oriented, or geographically identical to the runtime map. Confirm those properties visually before treating the marker as calibrated.
+~~~text
+imageX = (atlasX - 2048) * 0.75
+imageY = (atlasY - 2048) * 0.75
+normalizedX = imageX / 4608
+normalizedY = imageY / 3072
+~~~
 
-No Offset or ScaleValue is applied to the full-map origin conversion. HUD zoom and pan are then applied by the local image-view transform; the player projection is evaluated against that displayed image rectangle.
+The user-run pixel probe matched all 24 selected PNG cells to their source SP_WP textures with exact RGB identity and confirmed only normal top-to-bottom / left-to-right order. The Lua tile manager returns (column,row), native AddTile uses first integer for horizontal placement and second for vertical placement, and this NSView is flipped with respectFlipped=true when drawing the image. No additional Y inversion is applied.
 
-## Current selected map image — alignment NOT valid yet
+The HUD verifies the selected image's SHA-256 and exact 4608 × 3072 dimensions when loading it. Only this verified image enables the player marker; any other image can still be displayed, but the marker is hidden and the HUD labels the image unverified.
 
-The user's current persisted selection (reported 2026-12-20) is:
+No Offset or ScaleValue is applied to this static map-origin conversion. HUD zoom and pan are then applied by the local image-view transform; the player projection is evaluated against that displayed image rectangle. A player outside the selected 6×4 tile subset is not clamped to an edge; the marker is hidden and the HUD reports PLAYER OUTSIDE SELECTED MAP.
+
+## Verified selected map image and crop
+
+The user's current persisted selection is:
 
 - `~/Desktop/SP_WP_map_candidate_6x4.png`
 - 4608 × 3072 px; SHA-256 `e1a55dafbb53ed7bb2fc146335f23ab8009c69307464a24d56d10e4caed8f14d`.
-- Aspect ratio 1.5, compared with runtime MapImageOriginSize 10240 × 8192 (1.25). The selected image is 20% wider by aspect ratio; it is not a uniform resize of the full map-origin image.
-- Its dimensions are exactly 6 × 4 cells of 768 × 768. The existing asset inventory records 24 non-mask `SP_WP_*` textures, each 768 × 768, arranged in four ID groups of six. This is a strong candidate relationship, but the selected PNG bytes were not available here, so pixel identity and tile order are not verified.
-- The current Swift source still maps normalized 10240 × 8192 coordinates across the entire selected PNG. It merely reports an aspect mismatch; it does not suppress the marker. Therefore the marker drawn on this selected image must be treated as uncalibrated and cannot be trusted as the character's actual location.
-- Do not replace the 10240 × 8192 constants with 4608 × 3072, stretch the image, or add an arbitrary offset. First decode the already exported `c_maptable.data` and `c_maptile_sp.data` to establish the selected tile subset, row/column order, and its world-space origin. No map re-extraction or screenshot is required for that data step.
+- It contains exactly 24 source SP_WP PNGs, each 768 × 768, in this row-major order:
+
+~~~text
+1000 1001 1002 1003 1004 1005
+1020 1021 1022 1023 1024 1025
+1040 1041 1042 1043 1044 1045
+1060 1061 1062 1063 1064 1065
+~~~
+
+The four orientation checks were exact RGB comparisons. Normal top-down rows and left-right columns matched; reversed Y, reversed X, and reversed-both orders did not. The full source-hash inventory and output matrices are recorded in `archive/reports/probes/SilverPalace_Map_Tile_Layout_Probe_Result_20261220.md`.
+
+The current coordinate sample resolves through the WorldSubRegion table to record ID `100001001001`, hence WorldID `100`; `C_WorldData[100]` selects MapCfgID `1`. This is the map configuration whose C_MapTile_SP records supply the 24 tiles.
+
+The existing selected image is therefore not the full 10240 × 8192 atlas: it is the exact normal-order crop beginning at configured tile column 2, row 2. The current Swift source now applies that proven crop and only displays the marker when the selected file hash and dimensions match this exact image. It does not stretch the image, invent offsets, clamp off-subset positions, or change reader offsets/world-center/pixel size rate.
 
 ## BigMap off-screen direction arrow
 
@@ -96,7 +116,8 @@ Disabled in the restored pre-edge source snapshot; this does not imply that play
 ## Important limits
 
 - The HUD uses the existing first-WorldContext/first-LocalPlayer position reader. It does not identify the character by UObject name/class.
-- Player positions outside the configured world rectangle are not clamped to an artificial edge; this source reports `PLAYER OUTSIDE MAP EXTENT` and does not draw an off-map marker.
+- Player positions outside the selected 6×4 tile subset are not clamped to an artificial edge; the marker is hidden and the HUD reports `PLAYER OUTSIDE SELECTED MAP`.
+- If a different image is selected or the file contents no longer match the verified SHA-256, the image may still be shown but the player marker is disabled.
 - The numeric enum values for MapType.BigMap and MapType.MiniMap remain a strong runtime correlation (1 and 2 respectively), not a direct enum declaration proof. Both use the same validated 10240×8192 map origin.
 - The Swift change has been committed and source-read back, but it has not yet been compiled or run on the target Mac. The first local build/run is the integration test. The assistant's Linux container could not resolve raw.githubusercontent.com, and it cannot compile AppKit code for macOS.
 - The current one-command launcher supervises the HUD and uses the fixed-purpose privileged stop helper on normal exit, interruption, or HUD failure. The helper validates the tracked PID, command line, and process start identity before signalling the reader; it does not use a broad `pkill`.

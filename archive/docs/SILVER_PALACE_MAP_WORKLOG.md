@@ -3144,3 +3144,25 @@ Run the pinned script from current main, verify its Git blob with `git hash-obje
 
 ### Next implementation
 Apply the crop transform only to the exact selected PNG (verify its SHA-256 at image load). Keep player marker hidden for other images. Report players outside this 6x4 subset as outside the selected map rather than clamping them. Update the HUD README and source, then read the exact files back from main. Do not claim a macOS build until the user runs it and provides the compiler result.
+
+## 102. Apply verified 6×4 crop projection and hash-gate marker rendering — 2026-12-20
+
+### Source changes
+- Updated archive/source/hud/SilverPalaceHUD.swift from prior blob fc43728c75c43c17727bf1044ee57a604ebe4d57.
+- Added the selected-map SHA-256 gate. Only the exact verified 4608×3072 PNG with SHA-256 e1a55dafbb53ed7bb2fc146335f23ab8009c69307464a24d56d10e4caed8f14d enables player-marker rendering.
+- Kept native atlas projection constants unchanged: origin 10240×8192, world center (95852.1902,75424.9497), PixelSizeRate 39.0625.
+- Applied crop origin (2048,2048) and scale 0.75 to the native atlas pixels, then normalized by 4608×3072.
+- Marker positions outside the selected subset are suppressed rather than clamped. UI status distinguishes an unverified image from a player outside the selected subset.
+- Kept C reader, pointer offsets, JSON fields, yaw/rotation offset, marker artwork, and marker size unchanged.
+- Kept NSView flipped drawing behavior; no Y inversion was introduced.
+- Updated archive/docs/HUD_README.md with verified pixel ordering, MapCfg evidence, crop formula, hash gate, and build dependency.
+
+### Validation calculations
+- Sample from the saved 2026-12-20 05:50:28 reader diagnostic maps to native atlas pixel (6049.193223126861, 2966.5775489903103).
+- Selected-image pixel is (3000.894917345146, 688.933161742733), normalized (0.651235876160, 0.224262096921).
+- This is a static calculation. The Swift source has not yet been compiled or run on macOS after this source update. Do not claim successful build or visual runtime verification until the user's compiler/run output is received.
+
+### Repository state before this source update
+- main: 61990b3d8a44eb437dafb2108458182bac6ca17a.
+- Repository rules reread: archive/docs/REPOSITORY_RULES.md, blob 2bf0485c6621b366467ceae364cfc983cc10a20c.
+- Worklog reread: archive/docs/SILVER_PALACE_MAP_WORKLOG.md, blob d05b8798388e2017867fab81e0477ac22528bd16.

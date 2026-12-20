@@ -2,6 +2,7 @@ import Cocoa
 import Foundation
 import ImageIO
 import UniformTypeIdentifiers
+import CryptoKit
 
 struct PositionSample: Decodable {
     let status: String
@@ -23,8 +24,15 @@ private final class MapOverlayView: NSView {
     private let mapCenterX = 95852.1902
     private let mapCenterY = 75424.9497
     private let pixelSizeRate = 39.0625
+    private let mapCropOriginX = 2048.0
+    private let mapCropOriginY = 2048.0
+    private let mapCropScale = 0.75
+    private let selectedMapPixelWidth = 4608.0
+    private let selectedMapPixelHeight = 3072.0
 
     private var mapImage: NSImage?
+    private var mapImageIsCalibrated = false
+    private var markerCalibrationUnavailable = false
     private var playerArrowImage: NSImage?
     private var playerYawDegrees: Double?
     private let arrowBaseOrientationOffsetDegrees = 270.0
@@ -145,8 +153,12 @@ private final class MapOverlayView: NSView {
         addCursorRect(bounds, cursor: .openHand)
     }
 
-    func setMapImage(_ image: NSImage?) {
+    func setMapImage(_ image: NSImage?, calibrated: Bool) {
         mapImage = image
+        mapImageIsCalibrated = image != nil && calibrated
+        markerCalibrationUnavailable = image != nil && !calibrated
+        playerPoint = nil
+        playerOutsideMap = false
         needsDisplay = true
     }
 
@@ -157,18 +169,24 @@ private final class MapOverlayView: NSView {
 
     func setWorldPosition(x: Double, y: Double, yaw: Double?) -> (Double, Double, Bool) {
         playerYawDegrees = yaw?.isFinite == true ? yaw : nil
-        let pixelX = mapOriginWidth * 0.5 + (x - mapCenterX) / pixelSizeRate
-        let pixelY = mapOriginHeight * 0.5 + (y - mapCenterY) / pixelSizeRate
-        let normalizedX = pixelX / mapOriginWidth
-        let normalizedY = pixelY / mapOriginHeight
 
-        let valid = normalizedX.isFinite && normalizedY.isFinite
-            && normalizedX >= 0.0 && normalizedX <= 1.0
-            && normalizedY >= 0.0 && normalizedY <= 1.0
+        let atlasPixelX = mapOriginWidth * 0.5 + (x - mapCenterX) / pixelSizeRate
+        let atlasPixelY = mapOriginHeight * 0.5 + (y - mapCenterY) / pixelSizeRate
+        let imagePixelX = (atlasPixelX - mapCropOriginX) * mapCropScale
+        let imagePixelY = (atlasPixelY - mapCropOriginY) * mapCropScale
 
-        playerOutsideMap = !valid
+        let valid = mapImageIsCalibrated
+            && imagePixelX.isFinite && imagePixelY.isFinite
+            && imagePixelX >= 0.0 && imagePixelX < selectedMapPixelWidth
+            && imagePixelY >= 0.0 && imagePixelY < selectedMapPixelHeight
+
+        playerOutsideMap = mapImageIsCalibrated && !valid
+        markerCalibrationUnavailable = mapImage != nil && !mapImageIsCalibrated
         playerPoint = valid
-            ? CGPoint(x: CGFloat(normalizedX), y: CGFloat(normalizedY))
+            ? CGPoint(
+                x: CGFloat(imagePixelX / selectedMapPixelWidth),
+                y: CGFloat(imagePixelY / selectedMapPixelHeight)
+            )
             : nil
 
         if zoomScale > 1.001, followsPlayer, let playerPoint {
@@ -176,7 +194,7 @@ private final class MapOverlayView: NSView {
         }
 
         needsDisplay = true
-        return (pixelX, pixelY, valid)
+        return (imagePixelX, imagePixelY, valid)
     }
 
     override func draw(_ dirtyRect: NSRect) {
@@ -216,8 +234,10 @@ private final class MapOverlayView: NSView {
                 y: imageRect.minY + point.y * imageRect.height
             )
             drawPlayerMarker(at: center)
-        } else if playerOutsideMap {
-            let message = "PLAYER OUTSIDE MAP EXTENT"
+        } else if markerCalibrationUnavailable || playerOutsideMap {
+            let message = markerCalibrationUnavailable
+                ? "PLAYER MARKER DISABLED — UNVERIFIED MAP IMAGE"
+                : "PLAYER OUTSIDE SELECTED MAP"
             let attributes: [NSAttributedString.Key: Any] = [
                 .font: NSFont.systemFont(ofSize: 10, weight: .bold),
                 .foregroundColor: NSColor.systemOrange
@@ -315,6 +335,8 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private let outputURL: URL
     private let arrowImageURL: URL
     private var arrowImageLoaded = false
+    private let calibratedMapImageSHA256 = "e1a55dafbb53ed7bb2fc146335f23ab8009c69307464a24d56d10e4caed8f14d"
+    private var selectedMapIsCalibrated = false
     private let mapImageDefaultsKey = "SilverPalaceHUD.MapImagePath"
     private var panel: NSWindow!
     private let zoomLabel = NSTextField(labelWithString: "ZOOM 100%")
@@ -570,8 +592,11 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     private func loadMapImage(from url: URL, savePath: Bool) {
-        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
+        guard let imageData = try? Data(contentsOf: url, options: [.mappedIfSafe]),
+              let source = CGImageSourceCreateWithData(imageData as CFData, nil),
               let cgImage = CGImageSourceCreateImageAtIndex(source, 0, nil) else {
+            selectedMapIsCalibrated = false
+            mapView.setMapImage(nil, calibrated: false)
             mapInfoLabel.stringValue = "FAILED TO LOAD MAP IMAGE: \(url.lastPathComponent)"
             mapInfoLabel.textColor = .systemRed
             return
@@ -580,10 +605,19 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let pixelWidth = cgImage.width
         let pixelHeight = cgImage.height
         guard pixelWidth > 0, pixelHeight > 0 else {
+            selectedMapIsCalibrated = false
+            mapView.setMapImage(nil, calibrated: false)
             mapInfoLabel.stringValue = "MAP IMAGE HAS INVALID PIXEL DIMENSIONS"
             mapInfoLabel.textColor = .systemRed
             return
         }
+
+        let imageHash = SHA256.hash(data: imageData)
+            .map { String(format: "%02x", $0) }
+            .joined()
+        selectedMapIsCalibrated = imageHash == calibratedMapImageSHA256
+            && pixelWidth == 4608
+            && pixelHeight == 3072
 
         let image = NSImage(
             cgImage: cgImage,
@@ -591,7 +625,7 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         )
         selectedMapURL = url
         selectedMapPixelSize = NSSize(width: pixelWidth, height: pixelHeight)
-        mapView.setMapImage(image)
+        mapView.setMapImage(image, calibrated: selectedMapIsCalibrated)
         updateMapAspect(width: CGFloat(pixelWidth), height: CGFloat(pixelHeight))
 
         if savePath {
@@ -609,12 +643,9 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             return
         }
 
-        let actualAspect = pixelSize.width / pixelSize.height
-        let expectedAspect = 10240.0 / 8192.0
-        let relativeDifference = abs(actualAspect / expectedAspect - 1.0)
-        if relativeDifference <= 0.01 {
+        if selectedMapIsCalibrated {
             mapInfoLabel.stringValue = String(
-                format: "%@ • %.0f×%.0f px • aspect matches; full extent assumed",
+                format: "%@ • %.0f×%.0f px • VERIFIED 6×4 SP_WP TILE MAP",
                 url.lastPathComponent,
                 pixelSize.width,
                 pixelSize.height
@@ -622,7 +653,7 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             mapInfoLabel.textColor = .secondaryLabelColor
         } else {
             mapInfoLabel.stringValue = String(
-                format: "%@ • %.0f×%.0f px • ASPECT MISMATCH; alignment unverified",
+                format: "%@ • %.0f×%.0f px • UNVERIFIED MAP; PLAYER MARKER HIDDEN",
                 url.lastPathComponent,
                 pixelSize.width,
                 pixelSize.height
@@ -699,6 +730,9 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         if selectedMapURL == nil {
             stateLabel.stringValue = "MAP IMAGE NEEDED"
             stateLabel.textColor = .systemOrange
+        } else if !selectedMapIsCalibrated {
+            stateLabel.stringValue = "UNVERIFIED MAP IMAGE — MARKER HIDDEN"
+            stateLabel.textColor = .systemOrange
         } else if !arrowImageLoaded {
             stateLabel.stringValue = "ARROW NOT LOADED"
             stateLabel.textColor = .systemOrange
@@ -711,7 +745,7 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 stateLabel.textColor = .systemOrange
             }
         } else {
-            stateLabel.stringValue = "PLAYER OUTSIDE MAP"
+            stateLabel.stringValue = "PLAYER OUTSIDE SELECTED MAP"
             stateLabel.textColor = .systemOrange
         }
     }
