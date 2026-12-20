@@ -324,7 +324,7 @@ private final class MapOverlayView: NSView {
             .foregroundColor: NSColor.secondaryLabelColor,
             .paragraphStyle: paragraph
         ]
-        let message = "Choose the existing full map image\nfrom the SP HUD menu"
+        let message = "Choose the verified SP_WP 6×4 map image\nfrom the SP HUD menu"
         let textRect = bounds.insetBy(dx: 18, dy: 18)
         (message as NSString).draw(in: textRect, withAttributes: attributes)
     }
@@ -555,7 +555,7 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
         let chooser = NSOpenPanel()
         chooser.title = "Select the existing Silver Palace map image"
-        chooser.message = "Select the already assembled full map image. No map files will be modified."
+        chooser.message = "Select the verified SP_WP 6×4 tile image. Only this exact image enables the player marker; no map files will be modified."
         chooser.allowedContentTypes = [UTType.image]
         chooser.canChooseFiles = true
         chooser.canChooseDirectories = false

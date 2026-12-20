@@ -52,7 +52,7 @@ cp "$HOME/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverP
 ./SilverPalaceHUD /tmp/sp_live_position.json img_map_arrow.png img_bigmap_arrow_1.png img_map_zhishi.png
 ~~~
 
-4. Open the macOS menu-bar item SP HUD → Choose Map Image… and select the already assembled full map image. The HUD stores the selected file path in UserDefaults, so it will be restored on later launches. If the file is moved, select it again.
+4. Open the macOS menu-bar item SP HUD → Choose Map Image… and select the verified SP_WP 6×4 tile image (SHA-256 listed in the Marker transform section). Only the exact file contents enable the calibrated player marker. The HUD stores the selected file path in UserDefaults, so it will be restored on later launches. If the file is moved, select it again.
 
 The HUD appears near the top-right and remains above the game, including full-screen spaces. The panel is click-through; image selection is performed from the menu-bar item. Hide / Show HUD controls the panel. Quit HUD exits the overlay.
 

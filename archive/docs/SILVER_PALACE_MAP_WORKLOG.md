@@ -3166,3 +3166,10 @@ Apply the crop transform only to the exact selected PNG (verify its SHA-256 at i
 - main: 61990b3d8a44eb437dafb2108458182bac6ca17a.
 - Repository rules reread: archive/docs/REPOSITORY_RULES.md, blob 2bf0485c6621b366467ceae364cfc983cc10a20c.
 - Worklog reread: archive/docs/SILVER_PALACE_MAP_WORKLOG.md, blob d05b8798388e2017867fab81e0477ac22528bd16.
+
+## 103. Align map chooser and placeholder copy with verified tile image — 2026-12-20
+
+- Replaced the stale 'full map image' wording in the map placeholder and file-picker prompt with the verified SP_WP 6×4 tile-map description.
+- Updated HUD_README chooser guidance to identify the exact hash-verified image required for marker projection.
+- No coordinate, reader, marker, or window behavior changed.
+- Repository rules reread: blob 2bf0485c6621b366467ceae364cfc983cc10a20c. Worklog reread before this mutation: blob 7e024185fe7b20726ed11d1defd0d4db1f0f96d6.
