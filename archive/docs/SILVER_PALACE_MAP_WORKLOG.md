@@ -2478,3 +2478,39 @@ open "$OUT"
 - Inspect the already-exported `UMG_BigMap_C_WidgetTree.json`, `UMG_BigMap_C.json`, and `Default__UMG_BigMap_C.json` for root/design-size settings, and the `CanvasPanel_34` / Pointer default widget object for the arrow widget's intrinsic desired size.
 - Do not ask the user to open or upload the PNG; upward artwork direction and the material binding have already been established.
 - No Swift HUD, live reader, Lua, or runtime widget has been changed in this work cycle.
+
+
+## 83. BigMap and Pointer WidgetTree roots confirmed; exported CDOs contain no explicit dimensions — 2026-12-20
+
+### User-supplied result and preservation
+- The user's 04:49:28 terminal output, containing the complete JSON for `UMG_BigMap_C`, both WidgetTrees, and both class default objects, is preserved at `archive/reports/probes/SilverPalace_BigMap_Root_WidgetTree_And_Pointer_CDO_Trace_20261220.txt`.
+- The raw report was read back from main after correction of a transcription typo in the `Txt_Floor` PropertyFlags line. Current report blob: `76e61a14e60da77c297ebcd5397e675fd7c37ef9`.
+- `j.txt` remains unchanged at blob `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
+
+### Confirmed WidgetTree hierarchy
+- Main BigMap class `UMG_BigMap_C` belongs to `/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap`; its `WidgetTree.RootWidget` is `CanvasPanel_Map`.
+- The BigMap class's child property `Pointer` is a `WidgetBlueprintGeneratedClass` reference to the **non-`_2K`** `UMG_MiniMap_Pointer_C` package `/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer`. This independently reconfirms the exact class used by the main map instance.
+- The Pointer class's `WidgetTree.RootWidget` is `CanvasPanel_34`.
+- The Pointer CDO contains only `bHasScriptImplementedTick=false` and `bHasScriptImplementedPaint=false`; the BigMap CDO contains `bAllowCrossLayerSubController=true` plus the same script flags. Neither CDO exports an explicit desired size, width, or height.
+- The generated class JSON and WidgetTree JSON identify class references and root objects, not a design-time or runtime pixel size. Therefore this probe does **not** prove the BigMap canvas size is 2560×1440, nor the Pointer widget's intrinsic size. The (1280,720) pointer placement remains an absolute serialized slot position, not proof by itself that the root is 2560×1440.
+
+### Next exact step
+- Inspect existing exported JSON for the Pointer class object, `CanvasPanel_34`, and every `CanvasPanel_34.CanvasPanelSlot_*` child slot. Then inspect the exact slot/object chain for `Panel_Track`, `Panel_Arrow`, and their brush/desired-size-bearing descendants if the CanvasPanel root does not supply an explicit desired size.
+- In the same pass, inspect the BigMap root's other full-area children and any size-bearing child/asset metadata only if needed; do not infer root bounds from the package name `SubModule_BigMap_2K` or the coordinate (1280,720).
+- Suggested no-rebuild command:
+  ```bash
+  set -euo pipefail
+
+  OUT="$HOME/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_parent_instance_20261220"
+
+  find "$OUT" -maxdepth 1 -type f \( \
+    -name '*UMG_MiniMap_Pointer_C.json' -o \
+    -name '*CanvasPanel_34.json' -o \
+    -name '*CanvasPanel_34.CanvasPanelSlot_*.json' -o \
+    -name '*Panel_Track.json' -o \
+    -name '*Panel_Arrow.json' -o \
+    -name '*UMG_BigMap_C_WidgetTree.*.json' \
+  \) -print -exec cat {} \;
+  ```
+- Do not ask the user to open or upload the PNG; texture identity, material binding, and upward artwork direction are already confirmed.
+- No Swift HUD, live reader, Lua, or runtime widget has been changed in this work cycle.
