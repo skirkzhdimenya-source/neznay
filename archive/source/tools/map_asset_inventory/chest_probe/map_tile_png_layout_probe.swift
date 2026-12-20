@@ -2,6 +2,7 @@ import Foundation
 import CoreGraphics
 import ImageIO
 import CryptoKit
+import Darwin
 
 struct TileAsset {
     let id: Int
@@ -16,6 +17,7 @@ struct CellMatch {
     let path: String
     let meanError: Double
     let exactPixelRate: Double
+    let ambiguous: Bool
     let sha256: String
 }
 
@@ -117,8 +119,10 @@ func comparePixels(_ lhs: [UInt8], _ rhs: [UInt8]) -> (Double, Double) {
 
 func bestMatch(for cellPixels: [UInt8], assets: [TileAsset]) -> CellMatch? {
     let fingerprint = rgbFingerprint(cellPixels)
-    if let exact = assets.first(where: { $0.rgbFingerprint == fingerprint }) {
-        return CellMatch(id: exact.id, path: exact.url.path, meanError: 0.0, exactPixelRate: 1.0, sha256: exact.sha256)
+    let exactMatches = assets.filter { $0.rgbFingerprint == fingerprint }
+    if let exact = exactMatches.first {
+        let ambiguous = Set(exactMatches.map { $0.id }).count > 1
+        return CellMatch(id: exact.id, path: exact.url.path, meanError: 0.0, exactPixelRate: 1.0, ambiguous: ambiguous, sha256: exact.sha256)
     }
     var best: CellMatch?
     for asset in assets {
@@ -128,6 +132,7 @@ func bestMatch(for cellPixels: [UInt8], assets: [TileAsset]) -> CellMatch? {
             path: asset.url.path,
             meanError: result.0,
             exactPixelRate: result.1,
+            ambiguous: false,
             sha256: asset.sha256
         )
         if best == nil ||
@@ -158,11 +163,11 @@ func printGrid(_ title: String, image: CGImage, assets: [TileAsset], reverseY: B
                 throw NSError(domain: "MapTilePNGProbe", code: 4, userInfo: [NSLocalizedDescriptionKey: "No source tiles loaded"])
             }
             rowMatches.append(match)
-            let isExact = match.exactPixelRate == 1.0 && match.meanError == 0.0
+            let isExact = match.exactPixelRate == 1.0 && match.meanError == 0.0 && !match.ambiguous
             allExact = allExact && isExact
-            labels.append(String(format: "%d[%.3f%%, mae=%.7f]", match.id, match.exactPixelRate * 100, match.meanError))
-            print(String(format: "CELL row=%d col=%d bestID=%d exactRGB=%.6f meanRGBError=%.9f source=%@",
-                         row, col, match.id, match.exactPixelRate, match.meanError, match.path))
+            labels.append(String(format: "%d[%.3f%%, mae=%.7f, ambiguous=%@]", match.id, match.exactPixelRate * 100, match.meanError, match.ambiguous ? "yes" : "no"))
+            print(String(format: "CELL row=%d col=%d bestID=%d exactRGB=%.6f meanRGBError=%.9f ambiguous=%@ source=%@",
+                         row, col, match.id, match.exactPixelRate, match.meanError, match.ambiguous ? "yes" : "no", match.path))
         }
         grid.append(rowMatches)
         print("ROW \(row): " + labels.joined(separator: " | "))
@@ -269,7 +274,7 @@ func run() throws {
         return true
     }
 
-    let gridAExact = increasing.flatMap { $0 }.allSatisfy { $0.exactPixelRate == 1.0 && $0.meanError == 0.0 }
+    let gridAExact = increasing.flatMap { $0 }.allSatisfy { $0.exactPixelRate == 1.0 && $0.meanError == 0.0 && !$0.ambiguous }
     let gridBExact = decreasing.flatMap { $0 }.allSatisfy { $0.exactPixelRate == 1.0 && $0.meanError == 0.0 }
     let aConfirmed = gridAExact && matchesExpected(increasing)
     let bConfirmed = gridBExact && matchesExpected(decreasing)
