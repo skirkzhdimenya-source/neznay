@@ -148,6 +148,8 @@ def add_candidate(candidates, address, reason):
     if address <= 0 or address > 0xFFFFFFFFFFFFFFFF or address % 8:
         return
     if address not in candidates:
+        if len(candidates) >= MAX_TABLE_CANDIDATES:
+            return
         candidates[address] = []
     if reason not in candidates[address]:
         candidates[address].append(reason)
@@ -265,7 +267,7 @@ def validate_control_objects(space):
     return valid
 
 
-def test_table_against_controls(space, table):
+def test_table_against_controls(space, table, valid_controls):
     slots = table["slots"]
     results = []
     for chunk_size in CHUNK_SIZE_CANDIDATES:
@@ -276,7 +278,7 @@ def test_table_against_controls(space, table):
                 matches = []
                 observations = []
                 attempted = 0
-                for control in VALID_CONTROLS:
+                for control in valid_controls:
                     object_index = control["index"]
                     chunk_index = object_index // chunk_size
                     item_index = object_index % chunk_size
@@ -420,7 +422,7 @@ def run():
             REPORT.append("INTERNALINDEX-TO-CHUNK SLOT TESTS")
             best_global = []
             for table in matching_tables:
-                results = test_table_against_controls(space, table)
+                results = test_table_against_controls(space, table, VALID_CONTROLS)
                 best_global.extend(
                     (table["address"], item) for item in results[:3]
                 )
