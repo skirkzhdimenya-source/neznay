@@ -3018,3 +3018,30 @@ This is more grounded than the naive whole-image coordinate from §95, but it is
 - Repository rules reread: `archive/docs/REPOSITORY_RULES.md` blob `2bf0485c6621b366467ceae364cfc983cc10a20c`.
 - Worklog reread: blob `65a6a346544cedf63377ffe8cf179edd2884326e`.
 - User raw region-data result and decoded analysis report were read back from main.
+
+
+## 98. Focused Lua probe prepared for AddTile row/column argument join — 2026-12-20
+
+### Existing evidence reviewed
+- Current BigMap bytecode probe `archive/reports/probes/SilverPalace_BigMap_UpdatePointer_Lua_Probe.txt` only decompiles `c_UMG_BigMap_Main.luac`; it does not include the map-data loader's `InitMapImageTile` method.
+- The already recorded Lua config trace in `archive/reports/probes/MapUiLua_Runtime_MapConfig_Trace_20261219.md` establishes that `s_CSM_M_Map.InitMapImageTile(WorldID)` resolves the selected MapConfig and uses `TileSheetName`, `TileRowNum`, and `TileColNum`.
+- The local extracted module directory previously used by the user is `~/SilverPalaceMapInventory/map_image_probe/map_lua_priority`.
+- The `unluac-1.3.0.jar` SHA-256 already verified in the prior BigMap probe is `86995c422b9f03d181fac77e3ab23c72edc0a177fc723a4b585d59c183387a6e`.
+
+### New reusable read-only probe
+- Added `archive/source/tools/map_asset_inventory/chest_probe/map_tile_axis_lua_probe.py`.
+- Current Git blob: `491c101a8483f8430477abb2dc00a74a453b7c60`.
+- It reuses existing local Lua 5.4 chunks and targets `s_CSM_M_Map`, `lt_Common_MUI_MapTileMgr`, and `lt_Common_MapUI_MapViewMgr`.
+- For each module it records path, size, SHA-256; validates the Lua 5.4 header; runs pinned unluac 1.3.0 source decompilation and bytecode disassembly; extracts bounded text windows around `InitMapImageTile`, `TileIDList`, `AddTile`, row/column counts, and MapTileMgr methods.
+- It does not download the archive, re-extract any game resources, attach to the game, read live memory, use IDA, or mutate game data. It downloads only the pinned unluac JAR if the prior verified cache is absent.
+- The probe has not yet been run in the user's Mac runtime. Do not claim an axis-order result from this script until its output is pasted and inspected.
+
+### Exact next operation
+Run the pinned script from current main, verify its Git blob with `git hash-object`, and paste its report. Output path: `/tmp/SilverPalace_Map_Tile_Axis_Lua_Probe/SilverPalace_Map_Tile_Axis_Lua_Probe.txt`.
+
+### State before this worklog append
+- `main`: `94c2925986b2917abd5ce8cbf4584cafdc8c8b1b`.
+- Rules reread: `archive/docs/REPOSITORY_RULES.md`, blob `2bf0485c6621b366467ceae364cfc983cc10a20c`.
+- Worklog reread: blob `74267f8c4c35b8f6ce5dbdef2b1fbd31fc3263db`.
+- Script read back at blob `491c101a8483f8430477abb2dc00a74a453b7c60`, length 9531 bytes.
+- Recursive tree before append: 204 entries, `truncated=false`; root exactly `archive/` and `j.txt`; `j.txt` blob unchanged at `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
