@@ -27,6 +27,7 @@ private final class MapOverlayView: NSView {
     private var mapImage: NSImage?
     private var playerArrowImage: NSImage?
     private var offscreenArrowImage: NSImage?
+    private var viewRadiusImage: NSImage?
     private var playerYawDegrees: Double?
     private let arrowBaseOrientationOffsetDegrees = 270.0
     private let indicatorRectLengthRatio = 0.8
@@ -167,6 +168,11 @@ private final class MapOverlayView: NSView {
         needsDisplay = true
     }
 
+    func setViewRadiusImage(_ image: NSImage?) {
+        viewRadiusImage = image
+        needsDisplay = true
+    }
+
     private struct IndicatorPlacement {
         let isInside: Bool
         let point: CGPoint
@@ -269,10 +275,9 @@ private final class MapOverlayView: NSView {
         }
 
         if let current = currentIndicatorPlacement() {
-            if current.placement.isInside {
-                drawPlayerMarker(at: current.target)
-            } else {
-                drawPlayerMarker(at: current.placement.point)
+            drawPlayerRadius(at: current.target, mapRect: fittedRect)
+            drawPlayerMarker(at: current.target)
+            if !current.placement.isInside {
                 drawAuthenticBigMapEdgeArrow(
                     at: current.placement.point,
                     targetAngleDegrees: current.placement.targetAngleDegrees,
@@ -359,6 +364,38 @@ private final class MapOverlayView: NSView {
         NSGraphicsContext.restoreGraphicsState()
     }
 
+    private func drawPlayerRadius(at center: CGPoint, mapRect: NSRect) {
+        let referenceScale = min(
+            mapRect.width / CGFloat(mapReferenceViewportWidth),
+            mapRect.height / CGFloat(mapReferenceViewportHeight)
+        )
+        guard referenceScale.isFinite, referenceScale > 0 else { return }
+
+        let radiusSize = CGFloat(125.0) * referenceScale
+        let radiusRect = NSRect(
+            x: center.x - radiusSize * 0.5,
+            y: center.y - radiusSize * 0.5,
+            width: radiusSize,
+            height: radiusSize
+        )
+
+        if let image = viewRadiusImage {
+            image.draw(
+                in: radiusRect,
+                from: NSRect(origin: .zero, size: image.size),
+                operation: .sourceOver,
+                fraction: 0.72,
+                respectFlipped: false,
+                hints: nil
+            )
+        } else {
+            let ring = NSBezierPath(ovalIn: radiusRect.insetBy(dx: 1.0, dy: 1.0))
+            ring.lineWidth = max(1.0, referenceScale * 5.0)
+            NSColor.white.withAlphaComponent(0.72).setStroke()
+            ring.stroke()
+        }
+    }
+
     private func drawAuthenticBigMapEdgeArrow(
         at edgePoint: CGPoint,
         targetAngleDegrees: Double,
@@ -382,7 +419,7 @@ private final class MapOverlayView: NSView {
         )
 
         let arrowWidth = CGFloat(60.0) * referenceScale
-        let arrowHeight = CGFloat(48.0 * 5.0) * referenceScale
+        let arrowHeight = CGFloat(48.0) * referenceScale
         let arrowRect = NSRect(
             x: -arrowWidth * 0.5,
             y: -arrowHeight * 0.5,
@@ -393,7 +430,7 @@ private final class MapOverlayView: NSView {
         NSGraphicsContext.saveGraphicsState()
         let transform = NSAffineTransform()
         transform.translateX(by: arrowCenter.x, yBy: arrowCenter.y)
-        transform.rotate(byDegrees: CGFloat(targetAngleDegrees + 90.0))
+        transform.rotate(byDegrees: CGFloat(targetAngleDegrees - 90.0))
         transform.concat()
         image.draw(
             in: arrowRect,
@@ -425,6 +462,7 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private let outputURL: URL
     private let arrowImageURL: URL
     private let offscreenArrowImageURL: URL
+    private let viewRadiusImageURL: URL
     private var arrowImageLoaded = false
     private var offscreenArrowImageLoaded = false
     private let mapImageDefaultsKey = "SilverPalaceHUD.MapImagePath"
@@ -440,10 +478,11 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var selectedMapURL: URL?
     private var selectedMapPixelSize: NSSize?
 
-    init(outputPath: String, arrowPath: String, offscreenArrowPath: String) {
+    init(outputPath: String, arrowPath: String, offscreenArrowPath: String, viewRadiusPath: String) {
         self.outputURL = URL(fileURLWithPath: outputPath)
         self.arrowImageURL = URL(fileURLWithPath: arrowPath)
         self.offscreenArrowImageURL = URL(fileURLWithPath: offscreenArrowPath)
+        self.viewRadiusImageURL = URL(fileURLWithPath: viewRadiusPath)
         super.init()
     }
 
@@ -453,6 +492,7 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         restoreMapImage()
         restorePlayerArrowImage()
         restoreOffscreenArrowImage()
+        restoreViewRadiusImage()
         refresh()
         timer = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
             self?.refresh()
@@ -693,6 +733,21 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         offscreenArrowImageLoaded = true
     }
 
+    private func restoreViewRadiusImage() {
+        guard let source = CGImageSourceCreateWithURL(viewRadiusImageURL as CFURL, nil),
+              let cgImage = CGImageSourceCreateImageAtIndex(source, 0, nil),
+              cgImage.width > 0, cgImage.height > 0 else {
+            mapView.setViewRadiusImage(nil)
+            return
+        }
+
+        let image = NSImage(
+            cgImage: cgImage,
+            size: NSSize(width: cgImage.width, height: cgImage.height)
+        )
+        mapView.setViewRadiusImage(image)
+    }
+
     private func restoreMapImage() {
         guard let path = UserDefaults.standard.string(forKey: mapImageDefaultsKey) else {
             return
@@ -868,10 +923,14 @@ let arrowPath = CommandLine.arguments.count > 2
 let offscreenArrowPath = CommandLine.arguments.count > 3
     ? CommandLine.arguments[3]
     : URL(fileURLWithPath: CommandLine.arguments[0]).deletingLastPathComponent().appendingPathComponent("img_bigmap_arrow_1.png").path
+let viewRadiusPath = CommandLine.arguments.count > 4
+    ? CommandLine.arguments[4]
+    : URL(fileURLWithPath: CommandLine.arguments[0]).deletingLastPathComponent().appendingPathComponent("img_map_zhishi.png").path
 let delegate = HUDAppDelegate(
     outputPath: outputPath,
     arrowPath: arrowPath,
-    offscreenArrowPath: offscreenArrowPath
+    offscreenArrowPath: offscreenArrowPath,
+    viewRadiusPath: viewRadiusPath
 )
 app.setActivationPolicy(.accessory)
 app.delegate = delegate
