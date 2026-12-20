@@ -2513,3 +2513,45 @@ CP20 broadened the +0x58/+0x5C test to every distinct property owner represented
 
 - Download the corrected CP21 source from immutable revision `e40a561649a021cef4c43e3d421030d942f1b509`, verify blob hash `747365ea2f798f2888f84d07dd8e7422d0859170`, compile all nine dependencies, run the full self-test (including `CP21_NESTED_SOURCE_CLASS_COUNTER_SELF_TEST=PASS`), then rerun the probe.
 - The Terminal block must again auto-upload the complete raw report and terminal log to `archive/reports/probes/` and verify both byte-for-byte, the `main` root layout, unchanged `j.txt`, and `truncated=false`.
+
+
+## CP21 corrected user run results — link order and owner pointer scan complete (2026-12-20)
+
+### Execution identity and safety
+
+- User ran corrected source revision `e40a561649a021cef4c43e3d421030d942f1b509`, source blob `747365ea2f798f2888f84d07dd8e7422d0859170`. `SOURCE_HASHES=VERIFIED`, `COMPILE_STATUS=0`, all CP21 and inherited CP20/CP19/CP18/CP15/CP14/helper self-tests passed; `SELF_TEST_EXIT_STATUS=0`.
+- Existing core identity matched: `/Users/denisrazuvaev/sp.multikey.core`, 11,733,532,672 bytes. Existing registry identity matched: 61,276,873 bytes, SHA-256 `ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672`. Selected UCLASS/USCRIPTSTRUCT/UFUNCTION checks: 8,576 / 8,956 / 23,141; 40,673 total.
+- Reconstructed 32,726 owner ChildProperties sequences containing 132,274 unique FFields. Sequence diagnostics empty; all owner lineages ROOT. 610,162/610,162 core reads succeeded (zero failures), 36,049,611 bytes returned.
+- Probe completed with `PROBE_STATUS=COMPLETE`, `PROBE_EXIT_STATUS=0`. Core was read-only; no new capture, process attach, live read, game write or IDA change. `FPropertyLayoutValidated=NO` and `CP21_LINK_SEMANTICS_CANDIDATES_ONLY=YES` remain.
+
+### Candidate link relation results
+
+Every non-null candidate link target resolved to the collected ChildProperties FField set, had an owner in the source owner's own class or actual SuperStruct ancestry, and ranked after its source in the flattened owner-plus-ancestors sequence. All four graphs were cycle-free.
+
+- `+0x48`: 104,863 non-null / 27,411 null; 99,519 same-owner and 5,344 ancestor targets. Every same-owner edge advances exactly one local ChildProperties index. Across 14,918 owners with at least two edges: 14,918 monotonic, zero inversions, zero repeated targets.
+- `+0x50`: 23,554 non-null / 108,720 null; 20,773 same-owner and 2,781 ancestor targets. Same-owner deltas are positive (most commonly +1, with longer jumps also present). Across 3,483 owners with at least two edges: all monotonic, zero inversions or repeated targets.
+- `+0x58`: 10,368 non-null / 121,906 null; 10,045 same-owner and 323 ancestor targets. Same-owner deltas are positive. Across 1,074 owners with at least two edges: all monotonic, zero inversions or repeated targets.
+- `+0x60`: 25,062 non-null / 107,212 null; 24,908 same-owner and 154 ancestor targets. Although every individual target is after its source and the graph is acyclic, the per-owner destination ranks are not consistently monotonic: 1,421 owners have at least two edges, 1,353 are monotonic, with 123 inversions and 25 repeated targets. Do not treat this slot as equivalent to the first three based only on forward-edge evidence.
+
+The `+0x38` analysis is only raw-bit correlation between linked and null fields. No CPF bit labels or meanings are assigned. These counts and correlations do not establish C++ member names by themselves.
+
+### Owner-object qword pointer scan
+
+- Read all 32,726 owners successfully over qwords `+0x60..+0x178` (stride 8); reported matches are exact addresses into the known FField set.
+- Selected candidate matches include UClass objects (`Class`: +0x70 4,778; +0x78 3,903; +0x88 1,004), UScriptStruct objects (`ScriptStruct`: +0x70 7,363; +0x78 2,732; +0x80 3,691; +0x88 58), and WidgetBlueprintGeneratedClass objects (+0x70 534; +0x78 534; +0x80 254; +0x88 534). Function objects also have many hits across the scan range, including +0x70 19,319, +0x78 6,147, +0x150 17,317 and +0x170 17,288.
+- Example: `UMG_BigMap_C` has the same `Common_Out` FField pointer at owner offsets +0x70, +0x78 and +0x88; `UMG_BigMap_Explore_C` similarly repeats `Tag_Reset` at those offsets. The candidate field's four outgoing link walks have different lengths. This is a lead for correlating owner-held list heads with per-field link slots, not proof of offset names.
+- **Critical caveat:** owner allocation extents were not independently validated; the fixed scan can include adjacent bytes. These are candidate references only, not confirmed UStruct member heads. Do not assign mappings such as owner +0x70 → FProperty +0x48 without a cross-owner coverage test and native/IDA corroboration.
+
+### Archived evidence
+
+- Raw report: `archive/reports/probes/SilverPalace_FProperty_Link_Order_Owner_Heads_20261220_142033_20814.txt`, Git blob `aadec120f7058f32e70c8d655530b79108549ea0` (reported local bytes 284,580; SHA-256 `4bf57b26fa953fa573d8576a2dbb54756794335e9b1ead7436e9ab1d3715ea84`).
+- Full terminal log: `archive/reports/probes/SilverPalace_FProperty_Link_Order_Owner_Heads_Terminal_20261220_142033_20814.txt`, Git blob `af191bcc578d757dd23dcb4d98fc4620ee18e232` (286,963 bytes).
+- User's terminal reported exact GitHub blob/readback verification, `GITHUB_ARCHIVE_STATUS=SUCCESS`, `J_TXT_UNCHANGED=YES`, `ROOT_LAYOUT_VALID=YES`, `TREE_TRUNCATED=false`. Current `main` tree was independently read as complete (296 entries), with root exactly `archive/` and `j.txt`; the current `j.txt` blob is `0edf38d98fb406a0dc6aa7ea2e6b458bf204c929`. Keep that blob unchanged in later commits.
+
+### Next step — CP22 owner-head / link-slot cross-validation
+
+- Build a narrowly scoped, offline read-only probe over the existing core and validated registry. For each owner, collect exact FField pointers found at candidate owner qword offsets (at minimum +0x70/+0x78/+0x80/+0x88); for each candidate head, traverse each of the four FProperty candidate links (+0x48/+0x50/+0x58/+0x60).
+- Measure, per owner class and owner offset × link offset, whether each candidate head's walk stays within that owner's actual ChildProperties sequence plus SuperStruct ancestry; compare the reached node set and order with all fields and outgoing edges; report coverage, duplicates, heads outside the known set, empty lists and cross-owner boundaries. Explicitly distinguish direct owner-held head candidates from fields found by broad scan elsewhere in the owner object.
+- Test whether any stable one-to-one owner-offset/link-offset mapping exists across UClass, UScriptStruct, BlueprintGeneratedClass and WidgetBlueprintGeneratedClass. The CP21 repeated pointers and missing slots mean a mapping must be demonstrated by coverage, not inferred from offset adjacency.
+- Keep owner-qword allocation caveat visible, keep all offsets semantically unnamed, and do not decode raw +0x38 bits. If CP22 does not establish a robust map, move to native-use evidence in IDA before another broad core scan.
+- Keep `FPropertyLayoutValidated=NO`; once FProperty semantics are stable, continue with UFunction parameter/flags/Func classification, then the reproducible streaming Reflection/SDK exporter. Findings remain scoped to the existing 1.0.0.31 core; do not generalize to 1.0.0.33.
