@@ -36,6 +36,7 @@ REPORT = [
     "Only exact displacement memory operands are counted; register-index/phrase operands are not treated as exact offset evidence.",
     "Owner heads: +0x50 is the known ChildProperties control; +0x70/+0x78/+0x80/+0x88 remain unnamed candidates.",
     "FField links: +0x48/+0x50/+0x58/+0x60 remain unnamed candidates.",
+    "Offset +0x50 belongs to both candidate domains; each matching instruction is counted in both roles and requires contextual disambiguation.",
     "Static IDA database only. No process attach, live-memory read, game write, byte patch or IDB modification.",
     f"ExpectedImageBase=0x{EXPECTED_IMAGEBASE:X}",
 ]
@@ -101,12 +102,17 @@ def decode_memory_operands(ea):
             try:
                 displacement = int(op.addr)
                 base_reg = int(op.reg)
-                if displacement not in OWNER_HEAD_OFFSETS and displacement not in FIELD_LINK_OFFSETS:
-                    continue
-                operands.append({
-                    "offset": displacement,
-                    "base_reg": base_reg,
-                })
+                roles = []
+                if displacement in OWNER_HEAD_OFFSETS:
+                    roles.append("OWNER_HEAD")
+                if displacement in FIELD_LINK_OFFSETS:
+                    roles.append("FIELD_LINK")
+                for role in roles:
+                    operands.append({
+                        "offset": displacement,
+                        "base_reg": base_reg,
+                        "label": role,
+                    })
             except Exception:
                 continue
 
@@ -220,7 +226,7 @@ def run():
                     continue
                 if not (reading or writing):
                     continue
-                label = "OWNER_HEAD" if offset in OWNER_HEAD_OFFSETS else "FIELD_LINK"
+                label = memory["label"]
                 direction = "READ" if reading else "WRITE"
                 key = (label, offset)
                 local_hits[key] += 1
