@@ -1746,3 +1746,59 @@ All offsets below are absolute offsets from the UObject address and remain evide
 - The supplemental ClassWithin histogram now emits the complete distinct-name/type distributions, not only top entries.
 - Linked-chain sampling now avoids treating duplicate head pointers owned by a different source object as that source's first FField node.
 - This is a source-only correction; it has not been run or user-side py_compile/self-tested. Use immutable revision `2b1a67a355e6bd62393e2e40631dd5f1cf848e76` for the next run.
+
+
+## CP13 results — +0x30 is a BaseChain lead, not FField (2026-12-20)
+
+### Run and archival
+
+- User ran CP13 from immutable revision `2b1a67a355e6bd62393e2e40631dd5f1cf848e76`.
+- Python compile passed for all four sources; narrow/wide FName self-tests and reflection helper self-tests passed.
+- Runtime probe completed: `PROBE_STATUS=COMPLETE`, `FFIELD_STATUS=CANDIDATE_VALIDATION`.
+- Read-only counters: 153,809 reads, 153,809 successes, zero failures, 8,414,529 bytes returned. Core was not modified; no new capture, attach, live read, game write or IDA change.
+- All source UObject groups and FUObjectItem reciprocal checks revalidated:
+  - UCLASS 8,576/8,576
+  - USCRIPTSTRUCT 8,956/8,956
+  - UFUNCTION 23,141/23,141
+  - total 40,673/40,673
+- Full report archived at `archive/reports/probes/SilverPalace_FField_ChildProperties_Candidate_Probe_20261220_115550_70607.txt`.
+  - Git blob: `9de1022af25f7c60c2128634fffbe5da99d73c66`
+  - user SHA256: `7f0b43bc385589aa1289c5870d9c7b9fbfee9b5672170afb60056aff1abbf745`
+  - size: 43,540 bytes.
+- User push commit: `09d54400f4b36b79d987cc09d32484f2c6c3d12e`; tree readback succeeded, 268 entries, truncated=false, root exactly archive/ and j.txt, j.txt SHA unchanged.
+
+### Critical correction to CP10/CP13 interpretation
+
+- CP13 read the pointer at UStruct-like `+0x30` and interpreted the pointed-to memory as an FField head. This was wrong.
+- The pointer array entries repeatedly equal addresses of known UObject records plus `0x30`, in base-to-derived order. Examples:
+  - Actor array begins with `Object+0x30`, then `Actor+0x30`.
+  - HUD array begins with `Object+0x30`, `Actor+0x30`, then `HUD+0x30`.
+  - Other UClass examples show the same pattern.
+- This is consistent with `UStruct::baseChainInheritance` / `FStructBaseChain`, not FField. A public UE layout model places `FStructBaseChain baseChainInheritance` at the UStruct prefix, followed by `SuperStruct`, `Children`, and `ChildProperties`. In the user's core, `SuperStruct +0x40` and `Children +0x48` are already independently validated. Therefore `+0x30` must be tracked as a BaseChain candidate and must no longer be treated as a field-list head.
+- All CP13 counters called `FIELD_HEAD`, `FIELD_HEADER`, `FNAME_CANDIDATE`, and `FIELD_CHAIN` describe reads from this BaseChain array and are **not FField evidence**. The all-owner-mismatch chain result is expected under this misclassification. Preserve the raw CP13 report as evidence of the correction; do not rewrite it.
+- Best next ChildProperties candidate is `UStruct +0x50` based on the validated +0x40/+0x48 members and the documented member ordering. **It remains unverified until read directly from the core.**
+- For the next candidate validation, do not infer FField offsets from CP13. A commonly documented UE5 FField model includes a vtable word, ClassPrivate, FFieldVariant Owner, Next, NamePrivate and FlagsPrivate; the FFieldVariant layout differs before/after UE 5.3. Use these only as competing layouts and directly test:
+  - whether the +0x50 target is a real non-UObject FField node;
+  - whether its ClassPrivate points to a readable FFieldClass descriptor;
+  - whether Owner resolves to the owning UClass/UScriptStruct/UFunction or a valid FField;
+  - whether Next points to another compatible node;
+  - whether a candidate FName slot decodes to plausible bounded names;
+  - whether candidate flags are plausible small flag values.
+- The exact UE minor version is still unresolved, so do not select the 5.3+ layout just by analogy. Run both plausible FFieldVariant layouts, keep raw bytes, and promote only the layout that validates across real examples.
+
+### Other useful CP13 findings
+
+- Corrected CDO relationship results:
+  - 8,556 registry targets.
+  - 8,535 ClassPrivate matches.
+  - 8,546 names begin `Default__`.
+  - 8,537 CDO Outer values equal their class Outer values.
+  - all 8,556 CDO Outer targets resolve to Package objects.
+- All 11 UFunction `Next` different-Outer targets are class type `LuaOverridesClass`; samples show `LUA_OVERRIDES_...` objects. These are a systematic special case, not random bad pointers. Preserve them as an explicit exception class.
+- ClassWithin target name distribution is led by Object=8,235, ParticleSystem=116, SkeletalMeshComponent=103; remaining classes and packages are retained in the report.
+
+### Next step
+
+- CP14 should first validate BaseChain at `+0x30` and read `ChildProperties` at `+0x50` for all three selected groups.
+- Only if +0x50 targets form valid FField nodes should CP14 inspect competing FField layouts and FFieldClass descriptors.
+- Avoid another generic FField scan of +0x30. No core capture is needed.
