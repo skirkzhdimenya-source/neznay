@@ -78,6 +78,17 @@ The image is drawn aspect-fit without being stretched. If its aspect ratio diffe
 
 No Offset or ScaleValue is applied to the full-map origin conversion. HUD zoom and pan are then applied by the local image-view transform; the player projection is evaluated against that displayed image rectangle.
 
+## Current selected map image — alignment NOT valid yet
+
+The user's current persisted selection (reported 2026-12-20) is:
+
+- `~/Desktop/SP_WP_map_candidate_6x4.png`
+- 4608 × 3072 px; SHA-256 `e1a55dafbb53ed7bb2fc146335f23ab8009c69307464a24d56d10e4caed8f14d`.
+- Aspect ratio 1.5, compared with runtime MapImageOriginSize 10240 × 8192 (1.25). The selected image is 20% wider by aspect ratio; it is not a uniform resize of the full map-origin image.
+- Its dimensions are exactly 6 × 4 cells of 768 × 768. The existing asset inventory records 24 non-mask `SP_WP_*` textures, each 768 × 768, arranged in four ID groups of six. This is a strong candidate relationship, but the selected PNG bytes were not available here, so pixel identity and tile order are not verified.
+- The current Swift source still maps normalized 10240 × 8192 coordinates across the entire selected PNG. It merely reports an aspect mismatch; it does not suppress the marker. Therefore the marker drawn on this selected image must be treated as uncalibrated and cannot be trusted as the character's actual location.
+- Do not replace the 10240 × 8192 constants with 4608 × 3072, stretch the image, or add an arbitrary offset. First decode the already exported `c_maptable.data` and `c_maptile_sp.data` to establish the selected tile subset, row/column order, and its world-space origin. No map re-extraction or screenshot is required for that data step.
+
 ## BigMap off-screen direction arrow
 
 Disabled in the restored pre-edge source snapshot; this does not imply that player-position alignment is working. The previous Swift port drew only the BaseColor PNG from `Img_BigMap_Arrow_1` and did not reproduce the `M_UIFX_BigMap_6` material's translucent opacity/distortion/dissolve output; this produced a visible rectangular background. The edge arrow will remain absent until its final material output can be reproduced. Do not copy or draw the raw BaseColor PNG as a finished arrow.
