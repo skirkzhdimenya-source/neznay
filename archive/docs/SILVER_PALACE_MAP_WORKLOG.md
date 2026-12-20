@@ -1846,3 +1846,30 @@ The user confirmed the extracted module already exists on their Mac at:
 
 ### Next step
 Run the updated script from the immutable commit URL in chat. The script should reuse the local module, download only the decompiler JAR if needed, create the decompiled source/disassembly/report under `/tmp/SilverPalace_BigMap_UpdatePointer_Lua_Probe/`, and copy the report to the clipboard. If it reports Java unavailable, stop there and resolve that prerequisite without repeating the module extraction.
+
+
+## 56. BigMap UpdatePointer Lua trace completed — 2026-12-20
+
+### User-run probe result and raw report
+- The user ran `bigmap_updatepointer_lua_probe.py` against the already extracted local module:
+  `/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/map_lua_priority/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_c_UMG_BigMap_Main.luac`.
+- The module is 74,335 bytes, Lua 5.4, SHA-256 `8296f4f57b26baeb675ad236417730d7db026b6b516031116a4b455175b52b81`.
+- The report confirms the ZIP archive was **not downloaded**. The `unluac 1.3.0` JAR SHA-256 is `86995c422b9f03d181fac77e3ab23c72edc0a177fc723a4b585d59c183387a6e`; source decompilation and bytecode disassembly both exited with code 0.
+- The raw full report was moved without rewriting or transcription from the temporary root upload `бябя.txt` to [`archive/reports/probes/SilverPalace_BigMap_UpdatePointer_Lua_Probe.txt`](../reports/probes/SilverPalace_BigMap_UpdatePointer_Lua_Probe.txt). It reuses the exact original Git blob `715005edb02aa9ec6077568d9be18b542a4020af`, preserving the full 282,365-byte/4,238-line report. No duplicate copy or assistant paraphrase replaces the raw report.
+
+### Confirmed BigMap controller flow from the decompiled Lua
+- `c_UMG_BigMap_Main:BigMapUpdate(DeltaTime)` checks `roleManager` and `MapConfig`, obtains `Transform = roleManager:GetCharacterTransform()`, stores `Transform.translation` as `RolePosition`, refreshes the map view/manager, and calls `UpdatePointer(RolePosition)`.
+- Separately, the same update rotates the player-position marker `WidgetBP.Pointer.Pointer` to `RoleRotator.Yaw + 90`. This is the on-map player marker, not the off-screen edge arrow.
+- `c_UMG_BigMap_Main:UpdatePointer(Position)` uses `tagWidget = self.WidgetBP.Pointer` and calls `self.MapView:CalcRectIndicator(Position.X, Position.Y)`, receiving `InEllipse, OffsetX, OffsetY, TargetAngle`.
+- When `InEllipse` is true, it collapses `Panel_Arrow`, `Panel_Track`, and `Button_Track`.
+- Otherwise, it makes `Panel_Arrow` and `Panel_Track` `SelfHitTestInvisible`, makes `Button_Track` `Visible`, positions the pointer widget via `USPUIFunctionLibrary.SetCanvasSlotPosition(tagWidget, OffsetX, OffsetY)`, and rotates `Panel_Track` via `USPUIFunctionLibrary.SetRenderTransformAngle(tagWidget.Panel_Track, TargetAngle - 90)`.
+- The Lua local name `InEllipse` is just the decompiled/source variable name; the separately traced native `CalcRectIndicator` implementation computes intersection against a rectangle. Do not infer ellipse geometry from this local identifier.
+- This establishes BigMap's real off-screen display branch and angle offset. It does **not** yet establish the exact texture used by the arrow or the parent/child hierarchy between `Panel_Track`, `Panel_Arrow`, and the image widgets.
+
+### Next step
+- Use the existing BigMap Blueprint export and the `UMG_MiniMap_Pointer_C` child export to verify widget hierarchy, image brush/texture, default visibility, and whether `Panel_Track` rotation carries the arrow artwork with it. Keep this as BigMap-specific evidence; do not import MiniMap-only behavior without matching the actual child/widget property data.
+- Then compare the Blueprint brush orientation with the native `TargetAngle - 90` transform and implement that exact BigMap behavior in the existing HUD. No map reconstruction or live-memory work is required for this step.
+
+### Safety and IDA status
+- This Lua probe did not access IDA, attach to the game, inspect live memory, patch instructions, or modify the executable.
+- No IDA names or comments were changed. Reuse the already verified native names and existing IDB state.
