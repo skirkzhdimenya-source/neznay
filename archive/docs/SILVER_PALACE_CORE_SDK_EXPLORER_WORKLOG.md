@@ -1913,3 +1913,40 @@ All offsets below are absolute offsets from the UObject address and remain evide
 - Include SPMapStatus / MapType chain and representative Actor, UScriptStruct and UFunction owners. Explicitly report whether every child-property chain is owned by its source UObject after tag normalization.
 - Only after this pass may \`ChildPropertiesOffsetValidated\` / \`FFieldLayoutValidated\` be promoted. Keep \`FPropertyLayoutValidated=NO\` until property-specific fields and subclass payloads are independently mapped.
 
+
+
+## CP15 — full ChildProperties / FField chain validator prepared (not run) (2026-12-20)
+
+### Source and static validation
+
+- Added \`archive/source/tools/core_sdk_explorer/ffield_full_chain_validation_probe.py\`.
+- Immutable source snapshot including this probe and all four dependencies: \`4473c89422e52eaa0e2eda2469b7a13e20c71c8c\`.
+- Source blob: \`a7d8212da067a503290b2f38f96cb7b2656da1ae\`; 25,652 bytes / 603 lines.
+- The source was read back from GitHub after the final hardening changes. Python AST parsing and \`compile(source, filename, "exec")\` both passed in the assistant's Python environment.
+- **User-side \`py_compile\`, CP15 self-test and runtime scan have NOT been run.** Do not mark ChildProperties / FField layout confirmed based on the prepared source.
+- CP15 imports the validated CP14 module and reuses the CP1 core reader, CP3 GUObjectArray helper and CP10 registry loader. It checks the existing core size and registry gzip SHA and does not create a core capture, attach to the game, read live memory, write game memory or mutate IDA.
+
+### CP15 validation scope
+
+- Reads ChildProperties at \`UStruct +0x50\) for the full selected UCLASS, USCRIPTSTRUCT and UFUNCTION groups.
+- Traverses every file-backed head with a maximum depth of 2,048 and per-chain cycle detection.
+- Tests the Owner low bit and \`owner_raw & ~1\`; checks whether the normalized owner is the originating UObject. Retains raw/tagged values and records mismatches rather than silently accepting them.
+- For every reachable candidate FField, tests vtable, FFieldClass pointer and descriptor FName at descriptor \`+0x00\), field FName at \`+0x20\), Name number, flags at \`+0x28\), and Next at \`+0x18\).
+- Records per-category owner-tag/normalized-owner distributions, class-name and field-name histograms, flag and Name-number histograms, chain lengths/termination/cycles, and bounded anomalies.
+- Includes representative chain samples for UClass, UScriptStruct and UFunction, prioritizing SPMapStatus. Sample output preserves first-node raw bytes and FFieldClass descriptor raw bytes.
+- A chain is considered fully validated only when it is nonempty, NULL-terminated, has file-backed vtables/descriptors, valid class and field names, and every node's tagged/masked Owner matches the source UObject. Unmapped heads, failed reads, cycles, owner mismatches and depth-limit cases keep the status partial.
+- FProperty-specific payload layout remains outside CP15 and must remain \`FPropertyLayoutValidated=NO\`.
+
+### Next user run
+
+Download these five files from immutable revision \`4473c89422e52eaa0e2eda2469b7a13e20c71c8c\` into \`/tmp\`:
+- \`core_address_space_probe.py\`
+- \`guobjectarray_discovery_probe.py\`
+- \`uobject_reflection_relationship_validation_probe.py\`
+- \`ustruct_childproperties_validation_probe.py\`
+- \`ffield_full_chain_validation_probe.py\`
+
+Then run Python compilation for all five, \`ffield_full_chain_validation_probe.py --self-test\`, and the actual CP15 probe. Expected report path:
+\`/tmp/SilverPalace_FField_Full_Chain_Validation_<tag>.txt\`.
+
+Archive the user's full report and a separately labelled normalized terminal receipt under \`archive/reports/probes/\`; then append the observed counts, exceptions, and status to this worklog. Do not recapture or replace \`~/sp.multikey.core\` or regenerate the registry dataset.
