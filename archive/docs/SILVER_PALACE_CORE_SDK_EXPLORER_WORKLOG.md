@@ -1408,3 +1408,37 @@ The probe must rank aligned pointer/scalar slots by cross-sample behavior and ex
 - The final source also states explicitly that the true allocation extent of each UObject is not yet known. The fixed 0x200-byte read can extend beyond a smaller object's true allocation, so high-offset pointer correlations may include adjacent allocator data. The report flags this as `AdjacentAllocationNoise=REVIEW_REQUIRED`.
 - Treat high-offset candidates as provisional until an object-size/property-size model is established and the same slot behavior is confirmed with object-specific bounds.
 - Final source commit: `1d54d72d18b565d496722098c6aaf3f0803ce0d2`; source blob `453c1e90392d87fa3884b70d7b05e465713a0e8e`.
+
+
+## CP9 first structural scan invalidated by comparison-type bug; corrected rerun prepared (2026-12-20)
+
+### User-run result preserved
+
+- Full user-generated report is already committed at `archive/reports/probes/SilverPalace_UStruct_Layout_Candidate_Probe_20261220.txt`, from user upload commit `95e166bdcc3ccf053f0f3f2c803fe2d3cc1288f4`.
+- Report blob SHA: `74f735cc8ccad29692687a79f159bd2e6b07b877`; report size from the terminal transcript: 4,514 bytes; user-reported SHA-256: `7c1a5226956d4405828a91250ae6f45273265ff1d40536231fc5e4145d888456`.
+- User reported self-tests: `SELF_TEST=PASS`, `UCLASS_CATEGORY=PASS`, `USCRIPTSTRUCT_CATEGORY=PASS`, `UFUNCTION_CATEGORY=PASS`, `UENUM_CATEGORY=PASS`, `ORDINARY_OBJECT_EXCLUSION=PASS`, `QWORD_SLOT_READ=PASS`.
+- Selected counts: UCLASS 8,576; UENUM 3,243; UFUNCTION 23,141; USCRIPTSTRUCT 8,956.
+- Every group had `ObjectHeadersVerified=0`; `ObjectHeaderMismatches` equalled the entire selected group. No slot candidates were reported. Read requests 43,918; successes 43,918; failures 0; 22,485,152 bytes returned. Core was read-only; no capture/attach/live-read/game-write/IDA change.
+- **This run did not analyze any post-header slots. It provides no positive or negative evidence about SuperStruct, Children, or any other structural field.**
+
+### Exact cause found in source
+
+- Exporter `uobject_registry_full_export.py` stores `class.class_va` as a JSON integer (the value is assigned directly from the decoded 64-bit pointer).
+- Structural probe loaded that value unchanged, but compared it to `f"0x{class_pointer:X}"`, a hexadecimal string. Python therefore considered every integer/string pair unequal, even when they represented the same pointer.
+- This false rejection occurred after the raw 0x28-byte header comparison and InternalIndex check, but was aggregated under the misleading counter `ObjectHeaderMismatches`. The output must not be interpreted as genuine header corruption or absent pointer slots.
+- The class pointer must be normalized numerically using the existing `parse_pointer()` helper. The corrected report also splits raw-header, InternalIndex and ClassPrivate mismatch counters to make future failures attributable.
+
+### Corrected source
+
+- Updated `archive/source/tools/core_sdk_explorer/uobject_struct_layout_candidate_probe.py`.
+- Corrective commit: `dbc7bae93286ecd623680c17a56fca3ab7ed8b40`.
+- Corrected source blob SHA: `4ec90c70ced3c84ddbd06268c4bb25c192a0be11`.
+- The corrected source compares parsed numeric ClassPrivate pointers, adds integer and hex-string pointer-normalization self-tests, and emits separate mismatch counters.
+- To preserve the previous report, the corrected source writes to a new path: `/tmp/SilverPalace_UStruct_Layout_Candidate_Probe_Corrected_20261220.txt`.
+- The source change has been reviewed structurally, but assistant-side Python compilation/execution against the user's core is **NOT performed**. The user must run py_compile and --self-test from the immutable corrective commit before the read-only core scan.
+
+### Next step
+
+- Download `core_address_space_probe.py`, `guobjectarray_discovery_probe.py`, and the corrected structural probe from immutable commit `dbc7bae93286ecd623680c17a56fca3ab7ed8b40`.
+- Run py_compile, run --self-test (including `CLASS_POINTER_INTEGER_AND_HEX_NORMALIZATION=PASS`), then run the corrected probe against the same existing `~/sp.multikey.core` and committed JSONL gzip.
+- Acceptance: nonzero `ObjectHeadersVerified` for selected categories; separate mismatch counters must be reviewed. Only then inspect ranked offsets. Object allocation extents remain unknown; high-offset adjacent-allocation noise warning remains in force.
