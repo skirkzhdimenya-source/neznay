@@ -1442,3 +1442,70 @@ The probe must rank aligned pointer/scalar slots by cross-sample behavior and ex
 - Download `core_address_space_probe.py`, `guobjectarray_discovery_probe.py`, and the corrected structural probe from immutable commit `dbc7bae93286ecd623680c17a56fca3ab7ed8b40`.
 - Run py_compile, run --self-test (including `CLASS_POINTER_INTEGER_AND_HEX_NORMALIZATION=PASS`), then run the corrected probe against the same existing `~/sp.multikey.core` and committed JSONL gzip.
 - Acceptance: nonzero `ObjectHeadersVerified` for selected categories; separate mismatch counters must be reviewed. Only then inspect ranked offsets. Object allocation extents remain unknown; high-offset adjacent-allocation noise warning remains in force.
+
+ 
+## CP10 — corrected structural scan validates candidate UStruct relationships (2026-12-20)
+
+### User-run corrected probe and preserved evidence
+
+- The first CP9 scan was invalidated by the JSON integer vs hex string ClassPrivate comparison bug. The corrected rerun used the numeric normalization fix from corrective source commit `dbc7bae93286ecd623680c17a56fca3ab7ed8b40`.
+- Complete corrected report: `archive/reports/probes/SilverPalace_UStruct_Layout_Candidate_Probe_Corrected_20261220.txt`.
+  - Blob SHA: `a9f69e36cf8e1956f5e8b83ffb0486c26ed89699`.
+  - Size: 196,888 bytes.
+  - User-reported SHA-256: `06d6d1e548249e5faa2cbd577e76b4a3f9b24bf675e966c04751060d62c14ab5`.
+  - User upload commit: `dda1fba89ecf025309879e1760a7eee49af9ca54`.
+- Upload/validation receipt excerpt: `archive/reports/probes/SilverPalace_UStruct_Layout_Candidate_Probe_Corrected_Upload_Receipt_20261220.txt`.
+  - Blob SHA is recorded in GitHub readback; it is a clearly labelled receipt excerpt, not byte-identical terminal scrollback.
+  - Receipt commit: `a6a44bb6bd002dabd4e4daa89f92f51707ba8424`.
+- The complete report was read back from GitHub and inspected, not just the portion printed in the user's terminal.
+- The user ran `py_compile` and the corrected probe self-tests successfully, including integer and hexadecimal ClassPrivate pointer normalization.
+- Dataset remained the exact committed gzip: 61,276,873 bytes; SHA-256 `ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672`; 379,591 JSONL rows; 375,561 unique objects; 4,030 NULL slots; zero malformed rows.
+- Core controls remained: 11,733,532,672 bytes; MH_CORE ARM64; 9,736 segments; slide `0x4D0000`; runtime UObject array `0x10DA05EB8`; array header `0x78B3777B0,0x0,0x100000,0x5CAC7,0x10,0x6`.
+
+### Corrected validation coverage
+
+- Selected groups:
+  - UCLASS: 8,576 selected / 8,576 UObject headers verified / 8,576 registry item back-references verified.
+  - USCRIPTSTRUCT: 8,956 / 8,956 / 8,956.
+  - UFUNCTION: 23,141 / 23,141 / 23,141.
+  - UENUM: 3,243 / 3,243 / 3,243.
+- Across all groups: zero raw-header mismatches, InternalIndex mismatches, ClassPrivate mismatches, header-read failures, item-read failures or registry item pointer mismatches.
+- Reads: 87,834 requests, 87,834 successes, zero failures, 22,836,480 bytes returned. Core read-only; no new capture, process attach, live-memory read, game write or IDA change.
+- Therefore the earlier 43,916 header mismatches were entirely a probe comparison bug. The corrected scan genuinely inspected post-header slots for all 43,916 selected objects.
+
+### Cross-category structural findings
+
+All offsets below are absolute offsets from the UObject address and remain evidence-based field candidates until the semantic validation probe finishes.
+
+- `+0x40` is a very strong common `UStruct::SuperStruct` candidate across three independently selected runtime categories:
+  - UCLASS: 8,546 exact UObject-registry targets (8,450 class objects, 84 BlueprintGeneratedClass, 12 WidgetBlueprintGeneratedClass); examples: Actor → Object; HUD → Actor; AbilitySystemDebugHUD → HUD; Struct → Field. Twenty slots are zero; the remaining non-hits include unaligned/other values and must not be silently treated as valid parent pointers.
+  - USCRIPTSTRUCT: 3,499 exact ScriptStruct targets; examples: ColorMaterialInput → MaterialInput; Plane → Vector; Plane4d → Vector3d; Plane4f → Vector3f; SoftClassPath → SoftObjectPath. The remaining 5,457 slots are zero.
+  - UFUNCTION: 524 exact Function targets; 22,617 slots are zero.
+  - The same offset returning parent-category objects in UClass, UScriptStruct and UFunction, with meaningful named inheritance examples, is strong cross-type evidence for the shared UStruct superclass link. Keep the recovered field label as `HYP_SuperStruct` until the relationship validator checks graph consistency, roots and cycles across the complete groups.
+- UCLASS `+0x48`: 2,266 exact UFunction registry pointers. This is a strong `Children` head candidate, but it needs the target UFunction's Outer to equal the source UClass before promotion.
+- UFUNCTION `+0x28`: 20,224 exact registry pointers (20,213 UFUNCTION-category objects and 11 UClass-category objects). This is a strong UField `Next` candidate, but the next-link target's Outer must be checked against the source function's Outer.
+- `+0x30` contains file-backed non-UObject targets in nearly all UCLASS (8,547), USCRIPTSTRUCT (8,950) and UFUNCTION (23,136) samples. This may lead to the FField/FProperty chain, but it is not yet identified. Raw first-qword signatures are the next evidence step; do not call the target FField solely because it is outside the UObject registry.
+- UCLASS `+0xE0`: 8,560 aligned values, including 8,557 registry targets of class type Class; samples point to the Object class. Candidate for ClassWithin, not yet validated across all rows.
+- UCLASS `+0x110`: 8,556 registry targets; samples point to matching `Default__Object`, `Default__Actor`, etc. Strong ClassDefaultObject candidate; require the target's ClassPrivate to equal the source class before promotion.
+- Other high offsets, including USCRIPTSTRUCT `+0x120` (3,413 ScriptStruct targets), must remain uninterpreted until target ownership and object-allocation boundaries are checked.
+
+### Critical caveat
+
+- Object allocation extents are still unknown. The first corrected probe read a fixed 0x200-byte window; high-offset slots may include adjacent allocator data. Exact UObject header and FUObjectItem verification validates source objects, but does not by itself prove every scanned qword lies inside that UObject's allocation. Give higher priority to repeated low-offset cross-category patterns and ownership checks. No generic UE version offsets are to be copied into the final layout without this build-specific evidence.
+
+### Next targeted source
+
+- Added `archive/source/tools/core_sdk_explorer/uobject_reflection_relationship_validation_probe.py`.
+- Source commit: `cb637927d6368b85c9e5708d50c9ab64428b74d1`.
+- Source blob SHA: `183eff7e3d98f88ed36b8a88d598b4f7a3437ce6`.
+- Source was read back from GitHub; **assistant-side py_compile/self-test has not been run**. User must run `py_compile` and `--self-test` before scanning.
+- The read-only probe revalidates the current core, dataset, UObject header and FUObjectItem reciprocity for UCLASS/USCRIPTSTRUCT/UFUNCTION objects. It:
+  1. Builds the `+0x40` parent graph separately for UClass, UScriptStruct and UFunction, counts roots, same-category targets, unexpected targets and cycles.
+  2. Checks whether UClass `+0x48` child-head targets have Outer equal to the owning UClass.
+  3. Checks whether UFunction `+0x28` next-link targets share the source function's Outer.
+  4. Tests UClass `+0xE0` targets against the Object class and UClass `+0x110` targets against ClassPrivate/Outer/Default__ name expectations.
+  5. Reads only the first 0x20 bytes of non-UObject `+0x30` targets and reports raw first-qword address signatures without assuming their type.
+- Intended report: `/tmp/SilverPalace_UObject_Reflection_Relationship_Validation_20261220.txt`.
+- No process attach, live-memory read, game write, IDA operation or new core capture.
+- Acceptance: full selected-group header/item validation; acyclic and sensible SuperStruct graphs; strong same-Outer matches for Children/Next; CDO ClassPrivate confirmation. Only after these checks should field names be promoted beyond HYP candidates.
+
