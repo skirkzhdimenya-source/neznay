@@ -1552,3 +1552,37 @@ All offsets below are absolute offsets from the UObject address and remain evide
 - No process attach, live-memory read, game write, IDA operation or new core capture.
 - Acceptance: full selected-group header/item validation; acyclic and sensible SuperStruct graphs; strong same-Outer matches for Children/Next; CDO ClassPrivate confirmation. Only after these checks should field names be promoted beyond HYP candidates.
 
+
+
+## CP11 — точная версия UE и совместный runner для build-marker + Reflection (2026-12-20)
+
+### Обновление по версии игры и сохранению прогресса
+
+- Пользователь сообщает, что установленная игра обновилась до **1.0.0.36**.
+- Существующий `~/sp.multikey.core` и полная UObject Registry выгрузка относятся к более старому снимку игры **1.0.0.31**. Они остаются неизменными историческими доказательствами; не заменять и не переименовывать их как снимок 1.0.0.36.
+- Новый core, если он понадобится, должен быть отдельным файлом с отдельным manifest/report и независимой повторной валидацией. Старый снимок остаётся пригодным для продолжения восстановления структуры Reflection; новые адреса, UObject pointers, FName entry addresses, registry indices/counts, raw field values и object instances в новый snapshot автоматически не переносятся.
+- Переиспользовать можно reader, алгоритмы, экспортёры, тесты, доказанные правила форматов и layout-гипотезы. На новом core нужно перепроверять их на новых контрольных объектах, а не считать все адреса и значения постоянными.
+- Решение о новом core capture отложено: сначала закончить запланированную проверку на существующем снимке. Новый capture не создавался и в рамках runner не создаётся.
+
+### Публично известная версия движка
+
+- Публичные материалы Elementa/Silver Studio прямо указывают, что Silver Palace построена на **Unreal Engine 5** (официальный пресс-релиз и интервью).
+- Точная минорная версия UE, changelist и branch из этих источников не установлены. Не называть UE 5.x конкретно без свидетельства из бинарника/сборки.
+- Новый probe пытается найти в main Mach-O image строки `++UE5+Release-`, `++UE4+Release-`, ветки `++UE5+` / `++UE4+`, `FEngineVersion`, `Changelist` и родственные маркеры в ASCII и UTF-16LE.
+- Область поиска ограничена file-backed участками embedded main image segments `__TEXT`, `__DATA_CONST`, `__DATA`, с лимитом 2 GiB. `NOT_FOUND_IN_SCANNED_MAIN_IMAGE_SPANS` — только ограниченный отрицательный результат, не доказательство отсутствия точной версии в других images/modules или в числовом FEngineVersion.
+
+### Совместный runner
+
+- Добавлен `archive/source/tools/core_sdk_explorer/unreal_build_reflection_validation_runner.py`.
+- Source commit: `9e85195d2b2014f38e01af44f52fc999401be872`.
+- Source blob SHA: `eb06a1a8057e45444e4af43e8c564c6519187871`.
+- Runner imports the existing validated core reader, embedded-main-image discovery helper and CP10 Reflection relationship probe. It does not duplicate or silently alter the existing relationship checks.
+- It writes three separate reports with a unique run tag:
+  - `/tmp/SilverPalace_Unreal_Build_String_Probe_<tag>.txt`
+  - `/tmp/SilverPalace_UObject_Reflection_Relationship_Validation_<tag>.txt`
+  - `/tmp/SilverPalace_CoreSDK_Combined_Run_<tag>.txt`
+- The Reflection module output path is redirected to a unique run-tagged filename in memory; old CP10 report path and historical reports are not overwritten.
+- Includes ASCII/UTF-16LE marker extraction self-tests and invokes the existing Reflection self-tests. Reports read-only / no-new-capture / no-process-attach / no-live-read / no-game-write / no-IDA-change invariants.
+- Intended terminal workflow: verify existing core size and committed gzip SHA/count inputs, download all dependencies from the same immutable commit, run py_compile and self-test, run both probes, then commit the three reports to canonical `archive/reports/probes/` and push to `main`; verify report readback, exact root entries, unchanged `j.txt`, and complete non-truncated repository tree.
+- The runner source has been read back from GitHub. User-side py_compile/self-test and actual execution are **NOT YET RUN**. Do not mark the build scan or Reflection validation complete before the user-run reports are committed and inspected.
+- Exact immutable revision to download for runner and dependencies: `9e85195d2b2014f38e01af44f52fc999401be872`.
