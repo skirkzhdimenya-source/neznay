@@ -2434,3 +2434,14 @@ CP20 broadened the +0x58/+0x5C test to every distinct property owner represented
 - Investigate `PropertyCollector` separately. Its 30 unnamed fields at offset zero and owner raw +0x58/+0x5C both equal 1 make it a special case, not evidence that the general offset/size candidates are wrong. Inspect UnLua registration/metadata path or compare neighboring ScriptStruct descriptors before deciding.
 - Then validate +0x30, +0x38, +0x44 and owner +0x58 against Silver Palace-specific native code/IDA evidence; decode CPF bits only where a concrete bit test/use is found.
 - After FProperty semantics are stable enough, proceed to UFunction parameters/flags/Func classification, then the reproducible streaming Reflection/SDK exporter. Keep all findings scoped to the existing 1.0.0.31 core; do not generalize to 1.0.0.33 without a separate validation.
+
+
+## Operational rule — automatic GitHub archival from probe run blocks (2026-12-20)
+
+- User explicitly reaffirmed that the macOS Terminal run block itself must upload each probe's full raw report and full terminal log to GitHub automatically; do not make a separate manual upload step part of the normal workflow.
+- This is now a repository-wide mandatory rule in `archive/docs/REPOSITORY_RULES.md`, section 10 (added in commit `35676695f026d79c087cf3bddb5957c89d17c9c9`).
+- Future Silver Palace probe blocks must write a unique local report and a separate complete terminal log, then use the already authenticated GitHub CLI (`gh`) to commit both to `archive/reports/probes/` on `main`; no embedded or user-pasted tokens.
+- The same block must verify remote Git blob SHA against local `git hash-object`, perform byte-for-byte GitHub readback, and verify root layout, unchanged `j.txt`, and non-truncated recursive tree. Probe exit status and archive status must be reported independently.
+- If GitHub authentication/network/write permission fails, retain both local files and report archive failure honestly; do not claim archival success.
+- For a pasted result whose actual local bytes are not available, preserve a clearly labelled `Chat_Transcript` / `Chat_Receipt` transcription and never call it an exact raw-file archive.
+- CP20's current chat transcript exists at `archive/reports/probes/SilverPalace_FProperty_Inheritance_Link_Validation_Chat_Transcript_20261220_135340.txt` (blob `972ca182ebcb34f5d0ac48e5e8ae3bfedccae8df`). It is a chat-preserved normalized transcript with user-reported local hashes, not an actual byte-for-byte upload of the local /tmp report. The verified worklog already records CP20 results.
