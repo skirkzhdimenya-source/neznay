@@ -306,3 +306,21 @@ Special tests:
 - Confirm whether `+0xD0` is truly a pointer table and whether slot `0xAE` maps to the candidate active block. Do not treat `0xAE` as CurrentBlock until this cross-check succeeds.
 - On several independent target blocks, test candidate 16-bit header decoding and sequential boundaries (narrow/wide, lengths, alignment, malformed cases). Explicitly isolate the `AnimNode_SPWheelIK2` discrepancy rather than forcing it through the parser.
 - Only once multiple block samples parse consistently should a small FName index/entry decoder be designed; no bulk extraction yet.
+
+
+### CP2 allocator/pointer-table probe prepared — not yet executed (2026-12-20)
+
+- Added `archive/source/tools/core_sdk_explorer/fname_pool_allocator_layout_probe.py`.
+- Source blob: `5f8512bcacbe97f4841650bbad3f664068ca1c33`; source is 329 lines / 15,178 bytes.
+- Local static syntax check: `python3 -m py_compile /tmp/fname_pool_allocator_layout_probe.py` succeeded. The committed Git blob SHA exactly matches the local file's `git hash-object`, so the checked source is identical to the committed source.
+- It imports the validated `core_address_space_probe.py`; both files must be downloaded from the same immutable commit before running.
+- It inspects the provisional allocator candidate at `0x10D6BDEC0` (NameRegistry + `0xC0`), reports the 8-byte leading field and two following uint32 candidates, then reads only pointer slots `0..CurrentBlockCandidate` (hard cap 4096; expected candidate value is 174, but this must be re-read from the core).
+- It classifies every pointer target through CP1, counts null/unmapped/not-file-backed/ambiguous/duplicate values, and samples the first six block slots plus the candidate active slot.
+- For each selected block it reads only 256 bytes and tests the provisional uint16 entry header (`length=header>>6`, low bit wide flag) plus 2-byte next-entry alignment, up to 16 entries. It reports exact headers, offsets, decoded payloads and padding; it does not skip malformed bytes.
+- It also checks bounded reads immediately before and at the candidate active-block cursor. It does not assume block capacity/size, perform bulk name extraction, or decode FName indices/Number.
+- Output: `/tmp/SilverPalace_FNamePool_Allocator_Layout_Probe.txt`.
+- **Execution status: NOT RUN.** The script is diagnostic and leaves `FNamePoolLayoutValidated=NO`, `FNameDecodingPerformed=NO`; its provisional status labels do not imply acceptance.
+
+Exact immutable source revision containing this probe: `63daf96e9dd2ca2e96f370db0f1283819498f163`.
+
+Next action: user runs the two source files from that same revision on the existing `~/sp.multikey.core`, then supplies the report. Review the slot count/target classifications, selected block sequences, entry lengths/alignment, and active cursor reads before deciding whether allocator offsets or the FNameEntry header are validated. Do not move to FName index decoding or bulk extraction yet.
