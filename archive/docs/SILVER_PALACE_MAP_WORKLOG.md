@@ -3711,3 +3711,42 @@ Apply the crop transform only to the exact selected PNG (verify its SHA-256 at i
 - The probe itself has **not** been run in IDA yet. No report existence, runtime execution, xref result, or native bridge finding is claimed.
 - The IDA download destination remains `/tmp/ida_bigmap_pointer_animation_bridge_trace.py`; this is the local script file. The report output is the separate `/tmp/SilverPalace_IDA_BigMap_Pointer_Animation_Bridge_Trace_20261220.txt`.
 - Repository rules reread: `2bf0485c6621b366467ceae364cfc983cc10a20c`. Previous worklog SHA: `9ce87a9d08dba397184a0c6ee04823f0cda33f22`.
+
+
+## 118. Make BigMap IDA bridge report visible during execution and preserve failures — 2026-12-20
+
+### User feedback and diagnosis
+- User reported that `SilverPalace_IDA_BigMap_Pointer_Animation_Bridge_Trace_20261220.txt` did not appear after running the previous script revision.
+- Inspection of the exact source at §117 confirmed that it wrote the output file only after the entire readable-segment scan, xref enumeration, and IDA-name scan had completed. Any exception before the final write left no report file; the outer handler printed a traceback to IDA's output only.
+- Therefore absence of the TXT did not establish whether the scan was still running, stalled, or had failed.
+
+### Script correction
+- Updated the existing source in place:
+  `archive/source/tools/map_asset_inventory/chest_probe/ida_bigmap_pointer_animation_bridge_trace.py`.
+- New behavior:
+  1. Enumerates readable segments and establishes a chunk total.
+  2. Creates/overwrites the report at the start of the actual byte scan with `SCAN_STATUS: RUNNING`.
+  3. Rewrites a progress snapshot every 8 scan chunks and at segment boundaries. The snapshot contains completed segments, scanned chunks, bytes read, unreadable chunks, and current token hit counts.
+  4. Writes `SCAN_STATUS: BUILDING_XREFS_AND_NAME_LIST` before the xref/name phase.
+  5. Writes progress during large IDA name enumeration.
+  6. On a caught exception, appends `SCAN_STATUS: ERROR` and the traceback to the same report path.
+  7. On success, finishes with `SCAN_STATUS: COMPLETE`, then copies the final report to the clipboard using `/usr/bin/pbcopy`.
+- Exact report path remains:
+  `/tmp/SilverPalace_IDA_BigMap_Pointer_Animation_Bridge_Trace_20261220.txt`.
+- This is the report file, distinct from the local script download path `/tmp/ida_bigmap_pointer_animation_bridge_trace.py`.
+
+### Verification boundary
+- Source update commit: `d672caeb75dbe88bc516d47f995362bb40456dc5`.
+- Read-back source blob: `3453ad20c50c0ad3d55d29e86d4b5f7ba68ba7c7`.
+- Read-back confirms initial checkpoint, periodic checkpoints, error traceback append, final COMPLETE status, and clipboard copy call.
+- Attempted to run a local `py_compile` against the immutable raw GitHub URL in the assistant container, but DNS resolution for `raw.githubusercontent.com` failed. No successful compile check is claimed.
+- The script has not yet been rerun in the user's IDA database. No report existence, runtime completion, native xref, or animation bridge behavior is claimed.
+- The user's previous download in `/tmp/` is stale relative to this correction and must be replaced with the new immutable revision before running again.
+
+### Next exact operation
+- Redownload the corrected script from commit `d672caeb75dbe88bc516d47f995362bb40456dc5` into `/tmp/ida_bigmap_pointer_animation_bridge_trace.py`, then run that exact file through IDA Pro → File → Script file….
+- The report file should become visible once segment enumeration completes, with `SCAN_STATUS: RUNNING`; it should then update during scanning. If it records `SCAN_STATUS: ERROR`, inspect the appended traceback. If it records `SCAN_STATUS: COMPLETE`, provide the TXT contents for review.
+- Keep the raw user-run report under `archive/reports/ida/` once supplied; do not put IDA scripts in report directories or reports in the map-image export folder.
+
+### Scope
+- Read-only IDA database inspection only. No function renames/comments, executable patches, process attachment, live-memory reads, or game writes were added by this correction.
