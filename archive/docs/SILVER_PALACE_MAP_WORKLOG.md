@@ -3485,3 +3485,47 @@ Apply the crop transform only to the exact selected PNG (verify its SHA-256 at i
 - Rules reread: \`archive/docs/REPOSITORY_RULES.md\`, blob \`2bf0485c6621b366467ceae364cfc983cc10a20c\`.
 - Worklog reread: \`archive/docs/SILVER_PALACE_MAP_WORKLOG.md\`, blob \`c0c264779c8c3ddaa3dabd85453c7e68362a5859\`.
 - \`j.txt\` remains unchanged at blob \`2539ded92b4f009a6e123df2ecd36fa98def0aa7\`.
+
+
+## 112. Non-2K Pointer class and animation-player metadata exported — 2026-12-20
+
+### Raw result preserved and root upload relocated
+- The full user terminal output originally uploaded as the root file \`бябя.txt\` is moved without content changes to \`archive/reports/probes/SilverPalace_Non2K_BigMap_Pointer_Class_And_Animation_Player_Export_20261220.txt\`.
+- The source root file was created in commit \`426594189a47793df445c4709f675391ddf0607b\`; the original blob SHA was \`54a6a968e4530f09bded3b7148b3cf08c2f70fb0\`. The archived raw report retains that exact blob content.
+- Its descriptive filename identifies the correct non-\`_2K_\` \`UMG_MiniMap_Pointer_C\` class and \`WidgetAnimationPlayerDataExtension\` export. The root artifact is removed in the same commit, restoring the repository's exact two-entry root layout.
+
+### Export coverage
+- The report says \`POINTER PACKAGE EXPORT OBJECTS: 123\` and \`SELECTED CLASS / FUNCTION / ANIMATION OBJECTS: 123\`.
+- Exported types include:
+  - 1 \`WidgetBlueprintGeneratedClass\` (\`UMG_MiniMap_Pointer_C\`);
+  - 1 \`WidgetAnimationPlayerDataExtension\`;
+  - 6 \`WidgetAnimation\` objects;
+  - 6 \`MovieScene\` objects and their compiled data;
+  - 5 \`MovieScene2DTransformSection\` objects, 5 transform tracks, 11 float sections, 11 float tracks, and 32 built-in easing-function objects;
+  - the corresponding WidgetTree, panels, images, slots, and CDO.
+- The type inventory contains **no \`UFunction\` object and no generated Blueprint function/event-graph export**. The 32 \`MovieSceneBuiltInEasingFunction\` entries are easing objects associated with animation sections, not UFunctions and not evidence of calls to \`PlayAnimation\`.
+
+### What the animation-player extension actually records
+- \`AnimationInfoByName\` includes six entries: \`Map_Click\`, \`Click_Loop\`, \`Click_Out\`, \`Map_Loop\`, \`Track_In\`, and \`Track_Out\`.
+- Each entry has \`bAllowScalePlayBack=false\` and \`bIsAutoReset=false\`.
+- \`AnimationObjectByName\` maps each name to its serialized WidgetAnimation object; the extension also lists the six names in \`BakedBlueprintAnimationNames\`.
+- This extension export has no \`bAutoPlay\` / \`AutoPlay\` field. The whole uploaded transcript contains no \`PlayAnimation\`, \`PlayAnimationForward\`, \`PlayAnimationReverse\`, or \`StopAnimation\` text.
+- These facts establish the registered animation names and player metadata. They do **not** prove that an animation is or is not started automatically by code outside this extension, nor do they identify the runtime callsite.
+
+### Current conclusion about playback trigger
+- Combined with §111, the BigMap Lua controller's \`UpdatePointer\` path remains only a per-tick visibility/position/rotation updater; it contains no animation invocation.
+- The focused class export does not expose a Blueprint \`UFunction\`/event-graph object to inspect for playback calls. No trigger for \`Map_Loop\`, \`Track_In\`, or \`Track_Out\` is confirmed yet.
+- Do not infer autoplay solely because the animation objects are registered in the WidgetBlueprintGeneratedClass or because the player extension contains \`AnimationInfoByName\`.
+- A likely next target is the native implementation or Lua binding of \`SPUserWidgetBase\` / \`WidgetAnimationPlayerDataExtension\` animation playback, or a parent/controller caller that invokes the Pointer's exposed animation properties. Search for the exact animation names or the Pointer widget's animation-player APIs while keeping the investigation limited to the off-screen composite.
+
+### Scope guardrails
+- Continue only the off-screen BigMap indicator composite and its playback trigger.
+- Preserve §110's confirmed mapping: Track 0 → \`Img_Track_2\` / \`Img_BigMap_Select_5\`; Track 1 → \`Img_Track_1\` / \`Img_BigMap_Bg_5\`.
+- Do not adjust the central marker \`yaw + 270°\`, map projection/crop, world position, C reader, schema, or window chrome.
+- No HUD code was changed and no in-game playback test was performed.
+
+### State before archival commit
+- \`main\`: \`426594189a47793df445c4709f675391ddf0607b\`.
+- Rules reread: \`archive/docs/REPOSITORY_RULES.md\`, blob \`2bf0485c6621b366467ceae364cfc983cc10a20c\`.
+- Worklog reread: \`archive/docs/SILVER_PALACE_MAP_WORKLOG.md\`, blob \`515ba98f5269d090327e8058e8807dbc9daf3a05\`.
+- \`j.txt\` remains unchanged at blob \`2539ded92b4f009a6e123df2ecd36fa98def0aa7\`.
