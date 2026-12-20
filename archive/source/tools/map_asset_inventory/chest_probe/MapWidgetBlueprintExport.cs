@@ -39,6 +39,8 @@ const string bigMapArrowMaterialPackageSuffix =
     "UI/VX/VX_Demo/VX_BigMap/M_UIFX_BigMap_6.uasset";
 const string bigMapArrowTexturePackageSuffix =
     "UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.uasset";
+const string bigMapWidgetPackageSuffix =
+    "UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.uasset";
 
 RequireDirectory(pakRoot, "PersistentDownloadDir Paks root");
 RequireDirectory(playCoverPakRoot, "PlayCover Paks root");
@@ -285,6 +287,9 @@ foreach (var target in targetFiles
                 export.GetType().Name.Contains("DataAsset", StringComparison.OrdinalIgnoreCase);
             var isUiWidgetPackage = targetPackagePattern.IsMatch(target.File.Path);
             var isBigMapPointerPackage = HasAssetPathSuffix(target.File.Path, bigMapPointerPackageSuffix);
+            var isBigMapWidgetPackage =
+                bigMapArrowReferenceOnly &&
+                HasAssetPathSuffix(target.File.Path, bigMapWidgetPackageSuffix);
             var isBigMapArrowMaterialPackage =
                 bigMapArrowReferenceOnly &&
                 HasAssetPathSuffix(target.File.Path, bigMapArrowMaterialPackageSuffix);
@@ -292,11 +297,14 @@ foreach (var target in targetFiles
             if (export.Name.StartsWith("Default__", StringComparison.OrdinalIgnoreCase) ||
                 isDataAssetExport ||
                 isUiWidgetPackage ||
-                isBigMapArrowMaterialPackage)
+                isBigMapArrowMaterialPackage ||
+                isBigMapWidgetPackage)
             {
                 try
                 {
-                    var objectIdentity = isBigMapPointerPackage ? export.GetPathName() : export.Name;
+                    var objectIdentity = isBigMapPointerPackage || isBigMapWidgetPackage
+                        ? export.GetPathName()
+                        : export.Name;
                     var jsonPath = Path.Combine(outputRoot, SafeName(package.Name + "_" + objectIdentity) + ".json");
                     File.WriteAllText(jsonPath, JsonConvert.SerializeObject(export, Formatting.Indented), new UTF8Encoding(false));
                     Add(report, "  OBJECT_JSON: " + jsonPath);
@@ -486,7 +494,8 @@ static bool HasAssetPathSuffix(string path, string suffix) =>
 static bool IsBigMapArrowReferenceTarget(string path) =>
     HasAssetPathSuffix(path, "UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.uasset") ||
     HasAssetPathSuffix(path, "UI/VX/VX_Demo/VX_BigMap/M_UIFX_BigMap_6.uasset") ||
-    HasAssetPathSuffix(path, "UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.uasset");
+    HasAssetPathSuffix(path, "UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.uasset") ||
+    HasAssetPathSuffix(path, "UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.uasset");
 
 static string SafeName(string value) =>
     Regex.Replace(value.Replace('/', '_').Replace('\\', '_'), @"[^A-Za-z0-9._-]+", "_");
