@@ -3101,3 +3101,46 @@ Run the pinned script from current main, verify its Git blob with `git hash-obje
 - The active WorldID and MapCfgID in the user's current game session are still unknown. Static Lua code reads `WorldRegionModule:GetCurrentWorldID()`, then `C_WorldData[WorldID].MapCfgID`; the available table decode has multiple possible WorldIDs selecting MapCfgID 1 or 2.
 - Do not modify the Swift marker projection until the PNG pixel-layout probe succeeds and the active WorldID/MapCfgID is established or an authoritative runtime/config equivalence is demonstrated.
 - The conditional crop origin remains column 2, row 2, scale 768/1024; only use it after both gates. Suppress rather than clamp points outside the selected subset. Keep reader offsets, center, pixel size rate, and marker artwork unchanged.
+
+
+## 101. Exact PNG tile layout proven; position resolves to WorldID 100 / MapCfgID 1 — 2026-12-20
+
+### User-supplied pixel probe result archived
+- The user ran the pinned Swift probe on the Mac after verifying script Git blob 753bf77cf81a16d9c3ddbffd3d5e0d9cdf93d35e.
+- Selected file SHA-256 exactly matches the previously recorded selection: e1a55dafbb53ed7bb2fc146335f23ab8009c69307464a24d56d10e4caed8f14d; dimensions 4608x3072.
+- Exactly 24 expected non-mask source PNGs were found and loaded, all 768x768.
+- The terminal result is recorded in archive/reports/probes/SilverPalace_Map_Tile_Layout_Probe_Result_20261220.md, including all 24 source tile hashes and all four grid-order matrices. Every cell comparison reported 100% exact RGB, zero mean RGB error, and no ambiguous source match.
+- Only normal top-down / left-right grid order is correct: 1000–1005; 1020–1025; 1040–1045; 1060–1065.
+- Reversed-Y, reversed-X, and reversed-both layouts are rejected. This proves both the selected PNG's cell order and the direction of its rows/columns.
+
+### Image coordinate system is consistent with the verified PNG orientation
+- Current Swift source defines MapOverlayView.isFlipped == true.
+- draw(_:) sends the NSImage to image.draw(... respectFlipped: true).
+- Therefore the PNG's top row remains the top row in the displayed HUD. No Y flip is needed between PNG pixels and HUD points.
+
+### Active map configuration resolved from the known reader coordinate sample
+- The archived reader diagnostic §94 gives sample XY=(132148.800478393, 31306.885207434) at 2026-12-20 05:50:28 +0100.
+- Existing native IDA analysis archive/reports/ida/SilverPalace_WorldSubRegion_QueryMapIDByWorldPosition_Analysis.md confirms: region rows are filtered by floor(Record.ID / 1,000,000,000) == WorldID; integer source coordinates are multiplied by exactly 100.0 during materialization; outer and nested XY rectangle checks are inclusive; the selected record ID is returned with priority/ID tie-breaking.
+- Applying that proven scale to the existing DT_WorldSubRegionDataTable (21 rows, blob 329ecb76ad3faa06eb5385a153e3563bd610eb0e) and the same XY sample yields exactly one match:
+  - Record ID 100001001001, so WorldID=floor(ID/1e9)=100.
+  - Source OriginData=(1332,200); world-space origin after the native x100 conversion is (133200,20000).
+  - Outer bounds derived from RoughBoxData: X=[104800,161600], Y=[3200,36800], and the sample is inside.
+  - One nested rectangle also contains the sample: X=[104800,160000], Y=[31200,32000].
+  - Priority=101. No other row among the 21 matches.
+- The existing C_WorldData decode maps WorldID 100 to MapCfgID 1. Its MapTable row 1 is the already decoded 8x10 map with TileSize=(1024,1024), center=(95852.190247,75424.949745), PixelSizeRate=39.0625, and the C_MapTile_SP 24-tile subset.
+- Thus the saved coordinate sample resolves to WorldID 100 / MapCfgID 1; the selected PNG is the exact normal-order tile subset used by this config. This closes the configuration-selection gate for that sample. The reader does not report WorldID, so a later transition to a different world/map remains outside this static selection.
+
+### Proven crop and projection
+- Full origin projection remains unchanged:
+  atlasX = 5120 + (worldX - 95852.1902) / 39.0625
+  atlasY = 4096 + (worldY - 75424.9497) / 39.0625
+- The selected PNG begins at configured tile column 2, row 2. Each configured map tile is 1024x1024 origin pixels and each source PNG cell is 768x768, so scale is 768/1024 = 0.75.
+- Selected-image pixel coordinates:
+  imageX = (atlasX - 2048) * 0.75
+  imageY = (atlasY - 2048) * 0.75
+- Normalize by 4608x3072 for the displayed image rectangle. Suppress the player marker when imageX/imageY falls outside [0,4608)x[0,3072); do not clamp it to an edge.
+- For the archived 05:50:28 sample, the expected selected-image coordinate is approximately (3000.894917, 688.933162), normalized (0.651235876, 0.224262097). This is a calculation from the exact selected grid and native map projection, not a visual calibration guess.
+- The C reader, its offsets, the world center, PixelSizeRate, map art, marker rotation, and arrow size are to remain unchanged.
+
+### Next implementation
+Apply the crop transform only to the exact selected PNG (verify its SHA-256 at image load). Keep player marker hidden for other images. Report players outside this 6x4 subset as outside the selected map rather than clamping them. Update the HUD README and source, then read the exact files back from main. Do not claim a macOS build until the user runs it and provides the compiler result.
