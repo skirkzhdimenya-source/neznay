@@ -1,0 +1,263 @@
+SILVER PALACE FPROPERTY SEMANTIC RELATION VALIDATION — CP19
+USER-SUPPLIED TERMINAL RESULT / NORMALIZED TRANSCRIPTION
+Date tag: 2026-12-20_134131
+
+PRESERVATION NOTE
+This file preserves the substantive CP19 output pasted by the user in chat, including the report's complete summary sections, counts, representative edge examples, self-test results, read-only invariants, and local report/terminal checksums. It is a normalized transcription, not a byte-identical copy of either local /tmp file. The user reported the original report and terminal hashes below. The local raw report bytes were not attached to the chat and are not represented as read back from disk.
+
+LOCAL OUTPUT IDENTITY (AS REPORTED BY USER)
+REPORT_PATH=/tmp/SilverPalace_FProperty_Semantic_Relation_Validation_20261220_134131.txt
+REPORT_BYTES=60870
+REPORT_SHA256=b2153acdaa2e8d441168bcb2b96fd4bfc905928352b8eced8d52dfa04a925984
+TERMINAL_PATH=/tmp/SilverPalace_FProperty_Semantic_Relation_Validation_Terminal_20261220_134131.txt
+TERMINAL_SHA256=bb31511aa5b74855c85ec757e39974adce455a1677644d59af35cfe71bb248e
+REPORT_READBACK=VERIFIED
+TERMINAL_READBACK=VERIFIED
+PROBE_EXIT_STATUS=0
+PROBE_STATUS=COMPLETE
+
+SOURCE / COMPILE / SELF-TEST
+Immutable source revision: 4ff2e0af7975446b43afed0055b4392fe3c66790
+SOURCE_HASHES=VERIFIED
+COMPILE_STATUS=0
+CP19_EXTENSION_DECODER_SELF_TEST=PASS
+CP19_OWNER_TAG_SELF_TEST=PASS
+CP19_LINK_GRAPH_CYCLE_SELF_TEST=PASS
+PROPERTY_COMMON_EXTENSION_DECODE_SELF_TEST=PASS
+PER_CLASS_HISTOGRAM_ACCUMULATOR_SELF_TEST=PASS
+OWNER_LOW_BIT_TAG_SELF_TEST=PASS
+OWNER_POINTER_NORMALIZATION_SELF_TEST=PASS
+FNAME_NARROW_DECODER_SELF_TEST=PASS
+FNAME_WIDE_DECODER_SELF_TEST=PASS
+BASECHAIN_POINTER_NORMALIZATION_SELF_TEST=PASS
+CHILDPROPERTIES_OFFSET_CONSTANTS_SELF_TEST=PASS
+SELF_TEST=PASS
+POINTER_NORMALIZATION=PASS
+USTRUCT_CATEGORY_CLASSIFICATION=PASS
+SUPERSTRUCT_ROOT_CHAIN_GRAPH=PASS
+SUPERSTRUCT_CYCLE_DETECTION=PASS
+REFLECTION_DATASET_HELPER_SELF_TEST=PASS
+CP14_SELF_TEST=PASS
+CP15_SELF_TEST=PASS
+CP18_SELF_TEST=PASS
+CP19_SELF_TEST=PASS
+
+INPUT DATASET / ADDRESS SPACE
+Core=/Users/denisrazuvaev/sp.multikey.core
+CoreBytes=11733532672
+DatasetBytes=61276873
+DatasetSHA256=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
+MachCPUType=0x100000C
+CoreSegmentCount=9736
+ComputedSlide=0x4D0000
+RuntimeArrayAddress=0x10DA05EB8
+NameCurrentBlock=174
+NameCurrentCursor=0x9348
+InitializedNameBlocks=175
+KNOWN_FNAME_CONTROLS=2/2
+
+SOURCE UObject / FUObjectItem RECIPROCAL VALIDATION
+VerifiedUCLASS=8576/8576
+VerifiedUSCRIPTSTRUCT=8956/8956
+VerifiedUFUNCTION=23141/23141
+TotalVerified=40673
+HEAD_STATUS={'HEAD_FILE_BACKED': 32780, 'HEAD_NULL': 7891, 'HEAD_UNMAPPED': 2}
+UNIQUE_HEADS category=UCLASS count=5455 source_refs=5455
+UNIQUE_HEADS category=USCRIPTSTRUCT count=7392 source_refs=7392
+UNIQUE_HEADS category=UFUNCTION count=19880 source_refs=19933
+CHAIN_COUNTS={'UNIQUE_HEADS_VISITED': 32727, 'FIELD_NODES_READ': 132274, 'CHAINS_NULL_TERMINATED': 32726, 'UOBJECT_FALSE_HEAD_SKIPPED': 1}
+UNIQUE_CHILDPROPERTY_FFIELDS=132274
+FIELDCLASS_DESCRIPTORS_READ=31
+FNAME_ENTRIES_DECODED=52349
+
+PROPERTY LINK CANDIDATE GRAPH AUDIT
+For every non-null link slot below, CP19 classified the target as a known ChildProperties FField in the captured dataset, with Owner tag 1. Each per-slot graph had zero detected cycles.
+
+LINK_SLOT +0x48:
+NON_NULL_FILE_BACKED=104863
+KNOWN_CHILDPROPERTY=104863
+TARGET_OWNER_TAG_1=104863
+TARGET_OWNER_SAME_UOBJECT=99519
+TARGET_OWNER_DIFFERENT_UOBJECT=5344
+TARGET_IN_CHILDPROPERTY_SET=104863
+NULL=27411
+child_set_graph_nodes=104863
+cycles=0
+
+LINK_SLOT +0x50:
+NON_NULL_FILE_BACKED=23554
+KNOWN_CHILDPROPERTY=23554
+TARGET_OWNER_TAG_1=23554
+TARGET_OWNER_SAME_UOBJECT=20773
+TARGET_OWNER_DIFFERENT_UOBJECT=2781
+TARGET_IN_CHILDPROPERTY_SET=23554
+NULL=108720
+child_set_graph_nodes=23554
+cycles=0
+
+LINK_SLOT +0x58:
+NON_NULL_FILE_BACKED=10368
+KNOWN_CHILDPROPERTY=10368
+TARGET_OWNER_TAG_1=10368
+TARGET_OWNER_SAME_UOBJECT=10045
+TARGET_OWNER_DIFFERENT_UOBJECT=323
+TARGET_IN_CHILDPROPERTY_SET=10368
+NULL=121906
+child_set_graph_nodes=10368
+cycles=0
+
+LINK_SLOT +0x60:
+NON_NULL_FILE_BACKED=25062
+KNOWN_CHILDPROPERTY=25062
+TARGET_OWNER_TAG_1=25062
+TARGET_OWNER_SAME_UOBJECT=24908
+TARGET_OWNER_DIFFERENT_UOBJECT=154
+TARGET_IN_CHILDPROPERTY_SET=25062
+NULL=107212
+child_set_graph_nodes=25062
+cycles=0
+
+REPRESENTATIVE LINK EDGES FROM THE USER-PASTED OUTPUT
++0x48:
+parent=UMG_SidePopup_R_Top @ 0x75A05C1F0; parent_owner=0x7CD142410
+target=UserWidgetId @ 0x7897D14B0; target_class=IntProperty
+target_owner=0x78B497410; target_owner_tag=1; target_in_child_set=1; equals_ffield_next=0
+Other pasted examples showed the same UserWidgetId target reused from several separate UMG source owners, and additional references to AnimLayerProxy, CurrentSkeleton, OverLay_TrackSwitcher and UberGraphFrame.
+
++0x50:
+parent=UMG_SidePopup_R_Top @ 0x75A05C1F0; parent_owner=0x7CD142410
+target=ColorAndOpacityDelegate @ 0x789F77670; target_class=DelegateProperty
+target_owner=0x78B8F4810; target_owner_tag=1; target_in_child_set=1; equals_ffield_next=0
+Other pasted examples included chains within an animation blueprint owner and references to CurrentSkeleton and AnimLayerProxy.
+
++0x58:
+parent=UberGraphFrame @ 0x75C83B2B0; parent_owner=0x7B6A51210
+target=In Text @ 0x769970FB0; target_class=TextProperty
+target_owner=0x7B6A51210; target_owner_tag=1; target_in_child_set=1; equals_ffield_next=0
+Other pasted examples included a sequence of MulticastInlineDelegateProperty nodes and ArrayProperty/MulticastInlineDelegateProperty targets.
+
++0x60:
+parent=StaticMesh @ 0x75E2F3990; parent_owner=0x7BFFA9810
+target=UberGraphFrame @ 0x7682A4E70; target_class=StructProperty
+target_owner=0x7C33BD810; target_owner_tag=1; target_in_child_set=1; equals_ffield_next=0
+Other pasted examples included DefaultSceneRoot, bReplicateUsingRegisteredSubObjectList and further UberGraphFrame links.
+
+All four candidate offsets are distinct from FField::Next +0x18 in the representative samples. CP19 did not promote member names. Owner-different links remain to be tested against UClass/UStruct inheritance.
+
+NESTED FFIELD OWNER / NAME VALIDATION
+ArrayProperty +0x78:
+FILE_BACKED_CANDIDATE=7033
+VALID_EXTERNAL_FFIELD=7033
+OWNER_TAG0_MATCH_PARENT_FFIELD=7033
+NAME_EXACT_MATCH=7033
+
+MapProperty +0x70:
+FILE_BACKED_CANDIDATE=1690
+VALID_EXTERNAL_FFIELD=1690
+OWNER_TAG0_MATCH_PARENT_FFIELD=1690
+NAME_SUFFIX_MATCH=1683
+
+MapProperty +0x78:
+FILE_BACKED_CANDIDATE=1690
+VALID_EXTERNAL_FFIELD=1690
+OWNER_TAG0_MATCH_PARENT_FFIELD=1690
+NAME_SUFFIX_MATCH=7
+
+OptionalProperty +0x70:
+FILE_BACKED_CANDIDATE=35
+VALID_EXTERNAL_FFIELD=35
+OWNER_TAG0_MATCH_PARENT_FFIELD=35
+NAME_EXACT_MATCH=35
+
+SetProperty +0x70:
+FILE_BACKED_CANDIDATE=336
+VALID_EXTERNAL_FFIELD=336
+OWNER_TAG0_MATCH_PARENT_FFIELD=336
+NAME_EXACT_MATCH=336
+
+USCRIPTSTRUCT ELEMENT SIZE CROSS-CHECK
+STRUCT_PROPERTY_TARGETS=30440
+SIZE_0X58_EQUALS_ELEMENT_SIZE=30425
+SIZE_0X58_LE_ELEMENT_SIZE=15
+SIZE_0X58_GT_ELEMENT_SIZE=0
+SIZE_0X5C_EQUALS_ELEMENT_SIZE=1966
+Representative samples:
+- UberGraphFrame: ElementSize=8; target PointerToUberGraphFrame; target +0x58=8; +0x5C=8.
+- __AnimBlueprintMutables: ElementSize=48; target AnimBlueprintGeneratedMutableData; target +0x58=44; +0x5C=8.
+- AnimGraphNode_Root: ElementSize=32; target AnimNode_Root; target +0x58=32; +0x5C=8.
+- AnimGraphNode_LinkedInputPose: ElementSize=184; target AnimNode_LinkedInputPose; target +0x58=184; +0x5C=8.
+- AnimGraphNode_LayeredBoneBlend: ElementSize=240; target AnimNode_LayeredBoneBlend; target +0x58=240; +0x5C=8.
+- AnimGraphNode_DeadBlending: ElementSize=1376; target AnimNode_DeadBlending; target +0x58=1376; +0x5C=16.
+The supplied samples include 15 cases where target +0x58 is smaller than property +0x30 ElementSize; there are no cases where it is greater.
+
+OWNER USTRUCT SIZE / OFFSET BOUNDS CROSS-CHECK
+OWNER_SIZE_SLOT +0x58:
+owners_tested=12846
+plausible_value=12846
+bounds_fit=12845
+bounds_fail=1
+Representative examples:
+- UMG_BigMap_Air_Duct_Panel_C: fields=8; max_offset_plus_size=944; candidate_value=944; fits=1.
+- UMG_BigMap_Explore_C: fields=6; max_offset_plus_size=928; candidate_value=928; fits=1.
+- UMG_BigMap_Mask_C: fields=5; max_offset_plus_size=920; candidate_value=920; fits=1.
+- UMG_BigMap_PlaceName_C: fields=2; max_offset_plus_size=896; candidate_value=896; fits=1.
+- UMG_BigMap_Name_C: fields=6; max_offset_plus_size=928; candidate_value=928; fits=1.
+- PropertyCollector (/Script/UnLua): fields=30; max_offset_plus_size=96; candidate_value=1; fits=0.
+
+OWNER_SIZE_SLOT +0x5C:
+owners_tested=12846
+plausible_value=12846
+bounds_fit=283
+bounds_fail=12563
+Examples of failing values include the UMG WidgetBlueprintGeneratedClass owners with candidate_value=8 and max_offset_plus_size between 864 and 1104, and AnimBlueprintGeneratedClass owners with candidate_value=16 and much larger max offsets. One BlueprintGeneratedClass example BP_InteractableActorCheckpointBase_C has candidate_value=16 and max_offset_plus_size=1496.
+OWNER_SIZE_READ_ERRORS={}
+
+REGISTRY POINTER CANDIDATES INCLUDING INTERFACEPROPERTY
+ByteProperty +0x70:
+REGISTRY_TARGET=1614; UserDefinedEnum=49; Enum=1565; NULL=454.
+ClassProperty +0x70:
+REGISTRY_TARGET=746; Class=746.
+ClassProperty +0x78:
+REGISTRY_TARGET=746; Class=746.
+DelegateProperty +0x70:
+REGISTRY_TARGET=244; DelegateFunction=237; Function=6; SparseDelegateFunction=1.
+EnumProperty +0x78:
+REGISTRY_TARGET=4858; Enum=4858.
+InterfaceProperty +0x70:
+REGISTRY_TARGET=124; Class=112; BlueprintGeneratedClass=12.
+LazyObjectProperty +0x70:
+REGISTRY_TARGET=6; Class=6.
+MulticastInlineDelegateProperty +0x70:
+REGISTRY_TARGET=857; DelegateFunction=784; Function=73.
+MulticastSparseDelegateProperty +0x70:
+REGISTRY_TARGET=40; SparseDelegateFunction=40.
+ObjectProperty +0x70:
+REGISTRY_TARGET=18568; WidgetBlueprintGeneratedClass=692; Class=17798; BlueprintGeneratedClass=78; NULL=33.
+SoftClassProperty +0x70:
+REGISTRY_TARGET=49; Class=49.
+SoftObjectProperty +0x70:
+REGISTRY_TARGET=433; BlueprintGeneratedClass=1; Class=432.
+StructProperty +0x70:
+REGISTRY_TARGET=30440; ScriptStruct=30370; UserDefinedStruct=70.
+WeakObjectProperty +0x70:
+REGISTRY_TARGET=793; Class=793.
+
+FINAL COUNTS / READ-ONLY INVARIANTS
+REGISTRY_OBJECTS=375561
+UNIQUE_FFIELD_NODES_READ=132274
+READ_REQUESTS=556620
+READ_SUCCESSES=556620
+READ_FAILURES=0
+BYTES_RETURNED=26876725
+CoreAccess=read-only
+CoreModified=NO
+NewCoreCapture=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
+FPropertyLayoutValidated=NO
+CP19_SEMANTIC_CANDIDATES_ONLY=YES
+
+FINAL INTERPRETATION
+CP19 is a successful semantic candidate audit, not a final FProperty layout promotion. Four separate candidate graph slots were validated to point only to known ChildProperties FFields, with zero observed cycles in each graph. Nested-container fields now have strong owner/name evidence. +0x30 ElementSize is more strongly supported by ScriptStruct size comparisons, +0x44 Offset_Internal gains owner-size bounds support, and owner +0x58 is a strong PropertiesSize candidate. The single PropertyCollector bounds exception and cross-owner link targets remain open. No concrete CPF flag bits or FProperty member names were promoted by CP19.
