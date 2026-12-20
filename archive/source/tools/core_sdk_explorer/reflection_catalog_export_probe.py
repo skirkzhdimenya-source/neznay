@@ -16,6 +16,8 @@ RUN_TAG = os.environ.get("SP_REPORT_TAG") or time.strftime("%Y%m%d_%H%M%S", time
 OUTPUT_GZ = Path(f"/tmp/SilverPalace_Reflection_Catalog_Preliminary_{RUN_TAG}.jsonl.gz")
 OUTPUT_REPORT = Path(f"/tmp/SilverPalace_Reflection_Catalog_Preliminary_{RUN_TAG}.txt")
 TYPE_HEADER_SIZE = 0x120
+EXPECTED_TYPE_RECORDS = 40_673
+EXPECTED_FIELD_RECORDS = 132_274
 MAX_FIELD_CHAIN_DEPTH = 100000
 
 REPORT = [
@@ -393,7 +395,9 @@ def run():
             f"USCRIPTSTRUCT_RECORDS={type_counts['USCRIPTSTRUCT']}",
             f"UFUNCTION_RECORDS={type_counts['UFUNCTION']}",
             f"REFLECTED_TYPE_RECORDS={expected_types}",
+            f"REFLECTED_TYPE_RECORDS_EXPECTED={EXPECTED_TYPE_RECORDS}",
             f"UNIQUE_FFIELD_RECORDS={exported_fields}",
+            f"UNIQUE_FFIELD_RECORDS_EXPECTED={EXPECTED_FIELD_RECORDS}",
             f"CHILD_CHAIN_STATUSES={dict(chain_counts)!r}",
             f"PARTIAL_TYPE_RECORDS={partial_types}",
             f"FIELD_EXTENSION_READ_FAILURES={field_extension_failures}",
@@ -425,7 +429,7 @@ def run():
             "GameMemoryWritten=NO",
             "IDAChanged=NO",
             "SDK_EXPORT_STATUS=PRELIMINARY",
-            f"PROBE_STATUS={'COMPLETE' if not partial_types and not field_extension_failures and not raw_header_failures else 'PARTIAL'}",
+            f"PROBE_STATUS={'COMPLETE' if expected_types == EXPECTED_TYPE_RECORDS and exported_fields == EXPECTED_FIELD_RECORDS and not partial_types and not field_extension_failures and not raw_header_failures else 'PARTIAL'}",
             f"READ_REQUESTS={space.read_requests}",
             f"READ_SUCCESSES={space.read_successes}",
             f"READ_FAILURES={space.read_failures}",
