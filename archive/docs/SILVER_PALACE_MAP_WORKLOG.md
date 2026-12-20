@@ -2550,3 +2550,39 @@ open "$OUT"
 - Epic's official `SCanvas::ComputeDesiredSize` API description says a canvas panel's desired size is based on the space required by its children while respecting their desired sizes and layout options: https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Slate/Widgets/SCanvas/ComputeDesiredSize?application_version=5.3. Consequently, the root desired size cannot be safely inferred from the 135×135 central marker alone; inspect each child image's Brush.ImageSize and the contents/slots of `Panel_Select` and the central `Pointer` panel, with visibility and AutoSize taken into account.
 - Next inspect already-exported JSON for `Img_Track`, `Img_Track_1` through `Img_Track_4`, `Img_Select`, `Img_Select_1`, `point`, `Radius`, `Pointer`, `Panel_Select`, `Button_Track`, and their CanvasPanel child slots where applicable. No rebuild should be necessary if those objects were included in the existing export.
 - Do not infer the 2560×1440 map root from the (1280,720) pointer center offset. No Swift HUD, live reader, Lua, or runtime widget has been changed in this work cycle.
+
+
+## 85. Pointer images, center marker, and button layer dimensions exported — 2026-12-20
+
+### User-supplied result and preservation
+- The user's 05:02:20 terminal output, including the complete JSON objects printed by `find -exec cat`, is preserved at `archive/reports/probes/SilverPalace_BigMap_Pointer_Images_And_Center_Layout_Trace_20261220.txt`.
+- Report readback from main succeeded; current report blob: `44fd71e2831c20ed155fe592e921ff0898680c0f`.
+- `j.txt` remains unchanged at blob `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
+
+### Confirmed central player marker (not the off-screen arrow)
+- The main BigMap `UMG_BigMap_C.WidgetTree.Pointer` instance is a `UMG_MiniMap_Pointer_C` whose outer WidgetTree is the BigMap; its slot is `FramePointer.CanvasPanelSlot_0`, visibility `HitTestInvisible`.
+- Inside the pointer widget, `CanvasPanel_34.CanvasPanelSlot_4` contains a separate `Pointer` CanvasPanel at centered anchors/alignment=(0.5,0.5), fixed size 135×135 (Right=135, Bottom=135), ZOrder=1.
+- The inner `Pointer.CanvasPanelSlot_1` contains Image `point` with AutoSize=true and center anchors/alignment=(0.5,0.5); offsets Left=-1, Right=125, Bottom=37.5 (Right/Bottom are not its explicit dimensions because AutoSize is enabled).
+- `point` has Brush.ImageSize=135×135 and uses texture `/Game/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_arrow`. This is the center/player marker asset, **not** the off-screen direction arrow texture `Img_BigMap_Arrow_1`.
+- The same central `Pointer` CanvasPanel contains `View` through centered anchors/alignment with fixed 125×125 slot (Right=125, Bottom=125). `View.CanvasPanelSlot_0` contains `Radius`, whose brush is 125×125 and resource is `img_map_zhishi`. Neither is the external/off-screen direction arrow.
+- The central pointer region therefore has a 135×135 fixed panel, with a 135×135 player marker image and a 125×125 view/radius layer. These values do not, on their own, prove the full root pointer widget's computed desired size.
+
+### Other image/button brush sizes and visibility
+- `Button_Track` is a child of `CanvasPanel_34` in the full-parent stretch slot `CanvasPanel_34.CanvasPanelSlot_0`. Its normal/hover/pressed style brush sizes are each 40×40; each tint alpha is 0.0. These style sizes are not the slot's final geometry because the button slot is full-parent stretched.
+- `Panel_Select` is initially `Collapsed`. Its child `Img_Select` uses `Img_BigMap_Select_1`, brush 152×152, and `Img_Select_1` uses `Img_BigMap_Select_2`, brush 152×152 with RenderOpacity=0.
+- `Img_Track` is a 150×150 brush using `bg_map_prompt_01`, but is initially `Collapsed`.
+- `Img_Track_1` uses `Img_BigMap_Bg_5`, brush 88×88, RenderOpacity=0.
+- `Img_Track_2` uses `Img_BigMap_Select_5`, brush 168×168. It belongs to `Panel_Track`, whose slot has AutoSize=true and maximum anchors=(1,1), offsets Left=-4, Top=-4, Right=-5, Bottom=-5.
+- `Img_Track_3` uses `Img_BigMap_Bg_5`, brush 88×88, RenderTransform Scale=(1.4,1.4), RenderOpacity=0.
+- `Img_Track_4` uses `Img_BigMap_Select_5`, brush 168×168, RenderOpacity=0.
+- `Img_Track_Arrow_1` uses `Img_BigMap_Select_1`, brush 152×152; it is a separate overlay inside `Panel_Arrow`, not the off-screen direction-arrow graphic.
+- Authentic off-screen image remains `Img_Track_Arrow`: brush 60×48, resource material `M_UIFX_BigMap_6`, whose BaseColor texture was already proven to be `Img_BigMap_Arrow_1`; its RenderTransform is Scale=(1,5), Angle=180°.
+- `Panel_Track` is initially `Collapsed` and becomes `SelfHitTestInvisible` when the Lua target is outside the rectangle; `Panel_Arrow` is initially `Hidden`. Thus the root widget's auto-desired-size path may need to be considered in the off-map visibility state, not just its default state.
+
+### Desired-size conclusion and limits
+- `FramePointer.CanvasPanelSlot_0` has AutoSize=true, so the BigMap places the pointer widget using that widget's computed desired size rather than a fixed slot width/height. Epic's UCanvasPanelSlot API explicitly defines AutoSize as using the widget's desired size: https://dev.epicgames.com/documentation/en-us/unreal-engine/python-api/class/CanvasPanelSlot.
+- Epic's `SCanvas::ComputeDesiredSize` docs state the panel desired size is based on the space required to arrange child widgets, respecting their desired sizes and layout-related options: https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Slate/Widgets/SCanvas/ComputeDesiredSize?application_version=5.3.
+- Do not equate any single brush size (168×168, 152×152, or 135×135) with the full `UMG_MiniMap_Pointer_C` desired size. The three top-level root children `Panel_Track`, `Panel_Select`, and `Button_Track` use stretch anchors, while the central `Pointer` panel is fixed 135×135; the nested panels' child layouts and their visibility can affect the desired-size calculation according to the Slate Canvas layout rules. The precise computed size is still **not proven** from these exported JSON records alone.
+- The parent BigMap pointer placement remains an alignment-centered auto-size widget at local position (1280,720) inside the full-size `FramePointer` layer. No evidence yet establishes the main map root canvas as exactly 2560×1440.
+- Next inspect `WidgetTree.View.json` and `View.CanvasPanelSlot_0.json` (plus any additional `View.CanvasPanelSlot_*` records). This closes the last uninspected nested center subpanel; then decide whether the serialized layout is sufficient to calculate the root desired size or whether an actual Slate prepass/runtime geometry measurement is required. Do not invent a size.
+- No Swift HUD, live reader, Lua, or runtime widget has been changed in this work cycle.
