@@ -1323,3 +1323,51 @@ The next objective is a complete, bounded streaming inventory of the validated 3
 ### Next step
 
 Run the analyzer against the exact existing local gzip, then preserve its entire output under `archive/reports/probes/` before using its Outer/class relationship results to plan reflection extraction.
+
+
+## CP8 — Outer hierarchy output completed and archived (2026-12-20)
+
+### User execution and preserved inputs
+
+- User's pasted terminal transcript excerpt is preserved at `archive/reports/probes/SilverPalace_UObject_Outer_Analysis_Terminal_Excerpt_20261220.txt`.
+- Complete analyzer output is preserved at `archive/reports/probes/SilverPalace_UObject_Outer_Analysis_20261220.txt` (2,098,649 bytes; SHA-256 from the user's terminal: `40ade924ec45137b28eeca7b39d32753fe3e61cc8f3ec06c4d5a83ab6cb70bff`).
+- Analyzer input was the committed gzip dataset, 61,276,873 bytes, SHA-256 `ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672`.
+- User reported `SELF_TEST=PASS`, `ROOT_CHAIN=PASS`, `UNRESOLVED_OUTER=PASS`, `CYCLE_DETECTION=PASS`, and `ANALYSIS_UPLOAD_STATUS=SUCCESS`.
+- Upload commit from user's terminal: `29d254c59363b997342c584e8c96caf69f213341`.
+
+### Full-data findings
+
+- All 379,591 JSONL rows and sequential indices were checked again.
+- 375,561 unique object addresses; zero duplicate addresses; zero malformed rows.
+- 4,030 NULL registry slots: chunk 1 = 102; chunk 2 = 1,037; chunk 3 = 2,891.
+- 375,561 valid objects: 19,228 with NULL Outer; 356,333 with non-NULL Outer.
+- All 356,333 non-NULL Outer pointers resolve by exact address equality to another object in the same UObject registry. Zero unresolved parents.
+- Every Outer chain terminates at ROOT; no cycles or depth-limit outcomes. Maximum chain depth is 19.
+- Object/class names have zero decode failures.
+- Class-instance totals include: Function 22,361; Package 19,229; ScriptStruct 8,925; Class 7,676; Enum 3,232; DelegateFunction 667; SparseDelegateFunction 43; WidgetBlueprintGeneratedClass 554.
+- Major child-class → parent-class Outer edges include:
+  - Function → Class: 19,673.
+  - ScriptStruct → Package: 8,867.
+  - Class → Package: 7,676.
+  - Enum → Package: 3,232.
+  - Function → WidgetBlueprintGeneratedClass: 1,458.
+  - Function → BlueprintGeneratedClass: 794.
+- Confirmed examples include `/Script/CoreUObject / Object`, `/Script/Engine / ActorComponent / GetOwner`, and game Blueprint class paths such as `/Game/.../WBP_SPGameMainUI / WBP_SPGameMainUI_C`.
+- Interpretation: the object registry + Outer field supplies a complete containment/package path in this dump. **Outer is not inheritance**; UClass::SuperStruct must be recovered independently.
+
+### Output caveats and source correction
+
+- The report lists at most 1,200 structural examples per class category. The `total_class_instances` count is the full population; `listed` is capped. Large groups therefore need a dedicated all-object metadata export rather than relying on the examples list.
+- The source accidentally emitted the `OUTER CHAIN TERMINAL STATUSES` section twice. This was cosmetic: both copies show `ROOT=375561` and do not alter any counts or paths.
+- Corrected source commit: `68fa5ce6fc3999f92aba0e3a373e65ea4e19de34`.
+- Final analyzer source blob SHA: `3317f676d6a9788f0f438644d8bcdab5a3c013b2`.
+- The saved terminal excerpt timestamp transcription was corrected to match the user's pasted text (no year appended to the terminal's Last login line).
+
+### Next research objective: reflected type/member layout
+
+Build a new read-only core probe which uses the existing object-address inventory and scans the bytes immediately after the validated 0x28-byte UObject header for controlled structural samples:
+- UClass objects (dataset `class_name == "Class"`), especially the known `Object`, `Actor`, `ActorComponent`, and Silver Palace Blueprint-generated classes.
+- UScriptStruct objects (dataset `class_name == "ScriptStruct"`).
+- UFunction / DelegateFunction / SparseDelegateFunction objects.
+
+The probe must rank aligned pointer/scalar slots by cross-sample behavior and exact target registry type, to distinguish candidate `SuperStruct`, `Children`, `Next`, function-link and non-UObject property-field pointers. Do not copy offsets from an assumed UE version. Preserve raw bytes and target addresses; label all inferred offsets `HYP_` until validated across controls and inheritance chains. This is the next step toward `UStruct`, `UClass`, `UFunction`, `FField` and `FProperty` recovery.
