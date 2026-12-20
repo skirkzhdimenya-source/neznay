@@ -1967,3 +1967,18 @@ Inspect the generated report and the two PNGs. If both exact packages resolve to
 - Trace the 2K `UMG_MiniMap_Pointer_C` widget's `Img_Track_Arrow` brush, its material/resource references, and the complete `Panel_Arrow` child order.
 - Compare other image layers inside `Panel_Track` and `Panel_Arrow`, including `Img_Select`, `Img_Select_1`, `Img_Track`, `Img_Track_1`, and any masks/overlays. Determine whether the small notch is a second shape layered over the plain triangle or part of a different resource.
 - If the 2K widget data does not expose a direct texture/material explanation, perform a narrowly filtered export of only the relevant widget package and referenced texture/material assets. No HUD modification until the visible silhouette is accounted for.
+
+## 61. BigMap 2K Pointer package has additional image layers — 2026-12-20
+
+### Exact 2K package export inventory
+- The archived Blueprint trace's 2K package block at lines 121334–121420 identifies `/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer` with 92 exports.
+- Its exported widget objects include `Panel_Arrow`, `Panel_Select`, `Panel_Track`, `Pointer`, `view`, `Img_Select`, `Img_Select_1`, `Img_Track`, `Img_Track_1`, `Img_Track_2`, `Img_Track_3`, `Img_Track_Arrow`, `point`, and `Radius`.
+- This exact 2K package is the variant linked to BigMap's embedded `Pointer` widget. It is not identical to the separate regular `/SM_BW_SmallMap/UMG_MiniMap_Pointer` package, whose export inventory differs and includes `Img_Track_Arrow_1`.
+- Therefore the previous MiniMap note that grouped `Img_Track_Arrow` and `Img_Track_Arrow_1` should not be used as a complete description of BigMap's 2K pointer hierarchy. The user's observation that the ring asset looks correct remains useful, but the precise 2K image-to-layer mapping still needs to be read from its object JSON.
+
+### Next step — reuse existing JSON files, no new export
+- The previous `MapUIParameterAssetTrace` already wrote each 2K widget object's JSON into:
+  `~/SilverPalaceMapInventory/map_image_probe/map_ui_parameter_trace_20261219_122601/WidgetJSON/`
+- Inspect the existing JSON for `Panel_Arrow`, `Panel_Select`, `Panel_Track`, `Pointer`, `Img_Select`, `Img_Select_1`, `Img_Track`, `Img_Track_1`, `Img_Track_2`, `Img_Track_3`, `Img_Track_Arrow`, `point`, `Radius`, and `WidgetTree`.
+- These files expose the brush's `ResourceObject`/material, draw type, brush size, visibility, and layer nesting. Reuse them rather than running the full 18-source Blueprint/JSON export again.
+- Only if those JSONs show a missing referenced texture/material should a new package export be prepared, restricted to those exact references. Do not edit the HUD until the notch is accounted for.
