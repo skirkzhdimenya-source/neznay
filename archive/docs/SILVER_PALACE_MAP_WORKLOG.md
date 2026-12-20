@@ -2267,3 +2267,28 @@ open "$OUT"
 - Inspect the already-exported JSON objects for the main `UMG_BigMap` package: `Pointer`, `FramePointer`, `WidgetTree`, root `CanvasPanel`, and its `CanvasPanelSlot` objects. Extract their child/slot relationships, class and object references, Brush/resource properties, and any imported asset references.
 - Trace the object stored in `UMG_BigMap.Pointer` into its class and determine whether the edge-arrow resource is assigned dynamically or through an indirect import/material/reference. Do not infer the arrow texture from the `Pointer` property name alone.
 - Keep the user's `Img_BigMap_Arrow_1` identification authoritative. No HUD/Swift, live-reader, or Lua edits until the exact BigMap arrow widget/resource binding is established.
+
+
+## 75. Correct BigMap Pointer class resolves to non-2K MiniMap Pointer — 2026-12-20
+
+### Raw result preserved
+- User's complete terminal output is saved at `archive/reports/probes/SilverPalace_BigMap_Pointer_Class_Reference_Trace_20261220.txt` (13,622 characters; read back from main; blob `8d880d13ac39bcc95e3002115c864592ad643e99`).
+- Root `j.txt` was not modified; current blob remains `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
+
+### Critical correction to the investigated widget variant
+- In `UMG_BigMap`, the exported widget property `Pointer` has class `UMG_MiniMap_Pointer_C`, but its `Class` path resolves to `/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C` — the **non-`_2K`** package.
+- The object's `Template` also resolves to the non-`_2K` package's `Default__UMG_MiniMap_Pointer_C`.
+- Its owning outer is the main `SubModule_BigMap_2K/UMG_BigMap` WidgetTree; its Slot is `FramePointer.CanvasPanelSlot_0`; its Visibility is `HitTestInvisible`.
+- `UMG_BigMap_C.ChildProperties[21]` names the property `Pointer` and independently confirms the class reference to `/SM_BW_SmallMap/UMG_MiniMap_Pointer.121`.
+- `FramePointer.Properties.Slots` contains exactly one slot in the dumped object; the pointer instance's slot is that same `FramePointer.CanvasPanelSlot_0`.
+- Therefore the previously detailed `SM_BW_SmallMap_2K/UMG_MiniMap_Pointer` package is **not the class referenced by this BigMap Pointer property**. Its earlier slot analysis must not be used as evidence for the actual BigMap arrow.
+- The non-`_2K` pointer package inventory already present in the user's local export includes both `Img_Track_Arrow` and a separate `Img_Track_Arrow_1` image object (the latter appears in `j.txt` package export lines around 4007–4008 and JSON filename inventory around line 6463).
+- The user's JSON inspection was restricted to files with the `...SubModule_BigMap_2K_UMG_BigMap_` prefix; its `EXACT_REFERENCE_HITS=0` result therefore did not inspect the non-`_2K` Pointer package and cannot be treated as absence of the arrow resource there.
+- This is now the correct next candidate, but it is **not yet confirmed** that `Img_Track_Arrow_1` uses `Img_BigMap_Arrow_1`: its Brush resource and slot must be read from its own JSON and matched to the relevant CanvasPanelSlot's Content reference.
+
+### Next exact step
+- Inspect local JSON objects from the non-`_2K` package `/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer`:
+  - `Img_Track_Arrow_1` and `Img_Track_Arrow` (full Brush, ResourceObject/ObjectPath, visibility, render properties, Slot reference);
+  - `Panel_Arrow`, `Panel_Track`, `WidgetTree`, and all exported `CanvasPanelSlot_*` objects (map Slot ObjectPaths back to Content widgets, anchors, offsets, size, alignment and ZOrder).
+- The decisive expected evidence is whether `Img_Track_Arrow_1.Properties.Brush.ResourceObject.ObjectPath` resolves to `/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1`. If it does, record its CanvasPanelSlot geometry and runtime visibility/rotation path; only then translate the exact asset and transform into the HUD.
+- No local widget exports or builds were run in this work cycle; no source code, Swift HUD, live reader, Lua, or runtime widget was changed.
