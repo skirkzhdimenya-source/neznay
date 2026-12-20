@@ -844,3 +844,67 @@ After it runs, provide the full report from `/tmp/SilverPalace_GUObjectArray_Glo
 - No xref result does not prove there is no reference: IDA may not have recognized a split ARM64 address calculation, pointer indirection, or a reference through another alias.
 - The script does not identify an enclosing `FUObjectArray` by scanning adjacent bytes and does not apply any names. Keep the global symbol/owner unresolved until the references and layout agree.
 - Current execution status: **PREPARED / SYNTAX-CHECKED / NOT RUN IN IDA**.
+
+
+## CP3 — IDA xref report ties the static array candidate to UE-style index/chunk/item code (2026-12-20)
+
+### User report preserved and IDB state
+
+- User uploaded `SilverPalace_GUObjectArray_Global_Reference_IDA_Probe.txt` at repository root. It was moved unchanged to `archive/reports/probes/SilverPalace_GUObjectArray_Global_Reference_IDA_Probe_20261220.txt`.
+- Archived report SHA: `8b0c1263eae38636f5cf30b94311ab5c490c7e79`; 446,470 bytes. Readback was byte-identical to the root upload before the temporary root copy was removed.
+- Probe confirms actual IDA image base `0x100000000`, matching the expected preferred base.
+- Candidate EA `0x10D535EB8` is in IDA segment `__common` [segment `0x10D4B5A00..0x10D5DEC88`], named generically `qword_10D535EB8`. `ida_bytes.is_loaded` was false at the candidate and the displayed bytes were `FF` placeholders. This is not a contradictory data read: the core snapshot carries the runtime bytes, whereas IDA's static `__common` storage has no initialized bytes in the file.
+- No UE-specific symbol (`GUObjectArray`, `FUObjectArray`, `FChunkedFixedUObjectArray`, `ObjObjects`) was found in the report's name scan. The 20 substring matches are unrelated Objective-C selectors/strings and generic labels.
+- IDB remained unchanged: `IDB_MODIFIED=NO`, no renames/comments/patches/type changes, no process attach/live reads.
+
+### Exact xref counts
+
+The probe reports exact IDA xref counts, but prints at most 256 detailed xref contexts per queried address:
+
+| Preferred EA | Candidate field | Xrefs reported | Detailed contexts printed |
+|---|---|---:|---:|
+| `0x10D535EB8` | +0x00 Objects pointer | 1,151 | 256 |
+| `0x10D535EC0` | +0x08 PreAllocatedObjects | 0 | 0 |
+| `0x10D535EC8` | +0x10 MaxElements | 3 | 3 |
+| `0x10D535ECC` | +0x14 NumElements | 1,014 | 256 |
+| `0x10D535ED0` | +0x18 MaxChunks | 0 | 0 |
+| `0x10D535ED4` | +0x1C NumChunks | 0 | 0 |
+
+- Total exact xrefs reported across these fields: 2,168.
+- Page-base query at `0x10D535000` returned zero. This does not cancel the exact field references: the disassembly explicitly shows IDA-resolved `ADRL` address materialization to the data anchor and direct references to the individual fields.
+- Absence of xrefs to PreAllocatedObjects / MaxChunks / NumChunks only describes this static xref query and must not be interpreted as fields unused everywhere or as proof against the in-memory structure.
+
+### Direct code corroboration of layout
+
+Several sampled references to `qword_10D535EB8` show the same arithmetic as the read-only core probes:
+
+- Load an object index into a register.
+- Compare it against `dword_10D535ECC` (the runtime-confirmed 379,591 count).
+- `LSR Xn, Windex, #0x10` selects the upper-16-bit chunk index.
+- `AND Windex, Windex, #0xFFFF` selects the lower-16-bit item index.
+- Load a qword from the Objects pointer table using `chunkIndex * 8`.
+- `UMADDL` multiplies the local item index by immediate `0x18` and adds the selected chunk base.
+- Then load a 32-bit word at item offset +0x08 and branch/test bit 21; some paths OR bit `0x200000` and use acquire/release atomic instructions (`LDAXR` / `STLXR`).
+
+One representative sequence is at `0x1011F8E38..0x1011F8E68` in function `sub_1011F8D50`; equivalent patterns appear at `0x1011F9100..0x1011F9124`, `0x1011F9360..0x1011F9384`, and many further references. This is strong independent binary-level confirmation of chunk index split, 8-byte table entries, 0x18-byte item stride, and a 32-bit item field at +0x08. It does not yet establish the exact semantic name of that flags word or the precise role of the function.
+- The 1,014 xrefs to `+0x14` corroborate widespread count/range checks against the same global array.
+- The three xrefs to `+0x10` occur in `sub_10132D628` and `sub_10132D704`. A pair-load reads MaxElements and NumElements together, then code reads another global word at `0x10D535F20` (offset +0x68 from the array candidate), computes `MaxElements - NumElements + otherWord`, and compares the result to `0x10000` before calling allocation/maintenance routines. The role of `0x10D535F20` is not established yet; it may be an enclosing-object field or related global state and deserves a focused xref/code trace.
+
+### Current interpretation
+
+- High confidence: `0x10D535EB8` is a heavily referenced global/static Objects-pointer field used by code implementing the same chunk/index/item arithmetic validated against the core dump. It is not merely an isolated address candidate.
+- High confidence: adjacent `+0x14` is the current NumElements/count field, due the runtime value 379,591 and the many explicit compare/range-check references.
+- High confidence: the code uses 0x18-byte entries and a 16-bit chunk/local-index split.
+- Still unconfirmed: whether the storage object's full C++ type is `FUObjectArray`, whether this is formally the global symbol `GUObjectArray`, and whether `ObjObjects` is its first member. The member-first layout hypothesis is plausible but must be checked against the enclosing storage references and the adjacent `+0x68` field.
+- Do not rename `qword_10D535EB8` or any accessor yet. The initial report intentionally ran read-only; purpose of the selected lookup/flag helper functions and the +0x68 word must be resolved first.
+
+### Next concrete step
+
+- Prepare a focused read-only IDA probe for exact xrefs to `0x10D535EA8` (the address anchor used by ADRL) and `0x10D535F20` (+0x68 from the array), plus full disassembly of:
+  - `sub_1011F8D50`
+  - `sub_1011F9458`
+  - `sub_1011F9664`
+  - `sub_1011FB25C`
+  - `sub_10132D628`
+  - `sub_10132D704`
+- Use the persistent IDB, report existing names/comments and code around references, and make no database changes in this information-gathering pass.
