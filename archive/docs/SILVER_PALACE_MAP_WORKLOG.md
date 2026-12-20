@@ -3181,3 +3181,43 @@ Apply the crop transform only to the exact selected PNG (verify its SHA-256 at i
 - Added the CryptoKit framework to the launcher compile command so it matches the updated HUD source.
 - The launcher script itself is fetched from main by the documented one-command invocation; its internal SOURCE_REV intentionally points to the immediately preceding immutable commit so its downloaded source set is reproducible.
 - Repository rules reread: blob 2bf0485c6621b366467ceae364cfc983cc10a20c. Worklog reread before this mutation: blob 3a514ad3bfcfd3f5ab4f88806f71989df3cd431e.
+
+## 105. Local pointer asset inventory checked; missing material dependencies identified — 2026-12-20
+
+### User-supplied raw report preserved
+- Exact terminal output is archived verbatim at \`archive/reports/probes/SilverPalaceHUD_Pointer_Asset_Check_20261220.txt\`.
+- The file search root was \`~/SilverPalaceMapInventory/map_image_probe\`; this only establishes which files were present under that extracted-output tree, not whether source packages still exist in the mounted game containers.
+- Main result: the already exported pointer art is present; the material instance and its two auxiliary textures were not found as files in the searched output tree.
+
+### Confirmed local PNG files and identities
+- \`Img_BigMap_Arrow_1.png\`: 44×36 RGBA; SHA-256 \`ded5ca6753f10597ae258b08891a5a3a3b87846aac804d33f2126cec317eabbf\`. It exists in three extracted output directories in the user's report.
+- \`Img_BigMap_Select_1.png\`: 116×116 RGBA; SHA-256 \`8de9597b29bed2752c1586cd9d53952798d56050243b8ccdf9c2567cbaa477a0\`. It exists in multiple output directories.
+- \`Img_BigMap_Select_5.png\`: 128×128 RGBA; SHA-256 \`7db0531f1be3f731ab24d502b440786299ddb2d4bf5d313e94a00bdab6444185\`.
+- \`Img_BigMap_Bg_5.png\`: 68×68 RGBA; SHA-256 \`6b4d6e8d0a035a92b2984844cb35b67af34f0f1490d23ae0350000dd0481683c\`.
+- \`bg_map_prompt_06.png\`: 16×16 RGBA; SHA-256 \`c246fbb13f8d0be82d09b8f6538ba14a34cb89407af9634c4b2fa61817b04fb6\`. User previously rejected this as a visual match for the requested notched arrow; do not substitute it.
+- \`img_map_arrow.png\`: 96×96 RGBA; SHA-256 \`20adf0318cf09d10353496ff3d61912cfff1848056f08e42354099f45a97eb0d\`.
+- \`img_map_zhishi.png\`: 104×104 RGBA; SHA-256 \`78f670fd493499c27be2bafc352c9a7e4fcc1577cce4c78b1ba52a03e8faa84e\`.
+
+### Missing files in the extracted-output tree
+- No file matching \`M_UIFX_BigMap_6.*\`, \`T_FX_Mask_707.*\`, or \`T_UIFX_Noise_003.*\` was printed by the user's \`find\` command.
+- Prior material trace (§78/§90) confirms that \`Img_Track_Arrow\` uses material instance \`M_UIFX_BigMap_6\`, which samples \`Img_BigMap_Arrow_1\`, \`T_FX_Mask_707\`, and \`T_UIFX_Noise_003\`; the material is translucent/unlit and has distortion/dissolve parameters.
+- This is consistent with the earlier square-background failure: the BaseColor texture alone is not the final rendered material output. The user's latest file listing has not yet provided the missing opacity/distortion/dissolve inputs or parent material/shader graph. Do not draw the raw BaseColor PNG as a finished arrow.
+- No statement is made that the packages are absent from the source UTOCs; only their absence from the searched extracted files is confirmed.
+
+### Orientation and animation guardrails
+- Keep the player's central marker calibration at \`yaw + 270°\`. Worklog §40 records the user's in-game validation that \`+90°\` pointed exactly opposite and the correction to \`+270°\`; BigMap Lua's \`RoleRotator.Yaw + 90°\` is a distinct source angle and does not override that empirically validated RootComponent-quaternion/sprite calibration.
+- Keep edge-arrow math separate: the BigMap Lua uses \`TargetAngle - 90°\` for \`Panel_Track\`; do not conflate it with the central marker's yaw offset.
+- The non-\`_2K\` Pointer widget is the actual class embedded by the main BigMap. Its \`Img_Track_Arrow_1\` uses \`Img_BigMap_Select_1\`; its tracking layers include \`Img_BigMap_Bg_5\` and \`Img_BigMap_Select_5\`. The latter assets are present locally.
+- \`Map_Loop\` is a two-second animation on the tracking layers, while the 0.25-second \`Track_In/Track_Out\` animations bind to \`Panel_Track\`. BigMap's inspected \`UpdatePointer\` path directly sets visibility/position/rotation and does not itself call \`PlayAnimation\`; the actual playback trigger for the non-\`_2K\` widget remains unproven. Do not assert that the two-second loop is running in BigMap until the trigger/auto-play metadata is verified.
+
+### Next narrow operation
+1. Inspect the existing export manifests/indexes for the exact package paths of \`M_UIFX_BigMap_6\`, \`T_FX_Mask_707\`, and \`T_UIFX_Noise_003\`; use only the already mounted source containers and exact targets.
+2. Extend the existing focused exporter only if needed to export the missing material dependencies and their metadata. Do not rerun broad UI, map, or MiniMap extraction.
+3. Recover the exact non-\`_2K\` \`Map_Loop\` track keyframes and verify whether it auto-plays or has a runtime trigger before translating it to AppKit.
+4. Only after the material and animation inputs are grounded, change Swift and its pinned launcher. Keep the 6×4 map projection, reader, window chrome, and validated central \`270°\` yaw offset unchanged.
+
+### State before archival commit
+- \`main\`: \`6354cb131ce606ce157752053ffc5dfcaa79b937\`.
+- Rules reread: \`archive/docs/REPOSITORY_RULES.md\`, blob \`2bf0485c6621b366467ceae364cfc983cc10a20c\`.
+- Worklog reread: blob \`808ea44f5e63fccfa4306ab209e63b0b8b29171a\`.
+- User's \`j.txt\` remains immutable at blob \`2539ded92b4f009a6e123df2ecd36fa98def0aa7\`.

@@ -1,0 +1,265 @@
+Last login: Sun Dec 20 06:39:52 on ttys001
+
+denisrazuvaev\@MacBook-Pro \~ % >....                                             
+
+    -iname 'M_UIFX_BigMap_6.\*' -o \\
+
+    -iname 'Img_BigMap_Arrow_1.\*' -o \\
+
+    -iname 'Img_BigMap_Select_1.\*' -o \\
+
+    -iname 'Img_BigMap_Bg_5.\*' -o \\
+
+    -iname 'Img_BigMap_Select_5.\*' -o \\
+
+    -iname 'T_FX_Mask_707.\*' -o \\
+
+    -iname 'T_UIFX_Noise_003.\*' -o \\
+
+    -iname 'bg_map_prompt_06.\*' -o \\
+
+    -iname 'img_map_arrow.\*' -o \\
+
+    -iname 'img_map_zhishi.\*' \\
+
+\\) -print0 |
+
+while IFS= read -r -d '' FILE; do
+
+    echo "========================================"
+
+    echo "FILE=$FILE"
+
+    /usr/bin/file "$FILE"
+
+
+
+    case "$FILE" in
+
+        \*.png|\*.PNG)
+
+            sips -g pixelWidth -g pixelHeight -g format "$FILE"
+
+            shasum -a 256 "$FILE"
+
+            ;;
+
+    esac
+
+done
+
+SILVER PALACE POINTER ASSET CHECK
+
+ROOT=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe
+
+
+
+\========================================
+
+FILE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_reference_only_20261220/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_reference_only_20261220/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png: PNG image data, 44 x 36, 8-bit/color RGBA, non-interlaced
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_reference_only_20261220/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png
+
+  pixelWidth: 44
+
+  pixelHeight: 36
+
+  format: png
+
+ded5ca6753f10597ae258b08891a5a3a3b87846aac804d33f2126cec317eabbf  /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_reference_only_20261220/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png
+
+\========================================
+
+FILE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1.png
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1.png: PNG image data, 116 x 116, 8-bit/color RGBA, non-interlaced
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1.png
+
+  pixelWidth: 116
+
+  pixelHeight: 116
+
+  format: png
+
+8de9597b29bed2752c1586cd9d53952798d56050243b8ccdf9c2567cbaa477a0  /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1.png
+
+\========================================
+
+FILE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_5.png
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_5.png: PNG image data, 128 x 128, 8-bit/color RGBA, non-interlaced
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_5.png
+
+  pixelWidth: 128
+
+  pixelHeight: 128
+
+  format: png
+
+7db0531f1be3f731ab24d502b440786299ddb2d4bf5d313e94a00bdab6444185  /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_5.png
+
+\========================================
+
+FILE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png: PNG image data, 44 x 36, 8-bit/color RGBA, non-interlaced
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png
+
+  pixelWidth: 44
+
+  pixelHeight: 36
+
+  format: png
+
+ded5ca6753f10597ae258b08891a5a3a3b87846aac804d33f2126cec317eabbf  /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png
+
+\========================================
+
+FILE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Bg_5.png
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Bg_5.png: PNG image data, 68 x 68, 8-bit/color RGBA, non-interlaced
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Bg_5.png
+
+  pixelWidth: 68
+
+  pixelHeight: 68
+
+  format: png
+
+6b4d6e8d0a035a92b2984844cb35b67af34f0f1490d23ae0350000dd0481683c  /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Bg_5.png
+
+\========================================
+
+FILE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_06.png
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_06.png: PNG image data, 16 x 16, 8-bit/color RGBA, non-interlaced
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_06.png
+
+  pixelWidth: 16
+
+  pixelHeight: 16
+
+  format: png
+
+c246fbb13f8d0be82d09b8f6538ba14a34cb89407af9634c4b2fa61817b04fb6  /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_06.png
+
+\========================================
+
+FILE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_arrow\.png
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_arrow\.png: PNG image data, 96 x 96, 8-bit/color RGBA, non-interlaced
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_arrow\.png
+
+  pixelWidth: 96
+
+  pixelHeight: 96
+
+  format: png
+
+20adf0318cf09d10353496ff3d61912cfff1848056f08e42354099f45a97eb0d  /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_arrow\.png
+
+\========================================
+
+FILE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhishi.png
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhishi.png: PNG image data, 104 x 104, 8-bit/color RGBA, non-interlaced
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhishi.png
+
+  pixelWidth: 104
+
+  pixelHeight: 104
+
+  format: png
+
+78f670fd493499c27be2bafc352c9a7e4fcc1577cce4c78b1ba52a03e8faa84e  /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhishi.png
+
+\========================================
+
+FILE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_textures/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1.png
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_textures/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1.png: PNG image data, 116 x 116, 8-bit/color RGBA, non-interlaced
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_textures/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1.png
+
+  pixelWidth: 116
+
+  pixelHeight: 116
+
+  format: png
+
+8de9597b29bed2752c1586cd9d53952798d56050243b8ccdf9c2567cbaa477a0  /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_textures/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1.png
+
+\========================================
+
+FILE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_textures/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_06.png
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_textures/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_06.png: PNG image data, 16 x 16, 8-bit/color RGBA, non-interlaced
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_textures/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_06.png
+
+  pixelWidth: 16
+
+  pixelHeight: 16
+
+  format: png
+
+c246fbb13f8d0be82d09b8f6538ba14a34cb89407af9634c4b2fa61817b04fb6  /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_textures/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_06.png
+
+\========================================
+
+FILE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_parent_instance_20261220/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_parent_instance_20261220/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png: PNG image data, 44 x 36, 8-bit/color RGBA, non-interlaced
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_parent_instance_20261220/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png
+
+  pixelWidth: 44
+
+  pixelHeight: 36
+
+  format: png
+
+ded5ca6753f10597ae258b08891a5a3a3b87846aac804d33f2126cec317eabbf  /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_parent_instance_20261220/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png
+
+\========================================
+
+FILE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_textures_with_player_marker_20261220/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1.png
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_textures_with_player_marker_20261220/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1.png: PNG image data, 116 x 116, 8-bit/color RGBA, non-interlaced
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_textures_with_player_marker_20261220/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1.png
+
+  pixelWidth: 116
+
+  pixelHeight: 116
+
+  format: png
+
+8de9597b29bed2752c1586cd9d53952798d56050243b8ccdf9c2567cbaa477a0  /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_textures_with_player_marker_20261220/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1.png
+
+\========================================
+
+FILE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_textures_with_player_marker_20261220/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_06.png
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_textures_with_player_marker_20261220/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_06.png: PNG image data, 16 x 16, 8-bit/color RGBA, non-interlaced
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_textures_with_player_marker_20261220/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_06.png
+
+  pixelWidth: 16
+
+  pixelHeight: 16
+
+  format: png
+
+c246fbb13f8d0be82d09b8f6538ba14a34cb89407af9634c4b2fa61817b04fb6  /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_textures_with_player_marker_20261220/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_06.png
+
+denisrazuvaev\@MacBook-Pro \~ % 
