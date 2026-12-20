@@ -2223,3 +2223,57 @@ Run \`python3 -m py_compile\` on all six, then \`ffield_property_layout_candidat
 - The terminal fragment is preserved in `archive/reports/probes/SilverPalace_FProperty_Layout_Candidate_Validation_Second_Attempt_Terminal_Fragment_20261220_140122.txt`. It is a transcription of the visible fragment, not a byte-identical complete shell log.
 - Execution status remains UNVERIFIED. Do not mark the corrected CP18 source as compiled, self-tested, or runtime-completed based on this fragment. The prior CP18 runtime failure and the code correction remain as previously documented.
 - To retry, use the exact six blob checks above and a fresh `SP_REPORT_TAG` so the result report cannot collide with the earlier failed run.
+
+## CP18 — exhaustive FProperty common/subclass candidate validation completed (2026-12-20)
+
+### User-run verification and archived evidence
+
+- The user reran the corrected CP18 from immutable source revision `eb47c8a5ddc4d8884ae765f6b5d68ead06f5b2c3`; the terminal explicitly reports `SOURCE_HASHES=VERIFIED`. All six source blob identities matched: CP1 `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`; CP3 `4bb17b8beb7ac35745a1a78aff1e6d4628077838`; CP10 `183eff7e3d98f88ed36b8a88d598b4f7a3437ce6`; CP14 `2baaf1dc62175827f23c89dff91f288f6d42b409`; CP15 `a7d8212da067a503290b2f38f96cb7b2656da1ae`; corrected CP18 `b9a1fe2df393d12190e90522a1e9226dc0aebb86`.
+- All six Python sources compiled (`COMPILE_STATUS=0`). The decoder, new per-class histogram accumulator, Owner tag/normalization, FName decoders, BaseChain, ChildProperties, CP14, CP15 and CP18 self-tests all passed.
+- Existing core identity matched: `~/sp.multikey.core`, 11,733,532,672 bytes. Existing registry matched: 61,276,873 bytes, SHA-256 `ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672`. The selected UObject rows passed reciprocal validation: UCLASS 8,576/8,576; USCRIPTSTRUCT 8,956/8,956; UFUNCTION 23,141/23,141; total 40,673.
+- ChildProperties head census: 32,780 file-backed, 7,891 NULL and 2 unmapped candidate heads; unique heads UCLASS 5,455, USCRIPTSTRUCT 7,392, UFUNCTION 19,880 (19,933 source references). The classified UObject false head was skipped.
+- Runtime completed successfully: `PROBE_STATUS=COMPLETE`, `PROBE_EXIT_STATUS=0`; 524,449 reads / 524,449 successes / zero failures; 26,212,673 bytes returned. It traversed 32,726 NULL-terminated chains and read all 132,274 distinct FField nodes plus their 0x60-byte extensions. 31 FFieldClass names were represented. No capture, process attach, live read, game write or IDA mutation.
+- Full report: `archive/reports/probes/SilverPalace_FProperty_Layout_Candidate_Validation_20261220_131755.txt`; user-reported size 215,610 bytes and SHA-256 `432468988bf3f77acea05ee6690bfe72d4f8bba22762b45ece081a81af9b9c16`. It was extracted from the report body embedded in the user's `j.txt`; extraction contains 543 lines / 215610 characters. The report's reported byte length is 215610.
+- Full terminal text is separately archived at `archive/reports/probes/SilverPalace_FProperty_Layout_Candidate_Validation_Terminal_20261220_131755.txt`. It is an exact copy of the current root `j.txt` text; both source and archived blob use the same Git blob SHA `e2200a68232439d0f1f0cf42977b8fff59f6edf8`. The standalone extracted report has a separate blob identity recorded by this commit.
+- The user-owned root `j.txt` was preserved unchanged at blob `e2200a68232439d0f1f0cf42977b8fff59f6edf8`; do not overwrite it. The recursive tree was complete before change, and root contained exactly `archive/` and `j.txt`.
+
+### CP18 results — build-specific evidence
+
+#### Common payload candidates
+
+- `FField +0x30` is a strong `ElementSize` candidate. It exactly matches the expected storage width across the observed primitive property classes: Bool/Byte/Int8 = 1; Int16/UInt16 = 2; Int/UInt32/Float = 4; Double/Int64/UInt64/Name/Object/WeakObject = 8. ArrayProperty is 16 for 7,033 nodes; MapProperty and SetProperty are 80 for 1,690 and 336 nodes respectively; SoftObjectProperty and SoftClassProperty are 40; LazyObjectProperty is 24; FieldPathProperty is 32. EnumProperty values vary with the underlying width (reported histogram: 1=4,603; 2=11; 4=243; 8=1). StructProperty has variable sizes; its 12 most common reported values include 24 (5,916), 16 (5,539), 48 (3,080), 32 (2,495), 40 (1,977), 8 (1,868), 96 (1,265), 4 (837), 12 (804), 72 (714), 56 (665), 128 (359). OptionalProperty has variable sizes. These correlations strongly support, but do not by themselves fully prove, the `ElementSize` interpretation.
+- `FField +0x34` decoded as zero for all 132,274 nodes. `FField +0x40` also decoded as zero for all 132,274 nodes. Both remain unknown/reserved candidates; do not assign ArrayDim or replication names.
+- `FField +0x38` is a varying 64-bit word with coherent per-class distributions (including zero for some StructProperty records); `PropertyFlags` remains a candidate only. No individual `CPF_*` bit mapping was validated by CP18.
+- `FField +0x44` is always non-negative across the 132,274 nodes; per-class offsets range from zero to a global maximum of 448,376. The 15 SPMapStatus offsets previously recorded in CP17 remain an exact anchor. This strongly supports `Offset_Internal`, but independent validation against each owning UStruct/UClass `PropertiesSize` and actual member storage is still outstanding.
+
+#### Candidate pointer at +0x48 — not the same as FField::Next in every case
+
+- Across 132,274 nodes: the qword at +0x48 equals the already validated FField `Next` at +0x18 in 126,901 cases (including 27,382 NULL-to-NULL terminal matches); 5,344 non-zero candidate pointers differ from `Next`; and 29 candidate values are NULL while `Next` is non-NULL. There are also 6 unmapped non-zero +0x48 values in the pointer-status census.
+- Derived non-NULL-to-non-NULL exact matches: 99,519 / 99,548 non-NULL FField Next links. This near-total overlap is notable, but the 5,344 other non-zero links and 29 missing links prove `+0x48` cannot be globally renamed as an alias of FField `Next`. It may be another property-link relation that often coincides with FField order; target/owner semantics must be checked before promotion.
+- Keep the +0x48 meaning unresolved. CP18 did not dereference and classify the differing links as a separate property graph.
+
+#### Subclass-specific metadata links
+
+- StructProperty `+0x70`: all 30,440 nodes point to registry ScriptStruct/UserDefinedStruct objects (30,370 ScriptStruct, 70 UserDefinedStruct).
+- ObjectProperty `+0x70`: 18,568 registry class targets and 33 NULL among 18,601 nodes; target types include Class, WidgetBlueprintGeneratedClass and BlueprintGeneratedClass.
+- WeakObjectProperty `+0x70`: 793/793 Class targets. SoftObjectProperty `+0x70`: 433/433 class targets (432 Class, one BlueprintGeneratedClass). SoftClassProperty `+0x70`: 49/49 Class targets. LazyObjectProperty `+0x70`: 6/6 Class targets.
+- EnumProperty `+0x78`: 4,858/4,858 Enum targets. ByteProperty `+0x70`: 1,614 registry enum targets (1,565 Enum, 49 UserDefinedEnum) plus 454 NULL.
+- ClassProperty `+0x70` and `+0x78`: each 746/746 registry Class targets. The +0x70 targets are overwhelmingly the Class descriptor itself; +0x78 targets include Object, Actor, UserWidget and other meta-class restrictions.
+- DelegateProperty `+0x70`: 244 registry function targets (237 DelegateFunction, 6 Function, 1 SparseDelegateFunction). MulticastInlineDelegateProperty `+0x70`: 857 (784 DelegateFunction, 73 Function). MulticastSparseDelegateProperty `+0x70`: 40/40 SparseDelegateFunction.
+- `InterfaceProperty` was not included in CP18's REGISTRY_POINTER_SLOTS map; do not treat it as having no target. Add it explicitly to the next audit.
+
+#### Nested FField pointers
+
+- ArrayProperty `+0x78`: all 7,033 values are file-backed candidates; the bounded 64-target sample decoded as valid FFields: 47 StructProperty, 15 ObjectProperty, one DoubleProperty and one StrProperty.
+- MapProperty `+0x70` and `+0x78`: all 1,690 values in each slot are file-backed. Each bounded 64-target sample decoded as valid FFields; +0x70 examples have `_Key` names and +0x78 examples correspond to the map value property.
+- SetProperty `+0x70`: 336 file-backed candidates; 64-target sample decoded as valid FFields.
+- OptionalProperty `+0x70`: all 35 targets decoded as valid FFields, with nested Struct/Float/Double/Enum/Bool/Int/Object property classes.
+- Nested FField records carry Owner tag 0, as expected for a non-UObject/FField owner variant. CP18 compared their normalized Owner only against the containing UObject and consequently counted `NESTED_OWNER_OTHER`; it did not print the normalized Owner pointer or test whether that owner equals the parent container property FField address. This is an explicit CP19 validation task, not a nested-field failure.
+- Sampling is bounded to 64 unique candidate targets per class/slot for Array/Map/Set; only OptionalProperty's 35 values were all tested. Do not generalize the 64-target samples to every container node.
+
+### Current conclusion and next probe
+
+- `ChildProperties` and the common FField header remain validated for this captured core. CP18 is a successful exhaustive raw candidate census, but its own flags correctly remain `COMMON_FPROPERTY_LAYOUT_STATUS=CANDIDATES_ONLY` and `FPropertyLayoutValidated=NO`.
+- Promote `+0x30` only after a CP19 cross-check against reflected storage sizes; continue treating `+0x38` and `+0x44` as strong but not yet independently proven candidates.
+- CP19 should focus on semantics rather than repeat the same census: (1) dereference and owner-classify +0x48/+0x50/+0x58/+0x60 candidate links and build separate FField property-link graphs; (2) compare +0x48 link targets to FField::Next and parent/outer relationships, preserving the 5,344/29 anomalies; (3) validate nested Array/Map/Set/Optional children and test `nested.Owner == parent FField VA` with tag 0; (4) add InterfaceProperty and exhaustively validate all registry pointer slots; (5) establish the owning UClass/UScriptStruct PropertiesSize source and check `Offset_Internal + ElementSize` bounds for every applicable property; (6) cross-check StructProperty element sizes against referenced UScriptStruct sizes where safely available; (7) decode flags only against concrete Silver Palace binary evidence, not generic guessed bit positions.
+- Do not rerun CP18 unchanged. Reuse its report and read-only initialization helpers; the next pass should be a focused CP19 relation/size/flags validation.
