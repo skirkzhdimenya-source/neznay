@@ -3045,3 +3045,39 @@ Run the pinned script from current main, verify its Git blob with `git hash-obje
 - Worklog reread: blob `74267f8c4c35b8f6ce5dbdef2b1fbd31fc3263db`.
 - Script read back at blob `491c101a8483f8430477abb2dc00a74a453b7c60`, length 9531 bytes.
 - Recursive tree before append: 204 entries, `truncated=false`; root exactly `archive/` and `j.txt`; `j.txt` blob unchanged at `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
+
+
+## 99. Lua fully proves AddTile X/column and Y/row ordering — 2026-12-20
+
+### User-supplied probe result preserved verbatim
+- The user uploaded the full probe output. Its original root-level blob was relocated, without rewriting the content, to `archive/reports/probes/SilverPalace_Map_Tile_Axis_Lua_Probe_20261220.txt`.
+- Original Git blob SHA (preserved exactly): `0ea92f5b795e0cf9d1482d24cd7e3bdf9c4bad11`; report size: 243,024 bytes.
+- The report confirms successful source decompilation and bytecode disassembly (exit code 0; empty stderr) for all three existing Lua 5.4 modules: `s_CSM_M_Map`, `lt_Common_MUI_MapTileMgr`, and `lt_Common_MapUI_MapViewMgr`.
+- The probe reads only the already-extracted local modules. It did not download an archive or game resources, attach to the game, read live memory, use IDA, or mutate game data.
+
+### Confirmed end-to-end Lua coordinate path
+1. `s_CSM_M_Map:OnInitialize()` obtains `WorldID = self.WorldRegionModule:GetCurrentWorldID()` and calls `self:InitMapImageTile(WorldID)`.
+2. `InitMapImageTile(WorldID)` resolves the selected MapCfg and iterates:
+   - `i = 0 .. MapCfg.TileRowNum - 1` (row);
+   - `j = 0 .. MapCfg.TileColNum - 1` (column);
+   - field name `ID_` .. `j`;
+   - value `TileCfgTable[i][ColIDName]`;
+   - stores the primary tile as `TileTable[i][j]` and an optional second tile ID in `ExtraTileTable[i][j]`.
+3. `lt_Common_MUI_MapTileMgr:InitTileIDRowColMap()` iterates `for Row, ColMap in pairs(self.TileIDMap)` and then `for Col, TileID in pairs(ColMap)`; it stores `TileID2Row[TileID] = Row` and `TileID2Col[TileID] = Col`.
+4. `GetCoordXYByTileID(TileID)` explicitly returns `TileID2Col[TileID], TileID2Row[TileID]`. Thus X=column and Y=row.
+5. The tile-update path independently confirms the same convention: `CheckAddTiles()` takes `X,Y` from its coordinate arrays, looks up the texture using `GetTileID(Y, X)` (row then column), and passes those same `X,Y` to `LoadIconList(..., OnImageLoaded, X, Y, TileID)`. `OnImageLoaded(IconObjectList, X, Y, TileID)` calls `SPMapView:AddTile(X, Y)`. Blank cells also use `SetBlankTile(X,Y)` -> `AddTile(X,Y)`.
+6. The preserved native IDA trace for `USPImageTileView_AddTile` at `0x106B8373C` confirms its first integer controls horizontal placement and its second integer controls vertical placement.
+
+**Conclusion:** the native AddTile pair is definitively `(column, row)`. There is no Lua/native X/Y swap to apply.
+
+### Grid subset conclusion and remaining projection gates
+- Combined with the decoded `C_MapTile_SP` data and MapTable dimensions in §96, the populated records are row keys 2–5 with populated fields `ID_2`–`ID_7`: rows 2–5, columns 2–7. This is the exact 4-row × 6-column configured subset corresponding in dimensions to the selected 4608×3072 PNG made of 768×768 cells.
+- This proves the configured table coordinates and their axis orientation. It does not by itself prove the pixel ordering/orientation of the user's composed PNG, nor the runtime MapCfgID used in the active game session.
+- The code path shows that the map system chooses its MapCfg using the runtime `WorldRegionModule:GetCurrentWorldID()`; the actual WorldID/MapCfgID for the reader capture is still not established by this static probe.
+- Therefore do not modify Swift projection yet. Next verify the active WorldID/MapCfgID and the selected PNG's row-major texture composition/orientation. After those checks, the conditional crop formula from §97 can be applied with X origin column 2, Y origin row 2, scale 768/1024, plus off-subset suppression. Keep reader offsets, world center, pixel size rate, and marker art unchanged.
+
+### Repository preservation and verification
+- The upload arrived in the repository root, which violates the strict two-entry root layout. The same raw blob was moved to the canonical probes directory and the root-level path was removed in the same commit; no evidence was discarded.
+- `j.txt` remains immutable; expected blob: `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
+- Previous `main` head before this preservation commit: `db93db69158964bb4def9720f8ad653ace96a6f3`.
+- Current raw report blob identity, archived path, worklog update, complete recursive tree, and root layout are verified after the commit.
