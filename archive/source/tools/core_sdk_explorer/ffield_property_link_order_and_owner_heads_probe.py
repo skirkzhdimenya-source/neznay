@@ -125,7 +125,7 @@ def audit_link_order(objects, fields, owner_sequences, lineage_cache):
         }
         for offset in LINK_SLOTS
     }
-    per_owner_targets = collections.defaultdict(lambda: collections.defaultdict(list))
+    per_owner_targets = collections.defaultdict(list)
 
     for owner, sequence in owner_sequences.items():
         lineage, lineage_status, flat, rank = owner_flat_cache[owner]
@@ -196,7 +196,7 @@ def audit_link_order(objects, fields, owner_sequences, lineage_cache):
                 else:
                     rank_relations[offset]["TARGET_SAME_RANK"] += 1
 
-                per_owner_targets[(owner, offset)] .append((local_index, target_rank))
+                per_owner_targets[(owner, offset)].append((local_index, target_rank))
 
     for offset in LINK_SLOTS:
         slot = link_counts[offset]
