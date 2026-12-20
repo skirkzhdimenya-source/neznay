@@ -1,0 +1,81 @@
+SILVER PALACE CORRECTED USTRUCT LAYOUT PROBE — USER TERMINAL RECEIPT EXCERPT
+===============================================================================
+
+This file preserves the upload/validation receipt from the user's terminal.
+The complete 196,888-byte probe report is stored separately at:
+archive/reports/probes/SilverPalace_UStruct_Layout_Candidate_Probe_Corrected_20261220.txt
+
+SOURCE
+------
+Corrective source commit: dbc7bae93286ecd623680c17a56fca3ab7ed8b40
+Corrected source blob SHA: 4ec90c70ced3c84ddbd06268c4bb25c192a0be11
+
+USER-REPORTED SELF TESTS
+------------------------
+SELF_TEST=PASS
+UCLASS_CATEGORY=PASS
+USCRIPTSTRUCT_CATEGORY=PASS
+UFUNCTION_CATEGORY=PASS
+UENUM_CATEGORY=PASS
+ORDINARY_OBJECT_EXCLUSION=PASS
+QWORD_SLOT_READ=PASS
+CLASS_POINTER_INTEGER_AND_HEX_NORMALIZATION=PASS
+
+DATASET
+-------
+DatasetBytes=61276873
+DatasetSHA256=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
+JSONLRecords=379591
+UniqueObjectAddresses=375561
+NullItems=4030
+MalformedRows=0
+
+CORE / ARRAY CONTROLS
+---------------------
+Core=/Users/denisrazuvaev/sp.multikey.core
+CoreBytes=11733532672
+MachFileType=4
+MachCPUType=0x100000C
+SegmentCount=9736
+EmbeddedImageRuntimeHeader=0x1004D0000
+ComputedSlide=0x4D0000
+RuntimeArrayAddress=0x10DA05EB8
+ARRAY_HEADER=0x78B3777B0,0x0,0x100000,0x5CAC7,0x10,0x6
+
+SELECTED OBJECT GROUPS AND VALIDATION
+-------------------------------------
+UCLASS: ObjectsSelected=8576; ObjectHeadersVerified=8576; ObjectHeaderReadFailures=0; ObjectHeaderMismatches=0; RawHeaderHexMismatches=0; InternalIndexMismatches=0; ClassPointerMismatches=0; RegistryItemsVerified=8576; RegistryItemReadFailures=0; RegistryItemPointerMismatches=0
+USCRIPTSTRUCT: ObjectsSelected=8956; ObjectHeadersVerified=8956; ObjectHeaderReadFailures=0; ObjectHeaderMismatches=0; RawHeaderHexMismatches=0; InternalIndexMismatches=0; ClassPointerMismatches=0; RegistryItemsVerified=8956; RegistryItemReadFailures=0; RegistryItemPointerMismatches=0
+UFUNCTION: ObjectsSelected=23141; ObjectHeadersVerified=23141; ObjectHeaderReadFailures=0; ObjectHeaderMismatches=0; RawHeaderHexMismatches=0; InternalIndexMismatches=0; ClassPointerMismatches=0; RegistryItemsVerified=23141; RegistryItemReadFailures=0; RegistryItemPointerMismatches=0
+UENUM: ObjectsSelected=3243; ObjectHeadersVerified=3243; ObjectHeaderReadFailures=0; ObjectHeaderMismatches=0; RawHeaderHexMismatches=0; InternalIndexMismatches=0; ClassPointerMismatches=0; RegistryItemsVerified=3243; RegistryItemReadFailures=0; RegistryItemPointerMismatches=0
+
+TOTAL
+-----
+ReadRequests=87834
+ReadSuccesses=87834
+ReadFailures=0
+BytesReturned=22836480
+CoreAccess=read-only
+CoreModified=NO
+NewCoreCapture=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
+ElapsedSeconds=6.691
+
+UPLOAD RECEIPT
+--------------
+[main dda1fba] Add corrected Silver Palace UStruct layout analysis
+create mode 100644 archive/reports/probes/SilverPalace_UStruct_Layout_Candidate_Probe_Corrected_20261220.txt
+To https://github.com/skirkzhdimenya-source/neznay.git
+b34e6fa..dda1fba HEAD -> main
+CORRECTED_PROBE_UPLOAD_STATUS=SUCCESS
+COMMIT=dda1fba89ecf025309879e1760a7eee49af9ca54
+REPORT_SIZE=196888
+REPORT_SHA256=06d6d1e548249e5faa2cbd577e76b4a3f9b24bf675e966c04751060d62c14ab5
+
+CAVEAT
+------
+This is an upload/validation receipt excerpt, not a byte-identical copy of the complete terminal scrollback.
+The canonical full probe output is the separate report file referenced above.
