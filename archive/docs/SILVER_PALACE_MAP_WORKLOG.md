@@ -2320,3 +2320,29 @@ open "$OUT"
 - In this mode, serialize the exact material instance's properties/texture parameter references, export the target arrow PNG, and make the non-`_2K` Pointer package's object JSON filenames unique using each export's full object path (CUE4Parse `UObject.GetPathName()` is present in the pinned upstream API inspected at commit `9030e7c23c7d78e7da4d8733eb6d93708c7d3f52`). This disambiguates the two `Panel_Arrow.CanvasPanelSlot_*` records from other panels.
 - Verify whether `M_UIFX_BigMap_6` references `Img_BigMap_Arrow_1`; if so, capture the Brush's 60×48 requested image size, material reference, slot's real anchors/offsets/alignment, and material/image rotation. If not, follow the material's actual texture parameters rather than guessing.
 - Do not touch Swift HUD, live reader, Lua, or runtime widget until the texture binding and correct Panel_Arrow slot geometry are established.
+
+
+## 77. Focused exporter mode added for exact BigMap arrow and material binding — 2026-12-20
+
+### Source change
+- Updated only `archive/source/tools/map_asset_inventory/chest_probe/MapWidgetBlueprintExport.cs`.
+- Added opt-in CLI flag `--bigmap-arrow-reference-only`. Without the flag, the existing broad widget-export selection remains unchanged.
+- The focused mode selects only these three exact package suffixes from the already-registered sources:
+  1. `UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.uasset`;
+  2. `UI/VX/VX_Demo/VX_BigMap/M_UIFX_BigMap_6.uasset`;
+  3. `UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.uasset`.
+- In focused mode, the material instance's exports are serialized to JSON so its texture parameter references can be inspected; the exact arrow Texture2D is added to the existing PNG export session.
+- For objects in the non-`_2K` Pointer package, JSON filenames now include each export's full UObject path (`GetPathName()`) rather than only its short object name. This avoids overwriting same-named `CanvasPanelSlot_*` objects from different parent panels. The naming change is limited to this pointer package; other package outputs keep their previous names.
+- CUE4Parse's `UObject.GetPathName()` method was verified in upstream source at commit `9030e7c23c7d78e7da4d8733eb6d93708c7d3f52`.
+- Source commit: `404cd91b0f469478f65f4ef61f2cab33769ebdd9`; new source blob `12dfdea3cc3d9a50022832c6180082deabe59084`. Re-read from main; static text checks confirmed the flag, all three exact targets, material JSON branch, and unique object-path filename expression.
+- The local user's macOS build/run has **not** been performed. Do not claim compilation or extraction succeeded until the terminal report confirms it.
+
+### Next exact run
+- Fetch the immutable source from commit `404cd91b0f469478f65f4ef61f2cab33769ebdd9` (do not use raw `main`).
+- Run `MapWidgetBlueprintExport.csproj` with AES file `/tmp/SilverPalace_AES_Key_All342.txt`, a fresh sibling output directory, and the final argument `--bigmap-arrow-reference-only`.
+- Inspect only:
+  - the `M_UIFX_BigMap_6` object JSON and its texture parameter object paths;
+  - the exported `Img_BigMap_Arrow_1.png` and matching Texture2D metadata;
+  - the uniquely named `Panel_Arrow.CanvasPanelSlot_0` and `Panel_Arrow.CanvasPanelSlot_2` JSON objects for actual layout data.
+- The critical confirmation remains whether `M_UIFX_BigMap_6` references `/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1`. No Swift/HUD changes until confirmed.
+- Root `j.txt` remains untouched at blob `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
