@@ -136,7 +136,7 @@ QWORD cell=0x10B62EC58 value=0x1012DA0D4 name='nullsub_1460' string=''
   VALUE_XREF from=0x10B62B3C8 function=<none> instruction=DCQ nullsub_1460
   VALUE_XREF from=0x10B62B648 function=<none> instruction=DCQ nullsub_1460
   VALUE_XREF from=0x10B62B888 function=<none> instruction=DCQ nullsub_1460
-  VALUE_XREF from=0x10B62BBA8 function=<none> instruction=DCQ nullsub_1460
+  VALUE_XREF from=0x10B62BB88 function=<none> instruction=DCQ nullsub_1460
   VALUE_XREF from=0x10B62BDC8 function=<none> instruction=DCQ nullsub_1460
   VALUE_XREFS_TRUNCATED shown=12 total=87
 QWORD cell=0x10B62EC60 value=0x1012DA59C name='nullsub_1462' string=''
@@ -182,7 +182,7 @@ QWORD cell=0x10B62EC90 value=0x10D213940 name='unk_10D213940' string=''
 QWORD cell=0x10B62EC98 value=0x10A8E89C6 name='aF_1589' string='F'
   CELL_XREF from=0x1012DABB8 function=0x1012DAB2C:sub_1012DAB2C instruction=ADRL X1, off_10B62EC98; "F"
   VALUE_XREF from=0x10B62EC98 function=<none> instruction=DCQ aF_1589
-QWORD cell=0x10B62ECA0 value=0x10A248543 name='aRuntimeCoreuob_22' target_string='./Runtime/CoreUObject/Private/UObject/FieldPath.cpp'
+QWORD cell=0x10B62ECA0 value=0x10A248543 name='aRuntimeCoreuob_22' string='./Runtime/CoreUObject/Private/UObject/FieldPath.cpp'
   VALUE_XREF from=0x10B62ECA0 function=<none> instruction=DCQ aRuntimeCoreuob_22
   VALUE_XREF from=0x10B62ECC0 function=<none> instruction=DCQ aRuntimeCoreuob_22
   VALUE_XREF from=0x10B62ECE0 function=<none> instruction=DCQ aRuntimeCoreuob_22
