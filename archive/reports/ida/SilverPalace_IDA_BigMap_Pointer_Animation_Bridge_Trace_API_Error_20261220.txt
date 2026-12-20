@@ -1,0 +1,49 @@
+SILVER PALACE BIGMAP POINTER ANIMATION NATIVE BRIDGE TRACE
+==========================================================
+READ_ONLY: no IDB renames, comments, patches, process attachment, live-memory reads, or game writes.
+Database: SilverPalaceClient
+ImageBase: 0x100000000
+Generated: 2026-12-20T08:06:12+01:00
+Search encodings: ASCII and UTF-16LE
+Search terms: SPUserWidgetBase, WidgetAnimationPlayerDataExtension, WidgetAnimation, PlayAnimation, PlayAnimationForward, PlayAnimationReverse, StopAnimation, AnimationInfoByName, AnimationObjectByName, Map_Loop, Track_In, Track_Out
+Raw segment scan chunk size: 0x800000
+Output: /tmp/SilverPalace_IDA_BigMap_Pointer_Animation_Bridge_Trace_20261220.txt
+
+SCAN_STATUS: RUNNING
+Readable segments: 63 / 65
+Completed segments: 0
+Chunks scanned: 0 / 86
+Bytes returned by get_bytes: 0
+Unreadable chunks: 0
+CURRENT STRING HIT COUNTS
+-------------------------
+SPUserWidgetBase: 0
+WidgetAnimationPlayerDataExtension: 0
+WidgetAnimation: 0
+PlayAnimation: 0
+PlayAnimationForward: 0
+PlayAnimationReverse: 0
+StopAnimation: 0
+AnimationInfoByName: 0
+AnimationObjectByName: 0
+Map_Loop: 0
+Track_In: 0
+Track_Out: 0
+
+
+SCAN_STATUS: ERROR
+Traceback (most recent call last):
+  File "/private/tmp/ida_bigmap_pointer_animation_bridge_trace.py", line 223, in <module>
+    main()
+    ~~~~^^
+  File "/private/tmp/ida_bigmap_pointer_animation_bridge_trace.py", line 103, in main
+    seg_name = ida_segment.get_segm_name(seg.start_ea)
+  File "/Applications/IDA Professional 9.4.app/Contents/MacOS/python/ida_idaapi.py", line 179, in wrapper
+    return func(*args, **kwargs)
+  File "/Applications/IDA Professional 9.4.app/Contents/MacOS/python/ida_segment.py", line 1489, in get_segm_name
+    return _ida_segment.get_segm_name(s, flags)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+TypeError: Wrong number or type of arguments for overloaded function 'get_segm_name'.
+  Possible C/C++ prototypes are:
+    get_segm_name(qstring *,segment_t const *,int)
+    get_segm_name(qstring *,segment_t const *)
