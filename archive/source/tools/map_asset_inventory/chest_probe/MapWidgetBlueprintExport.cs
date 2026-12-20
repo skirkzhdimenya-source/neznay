@@ -31,6 +31,14 @@ var aesFile = args.Length > 0 ? Path.GetFullPath(args[0]) : "/tmp/SilverPalace_A
 var outputRoot = args.Length > 1
     ? Path.GetFullPath(args[1])
     : Path.Combine(home, "SilverPalaceMapInventory", "map_image_probe", "ui_widget_blueprints_expanded");
+var bigMapArrowReferenceOnly = args.Any(argument =>
+    argument.Equals("--bigmap-arrow-reference-only", StringComparison.OrdinalIgnoreCase));
+const string bigMapPointerPackageSuffix =
+    "UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.uasset";
+const string bigMapArrowMaterialPackageSuffix =
+    "UI/VX/VX_Demo/VX_BigMap/M_UIFX_BigMap_6.uasset";
+const string bigMapArrowTexturePackageSuffix =
+    "UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.uasset";
 
 RequireDirectory(pakRoot, "PersistentDownloadDir Paks root");
 RequireDirectory(playCoverPakRoot, "PlayCover Paks root");
@@ -149,6 +157,7 @@ var targetPackagePattern = new Regex(
 Add(report, "SILVER PALACE MAP WIDGET BLUEPRINT EXPORT");
 Add(report, "==============================================");
 Add(report, "Generated: " + DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss zzz"));
+Add(report, "Mode: " + (bigMapArrowReferenceOnly ? "focused BigMap arrow reference" : "all target widget Blueprints"));
 Add(report, "Source containers: " + sources.Count);
 Add(report, "Initial mounts: " + initialMounts);
 Add(report, "VFS mounted by named GUID keys: " + mountedByNamedKeys);
@@ -186,7 +195,9 @@ foreach (var source in sources)
         continue;
 
     var matches = reader.Files.Values
-        .Where(file => targetPackagePattern.IsMatch(file.Path))
+        .Where(file => bigMapArrowReferenceOnly
+            ? IsBigMapArrowReferenceTarget(file.Path)
+            : targetPackagePattern.IsMatch(file.Path))
         .OrderBy(file => file.Path, StringComparer.OrdinalIgnoreCase)
         .ToArray();
 
@@ -273,14 +284,20 @@ foreach (var target in targetFiles
                 className.Contains("DataAsset", StringComparison.OrdinalIgnoreCase) ||
                 export.GetType().Name.Contains("DataAsset", StringComparison.OrdinalIgnoreCase);
             var isUiWidgetPackage = targetPackagePattern.IsMatch(target.File.Path);
+            var isBigMapPointerPackage = HasAssetPathSuffix(target.File.Path, bigMapPointerPackageSuffix);
+            var isBigMapArrowMaterialPackage =
+                bigMapArrowReferenceOnly &&
+                HasAssetPathSuffix(target.File.Path, bigMapArrowMaterialPackageSuffix);
 
             if (export.Name.StartsWith("Default__", StringComparison.OrdinalIgnoreCase) ||
                 isDataAssetExport ||
-                isUiWidgetPackage)
+                isUiWidgetPackage ||
+                isBigMapArrowMaterialPackage)
             {
                 try
                 {
-                    var jsonPath = Path.Combine(outputRoot, SafeName(package.Name + "_" + export.Name) + ".json");
+                    var objectIdentity = isBigMapPointerPackage ? export.GetPathName() : export.Name;
+                    var jsonPath = Path.Combine(outputRoot, SafeName(package.Name + "_" + objectIdentity) + ".json");
                     File.WriteAllText(jsonPath, JsonConvert.SerializeObject(export, Formatting.Indented), new UTF8Encoding(false));
                     Add(report, "  OBJECT_JSON: " + jsonPath);
                     objectJsonExports++;
@@ -462,6 +479,14 @@ static byte[] ReadStaticKey(string path, ulong virtualAddress, int length)
 }
 
 static string NormalizePath(string path) => Path.GetFullPath(path);
+
+static bool HasAssetPathSuffix(string path, string suffix) =>
+    path.EndsWith(suffix, StringComparison.OrdinalIgnoreCase);
+
+static bool IsBigMapArrowReferenceTarget(string path) =>
+    HasAssetPathSuffix(path, "UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.uasset") ||
+    HasAssetPathSuffix(path, "UI/VX/VX_Demo/VX_BigMap/M_UIFX_BigMap_6.uasset") ||
+    HasAssetPathSuffix(path, "UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.uasset");
 
 static string SafeName(string value) =>
     Regex.Replace(value.Replace('/', '_').Replace('\\', '_'), @"[^A-Za-z0-9._-]+", "_");
