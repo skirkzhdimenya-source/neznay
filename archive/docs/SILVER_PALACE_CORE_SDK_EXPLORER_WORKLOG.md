@@ -1264,3 +1264,37 @@ The next objective is a complete, bounded streaming inventory of the validated 3
 - After writing and finalizing the gzip dataset, the exporter now reopens it with `gzip.open`, parses every JSONL line, requires the record type to be `uobject_registry_entry`, verifies `registry_index` is exactly the zero-based line number, requires a trailing newline on each record, and confirms the readback count equals `NumElements`.
 - The text report now includes `DatasetJSONLReadbackRecords`, `DatasetJSONLReadback=PASS`, and an explicit `ErrorRows` total.
 - The user download URL must be pinned to this final follow-up commit, not the earlier CP5 source commits.
+
+
+## CP6 — full UObject registry export completed and uploaded (2026-12-20)
+
+### User-run export result (committed raw report)
+
+- Raw report: `archive/reports/probes/SilverPalace_UObject_Registry_20261220.txt`.
+- Report blob SHA: `2456915134bfed7545e35c21211f023f571a5da9`.
+- User's upload receipt: `archive/reports/probes/SilverPalace_UObject_Registry_Git_Upload_Receipt_20261220.txt`.
+- Upload-receipt commit: `a66a2703601acf3cdbfbc4714bb6750f7e23668f`.
+- Gzip dataset: `archive/data/SilverPalace_UObject_Registry_20261220.jsonl.gz`.
+- Dataset Git blob SHA: `6fb7d26285cf26c56af9b535167f11fe40437300`.
+- Dataset size: 61,276,873 bytes.
+- User-reported SHA-256: `ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672`.
+- Commit `92013e72c32d1b0b3019f35b95677de80eb7f8b0` is confirmed as the published `main` ancestor containing both artifacts.
+
+### Actual export status
+
+- `RUN_STATUS=COMPLETE`.
+- All 379,591 indices emitted, and 379,591 JSONL lines were successfully read back in exact index order.
+- 375,561 rows are `OK`; 4,030 are `NULL_ITEM`; zero partial rows, index mismatches, invalid object pointers, header read failures, item read failures, or row exceptions.
+- All 375,561 non-null UObject names and class names decoded.
+- Four of four known control objects verified.
+- 125,964 unique object FName entry IDs; 8,534 unique class FName entry IDs; 8,535 cached class headers.
+- 1,024,336 reads; 1,024,336 successes; zero read failures; 29,802,795 bytes returned.
+- Per-chunk NULL count: chunk 1 = 102; chunk 2 = 1,037; chunk 3 = 2,891; other active chunks = 0. Total = 4,030.
+- Gzip size = 61,276,873 bytes; report SHA-256 matches user's upload receipt.
+- Read-only existing core; no new capture, process attach, live read, game write or IDA change.
+
+### Important limitation / next processing step
+
+- The GitHub Git tree and report metadata are verified. The 61 MB gzip blob has not yet been downloaded into the assistant's working container. The GitHub connector's Base64 fetch exceeded its 64 MiB decoded-message limit (84,426,261 bytes for the Base64 payload). Do not claim the assistant has inspected individual JSONL records yet.
+- Next: use a supported file-transfer route to make the binary blob available to local analysis; then validate gzip CRC, SHA-256 against the user-supplied digest, JSONL count/order, and analyze object→class→Outer relationships.
+- Do not ask the user to upload or recreate the already committed dataset unless all GitHub retrieval paths fail.
