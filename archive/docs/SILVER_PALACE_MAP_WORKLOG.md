@@ -2247,3 +2247,23 @@ open "$OUT"
 ### Next narrow step
 - Inspect the existing local `ui_widget_blueprints_expanded/MapWidgetBlueprintExport_Report.txt` and `MapWorldAssets_Manifest.csv` for `UMG_BigMap` packages and their exported textures. Avoid another whole-game export.
 - If the owner remains absent, add a narrowly scoped mode to the GlobalData-correct `MapWidgetBlueprintExport.cs` that loads all relevant already-indexed BigMap/mini-map UI widget packages in the exact existing containers and searches their imports/exports for the exact texture object path; use a fresh output directory and keep the original exports intact.
+
+
+## 74. BigMap blueprint export inventory read from j.txt — 2026-12-20
+
+### Raw result location
+- The user had already appended the complete terminal output to the root `j.txt` as explicitly requested; do not ask them to paste it again and do not overwrite or duplicate that user-managed file.
+- Current `j.txt` blob: `2539ded92b4f009a6e123df2ecd36fa98def0aa7`. The run starts with terminal timestamp `Sun Dec 20 04:16:21 ttys000`; the file currently has 6,493 lines and contains the full output. This worklog records interpretation only; `j.txt` remains untouched.
+
+### Confirmed from the output
+- The focused package inventory selected 60 targets from `Extern PlayCover`; the other listed source containers had count 0 for this query.
+- The exact main BigMap widget package is `/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap`, reported as 126 exports / 98 imports.
+- Its export inventory includes `FramePointer` as a `UCanvasPanel`, the `CanvasPanel_TrackTagPool` object, and an exported `Pointer` property of type `UMG_MiniMap_Pointer_C`.
+- The same package's JSON export list includes dedicated objects for `FramePointer`, `Pointer`, `WidgetTree`, and the root CanvasPanel slots. These are the next concrete objects to inspect.
+- The filtered terminal output contains no literal `Img_BigMap_Arrow_1` reference. The `EXPORTED TEXTURES` section is empty in this run. This does **not** prove the texture is unreferenced: the run prints selected package/export/JSON records and does not provide a complete import-reference graph or all texture exports.
+- The inventory shows `Img_Track_Arrow` in the MiniMap pointer widget packages, but that is a different named widget image and must not be substituted for the user's identified `Img_BigMap_Arrow_1`.
+
+### Next exact step
+- Inspect the already-exported JSON objects for the main `UMG_BigMap` package: `Pointer`, `FramePointer`, `WidgetTree`, root `CanvasPanel`, and its `CanvasPanelSlot` objects. Extract their child/slot relationships, class and object references, Brush/resource properties, and any imported asset references.
+- Trace the object stored in `UMG_BigMap.Pointer` into its class and determine whether the edge-arrow resource is assigned dynamically or through an indirect import/material/reference. Do not infer the arrow texture from the `Pointer` property name alone.
+- Keep the user's `Img_BigMap_Arrow_1` identification authoritative. No HUD/Swift, live-reader, or Lua edits until the exact BigMap arrow widget/resource binding is established.
