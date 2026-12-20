@@ -1253,5 +1253,5 @@ The next objective is a complete, bounded streaming inventory of the validated 3
 - Text report: `/tmp/SilverPalace_UObject_Registry_20261220.txt`.
 - Incomplete output is kept as `.partial`; pre-existing final/partial files cause refusal rather than overwrite.
 - First run `python3 -m py_compile` on the three scripts, then `python3 uobject_registry_full_export.py --self-test`. Only after both succeed run the full export.
-- Current execution status: **COMMITTED / READBACK-PENDING FINAL REPO AUDIT / NOT YET RUN AGAINST THE USER'S CORE**.
+- Current execution status: **SOURCE AND WORKLOG READBACK VERIFIED / FULL RECURSIVE TREE AND ROOT AUDIT PASSED / NOT YET COMPILED OR RUN AGAINST THE USER'S CORE**.
 - When the user supplies the report and gzip dataset, preserve both under canonical `archive/reports/probes/` and `archive/data/` respectively, after checking sizes and data integrity. Do not commit the dataset before the export summary has been reviewed.
