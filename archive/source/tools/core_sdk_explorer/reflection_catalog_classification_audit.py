@@ -267,7 +267,7 @@ def run(catalog, output):
         f"UCLASS_SUFFIX_ONLY_OWNER_FIELD_ROWS_TAG1={suffix_default_fields}",
         f"UCLASS_SUFFIX_ONLY_DISTINCT_OWNERS_WITH_TAG1_FIELDS={len(invalid_owner_address_counts)}",
         "UCLASS_SUFFIX_ONLY_CLASS_HISTOGRAM:",
-    ]
+    ])
     for name, count in suffix_by_class.most_common():
         report.append(f"UCLASS_SUFFIX_CLASS name={name!r} count={count}")
     report.append("UCLASS_SUFFIX_ONLY_OBJECTS:")
