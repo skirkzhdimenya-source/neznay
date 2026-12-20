@@ -2127,3 +2127,30 @@ open "$OUT"
 - Next user download must use the immutable raw URL containing commit `cefdd4323abfcbc874ad90f65a5ba4b5b4c17354`, not `main`.
 - Build/run has still not been verified on the user's Mac. Do not mark the probe as passed until the terminal shows the trace-complete message and the report file exists.
 - No HUD or live-game changes were made.
+
+
+## 68. BigMap slot probe now reaches IoStore loading; missing GlobalData fixed — 2026-12-20
+
+### User-run result preserved
+- The full content of the user's updated root `j.txt` was copied verbatim to `archive/reports/probes/SilverPalace_BigMap_Pointer_Slots_Probe_Runtime_Error_20261220.log`.
+- At the time of capture, `j.txt` was blob `aac1001a40f3c89baea4f254994a62010da12c6e`, 194,462 characters / 642 lines. The archive report has the same blob SHA and readback matched the original byte-for-byte.
+- The captured run downloaded the pinned corrected source: the terminal output contains the explanatory `JToken.ToString()` marker and all three corrected calls. There are no C# `error CS...` diagnostics; compilation proceeded through CUE4Parse and failed at runtime.
+- Runtime failure: `CUE4Parse.UE4.Exceptions.ParserException: Found IoStore Package but global data is missing, can't serialize`, from `IoPackage..ctor`, reached through `DefaultFileProvider.LoadPackage`, at probe source line 138. The slot trace was not generated.
+
+### Root cause confirmed from source
+- The focused mode registered only `pakchunk0-extern-iosclient.utoc`; it omitted `global.utoc`.
+- The normal mode in this same source already registered `global.utoc` from the exact same `playCoverPakRoot`.
+- In CUE4Parse, `AbstractVfsFileProvider.Mount()` calls `VerifyGlobalData(reader)`; that method only initializes `GlobalData` when an IoStore reader is named `global.utoc` or `global_console_win.utoc`, constructing `IoGlobalData` from that reader. `IoPackage` throws the observed exception when `provider.GlobalData` is null.
+- Relevant upstream source: [AbstractVfsFileProvider.cs](https://github.com/FabianFG/CUE4Parse/blob/9030e7c23c7d78e7da4d8733eb6d93708c7d3f52/CUE4Parse/FileProvider/Vfs/AbstractVfsFileProvider.cs), [IoPackage.cs](https://github.com/FabianFG/CUE4Parse/blob/9030e7c23c7d78e7da4d8733eb6d93708c7d3f52/CUE4Parse/UE4/Assets/IoPackage.cs), [IoGlobalData.cs](https://github.com/FabianFG/CUE4Parse/blob/9030e7c23c7d78e7da4d8733eb6d93708c7d3f52/CUE4Parse/UE4/IO/IoGlobalData.cs).
+
+### Source correction
+- The `--bigmap-pointer-slots-only` mode now registers `global.utoc` first and the Extern UTOC second, both from `playCoverPakRoot`.
+- Immediately before selecting/loading the target package, it checks `provider.GlobalData != null` and throws a targeted error if initialization did not occur.
+- Report metadata now records that the mode uses the PlayCover global + Extern UTOCs and that IoStore GlobalData was initialized.
+- Exact 2K package selection and zero-GUID Default-key validation remain unchanged.
+- Source commit: `99fb097c13706daffb7fbb3224a9099186879ced`; source blob: `b737b0f5547c95b291e8f7e594270ed379bd5785`.
+- The change has been read back from main. A local macOS build/run after this source correction has not yet been performed. Next step is one run using the immutable raw URL at commit `99fb097c13706daffb7fbb3224a9099186879ced`; no need to rerun broad scans or alter the HUD.
+
+### Root-file handling
+- The root `j.txt` currently has blob `aac1001a40f3c89baea4f254994a62010da12c6e`, changed from the older recorded hash `59543ab61e427998ea6c7c80a2a90d4d8617a319` before this run. This content was supplied by the user; the assistant did not modify `j.txt`.
+- Root listing at verification time contains exactly `archive/` and `j.txt`. Do not modify or overwrite `j.txt`.
