@@ -1082,3 +1082,67 @@ Provide the full reports from:
 - The IDA probe is a static database query only. Hex-Rays absence/failure is reported separately and does not invalidate the disassembly/xref portion.
 - Current status: **PREPARED / COMMITTED / NOT YET RUN BY USER**. No new core report has been produced, and no IDA changes have been made.
 - Next step after the user supplies both outputs: correlate the +0x68 snapshot value with the capacity arithmetic and trace the accessor/caller/callee behavior. Only then decide whether a function has earned a semantic name or a supported `HYP_` name.
+
+
+## CP3 — +0x68 field identified by capacity/GC arithmetic (2026-12-20)
+
+### User-run core report preserved
+
+- The terminal output from the user's successful guobjectarray_plus68_core_field_probe.py run is preserved at archive/reports/probes/SilverPalace_GUObjectArray_Plus68_Core_Field_Probe_20261220.txt.
+- The existing core remained exactly 11,733,532,672 bytes. The previously validated header at runtime VA 0x10DA05EB8 matched exactly:
+  - Objects pointer 0x78B3777B0
+  - PreAllocatedObjects 0
+  - MaxElements 1,048,576
+  - NumElements 379,591
+  - MaxChunks 16
+  - NumChunks 6
+- The bounded read completed with 11/11 reads successful, zero failures, and 108 bytes returned. Core was not modified; no new capture, process attach, live memory read, game write, or IDA operation occurred.
+- At runtime VA 0x10DA05F20 (array candidate +0x68), the raw dword is 0x00000FBE = 4,030. The next dword at +0x6C is 0x00001657 = 5,719. Neighboring qwords/dwords are recorded verbatim in the report.
+
+### User-uploaded IDA report preserved and root upload moved
+
+- The complete 76,068-byte SilverPalace_GUObjectArray_Plus68_Accessor_IDA_Probe.txt was uploaded at repository root. Its original Git blob SHA was eaa4f8309bf70994855e9d50791093a5fefed89e.
+- The fetched content was recreated as a Git blob and its SHA matched the original exactly. It is now archived at archive/reports/probes/SilverPalace_GUObjectArray_Plus68_Accessor_IDA_Probe_20261220.txt; the temporary root copy was removed.
+- Probe ran in IDA with image base 0x100000000. The IDB remained unchanged. The two data fields remain in unloaded __common storage in the static database; runtime values come from the core.
+
+### Direct binary evidence for the +0x68 value
+
+IDA reported exactly six read xrefs to 0x10D535F20, all from the five already selected functions. There are no stores in this exact-xref result; do not treat that as proof that no writes occur through aliases or other paths.
+
+1. sub_10132D628 and sub_10132D704 both evaluate:
+   MaxElements - NumElements + dword_10D535F20
+   and compare the result against 0x10000. The former loops up to 50 times; the latter recursively fills a separate dynamic pointer list. The code creates/obtains objects through sub_101356400 and sub_101341448, resolves their InternalIndex into the chunk array, and calls sub_1012DD214(item, 0x40000000).
+2. sub_106C6D50C computes NumElements - dword_10D535F20, compares it with two caller-provided thresholds, and contains explicit log text for CheckGarbageCollection UObject capacity.
+3. sub_1012E07AC stores NumElements - (dword_10D535F20 + dword_10D535EA8) into a GC/reachability statistics structure.
+4. sub_10131D5D8 computes the same NumElements - (dword_10D535F20 + dword_10D535EA8) expression and atomically stores it to dword_10D5244A4, then updates further GC-related state.
+
+The official Unreal Engine 5.8 FUObjectArray API documents:
+- ObjAvailableListEstimateCount: an estimate of the number of available indices, maintained so it can be read without locking ObjAvailableList.
+- GetObjectArrayCapacity(): estimated number of object indices available for allocation.
+- GetObjectArrayNumMinusAvailable(): number of claimed indices, i.e. global array size minus available indices.
+- ObjFirstGCIndex: first index taken into account for GC.
+
+Official reference: https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/FUObjectArray?application_version=5.8
+
+### Interpretation and confidence
+
+- High-confidence hypothesis: dword_10D535F20 is the equivalent of FUObjectArray::ObjAvailableListEstimateCount. The observed value is 4,030, and the code uses it in exactly the two documented arithmetic roles:
+  - MaxElements - NumElements + availableEstimate for estimated allocation capacity.
+  - NumElements - availableEstimate for claimed object indices / GC capacity checks.
+- Supported owner-layout hypothesis: 0x10D535EA8 is the beginning of a larger FUObjectArray-like owner. The chunked ObjObjects block begins at +0x10 (0x10D535EB8); the pthread mutex is addressed at +0x30 (stru_10D535ED8), consistent with the owner containing the object-array lock after the array header.
+- Supported field hypothesis: the first dword at owner offset +0x00 (dword_10D535EA8) is consistent with ObjFirstGCIndex, because GC statistics subtract it from the count after available indices have been removed. Its snapshot value was not read by this probe and must be checked before promotion.
+- The runtime value at +0x68 is not a pointer; it is a scalar dword. The following dword (+0x6C) is a distinct value and must not be merged into the same field.
+- The report does not prove exact C++ names, member type declarations, or all version-specific offsets. Keep these as HYP_ candidates until the owner prefix/field reads and mutation/accessor paths are verified.
+- Function names remain unchanged. In particular, do not rename the five functions based solely on this one report; the IDA probe was read-only and did not apply any naming delta.
+
+### Call graph findings
+
+- sub_10132D628 has zero direct code callers in the current IDA xref graph; it calls sub_1012DD214, sub_10132D704, sub_101356400, sub_101341448, and sub_1013462FC.
+- sub_10132D704 has three direct call sites: one from sub_10132D628 and two recursive calls from itself. It calls sub_101356400, sub_101341448, and sub_1013462FC.
+- The zero direct caller result for sub_10132D628 does not exclude indirect invocation or function-pointer registration.
+
+### Next concrete step
+
+- Extend the core-only read to the owner prefix at runtime 0x10DA05EA8: capture the first four dwords and nearby bytes through the beginning of ObjObjects, recheck the known array header, and correlate the first dword with ObjFirstGCIndex.
+- Inspect all direct/aliased references to the candidate available-list estimate and its surrounding object, including potential writes; determine the adjacent +0x6C field and the dynamic list structure without assuming its version-specific layout.
+- Once the two field hypotheses are sufficiently supported, apply only the two-name delta in the persistent IDB, with HYP_ prefixes and evidence comments; then update the cumulative recovery manifest after the IDA report confirms names/comments.
