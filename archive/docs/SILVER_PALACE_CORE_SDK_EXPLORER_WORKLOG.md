@@ -1298,3 +1298,28 @@ The next objective is a complete, bounded streaming inventory of the validated 3
 - The GitHub Git tree and report metadata are verified. The 61 MB gzip blob has not yet been downloaded into the assistant's working container. The GitHub connector's Base64 fetch exceeded its 64 MiB decoded-message limit (84,426,261 bytes for the Base64 payload). Do not claim the assistant has inspected individual JSONL records yet.
 - Next: use a supported file-transfer route to make the binary blob available to local analysis; then validate gzip CRC, SHA-256 against the user-supplied digest, JSONL count/order, and analyze object→class→Outer relationships.
 - Do not ask the user to upload or recreate the already committed dataset unless all GitHub retrieval paths fail.
+
+
+## CP7 — local Outer hierarchy analysis stage prepared (2026-12-20)
+
+### Why the 61 MB gzip is not yet locally available to the assistant
+
+- User's dataset is committed in `main` and Git tree metadata confirms a 61,276,873-byte blob.
+- GitHub metadata and the full 3,688-byte export report were read successfully.
+- GitHub connector Base64 retrieval failed because the decoded response would be 84,426,261 bytes, above the connector's 67,108,864-byte response cap.
+- The assistant container has no working DNS/network route to `raw.githubusercontent.com`; direct `curl` and container download were unsuccessful. Do not claim individual JSONL records have been read by the assistant yet.
+
+### Next local analysis script
+
+- Added `archive/source/tools/core_sdk_explorer/uobject_registry_outer_analysis.py`.
+- Initial source commit: `cf844f6a28d1d2e2024a3b43dcf7c4de926823cf`.
+- Follow-up commit adding terminal-status totals: `73cbd9bdb12b05eb5adc432fa4387910091b8bd0`.
+- Final source blob SHA: `a6bc6657d82290ee21ccde8e999ccf812154c6f1`.
+- Authoring copy syntax-checked with `python3 -m py_compile`; synthetic tests passed for a valid root chain, unresolved parent pointer and cyclic Outer chain.
+- Script reads the already-existing `/tmp/SilverPalace_UObject_Registry_20261220.jsonl.gz`, requires exact size and SHA-256, verifies every JSONL index/order, reconstructs immediate Outer pointers by exact address equality, detects missing parent addresses and cycles, and reports class frequencies, parent/child class edge frequencies, root objects and structural candidates (`Class`, `ScriptStruct`, `Function`, `Enum`, `Package`, related class/function/struct types).
+- It does not infer UClass superclass or UStruct/FField property layouts. It emits a text report at `/tmp/SilverPalace_UObject_Outer_Analysis_20261220.txt`.
+- Current status: **SOURCE COMMITTED / LOGIC SELF-TESTED IN AUTHORING COPY / NOT YET RUN AGAINST THE USER DATASET**.
+
+### Next step
+
+Run the analyzer against the exact existing local gzip, then preserve its entire output under `archive/reports/probes/` before using its Outer/class relationship results to plan reflection extraction.
