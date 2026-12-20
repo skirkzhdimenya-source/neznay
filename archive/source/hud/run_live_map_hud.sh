@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-SOURCE_REV="7befd1c6d7b1d6de90f4fd64b279e4434d4ada6c"
+SOURCE_REV="d05145a8de4e56b612cd2b87924f44db2af226ba"
 RAW="https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/$SOURCE_REV/archive/source"
 DIR="$HOME/SilverPalaceHUD"
 JSON="/tmp/sp_live_position.json"
@@ -69,7 +69,11 @@ if ! /usr/bin/grep -Fq 'transform.translateX(by: center.x, yBy: center.y)' Silve
    ! /usr/bin/grep -Fq 'footer.bottomAnchor.constraint(equalTo: effect.bottomAnchor, constant: -10)' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'panel.minSize = NSSize(width: 360, height: 200)' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'panel.contentMinSize = NSSize(width: 360, height: 160)' SilverPalaceHUD.swift ||
-   ! /usr/bin/grep -Fq 'panel.setContentSize(NSSize(width: contentWidth, height: mapHeight + 55))' SilverPalaceHUD.swift; then
+   ! /usr/bin/grep -Fq 'panel.setContentSize(NSSize(width: contentWidth, height: mapHeight + 55))' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'indicatorRectLengthRatio = 0.8' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'indicatorRectWidthRatio = 0.8' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'func drawAuthenticBigMapEdgeArrow(' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'targetAngleDegrees + 90.0' SilverPalaceHUD.swift; then
     echo "ERROR: downloaded HUD source failed its version/content checks."
     exit 1
 fi
@@ -94,6 +98,15 @@ if [[ ! -s "$ARROW_SOURCE" ]]; then
     exit 1
 fi
 cp -f "$ARROW_SOURCE" "$DIR/img_map_arrow.png"
+
+BIGMAP_ARROW_SOURCE="$HOME/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png"
+if [[ ! -s "$BIGMAP_ARROW_SOURCE" ]]; then
+    echo "ERROR: the exact exported BigMap off-screen arrow texture was not found:"
+    echo "$BIGMAP_ARROW_SOURCE"
+    echo "Restore this existing PNG; a new game-asset export is not required."
+    exit 1
+fi
+cp -f "$BIGMAP_ARROW_SOURCE" "$DIR/img_bigmap_arrow_1.png"
 
 NEEDS_PRIVILEGED_SETUP=0
 if [[ ! -x "$ROOT_READER" || ! -x "$ROOT_START" || ! -x "$ROOT_STOP" || ! -f "$SUDOERS_FILE" ]]; then
@@ -171,7 +184,7 @@ SESSION_MAY_EXIST=1
 sudo -n "$ROOT_START"
 
 echo "Opening movable and resizable live map window..."
-"$DIR/SilverPalaceHUD" "$JSON" "$DIR/img_map_arrow.png" &
+"$DIR/SilverPalaceHUD" "$JSON" "$DIR/img_map_arrow.png" "$DIR/img_bigmap_arrow_1.png" &
 HUD_PID=$!
 if wait "$HUD_PID"; then
     HUD_STATUS=0
