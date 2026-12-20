@@ -2767,3 +2767,35 @@ The `+0x38` analysis is only raw-bit correlation between linked and null fields.
 - Inspect the data neighborhood and incoming/outgoing xrefs around the `FField::AddCppProperty` string reference cell `0x10B62EC78`, bounded to its actual IDA segment. Determine whether it is part of a method-name/vtable/metadata table and trace any owning data structure to code without assuming the result.
 - Do not rerun CP23's broad displacement scan. Only interpret `+0x50` / `+0x18` within the confirmed lookup path; other candidate offsets require separate direct object-base and loop evidence.
 - Keep current IDA input version distinct from core dataset version 1.0.0.31 until an exact executable hash/build identity is captured and compared.
+
+## CP25 — targeted Reflection trace prepared (not run) (2026-12-20)
+
+### Source and immutable revision
+
+- Added `archive/source/tools/core_sdk_explorer/ffield_targeted_reflection_trace_ida_probe.py`.
+- Immutable source commit: `4bf0866e81d1d465647e37decc4ec5eccfe52309`; Git blob: `06e8b19ca47994195f6f54916c06edab2e23c2d3`.
+- Source readback from current `main` matches the exact Git blob (15,579 characters / 424 lines). Assistant-side py_compile was not run; the user run block must run `python3 -m py_compile` before executing inside IDA.
+- Designed for the current IDA Pro 9.4 ARM64 database with image base `0x100000000`; refuses address-based inspection if it differs.
+
+### Scope
+
+- Inspects the `HYP_UStruct_FindFieldByName` function at `0x1036244BC`, its five direct callers (`0x103624234`, `0x103CE544C`, `0x103CE5744`, `0x103CE5838`, `0x1047B04C4`) and direct callee `0x1036795AC`.
+- Inspects `FArrayProperty` and `FObjectPropertyBase` registration thunks (`0x10139C710`, `0x10139C768`), `FFieldPathProperty` thunk (`0x10132AE30`), registration dispatchers (`0x1012D6800`, `0x1012D9708`) and the three corresponding initializer callbacks.
+- For each known target emits up to 700 instructions of disassembly, exact candidate displacement operands, direct callers/callees and Hex-Rays pseudocode (up to 26,000 chars). Unlike CP24, the targeted functions are explicitly selected for decompilation independent of string/name score.
+- Inspects the actual IDA segment containing the data xref cell `0x10B62EC78` for `FField::AddCppProperty`, dumping a bounded ±0x80-byte qword neighborhood, target names/strings and xrefs to the cells and pointed-to values.
+- Re-reads the current input `Info.plist` and binary file size/mtime for version context.
+
+### Safety and limitations
+
+- Static IDA database only. No process attach, live-memory read, game write, patch, rename, comments, type changes or structure mutation.
+- The data-neighborhood scan is bounded to the containing segment and the chosen ±0x80-byte region; it is not a global pointer search.
+- It does not infer a property member name from a field offset or from a method-name string. A pure-virtual diagnostic stub is not a concrete method implementation.
+- `FPropertyLayoutValidated=NO` remains mandatory.
+
+### Execution status and next step
+
+- **Status: PREPARED_NOT_RUN.** The assistant has not executed CP25 in the user's active IDA database.
+- Download this exact immutable source, verify Git blob `06e8b19ca47994195f6f54916c06edab2e23c2d3`, run `python3 -m py_compile`, then execute the same local file using **File → Script file…** in the existing IDA database. Do not execute it as a normal Python program; it imports IDA modules.
+- CP25 should determine whether the existing `HYP_UStruct_FindFieldByName` hypothesis is correct end-to-end, expose the registration dispatcher's full data flow, and identify what data structure owns the `FField::AddCppProperty` method-name pointer cell.
+- Keep any eventual IDA rename/comment promotion separate and incremental, only after full pseudocode and direct call/dataflow evidence establish the behavior.
+- Do not repeat CP23's broad displacement census. Other candidate heads/links remain unresolved. Keep the existing core 1.0.0.31 versus current IDA input version association explicitly unconfirmed until an exact executable identity is captured.
