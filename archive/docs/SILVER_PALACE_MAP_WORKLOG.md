@@ -3789,3 +3789,45 @@ Apply the crop transform only to the exact selected PNG (verify its SHA-256 at i
 - IDA rules reread: cb041e5dfddbef5d39f53c586d1c2b48b941f4a0.
 - Worklog before this entry: ef3b57fa0344ae490d2ba1a18aeccd69bf38740d.
 - main before this worklog update: 60aff7e6c80c1245d3cbf970508b6d4a77d9c27f.
+
+
+## 120. Native BigMap animation bridge string scan completed; six function bodies queued — 2026-12-20
+
+### User-run IDA result
+- The completed user report is stored at: archive/reports/ida/SilverPalace_IDA_BigMap_Pointer_Animation_Bridge_Trace_20261220.txt.
+- Database: SilverPalaceClient; ImageBase: 0x100000000.
+- 63 readable segments out of 65 candidates; all 86/86 chunks scanned; 224,262,072 bytes returned by get_bytes; zero unreadable chunks.
+- Search covered ASCII and UTF-16LE strings for SPUserWidgetBase, WidgetAnimationPlayerDataExtension, WidgetAnimation, PlayAnimation variants, StopAnimation, AnimationInfoByName, AnimationObjectByName, Map_Loop, Track_In, and Track_Out.
+- Recorded hit counts: SPUserWidgetBase 5; WidgetAnimationPlayerDataExtension 1; WidgetAnimation 100 (per-token cap reached); PlayAnimation 43; PlayAnimationForward 7; PlayAnimationReverse 7; StopAnimation 9; AnimationInfoByName 2; AnimationObjectByName 2; Map_Loop 0; Track_In 0; Track_Out 0.
+- IDA name inventory scanned 663,899 names and found 21 names matching the terms. The four Track_In matches are CRI audio track initialization functions, not BigMap Pointer animation callsites. SDL stopAnimation is also unrelated.
+
+### Direct string-reference candidates
+- The PlayAnimationForward and PlayAnimation UTF-16LE references at 0x104CD60C8 and 0x104CD6328 both belong to sub_104CB7374. The listed instructions are ADRP/ADD address loads for strings; these xrefs are not themselves PlayAnimation call instructions.
+- WidgetAnimationPlayerDataExtension references belong to sub_105867BC4 (0x105867C30), sub_105867D10 (0x105867D7C), and sub_1058710E4 (0x105871158 and 0x105871228). Their exact roles remain unresolved until the function bodies and call relations are read.
+- SPUserWidgetBase references belong to sub_1063D8AF8 (0x1063D8B60) and sub_1063D8BB4 (0x1063D8C20). Their exact roles are likewise unresolved.
+- Additional WidgetAnimation reflection/type references occur in sub_10361ED08, sub_1036235FC, sub_1036236BC, sub_103623770, and sub_103624234. WidgetAnimationBinding and WidgetAnimationDelegateBinding references occur in sub_103623F3C and sub_1036240C8. Those are secondary reflection candidates, not yet playback callsites.
+- AnimationInfoByName and AnimationObjectByName xrefs are in data locations outside IDA functions around 0x10BFED2E0–0x10BFED408. Do not interpret them as callable functions without inspecting the owning data structures.
+- The absence of Map_Loop/Track_In/Track_Out in the scanned Mach-O strings does not contradict their presence in Lua/asset exports; those names can be stored in external cooked assets rather than the native image.
+
+### New targeted read-only IDA probe
+- Added archive/source/tools/map_asset_inventory/chest_probe/ida_bigmap_animation_bridge_function_trace.py.
+- It dumps full disassembly, Hex-Rays pseudocode when available, current function type/comment, direct callers, and direct code targets for exactly six candidates: 0x104CB7374, 0x105867BC4, 0x105867D10, 0x1058710E4, 0x1063D8AF8, and 0x1063D8BB4.
+- It also prints the exact eight string-reference instructions listed in the native scan, so string address loads can be separated from real callsites.
+- The probe is read-only: it does not rename functions, alter comments, patch instructions, attach to the game, read live memory, or write game memory.
+- Output: /tmp/SilverPalace_IDA_BigMap_Animation_Bridge_Function_Trace.txt; final report is copied to the clipboard using /usr/bin/pbcopy.
+- Script commit: ab8f05dc91403ad66c75e1a408a69c9a887384b8; source blob: fd55dc14ee725d88882254d9decab3dce4fa5421. GitHub read-back matched the complete uploaded source.
+- The new targeted probe has not yet been executed in IDA.
+
+### Next exact operation
+- Download the new script from immutable commit ab8f05dc91403ad66c75e1a408a69c9a887384b8 into /tmp/ida_bigmap_animation_bridge_function_trace.py and run it via IDA Pro → File → Script file… in the existing SilverPalaceClient IDB.
+- Review the bodies and call relations before assigning semantics. If a function is confirmed or supported as a hypothesis, apply only the corresponding incremental IDB name/comment delta according to IDA_ANALYSIS_RULES.md, then update the cumulative recovery manifest only after IDA verification.
+- After the targeted result is supplied, continue into the static metadata xrefs for AnimationInfoByName/AnimationObjectByName only if the six function bodies do not identify the extension's role.
+
+### Scope and preservation
+- Preserve the non-_2K_ BigMap off-screen Pointer scope and all established animation-layer mappings/keyframes.
+- Do not modify the central marker yaw + 270°, map projection/crop, world position, C reader, schema, HUD code, or window chrome.
+- No IDB naming, runtime game test, HUD change, build, or executable modification was performed by this completed scan.
+- Repository rules reread: 2bf0485c6621b366467ceae364cfc983cc10a20c.
+- IDA rules reread: cb041e5dfddbef5d39f53c586d1c2b48b941f4a0.
+- Worklog before this entry: 1a707c773d5a54ab0b08ba964eb1e6f3ac38dcdb.
+- main before this worklog update: ab8f05dc91403ad66c75e1a408a69c9a887384b8.
