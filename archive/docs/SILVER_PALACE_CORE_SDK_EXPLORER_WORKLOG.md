@@ -2991,3 +2991,33 @@ CP26 now provides a stable identity for the executable currently loaded in IDA:
 - Review the exported catalog for representative Silver Palace classes/structs/functions (including `SPMapStatus`) and verify row counts, chain statuses, candidate target classes and any partial records.
 - Build a subsequent focused stage for UFunction parameter flags/return values and Func classification using the raw field/type inventory; independently validate FProperty scalar/link semantics where concrete cross-checks are available.
 - Only after these data gates are met, create the stable SDK JSON/JSONL model and move on to IDA association. Keep all findings scoped to the existing internal 1.0.0.31 core; the later executable identity is not proven to match it.
+
+
+## CP27 first user run results — preliminary Reflection catalog emitted PARTIAL (2026-12-20)
+
+### Execution and source identity
+
+- User ran the immutable CP27 source `reflection_catalog_export_probe.py`; exact source blob `621d67c00b2fc8f71f88d49b3fb093c4f9434acf` was verified by the user's Terminal wrapper. All seven dependencies and the CP27 source hashes matched. `COMPILE_STATUS=0`; CP27 synthetic tests passed (NULL head, null-terminated chain, cycle, missing target and JSON serialization); `SELF_TEST_EXIT_STATUS=0`.
+- Existing core and registry were used without modification: core 11,733,532,672 bytes; registry 61,276,873 bytes, SHA-256 `ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672`. Main slide `0x4D0000`; runtime UObject array `0x10DA05EB8`; FName controls 2/2; all selected UCLASS/USCRIPTSTRUCT/UFUNCTION reciprocal checks passed (40,673/40,673).
+- Read-only counters: 696,977 requests, 696,977 successes, zero failed reads, 42,800,187 bytes returned. No new capture, process attach, live-memory read, game write or IDA mutation.
+
+### Export counts and partial condition
+
+- Exported all 40,673 expected reflected type records: UCLASS 8,576; USCRIPTSTRUCT 8,956; UFUNCTION 23,141.
+- Exported all 132,274 expected unique ChildProperties FField rows; 32,726 owners represented.
+- Gzip JSONL size 15,680,129 bytes; local SHA-256 `8332ff10758b1c3a93f940389e88b7fcebc51918059d6186e0c3ed36286d769e`. Local gzip test passed; full JSONL reopen/readback passed for 172,947 records, type/field counts and sequential record indices.
+- Chain statuses in CP27: `NULL_HEAD=7,891`, `NULL_TERMINATED=32,779`, `TARGET_NOT_IN_EXPORTED_FIELD_SET=3`. Therefore exactly three type rows are PARTIAL; all other 40,670 type records have complete/null-head status. Type-header and field-extension reads had zero failures. `PROBE_STATUS=PARTIAL`, `PROBE_EXIT_STATUS=0`; `FPropertyLayoutValidated=NO` is unchanged.
+- The three missing Next targets are not yet classified. Do not silently drop them, label them corruption, or claim the type graph is complete. Next diagnostic should report each affected owner/type address and the last included FField's name/class/owner/Next pointer, then determine whether the target is a nested FField, shared head, or another valid-but-unexported record.
+
+### Archived artifacts and repository checks
+
+- Raw report: `archive/reports/probes/SilverPalace_Reflection_Catalog_Preliminary_Report_20261220_163507_65540.txt`; 2,820 bytes; SHA-256 `8986c45a251e9fbc4f4915c5ea67b7654a75865d92fd7343bacc532443ecb4f2`; Git blob `1d25bf9f5f04c065ecd34211957a04c73b33a5f9`; report readback VERIFIED.
+- Full terminal log: `archive/reports/probes/SilverPalace_Reflection_Catalog_Preliminary_Terminal_20261220_163507_65540.txt`; 7,020 bytes; SHA-256 `0baeeb457ba4e76289eb66c0307fefba389c1aeb61b95b74032a404e40544a09`; Git blob `fc1012651b67466dd918715f5b8d27a69744234e`; terminal readback VERIFIED.
+- Preliminary dataset path on main: `archive/data/SilverPalace_Reflection_Catalog_Preliminary_20261220_163507_65540.jsonl.gz`; Git blob `3927ee3cd3fc3c4f0accf5996a09cba5c186b027`. GitHub readback via the Terminal raw-content path failed with `transform: short source buffer`, so the user's wrapper reported `EXPORT_READBACK=FAILED` and archive status PARTIAL. A subsequent GitHub file fetch confirms the path and blob exist on `main` and returns the complete Base64 content. This proves remote presence, but local-vs-remote exact byte identity is still pending a comparison of `git hash-object "$EXPORT"` with the remote Git blob SHA. Do not re-upload before that comparison.
+- User-reported repository checks passed after the archive commits: root entries exactly `archive` and `j.txt`; `j.txt` blob unchanged at `373cef88ca2876c342b2a778cafdeff4b2d68986`; recursive tree `truncated=false`. Report commit `68d61c1ad570ad8fb03909f9dbd2f7c599803546`; dataset commit `20d2d6cae779dbdbb10261502dd4ce1a0c0eece7`; terminal commit `94a713e902f1de6df477e5b9fa5ac2a69fa65471`.
+
+### Next step
+
+1. Compare the local compressed export's Git blob SHA with the remote blob `3927ee3cd3fc3c4f0accf5996a09cba5c186b027`; if equal, the dataset upload is byte-identical and no re-upload is needed.
+2. Run a small offline JSONL diagnostic on the existing local gzip to print the three affected type records and their last included FField + raw Next target. This must not reread the core or rerun CP27.
+3. Classify each target using direct record evidence; if they are valid nested/shared references, correct the exporter graph model and produce an incremental catalog revision. Do not change `FPropertyLayoutValidated=NO`.
