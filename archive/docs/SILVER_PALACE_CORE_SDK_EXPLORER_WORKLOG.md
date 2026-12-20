@@ -1696,3 +1696,43 @@ All offsets below are absolute offsets from the UObject address and remain evide
   6. Include corrected CDO Outer test (`cdo.outer_va == source_class.outer_va`) and full ClassWithin target-name histogram as supplemental checks, not as the main objective.
   7. Emit explicit COMPLETE/PARTIAL/FAILED and no-core-write/no-capture/no-attach/no-live-read/no-IDA-change invariants.
 - Do not use vanilla UE offsets as facts. Direct core observations remain the authority. Exact UE minor release scan is unresolved and should not block CP13.
+
+
+## CP13 — FField / ChildProperties candidate probe prepared (2026-12-20)
+
+### Source
+
+- Added `archive/source/tools/core_sdk_explorer/ffield_childproperties_candidate_probe.py`.
+- Initial source commit: `4a04a8081657abed1d668352ee28543eae04bd8f`.
+- Follow-up formatting/diagnostic correction commit: `33943c53ea403f0b8376c98163469f2595924eb2`.
+- Latest source blob SHA: `cedc3fcb234b4406eeb1ca7ea11f507786df81e4`.
+- Latest immutable revision for source + dependencies: `33943c53ea403f0b8376c98163469f2595924eb2`.
+- Imports the already-existing CP1 reader, corrected CP3 GUObjectArray discovery helper, and CP10 registry loader / reflection self-tests. It does not re-export the registry or alter prior evidence.
+- Uses the existing 1.0.0.31 core and exact committed registry gzip. It rechecks core/dataset hashes, main image slide, object array header/chunks, FName allocator state and two known FName controls before scanning.
+- Revalidates source UCLASS/USCRIPTSTRUCT/UFUNCTION UObject headers and FUObjectItem reciprocal links before reading their `+0x30` head pointers.
+- Tests the following *candidate* FField header interpretation without assuming it:
+  - `+0x00`: FFieldClass pointer candidate;
+  - `+0x08`: Owner pointer candidate;
+  - `+0x10`: owner-variant tag byte candidate;
+  - `+0x18`: Next pointer candidate;
+  - `+0x20`: FName pair candidate;
+  - `+0x28`: flags candidate.
+- Compares FName candidate windows at `+0x18`, `+0x20`, and `+0x28` using the already-supported block/offset formula, with strict UTF-8/UTF-16LE decode and the known controls `SPMapStatus` and `Default__SPMapStatus` as gates.
+- Samples linked nodes to test same-owner consistency and cycles; records raw headers so interpretations can be checked against bytes.
+- Supplemental diagnostics:
+  - corrected CDO outer comparison: `cdo.outer_va == class.outer_va`, with package-type counts;
+  - full ClassWithin target-name/type histogram;
+  - target types for the 11 previously observed Function Next different-Outer cases.
+- Fixed-size reads are bounded and read-only; the probe reports all counters and explicit `FFieldLayoutValidated=NO` / `FPropertyLayoutValidated=NO` until the user-run evidence supports promotion.
+- Intended output: `/tmp/SilverPalace_FField_ChildProperties_Candidate_Probe_<tag>.txt`.
+- **Execution status: NOT RUN.** The source was committed and read back; user-side `py_compile`, `--self-test` and core scan have not yet been performed. Do not claim that the FField layout is confirmed.
+
+### Next user run
+
+- Download all four files from the same immutable revision `33943c53ea403f0b8376c98163469f2595924eb2`:
+  - `core_address_space_probe.py`
+  - `guobjectarray_discovery_probe.py`
+  - `uobject_reflection_relationship_validation_probe.py`
+  - `ffield_childproperties_candidate_probe.py`
+- Run `python3 -m py_compile`, then `python3 .../ffield_childproperties_candidate_probe.py --self-test`, then the actual probe using the existing core and gzip.
+- Preserve the complete report under `archive/reports/probes/` and push it to main using the already-working automatic Git workflow. The report must distinguish successful read/scan execution from semantic field-layout validation.
