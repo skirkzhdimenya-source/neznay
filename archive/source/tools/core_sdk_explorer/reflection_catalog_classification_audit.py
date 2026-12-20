@@ -51,9 +51,8 @@ def parse_pointer(value):
 
 
 def self_test():
-    for value in UCLASS_TYPES:
-        if value not in UCLASS_TYPES:
-            fail("Explicit UClass metaclass self-test failed")
+    if "Class" not in UCLASS_TYPES or "BlueprintGeneratedClass" not in UCLASS_TYPES:
+        fail("Explicit UClass metaclass self-test failed")
     if "BlackboardKeyType_Class" in UCLASS_TYPES:
         fail("Concrete gameplay class was incorrectly added to UCLASS_TYPES")
     if "BTDecorator_IsBBEntryOfClass" in UCLASS_TYPES:
