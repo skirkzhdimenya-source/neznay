@@ -2109,3 +2109,21 @@ open "$OUT"
 - This is consistent with the earlier correction recorded in section 65. The two pasted diagnostics therefore correspond to the pre-correction source state or a local compile input that did not contain the current source; the exact reason is not established from the terminal output alone.
 - No further source edit was necessary in this step. Do not claim a successful build: compilation against the user's local CUE4Parse project and assets is still unverified.
 - For the next local run, refresh the source, print lines 164–166, verify that the obsolete `Value<string>()` call is absent, clean the project, and only then execute `--bigmap-pointer-slots-only`. Do not repeat the broad UI scan or modify the HUD.
+
+
+## 67. Mutable raw main download returned stale source; immutable commit URL prepared — 2026-12-20
+
+### User evidence
+- The latest terminal output is preserved verbatim at `archive/reports/probes/SilverPalace_BigMap_Pointer_Slots_Probe_Stale_Raw_Main_Download_20261220.log`.
+- The download from the mutable `raw.githubusercontent.com/.../main/...` URL completed, but `sed -n '164,166p'` showed the old `JToken.Value<string>()` expressions. The pre-build guard correctly stopped execution; `dotnet clean` and `dotnet run` were not reached. The shell's `shell_session_save` message happened during session exit and is unrelated to C# compilation.
+
+### Reconciliation and source revision
+- The GitHub file API returned blob `51fbd19cb0a279c9dd0dd84f4c3225a444faf49a` from `main`, and the same blob at the preceding pinned commit, with all three lines using `JToken.ToString()`; no old `?.Value<string>()` calls remained.
+- The mutable raw URL produced content inconsistent with that API result. The precise cache/proxy cause is not confirmed, so do not claim a proven CDN diagnosis.
+- Added a source comment explaining why `ToString()` is required. This creates a new, explicit source revision and commit:
+  - Commit: `cefdd4323abfcbc874ad90f65a5ba4b5b4c17354`
+  - Source blob: `51fbd19cb0a279c9dd0dd84f4c3225a444faf49a` is the prior corrected blob; the new commit's source blob was read back separately as `51fbd19cb0a279c9dd0dd84f4c3225a444faf49a`.
+- The new source content was read back at the exact commit and verified: the explanatory marker exists, all three Outer/Parent/Content paths use `ToString()`, and no `?.Value<string>()` call remains.
+- Next user download must use the immutable raw URL containing commit `cefdd4323abfcbc874ad90f65a5ba4b5b4c17354`, not `main`.
+- Build/run has still not been verified on the user's Mac. Do not mark the probe as passed until the terminal shows the trace-complete message and the report file exists.
+- No HUD or live-game changes were made.
