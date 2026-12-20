@@ -104,6 +104,8 @@ def read_field(space, address, objects, source_va, blocks, current_block, curren
         "class_status": cp14.pointer_status(space, class_pointer),
         "class_name": descriptor["name"],
         "class_name_status": descriptor["status"],
+        "class_descriptor_name_id": descriptor["name_id"],
+        "class_descriptor_raw": descriptor["raw"],
         "owner_raw": owner_raw,
         "owner_tag": tag,
         "owner_pointer": owner_pointer,
@@ -151,6 +153,7 @@ def scan_all_chains(space, objects, groups, blocks, current_block, current_curso
             )
             if source_raw is None:
                 head_summary[category]["SOURCE_READ_" + source_read.status] += 1
+                all_head_chains_valid = False
                 continue
 
             head = struct.unpack("<Q", source_raw)[0]
@@ -158,6 +161,8 @@ def scan_all_chains(space, objects, groups, blocks, current_block, current_curso
             head_summary[category]["SOURCE_READ_OK"] += 1
             head_summary[category]["HEAD_" + head_status] += 1
             if head_status != "FILE_BACKED":
+                if head_status != "NULL":
+                    all_head_chains_valid = False
                 continue
 
             total_heads += 1
@@ -303,23 +308,34 @@ def scan_all_chains(space, objects, groups, blocks, current_block, current_curso
                 all_head_chains_valid = False
 
             if len(samples[category]) < MAX_SAMPLES_PER_CATEGORY or node["name"] == "SPMapStatus":
-                sample = (
-                    f"CHAIN_SAMPLE category={category} source={node['name']!r} "
-                    f"source_va=0x{source_va:X} head=0x{head:X} "
-                    f"first_owner_raw=0x{first_field['owner_raw']:X} "
-                    f"first_owner_tag={first_field['owner_tag']} "
-                    f"first_owner_normalized=0x{first_field['owner_pointer']:X} "
-                    f"first_class={first_field['class_name']!r} "
-                    f"first_name={first_field['name']!r} "
-                    f"names={names[:64]!r} classes={class_names[:64]!r} "
-                    f"nodes={chain_node_count} stopped={stopped} "
-                    f"owner_all_match={int(owner_all_match)} "
-                    f"owner_all_tagged={int(owner_all_tagged)} "
-                    f"names_all_valid={int(names_all_valid)} "
-                    f"classes_all_valid={int(classes_all_valid)} "
-                    f"vtables_all_backed={int(vtables_all_backed)} "
-                    f"next_chain_valid={int(next_all_valid)}"
-                )
+                if first_field is None:
+                    sample = (
+                        f"CHAIN_SAMPLE category={category} source={node['name']!r} "
+                        f"source_va=0x{source_va:X} head=0x{head:X} "
+                        f"first_field_read=FAILED stopped={stopped} nodes={chain_node_count}"
+                    )
+                else:
+                    sample = (
+                        f"CHAIN_SAMPLE category={category} source={node['name']!r} "
+                        f"source_va=0x{source_va:X} head=0x{head:X} "
+                        f"first_owner_raw=0x{first_field['owner_raw']:X} "
+                        f"first_owner_tag={first_field['owner_tag']} "
+                        f"first_owner_normalized=0x{first_field['owner_pointer']:X} "
+                        f"first_class_pointer=0x{first_field['class_pointer']:X} "
+                        f"first_class={first_field['class_name']!r} "
+                        f"first_class_name_id={first_field['class_descriptor_name_id']!r} "
+                        f"first_class_descriptor_raw={first_field['class_descriptor_raw']!r} "
+                        f"first_name={first_field['name']!r} "
+                        f"first_field_raw={first_field['raw'].hex()} "
+                        f"names={names[:64]!r} classes={class_names[:64]!r} "
+                        f"nodes={chain_node_count} stopped={stopped} "
+                        f"owner_all_match={int(owner_all_match)} "
+                        f"owner_all_tagged={int(owner_all_tagged)} "
+                        f"names_all_valid={int(names_all_valid)} "
+                        f"classes_all_valid={int(classes_all_valid)} "
+                        f"vtables_all_backed={int(vtables_all_backed)} "
+                        f"next_chain_valid={int(next_all_valid)}"
+                    )
                 samples[category].append(sample)
 
     REPORT.extend(["", "CHILDPROPERTIES HEAD SUMMARY"])
@@ -362,7 +378,7 @@ def scan_all_chains(space, objects, groups, blocks, current_block, current_curso
         f"FILE_BACKED_CHILDPROPERTIES_HEADS={total_heads}",
         f"TOTAL_FIELD_NODES_VISITED={total_nodes}",
         f"DUPLICATE_HEADS={dict(duplicate_heads)}",
-        f"FIELCLASS_DESCRIPTORS_READ={len(descriptor_cache)}",
+        f"FIELDCLASS_DESCRIPTORS_READ={len(descriptor_cache)}",
         f"FNAME_ENTRIES_DECODED={len(name_cache)}",
     ])
     report_valid = all_head_chains_valid and total_heads > 0
