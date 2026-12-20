@@ -118,13 +118,13 @@ def unpack_extension(raw):
     }
 
 
-def sample_row(field, owner, ext, objects):
+def sample_row(space, field, owner, ext, objects):
     registry = {}
     for offset in (0x48, 0x50, 0x58, 0x60, 0x68, 0x70, 0x78, 0x80, 0x88):
         value = ext[f"ptr_{offset:02X}".lower()]
         registry[f"+0x{offset:X}"] = {
             "value": hex(value),
-            "status": ptr_status_placeholder(value, objects),
+            "status": ptr_status(space, value, objects),
             "target": object_meta(value, objects),
         }
     return {
@@ -142,12 +142,6 @@ def sample_row(field, owner, ext, objects):
         "candidate_0x48_equals_next": ext["ptr_48"] == field["next"],
         "pointer_slots": registry,
     }
-
-
-def ptr_status_placeholder(value, objects):
-    if value == 0:
-        return "NULL"
-    return "REGISTRY" if value in objects else "NOT_REGISTRY"
 
 
 def scan(space, objects, groups, blocks, current_block, current_cursor):
@@ -171,6 +165,7 @@ def scan(space, objects, groups, blocks, current_block, current_cursor):
     slot_status = collections.defaultdict(collections.Counter)
     registry_target_types = collections.defaultdict(collections.Counter)
     registry_target_names = collections.defaultdict(collections.Counter)
+    candidate_registry_hits = collections.defaultdict(collections.Counter)
     nested_counts = collections.defaultdict(collections.Counter)
     nested_examples = collections.defaultdict(list)
     nested_seen = collections.defaultdict(set)
@@ -281,8 +276,7 @@ def scan(space, objects, groups, blocks, current_block, current_cursor):
                     value = ext[f"ptr_{offset:02X}".lower()]
                     if value in objects:
                         target = objects[value]
-                        registry_target_types[(class_key, offset)]["EXPECTED_SLOT_REGISTRY_TARGET"] += 1
-                        registry_target_names[(class_key, offset)][target["name"]] += 1
+                        candidate_registry_hits[(class_key, offset)][target["class_type"]] += 1
 
                 for offset in NESTED_PROPERTY_SLOTS.get(class_key, ()):
                     value = ext[f"ptr_{offset:02X}".lower()]
@@ -336,7 +330,7 @@ def scan(space, objects, groups, blocks, current_block, current_cursor):
                     len(examples[class_key]) < MAX_EXAMPLES_PER_CLASS
                     and owner not in example_owners[class_key]
                 ):
-                    examples[class_key].append(sample_row(field, owner, ext, objects))
+                    examples[class_key].append(sample_row(space, field, owner, ext, objects))
                     example_owners[class_key].add(owner)
 
                 if field["name"] in ("MapType", "ScaleMin", "ScaleMax", "Offset", "DuctMapPosList"):
@@ -409,6 +403,13 @@ def scan(space, objects, groups, blocks, current_block, current_cursor):
             f"status={dict(slot_status[key])!r} "
             f"target_class_types={dict(registry_target_types[key].most_common(12))!r} "
             f"target_names={dict(registry_target_names[key].most_common(12))!r}"
+        )
+
+    REPORT.extend(["", "CLASS-SPECIFIC REGISTRY POINTER CANDIDATE HISTOGRAMS"])
+    for key in sorted(candidate_registry_hits, key=lambda item:(item[0],item[1])):
+        REPORT.append(
+            f"REGISTRY_CANDIDATE class={key[0]!r} offset=+0x{key[1]:X} "
+            f"target_class_types={dict(candidate_registry_hits[key])!r}"
         )
 
     REPORT.extend(["", "NESTED PROPERTY POINTER CANDIDATE VALIDATION"])
