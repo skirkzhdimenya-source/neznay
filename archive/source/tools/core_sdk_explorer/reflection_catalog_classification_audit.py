@@ -252,6 +252,11 @@ def run(catalog, output):
         f"DUPLICATE_FIELD_ADDRESSES={len(duplicate_field_addresses)}",
         f"CLASS_OBJECT_NAME_MATCH_COUNTS={dict(class_object_name_matches)}",
         f"CLASS_OBJECT_METACLASS_COUNTS={dict(class_object_metaclass_counts.most_common())}",
+        "SOURCE_OBJECT_CLASS_HISTOGRAMS:",
+    ])
+    for category in sorted(object_class_counts):
+        report.append(f"SOURCE_OBJECT_CLASS category={category} counts={dict(object_class_counts[category].most_common())}")
+    report.extend([
         "",
         "UCLASS SOURCE-CLASSIFICATION AUDIT",
         f"EXPLICIT_UCLASS_METACLASS_SET={sorted(UCLASS_TYPES)}",
@@ -313,7 +318,7 @@ def run(catalog, output):
         f"NO_DUPLICATE_TYPE_ADDRESSES={int(not duplicate_type_addresses)}",
         f"NO_DUPLICATE_FFIELD_ADDRESSES={int(not duplicate_field_addresses)}",
         f"NO_JSONL_ROW_ERRORS={int(not row_errors)}",
-        f"NO_TYPE_EXTENSION_READ_FAILURES={int(field_extension_partial == 0)}",
+        f"NO_FIELD_EXTENSION_READ_FAILURES={int(field_extension_partial == 0)}",
         f"ROW_ERROR_COUNT={len(row_errors)}",
         f"CoreRead=NO",
         f"NewCoreCapture=NO",
