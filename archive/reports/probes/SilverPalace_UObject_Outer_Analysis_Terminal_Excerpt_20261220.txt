@@ -1,0 +1,161 @@
+Last login: Sun Dec 20 11:17:11 2026 on ttys000
+
+denisrazuvaev@MacBook-Pro ~ % >....
+y.git "$WORK/neznay"
+cd "$WORK/neznay"
+ROOTS="$(find . -mindepth 1 -maxdepth 1 ! -name .git -exec basename {} \; | sort)"
+EXPECTED_ROOTS="$(printf 'archive\nj.txt')"
+test "$ROOTS" = "$EXPECTED_ROOTS"
+test ! -e "$DEST"
+mkdir -p "$(dirname "$DEST")"
+cp "$REPORT" "$DEST"
+git add -- "$DEST"
+git commit -m "Add Silver Palace UObject Outer hierarchy analysis"
+git push origin HEAD:main
+LOCAL_HEAD="$(git rev-parse HEAD)"
+REMOTE_HEAD="$(git ls-remote origin refs/heads/main | awk '{print $1}')"
+test "$LOCAL_HEAD" = "$REMOTE_HEAD"
+printf '\nANALYSIS_UPLOAD_STATUS=SUCCESS\n'
+printf 'COMMIT=%s\n' "$LOCAL_HEAD"
+printf 'REPORT_SIZE=%s\n' "$(stat -f '%z' "$DEST")"
+printf 'REPORT_SHA256=%s\n' "$(shasum -a 256 "$DEST" | awk '{print $1}')"
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                         Dload  Upload   Total   Spent    Left  Speed
+100 13991  100 13991    0     0  43350      0 --:--:-- --:--:-- --:--:-- 43315
+
+SELF_TEST=PASS
+ROOT_CHAIN=PASS
+UNRESOLVED_OUTER=PASS
+CYCLE_DETECTION=PASS
+
+SILVER PALACE UObject OUTER HIERARCHY ANALYSIS
+
+\==============================================
+
+Input=/tmp/SilverPalace_UObject_Registry_20261220.jsonl.gz
+InputBytes=61276873
+InputSHA256=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
+JSONLRecords=379591
+MaxRegistryIndex=379590
+UniqueObjectAddresses=375561
+DuplicateObjectAddresses=0
+MalformedRows=0
+RowsWithClassNameDecodeFailure=0
+RowsWithOuterMissingFromRegistry=0
+ObjectsWithNullOuter=19228
+ObjectsWithNonNullOuter=356333
+NonNullOuterResolvedToRegistry=356333
+NonNullOuterNotInRegistry=0
+MaxOuterChainDepth=19
+
+ROW STATUS COUNTS
+
+\-----------------
+
+NULL_ITEM=4030
+OK=375561
+
+NULL SLOTS BY CHUNK
+
+\-------------------
+
+chunk_1=102
+chunk_2=1037
+chunk_3=2891
+
+OBJECT CLASS COUNTS
+
+\-------------------
+
+   22361  Function
+   19229  Package
+   16892  WorldPartitionRuntimeLevelStreamingCell
+   16886  WorldPartitionRuntimeCellDataSpatialHash
+   16884  WorldPartitionLevelStreamingDynamic
+   15270  CanvasPanelSlot
+   15205  MovieSceneBuiltInEasingFunction
+   14667  Image
+   13235  SPAudioEventData
+   11253  OverlaySlot
+    8925  ScriptStruct
+    7676  Class
+    7548  SPAffixExpressionToken_GetOwner
+    6265  Texture2D
+    5842  WidgetParserEventProxy
+    4862  CanvasPanel
+    4630  Overlay
+    4246  BodySetup
+    4175  MovieSceneFloatSection
+    4161  MovieSceneFloatTrack
+    3846  NiagaraDataInterfaceCurve
+    3728  SPAffixAtomUnit_Condition
+    3728  SPAffixAtomUnit_Behavior
+    3712  NiagaraScript
+    3618  SPAffixAtom
+    3618  SPAffixAtomUnit_Trigger
+    3562  MaterialInstanceConstant
+    3330  StaticMeshComponent
+    3232  Enum
+    3067  WidgetTree
+    2511  SPLERuntimeCell
+    2511  SPLERuntimeCellData
+    2487  UserWidgetRunTimeDataExtension
+    2487  WidgetJsonAnimationRuntimeExtension
+    2348  StaticMesh
+    2120  NiagaraComponent
+    1944  SizeBox
+    1940  SizeBoxSlot
+    1891  SPAffixExpressionToken_AND
+    1865  SceneComponent
+    1843  HorizontalBoxSlot
+    1632  MovieScene2DTransformTrack
+    1631  MovieScene2DTransformSection
+    1529  CurveVector
+    1497  SplineMeshComponent
+    1340  SPAffixExpressionAction_AddBuff
+    1238  SPAffixExpressionToken_GetBlackboardValue
+    1224  SPAffixExpressionAction_Once
+    1218  NiagaraEmitter
+    1155  MovieScene
+    1144  WidgetAnimation
+    1133  AkAudioEvent
+    1117  SPAffixExpressionToken_Equal
+    1091  MaterialInstanceDynamic
+    1075  SPRichTextBlock
+    1047  SPAffixExpressionToken_GetTarget
+    1040  WidgetSwitcherSlot
+    1021  InstancedStaticMeshComponent
+    1020  WidgetAudioPlayerDataExtension
+
+REPORT_PATH=/tmp/SilverPalace_UObject_Outer_Analysis_20261220.txt
+REPORT_BYTES=2098649
+
+Cloning into '/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/tmp.AmEkRhp8K4/neznay'...
+remote: Enumerating objects: 255, done.
+remote: Counting objects: 100% (255/255), done.
+remote: Compressing objects: 100% (192/192), done.
+remote: Total 255 (delta 77), reused 209 (delta 63), pack-reused 0 (from 0)
+Receiving objects: 100% (255/255), 80.27 MiB | 4.76 MiB/s, done.
+Resolving deltas: 100% (77/77), done.
+
+[main 29d254c] Add Silver Palace UObject Outer hierarchy analysis
+ 1 file changed, 11854 insertions(+)
+ create mode 100644 archive/reports/probes/SilverPalace_UObject_Outer_Analysis_20261220.txt
+
+Enumerating objects: 10, done.
+Counting objects: 100% (10/10), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (6/6), done.
+Writing objects: 100% (6/6), 250.62 KiB | 8.35 MiB/s, done.
+Total 6 (delta 3), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (3/3), completed with 3 local objects.
+To https://github.com/skirkzhdimenya-source/neznay.git
+   f582ed6..29d254c  HEAD -> main
+
+ANALYSIS_UPLOAD_STATUS=SUCCESS
+COMMIT=29d254c59363b997342c584e8c96caf69f213341
+REPORT_SIZE=2098649
+REPORT_SHA256=40ade924ec45137b28eeca7b39d32753fe3e61cc8f3ec06c4d5a83ab6cb70bff
+
+denisrazuvaev@MacBook-Pro neznay %
