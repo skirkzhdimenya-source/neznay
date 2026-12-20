@@ -121,6 +121,25 @@ GitHub tracking issue: https://github.com/skirkzhdimenya-source/neznay/issues/1
 - Статус: исторические source/report материалы уже прочитаны из репозитория; локальный файл пользователя в этом ходе не открывался и его текущая доступность не проверялась.
 
 ### CP1 — CoreAddressSpace reader (первый реальный этап)
+
+
+#### CP1 implementation created — not yet executed (2026-12-20)
+
+- Added `archive/source/tools/core_sdk_explorer/core_address_space_probe.py`.
+- Git blob: `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`.
+- Standalone Python 3 script; default input `~/sp.multikey.core`; output `/tmp/SilverPalace_Core_AddressSpace_Probe.txt`.
+- Opens the core with `os.open(O_RDONLY)` and `mmap.ACCESS_READ`; it does not attach to the game, create a dump, or write to the core.
+- Parses the core's ARM64 `MH_CORE` header and every `LC_SEGMENT_64`, including segments with no file-backed bytes.
+- Validates `filesize <= vmsize`, file offset bounds, load-command bounds, and VM arithmetic.
+- Builds sorted VM and file-backed interval indexes with bisect + prefix maximum end. Overlaps are detected; any read in an ambiguous VA range returns `AMBIGUOUS`. VA inside vmsize but outside filesize returns `NOT_FILE_BACKED`; uncovered VA returns `UNMAPPED`. No zero-fill is fabricated.
+- Report includes all union gaps, all detected overlap ranges (with the overlapping segment pair), and vmsize-only tails.
+- Performs 0x28-byte mapping-control reads for the four archived SPMapStatus objects at `0x7849BA590`, `0x786B23850`, `0x7692CD190`, and `0x788B10B50`; validates VTable, ObjectFlags, InternalIndex, ClassPrivate and the first raw FName word against the archived 2026-12-19 candidate-verification report.
+- For each sample, performs read-only 8-byte target reads at its ClassPrivate and vtable pointers, and checks parity against a guarded version of the previous linear reader on uniquely mapped ranges.
+- Adds negative/unavailable-range and, where a safe unambiguous test range exists, vmsize-only and adjacent-segment boundary tests.
+- This is a CP1 mapping probe only. It does not read or interpret FNamePool, GUObjectArray, or reflection structures.
+- **Execution status: NOT RUN.** The assistant has not accessed the user's Mac file. Do not claim CP1 passed until the user runs this exact source and supplies the report.
+- Static syntax validation is still pending at the time this worklog entry is written.
+
 - Создать новый source namespace: archive/source/tools/core_sdk_explorer/.
 - Написать read-only mapping probe; предпочтительный первый source: core_address_space_probe.py.
 - Переиспользовать формат/проверки текущего Mach-O parser, но не копировать слепо все старые функции.
@@ -161,8 +180,8 @@ GitHub tracking issue: https://github.com/skirkzhdimenya-source/neznay/issues/1
 
 ## Текущая позиция и следующий шаг
 
-- Цель только что заведена. Код для Core SDK Explorer ещё не создавался; CP1 probe ещё не существует и не запускался.
+- Цель заведена. CP1 source создан в `archive/source/tools/core_sdk_explorer/core_address_space_probe.py` (blob `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`), но ещё не запускался на Mac пользователя.
 - Существующий ProbeCoreMapStatus.py и два core reports — отправная точка; не перезапускать прежние сканы без причины.
-- Первый следующий task: реализовать CP1 mapping probe на базе проверенного parser опыта; затем проверить его на существующем core. Не пытаться сразу извлечь FNamePool в том же скрипте.
+- Первый следующий task: проверить синтаксис CP1 source, затем пользователь запускает его на существующем core и присылает отчёт. Разобрать ошибки/расхождения и довести CP1 до COMPLETE. Не пытаться извлекать FNamePool в том же скрипте.
 - Все новые исходники класть в archive/source/tools/core_sdk_explorer/, все результаты пользователя — в archive/reports/probes/, этот continuity log обновлять после каждой стадии/результата.
 - Сессии соблюдать по REPOSITORY_RULES.md: максимум 20 минут на один рабочий цикл, давать короткий статус между существенными действиями.
