@@ -2857,3 +2857,40 @@ With Silver Palace open in PlayCover, run the one-command launcher documented in
 - Collect current `/tmp/sp_live_position.json`, all `SilverPalaceClient` / `sp_live_position_reader` / `SilverPalaceHUD` PIDs and command lines, and local Swift/HUD/reader hashes in one read-only command.
 - Capture the HUD screenshot at the same time so its displayed raw X/Y/Z, selected image filename/pixel dimensions, marker position, and zoom/pan state can be compared with the JSON sample.
 - Classify first: wrong PID/raw XYZ or stale session => fix reader lifecycle only; correct/current raw XYZ but wrong marker => calibrate image extent/origin/axis against the actual selected PNG. Do not edit projection constants, reader offsets, or marker geometry before this split is established.
+
+
+## 94. Runtime diagnostic: source identity and live reader confirmed; image alignment remains open — 2026-12-20
+
+### User report preserved verbatim
+- Raw diagnostic: `archive/reports/probes/SilverPalaceHUD_Runtime_Diagnostic_20261220_055028.txt`.
+- Blob: `8699e2a577769f4ffbe2b474080d87c27091b937`; report includes local source/binary hashes, installed helper metadata, process list, JSON sample, and full reader log output.
+
+### Exact local source identity verified
+The SHA-256 values below were recomputed from the checked-in source file contents and exactly match the user's local hashes:
+- Swift `SilverPalaceHUD.swift`: `aa4f72de9e2dd3e6d43efef4697305428ec424d87b1d5b3b48f8eaf30a05db0c` (Git blob `fc43728c75c43c17727bf1044ee57a604ebe4d57`).
+- C `sp_live_position_reader.c`: `6b755660cd25b4b8dcfa77e4812a3084af9cfd8cb62b8ad82d0f2068f19095d3` (Git blob `f07eea9392ed73dfcc9f6ea7f48e6e878a60f4d7`).
+- Launcher `run_live_map_hud.sh`: `7648b062ab37c6241e17f7074c561215afae50888b228aab9978dc975162d1d2` (Git blob `fa40ec3419e3d0d6c0701c5657566bfb5ff6fdac`).
+- Local compiled executable hashes are recorded in the raw report; the installed root-owned reader executable hash was not included, so byte-for-byte identity of the installed binary is not yet independently checked.
+
+### Live reader/session evidence
+- At capture time one reader process was listed: PID 26208, command `/Library/PrivilegedHelperTools/SilverPalaceHUD/sp_live_position_reader 48695 /tmp/sp_live_position.json`.
+- Target PID 48695 was the running PlayCover `SilverPalaceClient` process. JSON `pid=48695` matches it.
+- JSON reported `status=ok`, `sequence=29`, timestamp 2026-12-20 05:50:28 +0100, and X/Y/Z=(132148.800478393, 31306.885207434, 32429.001096098), yaw=9.693417810.
+- Reader log confirms task-port acquisition, main-image header `0x1000C4000`, __TEXT vmaddr `0x100000000`, runtime slide `0xC4000`, and derived GameEngine slot `0x10D63F620`.
+- Therefore this capture does not support a wrong/stale target PID or a failed reader session as the cause. It does not independently prove that the selected first WorldContext/LocalPlayer/Pawn is the avatar intended by the user; raw in-game position correlation remains a separate check.
+- Multiple “Reader stopped” and startup blocks in the log are historical log content; only one active reader appears in the process list at the capture time. Do not infer multiple concurrent readers from these log lines.
+
+### Position calculated in the existing static map-origin space
+Applying the exact current Swift constants/formula to the JSON sample:
+- `mapPixelX = 5120 + (X - 95852.1902) / 39.0625 = 6049.193223`.
+- `mapPixelY = 4096 + (Y - 75424.9497) / 39.0625 = 2966.577549`.
+- Normalized location = `(0.590741526, 0.362131048)`, approximately 59.07% across and 36.21% down a 10240×8192 atlas.
+This is only the coordinate produced in the static atlas domain; it is not proof of correct registration to the selected PNG.
+
+### Remaining evidence gap
+- The pasted diagnostic contains no selected map-image pathname, pixel dimensions, image hash, or visual screenshot. The current reader/PID/source path is substantially validated; the unresolved branch is map image identity/extent/origin/orientation and/or whether the returned RootComponent position matches the in-game avatar.
+- Next request should be narrowly scoped: discover the exact persisted `SilverPalaceHUD.MapImagePath` preference, then capture that image's dimensions/SHA-256 and obtain the HUD plus in-game BigMap view at the same player position. No image extraction should be repeated and no projection constants, reader offsets, or marker artwork should be changed yet.
+
+### Repository state before this update
+- `main` before worklog append: `43ce2f6f5240e87a3876132431d11190f948b17d`.
+- Repository rules reread from `archive/docs/REPOSITORY_RULES.md` before saving; raw user diagnostic is present and read back at the exact blob above.
