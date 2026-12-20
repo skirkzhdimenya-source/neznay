@@ -2754,3 +2754,37 @@ With Silver Palace open in PlayCover, run the one-command launcher documented in
 - Source-level checks are required for exact true-position drawing, separate edge arrow, 60×48 aspect, corrected angle, radius asset loading, and launcher argument staging.
 - Do not claim a macOS Swift build or visual runtime test. Neither has been performed here.
 - After the user runs the one-command launcher, compare the true player marker to the map location at 1:1 first, then verify the edge arrow after panning/zooming past the 80% rectangle.
+
+
+## 90. Second HUD runtime failure: BaseColor square and map alignment still unverified — 2026-12-20
+
+### Latest user feedback preserved
+- Exact feedback is archived at `archive/reports/probes/SilverPalaceHUD_Square_Arrow_And_Position_Still_Wrong_Feedback_20261220.txt`.
+- Report commit: `5f4da5b6d31e20b79a516e6ee44c8c6b0247bc8b`.
+- The user confirms that after the attempted correction the off-screen arrow is rendered with a square/background and the player's displayed map position is still wrong. The implementation therefore does not meet the acceptance criteria.
+
+### Confirmed arrow-rendering mistake
+- The exact off-screen arrow is rendered in-game by `Img_Track_Arrow` using material instance `M_UIFX_BigMap_6`, not by drawing a standalone PNG.
+- The material instance's confirmed inputs include `BaseColorTexture=Img_BigMap_Arrow_1`, `DistortionTexture=T_FX_Mask_707`, and `DissolveTexture=T_UIFX_Noise_003`; it is translucent/unlit and has additional UV/distortion/dissolve parameters.
+- Current Swift source decodes `Img_BigMap_Arrow_1.png` directly into an `NSImage` and draws the BaseColor texture without evaluating the material's opacity/distortion/dissolve graph. This is not equivalent to the game's material output and explains why a rectangular texture canvas can become visible.
+- Do not add more angle/size corrections to this raw BaseColor path. First reproduce/export the material's final RGBA result, including its opacity mask, or do not draw this texture as a finished arrow.
+- The original widget also uses brush 60×48, RenderTransform scale=(1,5), Angle=180°, and local Top=70 offset. These are separate from the material output; the current Swift implementation does not reproduce the material shader.
+
+### Confirmed player-circle/marker distinction
+- The central player marker is the `point` image using `img_map_arrow`, with a 135×135 UMG brush inside a fixed 135×135 center panel.
+- The separate 125×125 `Radius` image uses `img_map_zhishi` but lives under `View`, which is serialized as `Collapsed` in the initial widget state.
+- Therefore `img_map_zhishi` is not proven to be the always-visible circle the user expects. Do not claim that forcing this collapsed branch visible reproduces the original widget. Re-check the user's intended circle against the actual central marker layers before adding another substitute.
+- Current Swift still draws the central `img_map_arrow` texture at a fixed ~23-point marker size rather than deriving the 135×135 UMG brush size from the actual pointer/widget coordinate space.
+
+### Confirmed map-position calibration gap
+- Swift still hardcodes the static snapshot values `MapImageOriginSize=10240×8192`, `MapCenter=(95852.1902,75424.9497)`, and `PixelSizeRate=39.0625`, then normalizes that atlas coordinate directly over whatever image path the user selected.
+- The existing core report establishes those values for high-confidence configured MapType 1/2 objects in the captured 2026-12-18 snapshot. It does not establish that the user's selected assembled PNG has the same full extent, origin, orientation, or crop.
+- Worklog §20 explicitly left this as an open gate: the prior Lua trace described an apparent assembled-image grid discrepancy (6×4 versus C_MapTable TileRowNum=8 and TileColNum=10). The later statement that the user obtained the complete image does not by itself prove a one-to-one 10240×8192 atlas mapping.
+- The current README's aspect-ratio check is insufficient: equal aspect ratios do not prove equal geographic extents or matching origin.
+- Consequently, no marker-location correction has been proven. Do not alter the C reader or shift map coordinates by guesswork. First establish the selected image's actual pixel dimensions and geographic/atlas extent against the runtime origin, or obtain enough confirmed tile/map-origin metadata to derive the crop/scale/translation.
+- The C reader still reads RootComponent XYZ from the existing first WorldContext/first LocalPlayer chain at RootComponent+0x210. Its source is unchanged. The user's report alone does not distinguish an incorrect raw XYZ sample from a correctly read XYZ projected onto the wrong image; do not claim either cause is confirmed without comparing the JSON sample and game/map coordinates.
+
+### Current change boundary and next step
+- No Swift, C reader, Lua, or game asset was modified in response to this second failure.
+- Before a new HUD code change: inspect the saved material instance trace and parent material/shader evidence; inspect the actual local map image's existing provenance/assembly metadata without repeating image extraction; then implement only what those sources prove.
+- Validate the marker at 1:1 with a known in-game world position and a matching atlas point before re-enabling or presenting the off-screen arrow as complete.
