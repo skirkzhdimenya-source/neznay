@@ -2894,3 +2894,42 @@ This is only the coordinate produced in the static atlas domain; it is not proof
 ### Repository state before this update
 - `main` before worklog append: `43ce2f6f5240e87a3876132431d11190f948b17d`.
 - Repository rules reread from `archive/docs/REPOSITORY_RULES.md` before saving; raw user diagnostic is present and read back at the exact blob above.
+
+
+## 95. Selected map image is a 6×4 tile-sized candidate, not the full runtime atlas — 2026-12-20
+
+### User result preserved verbatim
+- Raw metadata output: `archive/reports/probes/SilverPalaceHUD_Selected_Map_Image_Metadata_20261220.txt`.
+- Blob: `0e43aa88e4033629fb57eb0a7d70dac408e20118`.
+- User explicitly declined screenshots; do not ask for HUD/in-game screenshots again. Continue from terminal metadata and existing asset/config evidence.
+
+### Confirmed selected image metadata
+- Persisted preference file: `~/Library/Preferences/SilverPalaceHUD.plist`.
+- Selected image: `~/Desktop/SP_WP_map_candidate_6x4.png`.
+- File exists; dimensions 4608×3072; SHA-256 `e1a55dafbb53ed7bb2fc146335f23ab8009c69307464a24d56d10e4caed8f14d`.
+- Aspect ratio = 1.5. Runtime map origin is 10240×8192 (ratio 1.25). The selected PNG is 20% wider by aspect ratio and cannot be a uniform resize of the full runtime map-origin image.
+- Dimensions are exactly 6×4 cells of 768×768. Prior `RESEARCH.md` and asset-inventory evidence records exactly 24 non-mask `SP_WP_*` textures, IDs `1000–1005`, `1020–1025`, `1040–1045`, and `1060–1065`, each 768×768. This makes a 6×4 composition from those 24 assets a strong explanation of the filename/dimensions, but the selected PNG itself was not available for pixel-level identity verification.
+
+### Coordinate calculation against the current sample
+Using the 05:50:28 reader sample from §94 and the current Swift formula:
+- Runtime atlas pixel = (6049.193223, 2966.577549) in 10240×8192.
+- Normalized = (0.590741526, 0.362131048).
+- Current Swift's naive draw on the selected 4608×3072 image would therefore be at approximately (2722.136950, 1112.466581) image pixels, because it maps the normalized full-atlas coordinate across the entire selected bitmap.
+- This is not a calibrated location. If the selected bitmap is a cropped/subset tile collection, its correct pixel coordinate requires the subset's tile origin/indices and world-space mapping.
+- If, only hypothetically, each 768px tile is at the same 39.0625 world-units-per-pixel scale, the selected image spans 180000×120000 world units; this inference is not yet established because tile metadata and the active map config have not been decoded.
+
+### Existing evidence connection
+- `archive/docs/RESEARCH.md` sections 10.3 and 10.4 record 24 non-mask `SP_WP_*` textures at 768×768 and their four six-item ID groups.
+- The TableData probe report records already-extracted local files:
+  - `~/SilverPalaceMapInventory/map_image_probe/map_ui_parameter_trace_20261219_122601/TableData/SilverPalace_Content_TableData_Binary_Client_c_maptable.data` (2419 bytes).
+  - `~/SilverPalaceMapInventory/map_image_probe/map_ui_parameter_trace_20261219_122601/TableData/SilverPalace_Content_TableData_Binary_Client_c_maptile_sp.data` (1736 bytes).
+- Native/core map origin and world geometry are known, but the active MapCfgID / MapImagePath / tile subset layout has not yet been joined to this selected 6×4 candidate.
+
+### Implementation conclusion
+- Current Swift still draws a marker even when it detects the selected image aspect mismatch; the mismatch currently only changes the informational label. A marker rendered on this file must be treated as uncalibrated. README was updated to make this explicit (blob `0554cf01b36a83fbd60feaa73efb57fd48d06caf`).
+- Do not change reader offsets, world-center constants, or replace map dimensions with 4608×3072. Do not stretch/crop the bitmap or invent a tile origin.
+- Next useful data is the already-exported C_MapTable + C_MapTile_SP records, not another screenshot or image extraction. Decode their TileRowNum, TileColNum, TileSize, TileSheetName, tile indices/coordinates, and map config IDs; then match the 6×4 image composition to exact grid cells and derive the crop/world origin.
+
+### Repository state before worklog append
+- `main`: `8a2363faa0d0ad860e43bd857809b24770b8e3d1`.
+- Repository rules reread from `archive/docs/REPOSITORY_RULES.md`; relevant worklog reread before this update.
