@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 import collections
-import gzip
 import hashlib
-import json
 import mmap
 import os
 import struct
@@ -336,8 +334,6 @@ def scan_child_properties(space, objects, groups, blocks, current_block, current
     name_cache = {}
     candidate_records = collections.defaultdict(list)
     summary = collections.defaultdict(collections.Counter)
-    fieldclass_samples = collections.defaultdict(list)
-    sample_heads = collections.defaultdict(list)
 
     for category in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION"):
         for node in groups[category]:
@@ -354,14 +350,12 @@ def scan_child_properties(space, objects, groups, blocks, current_block, current
                 continue
 
             candidate_records[category].append((node, head))
-            if len(sample_heads[category]) < MAX_EXAMPLES_PER_CATEGORY:
-                sample_heads[category].append((node, head))
 
     REPORT.extend(["", "CHILDPROPERTIES POINTER +0x50"])
     for category in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION"):
         REPORT.append(f"CHILDPROPERTIES category={category} {dict(summary[category])}")
 
-    REPORT.extend(["", "FIELDFIELD HEADER LAYOUT CANDIDATES"])
+    REPORT.extend(["", "FFIELD HEADER LAYOUT CANDIDATES"])
     REPORT.append("Layout_A_UE5_3_PLUS: vptr=+0x00 class=+0x08 owner=+0x10 next=+0x18 name=+0x20 flags=+0x28")
     REPORT.append("Layout_B_PRE_UE5_3: vptr=+0x00 class=+0x08 owner=+0x10 tag=+0x18 next=+0x20 name=+0x28 flags=+0x30")
 
@@ -421,8 +415,6 @@ def scan_child_properties(space, objects, groups, blocks, current_block, current
 
             if class_status == "FILE_BACKED":
                 all_fieldclass_pointers[class_private] += 1
-                if len(fieldclass_samples[category]) < MAX_EXAMPLES_PER_CATEGORY:
-                    fieldclass_samples[category].append((node, head, class_private))
 
             if sample_emitted[category] < MAX_EXAMPLES_PER_CATEGORY:
                 sample_emitted[category] += 1
@@ -444,8 +436,7 @@ def scan_child_properties(space, objects, groups, blocks, current_block, current
     for category in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION"):
         REPORT.append(f"FFIELD_LAYOUT_COUNTS category={category} {dict(layout_counts[category])}")
 
-    REPORT.extend(["", "FIELDFIELDCLASS DESCRIPTOR NAME CANDIDATES"])
-    descriptor_cache = {}
+    REPORT.extend(["", "FFIELDCLASS DESCRIPTOR NAME CANDIDATES"])
     for class_pointer, occurrences in all_fieldclass_pointers.most_common(24):
         raw, rr = read_exact(space, class_pointer, 0x40)
         if raw is None:
@@ -463,13 +454,12 @@ def scan_child_properties(space, objects, groups, blocks, current_block, current
                 candidates.append((offset, entry_id, label))
                 fieldclass_name_counts[offset][label] += occurrences
 
-        descriptor_cache[class_pointer] = raw
         REPORT.append(
             f"FFIELDCLASS pointer=0x{class_pointer:X} occurrences={occurrences} "
             f"name_candidates={candidates!r} raw={raw.hex()}"
         )
 
-    REPORT.extend(["", "FIELDFIELD NEXT CHAIN SAMPLES"])
+    REPORT.extend(["", "FFIELD NEXT CHAIN SAMPLES"])
     chain_totals = collections.defaultdict(collections.Counter)
     for category in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION"):
         chosen = []
