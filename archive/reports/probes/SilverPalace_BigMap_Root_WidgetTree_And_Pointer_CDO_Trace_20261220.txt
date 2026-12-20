@@ -353,7 +353,7 @@ find "$OUT" -maxdepth 1 -type f \( \
       "Name": "Txt_Floor",
       "Flags": "RF_Public | RF_LoadCompleted",
       "ElementSize": 8,
-      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | Transient | RepSkip",
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
       "PropertyClass": {
         "ObjectName": "Class'SPRichTextBlock'",
         "ObjectPath": "/Script/SPGameFramework"
