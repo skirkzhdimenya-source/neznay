@@ -1950,3 +1950,79 @@ Then run Python compilation for all five, \`ffield_full_chain_validation_probe.p
 \`/tmp/SilverPalace_FField_Full_Chain_Validation_<tag>.txt\`.
 
 Archive the user's full report and a separately labelled normalized terminal receipt under \`archive/reports/probes/\`; then append the observed counts, exceptions, and status to this worklog. Do not recapture or replace \`~/sp.multikey.core\` or regenerate the registry dataset.
+
+
+## CP15 user-run results — FField layout A strongly confirmed; shared-owner exceptions isolated (2026-12-20)
+
+### Run and archived evidence
+
+- User ran CP15 from immutable source snapshot \`4473c89422e52eaa0e2eda2469b7a13e20c71c8c\`.
+- Python compilation passed; all self-tests passed, including Owner low-bit tagging and masked-pointer normalization.
+- Full user report: \`archive/reports/probes/SilverPalace_FField_Full_Chain_Validation_20261220_122450.txt\`.
+  - User-reported SHA-256: \`c502c6a88a7080230b431ecb3561de5880f14f5921a6b19f5151c674bea2ff16\`.
+  - Git blob: \`76c2ba7a9f849aea21cb3e86c488468c83f29d2f\`.
+  - Size: 32,856 bytes.
+- User terminal log: \`archive/reports/probes/SilverPalace_FField_Full_Chain_Validation_Terminal_20261220_122450.txt\`.
+  - User-reported SHA-256: \`4d4d96ddf4f5a199077bb628ec7d73d81398a95fa8ff43863b80f73eefee2121\`.
+  - Git blob: \`0eedd5e2a51349ae64fac666dd6616ddf2c5ccb2\`.
+- User's upload commit: \`3caabdb2956c766a99510d37e6fac04a9364c3f2\`. Both files were read back by the user's terminal workflow.
+- Probe status \`COMPLETE\`, exit status 0. Core read-only: 359,171 requests / 359,171 successes / zero failures; 11,934,875 bytes; no capture, process attach, live read, game write or IDA mutation.
+- The terminal printed \`exit: too many arguments\` after the successful archival/tree block. The same terminal output explicitly reported \`PROBE_EXIT_STATUS=0\`, \`REPORT_READBACK=VERIFIED\`, \`TERMINAL_READBACK=VERIFIED\`, \`TREE_TRUNCATED=NO\`, 275 tree entries and \`J_TXT_UNCHANGED=YES\`; the trailing shell diagnostic is after those successful checks.
+
+### Directly observed FField layout evidence
+
+- CP15 traversed all 32,780 file-backed candidate ChildProperties heads and read 132,414 candidate field nodes.
+- Every visited node had a file-backed vtable candidate, file-backed FFieldClass pointer, decodable FFieldClass name, and a 32-bit flags word.
+- Field FName decoded for 132,413 / 132,414 nodes. One UClass candidate node produced \`BLOCK_OUT_OF_RANGE\`.
+- FieldClass descriptors decoded across 32 distinct descriptor pointers. Histograms contain plausible Unreal property classes, including ObjectProperty, StructProperty, BoolProperty, FloatProperty, ArrayProperty, IntProperty, EnumProperty, MapProperty, MulticastInlineDelegateProperty, NameProperty, StrProperty and others.
+- All 32,780 chains were traversable without cycles or read errors. 32,779 terminate at NULL. One UClass candidate chain is not a valid complete FField chain; inspect it separately below. Thus do not state that all 32,780 chains are fully NULL-terminated.
+- The alternative pre-5.3 offset arrangement remains strongly disfavored by CP14 raw bytes; CP15's direct chain evidence reinforces candidate A:
+  - vtable \`+0x00\`;
+  - FFieldClass \`+0x08\`;
+  - tagged Owner/FFieldVariant \`+0x10\`;
+  - Next \`+0x18\`;
+  - FName pair \`+0x20\`;
+  - flags \`+0x28\`.
+- Low-bit Owner tag:
+  - UCLASS: 39,102 / 39,103 nodes have tag 1 and normalized Owner equal to the source object.
+  - USCRIPTSTRUCT: 40,115 / 40,115.
+  - UFUNCTION: tag 1 on 53,196 / 53,196, but normalized Owner matches that particular source function on 53,057 / 53,196.
+  - Total masked Owner matches: 132,274 / 132,414. There are 140 mismatching nodes: one UClass candidate node and 139 UFunction nodes. Keep these exceptions explicit.
+- Chain-level source-owner matches:
+  - UCLASS 5,454 / 5,455;
+  - USCRIPTSTRUCT 7,392 / 7,392;
+  - UFUNCTION 19,880 / 19,933.
+- Report totals \`DUPLICATE_HEADS={'UFUNCTION': 53}\`. This is numerically equal to the 53 UFunction chains whose Owner is not that chain's source. It strongly suggests shared/reused ChildProperties heads or a systematic Owner alias, but the report does not yet include a per-head mapping that proves the relationship. Do not silently normalize these mismatches as valid.
+- One CP15 reporting-counter bug: the code increments \`HEAD_FILE_BACKED\` once through the generic \`HEAD_<status>\` key and a second time explicitly, so the HEADS summary shows 10,910 / 14,784 / 39,866 rather than the actual 5,455 / 7,392 / 19,933 unique file-backed heads. The per-chain \`CHAINS\` counts and total 32,780 are the correct unique-head counts. CP16 should fix the duplicate increment or clearly emit corrected counts.
+- \`ChildPropertiesOffsetValidated=NO\`, \`FFieldLayoutValidated=NO\`, and \`FPropertyLayoutValidated=NO\` remain conservative in the raw report. The global validation gate remains closed until owner/head exceptions are classified.
+
+### Project-specific anchor — SPMapStatus
+
+- Source UClass: \`0x78B5A6C10\`; head: \`0x78922C290\`.
+- First field \`MapType\`; complete NULL-terminated chain of 15 fields:
+  \`MapType\`, \`ScaleMin\`, \`ScaleMax\`, \`Alpha\`, \`Offset\`, \`MapImageOriginSize\`, \`MapCenterPosInWorld\`, \`PixelSizeRate\`, \`ScaleValue\`, \`MaxOffset\`, \`MinOffset\`, \`MapWidgetSize\`, \`MapSizeInWorld\`, \`DuctMapPosList\`, \`DuctMapDirList\`.
+- All 15 names and their FieldClass classifications decode; every field's tagged/masked Owner equals the SPMapStatus UClass. This is a strong project-specific confirmation that the +0x50 list is the relevant ChildProperties chain.
+
+### Two exception families requiring CP16
+
+1. **One UClass false candidate.**
+   - Source name \`Default__EnvQueryGenerator_ActorsOfClass\`, source VA \`0x788A1AC10\`.
+   - Its +0x50 candidate head is \`0x78CE62C10\), which is the known \`Actor\` UClass UObject address, not a separately allocated FField node.
+   - CP15 therefore read an UObject header as if it were an FField header: Owner tag is zero, normalized Owner is \`0x78C3EA410\), one FName decode is out of range, and the chain does not terminate correctly.
+   - Likely a source-group classification false positive (e.g. a Default__ object included in the UCLASS group), but inspect its registry class metadata, Outer, and the head object's registry row before confirming. Exclude only after the classification rule is evidenced; do not edit the historical report.
+2. **53 UFunction source-owner mismatches.**
+   - All 53 chains have tag 1, all nodes have readable vtable/ClassPrivate/descriptor/name/flags, and the chains terminate cleanly at NULL.
+   - 139 nodes normalize to other registry UObject addresses rather than their per-source UFunction VA.
+   - The report counted 53 duplicate UFunction head references. This exact numerical match is a lead, not yet proof that those 53 chains are shared with the object identified by Owner.
+   - CP16 should build \`head VA -> every source record\` mapping; for every repeated head report all source names/VAs/class types/Outers and compare the normalized Owner with every source VA in that same group. Resolve every normalized Owner through the committed registry and print owner name/class type/Outer, plus its class object's name.
+   - Also report whether each discrepant head itself resolves to a UObject registry entry. Distinguish shared-head aliasing from an invalid field list.
+
+### Next step — CP16 focused owner/head ownership audit
+
+- Reuse the same existing core and committed registry, read-only. No new capture, attach, live read, game write, IDA mutation or registry re-export.
+- Audit UCLASS selection for Default__ names and classify the exceptional source via its registry \`class_type\`, class object, and Outer.
+- Build a complete source/head reverse index for all three categories; emit every duplicate head group and the first-node tagged/masked Owner.
+- Resolve all 53 UFunction mismatch Owner pointers against the registry; compare each Owner with the source set of its head group and the source Outer/class metadata.
+- Keep the 53 chains' well-formed FField bytes and NULL termination separate from the unresolved per-source Owner semantics.
+- Correct the duplicated \`HEAD_FILE_BACKED\` counter in the diagnostic output. Do not promote \`ChildPropertiesOffsetValidated\` / \`FFieldLayoutValidated\` until the one UClass false candidate and the shared UFunction Owner relationship are explicitly classified.
+- Keep \`FPropertyLayoutValidated=NO\`; the payload offsets of concrete property subclasses have not yet been mapped.
