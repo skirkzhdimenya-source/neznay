@@ -2599,3 +2599,38 @@ The `+0x38` analysis is only raw-bit correlation between linked and null fields.
 - Treat this as a high-confidence **structural correspondence hypothesis**, not a confirmed set of C++ member names. The aliasing and allocation-boundary caveats are unresolved.
 - Next: use the existing IDA database/native code to inspect the read/iteration sites for each candidate owner qword and each FProperty link slot. Confirm which offsets are loaded together, how each list is traversed, and whether the same pointer is intentionally reused for multiple lists. Use a small targeted probe only if IDA's native-use path identifies a specific missing sample. Do not repeat another broad qword scan first.
 - Once the four relationships are semantically confirmed, validate the remaining FProperty scalar members (+0x30/+0x38/+0x44 and owner +0x58/+0x5C), including the UnLua `PropertyCollector` exception. Keep `FPropertyLayoutValidated=NO` until these checks pass. Then proceed to UFunction parameter/flags/Func classification and the reproducible streaming Reflection/SDK exporter. Results remain scoped to core version 1.0.0.31; validate 1.0.0.33 independently.
+
+
+## CP23 — FProperty native-use IDA probe prepared (not run) (2026-12-20)
+
+### Source and immutable revision
+
+- Added `archive/source/tools/core_sdk_explorer/ffield_native_use_ida_probe.py`.
+- Optimized immutable source revision: `712c849602c57563966f508ac8a8e0b5eec476d9`; Git blob: `de29474adfcdd6dd0d1e036299b189c902484bf3`.
+- Source was read back from current `main`; Git blob matches the locally syntax-checked source. The scan stores only exact target-offset memory operands, formats disassembly lazily for selected windows, and caps retained pair examples to avoid unbounded sample memory growth.
+- The script is designed for the existing IDA Pro 9.4 ARM64 database with image base `0x100000000`. It refuses the scan if the image base differs.
+
+### Scope
+
+- Inspect exact ARM64 displacement memory operands for the known owner `ChildProperties` control candidate `+0x50` and owner-head candidates `+0x70/+0x78/+0x80/+0x88).
+- Inspect FField link candidates `+0x48/+0x50/+0x58/+0x60`.
+- Report read/write counts and number of functions touching each offset, plus the highest-scoring functions with exact references.
+- Compare owner-head loads to later FField-link loads when the owner load's destination register equals the later link-load base register within 16 decoded instructions. This is a candidate register-flow heuristic only: it does not track intervening register clobbers and is not semantic proof.
+- Report self-based FField-link loads where the destination register is also the memory base register; include bounded disassembly windows, exact EAs and existing reflection-related function names to aid manual review.
+- Exact displacement operands only. Register-index/phrase memory operands are not treated as exact offset evidence. The scan does not infer a C++ member name from offsets alone.
+- Full scan covers IDA's current defined function list and prints progress every 5,000 functions. Disassembly strings are produced only around selected matches, not for every decoded instruction.
+
+### Safety and execution status
+
+- Static IDA database inspection only. No process attachment, live-memory read, game write, byte patch, type change, IDB rename or comment change.
+- No historical rename manifest is applied; all persistent IDB naming state is preserved untouched.
+- Output path: `/tmp/SilverPalace_FProperty_Native_Use_IDA_<timestamp>.txt`; the report is printed and copied to the macOS clipboard.
+- **Execution status: PREPARED_NOT_RUN.** The assistant has not run the script inside the user's IDA database. No native-use finding is claimed yet.
+- `FPropertyLayoutValidated=NO` remains mandatory. Owner/link offsets remain unnamed candidates pending manual review of native disassembly and confirmation of complete data flow.
+
+### User run instruction / next step
+
+- Download this exact immutable source into `/tmp/ffield_native_use_ida_probe.py` using the pinned raw URL, then run that exact local file in the existing IDA database through **File → Script file…**. Do not execute it with the system Python; it imports IDA modules.
+- Review whether the code actually loads owner heads and walks FField link chains, whether pointers alias, and whether the same address participates in multiple semantic lists. Only after the native use and caller/callee context agree may a supported hypothesis be promoted or an incremental IDA rename be considered.
+- If the output is incomplete or a particular offset is missed because it uses register-index addressing, use a narrow follow-up trace around a specific identified function; do not start another broad core scan.
+- Keep results scoped to the existing core build 1.0.0.31. Do not assume the same offsets or code paths are valid for app build 1.0.0.33.
