@@ -129,7 +129,16 @@ QWORD cell=0x10B62EC58 value=0x1012DA0D4 name='nullsub_1460' string=''
   VALUE_XREF from=0x10B628178 function=<none> instruction=DCQ nullsub_1460
   VALUE_XREF from=0x10B62A3C8 function=<none> instruction=DCQ nullsub_1460
   VALUE_XREF from=0x10B62A728 function=<none> instruction=DCQ nullsub_1460
-  VALUE_XREF from=0x10B62BBDC
+  VALUE_XREF from=0x10B62A968 function=<none> instruction=DCQ nullsub_1460
+  VALUE_XREF from=0x10B62AC28 function=<none> instruction=DCQ nullsub_1460
+  VALUE_XREF from=0x10B62AE68 function=<none> instruction=DCQ nullsub_1460
+  VALUE_XREF from=0x10B62B188 function=<none> instruction=DCQ nullsub_1460
+  VALUE_XREF from=0x10B62B3C8 function=<none> instruction=DCQ nullsub_1460
+  VALUE_XREF from=0x10B62B648 function=<none> instruction=DCQ nullsub_1460
+  VALUE_XREF from=0x10B62B888 function=<none> instruction=DCQ nullsub_1460
+  VALUE_XREF from=0x10B62BBA8 function=<none> instruction=DCQ nullsub_1460
+  VALUE_XREF from=0x10B62BDC8 function=<none> instruction=DCQ nullsub_1460
+  VALUE_XREFS_TRUNCATED shown=12 total=87
 QWORD cell=0x10B62EC60 value=0x1012DA59C name='nullsub_1462' string=''
   VALUE_XREF from=0x101378D98 function=0x101378D68:sub_101378D68 instruction=B nullsub_1462
   VALUE_XREF from=0x10137B560 function=0x10137B4EC:sub_10137B4EC instruction=BL nullsub_1462
@@ -159,7 +168,10 @@ QWORD cell=0x10B62EC70 value=0x10129EE90 name='nullsub_1397' string=''
   VALUE_XREF from=0x10B62B1A0 function=<none> instruction=DCQ nullsub_1397
   VALUE_XREF from=0x10B62B3E0 function=<none> instruction=DCQ nullsub_1397
   VALUE_XREF from=0x10B62B660 function=<none> instruction=DCQ nullsub_1397
-  VALUE_XREF from=0x10B62BB A
+  VALUE_XREF from=0x10B62B8A0 function=<none> instruction=DCQ nullsub_1397
+  VALUE_XREF from=0x10B62BBA0 function=<none> instruction=DCQ nullsub_1397
+  VALUE_XREF from=0x10B62BDE0 function=<none> instruction=DCQ nullsub_1397
+  VALUE_XREFS_TRUNCATED shown=12 total=77
 QWORD cell=0x10B62EC78 value=0x10A8E8998 name='aFfieldAddcpppr' string='FField::AddCppProperty'
   CELL_XREF from=0x1012DA2B0 function=0x1012DA2A8:sub_1012DA2A8 instruction=ADRL X1, off_10B62EC78; "FField::AddCppProperty"
   VALUE_XREF from=0x10B62EC78 function=<none> instruction=DCQ aFfieldAddcpppr
@@ -170,7 +182,7 @@ QWORD cell=0x10B62EC90 value=0x10D213940 name='unk_10D213940' string=''
 QWORD cell=0x10B62EC98 value=0x10A8E89C6 name='aF_1589' string='F'
   CELL_XREF from=0x1012DABB8 function=0x1012DAB2C:sub_1012DAB2C instruction=ADRL X1, off_10B62EC98; "F"
   VALUE_XREF from=0x10B62EC98 function=<none> instruction=DCQ aF_1589
-QWORD cell=0x10B62ECA0 value=0x10A248543 name='aRuntimeCoreuob_22' string='./Runtime/CoreUObject/Private/UObject/FieldPath.cpp'
+QWORD cell=0x10B62ECA0 value=0x10A248543 name='aRuntimeCoreuob_22' target_string='./Runtime/CoreUObject/Private/UObject/FieldPath.cpp'
   VALUE_XREF from=0x10B62ECA0 function=<none> instruction=DCQ aRuntimeCoreuob_22
   VALUE_XREF from=0x10B62ECC0 function=<none> instruction=DCQ aRuntimeCoreuob_22
   VALUE_XREF from=0x10B62ECE0 function=<none> instruction=DCQ aRuntimeCoreuob_22
@@ -179,11 +191,22 @@ QWORD cell=0x10B62ECA8 value=0x6000000AA name='<unnamed>' string=''
 QWORD cell=0x10B62ECB0 value=0x10D213941 name='unk_10D213941' string=''
 QWORD cell=0x10B62ECB8 value=0x10A8E8A4A name='aN_649' string='N'
   CELL_XREF from=0x1012DB8AC function=0x1012DB590:sub_1012DB590 instruction=ADRL X1, off_10B62ECB8; "N"
-QWORD cell=0x10B62ECC0 value=0x10A248543 name='aRuntimeCoreuob_22' string='./Runtime/CoreUObject/Private/UObject/FieldPath.cpp'
+  VALUE_XREF from=0x10B62ECB8 function=<none> instruction=DCQ aN_649
+QWORD cell=0x10B62ECC0 value=0x10A248543 name='aRuntimeCoreuob_22' target_string='./Runtime/CoreUObject/Private/UObject/FieldPath.cpp'
+  VALUE_XREF from=0x10B62ECA0 function=<none> instruction=DCQ aRuntimeCoreuob_22
+  VALUE_XREF from=0x10B62ECC0 function=<none> instruction=DCQ aRuntimeCoreuob_22
+  VALUE_XREF from=0x10B62ECE0 function=<none> instruction=DCQ aRuntimeCoreuob_22
+  VALUE_XREF from=0x10B62ED00 function=<none> instruction=DCQ aRuntimeCoreuob_22
 QWORD cell=0x10B62ECC8 value=0x60000014E name='<unnamed>' string=''
 QWORD cell=0x10B62ECD0 value=0x10D213942 name='unk_10D213942' string=''
 QWORD cell=0x10B62ECD8 value=0x10A8E8AC0 name='aSerializedNull' string='Serialized null owner for property "%s'
-QWORD cell=0x10B62ECE0 value=0x10A248543 name='aRuntimeCoreuob_22' string='./Runtime/CoreUObject/Private/UObject/FieldPath.cpp'
+  CELL_XREF from=0x1012DB6CC function=0x1012DB590:sub_1012DB590 instruction=ADRL X1, off_10B62ECD8; "Serialized null owner for property \"%s"...
+  VALUE_XREF from=0x10B62ECD8 function=<none> instruction=DCQ aSerializedNull
+QWORD cell=0x10B62ECE0 value=0x10A248543 name='aRuntimeCoreuob_22' target_string='./Runtime/CoreUObject/Private/UObject/FieldPath.cpp'
+  VALUE_XREF from=0x10B62ECA0 function=<none> instruction=DCQ aRuntimeCoreuob_22
+  VALUE_XREF from=0x10B62ECC0 function=<none> instruction=DCQ aRuntimeCoreuob_22
+  VALUE_XREF from=0x10B62ECE0 function=<none> instruction=DCQ aRuntimeCoreuob_22
+  VALUE_XREF from=0x10B62ED00 function=<none> instruction=DCQ aRuntimeCoreuob_22
 QWORD cell=0x10B62ECE8 value=0x600000167 name='<unnamed>' string=''
 QWORD cell=0x10B62ECF0 value=0x10D213943 name='unk_10D213943' string=''
 QWORD cell=0x10B62ECF8 value=0x10A8E8B10 name='aFailedToResolv_2' string='Failed to resolve property owner from Path "%s"'
