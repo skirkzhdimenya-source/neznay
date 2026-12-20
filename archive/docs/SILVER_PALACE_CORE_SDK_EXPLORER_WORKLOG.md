@@ -2392,3 +2392,45 @@ Every non-null candidate link target at each slot was file-backed, a known Child
 - Output: `/tmp/SilverPalace_FProperty_Inheritance_Link_Validation_<tag>.txt`; use a fresh `SP_REPORT_TAG`.
 - Self-tests cover same-owner, ancestor, descendant, common-ancestor branch and separate-root classification, plus the inherited graph cycle helper.
 - Keep `FPropertyLayoutValidated=NO`. CP20 is prepared only; it is not evidence until the user compiles, self-tests and runs it against the existing core.
+
+
+## CP20 user-run results — cross-owner property links resolve to SuperStruct ancestors (2026-12-20)
+
+### Execution and archived evidence
+
+- User ran CP20 from immutable source revision `9c17a479345ec5dc9c2b3a0c1cfc0de3bedc48ad`. Source hashes verified, all eight Python files compiled (`COMPILE_STATUS=0`), and CP20/CP19/CP18/CP15/CP14 plus FName, Owner normalization, BaseChain, ChildProperties, registry and graph-cycle self-tests all passed.
+- Runtime report: `/tmp/SilverPalace_FProperty_Inheritance_Link_Validation_20261220_135340.txt`; reported size 46,644 bytes; user-reported SHA-256 `acdbd3a8891cf6d508cea1fddc6b7a0d380e987e737135aa7bb57428422d9ca7`.
+- Terminal log: `/tmp/SilverPalace_FProperty_Inheritance_Link_Validation_Terminal_20261220_135340.txt`; user-reported SHA-256 `a263285e2df2302ca29206f32ea392724bdad48f2bdc830de2e4cb16943666f3`. Both local readbacks were reported VERIFIED.
+- User-pasted terminal/report content is preserved in `archive/reports/probes/SilverPalace_FProperty_Inheritance_Link_Validation_Chat_Transcript_20261220_135340.txt`. It is explicitly a chat-preserved transcript, not byte-identical local /tmp files; original local sizes and checksums are recorded inside it.
+- Probe status `COMPLETE`, exit 0. Existing core and registry identity matched. All 40,673 selected UCLASS/USCRIPTSTRUCT/UFUNCTION objects passed reciprocal validation. The scan read 642,888/642,888 requests successfully, zero failures, 26,886,331 bytes; 132,274 distinct FFields. No core modification, capture, process attach, live read, game write or IDA mutation.
+
+### CP20 main finding — all cross-owner links target an ancestor owner
+
+For all four candidate link slots, every different-owner target is owned by a class/struct in the source property's actual SuperStruct ancestry. There were no descendant-owner links, sibling/common-branch links, unrelated-root links or unresolved SuperStruct chains. All owner chains terminated at ROOT (32,726/32,726). Each per-slot pointer graph had zero cycles.
+
+| Slot | Same owner | Target owner is ancestor | Ancestor distance counts | NULL | Cycles |
+|---|---:|---:|---|---:|---:|
+| +0x48 | 99,519 | 5,344 | 1: 4,505; 2: 697; 3: 140; 4: 2 | 27,411 | 0 |
+| +0x50 | 20,773 | 2,781 | 1: 1,802; 2: 863; 3: 113; 4: 3 | 108,720 | 0 |
+| +0x58 | 10,045 | 323 | 1: 230; 2: 82; 3: 5; 4: 6 | 121,906 | 0 |
+| +0x60 | 24,908 | 154 | 1: 103; 2: 27; 3: 10; 4: 6; 5: 5; 6: 3 | 107,212 | 0 |
+
+- This resolves the CP19 owner-different edges as inherited-property references, rather than unrelated cross-class pointers. Example: the BigMap child WidgetBlueprintGeneratedClasses point to base property `UserWidgetId` owned by `SPUserWidgetBase` at distance 1 through +0x48; their +0x50 references include `ColorAndOpacityDelegate` owned by `UserWidget` at distance 2. Blueprint actor subclasses point to ancestor-owned `UberGraphFrame` or `DefaultSceneRoot` properties through +0x58/+0x60.
+- The four offsets remain separate candidate link relations and still must not be assigned generic Unreal member names solely from inheritance behavior. The output shows each relation's target is in the ChildProperties set, and the CP20 examples confirm the targets are inherited fields. Distinguish their precise semantics and identify their exact names using ordering/usage and binary/IDA implementation evidence before promotion.
+
+### Owner size/alignment candidates
+
+CP20 broadened the +0x58/+0x5C test to every distinct property owner represented in the 132,274 fields, including UFunction owners:
+
+- 32,726 owners had readable raw +0x58 and +0x5C values.
+- Owner +0x58 was at least the maximum observed property `Offset_Internal candidate + ElementSize candidate` in 32,725/32,726; exactly equal to that maximum in 23,215; greater in 9,510; only one failed.
+- The sole failure remains `PropertyCollector` (/Script/UnLua): 30 fields, all 30 emitted names are `None`, all candidate offsets are zero, max candidate end 96, raw +0x58=1 and +0x5C=1. Its SuperStruct chain is only itself and ends at ROOT. All 30 property rows and addresses are preserved in the transcript. This suggests a special/unreflected or dynamically registered metadata case, but the reason is NOT yet established. Do not silently drop it.
+- Raw owner +0x5C is always a power of two in 32,726/32,726: value 1 for 18,651; 8 for 10,749; 16 for 1,703; 4 for 1,600; 2 for 23. Raw +0x58 is divisible by raw +0x5C in 32,245/32,726, otherwise 481. This supports investigating +0x5C as an alignment candidate, not treating it as PropertiesSize. No member name is promoted.
+- The two read/size candidates still remain provisional and `FPropertyLayoutValidated=NO`.
+
+### Next step
+
+- The cross-owner inheritance gate is now closed: all four link slots use ancestor-owner targets. Next, inspect the exact link ordering and native use sites to distinguish the four property-link semantics; do not make offset-to-member-name assignments by generic UE layout analogy alone.
+- Investigate `PropertyCollector` separately. Its 30 unnamed fields at offset zero and owner raw +0x58/+0x5C both equal 1 make it a special case, not evidence that the general offset/size candidates are wrong. Inspect UnLua registration/metadata path or compare neighboring ScriptStruct descriptors before deciding.
+- Then validate +0x30, +0x38, +0x44 and owner +0x58 against Silver Palace-specific native code/IDA evidence; decode CPF bits only where a concrete bit test/use is found.
+- After FProperty semantics are stable enough, proceed to UFunction parameters/flags/Func classification, then the reproducible streaming Reflection/SDK exporter. Keep all findings scoped to the existing 1.0.0.31 core; do not generalize to 1.0.0.33 without a separate validation.
