@@ -104,3 +104,29 @@ Do not use one undifferentiated memory/analysis document for unrelated project a
 
 - Silver Palace map and HUD: [SILVER_PALACE_MAP_WORKLOG.md](SILVER_PALACE_MAP_WORKLOG.md)
 - Silver Palace Core / SDK Explorer: [SILVER_PALACE_CORE_SDK_EXPLORER_WORKLOG.md](SILVER_PALACE_CORE_SDK_EXPLORER_WORKLOG.md)
+
+
+## 10. Probe scripts must archive their own results to GitHub
+
+This is mandatory for every future Silver Palace probe or diagnostic run delivered as a macOS Terminal block. The user must not have to perform a separate manual upload step after running a probe.
+
+### Required behavior in every run block
+
+1. **Keep local artifacts first.** The probe must write its full report to a unique timestamped path under `/tmp/`. The Terminal wrapper must capture the complete execution output, including compile/self-test output, probe output, exit status, report path, and checksums, into a separate timestamped terminal-log file under `/tmp/`.
+2. **Publish both files automatically.** After the probe finishes and both local files exist, the same Terminal block must use the user's already-authenticated GitHub CLI session (`gh`) to create two separate files on repository `skirkzhdimenya-source/neznay`, branch `main`, under `archive/reports/probes/`. Use unique descriptive names containing the probe name and run timestamp. Never upload project artifacts to the repository root.
+3. **Do not embed credentials.** Use `gh auth status` and GitHub CLI/API authentication already configured on the user's Mac. Never ask the user to paste a token into a script, hardcode a token, print a token, or store credentials in the repository. Do not use a raw token or a secret copied from the environment as a substitute for `gh` authentication.
+4. **Fail honestly when GitHub is unavailable.** If `gh` is missing, unauthenticated, lacks write permission, the network fails, or an API request fails, leave both local files intact, print a clear `GITHUB_ARCHIVE_STATUS=FAILED` (or `AUTH_REQUIRED`) and the exact recovery command when appropriate. Do not report the probe/archive as fully complete and do not silently discard or overwrite an earlier artifact. The probe result itself must remain distinguishable from the archive result.
+5. **Verify the upload from GitHub.** For each uploaded file, query the committed file on `main`, compare the returned Git blob SHA with the local `git hash-object` result, download/read the bytes back, and compare them byte-for-byte with the local file. Print the resulting commit SHA, repository path, blob SHA, and `READBACK=VERIFIED` only after all checks pass.
+6. **Verify repository invariants after both uploads.** Confirm the root listing is exactly `archive/` and `j.txt`; confirm the `j.txt` blob SHA is unchanged from the pre-upload baseline; inspect the recursive Git tree and require `truncated=false`. If GitHub reports a truncated tree, inspect the affected subtrees before claiming the repository check passed.
+7. **Separate evidence from interpretation.** The script uploads the full raw report and terminal log exactly as generated. The assistant then reviews the result and updates the relevant worklog and Issue #1 with confirmed findings, exceptions, and the next step. Do not substitute an assistant-written summary for the raw report. If only pasted chat output is available and the local files cannot be accessed, archive it under a name containing `Chat_Transcript` or `Chat_Receipt` and explicitly label it as a normalized transcription, not a byte-identical local file.
+
+### Standard completion markers
+
+Every future probe run block must make these states explicit and separate:
+
+- `PROBE_EXIT_STATUS` — the actual probe process exit status.
+- `GITHUB_ARCHIVE_STATUS` — whether the automatic upload succeeded.
+- `REPORT_READBACK` and `TERMINAL_READBACK` — byte-for-byte verification results.
+- `J_TXT_UNCHANGED`, `ROOT_LAYOUT_VALID`, and `TREE_TRUNCATED` — repository invariant checks.
+
+A successful probe with a failed GitHub upload is a locally preserved probe result, not a completed archival step. Never conflate the two.
