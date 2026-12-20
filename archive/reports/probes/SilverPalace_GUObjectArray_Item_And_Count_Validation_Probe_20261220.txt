@@ -1,0 +1,148 @@
+SILVER PALACE GUOBJECTARRAY ITEM AND COUNT VALIDATION PROBE
+===========================================================
+Purpose: bounded validation of the 0x18-byte item candidate, reciprocal UObject InternalIndex values, and raw array count/capacity fields.
+No complete registry walk; no assumed meaning for item fields beyond the UObject pointer candidate at +0x00.
+Mode: existing core, read-only mmap; no process attach, live memory, game write or IDA operation.
+Core=/Users/denisrazuvaev/sp.multikey.core
+PreferredArrayAddressCandidate=0x10D535EB8
+HistoricalRuntimeArrayAddressCandidate=0x10DA05EB8
+ChunkSizeCandidate=65536
+ItemStrideCandidate=0x18
+ObjectPointerOffsetCandidate=0x0
+CoreBytes=11733532672
+MachMagic=0xFEEDFACF
+CPUType=0x100000C
+FileType=4
+SegmentCount=9736
+EmbeddedMainImageMatches=1
+EmbeddedImageFileOffset=0x114000
+EmbeddedImageRuntimeHeader=0x1004D0000
+EmbeddedImagePreferredText=0x100000000
+ComputedSlide=0x4D0000
+ComputedRuntimeArrayAddressCandidate=0x10DA05EB8
+HistoricalRuntimeCandidateMatchesComputed=1
+ARRAY_HEADER_RAW=b077378b07000000000000000000000000001000c7ca05001000000006000000
+ObjectsPointerCandidate=0x78B3777B0 status=FILE_BACKED
+PreAllocatedObjectsPointerRaw=0x0 status=NULL
+MaxElementsCandidateRaw=1048576
+NumElementsCandidateRaw=379591
+MaxChunksCandidateRaw=16
+NumChunksCandidateRaw=6
+CHUNK_TABLE_SLOT index=0 pointer=0x790400020 status=FILE_BACKED
+CHUNK_TABLE_SLOT index=1 pointer=0x793C44020 status=FILE_BACKED
+CHUNK_TABLE_SLOT index=2 pointer=0x7ACA40020 status=FILE_BACKED
+CHUNK_TABLE_SLOT index=3 pointer=0x79B95C020 status=FILE_BACKED
+CHUNK_TABLE_SLOT index=4 pointer=0x7AEDA8020 status=FILE_BACKED
+CHUNK_TABLE_SLOT index=5 pointer=0x7C961C020 status=FILE_BACKED
+CHUNK_TABLE_SLOT index=6 pointer=0x0 status=NULL
+CHUNK_TABLE_SLOT index=7 pointer=0x0 status=NULL
+CHUNK_TABLE_SLOT index=8 pointer=0x0 status=NULL
+CHUNK_TABLE_SLOT index=9 pointer=0x0 status=NULL
+CHUNK_TABLE_SLOT index=10 pointer=0x0 status=NULL
+CHUNK_TABLE_SLOT index=11 pointer=0x0 status=NULL
+CHUNK_TABLE_SLOT index=12 pointer=0x0 status=NULL
+CHUNK_TABLE_SLOT index=13 pointer=0x0 status=NULL
+CHUNK_TABLE_SLOT index=14 pointer=0x0 status=NULL
+CHUNK_TABLE_SLOT index=15 pointer=0x0 status=NULL
+ARRAY_SHAPE_CHECK MaxElementsEqualsMaxChunksTimesChunkSize=1
+ARRAY_SHAPE_CHECK NumChunksEqualsCeilingNumElementsOverChunkSize=1
+ARRAY_SHAPE_CHECK NumElementsWithinMaxElements=1
+ARRAY_SHAPE_CHECK AllCandidateActiveChunkSlotsFileBacked=1
+ARRAY_SHAPE_CHECK CandidateActiveChunkPointersUnique=1
+ArrayShapeArithmeticCandidate=PASS
+
+PRECEDING GLOBAL CANDIDATE WINDOW
+PrecedingWindowVA=0x10DA05E78 status=OK bytes=64/64
+PrecedingWindowRaw=00000000000000000200000000000000000000000000000000000000000000000000000087100000000000000000000028c1000027c1000028c1000000000000
+PRECEDING_QWORD va=0x10DA05E78 value=0x0000000000000000 target=NULL
+PRECEDING_QWORD va=0x10DA05E80 value=0x0000000000000002 target=UNMAPPED
+PRECEDING_QWORD va=0x10DA05E88 value=0x0000000000000000 target=NULL
+PRECEDING_QWORD va=0x10DA05E90 value=0x0000000000000000 target=NULL
+PRECEDING_QWORD va=0x10DA05E98 value=0x0000108700000000 target=UNMAPPED
+PRECEDING_QWORD va=0x10DA05EA0 value=0x0000000000000000 target=NULL
+PRECEDING_QWORD va=0x10DA05EA8 value=0x0000C1270000C128 target=UNMAPPED
+PRECEDING_QWORD va=0x10DA05EB0 value=0x000000000000C128 target=UNMAPPED
+
+CONTROL UObject HEADER CROSS-CHECK
+CONTROL_OBJECT label=MapType1 VA=0x7849BA590 internalIndex=372937 expected=372937 indexMatch=1 vtable=0x10C977FE8 vtableStatus=FILE_BACKED class=0x78B5A6C10 classStatus=FILE_BACKED fnameRaw=0x0005B152,0x7FFD5C6F
+CONTROL_OBJECT label=MapType2 VA=0x786B23850 internalIndex=290643 expected=290643 indexMatch=1 vtable=0x10C977FE8 vtableStatus=FILE_BACKED class=0x78B5A6C10 classStatus=FILE_BACKED fnameRaw=0x0005B152,0x7FFEB439
+CONTROL_OBJECT label=MapType3 VA=0x7692CD190 internalIndex=291017 expected=291017 indexMatch=1 vtable=0x10C977FE8 vtableStatus=FILE_BACKED class=0x78B5A6C10 classStatus=FILE_BACKED fnameRaw=0x0005B152,0x7FFEB429
+CONTROL_OBJECT label=UnconfiguredMapType0 VA=0x788B10B50 internalIndex=45911 expected=45911 indexMatch=1 vtable=0x10C977FE8 vtableStatus=FILE_BACKED class=0x78B5A6C10 classStatus=FILE_BACKED fnameRaw=0x001A1DD2,0x00000000
+ControlObjectsValidated=4/4
+
+CONTROL ITEM RECORDS
+CONTROL_ITEM index=372937 chunk=5 local=45257 itemVA=0x7C97252F8 objectVA=0x7849BA590 raw=90a59b840700000001000000000000000000000000000000 u32=0x849BA590,0x00000007,0x00000001,0x00000000,0x00000000,0x00000000
+  label=MapType1 expectedObject=0x7849BA590 pointerMatch=1
+CONTROL_ITEM index=290643 chunk=4 local=28499 itemVA=0x7AEE4EFE8 objectVA=0x786B23850 raw=5038b2860700000001000000000000000000000000000000 u32=0x86B23850,0x00000007,0x00000001,0x00000000,0x00000000,0x00000000
+  label=MapType2 expectedObject=0x786B23850 pointerMatch=1
+CONTROL_ITEM index=291017 chunk=4 local=28873 itemVA=0x7AEE512F8 objectVA=0x7692CD190 raw=90d12c690700000001000000000000000000000000000000 u32=0x692CD190,0x00000007,0x00000001,0x00000000,0x00000000,0x00000000
+  label=MapType3 expectedObject=0x7692CD190 pointerMatch=1
+CONTROL_ITEM index=45911 chunk=0 local=45911 itemVA=0x79050D048 objectVA=0x788B10B50 raw=500bb1880700000000000040000000000000000000000000 u32=0x88B10B50,0x00000007,0x40000000,0x00000000,0x00000000,0x00000000
+  label=UnconfiguredMapType0 expectedObject=0x788B10B50 pointerMatch=1
+ControlItemPointerMatches=4/4
+
+BOUNDED RECIPROCAL OBJECT SAMPLES
+SampleIndexCount=200
+CHUNK_SAMPLE_SUMMARY chunk=0 attempted=34 item_read_ok=34 null_object_pointer=0 object_pointer_not_file_backed=0 object_header_read_failed=0 object_header_read_ok=34 internal_index_mismatch=0 index_match_but_class_or_vtable_unmapped=0 reciprocal_valid=34 chunk_unavailable=0
+CHUNK_SAMPLE_SUMMARY chunk=1 attempted=17 item_read_ok=17 null_object_pointer=0 object_pointer_not_file_backed=0 object_header_read_failed=0 object_header_read_ok=17 internal_index_mismatch=0 index_match_but_class_or_vtable_unmapped=0 reciprocal_valid=17 chunk_unavailable=0
+CHUNK_SAMPLE_SUMMARY chunk=2 attempted=17 item_read_ok=17 null_object_pointer=1 object_pointer_not_file_backed=0 object_header_read_failed=0 object_header_read_ok=16 internal_index_mismatch=0 index_match_but_class_or_vtable_unmapped=0 reciprocal_valid=16 chunk_unavailable=0
+CHUNK_SAMPLE_SUMMARY chunk=3 attempted=17 item_read_ok=17 null_object_pointer=0 object_pointer_not_file_backed=0 object_header_read_failed=0 object_header_read_ok=17 internal_index_mismatch=0 index_match_but_class_or_vtable_unmapped=0 reciprocal_valid=17 chunk_unavailable=0
+CHUNK_SAMPLE_SUMMARY chunk=4 attempted=51 item_read_ok=51 null_object_pointer=0 object_pointer_not_file_backed=0 object_header_read_failed=0 object_header_read_ok=51 internal_index_mismatch=0 index_match_but_class_or_vtable_unmapped=0 reciprocal_valid=51 chunk_unavailable=0
+CHUNK_SAMPLE_SUMMARY chunk=5 attempted=64 item_read_ok=64 null_object_pointer=0 object_pointer_not_file_backed=0 object_header_read_failed=0 object_header_read_ok=64 internal_index_mismatch=0 index_match_but_class_or_vtable_unmapped=0 reciprocal_valid=64 chunk_unavailable=0
+RECIPROCAL_SAMPLE chunk=0 index=0 itemVA=0x790400020 objectVA=0x78B377850 itemU32=0x8B377850,0x00000007,0x40000000,0x00000000,0x000003F0,0x00000000 vtable=0x10BB03D18 flags=0x1 class=0x78C3EA810 fnameRaw=0x000008B0,0x00000000 outer=0x0
+RECIPROCAL_SAMPLE chunk=0 index=1 itemVA=0x790400038 objectVA=0x78CE62810 itemU32=0x8CE62810,0x00000007,0x42000000,0x00000000,0x000003F1,0x00000000 vtable=0x10BAF90F0 flags=0x43 class=0x78C3EA410 fnameRaw=0x0000020B,0x00000000 outer=0x78B377850
+RECIPROCAL_SAMPLE chunk=0 index=2 itemVA=0x790400050 objectVA=0x78B377990 itemU32=0x8B377990,0x00000007,0x40000000,0x00000000,0x00000000,0x00000000 vtable=0x10BB03D18 flags=0x1 class=0x78C3EA810 fnameRaw=0x000066A4,0x00000000 outer=0x0
+RECIPROCAL_SAMPLE chunk=0 index=3 itemVA=0x790400068 objectVA=0x78CE62C10 itemU32=0x8CE62C10,0x00000007,0x42000000,0x00000000,0x000004B9,0x00000000 vtable=0x10BAF90F0 flags=0x43 class=0x78C3EA410 fnameRaw=0x00000213,0x00000000 outer=0x78B377990
+RECIPROCAL_SAMPLE chunk=1 index=65536 itemVA=0x793C44020 objectVA=0x7950BD210 itemU32=0x950BD210,0x00000007,0x00000001,0x00000000,0x00000000,0x00000000 vtable=0x10BC5CE68 flags=0x2C0009 class=0x78B89A410 fnameRaw=0x00191C4B,0x00000000 outer=0x79542E810
+RECIPROCAL_SAMPLE chunk=1 index=65537 itemVA=0x793C44038 objectVA=0x7950BD270 itemU32=0x950BD270,0x00000007,0x00000001,0x00000000,0x00000000,0x00000000 vtable=0x10BC5CE68 flags=0x2C0009 class=0x78B89A410 fnameRaw=0x00191C53,0x00000000 outer=0x79542E810
+RECIPROCAL_SAMPLE chunk=1 index=65538 itemVA=0x7ACA40050 objectVA=0x78754F010 itemU32=0x8754F010,0x00000007,0x00000001,0x00000000,0x00000000,0x00000000 vtable=0x10BD0BA08 flags=0x280008 class=0x78B8F6010 fnameRaw=0x00033C53,0x00000003 outer=0x795419510
+RECIPROCAL_SAMPLE chunk=1 index=65539 itemVA=0x793C44068 objectVA=0x79542F210 itemU32=0x9542F210,0x00000007,0x42000000,0x00000000,0x00000952,0x00000000 vtable=0x10BD0B590 flags=0x280008 class=0x78B8F5C10 fnameRaw=0x00033C44,0x00000001 outer=0x78754F010
+RECIPROCAL_SAMPLE chunk=2 index=131072 itemVA=0x7ACA40020 objectVA=0x7BDE6C210 itemU32=0xBDE6C210,0x00000007,0x00000001,0x00000000,0x0004639E,0x00000000 vtable=0x10BD37800 flags=0x8 class=0x78B90C810 fnameRaw=0x00034468,0x00000007 outer=0x7CC560410
+RECIPROCAL_SAMPLE chunk=2 index=131073 itemVA=0x7ACA40038 objectVA=0x76BA75410 itemU32=0x6BA75410,0x00000007,0x00000001,0x00000000,0x0004639F,0x00000000 vtable=0x10CC16C60 flags=0x8 class=0x78B695C10 fnameRaw=0x002EC230,0x00000000 outer=0x7B9A91210
+RECIPROCAL_SAMPLE chunk=2 index=131075 itemVA=0x7ACA40068 objectVA=0x7772FE310 itemU32=0x772FE310,0x00000007,0x00000001,0x00000000,0x00000000,0x00000000 vtable=0x10BB03D18 flags=0x80001 class=0x78C3EA810 fnameRaw=0x00642904,0x00000000 outer=0x0
+RECIPROCAL_SAMPLE chunk=2 index=131079 itemVA=0x7ACA400C8 objectVA=0x7BDE6FC90 itemU32=0xBDE6FC90,0x00000007,0x00000001,0x00000000,0x00000000,0x00000000 vtable=0x10BD37800 flags=0x8 class=0x78B90C810 fnameRaw=0x00034468,0x00000001 outer=0x7CC560410
+RECIPROCAL_SAMPLE chunk=3 index=196608 itemVA=0x79B95C020 objectVA=0x7C13CCF10 itemU32=0xC13CCF10,0x00000007,0x00000001,0x00000000,0x00000000,0x00000000 vtable=0x10BF66328 flags=0x280003 class=0x78BA11010 fnameRaw=0x00A084D2,0x00000000 outer=0x75C8FBE90
+RECIPROCAL_SAMPLE chunk=3 index=196609 itemVA=0x79B95C038 objectVA=0x75C8FBE90 itemU32=0x5C8FBE90,0x00000007,0x00000001,0x00000000,0x00000000,0x00000000 vtable=0x10BB03D18 flags=0x80001 class=0x78C3EA810 fnameRaw=0x00A084E1,0x00000000 outer=0x0
+RECIPROCAL_SAMPLE chunk=3 index=196610 itemVA=0x79B95C050 objectVA=0x7C13CCC90 itemU32=0xC13CCC90,0x00000007,0x00000001,0x00000000,0x00000000,0000000000000000 vtable=0x10BF66328 flags=0x280003 class=0x78BA11010 fnameRaw=0x00A0849A,0x00000000 outer=0x75C8FBDF0
+RECIPROCAL_SAMPLE chunk=3 index=196611 itemVA=0x79B95C068 objectVA=0x75C8FBDF0 itemU32=0x5C8FBDF0,0x00000007,0x00000001,0x00000000,0x00000000,0000000000000000 vtable=0x10BB03D18 flags=0x80001 class=0x78C3EA810 fnameRaw=0x00A084A9,0x00000000 outer=0x0
+RECIPROCAL_SAMPLE chunk=4 index=262144 itemVA=0x7AEDA8020 objectVA=0x777650C10 itemU32=0x77650C10,0x00000007,0x00000001,0x00000000,0x0003A88C,0x00000000 vtable=0x10CC1D8F8 flags=0x8 class=0x7B6B92410 fnameRaw=0x0074E12D,0x00000000 outer=0x7CF264790
+RECIPROCAL_SAMPLE chunk=4 index=262145 itemVA=0x7AEDA8038 objectVA=0x7DAC43790 itemU32=0xDAC43790,0x00000007,0x00000001,0x00000000,0x00000000,0x00000000 vtable=0x10BD1BA58 flags=0x8 class=0x78B901810 fnameRaw=0x0003403E,0x00000018 outer=0x7C9099A10
+RECIPROCAL_SAMPLE chunk=4 index=262146 itemVA=0x7AEDA8050 objectVA=0x777651010 itemU32=0x77651010,0x00000007,0x00000001,0x00000000,0x0003A887,0x00000000 vtable=0x10CC1D8F8 flags=0x8 class=0x7B6BCAA10 fnameRaw=0x0074E0F7,0x00000000 outer=0x7CF264790
+RECIPROCAL_SAMPLE chunk=4 index=262147 itemVA=0x7AEDA8068 objectVA=0x7DAC42590 itemU32=0xDAC42590,0x00000007,0x00000001,0x00000000,0x00000000,0000000000000000 vtable=0x10BD1BA58 flags=0x8 class=0x78B901810 fnameRaw=0x0003403E,0x0000001A outer=0x7C9099A10
+RECIPROCAL_SAMPLE chunk=5 index=327680 itemVA=0x7C961C020 objectVA=0x75AA22110 itemU32=0x5AA22110,0x00000007,0x00000001,0x00000000,0x00000000,0x00000000 vtable=0x10BFDB178 flags=0x280028 class=0x78BA2E010 fnameRaw=0x0003C2FB,0x00000001 outer=0x7D88241D0
+RECIPROCAL_SAMPLE chunk=5 index=327681 itemVA=0x7C961C038 objectVA=0x7D88241D0 itemU32=0xD88241D0,0x00000007,0x00000001,0x00000000,0x00000000,0x00000000 vtable=0x10C39E2B0 flags=0x280008 class=0x78BB37810 fnameRaw=0x000478F5,0x00000001 outer=0x761D5FAD0
+RECIPROCAL_SAMPLE chunk=5 index=327682 itemVA=0x7C961C050 objectVA=0x761D5FAD0 itemU32=0x61D5FAD0,0x00000007,0x00000001,0x00000000,0x00042063,0x00000000 vtable=0x10C3E2A18 flags=0x280008 class=0x78BB52010 fnameRaw=0x0033B97A,0x00000001 outer=0x7C651E410
+RECIPROCAL_SAMPLE chunk=5 index=327683 itemVA=0x7C961C068 objectVA=0x75AA22710 itemU32=0x5AA22710,0x00000007,0x00000001,0x00000000,0x00000000,0x00000000 vtable=0x10BFDB178 flags=0x280028 class=0x78BA2E010 fnameRaw=0x0003C2FB,0x00000002 outer=0x7D8824010
+ITEM_RAW_FIELD offset=0x08 validatedSamples=199 distinctValues=4 min=1 max=1107296256 mostCommon=0x00000001:166,0x40000000:20,0x42000000:12,0x00200001:1
+ITEM_RAW_FIELD offset=0x0C validatedSamples=199 distinctValues=1 min=0 max=0 mostCommon=0x00000000:199
+ITEM_RAW_FIELD offset=0x10 validatedSamples=199 distinctValues=96 min=0 max=310984 mostCommon=0x00000000:104,0x000003F0:1,0x000003F1:1,0x000004B9:1,0x0000059A:1,0x0000236E:1,0x000005B9:1,0x0001667A:1
+ITEM_RAW_FIELD offset=0x14 validatedSamples=199 distinctValues=1 min=0 max=0 mostCommon=0x00000000:199
+ReciprocalObjectSamplesTotal=199
+ChunksWithReciprocalSamples=6
+
+COUNT CANDIDATE BOUNDARY CHECKS
+COUNT_BOUNDARY index=379590 active=1 chunk=5 local=51910 itemVA=0x7C974C2B0 objectVA=0x7DE780010 objectStatus=FILE_BACKED internalIndex=379590 indexMatch=1
+COUNT_BOUNDARY index=379591 active=0 chunk=5 local=51911 itemVA=0x7C974C2C8 objectVA=0x0 objectStatus=NULL dereference=SKIPPED_OUTSIDE_COUNT_CANDIDATE
+COUNT_BOUNDARY index=379592 active=0 chunk=5 local=51912 itemVA=0x7C974C2E0 objectVA=0x0 objectStatus=NULL dereference=SKIPPED_OUTSIDE_COUNT_CANDIDATE
+
+VALIDATION SUMMARY
+ControlItemPointerMatches=4/4
+ReciprocalObjectSamplesTotal=199
+ChunksWithReciprocalSamples=6
+LastAllocatedIndexInternalIndexMatch=1
+ArrayShapeArithmeticCandidate=PASS
+COUNT_CANDIDATE_STATUS=STRUCTURAL_ARITHMETIC_PLUS_LAST_INDEX_MATCH
+
+READ STATISTICS
+ReadRequests=414
+ReadSuccesses=414
+ReadFailures=0
+BytesReturned=13352
+CoreAccess=read-only
+CoreModified=NO
+NewCoreCapture=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
+GUOBJECTARRAY_ITEM_VALIDATION_STATUS=RECIPROCAL_MULTI_CHUNK_VALIDATION
