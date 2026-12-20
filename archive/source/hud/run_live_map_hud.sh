@@ -79,7 +79,7 @@ if ! /usr/bin/grep -Fq 'transform.translateX(by: center.x, yBy: center.y)' Silve
 fi
 
 if /usr/bin/grep -Eq 'WindowDragView|HUDWindow|drawOffscreenIndicator|edgeIndicatorFromOpacity|animationTimer|toggleZoomState|styleMask: \\[.borderless, .resizable\\]|effect[.]layer[?]?[.]cornerRadius|mapView[.]layer[?]?[.]cornerRadius|mapAspectConstraint|mapView[.]heightAnchor[.]constraint[(]equalTo: mapView[.]widthAnchor|titlebarInset' SilverPalaceHUD.swift; then
-    echo "ERROR: HUD source contains custom titlebar/edge indicator code or nested rounded-card styling."
+    echo "ERROR: HUD source contains a superseded window implementation or nested rounded-card styling."
     exit 1
 fi
 
