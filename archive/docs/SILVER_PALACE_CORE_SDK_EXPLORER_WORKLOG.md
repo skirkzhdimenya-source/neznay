@@ -558,3 +558,59 @@ Exact tested mappings:
 - Until those tests pass, keep global GUObjectArray, FUObjectArray, ObjObjects, Objects pointer table, FUObjectItem chunks and UObject addresses separate and unresolved.
 - Do not promote the historical count or six-chunk hypothesis to NumElements/NumChunks, and do not start a full registry walk.
 
+
+
+## CP3 — initial discovery output: runtime object-array header candidate found; sample-field parser defect corrected (2026-12-20)
+
+### User-run output preserved
+
+- User downloaded both source files from immutable revision `102535d20f9ee661431230ebe43dd09f6b768145`, ran `python3 -m py_compile`, and executed the probe on the existing `/Users/denisrazuvaev/sp.multikey.core`.
+- The complete probe report body as supplied in chat is archived at `archive/reports/probes/SilverPalace_GUObjectArray_Discovery_Probe_Initial_Field_Offset_Bug_20261220.txt`.
+- The report records 79/79 reads successful, zero read failures, 7,264 bytes returned. Core access was read-only; no new capture, attach, live read, game write or IDA change.
+- Output status was `GUOBJECTARRAY_STATUS=DISCOVERY_ONLY`.
+
+### Address-domain and root-structure findings
+
+- Embedded main image found uniquely at file offset `0x114000`; runtime header `0x1004D0000`; preferred `__TEXT` `0x100000000`; computed slide `0x4D0000`.
+- `0x10D535EB8 + 0x4D0000 = 0x10DA05EB8`, exactly matching the historical runtime candidate. This preferred-to-runtime conversion is confirmed for this image/snapshot.
+- A 0x100-byte read at runtime candidate `0x10DA05EB8` shows:
+  - `+0x00`: pointer `0x78B3777B0`, FILE_BACKED;
+  - `+0x08`: zero;
+  - `+0x10`: little-endian uint32 values `0x00100000` and `0x0005CAC7` (1,048,576 and 379,591);
+  - `+0x18`: little-endian uint32 values `0x10` and `0x6` (16 and 6).
+- Candidate table at `0x78B3777B0`: first six qwords are distinct, nonzero, FILE_BACKED pointers:
+  0. `0x790400020`
+  1. `0x793C44020`
+  2. `0x7ACA40020`
+  3. `0x79B95C020`
+  4. `0x7AEDA8020`
+  5. `0x7C961C020`
+  Slots 6..11 in the 12-slot sample are NULL.
+- The six-pointer table plus adjacent fields (Max-like value 0x100000, count-like value 379591, chunk-capacity-like value 16 and active-count-like value 6) form a **strong FChunkedFixedUObjectArray-shaped candidate**. This resembles the field order `Objects*`, `PreAllocatedObjects*`, `MaxElements`, `NumElements`, `MaxChunks`, `NumChunks`, but those semantics remain a hypothesis until object slots are linked to independently known UObject addresses.
+- Therefore, the old count 379591 and six initialized chunks now have direct matching raw fields at the runtime candidate, not merely historical notes. Do not yet label them confirmed NumElements/NumChunks or promote the structure to a fully validated FUObjectArray/ObjObjects chain.
+- Unadjusted preferred address `0x10D535EB8` does not contain mapped pointer-like qwords in this core view; use the computed runtime address for reads.
+
+### Important probe defect — do not use initial 0/4 result
+
+- The discovery probe initially misread UObject header fields. Its sample parser incorrectly used ClassPrivate at +0x08, ObjectFlags at +0x10 and InternalIndex at +0x14.
+- The already validated CP1 reader's `verify_control_object` gives the correct offsets:
+  - VTable +0x00 (qword)
+  - ObjectFlags +0x08 (uint32)
+  - InternalIndex +0x0C (int32)
+  - ClassPrivate +0x10 (qword)
+  - FName raw words +0x18
+  - Outer +0x20 (qword)
+- This exact defect explains nonsensical parsed sample values (ObjectFlags looked like the low half of ClassPrivate, InternalIndex=7, ClassPrivate unmapped) and caused `ControlObjectsReadWithExpectedIndex=0/4`, `ControlObjectsForMatching=0`, `BestControlObjectItemMatches=0/0`. These are **invalid tests caused by the probe parser**, not evidence against the candidate array, the core, or the known objects.
+- Preserve the initial output as evidence of this mistake. Do not overwrite or delete it.
+
+### Corrected probe source — not yet executed
+
+- Corrected `archive/source/tools/core_sdk_explorer/guobjectarray_discovery_probe.py` to use the CP1-confirmed offsets and to print them in the report.
+- Corrected source blob: `4bb17b8beb7ac35745a1a78aff1e6d4628077838`.
+- Immutable source revision containing this correction: `d7584ae2a18beb46d4c26a78374212d9e1d24d04`.
+- The next run must download corrected probe and `core_address_space_probe.py` from that same revision, run `python3 -m py_compile`, then rerun the probe on the existing core.
+- The corrected run should test the six slot pointer table against four controls and candidate chunk sizes 32768 / 65536 / 131072, item strides 8..64 (including 0x18), and object pointer offsets 0 / 8 / 16 / 24.
+- For chunk size 65536, the expected chunk slots from the historic indices are: MapType1 index 372937 → slot 5; MapType2 290643 → slot 4; MapType3 291017 → slot 4; UnconfiguredMapType0 45911 → slot 0. This is a test target, not a pre-assumed successful result.
+- If an item-layout candidate points to all four exact object addresses, that is the required cross-check for the chunk table and the tested item stride/pointer offset. Still distinguish the embedded `FChunkedFixedUObjectArray` candidate from the enclosing `FUObjectArray` / global slot.
+- Current CP3 status: **PARTIAL / STRUCTURE CANDIDATE FOUND; UObject-to-item linkage NOT YET TESTED VALIDLY.**
+
