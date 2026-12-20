@@ -1,0 +1,1117 @@
+SILVER PALACE GUOBJECTARRAY +0x68 ACCESSOR IDA PROBE
+===================================================
+Purpose: trace the three remaining +0x68 readers and direct callers/callees of the two capacity paths.
+Mode: static IDA database only; no process attach, live-memory read, game write, patch or IDB modification.
+ExpectedImageBase=0x100000000
+ObjectsArrayPreferredEA=0x10D535EB8
+ExtensionWordPreferredEA=0x10D535F20
+ActualImageBase=0x100000000
+
+DATA TARGETS
+DATA label=objects_array ea=0x10D535EB8 name=qword_10D535EB8 segment=__common range=0x10D4B5A00..0x10D5DEC88 loaded=0 bytes=ffffffffffffffff
+DATA label=extension_word_plus_68 ea=0x10D535F20 name=dword_10D535F20 segment=__common range=0x10D4B5A00..0x10D5DEC88 loaded=0 bytes=ffffffffffffffff
+
+EXACT DATA XREFS
+
+XREF_TARGET label=objects_array ea=0x10D535EB8 count=1151
+  XREF from=0x1011F8E4C type=Data_Read sourceFunction=0x1011F8D50:sub_1011F8D50 instruction=LDR             X10, [X10,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1011F9108 type=Data_Read sourceFunction=0x1011F8D50:sub_1011F8D50 instruction=LDR             X10, [X26,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1011F9368 type=Data_Read sourceFunction=0x1011F8D50:sub_1011F8D50 instruction=LDR             X10, [X28,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1011F9528 type=Data_Read sourceFunction=0x1011F9458:sub_1011F9458 instruction=LDR             X10, [X25,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1011F96FC type=Data_Read sourceFunction=0x1011F9664:sub_1011F9664 instruction=LDR             X10, [X10,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1011FB2E0 type=Data_Read sourceFunction=0x1011FB25C:sub_1011FB25C instruction=LDR             X12, [X8,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1011FB360 type=Data_Read sourceFunction=0x1011FB25C:sub_1011FB25C instruction=LDR             X10, [X10,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1011FB3A0 type=Data_Read sourceFunction=0x1011FB25C:sub_1011FB25C instruction=LDR             X8, [X8,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1011FB3E4 type=Data_Read sourceFunction=0x1011FB25C:sub_1011FB25C instruction=LDR             X10, [X10,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101200F68 type=Data_Read sourceFunction=0x101200B9C:sub_101200B9C instruction=LDR             X10, [X28,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101217694 type=Data_Read sourceFunction=0x101217658:sub_101217658 instruction=LDR             X9, [X9,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012191E8 type=Data_Read sourceFunction=0x101219198:sub_101219198 instruction=LDR             X9, [X9,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012193AC type=Data_Read sourceFunction=0x101219348:sub_101219348 instruction=LDR             X9, [X9,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10122D540 type=Data_Read sourceFunction=0x10122D340:sub_10122D340 instruction=LDR             X9, [X9,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101230380 type=Data_Read sourceFunction=0x10122FF6C:sub_10122FF6C instruction=LDR             X9, [X9,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101230E18 type=Data_Read sourceFunction=0x1012304B4:sub_1012304B4 instruction=LDR             X8, [X8,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012343A8 type=Data_Read sourceFunction=0x101234244:sub_101234244 instruction=LDR             X11, [X23,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101238A88 type=Data_Read sourceFunction=0x101238224:sub_101238224 instruction=LDR             X10, [X28,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101238B14 type=Data_Read sourceFunction=0x101238224:sub_101238224 instruction=LDR             X10, [X28,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101238DB4 type=Data_Read sourceFunction=0x101238224:sub_101238224 instruction=LDR             X9, [X9,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10123C89C type=Data_Read sourceFunction=0x10123C374:sub_10123C374 instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10123C92C type=Data_Read sourceFunction=0x10123C374:sub_10123C374 instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10123D22C type=Data_Read sourceFunction=0x10123D1C0:sub_10123D1C0 instruction=LDR             X9, [X9,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10123E638 type=Data_Read sourceFunction=0x10123E50C:sub_10123E50C instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101240AB8 type=Data_Read sourceFunction=0x10124092C:sub_10124092C instruction=LDR             X10, [X23,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101240B30 type=Data_Read sourceFunction=0x10124092C:sub_10124092C instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101240B94 type=Data_Read sourceFunction=0x10124092C:sub_10124092C instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101241BF8 type=Data_Read sourceFunction=0x101241AD4:sub_101241AD4 instruction=LDR             X10, [X28,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101241F10 type=Data_Read sourceFunction=0x101241E74:sub_101241E74 instruction=LDR             X9, [X9,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10124939C type=Data_Read sourceFunction=0x101249324:sub_101249324 instruction=LDR             X11, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101249464 type=Data_Read sourceFunction=0x101249324:sub_101249324 instruction=LDR             X10, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10125A8C0 type=Data_Read sourceFunction=0x10125A77C:sub_10125A77C instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10125B908 type=Data_Read sourceFunction=0x10125B760:sub_10125B760 instruction=LDR             X10, [X20,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10125BA2C type=Data_Read sourceFunction=0x10125B760:sub_10125B760 instruction=LDR             X11, [X20,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10125BB44 type=Data_Read sourceFunction=0x10125B760:sub_10125B760 instruction=LDR             X11, [X20,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10125BBC4 type=Data_Read sourceFunction=0x10125B760:sub_10125B760 instruction=LDR             X10, [X20,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10125CA5C type=Data_Read sourceFunction=0x10125C50C:sub_10125C50C instruction=LDR             X10, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10125CC20 type=Data_Read sourceFunction=0x10125C50C:sub_10125C50C instruction=LDR             X10, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10125CCE8 type=Data_Read sourceFunction=0x10125C50C:sub_10125C50C instruction=LDR             X10, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10125D660 type=Data_Read sourceFunction=0x10125D494:sub_10125D494 instruction=LDR             X9, [X9,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012602F0 type=Data_Read sourceFunction=0x10125F8D8:sub_10125F8D8 instruction=LDR             X10, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10126063C type=Data_Read sourceFunction=0x10125F8D8:sub_10125F8D8 instruction=LDR             X10, [X10,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012606D0 type=Data_Read sourceFunction=0x10125F8D8:sub_10125F8D8 instruction=LDR             X10, [X10,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10126074C type=Data_Read sourceFunction=0x10125F8D8:sub_10125F8D8 instruction=LDR             X10, [X10,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101264950 type=Data_Read sourceFunction=0x101264874:sub_101264874 instruction=LDR             X9, [X9,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10126B6B0 type=Data_Read sourceFunction=0x10126B5A0:sub_10126B5A0 instruction=LDR             X12, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10126B6EC type=Data_Read sourceFunction=0x10126B5A0:sub_10126B5A0 instruction=LDR             X12, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10126B74C type=Data_Read sourceFunction=0x10126B5A0:sub_10126B5A0 instruction=LDR             X12, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10126B788 type=Data_Read sourceFunction=0x10126B5A0:sub_10126B5A0 instruction=LDR             X13, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10126B7D8 type=Data_Read sourceFunction=0x10126B5A0:sub_10126B5A0 instruction=LDR             X10, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10126B824 type=Data_Read sourceFunction=0x10126B5A0:sub_10126B5A0 instruction=LDR             X10, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10126B85C type=Data_Read sourceFunction=0x10126B5A0:sub_10126B5A0 instruction=LDR             X10, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10126BAA0 type=Data_Read sourceFunction=0x10126BA64:sub_10126BA64 instruction=LDR             X9, [X9,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10126C3A0 type=Data_Read sourceFunction=0x10126C354:sub_10126C354 instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10126C4A8 type=Data_Read sourceFunction=0x10126C354:sub_10126C354 instruction=LDR             X12, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10126C500 type=Data_Read sourceFunction=0x10126C354:sub_10126C354 instruction=LDR             X11, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10126C910 type=Data_Read sourceFunction=0x10126C780:sub_10126C780 instruction=LDR             X10, [X10,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10126CA64 type=Data_Read sourceFunction=0x10126C780:sub_10126C780 instruction=LDR             X9, [X9,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10126CAE0 type=Data_Read sourceFunction=0x10126C780:sub_10126C780 instruction=LDR             X10, [X10,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10126CBC0 type=Data_Read sourceFunction=0x10126C780:sub_10126C780 instruction=LDR             X10, [X10,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10126CD04 type=Data_Read sourceFunction=0x10126CC54:sub_10126CC54 instruction=LDR             X10, [X24,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10126DE68 type=Data_Read sourceFunction=0x10126DD08:sub_10126DD08 instruction=LDR             X10, [X25,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10126DF68 type=Data_Read sourceFunction=0x10126DD08:sub_10126DD08 instruction=LDR             X12, [X25,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10126DFE4 type=Data_Read sourceFunction=0x10126DD08:sub_10126DD08 instruction=LDR             X10, [X25,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101270B6C type=Data_Read sourceFunction=0x101270B58:sub_101270B58 instruction=LDR             X9, [X10,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101270E00 type=Data_Read sourceFunction=0x101270DC8:sub_101270DC8 instruction=LDR             X10, [X19,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101270E8C type=Data_Read sourceFunction=0x101270DC8:sub_101270DC8 instruction=LDR             X10, [X19,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101270EC8 type=Data_Read sourceFunction=0x101270DC8:sub_101270DC8 instruction=LDR             X11, [X19,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101270F1C type=Data_Read sourceFunction=0x101270DC8:sub_101270DC8 instruction=LDR             X10, [X19,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101279A58 type=Data_Read sourceFunction=0x101279884:sub_101279884 instruction=LDR             X10, [X10,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10128C894 type=Data_Read sourceFunction=0x10128C83C:sub_10128C83C instruction=LDR             X9, [X9,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10128CA68 type=Data_Read sourceFunction=0x10128CA18:sub_10128CA18 instruction=LDR             X9, [X9,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012994B4 type=Data_Read sourceFunction=0x101299440:sub_101299440 instruction=LDR             X9, [X9,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012995B4 type=Data_Read sourceFunction=0x10129954C:sub_10129954C instruction=LDR             X9, [X9,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10129BDAC type=Data_Read sourceFunction=0x10129BD6C:sub_10129BD6C instruction=LDR             X8, [X20,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10129BE84 type=Data_Read sourceFunction=0x10129BD6C:sub_10129BD6C instruction=LDR             X10, [X20,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012A9BE8 type=Data_Read sourceFunction=0x1012A9BA4:sub_1012A9BA4 instruction=LDR             X13, [X10,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012B1538 type=Data_Read sourceFunction=0x1012B13CC:sub_1012B13CC instruction=LDR             X10, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012D9E90 type=Data_Read sourceFunction=0x1012D9E20:sub_1012D9E20 instruction=LDR             X9, [X9,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012DA1C8 type=Data_Read sourceFunction=0x1012DA178:sub_1012DA178 instruction=LDR             X10, [X10,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012DCEE0 type=Data_Read sourceFunction=0x1012DCEC0:sub_1012DCEC0 instruction=LDR             X12, [X9,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012DCF94 type=Data_Read sourceFunction=0x1012DCEC0:sub_1012DCEC0 instruction=LDR             X9, [X9,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012E1A30 type=Data_Read sourceFunction=0x1012E1880:sub_1012E1880 instruction=LDR             X11, [X25,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012E1F98 type=Data_Read sourceFunction=0x1012E1DF8:sub_1012E1DF8 instruction=LDR             X11, [X26,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012E28F4 type=Data_Read sourceFunction=0x1012E277C:sub_1012E277C instruction=LDR             X8, [X19,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012E2A18 type=Data_Read sourceFunction=0x1012E277C:sub_1012E277C instruction=LDR             X9, [X19,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012E2B1C type=Data_Read sourceFunction=0x1012E277C:sub_1012E277C instruction=LDR             X9, [X19,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012E2C08 type=Data_Read sourceFunction=0x1012E277C:sub_1012E277C instruction=LDR             X14, [X19,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012E2CEC type=Data_Read sourceFunction=0x1012E2CCC:sub_1012E2CCC instruction=LDR             X9, [X9,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012E2E18 type=Data_Read sourceFunction=0x1012E2DF8:sub_1012E2DF8 instruction=LDR             X9, [X9,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012E924C type=Data_Read sourceFunction=0x1012E9138:sub_1012E9138 instruction=LDR             X10, [X10,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012E92EC type=Data_Read sourceFunction=0x1012E9138:sub_1012E9138 instruction=LDR             X10, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012E9304 type=Data_Read sourceFunction=0x1012E9138:sub_1012E9138 instruction=LDR             X10, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012E9E64 type=Data_Read sourceFunction=0x1012E9738:sub_1012E9738 instruction=LDR             X11, [X12,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012E9FA8 type=Data_Read sourceFunction=0x1012E9738:sub_1012E9738 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012EBA18 type=Data_Read sourceFunction=0x1012EB970:sub_1012EB970 instruction=LDR             X9, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012EBB98 type=Data_Read sourceFunction=0x1012EB970:sub_1012EB970 instruction=LDR             X11, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012EBD10 type=Data_Read sourceFunction=0x1012EBC84:sub_1012EBC84 instruction=LDR             X14, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012EBD9C type=Data_Read sourceFunction=0x1012EBC84:sub_1012EBC84 instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012EBE80 type=Data_Read sourceFunction=0x1012EBC84:sub_1012EBC84 instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012EBF34 type=Data_Read sourceFunction=0x1012EBC84:sub_1012EBC84 instruction=LDR             X8, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012EBF84 type=Data_Read sourceFunction=0x1012EBC84:sub_1012EBC84 instruction=LDR             X8, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012EC624 type=Data_Read sourceFunction=0x1012EC394:sub_1012EC394 instruction=LDR             X9, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012EC7A8 type=Data_Read sourceFunction=0x1012EC394:sub_1012EC394 instruction=LDR             X11, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012ED05C type=Data_Read sourceFunction=0x1012ED014:sub_1012ED014 instruction=LDR             X12, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012ED0E4 type=Data_Read sourceFunction=0x1012ED014:sub_1012ED014 instruction=LDR             X12, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012ED198 type=Data_Read sourceFunction=0x1012ED014:sub_1012ED014 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012ED1F4 type=Data_Read sourceFunction=0x1012ED014:sub_1012ED014 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012EE858 type=Data_Read sourceFunction=0x1012EE448:sub_1012EE448 instruction=LDR             X11, [X12,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012EE9A8 type=Data_Read sourceFunction=0x1012EE448:sub_1012EE448 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012EF6A4 type=Data_Read sourceFunction=0x1012EEFC4:sub_1012EEFC4 instruction=LDR             X8, [X8,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012EF8EC type=Data_Read sourceFunction=0x1012EEFC4:sub_1012EEFC4 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F02C4 type=Data_Read sourceFunction=0x1012EEFC4:sub_1012EEFC4 instruction=LDR             X8, [X8,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F0514 type=Data_Read sourceFunction=0x1012EEFC4:sub_1012EEFC4 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F1038 type=Data_Read sourceFunction=0x1012F0980:sub_1012F0980 instruction=LDR             X11, [X12,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F117C type=Data_Read sourceFunction=0x1012F0980:sub_1012F0980 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F32F8 type=Data_Read sourceFunction=0x1012F3250:sub_1012F3250 instruction=LDR             X9, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F3478 type=Data_Read sourceFunction=0x1012F3250:sub_1012F3250 instruction=LDR             X11, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F35F0 type=Data_Read sourceFunction=0x1012F3564:sub_1012F3564 instruction=LDR             X14, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F367C type=Data_Read sourceFunction=0x1012F3564:sub_1012F3564 instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F3760 type=Data_Read sourceFunction=0x1012F3564:sub_1012F3564 instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F3814 type=Data_Read sourceFunction=0x1012F3564:sub_1012F3564 instruction=LDR             X8, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F3864 type=Data_Read sourceFunction=0x1012F3564:sub_1012F3564 instruction=LDR             X8, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F3F04 type=Data_Read sourceFunction=0x1012F3C74:sub_1012F3C74 instruction=LDR             X9, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F4088 type=Data_Read sourceFunction=0x1012F3C74:sub_1012F3C74 instruction=LDR             X11, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F4890 type=Data_Read sourceFunction=0x1012F4848:sub_1012F4848 instruction=LDR             X12, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F4918 type=Data_Read sourceFunction=0x1012F4848:sub_1012F4848 instruction=LDR             X12, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F49CC type=Data_Read sourceFunction=0x1012F4848:sub_1012F4848 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F4A28 type=Data_Read sourceFunction=0x1012F4848:sub_1012F4848 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F57F8 type=Data_Read sourceFunction=0x1012F53E8:sub_1012F53E8 instruction=LDR             X11, [X12,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F5948 type=Data_Read sourceFunction=0x1012F53E8:sub_1012F53E8 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F6644 type=Data_Read sourceFunction=0x1012F5F64:sub_1012F5F64 instruction=LDR             X8, [X8,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F688C type=Data_Read sourceFunction=0x1012F5F64:sub_1012F5F64 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F7264 type=Data_Read sourceFunction=0x1012F5F64:sub_1012F5F64 instruction=LDR             X8, [X8,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F74B4 type=Data_Read sourceFunction=0x1012F5F64:sub_1012F5F64 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F7C60 type=Data_Read sourceFunction=0x1012F7584:sub_1012F7584 instruction=LDR             X11, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F7D88 type=Data_Read sourceFunction=0x1012F7584:sub_1012F7584 instruction=LDR             X11, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F95CC type=Data_Read sourceFunction=0x1012F9524:sub_1012F9524 instruction=LDR             X9, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F974C type=Data_Read sourceFunction=0x1012F9524:sub_1012F9524 instruction=LDR             X11, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F98C4 type=Data_Read sourceFunction=0x1012F9838:sub_1012F9838 instruction=LDR             X14, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F9950 type=Data_Read sourceFunction=0x1012F9838:sub_1012F9838 instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F9A34 type=Data_Read sourceFunction=0x1012F9838:sub_1012F9838 instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F9AE8 type=Data_Read sourceFunction=0x1012F9838:sub_1012F9838 instruction=LDR             X8, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012F9B38 type=Data_Read sourceFunction=0x1012F9838:sub_1012F9838 instruction=LDR             X8, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012FA1D8 type=Data_Read sourceFunction=0x1012F9F48:sub_1012F9F48 instruction=LDR             X9, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012FA358 type=Data_Read sourceFunction=0x1012F9F48:sub_1012F9F48 instruction=LDR             X11, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012FAB60 type=Data_Read sourceFunction=0x1012FAB18:sub_1012FAB18 instruction=LDR             X12, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012FABE8 type=Data_Read sourceFunction=0x1012FAB18:sub_1012FAB18 instruction=LDR             X12, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012FAC9C type=Data_Read sourceFunction=0x1012FAB18:sub_1012FAB18 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012FACF8 type=Data_Read sourceFunction=0x1012FAB18:sub_1012FAB18 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012FB7B8 type=Data_Read sourceFunction=0x1012FB408:sub_1012FB408 instruction=LDR             X11, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012FB8D8 type=Data_Read sourceFunction=0x1012FB408:sub_1012FB408 instruction=LDR             X11, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012FC39C type=Data_Read sourceFunction=0x1012FBCBC:sub_1012FBCBC instruction=LDR             X8, [X8,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012FC5E4 type=Data_Read sourceFunction=0x1012FBCBC:sub_1012FBCBC instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012FCFBC type=Data_Read sourceFunction=0x1012FBCBC:sub_1012FBCBC instruction=LDR             X8, [X8,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012FD208 type=Data_Read sourceFunction=0x1012FBCBC:sub_1012FBCBC instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012FD99C type=Data_Read sourceFunction=0x1012FD2FC:sub_1012FD2FC instruction=LDR             X11, [X12,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012FDAC8 type=Data_Read sourceFunction=0x1012FD2FC:sub_1012FD2FC instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012FF9F4 type=Data_Read sourceFunction=0x1012FF94C:sub_1012FF94C instruction=LDR             X9, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012FFB74 type=Data_Read sourceFunction=0x1012FF94C:sub_1012FF94C instruction=LDR             X11, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012FFCEC type=Data_Read sourceFunction=0x1012FFC60:sub_1012FFC60 instruction=LDR             X14, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012FFD78 type=Data_Read sourceFunction=0x1012FFC60:sub_1012FFC60 instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012FFE5C type=Data_Read sourceFunction=0x1012FFC60:sub_1012FFC60 instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012FFF10 type=Data_Read sourceFunction=0x1012FFC60:sub_1012FFC60 instruction=LDR             X8, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1012FFF60 type=Data_Read sourceFunction=0x1012FFC60:sub_1012FFC60 instruction=LDR             X8, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101300600 type=Data_Read sourceFunction=0x101300370:sub_101300370 instruction=LDR             X9, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101300780 type=Data_Read sourceFunction=0x101300370:sub_101300370 instruction=LDR             X11, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101300F88 type=Data_Read sourceFunction=0x101300F40:sub_101300F40 instruction=LDR             X12, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101301010 type=Data_Read sourceFunction=0x101300F40:sub_101300F40 instruction=LDR             X12, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1013010C4 type=Data_Read sourceFunction=0x101300F40:sub_101300F40 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101301120 type=Data_Read sourceFunction=0x101300F40:sub_101300F40 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101301BE0 type=Data_Read sourceFunction=0x101301830:sub_101301830 instruction=LDR             X11, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101301D00 type=Data_Read sourceFunction=0x101301830:sub_101301830 instruction=LDR             X11, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1013027C4 type=Data_Read sourceFunction=0x1013020E4:sub_1013020E4 instruction=LDR             X8, [X8,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101302A0C type=Data_Read sourceFunction=0x1013020E4:sub_1013020E4 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1013033E4 type=Data_Read sourceFunction=0x1013020E4:sub_1013020E4 instruction=LDR             X8, [X8,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101303630 type=Data_Read sourceFunction=0x1013020E4:sub_1013020E4 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101303E68 type=Data_Read sourceFunction=0x101303700:sub_101303700 instruction=LDR             X11, [X12,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101303FAC type=Data_Read sourceFunction=0x101303700:sub_101303700 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101305AA0 type=Data_Read sourceFunction=0x1013059F8:sub_1013059F8 instruction=LDR             X9, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101305C20 type=Data_Read sourceFunction=0x1013059F8:sub_1013059F8 instruction=LDR             X11, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101305D98 type=Data_Read sourceFunction=0x101305D0C:sub_101305D0C instruction=LDR             X14, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101305E24 type=Data_Read sourceFunction=0x101305D0C:sub_101305D0C instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101305F08 type=Data_Read sourceFunction=0x101305D0C:sub_101305D0C instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101305FBC type=Data_Read sourceFunction=0x101305D0C:sub_101305D0C instruction=LDR             X8, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10130600C type=Data_Read sourceFunction=0x101305D0C:sub_101305D0C instruction=LDR             X8, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1013066AC type=Data_Read sourceFunction=0x10130641C:sub_10130641C instruction=LDR             X9, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101306830 type=Data_Read sourceFunction=0x10130641C:sub_10130641C instruction=LDR             X11, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101307038 type=Data_Read sourceFunction=0x101306FF0:sub_101306FF0 instruction=LDR             X12, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1013070C0 type=Data_Read sourceFunction=0x101306FF0:sub_101306FF0 instruction=LDR             X12, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101307174 type=Data_Read sourceFunction=0x101306FF0:sub_101306FF0 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1013071D0 type=Data_Read sourceFunction=0x101306FF0:sub_101306FF0 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101307FA0 type=Data_Read sourceFunction=0x101307B90:sub_101307B90 instruction=LDR             X11, [X12,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1013080F0 type=Data_Read sourceFunction=0x101307B90:sub_101307B90 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101308DEC type=Data_Read sourceFunction=0x10130870C:sub_10130870C instruction=LDR             X8, [X8,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101309034 type=Data_Read sourceFunction=0x10130870C:sub_10130870C instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101309A0C type=Data_Read sourceFunction=0x10130870C:sub_10130870C instruction=LDR             X8, [X8,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101309C5C type=Data_Read sourceFunction=0x10130870C:sub_10130870C instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10130A418 type=Data_Read sourceFunction=0x101309D50:sub_101309D50 instruction=LDR             X11, [X12,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10130A554 type=Data_Read sourceFunction=0x101309D50:sub_101309D50 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10130C7BC type=Data_Read sourceFunction=0x10130C714:sub_10130C714 instruction=LDR             X9, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10130C93C type=Data_Read sourceFunction=0x10130C714:sub_10130C714 instruction=LDR             X11, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10130CAB4 type=Data_Read sourceFunction=0x10130CA28:sub_10130CA28 instruction=LDR             X14, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10130CB40 type=Data_Read sourceFunction=0x10130CA28:sub_10130CA28 instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10130CC24 type=Data_Read sourceFunction=0x10130CA28:sub_10130CA28 instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10130CCD8 type=Data_Read sourceFunction=0x10130CA28:sub_10130CA28 instruction=LDR             X8, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10130CD28 type=Data_Read sourceFunction=0x10130CA28:sub_10130CA28 instruction=LDR             X8, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10130D3C8 type=Data_Read sourceFunction=0x10130D138:sub_10130D138 instruction=LDR             X9, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10130D54C type=Data_Read sourceFunction=0x10130D138:sub_10130D138 instruction=LDR             X11, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10130DD54 type=Data_Read sourceFunction=0x10130DD0C:sub_10130DD0C instruction=LDR             X12, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10130DDDC type=Data_Read sourceFunction=0x10130DD0C:sub_10130DD0C instruction=LDR             X12, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10130DE90 type=Data_Read sourceFunction=0x10130DD0C:sub_10130DD0C instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10130DEEC type=Data_Read sourceFunction=0x10130DD0C:sub_10130DD0C instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10130ECBC type=Data_Read sourceFunction=0x10130E8AC:sub_10130E8AC instruction=LDR             X11, [X12,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10130EE0C type=Data_Read sourceFunction=0x10130E8AC:sub_10130E8AC instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10130FB08 type=Data_Read sourceFunction=0x10130F428:sub_10130F428 instruction=LDR             X8, [X8,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10130FD50 type=Data_Read sourceFunction=0x10130F428:sub_10130F428 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101310728 type=Data_Read sourceFunction=0x10130F428:sub_10130F428 instruction=LDR             X8, [X8,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101310978 type=Data_Read sourceFunction=0x10130F428:sub_10130F428 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1013110EC type=Data_Read sourceFunction=0x101310A48:sub_101310A48 instruction=LDR             X11, [X23,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101311214 type=Data_Read sourceFunction=0x101310A48:sub_101310A48 instruction=LDR             X11, [X23,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101312B34 type=Data_Read sourceFunction=0x101312A8C:sub_101312A8C instruction=LDR             X9, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101312CB4 type=Data_Read sourceFunction=0x101312A8C:sub_101312A8C instruction=LDR             X11, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101312E2C type=Data_Read sourceFunction=0x101312DA0:sub_101312DA0 instruction=LDR             X14, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101312EB8 type=Data_Read sourceFunction=0x101312DA0:sub_101312DA0 instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101312F9C type=Data_Read sourceFunction=0x101312DA0:sub_101312DA0 instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101313050 type=Data_Read sourceFunction=0x101312DA0:sub_101312DA0 instruction=LDR             X8, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1013130A0 type=Data_Read sourceFunction=0x101312DA0:sub_101312DA0 instruction=LDR             X8, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101313740 type=Data_Read sourceFunction=0x1013134B0:sub_1013134B0 instruction=LDR             X9, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1013138C0 type=Data_Read sourceFunction=0x1013134B0:sub_1013134B0 instruction=LDR             X11, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1013140C8 type=Data_Read sourceFunction=0x101314080:sub_101314080 instruction=LDR             X12, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101314150 type=Data_Read sourceFunction=0x101314080:sub_101314080 instruction=LDR             X12, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101314204 type=Data_Read sourceFunction=0x101314080:sub_101314080 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101314260 type=Data_Read sourceFunction=0x101314080:sub_101314080 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101314D20 type=Data_Read sourceFunction=0x101314970:sub_101314970 instruction=LDR             X11, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101314E40 type=Data_Read sourceFunction=0x101314970:sub_101314970 instruction=LDR             X11, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101315904 type=Data_Read sourceFunction=0x101315224:sub_101315224 instruction=LDR             X8, [X8,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101315B4C type=Data_Read sourceFunction=0x101315224:sub_101315224 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101316524 type=Data_Read sourceFunction=0x101315224:sub_101315224 instruction=LDR             X8, [X8,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101316770 type=Data_Read sourceFunction=0x101315224:sub_101315224 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101316F20 type=Data_Read sourceFunction=0x101316864:sub_101316864 instruction=LDR             X11, [X12,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101317050 type=Data_Read sourceFunction=0x101316864:sub_101316864 instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101319040 type=Data_Read sourceFunction=0x101318F98:sub_101318F98 instruction=LDR             X9, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1013191C0 type=Data_Read sourceFunction=0x101318F98:sub_101318F98 instruction=LDR             X11, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101319338 type=Data_Read sourceFunction=0x1013192AC:sub_1013192AC instruction=LDR             X14, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1013193C4 type=Data_Read sourceFunction=0x1013192AC:sub_1013192AC instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1013194A8 type=Data_Read sourceFunction=0x1013192AC:sub_1013192AC instruction=LDR             X10, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10131955C type=Data_Read sourceFunction=0x1013192AC:sub_1013192AC instruction=LDR             X8, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x1013195AC type=Data_Read sourceFunction=0x1013192AC:sub_1013192AC instruction=LDR             X8, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101319C4C type=Data_Read sourceFunction=0x1013199BC:sub_1013199BC instruction=LDR             X9, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x101319DCC type=Data_Read sourceFunction=0x1013199BC:sub_1013199BC instruction=LDR             X11, [X21,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10131A5D4 type=Data_Read sourceFunction=0x10131A58C:sub_10131A58C instruction=LDR             X12, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10131A65C type=Data_Read sourceFunction=0x10131A58C:sub_10131A58C instruction=LDR             X12, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10131A710 type=Data_Read sourceFunction=0x10131A58C:sub_10131A58C instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10131A76C type=Data_Read sourceFunction=0x10131A58C:sub_10131A58C instruction=LDR             X11, [X11,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREF from=0x10131B22C type=Data_Read sourceFunction=0x10131AE7C:sub_10131AE7C instruction=LDR             X11, [X22,#(qword_10D535EB8 - 0x10D535EA8)]
+  XREFS_TRUNCATED shown=256 total=1151
+
+XREF_TARGET label=extension_word_plus_68 ea=0x10D535F20 count=6
+  XREF from=0x1012E086C type=Data_Read sourceFunction=0x1012E07AC:sub_1012E07AC instruction=LDR             W12, [X10,#(dword_10D535F20 - 0x10D535EA8)]
+  XREF from=0x10131D634 type=Data_Read sourceFunction=0x10131D5D8:sub_10131D5D8 instruction=LDR             W9, [X21,#(dword_10D535F20 - 0x10D535EA8)]
+  XREF from=0x10132D688 type=Data_Read sourceFunction=0x10132D628:sub_10132D628 instruction=LDR             W10, [X23,#(dword_10D535F20 - 0x10D535EA8)]
+  XREF from=0x10132D728 type=Data_Read sourceFunction=0x10132D704:sub_10132D704 instruction=LDR             W10, [X23,#(dword_10D535F20 - 0x10D535EA8)]
+  XREF from=0x10132D794 type=Data_Read sourceFunction=0x10132D704:sub_10132D704 instruction=LDR             W10, [X23,#(dword_10D535F20 - 0x10D535EA8)]
+  XREF from=0x106C6D544 type=Data_Read sourceFunction=0x106C6D50C:sub_106C6D50C instruction=LDR             W8, [X8,#(dword_10D535F20 - 0x10D535EA8)]
+
+REMAINING EXTENSION READERS AND CAPACITY FUNCTIONS
+
+FUNCTION_DUMP label=extension_reader_A requestedEA=0x1012E07AC
+  start=0x1012E07AC end=0x1012E0B54 size=0x3A8 name=sub_1012E07AC
+  comment=''
+  repeatableComment=''
+  0x1012E07AC: SUB             SP, SP, #0x90
+  0x1012E07B0: STP             D9, D8, [SP,#0x80+var_40]
+  0x1012E07B4: STP             X24, X23, [SP,#0x80+var_30]
+  0x1012E07B8: STP             X22, X21, [SP,#0x80+var_20]
+  0x1012E07BC: STP             X20, X19, [SP,#0x80+var_10]
+  0x1012E07C0: STP             X29, X30, [SP,#0x80+var_s0]
+  0x1012E07C4: ADD             X29, SP, #0x80
+  0x1012E07C8: MOV             X20, X1
+  0x1012E07CC: MOV             X19, X0
+  0x1012E07D0: ADRP            X21, #byte_10D5244C8@PAGE
+  0x1012E07D4: LDRB            W8, [X21,#byte_10D5244C8@PAGEOFF]
+  0x1012E07D8: ADRP            X24, #aP_73@PAGE; "\nף;\n"
+  0x1012E07DC: CMP             W8, #1
+  0x1012E07E0: B.NE            loc_1012E0820
+  0x1012E07E4: LDRB            W8, [X19,#0x8C]
+  0x1012E07E8: ADRP            X9, #byte_10D21AAB1@PAGE
+  0x1012E07EC: STRB            W8, [X9,#byte_10D21AAB1@PAGEOFF]
+  0x1012E07F0: LDR             W0, [X19,#0x88]
+  0x1012E07F4: CBNZ            W8, loc_1012E08AC
+  0x1012E07F8: BL              sub_1012E1010
+  0x1012E07FC: LDRB            W8, [X21,#byte_10D5244C8@PAGEOFF]
+  0x1012E0800: TBNZ            W8, #0, loc_1012E08B8
+  0x1012E0804: LDRB            W8, [X19,#0x8C]
+  0x1012E0808: ADRP            X9, #dword_10D21A448@PAGE
+  0x1012E080C: LDR             W9, [X9,#dword_10D21A448@PAGEOFF]
+  0x1012E0810: CMP             W9, #0
+  0x1012E0814: CSET            W9, EQ
+  0x1012E0818: ORR             W22, W8, W9
+  0x1012E081C: B               loc_1012E08BC
+  0x1012E0820: ADRL            X9, xmmword_10D21A9B0
+  0x1012E0828: STUR            XZR, [X9,#(xmmword_10D21AAA0+0xD - 0x10D21A9B0)]
+  0x1012E082C: MOVI            V0.16B, #0
+  0x1012E0830: STP             Q0, Q0, [X9,#(dword_10D21AA90 - 0x10D21A9B0)]
+  0x1012E0834: STP             Q0, Q0, [X9,#(xmmword_10D21AA70 - 0x10D21A9B0)]
+  0x1012E0838: STP             Q0, Q0, [X9,#(xmmword_10D21AA50 - 0x10D21A9B0)]
+  0x1012E083C: STP             Q0, Q0, [X9,#(xmmword_10D21AA30 - 0x10D21A9B0)]
+  0x1012E0840: STP             Q0, Q0, [X9,#(xmmword_10D21AA10 - 0x10D21A9B0)]
+  0x1012E0844: STP             Q0, Q0, [X9,#(xmmword_10D21A9F0 - 0x10D21A9B0)]
+  0x1012E0848: STP             Q0, Q0, [X9,#(xmmword_10D21A9D0 - 0x10D21A9B0)]
+  0x1012E084C: STP             Q0, Q0, [X9]
+  0x1012E0850: MOV             W8, #1
+  0x1012E0854: STRB            W8, [X9,#(byte_10D21AAB4 - 0x10D21A9B0)]
+  0x1012E0858: LDRB            W8, [X19,#0x8C]
+  0x1012E085C: STRB            W8, [X9,#(byte_10D21AAB0 - 0x10D21A9B0)]
+  0x1012E0860: ADRL            X10, dword_10D535EA8
+  0x1012E0868: LDR             W11, [X10,#(dword_10D535ECC - 0x10D535EA8)]
+  0x1012E086C: LDR             W12, [X10,#(dword_10D535F20 - 0x10D535EA8)]
+  0x1012E0870: LDR             W10, [X10]
+  0x1012E0874: ADD             W10, W12, W10
+  0x1012E0878: SUB             W10, W11, W10
+  0x1012E087C: ADRL            X11, xmmword_10D535C38
+  0x1012E0884: STR             W10, [X9,#(xmmword_10D21AA80+8 - 0x10D21A9B0)]
+  0x1012E0888: LDR             W10, [X11,#(dword_10D535C58 - 0x10D535C38)]
+  0x1012E088C: STR             W10, [X9,#(dword_10D21AA90 - 0x10D21A9B0)]
+  0x1012E0890: LDR             S0, [X24,#aP_73@PAGEOFF]; "\nף;\n"
+  0x1012E0894: FCVT            D0, S0
+  0x1012E0898: STR             D0, [X9,#(xmmword_10D21A9B0+8 - 0x10D21A9B0)]
+  0x1012E089C: ADRP            X9, #byte_10D21AAB1@PAGE
+  0x1012E08A0: STRB            W8, [X9,#byte_10D21AAB1@PAGEOFF]
+  0x1012E08A4: LDR             W0, [X19,#0x88]
+  0x1012E08A8: CBZ             W8, loc_1012E07F8
+  0x1012E08AC: BL              sub_1012E0B60
+  0x1012E08B0: LDRB            W8, [X21,#byte_10D5244C8@PAGEOFF]
+  0x1012E08B4: TBZ             W8, #0, loc_1012E0804
+  0x1012E08B8: MOV             W22, #0
+  0x1012E08BC: BL              j__mach_absolute_time_1
+  0x1012E08C0: UCVTF           D0, X0
+  0x1012E08C4: ADRL            X23, qword_10D4D3590
+  0x1012E08CC: LDR             D1, [X23]
+  0x1012E08D0: FMUL            D0, D1, D0
+  0x1012E08D4: MOV             X8, #0x4170000000000000
+  0x1012E08D8: FMOV            D1, X8
+  0x1012E08DC: FADD            D8, D0, D1
+  0x1012E08E0: LDR             D0, [X19,#0xC0]
+  0x1012E08E4: FCMP            D0, #0.0
+  0x1012E08E8: B.NE            loc_1012E0908
+  0x1012E08EC: STR             D8, [X19,#0xC0]
+  0x1012E08F0: LDR             S0, [X24,#aP_73@PAGEOFF]; "\nף;\n"
+  0x1012E08F4: FCVT            D0, S0
+  0x1012E08F8: CMP             W20, #0
+  0x1012E08FC: FMOV            D1, XZR
+  0x1012E0900: FCSEL           D0, D0, D1, NE
+  0x1012E0904: STR             D0, [X19,#0x100]
+  0x1012E0908: TBNZ            W22, #0, loc_1012E0914
+  0x1012E090C: LDRB            W8, [X21,#byte_10D5244C8@PAGEOFF]
+  0x1012E0910: TBNZ            W8, #0, loc_1012E0918
+  0x1012E0914: STP             XZR, XZR, [X19,#0x90]
+  0x1012E0918: LDRB            W8, [X19,#0x8D]
+  0x1012E091C: TBNZ            W8, #0, loc_1012E092C
+  0x1012E0920: MOV             X0, X19
+  0x1012E0924: BL              sub_1013CD178
+  0x1012E0928: STR             WZR, [X19,#0xA4]
+  0x1012E092C: LDRB            W8, [X19,#0x8C]
+  0x1012E0930: CMP             W8, #1
+  0x1012E0934: B.NE            loc_1012E0944
+  0x1012E0938: LDR             W0, [X19,#0x88]
+  0x1012E093C: BL              sub_1012E2290
+  0x1012E0940: B               loc_1012E0978
+  0x1012E0944: LDR             W8, [X19,#0xA4]
+  0x1012E0948: CBZ             W8, loc_1012E0970
+  0x1012E094C: LDRB            W9, [X19,#0x8D]
+  0x1012E0950: CMP             W9, #1
+  0x1012E0954: B.NE            loc_1012E0970
+  0x1012E0958: LDR             D0, [X19,#0x100]
+  0x1012E095C: FCMP            D0, #0.0
+  0x1012E0960: B.LS            loc_1012E0970
+  0x1012E0964: SUB             W8, W8, #1
+  0x1012E0968: STR             W8, [X19,#0xA4]
+  0x1012E096C: B               loc_1012E0978
+  0x1012E0970: LDR             W0, [X19,#0x88]
+  0x1012E0974: BL              sub_1012E2294
+  0x1012E0978: MOV             X0, X19
+  0x1012E097C: BL              sub_1013CD198
+  0x1012E0980: ADRP            X8, #byte_10D52458D@PAGE
+  0x1012E0984: LDRB            W8, [X8,#byte_10D52458D@PAGEOFF]
+  0x1012E0988: STRB            W8, [X21,#byte_10D5244C8@PAGEOFF]
+  0x1012E098C: BL              j__mach_absolute_time_1
+  0x1012E0990: UCVTF           D0, X0
+  0x1012E0994: LDR             D1, [X23]
+  0x1012E0998: FMUL            D0, D1, D0
+  0x1012E099C: MOV             X8, #0x4170000000000000
+  0x1012E09A0: FMOV            D1, X8
+  0x1012E09A4: FADD            D2, D0, D1
+  0x1012E09A8: FSUB            D0, D2, D8
+  0x1012E09AC: LDR             D3, [X19,#0xC0]
+  0x1012E09B0: FSUB            D1, D2, D3
+  0x1012E09B4: ADRL            X9, xmmword_10D21AA10
+  0x1012E09BC: LDP             D4, D6, [X9]
+  0x1012E09C0: FADD            D4, D0, D4
+  0x1012E09C4: STR             D4, [X9]
+  0x1012E09C8: LDP             D5, D4, [X19,#0x90]
+  0x1012E09CC: FADD            D4, D4, D0
+  0x1012E09D0: FADD            D5, D1, D5
+  0x1012E09D4: STP             D5, D4, [X19,#0x90]
+  0x1012E09D8: LDR             W8, [X9,#(xmmword_10D21AA20 - 0x10D21AA10)]
+  0x1012E09DC: ADD             W10, W8, #1
+  0x1012E09E0: STR             W10, [X9,#(xmmword_10D21AA20 - 0x10D21AA10)]
+  0x1012E09E4: FCMP            D0, D6
+  0x1012E09E8: B.LE            loc_1012E09FC
+  0x1012E09EC: ADRL            X9, (xmmword_10D21AA10+8)
+  0x1012E09F4: STR             D0, [X9]
+  0x1012E09F8: STR             W8, [X9,#(xmmword_10D21AA20+4 - 0x10D21AA18)]
+  0x1012E09FC: ADRP            X8, #xmmword_10D21A9B0@PAGE
+  0x1012E0A00: LDR             D6, [X8,#xmmword_10D21A9B0@PAGEOFF]
+  0x1012E0A04: FADD            D6, D0, D6
+  0x1012E0A08: STR             D6, [X8,#xmmword_10D21A9B0@PAGEOFF]
+  0x1012E0A0C: ADRP            X8, #byte_10D524498@PAGE
+  0x1012E0A10: LDRB            W8, [X8,#byte_10D524498@PAGEOFF]
+  0x1012E0A14: CMP             W8, #5
+  0x1012E0A18: B.CC            loc_1012E0B04
+  0x1012E0A1C: LDRB            W8, [X21,#byte_10D5244C8@PAGEOFF]
+  0x1012E0A20: CMP             W8, #1
+  0x1012E0A24: B.NE            loc_1012E0A74
+  0x1012E0A28: LDR             D4, [X19,#0x100]
+  0x1012E0A2C: FADD            D3, D3, D4
+  0x1012E0A30: FSUB            D2, D2, D3
+  0x1012E0A34: FCMP            D2, #0.0
+  0x1012E0A38: FMOV            D3, XZR
+  0x1012E0A3C: FCSEL           D2, D3, D2, MI
+  0x1012E0A40: MOV             X8, #0x408F400000000000
+  0x1012E0A48: FMOV            D3, X8
+  0x1012E0A4C: FMUL            D1, D1, D3
+  0x1012E0A50: FMUL            D0, D0, D3
+  0x1012E0A54: FMUL            D2, D2, D3
+  0x1012E0A58: STP             D1, D0, [SP,#0x80+var_80]
+  0x1012E0A5C: STR             D2, [SP,#0x80+var_70]
+  0x1012E0A60: ADRL            X0, byte_10D524498
+  0x1012E0A68: ADRL            X1, off_10B62F028; "GC Reachability iteration time: %.2f ms"...
+  0x1012E0A70: B               loc_1012E0B00
+  0x1012E0A74: MOV             X8, #0x408F400000000000
+  0x1012E0A7C: FMOV            D0, X8
+  0x1012E0A80: FMUL            D9, D4, D0
+  0x1012E0A84: FMUL            D8, D5, D0
+  0x1012E0A88: STP             D8, D9, [SP,#0x80+var_80]
+  0x1012E0A8C: ADRL            X20, byte_10D524498
+  0x1012E0A94: ADRL            X1, off_10B62F048; "G"
+  0x1012E0A9C: MOV             X0, X20
+  0x1012E0AA0: BL              sub_10106FB24
+  0x1012E0AA4: LDRB            W8, [X20]
+  0x1012E0AA8: CMP             W8, #5
+  0x1012E0AAC: B.CC            loc_1012E0B04
+  0x1012E0AB0: ADRL            X8, aIncremental_0; "Incremental "
+  0x1012E0AB8: ADRL            X9, word_10A89FC26
+  0x1012E0AC0: TST             W22, #1
+  0x1012E0AC4: CSEL            X8, X9, X8, NE
+  0x1012E0AC8: FMOV            D0, XZR
+  0x1012E0ACC: FDIV            D0, D0, D9
+  0x1012E0AD0: FCVTZS          W10, D0
+  0x1012E0AD4: ADRL            X11, xmmword_10D535C38
+  0x1012E0ADC: LDR             W11, [X11,#(dword_10D535C58 - 0x10D535C38)]
+  0x1012E0AE0: STP             XZR, XZR, [SP,#0x80+var_68]
+  0x1012E0AE4: STP             X9, X11, [SP,#0x80+var_58]
+  0x1012E0AE8: ADRL            X0, byte_10D524498
+  0x1012E0AF0: STP             X8, X10, [SP,#0x80+var_78]
+  0x1012E0AF4: ADRL            X1, off_10B62F068; "%"
+  0x1012E0AFC: STR             D8, [SP,#0x80+var_80]
+  0x1012E0B00: BL              sub_10106FB24
+  0x1012E0B04: STR             XZR, [X19,#0x100]
+  0x1012E0B08: STR             XZR, [X19,#0xC0]
+  0x1012E0B0C: LDRB            W8, [X19,#0x8C]
+  0x1012E0B10: LDR             W0, [X19,#0x88]
+  0x1012E0B14: CMP             W8, #1
+  0x1012E0B18: B.NE            loc_1012E0B38
+  0x1012E0B1C: LDP             X29, X30, [SP,#0x80+var_s0]
+  0x1012E0B20: LDP             X20, X19, [SP,#0x80+var_10]
+  0x1012E0B24: LDP             X22, X21, [SP,#0x80+var_20]
+  0x1012E0B28: LDP             X24, X23, [SP,#0x80+var_30]
+  0x1012E0B2C: LDP             D9, D8, [SP,#0x80+var_40]
+  0x1012E0B30: ADD             SP, SP, #0x90
+  0x1012E0B34: B               sub_1012E1880
+  0x1012E0B38: LDP             X29, X30, [SP,#0x80+var_s0]
+  0x1012E0B3C: LDP             X20, X19, [SP,#0x80+var_10]
+  0x1012E0B40: LDP             X22, X21, [SP,#0x80+var_20]
+  0x1012E0B44: LDP             X24, X23, [SP,#0x80+var_30]
+  0x1012E0B48: LDP             D9, D8, [SP,#0x80+var_40]
+  0x1012E0B4C: ADD             SP, SP, #0x90
+  0x1012E0B50: B               sub_1012E1DF8
+  DisassemblyLines=217
+
+PSEUDOCODE label=extension_reader_A requestedEA=0x1012E07AC
+  __int64 __fastcall sub_1012E07AC(__int64 a1, int a2)
+  {
+    __int64 v4; // x0
+    char v5; // w22
+    int v6; // w8
+    double v7; // d8
+    double v8; // d0
+    int v9; // w8
+    double v10; // d2
+    double v11; // d3
+    double v12; // d6
+    double v13; // d4
+    int v14; // w8
+    __int16 **v15; // x1
+    __int64 v16; // x0
+  
+    if ( byte_10D5244C8 == 1 )
+    {
+      byte_10D21AAB1 = *(_BYTE *)(a1 + 140);
+      v4 = *(unsigned int *)(a1 + 136);
+      if ( byte_10D21AAB1 == 0 )
+        goto LABEL_3;
+  LABEL_6:
+      sub_1012E0B60(v4);
+      if ( (byte_10D5244C8 & 1) == 0 )
+        goto LABEL_4;
+      goto LABEL_7;
+    }
+    *(_QWORD *)((char *)&xmmword_10D21AAA0 + 13) = 0x100000000000000LL;
+    *(_OWORD *)&dword_10D21AA90 = 0u;
+    xmmword_10D21AAA0 = 0u;
+    xmmword_10D21AA70 = 0u;
+    xmmword_10D21AA80 = 0u;
+    xmmword_10D21AA50 = 0u;
+    xmmword_10D21AA60 = 0u;
+    xmmword_10D21AA30 = 0u;
+    xmmword_10D21AA40 = 0u;
+    xmmword_10D21AA10 = 0u;
+    xmmword_10D21AA20 = 0u;
+    xmmword_10D21A9F0 = 0u;
+    xmmword_10D21AA00 = 0u;
+    xmmword_10D21A9D0 = 0u;
+    xmmword_10D21A9E0 = 0u;
+    xmmword_10D21A9B0 = 0u;
+    xmmword_10D21A9C0 = 0u;
+    v6 = *(unsigned __int8 *)(a1 + 140);
+    byte_10D21AAB0 = v6;
+    DWORD2(xmmword_10D21AA80) = dword_10D535ECC - (dword_10D535F20 + dword_10D535EA8);
+    dword_10D21AA90 = dword_10D535C58;
+    *((double *)&xmmword_10D21A9B0 + 1) = *(float *)aP_73;
+    byte_10D21AAB1 = v6;
+    v4 = *(unsigned int *)(a1 + 136);
+    if ( v6 != 0 )
+      goto LABEL_6;
+  LABEL_3:
+    sub_1012E1010(v4);
+    if ( (byte_10D5244C8 & 1) == 0 )
+    {
+  LABEL_4:
+      v5 = *(_BYTE *)(a1 + 140) | (dword_10D21A448 == 0);
+      goto LABEL_8;
+    }
+  LABEL_7:
+    v5 = 0;
+  LABEL_8:
+    v7 = *(double *)&qword_10D4D3590 * (double)j__mach_absolute_time_1() + 16777216.0;
+    if ( *(double *)(a1 + 192) == 0.0 )
+    {
+      *(double *)(a1 + 192) = v7;
+      v8 = *(float *)aP_73;
+      if ( a2 == 0 )
+        v8 = 0.0;
+      *(double *)(a1 + 256) = v8;
+    }
+    if ( (v5 & 1) != 0 || (byte_10D5244C8 & 1) == 0 )
+    {
+      *(_QWORD *)(a1 + 144) = 0;
+      *(_QWORD *)(a1 + 152) = 0;
+    }
+    if ( (*(_BYTE *)(a1 + 141) & 1) == 0 )
+    {
+      sub_1013CD178(a1);
+      *(_DWORD *)(a1 + 164) = 0;
+    }
+    if ( *(_BYTE *)(a1 + 140) == 1 )
+    {
+      sub_1012E2290(*(unsigned int *)(a1 + 136));
+    }
+    else
+    {
+      v9 = *(_DWORD *)(a1 + 164);
+      if ( v9 != 0 && *(_BYTE *)(a1 + 141) == 1 && *(double *)(a1 + 256) > 0.0 )
+        *(_DWORD *)(a1 + 164) = v9 - 1;
+      else
+        sub_1012E2294(*(unsigned int *)(a1 + 136));
+    }
+    sub_1013CD198(a1);
+    byte_10D5244C8 = byte_10D52458D;
+    v10 = *(double *)&qword_10D4D3590 * (double)j__mach_absolute_time_1() + 16777216.0;
+    v11 = *(double *)(a1 + 192);
+    v12 = *((double *)&xmmword_10D21AA10 + 1);
+    *(double *)&xmmword_10D21AA10 = v10 - v7 + *(double *)&xmmword_10D21AA10;
+    v13 = *(double *)(a1 + 152) + v10 - v7;
+    *(double *)(a1 + 144) = v10 - v11 + *(double *)(a1 + 144);
+    *(double *)(a1 + 152) = v13;
+    v14 = xmmword_10D21AA20;
+    LODWORD(xmmword_10D21AA20) = xmmword_10D21AA20 + 1;
+    if ( v10 - v7 > v12 )
+    {
+      *((double *)&xmmword_10D21AA10 + 1) = v10 - v7;
+      DWORD1(xmmword_10D21AA20) = v14;
+    }
+    *(double *)&xmmword_10D21A9B0 = v10 - v7 + *(double *)&xmmword_10D21A9B0;
+    if ( (unsigned __int8)byte_10D524498 >= 5u )
+    {
+      if ( byte_10D5244C8 == 1 )
+      {
+        v15 = &off_10B62F028;
+      }
+      else
+      {
+        sub_10106FB24(&byte_10D524498, off_10B62F048);
+        if ( (unsigned __int8)byte_10D524498 < 5u )
+          goto LABEL_32;
+        v15 = (__int16 **)off_10B62F068;
+      }
+      sub_10106FB24(&byte_10D524498, v15);
+    }
+  LABEL_32:
+    *(_QWORD *)(a1 + 256) = 0;
+    *(_QWORD *)(a1 + 192) = 0;
+    v16 = *(unsigned int *)(a1 + 136);
+    if ( *(_BYTE *)(a1 + 140) == 1 )
+      return sub_1012E1880(v16);
+    else
+      return sub_1012E1DF8(v16);
+  }
+  PseudocodeLines=137
+
+FUNCTION_DUMP label=extension_reader_B requestedEA=0x10131D5D8
+  start=0x10131D5D8 end=0x10131D6B8 size=0xE0 name=sub_10131D5D8
+  comment=''
+  repeatableComment=''
+  0x10131D5D8: STP             X22, X21, [SP,#-0x10+var_20]!
+  0x10131D5DC: STP             X20, X19, [SP,#0x20+var_10]
+  0x10131D5E0: STP             X29, X30, [SP,#0x20+var_s0]
+  0x10131D5E4: ADD             X29, SP, #0x20
+  0x10131D5E8: MOV             X19, X1
+  0x10131D5EC: MOV             X20, X0
+  0x10131D5F0: ADRL            X21, dword_10D535EA8
+  0x10131D5F8: ADD             X0, X21, #(stru_10D535ED8 - 0x10D535EA8); pthread_mutex_t *
+  0x10131D5FC: BL              j__pthread_mutex_lock
+  0x10131D600: ADRP            X8, #dword_10D06B2A4@PAGE
+  0x10131D604: LDR             W9, [X8,#dword_10D06B2A4@PAGEOFF]
+  0x10131D608: ADRP            X10, #dword_10D06B2A8@PAGE
+  0x10131D60C: LDR             W11, [X10,#dword_10D06B2A8@PAGEOFF]
+  0x10131D610: STR             W11, [X8,#dword_10D06B2A4@PAGEOFF]
+  0x10131D614: STR             W9, [X10,#dword_10D06B2A8@PAGEOFF]
+  0x10131D618: ADRP            X8, #dword_10D06B298@PAGE
+  0x10131D61C: STR             W11, [X8,#dword_10D06B298@PAGEOFF]
+  0x10131D620: ADRP            X8, #dword_10D06B2A0@PAGE
+  0x10131D624: STR             W9, [X8,#dword_10D06B2A0@PAGEOFF]
+  0x10131D628: ADD             X0, X21, #(stru_10D535ED8 - 0x10D535EA8); pthread_mutex_t *
+  0x10131D62C: BL              j__pthread_mutex_unlock
+  0x10131D630: LDR             W8, [X21,#(dword_10D535ECC - 0x10D535EA8)]
+  0x10131D634: LDR             W9, [X21,#(dword_10D535F20 - 0x10D535EA8)]
+  0x10131D638: LDR             W10, [X21]
+  0x10131D63C: ADD             W9, W9, W10
+  0x10131D640: SUB             W8, W8, W9
+  0x10131D644: ADRL            X9, dword_10D5244A4
+  0x10131D64C: LDAXR           WZR, [X9]
+  0x10131D650: STLXR           W10, W8, [X9]
+  0x10131D654: CBNZ            W10, loc_10131D64C
+  0x10131D658: BL              sub_1010C33E4
+  0x10131D65C: CBZ             W0, loc_10131D684
+  0x10131D660: BL              sub_100FB0228
+  0x10131D664: CBZ             W0, loc_10131D684
+  0x10131D668: BL              sub_100F5B410
+  0x10131D66C: CMP             W0, #1
+  0x10131D670: ADRP            X8, #dword_10D06B310@PAGE
+  0x10131D674: LDR             W8, [X8,#dword_10D06B310@PAGEOFF]
+  0x10131D678: CCMP            W8, #0, #4, GT
+  0x10131D67C: CSET            W21, NE
+  0x10131D680: B               loc_10131D688
+  0x10131D684: MOV             W21, #0
+  0x10131D688: ADD             X2, X20, #0xA0
+  0x10131D68C: MOV             X0, X20
+  0x10131D690: MOV             X1, X21
+  0x10131D694: BL              sub_10131DC74
+  0x10131D698: ADD             X3, X20, #0xA0
+  0x10131D69C: MOV             X0, X20
+  0x10131D6A0: MOV             X1, X21
+  0x10131D6A4: MOV             X2, X19
+  0x10131D6A8: LDP             X29, X30, [SP,#0x20+var_s0]
+  0x10131D6AC: LDP             X20, X19, [SP,#0x20+var_10]
+  0x10131D6B0: LDP             X22, X21, [SP+0x20+var_20],#0x30
+  0x10131D6B4: B               sub_10131DE74
+  DisassemblyLines=54
+
+PSEUDOCODE label=extension_reader_B requestedEA=0x10131D5D8
+  __int64 __fastcall sub_10131D5D8(__int64 a1, __int64 a2)
+  {
+    int v4; // w9
+    int v5; // w11
+    __int64 v6; // x0
+    unsigned int v7; // w8
+    _BOOL8 v9; // x21
+  
+    j__pthread_mutex_lock(&stru_10D535ED8);
+    v4 = dword_10D06B2A4;
+    v5 = dword_10D06B2A8;
+    dword_10D06B2A4 = dword_10D06B2A8;
+    dword_10D06B2A8 = v4;
+    dword_10D06B298 = v5;
+    dword_10D06B2A0 = v4;
+    v6 = j__pthread_mutex_unlock(&stru_10D535ED8);
+    v7 = dword_10D535ECC - (dword_10D535F20 + dword_10D535EA8);
+    do
+      __ldaxr((unsigned int *)&dword_10D5244A4);
+    while ( __stlxr(v7, (unsigned int *)&dword_10D5244A4) != 0 );
+    v9 = (unsigned int)sub_1010C33E4(v6) != 0
+      && (unsigned int)sub_100FB0228() != 0
+      && (int)sub_100F5B410() > 1
+      && dword_10D06B310 != 0;
+    sub_10131DC74(a1, v9, a1 + 160);
+    return sub_10131DE74(a1, v9, a2, a1 + 160);
+  }
+  PseudocodeLines=27
+
+FUNCTION_DUMP label=extension_reader_C requestedEA=0x106C6D50C
+  start=0x106C6D50C end=0x106C6D634 size=0x128 name=sub_106C6D50C
+  comment=''
+  repeatableComment=''
+  0x106C6D50C: SUB             SP, SP, #0x50
+  0x106C6D510: STP             X24, X23, [SP,#0x40+var_30]
+  0x106C6D514: STP             X22, X21, [SP,#0x40+var_20]
+  0x106C6D518: STP             X20, X19, [SP,#0x40+var_10]
+  0x106C6D51C: STP             X29, X30, [SP,#0x40+var_s0]
+  0x106C6D520: ADD             X29, SP, #0x40
+  0x106C6D524: MOV             X19, X2
+  0x106C6D528: MOV             X20, X1
+  0x106C6D52C: MOV             X21, X0
+  0x106C6D530: BL              sub_100FEE4B8
+  0x106C6D534: CBZ             W0, loc_106C6D61C
+  0x106C6D538: ADRL            X8, dword_10D535EA8
+  0x106C6D540: LDR             W9, [X8,#(dword_10D535ECC - 0x10D535EA8)]
+  0x106C6D544: LDR             W8, [X8,#(dword_10D535F20 - 0x10D535EA8)]
+  0x106C6D548: SUB             W22, W9, W8
+  0x106C6D54C: ADRL            X23, byte_10D501334
+  0x106C6D554: LDRB            W8, [X23]
+  0x106C6D558: CMP             W8, #5
+  0x106C6D55C: B.CC            loc_106C6D578
+  0x106C6D560: STR             X22, [SP,#0x40+var_40]
+  0x106C6D564: ADRL            X0, byte_10D501334
+  0x106C6D56C: ADRL            X1, off_10C74FA68; "USPGameLuaFunctionLibrary::CheckGarbage"...
+  0x106C6D574: BL              sub_10106FB24
+  0x106C6D578: CMP             W22, W20
+  0x106C6D57C: B.LE            loc_106C6D5B8
+  0x106C6D580: ADRL            X8, qword_10D57B620
+  0x106C6D588: LDR             X0, [X8]
+  0x106C6D58C: MOV             X1, X21
+  0x106C6D590: BL              sub_104795C80
+  0x106C6D594: LDRB            W8, [X23]
+  0x106C6D598: CMP             W8, #5
+  0x106C6D59C: B.CC            loc_106C6D61C
+  0x106C6D5A0: STP             X22, X20, [SP,#0x40+var_40]
+  0x106C6D5A4: ADRL            X0, byte_10D501334
+  0x106C6D5AC: ADRL            X1, off_10C74FA88; "CheckGarbageCollection UObject capacity"...
+  0x106C6D5B4: B               loc_106C6D618
+  0x106C6D5B8: CMP             W22, W19
+  0x106C6D5BC: B.LE            loc_106C6D5F8
+  0x106C6D5C0: ADRL            X8, qword_10D57B620
+  0x106C6D5C8: LDR             X0, [X8]
+  0x106C6D5CC: MOV             W1, #0
+  0x106C6D5D0: BL              sub_104795C80
+  0x106C6D5D4: LDRB            W8, [X23]
+  0x106C6D5D8: CMP             W8, #5
+  0x106C6D5DC: B.CC            loc_106C6D61C
+  0x106C6D5E0: STP             X22, X19, [SP,#0x40+var_40]
+  0x106C6D5E4: ADRL            X0, byte_10D501334
+  0x106C6D5EC: ADRL            X1, off_10C74FAA8; "C"
+  0x106C6D5F4: B               loc_106C6D618
+  0x106C6D5F8: LDRB            W8, [X23]
+  0x106C6D5FC: CMP             W8, #5
+  0x106C6D600: B.CC            loc_106C6D61C
+  0x106C6D604: STR             X22, [SP,#0x40+var_40]
+  0x106C6D608: ADRL            X0, byte_10D501334
+  0x106C6D610: ADRL            X1, off_10C74FAC8; "C"
+  0x106C6D618: BL              sub_10106FB24
+  0x106C6D61C: LDP             X29, X30, [SP,#0x40+var_s0]
+  0x106C6D620: LDP             X20, X19, [SP,#0x40+var_10]
+  0x106C6D624: LDP             X22, X21, [SP,#0x40+var_20]
+  0x106C6D628: LDP             X24, X23, [SP,#0x40+var_30]
+  0x106C6D62C: ADD             SP, SP, #0x50 ; 'P'
+  0x106C6D630: RET
+  DisassemblyLines=62
+
+PSEUDOCODE label=extension_reader_C requestedEA=0x106C6D50C
+  __int64 __fastcall sub_106C6D50C(__int64 a1, __int64 a2, int a3)
+  {
+    int v4; // w20
+    __int64 result; // x0
+    int v7; // w22
+    char **v8; // x1
+  
+    v4 = a2;
+    result = sub_100FEE4B8(a1, a2);
+    if ( (_DWORD)result != 0 )
+    {
+      v7 = dword_10D535ECC - dword_10D535F20;
+      if ( (unsigned __int8)byte_10D501334 >= 5u )
+        result = sub_10106FB24(&byte_10D501334, &off_10C74FA68);
+      if ( v7 <= v4 )
+      {
+        if ( v7 <= a3 )
+        {
+          if ( (unsigned __int8)byte_10D501334 < 5u )
+            return result;
+          v8 = off_10C74FAC8;
+        }
+        else
+        {
+          result = sub_104795C80(qword_10D57B620, 0);
+          if ( (unsigned __int8)byte_10D501334 < 5u )
+            return result;
+          v8 = off_10C74FAA8;
+        }
+      }
+      else
+      {
+        result = sub_104795C80(qword_10D57B620, a1);
+        if ( (unsigned __int8)byte_10D501334 < 5u )
+          return result;
+        v8 = (char **)&off_10C74FA88;
+      }
+      return sub_10106FB24(&byte_10D501334, v8);
+    }
+    return result;
+  }
+  PseudocodeLines=41
+
+FUNCTION_DUMP label=array_capacity_path_A requestedEA=0x10132D628
+  start=0x10132D628 end=0x10132D704 size=0xDC name=sub_10132D628
+  comment=''
+  repeatableComment=''
+  0x10132D628: STP             X24, X23, [SP,#-0x10+var_30]!
+  0x10132D62C: STP             X22, X21, [SP,#0x30+var_20]
+  0x10132D630: STP             X20, X19, [SP,#0x30+var_10]
+  0x10132D634: STP             X29, X30, [SP,#0x30+var_s0]
+  0x10132D638: ADD             X29, SP, #0x30
+  0x10132D63C: MOV             X19, X0
+  0x10132D640: MOV             W22, #0x32 ; '2'
+  0x10132D644: ADRL            X23, dword_10D535EA8
+  0x10132D64C: MOV             W24, #0x18
+  0x10132D650: B               loc_10132D684
+  0x10132D654: LSR             X9, X8, #0x10
+  0x10132D658: AND             W8, W8, #0xFFFF
+  0x10132D65C: LDR             X10, [X23,#(qword_10D535EB8 - 0x10D535EA8)]
+  0x10132D660: LDR             X9, [X10,X9,LSL#3]
+  0x10132D664: UMADDL          X0, W8, W24, X9
+  0x10132D668: MOV             W1, #0x40000000
+  0x10132D66C: BL              sub_1012DD214
+  0x10132D670: MOV             W0, #0xD
+  0x10132D674: MOV             X1, X20
+  0x10132D678: BL              sub_10132D704
+  0x10132D67C: SUBS            W22, W22, #1
+  0x10132D680: B.EQ            loc_10132D6F0
+  0x10132D684: LDP             W8, W9, [X23,#(dword_10D535EC8 - 0x10D535EA8)]
+  0x10132D688: LDR             W10, [X23,#(dword_10D535F20 - 0x10D535EA8)]
+  0x10132D68C: SUB             W8, W8, W9
+  0x10132D690: ADD             W8, W8, W10
+  0x10132D694: CMP             W8, #0x10,LSL#12
+  0x10132D698: B.LT            loc_10132D6F0
+  0x10132D69C: BL              sub_101356400
+  0x10132D6A0: BL              sub_101341448
+  0x10132D6A4: CBZ             X0, loc_10132D6F0
+  0x10132D6A8: MOV             X20, X0
+  0x10132D6AC: LDP             W21, W8, [X19,#8]
+  0x10132D6B0: SXTW            X21, W21
+  0x10132D6B4: ADD             W9, W21, #1
+  0x10132D6B8: STR             W9, [X19,#8]
+  0x10132D6BC: CMP             W9, W8
+  0x10132D6C0: B.LS            loc_10132D6D0
+  0x10132D6C4: MOV             X0, X19
+  0x10132D6C8: MOV             X1, X21
+  0x10132D6CC: BL              sub_1013462FC
+  0x10132D6D0: LDR             X8, [X19]
+  0x10132D6D4: STR             X20, [X8,X21,LSL#3]
+  0x10132D6D8: LDR             W8, [X20,#0xC]
+  0x10132D6DC: LDR             W9, [X23,#(dword_10D535ECC - 0x10D535EA8)]
+  0x10132D6E0: CMP             W8, W9
+  0x10132D6E4: B.LT            loc_10132D654
+  0x10132D6E8: MOV             X0, #0
+  0x10132D6EC: B               loc_10132D668
+  0x10132D6F0: LDP             X29, X30, [SP,#0x30+var_s0]
+  0x10132D6F4: LDP             X20, X19, [SP,#0x30+var_10]
+  0x10132D6F8: LDP             X22, X21, [SP,#0x30+var_20]
+  0x10132D6FC: LDP             X24, X23, [SP+0x30+var_30],#0x40
+  0x10132D700: RET
+  DisassemblyLines=54
+
+PSEUDOCODE label=array_capacity_path_A requestedEA=0x10132D628
+  __int64 __fastcall sub_10132D628(__int64 result)
+  {
+    __int64 v1; // x19
+    int i; // w22
+    __int64 v3; // x0
+    __int64 v4; // x0
+    __int64 v5; // x20
+    unsigned int v6; // w8
+    __int64 v7; // x21
+    unsigned __int64 v8; // x8
+  
+    v1 = result;
+    for ( i = 50; i != 0; --i )
+    {
+      if ( dword_10D535EC8 - dword_10D535ECC + dword_10D535F20 < 0x10000 )
+        break;
+      v4 = sub_101356400();
+      result = sub_101341448(v4);
+      if ( result == 0 )
+        break;
+      v5 = result;
+      v6 = *(_DWORD *)(v1 + 12);
+      v7 = *(int *)(v1 + 8);
+      *(_DWORD *)(v1 + 8) = v7 + 1;
+      if ( (int)v7 + 1 > v6 )
+        sub_1013462FC(v1, v7);
+      *(_QWORD *)(*(_QWORD *)v1 + 8 * v7) = v5;
+      v8 = *(unsigned int *)(v5 + 12);
+      v3 = (int)v8 < dword_10D535ECC
+         ? *(_QWORD *)(qword_10D535EB8 + 8 * (v8 >> 16)) + 24LL * (unsigned __int16)*(_DWORD *)(v5 + 12)
+         : 0LL;
+      sub_1012DD214(v3, 0x40000000);
+      result = sub_10132D704(13, v5);
+    }
+    return result;
+  }
+  PseudocodeLines=36
+
+FUNCTION_DUMP label=array_capacity_path_B requestedEA=0x10132D704
+  start=0x10132D704 end=0x10132D804 size=0x100 name=sub_10132D704
+  comment=''
+  repeatableComment=''
+  0x10132D704: CBZ             W0, locret_10132D800
+  0x10132D708: STP             X24, X23, [SP,#-0x10+var_30]!
+  0x10132D70C: STP             X22, X21, [SP,#0x30+var_20]
+  0x10132D710: STP             X20, X19, [SP,#0x30+var_10]
+  0x10132D714: STP             X29, X30, [SP,#0x30+var_s0]
+  0x10132D718: ADD             X29, SP, #0x30
+  0x10132D71C: ADRL            X23, dword_10D535EA8
+  0x10132D724: LDP             W8, W9, [X23,#(dword_10D535EC8 - 0x10D535EA8)]
+  0x10132D728: LDR             W10, [X23,#(dword_10D535F20 - 0x10D535EA8)]
+  0x10132D72C: SUB             W8, W8, W9
+  0x10132D730: ADD             W8, W8, W10
+  0x10132D734: CMP             W8, #0x10,LSL#12
+  0x10132D738: B.LT            loc_10132D7F0
+  0x10132D73C: MOV             X19, X1
+  0x10132D740: MOV             X20, X0
+  0x10132D744: BL              sub_101356400
+  0x10132D748: BL              sub_101341448
+  0x10132D74C: CBZ             X0, loc_10132D7F0
+  0x10132D750: MOV             X21, X0
+  0x10132D754: SUB             W20, W20, #1
+  0x10132D758: MOV             X0, X20
+  0x10132D75C: MOV             X1, X21
+  0x10132D760: BL              sub_10132D704
+  0x10132D764: LDP             W22, W8, [X19,#0x30]
+  0x10132D768: SXTW            X22, W22
+  0x10132D76C: ADD             W9, W22, #1
+  0x10132D770: STR             W9, [X19,#0x30]
+  0x10132D774: CMP             W9, W8
+  0x10132D778: B.LS            loc_10132D788
+  0x10132D77C: ADD             X0, X19, #0x28 ; '('
+  0x10132D780: MOV             X1, X22
+  0x10132D784: BL              sub_1013462FC
+  0x10132D788: LDUR            X8, [X19,#0x28]
+  0x10132D78C: STR             X21, [X8,X22,LSL#3]
+  0x10132D790: LDP             W8, W9, [X23,#(dword_10D535EC8 - 0x10D535EA8)]
+  0x10132D794: LDR             W10, [X23,#(dword_10D535F20 - 0x10D535EA8)]
+  0x10132D798: SUB             W8, W8, W9
+  0x10132D79C: ADD             W8, W8, W10
+  0x10132D7A0: CMP             W8, #0x10,LSL#12
+  0x10132D7A4: B.LT            loc_10132D7F0
+  0x10132D7A8: BL              sub_101356400
+  0x10132D7AC: BL              sub_101341448
+  0x10132D7B0: CBZ             X0, loc_10132D7F0
+  0x10132D7B4: MOV             X21, X0
+  0x10132D7B8: MOV             X0, X20
+  0x10132D7BC: MOV             X1, X21
+  0x10132D7C0: BL              sub_10132D704
+  0x10132D7C4: LDP             W20, W8, [X19,#0x30]
+  0x10132D7C8: SXTW            X20, W20
+  0x10132D7CC: ADD             W9, W20, #1
+  0x10132D7D0: STR             W9, [X19,#0x30]
+  0x10132D7D4: CMP             W9, W8
+  0x10132D7D8: B.LS            loc_10132D7E8
+  0x10132D7DC: ADD             X0, X19, #0x28 ; '('
+  0x10132D7E0: MOV             X1, X20
+  0x10132D7E4: BL              sub_1013462FC
+  0x10132D7E8: LDUR            X8, [X19,#0x28]
+  0x10132D7EC: STR             X21, [X8,X20,LSL#3]
+  0x10132D7F0: LDP             X29, X30, [SP,#0x30+var_s0]
+  0x10132D7F4: LDP             X20, X19, [SP,#0x30+var_10]
+  0x10132D7F8: LDP             X22, X21, [SP,#0x30+var_20]
+  0x10132D7FC: LDP             X24, X23, [SP+0x30+var_30],#0x40
+  0x10132D800: RET
+  DisassemblyLines=63
+
+PSEUDOCODE label=array_capacity_path_B requestedEA=0x10132D704
+  __int64 __fastcall sub_10132D704(__int64 result, __int64 a2)
+  {
+    int v3; // w20
+    __int64 v4; // x0
+    __int64 v5; // x21
+    __int64 v6; // x20
+    unsigned int v7; // w8
+    __int64 v8; // x22
+    __int64 v9; // x0
+    __int64 v10; // x21
+    unsigned int v11; // w8
+    __int64 v12; // x20
+  
+    if ( (_DWORD)result != 0 && dword_10D535EC8 - dword_10D535ECC + dword_10D535F20 >= 0x10000 )
+    {
+      v3 = result;
+      v4 = sub_101356400();
+      result = sub_101341448(v4);
+      if ( result != 0 )
+      {
+        v5 = result;
+        v6 = (unsigned int)(v3 - 1);
+        result = sub_10132D704(v6, result);
+        v7 = *(_DWORD *)(a2 + 52);
+        v8 = *(int *)(a2 + 48);
+        *(_DWORD *)(a2 + 48) = v8 + 1;
+        if ( (int)v8 + 1 > v7 )
+          result = sub_1013462FC(a2 + 40, v8);
+        *(_QWORD *)(*(_QWORD *)(a2 + 40) + 8 * v8) = v5;
+        if ( dword_10D535EC8 - dword_10D535ECC + dword_10D535F20 >= 0x10000 )
+        {
+          v9 = sub_101356400();
+          result = sub_101341448(v9);
+          if ( result != 0 )
+          {
+            v10 = result;
+            result = sub_10132D704(v6, result);
+            v11 = *(_DWORD *)(a2 + 52);
+            v12 = *(int *)(a2 + 48);
+            *(_DWORD *)(a2 + 48) = v12 + 1;
+            if ( (int)v12 + 1 > v11 )
+              result = sub_1013462FC(a2 + 40, v12);
+            *(_QWORD *)(*(_QWORD *)(a2 + 40) + 8 * v12) = v10;
+          }
+        }
+      }
+    }
+    return result;
+  }
+  PseudocodeLines=49
+
+CALL GRAPH FOR CAPACITY FUNCTIONS
+
+CALL_GRAPH label=array_capacity_path_A requestedEA=0x10132D628
+  FUNCTION=0x10132D628:sub_10132D628 range=0x10132D628..0x10132D704
+  DIRECT_CALLER_COUNT=0
+  DIRECT_CALLEE_EDGE_COUNT=5 DISTINCT_TARGETS=5
+    CALLEE_TARGET ea=0x1012DD214 name=sub_1012DD214 callSites=1
+    CALLEE_TARGET ea=0x10132D704 name=sub_10132D704 callSites=1
+    CALLEE_TARGET ea=0x101341448 name=sub_101341448 callSites=1
+    CALLEE_TARGET ea=0x1013462FC name=sub_1013462FC callSites=1
+    CALLEE_TARGET ea=0x101356400 name=sub_101356400 callSites=1
+    CALLEE_SITE site=0x10132D66C mnemonic=bl target=0x1012DD214:sub_1012DD214 instruction=BL              sub_1012DD214
+    CALLEE_SITE site=0x10132D678 mnemonic=bl target=0x10132D704:sub_10132D704 instruction=BL              sub_10132D704
+    CALLEE_SITE site=0x10132D69C mnemonic=bl target=0x101356400:sub_101356400 instruction=BL              sub_101356400
+    CALLEE_SITE site=0x10132D6A0 mnemonic=bl target=0x101341448:sub_101341448 instruction=BL              sub_101341448
+    CALLEE_SITE site=0x10132D6CC mnemonic=bl target=0x1013462FC:sub_1013462FC instruction=BL              sub_1013462FC
+  TAIL_BRANCH_EDGE_COUNT=0
+
+CALL_GRAPH label=array_capacity_path_B requestedEA=0x10132D704
+  FUNCTION=0x10132D704:sub_10132D704 range=0x10132D704..0x10132D804
+  DIRECT_CALLER_COUNT=3
+    CALLER site=0x10132D678 mnemonic=bl function=0x10132D628:sub_10132D628 instruction=BL              sub_10132D704
+    CALLER site=0x10132D760 mnemonic=bl function=0x10132D704:sub_10132D704 instruction=BL              sub_10132D704
+    CALLER site=0x10132D7C0 mnemonic=bl function=0x10132D704:sub_10132D704 instruction=BL              sub_10132D704
+  DIRECT_CALLEE_EDGE_COUNT=6 DISTINCT_TARGETS=3
+    CALLEE_TARGET ea=0x101341448 name=sub_101341448 callSites=2
+    CALLEE_TARGET ea=0x1013462FC name=sub_1013462FC callSites=2
+    CALLEE_TARGET ea=0x101356400 name=sub_101356400 callSites=2
+    CALLEE_SITE site=0x10132D744 mnemonic=bl target=0x101356400:sub_101356400 instruction=BL              sub_101356400
+    CALLEE_SITE site=0x10132D748 mnemonic=bl target=0x101341448:sub_101341448 instruction=BL              sub_101341448
+    CALLEE_SITE site=0x10132D784 mnemonic=bl target=0x1013462FC:sub_1013462FC instruction=BL              sub_1013462FC
+    CALLEE_SITE site=0x10132D7A8 mnemonic=bl target=0x101356400:sub_101356400 instruction=BL              sub_101356400
+    CALLEE_SITE site=0x10132D7AC mnemonic=bl target=0x101341448:sub_101341448 instruction=BL              sub_101341448
+    CALLEE_SITE site=0x10132D7E4 mnemonic=bl target=0x1013462FC:sub_1013462FC instruction=BL              sub_1013462FC
+  TAIL_BRANCH_EDGE_COUNT=0
+
+SUMMARY
+SelectedFunctionCount=5
+DataTargetCount=2
+RENAME_DELTA_COUNT=0 (no semantic role is assumed before this trace)
+IDB_MODIFIED=NO
+FUNCTION_RENAMES=0
+COMMENTS_ADDED=0
+BYTES_PATCHED=0
+TYPE_INFO_CHANGED=NO
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+PLUS68_ACCESSOR_TRACE_STATUS=READ_ONLY
