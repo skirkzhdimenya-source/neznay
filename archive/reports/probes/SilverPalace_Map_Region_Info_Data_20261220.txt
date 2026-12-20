@@ -1,0 +1,69 @@
+Last login: Sun Dec 20 06:02:46 on ttys001
+
+denisrazuvaev@MacBook-Pro ~ % >....                                              
+
+    sha = hashlib.sha256(data).hexdigest()
+
+    lines.extend([
+
+        "",
+
+        f"PATH={path}",
+
+        f"SIZE={len(data)}",
+
+        f"SHA256={sha}"
+
+    ])
+
+    payloads[sha] = data
+
+for sha, data in payloads.items():
+
+    lines.extend([
+
+        "",
+
+        f"BASE64_SHA256={sha}",
+
+        "BASE64=" + base64.b64encode(data).decode("ascii")
+
+    ])
+
+report = "\n".join(lines) + "\n"
+
+output = Path("/tmp/SilverPalace_Map_Region_Info_Data.txt")
+
+output.write_text(report)
+
+print(report, end="")
+
+PY
+
+pbcopy < /tmp/SilverPalace_Map_Region_Info_Data.txt
+
+SILVER PALACE MAP REGION INFO DATA
+
+PATH=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/map_ui_parameter_trace_20261219_122407/TableData/SilverPalace_Content_TableData_Binary_Client_c_mapregioninfo_sp.data
+
+SIZE=730
+
+SHA256=95ddd947e270e6d860e1cec09b4b2ca3d44924f515b9e43708abac5bbbe55cfc
+
+PATH=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/map_ui_parameter_trace_20261219_122601/TableData/SilverPalace_Content_TableData_Binary_Client_c_mapregioninfo_sp.data
+
+SIZE=730
+
+SHA256=95ddd947e270e6d860e1cec09b4b2ca3d44924f515b9e43708abac5bbbe55cfc
+
+PATH=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/TableData_PAK_SilverPalace_Content_TableData_Binary_Client_c_mapregioninfo_sp.data
+
+SIZE=730
+
+SHA256=95ddd947e270e6d860e1cec09b4b2ca3d44924f515b9e43708abac5bbbe55cfc
+
+BASE64_SHA256=95ddd947e270e6d860e1cec09b4b2ca3d44924f515b9e43708abac5bbbe55cfc
+
+BASE64=CoQDc3ludGF4ID0gInByb3RvMiI7bWVzc2FnZSBDX01hcFJlZ2lvbkluZm9fU1B7ICAgIC8qKiDlrZDljLrln59JRCAqLyAgICBvcHRpb25hbCB1aW50NjQgSUQgPSAxOyAgICAvKiog6aKc6Imy6YCa6YGTICovICAgIG9wdGlvbmFsIGludDMyIFVubG9ja0NoYW5uZWwgPSAyOyAgICAvKiog5qC85a2QSUTliJfooaggKi8gICAgcmVwZWF0ZWQgdWludDMyIFRpbGVJRExpc3QgPSAzOyAgICAvKiog6aKd5aSW5qCH5rOo5L2/55So5LqG6YGu572pMueahOagvOWtkElE5YiX6KGoICovICAgIHJlcGVhdGVkIHVpbnQzMiBFeHRyYVRpbGVJRExpc3QgPSA0O31tZXNzYWdlIENfTWFwUmVnaW9uSW5mb19TUF9BUlJBWSB7ICAgIHJlcGVhdGVkIENfTWFwUmVnaW9uSW5mb19TUCBpdGVtcyA9IDE7fRLQAgoVCKncmMT0AhADGOsHGOwHGP8HGIAIChsIqtyYxPQCEAIY6wcY7AcY/wcYgAgYkwgYlAgKFQir3JjE9AIQARjqBxjrBxj+Bxj/BwoVCKzcmMT0AhADGOkHGOoHGP0HGP4HCiEIkeSYxPQCEAMY/wcYgAgYkwgYlAgg/wcggAggkwgglAgKGwiS5JjE9AIQBBiTCBiUCBimCBinCBioCCCUCAobCJPkmMT0AhADGJEIGJIIGJMIGKUIGKYIGKcIChgIlOSYxPQCEAIY/QcY/gcYkQgYkggYpQgKGwiV5JjE9AIQBBj9Bxj+Bxj/BxiSCBiTCCCTCAoVCJbkmMT0AhABGJIIGJMIGKYIGKcIChsI4fOYxPQCEAQY7AcY7QcYgAgYgQgYlAgYlQgKJAji85jE9AIQARiACBiBCBiTCBiUCBiVCBinCBioCCCTCCCnCA=
+
+denisrazuvaev@MacBook-Pro ~ %
