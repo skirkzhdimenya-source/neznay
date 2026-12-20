@@ -70,7 +70,7 @@ def describe_function(ea):
     if function is None:
         return None
     try:
-        name = ida_funcs.get_func_name(function.start_ea)
+        name = idc.get_func_name(function.start_ea)
     except Exception:
         name = safe_name(function.start_ea)
     return function.start_ea, function.end_ea, name or "<unnamed>"
