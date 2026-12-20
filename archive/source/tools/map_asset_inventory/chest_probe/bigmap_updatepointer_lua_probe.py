@@ -2,21 +2,19 @@
 from __future__ import annotations
 
 import hashlib
-import io
-import os
 import shutil
 import subprocess
 import sys
 import urllib.request
-import zipfile
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 
-ARCHIVE_URL = (
-    "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/"
-    "7b16588c67db7ec1efde43b91cdb93490939f145/"
-    "archive/evidence/map_lua_priority.zip"
+MODULE_PATH = (
+    Path.home()
+    / "SilverPalaceMapInventory"
+    / "map_image_probe"
+    / "map_lua_priority"
+    / "ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_c_UMG_BigMap_Main.luac"
 )
-ARCHIVE_GIT_BLOB_SHA1 = "c2f2cccc10f1d3ec8f9d388e070c7c47f4a55ac1"
 
 UNLUAC_URL = (
     "https://github.com/Jeong-Min-Cho/unluac/releases/download/"
@@ -24,7 +22,6 @@ UNLUAC_URL = (
 )
 UNLUAC_SHA256 = "86995c422b9f03d181fac77e3ab23c72edc0a177fc723a4b585d59c183387a6e"
 
-MODULE_NAME = "c_UMG_BigMap_Main.luac"
 OUTPUT_DIR = Path("/tmp/SilverPalace_BigMap_UpdatePointer_Lua_Probe")
 KEYWORDS = (
     "UpdatePointer",
@@ -37,8 +34,8 @@ KEYWORDS = (
     "Pointer_Img_Track_Arrow",
     "Visibility",
 )
-MAX_LINES_PER_SECTION = 2400
-CONTEXT_LINES = 85
+MAX_LINES_PER_SECTION = 2800
+CONTEXT_LINES = 110
 
 
 def say(message: str) -> None:
@@ -54,11 +51,6 @@ def fetch(url: str, destination: Path) -> bytes:
         data = response.read()
     destination.write_bytes(data)
     return data
-
-
-def git_blob_sha1(data: bytes) -> str:
-    header = f"blob {len(data)}\0".encode("ascii")
-    return hashlib.sha1(header + data).hexdigest()
 
 
 def merge_windows(lines: list[str], keywords: tuple[str, ...]) -> tuple[list[tuple[int, int]], dict[str, int]]:
@@ -128,10 +120,23 @@ def main() -> int:
         say("ERROR: Python 3.9 or newer is required.")
         return 2
 
+    if not MODULE_PATH.is_file():
+        say("ERROR: The existing local BigMap Lua module was not found:")
+        say(str(MODULE_PATH))
+        say("No ZIP or game resources were downloaded.")
+        return 2
+
+    module_bytes = MODULE_PATH.read_bytes()
+    if len(module_bytes) < 6 or module_bytes[:5] != b"\x1bLua\x54":
+        say("ERROR: The local file does not have the expected Lua 5.4 chunk signature.")
+        say("Header bytes: " + module_bytes[:16].hex(" "))
+        say("No ZIP or game resources were downloaded.")
+        return 2
+
+    module_sha256 = hashlib.sha256(module_bytes).hexdigest()
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    archive_path = OUTPUT_DIR / "map_lua_priority.zip"
+
     jar_path = OUTPUT_DIR / "unluac-1.3.0.jar"
-    module_path = OUTPUT_DIR / MODULE_NAME
     source_path = OUTPUT_DIR / "c_UMG_BigMap_Main.decompiled.lua"
     disassembly_path = OUTPUT_DIR / "c_UMG_BigMap_Main.disassembly.txt"
     report_path = OUTPUT_DIR / "SilverPalace_BigMap_UpdatePointer_Lua_Probe.txt"
@@ -139,49 +144,32 @@ def main() -> int:
     java = shutil.which("java")
     if not java:
         say("ERROR: Java 8 or newer is not available on PATH.")
-        say("Install a Java runtime, then rerun this same script.")
+        say("The local Lua module was found and validated, but unluac cannot run without Java.")
+        say("No ZIP or game resources were downloaded.")
         return 2
 
-    say("Downloading the already archived Lua evidence bundle...")
-    archive_bytes = fetch(ARCHIVE_URL, archive_path)
-    actual_blob_sha = git_blob_sha1(archive_bytes)
-    if actual_blob_sha != ARCHIVE_GIT_BLOB_SHA1:
-        raise RuntimeError(
-            "Lua archive Git blob SHA mismatch: expected "
-            + ARCHIVE_GIT_BLOB_SHA1 + ", got " + actual_blob_sha
-        )
+    if jar_path.is_file():
+        actual_jar_sha = hashlib.sha256(jar_path.read_bytes()).hexdigest()
+    else:
+        actual_jar_sha = ""
 
-    with zipfile.ZipFile(io.BytesIO(archive_bytes), "r") as bundle:
-        candidates = [
-            name for name in bundle.namelist()
-            if PurePosixPath(name).name.lower() == MODULE_NAME.lower()
-        ]
-        if len(candidates) != 1:
-            raise RuntimeError(
-                f"Expected exactly one {MODULE_NAME}, found {len(candidates)}"
-            )
-        module_bytes = bundle.read(candidates[0])
-
-    if len(module_bytes) < 6 or module_bytes[:5] != b"\x1bLua\x54":
-        raise RuntimeError(
-            "The extracted file does not have the expected Lua 5.4 chunk signature."
-        )
-    module_path.write_bytes(module_bytes)
-
-    say("Downloading the verified cross-platform Lua 5.4 decompiler...")
-    jar_bytes = fetch(UNLUAC_URL, jar_path)
-    actual_jar_sha = hashlib.sha256(jar_bytes).hexdigest()
     if actual_jar_sha != UNLUAC_SHA256:
-        raise RuntimeError(
-            "unluac JAR SHA-256 mismatch: expected "
-            + UNLUAC_SHA256 + ", got " + actual_jar_sha
-        )
+        say("Downloading only unluac-1.3.0.jar (the local Lua module is being reused)...")
+        jar_bytes = fetch(UNLUAC_URL, jar_path)
+        actual_jar_sha = hashlib.sha256(jar_bytes).hexdigest()
+        if actual_jar_sha != UNLUAC_SHA256:
+            raise RuntimeError(
+                "unluac JAR SHA-256 mismatch: expected "
+                + UNLUAC_SHA256 + ", got " + actual_jar_sha
+            )
+    else:
+        say("Using the already cached, verified unluac-1.3.0.jar.")
 
-    say("Decompiling BigMap Lua module...")
+    say("Decompiling the existing local BigMap Lua module...")
     decompile = subprocess.run(
         [
             java, "-jar", str(jar_path),
-            "--annotate-source", str(module_path),
+            "--annotate-source", str(MODULE_PATH),
             "-o", str(source_path),
         ],
         capture_output=True,
@@ -193,7 +181,7 @@ def main() -> int:
     disassemble = subprocess.run(
         [
             java, "-jar", str(jar_path),
-            "--disassemble", str(module_path),
+            "--disassemble", str(MODULE_PATH),
         ],
         capture_output=True,
         text=True,
@@ -217,12 +205,13 @@ def main() -> int:
     report: list[str] = [
         "SILVER PALACE BIGMAP UPDATEPOINTER LUA BYTECODE PROBE",
         "=====================================================",
-        "Input bundle Git blob SHA-1: " + actual_blob_sha,
-        "Module: " + candidates[0],
-        "Module bytes: " + str(len(module_bytes)),
+        "Input module: " + str(MODULE_PATH),
+        "Input module bytes: " + str(len(module_bytes)),
+        "Input module SHA-256: " + module_sha256,
         "Module signature: Lua 5.4",
         "Decompiler: unluac 1.3.0",
         "Decompiler JAR SHA-256: " + actual_jar_sha,
+        "Input archive: NOT DOWNLOADED (existing local .luac was used)",
         "No game process, live memory, executable, or IDA database was accessed.",
         "",
         "DECOMPILER EXIT STATUS",
@@ -271,7 +260,8 @@ def main() -> int:
         except Exception:
             clipboard = "NO"
 
-    say("MODULE_EXTRACTED=" + str(module_path))
+    say("INPUT_MODULE=" + str(MODULE_PATH))
+    say("INPUT_MODULE_SHA256=" + module_sha256)
     say("DECOMPILED_SOURCE=" + str(source_path))
     say("BYTECODE_DISASSEMBLY=" + str(disassembly_path))
     say("REPORT=" + str(report_path))
