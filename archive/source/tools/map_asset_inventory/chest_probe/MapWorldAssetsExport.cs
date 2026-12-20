@@ -32,6 +32,11 @@ var outputRoot = args.Length > 1
     ? Path.GetFullPath(args[1])
     : Path.Combine(home, "SilverPalaceMapInventory", "map_image_probe", "ui_map_resources_expanded");
 var miniMapMarkerOnly = args.Any(value => value.Equals("--minimap-marker-only", StringComparison.OrdinalIgnoreCase));
+var bigMapPointerTexturesOnly = args.Any(value => value.Equals("--bigmap-pointer-textures-only", StringComparison.OrdinalIgnoreCase));
+var bigMapPointerTextureNames = new[] { "bg_map_prompt_06", "Img_BigMap_Select_1" };
+
+if (miniMapMarkerOnly && bigMapPointerTexturesOnly)
+    throw new ArgumentException("Choose only one focused export mode.");
 
 RequireDirectory(pakRoot, "PersistentDownloadDir Paks root");
 RequireDirectory(playCoverPakRoot, "PlayCover Paks root");
@@ -160,6 +165,7 @@ Add(report, "Mounted VFS: " + mountedReaders.Length);
 Add(report, "Unloaded VFS: " + unloadedReaders.Length);
 Add(report, "Indexed files: " + provider.Files.Count);
 Add(report, "MiniMap marker-only mode: " + miniMapMarkerOnly);
+Add(report, "BigMap pointer textures-only mode: " + bigMapPointerTexturesOnly);
 Add(report, "");
 
 Add(report, "MOUNTED SOURCE STATUS");
@@ -189,6 +195,7 @@ foreach (var source in sources)
 
     var matches = reader.Files.Values
         .Where(file => targetPackagePattern.IsMatch(file.Path))
+        .Where(file => !bigMapPointerTexturesOnly || IsBigMapPointerTexturePath(file.Path))
         .Where(file => !miniMapMarkerOnly ||
             file.Path.Contains("/MainModule_BigWorld/BW_SmallMap/MiniMap/", StringComparison.OrdinalIgnoreCase) ||
             file.Path.Contains("/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/", StringComparison.OrdinalIgnoreCase) ||
@@ -211,6 +218,19 @@ foreach (var source in sources)
     }
 }
 Add(report, "");
+
+if (bigMapPointerTexturesOnly)
+{
+    foreach (var textureName in bigMapPointerTextureNames)
+    {
+        var matchingPackages = targetFiles
+            .Where(item => AssetNameFromPath(item.File.Path).Equals(textureName, StringComparison.OrdinalIgnoreCase))
+            .ToArray();
+        Add(report, "BIGMAP_POINTER_PACKAGE: " + textureName +
+            " | packages=" + matchingPackages.Length +
+            " | sources=" + string.Join("; ", matchingPackages.Select(item => item.Source).Distinct(StringComparer.OrdinalIgnoreCase)));
+    }
+}
 
 Directory.CreateDirectory(outputRoot);
 
@@ -330,6 +350,8 @@ foreach (var item in textureExports
 
 var exportResultCount = 0;
 var successfulExports = 0;
+var successfulBigMapPointerTextureExports = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+var bigMapPointerFailures = new List<string>();
 
 if (textureExports.Count > 0)
 {
@@ -340,6 +362,16 @@ if (textureExports.Count > 0)
     foreach (var result in exportResults)
     {
         Add(report, "EXPORT_RESULT: " + result.Success + " | " + result.ObjectPath);
+        if (result.Success)
+        {
+            var resultFiles = result.DiskFilePaths is null ? string.Empty : string.Join(" ", result.DiskFilePaths);
+            var resultIdentity = result.ObjectPath + " " + resultFiles;
+            foreach (var textureName in bigMapPointerTextureNames)
+            {
+                if (resultIdentity.Contains(textureName, StringComparison.OrdinalIgnoreCase))
+                    successfulBigMapPointerTextureExports.Add(textureName);
+            }
+        }
         if (result.DiskFilePaths is not null)
         {
             foreach (var filePath in result.DiskFilePaths)
@@ -347,6 +379,27 @@ if (textureExports.Count > 0)
         }
         if (result.Error is not null)
             Add(report, "EXPORT_ERROR: " + result.Error);
+    }
+}
+
+if (bigMapPointerTexturesOnly)
+{
+    foreach (var textureName in bigMapPointerTextureNames)
+    {
+        var packageFound = targetFiles.Any(item =>
+            AssetNameFromPath(item.File.Path).Equals(textureName, StringComparison.OrdinalIgnoreCase));
+        var textureFound = textureExports.Any(item =>
+            item.Export.Equals(textureName, StringComparison.OrdinalIgnoreCase));
+        var pngFound = successfulBigMapPointerTextureExports.Contains(textureName);
+
+        if (!packageFound) bigMapPointerFailures.Add(textureName + ": package not found in selected UI sources");
+        if (!textureFound) bigMapPointerFailures.Add(textureName + ": Texture2D export not found");
+        if (!pngFound) bigMapPointerFailures.Add(textureName + ": successful PNG export not confirmed");
+
+        Add(report, "BIGMAP_POINTER_TEXTURE_STATUS: " + textureName +
+            " | package=" + packageFound +
+            " | Texture2D=" + textureFound +
+            " | PNG=" + pngFound);
     }
 }
 
@@ -360,6 +413,12 @@ Add(report, "Failed PNG exports: " + (exportResultCount - successfulExports));
 Add(report, "DataTables with JSON dumps: " + targetDataTables);
 Add(report, "Other object JSON dumps: " + objectJsonExports);
 Add(report, "Package load errors: " + packageErrors);
+if (bigMapPointerTexturesOnly)
+{
+    Add(report, "BigMap pointer texture verification: " + (bigMapPointerFailures.Count == 0 ? "PASS" : "FAIL"));
+    foreach (var failure in bigMapPointerFailures)
+        Add(report, "BIGMAP_POINTER_TEXTURE_FAILURE: " + failure);
+}
 Add(report, "Manifest: " + manifestPath);
 Add(report, "Output directory: " + outputRoot);
 
@@ -381,9 +440,17 @@ Console.WriteLine("Other object JSON dumps: " + objectJsonExports);
 Console.WriteLine("Package load errors: " + packageErrors);
 Console.WriteLine("Report: " + outputReportPath);
 Console.WriteLine("Output: " + outputRoot);
+if (bigMapPointerTexturesOnly && bigMapPointerFailures.Count > 0)
+    throw new InvalidDataException("One or more required BigMap pointer textures were not fully exported. See " + outputReportPath);
 
 void AddSource(string label, string root, string relativePath)
 {
+    if (bigMapPointerTexturesOnly &&
+        label != "PlayCover global" &&
+        label != "UI icon resources" &&
+        label != "Extern PlayCover")
+        return;
+
     var fullPath = NormalizePath(Path.Combine(root, relativePath));
     RequireFile(fullPath, label);
 
@@ -462,6 +529,16 @@ static byte[] ReadStaticKey(string path, ulong virtualAddress, int length)
     stream.ReadExactly(bytes);
     return bytes;
 }
+
+static bool IsBigMapPointerTexturePath(string path)
+{
+    var normalized = path.Replace('\\', '/');
+    return normalized.EndsWith("/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_06.uasset", StringComparison.OrdinalIgnoreCase) ||
+           normalized.EndsWith("/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1.uasset", StringComparison.OrdinalIgnoreCase);
+}
+
+static string AssetNameFromPath(string path) =>
+    Path.GetFileNameWithoutExtension(path.Replace('\\', '/'));
 
 static string NormalizePath(string path) => Path.GetFullPath(path);
 

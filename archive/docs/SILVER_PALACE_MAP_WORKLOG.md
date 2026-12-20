@@ -1893,3 +1893,39 @@ Run the updated script from the immutable commit URL in chat. The script should 
 
 ### Next step
 - Export and visually verify only the two actual source textures `bg_map_prompt_06` and `Img_BigMap_Select_1` from the existing local asset data, then stage them in the current HUD. Do not rerun the broad map export, re-export the Blueprint ZIP, or touch the already extracted Lua module.
+
+
+## 58. Focused BigMap pointer texture exporter added — 2026-12-20
+
+### Scope and implementation
+- Added `--bigmap-pointer-textures-only` to `archive/source/tools/map_asset_inventory/chest_probe/MapWorldAssetsExport.cs`.
+- This mode registers only three mounted sources: PlayCover global, the UI icon resource container, and PlayCover Extern. Extern remains mounted because the existing zero-GUID Default AES key must still be validated against the exact `pakchunk0-extern-iosclient.utoc`; it is not safe to skip or bypass that validation.
+- Package selection is restricted to the exact paths `/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_06.uasset` and `/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1.uasset`. It does not load other BigMap icons, sprites, map assets, JSON, or MiniMap packages.
+- The mode checks each required item at three levels: matching package present, `Texture2D` object found, and a successful PNG export result associated with that texture name. It writes the report before returning a nonzero failure when either asset is incomplete.
+- The existing default expanded export and `--minimap-marker-only` behavior are preserved. The two focused flags are mutually exclusive.
+
+### Run on the user's Mac
+- The focused output is isolated at `~/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_textures/`; previous output folders are not overwritten.
+- The helper reuses the already existing local CUE4Parse project and AES mapping file. It does not download the installed game assets or modify the game, live process, HUD, core, or local source containers.
+- The source has not yet been built or run on the user's Mac. PNG presence and texture dimensions/formats remain unverified until the local run report is returned.
+
+Run once from Terminal:
+
+~~~bash
+set -euo pipefail
+
+cd ~/SilverPalaceMapInventory/chest_probe
+
+REV="main"
+OUT="$HOME/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_textures"
+
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/$REV/archive/source/tools/map_asset_inventory/chest_probe/MapWorldAssetsExport.cs" -o MapWorldAssetsExport.cs
+
+dotnet run -v:q --project MapWorldAssetsExport.csproj -- /tmp/SilverPalace_AES_Key_All342.txt "$OUT" --bigmap-pointer-textures-only
+
+pbcopy < "$OUT/MapWorldAssetsExport_Report.txt"
+open "$OUT"
+~~~
+
+### Next step
+Inspect the generated report and the two PNGs. If both exact packages resolve to Texture2D and export successfully, compare their appearance with the archived BigMap Blueprint brush sizes/hierarchy before wiring them into the existing HUD. Do not rerun the broad map export, MiniMap export, Lua probe, or Blueprint export.
