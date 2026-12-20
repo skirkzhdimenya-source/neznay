@@ -2933,3 +2933,42 @@ Using the 05:50:28 reader sample from §94 and the current Swift formula:
 ### Repository state before worklog append
 - `main`: `8a2363faa0d0ad860e43bd857809b24770b8e3d1`.
 - Repository rules reread from `archive/docs/REPOSITORY_RULES.md`; relevant worklog reread before this update.
+
+
+## 96. TableData decode narrows the map-image subset; region placement still unproven — 2026-12-20
+
+### User-supplied TableData identities
+- The user pasted three local paths for each TableData export. All three `c_maptable.data` entries report size 2419 and SHA-256 `ca57e6b02670ccdae292adbad5e9a812db406d9949b12634640e9b06ea329937`.
+- All three `c_maptile_sp.data` entries report size 1736 and SHA-256 `afaff336164659e790bd0642c972caff71203dde8719328ab784e1896906b418`.
+- The interpreted metadata and decode are recorded in `archive/reports/probes/SilverPalace_Map_Tile_Config_Decode_20261220.md` (blob `bed892c0be5232f4861485772cb64d8a42603e3b`). That file records the three paths and matching SHA/size for each source. It is an analysis record, not a byte-for-byte copy of the full Base64 terminal transcript; the original pasted transcript remains in conversation context.
+
+### Confirmed C_MapTable record ID 1
+- `TileRowNum=8`, `TileColNum=10`; `TileSize=(1024,1024)`; therefore configured origin grid is 10 columns × 8 rows = 10240×8192.
+- `PixelSizeRate=39.0625`; `MapCenterPosInWorld=(95852.190247,75424.949745,0)`.
+- `RegionSheetName=C_MapRegionInfo_SP`; `TileSheetName=C_MapTile_SP`.
+- `MapImagePath=/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/CBT2_Map/SP_WP_%d.SP_WP_%d`.
+- This ties the earlier core map geometry to the exact table sheets and source texture path. It does not by itself identify the active MapCfgID or map region placement.
+
+### Confirmed C_MapTile_SP rows
+The decoded table array has record IDs 0–22. Only IDs 2–5 carry tile IDs. Their primary six-item sequences are:
+- ID 2: 1000, 1001, 1002, 1003, 1004, 1005
+- ID 3: 1020, 1021, 1022, 1023, 1024, 1025
+- ID 4: 1040, 1041, 1042, 1043, 1044, 1045
+- ID 5: 1060, 1061, 1062, 1063, 1064, 1065
+
+Additional repeated-field values also occur: 10230, 10240, 10430, 10440, and 10630. Their meaning is unresolved; do not silently drop them or label them as LOD variants without evidence.
+- The 24 primary IDs match the four six-item 768×768 non-mask texture groups already inventoried.
+- This is consistent with the user's 4608×3072 selected PNG being a 6×4 composition of those tiles.
+- It is not yet proven that C_MapTile_SP record IDs 2–5 are world-grid row numbers or that its ID_2–ID_7 columns represent map-grid columns. They may instead be region keys / region-to-tile lists.
+
+### Coordinate implications and guardrails
+- The 05:50:28 reader sample from §94 still maps to the full 10240×8192 atlas at (6049.193223, 2966.577549).
+- A hypothetical crop with 1024-pixel source-grid origin (2,2), rescaled from 1024 configured tile units to 768 source texture pixels, would map this sample to about (3000.894917, 688.933162) in the 4608×3072 candidate. This is a hypothesis only; do not ship it or change Swift constants yet.
+- Do not change reader offsets, center, pixel-rate constants, marker geometry, or the bitmap. Do not ask for screenshots or repeat image extraction; the user explicitly declined screenshots.
+- The next required evidence is `C_MapRegionInfo_SP`, because MapTable record 1 explicitly names it as `RegionSheetName`. Decode its rows and join them to `C_MapTile_SP` to establish the four region positions and tile ordering. Then establish the active MapCfgID from the user's current WorldID / C_WorldData path before computing the final cropped projection.
+
+### Repository state before this worklog append
+- `main`: `e46362872f51d7f69c61e3b7dbc64ca557ac2f95`.
+- Rules reread from `archive/docs/REPOSITORY_RULES.md` (blob `2bf0485c6621b366467ceae364cfc983cc10a20c`); map worklog reread before append.
+- The report file was read back at blob `bed892c0be5232f4861485772cb64d8a42603e3b`.
+- Recursive tree: 201 entries, `truncated=false`; root exactly `archive/` and `j.txt`; `j.txt` blob unchanged at `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
