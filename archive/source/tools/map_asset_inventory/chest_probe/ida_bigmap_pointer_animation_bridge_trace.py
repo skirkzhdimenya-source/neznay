@@ -1,6 +1,7 @@
 import os
 import datetime
 import traceback
+import subprocess
 import idaapi
 import ida_bytes
 import ida_funcs
@@ -25,7 +26,7 @@ TOKENS = (
 )
 CHUNK_SIZE = 0x800000
 MAX_HITS_PER_TOKEN = 100
-OUTPUT_PATH = os.path.expanduser("~/SilverPalaceMapInventory/map_image_probe/SilverPalace_IDA_BigMap_Pointer_Animation_Bridge_Trace_20261220.txt")
+OUTPUT_PATH = "/tmp/SilverPalace_IDA_BigMap_Pointer_Animation_Bridge_Trace_20261220.txt"
 
 def clean(value):
     return str(value).replace("\\", "/").replace("\n", " ").replace("\r", " ")
@@ -132,7 +133,8 @@ def main():
     with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
         handle.write(report)
     print(report)
-    print("REPORT_FILE: " + OUTPUT_PATH)
+    subprocess.run(["/usr/bin/pbcopy"], input=report, text=True, check=True, capture_output=True)
+    print("REPORT_SAVE: " + OUTPUT_PATH + " | copied to clipboard")
 
 try:
     main()
