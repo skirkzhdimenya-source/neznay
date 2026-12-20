@@ -1,0 +1,116 @@
+SILVER PALACE FNAMEENTRYID CANDIDATE PROBE
+==========================================
+
+Evidence record date: 2026-12-20
+Source: user-pasted terminal output from /tmp/SilverPalace_FNameEntryId_Candidate_Probe.txt
+Core=/Users/denisrazuvaev/sp.multikey.core
+CoreBytes=11733532672
+NameRegistryVA=0x10D6BDE00
+MachMagic=0xFEEDFACF
+CPUType=0x100000C
+FileType=4 (MH_CORE)
+CurrentBlock=174
+CurrentByteCursor=0x9348
+BlocksTableVA=0x10D6BDED0
+
+Purpose: compare candidate block/offset encodings against known UObject FName words.
+Mode: existing core, read-only mmap; no process attach or game access.
+The pasted output reports a successful Python compile and probe execution; PROBE_STATUS=COMPLETE.
+
+CONTROL OBJECTS
+---------------
+CONTROL_OBJECT label=MapType1 VA=0x7849BA590 FNameWord0=0x0005B152 (373074) FNameWord1Raw=0x7FFD5C6F FollowingWordsRaw=0x8ADF9910,0x00000007 HistoricalIndex=373074 match=1
+CONTROL_OBJECT label=MapType2 VA=0x786B23850 FNameWord0=0x0005B152 (373074) FNameWord1Raw=0x7FFEB439 FollowingWordsRaw=0x8ADF9910,0x00000007 HistoricalIndex=373074 match=1
+CONTROL_OBJECT label=MapType3 VA=0x7692CD190 FNameWord0=0x0005B152 (373074) FNameWord1Raw=0x7FFEB429 FollowingWordsRaw=0x8ADF9910,0x00000007 HistoricalIndex=373074 match=1
+CONTROL_OBJECT label=UnconfiguredMapType0 VA=0x788B10B50 FNameWord0=0x001A1DD2 (1711570) FNameWord1Raw=0x00000000 FollowingWordsRaw=0x8ADC81F0,0x00000007 HistoricalIndex=1711570 match=1
+ControlObjectsRead=4/4
+UniqueFNameWord0Values=2
+
+CANDIDATE RESULTS — INDEX 0x0005B152 (373074)
+---------------------------------------------
+Candidate bit split / multiplier / interpretation:
+12 / 1: block=91, offset_raw=0x152, offset_bytes=0x152, header=0x4146, length=261, narrow, strict UTF-8 decode error.
+12 / 2: block=91, offset_raw=0x152, offset_bytes=0x2A4, header=0x7463, length=465, wide, UTF-16 decode succeeded but printable=0.
+13 / 1: block=45, offset_raw=0x1152, offset_bytes=0x1152, header=0x565F, length=345, wide, UTF-16 decode succeeded but printable=0.
+13 / 2: block=45, offset_raw=0x1152, offset_bytes=0x22A4, header=0x7379, length=461, wide, UTF-16 decode succeeded but printable=0.
+14 / 1: block=22, offset_raw=0x3152, offset_bytes=0x3152, header=0x554C, length=341, narrow, strict UTF-8 decode error.
+14 / 2: block=22, offset_raw=0x3152, offset_bytes=0x62A4, header=0x6567, length=405, wide, UTF-16 decode succeeded but printable=0.
+15 / 1: block=11, offset_raw=0x3152, offset_bytes=0x3152, header=0x0078, length=1, narrow, strict decode error; payload text shown by probe as 'e8'.
+15 / 2: block=11, offset_raw=0x3152, offset_bytes=0x62A4, header=0x6D6C, length=437, narrow, strict decode error.
+16 / 1: block=5, offset_raw=0xB152, offset_bytes=0xB152, header=0x7461, length=465, wide, UTF-16 decode succeeded but printable=0.
+16 / 2: block=5, offset_raw=0xB152, offset_bytes=0x162A4, header=0x02C0, length=11, narrow, strict decode OK, printable=1, text='SPMapStatus'.
+17 / 1: block=2, offset_raw=0x1B152, offset_bytes=0x1B152, header=0x7079, length=449, wide, strict UTF-16 decode error.
+17 / 2: block=2, offset_raw=0x1B152, offset_bytes=0x362A4, header=0x2802, length=160, narrow, strict UTF-8 decode error.
+18 / 1: block=1, offset_raw=0x1B152, offset_bytes=0x1B152, header=0x6F4C, length=445, narrow, strict UTF-8 decode error.
+18 / 2: block=1, offset_raw=0x1B152, offset_bytes=0x362A4, zero-length header=0x0000.
+19 / 1: block=0, offset_raw=0x5B152, offset_bytes=0x5B152, zero-length header=0x0000.
+19 / 2: block=0, offset_raw=0x5B152, offset_bytes=0xB62A4, header=0x0403, length=16, wide, UTF-16 decode succeeded but printable=0.
+20 / 1: block=0, offset_raw=0x5B152, offset_bytes=0x5B152, zero-length header=0x0000.
+20 / 2: block=0, offset_raw=0x5B152, offset_bytes=0xB62A4, header=0x0403, length=16, wide, UTF-16 decode succeeded but printable=0.
+
+CANDIDATE RESULTS — INDEX 0x001A1DD2 (1711570)
+------------------------------------------------
+Candidate bit split / multiplier / interpretation:
+12 / 1: block=417, offset_raw=0xDD2, status=BLOCK_GT_CURRENT.
+12 / 2: block=417, offset_raw=0xDD2, status=BLOCK_GT_CURRENT.
+13 / 1: block=208, offset_raw=0x1DD2, status=BLOCK_GT_CURRENT.
+13 / 2: block=208, offset_raw=0x1DD2, status=BLOCK_GT_CURRENT.
+14 / 1: block=104, offset_raw=0x1DD2, offset_bytes=0x1DD2, header=0x476E, length=285, narrow, decode OK but printable=0; payload begins with a partial-looking grid/mobile texture name and contains multiple path/name fragments.
+14 / 2: block=104, offset_raw=0x1DD2, offset_bytes=0x3BA4, header=0x5F6E, length=381, narrow, strict UTF-8 decode error.
+15 / 1: block=52, offset_raw=0x1DD2, offset_bytes=0x1DD2, header=0x06DA, length=27, narrow, strict decode OK, printable=1, text='OcclusionStartupTimerHandle'.
+15 / 2: block=52, offset_raw=0x1DD2, offset_bytes=0x3BA4, header=0x6565, length=405, wide, UTF-16 decode succeeded but printable=0.
+16 / 1: block=26, offset_raw=0x1DD2, offset_bytes=0x1DD2, header=0x5F72, length=381, narrow, strict UTF-8 decode error.
+16 / 2: block=26, offset_raw=0x1DD2, offset_bytes=0x3BA4, header=0x0534, length=20, narrow, strict decode OK, printable=1, text='Default__SPMapStatus'.
+17 / 1: block=13, offset_raw=0x1DD2, offset_bytes=0x1DD2, header=0x3A3A, length=232, narrow, strict UTF-8 decode error.
+17 / 2: block=13, offset_raw=0x1DD2, offset_bytes=0x3BA4, header=0x636E, length=397, narrow, strict UTF-8 decode error.
+18 / 1: block=6, offset_raw=0x21DD2, offset_bytes=0x21DD2, header=0xF6EA, length=987, narrow, strict UTF-8 decode error; payload is binary-looking.
+18 / 2: block=6, offset_raw=0x21DD2, offset_bytes=0x43BA4, header=0x6546, length=405, narrow, strict UTF-8 decode error.
+19 / 1: block=3, offset_raw=0x21DD2, offset_bytes=0x21DD2, header=0x6E65, length=441, wide, strict UTF-16 decode error.
+19 / 2: block=3, offset_raw=0x21DD2, offset_bytes=0x43BA4, header=0xFFFF, length=1023, wide, decode technically returned U+FFFF repetition, printable=0.
+20 / 1: block=1, offset_raw=0xA1DD2, offset_bytes=0xA1DD2, header=0x0B2A, length=44, narrow, strict UTF-8 decode error; payload appears pointer/data-like.
+20 / 2: block=1, offset_raw=0xA1DD2, offset_bytes=0x143BA4, header=0x14C6, length=83, narrow, strict UTF-8 decode error.
+
+CANDIDATE_RESULT_COUNTS
+-----------------------
+tested=32
+block_out_of_range=4
+slot_unreadable=0
+null_block=0
+block_not_file_backed=0
+entry_header_failures=0
+entry_payload_failures=0
+zero_length=3
+decode_errors=16
+printable_decodes=3
+
+READ STATISTICS
+---------------
+ReadRequests=82
+ReadSuccesses=82
+ReadFailures=0
+BytesReturned=14296
+ControlObjectsRead=4/4
+
+GUARDRAILS AND STATUS
+---------------------
+- FNameWord0 was tested as a candidate entry ID because the archived control report labels it FNameIndex.
+- FNameWord1 is raw data only; it is not assumed to be Number, DisplayIndex, or any other field.
+- Candidate formulas tested high-bit block / low-bit offset splits with offset widths 12..20 and offset multipliers 1 or 2.
+- A decoded printable string is evidence for one candidate formula, not by itself proof of the complete FNameEntryId or FName layout.
+- The probe did not scan blocks, export names, derive EName mappings, change IDA, or modify the core.
+- CoreAccess=read-only
+- CoreModified=NO
+- NewCoreCapture=NO
+- ProcessAttached=NO
+- GameMemoryWritten=NO
+- IDAChanged=NO
+- FNamePoolLayoutValidated=NO
+- FNameDecodingPerformed=NO
+- PROBE_STATUS=COMPLETE
+- FNAME_ENTRY_ID_STATUS=UNRESOLVED
+- REPORT_PATH=/tmp/SilverPalace_FNameEntryId_Candidate_Probe.txt
+- CLIPBOARD_STATUS=EXIT_0
+
+PRESERVATION NOTE
+-----------------
+This is a compact transcription of the report content visible in the user's terminal paste. The user's paste included much larger per-candidate decoded text and raw payload hex fields; those long raw= byte dumps are not reproduced in this transcription. The numerical candidate outcomes, all 32 formula tests, all control-object fields, counters, and status lines are retained above. This file must not be described as a byte-identical or fully verbatim copy of the complete terminal output.
