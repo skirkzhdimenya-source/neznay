@@ -2949,3 +2949,45 @@ CP26 now provides a stable identity for the executable currently loaded in IDA:
 1. Inspect `sub_101071CF0` at `0x101071CF0`, its direct callers/callees and data usage around `byte_10D5240C0`. Determine whether it is an assertion/log/source-location helper and decode the record fields from how the callee reads them. Use a narrow IDA probe, not another broad scan.
 2. Keep the existing `j_FProperty_RegisterTypeDescriptor` name at `0x1012D6800` unchanged unless direct evidence and explicit correction warrant a rename.
 3. Keep all other owner-head/FProperty-link candidates unpromoted and `FPropertyLayoutValidated=NO`. Preserve the exact CP26 executable SHA/UUID as IDA image identity, but the IDA/core build relationship remains unresolved.
+
+
+## CP27 — preliminary Reflection catalog export probe prepared (not run) (2026-12-20)
+
+### Direction and immutable source
+
+- This work returns to the primary Core SDK Explorer objective: build an offline read-only Reflection catalog from the already existing `~/sp.multikey.core` and committed UObject registry. The adjacent CP27 IDA-only trace of `sub_101071CF0` is deferred; it is not a prerequisite for the first catalog.
+- Added `archive/source/tools/core_sdk_explorer/reflection_catalog_export_probe.py`.
+- Final source commit: `fb081bb57a0f89e89e0cda353b8343f314805db3`.
+- Final source blob: `205a2b3faa24ee1b394f03967d7f36866e4501ae`; readback length 18,395 characters / 459 lines.
+- Parent dependency snapshot: `a96603482a4e0d2cab67befd72e5a72b3e0e4429`. The probe imports the existing validated read-only stack:
+  - CP1 `core_address_space_probe.py`: `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`
+  - CP3 `guobjectarray_discovery_probe.py`: `4bb17b8beb7ac35745a1a78aff1e6d4628077838`
+  - CP10 `uobject_reflection_relationship_validation_probe.py`: `183eff7e3d98f88ed36b8a88d598b4f7a3437ce6`
+  - CP14 `ustruct_childproperties_validation_probe.py`: `2baaf1dc62175827f23c89dff91f288f6d42b409`
+  - CP15 `ffield_full_chain_validation_probe.py`: `a7d8212da067a503290b2f38f96cb7b2656da1ae`
+  - CP18 `ffield_property_layout_candidate_validation_probe.py`: `b9a1fe2df393d12190e90522a1e9226dc0aebb86`
+  - CP19 `ffield_property_semantic_relation_validation_probe.py`: `023c27669ffa2b44ee6883eddec4ed2cccfd5734`
+- The source uses the existing registry dataset path `/tmp/SilverPalace_UObject_Registry_20261220.jsonl.gz`; it verifies the known core size and dataset size/SHA through the existing initialization code. No new capture, no live process access and no IDA mutation.
+
+### Export contents and limits
+
+- Intended output: gzip JSONL `/tmp/SilverPalace_Reflection_Catalog_Preliminary_<tag>.jsonl.gz` and text report `/tmp/SilverPalace_Reflection_Catalog_Preliminary_<tag>.txt`.
+- Preliminary target population from the validated dataset: 8,576 UCLASS + 8,956 USCRIPTSTRUCT + 23,141 UFUNCTION = 40,673 type records, plus the 132,274 already traversed ChildProperties FField records; expected total 172,947 JSONL rows if all rows are readable.
+- Type records contain registry index, object/class/Outer metadata and Outer path, direct SuperStruct reference, ChildProperties head and a bounded Next-chain listing, raw 0x120-byte type header, and explicitly raw candidate header qwords/dwords. ChildProperties rows represent each object's direct recorded head/Next chain; inheritance flattening is not claimed here.
+- Field records contain FName entry ID/raw number, FieldClass, tagged Owner, Next, raw FField flags, raw 0x60-byte extension, all decoded scalar candidates, raw pointer slots and the currently known target classifications for link, registry-reference and nested-FField candidates.
+- The script does not name +0x30 ElementSize, +0x38 PropertyFlags, +0x44 Offset_Internal, owner +0x58 PropertiesSize, owner +0x5C alignment or any of +0x48/+0x50/+0x58/+0x60 link members as confirmed layout fields. It preserves those as candidate/raw data. Two type-header offsets are emitted under neutral raw names, not as asserted UFunction/CDO semantics.
+- UFunction parameter direction/return/out flags and Func pointer native/exec-thunk/Blueprint interpreter classification are not decoded by this initial exporter.
+- It reopens the gzip JSONL and validates line endings, record type, sequential catalog_record_index and type/field totals. It emits COMPLETE only if type headers, ChildProperties chains and field-extension reads are complete; otherwise PARTIAL. The exporter itself always reports `FPropertyLayoutValidated=NO`.
+
+### Validation and execution status
+
+- GitHub readback confirms source blob `205a2b3faa24ee1b394f03967d7f36866e4501ae`; targeted source inspections confirm raw candidate labels, CP19 slots, and CP18 extension decoding agree.
+- Assistant did not execute CP27 in a Mac environment and did not open the user's 11.7-GB core. Python syntax compilation, self-tests and actual core export remain **NOT RUN**.
+- **Status: PREPARED_NOT_RUN.** The next user action is one Terminal wrapper that downloads all eight exact immutable source files, verifies each Git blob, runs `py_compile` and the CP27 synthetic self-tests, executes the export, and automatically archives the full report, full terminal log and gzip JSONL to canonical GitHub paths. It must keep probe exit and archive/readback status distinct and verify root layout, unchanged `j.txt`, and non-truncated recursive tree.
+- Do not call the SDK export complete, do not claim a gzip artifact exists yet, and do not change `FPropertyLayoutValidated=NO` until the user supplies a successful run report.
+
+### Next direction after CP27
+
+- Review the exported catalog for representative Silver Palace classes/structs/functions (including `SPMapStatus`) and verify row counts, chain statuses, candidate target classes and any partial records.
+- Build a subsequent focused stage for UFunction parameter flags/return values and Func classification using the raw field/type inventory; independently validate FProperty scalar/link semantics where concrete cross-checks are available.
+- Only after these data gates are met, create the stable SDK JSON/JSONL model and move on to IDA association. Keep all findings scoped to the existing internal 1.0.0.31 core; the later executable identity is not proven to match it.
