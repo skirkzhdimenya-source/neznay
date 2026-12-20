@@ -3094,7 +3094,7 @@ Run the pinned script from current main, verify its Git blob with `git hash-obje
 ### New reusable read-only pixel probe
 - Added `archive/source/tools/map_asset_inventory/chest_probe/map_tile_png_layout_probe.swift`.
 - The script uses macOS CoreGraphics/ImageIO/CryptoKit only; it checks the already selected 4608×3072 image and searches the existing expanded export folder for the 24 expected non-mask PNG files.
-- It compares every 768×768 cell against every original source texture at decoded RGB pixel level, reports source paths/hashes, and tests both increasing and decreasing CGImage crop-Y indexing. It does not access the game process, live memory, IDA, or extracted game resources.
+- It compares every 768×768 cell against the 24 original source textures at decoded RGB pixel level, reports source paths/hashes, and tests both increasing and decreasing CGImage crop-Y indexing. It hashes normalized RGB buffers first for fast exact matches and falls back to normalized pixel-error metrics only when no exact match exists. It does not access the game process, live memory, IDA, or extracted game resources.
 - It must not be interpreted as a pass until the user's Mac output reports all 24 exact RGB matches in the expected ID order for one grid orientation. Missing files, non-exact matches, or a mismatch are explicit failures/unknowns, not permission to guess a crop.
 
 ### Remaining map projection gate

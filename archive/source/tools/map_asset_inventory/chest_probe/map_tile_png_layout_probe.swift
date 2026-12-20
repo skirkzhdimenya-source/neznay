@@ -7,6 +7,7 @@ struct TileAsset {
     let id: Int
     let url: URL
     let pixels: [UInt8]
+    let rgbFingerprint: String
     let sha256: String
 }
 
@@ -69,8 +70,21 @@ func rgbaPixels(_ image: CGImage) throws -> [UInt8] {
     }
     context.interpolationQuality = .none
     context.setBlendMode(.copy)
-    context.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+    context.draw(image, in: CGRect(x: 0, y: 0, width: CGFloat(width), height: CGFloat(height)))
     return Array(UnsafeBufferPointer(start: storage, count: byteCount))
+}
+
+func rgbFingerprint(_ pixels: [UInt8]) -> String {
+    var rgb: [UInt8] = []
+    rgb.reserveCapacity(pixels.count / 4 * 3)
+    var offset = 0
+    while offset < pixels.count {
+        rgb.append(pixels[offset])
+        rgb.append(pixels[offset + 1])
+        rgb.append(pixels[offset + 2])
+        offset += 4
+    }
+    return SHA256.hash(data: Data(rgb)).map { String(format: "%02x", $0) }.joined()
 }
 
 func comparePixels(_ lhs: [UInt8], _ rhs: [UInt8]) -> (Double, Double) {
@@ -102,6 +116,10 @@ func comparePixels(_ lhs: [UInt8], _ rhs: [UInt8]) -> (Double, Double) {
 }
 
 func bestMatch(for cellPixels: [UInt8], assets: [TileAsset]) -> CellMatch? {
+    let fingerprint = rgbFingerprint(cellPixels)
+    if let exact = assets.first(where: { $0.rgbFingerprint == fingerprint }) {
+        return CellMatch(id: exact.id, path: exact.url.path, meanError: 0.0, exactPixelRate: 1.0, sha256: exact.sha256)
+    }
     var best: CellMatch?
     for asset in assets {
         let result = comparePixels(cellPixels, asset.pixels)
@@ -131,7 +149,7 @@ func printGrid(_ title: String, image: CGImage, assets: [TileAsset], reverseY: B
         var labels: [String] = []
         for col in 0..<6 {
             let cropRow = reverseY ? 3 - row : row
-            let rect = CGRect(x: col * cellSize, y: cropRow * cellSize, width: cellSize, height: cellSize)
+            let rect = CGRect(x: CGFloat(col * cellSize), y: CGFloat(cropRow * cellSize), width: CGFloat(cellSize), height: CGFloat(cellSize))
             guard let crop = image.cropping(to: rect) else {
                 throw NSError(domain: "MapTilePNGProbe", code: 3, userInfo: [NSLocalizedDescriptionKey: "Cannot crop row \(row), column \(col)"])
             }
@@ -222,7 +240,8 @@ func run() throws {
                 print("SOURCE_DIMENSION_MISMATCH id=\(id) path=\(url.path) dimensions=\(image.width)x\(image.height)")
                 continue
             }
-            let asset = TileAsset(id: id, url: url, pixels: try rgbaPixels(image), sha256: try sha256(url))
+            let assetPixels = try rgbaPixels(image)
+            let asset = TileAsset(id: id, url: url, pixels: assetPixels, rgbFingerprint: rgbFingerprint(assetPixels), sha256: try sha256(url))
             assets.append(asset)
             print("SOURCE_TILE id=\(id) dimensions=768x768 sha256=\(asset.sha256) path=\(url.path)")
         } catch {
