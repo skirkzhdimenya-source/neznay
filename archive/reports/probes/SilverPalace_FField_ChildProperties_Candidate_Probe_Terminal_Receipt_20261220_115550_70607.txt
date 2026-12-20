@@ -1,0 +1,77 @@
+SOURCE NOTE: This is a normalized receipt of the terminal excerpt pasted by the user in chat. It is not a byte-identical complete terminal scrollback. The complete generated probe report is archived separately as SilverPalace_FField_ChildProperties_Candidate_Probe_20261220_115550_70607.txt.
+
+=== DOWNLOAD SOURCES ===
+All four downloads from immutable revision 2b1a67a355e6bd62393e2e40631dd5f1cf848e76 completed:
+- core_address_space_probe.py
+- guobjectarray_discovery_probe.py
+- uobject_reflection_relationship_validation_probe.py
+- ffield_childproperties_candidate_probe.py
+
+=== PYTHON COMPILE ===
+Completed without errors.
+
+=== SELF TEST ===
+FNAME_NARROW_DECODER_SELF_TEST=PASS
+FNAME_WIDE_DECODER_SELF_TEST=PASS
+SELF_TEST=PASS
+POINTER_NORMALIZATION=PASS
+USTRUCT_CATEGORY_CLASSIFICATION=PASS
+SUPERSTRUCT_ROOT_CHAIN_GRAPH=PASS
+SUPERSTRUCT_CYCLE_DETECTION=PASS
+SOURCE_REFLECTION_HELPERS_SELF_TEST=PASS
+CP13_SELF_TEST=PASS
+
+=== RUN FFIELD PROBE ===
+VerifiedUCLASS=8576/8576
+VerifiedUSCRIPTSTRUCT=8956/8956
+VerifiedUFUNCTION=23141/23141
+TotalVerified=40673
+
+FIELD_HEAD category=UCLASS selected=8576 FILE_BACKED=8548 NULL=16 UNMAPPED=12
+FIELD_HEAD category=USCRIPTSTRUCT selected=8956 FILE_BACKED=8950 NULL=6
+FIELD_HEAD category=UFUNCTION selected=23141 FILE_BACKED=23136 NULL=5
+
+FIELD_HEADER category=UCLASS headers=8548 fieldclass_file_backed=8547 owner_file_backed=8545 owner_match_source=0 owner_match_source_outer=0 owner_is_uobject=0 next_file_backed=4039 next_null=4507 next_is_uobject=0
+FIELD_HEADER category=USCRIPTSTRUCT headers=8950 fieldclass_file_backed=8950 owner_file_backed=3499 owner_match_source=0 owner_match_source_outer=0 owner_is_uobject=0 next_file_backed=778 next_null=8172 next_is_uobject=0
+FIELD_HEADER category=UFUNCTION headers=23136 fieldclass_file_backed=23136 owner_file_backed=524 owner_match_source=0 owner_match_source_outer=0 owner_is_uobject=0 next_file_backed=1 next_null=23135 next_is_uobject=0
+
+The complete report contains all FNAME_CANDIDATE distributions, raw candidate windows, and sampled chain output. Those candidate interpretations were later determined to be reads from the +0x30 BaseChain array, not FField objects.
+
+Corrected supplemental findings:
+CLASSWITHIN_NAME_HISTOGRAM='Object':8235, 'ParticleSystem':116, 'SkeletalMeshComponent':103, 'GameInstance':13, 'GameplayEffect':13, 'Package':10, 'UserWidget':10, 'WorldPartition':9, 'World':8, 'DataRegistry':6, 'Class':4, 'LandscapeProxy':4, 'WorldMetricsSubsystem':4, 'WorldDataLayers':3, 'LandscapeSplinesComponent':2, 'Level':2, 'CheatManager':2, 'Engine':2, 'LocalPlayer':2, '/Script/AIModule':2, '/Script/Engine':1
+CDO_CORRECTED CLASSPRIVATE_MATCH=8535
+CDO_CORRECTED DEFAULT_NAME_PREFIX=8546
+CDO_CORRECTED NOT_IN_REGISTRY=4
+CDO_CORRECTED NULL=16
+CDO_CORRECTED OUTER_SAME_AS_CLASS_OUTER=8537
+CDO_CORRECTED OUTER_TARGET_IS_PACKAGE=8556
+CDO_CORRECTED REGISTRY_TARGET=8556
+FUNCTION_NEXT_ANOMALY_TARGET_TYPES={'LuaOverridesClass': 11}
+
+ReadRequests=153809
+ReadSuccesses=153809
+ReadFailures=0
+BytesReturned=8414529
+CoreAccess=read-only
+CoreModified=NO
+NewCoreCapture=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
+FFieldLayoutValidated=NO
+FPropertyLayoutValidated=NO
+PROBE_STATUS=COMPLETE
+FFIELD_STATUS=CANDIDATE_VALIDATION
+
+=== GITHUB ARCHIVE ===
+User commit: 09d54400f4b36b79d987cc09d32484f2c6c3d12e
+TREE_TRUNCATED=NO
+TREE_ENTRIES=268
+J_TXT_UNCHANGED=YES
+REPORT_READBACK=VERIFIED
+REPORT_SHA256=7f0b43bc385589aa1289c5870d9c7b9fbfee9b5672170afb60056aff1abbf745
+REPORT_URL=https://github.com/skirkzhdimenya-source/neznay/blob/main/archive/reports/probes/SilverPalace_FField_ChildProperties_Candidate_Probe_20261220_115550_70607.txt
+PROBE_EXIT_STATUS=0
+
+Post-completion shell session save emitted a parameter-not-set message. It occurred after the successful completed/readback block and did not invalidate the Git push.
