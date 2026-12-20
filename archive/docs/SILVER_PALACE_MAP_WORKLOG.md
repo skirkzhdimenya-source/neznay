@@ -3692,3 +3692,22 @@ Apply the crop transform only to the exact selected PNG (verify its SHA-256 at i
 - IDA rules reread: `archive/source/tools/map_asset_inventory/chest_probe/IDA_ANALYSIS_RULES.md`, blob `cb041e5dfddbef5d39f53c586d1c2b48b941f4a0`.
 - Worklog before this entry: blob `ed439dc1bac9dda4d84dedcc7dd2229cdc879393`.
 - `main` before this worklog update: `0c028b6605175d18971be46ab0a94307ea7874ff`.
+
+
+## 117. Corrected IDA bridge trace output path to standard /tmp location — 2026-12-20
+
+### Correction
+- The output path recorded in §115 and implemented in the first version of `ida_bigmap_pointer_animation_bridge_trace.py` was wrong: it pointed into `~/SilverPalaceMapInventory/map_image_probe/`, a directory used by other map extraction/probe workflows, not the established location for IDA trace reports.
+- Prior IDA probes in this same workstream (including `ida_bigmap_calc_rect_indicator_trace.py`, `ida_bigmap_rect_indicator_caller_angle_probe.py`, `ida_player_marker_rotation_trace.py`, and `ida_spmapview_native_trace.py`) write their reports directly into `/tmp/` and copy the report text with `/usr/bin/pbcopy`.
+- Corrected the existing source script in place. It now writes to:
+  `/tmp/SilverPalace_IDA_BigMap_Pointer_Animation_Bridge_Trace_20261220.txt`
+- The script now also copies the complete generated report to the macOS clipboard using `/usr/bin/pbcopy`, matching the established IDA probe behavior.
+- The script remains at `archive/source/tools/map_asset_inventory/chest_probe/ida_bigmap_pointer_animation_bridge_trace.py`; it was not moved into a reports directory.
+
+### Verification
+- Source change commit: `1ffac33b819aae02927b7f9d746e199ca5076589`.
+- Corrected source blob: `cdda4b89ea94439c9b939bef0ba9d708f654ea60`.
+- GitHub read-back matched the complete submitted source content and the exact `/tmp/` output assignment.
+- The probe itself has **not** been run in IDA yet. No report existence, runtime execution, xref result, or native bridge finding is claimed.
+- The IDA download destination remains `/tmp/ida_bigmap_pointer_animation_bridge_trace.py`; this is the local script file. The report output is the separate `/tmp/SilverPalace_IDA_BigMap_Pointer_Animation_Bridge_Trace_20261220.txt`.
+- Repository rules reread: `2bf0485c6621b366467ceae364cfc983cc10a20c`. Previous worklog SHA: `9ce87a9d08dba397184a0c6ee04823f0cda33f22`.
