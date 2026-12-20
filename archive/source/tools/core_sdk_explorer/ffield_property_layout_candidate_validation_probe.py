@@ -453,7 +453,7 @@ def self_test():
         fail("value_0x34 decoding self-test failed")
     if ext["flags_38"] != 0x0F0E0D0C0B0A0908:
         fail("flags_0x38 decoding self-test failed")
-    if ext["ptr_48"] != 0x2F2E2D2C2B2A2928:
+    if ext["ptr_48"] != 0x1F1E1D1C1B1A1918:
         fail("pointer_0x48 decoding self-test failed")
     print("PROPERTY_COMMON_EXTENSION_DECODE_SELF_TEST=PASS")
     cp15.self_test()
