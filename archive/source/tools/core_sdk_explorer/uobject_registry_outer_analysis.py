@@ -287,14 +287,6 @@ def analyse():
 
     lines.extend([
         '',
-        'OUTER CHAIN TERMINAL STATUSES',
-        '-----------------------------',
-    ])
-    for key, count in sorted(chain_statuses.items()):
-        lines.append(f'{key}={count}')
-
-    lines.extend([
-        '',
         'INTERPRETATION LIMITS',
         '---------------------',
         'Object names are base FNameEntry strings only; FName word 1 remains uninterpreted.',
