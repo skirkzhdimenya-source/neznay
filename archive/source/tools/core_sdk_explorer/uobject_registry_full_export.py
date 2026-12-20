@@ -496,6 +496,8 @@ def run_export():
     class_cache = {}
     name_cache = {}
     exception_rows = 0
+    error_code_counts = Counter()
+    per_chunk_error_counts = defaultdict(Counter)
     control_checks = {}
 
     try:
@@ -686,6 +688,9 @@ def run_export():
                         record_count += 1
                         counts[row["row_status"]] += 1
                         chunk_counts[chunk_index][row["row_status"]] += 1
+                        for error_code in row.get("errors", []):
+                            error_code_counts[error_code] += 1
+                            per_chunk_error_counts[chunk_index][error_code] += 1
 
                         obj = row.get("object")
                         if obj:
@@ -764,14 +769,24 @@ def run_export():
                 f"CompressedDatasetBytes={compressed_bytes}",
                 f"DatasetSHA256={dataset_sha256}",
                 "",
-                "PER_CHUNK_STATUS_COUNTS",
+                "ERROR_CODE_COUNTS",
             ])
+            for error_code in sorted(error_code_counts):
+                REPORT_LINES.append(f"ERROR {error_code}={error_code_counts[error_code]}")
+
+            REPORT_LINES.extend(["", "PER_CHUNK_STATUS_COUNTS"])
             for chunk_index in sorted(chunk_counts):
                 summary = " ".join(
                     f"{key}={chunk_counts[chunk_index][key]}"
                     for key in sorted(chunk_counts[chunk_index])
                 )
                 REPORT_LINES.append(f"CHUNK index={chunk_index} {summary}")
+                if per_chunk_error_counts[chunk_index]:
+                    for error_code in sorted(per_chunk_error_counts[chunk_index]):
+                        REPORT_LINES.append(
+                            f"CHUNK_ERROR index={chunk_index} {error_code}="
+                            f"{per_chunk_error_counts[chunk_index][error_code]}"
+                        )
 
             REPORT_LINES.extend([
                 "",
