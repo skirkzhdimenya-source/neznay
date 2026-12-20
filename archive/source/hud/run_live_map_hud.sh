@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-SOURCE_REV="06e0002e1a47a98e9f65489609543893704bcb28"
+SOURCE_REV="d4c11d741438a828341aa516e5a4897870c07fae"
 RAW="https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/$SOURCE_REV/archive/source"
 DIR="$HOME/SilverPalaceHUD"
 JSON="/tmp/sp_live_position.json"
@@ -63,26 +63,18 @@ if ! /usr/bin/grep -Fq 'transform.translateX(by: center.x, yBy: center.y)' Silve
    ! /usr/bin/grep -Fq 'panel.titlebarAppearsTransparent = true' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'panel.titlebarSeparatorStyle = .none' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'panel.toolbarStyle = .unified' SilverPalaceHUD.swift ||
-   ! /usr/bin/grep -Fq 'guard let contentLayoutGuide = panel.contentLayoutGuide as? NSLayoutGuide else {' SilverPalaceHUD.swift ||
-   ! /usr/bin/grep -Fq 'mapView.topAnchor.constraint(equalTo: contentLayoutGuide.topAnchor, constant: 10)' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'mapView.topAnchor.constraint(equalTo: panel.contentLayoutGuide.topAnchor, constant: 10)' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'mapView.bottomAnchor.constraint(equalTo: footer.topAnchor, constant: -7)' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'footer.bottomAnchor.constraint(equalTo: effect.bottomAnchor, constant: -10)' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'panel.minSize = NSSize(width: 360, height: 200)' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'panel.contentMinSize = NSSize(width: 360, height: 160)' SilverPalaceHUD.swift ||
-   ! /usr/bin/grep -Fq 'panel.setContentSize(NSSize(width: contentWidth, height: mapHeight + 55))' SilverPalaceHUD.swift ||
-   ! /usr/bin/grep -Fq 'indicatorRectLengthRatio = 0.8' SilverPalaceHUD.swift ||
-   ! /usr/bin/grep -Fq 'indicatorRectWidthRatio = 0.8' SilverPalaceHUD.swift ||
-   ! /usr/bin/grep -Fq 'func drawAuthenticBigMapEdgeArrow(' SilverPalaceHUD.swift ||
-   ! /usr/bin/grep -Fq 'targetAngleDegrees - 90.0' SilverPalaceHUD.swift ||
-   ! /usr/bin/grep -Fq 'drawPlayerMarker(at: current.target)' SilverPalaceHUD.swift ||
-   ! /usr/bin/grep -Fq 'drawPlayerRadius(at: current.target, mapRect: fittedRect)' SilverPalaceHUD.swift ||
-   ! /usr/bin/grep -Fq 'arrowHeight = CGFloat(48.0) * referenceScale' SilverPalaceHUD.swift; then
+   ! /usr/bin/grep -Fq 'panel.setContentSize(NSSize(width: contentWidth, height: mapHeight + 55))' SilverPalaceHUD.swift; then
     echo "ERROR: downloaded HUD source failed its version/content checks."
     exit 1
 fi
 
 if /usr/bin/grep -Eq 'WindowDragView|HUDWindow|drawOffscreenIndicator|edgeIndicatorFromOpacity|animationTimer|toggleZoomState|styleMask: \\[.borderless, .resizable\\]|effect[.]layer[?]?[.]cornerRadius|mapView[.]layer[?]?[.]cornerRadius|mapAspectConstraint|mapView[.]heightAnchor[.]constraint[(]equalTo: mapView[.]widthAnchor|titlebarInset' SilverPalaceHUD.swift; then
-    echo "ERROR: HUD source contains a superseded window implementation or nested rounded-card styling."
+    echo "ERROR: HUD source contains custom titlebar/edge indicator code or nested rounded-card styling."
     exit 1
 fi
 
@@ -101,25 +93,6 @@ if [[ ! -s "$ARROW_SOURCE" ]]; then
     exit 1
 fi
 cp -f "$ARROW_SOURCE" "$DIR/img_map_arrow.png"
-
-VIEW_RADIUS_SOURCE="$HOME/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhishi.png"
-if [[ -s "$VIEW_RADIUS_SOURCE" ]]; then
-    cp -f "$VIEW_RADIUS_SOURCE" "$DIR/img_map_zhishi.png"
-else
-    echo "WARNING: the exported img_map_zhishi.png was not found:"
-    echo "$VIEW_RADIUS_SOURCE"
-    echo "The HUD will draw a simple circle outline as a fallback."
-    /bin/rm -f "$DIR/img_map_zhishi.png"
-fi
-
-BIGMAP_ARROW_SOURCE="$HOME/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png"
-if [[ ! -s "$BIGMAP_ARROW_SOURCE" ]]; then
-    echo "ERROR: the exact exported BigMap off-screen arrow texture was not found:"
-    echo "$BIGMAP_ARROW_SOURCE"
-    echo "Restore this existing PNG; a new game-asset export is not required."
-    exit 1
-fi
-cp -f "$BIGMAP_ARROW_SOURCE" "$DIR/img_bigmap_arrow_1.png"
 
 NEEDS_PRIVILEGED_SETUP=0
 if [[ ! -x "$ROOT_READER" || ! -x "$ROOT_START" || ! -x "$ROOT_STOP" || ! -f "$SUDOERS_FILE" ]]; then
@@ -197,7 +170,7 @@ SESSION_MAY_EXIST=1
 sudo -n "$ROOT_START"
 
 echo "Opening movable and resizable live map window..."
-"$DIR/SilverPalaceHUD" "$JSON" "$DIR/img_map_arrow.png" "$DIR/img_bigmap_arrow_1.png" "$DIR/img_map_zhishi.png" &
+"$DIR/SilverPalaceHUD" "$JSON" "$DIR/img_map_arrow.png" &
 HUD_PID=$!
 if wait "$HUD_PID"; then
     HUD_STATUS=0
