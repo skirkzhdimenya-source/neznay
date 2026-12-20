@@ -1,0 +1,126 @@
+SILVER PALACE USTRUCT / UCLASS STRUCTURAL SLOT CANDIDATE PROBE
+===============================================================
+Scans post-UObject-header bytes and classifies aligned qwords by exact UObject registry target.
+All offsets remain candidates only; no generic Unreal layout offsets are assumed.
+UObject header bytes must match the JSONL export exactly before an object is scanned.
+No process attach, live memory read, game write, IDA write or new core capture.
+DatasetBytes=61276873
+DatasetSHA256=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
+JSONLRecords=379591
+UniqueObjectAddresses=375561
+NullItems=4030
+MalformedRows=0
+SELECTED category=UCLASS count=8576
+SELECTED category=UENUM count=3243
+SELECTED category=UFUNCTION count=23141
+SELECTED category=USCRIPTSTRUCT count=8956
+Core=/Users/denisrazuvaev/sp.multikey.core
+CoreBytes=11733532672
+MachFileType=4
+MachCPUType=0x100000C
+SegmentCount=9736
+EmbeddedImageRuntimeHeader=0x1004D0000
+ComputedSlide=0x4D0000
+RuntimeArrayAddress=0x10DA05EB8
+ARRAY_HEADER=0x78B3777B0,0x0,0x100000,0x5CAC7,0x10,0x6
+OBJECT_CHUNK index=0 pointer=0x790400020 status=FILE_BACKED
+OBJECT_CHUNK index=1 pointer=0x793C44020 status=FILE_BACKED
+OBJECT_CHUNK index=2 pointer=0x7ACA40020 status=FILE_BACKED
+OBJECT_CHUNK index=3 pointer=0x79B95C020 status=FILE_BACKED
+OBJECT_CHUNK index=4 pointer=0x7AEDA8020 status=FILE_BACKED
+OBJECT_CHUNK index=5 pointer=0x7C961C020 status=FILE_BACKED
+OBJECT_CHUNK index=6 pointer=0x0 status=NULL
+OBJECT_CHUNK index=7 pointer=0x0 status=NULL
+OBJECT_CHUNK index=8 pointer=0x0 status=NULL
+OBJECT_CHUNK index=9 pointer=0x0 status=NULL
+OBJECT_CHUNK index=10 pointer=0x0 status=NULL
+OBJECT_CHUNK index=11 pointer=0x0 status=NULL
+OBJECT_CHUNK index=12 pointer=0x0 status=NULL
+OBJECT_CHUNK index=13 pointer=0x0 status=NULL
+OBJECT_CHUNK index=14 pointer=0x0 status=NULL
+OBJECT_CHUNK index=15 pointer=0x0 status=NULL
+ObjectHeaderSize=0x28
+ScanSize=0x200
+FirstCandidateSlot=0x28
+SlotStep=0x8
+CandidateInterpretation=NONE; address/type correlation only
+ObjectAllocationExtent=UNKNOWN; slots may extend beyond an object's true allocation
+AdjacentAllocationNoise=REVIEW_REQUIRED for high offsets until class sizes are established
+FNameSecondWordInterpretation=NONE_RAW_ONLY
+
+CONTROL OBJECTS
+----------------
+CONTROL category=UCLASS index=3 va=0x78CE62C10 class_type=Class name='Actor'
+CONTROL category=UCLASS index=249 va=0x78B865C10 class_type=Class name='ActorComponent'
+CONTROL category=UCLASS index=20 va=0x78C3EAC10 class_type=Class name='Function'
+CONTROL category=UCLASS index=1 va=0x78CE62810 class_type=Class name='Object'
+CONTROL category=UCLASS index=9 va=0x78C263C10 class_type=Class name='ScriptStruct'
+CONTROL category=UFUNCTION index=8202 va=0x78A4C4F10 class_type=Function name='GetOwner'
+CONTROL category=UFUNCTION index=14307 va=0x78A007910 class_type=Function name='K2_GetActorLocation'
+CONTROL category=USCRIPTSTRUCT index=8052 va=0x791013AB0 class_type=ScriptStruct name='Transform'
+CONTROL category=USCRIPTSTRUCT index=7957 va=0x790B9ACB0 class_type=ScriptStruct name='Vector'
+
+GROUP UCLASS
+ObjectsSelected=8576
+ObjectHeadersVerified=0
+ObjectHeaderReadFailures=0
+ObjectHeaderMismatches=8576
+RegistryItemsVerified=0
+RegistryItemReadFailures=0
+RegistryItemPointerMismatches=0
+ReadBytes=4390912
+SLOT_OFFSET_SUMMARY
+No aligned pointer-like slot reached the reporting threshold.
+
+
+GROUP USCRIPTSTRUCT
+ObjectsSelected=8956
+ObjectHeadersVerified=0
+ObjectHeaderReadFailures=0
+ObjectHeaderMismatches=8956
+RegistryItemsVerified=0
+RegistryItemReadFailures=0
+RegistryItemPointerMismatches=0
+ReadBytes=4585472
+SLOT_OFFSET_SUMMARY
+No aligned pointer-like slot reached the reporting threshold.
+
+
+GROUP UFUNCTION
+ObjectsSelected=23141
+ObjectHeadersVerified=0
+ObjectHeaderReadFailures=0
+ObjectHeaderMismatches=23141
+RegistryItemsVerified=0
+RegistryItemReadFailures=0
+RegistryItemPointerMismatches=0
+ReadBytes=11848192
+SLOT_OFFSET_SUMMARY
+No aligned pointer-like slot reached the reporting threshold.
+
+
+GROUP UENUM
+ObjectsSelected=3243
+ObjectHeadersVerified=0
+ObjectHeaderReadFailures=0
+ObjectHeaderMismatches=3243
+RegistryItemsVerified=0
+RegistryItemReadFailures=0
+RegistryItemPointerMismatches=0
+ReadBytes=1660416
+SLOT_OFFSET_SUMMARY
+No aligned pointer-like slot reached the reporting threshold.
+
+READ STATISTICS
+ReadRequests=43918
+ReadSuccesses=43918
+ReadFailures=0
+BytesReturned=22485152
+CoreAccess=read-only
+CoreModified=NO
+NewCoreCapture=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
+ElapsedSeconds=5.351
