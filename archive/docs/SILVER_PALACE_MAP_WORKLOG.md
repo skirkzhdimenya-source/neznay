@@ -2788,3 +2788,30 @@ With Silver Palace open in PlayCover, run the one-command launcher documented in
 - No Swift, C reader, Lua, or game asset was modified in response to this second failure.
 - Before a new HUD code change: inspect the saved material instance trace and parent material/shader evidence; inspect the actual local map image's existing provenance/assembly metadata without repeating image extraction; then implement only what those sources prove.
 - Validate the marker at 1:1 with a known in-game world position and a matching atlas point before re-enabling or presenting the off-screen arrow as complete.
+
+
+## 91. Restored the pre-edge-indicator HUD baseline after user correction — 2026-12-20
+
+### User correction preserved
+- Exact new statement saved verbatim at `archive/reports/probes/SilverPalaceHUD_User_Says_Previous_Position_Worked_20261220.txt`.
+- The user explicitly states that player location worked before the recent HUD changes. This supersedes the earlier speculative explanation that the map PNG extent was necessarily the cause of the reported regression.
+
+### Historical source comparison
+- The last pre-edge-indicator HUD source is commit `7befd1c6d7b1d6de90f4fd64b279e4434d4ada6c`, Swift blob `fc43728c75c43c17727bf1044ee57a604ebe4d57`.
+- The old source uses the same world-to-map projection constants/formula retained by later versions, but restores the prior in-map visibility rule and marker drawing path. It does not clamp the player's marker to an edge or draw it outside the map.
+- The C reader source is byte-for-byte identical between the historical baseline and current main: `f07eea9392ed73dfcc9f6ea7f48e6e878a60f4d7`.
+- The previous edge-arrow implementation added independent marker/radius/edge rendering on top of the working marker. The raw BaseColor arrow did not reproduce the game's material output and is not safe to display as a finished icon.
+
+### Recovery applied
+- Restored `archive/source/hud/SilverPalaceHUD.swift` to the exact pre-edge-indicator source blob `fc43728c75c43c17727bf1044ee57a604ebe4d57`.
+- Restored `archive/source/hud/run_live_map_hud.sh` to the matching launcher content from the commit immediately before the edge-arrow feature; it pins the immutable baseline source revision `7befd1c6d7b1d6de90f4fd64b279e4434d4ada6c` and retains the managed, identity-checked reader start/stop lifecycle.
+- Updated `archive/docs/HUD_README.md` to accurately state that the broken edge-arrow and guessed radius overlay are disabled.
+- The raw `Img_BigMap_Arrow_1` BaseColor texture is no longer staged or drawn. The original MiniMap player sprite and yaw behavior remain.
+
+### Commits and validation
+- User statement report commit: `4bbf59c545c886ff691e0dd26839236494437639`.
+- Restored Swift source commit: `2ff5742a1e49e604df298d9d1d37c522c1b90364`.
+- Matching launcher commit: `0f67a2f462298aef4a9e43db39e908a84873cdcc`.
+- README update commit: `7ecdcd37969be1d24683c179e4416977e8658c49`.
+- No target-Mac Swift build or visual runtime test has occurred here. This is a rollback to the historical pre-edge-indicator source, not a claim that the Mac run has already passed.
+- Next local validation: run the existing one-command launcher and first check the player marker at the position where it previously displayed correctly. Keep the off-screen arrow disabled until its material output is correctly reproduced.
