@@ -614,3 +614,64 @@ Exact tested mappings:
 - If an item-layout candidate points to all four exact object addresses, that is the required cross-check for the chunk table and the tested item stride/pointer offset. Still distinguish the embedded `FChunkedFixedUObjectArray` candidate from the enclosing `FUObjectArray` / global slot.
 - Current CP3 status: **PARTIAL / STRUCTURE CANDIDATE FOUND; UObject-to-item linkage NOT YET TESTED VALIDLY.**
 
+
+
+## CP3 — corrected discovery run validates the control-object pointer chain (2026-12-20)
+
+### User-run corrected probe and preserved terminal output
+
+- User downloaded `core_address_space_probe.py` and the corrected `guobjectarray_discovery_probe.py` from immutable revision `d7584ae2a18beb46d4c26a78374212d9e1d24d04`. The corrected discovery source blob is `4bb17b8beb7ac35745a1a78aff1e6d4628077838`; the address-space reader is the validated CP1 source.
+- The user ran `python3 -m py_compile` on both scripts and the corrected probe against the existing `/Users/denisrazuvaev/sp.multikey.core`. The terminal sequence reached the report extraction under `set -euo pipefail`, so compilation and execution completed successfully.
+- The complete terminal transcript supplied in the repository was moved byte-for-byte into `archive/reports/probes/SilverPalace_GUObjectArray_Discovery_Probe_Corrected_Run_Terminal_20261220.txt`. Readback matched the uploaded content exactly: 46,018 bytes/chars, Git blob SHA `6157b04f900811d9c5bda15268de5acf1f339e5e`. It includes the shell invocation, complete probe output and final filtered summary. The temporary root-level upload is to be removed after archival.
+- Probe counters: 1,951 reads requested, 1,951 successful, zero failures, 22,240 bytes returned. Core access was read-only; `CoreModified=NO`, `NewCoreCapture=NO`, `ProcessAttached=NO`, `LiveMemoryRead=NO`, `GameMemoryWritten=NO`, `IDAChanged=NO`.
+
+### Correct UObject control records
+
+The corrected reader now uses the CP1-confirmed header offsets:
+
+- VTable +0x00 (qword)
+- ObjectFlags +0x08 (uint32)
+- InternalIndex +0x0C (int32)
+- ClassPrivate +0x10 (qword)
+- FName raw words +0x18
+- Outer +0x20 (qword)
+
+All four control objects were readable and matched their expected InternalIndex values (4/4):
+
+| Control | UObject VA | InternalIndex |
+|---|---:|---:|
+| MapType1 | `0x7849BA590` | 372937 |
+| MapType2 | `0x786B23850` | 290643 |
+| MapType3 | `0x7692CD190` | 291017 |
+| UnconfiguredMapType0 | `0x788B10B50` | 45911 |
+
+Each record also reported the expected common VTable `0x10C977FE8`, ClassPrivate `0x78B5A6C10`, and file-backed ClassPrivate/Outer targets. The two raw FName words remain as reported; the second word is still uninterpreted.
+
+### Validated chunk-table and item-layout candidate
+
+- The embedded main image was uniquely found at file offset `0x114000`; runtime header `0x1004D0000`; preferred `__TEXT` `0x100000000`; computed slide `0x4D0000`.
+- The computed runtime candidate is `0x10DA05EB8`, exactly matching `0x10D535EB8 + 0x4D0000`.
+- At runtime candidate +0x00, the qword points to `0x78B3777B0`. That address behaves as the chunk-pointer table for the tested objects: its first six qwords are distinct, nonzero, FILE_BACKED chunk pointers; later slots in the 12-qword sample are NULL.
+- The tested layout that resolves all four control objects is: 65,536 UObject items per chunk, 0x18-byte item stride, UObject pointer at item offset +0x00.
+- Exact item-field matches:
+  - MapType1: chunk 5, field VA `0x7C97252F8`, observed pointer `0x7849BA590`.
+  - MapType2: chunk 4, field VA `0x7AEE4EFE8`, observed pointer `0x786B23850`.
+  - MapType3: chunk 4, field VA `0x7AEE512F8`, observed pointer `0x7692CD190`.
+  - UnconfiguredMapType0: chunk 0, field VA `0x79050D048`, observed pointer `0x788B10B50`.
+- Best candidate is exactly 4/4 matches across all four controls. The tested 8-byte stride candidate produced 0/4. The 131,072 chunk-size candidates produced at most 2/4; no alternate tested candidate matches all four.
+- This is strong snapshot-specific confirmation of the chain from the runtime structure candidate to the chunk-pointer table, then through 0x18-byte items to four independently known UObject addresses. It also strongly supports the first qword of each tested item being its UObject pointer.
+
+### What remains unresolved
+
+- Probe status: `GUOBJECTARRAY_STATUS=FULL_CONTROL_POINTER_CHAIN_CANDIDATE`.
+- `HistoricalObjectCountValidation=NOT_ESTABLISHED`; the raw count-like value 379,591 has not yet been validated through a complete or independently bounded count/extent check.
+- `FUObjectArrayFieldOffsets=NOT_ESTABLISHED`; this probe does not establish the enclosing FUObjectArray field offsets or the global `GUObjectArray` symbol/slot.
+- Do not collapse the runtime structure candidate, chunk-pointer table, FUObjectArray, global GUObjectArray, FUObjectItem and UObject into one label. The evidence supports the pointer chain and the tested item layout only.
+- `FNameEntryIdCrossCheck=NOT_PERFORMED`. No bulk registry walk, reflection export, IDA rename/comment, or write was performed.
+
+### Next concrete step
+
+- Keep the work bounded and read-only. Validate the 0x18-byte item record with additional independently known UObjects, preferably across distinct chunks/classes, while preserving all raw fields beyond +0x00 as uninterpreted until evidence establishes their meanings.
+- Separately validate the count-like 379,591 field and determine the enclosing FUObjectArray/global reference. Do not start a full registry enumeration until chunk-table coverage, count semantics and file-backed extents are independently checked.
+- Then use additional known UObject FName words as controlled cross-checks of the already supported FNameEntryId mapping. Keep the second FName word raw.
+- No IDA changes until separately approved and evidence-backed.
