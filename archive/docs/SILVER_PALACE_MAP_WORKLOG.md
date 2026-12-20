@@ -2191,3 +2191,21 @@ open "$OUT"
 - The local build/export has not yet been run after this change. Do not claim the PNG exists until the user's run reports package and Texture2D found plus successful PNG export for `img_map_zhizhen`.
 - Next output directory should be a fresh sibling, e.g. `bigmap_pointer_textures_with_player_marker_20261220`, so prior two-texture export evidence is preserved.
 - No changes to the runtime HUD, Swift source, live reader, Lua, or the widget itself.
+
+
+## 71. Correct target identified: Img_BigMap_Arrow_1 — 2026-12-20
+
+### User-supplied identification preserved
+- Exact user statement is preserved verbatim at `archive/reports/probes/SilverPalace_BigMap_Arrow_1_User_Identification_20261220.txt` (blob `9cda4d24aaf6a5a2b86fa4d26162c6775a76ddcb`).
+- User identifies `Img_BigMap_Arrow_1.png` as the arrow that indicates which direction the player's pointer lies when the player is off-screen on the BigMap.
+
+### Correction to the previous investigation
+- The previous `img_map_zhizhen` lead was explicitly rejected by the user; it is not the requested off-screen direction arrow. Do not export it or use its overlap with `Panel_Arrow` to explain the target appearance.
+- The examined `UMG_MiniMap_Pointer` Widget JSON trace records `Img_Track_Arrow` with brush resource `bg_map_prompt_06`; it contains no `Img_BigMap_Arrow_1` reference. This establishes only what that one examined widget references; it does not prove that the correct BigMap arrow's widget has been found.
+- The previous overlap/notch explanation involving `Pointer.point` / `img_map_zhizhen` is withdrawn and must not be repeated as a finding.
+- Reverted the unrun `img_map_zhizhen` addition from `MapWorldAssetsExport.cs`. The source is restored exactly to the pre-extension version at commit `60cd7a2edca1164c48aec57d8139886a2ae33652` (blob `9f02af4534a4846f420bff3c3aaaec6cb1be2d96`); the two prior targets `bg_map_prompt_06` and `Img_BigMap_Select_1` remain. The erroneous local build/export was not run.
+
+### Next exact investigation
+- Search the already expanded BigMap icon directory for `Img_BigMap_Arrow_1.png`, then search the full `ui_widget_blueprints_expanded` JSON inventory for the matching asset/object path and its owning widget.
+- Trace that owning widget's CanvasPanelSlot, brush size, anchors/alignment, visibility, render transform, and ZOrder. Only after matching the runtime BigMap reference should its source texture be exported or the HUD be changed.
+- No changes to Swift HUD, live reader, Lua, or the widget itself.
