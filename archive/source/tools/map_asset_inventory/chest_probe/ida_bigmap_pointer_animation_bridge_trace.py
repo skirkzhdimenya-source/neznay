@@ -100,7 +100,7 @@ def main():
     checkpoint("RUNNING")
 
     for seg in readable_segments:
-        seg_name = ida_segment.get_segm_name(seg.start_ea)
+        seg_name = ida_segment.get_segm_name(seg)
         seg_size = seg.end_ea - seg.start_ea
         segment_info.append((seg_name, seg.start_ea, seg.end_ea, seg_size))
         offset = 0
