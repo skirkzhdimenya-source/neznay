@@ -406,6 +406,29 @@ def sha256_file(path):
     return digest.hexdigest()
 
 
+def verify_jsonl_gzip(path, expected_records):
+    records = 0
+    with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
+        for expected_index, line in enumerate(handle):
+            if not line.endswith("\n"):
+                fail(f"JSONL record {expected_index} has no terminating newline")
+            record = json.loads(line)
+            if record.get("record_type") != "uobject_registry_entry":
+                fail(f"Unexpected record type at JSONL line {expected_index}")
+            if record.get("registry_index") != expected_index:
+                fail(
+                    f"JSONL index/order mismatch at line {expected_index}: "
+                    f"observed={record.get('registry_index')!r}"
+                )
+            records += 1
+    if records != expected_records:
+        fail(
+            f"JSONL readback count mismatch: read={records} "
+            f"expected={expected_records}"
+        )
+    return records
+
+
 class FakeAddressSpace:
     def __init__(self, base, data):
         self.base = base
@@ -734,6 +757,7 @@ def run_export():
                 fail("One or more control-object name cross-checks failed")
 
             os.replace(DATASET_PARTIAL, DATASET)
+            dataset_readback_records = verify_jsonl_gzip(DATASET, num_elements)
             compressed_bytes = DATASET.stat().st_size
             dataset_sha256 = sha256_file(DATASET)
             error_rows = sum(
@@ -751,6 +775,9 @@ def run_export():
                 f"RecordsWritten={record_count}",
                 f"ExpectedRecords={num_elements}",
                 f"RecordCountMatches={int(record_count == num_elements)}",
+                f"DatasetJSONLReadbackRecords={dataset_readback_records}",
+                "DatasetJSONLReadback=PASS",
+                f"ErrorRows={error_rows}",
                 f"OKRows={counts['OK']}",
                 f"NullItems={counts['NULL_ITEM']}",
                 f"PartialRows={counts['PARTIAL']}",
