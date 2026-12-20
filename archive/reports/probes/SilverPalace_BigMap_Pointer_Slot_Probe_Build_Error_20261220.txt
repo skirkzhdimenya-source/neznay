@@ -18,11 +18,11 @@ open "$OUT"
 
 100 26104  100 26104    0     0   354k      0 --:--:-- --:--:-- --:--:--  359k
 
-  /Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/MapUIParameterAssetT/Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/MapUIParameterAssetTrace.cs(164,68): error CS7036: Отсутствует аргумент, соответствующий требуемому параметру "key" из "JToken.Value<T>(object)".
+  /Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/MapUIParameterAssetT/Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/**MapUIParameterAssetTrace.cs**(164,68): **error** **CS7036**: Отсутствует аргумент, соответствующий требуемому параметру "key" из "JToken.Value\<T>(object)".
 
-/Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/MapUIParameterAssetTrace.cs(165,81): error CS7036: Отсутствует аргумент, соответствующий требуемому параметру "key" из "JToken.Value<T>(object)".
+/Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/**MapUIParameterAssetTrace.cs**(165,81): **error** **CS7036**: Отсутствует аргумент, соответствующий требуемому параметру "key" из "JToken.Value\<T>(object)".
 
-/Users/deniszhdimenya/MacBook-Pro/chest_probe/MapUIParameterAssetTrace.cs(166,83): error CS7036: Отсутствует аргумент, соответствующий требуемому параметру "key" из "JToken.Value<T>(object)".
+/Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/**MapUIParameterAssetTrace.cs**(166,83): **error** **CS7036**: Отсутствует аргумент, соответствующий требуемому параметру "key" из "JToken.Value\<T>(object)".
 
 The build failed. Fix the build errors and run again.
 
