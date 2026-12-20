@@ -2487,3 +2487,29 @@ CP20 broadened the +0x58/+0x5C test to every distinct property owner represented
 - Use the four slot-specific type/order profiles and owner-held head pointers to narrow the link semantics. Do not equate offsets to Unreal member names without ordering plus native-use evidence.
 - If the owner scan identifies concrete UClass/UStruct head members, cross-check those slots in the captured binary/IDA. Then investigate the UnLua `PropertyCollector` exception and validate the candidate +0x30/+0x38/+0x44 and owner +0x58/+0x5C fields using Silver Palace-specific native evidence.
 - Once FProperty semantics are stable, proceed to UFunction parameters/flags/Func classification, then the reproducible streaming Reflection/SDK exporter. Keep the results scoped to the existing 1.0.0.31 core.
+
+
+## CP21 first user run — source-class counter TypeError; archived and corrected (2026-12-20)
+
+### User execution evidence
+
+- User ran CP21 from the previous prepared source. \`SOURCE_HASHES=VERIFIED\`, \`COMPILE_STATUS=0\`, all CP21/CP20/CP19/CP18/CP15/CP14 and helper self-tests passed, \`SELF_TEST_EXIT_STATUS=0\`.
+- Core and registry identity checks passed: existing core 11,733,532,672 bytes; registry 61,276,873 bytes with SHA-256 \`ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672\`; all 40,673 selected UCLASS/USCRIPTSTRUCT/UFUNCTION objects revalidated.
+- CP19 field collection succeeded: 32,726 owners with fields, 132,274 FFields, 32,726 owner lineages ROOT, sequence diagnostics empty. The probe failed immediately upon entering per-slot link profiling, before producing link graph, type distribution, bit correlation or owner-pointer scan results.
+- Failure: \`TypeError: 'int' object is not subscriptable\` at \`source_classes[offset][source_class]["TOTAL"] += 1\`. The top-level source-class accumulator was only one-level \`defaultdict(Counter)\` although the code expected a nested offset → class → Counter mapping. This was an assistant-authored probe bug, not a core-read or dataset failure.
+- Probe exit status 1. Automatic GitHub archival nevertheless succeeded: raw report and terminal log were both uploaded to \`archive/reports/probes/\`; remote blob readback was verified, root layout valid, \`j.txt\` unchanged, recursive tree \`truncated=false\`.
+- User-reported report path \`/tmp/SilverPalace_FProperty_Link_Order_Owner_Heads_20261220_141446_18731.txt\`, bytes 2,742, SHA-256 \`9ef9db2a532bc3357d66f33b32dd9d2e90194c689207f80c84fea8eb8280bdc5\`; its GitHub blob SHA was \`e78423d6db8590ec9fa999bddecd082049fd29d6\`.
+- User-reported terminal path \`/tmp/SilverPalace_FProperty_Link_Order_Owner_Heads_Terminal_20261220_141446_18731.txt\`; pre-archive SHA-256 \`edd6bb03e5361603866ce940efc6f53f2eb3ae940c29cda239d2117ed49a83c9\`; the terminal later printed final SHA-256 \`5cfe942f2873db8ee2f64e73b674001aa6e5f050f2555b7e35a46aed479d355a\`. GitHub blob SHA was \`19df318f04b56d4189bb9031c00547b98804ddb7\`.
+- The exact text supplied in chat is preserved as \`archive/reports/probes/SilverPalace_FProperty_Link_Order_Owner_Heads_Chat_Transcript_20261220_141446_18731.txt\` (blob \`be7889a505fdd336d4096ec839e427af34db775b\`). It is a chat transcript, not byte-identical to the local /tmp report or terminal log.
+
+### Corrective source revision
+
+- Fixed the source-class counter shape with \`new_source_class_counters()\`, which returns offset → FFieldClass → Counter.
+- Added a direct self-test that increments/checks the nested \`TOTAL\` and \`NON_NULL\` counters, so this exact failure is caught before scanning the core.
+- Corrected source is on \`main\` at immutable revision \`e40a561649a021cef4c43e3d421030d942f1b509\`, blob \`747365ea2f798f2888f84d07dd8e7422d0859170\`; readback and tree blob identity match.
+- Corrected source has NOT yet been compiled or run by the user. Assistant-side compile/runtime are not claimed. Keep \`FPropertyLayoutValidated=NO\`; no semantic results from CP21 are available yet.
+
+### Next step
+
+- Download the corrected CP21 source from immutable revision \`e40a561649a021cef4c43e3d421030d942f1b509\`, verify blob hash \`747365ea2f798f2888f84d07dd8e7422d0859170\`, compile all nine dependencies, run the full self-test (including \`CP21_NESTED_SOURCE_CLASS_COUNTER_SELF_TEST=PASS\`), then rerun the probe.
+- The Terminal block must again auto-upload the complete raw report and terminal log to \`archive/reports/probes/\` and verify both byte-for-byte, the \`main\` root layout, unchanged \`j.txt\`, and \`truncated=false\`.
