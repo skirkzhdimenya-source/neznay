@@ -2396,3 +2396,31 @@ open "$OUT"
 - The absolute design-time pixel dimensions of `CanvasPanel_34` and the full positioning rules for the moving pointer instance in the main BigMap are not contained in this output. To obtain those, inspect the non-`_2K` Pointer widget's relevant WidgetTree/root size and its instance slot in the main BigMap `FramePointer.CanvasPanelSlot_0`; do not ask for PNG.
 - No Swift HUD, live reader, Lua, or runtime widget was modified in this work cycle.
 - Root `j.txt` remains unchanged at blob `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
+
+
+## 80. BigMap parent-instance export added; direction-angle composition resolved — 2026-12-20
+
+### User-supplied result and preservation
+- The user's 04:35:27 parent-layout terminal output is preserved verbatim at `archive/reports/probes/SilverPalace_Non2K_BigMap_Arrow_Parent_Layout_Trace_20261220.txt` (blob `564f0b18c58203e303a2e0507e0104bae066fd5a`); readback from current main matched the pasted terminal output.
+- Existing `j.txt` remains unchanged at blob `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
+
+### Direction and transform calculation
+- The user confirms the actual `Img_BigMap_Arrow_1` source artwork points upward; inspecting/opening the PNG is unnecessary for orientation.
+- Native trace at `archive/reports/ida/SilverPalace_BigMap_RectIndicator_Caller_Angle_Probe.txt` (blob `ba483c1e4ab84dd28f30f4356a492ce0de0de0e8`) shows the native caller passes `deltaY` in S0 and `deltaX` in S1 to `HYP_CalcRectIndicator_ComputeAngleRadians`; the helper computes the signed atan2-like angle, and `USPMapSystem_CalcRectIndicator` multiplies its result by 57.296 before writing `TargetAngle`. Thus `TargetAngle` is in degrees and is the direction from +X to the offscreen target vector in the map-widget coordinate space.
+- Epic's UMG 2D transform contract states `FWidgetTransform.Angle` is in degrees; `TQuat2` represents rotation as `cos(theta) + i sin(theta)` and applies standard complex multiplication. In UMG's y-down widget coordinates, positive angle rotates visually clockwise.
+- Combining the user-confirmed upward artwork, `Img_Track_Arrow.RenderTransform.Angle=180°`, and Lua's `Panel_Track.Angle=TargetAngle-90°` yields a final direction vector `(cos(TargetAngle), sin(TargetAngle))`. The two rotations therefore align the arrow with the native `(deltaX, deltaY)` direction; do not remove the image's 180° transform or add another corrective 90° in the HUD.
+- The image's nonuniform scale `(1,5)` remains a separate visual-shape transform, not part of the direction-angle calculation.
+
+### Parent-instance exporter change
+- The prior broad export already confirmed `/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap` is the main BigMap package and contains `FramePointer` and the `Pointer` instance, but its generic `CanvasPanelSlot_*` JSON names collide.
+- Updated only `archive/source/tools/map_asset_inventory/chest_probe/MapWidgetBlueprintExport.cs` to include `UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.uasset` in `--bigmap-arrow-reference-only` mode and use `export.GetPathName()` for object JSON filenames in both the main `UMG_BigMap` package and the non-`_2K` Pointer package.
+- Source commit: `84967977eb75a4d277615bda64b1803179e31e57`; source blob `ef7029d3915e02b468e8b44d50c9d53eeda41f05`. Readback from main and static checks confirmed the new target suffix and full-path naming. This source has **not** yet been run on the user's Mac.
+- The new focused export is intended to recover the exact `UMG_BigMap.Pointer` instance slot and `FramePointer.CanvasPanelSlot_0` geometry without slot-name collisions.
+
+### Next exact step
+- Fetch the immutable source from commit `84967977eb75a4d277615bda64b1803179e31e57`, run `MapWidgetBlueprintExport.csproj` with `--bigmap-arrow-reference-only` into a fresh output directory, and inspect:
+  - `UMG_BigMap.Pointer` (its `Slot` object path, class, visibility, and parent);
+  - the uniquely exported `FramePointer.CanvasPanelSlot_0` object (anchors, offsets, auto-size, alignment, z-order);
+  - the `FramePointer` parent object and any root/size constraints needed to determine actual pointer widget geometry.
+- Do not use the unrelated `Pointer.CanvasPanelSlot_1` from the pointer widget package; it contains the `point` player-center image, not the off-screen arrow.
+- No Swift HUD, live reader, Lua, or runtime widget has been changed.
