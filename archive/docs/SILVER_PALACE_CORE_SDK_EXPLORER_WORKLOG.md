@@ -2445,3 +2445,44 @@ CP20 broadened the +0x58/+0x5C test to every distinct property owner represented
 - If GitHub authentication/network/write permission fails, retain both local files and report archive failure honestly; do not claim archival success.
 - For a pasted result whose actual local bytes are not available, preserve a clearly labelled `Chat_Transcript` / `Chat_Receipt` transcription and never call it an exact raw-file archive.
 - CP20's current chat transcript exists at `archive/reports/probes/SilverPalace_FProperty_Inheritance_Link_Validation_Chat_Transcript_20261220_135340.txt` (blob `972ca182ebcb34f5d0ac48e5e8ae3bfedccae8df`). It is a chat-preserved normalized transcript with user-reported local hashes, not an actual byte-for-byte upload of the local /tmp report. The verified worklog already records CP20 results.
+
+
+## CP21 — FProperty link ordering and owner-held head discovery prepared (not run)
+
+### Source and immutable snapshot
+
+- Added \`archive/source/tools/core_sdk_explorer/ffield_property_link_order_and_owner_heads_probe.py\`.
+- Current immutable source revision: \`75a1ab179c94bcfef21e372fc25d3eef28791036\`; source Git blob: \`bd152c03a44a2ce63828be92335a24990aa071e2\`.
+- The source was read back from current \`main\`; the per-owner target accumulator was corrected to \`defaultdict(list)\` before preparing the run block.
+- All eight inherited dependencies plus CP21 were checked against the current recursive tree and exact blob identities:
+  CP1 \`f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147\`;
+  CP3 \`4bb17b8beb7ac35745a1a78aff1e6d4628077838\`;
+  CP10 \`183eff7e3d98f88ed36b8a88d598b4f7a3437ce6\`;
+  CP14 \`2baaf1dc62175827f23c89dff91f288f6d42b409\`;
+  CP15 \`a7d8212da067a503290b2f38f96cb7b2656da1ae\`;
+  CP18 \`b9a1fe2df393d12190e90522a1e9226dc0aebb86\`;
+  CP19 \`023c27669ffa2b44ee6883eddec4ed2cccfd5734\`;
+  CP20 \`104050910345afc823a7e2e6d6c8d5f0112ef770\`;
+  CP21 \`bd152c03a44a2ce63828be92335a24990aa071e2\`.
+- Source hashes/readback are verified. Assistant-side compile and runtime were not performed; user-side \`py_compile\`, self-test and probe run remain pending.
+
+### Scope
+
+- Reconstruct each owner's \`ChildProperties\` order by following the verified \`FField::Next +0x18\` chain from its recorded head; check that each owner sequence accounts for every collected field.
+- For each candidate link slot \`+0x48/+0x50/+0x58/+0x60\`, compare source/target FFieldClass distributions and transition pairs, same-owner sequence-index deltas, and target order in the flattened sequence of the source owner followed by its actual SuperStruct ancestors.
+- Compare raw \`+0x38\` bit occurrence rates between fields with non-null and null link values. These remain raw bit correlations; no \`CPF_*\` meanings are assigned.
+- Scan qwords in each field owner UObject from \`+0x60\` through \`+0x178\` and identify exact pointers into the known ChildProperties FField set. For each match, walk all four candidate link relations and record termination/cycle/chain length.
+- No property-link member names are promoted. No IDA mutation, process attach, live-memory read, game-memory write, new core capture or registry regeneration.
+
+### Output and execution status
+
+- Report path: \`/tmp/SilverPalace_FProperty_Link_Order_Owner_Heads_<tag>.txt\`; use a fresh \`SP_REPORT_TAG\`.
+- Self-tests cover flattened inherited order, null-terminated link traversal and cycle detection, followed by the inherited CP20/CP19/CP18/CP15/CP14 checks.
+- \`FPropertyLayoutValidated=NO\` remains mandatory. This is a prepared probe, not evidence until the user compiles, self-tests and runs it against the existing core.
+- The supplied Terminal run block must use the authenticated GitHub CLI to upload the raw report and terminal log into \`archive/reports/probes/\`, verify both remote blob hashes and byte-for-byte readback, and check \`main\`, root layout, unchanged \`j.txt\`, and \`truncated=false\` before reporting archival success. The rule is in \`archive/docs/REPOSITORY_RULES.md\` section 10.
+
+### Next step after CP21
+
+- Use the four slot-specific type/order profiles and owner-held head pointers to narrow the link semantics. Do not equate offsets to Unreal member names without ordering plus native-use evidence.
+- If the owner scan identifies concrete UClass/UStruct head members, cross-check those slots in the captured binary/IDA. Then investigate the UnLua \`PropertyCollector\` exception and validate the candidate +0x30/+0x38/+0x44 and owner +0x58/+0x5C fields using Silver Palace-specific native evidence.
+- Once FProperty semantics are stable, proceed to UFunction parameters/flags/Func classification, then the reproducible streaming Reflection/SDK exporter. Keep the results scoped to the existing 1.0.0.31 core.
