@@ -1021,3 +1021,64 @@ The follow-up report's complete xref counts:
 - Separately inspect the core's runtime bytes at `0x10DA05F20` (same runtime address as preferred `0x10D535F20` with slide `0x4D0000`) using the validated read-only CP1 reader, and compare the observed value with its use in the capacity arithmetic.
 - Only after these checks decide whether the static storage is the entire `GUObjectArray`, an `FUObjectArray` member, or another global object containing the chunked array.
 - No IDA renames/comments are applied yet.
+
+
+## CP3 — remaining +0x68 readers and core snapshot probe prepared (2026-12-20)
+
+### New read-only probe sources
+
+Added both probes in commit `9b360d024ae82701c772b2a613d342c9bfb016a6`:
+
+- `archive/source/tools/core_sdk_explorer/guobjectarray_plus68_core_field_probe.py`
+  - Blob SHA: `4ff09eb815f65cda829535abd655ab3bfd131b6f`.
+  - Imports the already validated `core_address_space_probe.py` from the same directory.
+  - Opens only the existing `~/sp.multikey.core` with `mmap.ACCESS_READ`.
+  - Requires the known file size of 11,733,532,672 bytes and rechecks the full `QQIIII` array header at runtime VA `0x10DA05EB8` against the previously validated values before interpreting anything at +0x68.
+  - Reads bounded qword/dword neighborhoods around offsets +0x50..+0x88, including the 32-bit value at runtime VA `0x10DA05F20`. If the core or header does not match, it stops without trying another dump.
+  - Output: `/tmp/SilverPalace_GUObjectArray_Plus68_Core_Field_Probe.txt`.
+
+- `archive/source/tools/core_sdk_explorer/guobjectarray_plus68_accessor_ida_probe.py`
+  - Blob SHA: `fc7ad3d73bd5023b12d75fea83484733fffd95ce`.
+  - Requires IDA image base `0x100000000`.
+  - Dumps the three remaining +0x68 readers `sub_1012E07AC`, `sub_10131D5D8`, `sub_106C6D50C`, plus `sub_10132D628` and `sub_10132D704`.
+  - Attempts Hex-Rays pseudocode when available; the complete disassembly remains in the report regardless.
+  - Enumerates direct callers and callees of the two capacity functions and their tail-branch targets, plus exact xrefs to the Objects-array field and +0x68 word.
+  - Does not rename functions or data, add comments, change types, patch bytes, or modify IDB metadata. No rename delta is justified before this trace.
+  - Output: `/tmp/SilverPalace_GUObjectArray_Plus68_Accessor_IDA_Probe.txt`.
+
+### Exact user run
+
+The scripts are pinned to immutable commit `9b360d024ae82701c772b2a613d342c9bfb016a6`. Download both probes and the existing CP1 reader into the same `/tmp` directory, compile them, and run the core-only probe:
+
+```bash
+set -euo pipefail
+
+BASE="https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/9b360d024ae82701c772b2a613d342c9bfb016a6/archive/source/tools/core_sdk_explorer"
+
+curl -fL "$BASE/core_address_space_probe.py" -o /tmp/core_address_space_probe.py
+curl -fL "$BASE/guobjectarray_plus68_core_field_probe.py" -o /tmp/guobjectarray_plus68_core_field_probe.py
+curl -fL "$BASE/guobjectarray_plus68_accessor_ida_probe.py" -o /tmp/guobjectarray_plus68_accessor_ida_probe.py
+
+test -s /tmp/core_address_space_probe.py
+test -s /tmp/guobjectarray_plus68_core_field_probe.py
+test -s /tmp/guobjectarray_plus68_accessor_ida_probe.py
+
+python3 -m py_compile /tmp/core_address_space_probe.py /tmp/guobjectarray_plus68_core_field_probe.py /tmp/guobjectarray_plus68_accessor_ida_probe.py
+python3 /tmp/guobjectarray_plus68_core_field_probe.py
+```
+
+Then, in the existing SilverPalace IDA database, use **File → Script file…** and select exactly:
+
+`/tmp/guobjectarray_plus68_accessor_ida_probe.py`
+
+Provide the full reports from:
+
+- `/tmp/SilverPalace_GUObjectArray_Plus68_Core_Field_Probe.txt`
+- `/tmp/SilverPalace_GUObjectArray_Plus68_Accessor_IDA_Probe.txt`
+
+### Interpretation limits and execution status
+
+- The core probe only reads the existing 11.7-GB file; it never creates or captures a replacement. It refuses to interpret +0x68 if the historic array header no longer matches.
+- The IDA probe is a static database query only. Hex-Rays absence/failure is reported separately and does not invalidate the disassembly/xref portion.
+- Current status: **PREPARED / COMMITTED / NOT YET RUN BY USER**. No new core report has been produced, and no IDA changes have been made.
+- Next step after the user supplies both outputs: correlate the +0x68 snapshot value with the capacity arithmetic and trace the accessor/caller/callee behavior. Only then decide whether a function has earned a semantic name or a supported `HYP_` name.
