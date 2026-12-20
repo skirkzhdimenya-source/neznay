@@ -2650,3 +2650,73 @@ open "$OUT"
 - The 135×135 Pointer size is a high-confidence static desired-size derivation; the 2560×1440 map viewport is a captured-core BigMap correlation backed by the Lua viewport formula. If later required, a live Slate geometry sample can validate these calculations, but it is no longer necessary to guess the widget geometry or to continue dumping unrelated JSON objects.
 - No source code, Swift HUD, live reader, Lua, IDB, or runtime widget changed in this step.
 - `j.txt` remains unchanged at blob `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
+
+
+## 88. Swift HUD uses authentic BigMap 80% edge indicator geometry — 2026-12-20
+
+### Implementation committed
+
+- `archive/source/hud/SilverPalaceHUD.swift`
+  - Commit: `d05145a8de4e56b612cd2b87924f44db2af226ba`
+  - Blob: `9b6b69577a4f33bb196130ec9c2142e9524b1b70`
+- `archive/source/hud/run_live_map_hud.sh`
+  - Final launcher commit: `ec092a51d192c123dbe85a4042e715304e2b94f5`
+  - Blob: `4bacf68fb39283afb481509d00cec2ccd3f4daaa`
+  - The launcher pins the HUD/reader source download to the Swift source commit above.
+- `archive/docs/HUD_README.md`
+  - Blob: `cc2b77430af2bd2010c71bde01860ccf2eda84ae`
+- Existing C reader remains byte-for-byte unchanged:
+  - `archive/source/tools/sp_live_position_reader.c` blob `f07eea9392ed73dfcc9f6ea7f48e6e878a60f4d7`.
+  - JSON sample fields and the existing 200 ms poll path are unchanged.
+
+### Newly confirmed BigMap rectangle ratios
+
+- Raw map table/config export `archive/reports/probes/SilverPalace_Map_UI_TableData_Blueprint_Trace.txt`, blob `e6d5ebb56f9a042667165d6fc6ba1fa599477e33`, contains the `c_mapconfigtable.data` BigMap context with `RectLengthRatio=0.8` and `RectWidthRatio=0.8` (report lines around 110668–110674).
+- Native `USPMapSystem_CalcRectIndicator` report `archive/reports/ida/SilverPalace_BigMap_CalcRectIndicator_Trace.txt`, blob `0d2001ead2835a6aa6a5f361597a4f33f7831dd3`, confirms the algorithm:
+  - center at (centerX,centerY);
+  - half-width = widgetWidth × RectLengthRatio / 2;
+  - half-height = widgetHeight × RectWidthRatio / 2;
+  - if target is outside, intersect the ray from the center to the target with the nearest rectangle edge;
+  - angle is the target vector angle from +X, in degrees.
+- Therefore the BigMap indicator rectangle is 80% of the widget width and 80% of its height, with 10% inset on each side.
+
+### Swift HUD behavior now implemented
+
+- The existing full-map world-to-image projection remains unchanged.
+- The HUD projects that map point through its current zoom/pan image transform.
+- If the projected point is inside the centered 80%×80% rectangle, it draws the existing player marker at the exact projected point and hides the off-screen arrow.
+- If outside, it places the marker at the same ray/rectangle intersection and draws a separate edge arrow using the exact `Img_BigMap_Arrow_1.png` texture.
+- The arrow composition follows the exported non-`_2K` UMG widget:
+  - Brush 60×48;
+  - RenderTransform scale=(1,5), producing a 60×240 drawn extent;
+  - local radial offset 70 units, transformed to (70 cos A, 70 sin A);
+  - image art points upward, own 180° and parent A−90° compose to the image rotation A+90° in the HUD's y-down view coordinates;
+  - dimensions and radial offset are scaled relative to the captured BigMap reference viewport 2560×1440.
+- The PNG is the exact BaseColor texture. The `M_UIFX_BigMap_6` material's shader distortion/dissolve treatment and animation are not reproduced in AppKit.
+- The launcher copies the existing local asset:
+  `~/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png`
+  to `~/SilverPalaceHUD/img_bigmap_arrow_1.png`, then supplies it as the HUD's third argument. It fails with that exact restore path if the already exported PNG is absent. No broad asset extraction or new game export is requested.
+
+### Verification performed
+
+- GitHub read-back verified the final Swift, launcher, README, and unchanged C-reader blobs.
+- Static source checks passed for:
+  - both 0.8 ratios;
+  - the 70-unit radial offset;
+  - 60×240 arrow extent;
+  - composed `TargetAngle+90°` source-image rotation;
+  - preservation of existing main player sprite/yaw code;
+  - passing the edge state to the status UI;
+  - exact local PNG staging and third-argument launch.
+- A standalone geometry calculation was checked against four cardinal directions:
+  - right → edge (2304,720), angle 0°;
+  - down → (1280,1296), angle 90°;
+  - left → (256,720), angle 180°;
+  - up → (1280,144), angle −90°.
+  These are the expected 80% rectangle intersections for a 2560×1440 reference viewport.
+- **Not yet built or run on the target Mac.** No AppKit compile or visual runtime test is claimed. The first local run is the integration test for actual image orientation, clipping, and sizing.
+- No live process attachment/read, Lua edit, IDA write, or game modification was performed.
+
+### Next action
+
+With Silver Palace open in PlayCover, run the one-command launcher documented in `HUD_README.md`. It will build the HUD and reader, stage both already exported PNG assets, start the tracked reader session, and open the HUD. Inspect the new edge indicator when zoomed/panned so the player leaves the 80% rectangle; send the terminal output or a screenshot if the PNG path/build/rendering fails or its direction is inverted.
