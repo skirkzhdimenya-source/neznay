@@ -1,0 +1,35 @@
+Last login: Sun Dec 20 05:50:27 on ttys001
+
+denisrazuvaev@MacBook-Pro ~ % >....
+    try:
+        data = plistlib.loads(pref.read_bytes())
+    except Exception:
+        continue
+    if not isinstance(data, dict) or key not in data:
+        continue
+    found = True
+    image = pathlib.Path(str(data[key])).expanduser()
+    print("PREFERENCES:", pref)
+    print("SELECTED_MAP:", image)
+    print("EXISTS:", image.is_file())
+    if image.is_file():
+        subprocess.run(["/usr/bin/sips", "-g", "pixelWidth", "-g", "pixelHeight", str(image)])
+        subprocess.run(["/usr/bin/shasum", "-a", "256", str(image)])
+if not found:
+    print("MAP_IMAGE_PREFERENCE_NOT_FOUND")
+PY
+
+PREFERENCES: /Users/denisrazuvaev/Library/Preferences/SilverPalaceHUD.plist
+
+SELECTED_MAP: /Users/denisrazuvaev/Desktop/SP_WP_map_candidate_6x4.png
+
+EXISTS: True
+
+/Users/denisrazuvaev/Desktop/SP_WP_map_candidate_6x4.png
+
+  pixelWidth: 4608
+  pixelHeight: 3072
+
+e1a55dafbb53ed7bb2fc146335f23ab8009c69307464a24d56d10e4caed8f14d  /Users/denisrazuvaev/Desktop/SP_WP_map_candidate_6x4.png
+
+denisrazuvaev@MacBook-Pro ~ % 
