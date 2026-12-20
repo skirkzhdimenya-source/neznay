@@ -2227,3 +2227,23 @@ open "$OUT"
 - Search all existing `map_image_probe` indexes and exports for the exact object name and related package path, including JSON, CSV, TXT, LOG, INI, XML, and readable strings in `.uasset` / `.uexp` files.
 - Find the owning widget/package and its runtime reference before drawing conclusions about hierarchy or attempting HUD changes.
 - No local widget/asset exports beyond the user's existing output were generated in this step. No Swift HUD, live reader, or Lua changes.
+
+
+## 73. BigMap arrow indexed in Extern; old raw package search failed on missing GlobalData — 2026-12-20
+
+### Raw result preserved
+- User's terminal result is saved verbatim at `archive/reports/probes/SilverPalace_BigMap_Arrow_1_Container_Search_20261220.txt` (blob `83d6886782b0f6050be12a1b267263f847da2464`).
+- The local `MapWorldAssets_Manifest.csv` line identifies `/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1`, source `Extern PlayCover`, dimensions 44×36, pixel format `PF_ASTC_8x8`.
+- The local container report identifies its source as `pakchunk0-extern-iosclient.utoc`; the indexed `.uasset` is encrypted and 1,505 bytes.
+- The previous `MapUIDataSearch` attempt reported `Found IoStore Package but global data is missing, can't serialize` for this asset. Its zero binary string hits are therefore not evidence that the texture is unreferenced.
+
+### Correct parser path and remaining gap
+- Current `MapWidgetBlueprintExport.cs` registers `global.utoc` first and includes both `UI icon resources` and `Extern PlayCover`; it reads UMG widget package references, serializes widget exports and extracts Texture2D exports. It validates the embedded Default key against the exact Extern UTOC.
+- Its target package regex currently selects `/UIBP_P/.../UMG_BigMap*.uasset`, `UMG_MiniMap*.uasset`, `UMG_MapView.uasset`, and `UMG_MapSpline.uasset`.
+- The previous JSON search was over exported object files and returned no literal `Img_BigMap_Arrow_1` hit. The remaining plausible gaps are: this asset is referenced by a widget outside the regex, or by another Blueprint/UI representation not included in the exported widget package set. Do not infer the owning widget from the asset's name alone.
+- `MapUIDataSearch.cs` does not register `global.utoc` and is unsuitable for another raw IoStore package-load attempt as-is. Do not reuse it for this step.
+- No local widget exports or builds were run in this work cycle; no changes to Swift HUD, live reader, Lua, or runtime widget.
+
+### Next narrow step
+- Inspect the existing local `ui_widget_blueprints_expanded/MapWidgetBlueprintExport_Report.txt` and `MapWorldAssets_Manifest.csv` for `UMG_BigMap` packages and their exported textures. Avoid another whole-game export.
+- If the owner remains absent, add a narrowly scoped mode to the GlobalData-correct `MapWidgetBlueprintExport.cs` that loads all relevant already-indexed BigMap/mini-map UI widget packages in the exact existing containers and searches their imports/exports for the exact texture object path; use a fresh output directory and keep the original exports intact.
