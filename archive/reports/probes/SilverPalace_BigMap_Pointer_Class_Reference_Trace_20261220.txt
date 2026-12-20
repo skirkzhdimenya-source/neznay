@@ -1,0 +1,270 @@
+Last login: Sun Dec 20 04:19:07 on ttys000
+
+denisrazuvaev@MacBook-Pro ~ % >....
+
+========== BIGMAP POINTER OBJECT DETAILS ==========
+
+---------- Pointer ----------
+
+root.Type = UMG_MiniMap_Pointer_C
+root.Name = Pointer
+root.Class = WidgetBlueprintGeneratedClass'/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C'
+root.Outer [dict, 2]
+root.Outer.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.125
+root.Template.ObjectName = UMG_MiniMap_Pointer_C'Default__UMG_MiniMap_Pointer_C'
+root.Template.ObjectPath = /Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.111
+root.Properties.Slot [dict, 2]
+root.Properties.Slot.ObjectName = CanvasPanelSlot'UMG_BigMap_C:WidgetTree.FramePointer.CanvasPanelSlot_0'
+root.Properties.Slot.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.22
+root.Properties.Visibility = ESlateVisibility::HitTestInvisible
+
+MATCHED_FIELDS: 11
+
+---------- FramePointer ----------
+
+root.Name = FramePointer
+root.Outer [dict, 2]
+root.Outer.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.125
+root.Properties.Slots [list, 1]
+root.Properties.Slots[0].ObjectName = CanvasPanelSlot'UMG_BigMap_C:WidgetTree.FramePointer.CanvasPanelSlot_0'
+root.Properties.Slots[0].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.22
+root.Properties.Slot [dict, 2]
+root.Properties.Slot.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.17
+
+MATCHED_FIELDS: 8
+
+---------- WidgetTree ----------
+
+root.Outer [dict, 2]
+root.Outer.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.121
+root.Properties.RootWidget [dict, 2]
+root.Properties.RootWidget.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.2
+
+MATCHED_FIELDS: 4
+
+---------- CanvasPanel_0 ----------
+
+root.Outer [dict, 2]
+root.Outer.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.125
+root.Properties.Slots [list, 3]
+root.Properties.Slots[0].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.12
+root.Properties.Slots[1].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.10
+root.Properties.Slots[2].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.11
+root.Properties.Slot [dict, 2]
+root.Properties.Slot.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.16
+
+MATCHED_FIELDS: 8
+
+---------- CanvasPanel_Map ----------
+
+root.Outer [dict, 2]
+root.Outer.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.125
+root.Properties.Slots [list, 5]
+root.Properties.Slots[0].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.16
+root.Properties.Slots[1].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.18
+root.Properties.Slots[2].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.17
+root.Properties.Slots[3].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.14
+root.Properties.Slots[4].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.15
+
+MATCHED_FIELDS: 8
+
+---------- CanvasPanel_UILayer ----------
+
+root.Outer [dict, 2]
+root.Outer.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.125
+root.Properties.Slots [list, 2]
+root.Properties.Slots[0].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.20
+root.Properties.Slots[1].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.19
+root.Properties.Slot [dict, 2]
+root.Properties.Slot.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.98
+
+MATCHED_FIELDS: 7
+
+---------- CanvasPanelSlot_0 ----------
+
+root.Outer [dict, 2]
+root.Outer.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.105
+root.Properties.LayoutData.Offsets [dict, 2]
+root.Properties.LayoutData.Anchors [dict, 1]
+root.Properties.Parent.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.105
+root.Properties.Content [dict, 2]
+root.Properties.Content.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.3
+
+MATCHED_FIELDS: 7
+
+---------- CanvasPanelSlot_1 ----------
+
+root.Outer [dict, 2]
+root.Outer.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.105
+root.Properties.LayoutData.Offsets [dict, 2]
+root.Properties.LayoutData.Anchors [dict, 1]
+root.Properties.ZOrder = 1
+root.Properties.Parent.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.105
+root.Properties.Content [dict, 2]
+root.Properties.Content.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.36
+
+MATCHED_FIELDS: 8
+
+---------- CanvasPanelSlot_2 ----------
+
+root.Outer [dict, 2]
+root.Outer.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.105
+root.Properties.LayoutData.Offsets [dict, 2]
+root.Properties.LayoutData.Anchors [dict, 1]
+root.Properties.ZOrder = 3
+root.Properties.Parent.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.105
+root.Properties.Content [dict, 2]
+root.Properties.Content.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.37
+
+MATCHED_FIELDS: 8
+
+---------- CanvasPanelSlot_3 ----------
+
+root.Outer [dict, 2]
+root.Outer.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.105
+root.Properties.LayoutData.Offsets [dict, 3]
+root.Properties.LayoutData.Anchors [dict, 1]
+root.Properties.ZOrder = 2
+root.Properties.Parent.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.105
+root.Properties.Content [dict, 2]
+root.Properties.Content.ObjectName = Image'UMG_BigMap_C:WidgetTree.Img_BG'
+root.Properties.Content.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.34
+
+MATCHED_FIELDS: 9
+
+---------- CanvasPanelSlot_4 ----------
+
+root.Outer [dict, 2]
+root.Outer.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.4
+root.Properties.LayoutData.Offsets [dict, 2]
+root.Properties.LayoutData.Anchors [dict, 1]
+root.Properties.Parent.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.4
+root.Properties.Content [dict, 2]
+root.Properties.Content.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.7
+
+MATCHED_FIELDS: 7
+
+---------- Default__UMG_BigMap_C ----------
+
+MATCHED_FIELDS: 0
+
+---------- UMG_BigMap_C ----------
+
+root.Properties.WidgetTree [dict, 2]
+root.Properties.WidgetTree.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.125
+root.Properties.Extensions[0].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.112
+root.Properties.Extensions[1].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.120
+root.Properties.Extensions[2].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.119
+root.Properties.Extensions[3].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.106
+root.Properties.Extensions[4].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.103
+root.Properties.Animations[0].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.115
+root.Properties.Animations[1].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.116
+root.Properties.Animations[2].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.117
+root.Properties.Animations[3].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.118
+root.Properties.Animations[4].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.113
+root.Properties.Animations[5].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.114
+root.SuperStruct.ObjectPath = /Script/SPGameFramework
+root.Children [list, 1]
+root.Children[0].ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.31
+root.ChildProperties [list, 28]
+root.ChildProperties[0].PropertyClass.ObjectPath = /Script/UMG
+root.ChildProperties[1].PropertyClass.ObjectPath = /Script/UMG
+root.ChildProperties[2].PropertyClass.ObjectPath = /Script/UMG
+root.ChildProperties[3].PropertyClass.ObjectPath = /Script/UMG
+root.ChildProperties[4].PropertyClass.ObjectPath = /Script/UMG
+root.ChildProperties[5].PropertyClass.ObjectPath = /Script/UMG
+root.ChildProperties[6].PropertyClass.ObjectPath = /Script/UMG
+root.ChildProperties[7].PropertyClass.ObjectPath = /Script/UMG
+root.ChildProperties[8].PropertyClass.ObjectPath = /Script/UMG
+root.ChildProperties[9].PropertyClass.ObjectPath = /Script/SPGameFramework
+root.ChildProperties[10].PropertyClass.ObjectPath = /Script/SPGameFramework
+root.ChildProperties[11].PropertyClass.ObjectPath = /Script/UMG
+root.ChildProperties[12].Name = Img_BG
+root.ChildProperties[12].PropertyClass.ObjectPath = /Script/UMG
+root.ChildProperties[13].Name = Img_IndoorMask
+root.ChildProperties[13].PropertyClass.ObjectPath = /Script/UMG
+root.ChildProperties[14].PropertyClass.ObjectPath = /Script/UMG
+root.ChildProperties[15].PropertyClass.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap_Multiple_Select.81
+root.ChildProperties[16].PropertyClass.ObjectPath = /Script/UMG
+root.ChildProperties[17].PropertyClass.ObjectPath = /Script/UMG
+root.ChildProperties[18].PropertyClass.ObjectPath = /Script/UMG
+root.ChildProperties[19].PropertyClass.ObjectPath = /Script/UMG
+root.ChildProperties[20].PropertyClass.ObjectPath = /Script/UMG
+root.ChildProperties[21].Name = Pointer
+root.ChildProperties[21].PropertyClass.ObjectName = WidgetBlueprintGeneratedClass'UMG_MiniMap_Pointer_C'
+root.ChildProperties[21].PropertyClass.ObjectPath = /Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.121
+root.ChildProperties[22].PropertyClass.ObjectPath = /Script/SPGameFramework
+root.ChildProperties[23].PropertyClass.ObjectPath = /Script/SPGameFramework
+root.ChildProperties[24].PropertyClass.ObjectPath = /Script/SPGameFramework
+root.ChildProperties[25].PropertyClass.ObjectPath = /Game/UI/Common/UIBP_P/CommonUserWidget/TopBar/UMG_Common_Top.64
+root.ChildProperties[26].PropertyClass.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_MapUI/UMG_MapView.16
+root.ChildProperties[27].PropertyClass.ObjectPath = /Script/UMG
+root.FuncMap.SetTouchEventPanelFocus.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.31
+root.ClassWithin.ObjectPath = /Script/CoreUObject
+root.ClassDefaultObject.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.107
+
+MATCHED_FIELDS: 52
+
+---------- Image_297 ----------
+
+root.Outer [dict, 2]
+root.Outer.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.125
+root.Properties.Brush [dict, 5]
+root.Properties.Brush.DrawAs = ESlateBrushDrawType::Box
+root.Properties.Brush.ImageSize [dict, 2]
+root.Properties.Brush.ResourceObject [dict, 2]
+root.Properties.Brush.ResourceObject.ObjectName = Texture2D'icon_name_bg'
+root.Properties.Brush.ResourceObject.ObjectPath = /Game/UI/Common/Atlas/Icon/BigMap/icon_name_bg.0
+root.Properties.Slot [dict, 2]
+root.Properties.Slot.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.100
+
+MATCHED_FIELDS: 10
+
+---------- Image_77 ----------
+
+root.Outer [dict, 2]
+root.Outer.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.125
+root.Properties.Brush [dict, 3]
+root.Properties.Brush.ImageSize [dict, 2]
+root.Properties.Brush.ResourceObject [dict, 2]
+root.Properties.Brush.ResourceObject.ObjectName = Texture2D'Img_BigMap_Focus'
+root.Properties.Brush.ResourceObject.ObjectPath = /Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Focus.0
+root.Properties.Slot [dict, 2]
+root.Properties.Slot.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.21
+
+MATCHED_FIELDS: 9
+
+---------- Img_BG ----------
+
+root.Name = Img_BG
+root.Outer [dict, 2]
+root.Outer.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.125
+root.Properties.Brush [dict, 5]
+root.Properties.Brush.DrawAs = ESlateBrushDrawType::Box
+root.Properties.Brush.ImageSize [dict, 2]
+root.Properties.Brush.ResourceObject [dict, 2]
+root.Properties.Brush.ResourceObject.ObjectName = Texture2D'bg_stamina_top_01'
+root.Properties.Brush.ResourceObject.ObjectPath = /Game/UI/Common/Atlas/Icon/BigMap/bg_stamina_top_01.0
+root.Properties.Slot [dict, 2]
+root.Properties.Slot.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.28
+
+MATCHED_FIELDS: 11
+
+---------- Img_IndoorMask ----------
+
+root.Name = Img_IndoorMask
+root.Outer [dict, 2]
+root.Outer.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.125
+root.Properties.Brush [dict, 1]
+root.Properties.Brush.ImageSize [dict, 2]
+root.Properties.Slot [dict, 2]
+root.Properties.Slot.ObjectPath = /Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.12
+root.Properties.Visibility = ESlateVisibility::Collapsed
+
+MATCHED_FIELDS: 8
+
+========== EXACT ARROW NAME SCAN ==========
+
+EXACT_REFERENCE_HITS: 0
+
+denisrazuvaev@MacBook-Pro ~ %
