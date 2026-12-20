@@ -2292,3 +2292,31 @@ open "$OUT"
   - `Panel_Arrow`, `Panel_Track`, `WidgetTree`, and all exported `CanvasPanelSlot_*` objects (map Slot ObjectPaths back to Content widgets, anchors, offsets, size, alignment and ZOrder).
 - The decisive expected evidence is whether `Img_Track_Arrow_1.Properties.Brush.ResourceObject.ObjectPath` resolves to `/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1`. If it does, record its CanvasPanelSlot geometry and runtime visibility/rotation path; only then translate the exact asset and transform into the HUD.
 - No local widget exports or builds were run in this work cycle; no source code, Swift HUD, live reader, Lua, or runtime widget was changed.
+
+
+## 76. Non-2K Pointer Brush bindings exclude Img_BigMap_Arrow_1; material path identified — 2026-12-20
+
+### Raw result preserved
+- User's terminal result is preserved at `archive/reports/probes/SilverPalace_Non2K_MiniMap_Pointer_Arrow_Brush_Trace_20261220.txt` (blob `f0048610b678d61338206a6e5ce6c47f84118fbe`; exact file readback already confirmed).
+- The user's managed root `j.txt` remains unchanged at blob `2539ded92b4f009a6e123df2ecd36fa98def0aa7`; this new 04:25 trace was supplied directly in chat, not appended by the user to `j.txt` in the current snapshot.
+
+### Confirmed Brush references
+- In the **correct non-`_2K`** package `/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer`:
+  - `Img_Track_Arrow_1` brush requests 152×152 and directly references `Texture2D'Img_BigMap_Select_1'` at `/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1`. This is not the user's identified off-screen arrow texture `Img_BigMap_Arrow_1`.
+  - `Img_Track_Arrow` brush requests 60×48 and references `MaterialInstanceConstant'M_UIFX_BigMap_6'` at `/Game/UI/VX/VX_Demo/VX_BigMap/M_UIFX_BigMap_6`. Its RenderTransform is Scale=(1,5), Angle=180°. This exact material instance is now the strongest lead: its texture parameter may reference the desired `Img_BigMap_Arrow_1`, but that has not yet been inspected.
+- `Panel_Arrow` contains both slot references: `Panel_Arrow.CanvasPanelSlot_2` for `Img_Track_Arrow_1`, and `Panel_Arrow.CanvasPanelSlot_0` for `Img_Track_Arrow`. Its default Visibility is `Hidden`. The separately exported `Panel_Track` starts `Collapsed`.
+- Existing Lua behavior already established for this widget toggles `Panel_Arrow` and `Panel_Track` when the player lies outside the map rectangle; this is consistent with the direction material image being part of the off-screen tracking indicator. Do not equate the separate 152×152 `Img_BigMap_Select_1` with the off-screen direction arrow.
+
+### Exporter collision discovered
+- The current `MapWidgetBlueprintExport.cs` writes widget object JSON files with `SafeName(package.Name + "_" + export.Name)`.
+- Multiple `CanvasPanelSlot_*` objects can have the same object name under different parent panels. The user's generic `CanvasPanelSlot_0` / `CanvasPanelSlot_2` JSON selections therefore do not resolve the slot paths referenced by `Panel_Arrow`; in this run, for example, the `CanvasPanelSlot_0` JSON selected was under `View`, while the image itself points to `Panel_Arrow.CanvasPanelSlot_0`.
+- Do not use the reported `View` or `Pointer` slot geometry as geometry for `Panel_Arrow`. The relevant slot records have not yet been exported with unique outer-qualified names.
+
+### Next exact investigation
+- Add a narrowly scoped `--bigmap-arrow-reference-only` mode to `MapWidgetBlueprintExport.cs` that loads only:
+  1. `/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.uasset`;
+  2. `/UI/VX/VX_Demo/VX_BigMap/M_UIFX_BigMap_6.uasset`;
+  3. `/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.uasset`.
+- In this mode, serialize the exact material instance's properties/texture parameter references, export the target arrow PNG, and make the non-`_2K` Pointer package's object JSON filenames unique using each export's full object path (CUE4Parse `UObject.GetPathName()` is present in the pinned upstream API inspected at commit `9030e7c23c7d78e7da4d8733eb6d93708c7d3f52`). This disambiguates the two `Panel_Arrow.CanvasPanelSlot_*` records from other panels.
+- Verify whether `M_UIFX_BigMap_6` references `Img_BigMap_Arrow_1`; if so, capture the Brush's 60×48 requested image size, material reference, slot's real anchors/offsets/alignment, and material/image rotation. If not, follow the material's actual texture parameters rather than guessing.
+- Do not touch Swift HUD, live reader, Lua, or runtime widget until the texture binding and correct Panel_Arrow slot geometry are established.
