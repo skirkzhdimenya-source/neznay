@@ -1255,3 +1255,12 @@ The next objective is a complete, bounded streaming inventory of the validated 3
 - First run `python3 -m py_compile` on the three scripts, then `python3 uobject_registry_full_export.py --self-test`. Only after both succeed run the full export.
 - Current execution status: **SOURCE AND WORKLOG READBACK VERIFIED / FULL RECURSIVE TREE AND ROOT AUDIT PASSED / NOT YET COMPILED OR RUN AGAINST THE USER'S CORE**.
 - When the user supplies the report and gzip dataset, preserve both under canonical `archive/reports/probes/` and `archive/data/` respectively, after checking sizes and data integrity. Do not commit the dataset before the export summary has been reviewed.
+
+
+### Export readback integrity addition
+
+- Follow-up source commit: `fa7c408d5dcc8849b64724e380989021bd2b1086`.
+- Final source blob SHA: `63526cb15d679d4e9ee4d5ae8d2268493bfe3a24`.
+- After writing and finalizing the gzip dataset, the exporter now reopens it with `gzip.open`, parses every JSONL line, requires the record type to be `uobject_registry_entry`, verifies `registry_index` is exactly the zero-based line number, requires a trailing newline on each record, and confirms the readback count equals `NumElements`.
+- The text report now includes `DatasetJSONLReadbackRecords`, `DatasetJSONLReadback=PASS`, and an explicit `ErrorRows` total.
+- The user download URL must be pinned to this final follow-up commit, not the earlier CP5 source commits.
