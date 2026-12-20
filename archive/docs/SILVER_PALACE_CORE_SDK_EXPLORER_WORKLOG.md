@@ -733,3 +733,63 @@ grep -E '^(ComputedSlide=|ComputedRuntimeArrayAddressCandidate=|HistoricalRuntim
 - A mapped pointer or nonzero raw value at/after `NumElements` is reported without dereferencing and must not be used to expand the candidate count.
 - This probe does not establish the enclosing `FUObjectArray` base, global `GUObjectArray` symbol/slot, or any C++ field offsets outside the 0x20-byte candidate.
 - Current execution status: **PREPARED / NOT RUN BY USER**. Await the user-supplied terminal output; preserve that complete output verbatim under `archive/reports/probes/` before further analysis.
+
+
+## CP3 — reciprocal multi-chunk item validation and count boundary confirmed (2026-12-20)
+
+### User report preserved
+
+- The user supplied the full output of `Silver Palace GUObjectArray Item And Count Validation Probe` in chat.
+- It is archived at `archive/reports/probes/SilverPalace_GUObjectArray_Item_And_Count_Validation_Probe_20261220.txt`, current blob SHA `76f19869bcc9e057f549e774a80bcdc23dc7843f`, 14,717 characters. The report was transcribed from the chat output, read back and corrected for several transcription mistakes; do not describe the chat-paste archive as a byte-for-byte upload of a separate local file.
+- The report identifies the same 11,733,532,672-byte existing core and re-derives slide `0x4D0000`; runtime candidate remains `0x10DA05EB8`.
+
+### Raw array header and chunk table
+
+- The 0x20-byte header at `0x10DA05EB8`, decoded as raw `QQIIII`, is:
+  - Objects pointer candidate: `0x78B3777B0`, FILE_BACKED.
+  - PreAllocatedObjects raw pointer: NULL.
+  - MaxElements raw: 1,048,576 (`0x100000`).
+  - NumElements raw: 379,591 (`0x5CAC7`).
+  - MaxChunks raw: 16.
+  - NumChunks raw: 6.
+- Chunk table slots 0..5 are six distinct, nonzero, FILE_BACKED pointers; slots 6..15 are NULL.
+- Every arithmetic/shape test passed:
+  - `MaxElements == MaxChunks * 65536` (1,048,576).
+  - `NumChunks == ceil(NumElements / 65536)` (6).
+  - `NumElements <= MaxElements`.
+  - All six active chunk pointers are file-backed and unique.
+- This is now strong structural confirmation of an `FChunkedFixedUObjectArray`-shaped structure, not merely a table candidate. Epic's UE 5.8 API documents these six members (`Objects`, `PreAllocatedObjects`, `MaxElements`, `NumElements`, `MaxChunks`, `NumChunks`) and describes Objects as the primary table to chunks of pointers: https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/FChunkedFixedUObjectArray . The exact version/layout match for this game's binary remains inferred from the dump evidence, not assumed from the current API page.
+
+### Item records and reciprocal validation
+
+- All four known controls again matched their expected UObject `InternalIndex` and their item pointer exactly.
+- The probe inspected 200 selected indices. It reported 199 reciprocal-valid objects across all six active chunks; there were zero InternalIndex mismatches, zero unreadable item records, zero unreadable UObject headers and zero unmapped object pointers. One selected slot (chunk 2, local index 3) had a NULL Object pointer.
+- For every reciprocal-valid sample, the qword at item +0x00 pointed to a file-backed UObject whose header had `InternalIndex == item index`; VTable and ClassPrivate targets were also file-backed.
+- Full 0x18-byte item raw values across 199 validated objects:
+  - +0x08: 4 distinct values; most common `0x00000001` (166), then `0x40000000` (20), `0x42000000` (12), and `0x00200001` (1).
+  - +0x0C: zero in all 199 samples.
+  - +0x10: 96 distinct values, range 0..310,984; 104 samples zero.
+  - +0x14: zero in all 199 samples.
+- These raw patterns strongly support the historical, unpacked `FUObjectItem` layout hypothesis:
+  - +0x00: `Object` pointer (now directly verified).
+  - +0x08: candidate `Flags` (raw 32-bit values vary as above).
+  - +0x0C: candidate `ClusterRootIndex` (observed zero in this bounded selection only).
+  - +0x10: candidate `SerialNumber` (varied values, most often zero).
+  - +0x14: possible trailing alignment/padding (zero in this bounded selection).
+- Epic's UE 5.3 API lists `Object` (UObjectBase pointer), `Flags` (internal flags), `ClusterRootIndex`, and `SerialNumber` as FUObjectItem fields: https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UObject/FUObjectItem?application_version=5.3 . The exact member offsets above are hypotheses from our bytes and a common historical declaration, not proven by that API page. UE 5.8 documents a newer union/packed representation with `FlagsAndRefCount`; do not assume the game's precise engine minor version or modern packed layout: https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/FUObjectItem?application_version=5.8 .
+- Do not give +0x08/+0x0C/+0x10/+0x14 final semantic names in an exported SDK yet. In particular, zero ClusterRootIndex / padding observations are bounded to 199 selected records.
+
+### Count/extent candidate
+
+- The final active candidate index, `379590`, has Object pointer `0x7DE780010`; the target UObject header reports `InternalIndex=379590` exactly.
+- Indices `379591` and `379592` have NULL Object pointers. The probe did not dereference them.
+- Combined with the exact capacity/chunk arithmetic, this gives strong confirmation that raw `379591` is the current array NumElements/upper-exclusive allocated-index boundary in this snapshot. This is still a bounded structural/count validation, not a byte-for-byte audit of all 379,591 slots.
+- Probe counters: 414/414 reads successful, zero failures, 13,352 bytes returned. Read-only; no new capture, attach, live read, game write or IDA change.
+- Status: `GUOBJECTARRAY_ITEM_VALIDATION_STATUS=RECIPROCAL_MULTI_CHUNK_VALIDATION`; count status `STRUCTURAL_ARITHMETIC_PLUS_LAST_INDEX_MATCH`.
+
+### FUObjectArray/global-owner question
+
+- Epic's UE 5.8 API describes `FUObjectArray::ObjObjects` as the `TUObjectArray` and explicitly says it is placed first so hot fields such as Objects and NumElements are at offset 0: https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/FUObjectArray?application_version=5.8 .
+- This makes it plausible that the object beginning at static/preferred-image address `0x10D535EB8` (runtime/core VA `0x10DA05EB8`) is also the start of the enclosing `FUObjectArray` / its `ObjObjects` first member. This is a hypothesis, not a confirmed global symbol. The preceding 0x40 bytes alone do not prove an enclosing object or its base.
+- The next step is a read-only IDA xref/name probe at preferred EA `0x10D535EB8` and the candidate's interior fields. The user's IDA image base is historically `0x100000000`; the probe must verify this at runtime and make no names/comments/patches. It must report any direct xrefs, ADRP-page xrefs, names already present, and nearby disassembly, leaving the IDB unchanged.
+- Do not rename `GUObjectArray` or `FUObjectArray`, and do not claim the global symbol resolved, until reference/use evidence identifies the storage object and its ownership.
