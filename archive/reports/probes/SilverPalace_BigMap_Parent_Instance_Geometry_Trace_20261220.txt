@@ -1,0 +1,344 @@
+Last login: Sun Dec 20 04:38:31 on ttys000
+
+denisrazuvaev@MacBook-Pro ~ % >....
+_20261220"
+
+LOG="$HOME/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_parent_instance_20261220.log"
+
+dotnet clean -v:q MapWidgetBlueprintExport.csproj
+
+if ! dotnet run -v:q --project MapWidgetBlueprintExport.csproj -- /tmp/SilverPalace_AES_Key_All342.txt "$OUT" --bigmap-arrow-reference-only > "$LOG" 2>&1; then
+
+    tail -n 100 "$LOG"
+
+    exit 1
+
+fi
+
+tail -n 90 "$LOG"
+
+echo
+
+echo "========== MAIN BIGMAP POINTER GEOMETRY =========="
+
+find "$OUT" -maxdepth 1 -type f \( \
+
+  -name '*UMG_BigMap*Pointer.json' -o \
+
+  -name '*UMG_BigMap*FramePointer.json' -o \
+
+  -name '*UMG_BigMap*FramePointer.CanvasPanelSlot_0.json' -o \
+
+  -name '*UMG_BigMap*CanvasPanel_0.json' \
+
+\) -print -exec cat {} \;
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+
+           Dload  Upload   Total   Spent    Left  Speed
+
+100 23650  100 23650    0     0  89774      0 --:--:-- --:--:-- --:--:-- 89923
+
+    argument.Equals("--bigmap-arrow-reference-only", StringComparison.OrdinalIgnoreCase));
+
+    "UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.uasset";
+
+    HasAssetPathSuffix(path, "UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.uasset");
+
+                        ? export.GetPathName()
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Assets/Exports/Material/MaterialResourceTypes.cs(396,12): warning CS8618: поле "SRVs", не допускающий значения NULL, должен содержать значение, отличное от NULL, при выходе из конструктора. Рассмотрите возможность добавления модификатора "required" или объявления значения поле, допускающего значение NULL. [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Assets/Exports/Material/MaterialResourceTypes.cs(396,12): warning CS8618: поле "LooseParameterBuffers", не допускающий значения NULL, должен содержать значение, отличное от NULL, при выходе из конструктора. Рассмотрите возможность добавления модификатора "required" или объявления значения поле, допускающего значение NULL. [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Assets/Exports/Material/MaterialResourceTypes.cs(252,12): warning CS8618: поле "Parameters", не допускающий значения NULL, должен содержать значение, отличное от NULL, при выходе из конструктора. Рассмотрите возможность добавления модификатора "required" или объявления значения поле, допускающего значение NULL. [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Assets/Exports/Material/MaterialResourceTypes.cs(252,12): warning CS8618: поле "BindlessResourceParameters", не допускающий значения NULL, должен содержать значение, отличное от NULL, при выходе из конструктора. Рассмотрите возможность добавления модификатора "required" или объявления значения поле, допускающего значение NULL. [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Assets/Exports/Material/MaterialResourceTypes.cs(252,12): warning CS8618: поле "GraphUniformBuffers", не допускающий значения NULL, должен содержать значение, отличное от NULL, при выходе из конструктора. Рассмотрите возможность добавления модификатора "required" или объявления значения поле, допускающего значение NULL. [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/Assets/Exports/Material/MaterialResourceTypes.cs(252,12): warning CS8618: поле "ParameterReferences", не допускающий значения NULL, должен содержать значение, отличное от NULL, при выходе из конструктора. [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Assets/Exports/Material/MaterialResourceTypes.cs(617,37): warning CS8618: поле "OrderedMeshShaderMaps", не допускающий значения NULL, должен содержать значение, отличное от NULL, при выходе из конструктора. Рассмотрите возможность добавления модификатора "required" или объявления значения поле, допускающего значение NULL. [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Assets/Exports/Material/MaterialResourceTypes.cs(618,39): warning CS8618: поле "MaterialCompilationOutput", не допускающий значения NULL, должен содержать значение, отличное от NULL, при выходе из конструктора. Рассмотрите возможность добавления модификатора "required" или объявления значения поле, допускающего значение NULL. [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Assets/Exports/Material/MaterialResourceTypes.cs(66,30): warning CS8618: поле "Content", не допускающий значения NULL, должен содержать значение, отличное от NULL, при выходе из конструктора. Рассмотрите возможность добавления модификатора "required" или объявления значения поле, допускающего значение NULL. [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Assets/Exports/Material/MaterialResourceTypes.cs(67,30): warning CS8618: поле "PointerTable", не допускающий значения NULL, должен содержать значение, отличное от NULL, при выходе из конструктора. Рассмотрите возможность добавления модификатора "required" или объявления значения поле, допускающего значение NULL. [/Users/denisrazuvaev/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Assets/Exports/Material/MaterialResourceTypes.cs(71,31): warning CS8618: поле "FrozenArchive", не допускающий значение NULL, должен содержать значение, отличное от NULL, при выходе из конструктора. Рассмотрите возможность добавления модификатора "required" или объявления значения поле, допускающего значение NULL. [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Assets/Exports/Material/MaterialResourceTypes.cs(751,12): warning CS8618: поле "UniformTextureCollectionParameters", не допускающий значение NULL, должен содержать значение, отличное от NULL, при выходе из конструктора. Рассмотрите возможность добавления модификатора "required" или объявления значения поле, допускающего значение NULL. [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Objects/Meshes/FMeshUVChannelInfo.cs(22,16): warning CS8618: поле "LocalUVDensities", не допускающий значение NULL, должен содержать значение, отличное от NULL, при выходе из конструктора. Рассмотрите возможность добавления модификатора "required" или объявления значения поле, допускающего значение NULL. [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Objects/Niagara/FNamedDataInterfaceValue.cs(10,38): warning CS8618: поле "NiagaraEmitterCompiledDataStructs", не допускающий значение NULL, должен содержать значение, отличное от NULL, при выходе из конструктора. Рассмотрите возможность добавления модификатора "required" или объявления значения поле, допускающего значение NULL. [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Assets/Exports/Material/FMaterialResourceProxyReader.cs(59,124): warning CS8602: Разыменование вероятной пустой ссылки. [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Assets/Exports/Material/MaterialResourceTypes.cs(1333,16): warning CS0414: Полю "FShaderCodeResource.FHeader._Pad1" присвоено значение, но оно ни разу не использовано. [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Assets/Exports/Material/MaterialResourceTypes.cs(1332,14): warning CS0414: Полю "FShaderCodeResource.FHeader._Pad0" присвоено значение, но оно ни разу не использовано. [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Readers/FKismetArchive.cs(243,9): warning CA2022: Избегайте неточного чтения с помощью "CUE4Parse.UE4.Assets.Readers.FKismetArchive.Read(byte[], int, int)" ([https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2022](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2022)) [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Assets/Package.cs(285,17): warning CA2022: Избегайте неточного чтения с помощью "CUE4Parse.UE4.Assets.Readers.FAssetArchive.Read(byte[], int, int)" ([https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2022](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2022)) [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Readers/FPointerArchive.cs(119,13): warning CA2022: Избегайте неточного чтения с помощью "CUE4Parse.UE4.Readers.FPointerArchive.Read(byte[], int, int)" ([https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2022](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/CA2022)) [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Readers/FArchiveLoadCompressedProxy.cs(96,13): warning CA2022: Избегайте неточного чтения с помощью "CUE4Parse.UE4.Readers.FArchiveLoadCompressedProxy.Read(byte[]?, int, int)" ([https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2022](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2022)) [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Readers/FArchiveBigEndian.cs(51,9): warning CA2022: Избегайте неточного чтения с помощью "System.IO.Stream.Read(System.Span<byte>)" ([https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2022](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2022)) [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Objects/Core/Math/UnrealMathSSE.cs(36,42): warning CA1857: Аргумент должен быть константой для оптимальной производительности ([https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1857](https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/CA1857)) [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Objects/Core/Math/UnrealMathSSE.cs(46,42): warning CA1857: Аргумент должен быть константой для оптимальной производительности [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/Readers/FArchive.cs(80,13): warning CA2022: Avoid inaccurate read from "System.IO.Stream.Read(byte[], int, int)" [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse/UE4/Readers/FArchive.cs(102,13): warning CA2022: Avoid inaccurate read from "System.IO.Stream.Read(byte[], int, int)" [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse/UE4/Readers/FArchive.cs(517,13): warning CA2022: Avoid inaccurate read from "System.IO.Stream.Read(byte[], int, int)" [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse/UE4/Readers/FArchive.cs(747,17): warning CA2022: Avoid inaccurate read from "System.IO.Stream.Read(byte[], int, int)" [/Users/deniszhdimenya/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse/UE4/Lua/unluac/Unluac.cs(35,9): warning CA2264: Calling "ArgumentNullException.ThrowIfNull" with a non-nullable value is a no-op [/Users/deniszhdimenya/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse/UE4/IO/Objects/FIoStoreTocResource.cs(63,9): warning CA2022: Avoid inaccurate read from "System.IO.Stream.Read(byte[], int, int)" [/Users/deniszhdimenya/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse/UE4/IO/Objects/FIoStoreTocResource.cs(63,9): warning CA2022: Avoid inaccurate read from "System.IO.Stream.Read(byte[], int, int)" [/Users/deniszhdimenya/CUE4Parse/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse/UE4/Assets/Package.cs(285,17): warning CA2022: Avoid inaccurate read from "CUE4Parse.UE4.Assets.Readers.FAssetArchive.Read(byte[], int, int)" [/Users/deniszhdimenya/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse/UE4/Readers/FPointerArchive.cs(119,13): warning CA2022: Avoid inaccurate read from "CUE4Parse.UE4.Readers.FArchiveBigEndian.Read(byte[], int, int)" [/Users/deniszhdimenya/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse/UE4/Readers/FArchive.cs(80,13): warning CA2022: Avoid inaccurate read from "System.IO.Stream.Read(byte[], int, int)" [/Users/deniszhdimenya/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse/UE4/Readers/FArchive.cs(102,13): warning CA2022: Avoid inaccurate read from "System.IO.Stream.Read(byte[], int, int)" [/Users/deniszhdimenya/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse/UE4/Readers/FArchive.cs(517,13): warning CA2022: Avoid inaccurate read from "System.IO.Stream.Read(byte[], int, int)" [/Users/deniszhdimenya/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse/UE4/Readers/FArchive.cs(747,17): warning CA2022: Avoid inaccurate read from "System.IO.Stream.Read(byte[], int, int)" [/Users/deniszhdimenya/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse/UE4/Readers/FArchive.cs(517,13): warning CA2022: Avoid inaccurate read from "System.IO.Stream.Read(byte[], int, int)" [/Users/deniszhdimenya/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse/UE4/Readers/FArchive.cs(747,17): warning CA2022: Avoid inaccurate read from "System.IO.Stream.Read(byte[], int, int)" [/Users/deniszhdimenya/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse/UE4/Assets/Package.cs(285,17): warning CA2022: Avoid inaccurate read from "CUE4Parse.UE4.Assets.Readers.FAssetArchive.Read(byte[], int, int)" [/Users/deniszhdimenya/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse/UE4/Readers/FPointerArchive.cs(119,13): warning CA2022: Avoid inaccurate read from "CUE4Parse.UE4.Readers.FArchive.Read(byte[], int, int)" [/Users/deniszhdimenya/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse/UE4/Assets/Exports/Material/MaterialResourceTypes.cs(1333,16): warning CS0414: Field "FShaderCodeResource.FHeader._Pad1" is assigned but its value is never used [/Users/deniszhdimenya/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse/UE4/Assets/Exports/Material/MaterialResourceTypes.cs(1332,14): warning CS0414: Field "FShaderCodeResource.FHeader._Pad0" is assigned but its value is never used [/Users/deniszhdimenya/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Legacy/AnimConverter.cs(46,56): warning CS8600: Converting null literal or possible null value to non-nullable type. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Legacy/AnimConverter.cs(69,60): warning CS8600: Converting null literal or possible null value to non-nullable type. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Dto/ComponentDto.cs(249,13): warning CS0162: Unreachable code detected [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Sounds/SoundDecoder.cs(84,34): warning CS8604: Possible null reference argument for parameter 'src' in 'void Buffer.BlockCopy(Array src, int srcOffset, Array dst, int dstOffset, int count)'. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Sounds/SoundDecoder.cs(100,82): warning CS8602: Dereference of a possibly null reference. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Sounds/SoundDecoder.cs(104,69): warning CS8602: Dereference of a possibly null reference. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Sounds/SoundDecoder.cs(104,30): warning CS8604: Possible null reference argument for parameter 'src' in 'void Buffer.BlockCopy(Array src, int srcOffset, Array dst, int dstOffset, int count)'. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Writers/ActorX/Structs/VChunkHeader.cs(7,19): warning CS8618: Non-nullable field 'ChunkId' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Dto/LandscapeDataAccess.cs(36,25): warning CS8625: Cannot convert null literal to non-nullable reference type. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Writers/ActorX/Structs/VBone.cs(7,19): warning CS8618: Non-nullable field 'Name' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Writers/ActorX/Structs/Animations/FNamedBoneBinary.cs(9,23): warning CS8618: Non-nullable field 'Name' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Writers/ActorX/Structs/Animations/FNamedBoneBinary.cs(14,23): warning CS8618: Non-nullable field 'Group' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Writers/ActorX/Structs/Animations/CPoseData.cs(7,19): warning CS8618: Non-nullable field 'PoseName' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Writers/ActorX/Structs/Animations/CPoseData.cs(9,20): warning CS8618: Non-nullable field 'CurveData' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Writers/ActorX/Structs/Animations/AnimInfoChannel.cs(12,23): warning CS8618: Non-nullable field 'Name' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Writers/ActorX/Structs/Animations/AnimInfoChannel.cs(14,23): warning CS8618: Non-nullable field 'Group' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Writers/ActorX/Structs/Animations/FNamedBoneBinary.cs(9,23): warning CS8618: Non-nullable field 'Name' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Writers/ActorX/Structs/Animations/FNamedBoneBinary.cs(14,23): warning CS8618: Non-nullable field 'Group' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Writers/ActorX/Structs/Animations/AnimInfoChannel.cs(12,23): warning CS8618: Non-nullable field 'Name' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Writers/ActorX/Structs/Animations/AnimInfoChannel.cs(14,23): warning CS8618: Non-nullable field 'Group' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the field as nullable. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Dto/LandscapeDataAccess.cs(185,24): warning CS8602: Dereference of a possibly null reference. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Dto/LandscapeDataAccess.cs(185,24): warning CS8602: Dereference of a possibly null reference. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Dto/LandscapeDataAccess.cs(202,26): warning CS8602: Dereference of a possibly null reference. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Dto/LandscapeDataAccess.cs(226,31): warning CS8604: Possible null reference argument for parameter 'allocationInfo' in 'bool FLandscapeComponentDataInterface.GetWeightMapIndex(FWeightmapLayerAllocationInfo allocationInfo, out int LayerIdx)'. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Dto/LandscapeDataAccess.cs(337,19): warning CS0219: The variable 'MaxValue' is assigned but its value is never used [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Legacy/AnimConverter.cs(544,34): warning CS8600: Converting null literal or possible null value to non-nullable type. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Legacy/AnimConverter.cs(545,31): warning CS8602: Dereference of a possibly null reference. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Textures/TextureEncoder.cs(433,72): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('T') [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Textures/TextureEncoder.cs(437,79): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('T') [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Textures/TextureEncoder.cs(437,37): warning CS8500: This takes the address of, gets the size of, or declares a pointer to a managed type ('T') [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Textures/TextureDecoder.cs(86,96): warning CS8602: Dereference of a possibly null reference. [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/Dto/LandscapeDataAccess.cs(14,27): warning CS0169: The field 'FLandscapeComponentDataInterface.bWorkOnEditingLayer' is never used [/Users/deniszhdimenya/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj]
+
+/Users/deniszhdimenya/SilverPalaceMapInventory/chest_probe/MapWidgetBlueprintExport.cs(40,14): warning CS0219: Переменной "bigMapArrowTexturePackageSuffix" присвоено значение, но оно ни разу не использовано. [/Users/deniszhdimenya/SilverPalaceMapInventory/chest_probe/MapWidgetBlueprintExport.csproj]
+
+Map widget Blueprint export complete.
+
+Default key validation: PASS
+
+Mounted VFS: 17
+
+Indexed files: 200959
+
+Target packages: 4
+
+Texture2D objects: 1
+
+PNG export results: 1
+
+Successful PNG exports: 1
+
+DataTables with JSON dumps: 0
+
+Other object JSON dumps: 209
+
+Package load errors: 0
+
+Report: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_parent_instance_20261220/MapWidgetBlueprintExport_Report.txt
+
+Output: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_parent_instance_20261220
+
+========== MAIN BIGMAP POINTER GEOMETRY ==========
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_parent_instance_20261220/_Game_UI_Common_UIBP_P_CommonSubModule_SubModule_BigMap_2K_UMG_BigMap__Game_UI_Common_UIBP_P_CommonSubModule_SubModule_BigMap_2K_UMG_BigMap.UMG_BigMap_C_WidgetTree.Pointer.json
+
+{
+  "Type": "UMG_MiniMap_Pointer_C",
+  "Name": "Pointer",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "WidgetBlueprintGeneratedClass'/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C'",
+  "Outer": {
+    "ObjectName": "WidgetTree'UMG_BigMap_C:WidgetTree'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.125"
+  },
+  "Template": {
+    "ObjectName": "UMG_MiniMap_Pointer_C'Default__UMG_MiniMap_Pointer_C'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.111"
+  },
+  "Properties": {
+    "Slot": {
+      "ObjectName": "CanvasPanelSlot'UMG_BigMap_C:WidgetTree.FramePointer.CanvasPanelSlot_0'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.22"
+    },
+    "Visibility": "ESlateVisibility::HitTestInvisible"
+  }
+}
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_parent_instance_20261220/_Game_UI_Common_UIBP_P_CommonSubModule_SubModule_BigMap_2K_UMG_BigMap__Game_UI_Common_UIBP_P_CommonSubModule_SubModule_BigMap_2K_UMG_BigMap.UMG_BigMap_C_WidgetTree.CanvasPanel_0.json
+
+{
+  "Type": "CanvasPanel",
+  "Name": "CanvasPanel_0",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanel'",
+  "Outer": {
+    "ObjectName": "WidgetTree'UMG_BigMap_C:WidgetTree'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.125"
+  },
+  "Properties": {
+    "Slots": [
+      {
+        "ObjectName": "CanvasPanelSlot'UMG_BigMap_C:WidgetTree.CanvasPanel_0.CanvasPanelSlot_2'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.12"
+      },
+      {
+        "ObjectName": "CanvasPanelSlot'UMG_BigMap_C:WidgetTree.CanvasPanel_0.CanvasPanelSlot_0'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.10"
+      },
+      {
+        "ObjectName": "CanvasPanelSlot'UMG_BigMap_C:WidgetTree.CanvasPanel_0.CanvasPanelSlot_1'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.11"
+      }
+    ],
+    "Slot": {
+      "ObjectName": "CanvasPanelSlot'UMG_BigMap_C:WidgetTree.CanvasPanel_Map.CanvasPanelSlot_2'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.16"
+    }
+  }
+}
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_parent_instance_20261220/_Game_UI_Common_UIBP_P_CommonSubModule_SubModule_BigMap_2K_UMG_BigMap__Game_UI_Common_UIBP_P_CommonSubModule_SubModule_BigMap_2K_UMG_BigMap.UMG_BigMap_C_WidgetTree.FramePointer.CanvasPanelSlot_0.json
+
+{
+  "Type": "CanvasPanelSlot",
+  "Name": "CanvasPanelSlot_0",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanelSlot'",
+  "Outer": {
+    "ObjectName": "CanvasPanel'UMG_BigMap_C:WidgetTree.FramePointer'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.6"
+  },
+  "Properties": {
+    "LayoutData": {
+      "Offsets": {
+        "Left": 1280.0,
+        "Top": 720.0,
+        "Right": 0.0,
+        "Bottom": 0.0
+      },
+      "Alignment": {
+        "X": 0.5,
+        "Y": 0.5
+      }
+    },
+    "bAutoSize": true,
+    "ZOrder": -1,
+    "Parent": {
+      "ObjectName": "CanvasPanel'UMG_BigMap_C:WidgetTree.FramePointer'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.6"
+    },
+    "Content": {
+      "ObjectName": "UMG_MiniMap_Pointer_C'UMG_BigMap_C:WidgetTree.Pointer'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.111"
+    }
+  }
+}
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_parent_instance_20261220/_Game_UI_Common_UIBP_P_CommonSubModule_SubModule_BigMap_2K_UMG_BigMap__Game_UI_Common_UIBP_P_CommonSubModule_SubModule_BigMap_2K_UMG_BigMap.UMG_BigMap_C_WidgetTree.FramePointer.json
+
+{
+  "Type": "CanvasPanel",
+  "Name": "FramePointer",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanel'",
+  "Outer": {
+    "ObjectName": "WidgetTree'UMG_BigMap_C:WidgetTree'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.125"
+  },
+  "Properties": {
+    "Slots": [
+      {
+        "ObjectName": "CanvasPanelSlot'UMG_BigMap_C:WidgetTree.FramePointer.CanvasPanelSlot_0'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.22"
+      }
+    ],
+    "Slot": {
+      "ObjectName": "CanvasPanelSlot'UMG_BigMap_C:WidgetTree.CanvasPanel_Map.CanvasPanelSlot_3'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.17"
+    }
+  }
+}**%** denisrazuvaev@MacBook-Pro chest_probe %
