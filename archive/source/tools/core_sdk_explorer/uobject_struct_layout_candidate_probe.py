@@ -107,7 +107,7 @@ def parse_pointer(value):
 
 
 def classify_source(class_type):
-    if class_type in UCLASS_TYPES or class_type.endswith("GeneratedClass"):
+    if class_type in UCLASS_TYPES or class_type.endswith("Class"):
         return "UCLASS"
     if class_type in USCRIPTSTRUCT_TYPES:
         return "USCRIPTSTRUCT"
