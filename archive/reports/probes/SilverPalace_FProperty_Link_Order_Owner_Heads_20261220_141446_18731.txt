@@ -1,0 +1,69 @@
+SILVER PALACE FPROPERTY LINK ORDER / OWNER HEAD DISCOVERY — CP21
+===============================================================
+Audits ChildProperties ordering, four candidate link relations, raw +0x38 bit correlation,
+and owner-object qword references to known FFields.
+Owner-object qword hits are candidates only; allocation extents are not independently validated, so the scan may include adjacent bytes.
+Reuses the existing core and committed UObject registry; read-only only.
+No Unreal member names or CPF bit meanings are promoted by this probe.
+Core=/Users/denisrazuvaev/sp.multikey.core
+CoreBytes=11733532672
+DatasetBytes=61276873
+DatasetSHA256=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
+UCLASSSelected=8576
+USCRIPTSTRUCTSelected=8956
+UFUNCTIONSelected=23141
+MachCPUType=0x100000C
+CoreSegmentCount=9736
+ComputedSlide=0x4D0000
+RuntimeArrayAddress=0x10DA05EB8
+NameCurrentBlock=174
+NameCurrentCursor=0x9348
+InitializedNameBlocks=175
+KNOWN_FNAME_CONTROLS=2/2
+
+SOURCE UObject / FUObjectItem RECIPROCAL VALIDATION
+VerifiedUCLASS=8576/8576
+VerifiedUSCRIPTSTRUCT=8956/8956
+VerifiedUFUNCTION=23141/23141
+TotalVerified=40673
+
+SOURCE OBJECT / FUObjectItem VERIFICATION
+HEAD_STATUS={'HEAD_FILE_BACKED': 32780, 'HEAD_NULL': 7891, 'HEAD_UNMAPPED': 2}
+UNIQUE_HEADS category=UCLASS count=5455 source_refs=5455
+UNIQUE_HEADS category=USCRIPTSTRUCT count=7392 source_refs=7392
+UNIQUE_HEADS category=UFUNCTION count=19880 source_refs=19933
+CHAIN_COUNTS={'UNIQUE_HEADS_VISITED': 32727, 'FIELD_NODES_READ': 132274, 'CHAINS_NULL_TERMINATED': 32726, 'UOBJECT_FALSE_HEAD_SKIPPED': 1}
+UNIQUE_CHILDPROPERTY_FFIELDS=132274
+FIELDCLASS_DESCRIPTORS_READ=31
+FNAME_ENTRIES_DECODED=52349
+
+CHILDPROPERTIES ORDER RECONSTRUCTION
+OWNERS_WITH_FIELDS=32726
+FIELD_SEQUENCE_NODES=132274
+SEQUENCE_DIAGNOSTICS={}
+OWNER_LINEAGE_STATUS={'ROOT': 32726}
+
+PER-SLOT LINK TYPE / ORDER / RAW FLAG BIT AUDIT
+
+PROBE_STATUS=FAILED
+FPropertyLayoutValidated=NO
+REASON=TypeError: 'int' object is not subscriptable
+TRACEBACK:
+Traceback (most recent call last):
+  File "/tmp/ffield_property_link_order_and_owner_heads_probe.py", line 439, in <module>
+    run()
+    ~~~^^
+  File "/tmp/ffield_property_link_order_and_owner_heads_probe.py", line 372, in run
+    audit_link_order(objects, fields, owner_sequences, lineage_cache)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ffield_property_link_order_and_owner_heads_probe.py", line 144, in audit_link_order
+    source_classes[offset][source_class]["TOTAL"] += 1
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+TypeError: 'int' object is not subscriptable
+CoreAccess=read-only
+CoreModified=NO
+NewCoreCapture=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
