@@ -25,6 +25,8 @@ var aesFile = args.Length > 0 ? Path.GetFullPath(args[0]) : "/tmp/SilverPalace_A
 var outputRoot = args.Length > 1
     ? Path.GetFullPath(args[1])
     : Path.Combine(home, "SilverPalaceMapInventory", "map_image_probe", "map_ui_parameter_asset_trace");
+var bigMapPointerSlotsOnly = args.Any(argument =>
+    argument.Equals("--bigmap-pointer-slots-only", StringComparison.OrdinalIgnoreCase));
 
 RequireDirectory(playCoverPakRoot, "PlayCover Paks root");
 RequireDirectory(pakRoot, "PersistentDownloadDir Paks root");
@@ -43,25 +45,35 @@ var keys = Regex.Matches(
 if (keys.Length != 342 || keys.Select(key => key.Guid).Distinct(StringComparer.OrdinalIgnoreCase).Count() != 342)
     throw new InvalidDataException("Expected 342 unique AES GUID mappings; found " + keys.Length + ".");
 
+var bigMapPointerSlotsOnly = args.Any(argument =>
+    argument.Equals("--bigmap-pointer-slots-only", StringComparison.OrdinalIgnoreCase));
+
 var sources = new List<ArchiveSource>();
-AddSource("PlayCover global", playCoverPakRoot, "global.utoc");
-AddSource("Main World split 8ab", pakRoot, Path.Combine("Normal-1.0.0.1-001", "pakchunk8ab-mapswpsp_ow_main_two_and_three-iosclient.utoc"));
-AddSource("Main World split 10", pakRoot, Path.Combine("Normal-1.0.0.1-005", "pakchunk10-mapswpsp_ow_main_a_to_m-iosclient.utoc"));
-AddSource("Main World map package", pakRoot, Path.Combine("Normal-1.0.0.1-005", "pakchunk13-mapswp-iosclient.utoc"));
-AddSource("Main World split 11", pakRoot, Path.Combine("Normal-1.0.0.1-006", "pakchunk11-mapswpsp_ow_main_n_to_z-iosclient.utoc"));
-AddSource("Main World split 8aa", pakRoot, Path.Combine("Normal-1.0.0.1-008", "pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient.utoc"));
-AddSource("Main World split 8ad", pakRoot, Path.Combine("Normal-1.0.0.1-009", "pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient.utoc"));
-AddSource("Main World split 8ae", pakRoot, Path.Combine("Normal-1.0.0.1-010", "pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient.utoc"));
-AddSource("Main World split 8ac", pakRoot, Path.Combine("Normal-1.0.0.1-011", "pakchunk8ac-mapswpsp_ow_main_four_and_five-iosclient.utoc"));
-AddSource("UI icon resources", pakRoot, Path.Combine("Normal-1.0.0.1-002", "pakchunk1-loaduiicon-iosclient.utoc"));
-AddSource("UI sprite resources", pakRoot, Path.Combine("Normal-1.0.0.1-003", "pakchunk1-loaduisprites-iosclient.utoc"));
-AddSource("UIJSON PlayCover", playCoverPakRoot, "pakchunk0-uijson-iosclient.pak");
-AddSource("UIJSON BaseSpecial 1.0.0.10", pakRoot, Path.Combine("BaseSpecial-1.0.0.10-001", "pakchunk0-uijson-iosclient_1_p.pak"));
-AddSource("UIJSON BaseSpecial 1.0.0.20", pakRoot, Path.Combine("BaseSpecial-1.0.0.20-001", "pakchunk0-uijson-iosclient_8_p.pak"));
-AddSource("TableData PlayCover", playCoverPakRoot, "pakchunk0-tabledata-iosclient.pak");
-AddSource("Project PAK PlayCover", playCoverPakRoot, "pakchunk0-project-iosclient.pak");
-AddSource("LogicRes PlayCover", playCoverPakRoot, "pakchunk0-logicres-iosclient.utoc");
-AddSource("Extern PlayCover", playCoverPakRoot, "pakchunk0-extern-iosclient.utoc");
+if (bigMapPointerSlotsOnly)
+{
+    AddSource("Extern PlayCover", playCoverPakRoot, "pakchunk0-extern-iosclient.utoc");
+}
+else
+{
+    AddSource("PlayCover global", playCoverPakRoot, "global.utoc");
+    AddSource("Main World split 8ab", pakRoot, Path.Combine("Normal-1.0.0.1-001", "pakchunk8ab-mapswpsp_ow_main_two_and_three-iosclient.utoc"));
+    AddSource("Main World split 10", pakRoot, Path.Combine("Normal-1.0.0.1-005", "pakchunk10-mapswpsp_ow_main_a_to_m-iosclient.utoc"));
+    AddSource("Main World map package", pakRoot, Path.Combine("Normal-1.0.0.1-005", "pakchunk13-mapswp-iosclient.utoc"));
+    AddSource("Main World split 11", pakRoot, Path.Combine("Normal-1.0.0.1-006", "pakchunk11-mapswpsp_ow_main_n_to_z-iosclient.utoc"));
+    AddSource("Main World split 8aa", pakRoot, Path.Combine("Normal-1.0.0.1-008", "pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient.utoc"));
+    AddSource("Main World split 8ad", pakRoot, Path.Combine("Normal-1.0.0.1-009", "pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient.utoc"));
+    AddSource("Main World split 8ae", pakRoot, Path.Combine("Normal-1.0.0.1-010", "pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient.utoc"));
+    AddSource("Main World split 8ac", pakRoot, Path.Combine("Normal-1.0.0.1-011", "pakchunk8ac-mapswpsp_ow_main_four_and_five-iosclient.utoc"));
+    AddSource("UI icon resources", pakRoot, Path.Combine("Normal-1.0.0.1-002", "pakchunk1-loaduiicon-iosclient.utoc"));
+    AddSource("UI sprite resources", pakRoot, Path.Combine("Normal-1.0.0.1-003", "pakchunk1-loaduisprites-iosclient.utoc"));
+    AddSource("UIJSON PlayCover", playCoverPakRoot, "pakchunk0-uijson-iosclient.pak");
+    AddSource("UIJSON BaseSpecial 1.0.0.10", pakRoot, Path.Combine("BaseSpecial-1.0.0.10-001", "pakchunk0-uijson-iosclient_1_p.pak"));
+    AddSource("UIJSON BaseSpecial 1.0.0.20", pakRoot, Path.Combine("BaseSpecial-1.0.0.20-001", "pakchunk0-uijson-iosclient_8_p.pak"));
+    AddSource("TableData PlayCover", playCoverPakRoot, "pakchunk0-tabledata-iosclient.pak");
+    AddSource("Project PAK PlayCover", playCoverPakRoot, "pakchunk0-project-iosclient.pak");
+    AddSource("LogicRes PlayCover", playCoverPakRoot, "pakchunk0-logicres-iosclient.utoc");
+    AddSource("Extern PlayCover", playCoverPakRoot, "pakchunk0-extern-iosclient.utoc");
+}
 
 var provider = new DefaultFileProvider(
     pakRoot,
@@ -100,18 +112,116 @@ var mountedByDefaultKey = provider.SubmitKey(zeroGuid, new FAesKey(defaultKeyHex
 provider.Mount();
 
 var mountedReaders = provider.MountedVfs.ToArray();
-var tableDataPath = sources.Single(source => source.Label == "TableData PlayCover").FullPath;
 var externMountedPath = sources.Single(source => source.Label == "Extern PlayCover").FullPath;
-
-var tableDataReader = mountedReaders.SingleOrDefault(reader =>
-    NormalizePath(reader.Path).Equals(tableDataPath, StringComparison.OrdinalIgnoreCase));
 var externMountedReader = mountedReaders.SingleOrDefault(reader =>
     NormalizePath(reader.Path).Equals(externMountedPath, StringComparison.OrdinalIgnoreCase));
 
-if (tableDataReader is null)
-    throw new InvalidOperationException("TableData PAK is not mounted after key submission.");
 if (externMountedReader is null)
     throw new InvalidOperationException("Extern UTOC is not mounted after key submission.");
+
+if (bigMapPointerSlotsOnly)
+{
+    const string targetSuffix = "/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.uasset";
+    var targetFiles = externMountedReader.Files.Values
+        .Where(file => file.Path.Replace('\\', '/').EndsWith(targetSuffix, StringComparison.OrdinalIgnoreCase))
+        .ToArray();
+
+    if (targetFiles.Length != 1)
+    {
+        var candidates = externMountedReader.Files.Values
+            .Where(file => file.Path.Contains("UMG_MiniMap_Pointer", StringComparison.OrdinalIgnoreCase))
+            .Select(file => file.Path)
+            .OrderBy(path => path, StringComparer.OrdinalIgnoreCase);
+        throw new InvalidOperationException(
+            "Expected exactly one BigMap 2K Pointer package; matches=" + targetFiles.Length +
+            Environment.NewLine + "Candidates:" + Environment.NewLine + string.Join(Environment.NewLine, candidates));
+    }
+
+    var targetFile = targetFiles[0];
+    var targetPackage = provider.LoadPackage(targetFile);
+    var slotReport = new StringBuilder();
+    slotReport.AppendLine("SILVER PALACE BIGMAP 2K POINTER CANVASPANELSLOT TRACE");
+    slotReport.AppendLine("====================================================");
+    slotReport.AppendLine("Generated: " + DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss zzz"));
+    slotReport.AppendLine("Mode: one exact Widget package; Extern PlayCover UTOC only");
+    slotReport.AppendLine("Package: " + targetPackage.Name);
+    slotReport.AppendLine("File: " + targetFile.Path);
+    slotReport.AppendLine("Exports in package: " + targetPackage.ExportMapLength);
+    slotReport.AppendLine("Registered VFS sources: " + sources.Count);
+    slotReport.AppendLine("Mounted VFS readers: " + mountedReaders.Length);
+    slotReport.AppendLine("Extern zero-GUID Default-key validation: PASS");
+    slotReport.AppendLine();
+
+    var exportIndex = 0;
+    var slotCount = 0;
+    foreach (var export in targetPackage.GetExports())
+    {
+        var currentIndex = exportIndex++;
+        var className = export.Class?.Name.Text ?? export.ExportType;
+        if (!className.Equals("CanvasPanelSlot", StringComparison.OrdinalIgnoreCase))
+            continue;
+
+        slotCount++;
+        var json = JsonConvert.SerializeObject(export, Formatting.Indented);
+        var objectJson = Newtonsoft.Json.Linq.JObject.Parse(json);
+        var outerPath = objectJson.SelectToken("Outer.ObjectPath")?.Value<string>() ?? "(missing)";
+        var parentPath = objectJson.SelectToken("Properties.Parent.ObjectPath")?.Value<string>() ?? "(missing)";
+        var contentPath = objectJson.SelectToken("Properties.Content.ObjectPath")?.Value<string>() ?? "(missing)";
+
+        slotReport.AppendLine("========== CANVASPANELSLOT " + slotCount + " ==========");
+        slotReport.AppendLine("EXPORT_INDEX_ZERO_BASED=" + currentIndex);
+        slotReport.AppendLine("EXPORT_NAME=" + export.Name);
+        slotReport.AppendLine("EXPORT_CLASS=" + className);
+        slotReport.AppendLine("PACKAGE_NAME=" + targetPackage.Name);
+        slotReport.AppendLine("OUTER_OBJECT_PATH=" + outerPath);
+        slotReport.AppendLine("PARENT_OBJECT_PATH=" + parentPath);
+        slotReport.AppendLine("CONTENT_OBJECT_PATH=" + contentPath);
+        slotReport.AppendLine("OBJECT_JSON:");
+        slotReport.AppendLine(json);
+    }
+
+    slotReport.AppendLine("SUMMARY");
+    slotReport.AppendLine("-------");
+    slotReport.AppendLine("CanvasPanelSlot exports: " + slotCount);
+    slotReport.AppendLine("Exports enumerated: " + exportIndex);
+    slotReport.AppendLine("End of trace");
+
+    if (slotCount == 0)
+        throw new InvalidDataException("No CanvasPanelSlot exports were found in the target package.");
+
+    Directory.CreateDirectory(outputRoot);
+    var slotReportPath = Path.Combine(outputRoot, "BigMapPointer_CanvasPanelSlot_Trace.txt");
+    File.WriteAllText(slotReportPath, slotReport.ToString(), new UTF8Encoding(false));
+
+    try
+    {
+        using var process = new System.Diagnostics.Process();
+        process.StartInfo.FileName = "/usr/bin/pbcopy";
+        process.StartInfo.UseShellExecute = false;
+        process.StartInfo.RedirectStandardInput = true;
+        process.Start();
+        process.StandardInput.Write(slotReport.ToString());
+        process.StandardInput.Close();
+        process.WaitForExit();
+    }
+    catch
+    {
+    }
+
+    Console.WriteLine("BigMap 2K Pointer CanvasPanelSlot trace complete.");
+    Console.WriteLine("Package exports: " + exportIndex);
+    Console.WriteLine("CanvasPanelSlot exports: " + slotCount);
+    Console.WriteLine("Report copied to clipboard when pbcopy was available.");
+    Console.WriteLine("Report: " + slotReportPath);
+    return;
+}
+
+var tableDataPath = sources.Single(source => source.Label == "TableData PlayCover").FullPath;
+var tableDataReader = mountedReaders.SingleOrDefault(reader =>
+    NormalizePath(reader.Path).Equals(tableDataPath, StringComparison.OrdinalIgnoreCase));
+
+if (tableDataReader is null)
+    throw new InvalidOperationException("TableData PAK is not mounted after key submission.");
 
 var report = new StringBuilder();
 var outputFiles = new List<string>();
