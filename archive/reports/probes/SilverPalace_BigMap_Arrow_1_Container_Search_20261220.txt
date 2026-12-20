@@ -1,0 +1,120 @@
+Last login: Sun Dec 20 04:14:09 on ttys000
+
+denisrazuvaev@MacBook-Pro ~ % >....
+            data = path.read_bytes()
+        except OSError:
+            continue
+
+        variants = [
+            name.encode().lower(),
+            name.encode("utf-16le").lower()
+        ]
+
+        offsets = [data.lower().find(v) for v in variants]
+        offsets = [x for x in offsets if x >= 0]
+
+        if offsets:
+            binary_hits += 1
+            print(f"\n--- BINARY ASSET: {path} ---")
+            print("Offsets:", offsets)
+
+print("\n========== SUMMARY ==========")
+print("Text files scanned:", scanned_text)
+print("Binary Unreal files scanned:", scanned_binary)
+print("Text matches:", text_hits)
+print("Binary matches:", binary_hits)
+
+PY
+
+========== TEXT INDEXES ==========
+
+--- /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/MapWorldAssets_Manifest.csv ---
+
+Air_Duct_Line_8",816,4,"PF_ASTC_8x8"
+
+"Extern PlayCover","/Game/UI/Common/Atlas/Icon/BigMap/Img_Air_Duct_Title","Img_Air_Duct_Title",556,88,"PF_ASTC_8x8"
+
+"UI icon resources","/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Air_Duct","Img_BigMap_Air_Duct",116,116,"PF_ASTC_8x8"
+
+"Extern PlayCover","/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Air_Duct_2","Img_BigMap_Air_Duct_2",392,392,"PF_ASTC_8x8"
+
+"Extern PlayCover","/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1","Img_BigMap_Arrow_1",44,36,"PF_ASTC_8x8"
+
+"UI icon resources","/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_2","Img_BigMap_Arrow_2",60,52,"PF_ASTC_8x8"
+
+"UI icon resources","/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_3","Img_BigMap_Arrow_3",32,32,"PF_ASTC_8x8"
+
+"UI icon resources","/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_4","Img_BigMap_Arrow_4",32,32,"PF_ASTC_8x8"
+
+"UI icon resources","/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_5","Img_BigMap_Arrow_5",12,12,"PF_ASTC_8x8"
+
+"UI icon resources","/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Bg_1","Img_BigMap_Bg_1",68,68,"PF_ASTC_8x8"
+
+"UI icon resources","/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Bg_10","Img_BigMap_Bg_10",556,56,"PF_ASTC_8x8"
+
+"Extern PlayCover","/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Bg_11","Img_BigMap_Bg_11",1588,4,"PF_ASTC_8x8"
+
+"UI icon resources","/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Bg_35","Img_BigMap_Bg_35",1588,4,"PF_ASTC_8x8"
+
+"UI icon resources","/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Bg_36","Img_BigMap_Bg_36",1588,4,"PF_ASTC_8x8"
+
+--- /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/MapWorldAssetsExport_Report.txt ---
+
+True | source=pakchunk0-extern-iosclient.utoc | path=SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_Air_Duct_Title.uasset
+
+TARGET_FILE: uasset | size=39449 | encrypted=True | source=pakchunk0-extern-iosclient.utoc | path=SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Air_Duct_2.uasset
+
+TARGET_FILE: uasset | size=1505 | encrypted=True | source=pakchunk0-extern-iosclient.utoc | path=SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.uasset
+
+TARGET_FILE: uasset | size=4209 | encrypted=True | source=pakchunk0-extern-iosclient.utoc | path=SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Bg_11.uasset
+
+TARGET_FILE: uasset | size=4001 | encrypted=True | source=pakchunk0-extern-iosclient.utoc | path=SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Bg_35.uasset
+
+TARGET_FILE: uasset | size=5569 | encrypted=True | source=pakchunk0-extern-iosclient.utoc | path=SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Bg_36.uasset
+
+--- /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/map_ui_data_search_20261219_122152/MapUIDataSearch_Report.txt ---
+
+CONTENT_MATCHES=
+
+  PACKAGE_LOAD_ERROR=ParserException: Found IoStore Package but global data is missing, can't serialize
+
+MATCH: Extern | SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Air_Duct_2.uasset
+
+  EXT=uasset | BYTES=39449 | PATH_MATCH=True | CONTENT_MATCHES=
+
+  PACKAGE_LOAD_ERROR=ParserException: Found IoStore Package but global data is missing, can't serialize
+
+MATCH: Extern | SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.uasset
+
+  EXT=uasset | BYTES=1505 | PATH_MATCH=True | CONTENT_MATCHES=
+
+  PACKAGE_LOAD_ERROR=ParserException: Found IoStore Package but global data is missing, can't serialize
+
+MATCH: Extern | SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Bg_11.uasset
+
+  EXT=uasset | BYTES=4209 | encrypted=True | source=pakchunk0-extern-iosclient.utoc | path=SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Bg_35.uasset
+
+--- /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/map_ui_configs_by_container/MapUiConfigExport_Report.txt ---
+
+ASSET_INDEXED: pakchunk1-loaduiicon-iosclient.utoc | SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Air_Duct.uasset | bytes=4633 | encrypted=True
+
+ASSET_INDEXED: pakchunk0-extern-iosclient.utoc | SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Air_Duct_2.uasset | bytes=39449 | encrypted=True
+
+ASSET_INDEXED: pakchunk0-extern-iosclient.utoc | SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.uasset | bytes=1505 | encrypted=True
+
+ASSET_INDEXED: pakchunk1-loaduiicon-iosclient.utoc | SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_2.uasset | bytes=1921 | encrypted=True
+
+ASSET_INDEXED: pakchunk1-loaduiicon-iosclient.utoc | SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_3.uasset | bytes=1281 | encrypted=True
+
+ASSET_INDEXED: pakchunk1-loaduiicon-iosclient.utoc | SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_4.uasset | bytes=1281 | encrypted=True
+
+ASSET_INDEXED: pakchunk1-loaduiicon-iosclient.utoc | SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_5.uasset | bytes=1024 | encrypted=True
+
+========== SUMMARY ==========
+
+Text files scanned: 7932
+Binary Unreal files scanned: 188
+Text matches: 4
+Binary matches: 0
+
+denisrazuvaev@MacBook-Pro ~ %
