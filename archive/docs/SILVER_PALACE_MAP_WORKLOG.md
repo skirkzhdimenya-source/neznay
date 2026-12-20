@@ -1949,3 +1949,21 @@ Inspect the generated report and the two PNGs. If both exact packages resolve to
 ### Next step
 - Search existing local/repository inventories for alternate platform or source-resolution variants of these same two assets (including any non-ASTC source references or higher-resolution copies) without rerunning the broad map export. If no higher-resolution original exists, use the shipped textures as authoritative references and decide separately whether the HUD should use them at native-ish size or a carefully labelled upscaled derivative.
 - No HUD files were modified in this step.
+
+
+## 60. User correction: exported triangle does not match the live BigMap arrow silhouette — 2026-12-20
+
+### Verbatim user observation
+- Preserved at [archive/reports/probes/SilverPalace_BigMap_Pointer_Texture_Visual_Correction_20261220.txt](../reports/probes/SilverPalace_BigMap_Pointer_Texture_Visual_Correction_20261220.txt).
+- The user confirms that `Img_BigMap_Select_1.png` visually matches the ring seen in-game.
+- The user says `bg_map_prompt_06.png` does **not** match the in-game arrow silhouette: the exported texture is a plain triangle, while the in-game triangle has a small notch cut from one edge.
+
+### Correction to previous conclusion
+- The Blueprint evidence proves that an image widget named `Img_Track_Arrow` references the texture asset `bg_map_prompt_06` and that the BigMap embeds a `UMG_MiniMap_Pointer_C` child widget. It does not prove that the rendered gameplay silhouette is produced solely by this raw texture without material, clipping, layering, or a variant-specific brush/material effect.
+- Withdraw the claim that `bg_map_prompt_06` alone explains the visible in-game arrow. Keep `Img_BigMap_Select_1` as visually confirmed by the user; treat the arrow's final rendered asset/composition as unresolved.
+- The archived Blueprint table trace contains distinct regular and 2K `UMG_MiniMap_Pointer` packages. BigMap's embedded child is from the BigMap 2K hierarchy. Inspect the 2K pointer widget's exact image brush/material references and child layering first; do not assume the standard MiniMap trace fully describes the BigMap instance.
+
+### Next investigation
+- Trace the 2K `UMG_MiniMap_Pointer_C` widget's `Img_Track_Arrow` brush, its material/resource references, and the complete `Panel_Arrow` child order.
+- Compare other image layers inside `Panel_Track` and `Panel_Arrow`, including `Img_Select`, `Img_Select_1`, `Img_Track`, `Img_Track_1`, and any masks/overlays. Determine whether the small notch is a second shape layered over the plain triangle or part of a different resource.
+- If the 2K widget data does not expose a direct texture/material explanation, perform a narrowly filtered export of only the relevant widget package and referenced texture/material assets. No HUD modification until the visible silhouette is accounted for.
