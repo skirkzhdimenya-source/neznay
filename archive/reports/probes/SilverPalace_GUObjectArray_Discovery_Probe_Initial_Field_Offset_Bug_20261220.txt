@@ -1,0 +1,618 @@
+SILVER PALACE GUOBJECTARRAY DISCOVERY PROBE
+===========================================
+Purpose: bounded CP3 discovery; separate candidate global slot, object-array table, chunks, items and UObjects.
+No assumed FUObjectArray offsets, chunk size, FUObjectItem stride or item pointer offset.
+Only candidate chunk sizes/strides are tested against known UObject InternalIndex values.
+Mode: existing core, read-only mmap; no process attach, live memory, game write or IDA operation.
+Core=/Users/denisrazuvaev/sp.multikey.core
+HistoricalObjectTableCandidate=0x78B3777B0
+PreferredChunkTableCandidate=0x10D535EB8
+HistoricalRuntimeChunkTableCandidate=0x10DA05EB8
+HistoricalObjectCountCandidate=379591
+HistoricalChunkCountCandidate=6
+CoreBytes=11733532672
+MachMagic=0xFEEDFACF
+CPUType=0x100000C
+FileType=4
+SegmentCount=9736
+VirtualOverlapCount=0
+FileBackedOverlapCount=0
+EmbeddedMainImageMatches=1
+EmbeddedImageFileOffset=0x114000
+EmbeddedImageRuntimeHeader=0x1004D0000
+EmbeddedImagePreferredText=0x100000000
+ComputedSlide=0x4D0000
+ComputedRuntimeChunkTableCandidate=0x10DA05EB8
+HistoricalRuntimeCandidateMatchesComputed=1
+
+ROOT label=HistoricalObjectTableCandidate VA=0x78B3777B0
+  ReadStatus=OK Bytes=256/256
+  QWORD offset=0x00 value=0x0000000790400020 target=FILE_BACKED
+  QWORD offset=0x08 value=0x0000000793C44020 target=FILE_BACKED
+  QWORD offset=0x10 value=0x00000007ACA40020 target=FILE_BACKED
+  QWORD offset=0x18 value=0x000000079B95C020 target=FILE_BACKED
+  QWORD offset=0x20 value=0x00000007AEDA8020 target=FILE_BACKED
+  QWORD offset=0x28 value=0x00000007C961C020 target=FILE_BACKED
+  QWORD offset=0x30 value=0x0000000000000000 target=NULL
+  QWORD offset=0x38 value=0x0000000000000000 target=NULL
+  QWORD offset=0x40 value=0x0000000000000000 target=NULL
+  QWORD offset=0x48 value=0x0000000000000000 target=NULL
+  QWORD offset=0x50 value=0x0000000000000000 target=NULL
+  QWORD offset=0x58 value=0x0000000000000000 target=NULL
+  QWORD offset=0x60 value=0x0000000000000000 target=NULL
+  QWORD offset=0x68 value=0x0000000000000000 target=NULL
+  QWORD offset=0x70 value=0x0000000000000000 target=NULL
+  QWORD offset=0x78 value=0x0000000000000000 target=NULL
+  QWORD offset=0x80 value=0x0000000000000000 target=NULL
+  QWORD offset=0x88 value=0x0000000000000000 target=NULL
+  QWORD offset=0x90 value=0x0000000000000080 target=UNMAPPED
+  QWORD offset=0x98 value=0x000000078B377840 target=FILE_BACKED
+  QWORD offset=0xA0 value=0x000000010BB03D18 target=FILE_BACKED
+  QWORD offset=0xA8 value=0x0000000000000001 target=UNMAPPED
+  QWORD offset=0xB0 value=0x000000078C3EA810 target=FILE_BACKED
+  QWORD offset=0xB8 value=0x00000000000008B0 target=UNMAPPED
+  QWORD offset=0xC0 value=0x0000000000000000 target=NULL
+  QWORD offset=0xC8 value=0x0000001000000000 target=UNMAPPED
+  QWORD offset=0xD0 value=0x0000000000000000 target=NULL
+  QWORD offset=0xD8 value=0x0000000000000000 target=NULL
+  QWORD offset=0xE0 value=0x0000020A00000000 target=UNMAPPED
+  QWORD offset=0xE8 value=0x00000000000003F4 target=UNMAPPED
+  QWORD offset=0xF0 value=0x0000000000000000 target=NULL
+  QWORD offset=0xF8 value=0x0000000000000000 target=NULL
+  U32 offset=0x00 value=0x90400020
+  U32 offset=0x04 value=0x00000007
+  U32 offset=0x08 value=0x93C44020
+  U32 offset=0x0C value=0x00000007
+  U32 offset=0x10 value=0xACA40020
+  U32 offset=0x14 value=0x00000007
+  U32 offset=0x18 value=0x9B95C020
+  U32 offset=0x1C value=0x00000007
+  U32 offset=0x20 value=0xAEDA8020
+  U32 offset=0x24 value=0x00000007
+  U32 offset=0x28 value=0xC961C020
+  U32 offset=0x2C value=0x00000007
+  U32 offset=0x30 value=0x00000000
+  U32 offset=0x34 value=0x00000000
+  U32 offset=0x38 value=0x00000000
+  U32 offset=0x3C value=0x00000000
+  TARGET_SAMPLE source_offset=0x0 target=0x790400020 status=OK bytes=48/48
+    QWORDS=0x78B377850,0x40000000,0x3F0,0x78CE62810,0x42000000,0x3F1
+  TARGET_SAMPLE source_offset=0x8 target=0x793C44020 status=OK bytes=48/48
+    QWORDS=0x7950BD210,0x1,0x0,0x7950BD270,0x1,0x0
+  TARGET_SAMPLE source_offset=0x10 target=0x7ACA40020 status=OK bytes=48/48
+    QWORDS=0x7BDE6C210,0x1,0x4639E,0x76BA75410,0x1,0x4639F
+  TARGET_SAMPLE source_offset=0x18 target=0x79B95C020 status=OK bytes=48/48
+    QWORDS=0x7C13CCF10,0x1,0x0,0x75C8FBE90,0x1,0x0
+  TARGET_SAMPLE source_offset=0x20 target=0x7AEDA8020 status=OK bytes=48/48
+    QWORDS=0x777650C10,0x1,0x3A88C,0x7DAC43790,0x1,0x0
+  TARGET_SAMPLE source_offset=0x28 target=0x7C961C020 status=OK bytes=48/48
+    QWORDS=0x75AA22110,0x1,0x0,0x7D88241D0,0x1,0x0
+  TARGET_SAMPLE source_offset=0x98 target=0x78B377840 status=OK bytes=48/48
+    QWORDS=0x80,0x78B377840,0x10BB03D18,0x1,0x78C3EA810,0x8B0
+  TARGET_SAMPLE source_offset=0xA0 target=0x10BB03D18 status=OK bytes=48/48
+    QWORDS=0x101854650,0x1018546BC,0x1016D146C,0x1018DC658,0x1018DD300,0x1016D11CC
+
+ROOT label=PreferredChunkTableCandidateRaw VA=0x10D535EB8
+  ReadStatus=OK Bytes=256/256
+  QWORD offset=0x00 value=0xC159261146F5FE10 target=UNMAPPED
+  QWORD offset=0x08 value=0xD3B2F515541E2D14 target=UNMAPPED
+  QWORD offset=0x10 value=0xDDEB44165A479C17 target=UNMAPPED
+  QWORD offset=0x18 value=0x673CCD3AE090153B target=UNMAPPED
+  QWORD offset=0x20 value=0x69657C39EEC9A438 target=UNMAPPED
+  QWORD offset=0x28 value=0x7B8EAF3DFC22773C target=UNMAPPED
+  QWORD offset=0x30 value=0x75D71E3EF27BC63F target=UNMAPPED
+  QWORD offset=0x38 value=0x5F580834D8F4D035 target=UNMAPPED
+  QWORD offset=0x40 value=0x5101B937D6AD6136 target=UNMAPPED
+  QWORD offset=0x48 value=0x43EA6A33C446B232 target=UNMAPPED
+  QWORD offset=0x50 value=0x4DB3DB30CA1F0331 target=UNMAPPED
+  QWORD offset=0x58 value=0x17F4472790589F26 target=UNMAPPED
+  QWORD offset=0x60 value=0x19ADF6249E012E25 target=UNMAPPED
+  QWORD offset=0x68 value=0x0B4625208CEAFD21 target=UNMAPPED
+  QWORD offset=0x70 value=0x051F942382B34C22 target=UNMAPPED
+  QWORD offset=0x78 value=0x2F908229A83C5A28 target=UNMAPPED
+  QWORD offset=0x80 value=0x21C9332AA665EB2B target=UNMAPPED
+  QWORD offset=0x88 value=0x3322E02EB48E382F target=UNMAPPED
+  QWORD offset=0x90 value=0x3D7B512DBAD7892C target=UNMAPPED
+  QWORD offset=0x98 value=0x478DF377C0212B76 target=UNMAPPED
+  QWORD offset=0xA0 value=0x49D44274CE789A75 target=UNMAPPED
+  QWORD offset=0xA8 value=0x5B3F9170DC934971 target=UNMAPPED
+  QWORD offset=0xB0 value=0x55662073D2CAF872 target=UNMAPPED
+  QWORD offset=0xB8 value=0x7FE93679F845EE78 target=UNMAPPED
+  QWORD offset=0xC0 value=0x71B0877AF61C5F7B target=UNMAPPED
+  QWORD offset=0xC8 value=0x635B547EE4F78C7F target=UNMAPPED
+  QWORD offset=0xD0 value=0x6D02E57DEAAE3D7C target=UNMAPPED
+  QWORD offset=0xD8 value=0x3745796AB0E9A16B target=UNMAPPED
+  QWORD offset=0xE0 value=0x391CC869BEB01068 target=UNMAPPED
+  QWORD offset=0xE8 value=0x2BF71B6DAC5BC36C target=UNMAPPED
+  QWORD offset=0xF0 value=0x25AEAA6EA202726F target=UNMAPPED
+  QWORD offset=0xF8 value=0x0F21BC64888D6465 target=UNMAPPED
+  U32 offset=0x00 value=0x46F5FE10
+  U32 offset=0x04 value=0xC1592611
+  U32 offset=0x08 value=0x541E2D14
+  U32 offset=0x0C value=0xD3B2F515
+  U32 offset=0x10 value=0x5A479C17
+  U32 offset=0x14 value=0xDDEB4416
+  U32 offset=0x18 value=0xE090153B
+  U32 offset=0x1C value=0x673CCD3A
+  U32 offset=0x20 value=0xEEC9A438
+  U32 offset=0x24 value=0x69657C39
+  U32 offset=0x28 value=0xFC22773C
+  U32 offset=0x2C value=0x7B8EAF3D
+  U32 offset=0x30 value=0xF27BC63F
+  U32 offset=0x34 value=0x75D71E3E
+  U32 offset=0x38 value=0xD8F4D035
+  U32 offset=0x3C value=0x5F580834
+
+ROOT label=HistoricalRuntimeChunkTableCandidate VA=0x10DA05EB8
+  ReadStatus=OK Bytes=256/256
+  QWORD offset=0x00 value=0x000000078B3777B0 target=FILE_BACKED
+  QWORD offset=0x08 value=0x0000000000000000 target=NULL
+  QWORD offset=0x10 value=0x0005CAC700100000 target=UNMAPPED
+  QWORD offset=0x18 value=0x0000000600000010 target=UNMAPPED
+  QWORD offset=0x20 value=0x000000004D555458 target=UNMAPPED
+  QWORD offset=0x28 value=0x000020A800000000 target=UNMAPPED
+  QWORD offset=0x30 value=0x4D55545800000000 target=UNMAPPED
+  QWORD offset=0x38 value=0x0000000000000000 target=NULL
+  QWORD offset=0x40 value=0x0000500000005000 target=UNMAPPED
+  QWORD offset=0x48 value=0xFFFFFFFFFFFFFFFF target=UNMAPPED
+  QWORD offset=0x50 value=0xFFFFFFFEF25FA127 target=UNMAPPED
+  QWORD offset=0x58 value=0x4D5554584D555458 target=UNMAPPED
+  QWORD offset=0x60 value=0x000000076E29E010 target=FILE_BACKED
+  QWORD offset=0x68 value=0x0000165700000FBE target=UNMAPPED
+  QWORD offset=0x70 value=0x000000078E1CB250 target=FILE_BACKED
+  QWORD offset=0x78 value=0x0000000400000001 target=UNMAPPED
+  QWORD offset=0x80 value=0x00000007908F3650 target=FILE_BACKED
+  QWORD offset=0x88 value=0x0000001600000005 target=UNMAPPED
+  QWORD offset=0x90 value=0x000000004D555458 target=UNMAPPED
+  QWORD offset=0x98 value=0x000020A800000000 target=UNMAPPED
+  QWORD offset=0xA0 value=0x4D55545800000000 target=UNMAPPED
+  QWORD offset=0xA8 value=0x0000000000000000 target=NULL
+  QWORD offset=0xB0 value=0x0000000000000000 target=NULL
+  QWORD offset=0xB8 value=0xFFFFFFFFFFFFFFFF target=UNMAPPED
+  QWORD offset=0xC0 value=0xFFFFFFFEF25FA0B7 target=UNMAPPED
+  QWORD offset=0xC8 value=0x4D5554584D555458 target=UNMAPPED
+  QWORD offset=0xD0 value=0x000000010004CBEF target=UNMAPPED
+  QWORD offset=0xD8 value=0x0000000000000000 target=NULL
+  QWORD offset=0xE0 value=0x0000000000000000 target=NULL
+  QWORD offset=0xE8 value=0x0000000000000000 target=NULL
+  QWORD offset=0xF0 value=0x0000000000000000 target=NULL
+  QWORD offset=0xF8 value=0x0000000000000000 target=NULL
+  U32 offset=0x00 value=0x8B3777B0
+  U32 offset=0x04 value=0x00000007
+  U32 offset=0x08 value=0x00000000
+  U32 offset=0x0C value=0x00000000
+  U32 offset=0x10 value=0x00100000
+  U32 offset=0x14 value=0x0005CAC7
+  U32 offset=0x18 value=0x00000010
+  U32 offset=0x1C value=0x00000006
+  U32 offset=0x20 value=0x4D555458
+  U32 offset=0x24 value=0x00000000
+  U32 offset=0x28 value=0x00000000
+  U32 offset=0x2C value=0x000020A8
+  U32 offset=0x30 value=0x00000000
+  U32 offset=0x34 value=0x4D555458
+  U32 offset=0x38 value=0x00000000
+  U32 offset=0x3C value=0x00000000
+  TARGET_SAMPLE source_offset=0x0 target=0x78B3777B0 status=OK bytes=48/48
+    QWORDS=0x790400020,0x793C44020,0x7ACA40020,0x79B95C020,0x7AEDA8020,0x7C961C020
+  TARGET_SAMPLE source_offset=0x60 target=0x76E29E010 status=OK bytes=48/48
+    QWORDS=0x1F79F0001F79E,0x1FC0E0001FC0C,0x1FCCA0001FCC9,0x1FCCC0001FCCB,0x1FCCE0001FCCD,0x1FCD00001FCCF
+  TARGET_SAMPLE source_offset=0x70 target=0x78E1CB250 status=OK bytes=48/48
+    QWORDS=0x7929C9A58,0x0,0x0,0x0,0x0,0x0
+  TARGET_SAMPLE source_offset=0x80 target=0x7908F3650 status=OK bytes=48/48
+    QWORDS=0x10D6ECF90,0x10D53B3A0,0x7929C9A60,0x788684F20,0x10D8AB798,0x10D7E49A0
+
+POINTER-TABLE SHAPE CANDIDATES
+CandidateAddressesTested=60
+PointerTableShapeCandidates=27
+TABLE_CANDIDATE VA=0x10BB03D18 mapped=12/12 nonzero=12 unique=12 reasons=qword-target:HistoricalObjectTableCandidate+0xA0
+  TABLE_SLOT index=0 pointer=0x101854650 target=FILE_BACKED
+  TABLE_SLOT index=1 pointer=0x1018546BC target=FILE_BACKED
+  TABLE_SLOT index=2 pointer=0x1016D146C target=FILE_BACKED
+  TABLE_SLOT index=3 pointer=0x1018DC658 target=FILE_BACKED
+  TABLE_SLOT index=4 pointer=0x1018DD300 target=FILE_BACKED
+  TABLE_SLOT index=5 pointer=0x1016D11CC target=FILE_BACKED
+  TABLE_SLOT index=6 pointer=0x1018DF0EC target=FILE_BACKED
+  TABLE_SLOT index=7 pointer=0x1018DF108 target=FILE_BACKED
+  TABLE_SLOT index=8 pointer=0x1016D11D4 target=FILE_BACKED
+  TABLE_SLOT index=9 pointer=0x1016D11D8 target=FILE_BACKED
+  TABLE_SLOT index=10 pointer=0x10183D870 target=FILE_BACKED
+  TABLE_SLOT index=11 pointer=0x1018E6660 target=FILE_BACKED
+TABLE_CANDIDATE VA=0x78B3777B0 mapped=6/12 nonzero=6 unique=6 reasons=root:HistoricalObjectTableCandidate;embedded-root-window:HistoricalObjectTableCandidate+0x0;qword-target:HistoricalRuntimeChunkTableCandidate+0x0
+  TABLE_SLOT index=0 pointer=0x790400020 target=FILE_BACKED
+  TABLE_SLOT index=1 pointer=0x793C44020 target=FILE_BACKED
+  TABLE_SLOT index=2 pointer=0x7ACA40020 target=FILE_BACKED
+  TABLE_SLOT index=3 pointer=0x79B95C020 target=FILE_BACKED
+  TABLE_SLOT index=4 pointer=0x7AEDA8020 target=FILE_BACKED
+  TABLE_SLOT index=5 pointer=0x7C961C020 target=FILE_BACKED
+  TABLE_SLOT index=6 pointer=0x0 target=NULL
+  TABLE_SLOT index=7 pointer=0x0 target=NULL
+  TABLE_SLOT index=8 pointer=0x0 target=NULL
+  TABLE_SLOT index=9 pointer=0x0 target=NULL
+  TABLE_SLOT index=10 pointer=0x0 target=NULL
+  TABLE_SLOT index=11 pointer=0x0 target=NULL
+TABLE_CANDIDATE VA=0x7908F3650 mapped=6/12 nonzero=6 unique=6 reasons=qword-target:HistoricalRuntimeChunkTableCandidate+0x80
+  TABLE_SLOT index=0 pointer=0x10D6ECF90 target=FILE_BACKED
+  TABLE_SLOT index=1 pointer=0x10D53B3A0 target=FILE_BACKED
+  TABLE_SLOT index=2 pointer=0x7929C9A60 target=FILE_BACKED
+  TABLE_SLOT index=3 pointer=0x788684F20 target=FILE_BACKED
+  TABLE_SLOT index=4 pointer=0x10D8AB798 target=FILE_BACKED
+  TABLE_SLOT index=5 pointer=0x10D7E49A0 target=FILE_BACKED
+  TABLE_SLOT index=6 pointer=0x0 target=NULL
+  TABLE_SLOT index=7 pointer=0x0 target=NULL
+  TABLE_SLOT index=8 pointer=0x0 target=NULL
+  TABLE_SLOT index=9 pointer=0x0 target=NULL
+  TABLE_SLOT index=10 pointer=0x0 target=NULL
+  TABLE_SLOT index=11 pointer=0x0 target=NULL
+TABLE_CANDIDATE VA=0x78C3EA810 mapped=5/12 nonzero=9 unique=9 reasons=qword-target:HistoricalObjectTableCandidate+0xB0
+  TABLE_SLOT index=0 pointer=0x10BAF90F0 target=FILE_BACKED
+  TABLE_SLOT index=1 pointer=0x1200000043 target=UNMAPPED
+  TABLE_SLOT index=2 pointer=0x78C3EA410 target=FILE_BACKED
+  TABLE_SLOT index=3 pointer=0x2F0 target=UNMAPPED
+  TABLE_SLOT index=4 pointer=0x78B377850 target=FILE_BACKED
+  TABLE_SLOT index=5 pointer=0x0 target=NULL
+  TABLE_SLOT index=6 pointer=0x78C1EDCC0 target=FILE_BACKED
+  TABLE_SLOT index=7 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=8 pointer=0x78CE62810 target=FILE_BACKED
+  TABLE_SLOT index=9 pointer=0x0 target=NULL
+  TABLE_SLOT index=10 pointer=0x0 target=NULL
+  TABLE_SLOT index=11 pointer=0x800000080 target=UNMAPPED
+TABLE_CANDIDATE VA=0x78B3777B8 mapped=5/12 nonzero=5 unique=5 reasons=embedded-root-window:HistoricalObjectTableCandidate+0x8
+  TABLE_SLOT index=0 pointer=0x793C44020 target=FILE_BACKED
+  TABLE_SLOT index=1 pointer=0x7ACA40020 target=FILE_BACKED
+  TABLE_SLOT index=2 pointer=0x79B95C020 target=FILE_BACKED
+  TABLE_SLOT index=3 pointer=0x7AEDA8020 target=FILE_BACKED
+  TABLE_SLOT index=4 pointer=0x7C961C020 target=FILE_BACKED
+  TABLE_SLOT index=5 pointer=0x0 target=NULL
+  TABLE_SLOT index=6 pointer=0x0 target=NULL
+  TABLE_SLOT index=7 pointer=0x0 target=NULL
+  TABLE_SLOT index=8 pointer=0x0 target=NULL
+  TABLE_SLOT index=9 pointer=0x0 target=NULL
+  TABLE_SLOT index=10 pointer=0x0 target=NULL
+  TABLE_SLOT index=11 pointer=0x0 target=NULL
+TABLE_CANDIDATE VA=0x790400020 mapped=4/12 nonzero=11 unique=9 reasons=qword-target:HistoricalObjectTableCandidate+0x0
+  TABLE_SLOT index=0 pointer=0x78B377850 target=FILE_BACKED
+  TABLE_SLOT index=1 pointer=0x40000000 target=UNMAPPED
+  TABLE_SLOT index=2 pointer=0x3F0 target=UNMAPPED
+  TABLE_SLOT index=3 pointer=0x78CE62810 target=FILE_BACKED
+  TABLE_SLOT index=4 pointer=0x42000000 target=UNMAPPED
+  TABLE_SLOT index=5 pointer=0x3F1 target=UNMAPPED
+  TABLE_SLOT index=6 pointer=0x78B377990 target=FILE_BACKED
+  TABLE_SLOT index=7 pointer=0x40000000 target=UNMAPPED
+  TABLE_SLOT index=8 pointer=0x0 target=NULL
+  TABLE_SLOT index=9 pointer=0x78CE62C10 target=FILE_BACKED
+  TABLE_SLOT index=10 pointer=0x42000000 target=UNMAPPED
+  TABLE_SLOT index=11 pointer=0x4B9 target=UNMAPPED
+TABLE_CANDIDATE VA=0x7AEDA8020 mapped=4/12 nonzero=10 unique=7 reasons=qword-target:HistoricalObjectTableCandidate+0x20
+  TABLE_SLOT index=0 pointer=0x777650C10 target=FILE_BACKED
+  TABLE_SLOT index=1 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=2 pointer=0x3A88C target=UNMAPPED
+  TABLE_SLOT index=3 pointer=0x7DAC43790 target=FILE_BACKED
+  TABLE_SLOT index=4 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=5 pointer=0x0 target=NULL
+  TABLE_SLOT index=6 pointer=0x777651010 target=FILE_BACKED
+  TABLE_SLOT index=7 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=8 pointer=0x3A887 target=UNMAPPED
+  TABLE_SLOT index=9 pointer=0x7DAC42590 target=FILE_BACKED
+  TABLE_SLOT index=10 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=11 pointer=0x0 target=NULL
+TABLE_CANDIDATE VA=0x793C44020 mapped=4/12 nonzero=9 unique=6 reasons=qword-target:HistoricalObjectTableCandidate+0x8
+  TABLE_SLOT index=0 pointer=0x7950BD210 target=FILE_BACKED
+  TABLE_SLOT index=1 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=2 pointer=0x0 target=NULL
+  TABLE_SLOT index=3 pointer=0x7950BD270 target=FILE_BACKED
+  TABLE_SLOT index=4 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=5 pointer=0x0 target=NULL
+  TABLE_SLOT index=6 pointer=0x78754F010 target=FILE_BACKED
+  TABLE_SLOT index=7 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=8 pointer=0x0 target=NULL
+  TABLE_SLOT index=9 pointer=0x79542F210 target=FILE_BACKED
+  TABLE_SLOT index=10 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=11 pointer=0x952 target=UNMAPPED
+TABLE_CANDIDATE VA=0x7C961C020 mapped=4/12 nonzero=9 unique=6 reasons=qword-target:HistoricalObjectTableCandidate+0x28
+  TABLE_SLOT index=0 pointer=0x75AA22110 target=FILE_BACKED
+  TABLE_SLOT index=1 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=2 pointer=0x0 target=NULL
+  TABLE_SLOT index=3 pointer=0x7D88241D0 target=FILE_BACKED
+  TABLE_SLOT index=4 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=5 pointer=0x0 target=NULL
+  TABLE_SLOT index=6 pointer=0x761D5FAD0 target=FILE_BACKED
+  TABLE_SLOT index=7 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=8 pointer=0x42063 target=UNMAPPED
+  TABLE_SLOT index=9 pointer=0x75AA22710 target=FILE_BACKED
+  TABLE_SLOT index=10 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=11 pointer=0x0 target=NULL
+TABLE_CANDIDATE VA=0x79B95C020 mapped=4/12 nonzero=8 unique=5 reasons=qword-target:HistoricalObjectTableCandidate+0x18
+  TABLE_SLOT index=0 pointer=0x7C13CCF10 target=FILE_BACKED
+  TABLE_SLOT index=1 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=2 pointer=0x0 target=NULL
+  TABLE_SLOT index=3 pointer=0x75C8FBE90 target=FILE_BACKED
+  TABLE_SLOT index=4 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=5 pointer=0x0 target=NULL
+  TABLE_SLOT index=6 pointer=0x7C13CCC90 target=FILE_BACKED
+  TABLE_SLOT index=7 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=8 pointer=0x0 target=NULL
+  TABLE_SLOT index=9 pointer=0x75C8FBDF0 target=FILE_BACKED
+  TABLE_SLOT index=10 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=11 pointer=0x0 target=NULL
+TABLE_CANDIDATE VA=0x78B3777C0 mapped=4/12 nonzero=4 unique=4 reasons=embedded-root-window:HistoricalObjectTableCandidate+0x10
+  TABLE_SLOT index=0 pointer=0x7ACA40020 target=FILE_BACKED
+  TABLE_SLOT index=1 pointer=0x79B95C020 target=FILE_BACKED
+  TABLE_SLOT index=2 pointer=0x7AEDA8020 target=FILE_BACKED
+  TABLE_SLOT index=3 pointer=0x7C961C020 target=FILE_BACKED
+  TABLE_SLOT index=4 pointer=0x0 target=NULL
+  TABLE_SLOT index=5 pointer=0x0 target=NULL
+  TABLE_SLOT index=6 pointer=0x0 target=NULL
+  TABLE_SLOT index=7 pointer=0x0 target=NULL
+  TABLE_SLOT index=8 pointer=0x0 target=NULL
+  TABLE_SLOT index=9 pointer=0x0 target=NULL
+  TABLE_SLOT index=10 pointer=0x0 target=NULL
+  TABLE_SLOT index=11 pointer=0x0 target=NULL
+TABLE_CANDIDATE VA=0x10DA05EF8 mapped=3/12 nonzero=12 unique=12 reasons=embedded-root-window:HistoricalRuntimeChunkTableCandidate+0x40
+  TABLE_SLOT index=0 pointer=0x500000005000 target=UNMAPPED
+  TABLE_SLOT index=1 pointer=0xFFFFFFFFFFFFFFFF target=UNMAPPED
+  TABLE_SLOT index=2 pointer=0xFFFFFFFEF25FA127 target=UNMAPPED
+  TABLE_SLOT index=3 pointer=0x4D5554584D555458 target=UNMAPPED
+  TABLE_SLOT index=4 pointer=0x76E29E010 target=FILE_BACKED
+  TABLE_SLOT index=5 pointer=0x165700000FBE target=UNMAPPED
+  TABLE_SLOT index=6 pointer=0x78E1CB250 target=FILE_BACKED
+  TABLE_SLOT index=7 pointer=0x400000001 target=UNMAPPED
+  TABLE_SLOT index=8 pointer=0x7908F3650 target=FILE_BACKED
+  TABLE_SLOT index=9 pointer=0x1600000005 target=UNMAPPED
+  TABLE_SLOT index=10 pointer=0x4D555458 target=UNMAPPED
+  TABLE_SLOT index=11 pointer=0x20A800000000 target=UNMAPPED
+TABLE_CANDIDATE VA=0x10DA05F00 mapped=3/12 nonzero=12 unique=12 reasons=embedded-root-window:HistoricalRuntimeChunkTableCandidate+0x48
+  TABLE_SLOT index=0 pointer=0xFFFFFFFFFFFFFFFF target=UNMAPPED
+  TABLE_SLOT index=1 pointer=0xFFFFFFFEF25FA127 target=UNMAPPED
+  TABLE_SLOT index=2 pointer=0x4D5554584D555458 target=UNMAPPED
+  TABLE_SLOT index=3 pointer=0x76E29E010 target=FILE_BACKED
+  TABLE_SLOT index=4 pointer=0x165700000FBE target=UNMAPPED
+  TABLE_SLOT index=5 pointer=0x78E1CB250 target=FILE_BACKED
+  TABLE_SLOT index=6 pointer=0x400000001 target=UNMAPPED
+  TABLE_SLOT index=7 pointer=0x7908F3650 target=FILE_BACKED
+  TABLE_SLOT index=8 pointer=0x1600000005 target=UNMAPPED
+  TABLE_SLOT index=9 pointer=0x4D555458 target=UNMAPPED
+  TABLE_SLOT index=10 pointer=0x20A800000000 target=UNMAPPED
+  TABLE_SLOT index=11 pointer=0x4D55545800000000 target=UNMAPPED
+TABLE_CANDIDATE VA=0x10DA05EE0 mapped=3/12 nonzero=11 unique=11 reasons=embedded-root-window:HistoricalRuntimeChunkTableCandidate+0x28
+  TABLE_SLOT index=0 pointer=0x20A800000000 target=UNMAPPED
+  TABLE_SLOT index=1 pointer=0x4D55545800000000 target=UNMAPPED
+  TABLE_SLOT index=2 pointer=0x0 target=NULL
+  TABLE_SLOT index=3 pointer=0x500000005000 target=UNMAPPED
+  TABLE_SLOT index=4 pointer=0xFFFFFFFFFFFFFFFF target=UNMAPPED
+  TABLE_SLOT index=5 pointer=0xFFFFFFFEF25FA127 target=UNMAPPED
+  TABLE_SLOT index=6 pointer=0x4D5554584D555458 target=UNMAPPED
+  TABLE_SLOT index=7 pointer=0x76E29E010 target=FILE_BACKED
+  TABLE_SLOT index=8 pointer=0x165700000FBE target=UNMAPPED
+  TABLE_SLOT index=9 pointer=0x78E1CB250 target=FILE_BACKED
+  TABLE_SLOT index=10 pointer=0x400000001 target=UNMAPPED
+  TABLE_SLOT index=11 pointer=0x7908F3650 target=FILE_BACKED
+TABLE_CANDIDATE VA=0x10DA05EE8 mapped=3/12 nonzero=11 unique=11 reasons=embedded-root-window:HistoricalRuntimeChunkTableCandidate+0x30
+  TABLE_SLOT index=0 pointer=0x4D55545800000000 target=UNMAPPED
+  TABLE_SLOT index=1 pointer=0x0 target=NULL
+  TABLE_SLOT index=2 pointer=0x500000005000 target=UNMAPPED
+  TABLE_SLOT index=3 pointer=0xFFFFFFFFFFFFFFFF target=UNMAPPED
+  TABLE_SLOT index=4 pointer=0xFFFFFFFEF25FA127 target=UNMAPPED
+  TABLE_SLOT index=5 pointer=0x4D5554584D555458 target=UNMAPPED
+  TABLE_SLOT index=6 pointer=0x76E29E010 target=FILE_BACKED
+  TABLE_SLOT index=7 pointer=0x165700000FBE target=UNMAPPED
+  TABLE_SLOT index=8 pointer=0x78E1CB250 target=FILE_BACKED
+  TABLE_SLOT index=9 pointer=0x400000001 target=UNMAPPED
+  TABLE_SLOT index=10 pointer=0x7908F3650 target=FILE_BACKED
+  TABLE_SLOT index=11 pointer=0x1600000005 target=UNMAPPED
+TABLE_CANDIDATE VA=0x10DA05EF0 mapped=3/12 nonzero=11 unique=11 reasons=embedded-root-window:HistoricalRuntimeChunkTableCandidate+0x38
+  TABLE_SLOT index=0 pointer=0x0 target=NULL
+  TABLE_SLOT index=1 pointer=0x500000005000 target=UNMAPPED
+  TABLE_SLOT index=2 pointer=0xFFFFFFFFFFFFFFFF target=UNMAPPED
+  TABLE_SLOT index=3 pointer=0xFFFFFFFEF25FA127 target=UNMAPPED
+  TABLE_SLOT index=4 pointer=0x4D5554584D555458 target=UNMAPPED
+  TABLE_SLOT index=5 pointer=0x76E29E010 target=FILE_BACKED
+  TABLE_SLOT index=6 pointer=0x165700000FBE target=UNMAPPED
+  TABLE_SLOT index=7 pointer=0x78E1CB250 target=FILE_BACKED
+  TABLE_SLOT index=8 pointer=0x400000001 target=UNMAPPED
+  TABLE_SLOT index=9 pointer=0x7908F3650 target=FILE_BACKED
+  TABLE_SLOT index=10 pointer=0x1600000005 target=UNMAPPED
+  TABLE_SLOT index=11 pointer=0x4D555458 target=UNMAPPED
+TABLE_CANDIDATE VA=0x10DA05F08 mapped=3/12 nonzero=11 unique=11 reasons=embedded-root-window:HistoricalRuntimeChunkTableCandidate+0x50
+  TABLE_SLOT index=0 pointer=0xFFFFFFFEF25FA127 target=UNMAPPED
+  TABLE_SLOT index=1 pointer=0x4D5554584D555458 target=UNMAPPED
+  TABLE_SLOT index=2 pointer=0x76E29E010 target=FILE_BACKED
+  TABLE_SLOT index=3 pointer=0x165700000FBE target=UNMAPPED
+  TABLE_SLOT index=4 pointer=0x78E1CB250 target=FILE_BACKED
+  TABLE_SLOT index=5 pointer=0x400000001 target=UNMAPPED
+  TABLE_SLOT index=6 pointer=0x7908F3650 target=FILE_BACKED
+  TABLE_SLOT index=7 pointer=0x1600000005 target=UNMAPPED
+  TABLE_SLOT index=8 pointer=0x4D555458 target=UNMAPPED
+  TABLE_SLOT index=9 pointer=0x20A800000000 target=UNMAPPED
+  TABLE_SLOT index=10 pointer=0x4D55545800000000 target=UNMAPPED
+  TABLE_SLOT index=11 pointer=0x0 target=NULL
+TABLE_CANDIDATE VA=0x10DA05F10 mapped=3/12 nonzero=10 unique=10 reasons=embedded-root-window:HistoricalRuntimeChunkTableCandidate+0x58
+  TABLE_SLOT index=0 pointer=0x4D5554584D555458 target=UNMAPPED
+  TABLE_SLOT index=1 pointer=0x76E29E010 target=FILE_BACKED
+  TABLE_SLOT index=2 pointer=0x165700000FBE target=UNMAPPED
+  TABLE_SLOT index=3 pointer=0x78E1CB250 target=FILE_BACKED
+  TABLE_SLOT index=4 pointer=0x400000001 target=UNMAPPED
+  TABLE_SLOT index=5 pointer=0x7908F3650 target=FILE_BACKED
+  TABLE_SLOT index=6 pointer=0x1600000005 target=UNMAPPED
+  TABLE_SLOT index=7 pointer=0x4D555458 target=UNMAPPED
+  TABLE_SLOT index=8 pointer=0x20A800000000 target=UNMAPPED
+  TABLE_SLOT index=9 pointer=0x4D55545800000000 target=UNMAPPED
+  TABLE_SLOT index=10 pointer=0x0 target=NULL
+  TABLE_SLOT index=11 pointer=0x0 target=NULL
+TABLE_CANDIDATE VA=0x10DA05F18 mapped=3/12 nonzero=10 unique=10 reasons=embedded-root-window:HistoricalRuntimeChunkTableCandidate+0x60
+  TABLE_SLOT index=0 pointer=0x76E29E010 target=FILE_BACKED
+  TABLE_SLOT index=1 pointer=0x165700000FBE target=UNMAPPED
+  TABLE_SLOT index=2 pointer=0x78E1CB250 target=FILE_BACKED
+  TABLE_SLOT index=3 pointer=0x400000001 target=UNMAPPED
+  TABLE_SLOT index=4 pointer=0x7908F3650 target=FILE_BACKED
+  TABLE_SLOT index=5 pointer=0x1600000005 target=UNMAPPED
+  TABLE_SLOT index=6 pointer=0x4D555458 target=UNMAPPED
+  TABLE_SLOT index=7 pointer=0x20A800000000 target=UNMAPPED
+  TABLE_SLOT index=8 pointer=0x4D55545800000000 target=UNMAPPED
+  TABLE_SLOT index=9 pointer=0x0 target=NULL
+  TABLE_SLOT index=10 pointer=0x0 target=NULL
+  TABLE_SLOT index=11 pointer=0xFFFFFFFFFFFFFFFF target=UNMAPPED
+TABLE_CANDIDATE VA=0x78B377840 mapped=3/12 nonzero=9 unique=9 reasons=qword-target:HistoricalObjectTableCandidate+0x98
+  TABLE_SLOT index=0 pointer=0x80 target=UNMAPPED
+  TABLE_SLOT index=1 pointer=0x78B377840 target=FILE_BACKED
+  TABLE_SLOT index=2 pointer=0x10BB03D18 target=FILE_BACKED
+  TABLE_SLOT index=3 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=4 pointer=0x78C3EA810 target=FILE_BACKED
+  TABLE_SLOT index=5 pointer=0x8B0 target=UNMAPPED
+  TABLE_SLOT index=6 pointer=0x0 target=NULL
+  TABLE_SLOT index=7 pointer=0x1000000000 target=UNMAPPED
+  TABLE_SLOT index=8 pointer=0x0 target=NULL
+  TABLE_SLOT index=9 pointer=0x0 target=NULL
+  TABLE_SLOT index=10 pointer=0x20A00000000 target=UNMAPPED
+  TABLE_SLOT index=11 pointer=0x3F4 target=UNMAPPED
+TABLE_CANDIDATE VA=0x78B377820 mapped=3/12 nonzero=7 unique=7 reasons=embedded-root-window:HistoricalObjectTableCandidate+0x70
+  TABLE_SLOT index=0 pointer=0x0 target=NULL
+  TABLE_SLOT index=1 pointer=0x0 target=NULL
+  TABLE_SLOT index=2 pointer=0x0 target=NULL
+  TABLE_SLOT index=3 pointer=0x0 target=NULL
+  TABLE_SLOT index=4 pointer=0x80 target=UNMAPPED
+  TABLE_SLOT index=5 pointer=0x78B377840 target=FILE_BACKED
+  TABLE_SLOT index=6 pointer=0x10BB03D18 target=FILE_BACKED
+  TABLE_SLOT index=7 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=8 pointer=0x78C3EA810 target=FILE_BACKED
+  TABLE_SLOT index=9 pointer=0x8B0 target=UNMAPPED
+  TABLE_SLOT index=10 pointer=0x0 target=NULL
+  TABLE_SLOT index=11 pointer=0x1000000000 target=UNMAPPED
+TABLE_CANDIDATE VA=0x78B377828 mapped=3/12 nonzero=7 unique=7 reasons=embedded-root-window:HistoricalObjectTableCandidate+0x78
+  TABLE_SLOT index=0 pointer=0x0 target=NULL
+  TABLE_SLOT index=1 pointer=0x0 target=NULL
+  TABLE_SLOT index=2 pointer=0x0 target=NULL
+  TABLE_SLOT index=3 pointer=0x80 target=UNMAPPED
+  TABLE_SLOT index=4 pointer=0x78B377840 target=FILE_BACKED
+  TABLE_SLOT index=5 pointer=0x10BB03D18 target=FILE_BACKED
+  TABLE_SLOT index=6 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=7 pointer=0x78C3EA810 target=FILE_BACKED
+  TABLE_SLOT index=8 pointer=0x8B0 target=UNMAPPED
+  TABLE_SLOT index=9 pointer=0x0 target=NULL
+  TABLE_SLOT index=10 pointer=0x1000000000 target=UNMAPPED
+  TABLE_SLOT index=11 pointer=0x0 target=NULL
+TABLE_CANDIDATE VA=0x7ACA40020 mapped=3/12 nonzero=8 unique=6 reasons=qword-target:HistoricalObjectTableCandidate+0x10
+  TABLE_SLOT index=0 pointer=0x7BDE6C210 target=FILE_BACKED
+  TABLE_SLOT index=1 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=2 pointer=0x4639E target=UNMAPPED
+  TABLE_SLOT index=3 pointer=0x76BA75410 target=FILE_BACKED
+  TABLE_SLOT index=4 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=5 pointer=0x4639F target=UNMAPPED
+  TABLE_SLOT index=6 pointer=0x0 target=NULL
+  TABLE_SLOT index=7 pointer=0x0 target=NULL
+  TABLE_SLOT index=8 pointer=0x0 target=NULL
+  TABLE_SLOT index=9 pointer=0x7772FE310 target=FILE_BACKED
+  TABLE_SLOT index=10 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=11 pointer=0x0 target=NULL
+TABLE_CANDIDATE VA=0x78B377810 mapped=3/12 nonzero=6 unique=6 reasons=embedded-root-window:HistoricalObjectTableCandidate+0x60
+  TABLE_SLOT index=0 pointer=0x0 target=NULL
+  TABLE_SLOT index=1 pointer=0x0 target=NULL
+  TABLE_SLOT index=2 pointer=0x0 target=NULL
+  TABLE_SLOT index=3 pointer=0x0 target=NULL
+  TABLE_SLOT index=4 pointer=0x0 target=NULL
+  TABLE_SLOT index=5 pointer=0x0 target=NULL
+  TABLE_SLOT index=6 pointer=0x80 target=UNMAPPED
+  TABLE_SLOT index=7 pointer=0x78B377840 target=FILE_BACKED
+  TABLE_SLOT index=8 pointer=0x10BB03D18 target=FILE_BACKED
+  TABLE_SLOT index=9 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=10 pointer=0x78C3EA810 target=FILE_BACKED
+  TABLE_SLOT index=11 pointer=0x8B0 target=UNMAPPED
+TABLE_CANDIDATE VA=0x78B377818 mapped=3/12 nonzero=6 unique=6 reasons=embedded-root-window:HistoricalObjectTableCandidate+0x68
+  TABLE_SLOT index=0 pointer=0x0 target=NULL
+  TABLE_SLOT index=1 pointer=0x0 target=NULL
+  TABLE_SLOT index=2 pointer=0x0 target=NULL
+  TABLE_SLOT index=3 pointer=0x0 target=NULL
+  TABLE_SLOT index=4 pointer=0x0 target=NULL
+  TABLE_SLOT index=5 pointer=0x80 target=UNMAPPED
+  TABLE_SLOT index=6 pointer=0x78B377840 target=FILE_BACKED
+  TABLE_SLOT index=7 pointer=0x10BB03D18 target=FILE_BACKED
+  TABLE_SLOT index=8 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=9 pointer=0x78C3EA810 target=FILE_BACKED
+  TABLE_SLOT index=10 pointer=0x8B0 target=UNMAPPED
+  TABLE_SLOT index=11 pointer=0x0 target=NULL
+TABLE_CANDIDATE VA=0x78B377808 mapped=3/12 nonzero=5 unique=5 reasons=embedded-root-window:HistoricalObjectTableCandidate+0x58
+  TABLE_SLOT index=0 pointer=0x0 target=NULL
+  TABLE_SLOT index=1 pointer=0x0 target=NULL
+  TABLE_SLOT index=2 pointer=0x0 target=NULL
+  TABLE_SLOT index=3 pointer=0x0 target=NULL
+  TABLE_SLOT index=4 pointer=0x0 target=NULL
+  TABLE_SLOT index=5 pointer=0x0 target=NULL
+  TABLE_SLOT index=6 pointer=0x0 target=NULL
+  TABLE_SLOT index=7 pointer=0x80 target=UNMAPPED
+  TABLE_SLOT index=8 pointer=0x78B377840 target=FILE_BACKED
+  TABLE_SLOT index=9 pointer=0x10BB03D18 target=FILE_BACKED
+  TABLE_SLOT index=10 pointer=0x1 target=UNMAPPED
+  TABLE_SLOT index=11 pointer=0x78C3EA810 target=FILE_BACKED
+TABLE_CANDIDATE VA=0x78B3777C8 mapped=3/12 nonzero=3 unique=3 reasons=embedded-root-window:HistoricalObjectTableCandidate+0x18
+  TABLE_SLOT index=0 pointer=0x79B95C020 target=FILE_BACKED
+  TABLE_SLOT index=1 pointer=0x7AEDA8020 target=FILE_BACKED
+  TABLE_SLOT index=2 pointer=0x7C961C020 target=FILE_BACKED
+  TABLE_SLOT index=3 pointer=0x0 target=NULL
+  TABLE_SLOT index=4 pointer=0x0 target=NULL
+  TABLE_SLOT index=5 pointer=0x0 target=NULL
+  TABLE_SLOT index=6 pointer=0x0 target=NULL
+  TABLE_SLOT index=7 pointer=0x0 target=NULL
+  TABLE_SLOT index=8 pointer=0x0 target=NULL
+  TABLE_SLOT index=9 pointer=0x0 target=NULL
+  TABLE_SLOT index=10 pointer=0x0 target=NULL
+  TABLE_SLOT index=11 pointer=0x0 target=NULL
+
+CONTROL UObject SAMPLES
+CONTROL_OBJECT label=MapType1 VA=0x7849BA590 VTable=0x10C977FE8 ClassPrivate=0x5B0C900000000 ObjectFlags=0x8B5A6C10 InternalIndex=7 ExpectedInternalIndex=372937 IndexMatch=0 FNameWord0=0x0005B152 FNameWord1Raw=0x7FFD5C6F Outer=0x78ADF9910 ClassStatus=UNMAPPED OuterStatus=FILE_BACKED
+CONTROL_OBJECT label=MapType2 VA=0x786B23850 VTable=0x10C977FE8 ClassPrivate=0x46F5300000000 ObjectFlags=0x8B5A6C10 InternalIndex=7 ExpectedInternalIndex=290643 IndexMatch=0 FNameWord0=0x0005B152 FNameWord1Raw=0x7FFEB439 Outer=0x78ADF9910 ClassStatus=UNMAPPED OuterStatus=FILE_BACKED
+CONTROL_OBJECT label=MapType3 VA=0x7692CD190 VTable=0x10C977FE8 ClassPrivate=0x470C900000000 ObjectFlags=0x8B5A6C10 InternalIndex=7 ExpectedInternalIndex=291017 IndexMatch=0 FNameWord0=0x0005B152 FNameWord1Raw=0x7FFEB429 Outer=0x78ADF9910 ClassStatus=UNMAPPED OuterStatus=FILE_BACKED
+CONTROL_OBJECT label=UnconfiguredMapType0 VA=0x788B10B50 VTable=0x10C977FE8 ClassPrivate=0xB35700000031 ObjectFlags=0x8B5A6C10 InternalIndex=7 ExpectedInternalIndex=45911 IndexMatch=0 FNameWord0=0x001A1DD2 FNameWord1Raw=0x00000000 Outer=0x788ADC81F0 ClassStatus=UNMAPPED OuterStatus=FILE_BACKED
+ControlObjectsReadWithExpectedIndex=0/4
+
+INTERNALINDEX-TO-CHUNK SLOT TESTS
+ITEM_LAYOUT_CANDIDATE table=0x10BB03D18 chunk_size=32768 stride=0x8 object_pointer_offset=0x0 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x10BB03D18 chunk_size=32768 stride=0x10 object_pointer_offset=0x0 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x10BB03D18 chunk_size=32768 stride=0x10 object_pointer_offset=0x8 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x78B3777B0 chunk_size=32768 stride=0x8 object_pointer_offset=0x0 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x78B3777B0 chunk_size=32768 stride=0x10 object_pointer_offset=0x0 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x78B3777B0 chunk_size=32768 stride=0x10 object_pointer_offset=0x8 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x7908F3650 chunk_size=32768 stride=0x8 object_pointer_offset=0x0 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x7908F3650 chunk_size=32768 stride=0x10 object_pointer_offset=0x0 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x7908F3650 chunk_size=32768 stride=0x10 object_pointer_offset=0x8 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x78C3EA810 chunk_size=32768 stride=0x8 object_pointer_offset=0x0 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x78C3EA810 chunk_size=32768 stride=0x10 object_pointer_offset=0x0 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x78C3EA810 chunk_size=32768 stride=0x10 object_pointer_offset=0x8 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x78B3777B8 chunk_size=32768 stride=0x8 object_pointer_offset=0x0 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x78B3777B8 chunk_size=32768 stride=0x10 object_pointer_offset=0x0 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x78B3777B8 chunk_size=32768 stride=0x10 object_pointer_offset=0x8 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x790400020 chunk_size=32768 stride=0x8 object_pointer_offset=0x0 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x790400020 chunk_size=32768 stride=0x10 object_pointer_offset=0x0 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x790400020 chunk_size=32768 stride=0x10 object_pointer_offset=0x8 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x7AEDA8020 chunk_size=32768 stride=0x8 object_pointer_offset=0x0 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x7AEDA8020 chunk_size=32768 stride=0x10 object_pointer_offset=0x0 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x7AEDA8020 chunk_size=32768 stride=0x10 object_pointer_offset=0x8 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x793C44020 chunk_size=32768 stride=0x8 object_pointer_offset=0x0 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x793C44020 chunk_size=32768 stride=0x10 object_pointer_offset=0x0 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x793C44020 chunk_size=32768 stride=0x10 object_pointer_offset=0x8 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x7C961C020 chunk_size=32768 stride=0x8 object_pointer_offset=0x0 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x7C961C020 chunk_size=32768 stride=0x10 object_pointer_offset=0x0 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x7C961C020 chunk_size=32768 stride=0x10 object_pointer_offset=0x8 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x79B95C020 chunk_size=32768 stride=0x8 object_pointer_offset=0x0 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x79B95C020 chunk_size=32768 stride=0x10 object_pointer_offset=0x0 matches=0/0 attempted=0 matched=NONE
+ITEM_LAYOUT_CANDIDATE table=0x79B95C020 chunk_size=32768 stride=0x10 object_pointer_offset=0x8 matches=0/0 attempted=0 matched=NONE
+BestControlObjectItemMatches=0/0
+ControlObjectsForMatching=0
+HistoricalObjectCountValidation=NOT_ESTABLISHED
+FUObjectArrayFieldOffsets=NOT_ESTABLISHED
+FNameEntryIdCrossCheck=NOT_PERFORMED
+
+READ STATISTICS
+ReadRequests=79
+ReadSuccesses=79
+ReadFailures=0
+BytesReturned=7264
+CoreAccess=read-only
+CoreModified=NO
+NewCoreCapture=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
+GUOBJECTARRAY_STATUS=DISCOVERY_ONLY
+REPORT_PATH=/tmp/SilverPalace_GUObjectArray_Discovery_Probe.txt
+CLIPBOARD_STATUS=EXIT_0
