@@ -3831,3 +3831,44 @@ Apply the crop transform only to the exact selected PNG (verify its SHA-256 at i
 - IDA rules reread: cb041e5dfddbef5d39f53c586d1c2b48b941f4a0.
 - Worklog before this entry: 1a707c773d5a54ab0b08ba964eb1e6f3ac38dcdb.
 - main before this worklog update: ab8f05dc91403ad66c75e1a408a69c9a887384b8.
+
+
+## 121. Six-function trace resolves extension registration/accessor roles; targeted registration/data probe added — 2026-12-20
+
+### User-run IDA trace
+- User supplied a completed six-function trace from database SilverPalaceClient, ImageBase 0x100000000, generated 2026-12-20T08:14:21+01:00.
+- The trace was marked COMPLETE. It contained the function bodies and Hex-Rays output for six requested addresses. Its key evidence is summarized in archive/reports/ida/SilverPalace_IDA_BigMap_Animation_Bridge_Function_Trace_Analysis_20261220.md (blob 08dbc1594c6471319f0e3946ad58b3198b96eaa7).
+- Archival limitation: the analysis extract is not a byte-for-byte copy of the complete pasted terminal text. Do not represent it as the original raw transcript. The original complete output remains available in this conversation and should be re-supplied as a file if a byte-identical archive copy is required.
+
+### Confirmed conclusions from function bodies
+- sub_105867BC4 and sub_105867D10 are generated class-registration/static-class wrappers for /Script/UserWidgetAnimationPlayer::WidgetAnimationPlayerDataExtension. Both call sub_1012849E4 with class size 0x170 (368) and alignment 8. sub_105867BC4 has two direct callers in sub_107A85C50; sub_105867D10 had no direct caller in the reported xref set.
+- sub_1058710E4 is an extension accessor/type-validation helper. It lazily registers/obtains WidgetAnimationPlayerDataExtension, calls sub_1037A99C8(a1, &class_object, a2), then validates the returned object's class hierarchy using metadata offsets +0x30 and +0x38. It has five direct callers: 0x10587105C, 0x1058712A8, 0x10587142C, 0x105873518, and 0x1058738A4.
+- sub_1063D8AF8 and sub_1063D8BB4 are generated registration/static-class helpers for /Script/SPGameFramework::SPUserWidgetBase. The former also resolves the ActiveWidget property via sub_10128F6A4 at offset 0x34; the latter had 57 direct callers (listing capped at 40).
+- sub_104CB7374 is a large one-time initializer/registration routine: range 0x104CB7374–0x104CF5F8C, size 0x3EC18, 64,260 instructions, guarded by byte_10D3DB569, with a large stack frame. Its only direct caller is sub_104D8A560 at 0x104D8A590.
+- The PlayAnimationForward and PlayAnimation references are within that large initializer at 0x104CD60C8 and 0x104CD6328. The previous probe recorded the address-load side of these references only; it did not include local disassembly around those exact addresses. They are reflection/registration leads, not confirmed playback calls.
+- The extension's AnimationInfoByName and AnimationObjectByName names have data xrefs around 0x10BFED2E0–0x10BFED408. The owning data structures have not yet been decoded.
+
+### Analysis boundaries
+- No evidence yet identifies the concrete native function that actually plays a UMG WidgetAnimation for this extension.
+- Do not rename the six functions as playback implementations. The registration/accessor semantics above are confirmed from their bodies, but any actual IDB name/comment edits remain deferred until a separate minimal, evidence-backed name delta is prepared and verified.
+- No IDB renames/comments, executable patches, process attachment, live-memory reads, game writes, runtime animation test, or HUD modifications were performed.
+
+### New targeted read-only IDA probe
+- Added archive/source/tools/map_asset_inventory/chest_probe/ida_bigmap_animation_bridge_registration_trace.py.
+- It dumps local instruction context around 0x104CD60C8 and 0x104CD6328; function bodies/callers/callees/Hex-Rays pseudocode for sub_104D8A560, sub_105867C74, sub_105867D08, sub_1037A99C8, and the five callers of sub_1058710E4; and raw bytes/qword interpretations for the data region 0x10BFED2A0–0x10BFED430.
+- It also enumerates xrefs for the AnimationInfoByName and AnimationObjectByName reflected names.
+- Read-only: no IDB names/comments are modified; no patches, process attachment, live-memory reads, or game writes.
+- Output: /tmp/SilverPalace_IDA_BigMap_Animation_Bridge_Registration_Trace.txt; final report is copied to the clipboard using /usr/bin/pbcopy.
+- Script commit: 73813d00663cc61a776f39f234389fe689ca1b4d; source blob: c3488b15b9fb165a970cdd78c6ad9fe3735b690e. GitHub read-back verified the source.
+- The new probe has not yet been executed in IDA.
+
+### Next exact operation
+- Download the script from immutable commit 73813d00663cc61a776f39f234389fe689ca1b4d into /tmp/ida_bigmap_animation_bridge_registration_trace.py, then run that exact file in the existing SilverPalaceClient IDB via IDA Pro → File → Script file….
+- Review the two PlayAnimation contexts and extension data qwords before deciding whether the reflected names map to a real native UFunction implementation, an extension method table, or only metadata.
+- Preserve all existing BigMap scope constraints, the central marker yaw + 270° calibration, and the established non-_2K_ Pointer layer/keyframe findings.
+
+### Repository checks and provenance
+- Repository rules reread: 2bf0485c6621b366467ceae364cfc983cc10a20c.
+- IDA rules reread: cb041e5dfddbef5d39f53c586d1c2b48b941f4a0.
+- Worklog before this entry: 0f9e844fa7168ba5850550b28845fce3697987ad.
+- main before this worklog update: 73813d00663cc61a776f39f234389fe689ca1b4d.
