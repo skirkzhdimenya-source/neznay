@@ -280,7 +280,7 @@ def inspect_heads(space, objects, heads, blocks, current_block, current_cursor):
             if len(raw_examples[category]) < MAX_EXAMPLES_PER_CATEGORY:
                 raw_examples[category].append(item)
 
-    REPORT.extend(["", "FIELDFIELD HEADER SLOT COUNTS"])
+    REPORT.extend(["", "FIELD HEADER SLOT COUNTS"])
     for category in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION"):
         counts = aggregate[category]
         REPORT.append(
@@ -477,12 +477,13 @@ def inspect_class_metadata(space, objects, groups):
     for key, value in sorted(cdo_counts.items()):
         REPORT.append(f"CDO_CORRECTED {key}={value}")
     for source, cdo, class_match, name_prefix, outer_same, outer_node in cdo_examples:
+        outer_type = outer_node["class_type"] if outer_node is not None else None
         REPORT.append(
             f"  CDO_EDGE class={source['name']!r} object={cdo['name']!r} "
             f"class_private_match={int(class_match)} default_name_prefix={int(name_prefix)} "
             f"outer_same_as_class_outer={int(outer_same)} "
             f"cdo_outer={cdo['outer_va']!r} class_outer={source['outer_va']!r} "
-            f"outer_type={outer_node['class_type'] if outer_node else None!r}"
+            f"outer_type={outer_type!r}"
         )
     REPORT.extend(["", "FUNCTION_NEXT DIFFERENT-OUTER TARGET TYPES"])
     REPORT.append("FUNCTION_NEXT_ANOMALY_TARGET_TYPES=" + str(dict(function_next_targets)))
