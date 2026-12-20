@@ -1,0 +1,32 @@
+Last login: Sun Dec 20 04:07:58 on ttys000
+
+denisrazuvaev@MacBook-Pro ~ % >....
+total = 0
+
+for folder in folders:
+    if not folder.is_dir():
+        continue
+    for path in folder.rglob("*.json"):
+        try:
+            content = path.read_text(errors="ignore")
+        except OSError:
+            continue
+        pos = content.lower().find(needle)
+        if pos < 0:
+            continue
+        total += 1
+        print(f"\n--- {path} ---")
+        print(content[max(0, pos - 500):pos + 1000])
+
+print(f"\nTOTAL MATCHING JSON FILES: {total}")
+PY
+
+========== IMAGE / UASSET ==========
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png
+
+========== WIDGET JSON REFERENCES ==========
+
+TOTAL MATCHING JSON FILES: 0
+
+denisrazuvaev@MacBook-Pro ~ %
