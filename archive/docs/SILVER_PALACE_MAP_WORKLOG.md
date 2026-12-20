@@ -3644,3 +3644,51 @@ Apply the crop transform only to the exact selected PNG (verify its SHA-256 at i
 - Continue only the non-`_2K_` BigMap Pointer animation trigger and composite.
 - Preserve all confirmed animation bindings/keyframes and the existing central marker calibration.
 - No IDB changes, HUD code changes, build, or runtime playback test were performed.
+
+
+## 116. Full ScriptRelease Lua bytecode scan finds no BigMap Track_In/Track_Out literals — 2026-12-20
+
+### User-supplied report preserved and root upload relocated
+- The user uploaded `SilverPalace_BigMap_Pointer_Animation_Callsite_Scan_20261220.txt` as a root file in commit `221e89cd3cb50f923f07a089f62b3ae73a39049f`.
+- Repository rules prohibit project artifacts at the root. The report was copied verbatim to `archive/reports/probes/SilverPalace_BigMap_Pointer_Animation_Callsite_Scan_20261220.txt`, read back, and verified to retain the original blob SHA `10e6501cfda713f45991fb0bedf802b9aa4d9319`; the misplaced root copy was then deleted.
+- Move commits: copy `6e304dfd551302dd8b478bcad8cfe388a586db82`; root-copy removal `0c028b6605175d18971be46ab0a94307ea7874ff`.
+- Root is restored to exactly `archive/` and `j.txt`; `j.txt` blob SHA remains `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
+
+### Scan provenance and coverage
+- The report was produced by the existing scanner `archive/source/tools/map_asset_inventory/chest_probe/bigmap_pointer_animation_callsite_scan.py`.
+- It scanned the already-existing local export directory `~/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3`; no PAK re-extraction was performed.
+- Report generation time: `2026-12-20T07:53:16+01:00`.
+- Coverage: 7,293 `.luac` files, 0 read errors; ASCII and UTF-16LE bytecode constant strings.
+- File counts: `Track_In` 5; `Track_Out` 0; `TrackIn` 69; `TrackOut` 0; `Map_Loop` 3; `PlayAnimation` 596; `StopAnimation` 218; `Pointer` 54.
+
+### Exact Track_In hits are unrelated to the BigMap Pointer
+- All five files containing the exact case-sensitive `Track_In` literal are Horse Race / horse-challenge modules:
+  - `ProtoMsgId.luac`: Horse Track Info request/response protocol names;
+  - `TrackConfig.luac`: Horse Challenge track-interactive configuration;
+  - `s_CSM_HR_HorseRaceData.luac`: horse-race track state and protocol handling;
+  - `s_HR_HRHS_HorseRaceHudSystem.luac`: HorseRaceTrackInfo request/response and HUD handling;
+  - `s_HR_HR_HorseRaceTrackSystem.luac`: Horse Challenge track interaction.
+- None of those five modules is the BigMap controller or the Pointer widget controller.
+- No exact `Track_Out` literal occurs in any scanned `.luac` file.
+- Therefore the scan provides no Lua bytecode constant-string evidence for a direct `Pointer.Track_In` or `Pointer.Track_Out` callsite. This is not proof that indirect/dynamic calls, hashed names, native callbacks, or other non-Lua paths do not exist.
+
+### BigMap-specific observations and evidence limits
+- `c_UMG_BigMap_Main.luac` contains one `Map_Loop` literal, Pointer binding constants, 18 `PlayAnimation` matches, and 2 `StopAnimation` matches.
+- The already-confirmed direct `Map_Loop` call in `c_UMG_BigMap_Main:OnShow()` remains the control-flow evidence from §113. The string scan does not itself establish that the other generic `PlayAnimation` / `StopAnimation` constants refer to the Pointer.
+- This probe is only a bytecode constant-string scan; it is not Lua decompilation, a call graph, or control-flow proof. Camel-case `TrackIn` hits are not equivalent to the serialized WidgetAnimation property name `Track_In`.
+
+### Next exact operation: native IDA bridge trace
+- The reusable read-only IDA script already exists at `archive/source/tools/map_asset_inventory/chest_probe/ida_bigmap_pointer_animation_bridge_trace.py`; keep it in this existing `archive/source/tools/map_asset_inventory/chest_probe/` source directory. Do not put IDA scripts in `archive/reports/probes/`.
+- Its output path is `~/SilverPalaceMapInventory/map_image_probe/SilverPalace_IDA_BigMap_Pointer_Animation_Bridge_Trace_20261220.txt`; archive the resulting user trace under `archive/reports/ida/`.
+- The IDA probe has **not yet been executed**. Run it in the already-open SilverPalaceClient IDA database, then inspect exact string hits, xrefs, disassembly, and existing function names. Treat xrefs to string storage as leads only; confirm actual callers from code before assigning function roles or names.
+- Reuse the active IDB and existing names. Any future IDA rename/comment work must be a minimal delta and follow `IDA_ANALYSIS_RULES.md`; do not rerun or reapply the historical manifest.
+
+### Scope and state
+- Continue only the non-`_2K_` BigMap off-screen Pointer animation trigger and composite.
+- Preserve §110's confirmed layer mapping/keyframes and §113's explicit `Map_Loop` callsite.
+- Do not adjust the central marker `yaw + 270°`, map projection/crop, world position, C reader, schema, HUD code, or window chrome.
+- No IDB changes, native bridge conclusion, HUD modification, build, or in-game runtime test was made by this scan.
+- Rules reread: `archive/docs/REPOSITORY_RULES.md`, blob `2bf0485c6621b366467ceae364cfc983cc10a20c`.
+- IDA rules reread: `archive/source/tools/map_asset_inventory/chest_probe/IDA_ANALYSIS_RULES.md`, blob `cb041e5dfddbef5d39f53c586d1c2b48b941f4a0`.
+- Worklog before this entry: blob `ed439dc1bac9dda4d84dedcc7dd2229cdc879393`.
+- `main` before this worklog update: `0c028b6605175d18971be46ab0a94307ea7874ff`.
