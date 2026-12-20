@@ -1845,3 +1845,71 @@ All offsets below are absolute offsets from the UObject address and remain evide
 - No new core capture, process attach, live memory read, game memory write, or IDA mutation.
 - No inference of UE 5.3+ versus pre-5.3 from the unresolved build string scan. Both candidate layouts must be compared empirically.
 - CP13's archived `+0x30` FField interpretation remains preserved unchanged as a false lead; CP14 correctly separates the BaseChain prefix from the `+0x50` ChildProperties candidate.
+
+
+## CP14 user-run results — BaseChain confirmed; ChildProperties and FField layout strongly supported (2026-12-20)
+
+### Run and archived evidence
+
+- User ran the CP14 probe using the existing core and committed registry dataset. Python compilation completed without error; all CP14 self-tests passed, including narrow/wide FName decoding, BaseChain pointer normalization, ChildProperties constants, reflection dataset helpers, SuperStruct graph and cycle-detection tests.
+- All selected source UObjects and reciprocal FUObjectItem entries passed again:
+  - UCLASS 8,576/8,576;
+  - USCRIPTSTRUCT 8,956/8,956;
+  - UFUNCTION 23,141/23,141;
+  - total 40,673/40,673.
+- Runtime report: \`archive/reports/probes/SilverPalace_UStruct_ChildProperties_Validation_20261220_120847_75187.txt\`.
+  - User-reported SHA-256: \`bcc007dd8f68070b147984e25cf6a1a36ab7bf01baaa1edd021548ed7b63745b\`.
+  - Git blob at readback: \`e2033ed64e2825e0743253f76b1223648b440380\`.
+  - 56,440 characters / 219 lines.
+  - Report upload commit: \`b6ebf310a79252a23f6b6c34d181524202073ef9\`.
+- Normalized terminal receipt committed separately at \`archive/reports/probes/SilverPalace_UStruct_ChildProperties_Validation_Terminal_Receipt_20261220_120847_75187.txt\`. It preserves the salient user-pasted console output and Git verification, but is explicitly not byte-identical full shell scrollback because the command body in the pasted message was elided as \`>....\`.
+- User's successful final verification: report readback verified; \`PROBE_EXIT_STATUS=0\`; \`J_TXT_UNCHANGED=YES\`; recursive tree not truncated with 271 entries. At the verified pre-receipt commit the root had exactly \`archive/\` and \`j.txt\`; \`j.txt\` blob remained \`2539ded92b4f009a6e123df2ecd36fa98def0aa7\`.
+- Read-only counters: 328,775 requests, 328,773 successes, 2 failures, 12,862,747 bytes. The two failed reads are retained as exceptions; do not silently report zero failures. CoreModified=NO, NewCoreCapture=NO, ProcessAttached=NO, LiveMemoryRead=NO, GameMemoryWritten=NO, IDAChanged=NO.
+
+### +0x30 — FStructBaseChain layout now independently validated
+
+- CP14 compared the actual array at the BaseChain prefix with a separately reconstructed \`SuperStruct\` chain at absolute \`+0x40\`. Every matched entry is the corresponding UObject VA adjusted by \`+0x30\`, in base-to-derived order.
+- Exact sequence checks:
+  - UCLASS: 8,546 / 8,548 readable arrays matched exactly; 2 were partial/unmapped.
+  - USCRIPTSTRUCT: 8,950 / 8,950 matched.
+  - UFUNCTION: 23,136 / 23,136 matched.
+  - Total: 40,632 exact matches / 40,634 sources scanned.
+- The report's \`BaseChainLayoutValidated=NO\` is a conservative static status flag, not the result of the sequence comparison. Direct core observations now strongly validate the FStructBaseChain prefix at \`UStruct +0x30\`: array pointer at relative \`+0x00\`, count-minus-one at relative \`+0x08\`, entries equal UObject VA \`+0x30\`. Preserve the two UClass partial cases as unresolved read/mapping exceptions.
+- CP13's former FField interpretation of \`+0x30\` remains a documented false lead and must not be revived.
+
+### +0x50 — ChildProperties and candidate FField layout
+
+- The \`UStruct +0x50\` pointer was readable for 32,780 source objects:
+  - UCLASS: 5,455 file-backed heads, 3,119 NULL, 2 unmapped.
+  - USCRIPTSTRUCT: 7,392 file-backed heads, 1,564 NULL.
+  - UFUNCTION: 19,933 file-backed heads, 3,208 NULL.
+- The first-node samples at \`+0x50\` consistently look like non-UObject FField headers:
+  - candidate vtable at \`+0x00\` and ClassPrivate/FFieldClass pointer at \`+0x08\` are file-backed for every sampled head;
+  - candidate Name at \`+0x20\` decodes successfully for 5,454/5,455 UClass heads, 7,392/7,392 UScriptStruct heads and 19,933/19,933 UFunction heads;
+  - candidate Next at \`+0x18\` is either NULL or file-backed for all but one UClass head;
+  - candidate FFieldClass descriptor names at descriptor \`+0x00\` decode to plausible type names, including StructProperty, ObjectProperty, IntProperty, BoolProperty, FloatProperty, ArrayProperty, NameProperty, StrProperty and EnumProperty. The descriptor-name histogram is preserved in the raw report.
+- Competing pre-5.3 layout B is strongly disfavored by direct bytes: candidate Next at \`+0x20\` is unmapped for 5,451 UClass, 7,391 UScriptStruct and 19,911 UFunction heads; candidate Name at \`+0x28\` decodes for only one UClass, one UScriptStruct and zero UFunction heads.
+- Candidate layout A is therefore strongly supported by the observed core:
+  - vtable \`+0x00\`;
+  - FFieldClass \`+0x08\`;
+  - Owner/FFieldVariant \`+0x10\`;
+  - Next \`+0x18\`;
+  - FName \`+0x20\`;
+  - flags \`+0x28\`.
+- Important validator correction: CP14 compared the raw Owner qword directly to the source UObject VA. It therefore reported \`OWNER_MATCH_SOURCE=0\`. However, each shown sample has Owner equal to the source VA plus one:
+  - Actor: source \`0x78CE62C10\`, Owner \`0x78CE62C11\`;
+  - SPMapStatus: source \`0x78B5A6C10\`, Owner \`0x78B5A6C11\`.
+  - The low bit is a strong FFieldVariant tag candidate. Do not call it confirmed until the next probe checks the tag and masked pointer against every source head.
+- The old report's \`owner_tag_byte\` sample column is misnamed: the source reads raw byte \`+0x18\), which is the first byte of candidate Next under layout A, not an independent Owner tag field. Use the Owner qword's low bit for the next test.
+- For SPMapStatus: UClass VA \`0x78B5A6C10\`, ChildProperties head \`0x78922C290\), first candidate property name \`MapType\`. Preserve this as the most relevant project-specific anchor.
+- The report retains \`ChildPropertiesOffsetValidated=NO\`, \`FFieldLayoutValidated=NO\`, and \`FPropertyLayoutValidated=NO\`. Do not rewrite the frozen report. The evidence supports +0x50 strongly, but a full normalized-owner/chain pass is the remaining promotion gate. FProperty-specific payload layout has not yet been investigated.
+
+### CP15 — next focused validation
+
+- Prepare a bounded read-only full-chain validator using the same existing core, registry dataset, CP1 reader and CP10 dataset helper. Do not recapture the core, rebuild the registry, attach to the game, read live memory, write game memory or mutate IDA.
+- For all 32,780 file-backed \`+0x50\` heads, record raw Owner qword, low-bit/tag histogram, and test whether \`owner_raw & ~1\` equals the source UObject VA. Keep any nonmatching/tag-zero cases and their source names/bytes.
+- Traverse candidate \`Next +0x18\` chains with cycle detection and a hard depth bound. For every node, validate vtable, FFieldClass pointer, FName at \`+0x20\), flags at \`+0x28\), and normalized Owner semantics. Keep a distinct count of valid nodes, NULL termination, unmapped pointers, cycles, owner mismatches and invalid names.
+- Recheck FFieldClass descriptor \`+0x00\) FName candidates across every observed descriptor pointer and retain raw descriptor bytes. Do not promote solely from a plausible class-name histogram.
+- Include SPMapStatus / MapType chain and representative Actor, UScriptStruct and UFunction owners. Explicitly report whether every child-property chain is owned by its source UObject after tag normalization.
+- Only after this pass may \`ChildPropertiesOffsetValidated\` / \`FFieldLayoutValidated\` be promoted. Keep \`FPropertyLayoutValidated=NO\` until property-specific fields and subclass payloads are independently mapped.
+
