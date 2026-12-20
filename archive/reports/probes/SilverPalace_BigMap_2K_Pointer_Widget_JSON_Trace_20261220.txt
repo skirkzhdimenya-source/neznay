@@ -1,0 +1,833 @@
+========== WidgetTree ==========
+{
+  "Type": "WidgetTree",
+  "Name": "WidgetTree",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'WidgetTree'",
+  "Outer": {
+    "ObjectName": "WidgetBlueprintGeneratedClass'UMG_MiniMap_Pointer_C'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.90"
+  },
+  "Properties": {
+    "RootWidget": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.CanvasPanel_34'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.1"
+    }
+  }
+}
+========== Panel_Arrow ==========
+{
+  "Type": "CanvasPanel",
+  "Name": "Panel_Arrow",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanel'",
+  "Outer": {
+    "ObjectName": "WidgetTree'UMG_MiniMap_Pointer_C:WidgetTree'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.91"
+  },
+  "Properties": {
+    "Slots": [
+      {
+        "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Arrow.CanvasPanelSlot_0'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.11"
+      }
+    ],
+    "Slot": {
+      "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track.CanvasPanelSlot_1'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.15"
+    },
+    "bIsVariable": true
+  }
+}
+========== Panel_Select ==========
+{
+  "Type": "CanvasPanel",
+  "Name": "Panel_Select",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanel'",
+  "Outer": {
+    "ObjectName": "WidgetTree'UMG_MiniMap_Pointer_C:WidgetTree'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.91"
+  },
+  "Properties": {
+    "Slots": [
+      {
+        "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Select.CanvasPanelSlot_0'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.12"
+      },
+      {
+        "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Select.CanvasPanelSlot_1'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.13"
+      }
+    ],
+    "Slot": {
+      "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.CanvasPanel_34.CanvasPanelSlot_3'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.9"
+    },
+    "Visibility": "ESlateVisibility::Collapsed"
+  }
+}
+========== Panel_Track ==========
+{
+  "Type": "CanvasPanel",
+  "Name": "Panel_Track",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanel'",
+  "Outer": {
+    "ObjectName": "WidgetTree'UMG_MiniMap_Pointer_C:WidgetTree'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.91"
+  },
+  "Properties": {
+    "Slots": [
+      {
+        "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track.CanvasPanelSlot_0'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.14"
+      },
+      {
+        "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track.CanvasPanelSlot_2'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.16"
+      },
+      {
+        "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track.CanvasPanelSlot_3'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.17"
+      },
+      {
+        "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track.CanvasPanelSlot_5'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.18"
+      },
+      {
+        "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track.CanvasPanelSlot_1'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.15"
+      }
+    ],
+    "Slot": {
+      "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.CanvasPanel_34.CanvasPanelSlot_2'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.8"
+    },
+    "bIsVariable": true,
+    "Visibility": "ESlateVisibility::HitTestInvisible"
+  }
+}
+========== Pointer ==========
+{
+  "Type": "CanvasPanel",
+  "Name": "Pointer",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanel'",
+  "Outer": {
+    "ObjectName": "WidgetTree'UMG_MiniMap_Pointer_C:WidgetTree'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.91"
+  },
+  "Properties": {
+    "Slots": [
+      {
+        "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Pointer.CanvasPanelSlot_2'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.20"
+      },
+      {
+        "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Pointer.CanvasPanelSlot_1'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.19"
+      }
+    ],
+    "Slot": {
+      "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.CanvasPanel_34.CanvasPanelSlot_4'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.10"
+    },
+    "bIsVariable": true
+  }
+}
+========== Img_Select ==========
+{
+  "Type": "Image",
+  "Name": "Img_Select",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'Image'",
+  "Outer": {
+    "ObjectName": "WidgetTree'UMG_MiniMap_Pointer_C:WidgetTree'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.91"
+  },
+  "Properties": {
+    "Brush": {
+      "ImageType": "ESlateBrushImageType::FullColor",
+      "ImageSize": {
+        "X": 140.0,
+        "Y": 140.0
+      },
+      "ResourceObject": {
+        "ObjectName": "Texture2D'bg_map_choose_01'",
+        "ObjectPath": "/Game/UI/Common/Atlas/Icon/BigMap/bg_map_choose_01.0"
+      }
+    },
+    "Slot": {
+      "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Select.CanvasPanelSlot_0'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.12"
+    }
+  }
+}
+========== Img_Select_1 ==========
+{
+  "Type": "Image",
+  "Name": "Img_Select_1",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'Image'",
+  "Outer": {
+    "ObjectName": "WidgetTree'UMG_MiniMap_Pointer_C:WidgetTree'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.91"
+  },
+  "Properties": {
+    "Brush": {
+      "ImageType": "ESlateBrushImageType::FullColor",
+      "ImageSize": {
+        "X": 125.0,
+        "Y": 125.0
+      },
+      "ResourceObject": {
+        "ObjectName": "Texture2D'bg_map_choose_02'",
+        "ObjectPath": "/Game/UI/Common/Atlas/Icon/BigMap/bg_map_choose_02.0"
+      }
+    },
+    "Slot": {
+      "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Select.CanvasPanelSlot_1'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.13"
+    }
+  }
+}
+========== Img_Track ==========
+{
+  "Type": "Image",
+  "Name": "Img_Track",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'Image'",
+  "Outer": {
+    "ObjectName": "WidgetTree'UMG_MiniMap_Pointer_C:WidgetTree'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.91"
+  },
+  "Properties": {
+    "Brush": {
+      "ImageType": "ESlateBrushImageType::FullColor",
+      "ImageSize": {
+        "X": 150.0,
+        "Y": 150.0
+      },
+      "ResourceObject": {
+        "ObjectName": "Texture2D'bg_map_prompt_01'",
+        "ObjectPath": "/Game/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_01.0"
+      }
+    },
+    "Slot": {
+      "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track.CanvasPanelSlot_0'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.14"
+    },
+    "Visibility": "ESlateVisibility::Collapsed"
+  }
+}
+========== Img_Track_1 ==========
+{
+  "Type": "Image",
+  "Name": "Img_Track_1",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'Image'",
+  "Outer": {
+    "ObjectName": "WidgetTree'UMG_MiniMap_Pointer_C:WidgetTree'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.91"
+  },
+  "Properties": {
+    "Brush": {
+      "ImageType": "ESlateBrushImageType::FullColor",
+      "ImageSize": {
+        "X": 90.0,
+        "Y": 90.0
+      },
+      "TintColor": {
+        "SpecifiedColor": {
+          "R": 0.822786,
+          "G": 0.651406,
+          "B": 0.219526,
+          "A": 1.0,
+          "Hex": "EAD381"
+        }
+      },
+      "ResourceObject": {
+        "ObjectName": "MaterialInstanceConstant'MI_UIFX_Ring_28'",
+        "ObjectPath": "/Game/UI/VX/VX_Common/MaterialInstance/Ring/MI_UIFX_Ring_28.0"
+      }
+    },
+    "Slot": {
+      "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track.CanvasPanelSlot_2'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.16"
+    },
+    "RenderOpacity": 0.0
+  }
+}
+========== Img_Track_2 ==========
+{
+  "Type": "Image",
+  "Name": "Img_Track_2",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'Image'",
+  "Outer": {
+    "ObjectName": "WidgetTree'UMG_MiniMap_Pointer_C:WidgetTree'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.91"
+  },
+  "Properties": {
+    "Brush": {
+      "ImageType": "ESlateBrushImageType::FullColor",
+      "ImageSize": {
+        "X": 110.0,
+        "Y": 110.0
+      },
+      "ResourceObject": {
+        "ObjectName": "Texture2D'bg_map_prompt_04'",
+        "ObjectPath": "/Game/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_04.0"
+      }
+    },
+    "Slot": {
+      "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track.CanvasPanelSlot_3'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.17"
+    }
+  }
+}
+========== Img_Track_3 ==========
+{
+  "Type": "Image",
+  "Name": "Img_Track_3",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'Image'",
+  "Outer": {
+    "ObjectName": "WidgetTree'UMG_MiniMap_Pointer_C:WidgetTree'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.91"
+  },
+  "Properties": {
+    "Brush": {
+      "ImageType": "ESlateBrushImageType::FullColor",
+      "ImageSize": {
+        "X": 90.0,
+        "Y": 90.0
+      },
+      "TintColor": {
+        "SpecifiedColor": {
+          "R": 0.822786,
+          "G": 0.651406,
+          "B": 0.219526,
+          "A": 1.0,
+          "Hex": "EAD381"
+        }
+      },
+      "ResourceObject": {
+        "ObjectName": "MaterialInstanceConstant'MI_UIFX_Ring_28'",
+        "ObjectPath": "/Game/UI/VX/VX_Common/MaterialInstance/Ring/MI_UIFX_Ring_28.0"
+      }
+    },
+    "Slot": {
+      "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track.CanvasPanelSlot_5'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.18"
+    },
+    "RenderOpacity": 0.0
+  }
+}
+========== Img_Track_Arrow ==========
+{
+  "Type": "Image",
+  "Name": "Img_Track_Arrow",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'Image'",
+  "Outer": {
+    "ObjectName": "WidgetTree'UMG_MiniMap_Pointer_C:WidgetTree'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.91"
+  },
+  "Properties": {
+    "Brush": {
+      "ImageType": "ESlateBrushImageType::FullColor",
+      "ImageSize": {
+        "X": 18.75,
+        "Y": 12.5
+      },
+      "ResourceObject": {
+        "ObjectName": "Texture2D'bg_map_prompt_06'",
+        "ObjectPath": "/Game/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_06.0"
+      }
+    },
+    "Slot": {
+      "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Arrow.CanvasPanelSlot_0'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.11"
+    }
+  }
+}
+========== point ==========
+{
+  "Type": "Image",
+  "Name": "point",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'Image'",
+  "Outer": {
+    "ObjectName": "WidgetTree'UMG_MiniMap_Pointer_C:WidgetTree'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.91"
+  },
+  "Properties": {
+    "Brush": {
+      "ImageType": "ESlateBrushImageType::FullColor",
+      "ImageSize": {
+        "X": 66.0,
+        "Y": 78.0
+      },
+      "ResourceObject": {
+        "ObjectName": "Texture2D'img_map_zhizhen'",
+        "ObjectPath": "/Game/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhizhen.0"
+      }
+    },
+    "Slot": {
+      "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Pointer.CanvasPanelSlot_1'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.19"
+    }
+  }
+}
+========== Radius ==========
+{
+  "Type": "Image",
+  "Name": "Radius",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'Image'",
+  "Outer": {
+    "ObjectName": "WidgetTree'UMG_MiniMap_Pointer_C:WidgetTree'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.91"
+  },
+  "Properties": {
+    "Brush": {
+      "ImageType": "ESlateBrushImageType::FullColor",
+      "ImageSize": {
+        "X": 125.0,
+        "Y": 125.0
+      },
+      "ResourceObject": {
+        "ObjectName": "Texture2D'img_map_zhishi'",
+        "ObjectPath": "/Game/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhishi.0"
+      }
+    },
+    "Slot": {
+      "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.view.CanvasPanelSlot_0'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.21"
+    },
+    "Visibility": "ESlateVisibility::Collapsed"
+  }
+}
+========== UMG_MiniMap_Pointer_C ==========
+{
+  "Type": "WidgetBlueprintGeneratedClass",
+  "Name": "UMG_MiniMap_Pointer_C",
+  "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'WidgetBlueprintGeneratedClass'",
+  "Package": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer",
+  "Properties": {
+    "WidgetTree": {
+      "ObjectName": "WidgetTree'UMG_MiniMap_Pointer_C:WidgetTree'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.91"
+    },
+    "Extensions": [
+      {
+        "ObjectName": "UserWidgetParsedDataExtension'UMG_MiniMap_Pointer_C:UserWidgetParsedDataExtension_0'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.85"
+      },
+      {
+        "ObjectName": "WidgetAudioPlayerDataExtension'UMG_MiniMap_Pointer_C:WidgetAudioPlayerDataExtension_0'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.89"
+      },
+      {
+        "ObjectName": "WidgetAnimationPlayerDataExtension'UMG_MiniMap_Pointer_C:WidgetAnimationPlayerDataExtension_0'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.88"
+      },
+      {
+        "ObjectName": "UINavigationGeneratedClassExtension'UMG_MiniMap_Pointer_C:UINavigationGeneratedClassExtension_0'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.83"
+      }
+    ],
+    "Animations": [
+      {
+        "ObjectName": "WidgetAnimation'UMG_MiniMap_Pointer_C:Map_Click_INST'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.86"
+      },
+      {
+        "ObjectName": "WidgetAnimation'UMG_MiniMap_Pointer_C:Map_Loop_INST'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.87"
+      }
+    ],
+    "SuperStruct": {
+      "ObjectName": "Class'SPUserWidgetBase'",
+      "ObjectPath": "/Script/SPGameFramework"
+    },
+    "ChildProperties": [
+      {
+        "Type": "ObjectProperty",
+        "Name": "Map_Loop",
+        "Flags": "RF_Public | RF_LoadCompleted",
+        "ElementSize": 8,
+        "PropertyFlags": "BlueprintVisible | BlueprintReadOnly | Transient | RepSkip",
+        "PropertyClass": {
+          "ObjectName": "Class'WidgetAnimation'",
+          "ObjectPath": "/Script/UMG"
+        }
+      },
+      {
+        "Type": "ObjectProperty",
+        "Name": "Map_Click",
+        "Flags": "RF_Public | RF_LoadCompleted",
+        "ElementSize": 8,
+        "PropertyFlags": "BlueprintVisible | BlueprintReadOnly | Transient | RepSkip",
+        "PropertyClass": {
+          "ObjectName": "Class'WidgetAnimation'",
+          "ObjectPath": "/Script/UMG"
+        }
+      },
+      {
+        "Type": "ObjectProperty",
+        "Name": "Button_Track",
+        "Flags": "RF_Public | RF_LoadCompleted",
+        "ElementSize": 8,
+        "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+        "PropertyClass": {
+          "ObjectName": "Class'Button'",
+          "ObjectPath": "/Script/UMG"
+        }
+      },
+      {
+        "Type": "ObjectProperty",
+        "Name": "Img_Select",
+        "Flags": "RF_Public | RF_LoadCompleted",
+        "ElementSize": 8,
+        "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+        "PropertyClass": {
+          "ObjectName": "Class'Image'",
+          "ObjectPath": "/Script/UMG"
+        }
+      },
+      {
+        "Type": "ObjectProperty",
+        "Name": "Img_Select_1",
+        "Flags": "RF_Public | RF_LoadCompleted",
+        "ElementSize": 8,
+        "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+        "PropertyClass": {
+          "ObjectName": "Class'Image'",
+          "ObjectPath": "/Script/UMG"
+        }
+      },
+      {
+        "Type": "ObjectProperty",
+        "Name": "Img_Track",
+        "Flags": "RF_Public | RF_LoadCompleted",
+        "ElementSize": 8,
+        "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+        "PropertyClass": {
+          "ObjectName": "Class'Image'",
+          "ObjectPath": "/Script/UMG"
+        }
+      },
+      {
+        "Type": "ObjectProperty",
+        "Name": "Img_Track_1",
+        "Flags": "RF_Public | RF_LoadCompleted",
+        "ElementSize": 8,
+        "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+        "PropertyClass": {
+          "ObjectName": "Class'Image'",
+          "ObjectPath": "/Script/UMG"
+        }
+      },
+      {
+        "Type": "ObjectProperty",
+        "Name": "Img_Track_2",
+        "Flags": "RF_Public | RF_LoadCompleted",
+        "ElementSize": 8,
+        "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+        "PropertyClass": {
+          "ObjectName": "Class'Image'",
+          "ObjectPath": "/Script/UMG"
+        }
+      },
+      {
+        "Type": "ObjectProperty",
+        "Name": "Img_Track_3",
+        "Flags": "RF_Public | RF_LoadCompleted",
+        "ElementSize": 8,
+        "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+        "PropertyClass": {
+          "ObjectName": "Class'Image'",
+          "ObjectPath": "/Script/UMG"
+        }
+      },
+      {
+        "Type": "ObjectProperty",
+        "Name": "Img_Track_Arrow",
+        "Flags": "RF_Public | RF_LoadCompleted",
+        "ElementSize": 8,
+        "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+        "PropertyClass": {
+          "ObjectName": "Class'Image'",
+          "ObjectPath": "/Script/UMG"
+        }
+      },
+      {
+        "Type": "ObjectProperty",
+        "Name": "Panel_Arrow",
+        "Flags": "RF_Public | RF_LoadCompleted",
+        "ElementSize": 8,
+        "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+        "PropertyClass": {
+          "ObjectName": "Class'CanvasPanel'",
+          "ObjectPath": "/Script/UMG"
+        }
+      },
+      {
+        "Type": "ObjectProperty",
+        "Name": "Panel_Track",
+        "Flags": "RF_Public | LoadCompleted",
+        "ElementSize": 8,
+        "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+        "PropertyClass": {
+          "ObjectName": "Class'CanvasPanel'",
+          "ObjectPath": "/Script/UMG"
+        }
+      },
+      {
+        "Type": "ObjectProperty",
+        "Name": "point",
+        "Flags": "RF_Public | LoadCompleted",
+        "ElementSize": 8,
+        "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+        "PropertyClass": {
+          "ObjectName": "Class'Image'",
+          "ObjectPath": "/Script/UMG"
+        }
+      },
+      {
+        "Type": "ObjectProperty",
+        "Name": "Pointer",
+        "Flags": "RF_Public | LoadCompleted",
+        "ElementSize": 8,
+        "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+        "PropertyClass": {
+          "ObjectName": "Class'CanvasPanel'",
+          "ObjectPath": "/Script/UMG"
+        }
+      },
+      {
+        "Type": "ObjectProperty",
+        "Name": "Radius",
+        "Flags": "RF_Public | LoadCompleted",
+        "ElementSize": 8,
+        "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+        "PropertyClass": {
+          "ObjectName": "Class'Image'",
+          "ObjectPath": "/Script/UMG"
+        }
+      },
+      {
+        "Type": "ObjectProperty",
+        "Name": "view",
+        "Flags": "RF_Public | LoadCompleted",
+        "ElementSize": 8,
+        "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+        "PropertyClass": {
+          "ObjectName": "Class'CanvasPanel'",
+          "ObjectPath": "/Script/UMG"
+        }
+      }
+    ],
+    "ClassFlags": "CLASS_ReplicationDataIsSetUp | CLASS_EditInlineNew | CLASS_CompiledFromBlueprint | CLASS_DefaultToInstanced | CLASS_HasInstancedReference",
+    "ClassWithin": {
+      "ObjectName": "Class'Object'",
+      "ObjectPath": "/Script/CoreUObject"
+    },
+    "ClassConfigName": "Engine",
+    "bCooked": true,
+    "ClassDefaultObject": {
+      "ObjectName": "UMG_MiniMap_Pointer_C'Default__UMG_MiniMap_Pointer_C'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.84"
+    },
+    "EditorTags": {
+      "BlueprintType": "BPTYPE_Normal"
+    }
+  },
+  "ClassFlags": "CLASS_ReplicationDataIsSetUp | CLASS_EditInlineNew | CLASS_CompiledFromBlueprint | CLASS_DefaultToInstanced | CLASS_HasInstancedReference",
+  "ClassWithin": {
+    "ObjectName": "Class'Object'",
+    "ObjectPath": "/Script/CoreUObject"
+  },
+  "ClassConfigName": "Engine",
+  "bCooked": true,
+  "ClassDefaultObject": {
+    "ObjectName": "UMG_MiniMap_Pointer_C'Default__UMG_MiniMap_Pointer_C'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.84"
+  },
+  "EditorTags": {
+    "BlueprintType": "BPTYPE_Normal"
+  }
+}
+========== Default__UMG_MiniMap_Pointer_C ==========
+{
+  "Type": "UMG_MiniMap_Pointer_C",
+  "Name": "Default__UMG_MiniMap_Pointer_C",
+  "Flags": "RF_Public | RF_ClassDefaultObject | RF_ArchetypeObject | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "WidgetBlueprintGeneratedClass'/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C'",
+  "Package": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer",
+  "Properties": {
+    "bHasScriptImplementedTick": false,
+    "bHasScriptImplementedPaint": false
+  }
+}
+========== Map_Loop ==========
+{
+  "Type": "MovieScene",
+  "Name": "Map_Loop",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'MovieScene'",
+  "Outer": {
+    "ObjectName": "WidgetAnimation'UMG_MiniMap_Pointer_C:Map_Loop_INST'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.87"
+  },
+  "Properties": {
+    "Possessables": [
+      {
+        "Tags": [],
+        "DynamicBinding": {
+          "Function": null,
+          "ResolveParamsProperty": {
+            "Path": [],
+            "ResolvedOwner": null
+          }
+        },
+        "Guid": "000B9760-4EFF4B47-B55C9FA3-D4B1C57B",
+        "Name": "Img_Track_1",
+        "ParentGuid": "00000000-00000000-00000000-00000000",
+        "SpawnableObjectBindingID": {
+          "Guid": "00000000-00000000-00000000-00000000",
+          "SequenceID": 0,
+          "ResolveParentIndex": -1
+        }
+      },
+      {
+        "Tags": [],
+        "DynamicBinding": {
+          "Function": null,
+          "ResolveParamsProperty": {
+            "Path": [],
+            "ResolvedOwner": null
+          }
+        },
+        "Guid": "1DF91348-4CA42C9A-24A46EB5-4AE276C7",
+        "Name": "Img_Track_3",
+        "ParentGuid": "00000000-00000000-00000000-00000000",
+        "SpawnableObjectBindingID": {
+          "Guid": "00000000-00000000-00000000-00000000",
+          "SequenceID": 0,
+          "ResolveParentIndex": -1
+        }
+      },
+      {
+        "Tags": [],
+        "DynamicBinding": {
+          "Function": null,
+          "ResolveParamsProperty": {
+            "Path": [],
+            "ResolvedOwner": null
+          }
+        },
+        "Guid": "A4DA5B1C-40206ECA-5D6F87A6-466A7282",
+        "Name": "Img_Track_2",
+        "ParentGuid": "00000000-00000000-00000000-00000000",
+        "SpawnableObjectBindingID": {
+          "Guid": "00000000-00000000-00000000-00000000",
+          "SequenceID": 0,
+          "ResolveParentIndex": -1
+        }
+      }
+    ],
+    "ObjectBindings": [
+      {
+        "ObjectGuid": "000B9760-4EFF4B47-B55C9FA3-D4B1C57B",
+        "BindingName": "Img_Track_1",
+        "Tracks": [
+          {
+            "ObjectName": "MovieSceneFloatTrack'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_1'",
+            "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.77"
+          },
+          {
+            "ObjectName": "MovieScene2DTransformTrack'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieScene2DTransformTrack_1'",
+            "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.41"
+          },
+          {
+            "ObjectName": "MovieSceneWidgetMaterialTrack'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneWidgetMaterialTrack_1'",
+            "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.82"
+          }
+        ]
+      },
+      {
+        "Tags": [],
+        "DynamicBinding": {
+          "Function": null,
+          "ResolveParamsProperty": {
+            "Path": [],
+            "ResolvedOwner": null
+          }
+        },
+        "ObjectGuid": "1DF91348-4CA42C9A-24A46EB5-4AE276C7",
+        "BindingName": "Img_Track_3",
+        "Tracks": [
+          {
+            "ObjectName": "MovieSceneFloatTrack'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_2'",
+            "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.78"
+          },
+          {
+            "ObjectName": "MovieScene2DTransformTrack'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieScene2DTransformTrack_2'",
+            "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.42"
+          },
+          {
+            "ObjectName": "MovieSceneWidgetMaterialTrack'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneWidgetMaterialTrack_0'",
+            "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.81"
+          }
+        ]
+      },
+      {
+        "Tags": [],
+        "DynamicBinding": {
+          "Function": null,
+          "ResolveParamsProperty": {
+            "Path": [],
+            "ResolvedOwner": null
+          }
+        },
+        "ObjectGuid": "A4DA5B1C-40206ECA-5D6F87A6-466A7282",
+        "BindingName": "Img_Track_2",
+        "Tracks": [
+          {
+            "ObjectName": "MovieScene2DTransformTrack'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieScene2DTransformTrack_0'",
+            "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.40"
+          },
+          {
+            "ObjectName": "MovieSceneFloatTrack'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_0'",
+            "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.76"
+          }
+        ]
+      }
+    ],
+    "PlaybackRange": {
+      "Value": {
+        "LowerBound": {
+          "Type": 1,
+          "Value": {
+            "Value": 0
+          }
+        },
+        "UpperBound": {
+          "Type": 0,
+          "Value": {
+            "Value": 120000
+          }
+        }
+      }
+    },
+    "DisplayRate": {
+      "Numerator": 60
+    },
+    "Signature": "C06C3B47-468719DB-B7EAF39A-C1275757"
+  }
+}

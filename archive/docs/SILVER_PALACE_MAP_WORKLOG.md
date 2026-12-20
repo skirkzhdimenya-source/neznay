@@ -1982,3 +1982,26 @@ Inspect the generated report and the two PNGs. If both exact packages resolve to
 - Inspect the existing JSON for `Panel_Arrow`, `Panel_Select`, `Panel_Track`, `Pointer`, `Img_Select`, `Img_Select_1`, `Img_Track`, `Img_Track_1`, `Img_Track_2`, `Img_Track_3`, `Img_Track_Arrow`, `point`, `Radius`, and `WidgetTree`.
 - These files expose the brush's `ResourceObject`/material, draw type, brush size, visibility, and layer nesting. Reuse them rather than running the full 18-source Blueprint/JSON export again.
 - Only if those JSONs show a missing referenced texture/material should a new package export be prepared, restricted to those exact references. Do not edit the HUD until the notch is accounted for.
+
+## 62. User-supplied BigMap 2K Pointer object JSON inspected — 2026-12-20
+
+### Raw source preservation
+- The user's complete pasted JSON/object dump is saved verbatim at [archive/reports/probes/SilverPalace_BigMap_2K_Pointer_Widget_JSON_Trace_20261220.txt](../reports/probes/SilverPalace_BigMap_2K_Pointer_Widget_JSON_Trace_20261220.txt).
+- It contains WidgetTree, Panel_Arrow, Panel_Select, Panel_Track, Pointer, all relevant Image objects, the generated class, its default object, and the Map_Loop sequence.
+
+### Confirmed 2K widget relationships and brush resources
+- WidgetTree root is CanvasPanel_34. Panel_Track is a child of CanvasPanel_34 (slot_2) and is HitTestInvisible by default. Panel_Arrow is a child of Panel_Track (slot_1), with a single child slot holding Img_Track_Arrow.
+- Img_Track_Arrow has a plain FullColor brush referencing Texture2D bg_map_prompt_06 at 18.75 × 12.5. No material is specified on that brush in this JSON.
+- Panel_Track contains several other image widgets: Img_Track references bg_map_prompt_01 at 150 × 150 and is Collapsed; Img_Track_1 and Img_Track_3 both reference MI_UIFX_Ring_28 at 90 × 90 with tint #EAD381 and RenderOpacity 0.0; Img_Track_2 references bg_map_prompt_04 at 110 × 110 and has no explicit Collapsed/Hidden visibility in the supplied object JSON.
+- This makes bg_map_prompt_04 a concrete extra candidate to inspect, but its contribution to the notched arrow silhouette is NOT established. We need the slot offsets/ZOrder and the rendered texture itself before assigning that role.
+- Panel_Select is Collapsed by default. Its children are Img_Select → bg_map_choose_01 (140 × 140) and Img_Select_1 → bg_map_choose_02 (125 × 125); neither is the ring asset the user identified in the separate offscreen pointer visual check.
+- The separate Pointer canvas holds point → img_map_zhizhen (66 × 78) and a Radius layer referencing img_map_zhishi (125 × 125, Collapsed). These belong to the separate player/point layer, not automatically to Panel_Track's edge arrow.
+- The Map_Loop animation's possession list and tracks target Img_Track_1, Img_Track_3, and Img_Track_2. It does not bind Img_Track_Arrow in the supplied sequence. Do not infer this animation creates the arrow notch.
+
+### Corrected asset interpretation
+- The user confirms Img_BigMap_Select_1.png matches the in-game ring. The 2K JSON supplied here instead maps Img_Select_1 to bg_map_choose_02; the earlier regular MiniMap variant's Img_Track_Arrow_1 mapping must not be used to identify BigMap's ring layer.
+- The user reports that bg_map_prompt_06.png is a plain triangle and does not match the in-game notched triangle. The 2K widget JSON still points Img_Track_Arrow to that resource, so the mismatch remains unresolved. It may involve another layer/resource, per-slot geometry/clipping, or a variant/cooked presentation difference; no one explanation is confirmed yet.
+
+### Next narrow evidence request
+- Reuse the already exported 2K CanvasPanelSlot JSON objects for Panel_Track slots 0, 1, 2, 3, 5 and Panel_Arrow slot 0. Read their ZOrder, offsets, anchors, alignment and size to recover exact overlap order/position.
+- Export only the referenced bg_map_prompt_04 Texture2D from its actual mounted source and compare it visually with the user's observed notched arrow. Do not re-export the broad widget set, rerun the previous 18-source scan, or modify the HUD until the notch is explained.
