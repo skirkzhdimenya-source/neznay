@@ -1,0 +1,297 @@
+Last login: Sun Dec 20 15:14:38 on ttys001
+
+denisrazuvaev@MacBook-Pro ~ % >....                                             
+
+    echo "GITHUB_ARCHIVE_STATUS=$GITHUB_ARCHIVE_STATUS"
+
+  fi
+
+fi
+
+PROBE_EXIT_STATUS="$(awk -F= '/^PROBE_EXIT_STATUS=/{v=$2} END{if(v=="") print "NOT_RUN"; else print v}' "$TERMINAL")"
+
+echo "FINAL_PROBE_EXIT_STATUS=$PROBE_EXIT_STATUS"
+
+echo "FINAL_GITHUB_ARCHIVE_STATUS=$GITHUB_ARCHIVE_STATUS"
+
+echo "REPORT_PATH=$REPORT"
+
+echo "TERMINAL_PATH=$TERMINAL"
+
+echo "TERMINAL_SHA256_FINAL=$(shasum -a 256 "$TERMINAL" | awk '{print $1}')"
+
+if [ "$RUNNER_EXIT_STATUS" -ne 0 ]; then
+
+  exit "$RUNNER_EXIT_STATUS"
+
+fi
+
+if [ "$GITHUB_ARCHIVE_STATUS" != "SUCCESS" ]; then
+
+  exit 90
+
+fi
+
+exit 0
+
+BASH
+
+REPORT_LOCAL_STATUS=VERIFIED
+
+REPORT_SHA256=9ef9db2a532bc3357d66f33b32dd9d2e90194c689207f80c84fea8eb8280bdc5
+
+TERMINAL_PATH=/tmp/SilverPalace_FProperty_Link_Order_Owner_Heads_Terminal_20261220_141446_18731.txt
+
+TERMINAL_SHA256=edd6bb03e5361603866ce940efc6f53f2eb3ae940c29cda239d2117ed49a83c9
+
+SOURCE_HASHES=VERIFIED
+
+COMPILE_STATUS=0
+
+CP21_FLATTENED_OWNER_SEQUENCE_SELF_TEST=PASS
+
+CP21_NULL_TERMINATED_LINK_WALK_SELF_TEST=PASS
+
+CP21_CYCLE_LINK_WALK_SELF_TEST=PASS
+
+CP20_ANCESTOR_CLASSIFIER_SELF_TEST=PASS
+
+CP20_DESCENDANT_CLASSIFIER_SELF_TEST=PASS
+
+CP20_COMMON_ANCESTOR_CLASSIFIER_SELF_TEST=PASS
+
+CP20_SEPARATE_ROOT_CLASSIFIER_SELF_TEST=PASS
+
+CP20_SAME_OWNER_CLASSIFIER_SELF_TEST=PASS
+
+CP20_GRAPH_CYCLE_HELPER_SELF_TEST=PASS
+
+CP19_EXTENSION_DECODER_SELF_TEST=PASS
+
+CP19_OWNER_TAG_SELF_TEST=PASS
+
+CP19_LINK_GRAPH_CYCLE_SELF_TEST=PASS
+
+PROPERTY_COMMON_EXTENSION_DECODE_SELF_TEST=PASS
+
+PER_CLASS_HISTOGRAM_ACCUMULATOR_SELF_TEST=PASS
+
+OWNER_LOW_BIT_TAG_SELF_TEST=PASS
+
+OWNER_POINTER_NORMALIZATION_SELF_TEST=PASS
+
+FNAME_NARROW_DECODER_SELF_TEST=PASS
+
+FNAME_WIDE_DECODER_SELF_TEST=PASS
+
+BASECHAIN_POINTER_NORMALIZATION_SELF_TEST=PASS
+
+CHILDPROPERTIES_OFFSET_CONSTANTS_SELF_TEST=PASS
+
+SELF_TEST=PASS
+
+POINTER_NORMALIZATION=PASS
+
+USTRUCT_CATEGORY_CLASSIFICATION=PASS
+
+SUPERSTRUCT_ROOT_CHAIN_GRAPH=PASS
+
+SUPERSTRUCT_CYCLE_DETECTION=PASS
+
+REFLECTION_DATASET_HELPER_SELF_TEST=PASS
+
+CP14_SELF_TEST=PASS
+
+CP15_SELF_TEST=PASS
+
+CP18_SELF_TEST=PASS
+
+CP19_SELF_TEST=PASS
+
+CP20_SELF_TEST=PASS
+
+CP21_SELF_TEST=PASS
+
+SELF_TEST_EXIT_STATUS=0
+
+SILVER PALACE FPROPERTY LINK ORDER / OWNER HEAD DISCOVERY — CP21
+
+===============================================================
+
+Audits ChildProperties ordering, four candidate link relations, raw +0x38 bit correlation,
+
+and owner-object qword references to known FFields.
+
+Owner-object qword hits are candidates only; allocation extents are not independently validated, so the scan may include adjacent bytes.
+
+Reuses the existing core and committed UObject registry; read-only only.
+
+No Unreal member names or CPF bit meanings are promoted by this probe.
+
+Core=/Users/denisrazuvaev/sp.multikey.core
+
+CoreBytes=11733532672
+
+DatasetBytes=61276873
+
+DatasetSHA256=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
+
+UCLASSSelected=8576
+
+USCRIPTSTRUCTSelected=8956
+
+UFUNCTIONSelected=23141
+
+MachCPUType=0x100000C
+
+CoreSegmentCount=9736
+
+ComputedSlide=0x4D0000
+
+RuntimeArrayAddress=0x10DA05EB8
+
+NameCurrentBlock=174
+
+NameCurrentCursor=0x9348
+
+InitializedNameBlocks=175
+
+KNOWN_FNAME_CONTROLS=2/2
+
+SOURCE UObject / FUObjectItem RECIPROCAL VALIDATION
+
+VerifiedUCLASS=8576/8576
+
+VerifiedUSCRIPTSTRUCT=8956/8956
+
+VerifiedUFUNCTION=23141/23141
+
+TotalVerified=40673
+
+SOURCE OBJECT / FUObjectItem VERIFICATION
+
+HEAD_STATUS={'HEAD_FILE_BACKED': 32780, 'HEAD_NULL': 7891, 'HEAD_UNMAPPED': 2}
+
+UNIQUE_HEADS category=UCLASS count=5455 source_refs=5455
+
+UNIQUE_HEADS category=USCRIPTSTRUCT count=7392 source_refs=7392
+
+UNIQUE_HEADS category=UFUNCTION count=19880 source_refs=19933
+
+CHAIN_COUNTS={'UNIQUE_HEADS_VISITED': 32727, 'FIELD_NODES_READ': 132274, 'CHAINS_NULL_TERMINATED': 32726, 'UOBJECT_FALSE_HEAD_SKIPPED': 1}
+
+UNIQUE_CHILDPROPERTY_FFIELDS=132274
+
+FIELDCLASS_DESCRIPTORS_READ=31
+
+FNAME_ENTRIES_DECODED=52349
+
+CHILDPROPERTIES ORDER RECONSTRUCTION
+
+OWNERS_WITH_FIELDS=32726
+
+FIELD_SEQUENCE_NODES=132274
+
+SEQUENCE_DIAGNOSTICS={}
+
+OWNER_LINEAGE_STATUS={'ROOT': 32726}
+
+PER-SLOT LINK TYPE / ORDER / RAW FLAG BIT AUDIT
+
+PROBE_STATUS=FAILED
+
+FPropertyLayoutValidated=NO
+
+REASON=TypeError: 'int' object is not subscriptable
+
+TRACEBACK:
+
+Traceback (most recent call last):
+
+  File "/tmp/ffield_property_link_order_and_owner_heads_probe.py", line 439, in <module>
+
+    run()
+
+    ~~~^^
+
+  File "/tmp/ffield_property_link_order_and_owner_heads_probe.py", line 372, in run
+
+    audit_link_order(objects, fields, owner_sequences, lineage_cache)
+
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/tmp/ffield_property_link_order_and_owner_heads_probe.py", line 144, in audit_link_order
+
+    source_classes[offset][source_class]["TOTAL"] += 1
+
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+
+TypeError: 'int' object is not subscriptable
+
+CoreAccess=read-only
+
+CoreModified=NO
+
+NewCoreCapture=NO
+
+ProcessAttached=NO
+
+LiveMemoryRead=NO
+
+GameMemoryWritten=NO
+
+IDAChanged=NO
+
+REPORT_PATH=/tmp/SilverPalace_FProperty_Link_Order_Owner_Heads_20261220_141446_18731.txt
+
+PROBE_EXIT_STATUS=1
+
+REPORT_PATH=/tmp/SilverPalace_FProperty_Link_Order_Owner_Heads_20261220_141446_18731.txt
+
+REPORT_BYTES=2742
+
+REPORT_SHA256=9ef9db2a532bc3357d66f33b32dd9d2e90194c689207f80c84fea8eb8280bdc5
+
+REPORT_LOCAL_READBACK=VERIFIED
+
+RUNNER_EXIT_STATUS=1
+
+GITHUB_UPLOADED_PATH=archive/reports/probes/SilverPalace_FProperty_Link_Order_Owner_Heads_20261220_141446_18731.txt
+
+GITHUB_BLOB_SHA=e78423d6db8590ec9fa999bddecd082049fd29d6
+
+GITHUB_COMMIT_SHA=a0f9f292a72ee8cb7dda78cc2b7f33df292a1f9f
+
+GITHUB_READBACK=VERIFIED
+
+GITHUB_UPLOADED_PATH=archive/reports/probes/SilverPalace_FProperty_Link_Order_Owner_Heads_Terminal_20261220_141446_18731.txt
+
+GITHUB_BLOB_SHA=19df318f04b56d4189bb9031c00547b98804ddb7
+
+GITHUB_COMMIT_SHA=7af0726a204456bb2024c30ba71f0f788d74afc7
+
+GITHUB_READBACK=VERIFIED
+
+REPORT_READBACK=VERIFIED
+
+TERMINAL_READBACK=VERIFIED
+
+J_TXT_UNCHANGED=YES
+
+ROOT_LAYOUT_VALID=YES
+
+TREE_TRUNCATED=false
+
+GITHUB_ARCHIVE_STATUS=SUCCESS
+
+FINAL_PROBE_EXIT_STATUS=1
+
+FINAL_GITHUB_ARCHIVE_STATUS=SUCCESS
+
+REPORT_PATH=/tmp/SilverPalace_FProperty_Link_Order_Owner_Heads_20261220_141446_18731.txt
+
+TERMINAL_PATH=/tmp/SilverPalace_FProperty_Link_Order_Owner_Heads_Terminal_20261220_141446_18731.txt
+
+TERMINAL_SHA256_FINAL=5cfe942f2873db8ee2f64e73b674001aa6e5f050f2555b7e35a46aed479d355a
+
+denisrazuvaev@MacBook-Pro ~ %
