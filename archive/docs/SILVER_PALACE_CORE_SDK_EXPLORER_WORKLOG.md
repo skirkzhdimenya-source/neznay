@@ -1736,3 +1736,13 @@ All offsets below are absolute offsets from the UObject address and remain evide
   - `ffield_childproperties_candidate_probe.py`
 - Run `python3 -m py_compile`, then `python3 .../ffield_childproperties_candidate_probe.py --self-test`, then the actual probe using the existing core and gzip.
 - Preserve the complete report under `archive/reports/probes/` and push it to main using the already-working automatic Git workflow. The report must distinguish successful read/scan execution from semantic field-layout validation.
+
+
+### CP13 source review correction (before execution)
+
+- The probe was read back after a static source review.
+- Latest source follow-up commit: `2b1a67a355e6bd62393e2e40631dd5f1cf848e76`.
+- Latest source blob SHA: `6a6c7861df0815a320167fac29830f18447e0199`.
+- The supplemental ClassWithin histogram now emits the complete distinct-name/type distributions, not only top entries.
+- Linked-chain sampling now avoids treating duplicate head pointers owned by a different source object as that source's first FField node.
+- This is a source-only correction; it has not been run or user-side py_compile/self-tested. Use immutable revision `2b1a67a355e6bd62393e2e40631dd5f1cf848e76` for the next run.
