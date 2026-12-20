@@ -1,0 +1,29 @@
+Last login: Sun Dec 20 03:49:34 on ttys000
+
+denisrazuvaev@MacBook-Pro \~ % set -euo pipefail
+
+cd \~/SilverPalaceMapInventory/chest_probe
+
+curl -fL "[https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/tools/map_asset_inventory/chest_probe/MapUIParameterAssetTrace.cs](https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/tools/map_asset_inventory/chest_probe/MapUIParameterAssetTrace.cs)" -o MapUIParameterAssetTrace.cs
+
+OUT="$HOME/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_slots_only_20261220"
+
+dotnet run -v:q --project MapUIParameterAssetTrace.csproj -- /tmp/SilverPalace_AES_Key_All342.txt "$OUT" --bigmap-pointer-slots-only
+
+open "$OUT" 
+
+ % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+
+           Dload  Upload   Total   Spent    Left  Speed
+
+100 26104  100 26104    0     0   332k      0 --:--:-- --:--:-- --:--:--  335k
+
+  /Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/MapUIParameterAssetT/Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/**MapUIParameterAssetTrace.cs**(164,68): **error** **CS7036**: Отсутствует аргумент, соответствующий требуемому параметру "key" из "JToken.Value<T>(object)".
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/**MapUIParameterAssetTrace.cs**(165,81): **error** **CS7036**: Отсутствует аргумент, соответствующий требуемому параметру "key" из "JToken.Value<T>(object)".
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/**MapUIParameterAssetTrace.cs**(166,83): **error** **CS7036**: Отсутствует аргумент, соответствующий требуемому параметру "key" из "JToken.Value<T>(object)".
+
+The build failed. Fix the build errors and run again.
+
+[Процесс завершен]
