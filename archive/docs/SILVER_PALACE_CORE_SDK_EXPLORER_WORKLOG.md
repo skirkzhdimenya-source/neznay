@@ -2892,3 +2892,60 @@ The first two names reflect the CP25-confirmed lookup/iterator roles. The remain
 - Static IDA only. The explicit IDB mutation surface is limited to 10 function names and evidence comments. No code bytes, type info, structures, app binary, process memory, live memory or game memory are modified. `FPropertyLayoutValidated=NO` is retained.
 - Source readback was compared across the immutable raw URL and Git file API; local `py_compile` remains outstanding.
 - Next: download the exact immutable source, verify Git blob `5fe2b06143a6af06f83cbaedab3f160232060f02`, run `python3 -m py_compile`, then use IDA **File → Script file…** on `/tmp/ffield_registration_diagnostic_ida_probe.py`. After the result arrives, persist the full report under `archive/reports/ida/`, validate exact changed IDB names/comments, then update only those entries in the cumulative rename registry and Issue #1.
+
+
+## CP26 user result reviewed — nine IDA name/comment updates verified; binary identity recorded (2026-12-20)
+
+### Preserved user result
+
+- User pasted the complete CP26 console report in chat. Preserved at `archive/reports/ida/SilverPalace_Reflection_Registration_Diagnostic_IDA_Chat_Transcript_20261220.txt`.
+- This is explicitly a normalized `Chat_Transcript` of the user-pasted text, not claimed to be byte-identical to the local IDA report file. The report path was read back from current `main`; Git blob `edcd77fcfcd2f1bd58e9c309d3009d05e01994a9`; 18,271 characters.
+
+### CP26 applied IDA delta
+
+- Image base check passed at `0x100000000`.
+- Script requested 10 incremental name/comment changes. Nine were renamed and their final name/comment checks reported `verified=True`; counters: RENAMED=9, ALREADY_CORRECT=0, SKIP_NON_GENERIC_EXISTING_NAME=1, SKIP_NOT_FUNCTION=0, NAME_COLLISION_OR_ERROR=0, COMMENT_ERRORS=0, VERIFIED=9.
+- Successfully applied and verified:
+  - `0x1036244BC` → `UStruct_FindFFieldByName` (promoted from `HYP_UStruct_FindFieldByName`).
+  - `0x1036795AC` → `UStruct_InitFieldIterator`.
+  - `0x1012D9708` → `FProperty_RegisterTypeDescriptor`.
+  - `0x10139C710` → `FArrayProperty_RegisterTypeDescriptor`.
+  - `0x10139C768` → `FObjectPropertyBase_RegisterTypeDescriptor`.
+  - `0x10132AE30` → `FFieldPathProperty_RegisterTypeDescriptor`.
+  - `0x10137B0E8` → `FArrayProperty_CreateRegistrationDescriptor`.
+  - `0x101382050` → `FObjectPropertyBase_CreateRegistrationDescriptor`.
+  - `0x1012DB9E4` → `FFieldPathProperty_CreateRegistrationDescriptor`.
+- `0x1012D6800` was deliberately not renamed: its existing name `j_FProperty_RegisterTypeDescriptor` was non-generic, so the guard preserved it instead of replacing it with `FProperty_RegisterTypeDescriptor_Thunk`. Do not add a different manifest name for this EA unless a separate explicit correction is justified and approved. This preserved name is an existing analyst/IDA state, not a CP26 failure.
+- No rename collisions, missing functions or comment errors. User report states no byte patches, type/structure changes, process attach, live-memory read, game-memory write, app-binary change, or core capture/modification. `FPropertyLayoutValidated=NO` remains.
+
+### Cumulative rename recovery manifest updated
+
+- Updated `archive/source/tools/map_asset_inventory/chest_probe/ida_function_rename_manifest.json` from 107 to 116 entries by appending only the nine applied-and-verified CP26 delta names. The intentionally skipped `0x1012D6800` was not added.
+- Manifest readback blob: `de21e0c09de7aa87d9ac9ebb94170f4c5c5051ea`; 116 JSON entries. Its `last_update` metadata records the CP26 immutable source commit/blob, Chat_Transcript path/type, nine verified entries, skipped pre-existing name, executable SHA-256 and Mach-O UUID.
+- CP26 source: `archive/source/tools/core_sdk_explorer/ffield_registration_diagnostic_ida_probe.py`; immutable commit `ee83323d98f79aedf697c55ae018a8784cc5f209`; source blob `5fe2b06143a6af06f83cbaedab3f160232060f02`.
+
+### IDA input binary identity
+
+CP26 now provides a stable identity for the executable currently loaded in IDA:
+- File size: 223,521,760 bytes.
+- SHA-256: `978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b`.
+- Mach-O LC_UUID: `149022EB-5FDB-350F-8818-F8AB7AE9DAA0` (`CPU_TYPE_0x100000C`, ARM64).
+- Bundle ID: `com.elementagames.silverpalace.apple`; short version `1001.0.1`; bundle version `1`.
+- This identifies the IDA input precisely. It still does not by itself establish a match to the historical core dump dataset described as internal build 1.0.0.31 or to later 1.0.0.33. Do not equate the builds without independently matching the relevant binary identity.
+
+### FField::AddCppProperty source-record consumer
+
+- `sub_1012DA2A8` is a 3-instruction function:
+  - `ADRL X0, byte_10D5240C0`
+  - `ADRL X1, off_10B62EC78` (the `FField::AddCppProperty` record)
+  - tail branch `B sub_101071CF0`
+- Hex-Rays gives `return sub_101071CF0(&byte_10D5240C0, &off_10B62EC78);`.
+- The target `sub_101071CF0` is the next function to inspect; CP26 did not decompile it. This wrapper's direct-caller enumeration returned zero. Its address also appears as a function pointer in multiple data records, so the absence of direct code callers does not mean the wrapper is unused.
+- The record neighborhood is consistent with diagnostic/source-location metadata: `FField::AddCppProperty`, `./Runtime/CoreUObject/Private/UObject/Field.cpp`, a packed-looking qword `0x10000021F`, an adjacent state pointer, and nearby `FieldPath.cpp` source/error strings (including “Serialized null owner for property” and “Failed to resolve property owner from Path”). This is still a structural interpretation, not a proven C++ record schema or vtable.
+- Do not rename `sub_1012DA2A8` or `sub_101071CF0` until the callee and record consumers are traced.
+
+### Next step
+
+1. Inspect `sub_101071CF0` at `0x101071CF0`, its direct callers/callees and data usage around `byte_10D5240C0`. Determine whether it is an assertion/log/source-location helper and decode the record fields from how the callee reads them. Use a narrow IDA probe, not another broad scan.
+2. Keep the existing `j_FProperty_RegisterTypeDescriptor` name at `0x1012D6800` unchanged unless direct evidence and explicit correction warrant a rename.
+3. Keep all other owner-head/FProperty-link candidates unpromoted and `FPropertyLayoutValidated=NO`. Preserve the exact CP26 executable SHA/UUID as IDA image identity, but the IDA/core build relationship remains unresolved.
