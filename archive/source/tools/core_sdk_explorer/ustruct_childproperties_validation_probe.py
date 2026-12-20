@@ -213,10 +213,31 @@ def verify_registry_items(space, groups, chunks):
     if sum(verified.values()) != expected:
         fail("Source UObject / FUObjectItem reciprocal validation incomplete")
 
+def expected_super_chain(space, objects, start_va):
+    chain = [start_va]
+    visited = {start_va}
+    current = start_va
+    complete = False
+    for _ in range(MAX_BASECHAIN_ENTRIES):
+        raw, rr = read_exact(space, current + UStruct_SUPER_OFFSET, 8)
+        if raw is None:
+            return chain, False, "READ_" + rr.status
+        parent = struct.unpack("<Q", raw)[0]
+        if not parent:
+            complete = True
+            return chain, complete, "NULL_ROOT"
+        if parent in visited:
+            return chain, False, "CYCLE"
+        if parent not in objects:
+            return chain, False, "PARENT_NOT_IN_REGISTRY"
+        visited.add(parent)
+        chain.append(parent)
+        current = parent
+    return chain, False, "DEPTH_LIMIT"
+
 def validate_basechain(space, objects, groups):
     summaries = collections.defaultdict(collections.Counter)
     examples = collections.defaultdict(list)
-    source_mismatches = collections.Counter()
     seen_total = 0
 
     for category in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION"):
@@ -270,31 +291,42 @@ def validate_basechain(space, objects, groups):
                 resolved.append(target)
 
             self_is_last = bool(entries) and entries[-1] == node["va"] + UStruct_BASECHAIN_OFFSET
+            super_chain, super_complete, super_status = expected_super_chain(space, objects, node["va"])
+            expected_entries = [address + UStruct_BASECHAIN_OFFSET for address in reversed(super_chain)]
+            exact_super_sequence = super_complete and entries == expected_entries
+
             summaries[category]["BASECHAIN_ARRAY_READ_OK"] += 1
             summaries[category]["BASECHAIN_ENTRIES_TOTAL"] += entry_count
             summaries[category]["BASECHAIN_ALL_POINTERS_RESOLVE"] += int(all_match)
             summaries[category]["BASECHAIN_LAST_IS_SELF"] += int(self_is_last)
+            summaries[category]["BASECHAIN_SUPER_CHAIN_COMPLETE"] += int(super_complete)
+            summaries[category]["BASECHAIN_SUPER_SEQUENCE_MATCH"] += int(exact_super_sequence)
+            summaries[category]["BASECHAIN_SUPER_STATUS_" + super_status] += 1
 
             names = [target["name"] if target else "<UNRESOLVED>" for target in resolved]
-            if all_match and self_is_last:
+            if all_match and self_is_last and exact_super_sequence:
                 summaries[category]["BASECHAIN_SEQUENCE_VALID"] += 1
             else:
                 summaries[category]["BASECHAIN_SEQUENCE_PARTIAL"] += 1
 
             if len(examples[category]) < 12:
                 examples[category].append((node, count_minus_one, entries, names, super_pointer,
-                                           children_pointer, child_properties_pointer))
+                                           children_pointer, child_properties_pointer,
+                                           expected_entries, super_status, exact_super_sequence))
 
             seen_total += 1
 
     REPORT.extend(["", "FSTRUCTBASECHAIN +0x30 VALIDATION"])
     for category in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION"):
         REPORT.append(f"BASECHAIN category={category} {dict(summaries[category])}")
-        for node, count_minus_one, entries, names, super_pointer, children_pointer, child_properties_pointer in examples[category]:
+        for (node, count_minus_one, entries, names, super_pointer, children_pointer,
+             child_properties_pointer, expected_entries, super_status, exact_super_sequence) in examples[category]:
             REPORT.append(
                 f"  BASECHAIN_EXAMPLE category={category} owner={node['name']!r} "
                 f"owner_va=0x{node['va']:X} count_minus_one={count_minus_one} "
                 f"entries={[hex(x) for x in entries]!r} chain_names={names!r} "
+                f"expected_super_entries={[hex(x) for x in expected_entries]!r} "
+                f"super_sequence_match={int(exact_super_sequence)} super_status={super_status} "
                 f"super=0x{super_pointer:X} children=0x{children_pointer:X} "
                 f"child_properties=0x{child_properties_pointer:X}"
             )
@@ -337,6 +369,7 @@ def scan_child_properties(space, objects, groups, blocks, current_block, current
     fieldclass_name_counts = collections.defaultdict(collections.Counter)
     layout_counts = collections.defaultdict(collections.Counter)
 
+    sample_emitted = collections.Counter()
     for category in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION"):
         for node, head in candidate_records[category]:
             raw, rr = read_exact(space, head, 0x40)
@@ -391,13 +424,8 @@ def scan_child_properties(space, objects, groups, blocks, current_block, current
                 if len(fieldclass_samples[category]) < MAX_EXAMPLES_PER_CATEGORY:
                     fieldclass_samples[category].append((node, head, class_private))
 
-            if len(sample_heads[category]) <= MAX_EXAMPLES_PER_CATEGORY:
-                pass
-
-            if len(fieldclass_samples[category]) < 0:
-                pass
-
-            if len(candidate_records[category]) <= MAX_EXAMPLES_PER_CATEGORY:
+            if sample_emitted[category] < MAX_EXAMPLES_PER_CATEGORY:
+                sample_emitted[category] += 1
                 REPORT.append(
                     f"FIELD_SAMPLE category={category} source={node['name']!r} "
                     f"source_va=0x{node['va']:X} head=0x{head:X} "
