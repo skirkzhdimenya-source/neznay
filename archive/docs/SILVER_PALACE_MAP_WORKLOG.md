@@ -3173,3 +3173,11 @@ Apply the crop transform only to the exact selected PNG (verify its SHA-256 at i
 - Updated HUD_README chooser guidance to identify the exact hash-verified image required for marker projection.
 - No coordinate, reader, marker, or window behavior changed.
 - Repository rules reread: blob 2bf0485c6621b366467ceae364cfc983cc10a20c. Worklog reread before this mutation: blob 7e024185fe7b20726ed11d1defd0d4db1f0f96d6.
+
+## 104. Pin the one-command launcher to the calibrated HUD source — 2026-12-20
+
+- Updated archive/source/hud/run_live_map_hud.sh from its old fixed source revision 7befd1c6d7b1d6de90f4fd64b279e4434d4ada6c to dc57fa752b6967c2afe87bb7c85eb13371efa47c, which contains the verified crop projection and SHA-256 gate.
+- Added launcher content guards for the (2048,2048) crop origin, 0.75 scale, exact selected PNG SHA-256, and off-subset status.
+- Added the CryptoKit framework to the launcher compile command so it matches the updated HUD source.
+- The launcher script itself is fetched from main by the documented one-command invocation; its internal SOURCE_REV intentionally points to the immediately preceding immutable commit so its downloaded source set is reproducible.
+- Repository rules reread: blob 2bf0485c6621b366467ceae364cfc983cc10a20c. Worklog reread before this mutation: blob 3a514ad3bfcfd3f5ab4f88806f71989df3cd431e.

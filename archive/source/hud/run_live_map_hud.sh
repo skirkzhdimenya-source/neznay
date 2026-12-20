@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-SOURCE_REV="7befd1c6d7b1d6de90f4fd64b279e4434d4ada6c"
+SOURCE_REV="dc57fa752b6967c2afe87bb7c85eb13371efa47c"
 RAW="https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/$SOURCE_REV/archive/source"
 DIR="$HOME/SilverPalaceHUD"
 JSON="/tmp/sp_live_position.json"
@@ -69,7 +69,12 @@ if ! /usr/bin/grep -Fq 'transform.translateX(by: center.x, yBy: center.y)' Silve
    ! /usr/bin/grep -Fq 'footer.bottomAnchor.constraint(equalTo: effect.bottomAnchor, constant: -10)' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'panel.minSize = NSSize(width: 360, height: 200)' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'panel.contentMinSize = NSSize(width: 360, height: 160)' SilverPalaceHUD.swift ||
-   ! /usr/bin/grep -Fq 'panel.setContentSize(NSSize(width: contentWidth, height: mapHeight + 55))' SilverPalaceHUD.swift; then
+   ! /usr/bin/grep -Fq 'panel.setContentSize(NSSize(width: contentWidth, height: mapHeight + 55))' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'mapCropOriginX = 2048.0' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'mapCropOriginY = 2048.0' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'mapCropScale = 0.75' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'calibratedMapImageSHA256 = "e1a55dafbb53ed7bb2fc146335f23ab8009c69307464a24d56d10e4caed8f14d"' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'PLAYER OUTSIDE SELECTED MAP' SilverPalaceHUD.swift; then
     echo "ERROR: downloaded HUD source failed its version/content checks."
     exit 1
 fi
@@ -81,7 +86,7 @@ fi
 
 
 echo "Building HUD..."
-swiftc -swift-version 5 -O -framework Cocoa -framework ImageIO -framework UniformTypeIdentifiers SilverPalaceHUD.swift -o SilverPalaceHUD
+swiftc -swift-version 5 -O -framework Cocoa -framework ImageIO -framework UniformTypeIdentifiers -framework CryptoKit SilverPalaceHUD.swift -o SilverPalaceHUD
 
 echo "Building read-only position reader..."
 clang -O2 -Wall sp_live_position_reader.c -o sp_live_position_reader
