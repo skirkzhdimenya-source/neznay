@@ -1179,3 +1179,39 @@ The immediate objective is now to produce a first verifiable list of actual Silv
 - The script marks `UOBJECT_NAME_CLASS_SAMPLE_STATUS=VALIDATED_SAMPLE` only when all four known control-object names match exactly and at least 80% of non-NULL sample indices produce decoded object + class names with reciprocal class registration.
 - Current execution status: **COMMITTED / SYNTAX-CHECKED IN AUTHORING ENVIRONMENT / NOT YET RUN AGAINST THE USER'S CORE**.
 - After the user supplies the report, preserve it raw under `archive/reports/probes/`, inspect decode failures and block coverage, then proceed to a bounded larger extraction. Do not resume +0x68 field archaeology unless it becomes necessary to resolve an actual decoding failure.
+
+
+## CP4 — UObject name + class sample executed successfully (2026-12-20)
+
+### User-pasted execution result
+
+- User ran `uobject_name_class_sample_probe.py` from immutable source commit `ae15179a1fab3d1be5fda0ba34206d1e31220d2c` against the existing `/Users/denisrazuvaev/sp.multikey.core`.
+- Report output was pasted directly into chat. A compact, explicitly labelled excerpt is stored at `archive/reports/probes/SilverPalace_UObject_Name_Class_Sample_Probe_20261220_CHAT_EXCERPT.txt`. It is not a byte-identical copy of a separately uploaded local report; the long per-index sequence was not fully duplicated into the archive. An earlier attempted assistant transcription was removed because it contained transcription errors and must not be used as evidence.
+- Core identity in the pasted report: 11,733,532,672 bytes; Mach-O MH_CORE ARM64; 9,736 segments; embedded image slide 0x4D0000; runtime array address 0x10DA05EB8.
+- UObject array header exactly matched the previously validated snapshot: Objects=0x78B3777B0, PreAllocatedObjects=0, MaxElements=1,048,576, NumElements=379,591, MaxChunks=16, NumChunks=6. All six active chunks were FILE_BACKED; slots 6..15 NULL.
+- FName allocator state exactly matched: NameRegistry=0x10D6BDE00, allocator=0x10D6BDEC0, CurrentBlock=174, CurrentByteCursor=0x9348, 175 initialized unique block pointers, eight look-ahead slots NULL.
+- Both known-name checks passed:
+  - 373074 / 0x0005B152 → `SPMapStatus`.
+  - 1711570 / 0x001A1DD2 → `Default__SPMapStatus`.
+
+### Sample result
+
+- 196 distinct indices tested: 32 evenly spaced per each of the six active chunks plus four control objects.
+- 195 reciprocal-valid UObjects; one NULL item at index 228318; no InternalIndex mismatch reported.
+- 195 object names decoded and 195 ClassPrivate class names decoded.
+- 195/195 class objects passed reciprocal registry validation.
+- 127 unique object-name IDs / 127 unique decoded object names.
+- 74 unique class-name IDs / 74 unique decoded class names.
+- All four known control objects passed exact name verification.
+- Reader counters: 1,047 requests, 1,047 successes, zero failures, 22,554 bytes returned.
+- Final status: `UOBJECT_NAME_CLASS_SAMPLE_STATUS=VALIDATED_SAMPLE`.
+- Core remained read-only; no new capture, process attach, live-memory read, game write or IDA change.
+- The output deliberately preserves the second FName word raw. Do not infer its semantics or synthesize numeric suffixes. The currently emitted object/class names are base FNameEntry strings.
+
+### Interpretation / next direction
+
+- First actual UObject → decoded base name → ClassPrivate UObject → decoded class base-name relationships are now demonstrated across all six object chunks in this snapshot.
+- The registry and name resolvers have enough positive coverage to move from sparse sampling to a bounded complete streaming enumeration of all 379,591 object indices. This is the next goal; no more adjacent-field archaeology is needed for it.
+- The full exporter must stream JSONL (preferably gzip-compressed) to disk rather than accumulate records in RAM or print hundreds of thousands of lines. It should emit a row for every registry index, including NULL/error status, preserve raw FName word 1, validate each UObject InternalIndex and each ClassPrivate pointer against the registry, cache name-entry decodes and repeated class headers, and maintain per-chunk/error counters.
+- Before treating the complete dataset as successful, inspect the distribution of NULL slots, unreadable objects, invalid class pointers, FName decode failures and registry reciprocity. A complete walk must never silently discard failed indices.
+- Current status: **SAMPLE VALIDATED; FULL REGISTRY EXPORT NOT YET IMPLEMENTED OR RUN.**
