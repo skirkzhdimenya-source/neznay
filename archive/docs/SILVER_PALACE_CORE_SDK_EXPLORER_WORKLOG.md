@@ -3013,11 +3013,47 @@ CP26 now provides a stable identity for the executable currently loaded in IDA:
 
 - Raw report: `archive/reports/probes/SilverPalace_Reflection_Catalog_Preliminary_Report_20261220_163507_65540.txt`; 2,820 bytes; SHA-256 `8986c45a251e9fbc4f4915c5ea67b7654a75865d92fd7343bacc532443ecb4f2`; Git blob `1d25bf9f5f04c065ecd34211957a04c73b33a5f9`; report readback VERIFIED.
 - Full terminal log: `archive/reports/probes/SilverPalace_Reflection_Catalog_Preliminary_Terminal_20261220_163507_65540.txt`; 7,020 bytes; SHA-256 `0baeeb457ba4e76289eb66c0307fefba389c1aeb61b95b74032a404e40544a09`; Git blob `fc1012651b67466dd918715f5b8d27a69744234e`; terminal readback VERIFIED.
-- Preliminary dataset path on main: `archive/data/SilverPalace_Reflection_Catalog_Preliminary_20261220_163507_65540.jsonl.gz`; Git blob `3927ee3cd3fc3c4f0accf5996a09cba5c186b027`. GitHub readback via the Terminal raw-content path failed with `transform: short source buffer`, so the user's wrapper reported `EXPORT_READBACK=FAILED` and archive status PARTIAL. A subsequent GitHub file fetch confirms the path and blob exist on `main` and returns the complete Base64 content. This proves remote presence, but local-vs-remote exact byte identity is still pending a comparison of `git hash-object "$EXPORT"` with the remote Git blob SHA. Do not re-upload before that comparison.
+- Preliminary dataset path on main: archive/data/SilverPalace_Reflection_Catalog_Preliminary_20261220_163507_65540.jsonl.gz; Git blob 3927ee3cd3fc3c4f0accf5996a09cba5c186b027. The subsequent local check reported DATASET_BYTE_IDENTITY=VERIFIED: local git hash-object, remote Git blob and expected blob all matched. Local SHA-256 remained 8332ff10758b1c3a93f940389e88b7fcebc51918059d6186e0c3ed36286d769e; gzip -t passed. No re-upload was needed.
 - User-reported repository checks passed after the archive commits: root entries exactly `archive` and `j.txt`; `j.txt` blob unchanged at `373cef88ca2876c342b2a778cafdeff4b2d68986`; recursive tree `truncated=false`. Report commit `68d61c1ad570ad8fb03909f9dbd2f7c599803546`; dataset commit `20d2d6cae779dbdbb10261502dd4ce1a0c0eece7`; terminal commit `94a713e902f1de6df477e5b9fa5ac2a69fa65471`.
 
-### Next step
+### Next step (initial follow-up completed; see CP27 gap diagnostic below)
 
-1. Compare the local compressed export's Git blob SHA with the remote blob `3927ee3cd3fc3c4f0accf5996a09cba5c186b027`; if equal, the dataset upload is byte-identical and no re-upload is needed.
-2. Run a small offline JSONL diagnostic on the existing local gzip to print the three affected type records and their last included FField + raw Next target. This must not reread the core or rerun CP27.
-3. Classify each target using direct record evidence; if they are valid nested/shared references, correct the exporter graph model and produce an incremental catalog revision. Do not change `FPropertyLayoutValidated=NO`.
+1. Local/remote dataset identity comparison — **COMPLETE**: exact Git blob match, SHA-256 and gzip integrity verified.
+2. Three-row diagnostic against the existing catalog — **COMPLETE**: all three rows are Default__-named objects with concrete object class names that satisfy the broad endswith("Class") fallback. The ChildProperties slot was read on these false-positive source objects; no FField nodes were traversed.
+3. Do not attempt to repair these three Next chains. Audit all catalog type rows' object_class metadata before choosing the full corrected type population; then update the exporter filter and its expected counts. No core reread is needed for that audit.
+
+
+## CP27 gap diagnostic reviewed — false-positive UCLASS selection identified (2026-12-20)
+
+### Preserved user diagnostic and exact dataset identity
+
+- The user ran the CP27 local-gzip diagnostic without rereading the core or rerunning the export.
+- Diagnostic report: archive/reports/probes/SilverPalace_CP27_Gap_Diagnostic_20261220_164936_70439.txt; Git blob 7ca40893fe47243e610b244f368209a71b9af1ef; ARCHIVE_READBACK=VERIFIED.
+- Full Terminal log: archive/reports/probes/SilverPalace_CP27_Gap_Diagnostic_Terminal_20261220_164936_70439.txt; Git blob 935069625da8ee8c982aa473dc9b4854df7fb4a3; ARCHIVE_READBACK=VERIFIED.
+- The preliminary gzip local Git blob, remote Git blob and expected blob all equal 3927ee3cd3fc3c4f0accf5996a09cba5c186b027; local SHA-256 is 8332ff10758b1c3a93f940389e88b7fcebc51918059d6186e0c3ed36286d769e; DATASET_BYTE_IDENTITY=VERIFIED, GZIP_TEST_STATUS=0. The 172,947-row local JSONL readback and original 40,673 type / 132,274 FField counts were confirmed.
+
+### Three diagnostic records
+
+All three TARGET_NOT_IN_EXPORTED_FIELD_SET cases had zero traversed fields and Default__ object names:
+
+| Registry index | Object name | object_class name from diagnostic | Address | Raw ChildProperties read |
+|---:|---|---|---|---|
+| 44,070 | Default__BlackboardKeyType_Class | BlackboardKeyType_Class | 0x791908FD0 | 0x38 |
+| 44,117 | Default__BTDecorator_IsBBEntryOfClass | BTDecorator_IsBBEntryOfClass | 0x791924010 | 0xFF03000000000000 |
+| 44,190 | Default__EnvQueryGenerator_ActorsOfClass | EnvQueryGenerator_ActorsOfClass | 0x788A1AC10 | 0x78CE62C10 |
+
+The Default__ naming is consistent with class-default objects, but the diagnostic did not independently verify each UClass ClassDefaultObject pointer. Record them as Default__-named object instances; do not promote the CDO relationship beyond that evidence.
+
+### Source-level root cause
+
+- CP27 exports groups returned by CP10 uobject_reflection_relationship_validation_probe.py through CP14/CP15/CP19.
+- CP10's classify_source(class_type) currently returns UCLASS when class_type is in UCLASS_TYPES or when (class_type or "").endswith("Class").
+- In this registry, class_type is the concrete class name of the UObject being classified. The fallback therefore also catches ordinary instances of gameplay classes whose names end in Class, including all three Default__ rows above. Their class_type values are not in the explicit UCLASS_TYPES metaclass set.
+- CP27 then reads raw offset +0x50 as UStruct.ChildProperties on those non-UStruct source objects. The resulting values are not validated FField heads. Because each head is outside the exported FField-address set, walk_field_chain returns TARGET_NOT_IN_EXPORTED_FIELD_SET with FIELD_COUNT=0.
+- Thus these three anomalies are false-positive source-object classification, not evidence of a broken, shared, nested or corrupted FField Next chain. Do not alter the FField layout/chain parser to accommodate them. The diagnostic only establishes these three cases; an audit of every exported type row is still needed before claiming there are no other false-positive selections.
+
+### Status and corrected next step
+
+- The original CP27 run correctly reported PROBE_STATUS=PARTIAL for its selected input population, but its three partial rows are now explained as invalid UCLASS selections. The catalog is not yet a clean complete SDK inventory.
+- Keep FPropertyLayoutValidated=NO. No scalar/link candidates are promoted. No extra core reads, new capture, process attachment, live-memory access, game write or IDA mutation occurred during this diagnostic.
+- Next: use the already exported gzip JSONL only to audit all 40,673 reflected_type rows and their object_class metadata. Count and list every UCLASS candidate whose class object is not in the valid UClass metaclass family; check the corresponding owners among the 132,274 FField rows. Then correct CP27's source-object filter and revised expected counts. Prefer a catalog transformation from the byte-verified gzip where possible; reread the core only if the existing raw export cannot support the corrected output.
