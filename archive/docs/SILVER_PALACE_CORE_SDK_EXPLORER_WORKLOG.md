@@ -455,7 +455,7 @@ Next: user runs this source together with `core_address_space_probe.py` from tha
 
 ### Current CP2 confidence update
 - `NameRegistry=0x10D6BDE00` already-runtime/core VA: **high confidence**.
-- Allocator-like structure at `0x10D6BDEC0`, leading lock-sized word, two uint32 fields, and pointer table at `+0x10): **strongly supported**.
+- Allocator-like structure at `0x10D6BDEC0`, leading lock-sized word, two uint32 fields, and pointer table at allocator `+0x10` (registry `+0xD0`): **strongly supported**.
 - `CurrentBlock=174`: **strongly supported / operationally confirmed for this snapshot** by all 175 valid pointer slots 0..174 plus eight NULL look-ahead slots.
 - `CurrentByteCursor=0x9348`: **strongly supported / operationally confirmed for this snapshot** by exact sequential walk of 660 entries to the stored boundary.
 - Narrow FNameEntry header/payload/alignment: **strongly validated on the tested samples and all 660 active-block entries**.
