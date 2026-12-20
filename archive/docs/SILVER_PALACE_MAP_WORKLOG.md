@@ -1873,3 +1873,23 @@ Run the updated script from the immutable commit URL in chat. The script should 
 ### Safety and IDA status
 - This Lua probe did not access IDA, attach to the game, inspect live memory, patch instructions, or modify the executable.
 - No IDA names or comments were changed. Reuse the already verified native names and existing IDB state.
+
+
+## 57. BigMap embedded Pointer widget and click behavior confirmed — 2026-12-20
+
+### Exact BigMap-to-widget linkage
+- The existing Blueprint table trace contains package `/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap`. Its `Pointer` export is explicitly typed `UMG_MiniMap_Pointer_C` (the `Pointer` field/widget instance), so BigMap embeds this exact reusable pointer widget class.
+- The already archived `SilverPalace_MiniMap_Offscreen_Indicator_Blueprint_Trace_20261219.md` records this class's hierarchy: `Panel_Arrow` is inside `Panel_Track`; `Img_Track_Arrow` uses `bg_map_prompt_06` (18.75 × 12.5), and `Img_Track_Arrow_1` uses `Img_BigMap_Select_1` (152 × 152).
+- Combining that class linkage with the BigMap Lua branch in section 56 establishes that BigMap's rotated `Panel_Track` carries the nested arrow artwork with it. These are not merely unrelated MiniMap-only assets; they belong to the exact child class instantiated by BigMap.
+
+### Click behavior confirmed in the same BigMap Lua module
+- `OnInitialize` registers `self.WidgetBP.Pointer.Button_Track.OnClicked` to `self.PointerOnClick`; it also binds `BigMapSys.PlayerClickEvent` to the same callback.
+- `PointerOnClick` calls `FocusPlayerIndoorFloor()`, clears `self.OverlapList`, and calls `MapTileMgr:MoveToCenterPos(RolePosition.X, RolePosition.Y, ViewSize, ViewPos, true)`. The visible off-screen button is therefore an interactive recenter action, not decorative artwork.
+
+### Rotation and animation boundary
+- The regular player-position marker is `Pointer.Pointer`, rotated independently to `RoleRotator.Yaw + 90`.
+- The off-screen edge widget is positioned at `OffsetX, OffsetY`; its `Panel_Track` is rotated to `TargetAngle - 90`. The two rotations must not be conflated.
+- The pointer class export lists `Track_In`/`Track_Out` (0.25 s) and `Map_Loop` (2 s) animations, but the inspected BigMap `UpdatePointer` body directly sets visibility and rotation and does not invoke those animations. Do not add their timing to the HUD as confirmed BigMap behavior without tracing an actual playback trigger.
+
+### Next step
+- Export and visually verify only the two actual source textures `bg_map_prompt_06` and `Img_BigMap_Select_1` from the existing local asset data, then stage them in the current HUD. Do not rerun the broad map export, re-export the Blueprint ZIP, or touch the already extracted Lua module.
