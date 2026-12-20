@@ -2834,3 +2834,26 @@ With Silver Palace open in PlayCover, run the one-command launcher documented in
 - Stop calling the historical pre-edge source a working version. The next diagnosis must compare the complete input/output path and historical known-good observations, not merely confirm that the C reader file hash stayed unchanged.
 - In particular, separately validate (1) live reader XYZ freshness and process identity, (2) map/world constants and coordinate convention, (3) image identity/orientation/crop, (4) Swift's mapping to the image rect, and (5) which exact local HUD/reader binaries the launcher replaced or reused.
 - Do not change projection constants or reader offsets without new evidence. First inspect available historical user runtime reports and the exact Swift/launcher diffs.
+
+
+## 93. Root cause not yet isolated; restored source still assumes unverified image extent — 2026-12-20
+
+### Source comparison
+- Historical first map-marker source from commit `09466e922b015fb7cbb7951d1976f8a6f1100a56` has the same hardcoded `MapImageOriginSize=10240×8192`, `MapCenter=(95852.1902,75424.9497)`, `PixelSizeRate=39.0625`, and the same linear map-origin formula as restored source blob `fc43728c75c43c17727bf1044ee57a604ebe4d57`.
+- The restored source therefore restores a historical implementation snapshot; it does not independently restore/verify the old map-image calibration or runtime input state.
+- The source maps normalized atlas coordinates directly over the currently selected CGImage. It reports the image dimensions and compares only aspect ratio against 10240:8192; equal aspect ratio cannot establish full geographic extent, crop, translation, or orientation. The unresolved tile-grid discrepancy recorded in §20 remains relevant.
+
+### Reader/launcher lifecycle review
+- C reader remains byte-for-byte unchanged at blob `f07eea9392ed73dfcc9f6ea7f48e6e878a60f4d7`.
+- `start_reader_root.sh` reuses a saved reader session when the reader PID/start identity/command line match and JSON contains `status=ok`. This reuse path does not compare the saved target game PID against the currently discovered `SilverPalaceClient` PID, and does not parse the JSON `pid` / freshness before returning “already active”. This is a concrete lifecycle validation gap, not yet proof that the current wrong marker is caused by a stale/wrong game process.
+- `run_live_map_hud.sh` does not enforce a singleton HUD process. An orphaned previous HUD could coexist with a newly launched HUD; no evidence currently confirms that this happened on the user's Mac.
+
+### Corrections and validation boundary
+- Updated `archive/docs/HUD_README.md` to state that the restored pre-edge source is not a validated working build and the user's latest test still reports incorrect position. New README blob: `2c6f1c11b4757b9887ff54d9be119c738265f3e4` before the worklog update, with corrected content read back in commit `b176286ceca2c97b95f079d77c602068da3ac8bd`.
+- Current source blobs inspected: Swift `fc43728c75c43c17727bf1044ee57a604ebe4d57`, launcher `fa40ec3419e3d0d6c0701c5657566bfb5ff6fdac`.
+- No production Swift or C reader changes were made. No target-Mac build/run, live JSON sample, current process list, selected-image path/dimensions screenshot, or visual alignment measurement is available. Root cause remains unconfirmed.
+
+### Next step — one read-only synchronized capture
+- Collect current `/tmp/sp_live_position.json`, all `SilverPalaceClient` / `sp_live_position_reader` / `SilverPalaceHUD` PIDs and command lines, and local Swift/HUD/reader hashes in one read-only command.
+- Capture the HUD screenshot at the same time so its displayed raw X/Y/Z, selected image filename/pixel dimensions, marker position, and zoom/pan state can be compared with the JSON sample.
+- Classify first: wrong PID/raw XYZ or stale session => fix reader lifecycle only; correct/current raw XYZ but wrong marker => calibrate image extent/origin/axis against the actual selected PNG. Do not edit projection constants, reader offsets, or marker geometry before this split is established.
