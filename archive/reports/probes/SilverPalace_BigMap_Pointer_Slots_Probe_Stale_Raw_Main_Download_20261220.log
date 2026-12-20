@@ -1,0 +1,49 @@
+Last login: Sun Dec 20 03:50:53 ttys000
+
+denisrazuvaev@MacBook-Pro \~ % >....                                            
+
+curl -fL '[https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/tools/map_asset_inventory/chest_probe/MapUIParameterAssetTrace.cs](https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/tools/map_asset_inventory/chest_probe/MapUIParameterAssetTrace.cs)' -o MapUIParameterAssetTrace.cs
+
+sed -n '164,166p' MapUIParameterAssetTrace.cs
+
+if grep -nF '?.Value\<string>()' MapUIParameterAssetTrace.cs; then
+
+    echo "ОШИБКА: скачан старый исходник"
+
+    exit 1
+
+fi
+
+test "$(grep -F -c '?.ToString() ?? "(missing)"' MapUIParameterAssetTrace.cs)" -eq 3
+
+dotnet clean -v:q MapUIParameterAssetTrace.csproj
+
+OUT="$HOME/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_slots_only_20261220"
+
+dotnet run -v:q --project MapUIParameterAssetTrace.csproj -- /tmp/SilverPalace_AES_Key_All342.txt "$OUT" --bigmap-pointer-slots-only
+
+open "$OUT"
+
+ % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+
+           Dload  Upload   Total   Spent    Left  Speed
+
+100 26104  100 26104    0     0   273k      0 --:--:-- --:--:-- --:--:--  274k
+
+        var outerPath = objectJson.SelectToken("Outer.ObjectPath")?.Value\<string>() ?? "(missing)";
+
+        var parentPath = objectJson.SelectToken("Properties.Parent.ObjectPath")?.Value\<string>() ?? "(missing)";
+
+        var contentPath = objectJson.SelectToken("Properties.Content.ObjectPath")?.Value\<string>() ?? "(missing)";
+
+164:        var outerPath = objectJson.SelectToken("Outer.ObjectPath")?.Value\<string>() ?? "(missing)";
+
+165:        var parentPath = objectJson.SelectToken("Properties.Parent.ObjectPath")?.Value\<string>() ?? "(missing)";
+
+166:        var contentPath = objectJson.SelectToken("Properties.Content.ObjectPath")?.Value\<string>() ?? "(missing)";
+
+ОШИБКА: скачан старый исходник
+
+Saving session...shell_session_save:9: shell_session_save_user_state_functions: parameter not set
+
+[Процесс завершен]
