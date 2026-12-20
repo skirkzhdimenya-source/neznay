@@ -3619,3 +3619,28 @@ Apply the crop transform only to the exact selected PNG (verify its SHA-256 at i
 - Preserve §110's confirmed layer mapping and scale/opacity keyframes.
 - Do not touch the central marker `yaw + 270°`, map projection/crop, world position, C reader, schema, HUD code, or window chrome.
 - No HUD build or runtime playback test was performed.
+
+
+## 115. Read-only IDA probe prepared for native animation-player bridge — 2026-12-20
+
+### IDA rules reread
+- Read `archive/source/tools/map_asset_inventory/chest_probe/IDA_ANALYSIS_RULES.md` before preparing this probe.
+- The probe is read-only. It does not rename functions, alter comments, patch instructions, attach to the game, read live memory, or write game memory.
+- No current IDB function name or comment was changed.
+
+### New probe
+- Added `archive/source/tools/map_asset_inventory/chest_probe/ida_bigmap_pointer_animation_bridge_trace.py`.
+- It records the active IDA database name and image base, scans readable IDA segments in bounded chunks for ASCII and UTF-16LE forms of `SPUserWidgetBase`, `WidgetAnimationPlayerDataExtension`, `WidgetAnimation`, `PlayAnimation`, `PlayAnimationForward`, `PlayAnimationReverse`, `StopAnimation`, `AnimationInfoByName`, `AnimationObjectByName`, `Map_Loop`, `Track_In`, and `Track_Out`.
+- For each recorded literal address it lists any xrefs already defined at that exact address; it also lists existing IDA names containing those tokens. It does not infer a function role from nearby strings.
+- Output path: `~/SilverPalaceMapInventory/map_image_probe/SilverPalace_IDA_BigMap_Pointer_Animation_Bridge_Trace_20261220.txt`.
+- **Not yet executed in IDA.** No native caller or bridge behavior has been confirmed by this probe yet.
+
+### Next exact operation
+1. Run the new full-export Lua bytecode string scanner from §114.
+2. Run the new read-only IDA probe in the already-open SilverPalaceClient database. Inspect raw hits and any xrefs; distinguish direct callsites from NamePool/string data.
+3. Only after a concrete native method body or caller is established should a new function be renamed, commented, or added to the cumulative manifest. Keep any rename payload limited to the exact delta.
+
+### Scope guardrails
+- Continue only the non-`_2K_` BigMap Pointer animation trigger and composite.
+- Preserve all confirmed animation bindings/keyframes and the existing central marker calibration.
+- No IDB changes, HUD code changes, build, or runtime playback test were performed.
