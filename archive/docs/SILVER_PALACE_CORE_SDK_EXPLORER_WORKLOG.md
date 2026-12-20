@@ -520,3 +520,41 @@ Exact tested mappings:
 - Do not repeat the 32-formula probe, 175-slot pointer scan, or exact active-block cursor walk.
 - Move to a bounded GUObjectArray/FUObjectArray structure-discovery stage using the existing read-only address-space reader. Establish the global slot, FUObjectArray, ObjObjects, Objects pointer table, chunk pointers, and FUObjectItem separately; validate counts and readable extents before enumerating.
 - Once a few UObject records are independently validated across more than one object-array chunk, use their first raw FName word to test additional IDs against the now strongly supported mapping rule. Keep the second FName word raw until a controlled Number/DisplayIndex test exists. No bulk export and no IDA changes.
+
+
+## CP3 — bounded GUObjectArray discovery probe prepared (2026-12-20)
+
+### Historical candidates to retest, not assumptions
+
+- Heap candidate previously called "Object table": `0x78B3777B0`. It is not yet classified as FUObjectArray, ObjObjects, the Objects pointer table, or a chunk.
+- Preferred-image candidate previously recorded as `0x10D535EB8`. The current probe re-finds the embedded main ARM64 image and recomputes its slide before deriving the runtime/core candidate.
+- Historical runtime/core candidate: `0x10DA05EB8`. It is compared with the newly computed address rather than accepted from memory.
+- Historical count `379591` and six chunks of `65536` are comparison values only. The probe does not declare them to be NumElements / NumChunks.
+
+### Probe source
+
+- Added `archive/source/tools/core_sdk_explorer/guobjectarray_discovery_probe.py`.
+- Source blob: `e74da4c582a4294becfb74e2ba1895aa932a9af4`.
+- Immutable source revision: `102535d20f9ee661431230ebe43dd09f6b768145`.
+- Imports the validated CP1 reader from `core_address_space_probe.py`; download both from the same immutable revision.
+- Recomputes the embedded main-image slide from its actual Mach-O header and `__TEXT` segment, then checks the historical preferred/runtime address conversion.
+- Inspects bounded 0x100-byte windows around the historical heap candidate, the preferred-image candidate, the historical runtime candidate, and the newly computed runtime candidate.
+- Builds a capped list of possible pointer-table addresses from those roots and their observed pointer targets. It reports the first 12 qword slots, pointer classifications, and bounded target samples. This is discovery evidence only; a mapped pointer is not automatically a chunk.
+- Re-reads the four known UObject controls and checks their previously observed InternalIndex values:
+  - MapType1: `372937` at `0x7849BA590`
+  - MapType2: `290643` at `0x786B23850`
+  - MapType3: `291017` at `0x7692CD190`
+  - UnconfiguredMapType0: `45911` at `0x788B10B50`
+- For candidate tables with at least three distinct file-backed pointer targets, tests (without assuming) chunk-size candidates 32768 / 65536 / 131072, item-stride candidates 8..64 bytes, and possible object-pointer offsets 0 / 8 / 16 / 24 against those four control object addresses and InternalIndex values.
+- The script does not sweep the 11-GB core, enumerate the object registry, decode reflection, infer count fields, modify the core, attach to the game, read live memory, or change IDA.
+- Output: `/tmp/SilverPalace_GUObjectArray_Discovery_Probe.txt`.
+- Execution status: **NOT RUN**. The user must run `python3 -m py_compile` and the probe on the existing local core. An assistant-container attempt to download the source for local compilation failed at DNS resolution for `raw.githubusercontent.com`; this is not a probe result and does not establish a syntax failure or success.
+
+### What the next report must establish
+
+- Whether the runtime candidate derived from the embedded image matches the historical `0x10DA05EB8`.
+- Whether any candidate address actually behaves as a pointer table, with a coherent number of distinct mapped targets.
+- Whether one table/chunk-size/stride/object-pointer-offset combination locates multiple (ideally all four) known UObject addresses at their recorded InternalIndex slots.
+- Until those tests pass, keep global GUObjectArray, FUObjectArray, ObjObjects, Objects pointer table, FUObjectItem chunks and UObject addresses separate and unresolved.
+- Do not promote the historical count or six-chunk hypothesis to NumElements/NumChunks, and do not start a full registry walk.
+
