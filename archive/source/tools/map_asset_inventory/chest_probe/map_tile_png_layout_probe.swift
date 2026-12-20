@@ -275,7 +275,7 @@ func run() throws {
     }
 
     let gridAExact = increasing.flatMap { $0 }.allSatisfy { $0.exactPixelRate == 1.0 && $0.meanError == 0.0 && !$0.ambiguous }
-    let gridBExact = decreasing.flatMap { $0 }.allSatisfy { $0.exactPixelRate == 1.0 && $0.meanError == 0.0 }
+    let gridBExact = decreasing.flatMap { $0 }.allSatisfy { $0.exactPixelRate == 1.0 && $0.meanError == 0.0 && !$0.ambiguous }
     let aConfirmed = gridAExact && matchesExpected(increasing)
     let bConfirmed = gridBExact && matchesExpected(decreasing)
     print("")
