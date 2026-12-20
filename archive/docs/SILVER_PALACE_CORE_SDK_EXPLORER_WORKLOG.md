@@ -2026,3 +2026,39 @@ Archive the user's full report and a separately labelled normalized terminal rec
 - Keep the 53 chains' well-formed FField bytes and NULL termination separate from the unresolved per-source Owner semantics.
 - Correct the duplicated \`HEAD_FILE_BACKED\` counter in the diagnostic output. Do not promote \`ChildPropertiesOffsetValidated\` / \`FFieldLayoutValidated\` until the one UClass false candidate and the shared UFunction Owner relationship are explicitly classified.
 - Keep \`FPropertyLayoutValidated=NO\`; the payload offsets of concrete property subclasses have not yet been mapped.
+
+
+## CP16 — Owner / duplicate-head alias audit probe prepared (not run) (2026-12-20)
+
+### Source and immutable snapshot
+
+- Added \`archive/source/tools/core_sdk_explorer/ffield_owner_head_alias_audit_probe.py\`.
+- Latest immutable snapshot: \`1c74bc2b25f91441a019d1dcd89cf00d032f8a9a\`.
+- Latest source blob: \`9f1b0936f2995d19a7a5f791e7e957f8d1942476\`; 14,960 bytes / 343 lines.
+- The source was read back from GitHub after a follow-up correction ensuring that **all** UFunction heads are checked for non-self Owner, not just duplicate heads. Duplicate heads are separately labelled.
+- **User-side py_compile, self-test and runtime have NOT been run.** Do not treat CP16 as evidence yet.
+- The assistant container could not download raw.githubusercontent.com (DNS unavailable), so no local Python compilation is claimed. The user's macOS run must establish compile/self-test status.
+- CP16 reuses CP15's read-only core initialization, CP14's source/category and registry checks, and existing CP1/CP3/CP10 dependencies. No new core capture, registry export, process attach, live read, game write or IDA mutation.
+
+### CP16 audit plan
+
+- Rebuild the correct unique +0x50 head counts (without CP15's duplicate counter increment) and map every \`(category, head VA)\` to **all** source UObject records that reference it.
+- Report all duplicate groups with source names, VAs, class types and Outers. For each duplicate group, decode the first FField's tagged/masked Owner and explicitly test whether that Owner is one of the source UObjects in the same group.
+- Traverse each duplicate head once with cycle/depth protection; collect its field names, FieldClass histogram, Owner pointer histogram and termination reason. This tests whether repeated UFunction heads are genuine shared lists with a single canonical Owner.
+- Resolve Owner targets through the existing full UObject registry and include the target object's name, class type, class object name, Outer name and registry index.
+- Examine every UFunction head for a non-self first-node Owner, including unique heads, so the 53↔53 numerical coincidence is tested rather than assumed.
+- Audit UClass sources whose name starts \`Default__\`, report their class-type histograms and count their head statuses. Any head that is itself a registry UObject is printed with source and head metadata. This will determine whether the CP15 \`Default__EnvQueryGenerator_ActorsOfClass\` case was a source-category false positive.
+- Report the full registry/read counters and read-only invariants.
+- Intended output: \`/tmp/SilverPalace_FField_Owner_Head_Alias_Audit_<tag>.txt\`.
+
+### Next user run
+
+Download these six files from immutable revision \`1c74bc2b25f91441a019d1dcd89cf00d032f8a9a\`:
+- \`core_address_space_probe.py\`
+- \`guobjectarray_discovery_probe.py\`
+- \`uobject_reflection_relationship_validation_probe.py\`
+- \`ustruct_childproperties_validation_probe.py\`
+- \`ffield_full_chain_validation_probe.py\`
+- \`ffield_owner_head_alias_audit_probe.py\`
+
+Run \`python3 -m py_compile\` on all six, then \`ffield_owner_head_alias_audit_probe.py --self-test\), then the actual read-only audit. Archive the full report and a separately labelled terminal receipt under \`archive/reports/probes/\`; update this worklog with owner/head mappings and explicit exceptions before deciding whether the CP15 exceptions can be classified as legitimate aliases.
