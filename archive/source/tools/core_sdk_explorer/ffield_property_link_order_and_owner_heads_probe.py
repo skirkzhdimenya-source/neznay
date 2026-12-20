@@ -101,6 +101,12 @@ def build_owner_sequences(fields):
     return sequences, diagnostics
 
 
+def new_source_class_counters():
+    return collections.defaultdict(
+        lambda: collections.defaultdict(collections.Counter)
+    )
+
+
 def audit_link_order(objects, fields, owner_sequences, lineage_cache):
     REPORT.extend(["", "PER-SLOT LINK TYPE / ORDER / RAW FLAG BIT AUDIT"])
     owner_flat_cache = {}
@@ -109,7 +115,7 @@ def audit_link_order(objects, fields, owner_sequences, lineage_cache):
         flat, rank = build_flattened_sequence(owner, lineage, owner_sequences)
         owner_flat_cache[owner] = (lineage, status, flat, rank)
 
-    source_classes = collections.defaultdict(collections.Counter)
+    source_classes = new_source_class_counters()
     target_classes = collections.defaultdict(collections.Counter)
     transitions = collections.defaultdict(collections.Counter)
     link_counts = collections.defaultdict(collections.Counter)
@@ -403,6 +409,13 @@ def run():
 
 
 def self_test():
+    class_counts = new_source_class_counters()
+    class_counts[0x48]["ObjectProperty"]["TOTAL"] += 1
+    class_counts[0x48]["ObjectProperty"]["NON_NULL"] += 1
+    if class_counts[0x48]["ObjectProperty"]["TOTAL"] != 1:
+        fail("CP21 nested source-class counter self-test failed")
+    REPORT.append("CP21_NESTED_SOURCE_CLASS_COUNTER_SELF_TEST=PASS")
+    print("CP21_NESTED_SOURCE_CLASS_COUNTER_SELF_TEST=PASS")
     seqs = {0x10: [0xA, 0xB], 0x20: [0xC], 0x30: [0xD, 0xE]}
     flat, rank = build_flattened_sequence(0x10, [0x10, 0x20, 0x30], seqs)
     if flat != [0xA, 0xB, 0xC, 0xD, 0xE] or rank[0xD] != 3:
