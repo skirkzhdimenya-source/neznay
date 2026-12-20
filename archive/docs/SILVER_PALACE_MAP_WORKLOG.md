@@ -2972,3 +2972,49 @@ Additional repeated-field values also occur: 10230, 10240, 10430, 10440, and 106
 - Rules reread from `archive/docs/REPOSITORY_RULES.md` (blob `2bf0485c6621b366467ceae364cfc983cc10a20c`); map worklog reread before append.
 - The report file was read back at blob `bed892c0be5232f4861485772cb64d8a42603e3b`.
 - Recursive tree: 201 entries, `truncated=false`; root exactly `archive/` and `j.txt`; `j.txt` blob unchanged at `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
+
+
+## 97. C_MapRegionInfo_SP decoded; tile subset is strongly identified, argument order still open — 2026-12-20
+
+### User-supplied result preserved verbatim
+- Raw terminal output: `archive/reports/probes/SilverPalace_Map_Region_Info_Data_20261220.txt`.
+- Blob: `2a5723e0bb7cd5b8fb7138d60021b021d09c4230`.
+- Source binary appears at three local paths, each 730 bytes with SHA-256 `95ddd947e270e6d860e1cec09b4b2ca3d44924f515b9e43708abac5bbbe55cfc`.
+
+### Schema and 12 decoded subregions
+- Schema fields: `ID:uint64`, `UnlockChannel:int32`, `TileIDList:repeated uint32`, `ExtraTileIDList:repeated uint32`.
+- The embedded Chinese schema comments say ID = subregion ID; UnlockChannel = color channel; TileIDList = grid-ID list; ExtraTileIDList = additional grid IDs annotated using mask 2.
+- All 12 decoded rows and exact ID lists are in `archive/reports/probes/SilverPalace_Map_Region_Info_Decode_20261220.md` (blob `5efb132da3d25b6ad398360458dcba11f2e7c232`).
+- The region rows reference 19 distinct grid IDs: 1001–1005, 1021–1025, 1041–1045, and 1061–1064. Five of the 24 primary texture IDs (1000, 1020, 1040, 1060, 1065) are not referenced in any region list. Region membership is therefore not the same as the full background tile inventory.
+- Four rows have non-empty ExtraTileIDList; preserve those values as the schema-defined mask-2 annotation subset, not as proven alternate texture LODs.
+
+### Joined tile-subset interpretation
+- The previous `C_MapTile_SP` decode (worklog §96 and its analysis report) records row keys 2–5 and six primary IDs in each group, matching four rows × six columns and the 24 non-mask 768×768 `SP_WP_*` textures.
+- The populated field names `ID_2`–`ID_7` align with a six-column span at configured column indices 2–7, while record keys 2–5 align with a four-row span at configured row indices 2–5. Together they match the selected 4608×3072 PNG dimensions (6×4 × 768×768).
+- The TileIDList entries overlap in recognizable neighboring groups (for example 1002,1003,1022,1023 and 1001,1002,1021,1022), consistent with subregions referencing adjacent grid cells.
+- This is strong evidence for the selected image being the configured grid subset rows 2–5 / columns 2–7, but do not overstate the region table alone: it has no explicit X/Y coordinates. The row/column interpretation depends on the C_MapTile table field layout.
+
+### Native tile placement axis check
+- Existing read-only IDA trace: `archive/reports/ida/SilverPalace_SPMapView_Layout_Operation_Trace.txt`, blob `a2618a8d206b8cebc7dfaa7ba90f49af71ed5906`.
+- Confirmed `USPImageTileView_AddTile(a1,a2,a3)` at `0x106B8373C` computes horizontal placement from `TileSizeX * a2` and vertical placement from `TileSizeY * a3`. First integer is X/column; second is Y/row.
+- The iterator caller `HYP_SPMapView_AddTileFromGridIterator` at `0x10615BE24` obtains two integers and passes them in order as `AddTile(a1,v11,v10)`. The preserved trace does not label which comes from the C_MapTile row key and which from its `ID_n` field suffix.
+- The configured tile-view caller at `0x106B82CB4` loads a stored pair and calls AddTile, but the currently saved disassembly does not explicitly identify each pair member as row or column.
+- Natural layout for the 6-wide × 4-high candidate is `X=field suffix (column 2–7)`, `Y=row key (2–5)`. This yields the predicted crop but remains a well-supported interpretation rather than a fully proven first/second argument join.
+
+### Conditional marker position for the existing runtime sample
+Using the 05:50:28 reader sample from §94, the confirmed full-atlas coordinate remains (6049.193223, 2966.577549). If the selected image is the rows-2–5 / columns-2–7 subset and uses 768px textures for 1024-unit configured cells:
+- `imageX=(6049.193223-2048)*0.75=3000.894917`
+- `imageY=(2966.577549-2048)*0.75=688.933162`
+This is more grounded than the naive whole-image coordinate from §95, but it is still conditional on the (column,row) AddTile argument join and image orientation. Do not yet ship this value or change the Swift source.
+
+### Remaining gates / next exact check
+1. Inspect the existing Lua/config path that turns C_MapTile_SP row/field entries into the native AddTile integer pair, and establish that the map's first coordinate is the column suffix and its second is the row key.
+2. Establish the active WorldID / MapCfgID used by the current BigMap caller. C_WorldData's mapping remains in `archive/reports/probes/MapUiLua_C_WorldData_Decode_20261219.md`; the active current world is not known.
+3. Only after these checks, update Swift to subtract the confirmed crop origin, scale 768/1024, and suppress the marker when outside the selected subset. Keep reader offsets, world-center, PixelSizeRate, and marker artwork unchanged.
+- User declined screenshots; do not ask for screenshots or repeat image extraction.
+
+### Repository state before this append
+- `main`: `ef63ff19e825da65d55a1141799bbd8360f87477`.
+- Repository rules reread: `archive/docs/REPOSITORY_RULES.md` blob `2bf0485c6621b366467ceae364cfc983cc10a20c`.
+- Worklog reread: blob `65a6a346544cedf63377ffe8cf179edd2884326e`.
+- User raw region-data result and decoded analysis report were read back from main.
