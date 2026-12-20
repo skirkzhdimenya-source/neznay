@@ -324,3 +324,69 @@ Special tests:
 Exact immutable source revision containing this probe: `63daf96e9dd2ca2e96f370db0f1283819498f163`.
 
 Next action: user runs the two source files from that same revision on the existing `~/sp.multikey.core`, then supplies the report. Review the slot count/target classifications, selected block sequences, entry lengths/alignment, and active cursor reads before deciding whether allocator offsets or the FNameEntry header are validated. Do not move to FName index decoding or bulk extraction yet.
+
+
+## CP2 allocator/pointer-table probe executed — 175/175 block pointers resolve; entry headers repeatedly parse (2026-12-20)
+
+### User-run output preserved
+- User ran `fname_pool_allocator_layout_probe.py` from immutable revision `63daf96e9dd2ca2e96f370db0f1283819498f163`; both downloads completed, both source files passed `python3 -m py_compile`, the probe completed, and `CLIPBOARD_STATUS=EXIT_0`.
+- Full report archived at `archive/reports/probes/SilverPalace_FNamePool_Allocator_Layout_Probe_20261220.txt`.
+- Read-back verification: 43,714 chars, 384 newline-terminated lines; exactly 175 contiguous `BLOCK_SLOT index=0..174` lines, and all seven selected `BLOCK_SAMPLE` sections are present.
+- The report reflects the supplied stdout. It preserves all 175 pointer values and mappings, seven 256-byte samples, per-entry parses, cursor-adjacent bytes and read statistics.
+
+### Allocator / pointer table evidence
+- Allocator candidate `0x10D6BDEC0` is fully readable (32/32 bytes).
+- Raw header:
+  `00 00 00 00 4b 4c 57 52 ae 00 00 00 48 93 00 00 10 00 06 8d 07 00 00 00 10 c0 24 8d 07 00 00 00`.
+- Candidate fields read little-endian at the tested offsets:
+  - leading qword: `0x52574C4B00000000` (retain as raw lock-sized word; do not infer lock class/name from ASCII-looking bytes);
+  - uint32 at allocator + 0x08: `0xAE = 174`;
+  - uint32 at allocator + 0x0C: `0x9348 = 37,704`;
+  - candidate pointer table starts at `0x10D6BDED0`.
+- All slots 0 through 174 were read successfully: **175/175**.
+- All 175 values are nonzero and unique; all 175 targets classify as FILE_BACKED. Counts: NULL=0, FILE_BACKED=175, UNMAPPED=0, NOT_FILE_BACKED=0, AMBIGUOUS=0, other slot failures=0, unique nonzero pointers=175.
+- This is strong evidence that `+0xD0` is a pointer table and that its first 175 entries are valid block-like data pointers. Slot 174 resolves to `0x7C9C60010`, file-backed segment 9604.
+- The table was deliberately read only through index 174. Slots beyond current-block candidate / actual table capacity remain untested; do not infer maximum capacity.
+
+### FNameEntry-like sequence evidence
+- Seven blocks were sampled at 256 bytes each: indices 0,1,2,3,4,5,174. All seven reads returned 256/256 bytes.
+- The candidate parser decoded respectively **16, 11, 12, 10, 13, 12, 2** sequential entries before the bounded 256-byte samples ended.
+- Examples of repeated structured entries:
+  - Blocks[0]: `None`, `ByteProperty`, `IntProperty`, `BoolProperty`, `FloatProperty`, `ObjectProperty`, `NameProperty`, etc.
+  - Blocks[1]: `AnimNode_SPWheelIK`, `FootVirtualPlaneData`, `HeightFieldResultUnit`, `BasicIK_GeneralConfig`, etc.
+  - Blocks[2]: `ball_l`, `ball_r`, `LogSP_AAS_BeHit`, `SPLOG_AAS_FlightTrack`, etc.
+  - Blocks[3]: `SetForcedLodModel`, `SetReverseCulling`, `SetStaticMesh`, `SetWorldPositionOffsetDisableDistance`, etc.
+  - Blocks[4]: `Multiply_VectorVector`, `MultiplyByPi`, `NearlyEqual_FloatFloat`, etc.
+  - Blocks[5]: `OnProjectileStopCallback`, `SetCameraLimit`, `SetCanControl`, etc.
+  - Blocks[174]: resource paths under `../../../SilverPalace/Content/Audio/GeneratedSoundBanks/...`.
+- The same candidate rule works across all seven samples: 16-bit little-endian header, `length = header >> 6`, low bit used as wide flag (all shown samples have wide=0), payload length in bytes for narrow strings, then next record starts at 2-byte alignment.
+- The stop statuses in blocks[1..5] and [174] are `SAMPLE_TRUNCATED` after the fixed 256-byte read; these do not indicate malformed entries or corruption. Blocks[0] returned exactly 16 entries without a failure.
+- This is strong cross-block evidence for the entry header/payload/2-byte alignment hypothesis, but it does not test a wide entry yet and does not establish FNameEntryId mapping or FName.Number semantics.
+
+### Active-block / cursor evidence
+- Candidate active slot 174: pointer `0x7C9C60010`, target FILE_BACKED in segment 9604.
+- Candidate cursor: `0x9348` bytes; computed address `0x7C9C69358`.
+- 64 bytes immediately preceding that address were readable and end in the resource path text `.../Media/65/654167887.wem`.
+- A 64-byte read at the cursor also succeeds, but begins `09 00 09 00...` and contains UTF-16-like tab/JSON text. This is not yet a demonstrated next FNameEntry header.
+- **Conclusion:** active block index 174 is strongly supported by 175 sequential valid pointers and its resource-path payload. The exact interpretation of `0x9348` as CurrentByteCursor is **not yet confirmed**: no complete sequential walk from active block offset 0 to exactly 0x9348 has been performed. The preceding bytes being path text are suggestive but insufficient to prove that the final entry ends exactly at the candidate cursor.
+
+### Counters and status
+- Total reads: 185; successes: 185; failures: 0; bytes returned: 3,352.
+- Sample blocks read: 7; decoded entry counts: [16, 11, 12, 10, 13, 12, 2].
+- Core remained read-only; no new capture, process attach, game write, or IDA change.
+- Probe printed `PROBE_STATUS=COMPLETE`, but also `ALLOCATOR_LAYOUT_STATUS=PROVISIONAL` and `ENTRY_HEADER_STATUS=PROVISIONAL`. Preserve these distinctions.
+
+### Current CP2 confidence
+- Candidate address domain for `0x10D6BDE00`: **high confidence, already runtime/core VA**.
+- Candidate allocator at `0x10D6BDEC0` and pointer-table start `+0x10` within it: **strong evidence**.
+- First 175 entries of that table are distinct, valid block pointers: **confirmed for the sampled core bytes**.
+- `CurrentBlock=174`: **strongly supported** (all 0..174 pointer slots exist and slot 174 points to a block containing coherent name-like records); table capacity / any later slots not established.
+- FNameEntry-like 16-bit header, narrow encoding and 2-byte alignment: **strongly supported by seven independent block samples**, but wide encoding remains untested.
+- `CurrentByteCursor=0x9348`: **unresolved** pending an exact full active-block walk.
+- FNameEntryId packing, block/offset bit split, FName layout, Number semantics, EName mapping and full FNamePool identity/layout: **not validated**.
+
+### Next concrete step
+- Build a bounded active-block validation probe. It should walk only `Blocks[174]` from offset 0 up to the provisional cursor `0x9348` (37,704 bytes), with cycle/length/bounds guards, recording narrow/wide counts and the last several entries. The key acceptance test is whether the next aligned entry offset lands **exactly** at `0x9348`; if not, preserve the first failing offset and reason.
+- Inspect a few pointer-table slots immediately after 174 (e.g. 175..182) as a small look-ahead only, to distinguish a null/unused tail from further initialized pointers; do not infer capacity from that small window.
+- Add a small bounded scan of the first 512 bytes of each of the 175 already-validated block pointers to find at least one wide entry and verify UTF-16LE handling. Limit total bytes and report all non-readable/truncated samples; do not decode FName indices or export all names.
+- Only after active cursor and wide encoding checks pass should a small entry-ID-to-block/offset mapping test begin. No bulk extraction yet.
