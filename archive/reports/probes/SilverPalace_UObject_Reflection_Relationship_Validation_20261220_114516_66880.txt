@@ -1,0 +1,210 @@
+SILVER PALACE REFLECTION RELATIONSHIP VALIDATION
+===============================================
+Validates cross-object semantics for candidate UStruct/UClass/UFunction pointer slots.
+No assumed UE version offsets are used as facts; candidate labels remain provisional pending checks.
+Existing core only; read-only mmap; no process attach, live read, game write, IDA write or new capture.
+DatasetBytes=61276873
+DatasetSHA256=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
+JSONLRecords=379591
+UniqueObjectAddresses=375561
+NullItems=4030
+MalformedRows=0
+UCLASSSelected=8576
+USCRIPTSTRUCTSelected=8956
+UFUNCTIONSelected=23141
+
+OBJECT AND REGISTRY VALIDATION
+CoreBytes=11733532672
+MachFileType=4
+MachCPUType=0x100000C
+SegmentCount=9736
+EmbeddedImageRuntimeHeader=0x1004D0000
+ComputedSlide=0x4D0000
+RuntimeArrayAddress=0x10DA05EB8
+ARRAY_HEADER=0x78B3777B0,0x0,0x100000,0x5CAC7,0x10,0x6
+VERIFIED category=UCLASS selected=8576 verified=8576
+VERIFIED category=USCRIPTSTRUCT selected=8956 verified=8956
+VERIFIED category=UFUNCTION selected=23141 verified=23141
+
+SUPERSTRUCT_CANDIDATE_AT_PLUS_0x40
+SUPER category=UCLASS selected=8576 same_category_targets=8546 null=20 not_in_registry=10 cross_category=0 graph_edges=8546 roots=30 cycle_starts=0 max_depth=10
+  SUPER_EDGE source='Actor' source_index=3 target='Object' target_index=1 target_type='Class' value=0x78CE62810
+  SUPER_EDGE source='HUD' source_index=4 target='Actor' target_index=3 target_type='Class' value=0x78CE62C10
+  SUPER_EDGE source='AbilitySystemDebugHUD' source_index=6 target='HUD' target_index=4 target_type='Class' value=0x78CE62410
+  SUPER_EDGE source='Field' source_index=7 target='Object' target_index=1 target_type='Class' value=0x78CE62810
+  SUPER_EDGE source='Struct' source_index=8 target='Field' target_index=7 target_type='Class' value=0x78C3E8410
+  SUPER_EDGE source='ScriptStruct' source_index=9 target='Struct' target_index=8 target_type='Class' value=0x78C3E8010
+  SUPER_EDGE source='UserDefinedStruct' source_index=10 target='ScriptStruct' target_index=9 target_type='Class' value=0x78C263C10
+  SUPER_EDGE source='UserDefinedStructEditorDataBase' source_index=11 target='Object' target_index=1 target_type='Class' value=0x78CE62810
+  SUPER_EDGE source='Interface' source_index=12 target='Object' target_index=1 target_type='Class' value=0x78CE62810
+  SUPER_EDGE source='EditorPathObjectInterface' source_index=13 target='Interface' target_index=12 target_type='Class' value=0x78C3E9010
+  SUPER_EDGE source='GCObjectReferencer' source_index=14 target='Object' target_index=1 target_type='Class' value=0x78CE62810
+  SUPER_EDGE source='TextBuffer' source_index=15 target='Object' target_index=1 target_type='Class' value=0x78CE62810
+SUPER category=USCRIPTSTRUCT selected=8956 same_category_targets=3499 null=5457 not_in_registry=0 cross_category=0 graph_edges=3499 roots=5457 cycle_starts=0 max_depth=7
+  SUPER_EDGE source='ColorMaterialInput' source_index=7943 target='MaterialInput' target_index=7939 target_type='ScriptStruct' value=0x790B99F90
+  SUPER_EDGE source='Plane' source_index=8017 target='Vector' target_index=7957 target_type='ScriptStruct' value=0x790B9ACB0
+  SUPER_EDGE source='Plane4d' source_index=8019 target='Vector3d' target_index=7963 target_type='ScriptStruct' value=0x790B9B1F0
+  SUPER_EDGE source='Plane4f' source_index=8021 target='Vector3f' target_index=7965 target_type='ScriptStruct' value=0x790B9B3B0
+  SUPER_EDGE source='SoftClassPath' source_index=8043 target='SoftObjectPath' target_index=7946 target_type='ScriptStruct' value=0x790B9A4D0
+  SUPER_EDGE source='MaterialAttributesInput' source_index=8078 target='ExpressionInput' target_index=8071 target_type='ScriptStruct' value=0x791014B70
+  SUPER_EDGE source='ScalarMaterialInput' source_index=8080 target='MaterialInput' target_index=7939 target_type='ScriptStruct' value=0x790B99F90
+  SUPER_EDGE source='ShadingModelMaterialInput' source_index=8081 target='MaterialInput' target_index=7939 target_type='ScriptStruct' value=0x790B99F90
+  SUPER_EDGE source='SubstrateMaterialInput' source_index=8082 target='MaterialInput' target_index=7939 target_type='ScriptStruct' value=0x790B99F90
+  SUPER_EDGE source='Vector2MaterialInput' source_index=8083 target='MaterialInput' target_index=7939 target_type='ScriptStruct' value=0x790B99F90
+  SUPER_EDGE source='VectorMaterialInput' source_index=8086 target='MaterialInput' target_index=7939 target_type='ScriptStruct' value=0x790B99F90
+  SUPER_EDGE source='Vector_NetQuantize' source_index=8116 target='Vector' target_index=7957 target_type='ScriptStruct' value=0x790B9ACB0
+SUPER category=UFUNCTION selected=23141 same_category_targets=524 null=22617 not_in_registry=0 cross_category=0 graph_edges=524 roots=22617 cycle_starts=0 max_depth=4
+  SUPER_EDGE source='Construct' source_index=47806 target='Construct' target_index=23359 target_type='Function' value=0x789F66B10
+  SUPER_EDGE source='Construct' source_index=47824 target='Construct' target_index=23359 target_type='Function' value=0x789F66B10
+  SUPER_EDGE source='OnBeginGame' source_index=49540 target='OnBeginGame' target_index=34074 target_type='Function' value=0x789224510
+  SUPER_EDGE source='OnGameShutdown' source_index=49546 target='OnGameShutdown' target_index=34075 target_type='Function' value=0x789224610
+  SUPER_EDGE source='Destruct' source_index=64041 target='Destruct' target_index=23360 target_type='Function' value=0x789F66C10
+  SUPER_EDGE source='Construct' source_index=64043 target='Construct' target_index=23359 target_type='Function' value=0x789F66B10
+  SUPER_EDGE source='PreConstruct' source_index=64144 target='PreConstruct' target_index=23417 target_type='Function' value=0x789F72510
+  SUPER_EDGE source='Construct' source_index=64226 target='Construct' target_index=23359 target_type='Function' value=0x789F66B10
+  SUPER_EDGE source='PreConstruct' source_index=64961 target='PreConstruct' target_index=23417 target_type='Function' value=0x789F72510
+  SUPER_EDGE source='PreConstruct' source_index=64982 target='PreConstruct' target_index=23417 target_type='Function' value=0x789F72510
+  SUPER_EDGE source='PreConstruct' source_index=65122 target='PreConstruct' target_index=23417 target_type='Function' value=0x789F72510
+  SUPER_EDGE source='PreConstruct' source_index=65201 target='PreConstruct' target_index=23417 target_type='Function' value=0x789F72510
+
+UCLASS_PLUS_0x48_CHILD_HEAD_CANDIDATE
+CHILD_HEAD FUNCTION_CHILD_OUTER_MATCH=2266
+CHILD_HEAD NOT_IN_REGISTRY=2
+CHILD_HEAD NULL=6308
+  CHILD_HEAD_EDGE owner='Object' owner_index=1 first_child='ExecuteUbergraph' child_index=8154 child_outer_match=1 value=0x78A883E10
+  CHILD_HEAD_EDGE owner='Actor' owner_index=3 first_child='WasRecentlyRendered' child_index=14368 child_outer_match=1 value=0x78A00F610
+  CHILD_HEAD_EDGE owner='HUD' owner_index=4 first_child='ShowHUD' child_index=25589 child_outer_match=1 value=0x78999E110
+  CHILD_HEAD_EDGE owner='SharedImageConstRefBlueprintFns' owner_index=92 first_child='IsValid' child_index=22129 child_outer_match=1 value=0x78A01DD10
+  CHILD_HEAD_EDGE owner='GameMapsSettings' owner_index=112 first_child='SetSkipAssigningGamepadToPlayer1' child_index=22132 child_outer_match=1 value=0x78A01E010
+  CHILD_HEAD_EDGE owner='MeshDescriptionBase' owner_index=174 first_child='SetVertexPosition' child_index=22223 child_outer_match=1 value=0x789E5FB10
+  CHILD_HEAD_EDGE owner='StaticMeshDescription' owner_index=177 first_child='SetVertexInstanceUV' child_index=22227 child_outer_match=1 value=0x789E5FF10
+  CHILD_HEAD_EDGE owner='PropertyPathTestObject' owner_index=183 first_child='SetStructRef' child_index=22235 child_outer_match=1 value=0x789E64710
+  CHILD_HEAD_EDGE owner='AudioParameterControllerInterface' owner_index=192 first_child='SetTriggerParameter' child_index=22248 child_outer_match=1 value=0x789E65410
+  CHILD_HEAD_EDGE owner='TypedElementHandleLibrary' owner_index=207 first_child='Release' child_index=22252 child_outer_match=1 value=0x789E65810
+  CHILD_HEAD_EDGE owner='TypedElementListLibrary' owner_index=208 first_child='Shrink' child_index=22272 child_outer_match=1 value=0x789E66C10
+  CHILD_HEAD_EDGE owner='TypedElementRegistry' owner_index=210 first_child='GetInstance' child_index=22274 child_outer_match=1 value=0x789E66E10
+  CHILD_HEAD_EDGE owner='TestTypedElementInterfaceA' owner_index=211 first_child='SetDisplayName' child_index=22276 child_outer_match=1 value=0x789E67010
+  CHILD_HEAD_EDGE owner='TestTypedElementInterfaceB' owner_index=212 first_child='MarkAsTested' child_index=22277 child_outer_match=1 value=0x789E67110
+  CHILD_HEAD_EDGE owner='TestTypedElementInterfaceC' owner_index=213 first_child='GetIsTested' child_index=22278 child_outer_match=1 value=0x789E67210
+  CHILD_HEAD_EDGE owner='TypedElementSelectionSetLibrary' owner_index=218 first_child='SetSelectionFromList' child_index=22283 child_outer_match=1 value=0x789E67710
+
+UFUNCTION_PLUS_0x28_NEXT_CANDIDATE
+FUNCTION_NEXT DIFFERENT_OUTER=11
+FUNCTION_NEXT NULL=2917
+FUNCTION_NEXT SAME_OUTER=20213
+  NEXT_EDGE source='AddTickPrerequisiteActor' source_index=8197 target='Activate' target_index=8196 same_outer=1 value=0x78A4C4910
+  NEXT_EDGE source='AddTickPrerequisiteComponent' source_index=8198 target='AddTickPrerequisiteActor' target_index=8197 same_outer=1 value=0x78A4C4A10
+  NEXT_EDGE source='ComponentHasTag' source_index=8199 target='AddTickPrerequisiteComponent' target_index=8198 same_outer=1 value=0x78A4C4B10
+  NEXT_EDGE source='Deactivate' source_index=8200 target='ComponentHasTag' target_index=8199 same_outer=1 value=0x78A4C4C10
+  NEXT_EDGE source='GetComponentTickInterval' source_index=8201 target='Deactivate' target_index=8200 same_outer=1 value=0x78A4C4D10
+  NEXT_EDGE source='GetOwner' source_index=8202 target='GetComponentTickInterval' target_index=8201 same_outer=1 value=0x78A4C4E10
+  NEXT_EDGE source='IsActive' source_index=8203 target='GetOwner' target_index=8202 same_outer=1 value=0x78A4C4F10
+  NEXT_EDGE source='IsBeingDestroyed' source_index=8204 target='IsActive' target_index=8203 same_outer=1 value=0x78A4C5010
+  NEXT_EDGE source='IsComponentTickEnabled' source_index=8205 target='IsBeingDestroyed' target_index=8204 same_outer=1 value=0x78A4C5110
+  NEXT_EDGE source='K2_DestroyComponent' source_index=8206 target='IsComponentTickEnabled' target_index=8205 same_outer=1 value=0x78A4C5210
+  NEXT_EDGE source='OnRep_IsActive' source_index=8207 target='K2_DestroyComponent' target_index=8206 same_outer=1 value=0x78A4C5310
+  NEXT_EDGE source='ReceiveAsyncPhysicsTick' source_index=8208 target='OnRep_IsActive' target_index=8207 same_outer=1 value=0x78A4C5410
+  NEXT_EDGE source='ReceiveBeginPlay' source_index=8209 target='ReceiveAsyncPhysicsTick' target_index=8208 same_outer=1 value=0x78A4C5510
+  NEXT_EDGE source='ReceiveEndPlay' source_index=8210 target='ReceiveBeginPlay' target_index=8209 same_outer=1 value=0x78A4C5610
+  NEXT_EDGE source='ReceiveTick' source_index=8212 target='ReceiveEndPlay' target_index=8210 same_outer=1 value=0x78A4C5710
+  NEXT_EDGE source='RemoveTickPrerequisiteActor' source_index=8213 target='ReceiveTick' target_index=8212 same_outer=1 value=0x78A4C5810
+
+UCLASS_PLUS_0xE0_CLASSWITHIN_CANDIDATE
+CLASSWITHIN NOT_IN_REGISTRY=2
+CLASSWITHIN NULL=14
+CLASSWITHIN REGISTRY_TARGET=8560
+CLASSWITHIN TARGET_NAMED_Object=8235
+  WITHIN_EDGE class='Object' target='Object' target_type='Class' value=0x78CE62810
+  WITHIN_EDGE class='Actor' target='Object' target_type='Class' value=0x78CE62810
+  WITHIN_EDGE class='HUD' target='Object' target_type='Class' value=0x78CE62810
+  WITHIN_EDGE class='AbilitySystemDebugHUD' target='Object' target_type='Class' value=0x78CE62810
+  WITHIN_EDGE class='Field' target='Object' target_type='Class' value=0x78CE62810
+  WITHIN_EDGE class='Struct' target='Object' target_type='Class' value=0x78CE62810
+  WITHIN_EDGE class='ScriptStruct' target='Object' target_type='Class' value=0x78CE62810
+  WITHIN_EDGE class='UserDefinedStruct' target='Object' target_type='Class' value=0x78CE62810
+
+UCLASS_PLUS_0x110_CLASS_DEFAULT_OBJECT_CANDIDATE
+CDO CLASSPRIVATE_MATCH=8535
+CDO DEFAULT_NAME_PREFIX=8546
+CDO NOT_IN_REGISTRY=4
+CDO NULL=16
+CDO OUTER_MATCH=0
+CDO REGISTRY_TARGET=8556
+  CDO_EDGE class='Object' object='Default__Object' class_private_match=1 outer_match=0 default_name_prefix=1 value=0x78B0BDDC0
+  CDO_EDGE class='Actor' object='Default__Actor' class_private_match=1 outer_match=0 default_name_prefix=1 value=0x78AB56710
+  CDO_EDGE class='HUD' object='Default__HUD' class_private_match=1 outer_match=0 default_name_prefix=1 value=0x78896F410
+  CDO_EDGE class='AbilitySystemDebugHUD' object='Default__AbilitySystemDebugHUD' class_private_match=1 outer_match=0 default_name_prefix=1 value=0x78850D810
+  CDO_EDGE class='Field' object='Default__Field' class_private_match=1 outer_match=0 default_name_prefix=1 value=0x78A45CB00
+  CDO_EDGE class='Struct' object='Default__Struct' class_private_match=1 outer_match=0 default_name_prefix=1 value=0x790B9A070
+  CDO_EDGE class='ScriptStruct' object='Default__ScriptStruct' class_private_match=1 outer_match=0 default_name_prefix=1 value=0x790B9A150
+  CDO_EDGE class='UserDefinedStruct' object='Default__UserDefinedStruct' class_private_match=1 outer_match=0 default_name_prefix=1 value=0x78A53E1D0
+
+PLUS_0x30_NON_UOBJECT_TARGET_RAW_SIGNATURES
+FIELD_SLOT UCLASS_FILE_BACKED=8548
+FIELD_SLOT UCLASS_NULL=16
+FIELD_SLOT UCLASS_UNMAPPED=12
+FIELD_TARGET_FIRST_QWORD category=UCLASS count=8546 value=0x78CE62840 status=FILE_BACKED
+FIELD_TARGET_FIRST_QWORD category=UCLASS count=1 value=0x10BAF90F0 status=FILE_BACKED
+FIELD_TARGET_FIRST_QWORD category=UCLASS count=1 value=0x42002000730049 status=UNMAPPED
+  FIELD_TARGET source='Object' source_type=UCLASS target=0x78CE0ADD0 first_qword=0x78CE62840 first_qword_status=FILE_BACKED
+  FIELD_TARGET source='Actor' source_type=UCLASS target=0x78C0033A0 first_qword=0x78CE62840 first_qword_status=FILE_BACKED
+  FIELD_TARGET source='HUD' source_type=UCLASS target=0x78CB8A1D0 first_qword=0x78CE62840 first_qword_status=FILE_BACKED
+  FIELD_TARGET source='AbilitySystemDebugHUD' source_type=UCLASS target=0x78CB8A210 first_qword=0x78CE62840 first_qword_status=FILE_BACKED
+  FIELD_TARGET source='Field' source_type=UCLASS target=0x78C1ED990 first_qword=0x78CE62840 first_qword_status=FILE_BACKED
+  FIELD_TARGET source='Struct' source_type=UCLASS target=0x78C2EF350 first_qword=0x78CE62840 first_qword_status=FILE_BACKED
+  FIELD_TARGET source='ScriptStruct' source_type=UCLASS target=0x78C2EF390 first_qword=0x78CE62840 first_qword_status=FILE_BACKED
+  FIELD_TARGET source='UserDefinedStruct' source_type=UCLASS target=0x78C2D5AA0 first_qword=0x78CE62840 first_qword_status=FILE_BACKED
+FIELD_SLOT USCRIPTSTRUCT_FILE_BACKED=8950
+FIELD_SLOT USCRIPTSTRUCT_NULL=6
+FIELD_TARGET_FIRST_QWORD category=USCRIPTSTRUCT count=756 value=0x7912FC040 status=FILE_BACKED
+FIELD_TARGET_FIRST_QWORD category=USCRIPTSTRUCT count=259 value=0x791189A80 status=FILE_BACKED
+FIELD_TARGET_FIRST_QWORD category=USCRIPTSTRUCT count=240 value=0x79116EA40 status=FILE_BACKED
+FIELD_TARGET_FIRST_QWORD category=USCRIPTSTRUCT count=161 value=0x791222340 status=FILE_BACKED
+FIELD_TARGET_FIRST_QWORD category=USCRIPTSTRUCT count=159 value=0x7911D7AE0 status=FILE_BACKED
+FIELD_TARGET_FIRST_QWORD category=USCRIPTSTRUCT count=123 value=0x79117E7A0 status=FILE_BACKED
+FIELD_TARGET_FIRST_QWORD category=USCRIPTSTRUCT count=116 value=0x79126A0A0 status=FILE_BACKED
+FIELD_TARGET_FIRST_QWORD category=USCRIPTSTRUCT count=94 value=0x7911D67A0 status=FILE_BACKED
+FIELD_TARGET_FIRST_QWORD category=USCRIPTSTRUCT count=87 value=0x79120FAE0 status=FILE_BACKED
+FIELD_TARGET_FIRST_QWORD category=USCRIPTSTRUCT count=74 value=0x7911698C0 status=FILE_BACKED
+  FIELD_TARGET source='MaterialInput' source_type=USCRIPTSTRUCT target=0x78B0758D0 first_qword=0x790B99FC0 first_qword_status=FILE_BACKED
+  FIELD_TARGET source='ColorMaterialInput' source_type=USCRIPTSTRUCT target=0x78B0758A0 first_qword=0x790B99FC0 first_qword_status=FILE_BACKED
+  FIELD_TARGET source='ARFilter' source_type=USCRIPTSTRUCT target=0x78B075870 first_qword=0x790B9A340 first_qword_status=FILE_BACKED
+  FIELD_TARGET source='TopLevelAssetPath' source_type=USCRIPTSTRUCT target=0x78B075810 first_qword=0x790B9A420 first_qword_status=FILE_BACKED
+  FIELD_TARGET source='SoftObjectPath' source_type=USCRIPTSTRUCT target=0x78B0757E0 first_qword=0x790B9A500 first_qword_status=FILE_BACKED
+  FIELD_TARGET source='AssetBundleData' source_type=USCRIPTSTRUCT target=0x78B0757B0 first_qword=0x790B9A5E0 first_qword_status=FILE_BACKED
+  FIELD_TARGET source='AssetBundleEntry' source_type=USCRIPTSTRUCT target=0x78B075780 first_qword=0x790B9A6C0 first_qword_status=FILE_BACKED
+  FIELD_TARGET source='AssetData' source_type=USCRIPTSTRUCT target=0x78B075750 first_qword=0x790B9A7A0 first_qword_status=FILE_BACKED
+FIELD_SLOT UFUNCTION_FILE_BACKED=23136
+FIELD_SLOT UFUNCTION_NULL=5
+FIELD_TARGET_FIRST_QWORD category=UFUNCTION count=127 value=0x789F72540 status=FILE_BACKED
+FIELD_TARGET_FIRST_QWORD category=UFUNCTION count=36 value=0x78A00DB40 status=FILE_BACKED
+FIELD_TARGET_FIRST_QWORD category=UFUNCTION count=35 value=0x78A00F540 status=FILE_BACKED
+FIELD_TARGET_FIRST_QWORD category=UFUNCTION count=34 value=0x789F66B40 status=FILE_BACKED
+FIELD_TARGET_FIRST_QWORD category=UFUNCTION count=33 value=0x78A00E140 status=FILE_BACKED
+FIELD_TARGET_FIRST_QWORD category=UFUNCTION count=23 value=0x7897CD940 status=FILE_BACKED
+FIELD_TARGET_FIRST_QWORD category=UFUNCTION count=18 value=0x789F78440 status=FILE_BACKED
+FIELD_TARGET_FIRST_QWORD category=UFUNCTION count=17 value=0x7897CD840 status=FILE_BACKED
+FIELD_TARGET_FIRST_QWORD category=UFUNCTION count=15 value=0x78A4C5640 status=FILE_BACKED
+FIELD_TARGET_FIRST_QWORD category=UFUNCTION count=15 value=0x7897CD740 status=FILE_BACKED
+  FIELD_TARGET source='AnimDataModelModifiedDynamicEvent__DelegateSignature' source_type=UFUNCTION target=0x78B01FDF0 first_qword=0x78A880940 first_qword_status=FILE_BACKED
+  FIELD_TARGET source='BreakEventSignature__DelegateSignature' source_type=UFUNCTION target=0x78B01FD00 first_qword=0x78A880E40 first_qword_status=FILE_BACKED
+  FIELD_TARGET source='CharacterMovementUpdatedSignature__DelegateSignature' source_type=UFUNCTION target=0x78B01FC70 first_qword=0x78A880F40 first_qword_status=FILE_BACKED
+  FIELD_TARGET source='CharacterReachedApexSignature__DelegateSignature' source_type=UFUNCTION target=0x78B01FC40 first_qword=0x78A881040 first_qword_status=FILE_BACKED
+  FIELD_TARGET source='CollisionEventSignature__DelegateSignature' source_type=UFUNCTION target=0x78B01FC10 first_qword=0x78A881140 first_qword_status=FILE_BACKED
+  FIELD_TARGET source='ConstraintBrokenSignature__DelegateSignature' source_type=UFUNCTION target=0x78B01FAF0 first_qword=0x78A881240 first_qword_status=FILE_BACKED
+  FIELD_TARGET source='CrumblingEventSignature__DelegateSignature' source_type=UFUNCTION target=0x78B01FAC0 first_qword=0x78A881340 first_qword_status=FILE_BACKED
+  FIELD_TARGET source='EmptyOnlineDelegate__DelegateSignature' source_type=UFUNCTION target=0x78B01FA00 first_qword=0x78A881440 first_qword_status=FILE_BACKED
+
+READ STATISTICS
+ReadRequests=121982
+ReadSuccesses=121982
+ReadFailures=0
+BytesReturned=6594872
+CoreAccess=read-only
+CoreModified=NO
+NewCoreCapture=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
+ElapsedSeconds=15.378

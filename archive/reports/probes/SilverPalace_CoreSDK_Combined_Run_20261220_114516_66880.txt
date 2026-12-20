@@ -1,0 +1,18 @@
+SILVER PALACE CORE SDK COMBINED RUN
+===================================
+RunTag=20261220_114516_66880
+Core=/Users/denisrazuvaev/sp.multikey.core
+CoreBytes=11733532672
+BuildStringProbeStatus=COMPLETE
+BuildStringReport=/tmp/SilverPalace_Unreal_Build_String_Probe_20261220_114516_66880.txt
+BuildStringReportSHA256=d6d30ced232c2dc7b5614291b8d193cb6983afd4667e38030d6e4fe9237a7406
+ReflectionRelationshipProbeStatus=COMPLETE
+ReflectionReport=/tmp/SilverPalace_UObject_Reflection_Relationship_Validation_20261220_114516_66880.txt
+ReflectionReportSHA256=9f87ab75f6f5e96fd35ee10c41719f94ddc54bb253ee6bbad6c6b3234f2a4b9a
+CoreAccess=read-only
+CoreModified=NO
+NewCoreCapture=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
