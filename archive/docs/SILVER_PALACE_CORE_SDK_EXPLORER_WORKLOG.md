@@ -793,3 +793,54 @@ grep -E '^(ComputedSlide=|ComputedRuntimeArrayAddressCandidate=|HistoricalRuntim
 - This makes it plausible that the object beginning at static/preferred-image address `0x10D535EB8` (runtime/core VA `0x10DA05EB8`) is also the start of the enclosing `FUObjectArray` / its `ObjObjects` first member. This is a hypothesis, not a confirmed global symbol. The preceding 0x40 bytes alone do not prove an enclosing object or its base.
 - The next step is a read-only IDA xref/name probe at preferred EA `0x10D535EB8` and the candidate's interior fields. The user's IDA image base is historically `0x100000000`; the probe must verify this at runtime and make no names/comments/patches. It must report any direct xrefs, ADRP-page xrefs, names already present, and nearby disassembly, leaving the IDB unchanged.
 - Do not rename `GUObjectArray` or `FUObjectArray`, and do not claim the global symbol resolved, until reference/use evidence identifies the storage object and its ownership.
+
+
+## CP3 — read-only IDA global-reference probe prepared (2026-12-20)
+
+### Source
+
+- Added `archive/source/tools/core_sdk_explorer/guobjectarray_global_reference_ida_probe.py`.
+- Current source blob SHA: `3809036382319a62f2e24747fa41e4d20ae4afc3`, 7,853 bytes / 256 lines.
+- Immutable source commit for the user run: `77e63fb08c22999bb97d3c01c5214e568c900717`.
+- The source was fetched back from GitHub, recreated in the local analysis container, and passed `python3 -m py_compile`. Local Git blob hash exactly matched the GitHub blob SHA above.
+- User has not run this script in IDA yet.
+
+### Read-only behavior
+
+- Requires IDA image base exactly `0x100000000`; otherwise it stops before address queries.
+- Queries exact xrefs to preferred EA `0x10D535EB8` and the six structure field addresses at offsets 0x00, 0x08, 0x10, 0x14, 0x18 and 0x1C.
+- Separately queries xrefs to the 4-KiB page base `0x10D535000` to catch possible ARM64 ADRP references; reports surrounding disassembly and existing function names.
+- Reports target segment, bytes, existing name, and IDB names matching GUObjectArray/FUObjectArray/FChunkedFixedUObjectArray/ObjObjects/GObjects and related member names.
+- Does not create/modify names, comments, types, bytes, instructions, structures or IDB metadata; no process attach and no live-memory reads.
+- Writes `/tmp/SilverPalace_GUObjectArray_Global_Reference_IDA_Probe.txt` and copies report text to clipboard.
+- This probe is intended to identify code references and existing symbols around the static/preferred candidate, not to prove a global's semantic identity from xref absence alone.
+
+### Exact user run
+
+Download the immutable script and run it inside the already open SilverPalace IDA database:
+
+```bash
+set -euo pipefail
+
+URL="https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/77e63fb08c22999bb97d3c01c5214e568c900717/archive/source/tools/core_sdk_explorer/guobjectarray_global_reference_ida_probe.py"
+SCRIPT="/tmp/guobjectarray_global_reference_ida_probe.py"
+
+curl -fL "$URL" -o "$SCRIPT"
+test -s "$SCRIPT"
+shasum -a 1 "$SCRIPT"
+```
+
+Then in IDA use **File → Script file…** and select exactly:
+
+`/tmp/guobjectarray_global_reference_ida_probe.py`
+
+After it runs, provide the full report from `/tmp/SilverPalace_GUObjectArray_Global_Reference_IDA_Probe.txt` (or its clipboard content). Do not rename or comment any function/data item based on this probe alone.
+
+### Acceptance / interpretation
+
+- A code xref to the exact data EA, combined with instructions showing address materialization/use, can identify direct accessors or owner references.
+- An ADRP page xref alone is only a candidate; inspect following ADD/LDR instructions to establish the low-page address and field offset.
+- Existing names such as `GUObjectArray` or `ObjObjects` are useful corroboration but must be checked against actual address and data.
+- No xref result does not prove there is no reference: IDA may not have recognized a split ARM64 address calculation, pointer indirection, or a reference through another alias.
+- The script does not identify an enclosing `FUObjectArray` by scanning adjacent bytes and does not apply any names. Keep the global symbol/owner unresolved until the references and layout agree.
+- Current execution status: **PREPARED / SYNTAX-CHECKED / NOT RUN IN IDA**.
