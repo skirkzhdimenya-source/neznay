@@ -1,0 +1,476 @@
+Last login: Sun Dec 20 04:49:28 on ttys000
+
+denisrazuvaev@MacBook-Pro ~ % set -euo pipefail
+
+OUT="$HOME/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_parent_instance_20261220"
+
+find "$OUT" -maxdepth 1 -type f \( \
+  -name '*UMG_BigMap_C_WidgetTree.json' -o \
+  -name '*UMG_BigMap.UMG_BigMap_C.json' -o \
+  -name '*UMG_BigMap.Default__UMG_BigMap_C.json' -o \
+  -name '*UMG_MiniMap_Pointer_C_WidgetTree.json' -o \
+  -name '*UMG_MiniMap_Pointer.Default__UMG_MiniMap_Pointer_C.json' \
+\) -print -exec cat {} \;
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_parent_instance_20261220/_Game_UI_Common_UIBP_P_CommonSubModule_SubModule_BigMap_2K_UMG_BigMap__Game_UI_Common_UIBP_P_CommonSubModule_SubModule_BigMap_2K_UMG_BigMap.UMG_BigMap_C.json
+{
+  "Type": "WidgetBlueprintGeneratedClass",
+  "Name": "UMG_BigMap_C",
+  "Flags": "RF_Public | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'WidgetBlueprintGeneratedClass'",
+  "Package": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap",
+  "Properties": {
+    "WidgetTree": {
+      "ObjectName": "WidgetTree'UMG_BigMap_C:WidgetTree'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.125"
+    },
+    "Extensions": [
+      {
+        "ObjectName": "UserWidgetParsedDataExtension'UMG_BigMap_C:UserWidgetParsedDataExtension_0'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.112"
+      },
+      {
+        "ObjectName": "WidgetAudioPlayerDataExtension'UMG_BigMap_C:WidgetAudioPlayerDataExtension_0'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.120"
+      },
+      {
+        "ObjectName": "WidgetAnimationPlayerDataExtension'UMG_BigMap_C:WidgetAnimationPlayerDataExtension_0'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.119"
+      },
+      {
+        "ObjectName": "UINavigationGeneratedClassExtension'UMG_BigMap_C:UINavigationGeneratedClassExtension_0'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.106"
+      },
+      {
+        "ObjectName": "SPGameUILuaBindingClassExtension'UMG_BigMap_C:SPGameUILuaBindingClassExtension_0'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.103"
+      }
+    ],
+    "Animations": [
+      {
+        "ObjectName": "WidgetAnimation'UMG_BigMap_C:Map_In_INST'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.115"
+      },
+      {
+        "ObjectName": "WidgetAnimation'UMG_BigMap_C:Map_Out_INST'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.116"
+      },
+      {
+        "ObjectName": "WidgetAnimation'UMG_BigMap_C:Pop_In_INST'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.117"
+      },
+      {
+        "ObjectName": "WidgetAnimation'UMG_BigMap_C:Pop_Out_INST'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.118"
+      },
+      {
+        "ObjectName": "WidgetAnimation'UMG_BigMap_C:Common_In_INST'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.113"
+      },
+      {
+        "ObjectName": "WidgetAnimation'UMG_BigMap_C:Common_Out_INST'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.114"
+      }
+    ]
+  },
+  "SuperStruct": {
+    "ObjectName": "Class'SPUserWidgetBase'",
+    "ObjectPath": "/Script/SPGameFramework"
+  },
+  "Children": [
+    {
+      "ObjectName": "Function'UMG_BigMap_C:SetTouchEventPanelFocus'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.31"
+    }
+  ],
+  "ChildProperties": [
+    {
+      "Type": "ObjectProperty",
+      "Name": "Common_Out",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | BlueprintReadOnly | Transient | RepSkip",
+      "PropertyClass": {
+        "ObjectName": "Class'WidgetAnimation'",
+        "ObjectPath": "/Script/UMG"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "Common_In",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | BlueprintReadOnly | Transient | RepSkip",
+      "PropertyClass": {
+        "ObjectName": "Class'WidgetAnimation'",
+        "ObjectPath": "/Script/UMG"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "Pop_Out",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | BlueprintReadOnly | Transient | RepSkip",
+      "PropertyClass": {
+        "ObjectName": "Class'WidgetAnimation'",
+        "ObjectPath": "/Script/UMG"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "Pop_In",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | BlueprintReadOnly | Transient | RepSkip",
+      "PropertyClass": {
+        "ObjectName": "Class'WidgetAnimation'",
+        "ObjectPath": "/Script/UMG"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "Map_Out",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | BlueprintReadOnly | Transient | RepSkip",
+      "PropertyClass": {
+        "ObjectName": "Class'WidgetAnimation'",
+        "ObjectPath": "/Script/UMG"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "Map_In",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | BlueprintReadOnly | Transient | RepSkip",
+      "PropertyClass": {
+        "ObjectName": "Class'WidgetAnimation'",
+        "ObjectPath": "/Script/UMG"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "CanvasPanel_LowLayer",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+      "PropertyClass": {
+        "ObjectName": "Class'CanvasPanel'",
+        "ObjectPath": "/Script/UMG"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "CanvasPanel_Map",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+      "PropertyClass": {
+        "ObjectName": "Class'CanvasPanel'",
+        "ObjectPath": "/Script/UMG"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "CanvasPanel_RegionPool",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+      "PropertyClass": {
+        "ObjectName": "Class'CanvasPanel'",
+        "ObjectPath": "/Script/UMG"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "CanvasPanel_TagPool",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+      "PropertyClass": {
+        "ObjectName": "Class'MapTagPanel'",
+        "ObjectPath": "/Script/SPGameFramework"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "CanvasPanel_TrackTagPool",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+      "PropertyClass": {
+        "ObjectName": "Class'MapTagPanel'",
+        "ObjectPath": "/Script/SPGameFramework"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "FrameFocus",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+      "PropertyClass": {
+        "ObjectName": "Class'CanvasPanel'",
+        "ObjectPath": "/Script/UMG"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "Img_BG",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+      "PropertyClass": {
+        "ObjectName": "Class'Image'",
+        "ObjectPath": "/Script/UMG"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "Img_IndoorMask",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+      "PropertyClass": {
+        "ObjectName": "Class'Image'",
+        "ObjectPath": "/Script/UMG"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "Mobile",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+      "PropertyClass": {
+        "ObjectName": "Class'Overlay'",
+        "ObjectPath": "/Script/UMG"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "Multiple_Select",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+      "PropertyClass": {
+        "ObjectName": "WidgetBlueprintGeneratedClass'UMG_BigMap_Multiple_Select_C'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap_Multiple_Select.81"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "Oly_Exploration",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+      "PropertyClass": {
+        "ObjectName": "Class'Overlay'",
+        "ObjectPath": "/Script/UMG"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "Panel_Floor",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+      "PropertyClass": {
+        "ObjectName": "Class'CanvasPanel'",
+        "ObjectPath": "/Script/UMG"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "Panel_Task",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+      "PropertyClass": {
+        "ObjectName": "Class'CanvasPanel'",
+        "ObjectPath": "/Script/UMG"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "Panel_Task_Slot",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+      "PropertyClass": {
+        "ObjectName": "Class'CanvasPanel'",
+        "ObjectPath": "/Script/UMG"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "PC",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+      "PropertyClass": {
+        "ObjectName": "Class'Overlay'",
+        "ObjectPath": "/Script/UMG"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "Pointer",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+      "PropertyClass": {
+        "ObjectName": "WidgetBlueprintGeneratedClass'UMG_MiniMap_Pointer_C'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.121"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "SafeZone_88",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+      "PropertyClass": {
+        "ObjectName": "Class'FallbackSafeZone'",
+        "ObjectPath": "/Script/SPGameFramework"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "TouchEventWidget",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+      "PropertyClass": {
+        "ObjectName": "Class'TouchEventPanel'",
+        "ObjectPath": "/Script/SPGameFramework"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "Txt_Floor",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | Transient | RepSkip",
+      "PropertyClass": {
+        "ObjectName": "Class'SPRichTextBlock'",
+        "ObjectPath": "/Script/SPGameFramework"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "UMG_Common_Top",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+      "PropertyClass": {
+        "ObjectName": "WidgetBlueprintGeneratedClass'UMG_Common_Top_C'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/CommonUserWidget/TopBar/UMG_Common_Top.64"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "UMG_MapView",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+      "PropertyClass": {
+        "ObjectName": "WidgetBlueprintGeneratedClass'UMG_MapView_C'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_MapUI/UMG_MapView\.16"
+      }
+    },
+    {
+      "Type": "ObjectProperty",
+      "Name": "WidgetSwitcher_View",
+      "Flags": "RF_Public | RF_LoadCompleted",
+      "ElementSize": 8,
+      "PropertyFlags": "BlueprintVisible | ExportObject | BlueprintReadOnly | DisableEditOnInstance | InstancedReference | RepSkip | PersistentInstance",
+      "PropertyClass": {
+        "ObjectName": "Class'WidgetSwitcher'",
+        "ObjectPath": "/Script/UMG"
+      }
+    }
+  ],
+  "FuncMap": {
+    "SetTouchEventPanelFocus": {
+      "ObjectName": "Function'UMG_BigMap_C:SetTouchEventPanelFocus'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.31"
+    }
+  },
+  "ClassFlags": "CLASS_ReplicationDataIsSetUp | CLASS_EditInlineNew | CLASS_CompiledFromBlueprint | CLASS_DefaultToInstanced | CLASS_HasInstancedReference",
+  "ClassWithin": {
+    "ObjectName": "Class'Object'",
+    "ObjectPath": "/Script/CoreUObject"
+  },
+  "ClassConfigName": "Engine",
+  "bCooked": true,
+  "ClassDefaultObject": {
+    "ObjectName": "UMG_BigMap_C'Default__UMG_BigMap_C'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.107"
+  },
+  "EditorTags": {
+    "BlueprintType": "BPTYPE_Normal"
+  }
+}
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_parent_instance_20261220/_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_WidgetTree.json
+{
+  "Type": "WidgetTree",
+  "Name": "WidgetTree",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'WidgetTree'",
+  "Outer": {
+    "ObjectName": "WidgetBlueprintGeneratedClass'UMG_MiniMap_Pointer_C'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.121"
+  },
+  "Properties": {
+    "RootWidget": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.CanvasPanel_34'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.1"
+    }
+  }
+}
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_parent_instance_20261220/_Game_UI_Common_UIBP_P_CommonSubModule_SubModule_BigMap_2K_UMG_BigMap__Game_UI_Common_UIBP_P_CommonSubModule_SubModule_BigMap_2K_UMG_BigMap.UMG_BigMap_C_WidgetTree.json
+{
+  "Type": "WidgetTree",
+  "Name": "WidgetTree",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'WidgetTree'",
+  "Outer": {
+    "ObjectName": "WidgetBlueprintGeneratedClass'UMG_BigMap_C'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.121"
+  },
+  "Properties": {
+    "RootWidget": {
+      "ObjectName": "CanvasPanel'UMG_BigMap_C:WidgetTree.CanvasPanel_Map'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.2"
+    }
+  }
+}
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_parent_instance_20261220/_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.Default__UMG_MiniMap_Pointer_C.json
+{
+  "Type": "UMG_MiniMap_Pointer_C",
+  "Name": "Default__UMG_MiniMap_Pointer_C",
+  "Flags": "RF_Public | RF_ClassDefaultObject | RF_ArchetypeObject | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "WidgetBlueprintGeneratedClass'/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C'",
+  "Package": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer",
+  "Properties": {
+    "bHasScriptImplementedTick": false,
+    "bHasScriptImplementedPaint": false
+  }
+}
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_parent_instance_20261220/_Game_UI_Common_UIBP_P_CommonSubModule_SubModule_BigMap_2K_UMG_BigMap__Game_UI_Common_UIBP_P_CommonSubModule_SubModule_BigMap_2K_UMG_BigMap.Default__UMG_BigMap_C.json
+{
+  "Type": "UMG_BigMap_C",
+  "Name": "Default__UMG_BigMap_C",
+  "Flags": "RF_Public | RF_ClassDefaultObject | RF_ArchetypeObject | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "WidgetBlueprintGeneratedClass'/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.UMG_BigMap_C'",
+  "Package": "/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap",
+  "Properties": {
+    "bAllowCrossLayerSubController": true,
+    "bHasScriptImplementedTick": false,
+    "bHasScriptImplementedPaint": false
+  }
+}
+denisrazuvaev@MacBook-Pro ~ %
