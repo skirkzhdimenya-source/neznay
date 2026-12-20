@@ -1802,3 +1802,46 @@ All offsets below are absolute offsets from the UObject address and remain evide
 - CP14 should first validate BaseChain at `+0x30` and read `ChildProperties` at `+0x50` for all three selected groups.
 - Only if +0x50 targets form valid FField nodes should CP14 inspect competing FField layouts and FFieldClass descriptors.
 - Avoid another generic FField scan of +0x30. No core capture is needed.
+
+
+## CP14 — UStruct BaseChain / ChildProperties validation probe prepared (2026-12-20)
+
+### Source and dependencies
+
+- Added `archive/source/tools/core_sdk_explorer/ustruct_childproperties_validation_probe.py`.
+- Initial source commit: `f701b5bfd7e4a705159fc5a1c6badfb5a36624bc`.
+- Follow-up commits for stronger SuperStruct sequence checks, bounded sample output, and a dedicated SPMapStatus sample:
+  - `7f60b087c6c4d72a92ec72f13817d88ffa11faac`
+  - `93b37b50569fd93cc6fa71a4be420952b70de62a`
+  - `8b13b8e44dfdf112d80f7a429561f21cb83427ac`
+- Latest source blob: `2baaf1dc62175827f23c89dff91f288f6d42b409`.
+- Immutable revision including CP14 and all dependencies: `ac4f5d45a31c3e8f46f4b0884791370078b9861c`.
+- Source length at readback: 34,357 bytes / 769 lines.
+- Imports the existing CP1 CoreAddressSpace reader, GUObjectArray discovery helper, and CP10 registry loader / self-test. It reuses the already committed gzip dataset and existing core; no re-export.
+- **Execution status: NOT RUN.** The source was committed and read back only. No successful py_compile, self-test, or user-side runtime output exists yet.
+
+### CP14 validation plan
+
+1. Revalidate exact existing core size and registry gzip size/SHA.
+2. Revalidate embedded main image slide, GUObjectArray header/chunks, FName allocator state and known FName controls.
+3. Revalidate all 40,673 UCLASS/USCRIPTSTRUCT/UFUNCTION source headers and reciprocal FUObjectItem entries.
+4. Read the actual `FStructBaseChain` prefix at `UStruct +0x30`:
+   - array pointer at relative +0x00;
+   - signed `NumStructBasesInChainMinusOne` candidate at relative +0x08;
+   - compare the array entries with the independently followed `SuperStruct` chain at absolute +0x40;
+   - expect each chain entry to point at the matching UObject's BaseChain subobject (`UObject VA +0x30`), in base-to-derived order;
+   - retain all unresolved, count, sequence and cycle exceptions in the report.
+5. Read `ChildProperties` candidate at absolute `UStruct +0x50` for UClass, UScriptStruct and UFunction, and classify pointer statuses.
+6. Only for file-backed `+0x50` heads, read bounded raw FField candidate windows and compare both layouts:
+   - UE 5.3+ candidate: VTable +0x00, ClassPrivate +0x08, Owner +0x10, Next +0x18, FName +0x20, Flags +0x28.
+   - pre-5.3 candidate: VTable +0x00, ClassPrivate +0x08, Owner +0x10, FFieldVariant tag at +0x18, Next +0x20, FName +0x28, Flags +0x30.
+7. Test candidate FFieldClass descriptor names, FName validity, flags, Owner semantics and Next chains together; include `SPMapStatus` explicitly. Preserve raw bytes beside every candidate interpretation.
+8. Keep the report labels `BaseChainLayoutValidated=NO`, `ChildPropertiesOffsetValidated=NO`, `FFieldLayoutValidated=NO`, `FPropertyLayoutValidated=NO` until the user-run data establishes them.
+
+### Output and invariants
+
+- Intended output: `/tmp/SilverPalace_UStruct_ChildProperties_Validation_<tag>.txt`.
+- Read-only `mmap.ACCESS_READ` of the existing core.
+- No new core capture, process attach, live memory read, game memory write, or IDA mutation.
+- No inference of UE 5.3+ versus pre-5.3 from the unresolved build string scan. Both candidate layouts must be compared empirically.
+- CP13's archived `+0x30` FField interpretation remains preserved unchanged as a false lead; CP14 correctly separates the BaseChain prefix from the `+0x50` ChildProperties candidate.
