@@ -268,3 +268,41 @@ Special tests:
 - Raw report is at the canonical path above after the GitHub move.
 - Current CP1 status: **COMPLETE**.
 - CP2 status: candidate address/layout discovery probe prepared in `archive/source/tools/core_sdk_explorer/fname_pool_candidate_layout_probe.py` (blob `086d1aa34e598c32d32f2ca6c867bb40088f0c8b`); not yet executed. FNamePool layout and name decoding remain NOT STARTED.
+
+
+## CP2 candidate layout probe executed on user's Mac — address domain resolved, allocator/name-entry hypothesis emerging (2026-12-20)
+
+### User-run output preserved
+- User downloaded both source files from immutable commit `64eabf9fc2eddeb5faf9578acb80bc36c02907f1`, ran `python3 -m py_compile` on both, then executed `fname_pool_candidate_layout_probe.py`.
+- The shell completed under `set -euo pipefail`; both downloads succeeded, the compile step did not abort, the probe ran, report existence test passed, and the final grep showed `PROBE_STATUS=COMPLETE` / `CANDIDATE_STATUS=UNRESOLVED`.
+- Raw output archived at `archive/reports/probes/SilverPalace_FNamePool_Candidate_Layout_Probe_20261220.txt`. It was read back from main after saving; transcription corrections were applied to the first pointer qword's raw bytes and one copied qword value. The archive is the persisted transcript of the output supplied in chat.
+
+### Address-domain finding — high confidence
+- Embedded main executable header was independently found in the core at file offset `0x114000`, segment 0. Its preferred `__TEXT` address is `0x100000000`; runtime header is `0x1004D0000`; therefore computed slide is `0x4D0000`.
+- The computed slide matches the historical value, but this run derives it from the embedded Mach-O rather than assuming it.
+- Treating `0x10D6BDE00` as an already-runtime/core VA maps it to file-backed segment 3 and returns 256/256 bytes.
+- Treating it as a preferred VA and adding the computed slide yields `0x10DB8DE00`, which maps to segment 4 but contains dense small integer-like data and no pointer candidates in the sampled qwords. The unshifted address contains a structured header-like area plus multiple mapped qword pointers.
+- **Conclusion:** the historical `NameRegistryCandidateRaw=0x10D6BDE00` is very likely already a runtime/core VA. Do not add the slide to this candidate. This is an address-domain conclusion; its exact semantic type is not yet fully confirmed.
+
+### Strong but still provisional allocator/name-pool evidence
+- At direct candidate `0x10D6BDE00`, bytes at offset `+0xC0` begin `00 00 00 00 4B 4C 57 52`; at `+0xC8` the next two 32-bit values are `0xAE` and `0x9348`; at `+0xD0` begin qwords that resolve to mapped data targets including `0x78D060010`, `0x78D24C010`, `0x78D30C010`, `0x78F064010`, `0x78F1D4010`, and `0x78F21C010`.
+- A plausible, **unconfirmed** interpretation is an enclosing NameRegistry/container at `0x10D6BDE00` with an allocator-like substructure beginning at `+0xC0`: an 8-byte lock-sized field, two 32-bit state fields (candidate CurrentBlock=`0xAE`, candidate CurrentByteCursor=`0x9348`), then a pointer array. These field names are hypotheses only; verify the pointer-table extent and slot semantics before adopting them.
+- Sample pointer targets contain compact strings preceded by small binary headers. Examples include `None`, `ByteProperty`, `IntProperty`, `BoolProperty`, `ball_l`, `ball_r`, `SetForcedLodModel`, `SetReverseCulling`, `Multiply_VectorVector`, and `OnProjectileStopCallback`.
+- Several observed 16-bit prefixes are numerically consistent with a possible FNameEntry-style header where `length = header >> 6`, low bit marks wide/narrow encoding, and entries are at least 2-byte aligned: `0x011E >> 6 = 4` (None), `0x0310 >> 6 = 12` (ByteProperty), `0x02C0 >> 6 = 11` (IntProperty), `0x0334 >> 6 = 12` (BoolProperty), `0x019A >> 6 = 6` (ball_l / ball_r), `0x046A >> 6 = 17` (SetForcedLodModel), and `0x061E >> 6 = 24` (OnProjectileStopCallback).
+- **Counterevidence/anomaly to resolve:** at `0x78D24C010`, the sample starts `82 04` then the bytes visually spell `AnimNode_SPWheelIK2`; `0x0482 >> 6 = 18`, while that text appears to contain 19 bytes. The next prefix is also not trivially explained by the same 16-bit/alignment rule. Do not silently truncate the name or declare the header format validated. Recheck exact bytes, string length, encoding, and possible pool variant/entry framing in the next probe.
+- The six sampled pointer targets are file-backed and each 48-byte read succeeded. This does not yet establish all pointer slots, block count/capacity, allocator semantics, or a full sequential parse.
+
+### Status and restrictions
+- CP2 candidate address-domain discovery: **COMPLETE** for the direct-vs-slide comparison.
+- Candidate type: **LIKELY NAME REGISTRY / CONTAINER WITH NAME-ENTRY DATA**, not fully confirmed.
+- Allocator offset `+0xC0`, CurrentBlock `0xAE`, CurrentByteCursor `0x9348`, Blocks pointer-array start `+0xD0`, FNameEntry header formula, block size, and entry stride: **HYPOTHESES / NOT VALIDATED**.
+- `FNamePoolLayoutValidated=NO`; `FNameDecodingPerformed=NO`; candidate probe's `CANDIDATE_STATUS=UNRESOLVED` remains accurate.
+- Read-only existing core; no new capture, process attach, live read, game write, or IDA change.
+- No IDA rename/comment/patch; CP2 is still offline layout discovery.
+
+### Next concrete step
+- Add a second read-only probe that tests the allocator-shaped candidate at `0x10D6BDEC0` without hardcoding UE block sizes or assuming all slots are valid.
+- Read only the bounded pointer-slot range implied by the provisional current-block value (`0..0xAE`), classify every slot/target with CP1, count null/unmapped/duplicate pointers, and report the last occupied slot.
+- Confirm whether `+0xD0` is truly a pointer table and whether slot `0xAE` maps to the candidate active block. Do not treat `0xAE` as CurrentBlock until this cross-check succeeds.
+- On several independent target blocks, test candidate 16-bit header decoding and sequential boundaries (narrow/wide, lengths, alignment, malformed cases). Explicitly isolate the `AnimNode_SPWheelIK2` discrepancy rather than forcing it through the parser.
+- Only once multiple block samples parse consistently should a small FName index/entry decoder be designed; no bulk extraction yet.
