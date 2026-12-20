@@ -71,6 +71,8 @@ def scan(space, objects, groups, blocks, block, cursor):
             head = struct.unpack("<Q", raw)[0]
             status = cp14.pointer_status(space, head)
             head_counts[category]["HEAD_" + status] += 1
+            if category == "UCLASS" and (node["name"] or "").startswith("Default__"):
+                head_counts[category]["DEFAULT_NAME_HEAD_" + status] += 1
             if status != "FILE_BACKED":
                 continue
             heads[(category, head)].append(node)
@@ -105,7 +107,7 @@ def scan(space, objects, groups, blocks, block, cursor):
         if raw is None:
             continue
         head = struct.unpack("<Q", raw)[0]
-        if (node["name"] or "").startswith("Default__") or head in objects:
+        if head in objects:
             uclass_review.append((node, head))
     REPORT.append("UCLASS_CLASS_TYPE_HISTOGRAM=" + repr(dict(all_class_types.most_common())))
     REPORT.append("UCLASS_DEFAULT_CLASS_TYPE_HISTOGRAM=" + repr(dict(default_class_types.most_common())))
@@ -117,21 +119,24 @@ def scan(space, objects, groups, blocks, block, cursor):
             space, head, node["va"], objects, blocks, block, cursor,
             name_cache, descriptor_cache
         )
-        REPORT.append(
-            f"UCLASS_REVIEW source={meta(node['va'], objects)!r} "
-            f"head=0x{head:X} head_is_uobject={int(head in objects)} "
-            f"head_object={meta(head, objects)!r} "
-            f"field_read={status} "
-            f"field_owner_raw={hex(field['owner_raw']) if field else None} "
-            f"field_owner={hex(field['owner_pointer']) if field else None} "
-            f"field_tag={field['owner_tag'] if field else None} "
-            f"field_name={field['name'] if field else None!r} "
-            f"field_name_status={field['name_status'] if field else None!r} "
-            f"field_next=0x{field['next']:X} "
-            f"field_next_status={field['next_status']}" if field else
-            f"UCLASS_REVIEW source={meta(node['va'], objects)!r} head=0x{head:X} "
-            f"head_object={meta(head, objects)!r} field_read={status}"
-        )
+        if field is None:
+            REPORT.append(
+                f"UCLASS_REVIEW source={meta(node['va'], objects)!r} "
+                f"head=0x{head:X} head_object={meta(head, objects)!r} "
+                f"field_read={status}"
+            )
+        else:
+            REPORT.append(
+                f"UCLASS_REVIEW source={meta(node['va'], objects)!r} "
+                f"head=0x{head:X} head_object={meta(head, objects)!r} "
+                f"field_owner_raw=0x{field['owner_raw']:X} "
+                f"field_owner=0x{field['owner_pointer']:X} "
+                f"field_tag={field['owner_tag']} "
+                f"field_name={field['name']!r} "
+                f"field_name_status={field['name_status']!r} "
+                f"field_next=0x{field['next']:X} "
+                f"field_next_status={field['next_status']}"
+            )
 
     REPORT.extend(["", "ALL CHILDPROPERTIES HEADS THAT ARE REGISTRY UOBJECTS"])
     for (category, head), nodes in sorted(heads.items(), key=lambda item:(item[0][0],item[0][1])):
@@ -237,7 +242,9 @@ def scan(space, objects, groups, blocks, block, cursor):
     mismatch_sources = 0
     mismatch_heads = set()
     mismatch_owners = collections.Counter()
-    for head, nodes in sorted(duplicate_groups["UFUNCTION"].items()):
+    for (category, head), nodes in sorted(heads.items(), key=lambda item:(item[0][0],item[0][1])):
+        if category != "UFUNCTION":
+            continue
         first, status = field_at(
             space, head, nodes[0]["va"], objects, blocks, block, cursor,
             name_cache, descriptor_cache
@@ -252,7 +259,9 @@ def scan(space, objects, groups, blocks, block, cursor):
         mismatch_heads.add(head)
         mismatch_owners[owner] += len(mismatched)
         REPORT.append(
-            f"UFUNCTION_NON_SELF_OWNER head=0x{head:X} owner={meta(owner, objects)!r} "
+            f"UFUNCTION_NON_SELF_OWNER head=0x{head:X} "
+            f"duplicate_head={int(len(nodes)>1)} source_count={len(nodes)} "
+            f"owner={meta(owner, objects)!r} "
             f"owner_is_group_source={int(owner in {n['va'] for n in nodes})} "
             f"sources={[{'name':n['name'],'va':hex(n['va']),'class_type':n['class_type'],'outer':meta(n['outer_va'],objects)} for n in nodes]!r}"
         )
