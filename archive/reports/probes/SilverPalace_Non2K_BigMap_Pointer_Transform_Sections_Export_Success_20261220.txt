@@ -1,0 +1,169 @@
+Last login: Sun Dec 20 07:16:31 on ttys001
+
+denisrazuvaev@MacBook-Pro ~ % >....                                              
+
+if [[ ! -f /tmp/SilverPalace_AES_Key_All342.txt ]]; then
+
+    echo "ERROR: existing AES file not found: /tmp/SilverPalace_AES_Key_All342.txt"
+
+    exit 1
+
+fi
+
+curl -fL "$URL" -o "$SOURCE.tmp"
+
+mv "$SOURCE.tmp" "$SOURCE"
+
+mkdir -p "$OUT"
+
+dotnet run --project "$PROJECT" -- /tmp/SilverPalace_AES_Key_All342.txt "$OUT" --bigmap-arrow-reference-only
+
+echo
+
+echo "=== NON-2K TRANSFORM SECTION JSON ==="
+
+find "$OUT" -type f -name '*MovieScene2DTransformSection_0*.json' -print
+
+echo
+
+echo "=== MAP_LOOP EXPORT REPORT ==="
+
+grep -nE 'MovieScene2DTransformSection_0|Map_Loop.MovieScene2DTransformTrack_[01]' "$OUT/MapWidgetBlueprintExport_Report.txt" || true
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+
+                                   Dload  Upload   Total   Spent    Left  Speed
+
+100 24344  100 24344    0     0  84280      0 --:--:-- --:--:-- --:--:-- 84527
+
+  /Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/MapWidgetBlueprintExport.csproj **succeeded with 12 warning(s)** in 0,6s
+
+    /Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/MapWidgetBlueprintExport.csproj : warning NU1902: Package 'SixLabors.ImageSharp' 3.1.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-gwg2-r3hj-4w44
+
+    /Users/denisrazuvaev/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj : warning NU1902: Package 'SixLabors.ImageSharp' 3.1.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-gwg2-r3hj-4w44
+
+    /Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/MapWidgetBlueprintExport.csproj : warning NU1903: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-j3p4-wp97-rph4
+
+    /Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/MapWidgetBlueprintExport.csproj : warning NU1903: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-j9gm-c75j-xc9q
+
+    /Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/MapWidgetBlueprintExport.csproj : warning NU1903: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-jjfr-hcj7-qf5w
+
+    /Users/denisrazuvaev/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj : warning NU1903: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-j3p4-wp97-rph4
+
+    /Users/denisrazuvaev/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj : warning NU1903: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-j9gm-c75j-xc9q
+
+    /Users/denisrazuvaev/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj : warning NU1903: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-jjfr-hcj7-qf5w
+
+    /Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/MapWidgetBlueprintExport.csproj : warning NU1903: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-v76p-62qx-wwq2
+
+    /Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/MapWidgetBlueprintExport.csproj : warning NU1902: Package 'SixLabors.ImageSharp' 3.1.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-wmxv-xphr-5c9g
+
+    /Users/denisrazuvaev/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj : warning NU1903: Package 'SixLabors.ImageSharp' 3.1.12 has a known high severity vulnerability, https://github.com/advisories/GHSA-v76p-62qx-wwq2
+
+    /Users/denisrazuvaev/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj : warning NU1902: Package 'SixLabors.ImageSharp' 3.1.12 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-wmxv-xphr-5c9g
+
+    /Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/MapWidgetBlueprintExport.cs(40,14): warning CS0219: Переменной "bigMapArrowTexturePackageSuffix" присвоено значение, но оно ни разу не использовано.
+
+    /Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/MapWidgetBlueprintExport.cs : MapWidgetBlueprintExport net11.0 succeeded with 7 warning(s) (1,3s)
+
+    /Users/denisrazuvaev/CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj : CUE4Parse-Conversion net10.0 succeeded with 6 warning(s) (0,2s)
+
+Map widget Blueprint export complete.
+
+Default key validation: PASS
+
+Mounted VFS: 17
+
+Indexed files: 200959
+
+Target packages: 4
+
+Texture2D objects: 1
+
+PNG export results: 1
+
+Successful PNG exports: 1
+
+DataTables with JSON dumps: 0
+
+Other object JSON dumps: 250
+
+Package load errors: 0
+
+Report: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/MapWidgetBlueprintExport_Report.txt
+
+Output: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220
+
+=== NON-2K TRANSFORM SECTION JSON ===
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_BigMap_MovieScene2DTransformSection_0_C9D706C160CB936E.json
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_BigMap_MovieScene2DTransformSection_0_B2DE33A754C0E8F9.json
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_BigMap_MovieScene2DTransformSection_0_8421B2B2918626B9.json
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_MiniMap_Pointer_MovieScene2DTransformSection_0_B6AA8C9AD784B986.json
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_MiniMap_Pointer_MovieScene2DTransformSection_0_4CC4B1AFDAC9F588.json
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_BigMap_MovieScene2DTransformSection_0_5B4C078673B9A446.json
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_MiniMap_Pointer_MovieScene2DTransformSection_0_FA7D5A80F73BD9BD.json
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_MiniMap_Pointer_MovieScene2DTransformSection_0_CF4F74EC0F8D85ED.json
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_MiniMap_Pointer_MovieScene2DTransformSection_0_D7D7A485C3085F11.json
+
+=== MAP_LOOP EXPORT REPORT ===
+
+158: EXPORT: MovieScene2DTransformSection | MovieScene2DTransformSection_0 | object=UMovieScene2DTransformSection
+
+159: OBJECT_JSON: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_BigMap_MovieScene2DTransformSection_0_C9D706C160CB936E.json | package=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap | object=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.UMG_BigMap_C:Common_In_INST.Common_In.MovieScene2DTransformTrack_1.MovieScene2DTransformSection_0
+
+160: EXPORT: MovieScene2DTransformSection | MovieScene2DTransformSection_0 | object=UMovieScene2DTransformSection
+
+161: OBJECT_JSON: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_BigMap_MovieScene2DTransformSection_0_8421B2B2918626B9.json | package=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap | object=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.UMG_BigMap_C:Map_In_INST.Map_In.MovieScene2DTransformTrack_0.MovieScene2DTransformSection_0
+
+162: EXPORT: MovieScene2DTransformSection | MovieScene2DTransformSection_0 | object=UMovieScene2DTransformSection
+
+163: OBJECT_JSON: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_BigMap_MovieScene2DTransformSection_0_B2DE33A754C0E8F9.json | package=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap | object=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.UMG_BigMap_C:Pop_In_INST.Pop_In.MovieScene2DTransformTrack_0.MovieScene2DTransformSection_0
+
+164: EXPORT: MovieScene2DTransformSection | MovieScene2DTransformSection_0 | object=UMovieScene2DTransformSection
+
+165: OBJECT_JSON: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_BigMap_MovieScene2DTransformSection_0_5B4C078673B9A446.json | package=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap | object=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.UMG_BigMap_C:Pop_Out_INST.Pop_Out.MovieScene2DTransformTrack_0.MovieScene2DTransformSection_0
+
+175: OBJECT_JSON: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_BigMap_EaseInFunction_40CD52544E7A3D3B.json | package=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap | object=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.UMG_BigMap_C:Common_In_INST.Common_In.MovieScene2DTransformTrack_1.MovieScene2DTransformSection_0.EaseInFunction
+
+177: OBJECT_JSON: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_BigMap_EaseOutFunction_8D169299497599FC.json | package=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap | object=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.UMG_BigMap_C:Common_In_INST.Common_In.MovieScene2DTransformTrack_1.MovieScene2DTransformSection_0.EaseOutFunction
+
+187: OBJECT_JSON: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_BigMap_EaseInFunction_94C0D7D02973684D.json | package=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap | object=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.UMG_BigMap_C:Map_In_INST.Map_In.MovieScene2DTransformTrack_0.MovieScene2DTransformSection_0.EaseInFunction
+
+189: OBJECT_JSON: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_BigMap_EaseOutFunction_B5460095AC2AF386.json | package=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap | object=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.UMG_BigMap_C:Map_In_INST.Map_In.MovieScene2DTransformTrack_0.MovieScene2DTransformSection_0.EaseOutFunction
+
+199: OBJECT_JSON: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_BigMap_EaseInFunction_669D980051B6FD20.json | package=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap | object=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.UMG_BigMap_C:Pop_In_INST.Pop_In.MovieScene2DTransformTrack_0.MovieScene2DTransformSection_0.EaseInFunction
+
+201: OBJECT_JSON: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_BigMap_EaseOutFunction_B896640A76DF3D3B.json | package=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap | object=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.UMG_BigMap_C:Pop_In_INST.Pop_In.MovieScene2DTransformTrack_0.MovieScene2DTransformSection_0.EaseOutFunction
+
+207: OBJECT_JSON: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_BigMap_EaseInFunction_97B81BF1FCAD61E2.json | package=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap | object=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.UMG_BigMap_C:Pop_Out_INST.Pop_Out.MovieScene2DTransformTrack_0.MovieScene2DTransformSection_0.EaseInFunction
+
+209: OBJECT_JSON: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_BigMap_EaseOutFunction_0FB928F99BF1DF34.json | package=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap | object=/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.UMG_BigMap_C:Pop_Out_INST.Pop_Out.MovieScene2DTransformTrack_0.MovieScene2DTransformSection_0.EaseOutFunction
+
+403: EXPORT: MovieScene2DTransformSection | MovieScene2DTransformSection_0 | object=UMovieScene2DTransformSection
+
+404: OBJECT_JSON: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_MiniMap_Pointer_MovieScene2DTransformSection_0_CF4F74EC0F8D85ED.json | package=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer | object=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C:Click_Loop_INST.Click_Loop.MovieScene2DTransformTrack_0.MovieScene2DTransformSection_0
+
+405: EXPORT: MovieScene2DTransformSection | MovieScene2DTransformSection_0 | object=UMovieScene2DTransformSection
+
+406: OBJECT_JSON: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_MiniMap_Pointer_MovieScene2DTransformSection_0_D7D7A485C3085F11.json | package=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer | object=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer_C:Map_Click_INST.Map_Click.MovieScene2DTransformTrack_0.MovieScene2DTransformSection_0
+
+407: OBJECT_JSON: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_MiniMap_Pointer_MovieScene2DTransformSection_0_FA7D5A80F73BD9BD.json | package=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer | object=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer_C:Map_Click_INST.Map_Click.MovieScene2DTransformTrack_1.MovieScene2DTransformSection_0
+
+408: EXPORT: MovieScene2DTransformSection | MovieScene2DTransformSection_0 | object=UMovieScene2DTransformSection
+
+410: OBJECT_JSON: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_MiniMap_Pointer_MovieScene2DTransformSection_0_B6AA8C9AD784B986.json | package=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer | object=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieScene2DTransformTrack_0.MovieScene2DTransformSection_0
+
+411: OBJECT_JSON: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_MiniMap_Pointer_MovieScene2DTransformSection_0_4CC4B1AFDAC9F588.json | package=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer | object=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieScene2DTransformTrack_1.MovieScene2DTransformSection_0
+
+412: OBJECT_JSON: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220/UMG_MiniMap_Pointer_MovieScene2DTransformSection_0_4CC4B1AFDAC9F588.json | package=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer | object=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieScene2DTransformTrack_1.MovieScene2DTransformSection_0
+
+denisrazuvaev@MacBook-Pro ~ %

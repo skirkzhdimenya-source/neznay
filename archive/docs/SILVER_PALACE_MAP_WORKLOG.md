@@ -3349,3 +3349,42 @@ Apply the crop transform only to the exact selected PNG (verify its SHA-256 at i
 - Worklog reread: `archive/docs/SILVER_PALACE_MAP_WORKLOG.md`, blob `fe3eea336ab82a2fa10a61314f975eb725f9d42c`.
 - `j.txt` remains unchanged at blob `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
 - No macOS build or exporter run is claimed.
+
+
+## 109. Non-2K Pointer Map_Loop transform sections exported successfully — 2026-12-20
+
+### Raw user result preserved
+- Complete terminal output is archived verbatim at `archive/reports/probes/SilverPalace_Non2K_BigMap_Pointer_Transform_Sections_Export_Success_20261220.txt`.
+- The user fetched the current committed exporter into the existing local project `~/SilverPalaceMapInventory/chest_probe/MapWidgetBlueprintExport.csproj` and ran only `--bigmap-arrow-reference-only`.
+- Output was written to the fresh directory `~/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220`; previous exports were not overwritten.
+
+### Confirmed run result
+- The .NET `net11.0` exporter build and execution succeeded. The output explicitly reports `Map widget Blueprint export complete`, `Default key validation: PASS`, `Target packages: 4`, `Package load errors: 0`, `Other object JSON dumps: 250`, and one successful PNG export.
+- Mounted VFS: 17; indexed files: 200,959.
+- The previous `PathTooLongException` is resolved: the report now writes hashed short-name JSON files and retains each full package/object path on the `OBJECT_JSON` line.
+- The exact non-`_2K` Pointer `Map_Loop` transform sections were successfully written:
+  - Track 0: `UMG_MiniMap_Pointer_MovieScene2DTransformSection_0_B6AA8C9AD784B986.json`, report object path ends in `Map_Loop.MovieScene2DTransformTrack_0.MovieScene2DTransformSection_0`.
+  - Track 1: `UMG_MiniMap_Pointer_MovieScene2DTransformSection_0_4CC4B1AFDAC9F588.json`, report object path ends in `Map_Loop.MovieScene2DTransformTrack_1.MovieScene2DTransformSection_0`.
+- The `find` output also lists four `UMG_BigMap` 2K section JSON files and three additional Pointer sections from `Click_Loop` / `Map_Click`. Those are separate animation objects; do not confuse them with the two exact `Map_Loop` sections above.
+
+### Warnings, not build failures
+- NuGet emitted NU1902/NU1903 audit warnings for `SixLabors.ImageSharp 3.1.12` in the exporter and CUE4Parse-Conversion dependency graph. The raw report preserves the advisory URLs and severities. No dependency update was included in this fix.
+- Compiler warning CS0219 says `bigMapArrowTexturePackageSuffix` is assigned but unused. The exporter still completed successfully; cleanup is optional and should not distract from reading the animation data.
+
+### What this proves and what it does not
+- It proves the filename fix works on the user's Mac, the focused four-package export loads successfully, and both required non-`_2K` `Map_Loop` transform sections now exist on disk.
+- It does not yet reveal the scale/translation/rotation key values inside those sections; they have not been printed or interpreted in this turn.
+- It does not prove which runtime code calls `PlayAnimation`, whether the loop actually starts on the off-screen transition, or how the number of loops is configured.
+
+### Next exact operation
+1. Read only the two exact JSON files above from the fresh output directory and print their complete JSON contents; no rebuild, broad scan, or re-extraction is necessary.
+2. Interpret the channels and keyframes using the already established `Map_Loop` binding map in §107: transform Track 0 is bound to `Img_Track_1`, and Track 1 is bound to `Img_Track_2`.
+3. Separately trace the runtime start/stop calls for `Map_Loop`, `Track_In`, and `Track_Out`. Do not infer playback from the WidgetAnimation names.
+4. Keep Swift HUD, central marker, map projection/crop, player position, C reader, schema, and window chrome untouched until the authentic notched arrow/material and animation are fully grounded.
+
+### State before archival commit
+- `main`: `f1b505b35cb090aa0f685d6e50b5585a7642362b`.
+- Rules reread: `archive/docs/REPOSITORY_RULES.md`, blob `2bf0485c6621b366467ceae364cfc983cc10a20c`.
+- Worklog reread: `archive/docs/SILVER_PALACE_MAP_WORKLOG.md`, blob `36a33af8980aec1d26d3a747469b1cf4db943f94`.
+- `j.txt` remains unchanged at blob `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
+- The exporter fix from §108 was validated by the successful Mac run; no HUD runtime test is claimed.
