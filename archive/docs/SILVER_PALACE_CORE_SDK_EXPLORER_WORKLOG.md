@@ -1381,7 +1381,8 @@ The probe must rank aligned pointer/scalar slots by cross-sample behavior and ex
 - Initial source commit: `0a58fcbef8075cf9e240a4ddb5ff05b05eecf2d1`.
 - Follow-up commit to include custom UClass-derived categories ending in `Class`: `a08f6c5b459cd53baf8f8bdf7b0a933f35773a91`.
 - Latest source commit: `d167e71194a2f7ad6af71cc5b58ca834ed998786`.
-- Latest source blob SHA: `4cec75cc428a3d9eae6224e6898d9ce7c9f758b9`.
+- Final source commit: `1d54d72d18b565d496722098c6aaf3f0803ce0d2`.
+- Final source blob SHA: `453c1e90392d87fa3884b70d7b05e465713a0e8e`.
 - The source imports the validated `core_address_space_probe.py` and `guobjectarray_discovery_probe.py`.
 - It verifies the exact existing core size, existing gzip dataset size and SHA-256, full JSONL row count/order and unique object count, embedded image slide, exact UObject array header, all 16 chunk slots (six active file-backed, ten inactive NULL), and exact object-item pointer reciprocity for every selected sample.
 - It maps all non-NULL object VAs, then selects every registry object whose class type is a UClass-derived class descriptor (`Class` / names ending in `Class`), a UScriptStruct, a UFunction/DelegateFunction/LuaFunction, or a UEnum.
@@ -1400,3 +1401,10 @@ The probe must rank aligned pointer/scalar slots by cross-sample behavior and ex
 - The output is newly created only; existing report path causes refusal rather than overwrite.
 - Review per-category offsets, registry-target class distributions, non-UObject file-backed pointer distributions, control samples and all header-match/read-failure counts before naming fields.
 - Any candidate such as `SuperStruct`, `Children`, `Next` or `ChildProperties` must stay `HYP_` until validated across parent/child controls and distinct object categories.
+
+
+### Final probe safety limitation
+
+- The final source also states explicitly that the true allocation extent of each UObject is not yet known. The fixed 0x200-byte read can extend beyond a smaller object's true allocation, so high-offset pointer correlations may include adjacent allocator data. The report flags this as `AdjacentAllocationNoise=REVIEW_REQUIRED`.
+- Treat high-offset candidates as provisional until an object-size/property-size model is established and the same slot behavior is confirmed with object-specific bounds.
+- Final source commit: `1d54d72d18b565d496722098c6aaf3f0803ce0d2`; source blob `453c1e90392d87fa3884b70d7b05e465713a0e8e`.
