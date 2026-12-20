@@ -2452,7 +2452,7 @@ CP20 broadened the +0x58/+0x5C test to every distinct property owner represented
 ### Source and immutable snapshot
 
 - Added \`archive/source/tools/core_sdk_explorer/ffield_property_link_order_and_owner_heads_probe.py\`.
-- Current immutable source revision: \`75a1ab179c94bcfef21e372fc25d3eef28791036\`; source Git blob: \`bd152c03a44a2ce63828be92335a24990aa071e2\`.
+- Current immutable source revision: \`f1df44dbe367d902fe75525198a2a4d97de99704\`; source Git blob: \`e6e9afebdc7ef3bac79587582d5b45441bb42822\`.
 - The source was read back from current \`main\`; the per-owner target accumulator was corrected to \`defaultdict(list)\` before preparing the run block.
 - All eight inherited dependencies plus CP21 were checked against the current recursive tree and exact blob identities:
   CP1 \`f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147\`;
@@ -2463,7 +2463,7 @@ CP20 broadened the +0x58/+0x5C test to every distinct property owner represented
   CP18 \`b9a1fe2df393d12190e90522a1e9226dc0aebb86\`;
   CP19 \`023c27669ffa2b44ee6883eddec4ed2cccfd5734\`;
   CP20 \`104050910345afc823a7e2e6d6c8d5f0112ef770\`;
-  CP21 \`bd152c03a44a2ce63828be92335a24990aa071e2\`.
+  CP21 \`e6e9afebdc7ef3bac79587582d5b45441bb42822\`.
 - Source hashes/readback are verified. Assistant-side compile and runtime were not performed; user-side \`py_compile\`, self-test and probe run remain pending.
 
 ### Scope
@@ -2473,6 +2473,7 @@ CP20 broadened the +0x58/+0x5C test to every distinct property owner represented
 - Compare raw \`+0x38\` bit occurrence rates between fields with non-null and null link values. These remain raw bit correlations; no \`CPF_*\` meanings are assigned.
 - Scan qwords in each field owner UObject from \`+0x60\` through \`+0x178\` and identify exact pointers into the known ChildProperties FField set. For each match, walk all four candidate link relations and record termination/cycle/chain length.
 - No property-link member names are promoted. No IDA mutation, process attach, live-memory read, game-memory write, new core capture or registry regeneration.
+- Owner-object qword matches are candidate references only: allocation extents are not independently validated, so the fixed scan range may include adjacent bytes.
 
 ### Output and execution status
 
