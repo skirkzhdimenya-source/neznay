@@ -3469,10 +3469,9 @@ Apply the crop transform only to the exact selected PNG (verify its SHA-256 at i
 - No current evidence proves whether \`Map_Loop\` auto-plays, is started by a Blueprint-generated function, is started by an animation-player extension, or is controlled outside the Pointer widget by another system.
 
 ### Next exact read-only operation
-- Inspect the already-existing fresh JSON output directory \`~/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220\` and its \`MapWidgetBlueprintExport_Report.txt\`.
-- From that existing export only, enumerate the non-\`_2K_\` Pointer package's \`WidgetBlueprintGeneratedClass\`, \`WidgetAnimationPlayerDataExtension\`, and \`UFunction\` / generated-function objects; read their serialized \`Animations\`, \`Extensions\`, \`Children\`, function script/bytecode fields, and any animation/autoplay flags.
-- Do not rerun the exporter or touch the Pak/UTOC sources unless that inspection proves a required class/function object was not dumped. Do not broaden to 2K Pointer.
-- After inspecting the class/function objects, search the Lua/native bridge only for a concrete missing link if the class export does not contain the playback logic.
+- Completed in §112: the existing export was inspected (123 Pointer package objects, including the class and animation-player extension); no UFunction or event-graph objects were present in that export.
+- Completed in §113: the full Lua controller report was cross-scanned and revealed the direct \`Map_Loop\` call in \`OnShow\`; \`UpdatePointer\` itself still does not start animations.
+- Next investigate whether another controller/native path calls \`Track_In\` or \`Track_Out\`. Do not re-export or rebuild for the data already present.
 
 ### Scope guardrails
 - Continue only the off-screen BigMap indicator composite and animation trigger.
@@ -3514,9 +3513,9 @@ Apply the crop transform only to the exact selected PNG (verify its SHA-256 at i
 
 ### Current conclusion about playback trigger
 - Combined with §111, the BigMap Lua controller's \`UpdatePointer\` path remains only a per-tick visibility/position/rotation updater; it contains no animation invocation.
-- The focused class export does not expose a Blueprint \`UFunction\`/event-graph object to inspect for playback calls. No trigger for \`Map_Loop\`, \`Track_In\`, or \`Track_Out\` is confirmed yet.
+- The focused class export itself does not expose a Blueprint `UFunction`/event-graph object to inspect for playback calls. §113 subsequently identifies the parent BigMap controller's explicit `Map_Loop` call in `OnShow`; the trigger for `Track_In` and `Track_Out` remains unlocated.
 - Do not infer autoplay solely because the animation objects are registered in the WidgetBlueprintGeneratedClass or because the player extension contains \`AnimationInfoByName\`.
-- A likely next target is the native implementation or Lua binding of \`SPUserWidgetBase\` / \`WidgetAnimationPlayerDataExtension\` animation playback, or a parent/controller caller that invokes the Pointer's exposed animation properties. Search for the exact animation names or the Pointer widget's animation-player APIs while keeping the investigation limited to the off-screen composite.
+- The parent BigMap controller's `Map_Loop` call is now confirmed in §113. The next target is the caller/engine bridge for `Track_In` and `Track_Out`; search for those exact animation property names and any `PlayAnimation` invocation on the Pointer, without broadening to unrelated map animations.
 
 ### Scope guardrails
 - Continue only the off-screen BigMap indicator composite and its playback trigger.
@@ -3528,4 +3527,56 @@ Apply the crop transform only to the exact selected PNG (verify its SHA-256 at i
 - \`main\`: \`426594189a47793df445c4709f675391ddf0607b\`.
 - Rules reread: \`archive/docs/REPOSITORY_RULES.md\`, blob \`2bf0485c6621b366467ceae364cfc983cc10a20c\`.
 - Worklog reread: \`archive/docs/SILVER_PALACE_MAP_WORKLOG.md\`, blob \`515ba98f5269d090327e8058e8807dbc9daf3a05\`.
+- \`j.txt\` remains unchanged at blob \`2539ded92b4f009a6e123df2ecd36fa98def0aa7\`.
+
+
+## 113. Map_Loop is explicitly started by BigMap OnShow; Track_In/Out remain unresolved — 2026-12-20
+
+### Exact callsite from the already archived Lua source report
+- Source: \`archive/reports/probes/SilverPalace_BigMap_UpdatePointer_Lua_Probe.txt\`, generated from the existing \`UMG_BigMap_Main\` Lua bytecode.
+- The function header is \`function c_UMG_BigMap_Main:OnShow()\` (Lua source line 746 in the archived excerpt). Its body performs:
+  - \`self.bTagSelected = false\`;
+  - clears \`self.OverlapList\`;
+  - resets modal-list state;
+  - calls \`UpdateZoom()\` and \`UpdateMapName()\`;
+  - then calls **\`self.WidgetBP.Pointer:PlayAnimation(self.WidgetBP.Pointer.Map_Loop, 0, 0)\`** (Lua source line 753).
+- This establishes a concrete runtime trigger for \`Map_Loop\`: the parent BigMap controller calls it from \`OnShow\`, as the large map is shown. It is not conditioned on \`CalcRectIndicator\` returning out-of-bounds.
+- The arguments are preserved exactly as exported: \`Map_Loop, 0, 0\`. Do not infer the meaning of the two zero arguments in this report; no separate signature/API contract has yet been confirmed.
+- The call occurs before the remainder of OnShow (currency list update, panel alignment, opening the BigMap panel, setting pointer scale/visibility, input setup).
+
+### Relationship to the off-screen visibility branch
+- §111 remains correct: \`UpdatePointer\` is called from the per-frame BigMap tick and only uses \`CalcRectIndicator\` to toggle \`Panel_Arrow\`, \`Panel_Track\`, and \`Button_Track\`, position the Pointer, and rotate \`Panel_Track\`. It does not call \`PlayAnimation\`.
+- Therefore the known behavior is:
+  1. BigMap \`OnShow\` starts \`Map_Loop\` on the Pointer.
+  2. Per-frame \`UpdatePointer\` independently shows/collapses the off-screen visual layers according to \`InEllipse\`.
+  3. When the character is in-bounds the visual layers are collapsed; when out-of-bounds they are shown. The animation player is not restarted by each bounds transition in this Lua controller.
+- This is consistent with the ring pulse appearing when the off-screen indicator is visible, even though its loop is started at BigMap show time rather than at the out-of-bounds crossing.
+
+### Track_In and Track_Out search result
+- A complete scan of the decompiled source excerpt found no call to \`Pointer:PlayAnimation(Pointer.Track_In...)\`, \`Pointer:PlayAnimation(Pointer.Track_Out...)\`, nor a call to \`StopAnimation\` for those Pointer animations in \`c_UMG_BigMap_Main\`.
+- The same source contains \`PlayAnimation\` calls for the separate \`Multiple_Select.Select_In\` and \`Multiple_Select.Select_Out\` animations; those are unrelated to the off-screen Pointer.
+- The Pointer class does export the \`Track_In\` and \`Track_Out\` WidgetAnimation assets and the animation-player extension registers them (§112), but their runtime caller remains unverified. Do not claim they are unused globally.
+- \`OnHidden\` (source lines 1044–1063) contains input cleanup and \`RemoveOperation()\`, but no explicit Pointer animation stop in this controller. No claim is made about animation behavior after the widget is hidden.
+
+### Updated conclusion
+- **Confirmed:** \`Map_Loop\` is explicitly started in BigMap \`OnShow\`.
+- **Not confirmed:** what invokes \`Track_In\` and \`Track_Out\`; whether another system stops \`Map_Loop\` on hide; and the exact loop-count semantics of the two literal zero arguments.
+- The export metadata itself has no autoplay flag; that does not contradict the explicit Lua call found here.
+
+### Next exact operation
+1. Search the remaining relevant Lua/UI controller modules and native bridge for references to the Pointer animation properties \`Track_In\` and \`Track_Out\`, and for calls on \`WidgetBP.Pointer\` to \`PlayAnimation\` / \`StopAnimation\`.
+2. If the references do not appear in Lua, inspect the native animation-player API bridge used by \`SPUserWidgetBase\` / \`WidgetAnimationPlayerDataExtension\` and the Pointer class's construction/visibility callbacks.
+3. Keep the query narrow: no 2K widget, minimap subsystem, central marker, map projection/crop, player position, C reader, schema, or window chrome changes.
+
+### Scope guardrails
+- Continue only the off-screen BigMap indicator composite and its playback trigger.
+- Preserve §110's confirmed layer mapping and scale/opacity keyframes.
+- No HUD code was changed and no game runtime test was performed.
+
+### State before archival commit
+- \`main\`: \`c41da3d3816044f45494b2aa7671b6f9c3ab964b\`.
+- Rules reread: \`archive/docs/REPOSITORY_RULES.md\`, blob \`2bf0485c6621b366467ceae364cfc983cc10a20c\`.
+- Worklog reread: \`archive/docs/SILVER_PALACE_MAP_WORKLOG.md\`, blob \`39690700d7494e4cc33383bf7b4e61af4f7519b3\`.
+- The full Lua source report remains at \`archive/reports/probes/SilverPalace_BigMap_UpdatePointer_Lua_Probe.txt\`, blob \`715005edb02aa9ec6077568d9be18b542a4020af\`.
+- The freshly uploaded Pointer class/animation-player export remains at \`archive/reports/probes/SilverPalace_Non2K_BigMap_Pointer_Class_And_Animation_Player_Export_20261220.txt\`.
 - \`j.txt\` remains unchanged at blob \`2539ded92b4f009a6e123df2ecd36fa98def0aa7\`.
