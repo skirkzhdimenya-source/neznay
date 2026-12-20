@@ -675,3 +675,61 @@ Each record also reported the expected common VTable `0x10C977FE8`, ClassPrivate
 - Separately validate the count-like 379,591 field and determine the enclosing FUObjectArray/global reference. Do not start a full registry enumeration until chunk-table coverage, count semantics and file-backed extents are independently checked.
 - Then use additional known UObject FName words as controlled cross-checks of the already supported FNameEntryId mapping. Keep the second FName word raw.
 - No IDA changes until separately approved and evidence-backed.
+
+
+## CP3 — bounded item-record and count-candidate validation probe prepared (2026-12-20)
+
+### Source
+
+- Added `archive/source/tools/core_sdk_explorer/guobjectarray_item_and_count_validation_probe.py`.
+- Current source blob SHA: `ec009dd124632ba8cf49c5420b96fe15f1d40502`; 24,404 bytes.
+- Source commit: `a68ec81dd00d8fcafa6f3647053fb73f15b50778`.
+- The probe imports the already validated `core_address_space_probe.py` and `guobjectarray_discovery_probe.py` from the same directory. It recomputes the embedded image slide and refuses to continue if the runtime candidate differs from the previously validated `0x10DA05EB8`.
+- Source preparation was syntax-checked with `python3 -m py_compile` on the authoring copy. The committed file has been read back from GitHub and inspected; it has **not** yet been run against the user's core. Do not describe it as executed or user-validated.
+
+### Scope and bounded method
+
+- Opens only the existing `~/sp.multikey.core` through the CP1 reader's read-only mmap path. No new capture, process attach, live-memory access, game write, or IDA change.
+- Reads the 0x20-byte runtime structure candidate as raw `QQIIII` fields and prints the pointer/count/capacity candidates without declaring their semantics from names alone.
+- Reads 16 pointer-table slots (0..15), not just the previously sampled first 12.
+- Tests the currently supported snapshot candidate only: 65,536 items per chunk, 0x18-byte item stride, UObject pointer at item +0x00.
+- Reads the full 0x18-byte records for the four established controls and prints the six raw uint32 words / exact bytes. Fields at +0x08, +0x0C, +0x10 and +0x14 remain uninterpreted.
+- Samples no more than 256 object indices: fixed positions distributed across each candidate active chunk, ±8 neighbors around each known control index, and the final 32 indices below the raw NumElements candidate. For each non-null file-backed object pointer, it reads a 0x28-byte UObject header and tests the reciprocal invariant `UObject.InternalIndex == sampled item index`; it additionally requires file-backed VTable and ClassPrivate targets for a sample to count as reciprocal-valid.
+- Reports per-chunk counters, up to four reciprocal examples per chunk, and raw value distributions for the four item dwords beyond the object pointer. These distributions are evidence only, not field-name assignments.
+- Performs a small count-boundary check at `NumElements-1`, `NumElements`, and `NumElements+1`. It reads the 0x18-byte item at/after the count boundary but deliberately does **not** dereference any object pointer outside the raw count candidate.
+- Checks whether the candidate raw fields are arithmetically consistent with the previously supported chunk-size hypothesis: `MaxElements == MaxChunks * 65536`, `NumChunks == ceil(NumElements / 65536)`, active chunk slots file-backed and unique, and `NumElements <= MaxElements`. Even a passing result remains a structural consistency check, not by itself proof of the C++ field names.
+- Reads only a 0x40-byte window immediately preceding the runtime candidate to preserve adjacent raw context relevant to locating an enclosing object; does not assign that preceding memory to FUObjectArray fields.
+- Output: `/tmp/SilverPalace_GUObjectArray_Item_And_Count_Validation_Probe.txt`.
+
+### Exact next run
+
+Download all three scripts from the immutable source commit, compile, and run against the existing core:
+
+```bash
+set -euo pipefail
+
+BASE="https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/a68ec81dd00d8fcafa6f3647053fb73f15b50778/archive/source/tools/core_sdk_explorer"
+
+curl -fL "$BASE/core_address_space_probe.py" -o /tmp/core_address_space_probe.py
+curl -fL "$BASE/guobjectarray_discovery_probe.py" -o /tmp/guobjectarray_discovery_probe.py
+curl -fL "$BASE/guobjectarray_item_and_count_validation_probe.py" -o /tmp/guobjectarray_item_and_count_validation_probe.py
+
+test -s /tmp/core_address_space_probe.py
+test -s /tmp/guobjectarray_discovery_probe.py
+test -s /tmp/guobjectarray_item_and_count_validation_probe.py
+
+python3 -m py_compile /tmp/core_address_space_probe.py /tmp/guobjectarray_discovery_probe.py /tmp/guobjectarray_item_and_count_validation_probe.py
+python3 /tmp/guobjectarray_item_and_count_validation_probe.py
+
+REPORT="/tmp/SilverPalace_GUObjectArray_Item_And_Count_Validation_Probe.txt"
+test -s "$REPORT"
+grep -E '^(ComputedSlide=|ComputedRuntimeArrayAddressCandidate=|HistoricalRuntimeCandidateMatchesComputed=|ObjectsPointerCandidate=|MaxElementsCandidateRaw=|NumElementsCandidateRaw=|MaxChunksCandidateRaw=|NumChunksCandidateRaw=|ARRAY_SHAPE_CHECK|ArrayShapeArithmeticCandidate=|CONTROL_OBJECT|ControlObjectsValidated=|CONTROL_ITEM|  label=|ControlItemPointerMatches=|SampleIndexCount=|CHUNK_SAMPLE_SUMMARY|RECIPROCAL_SAMPLE|ITEM_RAW_FIELD|COUNT_BOUNDARY|LastAllocatedIndexInternalIndexMatch=|COUNT_CANDIDATE_STATUS=|ReciprocalObjectSamplesTotal=|ChunksWithReciprocalSamples=|ReadRequests=|ReadSuccesses=|ReadFailures=|BytesReturned=|CoreModified=|GUOBJECTARRAY_ITEM_VALIDATION_STATUS=)' "$REPORT" || true
+```
+
+### Interpretation guardrails and acceptance criteria
+
+- A reciprocal item-to-UObject match at additional indices, especially across more chunks, strengthens the tested stride/pointer-offset mapping; it still does not identify the semantics of the other item dwords.
+- A passing arithmetic relation plus a reciprocal object at `NumElements-1` supports the count-field hypothesis but is not a full registry count audit. A null/unreadable last item is inconclusive, not automatic refutation.
+- A mapped pointer or nonzero raw value at/after `NumElements` is reported without dereferencing and must not be used to expand the candidate count.
+- This probe does not establish the enclosing `FUObjectArray` base, global `GUObjectArray` symbol/slot, or any C++ field offsets outside the 0x20-byte candidate.
+- Current execution status: **PREPARED / NOT RUN BY USER**. Await the user-supplied terminal output; preserve that complete output verbatim under `archive/reports/probes/` before further analysis.
