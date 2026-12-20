@@ -2368,3 +2368,27 @@ Every non-null candidate link target at each slot was file-backed, a known Child
 - In the same pass, isolate why `PropertyCollector` has owner +0x58 value 1 despite property max end 96; distinguish a legitimate special layout/source category from a wrong size-slot assumption.
 - Then cross-check the four link relations and the common candidate members against the actual captured binary/IDA implementation where needed. Decode +0x38 flags only from Silver Palace-specific evidence. Do not repeat the completed CP18/CP19 scans unchanged.
 - After those gates, proceed to the reproducible streaming Reflection/SDK exporter: class/struct inheritance, fields and nested container types, offsets/sizes/flags, then UFunction parameters and function-pointer classification. Keep this core snapshot build-specific (1.0.0.31); do not apply its addresses/layout to the later 1.0.0.33 build without validation.
+
+## CP20 — FProperty cross-owner link inheritance audit prepared (not run)
+
+### Source and immutable snapshot
+
+- Added `archive/source/tools/core_sdk_explorer/ffield_property_inheritance_link_validation_probe.py`.
+- Source commit: `9c17a479345ec5dc9c2b3a0c1cfc0de3bedc48ad`; Git blob: `104050910345afc823a7e2e6d6c8d5f0112ef770`; fetched readback length: 16013 characters.
+- The seven inherited dependencies were fetched from the preceding main revision and their existing blob identities matched exactly: CP1 `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`; CP3 `4bb17b8beb7ac35745a1a78aff1e6d4628077838`; CP10 `183eff7e3d98f88ed36b8a88d598b4f7a3437ce6`; CP14 `2baaf1dc62175827f23c89dff91f288f6d42b409`; CP15 `a7d8212da067a503290b2f38f96cb7b2656da1ae`; CP18 `b9a1fe2df393d12190e90522a1e9226dc0aebb86`; CP19 `023c27669ffa2b44ee6883eddec4ed2cccfd5734`.
+- The CP20 source imports CP19, which reuses the already validated CP1/CP3/CP10/CP14/CP15/CP18 read-only stack. It collects the same 132,274 FFields and reads each unique owner’s `SuperStruct +0x40` chain only from the existing core.
+- Assistant-side Python compilation was not run; raw GitHub DNS access is unavailable in the container. Source readback/hash is verified from GitHub. User-side compile, self-test and runtime have NOT been run.
+
+### Scope
+
+- Rechecks the four CP19 pointer slots `+0x48/+0x50/+0x58/+0x60` without assigning member names.
+- For every link target that belongs to the validated ChildProperties FField set, classifies a different target Owner relative to the source property's Owner using the actual captured `SuperStruct +0x40` chain: same owner, target owner ancestor, target owner descendant, different branches with a common ancestor, no common root, or unresolved SuperStruct relation.
+- Emits per-slot relation counts, ancestor/descendant distances, graph cycle checks, and bounded examples containing both owner metadata and SuperStruct paths.
+- Rechecks owner raw dwords `+0x58/+0x5C` against max `Offset_Internal candidate + ElementSize candidate`, prints the +0x5C value histogram/power-of-two counts without assigning a name, and expands the sole known `PropertyCollector` mismatch with its SuperStruct chain and up to 64 property rows.
+- Does not decode CPF flags, promote FProperty member names, write IDA, attach to the game, read live memory, write game memory, capture a new dump, or regenerate the registry.
+
+### Output and execution status
+
+- Output: `/tmp/SilverPalace_FProperty_Inheritance_Link_Validation_<tag>.txt`; use a fresh `SP_REPORT_TAG`.
+- Self-tests cover same-owner, ancestor, descendant, common-ancestor branch and separate-root classification, plus the inherited graph cycle helper.
+- Keep `FPropertyLayoutValidated=NO`. CP20 is prepared only; it is not evidence until the user compiles, self-tests and runs it against the existing core.
