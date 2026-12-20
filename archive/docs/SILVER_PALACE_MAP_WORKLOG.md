@@ -1929,3 +1929,23 @@ open "$OUT"
 
 ### Next step
 Inspect the generated report and the two PNGs. If both exact packages resolve to Texture2D and export successfully, compare their appearance with the archived BigMap Blueprint brush sizes/hierarchy before wiring them into the existing HUD. Do not rerun the broad map export, MiniMap export, Lua probe, or Blueprint export.
+
+
+## 59. Exact BigMap pointer textures exported successfully — 2026-12-20
+
+### User-run export result
+- The user's raw terminal report is preserved verbatim at [archive/reports/probes/SilverPalace_BigMap_Pointer_Texture_Export_Report_20261220.txt](../reports/probes/SilverPalace_BigMap_Pointer_Texture_Export_Report_20261220.txt).
+- Exact package /Game/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_06 was found in pakchunk1-loaduiicon-iosclient.utoc; it loaded as UTexture2D, 16 × 16, PF_ASTC_8x8, and exported successfully to PNG.
+- Exact package /Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1 was found in PlayCover Extern; it loaded as UTexture2D, 116 × 116, PF_ASTC_8x8, and exported successfully to PNG.
+- Export summary: two Texture2D objects, two successful PNG results, zero failed PNG exports, zero package-load errors; focused mode verification PASS.
+- The PlayCover global VFS was registered but not mounted and had zero files. The two actual texture packages were nevertheless found in the mounted UI icon and Extern containers respectively; no conclusion depends on the global VFS.
+
+### Interpretation of source quality
+- Section 57 already ties the BigMap Pointer field to the exact child class UMG_MiniMap_Pointer_C, whose Img_Track_Arrow brush references bg_map_prompt_06 at 18.75 × 12.5 and whose Img_Track_Arrow_1 brush references Img_BigMap_Select_1 at 152 × 152.
+- The actual cooked mobile textures are therefore smaller than their Blueprint brush dimensions: the arrow is enlarged from 16 × 16 to 18.75 × 12.5; the ring is enlarged from 116 × 116 to 152 × 152. This confirms the small resolutions are present in the shipped mobile asset data, rather than introduced by the PNG report or inferred from a screenshot.
+- Both textures use ASTC 8×8. This is block-based lossy texture compression and can soften small/high-contrast details, especially on a 16 × 16 icon. The exported PNG is a decoded representation of the cooked texture; it does not recover the pre-compression source art.
+- Do not automatically sharpen or upscale and call that the original. First inspect whether the blur is intrinsic to the cooked texture or whether a higher-resolution source/platform variant exists elsewhere. Any derived high-resolution HUD asset must be labelled as a derivative, not an original game texture.
+
+### Next step
+- Search existing local/repository inventories for alternate platform or source-resolution variants of these same two assets (including any non-ASTC source references or higher-resolution copies) without rerunning the broad map export. If no higher-resolution original exists, use the shipped textures as authoritative references and decide separately whether the HUD should use them at native-ish size or a carefully labelled upscaled derivative.
+- No HUD files were modified in this step.

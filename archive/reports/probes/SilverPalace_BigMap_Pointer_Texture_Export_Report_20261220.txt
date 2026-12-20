@@ -1,0 +1,59 @@
+SILVER PALACE TARGETED MAP WORLD ASSET EXPORT
+=============================================
+Generated: 2026-12-20 03:31:24 +01:00
+Source containers: 3
+Initial mounts: 0
+VFS mounted by named GUID keys: 0
+Default key fingerprint SHA-256: CEFEE79F9788A6A967ADF4CF77C838E3CFD5811B2D0E51BF864971435C6B131B
+Exact Extern UTOC Default-key validation: PASS
+VFS mounted by zero-GUID Default key: 2
+Mounted VFS: 2
+Unloaded VFS: 1
+Indexed files: 40218
+MiniMap marker-only mode: False
+BigMap pointer textures-only mode: True
+
+MOUNTED SOURCE STATUS
+---------------------
+SOURCE: PlayCover global | registered=True | mounted=False | files=0 | path=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/cookeddata/silverpalace/content/paks/global.utoc
+SOURCE: UI icon resources | registered=True | mounted=True | files=4410 | path=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.1-002/pakchunk1-loaduiicon-iosclient.utoc
+SOURCE: Extern PlayCover | registered=True | mounted=True | files=35808 | path=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/cookeddata/silverpalace/content/paks/pakchunk0-extern-iosclient.utoc
+
+TARGET PACKAGE PATHS
+--------------------
+SOURCE_TARGETS: UI icon resources | count=1
+TARGET_FILE: uasset | size=1089 | encrypted=True | source=pakchunk1-loaduiicon-iosclient.utoc | path=SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_06.uasset
+SOURCE_TARGETS: Extern PlayCover | count=1
+TARGET_FILE: uasset | size=4633 | encrypted=True | source=pakchunk0-extern-iosclient.utoc | path=SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1.uasset
+
+BIGMAP_POINTER_PACKAGE: bg_map_prompt_06 | packages=1 | sources=UI icon resources
+BIGMAP_POINTER_PACKAGE: Img_BigMap_Select_1 | packages=1 | sources=Extern PlayCover
+TARGET PACKAGE LOADS
+--------------------
+PACKAGE: /Game/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_06 | source=UI icon resources | exports=1 | imports=3
+  EXPORT: Texture2D | bg_map_prompt_06 | object=UTexture2D
+  TEXTURE_META: bg_map_prompt_06 | width=16 | height=16 | format=PF_ASTC_8x8
+PACKAGE: /Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1 | source=Extern PlayCover | exports=1 | imports=3
+  EXPORT: Texture2D | Img_BigMap_Select_1 | object=UTexture2D
+  TEXTURE_META: Img_BigMap_Select_1 | width=116 | height=116 | format=PF_ASTC_8x8
+EXPORT_RESULT: True | SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1.Img_BigMap_Select_1
+EXPORTED_FILE: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_textures/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1.png
+EXPORT_RESULT: True | SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_06.bg_map_prompt_06
+EXPORTED_FILE: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_textures/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_06.png
+BIGMAP_POINTER_TEXTURE_STATUS: bg_map_prompt_06 | package=True | Texture2D=True | PNG=True
+BIGMAP_POINTER_TEXTURE_STATUS: Img_BigMap_Select_1 | package=True | Texture2D=True | PNG=True
+
+TEXTURE EXPORT SUMMARY
+----------------------
+Texture2D objects found: 2
+PNG export results: 2
+Successful PNG exports: 2
+Failed PNG exports: 0
+DataTables with JSON dumps: 0
+Other object JSON dumps: 0
+Package load errors: 0
+BigMap pointer texture verification: PASS
+Manifest: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_textures/MapWorldAssets_Manifest.csv
+Output directory: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_textures
+
+END OF TARGETED MAP WORLD ASSET EXPORT
