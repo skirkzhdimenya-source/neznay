@@ -126,13 +126,11 @@ If the game is not running, the helper reports that SilverPalaceClient was not f
 
 The menu-bar HUD runs as an accessory app. The map chooser temporarily activates it as a regular app, presents a modal Open panel, then restores its prior accessory activation policy. The existing map image path remains saved in UserDefaults after selection.
 
-## Original player arrow and heading
+## Player marker and heading
 
-The current red/white circle is a temporary coordinate-alignment placeholder, not the intended final marker. The installed client inventory includes the original MiniMap sprite candidate `img_map_arrow`, plus `UMG_MiniMap_Icon` and `UMG_MiniMap_Pointer` widgets (regular and 2K variants). Updated map asset/config exporters now include those paths.
+The main player marker uses the already exported original `img_map_arrow.png`. The HUD consumes the optional `yaw` field already present in the existing reader JSON and retains its current orientation offset. If the reader cannot produce a valid heading sample, the HUD reports `NO HEADING`. This BigMap edge-arrow change does not modify the C reader, its offsets, or the JSON contract.
 
-The correct next asset check is to run the updated `MapWorldAssetsExport` and `MapUiConfigExport` tools against the already mounted installed-client sources, then inspect the exported `img_map_arrow.png` and the UI JSON reference report. Do not recreate the icon.
-
-Heading rotation is deliberately not hardcoded yet. The working reader returns XYZ from RootComponent +0x210, but the archived trace does not prove a rotation offset. Run the new read-only `ida_player_marker_rotation_trace.py` in the existing IDA database before extending the reader with yaw. No guessed RootComponent offset should be added.
+The off-screen direction arrow is a separate image: the exact `Img_BigMap_Arrow_1.png` BaseColor texture from the BigMap widget material. See the preceding section for its verified UMG brush size, transform, and local staging path.
 
 ## HUD and reader shutdown behavior
 
