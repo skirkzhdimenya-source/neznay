@@ -147,7 +147,7 @@ def printable_hex(data, hit):
 def scan_span(data, span, hits, seen):
     processed = 0
     carry = b""
-    while processed < span["length"] and sum(1 for _ in ()) == 0:
+    while processed < span["length"]:
         count = min(CHUNK_BYTES, span["length"] - processed)
         file_start = span["core_file_offset"] + processed
         chunk = data[file_start:file_start + count]
@@ -203,11 +203,12 @@ def scan_build_markers():
         with mmap.mmap(fd, 0, access=mmap.ACCESS_READ) as data:
             parsed = core_reader.parse_core_segments(data, core_size)
             images = discovery.find_main_image_slide(data, parsed["segments"])
+            address_space = core_reader.CoreAddressSpace(data, parsed["segments"], core_size)
             lines.extend([
                 f"MachFileType={parsed['header']['filetype']}",
                 f"MachCPUType=0x{parsed['header']['cpu']:X}",
                 f"CoreSegmentCount={len(parsed['segments'])}",
-                f"CoreFileBackedOverlapCount={len(core_reader.CoreAddressSpace(data, parsed['segments'], core_size).file_overlap_count and parsed['segments']) if False else 0}",
+                f"CoreFileBackedOverlapCount={address_space.file_overlap_count}",
                 f"EmbeddedMainImageMatches={len(images)}",
             ])
             if len(images) != 1:
