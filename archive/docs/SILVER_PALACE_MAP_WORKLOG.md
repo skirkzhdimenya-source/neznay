@@ -2720,3 +2720,37 @@ open "$OUT"
 ### Next action
 
 With Silver Palace open in PlayCover, run the one-command launcher documented in `HUD_README.md`. It will build the HUD and reader, stage both already exported PNG assets, start the tracked reader session, and open the HUD. Inspect the new edge indicator when zoomed/panned so the player leaves the 80% rectangle; send the terminal output or a screenshot if the PNG path/build/rendering fails or its direction is inverted.
+
+
+## 89. Correct HUD runtime feedback: restore true position, arrow orientation/proportions, and radius — 2026-12-20
+
+### User feedback preserved verbatim
+- `archive/reports/probes/SilverPalaceHUD_User_Runtime_Feedback_20261220.txt` records the user's complete report: the edge arrow points in the opposite direction, its artwork is too stretched, the expected circle is missing, and the HUD's player location is now wrong.
+
+### Confirmed regression in the previous Swift port
+- Comparing commit `d05145a8de4e56b612cd2b87924f44db2af226ba` with its parent and its diff proves the world-to-map formula itself was not changed.
+- The regression was in `draw(_:)`: when the projected player point left the 80%×80% inner rectangle, the new code moved the main player marker from `current.target` to `current.placement.point`. That substituted the clipping intersection for the real player coordinate. The edge indicator must not overwrite the actual location.
+- Correct behavior: draw the radius and player marker at `current.target` unconditionally; when outside the inner rectangle, draw only the separate off-screen arrow at `current.placement.point`. The outer map clip hides the true marker naturally if it is beyond the visible map canvas.
+- The previously established world projection constants and formulas remain unchanged: image 10240×8192, world center (95852.1902,75424.9497), PixelSizeRate 39.0625. The C reader and JSON schema are unchanged.
+
+### Corrective implementation now committed
+- `archive/source/hud/SilverPalaceHUD.swift` now:
+  - keeps the main player marker at the exact projected location;
+  - draws the exact `img_map_zhishi` radius texture at the true location, behind the marker (125×125 logical reference brush);
+  - uses a vector circle fallback if that PNG cannot be loaded;
+  - draws the off-screen arrow independently at the clipped 80% rectangle intersection;
+  - preserves the 60×48 brush proportions rather than stretching to 60×240;
+  - flips the arrow draw rotation by 180° from the first AppKit result (`TargetAngle−90°` rather than `TargetAngle+90°`).
+- The arrow rotation and circle visibility are corrections based on the user's actual runtime report; they have **not** yet been visually re-tested on the target Mac.
+- The authentic arrow material's shader distortion/dissolve treatment remains unavailable in the BaseColor-only image.
+
+### Repository commits
+- Swift source + raw user feedback report: commit `06e0002e1a47a98e9f65489609543893704bcb28`.
+- The launcher/README/worklog update is committed separately so the launcher can pin the immutable Swift source commit above.
+- The launcher passes the radius PNG as the fourth HUD argument and falls back to the vector ring if the existing export is absent.
+- Existing C reader source is preserved byte-for-byte; no changes to reader offsets, live-memory chain, or JSON schema.
+
+### Verification status
+- Source-level checks are required for exact true-position drawing, separate edge arrow, 60×48 aspect, corrected angle, radius asset loading, and launcher argument staging.
+- Do not claim a macOS Swift build or visual runtime test. Neither has been performed here.
+- After the user runs the one-command launcher, compare the true player marker to the map location at 1:1 first, then verify the edge arrow after panning/zooming past the 80% rectangle.

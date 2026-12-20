@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-SOURCE_REV="d05145a8de4e56b612cd2b87924f44db2af226ba"
+SOURCE_REV="06e0002e1a47a98e9f65489609543893704bcb28"
 RAW="https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/$SOURCE_REV/archive/source"
 DIR="$HOME/SilverPalaceHUD"
 JSON="/tmp/sp_live_position.json"
@@ -73,7 +73,10 @@ if ! /usr/bin/grep -Fq 'transform.translateX(by: center.x, yBy: center.y)' Silve
    ! /usr/bin/grep -Fq 'indicatorRectLengthRatio = 0.8' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'indicatorRectWidthRatio = 0.8' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'func drawAuthenticBigMapEdgeArrow(' SilverPalaceHUD.swift ||
-   ! /usr/bin/grep -Fq 'targetAngleDegrees + 90.0' SilverPalaceHUD.swift; then
+   ! /usr/bin/grep -Fq 'targetAngleDegrees - 90.0' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'drawPlayerMarker(at: current.target)' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'drawPlayerRadius(at: current.target, mapRect: fittedRect)' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'arrowHeight = CGFloat(48.0) * referenceScale' SilverPalaceHUD.swift; then
     echo "ERROR: downloaded HUD source failed its version/content checks."
     exit 1
 fi
@@ -98,6 +101,16 @@ if [[ ! -s "$ARROW_SOURCE" ]]; then
     exit 1
 fi
 cp -f "$ARROW_SOURCE" "$DIR/img_map_arrow.png"
+
+VIEW_RADIUS_SOURCE="$HOME/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhishi.png"
+if [[ -s "$VIEW_RADIUS_SOURCE" ]]; then
+    cp -f "$VIEW_RADIUS_SOURCE" "$DIR/img_map_zhishi.png"
+else
+    echo "WARNING: the exported img_map_zhishi.png was not found:"
+    echo "$VIEW_RADIUS_SOURCE"
+    echo "The HUD will draw a simple circle outline as a fallback."
+    /bin/rm -f "$DIR/img_map_zhishi.png"
+fi
 
 BIGMAP_ARROW_SOURCE="$HOME/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png"
 if [[ ! -s "$BIGMAP_ARROW_SOURCE" ]]; then
@@ -184,7 +197,7 @@ SESSION_MAY_EXIST=1
 sudo -n "$ROOT_START"
 
 echo "Opening movable and resizable live map window..."
-"$DIR/SilverPalaceHUD" "$JSON" "$DIR/img_map_arrow.png" "$DIR/img_bigmap_arrow_1.png" &
+"$DIR/SilverPalaceHUD" "$JSON" "$DIR/img_map_arrow.png" "$DIR/img_bigmap_arrow_1.png" "$DIR/img_map_zhishi.png" &
 HUD_PID=$!
 if wait "$HUD_PID"; then
     HUD_STATUS=0

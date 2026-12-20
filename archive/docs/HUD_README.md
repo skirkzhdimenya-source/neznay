@@ -1,6 +1,6 @@
 # Silver Palace live map HUD
 
-The HUD consumes the existing read-only live-position reader and overlays the player marker plus the BigMap off-screen direction arrow on the already obtained map image. The C reader, its memory-reading chain, and the JSON schema are unchanged.
+The HUD consumes the existing read-only live-position reader and overlays the player's true projected position, the original radius circle, and a separate BigMap off-screen direction arrow on the already obtained map image. The C reader, its memory-reading chain, and the JSON schema are unchanged.
 
 ## Live position pipeline
 
@@ -29,7 +29,7 @@ clang -O2 -Wall sp_live_position_reader.c -o sp_live_position_reader
 swiftc -swift-version 5 -O -framework Cocoa -framework ImageIO -framework UniformTypeIdentifiers SilverPalaceHUD.swift -o SilverPalaceHUD
 ~~~
 
-The current map HUD requires AppKit, ImageIO, and UniformTypeIdentifiers. The C reader is the same existing source; rebuilding it is not required if the already working binary is present. The one-command launcher also stages the already exported `Img_BigMap_Arrow_1.png` texture into the HUD directory.
+The current map HUD requires AppKit, ImageIO, and UniformTypeIdentifiers. The C reader is the same existing source; rebuilding it is not required if the already working binary is present. The one-command launcher also stages the already exported `Img_BigMap_Arrow_1.png` and `img_map_zhishi.png` textures into the HUD directory.
 
 ## Run
 
@@ -48,7 +48,8 @@ sudo ./sp_live_position_reader "$PID" /tmp/sp_live_position.json
 ~~~bash
 cd ~/SilverPalaceHUD
 cp "$HOME/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png" img_bigmap_arrow_1.png
-./SilverPalaceHUD /tmp/sp_live_position.json img_map_arrow.png img_bigmap_arrow_1.png
+cp "$HOME/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhishi.png" img_map_zhishi.png
+./SilverPalaceHUD /tmp/sp_live_position.json img_map_arrow.png img_bigmap_arrow_1.png img_map_zhishi.png
 ~~~
 
 4. Open the macOS menu-bar item SP HUD → Choose Map Image… and select the already assembled full map image. The HUD stores the selected file path in UserDefaults, so it will be restored on later launches. If the file is moved, select it again.
@@ -79,26 +80,32 @@ No Offset or ScaleValue is applied to the full-map origin conversion. HUD zoom a
 
 ## BigMap off-screen direction arrow
 
-The edge indicator uses the exact texture exported from:
+The edge arrow uses the exact BaseColor texture from:
 
 `/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1`
 
-The launcher expects the existing local PNG at:
+The launcher stages the existing PNG from:
 
 `~/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png`
 
-No broad asset re-export is needed. The launcher copies that file to `~/SilverPalaceHUD/img_bigmap_arrow_1.png`. A missing source file stops the launch and prints the exact path to restore.
+The BigMap config provides `RectLengthRatio=0.8` and `RectWidthRatio=0.8`. Native `USPMapSystem_CalcRectIndicator` clips a ray from the map-view center to the 80%×80% inner rectangle. The arrow remains separate from the player's actual location marker.
 
-The geometry follows the game data and UMG export:
+The HUD now keeps `drawPlayerMarker` at the exact projected world position at all times. When that position leaves the inner rectangle, only the direction arrow is placed at the ray/rectangle intersection; it does not replace or move the player marker. The map clip naturally hides the marker if the true point is outside the visible map image.
 
-- `c_mapconfigtable.data` gives BigMap `RectLengthRatio=0.8` and `RectWidthRatio=0.8`.
-- `USPMapSystem_CalcRectIndicator` checks the target against a rectangle centered in the map view, then clips the ray from the view center to the nearest rectangle edge. Its angle is the target-vector angle from +X.
-- The edge marker is placed at that intersection. The authentic arrow image uses its 60×48 UMG brush, vertical scale 5, and 70-unit radial offset. The source PNG artwork points upward; the combined image/parent rotation is `TargetAngle+90°` in the HUD's y-down drawing coordinates.
-- The HUD scales those UMG dimensions against the saved BigMap reference viewport 2560×1440, so the 70-unit offset and 60×240 drawn arrow remain proportionate as the window is resized.
-- When the projected player position remains inside the 80%×80% rectangle, the regular player marker stays at its exact projected position and the off-screen arrow is hidden. When it leaves that rectangle because of HUD zoom/pan or map-extent overflow, the marker is placed at the clipped edge and the BigMap arrow points toward the player.
+The exported UMG brush is 60×48 and the prior Swift port's 60×240 scaling visibly over-stretched the artwork. The HUD now draws it at the brush's 60:48 proportions, scaled to the saved 2560×1440 BigMap reference viewport, with a 70-unit radial offset. The AppKit draw rotation is `TargetAngle−90°`, correcting the 180° reversal observed in the first runtime result. This correction is source-level only until the rebuilt HUD is visually checked on the target Mac.
 
-The PNG is the exact BaseColor texture, not the full `M_UIFX_BigMap_6` material. Its shader distortion/dissolve treatment and animation are not reproduced in AppKit; the HUD reproduces the texture, brush proportions, placement, and angle composition.
+## Original player radius circle
 
+The center pointer's `View/Radius` image uses the existing game texture `img_map_zhishi` with a 125×125 brush. The HUD draws this same texture around the player's true projected position, behind the existing `img_map_arrow` player marker. This layer was `Collapsed` in the exported widget's initial state; it is now deliberately shown in the HUD because the requested overlay needs the circle.
+
+The launcher stages it from the sibling export path:
+
+`~/SilverPalaceMapInventory/map_image_probe/minimap_marker_assets/SilverPalace/Content/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhishi.png`
+
+When this PNG is unavailable, the HUD draws a simple outline circle as a fallback. No new asset export is required if the already extracted file is still present.
+
+The BaseColor arrow PNG does not include the full `M_UIFX_BigMap_6` material's shader distortion/dissolve treatment or animation.
+ 
 ## Important limits
 
 - The HUD uses the existing first-WorldContext/first-LocalPlayer position reader. It does not identify the character by UObject name/class.
