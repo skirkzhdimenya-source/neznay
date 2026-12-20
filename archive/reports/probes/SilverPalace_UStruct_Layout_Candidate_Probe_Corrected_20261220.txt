@@ -1,0 +1,1176 @@
+SILVER PALACE USTRUCT / UCLASS STRUCTURAL SLOT CANDIDATE PROBE
+===============================================================
+Scans post-UObject-header bytes and classifies aligned qwords by exact UObject registry target.
+All offsets remain candidates only; no generic Unreal layout offsets are assumed.
+UObject header bytes must match the JSONL export exactly before an object is scanned.
+No process attach, live memory read, game write, IDA write or new core capture.
+DatasetBytes=61276873
+DatasetSHA256=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
+JSONLRecords=379591
+UniqueObjectAddresses=375561
+NullItems=4030
+MalformedRows=0
+SELECTED category=UCLASS count=8576
+SELECTED category=UENUM count=3243
+SELECTED category=UFUNCTION count=23141
+SELECTED category=USCRIPTSTRUCT count=8956
+Core=/Users/denisrazuvaev/sp.multikey.core
+CoreBytes=11733532672
+MachFileType=4
+MachCPUType=0x100000C
+SegmentCount=9736
+EmbeddedImageRuntimeHeader=0x1004D0000
+ComputedSlide=0x4D0000
+RuntimeArrayAddress=0x10DA05EB8
+ARRAY_HEADER=0x78B3777B0,0x0,0x100000,0x5CAC7,0x10,0x6
+OBJECT_CHUNK index=0 pointer=0x790400020 status=FILE_BACKED
+OBJECT_CHUNK index=1 pointer=0x793C44020 status=FILE_BACKED
+OBJECT_CHUNK index=2 pointer=0x7ACA40020 status=FILE_BACKED
+OBJECT_CHUNK index=3 pointer=0x79B95C020 status=FILE_BACKED
+OBJECT_CHUNK index=4 pointer=0x7AEDA8020 status=FILE_BACKED
+OBJECT_CHUNK index=5 pointer=0x7C961C020 status=FILE_BACKED
+OBJECT_CHUNK index=6 pointer=0x0 status=NULL
+OBJECT_CHUNK index=7 pointer=0x0 status=NULL
+OBJECT_CHUNK index=8 pointer=0x0 status=NULL
+OBJECT_CHUNK index=9 pointer=0x0 status=NULL
+OBJECT_CHUNK index=10 pointer=0x0 status=NULL
+OBJECT_CHUNK index=11 pointer=0x0 status=NULL
+OBJECT_CHUNK index=12 pointer=0x0 status=NULL
+OBJECT_CHUNK index=13 pointer=0x0 status=NULL
+OBJECT_CHUNK index=14 pointer=0x0 status=NULL
+OBJECT_CHUNK index=15 pointer=0x0 status=NULL
+ObjectHeaderSize=0x28
+ScanSize=0x200
+FirstCandidateSlot=0x28
+SlotStep=0x8
+CandidateInterpretation=NONE; address/type correlation only
+ObjectAllocationExtent=UNKNOWN; slots may extend beyond an object's true allocation
+AdjacentAllocationNoise=REVIEW_REQUIRED for high offsets until class sizes are established
+FNameSecondWordInterpretation=NONE_RAW_ONLY
+
+CONTROL OBJECTS
+----------------
+CONTROL category=UCLASS index=3 va=0x78CE62C10 class_type=Class name='Actor'
+CONTROL category=UCLASS index=249 va=0x78B865C10 class_type=Class name='ActorComponent'
+CONTROL category=UCLASS index=20 va=0x78C3EAC10 class_type=Class name='Function'
+CONTROL category=UCLASS index=1 va=0x78CE62810 class_type=Class name='Object'
+CONTROL category=UCLASS index=9 va=0x78C263C10 class_type=Class name='ScriptStruct'
+CONTROL category=UFUNCTION index=8202 va=0x78A4C4F10 class_type=Function name='GetOwner'
+CONTROL category=UFUNCTION index=14307 va=0x78A007910 class_type=Function name='K2_GetActorLocation'
+CONTROL category=USCRIPTSTRUCT index=8052 va=0x791013AB0 class_type=ScriptStruct name='Transform'
+CONTROL category=USCRIPTSTRUCT index=7957 va=0x790B9ACB0 class_type=ScriptStruct name='Vector'
+
+GROUP UCLASS
+ObjectsSelected=8576
+ObjectHeadersVerified=8576
+ObjectHeaderReadFailures=0
+ObjectHeaderMismatches=0
+RawHeaderHexMismatches=0
+InternalIndexMismatches=0
+ClassPointerMismatches=0
+RegistryItemsVerified=8576
+RegistryItemReadFailures=0
+RegistryItemPointerMismatches=0
+ReadBytes=4390912
+SLOT_OFFSET_SUMMARY
+OFFSET=0x0E0 reads=8576 zero=14 nonzero=8562 aligned=8561 unaligned=1 registry=8560 file_backed_non_registry=1 pointer_hit_ratio=0.9983 target_types=[Class:8557, Package:3] target_categories=[UCLASS:8557, OTHER:3] other_status=[]
+  EDGE source_idx=1 source_class=Class source_name='Object' value=0x78CE62810 target_class=Class target_idx=1 target_name='Object'
+  EDGE source_idx=3 source_class=Class source_name='Actor' value=0x78CE62810 target_class=Class target_idx=1 target_name='Object'
+  EDGE source_idx=4 source_class=Class source_name='HUD' value=0x78CE62810 target_class=Class target_idx=1 target_name='Object'
+  EDGE source_idx=6 source_class=Class source_name='AbilitySystemDebugHUD' value=0x78CE62810 target_class=Class target_idx=1 target_name='Object'
+  EDGE source_idx=7 source_class=Class source_name='Field' value=0x78CE62810 target_class=Class target_idx=1 target_name='Object'
+OFFSET=0x110 reads=8576 zero=16 nonzero=8560 aligned=8559 unaligned=1 registry=8556 file_backed_non_registry=1 pointer_hit_ratio=0.9978 target_types=[LuaOverridesClass:12, Class:11, UMG_Common_Toast_C:2, Object:1, Actor:1, HUD:1, AbilitySystemDebugHUD:1, Field:1] target_categories=[OTHER:8503, UCLASS:42, UFUNCTION:5, USCRIPTSTRUCT:4, UENUM:2] other_status=[UNMAPPED:1]
+  EDGE source_idx=1 source_class=Class source_name='Object' value=0x78B0BDDC0 target_class=Object target_idx=72 target_name='Default__Object'
+  EDGE source_idx=3 source_class=Class source_name='Actor' value=0x78AB56710 target_class=Actor target_idx=40532 target_name='Default__Actor'
+  EDGE source_idx=4 source_class=Class source_name='HUD' value=0x78896F410 target_class=HUD target_idx=41595 target_name='Default__HUD'
+  EDGE source_idx=6 source_class=Class source_name='AbilitySystemDebugHUD' value=0x78850D810 target_class=AbilitySystemDebugHUD target_idx=49232 target_name='Default__AbilitySystemDebugHUD'
+  EDGE source_idx=7 source_class=Class source_name='Field' value=0x78A45CB00 target_class=Field target_idx=7940 target_name='Default__Field'
+OFFSET=0x030 reads=8576 zero=16 nonzero=8560 aligned=8551 unaligned=9 registry=1 file_backed_non_registry=8547 pointer_hit_ratio=0.9967 target_types=[Class:1] target_categories=[UCLASS:1] other_status=[UNMAPPED:2]
+  EDGE source_idx=1 source_class=Class source_name='Object' value=0x78CE0ADD0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=3 source_class=Class source_name='Actor' value=0x78C0033A0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=4 source_class=Class source_name='HUD' value=0x78CB8A1D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=6 source_class=Class source_name='AbilitySystemDebugHUD' value=0x78CB8A210 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7 source_class=Class source_name='Field' value=0x78C1ED990 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x040 reads=8576 zero=20 nonzero=8556 aligned=8548 unaligned=8 registry=8546 file_backed_non_registry=0 pointer_hit_ratio=0.9965 target_types=[Class:8450, BlueprintGeneratedClass:84, WidgetBlueprintGeneratedClass:12] target_categories=[UCLASS:8546] other_status=[UNMAPPED:1]
+  EDGE source_idx=3 source_class=Class source_name='Actor' value=0x78CE62810 target_class=Class target_idx=1 target_name='Object'
+  EDGE source_idx=4 source_class=Class source_name='HUD' value=0x78CE62C10 target_class=Class target_idx=3 target_name='Actor'
+  EDGE source_idx=6 source_class=Class source_name='AbilitySystemDebugHUD' value=0x78CE62410 target_class=Class target_idx=4 target_name='HUD'
+  EDGE source_idx=7 source_class=Class source_name='Field' value=0x78CE62810 target_class=Class target_idx=1 target_name='Object'
+  EDGE source_idx=8 source_class=Class source_name='Struct' value=0x78C3E8410 target_class=Class target_idx=7 target_name='Field'
+OFFSET=0x070 reads=8576 zero=1666 nonzero=6910 aligned=6910 unaligned=0 registry=1 file_backed_non_registry=6908 pointer_hit_ratio=0.8056 target_types=[Class:1] target_categories=[UCLASS:1] other_status=[]
+  EDGE source_idx=3 source_class=Class source_name='Actor' value=0x78A0181F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=4 source_class=Class source_name='HUD' value=0x7899A6590 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=6 source_class=Class source_name='AbilitySystemDebugHUD' value=0x7899A6590 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=10 source_class=Class source_name='UserDefinedStruct' value=0x789E48BF0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=17 source_class=Class source_name='PropertyBag' value=0x789E48C90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x078 reads=8576 zero=2930 nonzero=5646 aligned=5644 unaligned=2 registry=0 file_backed_non_registry=5644 pointer_hit_ratio=0.6581 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=3 source_class=Class source_name='Actor' value=0x78A0163B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=4 source_class=Class source_name='HUD' value=0x7899A6590 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=6 source_class=Class source_name='AbilitySystemDebugHUD' value=0x7899A6590 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=17 source_class=Class source_name='PropertyBag' value=0x789E48C90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=74 source_class=Class source_name='AnimationDataSourceRegistry' value=0x7912F5ED0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x050 reads=8576 zero=3119 nonzero=5457 aligned=5457 unaligned=0 registry=1 file_backed_non_registry=5454 pointer_hit_ratio=0.6361 target_types=[Class:1] target_categories=[UCLASS:1] other_status=[UNMAPPED:1]
+  EDGE source_idx=3 source_class=Class source_name='Actor' value=0x78A0181F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=4 source_class=Class source_name='HUD' value=0x7899A6590 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=10 source_class=Class source_name='UserDefinedStruct' value=0x789E48BF0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=17 source_class=Class source_name='PropertyBag' value=0x789E48C90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=24 source_class=Class source_name='EnumCookedMetaData' value=0x789E48DD0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0B0 reads=8576 zero=16 nonzero=8560 aligned=3998 unaligned=4562 registry=1 file_backed_non_registry=3994 pointer_hit_ratio=0.4658 target_types=[Class:1] target_categories=[UCLASS:1] other_status=[]
+  EDGE source_idx=1 source_class=Class source_name='Object' value=0x1016BB4B8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=4 source_class=Class source_name='HUD' value=0x104512650 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=6 source_class=Class source_name='AbilitySystemDebugHUD' value=0x109A57AA8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7 source_class=Class source_name='Field' value=0x10175FD30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8 source_class=Class source_name='Struct' value=0x101766F20 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0B8 reads=8576 zero=16 nonzero=8560 aligned=3967 unaligned=4593 registry=0 file_backed_non_registry=3967 pointer_hit_ratio=0.4626 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=4 source_class=Class source_name='HUD' value=0x104512710 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=6 source_class=Class source_name='AbilitySystemDebugHUD' value=0x109A57AD0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7 source_class=Class source_name='Field' value=0x10175FD58 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=11 source_class=Class source_name='UserDefinedStructEditorDataBase' value=0x1016BBFA8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=12 source_class=Class source_name='Interface' value=0x1017FF200 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x048 reads=8576 zero=6308 nonzero=2268 aligned=2267 unaligned=1 registry=2266 file_backed_non_registry=0 pointer_hit_ratio=0.2642 target_types=[Function:2243, LuaFunction:11, DelegateFunction:10, SparseDelegateFunction:2] target_categories=[UFUNCTION:2266] other_status=[]
+  EDGE source_idx=1 source_class=Class source_name='Object' value=0x78A883E10 target_class=Function target_idx=8154 target_name='ExecuteUbergraph'
+  EDGE source_idx=3 source_class=Class source_name='Actor' value=0x78A00F610 target_class=Function target_idx=14368 target_name='WasRecentlyRendered'
+  EDGE source_idx=4 source_class=Class source_name='HUD' value=0x78999E110 target_class=Function target_idx=25589 target_name='ShowHUD'
+  EDGE source_idx=92 source_class=Class source_name='SharedImageConstRefBlueprintFns' value=0x78A01DD10 target_class=Function target_idx=22129 target_name='IsValid'
+  EDGE source_idx=112 source_class=Class source_name='GameMapsSettings' value=0x78A01E010 target_class=Function target_idx=22132 target_name='SetSkipAssigningGamepadToPlayer1'
+OFFSET=0x128 reads=8576 zero=6310 nonzero=2266 aligned=2262 unaligned=4 registry=0 file_backed_non_registry=2256 pointer_hit_ratio=0.2631 target_types=[] target_categories=[] other_status=[UNMAPPED:5]
+  EDGE source_idx=1 source_class=Class source_name='Object' value=0x78DF65290 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=3 source_class=Class source_name='Actor' value=0x78A515410 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=4 source_class=Class source_name='HUD' value=0x791384510 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=92 source_class=Class source_name='SharedImageConstRefBlueprintFns' value=0x78A763490 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=112 source_class=Class source_name='GameMapsSettings' value=0x78DDC7D10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x088 reads=8576 zero=6566 nonzero=2010 aligned=2006 unaligned=4 registry=0 file_backed_non_registry=2005 pointer_hit_ratio=0.2338 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=3 source_class=Class source_name='Actor' value=0x78A016EF0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=4 source_class=Class source_name='HUD' value=0x7899A5EB0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=6 source_class=Class source_name='AbilitySystemDebugHUD' value=0x7899A5EB0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=90 source_class=Class source_name='SlateThemeManager' value=0x789E494B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=95 source_class=Class source_name='SlateSettings' value=0x789E4A130 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x168 reads=8576 zero=7315 nonzero=1261 aligned=1255 unaligned=6 registry=0 file_backed_non_registry=1255 pointer_hit_ratio=0.1463 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=3 source_class=Class source_name='Actor' value=0x790AA6F90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=4 source_class=Class source_name='HUD' value=0x7909700B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=92 source_class=Class source_name='SharedImageConstRefBlueprintFns' value=0x78E0E5810 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=174 source_class=Class source_name='MeshDescriptionBase' value=0x789D9DE10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=177 source_class=Class source_name='StaticMeshDescription' value=0x78E0E56F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x080 reads=8576 zero=8158 nonzero=418 aligned=408 unaligned=10 registry=2 file_backed_non_registry=405 pointer_hit_ratio=0.0475 target_types=[Package:1, Class:1] target_categories=[OTHER:1, UCLASS:1] other_status=[UNMAPPED:1]
+  EDGE source_idx=41925 source_class=SoundNodeSoundClass source_name='Default__SoundNodeSoundClass' value=0x10C1939B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=44070 source_class=BlackboardKeyType_Class source_name='Default__BlackboardKeyType_Class' value=0x78ADC8150 target_class=Package target_idx=3223 target_name='/Script/AIModule'
+  EDGE source_idx=44190 source_class=EnvQueryGenerator_ActorsOfClass source_name='Default__EnvQueryGenerator_ActorsOfClass' value=0x10D6EBB10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=47804 source_class=WidgetBlueprintGeneratedClass source_name='WB_FXTesterScrollListItem_C' value=0x788B47490 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=47810 source_class=WidgetBlueprintGeneratedClass source_name='WB_TestEffects_C' value=0x7884B9F50 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x090 reads=8576 zero=8253 nonzero=323 aligned=323 unaligned=0 registry=2 file_backed_non_registry=321 pointer_hit_ratio=0.0377 target_types=[Class:1, Package:1] target_categories=[UCLASS:1, OTHER:1] other_status=[]
+  EDGE source_idx=41925 source_class=SoundNodeSoundClass source_name='Default__SoundNodeSoundClass' value=0x78BA83C10 target_class=Class target_idx=2120 target_name='SoundNodeParamCrossFade'
+  EDGE source_idx=44190 source_class=EnvQueryGenerator_ActorsOfClass source_name='Default__EnvQueryGenerator_ActorsOfClass' value=0x10C52DA60 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=49289 source_class=TargetingFilterTask_ActorClass source_name='Default__TargetingFilterTask_ActorClass' value=0x78ADF9050 target_class=Package target_idx=7807 target_name='/Script/SmartObjectsModule'
+  EDGE source_idx=63644 source_class=WidgetBlueprintGeneratedClass source_name='WBP_SPGameMainUI_C' value=0x7933AF8F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=64191 source_class=WidgetBlueprintGeneratedClass source_name='UMG_Common_Dialog_C' value=0x78E003410 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0C0 reads=8576 zero=6 nonzero=8570 aligned=191 unaligned=8379 registry=0 file_backed_non_registry=190 pointer_hit_ratio=0.0222 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=10 source_class=Class source_name='UserDefinedStruct' value=0x10175E4A8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=19 source_class=Class source_name='Class' value=0x10175F348 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=30 source_class=Class source_name='LinkerPlaceholderClass' value=0x10175F348 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=37 source_class=Class source_name='ArrayProperty' value=0x10188B5F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=38 source_class=Class source_name='ObjectPropertyBase' value=0x10188BA60 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x120 reads=8576 zero=8528 nonzero=48 aligned=45 unaligned=3 registry=44 file_backed_non_registry=1 pointer_hit_ratio=0.0052 target_types=[ScriptStruct:34, Package:4, MovieScene:4, WidgetBlueprintGeneratedClass:2] target_categories=[USCRIPTSTRUCT:34, OTHER:8, UCLASS:2] other_status=[]
+  EDGE source_idx=41925 source_class=SoundNodeSoundClass source_name='Default__SoundNodeSoundClass' value=0x78B377990 target_class=Package target_idx=2 target_name='/Script/Engine'
+  EDGE source_idx=44070 source_class=BlackboardKeyType_Class source_name='Default__BlackboardKeyType_Class' value=0x10C513060 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=44190 source_class=EnvQueryGenerator_ActorsOfClass source_name='Default__EnvQueryGenerator_ActorsOfClass' value=0x78ADC8150 target_class=Package target_idx=3223 target_name='/Script/AIModule'
+  EDGE source_idx=47407 source_class=MVVMViewClass source_name='Default__MVVMViewClass' value=0x78ADC99B0 target_class=Package target_idx=6403 target_name='/Script/MeshModelingToolsExp'
+  EDGE source_idx=187745 source_class=AnimBlueprintGeneratedClass source_name='ABP_PlotActor_Common_C' value=0x7B0D49190 target_class=ScriptStruct target_idx=187763 target_name='AnimBlueprintGeneratedConstantData'
+OFFSET=0x118 reads=8576 zero=8529 nonzero=47 aligned=36 unaligned=11 registry=0 file_backed_non_registry=35 pointer_hit_ratio=0.0041 target_types=[] target_categories=[] other_status=[UNMAPPED:1]
+  EDGE source_idx=44070 source_class=BlackboardKeyType_Class source_name='Default__BlackboardKeyType_Class' value=0x7919090E0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=187745 source_class=AnimBlueprintGeneratedClass source_name='ABP_PlotActor_Common_C' value=0x777058010 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=187793 source_class=AnimBlueprintGeneratedClass source_name='ABP_PlotActor_Simple_C' value=0x7777C2010 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=187815 source_class=AnimBlueprintGeneratedClass source_name='ABP_PlotActorItem_Template_C' value=0x7B45D0190 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=195811 source_class=AnimBlueprintGeneratedClass source_name='ABP_ALI_N_VelocityLocomotionBase_C' value=0x7C3DE0010 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x148 reads=8576 zero=8556 nonzero=20 aligned=15 unaligned=5 registry=0 file_backed_non_registry=14 pointer_hit_ratio=0.0016 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=3 source_class=Class source_name='Actor' value=0x78DD29810 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=251 source_class=Class source_name='PrimitiveComponent' value=0x78CE27990 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=1769 source_class=Class source_name='PlayerController' value=0x78A728A10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=1933 source_class=Class source_name='GameplayStatics' value=0x78DD96010 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=1970 source_class=Class source_name='KismetMathLibrary' value=0x78A728B10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x100 reads=8576 zero=8561 nonzero=15 aligned=15 unaligned=0 registry=1 file_backed_non_registry=12 pointer_hit_ratio=0.0015 target_types=[Package:1] target_categories=[OTHER:1] other_status=[UNMAPPED:1]
+  EDGE source_idx=41925 source_class=SoundNodeSoundClass source_name='Default__SoundNodeSoundClass' value=0x10C192EF0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=44190 source_class=EnvQueryGenerator_ActorsOfClass source_name='Default__EnvQueryGenerator_ActorsOfClass' value=0x10C547180 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=47407 source_class=MVVMViewClass source_name='Default__MVVMViewClass' value=0x10CE1F1B8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=49289 source_class=TargetingFilterTask_ActorClass source_name='Default__TargetingFilterTask_ActorClass' value=0x78ADF9050 target_class=Package target_idx=7807 target_name='/Script/SmartObjectsModule'
+  EDGE source_idx=322900 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x10BD02C10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0F8 reads=8576 zero=8562 nonzero=14 aligned=12 unaligned=2 registry=0 file_backed_non_registry=12 pointer_hit_ratio=0.0014 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=41925 source_class=SoundNodeSoundClass source_name='Default__SoundNodeSoundClass' value=0x78F722300 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=44190 source_class=EnvQueryGenerator_ActorsOfClass source_name='Default__EnvQueryGenerator_ActorsOfClass' value=0x788A1AD00 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=47407 source_class=MVVMViewClass source_name='Default__MVVMViewClass' value=0x788BFC300 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=322900 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x76A9A1100 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=322999 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x76C6DBF00 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x028 reads=8576 zero=8562 nonzero=14 aligned=13 unaligned=1 registry=0 file_backed_non_registry=11 pointer_hit_ratio=0.0013 target_types=[] target_categories=[] other_status=[UNMAPPED:1]
+  EDGE source_idx=43845 source_class=SkyBlueprintBaseClass source_name='Default__SkyBlueprintBaseClass' value=0x10BF40690 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=44117 source_class=BTDecorator_IsBBEntryOfClass source_name='Default__BTDecorator_IsBBEntryOfClass' value=0x10C521120 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=322900 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7C6663310 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=322999 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7C6663990 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323110 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7C6663F10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1F8 reads=8576 zero=8563 nonzero=13 aligned=11 unaligned=2 registry=0 file_backed_non_registry=11 pointer_hit_ratio=0.0013 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=41925 source_class=SoundNodeSoundClass source_name='Default__SoundNodeSoundClass' value=0x78F722400 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=44190 source_class=EnvQueryGenerator_ActorsOfClass source_name='Default__EnvQueryGenerator_ActorsOfClass' value=0x788A1AE00 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=47407 source_class=MVVMViewClass source_name='Default__MVVMViewClass' value=0x788BFC400 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=322900 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x76A9A1200 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=322999 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x76C6DC000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x038 reads=8576 zero=8 nonzero=8568 aligned=23 unaligned=8545 registry=0 file_backed_non_registry=9 pointer_hit_ratio=0.0010 target_types=[] target_categories=[] other_status=[UNMAPPED:1]
+  EDGE source_idx=322900 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7688B4C40 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=322999 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x766A70650 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323110 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7688B4010 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323541 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7D487E4F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323921 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7D487D230 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x098 reads=8576 zero=8246 nonzero=330 aligned=13 unaligned=317 registry=0 file_backed_non_registry=9 pointer_hit_ratio=0.0010 target_types=[] target_categories=[] other_status=[UNMAPPED:3]
+  EDGE source_idx=322900 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7C6496C10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=322999 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7C6495890 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323110 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7C64C4B50 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323541 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7CA5448D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323921 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7CA545740 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0A8 reads=8576 zero=8565 nonzero=11 aligned=10 unaligned=1 registry=0 file_backed_non_registry=9 pointer_hit_ratio=0.0010 target_types=[] target_categories=[] other_status=[UNMAPPED:1]
+  EDGE source_idx=322900 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7BAD4D990 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=322999 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7BB1EBE50 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323110 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7BAD4E410 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323541 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7CA544940 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323921 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7CA545890 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x190 reads=8576 zero=8561 nonzero=15 aligned=9 unaligned=6 registry=4 file_backed_non_registry=3 pointer_hit_ratio=0.0008 target_types=[Class:4] target_categories=[UCLASS:4] other_status=[UNMAPPED:1]
+  EDGE source_idx=41446 source_class=AsyncActionLoadPrimaryAssetClass source_name='Default__AsyncActionLoadPrimaryAssetClass' value=0x78BA17C10 target_class=Class target_idx=1735 target_name='AsyncActionLoadPrimaryAssetClassList'
+  EDGE source_idx=41925 source_class=SoundNodeSoundClass source_name='Default__SoundNodeSoundClass' value=0x78BA60C10 target_class=Class target_idx=1980 target_name='BlockLILightSaveSettings'
+  EDGE source_idx=44070 source_class=BlackboardKeyType_Class source_name='Default__BlackboardKeyType_Class' value=0x78BBCA010 target_class=Class target_idx=3266 target_name='BlackboardKeyType_Object'
+  EDGE source_idx=44117 source_class=BTDecorator_IsBBEntryOfClass source_name='Default__BTDecorator_IsBBEntryOfClass' value=0x78BBD3010 target_class=Class target_idx=3302 target_name='BTService_BlueprintBase'
+  EDGE source_idx=323110 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7B705C470 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x178 reads=8576 zero=5 nonzero=8571 aligned=8 unaligned=8563 registry=0 file_backed_non_registry=6 pointer_hit_ratio=0.0007 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=41446 source_class=AsyncActionLoadPrimaryAssetClass source_name='Default__AsyncActionLoadPrimaryAssetClass' value=0x79183B240 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=41925 source_class=SoundNodeSoundClass source_name='Default__SoundNodeSoundClass' value=0x78F722380 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=44070 source_class=BlackboardKeyType_Class source_name='Default__BlackboardKeyType_Class' value=0x791909140 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=44117 source_class=BTDecorator_IsBBEntryOfClass source_name='Default__BTDecorator_IsBBEntryOfClass' value=0x791924180 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323110 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x765246BD0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x188 reads=8576 zero=5 nonzero=8571 aligned=8565 unaligned=6 registry=0 file_backed_non_registry=6 pointer_hit_ratio=0.0007 target_types=[] target_categories=[] other_status=[UNMAPPED:8559]
+  EDGE source_idx=322900 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7C64C6C90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=322999 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7C6497850 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323110 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x765246BD0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323541 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7709BED10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=325338 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7C178EC50 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1A0 reads=8576 zero=8 nonzero=8568 aligned=8563 unaligned=5 registry=4 file_backed_non_registry=2 pointer_hit_ratio=0.0007 target_types=[Package:3, BTDecorator_ConeCheck:1] target_categories=[OTHER:4] other_status=[UNMAPPED:8557]
+  EDGE source_idx=41446 source_class=AsyncActionLoadPrimaryAssetClass source_name='Default__AsyncActionLoadPrimaryAssetClass' value=0x78B377990 target_class=Package target_idx=2 target_name='/Script/Engine'
+  EDGE source_idx=41925 source_class=SoundNodeSoundClass source_name='Default__SoundNodeSoundClass' value=0x78B377990 target_class=Package target_idx=2 target_name='/Script/Engine'
+  EDGE source_idx=44070 source_class=BlackboardKeyType_Class source_name='Default__BlackboardKeyType_Class' value=0x788A1AA10 target_class=BTDecorator_ConeCheck target_idx=44100 target_name='Default__BTDecorator_ConeCheck'
+  EDGE source_idx=44117 source_class=BTDecorator_IsBBEntryOfClass source_name='Default__BTDecorator_IsBBEntryOfClass' value=0x78ADC8150 target_class=Package target_idx=3223 target_name='/Script/AIModule'
+  EDGE source_idx=324518 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7C7CE72B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1B8 reads=8576 zero=8 nonzero=8568 aligned=6 unaligned=8562 registry=0 file_backed_non_registry=5 pointer_hit_ratio=0.0006 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=49289 source_class=TargetingFilterTask_ActorClass source_name='Default__TargetingFilterTask_ActorClass' value=0x7885260D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=322900 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7B65FA5F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=322999 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x10BD0D400 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=325338 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7B45F2790 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=325585 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7B45F3130 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x130 reads=8576 zero=6310 nonzero=2266 aligned=156 unaligned=2110 registry=1 file_backed_non_registry=3 pointer_hit_ratio=0.0005 target_types=[Class:1] target_categories=[UCLASS:1] other_status=[UNMAPPED:152]
+  EDGE source_idx=44070 source_class=BlackboardKeyType_Class source_name='Default__BlackboardKeyType_Class' value=0x78BBCA010 target_class=Class target_idx=3266 target_name='BlackboardKeyType_Object'
+  EDGE source_idx=44190 source_class=EnvQueryGenerator_ActorsOfClass source_name='Default__EnvQueryGenerator_ActorsOfClass' value=0x10C547748 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323110 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x75B6271F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323541 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x75B627100 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x150 reads=8576 zero=7 nonzero=8569 aligned=6458 unaligned=2111 registry=1 file_backed_non_registry=3 pointer_hit_ratio=0.0005 target_types=[Class:1] target_categories=[UCLASS:1] other_status=[UNMAPPED:6454]
+  EDGE source_idx=44070 source_class=BlackboardKeyType_Class source_name='Default__BlackboardKeyType_Class' value=0x78CE62C10 target_class=Class target_idx=3 target_name='Actor'
+  EDGE source_idx=49289 source_class=TargetingFilterTask_ActorClass source_name='Default__TargetingFilterTask_ActorClass' value=0x10D2F5A90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323110 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x765246BD0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323541 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7709BED10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x160 reads=8576 zero=7012 nonzero=1564 aligned=6 unaligned=1558 registry=1 file_backed_non_registry=3 pointer_hit_ratio=0.0005 target_types=[Class:1] target_categories=[UCLASS:1] other_status=[UNMAPPED:2]
+  EDGE source_idx=49289 source_class=TargetingFilterTask_ActorClass source_name='Default__TargetingFilterTask_ActorClass' value=0x78B0E0410 target_class=Class target_idx=7849 target_name='BlackboardKeyType_GameplayTag'
+  EDGE source_idx=323110 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7CE3A1E10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323541 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7CE3A0CD0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=324518 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7C7D24E10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x170 reads=8576 zero=6306 nonzero=2270 aligned=1262 unaligned=1008 registry=1 file_backed_non_registry=3 pointer_hit_ratio=0.0005 target_types=[Package:1] target_categories=[OTHER:1] other_status=[UNMAPPED:1]
+  EDGE source_idx=49289 source_class=TargetingFilterTask_ActorClass source_name='Default__TargetingFilterTask_ActorClass' value=0x78ADF9190 target_class=Package target_idx=7842 target_name='/Script/GameplayBehaviorsModule'
+  EDGE source_idx=323110 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x765246BD0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323541 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7709BED10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323921 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7C0A52E10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x180 reads=8576 zero=10 nonzero=8566 aligned=8562 unaligned=4 registry=0 file_backed_non_registry=4 pointer_hit_ratio=0.0005 target_types=[] target_categories=[] other_status=[UNMAPPED:8557]
+  EDGE source_idx=41446 source_class=AsyncActionLoadPrimaryAssetClass source_name='Default__AsyncActionLoadPrimaryAssetClass' value=0x10BF7FBC8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=41925 source_class=SoundNodeSoundClass source_name='Default__SoundNodeSoundClass' value=0x10C0F75D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=44070 source_class=BlackboardKeyType_Class source_name='Default__BlackboardKeyType_Class' value=0x10C513060 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=44117 source_class=BTDecorator_IsBBEntryOfClass source_name='Default__BTDecorator_IsBBEntryOfClass' value=0x10C523D50 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1D8 reads=8576 zero=8569 nonzero=7 aligned=5 unaligned=2 registry=0 file_backed_non_registry=4 pointer_hit_ratio=0.0005 target_types=[] target_categories=[] other_status=[UNMAPPED:1]
+  EDGE source_idx=44070 source_class=BlackboardKeyType_Class source_name='Default__BlackboardKeyType_Class' value=0x7919091A0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323110 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x1018BFAE8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323541 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x1018BFAE8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=323921 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x76AA03B10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0D0 reads=8576 zero=16 nonzero=8560 aligned=7691 unaligned=869 registry=3 file_backed_non_registry=0 pointer_hit_ratio=0.0003 target_types=[Class:3] target_categories=[UCLASS:3] other_status=[UNMAPPED:7687]
+  EDGE source_idx=41446 source_class=AsyncActionLoadPrimaryAssetClass source_name='Default__AsyncActionLoadPrimaryAssetClass' value=0x78BA17810 target_class=Class target_idx=1734 target_name='AsyncActionLoadPrimaryAssetList'
+  EDGE source_idx=44070 source_class=BlackboardKeyType_Class source_name='Default__BlackboardKeyType_Class' value=0x78BBCA010 target_class=Class target_idx=3266 target_name='BlackboardKeyType_Object'
+  EDGE source_idx=44117 source_class=BTDecorator_IsBBEntryOfClass source_name='Default__BTDecorator_IsBBEntryOfClass' value=0x78BBD2C10 target_class=Class target_idx=3301 target_name='BTService_BlackboardBase'
+OFFSET=0x0F0 reads=8576 zero=8561 nonzero=15 aligned=15 unaligned=0 registry=2 file_backed_non_registry=1 pointer_hit_ratio=0.0003 target_types=[Class:2] target_categories=[UCLASS:2] other_status=[]
+  EDGE source_idx=44070 source_class=BlackboardKeyType_Class source_name='Default__BlackboardKeyType_Class' value=0x78CE62810 target_class=Class target_idx=1 target_name='Object'
+  EDGE source_idx=44117 source_class=BTDecorator_IsBBEntryOfClass source_name='Default__BTDecorator_IsBBEntryOfClass' value=0x78DE0D5D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=49289 source_class=TargetingFilterTask_ActorClass source_name='Default__TargetingFilterTask_ActorClass' value=0x78B0CF410 target_class=Class target_idx=7811 target_name='BlackboardKeyType_SOClaimHandle'
+OFFSET=0x1B0 reads=8576 zero=8 nonzero=8568 aligned=5 unaligned=8563 registry=1 file_backed_non_registry=2 pointer_hit_ratio=0.0003 target_types=[Class:1] target_categories=[UCLASS:1] other_status=[UNMAPPED:1]
+  EDGE source_idx=44070 source_class=BlackboardKeyType_Class source_name='Default__BlackboardKeyType_Class' value=0x78CE62C10 target_class=Class target_idx=3 target_name='Actor'
+  EDGE source_idx=322999 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x10BD0D3C0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=326855 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x75C909FA0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1C0 reads=8576 zero=8569 nonzero=7 aligned=3 unaligned=4 registry=0 file_backed_non_registry=3 pointer_hit_ratio=0.0003 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=41925 source_class=SoundNodeSoundClass source_name='Default__SoundNodeSoundClass' value=0x78CBC88D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=49289 source_class=TargetingFilterTask_ActorClass source_name='Default__TargetingFilterTask_ActorClass' value=0x10D3690C8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=322999 source_class=MVVMViewClass source_name='MVVMViewClass' value=0x7B65FA550 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+
+
+GROUP USCRIPTSTRUCT
+ObjectsSelected=8956
+ObjectHeadersVerified=8956
+ObjectHeaderReadFailures=0
+ObjectHeaderMismatches=0
+RawHeaderHexMismatches=0
+InternalIndexMismatches=0
+ClassPointerMismatches=0
+RegistryItemsVerified=8956
+RegistryItemReadFailures=0
+RegistryItemPointerMismatches=0
+ReadBytes=4585472
+SLOT_OFFSET_SUMMARY
+OFFSET=0x030 reads=8956 zero=6 nonzero=8950 aligned=8950 unaligned=0 registry=0 file_backed_non_registry=8950 pointer_hit_ratio=0.9993 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=7939 source_class=ScriptStruct source_name='MaterialInput' value=0x78B0758D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7943 source_class=ScriptStruct source_name='ColorMaterialInput' value=0x78B0758A0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7944 source_class=ScriptStruct source_name='ARFilter' value=0x78B075870 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7945 source_class=ScriptStruct source_name='TopLevelAssetPath' value=0x78B075810 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7946 source_class=ScriptStruct source_name='SoftObjectPath' value=0x78B0757E0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x100 reads=8956 zero=34 nonzero=8922 aligned=8909 unaligned=13 registry=8772 file_backed_non_registry=119 pointer_hit_ratio=0.9927 target_types=[Package:8750, AnimBlueprintGeneratedClass:19, Function:2, Class:1] target_categories=[OTHER:8750, UCLASS:20, UFUNCTION:2] other_status=[UNMAPPED:8]
+  EDGE source_idx=7939 source_class=ScriptStruct source_name='MaterialInput' value=0x78B377850 target_class=Package target_idx=0 target_name='/Script/CoreUObject'
+  EDGE source_idx=7941 source_class=Struct source_name='Default__Struct' value=0x78B377850 target_class=Package target_idx=0 target_name='/Script/CoreUObject'
+  EDGE source_idx=7942 source_class=ScriptStruct source_name='Default__ScriptStruct' value=0x78B377990 target_class=Package target_idx=2 target_name='/Script/Engine'
+  EDGE source_idx=7943 source_class=ScriptStruct source_name='ColorMaterialInput' value=0x78B377850 target_class=Package target_idx=0 target_name='/Script/CoreUObject'
+  EDGE source_idx=7944 source_class=ScriptStruct source_name='ARFilter' value=0x78B377850 target_class=Package target_idx=0 target_name='/Script/CoreUObject'
+OFFSET=0x110 reads=8956 zero=52 nonzero=8904 aligned=8883 unaligned=21 registry=106 file_backed_non_registry=8773 pointer_hit_ratio=0.9914 target_types=[Class:103, Function:2, Enum:1] target_categories=[UCLASS:103, UFUNCTION:2, UENUM:1] other_status=[UNMAPPED:3]
+  EDGE source_idx=7942 source_class=ScriptStruct source_name='Default__ScriptStruct' value=0x78B0758A0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7943 source_class=ScriptStruct source_name='ColorMaterialInput' value=0x78B075870 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7944 source_class=ScriptStruct source_name='ARFilter' value=0x78B075810 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7945 source_class=ScriptStruct source_name='TopLevelAssetPath' value=0x78B0757E0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7946 source_class=ScriptStruct source_name='SoftObjectPath' value=0x78B0757B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1E0 reads=8956 zero=25 nonzero=8931 aligned=8901 unaligned=30 registry=8647 file_backed_non_registry=228 pointer_hit_ratio=0.9910 target_types=[Package:8628, AnimBlueprintGeneratedClass:11, Function:5, Enum:1, Class:1, ScriptStruct:1] target_categories=[OTHER:8628, UCLASS:12, UFUNCTION:5, UENUM:1, USCRIPTSTRUCT:1] other_status=[UNMAPPED:9]
+  EDGE source_idx=7939 source_class=ScriptStruct source_name='MaterialInput' value=0x78B377850 target_class=Package target_idx=0 target_name='/Script/CoreUObject'
+  EDGE source_idx=7941 source_class=Struct source_name='Default__Struct' value=0x78B377990 target_class=Package target_idx=2 target_name='/Script/Engine'
+  EDGE source_idx=7942 source_class=ScriptStruct source_name='Default__ScriptStruct' value=0x78B377850 target_class=Package target_idx=0 target_name='/Script/CoreUObject'
+  EDGE source_idx=7943 source_class=ScriptStruct source_name='ColorMaterialInput' value=0x78B377850 target_class=Package target_idx=0 target_name='/Script/CoreUObject'
+  EDGE source_idx=7944 source_class=ScriptStruct source_name='ARFilter' value=0x78B377850 target_class=Package target_idx=0 target_name='/Script/CoreUObject'
+OFFSET=0x1F0 reads=8956 zero=46 nonzero=8910 aligned=8876 unaligned=34 registry=212 file_backed_non_registry=8650 pointer_hit_ratio=0.9895 target_types=[Class:206, Function:4, Enum:1, ScriptStruct:1] target_categories=[UCLASS:206, UFUNCTION:4, UENUM:1, USCRIPTSTRUCT:1] other_status=[UNMAPPED:5]
+  EDGE source_idx=7941 source_class=Struct source_name='Default__Struct' value=0x78B0758A0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7942 source_class=ScriptStruct source_name='Default__ScriptStruct' value=0x78B075870 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7943 source_class=ScriptStruct source_name='ColorMaterialInput' value=0x78B075810 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7944 source_class=ScriptStruct source_name='ARFilter' value=0x78B0757E0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7945 source_class=ScriptStruct source_name='TopLevelAssetPath' value=0x78B0757B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0D8 reads=8956 zero=122 nonzero=8834 aligned=8832 unaligned=2 registry=0 file_backed_non_registry=8832 pointer_hit_ratio=0.9862 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=7939 source_class=ScriptStruct source_name='MaterialInput' value=0x790B9A060 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7941 source_class=Struct source_name='Default__Struct' value=0x790B9A140 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7942 source_class=ScriptStruct source_name='Default__ScriptStruct' value=0x790B9A220 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7943 source_class=ScriptStruct source_name='ColorMaterialInput' value=0x790B9A300 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7944 source_class=ScriptStruct source_name='ARFilter' value=0x790B9A3E0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0B8 reads=8956 zero=140 nonzero=8816 aligned=8816 unaligned=0 registry=0 file_backed_non_registry=8816 pointer_hit_ratio=0.9844 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=7943 source_class=ScriptStruct source_name='ColorMaterialInput' value=0x78C98CE20 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7944 source_class=ScriptStruct source_name='ARFilter' value=0x78CE09BA0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7945 source_class=ScriptStruct source_name='TopLevelAssetPath' value=0x78CE0AE30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7946 source_class=ScriptStruct source_name='SoftObjectPath' value=0x78CE0ACB0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7947 source_class=ScriptStruct source_name='AssetBundleData' value=0x78CE09990 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1B8 reads=8956 zero=138 nonzero=8818 aligned=8799 unaligned=19 registry=0 file_backed_non_registry=8799 pointer_hit_ratio=0.9825 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=7939 source_class=ScriptStruct source_name='MaterialInput' value=0x790B9A140 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7941 source_class=Struct source_name='Default__Struct' value=0x790B9A220 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7942 source_class=ScriptStruct source_name='Default__ScriptStruct' value=0x790B9A300 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7943 source_class=ScriptStruct source_name='ColorMaterialInput' value=0x790B9A3E0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7944 source_class=ScriptStruct source_name='ARFilter' value=0x790B9A4C0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0E0 reads=8956 zero=129 nonzero=8827 aligned=8801 unaligned=26 registry=1 file_backed_non_registry=8797 pointer_hit_ratio=0.9824 target_types=[Class:1] target_categories=[UCLASS:1] other_status=[UNMAPPED:3]
+  EDGE source_idx=7939 source_class=ScriptStruct source_name='MaterialInput' value=0x10BAF85E8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7941 source_class=Struct source_name='Default__Struct' value=0x10BAF8A40 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7942 source_class=ScriptStruct source_name='Default__ScriptStruct' value=0x10BAF8A40 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7943 source_class=ScriptStruct source_name='ColorMaterialInput' value=0x10BAF8A40 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7944 source_class=ScriptStruct source_name='ARFilter' value=0x10BAF8A40 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0F0 reads=8956 zero=11 nonzero=8945 aligned=8913 unaligned=32 registry=8769 file_backed_non_registry=14 pointer_hit_ratio=0.9807 target_types=[Class:8769] target_categories=[UCLASS:8769] other_status=[UNMAPPED:8]
+  EDGE source_idx=7939 source_class=ScriptStruct source_name='MaterialInput' value=0x78C3E8010 target_class=Class target_idx=8 target_name='Struct'
+  EDGE source_idx=7941 source_class=Struct source_name='Default__Struct' value=0x78C263C10 target_class=Class target_idx=9 target_name='ScriptStruct'
+  EDGE source_idx=7942 source_class=ScriptStruct source_name='Default__ScriptStruct' value=0x78C263C10 target_class=Class target_idx=9 target_name='ScriptStruct'
+  EDGE source_idx=7943 source_class=ScriptStruct source_name='ColorMaterialInput' value=0x78C263C10 target_class=Class target_idx=9 target_name='ScriptStruct'
+  EDGE source_idx=7944 source_class=ScriptStruct source_name='ARFilter' value=0x78C263C10 target_class=Class target_idx=9 target_name='ScriptStruct'
+OFFSET=0x198 reads=8956 zero=227 nonzero=8729 aligned=8711 unaligned=18 registry=2 file_backed_non_registry=8705 pointer_hit_ratio=0.9722 target_types=[Enum:1, Function:1] target_categories=[UENUM:1, UFUNCTION:1] other_status=[]
+  EDGE source_idx=7942 source_class=ScriptStruct source_name='Default__ScriptStruct' value=0x78C98CE20 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7943 source_class=ScriptStruct source_name='ColorMaterialInput' value=0x78CE09BA0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7944 source_class=ScriptStruct source_name='ARFilter' value=0x78CE0AE30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7945 source_class=ScriptStruct source_name='TopLevelAssetPath' value=0x78CE0ACB0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7946 source_class=ScriptStruct source_name='SoftObjectPath' value=0x78CE09990 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1C0 reads=8956 zero=248 nonzero=8708 aligned=8694 unaligned=14 registry=4 file_backed_non_registry=8688 pointer_hit_ratio=0.9705 target_types=[Function:2, ScriptStruct:1, MovieSceneBuiltInEasingFunction:1] target_categories=[UFUNCTION:2, USCRIPTSTRUCT:1, OTHER:1] other_status=[UNMAPPED:2]
+  EDGE source_idx=7939 source_class=ScriptStruct source_name='MaterialInput' value=0x10BAF8A40 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7941 source_class=Struct source_name='Default__Struct' value=0x10BAF8A40 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7942 source_class=ScriptStruct source_name='Default__ScriptStruct' value=0x10BAF8A40 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7943 source_class=ScriptStruct source_name='ColorMaterialInput' value=0x10BAF8A40 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7944 source_class=ScriptStruct source_name='ARFilter' value=0x10BAF8A40 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1D0 reads=8956 zero=30 nonzero=8926 aligned=8896 unaligned=30 registry=8642 file_backed_non_registry=22 pointer_hit_ratio=0.9674 target_types=[Class:8639, Function:2, ScriptStruct:1] target_categories=[UCLASS:8639, UFUNCTION:2, USCRIPTSTRUCT:1] other_status=[UNMAPPED:8]
+  EDGE source_idx=7939 source_class=ScriptStruct source_name='MaterialInput' value=0x78C263C10 target_class=Class target_idx=9 target_name='ScriptStruct'
+  EDGE source_idx=7941 source_class=Struct source_name='Default__Struct' value=0x78C263C10 target_class=Class target_idx=9 target_name='ScriptStruct'
+  EDGE source_idx=7942 source_class=ScriptStruct source_name='Default__ScriptStruct' value=0x78C263C10 target_class=Class target_idx=9 target_name='ScriptStruct'
+  EDGE source_idx=7943 source_class=ScriptStruct source_name='ColorMaterialInput' value=0x78C263C10 target_class=Class target_idx=9 target_name='ScriptStruct'
+  EDGE source_idx=7944 source_class=ScriptStruct source_name='ARFilter' value=0x78C263C10 target_class=Class target_idx=9 target_name='ScriptStruct'
+OFFSET=0x070 reads=8956 zero=1028 nonzero=7928 aligned=7928 unaligned=0 registry=0 file_backed_non_registry=7928 pointer_hit_ratio=0.8852 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=7939 source_class=ScriptStruct source_name='MaterialInput' value=0x78AAAB3F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7943 source_class=ScriptStruct source_name='ColorMaterialInput' value=0x78A4B8FB0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7944 source_class=ScriptStruct source_name='ARFilter' value=0x78A9D4E70 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7945 source_class=ScriptStruct source_name='TopLevelAssetPath' value=0x78AAAB850 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7946 source_class=ScriptStruct source_name='SoftObjectPath' value=0x78AAABDF0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x150 reads=8956 zero=1069 nonzero=7887 aligned=7876 unaligned=11 registry=11 file_backed_non_registry=7852 pointer_hit_ratio=0.8780 target_types=[Class:5, Function:3, Enum:1, ScriptStruct:1, BlueprintGeneratedClass:1] target_categories=[UCLASS:6, UFUNCTION:3, UENUM:1, USCRIPTSTRUCT:1] other_status=[UNMAPPED:12]
+  EDGE source_idx=7942 source_class=ScriptStruct source_name='Default__ScriptStruct' value=0x78A4B8FB0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7943 source_class=ScriptStruct source_name='ColorMaterialInput' value=0x78A9D4E70 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7944 source_class=ScriptStruct source_name='ARFilter' value=0x78AAAB850 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7945 source_class=ScriptStruct source_name='TopLevelAssetPath' value=0x78AAABDF0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7946 source_class=ScriptStruct source_name='SoftObjectPath' value=0x78A9D4970 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x050 reads=8956 zero=1564 nonzero=7392 aligned=7392 unaligned=0 registry=0 file_backed_non_registry=7392 pointer_hit_ratio=0.8254 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=7939 source_class=ScriptStruct source_name='MaterialInput' value=0x78AAAB3F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7943 source_class=ScriptStruct source_name='ColorMaterialInput' value=0x78A4B8FB0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7944 source_class=ScriptStruct source_name='ARFilter' value=0x78A9D4E70 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7945 source_class=ScriptStruct source_name='TopLevelAssetPath' value=0x78AAAB850 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7946 source_class=ScriptStruct source_name='SoftObjectPath' value=0x78AAABDF0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x130 reads=8956 zero=1564 nonzero=7392 aligned=7367 unaligned=25 registry=3 file_backed_non_registry=7326 pointer_hit_ratio=0.8183 target_types=[Function:2, Enum:1] target_categories=[UFUNCTION:2, UENUM:1] other_status=[UNMAPPED:5]
+  EDGE source_idx=7942 source_class=ScriptStruct source_name='Default__ScriptStruct' value=0x78A4B8FB0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7943 source_class=ScriptStruct source_name='ColorMaterialInput' value=0x78A9D4E70 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7944 source_class=ScriptStruct source_name='ARFilter' value=0x78AAAB850 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7945 source_class=ScriptStruct source_name='TopLevelAssetPath' value=0x78AAABDF0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7946 source_class=ScriptStruct source_name='SoftObjectPath' value=0x78A9D4970 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x080 reads=8956 zero=5014 nonzero=3942 aligned=3942 unaligned=0 registry=0 file_backed_non_registry=3942 pointer_hit_ratio=0.4402 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=7944 source_class=ScriptStruct source_name='ARFilter' value=0x78A9D4E70 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7946 source_class=ScriptStruct source_name='SoftObjectPath' value=0x78AAABD50 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7947 source_class=ScriptStruct source_name='AssetBundleData' value=0x78A9D4970 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7948 source_class=ScriptStruct source_name='AssetBundleEntry' value=0x78AE3FA30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7950 source_class=ScriptStruct source_name='AutomationEvent' value=0x78A4AC3D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x160 reads=8956 zero=5045 nonzero=3911 aligned=3899 unaligned=12 registry=9 file_backed_non_registry=3880 pointer_hit_ratio=0.4342 target_types=[Function:2, Package:2, NiagaraScript:2, ScriptStruct:1, MovieSceneNiagaraSystemTrack:1, SPRichTextBlock:1] target_categories=[OTHER:6, UFUNCTION:2, USCRIPTSTRUCT:1] other_status=[UNMAPPED:5]
+  EDGE source_idx=7943 source_class=ScriptStruct source_name='ColorMaterialInput' value=0x78A9D4E70 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7945 source_class=ScriptStruct source_name='TopLevelAssetPath' value=0x78AAABD50 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7946 source_class=ScriptStruct source_name='SoftObjectPath' value=0x78A9D4970 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7947 source_class=ScriptStruct source_name='AssetBundleData' value=0x78AE3FA30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7949 source_class=ScriptStruct source_name='AssetData' value=0x78A4AC3D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x120 reads=8956 zero=5396 nonzero=3560 aligned=3539 unaligned=21 registry=3521 file_backed_non_registry=5 pointer_hit_ratio=0.3937 target_types=[ScriptStruct:3413, Package:103, Function:3, Enum:2] target_categories=[USCRIPTSTRUCT:3413, OTHER:103, UFUNCTION:3, UENUM:2] other_status=[UNMAPPED:13]
+  EDGE source_idx=7942 source_class=ScriptStruct source_name='Default__ScriptStruct' value=0x790B99F90 target_class=ScriptStruct target_idx=7939 target_name='MaterialInput'
+  EDGE source_idx=8016 source_class=ScriptStruct source_name='Matrix' value=0x790B9ACB0 target_class=ScriptStruct target_idx=7957 target_name='Vector'
+  EDGE source_idx=8018 source_class=ScriptStruct source_name='Matrix44d' value=0x790B9B1F0 target_class=ScriptStruct target_idx=7963 target_name='Vector3d'
+  EDGE source_idx=8020 source_class=ScriptStruct source_name='Matrix44f' value=0x790B9B3B0 target_class=ScriptStruct target_idx=7965 target_name='Vector3f'
+  EDGE source_idx=8042 source_class=ScriptStruct source_name='Rotator3f' value=0x790B9A4D0 target_class=ScriptStruct target_idx=7946 target_name='SoftObjectPath'
+OFFSET=0x040 reads=8956 zero=5457 nonzero=3499 aligned=3499 unaligned=0 registry=3499 file_backed_non_registry=0 pointer_hit_ratio=0.3907 target_types=[ScriptStruct:3499] target_categories=[USCRIPTSTRUCT:3499] other_status=[]
+  EDGE source_idx=7943 source_class=ScriptStruct source_name='ColorMaterialInput' value=0x790B99F90 target_class=ScriptStruct target_idx=7939 target_name='MaterialInput'
+  EDGE source_idx=8017 source_class=ScriptStruct source_name='Plane' value=0x790B9ACB0 target_class=ScriptStruct target_idx=7957 target_name='Vector'
+  EDGE source_idx=8019 source_class=ScriptStruct source_name='Plane4d' value=0x790B9B1F0 target_class=ScriptStruct target_idx=7963 target_name='Vector3d'
+  EDGE source_idx=8021 source_class=ScriptStruct source_name='Plane4f' value=0x790B9B3B0 target_class=ScriptStruct target_idx=7965 target_name='Vector3f'
+  EDGE source_idx=8043 source_class=ScriptStruct source_name='SoftClassPath' value=0x790B9A4D0 target_class=ScriptStruct target_idx=7946 target_name='SoftObjectPath'
+OFFSET=0x078 reads=8956 zero=6063 nonzero=2893 aligned=2893 unaligned=0 registry=0 file_backed_non_registry=2893 pointer_hit_ratio=0.3230 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=7939 source_class=ScriptStruct source_name='MaterialInput' value=0x78AAAB3F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7943 source_class=ScriptStruct source_name='ColorMaterialInput' value=0x78AAAB3F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7944 source_class=ScriptStruct source_name='ARFilter' value=0x78AAABC10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8048 source_class=ScriptStruct source_name='TestUndeclaredScriptStructObjectReferencesTest' value=0x78A4B6810 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8049 source_class=ScriptStruct source_name='TestUninitializedScriptStructMembersTest' value=0x78A4B69F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x158 reads=8956 zero=5987 nonzero=2969 aligned=2921 unaligned=48 registry=0 file_backed_non_registry=2822 pointer_hit_ratio=0.3151 target_types=[] target_categories=[] other_status=[UNMAPPED:99]
+  EDGE source_idx=7942 source_class=ScriptStruct source_name='Default__ScriptStruct' value=0x78AAAB3F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7943 source_class=ScriptStruct source_name='ColorMaterialInput' value=0x78AAABC10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7979 source_class=ScriptStruct source_name='FrameNumber' value=0x790B9C060 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8047 source_class=ScriptStruct source_name='TemplateString' value=0x78A4B6810 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8048 source_class=ScriptStruct source_name='TestUndeclaredScriptStructObjectReferencesTest' value=0x78A4B69F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1D8 reads=8956 zero=31 nonzero=8925 aligned=1354 unaligned=7571 registry=0 file_backed_non_registry=234 pointer_hit_ratio=0.0261 target_types=[] target_categories=[] other_status=[UNMAPPED:9]
+  EDGE source_idx=7978 source_class=ScriptStruct source_name='FloatRangeBound' value=0x790B9C000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8056 source_class=ScriptStruct source_name='Uint32Vector' value=0x791014000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8057 source_class=ScriptStruct source_name='Uint32Vector2' value=0x7910140E0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8937 source_class=ScriptStruct source_name='ChaosTrailingEventData' value=0x791018000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=10563 source_class=ScriptStruct source_name='NiagaraSimCacheCaptureParameters' value=0x79104C000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0F8 reads=8956 zero=9 nonzero=8947 aligned=1261 unaligned=7686 registry=0 file_backed_non_registry=124 pointer_hit_ratio=0.0138 target_types=[] target_categories=[] other_status=[UNMAPPED:7]
+  EDGE source_idx=7979 source_class=ScriptStruct source_name='FrameNumber' value=0x790B9C000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7980 source_class=ScriptStruct source_name='FrameNumberRange' value=0x78C0FF580 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8057 source_class=ScriptStruct source_name='Uint32Vector2' value=0x791014000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=9030 source_class=ScriptStruct source_name='BodyInstanceAsyncPhysicsTickHandle' value=0x791018000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=10564 source_class=ScriptStruct source_name='NiagaraSimCacheCreateParameters' value=0x79104C000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x170 reads=8956 zero=8816 nonzero=140 aligned=119 unaligned=21 registry=3 file_backed_non_registry=114 pointer_hit_ratio=0.0131 target_types=[Function:2, ScriptStruct:1] target_categories=[UFUNCTION:2, USCRIPTSTRUCT:1] other_status=[UNMAPPED:2]
+  EDGE source_idx=7979 source_class=ScriptStruct source_name='FrameNumber' value=0x12801FDD0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8057 source_class=ScriptStruct source_name='Uint32Vector2' value=0x78A4B7990 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=9030 source_class=ScriptStruct source_name='BodyInstanceAsyncPhysicsTickHandle' value=0x78A4C5010 target_class=Function target_idx=8203 target_name='IsActive'
+  EDGE source_idx=12981 source_class=ScriptStruct source_name='RigModuleIdentifier' value=0x78A645730 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=13563 source_class=ScriptStruct source_name='CustomizedToolMenuEntry' value=0x7911610B0 target_class=ScriptStruct target_idx=13510 target_name='NodeHierarchyData'
+OFFSET=0x140 reads=8956 zero=8851 nonzero=105 aligned=80 unaligned=25 registry=44 file_backed_non_registry=21 pointer_hit_ratio=0.0073 target_types=[ScriptStruct:42, Function:2] target_categories=[USCRIPTSTRUCT:42, UFUNCTION:2] other_status=[UNMAPPED:12]
+  EDGE source_idx=9030 source_class=ScriptStruct source_name='BodyInstanceAsyncPhysicsTickHandle' value=0x78A4C4D10 target_class=Function target_idx=8200 target_name='Deactivate'
+  EDGE source_idx=13563 source_class=ScriptStruct source_name='CustomizedToolMenuEntry' value=0x791160E10 target_class=ScriptStruct target_idx=13507 target_name='Axis'
+  EDGE source_idx=13636 source_class=ScriptStruct source_name='PackedUint32NetSerializerConfig' value=0x791169890 target_class=ScriptStruct target_idx=13592 target_name='NetSerializerConfig'
+  EDGE source_idx=13709 source_class=ScriptStruct source_name='TypedElementParentColumn' value=0x79116F8F0 target_class=ScriptStruct target_idx=13702 target_name='TypedElementDataStorageColumn'
+  EDGE source_idx=14001 source_class=ScriptStruct source_name='AnimNode_AssetPlayerBase' value=0x79117FF10 target_class=ScriptStruct target_idx=14001 target_name='AnimNode_AssetPlayerBase'
+OFFSET=0x180 reads=8956 zero=8860 nonzero=96 aligned=71 unaligned=25 registry=6 file_backed_non_registry=56 pointer_hit_ratio=0.0069 target_types=[Function:3, Enum:1, ScriptStruct:1, Material:1] target_categories=[UFUNCTION:3, UENUM:1, USCRIPTSTRUCT:1, OTHER:1] other_status=[UNMAPPED:7]
+  EDGE source_idx=9030 source_class=ScriptStruct source_name='BodyInstanceAsyncPhysicsTickHandle' value=0x78A4C5110 target_class=Function target_idx=8204 target_name='IsBeingDestroyed'
+  EDGE source_idx=13490 source_class=ScriptStruct source_name='OverriddenPropertyNodeID' value=0x78A793E90 target_class=Enum target_idx=13450 target_name='EConstantQFFTSizeEnum'
+  EDGE source_idx=13563 source_class=ScriptStruct source_name='CustomizedToolMenuEntry' value=0x791161190 target_class=ScriptStruct target_idx=13511 target_name='NodeHierarchyWithUserData'
+  EDGE source_idx=13782 source_class=ScriptStruct source_name='EyeTrackerStereoGazeData' value=0x78A7BC970 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=13928 source_class=ScriptStruct source_name='MovieSceneBinding' value=0x78A7D0330 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x088 reads=8956 zero=8898 nonzero=58 aligned=58 unaligned=0 registry=0 file_backed_non_registry=58 pointer_hit_ratio=0.0065 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=187763 source_class=ScriptStruct source_name='AnimBlueprintGeneratedConstantData' value=0x770A27530 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=187764 source_class=ScriptStruct source_name='AnimBlueprintGeneratedMutableData' value=0x770A406F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=187811 source_class=ScriptStruct source_name='AnimBlueprintGeneratedConstantData' value=0x770402770 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=187812 source_class=ScriptStruct source_name='AnimBlueprintGeneratedMutableData' value=0x77041D5F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=187818 source_class=ScriptStruct source_name='AnimBlueprintGeneratedConstantData' value=0x7704230D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x138 reads=8956 zero=91 nonzero=8865 aligned=7753 unaligned=1112 registry=2 file_backed_non_registry=41 pointer_hit_ratio=0.0048 target_types=[Enum:1, Function:1] target_categories=[UENUM:1, UFUNCTION:1] other_status=[UNMAPPED:7710]
+  EDGE source_idx=13490 source_class=ScriptStruct source_name='OverriddenPropertyNodeID' value=0x78A793DF0 target_class=Enum target_idx=13449 target_name='EConstantQNormalizationEnum'
+  EDGE source_idx=14451 source_class=ScriptStruct source_name='AnimSubsystemInstance' value=0x789FB6410 target_class=Function target_idx=23736 target_name='CanPlayUrl'
+  EDGE source_idx=15397 source_class=ScriptStruct source_name='AkAcousticSurface' value=0x200000008 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=15800 source_class=ScriptStruct source_name='VersionedNiagaraScriptData' value=0x200000008 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=15831 source_class=ScriptStruct source_name='NiagaraHalfVector3' value=0x200000008 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x178 reads=8956 zero=8866 nonzero=90 aligned=45 unaligned=45 registry=0 file_backed_non_registry=39 pointer_hit_ratio=0.0044 target_types=[] target_categories=[] other_status=[UNMAPPED:4]
+  EDGE source_idx=13928 source_class=ScriptStruct source_name='MovieSceneBinding' value=0x78A7D0330 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=14001 source_class=ScriptStruct source_name='AnimNode_AssetPlayerBase' value=0x78A7D9E10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=14074 source_class=ScriptStruct source_name='AnimNode_ObserveBone' value=0x78A7D7850 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=14524 source_class=ScriptStruct source_name='RawDistributionFloat' value=0x78A053210 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=14670 source_class=ScriptStruct source_name='ParticleSysParam' value=0x78A07DEB0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x168 reads=8956 zero=8875 nonzero=81 aligned=48 unaligned=33 registry=3 file_backed_non_registry=35 pointer_hit_ratio=0.0042 target_types=[Enum:1, Function:1, DataTable:1] target_categories=[UENUM:1, UFUNCTION:1, OTHER:1] other_status=[UNMAPPED:9]
+  EDGE source_idx=13490 source_class=ScriptStruct source_name='OverriddenPropertyNodeID' value=0x78A793E90 target_class=Enum target_idx=13450 target_name='EConstantQFFTSizeEnum'
+  EDGE source_idx=14451 source_class=ScriptStruct source_name='AnimSubsystemInstance' value=0x789FB6610 target_class=Function target_idx=23738 target_name='GetAudioTrackChannels'
+  EDGE source_idx=117272 source_class=UserDefinedStruct source_name='St_BuildinglightParameters_RectLight' value=0x796E06D10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=117952 source_class=UserDefinedStruct source_name='RandomWeatherVariation_State' value=0x796D6C710 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=119122 source_class=UserDefinedStruct source_name='Str_LiquidGalaxy_DNA' value=0x7B6D69CF0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0E8 reads=8956 zero=127 nonzero=8829 aligned=41 unaligned=8788 registry=0 file_backed_non_registry=30 pointer_hit_ratio=0.0033 target_types=[] target_categories=[] other_status=[UNMAPPED:3]
+  EDGE source_idx=117272 source_class=UserDefinedStruct source_name='St_BuildinglightParameters_RectLight' value=0x77BF3BCB0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=117911 source_class=UserDefinedStruct source_name='ST_LFRegionSettings_Shared' value=0x77C417290 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=117913 source_class=UserDefinedStruct source_name='ST_LFRegionSettings_Debug' value=0x77D56E630 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=117915 source_class=UserDefinedStruct source_name='ST_LFRegionSettings_TODOverride' value=0x77DB03DF0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=117916 source_class=UserDefinedStruct source_name='ST_LFRegionSettings_Spec' value=0x7A6646790 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1E8 reads=8956 zero=8657 nonzero=299 aligned=32 unaligned=267 registry=2 file_backed_non_registry=19 pointer_hit_ratio=0.0023 target_types=[Enum:1, Function:1] target_categories=[UENUM:1, UFUNCTION:1] other_status=[UNMAPPED:7]
+  EDGE source_idx=12979 source_class=ScriptStruct source_name='RigConnectionRuleStash' value=0x10D6EC110 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=13482 source_class=ScriptStruct source_name='SampledSequenceVectorViewerStyle' value=0x78A793DF0 target_class=Enum target_idx=13449 target_name='EConstantQNormalizationEnum'
+  EDGE source_idx=14450 source_class=ScriptStruct source_name='AnimSubsystem' value=0x789FB6210 target_class=Function target_idx=23734 target_name='CanPause'
+  EDGE source_idx=14815 source_class=ScriptStruct source_name='InertializationRequest' value=0x10D6EBC90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=16214 source_class=ScriptStruct source_name='NavigationFilterFlags' value=0x10D6EC110 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x108 reads=8956 zero=8802 nonzero=154 aligned=24 unaligned=130 registry=3 file_backed_non_registry=16 pointer_hit_ratio=0.0021 target_types=[Enum:1, Function:1, ScriptStruct:1] target_categories=[UENUM:1, UFUNCTION:1, USCRIPTSTRUCT:1] other_status=[UNMAPPED:5]
+  EDGE source_idx=7980 source_class=ScriptStruct source_name='FrameNumberRange' value=0x78C808C20 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=12981 source_class=ScriptStruct source_name='RigModuleIdentifier' value=0x10D6EC110 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=13490 source_class=ScriptStruct source_name='OverriddenPropertyNodeID' value=0x78A793DF0 target_class=Enum target_idx=13449 target_name='EConstantQNormalizationEnum'
+  EDGE source_idx=14451 source_class=ScriptStruct source_name='AnimSubsystemInstance' value=0x789FB6210 target_class=Function target_idx=23734 target_name='CanPause'
+  EDGE source_idx=14816 source_class=ScriptStruct source_name='InertializationPose' value=0x10D6EBC90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1C8 reads=8956 zero=248 nonzero=8708 aligned=26 unaligned=8682 registry=2 file_backed_non_registry=14 pointer_hit_ratio=0.0018 target_types=[Enum:1, Function:1] target_categories=[UENUM:1, UFUNCTION:1] other_status=[UNMAPPED:7]
+  EDGE source_idx=7979 source_class=ScriptStruct source_name='FrameNumber' value=0x79325BA90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=12981 source_class=ScriptStruct source_name='RigModuleIdentifier' value=0x10D6EC110 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=13490 source_class=ScriptStruct source_name='OverriddenPropertyNodeID' value=0x78A793E90 target_class=Enum target_idx=13450 target_name='EConstantQFFTSizeEnum'
+  EDGE source_idx=14451 source_class=ScriptStruct source_name='AnimSubsystemInstance' value=0x789FB6A10 target_class=Function target_idx=23742 target_name='GetDisplayTime'
+  EDGE source_idx=14816 source_class=ScriptStruct source_name='InertializationPose' value=0x10D6EBC90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x190 reads=8956 zero=153 nonzero=8803 aligned=88 unaligned=8715 registry=3 file_backed_non_registry=11 pointer_hit_ratio=0.0016 target_types=[Function:2, ScriptStruct:1] target_categories=[UFUNCTION:2, USCRIPTSTRUCT:1] other_status=[UNMAPPED:54]
+  EDGE source_idx=9030 source_class=ScriptStruct source_name='BodyInstanceAsyncPhysicsTickHandle' value=0x78A4C5210 target_class=Function target_idx=8205 target_name='IsComponentTickEnabled'
+  EDGE source_idx=13563 source_class=ScriptStruct source_name='CustomizedToolMenuEntry' value=0x791161270 target_class=ScriptStruct target_idx=13512 target_name='CCDIKChainLink'
+  EDGE source_idx=19500 source_class=ScriptStruct source_name='SPAnimLayerProxy_SkillProcessBase' value=0x789269A10 target_class=Function target_idx=34414 target_name='CallSpawnSceneNPC'
+  EDGE source_idx=117916 source_class=UserDefinedStruct source_name='ST_LFRegionSettings_Spec' value=0x78800CC50 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=117950 source_class=UserDefinedStruct source_name='UDS_and_UDW_State' value=0x7723AB6C0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1A0 reads=8956 zero=8930 nonzero=26 aligned=16 unaligned=10 registry=3 file_backed_non_registry=11 pointer_hit_ratio=0.0016 target_types=[Function:2, ScriptStruct:1] target_categories=[UFUNCTION:2, USCRIPTSTRUCT:1] other_status=[UNMAPPED:1]
+  EDGE source_idx=9030 source_class=ScriptStruct source_name='BodyInstanceAsyncPhysicsTickHandle' value=0x78A4C5310 target_class=Function target_idx=8206 target_name='K2_DestroyComponent'
+  EDGE source_idx=13563 source_class=ScriptStruct source_name='CustomizedToolMenuEntry' value=0x791161350 target_class=ScriptStruct target_idx=13513 target_name='FilterOptionPerAxis'
+  EDGE source_idx=19500 source_class=ScriptStruct source_name='SPAnimLayerProxy_SkillProcessBase' value=0x789269B10 target_class=Function target_idx=34415 target_name='CancelTimeDilation'
+  EDGE source_idx=117916 source_class=UserDefinedStruct source_name='ST_LFRegionSettings_Spec' value=0x7887B60D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=117950 source_class=UserDefinedStruct source_name='UDS_and_UDW_State' value=0x78800C4D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1B0 reads=8956 zero=129 nonzero=8827 aligned=8708 unaligned=119 registry=5 file_backed_non_registry=9 pointer_hit_ratio=0.0016 target_types=[Function:3, Enum:1, ScriptStruct:1] target_categories=[UFUNCTION:3, UENUM:1, USCRIPTSTRUCT:1] other_status=[UNMAPPED:1]
+  EDGE source_idx=9030 source_class=ScriptStruct source_name='BodyInstanceAsyncPhysicsTickHandle' value=0x78A4C5410 target_class=Function target_idx=8207 target_name='OnRep_IsActive'
+  EDGE source_idx=13490 source_class=ScriptStruct source_name='OverriddenPropertyNodeID' value=0x78A793E90 target_class=Enum target_idx=13450 target_name='EConstantQFFTSizeEnum'
+  EDGE source_idx=13563 source_class=ScriptStruct source_name='CustomizedToolMenuEntry' value=0x791161430 target_class=ScriptStruct target_idx=13514 target_name='TransformFilter'
+  EDGE source_idx=14451 source_class=ScriptStruct source_name='AnimSubsystemInstance' value=0x789FB6910 target_class=Function target_idx=23741 target_name='GetDesiredPlayerName'
+  EDGE source_idx=19500 source_class=ScriptStruct source_name='SPAnimLayerProxy_SkillProcessBase' value=0x789269C10 target_class=Function target_idx=34416 target_name='CheckIfBodyStateConfigured'
+OFFSET=0x128 reads=8956 zero=8915 nonzero=41 aligned=18 unaligned=23 registry=0 file_backed_non_registry=10 pointer_hit_ratio=0.0011 target_types=[] target_categories=[] other_status=[UNMAPPED:8]
+  EDGE source_idx=187812 source_class=ScriptStruct source_name='AnimBlueprintGeneratedMutableData' value=0x76F5F7710 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=195815 source_class=ScriptStruct source_name='AnimBlueprintGeneratedConstantData' value=0x7624E8C90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=195828 source_class=ScriptStruct source_name='AnimBlueprintGeneratedMutableData' value=0x783552310 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=200144 source_class=ScriptStruct source_name='AnimBlueprintGeneratedConstantData' value=0x782617210 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=200211 source_class=ScriptStruct source_name='AnimBlueprintGeneratedMutableData' value=0x782617210 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x148 reads=8956 zero=8893 nonzero=63 aligned=26 unaligned=37 registry=0 file_backed_non_registry=10 pointer_hit_ratio=0.0011 target_types=[] target_categories=[] other_status=[UNMAPPED:9]
+  EDGE source_idx=14816 source_class=ScriptStruct source_name='InertializationPose' value=0x78A091870 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=16945 source_class=ScriptStruct source_name='SPPostureState_BossAshleyCarriageStop' value=0x7911FBF10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=17675 source_class=ScriptStruct source_name='SPExecutionerEscapeLaserConfig' value=0x78A2F3CB0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=18332 source_class=ScriptStruct source_name='SPPlayerControlSettings' value=0x78A37F530 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=18989 source_class=ScriptStruct source_name='CableCarRouteInfo' value=0x79127BF10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x188 reads=8956 zero=8891 nonzero=65 aligned=28 unaligned=37 registry=0 file_backed_non_registry=10 pointer_hit_ratio=0.0011 target_types=[] target_categories=[] other_status=[UNMAPPED:7]
+  EDGE source_idx=7979 source_class=ScriptStruct source_name='FrameNumber' value=0x78E0DB0D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7981 source_class=ScriptStruct source_name='FrameNumberRangeBound' value=0x78C2CD940 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=119122 source_class=UserDefinedStruct source_name='Str_LiquidGalaxy_DNA' value=0x7CF27BF10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=119124 source_class=UserDefinedStruct source_name='Str_LiquidGalaxy_AuroraAndBloom' value=0x76475C7F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=135093 source_class=UserDefinedStruct source_name='Str_WindSetting' value=0x7CB391750 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1F8 reads=8956 zero=5303 nonzero=3653 aligned=71 unaligned=3582 registry=2 file_backed_non_registry=8 pointer_hit_ratio=0.0011 target_types=[Enum:1, Function:1] target_categories=[UENUM:1, UFUNCTION:1] other_status=[UNMAPPED:12]
+  EDGE source_idx=13490 source_class=ScriptStruct source_name='OverriddenPropertyNodeID' value=0x78A793E90 target_class=Enum target_idx=13450 target_name='EConstantQFFTSizeEnum'
+  EDGE source_idx=14451 source_class=ScriptStruct source_name='AnimSubsystemInstance' value=0x789FB6C10 target_class=Function target_idx=23744 target_name='GetDuration'
+  EDGE source_idx=14815 source_class=ScriptStruct source_name='InertializationRequest' value=0x78A091870 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=16944 source_class=ScriptStruct source_name='SPPostureState_BossAshleyCarriageStart' value=0x7911FBF10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=17674 source_class=ScriptStruct source_name='SPTaskLayerChangeConfig' value=0x78A2F3CB0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x058 reads=8956 zero=4 nonzero=8952 aligned=7870 unaligned=1082 registry=0 file_backed_non_registry=7 pointer_hit_ratio=0.0008 target_types=[] target_categories=[] other_status=[UNMAPPED:7863]
+  EDGE source_idx=15398 source_class=ScriptStruct source_name='AkTriangle' value=0x200000008 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=15801 source_class=ScriptStruct source_name='NiagaraScriptExecutionPaddingInfo' value=0x200000008 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=15832 source_class=ScriptStruct source_name='NiagaraHalfVector4' value=0x200000008 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=20418 source_class=ScriptStruct source_name='RigVMUnaryOp' value=0x200000008 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=20422 source_class=ScriptStruct source_name='RigVMQuinaryOp' value=0x200000020 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x090 reads=8956 zero=8949 nonzero=7 aligned=7 unaligned=0 registry=0 file_backed_non_registry=7 pointer_hit_ratio=0.0008 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=117272 source_class=UserDefinedStruct source_name='St_BuildinglightParameters_RectLight' value=0x79D1B5410 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=117915 source_class=UserDefinedStruct source_name='ST_LFRegionSettings_TODOverride' value=0x796FF8490 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=117916 source_class=UserDefinedStruct source_name='ST_LFRegionSettings_Spec' value=0x796FFA650 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=117950 source_class=UserDefinedStruct source_name='UDS_and_UDW_State' value=0x796FF8190 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=117952 source_class=UserDefinedStruct source_name='RandomWeatherVariation_State' value=0x796FFA990 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x118 reads=8956 zero=5395 nonzero=3561 aligned=38 unaligned=3523 registry=0 file_backed_non_registry=5 pointer_hit_ratio=0.0006 target_types=[] target_categories=[] other_status=[UNMAPPED:8]
+  EDGE source_idx=14816 source_class=ScriptStruct source_name='InertializationPose' value=0x78A091870 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=16945 source_class=ScriptStruct source_name='SPPostureState_BossAshleyCarriageStop' value=0x7911FBF10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=17675 source_class=ScriptStruct source_name='SPExecutionerEscapeLaserConfig' value=0x78A2F3CB0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=18332 source_class=ScriptStruct source_name='SPPlayerControlSettings' value=0x78A37F530 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=18989 source_class=ScriptStruct source_name='CableCarRouteInfo' value=0x79127BF10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1A8 reads=8956 zero=8926 nonzero=30 aligned=7 unaligned=23 registry=1 file_backed_non_registry=3 pointer_hit_ratio=0.0004 target_types=[MovieSceneBuiltInEasingFunction:1] target_categories=[OTHER:1] other_status=[UNMAPPED:3]
+  EDGE source_idx=130457 source_class=UserDefinedStruct source_name='St_BuildinglightParameters_SpotLight' value=0x7930D92E0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=187884 source_class=UserDefinedStruct source_name='Phyics_Audio' value=0x7C495DED0 target_class=MovieSceneBuiltInEasingFunction target_idx=346641 target_name='EaseInFunction'
+  EDGE source_idx=356237 source_class=UserDefinedStruct source_name='Struct_QuickSort_IndexAndString' value=0x7930D92E0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=356241 source_class=UserDefinedStruct source_name='Struct_QuickSort_IndexAndDistance' value=0x7930D92E0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+
+
+GROUP UFUNCTION
+ObjectsSelected=23141
+ObjectHeadersVerified=23141
+ObjectHeaderReadFailures=0
+ObjectHeaderMismatches=0
+RawHeaderHexMismatches=0
+InternalIndexMismatches=0
+ClassPointerMismatches=0
+RegistryItemsVerified=23141
+RegistryItemReadFailures=0
+RegistryItemPointerMismatches=0
+ReadBytes=11848192
+SLOT_OFFSET_SUMMARY
+OFFSET=0x030 reads=23141 zero=5 nonzero=23136 aligned=23136 unaligned=0 registry=0 file_backed_non_registry=23136 pointer_hit_ratio=0.9998 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=8088 source_class=DelegateFunction source_name='AnimDataModelModifiedDynamicEvent__DelegateSignature' value=0x78B01FDF0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8093 source_class=DelegateFunction source_name='BreakEventSignature__DelegateSignature' value=0x78B01FD00 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8095 source_class=DelegateFunction source_name='CharacterMovementUpdatedSignature__DelegateSignature' value=0x78B01FC70 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8096 source_class=DelegateFunction source_name='CharacterReachedApexSignature__DelegateSignature' value=0x78B01FC40 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8097 source_class=DelegateFunction source_name='CollisionEventSignature__DelegateSignature' value=0x78B01FC10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0F8 reads=23141 zero=50 nonzero=23091 aligned=23087 unaligned=4 registry=0 file_backed_non_registry=23082 pointer_hit_ratio=0.9975 target_types=[] target_categories=[] other_status=[UNMAPPED:2]
+  EDGE source_idx=8088 source_class=DelegateFunction source_name='AnimDataModelModifiedDynamicEvent__DelegateSignature' value=0x78A880A00 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8089 source_class=Function source_name='Default__Function' value=0x78A880D00 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8090 source_class=DelegateFunction source_name='Default__DelegateFunction' value=0x78A880E00 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8093 source_class=DelegateFunction source_name='BreakEventSignature__DelegateSignature' value=0x78A880F00 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8095 source_class=DelegateFunction source_name='CharacterMovementUpdatedSignature__DelegateSignature' value=0x78A881000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x100 reads=23141 zero=59 nonzero=23082 aligned=23016 unaligned=66 registry=4 file_backed_non_registry=23005 pointer_hit_ratio=0.9943 target_types=[Function:4] target_categories=[UFUNCTION:4] other_status=[UNMAPPED:4]
+  EDGE source_idx=8088 source_class=DelegateFunction source_name='AnimDataModelModifiedDynamicEvent__DelegateSignature' value=0x10BC41060 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8089 source_class=Function source_name='Default__Function' value=0x10BAF98D8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8090 source_class=DelegateFunction source_name='Default__DelegateFunction' value=0x10BAF98D8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8093 source_class=DelegateFunction source_name='BreakEventSignature__DelegateSignature' value=0x10BAF98D8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8095 source_class=DelegateFunction source_name='CharacterMovementUpdatedSignature__DelegateSignature' value=0x10BAF98D8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1F8 reads=23141 zero=378 nonzero=22763 aligned=22671 unaligned=92 registry=0 file_backed_non_registry=22659 pointer_hit_ratio=0.9792 target_types=[] target_categories=[] other_status=[UNMAPPED:6]
+  EDGE source_idx=8089 source_class=Function source_name='Default__Function' value=0x78A880E00 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8090 source_class=DelegateFunction source_name='Default__DelegateFunction' value=0x78A880F00 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8093 source_class=DelegateFunction source_name='BreakEventSignature__DelegateSignature' value=0x78A881000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8095 source_class=DelegateFunction source_name='CharacterMovementUpdatedSignature__DelegateSignature' value=0x78A881100 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8096 source_class=DelegateFunction source_name='CharacterReachedApexSignature__DelegateSignature' value=0x78A881200 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x110 reads=23141 zero=201 nonzero=22940 aligned=22619 unaligned=321 registry=22491 file_backed_non_registry=82 pointer_hit_ratio=0.9755 target_types=[Class:22480, Function:4, BlueprintGeneratedClass:3, Texture2D:2, AnimBlueprintGeneratedClass:1, AnimSequence:1] target_categories=[UCLASS:22484, UFUNCTION:4, OTHER:3] other_status=[UNMAPPED:46]
+  EDGE source_idx=8088 source_class=DelegateFunction source_name='AnimDataModelModifiedDynamicEvent__DelegateSignature' value=0x78AA66810 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8089 source_class=Function source_name='Default__Function' value=0x78C3EB010 target_class=Class target_idx=21 target_name='DelegateFunction'
+  EDGE source_idx=8090 source_class=DelegateFunction source_name='Default__DelegateFunction' value=0x78C3EB010 target_class=Class target_idx=21 target_name='DelegateFunction'
+  EDGE source_idx=8093 source_class=DelegateFunction source_name='BreakEventSignature__DelegateSignature' value=0x78C3EB010 target_class=Class target_idx=21 target_name='DelegateFunction'
+  EDGE source_idx=8095 source_class=DelegateFunction source_name='CharacterMovementUpdatedSignature__DelegateSignature' value=0x78C3EB010 target_class=Class target_idx=21 target_name='DelegateFunction'
+OFFSET=0x120 reads=23141 zero=229 nonzero=22912 aligned=22613 unaligned=299 registry=22492 file_backed_non_registry=29 pointer_hit_ratio=0.9732 target_types=[Class:19472, WidgetBlueprintGeneratedClass:1041, Package:613, BlueprintGeneratedClass:591, AnimBlueprintGeneratedClass:320, MovieScene:267, LuaOverridesClass:56, SimpleConstructionScript:52] target_categories=[UCLASS:21480, OTHER:1006, UFUNCTION:6] other_status=[UNMAPPED:49]
+  EDGE source_idx=8088 source_class=DelegateFunction source_name='AnimDataModelModifiedDynamicEvent__DelegateSignature' value=0x10BC427D8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8089 source_class=Function source_name='Default__Function' value=0x78B377850 target_class=Package target_idx=0 target_name='/Script/CoreUObject'
+  EDGE source_idx=8090 source_class=DelegateFunction source_name='Default__DelegateFunction' value=0x78B377990 target_class=Package target_idx=2 target_name='/Script/Engine'
+  EDGE source_idx=8093 source_class=DelegateFunction source_name='BreakEventSignature__DelegateSignature' value=0x78B377990 target_class=Package target_idx=2 target_name='/Script/Engine'
+  EDGE source_idx=8095 source_class=DelegateFunction source_name='CharacterMovementUpdatedSignature__DelegateSignature' value=0x78B377990 target_class=Package target_idx=2 target_name='/Script/Engine'
+OFFSET=0x130 reads=23141 zero=119 nonzero=23022 aligned=22474 unaligned=548 registry=60 file_backed_non_registry=22071 pointer_hit_ratio=0.9564 target_types=[SceneComponent:44, Function:4, CanvasPanelSlot:3, StaticMeshComponent:3, NiagaraComponent:2, SPWorldStateUISystem:1, LightFunctionRegionComponent:1, BillboardComponent:1] target_categories=[OTHER:56, UFUNCTION:4] other_status=[UNMAPPED:84]
+  EDGE source_idx=8088 source_class=DelegateFunction source_name='AnimDataModelModifiedDynamicEvent__DelegateSignature' value=0x7CEE31ED0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8090 source_class=DelegateFunction source_name='Default__DelegateFunction' value=0x78B01FD00 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8093 source_class=DelegateFunction source_name='BreakEventSignature__DelegateSignature' value=0x78B01FC70 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8095 source_class=DelegateFunction source_name='CharacterMovementUpdatedSignature__DelegateSignature' value=0x78B01FC40 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8096 source_class=DelegateFunction source_name='CharacterReachedApexSignature__DelegateSignature' value=0x78B01FC10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x028 reads=23141 zero=2917 nonzero=20224 aligned=20224 unaligned=0 registry=20224 file_backed_non_registry=0 pointer_hit_ratio=0.8739 target_types=[Function:20049, DelegateFunction:104, LuaFunction:57, LuaOverridesClass:11, SparseDelegateFunction:3] target_categories=[UFUNCTION:20213, UCLASS:11] other_status=[]
+  EDGE source_idx=8197 source_class=Function source_name='AddTickPrerequisiteActor' value=0x78A4C4910 target_class=Function target_idx=8196 target_name='Activate'
+  EDGE source_idx=8198 source_class=Function source_name='AddTickPrerequisiteComponent' value=0x78A4C4A10 target_class=Function target_idx=8197 target_name='AddTickPrerequisiteActor'
+  EDGE source_idx=8199 source_class=Function source_name='ComponentHasTag' value=0x78A4C4B10 target_class=Function target_idx=8198 target_name='AddTickPrerequisiteComponent'
+  EDGE source_idx=8200 source_class=Function source_name='Deactivate' value=0x78A4C4C10 target_class=Function target_idx=8199 target_name='ComponentHasTag'
+  EDGE source_idx=8201 source_class=Function source_name='GetComponentTickInterval' value=0x78A4C4D10 target_class=Function target_idx=8200 target_name='Deactivate'
+OFFSET=0x050 reads=23141 zero=3208 nonzero=19933 aligned=19933 unaligned=0 registry=0 file_backed_non_registry=19933 pointer_hit_ratio=0.8614 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=8088 source_class=DelegateFunction source_name='AnimDataModelModifiedDynamicEvent__DelegateSignature' value=0x78A4BB030 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8093 source_class=DelegateFunction source_name='BreakEventSignature__DelegateSignature' value=0x78A4BB210 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8095 source_class=DelegateFunction source_name='CharacterMovementUpdatedSignature__DelegateSignature' value=0x78A4BB990 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8097 source_class=DelegateFunction source_name='CollisionEventSignature__DelegateSignature' value=0x78A4BBA30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8100 source_class=DelegateFunction source_name='ConstraintBrokenSignature__DelegateSignature' value=0x78A4BC470 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x070 reads=23141 zero=3208 nonzero=19933 aligned=19933 unaligned=0 registry=0 file_backed_non_registry=19933 pointer_hit_ratio=0.8614 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=8088 source_class=DelegateFunction source_name='AnimDataModelModifiedDynamicEvent__DelegateSignature' value=0x78A4BB030 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8093 source_class=DelegateFunction source_name='BreakEventSignature__DelegateSignature' value=0x78A4BB210 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8095 source_class=DelegateFunction source_name='CharacterMovementUpdatedSignature__DelegateSignature' value=0x78A4BB990 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8097 source_class=DelegateFunction source_name='CollisionEventSignature__DelegateSignature' value=0x78A4BBA30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8100 source_class=DelegateFunction source_name='ConstraintBrokenSignature__DelegateSignature' value=0x78A4BC470 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x128 reads=23141 zero=2774 nonzero=20367 aligned=19881 unaligned=486 registry=19431 file_backed_non_registry=75 pointer_hit_ratio=0.8429 target_types=[Function:19264, DelegateFunction:101, Class:53, LuaOverridesClass:9, SparseDelegateFunction:1, BlendSpace1D:1, Texture2D:1, ScriptStruct:1] target_categories=[UFUNCTION:19366, UCLASS:62, OTHER:2, USCRIPTSTRUCT:1] other_status=[UNMAPPED:330]
+  EDGE source_idx=8155 source_class=DelegateFunction source_name='OnPrimaryAssetClassLoaded__DelegateSignature' value=0x78A884000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8157 source_class=DelegateFunction source_name='OnPrimaryAssetLoaded__DelegateSignature' value=0x7688EC000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8161 source_class=DelegateFunction source_name='OnQuartzMetronomeEvent__DelegateSignature' value=0x78873EC40 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8163 source_class=DelegateFunction source_name='OnQuartzMetronomeEventBP__DelegateSignature' value=0x7688F2300 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8164 source_class=DelegateFunction source_name='OnQueueSubtitles__DelegateSignature' value=0x7688F0060 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x170 reads=23141 zero=3307 nonzero=19834 aligned=19397 unaligned=437 registry=113 file_backed_non_registry=19244 pointer_hit_ratio=0.8365 target_types=[ScriptStruct:56, Class:47, Enum:4, Function:3, DelegateFunction:2, AnimSequence:1] target_categories=[USCRIPTSTRUCT:56, UCLASS:47, UFUNCTION:5, UENUM:4, OTHER:1] other_status=[UNMAPPED:34]
+  EDGE source_idx=8088 source_class=DelegateFunction source_name='AnimDataModelModifiedDynamicEvent__DelegateSignature' value=0x10BC416A0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8090 source_class=DelegateFunction source_name='Default__DelegateFunction' value=0x78A4BB210 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8093 source_class=DelegateFunction source_name='BreakEventSignature__DelegateSignature' value=0x78A4BB990 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8096 source_class=DelegateFunction source_name='CharacterReachedApexSignature__DelegateSignature' value=0x78A4BBA30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8097 source_class=DelegateFunction source_name='CollisionEventSignature__DelegateSignature' value=0x78A4BC470 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x150 reads=23141 zero=3462 nonzero=19679 aligned=19332 unaligned=347 registry=79 file_backed_non_registry=19164 pointer_hit_ratio=0.8316 target_types=[Class:72, Function:5, BlueprintGeneratedClass:1, AnimSequence:1] target_categories=[UCLASS:73, UFUNCTION:5, OTHER:1] other_status=[UNMAPPED:43]
+  EDGE source_idx=8090 source_class=DelegateFunction source_name='Default__DelegateFunction' value=0x78A4BB210 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8093 source_class=DelegateFunction source_name='BreakEventSignature__DelegateSignature' value=0x78A4BB990 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8096 source_class=DelegateFunction source_name='CharacterReachedApexSignature__DelegateSignature' value=0x78A4BBA30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8097 source_class=DelegateFunction source_name='CollisionEventSignature__DelegateSignature' value=0x78A4BC470 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8100 source_class=DelegateFunction source_name='ConstraintBrokenSignature__DelegateSignature' value=0x78A4BC510 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0D8 reads=23141 zero=5 nonzero=23136 aligned=13506 unaligned=9630 registry=0 file_backed_non_registry=13506 pointer_hit_ratio=0.5836 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=8088 source_class=DelegateFunction source_name='AnimDataModelModifiedDynamicEvent__DelegateSignature' value=0x1018BFAE8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8093 source_class=DelegateFunction source_name='BreakEventSignature__DelegateSignature' value=0x1018BFAE8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8095 source_class=DelegateFunction source_name='CharacterMovementUpdatedSignature__DelegateSignature' value=0x1018BFAE8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8096 source_class=DelegateFunction source_name='CharacterReachedApexSignature__DelegateSignature' value=0x1018BFAE8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8097 source_class=DelegateFunction source_name='CollisionEventSignature__DelegateSignature' value=0x1018BFAE8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1D8 reads=23141 zero=767 nonzero=22374 aligned=12823 unaligned=9551 registry=2 file_backed_non_registry=12590 pointer_hit_ratio=0.5441 target_types=[Texture2D:1, NiagaraSystem:1] target_categories=[OTHER:2] other_status=[UNMAPPED:222]
+  EDGE source_idx=8090 source_class=DelegateFunction source_name='Default__DelegateFunction' value=0x1018BFAE8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8093 source_class=DelegateFunction source_name='BreakEventSignature__DelegateSignature' value=0x1018BFAE8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8095 source_class=DelegateFunction source_name='CharacterMovementUpdatedSignature__DelegateSignature' value=0x1018BFAE8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8096 source_class=DelegateFunction source_name='CharacterReachedApexSignature__DelegateSignature' value=0x1018BFAE8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8097 source_class=DelegateFunction source_name='CollisionEventSignature__DelegateSignature' value=0x1018BFAE8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x078 reads=23141 zero=16735 nonzero=6406 aligned=6406 unaligned=0 registry=0 file_backed_non_registry=6406 pointer_hit_ratio=0.2768 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=8088 source_class=DelegateFunction source_name='AnimDataModelModifiedDynamicEvent__DelegateSignature' value=0x78A4BAF90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8093 source_class=DelegateFunction source_name='BreakEventSignature__DelegateSignature' value=0x78A4BB210 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8097 source_class=DelegateFunction source_name='CollisionEventSignature__DelegateSignature' value=0x78A4BBA30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8101 source_class=DelegateFunction source_name='CrumblingEventSignature__DelegateSignature' value=0x78A4BC510 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8112 source_class=DelegateFunction source_name='InstigatedAnyDamageSignature__DelegateSignature' value=0x78A4BD370 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x178 reads=23141 zero=16598 nonzero=6543 aligned=6189 unaligned=354 registry=20 file_backed_non_registry=6076 pointer_hit_ratio=0.2634 target_types=[Enum:15, Class:4, AnimSequence:1] target_categories=[UENUM:15, UCLASS:4, OTHER:1] other_status=[UNMAPPED:88]
+  EDGE source_idx=8090 source_class=DelegateFunction source_name='Default__DelegateFunction' value=0x78A4BB210 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8096 source_class=DelegateFunction source_name='CharacterReachedApexSignature__DelegateSignature' value=0x78A4BBA30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8100 source_class=DelegateFunction source_name='ConstraintBrokenSignature__DelegateSignature' value=0x78A4BC510 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8111 source_class=DelegateFunction source_name='InputVectorAxisHandlerDynamicSignature__DelegateSignature' value=0x78A4BD370 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8112 source_class=DelegateFunction source_name='InstigatedAnyDamageSignature__DelegateSignature' value=0x78A4BD4B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x060 reads=23141 zero=20455 nonzero=2686 aligned=2686 unaligned=0 registry=0 file_backed_non_registry=2686 pointer_hit_ratio=0.1161 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=31262 source_class=Function source_name='OnEnterWorldState_TempFunction' value=0x78AB829B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=31263 source_class=Function source_name='OnLeaveWorldState_TempFunction' value=0x78AB82920 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=33391 source_class=Function source_name='OnDeInit' value=0x78AB83760 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=33392 source_class=Function source_name='OnEnterGlobalSystemPause' value=0x78AB81930 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=33393 source_class=Function source_name='OnExitGlobalSystemPause' value=0x78AB81390 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x090 reads=23141 zero=20904 nonzero=2237 aligned=2237 unaligned=0 registry=0 file_backed_non_registry=2237 pointer_hit_ratio=0.0967 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=49540 source_class=Function source_name='OnBeginGame' value=0x78F76AAD0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=63465 source_class=Function source_name='EndBlur' value=0x78DDC3810 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=63466 source_class=Function source_name='HideBlur' value=0x78DDC3850 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=63467 source_class=Function source_name='StartBlur' value=0x78E003910 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=63478 source_class=Function source_name='BndEvt__UMG_ErrorPanel_Button_CloseError_K2Node_ComponentBoundEvent_0_OnButtonClickedEvent__DelegateSignature' value=0x78E003950 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x160 reads=23141 zero=20757 nonzero=2384 aligned=2331 unaligned=53 registry=79 file_backed_non_registry=2155 pointer_hit_ratio=0.0965 target_types=[Package:39, LuaOverridesClass:27, Class:5, Function:3, SPGameSystemManager:2, SkeletalMeshComponent:1, BlendSpace1D:1, Texture2D:1] target_categories=[OTHER:44, UCLASS:32, UFUNCTION:3] other_status=[UNMAPPED:92]
+  EDGE source_idx=8155 source_class=DelegateFunction source_name='OnPrimaryAssetClassLoaded__DelegateSignature' value=0x12B1AC000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8157 source_class=DelegateFunction source_name='OnPrimaryAssetLoaded__DelegateSignature' value=0x767F64E70 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8163 source_class=DelegateFunction source_name='OnQuartzMetronomeEventBP__DelegateSignature' value=0x7627C9788 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8164 source_class=DelegateFunction source_name='OnQueueSubtitles__DelegateSignature' value=0x7627C9DB8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8174 source_class=DelegateFunction source_name='OnTimelineLinearColor__DelegateSignature' value=0x7908D3A90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x190 reads=23141 zero=20568 nonzero=2573 aligned=2141 unaligned=432 registry=1 file_backed_non_registry=1794 pointer_hit_ratio=0.0776 target_types=[Function:1] target_categories=[UFUNCTION:1] other_status=[UNMAPPED:43]
+  EDGE source_idx=8088 source_class=DelegateFunction source_name='AnimDataModelModifiedDynamicEvent__DelegateSignature' value=0x78AA67F90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8155 source_class=DelegateFunction source_name='OnPrimaryAssetClassLoaded__DelegateSignature' value=0x12B1B05C0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8174 source_class=DelegateFunction source_name='OnTimelineLinearColor__DelegateSignature' value=0x78B1A0830 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8175 source_class=DelegateFunction source_name='OnTimelineVector__DelegateSignature' value=0x78F76AAD0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8226 source_class=SparseDelegateFunction source_name='Default__SparseDelegateFunction' value=0x78A4C92D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x088 reads=23141 zero=21394 nonzero=1747 aligned=1747 unaligned=0 registry=0 file_backed_non_registry=1747 pointer_hit_ratio=0.0755 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=47807 source_class=Function source_name='ExecuteUbergraph_WB_FXTesterScrollListItem' value=0x788B473F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=47820 source_class=Function source_name='BndEvt__WB_TestEffects_EditableTextBox_0_K2Node_ComponentBoundEvent_3_OnEditableTextBoxCommittedEvent__DelegateSignature' value=0x788B478F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=47821 source_class=Function source_name='BndEvt__WB_TestEffects_EditableTextBox_1_K2Node_ComponentBoundEvent_4_OnEditableTextBoxChangedEvent__DelegateSignature' value=0x788B47A30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=47822 source_class=Function source_name='BndEvt__WB_TestEffects_EditableTextBox_1_K2Node_ComponentBoundEvent_5_OnEditableTextBoxCommittedEvent__DelegateSignature' value=0x788B47AD0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=47823 source_class=Function source_name='ClickSearchItem' value=0x788B47C10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x188 reads=23141 zero=21375 nonzero=1766 aligned=1606 unaligned=160 registry=1 file_backed_non_registry=1565 pointer_hit_ratio=0.0677 target_types=[Texture2D:1] target_categories=[OTHER:1] other_status=[UNMAPPED:39]
+  EDGE source_idx=8088 source_class=DelegateFunction source_name='AnimDataModelModifiedDynamicEvent__DelegateSignature' value=0x78B075F90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8155 source_class=DelegateFunction source_name='OnPrimaryAssetClassLoaded__DelegateSignature' value=0x78A884060 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8156 source_class=DelegateFunction source_name='OnPrimaryAssetListLoaded__DelegateSignature' value=0x7C1848DD0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8157 source_class=DelegateFunction source_name='OnPrimaryAssetLoaded__DelegateSignature' value=0x78C2C5BA0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8160 source_class=DelegateFunction source_name='OnQuartzCommandEventBP__DelegateSignature' value=0x7C1848050 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x140 reads=23141 zero=22296 nonzero=845 aligned=734 unaligned=111 registry=400 file_backed_non_registry=137 pointer_hit_ratio=0.0232 target_types=[Function:398, AnimSequence:1, DataTable:1] target_categories=[UFUNCTION:398, OTHER:2] other_status=[UNMAPPED:188]
+  EDGE source_idx=8158 source_class=DelegateFunction source_name='OnQuartzCommandEvent__DelegateSignature' value=0x1C7479170 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8161 source_class=DelegateFunction source_name='OnQuartzMetronomeEvent__DelegateSignature' value=0x79080FA20 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8171 source_class=DelegateFunction source_name='OnSystemFinished__DelegateSignature' value=0x19A825470 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8172 source_class=DelegateFunction source_name='OnTimelineEvent__DelegateSignature' value=0x78ADFC470 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8174 source_class=DelegateFunction source_name='OnTimelineLinearColor__DelegateSignature' value=0x78B1A05B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1B8 reads=23141 zero=3592 nonzero=19549 aligned=5696 unaligned=13853 registry=18 file_backed_non_registry=517 pointer_hit_ratio=0.0231 target_types=[WorldPartitionRuntimeCellDataSpatialHash:14, World:3, DataTable:1] target_categories=[OTHER:18] other_status=[UNMAPPED:57]
+  EDGE source_idx=8088 source_class=DelegateFunction source_name='AnimDataModelModifiedDynamicEvent__DelegateSignature' value=0x78C058C10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8155 source_class=DelegateFunction source_name='OnPrimaryAssetClassLoaded__DelegateSignature' value=0x78A884090 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8156 source_class=DelegateFunction source_name='OnPrimaryAssetListLoaded__DelegateSignature' value=0x7B67372B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8158 source_class=DelegateFunction source_name='OnQuartzCommandEvent__DelegateSignature' value=0x207B79A78 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8160 source_class=DelegateFunction source_name='OnQuartzCommandEventBP__DelegateSignature' value=0x7B6737250 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x040 reads=23141 zero=22617 nonzero=524 aligned=524 unaligned=0 registry=524 file_backed_non_registry=0 pointer_hit_ratio=0.0226 target_types=[Function:524] target_categories=[UFUNCTION:524] other_status=[]
+  EDGE source_idx=47806 source_class=Function source_name='Construct' value=0x789F66B10 target_class=Function target_idx=23359 target_name='Construct'
+  EDGE source_idx=47824 source_class=Function source_name='Construct' value=0x789F66B10 target_class=Function target_idx=23359 target_name='Construct'
+  EDGE source_idx=49540 source_class=Function source_name='OnBeginGame' value=0x789224510 target_class=Function target_idx=34074 target_name='OnBeginGame'
+  EDGE source_idx=49546 source_class=LuaFunction source_name='OnGameShutdown' value=0x789224610 target_class=Function target_idx=34075 target_name='OnGameShutdown'
+  EDGE source_idx=64041 source_class=LuaFunction source_name='Destruct' value=0x789F66C10 target_class=Function target_idx=23360 target_name='Destruct'
+OFFSET=0x080 reads=23141 zero=22759 nonzero=382 aligned=382 unaligned=0 registry=0 file_backed_non_registry=382 pointer_hit_ratio=0.0165 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=8093 source_class=DelegateFunction source_name='BreakEventSignature__DelegateSignature' value=0x78A4BB210 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8097 source_class=DelegateFunction source_name='CollisionEventSignature__DelegateSignature' value=0x78A4BBA30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8101 source_class=DelegateFunction source_name='CrumblingEventSignature__DelegateSignature' value=0x78A4BC510 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8105 source_class=DelegateFunction source_name='InputActionHandlerDynamicSignature__DelegateSignature' value=0x78A4BCD30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8136 source_class=DelegateFunction source_name='OnClusterUnionAddedComponent__DelegateSignature' value=0x790BDC250 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1A0 reads=23141 zero=22399 nonzero=742 aligned=404 unaligned=338 registry=1 file_backed_non_registry=361 pointer_hit_ratio=0.0156 target_types=[Function:1] target_categories=[UFUNCTION:1] other_status=[UNMAPPED:41]
+  EDGE source_idx=8088 source_class=DelegateFunction source_name='AnimDataModelModifiedDynamicEvent__DelegateSignature' value=0x78AA65E10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8157 source_class=DelegateFunction source_name='OnPrimaryAssetLoaded__DelegateSignature' value=0x78C2C5BB8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8158 source_class=DelegateFunction source_name='OnQuartzCommandEvent__DelegateSignature' value=0x18DA63328 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8163 source_class=DelegateFunction source_name='OnQuartzMetronomeEventBP__DelegateSignature' value=0x78C21DAB8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8164 source_class=DelegateFunction source_name='OnQueueSubtitles__DelegateSignature' value=0x78C21E9B8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x180 reads=23141 zero=22380 nonzero=761 aligned=415 unaligned=346 registry=10 file_backed_non_registry=343 pointer_hit_ratio=0.0153 target_types=[Function:8, SPGameWaitingList:1, AnimSequence:1] target_categories=[UFUNCTION:8, OTHER:2] other_status=[UNMAPPED:14]
+  EDGE source_idx=8088 source_class=DelegateFunction source_name='AnimDataModelModifiedDynamicEvent__DelegateSignature' value=0x790B2B6D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8090 source_class=DelegateFunction source_name='Default__DelegateFunction' value=0x78A4BB210 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8096 source_class=DelegateFunction source_name='CharacterReachedApexSignature__DelegateSignature' value=0x78A4BBA30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8100 source_class=DelegateFunction source_name='ConstraintBrokenSignature__DelegateSignature' value=0x78A4BC510 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8104 source_class=DelegateFunction source_name='HardwareInputDeviceChanged__DelegateSignature' value=0x78A4BCD30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x198 reads=23141 zero=20923 nonzero=2218 aligned=473 unaligned=1745 registry=4 file_backed_non_registry=340 pointer_hit_ratio=0.0149 target_types=[Function:2, MovieScene2DTransformSection:1, MovieSceneColorSection:1] target_categories=[UFUNCTION:2, OTHER:2] other_status=[UNMAPPED:119]
+  EDGE source_idx=8088 source_class=DelegateFunction source_name='AnimDataModelModifiedDynamicEvent__DelegateSignature' value=0x78C31C910 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8158 source_class=DelegateFunction source_name='OnQuartzCommandEvent__DelegateSignature' value=0x207B89978 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8177 source_class=DelegateFunction source_name='OnUserClosedAdvertisement__DelegateSignature' value=0x10BA7E640 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8178 source_class=DelegateFunction source_name='OnUserInputDeviceConnectionChange__DelegateSignature' value=0x10BA7E640 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8260 source_class=DelegateFunction source_name='OnInterpToResetDelegate__DelegateSignature' value=0x78A4C80A0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1A8 reads=23141 zero=22330 nonzero=811 aligned=417 unaligned=394 registry=0 file_backed_non_registry=344 pointer_hit_ratio=0.0149 target_types=[] target_categories=[] other_status=[UNMAPPED:41]
+  EDGE source_idx=8158 source_class=DelegateFunction source_name='OnQuartzCommandEvent__DelegateSignature' value=0x2089E8A78 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8180 source_class=DelegateFunction source_name='ParticleBurstSignature__DelegateSignature' value=0x18DCE1500 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8181 source_class=DelegateFunction source_name='ParticleCollisionSignature__DelegateSignature' value=0x10C237DC8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8260 source_class=DelegateFunction source_name='OnInterpToResetDelegate__DelegateSignature' value=0x10D6EBB10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8335 source_class=Function source_name='DrawDebugConeInDegrees' value=0x10D6EC1D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x108 reads=23141 zero=195 nonzero=22946 aligned=756 unaligned=22190 registry=2 file_backed_non_registry=310 pointer_hit_ratio=0.0135 target_types=[Function:2] target_categories=[UFUNCTION:2] other_status=[UNMAPPED:440]
+  EDGE source_idx=8088 source_class=DelegateFunction source_name='AnimDataModelModifiedDynamicEvent__DelegateSignature' value=0x78F76ED90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8158 source_class=DelegateFunction source_name='OnQuartzCommandEvent__DelegateSignature' value=0x207EB54F8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8161 source_class=DelegateFunction source_name='OnQuartzMetronomeEvent__DelegateSignature' value=0x209CCA710 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8168 source_class=DelegateFunction source_name='OnSubmixRecordedFileDone__DelegateSignature' value=0x1FBA4C368 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8172 source_class=DelegateFunction source_name='OnTimelineEvent__DelegateSignature' value=0x10BA7FF08 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1C0 reads=23141 zero=22113 nonzero=1028 aligned=363 unaligned=665 registry=16 file_backed_non_registry=250 pointer_hit_ratio=0.0115 target_types=[WorldPartitionLevelStreamingDynamic:14, Package:1, Function:1] target_categories=[OTHER:15, UFUNCTION:1] other_status=[UNMAPPED:59]
+  EDGE source_idx=8155 source_class=DelegateFunction source_name='OnPrimaryAssetClassLoaded__DelegateSignature' value=0x12B1B4680 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8161 source_class=DelegateFunction source_name='OnQuartzMetronomeEvent__DelegateSignature' value=0x7929959E0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8608 source_class=SparseDelegateFunction source_name='ActorHitSignature__DelegateSignature' value=0x78A537B70 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8611 source_class=SparseDelegateFunction source_name='ActorOnInputTouchEndSignature__DelegateSignature' value=0x78A537F30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8620 source_class=SparseDelegateFunction source_name='ComponentHitSignature__DelegateSignature' value=0x78A538E70 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x118 reads=23141 zero=394 nonzero=22747 aligned=3012 unaligned=19735 registry=1 file_backed_non_registry=212 pointer_hit_ratio=0.0092 target_types=[AnimSequence:1] target_categories=[OTHER:1] other_status=[UNMAPPED:19]
+  EDGE source_idx=8531 source_class=Function source_name='SetIntPropertyByName' value=0x78A4F7E90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8825 source_class=Function source_name='CanDeselectElement' value=0x78A527F30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=9041 source_class=Function source_name='GetCustomPrimitiveDataIndexForVectorParameter' value=0x78A55BF30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=9108 source_class=Function source_name='SetCollisionObjectType' value=0x78A567F30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=9175 source_class=Function source_name='SetVectorParameterForDefaultCustomPrimitiveData' value=0x78A56FF30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0C0 reads=23141 zero=22932 nonzero=209 aligned=209 unaligned=0 registry=0 file_backed_non_registry=209 pointer_hit_ratio=0.0090 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=47825 source_class=Function source_name='ExecuteUbergraph_WB_TestEffects' value=0x788B47D50 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=47826 source_class=Function source_name='GetColorAndOpacity' value=0x7884B8BF0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=47827 source_class=Function source_name='GetColorAndOpacity' value=0x7884B8E70 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=47828 source_class=Function source_name='GetText' value=0x7884B8FB0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=47830 source_class=Function source_name='GetText' value=0x7884B9230 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x148 reads=23141 zero=22723 nonzero=418 aligned=248 unaligned=170 registry=1 file_backed_non_registry=202 pointer_hit_ratio=0.0088 target_types=[AnimSequence:1] target_categories=[OTHER:1] other_status=[UNMAPPED:17]
+  EDGE source_idx=8088 source_class=DelegateFunction source_name='AnimDataModelModifiedDynamicEvent__DelegateSignature' value=0x10BC401D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8158 source_class=DelegateFunction source_name='OnQuartzCommandEvent__DelegateSignature' value=0x208122EF8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8177 source_class=DelegateFunction source_name='OnUserClosedAdvertisement__DelegateSignature' value=0x78B1AA810 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8178 source_class=DelegateFunction source_name='OnUserInputDeviceConnectionChange__DelegateSignature' value=0x78B1A9D10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8531 source_class=Function source_name='SetIntPropertyByName' value=0x78A4F7E90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1E8 reads=23141 zero=22904 nonzero=237 aligned=204 unaligned=33 registry=0 file_backed_non_registry=195 pointer_hit_ratio=0.0084 target_types=[] target_categories=[] other_status=[UNMAPPED:7]
+  EDGE source_idx=8155 source_class=DelegateFunction source_name='OnPrimaryAssetClassLoaded__DelegateSignature' value=0x78A8840C0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8161 source_class=DelegateFunction source_name='OnQuartzMetronomeEvent__DelegateSignature' value=0x78873EBB0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8169 source_class=DelegateFunction source_name='OnSubmixSpectralAnalysis__DelegateSignature' value=0x2081A23F8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8335 source_class=Function source_name='DrawDebugConeInDegrees' value=0x78A4CFF30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8399 source_class=Function source_name='GetPrimaryAssetIdFromSoftObjectReference' value=0x78A4E8010 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1B0 reads=23141 zero=249 nonzero=22892 aligned=3799 unaligned=19093 registry=7 file_backed_non_registry=160 pointer_hit_ratio=0.0072 target_types=[Actor:2, Class:1, Function:1, SceneNPCActor:1, SPElevatorGlobalConfig:1, Texture2D:1] target_categories=[OTHER:5, UCLASS:1, UFUNCTION:1] other_status=[UNMAPPED:2376]
+  EDGE source_idx=8155 source_class=DelegateFunction source_name='OnPrimaryAssetClassLoaded__DelegateSignature' value=0x78A8840F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8158 source_class=DelegateFunction source_name='OnQuartzCommandEvent__DelegateSignature' value=0x18DA69430 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8181 source_class=DelegateFunction source_name='ParticleCollisionSignature__DelegateSignature' value=0x75E70C4C0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8226 source_class=SparseDelegateFunction source_name='Default__SparseDelegateFunction' value=0x78A4C92D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8227 source_class=SparseDelegateFunction source_name='ActorComponentActivatedSignature__DelegateSignature' value=0x78A5370D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x138 reads=23141 zero=21913 nonzero=1228 aligned=404 unaligned=824 registry=5 file_backed_non_registry=135 pointer_hit_ratio=0.0060 target_types=[Function:2, SPWorldStateNormal:1, AnimSequence:1, Texture2D:1] target_categories=[OTHER:3, UFUNCTION:2] other_status=[UNMAPPED:234]
+  EDGE source_idx=8157 source_class=DelegateFunction source_name='OnPrimaryAssetLoaded__DelegateSignature' value=0x767118010 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8163 source_class=DelegateFunction source_name='OnQuartzMetronomeEventBP__DelegateSignature' value=0x767135C10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8164 source_class=DelegateFunction source_name='OnQueueSubtitles__DelegateSignature' value=0x767136690 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8166 source_class=DelegateFunction source_name='OnSubmixEnvelope__DelegateSignature' value=0x207B1E678 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8225 source_class=SparseDelegateFunction source_name='ActorComponentDeactivateSignature__DelegateSignature' value=0x78AB4ED00 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1C8 reads=23141 zero=22514 nonzero=627 aligned=150 unaligned=477 registry=8 file_backed_non_registry=116 pointer_hit_ratio=0.0054 target_types=[Enum:5, DeviceProfile:1, PhysicalMaterialWithGroup:1, NiagaraSystem:1] target_categories=[UENUM:5, OTHER:3] other_status=[UNMAPPED:21]
+  EDGE source_idx=8088 source_class=DelegateFunction source_name='AnimDataModelModifiedDynamicEvent__DelegateSignature' value=0x788961E10 target_class=DeviceProfile target_idx=41049 target_name='iPadPro5'
+  EDGE source_idx=35076 source_class=Function source_name='RemoveSilverCreatureSummoned' value=0x208616478 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=35087 source_class=Function source_name='GetCameraInfoAtPercentTime' value=0x2087BCAF8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=35661 source_class=Function source_name='UpdateLayoutById' value=0x2087BCAF8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=49828 source_class=LuaFunction source_name='OnLuaFastCoreTick' value=0x787D36A90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x168 reads=23141 zero=20815 nonzero=2326 aligned=340 unaligned=1986 registry=32 file_backed_non_registry=64 pointer_hit_ratio=0.0041 target_types=[LuaFunction:25, Function:3, SparseDelegateFunction:2, DataTable:1, AnimSequence:1] target_categories=[UFUNCTION:30, OTHER:2] other_status=[UNMAPPED:234]
+  EDGE source_idx=8157 source_class=DelegateFunction source_name='OnPrimaryAssetLoaded__DelegateSignature' value=0x767F64E70 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8158 source_class=DelegateFunction source_name='OnQuartzCommandEvent__DelegateSignature' value=0x208A507F8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8161 source_class=DelegateFunction source_name='OnQuartzMetronomeEvent__DelegateSignature' value=0x78873EC10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8163 source_class=DelegateFunction source_name='OnQuartzMetronomeEventBP__DelegateSignature' value=0x7627C9788 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8164 source_class=DelegateFunction source_name='OnQueueSubtitles__DelegateSignature' value=0x7627C9DB8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0E8 reads=23141 zero=23031 nonzero=110 aligned=76 unaligned=34 registry=68 file_backed_non_registry=0 pointer_hit_ratio=0.0029 target_types=[Function:68] target_categories=[UFUNCTION:68] other_status=[]
+  EDGE source_idx=49546 source_class=LuaFunction source_name='OnGameShutdown' value=0x7886FEC10 target_class=Function target_idx=49547 target_name='OnGameShutdown__Overridden'
+  EDGE source_idx=49548 source_class=LuaFunction source_name='ReceiveBeginPlay' value=0x7886FED10 target_class=Function target_idx=49549 target_name='ReceiveBeginPlay__Overridden'
+  EDGE source_idx=49820 source_class=LuaFunction source_name='OnInit' value=0x787CE4410 target_class=Function target_idx=49821 target_name='OnInit__Overridden'
+  EDGE source_idx=49822 source_class=LuaFunction source_name='OnExitGlobalSystemPause' value=0x787CE4510 target_class=Function target_idx=49823 target_name='OnExitGlobalSystemPause__Overridden'
+  EDGE source_idx=49824 source_class=LuaFunction source_name='OnDeInit' value=0x787CE4610 target_class=Function target_idx=49825 target_name='OnDeInit__Overridden'
+OFFSET=0x1F0 reads=23141 zero=317 nonzero=22824 aligned=22771 unaligned=53 registry=1 file_backed_non_registry=67 pointer_hit_ratio=0.0029 target_types=[Function:1] target_categories=[UFUNCTION:1] other_status=[UNMAPPED:67]
+  EDGE source_idx=8154 source_class=Function source_name='ExecuteUbergraph' value=0x78A884030 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8155 source_class=DelegateFunction source_name='OnPrimaryAssetClassLoaded__DelegateSignature' value=0x12B1B8D80 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=11182 source_class=DelegateFunction source_name='OnTableViewFinishedScrollingDynamic__DelegateSignature' value=0x78A66BF30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=13238 source_class=Function source_name='GetActiveEffects' value=0x78A76F670 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=14313 source_class=Function source_name='K2_OnReset' value=0x78A008010 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1D0 reads=23141 zero=22671 nonzero=470 aligned=236 unaligned=234 registry=2 file_backed_non_registry=48 pointer_hit_ratio=0.0022 target_types=[Function:1, PlotActorSkMeshComponent:1] target_categories=[UFUNCTION:1, OTHER:1] other_status=[UNMAPPED:8]
+  EDGE source_idx=8161 source_class=DelegateFunction source_name='OnQuartzMetronomeEvent__DelegateSignature' value=0x1006C77B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8181 source_class=DelegateFunction source_name='ParticleCollisionSignature__DelegateSignature' value=0x78B1AB410 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=11031 source_class=DelegateFunction source_name='OnAfterTravelMainLevel__DelegateSignature' value=0x78CB7BC10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=32020 source_class=Function source_name='Play' value=0x7890C2010 target_class=Function target_idx=32821 target_name='GetBattleFieldSystem'
+  EDGE source_idx=35598 source_class=Function source_name='EnableSystem' value=0x766CEEC10 target_class=PlotActorSkMeshComponent target_idx=362918 target_name='LeaderMesh'
+OFFSET=0x158 reads=23141 zero=532 nonzero=22609 aligned=16152 unaligned=6457 registry=1 file_backed_non_registry=39 pointer_hit_ratio=0.0017 target_types=[AnimSequence:1] target_categories=[OTHER:1] other_status=[UNMAPPED:13174]
+  EDGE source_idx=8088 source_class=DelegateFunction source_name='AnimDataModelModifiedDynamicEvent__DelegateSignature' value=0x7B139E950 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8155 source_class=DelegateFunction source_name='OnPrimaryAssetClassLoaded__DelegateSignature' value=0x78DF4CA80 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8157 source_class=DelegateFunction source_name='OnPrimaryAssetLoaded__DelegateSignature' value=0x767F64E50 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8161 source_class=DelegateFunction source_name='OnQuartzMetronomeEvent__DelegateSignature' value=0x79080FA40 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8163 source_class=DelegateFunction source_name='OnQuartzMetronomeEventBP__DelegateSignature' value=0x7627C9780 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1E0 reads=23141 zero=22885 nonzero=256 aligned=238 unaligned=18 registry=1 file_backed_non_registry=22 pointer_hit_ratio=0.0010 target_types=[Function:1] target_categories=[UFUNCTION:1] other_status=[UNMAPPED:192]
+  EDGE source_idx=8155 source_class=DelegateFunction source_name='OnPrimaryAssetClassLoaded__DelegateSignature' value=0x78A8847B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8169 source_class=DelegateFunction source_name='OnSubmixSpectralAnalysis__DelegateSignature' value=0x1A84B04F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=11031 source_class=DelegateFunction source_name='OnAfterTravelMainLevel__DelegateSignature' value=0x7910DB2D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=14392 source_class=DelegateFunction source_name='OnLevelSequencePlayerCameraCutEvent__DelegateSignature' value=0x192BE64C8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=24531 source_class=Function source_name='SetFogMultiplier' value=0x78DFE6D70 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0F0 reads=23141 zero=49 nonzero=23092 aligned=22996 unaligned=96 registry=0 file_backed_non_registry=3 pointer_hit_ratio=0.0001 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=8155 source_class=DelegateFunction source_name='OnPrimaryAssetClassLoaded__DelegateSignature' value=0x78A884030 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=14392 source_class=DelegateFunction source_name='OnLevelSequencePlayerCameraCutEvent__DelegateSignature' value=0x192BE5E50 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=35661 source_class=Function source_name='UpdateLayoutById' value=0x19A6253E0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+
+
+GROUP UENUM
+ObjectsSelected=3243
+ObjectHeadersVerified=3243
+ObjectHeaderReadFailures=0
+ObjectHeaderMismatches=0
+RawHeaderHexMismatches=0
+InternalIndexMismatches=0
+ClassPointerMismatches=0
+RegistryItemsVerified=3243
+RegistryItemReadFailures=0
+RegistryItemPointerMismatches=0
+ReadBytes=1660416
+SLOT_OFFSET_SUMMARY
+OFFSET=0x040 reads=3243 zero=2 nonzero=3241 aligned=3241 unaligned=0 registry=0 file_backed_non_registry=3241 pointer_hit_ratio=0.9994 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=7952 source_class=Enum source_name='EAutomationEventType' value=0x78AE00C10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7973 source_class=Enum source_name='ERangeBoundTypes' value=0x78AE02110 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7998 source_class=Enum source_name='EInterpCurveMode' value=0x7908DDA50 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8027 source_class=Enum source_name='EInputDeviceConnectionState' value=0x78AE02410 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8030 source_class=Enum source_name='ELocalizedTextSourceCategory' value=0x78AE02590 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x030 reads=3243 zero=12 nonzero=3231 aligned=3231 unaligned=0 registry=0 file_backed_non_registry=3231 pointer_hit_ratio=0.9963 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=7952 source_class=Enum source_name='EAutomationEventType' value=0x78CA45460 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7973 source_class=Enum source_name='ERangeBoundTypes' value=0x78CA45820 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7998 source_class=Enum source_name='EInterpCurveMode' value=0x78CA45410 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8027 source_class=Enum source_name='EInputDeviceConnectionState' value=0x78E1217B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8030 source_class=Enum source_name='ELocalizedTextSourceCategory' value=0x78E122A10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x098 reads=3243 zero=31 nonzero=3212 aligned=3201 unaligned=11 registry=0 file_backed_non_registry=3201 pointer_hit_ratio=0.9870 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=7952 source_class=Enum source_name='EAutomationEventType' value=0x78A4AC5A0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7953 source_class=Enum source_name='Default__Enum' value=0x78A4AC640 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7973 source_class=Enum source_name='ERangeBoundTypes' value=0x78A4AE620 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7998 source_class=Enum source_name='EInterpCurveMode' value=0x78A4B06E0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8027 source_class=Enum source_name='EInputDeviceConnectionState' value=0x78A4B4640 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0A0 reads=3243 zero=38 nonzero=3205 aligned=3201 unaligned=4 registry=0 file_backed_non_registry=3201 pointer_hit_ratio=0.9870 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=7952 source_class=Enum source_name='EAutomationEventType' value=0x10BAFE6C0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7953 source_class=Enum source_name='Default__Enum' value=0x10BB07938 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7973 source_class=Enum source_name='ERangeBoundTypes' value=0x10BB0B1A8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7998 source_class=Enum source_name='EInterpCurveMode' value=0x10BAFBB48 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8027 source_class=Enum source_name='EInputDeviceConnectionState' value=0x10BB07938 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x138 reads=3243 zero=65 nonzero=3178 aligned=3173 unaligned=5 registry=0 file_backed_non_registry=3170 pointer_hit_ratio=0.9775 target_types=[] target_categories=[] other_status=[UNMAPPED:2]
+  EDGE source_idx=7952 source_class=Enum source_name='EAutomationEventType' value=0x78A4AC640 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7953 source_class=Enum source_name='Default__Enum' value=0x78A4AC6E0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7973 source_class=Enum source_name='ERangeBoundTypes' value=0x78A4AE6C0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7998 source_class=Enum source_name='EInterpCurveMode' value=0x78A4B0780 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8027 source_class=Enum source_name='EInputDeviceConnectionState' value=0x78A4B46E0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x140 reads=3243 zero=65 nonzero=3178 aligned=3168 unaligned=10 registry=0 file_backed_non_registry=3168 pointer_hit_ratio=0.9769 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=7952 source_class=Enum source_name='EAutomationEventType' value=0x10BB07938 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7953 source_class=Enum source_name='Default__Enum' value=0x10BB0B1A8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7973 source_class=Enum source_name='ERangeBoundTypes' value=0x10BB12D70 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7998 source_class=Enum source_name='EInterpCurveMode' value=0x10BAFBB48 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8027 source_class=Enum source_name='EInputDeviceConnectionState' value=0x10BB0B1A8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1E0 reads=3243 zero=84 nonzero=3159 aligned=3147 unaligned=12 registry=2 file_backed_non_registry=3143 pointer_hit_ratio=0.9698 target_types=[Package:1, ANConfigGroup_GameEffect:1] target_categories=[OTHER:2] other_status=[]
+  EDGE source_idx=7952 source_class=Enum source_name='EAutomationEventType' value=0x10BB0B1A8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7953 source_class=Enum source_name='Default__Enum' value=0x10BAFA6E8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7973 source_class=Enum source_name='ERangeBoundTypes' value=0x10BAFBB48 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7998 source_class=Enum source_name='EInterpCurveMode' value=0x10BAFBB48 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8027 source_class=Enum source_name='EInputDeviceConnectionState' value=0x10BAFA6E8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1D8 reads=3243 zero=85 nonzero=3158 aligned=3148 unaligned=10 registry=0 file_backed_non_registry=3143 pointer_hit_ratio=0.9692 target_types=[] target_categories=[] other_status=[UNMAPPED:3]
+  EDGE source_idx=7952 source_class=Enum source_name='EAutomationEventType' value=0x78A4AC6E0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7953 source_class=Enum source_name='Default__Enum' value=0x78A4AC780 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7973 source_class=Enum source_name='ERangeBoundTypes' value=0x78A4AE760 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7998 source_class=Enum source_name='EInterpCurveMode' value=0x78A4B0820 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8027 source_class=Enum source_name='EInputDeviceConnectionState' value=0x78A4B4780 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0B0 reads=3243 zero=32 nonzero=3211 aligned=3127 unaligned=84 registry=3037 file_backed_non_registry=84 pointer_hit_ratio=0.9624 target_types=[Class:3037] target_categories=[UCLASS:3037] other_status=[]
+  EDGE source_idx=7952 source_class=Enum source_name='EAutomationEventType' value=0x78C3EBC10 target_class=Class target_idx=23 target_name='Enum'
+  EDGE source_idx=7953 source_class=Enum source_name='Default__Enum' value=0x78A4AC470 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8027 source_class=Enum source_name='EInputDeviceConnectionState' value=0x78A4B4510 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8030 source_class=Enum source_name='ELocalizedTextSourceCategory' value=0x78A4B4D30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8076 source_class=Enum source_name='ETextGender' value=0x78A4BA090 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0E0 reads=3243 zero=134 nonzero=3109 aligned=3088 unaligned=21 registry=0 file_backed_non_registry=3052 pointer_hit_ratio=0.9411 target_types=[] target_categories=[] other_status=[UNMAPPED:30]
+  EDGE source_idx=7998 source_class=Enum source_name='EInterpCurveMode' value=0xC00000000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8667 source_class=Enum source_name='ELifetimeCondition' value=0x7908DE850 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8668 source_class=Enum source_name='EDataValidationUsecase' value=0x78AE03C10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8669 source_class=Enum source_name='ESearchCase' value=0x78AE03D90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8670 source_class=Enum source_name='ESearchDir' value=0x10BAF9C50 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0C0 reads=3243 zero=42 nonzero=3201 aligned=3046 unaligned=155 registry=3037 file_backed_non_registry=0 pointer_hit_ratio=0.9365 target_types=[Package:3037] target_categories=[OTHER:3037] other_status=[]
+  EDGE source_idx=7952 source_class=Enum source_name='EAutomationEventType' value=0x78B377850 target_class=Package target_idx=0 target_name='/Script/CoreUObject'
+  EDGE source_idx=8667 source_class=Enum source_name='ELifetimeCondition' value=0x78B377850 target_class=Package target_idx=0 target_name='/Script/CoreUObject'
+  EDGE source_idx=8668 source_class=Enum source_name='EDataValidationUsecase' value=0x78B377850 target_class=Package target_idx=0 target_name='/Script/CoreUObject'
+  EDGE source_idx=8669 source_class=Enum source_name='ESearchCase' value=0x78B377850 target_class=Package target_idx=0 target_name='/Script/CoreUObject'
+  EDGE source_idx=8671 source_class=Enum source_name='ELogTimes' value=0x78B377850 target_class=Package target_idx=0 target_name='/Script/CoreUObject'
+OFFSET=0x0D0 reads=3243 zero=1 nonzero=3242 aligned=3126 unaligned=116 registry=0 file_backed_non_registry=3036 pointer_hit_ratio=0.9362 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=8667 source_class=Enum source_name='ELifetimeCondition' value=0x78CA44F60 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8668 source_class=Enum source_name='EDataValidationUsecase' value=0x78CA45370 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8669 source_class=Enum source_name='ESearchCase' value=0x78CA45050 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8671 source_class=Enum source_name='ELogTimes' value=0x78D44E990 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8672 source_class=Enum source_name='EAxis' value=0x78D44E910 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x180 reads=3243 zero=115 nonzero=3128 aligned=3101 unaligned=27 registry=0 file_backed_non_registry=2994 pointer_hit_ratio=0.9232 target_types=[] target_categories=[] other_status=[UNMAPPED:99]
+  EDGE source_idx=8575 source_class=Enum source_name='ENetworkFailure' value=0x78BD37C10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8667 source_class=Enum source_name='ELifetimeCondition' value=0x78AE03C10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8668 source_class=Enum source_name='EDataValidationUsecase' value=0x78AE03D90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8669 source_class=Enum source_name='ESearchCase' value=0x10BAF9C50 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8671 source_class=Enum source_name='ELogTimes' value=0x78A530A10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x150 reads=3243 zero=63 nonzero=3180 aligned=2990 unaligned=190 registry=2979 file_backed_non_registry=9 pointer_hit_ratio=0.9214 target_types=[Class:2979] target_categories=[UCLASS:2979] other_status=[UNMAPPED:1]
+  EDGE source_idx=7952 source_class=Enum source_name='EAutomationEventType' value=0x78A4AC470 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8278 source_class=Enum source_name='EDrawDebugTrace' value=0x78A4CFD50 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8575 source_class=Enum source_name='ENetworkFailure' value=0x78C3EBC10 target_class=Class target_idx=23 target_name='Enum'
+  EDGE source_idx=8588 source_class=Enum source_name='EScreenOrientation' value=0x78A5346F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8667 source_class=Enum source_name='ELifetimeCondition' value=0x78C3EBC10 target_class=Class target_idx=23 target_name='Enum'
+OFFSET=0x170 reads=3243 zero=31 nonzero=3212 aligned=3126 unaligned=86 registry=0 file_backed_non_registry=2981 pointer_hit_ratio=0.9192 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=8575 source_class=Enum source_name='ENetworkFailure' value=0x78CA450A0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8667 source_class=Enum source_name='ELifetimeCondition' value=0x78CA45370 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8668 source_class=Enum source_name='EDataValidationUsecase' value=0x78CA45050 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8671 source_class=Enum source_name='ELogTimes' value=0x78D44E910 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8672 source_class=Enum source_name='EAxis' value=0x78D44EC90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x160 reads=3243 zero=65 nonzero=3178 aligned=3011 unaligned=167 registry=2979 file_backed_non_registry=1 pointer_hit_ratio=0.9189 target_types=[Package:2979] target_categories=[OTHER:2979] other_status=[UNMAPPED:3]
+  EDGE source_idx=8575 source_class=Enum source_name='ENetworkFailure' value=0x78B377990 target_class=Package target_idx=2 target_name='/Script/Engine'
+  EDGE source_idx=8667 source_class=Enum source_name='ELifetimeCondition' value=0x78B377850 target_class=Package target_idx=0 target_name='/Script/CoreUObject'
+  EDGE source_idx=8668 source_class=Enum source_name='EDataValidationUsecase' value=0x78B377850 target_class=Package target_idx=0 target_name='/Script/CoreUObject'
+  EDGE source_idx=8671 source_class=Enum source_name='ELogTimes' value=0x78B377850 target_class=Package target_idx=0 target_name='/Script/CoreUObject'
+  EDGE source_idx=8672 source_class=Enum source_name='EAxis' value=0x78B377850 target_class=Package target_idx=0 target_name='/Script/CoreUObject'
+OFFSET=0x1F0 reads=3243 zero=87 nonzero=3156 aligned=2950 unaligned=206 registry=2928 file_backed_non_registry=21 pointer_hit_ratio=0.9093 target_types=[Class:2927, Enum:1] target_categories=[UCLASS:2927, UENUM:1] other_status=[]
+  EDGE source_idx=8092 source_class=Enum source_name='EAnimDataModelNotifyType' value=0x78A4BB210 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8269 source_class=Enum source_name='EInterpToBehaviourType' value=0x78C3EBC10 target_class=Class target_idx=23 target_name='Enum'
+  EDGE source_idx=8667 source_class=Enum source_name='ELifetimeCondition' value=0x78C3EBC10 target_class=Class target_idx=23 target_name='Enum'
+  EDGE source_idx=8669 source_class=Enum source_name='ESearchCase' value=0x78A5380B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8671 source_class=Enum source_name='ELogTimes' value=0x78C3EBC10 target_class=Class target_idx=23 target_name='Enum'
+OFFSET=0x1E8 reads=3243 zero=90 nonzero=3153 aligned=216 unaligned=2937 registry=1 file_backed_non_registry=214 pointer_hit_ratio=0.0663 target_types=[ScriptStruct:1] target_categories=[USCRIPTSTRUCT:1] other_status=[]
+  EDGE source_idx=7952 source_class=Enum source_name='EAutomationEventType' value=0x10D6EC1D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7953 source_class=Enum source_name='Default__Enum' value=0x10D6EBE90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7973 source_class=Enum source_name='ERangeBoundTypes' value=0x10D6EBFD0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7998 source_class=Enum source_name='EInterpCurveMode' value=0x10D6EBFD0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8027 source_class=Enum source_name='EInputDeviceConnectionState' value=0x10D6EBE90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x148 reads=3243 zero=68 nonzero=3175 aligned=193 unaligned=2982 registry=0 file_backed_non_registry=190 pointer_hit_ratio=0.0586 target_types=[] target_categories=[] other_status=[UNMAPPED:2]
+  EDGE source_idx=7952 source_class=Enum source_name='EAutomationEventType' value=0x10D6EBB50 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7953 source_class=Enum source_name='Default__Enum' value=0x10D6EC1D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7973 source_class=Enum source_name='ERangeBoundTypes' value=0x10D6ECDF0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7998 source_class=Enum source_name='EInterpCurveMode' value=0x10D6EBFD0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8027 source_class=Enum source_name='EInputDeviceConnectionState' value=0x10D6EC1D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0A8 reads=3243 zero=36 nonzero=3207 aligned=170 unaligned=3037 registry=0 file_backed_non_registry=170 pointer_hit_ratio=0.0524 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=7953 source_class=Enum source_name='Default__Enum' value=0x10D6EBB50 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7973 source_class=Enum source_name='ERangeBoundTypes' value=0x10D6EC1D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7998 source_class=Enum source_name='EInterpCurveMode' value=0x10D6EBFD0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8027 source_class=Enum source_name='EInputDeviceConnectionState' value=0x10D6EBB50 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8030 source_class=Enum source_name='ELocalizedTextSourceCategory' value=0x10D6EBB50 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1B0 reads=3243 zero=3083 nonzero=160 aligned=113 unaligned=47 registry=80 file_backed_non_registry=23 pointer_hit_ratio=0.0318 target_types=[Class:38, ScriptStruct:36, DelegateFunction:3, Enum:2, SparseDelegateFunction:1] target_categories=[UCLASS:38, USCRIPTSTRUCT:36, UFUNCTION:4, UENUM:2] other_status=[]
+  EDGE source_idx=7953 source_class=Enum source_name='Default__Enum' value=0x790B9AAF0 target_class=ScriptStruct target_idx=7955 target_name='DateTime'
+  EDGE source_idx=8027 source_class=Enum source_name='EInputDeviceConnectionState' value=0x791012690 target_class=ScriptStruct target_idx=8028 target_name='PlatformUserId'
+  EDGE source_idx=8110 source_class=Enum source_name='ETouchIndex' value=0x78CE62C10 target_class=Class target_idx=3 target_name='Actor'
+  EDGE source_idx=8121 source_class=Enum source_name='EMovementMode' value=0x791015EB0 target_class=ScriptStruct target_idx=8115 target_name='ActorInstanceHandle'
+  EDGE source_idx=8140 source_class=Enum source_name='EDataLayerRuntimeState' value=0x78B94EC10 target_class=Class target_idx=1026 target_name='DataLayerInstance'
+OFFSET=0x1F8 reads=3243 zero=212 nonzero=3031 aligned=456 unaligned=2575 registry=0 file_backed_non_registry=92 pointer_hit_ratio=0.0284 target_types=[] target_categories=[] other_status=[UNMAPPED:1]
+  EDGE source_idx=7953 source_class=Enum source_name='Default__Enum' value=0x78A4AC6F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7998 source_class=Enum source_name='EInterpCurveMode' value=0x78A4B0790 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8030 source_class=Enum source_name='ELocalizedTextSourceCategory' value=0x78A4B4F10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8076 source_class=Enum source_name='ETextGender' value=0x78A4BA270 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8110 source_class=Enum source_name='ETouchIndex' value=0x78A4BD230 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x188 reads=3243 zero=159 nonzero=3084 aligned=222 unaligned=2862 registry=0 file_backed_non_registry=86 pointer_hit_ratio=0.0265 target_types=[] target_categories=[] other_status=[UNMAPPED:134]
+  EDGE source_idx=7998 source_class=Enum source_name='EInterpCurveMode' value=0x78A4B06F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8027 source_class=Enum source_name='EInputDeviceConnectionState' value=0x78A4B4510 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8076 source_class=Enum source_name='ETextGender' value=0x78A4BA090 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8077 source_class=Enum source_name='EFormatArgumentType' value=0x78A4B9A50 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8140 source_class=Enum source_name='EDataLayerRuntimeState' value=0x78A4BF530 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x158 reads=3243 zero=171 nonzero=3072 aligned=458 unaligned=2614 registry=0 file_backed_non_registry=85 pointer_hit_ratio=0.0262 target_types=[] target_categories=[] other_status=[UNMAPPED:1]
+  EDGE source_idx=7998 source_class=Enum source_name='EInterpCurveMode' value=0x78A4B06F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8027 source_class=Enum source_name='EInputDeviceConnectionState' value=0x78A4B4510 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8076 source_class=Enum source_name='ETextGender' value=0x78A4BA090 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8140 source_class=Enum source_name='EDataLayerRuntimeState' value=0x78A4BF530 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8162 source_class=Enum source_name='EQuartzCommandQuantization' value=0x78A4C0DD0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x110 reads=3243 zero=3155 nonzero=88 aligned=58 unaligned=30 registry=47 file_backed_non_registry=9 pointer_hit_ratio=0.0173 target_types=[ScriptStruct:21, Class:17, Enum:7, SparseDelegateFunction:1, DelegateFunction:1] target_categories=[USCRIPTSTRUCT:21, UCLASS:17, UENUM:7, UFUNCTION:2] other_status=[]
+  EDGE source_idx=7973 source_class=Enum source_name='ERangeBoundTypes' value=0x790B9B9D0 target_class=ScriptStruct target_idx=7972 target_name='DoubleRangeBound'
+  EDGE source_idx=8110 source_class=Enum source_name='ETouchIndex' value=0x790B9ACB0 target_class=ScriptStruct target_idx=7957 target_name='Vector'
+  EDGE source_idx=8121 source_class=Enum source_name='EMovementMode' value=0x78BA23810 target_class=Class target_idx=1767 target_name='Character'
+  EDGE source_idx=8223 source_class=Enum source_name='ETickingGroup' value=0x78AB4EBD0 target_class=SparseDelegateFunction target_idx=8225 target_name='ActorComponentDeactivateSignature__DelegateSignature'
+  EDGE source_idx=8275 source_class=Enum source_name='EObjectTypeQuery' value=0x790B9ACB0 target_class=ScriptStruct target_idx=7957 target_name='Vector'
+OFFSET=0x0D8 reads=3243 zero=1 nonzero=3242 aligned=560 unaligned=2682 registry=0 file_backed_non_registry=42 pointer_hit_ratio=0.0130 target_types=[] target_categories=[] other_status=[UNMAPPED:518]
+  EDGE source_idx=8670 source_class=Enum source_name='ESearchDir' value=0x78A53C000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8772 source_class=Enum source_name='EFieldFalloffType' value=0x78BD54000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8917 source_class=Enum source_name='EMovieSceneBlendType' value=0x78A554000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=9811 source_class=Enum source_name='ESceneCaptureSource' value=0x78A5D8000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=9913 source_class=Enum source_name='EParticleSignificanceLevel' value=0x78A5E0000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x178 reads=3243 zero=32 nonzero=3211 aligned=511 unaligned=2700 registry=0 file_backed_non_registry=36 pointer_hit_ratio=0.0111 target_types=[] target_categories=[] other_status=[UNMAPPED:475]
+  EDGE source_idx=8669 source_class=Enum source_name='ESearchCase' value=0x78A53C000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8771 source_class=Enum source_name='EFieldPositionType' value=0x78BD54000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8916 source_class=Enum source_name='EMovieSceneTimeUnit' value=0x78A554000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8917 source_class=Enum source_name='EMovieSceneBlendType' value=0x78A5540A0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=9034 source_class=Enum source_name='ECollisionEnabled' value=0x78A564000 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1B8 reads=3243 zero=3180 nonzero=63 aligned=36 unaligned=27 registry=15 file_backed_non_registry=21 pointer_hit_ratio=0.0111 target_types=[Enum:14, Class:1] target_categories=[UENUM:14, UCLASS:1] other_status=[]
+  EDGE source_idx=8092 source_class=Enum source_name='EAnimDataModelNotifyType' value=0x78A4BB2B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8269 source_class=Enum source_name='EInterpToBehaviourType' value=0x78A4CDE10 target_class=Enum target_idx=8270 target_name='ETeleportType'
+  EDGE source_idx=8670 source_class=Enum source_name='ESearchDir' value=0x1018BFAE8 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8926 source_class=Enum source_name='EClusterConnectionTypeEnum' value=0x78A554D30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8976 source_class=Enum source_name='EAttachmentRule' value=0x78A559190 target_class=Enum target_idx=8976 target_name='EAttachmentRule'
+OFFSET=0x0B8 reads=3243 zero=181 nonzero=3062 aligned=397 unaligned=2665 registry=0 file_backed_non_registry=25 pointer_hit_ratio=0.0077 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=7973 source_class=Enum source_name='ERangeBoundTypes' value=0x78A4AE3B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7998 source_class=Enum source_name='EInterpCurveMode' value=0x78A4B05B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8077 source_class=Enum source_name='EFormatArgumentType' value=0x78A4BA4F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8121 source_class=Enum source_name='EMovementMode' value=0x78A4BE310 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8188 source_class=Enum source_name='EPlatformInterfaceDataType' value=0x78A4C35D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0E8 reads=3243 zero=165 nonzero=3078 aligned=162 unaligned=2916 registry=0 file_backed_non_registry=25 pointer_hit_ratio=0.0077 target_types=[] target_categories=[] other_status=[UNMAPPED:136]
+  EDGE source_idx=7973 source_class=Enum source_name='ERangeBoundTypes' value=0x78A4AE3B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=7998 source_class=Enum source_name='EInterpCurveMode' value=0x78A4B05B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8077 source_class=Enum source_name='EFormatArgumentType' value=0x78A4BA4F0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8121 source_class=Enum source_name='EMovementMode' value=0x78A4BE310 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8188 source_class=Enum source_name='EPlatformInterfaceDataType' value=0x78A4C35D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x190 reads=3243 zero=507 nonzero=2736 aligned=25 unaligned=2711 registry=8 file_backed_non_registry=11 pointer_hit_ratio=0.0059 target_types=[Class:8] target_categories=[UCLASS:8] other_status=[UNMAPPED:1]
+  EDGE source_idx=8235 source_class=Enum source_name='ETemperatureSeverityType' value=0x78A4C9AF0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8514 source_class=Enum source_name='EQuitPreference' value=0x78A523030 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8577 source_class=Enum source_name='ETravelFailure' value=0x78A52FA30 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8669 source_class=Enum source_name='ESearchCase' value=0x78C3EB410 target_class=Class target_idx=22 target_name='SparseDelegateFunction'
+  EDGE source_idx=8871 source_class=Enum source_name='ESparseVolumeTexturePreviewAttribute' value=0x78A551AF0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x1C0 reads=3243 zero=3217 nonzero=26 aligned=16 unaligned=10 registry=0 file_backed_non_registry=13 pointer_hit_ratio=0.0040 target_types=[] target_categories=[] other_status=[UNMAPPED:1]
+  EDGE source_idx=8916 source_class=Enum source_name='EMovieSceneTimeUnit' value=0x78A54B010 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8917 source_class=Enum source_name='EMovieSceneBlendType' value=0x791019510 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=9034 source_class=Enum source_name='ECollisionEnabled' value=0x790B5B210 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=10789 source_class=Enum source_name='EInputActionValueType' value=0x7910B1210 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=10790 source_class=Enum source_name='EMappingQueryResult' value=0x78A641E10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x0F0 reads=3243 zero=467 nonzero=2776 aligned=18 unaligned=2758 registry=11 file_backed_non_registry=1 pointer_hit_ratio=0.0037 target_types=[Class:10, NiagaraDataInterfaceArrayInt32:1] target_categories=[UCLASS:10, OTHER:1] other_status=[UNMAPPED:1]
+  EDGE source_idx=8278 source_class=Enum source_name='EDrawDebugTrace' value=0x78A4CFAD0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8670 source_class=Enum source_name='ESearchDir' value=0x78C3EB410 target_class=Class target_idx=22 target_name='SparseDelegateFunction'
+  EDGE source_idx=8917 source_class=Enum source_name='EMovieSceneBlendType' value=0x78C3EBC10 target_class=Class target_idx=23 target_name='Enum'
+  EDGE source_idx=10790 source_class=Enum source_name='EMappingQueryResult' value=0x78C3EBC10 target_class=Class target_idx=23 target_name='Enum'
+  EDGE source_idx=10947 source_class=Enum source_name='FAIDistanceType' value=0x78C3EAC10 target_class=Class target_idx=20 target_name='Function'
+OFFSET=0x100 reads=3243 zero=169 nonzero=3074 aligned=127 unaligned=2947 registry=10 file_backed_non_registry=1 pointer_hit_ratio=0.0034 target_types=[Package:5, Class:2, BlueprintGeneratedClass:2, MovieScene:1] target_categories=[OTHER:6, UCLASS:4] other_status=[UNMAPPED:1]
+  EDGE source_idx=8670 source_class=Enum source_name='ESearchDir' value=0x78B377990 target_class=Package target_idx=2 target_name='/Script/Engine'
+  EDGE source_idx=8917 source_class=Enum source_name='EMovieSceneBlendType' value=0x78AD7CE70 target_class=Package target_idx=362 target_name='/Script/MovieScene'
+  EDGE source_idx=10790 source_class=Enum source_name='EMappingQueryResult' value=0x78AD7EEF0 target_class=Package target_idx=2953 target_name='/Script/EnhancedInput'
+  EDGE source_idx=10947 source_class=Enum source_name='FAIDistanceType' value=0x78BBAB810 target_class=Class target_idx=3175 target_name='GameplayTask'
+  EDGE source_idx=11373 source_class=Enum source_name='ESkillAOTaskType' value=0x78B684C10 target_class=Class target_idx=5724 target_name='SPEditableText'
+OFFSET=0x068 reads=3243 zero=3233 nonzero=10 aligned=10 unaligned=0 registry=0 file_backed_non_registry=10 pointer_hit_ratio=0.0031 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=64885 source_class=UserDefinedEnum source_name='E_Shape_StartUp' value=0x795134A90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=77667 source_class=UserDefinedEnum source_name='E_Shape' value=0x79528B190 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=117274 source_class=UserDefinedEnum source_name='Enum_LightIntensityUnits' value=0x7A260E450 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=117851 source_class=UserDefinedEnum source_name='UDS_OcclusionShape' value=0x7A20B9190 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=117957 source_class=UserDefinedEnum source_name='UDS_Project_Mode' value=0x79D0551B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x118 reads=3243 zero=3210 nonzero=33 aligned=10 unaligned=23 registry=2 file_backed_non_registry=6 pointer_hit_ratio=0.0025 target_types=[Enum:2] target_categories=[UENUM:2] other_status=[UNMAPPED:1]
+  EDGE source_idx=8278 source_class=Enum source_name='EDrawDebugTrace' value=0x78A4CFDF0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=8588 source_class=Enum source_name='EScreenOrientation' value=0x78A534790 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=10299 source_class=Enum source_name='EWwiseAssetLibraryRefType' value=0x78A6072B0 target_class=Enum target_idx=10301 target_name='EAkResult'
+  EDGE source_idx=12500 source_class=Enum source_name='EDMXFixtureSignalFormat' value=0x78A714330 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=12584 source_class=Enum source_name='ESPSkillTestRunState' value=0x78A71BCB0 target_class=Enum target_idx=12586 target_name='EDataRegistryAcquireStatus'
+OFFSET=0x1A0 reads=3243 zero=230 nonzero=3013 aligned=118 unaligned=2895 registry=8 file_backed_non_registry=0 pointer_hit_ratio=0.0025 target_types=[Package:6, Class:2] target_categories=[OTHER:6, UCLASS:2] other_status=[]
+  EDGE source_idx=8669 source_class=Enum source_name='ESearchCase' value=0x78B377990 target_class=Package target_idx=2 target_name='/Script/Engine'
+  EDGE source_idx=8916 source_class=Enum source_name='EMovieSceneTimeUnit' value=0x78AD7CE70 target_class=Package target_idx=362 target_name='/Script/MovieScene'
+  EDGE source_idx=8917 source_class=Enum source_name='EMovieSceneBlendType' value=0x78AD7CE70 target_class=Package target_idx=362 target_name='/Script/MovieScene'
+  EDGE source_idx=9034 source_class=Enum source_name='ECollisionEnabled' value=0x78B377990 target_class=Package target_idx=2 target_name='/Script/Engine'
+  EDGE source_idx=10789 source_class=Enum source_name='EInputActionValueType' value=0x78AD7EEF0 target_class=Package target_idx=2953 target_name='/Script/EnhancedInput'
+OFFSET=0x1D0 reads=3243 zero=83 nonzero=3160 aligned=3151 unaligned=9 registry=4 file_backed_non_registry=3 pointer_hit_ratio=0.0022 target_types=[Class:2, NiagaraDataInterfaceArrayBool:1, NiagaraDataInterfaceArrayInt32:1] target_categories=[UCLASS:2, OTHER:2] other_status=[]
+  EDGE source_idx=8669 source_class=Enum source_name='ESearchCase' value=0x78A5380B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=11372 source_class=Enum source_name='EHiddenHeathType' value=0x78A688DD0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=64885 source_class=UserDefinedEnum source_name='E_Shape_StartUp' value=0x78BA14810 target_class=Class target_idx=1721 target_name='DataTable'
+  EDGE source_idx=117957 source_class=UserDefinedEnum source_name='UDS_Project_Mode' value=0x7865DA090 target_class=NiagaraDataInterfaceArrayBool target_idx=117894 target_name='NiagaraDataInterfaceArrayBool'
+  EDGE source_idx=117959 source_class=UserDefinedEnum source_name='UDS_Occlusion_Mode' value=0x7865D9B90 target_class=NiagaraDataInterfaceArrayInt32 target_idx=117905 target_name='NiagaraDataInterfaceArrayInt32'
+OFFSET=0x108 reads=3243 zero=3208 nonzero=35 aligned=6 unaligned=29 registry=3 file_backed_non_registry=2 pointer_hit_ratio=0.0015 target_types=[DelegateFunction:1, Function:1, ScriptStruct:1] target_categories=[UFUNCTION:2, USCRIPTSTRUCT:1] other_status=[UNMAPPED:1]
+  EDGE source_idx=10947 source_class=Enum source_name='FAIDistanceType' value=0x78A627F10 target_class=DelegateFunction target_idx=10903 target_name='GenericGameplayTaskDelegate__DelegateSignature'
+  EDGE source_idx=11373 source_class=Enum source_name='ESkillAOTaskType' value=0x78A683F10 target_class=Function target_idx=11325 target_name='SetHintTextFromCode'
+  EDGE source_idx=64885 source_class=UserDefinedEnum source_name='E_Shape_StartUp' value=0x7912809B0 target_class=ScriptStruct target_idx=18417 target_name='SPRichImageRow'
+  EDGE source_idx=117851 source_class=UserDefinedEnum source_name='UDS_OcclusionShape' value=0x7A2D87930 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=135650 source_class=UserDefinedEnum source_name='Enum_ParentBlueprintPreset_DetailMode' value=0x775C74C10 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x198 reads=3243 zero=3197 nonzero=46 aligned=7 unaligned=39 registry=0 file_backed_non_registry=5 pointer_hit_ratio=0.0015 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=9199 source_class=Enum source_name='ELightmapType' value=0x790BDC6D0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=10770 source_class=Enum source_name='EPlayerMappableKeySlot' value=0x78A645CD0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=11079 source_class=Enum source_name='ESPElementStateType' value=0x78A666A90 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=12980 source_class=Enum source_name='EConnectorType' value=0x78A754510 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=77667 source_class=UserDefinedEnum source_name='E_Shape' value=0x77D579730 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x120 reads=3243 zero=3225 nonzero=18 aligned=7 unaligned=11 registry=0 file_backed_non_registry=4 pointer_hit_ratio=0.0012 target_types=[] target_categories=[] other_status=[UNMAPPED:1]
+  EDGE source_idx=8917 source_class=Enum source_name='EMovieSceneBlendType' value=0x78A54B010 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=10790 source_class=Enum source_name='EMappingQueryResult' value=0x7910B1210 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=77667 source_class=UserDefinedEnum source_name='E_Shape' value=0x786373890 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=117959 source_class=UserDefinedEnum source_name='UDS_Occlusion_Mode' value=0x78C96F120 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+OFFSET=0x130 reads=3243 zero=60 nonzero=3183 aligned=3172 unaligned=11 registry=0 file_backed_non_registry=3 pointer_hit_ratio=0.0009 target_types=[] target_categories=[] other_status=[]
+  EDGE source_idx=8670 source_class=Enum source_name='ESearchDir' value=0x78A5380B0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=11373 source_class=Enum source_name='ESkillAOTaskType' value=0x78A688DD0 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+  EDGE source_idx=64885 source_class=UserDefinedEnum source_name='E_Shape_StartUp' value=0x78CD63B20 target_class=NON_UOBJECT_FILE_BACKED target_idx=None target_name=None
+
+READ STATISTICS
+ReadRequests=87834
+ReadSuccesses=87834
+ReadFailures=0
+BytesReturned=22836480
+CoreAccess=read-only
+CoreModified=NO
+NewCoreCapture=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
+ElapsedSeconds=6.691
