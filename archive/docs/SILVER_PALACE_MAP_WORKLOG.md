@@ -2424,3 +2424,33 @@ open "$OUT"
   - the `FramePointer` parent object and any root/size constraints needed to determine actual pointer widget geometry.
 - Do not use the unrelated `Pointer.CanvasPanelSlot_1` from the pointer widget package; it contains the `point` player-center image, not the off-screen arrow.
 - No Swift HUD, live reader, Lua, or runtime widget has been changed.
+
+
+## 81. Main BigMap Pointer instance geometry exported successfully — 2026-12-20
+
+### User-supplied result and preservation
+- The user's 04:38:31 terminal output and the four requested main-BigMap JSON objects are archived at `archive/reports/probes/SilverPalace_BigMap_Parent_Instance_Geometry_Trace_20261220.txt`.
+- The archive preserves the export completion counters and all four requested JSON objects. The long compiler-warning burst from the pasted terminal output is summarized in the archive rather than represented as a verbatim transcript; it consists of upstream CUE4Parse nullable/analyzer warnings plus the exporter CS0219 unused-constant warning.
+- The report file was read back from main after creation/correction. Its current blob is verified separately after this worklog update.
+
+### Export run confirmed
+- The immutable source change from commit `84967977eb75a4d277615bda64b1803179e31e57` was successfully built and run by the user with `--bigmap-arrow-reference-only`.
+- Output directory: `~/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_parent_instance_20261220`.
+- The pasted result confirms: Default key validation PASS; 17 mounted VFS readers; 200,959 indexed files; 4 target packages; 1 Texture2D; 1 successful PNG export; 209 other JSON object dumps; 0 package-load errors.
+- The source warning CS0219 concerns the unused local `bigMapArrowTexturePackageSuffix`; it did not prevent successful export. No compiler error or package-load failure is shown.
+
+### Confirmed main-BigMap instance and layout
+- Main asset: `/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap`.
+- `UMG_BigMap_C.WidgetTree.Pointer` is an instance of the **non-`_2K`** class `/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C`.
+- The instance's Slot object is exactly `UMG_BigMap_C:WidgetTree.FramePointer.CanvasPanelSlot_0`; its visibility is `HitTestInvisible`.
+- The `FramePointer.CanvasPanelSlot_0` layout record has Offsets Left=1280, Top=720, Right=0, Bottom=0; Alignment=(0.5,0.5); `bAutoSize=true`; and `ZOrder=-1`. No Anchors were serialized in the supplied JSON, so do not invent anchor values.
+- The CanvasPanelSlot's Content is the main BigMap `Pointer` instance. Thus the pointer widget is auto-sized and centered on the local point (1280,720) inside `FramePointer`; this does **not** establish the absolute size of `FramePointer`.
+- `FramePointer` is itself a child of `CanvasPanel_Map` through `CanvasPanel_Map.CanvasPanelSlot_3`. Its slot geometry has not yet been read.
+- `CanvasPanel_0` is a separate sibling child of `CanvasPanel_Map` through `CanvasPanel_Map.CanvasPanelSlot_2`; do not confuse that slot with the FramePointer slot 3.
+
+### Next exact step
+- Use the existing fresh output directory; no rebuild is needed. Inspect the uniquely named `CanvasPanel_Map` object JSON and `CanvasPanel_Map.CanvasPanelSlot_3` JSON, plus its parent/slot if needed, to establish the actual local size and bounds of `FramePointer`.
+- Do not infer that the parent area is 2560×1440 solely from the centered offset values; verify the `CanvasPanel_Map` slot and the relevant parent geometry first.
+- Only after that, translate the pointer's centered auto-size placement and the previously established full-parent `Panel_Track` local coordinate space into the Swift HUD.
+- No Swift HUD, live reader, Lua, or runtime widget has been changed in this work cycle.
+- `j.txt` remains unchanged at blob `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
