@@ -499,7 +499,6 @@ StopAnimation: 9 hit(s) recorded
     XREF 0x10C0038E0 type=1 outside function
     XREF 0x10C003C88 type=1 outside function
     XREF 0x10C0047B0 type=1 outside function
-    XREF 0x10C0047B0 type=1 outside function
     XREF 0x10C6D30B8 type=1 outside function
     XREF 0x10C6D3328 type=1 outside function
     XREF 0x10C6D34D0 type=1 outside function
