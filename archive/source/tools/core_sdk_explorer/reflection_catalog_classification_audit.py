@@ -252,7 +252,7 @@ def run(catalog, output):
         f"CLASS_OBJECT_NAME_MATCH_COUNTS={dict(class_object_name_matches)}",
         f"CLASS_OBJECT_METACLASS_COUNTS={dict(class_object_metaclass_counts.most_common())}",
         "SOURCE_OBJECT_CLASS_HISTOGRAMS:",
-    ])
+    ]
     for category in sorted(object_class_counts):
         report.append(f"SOURCE_OBJECT_CLASS category={category} counts={dict(object_class_counts[category].most_common())}")
     report.extend([
