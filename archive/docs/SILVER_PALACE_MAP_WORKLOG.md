@@ -2514,3 +2514,39 @@ open "$OUT"
   ```
 - Do not ask the user to open or upload the PNG; texture identity, material binding, and upward artwork direction are already confirmed.
 - No Swift HUD, live reader, Lua, or runtime widget has been changed in this work cycle.
+
+
+## 84. Pointer CanvasPanel internal hierarchy and arrow slot geometry traced — 2026-12-20
+
+### User-supplied result and preservation
+- The user's 04:59:13 terminal output, including the complete JSON objects printed by the requested `find -exec cat`, is preserved at `archive/reports/probes/SilverPalace_BigMap_Pointer_Internal_Layout_Trace_20261220.txt`.
+- Report readback from current main succeeded. Current report blob: `5260d0d9141dca22cbced7002bf876d942dca627`.
+- `j.txt` remains unchanged at blob `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
+
+### Confirmed Pointer root children and their layout
+- Root `UMG_MiniMap_Pointer_C.WidgetTree.RootWidget` is `CanvasPanel_34`.
+- `CanvasPanel_34.CanvasPanelSlot_2` contains `Panel_Track`; anchors stretch from default minimum (0,0) to serialized maximum (1,1), zero Right/Bottom offsets, Alignment=(0.5,0.5). This is the full-root track layer.
+- `CanvasPanel_34.CanvasPanelSlot_3` contains `Panel_Select`; same full-root stretch anchors and zero Right/Bottom offsets.
+- `CanvasPanel_34.CanvasPanelSlot_0` contains `Button_Track`; same full-root stretch anchors and zero Right/Bottom offsets.
+- `CanvasPanel_34.CanvasPanelSlot_4` contains a separate `Pointer` CanvasPanel at centered min/max anchors=(0.5,0.5), Alignment=(0.5,0.5), fixed slot size 135×135 (serialized Right=135, Bottom=135; no AutoSize), ZOrder=1. This is the central/player marker panel, **not** the off-screen arrow layer.
+- `CanvasPanel_34` itself has no parent CanvasPanelSlot because it is the Pointer WidgetTree root.
+
+### Track and arrow composition
+- `Panel_Track` is initially `Collapsed` and `RenderOpacity=0`; Lua changes its visibility when the target is off-map.
+- `Panel_Track.CanvasPanelSlot_1` contains `Panel_Arrow`, stretching it across the full `Panel_Track` area (anchors min default (0,0), max (1,1), zero Right/Bottom offsets, Alignment=(0.5,0.5)).
+- `Panel_Arrow` is initially `Hidden`. It owns exactly the serialized arrow image slots 0 and 2.
+- `Panel_Arrow.CanvasPanelSlot_0` contains the real `Img_Track_Arrow`: centered anchors min/max=(0.5,0.5), Alignment=(0.5,0.5), AutoSize=true, serialized Top=70, Right=125, Bottom=37.5 (Left omitted/default). As established by the previous material/texture probe, this is the image whose brush uses `M_UIFX_BigMap_6` and ultimately `Img_BigMap_Arrow_1`. Its Brush.ImageSize is 60×48 and RenderTransform Scale=(1,5), Angle=180°.
+- Do not interpret Right=125 / Bottom=37.5 as the arrow image width/height: this slot is AutoSize and its desired image size comes from the brush/material.
+- `Panel_Arrow.CanvasPanelSlot_2` contains `Img_Track_Arrow_1`, a different 152×152 brush asset from the earlier trace; it is not the off-screen direction arrow. It also uses centered anchors/alignment and AutoSize=true, with Right=125, Bottom=37.5.
+- `Panel_Track.CanvasPanelSlot_0` contains `Img_Track` and is a full-parent stretch slot.
+- `Panel_Track.CanvasPanelSlot_2` contains `Img_Track_1`, with maximum anchors=(1,1), zero Right/Bottom offsets, AutoSize=true.
+- `Panel_Track.CanvasPanelSlot_3` contains `Img_Track_2`, AutoSize=true, with offsets Left=-4, Top=-4, Right=-5, Bottom=-5 and maximum anchors=(1,1).
+- `Panel_Track.CanvasPanelSlot_6` contains `Img_Track_3`, fixed centered anchors=(0.5,0.5), serialized Right=88 and Bottom=88 (88×88 fixed slot size; no AutoSize flag serialized).
+- `Panel_Track.CanvasPanelSlot_7` contains `Img_Track_4`, AutoSize=true, maximum anchors=(1,1), offsets Left=29, Top=29, Right=-59, Bottom=-59.
+- `Panel_Track.CanvasPanelSlot_1` and its full-parent relationship to Panel_Arrow confirm that the arrow is positioned in the same full local track coordinate space as the edge/track layers.
+
+### Desired-size limitation and next probe
+- The main BigMap's `FramePointer.CanvasPanelSlot_0` still uses AutoSize=true and places the Pointer widget centered at (1280,720), but neither the Pointer CDO nor the root CanvasPanel JSON exports an explicit Width/Height/DesiredSize.
+- Epic's official `SCanvas::ComputeDesiredSize` API description says a canvas panel's desired size is based on the space required by its children while respecting their desired sizes and layout options: https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Slate/Widgets/SCanvas/ComputeDesiredSize?application_version=5.3. Consequently, the root desired size cannot be safely inferred from the 135×135 central marker alone; inspect each child image's Brush.ImageSize and the contents/slots of `Panel_Select` and the central `Pointer` panel, with visibility and AutoSize taken into account.
+- Next inspect already-exported JSON for `Img_Track`, `Img_Track_1` through `Img_Track_4`, `Img_Select`, `Img_Select_1`, `point`, `Radius`, `Pointer`, `Panel_Select`, `Button_Track`, and their CanvasPanel child slots where applicable. No rebuild should be necessary if those objects were included in the existing export.
+- Do not infer the 2560×1440 map root from the (1280,720) pointer center offset. No Swift HUD, live reader, Lua, or runtime widget has been changed in this work cycle.
