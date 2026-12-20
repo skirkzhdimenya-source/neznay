@@ -2167,3 +2167,37 @@ The extension bytes begin immediately after the validated 0x30-byte FField heade
 
 - CP18 will test the common-field candidates across every one of the 132,274 distinct FField nodes, compare \`+0x48\` with \`Next +0x18\`, histogram \`+0x30/+0x34/+0x38/+0x40/+0x44\`, and classify property-class-specific pointer slots against the complete UObject registry.
 - It will dereference only bounded nested-property candidates (Array/Map/Set/Optional) and candidate UObject metadata links (Struct/Object/Enum/Class/delegate families), retaining all unresolved and non-file-backed outcomes. It will continue to leave FProperty member names/layout as candidates until cross-category validation supports promotion.
+
+
+## CP18 — exhaustive FProperty common/subclass candidate validation probe prepared (not run)
+
+### Source
+
+- Added \`archive/source/tools/core_sdk_explorer/ffield_property_layout_candidate_validation_probe.py\`.
+- Latest immutable source commit: \`fe507aece2b9108a9830c3e029d3e442773e903b\`.
+- Source blob: \`290bd39ebaf40b61646680a6f24f4b189458f491\`.
+- The source was read back from main after a correction to its extension-decoder self-test. The self-test's expected qword at extension-relative +0x18 (absolute FField +0x48) is now the little-endian value formed by bytes 24..31 of the synthetic 0x60-byte buffer.
+- Assistant-side Python compilation was not run in this environment. User-side \`py_compile\`, \`--self-test\` and runtime remain NOT RUN.
+
+### Scope
+
+- Reuses CP15/CP14/CP10/CP3/CP1 read-only initialization and the committed registry; it does not depend on a new core or a new registry export.
+- Enumerates every unique ChildProperties head across UCLASS, USCRIPTSTRUCT and UFUNCTION, skips the single CP16-classified UObject-valued false head, and deduplicates the 53 shared Function/LuaFunction heads.
+- Traverses every reachable distinct FField node and reads exactly 0x60 bytes beginning at FField +0x30, preserving class-specific histograms for dword +0x30, dword +0x34, qword +0x38, dword +0x40, signed dword +0x44 and candidate link +0x48.
+- Compares the +0x48 pointer candidate with the already validated FField Next pointer at +0x18 across the full population.
+- Classifies qword pointer candidates +0x48 through +0x88 for each FFieldClass, counts UObject registry targets by registry class/name, and validates bounded samples of possible nested FFields under ArrayProperty, MapProperty, SetProperty and OptionalProperty.
+- Captures bounded per-class examples and detailed outcomes for unresolved, NULL, unmapped, duplicate, non-UObject and invalid nested-FField targets.
+- Output: \`/tmp/SilverPalace_FProperty_Layout_Candidate_Validation_<tag>.txt\`.
+- All candidate offsets remain explicitly provisional; \`FPropertyLayoutValidated=NO\`. The 0x60-byte read may include neighboring allocation data because per-FField allocation extents are not yet known.
+
+### Exact next run
+
+Download these six sources from immutable revision \`fe507aece2b9108a9830c3e029d3e442773e903b\`:
+- \`core_address_space_probe.py\`
+- \`guobjectarray_discovery_probe.py\`
+- \`uobject_reflection_relationship_validation_probe.py\`
+- \`ustruct_childproperties_validation_probe.py\`
+- \`ffield_full_chain_validation_probe.py\`
+- \`ffield_property_layout_candidate_validation_probe.py\`
+
+Run \`python3 -m py_compile\` on all six, then \`ffield_property_layout_candidate_validation_probe.py --self-test\`, then the actual read-only probe. The latest known \`j.txt\` baseline at preparation time is blob \`70311b15082063398da7535b36c4591f872ec126\` (the user-updated file); preserve it unchanged during report archival. Verify the current root layout and non-truncated tree after the user's report is archived.
