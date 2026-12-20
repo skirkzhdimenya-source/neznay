@@ -185,3 +185,64 @@ GitHub tracking issue: https://github.com/skirkzhdimenya-source/neznay/issues/1
 - Первый следующий task: пользователь скачивает exact immutable source revision и запускает `python3 /tmp/core_address_space_probe.py` на существующем core. Если Python выдаёт исключение, сохранить полный traceback. После отчёта проверить фактический CP1 результат/контрольные чтения, исправить mapping-reader только по evidence и довести CP1 до COMPLETE. Не пытаться извлекать FNamePool в том же скрипте.
 - Все новые исходники класть в archive/source/tools/core_sdk_explorer/, все результаты пользователя — в archive/reports/probes/, этот continuity log обновлять после каждой стадии/результата.
 - Сессии соблюдать по REPOSITORY_RULES.md: максимум 20 минут на один рабочий цикл, давать короткий статус между существенными действиями.
+
+
+## CP1 executed on user's Mac — CoreAddressSpace mapping validated (2026-12-20)
+
+### User-run output preserved
+- User ran the immutable source from commit `12d0a6eb94e395667d7c96ce94fcfeba1e2add36`.
+- The shell block completed: curl succeeded, `python3 -m py_compile` returned success (because `set -e` continued), the script ran, report existence test passed, and final grep printed `STATUS=COMPLETE`.
+- User additionally uploaded the complete 1,158-line report to GitHub root as `SilverPalace_Core_AddressSpace_Probe.txt`.
+- The uploaded blob is being moved unchanged to `archive/reports/probes/SilverPalace_Core_AddressSpace_Probe_20261220.txt`; original Git blob SHA: `9a2915a3463b9fe9e6dba2d492f36a79edea7444`. Do not normalize/replace it; preserve the user upload byte-for-byte.
+
+### Actual CP1 findings
+
+- Core path: `/Users/denisrazuvaev/sp.multikey.core`.
+- Core bytes: `11,733,532,672`, matching the historical size.
+- Mach-O: magic `0xFEEDFACF`, CPU `0x100000C` (ARM64), filetype `4` (`MH_CORE`).
+- Load commands: 9,804; load-command bytes: 721,664.
+- Segment commands: 9,736; file-backed segments: 9,736.
+- Total reported vmsize and filesize over segments: `11,732,402,176` bytes each. Thus the parsed segment table has no vmsize-only tails (`VMSIZEOnlySegments=0`); this does **not** mean every process VA is mapped.
+- Virtual/file-backed interval indexes each contain 9,736 ranges. Both report zero overlapping ranges.
+- The sorted union of file-backed virtual intervals contains 529 gaps. All 529 ranges were listed in the raw report. These are unmapped VA intervals; no bytes may be fabricated for them and no absence conclusion may be based on them.
+- Core file size exceeds summed segment file-backed sizes by 1,130,496 bytes. This difference is not explained by this CP1 report; do not assume which non-segment/header/padding bytes account for it. It is not by itself a VA reader failure.
+- Index uses bisection over sorted starts plus prefix-max-end disambiguation.
+
+### Control-read validation
+
+All four archived SPMapStatus object controls matched:
+- `0x7849BA590`: VTable `0x10C977FE8`, ClassPrivate `0x78B5A6C10`, ObjectFlags `0`, InternalIndex `372937`, first raw FName word `373074`.
+- `0x786B23850`: same VTable/ClassPrivate/flags/FName first word, InternalIndex `290643`.
+- `0x7692CD190`: same VTable/ClassPrivate/flags/FName first word, InternalIndex `291017`.
+- `0x788B10B50`: same VTable/ClassPrivate, ObjectFlags `0x31`, InternalIndex `45911`, first raw FName word `1711570`.
+
+Each control read returned exactly 40/40 bytes. All four matched the archived expected values and all four matched the previous linear-reader byte output. For each ClassPrivate and VTable pointer, the 8-byte target read resolved to file-backed data.
+
+Counters:
+- Read requests: 13.
+- Successful reads: 13.
+- Failed reads: 0.
+- Bytes returned: 240.
+- Control objects: 4/4 matching.
+
+Special tests:
+- `0xFFFFFFFFFFFFFFFF` classified `UNMAPPED`.
+- No unambiguous vmsize-only tail existed to test `NOT_FILE_BACKED`; report records `NO_UNAMBIGUOUS_FILELESS_TAIL_AVAILABLE`. This is not a failure because all parsed segments have `filesize == vmsize`.
+- A 16-byte read crossing the adjacent boundary between segment 0 and segment 1 succeeded (`0x10BA4FFF8`, 16/16 bytes).
+- Special tests: PASS.
+
+### Interpretation / what CP1 proves and does not prove
+
+- **CP1 is COMPLETE for the observed core segment map and the validated control addresses.** The VA reader correctly resolves the four independent known UObject prefixes, agrees with the older linear reader for those samples, rejects the max invalid VA, crosses a tested adjacent-segment boundary, and reports zero ambiguous overlaps.
+- The 529 VA gaps are expected holes/unrepresented intervals in the captured address map; they remain hard unreadable boundaries. The report does not imply zero-filled pages.
+- Since all file-backed segment ranges are also the full vmsize ranges, this file has no segment tails that are virtually described but omitted from segment file contents. However, the 529 inter-range VA gaps remain.
+- The report does not validate any FNamePool layout, any GObjects/GUObjectArray structure, or any FName decoding. Four matching object prefixes validate the address reader, not the entire UObject layout.
+- No new core capture, process attachment, live-memory read, game write, IDA modification, or FNamePool decoding occurred.
+- Next: CP1 source may be treated as the reusable validated address-space layer. Proceed to CP2 by investigating the FNamePool candidate and its global/allocator layout using this reader. Keep mapping errors explicit and do not infer missing data across the 529 gaps.
+
+### State after run
+
+- Source: `archive/source/tools/core_sdk_explorer/core_address_space_probe.py`, blob `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`; successfully compiled and executed by user.
+- Raw report is at the canonical path above after the GitHub move.
+- Current CP1 status: **COMPLETE**.
+- CP2 status: NOT STARTED.
