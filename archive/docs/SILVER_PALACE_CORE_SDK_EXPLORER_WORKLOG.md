@@ -1586,3 +1586,113 @@ All offsets below are absolute offsets from the UObject address and remain evide
 - Intended terminal workflow: verify existing core size and committed gzip SHA/count inputs, download all dependencies from the same immutable commit, run py_compile and self-test, run both probes, then commit the three reports to canonical `archive/reports/probes/` and push to `main`; verify report readback, exact root entries, unchanged `j.txt`, and complete non-truncated repository tree.
 - The runner source has been read back from GitHub. User-side py_compile/self-test and actual execution are **NOT YET RUN**. Do not mark the build scan or Reflection validation complete before the user-run reports are committed and inspected.
 - Exact immutable revision to download for runner and dependencies: `9e85195d2b2014f38e01af44f52fc999401be872`.
+
+
+## CP12 — Reflection relationships validated; UE minor version still unresolved (2026-12-20)
+
+### User-run combined execution and archived evidence
+
+- User downloaded four source files from immutable commit `9e85195d2b2014f38e01af44f52fc999401be872`: CP1 reader, corrected CP3 array discovery helper, CP10 relationship validator, and CP11 combined runner.
+- `python3 -m py_compile` completed successfully for all four sources.
+- Combined self-tests passed:
+  - `SELF_TEST=PASS`
+  - pointer normalization and USTRUCT category classification;
+  - SuperStruct root-chain and cycle-detection helpers;
+  - ASCII and UTF-16LE engine-marker extraction;
+  - `COMBINED_SELF_TEST=PASS`.
+- Both runtime probes completed with status `COMPLETE` against the existing `/Users/denisrazuvaev/sp.multikey.core` (11,733,532,672 bytes), the 1.0.0.31 snapshot. No new core capture was made.
+- User push succeeded. Initial result commit: `959e2db34f124b90f21033563c4bb38182711825`.
+- Three full probe outputs, separately archived and read back:
+  - Build marker: `archive/reports/probes/SilverPalace_Unreal_Build_String_Probe_20261220_114516_66880.txt`; Git blob `8de9d05c3598e78cab1aa44beb8e2b3002d6fd76`; reported SHA-256 `d6d30ced232c2dc7b5614291b8d193cb6983afd4667e38030d6e4fe9237a7406`.
+  - Reflection validation: `archive/reports/probes/SilverPalace_UObject_Reflection_Relationship_Validation_20261220_114516_66880.txt`; Git blob `7b3e9aaeca4acc9aca0c09b2b916b7590a857793`; user-reported SHA-256 `9f87ab75f6f5e96fd35ee10c41719f94ddc54bb253ee6bbad6c6b3234f2a4b9a`.
+  - Combined summary: `archive/reports/probes/SilverPalace_CoreSDK_Combined_Run_20261220_114516_66880.txt`; Git blob `21d02a938e427f296b6b6cf42924fc021981fd54`; SHA-256 `d6f0653c2121f42cb636ffb4ab95f4c3e8210b4f5739e9ad25efaa8a553796b6`.
+- User-pasted terminal excerpt/receipt is preserved separately at `archive/reports/probes/SilverPalace_CoreSDK_Combined_Run_Terminal_20261220_114516_66880.txt`. It is explicitly labelled as a normalized transcription of the pasted excerpt, not a byte-identical complete terminal scrollback. Its readback Git blob after labelling is `172970001946142dbca33251e3041960bfd212d2`.
+- Initial raw report commit was followed by the transcript receipt commit and this worklog update. The latest main/tree/root/j.txt checks are to be performed after this append.
+- Terminal verification reported:
+  - `REPORTS_READBACK=VERIFIED`;
+  - `TREE_TRUNCATED=NO`, 265 entries at the time of the user push;
+  - root exactly `archive/` and `j.txt`;
+  - `j.txt` SHA remained `2539ded92b4f009a6e123df2ecd36fa98def0aa7`;
+  - local repository clean after push.
+- The terminal session had a trailing `shell_session_save: parameter not set` message only after the successful `COMPLETED` block; it does not invalidate the successful Git push/readback.
+
+### UE version scan — bounded negative, not exact version
+
+- Embedded main ARM64 image uniquely found: file offset `0x114000`, runtime header `0x1004D0000`, preferred text base `0x100000000`, slide `0x4D0000`.
+- Parsed core has 9,736 segments; file-backed overlap count 0.
+- Search scope was all available file-backed bytes of embedded main image `__TEXT`, `__DATA_CONST`, and `__DATA`:
+  - candidate file-backed bytes = scanned bytes = `219,152,384`;
+  - `ScanTruncated=0`;
+  - ASCII and UTF-16LE searches for `++UE5+Release-`, `++UE4+Release-`, `FEngineVersion`, branch and changelist markers.
+- 16 matching occurrences were generic `Changelist` symbols/messages; no UE release marker or `FEngineVersion` symbol was found.
+- Status: `ENGINE_VERSION_STATUS=NOT_FOUND_IN_SCANNED_MAIN_IMAGE_SPANS`. **Exact UE minor version / changelist / branch remains unresolved.** This does not prove that the marker is absent from the whole 11.7-GB core, other embedded images/modules, or numeric runtime `FEngineVersion` fields.
+- A string-context hex fragment contains a build path under `/Users/happyelements/UE5/Builds/LSJ-0102001009...`, consistent with a UE5 build environment but not an exact engine release number. Do not infer UE 5.x minor version or game build number from this path.
+- Public studio material identifies UE5, but exact minor version remains unconfirmed. Keep direct build-specific raw bytes as the source of truth; version lookup is useful context, not a prerequisite for examining FField.
+
+### Reflection relationship results — strong structural validation
+
+- CP10 revalidated the existing core and the previously committed dataset:
+  - JSONL records: 379,591;
+  - unique UObject addresses: 375,561;
+  - NULL items: 4,030;
+  - malformed rows: 0;
+  - dataset size/hash exactly matched the committed registry gzip.
+- Independently validated selected object groups, every header and FUObjectItem reciprocal pointer:
+  - UCLASS 8,576 selected / 8,576 verified;
+  - USCRIPTSTRUCT 8,956 / 8,956;
+  - UFUNCTION 23,141 / 23,141.
+  - Total 40,673 objects. There were no raw-header, InternalIndex, ClassPrivate, read failures, or item-pointer mismatch counters.
+- Reflection probe read counters: 121,982 requests, 121,982 successes, zero failures, 6,594,872 bytes. Existing core opened read-only; `CoreModified=NO`, `NewCoreCapture=NO`, `ProcessAttached=NO`, `LiveMemoryRead=NO`, `GameMemoryWritten=NO`, `IDAChanged=NO`; elapsed 15.378 seconds.
+
+#### +0x40 — SuperStruct
+
+- UCLASS: 8,546 same-category UObject targets; 20 NULL; 10 non-registry targets; zero cross-category. The recorded graph has 8,546 edges, zero detected cycles, max depth 10. The count of 30 graph roots includes both NULL and non-registry targets, so it must not be interpreted as 30 semantically valid root classes.
+- USCRIPTSTRUCT: 3,499 same-category targets; 5,457 NULL; no non-registry/cross-category targets; zero cycles; max depth 7.
+- UFUNCTION: 524 same-category targets; 22,617 NULL; no non-registry/cross-category targets; zero cycles; max depth 4. Examples include same-named Construct/OnBeginGame/OnGameShutdown/Destruct/PreConstruct function relationships.
+- Cross-category consistency, meaningful inheritance examples (Actor → Object; HUD → Actor; Plane → Vector; SoftClassPath → SoftObjectPath), and acyclic graphs strongly validate the common `UStruct::SuperStruct` semantics at `+0x40` for these sample categories. Keep 10 UClass non-registry targets explicitly unresolved; do not reinterpret them as valid edges.
+
+#### +0x48 — UClass child-list head candidate
+
+- 2,266 pointers resolve to UFunction objects whose Outer exactly equals the source UClass.
+- 6,308 are NULL; 2 are not in the UObject registry; no function-child owner mismatch was reported.
+- Examples: Object → ExecuteUbergraph; Actor → WasRecentlyRendered; HUD → ShowHUD; SharedImageConstRefBlueprintFns → IsValid.
+- This is strong evidence for the UClass `Children` / UField-list head at `+0x48`. It does not by itself enumerate the complete linked list or prove that every possible first child is a UFunction.
+
+#### +0x28 — UFunction Next candidate
+
+- 20,213 non-null targets share the source function's Outer; 11 targets have a different Outer; 2,917 are NULL.
+- The same-Outer count and sequential examples across functions strongly support UField `Next` at `+0x28`. Preserve the 11 anomalous owner relationships for follow-up; do not silently discard them.
+
+#### +0xE0 — ClassWithin candidate
+
+- 8,560 targets resolve into the UObject registry; 8,235 of those are named `Object`; 14 are NULL; 2 are non-registry targets.
+- Strong `ClassWithin` candidate, but the remaining 325 registry targets have not yet been classified. Next diagnostic should report the complete target-name/class histogram and examples before final promotion.
+
+#### +0x110 — ClassDefaultObject candidate; one validator metric is invalid
+
+- 8,556 targets resolve into the UObject registry; 8,535 targets have `ClassPrivate == source UClass`; 8,546 object names begin with `Default__`; 16 are NULL; 4 are not in the registry.
+- This strongly supports `ClassDefaultObject` at `+0x110`, but 21 target objects fail the ClassPrivate match and 10 fail the name-prefix match; inspect exceptions before declaring every row valid.
+- **Important validator bug in CP10:** it defined `cdo_outer_match` as `cdo.outer_va == source_class.va`. This compares the CDO Outer to the class object address, not the class's own Outer. The report's `CDO OUTER_MATCH=0` is therefore an invalid test and is not evidence against the CDO candidate. The correct comparison to test is `cdo.outer_va == source_class.outer_va` (plus confirming the Outer resolves to the expected package/owner), not equality to the class VA. Correct this in the next targeted validator; do not rerun or overwrite the archived CP10 evidence.
+
+#### +0x30 — leading FField/FProperty chain candidate
+
+- UCLASS: 8,548 file-backed target pointers, 16 NULL, 12 unmapped. Of their target first qwords, 8,546 share `0x78CE62840` (file-backed), one is `0x10BAF90F0`, and one unusual unmapped value is `0x42002000730049`.
+- USCRIPTSTRUCT: 8,950 file-backed targets, 6 NULL. Their first-qword signatures are distributed among many file-backed addresses (top counts 756, 259, 240, 161, 159, etc.).
+- UFUNCTION: 23,136 file-backed targets, 5 NULL. Their first-qword signatures likewise point to many distinct file-backed addresses (top counts 127, 36, 35, 34, 33, etc.).
+- This pattern is consistent with a non-UObject metadata/property chain and is the best lead for the next SDK stage. It is **not yet enough to label the target FField/FProperty**: CP10 read only the first 0x20 bytes and recorded the first qword, not the full field header, owner variant, next pointer, FName, or property-specific payload.
+- Preserve `+0x30` as `HYP_ChildProperties / HYP_FFieldListHead` until a follow-up validates the candidate node layout, owner semantics, next chain, names, flags and type-class descriptors against multiple real UClass, UScriptStruct and UFunction owners.
+
+### Current state / next concrete step
+
+- First planned Reflection relationships stage is **substantially validated** for `SuperStruct`, UClass child head and UFunction Next. The two unresolved validator areas are CDO Outer comparison and the distribution/anomalies for ClassWithin/Next.
+- The main SDK goal is unchanged. Do not switch to HUD/map work and do not create a new core dump yet.
+- Next: a focused CP13 FField/ChildProperties candidate probe using the existing core + committed UObject JSONL gzip. Reuse the validated core reader and the now-validated UObject Registry; do not re-export names or registry.
+- CP13 should:
+  1. Validate `+0x30` heads from UClass, UScriptStruct and UFunction with bounded raw windows (at least 0x40, if file-backed and safe).
+  2. Record all qwords, relevant uint32s, raw 8-byte FName area, and candidate pointer statuses, without presupposing offsets.
+  3. Test candidate FFieldClass pointer, Owner/FFieldVariant, Next, FName and flags using repeated real nodes; verify owner semantics against the source class/function/struct and detect cycles.
+  4. Resolve FFieldClass/Property class names only when the pointed-to object layout is independently validated; use known FName mapping as a testable hypothesis and keep raw words alongside decoded names.
+  5. Compare first nodes with expected ownership and package relationships; separate inherited/child-property fields from parameter fields if evidence permits.
+  6. Include corrected CDO Outer test (`cdo.outer_va == source_class.outer_va`) and full ClassWithin target-name histogram as supplemental checks, not as the main objective.
+  7. Emit explicit COMPLETE/PARTIAL/FAILED and no-core-write/no-capture/no-attach/no-live-read/no-IDA-change invariants.
+- Do not use vanilla UE offsets as facts. Direct core observations remain the authority. Exact UE minor release scan is unresolved and should not block CP13.
