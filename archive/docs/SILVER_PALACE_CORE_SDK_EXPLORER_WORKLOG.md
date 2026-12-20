@@ -952,3 +952,72 @@ Do not rename the candidate data item or any of the six functions until their fu
 - The new probe focuses on the address anchor and the +0x68 word to determine whether the candidate is embedded in a larger owner object and what the extension/capacity code does.
 - Even if `0x10D535EB8` is confirmed as the first member of an `FUObjectArray`-shaped object, do not claim the global C++ symbol name `GUObjectArray` until the storage/reference context proves it.
 - Current status: **PREPARED / READBACK COMPLETE / NOT SYNTAX-CHECKED IN THIS ENVIRONMENT / NOT RUN IN IDA**.
+
+
+## CP3 — owner/accessor follow-up IDA report: anchor and +0x68 field traced (2026-12-20)
+
+### User report preserved and IDB state
+
+- User uploaded `SilverPalace_GUObjectArray_Owner_And_Accessor_Followup_IDA_Probe.txt` at repository root. The full 188,310-byte report was moved unchanged to `archive/reports/probes/SilverPalace_GUObjectArray_Owner_And_Accessor_Followup_IDA_Probe_20261220.txt`; readback matched the uploaded content exactly. Git blob SHA: `6d5ac44882429d4de5146aab25bfecffdc775014`.
+- The temporary root upload was removed after the exact comparison. IDA confirmed image base `0x100000000`.
+- Data candidates are all in `__common` [`0x10D4B5A00..0x10D5DEC88`] and unloaded in the static database (displayed bytes are FF). This is an IDB storage/loading property, not contradictory runtime core data.
+- The report confirms no database modifications: `IDB_MODIFIED=NO`, no renames/comments/patches/type changes, no process attach/live-memory read.
+
+### Address anchor versus data object — important distinction
+
+- `0x10D535EA8` is used by ARM64 `ADRL` instructions as an address anchor. It is IDA's generic data label `dword_10D535EA8`; it should not be automatically treated as the beginning of the chunked array or the enclosing C++ object.
+- The actual runtime-backed Objects pointer field already validated against the core is at `0x10D535EB8` (anchor +0x10), generic IDA name `qword_10D535EB8`.
+- Other fields in the chunk-array candidate remain at:
+  - Objects pointer +0x00 relative to `0x10D535EB8` = `0x10D535EB8`.
+  - PreAllocatedObjects +0x08 = `0x10D535EC0`.
+  - MaxElements +0x10 = `0x10D535EC8`.
+  - NumElements +0x14 = `0x10D535ECC`.
+  - MaxChunks +0x18 = `0x10D535ED0`.
+  - NumChunks +0x1C = `0x10D535ED4`.
+- The `+0x68` word under investigation is at `0x10D535F20`, measured relative to the Objects/chunk-array field address `0x10D535EB8`. Its semantic membership in an enclosing `FUObjectArray` remains unconfirmed.
+
+### Exact xref counts
+
+The follow-up report's complete xref counts:
+
+| Address | Role under investigation | Xrefs |
+|---|---|---:|
+| `0x10D535EA8` | ADRL anchor | 1,119 |
+| `0x10D535EB8` | Objects pointer | 1,151 |
+| `0x10D535EC0` | PreAllocatedObjects | 0 |
+| `0x10D535EC8` | MaxElements | 3 |
+| `0x10D535ECC` | NumElements | 1,014 |
+| `0x10D535ED0` | MaxChunks | 0 |
+| `0x10D535ED4` | NumChunks | 0 |
+| `0x10D535F20` | adjacent +0x68 word | 6 |
+| `0x10D535F24` | following word | 0 |
+
+- The ADRL anchor xref listing printed 256 detailed entries; the reported count was 1,119.
+- The six +0x68 reads originate from five functions:
+  - `sub_1012E07AC` at `0x1012E086C`
+  - `sub_10131D5D8` at `0x10131D634`
+  - `sub_10132D628` at `0x10132D688`
+  - `sub_10132D704` at `0x10132D728` and `0x10132D794`
+  - `sub_106C6D50C` at `0x106C6D544`
+- The queried +0x68 address is read by all six reported references; no store was shown by this xref query. This does not prove that no writes exist through aliases or other instructions.
+
+### What the selected function bodies actually show
+
+- `sub_1011F8D50`, `sub_1011F9458`, and `sub_1011F9664` repeatedly obtain an object index from an object at +0x0C, split high/low 16 bits, load the chunk pointer, multiply the local index by 0x18, and access the 32-bit item word at +0x08. Several paths test bit 21 and atomically OR `0x200000` with `LDAXR`/`STLXR`. This directly corroborates the 0x18-byte item and shows that +0x08 is an actively manipulated bitfield/flag-like word; its precise enum/member semantics remain unresolved.
+- `sub_1011FB25C` also locates items through the same arithmetic and tests multiple bits in the word at item +0x08 (including bits 4, 18, 19, 20, 22 and 25 on different paths). This further supports a flag/bitfield interpretation of item +0x08.
+- `sub_10132D628` and `sub_10132D704` read MaxElements and NumElements together, load `0x10D535F20`, calculate `MaxElements - NumElements + valueAtPlus68`, and compare the result against `0x10000`. The two routines then call helper functions, update a separate dynamic pointer list, and in the first function locate an object's item by InternalIndex before calling `sub_1012DD214` with `0x40000000`. The exact high-level purpose of these routines is not yet proven.
+- The full function dumps show no existing IDA comments for the six selected routines.
+
+### Direction check
+
+- This result does **not** indicate a detour. The new IDA instructions independently reproduce the already core-validated chunk/index/stride formula, and the many exact xrefs show that this structure is central to object lookup/range handling in the binary.
+- It is reasonable to continue the SDK Explorer workstream: the object registry layout is no longer a speculative candidate. The project is now progressing from validating object storage into identifying the enclosing owner and reflection metadata structures.
+- Keep the object storage field at `0x10D535EB8` distinct from the ADRL address anchor at `0x10D535EA8`. Do not rename the anchor or the Objects pointer as `GUObjectArray` without identifying the actual owning/global symbol.
+- The +0x68 word remains unresolved. It may be state associated with array capacity/extension, but no semantic label has been proved. Its other two reader functions (`sub_1012E07AC`, `sub_10131D5D8`) and `sub_106C6D50C` were not part of the six full function dumps.
+
+### Next concrete step
+
+- Do a focused read-only follow-up on `sub_1012E07AC`, `sub_10131D5D8`, and `sub_106C6D50C`, plus callers/callees of `sub_10132D628` and `sub_10132D704`, to establish the +0x68 word's purpose and whether it belongs to a containing object.
+- Separately inspect the core's runtime bytes at `0x10DA05F20` (same runtime address as preferred `0x10D535F20` with slide `0x4D0000`) using the validated read-only CP1 reader, and compare the observed value with its use in the capacity arithmetic.
+- Only after these checks decide whether the static storage is the entire `GUObjectArray`, an `FUObjectArray` member, or another global object containing the chunked array.
+- No IDA renames/comments are applied yet.
