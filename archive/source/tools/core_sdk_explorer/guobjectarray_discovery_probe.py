@@ -232,6 +232,7 @@ def validate_control_objects(space):
     valid = []
     REPORT.append("")
     REPORT.append("CONTROL UObject SAMPLES")
+    REPORT.append("FieldOffsets: VTable=0x00 ObjectFlags=0x08 InternalIndex=0x0C ClassPrivate=0x10 FName=0x18 Outer=0x20")
     for label, address, expected_index in CONTROL_OBJECTS:
         raw, result = read_exact(space, address, 0x28)
         if raw is None:
@@ -241,9 +242,9 @@ def validate_control_objects(space):
             )
             continue
         vtable = struct.unpack_from("<Q", raw, 0x00)[0]
-        class_private = struct.unpack_from("<Q", raw, 0x08)[0]
-        object_flags = struct.unpack_from("<I", raw, 0x10)[0]
-        internal_index = struct.unpack_from("<i", raw, 0x14)[0]
+        object_flags = struct.unpack_from("<I", raw, 0x08)[0]
+        internal_index = struct.unpack_from("<i", raw, 0x0C)[0]
+        class_private = struct.unpack_from("<Q", raw, 0x10)[0]
         fname_word0 = struct.unpack_from("<I", raw, 0x18)[0]
         fname_word1_raw = struct.unpack_from("<I", raw, 0x1C)[0]
         outer = struct.unpack_from("<Q", raw, 0x20)[0]
