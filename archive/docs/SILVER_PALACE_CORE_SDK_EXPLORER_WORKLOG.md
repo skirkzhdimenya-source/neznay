@@ -2721,3 +2721,49 @@ The `+0x38` analysis is only raw-bit correlation between linked and null fields.
 - Download the exact immutable source, verify Git blob `a736255c2b2dc34966e363e15c31b0c33515179b`, run `python3 -m py_compile` as a syntax-only check, then execute that exact local file in the existing IDA database via **File → Script file…**. Do not run it as a normal Python program; it imports IDA modules.
 - Review `Info.plist` version/build first. CP23's report did not record bundle version, Mach-O UUID or binary hash, so the exact version of its IDA input is unknown. Do not call it a proven 1.0.0.31 IDA/core pairing until the bundle metadata confirms it.
 - Then review strings/xrefs and pseudocode to identify genuine Unreal Reflection functions. Continue to treat CP23's offset pairs as untrusted triage only; inspect real object-base data flow, loops and callers/callees before any semantic naming.
+
+## CP24 user run results — UE Reflection anchors found; targeted follow-up needed (2026-12-20)
+
+### Preserved user report and execution identity
+
+- User uploaded `SilverPalace_Reflection_Anchors_IDA_20261220_163016.txt` (10,245 lines, 564,429 chars as fetched; Git blob `a433e9d35dae89ae09f765778c11ea6999a7e52b`). It was initially at repository root; copied to `archive/reports/ida/SilverPalace_Reflection_Anchors_IDA_20261220_163016.txt`, fetched back and compared exactly with the root source, then the root copy was deleted. No terminal transcript was uploaded or inferred.
+- Input image base: `0x100000000`; input path is the PlayCover `SilverPalaceClient` executable; input file size 223,521,760 bytes.
+- Adjacent `Info.plist`: `CFBundleIdentifier=com.elementagames.silverpalace.apple`, `CFBundleName=Silver Palace`, `CFBundleShortVersionString=1001.0.1`, `CFBundleVersion=1`. This confirms the bundle metadata visible at CP24 time, but the IDA input binary hash/Mach-O UUID were not captured, and these fields alone do not prove which internal game build corresponds to the existing 1.0.0.31 core. Keep the IDA-image/core version pairing unconfirmed.
+- `STRING_ENUM_STATUS=COMPLETE`; 170 string anchors; 53 functions directly referenced by those string xrefs; 14 existing reflection-related IDA names; 77 functions selected for context; all 10 CP23 triage EAs were present. The scan did not mutate IDB.
+- Hex-Rays pseudocode was attempted only for the first 35/77 selected functions. Consequently, the existing `HYP_UStruct_FindFieldByName` was inspected in disassembly/call context only; it was not decompiled in CP24. This is a material coverage limitation, not evidence that pseudocode is unavailable.
+
+### Concrete Unreal Reflection anchors
+
+- String `FField::AddCppProperty` at `0x10A8E8998` has a single data xref at `0x10B62EC78`, with no containing function reported. It is an anchor for further data/vtable analysis, not a confirmed call site.
+- The following `FProperty` method-name strings are each referenced by a small function which reports `Pure virtual not implemented (%s)` in `Runtime/CoreUObject/Public/UObject/UnrealType.h`. Decompiler lines and method labels agree:
+  - `sub_1013843C8` → `FProperty::GetCPPType` (header line 263).
+  - `sub_10138441C` → `FProperty::GetCPPTypeForwardDeclaration` (line 266).
+  - `sub_101384470` → `FProperty::Identical` (line 394).
+  - `sub_1013844EC` → `FProperty::ExportText` (line 609).
+  - `sub_101384528` → `FProperty::ImportText` (line 610).
+  - `sub_101384588` → `FObjectPropertyBase::GetCPPTypeCustom` (line 2588).
+- These functions are supported as pure-virtual diagnostic stubs associated with those names; they are not the concrete implementations of the methods and contain no FProperty member-offset evidence.
+- `sub_10139C710` references `FArrayProperty` and tail-branches to `sub_1012D6800`, passing registration metadata at `v0+184`, `v0+120`, flags `0x200000` / `0x208001`, and callback `sub_10137B0E8`.
+- `sub_10139C768` references `FObjectPropertyBase` and tail-branches to the same `sub_1012D6800`, passing metadata at `v0+232`, `v0+104`, flags `0x4000000` / `0x4008001`, and callback `sub_101382050`.
+- `sub_10132AE30` references `FFieldPathProperty` and tail-branches to `sub_1012D9708`, with metadata at `v1+544`, flags `0x10000000000000` / `0x10000000008001`, and callback `sub_1012DB9E4`.
+- `InitFunc_515` registers numerous legacy `/Script/CoreUObject` `U*Property` classes (including UObjectPropertyBase, UBoolProperty, UByteProperty, UClassProperty, UMapProperty, UStructProperty, UUInt16Property, UUInt32Property, UUInt64Property, UWeakObjectProperty and other legacy classes) through `sub_10140D308`. Treat this as a legacy compiled-in registration table, not proof that the FField/FProperty owner-head candidate offsets correspond to these UProperty members.
+
+### Existing `HYP_UStruct_FindFieldByName` use-site evidence
+
+- `HYP_UStruct_FindFieldByName` at `0x1036244BC..0x1036246A4` has five direct callers: `sub_103624234`, `sub_103CE544C`, `sub_103CE5744`, `sub_103CE5838`, and `sub_1047B04C4`; it calls `sub_1036795AC` and contains an indirect call via `BLR X9`.
+- Disassembly contains repeated loads `LDR X0, [X10,#0x50]` at `0x10362457C` and `0x1036245B4`, as well as `LDR X0, [X0,#0x18]` at `0x1036245BC` while following the candidate field pointer. In the context of the existing `HYP_UStruct_FindFieldByName` hypothesis and the previously validated FField header, this is direct support for the known `UStruct.ChildProperties` head at `+0x50` and `FField.Next` at `+0x18` in this lookup path.
+- This does NOT establish any of the additional owner heads at +0x70/+0x78/+0x80/+0x88 or FProperty link slots +0x48/+0x50/+0x58/+0x60. Keep the function's `HYP_` prefix until the complete body and call chain are decompiled/reviewed; do not promote candidate member names.
+
+### Exclusions / limitations
+
+- Broad `ffield` string matching catches unrelated names such as `DepthOfField`; such matches must not be treated as Reflection anchors without exact context.
+- Several FProperty method strings point to pure-virtual stubs; the presence of the string alone does not locate a concrete implementation or identify property-layout offsets.
+- CP24 did not resolve the data-only xref cell for `FField::AddCppProperty`; the qword/table surrounding `0x10B62EC78` remains an explicit follow-up lead.
+- `FPropertyLayoutValidated=NO` remains mandatory; no IDA names, comments, types, structures or bytes were changed.
+
+### Next step
+
+- CP25 should be a narrow read-only IDA trace rooted at `HYP_UStruct_FindFieldByName` (`0x1036244BC`), its five callers, callee `sub_1036795AC`, and the three registration thunks `sub_10139C710`, `sub_10139C768`, `sub_10132AE30` plus their target initializers. Explicitly decompile these regardless of selection score; emit full function disassembly and pseudocode.
+- Inspect the data neighborhood and incoming/outgoing xrefs around the `FField::AddCppProperty` string reference cell `0x10B62EC78`, bounded to its actual IDA segment. Determine whether it is part of a method-name/vtable/metadata table and trace any owning data structure to code without assuming the result.
+- Do not rerun CP23's broad displacement scan. Only interpret `+0x50` / `+0x18` within the confirmed lookup path; other candidate offsets require separate direct object-base and loop evidence.
+- Keep current IDA input version distinct from core dataset version 1.0.0.31 until an exact executable hash/build identity is captured and compared.
