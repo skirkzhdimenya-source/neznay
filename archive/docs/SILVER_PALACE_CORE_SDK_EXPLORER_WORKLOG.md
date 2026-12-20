@@ -2634,3 +2634,55 @@ The `+0x38` analysis is only raw-bit correlation between linked and null fields.
 - Review whether the code actually loads owner heads and walks FField link chains, whether pointers alias, and whether the same address participates in multiple semantic lists. Only after the native use and caller/callee context agree may a supported hypothesis be promoted or an incremental IDA rename be considered.
 - If the output is incomplete or a particular offset is missed because it uses register-index addressing, use a narrow follow-up trace around a specific identified function; do not start another broad core scan.
 - Keep results scoped to the existing core build 1.0.0.31. Do not assume the same offsets or code paths are valid for app build 1.0.0.33.
+
+
+## CP23 user run results — static IDA offset scan complete, native semantics unresolved (2026-12-20)
+
+### Preserved user report
+
+- User uploaded the IDA report as `SilverPalace_FProperty_Native_Use_IDA_20261220_160412.txt`.
+- The initial upload was at repository root, which violates the strict root-layout rule. Before deleting that misplaced copy, the report was copied to the canonical path `archive/reports/ida/SilverPalace_FProperty_Native_Use_IDA_20261220_160412.txt`; target and original Git blob SHA matched exactly (`fa0268e45c1e72a24fcbeb0b19c6846245f373e0`), and the fetched contents were identical (163,849 bytes/characters). Only after this exact readback was the root copy deleted.
+- Repository root was then verified as exactly `archive/` and `j.txt`; recursive tree `truncated=false`, 301 entries. `j.txt` remains blob `373cef88ca2876c342b2a778cafdeff4b2d68986`.
+- This is the raw IDA report. No separate terminal transcript was uploaded or inferred.
+
+### Execution identity and counts
+
+- Report confirms `ExpectedImageBase=ActualImageBase=0x100000000` and input file is the PlayCover `SilverPalaceClient` executable.
+- `FunctionsEnumerated=1,040,837`; `InstructionsDecoded=40,178,172`; `FunctionScanErrors=0`; `FunctionsWithCandidateOffsetReferences=208,124`.
+- Candidate offset read/write totals (functions count in parentheses):
+  - Owner +0x50: 170,187 reads / 133,186 writes (129,945 functions).
+  - Owner +0x70: 83,509 / 67,775 (64,230).
+  - Owner +0x78: 33,318 / 28,995 (30,556).
+  - Owner +0x80: 64,491 / 54,932 (52,424).
+  - Owner +0x88: 59,381 / 52,363 (39,486).
+  - FField +0x48: 99,509 / 64,630 (72,792).
+  - FField +0x50: 170,187 / 133,186 (129,945); expected same count as owner +0x50 because the same displacement is deliberately included in both role groups.
+  - FField +0x58: 51,883 / 40,105 (45,359).
+  - FField +0x60: 125,878 / 89,949 (90,083).
+- The simple same-register-within-16-instructions heuristic reported 2,347 owner-to-link windows. All 20 owner-offset × link-offset matrix cells had nonzero counts, not a clean one-to-one mapping:
+  - owner +0x50 → links +0x48/+0x50/+0x58/+0x60: 201/270/218/211 windows.
+  - owner +0x70 → links +0x48/+0x50/+0x58/+0x60: 189/85/67/124.
+  - owner +0x78 → links +0x48/+0x50/+0x58/+0x60: 98/114/83/88.
+  - owner +0x80 → links +0x48/+0x50/+0x58/+0x60: 104/51/82/83.
+  - owner +0x88 → links +0x48/+0x50/+0x58/+0x60: 49/48/86/96.
+- The report retained only the first 80 pair examples and the first 80 self-based link-load examples; the related-name list contains 3,112 matches but only prints the first 120, truncated in ascending address order.
+
+### Critical interpretation — not native-use proof
+
+- The register-pair heuristic does not track intervening register clobbers, control-flow paths, object provenance/type, pointer width/extension or whether the loaded value is actually used as the next object's base. The presence of the same architectural register number within 16 instructions is insufficient to establish pointer flow.
+- Concrete false-positive examples are visible in the report:
+  - In `sub_1000FEB40`, a byte read `LDRB W8, [X10,#0x50]` is paired with a later `LDR X8, [X8,#0x48]`; the first load is a byte field, not evidence that an owner-head pointer was loaded.
+  - `sub_1006D782C` is named `_plcrash_async_thread_state_get_reg`; its consecutive +0x48/+0x50/+0x58/+0x60 loads are switch/jump-table cases, not FProperty link traversal.
+  - The report also includes `-[PLCrashReport initWithData:error:]` and other third-party/Swift runtime code touching the same generic offsets.
+- Candidate offsets are common object/member displacements across a very large binary. Raw occurrence totals, same-register pairs and self-based loads cannot distinguish Unreal FField objects from unrelated C++/Objective-C/Swift structures.
+- The first retained pair samples are ordered by function EA and dominated by low-address framework/runtime functions; the capped sample set is therefore not a representative sample of the high-scoring candidate functions.
+- The related-name filter uses broad substrings such as `link` and `field`, so its 3,112 matches are not a validated list of Unreal Reflection functions; the printed first 120 are mostly unrelated SDK/framework symbols.
+- Therefore CP23 completed as a broad **offset census**, but did not identify trustworthy native FProperty use sites or confirm any owner/link semantics. No offset-to-member names are promoted; no function names/comments/types/bytes were changed in IDA. Keep `FPropertyLayoutValidated=NO`.
+
+### Next step
+
+- Do not repeat the broad scan and do not treat CP23's 2,347 register windows as semantic links.
+- Prepare a narrow read-only IDA trace that anchors itself in UE Reflection context first: existing UE/Reflection IDA names, strings/xrefs mentioning `FProperty`, `FField`, `UStruct`, `ChildProperties`, `PropertyLink` and related property classes, plus known reflection accessors already present in the persistent IDB. For each rooted function, emit full local disassembly/decompiler context, direct callers/callees and the exact offset loads/stores; retain only sites where the same object base and actual loop/dataflow are established.
+- Use current IDB names and known function hypotheses; do not make up names or reapply the historical manifest. Keep any future rename operation a separate incremental delta after the function's behavior is actually confirmed.
+- The current CP23 broad candidate functions (e.g. `sub_108A6B280`, `sub_10849CE80`, `sub_10153FC50`, `sub_1058FA2AC`) are only triage leads; their bodies have not yet been reviewed and they must not be renamed or assumed to be Unreal functions.
+- Continue to keep all conclusions scoped to the existing 1.0.0.31 IDA image/core pairing. The IDA database scan itself does not validate whether the older 1.0.0.31 core data layout matches app 1.0.0.33.
