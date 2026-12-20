@@ -1,0 +1,107 @@
+SILVER PALACE FULL UObject REGISTRY EXPORT
+==========================================
+Every NumElements index is emitted once to gzip JSONL, including NULL and error rows.
+FName word 0 is treated as the validated entry ID; FName word 1 is preserved raw without interpretation.
+Object and class names are base FNameEntry strings only; no numeric suffix is synthesized.
+Outer is preserved as an address/status link for later hierarchy reconstruction.
+Mode: existing core only, read-only mmap; no process attach, live memory, game write or IDA operation.
+Core=/Users/denisrazuvaev/sp.multikey.core
+CoreBytes=11733532672
+MachFileType=4
+MachCPUType=0x100000C
+SegmentCount=9736
+EmbeddedMainImageMatches=1
+EmbeddedImageRuntimeHeader=0x1004D0000
+EmbeddedImagePreferredText=0x100000000
+ComputedSlide=0x4D0000
+RuntimeArrayAddress=0x10DA05EB8
+ARRAY_HEADER=0x78B3777B0,0x0,0x100000,0x5CAC7,0x10,0x6
+OBJECT_CHUNK index=0 pointer=0x790400020 status=FILE_BACKED
+OBJECT_CHUNK index=1 pointer=0x793C44020 status=FILE_BACKED
+OBJECT_CHUNK index=2 pointer=0x7ACA40020 status=FILE_BACKED
+OBJECT_CHUNK index=3 pointer=0x79B95C020 status=FILE_BACKED
+OBJECT_CHUNK index=4 pointer=0x7AEDA8020 status=FILE_BACKED
+OBJECT_CHUNK index=5 pointer=0x7C961C020 status=FILE_BACKED
+OBJECT_CHUNK index=6 pointer=0x0 status=NULL
+OBJECT_CHUNK index=7 pointer=0x0 status=NULL
+OBJECT_CHUNK index=8 pointer=0x0 status=NULL
+OBJECT_CHUNK index=9 pointer=0x0 status=NULL
+OBJECT_CHUNK index=10 pointer=0x0 status=NULL
+OBJECT_CHUNK index=11 pointer=0x0 status=NULL
+OBJECT_CHUNK index=12 pointer=0x0 status=NULL
+OBJECT_CHUNK index=13 pointer=0x0 status=NULL
+OBJECT_CHUNK index=14 pointer=0x0 status=NULL
+OBJECT_CHUNK index=15 pointer=0x0 status=NULL
+NameRegistryVA=0x10D6BDE00
+AllocatorVA=0x10D6BDEC0
+CurrentBlock=174
+CurrentByteCursor=0x9348
+NameBlocksInitialized=175 unique=1
+NameBlockLookaheadNonzero=0 values=[]
+
+KNOWN FNAME ENTRY CROSS-CHECKS
+KNOWN_NAME id=373074 expected='SPMapStatus' actual='SPMapStatus' status=OK match=1
+KNOWN_NAME id=1711570 expected='Default__SPMapStatus' actual='Default__SPMapStatus' status=OK match=1
+KnownFNameChecks=2/2
+DatasetPartialPath=/tmp/SilverPalace_UObject_Registry_20261220.jsonl.gz.partial
+DatasetFinalPath=/tmp/SilverPalace_UObject_Registry_20261220.jsonl.gz
+NumElementsToExport=379591
+ChunkSize=65536
+ItemStride=0x18
+JSONLCompression=gzip level=1 mtime=0
+EveryRegistryIndexEmitted=YES
+
+EXPORT SUMMARY
+RecordsWritten=379591
+ExpectedRecords=379591
+RecordCountMatches=1
+DatasetJSONLReadbackRecords=379591
+DatasetJSONLReadback=PASS
+ErrorRows=0
+OKRows=375561
+NullItems=4030
+PartialRows=0
+InternalIndexMismatchRows=0
+ObjectPointerInvalidRows=0
+ObjectHeaderReadFailedRows=0
+ItemReadFailedRows=0
+RowExceptionCount=0
+ObjectNamesDecoded=375561
+ClassNamesDecoded=375561
+UniqueObjectNameEntryIds=125964
+UniqueClassNameEntryIds=8534
+ClassHeaderCacheEntries=8535
+FNameEntryCacheEntries=125964
+ControlObjectsVerified=4/4
+CompressedDatasetBytes=61276873
+DatasetSHA256=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
+
+ERROR_CODE_COUNTS
+
+PER_CHUNK_STATUS_COUNTS
+CHUNK index=0 OK=65536
+CHUNK index=1 NULL_ITEM=102 OK=65434
+CHUNK index=2 NULL_ITEM=1037 OK=64499
+CHUNK index=3 NULL_ITEM=2891 OK=62645
+CHUNK index=4 OK=65536
+CHUNK index=5 OK=51911
+
+READ STATISTICS
+ReadRequests=1024336
+ReadSuccesses=1024336
+ReadFailures=0
+BytesReturned=29802795
+CoreAccess=read-only
+CoreModified=NO
+NewCoreCapture=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
+Dataset=/tmp/SilverPalace_UObject_Registry_20261220.jsonl.gz
+DatasetExists=1
+DatasetBytes=61276873
+DatasetSHA256=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
+
+RUN_STATUS=COMPLETE
+ElapsedSeconds=17.686
