@@ -305,9 +305,12 @@ foreach (var target in targetFiles
                     var objectIdentity = isBigMapPointerPackage || isBigMapWidgetPackage
                         ? export.GetPathName()
                         : export.Name;
-                    var jsonPath = Path.Combine(outputRoot, SafeName(package.Name + "_" + objectIdentity) + ".json");
+                    var jsonFileName = isBigMapPointerPackage || isBigMapWidgetPackage
+                        ? BuildStableObjectJsonFileName(package.Name, export.Name, objectIdentity)
+                        : SafeName(package.Name + "_" + objectIdentity) + ".json";
+                    var jsonPath = Path.Combine(outputRoot, jsonFileName);
                     File.WriteAllText(jsonPath, JsonConvert.SerializeObject(export, Formatting.Indented), new UTF8Encoding(false));
-                    Add(report, "  OBJECT_JSON: " + jsonPath);
+                    Add(report, "  OBJECT_JSON: " + jsonPath + " | package=" + package.Name + " | object=" + objectIdentity);
                     objectJsonExports++;
                 }
                 catch (Exception exception)
@@ -496,6 +499,14 @@ static bool IsBigMapArrowReferenceTarget(string path) =>
     HasAssetPathSuffix(path, "UI/VX/VX_Demo/VX_BigMap/M_UIFX_BigMap_6.uasset") ||
     HasAssetPathSuffix(path, "UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.uasset") ||
     HasAssetPathSuffix(path, "UI/Common/UIBP_P/CommonSubModule/SubModule_BigMap_2K/UMG_BigMap.uasset");
+
+static string BuildStableObjectJsonFileName(string packageName, string exportName, string objectIdentity)
+{
+    var packageLeaf = packageName[(packageName.LastIndexOf('/') + 1)..];
+    var identityHash = Convert.ToHexString(
+        SHA256.HashData(Encoding.UTF8.GetBytes(packageName + "\n" + objectIdentity)))[..16];
+    return SafeName(packageLeaf + "_" + exportName) + "_" + identityHash + ".json";
+}
 
 static string SafeName(string value) =>
     Regex.Replace(value.Replace('/', '_').Replace('\\', '_'), @"[^A-Za-z0-9._-]+", "_");

@@ -3311,3 +3311,41 @@ Apply the crop transform only to the exact selected PNG (verify its SHA-256 at i
 - Rules reread: \`2bf0485c6621b366467ceae364cfc983cc10a20c\`.
 - Worklog reread: \`f9dd1f3ec4a1b8f2512cd6b0f7ddf6c8c6d39a34\`.
 - Root \`j.txt\` remains unchanged at blob \`2539ded92b4f009a6e123df2ecd36fa98def0aa7\`.
+
+
+## 108. Non-2K Pointer transform export failure traced to overlong JSON filenames — 2026-12-20
+
+### Raw user result preserved
+- The complete terminal output is archived verbatim at `archive/reports/probes/SilverPalace_Non2K_BigMap_Pointer_Transform_Section_PathTooLong_20261220.txt`.
+- The user's read-only check inspected the existing `bigmap_arrow_parent_instance_20261220` output directory and its existing `MapWidgetBlueprintExport_Report.txt`; no new game-data extraction was performed.
+- The output lists only transform-section JSON files from the separate 2K BigMap widget. The non-2K Pointer package has no matching section files in this output because its object JSON writes failed.
+
+### Confirmed cause
+- Exporter report lines 410 and 412 contain `OBJECT_JSON_ERROR: MovieScene2DTransformSection_0 | PathTooLongException` for the non-`_2K` `Map_Loop` tracks `MovieScene2DTransformTrack_0` and `MovieScene2DTransformTrack_1`, corresponding to object package indices `.44` and `.45` already referenced in §107.
+- The same failure affects additional long Pointer object paths, including animation easing objects. The export report reaches object serialization and then fails while writing a path whose single sanitized filename includes the package path and full UObject path.
+- The exporter’s old `SafeName()` sanitized characters only; it did not shorten filenames. The evidence therefore points to output-path construction, not a missing asset, AES/decryption failure, or absent MovieScene sections.
+- The `find` output did locate transform-section JSON files for `UMG_BigMap` 2K animation objects; those are not substitutes for the non-`_2K` Pointer sections.
+
+### Focused exporter fix committed
+- `archive/source/tools/map_asset_inventory/chest_probe/MapWidgetBlueprintExport.cs` now uses a short deterministic filename for object JSON from the exact BigMap Pointer and BigMap widget packages: package leaf + export name + first 16 hexadecimal characters of SHA-256 over package identity and full object path.
+- The full package path and full object identity are retained in each `OBJECT_JSON` report line, allowing hashed filenames to be mapped back to their exact UObject.
+- Other package output naming is unchanged. Asset selection, package loading, object serialization, texture export, and all Swift HUD/runtime behavior are unchanged.
+- The source change has not been built or executed on the user's Mac. Do not claim that the fix or export has been validated until the targeted run completes and the output confirms both `Map_Loop` transform sections were written.
+
+### Next exact operation
+1. Fetch the updated `MapWidgetBlueprintExport.cs` from `main` into the user's existing local exporter project, preserving the existing project file and mounted game containers.
+2. Run only the existing `--bigmap-arrow-reference-only` mode, with a fresh output directory so the previous evidence remains untouched.
+3. Confirm JSON files for the two non-`_2K` `MovieScene2DTransformSection_0` objects exist and that their report lines include full object paths for `Map_Loop.MovieScene2DTransformTrack_0` and `Map_Loop.MovieScene2DTransformTrack_1`.
+4. Read the resulting section keyframes and only then determine the exact circle pulse scale animation. Keep the actual runtime trigger investigation separate; this filename fix does not prove `PlayAnimation` is called.
+
+### Scope guardrails
+- Continue investigating only the off-screen BigMap indicator composite: the notched directional arrow, the circular backing arrow, and its subtle pulse.
+- Do not adjust the central marker `yaw + 270°`, map projection/crop, player world position, C reader, JSON schema, or window chrome.
+- Do not substitute `bg_map_prompt_06`, `img_map_arrow`, or `img_map_zhishi` for the authentic arrow.
+
+### State before archival/fix commit
+- `main`: `5b4beda9e28e2781557c6a10490859fac0531da5`.
+- Rules reread: `archive/docs/REPOSITORY_RULES.md`, blob `2bf0485c6621b366467ceae364cfc983cc10a20c`.
+- Worklog reread: `archive/docs/SILVER_PALACE_MAP_WORKLOG.md`, blob `fe3eea336ab82a2fa10a61314f975eb725f9d42c`.
+- `j.txt` remains unchanged at blob `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
+- No macOS build or exporter run is claimed.
