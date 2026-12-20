@@ -2215,3 +2215,11 @@ Run \`python3 -m py_compile\` on all six, then \`ffield_property_layout_candidat
 - Corrected source changes the per-class accumulator to a `defaultdict(int)` for scalar statistics with explicitly nested `collections.Counter` objects for histogram keys. A new self-test exercises both scalar and nested-counter updates. This fixes the observed Python exception without changing probe read addresses, scan scope, or read-only behavior.
 - Corrected source blob: `b9a1fe2df393d12190e90522a1e9226dc0aebb86`.
 - Runtime has NOT yet been re-run with this correction. The next step is to download the corrected source from its immutable commit, compile/self-test, and rerun CP18 on the same existing core/registry.
+
+### CP18 second attempt — terminal paste contains only clipped command tail (execution unverified)
+
+- The user supplied a terminal fragment beginning with a clipped continuation of a `git hash-object` check and ending with `[Процесс завершен]`. The pasted text contains no actual `COMPILE_STATUS`, self-test output, report path, or `PROBE_EXIT_STATUS` result.
+- The fragment shows an incorrect expected Git blob for `ffield_full_chain_validation_probe.py`. The correct blob at immutable commit `eb47c8a5ddc4d8884ae765f6b5d68ead06f5b2c3` is `a7d8212da067a503290b2f38f96cb7b2656da1ae`. The other exact source blobs are: CP1 `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`; CP3 `4bb17b8beb7ac35745a1a78aff1e6d4628077838`; CP10 `183eff7e3d98f88ed36b8a88d598b4f7a3437ce6`; CP14 `2baaf1dc62175827f23c89dff91f288f6d42b409`; corrected CP18 `b9a1fe2df393d12190e90522a1e9226dc0aebb86`.
+- The terminal fragment is preserved in `archive/reports/probes/SilverPalace_FProperty_Layout_Candidate_Validation_Second_Attempt_Terminal_Fragment_20261220_140122.txt`. It is a transcription of the visible fragment, not a byte-identical complete shell log.
+- Execution status remains UNVERIFIED. Do not mark the corrected CP18 source as compiled, self-tested, or runtime-completed based on this fragment. The prior CP18 runtime failure and the code correction remain as previously documented.
+- To retry, use the exact six blob checks above and a fresh `SP_REPORT_TAG` so the result report cannot collide with the earlier failed run.

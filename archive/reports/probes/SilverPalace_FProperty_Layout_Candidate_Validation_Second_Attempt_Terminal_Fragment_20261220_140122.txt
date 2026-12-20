@@ -1,0 +1,34 @@
+CP18 SECOND-ATTEMPT TERMINAL FRAGMENT — EXECUTION NOT VERIFIED
+Date shown by terminal: 2026-12-20 14:01:22 local time
+
+User-pasted terminal text, preserving the visible command fragment and completion marker:
+Last login: Sun Dec 20 14:01:22 on ttys000
+
+denisrazuvaev@MacBook-Pro ~ % >....
+
+a067a503290b2f38c488b4f7a3437ce6" 2>/dev/null || test "$(git hash-object /tmp/ffield_full_chain_validation_probe.py)" = "a7d8212da067a503290b2f38c488b4f7a3437ce6"
+
+python3 -m py_compile \
+  /tmp/core_address_space_probe.py \
+  /tmp/guobjectarray_discovery_probe.py \
+  /tmp/uobject_reflection_relationship_validation_probe.py \
+  /tmp/ustruct_childproperties_validation_probe.py \
+  /tmp/ffield_full_chain_validation_probe.py \
+  /tmp/ffield_property_layout_candidate_validation_probe.py
+
+echo "COMPILE_STATUS=0"
+
+python3 /tmp/ffield_property_layout_candidate_validation_probe.py --self-test
+
+set +e
+python3 /tmp/ffield_property_layout_candidate_validation_probe.py
+PROBE_EXIT_STATUS=$?
+set -e
+
+echo "PROBE_EXIT_STATUS=$PROBE_EXIT_STATUS"
+
+exit "$PROBE_EXIT_STATUS"
+
+[Процесс завершен]
+
+Assessment: this paste contains a clipped command tail only. It does not contain actual COMPILE_STATUS, self-test output, report path, or PROBE_EXIT_STATUS values. The hash test shown for ffield_full_chain_validation_probe.py is incorrect. Therefore it is not evidence that the compile, self-test, or CP18 scan executed. No runtime result is inferred from this fragment.
