@@ -3221,3 +3221,43 @@ Apply the crop transform only to the exact selected PNG (verify its SHA-256 at i
 - Rules reread: \`archive/docs/REPOSITORY_RULES.md\`, blob \`2bf0485c6621b366467ceae364cfc983cc10a20c\`.
 - Worklog reread: blob \`808ea44f5e63fccfa4306ab209e63b0b8b29171a\`.
 - User's \`j.txt\` remains immutable at blob \`2539ded92b4f009a6e123df2ecd36fa98def0aa7\`.
+
+
+## 106. User clarified scope: off-screen BigMap indicator composite only — 2026-12-20
+
+### User correction preserved verbatim
+- Exact user message is archived at \`archive/reports/probes/SilverPalaceHUD_Offscreen_Indicator_Scope_Correction_20261220.txt\`.
+- The task is exclusively the **off-screen indicator** that appears when the character is beyond the map rectangle. The user described its composite as: a separate directional arrow pointing toward the character's true location, a second regular arrow-with-circle layer behind it, and a subtle animation around the circle.
+- The central/on-map player marker is not part of this request. Do not spend this investigation adjusting its yaw calibration or position.
+
+### Correct non-\`_2K\` widget layers already established
+- The main \`UMG_BigMap\` instance uses the non-\`_2K\` \`UMG_MiniMap_Pointer_C\` class (§75).
+- Its \`Panel_Arrow\` owns two separate image children:
+  - \`Img_Track_Arrow\`: 60×48 brush; material \`M_UIFX_BigMap_6\`, with BaseColor from \`Img_BigMap_Arrow_1\`; this is the off-screen directional arrow.
+  - \`Img_Track_Arrow_1\`: 152×152 brush; texture \`Img_BigMap_Select_1\`; this is the paired circular/arrow backing layer identified in the user's scope correction.
+- The pair is inside \`Panel_Arrow\`, itself under \`Panel_Track\`. BigMap's Lua makes the pair visible and rotates the parent track using \`TargetAngle - 90°\` when outside the 80% map rectangle.
+- Do not use \`bg_map_prompt_06\` as a substitute: the user rejected its plain triangle appearance.
+
+### Animation scope and evidence boundary
+- \`Map_Loop\` is a two-second animation on \`Img_Track_1\`, \`Img_Track_2\`, and \`Img_Track_3\` (outer track/pulse layers); \`Track_In\`/\`Track_Out\` animate \`Panel_Track\` over 0.25 seconds.
+- The existing detailed animation JSON trace belongs to the \`_2K\` pointer variant, not the non-\`_2K\` class embedded by BigMap. The exact non-\`_2K\` keyframes and playback trigger must be inspected in the already-exported non-\`_2K\` package output before implementing animation.
+- The inspected BigMap Lua \`UpdatePointer\` path sets visibility, position, and rotation; it does not itself call \`PlayAnimation\`. Do not claim that \`Map_Loop\` is playing continuously in BigMap without proving the trigger/auto-play state.
+
+### Explicit do-not-touch list for this scope
+- Central player marker's \`yaw + 270°\` calibration.
+- Verified map crop/projection and true player world position.
+- C reader offsets, live chain, JSON schema, window chrome.
+- Do not draw the BaseColor arrow texture as a finished PNG; its translucent material inputs are part of the visual output.
+- Do not replace \`Img_BigMap_Arrow_1\` with \`bg_map_prompt_06\`, \`img_map_arrow\`, or \`img_map_zhishi\`.
+
+### Next exact operation
+- Inspect existing \`bigmap_arrow_parent_instance_20261220\` JSON output files named for \`Map_Loop\`, \`Track_In\`, \`Track_Out\`, and their UMG animation exports. This should not require any rebuild or asset extraction.
+- If the exact non-\`_2K\` keyframes are present, transcribe the target animation tracks and their bound widget properties; if not, extend the already-focused exporter by one exact animation-export target, keeping the run limited to the non-\`_2K\` Pointer package.
+- Separately inspect the already indexed package paths for \`T_FX_Mask_707\` and \`T_UIFX_Noise_003\` and the parent shader reference of \`M_UIFX_BigMap_6\`; export only the exact dependencies required to reproduce the outer arrow.
+- Only after these two strands are grounded should Swift HUD changes be considered. This is a separate visual composite; the central yaw calibration is not part of it.
+
+### State before archival commit
+- \`main\`: \`6aa5a48a7cd3887acc4cd204e1b96b0fc4a15971\`.
+- Rules reread: \`archive/docs/REPOSITORY_RULES.md\`, blob \`2bf0485c6621b366467ceae364cfc983cc10a20c\`.
+- Worklog reread: \`archive/docs/SILVER_PALACE_MAP_WORKLOG.md\`, blob \`ab72dcbeaa9afe8497b4eba1ea68a3a57b611493\`.
+- \`j.txt\` remains unchanged at blob \`2539ded92b4f009a6e123df2ecd36fa98def0aa7\`.
