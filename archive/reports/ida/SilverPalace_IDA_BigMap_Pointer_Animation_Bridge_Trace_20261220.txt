@@ -1,0 +1,570 @@
+SILVER PALACE BIGMAP POINTER ANIMATION NATIVE BRIDGE TRACE
+==========================================================
+READ_ONLY: no IDB renames, comments, patches, process attachment, live-memory reads, or game writes.
+Database: SilverPalaceClient
+ImageBase: 0x100000000
+Generated: 2026-12-20T08:08:06+01:00
+Search encodings: ASCII and UTF-16LE
+Search terms: SPUserWidgetBase, WidgetAnimationPlayerDataExtension, WidgetAnimation, PlayAnimation, PlayAnimationForward, PlayAnimationReverse, StopAnimation, AnimationInfoByName, AnimationObjectByName, Map_Loop, Track_In, Track_Out
+Raw segment scan chunk size: 0x800000
+Output: /tmp/SilverPalace_IDA_BigMap_Pointer_Animation_Bridge_Trace_20261220.txt
+
+SCAN_STATUS: COMPLETE
+Readable segment count: 63
+Readable segment candidates: 65
+HEADER 0x100000000-0x100004000 size=0x4000
+__text 0x100004000-0x109FD9FF0 size=0x9FD5FF0
+__stubs 0x109FD9FF0-0x109FDF380 size=0x5390
+__objc_stubs 0x109FDF380-0x10A038F40 size=0x59BC0
+__init_offsets 0x10A038F40-0x10A096868 size=0x5D928
+__objc_methlist 0x10A096868-0x10A0E5180 size=0x4E918
+__objc_classname 0x10A0E5180-0x10A0EFBB0 size=0xAA30
+__objc_methname 0x10A0EFBB0-0x10A187B40 size=0x97F90
+__cstring 0x10A187B40-0x10A4F4100 size=0x36C5C0
+__const 0x10A4F4100-0x10A82D114 size=0x339014
+__gcc_except_tab 0x10A82D114-0x10A868860 size=0x3B74C
+__objc_methtype 0x10A868860-0x10A87F3CA size=0x16B6A
+__ustring 0x10A87F3CA-0x10B186276 size=0x906EAC
+__swift5_typeref 0x10B186276-0x10B18C558 size=0x62E2
+__swift5_capture 0x10B18C558-0x10B18ECCC size=0x2774
+__constg_swiftt 0x10B18ECCC-0x10B194EC0 size=0x61F4
+__swift5_reflstr 0x10B194EC0-0x10B19B854 size=0x6994
+__swift5_fieldmd 0x10B19B854-0x10B1A20F8 size=0x68A4
+__swift5_types 0x10B1A20F8-0x10B1A2838 size=0x740
+__swift5_proto 0x10B1A2838-0x10B1A3174 size=0x93C
+__swift5_assocty 0x10B1A3174-0x10B1A3E54 size=0xCE0
+__swift_as_entry 0x10B1A3E54-0x10B1A3F40 size=0xEC
+__swift_as_ret 0x10B1A3F40-0x10B1A4064 size=0x124
+__swift5_protos 0x10B1A4064-0x10B1A4164 size=0x100
+__swift5_builtin 0x10B1A4164-0x10B1A44C0 size=0x35C
+__swift_as_cont 0x10B1A44C0-0x10B1A455C size=0x9C
+__swift5_mpenum 0x10B1A455C-0x10B1A457C size=0x20
+__unwind_info 0x10B1A457C-0x10B56F0D0 size=0x3CAB54
+__eh_frame 0x10B56F0D0-0x10B57C000 size=0xCF30
+__oslogstring 0x10B57C000-0x10B580000 size=0x4000
+__const 0x10B580000-0x10CED5690 size=0x1955690
+__cfstring 0x10CED5690-0x10CF40F70 size=0x6B8E0
+__objc_classlist 0x10CF40F70-0x10CF43B50 size=0x2BE0
+__objc_nlclslist 0x10CF43B50-0x10CF43C60 size=0x110
+__objc_catlist 0x10CF43C60-0x10CF43D40 size=0xE0
+__objc_nlcatlist 0x10CF43D40-0x10CF43D50 size=0x10
+__objc_protolist 0x10CF43D50-0x10CF449F8 size=0xCA8
+__objc_imageinfo 0x10CF449F8-0x10CF44A00 size=0x8
+__objc_intobj 0x10CF44A00-0x10CF461E8 size=0x17E8
+__objc_arraydata 0x10CF461E8-0x10CF48298 size=0x20B0
+__objc_arrayobj 0x10CF48298-0x10CF489B8 size=0x720
+__objc_dictobj 0x10CF489B8-0x10CF49C28 size=0x1270
+__objc_doubleobj 0x10CF49C28-0x10CF49C68 size=0x40
+__objc_floatobj 0x10CF49C68-0x10CF49C78 size=0x10
+__got 0x10CF49C78-0x10CF50000 size=0x6388
+__objc_const 0x10CF50000-0x10CFDCE78 size=0x8CE78
+__objc_selrefs 0x10CFDCE78-0x10CFFDDD0 size=0x20F58
+__objc_protorefs 0x10CFFDDD0-0x10CFFE368 size=0x598
+__objc_classrefs 0x10CFFE368-0x10D000D40 size=0x29D8
+__objc_superrefs 0x10D000D40-0x10D002660 size=0x1920
+__objc_ivar 0x10D002660-0x10D007A98 size=0x5438
+__objc_data 0x10D007A98-0x10D027740 size=0x1FCA8
+__data 0x10D027740-0x10D0FEBF0 size=0xD74B0
+__objc_stublist 0x10D0FEBF0-0x10D0FEC00 size=0x10
+__swift_hooks 0x10D0FEC00-0x10D0FECB8 size=0xB8
+__swift51_hooks 0x10D0FECB8-0x10D0FED70 size=0xB8
+__s_async_hook 0x10D0FED70-0x10D0FEF10 size=0x1A0
+__swift56_hooks 0x10D0FEF10-0x10D0FEFC0 size=0xB0
+__thread_vars 0x10D0FEFC0-0x10D0FFA10 size=0xA50
+__thread_data 0x10D0FFA10-0x10D0FFA40 size=0x30
+__thread_bss 0x10D0FFA40-0x10D100A38 size=0xFF8
+__bss 0x10D100A40-0x10D4B59B8 size=0x3B4F78
+__common 0x10D4B5A00-0x10D5DEC88 size=0x129288
+Bytes returned by get_bytes: 224262072
+Chunks scanned: 86 / 86
+Unreadable chunks: 0
+
+RAW STRING HITS
+---------------
+SPUserWidgetBase: 5 hit(s) recorded
+  ASCII 0x10A3FCB5B __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A421A0E __cstring
+    XREFS: none defined at exact address
+  UTF16LE 0x10AE28F28 __ustring
+    XREF 0x1063D8B60 type=1 function=0x1063D8AF8 sub_1063D8AF8 | ADRL            X1, aSpuserwidgetba; "SPUserWidgetBase"
+    XREF 0x1063D8C20 type=1 function=0x1063D8BB4 sub_1063D8BB4 | ADRL            X1, aSpuserwidgetba; "SPUserWidgetBase"
+  UTF16LE 0x10AE9DDF8 __ustring
+    XREFS: none defined at exact address
+  UTF16LE 0x10AE9E378 __ustring
+    XREFS: none defined at exact address
+
+WidgetAnimationPlayerDataExtension: 1 hit(s) recorded
+  UTF16LE 0x10ADC1D8C __ustring
+    XREF 0x105867C30 type=1 function=0x105867BC4 sub_105867BC4 | ADRL            X1, aWidgetanimatio_17; "WidgetAnimationPlayerDataExtension"
+    XREF 0x105867D7C type=1 function=0x105867D10 sub_105867D10 | ADRL            X1, aWidgetanimatio_17; "WidgetAnimationPlayerDataExtension"
+    XREF 0x105871158 type=1 function=0x1058710E4 sub_1058710E4 | ADRL            X1, aWidgetanimatio_17; "WidgetAnimationPlayerDataExtension"
+    XREF 0x105871228 type=1 function=0x1058710E4 sub_1058710E4 | ADRL            X1, aWidgetanimatio_17; "WidgetAnimationPlayerDataExtension"
+
+WidgetAnimation: 100 hit(s) recorded (cap reached)
+  ASCII 0x10A27A61E __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A27A656 __cstring
+    XREF 0x10B839D88 type=1 outside function
+  ASCII 0x10A27A685 __cstring
+    XREF 0x10B839DC8 type=1 outside function
+  ASCII 0x10A27A9BA __cstring
+    XREF 0x10B83EC70 type=1 outside function
+  ASCII 0x10A27AA0C __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A27AA2B __cstring
+    XREF 0x10B83EE40 type=1 outside function
+    XREF 0x10B83EE80 type=1 outside function
+  ASCII 0x10A27AA6B __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A27AA8E __cstring
+    XREF 0x10B83F280 type=1 outside function
+  ASCII 0x10A280E52 __cstring
+    XREF 0x10B8908C0 type=1 outside function
+  ASCII 0x10A280E68 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A280E98 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A28175E __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A28239B __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A2823BA __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A34699E __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A346ABB __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3492D6 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A349325 __cstring
+    XREF 0x10BFED0A8 type=1 outside function
+  ASCII 0x10A34935C __cstring
+    XREF 0x10BFED198 type=1 outside function
+  ASCII 0x10A349385 __cstring
+    XREF 0x10BFED280 type=1 outside function
+  ASCII 0x10A34964E __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A349668 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A34970B __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A349721 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3497D2 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3C8D1F __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FBB27 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FBC09 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FBC32 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FBC57 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FBCD0 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FBCF0 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FBED8 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FBEF6 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A409B72 __cstring
+    XREF 0x10C6D4C70 type=1 outside function
+  ASCII 0x10A409BEB __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A409C38 __cstring
+    XREF 0x10C6D5710 type=1 outside function
+    XREF 0x10C6D5788 type=1 outside function
+  ASCII 0x10A409C58 __cstring
+    XREF 0x10C6D5750 type=1 outside function
+  ASCII 0x10A41583A __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44970E __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A449889 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A4498D0 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A4499EC __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A449AAB __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A449B4A __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A449C02 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A449CD5 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A449D69 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A449E8B __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A449F17 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44B4B4 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44B6F7 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44B713 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44B72D __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44B762 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44B77E __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44B7FD __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44B81B __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44B832 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44B926 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44B9D4 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44B9FB __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44BA23 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44BAD9 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44BB40 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44BB6B __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44BBA5 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44BBFD __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44BC2E __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44BC60 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44BF6B __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44BFB3 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44BFE0 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44C029 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44C04F __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A44C44E __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A476749 __cstring
+    XREFS: none defined at exact address
+  UTF16LE 0x10AB6C718 __ustring
+    XREF 0x10361ED74 type=1 function=0x10361ED08 sub_10361ED08 | ADRL            X1, aWidgetanimatio_11; "WidgetAnimation"
+    XREF 0x103623664 type=1 function=0x1036235FC sub_1036235FC | ADRL            X1, aWidgetanimatio_11; "WidgetAnimation"
+    XREF 0x103623728 type=1 function=0x1036236BC sub_1036236BC | ADRL            X1, aWidgetanimatio_11; "WidgetAnimation"
+    XREF 0x1036237DC type=1 function=0x103623770 sub_103623770 | ADRL            X1, aWidgetanimatio_11; "WidgetAnimation"
+    XREF 0x10362441C type=1 function=0x103624234 sub_103624234 | ADRL            X1, aWidgetanimatio_11; "WidgetAnimation"
+  UTF16LE 0x10AB6C738 __ustring
+    XREF 0x103623F70 type=1 function=0x103623F3C sub_103623F3C | ADRL            X2, aWidgetanimatio_12; "WidgetAnimationBinding"
+    XREF 0x10B83ECA0 type=1 outside function
+  UTF16LE 0x10AB6C778 __ustring
+    XREFS: none defined at exact address
+  UTF16LE 0x10AB6C7B8 __ustring
+    XREF 0x103624134 type=1 function=0x1036240C8 sub_1036240C8 | ADRL            X1, aWidgetanimatio_13; "WidgetAnimationDelegateBinding"
+  UTF16LE 0x10AB6C892 __ustring
+    XREF 0x103624708 type=1 function=0x1036246A4 sub_1036246A4 | ADRL            X1, (aUwidgetanimati_0+2); "WidgetAnimationPlayCallbackProxy"
+    XREF 0x103624E68 type=1 function=0x103624E08 sub_103624E08 | ADRL            X1, (aUwidgetanimati_0+2); "WidgetAnimationPlayCallbackProxy"
+    XREF 0x103624F20 type=1 function=0x103624EBC sub_103624EBC | ADRL            X1, (aUwidgetanimati_0+2); "WidgetAnimationPlayCallbackProxy"
+    XREF 0x103625094 type=1 function=0x103625014 sub_103625014 | ADRL            X1, (aUwidgetanimati_0+2); "WidgetAnimationPlayCallbackProxy"
+  UTF16LE 0x10AB6FDA0 __ustring
+    XREFS: none defined at exact address
+  UTF16LE 0x10AB70A12 __ustring
+    XREFS: none defined at exact address
+  UTF16LE 0x10AD3958A __ustring
+    XREFS: none defined at exact address
+  UTF16LE 0x10AD39622 __ustring
+    XREFS: none defined at exact address
+  UTF16LE 0x10ADB9DD6 __ustring
+    XREF 0x1057CA15C type=1 function=0x1057CA034 sub_1057CA034 | ADRL            X1, aW_961; "W"
+  UTF16LE 0x10ADC1CC4 __ustring
+    XREFS: none defined at exact address
+  UTF16LE 0x10ADC1CF0 __ustring
+    XREF 0x10586796C type=1 function=0x105867938 sub_105867938 | ADRL            X2, aWidgetanimatio_14; "WidgetAnimationConfig"
+    XREF 0x10BFED0D8 type=1 outside function
+  UTF16LE 0x10ADC1D1C __ustring
+    XREF 0x105867A54 type=1 function=0x105867A20 sub_105867A20 | ADRL            X2, aWidgetanimatio_15; "WidgetAnimationInfo"
+    XREF 0x10BFED1C8 type=1 outside function
+  UTF16LE 0x10ADC1D44 __ustring
+    XREF 0x105867B30 type=1 function=0x105867AFC sub_105867AFC | ADRL            X2, aWidgetanimatio_16; "WidgetAnimationPropertyRestoreInfo"
+    XREF 0x10BFED9F8 type=1 outside function
+  UTF16LE 0x10ADC1D8C __ustring
+    XREF 0x105867C30 type=1 function=0x105867BC4 sub_105867BC4 | ADRL            X1, aWidgetanimatio_17; "WidgetAnimationPlayerDataExtension"
+    XREF 0x105867D7C type=1 function=0x105867D10 sub_105867D10 | ADRL            X1, aWidgetanimatio_17; "WidgetAnimationPlayerDataExtension"
+    XREF 0x105871158 type=1 function=0x1058710E4 sub_1058710E4 | ADRL            X1, aWidgetanimatio_17; "WidgetAnimationPlayerDataExtension"
+    XREF 0x105871228 type=1 function=0x1058710E4 sub_1058710E4 | ADRL            X1, aWidgetanimatio_17; "WidgetAnimationPlayerDataExtension"
+  UTF16LE 0x10ADC290E __ustring
+    XREFS: none defined at exact address
+  UTF16LE 0x10ADC2966 __ustring
+    XREFS: none defined at exact address
+  UTF16LE 0x10ADC2A5E __ustring
+    XREFS: none defined at exact address
+  UTF16LE 0x10ADC30C2 __ustring
+    XREFS: none defined at exact address
+  UTF16LE 0x10ADC3624 __ustring
+    XREFS: none defined at exact address
+  UTF16LE 0x10AE0C77A __ustring
+    XREFS: none defined at exact address
+  UTF16LE 0x10AE2EEA6 __ustring
+    XREFS: none defined at exact address
+  UTF16LE 0x10AE2EED4 __ustring
+    XREF 0x10649A7E4 type=1 function=0x10649A7B0 sub_10649A7B0 | ADRL            X2, aWidgetanimatio_18; "WidgetAnimationPlayBackInfo"
+
+PlayAnimation: 43 hit(s) recorded
+  ASCII 0x10A27AAFB __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A27AB24 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A281409 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A281417 __cstring
+    XREF 0x10B894138 type=1 outside function
+    XREF 0x10B896088 type=1 outside function
+    XREF 0x10B896EE0 type=1 outside function
+    XREF 0x10BB26520 type=1 outside function
+    XREF 0x10BB28B18 type=1 outside function
+    XREF 0x10BB2A4A0 type=1 outside function
+    XREF 0x10C6D1BF8 type=1 outside function
+    XREF 0x10C6D3228 type=1 outside function
+    XREF 0x10C6D33D0 type=1 outside function
+    XREF 0x10C7BC778 type=1 outside function
+  ASCII 0x10A28142C __cstring
+    XREF 0x10B8943E8 type=1 outside function
+    XREF 0x10B8960A8 type=1 outside function
+    XREF 0x10B896F00 type=1 outside function
+    XREF 0x10C6D1F28 type=1 outside function
+    XREF 0x10C6D3248 type=1 outside function
+    XREF 0x10C6D33F0 type=1 outside function
+    XREF 0x10C7BC7A8 type=1 outside function
+  ASCII 0x10A281441 __cstring
+    XREF 0x10B894648 type=1 outside function
+    XREF 0x10B8960B8 type=1 outside function
+    XREF 0x10B896F10 type=1 outside function
+    XREF 0x10C6D21C8 type=1 outside function
+    XREF 0x10C6D3258 type=1 outside function
+    XREF 0x10C6D3400 type=1 outside function
+    XREF 0x10C7BC788 type=1 outside function
+  ASCII 0x10A2814A1 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A2814B4 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A2814CE __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A2814E8 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FC7B4 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FC7CB __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FC9C6 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FC9D6 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FC9ED __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FCA04 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FCA38 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FCA4D __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FCA69 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FCA85 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FCCDF __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A41A87A __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A41AA2B __cstring
+    XREF 0x10C721E78 type=1 outside function
+    XREF 0x10C7229E8 type=1 outside function
+    XREF 0x10C724150 type=1 outside function
+  ASCII 0x10A41AA48 __cstring
+    XREF 0x10C721F38 type=1 outside function
+    XREF 0x10C7229F8 type=1 outside function
+    XREF 0x10C724160 type=1 outside function
+  ASCII 0x10A41AA65 __cstring
+    XREF 0x10C721FB8 type=1 outside function
+    XREF 0x10C722A08 type=1 outside function
+    XREF 0x10C724170 type=1 outside function
+  ASCII 0x10A44978C __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A449A6D __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A449AF2 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A449B13 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A449F04 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A449F4F __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A449F77 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A449F9D __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A476499 __cstring
+    XREF 0x10C91CFE8 type=1 outside function
+    XREF 0x10C91D198 type=1 outside function
+    XREF 0x10C91D4E8 type=1 outside function
+  ASCII 0x10A4764D4 __cstring
+    XREFS: none defined at exact address
+  UTF16LE 0x10AD2C05E __ustring
+    XREFS: none defined at exact address
+  UTF16LE 0x10AD2C126 __ustring
+    XREFS: none defined at exact address
+  UTF16LE 0x10AD2C1FE __ustring
+    XREF 0x104CD6020 type=1 function=0x104CB7374 sub_104CB7374 | ADRP            X8, #aP_971@PAGE; "P"
+    XREF 0x104CD6024 type=1 function=0x104CB7374 sub_104CB7374 | ADD             X1, X8, #aP_971@PAGEOFF; "P"
+  UTF16LE 0x10AD2C244 __ustring
+    XREF 0x104CD60C8 type=1 function=0x104CB7374 sub_104CB7374 | ADRP            X8, #aPlayanimationf_0@PAGE; "PlayAnimationForward"
+    XREF 0x104CD60CC type=1 function=0x104CB7374 sub_104CB7374 | ADD             X1, X8, #aPlayanimationf_0@PAGEOFF; "PlayAnimationForward"
+  UTF16LE 0x10AD2C26E __ustring
+    XREF 0x104CD6170 type=1 function=0x104CB7374 sub_104CB7374 | ADRP            X8, #aP_972@PAGE; "P"
+    XREF 0x104CD6174 type=1 function=0x104CB7374 sub_104CB7374 | ADD             X1, X8, #aP_972@PAGEOFF; "P"
+  UTF16LE 0x10AD2C29C __ustring
+    XREF 0x104CD6328 type=1 function=0x104CB7374 sub_104CB7374 | ADRP            X8, #aPlayanimation_0@PAGE; "PlayAnimation"
+    XREF 0x104CD632C type=1 function=0x104CB7374 sub_104CB7374 | ADD             X1, X8, #aPlayanimation_0@PAGEOFF; "PlayAnimation"
+  UTF16LE 0x10ADD6522 __ustring
+    XREFS: none defined at exact address
+  UTF16LE 0x10B00040E __ustring
+    XREFS: none defined at exact address
+
+PlayAnimationForward: 7 hit(s) recorded
+  ASCII 0x10A281417 __cstring
+    XREF 0x10B894290 type=1 outside function
+    XREF 0x10B896098 type=1 outside function
+    XREF 0x10B896EF0 type=1 outside function
+    XREF 0x10C6D1D90 type=1 outside function
+    XREF 0x10C6D3238 type=1 outside function
+    XREF 0x10C6D33E0 type=1 outside function
+    XREF 0x10C7BC798 type=1 outside function
+  ASCII 0x10A2814B4 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FC9D6 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FCA4D __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A449AF2 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A449F77 __cstring
+    XREFS: none defined at exact address
+  UTF16LE 0x10AD2C244 __ustring
+    XREF 0x104CD60C8 type=1 function=0x104CB7374 sub_104CB7374 | ADRP            X8, #aPlayanimationf_0@PAGE; "PlayAnimationForward"
+    XREF 0x104CD60CC type=1 function=0x104CB7374 sub_104CB7374 | ADD             X1, X8, #aPlayanimationf_0@PAGEOFF; "PlayAnimationForward"
+
+PlayAnimationReverse: 7 hit(s) recorded
+  ASCII 0x10A28142C __cstring
+    XREF 0x10B8943E8 type=1 outside function
+    XREF 0x10B8960A8 type=1 outside function
+    XREF 0x10B896F00 type=1 outside function
+    XREF 0x10C6D1F28 type=1 outside function
+    XREF 0x10C6D3248 type=1 outside function
+    XREF 0x10C6D33F0 type=1 outside function
+    XREF 0x10C7BC7A8 type=1 outside function
+  ASCII 0x10A2814CE __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FC9ED __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FCA69 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A449B13 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A449F9D __cstring
+    XREFS: none defined at exact address
+  UTF16LE 0x10AD2C1FE __ustring
+    XREF 0x104CD6020 type=1 function=0x104CB7374 sub_104CB7374 | ADRP            X8, #aP_971@PAGE; "P"
+    XREF 0x104CD6024 type=1 function=0x104CB7374 sub_0x104CB7374 | ADD             X1, X8, #aP_971@PAGEOFF; "P"
+
+StopAnimation: 9 hit(s) recorded
+  ASCII 0x10A17CEA4 __objc_methname
+    XREF 0x100BA4FEC type=1 function=0x100BA4FC8 -[SDL_uikitviewcontroller setAnimationCallback:callback:callbackParam:] | LDR             X1, [X8,#selRef_stopAnimation@PAGEOFF]; "stopAnimation" ...
+    XREF 0x10CFDDF18 type=1 outside function
+  ASCII 0x10A28151B __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A28168D __cstring
+    XREF 0x10B8959C8 type=1 outside function
+    XREF 0x10B896278 type=1 outside function
+    XREF 0x10B8970E0 type=1 outside function
+    XREF 0x10C0038E0 type=1 outside function
+    XREF 0x10C003C88 type=1 outside function
+    XREF 0x10C0047B0 type=1 outside function
+    XREF 0x10C0047B0 type=1 outside function
+    XREF 0x10C6D30B8 type=1 outside function
+    XREF 0x10C6D3328 type=1 outside function
+    XREF 0x10C6D34D0 type=1 outside function
+    XREF 0x10C7BC7B8 type=1 outside function
+  ASCII 0x10A28169B __cstring
+    XREF 0x10B895A08 type=1 outside function
+    XREF 0x10B896288 type=1 outside function
+    XREF 0x10B8970F0 type=1 outside function
+    XREF 0x10C7BC768 type=1 outside function
+  ASCII 0x10A3FCABC __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A3FCB34 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A4496C8 __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A449B6F __cstring
+    XREFS: none defined at exact address
+  ASCII 0x10A449FC3 __cstring
+    XREFS: none defined at exact address
+
+AnimationInfoByName: 2 hit(s) recorded
+  ASCII 0x10A3493B8 __cstring
+    XREF 0x10BFED2E0 type=1 outside function
+    XREF 0x10BFED358 type=1 outside function
+  ASCII 0x10A3493CC __cstring
+    XREF 0x10BFED320 type=1 outside function
+
+AnimationObjectByName: 2 hit(s) recorded
+  ASCII 0x10A3493E4 __cstring
+    XREF 0x10BFED390 type=1 outside function
+    XREF 0x10BFED408 type=1 outside function
+  ASCII 0x10A3493FA __cstring
+    XREF 0x10BFED3D0 type=1 outside function
+
+Map_Loop: 0 hit(s) recorded
+
+Track_In: 0 hit(s) recorded
+
+Track_Out: 0 hit(s) recorded
+
+
+MATCHING IDA NAMES
+------------------
+IDA names checked: 663899
+Matching names: 21
+0x100BA524C -[SDL_uikitviewcontroller stopAnimation] tokens=StopAnimation function=0x100BA524C
+0x100E09BBC _criAtomTblTrack_Initialize tokens=Track_In function=0x100E09BBC
+0x100E09E28 _criAtomTblInstPluginTrack_Initialize tokens=Track_In function=0x100E09E28
+0x100E09F88 _criAtomTblMidiTrack_Initialize tokens=Track_In function=0x100E09F88
+0x100E0B174 _criAtomTblActionTrack_Initialize tokens=Track_In function=0x100E0B174
+0x10A17CEA4 sel_stopAnimation tokens=StopAnimation
+0x10A281409 aPlayanimation tokens=PlayAnimation
+0x10A281417 aPlayanimationf tokens=PlayAnimation
+0x10A28142C aPlayanimationr tokens=PlayAnimation
+0x10A281441 aPlayanimationt tokens=PlayAnimation
+0x10A28168D aStopanimation_0 tokens=StopAnimation
+0x10A28169B aStopanimations tokens=StopAnimation
+0x10A354A78 aPlayAnimation tokens=PlayAnimation
+0x10A3FCCDE aBplayanimation tokens=PlayAnimation
+0x10A41AA2B aPlayanimationa tokens=PlayAnimation
+0x10A41AA48 aPlayanimationa_0 tokens=PlayAnimation
+0x10A41AA65 aPlayanimationb tokens=PlayAnimation
+0x10A476499 aPlayanimationb_0 tokens=PlayAnimation
+0x10AD2C244 aPlayanimationf_0 tokens=PlayAnimation
+0x10AD2C29C aPlayanimation_0 tokens=PlayAnimation
+0x10CFDDF18 selRef_stopAnimation tokens=StopAnimation
+
+END OF READ-ONLY TRACE
