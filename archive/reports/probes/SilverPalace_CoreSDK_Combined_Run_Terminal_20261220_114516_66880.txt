@@ -1,3 +1,5 @@
+SOURCE NOTE: This is a normalized transcription of the terminal excerpt pasted by the user in chat. Chat line wrapping and whitespace were normalized; this is not a byte-identical full terminal scrollback. The three complete probe reports are archived separately under the corresponding SilverPalace_*_20261220_114516_66880.txt paths.
+
 Last login: Sun Dec 20 12:21:07 on ttys000
 
 denisrazuvaev@MacBook-Pro ~ % >....                                             
