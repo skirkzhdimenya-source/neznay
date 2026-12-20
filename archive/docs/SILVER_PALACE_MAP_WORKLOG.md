@@ -2454,3 +2454,27 @@ open "$OUT"
 - Only after that, translate the pointer's centered auto-size placement and the previously established full-parent `Panel_Track` local coordinate space into the Swift HUD.
 - No Swift HUD, live reader, Lua, or runtime widget has been changed in this work cycle.
 - `j.txt` remains unchanged at blob `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
+
+
+## 82. CanvasPanel_Map root and FramePointer fill geometry confirmed — 2026-12-20
+
+### User-supplied result and preservation
+- The user's 04:45:14 terminal output, including all six JSON outputs (`CanvasPanel_Map` and `CanvasPanel_Map.CanvasPanelSlot_0..4`), is preserved at `archive/reports/probes/SilverPalace_BigMap_CanvasPanel_Map_Layout_Trace_20261220.txt`.
+- Report readback from main confirmed all five child slot records and the parent CanvasPanel object. Report blob: `0eb94d371cfaf812e8a96e6b4cc385f2e95bde3e`.
+- Existing `j.txt` remains unchanged at blob `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
+
+### Confirmed map root / frame geometry
+- `UMG_BigMap_C.WidgetTree.CanvasPanel_Map` is directly owned by the WidgetTree. Its JSON has no parent `Slot` property, so the current evidence identifies it as the WidgetTree root canvas (do not describe it as a slot child of another canvas).
+- `CanvasPanel_Map` uses `Clipping=ClipToBounds` and `PixelSnapping=Disabled`.
+- `CanvasPanel_Map.CanvasPanelSlot_3` contains `FramePointer`; its LayoutData has `Anchors.Maximum=(1,1)`, `Offsets.Right=0`, `Offsets.Bottom=0`, with no other offsets or minimum anchors serialized. Under the UMG CanvasPanelSlot defaults this is a full-parent stretch slot. The pointer frame therefore covers the entire root map canvas.
+- `CanvasPanel_Map.CanvasPanelSlot_2` similarly stretches `CanvasPanel_0` across the full map canvas, with `ZOrder=-1`.
+- `CanvasPanel_Map.CanvasPanelSlot_0` stretches `SafeZone_88` across the full canvas, `ZOrder=3).
+- `CanvasPanel_Map.CanvasPanelSlot_1` stretches `Panel_Task` across the full canvas, `ZOrder=4).
+- `CanvasPanel_Map.CanvasPanelSlot_4` places `FrameFocus` at centered anchors/alignment=(0.5,0.5), AutoSize=true, offsets Right=125, Bottom=37.5.
+- Combined with section 81: the off-screen pointer instance is a child of the full-map `FramePointer` layer, centered at local position (1280,720), AutoSize=true, Alignment=(0.5,0.5), ZOrder=-1. Its nested `Panel_Track` and `CanvasPanel_34` define the pointer widget's internal edge/arrow drawing space. The root map canvas exact runtime/design dimensions have **not** yet been proven solely by these slot JSONs; do not claim a 2560x1440 root size until the WidgetTree/root design metadata or runtime geometry supports it.
+- `CanvasPanel_Map` clipping means children extending beyond its bounds are clipped at the map surface.
+
+### Next exact step
+- Inspect the already-exported `UMG_BigMap_C_WidgetTree.json`, `UMG_BigMap_C.json`, and `Default__UMG_BigMap_C.json` for root/design-size settings, and the `CanvasPanel_34` / Pointer default widget object for the arrow widget's intrinsic desired size.
+- Do not ask the user to open or upload the PNG; upward artwork direction and the material binding have already been established.
+- No Swift HUD, live reader, Lua, or runtime widget has been changed in this work cycle.
