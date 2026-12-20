@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-SOURCE_REV="d4c11d741438a828341aa516e5a4897870c07fae"
+SOURCE_REV="7befd1c6d7b1d6de90f4fd64b279e4434d4ada6c"
 RAW="https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/$SOURCE_REV/archive/source"
 DIR="$HOME/SilverPalaceHUD"
 JSON="/tmp/sp_live_position.json"
@@ -63,7 +63,8 @@ if ! /usr/bin/grep -Fq 'transform.translateX(by: center.x, yBy: center.y)' Silve
    ! /usr/bin/grep -Fq 'panel.titlebarAppearsTransparent = true' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'panel.titlebarSeparatorStyle = .none' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'panel.toolbarStyle = .unified' SilverPalaceHUD.swift ||
-   ! /usr/bin/grep -Fq 'mapView.topAnchor.constraint(equalTo: panel.contentLayoutGuide.topAnchor, constant: 10)' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'guard let contentLayoutGuide = panel.contentLayoutGuide as? NSLayoutGuide else {' SilverPalaceHUD.swift ||
+   ! /usr/bin/grep -Fq 'mapView.topAnchor.constraint(equalTo: contentLayoutGuide.topAnchor, constant: 10)' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'mapView.bottomAnchor.constraint(equalTo: footer.topAnchor, constant: -7)' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'footer.bottomAnchor.constraint(equalTo: effect.bottomAnchor, constant: -10)' SilverPalaceHUD.swift ||
    ! /usr/bin/grep -Fq 'panel.minSize = NSSize(width: 360, height: 200)' SilverPalaceHUD.swift ||
