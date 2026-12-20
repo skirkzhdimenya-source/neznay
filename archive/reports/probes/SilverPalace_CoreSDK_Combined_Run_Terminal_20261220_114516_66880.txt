@@ -1,0 +1,181 @@
+Last login: Sun Dec 20 12:21:07 on ttys000
+
+denisrazuvaev@MacBook-Pro ~ % >....                                             
+
+    raise SystemExit("ERROR: GitHub recursive tree was truncated")
+
+print("TREE_TRUNCATED=NO")
+
+print("TREE_ENTRIES=" + str(len(tree.get("tree", []))))
+
+PY
+
+test -z "$(git status --short)"
+
+echo "=== COMPLETED ==="
+
+echo "COMMIT=$(git rev-parse HEAD)"
+
+echo "MAIN=$(git rev-parse origin/main)"
+
+echo "ROOT_ENTRIES=$ROOTS"
+
+echo "J_TXT_UNCHANGED=YES"
+
+echo "REPORTS_READBACK=VERIFIED"
+
+echo "BUILD_REPORT=[https://github.com/$REPO/blob/main/archive/reports/probes/$BUILD_NAME](https://github.com/$REPO/blob/main/archive/reports/probes/$BUILD_NAME)"
+
+echo "REFLECTION_REPORT=[https://github.com/$REPO/blob/main/archive/reports/probes/$REFLECTION_NAME](https://github.com/$REPO/blob/main/archive/reports/probes/$REFLECTION_NAME)"
+
+echo "SUMMARY_REPORT=[https://github.com/$REPO/blob/main/archive/reports/probes/$SUMMARY_NAME](https://github.com/$REPO/blob/main/archive/reports/probes/$SUMMARY_NAME)"
+
+exit "$RUN_STATUS"
+
+\=== DOWNLOAD IMMUTABLE SOURCES ===
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+100 26318  100 26318    0 0 87001 0 --:--:-- --:--:-- --:--:-- 86858
+
+100 22087  100 22087    0 0 86289 0 --:--:-- --:--:-- --:--:-- 86289
+
+100 27121  100 27121  0 0 105k 0 --:--:-- --:--:-- --:--:-- 105k
+
+100 17906  100 17906  0 0 67061 0 --:--:-- --:--:-- --:--:-- 67315
+
+\=== PYTHON COMPILE ===
+
+\=== SELF TEST ===
+
+SELF_TEST=PASS
+POINTER_NORMALIZATION=PASS
+USTRUCT_CATEGORY_CLASSIFICATION=PASS
+SUPERSTRUCT_ROOT_CHAIN_GRAPH=PASS
+SUPERSTRUCT_CYCLE_DETECTION=PASS
+BUILD_MARKER_ASCII_SELF_TEST=PASS
+BUILD_MARKER_UTF16_SELF_TEST=PASS
+COMBINED_SELF_TEST=PASS
+
+\=== RUN BUILD SCAN AND REFLECTION VALIDATION ===
+
+BUILD_REPORT_PATH=/tmp/SilverPalace_Unreal_Build_String_Probe_20261220_114516_66880.txt
+BUILD_REPORT_SHA256=d6d30ced232c2dc7b5614291b8d193cb6983afd4667e38030d6e4fe9237a7406
+ENGINE_VERSION_STATUS=NOT_FOUND_IN_SCANNED_MAIN_IMAGE_SPANS
+SUMMARY_REPORT_PATH=/tmp/SilverPalace_CoreSDK_Combined_Run_20261220_114516_66880.txt
+SUMMARY_REPORT_SHA256=d6f0653c2121f42cb636ffb4ab95f4c3e8210b4f5739e9ad25efaa8a553796b6
+BUILD_STRING_PROBE_STATUS=COMPLETE
+REFLECTION_RELATIONSHIP_PROBE_STATUS=COMPLETE
+
+\=== REFLECTION SUMMARY ===
+
+VERIFIED category=UCLASS selected=8576 verified=8576
+VERIFIED category=USCRIPTSTRUCT selected=8956 verified=8956
+VERIFIED category=UFUNCTION selected=23141 verified=23141
+
+SUPER category=UCLASS selected=8576 same_category_targets=8546 null=20 not_in_registry=10 cross_category=0 graph_edges=8546 roots=30 cycle_starts=0 max_depth=10
+SUPER category=USCRIPTSTRUCT selected=8956 same_category_targets=3499 null=5457 not_in_registry=0 cross_category=0 graph_edges=3499 roots=5457 cycle_starts=0 max_depth=7
+SUPER category=UFUNCTION selected=23141 same_category_targets=524 null=22617 not_in_registry=0 cross_category=0 graph_edges=524 roots=22617 cycle_starts=0 max_depth=4
+
+CHILD_HEAD FUNCTION_CHILD_OUTER_MATCH=2266
+CHILD_HEAD NOT_IN_REGISTRY=2
+CHILD_HEAD NULL=6308
+
+FUNCTION_NEXT DIFFERENT_OUTER=11
+FUNCTION_NEXT NULL=2917
+FUNCTION_NEXT SAME_OUTER=20213
+
+CLASSWITHIN NOT_IN_REGISTRY=2
+CLASSWITHIN NULL=14
+CLASSWITHIN REGISTRY_TARGET=8560
+CLASSWITHIN TARGET_NAMED_Object=8235
+
+CDO CLASSPRIVATE_MATCH=8535
+CDO DEFAULT_NAME_PREFIX=8546
+CDO NOT_IN_REGISTRY=4
+CDO NULL=16
+CDO OUTER_MATCH=0
+CDO REGISTRY_TARGET=8556
+
+FIELD_SLOT UCLASS_FILE_BACKED=8548
+FIELD_SLOT UCLASS_NULL=16
+FIELD_SLOT UCLASS_UNMAPPED=12
+FIELD_SLOT USCRIPTSTRUCT_FILE_BACKED=8950
+FIELD_SLOT USCRIPTSTRUCT_NULL=6
+FIELD_SLOT UFUNCTION_FILE_BACKED=23136
+FIELD_SLOT UFUNCTION_NULL=5
+
+ReadRequests=121982
+ReadSuccesses=121982
+ReadFailures=0
+BytesReturned=6594872
+CoreAccess=read-only
+IDAChanged=NO
+ElapsedSeconds=15.378
+
+\=== PREPARE GITHUB UPLOAD ===
+
+Cloning into '/tmp/sp_sdk_upload.LbmwxV/neznay'...
+remote: Enumerating objects: 4750, done.
+remote: Counting objects: 100% (200/200), done.
+remote: Compressing objects: 100% (173/173), done.
+remote: Total 4750 (delta 107), reused 37 (delta 27), pack-reused 4550 (from 2)
+Receiving objects: 100% (4750/4750), 82.20 MiB | 3.25 MiB/s, done.
+Resolving deltas: 100% (2496/2496), done.
+From https://github.com/skirkzhdimenya-source/neznay
+ * branch main -> FETCH_HEAD
+Already up to date.
+
+[main 959e2db] Archive UE build and Reflection validation run 20261220_114516_66880
+
+ 3 files changed, 296 insertions(+)
+ create mode 100644 archive/reports/probes/SilverPalace_CoreSDK_Combined_Run_20261220_114516_66880.txt
+ create mode 100644 archive/reports/probes/SilverPalace_UObject_Reflection_Relationship_Validation_20261220_114516_66880.txt
+ create mode 100644 archive/reports/probes/SilverPalace_Unreal_Build_String_Probe_20261220_114516_66880.txt
+
+\=== PUSH TO MAIN ===
+
+Enumerating objects: 12, done.
+Counting objects: 100% (12/12), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (8/8), done.
+Writing objects: 100% (8/8), 7.06 KiB | 7.06 MiB/s, done.
+Total 8 (delta 3), reused 0 (delta 0), pack-reused 0 (from 0)
+
+To https://github.com/skirkzhdimenya-source/neznay.git
+   c913683..959e2db HEAD -> main
+
+From https://github.com/skirkzhdimenya-source/neznay
+ * branch main -> FETCH_HEAD
+
+\=== VERIFY REPORT READBACK ===
+
+SilverPalace_Unreal_Build_String_Probe_20261220_114516_66880.txt SHA256=d6d30ced232c2dc7b5614291b8d193cb6983afd4667e38030d6e4fe9237a7406
+SilverPalace_UObject_Reflection_Relationship_Validation_20261220_114516_66880.txt SHA256=9f87ab75f6f5e96fd35ee10c41719f94ddc54bb253ee6bbad6c6b3234f2a4b9a
+SilverPalace_CoreSDK_Combined_Run_20261220_114516_66880.txt SHA256=d6f0653c2121f42cb636ffb4ab95f4c3e8210b4f5739e9ad25efaa8a553796b6
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+100 93655  100 93655  0 0 250k 0 --:--:-- --:--:-- --:--:-- 250k
+
+TREE_TRUNCATED=NO
+TREE_ENTRIES=265
+
+\=== COMPLETED ===
+
+COMMIT=959e2db34f124b90f21033563c4bb38182711825
+MAIN=959e2db34f124b90f21033563c4bb38182711825
+ROOT_ENTRIES=archive
+j.txt
+J_TXT_UNCHANGED=YES
+REPORTS_READBACK=VERIFIED
+
+BUILD_REPORT=https://github.com/skirkzhdimenya-source/neznay/blob/main/archive/reports/probes/SilverPalace_Unreal_Build_String_Probe_20261220_114516_66880.txt
+REFLECTION_REPORT=https://github.com/skirkzhdimenya-source/neznay/blob/main/archive/reports/probes/SilverPalace_UObject_Reflection_Relationship_Validation_20261220_114516_66880.txt
+SUMMARY_REPORT=https://github.com/skirkzhdimenya-source/neznay/blob/main/archive/reports/probes/SilverPalace_CoreSDK_Combined_Run_20261220_114516_66880.txt
+
+Saving session...shell_session_save:9: shell_session_save_user_state_functions: parameter not set
+
+[Процесс завершен]
