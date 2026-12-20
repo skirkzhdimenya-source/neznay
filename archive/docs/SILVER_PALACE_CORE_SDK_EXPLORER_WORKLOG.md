@@ -2169,7 +2169,7 @@ The extension bytes begin immediately after the validated 0x30-byte FField heade
 - It will dereference only bounded nested-property candidates (Array/Map/Set/Optional) and candidate UObject metadata links (Struct/Object/Enum/Class/delegate families), retaining all unresolved and non-file-backed outcomes. It will continue to leave FProperty member names/layout as candidates until cross-category validation supports promotion.
 
 
-## CP18 — exhaustive FProperty common/subclass candidate validation probe prepared (not run)
+## CP18 — exhaustive FProperty common/subclass candidate validation probe prepared; first run failed before chain traversal
 
 ### Source
 
@@ -2201,3 +2201,17 @@ Download these six sources from immutable revision \`fe507aece2b9108a9830c3e029d
 - \`ffield_property_layout_candidate_validation_probe.py\`
 
 Run \`python3 -m py_compile\` on all six, then \`ffield_property_layout_candidate_validation_probe.py --self-test\`, then the actual read-only probe. The latest known \`j.txt\` baseline at preparation time is blob \`70311b15082063398da7535b36c4591f872ec126\` (the user-updated file); preserve it unchanged during report archival. Verify the current root layout and non-truncated tree after the user's report is archived.
+
+### CP18 first user execution — accumulator TypeError (2026-12-20)
+
+- User ran the six-source CP18 stack from the prepared immutable revision. All six files compiled; the common-extension decoder, Owner tag/normalization, FName decoders, BaseChain, ChildProperties, CP14, CP15 and CP18 self-tests all passed.
+- The existing core and committed registry identities matched: core 11,733,532,672 bytes; registry 61,276,873 bytes with SHA-256 `ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672`. All 40,673 selected UCLASS/USCRIPTSTRUCT/UFUNCTION source objects passed reciprocal UObject/FUObjectItem validation.
+- Head enumeration completed: 32,780 file-backed, 7,891 NULL and 2 unmapped candidate heads; unique heads were UCLASS 5,455, USCRIPTSTRUCT 7,392 and UFUNCTION 19,880 (19,933 source references).
+- The actual scan then failed immediately at the first histogram update: the per-class VALUE_0X30 histogram update raised `TypeError: int object is not subscriptable`.
+- Root cause confirmed from source: per_class was initialized as `defaultdict(collections.Counter)`. Its missing VALUE_0X30 key therefore returned integer zero, but CP18 subsequently treated it as a nested histogram Counter. This is a CP18 accumulator-initialization bug, not evidence of malformed core data.
+- The failure occurred before the FField chain traversal loop had processed any field. No property histograms, pointer-slot classifications, nested FField checks, full-chain counts, or payload conclusions were produced. `FPropertyLayoutValidated=NO` remains unchanged; no CP18 FProperty layout conclusion is accepted.
+- The terminal excerpt is archived at `archive/reports/probes/SilverPalace_FProperty_Layout_Candidate_Validation_Terminal_Excerpt_20261220_130125.txt`. It is a normalized transcription of the pasted output, not byte-identical terminal capture; login/home identifiers were redacted. The full report referenced under `/tmp/` was not included in the pasted output and is not claimed to be archived.
+- The user output confirms read-only operation: no core modification/new capture, process attachment, live-memory read, game-memory write or IDA change. The exception report path was `/tmp/SilverPalace_FProperty_Layout_Candidate_Validation_20261220_130125.txt`.
+- Corrected source changes the per-class accumulator to a `defaultdict(int)` for scalar statistics with explicitly nested `collections.Counter` objects for histogram keys. A new self-test exercises both scalar and nested-counter updates. This fixes the observed Python exception without changing probe read addresses, scan scope, or read-only behavior.
+- Corrected source blob: `b9a1fe2df393d12190e90522a1e9226dc0aebb86`.
+- Runtime has NOT yet been re-run with this correction. The next step is to download the corrected source from its immutable commit, compile/self-test, and rerun CP18 on the same existing core/registry.

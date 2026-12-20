@@ -1,0 +1,91 @@
+CP18 USER-PASTED TERMINAL OUTPUT — NORMALIZED RECEIPT
+Timestamp from generated report path: 2026-12-20 13:01:25 UTC
+Preservation note: transcribed from the user-pasted terminal output. Shell account/home identifiers are redacted; pasted line-wrap/escaping artifacts are normalized. This is not a byte-identical terminal capture.
+
+[REDACTED_LOGIN]@MacBook-Pro ~ % [prior shell command tail omitted from process output]
+
+=== CP18 COMPILE ===
+COMPILE_STATUS=0
+
+=== CP18 SELF TEST ===
+PROPERTY_COMMON_EXTENSION_DECODE_SELF_TEST=PASS
+OWNER_LOW_BIT_TAG_SELF_TEST=PASS
+OWNER_POINTER_NORMALIZATION_SELF_TEST=PASS
+FNAME_NARROW_DECODER_SELF_TEST=PASS
+FNAME_WIDE_DECODER_SELF_TEST=PASS
+BASECHAIN_POINTER_NORMALIZATION_SELF_TEST=PASS
+CHILDPROPERTIES_OFFSET_CONSTANTS_SELF_TEST=PASS
+SELF_TEST=PASS
+POINTER_NORMALIZATION=PASS
+USTRUCT_CATEGORY_CLASSIFICATION=PASS
+SUPERSTRUCT_ROOT_CHAIN_GRAPH=PASS
+SUPERSTRUCT_CYCLE_DETECTION=PASS
+REFLECTION_DATASET_HELPER_SELF_TEST=PASS
+CP14_SELF_TEST=PASS
+CP15_SELF_TEST=PASS
+CP18_SELF_TEST=PASS
+
+=== CP18 PROBE ===
+SILVER PALACE FPROPERTY COMMON / SUBCLASS LAYOUT CANDIDATE VALIDATION
+=====================================================================
+Tests CP17 raw-field candidates across every unique ChildProperties chain in the existing core.
+Offsets are measured from the beginning of each FField header.
+No generic Unreal version layout is assumed; no member names are promoted by this probe.
+Existing core and committed UObject registry only; read-only.
+
+Core=~/sp.multikey.core
+CoreBytes=11733532672
+DatasetBytes=61276873
+DatasetSHA256=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
+UCLASSSelected=8576
+USCRIPTSTRUCTSelected=8956
+UFUNCTIONSelected=23141
+MachCPUType=0x100000C
+CoreSegmentCount=9736
+ComputedSlide=0x4D0000
+RuntimeArrayAddress=0x10DA05EB8
+NameCurrentBlock=174
+NameCurrentCursor=0x9348
+InitializedNameBlocks=175
+KNOWN_FNAME_CONTROLS=2/2
+
+SOURCE UObject / FUObjectItem RECIPROCAL VALIDATION
+VerifiedUCLASS=8576/8576
+VerifiedUSCRIPTSTRUCT=8956/8956
+VerifiedUFUNCTION=23141/23141
+TotalVerified=40673
+
+UNIQUE CHILDPROPERTIES HEAD SET
+HEAD_STATUS={'HEAD_FILE_BACKED': 32780, 'HEAD_NULL': 7891, 'HEAD_UNMAPPED': 2}
+UNIQUE_HEADS category=UCLASS count=5455 source_refs=5455
+UNIQUE_HEADS category=USCRIPTSTRUCT count=7392 source_refs=7392
+UNIQUE_HEADS category=UFUNCTION count=19880 source_refs=19933
+
+PROBE_STATUS=FAILED
+COMMON_FPROPERTY_LAYOUT_STATUS=FAILED
+FPropertyLayoutValidated=NO
+REASON=TypeError: 'int' object is not subscriptable
+TRACEBACK:
+Traceback (most recent call last):
+  File "/tmp/ffield_property_layout_candidate_validation_probe.py", line 505, in <module>
+    run()
+    ~~^^
+  File "/tmp/ffield_property_layout_candidate_validation_probe.py", line 471, in run
+    scan(space, objects, groups, blocks, current_block, current_cursor)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/ffield_property_layout_candidate_validation_probe.py", line 240, in scan
+    per_class[class_key]["VALUE_0X30"][ext["value_30"]] += 1
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+TypeError: 'int' object is not subscriptable
+
+CoreAccess=read-only
+CoreModified=NO
+NewCoreCapture=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
+REPORT_PATH=/tmp/SilverPalace_FProperty_Layout_Candidate_Validation_20261220_130125.txt
+[Процесс завершен]
+
+Archive limitation: the full /tmp report was not included in the pasted output, so only this terminal excerpt is preserved.

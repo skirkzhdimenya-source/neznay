@@ -144,6 +144,20 @@ def sample_row(space, field, owner, ext, objects):
     }
 
 
+def new_per_class_stats():
+    values = collections.defaultdict(int)
+    for key in (
+        "VALUE_0X30",
+        "VALUE_0X34",
+        "FLAGS_0X38",
+        "VALUE_0X40",
+        "OFFSET_MOD_4",
+        "LINK48_STATUS",
+    ):
+        values[key] = collections.Counter()
+    return values
+
+
 def scan(space, objects, groups, blocks, current_block, current_cursor):
     head_map, head_status = collect_heads(space, groups)
     REPORT.extend(["", "UNIQUE CHILDPROPERTIES HEAD SET"])
@@ -161,7 +175,7 @@ def scan(space, objects, groups, blocks, current_block, current_cursor):
 
     counts = collections.Counter()
     class_counts = collections.Counter()
-    per_class = collections.defaultdict(collections.Counter)
+    per_class = collections.defaultdict(new_per_class_stats)
     slot_status = collections.defaultdict(collections.Counter)
     registry_target_types = collections.defaultdict(collections.Counter)
     registry_target_names = collections.defaultdict(collections.Counter)
@@ -456,6 +470,19 @@ def self_test():
     if ext["ptr_48"] != 0x1F1E1D1C1B1A1918:
         fail("pointer_0x48 decoding self-test failed")
     print("PROPERTY_COMMON_EXTENSION_DECODE_SELF_TEST=PASS")
+    stats = new_per_class_stats()
+    stats["OWNER_MISMATCHES"] += 1
+    stats["EXTENSION_READ_BLOCKED"] += 1
+    stats["VALUE_0X30"][4] += 1
+    stats["LINK48_STATUS"]["FILE_BACKED"] += 1
+    if (
+        stats["OWNER_MISMATCHES"] != 1
+        or stats["EXTENSION_READ_BLOCKED"] != 1
+        or stats["VALUE_0X30"].get(4) != 1
+        or stats["LINK48_STATUS"].get("FILE_BACKED") != 1
+    ):
+        fail("per-class accumulator self-test failed")
+    print("PER_CLASS_HISTOGRAM_ACCUMULATOR_SELF_TEST=PASS")
     cp15.self_test()
     print("CP18_SELF_TEST=PASS")
 
