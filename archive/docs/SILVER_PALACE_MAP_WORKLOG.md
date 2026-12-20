@@ -2209,3 +2209,21 @@ open "$OUT"
 - Search the already expanded BigMap icon directory for `Img_BigMap_Arrow_1.png`, then search the full `ui_widget_blueprints_expanded` JSON inventory for the matching asset/object path and its owning widget.
 - Trace that owning widget's CanvasPanelSlot, brush size, anchors/alignment, visibility, render transform, and ZOrder. Only after matching the runtime BigMap reference should its source texture be exported or the HUD be changed.
 - No changes to Swift HUD, live reader, Lua, or the widget itself.
+
+
+## 72. Actual BigMap off-screen arrow texture located; initial JSON reference search had no hits — 2026-12-20
+
+### Raw result preserved
+- User's terminal result is saved verbatim as the visible command/output transcript at `archive/reports/probes/SilverPalace_BigMap_Arrow_1_Reference_Search_20261220.txt` (blob `107c5c22c6046e6960c704e58a554207a1485913`).
+- The exact image exists at `~/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png`.
+
+### What the search did and did not establish
+- The search found the PNG in the expanded BigMap icon directory.
+- It returned zero occurrences in three JSON-only locations: `ui_widget_blueprints_expanded`, `map_ui_parameter_trace_20261219_122601/WidgetJSON`, and `map_ui_parameter_trace_20261219_122407/WidgetJSON`.
+- This does not establish that the texture is unreferenced by the game. The search did not inspect all of `map_image_probe`, non-JSON indexes/CSV/logs, or strings embedded in Unreal package files.
+- Keep the user's semantic identification authoritative: `Img_BigMap_Arrow_1` is the off-screen direction arrow. Do not substitute `img_map_zhizhen` or `bg_map_prompt_06`.
+
+### Next step
+- Search all existing `map_image_probe` indexes and exports for the exact object name and related package path, including JSON, CSV, TXT, LOG, INI, XML, and readable strings in `.uasset` / `.uexp` files.
+- Find the owning widget/package and its runtime reference before drawing conclusions about hierarchy or attempting HUD changes.
+- No local widget/asset exports beyond the user's existing output were generated in this step. No Swift HUD, live reader, or Lua changes.
