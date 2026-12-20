@@ -1371,3 +1371,30 @@ Build a new read-only core probe which uses the existing object-address inventor
 - UFunction / DelegateFunction / SparseDelegateFunction objects.
 
 The probe must rank aligned pointer/scalar slots by cross-sample behavior and exact target registry type, to distinguish candidate `SuperStruct`, `Children`, `Next`, function-link and non-UObject property-field pointers. Do not copy offsets from an assumed UE version. Preserve raw bytes and target addresses; label all inferred offsets `HYP_` until validated across controls and inheritance chains. This is the next step toward `UStruct`, `UClass`, `UFunction`, `FField` and `FProperty` recovery.
+
+
+## CP9 — reflected-structure pointer-slot candidate probe prepared (2026-12-20)
+
+### Source and method
+
+- Added `archive/source/tools/core_sdk_explorer/uobject_struct_layout_candidate_probe.py`.
+- Initial source commit: `0a58fcbef8075cf9e240a4ddb5ff05b05eecf2d1`.
+- Follow-up commit to include custom UClass-derived categories ending in `Class`: `a08f6c5b459cd53baf8f8bdf7b0a933f35773a91`.
+- Latest source blob SHA: `0987220960b8146fb477a6ae690848c15d80ef0d`.
+- The source imports the validated `core_address_space_probe.py` and `guobjectarray_discovery_probe.py`.
+- It verifies the exact existing core size, existing gzip dataset size and SHA-256, full JSONL row count/order and unique object count, embedded image slide, and exact UObject array header.
+- It maps all non-NULL object VAs, then selects every registry object whose class type is a UClass-derived class descriptor (`Class` / names ending in `Class`), a UScriptStruct, a UFunction/DelegateFunction/LuaFunction, or a UEnum.
+- For each selected object, it reads 0x200 bytes and requires the first 0x28 bytes to match that object's raw header in the JSONL record plus exact InternalIndex and ClassPrivate pointer.
+- It scans aligned qwords from offset 0x28 through 0x1F8 and counts exact pointers into the complete UObject registry, target object class types/names, file-backed non-UObject pointers (potential FField/non-UObject candidates), alignment failures and other address statuses.
+- It preserves a few concrete edges per candidate slot and named controls (Object, Actor, ActorComponent, ScriptStruct, Function, Vector, Transform, GetOwner, K2_GetActorLocation).
+- Candidate offsets are not renamed or semantically promoted. The probe does not assume any UE minor-version offsets and does not infer a field solely from a single pointer-shaped value.
+- It checks the UObject array header and reads the existing core with O_RDONLY/read-only mmap only. No process attach, live-memory read, game write, IDA operation or new core capture.
+- Assistant-side download/compile/self-test was attempted but the container cannot resolve `raw.githubusercontent.com`. This remains **NOT LOCALLY COMPILED OR SELF-TESTED BY THE ASSISTANT**; the user's command compiles all three scripts and runs the script's `--self-test` before scanning the core.
+- No scan against the user's core has been run yet.
+
+### Output / operator instructions
+
+- Report: `/tmp/SilverPalace_UStruct_Layout_Candidate_Probe_20261220.txt`.
+- The output is newly created only; existing report path causes refusal rather than overwrite.
+- Review per-category offsets, registry-target class distributions, non-UObject file-backed pointer distributions, control samples and all header-match/read-failure counts before naming fields.
+- Any candidate such as `SuperStruct`, `Children`, `Next` or `ChildProperties` must stay `HYP_` until validated across parent/child controls and distinct object categories.
