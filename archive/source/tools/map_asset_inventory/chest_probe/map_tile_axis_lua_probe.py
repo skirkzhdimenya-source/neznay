@@ -121,6 +121,8 @@ def main() -> int:
         "",
     ]
     found_count = 0
+    source_success_count = 0
+    disassembly_success_count = 0
     for stem, keywords in MODULES:
         matches = sorted(p for p in ROOT.rglob("*.luac") if stem.lower() in p.name.lower())
         report.extend(["", "=" * 92, "MODULE: " + stem, "=" * 92])
@@ -166,6 +168,10 @@ def main() -> int:
                 disassembly_path.write_text(disassemble.stdout, encoding="utf-8")
             if not source_path.exists() and decompile.stdout:
                 source_path.write_text(decompile.stdout, encoding="utf-8")
+            if decompile.returncode == 0 and source_path.exists():
+                source_success_count += 1
+            if disassemble.returncode == 0 and disassembly_path.exists():
+                disassembly_success_count += 1
             source_text = source_path.read_text(encoding="utf-8", errors="replace") if source_path.exists() else ""
             disassembly_text = disassembly_path.read_text(encoding="utf-8", errors="replace") if disassembly_path.exists() else ""
 
@@ -188,6 +194,8 @@ def main() -> int:
         "SUMMARY",
         "-------",
         "Modules matched: " + str(found_count),
+        "Successful decompilations: " + str(source_success_count),
+        "Successful disassemblies: " + str(disassembly_success_count),
         "Expected module stems: " + ", ".join(name for name, _ in MODULES),
         "Report directory: " + str(OUTPUT),
         "END OF PROBE",
@@ -210,8 +218,8 @@ def main() -> int:
     if found_count == 0:
         say("PROBE_STATUS=NO_MODULES_FOUND")
         return 3
-    if all("SOURCE_EXIT_CODE=0" not in line for line in report):
-        say("PROBE_STATUS=DECOMPILER_FAILED")
+    if source_success_count != found_count or disassembly_success_count != found_count:
+        say("PROBE_STATUS=PARTIAL_FAILURE")
         return 4
     say("PROBE_STATUS=COMPLETED")
     return 0
