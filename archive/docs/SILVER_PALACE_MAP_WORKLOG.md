@@ -2154,3 +2154,25 @@ open "$OUT"
 ### Root-file handling
 - The root `j.txt` currently has blob `aac1001a40f3c89baea4f254994a62010da12c6e`, changed from the older recorded hash `59543ab61e427998ea6c7c80a2a90d4d8617a319` before this run. This content was supplied by the user; the assistant did not modify `j.txt`.
 - Root listing at verification time contains exactly `archive/` and `j.txt`. Do not modify or overwrite `j.txt`.
+
+
+## 69. BigMap 2K edge-arrow and player-marker layers mapped from full slot trace — 2026-12-20
+
+### Raw result preserved
+- User's complete 15-entry slot report is saved verbatim at `archive/reports/probes/SilverPalace_BigMap_2K_Pointer_CanvasPanelSlot_FullTrace_20261220.txt` (25,041 characters; readback exact; blob `dbf2c80eced3379f9c7a48feef6feff24ebcf6d1`).
+- The earlier widget object JSON trace remains at `archive/reports/probes/SilverPalace_BigMap_2K_Pointer_Widget_JSON_Trace_20261220.txt` (blob `4394d41af34ebc7c94d319693f701c79a0dd4a50`).
+
+### Exact hierarchy and layout established
+- Slot 2 / export index 8: root `CanvasPanel_34` → `Panel_Track`. Anchors are stretch (minimum defaults 0, maximum 1); Left=-1.5, Right=-1.875, Bottom=0, Top defaults 0. This makes Panel_Track cover the root's full area with slight horizontal overscan.
+- Slot 9 / export index 15: `Panel_Track` → `Panel_Arrow`. Anchors are centered at (0.5,0.5), Alignment=(0.5,0.5), Right=52.5, Bottom=52.5. With default Left/Top zero and no AutoSize flag, the panel's configured box is 52.5×52.5 centered on its parent anchor.
+- Slot 5 / export index 11: `Panel_Arrow` → `Img_Track_Arrow`. Center anchors and center alignment; Top=30; bAutoSize=true. The image brush requests 18.75×12.5 and references Texture2D `bg_map_prompt_06`. Under CanvasPanel auto-size, the desired brush size controls the image size; the explicit Right/Bottom offsets are not its desired dimensions. There are no other children inside Panel_Arrow.
+- `Panel_Track.Properties.Slots` sequence is: Img_Track, Img_Track_1, Img_Track_2, Img_Track_3, Panel_Arrow. Panel_Arrow is the final child in that array; its slot has no explicit ZOrder (default 0).
+- Img_Track is Collapsed; Img_Track_1 and Img_Track_3 have RenderOpacity=0; Img_Track_2 references `bg_map_prompt_04`, brush size 110×110, no explicit hidden visibility, and is animated by Map_Loop. Map_Loop does not possess/animate Img_Track_Arrow. The earlier hypothesis that bg_map_prompt_04 itself overlays the arrow and cuts its silhouette is not supported by this hierarchy; it is an earlier sibling of Panel_Arrow and not a child of Panel_Arrow.
+- Slot 4 / export index 10: root `CanvasPanel_34` → `Pointer` has center anchors/alignment, Right=62.5, Bottom=62.5, and explicit ZOrder=1. Panel_Track's root slot has no explicit ZOrder (default 0).
+- Pointer contains `point` and `view`; `point` references Texture2D `img_map_zhizhen`, brush size 66×78, and its slot is center-anchored, center-aligned, bAutoSize=true. No Visibility override is present on the image or Pointer panel, so their default visibility is Visible. `Radius` in view is Collapsed.
+- The 66×78 point image is therefore drawn in a higher-Z root sibling over the 18.75×12.5 edge-arrow image located 30 units below the center of Panel_Arrow. Their configured boxes overlap substantially. This is a concrete candidate for the in-game apparent notch/occlusion and is more plausible than bg_map_prompt_04 cutting the arrow, but it is not visually confirmed yet. The raw PNG for `img_map_zhizhen` must be inspected before treating this as the explanation.
+- Slot 1 is root CanvasPanel_34 → Button_Track, full stretch. Slot 3 is root CanvasPanel_34 → Panel_Select, full stretch. Slot 4's Pointer ZOrder=1 is the only explicit root-level ZOrder in the 15 slot entries.
+
+### Next narrow step
+- Inspect the existing local export inventory for `img_map_zhizhen`; if the exact PNG is not already present, extend the focused texture-only exporter to export this single referenced texture from its source container. Compare its visible/transparent shape with `bg_map_prompt_06` and the in-game notch.
+- Do not export the unrelated asset catalog, do not repeat the broad UI scan, and do not touch the Swift HUD.
