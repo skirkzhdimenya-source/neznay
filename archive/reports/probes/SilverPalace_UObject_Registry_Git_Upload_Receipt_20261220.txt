@@ -1,0 +1,59 @@
+Last login: Sun Dec 20 11:05:28 on ttys000
+
+denisrazuvaev@MacBook-Pro ~ % >....
+if [ -s "$REPORT" ]; then
+  test ! -e "$REPORT_DEST"
+  mkdir -p "$(dirname "$REPORT_DEST")"
+  cp "$REPORT" "$REPORT_DEST"
+  git add -- "$REPORT_DEST"
+fi
+git diff --cached --stat
+git commit -m "Add Silver Palace UObject registry export"
+git push origin HEAD:main
+LOCAL_HEAD="$(git rev-parse HEAD)"
+REMOTE_HEAD="$(git ls-remote origin refs/heads/main | awk '{print $1}')"
+test "$LOCAL_HEAD" = "$REMOTE_HEAD"
+COMMITTED_SIZE="$(git cat-file -s "HEAD:$DEST")"
+test "$COMMITTED_SIZE" = "$SIZE"
+printf '\nUPLOAD_STATUS=SUCCESS\n'
+printf 'COMMIT=%s\n' "$LOCAL_HEAD"
+printf 'DATASET_PATH=%s\n' "$DEST"
+printf 'DATASET_SIZE=%s\n' "$COMMITTED_SIZE"
+printf 'DATASET_SHA256=%s\n' "$SHA"
+
+SOURCE_SIZE_BYTES=61276873
+SOURCE_SHA256=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
+
+Cloning into '/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/tmp.KHR4NBmR2H/neznay'...
+remote: Enumerating objects: 251, done.
+remote: Counting objects: 100% (251/251), done.
+remote: Compressing objects: 100% (251/251), done.
+remote: Total 251 (delta 67), reused 0 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (251/251), 23.72 MiB | 3.34 MiB/s, done.
+Resolving deltas: 100% (67/67), done.
+  ...SilverPalace_UObject_Registry_20261220.jsonl.gz | Bin 0 -> 61276873 bytes
+  .../SilverPalace_UObject_Registry_20261220.txt      | 107 +++++++++++++++++++++
+  2 files changed, 107 insertions(+)
+[main 92013e7] Add Silver Palace UObject registry export
+
+ 2 files changed, 107 insertions(+)
+ create mode 100644 archive/data/SilverPalace_UObject_Registry_20261220.jsonl.gz
+ create mode 100644 archive/reports/probes/SilverPalace_UObject_Registry_20261220.txt
+
+Enumerating objects: 13, done.
+Counting objects: 100% (13/13), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (8/8), done.
+Writing objects: 100% (8/8), 56.56 MiB | 37.44 MiB/s, done()
+Total 8 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+remote: warning: See https://gh.io/lfs for more information.
+remote: warning: File archive/data/SilverPalace_UObject_Registry_20261220.jsonl.gz is 58.44 MB; this is larger than GitHub's recommended maximum file size of 50.00 MB
+remote: warning: GH001: Large files detected. You may want to try Git Large File Storage - https://git-lfs.github.com
+To https://github.com/skirkzhdimenya-source/neznay.git
+   6b56795..92013e7  HEAD -> main
+UPLOAD_STATUS=SUCCESS
+COMMIT=92013e72c32d1b0b3019f35b95677de80eb7f8b0
+DATASET_PATH=archive/data/SilverPalace_UObject_Registry_20261220.jsonl.gz
+DATASET_SIZE=61276873
+DATASET_SHA256=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
