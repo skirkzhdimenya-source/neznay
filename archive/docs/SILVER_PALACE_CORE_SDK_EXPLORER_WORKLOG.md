@@ -1380,12 +1380,14 @@ The probe must rank aligned pointer/scalar slots by cross-sample behavior and ex
 - Added `archive/source/tools/core_sdk_explorer/uobject_struct_layout_candidate_probe.py`.
 - Initial source commit: `0a58fcbef8075cf9e240a4ddb5ff05b05eecf2d1`.
 - Follow-up commit to include custom UClass-derived categories ending in `Class`: `a08f6c5b459cd53baf8f8bdf7b0a933f35773a91`.
-- Latest source blob SHA: `0987220960b8146fb477a6ae690848c15d80ef0d`.
+- Latest source commit: `d167e71194a2f7ad6af71cc5b58ca834ed998786`.
+- Latest source blob SHA: `4cec75cc428a3d9eae6224e6898d9ce7c9f758b9`.
 - The source imports the validated `core_address_space_probe.py` and `guobjectarray_discovery_probe.py`.
-- It verifies the exact existing core size, existing gzip dataset size and SHA-256, full JSONL row count/order and unique object count, embedded image slide, and exact UObject array header.
+- It verifies the exact existing core size, existing gzip dataset size and SHA-256, full JSONL row count/order and unique object count, embedded image slide, exact UObject array header, all 16 chunk slots (six active file-backed, ten inactive NULL), and exact object-item pointer reciprocity for every selected sample.
 - It maps all non-NULL object VAs, then selects every registry object whose class type is a UClass-derived class descriptor (`Class` / names ending in `Class`), a UScriptStruct, a UFunction/DelegateFunction/LuaFunction, or a UEnum.
 - For each selected object, it reads 0x200 bytes and requires the first 0x28 bytes to match that object's raw header in the JSONL record plus exact InternalIndex and ClassPrivate pointer.
 - It scans aligned qwords from offset 0x28 through 0x1F8 and counts exact pointers into the complete UObject registry, target object class types/names, file-backed non-UObject pointers (potential FField/non-UObject candidates), alignment failures and other address statuses.
+- Each selected object's registry item pointer is read using `InternalIndex / 65536`, the active chunk pointer, and the verified 0x18-byte item stride; the item pointer must equal the object's VA before its tail is scanned. Report counters separate item read failures and pointer mismatches.
 - It preserves a few concrete edges per candidate slot and named controls (Object, Actor, ActorComponent, ScriptStruct, Function, Vector, Transform, GetOwner, K2_GetActorLocation).
 - Candidate offsets are not renamed or semantically promoted. The probe does not assume any UE minor-version offsets and does not infer a field solely from a single pointer-shaped value.
 - It checks the UObject array header and reads the existing core with O_RDONLY/read-only mmap only. No process attach, live-memory read, game write, IDA operation or new core capture.
