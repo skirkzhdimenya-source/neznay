@@ -3580,3 +3580,42 @@ Apply the crop transform only to the exact selected PNG (verify its SHA-256 at i
 - The full Lua source report remains at \`archive/reports/probes/SilverPalace_BigMap_UpdatePointer_Lua_Probe.txt\`, blob \`715005edb02aa9ec6077568d9be18b542a4020af\`.
 - The freshly uploaded Pointer class/animation-player export remains at \`archive/reports/probes/SilverPalace_Non2K_BigMap_Pointer_Class_And_Animation_Player_Export_20261220.txt\`.
 - \`j.txt\` remains unchanged at blob \`2539ded92b4f009a6e123df2ecd36fa98def0aa7\`.
+
+
+## 114. Prioritized Lua subset scanned; full ScriptRelease export located for complete callsite search — 2026-12-20
+
+### Existing full-export evidence recovered from the committed probe report
+- Source: `archive/reports/probes/MapUiScriptContainerProbe_Report.txt`.
+- The archived Script Container Probe report records the full ScriptRelease PAK at 7,293 files (`luac=7293`) and shows the bytecode files saved with `reason=scriptrelease-full-export`.
+- Its final summary records 7,550 script-like files scanned across the selected sources, 7,340 files saved, and zero read errors.
+- The exact output directory recorded by that run is `/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3`. Reuse it; do not re-export the PAK.
+- This is an existing local export from the previous successful probe. This response did not rerun or regenerate it.
+
+### Nine-module priority archive string scan
+- The committed `archive/evidence/map_lua_priority.zip` contains exactly nine ScriptRelease bytecode modules: `lt_Common_Map_MapStatus`, `s_CSM_M_MapDebug`, `SM_Common_MapUI`, `lt_Common_MapUI_MapViewMgr`, `c_UMG_MiniMap`, `c_UMG_BigMap_Main`, `s_CSM_M_Map`, `lt_Common_MUI_MapTileMgr`, and `UMG_MapView_Bind`.
+- The ZIP entries were read and their DEFLATE payloads inspected for ASCII constant strings. This was a bytecode constant scan, not a Lua decompilation or control-flow analysis.
+- No exact `Track_In` or `Track_Out` literal was found in these nine modules.
+- `c_UMG_BigMap_Main` contains the Pointer / `Map_Loop` / `PlayAnimation` constants already tied to the exact `OnShow` callsite in §113. Its `PlayAnimation` strings elsewhere in the bytecode include UI elements unrelated to Pointer, plus the separate `Multiple_Select.Select_In/Select_Out` calls.
+- `c_UMG_MiniMap` contains `PlayAnimation` and `StopAnimation` strings for radar/time-related animation routines; these do not identify the BigMap Pointer animations.
+- `s_CSM_M_Map` contains the camel-case token `TrackIn` near `TrackInfo` / `CacheNetTrackTagList` / `HandleNetTrackTag`; this is not an exact match for WidgetAnimation property `Track_In` and is not evidence of Pointer animation playback.
+- The nine-module scan does not justify a global claim that `Track_In` / `Track_Out` are unused.
+
+### New complete-export scanner
+- Added reusable scanner: `archive/source/tools/map_asset_inventory/chest_probe/bigmap_pointer_animation_callsite_scan.py`.
+- It reads all `.luac` files in the exact existing full-export directory, searches ASCII and UTF-16LE bytecode constants for `Track_In`, `Track_Out`, camel-case variants, `Map_Loop`, `PlayAnimation`, `StopAnimation`, and `Pointer`, and saves a dated plain-text report under the existing `SilverPalaceMapInventory/map_image_probe` directory.
+- The script explicitly labels its result as a constant-string scan, not decompilation or control-flow proof.
+- **Not yet run against the full 7,293-module local export in this response.** No complete-export negative result is claimed.
+
+### Native bridge status
+- The native animation-player bridge and `SPUserWidgetBase` path have not yet been inspected in the active IDA database. No IDA rename, comment, patch, process attachment, live-memory read, or game modification was performed.
+
+### Next exact operation
+1. Run the new scanner against the already existing full ScriptRelease export and inspect its report; do not rerun extraction.
+2. If exact Pointer `Track_In` / `Track_Out` callers remain absent, continue into the existing IDA database to trace the native `PlayAnimation` / `StopAnimation` bridge and any animation-player callbacks. Read `IDA_ANALYSIS_RULES.md` before producing that probe.
+3. Preserve the resulting raw terminal report separately and update this worklog before another analysis step.
+
+### Scope guardrails
+- Continue only the non-`_2K_` BigMap off-screen Pointer animation trigger and composite.
+- Preserve §110's confirmed layer mapping and scale/opacity keyframes.
+- Do not touch the central marker `yaw + 270°`, map projection/crop, world position, C reader, schema, HUD code, or window chrome.
+- No HUD build or runtime playback test was performed.
