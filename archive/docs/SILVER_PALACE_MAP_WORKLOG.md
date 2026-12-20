@@ -2176,3 +2176,18 @@ open "$OUT"
 ### Next narrow step
 - Inspect the existing local export inventory for `img_map_zhizhen`; if the exact PNG is not already present, extend the focused texture-only exporter to export this single referenced texture from its source container. Compare its visible/transparent shape with `bg_map_prompt_06` and the in-game notch.
 - Do not export the unrelated asset catalog, do not repeat the broad UI scan, and do not touch the Swift HUD.
+
+
+## 70. Focused exporter extended for overlapping BigMap point marker texture — 2026-12-20
+
+- Based on section 69, `Pointer.point` is the high-Z overlapping widget; its exact brush resource is `img_map_zhizhen` in `/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhizhen.uasset`.
+- Updated only `archive/source/tools/map_asset_inventory/chest_probe/MapWorldAssetsExport.cs`:
+  - The existing `--bigmap-pointer-textures-only` mode now additionally selects `img_map_zhizhen`.
+  - The focused-mode source allow-list adds only the existing `UI sprite resources` UTOC; existing `PlayCover global`, `UI icon resources`, and `Extern PlayCover` registrations remain.
+  - The exact path predicate adds only the referenced `img_map_zhizhen.uasset` path. It does not enable broad MiniMap/UI export.
+  - The existing two target assets `bg_map_prompt_06` and `Img_BigMap_Select_1` remain in the focused export and are not removed.
+- The project file `MapWorldAssetsExport.csproj` already compiles this source and references CUE4Parse + CUE4Parse-Conversion; no project-file change was needed.
+- Source commit: `2dea955109f9a18b53249657e12ea32c0a198881`; source blob: `90006a9edd3de958979444c70c69e9f283b12c6a`. Re-read from main and verified: three exact target names, UI sprite source included in the focused allow-list, and the one exact marker texture path present.
+- The local build/export has not yet been run after this change. Do not claim the PNG exists until the user's run reports package and Texture2D found plus successful PNG export for `img_map_zhizhen`.
+- Next output directory should be a fresh sibling, e.g. `bigmap_pointer_textures_with_player_marker_20261220`, so prior two-texture export evidence is preserved.
+- No changes to the runtime HUD, Swift source, live reader, Lua, or the widget itself.
