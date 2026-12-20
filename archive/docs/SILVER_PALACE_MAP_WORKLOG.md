@@ -3377,8 +3377,8 @@ Apply the crop transform only to the exact selected PNG (verify its SHA-256 at i
 - It does not prove which runtime code calls `PlayAnimation`, whether the loop actually starts on the off-screen transition, or how the number of loops is configured.
 
 ### Next exact operation
-1. Read only the two exact JSON files above from the fresh output directory and print their complete JSON contents; no rebuild, broad scan, or re-extraction is necessary.
-2. Interpret the channels and keyframes using the already established `Map_Loop` binding map in §107: transform Track 0 is bound to `Img_Track_1`, and Track 1 is bound to `Img_Track_2`.
+1. Completed in §110: the two exact non-2K transform section JSON files were read; no rebuild or further extraction is required for their keyframes.
+2. Completed in §110. The correct serialized mapping is Track 0 → `Img_Track_2` (`Img_BigMap_Select_5`, 168×168) and Track 1 → `Img_Track_1` (`Img_BigMap_Bg_5`, 88×88); see §110 for the binding evidence and exact keyframes.
 3. Separately trace the runtime start/stop calls for `Map_Loop`, `Track_In`, and `Track_Out`. Do not infer playback from the WidgetAnimation names.
 4. Keep Swift HUD, central marker, map projection/crop, player position, C reader, schema, and window chrome untouched until the authentic notched arrow/material and animation are fully grounded.
 
@@ -3388,3 +3388,61 @@ Apply the crop transform only to the exact selected PNG (verify its SHA-256 at i
 - Worklog reread: `archive/docs/SILVER_PALACE_MAP_WORKLOG.md`, blob `36a33af8980aec1d26d3a747469b1cf4db943f94`.
 - `j.txt` remains unchanged at blob `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
 - The exporter fix from §108 was validated by the successful Mac run; no HUD runtime test is claimed.
+
+
+## 110. Non-2K BigMap Pointer Map_Loop scale keyframes read — 2026-12-20
+
+### Raw user result preserved
+- The two complete JSON sections printed by the user are preserved at archive/reports/probes/SilverPalace_Non2K_BigMap_Pointer_MapLoop_Transform_Keys_20261220.txt.
+- They are the exact non-_2K_ UMG_MiniMap_Pointer_C:Map_Loop transform sections, previously recovered after the exporter filename fix (§108–109). No new extraction or rebuild was needed. JSON whitespace in the archive is normalized; object fields, values, tangents, and keyframes are retained.
+
+### Correct track-to-widget binding — explicit correction to §109
+- The original Map_Loop MovieScene binding map in SilverPalace_Non2K_BigMap_Pointer_Animation_Export_20261220.txt proves:
+  - Img_Track_1 is bound to MovieScene2DTransformTrack_1 and MovieSceneFloatTrack_1.
+  - Img_Track_2 is bound to MovieScene2DTransformTrack_0 and MovieSceneFloatTrack_0.
+- The already archived non-_2K_ Pointer WidgetTree trace proves:
+  - Img_Track_1 uses Img_BigMap_Bg_5 (88×88).
+  - Img_Track_2 uses Img_BigMap_Select_5 (168×168).
+- Therefore the correct mapping is **Track 0 → Img_Track_2 / Img_BigMap_Select_5 (168×168)** and **Track 1 → Img_Track_1 / Img_BigMap_Bg_5 (88×88)**. The reverse mapping sentence temporarily recorded in §109 is corrected here and replaced in §109's next-step text. Do not reverse these layers in implementation.
+
+### Exact scale curves
+- Both transform sections use TickResolution 60,000 ticks/second and repeat the same X/Y values in Scale and Scale[1]; the scale is uniform in both axes.
+- Track 0 → Img_Track_2 / 168×168 Img_BigMap_Select_5:
+  - tick 0 (0.0000 s): 1.114701
+  - tick 70,000 (1.1667 s): 1.7385436
+  - tick 71,000 (1.1833 s): 0.7385436
+  - tick 120,000 (2.0000 s): 1.114701
+- Track 1 → Img_Track_1 / 88×88 Img_BigMap_Bg_5:
+  - tick 0 (0.0000 s): 1.0116261
+  - tick 90,000 (1.5000 s): 1.3718134
+  - tick 91,000 (1.5167 s): 0.8756303
+  - tick 120,000 (2.0000 s): 1.0162553
+- The 70,000→71,000 and 90,000→91,000 transitions span 1,000 ticks (about 16.7 ms). Preserve the serialized keyframes/tangents rather than smoothing or replacing them with guessed easing.
+- Both sections serialize translation, rotation, and shear curves at zero. The visible transform animation in these sections is scale; do not add positional drift or rotation to these rings.
+
+### Combined interpretation with existing opacity tracks
+- §107 records the opacity tracks: Img_Track_2 (FloatTrack_0) fades from 1.0 at tick 0 to 0.0 at 70,000 and returns to 1.0 at 120,000; Img_Track_1 (FloatTrack_1) goes 0.64800006 → 1.0 at 20,000 → 0.0 at 90,000 → 0.648 at 120,000.
+- The scale peaks align with each layer's opacity reaching zero: the large 168×168 layer peaks at 70,000 ticks, and the 88×88 layer peaks at 90,000 ticks. This establishes staggered expansion/fade-out pulses in the serialized animation. It does not establish how the original game renderer visually composites the pulses over every intervening frame.
+- This is a more precise basis for the user's described subtle animation around the circular backing arrow than any 2K-widget data.
+
+### What remains unproven
+- The runtime code that starts Map_Loop, including whether it auto-plays or is called explicitly when the character leaves the map bounds, remains unverified.
+- The parent shader graph and exact final rendered output of M_UIFX_BigMap_6 remain separate outstanding work. Do not draw the raw BaseColor texture as the final notched arrow.
+- No Swift HUD changes or live game tests are authorized by this data alone.
+
+### Next exact operation
+1. Trace the non-_2K_ Widget Blueprint/native graph or Lua bridge for PlayAnimation calls targeting Map_Loop, Track_In, and Track_Out; correlate the call condition with the already confirmed out-of-bounds CalcRectIndicator branch.
+2. Keep the shader dependency recovery separate and narrow to M_UIFX_BigMap_6 and its exact referenced mask/noise textures.
+3. Only after playback and material are understood, implement the actual off-screen indicator composite. Keep unrelated HUD and central marker code unchanged.
+
+### Scope guardrails
+- Continue only the off-screen BigMap indicator composite: directional notched arrow, circular backing arrow, and staggered ring pulse.
+- Do not adjust central player marker yaw + 270°, map projection/crop, world position, C reader, JSON schema, or window chrome.
+- Do not substitute rejected icons bg_map_prompt_06, img_map_arrow, or img_map_zhishi.
+
+### State before archival commit
+- main: 76ac1d470cdc7f3cee6b0927aeae9a795c20855f.
+- Rules reread: archive/docs/REPOSITORY_RULES.md, blob 2bf0485c6621b366467ceae364cfc983cc10a20c.
+- Worklog reread: archive/docs/SILVER_PALACE_MAP_WORKLOG.md, blob 048d35fe3ae23fa9bd5fa416bbd585b46f1d853a.
+- j.txt remains unchanged at blob 2539ded92b4f009a6e123df2ecd36fa98def0aa7.
+- No HUD build or runtime behavior test is claimed.
