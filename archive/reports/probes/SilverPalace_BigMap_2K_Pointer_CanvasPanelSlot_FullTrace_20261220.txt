@@ -1,0 +1,698 @@
+SILVER PALACE BIGMAP 2K POINTER CANVASPANELSLOT TRACE
+====================================================
+Generated: 2026-12-20 04:00:25 +01:00
+Mode: one exact Widget package; PlayCover global + Extern UTOCs only
+IoStore GlobalData: initialized from PlayCover global.utoc
+Package: /Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer
+File: SilverPalace/Content/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.uasset
+Exports in package: 92
+Registered VFS sources: 2
+Mounted VFS readers: 1
+Extern zero-GUID Default-key validation: PASS
+
+========== CANVASPANELSLOT 1 ==========
+EXPORT_INDEX_ZERO_BASED=7
+EXPORT_NAME=CanvasPanelSlot_0
+EXPORT_CLASS=CanvasPanelSlot
+PACKAGE_NAME=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer
+OUTER_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.1
+PARENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.1
+CONTENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.0
+OBJECT_JSON:
+{
+  "Type": "CanvasPanelSlot",
+  "Name": "CanvasPanelSlot_0",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanelSlot'",
+  "Outer": {
+    "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.CanvasPanel_34'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.1"
+  },
+  "Properties": {
+    "LayoutData": {
+      "Offsets": {
+        "Right": 0.0,
+        "Bottom": 0.0
+      },
+      "Anchors": {
+        "Maximum": {
+          "X": 1.0,
+          "Y": 1.0
+        }
+      }
+    },
+    "Parent": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.CanvasPanel_34'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.1"
+    },
+    "Content": {
+      "ObjectName": "Button'UMG_MiniMap_Pointer_C:WidgetTree.Button_Track'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.0"
+    }
+  }
+}
+========== CANVASPANELSLOT 2 ==========
+EXPORT_INDEX_ZERO_BASED=8
+EXPORT_NAME=CanvasPanelSlot_2
+EXPORT_CLASS=CanvasPanelSlot
+PACKAGE_NAME=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer
+OUTER_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.1
+PARENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.1
+CONTENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.4
+OBJECT_JSON:
+{
+  "Type": "CanvasPanelSlot",
+  "Name": "CanvasPanelSlot_2",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanelSlot'",
+  "Outer": {
+    "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.CanvasPanel_34'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.1"
+  },
+  "Properties": {
+    "LayoutData": {
+      "Offsets": {
+        "Left": -1.5,
+        "Right": -1.875,
+        "Bottom": 0.0
+      },
+      "Anchors": {
+        "Maximum": {
+          "X": 1.0,
+          "Y": 1.0
+        }
+      },
+      "Alignment": {
+        "X": 0.5,
+        "Y": 0.5
+      }
+    },
+    "Parent": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.CanvasPanel_34'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.1"
+    },
+    "Content": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.4"
+    }
+  }
+}
+========== CANVASPANELSLOT 3 ==========
+EXPORT_INDEX_ZERO_BASED=9
+EXPORT_NAME=CanvasPanelSlot_3
+EXPORT_CLASS=CanvasPanelSlot
+PACKAGE_NAME=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer
+OUTER_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.1
+PARENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.1
+CONTENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.3
+OBJECT_JSON:
+{
+  "Type": "CanvasPanelSlot",
+  "Name": "CanvasPanelSlot_3",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanelSlot'",
+  "Outer": {
+    "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.CanvasPanel_34'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.1"
+  },
+  "Properties": {
+    "LayoutData": {
+      "Offsets": {
+        "Right": 0.0,
+        "Bottom": 0.0
+      },
+      "Anchors": {
+        "Maximum": {
+          "X": 1.0,
+          "Y": 1.0
+        }
+      }
+    },
+    "Parent": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.CanvasPanel_34'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.1"
+    },
+    "Content": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Select'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.3"
+    }
+  }
+}
+========== CANVASPANELSLOT 4 ==========
+EXPORT_INDEX_ZERO_BASED=10
+EXPORT_NAME=CanvasPanelSlot_4
+EXPORT_CLASS=CanvasPanelSlot
+PACKAGE_NAME=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer
+OUTER_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.1
+PARENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.1
+CONTENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.5
+OBJECT_JSON:
+{
+  "Type": "CanvasPanelSlot",
+  "Name": "CanvasPanelSlot_4",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanelSlot'",
+  "Outer": {
+    "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.CanvasPanel_34'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.1"
+  },
+  "Properties": {
+    "LayoutData": {
+      "Offsets": {
+        "Right": 62.5,
+        "Bottom": 62.5
+      },
+      "Anchors": {
+        "Minimum": {
+          "X": 0.5,
+          "Y": 0.5
+        },
+        "Maximum": {
+          "X": 0.5,
+          "Y": 0.5
+        }
+      },
+      "Alignment": {
+        "X": 0.5,
+        "Y": 0.5
+      }
+    },
+    "ZOrder": 1,
+    "Parent": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.CanvasPanel_34'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.1"
+    },
+    "Content": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Pointer'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.5"
+    }
+  }
+}
+========== CANVASPANELSLOT 5 ==========
+EXPORT_INDEX_ZERO_BASED=11
+EXPORT_NAME=CanvasPanelSlot_0
+EXPORT_CLASS=CanvasPanelSlot
+PACKAGE_NAME=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer
+OUTER_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.2
+PARENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.2
+CONTENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.28
+OBJECT_JSON:
+{
+  "Type": "CanvasPanelSlot",
+  "Name": "CanvasPanelSlot_0",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanelSlot'",
+  "Outer": {
+    "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Arrow'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.2"
+  },
+  "Properties": {
+    "LayoutData": {
+      "Offsets": {
+        "Top": 30.0,
+        "Right": 125.0,
+        "Bottom": 37.5
+      },
+      "Anchors": {
+        "Minimum": {
+          "X": 0.5,
+          "Y": 0.5
+        },
+        "Maximum": {
+          "X": 0.5,
+          "Y": 0.5
+        }
+      },
+      "Alignment": {
+        "X": 0.5,
+        "Y": 0.5
+      }
+    },
+    "bAutoSize": true,
+    "Parent": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Arrow'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.2"
+    },
+    "Content": {
+      "ObjectName": "Image'UMG_MiniMap_Pointer_C:WidgetTree.Img_Track_Arrow'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.28"
+    }
+  }
+}
+========== CANVASPANELSLOT 6 ==========
+EXPORT_INDEX_ZERO_BASED=12
+EXPORT_NAME=CanvasPanelSlot_0
+EXPORT_CLASS=CanvasPanelSlot
+PACKAGE_NAME=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer
+OUTER_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.3
+PARENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.3
+CONTENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.22
+OBJECT_JSON:
+{
+  "Type": "CanvasPanelSlot",
+  "Name": "CanvasPanelSlot_0",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanelSlot'",
+  "Outer": {
+    "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Select'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.3"
+  },
+  "Properties": {
+    "LayoutData": {
+      "Offsets": {
+        "Left": -2.0,
+        "Right": -2.5,
+        "Bottom": 0.0
+      },
+      "Anchors": {
+        "Maximum": {
+          "X": 1.0,
+          "Y": 1.0
+        }
+      }
+    },
+    "Parent": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Select'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.3"
+    },
+    "Content": {
+      "ObjectName": "Image'UMG_MiniMap_Pointer_C:WidgetTree.Img_Select'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.22"
+    }
+  }
+}
+========== CANVASPANELSLOT 7 ==========
+EXPORT_INDEX_ZERO_BASED=13
+EXPORT_NAME=CanvasPanelSlot_1
+EXPORT_CLASS=CanvasPanelSlot
+PACKAGE_NAME=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer
+OUTER_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.3
+PARENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.3
+CONTENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.23
+OBJECT_JSON:
+{
+  "Type": "CanvasPanelSlot",
+  "Name": "CanvasPanelSlot_1",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanelSlot'",
+  "Outer": {
+    "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Select'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.3"
+  },
+  "Properties": {
+    "LayoutData": {
+      "Offsets": {
+        "Right": 0.0,
+        "Bottom": 0.0
+      },
+      "Anchors": {
+        "Maximum": {
+          "X": 1.0,
+          "Y": 1.0
+        }
+      }
+    },
+    "Parent": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Select'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.3"
+    },
+    "Content": {
+      "ObjectName": "Image'UMG_MiniMap_Pointer_C:WidgetTree.Img_Select_1'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.23"
+    }
+  }
+}
+========== CANVASPANELSLOT 8 ==========
+EXPORT_INDEX_ZERO_BASED=14
+EXPORT_NAME=CanvasPanelSlot_0
+EXPORT_CLASS=CanvasPanelSlot
+PACKAGE_NAME=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer
+OUTER_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.4
+PARENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.4
+CONTENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.24
+OBJECT_JSON:
+{
+  "Type": "CanvasPanelSlot",
+  "Name": "CanvasPanelSlot_0",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanelSlot'",
+  "Outer": {
+    "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.4"
+  },
+  "Properties": {
+    "LayoutData": {
+      "Offsets": {
+        "Right": 0.0,
+        "Bottom": 0.0
+      },
+      "Anchors": {
+        "Maximum": {
+          "X": 1.0,
+          "Y": 1.0
+        }
+      }
+    },
+    "Parent": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.4"
+    },
+    "Content": {
+      "ObjectName": "Image'UMG_MiniMap_Pointer_C:WidgetTree.Img_Track'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.24"
+    }
+  }
+}
+========== CANVASPANELSLOT 9 ==========
+EXPORT_INDEX_ZERO_BASED=15
+EXPORT_NAME=CanvasPanelSlot_1
+EXPORT_CLASS=CanvasPanelSlot
+PACKAGE_NAME=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer
+OUTER_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.4
+PARENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.4
+CONTENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.2
+OBJECT_JSON:
+{
+  "Type": "CanvasPanelSlot",
+  "Name": "CanvasPanelSlot_1",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanelSlot'",
+  "Outer": {
+    "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.4"
+  },
+  "Properties": {
+    "LayoutData": {
+      "Offsets": {
+        "Right": 52.5,
+        "Bottom": 52.5
+      },
+      "Anchors": {
+        "Minimum": {
+          "X": 0.5,
+          "Y": 0.5
+        },
+        "Maximum": {
+          "X": 0.5,
+          "Y": 0.5
+        }
+      },
+      "Alignment": {
+        "X": 0.5,
+        "Y": 0.5
+      }
+    },
+    "Parent": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.4"
+    },
+    "Content": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Arrow'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.2"
+    }
+  }
+}
+========== CANVASPANELSLOT 10 ==========
+EXPORT_INDEX_ZERO_BASED=16
+EXPORT_NAME=CanvasPanelSlot_2
+EXPORT_CLASS=CanvasPanelSlot
+PACKAGE_NAME=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer
+OUTER_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.4
+PARENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.4
+CONTENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.25
+OBJECT_JSON:
+{
+  "Type": "CanvasPanelSlot",
+  "Name": "CanvasPanelSlot_2",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanelSlot'",
+  "Outer": {
+    "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.4"
+  },
+  "Properties": {
+    "LayoutData": {
+      "Offsets": {
+        "Right": 0.0,
+        "Bottom": 0.0
+      },
+      "Anchors": {
+        "Maximum": {
+          "X": 1.0,
+          "Y": 1.0
+        }
+      }
+    },
+    "bAutoSize": true,
+    "Parent": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.4"
+    },
+    "Content": {
+      "ObjectName": "Image'UMG_MiniMap_Pointer_C:WidgetTree.Img_Track_1'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.25"
+    }
+  }
+}
+========== CANVASPANELSLOT 11 ==========
+EXPORT_INDEX_ZERO_BASED=17
+EXPORT_NAME=CanvasPanelSlot_3
+EXPORT_CLASS=CanvasPanelSlot
+PACKAGE_NAME=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer
+OUTER_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.4
+PARENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.4
+CONTENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.26
+OBJECT_JSON:
+{
+  "Type": "CanvasPanelSlot",
+  "Name": "CanvasPanelSlot_3",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanelSlot'",
+  "Outer": {
+    "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.4"
+  },
+  "Properties": {
+    "LayoutData": {
+      "Offsets": {
+        "Left": -4.0,
+        "Top": -4.0,
+        "Right": -5.0,
+        "Bottom": -5.0
+      },
+      "Anchors": {
+        "Maximum": {
+          "X": 1.0,
+          "Y": 1.0
+        }
+      }
+    },
+    "bAutoSize": true,
+    "Parent": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.4"
+    },
+    "Content": {
+      "ObjectName": "Image'UMG_MiniMap_Pointer_C:WidgetTree.Img_Track_2'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.26"
+    }
+  }
+}
+========== CANVASPANELSLOT 12 ==========
+EXPORT_INDEX_ZERO_BASED=18
+EXPORT_NAME=CanvasPanelSlot_5
+EXPORT_CLASS=CanvasPanelSlot
+PACKAGE_NAME=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer
+OUTER_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.4
+PARENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.4
+CONTENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.27
+OBJECT_JSON:
+{
+  "Type": "CanvasPanelSlot",
+  "Name": "CanvasPanelSlot_5",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanelSlot'",
+  "Outer": {
+    "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.4"
+  },
+  "Properties": {
+    "LayoutData": {
+      "Offsets": {
+        "Right": 0.0,
+        "Bottom": 0.0
+      },
+      "Anchors": {
+        "Maximum": {
+          "X": 1.0,
+          "Y": 1.0
+        }
+      }
+    },
+    "bAutoSize": true,
+    "Parent": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.4"
+    },
+    "Content": {
+      "ObjectName": "Image'UMG_MiniMap_Pointer_C:WidgetTree.Img_Track_3'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.27"
+    }
+  }
+}
+========== CANVASPANELSLOT 13 ==========
+EXPORT_INDEX_ZERO_BASED=19
+EXPORT_NAME=CanvasPanelSlot_1
+EXPORT_CLASS=CanvasPanelSlot
+PACKAGE_NAME=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer
+OUTER_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.5
+PARENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.5
+CONTENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.29
+OBJECT_JSON:
+{
+  "Type": "CanvasPanelSlot",
+  "Name": "CanvasPanelSlot_1",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanelSlot'",
+  "Outer": {
+    "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Pointer'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.5"
+  },
+  "Properties": {
+    "LayoutData": {
+      "Offsets": {
+        "Right": 125.0,
+        "Bottom": 37.5
+      },
+      "Anchors": {
+        "Minimum": {
+          "X": 0.5,
+          "Y": 0.5
+        },
+        "Maximum": {
+          "X": 0.5,
+          "Y": 0.5
+        }
+      },
+      "Alignment": {
+        "X": 0.5,
+        "Y": 0.5
+      }
+    },
+    "bAutoSize": true,
+    "Parent": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Pointer'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.5"
+    },
+    "Content": {
+      "ObjectName": "Image'UMG_MiniMap_Pointer_C:WidgetTree.point'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.29"
+    }
+  }
+}
+========== CANVASPANELSLOT 14 ==========
+EXPORT_INDEX_ZERO_BASED=20
+EXPORT_NAME=CanvasPanelSlot_2
+EXPORT_CLASS=CanvasPanelSlot
+PACKAGE_NAME=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer
+OUTER_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.5
+PARENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.5
+CONTENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.6
+OBJECT_JSON:
+{
+  "Type": "CanvasPanelSlot",
+  "Name": "CanvasPanelSlot_2",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanelSlot'",
+  "Outer": {
+    "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Pointer'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.5"
+  },
+  "Properties": {
+    "LayoutData": {
+      "Offsets": {
+        "Left": -1.0,
+        "Top": -15.0,
+        "Right": 125.0,
+        "Bottom": 125.0
+      },
+      "Anchors": {
+        "Minimum": {
+          "X": 0.5,
+          "Y": 0.5
+        },
+        "Maximum": {
+          "X": 0.5,
+          "Y": 0.5
+        }
+      },
+      "Alignment": {
+        "X": 0.5,
+        "Y": 0.5
+      }
+    },
+    "Parent": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Pointer'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.5"
+    },
+    "Content": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.view'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.6"
+    }
+  }
+}
+========== CANVASPANELSLOT 15 ==========
+EXPORT_INDEX_ZERO_BASED=21
+EXPORT_NAME=CanvasPanelSlot_0
+EXPORT_CLASS=CanvasPanelSlot
+PACKAGE_NAME=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer
+OUTER_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.6
+PARENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.6
+CONTENT_OBJECT_PATH=/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.30
+OBJECT_JSON:
+{
+  "Type": "CanvasPanelSlot",
+  "Name": "CanvasPanelSlot_0",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanelSlot'",
+  "Outer": {
+    "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.view'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.6"
+  },
+  "Properties": {
+    "LayoutData": {
+      "Offsets": {
+        "Top": -34.0,
+        "Bottom": 37.5
+      },
+      "Anchors": {
+        "Minimum": {
+          "X": 0.5,
+          "Y": 0.5
+        },
+        "Maximum": {
+          "X": 0.5,
+          "Y": 0.5
+        }
+      },
+      "Alignment": {
+        "X": 0.5,
+        "Y": 0.5
+      }
+    },
+    "bAutoSize": true,
+    "Parent": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.view'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.6"
+    },
+    "Content": {
+      "ObjectName": "Image'UMG_MiniMap_Pointer_C:WidgetTree.Radius'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap_2K/UMG_MiniMap_Pointer.30"
+    }
+  }
+}
+SUMMARY
+-------
+CanvasPanelSlot exports: 15
+Exports enumerated: 92
+End of trace
