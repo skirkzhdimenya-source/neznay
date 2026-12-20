@@ -3750,3 +3750,42 @@ Apply the crop transform only to the exact selected PNG (verify its SHA-256 at i
 
 ### Scope
 - Read-only IDA database inspection only. No function renames/comments, executable patches, process attachment, live-memory reads, or game writes were added by this correction.
+
+
+## 119. Fix IDA 9.4 segment-name API argument; preserve first bridge trace failure — 2026-12-20
+
+### User-run result preserved verbatim
+- The complete user-pasted IDA output is archived at:
+  archive/reports/ida/SilverPalace_IDA_BigMap_Pointer_Animation_Bridge_Trace_API_Error_20261220.txt.
+- GitHub read-back preserves the exact submitted text; blob SHA: e8d6b7820d527cb901fc0b04a19abf04b45bcb06.
+- Report identifies the active database as SilverPalaceClient, ImageBase 0x100000000, and the intended output file under /tmp/.
+- It enumerated 63 readable segments out of 65 and calculated 86 chunks, but failed before the first ida_bytes.get_bytes call: Chunks scanned: 0 / 86, Bytes returned by get_bytes: 0.
+- Thus all displayed string-hit counts of zero are uninitialized/pre-scan counts, not negative scan findings. No strings/xrefs were actually tested.
+
+### Exact failure and cause
+- The first segment-loop iteration called: ida_segment.get_segm_name(seg.start_ea).
+- In this IDA 9.4 environment, ida_segment.get_segm_name expects a segment_t object, not an EA integer. The user's traceback confirms the SWIG overload rejection.
+- The current official IDAPython reference documents the wrapper as get_segm_name(segment_t s, flags=0); this matches the actual seg object returned by ida_segment.getseg(seg_start).
+- This was a script/API compatibility bug, not an IDB issue or a problem with the user's execution.
+
+### Source correction
+- Updated the exact failing statement in: archive/source/tools/map_asset_inventory/chest_probe/ida_bigmap_pointer_animation_bridge_trace.py.
+- Correct form: seg_name = ida_segment.get_segm_name(seg).
+- No other scan logic, chunk size, output path, hit limits, IDA database names/comments, or game data were changed.
+- Corrected source commit: 60aff7e6c80c1245d3cbf970508b6d4a77d9c27f.
+- Corrected source blob: fa5eced9b4f40eaddfb2db374cf6a8d569db17a4.
+- GitHub read-back confirms the old EA argument is absent and the segment_t argument is present.
+
+### Next exact operation
+- Redownload the corrected script from immutable commit 60aff7e6c80c1245d3cbf970508b6d4a77d9c27f into /tmp/ida_bigmap_pointer_animation_bridge_trace.py.
+- Run that file in the existing IDA 9.4 SilverPalaceClient database via File → Script file….
+- The report output remains /tmp/SilverPalace_IDA_BigMap_Pointer_Animation_Bridge_Trace_20261220.txt. It should progress beyond segment enumeration and show nonzero chunks/bytes before any hit counts are interpreted.
+- The previous report remains an archived error record; the next run should overwrite the /tmp/ working TXT with its new checkpoints and final result. When the run completes or fails, preserve that new user output separately under archive/reports/ida/.
+
+### Scope and safety
+- The trace remains read-only. No function rename/comment, patch, process attachment, live-memory read, or game-memory write was performed.
+- Continue only the non-_2K_ BigMap Pointer animation trigger/animation-player bridge path.
+- Repository rules reread: 2bf0485c6621b366467ceae364cfc983cc10a20c.
+- IDA rules reread: cb041e5dfddbef5d39f53c586d1c2b48b941f4a0.
+- Worklog before this entry: ef3b57fa0344ae490d2ba1a18aeccd69bf38740d.
+- main before this worklog update: 60aff7e6c80c1245d3cbf970508b6d4a77d9c27f.
