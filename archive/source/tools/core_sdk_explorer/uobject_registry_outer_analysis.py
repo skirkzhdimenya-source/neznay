@@ -281,6 +281,10 @@ def analyse():
             f"idx={node['index']} va={node['va']} class={node['class_name']} name={node['name']!r}"
         )
 
+    lines.extend(['', 'OUTER CHAIN TERMINAL STATUSES', '-----------------------------'])
+    for key, count in sorted(chain_statuses.items()):
+        lines.append(f'{key}={count}')
+
     lines.extend([
         '',
         'OUTER CHAIN TERMINAL STATUSES',
