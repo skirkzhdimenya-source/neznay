@@ -1,13 +1,13 @@
 # Silver Palace live map HUD
 
-The HUD consumes the existing read-only live-position reader and draws the original player marker on the already obtained map image. This commit restores the pre-edge-indicator HUD version, which the user identified as the last version where player position worked. The unverified BigMap edge arrow and guessed radius overlay are disabled; the C reader, its memory-reading chain, and JSON schema are unchanged.
+The HUD consumes the existing read-only live-position reader and draws the original player marker on a user-selected map image. The current source is a historical pre-edge-indicator snapshot, restored after the experimental edge-arrow renderer caused regressions. The user has since tested this restored snapshot and reported that the displayed position is still wrong. It is therefore **not a validated working build**, and no successful runtime alignment is claimed. The unverified BigMap edge arrow and guessed radius overlay remain disabled; the C reader source, memory-reading chain, and JSON schema are unchanged.
 
 ## Live position pipeline
 
 - The read-only C process obtains the current SilverPalaceClient Mach task port.
 - Every 200 ms it reads GameEngine → WorldContext → GameInstance → LocalPlayer → PlayerController → Pawn → RootComponent.
 - It reads X/Y/Z from RootComponent + 0x210 and atomically publishes /tmp/sp_live_position.json.
-- The Swift/AppKit HUD polls that JSON every 200 ms, displays X/Y/Z, and draws the player marker using the previously working in-map projection.
+- The Swift/AppKit HUD polls that JSON every 200 ms, displays X/Y/Z, and draws the player marker using a static map-origin projection. The latest user test reports incorrect marker placement; that projection is not currently calibrated against the selected PNG.
 - The JSON schema and C reader remain unchanged.
 
 The privileged reader only reads target memory. It does not suspend the game, write target memory, inject code, create a dump, or alter SIP/code-signing settings. In the observed setup, macOS required the reader to be launched with sudo.
@@ -80,12 +80,12 @@ No Offset or ScaleValue is applied to the full-map origin conversion. HUD zoom a
 
 ## BigMap off-screen direction arrow
 
-Disabled in the restored working baseline. The previous Swift port drew only the BaseColor PNG from `Img_BigMap_Arrow_1` and did not reproduce the `M_UIFX_BigMap_6` material's translucent opacity/distortion/dissolve output; this produced a visible rectangular background. The edge arrow will remain absent until its final material output can be reproduced. Do not copy or draw the raw BaseColor PNG as a finished arrow.
+Disabled in the restored pre-edge source snapshot; this does not imply that player-position alignment is working. The previous Swift port drew only the BaseColor PNG from `Img_BigMap_Arrow_1` and did not reproduce the `M_UIFX_BigMap_6` material's translucent opacity/distortion/dissolve output; this produced a visible rectangular background. The edge arrow will remain absent until its final material output can be reproduced. Do not copy or draw the raw BaseColor PNG as a finished arrow.
 
 ## Important limits
 
 - The HUD uses the existing first-WorldContext/first-LocalPlayer position reader. It does not identify the character by UObject name/class.
-- Player positions outside the configured world rectangle are not clamped to an artificial edge; the restored baseline reports `PLAYER OUTSIDE MAP EXTENT` and does not draw an off-map marker.
+- Player positions outside the configured world rectangle are not clamped to an artificial edge; this source reports `PLAYER OUTSIDE MAP EXTENT` and does not draw an off-map marker.
 - The numeric enum values for MapType.BigMap and MapType.MiniMap remain a strong runtime correlation (1 and 2 respectively), not a direct enum declaration proof. Both use the same validated 10240×8192 map origin.
 - The Swift change has been committed and source-read back, but it has not yet been compiled or run on the target Mac. The first local build/run is the integration test. The assistant's Linux container could not resolve raw.githubusercontent.com, and it cannot compile AppKit code for macOS.
 - The current one-command launcher supervises the HUD and uses the fixed-purpose privileged stop helper on normal exit, interruption, or HUD failure. The helper validates the tracked PID, command line, and process start identity before signalling the reader; it does not use a broad `pkill`.
