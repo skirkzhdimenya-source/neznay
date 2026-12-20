@@ -2851,3 +2851,44 @@ The `+0x38` analysis is only raw-bit correlation between linked and null fields.
 1. Produce a small incremental IDA pass that applies and verifies only the two supported semantic renames above, after checking current names in the persistent IDB. Add short repeatable comments with the evidence and note unresolved filter bits/secondary sequence semantics. Update the cumulative rename manifest only after successful IDA verification.
 2. In the same narrow pass (or a tightly scoped follow-up), inspect `sub_1012DA2A8` around `0x1012DA2B0`, its full pseudocode and direct callers to identify the diagnostic/source-record consumer. Do not label the record as a vtable or an AddCppProperty implementation without this evidence.
 3. Do not repeat CP23's broad offset scan. Keep all other owner-head/FProperty-link candidates unpromoted; keep `FPropertyLayoutValidated=NO`. Preserve the IDA/core binary version mismatch as unresolved until UUID/hash evidence exists.
+
+
+## CP26 source prepared — guarded IDA naming delta, binary identity and AddCppProperty diagnostic consumer (2026-12-20)
+
+### Immutable source and verification
+
+- Added `archive/source/tools/core_sdk_explorer/ffield_registration_diagnostic_ida_probe.py`.
+- Source commit: `ee83323d98f79aedf697c55ae018a8784cc5f209`.
+- Exact Git blob from `fetch_file`: `5fe2b06143a6af06f83cbaedab3f160232060f02`; 22,258 characters.
+- The immutable raw URL was fetched separately from the commit-pinned file URL; both returned exactly the same 22,258-character content (`EXACT_CONTENT_MATCH=true`). The source path is therefore pinned and readback-verified. The earlier helper comparison against `created.result.content_sha` was not meaningful because GitHub's `create_file` response schema returns only `commit_sha`; it does not return a `content_sha`.
+- Syntax compilation has NOT yet been run in the user's environment or the assistant's container. The required user Terminal step is `python3 -m py_compile` on the downloaded source before executing it in IDA.
+
+### Planned guarded IDA naming delta (not applied yet)
+
+The script uses marker `[SP-CORE-SDK-CP26]`, verifies the image base, checks each current name against the expected previous name or a generic IDA name, preserves any analyst-owned non-generic name, checks name collisions, applies only the 10 explicit entries below, writes evidence comments, and verifies the final name/comment for each applicable entry:
+
+- `0x1036244BC` → `UStruct_FindFFieldByName` (current expected `HYP_UStruct_FindFieldByName`).
+- `0x1036795AC` → `UStruct_InitFieldIterator` (current expected `sub_1036795AC`).
+- `0x1012D9708` → `FProperty_RegisterTypeDescriptor`.
+- `0x1012D6800` → `FProperty_RegisterTypeDescriptor_Thunk`.
+- `0x10139C710` → `FArrayProperty_RegisterTypeDescriptor`.
+- `0x10139C768` → `FObjectPropertyBase_RegisterTypeDescriptor`.
+- `0x10132AE30` → `FFieldPathProperty_RegisterTypeDescriptor`.
+- `0x10137B0E8` → `FArrayProperty_CreateRegistrationDescriptor`.
+- `0x101382050` → `FObjectPropertyBase_CreateRegistrationDescriptor`.
+- `0x1012DB9E4` → `FFieldPathProperty_CreateRegistrationDescriptor`.
+
+The first two names reflect the CP25-confirmed lookup/iterator roles. The remaining eight reflect the CP25-verified shared property-type registration path and its three type-specific registration thunks/callbacks. Exact internal callback descriptor C++ class/member names and option-bit enum names remain unresolved. The script must report renamed/already-correct/skipped/collision/comment-error/verified counts; it must not overwrite a different analyst-owned non-generic function name. The cumulative rename recovery manifest is NOT modified now; only add these entries after the user runs the script and the report verifies the IDB changes.
+
+### Additional CP26 read-only diagnostics
+
+- Re-inspects the current IDA input executable and records SHA-256 plus LC_UUID (supports thin Mach-O and common FAT ARM64 input), alongside bundle metadata. This will give a stable identity for the actual IDA image; it does not retroactively identify the separate 1.0.0.31 core dataset.
+- Re-inspects a bounded qword/xref neighborhood around `0x10B62EC78` and fully disassembles/decompiles `sub_1012DA2A8`, the function that loads the `FField::AddCppProperty` string address. Purpose: determine whether the qword record is consumed by an assertion/log/source-location helper or another mechanism. Do not assume it is a vtable or method implementation.
+- Output path: `/tmp/SilverPalace_Reflection_Registration_Diagnostic_IDA_<timestamp>.txt`; copies full report to clipboard.
+
+### Safety and status
+
+- **Status: PREPARED_NOT_RUN.** Do not claim any CP26 rename/comment was applied until a user report shows the resulting final names and verified comments.
+- Static IDA only. The explicit IDB mutation surface is limited to 10 function names and evidence comments. No code bytes, type info, structures, app binary, process memory, live memory or game memory are modified. `FPropertyLayoutValidated=NO` is retained.
+- Source readback was compared across the immutable raw URL and Git file API; local `py_compile` remains outstanding.
+- Next: download the exact immutable source, verify Git blob `5fe2b06143a6af06f83cbaedab3f160232060f02`, run `python3 -m py_compile`, then use IDA **File → Script file…** on `/tmp/ffield_registration_diagnostic_ida_probe.py`. After the result arrives, persist the full report under `archive/reports/ida/`, validate exact changed IDB names/comments, then update only those entries in the cumulative rename registry and Issue #1.
