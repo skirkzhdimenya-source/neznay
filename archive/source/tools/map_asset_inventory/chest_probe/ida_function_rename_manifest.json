@@ -3,7 +3,7 @@
   "project": "Silver Palace / SilverPalaceClient",
   "image_base": "0x100000000",
   "purpose": "Canonical cumulative recovery registry for IDA function names/comments. Ordinary incremental probes must not embed or reapply this file.",
-  "state": "107 entries were applied and verified in the user's active IDA database by the 2026-12-19 RootComponent transform/rotation probe.",
+  "state": "116 entries total: 107 previously verified entries plus 9 CP26 entries applied and verified in the user's active IDA database. CP26 preserved the existing non-generic name j_FProperty_RegisterTypeDescriptor at 0x1012D6800 rather than overwriting it.",
   "source_script": "archive/source/tools/map_asset_inventory/chest_probe/ida_root_component_transform_rotation_probe.py",
   "source_report": "archive/reports/ida/SilverPalace_RootComponent_Transform_Rotation_Probe.txt",
   "entries": [
@@ -648,6 +648,76 @@
       "name": "PlayerCameraManager_ExecGetViewRotation",
       "confidence": "CONFIRMED",
       "evidence": "The PlayerCameraManager method table at 0x10B87B5A0 contains the exact GetViewRotation name pointer followed by this function pointer. Its body reads the camera-manager cache chain at +0x1B0, then +0x340, and copies a three-double view rotation from +0xDE0."
+    },
+    {
+      "ea": "0x1036244BC",
+      "name": "UStruct_FindFFieldByName",
+      "confidence": "CONFIRMED",
+      "evidence": "CP25 fully decompiled the lookup: compares the requested FName against FField+0x20, advances via FField+0x18, and starts from UStruct ChildProperties at +0x50 through the iterator helper. CP26 applied and verified this semantic name and its evidence comment in the active IDB."
+    },
+    {
+      "ea": "0x1036795AC",
+      "name": "UStruct_InitFieldIterator",
+      "confidence": "CONFIRMED",
+      "evidence": "CP25 decompilation shows initialization of the UStruct field-iteration context, current ChildProperties head, index and traversal/filter bits; CP26 applied and verified this semantic name and its evidence comment in the active IDB. The option-bit meanings and secondary sequence semantics remain unresolved."
+    },
+    {
+      "ea": "0x1012D9708",
+      "name": "FProperty_RegisterTypeDescriptor",
+      "confidence": "CONFIRMED",
+      "evidence": "CP25 decompilation shows a shared property-type registration routine that builds a descriptor from type name, flags, metadata and callback, appends it to qword_10D21A500 and inserts it into lookup state qword_10D21A840. CP26 applied and verified this name and its evidence comment."
+    },
+    {
+      "ea": "0x10139C710",
+      "name": "FArrayProperty_RegisterTypeDescriptor",
+      "confidence": "CONFIRMED",
+      "evidence": "CP25 decompilation confirms this thunk supplies the exact FArrayProperty type name, registration flags, metadata addresses and callback 0x10137B0E8 to the shared descriptor registration path. CP26 applied and verified this name and its evidence comment."
+    },
+    {
+      "ea": "0x10139C768",
+      "name": "FObjectPropertyBase_RegisterTypeDescriptor",
+      "confidence": "CONFIRMED",
+      "evidence": "CP25 decompilation confirms this thunk supplies the exact FObjectPropertyBase type name, registration flags, metadata addresses and callback 0x101382050 to the shared descriptor registration path. CP26 applied and verified this name and its evidence comment."
+    },
+    {
+      "ea": "0x10132AE30",
+      "name": "FFieldPathProperty_RegisterTypeDescriptor",
+      "confidence": "CONFIRMED",
+      "evidence": "CP25 decompilation confirms this thunk supplies the exact FFieldPathProperty type name, registration flags, metadata arguments and callback 0x1012DB9E4 to the shared descriptor registration path. CP26 applied and verified this name and its evidence comment."
+    },
+    {
+      "ea": "0x10137B0E8",
+      "name": "FArrayProperty_CreateRegistrationDescriptor",
+      "confidence": "CONFIRMED",
+      "evidence": "CP25 identifies this callback as the FArrayProperty registration callback; its body allocates a 128-byte vtable-backed descriptor-like object and initializes it. Exact descriptor C++ type/member names are not asserted. CP26 applied and verified this name and its evidence comment."
+    },
+    {
+      "ea": "0x101382050",
+      "name": "FObjectPropertyBase_CreateRegistrationDescriptor",
+      "confidence": "CONFIRMED",
+      "evidence": "CP25 identifies this callback as the FObjectPropertyBase registration callback; its body allocates a 120-byte vtable-backed descriptor-like object and initializes it. Exact descriptor C++ type/member names are not asserted. CP26 applied and verified this name and its evidence comment."
+    },
+    {
+      "ea": "0x1012DB9E4",
+      "name": "FFieldPathProperty_CreateRegistrationDescriptor",
+      "confidence": "CONFIRMED",
+      "evidence": "CP25 identifies this callback as the FFieldPathProperty registration callback; its body allocates a 120-byte vtable-backed descriptor-like object and initializes it. Exact descriptor C++ type/member names are not asserted. CP26 applied and verified this name and its evidence comment."
     }
-  ]
+  ],
+  "last_update": {
+    "source_script": "archive/source/tools/core_sdk_explorer/ffield_registration_diagnostic_ida_probe.py",
+    "source_commit": "ee83323d98f79aedf697c55ae018a8784cc5f209",
+    "source_git_blob": "5fe2b06143a6af06f83cbaedab3f160232060f02",
+    "report": "archive/reports/ida/SilverPalace_Reflection_Registration_Diagnostic_IDA_Chat_Transcript_20261220.txt",
+    "report_kind": "Normalized Chat_Transcript from user-pasted IDA output; not byte-identical to local IDA report file.",
+    "verified_new_entries": 9,
+    "skipped_preserved_name": {
+      "ea": "0x1012D6800",
+      "existing_name": "j_FProperty_RegisterTypeDescriptor",
+      "desired_name": "FProperty_RegisterTypeDescriptor_Thunk",
+      "reason": "Guarded script preserved non-generic existing name."
+    },
+    "binary_sha256": "978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b",
+    "macho_uuid": "149022EB-5FDB-350F-8818-F8AB7AE9DAA0"
+  }
 }
