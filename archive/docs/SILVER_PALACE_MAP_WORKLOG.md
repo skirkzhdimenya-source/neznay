@@ -3446,3 +3446,42 @@ Apply the crop transform only to the exact selected PNG (verify its SHA-256 at i
 - Worklog reread: archive/docs/SILVER_PALACE_MAP_WORKLOG.md, blob 048d35fe3ae23fa9bd5fa416bbd585b46f1d853a.
 - j.txt remains unchanged at blob 2539ded92b4f009a6e123df2ecd36fa98def0aa7.
 - No HUD build or runtime behavior test is claimed.
+
+
+## 111. BigMap Lua tick path checked; animation trigger remains outside UpdatePointer — 2026-12-20
+
+### Existing source evidence reread
+- Source: \`archive/reports/probes/SilverPalace_BigMap_UpdatePointer_Lua_Probe.txt\` (the committed read-only Lua/decompilation report; no new decompilation run).
+- In \`c_UMG_BigMap_Main:OnTick\`, source line 997 calls \`self:UpdatePointer(self.RolePosition)\` after \`MapViewMgr:RefreshMapView(DeltaTime)\` and \`MapViewMgr:Refresh(...)\`. Thus the off-screen indicator position/visibility update is driven from the controller's per-frame tick path.
+- \`c_UMG_BigMap_Main:UpdatePointer\` source lines 1018–1035:
+  - calls \`self.MapView:CalcRectIndicator(Position.X, Position.Y)\`;
+  - when \`InEllipse\` is true, collapses \`Panel_Arrow\`, \`Panel_Track\`, and \`Button_Track\`;
+  - otherwise sets those panels visible (hit-test-invisible for the two visual panels);
+  - sets the pointer CanvasSlot position from \`OffsetX/OffsetY\`;
+  - sets parent \`Panel_Track\` angle to \`TargetAngle - 90\`.
+- There is **no** \`PlayAnimation\`, \`PlayAnimationForward\`, \`PlayAnimationReverse\`, \`StopAnimation\`, or equivalent animation invocation inside the exported \`UpdatePointer\` body. Do not attribute \`Map_Loop\`, \`Track_In\`, or \`Track_Out\` playback to this function.
+- \`Pointer_bPlayAnimation\` occurs in the Lua report's \`GeneratedVMBindInfo_ReadOnly\` field-type map and as a serialized string constant. This is only evidence that a VM-bindable boolean key exists; it does not prove that the off-screen pointer sets it or that it starts one of these three animations.
+- The existing native \`USPMapSystem_CalcRectIndicator\` trace confirms the geometry routine and its direct caller path, not an animation callsite.
+
+### Evidence boundary
+- §§107–110 establish that the non-\`_2K_\` Pointer class contains the three WidgetAnimation assets and their bindings/keyframes. Those serialized MovieScene exports contain animation data, not the event/runtime callsite.
+- The previously committed CDO trace reports \`bHasScriptImplementedTick=false\` and \`bHasScriptImplementedPaint=false\` for \`Default__UMG_MiniMap_Pointer_C\`; this alone does not establish that its generated class has no other compiled event/function logic.
+- No current evidence proves whether \`Map_Loop\` auto-plays, is started by a Blueprint-generated function, is started by an animation-player extension, or is controlled outside the Pointer widget by another system.
+
+### Next exact read-only operation
+- Inspect the already-existing fresh JSON output directory \`~/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_transform_sections_fixed_20261220\` and its \`MapWidgetBlueprintExport_Report.txt\`.
+- From that existing export only, enumerate the non-\`_2K_\` Pointer package's \`WidgetBlueprintGeneratedClass\`, \`WidgetAnimationPlayerDataExtension\`, and \`UFunction\` / generated-function objects; read their serialized \`Animations\`, \`Extensions\`, \`Children\`, function script/bytecode fields, and any animation/autoplay flags.
+- Do not rerun the exporter or touch the Pak/UTOC sources unless that inspection proves a required class/function object was not dumped. Do not broaden to 2K Pointer.
+- After inspecting the class/function objects, search the Lua/native bridge only for a concrete missing link if the class export does not contain the playback logic.
+
+### Scope guardrails
+- Continue only the off-screen BigMap indicator composite and animation trigger.
+- Keep the two confirmed Track mappings and keyframes from §110 unchanged.
+- Do not adjust the central marker \`yaw + 270°\`, map projection/crop, player world position, C reader, JSON schema, or window chrome.
+- No HUD code was changed and no runtime playback behavior was tested.
+
+### State before archival commit
+- \`main\`: \`5864b6aabc2c8dd3f43846f619e0daf1229feda3\`.
+- Rules reread: \`archive/docs/REPOSITORY_RULES.md\`, blob \`2bf0485c6621b366467ceae364cfc983cc10a20c\`.
+- Worklog reread: \`archive/docs/SILVER_PALACE_MAP_WORKLOG.md\`, blob \`c0c264779c8c3ddaa3dabd85453c7e68362a5859\`.
+- \`j.txt\` remains unchanged at blob \`2539ded92b4f009a6e123df2ecd36fa98def0aa7\`.
