@@ -1,13 +1,13 @@
 # Silver Palace live map HUD
 
-The HUD consumes the existing read-only live-position reader and overlays the player marker on the already obtained map image. The C reader and its memory-reading chain are unchanged.
+The HUD consumes the existing read-only live-position reader and overlays the player marker plus the BigMap off-screen direction arrow on the already obtained map image. The C reader, its memory-reading chain, and the JSON schema are unchanged.
 
 ## Live position pipeline
 
 - The read-only C process obtains the current SilverPalaceClient Mach task port.
 - Every 200 ms it reads GameEngine → WorldContext → GameInstance → LocalPlayer → PlayerController → Pawn → RootComponent.
 - It reads X/Y/Z from RootComponent + 0x210 and atomically publishes /tmp/sp_live_position.json.
-- The Swift/AppKit HUD polls that JSON every 200 ms, displays X/Y/Z, and draws a marker on the selected map image.
+- The Swift/AppKit HUD polls that JSON every 200 ms, displays X/Y/Z, draws the player marker, and displays the authentic BigMap edge arrow when the projected marker leaves the configured inner map rectangle.
 - The JSON schema and C reader remain unchanged.
 
 The privileged reader only reads target memory. It does not suspend the game, write target memory, inject code, create a dump, or alter SIP/code-signing settings. In the observed setup, macOS required the reader to be launched with sudo.
@@ -29,7 +29,7 @@ clang -O2 -Wall sp_live_position_reader.c -o sp_live_position_reader
 swiftc -swift-version 5 -O -framework Cocoa -framework ImageIO -framework UniformTypeIdentifiers SilverPalaceHUD.swift -o SilverPalaceHUD
 ~~~
 
-The current map HUD requires AppKit, ImageIO, and UniformTypeIdentifiers. The C reader is the same existing source; rebuilding it is not required if the already working binary is present.
+The current map HUD requires AppKit, ImageIO, and UniformTypeIdentifiers. The C reader is the same existing source; rebuilding it is not required if the already working binary is present. The one-command launcher also stages the already exported `Img_BigMap_Arrow_1.png` texture into the HUD directory.
 
 ## Run
 
@@ -47,7 +47,8 @@ sudo ./sp_live_position_reader "$PID" /tmp/sp_live_position.json
 
 ~~~bash
 cd ~/SilverPalaceHUD
-./SilverPalaceHUD /tmp/sp_live_position.json
+cp "$HOME/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png" img_bigmap_arrow_1.png
+./SilverPalaceHUD /tmp/sp_live_position.json img_map_arrow.png img_bigmap_arrow_1.png
 ~~~
 
 4. Open the macOS menu-bar item SP HUD → Choose Map Image… and select the already assembled full map image. The HUD stores the selected file path in UserDefaults, so it will be restored on later launches. If the file is moved, select it again.
@@ -74,16 +75,38 @@ These origin pixels are normalized by 10240×8192 and then projected into the se
 
 The image is drawn aspect-fit without being stretched. If its aspect ratio differs from 1.25 by more than 1%, the HUD warns ASPECT MISMATCH; alignment unverified. If the aspect ratio matches, it reports that the aspect matches but still labels the full image extent as assumed. A matching aspect ratio does not prove that the selected image is uncropped, correctly oriented, or geographically identical to the runtime map. Confirm those properties visually before treating the marker as calibrated.
 
-No Offset or ScaleValue is applied: those values belong to the currently panned/zoomed game widget, not the static full-map origin.
+No Offset or ScaleValue is applied to the full-map origin conversion. HUD zoom and pan are then applied by the local image-view transform; the player projection is evaluated against that displayed image rectangle.
+
+## BigMap off-screen direction arrow
+
+The edge indicator uses the exact texture exported from:
+
+`/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1`
+
+The launcher expects the existing local PNG at:
+
+`~/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png`
+
+No broad asset re-export is needed. The launcher copies that file to `~/SilverPalaceHUD/img_bigmap_arrow_1.png`. A missing source file stops the launch and prints the exact path to restore.
+
+The geometry follows the game data and UMG export:
+
+- `c_mapconfigtable.data` gives BigMap `RectLengthRatio=0.8` and `RectWidthRatio=0.8`.
+- `USPMapSystem_CalcRectIndicator` checks the target against a rectangle centered in the map view, then clips the ray from the view center to the nearest rectangle edge. Its angle is the target-vector angle from +X.
+- The edge marker is placed at that intersection. The authentic arrow image uses its 60×48 UMG brush, vertical scale 5, and 70-unit radial offset. The source PNG artwork points upward; the combined image/parent rotation is `TargetAngle+90°` in the HUD's y-down drawing coordinates.
+- The HUD scales those UMG dimensions against the saved BigMap reference viewport 2560×1440, so the 70-unit offset and 60×240 drawn arrow remain proportionate as the window is resized.
+- When the projected player position remains inside the 80%×80% rectangle, the regular player marker stays at its exact projected position and the off-screen arrow is hidden. When it leaves that rectangle because of HUD zoom/pan or map-extent overflow, the marker is placed at the clipped edge and the BigMap arrow points toward the player.
+
+The PNG is the exact BaseColor texture, not the full `M_UIFX_BigMap_6` material. Its shader distortion/dissolve treatment and animation are not reproduced in AppKit; the HUD reproduces the texture, brush proportions, placement, and angle composition.
 
 ## Important limits
 
 - The HUD uses the existing first-WorldContext/first-LocalPlayer position reader. It does not identify the character by UObject name/class.
-- Player positions outside the configured world rectangle are not clamped to the map edge; the HUD reports PLAYER OUTSIDE MAP EXTENT.
+- Player positions outside the configured world rectangle are projected to the same 80%×80% edge indicator rectangle when finite; the status label still reports that the player is outside the configured map extent.
 - The numeric enum values for MapType.BigMap and MapType.MiniMap remain a strong runtime correlation (1 and 2 respectively), not a direct enum declaration proof. Both use the same validated 10240×8192 map origin.
 - The Swift change has been committed and source-read back, but it has not yet been compiled or run on the target Mac. The first local build/run is the integration test. The assistant's Linux container could not resolve raw.githubusercontent.com, and it cannot compile AppKit code for macOS.
-- Current build limitation: `run_live_map_hud.sh` detaches the reader, so quitting the HUD alone does not stop it. Until the lifecycle fix is implemented, stop it manually with `sudo pkill -TERM -x sp_live_position_reader`.
-- Next-version requirement: the launcher must manage HUD and reader as one session; quitting the HUD or terminating the launcher must stop only the exact reader process it started, including on startup failure or HUD crash. Use a tracked PID/session identity and a narrowly scoped privileged stop helper; do not kill unrelated reader processes.
+- The current one-command launcher supervises the HUD and uses the fixed-purpose privileged stop helper on normal exit, interruption, or HUD failure. The helper validates the tracked PID, command line, and process start identity before signalling the reader; it does not use a broad `pkill`.
+- The first local build/run remains the integration test because this source has not yet been compiled or run on the target Mac.
 ## One-command launch (first-time privileged setup, then no password prompts)
 
 Open Silver Palace in PlayCover first. In Terminal, run this single command:
