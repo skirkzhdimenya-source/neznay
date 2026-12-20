@@ -2685,4 +2685,39 @@ The `+0x38` analysis is only raw-bit correlation between linked and null fields.
 - Prepare a narrow read-only IDA trace that anchors itself in UE Reflection context first: existing UE/Reflection IDA names, strings/xrefs mentioning `FProperty`, `FField`, `UStruct`, `ChildProperties`, `PropertyLink` and related property classes, plus known reflection accessors already present in the persistent IDB. For each rooted function, emit full local disassembly/decompiler context, direct callers/callees and the exact offset loads/stores; retain only sites where the same object base and actual loop/dataflow are established.
 - Use current IDB names and known function hypotheses; do not make up names or reapply the historical manifest. Keep any future rename operation a separate incremental delta after the function's behavior is actually confirmed.
 - The current CP23 broad candidate functions (e.g. `sub_108A6B280`, `sub_10849CE80`, `sub_10153FC50`, `sub_1058FA2AC`) are only triage leads; their bodies have not yet been reviewed and they must not be renamed or assumed to be Unreal functions.
-- Continue to keep all conclusions scoped to the existing 1.0.0.31 IDA image/core pairing. The IDA database scan itself does not validate whether the older 1.0.0.31 core data layout matches app 1.0.0.33.
+- The CP23 report's input is the PlayCover `SilverPalaceClient` path, but it does not record `CFBundleShortVersionString`, `CFBundleVersion`, Mach-O UUID or binary hash. Therefore the IDA image's exact app build is NOT established and no `1.0.0.31` IDA-image/core pairing is proven yet. CP24 must read the adjacent `Info.plist`; compare version/build before using CP23 addresses to interpret core 1.0.0.31. Do not generalize to app 1.0.0.33.
+
+## CP24 — Unreal Reflection anchor IDA probe prepared (not run) (2026-12-20)
+
+### Source and immutable revision
+
+- Added `archive/source/tools/core_sdk_explorer/ffield_reflection_anchor_ida_probe.py`.
+- Immutable source commit: `a6dfd4f0d6cf859a8add88f5baf13496adea9d6a`; Git blob: `a736255c2b2dc34966e363e15c31b0c33515179b`.
+- Source readback from current `main` matches the exact Git blob; 18,087 UTF-8 bytes / 495 lines. The assistant-side container could not fetch raw.githubusercontent.com due DNS restrictions, so an assistant-side `py_compile` result is NOT claimed. The user run block should verify the Git blob and use `python3 -m py_compile` (which only parses/compiles and does not import IDA modules) before opening it in IDA.
+- Script expects image base `0x100000000` and is for IDA Pro 9.4 ARM64.
+
+### Purpose and scope
+
+- CP24 follows CP23's false positives by finding UE Reflection anchors first, not by repeating a full instruction/displacement census.
+- Searches IDA strings for specific Unreal reflection tokens: `FProperty`, `FField`, `UStruct`, `UClass`, `UFunction`, `ChildProperties`, `PropertyLink`, common property subclasses, `Offset_Internal`, `ElementSize`, `ArrayDim`, and related helper identifiers.
+- For each matching string, emits the exact string EA/text, token matches, data xrefs, source instruction and containing function where present.
+- Enumerates existing IDA names using reflection-specific needles; broad generic `link`/`field` matching is avoided.
+- Selects functions referenced by reflection strings and existing names. CP23's ten highest-scoring candidate functions are added only as explicit triage leads, never as assumed Unreal Reflection code.
+- For up to 100 selected functions, emits exact candidate-displacement sites and local disassembly windows, string-xref context, direct callers/callees and existing function comments. Hex-Rays pseudocode is attempted for at most the top 35; unavailable/error states are reported.
+- Reads the input binary path, file size/mtime and the adjacent bundle `Info.plist` keys `CFBundleIdentifier`, `CFBundleName`, `CFBundleShortVersionString`, `CFBundleVersion` to establish the actual app build represented by the current IDA input.
+- The report copies to clipboard and is written to `/tmp/SilverPalace_Reflection_Anchors_IDA_<timestamp>.txt`.
+
+### Safety and limitations
+
+- Static IDA database only. No process attach, live-memory read, game write, byte patch, IDB rename, comments, type changes or structure mutation.
+- No historical rename manifest is applied. Existing persistent IDB naming is read only.
+- It inspects only the current IDA input's strings, names and selected functions; missing strings/xrefs do not prove that a capability or structure is absent. Optimized code, indirect references and stripped strings may require separate narrow follow-up.
+- Candidate offsets are printed as raw displacements with their instruction context; CP24 does not assign Unreal member names and does not promote CPF bit meanings.
+- `FPropertyLayoutValidated=NO` remains mandatory.
+
+### Execution status and next step
+
+- **Status: PREPARED_NOT_RUN.** The assistant has not executed this source in the user's active IDA database.
+- Download the exact immutable source, verify Git blob `a736255c2b2dc34966e363e15c31b0c33515179b`, run `python3 -m py_compile` as a syntax-only check, then execute that exact local file in the existing IDA database via **File → Script file…**. Do not run it as a normal Python program; it imports IDA modules.
+- Review `Info.plist` version/build first. CP23's report did not record bundle version, Mach-O UUID or binary hash, so the exact version of its IDA input is unknown. Do not call it a proven 1.0.0.31 IDA/core pairing until the bundle metadata confirms it.
+- Then review strings/xrefs and pseudocode to identify genuine Unreal Reflection functions. Continue to treat CP23's offset pairs as untrusted triage only; inspect real object-base data flow, loops and callers/callees before any semantic naming.
