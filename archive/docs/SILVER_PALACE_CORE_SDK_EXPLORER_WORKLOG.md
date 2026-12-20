@@ -483,3 +483,40 @@ Next: user runs this source together with `core_address_space_probe.py` from tha
 - Candidate formula to watch, **not an assumption**: 16 offset bits gives index 373074 → block 5 / byte offset `0xB152`, and index 1711570 → block 26 / byte offset `0x1DD2`. The probe also tests other splits and doubled offsets; only consistent decoded entries across both independent IDs can support a formula.
 
 Next: download both source files from immutable revision `0e62f53b558dbdf87ddf9164f7eedfb05d43b537`, run `python3 -m py_compile`, then the candidate probe on the existing core. Review all candidate formulas and raw control fields. Do not interpret the second FName word or claim the high16/low16 split until the evidence discriminates it from alternatives.
+
+
+## CP2 FNameEntryId encoding strongly supported by two control IDs (2026-12-20)
+
+### User-run candidate probe
+- User ran `fname_entry_id_candidate_probe.py` from immutable revision `0e62f53b558dbdf87ddf9164f7eedfb05d43b537` against the existing `~/sp.multikey.core`. The two source downloads completed, `python3 -m py_compile` completed without an error, the probe completed, and clipboard returned exit 0.
+- Raw-result artifact created at `archive/reports/probes/SilverPalace_FNameEntryId_Candidate_Probe_20261220.txt`. **Important preservation limitation:** the chat paste contained long per-candidate decoded text and `raw=` payload hex fields. The committed artifact is an explicitly labelled compact transcription, not a byte-identical/full verbatim copy; those long payload dumps were not reproduced. The transcript still records all 32 candidate outcomes, all control-object fields, counters and statuses. Do not claim verbatim preservation.
+- Core: existing `/Users/denisrazuvaev/sp.multikey.core`, 11,733,532,672 bytes. Re-read allocator state: CurrentBlock=174, CurrentByteCursor=0x9348, BlocksTableVA=0x10D6BDED0.
+- Controls read: 4/4. Two unique first FName words. Total reads 82/82, zero failures, 14,296 bytes. Core read-only; no new capture, attach, game write or IDA change.
+
+### Mapping rule supported by both IDs
+The only tested formula that coherently resolves both distinct IDs to single printable names is:
+- `BlockIndex = EntryId >> 16`
+- `OffsetBytes = (EntryId & 0xFFFF) * 2`
+- `EntryVA = Blocks[BlockIndex] + OffsetBytes`
+
+Exact tested mappings:
+1. `EntryId=0x0005B152` (373074): block 5, raw offset 0xB152, byte offset 0x162A4; block pointer `0x78F21C010`; entry VA `0x78F2322B4`; header `0x02C0` → length 11, narrow; strict decode gives **`SPMapStatus`**. This same ID occurs in MapType1, MapType2 and MapType3.
+2. `EntryId=0x001A1DD2` (1711570): block 26, raw offset 0x1DD2, byte offset 0x3BA4; block pointer `0x78F37C010`; entry VA `0x78F37FBB4`; header `0x0534` → length 20, narrow; strict decode gives **`Default__SPMapStatus`**. This ID occurs in UnconfiguredMapType0.
+
+### Competing formulas / rejection evidence
+- The 15-bit split with multiplier 1 does decode the second ID to `OcclusionStartupTimerHandle`, but fails the first ID: block 11 / offset 0x3152 begins with header 0x0078, length 1, followed by a strict decode error. Therefore it does not explain the pair and is not accepted.
+- The 16-bit split with multiplier 1 fails both: the first ID points to a wide/gibberish decode (header 0x7461); the second produces a strict UTF-8 decode error (header 0x5F72).
+- Other tested splits (12..20 offset bits, multipliers 1 and 2) yield out-of-range blocks, zero-length records, strict decode errors, or non-printable/gibberish results. Probe counters: 32 tested; 4 block-out-of-range; 3 zero-length; 16 strict decode errors; 3 printable decodes. Of the 3 printable decodes, only the two names above form a coherent mapping for both distinct control IDs.
+- The printable string from one candidate alone is not sufficient; the two-ID consistency is the deciding evidence.
+
+### Confidence and boundaries
+- FNameEntryId packing as high 16-bit block index plus low 16-bit offset in 2-byte units: **high confidence / strongly supported for this core snapshot**, because two distinct IDs from four known UObject controls resolve to coherent, context-consistent entries while the enumerated alternatives do not resolve both.
+- This does **not** mean the entire FNamePool/FName layout is validated. The probe itself reports `FNamePoolLayoutValidated=NO`, `FNameDecodingPerformed=NO`, and `FNAME_ENTRY_ID_STATUS=UNRESOLVED`; retain these source-level statuses, while documenting the analyst's stronger but bounded assessment above. No pool-wide or bulk FName export has been performed.
+- The second raw word at object +0x1C remains uninterpreted: values are 0x7FFD5C6F, 0x7FFEB439, 0x7FFEB429 and 0. Do not call it Number, DisplayIndex, or any other named field yet.
+- Wide FNameEntry encoding remains unverified. Earlier scan covered only the entire active block through cursor (660 narrow entries) and first 512 bytes of each initialized block (1,831 prefix entries); no wide entry was found there. This is a bounded negative, not proof of absence.
+- No EName mapping, casing/display semantics, Number semantics, or full FName struct layout is established.
+
+### Next concrete step
+- Do not repeat the 32-formula probe, 175-slot pointer scan, or exact active-block cursor walk.
+- Move to a bounded GUObjectArray/FUObjectArray structure-discovery stage using the existing read-only address-space reader. Establish the global slot, FUObjectArray, ObjObjects, Objects pointer table, chunk pointers, and FUObjectItem separately; validate counts and readable extents before enumerating.
+- Once a few UObject records are independently validated across more than one object-array chunk, use their first raw FName word to test additional IDs against the now strongly supported mapping rule. Keep the second FName word raw until a controlled Number/DisplayIndex test exists. No bulk export and no IDA changes.
