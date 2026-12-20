@@ -151,6 +151,28 @@ GitHub tracking issue: https://github.com/skirkzhdimenya-source/neznay/issues/1
 - Пока CP1 не COMPLETE, FNamePool не трогать.
 
 ### CP2 — FNamePool layout + первая выборка строк
+#### CP2 candidate address/layout discovery probe added — not yet executed (2026-12-20)
+
+- Added `archive/source/tools/core_sdk_explorer/fname_pool_candidate_layout_probe.py`.
+- Current source blob: `086d1aa34e598c32d32f2ca6c867bb40088f0c8b`.
+- The probe imports the already validated `core_address_space_probe.py` from the same directory; both source files must be downloaded into `/tmp/` before execution.
+- It re-parses the core through the CP1 reader and independently locates the embedded main ARM64 MH_EXECUTE header by inspecting executable segments and its `__TEXT` vmaddr. It computes the preferred-to-runtime slide instead of blindly using the old remembered value.
+- It inspects the historical `NameRegistry` candidate `0x10D6BDE00` in two domains:
+  1. as a core/runtime VA directly;
+  2. as a preferred/IDA VA translated by the computed embedded-main-image slide.
+- If the embedded image cannot be uniquely identified, it may inspect `candidate + 0x4D0000) only as a clearly labelled historical fallback, never as a verified translation.
+- For each mapped candidate window it prints raw bytes, qword/low32/high32 views, address-map classification for pointer-like qwords, and bounded 0x30-byte samples from mapped pointer targets.
+- It does **not** assume the candidate is an FNamePool; does not parse Lock/CurrentBlock/CurrentByteCursor/Blocks; does not assume 64-KiB blocks, header bits, stride, or alignment; does not decode `None` or any FName string; does not bulk-scan 11 GB.
+- Output: `/tmp/SilverPalace_FNamePool_Candidate_Layout_Probe.txt`.
+- The source imports CP1 reader, so use the same immutable commit for both files to avoid API mismatch.
+- **Execution status: NOT RUN.** The script is diagnostic only; candidate remains unresolved until output is reviewed.
+
+### CP2 discovery acceptance before writing a decoder
+- Establish whether `0x10D6BDE00` is already a runtime VA or a preferred/IDA VA; record exact conversion from embedded image evidence.
+- Identify whether the candidate bytes themselves resemble a structure, a pointer slot, or unrelated data, based on the raw bytes and target ranges, not on assumed offsets.
+- If there are block-pointer-like qwords, trace their targets only as raw captured memory and record their mapping; do not infer block index/capacity yet.
+- Only after this, determine FNamePool/Allocator offsets from independent corroborating evidence and design the actual string decoder.
+
 - Начать с кандидата 0x10D6BDE00 только после того, как его происхождение/адресный domain (preferred VA vs runtime VA) восстановлен по evidence.
 - Найти pointer references/structure initializer в image data, если возможно, и проверить, указывает ли кандидат на глобал или на вложенную allocator structure.
 - Подтвердить все offsets и размер blocks; сравнить разные гипотезы на нескольких независимых проверках.
@@ -245,4 +267,4 @@ Special tests:
 - Source: `archive/source/tools/core_sdk_explorer/core_address_space_probe.py`, blob `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`; successfully compiled and executed by user.
 - Raw report is at the canonical path above after the GitHub move.
 - Current CP1 status: **COMPLETE**.
-- CP2 status: NOT STARTED.
+- CP2 status: candidate address/layout discovery probe prepared in `archive/source/tools/core_sdk_explorer/fname_pool_candidate_layout_probe.py` (blob `086d1aa34e598c32d32f2ca6c867bb40088f0c8b`); not yet executed. FNamePool layout and name decoding remain NOT STARTED.
