@@ -1,0 +1,77 @@
+SILVER PALACE HUD DIAGNOSTIC
+Date=2026-12-20 05:50:28 +0100
+ProductName:		macOS
+ProductVersion:		26.5
+BuildVersion:		25F71
+
+=== SOURCE REVISION ===
+SOURCE_REV="7befd1c6d7b1d6de90f4fd64b279e4434d4ada6c"
+RAW="https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/$SOURCE_REV/archive/source"
+
+=== LOCAL FILE HASHES ===
+aa4f72de9e2dd3e6d43efef4697305428ec424d87b1d5b3b48f8eaf30a05db0c  /Users/denisrazuvaev/SilverPalaceHUD/SilverPalaceHUD.swift
+a1f922935bc92479d8c9df16544adab830f32643da972284cb89f3afa0d94a03  /Users/denisrazuvaev/SilverPalaceHUD/SilverPalaceHUD
+6b755660cd25b4b8dcfa77e4812a3084af9cfd8cb62b8ad82d0f2068f19095d3  /Users/denisrazuvaev/SilverPalaceHUD/sp_live_position_reader.c
+a8e3bc4644274e21ca30860b38cf521da275293f2f299b79158f1ece1fb2b431  /Users/denisrazuvaev/SilverPalaceHUD/sp_live_position_reader
+7648b062ab37c6241e17f7074c561215afae50888b228aab9978dc975162d1d2  /Users/denisrazuvaev/SilverPalaceHUD-run.sh
+
+=== INSTALLED PRIVILEGED HELPERS ===
+-rwxr-xr-x  1 root  wheel  35400 Dec 19 20:20 /Library/PrivilegedHelperTools/SilverPalaceHUD/sp_live_position_reader
+-rwxr-xr-x  1 root  wheel   5997 Dec 19 20:20 /Library/PrivilegedHelperTools/SilverPalaceHUD/start_reader
+-rwxr-xr-x  1 root  wheel   3520 Dec 19 20:20 /Library/PrivilegedHelperTools/SilverPalaceHUD/stop_reader
+
+=== RUNNING PROCESSES ===
+26134 26114 Sun Dec 20 05:50:18 2026     /bin/bash /Users/denisrazuvaev/SilverPalaceHUD-run.sh
+26208     1 Sun Dec 20 05:50:22 2026     /Library/PrivilegedHelperTools/SilverPalaceHUD/sp_live_position_reader 48695 /tmp/sp_live_position.json
+26219 26134 Sun Dec 20 05:50:22 2026     /Users/denisrazuvaev/SilverPalaceHUD/SilverPalaceHUD /tmp/sp_live_position.json /Users/denisrazuvaev/SilverPalaceHUD/img_map_arrow.png
+26270 26267 Sun Dec 20 05:50:28 2026     tee /tmp/SilverPalaceHUD-diagnostic-20261220-055028.txt
+48695     1 Sat Dec 19 16:03:33 2026     /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+
+=== LIVE POSITION JSON ===
+File=/tmp/sp_live_position.json Size=354 Modified=2026-12-20 05:50:28 +0100
+{"status":"ok","pid":48695,"sequence":29,"unix_time":1797742228.583132,"x":132148.800478393,"y":31306.885207434,"z":32429.001096098,"yaw":9.693417810,"game_engine":"0xA61C54C10","world_context":"0xA5FD22410","game_instance":"0xA69CCB490","local_player":"0xA5F83D510","player_controller":"0xA6F4C2810","pawn":"0xAAB56F810","root_component":"0xA2D6D3810"}
+
+=== READER LOG ===
+Reader stopped.
+Task port acquired. Read-only polling active.
+PID: 48695
+Image: /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+Image header: 0x1000C4000
+__TEXT vmaddr: 0x100000000
+Runtime slide: 0xC4000
+Runtime GameEngine global slot: 0x10D63F620
+Output JSON: /tmp/sp_live_position.json
+Polling interval: 200 ms (5 Hz). Press Ctrl+C to stop.
+Reader stopped.
+Task port acquired. Read-only polling active.
+PID: 48695
+Image: /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+Image header: 0x1000C4000
+__TEXT vmaddr: 0x100000000
+Runtime slide: 0xC4000
+Runtime GameEngine global slot: 0x10D63F620
+Output JSON: /tmp/sp_live_position.json
+Polling interval: 200 ms (5 Hz). Press Ctrl+C to stop.
+Reader stopped.
+Task port acquired. Read-only polling active.
+PID: 48695
+Image: /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+Image header: 0x1000C4000
+__TEXT vmaddr: 0x100000000
+Runtime slide: 0xC4000
+Runtime GameEngine global slot: 0x10D63F620
+Output JSON: /tmp/sp_live_position.json
+Polling interval: 200 ms (5 Hz). Press Ctrl+C to stop.
+Reader stopped.
+Task port acquired. Read-only polling active.
+PID: 48695
+Image: /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+Image header: 0x1000C4000
+__TEXT vmaddr: 0x100000000
+Runtime slide: 0xC4000
+Runtime GameEngine global slot: 0x10D63F620
+Output JSON: /tmp/sp_live_position.json
+Polling interval: 200 ms (5 Hz). Press Ctrl+C to stop.
+Reader stopped.
+Task port acquired. Read-only polling active.
+Reader stopped.
