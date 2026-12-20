@@ -3086,3 +3086,27 @@ The three CP27 partial rows were traced to CP10's broad UCLASS fallback: `class_
 ### Next step
 
 Run CP28 once. Review the complete concrete class histograms, all suffix-only rows, and FField-owner joins. Only then define a corrected source-object category filter and calculate the final expected type count. Do not rerun CP27 or reread the core unless the catalog proves insufficient.
+
+
+## CP28 first attempt — audit blocked by source SyntaxError; preserved and corrected (2026-12-20)
+
+### User result and exact status
+
+- User ran the CP28 wrapper against the already existing CP27 gzip. Source blob check passed: `73cdd4c959b7388738f4691165fc7f6819451624`.
+- Full compile failed at line 255 with `SyntaxError: unmatched ')'`. The initial report states `COMPILE_STATUS=1`; `SELF_TEST_EXIT_STATUS=NOT_RUN`; `PROBE_EXIT_STATUS=NOT_RUN`. Therefore **no classification audit ran**, and no class histogram / owner-join result exists yet.
+- The report file is only the 130-byte failure receipt: `archive/reports/probes/SilverPalace_CP28_Classification_Audit_20261220_170101.txt`; Git blob `e16d12be074fc803c71eacaf70905a1589ccc99e`; readback VERIFIED.
+- The Terminal tee log preserves the command output through the syntax error and `PIPE_EXIT_STATUS=0`: `archive/reports/probes/SilverPalace_CP28_Classification_Audit_Terminal_20261220_170101.txt`; Git blob `6dc817dc6f2cb384042e47fa2cc5c9a371846005`; readback VERIFIED. It does not contain later wrapper lines printed outside the tee pipeline.
+- The complete user-pasted terminal result, including report/terminal archive commits and repository invariants, was separately saved as a normalized (not byte-identical) Chat_Receipt: `archive/reports/probes/SilverPalace_CP28_Classification_Audit_Chat_Receipt_20261220_170101.txt`; Git blob `fc74dafef86e233b6998b4808f4b1cab0fef2a38`; readback verified. No credentials were present.
+
+### Source defect and fix
+
+- The faulty line at the end of the initial `report = [ ... ` block closed it with `])` immediately before the source-class histogram loop. The correct closure is `]`; the later `report.extend([...])` closures remain `])`.
+- Corrected immutable source is `archive/source/tools/core_sdk_explorer/reflection_catalog_classification_audit.py`.
+- Fix commit: `6a3ff8119b0f9be9447c3e210f038d3dee01204a`.
+- Corrected Git blob: `4442bd7e0784a7b41b25c8928850e2abe5013e2c`; read back from main, 16,216 characters / 360 lines.
+- The corrected report-construction section was separately passed to Python's built-in `compile(..., "exec")`. Full-file `py_compile` on the corrected immutable source has **not** yet been run; the next user wrapper must verify it and stop before audit if it fails.
+- No catalogue data has been changed. No core read, new capture, process attach, live-memory read, game write or IDA mutation.
+
+### Next step
+
+Rerun CP28 once using only the corrected immutable commit/blob above. The wrapper must verify the corrected source hash, run full-file `py_compile`, self-test, then audit the existing local gzip. Capture the entire wrapper output in the Terminal file, including the final archive statuses and repository checks; do not print archive status only after closing `tee`. Preserve the report and Terminal log automatically. Review the class histograms, suffix-only UCLASS rows and FField-owner joins only if `PROBE_EXIT_STATUS=0`. Keep `FPropertyLayoutValidated=NO`.
