@@ -2375,3 +2375,24 @@ open "$OUT"
 - Next inspect `CanvasPanel_34` and `CanvasPanel_34.CanvasPanelSlot_2`, plus the exported PNG itself; then combine those with the already established Lua `TargetAngle - 90°` behavior before making any HUD change.
 - No Swift HUD, live reader, Lua, or runtime widget was modified in this work cycle.
 - Root `j.txt` remains untouched at blob `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
+
+
+## 79. Parent layout of off-screen arrow track confirmed; PNG inspection not required — 2026-12-20
+
+### Raw result preserved
+- The user's 04:35:27 terminal output is preserved verbatim at `archive/reports/probes/SilverPalace_Non2K_BigMap_Arrow_Parent_Layout_Trace_20261220.txt`.
+- The output successfully read `CanvasPanel_34`, its `CanvasPanelSlot_2`, and the separate `Pointer.CanvasPanelSlot_1`.
+
+### Confirmed layout
+- `CanvasPanel_34.CanvasPanelSlot_2` has Content=`Panel_Track`. Its anchors have Maximum=(1,1), with Minimum omitted/default=(0,0); Right=0 and Bottom=0. Thus `Panel_Track` is stretched to fill the full `CanvasPanel_34` parent bounds. This establishes the track coordinate space as the pointer widget's CanvasPanel_34 area, not the external HUD window bounds.
+- `CanvasPanel_34` itself exports four child slots: `CanvasPanelSlot_2` (Panel_Track), plus slots 3, 4 and 0. This object JSON does not expose the absolute pixel size of CanvasPanel_34; do not infer a fixed width/height from this result alone.
+- `Pointer.CanvasPanelSlot_1` belongs to the separate child image `point` (not the off-screen arrow). It uses centered anchors and alignment=(0.5,0.5), AutoSize=true, with offsets Left=-1, Right=125, Bottom=37.5. Do not mix this center/player marker geometry with `Img_Track_Arrow` geometry.
+- User explicitly confirms that the source artwork `Img_BigMap_Arrow_1.png` points upward. Its pixel preview is therefore not needed to determine the base orientation for angle math. Avoid asking the user to open or upload it again unless a genuinely visual property of the artwork becomes relevant.
+
+### Combined interpretation and remaining geometry
+- Authentic arrow texture binding is confirmed in section 78: `Img_Track_Arrow -> M_UIFX_BigMap_6.BaseColorTexture -> Img_BigMap_Arrow_1`.
+- Starting from the user's confirmed upward-facing source art, the widget applies `Img_Track_Arrow` RenderTransform Angle=180° and Scale=(1,5), while Lua applies a further `Panel_Track` rotation of `TargetAngle - 90°`. The base image direction and both transform layers are now known; the exact effective rotation convention should still be checked against Unreal's positive-angle convention and the meaning of `TargetAngle` before translating the angle formula into Swift.
+- Since `Panel_Track` fills `CanvasPanel_34`, future HUD placement must reproduce an equivalent local track coordinate space and edge position, not merely rotate an isolated icon around the HUD window center.
+- The absolute design-time pixel dimensions of `CanvasPanel_34` and the full positioning rules for the moving pointer instance in the main BigMap are not contained in this output. To obtain those, inspect the non-`_2K` Pointer widget's relevant WidgetTree/root size and its instance slot in the main BigMap `FramePointer.CanvasPanelSlot_0`; do not ask for PNG.
+- No Swift HUD, live reader, Lua, or runtime widget was modified in this work cycle.
+- Root `j.txt` remains unchanged at blob `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
