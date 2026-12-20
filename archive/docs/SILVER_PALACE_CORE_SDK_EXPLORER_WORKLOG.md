@@ -3110,3 +3110,29 @@ Run CP28 once. Review the complete concrete class histograms, all suffix-only ro
 ### Next step
 
 Rerun CP28 once using only the corrected immutable commit/blob above. The wrapper must verify the corrected source hash, run full-file `py_compile`, self-test, then audit the existing local gzip. Capture the entire wrapper output in the Terminal file, including the final archive statuses and repository checks; do not print archive status only after closing `tee`. Preserve the report and Terminal log automatically. Review the class histograms, suffix-only UCLASS rows and FField-owner joins only if `PROBE_EXIT_STATUS=0`. Keep `FPropertyLayoutValidated=NO`.
+
+
+## CP28 second attempt — second syntax closure fixed; exact source compile and self-tests passed (2026-12-20)
+
+### Second user result preserved
+
+- The user ran the fixed CP28 commit `6a3ff8119b0f9be9447c3e210f038d3dee01204a`; source blob verification passed (`4442bd7e0784a7b41b25c8928850e2abe5013e2c)).
+- Full-file compile stopped at line 258 with `SyntaxError: '(' was never closed`. Inspection showed the second report list (the UCLASS audit block beginning `report.extend([`) still ended with `]` rather than `])`. Thus this run also did not execute the audit: `COMPILE_STATUS=1`, `SELF_TEST_EXIT_STATUS=NOT_RUN`, `PROBE_EXIT_STATUS=NOT_RUN`. Do not infer any classification/owner-join outcomes from it.
+- Failure receipt: `archive/reports/probes/SilverPalace_CP28_Classification_Audit_20261220_172020.txt`; Git blob `e16d12be074fc803c71eacaf70905a1589ccc99e`; byte readback VERIFIED.
+- Tee-captured Terminal file: `archive/reports/probes/SilverPalace_CP28_Classification_Audit_Terminal_20261220_172020.txt`; Git blob `267fc7557198ef9a4ab53bcf27f0d4009e928f87`; byte readback VERIFIED. It ends before the wrapper's own final archive-readback and final status output.
+- Complete user-pasted result: `archive/reports/probes/SilverPalace_CP28_Classification_Audit_Chat_Receipt_20261220_172020.txt`; Git blob `43c76ce6636d88016908d751fa493ce938c373e9`; readback verified. Explicitly a normalized Chat_Receipt, not a byte-identical local Terminal file.
+
+### Corrected source and independent verification
+
+- Corrected the second list closure at line 270 from `]` to `])`.
+- Final source: `archive/source/tools/core_sdk_explorer/reflection_catalog_classification_audit.py`.
+- Commit: `f0f4b5662972b169ed85a11bc603b5fb6d41d7f3`.
+- Git blob: `304330f4c0cb6891fd40e02950f1bf67b461879d`; readback 16,217 Unicode characters, 360 lines.
+- I reconstructed the fetched source bytes and verified the Git blob SHA-1 against the immutable source blob exactly; the byte count was 16,219 UTF-8 bytes.
+- Full Python `compile(source, ..., "exec")` succeeded in Python 3.13.5. Executing the source namespace's `self_test()` passed all tests: explicit UClass metaclass set, exclusion of the three known concrete gameplay class names, and pointer parser. Output ended with `FULL_FILE_COMPILE=PASS`.
+- This exact-source compile/self-test is valid evidence for the current blob. The user's Mac-side `py_compile` and actual catalog audit remain pending.
+- No core read, new capture, process attach, live-memory read, game write or IDA mutation.
+
+### Next step
+
+Rerun the CP28 audit using only commit `f0f4b5662972b169ed85a11bc603b5fb6d41d7f3` / blob `304330f4c0cb6891fd40e02950f1bf67b461879d`. The user wrapper must still run `python3 -m py_compile` and self-test first, then process the pre-existing gzip only. Make sure the full shell result is captured and that report + Terminal log are read back byte-for-byte; any final output outside the Terminal file must be preserved as a Chat_Receipt. Review histogram/owner results only if `PROBE_EXIT_STATUS=0`. Keep `FPropertyLayoutValidated=NO`.
