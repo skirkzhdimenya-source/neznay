@@ -1826,3 +1826,23 @@ Run the script once from Terminal using the one-line download-and-run command su
 ### Verification boundary
 - GitHub read-back confirms the script contents and pinned archive/decompiler digests.
 - The script has not been run on the user's Mac, so no Lua function body, visibility branch, sprite selection, or angle application is claimed as confirmed yet.
+
+
+## 55. BigMap Lua probe corrected to reuse the user's existing local module — 2026-12-20
+
+### User-supplied local path
+The user confirmed the extracted module already exists on their Mac at:
+`~/SilverPalaceMapInventory/map_image_probe/map_lua_priority/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_c_UMG_BigMap_Main.luac`
+
+### Correction to section 54
+- The previous section 54 script version unnecessarily downloaded `map_lua_priority.zip` and extracted a duplicate copy. That version was not run and is superseded by the updated script below.
+- Updated `archive/source/tools/map_asset_inventory/chest_probe/bigmap_updatepointer_lua_probe.py` now reads the exact local file path above. It does not download the archive, access the game installation, or modify the input module.
+- It verifies the local file's Lua 5.4 chunk signature and computes its SHA-256 for the report.
+- It downloads only the small `unluac-1.3.0.jar` file (321,015 bytes) into the temporary output folder if a valid cached copy is not already present. The JAR is checked against the release SHA-256 `86995c422b9f03d181fac77e3ab23c72edc0a177fc723a4b585d59c183387a6e`.
+- Decompilation and disassembly still require Java 8 or newer on PATH. The script checks this prerequisite before attempting to download the JAR.
+- Script update commit: `3d81aa2f05df543f9fc18b499bf8f2bdcbdbff0f`.
+- Script blob SHA: `c52a979e5becc7752b870d63b64d581604a1553b`.
+- The script has not yet been run on the user's Mac. No Lua control-flow result is claimed.
+
+### Next step
+Run the updated script from the immutable commit URL in chat. The script should reuse the local module, download only the decompiler JAR if needed, create the decompiled source/disassembly/report under `/tmp/SilverPalace_BigMap_UpdatePointer_Lua_Probe/`, and copy the report to the clipboard. If it reports Java unavailable, stop there and resolve that prerequisite without repeating the module extraction.
