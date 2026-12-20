@@ -908,3 +908,47 @@ One representative sequence is at `0x1011F8E38..0x1011F8E68` in function `sub_10
   - `sub_10132D628`
   - `sub_10132D704`
 - Use the persistent IDB, report existing names/comments and code around references, and make no database changes in this information-gathering pass.
+
+
+## CP3 — focused owner/accessor IDA follow-up probe prepared (2026-12-20)
+
+### Source and execution status
+
+- Added `archive/source/tools/core_sdk_explorer/guobjectarray_owner_and_accessor_followup_ida_probe.py`.
+- Immutable source commit: `03692ef6dd15aa040e1bd9d5ecfb653e95e5e702`.
+- Current source blob read back from `main`: `2263ba9e36aa541cef478ea7b69d8ad27947ec3a`; 6,899 bytes / 227 lines.
+- The script was read back in full and inspected. An assistant-container attempt to download the immutable raw file failed before transfer because `raw.githubusercontent.com` DNS resolution failed; therefore no assistant-side `py_compile` result is claimed. User has not run it in IDA yet.
+- Script checks image base `0x100000000`, reports existing data names/segment/loaded state/bytes, and gathers exact xrefs to the ADRL anchor `0x10D535EA8`, array fields and `0x10D535F20` (+0x68 from the array candidate).
+- It emits complete disassembly and existing function comments for six selected functions: `sub_1011F8D50`, `sub_1011F9458`, `sub_1011F9664`, `sub_1011FB25C`, `sub_10132D628`, `sub_10132D704`.
+- It is read-only: no IDB names/comments/types/bytes/instructions/structures/metadata are changed; no process attach or live-memory reads.
+- Output path: `/tmp/SilverPalace_GUObjectArray_Owner_And_Accessor_Followup_IDA_Probe.txt`.
+
+### Exact next run
+
+```bash
+set -euo pipefail
+
+URL="https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/03692ef6dd15aa040e1bd9d5ecfb653e95e5e702/archive/source/tools/core_sdk_explorer/guobjectarray_owner_and_accessor_followup_ida_probe.py"
+SCRIPT="/tmp/guobjectarray_owner_and_accessor_followup_ida_probe.py"
+
+curl -fL "$URL" -o "$SCRIPT"
+test -s "$SCRIPT"
+python3 -m py_compile "$SCRIPT"
+```
+
+Then in the already-open SilverPalace IDA database, use **File → Script file…** and select exactly:
+
+`/tmp/guobjectarray_owner_and_accessor_followup_ida_probe.py`
+
+Provide the full report from:
+
+`/tmp/SilverPalace_GUObjectArray_Owner_And_Accessor_Followup_IDA_Probe.txt`
+
+Do not rename the candidate data item or any of the six functions until their full bodies and xref role are established.
+
+### Interpretation boundaries
+
+- The previous report's 1,151 Objects-pointer xrefs and 1,014 NumElements xrefs are exact IDA counts, but detailed instruction contexts were capped at 256 for each address.
+- The new probe focuses on the address anchor and the +0x68 word to determine whether the candidate is embedded in a larger owner object and what the extension/capacity code does.
+- Even if `0x10D535EB8` is confirmed as the first member of an `FUObjectArray`-shaped object, do not claim the global C++ symbol name `GUObjectArray` until the storage/reference context proves it.
+- Current status: **PREPARED / READBACK COMPLETE / NOT SYNTAX-CHECKED IN THIS ENVIRONMENT / NOT RUN IN IDA**.
