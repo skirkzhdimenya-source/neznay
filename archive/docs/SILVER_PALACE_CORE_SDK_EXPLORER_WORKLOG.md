@@ -1215,3 +1215,43 @@ The immediate objective is now to produce a first verifiable list of actual Silv
 - The full exporter must stream JSONL (preferably gzip-compressed) to disk rather than accumulate records in RAM or print hundreds of thousands of lines. It should emit a row for every registry index, including NULL/error status, preserve raw FName word 1, validate each UObject InternalIndex and each ClassPrivate pointer against the registry, cache name-entry decodes and repeated class headers, and maintain per-chunk/error counters.
 - Before treating the complete dataset as successful, inspect the distribution of NULL slots, unreadable objects, invalid class pointers, FName decode failures and registry reciprocity. A complete walk must never silently discard failed indices.
 - Current status: **SAMPLE VALIDATED; FULL REGISTRY EXPORT NOT YET IMPLEMENTED OR RUN.**
+
+
+## CP5 — complete streaming UObject registry exporter prepared (2026-12-20)
+
+### Direction
+
+The next objective is a complete, bounded streaming inventory of the validated 379,591 UObject registry indices. This is the intended transition from successful name/class sampling toward reflection extraction. The +0x68 owner-field research remains non-blocking.
+
+### Source
+
+- Added `archive/source/tools/core_sdk_explorer/uobject_registry_full_export.py`.
+- Initial source commit: `261a381b2b3e9ef88e50599454fba1162fe4ec81`.
+- Follow-up commit adding aggregate error-code and per-chunk error counters: `36c8154b8fcaf3fd102ed32af366d0c9de0d617b`.
+- Final source blob SHA at CP5 preparation: `acbc67b4a6a2c45e04067078468eb8ca8c6d07de`.
+- The source imports the existing validated `core_address_space_probe.py` and `guobjectarray_discovery_probe.py`.
+- The script includes `--self-test` using an in-memory fake address space. It checks both UTF-8 narrow and UTF-16LE wide FName entry decode paths and the name-cache path.
+- Assistant-side `py_compile` / `--self-test` could not be executed because the container could not resolve GitHub's raw host. Do not record syntax/self-test as passed until the user runs the initial validation commands on the Mac. The user's command compiles all three exact files and runs `--self-test` before starting the core walk.
+
+### Export invariants
+
+- Existing core only: `~/sp.multikey.core`, read-only mmap and O_RDONLY. Exact historical core size is required.
+- Recomputes the embedded main-image slide and requires the previously validated runtime UObject-array header exactly.
+- Rechecks all 6 active UObject chunk pointers and requires inactive slots to be NULL.
+- Rechecks the FName allocator state (CurrentBlock=174; CurrentByteCursor=0x9348), all initialized block pointers, eight NULL look-ahead slots, and the two exact known-name control mappings.
+- Iterates `range(NumElements)` exactly once and emits one gzip JSONL row for every registry index, including NULL elements and read/decode/validation failures. Per-row unexpected Python exceptions become explicit `ROW_EXCEPTION` records rather than silently dropping an index.
+- Each row preserves index/chunk/local index; item VA/status/raw bytes/six raw dwords; object pointer/status; UObject header bytes, vtable, flags, InternalIndex and match result; FName entry ID and raw second word; decoded base name/status; ClassPrivate pointer, class-object header, class InternalIndex and reciprocal registry-item check; class FName entry ID/raw second word/decoded base name; Outer pointer/status; row status and explicit error codes.
+- Repeated class headers and FName strings are cached. Every class pointer is checked back through the chunk/item registry.
+- Summary records total rows, nulls, error row categories, aggregate error codes, per-chunk row/error counts, name decode totals/unique IDs, known-control verification, read statistics, output size and SHA-256.
+- FName second word remains raw; no interpretation as Number or suffix. The dataset stores base FNameEntry strings only.
+- It does not recursively resolve Outer paths yet; raw Outer addresses are preserved so a later offline pass can join them against the complete object-address inventory.
+- No process attach, live-memory read, game write, IDA operation or new core capture.
+
+### Output / operator instructions
+
+- Gzip JSONL: `/tmp/SilverPalace_UObject_Registry_20261220.jsonl.gz`.
+- Text report: `/tmp/SilverPalace_UObject_Registry_20261220.txt`.
+- Incomplete output is kept as `.partial`; pre-existing final/partial files cause refusal rather than overwrite.
+- First run `python3 -m py_compile` on the three scripts, then `python3 uobject_registry_full_export.py --self-test`. Only after both succeed run the full export.
+- Current execution status: **COMMITTED / READBACK-PENDING FINAL REPO AUDIT / NOT YET RUN AGAINST THE USER'S CORE**.
+- When the user supplies the report and gzip dataset, preserve both under canonical `archive/reports/probes/` and `archive/data/` respectively, after checking sizes and data integrity. Do not commit the dataset before the export summary has been reviewed.
