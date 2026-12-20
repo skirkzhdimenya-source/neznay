@@ -16,7 +16,7 @@ import guobjectarray_discovery_probe as discovery
 
 CORE = Path.home() / "sp.multikey.core"
 DATASET = Path("/tmp/SilverPalace_UObject_Registry_20261220.jsonl.gz")
-OUTPUT = Path("/tmp/SilverPalace_UStruct_Layout_Candidate_Probe_20261220.txt")
+OUTPUT = Path("/tmp/SilverPalace_UStruct_Layout_Candidate_Probe_Corrected_20261220.txt")
 
 EXPECTED_CORE_BYTES = 11_733_532_672
 EXPECTED_DATASET_BYTES = 61_276_873
@@ -235,6 +235,9 @@ def scan_group(space, category, nodes, objects_by_va, chunk_pointers):
     stats = {offset: make_slot_stats() for offset in offsets}
     header_ok = 0
     header_mismatch = 0
+    raw_header_mismatch = 0
+    internal_index_mismatch = 0
+    class_pointer_mismatch = 0
     header_read_fail = 0
     registry_item_verified = 0
     registry_item_read_fail = 0
@@ -250,14 +253,18 @@ def scan_group(space, category, nodes, objects_by_va, chunk_pointers):
 
         read_bytes += len(header_and_tail)
         if header_and_tail[:OBJECT_HEADER_SIZE].hex() != node["raw_header_hex"]:
+            raw_header_mismatch += 1
             header_mismatch += 1
             continue
         internal_index = struct.unpack_from("<i", header_and_tail, 0x0C)[0]
         if internal_index != node["index"]:
+            internal_index_mismatch += 1
             header_mismatch += 1
             continue
         class_pointer = struct.unpack_from("<Q", header_and_tail, 0x10)[0]
-        if f"0x{class_pointer:X}" != node["class_va"]:
+        expected_class_pointer = parse_pointer(node["class_va"])
+        if expected_class_pointer == 0 or class_pointer != expected_class_pointer:
+            class_pointer_mismatch += 1
             header_mismatch += 1
             continue
 
@@ -332,6 +339,9 @@ def scan_group(space, category, nodes, objects_by_va, chunk_pointers):
         f"ObjectHeadersVerified={header_ok}",
         f"ObjectHeaderReadFailures={header_read_fail}",
         f"ObjectHeaderMismatches={header_mismatch}",
+        f"RawHeaderHexMismatches={raw_header_mismatch}",
+        f"InternalIndexMismatches={internal_index_mismatch}",
+        f"ClassPointerMismatches={class_pointer_mismatch}",
         f"RegistryItemsVerified={registry_item_verified}",
         f"RegistryItemReadFailures={registry_item_read_fail}",
         f"RegistryItemPointerMismatches={registry_item_pointer_mismatch}",
@@ -554,6 +564,10 @@ def self_test():
     values = struct.unpack("<4Q", sample)
     if values != (0, 0x1000, 0x2000, 0x3008):
         fail("Aligned qword extraction self-test failed")
+    if parse_pointer(0x78CE62C10) != 0x78CE62C10:
+        fail("Integer class-pointer normalization self-test failed")
+    if parse_pointer("0x78CE62C10") != 0x78CE62C10:
+        fail("Hex-string class-pointer normalization self-test failed")
     print("SELF_TEST=PASS")
     print("UCLASS_CATEGORY=PASS")
     print("USCRIPTSTRUCT_CATEGORY=PASS")
@@ -561,6 +575,7 @@ def self_test():
     print("UENUM_CATEGORY=PASS")
     print("ORDINARY_OBJECT_EXCLUSION=PASS")
     print("QWORD_SLOT_READ=PASS")
+    print("CLASS_POINTER_INTEGER_AND_HEX_NORMALIZATION=PASS")
 
 
 if __name__ == "__main__":
