@@ -33,7 +33,7 @@ var outputRoot = args.Length > 1
     : Path.Combine(home, "SilverPalaceMapInventory", "map_image_probe", "ui_map_resources_expanded");
 var miniMapMarkerOnly = args.Any(value => value.Equals("--minimap-marker-only", StringComparison.OrdinalIgnoreCase));
 var bigMapPointerTexturesOnly = args.Any(value => value.Equals("--bigmap-pointer-textures-only", StringComparison.OrdinalIgnoreCase));
-var bigMapPointerTextureNames = new[] { "bg_map_prompt_06", "Img_BigMap_Select_1", "img_map_zhizhen" };
+var bigMapPointerTextureNames = new[] { "bg_map_prompt_06", "Img_BigMap_Select_1" };
 
 if (miniMapMarkerOnly && bigMapPointerTexturesOnly)
     throw new ArgumentException("Choose only one focused export mode.");
@@ -448,7 +448,6 @@ void AddSource(string label, string root, string relativePath)
     if (bigMapPointerTexturesOnly &&
         label != "PlayCover global" &&
         label != "UI icon resources" &&
-        label != "UI sprite resources" &&
         label != "Extern PlayCover")
         return;
 
@@ -535,8 +534,7 @@ static bool IsBigMapPointerTexturePath(string path)
 {
     var normalized = path.Replace('\\', '/');
     return normalized.EndsWith("/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_06.uasset", StringComparison.OrdinalIgnoreCase) ||
-           normalized.EndsWith("/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1.uasset", StringComparison.OrdinalIgnoreCase) ||
-           normalized.EndsWith("/UI/Common/Atlas/Sprites/MainModule/MainModule_BigWorld/BW_SmallMap/MiniMap/UPData/img_map_zhizhen.uasset", StringComparison.OrdinalIgnoreCase);
+           normalized.EndsWith("/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1.uasset", StringComparison.OrdinalIgnoreCase);
 }
 
 static string AssetNameFromPath(string path) =>
