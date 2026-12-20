@@ -390,3 +390,23 @@ Next action: user runs the two source files from that same revision on the exist
 - Inspect a few pointer-table slots immediately after 174 (e.g. 175..182) as a small look-ahead only, to distinguish a null/unused tail from further initialized pointers; do not infer capacity from that small window.
 - Add a small bounded scan of the first 512 bytes of each of the 175 already-validated block pointers to find at least one wide entry and verify UTF-16LE handling. Limit total bytes and report all non-readable/truncated samples; do not decode FName indices or export all names.
 - Only after active cursor and wide encoding checks pass should a small entry-ID-to-block/offset mapping test begin. No bulk extraction yet.
+
+
+### CP2 next-stage active block / wide-entry probe prepared — not yet executed (2026-12-20)
+
+- Added `archive/source/tools/core_sdk_explorer/fname_pool_active_block_validation_probe.py`.
+- Source blob: `c28faddf99a72ebc36c0e19f51911952251fbb9a`; 395 lines / 17,072 bytes.
+- Local `python3 -m py_compile` succeeded. The entry-walk helper was also exercised against a synthetic narrow `None` record followed by a wide UTF-16LE character; it returned 2 entries, narrow=1, wide=1, zero decode errors, and exact end boundary. The committed Git blob matches the local Git object SHA exactly.
+- The probe imports the validated CP1 reader; both source files must be downloaded from the same immutable commit.
+- It re-reads only the allocator header and active pointer, then performs:
+  1. a small look-ahead over pointer slots 175..182 (reported as observations only; not used to infer table capacity);
+  2. one sequential read of active block 174 from offset 0 through the candidate cursor `0x9348` (37,704 bytes);
+  3. a guarded stream walk using the provisional uint16 header, low-bit wide flag, narrow UTF-8 / wide UTF-16LE strict decoding, and 2-byte alignment, reporting first and last entries and whether the walk lands exactly at the stored cursor;
+  4. a 512-byte prefix read from each of the 175 already-validated block pointers (total requested prefix data 89,600 bytes) to locate at least one wide entry and test UTF-16LE decoding across independent blocks.
+- Hard bounds: cursor must be <=16 MiB; current block <4096; each block prefix is exactly 512 bytes; each header's encoded length is bounded by the uint16 representation; at most 24 wide examples retained. No full block dump, no FName index decoding, no bulk export.
+- Output: `/tmp/SilverPalace_FNamePool_Active_Block_Validation_Probe.txt`.
+- Status in source remains deliberately provisional: `ACTIVE_CURSOR_STATUS=PROVISIONAL`, `WIDE_ENTRY_STATUS=PROVISIONAL`, `FNamePoolLayoutValidated=NO`, `FNameDecodingPerformed=NO`.
+- Exact immutable revision containing this source: `0acdbf936f6bdcab02fbda57bef70babe3dfae28`.
+- **Execution status: NOT RUN.**
+
+Next: user runs this source together with `core_address_space_probe.py` from that same immutable revision on the existing `~/sp.multikey.core`. Acceptance requires the complete active-block walk to land exactly at `0x9348` without decode errors, and at least one independent wide entry to decode strictly as UTF-16LE. If either fails, preserve exact first failure and do not force a layout.
