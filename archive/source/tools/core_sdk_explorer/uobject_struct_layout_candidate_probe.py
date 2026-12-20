@@ -30,6 +30,9 @@ EXPECTED_ARRAY_HEADER = (0x78B3777B0, 0, 0x100000, 379_591, 16, 6)
 
 OBJECT_HEADER_SIZE = 0x28
 SCAN_SIZE = 0x200
+ITEM_STRIDE = 0x18
+CHUNK_SIZE = 65_536
+MAX_CHUNKS = 16
 SLOT_START = 0x28
 SLOT_STEP = 8
 MAX_EXAMPLES_PER_SLOT = 8
@@ -227,13 +230,15 @@ def make_slot_stats():
     }
 
 
-def scan_group(space, category, nodes, objects_by_va):
+def scan_group(space, category, nodes, objects_by_va, chunk_pointers):
     offsets = range(SLOT_START, SCAN_SIZE, SLOT_STEP)
     stats = {offset: make_slot_stats() for offset in offsets}
     header_ok = 0
     header_mismatch = 0
     header_read_fail = 0
-    tail_read_fail = 0
+    registry_item_verified = 0
+    registry_item_read_fail = 0
+    registry_item_pointer_mismatch = 0
     read_bytes = 0
 
     for node in nodes:
@@ -257,6 +262,21 @@ def scan_group(space, category, nodes, objects_by_va):
             continue
 
         header_ok += 1
+        chunk_index = node["index"] // CHUNK_SIZE
+        local_index = node["index"] % CHUNK_SIZE
+        if chunk_index >= len(chunk_pointers) or chunk_pointers[chunk_index] == 0:
+            registry_item_read_fail += 1
+            continue
+        item_va = chunk_pointers[chunk_index] + local_index * ITEM_STRIDE
+        item_pointer_raw, item_pointer_read = read_exact(space, item_va, 8)
+        if item_pointer_raw is None:
+            registry_item_read_fail += 1
+            continue
+        if struct.unpack("<Q", item_pointer_raw)[0] != object_va:
+            registry_item_pointer_mismatch += 1
+            continue
+        registry_item_verified += 1
+
         for offset in offsets:
             value = struct.unpack_from("<Q", header_and_tail, offset)[0]
             bucket = stats[offset]
@@ -312,8 +332,10 @@ def scan_group(space, category, nodes, objects_by_va):
         f"ObjectHeadersVerified={header_ok}",
         f"ObjectHeaderReadFailures={header_read_fail}",
         f"ObjectHeaderMismatches={header_mismatch}",
+        f"RegistryItemsVerified={registry_item_verified}",
+        f"RegistryItemReadFailures={registry_item_read_fail}",
+        f"RegistryItemPointerMismatches={registry_item_pointer_mismatch}",
         f"ReadBytes={read_bytes}",
-        f"TailReadFailures={tail_read_fail}",
         "SLOT_OFFSET_SUMMARY",
     ])
 
@@ -451,6 +473,27 @@ def run():
             if array_header != EXPECTED_ARRAY_HEADER:
                 fail(f"UObject array header changed: {array_header!r}")
 
+            objects_pointer = array_header[0]
+            chunk_table_raw, chunk_table_read = read_exact(
+                space, objects_pointer, MAX_CHUNKS * 8
+            )
+            if chunk_table_raw is None:
+                fail("UObject chunk table read failed: " + chunk_table_read.status)
+            chunk_pointers = []
+            for chunk_index in range(MAX_CHUNKS):
+                pointer = struct.unpack_from("<Q", chunk_table_raw, chunk_index * 8)[0]
+                status = pointer_status(space, pointer)
+                REPORT_LINES.append(
+                    f"OBJECT_CHUNK index={chunk_index} pointer=0x{pointer:X} status={status}"
+                )
+                chunk_pointers.append(pointer)
+                if chunk_index < array_header[5] and status != "FILE_BACKED":
+                    fail(f"Active object chunk {chunk_index} is not FILE_BACKED")
+                if chunk_index >= array_header[5] and pointer != 0:
+                    fail(f"Inactive object chunk {chunk_index} is not NULL")
+            if len(set(chunk_pointers[:array_header[5]])) != array_header[5]:
+                fail("Active object chunk pointers are not unique")
+
             REPORT_LINES.extend([
                 f"ObjectHeaderSize=0x{OBJECT_HEADER_SIZE:X}",
                 f"ScanSize=0x{SCAN_SIZE:X}",
@@ -464,7 +507,7 @@ def run():
             for category in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION", "UENUM"):
                 nodes = selected.get(category, [])
                 if nodes:
-                    scan_group(space, category, nodes, objects_by_va)
+                    scan_group(space, category, nodes, objects_by_va, chunk_pointers)
 
             REPORT_LINES.extend([
                 "READ STATISTICS",
