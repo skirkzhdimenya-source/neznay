@@ -26,18 +26,10 @@ private final class MapOverlayView: NSView {
 
     private var mapImage: NSImage?
     private var playerArrowImage: NSImage?
-    private var offscreenArrowImage: NSImage?
-    private var viewRadiusImage: NSImage?
     private var playerYawDegrees: Double?
     private let arrowBaseOrientationOffsetDegrees = 270.0
-    private let indicatorRectLengthRatio = 0.8
-    private let indicatorRectWidthRatio = 0.8
-    private let mapReferenceViewportWidth = 2560.0
-    private let mapReferenceViewportHeight = 1440.0
-    private let offscreenArrowRadialOffset = 70.0
     private var playerPoint: CGPoint?
     private var playerOutsideMap = false
-    private(set) var hasOffscreenIndicator = false
     private(set) var zoomScale: CGFloat = 1.0
     private var mapFocusPoint = CGPoint(x: 0.5, y: 0.5)
     private var followsPlayer = true
@@ -163,74 +155,19 @@ private final class MapOverlayView: NSView {
         needsDisplay = true
     }
 
-    func setOffscreenArrowImage(_ image: NSImage?) {
-        offscreenArrowImage = image
-        needsDisplay = true
-    }
-
-    func setViewRadiusImage(_ image: NSImage?) {
-        viewRadiusImage = image
-        needsDisplay = true
-    }
-
-    private struct IndicatorPlacement {
-        let isInside: Bool
-        let point: CGPoint
-        let targetAngleDegrees: Double
-    }
-
-    private func indicatorPlacement(for target: CGPoint, in mapRect: NSRect) -> IndicatorPlacement {
-        let center = CGPoint(x: mapRect.midX, y: mapRect.midY)
-        let deltaX = target.x - center.x
-        let deltaY = target.y - center.y
-        let halfWidth = mapRect.width * CGFloat(indicatorRectLengthRatio * 0.5)
-        let halfHeight = mapRect.height * CGFloat(indicatorRectWidthRatio * 0.5)
-
-        if abs(deltaX) <= halfWidth && abs(deltaY) <= halfHeight {
-            return IndicatorPlacement(isInside: true, point: target, targetAngleDegrees: 0.0)
-        }
-
-        let horizontalScale = abs(deltaX) > 0.00000001
-            ? halfWidth / abs(deltaX)
-            : CGFloat.greatestFiniteMagnitude
-        let verticalScale = abs(deltaY) > 0.00000001
-            ? halfHeight / abs(deltaY)
-            : CGFloat.greatestFiniteMagnitude
-        let rayScale = min(horizontalScale, verticalScale)
-        let edgePoint = CGPoint(
-            x: center.x + deltaX * rayScale,
-            y: center.y + deltaY * rayScale
-        )
-        let angle = atan2(Double(deltaY), Double(deltaX)) * 180.0 / Double.pi
-        return IndicatorPlacement(isInside: false, point: edgePoint, targetAngleDegrees: angle)
-    }
-
-    private func currentIndicatorPlacement() -> (target: CGPoint, placement: IndicatorPlacement)? {
-        guard let image = mapImage, let playerPoint else { return nil }
-        let fittedRect = aspectFitRect(image.size, inside: bounds)
-        let imageRect = displayedImageRect(imageSize: image.size)
-        let target = CGPoint(
-            x: imageRect.minX + playerPoint.x * imageRect.width,
-            y: imageRect.minY + playerPoint.y * imageRect.height
-        )
-        return (target, indicatorPlacement(for: target, in: fittedRect))
-    }
-
-    func setWorldPosition(x: Double, y: Double, yaw: Double?) -> (Double, Double, Bool, Bool) {
+    func setWorldPosition(x: Double, y: Double, yaw: Double?) -> (Double, Double, Bool) {
         playerYawDegrees = yaw?.isFinite == true ? yaw : nil
         let pixelX = mapOriginWidth * 0.5 + (x - mapCenterX) / pixelSizeRate
         let pixelY = mapOriginHeight * 0.5 + (y - mapCenterY) / pixelSizeRate
         let normalizedX = pixelX / mapOriginWidth
         let normalizedY = pixelY / mapOriginHeight
 
-        let finite = normalizedX.isFinite && normalizedY.isFinite
-            && abs(normalizedX) < 1_000_000.0 && abs(normalizedY) < 1_000_000.0
-        let valid = finite
+        let valid = normalizedX.isFinite && normalizedY.isFinite
             && normalizedX >= 0.0 && normalizedX <= 1.0
             && normalizedY >= 0.0 && normalizedY <= 1.0
 
-        playerOutsideMap = finite && !valid
-        playerPoint = finite
+        playerOutsideMap = !valid
+        playerPoint = valid
             ? CGPoint(x: CGFloat(normalizedX), y: CGFloat(normalizedY))
             : nil
 
@@ -238,9 +175,8 @@ private final class MapOverlayView: NSView {
             mapFocusPoint = boundedFocusPoint(playerPoint, zoom: zoomScale)
         }
 
-        hasOffscreenIndicator = currentIndicatorPlacement()?.placement.isInside == false
         needsDisplay = true
-        return (pixelX, pixelY, valid, hasOffscreenIndicator)
+        return (pixelX, pixelY, valid)
     }
 
     override func draw(_ dirtyRect: NSRect) {
@@ -274,18 +210,14 @@ private final class MapOverlayView: NSView {
             border.stroke()
         }
 
-        if let current = currentIndicatorPlacement() {
-            drawPlayerRadius(at: current.target, mapRect: fittedRect)
-            drawPlayerMarker(at: current.target)
-            if !current.placement.isInside {
-                drawAuthenticBigMapEdgeArrow(
-                    at: current.placement.point,
-                    targetAngleDegrees: current.placement.targetAngleDegrees,
-                    mapRect: fittedRect
-                )
-            }
+        if let point = playerPoint {
+            let center = CGPoint(
+                x: imageRect.minX + point.x * imageRect.width,
+                y: imageRect.minY + point.y * imageRect.height
+            )
+            drawPlayerMarker(at: center)
         } else if playerOutsideMap {
-            let message = "PLAYER POSITION OUTSIDE MAP PROJECTION"
+            let message = "PLAYER OUTSIDE MAP EXTENT"
             let attributes: [NSAttributedString.Key: Any] = [
                 .font: NSFont.systemFont(ofSize: 10, weight: .bold),
                 .foregroundColor: NSColor.systemOrange
@@ -364,85 +296,6 @@ private final class MapOverlayView: NSView {
         NSGraphicsContext.restoreGraphicsState()
     }
 
-    private func drawPlayerRadius(at center: CGPoint, mapRect: NSRect) {
-        let referenceScale = min(
-            mapRect.width / CGFloat(mapReferenceViewportWidth),
-            mapRect.height / CGFloat(mapReferenceViewportHeight)
-        )
-        guard referenceScale.isFinite, referenceScale > 0 else { return }
-
-        let radiusSize = CGFloat(125.0) * referenceScale
-        let radiusRect = NSRect(
-            x: center.x - radiusSize * 0.5,
-            y: center.y - radiusSize * 0.5,
-            width: radiusSize,
-            height: radiusSize
-        )
-
-        if let image = viewRadiusImage {
-            image.draw(
-                in: radiusRect,
-                from: NSRect(origin: .zero, size: image.size),
-                operation: .sourceOver,
-                fraction: 0.72,
-                respectFlipped: false,
-                hints: nil
-            )
-        } else {
-            let ring = NSBezierPath(ovalIn: radiusRect.insetBy(dx: 1.0, dy: 1.0))
-            ring.lineWidth = max(1.0, referenceScale * 5.0)
-            NSColor.white.withAlphaComponent(0.72).setStroke()
-            ring.stroke()
-        }
-    }
-
-    private func drawAuthenticBigMapEdgeArrow(
-        at edgePoint: CGPoint,
-        targetAngleDegrees: Double,
-        mapRect: NSRect
-    ) {
-        guard let image = offscreenArrowImage else { return }
-
-        let referenceScale = min(
-            mapRect.width / CGFloat(mapReferenceViewportWidth),
-            mapRect.height / CGFloat(mapReferenceViewportHeight)
-        )
-        guard referenceScale.isFinite, referenceScale > 0 else { return }
-
-        let angleRadians = targetAngleDegrees * Double.pi / 180.0
-        let directionX = cos(angleRadians)
-        let directionY = sin(angleRadians)
-        let radialOffset = CGFloat(offscreenArrowRadialOffset) * referenceScale
-        let arrowCenter = CGPoint(
-            x: edgePoint.x + CGFloat(directionX) * radialOffset,
-            y: edgePoint.y + CGFloat(directionY) * radialOffset
-        )
-
-        let arrowWidth = CGFloat(60.0) * referenceScale
-        let arrowHeight = CGFloat(48.0) * referenceScale
-        let arrowRect = NSRect(
-            x: -arrowWidth * 0.5,
-            y: -arrowHeight * 0.5,
-            width: arrowWidth,
-            height: arrowHeight
-        )
-
-        NSGraphicsContext.saveGraphicsState()
-        let transform = NSAffineTransform()
-        transform.translateX(by: arrowCenter.x, yBy: arrowCenter.y)
-        transform.rotate(byDegrees: CGFloat(targetAngleDegrees - 90.0))
-        transform.concat()
-        image.draw(
-            in: arrowRect,
-            from: NSRect(origin: .zero, size: image.size),
-            operation: .sourceOver,
-            fraction: 1.0,
-            respectFlipped: false,
-            hints: nil
-        )
-        NSGraphicsContext.restoreGraphicsState()
-    }
-
     private func drawPlaceholder() {
         let paragraph = NSMutableParagraphStyle()
         paragraph.alignment = .center
@@ -461,10 +314,7 @@ private final class MapOverlayView: NSView {
 final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private let outputURL: URL
     private let arrowImageURL: URL
-    private let offscreenArrowImageURL: URL
-    private let viewRadiusImageURL: URL
     private var arrowImageLoaded = false
-    private var offscreenArrowImageLoaded = false
     private let mapImageDefaultsKey = "SilverPalaceHUD.MapImagePath"
     private var panel: NSWindow!
     private let zoomLabel = NSTextField(labelWithString: "ZOOM 100%")
@@ -478,11 +328,9 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var selectedMapURL: URL?
     private var selectedMapPixelSize: NSSize?
 
-    init(outputPath: String, arrowPath: String, offscreenArrowPath: String, viewRadiusPath: String) {
+    init(outputPath: String, arrowPath: String) {
         self.outputURL = URL(fileURLWithPath: outputPath)
         self.arrowImageURL = URL(fileURLWithPath: arrowPath)
-        self.offscreenArrowImageURL = URL(fileURLWithPath: offscreenArrowPath)
-        self.viewRadiusImageURL = URL(fileURLWithPath: viewRadiusPath)
         super.init()
     }
 
@@ -491,8 +339,6 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         buildMenuBarItem()
         restoreMapImage()
         restorePlayerArrowImage()
-        restoreOffscreenArrowImage()
-        restoreViewRadiusImage()
         refresh()
         timer = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
             self?.refresh()
@@ -716,38 +562,6 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         arrowImageLoaded = true
     }
 
-    private func restoreOffscreenArrowImage() {
-        guard let source = CGImageSourceCreateWithURL(offscreenArrowImageURL as CFURL, nil),
-              let cgImage = CGImageSourceCreateImageAtIndex(source, 0, nil),
-              cgImage.width > 0, cgImage.height > 0 else {
-            offscreenArrowImageLoaded = false
-            mapView.setOffscreenArrowImage(nil)
-            return
-        }
-
-        let image = NSImage(
-            cgImage: cgImage,
-            size: NSSize(width: cgImage.width, height: cgImage.height)
-        )
-        mapView.setOffscreenArrowImage(image)
-        offscreenArrowImageLoaded = true
-    }
-
-    private func restoreViewRadiusImage() {
-        guard let source = CGImageSourceCreateWithURL(viewRadiusImageURL as CFURL, nil),
-              let cgImage = CGImageSourceCreateImageAtIndex(source, 0, nil),
-              cgImage.width > 0, cgImage.height > 0 else {
-            mapView.setViewRadiusImage(nil)
-            return
-        }
-
-        let image = NSImage(
-            cgImage: cgImage,
-            size: NSSize(width: cgImage.width, height: cgImage.height)
-        )
-        mapView.setViewRadiusImage(image)
-    }
-
     private func restoreMapImage() {
         guard let path = UserDefaults.standard.string(forKey: mapImageDefaultsKey) else {
             return
@@ -886,26 +700,18 @@ final class HUDAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             stateLabel.stringValue = "MAP IMAGE NEEDED"
             stateLabel.textColor = .systemOrange
         } else if !arrowImageLoaded {
-            stateLabel.stringValue = "PLAYER ARROW NOT LOADED"
+            stateLabel.stringValue = "ARROW NOT LOADED"
             stateLabel.textColor = .systemOrange
-        } else if mapPosition.3 && !offscreenArrowImageLoaded {
-            stateLabel.stringValue = "BIGMAP EDGE ARROW NOT LOADED"
-            stateLabel.textColor = .systemOrange
-        } else if !mapPosition.2 {
-            stateLabel.stringValue = mapPosition.3
-                ? "PLAYER OUTSIDE MAP  •  EDGE"
-                : "PLAYER OUTSIDE MAP"
-            stateLabel.textColor = .systemOrange
-        } else if mapPosition.3 {
-            stateLabel.stringValue = sample.yaw != nil
-                ? "● LIVE  •  EDGE"
-                : "● LIVE  •  EDGE / NO HEADING"
-            stateLabel.textColor = .systemGreen
-        } else if sample.yaw != nil {
-            stateLabel.stringValue = "● LIVE"
-            stateLabel.textColor = .systemGreen
+        } else if mapPosition.2 {
+            if sample.yaw != nil {
+                stateLabel.stringValue = "● LIVE"
+                stateLabel.textColor = .systemGreen
+            } else {
+                stateLabel.stringValue = "● LIVE  •  NO HEADING"
+                stateLabel.textColor = .systemOrange
+            }
         } else {
-            stateLabel.stringValue = "● LIVE  •  NO HEADING"
+            stateLabel.stringValue = "PLAYER OUTSIDE MAP"
             stateLabel.textColor = .systemOrange
         }
     }
@@ -920,18 +726,7 @@ let app = NSApplication.shared
 let arrowPath = CommandLine.arguments.count > 2
     ? CommandLine.arguments[2]
     : URL(fileURLWithPath: CommandLine.arguments[0]).deletingLastPathComponent().appendingPathComponent("img_map_arrow.png").path
-let offscreenArrowPath = CommandLine.arguments.count > 3
-    ? CommandLine.arguments[3]
-    : URL(fileURLWithPath: CommandLine.arguments[0]).deletingLastPathComponent().appendingPathComponent("img_bigmap_arrow_1.png").path
-let viewRadiusPath = CommandLine.arguments.count > 4
-    ? CommandLine.arguments[4]
-    : URL(fileURLWithPath: CommandLine.arguments[0]).deletingLastPathComponent().appendingPathComponent("img_map_zhishi.png").path
-let delegate = HUDAppDelegate(
-    outputPath: outputPath,
-    arrowPath: arrowPath,
-    offscreenArrowPath: offscreenArrowPath,
-    viewRadiusPath: viewRadiusPath
-)
+let delegate = HUDAppDelegate(outputPath: outputPath, arrowPath: arrowPath)
 app.setActivationPolicy(.accessory)
 app.delegate = delegate
 app.run()
