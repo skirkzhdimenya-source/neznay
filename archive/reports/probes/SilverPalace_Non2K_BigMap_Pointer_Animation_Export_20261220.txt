@@ -1,0 +1,3624 @@
+Last login: Sun Dec 20 06:48:12 on ttys001
+
+denisrazuvaev\@MacBook-Pro \~ % >....                                             
+
+
+
+root = Path(sys.argv[1])
+
+terms = ("Map_Loop", "Track_In", "Track_Out")
+
+
+
+files = sorted(
+
+    path for path in root.rglob("\*.json")
+
+    if any(term.lower() in path.name.lower() for term in terms)
+
+)
+
+
+
+print("BIGMAP NON-2K POINTER ANIMATION JSON")
+
+print(f"ROOT={root}")
+
+print(f"ANIMATION_JSON_FILES={len(files)}")
+
+
+
+for path in files:
+
+    print("=" \* 72)
+
+    print(f"FILE={path.name}")
+
+    try:
+
+        data = json.loads(path.read_text(encoding="utf-8"))
+
+        print(json.dumps(data, ensure_ascii=False, indent=2))
+
+    except Exception as error:
+
+        print(f"JSON_READ_ERROR={error}")
+
+        print(path.read_text(encoding="utf-8", errors="replace"))
+
+PY
+
+BIGMAP NON-2K POINTER ANIMATION JSON
+
+ROOT=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_parent_instance_20261220
+
+ANIMATION_JSON_FILES=21
+
+\========================================================================
+
+FILE=\_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_Map_Loop_INST.CompiledData.json
+
+{
+
+  "Type": "MovieSceneCompiledData",
+
+  "Name": "CompiledData",
+
+  "Flags": "RF_WasLoaded | RF_LoadCompleted",
+
+  "Class": "UScriptClass'MovieSceneCompiledData'",
+
+  "Outer": {
+
+    "ObjectName": "WidgetAnimation'UMG_MiniMap_Pointer_C:Map_Loop_INST'",
+
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.116"
+
+  },
+
+  "Properties": {
+
+    "EntityComponentField": {
+
+      "PersistentEntityTree": {
+
+        "SerializedData": {
+
+          "Data": {
+
+            "Entries": [
+
+              {
+
+                "StartIndex": 0,
+
+                "Size": 4,
+
+                "Capacity": 4
+
+              },
+
+              {
+
+                "StartIndex": 4,
+
+                "Size": 2,
+
+                "Capacity": 2
+
+              },
+
+              {
+
+                "StartIndex": 6,
+
+                "Size": 1,
+
+                "Capacity": 1
+
+              }
+
+            ],
+
+            "Items": [
+
+              {
+
+                "EntityIndex": 0,
+
+                "MetaDataIndex": -1
+
+              },
+
+              {
+
+                "EntityIndex": 1,
+
+                "MetaDataIndex": -1
+
+              },
+
+              {
+
+                "EntityIndex": 3,
+
+                "MetaDataIndex": -1
+
+              },
+
+              {
+
+                "EntityIndex": 4,
+
+                "MetaDataIndex": -1
+
+              },
+
+              {
+
+                "EntityIndex": 1,
+
+                "MetaDataIndex": -1
+
+              },
+
+              {
+
+                "EntityIndex": 3,
+
+                "MetaDataIndex": -1
+
+              },
+
+              {
+
+                "EntityIndex": 2,
+
+                "MetaDataIndex": -1
+
+              }
+
+            ]
+
+          },
+
+          "RootNode": {
+
+            "Range": {
+
+              "LowerBound": {
+
+                "Type": 2,
+
+                "Value": {
+
+                  "Value": 0
+
+                }
+
+              },
+
+              "UpperBound": {
+
+                "Type": 2,
+
+                "Value": {
+
+                  "Value": 0
+
+                }
+
+              }
+
+            },
+
+            "Parent": {
+
+              "ChildrenHandle": {
+
+                "EntryIndex": -1
+
+              },
+
+              "Index": -1
+
+            },
+
+            "ChildrenID": {
+
+              "EntryIndex": 0
+
+            },
+
+            "DataID": {
+
+              "EntryIndex": -1
+
+            }
+
+          },
+
+          "ChildNodes": {
+
+            "Entries": [
+
+              {
+
+                "StartIndex": 0,
+
+                "Size": 2,
+
+                "Capacity": 2
+
+              },
+
+              {
+
+                "StartIndex": 2,
+
+                "Size": 1,
+
+                "Capacity": 1
+
+              }
+
+            ],
+
+            "Items": [
+
+              {
+
+                "Range": {
+
+                  "LowerBound": {
+
+                    "Type": 1,
+
+                    "Value": {
+
+                      "Value": 0
+
+                    }
+
+                  },
+
+                  "UpperBound": {
+
+                    "Type": 0,
+
+                    "Value": {
+
+                      "Value": 120000
+
+                    }
+
+                  }
+
+                },
+
+                "Parent": {
+
+                  "ChildrenHandle": {
+
+                    "EntryIndex": -1
+
+                  },
+
+                  "Index": 0
+
+                },
+
+                "ChildrenID": {
+
+                  "EntryIndex": 1
+
+                },
+
+                "DataID": {
+
+                  "EntryIndex": 0
+
+                }
+
+              },
+
+              {
+
+                "Range": {
+
+                  "LowerBound": {
+
+                    "Type": 1,
+
+                    "Value": {
+
+                      "Value": 120000
+
+                    }
+
+                  },
+
+                  "UpperBound": {
+
+                    "Type": 1,
+
+                    "Value": {
+
+                      "Value": 120000
+
+                    }
+
+                  }
+
+                },
+
+                "Parent": {
+
+                  "ChildrenHandle": {
+
+                    "EntryIndex": -1
+
+                  },
+
+                  "Index": 0
+
+                },
+
+                "ChildrenID": {
+
+                  "EntryIndex": -1
+
+                },
+
+                "DataID": {
+
+                  "EntryIndex": 1
+
+                }
+
+              },
+
+              {
+
+                "Range": {
+
+                  "LowerBound": {
+
+                    "Type": 1,
+
+                    "Value": {
+
+                      "Value": 0
+
+                    }
+
+                  },
+
+                  "UpperBound": {
+
+                    "Type": 0,
+
+                    "Value": {
+
+                      "Value": 7000
+
+                    }
+
+                  }
+
+                },
+
+                "Parent": {
+
+                  "ChildrenHandle": {
+
+                    "EntryIndex": 0
+
+                  },
+
+                  "Index": 0
+
+                },
+
+                "ChildrenID": {
+
+                  "EntryIndex": -1
+
+                },
+
+                "DataID": {
+
+                  "EntryIndex": 2
+
+                }
+
+              }
+
+            ]
+
+          }
+
+        }
+
+      },
+
+      "Entities": [
+
+        {
+
+          "Key": {
+
+            "EntityOwner": {
+
+              "ObjectName": "MovieSceneFloatSection'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_1.MovieSceneFloatSection_0'",
+
+              "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.96"
+
+            },
+
+            "EntityID": 0
+
+          },
+
+          "SharedMetaDataIndex": 0
+
+        },
+
+        {
+
+          "Key": {
+
+            "EntityOwner": {
+
+              "ObjectName": "MovieScene2DTransformSection'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieScene2DTransformTrack_1.MovieScene2DTransformSection_0'",
+
+              "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.45"
+
+            },
+
+            "EntityID": 0
+
+          },
+
+          "SharedMetaDataIndex": 1
+
+        },
+
+        {
+
+          "Key": {
+
+            "EntityOwner": {
+
+              "ObjectName": "MovieSceneFloatSection'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_3.MovieSceneFloatSection_0'",
+
+              "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.97"
+
+            },
+
+            "EntityID": 0
+
+          },
+
+          "SharedMetaDataIndex": 2
+
+        },
+
+        {
+
+          "Key": {
+
+            "EntityOwner": {
+
+              "ObjectName": "MovieScene2DTransformSection'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieScene2DTransformTrack_0.MovieScene2DTransformSection_0'",
+
+              "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.44"
+
+            },
+
+            "EntityID": 0
+
+          },
+
+          "SharedMetaDataIndex": 3
+
+        },
+
+        {
+
+          "Key": {
+
+            "EntityOwner": {
+
+              "ObjectName": "MovieSceneFloatSection'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_0.MovieSceneFloatSection_0'",
+
+              "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.95"
+
+            },
+
+            "EntityID": 0
+
+          },
+
+          "SharedMetaDataIndex": 4
+
+        }
+
+      ],
+
+      "SharedMetaData": [
+
+        {
+
+          "ObjectBindingID": "000B9760-4EFF4B47-B55C9FA3-D4B1C57B"
+
+        },
+
+        {
+
+          "ObjectBindingID": "000B9760-4EFF4B47-B55C9FA3-D4B1C57B"
+
+        },
+
+        {
+
+          "ObjectBindingID": "5DF3C3E4-416D9A4B-0E92CE90-5EA3B033"
+
+        },
+
+        {
+
+          "ObjectBindingID": "A4DA5B1C-40206ECA-5D6F87A6-466A7282"
+
+        },
+
+        {
+
+          "ObjectBindingID": "A4DA5B1C-40206ECA-5D6F87A6-466A7282"
+
+        }
+
+      ]
+
+    },
+
+    "DeterminismFences": [
+
+      {
+
+        "FrameNumber": {
+
+          "Value": 7000
+
+        },
+
+        "SubFrame": 0.0
+
+      },
+
+      {
+
+        "FrameNumber": {
+
+          "Value": 120000
+
+        },
+
+        "SubFrame": 0.0
+
+      }
+
+    ],
+
+    "CompiledSignature": "E16BA180-40A31778-DABEE39D-C0A07779",
+
+    "CompilerVersion": "7D4B9809-2FAC4A6B-964ECF72-D8279EF8",
+
+    "AccumulatedMask": {
+
+      "bEntityComponentField": true
+
+    },
+
+    "AllocatedMask": {
+
+      "bEntityComponentField": true
+
+    }
+
+  }
+
+}
+
+\========================================================================
+
+FILE=\_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_Map_Loop_INST.Map_Loop.MovieScene2DTransformTrack_0.json
+
+{
+
+  "Type": "MovieScene2DTransformTrack",
+
+  "Name": "MovieScene2DTransformTrack_0",
+
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+
+  "Class": "UScriptClass'MovieScene2DTransformTrack'",
+
+  "Outer": {
+
+    "ObjectName": "MovieScene'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop'",
+
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.38"
+
+  },
+
+  "Properties": {
+
+    "PropertyBinding": {
+
+      "PropertyName": "RenderTransform",
+
+      "PropertyPath": "RenderTransform",
+
+      "bCanUseClassLookup": true
+
+    },
+
+    "Sections": [
+
+      {
+
+        "ObjectName": "MovieScene2DTransformSection'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieScene2DTransformTrack_0.MovieScene2DTransformSection_0'",
+
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.44"
+
+      }
+
+    ],
+
+    "EvaluationFieldGuid": "A7214BE7-45B02233-1D6DA097-631C3B09",
+
+    "EvaluationField": {
+
+      "Entries": [
+
+        {
+
+          "Section": {
+
+            "ObjectName": "MovieScene2DTransformSection'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieScene2DTransformTrack_0.MovieScene2DTransformSection_0'",
+
+            "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.44"
+
+          },
+
+          "Range": {
+
+            "LowerBound": {
+
+              "Type": "ERangeBoundTypes::Inclusive",
+
+              "Value": {
+
+                "Value": 0
+
+              }
+
+            },
+
+            "UpperBound": {
+
+              "Type": "ERangeBoundTypes::Inclusive",
+
+              "Value": {
+
+                "Value": 120000
+
+              }
+
+            }
+
+          },
+
+          "ForcedTime": {
+
+            "Value": -2147483648
+
+          },
+
+          "Flags": "ESectionEvaluationFlags::None",
+
+          "LegacySortOrder": 0
+
+        }
+
+      ]
+
+    },
+
+    "Signature": "A7214BE7-45B02233-1D6DA097-631C3B09"
+
+  }
+
+}
+
+\========================================================================
+
+FILE=\_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_Map_Loop_INST.Map_Loop.MovieScene2DTransformTrack_1.json
+
+{
+
+  "Type": "MovieScene2DTransformTrack",
+
+  "Name": "MovieScene2DTransformTrack_1",
+
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+
+  "Class": "UScriptClass'MovieScene2DTransformTrack'",
+
+  "Outer": {
+
+    "ObjectName": "MovieScene'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop'",
+
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.38"
+
+  },
+
+  "Properties": {
+
+    "PropertyBinding": {
+
+      "PropertyName": "RenderTransform",
+
+      "PropertyPath": "RenderTransform",
+
+      "bCanUseClassLookup": true
+
+    },
+
+    "Sections": [
+
+      {
+
+        "ObjectName": "MovieScene2DTransformSection'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieScene2DTransformTrack_1.MovieScene2DTransformSection_0'",
+
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.45"
+
+      }
+
+    ],
+
+    "EvaluationFieldGuid": "346179AC-469A79E3-10082580-A266E862",
+
+    "EvaluationField": {
+
+      "Entries": [
+
+        {
+
+          "Section": {
+
+            "ObjectName": "MovieScene2DTransformSection'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieScene2DTransformTrack_1.MovieScene2DTransformSection_0'",
+
+            "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.45"
+
+          },
+
+          "Range": {
+
+            "LowerBound": {
+
+              "Type": "ERangeBoundTypes::Inclusive",
+
+              "Value": {
+
+                "Value": 0
+
+              }
+
+            },
+
+            "UpperBound": {
+
+              "Type": "ERangeBoundTypes::Inclusive",
+
+              "Value": {
+
+                "Value": 120000
+
+              }
+
+            }
+
+          },
+
+          "ForcedTime": {
+
+            "Value": -2147483648
+
+          },
+
+          "Flags": "ESectionEvaluationFlags::None",
+
+          "LegacySortOrder": 0
+
+        }
+
+      ]
+
+    },
+
+    "Signature": "346179AC-469A79E3-10082580-A266E862"
+
+  }
+
+}
+
+\========================================================================
+
+FILE=\_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_0.MovieSceneFloatSection_0.json
+
+{
+
+  "Type": "MovieSceneFloatSection",
+
+  "Name": "MovieSceneFloatSection_0",
+
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+
+  "Class": "UScriptClass'MovieSceneFloatSection'",
+
+  "Outer": {
+
+    "ObjectName": "MovieSceneFloatTrack'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_0'",
+
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.106"
+
+  },
+
+  "Properties": {
+
+    "FloatCurve": {
+
+      "PreInfinityExtrap": "RCCE_Constant",
+
+      "PostInfinityExtrap": "RCCE_Constant",
+
+      "Times": [
+
+        {
+
+          "Value": 0
+
+        },
+
+        {
+
+          "Value": 70000
+
+        },
+
+        {
+
+          "Value": 120000
+
+        }
+
+      ],
+
+      "Values": [
+
+        {
+
+          "Value": 1.0,
+
+          "Tangent": {
+
+            "ArriveTangent": 0.0,
+
+            "LeaveTangent": -1.4285714e-05,
+
+            "ArriveTangentWeight": 0.0,
+
+            "LeaveTangentWeight": 0.0,
+
+            "TangentWeightMode": 0
+
+          },
+
+          "InterpMode": 0,
+
+          "TangentMode": 0
+
+        },
+
+        {
+
+          "Value": 0.0,
+
+          "Tangent": {
+
+            "ArriveTangent": -1.4285714e-05,
+
+            "LeaveTangent": 2e-05,
+
+            "ArriveTangentWeight": 0.0,
+
+            "LeaveTangentWeight": 0.0,
+
+            "TangentWeightMode": 0
+
+          },
+
+          "InterpMode": 0,
+
+          "TangentMode": 0
+
+        },
+
+        {
+
+          "Value": 1.0,
+
+          "Tangent": {
+
+            "ArriveTangent": 2e-05,
+
+            "LeaveTangent": 0.0,
+
+            "ArriveTangentWeight": 0.0,
+
+            "LeaveTangentWeight": 0.0,
+
+            "TangentWeightMode": 0
+
+          },
+
+          "InterpMode": 0,
+
+          "TangentMode": 0
+
+        }
+
+      ],
+
+      "DefaultValue": 0.0,
+
+      "bHasDefaultValue": false,
+
+      "TickResolution": {
+
+        "Numerator": 60000,
+
+        "Denominator": 1
+
+      },
+
+      "bShowCurve": false,
+
+      "StructFallback": null
+    },
+
+    "Easing": {
+
+      "EaseIn": {
+
+        "ObjectName": "MovieSceneBuiltInEasingFunction'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_0.MovieSceneFloatSection_0.EaseInFunction'",
+
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.73"
+
+      },
+
+      "EaseOut": {
+
+        "ObjectName": "MovieSceneBuiltInEasingFunction'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_0.MovieSceneFloatSection_0.EaseOutFunction'",
+
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.74"
+
+      }
+
+    },
+
+    "SectionRange": {
+
+      "Value": {
+
+        "LowerBound": {
+
+          "Type": 1,
+
+          "Value": {
+
+            "Value": 0
+
+          }
+
+        },
+
+        "UpperBound": {
+
+          "Type": 0,
+
+          "Value": {
+
+            "Value": 120000
+
+          }
+
+        }
+
+      }
+
+    },
+
+    "Signature": "C24BDCA1-408C1D43-97124894-EE942A23"
+
+  }
+
+}
+
+\========================================================================
+
+FILE=\_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_0.json
+
+{
+
+  "Type": "MovieSceneFloatTrack",
+
+  "Name": "MovieSceneFloatTrack_0",
+
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+
+  "Class": "UScriptClass'MovieSceneFloatTrack'",
+
+  "Outer": {
+
+    "ObjectName": "MovieScene'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop'",
+
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.38"
+
+  },
+
+  "Properties": {
+
+    "PropertyBinding": {
+
+      "PropertyName": "RenderOpacity",
+
+      "PropertyPath": "RenderOpacity",
+
+      "bCanUseClassLookup": true
+
+    },
+
+    "Sections": [
+
+      {
+
+        "ObjectName": "MovieSceneFloatSection'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_0.MovieSceneFloatSection_0'",
+
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.95"
+
+      }
+
+    ],
+
+    "EvaluationFieldGuid": "1099BA88-4BD4860B-C12241A1-CF073BCC",
+
+    "EvaluationField": {
+
+      "Entries": [
+
+        {
+
+          "Section": {
+
+            "ObjectName": "MovieSceneFloatSection'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_0.MovieSceneFloatSection_0'",
+
+            "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.95"
+
+          },
+
+          "Range": {
+
+            "LowerBound": {
+
+              "Type": "ERangeBoundTypes::Inclusive",
+
+              "Value": {
+
+                "Value": 0
+
+              }
+
+            },
+
+            "UpperBound": {
+
+              "Type": "ERangeBoundTypes::Exclusive",
+
+              "Value": {
+
+                "Value": 120000
+
+              }
+
+            }
+
+          },
+
+          "ForcedTime": {
+
+            "Value": -2147483648
+
+          },
+
+          "Flags": "ESectionEvaluationFlags::None",
+
+          "LegacySortOrder": 0
+
+        }
+
+      ]
+
+    },
+
+    "Signature": "1099BA88-4BD4860B-C12241A1-CF073BCC"
+
+  }
+
+}
+
+\========================================================================
+
+FILE=\_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_1.MovieSceneFloatSection_0.json
+
+{
+
+  "Type": "MovieSceneFloatSection",
+
+  "Name": "MovieSceneFloatSection_0",
+
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+
+  "Class": "UScriptClass'MovieSceneFloatSection'",
+
+  "Outer": {
+
+    "ObjectName": "MovieSceneFloatTrack'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_1'",
+
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.107"
+
+  },
+
+  "Properties": {
+
+    "FloatCurve": {
+
+      "PreInfinityExtrap": "RCCE_Constant",
+
+      "PostInfinityExtrap": "RCCE_Constant",
+
+      "Times": [
+
+        {
+
+          "Value": 0
+
+        },
+
+        {
+
+          "Value": 20000
+
+        },
+
+        {
+
+          "Value": 90000
+
+        },
+
+        {
+
+          "Value": 120000
+
+        }
+
+      ],
+
+      "Values": [
+
+        {
+
+          "Value": 0.64800006,
+
+          "Tangent": {
+
+            "ArriveTangent": 0.0,
+
+            "LeaveTangent": 1.7599998e-05,
+
+            "ArriveTangentWeight": 0.0,
+
+            "LeaveTangentWeight": 0.0,
+
+            "TangentWeightMode": 0
+
+          },
+
+          "InterpMode": 0,
+
+          "TangentMode": 0
+
+        },
+
+        {
+
+          "Value": 1.0,
+
+          "Tangent": {
+
+            "ArriveTangent": 1.7599998e-05,
+
+            "LeaveTangent": -1.4285714e-05,
+
+            "ArriveTangentWeight": 0.0,
+
+            "LeaveTangentWeight": 0.0,
+
+            "TangentWeightMode": 0
+
+          },
+
+          "InterpMode": 0,
+
+          "TangentMode": 0
+
+        },
+
+        {
+
+          "Value": 0.0,
+
+          "Tangent": {
+
+            "ArriveTangent": -1.4285714e-05,
+
+            "LeaveTangent": 2.16e-05,
+
+            "ArriveTangentWeight": 0.0,
+
+            "LeaveTangentWeight": 0.0,
+
+            "TangentWeightMode": 0
+
+          },
+
+          "InterpMode": 0,
+
+          "TangentMode": 0
+
+        },
+
+        {
+
+          "Value": 0.648,
+
+          "Tangent": {
+
+            "ArriveTangent": 2.16e-05,
+
+            "LeaveTangent": 0.0,
+
+            "ArriveTangentWeight": 0.0,
+
+            "LeaveTangentWeight": 0.0,
+
+            "TangentWeightMode": 0
+
+          },
+
+          "InterpMode": 0,
+
+          "TangentMode": 0
+
+        }
+
+      ],
+
+      "DefaultValue": 0.0,
+
+      "bHasDefaultValue": false,
+
+      "TickResolution": {
+
+        "Numerator": 60000,
+
+        "Denominator": 1
+
+      },
+
+      "bShowCurve": false,
+
+      "StructFallback": null
+
+    },
+
+    "Easing": {
+
+      "EaseIn": {
+
+        "ObjectName": "MovieSceneBuiltInEasingFunction'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_1.MovieSceneFloatSection_0.EaseInFunction'",
+
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.75"
+
+      },
+
+      "EaseOut": {
+
+        "ObjectName": "MovieSceneBuiltInEasingFunction'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_1.MovieSceneFloatSection_0.EaseOutFunction'",
+
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.76"
+
+      }
+
+    },
+
+    "SectionRange": {
+
+      "Value": {
+
+        "LowerBound": {
+
+          "Type": 1,
+
+          "Value": {
+
+            "Value": 0
+
+          }
+
+        },
+
+        "UpperBound": {
+
+          "Type": 0,
+
+          "Value": {
+
+            "Value": 120000
+
+          }
+
+        }
+
+      }
+
+    },
+
+    "Signature": "4F1FB1C8-4DB99136-BA6C8AAC-4F6FF644"
+
+  }
+
+}
+
+\========================================================================
+
+FILE=\_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_1.json
+
+{
+
+  "Type": "MovieSceneFloatTrack",
+
+  "Name": "MovieSceneFloatTrack_1",
+
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+
+  "Class": "UScriptClass'MovieSceneFloatTrack'",
+
+  "Outer": {
+
+    "ObjectName": "MovieScene'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop'",
+
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.38"
+
+  },
+
+  "Properties": {
+
+    "PropertyBinding": {
+
+      "PropertyName": "RenderOpacity",
+
+      "PropertyPath": "RenderOpacity",
+
+      "bCanUseClassLookup": true
+
+    },
+
+    "Sections": [
+
+      {
+
+        "ObjectName": "MovieSceneFloatSection'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_1.MovieSceneFloatSection_0'",
+
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.96"
+
+      }
+
+    ],
+
+    "EvaluationFieldGuid": "5CB3D76B-43966D44-FBEB2FB0-860B0368",
+
+    "EvaluationField": {
+
+      "Entries": [
+
+        {
+
+          "Section": {
+
+            "ObjectName": "MovieSceneFloatSection'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_1.MovieSceneFloatSection_0'",
+
+            "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.96"
+
+          },
+
+          "Range": {
+
+            "LowerBound": {
+
+              "Type": "ERangeBoundTypes::Inclusive",
+
+              "Value": {
+
+                "Value": 0
+
+              }
+
+            },
+
+            "UpperBound": {
+
+              "Type": "ERangeBoundTypes::Exclusive",
+
+              "Value": {
+
+                "Value": 120000
+
+              }
+
+            }
+
+          },
+
+          "ForcedTime": {
+
+            "Value": -2147483648
+
+          },
+
+          "Flags": "ESectionEvaluationFlags::None",
+
+          "LegacySortOrder": 0
+
+        }
+
+      ]
+
+    },
+
+    "Signature": "5CB3D76B-43966D44-FBEB2FB0-860B0368"
+
+  }
+
+}
+
+\========================================================================
+
+FILE=\_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_3.MovieSceneFloatSection_0.json
+
+{
+
+  "Type": "MovieSceneFloatSection",
+
+  "Name": "MovieSceneFloatSection_0",
+
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+
+  "Class": "UScriptClass'MovieSceneFloatSection'",
+
+  "Outer": {
+
+    "ObjectName": "MovieSceneFloatTrack'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_3'",
+
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.108"
+
+  },
+
+  "Properties": {
+
+    "FloatCurve": {
+
+      "PreInfinityExtrap": "RCCE_Constant",
+
+      "PostInfinityExtrap": "RCCE_Constant",
+
+      "Times": [
+
+        {
+
+          "Value": 0
+
+        }
+
+      ],
+
+      "Values": [
+
+        {
+
+          "Value": 1.0,
+
+          "Tangent": {
+
+            "ArriveTangent": 0.0,
+
+            "LeaveTangent": 0.0,
+
+            "ArriveTangentWeight": 0.0,
+
+            "LeaveTangentWeight": 0.0,
+
+            "TangentWeightMode": 0
+
+          },
+
+          "InterpMode": 2,
+
+          "TangentMode": 0
+
+        }
+
+      ],
+
+      "DefaultValue": 0.0,
+
+      "bHasDefaultValue": false,
+
+      "TickResolution": {
+
+        "Numerator": 60000,
+
+        "Denominator": 1
+
+      },
+
+      "bShowCurve": false,
+
+      "StructFallback": null
+
+    },
+
+    "Easing": {
+
+      "EaseIn": {
+
+        "ObjectName": "MovieSceneBuiltInEasingFunction'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_3.MovieSceneFloatSection_0.EaseInFunction'",
+
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.77"
+
+      },
+
+      "EaseOut": {
+
+        "ObjectName": "MovieSceneBuiltInEasingFunction'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_3.MovieSceneFloatSection_0.EaseOutFunction'",
+
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.78"
+
+      }
+
+    },
+
+    "SectionRange": {
+
+      "Value": {
+
+        "LowerBound": {
+
+          "Type": 1,
+
+          "Value": {
+
+            "Value": 0
+
+          }
+
+        },
+
+        "UpperBound": {
+
+          "Type": 0,
+
+          "Value": {
+
+            "Value": 7000
+
+          }
+
+        }
+
+      }
+
+    },
+
+    "Signature": "C5E3CADB-4B76C74B-B85D6E99-85D67C06"
+
+  }
+
+}
+
+\========================================================================
+
+FILE=\_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_3.json
+
+{
+
+  "Type": "MovieSceneFloatTrack",
+
+  "Name": "MovieSceneFloatTrack_3",
+
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+
+  "Class": "UScriptClass'MovieSceneFloatTrack'",
+
+  "Outer": {
+
+    "ObjectName": "MovieScene'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop'",
+
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.38"
+
+  },
+
+  "Properties": {
+
+    "PropertyBinding": {
+
+      "PropertyName": "RenderOpacity",
+
+      "PropertyPath": "RenderOpacity",
+
+      "bCanUseClassLookup": true
+
+    },
+
+    "Sections": [
+
+      {
+
+        "ObjectName": "MovieSceneFloatSection'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_3.MovieSceneFloatSection_0'",
+
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.97"
+
+      }
+
+    ],
+
+    "EvaluationFieldGuid": "54A94C1E-48ADC130-2D7427BE-8F748998",
+
+    "EvaluationField": {
+
+      "Entries": [
+
+        {
+
+          "Section": {
+
+            "ObjectName": "MovieSceneFloatSection'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_3.MovieSceneFloatSection_0'",
+
+            "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.97"
+
+          },
+
+          "Range": {
+
+            "LowerBound": {
+
+              "Type": "ERangeBoundTypes::Inclusive",
+
+              "Value": {
+
+                "Value": 0
+
+              }
+
+            },
+
+            "UpperBound": {
+
+              "Type": "ERangeBoundTypes::Exclusive",
+
+              "Value": {
+
+                "Value": 7000
+
+              }
+
+            }
+
+          },
+
+          "ForcedTime": {
+
+            "Value": -2147483648
+
+          },
+
+          "Flags": "ESectionEvaluationFlags::None",
+
+          "LegacySortOrder": 0
+
+        }
+
+      ]
+
+    },
+
+    "Signature": "54A94C1E-48ADC130-2D7427BE-8F748998"
+
+  }
+
+}
+
+\========================================================================
+
+FILE=\_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_Map_Loop_INST.Map_Loop.json
+
+{
+
+  "Type": "MovieScene",
+
+  "Name": "Map_Loop",
+
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+
+  "Class": "UScriptClass'MovieScene'",
+
+  "Outer": {
+
+    "ObjectName": "WidgetAnimation'UMG_MiniMap_Pointer_C:Map_Loop_INST'",
+
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.116"
+
+  },
+
+  "Properties": {
+
+    "Possessables": [
+
+      {
+
+        "Tags": [],
+
+        "DynamicBinding": {
+
+          "Function": null,
+
+          "ResolveParamsProperty": {
+
+            "Path": [],
+
+            "ResolvedOwner": null
+
+          }
+
+        },
+
+        "Guid": "000B9760-4EFF4B47-B55C9FA3-D4B1C57B",
+
+        "Name": "Img_Track_1",
+
+        "ParentGuid": "00000000-00000000-00000000-00000000",
+
+        "SpawnableObjectBindingID": {
+
+          "Guid": "00000000-00000000-00000000-00000000",
+
+          "SequenceID": 0,
+
+          "ResolveParentIndex": -1
+
+        }
+
+      },
+
+      {
+
+        "Tags": [],
+
+        "DynamicBinding": {
+
+          "Function": null,
+
+          "ResolveParamsProperty": {
+
+            "Path": [],
+
+            "ResolvedOwner": null
+
+          }
+
+        },
+
+        "Guid": "5DF3C3E4-416D9A4B-0E92CE90-5EA3B033",
+
+        "Name": "Panel_Track",
+
+        "ParentGuid": "00000000-00000000-00000000-00000000",
+
+        "SpawnableObjectBindingID": {
+
+          "Guid": "00000000-00000000-00000000-00000000",
+
+          "SequenceID": 0,
+
+          "ResolveParentIndex": -1
+
+        }
+
+      },
+
+      {
+
+        "Tags": [],
+
+        "DynamicBinding": {
+
+          "Function": null,
+
+          "ResolveParamsProperty": {
+
+            "Path": [],
+
+            "ResolvedOwner": null
+
+          }
+
+        },
+
+        "Guid": "A4DA5B1C-40206ECA-5D6F87A6-466A7282",
+
+        "Name": "Img_Track_2",
+
+        "ParentGuid": "00000000-00000000-00000000-00000000",
+
+        "SpawnableObjectBindingID": {
+
+          "Guid": "00000000-00000000-00000000-00000000",
+
+          "SequenceID": 0,
+
+          "ResolveParentIndex": -1
+
+        }
+
+      }
+
+    ],
+
+    "ObjectBindings": [
+
+      {
+
+        "ObjectGuid": "000B9760-4EFF4B47-B55C9FA3-D4B1C57B",
+
+        "BindingName": "Img_Track_1",
+
+        "Tracks": [
+
+          {
+
+            "ObjectName": "MovieSceneFloatTrack'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_1'",
+
+            "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.107"
+
+          },
+
+          {
+
+            "ObjectName": "MovieScene2DTransformTrack'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieScene2DTransformTrack_1'",
+
+            "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.50"
+
+          }
+
+        ]
+
+      },
+
+      {
+
+        "ObjectGuid": "5DF3C3E4-416D9A4B-0E92CE90-5EA3B033",
+
+        "BindingName": "Panel_Track",
+
+        "Tracks": [
+
+          {
+
+            "ObjectName": "MovieSceneFloatTrack'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_3'",
+
+            "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.108"
+
+          }
+
+        ]
+
+      },
+
+      {
+
+        "ObjectGuid": "A4DA5B1C-40206ECA-5D6F87A6-466A7282",
+
+        "BindingName": "Img_Track_2",
+
+        "Tracks": [
+
+          {
+
+            "ObjectName": "MovieScene2DTransformTrack'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieScene2DTransformTrack_0'",
+
+            "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.49"
+
+          },
+
+          {
+
+            "ObjectName": "MovieSceneFloatTrack'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop.MovieSceneFloatTrack_0'",
+
+            "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.106"
+
+          }
+
+        ]
+
+      }
+
+    ],
+
+    "PlaybackRange": {
+
+      "Value": {
+
+        "LowerBound": {
+
+          "Type": 1,
+
+          "Value": {
+            "Value": 0
+
+          }
+
+        },
+
+        "UpperBound": {
+
+          "Type": 0,
+
+          "Value": {
+
+            "Value": 120001
+
+          }
+
+        }
+
+      }
+
+    },
+
+    "DisplayRate": {
+
+      "Numerator": 60
+
+    },
+
+    "Signature": "21E8DCDB-4A9C68EA-E3B1B3AE-FDC73C5F"
+
+  }
+
+}
+
+\========================================================================
+
+FILE=\_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_Map_Loop_INST.json
+
+{
+
+  "Type": "WidgetAnimation",
+
+  "Name": "Map_Loop_INST",
+
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+
+  "Class": "UScriptClass'WidgetAnimation'",
+
+  "Outer": {
+
+    "ObjectName": "WidgetBlueprintGeneratedClass'UMG_MiniMap_Pointer_C'",
+
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.121"
+
+  },
+
+  "Properties": {
+
+    "MovieScene": {
+
+      "ObjectName": "MovieScene'UMG_MiniMap_Pointer_C:Map_Loop_INST.Map_Loop'",
+
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.38"
+
+    },
+
+    "AnimationBindings": [
+
+      {
+
+        "WidgetName": "Img_Track_1",
+
+        "SlotWidgetName": "None",
+
+        "AnimationGuid": "000B9760-4EFF4B47-B55C9FA3-D4B1C57B",
+
+        "bIsRootWidget": false
+
+      },
+
+      {
+
+        "WidgetName": "Img_Track_2",
+
+        "SlotWidgetName": "None",
+
+        "AnimationGuid": "A4DA5B1C-40206ECA-5D6F87A6-466A7282",
+
+        "bIsRootWidget": false
+
+      },
+
+      {
+
+        "WidgetName": "Panel_Track",
+
+        "SlotWidgetName": "None",
+
+        "AnimationGuid": "5DF3C3E4-416D9A4B-0E92CE90-5EA3B033",
+
+        "bIsRootWidget": false
+
+      }
+
+    ],
+
+    "DisplayLabel": "Map_Loop",
+
+    "CompiledData": {
+
+      "ObjectName": "MovieSceneCompiledData'UMG_MiniMap_Pointer_C:Map_Loop_INST.CompiledData'",
+
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.86"
+
+    },
+
+    "Signature": "E16BA180-40A31778-DABEE39D-C0A07779"
+
+  }
+
+}
+
+\========================================================================
+
+FILE=\_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_Track_In_INST.CompiledData.json
+
+{
+
+  "Type": "MovieSceneCompiledData",
+
+  "Name": "CompiledData",
+
+  "Flags": "RF_WasLoaded | RF_LoadCompleted",
+
+  "Class": "UScriptClass'MovieSceneCompiledData'",
+
+  "Outer": {
+
+    "ObjectName": "WidgetAnimation'UMG_MiniMap_Pointer_C:Track_In_INST'",
+
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.117"
+
+  },
+
+  "Properties": {
+
+    "EntityComponentField": {
+
+      "PersistentEntityTree": {
+
+        "SerializedData": {
+
+          "Data": {
+
+            "Entries": [
+
+              {
+
+                "StartIndex": 0,
+
+                "Size": 1,
+
+                "Capacity": 1
+
+              }
+
+            ],
+
+            "Items": [
+
+              {
+
+                "EntityIndex": 0,
+
+                "MetaDataIndex": -1
+
+              }
+
+            ]
+
+          },
+
+          "RootNode": {
+
+            "Range": {
+
+              "LowerBound": {
+
+                "Type": 2,
+
+                "Value": {
+
+                  "Value": 0
+
+                }
+
+              },
+
+              "UpperBound": {
+
+                "Type": 2,
+
+                "Value": {
+
+                  "Value": 0
+
+                }
+
+              }
+
+            },
+
+            "Parent": {
+
+              "ChildrenHandle": {
+
+                "EntryIndex": -1
+
+              },
+
+              "Index": -1
+
+            },
+
+            "ChildrenID": {
+
+              "EntryIndex": 0
+
+            },
+
+            "DataID": {
+
+              "EntryIndex": -1
+
+            }
+
+          },
+
+          "ChildNodes": {
+
+            "Entries": [
+
+              {
+
+                "StartIndex": 0,
+
+                "Size": 1,
+
+                "Capacity": 1
+
+              }
+
+            ],
+
+            "Items": [
+
+              {
+
+                "Range": {
+
+                  "LowerBound": {
+
+                    "Type": 1,
+
+                    "Value": {
+
+                      "Value": 0
+
+                    }
+
+                  },
+
+                  "UpperBound": {
+
+                    "Type": 1,
+
+                    "Value": {
+
+                      "Value": 15000
+
+                    }
+
+                  }
+
+                },
+
+                "Parent": {
+
+                  "ChildrenHandle": {
+
+                    "EntryIndex": -1
+
+                  },
+
+                  "Index": 0
+
+                },
+
+                "ChildrenID": {
+
+                  "EntryIndex": -1
+
+                },
+
+                "DataID": {
+
+                  "EntryIndex": 0
+
+                }
+
+              }
+
+            ]
+
+          }
+
+        }
+
+      },
+
+      "Entities": [
+
+        {
+
+          "Key": {
+
+            "EntityOwner": {
+
+              "ObjectName": "MovieSceneFloatSection'UMG_MiniMap_Pointer_C:Track_In_INST.Track_In.MovieSceneFloatTrack_2.MovieSceneFloatSection_0'",
+
+              "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.98"
+
+            },
+
+            "EntityID": 0
+
+          },
+
+          "SharedMetaDataIndex": 0
+
+        }
+
+      ],
+
+      "SharedMetaData": [
+
+        {
+
+          "ObjectBindingID": "9114FECB-43E4D5F3-BD1996B8-0C4DE63F"
+
+        }
+
+      ]
+
+    },
+
+    "DeterminismFences": [
+
+      {
+
+        "FrameNumber": {
+
+          "Value": 15000
+
+        },
+
+        "SubFrame": 0.0
+
+      }
+
+    ],
+
+    "CompiledSignature": "B13E007D-453C25C2-412DA59D-713B202A",
+
+    "CompilerVersion": "7D4B9809-2FAC4A6B-964ECF72-D8279EF8",
+
+    "AccumulatedMask": {
+
+      "bEntityComponentField": true
+
+    },
+
+    "AllocatedMask": {
+
+      "bEntityComponentField": true
+
+    }
+
+  }
+
+}
+
+\========================================================================
+
+FILE=\_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_Track_In_INST.Track_In.MovieSceneFloatTrack_2.MovieSceneFloatSection_0.json
+
+{
+
+  "Type": "MovieSceneFloatSection",
+
+  "Name": "MovieSceneFloatSection_0",
+
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+
+  "Class": "UScriptClass'MovieSceneFloatSection'",
+
+  "Outer": {
+
+    "ObjectName": "MovieSceneFloatTrack'UMG_MiniMap_Pointer_C:Track_In_INST.Track_In.MovieSceneFloatTrack_2'",
+
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.109"
+
+  },
+
+  "Properties": {
+
+    "FloatCurve": {
+
+      "PreInfinityExtrap": "RCCE_Constant",
+
+      "PostInfinityExtrap": "RCCE_Constant",
+
+      "Times": [
+
+        {
+
+          "Value": 0
+
+        },
+
+        {
+
+          "Value": 15000
+
+        }
+
+      ],
+
+      "Values": [
+
+        {
+
+          "Value": 0.0,
+
+          "Tangent": {
+
+            "ArriveTangent": 0.0,
+
+            "LeaveTangent": 0.0,
+
+            "ArriveTangentWeight": 0.0,
+
+            "LeaveTangentWeight": 0.0,
+
+            "TangentWeightMode": 0
+
+          },
+
+          "InterpMode": 2,
+
+          "TangentMode": 0
+
+        },
+
+        {
+
+          "Value": 1.0,
+
+          "Tangent": {
+
+            "ArriveTangent": 0.0,
+
+            "LeaveTangent": 0.0,
+
+            "ArriveTangentWeight": 0.0,
+
+            "LeaveTangentWeight": 0.0,
+
+            "TangentWeightMode": 0
+
+          },
+
+          "InterpMode": 2,
+
+          "TangentMode": 0
+
+        }
+
+      ],
+
+      "DefaultValue": 0.0,
+
+      "bHasDefaultValue": false,
+
+      "TickResolution": {
+
+        "Numerator": 60000,
+
+        "Denominator": 1
+
+      },
+
+      "bShowCurve": false,
+
+      "StructFallback": null
+
+    },
+
+    "Easing": {
+
+      "EaseIn": {
+
+        "ObjectName": "MovieSceneBuiltInEasingFunction'UMG_MiniMap_Pointer_C:Track_In_INST.Track_In.MovieSceneFloatTrack_2.MovieSceneFloatSection_0.EaseInFunction'",
+
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.79"
+
+      },
+
+      "EaseOut": {
+
+        "ObjectName": "MovieSceneBuiltInEasingFunction'UMG_MiniMap_Pointer_C:Track_In_INST.Track_In.MovieSceneFloatTrack_2.MovieSceneFloatSection_0.EaseOutFunction'",
+
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.80"
+
+      }
+
+    },
+
+    "SectionRange": {
+
+      "Value": {
+
+        "LowerBound": {
+
+          "Type": 1,
+
+          "Value": {
+
+            "Value": 0
+
+          }
+
+        },
+
+        "UpperBound": {
+
+          "Type": 1,
+
+          "Value": {
+
+            "Value": 15000
+
+          }
+
+        }
+
+      }
+
+    },
+
+    "Signature": "2900347B-40A3DDB8-14B20EB3-75BC3B50"
+
+  }
+
+}
+
+\========================================================================
+
+FILE=\_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_Track_In_INST.Track_In.MovieSceneFloatTrack_2.json
+
+{
+
+  "Type": "MovieSceneFloatTrack",
+
+  "Name": "MovieSceneFloatTrack_2",
+
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+
+  "Class": "UScriptClass'MovieSceneFloatTrack'",
+
+  "Outer": {
+
+    "ObjectName": "MovieScene'UMG_MiniMap_Pointer_C:Track_In_INST.Track_In'",
+
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.39"
+
+  },
+
+  "Properties": {
+
+    "PropertyBinding": {
+
+      "PropertyName": "RenderOpacity",
+
+      "PropertyPath": "RenderOpacity",
+
+      "bCanUseClassLookup": true
+
+    },
+
+    "Sections": [
+
+      {
+
+        "ObjectName": "MovieSceneFloatSection'UMG_MiniMap_Pointer_C:Track_In_INST.Track_In.MovieSceneFloatTrack_2.MovieSceneFloatSection_0'",
+
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.98"
+
+      }
+
+    ],
+
+    "EvaluationFieldGuid": "8E496B96-4C4F25EA-065490BF-266E6D2E",
+
+    "EvaluationField": {
+
+      "Entries": [
+
+        {
+
+          "Section": {
+
+            "ObjectName": "MovieSceneFloatSection'UMG_MiniMap_Pointer_C:Track_In_INST.Track_In.MovieSceneFloatTrack_2.MovieSceneFloatSection_0'",
+
+            "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.98"
+
+          },
+
+          "Range": {
+
+            "LowerBound": {
+
+              "Type": "ERangeBoundTypes::Inclusive",
+
+              "Value": {
+
+                "Value": 0
+
+              }
+
+            },
+
+            "UpperBound": {
+
+              "Type": "ERangeBoundTypes::Inclusive",
+
+              "Value": {
+
+                "Value": 15000
+
+              }
+
+            }
+
+          },
+
+          "ForcedTime": {
+
+            "Value": -2147483648
+
+          },
+
+          "Flags": "ESectionEvaluationFlags::None",
+
+          "LegacySortOrder": 0
+
+        }
+
+      ]
+
+    },
+
+    "Signature": "8E496B96-4C4F25EA-065490BF-266E6D2E"
+
+  }
+
+}
+
+\========================================================================
+
+FILE=\_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_Track_In_INST.Track_In.json
+
+{
+
+  "Type": "MovieScene",
+
+  "Name": "Track_In",
+
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+
+  "Class": "UScriptClass'MovieScene'",
+
+  "Outer": {
+
+    "ObjectName": "WidgetAnimation'UMG_MiniMap_Pointer_C:Track_In_INST'",
+
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.117"
+
+  },
+
+  "Properties": {
+
+    "Possessables": [
+
+      {
+
+        "Tags": [],
+
+        "DynamicBinding": {
+
+          "Function": null,
+
+          "ResolveParamsProperty": {
+
+            "Path": [],
+
+            "ResolvedOwner": null
+
+          }
+
+        },
+
+        "Guid": "9114FECB-43E4D5F3-BD1996B8-0C4DE63F",
+
+        "Name": "Panel_Track",
+
+        "ParentGuid": "00000000-00000000-00000000-00000000",
+
+        "SpawnableObjectBindingID": {
+
+          "Guid": "00000000-00000000-00000000-00000000",
+
+          "SequenceID": 0,
+
+          "ResolveParentIndex": -1
+
+        }
+
+      }
+
+    ],
+
+    "ObjectBindings": [
+
+      {
+
+        "ObjectGuid": "9114FECB-43E4D5F3-BD1996B8-0C4DE63F",
+
+        "BindingName": "Panel_Track",
+
+        "Tracks": [
+
+          {
+
+            "ObjectName": "MovieSceneFloatTrack'UMG_MiniMap_Pointer_C:Track_In_INST.Track_In.MovieSceneFloatTrack_2'",
+
+            "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.109"
+
+          }
+
+        ]
+
+      }
+
+    ],
+
+    "PlaybackRange": {
+
+      "Value": {
+
+        "LowerBound": {
+
+          "Type": 1,
+
+          "Value": {
+
+            "Value": 0
+
+          }
+
+        },
+
+        "UpperBound": {
+
+          "Type": 0,
+
+          "Value": {
+
+            "Value": 15001
+
+          }
+
+        }
+
+      }
+
+    },
+
+    "DisplayRate": {
+
+      "Numerator": 60
+
+    },
+
+    "Signature": "0A5966FE-428AC384-2BE15D9E-21C39FD6"
+
+  }
+
+}
+
+\========================================================================
+
+FILE=\_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_Track_In_INST.json
+
+{
+
+  "Type": "WidgetAnimation",
+
+  "Name": "Track_In_INST",
+
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+
+  "Class": "UScriptClass'WidgetAnimation'",
+
+  "Outer": {
+
+    "ObjectName": "WidgetBlueprintGeneratedClass'UMG_MiniMap_Pointer_C'",
+
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.121"
+
+  },
+
+  "Properties": {
+
+    "MovieScene": {
+
+      "ObjectName": "MovieScene'UMG_MiniMap_Pointer_C:Track_In_INST.Track_In'",
+
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.39"
+
+    },
+
+    "AnimationBindings": [
+
+      {
+
+        "WidgetName": "Panel_Track",
+
+        "SlotWidgetName": "None",
+
+        "AnimationGuid": "9114FECB-43E4D5F3-BD1996B8-0C4DE63F",
+
+        "bIsRootWidget": false
+
+      }
+
+    ],
+
+    "DisplayLabel": "Track_In",
+
+    "CompiledData": {
+
+      "ObjectName": "MovieSceneCompiledData'UMG_MiniMap_Pointer_C:Track_In_INST.CompiledData'",
+
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.87"
+
+    },
+
+    "Signature": "B13E007D-453C25C2-412DA59D-713B202A"
+
+  }
+
+}
+
+\========================================================================
+
+FILE=\_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_Track_Out_INST.CompiledData.json
+
+{
+
+  "Type": "MovieSceneCompiledData",
+
+  "Name": "CompiledData",
+
+  "Flags": "RF_WasLoaded | RF_LoadCompleted",
+
+  "Class": "UScriptClass'MovieSceneCompiledData'",
+
+  "Outer": {
+
+    "ObjectName": "WidgetAnimation'UMG_MiniMap_Pointer_C:Track_Out_INST'",
+
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.118"
+
+  },
+
+  "Properties": {
+
+    "EntityComponentField": {
+
+      "PersistentEntityTree": {
+
+        "SerializedData": {
+
+          "Data": {
+
+            "Entries": [
+
+              {
+
+                "StartIndex": 0,
+
+                "Size": 1,
+
+                "Capacity": 1
+
+              }
+
+            ],
+
+            "Items": [
+
+              {
+
+                "EntityIndex": 0,
+
+                "MetaDataIndex": -1
+
+              }
+
+            ]
+
+          },
+
+          "RootNode": {
+
+            "Range": {
+
+              "LowerBound": {
+
+                "Type": 2,
+
+                "Value": {
+
+                  "Value": 0
+
+                }
+
+              },
+
+              "UpperBound": {
+
+                "Type": 2,
+
+                "Value": {
+
+                  "Value": 0
+
+                }
+
+              }
+
+            },
+
+            "Parent": {
+
+              "ChildrenHandle": {
+
+                "EntryIndex": -1
+
+              },
+
+              "Index": -1
+
+            },
+
+            "ChildrenID": {
+
+              "EntryIndex": 0
+
+            },
+
+            "DataID": {
+
+              "EntryIndex": -1
+
+            }
+
+          },
+
+          "ChildNodes": {
+
+            "Entries": [
+
+              {
+
+                "StartIndex": 0,
+
+                "Size": 1,
+                "Capacity": 1
+
+              }
+
+            ],
+
+            "Items": [
+
+              {
+
+                "Range": {
+
+                  "LowerBound": {
+
+                    "Type": 1,
+
+                    "Value": {
+
+                      "Value": 0
+
+                    }
+
+                  },
+
+                  "UpperBound": {
+
+                    "Type": 1,
+
+                    "Value": {
+
+                      "Value": 15000
+
+                    }
+
+                  }
+
+                },
+
+                "Parent": {
+
+                  "ChildrenHandle": {
+
+                    "EntryIndex": -1
+
+                  },
+
+                  "Index": 0
+
+                },
+
+                "ChildrenID": {
+
+                  "EntryIndex": -1
+
+                },
+
+                "DataID": {
+
+                  "EntryIndex": 0
+
+                }
+
+              }
+
+            ]
+
+          }
+
+        }
+
+      },
+
+      "Entities": [
+
+        {
+
+          "Key": {
+
+            "EntityOwner": {
+
+              "ObjectName": "MovieSceneFloatSection'UMG_MiniMap_Pointer_C:Track_Out_INST.Track_Out.MovieSceneFloatTrack_2.MovieSceneFloatSection_0'",
+
+              "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.99"
+
+            },
+
+            "EntityID": 0
+
+          },
+
+          "SharedMetaDataIndex": 0
+
+        }
+
+      ],
+
+      "SharedMetaData": [
+
+        {
+
+          "ObjectBindingID": "9114FECB-43E4D5F3-BD1996B8-0C4DE63F"
+
+        }
+
+      ]
+
+    },
+
+    "DeterminismFences": [
+
+      {
+
+        "FrameNumber": {
+
+          "Value": 15000
+
+        },
+
+        "SubFrame": 0.0
+
+      }
+
+    ],
+
+    "CompiledSignature": "70BA6CA1-4B98CAE1-04BE88B3-F0D80799",
+
+    "CompilerVersion": "7D4B9809-2FAC4A6B-964ECF72-D8279EF8",
+
+    "AccumulatedMask": {
+
+      "bEntityComponentField": true
+
+    },
+
+    "AllocatedMask": {
+
+      "bEntityComponentField": true
+
+    }
+
+  }
+
+}
+
+\========================================================================
+
+FILE=\_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_Track_Out_INST.Track_Out.MovieSceneFloatTrack_2.MovieSceneFloatSection_0.json
+
+{
+
+  "Type": "MovieSceneFloatSection",
+
+  "Name": "MovieSceneFloatSection_0",
+
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+
+  "Class": "UScriptClass'MovieSceneFloatSection'",
+
+  "Outer": {
+
+    "ObjectName": "MovieSceneFloatTrack'UMG_MiniMap_Pointer_C:Track_Out_INST.Track_Out.MovieSceneFloatTrack_2'",
+
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.110"
+
+  },
+
+  "Properties": {
+
+    "FloatCurve": {
+
+      "PreInfinityExtrap": "RCCE_Constant",
+
+      "PostInfinityExtrap": "RCCE_Constant",
+
+      "Times": [
+
+        {
+
+          "Value": 0
+
+        },
+
+        {
+
+          "Value": 15000
+
+        }
+
+      ],
+
+      "Values": [
+
+        {
+
+          "Value": 1.0,
+
+          "Tangent": {
+
+            "ArriveTangent": 0.0,
+
+            "LeaveTangent": 0.0,
+
+            "ArriveTangentWeight": 0.0,
+
+            "LeaveTangentWeight": 0.0,
+
+            "TangentWeightMode": 0
+
+          },
+
+          "InterpMode": 2,
+
+          "TangentMode": 0
+
+        },
+
+        {
+
+          "Value": 0.0,
+
+          "Tangent": {
+
+            "ArriveTangent": 0.0,
+
+            "LeaveTangent": 0.0,
+
+            "ArriveTangentWeight": 0.0,
+
+            "LeaveTangentWeight": 0.0,
+
+            "TangentWeightMode": 0
+
+          },
+
+          "InterpMode": 2,
+
+          "TangentMode": 0
+
+        }
+
+      ],
+
+      "DefaultValue": 0.0,
+
+      "bHasDefaultValue": false,
+
+      "TickResolution": {
+
+        "Numerator": 60000,
+
+        "Denominator": 1
+
+      },
+
+      "bShowCurve": false,
+
+      "StructFallback": null
+
+    },
+
+    "Easing": {
+
+      "EaseIn": {
+
+        "ObjectName": "MovieSceneBuiltInEasingFunction'UMG_MiniMap_Pointer_C:Track_Out_INST.Track_Out.MovieSceneFloatTrack_2.MovieSceneFloatSection_0.EaseInFunction'",
+
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.81"
+
+      },
+
+      "EaseOut": {
+
+        "ObjectName": "MovieSceneBuiltInEasingFunction'UMG_MiniMap_Pointer_C:Track_Out_INST.Track_Out.MovieSceneFloatTrack_2.MovieSceneFloatSection_0.EaseOutFunction'",
+
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.82"
+
+      }
+
+    },
+
+    "SectionRange": {
+
+      "Value": {
+
+        "LowerBound": {
+
+          "Type": 1,
+
+          "Value": {
+
+            "Value": 0
+
+          }
+
+        },
+
+        "UpperBound": {
+
+          "Type": 1,
+
+          "Value": {
+
+            "Value": 15000
+
+          }
+
+        }
+
+      }
+
+    },
+
+    "Signature": "499BECA8-4A6C0D15-623D53BC-FBE2AF78"
+
+  }
+
+}
+
+\========================================================================
+
+FILE=\_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_Track_Out_INST.Track_Out.MovieSceneFloatTrack_2.json
+
+{
+
+  "Type": "MovieSceneFloatTrack",
+
+  "Name": "MovieSceneFloatTrack_2",
+
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+
+  "Class": "UScriptClass'MovieSceneFloatTrack'",
+
+  "Outer": {
+
+    "ObjectName": "MovieScene'UMG_MiniMap_Pointer_C:Track_Out_INST.Track_Out'",
+
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.40"
+
+  },
+
+  "Properties": {
+
+    "PropertyBinding": {
+
+      "PropertyName": "RenderOpacity",
+
+      "PropertyPath": "RenderOpacity",
+
+      "bCanUseClassLookup": true
+
+    },
+
+    "Sections": [
+
+      {
+
+        "ObjectName": "MovieSceneFloatSection'UMG_MiniMap_Pointer_C:Track_Out_INST.Track_Out.MovieSceneFloatTrack_2.MovieSceneFloatSection_0'",
+
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.99"
+
+      }
+
+    ],
+
+    "EvaluationFieldGuid": "D79FACD2-479FC32F-61AC1FAB-9E244B46",
+
+    "EvaluationField": {
+
+      "Entries": [
+
+        {
+
+          "Section": {
+
+            "ObjectName": "MovieSceneFloatSection'UMG_MiniMap_Pointer_C:Track_Out_INST.Track_Out.MovieSceneFloatTrack_2.MovieSceneFloatSection_0'",
+
+            "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.99"
+
+          },
+
+          "Range": {
+
+            "LowerBound": {
+
+              "Type": "ERangeBoundTypes::Inclusive",
+
+              "Value": {
+
+                "Value": 0
+
+              }
+
+            },
+
+            "UpperBound": {
+
+              "Type": "ERangeBoundTypes::Inclusive",
+
+              "Value": {
+
+                "Value": 15000
+
+              }
+
+            }
+
+          },
+
+          "ForcedTime": {
+
+            "Value": -2147483648
+
+          },
+
+          "Flags": "ESectionEvaluationFlags::None",
+
+          "LegacySortOrder": 0
+
+        }
+
+      ]
+
+    },
+
+    "Signature": "D79FACD2-479FC32F-61AC1FAB-9E244B46"
+
+  }
+
+}
+
+\========================================================================
+
+FILE=\_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_Track_Out_INST.Track_Out.json
+
+{
+
+  "Type": "MovieScene",
+
+  "Name": "Track_Out",
+
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+
+  "Class": "UScriptClass'MovieScene'",
+
+  "Outer": {
+
+    "ObjectName": "WidgetAnimation'UMG_MiniMap_Pointer_C:Track_Out_INST'",
+
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.118"
+
+  },
+
+  "Properties": {
+
+    "Possessables": [
+
+      {
+
+        "Tags": [],
+
+        "DynamicBinding": {
+
+          "Function": null,
+
+          "ResolveParamsProperty": {
+
+            "Path": [],
+
+            "ResolvedOwner": null
+
+          }
+
+        },
+
+        "Guid": "9114FECB-43E4D5F3-BD1996B8-0C4DE63F",
+
+        "Name": "Panel_Track",
+
+        "ParentGuid": "00000000-00000000-00000000-00000000",
+
+        "SpawnableObjectBindingID": {
+
+          "Guid": "00000000-00000000-00000000-00000000",
+
+          "SequenceID": 0,
+
+          "ResolveParentIndex": -1
+
+        }
+
+      }
+
+    ],
+
+    "ObjectBindings": [
+
+      {
+
+        "ObjectGuid": "9114FECB-43E4D5F3-BD1996B8-0C4DE63F",
+
+        "BindingName": "Panel_Track",
+
+        "Tracks": [
+
+          {
+
+            "ObjectName": "MovieSceneFloatTrack'UMG_MiniMap_Pointer_C:Track_Out_INST.Track_Out.MovieSceneFloatTrack_2'",
+
+            "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.110"
+
+          }
+
+        ]
+
+      }
+
+    ],
+
+    "PlaybackRange": {
+
+      "Value": {
+
+        "LowerBound": {
+
+          "Type": 1,
+
+          "Value": {
+
+            "Value": 0
+
+          }
+
+        },
+
+        "UpperBound": {
+
+          "Type": 0,
+
+          "Value": {
+
+            "Value": 15001
+
+          }
+
+        }
+
+      }
+
+    },
+
+    "DisplayRate": {
+
+      "Numerator": 60
+
+    },
+
+    "Signature": "8038A908-4EB739C3-7A56DC85-9D4CF0B3"
+
+  }
+
+}
+
+\========================================================================
+
+FILE=\_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_Track_Out_INST.json
+
+{
+
+  "Type": "WidgetAnimation",
+
+  "Name": "Track_Out_INST",
+
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+
+  "Class": "UScriptClass'WidgetAnimation'",
+
+  "Outer": {
+
+    "ObjectName": "WidgetBlueprintGeneratedClass'UMG_MiniMap_Pointer_C'",
+
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.121"
+
+  },
+
+  "Properties": {
+
+    "MovieScene": {
+
+      "ObjectName": "MovieScene'UMG_MiniMap_Pointer_C:Track_Out_INST.Track_Out'",
+
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.40"
+
+    },
+
+    "AnimationBindings": [
+
+      {
+
+        "WidgetName": "Panel_Track",
+
+        "SlotWidgetName": "None",
+
+        "AnimationGuid": "9114FECB-43E4D5F3-BD1996B8-0C4DE63F",
+
+        "bIsRootWidget": false
+
+      }
+
+    ],
+
+    "DisplayLabel": "Track_Out",
+
+    "CompiledData": {
+
+      "ObjectName": "MovieSceneCompiledData'UMG_MiniMap_Pointer_C:Track_Out_INST.CompiledData'",
+
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.88"
+
+    },
+
+    "Signature": "70BA6CA1-4B98CAE1-04BE88B3-F0D80799"
+
+  }
+
+}
+
+denisrazuvaev\@MacBook-Pro \~ % 

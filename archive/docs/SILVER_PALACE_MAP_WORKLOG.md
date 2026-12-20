@@ -3261,3 +3261,53 @@ Apply the crop transform only to the exact selected PNG (verify its SHA-256 at i
 - Rules reread: \`archive/docs/REPOSITORY_RULES.md\`, blob \`2bf0485c6621b366467ceae364cfc983cc10a20c\`.
 - Worklog reread: \`archive/docs/SILVER_PALACE_MAP_WORKLOG.md\`, blob \`ab72dcbeaa9afe8497b4eba1ea68a3a57b611493\`.
 - \`j.txt\` remains unchanged at blob \`2539ded92b4f009a6e123df2ecd36fa98def0aa7\`.
+
+
+## 107. Non-2K Pointer animation export read and archived — 2026-12-20
+
+### Raw result preserved
+- User's complete terminal output is archived at \`archive/reports/probes/SilverPalace_Non2K_BigMap_Pointer_Animation_Export_20261220.txt\`.
+- The inspection was read-only against the already existing directory \`~/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_parent_instance_20261220\`.
+- The command found and printed 21 JSON files whose names contain \`Map_Loop\`, \`Track_In\`, or \`Track_Out\`. No package extraction, rebuild, or new game-data scan was performed.
+
+### Correct animation target and exact serialized bindings
+- This is the non-\`_2K\` class \`/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer\`, the class instantiated by the main BigMap (§75).
+- \`Map_Loop\` MovieScene playback range: ticks 0–120001, TickResolution 60,000/second, approximately 2.000 seconds. DisplayRate is 60 fps.
+- The non-\`_2K\` \`Map_Loop\` binds:
+  - \`Img_Track_1\`: \`RenderOpacity\` plus \`RenderTransform\`;
+  - \`Img_Track_2\`: \`RenderOpacity\` plus \`RenderTransform\`;
+  - \`Panel_Track\`: \`RenderOpacity\`.
+- This exact non-\`_2K\` export does **not** show \`Img_Track_3\` as a \`Map_Loop\` binding. Do not transfer the three-image binding from the separate 2K widget variant.
+- The \`Img_Track_1\` opacity curve, at 60,000 ticks/second:
+  - tick 0: 0.64800006;
+  - tick 20,000 (0.3333 s): 1.0;
+  - tick 90,000 (1.5 s): 0.0;
+  - tick 120,000 (2.0 s): 0.648.
+- The \`Img_Track_2\` opacity curve:
+  - tick 0: 1.0;
+  - tick 70,000 (1.1667 s): 0.0;
+  - tick 120,000 (2.0 s): 1.0.
+- The \`Panel_Track\` opacity curve has a constant value 1.0 over its short 0–7,000 tick section (about 0.1167 s).
+- Two \`RenderTransform\` tracks are present, one for each image, but the corresponding \`MovieScene2DTransformSection\` JSON files/keyframe values are absent from this 21-file set. Therefore exact scale keyframes are not yet available and must not be reconstructed from the different 2K widget's values.
+
+### Exact show/hide transition curves
+- \`Track_In\`: \`Panel_Track.RenderOpacity\`, tick 0 = 0.0 to tick 15,000 = 1.0; 0.25 seconds.
+- \`Track_Out\`: \`Panel_Track.RenderOpacity\`, tick 0 = 1.0 to tick 15,000 = 0.0; 0.25 seconds.
+- The WidgetAnimation objects and MovieScene ranges are present, but this export does not prove which runtime branch calls \`PlayAnimation\`, whether \`Map_Loop\` is actually started by the BigMap path, or how many loops the caller requests. The already inspected BigMap Lua \`UpdatePointer\` path itself only toggles visibility/position/rotation; do not claim auto-play or continuous looping from the animation's name alone.
+
+### Remaining exact gaps
+1. Retrieve the two non-\`_2K\` \`MovieScene2DTransformSection\` exports referenced by \`Map_Loop\` tracks (object paths ending in package indices \`.44\` and \`.45\`) to recover the actual expansion/scale keyframes.
+2. Trace the Blueprint/native call site that starts \`Map_Loop\`, \`Track_In\`, and \`Track_Out\` on entry/exit of the out-of-bounds condition.
+3. Separately export only the exact material dependency packages \`T_FX_Mask_707\` and \`T_UIFX_Noise_003\` and inspect the parent shader used by \`M_UIFX_BigMap_6\`; the raw BaseColor PNG is still not a valid final arrow layer.
+
+### Scope preserved
+- The target remains the off-screen composite only: \`Img_Track_Arrow\` material arrow pointing toward the character, \`Img_Track_Arrow_1\` / \`Img_BigMap_Select_1\` backing layer, plus the small pulse around it.
+- Do not adjust the central player marker, its \`yaw + 270°\` calibration, the world-coordinate projection/crop, C reader, JSON schema, or window chrome.
+- Do not substitute \`bg_map_prompt_06\`, \`img_map_arrow\`, or \`img_map_zhishi\` for the authentic off-screen arrow.
+- No HUD Swift or launcher source was changed; no local macOS build or runtime test is claimed.
+
+### State before archival commit
+- \`main\`: \`b9de06c662e2f83d8bbb2211ee8b1342f6cb8ed2\`.
+- Rules reread: \`2bf0485c6621b366467ceae364cfc983cc10a20c\`.
+- Worklog reread: \`f9dd1f3ec4a1b8f2512cd6b0f7ddf6c8c6d39a34\`.
+- Root \`j.txt\` remains unchanged at blob \`2539ded92b4f009a6e123df2ecd36fa98def0aa7\`.
