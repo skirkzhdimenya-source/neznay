@@ -2301,3 +2301,70 @@ Run \`python3 -m py_compile\` on all six, then \`ffield_property_layout_candidat
 - User-side `py_compile`, self-test and runtime have NOT been run. `FPropertyLayoutValidated=NO` remains mandatory even if CP19 completes; findings need analyst review before promotion.
 - Output: `/tmp/SilverPalace_FProperty_Semantic_Relation_Validation_<tag>.txt`; `SP_REPORT_TAG` is supported to avoid overwriting prior output.
 - Next step: download the seven source dependencies from the immutable CP19 commit, compile and self-test, then run CP19 on the existing core and archive both full report and terminal log.
+
+## CP19 user-run results — FProperty semantic relations audited (2026-12-20)
+
+### Execution and preserved evidence
+
+- User ran the immutable CP19 source revision `4ff2e0af7975446b43afed0055b4392fe3c66790`. `SOURCE_HASHES=VERIFIED`; all seven sources compiled (`COMPILE_STATUS=0)); all CP19, CP18, CP15, CP14, FName, Owner normalization, BaseChain, ChildProperties, registry and graph-cycle self-tests passed.
+- Runtime report path: `/tmp/SilverPalace_FProperty_Semantic_Relation_Validation_20261220_134131.txt`; reported size 60,870 bytes; user-reported SHA-256 `b2153acdaa2e8d441168bcb2b96fd4bfc905928352b8eced8d52dfa04a925984`.
+- Terminal path: `/tmp/SilverPalace_FProperty_Semantic_Relation_Validation_Terminal_20261220_134131.txt`; user-reported SHA-256 `bb31511aa5b74855c85ec757e39974adce455a1677644d59af35cfe71bb248e8`. User reports both local readbacks verified.
+- Chat-supplied technical output is preserved at `archive/reports/probes/SilverPalace_FProperty_Semantic_Relation_Validation_Chat_Receipt_20261220_134131.txt`. It is explicitly a normalized transcription of the supplied terminal content, not a byte-identical copy of the local report or terminal file; the local hashes and byte size above are preserved as reported. The actual /tmp report bytes were not separately mounted/read back in this session.
+- Archive receipt commit: `7c55766ef59e780f70a364b843f4edaf503419c5`. The user-pasted terminal confirms `PROBE_STATUS=COMPLETE`, `PROBE_EXIT_STATUS=0`.
+- Exact core and registry identity matched the existing 11,733,532,672-byte core and 61,276,873-byte registry with SHA-256 `ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672`. All 40,673 selected UCLASS/USCRIPTSTRUCT/UFUNCTION source UObjects passed reciprocal validation.
+- CP19 read 556,620/556,620 requests successfully, zero failures, and returned 26,876,725 bytes. It read 132,274 unique FField nodes. No core modification, capture, attach, live read, game write or IDA mutation.
+
+### Four candidate FProperty link graphs
+
+Every non-null candidate link target at each slot was file-backed, a known ChildProperties FField, carried Owner tag 1, and belonged to the global ChildProperties set. Each slot's functional graph had zero cycles.
+
+| Slot | Non-null targets | Same UObject Owner | Different UObject Owner | NULL | Cycles |
+|---|---:|---:|---:|---:|---:|
+| +0x48 | 104,863 | 99,519 | 5,344 | 27,411 | 0 |
+| +0x50 | 23,554 | 20,773 | 2,781 | 108,720 | 0 |
+| +0x58 | 10,368 | 10,045 | 323 | 121,906 | 0 |
+| +0x60 | 25,062 | 24,908 | 154 | 107,212 | 0 |
+
+- These are four distinct pointer relations; they are not simply the common FField `Next +0x18` link (the representative CP19 samples explicitly report `equals_ffield_next=0`).
+- Examples include +0x48 links from several UMG classes to `UserWidgetId`, +0x50 links to `ColorAndOpacityDelegate`, +0x58 links among ordinary fields/delegate fields, and +0x60 links to `UberGraphFrame` / `DefaultSceneRoot`.
+- The cross-owner edges are not yet classified. A plausible explanation is inheritance-related property chains, but CP19 did not test the target owner's position in the source owner's SuperStruct ancestry. Do not assign Unreal member names such as PropertyLinkNext/NextRef/DestructorLinkNext/PostConstructLinkNext until that check and, if needed, binary/IDA evidence confirms the mapping.
+- CP19 does not promote any member name. Keep the four offsets as separate semantic candidates.
+
+### Nested container FFields
+
+- ArrayProperty +0x78: 7,033/7,033 valid external FFields; tag 0 and normalized Owner equals parent FField for all 7,033; exact nested name match for all 7,033.
+- MapProperty +0x70 and +0x78: 1,690/1,690 valid FFields per slot; tag 0 and parent-FField Owner match for all 1,690 in each slot. Name suffix checks: 1,683 at +0x70 and 7 at +0x78. Preserve these as two candidate map children; do not infer every name is conventional from the aggregate counters alone.
+- OptionalProperty +0x70: 35/35 valid; tag 0, parent-FField Owner match 35/35, exact name 35/35.
+- SetProperty +0x70: 336/336 valid; tag 0, parent-FField Owner match 336/336, exact name 336/336.
+- This closes CP18's nested-owner question for all file-backed candidate nodes examined by CP19.
+
+### Size / offset corroboration
+
+- StructProperty +0x70 resolves to 30,440 ScriptStruct/UserDefinedStruct objects. Target dword +0x58 equals the property +0x30 size candidate in 30,425/30,440; in the remaining 15 it is smaller; it is never larger. Target +0x5C equals the property value in 1,966 cases. This is strong additional evidence for +0x30 as ElementSize and target UStruct +0x58 as a size field, while retaining the 15 smaller cases for review.
+- For 12,846 UClass/UScriptStruct property owners, owner dword +0x58 fit the maximum observed `Offset_Internal candidate + ElementSize candidate` in 12,845 cases; one failed. The only printed failing sample is ScriptStruct `PropertyCollector` in /Script/UnLua: 30 fields, max end 96, candidate +0x58 value 1. Treat owner +0x58 as a strong PropertiesSize candidate with one special-case exception, not yet a universally validated member.
+- Owner dword +0x5C fit only 283/12,846, failing 12,563; this strongly disfavors +0x5C as the general properties-size slot.
+- CP19 therefore strengthens +0x30 ElementSize, +0x44 Offset_Internal and owner +0x58 PropertiesSize candidates; it does not set `FPropertyLayoutValidated=YES`.
+
+### Registry metadata target checks, including InterfaceProperty
+
+- ByteProperty +0x70: 1,614 enum targets (1,565 Enum, 49 UserDefinedEnum) plus 454 NULL.
+- ClassProperty +0x70 and +0x78: 746 Class targets each.
+- DelegateProperty +0x70: 244 targets (237 DelegateFunction, 6 Function, 1 SparseDelegateFunction).
+- EnumProperty +0x78: 4,858 Enum targets.
+- InterfaceProperty +0x70: 124 Class-like targets (112 Class, 12 BlueprintGeneratedClass).
+- LazyObjectProperty +0x70: 6 Class targets.
+- MulticastInlineDelegateProperty +0x70: 857 targets (784 DelegateFunction, 73 Function).
+- MulticastSparseDelegateProperty +0x70: 40 SparseDelegateFunction targets.
+- ObjectProperty +0x70: 18,568 registry targets (17,798 Class, 692 WidgetBlueprintGeneratedClass, 78 BlueprintGeneratedClass) plus 33 NULL.
+- SoftClassProperty +0x70: 49 Class targets.
+- SoftObjectProperty +0x70: 433 targets (432 Class, 1 BlueprintGeneratedClass).
+- StructProperty +0x70: 30,440 targets (30,370 ScriptStruct, 70 UserDefinedStruct).
+- WeakObjectProperty +0x70: 793 Class targets.
+
+### CP19 status and next concrete step
+
+- Status remains `CP19_SEMANTIC_CANDIDATES_ONLY=YES`; `FPropertyLayoutValidated=NO`. No CPF bit meanings were decoded. Preserve the single `PropertyCollector` size-bounds exception.
+- Next focused CP20 should use the existing registry's SuperStruct graph to classify every different-owner edge at +0x48/+0x50/+0x58/+0x60 as ancestor, descendant, same hierarchy but non-ancestor, or unrelated. Report counts and bounded examples by slot; do not rename the candidate members solely from generic UE layout analogy.
+- In the same pass, isolate why `PropertyCollector` has owner +0x58 value 1 despite property max end 96; distinguish a legitimate special layout/source category from a wrong size-slot assumption.
+- Then cross-check the four link relations and the common candidate members against the actual captured binary/IDA implementation where needed. Decode +0x38 flags only from Silver Palace-specific evidence. Do not repeat the completed CP18/CP19 scans unchanged.
+- After those gates, proceed to the reproducible streaming Reflection/SDK exporter: class/struct inheritance, fields and nested container types, offsets/sizes/flags, then UFunction parameters and function-pointer classification. Keep this core snapshot build-specific (1.0.0.31); do not apply its addresses/layout to the later 1.0.0.33 build without validation.
