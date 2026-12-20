@@ -2815,3 +2815,22 @@ With Silver Palace open in PlayCover, run the one-command launcher documented in
 - README update commit: `7ecdcd37969be1d24683c179e4416977e8658c49`.
 - No target-Mac Swift build or visual runtime test has occurred here. This is a rollback to the historical pre-edge-indicator source, not a claim that the Mac run has already passed.
 - Next local validation: run the existing one-command launcher and first check the player marker at the position where it previously displayed correctly. Keep the off-screen arrow disabled until its material output is correctly reproduced.
+
+
+## 92. Restored pre-edge HUD baseline still fails in user's runtime — 2026-12-20
+
+### User result preserved verbatim
+- Raw report: `archive/reports/probes/SilverPalaceHUD_User_Reports_Restored_Baseline_Still_Broken_20261220.txt`.
+- Blob: `9f32a31c75fbf52c39f61602d70af25347726f2a`; initial archive commit: `2955cbe6bff68e2e528fee17e62b3d557502b204`.
+- The user explicitly reports that the restored pre-edge-indicator version is also nonfunctional. Therefore the rollback commit `7befd1c6d7b1d6de90f4fd64b279e4434d4ada6c` must no longer be described as a working baseline; it is only a historical source snapshot.
+
+### State verified before further diagnosis
+- Current `main` before this worklog append: `2955cbe6bff68e2e528fee17e62b3d557502b204` (contains the raw feedback report).
+- HUD Swift blob: `fc43728c75c43c17727bf1044ee57a604ebe4d57`; launcher blob: `fa40ec3419e3d0d6c0701c5657566bfb5ff6fdac`; C reader blob: `f07eea9392ed73dfcc9f6ea7f48e6e878a60f4d7`.
+- Recursive tree count 198, `truncated=false`; root exactly `archive/` and `j.txt`; `j.txt` blob unchanged at `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
+- No target-Mac build, live JSON sample, or runtime screenshot has been supplied in this report. Do not claim a visual/runtime diagnosis yet.
+
+### Investigation directive
+- Stop calling the historical pre-edge source a working version. The next diagnosis must compare the complete input/output path and historical known-good observations, not merely confirm that the C reader file hash stayed unchanged.
+- In particular, separately validate (1) live reader XYZ freshness and process identity, (2) map/world constants and coordinate convention, (3) image identity/orientation/crop, (4) Swift's mapping to the image rect, and (5) which exact local HUD/reader binaries the launcher replaced or reused.
+- Do not change projection constants or reader offsets without new evidence. First inspect available historical user runtime reports and the exact Swift/launcher diffs.
