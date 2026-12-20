@@ -467,3 +467,19 @@ Next: user runs this source together with `core_address_space_probe.py` from tha
 - Investigate FNameEntryId packing with a targeted cross-check against the known UObject control objects already archived by CP1. Preserve the raw 32-bit words and candidate formulas side by side; don't assume high-16/low-16 until several independent object-name indices resolve to coherent entries in the validated block table.
 - Separately investigate wide entries with an evidence-driven strategy. The first 512 bytes of each block are negative only; before broadening the scan, infer each captured data allocation's safe readable extent from neighboring pointer layout / mapped segment bounds and explicitly cap each read. Do not equate the 4-MiB segment mapping with a FName block's logical capacity.
 - Once FNameEntryId mapping is confirmed, test FName's raw comparison/display/number fields using multiple objects and duplicate-number examples, then establish EName mapping independently. No bulk name export yet.
+
+
+### CP2 FNameEntryId mapping probe prepared — not yet executed (2026-12-20)
+
+- Added `archive/source/tools/core_sdk_explorer/fname_entry_id_candidate_probe.py`.
+- Latest source blob after safety-guard update: `1962ecf7cef06b6b1aca6b2863edab722b1acee2`.
+- Immutable source revision: `0e62f53b558dbdf87ddf9164f7eedfb05d43b537`.
+- The probe imports the validated CP1 reader and uses the confirmed allocator/table addresses. It re-reads the four CP1 control UObjects at `0x7849BA590`, `0x786B23850`, `0x7692CD190`, `0x788B10B50`, dumping four raw uint32 words beginning at object + `0x18`. It compares the first raw word to the historical FNameIndex values 373074 (three configured MapStatus objects) and 1711570 (unconfigured MapType 0).
+- It preserves the second word as raw data only; the large values `0x7FFD5C6F`, `0x7FFEB439`, `0x7FFEB429`, and `0` are **not** labelled Number/DisplayIndex/anything without evidence.
+- For each unique first word, it enumerates candidate high-bit block / low-bit offset splits with offset widths 12..20 and tests both byte-offset and 2-byte-unit interpretations. Each candidate reads the uint16 entry header and bounded payload through CP1, tests the current candidate header/encoding rule, performs strict UTF-8/UTF-16LE decode according to the low bit, and records the decoded text / printability / next aligned offset. It does not declare a winning formula automatically.
+- Added guards for current block <4096 and cursor <=16 MiB. No block scan, bulk name export, IDA operation, or core mutation.
+- Output: `/tmp/SilverPalace_FNameEntryId_Candidate_Probe.txt`.
+- **Execution status: NOT RUN.** A successful local `py_compile` result has not yet been recorded for this new probe; the user's command will compile both dependencies before running. The GitHub read-back confirms the expected source content/blob only.
+- Candidate formula to watch, **not an assumption**: 16 offset bits gives index 373074 → block 5 / byte offset `0xB152`, and index 1711570 → block 26 / byte offset `0x1DD2`. The probe also tests other splits and doubled offsets; only consistent decoded entries across both independent IDs can support a formula.
+
+Next: download both source files from immutable revision `0e62f53b558dbdf87ddf9164f7eedfb05d43b537`, run `python3 -m py_compile`, then the candidate probe on the existing core. Review all candidate formulas and raw control fields. Do not interpret the second FName word or claim the high16/low16 split until the evidence discriminates it from alternatives.
