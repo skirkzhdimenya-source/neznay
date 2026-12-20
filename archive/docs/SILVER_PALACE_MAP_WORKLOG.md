@@ -2608,3 +2608,45 @@ open "$OUT"
 - The serialized Pointer root still has no explicit Width/Height/DesiredSize. The BigMap root still has no explicit design-size metadata in the extracted WidgetTree / generated class / CDO JSON. Do not equate any inner brush size or the 1280×720 centered placement with the full map viewport dimensions.
 - At this point another indiscriminate JSON dump is unlikely to resolve the question. The correct remaining evidence is either (a) an explicit size constraint/desired-size property in a different parent/widget metadata path or (b) actual runtime Slate geometry after a layout prepass, for the root BigMap canvas and the Pointer widget instance. The runtime measurement must be read-only and should record `CanvasPanel_Map`, `FramePointer`, `Pointer`, and `CanvasPanel_34` allotted/local geometries in the same frame.
 - No Swift HUD, live reader, Lua, or runtime widget has been changed in this work cycle.
+
+
+## 87. BigMap viewport and Pointer Canvas Desired Size statically derived — 2026-12-20
+
+### Durable derivation report
+- Full calculation, evidence references, equations, and limits: `archive/reports/probes/SilverPalace_BigMap_Slate_DesiredSize_Static_Derivation_20261220.md`.
+- Report readback from main succeeded; blob `76ab967278c5deccafebe9702e839a6227076e21`.
+- This section supersedes the earlier open question in §86 about whether further indiscriminate JSON dumps could establish the Pointer size. The existing JSON + the Slate desired-size contract are enough for a strong static layout calculation.
+
+### Viewport source and BigMap correlation
+- Preserved Lua trace `archive/reports/probes/SilverPalace_BigMap_UpdatePointer_Lua_Probe.txt` (blob `715005edb02aa9ec6077568d9be18b542a4020af`) shows `BigMapUpdate` calls `UpdateViewSize` before `UpdatePointer`.
+- `UpdateViewSize` obtains `UWidgetLayoutLibrary.GetViewportSize(World)`, divides by `GetViewportScale(World)`, assigns `self.ViewSize`, sets `self.ViewPos=self.ViewSize/2`, and calls `self.MapView:SetSpecifyMapWidgetSize(self.ViewSize)`.
+- The strict existing core snapshot (captured 2026-12-18; report `archive/reports/probes/SilverPalace_Core_MapStatus_Candidate_Verification_20261219.txt`, blob `50600f0c4be63baf03785b1aba7349e7dc7d2a3f`) identifies genuine configured `SPMapStatus` objects. Raw MapType 1 has `MapWidgetSize=2560×1440`; raw MapType 2 has 275×275. The Lua modules reference BigMap and MiniMap enum names, but the numeric enum constants are not directly resolved. Hence 2560×1440 is a **high-confidence BigMap correlation in that captured snapshot**, not a universal hardcoded size and not proof of the current live viewport.
+- The exact `SetSpecifyMapWidgetSize` → `USPMapStatus::SetMapWidgetSize` implementation bridge has not yet been statically traced. The Lua viewport formula and core MapWidgetSize value agree; keep this as corroborating evidence, not a fully proven native binding.
+
+### Pointer CanvasPanel desired-size calculation
+- The Main BigMap root is `CanvasPanel_Map`; its child `FramePointer` stretches to the root bounds.
+- Main BigMap's non-`_2K` Pointer instance is centered at local position (1280,720), Alignment=(0.5,0.5), `AutoSize=true`.
+- Pointer class WidgetTree root is `CanvasPanel_34`.
+- Direct children of `CanvasPanel_34`:
+  - `Panel_Track`: full-parent stretch;
+  - `Panel_Select`: full-parent stretch;
+  - `Button_Track`: full-parent stretch;
+  - central `Pointer` CanvasPanel: centered anchors/alignment, fixed 135×135 (Right=135, Bottom=135), no AutoSize.
+- Epic's UCanvasPanelSlot docs say AutoSize uses the widget's desired size: https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/UMG/Components/UCanvasPanelSlot?application_version=5.5.
+- Epic's SCanvas docs describe Desired Size as the space required to arrange children with respect to their desired sizes and layout: https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Slate/Widgets/SCanvas/ComputeDesiredSize?application_version=5.3.
+- Epic Slate engineer's July 13, 2026 explanation states full-stretch canvas children have no meaningful desired size during prepass and are ignored; since canvas children can overlap, the estimate can be based on the largest child with a desired size: https://forums.unrealengine.com/t/potential-bug-in-sconstraintcanvas-computedesiredsize/2743127.
+- Applying that contract to this exact slot tree gives an **expected `CanvasPanel_34` Desired Size of 135×135**. The stretched PanelTrack/PanelSelect/ButtonTrack do not drive desired size; the sole fixed-size direct child is the 135×135 central Pointer panel. Main BigMap's FramePointer AutoSize slot should therefore allocate the 135×135 Pointer widget.
+- For the 2560×1440 saved-core viewport correlation, the expected pointer outer rect is X=1212.5..1347.5, Y=652.5..787.5, centered at (1280,720). This is a static Slate-layout calculation, not a measured live geometry sample.
+
+### Authentic arrow local placement
+- `Panel_Track` and nested `Panel_Arrow` both stretch across the complete 135×135 Pointer local area.
+- Authentic `Img_Track_Arrow` is the 60×48 brush using `M_UIFX_BigMap_6` → `Img_BigMap_Arrow_1`, with RenderTransform Scale=(1,5), Angle=180°.
+- Its centered AutoSize slot has Left default 0, Top=70, and Alignment=(0.5,0.5). Therefore its image center is offset (0,70) from the PanelArrow center before PanelTrack rotation. Right=125 / Bottom=37.5 are not the image dimensions because AutoSize is enabled.
+- Lua rotates PanelTrack by `TargetAngle-90°`. In the y-down coordinate system, this transforms the center offset to `(70 cos(TargetAngle), 70 sin(TargetAngle))`. The user-confirmed upward source art, image's own 180° transform, and parent rotation combine to the already confirmed final arrow direction vector `(cos(TargetAngle), sin(TargetAngle))`.
+- Nominal transformed image extent is 60×240 from brush 60×48 and scale (1,5), before rotation. Do not remove the 180° image transform or add another corrective 90°.
+
+### Measurement status and next action
+- No live process attach/read occurred in this step. No live `GetCachedGeometry`, `GetLocalSize`, or `GetDesiredSize()` result is claimed.
+- The 135×135 Pointer size is a high-confidence static desired-size derivation; the 2560×1440 map viewport is a captured-core BigMap correlation backed by the Lua viewport formula. If later required, a live Slate geometry sample can validate these calculations, but it is no longer necessary to guess the widget geometry or to continue dumping unrelated JSON objects.
+- No source code, Swift HUD, live reader, Lua, IDB, or runtime widget changed in this step.
+- `j.txt` remains unchanged at blob `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
