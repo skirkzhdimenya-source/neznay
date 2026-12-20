@@ -1,0 +1,494 @@
+Last login: Sun Dec 20 04:34:24 on ttys000
+
+denisrazuvaev@MacBook-Pro ~ % set -euo pipefail
+
+OUT="$HOME/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_reference_only_20261220"
+
+find "$OUT" -type f \( \
+  -name '*M_UIFX_BigMap_6*.json' -o \
+  -name '*WidgetTree.Img_Track_Arrow.json' -o \
+  -name '*WidgetTree.Img_Track_Arrow_1.json' -o \
+  -name '*WidgetTree.Panel_Arrow.json' -o \
+  -name '*WidgetTree.Panel_Track.json' -o \
+  -name '*Panel_Arrow.CanvasPanelSlot_0.json' -o \
+  -name '*Panel_Arrow.CanvasPanelSlot_2.json' -o \
+  -name '*Panel_Track.CanvasPanelSlot_1.json' \
+\) -print -exec cat {} \;
+
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_reference_only_20261220/_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_WidgetTree.Panel_Arrow.json
+{
+  "Type": "CanvasPanel",
+  "Name": "Panel_Arrow",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanel'",
+  "Outer": {
+    "ObjectName": "WidgetTree'UMG_MiniMap_Pointer_C:WidgetTree'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.122"
+  },
+  "Properties": {
+    "Slots": [
+      {
+        "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Arrow.CanvasPanelSlot_2'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.12"
+      },
+      {
+        "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Arrow.CanvasPanelSlot_0'",
+        "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.11"
+      }
+    ],
+    "Slot": {
+      "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track.CanvasPanelSlot_1'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.16"
+    },
+    "bIsVariable": true,
+    "Visibility": "ESlateVisibility::Hidden"
+  }
+}
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_reference_only_20261220/_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_WidgetTree.Panel_Track.CanvasPanelSlot_1.json
+{
+  "Type": "CanvasPanelSlot",
+  "Name": "CanvasPanelSlot_1",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanelSlot'",
+  "Outer": {
+    "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.4"
+  },
+  "Properties": {
+    "LayoutData": {
+      "Offsets": {
+        "Right": 0.0,
+        "Bottom": 0.0
+      },
+      "Anchors": {
+        "Maximum": {
+          "X": 1.0,
+          "Y": 1.0
+        }
+      },
+      "Alignment": {
+        "X": 0.5,
+        "Y": 0.5
+      }
+    },
+    "Parent": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Track'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.4"
+    },
+    "Content": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Arrow'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.2"
+    }
+  }
+}
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_reference_only_20261220/_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_WidgetTree.Panel_Arrow.CanvasPanelSlot_2.json
+{
+  "Type": "CanvasPanelSlot",
+  "Name": "CanvasPanelSlot_2",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanelSlot'",
+  "Outer": {
+    "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Arrow'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.2"
+  },
+  "Properties": {
+    "LayoutData": {
+      "Offsets": {
+        "Right": 125.0,
+        "Bottom": 37.5
+      },
+      "Anchors": {
+        "Minimum": {
+          "X": 0.5,
+          "Y": 0.5
+        },
+        "Maximum": {
+          "X": 0.5,
+          "Y": 0.5
+        }
+      },
+      "Alignment": {
+        "X": 0.5,
+        "Y": 0.5
+      }
+    },
+    "bAutoSize": true,
+    "Parent": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Arrow'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.2"
+    },
+    "Content": {
+      "ObjectName": "Image'UMG_MiniMap_Pointer_C:WidgetTree.Img_Track_Arrow_1'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.32"
+    }
+  }
+}
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_reference_only_20261220/_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_WidgetTree.Img_Track_Arrow_1.json
+{
+  "Type": "Image",
+  "Name": "Img_Track_Arrow_1",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'Image'",
+  "Outer": {
+    "ObjectName": "WidgetTree'UMG_MiniMap_Pointer_C:WidgetTree'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.122"
+  },
+  "Properties": {
+    "Brush": {
+      "ImageType": "ESlateBrushImageType::FullColor",
+      "ImageSize": {
+        "X": 152.0,
+        "Y": 152.0
+      },
+      "ResourceObject": {
+        "ObjectName": "Texture2D'Img_BigMap_Select_1'",
+        "ObjectPath": "/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Select_1.0"
+      }
+    },
+    "Slot": {
+      "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Arrow.CanvasPanelSlot_2'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.12"
+    }
+  }
+}
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_reference_only_20261220/_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_WidgetTree.Img_Track_Arrow.json
+{
+  "Type": "Image",
+  "Name": "Img_Track_Arrow",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'Image'",
+  "Outer": {
+    "ObjectName": "WidgetTree'UMG_MiniMap_Pointer_C:WidgetTree'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.122"
+  },
+  "Properties": {
+    "Brush": {
+      "ImageType": "ESlateBrushImageType::FullColor",
+      "ImageSize": {
+        "X": 60.0,
+        "Y": 48.0
+      },
+      "ResourceObject": {
+        "ObjectName": "MaterialInstanceConstant'M_UIFX_BigMap_6'",
+        "ObjectPath": "/Game/UI/VX/VX_Demo/VX_BigMap/M_UIFX_BigMap_6.0"
+      }
+    },
+    "Slot": {
+      "ObjectName": "CanvasPanelSlot'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Arrow.CanvasPanelSlot_0'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.11"
+    },
+    "RenderTransform": {
+      "Scale": {
+        "X": 1.0,
+        "Y": 5.0
+      },
+      "Angle": 180.0
+    }
+  }
+}
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_reference_only_20261220/_Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer__Game_UI_Common_UIBP_P_MainModule_BigWorld_SM_BW_SmallMap_UMG_MiniMap_Pointer.UMG_MiniMap_Pointer_C_WidgetTree.Panel_Arrow.CanvasPanelSlot_0.json
+{
+  "Type": "CanvasPanelSlot",
+  "Name": "CanvasPanelSlot_0",
+  "Flags": "RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'CanvasPanelSlot'",
+  "Outer": {
+    "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Arrow'",
+    "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.2"
+  },
+  "Properties": {
+    "LayoutData": {
+      "Offsets": {
+        "Top": 70.0,
+        "Right": 125.0,
+        "Bottom": 37.5
+      },
+      "Anchors": {
+        "Minimum": {
+          "X": 0.5,
+          "Y": 0.5
+        },
+        "Maximum": {
+          "X": 0.5,
+          "Y": 0.5
+        }
+      },
+      "Alignment": {
+        "X": 0.5,
+        "Y": 0.5
+      }
+    },
+    "bAutoSize": true,
+    "Parent": {
+      "ObjectName": "CanvasPanel'UMG_MiniMap_Pointer_C:WidgetTree.Panel_Arrow'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.2"
+    },
+    "Content": {
+      "ObjectName": "Image'UMG_MiniMap_Pointer_C:WidgetTree.Img_Track_Arrow'",
+      "ObjectPath": "/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer.31"
+    }
+  }
+}
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/bigmap_arrow_reference_only_20261220/_Game_UI_VX_VX_Demo_VX_BigMap_M_UIFX_BigMap_6_M_UIFX_BigMap_6.json
+{
+  "Type": "MaterialInstanceConstant",
+  "Name": "M_UIFX_BigMap_6",
+  "Flags": "RF_Public | RF_Standalone | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'MaterialInstanceConstant'",
+  "Package": "/Game/UI/VX/VX_Demo/VX_BigMap/M_UIFX_BigMap_6",
+  "Properties": {
+    "Parent": null,
+    "ScalarParameterValues": [
+      {
+        "ParameterInfo": {
+          "Name": "BaseColor_ScaleV",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": 0.2,
+        "ExpressionGUID": "7F5F80AA-4C206DBB-4747159F-B0EA7137"
+      },
+      {
+        "ParameterInfo": {
+          "Name": "BaseColor_Offset_V",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": 0.05,
+        "ExpressionGUID": "556EE633-4A9848A7-87B1B0A1-912E0F11"
+      },
+      {
+        "ParameterInfo": {
+          "Name": "BaseColor_ClampU",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": 1.0,
+        "ExpressionGUID": "3F6F325E-471E66E1-790ACAB0-3BBB4F36"
+      },
+      {
+        "ParameterInfo": {
+          "Name": "BaseColor_ClampV",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": 1.0,
+        "ExpressionGUID": "1F508B10-4B30A911-333125AE-33BA029D"
+      },
+      {
+        "ParameterInfo": {
+          "Name": "BaseColor_Distortion",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": 0.05,
+        "ExpressionGUID": "55E46481-46E0365A-5E58BDAD-B65AC0B9"
+      },
+      {
+        "ParameterInfo": {
+          "Name": "ActiveMaskR",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": 1.0,
+        "ExpressionGUID": "D3BFF908-4B03BFA4-2EFFB893-4B5001DD"
+      },
+      {
+        "ParameterInfo": {
+          "Name": "ActiveMaskG",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": 1.0,
+        "ExpressionGUID": "C1DC80CD-43BA982C-491EC7A7-6AABEEB4"
+      },
+      {
+        "ParameterInfo": {
+          "Name": "ActiveMaskB",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": 1.0,
+        "ExpressionGUID": "C354D412-4FFAE260-B5D301AB-DD34968B"
+      },
+      {
+        "ParameterInfo": {
+          "Name": "DistortionRotateUV",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": 0.25,
+        "ExpressionGUID": "1B5D9064-4FE51512-228A4EBB-E8274B15"
+      },
+      {
+        "ParameterInfo": {
+          "Name": "Distortion_ScaleU",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": 8.152514,
+        "ExpressionGUID": "7651E177-445FEEFA-F0171C9E-3AA966AA"
+      },
+      {
+        "ParameterInfo": {
+          "Name": "Distortion_ScaleV",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": 1.0,
+        "ExpressionGUID": "CF872D6A-4816EDC3-5FAF26A2-5314A776"
+      },
+      {
+        "ParameterInfo": {
+          "Name": "RDistortionIntensity",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": 0.0,
+        "ExpressionGUID": "3AA99143-42540FCB-47EAFAAE-8F8B126A"
+      },
+      {
+        "ParameterInfo": {
+          "Name": "GDistortionIntensity",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": -2.0,
+        "ExpressionGUID": "E368C1AC-4BFD5846-B1F73A8B-0DF4BA15"
+      },
+      {
+        "ParameterInfo": {
+          "Name": "DissolveEdgeSharpness",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": 1.050967,
+        "ExpressionGUID": "B40AE086-4D239AD1-AF9E7DA2-356DCC70"
+      },
+      {
+        "ParameterInfo": {
+          "Name": "DissolveProgress",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": 1.0,
+        "ExpressionGUID": "5769FD33-4F5E9540-B026BA80-47C5F003"
+      },
+      {
+        "ParameterInfo": {
+          "Name": "RefractionDepthBias",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": 0.0,
+        "ExpressionGUID": "00000000-00000000-00000000-00000000"
+      }
+    ],
+    "VectorParameterValues": [
+      {
+        "ParameterInfo": {
+          "Name": "DistortionCtrl",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": {
+          "R": 1.0,
+          "G": 1.0,
+          "B": 0.8,
+          "A": 0.0,
+          "Hex": "FFFFE8"
+        },
+        "ExpressionGUID": "02CF7A6D-48C722BA-4CB89C9D-DA367C26"
+      },
+      {
+        "ParameterInfo": {
+          "Name": "DissolveCtrl",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": {
+          "R": 1.0,
+          "G": 1.0,
+          "B": -1.77241,
+          "A": 0.0,
+          "Hex": "FFFF00"
+        },
+        "ExpressionGUID": "7F2084F8-44A4A154-967CA0B3-472C841A"
+      },
+      {
+        "ParameterInfo": {
+          "Name": "DissolveEdgeColor",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": {
+          "R": 0.0,
+          "G": 0.0,
+          "B": 0.0,
+          "A": 0.0,
+          "Hex": "000000"
+        },
+        "ExpressionGUID": "165C4D69-4A78D2B4-7EAA36B1-14325C45"
+      }
+    ],
+    "TextureParameterValues": [
+      {
+        "ParameterInfo": {
+          "Name": "BaseColorTexture",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": {
+          "ObjectName": "Texture2D'Img_BigMap_Arrow_1'",
+          "ObjectPath": "/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.0"
+        },
+        "ExpressionGUID": "8B921424-479F3D32-4A97B1BA-B54E0281"
+      },
+      {
+        "ParameterInfo": {
+          "Name": "Mask2Texture",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": null,
+        "ExpressionGUID": "62944604-4E050AEB-741590B9-9EBC087C"
+      },
+      {
+        "ParameterInfo": {
+          "Name": "DistortionTexture",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": {
+          "ObjectName": "Texture2D'T_FX_Mask_707'",
+          "ObjectPath": "/Game/UI/VX/VX_Common/Texture/Mask/T_FX_Mask_707.0"
+        },
+        "ExpressionGUID": "37CB0808-49E477D3-FE0C7CAC-A8C533A4"
+      },
+      {
+        "ParameterInfo": {
+          "Name": "DissolveTexture",
+          "Association": "GlobalParameter",
+          "Index": -1
+        },
+        "ParameterValue": {
+          "ObjectName": "Texture2D'T_UIFX_Noise_003'",
+          "ObjectPath": "/Game/UI/VX/VX_Common/Texture/Noise/T_UIFX_Noise_003.0"
+        },
+        "ExpressionGUID": "3D034E82-48DF831A-B5EE5DA9-FC4E48A3"
+      }
+    ],
+    "BasePropertyOverrides": {
+      "BlendMode": "BLEND_Translucent",
+      "ShadingModel": "MSM_Unlit",
+      "OpacityMaskClipValue": 0.3333,
+      "UsageFlags": 16777216
+    },
+    "bIncludedInBaseGame": true
+  },
+  "CachedData": {
+    "ParentLayerIndexRemap": []
+  }
+}
+
+denisrazuvaev@MacBook-Pro ~ %

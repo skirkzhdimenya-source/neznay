@@ -2346,3 +2346,32 @@ open "$OUT"
   - the uniquely named `Panel_Arrow.CanvasPanelSlot_0` and `Panel_Arrow.CanvasPanelSlot_2` JSON objects for actual layout data.
 - The critical confirmation remains whether `M_UIFX_BigMap_6` references `/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1`. No Swift/HUD changes until confirmed.
 - Root `j.txt` remains untouched at blob `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
+
+
+## 78. Focused export confirms the authentic off-screen BigMap arrow texture — 2026-12-20
+
+### Raw result preserved
+- The user's 04:34:37 focused-export terminal output and subsequent JSON inspection are preserved at `archive/reports/probes/SilverPalace_Non2K_BigMap_Arrow_Material_And_Slot_Trace_20261220.txt`.
+- The focused exporter loaded the exact non-`_2K` Pointer package, the `M_UIFX_BigMap_6` material instance, and the `Img_BigMap_Arrow_1` Texture2D from Extern PlayCover. Extern Default-key validation passed; all 3 target packages loaded with zero package-load errors.
+- The target texture was exported successfully to the user's local `bigmap_arrow_reference_only_20261220/SilverPalace/Content/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.png`; metadata is 44×36, PF_ASTC_8x8.
+
+### Decisive confirmed binding
+- The correct BigMap pointer class remains the non-`_2K` package `/Game/UI/Common/UIBP_P/MainModule_BigWorld/SM_BW_SmallMap/UMG_MiniMap_Pointer`.
+- Its `Img_Track_Arrow` UImage has a 60×48 brush whose ResourceObject is `/Game/UI/VX/VX_Demo/VX_BigMap/M_UIFX_BigMap_6`.
+- In the actual `M_UIFX_BigMap_6` MaterialInstanceConstant JSON, `TextureParameterValues[BaseColorTexture].ParameterValue.ObjectPath` is exactly `/Game/UI/Common/Atlas/Icon/BigMap/Img_BigMap_Arrow_1.0`. This directly proves that the visible `Img_Track_Arrow` material samples the user's identified authentic off-screen direction-arrow texture. The former candidate hypothesis is now confirmed.
+- The material also has `DistortionTexture` = `T_FX_Mask_707`, `DissolveTexture` = `T_UIFX_Noise_003`, translucent blend mode, and unlit shading. Its exported instance parameters include BaseColor_ScaleV=0.2, BaseColor_Offset_V=0.05, BaseColor_Distortion=0.05, Distortion_ScaleU=8.152514, GDistortionIntensity=-2.0, DissolveEdgeSharpness=1.050967, and DissolveProgress=1.0.
+- `Img_Track_Arrow` has widget RenderTransform Scale=(1,5), Angle=180°. Runtime Lua separately rotates `Panel_Track` by `TargetAngle - 90°`; these transforms must be considered together rather than replacing one with the other.
+- The separate `Img_Track_Arrow_1` is not the direction arrow: it uses the 152×152 `Img_BigMap_Select_1` texture.
+
+### Confirmed hierarchy and serialized layout
+- `Panel_Arrow` owns `Img_Track_Arrow` through `Panel_Arrow.CanvasPanelSlot_0` and `Img_Track_Arrow_1` through `Panel_Arrow.CanvasPanelSlot_2`. `Panel_Arrow` is initially Hidden and is a child of `Panel_Track` through `Panel_Track.CanvasPanelSlot_1`.
+- `Panel_Track.CanvasPanelSlot_1` anchors Panel_Arrow from the parent's top-left to bottom-right (Maximum=(1,1), Minimum defaults to (0,0)); offsets Right=0 and Bottom=0; alignment=(0.5,0.5). This is a full-parent stretch relationship.
+- The target image's `Panel_Arrow.CanvasPanelSlot_0` uses centered anchors and alignment=(0.5,0.5), `bAutoSize=true`, with serialized offsets Top=70, Right=125, Bottom=37.5 (Left omitted/default zero). Preserve these as raw layout values; because AutoSize is enabled, do not mislabel Right/Bottom as a confirmed rendered pixel width/height without checking Unreal's desired-size behavior.
+- The separate selection image's slot uses centered anchors/alignment, AutoSize=true, and Right=125, Bottom=37.5.
+- `Panel_Track` starts Collapsed with RenderOpacity=0 and is attached to `CanvasPanel_34.CanvasPanelSlot_2`. The latter slot's full geometry and the exported PNG's actual visual orientation have not yet been inspected.
+
+### Scope and next step
+- This result establishes the exact source texture and its material/widget binding. It does not yet establish the final on-screen pixel geometry or visually verified orientation after the combination of material, image, and parent transforms.
+- Next inspect `CanvasPanel_34` and `CanvasPanel_34.CanvasPanelSlot_2`, plus the exported PNG itself; then combine those with the already established Lua `TargetAngle - 90°` behavior before making any HUD change.
+- No Swift HUD, live reader, Lua, or runtime widget was modified in this work cycle.
+- Root `j.txt` remains untouched at blob `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
