@@ -101,33 +101,20 @@ def decode_memory_operands(ea):
             try:
                 displacement = int(op.addr)
                 base_reg = int(op.reg)
-                dtype = int(op.dtype)
-                try:
-                    width = int(ida_ua.get_dtype_size(dtype))
-                except Exception:
-                    width = 0
+                if displacement not in OWNER_HEAD_OFFSETS and displacement not in FIELD_LINK_OFFSETS:
+                    continue
                 operands.append({
-                    "operand_index": index,
                     "offset": displacement,
                     "base_reg": base_reg,
-                    "base_name": safe_reg_name(base_reg, 8),
-                    "width": width,
-                    "operand_text": idc.print_operand(ea, index) or "",
                 })
             except Exception:
                 continue
 
     destination_reg = None
-    destination_name = "?"
     try:
         destination = insn.ops[0]
         if int(destination.type) == int(ida_ua.o_reg):
             destination_reg = int(destination.reg)
-            try:
-                dest_width = int(ida_ua.get_dtype_size(int(destination.dtype)))
-            except Exception:
-                dest_width = 8
-            destination_name = safe_reg_name(destination_reg, max(1, dest_width))
     except Exception:
         pass
 
@@ -135,9 +122,7 @@ def decode_memory_operands(ea):
         "ea": int(ea),
         "size": size,
         "mnemonic": mnemonic,
-        "disasm": safe_disasm(ea),
         "destination_reg": destination_reg,
-        "destination_name": destination_name,
         "memory_operands": operands,
     }
 
@@ -179,7 +164,7 @@ def emit_function_window(info, records, start_index, end_index, marker_eas):
     for index in range(left, right):
         row = records[index]
         marker = "=>" if row["ea"] in marker_eas else "  "
-        add(f"  {marker} 0x{row['ea']:X}: {row['disasm']}")
+        add(f"  {marker} 0x{row['ea']:X}: {safe_disasm(row['ea'])}")
 
 
 def run():
@@ -198,11 +183,11 @@ def run():
     function_starts = list(idautils.Functions())
     add(f"FunctionsEnumerated={len(function_starts)}")
 
-    offset_counts = collections.Counter()
     offset_function_counts = collections.Counter()
     access_counts = collections.defaultdict(collections.Counter)
     function_rows = []
-    pair_rows = []
+    pair_sample_rows = []
+    direct_pair_windows = 0
     pair_counts = collections.Counter()
     pair_functions = collections.defaultdict(set)
     self_link_rows = []
@@ -240,7 +225,6 @@ def run():
                 key = (label, offset)
                 local_hits[key] += 1
                 local_offsets_seen.add(key)
-                offset_counts[(label, offset, direction)] += 1
                 access_counts[(label, offset)][direction] += 1
                 local_memory.append((index, row, memory, label, direction))
 
@@ -271,18 +255,20 @@ def run():
                 if link_memory["base_reg"] != loaded_reg:
                     continue
                 local_pair_count += 1
+                direct_pair_windows += 1
                 pair_counts[(owner_memory["offset"], link_memory["offset"])] += 1
                 pair_functions[(owner_memory["offset"], link_memory["offset"])].add(info[0])
-                pair_rows.append({
-                    "info": info,
-                    "records": records,
-                    "owner_index": owner_index,
-                    "link_index": link_index,
-                    "owner_row": owner_row,
-                    "link_row": link_row,
-                    "owner_memory": owner_memory,
-                    "link_memory": link_memory,
-                })
+                if len(pair_sample_rows) < MAX_PAIR_SAMPLES:
+                    pair_sample_rows.append({
+                        "info": info,
+                        "records": records,
+                        "owner_index": owner_index,
+                        "link_index": link_index,
+                        "owner_row": owner_row,
+                        "link_row": link_row,
+                        "owner_memory": owner_memory,
+                        "link_memory": link_memory,
+                    })
 
         score = sum(local_hits.values()) + local_pair_count * 8
         if local_hits:
@@ -325,7 +311,8 @@ def run():
         f"PairWindowDefinition=owner load destination register equals later link-load base register; "
         f"distance<= {MAX_PAIR_DISTANCE} decoded instructions; this is a static candidate heuristic, not semantic proof"
     )
-    add(f"DirectPairWindowCount={len(pair_rows)}")
+    add(f"DirectPairWindowCount={direct_pair_windows}")
+    add(f"DirectPairWindowSamples={len(pair_sample_rows)}")
     add("PAIR OFFSET MATRIX")
     for owner_offset in OWNER_HEAD_OFFSETS:
         for link_offset in FIELD_LINK_OFFSETS:
@@ -334,7 +321,7 @@ def run():
                 f"PAIR_MATRIX owner_offset=+0x{owner_offset:X} link_offset=+0x{link_offset:X} "
                 f"windows={pair_counts[key]} functions={len(pair_functions[key])}"
             )
-    for pair in pair_rows[:MAX_PAIR_SAMPLES]:
+    for pair in pair_sample_rows:
         info = pair["info"]
         records = pair["records"]
         owner_row = pair["owner_row"]
@@ -344,7 +331,7 @@ def run():
         add(
             f"PAIR owner_offset=+0x{owner_offset:X} link_offset=+0x{link_offset:X} "
             f"owner_load=0x{owner_row['ea']:X} link_load=0x{link_row['ea']:X} "
-            f"reg={owner_row['destination_name']} distance={pair['link_index']-pair['owner_index']}"
+            f"reg={safe_reg_name(owner_row['destination_reg'], 8)} distance={pair['link_index']-pair['owner_index']}"
         )
         emit_function_window(
             info, records,
@@ -352,8 +339,8 @@ def run():
             pair["link_index"] + 5,
             {owner_row["ea"], link_row["ea"]},
         )
-    if len(pair_rows) > MAX_PAIR_SAMPLES:
-        add(f"PAIR_WINDOWS_TRUNCATED shown={MAX_PAIR_SAMPLES} total={len(pair_rows)}")
+    if direct_pair_windows > MAX_PAIR_SAMPLES:
+        add(f"PAIR_WINDOWS_TRUNCATED shown={MAX_PAIR_SAMPLES} total={direct_pair_windows}")
 
     add("")
     add("SELF-BASED FFIELD LINK LOADS")
@@ -362,7 +349,7 @@ def run():
     for info, records, index, row, memory in self_link_rows:
         add(
             f"SELF_LINK offset=+0x{memory['offset']:X} ea=0x{row['ea']:X} "
-            f"reg={row['destination_name']} instruction={row['disasm']}"
+            f"reg={safe_reg_name(row['destination_reg'], 8)} instruction={safe_disasm(row['ea'])}"
         )
         emit_function_window(info, records, index - 4, index + 5, {row["ea"]})
     if len(self_link_rows) >= MAX_SELF_LINK_SAMPLES:
@@ -395,7 +382,7 @@ def run():
     add(f"InstructionsDecoded={scanned_instructions}")
     add(f"FunctionScanErrors={scan_errors}")
     add(f"FunctionsWithCandidateOffsetReferences={len(function_rows)}")
-    add(f"DirectOwnerToLinkRegisterWindows={len(pair_rows)}")
+    add(f"DirectOwnerToLinkRegisterWindows={direct_pair_windows}")
     add(f"SelfBasedFFieldLinkLoads={len(self_link_rows)}")
     add(f"ReportPath={OUTPUT}")
     add("IDB_MODIFIED=NO")
