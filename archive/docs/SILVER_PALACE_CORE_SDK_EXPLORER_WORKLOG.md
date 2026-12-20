@@ -1146,3 +1146,36 @@ Official reference: https://dev.epicgames.com/documentation/unreal-engine/API/Ru
 - Extend the core-only read to the owner prefix at runtime 0x10DA05EA8: capture the first four dwords and nearby bytes through the beginning of ObjObjects, recheck the known array header, and correlate the first dword with ObjFirstGCIndex.
 - Inspect all direct/aliased references to the candidate available-list estimate and its surrounding object, including potential writes; determine the adjacent +0x6C field and the dynamic list structure without assuming its version-specific layout.
 - Once the two field hypotheses are sufficiently supported, apply only the two-name delta in the persistent IDB, with HYP_ prefixes and evidence comments; then update the cumulative recovery manifest after the IDA report confirms names/comments.
+
+
+## CP4 — first UObject name + class sample probe prepared (2026-12-20)
+
+### Direction / purpose
+
+The immediate objective is now to produce a first verifiable list of actual Silver Palace UObject names together with the names of their ClassPrivate UClass objects. Do not continue the adjacent FUObjectArray +0x68 / owner-field investigation as a blocking task. That field remains a side finding and is not required for this sample extraction.
+
+### Source and method
+
+- Added `archive/source/tools/core_sdk_explorer/uobject_name_class_sample_probe.py`.
+- Source commit: `ae15179a1fab3d1be5fda0ba34206d1e31220d2c`.
+- The source was syntax-checked with `python3 -m py_compile` in the authoring environment before commit.
+- Imports the already validated `core_address_space_probe.py` and `guobjectarray_discovery_probe.py` from the same directory.
+- Recomputes the embedded main-image slide and requires the previously confirmed runtime array address. It rechecks the exact previously validated object-array header and all 6 active chunk pointers.
+- Rechecks the FName allocator state at `0x10D6BDEC0`: CurrentBlock=174 and CurrentByteCursor=0x9348; validates all 175 initialized block pointers and the eight previously observed NULL look-ahead slots.
+- Rechecks both already-confirmed control name mappings:
+  - EntryId 373074 (`0x0005B152`) → `SPMapStatus`.
+  - EntryId 1711570 (`0x001A1DD2`) → `Default__SPMapStatus`.
+- Tests 32 evenly spaced item indices in each of the six active UObject chunks, plus the four known control objects (196 distinct indices expected).
+- For each sample, validates item → UObject pointer and `InternalIndex == item index`; resolves the UObject's FName word at +0x18.
+- Reads the UObject's ClassPrivate target as another UObject, validates its InternalIndex back through the same chunk/item table, and resolves its FName word as the class object's name.
+- Caches repeated class headers and repeated FNameEntryId resolutions.
+- Reports object/class addresses, indices, raw second FName words, decoded base names, decode status and class registry reciprocal match. The second FName word remains raw; no numeric suffix is guessed or appended.
+- No full 379,591-element enumeration, no reflection traversal, no IDA change, no process attach/live read/game write, and no new core capture.
+
+### Output / acceptance
+
+- User output: `/tmp/SilverPalace_UObject_Name_Class_Sample_Probe.txt`.
+- The report contains one `OBJECT` record per sample whose UObject and ClassPrivate headers can be read, with the decoded object and class base names side by side.
+- The script marks `UOBJECT_NAME_CLASS_SAMPLE_STATUS=VALIDATED_SAMPLE` only when all four known control-object names match exactly and at least 80% of non-NULL sample indices produce decoded object + class names with reciprocal class registration.
+- Current execution status: **COMMITTED / SYNTAX-CHECKED IN AUTHORING ENVIRONMENT / NOT YET RUN AGAINST THE USER'S CORE**.
+- After the user supplies the report, preserve it raw under `archive/reports/probes/`, inspect decode failures and block coverage, then proceed to a bounded larger extraction. Do not resume +0x68 field archaeology unless it becomes necessary to resolve an actual decoding failure.
