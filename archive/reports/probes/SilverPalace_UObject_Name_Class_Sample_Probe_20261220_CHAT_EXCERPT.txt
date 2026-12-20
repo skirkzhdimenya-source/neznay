@@ -1,0 +1,87 @@
+SILVER PALACE UObject NAME + CLASS SAMPLE PROBE — CHAT EXCERPT
+===============================================================
+Preservation note: this file is an explicitly partial transcription of the terminal output pasted into chat. It is NOT a byte-identical copy of a separately uploaded local report, and it intentionally omits the long per-index OBJECT record sequence. Do not treat it as the full raw report.
+
+USER-PASTED REPORT HEADER
+Purpose: resolve actual sampled UObject names and ClassPrivate-object names through the validated FNameEntryId mapping.
+Scope: 32 evenly spaced item indices per active chunk, plus the four known control objects.
+FName word +0x00 is resolved as the entry ID; the following FName word is preserved raw and is NOT interpreted.
+Object names are base FNameEntry strings only; no numeric suffix is synthesized.
+Mode: existing core only, read-only mmap; no capture, process attach, live memory, game write or IDA operation.
+Core=/Users/denisrazuvaev/sp.multikey.core
+CoreBytes=11733532672
+MachFileType=4
+MachCPUType=0x100000C
+SegmentCount=9736
+EmbeddedMainImageMatches=1
+EmbeddedImageRuntimeHeader=0x1004D0000
+EmbeddedImagePreferredText=0x100000000
+ComputedSlide=0x4D0000
+RuntimeArrayAddress=0x10DA05EB8
+ARRAY_HEADER=0x78B3777B0,0x0,0x100000,0x5CAC7,0x10,0x6
+
+UOBJECT REGISTRY
+- Six active chunk pointers were all FILE_BACKED:
+  0: 0x790400020
+  1: 0x793C44020
+  2: 0x7ACA40020
+  3: 0x79B95C020
+  4: 0x7AEDA8020
+  5: 0x7C961C020
+- Slots 6 through 15 were NULL.
+- Header values: MaxElements=1,048,576; NumElements=379,591; MaxChunks=16; NumChunks=6.
+
+FNAMEPOOL STATE AND KNOWN-NAME CROSS-CHECKS
+NameRegistryVA=0x10D6BDE00
+AllocatorVA=0x10D6BDEC0
+CurrentBlock=174
+CurrentByteCursor=0x9348
+NameBlocksInitialized=175 unique=1
+NameBlockLookaheadNonzero=0 values=[]
+KNOWN_NAME id=373074 hex=0x0005B152 expected='SPMapStatus' status=OK actual='SPMapStatus' match=1
+KNOWN_NAME id=1711570 hex=0x001A1DD2 expected='Default__SPMapStatus' status=OK actual='Default__SPMapStatus' match=1
+
+SAMPLED OBJECT NAME + CLASS RECORDS
+SampleIndices=196
+
+Representative records copied from the pasted output:
+OBJECT index=0 chunk=0 local=0 objectVA=0x78B377850 internalIndex=0 nameID=0x000008B0 nameWord1Raw=0x00000000 objectNameStatus=OK objectName='/Script/CoreUObject' classVA=0x78C3EA810 classInternalIndex=18 classRegistryMatch=1 classRegistryItemVA=0x7904001D0 classNameID=0x000002F0 classWord1Raw=0x00000000 classNameStatus=OK className='Package' outerVA=0x0 rowStatus=OK
+OBJECT index=45911 chunk=0 local=45911 objectVA=0x788B10B50 internalIndex=45911 nameID=0x001A1DD2 nameWord1Raw=0x00000000 objectNameStatus=OK objectName='Default__SPMapStatus' classVA=0x78B5A6C10 classInternalIndex=4934 classRegistryMatch=1 classRegistryItemVA=0x79041CEB0 classNameID=0x0005B152 classWord1Raw=0x00000000 classNameStatus=OK className='SPMapStatus' outerVA=0x78ADC81F0 rowStatus=OK
+OBJECT index=135300 chunk=2 local=4228 objectVA=0x7878DD190 internalIndex=135300 nameID=0x003924CE nameWord1Raw=0x79A929D1 objectNameStatus=OK objectName='BP_OW_Night_MegaLights_RectLight_C_UAID_90E3BA0419846D1103' classVA=0x7931DB010 classInternalIndex=117270 classRegistryMatch=1 classRegistryItemVA=0x793D73230 classNameID=0x0034BA94 classWord1Raw=0x00000000 classNameStatus=OK className='BP_OW_Night_MegaLights_RectLight_C' outerVA=0x7870E4A10 rowStatus=OK
+OBJECT index=147984 chunk=2 local=16912 objectVA=0x7B5D4B490 internalIndex=147984 nameID=0x006EA321 nameWord1Raw=0x00000192 objectNameStatus=OK objectName='AffixAtomTemplate' classVA=0x78B4AB810 classInternalIndex=4041 classRegistryMatch=1 classRegistryItemVA=0x790417AF8 classNameID=0x0005300D classWord1Raw=0x00000000 classNameStatus=OK className='SPAffixAtom' outerVA=0x787C59810 rowStatus=OK
+OBJECT index=234660 chunk=3 local=38052 objectVA=0x78BF2F810 internalIndex=234660 nameID=0x002FEAA9 nameWord1Raw=0x7FFDAAD2 objectNameStatus=OK objectName='UMG_Popup_Confirm_Text_C' classVA=0x7A222B610 classInternalIndex=353086 classRegistryMatch=1 classRegistryItemVA=0x7C96B0DF0 classNameID=0x002FEAA9 classWord1Raw=0x00000000 classNameStatus=OK className='UMG_Popup_Confirm_Text_C' outerVA=0x78DADD390 rowStatus=OK
+OBJECT index=329354 chunk=5 local=1674 objectVA=0x7CAA3E810 internalIndex=329354 nameID=0x00886DDE nameWord1Raw=0x00000000 objectNameStatus=OK objectName='BPC_InteractableHighlight' classVA=0x7C33BC010 classInternalIndex=296347 classRegistryMatch=1 classRegistryItemVA=0x7AEE706A8 classNameID=0x008872BA classWord1Raw=0x00000000 classNameStatus=OK className='BPC_InteractableHighlight_C' outerVA=0x7B0297110 rowStatus=OK
+OBJECT index=351123 chunk=5 local=23443 objectVA=0x763A57C10 internalIndex=351123 nameID=0x009484AE nameWord1Raw=0x00000000 objectNameStatus=OK objectName='SP_OW_Main_MainGrid_L2_X6_Y5_G2_1_0_Mobile_StaticMesh' classVA=0x78BA88010 classInternalIndex=2137 classRegistryMatch=1 classRegistryItemVA=0x79040C878 classNameID=0x00042F9C classWord1Raw=0x00000000 classNameStatus=OK className='StaticMesh' outerVA=0x7645485B0 rowStatus=OK
+OBJECT index=379590 chunk=5 local=51910 objectVA=0x7DE780010 internalIndex=379590 nameID=0x0089C57F nameWord1Raw=0x7FFD6032 objectNameStatus=OK objectName='SP_PABP_Munin_C' classVA=0x7C4190010 classInternalIndex=301844 classRegistryMatch=1 classRegistryItemVA=0x7AEE90A00 classNameID=0x0089C57F classWord1Raw=0x00000000 classNameStatus=OK className='SP_PABP_Munin_C' outerVA=0x789780C10 rowStatus=OK
+
+NULL sample:
+SAMPLE index=228318 status=NULL_ITEM itemVA=0x79BA15CF0
+
+SUMMARY
+class_names_decoded=195
+class_registry_valid=195
+null_item=1
+object_names_decoded=195
+reciprocal_objects=195
+UniqueObjectNameIDs=127
+UniqueClassNameIDs=74
+UniqueDecodedObjectNames=127
+UniqueDecodedClassNames=74
+KnownControlObjectsVerified=4/4
+SampleStrategy=32 evenly spaced indices per active chunk plus four control indices
+FNameEntryIdFormula=block=entry_id>>16; byte_offset=(entry_id&0xFFFF)*2
+FNameBaseNameOnly=YES
+FNameSecondWordInterpretation=NONE_RAW_ONLY
+FullRegistryEnumeration=NO
+CoreAccess=read-only
+CoreModified=NO
+NewCoreCapture=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
+ReadRequests=1047
+ReadSuccesses=1047
+ReadFailures=0
+BytesReturned=22554
+UOBJECT_NAME_CLASS_SAMPLE_STATUS=VALIDATED_SAMPLE
