@@ -2068,7 +2068,7 @@ open "$OUT"
 ## 65. BigMap 2K Pointer slot probe compile error corrected — 2026-12-20
 
 ### User-run failure preserved
-- The user's terminal output is archived verbatim at [archive/reports/probes/SilverPalace_BigMap_Pointer_Slot_Probe_Build_Error_20261220.txt](../reports/probes/SilverPalace_BigMap_Pointer_Slot_Probe_Build_Error_20261220.txt).
+- The user's two terminal outputs are archived verbatim and separately at [Run 1](../reports/probes/SilverPalace_BigMap_Pointer_Slots_Probe_Build_Error_20261220_Run1.log) and [Run 2](../reports/probes/SilverPalace_BigMap_Pointer_Slots_Probe_Build_Error_20261220_Run2.log).
 - The source download completed (26,104 bytes), but C# compilation failed before the program executed. The three diagnostics point to calls to `JToken.Value<string>()` at source lines 164–166; the installed Newtonsoft.Json API exposes `JToken.Value<T>(object key)` here and requires an argument. No package load or slot trace happened during this attempt.
 
 ### Correction
@@ -2097,3 +2097,15 @@ open "$OUT"
 
 - Expected output remains `$OUT/BigMapPointer_CanvasPanelSlot_Trace.txt`. Preserve the next complete output as a distinct artifact; do not overwrite the original failed-run report.
 - No HUD changes, texture exports, asset modifications, or live-game access were made in this correction.
+
+
+## 66. Duplicate build-error logs archived; latest main source rechecked — 2026-12-20
+
+- The two user-pasted terminal logs are preserved separately and byte-for-byte in:
+  - `archive/reports/probes/SilverPalace_BigMap_Pointer_Slots_Probe_Build_Error_20261220_Run1.log`
+  - `archive/reports/probes/SilverPalace_BigMap_Pointer_Slots_Probe_Build_Error_20261220_Run2.log`
+- Both logs show the same three CS7036 errors and both stop during compilation. Neither run executed the probe or generated the slot trace.
+- Re-read the current `main` source `archive/source/tools/map_asset_inventory/chest_probe/MapUIParameterAssetTrace.cs` (blob `e53d5f955cea3d5ad355dfcbbae0f444168d9d0d`, 26089 characters). Lines 164–166 now use `JToken.ToString()` for Outer, Parent, and Content paths. The file has exactly three `SelectToken(...)` path lookups and no `?.Value<string>()` calls.
+- This is consistent with the earlier correction recorded in section 65. The two pasted diagnostics therefore correspond to the pre-correction source state or a local compile input that did not contain the current source; the exact reason is not established from the terminal output alone.
+- No further source edit was necessary in this step. Do not claim a successful build: compilation against the user's local CUE4Parse project and assets is still unverified.
+- For the next local run, refresh the source, print lines 164–166, verify that the obsolete `Value<string>()` call is absent, clean the project, and only then execute `--bigmap-pointer-slots-only`. Do not repeat the broad UI scan or modify the HUD.
