@@ -161,6 +161,7 @@ if (bigMapPointerSlotsOnly)
         slotCount++;
         var json = JsonConvert.SerializeObject(export, Formatting.Indented);
         var objectJson = Newtonsoft.Json.Linq.JObject.Parse(json);
+        // Use JToken.ToString(); Value<T>(object key) is the keyed lookup overload in this project dependency.
         var outerPath = objectJson.SelectToken("Outer.ObjectPath")?.ToString() ?? "(missing)";
         var parentPath = objectJson.SelectToken("Properties.Parent.ObjectPath")?.ToString() ?? "(missing)";
         var contentPath = objectJson.SelectToken("Properties.Content.ObjectPath")?.ToString() ?? "(missing)";
