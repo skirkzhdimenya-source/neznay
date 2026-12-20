@@ -2063,3 +2063,37 @@ open "$OUT"
 
 - Expected output file: `$OUT/BigMapPointer_CanvasPanelSlot_Trace.txt`. The user should paste its complete contents; preserve it verbatim in a new report and then identify the exact three slots for `Panel_Track`, `Panel_Arrow`, and `Img_Track_Arrow`.
 - No HUD edits, texture exports, asset changes, or live-game access are part of this probe.
+
+
+## 65. BigMap 2K Pointer slot probe compile error corrected — 2026-12-20
+
+### User-run failure preserved
+- The user's terminal output is archived verbatim at [archive/reports/probes/SilverPalace_BigMap_Pointer_Slot_Probe_Build_Error_20261220.txt](../reports/probes/SilverPalace_BigMap_Pointer_Slot_Probe_Build_Error_20261220.txt).
+- The source download completed (26,104 bytes), but C# compilation failed before the program executed. The three diagnostics point to calls to `JToken.Value<string>()` at source lines 164–166; the installed Newtonsoft.Json API exposes `JToken.Value<T>(object key)` here and requires an argument. No package load or slot trace happened during this attempt.
+
+### Correction
+- Replaced all three expressions:
+  - `objectJson.SelectToken("Outer.ObjectPath")?.Value<string>()`
+  - `objectJson.SelectToken("Properties.Parent.ObjectPath")?.Value<string>()`
+  - `objectJson.SelectToken("Properties.Content.ObjectPath")?.Value<string>()`
+- with `?.ToString()`, which uses the parameterless `JToken.ToString()` instance method and preserves the existing `(missing)` fallback.
+- The corrected source was read back from `main`; it contains zero remaining `SelectToken(... )?.Value<string>()` calls and exactly the three intended `SelectToken(... )?.ToString()` expressions.
+- Compilation and execution have not yet been verified on the user's Mac. Do not mark the probe as passed until a complete terminal run reaches the success message and the report file exists.
+
+### Rerun after the correction
+```bash
+set -euo pipefail
+
+cd ~/SilverPalaceMapInventory/chest_probe
+
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/tools/map_asset_inventory/chest_probe/MapUIParameterAssetTrace.cs" -o MapUIParameterAssetTrace.cs
+
+OUT="$HOME/SilverPalaceMapInventory/map_image_probe/bigmap_pointer_slots_only_20261220"
+
+dotnet run -v:q --project MapUIParameterAssetTrace.csproj -- /tmp/SilverPalace_AES_Key_All342.txt "$OUT" --bigmap-pointer-slots-only
+
+open "$OUT"
+```
+
+- Expected output remains `$OUT/BigMapPointer_CanvasPanelSlot_Trace.txt`. Preserve the next complete output as a distinct artifact; do not overwrite the original failed-run report.
+- No HUD changes, texture exports, asset modifications, or live-game access were made in this correction.
