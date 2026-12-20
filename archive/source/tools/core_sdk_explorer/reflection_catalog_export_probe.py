@@ -15,7 +15,7 @@ import ffield_property_semantic_relation_validation_probe as cp19
 RUN_TAG = os.environ.get("SP_REPORT_TAG") or time.strftime("%Y%m%d_%H%M%S", time.gmtime())
 OUTPUT_GZ = Path(f"/tmp/SilverPalace_Reflection_Catalog_Preliminary_{RUN_TAG}.jsonl.gz")
 OUTPUT_REPORT = Path(f"/tmp/SilverPalace_Reflection_Catalog_Preliminary_{RUN_TAG}.txt")
-TYPE_HEADER_SIZE = 0x120
+TYPE_HEADER_SIZE = 0x60
 EXPECTED_TYPE_RECORDS = 40_673
 EXPECTED_FIELD_RECORDS = 132_274
 MAX_FIELD_CHAIN_DEPTH = 100000
@@ -177,7 +177,6 @@ def serialize_type(node, raw, objects, fields, space, path_cache):
     class_children_pointer = struct.unpack_from("<Q", raw, 0x48)[0]
     owner_size_candidate, owner_alignment_candidate = struct.unpack_from("<II", raw, 0x58)
     function_next_candidate = struct.unpack_from("<Q", raw, 0x28)[0]
-    cdo_candidate = struct.unpack_from("<Q", raw, 0x110)[0]
 
     chain_addresses, chain_status = walk_field_chain(child_head, fields)
     owner_matches = 0
@@ -214,8 +213,9 @@ def serialize_type(node, raw, objects, fields, space, path_cache):
         "owner_dword_0x58_candidate": owner_size_candidate,
         "owner_dword_0x5C_candidate": owner_alignment_candidate,
         "raw_qword_0x28_candidate": hexptr(function_next_candidate),
-        "raw_qword_0x110_candidate": hexptr(cdo_candidate),
         "raw_header_hex": raw.hex(),
+        "raw_header_read_window_bytes": TYPE_HEADER_SIZE,
+        "raw_header_extent_note": "0x60-byte read window; not a claim about the full UObject allocation size.",
         "raw_header_status": raw_state,
         "row_status": "OK" if chain_status in ("NULL_HEAD", "NULL_TERMINATED") else "PARTIAL",
     }
@@ -266,6 +266,8 @@ def serialize_field(address, record, raw_extension, objects, fields, space, path
         "candidate_pointer_targets": field_pointer_candidates(record, objects, fields, space),
         "raw_field_header_hex": field["raw"].hex(),
         "raw_extension_0x30_to_0x8F_hex": raw_extension.hex() if raw_extension is not None else None,
+        "extension_read_window_bytes": 0x60,
+        "extension_extent_note": "Allocation extent is not independently validated; bytes are retained as a raw candidate window.",
         "extension_read_status": "OK" if raw_extension is not None else "READ_FAILED",
         "childproperties_source_category": record["category"],
         "row_status": "OK" if raw_extension is not None else "PARTIAL",
