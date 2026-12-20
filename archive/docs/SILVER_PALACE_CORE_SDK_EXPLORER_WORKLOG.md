@@ -3057,3 +3057,32 @@ The Default__ naming is consistent with class-default objects, but the diagnosti
 - The original CP27 run correctly reported PROBE_STATUS=PARTIAL for its selected input population, but its three partial rows are now explained as invalid UCLASS selections. The catalog is not yet a clean complete SDK inventory.
 - Keep FPropertyLayoutValidated=NO. No scalar/link candidates are promoted. No extra core reads, new capture, process attachment, live-memory access, game write or IDA mutation occurred during this diagnostic.
 - Next: use the already exported gzip JSONL only to audit all 40,673 reflected_type rows and their object_class metadata. Count and list every UCLASS candidate whose class object is not in the valid UClass metaclass family; check the corresponding owners among the 132,274 FField rows. Then correct CP27's source-object filter and revised expected counts. Prefer a catalog transformation from the byte-verified gzip where possible; reread the core only if the existing raw export cannot support the corrected output.
+
+
+## CP28 — offline audit of CP27 type classification prepared (2026-12-20)
+
+### Purpose and scope
+
+The three CP27 partial rows were traced to CP10's broad UCLASS fallback: `class_type.endswith("Class")` also selects ordinary objects whose concrete class name ends in `Class`. CP28 performs a metadata-only audit of all 40,673 existing `reflected_type` rows and joins the 132,274 exported FField rows to their owner addresses. The intent is to quantify the real UCLASS candidates and identify all field-owner dependencies before changing the exporter.
+
+### Immutable audit source
+
+- Added `archive/source/tools/core_sdk_explorer/reflection_catalog_classification_audit.py`.
+- Final source commit: `fcad9d4882e634d0cf7f84223133cf0d454d642e`.
+- Git blob: `73cdd4c959b7388738f4691165fc7f6819451624`.
+- Source readback: 16,217 characters / 361 lines; fetched again from main and SHA verified.
+- No imports of CP10/CP14/CP19 and no core access. It reads only the known local CP27 gzip:
+  `/tmp/SilverPalace_Reflection_Catalog_Preliminary_20261220_163507_65540.jsonl.gz`.
+- Input integrity is pinned to 15,680,129 bytes and SHA-256 `8332ff10758b1c3a93f940389e88b7fcebc51918059d6186e0c3ed36286d769e`.
+- It reports per-category concrete `object_class` histograms, explicit UClass metaclass matches vs suffix-only candidates, every suffix-only UCLASS row with address/path/Outer/class stub/ChildProperties candidate status, and joins FField Owner tag 1 to reflected type addresses and tag 0 to exported FField addresses.
+- It does not modify the source catalog or promote any Unreal layout candidates. `FPropertyLayoutValidated=NO` is hard-coded into the report.
+
+### Execution status
+
+- **PREPARED_NOT_RUN.** The immutable script is committed and read back; user-side `py_compile`, synthetic self-tests, and the actual audit have not run yet.
+- The Terminal wrapper must check the immutable source Git blob, compile, self-test, run against the exact existing gzip, and automatically archive its full report and Terminal log under `archive/reports/probes/`, with byte-identical GitHub readback plus root/`j.txt`/non-truncated-tree checks.
+- No new core capture, process attachment, live-memory read, game write or IDA mutation.
+
+### Next step
+
+Run CP28 once. Review the complete concrete class histograms, all suffix-only rows, and FField-owner joins. Only then define a corrected source-object category filter and calculate the final expected type count. Do not rerun CP27 or reread the core unless the catalog proves insufficient.
