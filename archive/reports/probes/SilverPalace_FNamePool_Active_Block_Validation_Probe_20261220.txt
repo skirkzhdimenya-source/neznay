@@ -1,0 +1,111 @@
+SILVER PALACE FNAMEPOOL ACTIVE BLOCK VALIDATION PROBE
+======================================================
+Purpose: CP2 bounded validation of active-block cursor and narrow/wide entry decoding.
+No bulk name export, no assumed block capacity/size, no FName index decoding.
+Mode: existing core, read-only mmap; no process attach or game access.
+
+Core=/Users/denisrazuvaev/sp.multikey.core
+CoreBytes=11733532672
+MachMagic=0xFEEDFACF
+CPUType=0x100000C
+FileType=4 (MH_CORE)
+
+CurrentBlockCandidate=174
+CurrentByteCursorCandidate=0x9348 (37704)
+BlocksPointerTableVA=0x10D6BDED0
+
+POINTER_TABLE_LOOKAHEAD range=175..182
+LOOKAHEAD_SLOT index=175 slotVA=0x10D6BE448 pointer=0x0000000000000000 target=NULL
+LOOKAHEAD_SLOT index=176 slotVA=0x10D6BE450 pointer=0x0000000000000000 target=NULL
+LOOKAHEAD_SLOT index=177 slotVA=0x10D6BE458 pointer=0x0000000000000000 target=NULL
+LOOKAHEAD_SLOT index=178 slotVA=0x10D6BE460 pointer=0x0000000000000000 target=NULL
+LOOKAHEAD_SLOT index=179 slotVA=0x10D6BE468 pointer=0x0000000000000000 target=NULL
+LOOKAHEAD_SLOT index=180 slotVA=0x10D6BE470 pointer=0x0000000000000000 target=NULL
+LOOKAHEAD_SLOT index=181 slotVA=0x10D6BE478 pointer=0x0000000000000000 target=NULL
+LOOKAHEAD_SLOT index=182 slotVA=0x10D6BE480 pointer=0x0000000000000000 target=NULL
+LOOKAHEAD_COUNTS NULL=8 FILE_BACKED=0 UNMAPPED=0 NOT_FILE_BACKED=0 AMBIGUOUS=0 OTHER=0
+
+ActiveSlotIndex=174
+ActiveSlotVA=0x10D6BE440
+ActiveBlockPointer=0x00000007C9C60010
+ActiveBlockTarget=FILE_BACKED
+
+ACTIVE_STREAM_READ_STATUS=OK
+ActiveStreamRequestedBytes=37704
+ActiveStreamReturnedBytes=37704
+
+ENTRY_WALK label=ACTIVE_BLOCK_0_TO_CURSOR base=0x7C9C60010 bytes=37704
+ENTRY_WALK_SUMMARY entries=660 narrow=660 wide=0 decode_errors=0 next_offset=0x9348 stop=EXACT_END_BOUNDARY
+
+FIRST_ENTRIES
+  ENTRY index=0 offset=0x0 header=0x1380 length=78 wide=0 decode=OK text='../../../SilverPalace/Content/Audio/GeneratedSoundBanks/Media/53/539211161.wem' payload_end=0x50
+  ENTRY index=1 offset=0x50 header=0x1AF4 length=107 wide=0 decode=OK text='../../../SilverPalace/Content/Audio/GeneratedSoundBanks/Event/32/AKE_Play_Sys_UI_Menu_Pop_Role_Skill_In.bnk' payload_end=0xBD
+  ENTRY index=2 offset=0xBE header=0x14A6 length=82 wide=0 decode=OK text='Audio/GeneratedSoundBanks/Event/39/AKE_Play_Sys_UI_Interact_Screen_Reward_Role.bnk' payload_end=0x112
+  ENTRY index=3 offset=0x112 header=0x0C12 length=48 wide=0 decode=OK text='Audio/GeneratedSoundBanks/Media/80/803938354.wem' payload_end=0x144
+  ENTRY index=4 offset=0x144 header=0x0A8C length=42 wide=0 decode=OK text='Sys\\Sys_UI_Interact_Screen_Reward_Role.wav' payload_end=0x170
+  ENTRY index=5 offset=0x170 header=0x13B0 length=78 wide=0 decode=OK text='../../../SilverPalace/Content/Audio/GeneratedSoundBanks/Media/80/803938354.wem' payload_end=0x1C0
+  ENTRY index=6 offset=0x1C0 header=0x1C04 length=112 wide=0 decode=OK text='../../../SilverPalace/Content/Audio/GeneratedSoundBanks/Event/39/AKE_Play_Sys_UI_Interact_Screen_Reward_Role.bnk' payload_end=0x232
+  ENTRY index=7 offset=0x232 header=0x18BC length=98 wide=0 decode=OK text='/Game/UI/Common/UIBP_P/CommonUserWidget/TopBar/UMG_Common_Top_Character.UMG_Common_Top_Character_C' payload_end=0x296
+
+LAST_ENTRIES
+  ENTRY index=644 offset=0x8E30 header=0x0FA8 length=62 wide=0 decode=OK text='/Game/UI/Common/Atlas/Icon/Title/icon_title_map.icon_title_map' payload_end=0x8E70
+  ENTRY index=645 offset=0x8E70 header=0x03FA length=15 wide=0 decode=OK text='UTouchEventInfo' payload_end=0x8E81
+  ENTRY index=646 offset=0x8E82 header=0x13BC length=78 wide=0 decode=OK text='../../../SilverPalace/Content/Audio/GeneratedSoundBanks/Media/39/391283151.wem' payload_end=0x8ED2
+  ENTRY index=647 offset=0x8ED2 header=0x137E length=77 wide=0 decode=OK text='/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/CBT2_Map/SP_WP_1022.SP_WP' payload_end=0x8F21
+  ENTRY index=648 offset=0x8F22 header=0x172E length=92 wide=0 decode=OK text='/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/CBT2_Map/Mask/SP_WP_Mask_1022.SP_WP_Mask' payload_end=0x8F80
+  ENTRY index=649 offset=0x8F80 header=0x1376 length=77 wide=0 decode=OK text='/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/CBT2_Map/SP_WP_1042.SP_WP' payload_end=0x8FCF
+  ENTRY index=650 offset=0x8FD0 header=0x1738 length=92 wide=0 decode=OK text='/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/CBT2_Map/Mask/SP_WP_Mask_1044.SP_WP_Mask' payload_end=0x902E
+  ENTRY index=651 offset=0x902E header=0x170C length=92 wide=0 decode=OK text='/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/CBT2_Map/Mask/SP_WP_Mask_1042.SP_WP_Mask' payload_end=0x908C
+  ENTRY index=652 offset=0x908C header=0x176E length=93 wide=0 decode=OK text='/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/CBT2_Map/Mask/SP_WP_Mask_10430.SP_WP_Mask' payload_end=0x90EB
+  ENTRY index=653 offset=0x90EC header=0x1372 length=77 wide=0 decode=OK text='/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/CBT2_Map/SP_WP_1043.SP_WP' payload_end=0x913B
+  ENTRY index=654 offset=0x913C header=0x1712 length=92 wide=0 decode=OK text='/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/CBT2_Map/Mask/SP_WP_Mask_1043.SP_WP_Mask' payload_end=0x919A
+  ENTRY index=655 offset=0x919A header=0x1352 length=77 wide=0 decode=OK text='/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/CBT2_Map/SP_WP_1044.SP_WP' payload_end=0x91E9
+  ENTRY index=656 offset=0x91EA header=0x1768 length=93 wide=0 decode=OK text='/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/CBT2_Map/Mask/SP_WP_Mask_10440.SP_WP_Mask' payload_end=0x9249
+  ENTRY index=657 offset=0x924A header=0x137E length=77 wide=0 decode=OK text='/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/CBT2_Map/SP_WP_1002.SP_WP' payload_end=0x9299
+  ENTRY index=658 offset=0x929A header=0x171E length=92 wide=0 decode=OK text='/Game/UI/Common/Atlas/Sprites/CommonSubModule/MapUI/CBT2_Map/Mask/SP_WP_Mask_1002.SP_WP_Mask' payload_end=0x92F8
+  ENTRY index=659 offset=0x92F8 header=0x13AA length=78 wide=0 decode=OK text='../../../SilverPalace/Content/Audio/GeneratedSoundBanks/Media/65/654167887.wem' payload_end=0x9348
+
+ACTIVE_CURSOR_BOUNDARY_STATUS=EXACT
+ACTIVE_CURSOR_NEXT_OFFSET=0x9348
+ACTIVE_CURSOR_EXPECTED=0x9348
+ACTIVE_CURSOR_ENTRY_COUNT=660
+ACTIVE_CURSOR_NARROW_COUNT=660
+ACTIVE_CURSOR_WIDE_COUNT=0
+ACTIVE_CURSOR_DECODE_ERRORS=0
+
+CursorAddress=0x7C9C69358
+CursorAfterReadStatus=OK
+CursorAfterReadBytes=64/64
+CursorAfterHex=09 00 09 00 09 00 09 00 09 00 09 00 09 00 09 00 09 00 7b 00 0d 00 0a 00 09 00 09 00 09 00 09 00 09 00 09 00 09 00 09 00 09 00 09 00 09 00 09 00 09 00 09 00 22 00 62 00 53 00 74 00 6f 70 49 66 00
+
+BLOCK_PREFIX_SCAN bytes_per_block=512 blocks=0..174
+BLOCK_PREFIX_SCAN_COUNTS blocks_requested=175 blocks_read=175 blocks_unreadable=0 parsed_entries=1831 wide_entries=0 decode_errors=0 sample_truncated=168 other_stops=0
+WIDE_ENTRY_EXAMPLES=0
+
+INTERPRETATION GUARDRAILS
+
+- ACTIVE_CURSOR_BOUNDARY_STATUS=EXACT means the candidate header/length/encoding/alignment walk ends exactly at the stored cursor; it does not alone identify the owning C++ type.
+- Cursor-after bytes are outside the walked [0, CurrentByteCursor) range and are not assumed to be another entry.
+- Block prefix scan is limited to 512 bytes per initialized slot; SAMPLE_TRUNCATED is a sample-window boundary, not a malformed-entry verdict.
+- Wide-entry examples are accepted only when the header-declared UTF-16LE payload decodes strictly.
+- No FNameEntryId bit packing, FName.Number, EName mapping, bulk extraction, or IDA association is performed.
+
+READ STATISTICS
+ReadRequests=362
+ReadSuccesses=362
+ReadFailures=0
+BytesReturned=128872
+WideEntryExamples=0
+CoreAccess=read-only
+CoreModified=NO
+NewCoreCapture=NO
+ProcessAttached=NO
+GameMemoryWritten=NO
+IDAChanged=NO
+FNamePoolLayoutValidated=NO
+FNameDecodingPerformed=NO
+PROBE_STATUS=COMPLETE
+ACTIVE_CURSOR_STATUS=PROVISIONAL
+WIDE_ENTRY_STATUS=PROVISIONAL
+REPORT_PATH=/tmp/SilverPalace_FNamePool_Active_Block_Validation_Probe.txt
+CLIPBOARD_STATUS=EXIT_0
