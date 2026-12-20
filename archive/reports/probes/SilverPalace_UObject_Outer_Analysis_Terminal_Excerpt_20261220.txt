@@ -1,4 +1,4 @@
-Last login: Sun Dec 20 11:17:11 2026 on ttys000
+Last login: Sun Dec 20 11:17:11 on ttys000
 
 denisrazuvaev@MacBook-Pro ~ % >....
 y.git "$WORK/neznay"
