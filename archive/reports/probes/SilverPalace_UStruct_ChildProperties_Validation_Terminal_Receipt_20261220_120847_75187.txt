@@ -1,0 +1,131 @@
+SILVER PALACE CP14 TERMINAL RECEIPT
+===================================
+
+Date: 2026-12-20
+Source: user-pasted macOS Terminal output from the CP14 run.
+This is a normalized receipt of the visible terminal output, not a byte-identical full shell scrollback. The pasted command body was elided in the chat as ">....". The complete generated probe report is preserved separately at:
+archive/reports/probes/SilverPalace_UStruct_ChildProperties_Validation_20261220_120847_75187.txt
+
+SOURCE DOWNLOADS
+- core_address_space_probe.py: 26,318 bytes
+- guobjectarray_discovery_probe.py: 22,087 bytes
+- uobject_reflection_relationship_validation_probe.py: 27,121 bytes
+- ustruct_childproperties_validation_probe.py: 34,365 bytes (curl transfer output)
+
+PYTHON COMPILE
+- Completed without an error.
+
+SELF TEST
+FNAME_NARROW_DECODER_SELF_TEST=PASS
+FNAME_WIDE_DECODER_SELF_TEST=PASS
+BASECHAIN_POINTER_NORMALIZATION_SELF_TEST=PASS
+CHILDPROPERTIES_OFFSET_CONSTANTS_SELF_TEST=PASS
+SELF_TEST=PASS
+POINTER_NORMALIZATION=PASS
+USTRUCT_CATEGORY_CLASSIFICATION=PASS
+SUPERSTRUCT_ROOT_CHAIN_GRAPH=PASS
+SUPERSTRUCT_CYCLE_DETECTION=PASS
+REFLECTION_DATASET_HELPER_SELF_TEST=PASS
+CP14_SELF_TEST=PASS
+
+PROBE SUMMARY
+VerifiedUCLASS=8576/8576
+VerifiedUSCRIPTSTRUCT=8956/8956
+VerifiedUFUNCTION=23141/23141
+TotalVerified=40673
+BASECHAIN_SOURCES_SCANNED=40634
+
+BASECHAIN COUNTS
+UCLASS:
+  BASECHAIN_ARRAY_READ_OK=8548
+  BASECHAIN_ENTRIES_TOTAL=32319
+  BASECHAIN_ALL_POINTERS_RESOLVE=8546
+  BASECHAIN_LAST_IS_SELF=8546
+  BASECHAIN_SUPER_CHAIN_COMPLETE=8548
+  BASECHAIN_SUPER_SEQUENCE_MATCH=8546
+  BASECHAIN_SEQUENCE_VALID=8546
+  BASECHAIN_SEQUENCE_PARTIAL=2
+USCRIPTSTRUCT:
+  BASECHAIN_ARRAY_READ_OK=8950
+  BASECHAIN_ENTRIES_TOTAL=14901
+  BASECHAIN_ALL_POINTERS_RESOLVE=8950
+  BASECHAIN_LAST_IS_SELF=8950
+  BASECHAIN_SUPER_CHAIN_COMPLETE=8950
+  BASECHAIN_SUPER_SEQUENCE_MATCH=8950
+  BASECHAIN_SEQUENCE_VALID=8950
+UFUNCTION:
+  BASECHAIN_ARRAY_READ_OK=23136
+  BASECHAIN_ENTRIES_TOTAL=23703
+  BASECHAIN_ALL_POINTERS_RESOLVE=23136
+  BASECHAIN_LAST_IS_SELF=23136
+  BASECHAIN_SUPER_CHAIN_COMPLETE=23136
+  BASECHAIN_SUPER_SEQUENCE_MATCH=23136
+  BASECHAIN_SEQUENCE_VALID=23136
+
+CHILDPROPERTIES +0x50
+UCLASS: SOURCE_READ_OK=8576, HEAD_FILE_BACKED=5455, HEAD_NULL=3119, HEAD_UNMAPPED=2
+USCRIPTSTRUCT: SOURCE_READ_OK=8956, HEAD_FILE_BACKED=7392, HEAD_NULL=1564
+UFUNCTION: SOURCE_READ_OK=23141, HEAD_FILE_BACKED=19933, HEAD_NULL=3208
+Total file-backed candidate heads=32780
+
+FField layout candidate A statistics:
+UCLASS: HEAD_READ_OK=5455, VTABLE_FILE_BACKED=5455, CLASSPRIVATE_FILE_BACKED=5455, OWNER_FILE_BACKED=5455, OWNER_MATCH_SOURCE=0, NEXT_A_FILE_BACKED=4000, NEXT_A_NULL=1454, NAME_A_OK=5454
+USCRIPTSTRUCT: HEAD_READ_OK=7392, VTABLE_FILE_BACKED=7392, CLASSPRIVATE_FILE_BACKED=7392, OWNER_FILE_BACKED=7392, OWNER_MATCH_SOURCE=0, NEXT_A_FILE_BACKED=6132, NEXT_A_NULL=1260, NAME_A_OK=7392
+UFUNCTION: HEAD_READ_OK=19933, VTABLE_FILE_BACKED=19933, CLASSPRIVATE_FILE_BACKED=19933, OWNER_FILE_BACKED=19933, OWNER_MATCH_SOURCE=0, NEXT_A_FILE_BACKED=11508, NEXT_A_NULL=8425, NAME_A_OK=19933
+
+FFieldClass descriptor names decoded from candidate descriptor offset +0 included:
+StructProperty=7694
+ObjectProperty=5901
+IntProperty=4008
+BoolProperty=3381
+FloatProperty=2675
+ArrayProperty=1879
+NameProperty=1477
+StrProperty=1391
+EnumProperty=1280
+These counts are descriptor-occurrence counts, not counts of unique property objects.
+
+The competing layout B had almost entirely unmapped Next candidates and invalid FName candidates:
+- UCLASS NEXT_B_UNMAPPED=5451; NAME_B_OK=1
+- USCRIPTSTRUCT NEXT_B_UNMAPPED=7391; NAME_B_OK=1
+- UFUNCTION NEXT_B_UNMAPPED=19911; NAME_B_OK=0
+
+SAMPLE
+FIELD_SAMPLE category=UCLASS source='Actor' source_va=0x78CE62C10 head=0x78A0181F0 vtable=0x10BB0B1A8 vtable_status=FILE_BACKED class_private=0x10D6EC1D0 class_status=FILE_BACKED owner=0x78CE62C11 owner_status=FILE_BACKED owner_match=0 owner_registry=0 next_A=0x78A018150 next_A_status=FILE_BACKED name_A_id=0x0011AA80 name_A='PrimaryActorTick' flags_A=0x00000045
+FIELD_SAMPLE category=UCLASS source='SPMapStatus' source_va=0x78B5A6C10 head=0x78922C290 vtable=0x10BAFA6E8 vtable_status=FILE_BACKED class_private=0x10D6EBE90 class_status=FILE_BACKED owner=0x78B5A6C11 owner_status=FILE_BACKED owner_match=0 next_A=0x78922C1F0 next_A_status=FILE_BACKED name_A_id=0x00175742 name_A='MapType' flags_A=0x00000045
+
+READ STATISTICS AND INVARIANTS
+ReadRequests=328775
+ReadSuccesses=328773
+ReadFailures=2
+BytesReturned=12862747
+CoreAccess=read-only
+CoreModified=NO
+NewCoreCapture=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
+BaseChainLayoutValidated=NO
+ChildPropertiesOffsetValidated=NO
+FFieldLayoutValidated=NO
+FPropertyLayoutValidated=NO
+PROBE_STATUS=COMPLETE
+CHILDPROPERTIES_STATUS=CANDIDATE_VALIDATION
+PROBE_EXIT_STATUS=0
+
+GITHUB ARCHIVAL / VERIFICATION
+Report path: archive/reports/probes/SilverPalace_UStruct_ChildProperties_Validation_20261220_120847_75187.txt
+User-reported report SHA-256: bcc007dd8f68070b147984e25cf6a1a36ab7bf01baaa1edd021548ed7b63745b
+User-created report commit: b6ebf310a79252a23f6b6c34d181524202073ef9
+COMMIT=b6ebf310a79252a23f6b6c34d181524202073ef9
+MAIN=b6ebf310a79252a23f6b6c34d181524202073ef9
+J_TXT_UNCHANGED=YES
+REPORT_READBACK=VERIFIED
+TREE_TRUNCATED=NO
+TREE_ENTRIES=271
+PROBE_EXIT_STATUS=0
+
+After the successful COMPLETED block, the shell printed:
+shell_session_save:9: shell_session_save_user_state_functions: parameter not set
+This trailing session-save warning occurred after the successful probe, push and readback verification; it does not change their reported exit status.
