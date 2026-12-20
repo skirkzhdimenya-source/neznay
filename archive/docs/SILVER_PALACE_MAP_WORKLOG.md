@@ -2005,3 +2005,27 @@ Inspect the generated report and the two PNGs. If both exact packages resolve to
 ### Next narrow evidence request
 - Reuse the already exported 2K CanvasPanelSlot JSON objects for Panel_Track slots 0, 1, 2, 3, 5 and Panel_Arrow slot 0. Read their ZOrder, offsets, anchors, alignment and size to recover exact overlap order/position.
 - Export only the referenced bg_map_prompt_04 Texture2D from its actual mounted source and compare it visually with the user's observed notched arrow. Do not re-export the broad widget set, rerun the previous 18-source scan, or modify the HUD until the notch is explained.
+
+
+## 63. BigMap 2K Pointer CanvasPanelSlot layout trace — 2026-12-20
+
+### Raw source preservation
+- The user's six pasted CanvasPanelSlot JSON objects are preserved verbatim at [archive/reports/probes/SilverPalace_BigMap_2K_Pointer_CanvasPanelSlot_Trace_20261220.txt](../reports/probes/SilverPalace_BigMap_2K_Pointer_CanvasPanelSlot_Trace_20261220.txt).
+
+### Confirmed geometry from the supplied records
+- `CanvasPanelSlot_3` belongs to `Panel_Track` and contains `Img_Track_2` (the `bg_map_prompt_04` layer). Its anchors are stretched from the default minimum (0,0) to maximum (1,1); offsets are Left=-4, Top=-4, Right=-5, Bottom=-5. This places the image across essentially the full `Panel_Track` area with a small overscan, rather than as a small locally positioned arrow overlay.
+- `CanvasPanelSlot_5` also belongs to `Panel_Track` and contains `Img_Track_3`. It is likewise stretched across the parent, with zero offsets. Neither supplied Panel_Track slot record specifies a ZOrder, so their relative render order is not established by these two objects alone.
+- `CanvasPanelSlot_0`, `CanvasPanelSlot_1`, and `CanvasPanelSlot_2` in this paste belong to the separate `view` / `Pointer` subtree: Radius is inside view; point and view are children of Pointer. They are not the Panel_Track slots that were expected from the WidgetTree slot array.
+- `CanvasPanelSlot_4` is the root `CanvasPanel_34` slot for the separate `Pointer` subtree. It is centered, 62.5 × 62.5, and explicitly has ZOrder=1. It is not the Panel_Track edge-arrow placement slot.
+- These objects describe the player-marker/Pointer subtree separately from the edge tracking overlay. They do not identify the missing notch in the rendered arrow.
+
+### Export filename collision confirmed
+- Inspection of `archive/source/tools/map_asset_inventory/chest_probe/MapUIParameterAssetTrace.cs` confirms object JSON files are written using only `package.Name + "_" + export.Name` (the filename is generated at the export loop around line 285). The filename omits the object's Outer/ObjectPath.
+- CanvasPanelSlot names are therefore not sufficient identifiers when the same export name occurs under different parent objects. A later same-named export can overwrite an earlier JSON file. The supplied records prove this ambiguity: slot names 0–2 are under Pointer/view, while the WidgetTree's Panel_Track/root references concern different slot objects.
+- Do not infer missing Panel_Track or Panel_Arrow slot properties from the six filenames or from the slot name alone. Match each slot by its full object path and `Outer.ObjectPath`.
+
+### Current conclusion and next probe
+- The Panel_Track's `Img_Track_2` and `Img_Track_3` layers span the whole Panel_Track region. This makes their textures relevant to the overall overlay, but does not prove either one creates the triangle's notch.
+- The arrow notch remains unresolved. The exact layout for the Panel_Track-to-CanvasPanel_34 slot, Panel_Arrow's slot inside Panel_Track, and Img_Track_Arrow's slot inside Panel_Arrow is still missing.
+- Next probe must enumerate every CanvasPanelSlot export in the exact 2K pointer package into one collision-free report. Each entry must carry its export index, full object path, Outer.ObjectPath, Content.ObjectPath, anchors, offsets, alignment, auto-size, and ZOrder. Do not write files by export name alone and do not rerun the previous broad scan merely to recover these fields.
+- After the unique slot mapping is recovered, inspect/export only `bg_map_prompt_04` if its PNG is not already present locally. Keep the HUD unchanged until the rendered silhouette is accounted for.
