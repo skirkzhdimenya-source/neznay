@@ -1,0 +1,166 @@
+# Silver Palace Core SDK Explorer — рабочая карта исследования
+
+> Внутренний continuity-документ для ассистента. Это не пользовательская инструкция и не отчёт о уже выполненном дампе. Все состояния ниже обновлять только по фактическим результатам; кандидаты не превращать в подтверждённые факты.
+
+## Цель
+
+Сделать единый offline read-only Core SDK Explorer для уже существующего локального файла ~/sp.multikey.core. Инструмент должен постепенно извлекать из снимка памяти Silver Palace:
+
+1. корректную карту виртуальных адресов Mach-O core → смещения в файле;
+2. FNamePool и строки FName;
+3. GUObjectArray / UObject registry;
+4. UObject, UClass, UStruct, FField/FProperty, UFunction и связи между ними;
+5. где возможно — соответствие UFunction exec-thunk адресам в IDA и дальнейшие проверенные переходы к нативной реализации.
+
+Не пытаться сразу писать полный Dumper-7. Двигаться контрольными точками: сначала доказать чтение байтов по VA, затем несколько настоящих имён, затем несколько корректных UObject и только потом масштабировать извлечение.
+
+## Жёсткие ограничения
+
+- Использовать существующий ~/sp.multikey.core; не создавать новый core, не инициировать повторный capture и не просить пользователя снимать дамп заново без доказанной необходимости.
+- Файл открывать только read-only (например, mmap.ACCESS_READ); никаких изменений файла.
+- Никаких attach к процессу, Frida/Gadget, LLDB live process, чтения live memory или записи в игру в рамках этой цели.
+- Никаких IDA rename/comment, patch или изменения IDB на этапах 0–4. Связи с IDA сначала только формировать как кандидаты/отчёт. IDB-изменения — отдельная явно разрешённая операция с доказанным delta.
+- Не заполнять пропуски нулями. Недоступный/не сохранённый диапазон должен возвращать явный статус UNMAPPED / NOT_FILE_BACKED / AMBIGUOUS, а не нулевые байты.
+- Не использовать типичные оффсеты UE5.4, размер чанка, размер FName, выравнивание или расположение Blocks как истину до подтверждения именно на этой сборке.
+- Не путать виртуальный размер сегмента с file-backed размером.
+- Не смешивать термины: глобальный GUObjectArray, FUObjectArray, ObjObjects, Objects pointer table, FUObjectItem chunks и сами UObject — разные уровни.
+- Не считать UFunction::Func прямым адресом тела C++-функции: обычно это exec-thunk/обёртка; Blueprint может вести к общему интерпретатору.
+- Не объявлять отсутствие объекта/имени доказанным, если соответствующие байты отсутствуют в core.
+- Каждая стадия обязана выдавать счётчики прочитанного/непрочитанного, ошибки и статус COMPLETE / PARTIAL / FAILED.
+
+## Что уже подтверждено архивными файлами репозитория
+
+### Сам core и Mach-O mapping
+
+- Канонический локальный файл пользователя: ~/sp.multikey.core.
+- Ранее зафиксированный размер: 11,733,532,672 bytes.
+- Существующий парсер: archive/source/tools/map_asset_inventory/ProbeCoreMapStatus.py.
+  - Проверяет Mach-O 64 header / ARM64 / MH_CORE.
+  - Разбирает LC_SEGMENT_64 в поля vmaddr, vmsize, fileoff, filesize.
+  - Имеет read_virtual(data, segments, address, size), который использует file-backed конец vmaddr + filesize, возвращает None, когда адрес не покрыт; это полезная основа.
+  - Текущая реализация read_virtual линейно ищет сегмент при каждом чтении и при пересечении диапазонов берёт первый match. Для массового декодирования нужно заменить это на заранее отсортированный индекс и явную проверку overlap/ambiguity.
+- Завершённый отчёт: archive/reports/probes/SilverPalace_Core_MapStatus_Probe_Complete_20261219.txt.
+  - MH_CORE, ARM64.
+  - 9,804 load commands; 9,736 file-backed segments.
+  - Найден embedded main image, preferred image base 0x100000000; отдельно зафиксирован slide 0x4D0000.
+  - Core segments в основном анонимные; нельзя полагаться на имена сегментов вроде __TEXT в core.
+- В archive/reports/probes/SilverPalace_Core_MapStatus_Candidate_Verification_20261219.txt проверены четыре SPMapStatus UObject-кандидата; три configured map objects. В нём SPMapStatusUClassPointer=0x78B5A6C10 — это указатель на конкретный UClass, НЕ глобальный GUObjectArray.
+
+### Старые ориентиры, пока не считать подтверждёнными
+
+Из предыдущих исследовательских заметок/контекста упоминались:
+- NameRegistry = 0x10D6BDE00 — кандидат на FNamePool/registry; точное значение и роль нужно повторно доказать по raw evidence.
+- 0x78B3777B0 — ранее назывался Object table, но адрес похож на динамическую память. Пока не установлено, является ли это FUObjectArray, ObjObjects, массивом указателей на чанки или другим уровнем.
+- 0x10D535EB8 и runtime/core VA 0x10DA05EB8 — ранее упоминались как адрес IDA и соответствующий VA chunk table. Не копировать это соответствие вслепую: повторно вычислить VA из фактической preferred image address и slide именно этого image; сверить арифметику и file mapping.
+- Ранее сообщалось о 379,591 объекта/элементе и 6 чанках по 65,536. Это пока исторический результат; перед использованием заново установить, что 379,591 — именно NumElements, MaxElements или другая величина, и проверить поля NumChunks/MaxChunks.
+- Ранее упоминались 125,964 уникальных Name ID и 6,702 candidates — это не верификация FNamePool. Не считать итогом чтения имён.
+- Никаких перечисленных кандидатов не считать подтверждённым только потому, что он есть в старой заметке. Нужна воспроизводимая проверка на этом core.
+
+## Технические ловушки, которые нельзя забыть
+
+### Mach-O core address space
+
+- Для чтения VA допустим только file-backed интервал сегмента: [vmaddr, vmaddr + filesize). vmsize нужен для описания виртуально существующего, но возможно отсутствующего в core хвоста.
+- File offset: fileoff + (VA - vmaddr); обязательно проверить, что вычисленный диапазон не выходит за фактический размер файла.
+- Построить индекс один раз: отсортировать file-backed сегменты по vmaddr; использовать бинарный поиск (bisect). Не делать полный проход по 9,736 сегментам на каждый pointer dereference.
+- Отдельно обнаруживать пересекающиеся file-backed VA диапазоны. При нескольких совпадениях не брать первый молча: вернуть AMBIGUOUS и вывести все сегменты.
+- Чтение через границу сегмента разрешать только если следующий VA-диапазон покрывает остаток без дырки и без неоднозначности. Иначе вернуть частичный результат + точный gap.
+- Различать: VA не принадлежит ни одному vmsize; VA принадлежит vmsize, но не filesize; VA находится в файле, но диапазон пересекает gap; file offset повреждён/вне файла; overlap.
+- Проверить reader на известных контрольных адресах из SPMapStatus candidate report и сравнить декодированные поля/байты с исходным archived report. Это контроль правильности reader, не доказательство FNamePool.
+- Сравнить новую indexed read реализацию со старой ProbeCoreMapStatus.read_virtual там, где отображение однозначно; расхождения объяснить до перехода к именам.
+
+### FNamePool / FName
+
+- Сначала определить реальную структуру FNamePool/FNameEntryAllocator в этой сборке. Не принимать автоматически Blocks +0x10, 8,192 pointers, 64-KiB block, index >> 16, offset * 2, Header layout и align=2.
+- Установить реальные offsets Lock, CurrentBlock, CurrentByteCursor, Blocks[], размер блока, число pointer slots, правила адресации FNameEntryId.
+- Последовательно пройти block 0 по фактической схеме allocator: header → длина/encoding → следующий корректно выровненный offset. Проверять, что цепочка не уходит за block capacity и что записи не пересекаются.
+- Не путать EName и FNameEntryId/ComparisonIndex: enum EName может переводиться в EntryId через отдельную ENameToEntry таблицу. Не требовать, чтобы FNameEntryId 1–5 содержали ByteProperty/IntProperty и т. п.
+- None — хороший тест, но фиксированные enum-значения проверять через установленное соответствие EName→EntryId, не через предположение об идентичности индексов.
+- Установить layout самого FName: минимум проверить ComparisonIndex и Number; выяснить, включён ли case-preserving layout с DisplayIndex. Не переносить размер 8 bytes без доказательства.
+- Установить реальные правила narrow/wide string, заголовок, hash bits, длину, terminator и stride/alignment. Не декодировать только ASCII и не считать невалидную запись концом блока без проверки.
+- Проверить несколько известных имён типов свойств/классов, но не ждать, что они обязаны идти рядом с None или занимать заранее известные индексы.
+- Отчёт должен отдельно показывать прочитанные записи, wide записи, некорректные записи, дырки/нечитаемые блоки и до какого offset block 0 цепочка валидна.
+
+### GUObjectArray / UObject
+
+Разложить адреса по уровням:
+1. глобальный слот/символ GUObjectArray в data сегменте образа;
+2. сама структура FUObjectArray;
+3. вложенная ObjObjects (FChunkedFixedUObjectArray);
+4. Objects — указатель на массив chunk pointers;
+5. каждый chunk и его FUObjectItem;
+6. указатель на UObject внутри item.
+
+Не считать heap address глобальным символом. Найти глобальный слот через статический указатель/xref/структуру в image data либо через проверенную цепочку из уже найденных объектов; затем проследить dereference уровни.
+- Проверить MaxElements, NumElements, MaxChunks, NumChunks, pointer table и размер/stride FUObjectItem. Типовые 65536 и 0x18 использовать лишь как проверяемые гипотезы.
+- Выборка объектов минимум из нескольких разных chunks и с разными InternalIndex. InternalIndex должен согласовываться с позицией элемента.
+- Для UObject перепроверить ClassPrivate, FName поля, Outer и флаги по нескольким контрольным известным объектам. Не фиксировать UObject layout по одному объекту.
+- Проверить Class → Class, Object/базовые классы, SuperStruct и разумные null/cycle guards; не требовать конкретного объекта на index 0 до проверки версии/варианта массива.
+- Отдельно подсчитывать: NumElements, item slots visited, null items, item pointers captured, UObject headers captured, invalid class pointers, undecodable names, unreadable gaps. Не выдавать число прочитанных объектов за NumElements.
+
+### Reflection / SDK
+
+Только после валидированных reader + names + object array:
+- Сначала определить offsets/semantics UField, UStruct, UClass, UFunction, FField/FProperty на этой сборке, а не применять таблицу UE5.4 напрямую.
+- Для UClass/UStruct обследовать SuperStruct, Children, ChildProperties и PropertiesSize; установить, какая цепочка относится к UFunction и какая к FProperty/FField.
+- FField chain: проверить Class/Owner/Next/Name/Flags, guards от циклов и недоступных указателей.
+- Собрать Property: тип класса, имя, ArrayDim, ElementSize, PropertyFlags, Offset_Internal и специфичные поля Bool/Enum/Object/Struct/Array/Map и т. п. — только если они прочитаны и подтверждены.
+- Для UFunction собрать имя, flags, параметры (property chain), return/out/parm flags и Func pointer.
+- UFunction::Func первоначально маркировать как EXEC_THUNK / FUNCTION_POINTER_CANDIDATE. Не называть автоматически настоящей C++ реализацией.
+- Blueprint/native distinction: общий ProcessEvent/bytecode interpreter, Blueprint VM, native exec thunk, native implementation — разные категории, их нельзя смешивать.
+- SDK dump должен быть воспроизводимым и потоковым: JSONL/JSON по этапам, без загрузки всего 11-GB core в RAM и без гигантского одного файла без checkpoints.
+
+## План реализации и контрольные точки
+
+### CP0 — базовая воспроизводимость (до кода)
+- Повторно проверить существующий core path и размер только stat/read-only; не делать capture.
+- Зафиксировать точный HEAD и SHA существующих ProbeCoreMapStatus.py / core reports; не менять их без необходимости.
+- Выписать известные контрольные VA и их доказуемое происхождение.
+- Статус: исторические source/report материалы уже прочитаны из репозитория; локальный файл пользователя в этом ходе не открывался и его текущая доступность не проверялась.
+
+### CP1 — CoreAddressSpace reader (первый реальный этап)
+- Создать новый source namespace: archive/source/tools/core_sdk_explorer/.
+- Написать read-only mapping probe; предпочтительный первый source: core_address_space_probe.py.
+- Переиспользовать формат/проверки текущего Mach-O parser, но не копировать слепо все старые функции.
+- Собрать сегменты, отсортировать file-backed VA ranges, проверить file bounds, gaps и overlaps, построить bisect lookup.
+- Reader API должен возвращать bytes либо структурированный fail reason; не возвращать fabricated zeros.
+- Прогнать контрольные чтения на нескольких известных SPMapStatus object addresses. Сверить поля и raw values с SilverPalace_Core_MapStatus_Candidate_Verification_20261219.txt.
+- Output: /tmp/SilverPalace_Core_AddressSpace_Probe.txt, с CoreBytes, header identity, сегментами, индекс-статистикой, overlaps/gaps, контрольными чтениями, read/unread counts и итоговым STATUS.
+- Acceptance: все file offsets в bounds; reader не выдаёт байты для VA вне file-backed ranges; известные контрольные объекты согласуются с архивным отчётом; все overlap/gap случаи явно показаны; indexed lookup работает без линейного скана на каждый read.
+- Пока CP1 не COMPLETE, FNamePool не трогать.
+
+### CP2 — FNamePool layout + первая выборка строк
+- Начать с кандидата 0x10D6BDE00 только после того, как его происхождение/адресный domain (preferred VA vs runtime VA) восстановлен по evidence.
+- Найти pointer references/structure initializer в image data, если возможно, и проверить, указывает ли кандидат на глобал или на вложенную allocator structure.
+- Подтвердить все offsets и размер blocks; сравнить разные гипотезы на нескольких независимых проверках.
+- Декодировать последовательность записей block 0, затем проверить записи в других текущих blocks и known types. Проверять ENameToEntry отдельно.
+- Протестировать FName как минимум: Name ID/index 0/None; два разных ComparisonIndex; Number=0 и ненулевой Number; narrow + wide; разные длины; выравнивание; блоковые границы.
+- Acceptance: повторное декодирование тех же индексов даёт те же строки; цепочка block 0 не разваливается; known engine names найдены по фактическим entry IDs; EName mapping объяснён; все gaps отображены.
+- Output после успеха: names.jsonl/CSV + report с layout/validation, не до этого.
+
+### CP3 — GUObjectArray / UObject index
+- Сначала заново вывести и подписать все старые адреса: global candidate, FUObjectArray, ObjObjects, Objects table, chunks, individual object. Не считать 0x78B3777B0 глобалом без доказательства.
+- Найти global slot в image preferred VA или доказать другую схему размещения; преобразование runtime/core VA ↔ IDA EA делать через slide/segment relation именно нужного image.
+- Провалидировать header/metadata fields, затем прочитать несколько объектов в разных chunks; проверить Name через CP2 и Class/Outer links.
+- Acceptance: pointer chain непротиворечива; counts удовлетворяют конфигурации; InternalIndex согласуется с chunk/slot; несколько имён/классов/Outer правдоподобны и повторяемы; missing pages учитываются.
+- Output: сначала sample report; полный objects.jsonl только после sample validation.
+
+### CP4 — Classes, properties, functions
+- Вывести подтверждённые offsets/размеры UClass/UStruct/UFunction/FField/FProperty и применить guards.
+- Обходить цепочки с ограничением количества узлов и cycle detection.
+- Получить sample из нескольких базовых/игровых/UMG классов; сравнить сериализованные сведения с доступными exports/reflection names.
+- Acceptance: у выбранных классов стабильные имена, наследование, свойства/offsets и функции; offsets не выводятся из одной-единственной структуры.
+
+### CP5 — IDA association и export
+- Преобразовывать core runtime VA в preferred image VA через подтверждённый slide конкретного модуля; учитывать, что UFunction может ссылаться на код другого module/dylib.
+- Сопоставлять Func pointer с функцией/адресом IDA, отмечать точное совпадение, thunk, import stub, shared interpreter, неразрешённое.
+- Никаких bulk renames. Сформировать rename candidates с evidence и confidence; применять IDB name/comment только по правилам IDA_ANALYSIS_RULES.md, incremental delta и только после отдельного разрешения/проверки.
+- Финальные outputs: names.jsonl, objects.jsonl, classes.jsonl, functions.jsonl, summary report и отдельная IDA mapping table. Не генерировать лишнее, если оно дублирует данные.
+
+## Текущая позиция и следующий шаг
+
+- Цель только что заведена. Код для Core SDK Explorer ещё не создавался; CP1 probe ещё не существует и не запускался.
+- Существующий ProbeCoreMapStatus.py и два core reports — отправная точка; не перезапускать прежние сканы без причины.
+- Первый следующий task: реализовать CP1 mapping probe на базе проверенного parser опыта; затем проверить его на существующем core. Не пытаться сразу извлечь FNamePool в том же скрипте.
+- Все новые исходники класть в archive/source/tools/core_sdk_explorer/, все результаты пользователя — в archive/reports/probes/, этот continuity log обновлять после каждой стадии/результата.
+- Сессии соблюдать по REPOSITORY_RULES.md: максимум 20 минут на один рабочий цикл, давать короткий статус между существенными действиями.
