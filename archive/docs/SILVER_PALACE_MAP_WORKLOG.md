@@ -3081,3 +3081,23 @@ Run the pinned script from current main, verify its Git blob with `git hash-obje
 - `j.txt` remains immutable; expected blob: `2539ded92b4f009a6e123df2ecd36fa98def0aa7`.
 - Previous `main` head before this preservation commit: `db93db69158964bb4def9720f8ad653ace96a6f3`.
 - Current raw report blob identity, archived path, worklog update, complete recursive tree, and root layout are verified after the commit.
+
+
+## 100. Read-only pixel-level check prepared for the selected 6×4 map PNG — 2026-12-20
+
+### Confirmed prerequisites
+- Section 99 proves the configured tile axes and native AddTile order: X=column, Y=row.
+- The configured subset expected from `C_MapTile_SP` is four rows (2–5) by six columns (2–7), with primary IDs in row-major groups 1000–1005, 1020–1025, 1040–1045, and 1060–1065.
+- The selected image path/hash/dimensions remain `~/Desktop/SP_WP_map_candidate_6x4.png`, SHA-256 `e1a55dafbb53ed7bb2fc146335f23ab8009c69307464a24d56d10e4caed8f14d`, 4608×3072.
+- The already-exported non-mask texture directory recorded by the prior export workflow is `~/SilverPalaceMapInventory/map_image_probe/ui_map_resources_expanded`; no re-extraction is required.
+
+### New reusable read-only pixel probe
+- Added `archive/source/tools/map_asset_inventory/chest_probe/map_tile_png_layout_probe.swift`.
+- The script uses macOS CoreGraphics/ImageIO/CryptoKit only; it checks the already selected 4608×3072 image and searches the existing expanded export folder for the 24 expected non-mask PNG files.
+- It compares every 768×768 cell against every original source texture at decoded RGB pixel level, reports source paths/hashes, and tests both increasing and decreasing CGImage crop-Y indexing. It does not access the game process, live memory, IDA, or extracted game resources.
+- It must not be interpreted as a pass until the user's Mac output reports all 24 exact RGB matches in the expected ID order for one grid orientation. Missing files, non-exact matches, or a mismatch are explicit failures/unknowns, not permission to guess a crop.
+
+### Remaining map projection gate
+- The active WorldID and MapCfgID in the user's current game session are still unknown. Static Lua code reads `WorldRegionModule:GetCurrentWorldID()`, then `C_WorldData[WorldID].MapCfgID`; the available table decode has multiple possible WorldIDs selecting MapCfgID 1 or 2.
+- Do not modify the Swift marker projection until the PNG pixel-layout probe succeeds and the active WorldID/MapCfgID is established or an authoritative runtime/config equivalence is demonstrated.
+- The conditional crop origin remains column 2, row 2, scale 768/1024; only use it after both gates. Suppress rather than clamp points outside the selected subset. Keep reader offsets, center, pixel size rate, and marker artwork unchanged.
