@@ -2062,3 +2062,67 @@ Download these six files from immutable revision \`1c74bc2b25f91441a019d1dcd89cf
 - \`ffield_owner_head_alias_audit_probe.py\`
 
 Run \`python3 -m py_compile\` on all six, then \`ffield_owner_head_alias_audit_probe.py --self-test\), then the actual read-only audit. Archive the full report and a separately labelled terminal receipt under \`archive/reports/probes/\`; update this worklog with owner/head mappings and explicit exceptions before deciding whether the CP15 exceptions can be classified as legitimate aliases.
+
+
+## CP16 — Owner aliases and the false UClass head classified; common FField header promoted (2026-12-20)
+
+### User-run execution and preserved evidence
+
+- The user ran CP16 from immutable source revision 1c74bc2b25f91441a019d1dcd89cf00d032f8a9a. All six Python sources compiled successfully; OWNER_TAG_NORMALIZATION_SELF_TEST, REGISTRY_METADATA_LOOKUP_SELF_TEST and CP16_SELF_TEST passed.
+- Full report: archive/reports/probes/SilverPalace_FField_Owner_Head_Alias_Audit_20261220_123507.txt; 129,995 bytes; user-reported SHA-256 6ce4d355768ec14a9c53ccf80c3246c5e7823af7469f40c954eb0668eac449ab; Git blob 51b7d65d3d9cbf4bd0f17e65e72d1ad7c5a53ca3.
+- Terminal log: archive/reports/probes/SilverPalace_FField_Owner_Head_Alias_Audit_Terminal_20261220_123507.txt; user-reported SHA-256 e2d9cfaa9ac2c2a275f7ba29d8f033d83cd186dfa44b188b16bc0a898f084351; Git blob e910ae1206c0fe9344ea56f1f85770b4ee1024fc.
+- Archive commit: 6c2513e445c73b221919f003b1aeb985b8ad611f. User-side report and terminal readbacks were verified; recursive tree was not truncated (278 entries); root layout was verified; j.txt remained blob 2539ded92b4f009a6e123df2ecd36fa98def0aa7.
+- Runtime report: PROBE_STATUS=COMPLETE, exit 0; 159,463/159,463 reads successful, zero read failures, 5,655,574 bytes returned. Core was the existing 11,733,532,672-byte file; registry gzip SHA and size matched; no capture, process attach, live read, game write or IDA mutation.
+
+### The 53 UFunction Owner mismatches are legitimate shared-head aliases
+
+- Correct unique file-backed head counts:
+  - UCLASS: 5,455 unique heads, no duplicate address.
+  - USCRIPTSTRUCT: 7,392 unique heads, no duplicate address.
+  - UFUNCTION: 19,880 unique heads, 53 duplicate head addresses and 53 repeated references.
+- All 53 duplicate UFunction head groups have two source records: a normal Function and a corresponding LuaFunction with the same reflected function name. Both point to the same ChildProperties head.
+- For every duplicate group, the normalized tagged Owner resolves to the normal Function source in that same group: OWNER_IS_ONE_OF_HEAD_SOURCES=53/53. Each shared chain is well-formed and NULL-terminated; CP16 read 139 nodes across the 53 unique duplicate chains, with no cycle or read failure.
+- The all-UFunction non-self-Owner audit found exactly 53 source references on 53 heads; every one is a duplicate head, and every normalized Owner belongs to that head's source group. No unexplained unique-head Owner mismatch remains.
+- Interpretation: the LuaFunction reflection object reuses the normal Function object's property chain. CP15's 139 UFunction Owner mismatches are therefore alias references to a canonical Function owner, not malformed FField nodes. Do not count the shared chain twice in future exports.
+
+### The single UClass-category false head is a CDO, not an FField
+
+- Source object: Default__EnvQueryGenerator_ActorsOfClass at 0x788A1AC10; its ClassPrivate target is named EnvQueryGenerator_ActorsOfClass and its Outer is /Script/AIModule (Package).
+- Its candidate ChildProperties pointer is 0x78CE62C10, which independently resolves in the UObject registry as the Actor UClass object (ClassPrivate class name Class, Outer /Script/Engine).
+- Thus the source is a Default__ object/instance that entered the selected UClass-category source set; the pointer at +0x50 is itself a UObject, not an FField head. Exclude this one row from FField traversal and retain it as a classified selection exception. Do not reinterpret the Actor UObject header as FField bytes.
+
+### Combined CP15/CP16 assessment
+
+- UStruct +0x50 is validated as the ChildProperties head for this captured core snapshot. The CP15 complete-chain evidence is now explainable: the 53 duplicated UFunction references share 53 canonical chains, while the sole UClass exception is the registry UObject described above.
+- The common FField header layout is validated for the real field chains in this snapshot: vtable +0x00; FFieldClass pointer +0x08; tagged FFieldVariant Owner +0x10; Next +0x18; FName pair +0x20; 32-bit flags candidate +0x28. The observed UObject-owner tag is low bit 1; normalize by clearing that bit before registry/source matching. For a shared Function/LuaFunction list, Owner points to the canonical normal Function.
+- CP15 traversed 132,414 per-source node references. Deduplicating the 139 nodes visited again through the LuaFunction aliases and excluding the one UObject false head yields 132,274 distinct valid FField nodes for this snapshot. This is a derived unique-node count, not a separately printed CP16 counter.
+- SPMapStatus remains the project-specific anchor: 15 fields from MapType through DuctMapDirList, all names and FieldClass types decoded, all Owner values resolve to SPMapStatus, and the chain terminates at NULL.
+- The historical CP15/CP16 reports keep their conservative source flags and are not rewritten. This worklog records the combined analyst assessment: ChildProperties and the common FField header are validated for the captured 1.0.0.31 core. This does not establish FProperty payload member offsets or generalize addresses/values to later game builds.
+- FPropertyLayoutValidated remains NO. Property-specific common members and subclass payloads (Bool, Enum, Object, Struct, Array, Map, Set, etc.) have not yet been mapped.
+
+## CP17 — bounded FProperty payload sample probe prepared (not run)
+
+### Source and validation
+
+- Added archive/source/tools/core_sdk_explorer/ffield_property_payload_probe.py.
+- Source commit: 9a9219bdda452f9883bfc8ba9fcb4330a868fc50.
+- Git blob: 95c86ab8b165ca55fc8b487bae8ac9e1ed225465; 13,482 bytes / 347 lines.
+- Assistant-container python3 -m py_compile passed. GitHub source readback returned the same blob SHA. User-side compile, self-test and runtime have NOT been run.
+- CP17 imports CP15 and therefore reuses CP14/CP10/CP3/CP1 validation. It opens only the existing core read-only and requires the committed registry identity. It revalidates the selected UObject registry entries before scanning.
+- The probe collects unique ChildProperties heads, skips any candidate head that is itself a registry UObject (the CP16-classified CDO case), and deduplicates the 53 shared UFunction heads before traversing their lists. It reports source-group Owner consistency rather than treating LuaFunction aliases as malformed chains.
+- It captures every field in the SPMapStatus 15-field chain, plus up to four examples per FFieldClass name from distinct canonical owners across the remaining chains. For each selected node it reads only the 0x60 bytes immediately following the validated 0x30-byte FField header (field+0x30 through field+0x8F).
+- Extension bytes are deliberately emitted as raw hex, little-endian dword/qword views, and pointer-shaped qword classifications. No generic Unreal member names/offsets are assumed; the output explicitly warns that field allocation extents are not established. Therefore this is a data-capture/discovery pass, not an FProperty layout validator.
+- Output: /tmp/SilverPalace_FProperty_Payload_Probe_<tag>.txt. FPropertyLayoutValidated remains NO.
+
+### Next user run
+
+Download these six files from immutable revision 9a9219bdda452f9883bfc8ba9fcb4330a868fc50:
+- core_address_space_probe.py
+- guobjectarray_discovery_probe.py
+- uobject_reflection_relationship_validation_probe.py
+- ustruct_childproperties_validation_probe.py
+- ffield_full_chain_validation_probe.py
+- ffield_property_payload_probe.py
+
+Run python3 -m py_compile on all six, then ffield_property_payload_probe.py --self-test, then the actual read-only probe. Preserve the resulting full report and a separately labelled terminal receipt under archive/reports/probes/, read them back from main, and verify root layout, unchanged j.txt, and a complete non-truncated recursive tree.
+
