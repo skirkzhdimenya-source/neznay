@@ -1,0 +1,146 @@
+Normalized Chat_Receipt of the user's pasted Terminal output for the first CP34 run at TAG=20261221_080402. The excerpt is transcribed with whitespace/indentation normalized; this is not claimed to be a byte-identical local terminal log. No unmasked credentials were present.
+
+USER-PASTED TERMINAL OUTPUT
+===========================
+
+Last login: Mon Dec 21 07:50:42 on ttys000
+
+denisrazuvaev@MacBook-Pro ~ % >....
+printf 'ROOT_LAYOUT_VALID=%s\n' "$ROOT_LAYOUT_VALID"
+printf 'J_TXT_BASELINE=%s\n' "$J_TXT_BASELINE"
+printf 'J_TXT_FINAL=%s\n' "$J_TXT_FINAL"
+printf 'J_TXT_UNCHANGED=%s\n' "$J_TXT_UNCHANGED"
+printf 'TREE_ENTRIES=%s\n' "$TREE_ENTRIES"
+printf 'TREE_TRUNCATED=%s\n' "$TREE_TRUNCATED"
+printf 'GITHUB_ARCHIVE_STATUS=%s\n' "$GITHUB_ARCHIVE_STATUS"
+printf 'COMPILE_STATUS=%s\n' "$COMPILE_STATUS"
+printf 'SELF_TEST_EXIT_STATUS=%s\n' "$SELF_TEST_EXIT_STATUS"
+printf 'BUILD_EXIT_STATUS=%s\n' "$BUILD_EXIT_STATUS"
+printf 'CHECK_EXIT_STATUS=%s\n' "$CHECK_EXIT_STATUS"
+printf 'DATABASE_CHECK_STATUS=%s\n' "$DATABASE_CHECK_STATUS"
+printf 'DATABASE_PATH=%s\n' "$DB"
+printf 'CP34_STATUS=%s\n' "$CP34_STATUS"
+if [[ "$GITHUB_ARCHIVE_STATUS" != "SUCCESS" ]]; then
+  exit 90
+fi
+if [[ "$CP34_STATUS" != "BUILD_AND_CHECK_COMPLETE" ]]; then
+  exit 2
+fi
+BASH
+
+SILVER PALACE SDK NAVIGATOR — CP34
+
+TAG=20261221_080402
+
+SOURCE_COMMIT=f9bd282a5ee761f234688ac25eb092a8485ba132
+
+SDK_COMMIT=c73856e5baf28eb62b34c62811a8b89d87e7482c
+
+DATABASE_PATH=/Users/denisrazuvaev/SilverPalace_SDK_Navigator_CP34_20261221_080402.sqlite
+
+github.com
+
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+
+SOURCE_LOCAL_GIT_BLOB=b3208062c4f898389f4dceadf3be1f92ec8f7ef9
+
+SOURCE_STATUS=VERIFIED
+
+SOURCE_BYTES=47041
+
+SDK_LOCAL_BYTES=15191073
+
+SDK_LOCAL_SHA256=a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478
+
+SDK_LOCAL_IDENTITY=VERIFIED
+
+COMPILE_STATUS=0
+
+CP34_ERROR=SDK snapshot counts changed: {'sdk_type': 4, 'sdk_chain': 1, 'sdk_alias': 1, 'sdk_field': 2, 'total': 9}
+
+SELF_TEST_EXPECTED_CASES=FAILED
+
+CP34_REPORT_PATH=/tmp/SilverPalace_SDK_Navigator_CP34_Run_20261221_080402.txt
+
+CP34_REPORT_BYTES=716
+
+CP34_REPORT_SHA256=a8dd36bc79ddc83815e13b555c68469a88ccee7b3c4306f181790c6c3f1fcdf0
+
+MAIN_BEFORE=98a21a4701ce98274c2cd9d142aa4d4b5fc39552
+
+ROOT_BEFORE=archive j.txt
+
+J_TXT_BASELINE=373cef88ca2876c342b2a778cafdeff4b2d68986
+
+ARCHIVED_PATH=archive/reports/probes/SilverPalace_SDK_Navigator_CP34_Run_20261221_080402.txt
+
+ARCHIVE_COMMIT=e9758cbb0bdd2debc0796c74076743055421b9e6
+
+LOCAL_GIT_BLOB=ddddd67877fff5a08d29ece2ac131299248faf7e
+
+REMOTE_GIT_BLOB=ddddd67877fff5a08d29ece2ac131299248faf7e
+
+READBACK=VERIFIED
+
+REPORT_READBACK=VERIFIED
+
+TERMINAL_LOG_PATH=/tmp/SilverPalace_SDK_Navigator_CP34_Terminal_20261221_080402.txt
+
+TERMINAL_LOG_SEALED=YES
+
+TERMINAL_LOG_BYTES=1641
+
+TERMINAL_LOG_SHA256=20e59f36632dd7d8b3da15cc2b1b2daaec0b36e44de3bba59b84695703715dc2
+
+ARCHIVED_PATH=archive/reports/probes/SilverPalace_SDK_Navigator_CP34_Terminal_20261221_080402.txt
+
+ARCHIVE_COMMIT=a9825e8967909d3a38e61e8e4cc2663383bbeb61
+
+LOCAL_GIT_BLOB=a3914d8e395cd1db4fc295510c6218cb81e0d54b
+
+REMOTE_GIT_BLOB=a3914d8e395cd1db4fc295510c6218cb81e0d54b
+
+READBACK=VERIFIED
+
+REPORT_READBACK=VERIFIED
+
+TERMINAL_READBACK=VERIFIED
+
+MAIN_FINAL=a9825e8967909d3a38e61e8e4cc2663383bbeb61
+
+ROOT_ENTRIES=archive j.txt
+
+ROOT_LAYOUT_VALID=YES
+
+J_TXT_BASELINE=373cef88ca2876c342b2a778cafdeff4b2d68986
+
+J_TXT_FINAL=373cef88ca2876c342b2a778cafdeff4b2d68986
+
+J_TXT_UNCHANGED=YES
+
+TREE_ENTRIES=360
+
+TREE_TRUNCATED=false
+
+GITHUB_ARCHIVE_STATUS=SUCCESS
+
+COMPILE_STATUS=0
+
+SELF_TEST_EXIT_STATUS=2
+
+BUILD_EXIT_STATUS=SKIPPED
+
+CHECK_EXIT_STATUS=NOT_RUN
+
+DATABASE_CHECK_STATUS=NOT_RUN
+
+DATABASE_PATH=/Users/denisrazuvaev/SilverPalace_SDK_Navigator_CP34_20261221_080402.sqlite
+
+CP34_STATUS=FAILED
+
+denisrazuvaev@MacBook-Pro ~ %
