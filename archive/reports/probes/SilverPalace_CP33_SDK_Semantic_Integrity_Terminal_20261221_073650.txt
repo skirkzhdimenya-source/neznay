@@ -1,0 +1,42 @@
+CP33 SDK SEMANTIC INTEGRITY VALIDATION
+TAG=20261221_073650
+SOURCE_COMMIT=6e612186c577e8c9b784f6dab80064310dbb9305
+github.com
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+SOURCE_LOCAL_GIT_BLOB=a37ed49ff4423ad8a6cd937d2acb60a661869c9a
+SOURCE_STATUS=VERIFIED
+SDK_LOCAL_BYTES=15191073
+SDK_LOCAL_SHA256=a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478
+SDK_LOCAL_IDENTITY=VERIFIED
+MAIN_BEFORE=abccf38168c3149e7de59f54612a2b998cc2e8a8
+ROOT_BEFORE=archive j.txt
+J_TXT_BASELINE=373cef88ca2876c342b2a778cafdeff4b2d68986
+COMPILE_STATUS=0
+CP33_SELF_TEST=PASS
+CP33_SELF_TEST_CASES=7
+CP33_SELF_TEST_NEGATIVE_CASES=6
+SELF_TEST_EXIT_STATUS=0
+CP33_AUDIT_ERROR=ChildProperties storage marker mismatch on 0x75A8B0010
+SILVER PALACE CP33 — CANONICAL SDK SEMANTIC INTEGRITY VALIDATION
+=================================================================
+Read-only validation of the archived CP32 gzip. No core read, process attach, live-memory read, game write or IDA mutation.
+INPUT_PATH=/tmp/SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz
+VALIDATION_ERROR=AuditError: ChildProperties storage marker mismatch on 0x75A8B0010
+FPropertyLayoutValidated=NO
+AUDIT_STATUS=REVIEW_REQUIRED
+PROBE_EXIT_STATUS=2
+REPORT_PATH=/tmp/SilverPalace_CP33_SDK_Semantic_Integrity_Failure_20261221_073658.txt
+REPORT_BYTES=491
+REPORT_SHA256=217730a0b1612a7cdde6c904428d92e6f8ed330644287c662a3fa669d185c82b
+PROBE_EXIT_STATUS=2
+PROBE_EXIT_STATUS=2
+AUDIT_STATUS=REVIEW_REQUIRED
+REPORT_PATH=/tmp/SilverPalace_CP33_SDK_Semantic_Integrity_Failure_20261221_073658.txt
+REPORT_BYTES=491
+REPORT_SHA256=217730a0b1612a7cdde6c904428d92e6f8ed330644287c662a3fa669d185c82b
+TERMINAL_LOG_PATH=/tmp/SilverPalace_CP33_Terminal_20261221_073650.txt
+TERMINAL_LOG_SEALED=YES
