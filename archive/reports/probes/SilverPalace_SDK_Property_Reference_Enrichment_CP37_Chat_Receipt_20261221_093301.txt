@@ -1,0 +1,93 @@
+SILVER PALACE SDK PROPERTY REFERENCE ENRICHMENT — CP37 USER-SUPPLIED RUN RECEIPT
+Date tag: 20261221_093301
+
+PRESERVATION NOTE
+This is a normalized transcription of the user's pasted Terminal output and CP37 report. It is not represented as a byte-identical copy of the local report or terminal file. The actual report and terminal log are archived separately, with their Git blobs recorded below. The SQLite database remains local.
+
+SOURCE / INPUT / TESTS
+Source commit: c4870e8ef61f80bb8fd6ffca032c505da0b7da5e
+Expected source Git blob: 63ec76cdfaa338de16e5204176ddb3995af0d41f
+User's source verification: SOURCE_GIT_BLOB=63ec76cdfaa338de16e5204176ddb3995af0d41f
+CP32 input bytes: 15,191,073
+CP32 input SHA-256: a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478
+py_compile: PASS
+CP37_SELF_TEST=PASS
+CP37_SELF_TEST_CASES=11
+CP37_SELF_TEST_NEGATIVE_CASES=0
+
+CANONICAL SDK INPUT
+SDK type index: 40,639
+SDK field index: 132,274
+SDK chain index: 32,726
+Base records: 205,693 (manifest, types, chains, aliases, fields)
+
+CP37 NORMALIZED PROPERTY REFERENCES
+REFERENCE_RECORDS=234149
+NESTED_FFIELD_CHILD=10784
+PROPERTY_LINK_CANDIDATE=163847
+REGISTRY_TYPE_REFERENCE=59518
+Target export statuses:
+- CANONICAL_SDK_FIELD=163847
+- NESTED_FFIELD_IDENTITY_NOT_IN_CP32=10784
+- REFLECTION_TYPE_EXPORTED=53046
+- UOBJECT_REGISTRY_STUB_ONLY=6472
+
+Property-link target populations:
+- +0x48: 104,863 non-null / 27,411 null
+- +0x50: 23,554 non-null / 108,720 null
+- +0x58: 10,368 non-null / 121,906 null
+- +0x60: 25,062 non-null / 107,212 null
+
+All four property-link graphs passed the zero-cycle check. Source/target Owner lineage validation passed. Registry target class validation passed. Nested FField population is backed by the full-population CP19 validation; target names/classes intentionally remain null because CP32 does not export the nested FField identities.
+
+OUTPUTS
+Reference sidecar:
+- Local path: /tmp/SilverPalace_SDK_Property_References_CP37_20261221_093301.jsonl.gz
+- Bytes: 6,157,162
+- SHA-256: 9b078f0c0a47219d079cbbeb06cfbbb248d43e216acbae96e6b964adad2bd673
+- Expected Git blob from current main tree: e7e17c7bd1305088c8163a5c2f32d2f52035aed8
+
+SQLite:
+- Local path: /Users/denisrazuvaev/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite
+- Bytes: 998,715,392
+- SHA-256: 20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0
+- DATABASE_INTEGRITY=ok
+- Counts: sdk_type=40,639; sdk_field=132,274; sdk_property_ref=234,149
+- Indexed source-field lookup plan uses idx_property_ref_source.
+- DATABASE_CHECK=PASS
+
+Safety and source immutability:
+CORE_READ=NO
+NEW_CORE_CAPTURE=NO
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+GAME_MEMORY_WRITTEN=NO
+IDA_READ=NO
+IDA_CHANGED=NO
+CP32_SOURCE_MODIFIED=NO
+FPropertyLayoutValidated=NO
+AUDIT_STATUS=COMPLETE
+PROBE_EXIT_STATUS=0
+
+ARCHIVE RESULTS AND CORRECTION
+Report was archived and its blob readback verified:
+archive/reports/probes/SilverPalace_SDK_Property_Reference_Enrichment_CP37_20261221_093301.txt
+Git blob: 6d640b2d9a3d4a4633b98c8fc6b6beb7c7e4dbd5
+Bytes: 2,950
+
+Terminal log was archived and its blob readback verified:
+archive/reports/probes/SilverPalace_SDK_Property_Reference_Enrichment_CP37_Terminal_20261221_093301.txt
+Git blob: 8f8266be9ec17dae9aaec56be50fbfc404e3dd24
+Bytes: 6,645
+
+The initial wrapper reported REFERENCE_DATASET_READBACK=FAILED after printing:
+transform: short source buffer
+A separate Git tree lookup then confirmed that the binary sidecar already exists in main at the expected archive path, with exact size 6,157,162 bytes and blob e7e17c7bd1305088c8163a5c2f32d2f52035aed8. The failure was caused by the text/raw retrieval path rejecting/transformation-failing on binary gzip data, not by absence from the repository. The correct remaining check is to fetch the Git blob JSON, Base64-decode it locally and byte-compare it to the local gzip. This receipt does not claim that final local-to-remote byte comparison has already passed.
+
+Repository state at user's run:
+- Main: a9f5988633af4e05cbcece5431995b648f87b9d7
+- Root: exactly archive/ and j.txt
+- j.txt blob unchanged: 373cef88ca2876c342b2a778cafdeff4b2d68986
+- Recursive tree: 380 entries, truncated=false
+
+No new core dump, core scan, IDA action, or game interaction was performed.
