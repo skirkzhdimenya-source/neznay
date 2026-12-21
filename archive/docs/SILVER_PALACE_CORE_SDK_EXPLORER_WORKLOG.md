@@ -4873,3 +4873,42 @@ The user's CP42 report confirms no rename, comment, patch, type or structure cha
 3. Separately enumerate the five CP41 `NO_BIT10_FIELD_NON_SENTINEL` functions against their SuperStruct ancestry, because CP42 helper semantics show why direct-only counts may miss an inherited return property.
 
 Do not widen to a global scan or one-function-at-a-time function reconstruction. After this bounded step return to the offline SDK semantic overlay/export.
+
+
+## CP43 prepared — roadmap item 1 population-wide relationship closure (2026-12-21)
+
+**Current roadmap position: item 1 — Reflection relationships. Item 1 is NOT closed. Do not start item 2 yet.**
+
+### Reused completed evidence
+
+- `SuperStruct`: CP14/CP30/CP32 establish the population graph (12,557 edges, 28,082 NULL roots, no dangling references or cycles).
+- `ChildProperties` / `FField::Next +0x18`: CP15/CP16/CP30/CP31/CP32 establish 132,274 distinct FFields, 32,726 canonical chains, 99,548 Next edges, no graph cycles/missing targets; 53 Function/LuaFunction shared-chain aliases and all 139 duplicate memberships are reconciled.
+- UObject `Outer`: all 356,333 non-null links resolve; chains terminate at ROOT without cycles or unresolved parents.
+- These completed scans must not be repeated without a concrete reason.
+
+### Exact remaining closure work
+
+The current evidence does not yet close the complete UObject-level `UField` relationship graph:
+
+1. CP12 only checked the UClass `Children +0x48` head candidates; a complete traversal of every UClass Children list through `UField::Next +0x28` has not been audited across the canonical CP32 population.
+2. CP12 measured UFunction `Next +0x28` Outer relations (20,213 same-Outer, 11 different-Outer — all 11 targets are `LuaOverridesClass`, 2,917 NULL), but did not build and cycle-check the complete UField Next graph.
+3. CP13's corrected CDO aggregate checked 8,556 registry targets: 8,535 ClassPrivate matches, 8,546 `Default__` names, 8,537 matching class Outer, all 8,556 Outer targets Package, plus 16 NULL and 4 non-registry in the older source population. Every remaining exception still needs a complete source/target row against the canonical 8,542 UClass rows.
+4. `ClassWithin +0xE0` is supplementary: the earlier histogram showed 8,557 Class targets, 3 Package targets, 2 non-registry and 14 NULL. CP43 rechecks and preserves exceptions; this member is not allowed to delay the main graph if its role is not required for relationship closure.
+
+### CP43 offline audit prepared (NOT RUN)
+
+- Source: `archive/source/tools/core_sdk_explorer/reflection_relationship_closure_cp43.py`
+- Immutable source commit: `d3d85fa56380252e09ad51ad268a9b2ffa697f4d`
+- Source Git blob: `42effebc3a36ffe1324b6bd88bbee853998082e8`
+- Guide: `archive/docs/SILVER_PALACE_SDK_REFLECTION_RELATIONSHIP_CLOSURE_CP43.md`
+- Guide blob: `ba4d8fcb21e7df1799ce32995e3d83c7c41f5ea0`
+- Dependencies pinned at the same immutable source commit: CP1 blob `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`; CP3 blob `4bb17b8beb7ac35745a1a78aff1e6d4628077838`; CP10 blob `8aa08cdcd167ac89b8ffc23cc0d5203cf2a1db9f`.
+- CP43 reuses the existing read-only core, registry dataset and canonical CP32 export. It determines UField-derived classes from the captured UClass SuperStruct graph, reads `UField::Next +0x28`, traverses full UClass Children lists, and audits each canonical UClass CDO/ancillary ClassWithin pointer.
+- CP32 input is pinned to 15,191,073 bytes / SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`.
+- CP43 source compiled in the authoring environment. User-side compile, self-test and actual core run have NOT been performed. No probe result exists yet.
+- No IDA work is part of CP43. No new core capture, process attachment, live-memory read, game write or IDB modification is permitted.
+- Expected report: `/tmp/SilverPalace_Reflection_Relationship_Closure_CP43_<tag>.txt`; the user's Terminal block must automatically archive the report and sealed terminal log and verify GitHub readback/repository invariants.
+
+### Direction correction
+
+The CP42 follow-up suggestion to inspect two data references and rename a helper in IDA is deferred and is NOT the next task. It does not close roadmap item 1. Continue with CP43's population-wide offline closure audit only; review its exception rows and perform the smallest necessary offline follow-up until item 1's acceptance criteria pass. Do not begin FField/FProperty item 2 before then.
