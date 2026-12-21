@@ -5211,3 +5211,64 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d6e955
 The launcher uses the immutable CP47 source commit, verifies its Git blob and SHA-256, runs py_compile/self-tests/audit, and archives the report and terminal log under `archive/reports/probes/` through the user's existing `gh` authentication. It verifies GitHub blob IDs, byte readbacks, exact root layout, unchanged `j.txt`, and a non-truncated recursive tree. It does not open the core, access IDA, attach to the game, or write game memory. The launcher itself has been read back from main; its runtime has not yet been executed by the user.
 
 **Current state remains: CP47 PREPARED_NOT_RUN; FPropertyLayoutValidated=NO.**
+
+
+## CP47 actual user run — full offline reconciliation result (2026-12-21)
+
+### Execution identity and archival
+
+- User ran the one-line CP47 runner. Run tag: `20261221_143050_66165`; audit report timestamp: `20261221_153104_+0100`.
+- Immutable CP47 source commit: `ff4fbc000e3d70d81bc6bc837d43c061dd3f03a8`; source Git blob `798a1c3470fc2003c85a6a2e621fcab56cfa8048`; source SHA-256 `0de339def0a33f141350e4cfb63ddc333a7946135902b3f8f75410024fa1e4bf`.
+- Runner commit: `d6e95597679cf7220e0dc12efbfc4fe99514adce`; runner Git blob `87772778aa7eb164a42d2d9255a7069eda942866`.
+- GitHub authentication succeeded; immutable source blob/SHA matched; `py_compile=PASS`; CP47 self-tests=3/3 PASS; audit exit=0; runner exit=0.
+- CP32 input: 15,191,073 bytes, SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`.
+- CP37 SQLite: 998,715,392 bytes, SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`.
+- CP38 SQLite: 53,800,960 bytes, SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`.
+- CP37 and CP38 manifests, schema identities and all expected table counts passed. Both SQLite indexes were opened read-only with `PRAGMA query_only=ON`.
+- Report: `archive/reports/probes/SilverPalace_FField_Offline_Reconciliation_CP47_20261221_143050_66165.txt`; 191,765 bytes; SHA-256 `3bcf62110781da6126146c7d53163d9578610a7874fbd6cf57ccb7d9f2bcc73a`; Git blob `a3ebfe1ad571913cedc3e52dce50e6fff5e09eed`.
+- Terminal log: `archive/reports/probes/SilverPalace_FField_Offline_Reconciliation_CP47_Terminal_20261221_143050_66165.txt`; 196,155 bytes; Git blob `b7cb02e53cd926684e373e0fa15ec69b4312273d`.
+- Runner reported both archive uploads successful and both byte readbacks PASS. The exact report and log Git blobs were independently fetched from main and matched the run receipt.
+- At the runner's preflight and both post-upload checks, root was exactly `archive/` + `j.txt`, `j.txt` blob was the then-expected `373cef88ca2876c342b2a778cafdeff4b2d68986`, and recursive tree was non-truncated.
+- **Subsequent repository state note:** a later separate main commit `1eddb08aa6812e05e0809e07667251241a4e75c1` titled `Update j.txt` changed the current `j.txt` blob to `764560bad2fc698e137162ce0f6295f567d1f178` (202,716 bytes). The user supplied the resulting `j.txt` link for this review. Do not rewrite or restore `j.txt` without an explicit request; preserve the current user-visible file as-is. The current root still contains only `archive/` and `j.txt`; recursive tree inspection remains `truncated=false` (431 entries).
+
+### Population-wide reconciliation
+
+- CP32 stream counts: 1 manifest, 40,639 sdk_type, 32,726 sdk_chain, 53 sdk_alias, 132,274 sdk_field; total 205,693.
+- CP32 → CP37: all 40,639 sdk_type rows and all 132,274 sdk_field rows matched. For every sdk_field, name, class, owner, Next, full source metadata and all five scalar candidate columns matched exactly.
+- CP37 relationships: 163,847 `PROPERTY_LINK_CANDIDATE`, 59,518 `REGISTRY_TYPE_REFERENCE`, and 10,784 `NESTED_FFIELD_CHILD`. Registry reference populations reconciled for Byte, Class, Delegate, Enum, Interface, LazyObject, MulticastInlineDelegate, MulticastSparseDelegate, Object, SoftClass, SoftObject, Struct and WeakObject property families. These remain neutral candidate references; no generic member names were promoted.
+- CP37 ↔ CP38 nested parent/slot/target relations: exactly 10,784 equal relations; symmetric difference = 0. CP38 unique nested FField population = 10,784. All 10,784 nested extensions were readable (`OK`), with Owner tag-0/parent identity inherited from the CP38 materialization gates.
+- Nested field-class histogram: Bool 96, Byte 139, Class 89, Delegate 3, Double 40, Enum 405, FieldPath 1, Float 407, Int64 107, Int8 5, Int 1,494, Interface 6, Name 677, Object 1,710, SoftClass 7, SoftObject 92, String 635, Struct 4,667, Text 9, UInt16 4, UInt32 91, UInt64 15, WeakObject 85.
+
+### Scalar candidate findings (still build-specific candidates)
+
+- `+0x30` values are consistent with the ElementSize hypothesis across primitive and special FFieldClass families: Bool/Byte/Int8 = 1; Int16/UInt16 = 2; Int/UInt32/Float = 4; Int64/UInt64/Double/Name/Object/WeakObject = 8; Array/String/Text/Delegate/Interface/Map/Set/SoftObject/SoftClass/FieldPath have their observed distinct aggregate sizes; StructProperty is variable and generally tracks target struct size. EnumProperty is mixed (1: 4,603; 2: 11; 4: 243; 8: 1); OptionalProperty is highly variable (35 rows). Do not promote the common offset semantics solely from the aggregate distribution; use the exceptions as targeted follow-up inputs.
+- `+0x34` and `+0x40` are zero for all 132,274 canonical CP32 FFields. They are also zero for all 10,784 materialized CP38 nested FFields. Their roles remain unknown; zero does not establish ArrayDim or padding.
+- `+0x38` remains a raw 64-bit candidate. CP47 prints class-specific value frequencies but assigns no CPF semantics.
+- `+0x44` remains an Offset_Internal candidate. The owner-size comparison produced 12,845 PASS, 1 FAIL, and 19,880 NO_SIZE owner rows. The NO_SIZE group has no candidate size in the type metadata and is not counted as a size-bound failure. The single failing type owner is PropertyCollector.
+
+### PropertyCollector exception retained intact
+
+- Owner `0x79136B9D0`, name `PropertyCollector`; 30 canonical fields retained and enumerated (none dropped).
+- All 30 exported field names are null/None; all 30 candidate Offset_Internal values are zero. ElementSize candidates vary (1–96); their maximum candidate end is 96.
+- Owner PropertiesSize candidate is 1, so it fails the candidate extent check (1 < 96). This is the sole FAIL in the 12,846 owner rows with a candidate size.
+- The 30 field addresses/classes/ElementSize/raw flags remain in the CP47 report. CP20 had also recorded owner raw +0x58 and +0x5C both equal to 1. The owner/category/layout explanation remains unresolved; do not normalize it into the ordinary UStruct bound or discard it.
+
+### StructProperty size relation
+
+- 30,440 StructProperty +0x70 registry references compared with target type PropertiesSize candidates.
+- 30,425 exact equality; 15 rows have field ElementSize greater than target PropertiesSize; there are no smaller-field cases in this comparison.
+- The 15 differences are seven `AnimBlueprintGeneratedMutableData` targets and eight `UserDefinedStruct` targets (listed individually in the report). Keep all 15 as explicit exceptions; trailing alignment or a size-field distinction is not yet proven.
+
+### BoolProperty payload clue
+
+- All 20,576 canonical BoolProperty rows have a non-null qword at +0x70 according to the raw candidate-pointer census, but this qword is not a CP37 registry reference and must not automatically be treated as a pointer.
+- CP38's 96 nested BoolProperty samples have identical bytes at extension +0x70..+0x73: `01 00 01 FF` (field-size/byte-offset/byte-mask/field-mask interpretations are only hypotheses; no names promoted).
+- This is the highest-value next narrow target: extract the raw +0x70 qword/byte components across all canonical BoolProperty rows, compare to the 96 nested Bool samples, and determine whether any variants or packing modes exist before choosing a targeted core read.
+
+### Current interpretation and next action
+
+CP47 has done its intended job: all three existing data layers reconcile exactly, and it has narrowed the next unknowns rather than validating FProperty layout. It did **not** close the PropertyCollector case, BoolProperty payload, +0x34/+0x40 meanings, full +0x38 flag semantics, the 15 StructProperty size differences, or the subclass-specific object/delegate/container/FieldPath payload semantics.
+
+Next step should be a bounded **CP48 offline payload audit**, not a new full core scan: (1) decode and tabulate raw +0x70..+0x77 components for the 20,576 canonical BoolProperties and compare with CP38's 96 Bool nested fields; (2) query PropertyCollector's sdk_type metadata (object class, source category, SuperStruct/Outer) and all 30 associated FField raw metadata/reference rows; (3) print full details of the 15 StructProperty target-size exceptions. Only after CP48 should we design the smallest read-only core probe needed to confirm any unresolved per-class layout. No IDA work during item 2.
+
+**Roadmap item 2 remains OPEN; `FPropertyLayoutValidated=NO`. CP47 status: OFFLINE_RECONCILIATION_COMPLETE. Do not advance to UFunction item 3.**
