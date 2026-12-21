@@ -3838,3 +3838,48 @@ Practical usage: enter only a command after sdk>; wait for the output and the ne
 Normalized Chat Receipt (not a byte-identical local Terminal log): [CP34 output pasted back into shell receipt](https://github.com/skirkzhdimenya-source/neznay/blob/main/archive/reports/probes/SilverPalace_SDK_Navigator_CP34_Output_Pasted_Back_Chat_Receipt_20261221_081230.txt); exact GitHub content readback verified after commit.
 
 The direct chain lookup remains PASS. This latest transcript does not show a quit command or shell exit. Existing overall CP34 interactive acceptance remains PASS for the representative commands observed across sessions. FPropertyLayoutValidated=NO remains. No core/live-memory access, game write or IDA mutation.
+
+
+## CP35 prepared — compare the embedded core executable UUID with the active IDA image
+
+### Why this is the next gate
+
+CP17–CP22 already performed the broad FProperty payload/link census and semantic relationship checks. CP23's broad static IDA displacement census was completed but its offset-window heuristic did not establish reliable FProperty object-base data flow. CP24–CP26 then anchored the IDA analysis in actual Reflection functions and confirmed field iteration and property-type registration. However, the CP26 report explicitly states that the IDA executable identity was not yet matched to the historical core snapshot.
+
+The core is the existing 11,733,532,672-byte snapshot associated by prior project evidence with internal game build 1.0.0.31. CP26 precisely identified the currently loaded IDA input as:
+- File size: 223,521,760 bytes.
+- SHA-256: `978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b`.
+- Mach-O LC_UUID: `149022EB-5FDB-350F-8818-F8AB7AE9DAA0`.
+- Bundle metadata: `com.elementagames.silverpalace.apple`, short version `1001.0.1`, bundle version `1`.
+
+The bundle strings alone do not prove the core/IDA executable match. The existing CP2 helper already locates the unique embedded ARM64 MH_EXECUTE header in the core and calculates its slide, but it does not parse `LC_UUID`. A focused identity probe is therefore the smallest evidence-producing next action before any further IDA offset promotion.
+
+### New probe source
+
+- Added `archive/source/tools/core_sdk_explorer/core_ida_image_identity_probe_cp35.py`.
+- Immutable source commit: `043d4e119cbec593cdcc364f3f7f654b9de87e8a`.
+- Git blob: `820f8d7ef37d8ac56dca14a0098546eceeca4633`.
+- Exact source readback from current `main` returned 9749 characters and contains the expected LC_UUID parser and identity status fields.
+- It imports the existing read-only `core_address_space_probe.py` and `fname_pool_candidate_layout_probe.py` helpers from the same directory; both are pinned to this source commit for the user run:
+  - CP1 CoreAddressSpace: blob `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`.
+  - CP2 embedded-main-image locator: blob `086d1aa34e598c32d32f2ca6c867bb40088f0c8b`.
+- Expected IDA UUID: `149022EB-5FDB-350F-8818-F8AB7AE9DAA0`; expected IDA executable SHA-256 is recorded as reference only. The core probe compares LC_UUID; it does not pretend to calculate an executable SHA-256 from the core's mapped image pages.
+
+### Probe behavior and acceptance
+
+- Uses only the existing `~/sp.multikey.core` through read-only `mmap.ACCESS_READ`.
+- Reuses CP2's already tested unique embedded main ARM64 MH_EXECUTE-header locator and computed slide; parses the load-command table and extracts exactly one `LC_UUID` (0x1B).
+- Reports the embedded image header VA, preferred text base, slide, segment index, UUID and exact UUID match/mismatch status.
+- Has five synthetic parser self-tests (single UUID, missing UUID, duplicate UUID, invalid command size and trailing command bytes).
+- Status values are explicit: `MATCH`, `MISMATCH`, `UNVERIFIED`, `AMBIGUOUS` or `FAILED`. A mismatch does not silently permit later offset promotion.
+- Does not create or modify a core, attach to the game, read live memory, write game memory, or change the IDA database.
+- Does not modify the CP1/CP2 sources or rerun prior FProperty scans.
+- Output: `/tmp/SilverPalace_Core_IDA_Image_Identity_CP35_<tag>.txt`.
+
+### Execution status and next action
+
+**Status: PREPARED_NOT_RUN.** The source is committed and readback-checked, but it has not yet been compiled or run on the user's Mac. Do not claim a core/IDA UUID match until a report from that run confirms it.
+
+Next user action: run the commit-pinned Terminal block that downloads CP1, CP2 and CP35 from immutable commit `043d4e119cbec593cdcc364f3f7f654b9de87e8a`, checks each Git blob, runs `py_compile` and the five CP35 self-tests, executes the read-only identity probe, then automatically archives its report and terminal log to `archive/reports/probes/` with Git blob equality, byte readback, root layout, unchanged `j.txt`, and `truncated=false` checks.
+
+If UUID matches, proceed to a narrow Reflection-rooted native-use trace for the remaining FProperty scalar/link semantics. If it mismatches, first locate/use the correct executable identity for this core; do not apply IDA offsets across builds. In either case keep `FPropertyLayoutValidated=NO` until all layout fields and relationships are independently confirmed.
