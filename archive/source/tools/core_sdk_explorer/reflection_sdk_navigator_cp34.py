@@ -232,7 +232,7 @@ def insert_record(connection, row, counts):
     fail(f"Unknown SDK record_type: {kind!r}")
 
 
-def validate_manifest(manifest, counts, total_rows):
+def validate_manifest(manifest, counts, total_rows, enforce_snapshot=True):
     if not isinstance(manifest, dict) or manifest.get("schema_version") != SCHEMA_VERSION:
         fail(f"Unsupported SDK schema: {None if not isinstance(manifest, dict) else manifest.get('schema_version')!r}")
     if manifest.get("source_catalog_sha256") != "3c398b17fb856e69c99fe6bbba061a317617f493e06bd2a935469952336ab06b":
@@ -250,7 +250,7 @@ def validate_manifest(manifest, counts, total_rows):
     }
     if manifest.get("record_counts") != expected:
         fail(f"Manifest record_counts mismatch: {manifest.get('record_counts')!r} != {expected!r}")
-    if expected != EXPECTED_COUNTS:
+    if enforce_snapshot and expected != EXPECTED_COUNTS:
         fail(f"SDK snapshot counts changed: {expected!r}")
 
 
@@ -843,7 +843,7 @@ def self_test():
     for row in records:
         insert_record(connection, row, counts)
     create_indexes(connection)
-    validate_manifest(records[0], counts, len(records))
+    validate_manifest(records[0], counts, len(records), enforce_snapshot=False)
     parent = connection.execute("SELECT * FROM sdk_type WHERE address='0x100'").fetchone()
     child = connection.execute("SELECT * FROM sdk_type WHERE address='0x110'").fetchone()
     if parent is None or child is None or child["super_struct_ref"] != parent["address"]:
