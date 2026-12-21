@@ -13,8 +13,8 @@ import urllib.request
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "923bebdf8b167c20a5d5d726a064bd9aa270f4b2"
-SOURCE_BLOB = "5c488a307c1ffb35b48884ac4eb1dfc816d1fd5f"
+SOURCE_COMMIT = "eb636c4373003525bc248a65016ef6b368c33283"
+SOURCE_BLOB = "5df2188efcfeea6bef1bf86aa36f1d09b7e47d45"
 SOURCE_URL = f"https://raw.githubusercontent.com/{REPO}/{SOURCE_COMMIT}/archive/source/tools/core_sdk_explorer/ffield_bool_mask_struct_extent_cp49.py"
 EXPECTED_J_BLOB = "764560bad2fc698e137162ce0f6295f567d1f178"
 TAG = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}"
