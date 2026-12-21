@@ -5379,3 +5379,22 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/4aed41
 The runner pins the immutable source Git blob, executes py_compile, self-tests and the offline audit, then archives the full report and terminal log with Git blob and byte-identical readback checks. It requires root exactly archive/ + j.txt, preserves current j.txt blob `764560bad2fc698e137162ce0f6295f567d1f178`, and requires recursive tree truncated=false.
 
 **Status: CP49 PREPARED_NOT_RUN. CP48 is the latest completed probe. `FPropertyLayoutValidated=NO`; item 2 remains OPEN. Do not advance to UFunction item 3.**
+
+
+## CP49 failed first run and descriptor-width correction (2026-12-21)
+
+The user supplied the first CP49 run output. Preserve it as a normalized chat receipt (not claimed byte-identical to the local terminal file):
+- User receipt: `archive/reports/probes/SilverPalace_FField_Bool_Mask_Struct_Extent_CP49_Chat_Receipt_20261221_145920_76211.txt`; Git blob `7d5f3d73328e70f4bd33301750c08283fcd19d72`; 4,117 bytes; readback exact against the submitted transcription.
+- Runner terminal log: `archive/reports/probes/SilverPalace_FField_Bool_Mask_Struct_Extent_CP49_Terminal_20261221_145920_76211.txt`; Git blob `1bbf5e5216bf864bc51680c69fc1c4c335284c75`; byte-readback PASS.
+- Run tag `20261221_145920_76211`; source blob and GitHub authentication passed; initial repository invariant check passed; py_compile PASS; 6/6 original self-tests PASS.
+- Audit exit=1 at `descriptor_valid(bytes(descriptor))`: the caller supplied a 4-byte tuple of descriptor components but the helper required len(data)==8. This is a CP49 code contract bug; it occurs before substantive audit output and is not evidence of invalid CP37/CP38 data.
+- No audit report was created. The terminal log itself was successfully uploaded/read back. Runner correctly reported `GITHUB_ARCHIVE_STATUS=FAILED` and `RUNNER_EXIT_STATUS=1`; repository root and j.txt checks remained PASS.
+
+### Corrected CP49 artifacts
+- Updated source: `archive/source/tools/core_sdk_explorer/ffield_bool_mask_struct_extent_cp49.py`; commit `eb636c4373003525bc248a65016ef6b368c33283`; blob `5df2188efcfeea6bef1bf86aa36f1d09b7e47d45`.
+- Updated runner pinned to that source: `archive/source/tools/core_sdk_explorer/ffield_bool_mask_struct_extent_cp49_runner.py`; commit `be0c8d75dc9a384e55b5ad25a2cc0b67396dd12a`; blob `405b286e09ca710d380f53e4bcc3a32a59554016`.
+- Fix: `descriptor_valid` now requires at least four bytes and interprets only the first four descriptor bytes. Added an explicit four-byte descriptor self-test; self-test count is now 7. Corrected source and runner were read back from main with exact content matches.
+- Updated guide: `archive/docs/SILVER_PALACE_SDK_FFIELD_BOOL_MASK_STRUCT_EXTENT_CP49.md`; commit `87bd0ce74f922f801997e35ba349d0660caddad2`; blob `eb0dfa7eb21c36bdb1065eec626992dade8001b1`. It documents the failed attempt and correction.
+- The corrected source was not run locally in this environment; the corrected runner will perform py_compile and seven self-tests on the user's Mac before the next audit. Do not claim CP49 passed until a real successful run.
+
+**Current status: CP49 CORRECTED_PREPARED_NOT_RUN. CP48 remains the latest completed probe. `FPropertyLayoutValidated=NO`; item 2 remains OPEN.**
