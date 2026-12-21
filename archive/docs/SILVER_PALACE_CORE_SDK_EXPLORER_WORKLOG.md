@@ -4693,7 +4693,7 @@ The user approved proceeding with the agreed population-wide CP41 stage. The CP4
 
 ### Inputs and scope
 
-- CP32 canonical SDK blob `8d90ba2217e911cb7416ca0c815a93bc12446e81`, 15,191,073 bytes, SHA-256 `a2b7526b53b03c497dd253e65c09ad53362883c933219f14fdc842308e39478`.
+- CP32 canonical SDK blob `8d90ba2217e911cb7416ca0c815a93bc12446e81`, 15,191,073 bytes, SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`.
 - CP39 UFunction survey blob `f0c7e3624f91a6c9765b9d6f9ce0908acbe33ce5`, 3,129,643 bytes, SHA-256 `bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987`.
 - CP41 checks all 23,141 UFunction rows, 23,088 canonical functions, 53 aliases, and 53,057 canonical direct child fields.
 - +0xB4 is reconciled with direct-child candidate bit 7; +0xB6 is compared against all-field partial extent, strict all-field extent, and bit-7-only extent; +0xB8 is reconciled with candidate bit 10 and no-field 0xFFFF cases; +0xB0 raw views/distributions and exact +0xD8 target groups are retained.
@@ -4728,3 +4728,60 @@ Correction utility:
 Local CP41 self-test passes 5/5. A full synthetic end-to-end pass also succeeds with 2 UFunction rows, one Function/LuaFunction alias, three direct fields and one D8 target group; synthetic B4/B6/B8 cases and output record counts all pass. This does not substitute for the actual 23,141-row CP41 Mac run.
 
 Next: reuse `/tmp/SilverPalace_CP41_20261221_120103/SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz` and the downloaded CP39 archive; fetch the correction utility at the pinned commit, patch/compile/self-test CP41, then execute the full population analysis. Keep the existing CP32/CP39 datasets unchanged. No core or IDA access is required.
+
+
+## CP41 actual macOS population reconciliation COMPLETE — 2026-12-21
+
+Run tag: `20261221_121733`. The user reran CP41 with the checksum-pin patch. Input fingerprints, corrected effective source SHA, syntax compilation, self-test (5/5), full analysis, archival and readbacks all passed. `CP41_STATUS=COMPLETE`; `PROBE_EXIT_STATUS=0`; `GITHUB_ARCHIVE_STATUS=VERIFIED`.
+
+### Exact outputs and provenance
+
+- CP32 input: 15,191,073 bytes; SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`; Git blob `8d90ba2217e911cb7416ca0c815a93bc12446e81`.
+- CP39 input: 3,129,643 bytes; SHA-256 `bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987`; Git blob `f0c7e3624f91a6c9765b9d6f9ce0908acbe33ce5`.
+- Effective patched CP41 source: 17,791 bytes; SHA-256 `d81d8be3757cb04ca1171d8e04e2666eca5541d52698e5489090db8bc3afb2c8`. Patch utility and self-test passed.
+- Sidecar: `archive/data/SilverPalace_SDK_UFunction_Population_Reconciliation_CP41_20261221_121733.jsonl.gz`; 2,488,111 bytes; SHA-256 `a2c8767c262e06d3dc77a81fe21ac66bcb4d2358037726312617bdcc2d17fcb1`; Git blob `56727eb2a42da8ea2f4eb83c94648271251286d3`; byte-readback VERIFIED.
+- Report: `archive/reports/probes/SilverPalace_SDK_UFunction_Population_Reconciliation_CP41_20261221_121733.txt`; 31,604 bytes; SHA-256 `eb0ad80804944c2b93fb21031382538d8c77d5ca8f658c1807b87e2bc51dc35e`; Git blob `acea566b2118a562230d3fdc02be55b07daf7a5a`; byte-readback VERIFIED.
+- Terminal log: `archive/reports/probes/SilverPalace_SDK_UFunction_Population_Reconciliation_CP41_Terminal_20261221_121733.txt`; Git blob `07e52b9407c9867f305d88aa7b0d83955dbf621a`; byte-readback VERIFIED.
+- Records: 1 manifest, 23,141 UFunction reconciliation rows (23,088 canonical + 53 aliases), 53,057 direct-child field rows, and 19,258 exact +0xD8 target groups (including the NULL group).
+
+### Population results
+
+**Header +0xB4 vs direct ChildProperties candidate bit 7**
+- `MATCH`: 19,675.
+- `MATCH_ZERO_FIELDS`: 3,208.
+- `MATCH_ZERO_BIT7`: 205.
+- These sum to all 23,088 canonical functions. The raw +0xB4 byte equals the number of direct child fields with the raw +0x38 candidate bit 7 in every canonical case.
+
+**Header +0xB6 vs property extent**
+- All-direct-field partial extent: 19,140 MATCH, 740 MISMATCH, 3,208 NO_VALID_EXTENT.
+- Strict all-direct-field extent: 19,140 MATCH, 740 MISMATCH, 3,208 EMPTY.
+- Candidate-bit-7-only extent: 19,675 MATCH, 3,413 NO_BIT7_FIELDS.
+- Thus +0xB6 equals the maximum end of candidate-bit-7 direct child fields in every case where such fields are present and their extent is comparable. The 740 all-field mismatches show that including every ChildProperties field is not equivalent to the candidate parameter-field extent. Do not assume that all direct child fields are function parameters.
+
+**Header +0xB8 vs candidate bit 10**
+- `MATCH_UNIQUE`: 9,882.
+- `NO_BIT10_FIELD_FFFF`: 13,201.
+- `NO_BIT10_FIELD_NON_SENTINEL`: 5.
+- `0xFFFF` is an unconfirmed no-return sentinel candidate, not a promoted semantic value. A unique candidate-bit-10 field's offset matches +0xB8 in all 9,882 such cases.
+
+**Header +0xD8 target population**
+- 23,136 non-null executable targets; 5 NULL rows.
+- 19,257 unique non-null target addresses / 19,258 groups including NULL.
+- Largest group: core VA `0x1018BFAE8`, IDA EA candidate `0x1013EFAE8`, 3,784 rows (3,756 canonical + 28 aliases): 3,044 Function, 32 LuaFunction, 666 DelegateFunction, 42 SparseDelegateFunction.
+- Next: core VA `0x1051D46BC` / IDA EA candidate `0x104D046BC`, 61 Function rows; then `0x1051D4168` / `0x104D04168`, 7 LuaFunction rows.
+- The five NULLs are the default objects of LuaFunction, Function, DelegateFunction, SparseDelegateFunction and LinkerPlaceholderFunction.
+- All target groups retain `dispatch_semantics=UNCLASSIFIED`. CP40 independently mapped all 23,136 non-null targets to exact loaded IDA function starts; the group distribution does not promote `UFunction::Func` or distinguish native thunk / exec thunk / Blueprint VM / shared dispatcher.
+
+Raw +0xB0 byte and little-endian U8/U16/U32/U64 distributions are preserved in the report and sidecar; no enum/flag meaning is assigned here.
+
+### Interpretation and limits
+
+CP41 materially strengthens three structural candidates: +0xB4 is a direct count of candidate-bit-7 child fields; +0xB6 is the extent of those fields; +0xB8 is the offset of the unique candidate-bit-10 return-like field, with 0xFFFF as a possible absent-return sentinel. These remain *candidate* semantics pending an independent code-use / layout proof. The 740 all-child extent mismatches must remain visible; do not coerce them into matches by dropping fields silently.
+
+No core read, IDA read or modification, process attachment, live-memory read, game write, CP32 rewrite or CP39 rewrite occurred during CP41. All promotion flags remain NO: UFunction member names, CPF bit names, NumParms, ParmsSize, ReturnValueOffset, UFunction::Func member name, native dispatch classification, and FProperty layout.
+
+### Next bounded step
+
+Do not return to one-function-at-a-time reconstruction. The population data now justifies one narrowly scoped static IDA trace of the dominant target `sub_1013EFAE8` at IDA EA `0x1013EFAE8`, with the goal of establishing receiver/call contract and whether it is a shared parameter/script dispatcher. Use only its exact function body, incoming code xrefs/callers, immediate callees and required type/field accesses. Do not repeat CP23's broad displacement scan, do not rename the candidate target or header fields, and do not classify the remaining 19,256 target groups based on address shape alone. Return to the structural FProperty/UFunction SDK model once the dispatch question is bounded.
+
+The CP41 guide is `archive/docs/SILVER_PALACE_SDK_UFUNCTION_POPULATION_RECONCILIATION_CP41.md`; Issue #1 has the matching run result and next step.
