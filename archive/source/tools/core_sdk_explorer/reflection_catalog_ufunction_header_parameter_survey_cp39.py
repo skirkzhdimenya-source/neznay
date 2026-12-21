@@ -890,6 +890,10 @@ def build(args):
                 f"UFunction direct ChildProperties field count changed: {total_direct_fields}")
         require(prefix_checks["MATCH"] + sum(read_failures.values()) == EXPECTED_UFUNCTION_TYPES,
                 "UFunction header scan accounting mismatch")
+        for relation, expected_count in EXPECTED_UFUNCTION_NEXT.items():
+            require(outer_next_counts[relation] == expected_count,
+                    f"UFunction +0x28 Outer-relation baseline changed for {relation}: "
+                    f"{outer_next_counts[relation]} != {expected_count}")
 
         u32_stats, u16_stats, u8_stats, qword_stats = candidate_header_summaries(function_records)
         numparm_byte_candidates = select_numparm_byte_candidates(function_records, u8_stats)
@@ -968,6 +972,8 @@ def build(args):
             f"UFUNCTION_PREFIX_MATCHES={prefix_checks['MATCH']}/{EXPECTED_UFUNCTION_TYPES}",
             f"UFUNCTION_SUPERSTRUCT_CHILDPROPERTIES_CHECKS={dict(prefix_checks)!r}",
             f"UFUNCTION_NEXT_PLUS_0x28_OUTER_RELATIONS={dict(outer_next_counts)!r}",
+            f"UFUNCTION_NEXT_PLUS_0x28_BASELINE_EXPECTED={EXPECTED_UFUNCTION_NEXT!r}",
+            "UFUNCTION_NEXT_PLUS_0x28_BASELINE_RECONCILIATION=PASS",
             "",
             "UFUNCTION +0xE0 RAW U32 CANDIDATE WINDOWS",
         ]
