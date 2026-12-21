@@ -255,7 +255,7 @@ def audit_property_collector(db):
         "all_names_none": unnamed,
         "all_offset_internal_zero": zero_offsets,
         "typed_reference_counts": ref_counts,
-        "empty_native_uscriptstruct_marker_matches": True,
+        "matches_upstream_empty_uscriptstruct_fingerprint": True,
     }
 
 
@@ -299,6 +299,10 @@ def audit(cp49_report_path, cp37_db_path, output_path, tag):
             child_extent = verify_target_children(db, target)
             size_match = properties_size == expected_properties_size
             raw_size_match = raw_properties_size == properties_size
+            name_match = row["name"] == target.get("name")
+            object_class_match = row["object_class"] == target.get("object_class")
+            source_category_match = row["source_category"] == target.get("source_category")
+            super_struct_match = row["super_struct_ref"] == target.get("super_struct_ref")
             ref_count_match = len(refs) == expected_ref_count
             ref_hist_match = dict(actual_hist) == expected_hist
             alignment_valid = power_of_two(alignment)
@@ -307,6 +311,10 @@ def audit(cp49_report_path, cp37_db_path, output_path, tag):
                 alignment_valid,
                 size_match,
                 raw_size_match,
+                name_match,
+                object_class_match,
+                source_category_match,
+                super_struct_match,
                 ref_count_match,
                 ref_hist_match,
                 all(as_int(k, "ElementSize histogram key") == expected_structure_size for k in actual_hist),
@@ -318,7 +326,9 @@ def audit(cp49_report_path, cp37_db_path, output_path, tag):
             failed = [
                 label for label, passed in zip(
                     ("alignment_power_of_two", "properties_size_matches_cp49",
-                     "raw_plus_0x58_matches_properties_size", "reference_count_matches_cp49",
+                     "raw_plus_0x58_matches_properties_size", "target_name_matches_cp49",
+                     "target_object_class_matches_cp49", "target_source_category_matches_cp49",
+                     "target_super_struct_matches_cp49", "reference_count_matches_cp49",
                      "reference_element_size_histogram_matches_cp49",
                      "all_referring_element_sizes_equal_aligned_structure_size"),
                     formula_checks
@@ -346,6 +356,10 @@ def audit(cp49_report_path, cp37_db_path, output_path, tag):
                     "alignment_power_of_two": alignment_valid,
                     "properties_size_matches_cp49": size_match,
                     "raw_plus_0x58_matches_properties_size": raw_size_match,
+                    "target_name_matches_cp49": name_match,
+                    "target_object_class_matches_cp49": object_class_match,
+                    "target_source_category_matches_cp49": source_category_match,
+                    "target_super_struct_matches_cp49": super_struct_match,
                     "reference_count_matches_cp49": ref_count_match,
                     "reference_element_size_histogram_matches_cp49": ref_hist_match,
                     "all_referring_element_sizes_equal_aligned_structure_size":
@@ -397,17 +411,17 @@ def audit(cp49_report_path, cp37_db_path, output_path, tag):
             "",
             "PROPERTYCOLLECTOR_AUDIT",
             "PROPERTYCOLLECTOR_ROW_JSON=" + json.dumps(pc, ensure_ascii=False, sort_keys=True, separators=(",", ":")),
-            "PROPERTYCOLLECTOR_STRUCTURAL_INTERPRETATION=EMPTY_NOEXPORT_USCRIPTSTRUCT_USED_AS_SYNTHETIC_FPROPERTY_OWNER",
+            "PROPERTYCOLLECTOR_STRUCTURAL_INTERPRETATION=UPSTREAM_UNLUA_PATTERN_MATCHES_EMPTY_NOEXPORT_USCRIPTSTRUCT_USED_AS_SYNTHETIC_FPROPERTY_OWNER",
             "PROPERTYCOLLECTOR_UPSTREAM_UNLUA_HEADER_COMMIT=" + UNLUA_COMMIT,
             "PROPERTYCOLLECTOR_UPSTREAM_UNLUA_HEADER_BLOB=" + UNLUA_HEADER_BLOB,
             "PROPERTYCOLLECTOR_UPSTREAM_UNLUA_REGISTRY_BLOB=" + UNLUA_REGISTRY_BLOB,
             "PROPERTYCOLLECTOR_UPSTREAM_SOURCE_VERSION_MATCH=NOT_ESTABLISHED",
-            "PROPERTYCOLLECTOR_BOUNDS_EXCEPTION=EXPLAINED_BY_SYNTHETIC_TRANSIENT_PROPERTIES_NOT_IN_EMPTY_STRUCT_STORAGE",
+            "PROPERTYCOLLECTOR_BOUNDS_EXCEPTION=STRONGLY_EXPLAINED_BY_SYNTHETIC_TRANSIENT_PROPERTIES_NOT_IN_EMPTY_STRUCT_STORAGE; EXACT_SHIPPED_UNLUA_COMMIT_UNVERIFIED",
             "",
             "ALIGNMENT_INTERPRETATION=+0x5C_IS_A_MINALIGNMENT_CANDIDATE",
             "STRUCTURE_SIZE_FORMULA=Align(PropertiesSize,MinAlignment)",
             f"CP56_CONSISTENCY_STATUS={'PASS' if all_pass else 'FAIL'}",
-            f"CP56_STATUS={'PROPERTYCOLLECTOR_AND_STRUCT_ALIGNMENT_EXPLAINED' if all_pass else 'PROPERTYCOLLECTOR_OR_ALIGNMENT_AUDIT_INCOMPLETE'}",
+            f"CP56_STATUS={'PROPERTYCOLLECTOR_AND_STRUCT_ALIGNMENT_RECONCILED' if all_pass else 'PROPERTYCOLLECTOR_OR_ALIGNMENT_AUDIT_INCOMPLETE'}",
             "CORE_READS=0",
             "CORE_ACCESS=NO",
             "NEW_CORE_CAPTURE=NO",
@@ -421,7 +435,7 @@ def audit(cp49_report_path, cp37_db_path, output_path, tag):
         ])
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        print(f"CP56_STATUS={'PROPERTYCOLLECTOR_AND_STRUCT_ALIGNMENT_EXPLAINED' if all_pass else 'PROPERTYCOLLECTOR_OR_ALIGNMENT_AUDIT_INCOMPLETE'}")
+        print(f"CP56_STATUS={'PROPERTYCOLLECTOR_AND_STRUCT_ALIGNMENT_RECONCILED' if all_pass else 'PROPERTYCOLLECTOR_OR_ALIGNMENT_AUDIT_INCOMPLETE'}")
         print(f"CP56_CONSISTENCY_STATUS={'PASS' if all_pass else 'FAIL'}")
         print(f"CP56_UNIQUE_STRUCT_TARGETS={len(records)}")
         print(f"CP56_STRUCTPROPERTY_REFERENCES={reference_rows_total}")
