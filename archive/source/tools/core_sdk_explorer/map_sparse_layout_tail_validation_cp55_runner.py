@@ -12,10 +12,10 @@ import traceback
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "c1c1af8f5841e416e6957342ef2abdb699bf43fe"
+SOURCE_COMMIT = "1c9f4b18fd8e45cc3928fbdcb2376419e4df77ea"
 SOURCE_DIR = "archive/source/tools/core_sdk_explorer"
 SOURCE_FILE = "map_sparse_layout_tail_validation_cp55.py"
-SOURCE_BLOB = "a759212973ce1d3319d321fe59798f5c382a82ce"
+SOURCE_BLOB = "2f9ae427fa92efdada17b89afa20d1a782465c84"
 HELPER_COMMIT = "042a1095a7868a31bf49ca9e11f3f27646203dfc"
 HELPER_FILE = "core_address_space_probe.py"
 HELPER_BLOB = "f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147"
