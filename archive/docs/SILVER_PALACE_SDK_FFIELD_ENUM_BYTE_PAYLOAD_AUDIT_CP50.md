@@ -1,6 +1,6 @@
 # Silver Palace FField EnumProperty / ByteProperty Payload Audit — CP50
 
-# Current runnable revision — supersedes older commands below
+## Current runnable revision — supersedes older commands below
 
 Use only this immutable runner; all earlier CP50 commands and hashes in the historical notes are superseded.
 
@@ -22,11 +22,11 @@ CP50 is a bounded offline audit inside roadmap item 2 — FField/FProperty. It f
 ## Immutable source and runner
 
 - Audit source: \`archive/source/tools/core_sdk_explorer/ffield_enum_byte_payload_audit_cp50.py\`
-- Source commit: \`d2c17cb8c04d684aebdd25d15b03e3d9e8d7137e\`
-- Source blob: \`fb5a6b7e5bf207947cb9b913dc3dd966a18a5e92\`
+- Source commit: \`70225d86d0fe2876008348e0733e7e4fd1f7c974\`
+- Source blob: \`72cbbaa7009077c8657b34c3cfa344f6e69a4fdb\`
 - One-command runner: \`archive/source/tools/core_sdk_explorer/ffield_enum_byte_payload_audit_cp50_runner.py\`
-- Runner commit: \`981595c14e2df7f8547514f13b4a03231fe39be4\`
-- Runner blob: \`6fd030a41c776dc7fe2cc406911c3afc0fd4e618\`
+- Runner commit: \`e9ac0e6aacfbdca6ab060a7237fbfd9b6f1d0310\`
+- Runner blob: \`9e5ae49256d0e411029d1bb80687a52b543b3614\`
 
 ## Scope
 
@@ -50,10 +50,10 @@ The source verifies schema manifests, record counts, and SQLite integrity before
 Paste this one line into macOS Terminal:
 
 \`\`\`bash
-curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/981595c14e2df7f8547514f13b4a03231fe39be4/archive/source/tools/core_sdk_explorer/ffield_enum_byte_payload_audit_cp50_runner.py -o /tmp/sp_cp50_runner.py && python3 /tmp/sp_cp50_runner.py
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/e9ac0e6aacfbdca6ab060a7237fbfd9b6f1d0310/archive/source/tools/core_sdk_explorer/ffield_enum_byte_payload_audit_cp50_runner.py -o /tmp/sp_cp50_runner.py && python3 /tmp/sp_cp50_runner.py
 \`\`\`
 
-The runner pins the immutable source commit/blob, runs \`py_compile\`, eight self-tests, and the audit. It then archives the full report and terminal log to \`archive/reports/probes/\`, checks Git blob identities and byte readbacks, and verifies that the repository root remains exactly \`archive/\` and \`j.txt\`, the current \`j.txt\` blob remains unchanged, and the recursive tree is not truncated.
+The runner pins the immutable source commit/blob, runs \`py_compile\`, 12 self-tests, and the audit. It then archives the full report and terminal log to \`archive/reports/probes/\`, checks Git blob identities and byte readbacks, and verifies that the repository root remains exactly \`archive/\` and \`j.txt\`, the current \`j.txt\` blob remains unchanged, and the recursive tree is not truncated.
 
 ## Expected interpretation
 
