@@ -216,11 +216,12 @@ def validate_records(records, enforce_snapshot=True):
     require(counts["sdk_alias"] == len(aliases), "Alias record count mismatch")
     require(counts["sdk_field"] == len(fields), "Field record count mismatch")
     require(not (set(types) & set(fields)), "Type and FField address sets overlap")
-    require(dict(category_counts) == {
-        key: value for key, value in EXPECTED_CATEGORIES.items()
-        if category_counts.get(key, 0) or enforce_snapshot
-    } if enforce_snapshot else sum(category_counts.values()) == len(types),
-        f"Type category counts mismatch: {dict(category_counts)!r}")
+    if enforce_snapshot:
+        require(dict(category_counts) == EXPECTED_CATEGORIES,
+                f"Snapshot type category distribution mismatch: {dict(category_counts)!r}")
+    else:
+        require(sum(category_counts.values()) == len(types),
+                "Synthetic type category accounting mismatch")
 
     if enforce_snapshot:
         for key, expected in EXPECTED_COUNTS.items():
@@ -682,17 +683,40 @@ def run():
     print("PROBE_EXIT_STATUS=0")
 
 
+def write_failure_report(error, input_path, exit_status):
+    tag = datetime.now().astimezone().strftime("%Y%m%d_%H%M%S")
+    report_path = Path(f"/tmp/SilverPalace_CP33_SDK_Semantic_Integrity_Failure_{tag}.txt")
+    require(not report_path.exists(), f"Refusing to overwrite failure report: {report_path}")
+    report = [
+        "SILVER PALACE CP33 — CANONICAL SDK SEMANTIC INTEGRITY VALIDATION",
+        "=================================================================",
+        "Read-only validation of the archived CP32 gzip. No core read, process attach, live-memory read, game write or IDA mutation.",
+        f"INPUT_PATH={input_path}",
+        f"VALIDATION_ERROR={type(error).__name__}: {error}",
+        "FPropertyLayoutValidated=NO",
+        "AUDIT_STATUS=REVIEW_REQUIRED" if exit_status == 2 else "AUDIT_STATUS=ERROR",
+        f"PROBE_EXIT_STATUS={exit_status}",
+    ]
+    report_path.write_text("\\n".join(report) + "\\n", encoding="utf-8")
+    print("\\n".join(report))
+    print(f"REPORT_PATH={report_path}")
+    print(f"REPORT_BYTES={report_path.stat().st_size}")
+    print(f"REPORT_SHA256={sha256_file(report_path)}")
+    print(f"PROBE_EXIT_STATUS={exit_status}")
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "--self-test":
         self_test()
     else:
+        input_path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_INPUT
         try:
             run()
         except AuditError as error:
             print(f"CP33_AUDIT_ERROR={error}", file=sys.stderr)
-            print("PROBE_EXIT_STATUS=2")
+            write_failure_report(error, input_path, 2)
             raise SystemExit(2)
         except Exception as error:
             print(f"CP33_ERROR={type(error).__name__}: {error}", file=sys.stderr)
-            print("PROBE_EXIT_STATUS=1")
-            raise
+            write_failure_report(error, input_path, 1)
+            raise SystemExit(1)
