@@ -12,9 +12,9 @@ import traceback
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "b5bc344dded3d429d8bf7d858f7537e203d2fb30"
+SOURCE_COMMIT = "cafea866d3bc39cef795ec4a24ea9811cb425faf"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57.py"
-SOURCE_BLOB = "f4b9df1ec72f81b9651792ba495caae7ff37e2c9"
+SOURCE_BLOB = "9c5f639dfd55e699c09b6df683a88e61705a8e4a"
 DEPENDENCY_COMMIT = "042a1095a7868a31bf49ca9e11f3f27646203dfc"
 DEPENDENCIES = [
     ("core_address_space_probe.py", "f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147"),
