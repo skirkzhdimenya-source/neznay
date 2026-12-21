@@ -1,0 +1,65 @@
+Last login: Mon Dec 21 09:32:59 on ttys000
+
+denisrazuvaev@MacBook-Pro ~ % >....                                             
+
+print(f"REMOTE_BYTES={len(remote)}")
+
+print(f"LOCAL_GIT_BLOB={local_blob}")
+
+print(f"REMOTE_GIT_BLOB={remote_blob}")
+
+print(f"LOCAL_SHA256={local_sha}")
+
+print(f"REMOTE_SHA256={remote_sha}")
+
+print(f"BYTE_FOR_BYTE_EQUAL={local == remote}")
+
+assert len(local) == int(expected_bytes)
+
+assert len(remote) == int(expected_bytes)
+
+assert local_blob == expected_blob
+
+assert remote_blob == expected_blob
+
+assert local_sha == expected_sha
+
+assert remote_sha == expected_sha
+
+assert local == remote
+
+print("CP37_BINARY_ARCHIVE_READBACK=PASS")
+
+PY
+
+gzip -t "$LOCAL"
+
+printf 'GZIP_INTEGRITY=PASS\n'
+
+rm -f "$READBACK"
+
+BASH
+
+MAIN=222164dc4896c02fe85869b72f683d35f1c1aa10
+
+REMOTE_TREE_ENTRY=e7e17c7bd1305088c8163a5c2f32d2f52035aed8 6157162
+
+LOCAL_BYTES=6157162
+
+REMOTE_BYTES=6157162
+
+LOCAL_GIT_BLOB=e7e17c7bd1305088c8163a5c2f32d2f52035aed8
+
+REMOTE_GIT_BLOB=e7e17c7bd1305088c8163a5c2f32d2f52035aed8
+
+LOCAL_SHA256=9b078f0c0a47219d079cbbeb06cfbbb248d43e216acbae96e6b964adad2bd673
+
+REMOTE_SHA256=9b078f0c0a47219d079cbbeb06cfbbb248d43e216acbae96e6b964adad2bd673
+
+BYTE_FOR_BYTE_EQUAL=True
+
+CP37_BINARY_ARCHIVE_READBACK=PASS
+
+GZIP_INTEGRITY=PASS
+
+denisrazuvaev@MacBook-Pro ~ %
