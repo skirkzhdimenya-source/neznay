@@ -5082,3 +5082,73 @@ The CP44 summary had said 33 owners; that count was incorrect. Use 34. All 58 ro
 
 Run CP46 with the existing CP37 SQLite database. If all 58 relationships are independently established and all repeated graph/CDO gates pass, mark roadmap item 1 complete. Otherwise keep only the exact unresolved records open and make the smallest targeted follow-up. **Do not begin roadmap item 2 before CP46 outcome.**
 
+
+## CP46 actual user result — Reflection relationships closed (2026-12-21 13:19 UTC)
+
+### Execution identity and archival
+
+- User ran final immutable CP46 source commit 857c14fc40bf99c749820400044f1af83e980d09, Git blob c4933c850e85123b53c61cd085e17662d0716b9c.
+- All four source hashes verified; py_compile=PASS; CP46 self-test and both functional-graph cycle tests PASS; read-only source gates PASS.
+- Existing core: 11,733,532,672 bytes, slide 0x4D0000; Registry 375,561 objects; CP32 15,191,073 bytes, SHA-256 a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478; canonical UClass rows 8,542.
+- Existing CP37 SQLite DB verified read-only by exact identity: 998,715,392 bytes; SHA-256 20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0; 40,639 sdk_type / 132,274 sdk_field / 234,149 sdk_property_ref rows; quick_check=ok.
+- Report: archive/reports/probes/SilverPalace_Reflection_Relationship_Exceptions_CP46_20261221_131902_39589.txt; Git blob 05c670028625b920f90fa0200966f15ecfb20c6f; local report size 60,785 bytes; SHA-256 075faac446e3fdbe88bed4da7ad19cfc0428e4d6006e5c46606ec1082cb1ce8c.
+- Sealed terminal log: archive/reports/probes/SilverPalace_Reflection_Relationship_Exceptions_CP46_Terminal_20261221_131902_39589.txt; Git blob d4e2f4d0306212ad0ff51597fcd382109d297f4a; terminal SHA-256 c7c6311e261fc2e924d8c464f5fedcd949811e99ddf060bdc293878df8f70b88.
+- Both files were fetched from current main; their Git blob IDs match the user's local blob checks. The user's Terminal wrapper reports both byte readbacks VERIFIED and GITHUB_ARCHIVE_STATUS=SUCCESS.
+- Post-archive repository: root exactly archive/ and j.txt; j.txt unchanged at blob 373cef88ca2876c342b2a778cafdeff4b2d68986; recursive tree truncated=false, 426 entries.
+- Compile/self-tests/probe exit statuses all 0. Read statistics: 61,060 requests / 61,060 successes / 0 failures; 4,258,116 bytes returned. Core was read-only; no new capture, process attachment, live-memory read, game write or IDA read/change.
+
+### CP46 resolved all remaining item-1 exceptions
+
+Generated AnimBlueprint structs — 58/58 direct relationships validated.
+
+- Exact population: 58 targets / 34 owning AnimBlueprintGeneratedClass UClasses / 34 AnimBlueprintGeneratedConstantData / 24 AnimBlueprintGeneratedMutableData.
+- Every one of the 58 target objects matches an exact CP32 canonical type row (ScriptStruct / USCRIPTSTRUCT) and has Outer equal to its own canonical generated UClass.
+- ConstantData: all 34 owner objects contain the corresponding target exactly once at the same aligned qword offset +0x120; the slot was discovered from the 34 owners, not preselected. Across all 8,542 canonical UClasses the slot produced exactly 34 matches and 0 wrong-owner matches.
+- MutableData: all 24 targets have exactly one CP37-exported same-owner StructProperty registry reference at property slot +0x70, with exact target name/class/owner metadata. The 24 source FField addresses are unique.
+- GENERATED_STRUCT_TARGETS=58; GENERATED_STRUCT_OWNING_CLASSES=34; GENERATED_CONSTANT_DATA_CLASS_POINTER_MATCHES=34; GENERATED_MUTABLE_DATA_PROPERTY_MATCHES=24; GENERATED_MUTABLE_DATA_SOURCE_FIELDS_UNIQUE=1; GENERATED_STRUCT_UNRESOLVED=0; GENERATED_STRUCT_ALL_OUTER_RECIPROCAL=1; GENERATED_STRUCT_RELATIONSHIP_CLOSURE=1.
+- ConstantData's +0x120 field is recorded as a build-specific owner qword relation candidate. Do not promote the C++ member name solely from this scan/correlation; no FProperty member names or CPF bits are inferred here.
+
+CDO exceptions — 7/7 reverse relationships validated.
+
+- The seven NULL-CDO UClass objects are each themselves the unique ClassDefaultObject target of a matching canonical owner: Class, AnimBlueprintGeneratedClass, BlueprintGeneratedClass, WidgetBlueprintGeneratedClass, MVVMInstancedViewModelGeneratedClass, RigVMBlueprintGeneratedClass, and ControlRigBlueprintGeneratedClass.
+- For all seven, inbound owner count is one; target ClassPrivate, exact Default__<owner> name, Outer equality and Package checks pass.
+- CDO_NULL_REVERSE_VALID_TARGETS=7; CDO_NULL_REVERSE_UNMATCHED=0.
+
+All Reflection relationship graph gates remain clean.
+
+- Canonical UClass headers: 8,542/8,542; no header errors; UClass SuperStruct cycles/unresolved = 0/0.
+- UField-derived population: 43,939/43,939 headers read; 20,224 UField::Next +0x28 edges; 23,715 NULL terminals; 0 cycles; 0 multiple in-degree targets; 0 invalid/unresolved targets.
+- UClass.Children +0x48: 2,255 populated chains / 6,287 NULL heads; 22,422 distinct chain members; all populated chains terminate at NULL; 0 cycles, invalid heads, unreadable links, shared members or chain errors.
+- The 11 different-Outer edges are exactly the same 11 LuaOverridesClass wrappers: set equality 1; valid named wrapper count 11; unknown mismatch count 0.
+- The 58 generated ScriptStructs remain absent from direct UClass.Children membership by design, but their separate, exact class/property reference paths are now proven as above. They are no longer unresolved exceptions.
+- ClassWithin candidate +0xE0: 8,542/8,542 values resolve to canonical UClass targets.
+
+### Roadmap status
+
+Roadmap item 1 — Reflection relationships: COMPLETE. Its required SuperStruct, Children, Next, ClassDefaultObject, Outer/Owner, root/termination and cycle checks are now supported by user-run reports. All previously recorded exceptions are either directly resolved or identified as explicit relation variants; none is silently omitted.
+
+Roadmap item 2 — FField/FProperty: NOW CURRENT. Do not jump to UFunction item 3 even though CP39–CP42 UFunction survey/trace artifacts already exist in the repository. Those later-stage findings may be retained, but item 3 is not the active workstream until item 2 is complete.
+
+### Item-2 evidence already completed — do not repeat it
+
+- CP15/CP16 validated the captured build's common FField header, tagged Owner model, FName/FFieldClass identities and canonical ChildProperties/Next chains. Existing conclusions are scoped to this core.
+- CP18 traversed all 132,274 canonical FFields and 32,726 canonical chains with zero read failures. It provides the full FFieldClass population and a 0x60-byte raw extension census. +0x30 is a strong ElementSize candidate; +0x34 and +0x40 were zero for all 132,274 nodes; +0x38 remains raw flags candidate; +0x44 is a strong Offset_Internal candidate. No ArrayDim or CPF bit names were proven.
+- CP19 audited all non-null candidate link graphs at +0x48/+0x50/+0x58/+0x60: all targets are known ChildProperties FFields with Owner tag 1; zero cycles in each graph. It validated all nested Array/Map/Set/Optional candidate FField owners/names, classified all registered Struct/Object/Class/Enum/Delegate targets including InterfaceProperty, and compared candidate size values. The one special owner-size exception is PropertyCollector (/Script/UnLua), 30 unnamed fields at zero offsets, raw owner +0x58/+0x5C both 1.
+- CP20 confirmed all cross-owner targets in the four candidate link graphs are owned by a true SuperStruct ancestor; all 32,726 owner SuperStruct paths terminate at ROOT; no link graph cycles. Owner +0x58 fits the max candidate Offset_Internal + ElementSize in 32,725/32,726 owners; the only failure is PropertyCollector. Owner +0x5C is not the general size slot.
+- CP21 measured candidate link ordering/type transitions and owner-held heads; it did not authorize generic property-link member names.
+- CP22 found repeated owner-qword to link-slot coverage patterns (+0x70→+0x48, +0x78→+0x50, +0x80→+0x58, +0x88→+0x60) with complete source coverage in their non-empty populations, but explicitly left member names as candidates because owner allocation extents/slot identity were not fully established.
+- CP37 produced 234,149 typed property-reference rows from CP32: 163,847 PROPERTY_LINK_CANDIDATE, 59,518 REGISTRY_TYPE_REFERENCE, 10,784 NESTED_FFIELD_CHILD; all four property-link graphs are acyclic, owner lineage and registry target classes validate. Its sidecar and SQLite DB are already archived/readback-verified.
+- CP38 materialized all 10,784 nested child FFields and 10,784 parent/slot relationships, with 0 Owner/name/extension read failures and SQLite integrity ok. Its data sidecar, report and terminal log are archived. No further nested-child pointers were found inside those 10,784 nodes.
+- CP17's payload sample, CP36's earlier narrow IDA trace and CP39–CP42 later UFunction results remain historical supporting artefacts only. Do not launch new IDA work during item 2; full SDK↔IDA association remains item 6.
+
+### Item-2 open questions and next focused work
+
+FPropertyLayoutValidated=NO remains mandatory. Item 2 is not complete. Outstanding items are:
+
+1. Establish build-specific meanings and widths for the scalar slots, especially +0x30, +0x34, +0x38, +0x40, +0x44. Do not call +0x34 ArrayDim or +0x38 PropertyFlags until evidence supports it; all-zero values at +0x34/+0x40 need explicit explanation, not a guessed name.
+2. Close the PropertyCollector exception without folding it into ordinary UStruct bounds or dropping its 30 rows.
+3. Validate BoolProperty-specific payload and field mask/byte-offset semantics; Enum/Byte underlying storage and enum references; Object/Class/Interface/Weak/Soft/Lazy metadata; StructProperty target and element-size relationships; Array/Map/Set/Optional nested identities; delegate and field-path variants. Use CP32/CP37/CP38 data already on main before any additional core read.
+4. Decide whether the four +0x48/+0x50/+0x58/+0x60 link relations and owner +0x70/+0x78/+0x80/+0x88 heads can be assigned exact build-specific semantics. Existing graph/order/coverage data are candidate evidence only. No generic Unreal member names by analogy.
+
+Next concrete step (CP47, planned, not yet sourced or run): a narrowly scoped offline audit over the existing CP32 + CP38 field datasets and CP37 property-reference DB, joined against the already validated registry/core only where required. It should first produce a reconciled per-FFieldClass matrix for the scalar slots and subclass reference/payload slots, isolate the PropertyCollector records, identify exactly which Bool/Enum/Object/Struct/Array/Map/Set/delegate classes still lack payload interpretation, and produce a finite list of unresolved questions. It must not repeat the 132,274-field broad census, rename fields, assign CPF bits or pre-promote ArrayDim/PropertyFlags. Only after that coverage matrix is reviewed should a targeted read-only core probe be designed for the remaining field classes.
+
