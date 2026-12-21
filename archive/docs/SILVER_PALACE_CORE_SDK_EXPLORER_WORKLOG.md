@@ -3447,3 +3447,43 @@ Build a canonical normalized SDK data set from the corrected CP29 catalog, with 
 No core read, new capture, process attach, live-memory read, game-memory write or IDA mutation in CP32 preparation.
 
 Worklog updated after main `2aec2e2e20b866161046376081f508003ed38265`.
+
+
+## CP32 user run — canonical SDK export completed locally; SDK data archival partially failed (2026-12-21)
+
+### User-side execution result
+
+- User ran immutable CP32 source commit `2aec2e2e20b866161046376081f508003ed38265`, expected/actual source blob `8b59612f68bcbe5d3089fb320f93faf040cd6e12`; source verified.
+- `COMPILE_STATUS=0`; all seven CP32 synthetic self-tests passed; `SELF_TEST_EXIT_STATUS=0`; actual probe `PROBE_EXIT_STATUS=0`; `AUDIT_STATUS=COMPLETE`.
+- Input was only corrected CP29 gzip (15,676,358 bytes; SHA-256 `3c398b17fb856e69c99fe6bbba061a317617f493e06bd2a935469952336ab06b`); 172,913 rows = 40,639 reflected types + 132,274 FFields. No core read/capture, process attach, live-memory read, game write or IDA mutation.
+
+### Canonical SDK output — locally complete and reopened/read back
+
+- Local data path: `/tmp/SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz`.
+- Size: 15,191,073 bytes. SHA-256: `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`.
+- 205,693 JSONL records; reopened gzip record counts: `sdk_manifest=1`, `sdk_type=40,639`, `sdk_chain=32,726`, `sdk_alias=53`, `sdk_field=132,274`.
+- Type coverage 40,639/40,639; FField coverage 132,274/132,274.
+- ChildProperties: 32,779 source type chain references, 7,860 NULL heads, 32,726 canonical unique chains. 132,413 source membership occurrences reduced to 132,274 canonical field references; 139 duplicate memberships removed and explicitly represented via the 53 alias pairs; membership distribution 132,135 fields once and 139 fields twice.
+- CP31 Outer distribution retained: canonical Function Outer class `Class=50`, `WidgetBlueprintGeneratedClass=3`.
+- SuperStruct: 12,557 exported type edges + 28,082 NULL roots; category edges UCLASS→UCLASS 8,534, UFUNCTION→UFUNCTION 524, USCRIPTSTRUCT→USCRIPTSTRUCT 3,499; 0 cycles.
+- FField: all 132,274 Owner references resolve; 99,548 Next edges + 32,726 NULL terminals; 0 cycles.
+- Outer stubs: 40,639/40,639 source types have Outer stubs and addresses; 22,469 targets are also in the exported reflected-type set. Other Outer targets are external objects (e.g. Package/LuaOverridesClass); their source stub metadata is retained and these are not misreported as missing reflected types.
+- Final report: `archive/reports/probes/SilverPalace_CP32_Canonical_SDK_Export_20261221_071015.txt`; report SHA-256 `f5d3e2fbb825a397b9ed6f44090da3d69e31dee7e4295e7d5675541ae58475a9`; Git blob `4976706d694c639f123f2f02d5a77f69afbe8f21`; archive commit `affc5d62651dd709e090c4c12cbdd892b8c3d96c`; byte readback VERIFIED.
+- Sealed terminal log: `archive/reports/probes/SilverPalace_CP32_Canonical_SDK_Export_Terminal_20261221_071015.txt`; Git blob `25377f6c33fcff21671bb0edc66c466885c79edb`; archive commit `7efeab534619cb150b225f022abbd9f7b807e292`; byte readback VERIFIED.
+- User-pasted terminal result preserved as normalized Chat Receipt (not byte-identical local file): `archive/reports/probes/SilverPalace_CP32_Canonical_SDK_Export_Chat_Receipt_20261221_071015.txt`; Git blob `86298be755e595c0e22e223de4b9c94b48460550`; readback VERIFIED. It records the post-tee final wrapper output and the failed SDK upload response.
+
+### Archive status — PARTIAL, do not claim canonical dataset is in GitHub yet
+
+- The first SDK data PUT returned `gh: Bad credentials (HTTP 401)`; wrapper reported `SDK_UPLOAD_STATUS=FAILED` and `SDK_READBACK=NOT_RUN`. Therefore the 15,191,073-byte gzip exists on the user's Mac but has NOT been verified in GitHub and MUST NOT be claimed as archived.
+- Report upload and byte readback succeeded. Terminal log upload and byte readback succeeded. The final CLI session-status line said `GITHUB_AUTH_STATUS=VERIFIED`, but this did not prevent the earlier SDK PUT from failing; distinguish the individual artifact result from the final session-status check.
+- User wrapper reported `GITHUB_ARCHIVE_STATUS=PARTIAL`, which is the accurate status.
+- At the user's final check before the Chat_Receipt commit: root entries exactly `archive j.txt`; `j.txt` unchanged blob `373cef88ca2876c342b2a778cafdeff4b2d68986`; recursive tree 342 entries, `truncated=false`.
+- The Chat_Receipt has since been committed at `archive/reports/probes/SilverPalace_CP32_Canonical_SDK_Export_Chat_Receipt_20261221_071015.txt`, blob `86298be755e595c0e22e223de4b9c94b48460550`; exact GitHub content readback verified.
+
+### Required next action
+
+- Recover the authenticated GitHub write path and upload the already-generated local gzip only; do NOT rerun CP32 and do NOT regenerate/overwrite its output. Verify the local file size and SHA-256 against the values above before upload. Preferred fallback if the Contents API request keeps returning HTTP 401 is a shallow Git clone + normal git commit/push of the 15.2 MB gzip (using `gh auth setup-git`), then remote blob and byte readback. Commit it under `archive/data/SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz`.
+- After the SDK data has Git blob equality and byte readback, verify root layout, unchanged `j.txt`, recursive `truncated=false`, and update this worklog + Issue #1 with the final archive commit/blob.
+- Canonical SDK schema version: `silver-palace-core-sdk/1`. Next technical step after verified archive: inspect the canonical JSONL record-by-record for model semantics and generate a readable SDK index/API outline; only then plan a separate FProperty payload-layout investigation. `FPropertyLayoutValidated=NO` remains.
+
+Worklog updated after main `f8666144a5a6458e35f86035e4d7127d5fd691a4`.
