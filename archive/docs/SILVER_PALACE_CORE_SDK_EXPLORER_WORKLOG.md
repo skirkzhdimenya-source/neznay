@@ -3329,3 +3329,35 @@ Rerun the CP28 audit using only commit `f0f4b5662972b169ed85a11bc603b5fb6d41d7f3
 ### Next user action
 
 Download the immutable CP31 source from commit 4660faaaf03900a8a1a696fd2f469e2abe8753b2, verify blob fd830ffc44339a19b738d87ddb222e97cd2a6e36, run python3 -m py_compile, then --self-test, then the actual offline alias reconciliation on the already existing CP29 gzip. Automatically archive the report and sealed Terminal log under archive/reports/probes/, verifying both Git blobs and byte readbacks, root layout, unchanged j.txt, and recursive truncated=false. Do not repeat CP30 or access the core.
+
+
+## CP31 first user run — 53 aliases confirmed; original Outer equality gate was incorrect (2026-12-21)
+
+### Run and archived evidence
+
+- User ran the immutable first CP31 source from commit `4660faaaf03900a8a1a696fd2f469e2abe8753b2`, blob `fd830ffc44339a19b738d87ddb222e97cd2a6e36`.
+- Mac `py_compile` and all four original synthetic self-tests passed. The run read only the pinned corrected CP29 gzip (15,676,358 bytes; SHA-256 `3c398b17fb856e69c99fe6bbba061a317617f493e06bd2a935469952336ab06b`); 172,913 rows = 40,639 type rows + 132,274 FFields.
+- Graph facts: 132,413 ChildProperties field-address occurrences; 132,274 distinct addresses; 139 addresses have membership count 2; 53 shared heads, each referenced by exactly two sources; all 53 pairs are Function/LuaFunction with the same reflected name, same head and full chain, both NULL-terminated; all 139 duplicated fields are owned by the canonical Function; 0 duplicate fields outside recognized pairs; 0 non-alias Owner mismatches; 0 malformed chains.
+- The first script reported `PAIRS_WITH_SAME_OUTER=0`, `VALID_FUNCTION_LUAFUNCTION_PAIRS=0`, and `AUDIT_STATUS=REVIEW_REQUIRED`. This was a false rejection caused by an incorrect acceptance condition in the CP31 script, not by the ChildProperties/FField graph. The script required the Function and LuaFunction source objects to have the same immediate Outer.
+- The archived CP31 report is `archive/reports/probes/SilverPalace_CP31_Function_LuaFunction_Alias_Reconciliation_20261221_060503.txt`, Git blob `ae67a90fbbb09c235c89cfa71e9332a6bd93fddf`, 26,670 bytes, SHA-256 `ff97d59b2f46636c03caede5fc9fb29cbce5923bc166d81ddcf4f38bdaf44ce9`; report readback VERIFIED.
+- Sealed terminal log: `archive/reports/probes/SilverPalace_CP31_Function_LuaFunction_Alias_Reconciliation_Terminal_20261221_060502.txt`, Git blob `efa0ce5bb272ccacaa37922bffecad02627ed7ba`, 28,168 bytes, SHA-256 `fb7d3966145dd548c01b4818354f144eaa1385e6301df31f85a3fa864f8c6bff`; terminal readback VERIFIED.
+- Chat receipt: `archive/reports/probes/SilverPalace_CP31_Function_LuaFunction_Alias_Reconciliation_Chat_Receipt_20261221_060502.txt`, Git blob `64782c1455cc3888f517d34540f939e8e16de675`; normalized transcription, not a byte-identical terminal file; readback VERIFIED.
+- User archive verification for the first run: `GITHUB_ARCHIVE_STATUS=SUCCESS`; root exactly `archive/` and `j.txt`; unchanged `j.txt` blob `373cef88ca2876c342b2a778cafdeff4b2d68986`; complete recursive tree 334 entries, `truncated=false`.
+
+### Correct Outer semantics confirmed by historical CP16
+
+- Re-read the CP16 report from the same existing core snapshot: `archive/reports/probes/SilverPalace_FField_Owner_Head_Alias_Audit_20261220_123507.txt`, blob `51b7d65d3d9cbf4bd0f17e65e72d1ad7c5a53ca3`.
+- All 53 CP16 duplicate-head source pairs show the same reflected function name and the exact naming relation `LuaFunction.Outer.name == "LUA_OVERRIDES_" + Function.Outer.name` (53/53).
+- All 53 corresponding detailed Owner rows identify the LuaFunction Outer object's class as `LuaOverridesClass` (53/53). These are separate wrapper Outer objects, not equal pointers/objects to the canonical Function Outer.
+- Canonical Function Outer class distribution is `Class=50`, `WidgetBlueprintGeneratedClass=3`. Thus the distinct Outer values are expected project structure and explain every failed CP31 `same_outer` check.
+- This fits CP16's established behavior: LuaFunction reflection objects reuse the canonical normal Function's ChildProperties head/chain, and each shared FField's tagged Owner points to that normal Function. Do not call the 139 duplicated memberships corrupt or malformed.
+
+### Corrected CP31 script prepared; user run pending
+
+- Added `archive/source/tools/core_sdk_explorer/reflection_catalog_alias_reconciliation_cp31_corrected.py`.
+- Latest immutable source commit: `3542537b21251c16cdf2c725defafccc9e4661d4`; Git blob `9a7d68fef4c3cbbe477007e065f997429b9b4bc4`; 24,576 bytes / 501 lines. Exact GitHub readback verified.
+- Replaces the incorrect same-Outer test with the CP16-confirmed structural relation: distinct non-null Outer addresses; canonical Outer class in the observed `Class` / `WidgetBlueprintGeneratedClass` set; LuaFunction Outer class exactly `LuaOverridesClass`; alias Outer name exactly `LUA_OVERRIDES_<canonical Function Outer name>`. Also verifies canonical Outer class totals `Class=50` and `WidgetBlueprintGeneratedClass=3`.
+- Adds negative self-tests for the LuaOverrides Outer name and class. The corrected script is prepared/read back but has NOT yet been run on the user's Mac; compile, self-tests and actual catalog audit remain pending. Do not claim CP31 complete until its user-run report confirms all checks.
+- No core read, new capture, process attach, live-memory read, game write or IDA mutation in either CP31 offline audit. `FPropertyLayoutValidated=NO` remains.
+
+Current main before this worklog append: `974eb5e6ea76f6bd3d8891140ade22ba97f101d4`. No changes to the CP29 dataset or original CP31 report/terminal evidence.
