@@ -53,8 +53,8 @@ The CP37 and CP38 manifests, table counts and SQLite integrity are verified befo
   - Git blob `49d49a3dc221d96c4b2b3728cc01dc5267a8a8f5`
 - One-command runner:
   - `archive/source/tools/core_sdk_explorer/ffield_enumproperty_underlying_pointer_materialization_cp51_runner.py`
-  - commit `92a417d6497074dbcd8aee00d43f98e2fcd12ef9`
-  - Git blob `d094e77484b5887e2c1ca081483f8813b9b0f1b1`
+  - executed runner commit `92a417d6497074dbcd8aee00d43f98e2fcd12ef9`, blob `d094e77484b5887e2c1ca081483f8813b9b0f1b1`
+  - post-run finalization-label correction commit `911513a0869e9a62f4a4227a1577d4c7c071e136`, blob `1df87ca3fc6198af4509c0df46ecd61244755ef7` (not rerun; this revision only clarifies the receipt's pre-self-archive status)
 
 Pinned helper dependency commit: `042a1095a7868a31bf49ca9e11f3f27646203dfc`.
 
@@ -73,7 +73,7 @@ Pinned helper dependency commit: `042a1095a7868a31bf49ca9e11f3f27646203dfc`.
 Paste this single command into macOS Terminal:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/92a417d6497074dbcd8aee00d43f98e2fcd12ef9/archive/source/tools/core_sdk_explorer/ffield_enumproperty_underlying_pointer_materialization_cp51_runner.py -o /tmp/sp_cp51_runner.py && python3 /tmp/sp_cp51_runner.py
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/911513a0869e9a62f4a4227a1577d4c7c071e136/archive/source/tools/core_sdk_explorer/ffield_enumproperty_underlying_pointer_materialization_cp51_runner.py -o /tmp/sp_cp51_runner.py && python3 /tmp/sp_cp51_runner.py
 ```
 
 The runner:
