@@ -9,8 +9,8 @@ CP34 does not read the original core dump, attach to the game, inspect live memo
 ## Source
 
 - Script: `archive/source/tools/core_sdk_explorer/reflection_sdk_navigator_cp34.py`
-- Current implementation commit: `f9bd282a5ee761f234688ac25eb092a8485ba132`
-- Git blob: `b3208062c4f898389f4dceadf3be1f92ec8f7ef9`
+- Current implementation commit: `644ef9b0998fc5caeff0fe1ce37f225922a60e4b`
+- Git blob: `c5a12da11f95aff2e25107c5fd99141355a71a69`
 - Runtime: macOS Terminal, Python 3, standard library only (`sqlite3`, `gzip`, `hashlib`, etc.); no third-party packages.
 
 The script pins the exact CP32 gzip by byte size and SHA-256, verifies the manifest and snapshot row counts, then creates a local SQLite database. It refuses to overwrite an existing database or partial build. SQLite is checked with `PRAGMA integrity_check`. The shell opens the database with `mode=ro` and `PRAGMA query_only=ON`.
@@ -33,7 +33,7 @@ a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478
 
 ## Build
 
-Download the immutable script from its commit-pinned raw GitHub URL, run `python3 -m py_compile`, then `python3 SCRIPT --self-test`. The current release self-test target is 10 checks.
+Download the immutable script from its commit-pinned raw GitHub URL, run `python3 -m py_compile`, then `python3 SCRIPT --self-test`. The current release self-test target is 10 checks. The synthetic manifest check verifies its own declared counts without applying the full production snapshot count gate; the real CP32 build still enforces the exact 205,693-row snapshot.
 
 Build a local database at a new path:
 
@@ -42,6 +42,8 @@ python3 SCRIPT build --input /tmp/SilverPalace_SDK_Canonical_CP32_20261221_07101
 ```
 
 The output path must not already exist. The build prints the database path, byte size, SHA-256, record totals, SQLite integrity result, and a report path. The default CP32 input can be omitted from `--input` when it is at the pinned path.
+
+The first user run passed source identity and `py_compile` but exposed a synthetic-test manifest gate that incorrectly enforced production totals on a four-type fixture. This is corrected in the current source by making production snapshot enforcement explicit: enabled by default for the real build and disabled only for the synthetic self-test. The failed run report/log and normalized Chat Receipt are archived.
 
 ## Open interactive Navigator
 
