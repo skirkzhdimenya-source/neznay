@@ -267,7 +267,7 @@ def validate_records(records, enforce_snapshot=True):
         require(child_head == chain_ref, f"ChildProperties head differs from child_chain_ref on {row['address']}")
         require(isinstance(child.get("field_count"), int) and not isinstance(child.get("field_count"), bool),
                 f"Invalid ChildProperties field_count on {row['address']}")
-        stored_in_chain = metadata.get("childproperties_field_addresses_stored_in_sdk_chain")
+        stored_in_chain = metadata.get("child_properties_field_addresses_stored_in_sdk_chain")
         require(stored_in_chain is (chain_ref is not None),
                 f"ChildProperties storage marker mismatch on {row['address']}")
         if chain_ref is None:
@@ -506,20 +506,20 @@ def synthetic_fixture():
         "name": "OnActivate", "object_class": "Function", "source_category": "UFUNCTION",
         "row_status": "OK", "outer": canonical_outer, "super_struct": None,
         "child_properties": {"head": "0x500", "chain_status": "NULL_TERMINATED", "field_count": 2},
-        "childproperties_field_addresses_stored_in_sdk_chain": True,
+        "child_properties_field_addresses_stored_in_sdk_chain": True,
     }
     alias_meta = {
         "name": "OnActivate", "object_class": "LuaFunction", "source_category": "UFUNCTION",
         "row_status": "OK", "outer": alias_outer, "super_struct": None,
         "child_properties": {"head": "0x500", "chain_status": "NULL_TERMINATED", "field_count": 2},
-        "childproperties_field_addresses_stored_in_sdk_chain": True,
+        "child_properties_field_addresses_stored_in_sdk_chain": True,
     }
     struct_meta = {
         "name": "FTest", "object_class": "ScriptStruct", "source_category": "USCRIPTSTRUCT",
         "row_status": "OK", "outer": {"address": "0xB00", "name": "/Script/Test", "object_class": "Package"},
         "super_struct": None,
         "child_properties": {"head": "0x600", "chain_status": "NULL_TERMINATED", "field_count": 1},
-        "childproperties_field_addresses_stored_in_sdk_chain": True,
+        "child_properties_field_addresses_stored_in_sdk_chain": True,
     }
     records = [
         {
@@ -619,14 +619,17 @@ def self_test():
     bad[6]["alias_outer_name"] = "LUA_OVERRIDES_Wrong"
     expect_rejected(bad, "incorrect LuaOverrides Outer name")
     bad = copy.deepcopy(fixture)
+    bad[1]["source_metadata"]["child_properties_field_addresses_stored_in_sdk_chain"] = False
+    expect_rejected(bad, "ChildProperties storage marker mismatch")
+    bad = copy.deepcopy(fixture)
     bad[0]["record_counts"]["sdk_field"] = 4
     expect_rejected(bad, "manifest count mismatch")
     bad = copy.deepcopy(fixture)
     bad[5]["source_type_refs"] = ["0x300", "0x200"]
     expect_rejected(bad, "chain source backlink mismatch")
     print("CP33_SELF_TEST=PASS")
-    print("CP33_SELF_TEST_CASES=7")
-    print("CP33_SELF_TEST_NEGATIVE_CASES=6")
+    print("CP33_SELF_TEST_CASES=8")
+    print("CP33_SELF_TEST_NEGATIVE_CASES=7")
 
 
 def run():
