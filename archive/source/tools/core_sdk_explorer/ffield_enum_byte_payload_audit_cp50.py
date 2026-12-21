@@ -29,6 +29,11 @@ def require(condition, message):
     if not condition:
         raise RuntimeError(message)
 
+def require_manifest_value(row, key, expected, label):
+    actual = row[key]
+    require(actual == expected, f"{label}: {actual!r}")
+    return actual
+
 def sha256_file(path):
     h = hashlib.sha256()
     with path.open("rb") as f:
@@ -169,8 +174,10 @@ def verify_manifests(db37, db38):
     ).fetchone()
     require(m38 is not None and m38["schema_version"] == CP38_SCHEMA, "CP38 manifest/schema mismatch")
     require(m38["cp32_sha256"] == CP32_SHA, "CP38 CP32 provenance mismatch")
-    require(m38["cp37_sha256"] == CP37_SIDECAR_SHA256,
-            f"CP38 CP37 sidecar provenance mismatch: {m38.get('cp37_sha256')}")
+    require_manifest_value(
+        m38, "cp37_sha256", CP37_SIDECAR_SHA256,
+        "CP38 CP37 sidecar provenance mismatch"
+    )
     require(m38["nested_field_count"] == EXPECTED_NESTED and m38["nested_relation_count"] == EXPECTED_NESTED_REFS,
             "CP38 nested manifest count mismatch")
     counts = {
@@ -338,10 +345,32 @@ def self_test():
             "numeric class set failed")
     require(CP37_SQLITE_SHA256 != CP37_SIDECAR_SHA256 and len(CP37_SIDECAR_SHA256) == 64,
             "CP37 SQLite/sidecar provenance identities must remain distinct")
+    test_db = sqlite3.connect(":memory:")
+    test_db.row_factory = sqlite3.Row
+    try:
+        test_row = test_db.execute(
+            "SELECT ? AS cp37_sha256", (CP37_SIDECAR_SHA256,)
+        ).fetchone()
+        require_manifest_value(
+            test_row, "cp37_sha256", CP37_SIDECAR_SHA256,
+            "sqlite3.Row matching manifest value failed"
+        )
+        try:
+            require_manifest_value(
+                test_row, "cp37_sha256", "0" * 64,
+                "sqlite3.Row mismatch diagnostic failed"
+            )
+        except RuntimeError as exc:
+            require(CP37_SIDECAR_SHA256 in str(exc),
+                    "sqlite3.Row mismatch diagnostic omitted the actual value")
+        else:
+            require(False, "sqlite3.Row mismatch was not rejected")
+    finally:
+        test_db.close()
     require(target_identity(0x10, None, {0x10: {"field_class":"IntProperty","field_name":"N"}}, {}, {})[0]
             == "CANONICAL_FFIELD", "canonical target resolution failed")
     print("CP50_SELF_TEST=PASS")
-    print("CP50_SELF_TEST_CASES=9")
+    print("CP50_SELF_TEST_CASES=10")
 
 def main():
     if sys.argv[1:] == ["--self-test"]:
