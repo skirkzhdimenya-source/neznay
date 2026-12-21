@@ -1,0 +1,111 @@
+NORMALIZED USER-SUPPLIED TERMINAL TRANSCRIPTION
+Probe: CP56 PropertyCollector / UStruct alignment reconciliation
+Run tag: 20261221_190237_65056
+Source: user-pasted macOS Terminal output
+Normalization: absolute temporary paths and the local macOS account name are redacted; all probe values, hashes, statuses and repository paths are retained. This is a transcription, not a byte-identical copy of a local terminal-log file.
+
+COMMAND:
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d131ff337e445b8dc70bc3ab66c41c48f1ba2b48/archive/source/tools/core_sdk_explorer/propertycollector_struct_alignment_validation_cp56_runner.py -o /tmp/sp_cp56_runner.py && python3 /tmp/sp_cp56_runner.py
+
+TERMINAL OUTPUT:
+```text
+Last login: Mon Dec 21 19:56:22 on ttys001
+
+<LOCAL_USER>@MacBook-Pro ~ % curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d131ff337e445b8dc70bc3ab66c41c48f1ba2b48/archive/source/tools/core_sdk_explorer/propertycollector_struct_alignment_validation_cp56_runner.py -o /tmp/sp_cp56_runner.py && python3 /tmp/sp_cp56_runner.py
+
+CP56_TAG=20261221_190237_65056
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=OFFLINE_CP37_SQLITE_QUERY_ONLY_AND_PINNED_CP49_REPORT
+CP37_DB=~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite
+CORE_READS=0
+LIVE_PROCESS_ACCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITES=NO
+GITHUB_AUTH_COMMAND=gh auth status
+GITHUB_AUTH_EXIT=0
+github.com
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_[REDACTED]
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+PREFLIGHT_ROOT_ENTRIES=['archive', 'j.txt']
+PREFLIGHT_J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+PREFLIGHT_TREE_ENTRIES=500
+PREFLIGHT_TREE_TRUNCATED=false
+PREFLIGHT_REPOSITORY_INVARIANTS=PASS
+CP56_SOURCE_DOWNLOAD_URL=https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/305923dedb06595a17e7c7a01108b66b3d82da84/archive/source/tools/core_sdk_explorer/propertycollector_struct_alignment_validation_cp56.py
+CP56_SOURCE_DOWNLOAD_BYTES=24887
+CP56_SOURCE_DOWNLOAD_GIT_BLOB=d9ec3bf7a172035ef20d4f4ba0eb66d419516398
+CP56_SOURCE_DOWNLOAD_SHA256=18bb57cec01ebd30618a6417e245ef4bdbe6d0a725aff281c74dbf852bfba7eb
+CP56_SOURCE_COMMIT=305923dedb06595a17e7c7a01108b66d3b82da84
+CP56_SOURCE_DOWNLOAD=VERIFIED
+CP49_REPORT_DOWNLOAD_URL=https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/4cd207af52b75a78305de059a0d85e38f4444245/archive/reports/probes/SilverPalace_FField_Bool_Mask_Struct_Extent_CP49_20261221_150744_79229.txt
+CP49_REPORT_DOWNLOAD_BYTES=43842
+CP49_REPORT_DOWNLOAD_GIT_BLOB=b00693a4be9a24108840cd35285c2d5d5df3313e
+CP49_REPORT_DOWNLOAD_SHA256=f74e8fe9bf43996d15a5a8cb6ea4ab5cd59f4a0bd23ea53350a739bbb7ac875d
+CP49_REPORT_COMMIT=4cd207af52b75a78305de059a0d85e38f4444245
+CP49_REPORT_DOWNLOAD=VERIFIED
+CP37_DB_BYTES=998715392
+CP37_DB_SHA256=20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0
+CP37_DB_INPUT=VERIFIED
+PY_COMPILE_COMMAND=python3.15 -m py_compile <TEMP>/propertycollector_struct_alignment_validation_cp56.py
+PY_COMPILE_EXIT=0
+PY_COMPILE=PASS
+CP56_SELF_TEST_COMMAND=python3.15 <TEMP>/propertycollector_struct_alignment_validation_cp56.py self-test
+CP56_SELF_TEST_EXIT=0
+CP56_SELF_TEST_CASES=13
+CP56_SELF_TEST=PASS
+CP56_AUDIT_COMMAND=python3.15 <TEMP>/propertycollector_struct_alignment_validation_cp56.py audit --cp49-report <TEMP>/SilverPalace_FField_Bool_Mask_Struct_Extent_CP49_20261221_150744_79229.txt --cp37-db ~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite --report <TEMP>/SilverPalace_PropertyCollector_Struct_Alignment_CP56_20261221_190237_65056.txt --tag 20261221_190237_65056
+CP56_AUDIT_EXIT=0
+CP56_STATUS=PROPERTYCOLLECTOR_AND_STRUCT_ALIGNMENT_RECONCILED
+CP56_CONSISTENCY_STATUS=PASS
+CP56_UNIQUE_STRUCT_TARGETS=12
+CP56_STRUCTPROPERTY_REFERENCES=15
+CP56_TARGET_FORMULA_PASS=12
+CP56_CHILD_EXTENT_PASS=12
+PROPERTYCOLLECTOR_FIELDS=30
+PROPERTYCOLLECTOR_ALIGNMENT=1
+CP56_FAILURE_ROWS=0
+REPORT_PATH=<TEMP>/SilverPalace_PropertyCollector_Struct_Alignment_CP56_20261221_190237_65056.txt
+REPORT_BYTES=17553
+REPORT_SHA256=e0076f0fa3cacf6785e39ff5301b918401c2ee582fce3a63af03c3a2de8df33f
+PROBE_EXIT_STATUS=0
+REPORT_LOCAL=<TEMP>/SilverPalace_PropertyCollector_Struct_Alignment_CP56_20261221_190237_65056.txt
+REPORT_BYTES=17553
+REPORT_SHA256=e0076f0fa3cacf6785e39ff5301b918401c2ee582fce3a63af03c3a2de8df33f
+REPORT_GIT_BLOB=23bfae08d828a61f6df2e668bf6dc6627340a653
+REPORT_EXISTS=YES
+REPORT_ARCHIVED_PATH=archive/reports/probes/SilverPalace_PropertyCollector_Struct_Alignment_CP56_20261221_190237_65056.txt
+REPORT_COMMIT=0c0f5efc5bac0045e2bde9a31c7960b69aed89a5
+REPORT_GIT_BLOB=23bfae08d828a61f6df2e668bf6dc6627340a653
+REPORT_BYTES=17553
+REPORT_SHA256=e0076f0fa3cacf6785e39ff5301b918401c2ee582fce3a63af03c3a2de8df33f
+REPORT_READBACK=VERIFIED
+POST_REPORT_ROOT_ENTRIES=['archive', 'j.txt']
+POST_REPORT_J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+POST_REPORT_TREE_ENTRIES=501
+POST_REPORT_TREE_TRUNCATED=false
+POST_REPORT_REPOSITORY_INVARIANTS=PASS
+TERMINAL_LOG_ARCHIVED_PATH=archive/reports/probes/SilverPalace_PropertyCollector_Struct_Alignment_CP56_Terminal_20261221_190237_65056.txt
+TERMINAL_LOG_COMMIT=85213fe594cdc08b9ce36ae232c5d6a1bba7321e
+TERMINAL_LOG_GIT_BLOB=ceb00ef78d89e009b3bda10a82a8266a07df933c
+TERMINAL_LOG_BYTES=4578
+TERMINAL_LOG_SHA256=8bb2a9c3c6a91d505c9f3a32bfe1a51c6c5df5353bfb5f2758eedaf6465cbfc1
+TERMINAL_LOG_READBACK=VERIFIED
+FINALIZATION_RECEIPT_ARCHIVED_PATH=archive/reports/probes/SilverPalace_PropertyCollector_Struct_Alignment_CP56_Finalization_20261221_190237_65056.txt
+FINALIZATION_RECEIPT_COMMIT=f41b5ab139319b3fba70a22240386a9a5e00d7fa
+FINALIZATION_RECEIPT_GIT_BLOB=639b9e81a76cd34895bf321d0f90f9fe5001968e
+FINALIZATION_RECEIPT_BYTES=1238
+FINALIZATION_RECEIPT_SHA256=ed01b7917ea954a7bd223a5a78bae9ef1d371d1aaaf1e7f1590558f047975821
+FINALIZATION_RECEIPT_READBACK=VERIFIED
+FINAL_ROOT_ENTRIES=['archive', 'j.txt']
+FINAL_J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+FINAL_TREE_ENTRIES=503
+FINAL_TREE_TRUNCATED=false
+FINAL_REPOSITORY_INVARIANTS=PASS
+FINALIZATION_RECEIPT_LOCAL=<TEMP>/SilverPalace_PropertyCollector_Struct_Alignment_CP56_Finalization_20261221_190237_65056.txt
+GITHUB_ARCHIVE_STATUS=SUCCESS
+RUNNER_EXIT_STATUS=0
+<LOCAL_USER>@MacBook-Pro ~ %
+```
