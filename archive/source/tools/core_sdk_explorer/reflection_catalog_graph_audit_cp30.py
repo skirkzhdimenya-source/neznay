@@ -60,6 +60,7 @@ def record_address(row, label):
 def cycle_summary(nodes, edges):
     state = {}
     cycles = []
+    cycle_count = 0
     for start in nodes:
         if state.get(start, 0) != 0:
             continue
@@ -68,6 +69,7 @@ def cycle_summary(nodes, edges):
         current = start
         while current in edges and state.get(current, 0) == 0:
             if current in positions:
+                cycle_count += 1
                 if len(cycles) < MAX_EXAMPLES:
                     cycles.append(path[positions[current]:] + [current])
                 break
@@ -76,7 +78,7 @@ def cycle_summary(nodes, edges):
             current = edges[current]
         for address in path:
             state[address] = 2
-    return {"cycle_count": len(cycles), "cycle_examples": cycles}
+    return {"cycle_count": cycle_count, "cycle_examples": cycles}
 
 
 def self_test():
@@ -164,6 +166,7 @@ def audit_superstruct(types):
     edges = {}
     external_examples = []
     metadata_mismatches = []
+    metadata_mismatch_count = 0
     unresolved = 0
     nulls = 0
     selected_targets = 0
@@ -203,6 +206,7 @@ def audit_superstruct(types):
         edges[address] = target_address
         for key, actual in (("name", target.get("name")), ("object_class", target.get("object_class"))):
             if stub.get(key) != actual:
+                metadata_mismatch_count += 1
                 if len(metadata_mismatches) < MAX_EXAMPLES:
                     metadata_mismatches.append((fmt(address), key, stub.get(key), actual, fmt(target_address)))
 
@@ -231,7 +235,7 @@ def audit_superstruct(types):
         "unresolved": unresolved,
         "nulls": nulls,
         "edges": selected_targets,
-        "metadata_mismatches": len(metadata_mismatches),
+        "metadata_mismatches": metadata_mismatch_count,
         "category_pairs": category_pairs,
     }
 
@@ -248,6 +252,15 @@ def audit_childproperties(types, fields):
     next_order_mismatches = []
     next_target_missing = []
     next_cross_owner = []
+    chain_count_mismatch_count = 0
+    head_mismatch_count = 0
+    chain_schema_error_count = 0
+    missing_field_target_count = 0
+    chain_owner_mismatch_count = 0
+    source_category_mismatch_count = 0
+    next_order_mismatch_count = 0
+    next_target_missing_count = 0
+    next_cross_owner_count = 0
     next_edges = {}
     next_terminal_count = 0
     chain_field_occurrences = collections.Counter()
@@ -259,42 +272,54 @@ def audit_childproperties(types, fields):
         category = type_row["source_category"]
         child = type_row.get("child_properties")
         if not isinstance(child, dict):
-            chain_schema_errors.append((fmt(owner_address), "child_properties missing/not object"))
+            chain_schema_error_count += 1
+            if len(chain_schema_errors) < MAX_EXAMPLES:
+                chain_schema_errors.append((fmt(owner_address), "child_properties missing/not object"))
             continue
         status = child.get("chain_status")
         chain_status_counts[(category, status)] += 1
         head = pointer(child.get("head"), "ChildProperties head", allow_null=True)
         members = child.get("field_addresses")
         if not isinstance(members, list):
-            chain_schema_errors.append((fmt(owner_address), "field_addresses missing/not list"))
+            chain_schema_error_count += 1
+            if len(chain_schema_errors) < MAX_EXAMPLES:
+                chain_schema_errors.append((fmt(owner_address), "field_addresses missing/not list"))
             continue
         parsed = []
         for raw_address in members:
             try:
                 parsed.append(pointer(raw_address, "ChildProperties member"))
             except RuntimeError as error:
-                chain_schema_errors.append((fmt(owner_address), str(error)))
+                chain_schema_error_count += 1
+                if len(chain_schema_errors) < MAX_EXAMPLES:
+                    chain_schema_errors.append((fmt(owner_address), str(error)))
         count_value = child.get("field_count")
         if count_value != len(members):
+            chain_count_mismatch_count += 1
             if len(chain_count_mismatches) < MAX_EXAMPLES:
                 chain_count_mismatches.append((fmt(owner_address), count_value, len(members)))
         if head == 0:
             if parsed or status != "NULL_HEAD":
+                head_mismatch_count += 1
                 if len(head_mismatches) < MAX_EXAMPLES:
                     head_mismatches.append((fmt(owner_address), fmt(head), parsed[:1], status))
         else:
             child_head_targets += 1
             nonempty_chains += 1
             if not parsed or parsed[0] != head:
+                head_mismatch_count += 1
                 if len(head_mismatches) < MAX_EXAMPLES:
                     head_mismatches.append((fmt(owner_address), fmt(head), [fmt(x) for x in parsed[:1]], status))
             if status != "NULL_TERMINATED":
+                chain_schema_error_count += 1
                 if len(chain_schema_errors) < MAX_EXAMPLES:
                     chain_schema_errors.append((fmt(owner_address), f"non-null head has chain_status={status!r}"))
         if len(set(parsed)) != len(parsed):
+            chain_schema_error_count += 1
             if len(chain_schema_errors) < MAX_EXAMPLES:
                 chain_schema_errors.append((fmt(owner_address), "repeated member inside one ChildProperties chain"))
         if status not in ("NULL_HEAD", "NULL_TERMINATED"):
+            chain_schema_error_count += 1
             if len(chain_schema_errors) < MAX_EXAMPLES:
                 chain_schema_errors.append((fmt(owner_address), f"unexpected chain status {status!r}"))
 
@@ -305,6 +330,7 @@ def audit_childproperties(types, fields):
             chain_owners[field_address] += 1
             field = fields.get(field_address)
             if field is None:
+                missing_field_target_count += 1
                 if len(missing_field_targets) < MAX_EXAMPLES:
                     missing_field_targets.append((fmt(owner_address), position, fmt(field_address)))
                 continue
@@ -312,22 +338,26 @@ def audit_childproperties(types, fields):
             field_owner = pointer(owner.get("address"), "FField owner")
             if owner.get("tag") != 1 or field_owner != owner_address:
                 local_owner_mismatches += 1
+                chain_owner_mismatch_count += 1
                 if len(chain_owner_mismatches) < MAX_EXAMPLES:
                     chain_owner_mismatches.append((fmt(field_address), fmt(owner_address), fmt(field_owner), owner.get("tag")))
             else:
                 local_owner_matches += 1
             if field.get("childproperties_source_category") != category:
+                source_category_mismatch_count += 1
                 if len(source_category_mismatches) < MAX_EXAMPLES:
                     source_category_mismatches.append((fmt(field_address), category, field.get("childproperties_source_category")))
             next_address = pointer(field.get("next"), "FField.Next", allow_null=True)
             expected_next = parsed[position + 1] if position + 1 < len(parsed) else 0
             if next_address != expected_next:
+                next_order_mismatch_count += 1
                 if len(next_order_mismatches) < MAX_EXAMPLES:
                     next_order_mismatches.append((fmt(field_address), fmt(next_address), fmt(expected_next), fmt(owner_address)))
             if next_address == 0:
                 next_terminal_count += 1
             else:
                 if next_address not in fields:
+                    next_target_missing_count += 1
                     if len(next_target_missing) < MAX_EXAMPLES:
                         next_target_missing.append((fmt(field_address), fmt(next_address), fmt(owner_address)))
                 else:
@@ -335,10 +365,12 @@ def audit_childproperties(types, fields):
                     target_owner = fields[next_address].get("owner") or {}
                     target_owner_address = pointer(target_owner.get("address"), "FField.Next target owner")
                     if target_owner.get("tag") != 1 or target_owner_address != field_owner:
+                        next_cross_owner_count += 1
                         if len(next_cross_owner) < MAX_EXAMPLES:
                             next_cross_owner.append((fmt(field_address), fmt(next_address), fmt(field_owner), fmt(target_owner_address), owner.get("tag"), target_owner.get("tag")))
 
         if child.get("owner_tag1_and_owner_match") != local_owner_matches or child.get("owner_mismatch_or_other_tag") != local_owner_mismatches:
+            chain_schema_error_count += 1
             if len(chain_schema_errors) < MAX_EXAMPLES:
                 chain_schema_errors.append((fmt(owner_address), "stored owner-match counters disagree with joined FFields"))
 
@@ -357,17 +389,17 @@ def audit_childproperties(types, fields):
         f"CHILDPROPERTIES_DISTINCT_FIELD_ADDRESSES={len(chain_member_set)}",
         f"CHILDPROPERTIES_FIELDS_ABSENT_FROM_ALL_CHAINS={len(absent_from_chains)}",
         f"CHILDPROPERTIES_FIELDS_WITH_NON_SINGLE_CHAIN_MEMBERSHIP={len(duplicate_members)}",
-        f"CHILDPROPERTIES_HEAD_MISMATCHES={len(head_mismatches)}",
-        f"CHILDPROPERTIES_FIELD_COUNT_MISMATCHES={len(chain_count_mismatches)}",
-        f"CHILDPROPERTIES_CHAIN_SCHEMA_ERRORS={len(chain_schema_errors)}",
-        f"CHILDPROPERTIES_MISSING_FIELD_TARGETS={len(missing_field_targets)}",
-        f"CHILDPROPERTIES_OWNER_MISMATCHES={len(chain_owner_mismatches)}",
-        f"CHILDPROPERTIES_SOURCE_CATEGORY_MISMATCHES={len(source_category_mismatches)}",
+        f"CHILDPROPERTIES_HEAD_MISMATCHES={head_mismatch_count}",
+        f"CHILDPROPERTIES_FIELD_COUNT_MISMATCHES={chain_count_mismatch_count}",
+        f"CHILDPROPERTIES_CHAIN_SCHEMA_ERRORS={chain_schema_error_count}",
+        f"CHILDPROPERTIES_MISSING_FIELD_TARGETS={missing_field_target_count}",
+        f"CHILDPROPERTIES_OWNER_MISMATCHES={chain_owner_mismatch_count}",
+        f"CHILDPROPERTIES_SOURCE_CATEGORY_MISMATCHES={source_category_mismatch_count}",
         f"FFIELD_NEXT_EDGES_TO_EXPORTED_FIELDS={len(next_edges)}",
         f"FFIELD_NEXT_NULL_TERMINALS={next_terminal_count}",
-        f"FFIELD_NEXT_TARGETS_NOT_IN_CATALOG={len(next_target_missing)}",
-        f"FFIELD_NEXT_CROSS_OWNER_EDGES={len(next_cross_owner)}",
-        f"FFIELD_NEXT_ORDER_MISMATCHES={len(next_order_mismatches)}",
+        f"FFIELD_NEXT_TARGETS_NOT_IN_CATALOG={next_target_missing_count}",
+        f"FFIELD_NEXT_CROSS_OWNER_EDGES={next_cross_owner_count}",
+        f"FFIELD_NEXT_ORDER_MISMATCHES={next_order_mismatch_count}",
         f"FFIELD_NEXT_GRAPH_CYCLES={next_cycles['cycle_count']}",
         f"FFIELD_NEXT_GRAPH_CYCLE_EXAMPLES={[[fmt(x) for x in c] for c in next_cycles['cycle_examples']]!r}",
         f"CHILDPROPERTIES_ABSENT_FIELD_EXAMPLES={[fmt(x) for x in absent_from_chains[:MAX_EXAMPLES]]!r}",
@@ -383,22 +415,22 @@ def audit_childproperties(types, fields):
         f"FFIELD_NEXT_ORDER_MISMATCH_EXAMPLES={next_order_mismatches!r}",
     ]
     errors = (
-        len(absent_from_chains) + len(duplicate_members) + len(head_mismatches)
-        + len(chain_count_mismatches) + len(chain_schema_errors) + len(missing_field_targets)
-        + len(chain_owner_mismatches) + len(source_category_mismatches)
-        + len(next_target_missing) + len(next_cross_owner) + len(next_order_mismatches)
+        len(absent_from_chains) + len(duplicate_members) + head_mismatch_count
+        + chain_count_mismatch_count + chain_schema_error_count + missing_field_target_count
+        + chain_owner_mismatch_count + source_category_mismatch_count
+        + next_target_missing_count + next_cross_owner_count + next_order_mismatch_count
         + next_cycles["cycle_count"]
     )
     return report, {
         "errors": errors,
         "absent": len(absent_from_chains),
         "duplicates": len(duplicate_members),
-        "head_mismatches": len(head_mismatches),
-        "owner_mismatches": len(chain_owner_mismatches),
-        "category_mismatches": len(source_category_mismatches),
-        "next_order_mismatches": len(next_order_mismatches),
+        "head_mismatches": head_mismatch_count,
+        "owner_mismatches": chain_owner_mismatch_count,
+        "category_mismatches": source_category_mismatch_count,
+        "next_order_mismatches": next_order_mismatch_count,
         "next_cycles": next_cycles["cycle_count"],
-        "next_missing": len(next_target_missing),
+        "next_missing": next_target_missing_count,
     }
 
 
