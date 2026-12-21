@@ -4962,3 +4962,11 @@ The CP42 follow-up suggestion to inspect two data references and rename a helper
 - Dependencies CP1/CP3/CP10 are pinned to immutable CP43 dependency commit `d3d85fa56380252e09ad51ad268a9b2ffa697f4d`: blobs `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`, `4bb17b8beb7ac35745a1a78aff1e6d4628077838`, `8aa08cdcd167ac89b8ffc23cc0d5203cf2a1db9f`.
 - CP44 source readback verified. User-side compile, self-test and run are pending. It is an offline core/Registry/CP32 exception-inspection probe; no IDA, new capture, live read or game write.
 
+
+
+### CP44 source final identity correction (2026-12-21)
+
+- Static review found that the first CP44 file revision still used CP43 in its report filename/title and self-test failure marker. This was corrected before the user run.
+- Final CP44 immutable source commit: `96319d364cfee7d271cbcf6ba89b512b48f498b6`; final source blob: `6a8a49e988c968773c92ec3d12f96ba629e941dc`; 32,639 bytes / 639 lines.
+- CP44 guide updated to pin the corrected source: `archive/docs/SILVER_PALACE_SDK_REFLECTION_EXCEPTION_DETAIL_CP44.md`; blob after update `36795456f052ac49d0df14d7631f3a5ae5d99cb3`.
+- Use only the final source commit/blob above for download and hash verification. The earlier CP44 source blobs are superseded and must not be used.
