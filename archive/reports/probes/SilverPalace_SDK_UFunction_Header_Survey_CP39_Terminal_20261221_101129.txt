@@ -1,0 +1,97 @@
+CP39_TAG=20261221_101129
+CP39_SOURCE_COMMIT=56e789e90a58ccc291c4da7f8a4564c756caabb5
+CP39_DEPENDENCY_COMMIT=042a1095a7868a31bf49ca9e11f3f27646203dfc
+CP39_SCRIPT=/tmp/reflection_catalog_ufunction_header_parameter_survey_cp39.py
+CP32_INPUT=/tmp/SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz
+REGISTRY_INPUT=/tmp/SilverPalace_UObject_Registry_20261220.jsonl.gz
+CORE_INPUT=/Users/denisrazuvaev/sp.multikey.core
+OUTPUT_GZIP=/tmp/SilverPalace_SDK_UFunction_Header_Survey_CP39_20261221_101129.jsonl.gz
+REPORT=/tmp/SilverPalace_SDK_UFunction_Header_Survey_CP39_20261221_101129.txt
+STEP_BEGIN=DOWNLOAD_VERIFY_COMPILE_SOURCES
+SOURCE_FILE=core_address_space_probe.py
+SOURCE_COMMIT=042a1095a7868a31bf49ca9e11f3f27646203dfc
+SOURCE_EXPECTED_BLOB=f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 26318  100 26318    0     0   103k      0 --:--:-- --:--:-- --:--:--  103k
+SOURCE_GIT_BLOB=f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147
+SOURCE_COMPILE=PASS:core_address_space_probe.py
+SOURCE_FILE=guobjectarray_discovery_probe.py
+SOURCE_COMMIT=042a1095a7868a31bf49ca9e11f3f27646203dfc
+SOURCE_EXPECTED_BLOB=4bb17b8beb7ac35745a1a78aff1e6d4628077838
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 22087  100 22087    0     0  83690      0 --:--:-- --:--:-- --:--:-- 83980
+SOURCE_GIT_BLOB=4bb17b8beb7ac35745a1a78aff1e6d4628077838
+SOURCE_COMPILE=PASS:guobjectarray_discovery_probe.py
+SOURCE_FILE=uobject_reflection_relationship_validation_probe.py
+SOURCE_COMMIT=042a1095a7868a31bf49ca9e11f3f27646203dfc
+SOURCE_EXPECTED_BLOB=8aa08cdcd167ac89b8ffc23cc0d5203cf2a1db9f
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 27755  100 27755    0     0  94220      0 --:--:-- --:--:-- --:--:-- 94404
+SOURCE_GIT_BLOB=8aa08cdcd167ac89b8ffc23cc0d5203cf2a1db9f
+SOURCE_COMPILE=PASS:uobject_reflection_relationship_validation_probe.py
+SOURCE_FILE=ustruct_childproperties_validation_probe.py
+SOURCE_COMMIT=042a1095a7868a31bf49ca9e11f3f27646203dfc
+SOURCE_EXPECTED_BLOB=2baaf1dc62175827f23c89dff91f288f6d42b409
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 34365  100 34365    0     0   143k      0 --:--:-- --:--:-- --:--:--  144k
+SOURCE_GIT_BLOB=2baaf1dc62175827f23c89dff91f288f6d42b409
+SOURCE_COMPILE=PASS:ustruct_childproperties_validation_probe.py
+SOURCE_FILE=ffield_full_chain_validation_probe.py
+SOURCE_COMMIT=042a1095a7868a31bf49ca9e11f3f27646203dfc
+SOURCE_EXPECTED_BLOB=a7d8212da067a503290b2f38f96cb7b2656da1ae
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 76 25652   76 19471    0     0  83364      0 --:--:-- --:--:-- --:--:-- 83209100 25652  100 25652    0     0   107k      0 --:--:-- --:--:-- --:--:--  106k
+SOURCE_GIT_BLOB=a7d8212da067a503290b2f38f96cb7b2656da1ae
+SOURCE_COMPILE=PASS:ffield_full_chain_validation_probe.py
+SOURCE_FILE=reflection_catalog_ufunction_header_parameter_survey_cp39.py
+SOURCE_COMMIT=56e789e90a58ccc291c4da7f8a4564c756caabb5
+SOURCE_EXPECTED_BLOB=78dd0dae7f588d29c440e871f52953e65b3d0d11
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100 54517  100 54517    0     0   166k      0 --:--:-- --:--:-- --:--:--  166k
+SOURCE_GIT_BLOB=78dd0dae7f588d29c440e871f52953e65b3d0d11
+SOURCE_COMPILE=PASS:reflection_catalog_ufunction_header_parameter_survey_cp39.py
+STEP_EXIT_STATUS=DOWNLOAD_VERIFY_COMPILE_SOURCES:0
+STEP_BEGIN=VERIFY_CP32
+CP32_BYTES=15191073
+CP32_SHA256=a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478
+STEP_EXIT_STATUS=VERIFY_CP32:0
+STEP_BEGIN=VERIFY_REGISTRY
+REGISTRY_BYTES=61276873
+REGISTRY_SHA256=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
+STEP_EXIT_STATUS=VERIFY_REGISTRY:0
+STEP_BEGIN=VERIFY_EXISTING_CORE
+EXISTING_CORE_BYTES=11733532672
+STEP_EXIT_STATUS=VERIFY_EXISTING_CORE:0
+STEP_BEGIN=CP39_SELF_TEST
+CP39_ERROR=RuntimeError: Qword pointer summary test failed
+Traceback (most recent call last):
+  File "/tmp/reflection_catalog_ufunction_header_parameter_survey_cp39.py", line 1204, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/reflection_catalog_ufunction_header_parameter_survey_cp39.py", line 1190, in main
+    self_test()
+    ~~~~~~~~~^^
+  File "/tmp/reflection_catalog_ufunction_header_parameter_survey_cp39.py", line 1176, in self_test
+    require(stats[3][0x68]["statuses"]["None"] == 2, "Qword pointer summary test failed")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/reflection_catalog_ufunction_header_parameter_survey_cp39.py", line 83, in require
+    fail(message)
+    ~~~~^^^^^^^^^
+  File "/tmp/reflection_catalog_ufunction_header_parameter_survey_cp39.py", line 78, in fail
+    raise RuntimeError(message)
+RuntimeError: Qword pointer summary test failed
+STEP_EXIT_STATUS=CP39_SELF_TEST:1
+PROBE_STATUS=NOT_CREATED
+PROBE_EXIT_STATUS=1
+GITHUB_AUTH=PASS
+J_TXT_BASELINE=373cef88ca2876c342b2a778cafdeff4b2d68986
+DATA_READBACK=NOT_CREATED
+REPORT_READBACK=NOT_CREATED
+PRE_TERMINAL_REPOSITORY_CHECK=SKIPPED
+TERMINAL_SEALED=YES
