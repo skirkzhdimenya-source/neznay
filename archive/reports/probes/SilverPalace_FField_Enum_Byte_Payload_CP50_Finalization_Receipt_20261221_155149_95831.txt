@@ -1,0 +1,25 @@
+CP50 USER-SUPPLIED CONSOLE OUTPUT — FINALIZATION TAIL
+Run tag: 20261221_155149_95831
+
+The preceding complete probe output and audit report are preserved in:
+- archive/reports/probes/SilverPalace_FField_Enum_Byte_Payload_CP50_Terminal_20261221_155149_95831.txt
+- archive/reports/probes/SilverPalace_FField_Enum_Byte_Payload_CP50_20261221_155149_95831.txt
+
+This supplemental receipt preserves the final lines pasted by the user after the runner wrote its terminal-log file. It is not claimed to be a byte-identical copy of a separate local file.
+
+TERMINAL_LOG_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FField_Enum_Byte_Payload_CP50_Terminal_20261221_155149_95831.txt
+
+ARCHIVED_PATH=archive/reports/probes/SilverPalace_FField_Enum_Byte_Payload_CP50_Terminal_20261221_155149_95831.txt
+ARCHIVE_COMMIT=3c8c15339d2fd3390eb15fbf8c0b1db73420ee7d
+ARCHIVE_GIT_BLOB=c2a9289dfaed3fff882dbdb74119e38c5d670cb2
+ARCHIVE_BYTE_READBACK=PASS
+TERMINAL_LOG_ARCHIVE_STATUS=SUCCESS
+
+ROOT_ENTRIES=['archive', 'j.txt']
+J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+TREE_ENTRIES=452
+TREE_TRUNCATED=false
+REPOSITORY_INVARIANTS=PASS
+
+GITHUB_ARCHIVE_STATUS=SUCCESS
+RUNNER_EXIT_STATUS=0
