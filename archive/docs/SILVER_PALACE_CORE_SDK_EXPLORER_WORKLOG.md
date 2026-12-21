@@ -5883,3 +5883,73 @@ The user runs the immutable one-line CP53 runner. Review:
 - separate probe/archive statuses and readback/invariant checks.
 
 Even a clean CP53 result only closes this offline residual coverage audit; it does not by itself accept all FField/FProperty semantics. Keep FPropertyLayoutValidated=NO, do not start UFunction, and choose the next finite unresolved subclass payload investigation based on CP53's output. No broad core scan or IDA work during stage 2.
+
+
+## CP53 actual user run — offline residual FField/FProperty coverage COMPLETE (2026-12-21)
+
+This entry supersedes the earlier CP53 PREPARED_NOT_RUN section. The user executed the immutable CP53 runner and supplied the complete terminal output. Run tag: `20261221_175803_41668`.
+
+### Execution identity and scope
+
+- CP53 source commit: `2fc52e4d643bb629668cc76753355499ef83d3fb`.
+  - Schema module blob: `db7ee31c48ec6a411f41c7195a20e0abfd8f1882`.
+  - Checks module blob: `f57faa2a907d365414f8512784c4969ce85b034f`.
+  - Audit module blob: `cd1e5e9582e73bec3e6a2a458ea4df9a32945813`.
+- Runner commit/blob: `7576b4635575f5c7b42e3389c772a57d48500bd6` / `b63d0c8651a010399e59bbdca256d2a1a921fc89`.
+- All 3 source modules downloaded with exact Git blob verification; `py_compile` PASS; 10/10 self-tests PASS; audit exit=0; runner exit=0.
+- Final statuses: `CP53_CONSISTENCY_STATUS=PASS`, `CP53_STATUS=OFFLINE_RESIDUAL_COVERAGE_COMPLETE`, `GITHUB_ARCHIVE_STATUS=SUCCESS`.
+- The audit opened existing CP37/CP38 SQLite databases read-only with `query_only=ON`; `CORE_READS=0`; no live-process access, IDA, game-memory writes or new core capture.
+
+### Full consistency results
+
+- CP37: 40,639 SDK types, 132,274 fields, 234,149 typed property references.
+- CP38: 10,784 nested FField rows and 10,784 nested relations.
+- Relation totals: 163,847 `PROPERTY_LINK_CANDIDATE`, 59,518 `REGISTRY_TYPE_REFERENCE`, 10,784 `NESTED_FFIELD_CHILD`.
+- Typed-reference mismatches=0; expected-slot relation mismatches=0; nested relation mismatches=0; PropertyCollector profile mismatches=0; scalar zero-profile mismatches=0; relation-total failures=0.
+- All typed property references reconcile to their expected raw qword, saved target identity/class, export and validation state. CP38 nested parent/slot/child relationships reconcile; Owner tag0 parent references are exact. The two Map nested name rules remain asymmetrical (+0x70 1,683 name matches; +0x78 7 matches), but this is retained as a name-rule observation, not a relation identity failure.
+
+### PropertyCollector — complete chain, exceptional bounds
+
+Owner: `/Script/UnLua/PropertyCollector`, ScriptStruct `0x79136B9D0`.
+- ChildProperties chain is NULL-terminated and contains 30/30 children; no chain error.
+- Owner tag1 and exact Owner pointer match: 30/30; owner mismatch/other tag=0.
+- Classes: 23 StructProperty, 2 EnumProperty, 1 BoolProperty, 2 ObjectProperty, 1 IntProperty, 1 StrProperty.
+- All 30 exported names are None; all +0x44 Offset_Internal candidates are zero.
+- Maximum candidate field end=96 while owner PropertiesSize candidate=1.
+- 27 exact UObject registry type references: 25 at +0x70, 2 at +0x78.
+- Thus the sole `OWNER_BOUND=FAIL` is this exact object and is a recorded special metadata/bounds exception. The field chain is not broken: every child and Owner link reconciles.
+
+Owner bounds across the audited set: PASS=12,845; FAIL=1 (PropertyCollector); NO_SIZE=19,880. Interpret NO_SIZE only as the absence of a usable owner PropertiesSize candidate, not as proven structural corruption.
+
+### Scalar and residual payload matrix
+
+- +0x34: zero for 132,274/132,274 canonical fields and 10,784/10,784 nested fields. Meaning remains unknown.
+- +0x40: zero for 132,274/132,274 canonical fields and 10,784/10,784 nested fields. Meaning remains unknown.
+- +0x38: retained as a raw 64-bit flags candidate; no CPF flag names or bit meanings promoted.
+- +0x44: remains an Offset_Internal candidate; do not generalize owner bounds over PropertyCollector.
+- The +0x30 ElementSize candidate retains class-specific populations; notably MapProperty=80 for 1,690 rows and SetProperty=80 for 336 rows. These values are evidence for the next layout investigation, not accepted generic semantics by themselves.
+- Nonzero raw qwords with no typed relation remain opaque values, not assumed pointers. Particularly useful bounded populations for a later targeted audit:
+  - MapProperty +0x80: 1,690 rows, 131 unique values; +0x88: 1,690 rows, 99 unique values.
+  - SetProperty +0x78: 336 rows, 15 unique values; +0x80: 336 rows, 19 unique values; +0x88: 336 rows, 15 unique values.
+  - FieldPathProperty +0x70: 12 rows, 3 unique values.
+- Other Object/Class/Interface/Weak/Soft/Lazy/delegate registry targets and container child FField relations are exact, but semantic member names and constraint distinctions are not promoted.
+- StructProperty `ST_WaterfallSettings_Material_Sewage` remains unresolved: target PropertiesSize/child extent=200, referencing ElementSize candidate=208.
+
+### Prior closures not repeated
+
+CP53 did not re-run the completed CP49 BoolProperty descriptor grouping or StructProperty extent audit, CP51 EnumProperty +0x70 UnderlyingType materialization, or CP52 nested UEnum identity check. Those results remain as previously documented.
+
+### Archived evidence
+
+- Report: `archive/reports/probes/SilverPalace_FField_Residual_Coverage_CP53_20261221_175803_41668.txt`; 285,562 bytes; SHA-256 `b04260d3a18b930a31427d9ea25fbd5f163b7f81844d0808fe2f8a0d6a880b84`; blob `3eeaafb53a2992cd1680b2ee55df31660992dc1f`; readback VERIFIED.
+- Terminal log: `archive/reports/probes/SilverPalace_FField_Residual_Coverage_CP53_Terminal_20261221_175803_41668.txt`; 5,170 bytes; SHA-256 `5fde40c97e059bf769894c997f89d0f17ba5909d8cce62ff0b30106784f1a5a3`; blob `2ad9001e03561163419054a5553ee4fbaa66ee21`; readback VERIFIED.
+- Finalization receipt: `archive/reports/probes/SilverPalace_FField_Residual_Coverage_CP53_Finalization_20261221_175803_41668.txt`; blob `187976a50b16671ba7269d2e5febc943c6ebd0f3`; readback VERIFIED.
+- User-supplied terminal output, normalized with local account and absolute home paths redacted: `archive/reports/probes/SilverPalace_FField_Residual_Coverage_CP53_Chat_Receipt_20261221_175803_41668.txt`; blob `1d972653909bbf67195f13bf5dec4ca883efca0e`; readback verified after commit.
+
+Runner final repository checks: root exactly `archive/` + `j.txt`; j.txt blob `764560bad2fc698e137162ce0f6295f567d1f178` unchanged; recursive tree 475 entries, `truncated=false`. After the chat receipt was separately committed, main was re-read: root still exactly `archive/` + `j.txt`; j.txt blob unchanged; tree 476 entries, `truncated=false`.
+
+### Stage-2 state and next bounded task
+
+CP53 closes only the offline residual coverage/reconciliation pass. **Roadmap item 2 — FField/FProperty remains OPEN; `FPropertyLayoutValidated=NO`. UFunction/item 3 remains blocked.** No IDA work during stage 2.
+
+The next useful finite investigation is CP54: an offline MapProperty/SetProperty payload-correlation audit over CP37/CP38 only. Use the already validated nested child relations and exact class identities; examine MapProperty +0x80/+0x88 and SetProperty +0x78/+0x80/+0x88 as raw scalar candidates, splitting qwords into 32-bit halves and correlating with child ElementSize candidates and parent +0x30. Do not assign member names such as ValueOffset or layout offsets until a single explicit formula is independently checked against all applicable rows and exceptions. Preserve every row and mismatch. No core reads, no broad scan, no live process, no IDA, and no game writes. Keep PropertyCollector and the StructProperty 200/208 exception separately open; CP54 must not silently close either.
