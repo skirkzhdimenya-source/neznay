@@ -4311,13 +4311,13 @@ The evidence already available is strong enough to avoid another general reflect
 
 Added source:
 - `archive/source/tools/core_sdk_explorer/reflection_catalog_ufunction_header_parameter_survey_cp39.py`
-- final implementation commit: `f89e52d73d38e83555fc1470360f708fa6dc2bb4`
-- final Git blob: `b7faf9b41a19f81a87d4f1b3de2a301f50b929c3`
+- final implementation commit: `56e789e90a58ccc291c4da7f8a4564c756caabb5`
+- final Git blob: `78dd0dae7f588d29c440e871f52953e65b3d0d11`
 - 54,250 UTF-8 bytes.
 
 Guide:
 - `archive/docs/SILVER_PALACE_SDK_UFUNCTION_PARAMETER_SURVEY_CP39.md`
-- Git blob: `951ea8089a793a347c21d5279961050df9067042`.
+- Git blob: `ef681deeba6cfcfc95630bd1b9b394d2d9262ef6`.
 
 CP39 imports only the previously validated CP15/CP14 read-only core helpers, pinned to immutable dependency revision `042a1095a7868a31bf49ca9e11f3f27646203dfc`:
 - `core_address_space_probe.py`: `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`
@@ -4339,6 +4339,8 @@ CP39 reads a bounded 0xE0-byte window at each existing CP32 UFunction address. T
 - +0x50 against the validated ChildProperties chain head.
 
 It resolves the 53 Function/LuaFunction aliases through the CP32 alias map and counts only canonical direct FFields as the parameter-child candidate set. It requires the canonical UFunction child-field population to remain 53,057. The earlier CP12 +0x28 relationship counts (20,213 SAME_OUTER / 11 DIFFERENT_OUTER) are now an explicit reconciliation gate.
+
+The final source review also added explicit gates for the 53 CP32 Function/LuaFunction aliases and the allowed UFunction metaclass set. Pointer-slot classification checks known SDK types before the general UObject registry so reflected type targets remain distinguishable in the sidecar. The prior CP12 +0x28 SAME_OUTER / DIFFERENT_OUTER population is required to match exactly.
 
 The survey then reports:
 - aligned raw U8/U16/U32/U64 candidate distributions from +0x60 to +0xDF;
