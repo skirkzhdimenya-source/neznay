@@ -1,0 +1,557 @@
+SILVER PALACE UFUNCTION HEADER / NATIVE USE IDA CROSS-CHECK — CP40
+==================================================================
+Purpose: independently cross-check CP39's UFunction +0xD8 executable-pointer candidate against IDA function boundaries, and inspect only UE/UFunction-anchored code for exact +0xB4/+0xB6/+0xB8/+0xD8 memory operands.
+This is a static, read-only IDA database inspection. No global instruction-displacement census and no IDB mutation are performed.
+Core runtime pointers are converted to IDA EAs by subtracting the CP35-confirmed core slide 0x4D0000.
+
+ARCHIVE_CLASSIFICATION=CHAT_RECEIPT
+TRANSCRIPTION_STATUS=NORMALIZED_FROM_USER_PASTED_CHAT_TEXT
+BYTE_IDENTITY_TO_LOCAL_IDA_REPORT=NOT_CLAIMED
+NOTE=Line endings and chat-rendered escaped spacing have been normalized; technical report content is transcribed below.
+
+ACTUAL_IMAGEBASE=0x100000000
+INPUT_FILE=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+INPUT_FILE_BYTES=223521760
+INPUT_FILE_SHA256=978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b
+INPUT_FILE_UUID=149022EB5FDB350F8818F8AB7AE9DAA0
+EXPECTED_CORE_UUID=149022EB5FDB350F8818F8AB7AE9DAA0
+IDA_CORE_IMAGE_IDENTITY=EXACT_SHA256_AND_UUID_MATCH
+CORE_RUNTIME_SLIDE=0x4D0000
+RUNTIME_TO_IDA_CONVERSION=IDA_EA = CORE_RUNTIME_VA - 0x4D0000
+IDA_IMAGEBASE_CHECK=PASS
+
+CP39_SIDECAR_INPUT
+SIDECAR_PATH=/tmp/SilverPalace_SDK_UFunction_Header_Survey_CP39_20261221_103305.jsonl.gz
+SIDECAR_BYTES=3129643
+SIDECAR_SHA256=bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987
+SIDECAR_GIT_BLOB_EXPECTED=f0c7e3624f91a6c9765b9d6f9ce0908acbe33ce5
+SIDECAR_RECORD_COUNTS={'sdk_ufunction_header_survey_manifest': 1, 'sdk_ufunction_header_candidate': 23141, 'sdk_ufunction_child_field_candidate': 53057}
+SIDECAR_MANIFEST_SCHEMA='silver-palace-core-sdk-ufunction-header-survey/1'
+
+A. CP39 +0xD8 TARGETS MAPPED INTO THE ACTIVE IDA IMAGE
+UFUNCTION_ROWS_TOTAL=23141
+ROWS_WITH_MAIN_IMAGE_EXEC_PLUS_D8=23136
+UNIQUE_PLUS_D8_IDA_TARGETS=19257
+PLUS_D8_IDA_TARGET_STATUS_COUNTS={'EXACT_FUNCTION_ENTRY': 23136, 'LOADED_CODE_BYTES': 23136, 'NULL_OR_MISSING': 5}
+Most frequent target functions:
+  TARGET ea=0x1013EFAE8 rows=3784 state=ENTRY name='sub_1013EFAE8'
+  TARGET ea=0x104D046BC rows=61 state=ENTRY name='sub_104D046BC'
+  TARGET ea=0x104D04168 rows=7 state=ENTRY name='sub_104D04168'
+  TARGET ea=0x1060948EC rows=2 state=ENTRY name='sub_1060948EC'
+  TARGET ea=0x106093FB4 rows=2 state=ENTRY name='sub_106093FB4'
+  TARGET ea=0x10608FD6C rows=2 state=ENTRY name='sub_10608FD6C'
+  TARGET ea=0x106092694 rows=2 state=ENTRY name='sub_106092694'
+  TARGET ea=0x106090198 rows=2 state=ENTRY name='sub_106090198'
+  TARGET ea=0x106092FCC rows=2 state=ENTRY name='sub_106092FCC'
+  TARGET ea=0x106094BA8 rows=2 state=ENTRY name='sub_106094BA8'
+  TARGET ea=0x106092898 rows=2 state=ENTRY name='sub_106092898'
+  TARGET ea=0x1060944D8 rows=2 state=ENTRY name='sub_1060944D8'
+  TARGET ea=0x106092258 rows=2 state=ENTRY name='sub_106092258'
+  TARGET ea=0x1060932C4 rows=2 state=ENTRY name='sub_1060932C4'
+  TARGET ea=0x106093B48 rows=2 state=ENTRY name='sub_106093B48'
+  TARGET ea=0x1060940CC rows=2 state=ENTRY name='sub_1060940CC'
+  TARGET ea=0x106093AE4 rows=2 state=ENTRY name='sub_106093AE4'
+  TARGET ea=0x106091B70 rows=2 state=ENTRY name='sub_106091B70'
+  TARGET ea=0x106093D94 rows=2 state=ENTRY name='sub_106093D94'
+  TARGET ea=0x106093598 rows=2 state=ENTRY name='sub_106093598'
+  TARGET ea=0x106093898 rows=2 state=ENTRY name='sub_106093898'
+  TARGET ea=0x106092AF4 rows=2 state=ENTRY name='sub_106092AF4'
+  TARGET ea=0x106093C98 rows=2 state=ENTRY name='sub_106093C98'
+  TARGET ea=0x106082CA4 rows=2 state=ENTRY name='sub_106082CA4'
+EXACT_FUNCTION_ENTRY_TARGETS=19257
+  TARGET_FUNCTION 0x1013EFAE8-0x1013EFC04 size=0x11C name='sub_1013EFAE8' source_rows=3784
+    0x1013EFAE8: STP             X24, X23, [SP,#-0x10+var_30]!
+    0x1013EFAEC: STP             X22, X21, [SP,#0x30+var_20]
+    0x1013EFAF0: STP             X20, X19, [SP,#0x30+var_10]
+    0x1013EFAF4: STP             X29, X30, [SP,#0x30+var_s0]
+    0x1013EFAF8: ADD             X29, SP, #0x30
+    0x1013EFAFC: MOV             X19, X2
+    0x1013EFB00: MOV             X20, X1
+    0x1013EFB04: MOV             X22, X0
+    0x1013EFB08: LDR             X21, [X1,#0x10]
+    0x1013EFB0C: LDR             X8, [X0]
+    0x1013EFB10: LDR             X8, [X8,#0x278]
+    0x1013EFB14: MOV             X1, X21
+    0x1013EFB18: MOV             X2, #0
+    0x1013EFB1C: BLR             X8
+    0x1013EFB20: MOV             X23, X0
+    0x1013EFB24: TBZ             W0, #0, loc_1013EFB48
+    0x1013EFB28: LDR             X2, [X20,#0x28]
+    0x1013EFB2C: LDR             X3, [X20,#0x80]
+  TARGET_FUNCTION 0x104D046BC-0x104D04870 size=0x1B4 name='sub_104D046BC' source_rows=61
+    0x104D046BC: SUB             SP, SP, #0x80
+    0x104D046C0: STP             X24, X23, [SP,#0x70+var_30]
+    0x104D046C4: STP             X22, X21, [SP,#0x70+var_20]
+    0x104D046C8: STP             X20, X19, [SP,#0x70+var_10]
+    0x104D046CC: STP             X29, X30, [SP,#0x70+var_s0]
+    0x104D046D0: ADD             X29, SP, #0x70
+    0x104D046D4: LDR             X22, [X1,#0x90]
+    0x104D046D8: CBZ             X22, loc_104D047E8
+    0x104D046DC: MOV             X19, X2
+    0x104D046E0: MOV             X20, X1
+    0x104D046E4: MOV             X21, X0
+    0x104D046E8: ADRP            X8, #qword_10D57FF48@PAGE
+    0x104D046EC: LDR             X8, [X8,#qword_10D57FF48@PAGEOFF]
+    0x104D046F0: CBZ             X8, loc_104D0470C
+    0x104D046F4: LDR             X9, [X22,#0x10]
+    0x104D046F8: LDRSW           X10, [X8,#0x38]
+    0x104D046FC: LDR             W11, [X9,#0x38]
+    0x104D04700: CMP             W10, W11
+  TARGET_FUNCTION 0x104D04168-0x104D042CC size=0x164 name='sub_104D04168' source_rows=7
+    0x104D04168: SUB             SP, SP, #0x80
+    0x104D0416C: STP             X24, X23, [SP,#0x70+var_30]
+    0x104D04170: STP             X22, X21, [SP,#0x70+var_20]
+    0x104D04174: STP             X20, X19, [SP,#0x70+var_10]
+    0x104D04178: STP             X29, X30, [SP,#0x70+var_s0]
+    0x104D0417C: ADD             X29, SP, #0x70
+    0x104D04180: MOV             X19, X2
+    0x104D04184: MOV             X20, X1
+    0x104D04188: MOV             X21, X0
+    0x104D0418C: LDR             X22, [X1,#0x90]
+    0x104D04190: CBZ             X22, loc_104D04260
+    0x104D04194: ADRP            X8, #qword_10D57FF48@PAGE
+    0x104D04198: LDR             X8, [X8,#qword_10D57FF48@PAGEOFF]
+    0x104D0419C: CBZ             X8, loc_104D041B8
+    0x104D041A0: LDR             X9, [X22,#0x10]
+    0x104D041A4: LDRSW           X10, [X8,#0x38]
+    0x104D041A8: LDR             W11, [X9,#0x38]
+    0x104D041AC: CMP             W10, W11
+  TARGET_FUNCTION 0x105CDFE8C-0x105CDFF54 size=0xC8 name='sub_105CDFE8C' source_rows=2
+    0x105CDFE8C: SUB             SP, SP, #0x30
+    0x105CDFE90: STP             X20, X19, [SP,#0x20+var_10]
+    0x105CDFE94: STP             X29, X30, [SP,#0x20+var_s0]
+    0x105CDFE98: ADD             X29, SP, #0x20
+    0x105CDFE9C: MOV             X20, X1
+    0x105CDFEA0: MOV             X19, X0
+    0x105CDFEA4: STR XZR, [SP,#0x20+var_18]
+    0x105CDFEA8: BL sub_101382188
+    0x105CDFEAC: LDR X8, [X20,#0x20]
+    0x105CDFEB0: CBZ X8, loc_105CDFEE8
+    0x105CDFEB4: LDR X1, [X20,#0x18]
+    0x105CDFEB8: ADD X2, SP, #0x20+var_18
+    0x105CDFEBC: MOV X0, X20
+    0x105CDFEC0: BL sub_1013EE720
+    0x105CDFEC4: STR XZR, [SP,#0x20+var_20]
+    0x105CDFEC8: BL sub_101382188
+    0x105CDFECC: LDR X8, [X20,#0x20]
+    0x105CDFED0: CBZ X8, loc_105CDFF10
+  TARGET_FUNCTION 0x105CDFF98-0x105CE0060 size=0xC8 name='sub_105CDFF98'
+    0x105CDFF98: SUB SP, SP, #0x30
+    0x105CDFF9C: STP X20, X19, [SP,#0x20+var_10]
+    0x105CDFFA0: STP X29, X30, [SP,#0x20+var_s0]
+    0x105CDFFA4: ADD X29, SP, #0x20
+    0x105CDFFA8: MOV X20, X1
+    0x105CDFFAC: MOV X19, X0
+    0x105CDFFB0: STR XZR, [SP,#0x20+var_18]
+    0x105CDFFB4: BL sub_101382188
+    0x105CDFFB8: LDR X8, [X20,#0x20]
+    0x105CDFFBC: CBZ X8, loc_105CDFFF4
+    0x105CDFFC0: LDR X1, [X20,#0x18]
+    0x105CDFFC4: ADD X2, SP, #0x20+var_18
+    0x105CDFFC8: MOV X0, X20
+    0x105CDFFCC: BL sub_1013EE720
+    0x105CDFFD0: STR XZR, [SP,#0x20+var_20]
+    0x105CDFFD4: BL sub_101382188
+    0x105CDFFD8: LDR X8, [X20,#0x20]
+    0x105CDFFDC: CBZ X8, loc_105CE001C
+  TARGET_FUNCTION 0x106082910-0x106082924 size=0x14 name='sub_106082910'
+    0x106082910: LDR X8, [X1,#0x20]
+    0x106082914: CMP X8, #0
+    0x106082918: CINC X8, X8, NE
+    0x10608291C: STR X8, [X1,#0x20]
+    0x106082920: B sub_1068BE64C
+  TARGET_FUNCTION 0x1060829B4-0x106082A34 size=0x80 name='sub_1060829B4'
+    0x1060829B4: SUB SP, SP, #0x30
+    0x1060829B8: STP X20, X19, [SP,#0x20+var_10]
+    0x1060829BC: STP X29, X30, [SP,#0x20+var_s0]
+    0x1060829C0: ADD X29, SP, #0x20
+    0x1060829C4: MOV X20, X1
+    0x1060829C8: MOV X19, X0
+    0x1060829CC: STRB WZR, [SP,#0x30+var_11]
+    0x1060829D0: BL sub_1012D67C8
+    0x1060829D4: LDR X8, [X20,#0x20]
+    0x1060829D8: CBZ X8, loc_1060829F0
+    0x1060829DC: LDR X1, [X20,#0x18]
+    0x1060829E0: ADD X2, SP, #0x30+var_11
+    0x1060829E4: MOV X0, X20
+    0x1060829E8: BL sub_1013EE720
+    0x1060829EC: B loc_106082A08
+    0x1060829F0: LDR X2, [X20,#0x88]
+    0x1060829F4: LDR X8, [X2,#0x18]
+    0x1060829F8: STR X8, [X20,#0x88]
+  TARGET_FUNCTION 0x106082AC4-0x106082B44 size=0x80 name='sub_106082AC4'
+    0x106082AC4: SUB SP, SP, #0x30
+    0x106082AC8: STP X20, X19, [SP,#0x20+var_10]
+    0x106082ACC: STP X29, X30, [SP,#0x20+var_s0]
+    0x106082AD0: ADD X29, SP, #0x20
+    0x106082AD4: MOV X20, X1
+    0x106082AD8: MOV X19, X0
+    0x106082ADC: STRB WZR, [SP,#0x30+var_11]
+    0x106082AE0: BL sub_1012D67C8
+    0x106082AE4: LDR X8, [X20,#0x20]
+    0x106082AE8: CBZ X8, loc_106082B00
+    0x106082AEC: LDR X1, [X20,#0x18]
+    0x106082AF0: ADD X2, SP, #0x30+var_11
+    0x106082AF4: MOV X0, X20
+    0x106082AF8: BL sub_1013EE720
+    0x106082AFC: B loc_106082B18
+    0x106082B00: LDR X2, [X20,#0x88]
+    0x106082B04: LDR X8, [X2,#0x18]
+    0x106082B08: STR X8, [X20,#0x88]
+  TARGET_FUNCTION 0x106082CA4-0x106082CB8 size=0x14 name='sub_106082CA4'
+    0x106082CA4: LDR X8, [X1,#0x20]
+    0x106082CA8: CMP X8, #0
+    0x106082CAC: CINC X8, X8, NE
+    0x106082CB0: STR X8, [X1,#0x20]
+    0x106082CB4: B sub_1068BE620
+  TARGET_FUNCTION 0x106082D48-0x106082DC8 size=0x80 name='sub_106082D48'
+    0x106082D48: SUB SP, SP, #0x30
+    0x106082D4C: STP X20, X19, [SP,#0x20+var_10]
+    0x106082D50: STP X29, X30, [SP,#0x20+var_s0]
+    0x106082D54: ADD X29, SP, #0x20
+    0x106082D58: MOV X20, X1
+    0x106082D5C: MOV X19, X0
+    0x106082D60: STR XZR, [SP,#0x30+var_18]
+    0x106082D64: BL sub_1013B5720
+    0x106082D68: LDR X8, [X20,#0x20]
+    0x106082D6C: CBZ X8, loc_106082D84
+    0x106082D70: LDR X1, [X20,#0x18]
+    0x106082D74: ADD X2, SP, #0x30+var_18
+    0x106082D78: MOV X0, X20
+    0x106082D7C: BL sub_1013EE720
+    0x106082D80: B loc_106082D9C
+    0x106082D84: LDR X2, [X20,#0x88]
+    0x106082D88: LDR X8, [X2,#0x18]
+    0x106082D8C: STR X8, [X20,#0x88]
+  TARGET_FUNCTION 0x106082E58-0x106082ED8 size=0x80 name='sub_106082E58'
+    0x106082E58: SUB SP, SP, #0x30
+    0x106082E5C: STP X20, X19, [SP,#0x20+var_10]
+    0x106082E60: STP X29, X30, [SP,#0x30+var_10]
+    0x106082E64: ADD X29, SP, #0x20
+    0x106082E68: MOV X20, X1
+    0x106082E6C: MOV X19, X0
+    0x106082E70: STR XZR, [SP,#0x30+var_18]
+    0x106082E74: BL sub_101382188
+    0x106082E78: LDR X8, [X20,#0x20]
+    0x106082E7C: CBZ X8, loc_106082E94
+    0x106082E80: LDR X1, [X20,#0x18]
+    0x106082E84: ADD X2, SP, #0x30+var_18
+    0x106082E88: MOV X0, X20
+    0x106082E8C: BL sub_1013EE720
+    0x106082E90: B loc_106082EAC
+    0x106082E94: LDR X2, [X20,#0x88]
+    0x106082E98: LDR X8, [X2,#0x18]
+    0x106082E9C: STR X8, [X20,#0x88]
+  TARGET_FUNCTION 0x106082F68-0x106082FE8 size=0x80 name='sub_106082F68'
+    0x106082F68: SUB SP, SP, #0x30
+    0x106082F6C: STP X20, X19, [SP,#0x20+var_10]
+    0x106082F70: STP X29, X30, [SP,#0x30+var_s0]
+    0x106082F74: ADD X29, SP, #0x20
+    0x106082F78: MOV X20, X1
+    0x106082F7C: MOV X19, X0
+    0x106082F80: STR XZR, [SP,#0x30+var_18]
+    0x106082F84: BL sub_101382188
+    0x106082F88: LDR X8, [X20,#0x20]
+    0x106082F8C: CBZ X8, loc_106082FA4
+    0x106082F90: LDR X1, [X20,#0x18]
+    0x106082F94: ADD X2, SP, #0x30+var_18
+    0x106082F98: MOV X0, X20
+    0x106082F9C: BL sub_1013EE720
+    0x106082FA0: B loc_106082FBC
+    0x106082FA4: LDR X2, [X20,#0x88]
+    0x106082FA8: LDR X8, [X2,#0x18]
+    0x106082FAC: STR X8, [X20,#0x88]
+  TARGET_FUNCTION 0x10608FD6C-0x10608FFA4 size=0x238 name='sub_10608FD6C'
+    0x10608FD6C: SUB SP, SP, #0x80
+    0x10608FD70: STP X24, X23, [SP,#0x70+var_30]
+    0x10608FD74: STP X22, X21, [SP,#0x70+var_20]
+    0x10608FD78: STP X20, X19, [SP,#0x70+var_10]
+    0x10608FD7C: STP X29, X30, [SP,#0x70+var_s0]
+    0x10608FD80: ADD X29, SP, #0x70
+    0x10608FD84: MOV X19, X2
+    0x10608FD88: MOV X21, X1
+    0x10608FD8C: MOV X20, X0
+    0x10608FD90: STUR WZR, [X29,#var_34]
+    0x10608FD94: BL sub_1013B5030
+    0x10608FD98: LDR X8, [X21,#0x20]
+    0x10608FD9C: CBZ X8, loc_10608FDD8
+    0x10608FDA0: LDR X1, [X21,#0x18]
+    0x10608FDA4: SUB X2, X29, #-var_34
+    0x10608FDA8: MOV X0, X21
+    0x10608FDAC: BL sub_1013EE720
+    0x10608FDB0: MOV X23, X21
+  TARGET_FUNCTION 0x106090198-0x1060903C8 size=0x230 name='sub_106090198'
+    0x106090198: SUB SP, SP, #0x80
+    0x10609019C: STP X22, X21, [SP,#0x70+var_20]
+    0x1060901A0: STP X20, X19, [SP,#0x70+var_10]
+    0x1060901A4: STP X29, X30, [SP,#0x70+var_s0]
+    0x1060901A8: ADD X29, SP, #0x70
+    0x1060901AC: MOV X19, X2
+    0x1060901B0: MOV X21, X1
+    0x1060901B4: MOV X20, X0
+    0x1060901B8: STP XZR, XZR, [X29,#var_30]
+    0x1060901BC: BL sub_101402A5C
+    0x1060901C0: LDR X8, [X21,#0x20]
+    0x1060901C4: CBZ X8, loc_10609027C
+    0x1060901C8: LDR X1, [X21,#0x18]
+    0x1060901CC: SUB X2, X29, #-var_30
+    0x1060901D0: MOV X0, X21
+    0x1060901D4: BL sub_1013EE720
+    0x1060901D8: STR XZR, [SP,#0x70+var_38]
+    0x1060901DC: BL sub_101382188
+  TARGET_FUNCTION 0x106091B70-0x106091C00 size=0x90 name='sub_106091B70'
+    0x106091B70: SUB SP, SP, #0x40
+    0x106091B74: STP X22, X21, [SP,#0x30+var_20]
+    0x106091B78: STP X20, X19, [SP,#0x30+var_10]
+    0x106091B7C: STP X29, X30, [SP,#0x30+var_s0]
+    0x106091B80: ADD X29, SP, #0x30
+    0x106091B84: MOV X19, X2
+    0x106091B88: MOV X21, X1
+    0x106091B8C: MOV X20, X0
+    0x106091B90: STR WZR, [SP,#0x30+var_24]
+    0x106091B94: BL sub_1013B5030
+    0x106091B98: LDR X8, [X21,#0x20]
+    0x106091B9C: CBZ X8, loc_106091BB4
+    0x106091BA0: LDR X1, [X21,#0x18]
+    0x106091BA4: ADD X2, SP, #0x30+var_24
+    0x106091BA8: MOV X0, X21
+    0x106091BAC: BL sub_1013EE720
+    0x106091BB0: B loc_106091BCC
+    0x106091BB4: LDR X2, [X21,#0x88]
+
+UFUNCTION_REFLECTION_STRING_ANCHORS=14
+UFUNCTION_REFLECTION_NAMED_FUNCTIONS=16
+STRING_ANCHOR ea=0x10A3C8948 hits=['ufunction'] xrefs=3 value='ExecuteLuaBinding_UFunction_OneParam_float_CPP'
+  STRING_XREF from=0x10C42A4C0 type=1 function=<none> instruction=DCQ aExecuteluabind_11
+  STRING_XREF from=0x10C42C2C8 type=1 function=<none> instruction=DCQ aExecuteluabind_11
+  STRING_XREF from=0x10C42C9D0 type=1 function=<none> instruction=DCQ aExecuteluabind_11
+STRING_ANCHOR ea=0x10A15D4F2 hits=['processevent'] xrefs=2 value='processEventOnWorkerQueue:'
+  STRING_XREF from=0x10A014804 type=1 function=0x10A014800:_objc_msgSend$processEventOnWorkerQueue: insn=LDR X1, [X1,#selRef_processEventOnWorkerQueue_@PAGEOFF]
+  STRING_XREF from=0x10CFED790 type=1 function=<none> instruction=DCQ sel_processEventOnWorkerQueue_
+STRING_ANCHOR ea=0x10A15D514 hits=['processevent'] xrefs=2 value='processEvents:'
+  STRING_XREF from=0x10A014824 type=1 function=0x10A014820:_objc_msgSend$processEvents: insn=LDR X1, [X1,#selRef_processEvents_@PAGEOFF]
+  STRING_XREF from=0x10CFED798 type=1 function=<none> instruction=DCQ sel_processEvents_
+STRING_ANCHOR ea=0x10A17A919 hits=['processevent'] xrefs=2 value='shouldProcessEvent:dailyCounts:isPublicEvent:isNewEventType:'
+  STRING_XREF from=0x10A02E744 type=1 function=0x10A02E740:_objc_msgSend$shouldProcessEvent:dailyCounts:isPublicEvent:isNewEventType: insn=LDR X1, [X1,#selRef_shouldProcessEvent_dailyCounts_isPublicEvent_isNewEventType_@PAGEOFF]
+  STRING_XREF from=0x10CFF3F68 type=1 function=<none> instruction=DCQ sel_shouldProcessEvent_dailyCounts_isPublicEvent_isNewEventType_
+STRING_ANCHOR ea=0x10A1D66A8 hits=['processevent'] xrefs=1 value='processEventOnWorkerQueue:'
+  STRING_XREF from=0x10CF22610 type=1 function=<none> instruction=__CFString "__processEventOnWorkerQueue:"
+STRING_ANCHOR ea=0x10A274395 hits=['callfunction'] xrefs=1 value='AnimNode_CallFunction'
+  STRING_XREF from=0x10B7D2530 type=1 function=<none> instruction=DCQ aAnimnodeCallfu
+STRING_ANCHOR ea=0x10A909BA0 hits=['callfunction'] xrefs=1 value="CallFunctionByNameWithArguments: Not Parsed '%s'"
+  STRING_XREF from=0x10B6426A8 type=1 function=<none> instruction=DCQ aCallfunctionby
+STRING_ANCHOR ea=0x10A909C6C hits=['callfunction'] xrefs=1 value="CallFunctionByNameWithArguments: Function not found '%s'"
+  STRING_XREF from=0x10B6426E8 type=1 function=<none> instruction=DCQ aCallfunctionby_0
+STRING_ANCHOR ea=0x10AD3A214 hits=['ufunction'] xrefs=1 value="attempt to call UFunction '%s' on released object."
+  STRING_XREF from=0x104CFADE8 type=1 function=0x104CFABF4:sub_104CFABF4 instruction=ADRL X0, aAttemptToCallU_0
+STRING_ANCHOR ea=0x10AD3A390 hits=['ufunction'] xrefs=1 value="attempt to call UFunction '%s' in lua Initialize function on object '%s'."
+  STRING_XREF from=0x104CFB150 type=1 function=0x104CFABF4:sub_104CFABF4 instruction=ADRL X0, aAttemptToCallU_1
+STRING_ANCHOR ea=0x10AB5D364 hits=['callfunction'] xrefs=0 value='nimNode_CallFunction'
+STRING_ANCHOR ea=0x10AD39470 hits=['ufunction'] xrefs=0 value='nvalid parameter type calling ufunction : %s,parameter : %d, error msg : %s'
+STRING_ANCHOR ea=0x10AD3A27C hits=['ufunction'] xrefs=0 value="ttempt to call UFunction '%s' on NULL object. (check the usage of ':' and '.')"
+STRING_ANCHOR ea=0x10AD3A31C hits=['ufunction'] xrefs=0 value="ttempt to call UFunction '%s' on Unreachable object '%s'."
+
+RELATED_FUNCTION_NAME ea=0x1002ABE00 name='-[FBSDKRestrictiveDataFilterManager processEvents:]' hits=['processevent'] function=0x1002ABE00-0x1002ABFBC
+RELATED_FUNCTION_NAME ea=0x1002E34E8 name='-[FBSDKBlocklistEventsManager processEvents:]' hits=['processevent'] function=0x1002E34E8-0x1002E3538
+RELATED_FUNCTION_NAME ea=0x1002EA8C4 name='_s12FBSDKCoreKit24EventDeactivationManagerC13processEventsyySo14NSMutableArrayCF' hits=['processevent'] function=0x1002EA8C4-0x1002EAC40
+RELATED_FUNCTION_NAME ea=0x1002EAC40 name='-[\_TtC12FBSDKCoreKit24EventDeactivationManager processEvents:]' hits=['processevent'] function=0x1002EAC40-0x1002EAC84
+RELATED_FUNCTION_NAME ea=0x100337D28 name='-[FBSDKRedactedEventsManager processEvents:]' hits=['processevent'] function=0x100337D28-0x100337D78
+RELATED_FUNCTION_NAME ea=0x10055C144 name='-[APMConditionalUserPropertyController processEventOnWorkerQueue:]' hits=['processevent'] function=0x10055C144-0x10055C400
+RELATED_FUNCTION_NAME ea=0x10059BCFC name='-[APMMeasurement shouldProcessEvent:dailyCounts:isPublicEvent:isNewEventType:]' function=0x10059BCFC-0x10059C41C
+RELATED_FUNCTION_NAME ea=0x100DC803C name='_criAtomEx_ExecuteAudioProcessInternal' hits=['processinternal'] function=0x100DC803C-0x100DC81EC
+RELATED_FUNCTION_NAME ea=0x100E1DE08 name='_criAtomInstrument_ProcessEvents' hits=['processevent'] function=0x100E1DE08-0x100E1DE18
+RELATED_FUNCTION_NAME ea=0x100E36B38 name='_criAtomPlayer_ProcessEvents' hits=['processevent'] function=0x100E36B38-0x100E36B6C
+RELATED_FUNCTION_NAME ea=0x107C10460 name='j__objc_msgSend$processEventOnWorkerQueue:' hits=['processevent'] function=0x107C10460-0x107C10464
+RELATED_FUNCTION_NAME ea=0x107C10464 name='j__objc_msgSend$processEvents:' hits=['processevent'] function=0x107C10464-0x107C10468
+RELATED_FUNCTION_NAME ea=0x107C135E4 name='j__objc_msgSend$shouldProcessEvent:dailyCounts:isPublicEvent:isNewEventType:' hits=['processevent'] function=0x107C135E4-0x107C135E8
+
+ANCHORED_FUNCTIONS_INSPECTED=17
+ANCHORED_EXACT_OFFSET_SITE_COUNTS={184: 4}
+
+UFUNCTION_CASE label=CP39_REPORTED_SAMPLE:SetWidgetAlignment name='SetWidgetAlignment' metaclass='Function' address=0x76E8C9A10 canonical=True alias_of=None
+  HEADER_CANDIDATES +0xB4_U8=6 +0xB6_U16=25 +0xB8_U16=65535 field_extent_candidate=369
+  CHILD_FIELDS total=87 bit7_count=6 bit7_counter=6 bit10_count=0 bit10_counter=0
+  BIT7_FIELD name='Widget' class='ObjectProperty' offset=0 size=8 flags=2251868533686932
+  BIT7_FIELD name='VerticalAlignment' class='ByteProperty' offset=8 size=1 flags=2251869606904468
+  BIT7_FIELD name='HorizontalAlignment' class='ByteProperty' offset=9 size=1 flags=2251869606904468
+  BIT7_FIELD name='SizeRule' class='ByteProperty' offset=10 size=1 flags=2251869606904468
+  BIT7_FIELD name='__WorldContext' class='ObjectProperty' offset=16 size=8 flags=2251868533162644
+  BIT7_FIELD name='Succeed' class='BoolProperty' offset=24 size=1 flags=2251869606904704
+  D8_POINTER_CORE_RUNTIME=0x1018BFAE8 classification='MAIN_IMAGE_EXEC:__TEXT'
+  D8_POINTER_IDA_EA=0x1013EFAE8 state=EXACT_FUNCTION_ENTRY function=0x1013EFAE8-0x1013EFC04 name='sub_1013EFAE8'
+  DECOMPILER_STATUS=OK label=D8_target_SetWidgetAlignment
+  PSEUDOCODE_BEGIN
+void __fastcall sub_1013EFAE8(__int64 a1, _QWORD *a2, char *a3)
+{
+  __int64 v6; // x21
+  __int64 v7; // x0
+  __int64 v9; // x0
+  __int64 v10; // x20
+  int v11; // w21
+
+  v6 = a2[2];
+  v7 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD))(*(_QWORD *)a1 + 632LL))(a1, v6, 0);
+  if ((v7 & 1) != 0)
+    v7 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD, _QWORD, _QWORD))(*(_QWORD *)a1 + 640LL))(
+           a1,
+           v6,
+           a2[5],
+           a2[16],
+           0);
+  if ((v7 & 2) != 0)
+  {
+    sub_1013EFC04(v7, a2, a3);
+  }
+  else
+  {
+    v9 = sub_10129CFCC(v6);
+    if (v9 != 0)
+    {
+      v10 = v9;
+      if (*(int *)(v9 + 44) >= 1)
+      {
+        v11 = 0;
+        do
+        {
+          while ((~*(_QWORD *)(v10 + 56) & 0x1000000200LL) == 0)
+          {
+            j__bzero(a3, *(int *)(v10 + 48));
+            ++v11;
+            a3 += *(int *)(v10 + 48);
+            if (v11 >= *(_DWORD *)(v10 + 44))
+              return;
+          }
+          (*(void (__fastcall **)(__int64, char *))(*(_QWORD *)v10 + 312LL))(v10, a3);
+          ++v11;
+          a3 += *(int *)(v10 + 48);
+        }
+        while (v11 < *(int *)(v10 + 44));
+      }
+    }
+  }
+}
+
+UFUNCTION_CASE label=CP39_REPORTED_SAMPLE:SetWidgetPadding name='SetWidgetPadding' metaclass='Function' address=0x76E8C9910 canonical=True alias_of=None
+  HEADER_CANDIDATES +0xB4_U8=4 +0xB6_U16=33 +0xB8_U16=65535 field_extent_candidate=366
+  CHILD_FIELDS total=81 bit7_count=4 bit7_counter=4 bit10_count=0 bit10_counter=0
+  BIT7_FIELD name='Widget' class='ObjectProperty' offset=0 size=8 flags=2251868533686932
+  BIT7_FIELD name='Padding' class='StructProperty' offset=8 size=16 flags=69793219220
+  BIT7_FIELD name='__WorldContext' class='ObjectProperty' offset=24 size=8 flags=2251868533162644
+  BIT7_FIELD name='Succeed' class='BoolProperty' offset=32 size=1 flags=2251869606904704
+  D8_POINTER_CORE_RUNTIME=0x1018BFAE8 classification='MAIN_IMAGE_EXEC:__TEXT'
+  D8_POINTER_IDA_EA=0x1013EFAE8 state=EXACT_FUNCTION_ENTRY function=0x1013EFAE8-0x1013EFC04 name='sub_1013EFAE8'
+
+UFUNCTION_CASE label=CP39_REPORTED_SAMPLE:QuickSortString name='QuickSortString' metaclass='Function' address=0x76E8CA310 canonical=True alias_of=None
+  HEADER_CANDIDATES +0xB4_U8=4 +0xB6_U16=48 +0xB8_U16=65535 field_extent_candidate=584
+  CHILD_FIELDS total=69 bit7_count=4 bit7_counter=4
+  BIT7_FIELD name='IndexAndDataPairs' class='ArrayProperty' offset=0 size=16 flags=134218132
+  BIT7_FIELD name='Descending' class='BoolProperty' offset=16 size=1 flags=2251869606904468
+  BIT7_FIELD name='__WorldContext' class='ObjectProperty' offset=24 size=8 flags=2251868533162644
+  BIT7_FIELD name='OutPairs' class='ArrayProperty' offset=32 size=16 flags=384
+  D8_POINTER_CORE_RUNTIME=0x1018BFAE8 classification='MAIN_IMAGE_EXEC:__TEXT'
+  D8_POINTER_IDA_EA=0x1013EFAE8 state=EXACT_FUNCTION_ENTRY function=0x1013EFAE8-0x1013EFC04 name='sub_1013EFAE8'
+
+UFUNCTION_CASE label=CP39_REPORTED_SAMPLE:OnHitPerformance name='OnHitPerformance' metaclass='Function' address=0x75A8E6A10 canonical=True alias_of=None
+  HEADER_CANDIDATES +0xB4_U8=5 +0xB6_U16=305 +0xB8_U16=65535 field_extent_candidate=1524
+  CHILD_FIELDS total=79 bit7_count=5 bit7_counter=5
+  BIT7_FIELD name='HitComponent' class='ObjectProperty' offset=0 size=8 flags=2251868533686932
+  BIT7_FIELD name='OtherActor' class='ObjectProperty' offset=8 size=8 flags=2251868533162644
+  BIT7_FIELD name='Impulse' class='StructProperty' offset=16 size=24 flags=2251869606904468
+  BIT7_FIELD name='HitResult' class='StructProperty' offset=40 size=264 flags=619549032596
+  BIT7_FIELD name='DoHit' class='BoolProperty' offset=304 size=1 flags=2251869606904704
+  D8_POINTER_CORE_RUNTIME=0x1018BFAE8 classification='MAIN_IMAGE_EXEC:__TEXT'
+  D8_POINTER_IDA_EA=0x1013EFAE8 state=EXACT_FUNCTION_ENTRY function=0x1013EFAE8-0x1013EFC04 name='sub_1013EFAE8'
+
+UFUNCTION_CASE label=CP39_REPORTED_SAMPLE:Test Point for Occlusion name='Test Point for Occlusion' metaclass='Function' address=0x78734DA10 canonical=True alias_of=None
+  HEADER_CANDIDATES +0xB4_U8=4 +0xB6_U16=64 +0xB8_U16=65535 field_extent_candidate=1676
+  CHILD_FIELDS total=82 bit7_count=4 bit7_counter=4
+  BIT7_FIELD name='Actors to Ignore' class='ArrayProperty' offset=0 size=16 flags=134218132
+  BIT7_FIELD name='Test Location' class='StructProperty' offset=16 size=24 flags=2251869606904468
+  BIT7_FIELD name='Occlusion Profile' class='ArrayProperty' offset=40 size=16 flags=384
+  BIT7_FIELD name='Overall Occlusion' class='DoubleProperty' offset=56 size=8 flags=2251869606904704
+  D8_POINTER_CORE_RUNTIME=0x1018BFAE8 classification='MAIN_IMAGE_EXEC:__TEXT'
+  D8_POINTER_IDA_EA=0x1013EFAE8 state=EXACT_FUNCTION_ENTRY function=0x1013EFAE8-0x1013EFC04 name='sub_1013EFAE8'
+
+UFUNCTION_CASE label=CP39_REPORTED_SAMPLE:ExecuteUbergraph_BP_Weather name='ExecuteUbergraph_BP_Weather' metaclass='Function' address=0x7864CC510 canonical=True alias_of=None
+  HEADER_CANDIDATES +0xB4_U8=1 +0xB6_U16=4 +0xB8_U16=65535 field_extent_candidate=1008
+  CHILD_FIELDS total=78 bit7_count=1 bit7_counter=1
+  BIT7_FIELD name='EntryPoint' class='IntProperty' offset=0 size=4 flags=2251869606904468
+  D8_POINTER_CORE_RUNTIME=0x1018BFAE8 classification='MAIN_IMAGE_EXEC:__TEXT'
+  D8_POINTER_IDA_EA=0x1013EFAE8 state=EXACT_FUNCTION_ENTRY function=0x1013EFAE8-0x1013EFC04 name='sub_1013EFAE8'
+
+UFUNCTION_CASE label=ZERO_CANDIDATE_BIT7_FIELDS name='AbilityConfirmOrCancel__DelegateSignature' metaclass='DelegateFunction' address=0x78A772C10 canonical=True alias_of=None
+  HEADER_CANDIDATES +0xB4_U8=0 +0xB6_U16=0 +0xB8_U16=65535 field_extent_candidate=None
+  CHILD_FIELDS total=0 bit7_count=0 bit7_counter=0 bit10_count=0 bit10_counter=0
+  D8_POINTER_CORE_RUNTIME=0x1018BFAE8 classification='MAIN_IMAGE_EXEC:__TEXT'
+  D8_POINTER_IDA_EA=0x1013EFAE8 state=EXACT_FUNCTION_ENTRY function=0x1013EFAE8-0x1013EFC04 name='sub_1013EFAE8'
+
+UFUNCTION_CASE label=ZERO_CANDIDATE_BIT7_FIELDS name='AbilityListGranted' metaclass='Function' address=0x78887E610 canonical=True alias_of=None
+  HEADER_CANDIDATES +0xB4_U8=0 +0xB6_U16=0 +0xB8_U16=65535 field_extent_candidate=None
+  CHILD_FIELDS total=0 bit7_count=0 bit10_count=0
+  D8_POINTER_CORE_RUNTIME=0x1099A73C8 classification='MAIN_IMAGE_EXEC:__TEXT'
+  D8_POINTER_IDA_EA=0x1094D73C8 state=EXACT_FUNCTION_ENTRY function=0x1094D73C8-0x1094D73DC name='sub_1094D73C8'
+
+UFUNCTION_CASE label=B4_COUNT_AND_B6_EXTENT_EXACT name='_GetConvertedTextFromLocalizationIdsAndTryRemember' metaclass='Function' address=0x78919E110 canonical=True alias_of=None
+  HEADER_CANDIDATES +0xB4_U8=4 +0xB6_U16=56 +0xB8_U16=40 field_extent_candidate=56
+  CHILD_FIELDS total=4 bit7_count=4 bit7_counter=4 bit10_count=1 bit10_counter=1
+  BIT7_FIELD name='ControllerId' class='IntProperty' offset=0 size=4 flags=6755469234274944
+  BIT7_FIELD name='KeyNames' class='ArrayProperty' offset=8 size=16 flags=4503599761589122
+  BIT7_FIELD name='LocalizationIds' class='ArrayProperty' offset=24 size=16 flags=4503599761589122
+  BIT7_FIELD name='ReturnValue' class='ArrayProperty' offset=40 size=16 flags=4503599627372416
+  BIT10_FIELD name='ReturnValue' class='ArrayProperty' offset=40 size=16 flags=4503599627372416
+  D8_POINTER_CORE_RUNTIME=0x1051D46BC classification='MAIN_IMAGE_EXEC:__TEXT'
+  D8_POINTER_IDA_EA=0x104D046BC state=EXACT_FUNCTION_ENTRY function=0x104D046BC-0x104D04870 name='sub_104D046BC'
+
+UFUNCTION_CASE label=B4_COUNT_AND_B6_EXTENT_EXACT name='_GetConvertedTextFromLocalizationIdsAndTryRemember__Overridden' metaclass='Function' address=0x7876B0710 canonical=True alias_of=None
+  HEADER_CANDIDATES +0xB4_U8=4 +0xB6_U16=56 +0xB8_U16=40 field_extent_candidate=56
+  CHILD_FIELDS total=4 bit7_count=4 bit7_counter=4 bit10_count=1 bit10_counter=1
+  BIT7_FIELD name='ControllerId' class='IntProperty' offset=0 size=4 flags=6755469234274944
+  BIT7_FIELD name='KeyNames' class='ArrayProperty' offset=8 size=16 flags=4503599761588610
+  BIT7_FIELD name='LocalizationIds' class='ArrayProperty' offset=24 size=16 flags=4503599761588610
+  BIT7_FIELD name='ReturnValue' class='ArrayProperty' offset=40 size=16 flags=4503599627371904
+  BIT10_FIELD name='ReturnValue' class='ArrayProperty' offset=40 size=16 flags=4503599627371904
+  D8_POINTER_CORE_RUNTIME=0x10655FD6C classification='MAIN_IMAGE_EXEC:__TEXT'
+  D8_POINTER_IDA_EA=0x10608FD6C state=EXACT_FUNCTION_ENTRY function=0x10608FD6C-0x10608FFA4 name='sub_10608FD6C'
+
+UFUNCTION_CASE label=UNIQUE_BIT10_FIELD_OFFSET_EQUALS_B8 name='AbandonPlotItem' metaclass='Function' address=0x789269010 canonical=True alias_of=None
+  HEADER_CANDIDATES +0xB4_U8=3 +0xB6_U16=6 +0xB8_U16=5 field_extent_candidate=6
+  CHILD_FIELDS total=3 bit7_count=3 bit7_counter=3 bit10_count=1 bit10_counter=1
+  BIT7_FIELD name='ItemTypeId' class='IntProperty' offset=0 size=4 flags=6755469234274944
+  BIT7_FIELD name='Caller' class='EnumProperty' offset=4 size=1 flags=6755469234274944
+  BIT7_FIELD name='ReturnValue' class='BoolProperty' offset=5 size=1 flags=6755469234276224
+  BIT10_FIELD name='ReturnValue' class='BoolProperty' offset=5 size=1 flags=6755469234276224
+  D8_POINTER_CORE_RUNTIME=0x1066C0328 classification='MAIN_IMAGE_EXEC:__TEXT'
+  D8_POINTER_IDA_EA=0x1061F0328 state=EXACT_FUNCTION_ENTRY function=0x1061F0328-0x1061F0404 name='sub_1061F0328'
+
+UFUNCTION_CASE label=UNIQUE_BIT10_FIELD_OFFSET_EQUALS_B8 name='AbilityTargetDataFromActor' metaclass='Function' address=0x7888B0B10 canonical=True alias_of=None
+  HEADER_CANDIDATES +0xB4_U8=2 +0xB6_U16=48 +0xB8_U16=8 field_extent_candidate=48
+  CHILD_FIELDS total=2 bit7_count=2 bit7_counter=2 bit10_count=1 bit10_counter=1
+  BIT7_FIELD name='Actor' class='ObjectProperty' offset=0 size=8 flags=6755468160533120
+  BIT7_FIELD name='ReturnValue' class='StructProperty' offset=8 size=40 flags=4503599627371904
+  BIT10_FIELD name='ReturnValue' class='StructProperty' offset=8 size=40 flags=4503599627371904
+  D8_POINTER_CORE_RUNTIME=0x109A04BB0 classification='MAIN_IMAGE_EXEC:__TEXT'
+  D8_POINTER_IDA_EA=0x109534BB0 state=EXACT_FUNCTION_ENTRY function=0x109534BB0-0x109534D94 name='sub_109534BB0'
+
+D. INTERPRETATION / SAFETY LIMITS
+A +0xD8 target mapping to an IDA function entry independently supports an executable function-pointer interpretation, but does not alone prove the UFunction member name or dispatch path.
+Exact +0xB4/+0xB6/+0xB8 displacements found only in UE/UFunction string/name-rooted functions are reported. This bounded scan is not evidence that no other code sites exist.
+CP39 child fields include Blueprint-generated temporaries/locals. Candidate bits 7 and 10 remain unnamed; do not treat every direct ChildProperties field as a parameter.
+No automatic function rename, comment, type, structure or instruction-byte change is performed.
+IDB_MODIFIED=NO
+FUNCTION_RENAMES=0
+COMMENTS_ADDED=0
+BYTES_PATCHED=0
+TYPE_INFO_CHANGED=NO
+STRUCTURES_CHANGED=NO
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+GAME_MEMORY_WRITTEN=NO
+CORE_CAPTURED_OR_MODIFIED=NO
+FPropertyLayoutValidated=NO
+UFunctionMemberNamesPromoted=NO
+CPFBitNamesPromoted=NO
+NumParmsValidated=NO
+ParmsSizeValidated=NO
+ReturnValueOffsetValidated=NO
+NativeFuncClassificationValidated=NO
+CP40_STATUS=READ_ONLY_STATIC_IDA_CROSSCHECK_COMPLETE
