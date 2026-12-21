@@ -5509,3 +5509,27 @@ The runner pins CP50 source blob \`fb5a6b7e5bf207947cb9b913dc3dd966a18a5e92\`, e
 After CP50 runs, inspect whether canonical EnumProperty +0x70 resolves to exact canonical/nested FField identities, exported Reflection types, raw UObjects, or unresolved file-backed pointers. If the offline catalogs do not resolve the addresses, the next action may be a narrowly scoped read-only materialization of only those unique EnumProperty +0x70 candidate addresses using the proven CP15/CP19 FField signature and Owner checks. Do not follow arbitrary pointers or repeat a broad FField scan. Keep the 454 NULL ByteProperty enum references, PropertyCollector's 30 records, all four scalar ambiguities (+0x34/+0x38/+0x40 etc.), link semantics, and StructProperty +8 exception explicit.
 
 **Roadmap item 2 — FField/FProperty remains OPEN. \`FPropertyLayoutValidated=NO\`. UFunction/item 3 is still blocked.**
+
+
+## CP50 first user run — assistant-authored provenance-check bug (2026-12-21)
+
+- User run tag: `20261221_152607_86268`.
+- Scope: offline CP37/CP38 SQLite only. No core read, process access, IDA access, or game-memory write.
+- py_compile passed; all 8 original self-tests passed. CP50 audit exited 1 in `verify_manifests()` before property-row queries and before any audit report was emitted.
+- Exact failure: `RuntimeError: CP38 upstream provenance mismatch`.
+- Root cause confirmed by reading CP38 source and CP37/CP38 source reports: CP38 writes `sdk_nested_manifest.cp37_sha256` from the CP37 compressed reference sidecar SHA-256 `9b078f0c0a47219d079cbbeb06cfbbb248d43e216acbae96e6b964adad2bd673`; CP50 incorrectly compared it with the CP37 SQLite database SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`. These are distinct artifacts, not inconsistent database contents.
+- CP37 SQLite pinned identity: 998,715,392 bytes, SHA `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`.
+- CP37 sidecar pinned identity: 6,157,162 bytes, SHA `9b078f0c0a47219d079cbbeb06cfbbb248d43e216acbae96e6b964adad2bd673`.
+- CP38 source confirms the SQLite manifest fields `cp32_sha256` and `cp37_sha256` are written from input gzip hashes. CP37 docs/report confirm the database has its own separate hash.
+- This is a CP50 validation-code bug introduced by the assistant. It is not evidence that the user's SQLite files are corrupt. Because manifest validation stopped the audit, CP50 produced no substantive EnumProperty/ByteProperty findings and no report file.
+- Runner correctly archived its terminal log: `archive/reports/probes/SilverPalace_FField_Enum_Byte_Payload_CP50_Terminal_20261221_152607_86268.txt`; Git blob `cb7561306cbb687fe2066c76049e9db5f2530c1b`; archive commit `2523cddcf44755bab226d8ef1c3071887fa1119c`; byte readback PASS. The runner's archived log ends before its own final archive-status lines; therefore the full pasted console output was also preserved as a separate normalized transcription (not claimed byte-identical): `archive/reports/probes/SilverPalace_FField_Enum_Byte_Payload_CP50_Chat_Receipt_20261221_152607_86268.txt`.
+- First-run repository invariants passed: root exactly `archive/` + `j.txt`; j.txt blob `764560bad2fc698e137162ce0f6295f567d1f178`; recursive tree not truncated. The final post-log tree contained 447 entries.
+
+### CP50 correction
+
+- Corrected source now distinguishes `CP37_SQLITE_SHA256` from `CP37_SIDECAR_SHA256`, checks each at the correct layer, reports a specific CP38 sidecar provenance mismatch, and adds a ninth self-test enforcing the distinct identities.
+- Corrected source commit `1524d15668746495b40ba9a6ccb1f28ab05536c8`, blob `5186849c13063104b323bce079a20bfce95aeb85`.
+- Corrected runner commit `47240c1c9e7507128844e936bb9d8730c6f87903`, blob `df3c126ca1b954ffa2da1ba3404c525c33bafac6`; it pins the corrected immutable source.
+- Guide updated; exact rerun command points to the immutable corrected runner revision.
+
+**CP50 status: CORRECTED_PREPARED_NOT_RUN.** The corrected source/runner have not yet been executed on the user's Mac. Item 2 remains OPEN, `FPropertyLayoutValidated=NO`. Do not advance to UFunction/item 3.
