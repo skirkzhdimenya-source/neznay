@@ -5583,3 +5583,53 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/e9ac0e
 ### Timing accountability
 
 Starting with this run, record the assistant work-cycle start and end timestamps and the start/end/duration of each meaningful tool or repository action. Record parallel operations as a timed batch with each sub-call's duration. Distinguish tool execution from reasoning/wait gaps; if a gap was not independently timed, label it unmeasured rather than inventing an activity or duration. Present the timestamps in Europe/Brussels local time and retain UTC source timestamps where available.
+
+
+## CP50 successful user run — EnumProperty / ByteProperty candidate audit (2026-12-21)
+
+This entry supersedes the earlier `SECOND_CORRECTION_PREPARED_NOT_RUN` status. CP50 has now completed successfully on the user's Mac.
+
+### Execution identity and scope
+
+- User run tag: `20261221_155149_95831`.
+- Source commit/blob: `70225d86d0fe2876008348e0733e7e4fd1f7c974` / `72cbbaa7009077c8657b34c3cfa344f6e69a4fdb`.
+- Runner commit/blob: `e9ac0e6aacfbdca6ab060a7237fbfd9b6f1d0310` / `9e5ae49256d0e411029d1bb80687a52b543b3614`.
+- `py_compile=PASS`; all 12 self-tests PASS; audit exit 0; runner exit 0; `GITHUB_ARCHIVE_STATUS=SUCCESS`.
+- Input CP37 SQLite: 998,715,392 bytes; SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`.
+- Input CP38 SQLite: 53,800,960 bytes; SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`.
+- CP37/CP38 counts matched: 40,639 SDK types; 132,274 canonical fields; 234,149 property references; 10,784 nested FFields; 10,784 nested relations.
+- Both SQLite inputs were opened read-only with `PRAGMA query_only=ON`. No core read, process access, IDA access, or game-memory write.
+
+### Findings
+
+- Canonical EnumProperty: 4,858 rows. All 4,858 +0x78 pointers reconcile exactly with CP37 registry-reference rows; target class is Enum; all are retained as `UOBJECT_REGISTRY_STUB_ONLY`; mismatches=0.
+- Canonical ByteProperty: 2,068 rows. At +0x70, 1,614 non-NULL optional enum references (1,565 Enum, 49 UserDefinedEnum) reconcile exactly with CP37 references; 454 NULL cases are preserved; mismatches=0.
+- Nested EnumProperty: 405 rows. +0x78 raw target metadata identifies Enum targets and names; identity class remains `RAW_CANDIDATE_METADATA`, not an exact indexed UObject identity.
+- Nested ByteProperty: 139 rows. +0x70 has 45 file-backed non-NULL raw Enum target candidates and 94 NULLs; no semantic promotion.
+- Nested EnumProperty +0x70: all 405 pointers are FILE_BACKED, but none match the CP32 canonical FField index, CP38 nested FField index, or exported Reflection type index. There are exactly 405 unique unresolved target addresses, one per source row. File-backed status alone does not establish FField identity.
+- Canonical EnumProperty +0x70: all 4,858 source metadata records lack a `candidate_pointer_targets` slot entry (`missing_slot=4858`). This means CP50 did not have that slot in its offline metadata; it does NOT establish a NULL qword or absence of an underlying-property pointer. Consequently the reported zero numeric-class matches for canonical EnumProperty +0x70 is not a meaningful negative finding.
+- The +0x78 EnumProperty ElementSize distribution does not classify the +0x70 underlying-property candidate. Do not infer the underlying numeric class from that distribution.
+- No FField member names or flags were promoted. `FPropertyLayoutValidated=NO` remains.
+
+### Archived artifacts and repository verification
+
+- Report: `archive/reports/probes/SilverPalace_FField_Enum_Byte_Payload_CP50_20261221_155149_95831.txt`; 29,863 bytes; SHA-256 `3cfd596912fd3f7f00c583c8fa5b6f4e0b5e300316ad5452f7c4b893b1e4f9d4`; Git blob `b6e8f99d20cd884246977f2bdf4ed45bbb36bd6d`; byte readback PASS.
+- Terminal log: `archive/reports/probes/SilverPalace_FField_Enum_Byte_Payload_CP50_Terminal_20261221_155149_95831.txt`; Git blob `c2a9289dfaed3fff882dbdb74119e38c5d670cb2`; byte readback PASS.
+- User-supplied finalization tail: `archive/reports/probes/SilverPalace_FField_Enum_Byte_Payload_CP50_Finalization_Receipt_20261221_155149_95831.txt`.
+- At the user runner's post-archive check: root exactly `archive/` + `j.txt`; j.txt blob `764560bad2fc698e137162ce0f6295f567d1f178`; tree 452 entries; `truncated=false`.
+- Subsequent documentation/readback commits may advance the current tree count; each final check records the actual head and tree count rather than relying on the runner's earlier snapshot.
+
+### Next bounded step — CP51 design gate
+
+Prepare a targeted read-only materialization of the EnumProperty +0x70 relation, without broad scanning:
+1. Use only the 4,858 canonical EnumProperty source addresses from CP32/CP37 and 405 nested EnumProperty source addresses from CP38.
+2. Read exactly qword +0x70 from each known source FField in the existing core. For nested fields, compare direct core reads with CP38's saved raw pointer.
+3. For each distinct non-NULL candidate target address, reuse CP15/CP19 FField header/class/name validation. Capture vtable, class descriptor, FName, raw Owner tag/pointer and source relation.
+4. Classify Owner from actual bytes; allow parent-FField owner (tag 0), UObject owner (tag 1), other FField, NULL, or unresolved. Do not assume the target must be owned by its source.
+5. Do not follow any secondary pointers or target child pointers.
+6. Keep existing core mmap read-only. No new capture, live process, IDA, or game writes.
+7. Preserve every source and every null, unmapped, UOBJECT, invalid signature, incomplete descriptor and Owner mismatch case.
+
+The purpose is to determine whether the 405 nested file-backed pointers are true numeric FFields and to recover canonical EnumProperty +0x70 values that CP37 metadata did not include. Promote no member name or semantic relation until the full populations reconcile.
+
+**CP50: COMPLETE for its stated offline scope. Roadmap item 2 — FField/FProperty remains OPEN. UFunction/item 3 is still blocked.**
