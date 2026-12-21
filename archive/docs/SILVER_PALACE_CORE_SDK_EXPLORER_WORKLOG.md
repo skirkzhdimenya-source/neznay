@@ -3361,3 +3361,41 @@ Download the immutable CP31 source from commit 4660faaaf03900a8a1a696fd2f469e2ab
 - No core read, new capture, process attach, live-memory read, game write or IDA mutation in either CP31 offline audit. `FPropertyLayoutValidated=NO` remains.
 
 Current main before this worklog append: `974eb5e6ea76f6bd3d8891140ade22ba97f101d4`. No changes to the CP29 dataset or original CP31 report/terminal evidence.
+
+
+## CP31 completed — all 53 Function/LuaFunction shared-chain aliases reconciled (2026-12-21)
+
+### Corrected user run
+
+- User ran corrected source from immutable commit `036d793ec9eab64c376cd61f25a087e5a0856f03`; source blob `0a51087a39bbc2588da06bb6b45163ba143e4a5a`; 24,668 UTF-8 bytes / 502 lines. Source identity verified on the user's Mac.
+- Mac `py_compile`: PASS (`COMPILE_STATUS=0`). All six self-test checks passed: pointer parser, shared-head pair, alias name guard, alias class guard, LuaOverrides Outer name guard, and LuaOverrides Outer class guard. `SELF_TEST_EXIT_STATUS=0`.
+- The probe read only the pinned corrected CP29 gzip (15,676,358 bytes; SHA-256 `3c398b17fb856e69c99fe6bbba061a317617f493e06bd2a935469952336ab06b`); 172,913 JSONL rows = 40,639 type rows + 132,274 FFields. No core read/capture, process attach, live-memory read, game write or IDA mutation.
+
+### Reconciliation results — COMPLETE
+
+- 132,413 ChildProperties field-address occurrences; 132,274 distinct FField addresses.
+- Exactly 139 fields have two memberships (139 extra occurrences); no other multiplicity.
+- Exactly 53 shared ChildProperties heads; each has exactly two source objects; no head has more than two sources.
+- All 53 pairs are `Function` / `LuaFunction`, with identical reflected names, identical head pointers and complete field-address chains, and both source rows mark the chain `NULL_TERMINATED`.
+- All 53 Lua aliases satisfy the CP16-confirmed Outer structure: distinct non-null Outer address, alias Outer object class `LuaOverridesClass`, and name `LUA_OVERRIDES_<canonical Function Outer name>`. Canonical Function Outer class distribution is exactly `Class=50`, `WidgetBlueprintGeneratedClass=3`.
+- All 53 shared FField chains have canonical ownership by the normal Function; all 139 duplicated field memberships point to that same canonical Function Owner.
+- 0 fields absent from all chains; 0 duplicate fields outside recognized alias pairs; 0 non-alias Owner mismatches; 0 malformed chain rows; no unexpected alias examples.
+- Final gates: `ALIAS_RECONCILIATION_ERRORS=0`, `AUDIT_STATUS=COMPLETE`, `PROBE_EXIT_STATUS=0`.
+- This resolves CP30's known 139 duplicate memberships + 139 Owner mismatches as intentional shared Function/LuaFunction aliasing. The historical CP30 report remains unchanged; its `REVIEW_REQUIRED` label records the then-unresolved state, while CP31 supplies the final cross-join evidence.
+- `FPropertyLayoutValidated=NO` remains. CP31 validates graph ownership/alias semantics, not concrete FProperty payload member offsets.
+
+### Final CP31 artifacts and readback
+
+- Corrected source: `archive/source/tools/core_sdk_explorer/reflection_catalog_alias_reconciliation_cp31_corrected.py`; commit `036d793ec9eab64c376cd61f25a087e5a0856f03`; blob `0a51087a39bbc2588da06bb6b45163ba143e4a5`; readback VERIFIED.
+- Report: `archive/reports/probes/SilverPalace_CP31_Function_LuaFunction_Alias_Reconciliation_20261221_063053.txt`; 24,749 bytes; SHA-256 `45391466a0c59578828b203e30685834833593d9d26be249733a389c23a59eb5`; Git blob `f9612a9c137e33b06fed5b873ae700f7b4fc068e`; report archive commit `7b8ecc5019e94f270398b2a0e102930081713d4d`; readback VERIFIED.
+- Sealed terminal: `archive/reports/probes/SilverPalace_CP31_Corrected_Terminal_20261221_063053.txt`; 25,642 bytes; SHA-256 `dd30911a1150343f4aa8dcc21d845289b3377a769f618dda55c147fce29d1d0d`; Git blob `0f96cda64066724b2d498777aeab4299553e4045`; terminal archive commit `59afac4313d5c3446956ae5c52cd4516004502a4`; readback VERIFIED.
+- Chat receipt: `archive/reports/probes/SilverPalace_CP31_Function_LuaFunction_Alias_Reconciliation_Chat_Receipt_20261221_063053.txt`; normalized transcription including the sealed capture and final wrapper verification lines; Git blob `bf3b2ccc0a8d0705cc69278debb94b1147d28bd2`; readback VERIFIED.
+- User's final wrapper: `GITHUB_ARCHIVE_STATUS=SUCCESS`; root exactly `archive/` and `j.txt`; unchanged `j.txt` blob `373cef88ca2876c342b2a778cafdeff4b2d68986`; complete recursive tree 338 entries, `truncated=false`.
+
+### Next workstream step
+
+- CP31 is closed. Next priority is an offline SDK export/completeness review over the corrected CP29 catalog: define a canonical deduplicated representation of FFields (each shared chain stored once under the normal Function, LuaFunction aliases reference the canonical chain), retain source/alias metadata separately, and measure exported type/field/reference coverage plus unresolved relationships. Do not silently duplicate the 139 shared fields in the canonical field table.
+- After that completeness review, plan a separate FProperty payload-layout investigation. Do not flip `FPropertyLayoutValidated` until offsets are independently evidenced for representative property subclasses and cross-checked against chain metadata.
+- No new core capture or reread is planned for the immediate next pass; use committed CP29/CP31 evidence first.
+
+Worklog updated after main `5c6d8f62f30892c55f80e5db4366d1f0a9b150e6`.
