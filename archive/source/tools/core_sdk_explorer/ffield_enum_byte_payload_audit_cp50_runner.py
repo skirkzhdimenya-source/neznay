@@ -13,8 +13,8 @@ import urllib.request
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "d2c17cb8c04d684aebdd25d15b03e3d9e8d7137e"
-SOURCE_BLOB = "fb5a6b7e5bf207947cb9b913dc3dd966a18a5e92"
+SOURCE_COMMIT = "1524d15668746495b40ba9a6ccb1f28ab05536c8"
+SOURCE_BLOB = "5186849c13063104b323bce079a20bfce95aeb85"
 SOURCE_URL = f"https://raw.githubusercontent.com/{REPO}/{SOURCE_COMMIT}/archive/source/tools/core_sdk_explorer/ffield_enum_byte_payload_audit_cp50.py"
 EXPECTED_J_BLOB = "764560bad2fc698e137162ce0f6295f567d1f178"
 TAG = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}"
