@@ -360,34 +360,50 @@ def materialize_one(space, objects, blocks, current_block, current_cursor,
     expected_name = " | ".join(relation_expected_names)
 
     raw_extension, read_result = cp14.read_exact(space, target_address + 0x30, EXTENSION_SIZE)
-    require(raw_extension is not None, f"Nested extension read failed: {read_result.status}")
-    extension = cp18.unpack_extension(raw_extension)
+    extension = cp18.unpack_extension(raw_extension) if raw_extension is not None else None
+    extension_status = "OK" if extension is not None else read_result.status
 
     pointer_slots = []
-    for pointer_offset in POINTER_OFFSETS:
-        value = extension[f"ptr_{pointer_offset:02X}".lower()]
-        pointer_slots.append({
-            "offset": f"+0x{pointer_offset:X}",
-            **pointer_details(space, value, objects),
-        })
-
     registry_targets = []
-    for pointer_offset in REGISTRY_SLOTS.get(field["class_name"], ()):
-        value = extension[f"ptr_{pointer_offset:02X}".lower()]
-        detail = pointer_details(space, value, objects)
-        if value:
-            detail["slot_role"] = "REGISTRY_TYPE_REFERENCE_CANDIDATE"
-            detail["offset"] = f"+0x{pointer_offset:X}"
-            registry_targets.append(detail)
-
     nested_candidates = []
-    for pointer_offset in NESTED_SLOTS.get(field["class_name"], ()):
-        value = extension[f"ptr_{pointer_offset:02X}".lower()]
-        detail = pointer_details(space, value, objects)
-        if value:
-            detail["slot_role"] = "NESTED_FFIELD_REFERENCE_CANDIDATE"
-            detail["offset"] = f"+0x{pointer_offset:X}"
-            nested_candidates.append(detail)
+    scalar_candidates = {
+        "+0x30_i32": None,
+        "+0x34_i32": None,
+        "+0x38_u64_raw": None,
+        "+0x40_u32": None,
+        "+0x44_i32": None,
+    }
+    if extension is not None:
+        for pointer_offset in POINTER_OFFSETS:
+            value = extension[f"ptr_{pointer_offset:02X}".lower()]
+            pointer_slots.append({
+                "offset": f"+0x{pointer_offset:X}",
+                **pointer_details(space, value, objects),
+            })
+
+        for pointer_offset in REGISTRY_SLOTS.get(field["class_name"], ()):
+            value = extension[f"ptr_{pointer_offset:02X}".lower()]
+            detail = pointer_details(space, value, objects)
+            if value:
+                detail["slot_role"] = "REGISTRY_TYPE_REFERENCE_CANDIDATE"
+                detail["offset"] = f"+0x{pointer_offset:X}"
+                registry_targets.append(detail)
+
+        for pointer_offset in NESTED_SLOTS.get(field["class_name"], ()):
+            value = extension[f"ptr_{pointer_offset:02X}".lower()]
+            detail = pointer_details(space, value, objects)
+            if value:
+                detail["slot_role"] = "NESTED_FFIELD_REFERENCE_CANDIDATE"
+                detail["offset"] = f"+0x{pointer_offset:X}"
+                nested_candidates.append(detail)
+
+        scalar_candidates = {
+            "+0x30_i32": extension["value_30"],
+            "+0x34_i32": extension["value_34"],
+            "+0x38_u64_raw": f"0x{extension['flags_38']:X}",
+            "+0x40_u32": extension["value_40"],
+            "+0x44_i32": extension["offset_44"],
+        }
 
     metadata = {
         "address": address_text(target_address),
@@ -408,19 +424,14 @@ def materialize_one(space, objects, blocks, current_block, current_cursor,
         "next": address_text(field["next"]),
         "next_status": field["next_status"],
         "field_flags_0x28_raw": field["flags"],
-        "candidate_scalar_values": {
-            "+0x30_i32": extension["value_30"],
-            "+0x34_i32": extension["value_34"],
-            "+0x38_u64_raw": f"0x{extension['flags_38']:X}",
-            "+0x40_u32": extension["value_40"],
-            "+0x44_i32": extension["offset_44"],
-        },
+        "candidate_scalar_values": scalar_candidates,
+        "extension_read_status": extension_status,
         "pointer_slots_raw": pointer_slots,
         "registry_type_reference_candidates": registry_targets,
         "nested_child_pointer_candidates": nested_candidates,
         "raw_field_header_hex": field["raw"].hex(),
-        "raw_extension_0x30_to_0x8F_hex": raw_extension.hex(),
-        "extension_window_bytes": EXTENSION_SIZE,
+        "raw_extension_0x30_to_0x8F_hex": raw_extension.hex() if raw_extension is not None else None,
+        "extension_window_bytes": EXTENSION_SIZE if raw_extension is not None else 0,
         "source_cp32_parent_field_ref": address_text(parent_address),
         "source_cp32_parent_field_name": parent_name,
         "source_cp32_parent_field_class": parent_class,
@@ -625,9 +636,11 @@ def build(args):
         class_histogram = collections.Counter()
         nested_subchild_candidates = collections.Counter()
         registry_resolutions = collections.Counter()
+        extension_read_failures = 0
         for row in nested_rows:
             class_histogram[row["field_class"]] += 1
             metadata = row["source_metadata"]
+            extension_read_failures += int(metadata["extension_read_status"] != "OK")
             for candidate in metadata["nested_child_pointer_candidates"]:
                 nested_subchild_candidates[(row["field_class"], candidate["offset"])] += 1
             for candidate in metadata["registry_type_reference_candidates"]:
@@ -663,6 +676,8 @@ def build(args):
                 for (class_name, offset), count in sorted(actual_name_matches.items())
             },
             "field_class_histogram": dict(sorted(class_histogram.items())),
+            "extension_read_failures": extension_read_failures,
+            "extension_payload_status": "COMPLETE" if extension_read_failures == 0 else "PARTIAL",
             "nested_child_candidates_for_future_expansion": {
                 f"{class_name}|{offset}": count
                 for (class_name, offset), count in sorted(nested_subchild_candidates.items())
@@ -698,6 +713,8 @@ def build(args):
             f"OWNER_TAG0_PARENT_MATCHES={owner_matches}/{len(nested_rows)}",
             f"NESTED_NAME_MATCH_COUNTS={dict((f'{key[0]}|+0x{key[1]:X}', value) for key,value in sorted(actual_name_matches.items()))!r}",
             f"NESTED_FFIELD_CLASS_HISTOGRAM={dict(sorted(class_histogram.items()))!r}",
+            f"EXTENSION_READ_FAILURES={extension_read_failures}",
+            f"EXTENSION_PAYLOAD_STATUS={'COMPLETE' if extension_read_failures == 0 else 'PARTIAL'}",
             f"FUTURE_NESTED_CHILD_CANDIDATES={dict((f'{key[0]}|{key[1]}', value) for key,value in sorted(nested_subchild_candidates.items()))!r}",
             f"REGISTRY_SLOT_CANDIDATE_STATUSES={dict((f'{key[0]}|{key[1]}|{key[2]}', value) for key,value in sorted(registry_resolutions.items()))!r}",
             "CP19_SIGNATURE_RULE_REUSED=PASS",
