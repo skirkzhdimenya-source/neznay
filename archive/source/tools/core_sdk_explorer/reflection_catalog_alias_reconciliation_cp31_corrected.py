@@ -68,7 +68,7 @@ def self_test():
         "address": "0x100",
         "name": "OnActivate",
         "object_class": "Function",
-        "outer": {"address": "0xA00", "name": "LUA_OVERRIDES_BP_Test_C", "object_class": "LuaOverridesClass"},
+        "outer": {"address": "0x900", "name": "BP_Test_C", "object_class": "WidgetBlueprintGeneratedClass"},
         "child_properties": {
             "head": "0x500",
             "chain_status": "NULL_TERMINATED",
@@ -80,7 +80,7 @@ def self_test():
         "address": "0x200",
         "name": "OnActivate",
         "object_class": "LuaFunction",
-        "outer": {"address": "0x900", "name": "BP_Test_C", "object_class": "BlueprintGeneratedClass"},
+        "outer": {"address": "0xA00", "name": "LUA_OVERRIDES_BP_Test_C", "object_class": "LuaOverridesClass"},
         "child_properties": {
             "head": "0x500",
             "chain_status": "NULL_TERMINATED",
