@@ -13,9 +13,9 @@ import urllib.request
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "faeb66e6b1bbbaab5a82f0add8ab92ed48de0a46"
+SOURCE_COMMIT = "5271ccaa291064307fdfb15b23bbad91e007f725"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/propertycollector_struct_alignment_validation_cp56.py"
-SOURCE_BLOB = "189710c94dd9c270b860d138bee3a4b32f736967"
+SOURCE_BLOB = "e93f39324ad05d9a1c1d9ff4e4425c4581792a85"
 CP49_REPORT_COMMIT = "4cd207af52b75a78305de059a0d85e38f4444245"
 CP49_REPORT_PATH = "archive/reports/probes/SilverPalace_FField_Bool_Mask_Struct_Extent_CP49_20261221_150744_79229.txt"
 CP49_REPORT_BYTES = 43840
@@ -286,7 +286,9 @@ def finalize():
         archive_file(RECEIPT, "FINALIZATION_RECEIPT")
         final = repo_state("FINAL")
         if final["root_entries"] == ["archive", "j.txt"] and final["j_txt_blob"] == EXPECTED_J_BLOB and final["tree_truncated"] is False:
-            GITHUB_ARCHIVE_STATUS = "SUCCESS" if all(x["readback"] == "VERIFIED" for x in ARCHIVED) else "FAILED"
+            required_labels = {"REPORT", "TERMINAL_LOG", "FINALIZATION_RECEIPT"}
+            archived_labels = {x["label"] for x in ARCHIVED}
+            GITHUB_ARCHIVE_STATUS = "SUCCESS" if required_labels.issubset(archived_labels) and all(x["readback"] == "VERIFIED" for x in ARCHIVED) else "FAILED"
         else:
             GITHUB_ARCHIVE_STATUS = "FAILED"
     except Exception as exc:
