@@ -615,6 +615,14 @@ def expect_rejected(records, label):
 
 def self_test():
     fixture = synthetic_fixture()
+
+    def fixture_row(records, index, expected_kind, label):
+        require(records[index].get("record_type") == expected_kind,
+                f"Self-test fixture targeting error for {label}: "
+                f"index {index} contains {records[index].get('record_type')!r}, "
+                f"expected {expected_kind!r}")
+        return records[index]
+
     summary = validate_records(fixture, enforce_snapshot=False)
     require(summary["record_counts"]["sdk_type"] == 4, "Synthetic sdk_type count mismatch")
     require(summary["null_child_chain_types"] == 1, "Synthetic NULL_HEAD type count mismatch")
@@ -631,22 +639,22 @@ def self_test():
     bad[-3]["next_field_ref"] = "0x999"
     expect_rejected(bad, "dangling FField.Next")
     bad = copy.deepcopy(fixture)
-    bad[4]["field_refs"] = ["0x510", "0x500"]
+    fixture_row(bad, 5, "sdk_chain", "misordered chain")["field_refs"] = ["0x510", "0x500"]
     expect_rejected(bad, "misordered chain")
     bad = copy.deepcopy(fixture)
-    bad[6]["alias_outer_name"] = "LUA_OVERRIDES_Wrong"
+    fixture_row(bad, 7, "sdk_alias", "incorrect LuaOverrides Outer name")["alias_outer_name"] = "LUA_OVERRIDES_Wrong"
     expect_rejected(bad, "incorrect LuaOverrides Outer name")
     bad = copy.deepcopy(fixture)
-    bad[1]["source_metadata"]["child_properties_field_addresses_stored_in_sdk_chain"] = False
+    fixture_row(bad, 1, "sdk_type", "ChildProperties storage marker mismatch")["source_metadata"]["child_properties_field_addresses_stored_in_sdk_chain"] = False
     expect_rejected(bad, "ChildProperties storage marker mismatch")
     bad = copy.deepcopy(fixture)
-    bad[4]["child_chain_ref"] = "0x0"
+    fixture_row(bad, 4, "sdk_type", "zero child_chain_ref")["child_chain_ref"] = "0x0"
     expect_rejected(bad, "zero child_chain_ref must not be encoded as a source sentinel")
     bad = copy.deepcopy(fixture)
     bad[0]["record_counts"]["sdk_field"] = 4
     expect_rejected(bad, "manifest count mismatch")
     bad = copy.deepcopy(fixture)
-    bad[5]["source_type_refs"] = ["0x300", "0x200"]
+    fixture_row(bad, 6, "sdk_chain", "chain source backlink mismatch")["source_type_refs"] = ["0x300", "0x200"]
     expect_rejected(bad, "chain source backlink mismatch")
     print("CP33_SELF_TEST=PASS")
     print("CP33_SELF_TEST_CASES=9")
