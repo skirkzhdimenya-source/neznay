@@ -36,9 +36,9 @@ CP44 reuses the same core, registry and CP32 dataset with the same validated ide
 ## Immutable source
 
 - CP44 source: `archive/source/tools/core_sdk_explorer/reflection_relationship_closure_exception_details_cp44.py`
-- Immutable commit: `e0f959f341d707bbd7be9ea206971ef69b1fc725`
-- Git blob: `4a13f371e984867b045bea3d302887b5938e9512`
-- 32,626 bytes / 639 lines.
+- Immutable commit: `96319d364cfee7d271cbcf6ba89b512b48f498b6`
+- Git blob: `6a8a49e988c968773c92ec3d12f96ba629e941dc`
+- 32,639 bytes / 639 lines.
 - Dependencies from the pinned CP43 source commit `d3d85fa56380252e09ad51ad268a9b2ffa697f4d`:
   - CP1 `core_address_space_probe.py`: `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`
   - CP3 `guobjectarray_discovery_probe.py`: `4bb17b8beb7ac35745a1a78aff1e6d4628077838`
