@@ -5152,3 +5152,42 @@ FPropertyLayoutValidated=NO remains mandatory. Item 2 is not complete. Outstandi
 
 Next concrete step (CP47, planned, not yet sourced or run): a narrowly scoped offline audit over the existing CP32 + CP38 field datasets and CP37 property-reference DB, joined against the already validated registry/core only where required. It should first produce a reconciled per-FFieldClass matrix for the scalar slots and subclass reference/payload slots, isolate the PropertyCollector records, identify exactly which Bool/Enum/Object/Struct/Array/Map/Set/delegate classes still lack payload interpretation, and produce a finite list of unresolved questions. It must not repeat the 132,274-field broad census, rename fields, assign CPF bits or pre-promote ArrayDim/PropertyFlags. Only after that coverage matrix is reviewed should a targeted read-only core probe be designed for the remaining field classes.
 
+## CP47 — Offline FField/FProperty reconciliation (PREPARED_NOT_RUN)
+
+Roadmap position: **item 2 — FField/FProperty remains the current open item**. CP47 is the next bounded action within item 2. Item 1 Reflection relationships remains COMPLETE after CP46. Item 3 UFunction is NOT started by this action.
+
+### Committed source and method
+- Source: `archive/source/tools/core_sdk_explorer/ffield_offline_reconciliation_cp47.py`
+- Source commit: `ff4fbc000e3d70d81bc6bc837d43c061dd3f03a8`
+- Git blob: `798a1c3470fc2003c85a6a2e621fcab56cfa8048`
+- Source bytes: 21,471; SHA-256: `0de339def0a33f141350e4cfb63ddc333a7946135902b3f8f75410024fa1e4bf`
+- Guide: `archive/docs/SILVER_PALACE_SDK_FFIELD_OFFLINE_RECONCILIATION_CP47.md`
+- Guide commit: `cd43067dfa1633d3aae89f6ce4d77d1f1117df59`
+- Guide blob: `f381d97aca8f2be61b1886f3975b0c7cd8bfcc10`
+
+CP47 operates only on the already-existing CP32 canonical SDK gzip, CP37 SQLite index, and CP38 SQLite index. It validates their exact byte sizes, SHA-256 identities, schema manifests, record counts, and opens both SQLite databases with `mode=ro` and `PRAGMA query_only=ON`. It streams the 205,693 CP32 records and compares all 40,639 sdk_type and 132,274 sdk_field rows against CP37, including complete source metadata and the five scalar candidate columns. It produces per-FFieldClass scalar and pointer-slot matrices, reconciles the complete CP37 relation matrix, and requires exact equality of all 10,784 CP37 nested references with the 10,784 CP38 nested relation rows. It reports nested-class scalar distributions and raw extension byte frequencies for Bool/Byte/Enum/FieldPath classes.
+
+### Pinned inputs
+- CP32: 15,191,073 bytes; SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`; expected 1 manifest, 40,639 sdk_type, 32,726 sdk_chain, 53 sdk_alias, 132,274 sdk_field.
+- CP37 SQLite: 998,715,392 bytes; SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`; expected 40,639 sdk_type, 132,274 sdk_field, 234,149 sdk_property_ref. CP37 manifest must reference the exact CP32 hash/size.
+- CP37 sidecar pinned by the CP38 manifest: SHA-256 `9b078f0c0a47219d079cbbeb06cfbbb248d43e216acbae96e6b964adad2bd673`.
+- CP38 SQLite: 53,800,960 bytes; SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`; expected 10,784 sdk_nested_ffield and 10,784 sdk_nested_ffield_relation. CP38 manifest must reference exact CP32 and CP37 hashes.
+
+### Explicit gates and report sections
+- CP32→CP37 full-identity comparison: 40,639/40,639 sdk_type and 132,274/132,274 sdk_field.
+- PropertyCollector is required to remain one exact owner with 30 canonical fields; every field row is emitted, not discarded.
+- Per-class values for +0x30/+0x34/+0x38/+0x40/+0x44 and candidate pointer null/non-null coverage are reported without assigning semantic names.
+- Owner-size candidate bounds and exceptions are retained.
+- CP37 property reference class/slot/target/export status matrix is emitted.
+- StructProperty +0x70 comparison: exactly 30,440 rows against the candidate target properties-size data; differences and missing cases are retained.
+- CP37↔CP38 nested relationship sets must match exactly (10,784; symmetric difference 0); every nested field must retain Owner tag 0 and parent metadata consistency.
+- Finite unresolved questions are included for scalar layout, Bool, Enum/Byte, object-class references, Struct, container properties, delegate/field-path layouts and neutral link candidates.
+
+### Execution and scope
+- Required preflight: download the exact source from its immutable commit, verify Git blob `798a1c3470fc2003c85a6a2e621fcab56cfa8048`, run `python3 -m py_compile`, then `python3 <script> --self-test`.
+- Audit command: `python3 <script> audit --report /tmp/SilverPalace_FField_Offline_Reconciliation_CP47_<tag>.txt`.
+- Expected local inputs: `/tmp/SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz`, `~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite`, and `~/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite`.
+- CP47 does not open or mmap `~/sp.multikey.core`; no live process, IDA, or game memory is accessed. No semantic names are promoted.
+- The source passed local `py_compile` and its 3 self-tests. **The audit itself has NOT been run on the user's Mac.** No CP47 report exists yet and no runtime results are claimed.
+
+**Current gate remains `FPropertyLayoutValidated=NO`. CP47 status: PREPARED_NOT_RUN.** After user execution, preserve the complete report and terminal log under `archive/reports/probes/`, verify byte-identical readback plus repository invariants, then use the measured matrix to design only the minimum targeted follow-up needed for item 2. Do not advance to UFunction until item 2 is explicitly closed.
