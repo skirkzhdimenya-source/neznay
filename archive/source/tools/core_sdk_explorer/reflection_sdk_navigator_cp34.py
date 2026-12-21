@@ -871,10 +871,135 @@ def self_test():
         fail("CP34 Next reverse lookup self-test failed")
     if parse_limit(["fields", "BP_Actor"]) != 50 or parse_limit(["fields", "BP_Actor", "125"]) != 125:
         fail("CP34 optional limit parsing self-test failed")
+    dangling = database_check(connection, enforce_snapshot=False)["dangling_references"]
+    if any(dangling.values()):
+        fail(f"CP34 synthetic normalized-reference check failed: {dangling!r}")
     connection.close()
     print("CP34_SELF_TEST=PASS")
-    print("CP34_SELF_TEST_CASES=9")
+    print("CP34_SELF_TEST_CASES=10")
     print("CP34_SELF_TEST_NEGATIVE_CASES=0")
+
+
+def database_check(connection, enforce_snapshot=True):
+    counts = {
+        "sdk_type": connection.execute("SELECT COUNT(*) FROM sdk_type").fetchone()[0],
+        "sdk_chain": connection.execute("SELECT COUNT(*) FROM sdk_chain").fetchone()[0],
+        "sdk_alias": connection.execute("SELECT COUNT(*) FROM sdk_alias").fetchone()[0],
+        "sdk_field": connection.execute("SELECT COUNT(*) FROM sdk_field").fetchone()[0],
+    }
+    categories = {
+        row["source_category"]: row["count"]
+        for row in connection.execute(
+            "SELECT source_category,COUNT(*) AS count FROM sdk_type GROUP BY source_category"
+        ).fetchall()
+    }
+    source_chain_refs = connection.execute(
+        "SELECT COUNT(*) FROM sdk_type WHERE child_chain_ref IS NOT NULL"
+    ).fetchone()[0]
+    null_chain_types = counts["sdk_type"] - source_chain_refs
+    super_edges = connection.execute(
+        "SELECT COUNT(*) FROM sdk_type WHERE super_struct_ref IS NOT NULL"
+    ).fetchone()[0]
+    super_nulls = counts["sdk_type"] - super_edges
+    next_edges = connection.execute(
+        "SELECT COUNT(*) FROM sdk_field WHERE next_field_ref IS NOT NULL"
+    ).fetchone()[0]
+    next_terminals = counts["sdk_field"] - next_edges
+    chain_field_refs = connection.execute(
+        "SELECT COALESCE(SUM(field_count),0) FROM sdk_chain"
+    ).fetchone()[0]
+    dangling = {
+        "canonical_type": connection.execute(
+            """SELECT COUNT(*) FROM sdk_type t LEFT JOIN sdk_type r
+               ON r.address=t.canonical_type_ref WHERE r.address IS NULL"""
+        ).fetchone()[0],
+        "super_struct": connection.execute(
+            """SELECT COUNT(*) FROM sdk_type t LEFT JOIN sdk_type r
+               ON r.address=t.super_struct_ref
+               WHERE t.super_struct_ref IS NOT NULL AND r.address IS NULL"""
+        ).fetchone()[0],
+        "child_chain": connection.execute(
+            """SELECT COUNT(*) FROM sdk_type t LEFT JOIN sdk_chain c
+               ON c.chain_ref=t.child_chain_ref
+               WHERE t.child_chain_ref IS NOT NULL AND c.chain_ref IS NULL"""
+        ).fetchone()[0],
+        "chain_owner": connection.execute(
+            """SELECT COUNT(*) FROM sdk_chain c LEFT JOIN sdk_type t
+               ON t.address=c.canonical_owner_type_ref WHERE t.address IS NULL"""
+        ).fetchone()[0],
+        "alias_type": connection.execute(
+            """SELECT COUNT(*) FROM sdk_alias a LEFT JOIN sdk_type t
+               ON t.address=a.alias_type_ref WHERE t.address IS NULL"""
+        ).fetchone()[0],
+        "alias_canonical": connection.execute(
+            """SELECT COUNT(*) FROM sdk_alias a LEFT JOIN sdk_type t
+               ON t.address=a.canonical_type_ref WHERE t.address IS NULL"""
+        ).fetchone()[0],
+        "field_owner": connection.execute(
+            """SELECT COUNT(*) FROM sdk_field f LEFT JOIN sdk_type t
+               ON t.address=f.owner_type_ref WHERE t.address IS NULL"""
+        ).fetchone()[0],
+        "field_next": connection.execute(
+            """SELECT COUNT(*) FROM sdk_field f LEFT JOIN sdk_field n
+               ON n.address=f.next_field_ref
+               WHERE f.next_field_ref IS NOT NULL AND n.address IS NULL"""
+        ).fetchone()[0],
+    }
+    expected_counts_ok = (
+        counts == {key: EXPECTED_COUNTS[key] for key in ("sdk_type", "sdk_chain", "sdk_alias", "sdk_field")}
+        and source_chain_refs == 32_779
+        and null_chain_types == 7_860
+        and super_edges == 12_557
+        and super_nulls == 28_082
+        and next_edges == 99_548
+        and next_terminals == 32_726
+        and chain_field_refs == 132_274
+        and categories == {"UCLASS": 8_542, "USCRIPTSTRUCT": 8_956, "UFUNCTION": 23_141}
+    )
+    if enforce_snapshot and not expected_counts_ok:
+        fail("Navigator SQLite smoke totals differ from the CP33-validated CP32 snapshot")
+    if any(dangling.values()):
+        fail(f"Navigator SQLite contains dangling references: {dangling!r}")
+    if enforce_snapshot and connection.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
+        fail("Navigator SQLite integrity_check failed")
+    return {
+        "record_counts": counts,
+        "type_categories": categories,
+        "type_to_chain_references": source_chain_refs,
+        "null_child_chain_types": null_chain_types,
+        "superstruct_edges": super_edges,
+        "superstruct_null_roots": super_nulls,
+        "ffield_next_edges": next_edges,
+        "ffield_next_null_terminals": next_terminals,
+        "chain_field_references": chain_field_refs,
+        "dangling_references": dangling,
+    }
+
+
+def check_command(database_path):
+    connection = open_database(database_path)
+    try:
+        summary = database_check(connection, enforce_snapshot=True)
+        meta = dict(connection.execute("SELECT key,value FROM navigator_meta"))
+        if meta.get("source_sdk_sha256") != EXPECTED_INPUT_SHA256:
+            fail("Navigator DB was not built from the pinned CP32 gzip")
+        print("SILVER PALACE SDK NAVIGATOR — CP34 DATABASE CHECK")
+        print("DATABASE_CHECK=PASS")
+        print(f"RECORD_COUNTS={summary['record_counts']}")
+        print(f"TYPE_CATEGORY_COUNTS={summary['type_categories']}")
+        print(f"TYPE_TO_CHAIN_REFERENCES={summary['type_to_chain_references']}")
+        print(f"NULL_CHILD_CHAIN_TYPES={summary['null_child_chain_types']}")
+        print(f"SUPERSTRUCT_EDGES={summary['superstruct_edges']}")
+        print(f"SUPERSTRUCT_NULL_ROOTS={summary['superstruct_null_roots']}")
+        print(f"FFIELD_NEXT_EDGES={summary['ffield_next_edges']}")
+        print(f"FFIELD_NEXT_NULL_TERMINALS={summary['ffield_next_null_terminals']}")
+        print(f"CHAIN_FIELD_REFERENCES={summary['chain_field_references']}")
+        print(f"DANGLING_REFERENCES={summary['dangling_references']}")
+        print("SQLITE_INTEGRITY_CHECK=ok")
+        print("DATABASE_MODE=READ_ONLY")
+        print("FPropertyLayoutValidated=NO")
+    finally:
+        connection.close()
 
 
 def build_command(input_path, output_path):
@@ -936,11 +1061,15 @@ def main():
     build_parser.add_argument("--output", required=True)
     shell_parser = subparsers.add_parser("shell", help="Open the interactive read-only Navigator")
     shell_parser.add_argument("database")
+    check_parser = subparsers.add_parser("check", help="Run read-only database smoke checks")
+    check_parser.add_argument("database")
     args = parser.parse_args()
     if args.command == "build":
         build_command(args.input, args.output)
     elif args.command == "shell":
         shell_command(args.database)
+    elif args.command == "check":
+        check_command(args.database)
 
 
 if __name__ == "__main__":
