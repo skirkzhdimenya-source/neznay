@@ -57,3 +57,24 @@ Do not run the script with system Python; it imports IDA modules. Compilation in
 ## Status
 
 **CP42 = PREPARED_NOT_RUN.** The source is committed and read back. The actual IDA trace must be reviewed before any interpretation or naming decision.
+
+
+## Actual CP42 IDA result — reviewed 2026-12-21
+
+Run status: `CP42_STATUS=READ_ONLY_STATIC_IDA_TRACE_COMPLETE`; exact executable SHA-256, UUID and imagebase gates passed. The full user-pasted report is archived as normalized Chat Receipt `archive/reports/ida/SilverPalace_UFunction_D8_Dispatch_Trace_IDA_CP42_Chat_Receipt_20261221.txt`, Git blob `e8022ea1e13974cfd215880a9fc7123d457c8076`; it is not claimed to be a byte-identical local IDA report.
+
+### Results
+
+- Target `sub_1013EFAE8` is an exact 70-instruction function at `0x1013EFAE8..0x1013EFC04`, used by 3,784 CP41 UFunction rows. It has no direct code xrefs and two incoming data references at `0x10129D108` and `0x1013EF350`, both in `__text`.
+- It has the three-argument register shape expected of an object/context + FFrame-like context + result buffer callback. The context at `+0x10` yields a function/struct-like owner passed to the return-field helper. The bytecode branch tail-calls `sub_1013EFC04`, which reads a code pointer at context `+0x20` and dispatches opcode handlers through `qword_10D535260`.
+- The alternate branch finds a return property, loops over `ArrayDim` (`+0x2C)), advances the output pointer by `ElementSize` (`+0x30`), and reads property flags at `+0x38`. It zeroes an element with `bzero` when `CPF_ZeroConstructor|CPF_NoDestructor` (mask `0x1000000200`) is present; otherwise it invokes the property virtual at vtable byte offset `+0x138`.
+- `sub_10129CFCC` walks `ChildProperties` at owner `+0x50`, FField::Next at `+0x18`, and FField/FProperty flags at `+0x38`; bit `0x80` gates parameter fields, and bit `0x400` selects the return property. It follows the parent struct via owner vtable byte offset `+0x2D0` when necessary. This strongly supports `CPF_Parm` and `CPF_ReturnParm`, and the helper's HYP name `HYP_FindReturnParmPropertyInSuperStructChain`.
+- CP41 +0xB4 / +0xB6 / +0xB8 relationships are now meaningfully tied to real CPF flag semantics. +0xB4 is strongly supported as `NumParms`; +0xB6 as `ParmsSize`; +0xB8 as `ReturnValueOffset` in 9,882 unique-return cases. Keep ReturnValueOffset validation NO until five direct-child no-bit10 cases with non-sentinel offsets are checked against SuperStruct ancestry.
+- FProperty +0x2C / +0x30 / +0x38 have direct consumer evidence as ArrayDim / ElementSize / PropertyFlags; this does not validate the full subclass layout.
+- Dispatch semantics and exact `UFunction::Func` member name remain unpromoted: no direct code xrefs to the target were found, the two data-reference sites still need context, and vtable slots +0x278/+0x280 are unresolved.
+
+External EPropertyFlags numeric cross-checks: `https://docs.rs/unreal_asset/latest/src/unreal_asset/flags.rs.html` and `https://github.com/jmgomez/NimForUE/blob/devel/src/nimforue/unreal/coreuobject/uobjectflags.nim`.
+
+### IDB status and next action
+
+No rename, comment, type, structure or instruction modification was performed by CP42. The next bounded action is CP43: trace the two +0xD8 data-reference sites, apply one collision-checked incremental `HYP_FindReturnParmPropertyInSuperStructChain` rename/comment delta to `0x10129CFCC`, and inspect the five non-sentinel +0xB8 functions against inherited fields. No global scan or bulk manifest reapplication.
