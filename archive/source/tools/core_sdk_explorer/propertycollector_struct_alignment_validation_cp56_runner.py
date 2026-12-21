@@ -13,12 +13,12 @@ import urllib.request
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "5271ccaa291064307fdfb15b23bbad91e007f725"
+SOURCE_COMMIT = "34a54cfe631cbe0341e292208bd5daf0f13c090a"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/propertycollector_struct_alignment_validation_cp56.py"
-SOURCE_BLOB = "e93f39324ad05d9a1c1d9ff4e4425c4581792a85"
+SOURCE_BLOB = "1db69bb369fe1db3cbda2771ed471472ed43e531"
 CP49_REPORT_COMMIT = "4cd207af52b75a78305de059a0d85e38f4444245"
 CP49_REPORT_PATH = "archive/reports/probes/SilverPalace_FField_Bool_Mask_Struct_Extent_CP49_20261221_150744_79229.txt"
-CP49_REPORT_BYTES = 43840
+CP49_REPORT_BYTES = 43842
 CP49_REPORT_SHA256 = "f74e8fe9bf43996d15a5a8cb6ea4ab5cd59f4a0bd23ea53350a739bbb7ac875d"
 CP49_REPORT_BLOB = "b00693a4be9a24108840cd35285c2d5d5df3313e"
 CP37_DB = pathlib.Path.home() / "SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite"
