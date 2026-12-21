@@ -194,7 +194,8 @@ def verify_target_children(db, target):
 def query_struct_references(db, target_address):
     return db.execute(
         "SELECT r.source_field_ref,r.slot_offset,r.target_address,r.target_name,"
-        "r.validation_status,f.element_size_candidate,f.source_owner_type_ref "
+        "r.validation_status,f.element_size_candidate,"
+        "f.owner_type_ref AS source_owner_type_ref "
         "FROM sdk_property_ref AS r "
         "JOIN sdk_field AS f ON f.address=r.source_field_ref "
         "WHERE r.relation_kind='REGISTRY_TYPE_REFERENCE' "
@@ -467,6 +468,33 @@ def run_self_tests():
         as_int("0x10", "self-test") == 16,
         struct.unpack_from("<I", bytes.fromhex("0100000010000000"), 4)[0] == 16,
     ]
+    db = sqlite3.connect(":memory:")
+    db.row_factory = sqlite3.Row
+    try:
+        db.executescript("""
+            CREATE TABLE sdk_property_ref (
+                source_field_ref TEXT, slot_offset TEXT, target_address TEXT,
+                target_name TEXT, validation_status TEXT, relation_kind TEXT,
+                source_field_class TEXT
+            );
+            CREATE TABLE sdk_field (
+                address TEXT, element_size_candidate INTEGER, owner_type_ref TEXT
+            );
+            INSERT INTO sdk_field VALUES ('0xF1', 208, '0xOWNER');
+            INSERT INTO sdk_property_ref VALUES (
+                '0xF1', '+0x70', '0xTARGET', 'TestStruct',
+                'UOBJECT_REGISTRY_TARGET_VERIFIED',
+                'REGISTRY_TYPE_REFERENCE', 'StructProperty'
+            );
+        """)
+        query_rows = query_struct_references(db, "0xTARGET")
+        checks.append(
+            len(query_rows) == 1
+            and query_rows[0]["element_size_candidate"] == 208
+            and query_rows[0]["source_owner_type_ref"] == "0xOWNER"
+        )
+    finally:
+        db.close()
     require(all(checks), f"CP56 self-test failures: {[i for i, ok in enumerate(checks, 1) if not ok]}")
     return len(checks)
 
