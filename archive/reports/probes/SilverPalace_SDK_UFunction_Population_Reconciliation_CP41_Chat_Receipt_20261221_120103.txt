@@ -1,0 +1,41 @@
+SILVER PALACE SDK UFUNCTION POPULATION RECONCILIATION CP41 — CHAT RECEIPT
+Run tag: 20261221_120103
+Source: user-pasted Terminal excerpt.
+Status: normalized transcription of the visible excerpt; not a byte-identical local Terminal file.
+
+Last login: Mon Dec 21 10:54:28 on ttys000
+
+denisrazuvaev@MacBook-Pro ~ % >.... 
+github.com
+
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  6352  100  6352    0     0  21966      0 --:--:-- --:--:-- --:--:-- 21979
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 14.4M  100 14.4M    0     0  5107k      0  0:00:02  0:00:02 --:--:-- 5106k
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100 3056k  100 3056k    0     0  2952k      0  0:00:01  0:00:01 --:--:-- 2952k
+
+INPUT_VERIFIED=reflection_catalog_ufunction_population_reconciliation_cp41.py.gz bytes=6352 sha256=70f4a41889c62ff140b4497a68bef348022e258ce3c246c870bb105e0035f306
+INPUT_VERIFY_FAILED=SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz bytes=15191073 sha256=a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478
+PROBE_EXIT_STATUS=1
+ARCHIVED=archive/reports/probes/SilverPalace_SDK_UFunction_Population_Reconciliation_CP41_Terminal_20261221_120103.txt BLOB=c47ed76aa09c036c56e96e9bc241158ba9dc764c READBACK=VERIFIED
+PROBE_EXIT_STATUS=1
+GITHUB_ARCHIVE_STATUS=FAILED_OR_PARTIAL
+DATA_READBACK=SKIPPED
+REPORT_READBACK=SKIPPED
+TERMINAL_READBACK=VERIFIED
+J_TXT_UNCHANGED=PASS
+ROOT_LAYOUT_VALID=PASS
+TREE_TRUNCATED=false
+LOCAL_WORKDIR=/tmp/SilverPalace_CP41_20261221_120103
+denisrazuvaev@MacBook-Pro ~ %

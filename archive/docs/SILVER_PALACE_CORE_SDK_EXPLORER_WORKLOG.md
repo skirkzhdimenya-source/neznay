@@ -4701,3 +4701,30 @@ The user approved proceeding with the agreed population-wide CP41 stage. The CP4
 - Per-function diagnostics retain missing/invalid extents, duplicate starts/ranges, overlaps and ends above 0xFFFF. Output has per-function, per-field and D8-group rows.
 
 No CP41 actual dataset run, semantic promotion, IDA operation, core read, process attach, live-memory read or game write has occurred. The user must run the pinned terminal block; its wrapper auto-archives the data/report/terminal log and performs GitHub readback plus repository invariant checks. Next after receipt: analyze actual exception counts, reconcile B6 denominators and D8 groups, update this worklog and Issue #1. All UFunction/CPF semantic validation flags remain NO.
+
+
+## CP41 first Mac preflight stopped — checksum-pin typo corrected (2026-12-21)
+
+The user's Terminal run `20261221_120103` reached the input fingerprint gate. The CP41 script gzip downloaded and verified; CP32 and CP39 downloads completed. CP32 was correctly 15,191,073 bytes, but the launcher's expected CP32 SHA-256 omitted one `8` before `e65`. The actual downloaded digest shown in the user's output is `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`, which matches the CP32 object in GitHub and the CP39 actual-run report. This was an assistant-authored pin typo, not a corrupted dataset or a GitHub upload problem.
+
+The run stopped before `py_compile`, CP41 self-test, or population analysis because the preflight shell exited nonzero. No CP41 sidecar or report was created. Its sealed Terminal log was successfully uploaded and read back:
+- `archive/reports/probes/SilverPalace_SDK_UFunction_Population_Reconciliation_CP41_Terminal_20261221_120103.txt`
+- Git blob `c47ed76aa09c036c56e96e9bc241158ba9dc764c`
+- GitHub readback VERIFIED.
+The user's pasted excerpt is separately archived as normalized Chat Receipt `archive/reports/probes/SilverPalace_SDK_UFunction_Population_Reconciliation_CP41_Chat_Receipt_20261221_120103.txt`.
+
+Corrected dataset fingerprint:
+- CP32 bytes: 15,191,073.
+- CP32 SHA-256: `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`.
+- CP32 Git blob: `8d90ba2217e911cb7416ca0c815a93bc12446e81`.
+- The CP39 run report at `archive/reports/probes/SilverPalace_SDK_UFunction_Header_Survey_CP39_20261221_103305.txt` records the same CP32 input SHA.
+
+Correction utility:
+- `archive/source/tools/core_sdk_explorer/cp41_input_checksum_pin_fix.py`
+- Commit `9ad30cb425194dd3a8e90c20353975403b92ef79`
+- Blob `c68166ac414288de7359335f12617fd550d01fe1`
+- Patches exactly one occurrence in expanded CP41 source, compiles it, and requires effective source SHA-256 `d81d8be3757cb04ca1171d8e04e2666eca5541d52698e5489090db8bc3afb2c8` (17,791 bytes).
+
+Local CP41 self-test passes 5/5. A full synthetic end-to-end pass also succeeds with 2 UFunction rows, one Function/LuaFunction alias, three direct fields and one D8 target group; synthetic B4/B6/B8 cases and output record counts all pass. This does not substitute for the actual 23,141-row CP41 Mac run.
+
+Next: reuse `/tmp/SilverPalace_CP41_20261221_120103/SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz` and the downloaded CP39 archive; fetch the correction utility at the pinned commit, patch/compile/self-test CP41, then execute the full population analysis. Keep the existing CP32/CP39 datasets unchanged. No core or IDA access is required.

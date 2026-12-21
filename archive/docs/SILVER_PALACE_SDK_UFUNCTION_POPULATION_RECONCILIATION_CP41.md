@@ -15,7 +15,7 @@ Implementation:
 - Standard-library-only Python; self-test: 5/5 PASS; syntax compilation: PASS.
 
 Pin the following data inputs to commit `0bc9c5d9a33ef7a072edb98b1bd2b6fac0b55890`:
-- CP32 canonical SDK: `archive/data/SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz`; 15,191,073 bytes; SHA-256 `a2b7526b53b03c497dd253e65c09ad53362883c933219f14fdc842308e39478`; Git blob `8d90ba2217e911cb7416ca0c815a93bc12446e81`.
+- CP32 canonical SDK: `archive/data/SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz`; 15,191,073 bytes; SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`; Git blob `8d90ba2217e911cb7416ca0c815a93bc12446e81`.
 - CP39 UFunction survey: `archive/data/SilverPalace_SDK_UFunction_Header_Survey_CP39_20261221_103305.jsonl.gz`; 3,129,643 bytes; SHA-256 `bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987`; Git blob `f0c7e3624f91a6c9765b9d6f9ce0908acbe33ce5`.
 
 The CP37 property-reference and CP38 nested-FField sidecars remain provenance/context only. They are deliberately not merged into direct ChildProperties counts: nested container children are not direct UFunction child fields.
@@ -44,3 +44,28 @@ No output from the actual full-population CP41 run exists yet. The local develop
 ## Semantic limits
 
 CP41 is a data integrity / population reconciliation pass, not semantic proof. It must not promote `NumParms`, `ParmsSize`, `ReturnValueOffset`, `UFunction::Func`, CPF bit names, FProperty member names, or +0xD8 dispatch classes. `FPropertyLayoutValidated=NO` remains unchanged.
+
+
+## CP41 checksum-pin correction — 2026-12-21
+
+The first Mac attempt (run tag `20261221_120103`) correctly stopped before analysis because the CP41 source and launcher's expected CP32 SHA-256 were mistyped: one `8` was missing before `e65`. The dataset itself was not corrupt.
+
+Canonical CP32 input as read back from GitHub:
+- 15,191,073 bytes.
+- SHA-256: `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`.
+- Git blob: `8d90ba2217e911cb7416ca0c815a93bc12446e81`.
+- CP39's actual run report independently records the same `CP32_INPUT_SHA256`.
+
+The immutable initial CP41 compressed source remains preserved at commit `0bc9c5d9a33ef7a072edb98b1bd2b6fac0b55890`, blob `eb27e009fc0ab6867efde2a20f0eda9238ee1158`. Its incorrect pin is corrected at execution by this verified patch utility:
+- `archive/source/tools/core_sdk_explorer/cp41_input_checksum_pin_fix.py`
+- Commit: `9ad30cb425194dd3a8e90c20353975403b92ef79`
+- Blob: `c68166ac414288de7359335f12617fd550d01fe1`
+- It requires exactly one old hash occurrence, compiles the patched source, and requires effective source SHA-256 `d81d8be3757cb04ca1171d8e04e2666eca5541d52698e5489090db8bc3afb2c8` (17,791 bytes).
+
+First-attempt archival:
+- Terminal log: `archive/reports/probes/SilverPalace_SDK_UFunction_Population_Reconciliation_CP41_Terminal_20261221_120103.txt`
+- Git blob: `c47ed76aa09c036c56e96e9bc241158ba9dc764c`
+- GitHub readback: VERIFIED.
+- CP41 data/report were not created, because the input preflight exited with status 1 before running the probe.
+
+The user's pasted terminal excerpt is preserved separately as a normalized Chat Receipt under `archive/reports/probes/`; it is not represented as a byte-identical local Terminal log. The next launch should reuse the already downloaded CP32/CP39 files in `/tmp/SilverPalace_CP41_20261221_120103/`, apply the immutable checksum patch, then compile/self-test/run CP41. Do not redownload or rewrite CP32/CP39. No CP41 population result exists yet.
