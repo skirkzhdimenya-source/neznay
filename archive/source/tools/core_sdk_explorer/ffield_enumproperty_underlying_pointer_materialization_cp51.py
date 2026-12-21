@@ -413,13 +413,13 @@ def self_test():
     nested = {0x2000}
     parents = {0x3000}
     base = {"owner_raw": 0x3000, "owner_pointer": 0x3000, "owner_tag": 0}
-    require(classify_owner(base, parents, canonical, nested, objects) ==
-            "OWNER_SOURCE_FFIELD_TAG0", "Parent FField owner classification failed")
+    require(classify_owner(base, parents, parents, canonical, nested, objects) ==
+            "OWNER_REFERENCED_PARENT_FFIELD_TAG0", "Parent FField owner classification failed")
     tagged = {"owner_raw": 0x9001, "owner_pointer": 0x9000, "owner_tag": 1}
-    require(classify_owner(tagged, parents, canonical, nested, objects) ==
+    require(classify_owner(tagged, parents, parents, canonical, nested, objects) ==
             "OWNER_UOBJECT_TAG1", "Tagged UObject owner classification failed")
     null_owner = {"owner_raw": 0, "owner_pointer": 0, "owner_tag": 0}
-    require(classify_owner(null_owner, parents, canonical, nested, objects) ==
+    require(classify_owner(null_owner, parents, parents, canonical, nested, objects) ==
             "OWNER_NULL", "NULL Owner classification failed")
     raw = bytes(range(0x30))
     require(len(raw.hex()) == 0x60, "Header byte serialization test failed")
