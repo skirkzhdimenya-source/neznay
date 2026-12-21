@@ -1,0 +1,77 @@
+CP56_TAG=20261221_185623_62850
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=OFFLINE_CP37_SQLITE_QUERY_ONLY_AND_PINNED_CP49_REPORT
+CP37_DB=/Users/denisrazuvaev/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite
+CORE_READS=0
+LIVE_PROCESS_ACCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITES=NO
+GITHUB_AUTH_COMMAND=gh auth status
+GITHUB_AUTH_EXIT=0
+github.com
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+PREFLIGHT_ROOT_ENTRIES=['archive', 'j.txt']
+PREFLIGHT_J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+PREFLIGHT_TREE_ENTRIES=497
+PREFLIGHT_TREE_TRUNCATED=false
+PREFLIGHT_REPOSITORY_INVARIANTS=PASS
+CP56_SOURCE_DOWNLOAD_URL=https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/f096c59143b5b737f434b31d4981f852fa6b6dbd/archive/source/tools/core_sdk_explorer/propertycollector_struct_alignment_validation_cp56.py
+CP56_SOURCE_DOWNLOAD_BYTES=23755
+CP56_SOURCE_DOWNLOAD_GIT_BLOB=4b0350070d1dc1ba8af3b396dddfd7c12ab2ec61
+CP56_SOURCE_DOWNLOAD_SHA256=38f4cb396ea1d5f59661cdf4bb650ac2f6929d3ab782e69586cf0f4be9f7acd6
+CP56_SOURCE_COMMIT=f096c59143b5b737f434b31d4981f852fa6b6dbd
+CP56_SOURCE_DOWNLOAD=VERIFIED
+CP49_REPORT_DOWNLOAD_URL=https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/4cd207af52b75a78305de059a0d85e38f4444245/archive/reports/probes/SilverPalace_FField_Bool_Mask_Struct_Extent_CP49_20261221_150744_79229.txt
+CP49_REPORT_DOWNLOAD_BYTES=43842
+CP49_REPORT_DOWNLOAD_GIT_BLOB=b00693a4be9a24108840cd35285c2d5d5df3313e
+CP49_REPORT_DOWNLOAD_SHA256=f74e8fe9bf43996d15a5a8cb6ea4ab5cd59f4a0bd23ea53350a739bbb7ac875d
+CP49_REPORT_COMMIT=4cd207af52b75a78305de059a0d85e38f4444245
+CP49_REPORT_DOWNLOAD=VERIFIED
+CP37_DB_BYTES=998715392
+CP37_DB_SHA256=20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0
+CP37_DB_INPUT=VERIFIED
+PY_COMPILE_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 -m py_compile /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp56_20261221_185623_62850_trtrxs1d/propertycollector_struct_alignment_validation_cp56.py
+PY_COMPILE_EXIT=0
+PY_COMPILE=PASS
+CP56_SELF_TEST_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp56_20261221_185623_62850_trtrxs1d/propertycollector_struct_alignment_validation_cp56.py self-test
+CP56_SELF_TEST_EXIT=0
+CP56_SELF_TEST_CASES=12
+CP56_SELF_TEST=PASS
+CP56_AUDIT_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp56_20261221_185623_62850_trtrxs1d/propertycollector_struct_alignment_validation_cp56.py audit --cp49-report /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp56_20261221_185623_62850_trtrxs1d/SilverPalace_FField_Bool_Mask_Struct_Extent_CP49_20261221_150744_79229.txt --cp37-db /Users/denisrazuvaev/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite --report /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_PropertyCollector_Struct_Alignment_CP56_20261221_185623_62850.txt --tag 20261221_185623_62850
+CP56_AUDIT_EXIT=1
+Traceback (most recent call last):
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp56_20261221_185623_62850_trtrxs1d/propertycollector_struct_alignment_validation_cp56.py", line 498, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp56_20261221_185623_62850_trtrxs1d/propertycollector_struct_alignment_validation_cp56.py", line 489, in main
+    return audit(
+        Path(args.cp49_report).expanduser(),
+    ...<2 lines>...
+        args.tag,
+    )
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp56_20261221_185623_62850_trtrxs1d/propertycollector_struct_alignment_validation_cp56.py", line 280, in audit
+    refs = query_struct_references(db, target["target"])
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp56_20261221_185623_62850_trtrxs1d/propertycollector_struct_alignment_validation_cp56.py", line 195, in query_struct_references
+    return db.execute(
+           ~~~~~~~~~~^
+        "SELECT r.source_field_ref,r.slot_offset,r.target_address,r.target_name,"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        (target_address,)
+        ^^^^^^^^^^^^^^^^^
+    ).fetchall()
+    ^
+sqlite3.OperationalError: no such column: f.source_owner_type_ref
+PROBE_EXIT_STATUS=1
+CP56_RUNNER_ERROR=RuntimeError: CP56 did not produce a report
+Traceback (most recent call last):
+  File "/tmp/sp_cp56_runner.py", line 306, in run
+    main()
+    ~~~~^^
+  File "/tmp/sp_cp56_runner.py", line 243, in main
+    raise RuntimeError("CP56 did not produce a report")
+RuntimeError: CP56 did not produce a report
