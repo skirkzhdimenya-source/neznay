@@ -368,7 +368,7 @@ def build_reference_model(types, fields, lineages):
                     "target_kind": "FFIELD",
                     "target_name": target.get("name"),
                     "target_class": target.get("field_class"),
-                    "target_owner_type_ref": address_text(target_owner),
+                    "target_owner_ref": address_text(target_owner),
                     "target_owner_relation": relation,
                     "target_owner_ancestor_distance": distance,
                     "target_export_status": "CANONICAL_SDK_FIELD",
@@ -416,7 +416,7 @@ def build_reference_model(types, fields, lineages):
                     "target_kind": target_kind_for_registry_class(target_class),
                     "target_name": target_name,
                     "target_class": target_class,
-                    "target_owner_type_ref": None,
+                    "target_owner_ref": None,
                     "target_owner_relation": None,
                     "target_owner_ancestor_distance": None,
                     "target_export_status": target_export_status,
@@ -454,7 +454,7 @@ def build_reference_model(types, fields, lineages):
                     "target_kind": "FFIELD",
                     "target_name": None,
                     "target_class": None,
-                    "target_owner_type_ref": address_text(field_ref),
+                    "target_owner_ref": address_text(field_ref),
                     "target_owner_relation": "PARENT_FFIELD_OWNER_TAG0_VALIDATED_BY_CP19",
                     "target_owner_ancestor_distance": None,
                     "target_export_status": "NESTED_FFIELD_IDENTITY_NOT_IN_CP32",
@@ -576,7 +576,7 @@ def create_database(path, types, fields, refs):
                 target_kind TEXT NOT NULL,
                 target_name TEXT,
                 target_class TEXT,
-                target_owner_type_ref TEXT,
+                target_owner_ref TEXT,
                 target_owner_relation TEXT,
                 target_owner_ancestor_distance INTEGER,
                 target_export_status TEXT NOT NULL,
@@ -619,7 +619,7 @@ def create_database(path, types, fields, refs):
                 row["source_owner_type_ref"], row["source_owner_type_name"],
                 row["slot_offset"], row["relation_kind"], row["target_address"],
                 row["target_kind"], row["target_name"], row["target_class"],
-                row["target_owner_type_ref"], row["target_owner_relation"],
+                row["target_owner_ref"], row["target_owner_relation"],
                 row["target_owner_ancestor_distance"], row["target_export_status"],
                 row["validation_status"], row["raw_target_status"],
                 json_text(row["evidence_basis"]),
@@ -628,7 +628,7 @@ def create_database(path, types, fields, refs):
             INSERT INTO sdk_property_ref(
                 source_field_ref,source_field_name,source_field_class,
                 source_owner_type_ref,source_owner_type_name,slot_offset,relation_kind,
-                target_address,target_kind,target_name,target_class,target_owner_type_ref,
+                target_address,target_kind,target_name,target_class,target_owner_ref,
                 target_owner_relation,target_owner_ancestor_distance,target_export_status,
                 validation_status,raw_target_status,evidence_basis_json
             ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
@@ -884,7 +884,7 @@ def shell_database(path):
                         try:
                             ref = address(selector, "source field address")
                             rows = connection.execute(
-                                "SELECT slot_offset,relation_kind,target_address,target_kind,target_name,target_class,target_owner_type_ref,target_owner_relation,target_export_status,validation_status "
+                                "SELECT slot_offset,relation_kind,target_address,target_kind,target_name,target_class,target_owner_ref,target_owner_relation,target_export_status,validation_status "
                                 "FROM sdk_property_ref WHERE source_field_ref=? ORDER BY slot_offset LIMIT ?",
                                 (address_text(ref), limit),
                             ).fetchall()
@@ -899,7 +899,7 @@ def shell_database(path):
                                     print(match[0])
                                 continue
                             rows = connection.execute(
-                                "SELECT slot_offset,relation_kind,target_address,target_kind,target_name,target_class,target_owner_type_ref,target_owner_relation,target_export_status,validation_status "
+                                "SELECT slot_offset,relation_kind,target_address,target_kind,target_name,target_class,target_owner_ref,target_owner_relation,target_export_status,validation_status "
                                 "FROM sdk_property_ref WHERE source_field_ref=? ORDER BY slot_offset LIMIT ?",
                                 (matches[0][0], limit),
                             ).fetchall()
