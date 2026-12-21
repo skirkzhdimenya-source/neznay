@@ -80,7 +80,7 @@ def power_of_two(value):
     return isinstance(value, int) and value > 0 and (value & (value - 1)) == 0
 
 def descriptor_valid(data):
-    require(len(data) == 8, "descriptor must contain eight bytes")
+    require(len(data) >= 4, "descriptor must contain at least four bytes")
     size, byte_offset, byte_mask, field_mask = data[:4]
     return size == 1 and byte_offset == 0 and power_of_two(byte_mask) and field_mask in (0xFF, byte_mask)
 
@@ -334,13 +334,14 @@ def run(args):
 
 def self_test():
     require(qword_bytes(0xFF010001) == bytes((1,0,1,255,0,0,0,0)), "little-endian qword decode failed")
+    require(descriptor_valid(bytes((1,0,1,255))), "four-byte Bool descriptor failed")
     require(descriptor_valid(bytes((1,0,1,255,0,0,0,0))), "full-byte Bool descriptor failed")
     require(descriptor_valid(bytes((1,0,128,128,0,0,0,0))), "bit-mask Bool descriptor failed")
     require(not descriptor_valid(bytes((1,1,1,1,0,0,0,0))), "nonzero byte offset should not pass this descriptor test")
     require(align_up(44,8)==48 and align_up(200,8)==200, "alignment test failed")
     require((1 & 2)==0 and (1 & 1)!=0, "bit-mask overlap test failed")
     print("CP49_SELF_TEST=PASS")
-    print("CP49_SELF_TEST_CASES=6")
+    print("CP49_SELF_TEST_CASES=7")
 
 def main():
     if sys.argv[1:] == ["--self-test"]:
