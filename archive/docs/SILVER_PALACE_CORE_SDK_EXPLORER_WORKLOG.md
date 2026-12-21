@@ -3963,7 +3963,7 @@ Review whether the incoming xrefs establish that `0x1013A3910` is stored in a UC
 - It tests bit 56 (`0x0100000000000000`) and bit 50 (`0x0004000000000000`).
 - Depending on those bits and argument `W2` bit 8 (`0x100`), it formats one of `TSubclassOf<%s>`, `T`, or `UClass*`; the `UClass*` string has one xref, from this function itself.
 - The function has zero direct code references in the IDA database. Two data references store its address at `0x10B637D58` and `0x10B646A00`.
-- Both data-reference neighborhoods show the same 21-qword window centred on the target pointer: the same preceding function pointers and same following function pointers. This is consistent with duplicate copies of one vtable-like method-pointer sequence, but the report does not identify the owning C++ class or prove which object type is passed as `X0`.
+- Both data-reference neighborhoods show matching 20-qword windows centred on the target pointer: addresses 0x10B637D08..0x10B637DA0 and 0x10B6469B0..0x10B646A48, with the same preceding and following function pointers. This is consistent with duplicate copies of one vtable-like method-pointer sequence, but the report does not identify the owning C++ class or prove which object type is passed as `X0`.
 - Consequently the body is strong evidence for a UE property/type-string helper candidate, but it does not yet prove that the receiver is FProperty-derived. Do not assign `PropertyFlags` to +0x38 or map bits 56/50 to CPF names from this report alone.
 
 ### FProperty fallback anchors and what they do / do not show
