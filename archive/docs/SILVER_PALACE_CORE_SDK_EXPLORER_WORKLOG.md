@@ -4815,3 +4815,61 @@ The script writes `/tmp/SilverPalace_UFunction_D8_Dispatch_Trace_IDA_CP42_<times
 The target's shared +0xD8 usage does not alone identify `UFunction::Func`, or distinguish native thunk, exec thunk, Blueprint VM, Lua adapter or generic parameter dispatcher. Indirect branch instructions must be interpreted from exact pseudocode and register/stack setup. No function or field rename is part of CP42. All semantic status flags remain NO: UFunction member names, CPF bits, NumParms, ParmsSize, ReturnValueOffset, UFunction::Func member name, native dispatch classification and FProperty layout.
 
 Next after user result: archive the pasted IDA report as a normalized Chat Receipt under `archive/reports/ida/`, analyze whether receiver and call contract are actually established, update the worklog and Issue #1, then return to the core structural SDK model. CP42 must not expand into a function-by-function survey.
+
+
+## CP42 actual IDA trace reviewed — direct FProperty/parameter semantics evidence (2026-12-21)
+
+### User report preservation and binary identity
+
+The full CP42 report pasted by the user is preserved as a normalized Chat Receipt (not a byte-identical local IDA file):
+- `archive/reports/ida/SilverPalace_UFunction_D8_Dispatch_Trace_IDA_CP42_Chat_Receipt_20261221.txt`
+- Git blob: `e8022ea1e13974cfd215880a9fc7123d457c8076`
+- Exact GitHub readback of the normalized receipt: VERIFIED.
+- Report length: 20,347 characters.
+
+The active IDA database passed the exact identity gate: image base `0x100000000`; executable 223,521,760 bytes; SHA-256 `978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b`; LC_UUID `149022EB5FDB350F8818F8AB7AE9DAA0`.
+
+### Dominant +0xD8 target
+
+- Exact function start: `sub_1013EFAE8` at IDA EA `0x1013EFAE8`; end `0x1013EFC04`; size `0x11C`; 70 decoded instructions.
+- CP41 population: 3,784 UFunction rows (3,756 canonical + 28 aliases).
+- Incoming code refs to the exact start: 0. Incoming data refs: 2, at `0x10129D108` and `0x1013EF350`, both in `__text`. Those source cells/instructions were not resolved to containing functions in CP42; this remains a concrete next xref task.
+- Direct callees: `sub_10129CFCC` and `j__bzero`; three indirect `BLR` sites. The function's three-register argument shape is consistent with a native function callback receiving an object/context, an FFrame-like stack/context and a result buffer, but exact C++ prototype/member name is not proven.
+- The second argument contains a function/struct-like pointer at `+0x10`; the target passes it to the return-property helper. The support parser `sub_1013EFC04` reads a code pointer at context `+0x20`, advances it by opcode byte lengths, and dispatches through `qword_10D535260[opcode]`. It is therefore a table-driven bytecode/opcode path. The exact meanings of the vtable slots `+0x278` and `+0x280` and the target's complete dispatch category remain unclassified.
+- On the non-bytecode branch, the target obtains a return property and iterates `ArrayDim` elements. It reads `+0x2C` as the element count, `+0x30` as the per-element stride/size, and `+0x38` as the 64-bit property flags. When mask `0x1000000200` is fully present, it calls `bzero`; otherwise it invokes the property's virtual at vtable byte offset `+0x138` on each destination element.
+- The mask decomposes as `0x200 | 0x1000000000`, matching standard `CPF_ZeroConstructor` and `CPF_NoDestructor` values. The code only demonstrates that both bits are required for its memset fast path; it does not establish additional flag semantics.
+
+### Direct flag semantics from sub_10129CFCC
+
+CP42's strongest result is the decompilation and disassembly of `sub_10129CFCC`:
+- It starts from the owner/UStruct ChildProperties head at `+0x50`.
+- It traverses FField::Next at `+0x18` and uses FFieldClass descriptor metadata through the field's `+0x08` pointer (descriptor flag test at descriptor `+0x10`, mask `0x8001`).
+- It reads the qword at FField/FProperty `+0x38`. Bit `0x80` (bit 7) is required for a parameter field; bit `0x400` (bit 10) identifies the return parameter, and the function returns that field.
+- When the current ChildProperties chain ends, it moves to the parent struct via an indirect owner-vtable call at byte offset `+0x2D0`, so the search is not limited to the direct field chain.
+- The parent traversal plus exact tests makes the helper's role a strong hypothesis: find a return-parameter property across a UStruct/SuperStruct chain. Suggested incremental IDA name: `HYP_FindReturnParmPropertyInSuperStructChain`. Do not rename `sub_1013EFAE8` or `sub_1013EFC04` based on CP42 alone.
+
+The numeric meanings are independently consistent with Unreal's EPropertyFlags definitions: `CPF_Parm=0x80`, `CPF_OutParm=0x100`, `CPF_ZeroConstructor=0x200`, `CPF_ReturnParm=0x400`, and `CPF_NoDestructor=0x1000000000`. References consulted: `https://docs.rs/unreal_asset/latest/src/unreal_asset/flags.rs.html` and `https://github.com/jmgomez/NimForUE/blob/devel/src/nimforue/unreal/coreuobject/uobjectflags.nim`. The IDA evidence itself confirms the two parameter bits' operational roles in this binary.
+
+### Consequences for CP39/CP41 candidates
+
+With CP41's full-population correlations and CP42's native use of the flag bits:
+- FProperty flags bit 7 is now strongly identified as `CPF_Parm`.
+- FProperty flags bit 10 is now strongly identified as `CPF_ReturnParm`.
+- UFunction `+0xB4` is strongly supported as `NumParms`: CP41 matched its U8 value to direct `CPF_Parm` field count for all 23,088 canonical UFunctions.
+- UFunction `+0xB6` is strongly supported as `ParmsSize`: CP41's bit-7-only extent matches in all 19,675 functions with candidate parameter fields; the 740 mismatches occur only when comparing against *all* child fields, which includes non-parameter fields.
+- UFunction `+0xB8` is strongly supported as `ReturnValueOffset`: 9,882/9,882 unique direct `CPF_ReturnParm` fields have the matching offset. The 13,201 no-return cases use `0xFFFF`. Five cases have no direct bit-10 field but a non-sentinel +0xB8. Since CP42 shows the helper walks SuperStruct ancestors, these five are not yet proven anomalies: the missing direct field may be inherited. Inspect these five before marking `ReturnValueOffsetValidated=YES`.
+- FProperty `+0x2C` (`ArrayDim`), `+0x30` (`ElementSize`) and `+0x38` (`PropertyFlags`) now have direct consumer evidence. This validates these specific member candidates, not the entire FProperty layout.
+
+Do not rewrite the canonical CP32 dataset. Add confirmed semantics as a versioned semantic overlay / next SDK export stage, preserving CP32's raw candidate fields. Until the five +0xB8 cases and field-chain completeness are checked, keep `ReturnValueOffsetValidated=NO`. Likewise the overall `FPropertyLayoutValidated=NO` flag remains because many other members and subclass layouts are still open.
+
+### Safety and IDB status
+
+The user's CP42 report confirms no rename, comment, patch, type or structure change; no process attachment, live-memory read or game write. No IDB mutation was made by CP42.
+
+### Next bounded step (CP43)
+
+1. Resolve the two data-reference sites to the target, `0x10129D108` and `0x1013EF350`, including containing function names and short disassembly windows, to understand how the dominant callback address is referenced/materialized.
+2. Apply one incremental `HYP_` rename/comment delta to `sub_10129CFCC` only if the active IDB still has the generic name and no name collision exists. Verify the changed EA and comment; then update the cumulative rename registry. Do not rename `sub_1013EFAE8` or `sub_1013EFC04`.
+3. Separately enumerate the five CP41 `NO_BIT10_FIELD_NON_SENTINEL` functions against their SuperStruct ancestry, because CP42 helper semantics show why direct-only counts may miss an inherited return property.
+
+Do not widen to a global scan or one-function-at-a-time function reconstruction. After this bounded step return to the offline SDK semantic overlay/export.
