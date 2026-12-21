@@ -3935,3 +3935,43 @@ CP23's broad displacement scan remains rejected as semantic evidence. CP24 did, 
 **Status: PREPARED_NOT_RUN.** The source is committed and must be fetched by its immutable commit URL, syntax-checked with `python3 -m py_compile`, then run in the existing IDA database with **File → Script file…**. Do not execute it under system Python; it imports IDA modules.
 
 Review whether the incoming xrefs establish that `0x1013A3910` is stored in a UClassProperty/FProperty-derived vtable slot or whether the code is unrelated. Only if the receiver's type/provenance is independently established can the +0x38 bits be considered property flags. Otherwise classify the candidate as unresolved and trace a different UE-rooted concrete method. `FPropertyLayoutValidated=NO` remains.
+
+
+## CP36 user result — UE-rooted +0x38 bit-test candidate, receiver still unresolved (2026-12-21)
+
+### Preserved user report
+
+- User supplied the full 47,540-byte / 679-line CP36 IDA report as `Вставленный текст(3).txt`.
+- Archived the report in full at `archive/reports/ida/SilverPalace_FProperty_Flags_Native_Trace_CP36_20261221.txt`.
+- GitHub commit: `ac5b6bb961855ef0c3fa935aa6334a6ff39ff2cb`.
+- Git blob: `00802c8bca401484577ae6ee32f7c87e11d768da`.
+- The source file's UTF-8 byte count was verified as 47,540. GitHub text readback exactly matched the uploaded report text, and the returned blob SHA matched the current recursive tree entry.
+- No separate standalone Terminal log was supplied with this upload; only the full IDA report is claimed archived.
+
+### Input identity and safety
+
+- IDA image base: expected/actual `0x100000000`.
+- Input executable UUID: `149022EB5FDB350F8818F8AB7AE9DAA0`; exact match to the CP35 embedded core UUID.
+- The report concludes `CP36_STATUS=READ_ONLY_TARGETED_XREF_TRACE_COMPLETE`.
+- `IDB_MODIFIED=NO`, no function renames or comments, no byte/type/structure modifications, no process attach, no live-memory read or game write.
+- `FPropertyLayoutValidated=NO` is explicitly retained.
+
+### Function body at 0x1013A3910
+
+- Function remains generically named `sub_1013A3910`; do not rename it yet.
+- It loads a 64-bit value from receiver `X0+0x38`.
+- It tests bit 56 (`0x0100000000000000`) and bit 50 (`0x0004000000000000`).
+- Depending on those bits and argument `W2` bit 8 (`0x100`), it formats one of `TSubclassOf<%s>`, `T`, or `UClass*`; the `UClass*` string has one xref, from this function itself.
+- The function has zero direct code references in the IDA database. Two data references store its address at `0x10B637D58` and `0x10B646A00`.
+- Both data-reference neighborhoods show the same 21-qword window centred on the target pointer: the same preceding function pointers and same following function pointers. This is consistent with duplicate copies of one vtable-like method-pointer sequence, but the report does not identify the owning C++ class or prove which object type is passed as `X0`.
+- Consequently the body is strong evidence for a UE property/type-string helper candidate, but it does not yet prove that the receiver is FProperty-derived. Do not assign `PropertyFlags` to +0x38 or map bits 56/50 to CPF names from this report alone.
+
+### FProperty fallback anchors and what they do / do not show
+
+- The six related pure-virtual fallback anchors were examined via their incoming data xrefs and bounded qword neighborhoods: FProperty GetCPPType, GetCPPTypeForwardDeclaration, Identical, ExportText, ImportText, and FObjectPropertyBase GetCPPTypeCustom.
+- Their pointers appear in multiple other method-pointer/data-table neighborhoods (counts are recorded in the raw report), but CP36 did not prove that the two `0x1013A3910` tables are one of those FProperty vtables or establish a shared class identity.
+- This remains a useful lead: compare the target's complete method-pointer sequence against the concrete candidate descriptor/class tables around the FProperty fallback anchors, and inspect the target's adjacent methods such as `0x1013A3B60` and `0x1013845DC` with callers/callees to obtain type provenance. This should be a narrowly scoped follow-up, not a broad displacement scan.
+
+### Next step
+
+Prepare CP37 as a targeted static IDA comparison of the two exact target tables (`0x10B637D08..0x10B637DA0` and `0x10B6469B0..0x10B646A48`) against nearby FProperty/FObjectPropertyBase method-pointer tables, with function-body/caller/callee inspection for the immediate neighboring entries. The objective is to identify a concrete owning class and receiver convention, or explicitly conclude the tables are not demonstrably FProperty-derived. Do not change IDA names or comments unless the evidence establishes semantics. Keep `FPropertyLayoutValidated=NO`.
