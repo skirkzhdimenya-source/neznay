@@ -3472,18 +3472,32 @@ Worklog updated after main `2aec2e2e20b866161046376081f508003ed38265`.
 - Sealed terminal log: `archive/reports/probes/SilverPalace_CP32_Canonical_SDK_Export_Terminal_20261221_071015.txt`; Git blob `25377f6c33fcff21671bb0edc66c466885c79edb`; archive commit `7efeab534619cb150b225f022abbd9f7b807e292`; byte readback VERIFIED.
 - User-pasted terminal result preserved as normalized Chat Receipt (not byte-identical local file): `archive/reports/probes/SilverPalace_CP32_Canonical_SDK_Export_Chat_Receipt_20261221_071015.txt`; Git blob `86298be755e595c0e22e223de4b9c94b48460550`; readback VERIFIED. It records the post-tee final wrapper output and the failed SDK upload response.
 
-### Archive status — PARTIAL, do not claim canonical dataset is in GitHub yet
+### Archive status — COMPLETE after Git transport recovery (2026-12-21)
 
-- The first SDK data PUT returned `gh: Bad credentials (HTTP 401)`; wrapper reported `SDK_UPLOAD_STATUS=FAILED` and `SDK_READBACK=NOT_RUN`. Therefore the 15,191,073-byte gzip exists on the user's Mac but has NOT been verified in GitHub and MUST NOT be claimed as archived.
-- Report upload and byte readback succeeded. Terminal log upload and byte readback succeeded. The final CLI session-status line said `GITHUB_AUTH_STATUS=VERIFIED`, but this did not prevent the earlier SDK PUT from failing; distinguish the individual artifact result from the final session-status check.
-- User wrapper reported `GITHUB_ARCHIVE_STATUS=PARTIAL`, which is the accurate status.
-- At the user's final check before the Chat_Receipt commit: root entries exactly `archive j.txt`; `j.txt` unchanged blob `373cef88ca2876c342b2a778cafdeff4b2d68986`; recursive tree 342 entries, `truncated=false`.
-- The Chat_Receipt has since been committed at `archive/reports/probes/SilverPalace_CP32_Canonical_SDK_Export_Chat_Receipt_20261221_071015.txt`, blob `86298be755e595c0e22e223de4b9c94b48460550`; exact GitHub content readback verified.
+The earlier CP32 Contents-API upload failed with HTTP 401, but the canonical gzip was subsequently published through a normal Git commit/push. This supersedes the earlier PARTIAL status above; the earlier failure and its evidence remain preserved.
 
-### Required next action
+- Canonical dataset: `archive/data/SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz`.
+- Size: 15,191,073 bytes.
+- SHA-256: `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`.
+- Git blob: `8d90ba2217e911cb7416ca0c815a93bc12446e81`.
+- Upload commit: `c73856e5baf28eb62b34c62811a8b89d87e7482c`; parent was `0330dc23fa453b30a9eb5c8fe983073fc6dacee0`.
+- User's recovery output reports local and remote blob IDs equal, remote byte count 15,191,073, remote SHA-256 equal to the expected local SHA-256, and `SDK_BYTE_READBACK=VERIFIED`. The output then ended with `bash: line 164: SDK_BYTE_READBACK: unbound variable`. This is a wrapper bug after the push/readback output; because of `set -u`, the later variable reference aborted the final status block. Do not claim that the wrapper printed its final `GITHUB_ARCHIVE_STATUS` marker.
+- Independent GitHub API verification against current `main` confirmed the SDK path exists with the exact blob ID and size above; the pushed `main` was `c73856e5baf28eb62b34c62811a8b89d87e7482c`.
+- Independent root/tree verification: root entries exactly `archive` and `j.txt`; `j.txt` remains blob `373cef88ca2876c342b2a778cafdeff4b2d68986`; complete recursive tree contained 344 entries and `truncated=false`.
+- User terminal excerpt preserved as a normalized Chat Receipt (not a byte-identical complete local terminal log): `archive/reports/probes/SilverPalace_CP32_SDK_Archive_Recovery_Chat_Receipt_20261221_072057.txt`; Git blob `feb3cc188d91584737eb80c29154db74afdcb899`; commit `2db562d2cc87eff2e1a44e65d368e864498a708c`; GitHub readback verified. The receipt retains the exact supplied excerpt and labels the truncation/normalization.
+- Earlier CP32 Chat Receipt remains in place and documents the first Contents-API 401 failure. It is not replaced or deleted.
 
-- Recover the authenticated GitHub write path and upload the already-generated local gzip only; do NOT rerun CP32 and do NOT regenerate/overwrite its output. Verify the local file size and SHA-256 against the values above before upload. Preferred fallback if the Contents API request keeps returning HTTP 401 is a shallow Git clone + normal git commit/push of the 15.2 MB gzip (using `gh auth setup-git`), then remote blob and byte readback. Commit it under `archive/data/SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz`.
-- After the SDK data has Git blob equality and byte readback, verify root layout, unchanged `j.txt`, recursive `truncated=false`, and update this worklog + Issue #1 with the final archive commit/blob.
-- Canonical SDK schema version: `silver-palace-core-sdk/1`. Next technical step after verified archive: inspect the canonical JSONL record-by-record for model semantics and generate a readable SDK index/API outline; only then plan a separate FProperty payload-layout investigation. `FPropertyLayoutValidated=NO` remains.
+The canonical SDK artifact is now archived. No CP32 rerun or gzip regeneration was performed for recovery. No core reread/capture, process attach, live-memory read, game write or IDA mutation occurred. `FPropertyLayoutValidated=NO` remains.
 
-Worklog updated after main `f8666144a5a6458e35f86035e4d7127d5fd691a4`.
+### Next step — CP33 semantic integrity validation of the archived SDK
+
+Use the now-archived gzip as the immutable input. Validate the `silver-palace-core-sdk/1` schema semantically, not just by counts:
+- manifest version, source identity, totals and per-kind counts must agree with the actual records;
+- unique and resolvable type, chain, alias and field references;
+- every alias points to one canonical Function type and one canonical chain relationship, with the 53 CP31 relationships preserved;
+- every chain owner and ordered field reference resolves exactly once to `sdk_field`;
+- every field owner reference resolves to a canonical type; every non-null Next reference resolves to the same owner's chain, with terminal counts consistent;
+- no duplicate IDs/addresses/refs, dangling refs, cross-owner Next references, missing records or unreferenced canonical fields, unless the schema explicitly marks a reference external;
+- preserve external Outer metadata as source metadata rather than treating non-reflected objects as absent SDK types.
+
+Do not change the schema or `FPropertyLayoutValidated=NO` merely to make a validator pass. CP33 should remain a read-only offline validator and archive its report/log automatically. Only after CP33 passes should the next workstream plan target FProperty payload layout reconstruction.
