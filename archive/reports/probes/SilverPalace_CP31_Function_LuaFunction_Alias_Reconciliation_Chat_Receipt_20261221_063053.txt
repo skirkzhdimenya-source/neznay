@@ -1,0 +1,163 @@
+SILVER PALACE CP31 — CORRECTED RUN CHAT RECEIPT
+Normalized transcription of the user's complete terminal output pasted in chat.
+The separately archived sealed Terminal log is the byte-preserving console capture.
+
+SILVER PALACE CP31 — CORRECTED FUNCTION / LUAFUNCTION OUTER RECONCILIATION
+SOURCE_COMMIT=036d793ec9eab64c376cd61f25a087e5a0856f03
+EXPECTED_SOURCE_BLOB=0a51087a39bbc2588da06bb6b45163ba143e4a5a
+ACTUAL_SOURCE_BLOB=0a51087a39bbc2588da06bb6b45163ba143e4a5a
+SOURCE_STATUS=VERIFIED
+SCRIPT=/tmp/reflection_catalog_alias_reconciliation_cp31_corrected.py
+COMPILE_STATUS=0
+CP31_POINTER_PARSER_SELF_TEST=PASS
+CP31_SHARED_HEAD_PAIR_SELF_TEST=PASS
+CP31_ALIAS_NAME_GUARD_SELF_TEST=PASS
+CP31_ALIAS_CLASS_GUARD_SELF_TEST=PASS
+CP31_LUA_OVERRIDES_OUTER_NAME_GUARD_SELF_TEST=PASS
+CP31_LUA_OVERRIDES_OUTER_CLASS_GUARD_SELF_TEST=PASS
+CP31_SELF_TEST=PASS
+SELF_TEST_EXIT_STATUS=0
+SILVER PALACE CP31 — OFFLINE FUNCTION / LUAFUNCTION SHARED-CHAIN RECONCILIATION (CORRECTED OUTER RULE)
+================================================================================
+Reads only the corrected CP29 gzip. No core read, process attach, live-memory read, game write or IDA mutation.
+TYPE_ROWS=40639
+INPUT_BYTES=15676358
+INPUT_SHA256=3c398b17fb856e69c99fe6bbba061a317617f493e06bd2a935469952336ab06b
+JSONL_ROWS=172913
+INPUT_PATH=/tmp/SilverPalace_Reflection_Catalog_Corrected_CP29_20261221_043734.jsonl.gz
+FIELD_ROWS=132274
+TYPE_CATEGORY_COUNTS={'UCLASS': 8542, 'USCRIPTSTRUCT': 8956, 'UFUNCTION': 23141}
+CHILDPROPERTIES_FIELD_ADDRESS_OCCURRENCES=132413
+CHILDPROPERTIES_DISTINCT_FIELD_ADDRESSES=132274
+FIELDS_ABSENT_FROM_ALL_CHAINS=0
+FIELDS_WITH_NON_SINGLE_MEMBERSHIP=139
+EXTRA_MEMBERSHIP_OCCURRENCES=139
+DUPLICATE_MEMBERSHIP_COUNT_DISTRIBUTION={2: 139}
+SHARED_CHILDPROPERTIES_HEADS=53
+SHARED_HEAD_SOURCE_COUNT_DISTRIBUTION={2: 53}
+HEADS_REFERENCED_BY_MORE_THAN_TWO_SOURCES=0
+RECONCILED_SOURCE_PAIRS=53
+VALID_FUNCTION_LUAFUNCTION_PAIRS=53
+PAIR_OBJECT_CLASS_DISTRIBUTION={('Function', 'LuaFunction'): 53}
+PAIRS_WITH_SAME_REFLECTED_NAME=53
+PAIRS_WITH_EXPECTED_LUA_OVERRIDES_OUTER=53
+CANONICAL_OUTER_OBJECT_CLASS_DISTRIBUTION={'Class': 50, 'WidgetBlueprintGeneratedClass': 3}
+PAIRS_WITH_IDENTICAL_HEAD_AND_CHAIN=53
+PAIRS_WITH_NULL_TERMINATED_CHAIN=53
+PAIRS_WHERE_FFIELD_OWNER_IS_CANONICAL_FUNCTION=53
+PAIRED_DUPLICATE_FIELDS=139
+DUPLICATE_FIELDS_NOT_IN_RECOGNIZED_ALIAS_PAIRS=0
+NON_ALIAS_OWNER_MISMATCHES=0
+MALFORMED_CHAIN_ROWS=0
+UNEXPECTED_ALIAS_PAIR_EXAMPLES=[]
+NON_ALIAS_OWNER_MISMATCH_EXAMPLES=[]
+RECONCILED_ALIAS_PAIRS:
+  SHARED_HEAD head=0x7626ED690 canonical='PreConstruct' canonical_class='Function' canonical_address='0x7700B9D10' alias='PreConstruct' alias_class='LuaFunction' alias_address='0x766881190' canonical_outer=(0x7C6FEE410,'UMG_MapView_C','WidgetBlueprintGeneratedClass') alias_outer=(0x775C00410,'LUA_OVERRIDES_UMG_MapView_C','LuaOverridesClass') chain_fields=1 duplicate_fields=1 owner=0x7700B9D10 valid=True
+  SHARED_HEAD head=0x7876446F0 canonical='OnCoreTick' canonical_class='Function' canonical_address='0x78763C410' alias='OnCoreTick' alias_class='LuaFunction' alias_address='0x787522310' canonical_outer=(0x795543610,'UMG_Common_BottomPlayerInfo_C','WidgetBlueprintGeneratedClass') alias_outer=(0x78BF7E810,'LUA_OVERRIDES_UMG_Common_BottomPlayerInfo_C','LuaOverridesClass') chain_fields=1 duplicate_fields=1 owner=0x78763C410 valid=True
+  SHARED_HEAD head=0x787644790 canonical='SetUserId' canonical_class='Function' canonical_address='0x78763C510' alias='SetUserId' alias_class='LuaFunction' alias_address='0x787522590' canonical_outer=(0x795543610,'UMG_Common_BottomPlayerInfo_C','WidgetBlueprintGeneratedClass') alias_outer=(0x78BF7E810,'LUA_OVERRIDES_UMG_Common_BottomPlayerInfo_C','LuaOverridesClass') chain_fields=1 duplicate_fields=1 owner=0x78763C510 valid=True
+  SHARED_HEAD head=0x789194AB0 canonical='OnEnterGlobalSystemPause' canonical_class='Function' canonical_address='0x78918DB10' alias='OnEnterGlobalSystemPause' alias_class='LuaFunction' alias_address='0x787D16950' canonical_outer=(0x78B577C10,'SPGameLuaCoreTicker','Class') alias_outer=(0x78C260410,'LUA_OVERRIDES_SPGameLuaCoreTicker','LuaOverridesClass') chain_fields=1 duplicate_fields=1 owner=0x78918DB10 valid=True
+  SHARED_HEAD head=0x789194BF0 canonical='OnExitGlobalSystemPause' canonical_class='Function' canonical_address='0x78918DC10' alias='OnExitGlobalSystemPause' alias_class='LuaFunction' alias_address='0x787D15690' canonical_outer=(0x78B577C10,'SPGameLuaCoreTicker','Class') alias_outer=(0x78C260410,'LUA_OVERRIDES_SPGameLuaCoreTicker','LuaOverridesClass') chain_fields=1 duplicate_fields=1 owner=0x78918DC10 valid=True
+  SHARED_HEAD head=0x789194E70 canonical='OnLuaCoreTick' canonical_class='Function' canonical_address='0x78918DF10' alias='OnLuaCoreTick' alias_class='LuaFunction' alias_address='0x787D16090' canonical_outer=(0x78B577C10,'SPGameLuaCoreTicker','Class') alias_outer=(0x78C260410,'LUA_OVERRIDES_SPGameLuaCoreTicker','LuaOverridesClass') chain_fields=1 duplicate_fields=1 owner=0x78918DF10 valid=True
+  SHARED_HEAD head=0x789194F10 canonical='OnLuaFastCoreTick' canonical_class='Function' canonical_address='0x78918E010' alias='OnLuaFastCoreTick' alias_class='LuaFunction' alias_address='0x787D16810' canonical_outer=(0x78B577C10,'SPGameLuaCoreTicker','Class') alias_outer=(0x78C260410,'LUA_OVERRIDES_SPGameLuaCoreTicker','LuaOverridesClass') chain_fields=1 duplicate_fields=1 owner=0x78918E010 valid=True
+  SHARED_HEAD head=0x789194FB0 canonical='OnPauseConfigReloaded' canonical_class='Function' canonical_address='0x78918E110' alias='OnPauseConfigReloaded' alias_class='LuaFunction' alias_address='0x787D16A90' canonical_outer=(0x78B577C10,'SPGameLuaCoreTicker','Class') alias_outer=(0x78C260410,'LUA_OVERRIDES_SPGameLuaCoreTicker','LuaOverridesClass') chain_fields=1 duplicate_fields=1 owner=0x78918E110 valid=True
+  SHARED_HEAD head=0x7891A1B90 canonical='_GetConvertedTextFromLocalizationIdsAndTryRemember' canonical_class='Function' canonical_address='0x78919E110' alias='_GetConvertedTextFromLocalizationIdsAndTryRemember' alias_class='LuaFunction' alias_address='0x7874D43D0' canonical_outer=(0x78B578810,'SPGameMVVMViewModel','Class') alias_outer=(0x78BF7F010,'LUA_OVERRIDES_SPGameMVVMViewModel','LuaOverridesClass') chain_fields=4 duplicate_fields=4 owner=0x78919E110 valid=True
+  SHARED_HEAD head=0x7891A1FF0 canonical='CreateLuaControllerFromCPP' canonical_class='Function' canonical_address='0x78919E210' alias='CreateLuaControllerFromCPP' alias_class='LuaFunction' alias_address='0x7874D4790' canonical_outer=(0x78B578810,'SPGameMVVMViewModel','Class') alias_outer=(0x78BF7F010,'LUA_OVERRIDES_SPGameMVVMViewModel','LuaOverridesClass') chain_fields=7 duplicate_fields=7 owner=0x78919E210 valid=True
+  SHARED_HEAD head=0x7891A40B0 canonical='GetNavigationCustomDefaultFocus' canonical_class='Function' canonical_address='0x78919F310' alias='GetNavigationCustomDefaultFocus' alias_class='LuaFunction' alias_address='0x7879EBC10' canonical_outer=(0x78B578810,'SPGameMVVMViewModel','Class') alias_outer=(0x78BF7F010,'LUA_OVERRIDES_SPGameMVVMViewModel','LuaOverridesClass') chain_fields=2 duplicate_fields=2 owner=0x78919F310 valid=True
+  SHARED_HEAD head=0x7891A4970 canonical='OnUIInputHappened' canonical_class='Function' canonical_address='0x78919F910' alias='OnUIInputHappened' alias_class='LuaFunction' alias_address='0x7879EAF90' canonical_outer=(0x78B578810,'SPGameMVVMViewModel','Class') alias_outer=(0x78BF7F010,'LUA_OVERRIDES_SPGameMVVMViewModel','LuaOverridesClass') chain_fields=4 duplicate_fields=4 owner=0x78919F910 valid=True
+  SHARED_HEAD head=0x7891A4D30 canonical='OnViewModelEventExecute' canonical_class='Function' canonical_address='0x78919FB10' alias='OnViewModelEventExecute' alias_class='LuaFunction' alias_address='0x7874D4510' canonical_outer=(0x78B578810,'SPGameMVVMViewModel','Class') alias_outer=(0x78BF7F010,'LUA_OVERRIDES_SPGameMVVMViewModel','LuaOverridesClass') chain_fields=2 duplicate_fields=2 owner=0x78919FB10 valid=True
+  SHARED_HEAD head=0x7891A4F10 canonical='OnViewModelEventExecute_FloatChanged' canonical_class='Function' canonical_address='0x78919FC10' alias='OnViewModelEventExecute_FloatChanged' alias_class='LuaFunction' alias_address='0x7874D4DD0' canonical_outer=(0x78B578810,'SPGameMVVMViewModel','Class') alias_outer=(0x78BF7F010,'LUA_OVERRIDES_SPGameMVVMViewModel','LuaOverridesClass') chain_fields=3 duplicate_fields=3 owner=0x78919FC10 valid=True
+  SHARED_HEAD head=0x7891A50F0 canonical='OnViewModelEventExecute_OnCheckBoxComponentStateChanged' canonical_class='Function' canonical_address='0x78919FD10' alias='OnViewModelEventExecute_OnCheckBoxComponentStateChanged' alias_class='LuaFunction' alias_address='0x7879E9690' canonical_outer=(0x78B578810,'SPGameMVVMViewModel','Class') alias_outer=(0x78BF7F010,'LUA_OVERRIDES_SPGameMVVMViewModel','LuaOverridesClass') chain_fields=3 duplicate_fields=3 owner=0x78919FD10 valid=True
+  SHARED_HEAD head=0x7891A54B0 canonical='OnViewModelEventExecute_OnEditableTextBoxChangedEvent' canonical_class='Function' canonical_address='0x78919FF10' alias='OnViewModelEventExecute_OnEditableTextBoxChangedEvent' alias_class='LuaFunction' alias_address='0x7874D48D0' canonical_outer=(0x78B578810,'SPGameMVVMViewModel','Class') alias_outer=(0x78BF7F010,'LUA_OVERRIDES_SPGameMVVMViewModel','LuaOverridesClass') chain_fields=3 duplicate_fields=3 owner=0x78919FF10 valid=True
+  SHARED_HEAD head=0x7891A5730 canonical='OnViewModelEventExecute_OnEditableTextBoxCommittedEvent' canonical_class='Function' canonical_address='0x7891A8010' alias='OnViewModelEventExecute_OnEditableTextBoxCommittedEvent' alias_class='LuaFunction' alias_address='0x7879EB210' canonical_outer=(0x78B578810,'SPGameMVVMViewModel','Class') alias_outer=(0x78BF7F010,'LUA_OVERRIDES_SPGameMVVMViewModel','LuaOverridesClass') chain_fields=4 duplicate_fields=4 owner=0x7891A8010 valid=True
+  SHARED_HEAD head=0x7891A5A50 canonical='OnViewModelEventExecute_OnEntryWidgetInitialized' canonical_class='Function' canonical_address='0x7891A8110' alias='OnViewModelEventExecute_OnEntryWidgetInitialized' alias_class='LuaFunction' alias_address='0x7879EABD0' canonical_outer=(0x78B578810,'SPGameMVVMViewModel','Class') alias_outer=(0x78BF7F010,'LUA_OVERRIDES_SPGameMVVMViewModel','LuaOverridesClass') chain_fields=5 duplicate_fields=5 owner=0x7891A8110 valid=True
+  SHARED_HEAD head=0x7891A5D70 canonical='OnViewModelEventExecute_OnEntryWidgetReleased' canonical_class='Function' canonical_address='0x7891A8210' alias='OnViewModelEventExecute_OnEntryWidgetReleased' alias_class='LuaFunction' alias_address='0x7879EB710' canonical_outer=(0x78B578810,'SPGameMVVMViewModel','Class') alias_outer=(0x78BF7F010,'LUA_OVERRIDES_SPGameMVVMViewModel','LuaOverridesClass') chain_fields=5 duplicate_fields=5 owner=0x7891A8210 valid=True
+  SHARED_HEAD head=0x7891A5EB0 canonical='OnViewModelLuaBindingExecuted_CheckBoxStateChanged' canonical_class='Function' canonical_address='0x7891A8410' alias='OnViewModelLuaBindingExecuted_CheckBoxStateChanged' alias_class='LuaFunction' alias_address='0x7879EB490' canonical_outer=(0x78B578810,'SPGameMVVMViewModel','Class') alias_outer=(0x78BF7F010,'LUA_OVERRIDES_SPGameMVVMViewModel','LuaOverridesClass') chain_fields=2 duplicate_fields=2 owner=0x7891A8410 valid=True
+  SHARED_HEAD head=0x7891A5F50 canonical='OnViewModelWidgetAnimationEventExecute' canonical_class='Function' canonical_address='0x7891A8710' alias='OnViewModelWidgetAnimationEventExecute' alias_class='LuaFunction' alias_address='0x7879EAE50' canonical_outer=(0x78B578810,'SPGameMVVMViewModel','Class') alias_outer=(0x78BF7F010,'LUA_OVERRIDES_SPGameMVVMViewModel','LuaOverridesClass') chain_fields=1 duplicate_fields=1 owner=0x7891A8710 valid=True
+  SHARED_HEAD head=0x7891A6130 canonical='ReleaseUINavigationActionBar' canonical_class='Function' canonical_address='0x7891A8910' alias='ReleaseUINavigationActionBar' alias_class='LuaFunction' alias_address='0x7874D4290' canonical_outer=(0x78B578810,'SPGameMVVMViewModel','Class') alias_outer=(0x78BF7F010,'LUA_OVERRIDES_SPGameMVVMViewModel','LuaOverridesClass') chain_fields=1 duplicate_fields=1 owner=0x7891A8910 valid=True
+  SHARED_HEAD head=0x7891A63B0 canonical='RequestUINavigationActionBar' canonical_class='Function' canonical_address='0x7891A8A10' alias='RequestUINavigationActionBar' alias_class='LuaFunction' alias_address='0x7879EB990' canonical_outer=(0x78B578810,'SPGameMVVMViewModel','Class') alias_outer=(0x78BF7F010,'LUA_OVERRIDES_SPGameMVVMViewModel','LuaOverridesClass') chain_fields=3 duplicate_fields=3 owner=0x7891A8A10 valid=True
+  SHARED_HEAD head=0x7891A68B0 canonical='UpdateLuaControllerWidgetBindFromCPP' canonical_class='Function' canonical_address='0x7891A8D10' alias='UpdateLuaControllerWidgetBindFromCPP' alias_class='LuaFunction' alias_address='0x7879E9F50' canonical_outer=(0x78B578810,'SPGameMVVMViewModel','Class') alias_outer=(0x78BF7F010,'LUA_OVERRIDES_SPGameMVVMViewModel','LuaOverridesClass') chain_fields=4 duplicate_fields=4 owner=0x7891A8D10 valid=True
+  SHARED_HEAD head=0x7891A69F0 canonical='UpdateUIInputConsumeInfo' canonical_class='Function' canonical_address='0x7891A8E10' alias='UpdateUIInputConsumeInfo' alias_class='LuaFunction' alias_address='0x7874D4010' canonical_outer=(0x78B578810,'SPGameMVVMViewModel','Class') alias_outer=(0x78BF7F010,'LUA_OVERRIDES_SPGameMVVMViewModel','LuaOverridesClass') chain_fields=2 duplicate_fields=2 owner=0x7891A8E10 valid=True
+  SHARED_HEAD head=0x7891A6BD0 canonical='UpdateUINavigationActionBar' canonical_class='Function' canonical_address='0x7891A8F10' alias='UpdateUINavigationActionBar' alias_class='LuaFunction' alias_address='0x7874D4B50' canonical_outer=(0x78B578810,'SPGameMVVMViewModel','Class') alias_outer=(0x78BF7F010,'LUA_OVERRIDES_SPGameMVVMViewModel','LuaOverridesClass') chain_fields=2 duplicate_fields=2 owner=0x7891A8F10 valid=True
+  SHARED_HEAD head=0x78921B5D0 canonical='OnScriptExecute_AsyncLoadAsset' canonical_class='Function' canonical_address='0x789216310' alias='OnScriptExecute_AsyncLoadAsset' alias_class='LuaFunction' alias_address='0x787D44650' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=4 duplicate_fields=4 owner=0x789216310 valid=True
+  SHARED_HEAD head=0x78921B8F0 canonical='OnScriptExecute_AsyncLoadAssets' canonical_class='Function' canonical_address='0x789216410' alias='OnScriptExecute_AsyncLoadAssets' alias_class='LuaFunction' alias_address='0x78BD908D0' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=4 duplicate_fields=4 owner=0x789216410 valid=True
+  SHARED_HEAD head=0x78921BAD0 canonical='OnScriptExecute_AsyncLoadFile' canonical_class='Function' canonical_address='0x789216510' alias='OnScriptExecute_AsyncLoadFile' alias_class='LuaFunction' alias_address='0x787D45050' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=3 duplicate_fields=3 owner=0x789216510 valid=True
+  SHARED_HEAD head=0x78921BC10 canonical='OnScriptExecute_Bool' canonical_class='Function' canonical_address='0x789216610' alias='OnScriptExecute_Bool' alias_class='LuaFunction' alias_address='0x787D17990' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=2 duplicate_fields=2 owner=0x789216610 valid=True
+  SHARED_HEAD head=0x78921BD50 canonical='OnScriptExecute_Color' canonical_class='Function' canonical_address='0x789216710' alias='OnScriptExecute_Color' alias_class='LuaFunction' alias_address='0x787D452D0' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=2 duplicate_fields=2 owner=0x789216710 valid=True
+  SHARED_HEAD head=0x78921BE90 canonical='OnScriptExecute_ContainerRefresh' canonical_class='Function' canonical_address='0x789216810' alias='OnScriptExecute_ContainerRefresh' alias_class='LuaFunction' alias_address='0x787D443D0' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=2 duplicate_fields=2 owner=0x789216810 valid=True
+  SHARED_HEAD head=0x78921C010 canonical='OnScriptExecute_DragEvent' canonical_class='Function' canonical_address='0x789216910' alias='OnScriptExecute_DragEvent' alias_class='LuaFunction' alias_address='0x78C322F90' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=2 duplicate_fields=2 owner=0x789216910 valid=True
+  SHARED_HEAD head=0x78921C1F0 canonical='OnScriptExecute_DragRegionReceive' canonical_class='Function' canonical_address='0x789216A10' alias='OnScriptExecute_DragRegionReceive' alias_class='LuaFunction' alias_address='0x787D45550' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=3 duplicate_fields=3 owner=0x789216A10 valid=True
+  SHARED_HEAD head=0x78921C470 canonical='OnScriptExecute_DragSurface' canonical_class='Function' canonical_address='0x789216B10' alias='OnScriptExecute_DragSurface' alias_class='LuaFunction' alias_address='0x787D17850' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=4 duplicate_fields=4 owner=0x789216B10 valid=True
+  SHARED_HEAD head=0x78921C650 canonical='OnScriptExecute_EntryInitialized' canonical_class='Function' canonical_address='0x789216C10' alias='OnScriptExecute_EntryInitialized' alias_class='LuaFunction' alias_address='0x787D44B50' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=3 duplicate_fields=3 owner=0x789216C10 valid=True
+  SHARED_HEAD head=0x78921C790 canonical='OnScriptExecute_FireWorksBool' canonical_class='Function' canonical_address='0x789216D10' alias='OnScriptExecute_FireWorksBool' alias_class='LuaFunction' alias_address='0x7883A3710' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=2 duplicate_fields=2 owner=0x789216D10 valid=True
+  SHARED_HEAD head=0x78921CA10 canonical='OnScriptExecute_FireWorksDragRequest' canonical_class='Function' canonical_address='0x789216E10' alias='OnScriptExecute_FireWorksDragRequest' alias_class='LuaFunction' alias_address='0x787D17710' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=4 duplicate_fields=4 owner=0x789216E10 valid=True
+  SHARED_HEAD head=0x78921CBF0 canonical='OnScriptExecute_FireWorksGridCell' canonical_class='Function' canonical_address='0x789216F10' alias='OnScriptExecute_FireWorksGridCell' alias_class='LuaFunction' alias_address='0x78826BD50' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=3 duplicate_fields=3 owner=0x789216F10 valid=True
+  SHARED_HEAD head=0x78921CE70 canonical='OnScriptExecute_FireWorksScalarPosition' canonical_class='Function' canonical_address='0x789217010' alias='OnScriptExecute_FireWorksScalarPosition' alias_class='LuaFunction' alias_address='0x787D45910' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=4 duplicate_fields=4 owner=0x789217010 valid=True
+  SHARED_HEAD head=0x78921CFB0 canonical='OnScriptExecute_FixedSectorEventData' canonical_class='Function' canonical_address='0x789217110' alias='OnScriptExecute_FixedSectorEventData' alias_class='LuaFunction' alias_address='0x787D17AD0' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=2 duplicate_fields=2 owner=0x789217110 valid=True
+  SHARED_HEAD head=0x78921D190 canonical='OnScriptExecute_HealthWidgetData' canonical_class='Function' canonical_address='0x789217210' alias='OnScriptExecute_HealthWidgetData' alias_class='LuaFunction' alias_address='0x787D17D50' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=3 duplicate_fields=3 owner=0x789217210 valid=True
+  SHARED_HEAD head=0x78921D2D0 canonical='OnScriptExecute_Int' canonical_class='Function' canonical_address='0x789217310' alias='OnScriptExecute_Int' alias_class='LuaFunction' alias_address='0x787D44290' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=2 duplicate_fields=2 owner=0x789217310 valid=True
+  SHARED_HEAD head=0x78921D550 canonical='OnScriptExecute_MouseWheel' canonical_class='Function' canonical_address='0x789217410' alias='OnScriptExecute_MouseWheel' alias_class='LuaFunction' alias_address='0x787D448D0' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=4 duplicate_fields=4 owner=0x789217410 valid=True
+  SHARED_HEAD head=0x78921D730 canonical='OnScriptExecute_OnSelectionChanged' canonical_class='Function' canonical_address='0x789217510' alias='OnScriptExecute_OnSelectionChanged' alias_class='LuaFunction' alias_address='0x787D44F10' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=3 duplicate_fields=3 owner=0x789217510 valid=True
+  SHARED_HEAD head=0x78921D870 canonical='OnScriptExecute_String' canonical_class='Function' canonical_address='0x789217610' alias='OnScriptExecute_String' alias_class='LuaFunction' alias_address='0x787D45190' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=2 duplicate_fields=2 owner=0x789217610 valid=True
+  SHARED_HEAD head=0x78921DA50 canonical='OnScriptExecute_TouchEvent' canonical_class='Function' canonical_address='0x789217710' alias='OnScriptExecute_TouchEvent' alias_class='LuaFunction' alias_address='0x787D44C90' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=3 duplicate_fields=3 owner=0x789217710 valid=True
+  SHARED_HEAD head=0x78921DB90 canonical='OnScriptExecute_Vector2D' canonical_class='Function' canonical_address='0x789217810' alias='OnScriptExecute_Vector2D' alias_class='LuaFunction' alias_address='0x787D45690' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=2 duplicate_fields=2 owner=0x789217810 valid=True
+  SHARED_HEAD head=0x78921DC30 canonical='OnScriptExecute_Void' canonical_class='Function' canonical_address='0x789217910' alias='OnScriptExecute_Void' alias_class='LuaFunction' alias_address='0x787D44150' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=1 duplicate_fields=1 owner=0x789217910 valid=True
+  SHARED_HEAD head=0x78921DE10 canonical='OnScriptExecute_WidgetClassFailed' canonical_class='Function' canonical_address='0x789217A10' alias='OnScriptExecute_WidgetClassFailed' alias_class='LuaFunction' alias_address='0x787D45A50' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=3 duplicate_fields=3 owner=0x789217A10 valid=True
+  SHARED_HEAD head=0x78921DFF0 canonical='OnScriptExecute_WidgetClassReady' canonical_class='Function' canonical_address='0x789217B10' alias='OnScriptExecute_WidgetClassReady' alias_class='LuaFunction' alias_address='0x787D44010' canonical_outer=(0x78B5A5810,'LuaDelegateManager','Class') alias_outer=(0x78C181C10,'LUA_OVERRIDES_LuaDelegateManager','LuaOverridesClass') chain_fields=3 duplicate_fields=3 owner=0x789217B10 valid=True
+  SHARED_HEAD head=0x78973EE50 canonical='OnEnterWorldState_TempFunction' canonical_class='Function' canonical_address='0x789740910' alias='OnEnterWorldState_TempFunction' alias_class='LuaFunction' alias_address='0x787D45CD0' canonical_outer=(0x78B47B010,'LuaEventCenter','Class') alias_outer=(0x7883E1C10,'LUA_OVERRIDES_LuaEventCenter','LuaOverridesClass') chain_fields=2 duplicate_fields=2 owner=0x789740910 valid=True
+  SHARED_HEAD head=0x78973EF90 canonical='OnLeaveWorldState_TempFunction' canonical_class='Function' canonical_address='0x789740A10' alias='OnLeaveWorldState_TempFunction' alias_class='LuaFunction' alias_address='0x787D45E10' canonical_outer=(0x78B47B010,'LuaEventCenter','Class') alias_outer=(0x7883E1C10,'LUA_OVERRIDES_LuaEventCenter','LuaOverridesClass') chain_fields=2 duplicate_fields=2 owner=0x789740A10 valid=True
+
+INTEGRITY SUMMARY
+EXPECTED_DUPLICATE_FIELDS=139
+EXPECTED_SHARED_HEAD_PAIRS=53
+ALIAS_RECONCILIATION_ERRORS=0
+CoreRead=NO
+NewCoreCapture=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
+FPropertyLayoutValidated=NO
+AUDIT_STATUS=COMPLETE
+REPORT_PATH=/tmp/SilverPalace_CP31_Function_LuaFunction_Alias_Reconciliation_20261221_063053.txt
+REPORT_BYTES=24749
+REPORT_SHA256=45391466a0c59578828b203e30685834833593d9d26be249733a389c23a59eb5
+PROBE_EXIT_STATUS=0
+PROBE_EXIT_STATUS=0
+
+
+FINAL WRAPPER / GITHUB ARCHIVE VERIFICATION (from the user's chat-pasted terminal output)
+
+SOURCE_COMMIT=036d793ec9eab64c376cd61f25a087e5a0856f03
+SOURCE_BLOB=0a51087a39bbc2588da06bb6b45163ba143e4a5a
+SOURCE_STATUS=VERIFIED
+COMPILE_STATUS=0
+SELF_TEST_EXIT_STATUS=0
+PROBE_EXIT_STATUS=0
+GITHUB_AUTH_STATUS=VERIFIED
+REPORT_BYTES=24749
+REPORT_SHA256=45391466a0c59578828b203e30685834833593d9d26be249733a389c23a59eb5
+REPORT_LOCAL_GIT_BLOB=f9612a9c137e33b06fed5b873ae700f7b4fc068e
+REPORT_ARCHIVE_GIT_BLOB=f9612a9c137e33b06fed5b873ae700f7b4fc068e
+REPORT_ARCHIVE_COMMIT=7b8ecc5019e94f270398b2a0e102930081713d4d
+REPORT_READBACK=VERIFIED
+TERMINAL_BYTES=25642
+TERMINAL_SHA256=dd30911a1150343f4aa8dcc21d845289b3377a769f618dda55c147fce29d1d0d
+TERMINAL_LOCAL_GIT_BLOB=0f96cda64066724b2d498777aeab4299553e4045
+TERMINAL_ARCHIVE_GIT_BLOB=0f96cda64066724b2d498777aeab4299553e4045
+TERMINAL_ARCHIVE_COMMIT=59afac4313d5c3446956ae5c52cd4516004502a4
+TERMINAL_READBACK=VERIFIED
+MAIN_FINAL=59afac4313d5c3446956ae5c52cd4516004502a4
+ROOT_ENTRIES=archive j.txt
+ROOT_LAYOUT_VALID=YES
+J_TXT_BASELINE=373cef88ca2876c342b2a778cafdeff4b2d68986
+J_TXT_FINAL=373cef88ca2876c342b2a778cafdeff4b2d68986
+J_TXT_UNCHANGED=YES
+TREE_ENTRIES=338
+TREE_TRUNCATED=false
+GITHUB_ARCHIVE_STATUS=SUCCESS
+REPORT_PATH=/tmp/SilverPalace_CP31_Function_LuaFunction_Alias_Reconciliation_20261221_063053.txt
+REPORT_REPO_PATH=archive/reports/probes/SilverPalace_CP31_Function_LuaFunction_Alias_Reconciliation_20261221_063053.txt
+TERMINAL_PATH=/tmp/SilverPalace_CP31_Corrected_Terminal_20261221_063053.txt
+TERMINAL_REPO_PATH=archive/reports/probes/SilverPalace_CP31_Corrected_Terminal_20261221_063053.txt
+
+End of normalized Chat_Receipt. The separately archived sealed Terminal file is the byte-preserving console capture; this receipt includes that captured output above plus the user's final wrapper verification lines.
