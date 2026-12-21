@@ -315,6 +315,15 @@ def validate_target(target, references, canonical, nested, types, objects, space
         result["header_validation"] = "NOT_TESTED_AS_FFIELD_TARGET_IS_UOBJECT"
         return result
 
+    if exported_type is not None:
+        result["identity"] = "REFLECTION_TYPE_INDEX_NOT_IN_UOBJECT_REGISTRY"
+        result["exported_type"] = {
+            "name": exported_type.get("name"),
+            "object_class": exported_type.get("object_class"),
+        }
+        result["header_validation"] = "NOT_TESTED_AS_FFIELD_TARGET_IS_EXPORTED_TYPE"
+        return result
+
     first_source = references[0]["source_va"] if references else 0
     field, status = cp19.candidate_field(
         space, target, objects, first_source, blocks, current_block,
@@ -516,12 +525,26 @@ def run_audit(args):
                     "PRESENT" if candidate_slot is not None else "MISSING"
                 ] += 1
                 record["cp37_candidate_slot_present"] = candidate_slot is not None
+                if candidate_slot is not None:
+                    record["cp37_saved_plus_0x70"] = {
+                        "pointer": address_text(parse_address(candidate_slot.get("pointer"), "CP37 saved +0x70")),
+                        "target_status": candidate_slot.get("target_status"),
+                    }
 
             if raw is not None:
                 pointer = struct.unpack("<Q", raw)[0]
                 record["target_va"] = pointer
                 record["target_address"] = address_text(pointer) if pointer else None
                 record["target_pointer_status"] = cp14.pointer_status(space, pointer)
+                if population == "CANONICAL_CP37" and record.get("cp37_candidate_slot_present"):
+                    saved_pointer = parse_address(
+                        record["cp37_saved_plus_0x70"]["pointer"], "CP37 saved pointer"
+                    )
+                    record["cp37_saved_plus_0x70"]["matches"] = saved_pointer == pointer
+                    canonical_metadata_slot_counts[
+                        "MATCH" if saved_pointer == pointer else
+                        "MISMATCH" if saved_pointer is not None else "UNPARSEABLE"
+                    ] += 1
                 if population == "NESTED_CP38":
                     saved_value = record["cp38_saved_plus_0x70"]["saved_address"]
                     saved_int = parse_address(saved_value, "CP38 saved pointer")
