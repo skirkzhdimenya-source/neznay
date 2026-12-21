@@ -78,3 +78,28 @@ Use this one immutable command in macOS Terminal:
 The runner authenticates through the existing gh CLI session; downloads the three immutable source modules; verifies all Git blob IDs; runs py_compile and 10 self-tests; executes the audit; then archives the full report, terminal log and finalization receipt in archive/reports/probes/. For each upload it verifies Git blob SHA and byte-for-byte readback. It checks that repository root is exactly archive/ plus j.txt, that j.txt remains at blob 764560bad2fc698e137162ce0f6295f567d1f178, and that the recursive tree is not truncated.
 
 **Prepared only.** The assistant has syntax-checked the authored local modules and run the 10 self-tests in its own environment, but has not run the audit against the user's Mac SQLite files. FPropertyLayoutValidated=NO; UFunction/item 3 remains blocked.
+
+
+## Actual user run — CP53 COMPLETE (2026-12-21)
+
+Run tag: `20261221_175803_41668`. The user executed the immutable runner on macOS.
+
+- CP53 source commit: `2fc52e4d643bb629668cc76753355499ef83d3fb`; module blobs: schema `db7ee31c48ec6a411f41c7195a20e0abfd8f1882`, checks `f57faa2a907d365414f8512784c4969ce85b034f`, audit `cd1e5e9582e73bec3e6a2a458ea4df9a32945813`.
+- Runner commit/blob: `7576b4635575f5c7b42e3389c772a57d48500bd6` / `b63d0c8651a010399e59bbdca256d2a1a921fc89`.
+- All 3 modules downloaded with exact blobs; py_compile PASS; 10/10 self-tests PASS; audit exit=0; runner exit=0; `CP53_CONSISTENCY_STATUS=PASS`; `CP53_STATUS=OFFLINE_RESIDUAL_COVERAGE_COMPLETE`; archive status SUCCESS.
+- CP37/CP38 manifest and hash checks passed. Scope remained SQLite read-only/query-only: `CORE_READS=0`, no live process, IDA, game writes or new core capture.
+- 132,274 canonical fields, 234,149 typed references, 10,784 nested fields and 10,784 nested relations. Typed-reference mismatches=0; expected-slot relation mismatches=0; nested relation mismatches=0.
+- Relation totals: 163,847 property-link candidates; 59,518 UObject registry type references; 10,784 nested FField child relations.
+- PropertyCollector at `0x79136B9D0`: complete NULL-terminated ChildProperties chain of 30/30; owner tag1 and exact Owner match 30/30; zero owner mismatches. Classes: 23 StructProperty, 2 EnumProperty, 1 BoolProperty, 2 ObjectProperty, 1 IntProperty, 1 StrProperty. All names None; all Offset_Internal candidates zero; max candidate field end=96; PropertiesSize candidate=1. It contains 27 exact UObject typed references (25 at +0x70, 2 at +0x78). This is a confirmed metadata/size-bound exception, not evidence that the chain is corrupt.
+- Owner size bounds: PASS=12,845; FAIL=1 (PropertyCollector only); NO_SIZE=19,880. NO_SIZE means no usable owner PropertiesSize candidate, not a proven bounds violation.
+- +0x34 and +0x40 were zero across all 132,274 canonical and 10,784 nested rows for each slot; meanings remain unknown. +0x38 remains raw 64-bit flags candidate; no CPF names/bit meanings promoted. +0x44 remains an Offset_Internal candidate.
+- CP38 Map nested name-rule counts remain +0x70 1,683 matches and +0x78 7 matches; exact relation/Owner identity checks pass. Preserve those name-rule results without assigning member names.
+- CP49 BoolProperty descriptor grouping, CP49 StructProperty extent audit, CP51 EnumProperty UnderlyingType and CP52 nested UEnum identity are prior closures, not re-executed by CP53.
+- Residual candidates include opaque nonzero slots without typed relation, notably MapProperty +0x80 (1,690 rows / 131 unique values) and +0x88 (1,690 / 99), SetProperty +0x78 (336 / 15), +0x80 (336 / 19), +0x88 (336 / 15), and FieldPathProperty +0x70 (12 rows / 3 unique values). The report explicitly treats these as opaque raw qwords, not assumed pointers.
+- `FPropertyLayoutValidated=NO`; item 2 remains open; UFunction/item 3 is blocked.
+
+Archived report: `archive/reports/probes/SilverPalace_FField_Residual_Coverage_CP53_20261221_175803_41668.txt` (285,562 bytes; SHA-256 `b04260d3a18b930a31427d9ea25fbd5f163b7f81844d0808fe2f8a0d6a880b84`; blob `3eeaafb53a2992cd1680b2ee55df31660992dc1f`).
+Terminal log: `archive/reports/probes/SilverPalace_FField_Residual_Coverage_CP53_Terminal_20261221_175803_41668.txt` (5,170 bytes; SHA-256 `5fde40c97e059bf769894c997f89d0f17ba5909d8cce62ff0b30106784f1a5a3`; blob `2ad9001e03561163419054a5553ee4fbaa66ee21`).
+Finalization receipt: `archive/reports/probes/SilverPalace_FField_Residual_Coverage_CP53_Finalization_20261221_175803_41668.txt` (blob `187976a50b16671ba7269d2e5febc943c6ebd0f3`).
+Normalized user terminal receipt: `archive/reports/probes/SilverPalace_FField_Residual_Coverage_CP53_Chat_Receipt_20261221_175803_41668.txt` (blob `1d972653909bbf67195f13bf5dec4ca883efca0e`).
+All four runner-generated evidence artifacts had successful byte/Git readback in the runner; the chat receipt was separately read back after commit. Repo root remained exactly `archive/` + `j.txt`; j.txt blob unchanged; recursive tree not truncated.
