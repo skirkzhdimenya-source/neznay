@@ -5398,3 +5398,59 @@ The user supplied the first CP49 run output. Preserve it as a normalized chat re
 - The corrected source was not run locally in this environment; the corrected runner will perform py_compile and seven self-tests on the user's Mac before the next audit. Do not claim CP49 passed until a real successful run.
 
 **Current status: CP49 CORRECTED_PREPARED_NOT_RUN. CP48 remains the latest completed probe. `FPropertyLayoutValidated=NO`; item 2 remains OPEN.**
+
+
+## CP49 actual successful run — BoolProperty mask grouping and StructProperty extents (2026-12-21)
+
+CP49 was rerun from the corrected immutable runner by the user. This is the actual successful run; it supersedes the earlier failed attempt and the PREPARED_NOT_RUN state.
+
+### Execution identity and scope
+- Run tag: \`20261221_150744_79229\`.
+- Corrected audit source commit: \`eb636c4373003525bc248a65016ef6b368c33283\`; Git blob: \`5df2188efcfeea6bef1bf86aa36f1d09b7e47d45\`.
+- Corrected runner commit: \`be0c8d75dc9a384e55b5ad25a2cc0b67396dd12a\`; Git blob: \`405b286e09ca710d380f53e4bcc3a32a59554016\`.
+- Source \`py_compile=PASS\`; seven self-tests PASS; audit exit=0; runner exit=0.
+- Input CP37 SQLite: 998,715,392 bytes; SHA-256 \`20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0\`.
+- Input CP38 SQLite: 53,800,960 bytes; SHA-256 \`17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd\`.
+- CP37/CP38 manifests and expected table counts passed. Both SQLite DBs were opened read-only with \`PRAGMA query_only=ON\`.
+- Scope was strictly offline CP37/CP38 reconciliation: no core reads, live-process access, IDA access, or game-memory writes.
+
+### BoolProperty descriptor and owner/offset grouping
+- All 20,576 canonical BoolProperty rows had valid four-byte descriptors; invalid rows=0.
+- Exact descriptor combinations:
+  - \`(1,0,1,255)\`: 17,068
+  - \`(1,0,1,1)\`: 1,130
+  - \`(1,0,2,2)\`: 636
+  - \`(1,0,4,4)\`: 448
+  - \`(1,0,8,8)\`: 352
+  - \`(1,0,16,16)\`: 280
+  - \`(1,0,32,32)\`: 246
+  - \`(1,0,64,64)\`: 224
+  - \`(1,0,128,128)\`: 192
+- There were 18,230 distinct exact Owner + Offset_Internal candidate groups; 653 groups had multiple BoolProperty fields.
+- All 653 multi-field groups had pairwise-disjoint masks: duplicate-mask groups=0, groups with overlap=0, overlapping pairs=0.
+- All 96 nested BoolProperty samples had the descriptor \`(1,0,1,255)\`, consistent with the canonical population.
+- Interpretation: the descriptor behaves like a one-byte BoolProperty bit/storage descriptor, and the mask values are consistent with bitfield packing at a shared owner/offset. The data strongly supports the four-byte descriptor hypothesis, but CP49 did not prove the exact member names or the semantic distinction represented by the fourth byte. Do not yet promote names such as FieldSize/ByteOffset/ByteMask/FieldMask, and do not infer CPF flag bits from this result.
+
+### StructProperty target child extents
+- The 15 CP48 non-equal StructProperty references resolved to 12 unique target types.
+- Every target's child fields had candidate offsets and sizes (missing=0), and maximum child-field end exactly equaled its target PropertiesSize candidate (max-end delta=0 for all 12).
+- This confirms that the target child-field extents themselves are internally consistent for this exception set. It does not explain why the referencing StructProperty ElementSize is sometimes larger.
+- The target \`ST_WaterfallSettings_Material_Sewage\` has PropertiesSize=200 and child max-end=200, while its sole referencing StructProperty ElementSize candidate is 208. Preserve this +8 discrepancy as unresolved; do not normalize it as universal alignment.
+- The seven AnimBlueprintGeneratedMutableData targets and eight UserDefinedStruct references remain individually preserved in the CP49 report; their repeated targets account for 12 unique target types.
+
+### Explicit unresolved case and archived outputs
+- PropertyCollector remains unresolved: retain its exact 30 fields; do not reinterpret its PropertiesSize=1 or drop/normalize its fields.
+- Report: \`archive/reports/probes/SilverPalace_FField_Bool_Mask_Struct_Extent_CP49_20261221_150744_79229.txt\`; 43,842 bytes; SHA-256 \`f74e8fe9bf43996d15a5a8cb6ea4ab5cd59f4a0bd23ea53350a739bbb7ac875d\`; Git blob \`b00693a4be9a24108840cd35285c2d5d5df3313e\`.
+- Terminal log: \`archive/reports/probes/SilverPalace_FField_Bool_Mask_Struct_Extent_CP49_Terminal_20261221_150744_79229.txt\`; Git blob \`bcbc8742cc109269bbe90c8a833e24f49bc4040c\`.
+- Both files were fetched from main; their blob IDs match the user's successful runner output. The runner reported both byte readbacks PASS and both archive statuses SUCCESS.
+- Post-archive invariants: root exactly \`archive/\` + \`j.txt\`; current \`j.txt\` blob \`764560bad2fc698e137162ce0f6295f567d1f178\` unchanged; recursive tree \`truncated=false\` (443 entries in the post-run verification). CP49 report/log add two entries beyond the preceding 441-entry tree.
+
+### Next bounded step
+CP50 should use only the already verified CP37/CP38 SQLite inputs to investigate EnumProperty/ByteProperty payloads:
+1. Reconcile canonical EnumProperty +0x78 targets with UEnum registry identities, and ByteProperty +0x70 optional UEnum targets (including the 454 NULL cases).
+2. Inspect the still-unclassified EnumProperty +0x70 candidate pointer across canonical and materialized nested EnumProperty fields; determine whether it resolves to canonical/nested FField objects, UObjects, or only file-backed/unknown addresses.
+3. For nested EnumProperty/ByteProperty records, compare raw +0x70/+0x78 pointer slots and any known target identities with the canonical population.
+4. Report ElementSize candidate distributions by resolved underlying-property class where identity is available; retain unresolved pointers for a later targeted read-only core probe if offline evidence cannot resolve them.
+No new broad core scan, no IDA work, and no semantic member-name promotion. This CP50 audit must not treat a file-backed pointer as a validated FField. After CP50, decide whether the EnumProperty underlying-property relation requires a small, read-only materialization of only its exact candidate addresses.
+
+**Roadmap item 2 — FField/FProperty remains OPEN. \`FPropertyLayoutValidated=NO\`. UFunction/item 3 is still blocked. CP49 status: OFFLINE_TARGETED_AUDIT_COMPLETE.**
