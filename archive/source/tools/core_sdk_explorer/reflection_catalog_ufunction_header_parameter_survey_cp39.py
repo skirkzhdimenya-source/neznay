@@ -202,6 +202,7 @@ def load_cp32(path):
     require(len(chains) == EXPECTED_CP32_COUNTS["sdk_chain"], "CP32 chain count mismatch")
     require(len(fields) == EXPECTED_CP32_COUNTS["sdk_field"], "CP32 field count mismatch")
     require(len(aliases) == EXPECTED_CP32_COUNTS["sdk_alias"], "CP32 alias count mismatch")
+    require(len(aliases) == 53, "CP32 Function/LuaFunction alias population changed")
 
     ufunctions = {
         address: row for address, row in types.items()
@@ -330,12 +331,12 @@ def pointer_classification(space, objects, types, fields, address, all_ranges, e
     image_name = in_ranges(address, all_ranges)
     if image_name is not None:
         return "MAIN_IMAGE_NONEXEC:" + image_name
-    if address in objects:
-        return "UOBJECT_REGISTRY"
     if address in types:
         return "SDK_TYPE"
     if address in fields:
         return "CANONICAL_FFIELD"
+    if address in objects:
+        return "UOBJECT_REGISTRY"
     status = cp14.pointer_status(space, address)
     return status
 
@@ -768,6 +769,8 @@ def build(args):
                     f"CP32/registry UFunction name mismatch at 0x{address:X}")
             require(type_row.get("object_class") == node.get("class_type"),
                     f"CP32/registry UFunction object class mismatch at 0x{address:X}")
+            require(type_row.get("object_class") in UFUNCTION_CLASSES,
+                    f"Unexpected UFunction metaclass at 0x{address:X}: {type_row.get('object_class')!r}")
             require(metadata.get("registry_index") == node.get("index"),
                     f"CP32/registry UFunction index mismatch at 0x{address:X}")
             object_class_counts[type_row.get("object_class")] += 1
