@@ -8,10 +8,8 @@ import re
 import shlex
 import sqlite3
 import sys
-import tempfile
 from datetime import datetime
 from pathlib import Path
-from urllib.parse import quote
 
 SCHEMA_VERSION = "silver-palace-core-sdk/1"
 EXPECTED_INPUT_BYTES = 15_191_073
@@ -239,6 +237,10 @@ def validate_manifest(manifest, counts, total_rows):
         fail(f"Unsupported SDK schema: {None if not isinstance(manifest, dict) else manifest.get('schema_version')!r}")
     if manifest.get("source_catalog_sha256") != "3c398b17fb856e69c99fe6bbba061a317617f493e06bd2a935469952336ab06b":
         fail("Unexpected CP29 source catalog identity in SDK manifest")
+    if manifest.get("source_catalog_bytes") != 15_676_358:
+        fail("Unexpected CP29 source catalog byte size in SDK manifest")
+    if manifest.get("address_format") != "hexadecimal string":
+        fail("Unexpected SDK manifest address format")
     expected = {
         "sdk_type": counts.get("sdk_type", 0),
         "sdk_chain": counts.get("sdk_chain", 0),
