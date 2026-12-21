@@ -219,7 +219,8 @@ def classify_saved_slot(metadata, pointer):
     }
 
 
-def classify_owner(field, parent_addresses, canonical_addresses, nested_addresses, object_addresses):
+def classify_owner(field, referenced_parent_addresses, all_parent_addresses,
+                   canonical_addresses, nested_addresses, object_addresses):
     if field is None:
         return "NO_VALID_FFIELD_HEADER"
     raw = field["owner_raw"]
@@ -227,8 +228,10 @@ def classify_owner(field, parent_addresses, canonical_addresses, nested_addresse
     tag = field["owner_tag"]
     if raw == 0 or pointer == 0:
         return "OWNER_NULL"
-    if tag == 0 and pointer in parent_addresses:
-        return "OWNER_SOURCE_FFIELD_TAG0"
+    if tag == 0 and pointer in referenced_parent_addresses:
+        return "OWNER_REFERENCED_PARENT_FFIELD_TAG0"
+    if tag == 0 and pointer in all_parent_addresses:
+        return "OWNER_OTHER_ENUMPROPERTY_SOURCE_TAG0"
     if tag == 1 and pointer in object_addresses:
         return "OWNER_UOBJECT_TAG1"
     if tag == 0 and pointer in canonical_addresses:
@@ -345,11 +348,18 @@ def validate_target(target, references, canonical, nested, types, objects, space
     )
     result["header_statuses"] = required_statuses
     result["field_header"] = field_header_summary(field)
+    referenced_parent_addresses = {ref["source_va"] for ref in references}
     result["owner_classification"] = classify_owner(
-        field, all_parent_addresses, set(canonical), set(nested), set(objects)
+        field, referenced_parent_addresses, all_parent_addresses,
+        set(canonical), set(nested), set(objects)
     )
-    result["owner_matches_any_source_parent"] = (
-        field["owner_tag"] == 0 and field["owner_pointer"] in all_parent_addresses
+    owner_source_matches = (
+        field["owner_tag"] == 0 and field["owner_pointer"] in referenced_parent_addresses
+    )
+    result["owner_matches_referencing_parent"] = owner_source_matches
+    result["owner_matching_source_addresses"] = sorted(
+        address_text(ref["source_va"]) for ref in references
+        if owner_source_matches and ref["source_va"] == field["owner_pointer"]
     )
 
     if known_canonical is not None:
@@ -416,7 +426,7 @@ def self_test():
     require(EXPECTED_CANONICAL_ENUMS == 4858 and EXPECTED_NESTED_ENUMS == 405,
             "Population constants changed")
     print("CP51_SELF_TEST=PASS")
-    print("CP51_SELF_TEST_CASES=12")
+    print("CP51_SELF_TEST_CASES=13")
 
 
 def run_audit(args):
