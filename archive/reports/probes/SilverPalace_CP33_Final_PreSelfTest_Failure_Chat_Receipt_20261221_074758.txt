@@ -1,0 +1,80 @@
+Normalized Chat_Receipt of the user's pasted Terminal output for CP33 TAG=20261221_074758. The excerpt is transcribed from the user's message with terminal indentation/line wrapping normalized; it is not claimed to be a byte-identical local terminal log. No unmasked credentials were present.
+
+USER-PASTED TERMINAL OUTPUT
+===========================
+
+Last login: Mon Dec 21 07:41:28 on ttys000
+
+denisrazuvaev@MacBook-Pro ~ % >....
+printf 'TERMINAL_READBACK=%s\n' "$TERMINAL_READBACK"
+printf 'MAIN_FINAL=%s\n' "$MAIN_FINAL"
+printf 'ROOT_ENTRIES=%s\n' "$ROOT_ENTRIES"
+printf 'ROOT_LAYOUT_VALID=%s\n' "$ROOT_LAYOUT_VALID"
+printf 'J_TXT_BASELINE=%s\n' "$J_TXT_BASELINE"
+printf 'J_TXT_FINAL=%s\n' "$J_TXT_FINAL"
+printf 'J_TXT_UNCHANGED=%s\n' "$J_TXT_UNCHANGED"
+printf 'TREE_ENTRIES=$TREE_ENTRIES\n' | sed "s/\\$TREE_ENTRIES/$TREE_ENTRIES/"
+printf 'TREE_TRUNCATED=%s\n' "$TREE_TRUNCATED"
+printf 'GITHUB_ARCHIVE_STATUS=%s\n' "$GITHUB_ARCHIVE_STATUS"
+printf 'COMPILE_STATUS=0\n'
+printf 'SELF_TEST_EXIT_STATUS=%s\n' "$SELF_TEST_EXIT_STATUS"
+printf 'PROBE_EXIT_STATUS=%s\n' "$PROBE_EXIT_STATUS"
+printf 'AUDIT_STATUS=%s\n' "$AUDIT_STATUS"
+if [[ "$GITHUB_ARCHIVE_STATUS" != "SUCCESS" ]]; then
+  exit 90
+fi
+if [[ "$PROBE_EXIT_STATUS" != "0" || "$AUDIT_STATUS" != "COMPLETE" ]]; then
+  exit 2
+fi
+BASH
+
+CP33 FINAL SDK SEMANTIC INTEGRITY VALIDATION
+
+TAG=20261221_074758
+
+SOURCE_COMMIT=3f8fcdfaef815094bb0722f6e5e0f6f83670e96a
+
+github.com
+
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+
+  - Active account: true
+
+  - Git operations protocol: https
+
+  - Token: gho_************************************
+
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+
+SOURCE_LOCAL_GIT_BLOB=2ad3bd1fc018babcfc411ba0913efbdfaeddf6a6
+
+SOURCE_STATUS=VERIFIED
+
+SDK_LOCAL_BYTES=15191073
+
+SDK_LOCAL_SHA256=a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478
+
+SDK_LOCAL_IDENTITY=VERIFIED
+
+MAIN_BEFORE=9768f68b748ea729f37863cef18d7df0ff8c2aee
+
+ROOT_BEFORE=archive j.txt
+
+J_TXT_BASELINE=373cef88ca2876c342b2a778cafdeff4b2d68986
+
+COMPILE_STATUS=0
+
+Traceback (most recent call last):
+  File "/tmp/SilverPalace_CP33_Final_20261221_074758.py", line 734, in <module>
+    self_test()
+  File "/tmp/SilverPalace_CP33_Final_20261221_074758.py", line 635, in self_test
+    expect_rejected(bad, "misordered chain")
+  File "/tmp/SilverPalace_CP33_Final_20261221_074758.py", line 613, in expect_rejected
+    fail(f"Negative self-test accepted invalid fixture: {label}")
+  File "/tmp/SilverPalace_CP33_Final_20261221_074758.py", line 49, in fail
+    raise AuditError(message)
+AuditError: Negative self-test accepted invalid fixture: misordered chain
+
+SELF_TEST_EXIT_STATUS=1
+
+denisrazuvaev@MacBook-Pro ~ %
