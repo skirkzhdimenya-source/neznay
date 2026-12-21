@@ -22,6 +22,7 @@ TARGET_EA = 0x1013EFAE8
 SUPPORT_EAS = (0x1013EFC04, 0x10129CFCC)
 MAX_TARGET_INSTRUCTIONS = 520
 MAX_CALLERS = 32
+MAX_CODE_XREFS = 160
 MAX_DATA_XREFS = 32
 MAX_CALLEE_ROWS = 32
 MAX_CONTEXT_CALLERS = 40
@@ -191,19 +192,20 @@ def emit_incoming_refs(info):
         add(f"CODE_REFS_TO_ERROR={type(exc).__name__}:{exc}")
     add(f"CODE_REFS_TO_COUNT={len(refs)}")
     caller_functions = {}
-    for frm in refs:
+    sampled_refs = refs[:MAX_CODE_XREFS]
+    for frm in sampled_refs:
         parent = function_info(frm)
         if parent is None:
             add(f"CODE_XREF from=0x{frm:X} function=<none> insn={insn(frm)}")
         else:
             caller_functions[parent["start"]] = parent
             add(f"CODE_XREF from=0x{frm:X} caller=0x{parent['start']:X}:{parent['name']} insn={insn(frm)}")
-            if sum(1 for _ in ()) < 0:
-                pass
-    add(f"UNIQUE_CALLER_FUNCTIONS={len(caller_functions)}")
+    if len(refs) > MAX_CODE_XREFS:
+        add(f"CODE_XREFS_TRUNCATED shown={MAX_CODE_XREFS} total={len(refs)}")
+    add(f"UNIQUE_CALLER_FUNCTIONS_IN_SAMPLE={len(caller_functions)}")
     for caller_ea in sorted(caller_functions)[:MAX_CALLERS]:
         caller = caller_functions[caller_ea]
-        callsites = [frm for frm in refs if function_info(frm) and function_info(frm)["start"] == caller_ea]
+        callsites = [frm for frm in sampled_refs if function_info(frm) and function_info(frm)["start"] == caller_ea]
         add(f"CALLER_CONTEXT function=0x{caller_ea:X}:{caller['name']} callsites={len(callsites)}")
         for call_ea in callsites[:3]:
             emit_call_context(caller, call_ea)
