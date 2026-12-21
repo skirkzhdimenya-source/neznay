@@ -953,6 +953,8 @@ def shell_database(path):
 def self_test():
     require(address("0x10", "test") == 16, "Address parser failed")
     require(address(None, "nullable", allow_null=True) is None, "Nullable address parser failed")
+    require(pointer_or_null("0x0", "zero pointer") is None, "Zero pointer sentinel failed")
+    require(pointer_or_null("0x10", "nonzero pointer") == 16, "Nonzero pointer parser failed")
     require(offset_value("+0x48", "test") == 0x48, "Offset parser failed")
     require(functional_graph_cycles({1: 2, 2: 3, 3: 1}) == 1, "Cycle detector failed")
     require(functional_graph_cycles({1: 2, 2: 3}) == 0, "Acyclic graph rejected")
@@ -961,7 +963,7 @@ def self_test():
     require(("InterfaceProperty", 0x70) in REGISTRY_TARGET_CLASSES, "InterfaceProperty registry slot missing")
     require(("MapProperty", 0x70) not in REGISTRY_TARGET_CLASSES, "Nested Map slot misclassified as registry")
     print("CP37_SELF_TEST=PASS")
-    print("CP37_SELF_TEST_CASES=9")
+    print("CP37_SELF_TEST_CASES=11")
     print("CP37_SELF_TEST_NEGATIVE_CASES=0")
 
 
