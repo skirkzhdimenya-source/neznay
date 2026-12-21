@@ -71,7 +71,7 @@ def reject_duplicate_json_keys(pairs):
     return result
 
 
-def address(value, label, allow_null=False):
+def address(value, label, allow_null=False, allow_zero_sentinel=False):
     if value is None:
         if allow_null:
             return None
@@ -79,7 +79,10 @@ def address(value, label, allow_null=False):
     require(isinstance(value, str), f"{label}: expected hexadecimal string, got {type(value).__name__}")
     require(re.fullmatch(r"0x[0-9A-F]+", value) is not None, f"{label}: non-canonical address {value!r}")
     parsed = int(value[2:], 16)
-    require(parsed != 0, f"{label}: zero address must be represented as null")
+    if parsed == 0:
+        require(allow_null and allow_zero_sentinel and value == "0x0",
+                f"{label}: zero address must be represented as null")
+        return None
     return parsed
 
 
@@ -262,7 +265,7 @@ def validate_records(records, enforce_snapshot=True):
 
         child = metadata.get("child_properties")
         require(isinstance(child, dict), f"Missing source ChildProperties metadata on {row['address']}")
-        child_head = address(child.get("head"), f"{row['address']}.source child head", allow_null=True)
+        child_head = address(child.get("head"), f"{row['address']}.source child head", allow_null=True, allow_zero_sentinel=True)
         chain_ref = address(row.get("child_chain_ref"), f"{row['address']}.child_chain_ref", allow_null=True)
         require(child_head == chain_ref, f"ChildProperties head differs from child_chain_ref on {row['address']}")
         require(isinstance(child.get("field_count"), int) and not isinstance(child.get("field_count"), bool),
@@ -532,7 +535,7 @@ def synthetic_fixture():
                 "field_owner": "canonical Function for shared LuaFunction chains",
                 "chain_termination": "NULL",
             },
-            "record_counts": {"sdk_type": 3, "sdk_chain": 2, "sdk_alias": 1, "sdk_field": 3, "total": 10},
+            "record_counts": {"sdk_type": 4, "sdk_chain": 2, "sdk_alias": 1, "sdk_field": 3, "total": 11},
         },
         {
             "record_type": "sdk_type", "address": "0x100", "name": "OnActivate",
@@ -551,6 +554,20 @@ def synthetic_fixture():
             "object_class": "ScriptStruct", "source_category": "USCRIPTSTRUCT",
             "canonical_type_ref": "0x300", "alias_of": None, "super_struct_ref": None,
             "child_chain_ref": "0x600", "child_chain_role": "CANONICAL_OWNER", "source_metadata": struct_meta,
+        },
+        {
+            "record_type": "sdk_type", "address": "0x400", "name": "UTestClass",
+            "object_class": "Class", "source_category": "UCLASS",
+            "canonical_type_ref": "0x400", "alias_of": None, "super_struct_ref": None,
+            "child_chain_ref": None, "child_chain_role": "NO_CHAIN",
+            "source_metadata": {
+                "name": "UTestClass", "object_class": "Class", "source_category": "UCLASS",
+                "row_status": "OK",
+                "outer": {"address": "0xB10", "name": "/Script/Test", "object_class": "Package"},
+                "super_struct": None,
+                "child_properties": {"head": "0x0", "chain_status": "NULL_HEAD", "field_count": 0},
+                "child_properties_field_addresses_stored_in_sdk_chain": False,
+            },
         },
         {
             "record_type": "sdk_chain", "chain_ref": "0x500", "canonical_owner_type_ref": "0x100",
@@ -599,7 +616,8 @@ def expect_rejected(records, label):
 def self_test():
     fixture = synthetic_fixture()
     summary = validate_records(fixture, enforce_snapshot=False)
-    require(summary["record_counts"]["sdk_type"] == 3, "Synthetic sdk_type count mismatch")
+    require(summary["record_counts"]["sdk_type"] == 4, "Synthetic sdk_type count mismatch")
+    require(summary["null_child_chain_types"] == 1, "Synthetic NULL_HEAD type count mismatch")
     require(summary["record_counts"]["sdk_chain"] == 2, "Synthetic sdk_chain count mismatch")
     require(summary["record_counts"]["sdk_alias"] == 1, "Synthetic sdk_alias count mismatch")
     require(summary["record_counts"]["sdk_field"] == 3, "Synthetic sdk_field count mismatch")
@@ -622,14 +640,17 @@ def self_test():
     bad[1]["source_metadata"]["child_properties_field_addresses_stored_in_sdk_chain"] = False
     expect_rejected(bad, "ChildProperties storage marker mismatch")
     bad = copy.deepcopy(fixture)
+    bad[4]["child_chain_ref"] = "0x0"
+    expect_rejected(bad, "zero child_chain_ref must not be encoded as a source sentinel")
+    bad = copy.deepcopy(fixture)
     bad[0]["record_counts"]["sdk_field"] = 4
     expect_rejected(bad, "manifest count mismatch")
     bad = copy.deepcopy(fixture)
     bad[5]["source_type_refs"] = ["0x300", "0x200"]
     expect_rejected(bad, "chain source backlink mismatch")
     print("CP33_SELF_TEST=PASS")
-    print("CP33_SELF_TEST_CASES=8")
-    print("CP33_SELF_TEST_NEGATIVE_CASES=7")
+    print("CP33_SELF_TEST_CASES=9")
+    print("CP33_SELF_TEST_NEGATIVE_CASES=8")
 
 
 def run():
