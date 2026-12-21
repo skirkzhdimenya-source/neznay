@@ -8,11 +8,15 @@ import traceback
 from pathlib import Path
 
 import ida_funcs
-import ida_hexrays
 import ida_nalt
 import ida_segment
 import idautils
 import idc
+
+try:
+    import ida_hexrays
+except Exception:
+    ida_hexrays = None
 
 EXPECTED_IMAGEBASE = 0x100000000
 EXPECTED_INPUT_BYTES = 223521760
@@ -158,6 +162,9 @@ def emit_disassembly(info, label, limit):
     return rows
 
 def emit_decompile(info, label, limit=MAX_PSEUDOCODE_CHARS):
+    if ida_hexrays is None:
+        add(f"DECOMPILER_STATUS=UNAVAILABLE label={label}")
+        return
     try:
         text = str(ida_hexrays.decompile(info["start"]))
         add(f"DECOMPILER_STATUS=OK label={label} chars={len(text)}")
