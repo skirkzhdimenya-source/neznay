@@ -3804,3 +3804,26 @@ The explicit `chain` command did not produce visible chain output, so it remains
 Normalized Chat Receipt (not byte-identical local terminal log): [SilverPalace_SDK_Navigator_CP34_Chain_Command_Retry_Chat_Receipt_20261221_01.txt](https://github.com/skirkzhdimenya-source/neznay/blob/main/archive/reports/probes/SilverPalace_SDK_Navigator_CP34_Chain_Command_Retry_Chat_Receipt_20261221_01.txt); Git blob `68c1627409af8d63417996dd8d3bf1a2035c7adf`; exact readback VERIFIED.
 
 Current evidence remains: `type`, `fields`, and `field` lookups PASS; direct `chain` command NOT_CONFIRMED; shell `quit` PASS. Do not mark the entire interactive acceptance complete yet. `FPropertyLayoutValidated=NO` remains. No core/live-memory access, game write or IDA mutation.
+
+
+## CP34 direct chain command verification — PASS
+
+The user reran the explicit command `chain 0x7888B8BF0` by itself at a fresh `sdk>` prompt against the read-only SQLite database `SilverPalace_SDK_Navigator_CP34_20261221_080718.sqlite`. The command returned a valid chain record:
+
+- Chain head: `0x7888B8BF0`.
+- Canonical owner: `0x7888B0B10`, UFUNCTION `AbilityTargetDataFromActor`.
+- Field count: 2; termination: NULL.
+- Ordered fields: `Actor` / ObjectProperty at `0x7888B8BF0`, then `ReturnValue` / StructProperty at `0x7888B8B50`.
+- Owner on both fields: `0x7888B0B10`; the final field has no Next pointer.
+
+This establishes that direct `chain` address resolution works and the chain row is present. The prior grouped-input failure is consistent with entering multiple commands together, but the exact parsing/input cause is not independently proven. The successful retry was one command entered at a time.
+
+The supplied output ends at a fresh `sdk>` prompt, so this particular run does not show `quit` or shell exit. `quit` had already succeeded in the earlier CP34 interactive smoke test.
+
+The user-pasted output is preserved separately as a normalized Chat Receipt (not a byte-identical local Terminal log): [CP34 direct chain command pass receipt](https://github.com/skirkzhdimenya-source/neznay/blob/main/archive/reports/probes/SilverPalace_SDK_Navigator_CP34_Chain_Command_Pass_Chat_Receipt_20261221_081230.txt); exact GitHub content readback is verified below.
+
+### CP34 interactive acceptance status
+
+Representative interactive navigation is now verified across the recorded sessions: `help`, `stats`, `find`, `type`, `fields`, `field`, `chain`, and `quit`. The shell is read-only and the original CP32 gzip remains the pinned source. **CP34 interactive smoke acceptance: PASS.** This does not claim that every optional command has been tested.
+
+No core read/capture, process attach, live-memory read, game write or IDA mutation occurred. `FPropertyLayoutValidated=NO` remains; the indexed FField links and raw candidate metadata do not independently validate native FProperty payload layout.
