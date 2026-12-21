@@ -1,0 +1,49 @@
+CP50_TAG=20261221_153336_88946
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=OFFLINE_CP37_CP38_ONLY
+GITHUB_AUTH_EXIT=0
+github.com
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+ROOT_ENTRIES=['archive', 'j.txt']
+J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+TREE_ENTRIES=448
+TREE_TRUNCATED=false
+REPOSITORY_INVARIANTS=PASS
+SOURCE_COMMIT=1524d15668746495b40ba9a6ccb1f28ab05536c8
+SOURCE_GIT_BLOB=5186849c13063104b323bce079a20bfce95aeb85
+PY_COMPILE_EXIT=0
+PY_COMPILE=PASS
+CP50_SELF_TEST_EXIT=0
+CP50_SELF_TEST=PASS
+CP50_SELF_TEST_CASES=9
+CP50_AUDIT_EXIT=1
+CP50_ERROR=AttributeError: 'sqlite3.Row' object has no attribute 'get'
+Traceback (most recent call last):
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/ffield_enum_byte_payload_audit_cp50_20261221_153336_88946.py", line 362, in <module>
+    main()
+    ~~~~^^
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/ffield_enum_byte_payload_audit_cp50_20261221_153336_88946.py", line 358, in main
+    run(args)
+    ~~~^^^^^^
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/ffield_enum_byte_payload_audit_cp50_20261221_153336_88946.py", line 198, in run
+    counts = verify_manifests(db37, db38)
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/ffield_enum_byte_payload_audit_cp50_20261221_153336_88946.py", line 173, in verify_manifests
+    f"CP38 CP37 sidecar provenance mismatch: {m38.get('cp37_sha256')}")
+                                              ^^^^^^^
+AttributeError: 'sqlite3.Row' object has no attribute 'get'
+CP50_RUNNER_ERROR=RuntimeError: CP50_AUDIT failed with exit 1
+Traceback (most recent call last):
+  File "/tmp/sp_cp50_runner.py", line 138, in run
+    main()
+    ~~~~^^
+  File "/tmp/sp_cp50_runner.py", line 124, in main
+    run_command([sys.executable, str(SCRIPT), "audit", "--report", str(REPORT)], "CP50_AUDIT")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sp_cp50_runner.py", line 41, in run_command
+    raise RuntimeError(f"{label} failed with exit {process.returncode}")
+RuntimeError: CP50_AUDIT failed with exit 1
+TERMINAL_LOG_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FField_Enum_Byte_Payload_CP50_Terminal_20261221_153336_88946.txt
