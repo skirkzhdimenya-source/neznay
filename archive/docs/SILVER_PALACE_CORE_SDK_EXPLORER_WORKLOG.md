@@ -6308,3 +6308,56 @@ The user executed the corrected immutable CP56 runner on macOS with run tag `202
 CP56 closes the two exceptions it was designed to test: (1) the 30 PropertyCollector FFields are now reconciled against the 1-byte alignment candidate and the captured registry shape; (2) all 12 target Struct layouts, including the 200-byte Sewage target referenced with ElementSize 208, pass the alignment formula and child-extent checks.
 
 This does **not** close roadmap item 2. `FPropertyLayoutValidated=NO` remains in force until the generic FProperty scalar/flag slots (+0x34/+0x38/+0x40/+0x44) and the remaining subclass payload matrix are verified. No IDA work or UFunction/item 3 is authorized. Next probe should continue item 2 with the generic FProperty slots and remaining subclass payloads, using only existing offline evidence and updating this worklog after the result.
+
+
+## CP57 FieldPathProperty +0x70 target materialization prepared (2026-12-21)
+
+CP56 is complete as recorded above. The next bounded stage-2 question is the still-opaque FieldPathProperty qword at field-relative +0x70.
+
+### Existing evidence / why this target set
+
+- CP17 full ChildProperties walk: 12 FieldPathProperty nodes; +0x70 was FILE_BACKED for all 12.
+- CP53 residual coverage: FieldPathProperty +0x70 has 12 nonzero rows and 3 unique raw targets. It was intentionally left opaque because these targets were not registered UObjects or already typed CP37 property relations.
+- Sample CP53 references:
+  - BoundPropertyPath / PropertyToEdit -> 0x10D6EB710.
+  - Property -> 0x10D6EB710.
+  - Value -> 0x10D6EA680.
+- Unreal's public FFieldPathProperty API documents a member named PropertyClass typed FFieldClass*. This is a hypothesis source only; it does not establish the game build's exact member offset or name. CP57 will test the captured bytes and preserve neutral labels.
+
+### CP57 exact scope
+
+- CP37 database only: 12 exact sdk_field rows where field_class=FieldPathProperty; exactly one saved candidate pointer item at +0x70 per row; exactly 3 distinct non-null targets.
+- CP37 is verified by 998,715,392 bytes and SHA-256 20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0; manifest/schema/counts, CP32 SHA and CP32 byte count 15,191,073 are checked. SQLite opens mode=ro with query_only=ON and integrity_check.
+- For each of 12 source FFields, CP15 read_field reads only the known 0x30-byte header and validates decoded class name, FName, and Owner pointer/tag against the CP37 row. A separate exact qword read at source+0x70 must equal the saved CP37 candidate.
+- Only the 3 unique target addresses are read, exactly 0x20 bytes each. CP57 decodes the first FName through the established CP14/CP15 FName/FFieldClass descriptor path. It records the bounded raw descriptor bytes and raw qwords at +0x08/+0x10/+0x18 without interpreting or following them.
+- The three target addresses are checked against the CP37 canonical FField/type indexes and loaded UObject registry to avoid conflating them with known typed identities.
+- No broad address-space scan, new core, live-process attach/read, IDA access, or game-memory write.
+
+### Immutable CP57 artifacts
+
+- Source: `archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57.py`
+  - Commit: `cafea866d3bc39cef795ec4a24ea9811cb425faf`
+  - Blob: `9c5f639dfd55e699c09b6df683a88e61705a8e4a`.
+- Runner: `archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57_runner.py`
+  - Commit: `d16c07451465ba16150ed9b9e627b8e56658e2bd`
+  - Blob: `195862ef1b53a4b95aeecb75f01c09694849d9fe`.
+- Pinned dependencies at commit `042a1095a7868a31bf49ca9e11f3f27646203dfc`:
+  - `core_address_space_probe.py`: `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`
+  - `guobjectarray_discovery_probe.py`: `4bb17b8beb7ac35745a1a78aff1e6d4628077838`
+  - `uobject_reflection_relationship_validation_probe.py`: `8aa08cdcd167ac89b8ffc23cc0d5203cf2a1db9f`
+  - `ustruct_childproperties_validation_probe.py`: `2baaf1dc62175827f23c89dff91f288f6d42b409`
+  - `ffield_full_chain_validation_probe.py`: `a7d8212da067a503290b2f38f96cb7b2656da1ae`
+- Guide: `archive/docs/SILVER_PALACE_SDK_FIELDPATHPROPERTY_TARGET_CP57.md`; blob `252c1d55cf8524f81c065391f7a0b67edb4f690b`.
+- Runner verifies immutable Git blobs, runs py_compile and 8 self-tests, executes CP57, then auto-archives report, terminal log and finalization receipt with exact Git blob/byte readback and root/j/tree invariant checks.
+
+### Run command and current status
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d16c07451465ba16150ed9b9e627b8e56658e2bd/archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57_runner.py -o /tmp/sp_cp57_runner.py && python3 /tmp/sp_cp57_runner.py
+```
+
+**PREPARED_NOT_RUN:** source, runner and guide are committed and read back. Their macOS py_compile, 8 self-tests and actual CP37/core target audit have not yet been executed. Do not claim the 12/12 or 3/3 target validation until the user-run transcript confirms it.
+
+### Stage-2 gate remains open
+
+Even if CP57 validates all three target descriptors, `PropertyClass` stays a supported candidate interpretation only; CP57 does not promote the member name into the SDK. Generic `+0x34/+0x40` remain zero-valued but semantically unnamed; `+0x38` remains a raw flags candidate; `+0x44` remains an Offset_Internal candidate. `FPropertyLayoutValidated=NO`; item 2 remains OPEN; do not start UFunction/item 3 or IDA association.
