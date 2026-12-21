@@ -59,18 +59,37 @@ def parse_uuid_load_commands(data, commands_start, ncmds, sizeofcmds):
         return "LC_UUID_DUPLICATE", uuids, command_ids
     return "OK", uuids, command_ids
 
+def normalize_uuid(value):
+    normalized = str(value).replace("-", "").upper()
+    if len(normalized) != 32 or any(ch not in "0123456789ABCDEF" for ch in normalized):
+        raise ValueError("UUID must contain exactly 32 hexadecimal digits")
+    return normalized
+
+def _invalid_uuid_rejected(value):
+    try:
+        normalize_uuid(value)
+    except ValueError:
+        return True
+    return False
+
 def self_test():
     sample_uuid = bytes.fromhex("149022EB5FDB350F8818F8AB7AE9DAA0")
     uuid_command = struct.pack("<II16s", LC_UUID, 24, sample_uuid)
     ordinary_command = struct.pack("<II", 0x19, 8)
 
+    sample_hex = sample_uuid.hex().upper()
+    sample_dashed = "149022EB-5FDB-350F-8818-F8AB7AE9DAA0"
     cases = [
         ("single_uuid", parse_uuid_load_commands(uuid_command, 0, 1, len(uuid_command))[0] == "OK"
-         and parse_uuid_load_commands(uuid_command, 0, 1, len(uuid_command))[1] == [sample_uuid.hex().upper()]),
+         and parse_uuid_load_commands(uuid_command, 0, 1, len(uuid_command))[1] == [sample_hex]),
         ("missing_uuid", parse_uuid_load_commands(ordinary_command, 0, 1, len(ordinary_command))[0] == "LC_UUID_MISSING"),
         ("duplicate_uuid", parse_uuid_load_commands(uuid_command + uuid_command, 0, 2, 48)[0] == "LC_UUID_DUPLICATE"),
         ("invalid_command_size", parse_uuid_load_commands(struct.pack("<II", LC_UUID, 4), 0, 1, 8)[0] == "COMMAND_SIZE_INVALID"),
         ("trailing_command_bytes", parse_uuid_load_commands(ordinary_command + b"\\x00", 0, 1, 9)[0] == "COMMAND_BYTES_MISMATCH"),
+        ("normalize_unhyphenated_uuid", normalize_uuid(sample_hex) == sample_hex),
+        ("normalize_hyphenated_uuid", normalize_uuid(sample_dashed) == sample_hex),
+        ("mixed_format_uuid_equality", normalize_uuid(sample_hex) == normalize_uuid(sample_dashed)),
+        ("reject_invalid_uuid", _invalid_uuid_rejected("149022EB-INVALID") ),
     ]
     failed = [name for name, ok in cases if not ok]
     for name, ok in cases:
@@ -150,7 +169,11 @@ def run_probe():
                     ])
                     if uuid_status == "OK":
                         found_uuid = uuids[0]
-                        matches = found_uuid == EXPECTED_IDA_UUID
+                        found_uuid_normalized = normalize_uuid(found_uuid)
+                        expected_uuid_normalized = normalize_uuid(EXPECTED_IDA_UUID)
+                        matches = found_uuid_normalized == expected_uuid_normalized
+                        report.append(f"MAIN_IMAGE_UUID_NORMALIZED={found_uuid_normalized}")
+                        report.append(f"EXPECTED_IDA_UUID_NORMALIZED={expected_uuid_normalized}")
                         report.append(f"IDA_UUID_MATCH={'YES' if matches else 'NO'}")
                         if matches:
                             identity_status = "MATCH"
