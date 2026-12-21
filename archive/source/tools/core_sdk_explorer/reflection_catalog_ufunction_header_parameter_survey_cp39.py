@@ -1173,7 +1173,7 @@ def self_test():
     require(stats[0][0x60]["counter"][0x1234] == 2, "U32 summary test failed")
     require(stats[1][0x64]["counter"][0x55] == 2, "U16 summary test failed")
     require(stats[2][0x60]["counter"][raw[0x60]] == 2, "U8 summary test failed")
-    require(stats[3][0x68]["statuses"]["None"] == 2, "Qword pointer summary test failed")
+    require(stats[3][0x68]["statuses"][None] == 2, "Qword pointer summary test failed")
 
     require(in_ranges(0x105, [(0x100, 0x110, "test", 0, 0)]) == "test",
             "Image range membership test failed")
