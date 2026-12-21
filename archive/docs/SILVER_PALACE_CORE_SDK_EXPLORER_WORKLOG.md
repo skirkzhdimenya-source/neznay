@@ -3205,3 +3205,41 @@ Rerun the CP28 audit using only commit `f0f4b5662972b169ed85a11bc603b5fb6d41d7f3
 - User-side CP29 run: **NOT YET RUN**. Next action is to download the exact immutable CP29 source and the corrected CP10 source from their commit-pinned raw URLs, verify both Git blobs, run `py_compile` for both, run CP29 `--self-test`, then execute CP29 against the already existing gzip. No 11.7-GB core reread, new capture, process attach, live-memory read, game write or IDA mutation is required.
 - The same terminal block should automatically archive the corrected gzip to `archive/data/`, report and sealed Terminal log to `archive/reports/probes/`, with Git blob equality, byte readback, root layout, unchanged `j.txt`, and recursive `truncated=false` checks. Seal the Terminal log before calculating its hash; do not append to it afterward.
 - Keep `FPropertyLayoutValidated=NO`. CP29 is classification cleanup only, not property-offset validation or a finished SDK dump.
+
+
+## CP29 completed — corrected offline reflection catalog verified on Mac (2026-12-21)
+
+### User run, source verification and scope
+
+- The user ran the immutable CP29 offline reclassification script against the already archived CP27 gzip. The corrected classifier dependency CP10 commit `0e3bc1a5f195141e65ca0134274659f8fdfac666` matched blob `8aa08cdcd167ac89b8ffc23cc0d5203cf2a1db9f`; the CP29 projection source commit `dda0fdcc6e4e197a2c7a7c4436bc8d82998f38b1` matched blob `50e336a51df87bbc39cdd77692191b0b4ea6a4b1`.
+- Both source checks passed. Mac `py_compile` passed, all four CP29 self-tests passed (explicit category classification, suffix-only false-positive exclusion, pointer parser, count arithmetic), and `PROBE_EXIT_STATUS=0`; `AUDIT_STATUS=COMPLETE`.
+- The transformation read only the pre-existing CP27 gzip: 15,680,129 bytes, SHA-256 `8332ff10758b1c3a93f940389e88b7fcebc51918059d6186e0c3ed36286d769e`. It did not modify the source catalog and did not read the 11.7-GB core, create a capture, attach to the game, read live memory, write game memory, or mutate IDA.
+
+### Corrected catalog results
+
+- Explicit UCLASS metaclass classification retained 8,542 UCLASS rows; USCRIPTSTRUCT 8,956; UFUNCTION 23,141. Total reflected type rows: **40,639**.
+- CP29 dropped **34** suffix-only false-positive type rows across the 14 class names established by CP28. The **3** formerly partial rows are a subset of those 34, not three additional drops.
+- All **132,274** FField rows were retained. Owner-category distribution: UCLASS 39,102; USCRIPTSTRUCT 40,115; UFUNCTION 53,057.
+- Corrected JSONL total: **172,913 rows** = 40,639 types + 132,274 fields. Unique type addresses 40,639/40,639; unique FField addresses 132,274/132,274; FField owner readback 132,274/132,274.
+- Output has zero partial type rows and zero partial field rows. JSONL/gzip reopen readback passed. No unresolved FField owner or duplicate-address condition was reported.
+- Output: `/tmp/SilverPalace_Reflection_Catalog_Corrected_CP29_20261221_043734.jsonl.gz`; 15,676,358 bytes; SHA-256 `3c398b17fb856e69c99fe6bbba061a317617f493e06bd2a935469952336ab06b`. This is a deterministic offline reclassification/projection of CP27, **not a new core export or new memory snapshot**.
+
+### Archived evidence and repository verification
+
+- Corrected dataset: `archive/data/SilverPalace_Reflection_Catalog_Corrected_CP29_20261221_043734.jsonl.gz`; Git blob `983f9455c336dca877d4b2772f414d4c7cf997af`; 15,676,358 bytes; GitHub byte readback VERIFIED.
+- Report: `archive/reports/probes/SilverPalace_CP29_Offline_Reclassification_20261221_043734.txt`; Git blob `ebb4dd933919ee6491fc8cb10dbac61a0f44a22c`; report SHA-256 `4d1e50ba6c745622ee51460129da687a26ee3edb80576a5c0377001ecdb3d4db`; readback VERIFIED.
+- Terminal log: `archive/reports/probes/SilverPalace_CP29_Offline_Reclassification_Terminal_20261221_043734.txt`; Git blob `5029dc4cd725a9fea9c4ab1d7f114c6894806d67`; terminal SHA-256 `16bbe062978e1a86589293f5e496c6175f8c399dfcc1bc0bb936bd96f478eee5`; readback VERIFIED. Unlike the earlier CP28 wrapper, the CP29 terminal's displayed local Git blob equals the archived blob.
+- User wrapper final state: source verified; compile/self-tests/probe passed; dataset, report and terminal uploads all SUCCESS with byte readback VERIFIED. Root exactly `archive/` and `j.txt`; `j.txt` unchanged at blob `373cef88ca2876c342b2a778cafdeff4b2d68986`; recursive tree 327 entries, `truncated=false`; final main at the end of the user run `a1e91cf4bc2c2c4f6644e60f73340f5159a9fbd3`.
+- Assistant independently fetched the committed report and inspected the current Git tree: all three CP29 artifacts are present at their canonical paths with the stated Git blob IDs; current main still has exactly the two root entries `archive` and `j.txt`, the same `j.txt` blob, and a complete non-truncated recursive tree.
+
+### Interpretation and boundaries
+
+- CP29 resolves the CP27 type-selection false positives without changing FField traversal or deleting field rows. Its ownership checks support keeping all 132,274 exported FFields attached to retained reflected-type owners.
+- The corrected dataset is the current canonical catalog for subsequent offline work; keep the original CP27 gzip and all earlier CP28 diagnostics as immutable evidence.
+- `FPropertyLayoutValidated=NO` remains. CP29 does **not** validate FProperty member offsets/types, nested container-property expansion, UFunction parameter flags or Func implementation semantics; it does not finish the SDK reconstruction.
+
+### Next step
+
+1. Use the corrected CP29 gzip as input for the next offline integrity pass. Audit the exported `SuperStruct`, ChildProperties-head and FField `Next` relationships as a graph: target coverage, owner consistency, chain termination, repeated/cyclic links and inheritance cycles. Keep raw candidate values distinct from validated semantics.
+2. Before writing that pass, inspect the exact CP27/CP29 record schema and current relationship-validation worklog so the audit uses existing exported data and does not reread the core unnecessarily.
+3. Do not start a new core capture, attach to the game or change IDA for this offline stage. Keep `FPropertyLayoutValidated=NO`.
