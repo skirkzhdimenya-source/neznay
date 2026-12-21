@@ -1,0 +1,773 @@
+SILVER PALACE SDK UFUNCTION HEADER / PARAMETER CANDIDATE SURVEY — CP39
+=====================================================================
+Surveyed only CP32's existing UFUNCTION rows. No broad UObject or FField scan was run.
+CP32_INPUT_BYTES=15191073
+CP32_INPUT_SHA256=a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478
+UOBJECT_REGISTRY_BYTES=61276873
+UOBJECT_REGISTRY_SHA256=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
+CP32_BASE_COUNTS={'sdk_manifest': 1, 'sdk_type': 40639, 'sdk_chain': 32726, 'sdk_alias': 53, 'sdk_field': 132274, 'total': 205693}
+UFUNCTION_TYPES=23141
+CANONICAL_UFUNCTIONS=23088
+UFUNCTION_ALIASES=53
+UFUNCTION_CLASS_COUNTS={'DelegateFunction': 667, 'Function': 22361, 'LinkerPlaceholderFunction': 1, 'LuaFunction': 69, 'SparseDelegateFunction': 43}
+UFUNCTION_DIRECT_CHILD_FIELDS=53057
+UFUNCTION_CHILD_FIELD_CLASS_COUNTS={'ArrayProperty': 1912, 'BoolProperty': 8998, 'ByteProperty': 769, 'ClassProperty': 336, 'DelegateProperty': 165, 'DoubleProperty': 2206, 'EnumProperty': 1676, 'FieldPathProperty': 1, 'FloatProperty': 6099, 'Int16Property': 3, 'Int64Property': 552, 'Int8Property': 3, 'IntProperty': 6712, 'InterfaceProperty': 78, 'MapProperty': 115, 'NameProperty': 1627, 'ObjectProperty': 7906, 'SetProperty': 64, 'SoftClassProperty': 19, 'SoftObjectProperty': 45, 'StrProperty': 2101, 'StructProperty': 11275, 'TextProperty': 258, 'UInt16Property': 2, 'UInt32Property': 106, 'UInt64Property': 18, 'WeakObjectProperty': 11}
+UFUNCTION_HEADER_WINDOW_BYTES=0xE0
+UFUNCTION_HEADER_READ_FAILURES={}
+UFUNCTION_PREFIX_MATCHES=23141/23141
+UFUNCTION_SUPERSTRUCT_CHILDPROPERTIES_CHECKS={'MATCH': 23141, 'SUPERSTRUCT_PLUS_0x40': 23141, 'CHILDPROPERTIES_PLUS_0x50': 23141}
+UFUNCTION_NEXT_PLUS_0x28_OUTER_RELATIONS={'SAME_OUTER': 20213, 'NULL': 2917, 'DIFFERENT_OUTER': 11}
+UFUNCTION_NEXT_PLUS_0x28_BASELINE_EXPECTED={'SAME_OUTER': 20213, 'DIFFERENT_OUTER': 11}
+UFUNCTION_NEXT_PLUS_0x28_BASELINE_RECONCILIATION=PASS
+
+UFUNCTION +0xE0 RAW U32 CANDIDATE WINDOWS
+U32_CANDIDATE offset=+0x60 valid=23141 nonzero=2686 unique=2687 max=0xe0414e70 le_ffff=20455 le_ffffff=20455 top=[(0, 20455), (3646148560, 1), (3646148672, 1), (1574887568, 1), (1852746224, 1), (1575612544, 1), (1575611744, 1), (1583291104, 1)]
+U32_CANDIDATE offset=+0x64 valid=23141 nonzero=2686 unique=2 max=0x7 le_ffff=23141 le_ffffff=23141 top=[(0, 20455), (7, 2686)]
+U32_CANDIDATE offset=+0x68 valid=23141 nonzero=2686 unique=512 max=0x6b16 le_ffff=23141 le_ffffff=23141 top=[(0, 20455), (18, 826), (36, 445), (3, 159), (40, 151), (26, 95), (13, 62), (14, 62)]
+U32_CANDIDATE offset=+0x6C valid=23141 nonzero=2686 unique=512 max=0x6b16 le_ffff=23141 le_ffffff=23141 top=[(0, 20455), (18, 826), (36, 445), (3, 159), (40, 151), (26, 95), (13, 62), (14, 62)]
+U32_CANDIDATE offset=+0x70 valid=23141 nonzero=19933 unique=19881 max=0x9182fcd0 le_ffff=3208 le_ffffff=3208 top=[(0, 3208), (1651431056, 2), (2300209648, 2), (2300207408, 2), (2300189584, 2), (2300202288, 2), (2300190704, 2), (2300204208, 2)]
+U32_CANDIDATE offset=+0x74 valid=23141 nonzero=19933 unique=2 max=0x7 le_ffff=23141 le_ffffff=23141 top=[(7, 19933), (0, 3208)]
+U32_CANDIDATE offset=+0x78 valid=23141 nonzero=6406 unique=6407 max=0x9181bc10 le_ffff=16735 le_ffffff=16735 top=[(0, 16735), (1928278384, 1), (1928281264, 1), (1928262960, 1), (1928331920, 1), (1928335760, 1), (1928344560, 1), (1928346320, 1)]
+U32_CANDIDATE offset=+0x7C valid=23141 nonzero=6406 unique=2 max=0x7 le_ffff=23141 le_ffffff=23141 top=[(0, 16735), (7, 6406)]
+U32_CANDIDATE offset=+0x80 valid=23141 nonzero=382 unique=383 max=0x90bdc250 le_ffff=22759 le_ffffff=22759 top=[(0, 22759), (1605289072, 1), (1605289392, 1), (1801887728, 1), (1801888048, 1), (1889524144, 1), (1928279024, 1), (1928356304, 1)]
+U32_CANDIDATE offset=+0x84 valid=23141 nonzero=382 unique=2 max=0x7 le_ffff=23141 le_ffffff=23141 top=[(0, 22759), (7, 382)]
+U32_CANDIDATE offset=+0x88 valid=23141 nonzero=1747 unique=1748 max=0x8c167030 le_ffff=21394 le_ffffff=21394 top=[(0, 21394), (1605288912, 1), (1605289232, 1), (1605289552, 1), (1605289712, 1), (1801886928, 1), (1801887088, 1), (1801887248, 1)]
+U32_CANDIDATE offset=+0x8C valid=23141 nonzero=1747 unique=2 max=0x7 le_ffff=23141 le_ffffff=23141 top=[(0, 21394), (7, 1747)]
+U32_CANDIDATE offset=+0x90 valid=23141 nonzero=2237 unique=2238 max=0xdf9f37d0 le_ffff=20904 le_ffffff=20904 top=[(0, 20904), (3637609104, 1), (3637609232, 1), (3637609296, 1), (3637615760, 1), (3637619984, 1), (3637618448, 1), (3637618384, 1)]
+U32_CANDIDATE offset=+0x94 valid=23141 nonzero=2237 unique=2 max=0x7 le_ffff=23141 le_ffffff=23141 top=[(0, 20904), (7, 2237)]
+U32_CANDIDATE offset=+0x98 valid=23141 nonzero=2237 unique=36 max=0x3a le_ffff=23141 le_ffffff=23141 top=[(0, 20904), (1, 1592), (2, 117), (4, 87), (3, 86), (5, 60), (6, 53), (7, 36)]
+U32_CANDIDATE offset=+0x9C valid=23141 nonzero=2237 unique=5 max=0x52 le_ffff=23141 le_ffffff=23141 top=[(0, 20904), (4, 1882), (22, 331), (47, 22), (82, 2)]
+U32_CANDIDATE offset=+0xA0 valid=23141 nonzero=0 unique=1 max=0x0 le_ffff=23141 le_ffffff=23141 top=[(0, 23141)]
+U32_CANDIDATE offset=+0xA4 valid=23141 nonzero=0 unique=1 max=0x0 le_ffff=23141 le_ffffff=23141 top=[(0, 23141)]
+U32_CANDIDATE offset=+0xA8 valid=23141 nonzero=0 unique=1 max=0x0 le_ffff=23141 le_ffffff=23141 top=[(0, 23141)]
+U32_CANDIDATE offset=+0xAC valid=23141 nonzero=0 unique=1 max=0x0 le_ffff=23141 le_ffffff=23141 top=[(0, 23141)]
+U32_CANDIDATE offset=+0xB0 valid=23141 nonzero=23136 unique=359 max=0x81820cc2 le_ffff=291 le_ffffff=4068 top=[(67240961, 2982), (132097, 1718), (67240963, 1543), (1409418241, 1346), (67249153, 894), (71443457, 672), (134217728, 670), (1409418243, 666)]
+U32_CANDIDATE offset=+0xB4 valid=23141 nonzero=19728 unique=964 max=0x21c00002 le_ffff=3413 le_ffffff=22732 top=[(0, 3413), (65537, 2552), (262145, 2506), (524289, 1630), (1048577, 1360), (1048578, 730), (1572866, 536), (589826, 486)]
+U32_CANDIDATE offset=+0xB8 valid=23141 nonzero=19841 unique=167 max=0xffff le_ffff=23141 le_ffffff=23141 top=[(65535, 13250), (0, 3300), (8, 1413), (16, 1073), (24, 616), (32, 503), (4, 450), (40, 245)]
+U32_CANDIDATE offset=+0xBC valid=23141 nonzero=0 unique=1 max=0x0 le_ffff=23141 le_ffffff=23141 top=[(0, 23141)]
+U32_CANDIDATE offset=+0xC0 valid=23141 nonzero=209 unique=210 max=0x919d6110 le_ffff=22932 le_ffffff=22932 top=[(0, 22932), (1605289072, 1), (1605289392, 1), (1801887728, 1), (1801888048, 1), (1889524144, 1), (1928278384, 1), (1928262960, 1)]
+U32_CANDIDATE offset=+0xC4 valid=23141 nonzero=209 unique=2 max=0x7 le_ffff=23141 le_ffffff=23141 top=[(0, 22932), (7, 209)]
+U32_CANDIDATE offset=+0xC8 valid=23141 nonzero=0 unique=1 max=0x0 le_ffff=23141 le_ffffff=23141 top=[(0, 23141)]
+U32_CANDIDATE offset=+0xCC valid=23141 nonzero=0 unique=1 max=0x0 le_ffff=23141 le_ffffff=23141 top=[(0, 23141)]
+U32_CANDIDATE offset=+0xD0 valid=23141 nonzero=0 unique=1 max=0x0 le_ffff=23141 le_ffffff=23141 top=[(0, 23141)]
+U32_CANDIDATE offset=+0xD4 valid=23141 nonzero=0 unique=1 max=0x0 le_ffff=23141 le_ffffff=23141 top=[(0, 23141)]
+U32_CANDIDATE offset=+0xD8 valid=23141 nonzero=23136 unique=19258 max=0xa31961c le_ffff=5 le_ffffff=5 top=[(25950952, 3784), (85804732, 61), (85803368, 7), (0, 5), (106318060, 2), (106315700, 2), (106298732, 2), (106309268, 2)]
+U32_CANDIDATE offset=+0xDC valid=23141 nonzero=23136 unique=2 max=0x1 le_ffff=23141 le_ffffff=23141 top=[(1, 23136), (0, 5)]
+
+UFUNCTION +0xE0 RAW U8 CANDIDATE WINDOWS
+U8_CANDIDATE offset=+0x60 valid=23141 nonzero=2634 unique=16 max=240 top=[(0, 20507), (16, 757), (144, 449), (208, 373), (80, 355), (112, 96)]
+U8_CANDIDATE offset=+0x61 valid=23141 nonzero=2661 unique=256 max=255 top=[(0, 20480), (94, 24), (16, 22), (64, 21), (240, 20), (45, 20)]
+U8_CANDIDATE offset=+0x62 valid=23141 nonzero=2676 unique=250 max=255 top=[(0, 20465), (227, 50), (107, 42), (104, 42), (154, 41), (43, 40)]
+U8_CANDIDATE offset=+0x63 valid=23141 nonzero=2686 unique=111 max=224 top=[(0, 20455), (215, 113), (140, 111), (105, 96), (193, 91), (192, 89)]
+U8_CANDIDATE offset=+0x64 valid=23141 nonzero=2686 unique=2 max=7 top=[(0, 20455), (7, 2686)]
+U8_CANDIDATE offset=+0x65 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x66 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x67 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x68 valid=23141 nonzero=2685 unique=238 max=255 top=[(0, 20456), (18, 828), (36, 447), (3, 160), (40, 153), (26, 96)]
+U8_CANDIDATE offset=+0x69 valid=23141 nonzero=440 unique=29 max=107 top=[(0, 22701), (1, 148), (2, 83), (3, 57), (4, 36), (5, 25)]
+U8_CANDIDATE offset=+0x6A valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x6B valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x6C valid=23141 nonzero=2685 unique=238 max=255 top=[(0, 20456), (18, 828), (36, 447), (3, 160), (40, 153), (26, 96)]
+U8_CANDIDATE offset=+0x6D valid=23141 nonzero=440 unique=29 max=107 top=[(0, 22701), (1, 148), (2, 83), (3, 57), (4, 36), (5, 25)]
+U8_CANDIDATE offset=+0x6E valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x6F valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x70 valid=23141 nonzero=19933 unique=9 max=240 top=[(0, 3208), (240, 2577), (16, 2564), (144, 2534), (80, 2530), (48, 2522)]
+U8_CANDIDATE offset=+0x71 valid=23141 nonzero=19842 unique=256 max=255 top=[(0, 3299), (33, 124), (186, 116), (149, 115), (26, 114), (230, 114)]
+U8_CANDIDATE offset=+0x72 valid=23141 nonzero=19772 unique=254 max=255 top=[(0, 3369), (86, 206), (78, 201), (244, 192), (246, 190), (250, 169)]
+U8_CANDIDATE offset=+0x73 valid=23141 nonzero=19933 unique=39 max=145 top=[(137, 12295), (136, 4078), (0, 3208), (138, 1791), (135, 164), (112, 158)]
+U8_CANDIDATE offset=+0x74 valid=23141 nonzero=19933 unique=2 max=7 top=[(7, 19933), (0, 3208)]
+U8_CANDIDATE offset=+0x75 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x76 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x77 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x78 valid=23141 nonzero=6406 unique=9 max=240 top=[(0, 16735), (240, 836), (16, 830), (144, 824), (80, 819), (176, 800)]
+U8_CANDIDATE offset=+0x79 valid=23141 nonzero=6375 unique=256 max=255 top=[(0, 16766), (128, 47), (23, 47), (253, 45), (33, 44), (203, 42)]
+U8_CANDIDATE offset=+0x7A valid=23141 nonzero=6355 unique=245 max=255 top=[(0, 16786), (246, 102), (204, 100), (236, 99), (250, 98), (242, 90)]
+U8_CANDIDATE offset=+0x7B valid=23141 nonzero=6406 unique=38 max=145 top=[(0, 16735), (137, 3219), (136, 1683), (138, 723), (114, 80), (135, 73)]
+U8_CANDIDATE offset=+0x7C valid=23141 nonzero=6406 unique=2 max=7 top=[(0, 16735), (7, 6406)]
+U8_CANDIDATE offset=+0x7D valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x7E valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x7F valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x80 valid=23141 nonzero=382 unique=9 max=240 top=[(0, 22759), (240, 57), (144, 56), (48, 54), (80, 53), (112, 45)]
+U8_CANDIDATE offset=+0x81 valid=23141 nonzero=380 unique=193 max=255 top=[(0, 22761), (35, 7), (230, 6), (164, 6), (159, 5), (11, 5)]
+U8_CANDIDATE offset=+0x82 valid=23141 nonzero=379 unique=109 max=255 top=[(0, 22762), (107, 18), (102, 14), (85, 14), (101, 14), (212, 12)]
+U8_CANDIDATE offset=+0x83 valid=23141 nonzero=382 unique=34 max=144 top=[(0, 22759), (138, 120), (135, 60), (114, 23), (126, 21), (104, 19)]
+U8_CANDIDATE offset=+0x84 valid=23141 nonzero=382 unique=2 max=7 top=[(0, 22759), (7, 382)]
+U8_CANDIDATE offset=+0x85 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x86 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x87 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x88 valid=23141 nonzero=1747 unique=9 max=240 top=[(0, 21394), (240, 245), (176, 226), (112, 222), (16, 214), (144, 214)]
+U8_CANDIDATE offset=+0x89 valid=23141 nonzero=1738 unique=254 max=255 top=[(0, 21403), (33, 17), (107, 17), (72, 16), (198, 15), (109, 14)]
+U8_CANDIDATE offset=+0x8A valid=23141 nonzero=1743 unique=192 max=255 top=[(0, 21398), (212, 54), (42, 39), (245, 35), (115, 31), (169, 31)]
+U8_CANDIDATE offset=+0x8B valid=23141 nonzero=1747 unique=37 max=140 top=[(0, 21394), (135, 214), (112, 158), (114, 133), (104, 129), (102, 121)]
+U8_CANDIDATE offset=+0x8C valid=23141 nonzero=1747 unique=2 max=7 top=[(0, 21394), (7, 1747)]
+U8_CANDIDATE offset=+0x8D valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x8E valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x8F valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x90 valid=23141 nonzero=2237 unique=9 max=240 top=[(0, 20904), (16, 539), (80, 521), (208, 508), (144, 503), (112, 49)]
+U8_CANDIDATE offset=+0x91 valid=23141 nonzero=2229 unique=256 max=255 top=[(0, 20912), (225, 22), (145, 22), (173, 20), (106, 19), (226, 18)]
+U8_CANDIDATE offset=+0x92 valid=23141 nonzero=2228 unique=171 max=255 top=[(0, 20913), (107, 63), (155, 63), (227, 62), (104, 52), (64, 51)]
+U8_CANDIDATE offset=+0x93 valid=23141 nonzero=2237 unique=54 max=223 top=[(0, 20904), (215, 247), (193, 142), (192, 131), (190, 131), (143, 126)]
+U8_CANDIDATE offset=+0x94 valid=23141 nonzero=2237 unique=2 max=7 top=[(0, 20904), (7, 2237)]
+U8_CANDIDATE offset=+0x95 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x96 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x97 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x98 valid=23141 nonzero=2237 unique=36 max=58 top=[(0, 20904), (1, 1592), (2, 117), (4, 87), (3, 86), (5, 60)]
+U8_CANDIDATE offset=+0x99 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x9A valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x9B valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x9C valid=23141 nonzero=2237 unique=5 max=82 top=[(0, 20904), (4, 1882), (22, 331), (47, 22), (82, 2)]
+U8_CANDIDATE offset=+0x9D valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x9E valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0x9F valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xA0 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xA1 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xA2 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xA3 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xA4 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xA5 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xA6 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xA7 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xA8 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xA9 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xAA valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xAB valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xAC valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xAD valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xAE valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xAF valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xB0 valid=23141 nonzero=19176 unique=19 max=195 top=[(1, 12077), (3, 5576), (0, 3965), (2, 828), (8, 214), (9, 114)]
+U8_CANDIDATE offset=+0xB1 valid=23141 nonzero=20680 unique=11 max=128 top=[(4, 13711), (36, 4999), (0, 2461), (8, 961), (12, 526), (128, 340)]
+U8_CANDIDATE offset=+0xB2 valid=23141 nonzero=21983 unique=25 max=211 top=[(2, 13373), (66, 3350), (130, 1674), (194, 1449), (0, 1158), (19, 570)]
+U8_CANDIDATE offset=+0xB3 valid=23141 nonzero=19073 unique=16 max=129 top=[(4, 10018), (0, 4068), (84, 3061), (20, 2183), (8, 1764), (12, 1074)]
+U8_CANDIDATE offset=+0xB4 valid=23141 nonzero=19728 unique=22 max=21 top=[(1, 8832), (2, 4992), (0, 3413), (3, 2970), (4, 1386), (5, 654)]
+U8_CANDIDATE offset=+0xB5 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xB6 valid=23141 nonzero=19707 unique=169 max=249 top=[(0, 3434), (1, 2556), (4, 2519), (16, 2289), (8, 2107), (24, 1166)]
+U8_CANDIDATE offset=+0xB7 valid=23141 nonzero=409 unique=14 max=33 top=[(0, 22732), (1, 328), (2, 40), (3, 16), (13, 6), (6, 5)]
+U8_CANDIDATE offset=+0xB8 valid=23141 nonzero=19833 unique=111 max=255 top=[(255, 13250), (0, 3308), (8, 1422), (16, 1084), (24, 618), (32, 512)]
+U8_CANDIDATE offset=+0xB9 valid=23141 nonzero=13386 unique=10 max=255 top=[(255, 13250), (0, 9755), (1, 103), (2, 22), (3, 4), (6, 2)]
+U8_CANDIDATE offset=+0xBA valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xBB valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xBC valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xBD valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xBE valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xBF valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xC0 valid=23141 nonzero=209 unique=9 max=240 top=[(0, 22932), (144, 34), (112, 28), (80, 28), (240, 26), (48, 25)]
+U8_CANDIDATE offset=+0xC1 valid=23141 nonzero=208 unique=145 max=255 top=[(0, 22933), (11, 4), (50, 3), (67, 3), (193, 3), (97, 3)]
+U8_CANDIDATE offset=+0xC2 valid=23141 nonzero=206 unique=102 max=255 top=[(0, 22935), (244, 8), (85, 8), (240, 7), (241, 6), (96, 5)]
+U8_CANDIDATE offset=+0xC3 valid=23141 nonzero=209 unique=35 max=145 top=[(0, 22932), (114, 36), (126, 19), (135, 16), (104, 15), (125, 15)]
+U8_CANDIDATE offset=+0xC4 valid=23141 nonzero=209 unique=2 max=7 top=[(0, 22932), (7, 209)]
+U8_CANDIDATE offset=+0xC5 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xC6 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xC7 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xC8 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xC9 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xCA valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xCB valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xCC valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xCD valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xCE valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xCF valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xD0 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xD1 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xD2 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xD3 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xD4 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xD5 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xD6 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xD7 valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xD8 valid=23141 nonzero=22830 unique=64 max=252 top=[(232, 4095), (188, 374), (240, 341), (40, 332), (76, 331), (236, 329)]
+U8_CANDIDATE offset=+0xD9 valid=23141 nonzero=23053 unique=256 max=255 top=[(250, 3864), (70, 133), (4, 110), (65, 101), (12, 100), (190, 98)]
+U8_CANDIDATE offset=+0xDA valid=23141 nonzero=23035 unique=249 max=255 top=[(139, 3820), (42, 424), (40, 327), (115, 269), (11, 245), (29, 243)]
+U8_CANDIDATE offset=+0xDB valid=23141 nonzero=23136 unique=11 max=10 top=[(6, 6202), (1, 3793), (4, 3723), (3, 2518), (5, 2458), (8, 2322)]
+U8_CANDIDATE offset=+0xDC valid=23141 nonzero=23136 unique=2 max=1 top=[(1, 23136), (0, 5)]
+U8_CANDIDATE offset=+0xDD valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xDE valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+U8_CANDIDATE offset=+0xDF valid=23141 nonzero=0 unique=1 max=0 top=[(0, 23141)]
+
+UFUNCTION QWORD / POINTER-TARGET CANDIDATES
+QWORD_CANDIDATE offset=+0x60 statuses={'FILE_BACKED': 2686, 'NULL': 20455} unique_nonzero_targets=2686 top_targets=[(33710919632, 1), (33710919744, 1), (31639658640, 1), (31917517296, 1), (31640383616, 1), (31640382816, 1)]
+QWORD_CANDIDATE offset=+0x68 statuses={'FILE_BACKED': 159, 'NULL': 20455, 'UNMAPPED': 2527} unique_nonzero_targets=511 top_targets=[(77309411346, 826), (154618822692, 445), (12884901891, 159), (171798691880, 151), (111669149722, 95), (55834574861, 62)]
+QWORD_CANDIDATE offset=+0x70 statuses={'CANONICAL_FFIELD': 19933, 'NULL': 3208} unique_nonzero_targets=19880 top_targets=[(31716202128, 2), (32364980720, 2), (32364978480, 2), (32364960656, 2), (32364973360, 2), (32364961776, 2)]
+QWORD_CANDIDATE offset=+0x78 statuses={'CANONICAL_FFIELD': 6384, 'FILE_BACKED': 22, 'NULL': 16735} unique_nonzero_targets=6406 top_targets=[(31993049456, 1), (31993052336, 1), (31993034032, 1), (31993102992, 1), (31993106832, 1), (31993115632, 1)]
+QWORD_CANDIDATE offset=+0x80 statuses={'CANONICAL_FFIELD': 364, 'FILE_BACKED': 18, 'NULL': 22759} unique_nonzero_targets=382 top_targets=[(31670060144, 1), (31670060464, 1), (31866658800, 1), (31866659120, 1), (31954295216, 1), (31993050096, 1)]
+QWORD_CANDIDATE offset=+0x88 statuses={'CANONICAL_FFIELD': 1694, 'FILE_BACKED': 53, 'NULL': 21394} unique_nonzero_targets=1747 top_targets=[(31670059984, 1), (31670060304, 1), (31670060624, 1), (31670060784, 1), (31866658000, 1), (31866658160, 1)]
+QWORD_CANDIDATE offset=+0x90 statuses={'FILE_BACKED': 2237, 'NULL': 20904} unique_nonzero_targets=2237 top_targets=[(33702380176, 1), (33702380304, 1), (33702380368, 1), (33702386832, 1), (33702391056, 1), (33702389520, 1)]
+QWORD_CANDIDATE offset=+0x98 statuses={'NULL': 20904, 'UNMAPPED': 2237} unique_nonzero_targets=35 top_targets=[(17179869185, 1592), (17179869186, 117), (17179869188, 87), (17179869187, 86), (94489280517, 60), (94489280518, 53)]
+QWORD_CANDIDATE offset=+0xA0 statuses={'NULL': 23141} unique_nonzero_targets=0 top_targets=[]
+QWORD_CANDIDATE offset=+0xA8 statuses={'NULL': 23141} unique_nonzero_targets=0 top_targets=[]
+QWORD_CANDIDATE offset=+0xB0 statuses={'MAIN_IMAGE_NONEXEC:__PAGEZERO': 2377, 'NULL': 5, 'UNMAPPED': 20759} unique_nonzero_targets=4517 top_targets=[(134217728, 646), (67240961, 595), (132097, 588), (1125904269050881, 528), (281480681096193, 477), (281479338918913, 465)]
+QWORD_CANDIDATE offset=+0xB8 statuses={'NULL': 3300, 'UNMAPPED': 19841} unique_nonzero_targets=166 top_targets=[(65535, 13250), (8, 1413), (16, 1073), (24, 616), (32, 503), (4, 450)]
+QWORD_CANDIDATE offset=+0xC0 statuses={'CANONICAL_FFIELD': 209, 'NULL': 22932} unique_nonzero_targets=209 top_targets=[(31670060144, 1), (31670060464, 1), (31866658800, 1), (31866659120, 1), (31954295216, 1), (31993049456, 1)]
+QWORD_CANDIDATE offset=+0xC8 statuses={'NULL': 23141} unique_nonzero_targets=0 top_targets=[]
+QWORD_CANDIDATE offset=+0xD0 statuses={'NULL': 23141} unique_nonzero_targets=0 top_targets=[]
+QWORD_CANDIDATE offset=+0xD8 statuses={'MAIN_IMAGE_EXEC:__TEXT': 23136, 'NULL': 5} unique_nonzero_targets=19257 top_targets=[(4320918248, 3784), (4380772028, 61), (4380770664, 7), (4401285356, 2), (4401282996, 2), (4401266028, 2)]
+
+UFUNCTION U16 VS PROPERTY-EXTENT CANDIDATES
+U16_EXTENT_MATCH offset=+0xB6 comparable=19933 equal_end=19193 greater_or_equal_end=19193 equal_max_offset=102 equal_sum_elements=19368
+U16_EXTENT_MATCH offset=+0xB4 comparable=19933 equal_end=2688 greater_or_equal_end=2688 equal_max_offset=38 equal_sum_elements=5896
+U16_EXTENT_MATCH offset=+0xDC comparable=19933 equal_end=2498 greater_or_equal_end=2498 equal_max_offset=159 equal_sum_elements=2503
+U16_EXTENT_MATCH offset=+0x98 comparable=19933 equal_end=234 greater_or_equal_end=257 equal_max_offset=7875 equal_sum_elements=2582
+U16_EXTENT_MATCH offset=+0x9C comparable=19933 equal_end=86 greater_or_equal_end=366 equal_max_offset=7907 equal_sum_elements=2435
+U16_EXTENT_MATCH offset=+0xB2 comparable=19933 equal_end=75 greater_or_equal_end=18041 equal_max_offset=91 equal_sum_elements=78
+U16_EXTENT_MATCH offset=+0x74 comparable=19933 equal_end=9 greater_or_equal_end=5412 equal_max_offset=1 equal_sum_elements=3221
+U16_EXTENT_MATCH offset=+0x70 comparable=19933 equal_end=6 greater_or_equal_end=19907 equal_max_offset=7 equal_sum_elements=3214
+U16_EXTENT_MATCH offset=+0x78 comparable=19933 equal_end=2 greater_or_equal_end=6391 equal_max_offset=6879 equal_sum_elements=3210
+U16_EXTENT_MATCH offset=+0xD8 comparable=19933 equal_end=1 greater_or_equal_end=19923 equal_max_offset=0 equal_sum_elements=6
+U16_EXTENT_MATCH offset=+0xDA comparable=19933 equal_end=1 greater_or_equal_end=19820 equal_max_offset=0 equal_sum_elements=6
+U16_EXTENT_MATCH offset=+0x88 comparable=19933 equal_end=1 greater_or_equal_end=1746 equal_max_offset=7681 equal_sum_elements=3209
+U16_EXTENT_MATCH offset=+0x80 comparable=19933 equal_end=1 greater_or_equal_end=381 equal_max_offset=8307 equal_sum_elements=3209
+U16_EXTENT_MATCH offset=+0x72 comparable=19933 equal_end=0 greater_or_equal_end=19933 equal_max_offset=0 equal_sum_elements=3208
+U16_EXTENT_MATCH offset=+0xB0 comparable=19933 equal_end=0 greater_or_equal_end=18456 equal_max_offset=659 equal_sum_elements=1003
+U16_EXTENT_MATCH offset=+0xB8 comparable=19933 equal_end=0 greater_or_equal_end=10047 equal_max_offset=9869 equal_sum_elements=72
+U16_EXTENT_MATCH offset=+0x7A comparable=19933 equal_end=0 greater_or_equal_end=6406 equal_max_offset=6877 equal_sum_elements=3208
+U16_EXTENT_MATCH offset=+0x8A comparable=19933 equal_end=0 greater_or_equal_end=1747 equal_max_offset=7681 equal_sum_elements=3208
+U16_EXTENT_MATCH offset=+0x62 comparable=19933 equal_end=0 greater_or_equal_end=1697 equal_max_offset=7689 equal_sum_elements=2219
+U16_EXTENT_MATCH offset=+0x60 comparable=19933 equal_end=0 greater_or_equal_end=1682 equal_max_offset=7689 equal_sum_elements=2219
+U16_EXTENT_MATCH offset=+0x68 comparable=19933 equal_end=0 greater_or_equal_end=1537 equal_max_offset=7689 equal_sum_elements=2219
+U16_EXTENT_MATCH offset=+0x6C comparable=19933 equal_end=0 greater_or_equal_end=1537 equal_max_offset=7689 equal_sum_elements=2219
+U16_EXTENT_MATCH offset=+0x92 comparable=19933 equal_end=0 greater_or_equal_end=1377 equal_max_offset=7863 equal_sum_elements=2348
+U16_EXTENT_MATCH offset=+0x90 comparable=19933 equal_end=0 greater_or_equal_end=1375 equal_max_offset=7863 equal_sum_elements=2348
+
+UFUNCTION U8 VS DIRECT CHILD FIELD COUNT CANDIDATES
+U8_FIELDCOUNT_CANDIDATE offset=+0xB4 comparable=23141 value_le_child_fields=23141 equal_child_field_count=22401 nonzero=19728 unique=22 max=21
+U8_FIELDCOUNT_CANDIDATE offset=+0x69 comparable=23141 value_le_child_fields=23139 equal_child_field_count=3210 nonzero=440 unique=29 max=107
+U8_FIELDCOUNT_CANDIDATE offset=+0x6D comparable=23141 value_le_child_fields=23139 equal_child_field_count=3210 nonzero=440 unique=29 max=107
+U8_FIELDCOUNT_CANDIDATE offset=+0xB7 comparable=23141 value_le_child_fields=23099 equal_child_field_count=3249 nonzero=409 unique=14 max=33
+U8_FIELDCOUNT_CANDIDATE offset=+0xC4 comparable=23141 value_le_child_fields=23095 equal_child_field_count=3214 nonzero=209 unique=2 max=7
+U8_FIELDCOUNT_CANDIDATE offset=+0xC1 comparable=23141 value_le_child_fields=22956 equal_child_field_count=3209 nonzero=208 unique=145 max=255
+U8_FIELDCOUNT_CANDIDATE offset=+0xC2 comparable=23141 value_le_child_fields=22951 equal_child_field_count=3208 nonzero=206 unique=102 max=255
+U8_FIELDCOUNT_CANDIDATE offset=+0xC0 comparable=23141 value_le_child_fields=22945 equal_child_field_count=3209 nonzero=209 unique=9 max=240
+U8_FIELDCOUNT_CANDIDATE offset=+0xC3 comparable=23141 value_le_child_fields=22935 equal_child_field_count=3208 nonzero=209 unique=35 max=145
+U8_FIELDCOUNT_CANDIDATE offset=+0x84 comparable=23141 value_le_child_fields=22905 equal_child_field_count=3221 nonzero=382 unique=2 max=7
+U8_FIELDCOUNT_CANDIDATE offset=+0x81 comparable=23141 value_le_child_fields=22784 equal_child_field_count=3211 nonzero=380 unique=193 max=255
+U8_FIELDCOUNT_CANDIDATE offset=+0x82 comparable=23141 value_le_child_fields=22777 equal_child_field_count=3208 nonzero=379 unique=109 max=255
+U8_FIELDCOUNT_CANDIDATE offset=+0x80 comparable=23141 value_le_child_fields=22769 equal_child_field_count=3209 nonzero=382 unique=9 max=240
+U8_FIELDCOUNT_CANDIDATE offset=+0x83 comparable=23141 value_le_child_fields=22763 equal_child_field_count=3208 nonzero=382 unique=34 max=144
+U8_FIELDCOUNT_CANDIDATE offset=+0x98 comparable=23141 value_le_child_fields=22151 equal_child_field_count=2947 nonzero=2237 unique=36 max=58
+U8_FIELDCOUNT_CANDIDATE offset=+0x8C comparable=23141 value_le_child_fields=21795 equal_child_field_count=3246 nonzero=1747 unique=2 max=7
+
+CROSS-CORRELATION: HEADER BYTE VS +0x38 RAW FLAG BIT CANDIDATES
+BYTE_FLAG_COUNT_MATCH header_byte=+0xB4 field_flag_bit_candidate=7 matches=23088/23088 rate=1.000000
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=5 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=6 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=12 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=13 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=14 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=16 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=17 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=18 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=20 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=21 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=22 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=23 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=24 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=25 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=26 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=28 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=29 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=31 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=32 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=33 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=34 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=35 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=37 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=38 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=40 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=41 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=43 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=44 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=45 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=46 matches=22882/23088 rate=0.991078
+BYTE_FLAG_COUNT_MATCH header_byte=+0xC2 field_flag_bit_candidate=47 matches=22882/23088 rate=0.991078
+
+CROSS-CORRELATION: U16 HEADER SLOT VS SINGLE-FLAGGED-FIELD OFFSET CANDIDATES
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0xB8 matches=9882/9882 rate=1.000000 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0x66 matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0x6A matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0x6E matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0x76 matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0x7E matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0x86 matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0x8E matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0x96 matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0x9A matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0x9E matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0xA0 matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0xA2 matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0xA4 matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0xA6 matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0xA8 matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0xAA matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0xAC matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0xAE matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0xBA matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0xBC matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0xBE matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0xC6 matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0xC8 matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0xCA matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0xCC matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0xCE matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0xD0 matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0xD2 matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0xD4 matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0xD6 matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+U16_SINGLE_FIELD_OFFSET_MATCH field_flag_bit_candidate=10 header_u16=+0xDE matches=3295/9882 rate=0.333435 functions_with_one=9882 functions_with_multiple=0
+
+DIRECT UFUNCTION FIELD +0x38 FLAG BIT POPULATIONS
+FIELD_FLAGS_38_BIT_CANDIDATE bit=0 field_occurrences=334 canonical_functions_with_bit=104
+FIELD_FLAGS_38_BIT_CANDIDATE bit=1 field_occurrences=6451 canonical_functions_with_bit=4909
+FIELD_FLAGS_38_BIT_CANDIDATE bit=2 field_occurrences=2022 canonical_functions_with_bit=1356
+FIELD_FLAGS_38_BIT_CANDIDATE bit=3 field_occurrences=269 canonical_functions_with_bit=269
+FIELD_FLAGS_38_BIT_CANDIDATE bit=4 field_occurrences=1688 canonical_functions_with_bit=1310
+FIELD_FLAGS_38_BIT_CANDIDATE bit=7 field_occurrences=43479 canonical_functions_with_bit=19675
+FIELD_FLAGS_38_BIT_CANDIDATE bit=8 field_occurrences=17262 canonical_functions_with_bit=12402
+FIELD_FLAGS_38_BIT_CANDIDATE bit=9 field_occurrences=46333 canonical_functions_with_bit=18686
+FIELD_FLAGS_38_BIT_CANDIDATE bit=10 field_occurrences=9882 canonical_functions_with_bit=9882
+FIELD_FLAGS_38_BIT_CANDIDATE bit=11 field_occurrences=12 canonical_functions_with_bit=12
+FIELD_FLAGS_38_BIT_CANDIDATE bit=15 field_occurrences=1 canonical_functions_with_bit=1
+FIELD_FLAGS_38_BIT_CANDIDATE bit=19 field_occurrences=1823 canonical_functions_with_bit=1427
+FIELD_FLAGS_38_BIT_CANDIDATE bit=27 field_occurrences=4828 canonical_functions_with_bit=3990
+FIELD_FLAGS_38_BIT_CANDIDATE bit=30 field_occurrences=34780 canonical_functions_with_bit=15337
+FIELD_FLAGS_38_BIT_CANDIDATE bit=36 field_occurrences=46382 canonical_functions_with_bit=18220
+FIELD_FLAGS_38_BIT_CANDIDATE bit=39 field_occurrences=522 canonical_functions_with_bit=425
+FIELD_FLAGS_38_BIT_CANDIDATE bit=42 field_occurrences=727 canonical_functions_with_bit=252
+FIELD_FLAGS_38_BIT_CANDIDATE bit=50 field_occurrences=392 canonical_functions_with_bit=370
+FIELD_FLAGS_38_BIT_CANDIDATE bit=51 field_occurrences=45788 canonical_functions_with_bit=18309
+FIELD_FLAGS_38_BIT_CANDIDATE bit=52 field_occurrences=41423 canonical_functions_with_bit=18236
+
+SAMPLE UFUNCTION CHILD FIELD CHAINS
+UFUNCTION_FIELD_SAMPLE name='Build Waterfall Mesh from Spline Impl V3' class='Function' address=0x77777CA10 fields=235 max_end_candidate=3180 max_offset_candidate=3176 flag_candidates=11
+  CHILD_FIELD ref=0x77E3ABCB0 name='Input Spline' class='ObjectProperty' flags_38_raw=0x8001000080294 offset_44_candidate=0 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E3ABD50 name='Spline Index' class='IntProperty' flags_38_raw=0x8001040000294 offset_44_candidate=8 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E3ABDF0 name='Global Width' class='DoubleProperty' flags_38_raw=0x8001040000294 offset_44_candidate=16 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E3ABE90 name='Settings' class='StructProperty' flags_38_raw=0x8001040000094 offset_44_candidate=24 element_size_30_candidate=96
+  CHILD_FIELD ref=0x77E3ABF30 name='Generate Cross' class='BoolProperty' flags_38_raw=0x8001040000294 offset_44_candidate=120 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77E3AC010 name='dD' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=124 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E3AC0B0 name='Cc' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=128 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E3AC150 name='bB' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=132 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E3AC1F0 name='aA' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=136 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E3AC290 name='WorldPos' class='StructProperty' flags_38_raw=0x8001040000205 offset_44_candidate=144 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77E3AC330 name='CurlOffset' class='DoubleProperty' flags_38_raw=0x8001040000205 offset_44_candidate=168 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E3AC3D0 name='CurlProfile' class='DoubleProperty' flags_38_raw=0x8001040000205 offset_44_candidate=176 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E3AC470 name='Side' class='DoubleProperty' flags_38_raw=0x8001040000205 offset_44_candidate=184 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E3AC510 name='X' class='DoubleProperty' flags_38_raw=0x8001040000205 offset_44_candidate=192 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E3AC5B0 name='B' class='DoubleProperty' flags_38_raw=0x8001040000205 offset_44_candidate=200 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E3AC650 name='LocalWidth' class='DoubleProperty' flags_38_raw=0x8001040000205 offset_44_candidate=208 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E3AC6F0 name='ScaleAtDist' class='StructProperty' flags_38_raw=0x8001040000205 offset_44_candidate=216 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77E3AC790 name='CurlDir' class='StructProperty' flags_38_raw=0x8001040000205 offset_44_candidate=240 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77E3AC830 name='WidthDir' class='StructProperty' flags_38_raw=0x8001040000205 offset_44_candidate=264 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77E3AC8D0 name='MainNormal' class='StructProperty' flags_38_raw=0x8001040000205 offset_44_candidate=288 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77E3AC970 name='MainRight' class='StructProperty' flags_38_raw=0x8001040000205 offset_44_candidate=312 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77E3ACA10 name='C' class='StructProperty' flags_38_raw=0x8001040000205 offset_44_candidate=336 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77E3ACAB0 name='VertexColors' class='ArrayProperty' flags_38_raw=0x5 offset_44_candidate=360 element_size_30_candidate=16
+  CHILD_FIELD ref=0x77E3ACBF0 name='Triangles' class='ArrayProperty' flags_38_raw=0x5 offset_44_candidate=376 element_size_30_candidate=16
+UFUNCTION_FIELD_SAMPLE name='Build Waterfall Mesh From Spline Impl V2' class='Function' address=0x77777C910 fields=231 max_end_candidate=3200 max_offset_candidate=3192 flag_candidates=10
+  CHILD_FIELD ref=0x77E3A26D0 name='Input Spline' class='ObjectProperty' flags_38_raw=0x8001000080294 offset_44_candidate=0 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E3A2770 name='Spline Index' class='IntProperty' flags_38_raw=0x8001040000294 offset_44_candidate=8 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E3A2810 name='Global Width' class='DoubleProperty' flags_38_raw=0x8001040000294 offset_44_candidate=16 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E3A28B0 name='Settings' class='StructProperty' flags_38_raw=0x8001040000094 offset_44_candidate=24 element_size_30_candidate=96
+  CHILD_FIELD ref=0x77E3A2950 name='Generate Cross' class='BoolProperty' flags_38_raw=0x8001040000294 offset_44_candidate=120 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77E3A29F0 name='dD' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=124 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E3A2A90 name='Cc' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=128 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E3A2B30 name='bB' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=132 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E3A2BD0 name='aA' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=136 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E3A2C70 name='WorldPos' class='StructProperty' flags_38_raw=0x8001040000205 offset_44_candidate=144 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77E3A2D10 name='CurlOffset' class='DoubleProperty' flags_38_raw=0x8001040000205 offset_44_candidate=168 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E3A2DB0 name='CurlProfile' class='DoubleProperty' flags_38_raw=0x8001040000205 offset_44_candidate=176 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E3A2E50 name='Side' class='DoubleProperty' flags_38_raw=0x8001040000205 offset_44_candidate=184 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E3A2EF0 name='X' class='DoubleProperty' flags_38_raw=0x8001040000205 offset_44_candidate=192 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E3A2F90 name='B' class='DoubleProperty' flags_38_raw=0x8001040000205 offset_44_candidate=200 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E3A3030 name='LocalWidth' class='DoubleProperty' flags_38_raw=0x8001040000205 offset_44_candidate=208 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E3A30D0 name='ScaleAtDist' class='StructProperty' flags_38_raw=0x8001040000205 offset_44_candidate=216 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77E3A3170 name='CurlDir' class='StructProperty' flags_38_raw=0x8001040000205 offset_44_candidate=240 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77E3A3210 name='WidthDir' class='StructProperty' flags_38_raw=0x8001040000205 offset_44_candidate=264 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77E3A32B0 name='MainNormal' class='StructProperty' flags_38_raw=0x8001040000205 offset_44_candidate=288 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77E3A3350 name='MainRight' class='StructProperty' flags_38_raw=0x8001040000205 offset_44_candidate=312 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77E3A33F0 name='C' class='StructProperty' flags_38_raw=0x8001040000205 offset_44_candidate=336 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77E3A3490 name='VertexColors' class='ArrayProperty' flags_38_raw=0x5 offset_44_candidate=360 element_size_30_candidate=16
+  CHILD_FIELD ref=0x77E3A35D0 name='Triangles' class='ArrayProperty' flags_38_raw=0x5 offset_44_candidate=376 element_size_30_candidate=16
+UFUNCTION_FIELD_SAMPLE name='InitCombinedSkyMaterial' class='Function' address=0x78734E710 fields=139 max_end_candidate=1016 max_offset_candidate=1012 flag_candidates=6
+  CHILD_FIELD ref=0x77D9EFA30 name='LightVector' class='StructProperty' flags_38_raw=0x8001040000205 offset_44_candidate=0 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77D9EF990 name='Temp_int_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=24 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77D9EF850 name='Temp_int_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=28 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77D9EF7B0 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=32 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77D9EF710 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=36 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77D9EF670 name='Temp_int_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=40 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77D9EF5D0 name='Temp_int_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=44 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77D9EF530 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=48 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77D9EF3F0 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=52 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77D9EF2B0 name='Temp_bool_Variable' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=56 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77D9EEDB0 name='Temp_real_Variable' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=64 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77D9EEC70 name='Temp_real_Variable' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=72 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77D9EEB30 name='CallFunc_BreakVector2D_X' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=80 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77D9EE9F0 name='CallFunc_BreakVector2D_Y' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=88 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77D9EE8B0 name='CallFunc_Array_Length_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=96 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77D9EE770 name='CallFunc_Multiply_DoubleDouble_ReturnValue' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=104 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77D9EE630 name='CallFunc_Multiply_DoubleDouble_ReturnValue' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=112 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77D9EE4F0 name='CallFunc_Subtract_DoubleDouble_ReturnValue' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=120 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77D9EE3B0 name='CallFunc_Add_DoubleDouble_ReturnValue' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=128 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77D9EE270 name='CallFunc_MakeVector_ReturnValue' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=136 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77D9EE130 name='CallFunc_Add_DoubleDouble_ReturnValue' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=160 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77D9EDE10 name='CallFunc_Conv_VectorToLinearColor_ReturnValue' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=168 element_size_30_candidate=16
+  CHILD_FIELD ref=0x77D9EDCD0 name='CallFunc_Array_Get_Item' class='ObjectProperty' flags_38_raw=0x8001000000200 offset_44_candidate=184 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77D9EDB90 name='CallFunc_Array_Get_Item' class='ObjectProperty' flags_38_raw=0x8001000000200 offset_44_candidate=192 element_size_30_candidate=8
+UFUNCTION_FIELD_SAMPLE name='Build Waterfall Mesh From Spline Impl' class='Function' address=0x77777C810 fields=131 max_end_candidate=1776 max_offset_candidate=1772 flag_candidates=11
+  CHILD_FIELD ref=0x77E39D190 name='Input Spline' class='ObjectProperty' flags_38_raw=0x8001000080294 offset_44_candidate=0 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E39D230 name='Spline Index' class='IntProperty' flags_38_raw=0x8001040000294 offset_44_candidate=8 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E39D2D0 name='Global Width' class='DoubleProperty' flags_38_raw=0x8001040000294 offset_44_candidate=16 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E39D370 name='Settings' class='StructProperty' flags_38_raw=0x8001040000094 offset_44_candidate=24 element_size_30_candidate=96
+  CHILD_FIELD ref=0x77E39D410 name='Generate Cross' class='BoolProperty' flags_38_raw=0x8001040000294 offset_44_candidate=120 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77E39D4B0 name='VertexColors' class='ArrayProperty' flags_38_raw=0x5 offset_44_candidate=128 element_size_30_candidate=16
+  CHILD_FIELD ref=0x77E39D5F0 name='Triangles' class='ArrayProperty' flags_38_raw=0x5 offset_44_candidate=144 element_size_30_candidate=16
+  CHILD_FIELD ref=0x77E39D730 name='UV0' class='ArrayProperty' flags_38_raw=0x5 offset_44_candidate=160 element_size_30_candidate=16
+  CHILD_FIELD ref=0x77E39D870 name='Position' class='ArrayProperty' flags_38_raw=0x5 offset_44_candidate=176 element_size_30_candidate=16
+  CHILD_FIELD ref=0x77E39D9B0 name='RND' class='StructProperty' flags_38_raw=0x1000000205 offset_44_candidate=192 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E39DA50 name='Width Segment' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=200 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E39DAF0 name='Horiz Segment' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=204 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E39DB90 name='CurlOffset' class='DoubleProperty' flags_38_raw=0x8001040000205 offset_44_candidate=208 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E39DC30 name='X' class='DoubleProperty' flags_38_raw=0x8001040000205 offset_44_candidate=216 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E39DCD0 name='dD' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=224 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E39DD70 name='Cc' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=228 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E39DE10 name='bB' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=232 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E39DEB0 name='aA' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=236 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E39DF50 name='Side' class='DoubleProperty' flags_38_raw=0x8001040000205 offset_44_candidate=240 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E39DFF0 name='B' class='DoubleProperty' flags_38_raw=0x8001040000205 offset_44_candidate=248 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E39E090 name='RightDir' class='StructProperty' flags_38_raw=0x8001040000205 offset_44_candidate=256 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77E39E130 name='LocalWidth' class='DoubleProperty' flags_38_raw=0x8001040000205 offset_44_candidate=280 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E39E1D0 name='NormalDir' class='StructProperty' flags_38_raw=0x8001040000205 offset_44_candidate=288 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77E39E270 name='BaseRight' class='StructProperty' flags_38_raw=0x8001040000205 offset_44_candidate=312 element_size_30_candidate=24
+UFUNCTION_FIELD_SAMPLE name='Init' class='Function' address=0x763490010 fields=114 max_end_candidate=676 max_offset_candidate=672 flag_candidates=4
+  CHILD_FIELD ref=0x762278BF0 name='Temp_int_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=0 element_size_30_candidate=4
+  CHILD_FIELD ref=0x762278C90 name='Temp_int_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=4 element_size_30_candidate=4
+  CHILD_FIELD ref=0x762278D30 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=8 element_size_30_candidate=4
+  CHILD_FIELD ref=0x762278DD0 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=12 element_size_30_candidate=4
+  CHILD_FIELD ref=0x762278E70 name='Temp_int_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=16 element_size_30_candidate=4
+  CHILD_FIELD ref=0x762278F10 name='Temp_int_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=20 element_size_30_candidate=4
+  CHILD_FIELD ref=0x762278FB0 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=24 element_size_30_candidate=4
+  CHILD_FIELD ref=0x762279050 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=28 element_size_30_candidate=4
+  CHILD_FIELD ref=0x7622790F0 name='Temp_int_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=32 element_size_30_candidate=4
+  CHILD_FIELD ref=0x762279190 name='Temp_int_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=36 element_size_30_candidate=4
+  CHILD_FIELD ref=0x762279230 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=40 element_size_30_candidate=4
+  CHILD_FIELD ref=0x7622792D0 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=44 element_size_30_candidate=4
+  CHILD_FIELD ref=0x762279370 name='Temp_int_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=48 element_size_30_candidate=4
+  CHILD_FIELD ref=0x762279410 name='Temp_int_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=52 element_size_30_candidate=4
+  CHILD_FIELD ref=0x7622794B0 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=56 element_size_30_candidate=4
+  CHILD_FIELD ref=0x762279550 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=60 element_size_30_candidate=4
+  CHILD_FIELD ref=0x7622795F0 name='Temp_int_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=64 element_size_30_candidate=4
+  CHILD_FIELD ref=0x762279690 name='Temp_int_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=68 element_size_30_candidate=4
+  CHILD_FIELD ref=0x762279730 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=72 element_size_30_candidate=4
+  CHILD_FIELD ref=0x7622797D0 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=76 element_size_30_candidate=4
+  CHILD_FIELD ref=0x762279870 name='Temp_int_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=80 element_size_30_candidate=4
+  CHILD_FIELD ref=0x762279910 name='Temp_int_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=84 element_size_30_candidate=4
+  CHILD_FIELD ref=0x7622799B0 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=88 element_size_30_candidate=4
+  CHILD_FIELD ref=0x762279A50 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=92 element_size_30_candidate=4
+UFUNCTION_FIELD_SAMPLE name='SetMaterialParam' class='Function' address=0x77CB32810 fields=102 max_end_candidate=688 max_offset_candidate=684 flag_candidates=7
+  CHILD_FIELD ref=0x77DB38830 name='TwoSideMat' class='ObjectProperty' flags_38_raw=0x8001000000294 offset_44_candidate=0 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77DB38790 name='DNAMat' class='ObjectProperty' flags_38_raw=0x8001000000294 offset_44_candidate=8 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77DB386F0 name='CallFunc_BreakVector2D_X' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=16 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77DB38330 name='CallFunc_BreakVector2D_Y' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=24 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77DB38290 name='CallFunc_BreakVector2D_X' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=32 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77DB381F0 name='CallFunc_BreakVector2D_Y' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=40 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77DB38150 name='K2Node_MakeStruct_LinearColor' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=48 element_size_30_candidate=16
+  CHILD_FIELD ref=0x77DB380B0 name='K2Node_MakeStruct_LinearColor' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=64 element_size_30_candidate=16
+  CHILD_FIELD ref=0x77DB38010 name='K2Node_MakeStruct_LinearColor' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=80 element_size_30_candidate=16
+  CHILD_FIELD ref=0x77DB2F710 name='K2Node_MakeStruct_LinearColor' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=96 element_size_30_candidate=16
+  CHILD_FIELD ref=0x77DB2F530 name='CallFunc_BreakVector2D_X' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=112 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77DB2F7B0 name='CallFunc_BreakVector2D_Y' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=120 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77DB2F490 name='CallFunc_BreakVector2D_X' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=128 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77DB2F670 name='CallFunc_BreakVector2D_Y' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=136 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77DB2F8F0 name='K2Node_MakeStruct_LinearColor' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=144 element_size_30_candidate=16
+  CHILD_FIELD ref=0x77DB2F850 name='K2Node_MakeStruct_LinearColor' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=160 element_size_30_candidate=16
+  CHILD_FIELD ref=0x77DB2FF30 name='CallFunc_Conv_BoolToInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=176 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77DB2FE90 name='CallFunc_BreakVector2D_X' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=184 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77DB2FDF0 name='CallFunc_BreakVector2D_Y' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=192 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77DB2FD50 name='CallFunc_Conv_IntToDouble_ReturnValue' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=200 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77DB2FCB0 name='CallFunc_BreakVector2D_X' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=208 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77DB2FC10 name='CallFunc_BreakVector2D_Y' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=216 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77DB2FB70 name='K2Node_MakeStruct_LinearColor' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=224 element_size_30_candidate=16
+  CHILD_FIELD ref=0x77DB2FAD0 name='CallFunc_BreakVector2D_X' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=240 element_size_30_candidate=8
+UFUNCTION_FIELD_SAMPLE name='ExecuteUbergraph_ABP_BusDoor' class='Function' address=0x76DE21110 fields=101 max_end_candidate=1176 max_offset_candidate=1168 flag_candidates=8
+  CHILD_FIELD ref=0x77D937170 name='EntryPoint' class='IntProperty' flags_38_raw=0x8001040000294 offset_44_candidate=0 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77D937210 name='CallFunc_GetOwningActor_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000000200 offset_44_candidate=8 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77D9372B0 name='CallFunc_IsValid_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=16 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77D937350 name='K2Node_DynamicCast_AsBP_Tram_Base' class='ObjectProperty' flags_38_raw=0x8001000000200 offset_44_candidate=24 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77D9373F0 name='K2Node_DynamicCast_bSuccess' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=32 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77D937490 name='CallFunc_GetRuntimeFloatCurveValue_ReturnValue' class='FloatProperty' flags_38_raw=0x8001040000200 offset_44_candidate=36 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77D937530 name='CallFunc_Multiply_DoubleDouble_ReturnValue' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=40 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77D9375D0 name='CallFunc_MakeRotator_ReturnValue' class='StructProperty' flags_38_raw=0x1040000200 offset_44_candidate=48 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77D937670 name='CallFunc_MakeRotator_ReturnValue' class='StructProperty' flags_38_raw=0x1040000200 offset_44_candidate=72 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77D937710 name='CallFunc_MakeRotator_ReturnValue' class='StructProperty' flags_38_raw=0x1040000200 offset_44_candidate=96 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77D9377B0 name='CallFunc_MakeRotator_ReturnValue' class='StructProperty' flags_38_raw=0x1040000200 offset_44_candidate=120 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77D937850 name='CallFunc_GetRuntimeFloatCurveValue_ReturnValue' class='FloatProperty' flags_38_raw=0x8001040000200 offset_44_candidate=144 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77D9378F0 name='CallFunc_MakeRotator_ReturnValue' class='StructProperty' flags_38_raw=0x1040000200 offset_44_candidate=152 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77D937990 name='CallFunc_Subtract_DoubleDouble_ReturnValue' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=176 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77D937A30 name='CallFunc_GetRuntimeFloatCurveValue_ReturnValue' class='FloatProperty' flags_38_raw=0x8001040000200 offset_44_candidate=184 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77D937AD0 name='CallFunc_GetRuntimeFloatCurveValue_ReturnValue' class='FloatProperty' flags_38_raw=0x8001040000200 offset_44_candidate=188 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77D937B70 name='CallFunc_MakeVector_ReturnValue' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=192 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77D937C10 name='CallFunc_Subtract_DoubleDouble_ReturnValue' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=216 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77D937CB0 name='CallFunc_MakeVector_ReturnValue' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=224 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77D937D50 name='CallFunc_GetRuntimeFloatCurveValue_ReturnValue' class='FloatProperty' flags_38_raw=0x8001040000200 offset_44_candidate=248 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77D937DF0 name='CallFunc_MakeVector_ReturnValue' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=256 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77D937E90 name='CallFunc_GetRuntimeFloatCurveValue_ReturnValue' class='FloatProperty' flags_38_raw=0x8001040000200 offset_44_candidate=280 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77D937F30 name='CallFunc_Multiply_DoubleDouble_ReturnValue' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=288 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77D935690 name='CallFunc_MakeRotator_ReturnValue' class='StructProperty' flags_38_raw=0x1040000200 offset_44_candidate=296 element_size_30_candidate=24
+UFUNCTION_FIELD_SAMPLE name='SetPaintingData' class='Function' address=0x775C89610 fields=93 max_end_candidate=2296 max_offset_candidate=2288 flag_candidates=14
+  CHILD_FIELD ref=0x775C91190 name='Struct_ParentBlueprintPreset_PaintingData' class='StructProperty' flags_38_raw=0x8000008000196 offset_44_candidate=0 element_size_30_candidate=384
+  CHILD_FIELD ref=0x775C91230 name='EditorHelper' class='ObjectProperty' flags_38_raw=0x8001000000A05 offset_44_candidate=384 element_size_30_candidate=8
+  CHILD_FIELD ref=0x775C912D0 name='PaintingComponent' class='ObjectProperty' flags_38_raw=0x8001000080205 offset_44_candidate=392 element_size_30_candidate=8
+  CHILD_FIELD ref=0x775C91370 name='FrameComponent' class='ObjectProperty' flags_38_raw=0x8001000080205 offset_44_candidate=400 element_size_30_candidate=8
+  CHILD_FIELD ref=0x775C91410 name='CallFunc_BreakTransform_Location' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=408 element_size_30_candidate=24
+  CHILD_FIELD ref=0x775C914B0 name='CallFunc_BreakTransform_Rotation' class='StructProperty' flags_38_raw=0x1040000200 offset_44_candidate=432 element_size_30_candidate=24
+  CHILD_FIELD ref=0x775C91550 name='CallFunc_BreakTransform_Scale' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=456 element_size_30_candidate=24
+  CHILD_FIELD ref=0x775C915F0 name='CallFunc_BreakTransform_Location' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=480 element_size_30_candidate=24
+  CHILD_FIELD ref=0x775C91690 name='CallFunc_BreakTransform_Rotation' class='StructProperty' flags_38_raw=0x1040000200 offset_44_candidate=504 element_size_30_candidate=24
+  CHILD_FIELD ref=0x775C91730 name='CallFunc_BreakTransform_Scale' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=528 element_size_30_candidate=24
+  CHILD_FIELD ref=0x775C917D0 name='CallFunc_NegateRotator_ReturnValue' class='StructProperty' flags_38_raw=0x1040000200 offset_44_candidate=552 element_size_30_candidate=24
+  CHILD_FIELD ref=0x775C91870 name='CallFunc_GreaterGreater_VectorRotator_ReturnValue' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=576 element_size_30_candidate=24
+  CHILD_FIELD ref=0x775C91910 name='CallFunc_GreaterGreater_VectorRotator_ReturnValue' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=600 element_size_30_candidate=24
+  CHILD_FIELD ref=0x775C919B0 name='CallFunc_NegateRotator_ReturnValue' class='StructProperty' flags_38_raw=0x1040000200 offset_44_candidate=624 element_size_30_candidate=24
+  CHILD_FIELD ref=0x775C91A50 name='CallFunc_IsValidSoftObjectReference_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=648 element_size_30_candidate=1
+  CHILD_FIELD ref=0x775C91AF0 name='CallFunc_LoadAsset_Blocking_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000000200 offset_44_candidate=656 element_size_30_candidate=8
+  CHILD_FIELD ref=0x775C91B90 name='K2Node_DynamicCast_AsMaterial_Interface' class='ObjectProperty' flags_38_raw=0x8001000000200 offset_44_candidate=664 element_size_30_candidate=8
+  CHILD_FIELD ref=0x775C91C30 name='K2Node_DynamicCast_bSuccess' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=672 element_size_30_candidate=1
+  CHILD_FIELD ref=0x775C91CD0 name='CallFunc_LoadAsset_Blocking_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000000200 offset_44_candidate=680 element_size_30_candidate=8
+  CHILD_FIELD ref=0x775C91D70 name='CallFunc_IsValidSoftObjectReference_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=688 element_size_30_candidate=1
+  CHILD_FIELD ref=0x775C91E10 name='K2Node_DynamicCast_AsStatic_Mesh' class='ObjectProperty' flags_38_raw=0x8001000000200 offset_44_candidate=696 element_size_30_candidate=8
+  CHILD_FIELD ref=0x775C91EB0 name='K2Node_DynamicCast_bSuccess' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=704 element_size_30_candidate=1
+  CHILD_FIELD ref=0x775C91F50 name='CallFunc_Multiply_Vector2DVector2D_ReturnValue' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=712 element_size_30_candidate=16
+  CHILD_FIELD ref=0x775C91FF0 name='CallFunc_BreakVector2D_X' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=728 element_size_30_candidate=8
+UFUNCTION_FIELD_SAMPLE name='StartWingRotation' class='Function' address=0x75A8E2910 fields=92 max_end_candidate=1820 max_offset_candidate=1816 flag_candidates=8
+  CHILD_FIELD ref=0x772F10E70 name='local_currentLongWingShu' class='ObjectProperty' flags_38_raw=0x8001000080205 offset_44_candidate=0 element_size_30_candidate=8
+  CHILD_FIELD ref=0x772F10F10 name='local_currentShortWingShu' class='ObjectProperty' flags_38_raw=0x8001000080205 offset_44_candidate=8 element_size_30_candidate=8
+  CHILD_FIELD ref=0x772F10FB0 name='local_currentLongWingHeng' class='ObjectProperty' flags_38_raw=0x8001000080205 offset_44_candidate=16 element_size_30_candidate=8
+  CHILD_FIELD ref=0x772F11050 name='local_currentShortWingHeng' class='ObjectProperty' flags_38_raw=0x8001000080205 offset_44_candidate=24 element_size_30_candidate=8
+  CHILD_FIELD ref=0x772F110F0 name='Temp_int_Loop_Counter_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=32 element_size_30_candidate=4
+  CHILD_FIELD ref=0x772F11190 name='Temp_int_Loop_Counter_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=36 element_size_30_candidate=4
+  CHILD_FIELD ref=0x772F11230 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=40 element_size_30_candidate=4
+  CHILD_FIELD ref=0x772F112D0 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=44 element_size_30_candidate=4
+  CHILD_FIELD ref=0x772F11370 name='Temp_int_Array_Index_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=48 element_size_30_candidate=4
+  CHILD_FIELD ref=0x772F11410 name='Temp_int_Loop_Counter_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=52 element_size_30_candidate=4
+  CHILD_FIELD ref=0x772F114B0 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=56 element_size_30_candidate=4
+  CHILD_FIELD ref=0x772F11550 name='Temp_int_Array_Index_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=60 element_size_30_candidate=4
+  CHILD_FIELD ref=0x772F115F0 name='Temp_int_Array_Index_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=64 element_size_30_candidate=4
+  CHILD_FIELD ref=0x772F11690 name='Temp_int_Loop_Counter_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=68 element_size_30_candidate=4
+  CHILD_FIELD ref=0x772F11730 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=72 element_size_30_candidate=4
+  CHILD_FIELD ref=0x772F117D0 name='Temp_int_Array_Index_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=76 element_size_30_candidate=4
+  CHILD_FIELD ref=0x772F11870 name='CallFunc_K2_GetComponentRotation_ReturnValue' class='StructProperty' flags_38_raw=0x1040000200 offset_44_candidate=80 element_size_30_candidate=24
+  CHILD_FIELD ref=0x772F11910 name='CallFunc_GetDisplayName_ReturnValue' class='StrProperty' flags_38_raw=0x8000000000200 offset_44_candidate=104 element_size_30_candidate=16
+  CHILD_FIELD ref=0x772F119B0 name='CallFunc_Contains_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=120 element_size_30_candidate=1
+  CHILD_FIELD ref=0x772F11A50 name='CallFunc_SelectFloat_ReturnValue' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=128 element_size_30_candidate=8
+  CHILD_FIELD ref=0x772F11AF0 name='CallFunc_BreakRotator_Roll' class='FloatProperty' flags_38_raw=0x8001040000200 offset_44_candidate=136 element_size_30_candidate=4
+  CHILD_FIELD ref=0x772F11B90 name='CallFunc_BreakRotator_Pitch' class='FloatProperty' flags_38_raw=0x8001040000200 offset_44_candidate=140 element_size_30_candidate=4
+  CHILD_FIELD ref=0x772F11C30 name='CallFunc_BreakRotator_Yaw' class='FloatProperty' flags_38_raw=0x8001040000200 offset_44_candidate=144 element_size_30_candidate=4
+  CHILD_FIELD ref=0x772F11CD0 name='CallFunc_Add_DoubleDouble_ReturnValue' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=152 element_size_30_candidate=8
+UFUNCTION_FIELD_SAMPLE name='SetWidgetAlignment' class='Function' address=0x76E8C9A10 fields=87 max_end_candidate=369 max_offset_candidate=368 flag_candidates=10
+  CHILD_FIELD ref=0x76B6DAA90 name='Widget' class='ObjectProperty' flags_38_raw=0x8001000080294 offset_44_candidate=0 element_size_30_candidate=8
+  CHILD_FIELD ref=0x76B6DA9F0 name='VerticalAlignment' class='ByteProperty' flags_38_raw=0x8001040000294 offset_44_candidate=8 element_size_30_candidate=1
+  CHILD_FIELD ref=0x76B6DA950 name='HorizontalAlignment' class='ByteProperty' flags_38_raw=0x8001040000294 offset_44_candidate=9 element_size_30_candidate=1
+  CHILD_FIELD ref=0x76B6DA8B0 name='SizeRule' class='ByteProperty' flags_38_raw=0x8001040000294 offset_44_candidate=10 element_size_30_candidate=1
+  CHILD_FIELD ref=0x76B6DA270 name='__WorldContext' class='ObjectProperty' flags_38_raw=0x8001000000294 offset_44_candidate=16 element_size_30_candidate=8
+  CHILD_FIELD ref=0x76B6DA810 name='Succeed' class='BoolProperty' flags_38_raw=0x8001040000380 offset_44_candidate=24 element_size_30_candidate=1
+  CHILD_FIELD ref=0x76B6DA770 name='Index' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=28 element_size_30_candidate=4
+  CHILD_FIELD ref=0x76B6DA6D0 name='Temp_int_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=32 element_size_30_candidate=4
+  CHILD_FIELD ref=0x76B6DA450 name='CallFunc_SlotAsGridSlot_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000080200 offset_44_candidate=40 element_size_30_candidate=8
+  CHILD_FIELD ref=0x76B6DA3B0 name='CallFunc_IsValid_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=48 element_size_30_candidate=1
+  CHILD_FIELD ref=0x76B6DA310 name='CallFunc_SlotAsUniformGridSlot_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000080200 offset_44_candidate=56 element_size_30_candidate=8
+  CHILD_FIELD ref=0x76B6DA1D0 name='CallFunc_SlotAsScaleBoxSlot_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000080200 offset_44_candidate=64 element_size_30_candidate=8
+  CHILD_FIELD ref=0x76B6DA130 name='CallFunc_IsValid_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=72 element_size_30_candidate=1
+  CHILD_FIELD ref=0x76B6DA090 name='CallFunc_IsValid_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=73 element_size_30_candidate=1
+  CHILD_FIELD ref=0x76B6D9FF0 name='CallFunc_SlotAsHorizontalBoxSlot_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000080200 offset_44_candidate=80 element_size_30_candidate=8
+  CHILD_FIELD ref=0x76B6D9F50 name='CallFunc_SlotAsWidgetSwitcherSlot_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000080200 offset_44_candidate=88 element_size_30_candidate=8
+  CHILD_FIELD ref=0x76B6D9EB0 name='CallFunc_IsValid_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=96 element_size_30_candidate=1
+  CHILD_FIELD ref=0x76B6D9E10 name='CallFunc_IsValid_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=97 element_size_30_candidate=1
+  CHILD_FIELD ref=0x76B6D9D70 name='CallFunc_SlotAsCanvasSlot_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000080200 offset_44_candidate=104 element_size_30_candidate=8
+  CHILD_FIELD ref=0x76B6DA630 name='CallFunc_SlotAsScrollBoxSlot_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000080200 offset_44_candidate=112 element_size_30_candidate=8
+  CHILD_FIELD ref=0x76B6DA590 name='CallFunc_IsValid_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=120 element_size_30_candidate=1
+  CHILD_FIELD ref=0x76B6DA4F0 name='CallFunc_IsValid_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=121 element_size_30_candidate=1
+  CHILD_FIELD ref=0x76B6D8A10 name='CallFunc_SlotAsOverlaySlot_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000080200 offset_44_candidate=128 element_size_30_candidate=8
+  CHILD_FIELD ref=0x76B6D8970 name='CallFunc_SlotAsVerticalBoxSlot_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000080200 offset_44_candidate=136 element_size_30_candidate=8
+UFUNCTION_FIELD_SAMPLE name='Test Point for Occlusion' class='Function' address=0x78734DA10 fields=82 max_end_candidate=1676 max_offset_candidate=1672 flag_candidates=12
+  CHILD_FIELD ref=0x77E355370 name='Actors to Ignore' class='ArrayProperty' flags_38_raw=0x8000194 offset_44_candidate=0 element_size_30_candidate=16
+  CHILD_FIELD ref=0x77E355230 name='Test Location' class='StructProperty' flags_38_raw=0x8001040000294 offset_44_candidate=16 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77E355190 name='Occlusion Profile' class='ArrayProperty' flags_38_raw=0x180 offset_44_candidate=40 element_size_30_candidate=16
+  CHILD_FIELD ref=0x77E354470 name='Overall Occlusion' class='DoubleProperty' flags_38_raw=0x8001040000380 offset_44_candidate=56 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E354330 name='Total Occlusion' class='DoubleProperty' flags_38_raw=0x8001040000205 offset_44_candidate=64 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E3543D0 name='New Occlusion Profile' class='ArrayProperty' flags_38_raw=0x5 offset_44_candidate=72 element_size_30_candidate=16
+  CHILD_FIELD ref=0x77E354150 name='Total Hits' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=88 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E3541F0 name='Directional Hits' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=92 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E354010 name='Temp_int_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=96 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E3540B0 name='CallFunc_Multiply_IntFloat_ReturnValue' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=104 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E354830 name='CallFunc_Add_DoubleDouble_ReturnValue' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=112 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E354790 name='CallFunc_LessEqual_IntInt_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=120 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77E3546F0 name='CallFunc_MakeVector_ReturnValue' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=128 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77E354650 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=152 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E3545B0 name='Temp_real_Variable' class='DoubleProperty' flags_38_raw=0x8001040000202 offset_44_candidate=160 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E34D9B0 name='Temp_int_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=168 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E34E630 name='CallFunc_Multiply_IntFloat_ReturnValue' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=176 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77E34E590 name='CallFunc_LessEqual_IntInt_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=184 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77E34FDF0 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=188 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E34FD50 name='Temp_int_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=192 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E34FF30 name='Temp_int_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=196 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E34FE90 name='CallFunc_LessEqual_IntInt_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=200 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77E34FCB0 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=204 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77E34FB70 name='Temp_int_Loop_Counter_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=208 element_size_30_candidate=4
+UFUNCTION_FIELD_SAMPLE name='SetWidgetPadding' class='Function' address=0x76E8C9910 fields=81 max_end_candidate=366 max_offset_candidate=365 flag_candidates=10
+  CHILD_FIELD ref=0x773216810 name='Widget' class='ObjectProperty' flags_38_raw=0x8001000080294 offset_44_candidate=0 element_size_30_candidate=8
+  CHILD_FIELD ref=0x773216770 name='Padding' class='StructProperty' flags_38_raw=0x1040000294 offset_44_candidate=8 element_size_30_candidate=16
+  CHILD_FIELD ref=0x7732166D0 name='__WorldContext' class='ObjectProperty' flags_38_raw=0x8001000000294 offset_44_candidate=24 element_size_30_candidate=8
+  CHILD_FIELD ref=0x773216F90 name='Succeed' class='BoolProperty' flags_38_raw=0x8001040000380 offset_44_candidate=32 element_size_30_candidate=1
+  CHILD_FIELD ref=0x773216EF0 name='Index' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=36 element_size_30_candidate=4
+  CHILD_FIELD ref=0x773216E50 name='Temp_bool_Variable' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=40 element_size_30_candidate=1
+  CHILD_FIELD ref=0x773215370 name='CallFunc_SlotAsGridSlot_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000080200 offset_44_candidate=48 element_size_30_candidate=8
+  CHILD_FIELD ref=0x7732152D0 name='CallFunc_SlotAsUniformGridSlot_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000080200 offset_44_candidate=56 element_size_30_candidate=8
+  CHILD_FIELD ref=0x773215230 name='CallFunc_IsValid_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=64 element_size_30_candidate=1
+  CHILD_FIELD ref=0x7732150F0 name='CallFunc_IsValid_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=65 element_size_30_candidate=1
+  CHILD_FIELD ref=0x773215050 name='CallFunc_SlotAsScaleBoxSlot_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000080200 offset_44_candidate=72 element_size_30_candidate=8
+  CHILD_FIELD ref=0x773214FB0 name='CallFunc_SlotAsHorizontalBoxSlot_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000080200 offset_44_candidate=80 element_size_30_candidate=8
+  CHILD_FIELD ref=0x773214F10 name='CallFunc_IsValid_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=88 element_size_30_candidate=1
+  CHILD_FIELD ref=0x773214E70 name='CallFunc_IsValid_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=89 element_size_30_candidate=1
+  CHILD_FIELD ref=0x773214DD0 name='CallFunc_SlotAsWidgetSwitcherSlot_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000080200 offset_44_candidate=96 element_size_30_candidate=8
+  CHILD_FIELD ref=0x773214D30 name='CallFunc_SlotAsCanvasSlot_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000080200 offset_44_candidate=104 element_size_30_candidate=8
+  CHILD_FIELD ref=0x773214C90 name='CallFunc_IsValid_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=112 element_size_30_candidate=1
+  CHILD_FIELD ref=0x773214BF0 name='CallFunc_IsValid_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=113 element_size_30_candidate=1
+  CHILD_FIELD ref=0x773214B50 name='CallFunc_SlotAsScrollBoxSlot_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000080200 offset_44_candidate=120 element_size_30_candidate=8
+  CHILD_FIELD ref=0x773214AB0 name='CallFunc_SlotAsOverlaySlot_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000080200 offset_44_candidate=128 element_size_30_candidate=8
+  CHILD_FIELD ref=0x773214A10 name='CallFunc_IsValid_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=136 element_size_30_candidate=1
+  CHILD_FIELD ref=0x773214970 name='CallFunc_IsValid_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=137 element_size_30_candidate=1
+  CHILD_FIELD ref=0x7732148D0 name='CallFunc_SlotAsVerticalBoxSlot_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000080200 offset_44_candidate=144 element_size_30_candidate=8
+  CHILD_FIELD ref=0x773215690 name='CallFunc_SlotAsSizeBoxSlot_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000080200 offset_44_candidate=152 element_size_30_candidate=8
+UFUNCTION_FIELD_SAMPLE name='OnHitPerformance' class='Function' address=0x75A8E6A10 fields=79 max_end_candidate=1524 max_offset_candidate=1520 flag_candidates=11
+  CHILD_FIELD ref=0x772F1A450 name='HitComponent' class='ObjectProperty' flags_38_raw=0x8001000080294 offset_44_candidate=0 element_size_30_candidate=8
+  CHILD_FIELD ref=0x772F1A4F0 name='OtherActor' class='ObjectProperty' flags_38_raw=0x8001000000294 offset_44_candidate=8 element_size_30_candidate=8
+  CHILD_FIELD ref=0x772F1A590 name='Impulse' class='StructProperty' flags_38_raw=0x8001040000294 offset_44_candidate=16 element_size_30_candidate=24
+  CHILD_FIELD ref=0x772F1A630 name='HitResult' class='StructProperty' flags_38_raw=0x9040000094 offset_44_candidate=40 element_size_30_candidate=264
+  CHILD_FIELD ref=0x772F1A6D0 name='DoHit' class='BoolProperty' flags_38_raw=0x8001040000380 offset_44_candidate=304 element_size_30_candidate=1
+  CHILD_FIELD ref=0x772F1A770 name='AudioId' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=308 element_size_30_candidate=4
+  CHILD_FIELD ref=0x772F1A810 name='ImpulseStrenth' class='DoubleProperty' flags_38_raw=0x8001040000205 offset_44_candidate=312 element_size_30_candidate=8
+  CHILD_FIELD ref=0x772F1A8B0 name='RandomHitPosition' class='StructProperty' flags_38_raw=0x8001040000205 offset_44_candidate=320 element_size_30_candidate=24
+  CHILD_FIELD ref=0x772F1A950 name='CallFunc_RandomFloatInRange_ReturnValue' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=344 element_size_30_candidate=8
+  CHILD_FIELD ref=0x772F1A9F0 name='CallFunc_BreakHitResult_bBlockingHit' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=352 element_size_30_candidate=1
+  CHILD_FIELD ref=0x772F1AA90 name='CallFunc_BreakHitResult_bInitialOverlap' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=353 element_size_30_candidate=1
+  CHILD_FIELD ref=0x772F1AB30 name='CallFunc_BreakHitResult_Time' class='FloatProperty' flags_38_raw=0x8001040000200 offset_44_candidate=356 element_size_30_candidate=4
+  CHILD_FIELD ref=0x772F1ABD0 name='CallFunc_BreakHitResult_Distance' class='FloatProperty' flags_38_raw=0x8001040000200 offset_44_candidate=360 element_size_30_candidate=4
+  CHILD_FIELD ref=0x772F1AC70 name='CallFunc_BreakHitResult_Location' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=368 element_size_30_candidate=24
+  CHILD_FIELD ref=0x772F1AD10 name='CallFunc_BreakHitResult_ImpactPoint' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=392 element_size_30_candidate=24
+  CHILD_FIELD ref=0x772F1ADB0 name='CallFunc_BreakHitResult_Normal' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=416 element_size_30_candidate=24
+  CHILD_FIELD ref=0x772F1AE50 name='CallFunc_BreakHitResult_ImpactNormal' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=440 element_size_30_candidate=24
+  CHILD_FIELD ref=0x772F1AEF0 name='CallFunc_BreakHitResult_PhysMat' class='ObjectProperty' flags_38_raw=0x8001000000200 offset_44_candidate=464 element_size_30_candidate=8
+  CHILD_FIELD ref=0x772F1AF90 name='CallFunc_BreakHitResult_HitActor' class='ObjectProperty' flags_38_raw=0x8001000000200 offset_44_candidate=472 element_size_30_candidate=8
+  CHILD_FIELD ref=0x772F1B030 name='CallFunc_BreakHitResult_HitComponent' class='ObjectProperty' flags_38_raw=0x8001000080200 offset_44_candidate=480 element_size_30_candidate=8
+  CHILD_FIELD ref=0x772F1B0D0 name='CallFunc_BreakHitResult_HitBoneName' class='NameProperty' flags_38_raw=0x8001040000200 offset_44_candidate=488 element_size_30_candidate=8
+  CHILD_FIELD ref=0x772F1B170 name='CallFunc_BreakHitResult_BoneName' class='NameProperty' flags_38_raw=0x8001040000200 offset_44_candidate=496 element_size_30_candidate=8
+  CHILD_FIELD ref=0x772F1B210 name='CallFunc_BreakHitResult_HitItem' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=504 element_size_30_candidate=4
+  CHILD_FIELD ref=0x772F1B2B0 name='CallFunc_BreakHitResult_ElementIndex' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=508 element_size_30_candidate=4
+UFUNCTION_FIELD_SAMPLE name='ExecuteUbergraph_BP_Weather' class='Function' address=0x7864CC510 fields=78 max_end_candidate=1008 max_offset_candidate=1004 flag_candidates=9
+  CHILD_FIELD ref=0x77C8E4AB0 name='EntryPoint' class='IntProperty' flags_38_raw=0x8001040000294 offset_44_candidate=0 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77C8E4A10 name='K2Node_CreateDelegate_OutputDelegate' class='DelegateProperty' flags_38_raw=0x8001000000200 offset_44_candidate=4 element_size_30_candidate=16
+  CHILD_FIELD ref=0x77C8E4970 name='K2Node_CreateDelegate_OutputDelegate' class='DelegateProperty' flags_38_raw=0x8001000000200 offset_44_candidate=20 element_size_30_candidate=16
+  CHILD_FIELD ref=0x77C8E48D0 name='K2Node_CustomEvent_Angle' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=40 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77C8E4830 name='CallFunc_Divide_DoubleDouble_ReturnValue' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=48 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77C8E4790 name='Temp_real_Variable' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=56 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77C8E46F0 name='Temp_bool_Variable' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=64 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77C8E4650 name='CallFunc_Lightning_Distance_Range_Range' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=72 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77C8E43D0 name='CallFunc_IsDedicatedServer_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=80 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77C8E4330 name='CallFunc_FClamp_ReturnValue' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=88 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77C8E4290 name='CallFunc_Not_PreBool_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=96 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77C8E41F0 name='K2Node_CustomEvent_Angle' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=104 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77C8E4150 name='Temp_real_Variable' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=112 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77C8E40B0 name='Temp_bool_Variable' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=120 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77C8E4010 name='CallFunc_Lightning_Flash_Location_Loc' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=128 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77C8E6D10 name='CallFunc_Lightning_Flash_Location_distance' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=152 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77C8E6C70 name='K2Node_CustomEvent_Angle' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=160 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77C8E6BD0 name='K2Node_CustomEvent_Use_Custom_Lightning_Location' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=168 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77D3A7990 name='K2Node_CustomEvent_Custom_Lightning_Location' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=176 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77D3A7C10 name='K2Node_CustomEvent_Custom_Target_Location' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=200 element_size_30_candidate=24
+  CHILD_FIELD ref=0x77D3A7CB0 name='K2Node_Event_DeltaSeconds' class='FloatProperty' flags_38_raw=0x8001040000200 offset_44_candidate=224 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77D3A7A30 name='CallFunc_GetPlayerCameraManager_ReturnValue' class='ObjectProperty' flags_38_raw=0x8001000000200 offset_44_candidate=232 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77D3A7F30 name='CallFunc_IsValid_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=240 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77D3A7E90 name='CallFunc_Lightning_Bolt_Target_Offset_Out' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=248 element_size_30_candidate=24
+UFUNCTION_FIELD_SAMPLE name='SetPrefab' class='Function' address=0x77721BA10 fields=73 max_end_candidate=540 max_offset_candidate=536 flag_candidates=12
+  CHILD_FIELD ref=0x777229E10 name='Prefab' class='ArrayProperty' flags_38_raw=0x8000194 offset_44_candidate=0 element_size_30_candidate=16
+  CHILD_FIELD ref=0x777229F50 name='LightComponent' class='ObjectProperty' flags_38_raw=0x8001000080380 offset_44_candidate=16 element_size_30_candidate=8
+  CHILD_FIELD ref=0x777229FF0 name='SpotLightValid' class='BoolProperty' flags_38_raw=0x8001040000205 offset_44_candidate=24 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77722A090 name='SpotLight' class='ObjectProperty' flags_38_raw=0x8001000080205 offset_44_candidate=32 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77722A130 name='Light' class='ObjectProperty' flags_38_raw=0x8001000080205 offset_44_candidate=40 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77722A1D0 name='Temp_bool_True_if_break_was_hit_Variable' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=48 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77722A270 name='CallFunc_Not_PreBool_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=49 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77722A310 name='Temp_int_Loop_Counter_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=52 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77722A3B0 name='CallFunc_Add_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=56 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77722A450 name='Temp_bool_True_if_break_was_hit_Variable' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=60 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77722A4F0 name='Temp_int_Array_Index_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=64 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77722A590 name='CallFunc_Not_PreBool_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=68 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77722A630 name='Temp_int_Array_Index_Variable' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=72 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77722A6D0 name='CallFunc_IsEditor_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=76 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77722A770 name='CallFunc_EqualEqual_DoubleDouble_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=77 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77722A810 name='CallFunc_Greater_DoubleDouble_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=78 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77722A8B0 name='CallFunc_BooleanAND_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=79 element_size_30_candidate=1
+  CHILD_FIELD ref=0x77722A950 name='CallFunc_Round_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=80 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77722A9F0 name='CallFunc_Conv_IntToDouble_ReturnValue' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=88 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77722AA90 name='CallFunc_Round_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=96 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77722AB30 name='CallFunc_Conv_IntToDouble_ReturnValue' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=104 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77722ABD0 name='CallFunc_Round_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=112 element_size_30_candidate=4
+  CHILD_FIELD ref=0x77722AC70 name='CallFunc_Conv_IntToDouble_ReturnValue' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=120 element_size_30_candidate=8
+  CHILD_FIELD ref=0x77722AD10 name='CallFunc_Round_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=128 element_size_30_candidate=4
+UFUNCTION_FIELD_SAMPLE name='QuickSortString' class='Function' address=0x76E8CA310 fields=69 max_end_candidate=584 max_offset_candidate=580 flag_candidates=10
+  CHILD_FIELD ref=0x76E81FAD0 name='IndexAndDataPairs' class='ArrayProperty' flags_38_raw=0x8000194 offset_44_candidate=0 element_size_30_candidate=16
+  CHILD_FIELD ref=0x76E81F490 name='Descending' class='BoolProperty' flags_38_raw=0x8001040000294 offset_44_candidate=16 element_size_30_candidate=1
+  CHILD_FIELD ref=0x76E81F990 name='__WorldContext' class='ObjectProperty' flags_38_raw=0x8001000000294 offset_44_candidate=24 element_size_30_candidate=8
+  CHILD_FIELD ref=0x76E81ED10 name='OutPairs' class='ArrayProperty' flags_38_raw=0x180 offset_44_candidate=32 element_size_30_candidate=16
+  CHILD_FIELD ref=0x76E81CAB0 name='RightHigh' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=48 element_size_30_candidate=4
+  CHILD_FIELD ref=0x76E81CB50 name='RightLow' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=52 element_size_30_candidate=4
+  CHILD_FIELD ref=0x76E81EDB0 name='LeftHigh' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=56 element_size_30_candidate=4
+  CHILD_FIELD ref=0x76E81CD30 name='LeftLow' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=60 element_size_30_candidate=4
+  CHILD_FIELD ref=0x76E81CC90 name='Temp' class='StructProperty' flags_38_raw=0x8000000000205 offset_44_candidate=64 element_size_30_candidate=24
+  CHILD_FIELD ref=0x76EFEDA50 name='Pivot' class='StrProperty' flags_38_raw=0x8000000000205 offset_44_candidate=88 element_size_30_candidate=16
+  CHILD_FIELD ref=0x76EFEDC30 name='J' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=104 element_size_30_candidate=4
+  CHILD_FIELD ref=0x76EFEDCD0 name='I' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=108 element_size_30_candidate=4
+  CHILD_FIELD ref=0x76EFED910 name='P' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=112 element_size_30_candidate=4
+  CHILD_FIELD ref=0x76EFED870 name='High' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=116 element_size_30_candidate=4
+  CHILD_FIELD ref=0x76EFED690 name='Low' class='IntProperty' flags_38_raw=0x8001040000205 offset_44_candidate=120 element_size_30_candidate=4
+  CHILD_FIELD ref=0x76EFED5F0 name='Interval' class='StructProperty' flags_38_raw=0x8001040000205 offset_44_candidate=128 element_size_30_candidate=16
+  CHILD_FIELD ref=0x76EFED550 name='Stack' class='ArrayProperty' flags_38_raw=0x5 offset_44_candidate=144 element_size_30_candidate=16
+  CHILD_FIELD ref=0x76EF9F170 name='CallFunc_Array_Get_Item' class='StructProperty' flags_38_raw=0x8000000000200 offset_44_candidate=160 element_size_30_candidate=24
+  CHILD_FIELD ref=0x76EF9F0D0 name='CallFunc_CompareString_Result' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=184 element_size_30_candidate=4
+  CHILD_FIELD ref=0x76EF9E8B0 name='CallFunc_Array_Length_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=188 element_size_30_candidate=4
+  CHILD_FIELD ref=0x76EF9E810 name='CallFunc_EqualEqual_IntInt_ReturnValue' class='BoolProperty' flags_38_raw=0x8001040000200 offset_44_candidate=192 element_size_30_candidate=1
+  CHILD_FIELD ref=0x76EF9E770 name='CallFunc_Subtract_IntInt_ReturnValue' class='IntProperty' flags_38_raw=0x8001040000200 offset_44_candidate=196 element_size_30_candidate=4
+  CHILD_FIELD ref=0x76EF9E6D0 name='CallFunc_Conv_IntToDouble_ReturnValue' class='DoubleProperty' flags_38_raw=0x8001040000200 offset_44_candidate=200 element_size_30_candidate=8
+  CHILD_FIELD ref=0x76EF9E630 name='CallFunc_MakeVector2D_ReturnValue' class='StructProperty' flags_38_raw=0x8001040000200 offset_44_candidate=208 element_size_30_candidate=16
+
+OUTPUT
+UFUNCTION_SIDECAR_PATH=/tmp/SilverPalace_SDK_UFunction_Header_Survey_CP39_20261221_103305.jsonl.gz
+UFUNCTION_SIDECAR_BYTES=3129643
+UFUNCTION_SIDECAR_SHA256=bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987
+UFUNCTION_SIDECAR_GIT_BLOB=f0c7e3624f91a6c9765b9d6f9ce0908acbe33ce5
+UFUNCTION_SIDECAR_RECORDS=76199
+
+READ COUNTERS
+CORE_READ_REQUESTS=104427
+CORE_READ_SUCCESSES=104427
+CORE_READ_FAILURES=0
+CORE_BYTES_RETURNED=9411667
+
+SAFETY / SEMANTIC LIMITS
+CORE_SOURCE=existing ~/sp.multikey.core
+CORE_ACCESS=read-only mmap
+CORE_MODIFIED=NO
+NEW_CORE_CAPTURE=NO
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+GAME_MEMORY_WRITTEN=NO
+IDA_READ=NO
+IDA_CHANGED=NO
+CP32_SOURCE_MODIFIED=NO
+UFunctionMemberNamesPromoted=NO
+CPFBitNamesPromoted=NO
+FunctionFlagsValidated=NO
+ParmsSizeValidated=NO
+NumParmsValidated=NO
+ReturnValueOffsetValidated=NO
+NativeFuncClassificationValidated=NO
+FPropertyLayoutValidated=NO
+PROBE_STATUS=COMPLETE
