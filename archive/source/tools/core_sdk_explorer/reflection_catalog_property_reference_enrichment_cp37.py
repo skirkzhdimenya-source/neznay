@@ -316,9 +316,7 @@ def build_reference_model(types, fields, lineages):
         for offset in sorted(required):
             item = candidates[offset]
             pointer = address(item.get("pointer"), f"candidate pointer {address_text(field_ref)} +0x{offset:X}",
-                              allow_null=True) if item.get("pointer") is not None else None
-            if pointer is None:
-                fail(f"Candidate pointer lacks address at {address_text(field_ref)} +0x{offset:X}")
+                              allow_null=True)
             roles = item.get("roles")
             require(isinstance(roles, list), "Candidate pointer roles is not a list")
             raw_status = item.get("target_status")
@@ -327,7 +325,7 @@ def build_reference_model(types, fields, lineages):
             if offset in LINK_SLOTS:
                 require("FPROPERTY_LINK_CANDIDATE" in roles,
                         f"FProperty link role missing at {address_text(field_ref)} +0x{offset:X}")
-                if pointer == 0:
+                if pointer is None:
                     require(raw_status == "NULL", "Null property link has non-NULL status")
                     null_counts[("PROPERTY_LINK_CANDIDATE", offset)] += 1
                     continue
@@ -381,7 +379,7 @@ def build_reference_model(types, fields, lineages):
             if offset in REGISTRY_SLOTS.get(field_class, ()):
                 require("REGISTRY_TYPE_REFERENCE_CANDIDATE" in roles,
                         f"Registry role missing at {address_text(field_ref)} +0x{offset:X}")
-                if pointer == 0:
+                if pointer is None:
                     require(raw_status == "NULL", "Null registry reference has non-NULL status")
                     null_counts[("REGISTRY_TYPE_REFERENCE", field_class, offset)] += 1
                     continue
@@ -429,7 +427,7 @@ def build_reference_model(types, fields, lineages):
             if offset in NESTED_SLOTS.get(field_class, ()):
                 require("NESTED_FFIELD_REFERENCE_CANDIDATE" in roles,
                         f"Nested FField role missing at {address_text(field_ref)} +0x{offset:X}")
-                if pointer == 0:
+                if pointer is None:
                     require(raw_status == "NULL", "Null nested reference has non-NULL status")
                     null_counts[("NESTED_FFIELD_CHILD", field_class, offset)] += 1
                     continue
@@ -582,7 +580,7 @@ def create_database(path, types, fields, refs):
                 evidence_basis_json TEXT NOT NULL
             );
         """)
-        connection.execute("INSERT INTO sdk_manifest VALUES(1,?,?,?,?,?)", (
+        connection.execute("INSERT INTO sdk_manifest VALUES(1,?,?,?,?)", (
             SCHEMA_VERSION, EXPECTED_INPUT_SHA256, EXPECTED_INPUT_BYTES, len(refs)
         ))
         type_rows = []
@@ -681,10 +679,9 @@ def write_reference_jsonl(path, refs, null_counts, relation_counts):
     }
     with temporary.open("wb") as raw:
         with gzip.GzipFile(fileobj=raw, mode="wb", compresslevel=6, mtime=0) as zipped:
-            with io.TextIOWrapper(zipped, encoding="utf-8", newline="\n") as handle:
-                handle.write(json_text(manifest) + "\n")
-                for row in refs:
-                    handle.write(json_text(row) + "\n")
+            zipped.write((json_text(manifest) + "\n").encode("utf-8"))
+            for row in refs:
+                zipped.write((json_text(row) + "\n").encode("utf-8"))
     temporary.replace(path)
 
 
@@ -696,6 +693,8 @@ def check_database(path):
         require(integrity == "ok", f"SQLite integrity_check failed: {integrity}")
         manifest = connection.execute("SELECT schema_version,source_sdk_sha256,source_sdk_bytes,property_reference_count FROM sdk_manifest WHERE singleton=1").fetchone()
         require(manifest is not None and manifest[0] == SCHEMA_VERSION, "Database manifest missing or incompatible")
+        require(manifest[1] == EXPECTED_INPUT_SHA256 and manifest[2] == EXPECTED_INPUT_BYTES,
+                "Database source identity mismatch")
         counts = {
             "sdk_type": connection.execute("SELECT COUNT(*) FROM sdk_type").fetchone()[0],
             "sdk_field": connection.execute("SELECT COUNT(*) FROM sdk_field").fetchone()[0],
