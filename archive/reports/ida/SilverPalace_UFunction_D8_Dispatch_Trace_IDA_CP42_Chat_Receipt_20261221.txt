@@ -1,0 +1,532 @@
+SILVER PALACE UFUNCTION +0xD8 DOMINANT TARGET TRACE — CP42
+===========================================================
+Purpose: inspect the CP41 dominant +0xD8 target at IDA EA 0x1013EFAE8 and bounded static call/xref context.
+Static read-only inspection of the existing IDA database. No broad scan and no IDB mutation.
+CP41 population context: 3,784 rows (3,756 canonical + 28 aliases). Dispatch semantics remain unclassified.
+ACTUAL_IMAGEBASE=0x100000000
+INPUT_FILE=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+INPUT_FILE_BYTES=223521760
+INPUT_FILE_SHA256=978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b
+INPUT_FILE_UUID=149022EB5FDB350F8818F8AB7AE9DAA0
+IDA_CORE_IMAGE_IDENTITY=EXACT_SHA256_AND_UUID_MATCH
+IDA_IMAGEBASE_CHECK=PASS
+
+TARGET_EA=0x1013EFAE8
+TARGET_FUNCTION_START=0x1013EFAE8
+TARGET_FUNCTION_END=0x1013EFC04
+TARGET_FUNCTION_SIZE=0x11C
+TARGET_FUNCTION_NAME='sub_1013EFAE8'
+TARGET_SEGMENT='__text'
+CP41_POPULATION_CONTEXT=3784_ROWS_3756_CANONICAL_28_ALIASES
+
+FUNCTION label=dominant_plus_0xD8_target start=0x1013EFAE8 end=0x1013EFC04 size=0x11C name='sub_1013EFAE8' instructions=70
+  0x1013EFAE8: STP             X24, X23, [SP,#-0x10+var_30]!
+  0x1013EFAEC: STP             X22, X21, [SP,#0x30+var_20]
+  0x1013EFAF0: STP             X20, X19, [SP,#0x30+var_10]
+  0x1013EFAF4: STP             X29, X30, [SP,#0x30+var_s0]
+  0x1013EFAF8: ADD             X29, SP, #0x30
+  0x1013EFAFC: MOV             X19, X2
+  0x1013EFB00: MOV             X20, X1
+  0x1013EFB04: MOV             X22, X0
+  0x1013EFB08: LDR             X21, [X1,#0x10]
+  0x1013EFB0C: LDR             X8, [X0]
+  0x1013EFB10: LDR             X8, [X8,#0x278]
+  0x1013EFB14: MOV             X1, X21
+  0x1013EFB18: MOV             X2, #0
+  0x1013EFB1C: BLR             X8
+  0x1013EFB20: MOV             X23, X0
+  0x1013EFB24: TBZ             W0, #0, loc_1013EFB48
+  0x1013EFB28: LDR             X2, [X20,#0x28]
+  0x1013EFB2C: LDR             X3, [X20,#0x80]
+  0x1013EFB30: LDR             X8, [X22]
+  0x1013EFB34: LDR             X8, [X8,#0x280]
+  0x1013EFB38: MOV             X0, X22
+  0x1013EFB3C: MOV             X1, X21
+  0x1013EFB40: MOV             X4, #0
+  0x1013EFB44: BLR             X8
+  0x1013EFB48: TBNZ            W23, #1, loc_1013EFBE8
+  0x1013EFB4C: MOV             X0, X21
+  0x1013EFB50: BL              sub_10129CFCC
+  0x1013EFB54: CBZ             X0, loc_1013EFBD4
+  0x1013EFB58: MOV             X20, X0
+  0x1013EFB5C: LDR             W8, [X0,#0x2C]
+  0x1013EFB60: CMP             W8, #1
+  0x1013EFB64: B.LT            loc_1013EFBD4
+  0x1013EFB68: MOV             W21, #0
+  0x1013EFB6C: MOV             X22, #0x1000000200
+  0x1013EFB74: B               loc_1013EFB9C
+  0x1013EFB78: LDRSW           X1, [X20,#0x30]; size_t
+  0x1013EFB7C: MOV             X0, X19; void *
+  0x1013EFB80: BL              j__bzero
+  0x1013EFB84: ADD             W21, W21, #1
+  0x1013EFB88: LDP             W9, W8, [X20,#0x2C]
+  0x1013EFB8C: SXTW            X8, W8
+  0x1013EFB90: ADD             X19, X19, X8
+  0x1013EFB94: CMP             W21, W9
+  0x1013EFB98: B.GE            loc_1013EFBD4
+  0x1013EFB9C: LDR             X8, [X20,#0x38]
+  0x1013EFBA0: BICS            XZR, X22, X8
+  0x1013EFBA4: B.EQ            loc_1013EFB78
+  0x1013EFBA8: LDR             X8, [X20]
+  0x1013EFBAC: LDR             X8, [X8,#0x138]
+  0x1013EFBB0: MOV             X0, X20
+  0x1013EFBB4: MOV             X1, X19
+  0x1013EFBB8: BLR             X8
+  0x1013EFBBC: ADD             W21, W21, #1
+  0x1013EFBC0: LDP             W9, W8, [X20,#0x2C]
+  0x1013EFBC4: SXTW            X8, W8
+  0x1013EFBC8: ADD             X19, X19, X8
+  0x1013EFBCC: CMP             W21, W9
+  0x1013EFBD0: B.LT            loc_1013EFB9C
+  0x1013EFBD4: LDP             X29, X30, [SP,#0x30+var_s0]
+  0x1013EFBD8: LDP             X20, X19, [SP,#0x30+var_10]
+  0x1013EFBDC: LDP             X22, X21, [SP,#0x30+var_20]
+  0x1013EFBE0: LDP             X24, X23, [SP+0x30+var_30],#0x40
+  0x1013EFBE4: RET
+  0x1013EFBE8: MOV             X1, X20
+  0x1013EFBEC: MOV             X2, X19
+  0x1013EFBF0: LDP             X29, X30, [SP,#0x30+var_s0]
+  0x1013EFBF4: LDP             X20, X19, [SP,#0x30+var_10]
+  0x1013EFBF8: LDP             X22, X21, [SP,#0x30+var_20]
+  0x1013EFBFC: LDP             X24, X23, [SP+0x30+var_30],#0x40
+  0x1013EFC00: B               sub_1013EFC04
+DECOMPILER_STATUS=OK label=dominant_plus_0xD8_target chars=1222
+PSEUDOCODE_BEGIN
+void __fastcall sub_1013EFAE8(__int64 a1, _QWORD *a2, char *a3)
+{
+  __int64 v6; // x21
+  __int64 v7; // x0
+  char v8; // w23
+  __int64 v9; // x0
+  __int64 v10; // x20
+  int v11; // w21
+
+  v6 = a2[2];
+  v7 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD))(*(_QWORD *)a1 + 632LL))(a1, v6, 0);
+  v8 = v7;
+  if ( (v7 & 1) != 0 )
+    v7 = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD, _QWORD, _QWORD))(*(_QWORD *)a1 + 640LL))(
+           a1,
+           v6,
+           a2[5],
+           a2[16],
+           0);
+  if ( (v8 & 2) != 0 )
+  {
+    sub_1013EFC04(v7, a2, a3);
+  }
+  else
+  {
+    v9 = sub_10129CFCC(v6);
+    if ( v9 != 0 )
+    {
+      v10 = v9;
+      if ( *(int *)(v9 + 44) >= 1 )
+      {
+        v11 = 0;
+        do
+        {
+          while ( (~*(_QWORD *)(v10 + 56) & 0x1000000200LL) == 0 )
+          {
+            j__bzero(a3, *(int *)(v10 + 48));
+            ++v11;
+            a3 += *(int *)(v10 + 48);
+            if ( v11 >= *(_DWORD *)(v10 + 44) )
+              return;
+          }
+          (*(void (__fastcall **)(__int64, char *))(*(_QWORD *)v10 + 312LL))(v10, a3);
+          ++v11;
+          a3 += *(int *)(v10 + 48);
+        }
+        while ( v11 < *(_DWORD *)(v10 + 44) );
+      }
+    }
+  }
+}
+
+PSEUDOCODE_END
+
+INCOMING_CODE_REFERENCES_TO_TARGET
+CODE_REFS_TO_COUNT=0
+UNIQUE_CALLER_FUNCTIONS_IN_SAMPLE=0
+
+INCOMING_DATA_REFERENCES_TO_TARGET
+DATA_REFS_TO_COUNT=2
+DATA_XREF cell=0x10129D108 segment='__text'
+DATA_XREF cell=0x1013EF350 segment='__text'
+
+TARGET_CALL_GRAPH
+DIRECT_CALLEE_FUNCTIONS=2 DIRECT_CALL_INSTRUCTIONS=2
+CALLEE ea=0x10129CFCC calls=1 name='sub_10129CFCC'
+CALLEE ea=0x107C15A2C calls=1 name='j__bzero'
+DIRECT_CALL_SITES=2 INDIRECT_CALL_SITES=3
+DIRECT_CALL_SITE ea=0x1013EFB50 targets=0x10129CFCC:sub_10129CFCC insn=BL              sub_10129CFCC
+DIRECT_CALL_SITE ea=0x1013EFB80 targets=0x107C15A2C:j__bzero insn=BL              j__bzero
+INDIRECT_CALL_SITE ea=0x1013EFB1C insn=BLR             X8
+       0x1013EFAF4: STP             X29, X30, [SP,#0x30+var_s0]
+       0x1013EFAF8: ADD             X29, SP, #0x30
+       0x1013EFAFC: MOV             X19, X2
+       0x1013EFB00: MOV             X20, X1
+       0x1013EFB04: MOV             X22, X0
+       0x1013EFB08: LDR             X21, [X1,#0x10]
+       0x1013EFB0C: LDR             X8, [X0]
+       0x1013EFB10: LDR             X8, [X8,#0x278]
+       0x1013EFB14: MOV             X1, X21
+       0x1013EFB18: MOV             X2, #0
+    => 0x1013EFB1C: BLR             X8
+       0x1013EFB20: MOV             X23, X0
+       0x1013EFB24: TBZ             W0, #0, loc_1013EFB48
+       0x1013EFB28: LDR             X2, [X20,#0x28]
+INDIRECT_CALL_SITE ea=0x1013EFB44 insn=BLR             X8
+       0x1013EFB1C: BLR             X8
+       0x1013EFB20: MOV             X23, X0
+       0x1013EFB24: TBZ             W0, #0, loc_1013EFB48
+       0x1013EFB28: LDR             X2, [X20,#0x28]
+       0x1013EFB2C: LDR             X3, [X20,#0x80]
+       0x1013EFB30: LDR             X8, [X22]
+       0x1013EFB34: LDR             X8, [X8,#0x280]
+       0x1013EFB38: MOV             X0, X22
+       0x1013EFB3C: MOV             X1, X21
+       0x1013EFB40: MOV             X4, #0
+    => 0x1013EFB44: BLR             X8
+       0x1013EFB48: TBNZ            W23, #1, loc_1013EFBE8
+       0x1013EFB4C: MOV             X0, X21
+       0x1013EFB50: BL              sub_10129CFCC
+INDIRECT_CALL_SITE ea=0x1013EFBB8 insn=BLR             X8
+       0x1013EFB90: ADD             X19, X19, X8
+       0x1013EFB94: CMP             W21, W9
+       0x1013EFB98: B.GE            loc_1013EFBD4
+       0x1013EFB9C: LDR             X8, [X20,#0x38]
+       0x1013EFBA0: BICS            XZR, X22, X8
+       0x1013EFBA4: B.EQ            loc_1013EFB78
+       0x1013EFBA8: LDR             X8, [X20]
+       0x1013EFBAC: LDR             X8, [X8,#0x138]
+       0x1013EFBB0: MOV             X0, X20
+       0x1013EFBB4: MOV             X1, X19
+    => 0x1013EFBB8: BLR             X8
+       0x1013EFBC0: LDP             W9, W8, [X20,#0x2C]
+       0x1013EFBCC: CMP             W21, W9
+       0x1013EFBD0: B.LT            loc_1013EFB9C
+
+SUPPORT_ADDRESS_REQUESTED=0x1013EFC04
+SUPPORT_FUNCTION_EXACT_ENTRY=True
+
+FUNCTION label=support_0x1013EFC04 start=0x1013EFC04 end=0x1013EFD94 size=0x190 name='sub_1013EFC04' instructions=97
+  0x1013EFC04: SUB             SP, SP, #0x80
+  0x1013EFC08: STP             X22, X21, [SP,#0x70+var_20]
+  0x1013EFC0C: STP             X20, X19, [SP,#0x70+var_10]
+  0x1013EFC10: STP             X29, X30, [SP,#0x70+var_s0]
+  0x1013EFC14: ADD             X29, SP, #0x70
+  0x1013EFC18: MOV             X19, X2
+  0x1013EFC1C: MOV             X20, X1
+  0x1013EFC20: ADRP            X8, #___stack_chk_guard_ptr@PAGE
+  0x1013EFC24: LDR             X8, [X8,#___stack_chk_guard_ptr@PAGEOFF]; /usr/lib/libSystem.B.dylib
+  0x1013EFC28: LDR             X8, [X8]; /usr/lib/libSystem.B.dylib
+  0x1013EFC2C: STUR            X8, [X29,#var_28]
+  0x1013EFC30: LDR             X21, [X1,#0x10]
+  0x1013EFC34: LDR             X8, [X1,#0x20]
+  0x1013EFC38: LDRB            W10, [X8]
+  0x1013EFC3C: LDRB            W9, [X1,#0xA1]
+  0x1013EFC40: CMP             W10, #4
+  0x1013EFC44: B.EQ            loc_1013EFC8C
+  0x1013EFC48: TBNZ            W9, #0, loc_1013EFC8C
+  0x1013EFC4C: ADRL            X22, qword_10D535260
+  0x1013EFC54: LDR             X0, [X20,#0x18]
+  0x1013EFC58: ADD             X9, X8, #1
+  0x1013EFC5C: STR             X9, [X20,#0x20]
+  0x1013EFC60: LDRB            W8, [X8]
+  0x1013EFC64: LDR             X8, [X22,X8,LSL#3]
+  0x1013EFC68: MOV             X2, SP
+  0x1013EFC6C: MOV             X1, X20
+  0x1013EFC70: BLR             X8
+  0x1013EFC74: LDR             X8, [X20,#0x20]
+  0x1013EFC78: LDRB            W10, [X8]
+  0x1013EFC7C: LDRB            W9, [X20,#0xA1]
+  0x1013EFC80: CMP             W10, #4
+  0x1013EFC84: B.EQ            loc_1013EFC8C
+  0x1013EFC88: TBZ             W9, #0, loc_1013EFC54
+  0x1013EFC8C: TBZ             W9, #0, loc_1013EFD1C
+  0x1013EFC90: MOV             X0, X21
+  0x1013EFC94: BL              sub_10129CFCC
+  0x1013EFC98: CBZ             X0, loc_1013EFD64
+  0x1013EFC9C: MOV             X20, X0
+  0x1013EFCA0: LDR             W8, [X0,#0x2C]
+  0x1013EFCA4: CMP             W8, #1
+  0x1013EFCA8: B.LT            loc_1013EFD64
+  0x1013EFCAC: MOV             W21, #0
+  0x1013EFCB0: MOV             X22, #0x1000000200
+  0x1013EFCB8: B               loc_1013EFCE8
+  0x1013EFCBC: LDR             X8, [X20]
+  0x1013EFCC0: LDR             X8, [X8,#0x138]
+  0x1013EFCC4: MOV             X0, X20
+  0x1013EFCC8: MOV             X1, X19
+  0x1013EFCCC: BLR             X8
+  0x1013EFCD0: ADD             W21, W21, #1
+  0x1013EFCD4: LDP             W9, W8, [X20,#0x2C]
+  0x1013EFCD8: SXTW            X8, W8
+  0x1013EFCDC: ADD             X19, X19, X8
+  0x1013EFCE0: CMP             W21, W9
+  0x1013EFCE4: B.GE            loc_1013EFD64
+  0x1013EFCE8: LDR             X8, [X20,#0x38]
+  0x1013EFCEC: BICS            XZR, X22, X8
+  0x1013EFCF0: B.NE            loc_1013EFCBC
+  0x1013EFCF4: LDRSW           X1, [X20,#0x30]; size_t
+  0x1013EFCF8: MOV             X0, X19; void *
+  0x1013EFCFC: BL              j__bzero
+  0x1013EFD00: ADD             W21, W21, #1
+  0x1013EFD04: LDP             W9, W8, [X20,#0x2C]
+  0x1013EFD08: SXTW            X8, W8
+  0x1013EFD0C: ADD             X19, X19, X8
+  0x1013EFD10: CMP             W21, W9
+  0x1013EFD14: B.LT            loc_1013EFCE8
+  0x1013EFD18: B               loc_1013EFD64
+  0x1013EFD1C: ADD             X9, X8, #1
+  0x1013EFD20: STR             X9, [X20,#0x20]
+  0x1013EFD24: LDRB            W9, [X8,#1]
+  0x1013EFD28: CMP             W9, #0xB
+  0x1013EFD2C: B.NE            loc_1013EFD3C
+  0x1013EFD30: ADD             X8, X8, #2
+  0x1013EFD34: STR             X8, [X20,#0x20]
+  0x1013EFD38: B               loc_1013EFD64
+  0x1013EFD3C: LDR             X0, [X20,#0x18]
+  0x1013EFD40: ADD             X9, X8, #2
+  0x1013EFD44: STR             X9, [X20,#0x20]
+  0x1013EFD48: LDRB            W8, [X8,#1]
+  0x1013EFD4C: ADRL            X9, qword_10D535260
+  0x1013EFD54: LDR             X8, [X9,X8,LSL#3]
+  0x1013EFD58: MOV             X1, X20
+  0x1013EFD5C: MOV             X2, X19
+  0x1013EFD60: BLR             X8
+  0x1013EFD64: LDUR            X8, [X29,#var_28]
+  0x1013EFD68: ADRP            X9, #___stack_chk_guard_ptr@PAGE
+  0x1013EFD6C: LDR             X9, [X9,#___stack_chk_guard_ptr@PAGEOFF]; /usr/lib/libSystem.B.dylib
+  0x1013EFD70: LDR             X9, [X9]; /usr/lib/libSystem.B.dylib
+  0x1013EFD74: CMP             X9, X8
+  0x1013EFD78: B.NE            loc_1013EFD90
+  0x1013EFD7C: LDP             X29, X30, [SP,#0x70+var_s0]
+  0x1013EFD80: LDP             X20, X19, [SP,#0x70+var_10]
+  0x1013EFD84: LDP             X22, X21, [SP,#0x70+var_20]
+  0x1013EFD88: ADD             SP, SP, #0x80
+  0x1013EFD8C: RET
+  0x1013EFD90: BL              j____stack_chk_fail
+DECOMPILER_STATUS=OK label=support_0x1013EFC04 chars=1622
+PSEUDOCODE_BEGIN
+void __fastcall sub_1013EFC04(__int64 a1, __int64 a2, char *a3)
+{
+  __int64 v5; // x21
+  unsigned __int8 *v6; // x8
+  char i; // w9
+  __int64 v8; // x0
+  __int64 v9; // x0
+  __int64 v10; // x20
+  int v11; // w21
+  __int64 v12; // x0
+  __int64 v13; // [xsp+0h] [xbp-70h] BYREF
+
+  v5 = *(_QWORD *)(a2 + 16);
+  v6 = *(unsigned __int8 **)(a2 + 32);
+  for ( i = *(_BYTE *)(a2 + 161); *v6 != 4 && (*(_BYTE *)(a2 + 161) & 1) == 0; i = *(_BYTE *)(a2 + 161) )
+  {
+    v8 = *(_QWORD *)(a2 + 24);
+    *(_QWORD *)(a2 + 32) = v6 + 1;
+    ((void (__fastcall *)(__int64, __int64, __int64 *))qword_10D535260[*v6])(v8, a2, &v13);
+    v6 = *(unsigned __int8 **)(a2 + 32);
+  }
+  if ( (i & 1) != 0 )
+  {
+    v9 = sub_10129CFCC(v5);
+    if ( v9 != 0 )
+    {
+      v10 = v9;
+      if ( *(int *)(v9 + 44) >= 1 )
+      {
+        v11 = 0;
+        do
+        {
+          while ( (~*(_QWORD *)(v10 + 56) & 0x1000000200LL) != 0 )
+          {
+            (*(void (__fastcall **)(__int64, char *))(*(_QWORD *)v10 + 312LL))(v10, a3);
+            ++v11;
+            a3 += *(int *)(v10 + 48);
+            if ( v11 >= *(_DWORD *)(v10 + 44) )
+              return;
+          }
+          j__bzero(a3, *(int *)(v10 + 48));
+          ++v11;
+          a3 += *(int *)(v10 + 48);
+        }
+        while ( v11 < *(_DWORD *)(v10 + 44) );
+      }
+    }
+  }
+  else
+  {
+    *(_QWORD *)(a2 + 32) = v6 + 1;
+    if ( v6[1] == 11 )
+    {
+      *(_QWORD *)(a2 + 32) = v6 + 2;
+    }
+    else
+    {
+      v12 = *(_QWORD *)(a2 + 24);
+      *(_QWORD *)(a2 + 32) = v6 + 2;
+      ((void (__fastcall *)(__int64, __int64, char *))qword_10D535260[v6[1]])(v12, a2, a3);
+    }
+  }
+}
+
+PSEUDOCODE_END
+
+SUPPORT_ADDRESS_REQUESTED=0x10129CFCC
+SUPPORT_FUNCTION_EXACT_ENTRY=True
+
+FUNCTION label=support_0x10129CFCC start=0x10129CFCC end=0x10129D0A8 size=0xDC name='sub_10129CFCC' instructions=55
+  0x10129CFCC: CBZ             X0, loc_10129D078
+  0x10129CFD0: STP             X20, X19, [SP,#-0x10+var_10]!
+  0x10129CFD4: STP             X29, X30, [SP,#0x10+var_s0]
+  0x10129CFD8: ADD             X29, SP, #0x10
+  0x10129CFDC: MOV             W19, #0x8001
+  0x10129CFE0: B               loc_10129CFF4
+  0x10129CFE4: LDR             X8, [X0]
+  0x10129CFE8: LDR             X8, [X8,#0x2D0]
+  0x10129CFEC: BLR             X8
+  0x10129CFF0: CBZ             X0, loc_10129D080
+  0x10129CFF4: LDR             X8, [X0,#0x50]
+  0x10129CFF8: CBZ             X8, loc_10129CFE4
+  0x10129CFFC: LDR             X9, [X8,#8]
+  0x10129D000: LDR             W9, [X9,#0x10]
+  0x10129D004: MVN             W9, W9
+  0x10129D008: TST             X9, X19
+  0x10129D00C: B.EQ            loc_10129D01C
+  0x10129D010: LDR             X8, [X8,#0x18]
+  0x10129D014: CBNZ            X8, loc_10129CFFC
+  0x10129D018: B               loc_10129CFE4
+  0x10129D01C: MOV             W19, #0x8001
+  0x10129D020: B               loc_10129D028
+  0x10129D024: CBZ             X8, loc_10129D098
+  0x10129D028: LDR             X9, [X8,#0x38]
+  0x10129D02C: TBZ             W9, #7, loc_10129D080
+  0x10129D030: TBNZ            W9, #0xA, loc_10129D098
+  0x10129D034: LDR             X8, [X8,#0x18]
+  0x10129D038: CBZ             X0, loc_10129D024
+  0x10129D03C: CBZ             X8, loc_10129D05C
+  0x10129D040: LDR             X9, [X8,#8]
+  0x10129D044: LDR             W9, [X9,#0x10]
+  0x10129D048: MVN             W9, W9
+  0x10129D04C: TST             X9, X19
+  0x10129D050: B.EQ            loc_10129D024
+  0x10129D054: LDR             X8, [X8,#0x18]
+  0x10129D058: CBNZ            X8, loc_10129D040
+  0x10129D05C: LDR             X8, [X0]
+  0x10129D060: LDR             X8, [X8,#0x2D0]
+  0x10129D064: BLR             X8
+  0x10129D068: CBZ             X0, loc_10129D094
+  0x10129D06C: LDR             X8, [X0,#0x50]
+  0x10129D070: CBNZ            X8, loc_10129D040
+  0x10129D074: B               loc_10129D05C
+  0x10129D078: MOV             X0, #0
+  0x10129D07C: RET
+  0x10129D080: MOV             X8, #0
+  0x10129D084: LDP             X29, X30, [SP,#0x10+var_s0]
+  0x10129D088: LDP             X20, X19, [SP+0x10+var_10],#0x20
+  0x10129D08C: MOV             X0, X8
+  0x10129D090: RET
+  0x10129D094: MOV             X8, #0
+  0x10129D098: LDP             X29, X30, [SP,#0x10+var_s0]
+  0x10129D09C: LDP             X20, X19, [SP,#0x10+var_10],#0x20
+  0x10129D0A0: MOV             X0, X8
+  0x10129D0A4: RET
+DECOMPILER_STATUS=OK label=support_0x10129CFCC chars=1128
+PSEUDOCODE_BEGIN
+_QWORD *__fastcall sub_10129CFCC(_QWORD *a1)
+{
+  _QWORD *v1; // x8
+  __int64 v2; // x9
+
+  if ( a1 == nullptr )
+    return nullptr;
+  while ( 1 )
+  {
+    v1 = (_QWORD *)a1[10];
+    if ( v1 != nullptr )
+      break;
+LABEL_3:
+    a1 = (_QWORD *)(*(__int64 (__fastcall **)(_QWORD *))(*a1 + 720LL))(a1);
+    if ( a1 == nullptr )
+      return nullptr;
+  }
+  while ( (~*(_DWORD *)(v1[1] + 16LL) & 0x8001LL) != 0 )
+  {
+    v1 = (_QWORD *)v1[3];
+    if ( v1 == nullptr )
+      goto LABEL_3;
+  }
+  while ( 1 )
+  {
+    v2 = v1[7];
+    if ( (v2 & 0x80) == 0 )
+      return nullptr;
+    if ( (v2 & 0x400) != 0 )
+      return v1;
+    v1 = (_QWORD *)v1[3];
+    if ( v1 == nullptr )
+      goto LABEL_13;
+LABEL_11:
+    while ( (~*(_DWORD *)(v1[1] + 16LL) & 0x8001LL) != 0 )
+    {
+      v1 = (_QWORD *)v1[3];
+      if ( v1 == nullptr )
+      {
+LABEL_13:
+        while ( 1 )
+        {
+          a1 = (_QWORD *)(*(__int64 (__fastcall **)(_QWORD *))(*a1 + 720LL))(a1);
+          if ( a1 == nullptr )
+            return nullptr;
+          v1 = (_QWORD *)a1[10];
+          if ( v1 != nullptr )
+            goto LABEL_11;
+        }
+      }
+    }
+  }
+}
+
+PSEUDOCODE_END
+
+SELECTED_DIRECT_CALLEE_DETAILS
+CALLEE_DETAIL start=0x107C15A2C end=0x107C15A30 size=0x4 name='j__bzero' instructions=1
+  0x107C15A2C: B               _bzero
+DECOMPILER_STATUS=OK label=callee_0x107C15A2C chars=85
+PSEUDOCODE_BEGIN
+// attributes: thunk
+void __cdecl j__bzero(void *a1, size_t a2)
+{
+  bzero(a1, a2);
+}
+
+PSEUDOCODE_END
+
+CP42_INTERPRETATION_LIMITS
+This report establishes only the static IDA body/xref/call context of the exact +0xD8 dominant target and listed immediate helpers.
+A function-pointer target shared by many UFunction objects does not alone identify UFunction::Func or prove native thunk, exec thunk, Blueprint VM, Lua adapter or generic parameter dispatcher semantics.
+Register/stack setup and receiver types must be read from the emitted call contexts and pseudocode; indirect BLR calls are not automatically treated as UFunction dispatch.
+No global displacement search, process attachment, live-memory read, game write, instruction patch, rename, comment, type-info change or structure change is performed.
+FUNCTION_RENAMES=0
+COMMENTS_ADDED=0
+BYTES_PATCHED=0
+TYPE_INFO_CHANGED=NO
+STRUCTURES_CHANGED=NO
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+GAME_MEMORY_WRITTEN=NO
+CP32_CP39_CP41_DATASETS_MODIFIED=NO
+UFunctionMemberNamesPromoted=NO
+CPFBitNamesPromoted=NO
+NumParmsValidated=NO
+ParmsSizeValidated=NO
+ReturnValueOffsetValidated=NO
+UFunctionFuncMemberNamePromoted=NO
+NativeFuncClassificationValidated=NO
+FPropertyLayoutValidated=NO
+CP42_STATUS=READ_ONLY_STATIC_IDA_TRACE_COMPLETE
