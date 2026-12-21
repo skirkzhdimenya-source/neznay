@@ -1,0 +1,73 @@
+CP55_TAG=20261221_183523_55349
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=FINITE_KNOWN_MAPPROPERTY_PLUS_0x90_QWORD_READ
+CORE=EXISTING_SP_MULTKEY_CORE_ONLY
+CORE_ACCESS=READ_ONLY_MMAP
+EXPECTED_CORE_READS=1690
+EXPECTED_CORE_READ_BYTES=13520
+NEW_CORE_CAPTURE=NO
+LIVE_PROCESS_ACCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITES=NO
+GITHUB_AUTH_COMMAND=gh auth status
+GITHUB_AUTH_EXIT=0
+github.com
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+PREFLIGHT_ROOT_ENTRIES=['archive', 'j.txt']
+PREFLIGHT_J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+PREFLIGHT_TREE_ENTRIES=490
+PREFLIGHT_TREE_TRUNCATED=false
+PREFLIGHT_REPOSITORY_INVARIANTS=PASS
+CP55_SOURCE_COMMIT=1c9f4b18fd8e45cc3928fbdcb2376419e4df77ea
+DOWNLOAD_CP55_SOURCE_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/1c9f4b18fd8e45cc3928fbdcb2376419e4df77ea/archive/source/tools/core_sdk_explorer/map_sparse_layout_tail_validation_cp55.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp55_20261221_183523_55349_p1yk31ch/source/map_sparse_layout_tail_validation_cp55.py
+DOWNLOAD_CP55_SOURCE_EXIT=0
+DOWNLOAD_CP55_SOURCE_BYTES=15176
+DOWNLOAD_CP55_SOURCE_GIT_BLOB=2f9ae427fa92efdada17b89afa20d1a782465c84
+DOWNLOAD_CP55_SOURCE_SHA256=a9bedacd031dec57229aabe2d1a8ad0183cffdde92cfda8e3de9e84f4bc62658
+DOWNLOAD_CP55_SOURCE_DOWNLOAD=VERIFIED
+CP55_HELPER_COMMIT=042a1095a7868a31bf49ca9e11f3f27646203dfc
+DOWNLOAD_CORE_ADDRESS_HELPER_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/042a1095a7868a31bf49ca9e11f3f27646203dfc/archive/source/tools/core_sdk_explorer/core_address_space_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp55_20261221_183523_55349_p1yk31ch/source/core_address_space_probe.py
+DOWNLOAD_CORE_ADDRESS_HELPER_EXIT=0
+DOWNLOAD_CORE_ADDRESS_HELPER_BYTES=26318
+DOWNLOAD_CORE_ADDRESS_HELPER_GIT_BLOB=f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147
+DOWNLOAD_CORE_ADDRESS_HELPER_SHA256=3238fc1682576657a118258f9e5aca680ae6803d80c4eddbb3e62b2a26f8f13d
+DOWNLOAD_CORE_ADDRESS_HELPER_DOWNLOAD=VERIFIED
+CP54_REPORT_COMMIT=73013fa7abd3dce17ce16b70e263ee8331c4274b
+DOWNLOAD_CP54_REPORT_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/73013fa7abd3dce17ce16b70e263ee8331c4274b/archive/reports/probes/SilverPalace_Map_Set_Payload_CP54_20261221_181508_47519.txt --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp55_20261221_183523_55349_p1yk31ch/SilverPalace_Map_Set_Payload_CP54_20261221_181508_47519.txt
+DOWNLOAD_CP54_REPORT_EXIT=0
+DOWNLOAD_CP54_REPORT_BYTES=1771171
+DOWNLOAD_CP54_REPORT_GIT_BLOB=17286f0d8a243b62e4e3c48230851b737d6b71f8
+DOWNLOAD_CP54_REPORT_SHA256=df7c2f1ec8ffff2dd69192a89d05239936913a3b69e02b9e650e5b846a990875
+DOWNLOAD_CP54_REPORT_DOWNLOAD=VERIFIED
+PY_COMPILE_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 -m py_compile /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp55_20261221_183523_55349_p1yk31ch/source/core_address_space_probe.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp55_20261221_183523_55349_p1yk31ch/source/map_sparse_layout_tail_validation_cp55.py
+PY_COMPILE_EXIT=0
+PY_COMPILE_FILES=2
+PY_COMPILE=PASS
+CP55_SELF_TEST_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp55_20261221_183523_55349_p1yk31ch/source/map_sparse_layout_tail_validation_cp55.py self-test
+CP55_SELF_TEST_EXIT=0
+CP55_SELF_TEST_CASES=11
+CP55_SELF_TEST=PASS
+CP55_SELF_TEST_STATUS=PASS
+CP55_AUDIT_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp55_20261221_183523_55349_p1yk31ch/source/map_sparse_layout_tail_validation_cp55.py audit --cp54-report /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp55_20261221_183523_55349_p1yk31ch/SilverPalace_Map_Set_Payload_CP54_20261221_181508_47519.txt --report /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_Map_Sparse_Layout_CP55_20261221_183523_55349.txt --tag 20261221_183523_55349
+CP55_AUDIT_EXIT=0
+CP55_STATUS=MAP_SPARSE_LAYOUT_TAIL_VALIDATED
+CP55_CONSISTENCY_STATUS=PASS
+MAP_PARENT_ROWS=1690
+CORE_READS=1690
+CORE_READ_SUCCESSES=1690
+CORE_READ_FAILURES=0
+CORE_READ_BYTES=13520
+CP55_FAILURE_ROWS=0
+REPORT_PATH=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_Map_Sparse_Layout_CP55_20261221_183523_55349.txt
+REPORT_BYTES=1160140
+REPORT_SHA256=f88e4dedddd07a5c6fce29c492e180e438382a3fb709da92495c1a2931450f14
+PROBE_EXIT_STATUS=0
+REPORT_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_Map_Sparse_Layout_CP55_20261221_183523_55349.txt
+REPORT_BYTES=1160140
+REPORT_SHA256=f88e4dedddd07a5c6fce29c492e180e438382a3fb709da92495c1a2931450f14
+REPORT_GIT_BLOB=cf0f8438550b18990e90561464b49603450bd3d6
+REPORT_EXISTS=YES
