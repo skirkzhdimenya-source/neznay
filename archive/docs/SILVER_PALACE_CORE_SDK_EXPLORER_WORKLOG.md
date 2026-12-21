@@ -6243,3 +6243,41 @@ Run only this immutable command:
     curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/6227a628e8c9bf3615e9212b4f9cc596082a98ed/archive/source/tools/core_sdk_explorer/propertycollector_struct_alignment_validation_cp56_runner.py -o /tmp/sp_cp56_runner.py && python3 /tmp/sp_cp56_runner.py
 
 **PREPARED_NOT_RUN:** source, runner and guide are committed and read back; their py_compile, 12 self-tests and actual SQLite audit have not been run on the user's Mac. CP56 will distinguish probe status from archive status. `FPropertyLayoutValidated=NO`; roadmap item 2 remains OPEN; UFunction/item 3 is blocked. If CP56 passes, the PropertyCollector bounds exception and the 200/208 StructProperty size discrepancy can be reconciled, but the remaining generic scalar/flag slots and other subclass payloads still need investigation.
+
+
+## CP56 first user run failed at SQL column name; corrected runner prepared (2026-12-21)
+
+The user executed the initial CP56 runner with run tag 20261221_185623_62850. Preserve the exact outcome as a failed audit, not a probe success.
+
+### Actual first-run results
+
+- GitHub authentication succeeded; repo preflight passed.
+- Root remained exactly archive/ + j.txt; j.txt blob remained 764560bad2fc698e137162ce0f6295f567d1f178; recursive tree was not truncated.
+- Initial CP56 source commit/blob f096c59143b5b737f434b31d4981f852fa6b6dbd / 4b0350070d1dc1ba8af3b396dddfd7c12ab2ec61 downloaded at 23,755 bytes; local Git blob exact.
+- CP49 report downloaded and verified: 43,842 bytes, SHA-256 f74e8fe9bf43996d15a5a8cb6ea4ab5cd59f4a0bd23ea53350a739bbb7ac875d, blob b00693a4be9a24108840cd35285c2d5d5df3313e.
+- CP37 DB verified: 998,715,392 bytes, SHA-256 20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0.
+- py_compile=PASS; 12/12 self-tests PASS.
+- Audit exit=1 at query_struct_references: sqlite3.OperationalError: no such column: f.source_owner_type_ref. The CP37 sdk_field schema stores the owner relation as owner_type_ref; source_owner_type_ref belongs to sdk_property_ref. This was a script SQL projection bug, not an input DB hash/manifest failure.
+- Audit stopped before computing any target formula or alignment result. No report was produced; no result is inferred from this attempt.
+- No core reads, new capture, live-process access, IDA or game-memory writes.
+- Runner correctly archived its generated terminal log and finalization receipt with exact Git blob/byte readback, but had no report to archive and finished with GITHUB_ARCHIVE_STATUS=FAILED, RUNNER_EXIT_STATUS=1.
+
+### User evidence archived
+
+- Normalized Chat Receipt: archive/reports/probes/SilverPalace_PropertyCollector_Struct_Alignment_CP56_Chat_Receipt_20261221_185623_62850.txt; blob ebfd55082fa3fb5630013208b7cf898c61943624.
+- Runner terminal log: archive/reports/probes/SilverPalace_PropertyCollector_Struct_Alignment_CP56_Terminal_20261221_185623_62850.txt; blob 52d5a44f6d23dfb6ead89b80ca69b19aa767afbd; 4,821 bytes; SHA-256 fd0aa5c97698c5ae7010b75cac472bdf797927d5c83e750510718c0266638dc1.
+- Runner finalization receipt: archive/reports/probes/SilverPalace_PropertyCollector_Struct_Alignment_CP56_Finalization_20261221_185623_62850.txt; blob cab8e6521dd020a571ff8d8df0b44cad691feb62; 867 bytes; SHA-256 12133aa20186606476733c15deae578dbd0b93a59ae067fe7b9fc074ff2bb150.
+
+### Correction and regression test
+
+- Corrected query now selects f.owner_type_ref AS source_owner_type_ref from sdk_field, preserving the selected dictionary key used in the audit output.
+- Added a 13th self-test that builds a minimal CP37-shaped in-memory SQLite schema and executes the same query_struct_references function, confirming the owner alias and ElementSize projection. This specifically guards against repeating the schema mismatch.
+- Corrected source: archive/source/tools/core_sdk_explorer/propertycollector_struct_alignment_validation_cp56.py; commit/blob 305923dedb06595a17e7c7a01108b66b3d82da84 / d9ec3bf7a172035ef20d4f4ba0eb66d419516398.
+- Corrected runner: archive/source/tools/core_sdk_explorer/propertycollector_struct_alignment_validation_cp56_runner.py; commit/blob d131ff337e445b8dc70bc3ab66c41c48f1ba2b48 / cfd62b102df07c756483cf0563dd2c0f5a7c6fdc; runner pins the corrected source.
+- The corrected source and runner have been fetched back and content-compared. No corrected Mac-side compile, 13 self-test run or actual CP37 audit has yet occurred.
+
+### Current command and gate
+
+    curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d131ff337e445b8dc70bc3ab66c41c48f1ba2b48/archive/source/tools/core_sdk_explorer/propertycollector_struct_alignment_validation_cp56_runner.py -o /tmp/sp_cp56_runner.py && python3 /tmp/sp_cp56_runner.py
+
+Current state: CP56 CORRECTED_PREPARED_NOT_RUN. Run tag above is a failed SQL-query attempt only. FPropertyLayoutValidated=NO; roadmap item 2 remains OPEN; UFunction/item 3 is blocked. On the next actual successful audit, verify all 12 target identities, all 15 StructProperty references, child extents, every +0x5C alignment formula and the 30-field PropertyCollector fingerprint. Do not claim the PropertyCollector/200→208 explanations as fully validated until that run passes.
