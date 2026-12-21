@@ -3778,3 +3778,19 @@ The pasted output is preserved as a normalized Chat Receipt, not a byte-identica
 **Status: CP34 shell launch, help, stats, find, and quit verified.** Type/address resolution followed by fields/chain navigation has not yet been exercised. Next use the exact returned type address `0x7888B0B10` with `type` and `fields`, then inspect an actual returned FField address with `field`, and the reported ChildProperties head with `chain` where available. Do not mark the interactive Navigator fully smoke-tested until these resolution commands are observed.
 
 The CP32 input hash, DB identity and `FPropertyLayoutValidated=NO` are unchanged. No core capture/read, live process attachment/read, game write or IDA mutation occurred.
+
+## CP34 address-navigation smoke test — type, field-chain and FField lookup pass
+
+The user exercised the interactive read-only shell against the local CP34 SQLite database:
+`/Users/denisrazuvaev/SilverPalace_SDK_Navigator_CP34_20261221_080718.sqlite`.
+
+Observed:
+- `type 0x7888B0B10` PASS: resolved `AbilityTargetDataFromActor`, category UFUNCTION, Class Function; canonical address matches; SuperStruct null; ChildChain head `0x7888B8BF0`; chain role CANONICAL_OWNER; Outer `AbilitySystemBlueprintLibrary` at `0x78B0B3C10`, status EXPORTED_TYPE; NULL_TERMINATED; 2 ChildFields.
+- `fields 0x7888B0B10` PASS: resolved the ordered two-field chain. Field 1 `Actor` / ObjectProperty at `0x7888B8BF0`, Owner `0x7888B0B10`, Next `0x7888B8B50`; field 2 `ReturnValue` / StructProperty at `0x7888B8B50`, same Owner, Next null.
+- `field 0x789C0AEF0` PASS: resolved `ActiveActor` / ObjectProperty; Owner `0x7912A48D0` named `TransitVehicleActorState`; Previous `0x789C0AF90`; Next `0x789C0AE50`; source metadata row and extension read status OK. Metadata identifies `0x789C0AE50` as a known FField named `PendingActor`, and records two raw pointer candidate slots (+0x48 and +0x50) with that same target. The source metadata labels these as FPROPERTY_LINK_CANDIDATE only; do not promote them to native layout facts or set `FPropertyLayoutValidated=YES`. An additional +0x70 target is an Object Registry match for class `PublicTransitActorBase`.
+- The pasted output ends at a fresh `sdk>` prompt. It does not demonstrate that `quit` was processed or that the shell returned to Terminal in this test.
+
+The user's pasted output is archived as a normalized Chat Receipt (not a byte-identical local Terminal log):
+[SilverPalace_SDK_Navigator_CP34_Address_Navigation_Chat_Receipt_20261221_01.txt](https://github.com/skirkzhdimenya-source/neznay/blob/main/archive/reports/probes/SilverPalace_SDK_Navigator_CP34_Address_Navigation_Chat_Receipt_20261221_01.txt); Git blob `2352d3304032272b5b87bd5a1b45e033395e7156`; exact GitHub content readback VERIFIED.
+
+**Current CP34 interactive evidence:** type lookup, type→fields chain lookup, and standalone FField lookup all pass. The explicit `chain` command itself and direct `field` lookup of the returned `PendingActor` target have not yet been exercised. Shell exit is not confirmed from this paste. Next use `chain 0x7888B8BF0` and `field 0x789C0AE50`, then `quit` and verify return to the macOS prompt. No core capture/read, process attach, live-memory access, game write or IDA mutation. `FPropertyLayoutValidated=NO` remains.
