@@ -1,6 +1,6 @@
 # Silver Palace PropertyCollector / UStruct alignment audit — CP56
 
-Status: **CORRECTED_PREPARED_NOT_RUN**. This is a finite offline audit under roadmap item 2 (FField/FProperty). It performs no core reads and uses only the existing CP37 SQLite index plus the immutable CP49 report.
+Status: **SUCCESSFULLY_EXECUTED_AND_ARCHIVED** (run tag `20261221_190237_65056`). This finite offline audit under roadmap item 2 (FField/FProperty) passed using the existing CP37 SQLite index and immutable CP49 report; no core reads were performed.
 
 ## Purpose
 
@@ -66,7 +66,7 @@ For each of the 12 target types, CP56:
 5. Tests every referencing property against `ElementSize == Align(PropertiesSize, +0x5C candidate)`.
 6. Recomputes child-field count, missing offset/size count and maximum child end from CP37; requires the maximum end to equal PropertiesSize for all 12 targets.
 
-The expected positive outcome for the Sewage target is `PropertiesSize=200`, +0x5C candidate `16`, and `Align(200,16)=208`. This remains a hypothesis until the user's run returns the recorded dword and row-level formula result.
+CP56 confirmed the Sewage alignment case as part of the 12/12 target formula pass: `PropertiesSize=200` aligns to `ElementSize=208` under the captured +0x5C alignment candidate. This is an observed CP56 result, not a pre-run hypothesis.
 
 ## PropertyCollector investigation
 
@@ -129,10 +129,23 @@ Run tag: `20261221_185623_62850`.
 - Runner terminal log: `archive/reports/probes/SilverPalace_PropertyCollector_Struct_Alignment_CP56_Terminal_20261221_185623_62850.txt`, blob `52d5a44f6d23dfb6ead89b80ca69b19aa767afbd`.
 - Runner finalization receipt: `archive/reports/probes/SilverPalace_PropertyCollector_Struct_Alignment_CP56_Finalization_20261221_185623_62850.txt`, blob `cab8e6521dd020a571ff8d8df0b44cad691feb62`.
 
-**Current status: CP56 CORRECTED_PREPARED_NOT_RUN.** The corrected runner pins immutable source and CP49 inputs. The corrected `py_compile`, 13 self-tests and real CP37 audit have not yet been executed. `FPropertyLayoutValidated=NO`; roadmap item 2 remains open; UFunction/item 3 is blocked.
+**Current status: CP56 SUCCESSFULLY_EXECUTED_AND_ARCHIVED.** The corrected runner passed `py_compile`, 13/13 self-tests and the actual offline CP37 audit. Run tag: `20261221_190237_65056`. Results: 12/12 unique Struct target formulas, 15/15 StructProperty references, 12/12 child extents, 30 PropertyCollector fields, `PROPERTYCOLLECTOR_ALIGNMENT=1`, zero failure rows. The archived report, terminal log, finalization receipt and normalized user transcript are listed below. `FPropertyLayoutValidated=NO` remains in force; roadmap item 2 remains open; UFunction/item 3 is blocked.
 
-Run the corrected immutable command:
+The previously shown corrected runner command has been executed successfully. It is retained above as historical execution instructions.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d131ff337e445b8dc70bc3ab66c41c48f1ba2b48/archive/source/tools/core_sdk_explorer/propertycollector_struct_alignment_validation_cp56_runner.py -o /tmp/sp_cp56_runner.py && python3 /tmp/sp_cp56_runner.py
-```
+## Corrected successful user run — 2026-12-21
+
+- Run tag: `20261221_190237_65056`.
+- Corrected source commit/blob: `305923dedb06595a17e7c7a01108b66b3d82da84` / `d9ec3bf7a172035ef20d4f4ba0eb66d419516398`; source 24,887 bytes, SHA-256 `18bb57cec01ebd30618a6417e245ef4bdbe6d0a725aff281c74dbf852bfba7eb`.
+- Compile and 13 self-tests passed. Audit exit 0; `CP56_CONSISTENCY_STATUS=PASS`; `CP56_STATUS=PROPERTYCOLLECTOR_AND_STRUCT_ALIGNMENT_RECONCILED`.
+- 12 unique Struct targets and all 15 StructProperty references reconciled; 12 child extent checks passed. PropertyCollector has 30 linked fields; +0x5C alignment candidate is 1; zero failure rows.
+- Report: `archive/reports/probes/SilverPalace_PropertyCollector_Struct_Alignment_CP56_20261221_190237_65056.txt`; 17,553 bytes; SHA-256 `e0076f0fa3cacf6785e39ff5301b918401c2ee582fce3a63af03c3a2de8df33f`; Git blob `23bfae08d828a61f6df2e668bf6dc6627340a653`; readback verified.
+- Terminal log: `archive/reports/probes/SilverPalace_PropertyCollector_Struct_Alignment_CP56_Terminal_20261221_190237_65056.txt`; 4,578 bytes; SHA-256 `8bb2a9c3c6a91d505c9f3a32bfe1a51c6c5df5353bfb5f2758eedaf6465cbfc1`; Git blob `ceb00ef78d89e009b3bda10a82a8266a07df933c`; readback verified.
+- Finalization receipt: `archive/reports/probes/SilverPalace_PropertyCollector_Struct_Alignment_CP56_Finalization_20261221_190237_65056.txt`; 1,238 bytes; SHA-256 `ed01b7917ea954a7bd223a5a78bae9ef1d371d1aaaf1e7f1590558f047975821`; Git blob `639b9e81a76cd34895bf321d0f90f9fe5001968e`; readback verified.
+- Normalized user Chat Receipt: `archive/reports/probes/SilverPalace_PropertyCollector_Struct_Alignment_CP56_Chat_Receipt_20261221_190237_65056.txt`. It preserves the pasted output while redacting the absolute local account path.
+- Explicit scope markers: no core reads, live-process access, IDA access or game-memory writes. `GITHUB_ARCHIVE_STATUS=SUCCESS`.
+- Final runner checks: root exactly `archive/` + `j.txt`; j.txt blob unchanged `764560bad2fc698e137162ce0f6295f567d1f178`; recursive tree 503 entries, not truncated.
+
+### Gate after CP56
+
+CP56 resolves the PropertyCollector/Struct alignment exceptions. It does not by itself validate every base FProperty field or subclass payload. Keep `FPropertyLayoutValidated=NO`; continue roadmap item 2 with the generic scalar/flag slots `+0x34/+0x38/+0x40/+0x44` and the remaining subclass payload matrix. Do not start UFunction/item 3 or IDA association until the complete stage-2 gate is satisfied.
