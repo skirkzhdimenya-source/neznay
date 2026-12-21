@@ -1,0 +1,51 @@
+NORMALIZED CHAT RECEIPT
+Project: Silver Palace Core SDK Explorer / CP34 SDK Navigator
+Session marker from pasted Terminal: Mon Dec 21 08:12:30 on ttys001
+Source: user-pasted interactive Terminal output
+Status: normalized transcription; not a byte-identical local Terminal log.
+
+Last login: Mon Dec 21 08:12:30 on ttys001
+
+denisrazuvaev@MacBook-Pro ~ % python3 /tmp/reflection_sdk_navigator_cp34.py shell "$HOME/SilverPalace_SDK_Navigator_CP34_20261221_080718.sqlite"
+
+Silver Palace SDK Navigator / CP34
+
+SQLite: /Users/denisrazuvaev/SilverPalace_SDK_Navigator_CP34_20261221_080718.sqlite
+
+Режим read-only. Введи help для списка команд, quit для выхода.
+
+sdk> chain 0x7888B8BF0
+
+CHAIN: 0x7888B8BF0
+
+CANONICAL_OWNER: 0x7888B0B10
+
+FIELD_COUNT: 2  TERMINATION: NULL
+
+SOURCE_TYPES:
+
+  0x7888B0B10  AbilityTargetDataFromActor (Function)
+
+FIELDS:
+
+   1    0x7888B8BF0  Actor                                  ObjectProperty     owner=0x7888B0B10  next=0x7888B8B50
+
+   2    0x7888B8B50  ReturnValue                            StructProperty     owner=0x7888B0B10  next=-
+
+sdk> CHAIN: 0x7888B8BF0
+
+CANONICAL_OWNER: 0x7888B0B10
+
+FIELD_COUNT: 2
+
+TERMINATION: NULLНеизвестная команда или неверные аргументы. Введи help.
+
+sdk> Неизвестная команда или неверные аргументы. Введи help.
+
+sdk>
+
+INTERPRETATION
+- The initial standalone command chain 0x7888B8BF0 succeeded and printed the valid two-field chain.
+- After the chain output, text beginning CHAIN: 0x7888B8BF0 appears after a new sdk> prompt. The shell therefore treated that displayed output text (and subsequent non-command lines) as attempted input, producing parser errors.
+- This is an input/paste mistake, not evidence of database corruption or a failed chain lookup.
+- The successful chain lookup remains valid. No quit command or shell exit is shown in this supplied transcript.
