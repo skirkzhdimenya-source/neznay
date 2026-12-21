@@ -247,9 +247,18 @@ def load_cp37_nested_refs(path, fields):
         require(row.get("target_kind") == "FFIELD", "Nested target kind mismatch")
         require(row.get("target_owner_ref") == row.get("source_field_ref"),
                 "CP37 nested target Owner reference does not point to source FField")
+        require(row.get("target_owner_relation") == "PARENT_FFIELD_OWNER_TAG0_VALIDATED_BY_CP19",
+                "CP37 nested Owner validation provenance mismatch")
+        require(row.get("validation_status") == "NESTED_FFIELD_AND_OWNER_RELATION_VALIDATED_BY_CP19",
+                "CP37 nested validation status mismatch")
+        require(row.get("raw_target_status") == "FILE_BACKED",
+                "CP37 nested target was not file-backed")
+        require(row.get("target_name") is None and row.get("target_class") is None,
+                "CP37 nested target unexpectedly contains unmaterialized identity")
         require(row.get("target_export_status") == "NESTED_FFIELD_IDENTITY_NOT_IN_CP32",
                 "CP37 nested target status mismatch")
         require(source_ref in fields, f"Nested source not in CP32 sdk_field: {address_text(source_ref)}")
+        require(target_ref not in fields, f"Nested target already present in canonical CP32 field set: {address_text(target_ref)}")
         parent = fields[source_ref]
         parent_meta = parent["source_metadata"]
         require(parent_meta.get("field_class") == field_class, "Nested source field class mismatch")
