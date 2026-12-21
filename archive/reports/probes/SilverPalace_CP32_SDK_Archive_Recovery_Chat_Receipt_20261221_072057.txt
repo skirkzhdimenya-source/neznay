@@ -1,0 +1,110 @@
+# CP32 SDK archive recovery — Chat Receipt
+
+Evidence class: normalized transcription of the terminal excerpt pasted by the user in chat. This is not a byte-identical copy of a local terminal-log file. The pasted excerpt begins with the shell's abbreviated `>....` continuation marker, so it is only the supplied excerpt, not the complete command text. The masked GitHub credential is not reproduced.
+
+## User-supplied terminal excerpt
+
+```text
+Last login: Mon Dec 21 07:20:57 on ttys000
+
+denisrazuvaev@MacBook-Pro ~ % >....
+
+CP32 SDK ARCHIVE RECOVERY
+
+SDK_LOCAL_BYTES=15191073
+
+SDK_LOCAL_SHA256=a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478
+
+SDK_LOCAL_IDENTITY=VERIFIED
+
+github.com
+
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+
+  - Active account: true
+
+  - Git operations protocol: https
+
+  - Token: gho_***********************************
+
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+
+Cloning into '/tmp/SilverPalace_CP32_GitUpload.PzQGAu/repo'...
+
+remote: Enumerating objects: 18, done.
+
+remote: Counting objects: 100% (18/18), done.
+
+remote: Compressing objects: 100% (18/18), done.
+
+remote: Total 18 (delta 0), reused 4 (delta 0), pack-reused 0 (from 0)
+
+Receiving objects: 100% (18/18), 13.10 KiB | 3.27 MiB/s, done.
+
+MAIN_BEFORE=0330dc23fa453b30a9eb5c8fe983073fc6dacee0
+
+ROOT_BEFORE=archive j.txt
+
+J_TXT_BEFORE=373cef88ca2876c342b2a778cafdeff4b2d68986
+
+remote: Enumerating objects: 325, done.
+
+remote: Counting objects: 100% (325/325), done.
+
+remote: Compressing objects: 100% (259/259), done.
+
+remote: Total 325 (delta 91), reused 213 (delta 66), pack-reused 0 (from 0)
+
+Receiving objects: 100% (325/325), 110.56 MiB | 3.65 MiB/s, done.
+
+Resolving deltas: 100% (91/91), done.
+
+SDK_GIT_BLOB=8d90ba2217e911cb7416ca0c815a93bc12446e81
+
+SDK_UPLOAD_COMMIT=c73856e5baf28eb62b34c62811a8b89d87e7482c
+
+Enumerating objects: 8, done.
+
+Counting objects: 100% (8/8), done.
+
+Delta compression using up to 12 threads
+
+Compressing objects: 100% (5/5), done.
+
+Writing objects: 100% (5/5), 14.31 MiB | 18.74 MiB/s, done.
+
+Total 5 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+
+To https://github.com/skirkzhdimenya-source/neznay.git
+
+   0330dc2..c73856e  c73856e5baf28eb62b34c62811a8b89d87e7482c -> main
+
+MAIN_AFTER=c73856e5baf28eb62b34c62811a8b89d87e7482c
+
+SDK_LOCAL_GIT_BLOB=8d90ba2217e911cb7416ca0c815a93bc12446e81
+
+SDK_REMOTE_GIT_BLOB=8d90ba2217e911cb7416ca0c815a93bc12446e81
+
+SDK_REMOTE_BYTES=15191073
+
+SDK_REMOTE_SHA256=a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478
+
+SDK_BYTE_READBACK=VERIFIED
+
+bash: line 164: SDK_BYTE_READBACK: unbound variable
+
+denisrazuvaev@MacBook-Pro ~ %
+```
+
+## Verified archive facts
+
+- The local gzip identity check passed: 15,191,073 bytes; SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`.
+- Git push advanced `main` from `0330dc23fa453b30a9eb5c8fe983073fc6dacee0` to `c73856e5baf28eb62b34c62811a8b89d87e7482c`.
+- Local and remote Git blob IDs match: `8d90ba2217e911cb7416ca0c815a93bc12446e81`.
+- Remote object size and SHA-256 match the local artifact; the supplied output reports `SDK_BYTE_READBACK=VERIFIED`.
+- The shell then exited under `set -u` because `SDK_BYTE_READBACK` was referenced while unset at line 164. Therefore the wrapper's final status block did not execute. This wrapper error occurred after the Git push and after the output above reported the matching remote identity/readback.
+- Independent GitHub API verification on the new `main`: root entries exactly `archive` and `j.txt`; `j.txt` blob unchanged at `373cef88ca2876c342b2a778cafdeff4b2d68986`; recursive tree 344 entries with `truncated=false`; SDK file exists at `archive/data/SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz`, blob `8d90ba2217e911cb7416ca0c815a93bc12446e81`, size 15,191,073 bytes.
+
+This receipt preserves the chat-provided excerpt and the independently verified repository facts. It is not a substitute for the original complete terminal log.
