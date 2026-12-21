@@ -152,6 +152,12 @@ def address_text(value):
     return None if value is None else f"0x{value:X}"
 
 
+def pointer_or_null(value, label):
+    if value is None or value == "0x0":
+        return None
+    return address(value, label)
+
+
 def offset_value(value, label):
     require(isinstance(value, str) and value.startswith("+0x"), f"{label}: invalid offset {value!r}")
     try:
@@ -315,8 +321,7 @@ def build_reference_model(types, fields, lineages):
 
         for offset in sorted(required):
             item = candidates[offset]
-            pointer = address(item.get("pointer"), f"candidate pointer {address_text(field_ref)} +0x{offset:X}",
-                              allow_null=True)
+            pointer = pointer_or_null(item.get("pointer"), f"candidate pointer {address_text(field_ref)} +0x{offset:X}")
             roles = item.get("roles")
             require(isinstance(roles, list), "Candidate pointer roles is not a list")
             raw_status = item.get("target_status")
