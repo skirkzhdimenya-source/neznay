@@ -8,7 +8,8 @@ import sys
 from pathlib import Path
 
 CP37_SIZE = 998_715_392
-CP37_SHA = "20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0"
+CP37_SQLITE_SHA256 = "20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0"
+CP37_SIDECAR_SHA256 = "9b078f0c0a47219d079cbbeb06cfbbb248d43e216acbae96e6b964adad2bd673"
 CP38_SIZE = 53_800_960
 CP38_SHA = "17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd"
 CP32_SHA = "a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478"
@@ -167,8 +168,9 @@ def verify_manifests(db37, db38):
         "FROM sdk_nested_manifest WHERE singleton=1"
     ).fetchone()
     require(m38 is not None and m38["schema_version"] == CP38_SCHEMA, "CP38 manifest/schema mismatch")
-    require(m38["cp32_sha256"] == CP32_SHA and m38["cp37_sha256"] == CP37_SHA,
-            "CP38 upstream provenance mismatch")
+    require(m38["cp32_sha256"] == CP32_SHA, "CP38 CP32 provenance mismatch")
+    require(m38["cp37_sha256"] == CP37_SIDECAR_SHA256,
+            f"CP38 CP37 sidecar provenance mismatch: {m38.get('cp37_sha256')}")
     require(m38["nested_field_count"] == EXPECTED_NESTED and m38["nested_relation_count"] == EXPECTED_NESTED_REFS,
             "CP38 nested manifest count mismatch")
     counts = {
@@ -189,7 +191,7 @@ def verify_manifests(db37, db38):
 
 def run(args):
     p37, p38 = Path(args.cp37_db).expanduser(), Path(args.cp38_db).expanduser()
-    sha37 = verify_file(p37, CP37_SIZE, CP37_SHA, "CP37 SQLite")
+    sha37 = verify_file(p37, CP37_SIZE, CP37_SQLITE_SHA256, "CP37 SQLite")
     sha38 = verify_file(p38, CP38_SIZE, CP38_SHA, "CP38 SQLite")
     db37, db38 = open_readonly(p37), open_readonly(p38)
     try:
@@ -334,10 +336,12 @@ def self_test():
     require(counts == {"A": 2, "B": 1}, "counter behavior failed")
     require("ByteProperty" in NUMERIC_FIELD_CLASSES and "EnumProperty" not in NUMERIC_FIELD_CLASSES,
             "numeric class set failed")
+    require(CP37_SQLITE_SHA256 != CP37_SIDECAR_SHA256 and len(CP37_SIDECAR_SHA256) == 64,
+            "CP37 SQLite/sidecar provenance identities must remain distinct")
     require(target_identity(0x10, None, {0x10: {"field_class":"IntProperty","field_name":"N"}}, {}, {})[0]
             == "CANONICAL_FFIELD", "canonical target resolution failed")
     print("CP50_SELF_TEST=PASS")
-    print("CP50_SELF_TEST_CASES=8")
+    print("CP50_SELF_TEST_CASES=9")
 
 def main():
     if sys.argv[1:] == ["--self-test"]:
