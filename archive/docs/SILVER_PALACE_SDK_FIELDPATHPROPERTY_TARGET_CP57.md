@@ -45,11 +45,11 @@ CP57 tests whether the 12 captured `+0x70` values really point to FFieldClass-li
 ### CP57 implementation
 
 - Source: `archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57.py`
-  - Commit: `b5bc344dded3d429d8bf7d858f7537e203d2fb30`
-  - Blob: `f4b9df1ec72f81b9651792ba495caae7ff37e2c9`
+  - Commit: `cafea866d3bc39cef795ec4a24ea9811cb425faf`
+  - Blob: `9c5f639dfd55e699c09b6df683a88e61705a8e4a`
 - Runner: `archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57_runner.py`
-  - Commit: `e88c1a97a5900eb83cafafa97603a064f1b6d48c`
-  - Blob: `bc275bf19fd233c54b57dc4009969ebf738b3285`
+  - Commit: `d16c07451465ba16150ed9b9e627b8e56658e2bd`
+  - Blob: `195862ef1b53a4b95aeecb75f01c09694849d9fe`
 - Runner pins the source and five existing reader dependencies, verifies Git blobs, runs `py_compile` and 8 source self-tests, executes the audit, and automatically archives report, terminal log and finalization receipt with Git blob and byte-for-byte readback checks. It also checks the repository root, unchanged `j.txt`, and non-truncated recursive tree.
 
 ## Exact CP57 checks
@@ -80,7 +80,7 @@ Expected audit gates: 12/12 source headers and raw slot values match; exactly 3 
 Use this immutable macOS Terminal command:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/e88c1a97a5900eb83cafafa97603a064f1b6d48c/archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57_runner.py -o /tmp/sp_cp57_runner.py && python3 /tmp/sp_cp57_runner.py
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d16c07451465ba16150ed9b9e627b8e56658e2bd/archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57_runner.py -o /tmp/sp_cp57_runner.py && python3 /tmp/sp_cp57_runner.py
 ```
 
 The runner uses the existing CP37 database and existing core; it does not create a dump or contact the live game process.
