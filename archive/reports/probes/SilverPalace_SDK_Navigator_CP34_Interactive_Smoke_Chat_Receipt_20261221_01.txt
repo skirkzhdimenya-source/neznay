@@ -1,0 +1,77 @@
+SILVER PALACE SDK NAVIGATOR — CP34 INTERACTIVE SHELL SMOKE TEST
+ARCHIVE_RECORD=CHAT_RECEIPT
+TRANSCRIPT_STATUS=NORMALIZED_TRANSCRIPTION_NOT_BYTE_IDENTICAL
+SOURCE=User-pasted macOS Terminal output in ChatGPT conversation
+DATABASE_PATH=/Users/denisrazuvaev/SilverPalace_SDK_Navigator_CP34_20261221_080718.sqlite
+DATABASE_MODE=READ-ONLY
+SCHEMA=silver-palace-core-sdk/1
+SOURCE_CATALOG_SHA256=3c398b17fb856e69c99fe6bbba061a317617f493e06bd2a935469952336ab06b
+INPUT_SDK_SHA256=a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478
+RECORD_COUNTS={'sdk_alias': 53, 'sdk_chain': 32726, 'sdk_field': 132274, 'sdk_type': 40639, 'total': 205693}
+
+COMMAND=help
+RESULT=PASS
+OUTPUT:
+Команды Navigator:
+  find <текст> [limit]        Поиск по именам типов и FFields
+  type <адрес|имя>            Сведения о типе и его source metadata
+  fields <адрес|имя> [limit]  ChildProperties/FField chain типа
+  chain <head> [limit]        Источники и упорядоченные поля цепочки
+  field <адрес>               FField, Owner, Previous, Next и metadata
+  super <адрес|имя>           Цепочка наследования вверх по SuperStruct
+  subclasses <адрес|имя>      Прямые наследники типа
+  list <category|class> [limit] Фильтр типов по категории/классу
+  aliases <адрес|имя>         Function/LuaFunction alias-связи
+  outer <адрес|имя>           Outer stub и статус его разрешения
+  stats                       Сводка базы и количества записей
+  help                        Эта справка
+  quit                        Выход
+
+COMMAND=stats
+RESULT=PASS
+OUTPUT:
+SCHEMA: silver-palace-core-sdk/1
+SOURCE CATALOG SHA256: 3c398b17fb856e69c99fe6bbba061a317617f493e06bd2a935469952336ab06b
+RECORD COUNTS: {'sdk_alias': 53, 'sdk_chain': 32726, 'sdk_field': 132274, 'sdk_type': 40639, 'total': 205693}
+INDEX COUNTS:
+  sdk_type: 40,639
+  sdk_chain: 32,726
+  sdk_alias: 53
+  sdk_field: 132,274
+INPUT SDK SHA256: a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478
+DATABASE MODE: READ-ONLY
+
+COMMAND=find Actor 5
+RESULT=PASS
+SEARCH: 'Actor'
+TYPES: 5 shown
+  TYPE 0x7888B0B10 AbilityTargetDataFromActor Function/UFUNCTION
+  TYPE 0x7888B0C10 AbilityTargetDataFromActorArray Function/UFUNCTION
+  TYPE 0x78B0AAC10 AbilityTask_ApplyRootMotionMoveToActo... Class/UCLASS
+  TYPE 0x78B0AC810 AbilityTask_SpawnActor Class/UCLASS
+  TYPE 0x7B1154810 ABP_PlotActor_Common_C AnimBlueprintGeneratedClass/UCLASS
+FFIELDS WITH EXTRACTED NAME: 5 shown
+  FIELD 0x789C0AEF0 ActiveActor ObjectProperty owner=0x7912A48D0
+  FIELD 0x789DBA630 ActiveRegionScaleFactors StructProperty owner=0x79133EA10
+  FIELD 0x75E8B0470 Actor ObjectProperty owner=0x76E905110
+  FIELD 0x76A9DB030 Actor ArrayProperty owner=0x76E904D10
+  FIELD 0x76AD22270 Actor ObjectProperty owner=0x76E8CA910
+
+COMMAND=quit
+RESULT=PASS
+OBSERVATION=Shell returned to the macOS Terminal prompt after quit.
+
+SMOKE_TEST_SUMMARY:
+HELP=PASS
+STATS=PASS
+FIND=PASS
+QUIT=PASS
+TYPE_LOOKUP=NOT_YET_RUN
+FIELDS_LOOKUP=NOT_YET_RUN
+CHAIN_LOOKUP=NOT_YET_RUN
+DATABASE_CHECK_FROM_PREVIOUS_RUN=PASS
+FPropertyLayoutValidated=NO
+
+LIMITATION=This Chat Receipt is a normalized transcription of the user's chat paste; it is not the byte-identical local Terminal log. No standalone local terminal log was supplied in this turn.
+
+END_OF_RECEIPT
