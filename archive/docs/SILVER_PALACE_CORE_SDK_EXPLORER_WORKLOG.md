@@ -3700,3 +3700,41 @@ Status: `PREPARED_NOT_RUN`. Do not claim a SQLite database exists yet. The user 
 6. After build/check pass, open the interactive shell and exercise representative lookups before calling CP34 complete.
 
 No CP32 regeneration, core read/capture, process attach, live-memory read, game write or IDA mutation. `FPropertyLayoutValidated=NO` remains. The Navigator must not represent an unresolved/non-exported Outer stub as a broken type edge.
+
+
+## CP34 first user run — synthetic manifest snapshot gate corrected
+
+The user ran CP34 source commit `f9bd282a5ee761f234688ac25eb092a8485ba132`, Git blob `b3208062c4f898389f4dceadf3be1f92ec8f7ef9`. Source identity and exact CP32 gzip identity passed; macOS `py_compile=0`. The self-test stopped at its first manifest validation with:
+
+```text
+CP34_ERROR=SDK snapshot counts changed: {'sdk_type': 4, 'sdk_chain': 1, 'sdk_alias': 1, 'sdk_field': 2, 'total': 9}
+SELF_TEST_EXIT_STATUS=2
+BUILD_EXIT_STATUS=SKIPPED
+CHECK_EXIT_STATUS=NOT_RUN
+DATABASE_CHECK_STATUS=NOT_RUN
+CP34_STATUS=FAILED
+```
+
+This was a CP34 test-policy bug, not an SDK data failure. `validate_manifest` required the production CP32 snapshot counts (40,639 types / 32,726 chains / 53 aliases / 132,274 fields / 205,693 total) even for its deliberate four-type synthetic in-memory fixture. The real build must keep the production count gate; the synthetic self-test must only verify that its own manifest totals equal its own record counts.
+
+### First run evidence archived
+
+- Build report: `archive/reports/probes/SilverPalace_SDK_Navigator_CP34_Run_20261221_080402.txt`; Git blob `ddddd67877fff5a08d29ece2ac131299248faf7e`; upload commit `e9758cbb0bdd2debc0796c74076743055421b9e6`; byte readback VERIFIED.
+- Sealed terminal log: `archive/reports/probes/SilverPalace_SDK_Navigator_CP34_Terminal_20261221_080402.txt`; SHA-256 `20e59f36632dd7d8b3da15cc2b1b2daaec0b36e44de3bba59b84695703715dc2`; Git blob `a3914d8e395cd1db4fc295510c6218cb81e0d54b`; upload commit `a9825e8967909d3a38e61e8e4cc2663383bbeb61`; byte readback VERIFIED.
+- User-pasted terminal excerpt stored as normalized Chat Receipt (not byte-identical to local log): `archive/reports/probes/SilverPalace_SDK_Navigator_CP34_Manifest_SelfTest_Failure_Chat_Receipt_20261221_080402.txt`; Git blob `2ece3232201f4ffeb6cf7583211726f4f8678d7f`; commit `200290a58a10f95c9d824ecd44215f91b8433514`; content readback VERIFIED.
+
+### CP34 manifest gate correction — prepared, not run
+
+Updated `archive/source/tools/core_sdk_explorer/reflection_sdk_navigator_cp34.py`:
+- Corrected immutable source commit: `644ef9b0998fc5caeff0fe1ce37f225922a60e4b`.
+- Git blob: `c5a12da11f95aff2e25107c5fd99141355a71a69`.
+- Exact GitHub source readback VERIFIED.
+- `validate_manifest(..., enforce_snapshot=True)` now keeps exact production count validation by default.
+- Only the synthetic in-memory self-test calls `validate_manifest(..., enforce_snapshot=False)`; it still verifies schema, pinned source catalog hash/size, address format and consistency of declared record counts against its own fixture.
+- The real CP32 build call leaves strict snapshot enforcement enabled; no production safeguard was weakened.
+
+Updated guide: `archive/docs/SILVER_PALACE_SDK_NAVIGATOR_CP34.md`, blob `b6bcba5ad2290ce9476e49a7f8e73b3525b823f6`; readback VERIFIED.
+
+Next user run must re-download the immutable corrected source, run `py_compile`, all 10 synthetic checks, build a fresh local SQLite path from the existing pinned CP32 gzip, execute the read-only `check`, then archive report and sealed terminal log. The previous database path was reported in the failed run, but build was skipped before DB creation; still use a new timestamped output path to preserve the no-overwrite rule.
+
+Current status remains `PREPARED_NOT_RUN`. No CP32 regeneration, core read/capture, process attach, live-memory read, game write or IDA mutation. `FPropertyLayoutValidated=NO` remains.
