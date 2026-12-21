@@ -4138,3 +4138,62 @@ The exact user-pasted terminal result is preserved as a Chat Receipt (not repres
 **CP37 is now COMPLETE, including data/report/terminal archival and binary byte readback.** Its derived artifacts are the CP37 JSONL sidecar in `archive/data/`, report and sealed terminal in `archive/reports/probes/`, and local SQLite navigator on the user's Mac. CP32 remains unchanged. `FPropertyLayoutValidated=NO` remains.
 
 The main SDK gap exposed by CP37 is now concrete: 10,784 nested FField child references have known addresses and CP19-validated Owner-tag-0 relationships, but CP32 does not contain their complete name/class/type identities. Next stage should materialize only those already-known addresses from the existing core using the proven CP15/CP19 FField decoder, classify each target's FFieldClass, owner, name and subclass payload, and create a separate deduplicated nested-field layer. No broad rescan is justified. After nested FField identities are included, continue the primary project sequence with UFunction parameter/type/return/out flags, parameter size and `Func` classification.
+
+
+## CP38 prepared — targeted materialization of CP19-validated nested FField references (2026-12-21)
+
+### Objective and relationship to the main SDK
+
+CP37 exposed the exact next gap: 10,784 `NESTED_FFIELD_CHILD` parent/slot relationships whose target addresses had been decoded and owner-validated by CP19, but whose nested FField identities were not part of CP32's canonical ChildProperties field set. CP38 is designed to materialize these known addresses and add their names, FFieldClass identities, raw header data, optional subclass extension data and class-specific pointer candidates to a separate SDK layer.
+
+This is not a new general FField/ChildProperties scan. The only candidate addresses CP38 may dereference are target addresses from the pinned CP37 sidecar.
+
+### Source, documentation and pins
+
+- Source: `archive/source/tools/core_sdk_explorer/reflection_catalog_nested_ffield_materialization_cp38.py`.
+- Current implementation commit: `7a41bba75de96e44d00c761c18c1d6bcdac44f33`.
+- Current Git blob: `6ca5d772c1c5d83c711e05947a5b329842228098` (40,257 UTF-8 bytes).
+- Guide: `archive/docs/SILVER_PALACE_SDK_NESTED_FFIELDS_CP38.md`.
+- Guide blob: `f7f8b75641b7edc9b122c279793e9d03a4948515`.
+- The CP32 and CP37 dataset paths, exact sizes and SHA-256 values are pinned in source. The existing UObject registry gzip is also size/hash-pinned. The existing core is checked by CP15 initialization for the expected size, slide, runtime UObject array and known FName controls.
+
+CP38 uses the existing helpers, all pinned to immutable dependency revision `042a1095a7868a31bf49ca9e11f3f27646203dfc`:
+- core address-space parser blob `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`;
+- GUObjectArray discovery blob `4bb17b8beb7ac35745a1a78aff1e6d4628077838`;
+- UObject reflection relationship reader blob `8aa08cdcd167ac89b8ffc23cc0d5203cf2a1db9f`;
+- CP14 UStruct/ChildProperties validator blob `2baaf1dc62175827f23c89dff91f288f6d42b409`;
+- CP15 FField reader blob `a7d8212da067a503290b2f38f96cb7b2656da1ae`;
+- CP18 FField extension decoder blob `b9a1fe2df393d12190e90522a1e9226dc0aebb86`;
+- CP19 nested-field signature/Owner/name validator blob `023c27669ffa2b44ee6883eddec4ed2cccfd5734`.
+
+### Materialization gates
+
+For each CP37 nested reference CP38 verifies that:
+- its source parent address/class/name exists in CP32;
+- the source pointer at the exact parent extension slot equals the CP37 target address;
+- the target is external to the CP32 canonical field set and passes the same CP19 `candidate_field` signature rule;
+- its FFieldClass descriptor and name resolve cleanly;
+- Owner tag is 0 and Owner points to the exact parent FField;
+- Array/Set/Optional exact-name and Map `_Key`/`_Value` aggregate counters match CP19.
+
+The source review identified that 10,784 is the number of relationships, **not a known unique target-address count**. CP19 did not publish a unique-address census. CP38 therefore deduplicates by target address, allows a single target referenced from multiple slots of the same parent, rejects cross-parent reuse, and outputs separate object and relationship rows. The number of unique nested FFields is measured at runtime and is not hardcoded to 10,784.
+
+The 0x60-byte subclass extension is read where available. If an identity/header validates but its optional extension read does not, CP38 retains the field identity with explicit extension status and marks subclass payload completeness PARTIAL rather than dropping the object or claiming the extension was read.
+
+### Expected outputs
+
+- Separate compressed JSONL with one deduplicated `sdk_nested_ffield` object per unique target and one `sdk_nested_ffield_relation` per source/slot relationship.
+- Local SQLite with `sdk_nested_ffield` and `sdk_nested_ffield_relation` tables and name/class/parent/target indexes.
+- Report with unique-target count, 10,784 relationship count, field-class histogram, CP19 name counters, extension completeness, read counters, safety invariants and SQLite integrity.
+
+Nested-child pointers discovered inside newly materialized FFields are recorded as further candidates but are not recursively followed by CP38. This separates initial known-address materialization from any later recursive closure investigation.
+
+### Status
+
+**PREPARED_NOT_RUN.** The source and guide were read back from main with the recorded Git blobs. User-side downloads of the seven immutable dependencies and CP38 source, source blob checks, `py_compile`, 14 self-tests, targeted core read, JSONL/SQLite build and automatic report/dataset/terminal archival have not yet been run. No runtime completion is claimed. No IDA action is planned or required.
+
+Safety invariants: use only existing `~/sp.multikey.core` via read-only mmap and the pinned CP32/CP37/registry inputs; do not capture another core, attach to the game, read live memory, write game memory or mutate IDA. `FPropertyLayoutValidated=NO` remains.
+
+### Next primary SDK stage
+
+After CP38 validates and archives, review whether its materialized nested fields contain further nested-child pointers that are needed to make container property types complete. Then progress to the main UFunction work: parameter fields and types, return/out/parm flags, parameter block size, FunctionFlags and native/thunk/interpreter `Func` classification.
