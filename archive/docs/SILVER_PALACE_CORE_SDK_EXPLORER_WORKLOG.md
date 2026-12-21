@@ -3305,3 +3305,27 @@ Rerun the CP28 audit using only commit `f0f4b5662972b169ed85a11bc603b5fb6d41d7f3
 - At the user's final archive verification: `GITHUB_ARCHIVE_STATUS=SUCCESS`; report and terminal Git blob equality / byte readback VERIFIED; root exactly `archive/` and `j.txt`; `j.txt` unchanged at blob `373cef88ca2876c342b2a778cafdeff4b2d68986`; recursive tree 330 entries, `truncated=false`; main `fad8487f2a24362a36da9c1978afc338800b604a`.
 - After separately saving the Chat_Receipt, main advanced; all three CP30 evidence artifacts were read back, root remains `archive/` and `j.txt`, and the recursive tree is complete.
 - Next: CP31 offline alias reconciliation against CP29. No core reread or IDA work is needed. Keep `FPropertyLayoutValidated=NO`.
+
+## CP31 prepared — offline Function / LuaFunction shared-chain reconciliation (2026-12-21)
+
+### Why CP31 follows CP30
+
+- CP30 found 139 distinct FField addresses present in two ChildProperties source lists, yielding 139 extra chain memberships and exactly 139 source-owner mismatches. No fields are absent; all stored Next edges exactly match the recorded per-chain ordering, with no cross-owner Next edges or cycles.
+- This matches the already independently resolved CP15/CP16 exception family from the same existing 1.0.0.31 core snapshot: 53 pairs of a canonical Function and same-named LuaFunction share one ChildProperties head; the normalized FField Owner is the canonical Function in all 53 groups; the 139 nodes across those shared chains are well-formed and NULL-terminated.
+- CP29 retains both Function and LuaFunction rows, so CP31 performs an offline join to confirm that the 139 repeated addresses in CP30 are exactly those 53 pairs in the corrected export. CP31 must not reread the core or assume the earlier explanation without checking the actual CP29 rows.
+
+### Immutable source and scope
+
+- Added archive/source/tools/core_sdk_explorer/reflection_catalog_alias_reconciliation_cp31.py.
+- Commit: 4660faaaf03900a8a1a696fd2f469e2abe8753b2.
+- Git blob: fd830ffc44339a19b738d87ddb222e97cd2a6e36.
+- The source was fetched from main after creation and its complete content readback matched the submitted source; 21,821 characters / 461 lines.
+- It hard-pins only the CP29 gzip (15,676,358 bytes; SHA-256 3c398b17fb856e69c99fe6bbba061a317617f493e06bd2a935469952336ab06b).
+- It joins every source type's ChildProperties head/list against FField rows; groups duplicate field memberships by shared head and the two type sources; verifies canonical Function versus LuaFunction class pair, same reflected name, same Outer, identical head and complete field-address sequence, NULL termination, and that every repeated FField Owner points to the canonical Function. It also checks for non-alias owner mismatches and unexpected multi-source heads.
+- Expected pass criteria: 139 distinct duplicate fields, each with membership count 2; 139 extra membership occurrences; exactly 53 shared heads, each referenced by exactly two types; all 53 pairs are Function/LuaFunction with same name/Outer/chain and canonical owner; all 139 fields are reconciled; no other Owner mismatches; no missing fields or malformed chains.
+- Synthetic self-tests cover pointer parsing, a valid shared pair, differing names and invalid pair classes. User-side compile/self-tests/runtime have not yet been run.
+- No core read/capture, process attach, live-memory read, game write or IDA mutation. FPropertyLayoutValidated=NO remains.
+
+### Next user action
+
+Download the immutable CP31 source from commit 4660faaaf03900a8a1a696fd2f469e2abe8753b2, verify blob fd830ffc44339a19b738d87ddb222e97cd2a6e36, run python3 -m py_compile, then --self-test, then the actual offline alias reconciliation on the already existing CP29 gzip. Automatically archive the report and sealed Terminal log under archive/reports/probes/, verifying both Git blobs and byte readbacks, root layout, unchanged j.txt, and recursive truncated=false. Do not repeat CP30 or access the core.
