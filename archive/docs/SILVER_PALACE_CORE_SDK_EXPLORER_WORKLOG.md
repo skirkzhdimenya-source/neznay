@@ -4379,3 +4379,62 @@ CP39 intentionally reports:
 ### Next step after the user run
 
 Use the actual CP39 correlations to select a small number of UFunction header offsets and property flag bits that have broad independent support. Then validate with representative functions with no params, ordinary params, out params and return fields, and use native-use/registration evidence where needed. Only then create a semantic follow-up that names parameter direction, return offset, parameter size and execution dispatch. IDA naming, if warranted, must be incremental and separately verified.
+
+
+## CP39 first Mac attempt — self-test blocked before UFunction/core reads (2026-12-21 10:11:29)
+
+### User-supplied result preservation
+
+The complete user-pasted terminal excerpt is preserved as a Chat Receipt, not claimed to be a byte-identical local scrollback file:
+- `archive/reports/probes/SilverPalace_SDK_UFunction_Header_Survey_CP39_Chat_Receipt_20261221_101129.txt`
+- Git blob `8c1d75f9f67bd22f3003be3851de6a39653600a2`, 6,771 bytes.
+
+The wrapper's sealed local Terminal log was separately uploaded and byte-readback verified:
+- `archive/reports/probes/SilverPalace_SDK_UFunction_Header_Survey_CP39_Terminal_20261221_101129.txt`
+- Git blob `26ba4c13bb7fd87fe66fd7f31938740199ad3610`, 6,045 bytes.
+- Upload commit `9d5f0853c68b241e9ebf08bc0cd893f4542a6306`.
+- Local/remote Git blob matched; wrapper printed `ARCHIVE_READBACK=VERIFIED`.
+
+The wrapper's final status was `PROBE_EXIT_STATUS=1`, `PROBE_STATUS=NOT_CREATED`, `GITHUB_ARCHIVE_STATUS=FAILED_OR_PARTIAL`; data and report were not created, so no CP39 survey output exists from this attempt. Root/tree checks were skipped by the wrapper because it only performs them after data and report uploads; their NOT_VERIFIED markers are not evidence of repository corruption.
+
+### What passed before the stop
+
+- All six CP15/CP14/CP39 source files downloaded from immutable revisions and matched expected Git blob IDs.
+- All six Python sources passed `py_compile`.
+- CP32 canonical SDK input passed: 15,191,073 bytes, SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`.
+- UObject registry input passed: 61,276,873 bytes, SHA-256 `ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672`.
+- Existing `~/sp.multikey.core` size check passed at 11,733,532,672 bytes.
+- GitHub authentication passed and the pre-run `j.txt` baseline matched `373cef88ca2876c342b2a778cafdeff4b2d68986`.
+
+### Failure and correction
+
+CP39 stopped at its synthetic self-test, before the UFunction survey build was called. The failure was:
+`RuntimeError: Qword pointer summary test failed`.
+
+Root cause: `candidate_header_summaries` uses `row["pointer_classes"].get(offset)`. When the synthetic pointer-class map omits the offset, this returns Python `None`, so `collections.Counter` stores a `None` key. The test incorrectly indexed the Counter with string `"None"`.
+
+Corrected the self-test expectation from:
+`statuses["None"]`
+to:
+`statuses[None]`.
+
+This was a test-only fix. The survey algorithm, input handling, header scanning and semantic candidate ranking were not changed by this correction.
+
+Corrected source:
+- `archive/source/tools/core_sdk_explorer/reflection_catalog_ufunction_header_parameter_survey_cp39.py`
+- commit `ed2461b07306cdefb7b067458ac12e9cd0027b37`
+- Git blob `d602f2c9d4dc0067b30ff53117270535b4f7c079`
+- 54,511 UTF-8 bytes.
+
+The corrected source has been read back from main. The source change is a syntactically valid one-line Python subscript edit, but the corrected Mac-side `py_compile` and self-test have **not** yet been run. Do not claim CP39 self-test PASS or a survey result until the user reruns the corrected immutable source.
+
+### Current state / next action
+
+- CP39 status remains **PREPARED_NOT_RUN** for the actual UFunction survey.
+- No CP39 UFunction header windows were read.
+- No CP39 JSONL dataset or report was created.
+- No new core capture, process attachment, live-memory read, game memory write, IDA read or IDA mutation occurred.
+- CP32 and the existing registry/core remain unchanged.
+- `FunctionFlagsValidated=NO`, `ParmsSizeValidated=NO`, `NumParmsValidated=NO`, `ReturnValueOffsetValidated=NO`, `NativeFuncClassificationValidated=NO`, and `FPropertyLayoutValidated=NO` remain.
+
+Next step: provide a corrected Terminal wrapper pinned to immutable source commit `ed2461b07306cdefb7b067458ac12e9cd0027b37` / blob `d602f2c9d4dc0067b30ff53117270535b4f7c079`. It must rerun the six source compile checks and CP39 self-test before calling the survey build. Retain the already archived 10:11 terminal and chat receipt; do not overwrite or duplicate them.
