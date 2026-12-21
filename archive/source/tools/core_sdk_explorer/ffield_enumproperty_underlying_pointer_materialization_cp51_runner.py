@@ -316,7 +316,7 @@ def main():
         archive_file(REPORT, "REPORT")
         archive_file(LOG, "TERMINAL_LOG")
         after = repo_invariants("POST_REPORT_AND_LOG")
-        GITHUB_ARCHIVE_STATUS = "IN_PROGRESS"
+        GITHUB_ARCHIVE_STATUS = "REPORT_AND_TERMINAL_SUCCESS"
     except Exception as exc:
         GITHUB_ARCHIVE_STATUS = "FAILED"
         emit(f"GITHUB_ARCHIVE_ERROR={type(exc).__name__}: {exc}")
@@ -327,6 +327,7 @@ def main():
         f"CP51_TAG={TAG}",
         f"PROBE_EXIT_STATUS={PROBE_EXIT_STATUS}",
         f"GITHUB_ARCHIVE_STATUS={GITHUB_ARCHIVE_STATUS}",
+        "FINALIZATION_RECEIPT_STATUS=SELF_ARCHIVE_IN_PROGRESS",
         f"PREFLIGHT={json.dumps(before, sort_keys=True)}",
         f"POST_REPORT_AND_LOG={json.dumps(after, sort_keys=True)}",
     ]
