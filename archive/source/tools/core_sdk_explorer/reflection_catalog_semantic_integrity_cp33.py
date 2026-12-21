@@ -523,7 +523,7 @@ def synthetic_fixture():
     records = [
         {
             "record_type": "sdk_manifest", "schema_version": SCHEMA_VERSION,
-            "source_catalog_sha256": "3c398b17fb856e69c99fe6bbba061a317617f493e06bd2a93593c23a59eb5",
+            "source_catalog_sha256": "3c398b17fb856e69c99fe6bbba061a317617f493e06bd2a935469952336ab06b",
             "source_catalog_bytes": 15_676_358,
             "address_format": "hexadecimal string",
             "canonicalization": {
@@ -583,7 +583,7 @@ def synthetic_fixture():
             "source_metadata": {"row_status": "OK", "childproperties_source_category": "USCRIPTSTRUCT"},
         },
     ]
-    records[0]["source_catalog_sha256"] = "3c398b17fb856e69c99fe6bbba061a317617f493e06bd2a93593c23a59eb5"
+    records[0]["source_catalog_sha256"] = "3c398b17fb856e69c99fe6bbba061a317617f493e06bd2a935469952336ab06b"
     return records
 
 
