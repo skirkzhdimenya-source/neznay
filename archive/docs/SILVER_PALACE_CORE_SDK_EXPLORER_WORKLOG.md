@@ -4498,3 +4498,73 @@ Remain explicitly unvalidated:
 ### Next concrete step
 
 A narrow independent validation pass should focus on +0xB4/+0xB6/+0xB8/+0xD8 and candidate FField flag bits 7/10. Select canonical UFunctions representing zero parameters, ordinary inputs, out parameters, a unique return field, multiple parameter flags and Blueprint-generated locals. Reconcile header bytes with field-chain membership/extent, then validate the candidate header fields and +0xD8 through actual code/registration references. Do not repeat broad UFunction/FField scans and do not assign standard Unreal names merely from CP39 correlations.
+
+
+## CP40 prepared — UFunction header/native-use cross-check in IDA (2026-12-21)
+
+### Objective and reason
+
+CP39 completed its full candidate survey and ranked four header candidates:
+- +0xB4 U8 correlates exactly with candidate FField +0x38 bit-7 counts for all 23,088 canonical UFunctions.
+- +0xB6 U16 matches maximum child-field extent for 19,193/19,933 comparable functions.
+- +0xB8 U16 matches the candidate +0x44 offset of a unique candidate-bit-10 field for 9,882/9,882 functions with exactly one such field.
+- +0xD8 qword is classified as main-image executable for 23,136/23,141 UFunction rows.
+
+These remain candidates. CP40 is the next static IDA cross-check. It must not repeat CP23's broad instruction scan, and it must not apply standard Unreal names merely from CP39 correlations.
+
+### Source and guide
+
+Source:
+- archive/source/tools/core_sdk_explorer/ufunction_header_native_use_ida_probe_cp40.py
+- Initial implementation commit: 315e5d0948e72a9a06887eb0cb0c76cd660bee10.
+- Final source commit after bounding per-function disassembly windows: 1e13ef9cc45078d264b2c36c32b07e6f64dbb55f.
+- Final source Git blob: 82eeadaa330f50a0f65d2940150dbb84cf52f305.
+- Source readback from main matched the committed content exactly (34,353 characters).
+
+Guide:
+- archive/docs/SILVER_PALACE_SDK_UFUNCTION_NATIVE_USE_CP40.md
+- Git blob: aa6499db1d2d6d3ae1fc619e75f0d78df1ca29c7.
+- Guide readback matched the created UTF-8 content exactly (6,380 characters).
+
+### Pinned CP39 sidecar / address domain
+
+CP40 consumes only the already archived CP39 sidecar:
+- archive/data/SilverPalace_SDK_UFunction_Header_Survey_CP39_20261221_103305.jsonl.gz
+- 3,129,643 bytes.
+- SHA-256 bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987.
+- Git blob f0c7e3624f91a6c9765b9d6f9ce0908acbe33ce5.
+- Immutable data revision for download: c141113867f0dd86e68043ec19f035d538dd835e.
+
+Expected JSONL record counts: 1 manifest, 23,141 UFunction header candidates, 53,057 canonical child-field candidates; total 76,199. CP40 rejects incorrect byte size, SHA-256 or record counts.
+
+Address conversion is explicit. CP35 confirmed the core executable's runtime slide is 0x4D0000, and the active IDA image base is 0x100000000. Therefore every CP39 embedded-main-image runtime function pointer is converted into the IDA preferred-VA domain by subtracting exactly 0x4D0000. The IDA input is gated by:
+- 223,521,760 bytes.
+- SHA-256 978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b.
+- LC_UUID 149022EB5FDB350F8818F8AB7AE9DAA0.
+- image base 0x100000000.
+
+This prevents direct comparison of runtime VAs with preferred IDA EAs and refuses the probe if the active input is different.
+
+### Probe behavior
+
+1. **+0xD8 target map:** inspect all 23,141 UFunction rows whose CP39 +0xD8 candidate is classified as MAIN_IMAGE_EXEC; convert the target using the CP35 slide; classify as exact IDA function entry, function interior, no function, no segment, or unloaded/non-code. Report unique targets and shared target frequencies, with bounded instruction samples for exact entries.
+2. **Targeted UE/UFunction code-use scan:** collect only IDA functions reached by strings or existing names containing UFunction, ProcessEvent, ProcessInternal, ParmsSize, NumParms, ReturnValueOffset, FunctionFlags, ExecFunction or CallFunction. Within those functions only, inspect exact ARM64 displacement operands +0xB4/+0xB6/+0xB8/+0xD8, then emit bounded local disassembly, callers/callees and selected Hex-Rays pseudocode.
+3. **Representative sidecar cases:** select canonical UFunctions with zero candidate-bit-7 child fields, exact +0xB4/bit-7 and +0xB6/extent matches, and unique candidate-bit-10 fields whose offset matches +0xB8. Also include CP39-reported function examples where present. Print the corresponding child field identities/classes and candidate values without assigning names.
+
+Per-function disassembly windows are capped at 12 contexts and the report decompiles only a small bounded set. No global instruction-displacement census is run.
+
+### Safety and interpretation limits
+
+- Existing IDA database only; static inspection.
+- No process attachment, live-memory read, game write, core capture, IDB rename, comments, byte patches, type changes or structure mutation.
+- No broad scan.
+- +0xD8 mapping to an IDA function entry supports an executable function-pointer interpretation, but is not alone proof of UFunction::Func or native/exec-thunk/Blueprint VM dispatch semantics.
+- Exact offset loads in UE/UFunction-anchored code need caller/callee and same-object-base context; a bare ARM64 displacement hit is not semantic proof.
+- ChildProperties includes Blueprint-generated locals/temporaries. Candidate bits 7/10 remain unnamed.
+- UFunctionMemberNamesPromoted=NO, CPFBitNamesPromoted=NO, NumParmsValidated=NO, ParmsSizeValidated=NO, ReturnValueOffsetValidated=NO, NativeFuncClassificationValidated=NO, FPropertyLayoutValidated=NO.
+
+### Execution status / next action
+
+**PREPARED_NOT_RUN.** The assistant has not executed this source in IDA and does not claim py_compile or IDA runtime success. The user must download the exact immutable source, verify Git blob 82eeadaa330f50a0f65d2940150dbb84cf52f305, download and verify the CP39 sidecar, run python3 -m py_compile, then execute exactly /tmp/ufunction_header_native_use_ida_probe_cp40.py in the existing IDA database through **File → Script file…**.
+
+The script writes /tmp/SilverPalace_UFunction_Header_Native_Use_IDA_CP40_<timestamp>.txt and copies the full report to the macOS clipboard. Review the report before any semantic naming. No rename/comment/type delta is part of CP40.
