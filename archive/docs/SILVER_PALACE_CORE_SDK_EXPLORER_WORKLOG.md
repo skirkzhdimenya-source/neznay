@@ -5633,3 +5633,44 @@ Prepare a targeted read-only materialization of the EnumProperty +0x70 relation,
 The purpose is to determine whether the 405 nested file-backed pointers are true numeric FFields and to recover canonical EnumProperty +0x70 values that CP37 metadata did not include. Promote no member name or semantic relation until the full populations reconcile.
 
 **CP50: COMPLETE for its stated offline scope. Roadmap item 2 — FField/FProperty remains OPEN. UFunction/item 3 is still blocked.**
+
+
+## CP51 prepared — targeted EnumProperty +0x70 materialization (2026-12-21)
+
+CP50 is complete for its stated offline catalog-reconciliation scope. CP51 now implements the next targeted check from the previous CP50 decision gate. **CP51 is PREPARED_NOT_RUN: no actual core read, CP51 self-test, compile, or Mac audit result is claimed yet.** Roadmap item 2 remains OPEN; \`FPropertyLayoutValidated=NO\`; do not start UFunction/item 3.
+
+### Exact scope and method
+
+- Source populations are pinned by the validated CP37/CP38 SQLite catalogs: 4,858 canonical EnumProperty rows and 405 nested EnumProperty rows.
+- CP51 opens both SQLite databases with \`mode=ro\` and \`PRAGMA query_only=ON\`, verifies exact file sizes, SHA-256, schema/provenance manifests, expected table counts and SQLite integrity.
+- It reuses CP15 core initialization and the existing \`~/sp.multikey.core\` read-only mmap. CP15 rechecks the embedded UObject array and FName pool against the captured-build controls.
+- For each known source address, CP51 reads only the qword at +0x70. It preserves NULL and failed-read cases; compares nested values with the saved CP38 \`pointer_slots_raw\` slot; and records/reconciles any canonical CP37 +0x70 metadata slot that is present.
+- It deduplicates non-NULL targets and validates each distinct target once. It first classifies exact canonical FField, nested FField, exported Reflection type, and UObject registry identities. Otherwise it reuses CP19.candidate_field and CP15.read_field to inspect the FField header, vtable, FFieldClass descriptor/name, FName and Owner.
+- Owner is classified from the actual raw/tagged pointer: exact referencing parent, another EnumProperty source, another canonical/nested FField, UObject, NULL or unresolved. It is not assumed to be the source field.
+- It does not scan for unknown addresses, follow Next/ChildProperties or secondary payload pointers, create a new core, attach to a live process, access IDA or write game memory. No member name, flags or property semantics are promoted.
+
+### Immutable CP51 artifacts
+
+- Source: \`archive/source/tools/core_sdk_explorer/ffield_enumproperty_underlying_pointer_materialization_cp51.py\`
+  - commit \`d545785e53bee661e28f3fce531d13192767a689\`
+  - Git blob \`49d49a3dc221d96c4b2b3728cc01dc5267a8a8f5\`
+- Runner: \`archive/source/tools/core_sdk_explorer/ffield_enumproperty_underlying_pointer_materialization_cp51_runner.py\`
+  - commit \`92a417d6497074dbcd8aee00d43f98e2fcd12ef9\`
+  - Git blob \`d094e77484b5887e2c1ca081483f8813b9b0f1b1\`
+- Guide: \`archive/docs/SILVER_PALACE_SDK_ENUMPROPERTY_UNDERLYING_CP51.md\`
+  - Git blob \`ee405e31b6e0660489f1707e9455e655e490f3bc\`
+- Seven helper modules are pinned to immutable commit \`042a1095a7868a31bf49ca9e11f3f27646203dfc\`; their exact Git blob IDs are listed in the CP51 guide and are rechecked by the runner.
+
+### Runner behavior and execution state
+
+The one-command runner checks the existing GitHub CLI authentication and repository invariants, downloads CP51 plus all seven pinned dependencies, verifies their Git blob hashes, compiles all eight Python files, runs 13 CP51 self-tests, then runs the targeted audit. It automatically uploads the report, terminal log and finalization receipt to \`archive/reports/probes/\`, verifies Git blob hashes and byte-for-byte readbacks, and rechecks the root layout, unchanged \`j.txt\`, and non-truncated recursive tree.
+
+The assistant environment did not execute CP51 against the user's local core or SQLite databases. The runner is responsible for doing the actual compile/self-tests/audit on the user's Mac. Do not mark the source or audit as tested until the user supplies a successful runner result.
+
+Use only this immutable runner command:
+
+\`\`\`bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/92a417d6497074dbcd8aee00d43f98e2fcd12ef9/archive/source/tools/core_sdk_explorer/ffield_enumproperty_underlying_pointer_materialization_cp51_runner.py -o /tmp/sp_cp51_runner.py && python3 /tmp/sp_cp51_runner.py
+\`\`\`
+
+After the result, preserve the complete terminal output, review every source/target/read/Owner classification, update this worklog and Issue #1, and verify repository invariants. Even a successful CP51 audit is not by itself stage-2 acceptance: the full FField/FProperty layout reconciliation remains required and \`FPropertyLayoutValidated=NO\`.
