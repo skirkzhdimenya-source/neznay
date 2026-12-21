@@ -110,7 +110,10 @@ def target_identity(pointer, raw_target, fields, nested, types):
     return ("UNRESOLVED_ADDRESS" if pointer is not None else "NULL", None, None)
 
 def summarize(rows, offset, metadata_key, fields, nested, types):
-    statuses, identities, classes, sizes_by_class = (collections.Counter() for _ in range(4))
+    statuses = collections.Counter()
+    identities = collections.Counter()
+    classes = collections.Counter()
+    sizes_by_class = collections.defaultdict(collections.Counter)
     unresolved, samples = collections.Counter(), []
     nonnull = nulls = missing = 0
     for row in rows:
@@ -134,8 +137,8 @@ def summarize(rows, offset, metadata_key, fields, nested, types):
         identities[kind] += 1
         if cls:
             classes[cls] += 1
-            if row["field_class"] == "EnumProperty":
-                sizes_by_class[cls][str(row.get("element_size_candidate"))] += 1
+            if row["field_class"] == "EnumProperty" and row.get("element_size_candidate") is not None:
+                sizes_by_class[cls][str(row["element_size_candidate"])] += 1
         if kind == "UNRESOLVED_ADDRESS" and ptr is not None:
             unresolved[f"0x{ptr:X}"] += 1
         if len(samples) < 20 and (ptr is not None or status != "NULL"):
@@ -367,10 +370,31 @@ def self_test():
             require(False, "sqlite3.Row mismatch was not rejected")
     finally:
         test_db.close()
-    require(target_identity(0x10, None, {0x10: {"field_class":"IntProperty","field_name":"N"}}, {}, {})[0]
-            == "CANONICAL_FFIELD", "canonical target resolution failed")
+    test_fields = {0x10: {"field_class":"IntProperty","field_name":"N"}}
+    canonical_meta = {"candidate_pointer_targets": [{
+        "offset": "+0x70", "pointer": "0x10", "target_status": "FILE_BACKED",
+        "target": {"field_class":"IntProperty","name":"N"}
+    }]}
+    canonical_summary = summarize([{
+        "address": "0x20", "field_name": "Value", "field_class": "EnumProperty",
+        "element_size_candidate": 4, "source_metadata_json": json.dumps(canonical_meta)
+    }], 0x70, "candidate_pointer_targets", test_fields, {}, {})
+    require(canonical_summary["enum_element_size_by_target_class"] == {"IntProperty": {"4": 1}},
+            "canonical EnumProperty ElementSize-by-class aggregation failed")
+    nested_meta = {"pointer_slots_raw": [{
+        "offset": "+0x70", "address": "0x10", "status": "FILE_BACKED",
+        "uobject": {"field_class":"IntProperty","name":"N"}
+    }]}
+    nested_summary = summarize([{
+        "address": "0x30", "field_name": "NestedValue", "field_class": "EnumProperty",
+        "source_metadata_json": json.dumps(nested_meta)
+    }], 0x70, "pointer_slots_raw", test_fields, {}, {})
+    require(nested_summary["enum_element_size_by_target_class"] == {},
+            "nested EnumProperty without an ElementSize field must not invent a size")
+    require(target_identity(0x10, None, test_fields, {}, {})[0] == "CANONICAL_FFIELD",
+            "canonical target resolution failed")
     print("CP50_SELF_TEST=PASS")
-    print("CP50_SELF_TEST_CASES=10")
+    print("CP50_SELF_TEST_CASES=12")
 
 def main():
     if sys.argv[1:] == ["--self-test"]:
