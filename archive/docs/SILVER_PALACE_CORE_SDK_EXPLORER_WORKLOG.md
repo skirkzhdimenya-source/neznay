@@ -4675,3 +4675,29 @@ The current candidate evidence is already high-value: +0xB4 matched candidate-bi
 After CP41, perform only a small, evidence-driven trace if it answers a specific unresolved classification question: first the shared target 0x1013EFAE8, and at most one or two distinct target groups selected from CP41's population statistics. This is for classifying the +0xD8 execution path, not for manually reconstructing every function. Skip the Lua guard call-chain trace unless CP41 or a concrete data-flow gap makes it necessary.
 
 CP40 remains complete and read-only. No CP40 IDB mutation or semantic field promotion occurred.
+
+
+## CP41 prepared — UFunction population reconciliation (2026-12-21)
+
+The user approved proceeding with the agreed population-wide CP41 stage. The CP40 strategy is unchanged: do not manually dissect the five selected IDA functions as a prerequisite; use CP32/CP39 population data first.
+
+### Implementation published (prepared, not yet run on the Mac datasets)
+
+- Source: `archive/source/tools/core_sdk_explorer/reflection_catalog_ufunction_population_reconciliation_cp41.py.gz`
+- Immutable source commit: `0bc9c5d9a33ef7a072edb98b1bd2b6fac0b55890`
+- Compressed source blob: `eb27e009fc0ab6867efde2a20f0eda9238ee1158`
+- Compressed size/SHA-256: 6,352 bytes / `70f4a41889c62ff140b4497a68bef348022e258ce3c246c870bb105e0035f306`
+- Expanded source size/SHA-256: 17,790 bytes / `03cc1217bafcc24e75a24dac6512a37fa4b18617316f37d24f70f052387f551a`
+- Python syntax compilation passed and the synthetic self-test passed 5/5 in the development container. This is not the actual CP41 population result.
+- Detailed scope, provenance, fields and semantic limits: [CP41 guide](SILVER_PALACE_SDK_UFUNCTION_POPULATION_RECONCILIATION_CP41.md).
+
+### Inputs and scope
+
+- CP32 canonical SDK blob `8d90ba2217e911cb7416ca0c815a93bc12446e81`, 15,191,073 bytes, SHA-256 `a2b7526b53b03c497dd253e65c09ad53362883c933219f14fdc842308e39478`.
+- CP39 UFunction survey blob `f0c7e3624f91a6c9765b9d6f9ce0908acbe33ce5`, 3,129,643 bytes, SHA-256 `bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987`.
+- CP41 checks all 23,141 UFunction rows, 23,088 canonical functions, 53 aliases, and 53,057 canonical direct child fields.
+- +0xB4 is reconciled with direct-child candidate bit 7; +0xB6 is compared against all-field partial extent, strict all-field extent, and bit-7-only extent; +0xB8 is reconciled with candidate bit 10 and no-field 0xFFFF cases; +0xB0 raw views/distributions and exact +0xD8 target groups are retained.
+- CP37/CP38 nested-child sidecars are referenced as context but not merged into direct ChildProperties counts.
+- Per-function diagnostics retain missing/invalid extents, duplicate starts/ranges, overlaps and ends above 0xFFFF. Output has per-function, per-field and D8-group rows.
+
+No CP41 actual dataset run, semantic promotion, IDA operation, core read, process attach, live-memory read or game write has occurred. The user must run the pinned terminal block; its wrapper auto-archives the data/report/terminal log and performs GitHub readback plus repository invariant checks. Next after receipt: analyze actual exception counts, reconcile B6 denominators and D8 groups, update this worklog and Issue #1. All UFunction/CPF semantic validation flags remain NO.
