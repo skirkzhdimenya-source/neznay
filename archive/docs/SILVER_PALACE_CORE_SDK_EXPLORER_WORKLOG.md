@@ -5986,3 +5986,70 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/bba90a
 The runner checks existing gh authentication and repo invariants; downloads the exact pinned audit source; verifies its Git blob; py_compiles and runs the 10 self-tests; performs the offline audit; and archives the report, terminal log and finalization receipt with byte-for-byte GitHub readback checks. It also checks root layout, unchanged j.txt blob and non-truncated recursive tree.
 
 Expected baseline counts are pinned to CP53: MapProperty 1,690, SetProperty 336, and nested relation counts as listed above. Any mismatch exits nonzero and is archived for review; a successful consistency run does not mean FPropertyLayoutValidated=YES. CP54 does not resolve PropertyCollector's special bounds case, the ST_WaterfallSettings_Material_Sewage 200/208 discrepancy, general +0x34/+0x40 meaning, +0x38 flag names or +0x44 Offset_Internal semantics. `FPropertyLayoutValidated=NO`; item 2 remains open and UFunction/item 3 is blocked.
+
+
+## CP54 actual user run — MapProperty / SetProperty payload layout correlation COMPLETE (2026-12-21)
+
+This entry supersedes the earlier CP54 PREPARED_NOT_RUN section. User executed the immutable runner on macOS. Run tag: `20261221_181508_47519`.
+
+### Execution and consistency
+
+- Source commit/blob: `8f49867ac80b602b56fb251bd5a0bf55c0114f73` / `b21b65512affa0e6620980fac5098e75ae706bab`.
+- `py_compile` PASS; 10/10 self-tests PASS; audit exit=0; runner exit=0; `CP54_CONSISTENCY_STATUS=PASS`; `CP54_STATUS=OFFLINE_MAP_SET_PAYLOAD_AUDIT_COMPLETE`; GitHub archive SUCCESS.
+- CP37/CP38 read-only/query-only; 1,690 MapProperty parents, 336 SetProperty parents, all 3,716 nested relations revalidated with zero failures. `CORE_READS=0`; no live process, IDA, game-memory writes or new core capture during CP54.
+- All parent +0x30 ElementSize candidates are 80: MapProperty 1,690/1,690; SetProperty 336/336.
+- CP54 per-parent JSONL contains 2,026 rows and was independently parsed for the following correlations.
+
+### SetProperty — exact captured-build layout sequence, 336/336
+
+The CP37/CP38 exact child relation at +0x70 identifies the ElementProp child. Splitting the three following qwords into consecutive little-endian uint32 values gives this row-complete pattern:
+
+| Field-relative dword | Captured role supported by formula | Validation |
+|---|---|---:|
+| +0x78 | HashNextIdOffset | `Align(child ElementSize, 4)` = 336/336 |
+| +0x7C | HashIndexOffset | previous + 4 = 336/336 |
+| +0x80 | FScriptSetLayout.Size | `Align(HashNextIdOffset + 8, Alignment)` = 336/336 |
+| +0x84 | SparseArrayLayout.Alignment | values 4=204, 8=131, 16=1 |
+| +0x88 | SparseArrayLayout.Size | equals +0x80 Size = 336/336 |
+
+The 33 EnumProperty children with ElementSize=1 are the only cases where HashNextIdOffset is not numerically equal to the child ElementSize: it is rounded up to 4. The relationship is consistent with the 4-byte alignment required by the hash-next ID. The one Set with a StructProperty child ElementSize=192 and Alignment=16 produces Size=208 (= Align(192+8,16)); this is an expected alignment case, not a mismatch.
+
+This is strong captured-build evidence for the in-memory order of the documented FScriptSetLayout / FScriptSparseArrayLayout fields. It is not a claim that arbitrary UE versions use the same offsets.
+
+### MapProperty — first four layout dwords and pending tail
+
+CP37/CP38 exact child relations at +0x70 and +0x78 identify the KeyProp and ValueProp candidates. The qwords at +0x80 and +0x88 split into four consecutive uint32 candidates:
+
+| Field-relative dword | Captured role supported by formula | Validation |
+|---|---|---:|
+| +0x80 | FScriptMapLayout.ValueOffset candidate | 1,690 parent rows retained; offset remains a candidate for final tail verification |
+| +0x84 | embedded SetLayout.HashNextIdOffset candidate | every row is consistent with `Align(ValueOffset + Value ElementSize, Alignment)` for at least one Alignment in {4,8,16}; actual Alignment not read in CP54 |
+| +0x88 | embedded SetLayout.HashIndexOffset candidate | HashNextIdOffset + 4 = 1,690/1,690 |
+| +0x8C | embedded SetLayout.Size candidate | equals `Align(HashNextIdOffset + 8, Alignment)`; 1,629 rows use +8 and 61 use +16 |
+
+The 61 +16 cases are the padded cases; they cannot be treated as an exception without reading the actual pair Alignment. The CP54 report does not include MapProperty +0x90. FScriptMapLayout is documented as ValueOffset followed by FScriptSetLayout; therefore the next two dwords are expected to be SparseArrayLayout.Alignment and SparseArrayLayout.Size, but those two Map tail values remain unverified. Do not call MapProperty's complete layout accepted until CP55 validates them directly.
+
+### Official structure-name references (used only after row-complete arithmetic correlation)
+
+- FMapProperty: KeyProp, ValueProp, MapLayout — https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/FMapProperty
+- FScriptMapLayout: ValueOffset, SetLayout — https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/FScriptMapLayout
+- FSetProperty: ElementProp, SetLayout — https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/FSetProperty
+- FScriptSetLayout: HashIndexOffset, HashNextIdOffset, Size, SparseArrayLayout — https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/FScriptSetLayout
+- FScriptSparseArrayLayout: Alignment, Size — https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/FScriptSparseArrayLayout
+
+The exact captured-build arithmetic is direct evidence; API member labels are a naming reference. Do not transfer offsets blindly across engine versions/builds.
+
+### Archived evidence
+
+- Report: `archive/reports/probes/SilverPalace_Map_Set_Payload_CP54_20261221_181508_47519.txt`; 1,771,171 bytes; SHA-256 `df7c2f1ec8ffff2dd69192a89d05239936913a3b69e02b9e650e5b846a990875`; blob `17286f0d8a243b62e4e3c48230851b737d6b71f8`; readback VERIFIED.
+- Terminal log: `archive/reports/probes/SilverPalace_Map_Set_Payload_CP54_Terminal_20261221_181508_47519.txt`; 2,890 bytes; SHA-256 `c379489e395aa8da734737deff9f7945683d150dc145c3e9dad9de947783fd32`; blob `e19831ee25d1778c1b2f04845e548ae70c16c803`; readback VERIFIED.
+- Finalization receipt: `archive/reports/probes/SilverPalace_Map_Set_Payload_CP54_Finalization_20261221_181508_47519.txt`; 1,186 bytes; SHA-256 `e501ca76f5eaf99161bd702255ac04fd57576927b0f7a15f416098850ad8ab70`; blob `63499205633253444f0fb19239f24460309f7977`; readback VERIFIED.
+- User-supplied terminal output, normalized with local username and absolute home paths redacted: `archive/reports/probes/SilverPalace_Map_Set_Payload_CP54_Chat_Receipt_20261221_181508_47519.txt`; blob `bbe8dd5dec59890fa7c5bebd851ae681882e008c`; readback verified after commit.
+
+Runner repository checks: root exactly `archive/` + `j.txt`; j.txt blob `764560bad2fc698e137162ce0f6295f567d1f178` unchanged; final recursive tree 482 entries, `truncated=false`. After the chat receipt commit, main was re-read separately.
+
+### Stage-2 state and next bounded task
+
+CP54 supports a high-confidence captured-build identification of the SetProperty layout and the first four MapProperty layout dwords. **Roadmap item 2 remains OPEN; `FPropertyLayoutValidated=NO`; UFunction/item 3 is blocked.** PropertyCollector, the StructProperty 200/208 difference, raw scalar/flag semantics and other subclasses remain open.
+
+Next bounded probe CP55: use the existing `~/sp.multikey.core` strictly read-only and the 1,690 already-known MapProperty source addresses from the immutable CP54 report; read exactly one qword at +0x90 per source (13,520 bytes total). Verify +0x90.low = SparseArrayLayout.Alignment and +0x90.high = SparseArrayLayout.Size equals the recorded +0x8C SetLayout.Size for all 1,690; also use the observed alignment to validate the Map HashNextIdOffset and Size formulas on every row. Reuse the validated `core_address_space_probe.py` reader pinned at commit `042a1095a7868a31bf49ca9e11f3f27646203dfc`, blob `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`. No broad scan, no new core, no live process, no IDA, no game writes.
