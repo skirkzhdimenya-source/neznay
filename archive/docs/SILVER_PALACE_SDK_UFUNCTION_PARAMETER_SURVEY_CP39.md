@@ -17,8 +17,8 @@ It surveys the 23,141 UFUNCTION records already represented in CP32 and their 53
 
 Current CP39 source:
 - `archive/source/tools/core_sdk_explorer/reflection_catalog_ufunction_header_parameter_survey_cp39.py`
-- immutable implementation commit: `56e789e90a58ccc291c4da7f8a4564c756caabb5`
-- Git blob: `78dd0dae7f588d29c440e871f52953e65b3d0d11`
+- immutable implementation commit after CP39 self-test correction: `ed2461b07306cdefb7b067458ac12e9cd0027b37`
+- Git blob: `d602f2c9d4dc0067b30ff53117270535b4f7c079`
 
 It imports the already validated CP15/CP14 read-only core helpers from immutable dependency commit `042a1095a7868a31bf49ca9e11f3f27646203dfc`:
 - `core_address_space_probe.py`: `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`
@@ -88,6 +88,19 @@ Required:
 The correlation ranks are exploratory, not semantic proof. A high match rate between a UFunction word and a field extent/bit count is a reason for a later targeted check, not permission to label it `ParmsSize`, `NumParms`, `ReturnValueOffset`, `CPF_Parm`, `CPF_OutParm`, `CPF_ReturnParm` or similar.
 
 The pointer-target class `MAIN_IMAGE_EXEC` is necessary evidence for a native function pointer but is not by itself proof of the `Func` member or its dispatch role. CP39 does not inspect instructions in IDA and does not claim native/exec-thunk/Blueprint VM classification.
+
+## First Mac execution — blocked at self-test (2026-12-21 10:11:29)
+
+The first run verified all six source blobs, all six `py_compile` steps, CP32 and UObject registry byte sizes/SHA-256, and the existing core size. It stopped before the CP39 core survey because one synthetic self-test compared a `collections.Counter` missing key to the string `"None"`; the actual key is Python `None`.
+
+No CP39 build started, no UFunction header reads occurred, and no dataset/report output was created. The wrapper preserved and byte-verified its sealed terminal log:
+- `archive/reports/probes/SilverPalace_SDK_UFunction_Header_Survey_CP39_Terminal_20261221_101129.txt`
+- Git blob `26ba4c13bb7fd87fe66fd7f31938740199ad3610`, 6,045 bytes.
+The user's pasted output is separately saved as a normalized Chat Receipt:
+- `archive/reports/probes/SilverPalace_SDK_UFunction_Header_Survey_CP39_Chat_Receipt_20261221_101129.txt`
+- Git blob `8c1d75f9f67bd22f3003be3851de6a39653600a2`, 6,771 bytes.
+
+Corrected the self-test to inspect `statuses[None]`. This changes only the test expectation; no survey algorithm or semantic interpretation changed. Corrected source commit/blob are listed above. The corrected source still requires Mac-side `py_compile` and self-test execution before any core read. CP39 remains **PREPARED_NOT_RUN** with respect to the actual UFunction survey.
 
 ## Safety and status
 
