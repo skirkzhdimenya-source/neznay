@@ -3243,3 +3243,31 @@ Rerun the CP28 audit using only commit `f0f4b5662972b169ed85a11bc603b5fb6d41d7f3
 1. Use the corrected CP29 gzip as input for the next offline integrity pass. Audit the exported `SuperStruct`, ChildProperties-head and FField `Next` relationships as a graph: target coverage, owner consistency, chain termination, repeated/cyclic links and inheritance cycles. Keep raw candidate values distinct from validated semantics.
 2. Before writing that pass, inspect the exact CP27/CP29 record schema and current relationship-validation worklog so the audit uses existing exported data and does not reread the core unnecessarily.
 3. Do not start a new core capture, attach to the game or change IDA for this offline stage. Keep `FPropertyLayoutValidated=NO`.
+
+
+## CP30 prepared — offline SuperStruct / ChildProperties / FField.Next graph audit (2026-12-21)
+
+### Immutable source and validation
+
+- Added `archive/source/tools/core_sdk_explorer/reflection_catalog_graph_audit_cp30.py`.
+- Final source commit: `8b60f78fe6341e9ff8b402c74d969f569f3c8c0e`.
+- Final Git blob: `0da96c53276927f001307d1a77fdf47eca3aa723`.
+- The exact source bytes were fetched from GitHub, compiled and executed in an isolated Python environment. Full-file compile passed; all four synthetic tests passed (pointer parsing, directed graph cycle detection, field-chain order, null termination). Recomputed Git blob SHA-1 matched the committed blob.
+- Earlier source revisions were superseded before user execution; only the final commit/blob above is valid for a run.
+
+### Audit scope and acceptance behavior
+
+- Input is hard-pinned to the corrected CP29 catalog at `/tmp/SilverPalace_Reflection_Catalog_Corrected_CP29_20261221_043734.jsonl.gz`, expected size 15,676,358 bytes and SHA-256 `3c398b17fb856e69c99fe6bbba061a317617f493e06bd2a935469952336ab06b`. Expected rows: 40,639 types (8,542 UCLASS / 8,956 USCRIPTSTRUCT / 23,141 UFUNCTION) and 132,274 FFields.
+- No dependency on the core reader, FName parser, process APIs or IDA. The script reads only the compressed JSONL and builds address maps in memory.
+- SuperStruct audit resolves every non-null recorded pointer against the exported reflected-type set, records source→target category pairs, null roots, unresolved/unexported targets, stub name/class mismatches and directed cycles. A registry target absent from the reflected-type export is recorded as unresolved/unexported; it is not automatically called corrupt.
+- ChildProperties audit compares each stored head to the first recorded field, verifies chain status/count, joins every listed node to its exported FField row, checks tagged Owner and source category, counts global field coverage and duplicate memberships, and compares each recorded FField.Next edge to the next address in the exact owner chain.
+- FField.Next graph audit reports target coverage, missing targets, cross-owner edges, order mismatches, null terminals and directed cycles. Example lists are bounded to 24 while anomaly counters remain exact.
+- The script does not infer meanings for unrelated raw header candidates or FProperty extension slots. Existing validated relationship knowledge is used only for the already established SuperStruct / ChildProperties / FField.Next records.
+- `AUDIT_STATUS=COMPLETE` requires zero unresolved/unexported SuperStruct targets, zero SuperStruct cycles, zero SuperStruct stub metadata mismatches, and zero ChildProperties/FField.Next integrity errors. Otherwise the report is still produced with `AUDIT_STATUS=REVIEW_REQUIRED` and a nonzero probe exit, so findings must be reviewed rather than hidden.
+- Always reports `FPropertyLayoutValidated=NO`.
+
+### Execution status and next action
+
+- CP30 is **PREPARED_NOT_RUN**. Assistant-side exact-source compilation and self-tests passed; user-side Mac compile, self-tests and actual catalog audit have not yet run.
+- Next: download only the final immutable source from commit `8b60f78fe6341e9ff8b402c74d969f569f3c8c0e`, verify blob `0da96c53276927f001307d1a77fdf47eca3aa723`, run `python3 -m py_compile`, `--self-test`, then execute against the existing CP29 gzip. Automatically archive the full report and sealed Terminal log under `archive/reports/probes/`, verifying each Git blob and byte readback; also verify root layout, unchanged `j.txt`, and recursive `truncated=false`.
+- Do not reread or recreate the core, rerun CP27/CP29, attach to the game, read/write live memory, or mutate IDA for this stage. Keep the CP27 source catalog unchanged and `FPropertyLayoutValidated=NO`.
