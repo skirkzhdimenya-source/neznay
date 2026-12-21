@@ -308,7 +308,7 @@ def self_test():
     require(compare_saved_uobject(None, None) == "SAVED_UOBJECT_MISSING",
             "Missing saved UObject identity was not detected")
     print("CP52_SELF_TEST=PASS")
-    print("CP52_SELF_TEST_CASES=15")
+    print("CP52_SELF_TEST_CASES=19")
 
 
 def run_audit(args):
