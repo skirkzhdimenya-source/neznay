@@ -1,0 +1,110 @@
+SILVER PALACE CP28 — EXISTING REFLECTION CATALOG CLASSIFICATION AUDIT
+=====================================================================
+Input is the already archived CP27 gzip JSONL. No core read, process attach, live read, game write or IDA mutation.
+CATALOG_PATH=/tmp/SilverPalace_Reflection_Catalog_Preliminary_20261220_163507_65540.jsonl.gz
+CATALOG_BYTES=15680129
+CATALOG_SHA256=8332ff10758b1c3a93f940389e88b7fcebc51918059d6186e0c3ed36286d769e
+JSONL_RECORDS=172947
+TYPE_RECORDS=40673
+FIELD_RECORDS=132274
+TYPE_CATEGORY_COUNTS={'UCLASS': 8576, 'USCRIPTSTRUCT': 8956, 'UFUNCTION': 23141}
+PARTIAL_TYPE_ROWS=3
+FIELD_EXTENSION_PARTIAL_ROWS=0
+DUPLICATE_TYPE_ADDRESSES=0
+DUPLICATE_FIELD_ADDRESSES=0
+CLASS_OBJECT_NAME_MATCH_COUNTS={'MATCH': 40673}
+CLASS_OBJECT_METACLASS_COUNTS={'Class': 40673}
+SOURCE_OBJECT_CLASS_HISTOGRAMS:
+SOURCE_OBJECT_CLASS category=UCLASS counts={'Class': 7676, 'WidgetBlueprintGeneratedClass': 554, 'BlueprintGeneratedClass': 265, 'AnimBlueprintGeneratedClass': 44, 'LuaOverridesClass': 12, 'MVVMViewClass': 10, 'LinkerPlaceholderClass': 1, 'AsyncActionLoadPrimaryAssetClass': 1, 'SoundClass': 1, 'SoundNodeSoundClass': 1, 'AtomSoundClass': 1, 'SkyBlueprintBaseClass': 1, 'BlackboardKeyType_Class': 1, 'BTDecorator_IsBBEntryOfClass': 1, 'EnvQueryGenerator_ActorsOfClass': 1, 'MVVMInstancedViewModelGeneratedClass': 1, 'MVVMViewModelBlueprintGeneratedClass': 1, 'RigVMBlueprintGeneratedClass': 1, 'RigVMMemoryStorageGeneratorClass': 1, 'ControlRigBlueprintGeneratedClass': 1, 'TargetingFilterTask_ActorClass': 1}
+SOURCE_OBJECT_CLASS category=UFUNCTION counts={'Function': 22361, 'DelegateFunction': 667, 'LuaFunction': 69, 'SparseDelegateFunction': 43, 'LinkerPlaceholderFunction': 1}
+SOURCE_OBJECT_CLASS category=USCRIPTSTRUCT counts={'ScriptStruct': 8925, 'UserDefinedStruct': 29, 'Struct': 1, 'AnimBlueprintGeneratedStruct': 1}
+
+UCLASS SOURCE-CLASSIFICATION AUDIT
+EXPLICIT_UCLASS_METACLASS_SET=['AnimBlueprintGeneratedClass', 'BlueprintGeneratedClass', 'Class', 'ControlRigBlueprintGeneratedClass', 'MVVMInstancedViewModelGeneratedClass', 'MVVMViewModelGeneratedClass', 'RigVMBlueprintGeneratedClass', 'WidgetBlueprintGeneratedClass']
+UCLASS_EXPLICIT_VALID_CANDIDATES=8542
+UCLASS_SUFFIX_ONLY_CANDIDATES=34
+UCLASS_SUFFIX_ONLY_DISTINCT_OBJECT_CLASS_NAMES=14
+UCLASS_SUFFIX_ONLY_DEFAULT_PREFIX_NAMES=14
+UCLASS_SUFFIX_ONLY_NON_SUFFIX_CLASS_NAMES=0
+UCLASS_SUFFIX_ONLY_OWNER_FIELD_ROWS_TAG1=0
+UCLASS_SUFFIX_ONLY_DISTINCT_OWNERS_WITH_TAG1_FIELDS=0
+UCLASS_SUFFIX_ONLY_CLASS_HISTOGRAM:
+UCLASS_SUFFIX_CLASS name='LuaOverridesClass' count=12
+UCLASS_SUFFIX_CLASS name='MVVMViewClass' count=10
+UCLASS_SUFFIX_CLASS name='LinkerPlaceholderClass' count=1
+UCLASS_SUFFIX_CLASS name='AsyncActionLoadPrimaryAssetClass' count=1
+UCLASS_SUFFIX_CLASS name='SoundClass' count=1
+UCLASS_SUFFIX_CLASS name='SoundNodeSoundClass' count=1
+UCLASS_SUFFIX_CLASS name='AtomSoundClass' count=1
+UCLASS_SUFFIX_CLASS name='SkyBlueprintBaseClass' count=1
+UCLASS_SUFFIX_CLASS name='BlackboardKeyType_Class' count=1
+UCLASS_SUFFIX_CLASS name='BTDecorator_IsBBEntryOfClass' count=1
+UCLASS_SUFFIX_CLASS name='EnvQueryGenerator_ActorsOfClass' count=1
+UCLASS_SUFFIX_CLASS name='MVVMViewModelBlueprintGeneratedClass' count=1
+UCLASS_SUFFIX_CLASS name='RigVMMemoryStorageGeneratorClass' count=1
+UCLASS_SUFFIX_CLASS name='TargetingFilterTask_ActorClass' count=1
+UCLASS_SUFFIX_ONLY_OBJECTS:
+UCLASS_SUFFIX_OBJECT index=40461 address=0x78D889810 name='Default__LinkerPlaceholderClass' object_class='LinkerPlaceholderClass' path='/Script/CoreUObject/Default__LinkerPlaceholderClass' outer='/Script/CoreUObject' outer_class='Package' class_object_name='LinkerPlaceholderClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=41446 address=0x79183B0D0 name='Default__AsyncActionLoadPrimaryAssetClass' object_class='AsyncActionLoadPrimaryAssetClass' path='/Script/Engine/Default__AsyncActionLoadPrimaryAssetClass' outer='/Script/Engine' outer_class='Package' class_object_name='AsyncActionLoadPrimaryAssetClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=41902 address=0x791872D10 name='Default__SoundClass' object_class='SoundClass' path='/Script/Engine/Default__SoundClass' outer='/Script/Engine' outer_class='Package' class_object_name='SoundClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=41925 address=0x78F722210 name='Default__SoundNodeSoundClass' object_class='SoundNodeSoundClass' path='/Script/Engine/Default__SoundNodeSoundClass' outer='/Script/Engine' outer_class='Package' class_object_name='SoundNodeSoundClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=43165 address=0x7889FF810 name='Default__LuaOverridesClass' object_class='LuaOverridesClass' path='/Script/UnLua/Default__LuaOverridesClass' outer='/Script/UnLua' outer_class='Package' class_object_name='LuaOverridesClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=43288 address=0x7918E8510 name='Default__AtomSoundClass' object_class='AtomSoundClass' path='/Script/CriWareCore/Default__AtomSoundClass' outer='/Script/CriWareCore' outer_class='Package' class_object_name='AtomSoundClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=43845 address=0x788A27610 name='Default__SkyBlueprintBaseClass' object_class='SkyBlueprintBaseClass' path='/Script/SkySystem/Default__SkyBlueprintBaseClass' outer='/Script/SkySystem' outer_class='Package' class_object_name='SkyBlueprintBaseClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=44070 address=0x791908FD0 name='Default__BlackboardKeyType_Class' object_class='BlackboardKeyType_Class' path='/Script/AIModule/Default__BlackboardKeyType_Class' outer='/Script/AIModule' outer_class='Package' class_object_name='BlackboardKeyType_Class' class_object_meta='Class' child_head=0x38 chain_status=TARGET_NOT_IN_EXPORTED_FIELD_SET field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=44117 address=0x791924010 name='Default__BTDecorator_IsBBEntryOfClass' object_class='BTDecorator_IsBBEntryOfClass' path='/Script/AIModule/Default__BTDecorator_IsBBEntryOfClass' outer='/Script/AIModule' outer_class='Package' class_object_name='BTDecorator_IsBBEntryOfClass' class_object_meta='Class' child_head=0xFF03000000000000 chain_status=TARGET_NOT_IN_EXPORTED_FIELD_SET field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=44190 address=0x788A1AC10 name='Default__EnvQueryGenerator_ActorsOfClass' object_class='EnvQueryGenerator_ActorsOfClass' path='/Script/AIModule/Default__EnvQueryGenerator_ActorsOfClass' outer='/Script/AIModule' outer_class='Package' class_object_name='EnvQueryGenerator_ActorsOfClass' class_object_meta='Class' child_head=0x78CE62C10 chain_status=TARGET_NOT_IN_EXPORTED_FIELD_SET field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=47407 address=0x788BFC210 name='Default__MVVMViewClass' object_class='MVVMViewClass' path='/Script/ModelViewViewModel/Default__MVVMViewClass' outer='/Script/ModelViewViewModel' outer_class='Package' class_object_name='MVVMViewClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=47410 address=0x791A3C610 name='Default__MVVMViewModelBlueprintGeneratedClass' object_class='MVVMViewModelBlueprintGeneratedClass' path='/Script/ModelViewViewModel/Default__MVVMViewModelBlueprintGeneratedClass' outer='/Script/ModelViewViewModel' outer_class='Package' class_object_name='MVVMViewModelBlueprintGeneratedClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=48859 address=0x788529010 name='Default__RigVMMemoryStorageGeneratorClass' object_class='RigVMMemoryStorageGeneratorClass' path='/Script/RigVM/Default__RigVMMemoryStorageGeneratorClass' outer='/Script/RigVM' outer_class='Package' class_object_name='RigVMMemoryStorageGeneratorClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=49289 address=0x788525F20 name='Default__TargetingFilterTask_ActorClass' object_class='TargetingFilterTask_ActorClass' path='/Script/TargetingSystem/Default__TargetingFilterTask_ActorClass' outer='/Script/TargetingSystem' outer_class='Package' class_object_name='TargetingFilterTask_ActorClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=49545 address=0x7887DB810 name='LUA_OVERRIDES_BP_SPLuaGameInstanceDev_C' object_class='LuaOverridesClass' path='/Engine/Transient/LUA_OVERRIDES_BP_SPLuaGameInstanceDev_C' outer='/Engine/Transient' outer_class='Package' class_object_name='LuaOverridesClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=49819 address=0x78C260410 name='LUA_OVERRIDES_SPGameLuaCoreTicker' object_class='LuaOverridesClass' path='/Engine/Transient/LUA_OVERRIDES_SPGameLuaCoreTicker' outer='/Engine/Transient' outer_class='Package' class_object_name='LuaOverridesClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=49835 address=0x78C181C10 name='LUA_OVERRIDES_LuaDelegateManager' object_class='LuaOverridesClass' path='/Engine/Transient/LUA_OVERRIDES_LuaDelegateManager' outer='/Engine/Transient' outer_class='Package' class_object_name='LuaOverridesClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=49890 address=0x7883E1C10 name='LUA_OVERRIDES_LuaEventCenter' object_class='LuaOverridesClass' path='/Engine/Transient/LUA_OVERRIDES_LuaEventCenter' outer='/Engine/Transient' outer_class='Package' class_object_name='LuaOverridesClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=64040 address=0x78BEC8810 name='LUA_OVERRIDES_UMG_Common_LoadingUI_C' object_class='LuaOverridesClass' path='/Engine/Transient/LUA_OVERRIDES_UMG_Common_LoadingUI_C' outer='/Engine/Transient' outer_class='Package' class_object_name='LuaOverridesClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=64174 address=0x78BECB810 name='LUA_OVERRIDES_UMG_Common_Toast_C' object_class='LuaOverridesClass' path='/Engine/Transient/LUA_OVERRIDES_UMG_Common_Toast_C' outer='/Engine/Transient' outer_class='Package' class_object_name='LuaOverridesClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=64225 address=0x78C47C810 name='LUA_OVERRIDES_UMG_Common_Dialog_C' object_class='LuaOverridesClass' path='/Engine/Transient/LUA_OVERRIDES_UMG_Common_Dialog_C' outer='/Engine/Transient' outer_class='Package' class_object_name='LuaOverridesClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=65821 address=0x78755A810 name='LUA_OVERRIDES_UMG_Popup_Confirm_Text_StartUp_C' object_class='LuaOverridesClass' path='/Engine/Transient/LUA_OVERRIDES_UMG_Popup_Confirm_Text_StartUp_C' outer='/Engine/Transient' outer_class='Package' class_object_name='LuaOverridesClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=66704 address=0x78BF7E810 name='LUA_OVERRIDES_UMG_Common_BottomPlayerInfo_C' object_class='LuaOverridesClass' path='/Engine/Transient/LUA_OVERRIDES_UMG_Common_BottomPlayerInfo_C' outer='/Engine/Transient' outer_class='Package' class_object_name='LuaOverridesClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=66760 address=0x78BF7F010 name='LUA_OVERRIDES_SPGameMVVMViewModel' object_class='LuaOverridesClass' path='/Engine/Transient/LUA_OVERRIDES_SPGameMVVMViewModel' outer='/Engine/Transient' outer_class='Package' class_object_name='LuaOverridesClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=293710 address=0x775C00410 name='LUA_OVERRIDES_UMG_MapView_C' object_class='LuaOverridesClass' path='/Engine/Transient/LUA_OVERRIDES_UMG_MapView_C' outer='/Engine/Transient' outer_class='Package' class_object_name='LuaOverridesClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=322900 address=0x76A9A1010 name='MVVMViewClass' object_class='MVVMViewClass' path='/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_Scenario/UMG_Scenario_Story/UMG_Scenario_Story_3_C/MVVMViewClass' outer='UMG_Scenario_Story_3_C' outer_class='WidgetBlueprintGeneratedClass' class_object_name='MVVMViewClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=322999 address=0x76C6DBE10 name='MVVMViewClass' object_class='MVVMViewClass' path='/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_Scenario/UMG_Scenario_Story/UMG_Scenario_Story_2_C/MVVMViewClass' outer='UMG_Scenario_Story_2_C' outer_class='WidgetBlueprintGeneratedClass' class_object_name='MVVMViewClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=323110 address=0x76C6D9710 name='MVVMViewClass' object_class='MVVMViewClass' path='/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_Scenario/UMG_Scenario_Story/UMG_Scenario_Story_C/MVVMViewClass' outer='UMG_Scenario_Story_C' outer_class='WidgetBlueprintGeneratedClass' class_object_name='MVVMViewClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=323541 address=0x76F652010 name='MVVMViewClass' object_class='MVVMViewClass' path='/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_Scenario/UMG_Scenario_DialogueF1/UMG_Scenario_DialogueF1_2_C/MVVMViewClass' outer='UMG_Scenario_DialogueF1_2_C' outer_class='WidgetBlueprintGeneratedClass' class_object_name='MVVMViewClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=323921 address=0x76AA03510 name='MVVMViewClass' object_class='MVVMViewClass' path='/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_Scenario/UMG_Scenario_DialogueF1/UMG_Scenario_DialogueF1_C/MVVMViewClass' outer='UMG_Scenario_DialogueF1_C' outer_class='WidgetBlueprintGeneratedClass' class_object_name='MVVMViewClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=324518 address=0x765913010 name='MVVMViewClass' object_class='MVVMViewClass' path='/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_Scenario/UMG_Scenario_Dialogue/UMG_Scenario_Dialogue_C/MVVMViewClass' outer='UMG_Scenario_Dialogue_C' outer_class='WidgetBlueprintGeneratedClass' class_object_name='MVVMViewClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=325338 address=0x76A9C0310 name='MVVMViewClass' object_class='MVVMViewClass' path='/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_Scenario/UMG_Scenario_Description/UMG_Scenario_Description_C/MVVMViewClass' outer='UMG_Scenario_Description_C' outer_class='WidgetBlueprintGeneratedClass' class_object_name='MVVMViewClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=325585 address=0x76A9C2510 name='MVVMViewClass' object_class='MVVMViewClass' path='/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_Scenario/UMG_Scenario_DialogueB/UMG_Scenario_DialogueB_C/MVVMViewClass' outer='UMG_Scenario_DialogueB_C' outer_class='WidgetBlueprintGeneratedClass' class_object_name='MVVMViewClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+UCLASS_SUFFIX_OBJECT index=326855 address=0x76B10FF10 name='MVVMViewClass' object_class='MVVMViewClass' path='/Game/UI/Common/UIBP_P/CommonSubModule/SubModule_Scenario/UMG_Communicate/UMG_Communicate_C/MVVMViewClass' outer='UMG_Communicate_C' outer_class='WidgetBlueprintGeneratedClass' class_object_name='MVVMViewClass' class_object_meta='Class' child_head=0x0 chain_status=NULL_HEAD field_count=0 tag1_field_rows=0
+
+FFIELD OWNER JOIN AUDIT
+FFIELD_OWNER_TAG1_ROWS_MATCHING_ANY_EXPORTED_TYPE=132274
+FFIELD_OWNER_TAG1_ROWS_NOT_IN_EXPORTED_TYPE_SET=0
+FFIELD_OWNER_TAG1_ROWS_WITH_OWNER_STUB_MISMATCH=0
+FFIELD_OWNER_TAG0_ROWS_MATCHING_EXPORTED_FFIELD_ADDRESS=0
+FFIELD_OWNER_TAG0_ROWS_NOT_IN_EXPORTED_FFIELD_SET=0
+FFIELD_OWNER_TAG1_ROWS_OWNED_BY_SUFFIX_ONLY_UCLASS_CANDIDATES=0
+FFIELD_OWNER_TAG1_DISTINCT_SUFFIX_ONLY_OWNERS=0
+FFIELD_OWNER_TAG1_DISTINCT_EXPLICIT_UCLASS_OWNERS=5454
+FFIELD_OWNER_TAG1_UNMATCHED_EXAMPLES:
+
+INTEGRITY CHECKS
+EXPECTED_JSONL_RECORDS=172947
+EXPECTED_TYPE_RECORDS=40673
+EXPECTED_FIELD_RECORDS=132274
+CATALOG_ROW_COUNTS_MATCH=1
+NO_DUPLICATE_TYPE_ADDRESSES=1
+NO_DUPLICATE_FFIELD_ADDRESSES=1
+NO_JSONL_ROW_ERRORS=1
+NO_FIELD_EXTENSION_READ_FAILURES=1
+ROW_ERROR_COUNT=0
+CoreRead=NO
+NewCoreCapture=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
+FPropertyLayoutValidated=NO
+AUDIT_STATUS=COMPLETE
