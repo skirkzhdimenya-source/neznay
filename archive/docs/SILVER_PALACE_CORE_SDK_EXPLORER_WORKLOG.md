@@ -3827,3 +3827,14 @@ The user-pasted output is preserved separately as a normalized Chat Receipt (not
 Representative interactive navigation is now verified across the recorded sessions: `help`, `stats`, `find`, `type`, `fields`, `field`, `chain`, and `quit`. The shell is read-only and the original CP32 gzip remains the pinned source. **CP34 interactive smoke acceptance: PASS.** This does not claim that every optional command has been tested.
 
 No core read/capture, process attach, live-memory read, game write or IDA mutation occurred. `FPropertyLayoutValidated=NO` remains; the indexed FField links and raw candidate metadata do not independently validate native FProperty payload layout.
+
+
+## CP34 terminal output accidentally re-entered as shell input — explained
+
+The user supplied another CP34 interactive transcript. The first command, chain 0x7888B8BF0, succeeded and printed the valid two-field chain for AbilityTargetDataFromActor. The transcript then shows a new sdk> prompt followed by text starting CHAIN: 0x7888B8BF0, followed by parser errors. Because those result labels appear after the prompt, the shell attempted to interpret the displayed output as new commands. This is consistent with the command output having been pasted/entered back into the REPL, not with SQLite corruption or a failed chain lookup.
+
+Practical usage: enter only a command after sdk>; wait for the output and the next sdk> prompt; do not paste/copy the program result text back into that prompt. To leave the shell, enter quit once at the prompt.
+
+Normalized Chat Receipt (not a byte-identical local Terminal log): [CP34 output pasted back into shell receipt](https://github.com/skirkzhdimenya-source/neznay/blob/main/archive/reports/probes/SilverPalace_SDK_Navigator_CP34_Output_Pasted_Back_Chat_Receipt_20261221_081230.txt); exact GitHub content readback verified after commit.
+
+The direct chain lookup remains PASS. This latest transcript does not show a quit command or shell exit. Existing overall CP34 interactive acceptance remains PASS for the representative commands observed across sessions. FPropertyLayoutValidated=NO remains. No core/live-memory access, game write or IDA mutation.
