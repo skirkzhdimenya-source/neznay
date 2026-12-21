@@ -1,0 +1,140 @@
+SILVER PALACE CP51 USER-SUPPLIED TERMINAL OUTPUT — NORMALIZED CHAT RECEIPT
+CP51_TAG=20261221_164510_14961
+TRANSCRIPT_KIND=NORMALIZED_TRANSCRIPTION; not a byte-identical copy of the Terminal buffer
+PRESERVATION_NOTE=The runner's own terminal log is separately archived byte-for-byte. This receipt adds the user-visible shell header/command and the post-log finalization tail supplied in chat.
+REDACTIONS=Local macOS account name replaced with [local-user]. GitHub token was already masked by gh; the masked token is not reproduced here.
+
+Last login: Mon Dec 21 16:51:48 on ttys001
+[local-user]@MacBook-Pro ~ % curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/92a417d6497074dbcd8aee00d43f98e2fcd12ef9/archive/source/tools/core_sdk_explorer/ffield_enumproperty_underlying_pointer_materialization_cp51_runner.py -o /tmp/sp_cp51_runner.py && python3 /tmp/sp_cp51_runner.py
+
+--- BEGIN BYTE-IDENTICAL RUNNER TERMINAL LOG CONTENT (separately archived) ---
+CP51_TAG=20261221_164510_14961
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=TARGETED_READ_ONLY_EXISTING_CORE
+NO_NEW_CORE_CAPTURE=YES
+LIVE_PROCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITE=NO
+GITHUB_AUTH_COMMAND=gh auth status
+GITHUB_AUTH_EXIT=0
+github.com
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+PREFLIGHT_ROOT_ENTRIES=['archive', 'j.txt']
+PREFLIGHT_J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+PREFLIGHT_TREE_ENTRIES=456
+PREFLIGHT_TREE_TRUNCATED=false
+PREFLIGHT_REPOSITORY_INVARIANTS=PASS
+DOWNLOAD_CP51_SOURCE_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d545785e53bee661e28f3fce531d13192767a689/archive/source/tools/core_sdk_explorer/ffield_enumproperty_underlying_pointer_materialization_cp51.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261221_164510_14961_021ccmvl/source/ffield_enumproperty_underlying_pointer_materialization_cp51.py
+DOWNLOAD_CP51_SOURCE_EXIT=0
+CP51_SOURCE_COMMIT=d545785e53bee661e28f3fce531d13192767a689
+CP51_SOURCE_GIT_BLOB=49d49a3dc221d96c4b2b3728cc01dc5267a8a8f5
+CP51_SOURCE_DOWNLOAD=VERIFIED
+DOWNLOAD_DEPENDENCY_1_core_address_space_probe.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/042a1095a7868a31bf49ca9e11f3f27646203dfc/archive/source/tools/core_sdk_explorer/core_address_space_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261221_164510_14961_021ccmvl/source/core_address_space_probe.py
+DOWNLOAD_DEPENDENCY_1_core_address_space_probe.py_EXIT=0
+DEPENDENCY_1_core_address_space_probe.py_GIT_BLOB=f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147
+DEPENDENCY_1_core_address_space_probe.py_DOWNLOAD=VERIFIED
+DOWNLOAD_DEPENDENCY_2_guobjectarray_discovery_probe.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/042a1095a7868a31bf49ca9e11f3f27646203dfc/archive/source/tools/core_sdk_explorer/guobjectarray_discovery_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261221_164510_14961_021ccmvl/source/guobjectarray_discovery_probe.py
+DOWNLOAD_DEPENDENCY_2_guobjectarray_discovery_probe.py_EXIT=0
+DEPENDENCY_2_guobjectarray_discovery_probe.py_GIT_BLOB=4bb17b8beb7ac35745a1a78aff1e6d4628077838
+DEPENDENCY_2_guobjectarray_discovery_probe.py_DOWNLOAD=VERIFIED
+DOWNLOAD_DEPENDENCY_3_uobject_reflection_relationship_validation_probe.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/042a1095a7868a31bf49ca9e11f3f27646203dfc/archive/source/tools/core_sdk_explorer/uobject_reflection_relationship_validation_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261221_164510_14961_021ccmvl/source/uobject_reflection_relationship_validation_probe.py
+DOWNLOAD_DEPENDENCY_3_uobject_reflection_relationship_validation_probe.py_EXIT=0
+DEPENDENCY_3_uobject_reflection_relationship_validation_probe.py_GIT_BLOB=8aa08cdcd167ac89b8ffc23cc0d5203cf2a1db9f
+DEPENDENCY_3_uobject_reflection_relationship_validation_probe.py_DOWNLOAD=VERIFIED
+DOWNLOAD_DEPENDENCY_4_ustruct_childproperties_validation_probe.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/042a1095a7868a31bf49ca9e11f3f27646203dfc/archive/source/tools/core_sdk_explorer/ustruct_childproperties_validation_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261221_164510_14961_021ccmvl/source/ustruct_childproperties_validation_probe.py
+DOWNLOAD_DEPENDENCY_4_ustruct_childproperties_validation_probe.py_EXIT=0
+DEPENDENCY_4_ustruct_childproperties_validation_probe.py_GIT_BLOB=2baaf1dc62175827f23c89dff91f288f6d42b409
+DEPENDENCY_4_ustruct_childproperties_validation_probe.py_DOWNLOAD=VERIFIED
+DOWNLOAD_DEPENDENCY_5_ffield_full_chain_validation_probe.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/042a1095a7868a31bf49ca9e11f3f27646203dfc/archive/source/tools/core_sdk_explorer/ffield_full_chain_validation_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261221_164510_14961_021ccmvl/source/ffield_full_chain_validation_probe.py
+DOWNLOAD_DEPENDENCY_5_ffield_full_chain_validation_probe.py_EXIT=0
+DEPENDENCY_5_ffield_full_chain_validation_probe.py_GIT_BLOB=a7d8212da067a503290b2f38f96cb7b2656da1ae
+DEPENDENCY_5_ffield_full_chain_validation_probe.py_DOWNLOAD=VERIFIED
+DOWNLOAD_DEPENDENCY_6_ffield_property_layout_candidate_validation_probe.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/042a1095a7868a31bf49ca9e11f3f27646203dfc/archive/source/tools/core_sdk_explorer/ffield_property_layout_candidate_validation_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261221_164510_14961_021ccmvl/source/ffield_property_layout_candidate_validation_probe.py
+DOWNLOAD_DEPENDENCY_6_ffield_property_layout_candidate_validation_probe.py_EXIT=0
+DEPENDENCY_6_ffield_property_layout_candidate_validation_probe.py_GIT_BLOB=b9a1fe2df393d12190e90522a1e9226dc0aebb86
+DEPENDENCY_6_ffield_property_layout_candidate_validation_probe.py_DOWNLOAD=VERIFIED
+DOWNLOAD_DEPENDENCY_7_ffield_property_semantic_relation_validation_probe.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/042a1095a7868a31bf49ca9e11f3f27646203dfc/archive/source/tools/core_sdk_explorer/ffield_property_semantic_relation_validation_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261221_164510_14961_021ccmvl/source/ffield_property_semantic_relation_validation_probe.py
+DOWNLOAD_DEPENDENCY_7_ffield_property_semantic_relation_validation_probe.py_EXIT=0
+DEPENDENCY_7_ffield_property_semantic_relation_validation_probe.py_GIT_BLOB=023c27669ffa2b44ee6883eddec4ed2cccfd5734
+DEPENDENCY_7_ffield_property_semantic_relation_validation_probe.py_DOWNLOAD=VERIFIED
+PY_COMPILE_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 -m py_compile /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261221_164510_14961_021ccmvl/source/ffield_enumproperty_underlying_pointer_materialization_cp51.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261221_164510_14961_021ccmvl/source/core_address_space_probe.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261221_164510_14961_021ccmvl/source/guobjectarray_discovery_probe.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261221_164510_14961_021ccmvl/source/uobject_reflection_relationship_validation_probe.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261221_164510_14961_021ccmvl/source/ustruct_childproperties_validation_probe.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261221_164510_14961_021ccmvl/source/ffield_full_chain_validation_probe.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261221_164510_14961_021ccmvl/source/ffield_property_layout_candidate_validation_probe.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261221_164510_14961_021ccmvl/source/ffield_property_semantic_relation_validation_probe.py
+PY_COMPILE_EXIT=0
+PY_COMPILE_FILES=8
+PY_COMPILE=PASS
+CP51_SELF_TEST_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261221_164510_14961_021ccmvl/source/ffield_enumproperty_underlying_pointer_materialization_cp51.py self-test
+CP51_SELF_TEST_EXIT=0
+CP51_SELF_TEST=PASS
+CP51_SELF_TEST_CASES=13
+CP51_SELF_TEST_STATUS=PASS
+CP51_AUDIT_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261221_164510_14961_021ccmvl/source/ffield_enumproperty_underlying_pointer_materialization_cp51.py audit --report /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FField_EnumProperty_Underlying_CP51_20261221_164510_14961.txt --tag 20261221_164510_14961
+CP51_AUDIT_EXIT=0
+CP51_STATUS=COMPLETE
+CP51_TAG=20261221_164510_14961
+CANONICAL_ENUMPROPERTY_SOURCES=4858
+NESTED_ENUMPROPERTY_SOURCES=405
+UNIQUE_NON_NULL_TARGET_ADDRESSES=5263
+TARGET_IDENTITY_COUNTS={'EXTERNAL_FFIELD_HEADER_VALIDATED': 5263}
+TARGET_FFIELDCLASS_NAME_COUNTS={'ByteProperty': 4957, 'Int64Property': 1, 'Int8Property': 17, 'IntProperty': 201, 'UInt16Property': 13, 'UInt32Property': 74}
+REPORT_PATH=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FField_EnumProperty_Underlying_CP51_20261221_164510_14961.txt
+REPORT_BYTES=9038088
+REPORT_SHA256=698dc54d38139ac83b14a2a4a15fade8fae77c6981cd422085c953558e920e8b
+PROBE_EXIT_STATUS=0
+REPORT_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FField_EnumProperty_Underlying_CP51_20261221_164510_14961.txt
+REPORT_BYTES=9038088
+REPORT_SHA256=698dc54d38139ac83b14a2a4a15fade8fae77c6981cd422085c953558e920e8b
+REPORT_GIT_BLOB=879d1306c0cd63aaecd25979bcd56c4958c2902b
+REPORT_EXISTS=YES
+PROBE_RESULT=EXIT_0; inspect audit classifications before semantic conclusions
+--- END RUNNER TERMINAL LOG CONTENT ---
+
+--- USER-PASTED POST-LOG FINALIZATION TAIL ---
+REPORT_EXISTENCE_CHECK_EXIT=1
+REPORT_EXISTENCE_CHECK_ERROR=gh: Not Found (HTTP 404)
+REPORT_ARCHIVED_PATH=archive/reports/probes/SilverPalace_FField_EnumProperty_Underlying_CP51_20261221_164510_14961.txt
+REPORT_COMMIT=959a66014d2a00fe5c45547cc66d3b1a4d44697c
+REPORT_GIT_BLOB=879d1306c0cd63aaecd25979bcd56c4958c2902b
+REPORT_BYTES=9038088
+REPORT_SHA256=698dc54d38139ac83b14a2a4a15fade8fae77c6981cd422085c953558e920e8b
+REPORT_READBACK=VERIFIED
+TERMINAL_LOG_EXISTENCE_CHECK_EXIT=1
+TERMINAL_LOG_EXISTENCE_CHECK_ERROR=gh: Not Found (HTTP 404)
+TERMINAL_LOG_ARCHIVED_PATH=archive/reports/probes/SilverPalace_FField_EnumProperty_Underlying_CP51_Terminal_20261221_164510_14961.txt
+TERMINAL_LOG_COMMIT=b659e98662b3ceb453524402d97eb509e2ab5c41
+TERMINAL_LOG_GIT_BLOB=c62dfec21a0870a802f08c5b658cb6a07727b998
+TERMINAL_LOG_BYTES=9505
+TERMINAL_LOG_SHA256=d1f3e64f225d060b0c360f2875b4573e8867242d7cf0b15e3f7a8219e5a9f2e1
+TERMINAL_LOG_READBACK=VERIFIED
+POST_REPORT_AND_LOG_ROOT_ENTRIES=['archive', 'j.txt']
+POST_REPORT_AND_LOG_J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+POST_REPORT_AND_LOG_TREE_ENTRIES=458
+POST_REPORT_AND_LOG_TREE_TRUNCATED=false
+POST_REPORT_AND_LOG_REPOSITORY_INVARIANTS=PASS
+FINALIZATION_RECEIPT_EXISTENCE_CHECK_EXIT=1
+FINALIZATION_RECEIPT_EXISTENCE_CHECK_ERROR=gh: Not Found (HTTP 404)
+FINALIZATION_RECEIPT_ARCHIVED_PATH=archive/reports/probes/SilverPalace_FField_EnumProperty_Underlying_CP51_Finalization_20261221_164510_14961.txt
+FINALIZATION_RECEIPT_COMMIT=bb6b5ede3a18fc310b547340abdbf13be9367fda
+FINALIZATION_RECEIPT_GIT_BLOB=ed87c184900d622cf2e4d28e18cbd01b08532da6
+FINALIZATION_RECEIPT_BYTES=1236
+FINALIZATION_RECEIPT_SHA256=cedd0e3b6f825dbf53bb3cd8f6f85df75e6d1aae6faf25a0d6b494818304f37a
+FINALIZATION_RECEIPT_READBACK=VERIFIED
+FINAL_ROOT_ENTRIES=['archive', 'j.txt']
+FINAL_J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+FINAL_TREE_ENTRIES=459
+FINAL_TREE_TRUNCATED=false
+FINAL_REPOSITORY_INVARIANTS=PASS
+FINALIZATION_RECEIPT_PATH=archive/reports/probes/SilverPalace_FField_EnumProperty_Underlying_CP51_Finalization_20261221_164510_14961.txt
+FINALIZATION_RECEIPT_BLOB=ed87c184900d622cf2e4d28e18cbd01b08532da6
+FINALIZATION_RECEIPT_READBACK=VERIFIED
+FINAL_ROOT_LAYOUT_VALID=True
+FINAL_J_TXT_UNCHANGED=True
+FINAL_TREE_TRUNCATED=false
+GITHUB_ARCHIVE_STATUS=SUCCESS
+RUNNER_EXIT_STATUS=0
+TERMINAL_LOG_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FField_EnumProperty_Underlying_CP51_Terminal_20261221_164510_14961.txt
+GITHUB_ARCHIVE_STATUS=SUCCESS
+RUNNER_EXIT_STATUS=0
+[local-user]@MacBook-Pro ~ %
