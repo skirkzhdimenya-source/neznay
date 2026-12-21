@@ -4110,3 +4110,31 @@ At the user's initial final check: main `a9f5988633af4e05cbcece5431995b648f87b9d
 ### Next step after binary readback
 
 Once the gzip byte comparison passes, mark CP37 archive complete. Then build the next SDK stage by materializing only the CP19-validated nested FField addresses to fill their missing name/class/type identities; do not repeat broad core scans. After that, progress to UFunction parameter/type/return/out flags, parameter size and `Func` classification.
+
+
+## CP37 binary sidecar readback — byte-for-byte verification PASS; CP37 closed (2026-12-21)
+
+The user ran the follow-up Git Blobs API verification against the already uploaded CP37 gzip. The verification used the Git tree entry and fetched the blob's Base64 `content`, decoded it locally, then compared the remote bytes directly with the existing local sidecar.
+
+Exact results:
+- Main before this receipt: `222164dc4896c02fe85869b72f683d35f1c1aa10`.
+- Repository tree entry: `archive/data/SilverPalace_SDK_Property_References_CP37_20261221_093301.jsonl.gz`.
+- Tree blob: `e7e17c7bd1305088c8163a5c2f32d2f52035aed8`; tree size 6,157,162.
+- Local bytes: 6,157,162; remote decoded bytes: 6,157,162.
+- Local Git blob: `e7e17c7bd1305088c8163a5c2f32d2f52035aed8`.
+- Remote decoded Git blob: `e7e17c7bd1305088c8163a5c2f32d2f52035aed8`.
+- Local SHA-256: `9b078f0c0a47219d079cbbeb06cfbbb248d43e216acbae96e6b964adad2bd673`.
+- Remote decoded SHA-256: `9b078f0c0a47219d079cbbeb06cfbbb248d43e216acbae96e6b964adad2bd673`.
+- `BYTE_FOR_BYTE_EQUAL=True`.
+- `CP37_BINARY_ARCHIVE_READBACK=PASS`.
+- `gzip -t`: `GZIP_INTEGRITY=PASS`.
+
+This resolves the earlier misleading wrapper status `REFERENCE_DATASET_READBACK=FAILED`: the upload had succeeded; only the raw/text retrieval path failed on binary gzip. The data blob is now proven byte-identical to the local output.
+
+The exact user-pasted terminal result is preserved as a Chat Receipt (not represented as a separately supplied local terminal log):
+`archive/reports/probes/SilverPalace_SDK_Property_Reference_Enrichment_CP37_Binary_Readback_Chat_Receipt_20261221_093301.txt`
+- Commit: `ec9836fb138b29881973f19ce27c01e5ee123a23`.
+
+**CP37 is now COMPLETE, including data/report/terminal archival and binary byte readback.** Its derived artifacts are the CP37 JSONL sidecar in `archive/data/`, report and sealed terminal in `archive/reports/probes/`, and local SQLite navigator on the user's Mac. CP32 remains unchanged. `FPropertyLayoutValidated=NO` remains.
+
+The main SDK gap exposed by CP37 is now concrete: 10,784 nested FField child references have known addresses and CP19-validated Owner-tag-0 relationships, but CP32 does not contain their complete name/class/type identities. Next stage should materialize only those already-known addresses from the existing core using the proven CP15/CP19 FField decoder, classify each target's FFieldClass, owner, name and subclass payload, and create a separate deduplicated nested-field layer. No broad rescan is justified. After nested FField identities are included, continue the primary project sequence with UFunction parameter/type/return/out flags, parameter size and `Func` classification.
