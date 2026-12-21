@@ -1,5 +1,20 @@
 # Silver Palace FField EnumProperty / ByteProperty Payload Audit — CP50
 
+# Current runnable revision — supersedes older commands below
+
+Use only this immutable runner; all earlier CP50 commands and hashes in the historical notes are superseded.
+
+- Source commit: `70225d86d0fe2876008348e0733e7e4fd1f7c974`
+- Source blob: `72cbbaa7009077c8657b34c3cfa344f6e69a4fdb`
+- Runner commit: `e9ac0e6aacfbdca6ab060a7237fbfd9b6f1d0310`
+- Runner blob: `9e5ae49256d0e411029d1bb80687a52b543b3614`
+- Includes 12 self-tests. Status: `SECOND_CORRECTION_PREPARED_NOT_RUN`.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/e9ac0e6aacfbdca6ab060a7237fbfd9b6f1d0310/archive/source/tools/core_sdk_explorer/ffield_enum_byte_payload_audit_cp50_runner.py -o /tmp/sp_cp50_runner.py && python3 /tmp/sp_cp50_runner.py
+```
+
+
 ## Position in the SDK roadmap
 
 CP50 is a bounded offline audit inside roadmap item 2 — FField/FProperty. It follows CP49 and is not an attempt to begin UFunction work. \`FPropertyLayoutValidated=NO\` remains in force.
