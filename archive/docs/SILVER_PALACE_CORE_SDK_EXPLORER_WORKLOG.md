@@ -4645,3 +4645,33 @@ Do not repeat CP23's broad scan and do not widen generic substring searches for 
 2. `sub_104D046BC` and `sub_104D04168`: inspect the second/third most common executable targets.
 3. `sub_104CFABF4`: inspect selected direct callers/callees to connect the Lua UFunction guard to actual invocation.
 Collect exact function bodies, incoming code/data xrefs, direct callers/callees and vtable-call argument setup. Do not infer the meaning of +0xD8 from function-pointer shape alone. No IDA rename is part of this next trace.
+
+
+## CP40 strategy decision — population-wide UFunction metadata next (2026-12-21)
+
+The user asked whether individually dissecting selected functions contributes to the Core SDK Explorer goal. Decision: **do not turn this into one-function-at-a-time reverse engineering.** CP40's value was a bounded address-domain and function-boundary cross-check; the next primary step should be a population-wide, offline reconciliation of the CP39 metadata candidates.
+
+### What CP40 established
+
+- All 23,136 non-null CP39 +0xD8 executable pointers map to exact starts of loaded IDA functions; there are 19,257 unique targets. This strongly supports an executable function-pointer interpretation, but not the exact C++ member name or the per-target dispatch category.
+- The most common target is 0x1013EFAE8 (3,784 UFunction rows), which is a good single representative if later classification of shared dispatch is needed.
+- The only +0xB8 displacement hits in the bounded anchor scan were stack-relative accesses in sub_104CFABF4, not UFunction header accesses. Do not treat raw numeric-displacement matches as member use.
+- Representative CP39 cases strengthen the candidates: +0xB4 matches the count of candidate-bit-7 child fields; +0xB6 can match the extent of those fields; +0xB8 can match the offset of a unique candidate-bit-10 ReturnValue. These remain unpromoted.
+
+### Next primary step: CP41 population-wide UFunction metadata reconciliation
+
+Use the existing CP39 sidecar and canonical CP32 / CP37 / CP38 data; do not rescan the core or rerun broad IDA scans. For all canonical UFunctions (separately accounting for aliases and non-Function UFunction subclasses):
+
+1. Reconcile +0xB4 with the count of direct child fields carrying raw FProperty +0x38 candidate bit 7. Report exact denominators, mismatches and zero-field cases.
+2. Reconcile +0xB6 against the maximum end of only candidate parameter fields (candidate Offset_Internal + candidate ElementSize), and compare separately with the extent of all ChildProperties. Report missing/duplicate/overlap/overflow cases; do not silently treat locals/Blueprint temporaries as parameters.
+3. Reconcile +0xB8 with the unique direct child field carrying candidate bit 10. Explicitly classify no-return sentinel cases (including 0xFFFF), multiple candidate returns and mismatches.
+4. Keep raw header +0xB0 and +0xD8 values and their distributions. Group +0xD8 targets by exact IDA EA and frequency; keep shared targets separate from unique targets. Do not infer native/exec-thunk/Blueprint VM semantics solely from target shape.
+5. Produce a new derived CP41 sidecar/report with provenance to the exact CP39/CP32 inputs and per-function validation statuses. Do not rewrite CP32 or rename CPF bits/member fields until population-wide gates and independent evidence support promotion.
+
+The current candidate evidence is already high-value: +0xB4 matched candidate-bit-7 counts for all 23,088 canonical functions in CP39's correlation, +0xB6 equalled the candidate parameter-field extent in 19,193 of 19,933 comparable functions, and the unique candidate-bit-10 offset matched +0xB8 in 9,882 of 9,882 one-return-field functions. CP41 must independently recompute and expose all exception classes rather than merely restating these totals.
+
+### When pointwise IDA work is justified
+
+After CP41, perform only a small, evidence-driven trace if it answers a specific unresolved classification question: first the shared target 0x1013EFAE8, and at most one or two distinct target groups selected from CP41's population statistics. This is for classifying the +0xD8 execution path, not for manually reconstructing every function. Skip the Lua guard call-chain trace unless CP41 or a concrete data-flow gap makes it necessary.
+
+CP40 remains complete and read-only. No CP40 IDB mutation or semantic field promotion occurred.
