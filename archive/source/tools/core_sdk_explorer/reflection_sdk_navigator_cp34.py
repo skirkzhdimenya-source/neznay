@@ -687,10 +687,10 @@ def print_help():
 
 
 def parse_limit(parts, default=50):
-    if len(parts) < 2:
+    if len(parts) < 3:
         return default
     try:
-        value = int(parts[1], 10)
+        value = int(parts[-1], 10)
     except ValueError:
         raise NavigatorError("Limit должен быть целым числом")
     if value < 1 or value > MAX_LIMIT:
@@ -867,9 +867,11 @@ def self_test():
         fail("CP34 direct subclass lookup self-test failed")
     if connection.execute("SELECT COUNT(*) FROM sdk_field WHERE next_field_ref='0x510'").fetchone()[0] != 1:
         fail("CP34 Next reverse lookup self-test failed")
+    if parse_limit(["fields", "BP_Actor"]) != 50 or parse_limit(["fields", "BP_Actor", "125"]) != 125:
+        fail("CP34 optional limit parsing self-test failed")
     connection.close()
     print("CP34_SELF_TEST=PASS")
-    print("CP34_SELF_TEST_CASES=8")
+    print("CP34_SELF_TEST_CASES=9")
     print("CP34_SELF_TEST_NEGATIVE_CASES=0")
 
 
