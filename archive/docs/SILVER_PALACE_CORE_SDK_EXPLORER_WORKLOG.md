@@ -5953,3 +5953,36 @@ Runner final repository checks: root exactly `archive/` + `j.txt`; j.txt blob `7
 CP53 closes only the offline residual coverage/reconciliation pass. **Roadmap item 2 — FField/FProperty remains OPEN; `FPropertyLayoutValidated=NO`. UFunction/item 3 remains blocked.** No IDA work during stage 2.
 
 The next useful finite investigation is CP54: an offline MapProperty/SetProperty payload-correlation audit over CP37/CP38 only. Use the already validated nested child relations and exact class identities; examine MapProperty +0x80/+0x88 and SetProperty +0x78/+0x80/+0x88 as raw scalar candidates, splitting qwords into 32-bit halves and correlating with child ElementSize candidates and parent +0x30. Do not assign member names such as ValueOffset or layout offsets until a single explicit formula is independently checked against all applicable rows and exceptions. Preserve every row and mismatch. No core reads, no broad scan, no live process, no IDA, and no game writes. Keep PropertyCollector and the StructProperty 200/208 exception separately open; CP54 must not silently close either.
+
+
+## CP54 prepared — MapProperty/SetProperty numeric payload correlation (2026-12-21)
+
+Status: **PREPARED_NOT_RUN**. This is the next bounded audit under roadmap item 2, using CP37 and CP38 SQLite indexes only. It does not interpret opaque payloads as pointers or assign C++ member names.
+
+### Scope
+
+- CP37 MapProperty parents: 1,690; CP38 child relations: +0x70 (1,690) and +0x78 (1,690).
+- CP37 SetProperty parents: 336; CP38 child relation: +0x70 (336).
+- Total targeted nested relations: 3,716.
+- MapProperty raw qword candidates: +0x80 and +0x88.
+- SetProperty raw qword candidates: +0x78, +0x80 and +0x88.
+- Each qword is split into low/high uint32 halves. Both halves are compared numerically with the parent +0x30 ElementSize candidate and child +0x30_i32 candidates (individual children, sum of available child sizes, maximum child size). These are equality/correlation statistics only; they do not prove member names or structure layout.
+- Every targeted nested relation is revalidated against parent raw slot, candidate role, exact CP38 child row/class/name, Owner tag0 parent pointer and CP38 validation status.
+- Inputs are immutable CP37/CP38 databases, hash-verified and opened SQLite read-only with `query_only=ON`. No core, live process, IDA or game memory is accessed.
+
+### Source, runner and validation boundary
+
+- Audit source commit: `8f49867ac80b602b56fb251bd5a0bf55c0114f73`; blob `b21b65512affa0e6620980fac5098e75ae706bab`.
+- Runner commit: `bba90a448255c88a7c01b10ab2f2e922ac79a7a9`; blob `dc8c615539afd2259a1f93b1a87f5eeea8f42c54`.
+- Runner source pin was checked against the exact committed source blob. The runner was compiled in the authoring environment. A locally authored draft of the audit passed syntax checking and 10 self-tests; the exact committed audit source is hash-pinned and will be compiled and self-tested by the runner on the user's Mac before any database audit. No CP54 audit against user databases has been performed.
+- Guide: `archive/docs/SILVER_PALACE_SDK_MAP_SET_PAYLOAD_CP54.md`, latest blob `6bf101b0a007d79f3b73c368a6fb029dc6818ae9`.
+
+Run command:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/bba90a448255c88a7c01b10ab2f2e922ac79a7a9/archive/source/tools/core_sdk_explorer/map_set_payload_audit_cp54_runner.py -o /tmp/sp_cp54_runner.py && python3 /tmp/sp_cp54_runner.py
+```
+
+The runner checks existing gh authentication and repo invariants; downloads the exact pinned audit source; verifies its Git blob; py_compiles and runs the 10 self-tests; performs the offline audit; and archives the report, terminal log and finalization receipt with byte-for-byte GitHub readback checks. It also checks root layout, unchanged j.txt blob and non-truncated recursive tree.
+
+Expected baseline counts are pinned to CP53: MapProperty 1,690, SetProperty 336, and nested relation counts as listed above. Any mismatch exits nonzero and is archived for review; a successful consistency run does not mean FPropertyLayoutValidated=YES. CP54 does not resolve PropertyCollector's special bounds case, the ST_WaterfallSettings_Material_Sewage 200/208 discrepancy, general +0x34/+0x40 meaning, +0x38 flag names or +0x44 Offset_Internal semantics. `FPropertyLayoutValidated=NO`; item 2 remains open and UFunction/item 3 is blocked.
