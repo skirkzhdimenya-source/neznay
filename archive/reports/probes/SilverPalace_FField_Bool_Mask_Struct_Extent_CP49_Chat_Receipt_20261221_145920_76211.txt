@@ -1,0 +1,139 @@
+Last login: Mon Dec 21 15:44:01 on ttys000
+
+denisrazuvaev@MacBook-Pro \~ % curl -fsSL [https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/4aed416fedc0a597a1204192d8d8d1a27b7527b1/archive/source/tools/core_sdk_explorer/ffield_bool_mask_struct_extent_cp49_runner.py](https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/4aed416fedc0a597a1204192d8d8d1a27b7527b1/archive/source/tools/core_sdk_explorer/ffield_bool_mask_struct_extent_cp49_runner.py) -o /tmp/sp_cp49_runner.py && python3 /tmp/sp_cp49_runner.py
+
+CP49_TAG=20261221_145920_76211
+
+ROADMAP_ITEM=2_FField_FProperty
+
+SCOPE=OFFLINE_CP37_CP38_ONLY
+
+GITHUB_AUTH_EXIT=0
+
+github.com
+
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+
+  - Active account: true
+
+  - Git operations protocol: https
+
+  - Token: gho_************************************
+
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+
+ROOT_ENTRIES=['archive', 'j.txt']
+
+J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+
+TREE_ENTRIES=439
+
+TREE_TRUNCATED=false
+
+REPOSITORY_INVARIANTS=PASS
+
+SOURCE_COMMIT=923bebdf8b167c20a5d5d726a064bd9aa270f4b2
+
+SOURCE_GIT_BLOB=5c488a307c1ffb35b48884ac4eb1dfc816d1fd5f
+
+PY_COMPILE_EXIT=0
+
+PY_COMPILE=PASS
+
+CP49_SELF_TEST_EXIT=0
+
+CP49_SELF_TEST=PASS
+
+CP49_SELF_TEST_CASES=6
+
+CP49_AUDIT_EXIT=1
+
+CP49_ERROR=RuntimeError: descriptor must contain eight bytes
+
+Traceback (most recent call last):
+
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/ffield_bool_mask_struct_extent_cp49_20261221_145920_76211.py", line 361, in <module>
+
+    main()
+
+    ~~~~^^
+
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/ffield_bool_mask_struct_extent_cp49_20261221_145920_76211.py", line 357, in main
+
+    run(args)
+
+    ~~~^^^^^^
+
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/ffield_bool_mask_struct_extent_cp49_20261221_145920_76211.py", line 308, in run
+
+    audit_bool_groups(db37, db38, report)
+
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/ffield_bool_mask_struct_extent_cp49_20261221_145920_76211.py", line 141, in audit_bool_groups
+
+    valid_count = sum(count for descriptor, count in combos.items() if descriptor_valid(bytes(descriptor)))
+
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/ffield_bool_mask_struct_extent_cp49_20261221_145920_76211.py", line 83, in descriptor_valid
+
+    require(len(data) == 8, "descriptor must contain eight bytes")
+
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/ffield_bool_mask_struct_extent_cp49_20261221_145920_76211.py", line 26, in require
+
+    raise RuntimeError(message)
+
+RuntimeError: descriptor must contain eight bytes
+
+CP49_RUNNER_ERROR=RuntimeError: CP49_AUDIT failed with exit 1
+
+Traceback (most recent call last):
+
+  File "/tmp/sp_cp49_runner.py", line 138, in run
+
+    main()
+
+    ~~~~^^
+
+  File "/tmp/sp_cp49_runner.py", line 124, in main
+
+    run_command([sys.executable, str(SCRIPT), "audit", "--report", str(REPORT)], "CP49_AUDIT")
+
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/tmp/sp_cp49_runner.py", line 41, in run_command
+
+    raise RuntimeError(f"{label} failed with exit {process.returncode}")
+
+RuntimeError: CP49_AUDIT failed with exit 1
+
+TERMINAL_LOG_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FField_Bool_Mask_Struct_Extent_CP49_Terminal_20261221_145920_76211.txt
+
+ARCHIVED_PATH=archive/reports/probes/SilverPalace_FField_Bool_Mask_Struct_Extent_CP49_Terminal_20261221_145920_76211.txt
+
+ARCHIVE_COMMIT=780c9b2a77fed6d4d0d2da89e78cb247de2b802b
+
+ARCHIVE_GIT_BLOB=1bbf5e5216bf864bc51680c69fc1c4c335284c75
+
+ARCHIVE_BYTE_READBACK=PASS
+
+TERMINAL_LOG_ARCHIVE_STATUS=SUCCESS
+
+ROOT_ENTRIES=['archive', 'j.txt']
+
+J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+
+TREE_ENTRIES=440
+
+TREE_TRUNCATED=false
+
+REPOSITORY_INVARIANTS=PASS
+
+GITHUB_ARCHIVE_STATUS=FAILED
+
+RUNNER_EXIT_STATUS=1
+
+denisrazuvaev@MacBook-Pro \~ %
