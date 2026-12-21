@@ -1,0 +1,51 @@
+CP54_TAG=20261221_181508_47519
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=OFFLINE_CP37_CP38_SQLITE_ONLY_MAP_SET_PAYLOADS
+CORE_READS=0
+LIVE_PROCESS_ACCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITES=NO
+GITHUB_AUTH_COMMAND=gh auth status
+GITHUB_AUTH_EXIT=0
+github.com
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+PREFLIGHT_ROOT_ENTRIES=['archive', 'j.txt']
+PREFLIGHT_J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+PREFLIGHT_TREE_ENTRIES=479
+PREFLIGHT_TREE_TRUNCATED=false
+PREFLIGHT_REPOSITORY_INVARIANTS=PASS
+CP54_SOURCE_COMMIT=8f49867ac80b602b56fb251bd5a0bf55c0114f73
+DOWNLOAD_CP54_SOURCE_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/8f49867ac80b602b56fb251bd5a0bf55c0114f73/archive/source/tools/core_sdk_explorer/map_set_payload_audit_cp54.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp54_20261221_181508_47519_oj_o2w06/map_set_payload_audit_cp54.py
+DOWNLOAD_CP54_SOURCE_EXIT=0
+CP54_SOURCE_GIT_BLOB=b21b65512affa0e6620980fac5098e75ae706bab
+CP54_SOURCE_DOWNLOAD=VERIFIED
+PY_COMPILE_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 -m py_compile /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp54_20261221_181508_47519_oj_o2w06/map_set_payload_audit_cp54.py
+PY_COMPILE_EXIT=0
+PY_COMPILE_FILES=1
+PY_COMPILE=PASS
+CP54_SELF_TEST_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp54_20261221_181508_47519_oj_o2w06/map_set_payload_audit_cp54.py self-test
+CP54_SELF_TEST_EXIT=0
+CP54_SELF_TEST_CASES=10
+CP54_SELF_TEST=PASS
+CP54_SELF_TEST_STATUS=PASS
+CP54_AUDIT_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp54_20261221_181508_47519_oj_o2w06/map_set_payload_audit_cp54.py audit --report /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_Map_Set_Payload_CP54_20261221_181508_47519.txt --tag 20261221_181508_47519
+CP54_AUDIT_EXIT=0
+CP54_STATUS=OFFLINE_MAP_SET_PAYLOAD_AUDIT_COMPLETE
+MAP_PARENT_ROWS=1690
+SET_PARENT_ROWS=336
+MAP_SET_RELATION_ROWS=3716
+CP54_RELATION_VALIDATION_FAILURES=0
+CP54_CONSISTENCY_STATUS=PASS
+REPORT_PATH=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_Map_Set_Payload_CP54_20261221_181508_47519.txt
+REPORT_BYTES=1771171
+REPORT_SHA256=df7c2f1ec8ffff2dd69192a89d05239936913a3b69e02b9e650e5b846a990875
+PROBE_EXIT_STATUS=0
+REPORT_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_Map_Set_Payload_CP54_20261221_181508_47519.txt
+REPORT_BYTES=1771171
+REPORT_SHA256=df7c2f1ec8ffff2dd69192a89d05239936913a3b69e02b9e650e5b846a990875
+REPORT_GIT_BLOB=17286f0d8a243b62e4e3c48230851b737d6b71f8
+REPORT_EXISTS=YES
