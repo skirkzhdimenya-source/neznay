@@ -3136,3 +3136,40 @@ Rerun CP28 once using only the corrected immutable commit/blob above. The wrappe
 ### Next step
 
 Rerun the CP28 audit using only commit `f0f4b5662972b169ed85a11bc603b5fb6d41d7f3` / blob `304330f4c0cb6891fd40e02950f1bf67b461879d`. The user wrapper must still run `python3 -m py_compile` and self-test first, then process the pre-existing gzip only. Make sure the full shell result is captured and that report + Terminal log are read back byte-for-byte; any final output outside the Terminal file must be preserved as a Chat_Receipt. Review histogram/owner results only if `PROBE_EXIT_STATUS=0`. Keep `FPropertyLayoutValidated=NO`.
+
+
+## CP28 completed — all type rows audited; UCLASS suffix false positives quantified (2026-12-21)
+
+### User run and source verification
+
+- The user ran the final immutable CP28 source against the already archived CP27 gzip. Source commit: `f0f4b5662972b169ed85a11bc603b5fb6d41d7f3`; expected and actual Git blob: `304330f4c0cb6891fd40e02950f1bf67b461879d`.
+- Mac-side `py_compile` passed (`COMPILE_STATUS=0`). All three self-tests passed: explicit UCLASS set, false-positive class-name exclusion, and pointer parser. `SELF_TEST_EXIT_STATUS=0`; actual audit `PROBE_EXIT_STATUS=0`; `AUDIT_STATUS=COMPLETE`.
+- The audit read only the pre-existing gzip `/tmp/SilverPalace_Reflection_Catalog_Preliminary_20261220_163507_65540.jsonl.gz` (15,680,129 bytes; SHA-256 `8332ff10758b1c3a93f940389e88b7fcebc51918059d6186e0c3ed36286d769e`). It did not read the core, create a capture, attach to the game, read live memory, write game memory, or change IDA.
+
+### Complete classification results
+
+- Input: 172,947 JSONL rows = 40,673 reflected type rows + 132,274 FField rows.
+- CP27's original category counts were UCLASS 8,576; USCRIPTSTRUCT 8,956; UFUNCTION 23,141. Three type rows were PARTIAL; there were zero FField extension partial rows and zero duplicate type/field addresses.
+- The explicit UCLASS metaclass set contains eight names: `Class`, `BlueprintGeneratedClass`, `WidgetBlueprintGeneratedClass`, `AnimBlueprintGeneratedClass`, `ControlRigBlueprintGeneratedClass`, `RigVMBlueprintGeneratedClass`, `MVVMViewModelGeneratedClass`, and `MVVMInstancedViewModelGeneratedClass`.
+- 8,542 candidates match that explicit set. A further 34 records were included only because their concrete UObject class names end in `Class`; these cover 14 distinct class names. All 34 are false-positive source-object selections under CP27's current broad fallback. The three previously observed PARTIAL rows — `Default__BlackboardKeyType_Class`, `Default__BTDecorator_IsBBEntryOfClass`, and `Default__EnvQueryGenerator_ActorsOfClass` — are among those suffix-only records.
+- The exact bug was verified in `archive/source/tools/core_sdk_explorer/uobject_reflection_relationship_validation_probe.py`: `classify_source(class_type)` currently accepts `class_type in UCLASS_TYPES or (class_type or "").endswith("Class")`. Here `class_type` is the concrete class name of the UObject being classified, so the suffix fallback admits ordinary instances such as SoundClass, LuaOverridesClass, MVVMViewClass and the three AIModule examples. Remove the fallback; do not change the FField parser to compensate.
+- The owner join found all 132,274 FField Owner-tag-1 rows matching an exported reflected-type address; 0 unmatched owners and 0 owner-stub mismatches. No FField Owner-tag-1 row belongs to any of the 34 suffix-only candidates. The audit found 5,454 distinct explicit-UCLASS owners. Therefore dropping the 34 erroneous type rows does not orphan or require deleting any exported FField row.
+- A filtered/reclassified projection of the existing catalog is expected to contain 8,542 UCLASS + 8,956 USCRIPTSTRUCT + 23,141 UFUNCTION = 40,639 type rows, plus all 132,274 FField rows, for 172,913 JSONL rows. The three false PARTIAL type rows should disappear, leaving zero partial type rows. Treat these as deterministic projection targets to recheck in the next offline pass, not as a newly exported core snapshot.
+- `FPropertyLayoutValidated=NO` remains. CP28 does not establish FProperty scalar offsets, pointer/link offsets, UFunction parameter flags, return/out/parm semantics, or native implementation addresses.
+
+### Archived evidence and integrity
+
+- CP28 report: `archive/reports/probes/SilverPalace_CP28_Classification_Audit_20261221_042650.txt`; Git blob `1001fc5db27c6d7a4ef7c847fa7490dc1cc83ec0`; 17,704 bytes; SHA-256 `b735316081fd40c47962f4e44b57ac1d8afeebde72e67aafd400deebd1d33086`; remote readback VERIFIED.
+- CP28 Terminal log: `archive/reports/probes/SilverPalace_CP28_Classification_Audit_Terminal_20261221_042650.txt`; actual archived Git blob `a836b669fc5591f714155096b31dc687c4decf1b`; remote readback VERIFIED.
+- Note a wrapper bookkeeping defect: the pasted Terminal output reports `TERMINAL_LOCAL_GIT_BLOB=413ad6bcaf2f6972995c7d25a5070777a722a44d` and SHA-256 `4098ca39fd6755dc9f8d3bd5751f49c0772e90e7dd90843b21a71e11865fd625`, but the actual uploaded/verified remote blob is `a836b669fc5591f714155096b31dc687c4decf1b`. The Terminal file was appended after its displayed local checksum was computed; the upload step recomputed the actual blob and its byte readback passed. For future wrappers, seal the Terminal log before calculating its size/hash/blob, and never append to it after hashing.
+- Complete user-pasted console result: `archive/reports/probes/SilverPalace_CP28_Classification_Audit_Chat_Receipt_20261221_042650.txt`; Git blob `3c5d3f15e9edc102948eec171b0b84933a890f5f`; stored as a normalized Chat_Receipt, not a byte-identical local Terminal file; readback VERIFIED.
+- At the user's final wrapper run: main `9ffb5eb64ad99ceecaf9098a1a2a9a7ee43d7a84`; root exactly `archive/` and `j.txt`; `j.txt` blob unchanged at `373cef88ca2876c342b2a778cafdeff4b2d68986`; recursive tree 322 entries, `truncated=false`.
+- After separately preserving this chat receipt, main advanced to `e75317f770e3287933df63be945a0cbba19009af`; root remains exactly `archive/` and `j.txt`; the same `j.txt` blob remains unchanged; recursive tree has 323 entries, `truncated=false`.
+
+### Next step — CP29 offline classification correction
+
+1. Correct `uobject_reflection_relationship_validation_probe.py`: remove the `endswith("Class")` fallback from `classify_source`; keep the eight explicitly observed UCLASS metaclass names; add negative regression tests for the 14 suffix-only class names seen in CP28, including the three AIModule cases. Preserve the existing positive UCLASS/USCRIPTSTRUCT/UFUNCTION tests.
+2. Build CP29 as a separate read-only transformation of the existing byte-verified CP27 gzip, reclassifying type rows from their stored `object_class` names using the explicit UCLASS/USCRIPTSTRUCT/UFUNCTION sets. Do not modify or overwrite the original CP27 gzip.
+3. Require output counts of 40,639 type rows (8,542 / 8,956 / 23,141), all 132,274 FField rows, 172,913 total rows, zero duplicate addresses, zero unresolved FField owners, and zero partial type/field rows. Preserve all raw windows and keep `FPropertyLayoutValidated=NO`.
+4. No 11.7-GB core reread is justified for this correction: CP28 established that all FField owners survive the filter. Only revisit core reads if the transformed catalog fails one of these checks or if a later SDK extraction requires raw data not present in CP27.
+5. Keep CP29 offline, read-only and separate from IDA. Do not rename functions or mutate the IDB as part of this phase.
