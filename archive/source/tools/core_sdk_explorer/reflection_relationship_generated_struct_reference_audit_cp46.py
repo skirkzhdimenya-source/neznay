@@ -150,6 +150,14 @@ def address_text(value):
     return f"0x{value:X}"
 
 
+def generated_struct_relation_kind(name):
+    if name == "AnimBlueprintGeneratedConstantData":
+        return "UCLASS_STRUCT_POINTER"
+    if name == "AnimBlueprintGeneratedMutableData":
+        return "FSTRUCTPROPERTY_REFERENCE"
+    return None
+
+
 def load_cp37_database():
     path = next((candidate for candidate in CP37_DB_CANDIDATES if candidate.is_file()), None)
     if path is None:
@@ -249,6 +257,8 @@ def audit_generated_struct_relations(space, objects, uclasses, missing_from_chil
                     and ref[3] == address_text(row["owner_va"])
                     and ref[5] == "+0x70"
                     and ref[6] == "REGISTRY_TYPE_REFERENCE"
+                    and ref[4] == row["owner_name"]
+                    and ref[8] == row["name"]
                     and ref[9] == "ScriptStruct"
                     and ref[10] == "UOBJECT_REGISTRY_TARGET_VERIFIED"
                 ):
@@ -284,6 +294,8 @@ def audit_generated_struct_relations(space, objects, uclasses, missing_from_chil
                 and ref[3] == address_text(row["owner_va"])
                 and ref[5] == "+0x70"
                 and ref[6] == "REGISTRY_TYPE_REFERENCE"
+                and ref[4] == row["owner_name"]
+                and ref[8] == row["name"]
                 and ref[9] == "ScriptStruct"
                 and ref[10] == "UOBJECT_REGISTRY_TARGET_VERIFIED"
             ]
@@ -293,13 +305,18 @@ def audit_generated_struct_relations(space, objects, uclasses, missing_from_chil
                 if owner_va == row["owner_va"]
             ]
             target_property_match[target_va] = len(own_refs) == 1
-            target_class_pointer_match[target_va] = len(pointer_hits) == 1
-            if row["name"] == "AnimBlueprintGeneratedMutableData":
-                resolved = len(own_refs) == 1
+            all_class_hits = class_pointer_hits.get(target_va, [])
+            target_class_pointer_match[target_va] = len(pointer_hits) == 1 and len(all_class_hits) == 1
+            relation = generated_struct_relation_kind(row["name"])
+            if relation == "FSTRUCTPROPERTY_REFERENCE":
+                resolved = target_property_match[target_va]
                 relation = "SAME_OWNER_FSTRUCTPROPERTY_STRUCT_REFERENCE"
-            else:
-                resolved = len(pointer_hits) == 1
+            elif relation == "UCLASS_STRUCT_POINTER":
+                resolved = target_class_pointer_match[target_va]
                 relation = "SAME_OWNER_UCLASS_QWORD_REFERENCE"
+            else:
+                resolved = False
+                relation = "UNCLASSIFIED_GENERATED_STRUCT"
             if not resolved:
                 unresolved += 1
             generated_rows.append((target_va, row, own_refs, pointer_hits, relation, resolved))
@@ -385,7 +402,7 @@ def audit_generated_struct_relations(space, objects, uclasses, missing_from_chil
             f"GENERATED_MUTABLE_DATA_PROPERTY_MATCHES={mutable_valid}",
             f"GENERATED_CONSTANT_DATA_CLASS_POINTER_SLOT_OFFSETS={dict(sorted(class_pointer_offset_counts.items()))!r}",
             f"GENERATED_CONSTANT_DATA_UNIQUE_COMMON_SLOT={int(unique_constant_slot)}",
-            f"GENERATED_CONSTANT_DATA_COMMON_SLOT_OFFSET={('+' + format(slot, 'X')) if slot is not None else 'NONE'}",
+            f"GENERATED_CONSTANT_DATA_COMMON_SLOT_OFFSET={('+0x' + format(slot, 'X')) if slot is not None else 'NONE'}",
             f"GENERATED_CONSTANT_DATA_COMMON_SLOT_GLOBAL_MATCHES={global_slot_matches}",
             f"GENERATED_CONSTANT_DATA_COMMON_SLOT_WRONG_OWNER={global_slot_wrong_owner}",
             f"GENERATED_STRUCT_OWNER_READ_ERRORS={len(owner_read_errors)}",
@@ -937,10 +954,12 @@ def run():
         os.close(fd)
 
 def self_test():
-    if "AnimBlueprintGeneratedConstantData" != "AnimBlueprintGeneratedConstantData":
-        fail("Generated constant struct name self-test failed")
-    if "AnimBlueprintGeneratedMutableData" != "AnimBlueprintGeneratedMutableData":
-        fail("Generated mutable struct name self-test failed")
+    if generated_struct_relation_kind("AnimBlueprintGeneratedConstantData") != "UCLASS_STRUCT_POINTER":
+        fail("Generated constant struct relation classifier failed")
+    if generated_struct_relation_kind("AnimBlueprintGeneratedMutableData") != "FSTRUCTPROPERTY_REFERENCE":
+        fail("Generated mutable struct relation classifier failed")
+    if generated_struct_relation_kind("OtherScriptStruct") is not None:
+        fail("Unknown generated struct name was incorrectly classified")
     edges = {1: 2, 2: 3, 4: 5}
     if detect_cycles(edges):
         fail("Acyclic graph self-test failed")
