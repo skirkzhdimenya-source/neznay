@@ -1,0 +1,34 @@
+SILVER PALACE SDK NAVIGATOR — CP34
+TAG=20261221_080402
+SOURCE_COMMIT=f9bd282a5ee761f234688ac25eb092a8485ba132
+SDK_COMMIT=c73856e5baf28eb62b34c62811a8b89d87e7482c
+DATABASE_PATH=/Users/denisrazuvaev/SilverPalace_SDK_Navigator_CP34_20261221_080402.sqlite
+github.com
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+SOURCE_LOCAL_GIT_BLOB=b3208062c4f898389f4dceadf3be1f92ec8f7ef9
+SOURCE_STATUS=VERIFIED
+SOURCE_BYTES=47041
+SDK_LOCAL_BYTES=15191073
+SDK_LOCAL_SHA256=a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478
+SDK_LOCAL_IDENTITY=VERIFIED
+COMPILE_STATUS=0
+CP34_ERROR=SDK snapshot counts changed: {'sdk_type': 4, 'sdk_chain': 1, 'sdk_alias': 1, 'sdk_field': 2, 'total': 9}
+SELF_TEST_EXPECTED_CASES=FAILED
+CP34_REPORT_PATH=/tmp/SilverPalace_SDK_Navigator_CP34_Run_20261221_080402.txt
+CP34_REPORT_BYTES=716
+CP34_REPORT_SHA256=a8dd36bc79ddc83815e13b555c68469a88ccee7b3c4306f181790c6c3f1fcdf0
+MAIN_BEFORE=98a21a4701ce98274c2cd9d142aa4d4b5fc39552
+ROOT_BEFORE=archive j.txt
+J_TXT_BASELINE=373cef88ca2876c342b2a778cafdeff4b2d68986
+ARCHIVED_PATH=archive/reports/probes/SilverPalace_SDK_Navigator_CP34_Run_20261221_080402.txt
+ARCHIVE_COMMIT=e9758cbb0bdd2debc0796c74076743055421b9e6
+LOCAL_GIT_BLOB=ddddd67877fff5a08d29ece2ac131299248faf7e
+REMOTE_GIT_BLOB=ddddd67877fff5a08d29ece2ac131299248faf7e
+READBACK=VERIFIED
+REPORT_READBACK=VERIFIED
+TERMINAL_LOG_PATH=/tmp/SilverPalace_SDK_Navigator_CP34_Terminal_20261221_080402.txt
+TERMINAL_LOG_SEALED=YES
