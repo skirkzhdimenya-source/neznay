@@ -4912,3 +4912,53 @@ The current evidence does not yet close the complete UObject-level `UField` rela
 ### Direction correction
 
 The CP42 follow-up suggestion to inspect two data references and rename a helper in IDA is deferred and is NOT the next task. It does not close roadmap item 1. Continue with CP43's population-wide offline closure audit only; review its exception rows and perform the smallest necessary offline follow-up until item 1's acceptance criteria pass. Do not begin FField/FProperty item 2 before then.
+
+
+## CP43 user results — main relationship graphs clean; 58 UField/Children omissions remain (2026-12-21)
+
+### Preserved user result and execution identity
+
+- User ran immutable CP43 source commit `d3d85fa56380252e09ad51ad268a9b2ffa697f4d`, blob `42effebc3a36ffe1324b6bd88bbee853998082e8`; all four source hashes verified.
+- User-side `py_compile` passed; CP43 self-tests passed: functional graph cycle test, multiple-cycle test and read-only source gates.
+- Existing core: 11,733,532,672 bytes; slide `0x4D0000`; existing Registry: 375,561 objects; CP32: 15,191,073 bytes, SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`; 40,639 type rows, including 8,542 canonical UClass rows.
+- 8,542/8,542 canonical UClass headers passed CP32 raw prefix, Registry raw header, InternalIndex, ClassPrivate and FUObjectItem reciprocal checks. No UClass header errors; UClass SuperStruct graph 0 cycles / 0 unresolved.
+- UField base class resolved as `Field`; 59 UField-derived metaclass descriptors; 43,939 registry instances; all 43,939 UField-derived object headers validated.
+- Probe exit status 0; `RELATIONSHIP_CLOSURE_STATUS=REVIEW_REQUIRED`. Core was read-only; no new capture, process attach, live read, game write or IDA access/change.
+
+### Complete UField::Next +0x28 population graph
+
+- 20,224 non-null UField::Next edges; 23,715 NULL terminals; 43,939 object headers covered.
+- 0 cycles; 0 multiple-in-degree targets; 0 invalid/unresolved/non-UField targets.
+- 20,213 edges are same-Outer; 11 are different-Outer. Every one of those 11 targets is a `LuaOverridesClass` object named `LUA_OVERRIDES_...`; the exact examples are preserved in the raw report.
+- This is UField::Next `+0x28`; do not confuse it with the already-audited FField::Next `+0x18).
+
+### Complete canonical UClass.Children +0x48 traversal
+
+- 8,542 canonical UClasses: 2,255 non-NULL Children heads and 6,287 NULL heads.
+- All 2,255 traversals reached NULL; 0 cycles, 0 invalid heads, 0 unreadable Next links, 0 shared members.
+- 22,422 distinct chain members: 22,411 Outer matches and 11 known Lua override wrappers whose Outer is the shared LuaOverridesClass wrapper Outer.
+- The important remaining exception: 22,469 UField-derived registry objects have Outer pointing to a canonical UClass, but only 22,411 of these are found as direct Outer-matching Children members. **58 objects remain absent from every canonical UClass.Children traversal.** CP43 counted these but did not print their names/types/owners/Next targets, so they are not yet explained or waived.
+
+### ClassDefaultObject and ClassWithin
+
+- Canonical UClass `+0x110`: 8,535 targets resolve and pass all checks: ClassPrivate equals source UClass; target name starts `Default__`; target Outer equals source class Outer; Outer resolves to Package. Targets are unique; no shared target groups.
+- 7 canonical UClasses have a NULL CDO pointer. CP43 did not print their names; these must be listed and checked against any `Default__<ClassName>` registry objects before deciding whether NULL is an acceptable class state.
+- Canonical UClass `+0xE0`: 8,542/8,542 targets resolve to canonical UClass rows. Keep this as supplementary candidate evidence; do not promote a member name merely from target distribution.
+
+### CP43 artifacts / archival verification
+
+- Raw report: `archive/reports/probes/SilverPalace_Reflection_Relationship_Closure_CP43_20261221_123047.txt`, Git blob `1582e5f4890473fa983aa7f77e5d86c03fabbc76`, 6,892 bytes, SHA-256 `f232b944108aeb0817aa8ad116ed805b437cf8d7ba4cbe46c813d69cf2bb871a`.
+- Sealed terminal log: `archive/reports/probes/SilverPalace_Reflection_Relationship_Closure_CP43_Terminal_20261221_123047.txt`, Git blob `7566674d1a3038ac6b94f235f13a3961499aa97b`, 7,550 bytes, SHA-256 `81d8db1d30ff55a8b702419b35e4649ba0be4ee97bda092c563708a66618796d`.
+- User-pasted terminal result preserved as normalized transcription (not byte-identical local output): `archive/reports/probes/SilverPalace_Reflection_Relationship_Closure_CP43_Chat_Receipt_20261221_123047.txt`, Git blob `bd70ce4bf35f17b7df408ca8b6cf00318ae6bacb`.
+- Automatic archive reported success; report/terminal Git blob readbacks verified; root exactly `archive/` and `j.txt`; unchanged `j.txt` blob `373cef88ca2876c342b2a778cafdeff4b2d68986`; recursive tree not truncated (413 entries after probe archive).
+
+### CP44 — exact exception details prepared; no new stage
+
+- Continue roadmap **item 1 only**. Do not start item 2.
+- CP44 source: `archive/source/tools/core_sdk_explorer/reflection_relationship_closure_exception_details_cp44.py`; immutable commit `e0f959f341d707bbd7be9ea206971ef69b1fc725`; blob `4a13f371e984867b045bea3d302887b5938e9512`; 32,626 bytes / 639 lines.
+- CP44 guide: `archive/docs/SILVER_PALACE_SDK_REFLECTION_EXCEPTION_DETAIL_CP44.md`.
+- CP44 prints all 58 missing UField identities with class/owner/Next metadata, all 7 NULL-CDO UClass rows and any matching `Default__` objects. It also checks that the 11 UClass.Children Outer mismatches are exactly the same 11 UField::Next different-Outer Lua override targets, with the expected wrapper names.
+- CP44 still requires review while any of the 58 missing UFields remain unexplained. It does not silently waive them or declare COMPLETE.
+- Dependencies CP1/CP3/CP10 are pinned to immutable CP43 dependency commit `d3d85fa56380252e09ad51ad268a9b2ffa697f4d`: blobs `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`, `4bb17b8beb7ac35745a1a78aff1e6d4628077838`, `8aa08cdcd167ac89b8ffc23cc0d5203cf2a1db9f`.
+- CP44 source readback verified. User-side compile, self-test and run are pending. It is an offline core/Registry/CP32 exception-inspection probe; no IDA, new capture, live read or game write.
+
