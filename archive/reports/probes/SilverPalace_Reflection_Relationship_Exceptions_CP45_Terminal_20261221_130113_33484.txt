@@ -1,0 +1,233 @@
+CP45_TAG=20261221_130113_33484
+WORK=/tmp/SilverPalace_CP45.UDuw0i
+GH_AUTH_STATUS=1
+J_SHA_BEFORE=373cef88ca2876c342b2a778cafdeff4b2d68986
+SOURCE_HASHES=VERIFIED
+COMPILE_STATUS=PASS
+CP45_SELF_TEST=PASS
+FUNCTIONAL_GRAPH_CYCLE_TEST=PASS
+MULTIPLE_CYCLE_TEST=PASS
+READ_ONLY_SOURCE_GATES=PASS
+SILVER PALACE REFLECTION RELATIONSHIP EXCEPTION DETAILS — CP45
+====================================================
+CoreBytes=11733532672
+CoreSlide=0x4D0000
+RegistryObjects=375561
+CP32Bytes=15191073
+CP32SHA256=a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478
+CP32TypeRows=40639
+CanonicalUClassRows=8542
+UFieldBase=0x78C3E8410
+UFieldDerivedClassDescriptors=59
+UFieldDerivedRegistryObjects=43939
+UClassSuperGraphCycles=0
+UClassSuperGraphUnresolved=0
+
+UCLASS HEADER / CHILDREN / CDO VALIDATION
+UCLASS_HEADERS_VALID=8542
+UCLASS_HEADER_ERRORS=0
+UCLASS_CHILDREN_NON_NULL=2255
+UCLASS_CHILDREN_NULL=6287
+UCLASS_CHILDREN_READABLE_CLASSES=8542
+
+CLASSDEFAULTOBJECT COUNTS
+CDO_CLASSPRIVATE_MATCH=8535
+CDO_DEFAULT_NAME_PREFIX=8535
+CDO_FULL_RELATION_MATCH=8535
+CDO_NULL=7
+CDO_OUTER_SAME_AS_CLASS_OUTER=8535
+CDO_OUTER_TARGET_PACKAGE=8535
+CDO_REGISTRY_TARGET=8535
+CDO_UNIQUE_TARGETS=8535
+CDO_SHARED_TARGET_GROUPS=0
+CDO_NULL_CLASS class='Default__Class' class_va=0x78AAADC10 expected_default_name='Default__Default__Class' name_matches=0 exact_class_matches=[]
+CDO_NULL_CLASS class='Default__AnimBlueprintGeneratedClass' class_va=0x790BA1010 expected_default_name='Default__Default__AnimBlueprintGeneratedClass' name_matches=0 exact_class_matches=[]
+CDO_NULL_CLASS class='Default__BlueprintGeneratedClass' class_va=0x791846410 expected_default_name='Default__Default__BlueprintGeneratedClass' name_matches=0 exact_class_matches=[]
+CDO_NULL_CLASS class='Default__WidgetBlueprintGeneratedClass' class_va=0x7918A7610 expected_default_name='Default__Default__WidgetBlueprintGeneratedClass' name_matches=0 exact_class_matches=[]
+CDO_NULL_CLASS class='Default__MVVMInstancedViewModelGeneratedClass' class_va=0x791A3C010 expected_default_name='Default__Default__MVVMInstancedViewModelGeneratedClass' name_matches=0 exact_class_matches=[]
+CDO_NULL_CLASS class='Default__RigVMBlueprintGeneratedClass' class_va=0x791B58610 expected_default_name='Default__Default__RigVMBlueprintGeneratedClass' name_matches=0 exact_class_matches=[]
+CDO_NULL_CLASS class='Default__ControlRigBlueprintGeneratedClass' class_va=0x791B59210 expected_default_name='Default__Default__ControlRigBlueprintGeneratedClass' name_matches=0 exact_class_matches=[]
+
+CDO_NULL_REVERSE_TARGET_AUDIT
+CDO_NULL_REVERSE class='Default__Class' class_va=0x78AAADC10 classprivate='Class' outer='/Script/CoreUObject' inbound_cdo_owner_count=1 inbound_cdo_owners=['Class'] reciprocal_owner_count=1 reciprocal_owners=['Class']
+CDO_NULL_INBOUND_OWNER target=0x78AAADC10 owner='Class' owner_va=0x78C3EA410 owner_classprivate='Class' owner_outer='/Script/CoreUObject' classprivate_match=1 default_name_match=1 outer_match=1 outer_package=1
+CDO_NULL_REVERSE class='Default__AnimBlueprintGeneratedClass' class_va=0x790BA1010 classprivate='AnimBlueprintGeneratedClass' outer='/Script/Engine' inbound_cdo_owner_count=1 inbound_cdo_owners=['AnimBlueprintGeneratedClass'] reciprocal_owner_count=1 reciprocal_owners=['AnimBlueprintGeneratedClass']
+CDO_NULL_INBOUND_OWNER target=0x790BA1010 owner='AnimBlueprintGeneratedClass' owner_va=0x78BA04C10 owner_classprivate='Class' owner_outer='/Script/Engine' classprivate_match=1 default_name_match=1 outer_match=1 outer_package=1
+CDO_NULL_REVERSE class='Default__BlueprintGeneratedClass' class_va=0x791846410 classprivate='BlueprintGeneratedClass' outer='/Script/Engine' inbound_cdo_owner_count=1 inbound_cdo_owners=['BlueprintGeneratedClass'] reciprocal_owner_count=1 reciprocal_owners=['BlueprintGeneratedClass']
+CDO_NULL_INBOUND_OWNER target=0x791846410 owner='BlueprintGeneratedClass' owner_va=0x78B91B010 owner_classprivate='Class' owner_outer='/Script/Engine' classprivate_match=1 default_name_match=1 outer_match=1 outer_package=1
+CDO_NULL_REVERSE class='Default__WidgetBlueprintGeneratedClass' class_va=0x7918A7610 classprivate='WidgetBlueprintGeneratedClass' outer='/Script/UMG' inbound_cdo_owner_count=1 inbound_cdo_owners=['WidgetBlueprintGeneratedClass'] reciprocal_owner_count=1 reciprocal_owners=['WidgetBlueprintGeneratedClass']
+CDO_NULL_INBOUND_OWNER target=0x7918A7610 owner='WidgetBlueprintGeneratedClass' owner_va=0x78B91AC10 owner_classprivate='Class' owner_outer='/Script/UMG' classprivate_match=1 default_name_match=1 outer_match=1 outer_package=1
+CDO_NULL_REVERSE class='Default__MVVMInstancedViewModelGeneratedClass' class_va=0x791A3C010 classprivate='MVVMInstancedViewModelGeneratedClass' outer='/Script/ModelViewViewModel' inbound_cdo_owner_count=1 inbound_cdo_owners=['MVVMInstancedViewModelGeneratedClass'] reciprocal_owner_count=1 reciprocal_owners=['MVVMInstancedViewModelGeneratedClass']
+CDO_NULL_INBOUND_OWNER target=0x791A3C010 owner='MVVMInstancedViewModelGeneratedClass' owner_va=0x78B737810 owner_classprivate='Class' owner_outer='/Script/ModelViewViewModel' classprivate_match=1 default_name_match=1 outer_match=1 outer_package=1
+CDO_NULL_REVERSE class='Default__RigVMBlueprintGeneratedClass' class_va=0x791B58610 classprivate='RigVMBlueprintGeneratedClass' outer='/Script/RigVM' inbound_cdo_owner_count=1 inbound_cdo_owners=['RigVMBlueprintGeneratedClass'] reciprocal_owner_count=1 reciprocal_owners=['RigVMBlueprintGeneratedClass']
+CDO_NULL_INBOUND_OWNER target=0x791B58610 owner='RigVMBlueprintGeneratedClass' owner_va=0x78B058010 owner_classprivate='Class' owner_outer='/Script/RigVM' classprivate_match=1 default_name_match=1 outer_match=1 outer_package=1
+CDO_NULL_REVERSE class='Default__ControlRigBlueprintGeneratedClass' class_va=0x791B59210 classprivate='ControlRigBlueprintGeneratedClass' outer='/Script/ControlRig' inbound_cdo_owner_count=1 inbound_cdo_owners=['ControlRigBlueprintGeneratedClass'] reciprocal_owner_count=1 reciprocal_owners=['ControlRigBlueprintGeneratedClass']
+CDO_NULL_INBOUND_OWNER target=0x791B59210 owner='ControlRigBlueprintGeneratedClass' owner_va=0x78B05C810 owner_classprivate='Class' owner_outer='/Script/ControlRig' classprivate_match=1 default_name_match=1 outer_match=1 outer_package=1
+CDO_NULL_REVERSE_VALID_TARGETS=7
+CDO_NULL_REVERSE_UNMATCHED=0
+
+CLASSWITHIN COUNTS
+CLASSWITHIN_REGISTRY_TARGET=8542
+CLASSWITHIN_TARGET_IS_CANONICAL_UCLASS=8542
+
+UFIELD NEXT GRAPH
+UFIELD_DERIVED_OBJECTS=43939
+UFIELD_HEADERS_READ=43939
+UFIELD_HEADER_ERRORS=0
+UFIELD_NEXT_EDGES=20224
+UFIELD_NEXT_CYCLES=0
+UFIELD_NEXT_ROOTS=23715
+UFIELD_NEXT_MULTIPLE_INDEGREE_TARGETS=0
+UFIELD_NEXT_DIFFERENT_OUTER=11
+UFIELD_NEXT_NULL=23715
+UFIELD_NEXT_SAME_OUTER=20213
+UFIELD_NEXT_UField_TARGET=20224
+UFIELD_NEXT_EXCEPTION source='DestroyWaitingList' source_va=0x789740610 source_class='Function' target_va=0x7883E1C10 target_name='LUA_OVERRIDES_LuaEventCenter' target_class='LuaOverridesClass' reason=DIFFERENT_OUTER
+UFIELD_NEXT_EXCEPTION source='OnCoreTick' source_va=0x78918D910 source_class='Function' target_va=0x78C260410 target_name='LUA_OVERRIDES_SPGameLuaCoreTicker' target_class='LuaOverridesClass' reason=DIFFERENT_OUTER
+UFIELD_NEXT_EXCEPTION source='_GetConvertedTextFromLocalizationIdsAndTryRemember' source_va=0x78919E110 source_class='Function' target_va=0x78BF7F010 target_name='LUA_OVERRIDES_SPGameMVVMViewModel' target_class='LuaOverridesClass' reason=DIFFERENT_OUTER
+UFIELD_NEXT_EXCEPTION source='OnInitialize' source_va=0x789216210 source_class='Function' target_va=0x78C181C10 target_name='LUA_OVERRIDES_LuaDelegateManager' target_class='LuaOverridesClass' reason=DIFFERENT_OUTER
+UFIELD_NEXT_EXCEPTION source='ExecuteUbergraph_BP_SPLuaGameInstanceDev' source_va=0x7885CFE10 source_class='Function' target_va=0x7887DB810 target_name='LUA_OVERRIDES_BP_SPLuaGameInstanceDev_C' target_class='LuaOverridesClass' reason=DIFFERENT_OUTER
+UFIELD_NEXT_EXCEPTION source='SetPercent' source_va=0x787956F10 source_class='Function' target_va=0x78BEC8810 target_name='LUA_OVERRIDES_UMG_Common_LoadingUI_C' target_class='LuaOverridesClass' reason=DIFFERENT_OUTER
+UFIELD_NEXT_EXCEPTION source='ExecuteUbergraph_UMG_Common_Toast' source_va=0x787957710 source_class='Function' target_va=0x78BECB810 target_name='LUA_OVERRIDES_UMG_Common_Toast_C' target_class='LuaOverridesClass' reason=DIFFERENT_OUTER
+UFIELD_NEXT_EXCEPTION source='NewEventDispatcher__DelegateSignature' source_va=0x787957F10 source_class='Function' target_va=0x78C47C810 target_name='LUA_OVERRIDES_UMG_Common_Dialog_C' target_class='LuaOverridesClass' reason=DIFFERENT_OUTER
+UFIELD_NEXT_EXCEPTION source='Gamepad_A_Event__DelegateSignature' source_va=0x78756A410 source_class='Function' target_va=0x78755A810 target_name='LUA_OVERRIDES_UMG_Popup_Confirm_Text_StartUp_C' target_class='LuaOverridesClass' reason=DIFFERENT_OUTER
+UFIELD_NEXT_EXCEPTION source='SetUserId' source_va=0x78763C510 source_class='Function' target_va=0x78BF7E810 target_name='LUA_OVERRIDES_UMG_Common_BottomPlayerInfo_C' target_class='LuaOverridesClass' reason=DIFFERENT_OUTER
+UFIELD_NEXT_EXCEPTION source='ExecuteUbergraph_UMG_MapView' source_va=0x7700B9F10 source_class='Function' target_va=0x775C00410 target_name='LUA_OVERRIDES_UMG_MapView_C' target_class='LuaOverridesClass' reason=DIFFERENT_OUTER
+
+UCLASS CHILDREN / UFIELDS NEXT CHAIN AUDIT
+UCLASS_CHILDREN_CHAINS=2255
+UCLASS_CHILDREN_NULL_HEADS=6287
+UCLASS_CHILDREN_TOTAL_MEMBERS=22422
+UCLASS_CHILDREN_TERMINATED_NULL=2255
+UCLASS_CHILDREN_CYCLE_CHAINS=0
+UCLASS_CHILDREN_HEAD_NOT_UFIELD=0
+UCLASS_CHILDREN_OUTER_MATCH=22411
+UCLASS_CHILDREN_OUTER_MISMATCH=11
+UCLASS_CHILDREN_SHARED_MEMBERS=0
+UFIELD_OBJECTS_OUTER_UCLASS=22469
+UFIELD_CLASS_OUTER_MISSING_FROM_CHILDREN=58
+UCLASS_CHILDREN_MEMBER_OUTER_NOT_UCLASS=11
+UCLASS_CHILDREN_ERRORS=0
+UCLASS_CHILDREN_AVG_LENGTH=9.943
+CHILD_OUTER_MISMATCH class='LuaEventCenter' class_va=0x78B47B010 child='LUA_OVERRIDES_LuaEventCenter' child_va=0x7883E1C10 child_class='LuaOverridesClass' child_outer=0x78ADF9910
+CHILD_OUTER_MISMATCH class='SPGameLuaCoreTicker' class_va=0x78B577C10 child='LUA_OVERRIDES_SPGameLuaCoreTicker' child_va=0x78C260410 child_class='LuaOverridesClass' child_outer=0x78ADF9910
+CHILD_OUTER_MISMATCH class='SPGameMVVMViewModel' class_va=0x78B578810 child='LUA_OVERRIDES_SPGameMVVMViewModel' child_va=0x78BF7F010 child_class='LuaOverridesClass' child_outer=0x78ADF9910
+CHILD_OUTER_MISMATCH class='LuaDelegateManager' class_va=0x78B5A5810 child='LUA_OVERRIDES_LuaDelegateManager' child_va=0x78C181C10 child_class='LuaOverridesClass' child_outer=0x78ADF9910
+CHILD_OUTER_MISMATCH class='UMG_Common_LoadingUI_C' class_va=0x78DAE1E10 child='LUA_OVERRIDES_UMG_Common_LoadingUI_C' child_va=0x78BEC8810 child_class='LuaOverridesClass' child_outer=0x78ADF9910
+CHILD_OUTER_MISMATCH class='UMG_Common_Toast_C' class_va=0x78DAE3610 child='LUA_OVERRIDES_UMG_Common_Toast_C' child_va=0x78BECB810 child_class='LuaOverridesClass' child_outer=0x78ADF9910
+CHILD_OUTER_MISMATCH class='UMG_Common_Dialog_C' class_va=0x78DB2C010 child='LUA_OVERRIDES_UMG_Common_Dialog_C' child_va=0x78C47C810 child_class='LuaOverridesClass' child_outer=0x78ADF9910
+CHILD_OUTER_MISMATCH class='BP_SPLuaGameInstanceDev_C' class_va=0x792A32A10 child='LUA_OVERRIDES_BP_SPLuaGameInstanceDev_C' child_va=0x7887DB810 child_class='LuaOverridesClass' child_outer=0x78ADF9910
+CHILD_OUTER_MISMATCH class='UMG_Popup_Confirm_Text_StartUp_C' class_va=0x795444610 child='LUA_OVERRIDES_UMG_Popup_Confirm_Text_StartUp_C' child_va=0x78755A810 child_class='LuaOverridesClass' child_outer=0x78ADF9910
+CHILD_OUTER_MISMATCH class='UMG_Common_BottomPlayerInfo_C' class_va=0x795543610 child='LUA_OVERRIDES_UMG_Common_BottomPlayerInfo_C' child_va=0x78BF7E810 child_class='LuaOverridesClass' child_outer=0x78ADF9910
+CHILD_OUTER_MISMATCH class='UMG_MapView_C' class_va=0x7C6FEE410 child='LUA_OVERRIDES_UMG_MapView_C' child_va=0x775C00410 child_class='LuaOverridesClass' child_outer=0x78ADF9910
+
+UCLASS_CHILDREN_MISSING_UFIELD_DETAILS
+MISSING_UFIELD_COUNT=58
+MISSING_UFIELD_CLASS_TYPE_COUNTS={'ScriptStruct': 58}
+MISSING_UFIELD_OWNER_CLASS_COUNTS={'SP_PABP_Lorin_C': 2, 'ABP_ALI_SkillProcess_Custom_C': 2, 'ABP_ALI_Sneak_Template_C': 2, 'SP_PABP_Munin_C': 2, 'ABP_ALI_SkCtrl_Munin_C': 2, 'ABP_ALI_Drowsy_Template_C': 2, 'ABP_ALI_SpecialMoveBase_C': 2, 'ABP_ALI_N_VelocityLocomotionBase_C': 2, 'ABP_ALI_SkillProcessBase_C': 2, 'ABP_PlotActor_Common_C': 2, 'ABP_ALI_RolePresentation_Base_C': 2, 'ABP_ALI_Focus_LocomotionBase_C': 2, 'ABP_Horse_SkeletalConrtol_C': 2, 'ABP_PlotActorItem_Template_C': 2, 'ABP_Weapon_Common_C': 1, 'ABP_ALI_CoupleWalk_Template_C': 1, 'ABP_HandHold_Template_C': 2, 'ABP_ALI_C_LocomotionBase_Hero_C': 2, 'ABP_CharacterBase_C': 2, 'ABP_ALI_SkeletonBlendBase_C': 1, 'ABP_ALI_Humanoid_SkCtrlBase_C': 2, 'ABP_BusDoor_C': 1, 'ABP_ALI_ScenarioBinding_C': 1, 'ABP_ALI_Snowball_Template_C': 1, 'ABP_HorseLocomotion_Template_C': 2, 'ABP_ALI_DebuffBase_C': 2, 'ABP_ALI_BeHitBase_C': 2, 'ABP_ALI_FlashLight_LocomotionBase_C': 2, 'ABP_PlotActor_Simple_C': 2, 'SP_PABP_Pegasus01_C': 2, 'ABP_JellyFish_C': 1, 'SK_Bellboy_01_Skeleton_AnimBlueprint_C': 1, 'ABP_Horse_C': 1, 'ABP_ALI_LocomoIdle_C': 1}
+MISSING_UFIELD address=0x7ADDFC1D0 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7BEF54810 outer_name='ABP_ALI_FlashLight_LocomotionBase_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7ADDFC2B0 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7BEF73010 outer_name='ABP_ALI_SkillProcess_Custom_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7ADDFCC50 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7BEF54810 outer_name='ABP_ALI_FlashLight_LocomotionBase_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7ADDFCE10 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7BEF9D010 outer_name='ABP_ALI_SkCtrl_Munin_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7ADDFD510 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7BEF84010 outer_name='ABP_ALI_Drowsy_Template_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7ADDFD7B0 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7BEF73010 outer_name='ABP_ALI_SkillProcess_Custom_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7ADDFDA50 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7BEFA8010 outer_name='ABP_ALI_Sneak_Template_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7ADDFE070 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7BEF9E010 outer_name='ABP_ALI_Snowball_Template_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7ADDFE5B0 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7BEF9C010 outer_name='ABP_Weapon_Common_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7ADDFEAF0 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7BEFA8010 outer_name='ABP_ALI_Sneak_Template_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7ADDFF1F0 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7BEF84010 outer_name='ABP_ALI_Drowsy_Template_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7ADDFF490 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7BEF9D010 outer_name='ABP_ALI_SkCtrl_Munin_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7ADDFFB90 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7BEF9F010 outer_name='ABP_ALI_CoupleWalk_Template_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7B0D49190 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7B1154810 outer_name='ABP_PlotActor_Common_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7B0D49270 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7B1154810 outer_name='ABP_PlotActor_Common_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7B4789EB0 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7BEEB9810 outer_name='ABP_ALI_Focus_LocomotionBase_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7B641D5F0 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7A2BCF810 outer_name='ABP_PlotActor_Simple_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7B641D6D0 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7A2BCF810 outer_name='ABP_PlotActor_Simple_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7B641E4D0 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7A2BDC010 outer_name='ABP_PlotActorItem_Template_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7B641E5B0 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7A2BDC010 outer_name='ABP_PlotActorItem_Template_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7B6849EB0 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7A2FCC810 outer_name='ABP_BusDoor_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7B69DD6D0 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x797C6E810 outer_name='ABP_HandHold_Template_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7B69DD7B0 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x797C6E810 outer_name='ABP_HandHold_Template_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7B6E1DB30 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C0EE2810 outer_name='ABP_HorseLocomotion_Template_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7B83FFF10 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C0EE2810 outer_name='ABP_HorseLocomotion_Template_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7B914B730 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C0EE0010 outer_name='ABP_Horse_SkeletalConrtol_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7B914B810 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C0EE0010 outer_name='ABP_Horse_SkeletalConrtol_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7B914B8F0 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C0EE1010 outer_name='ABP_Horse_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7B914BB90 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C0EE1810 outer_name='ABP_ALI_RolePresentation_Base_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7B914BC70 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C0EE1810 outer_name='ABP_ALI_RolePresentation_Base_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7B9E2DC10 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7BEEB9810 outer_name='ABP_ALI_Focus_LocomotionBase_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7BCB13030 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C0EE3810 outer_name='SP_PABP_Pegasus01_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7BCB13110 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C0EE3810 outer_name='SP_PABP_Pegasus01_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7C2E9EBD0 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C7F7E810 outer_name='ABP_JellyFish_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7C50F50B0 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C5DBF010 outer_name='ABP_ALI_LocomoIdle_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7C520C2B0 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C5C23810 outer_name='ABP_ALI_ScenarioBinding_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7C52A6CB0 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C3F12810 outer_name='ABP_ALI_SkeletonBlendBase_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7C52A6E70 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C5BA4010 outer_name='ABP_ALI_BeHitBase_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7C52A6F50 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C5BA4010 outer_name='ABP_ALI_BeHitBase_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7C52A7030 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C5BA5010 outer_name='ABP_ALI_Humanoid_SkCtrlBase_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7C52A7110 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C5BA5010 outer_name='ABP_ALI_Humanoid_SkCtrlBase_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7C52A71F0 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C5BA6010 outer_name='ABP_ALI_DebuffBase_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7C52A72D0 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C5BA6010 outer_name='ABP_ALI_DebuffBase_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7C52A73B0 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C5BA7010 outer_name='ABP_ALI_SkillProcessBase_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7C52A7490 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C5BA7010 outer_name='ABP_ALI_SkillProcessBase_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7C52A7650 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C4191010 outer_name='ABP_CharacterBase_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7C52A7730 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C4191010 outer_name='ABP_CharacterBase_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7C52A7B90 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C4190010 outer_name='SP_PABP_Munin_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7C52A7C70 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7C4190010 outer_name='SP_PABP_Munin_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7C912A770 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7D8F2C010 outer_name='SK_Bellboy_01_Skeleton_AnimBlueprint_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7CB39A230 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7D4CCD010 outer_name='SP_PABP_Lorin_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7CB39A3F0 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7D4CCD010 outer_name='SP_PABP_Lorin_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7CD7C4A90 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7BEF12010 outer_name='ABP_ALI_SpecialMoveBase_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7CD7C6150 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7BEEBA010 outer_name='ABP_ALI_N_VelocityLocomotionBase_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7CD7C6230 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7D8BBF810 outer_name='ABP_ALI_C_LocomotionBase_Hero_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7CD7C6D90 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7BEEBA010 outer_name='ABP_ALI_N_VelocityLocomotionBase_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7CD7C7730 name='AnimBlueprintGeneratedMutableData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7D8BBF810 outer_name='ABP_ALI_C_LocomotionBase_Hero_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+MISSING_UFIELD address=0x7D8BDE850 name='AnimBlueprintGeneratedConstantData' class_type='ScriptStruct' class_object='ScriptStruct' outer_va=0x7BEF12010 outer_name='ABP_ALI_SpecialMoveBase_C' outer_type='AnimBlueprintGeneratedClass' next_va=0x0 next_name=None next_type=None next_outer=0x0
+
+UCLASS_CHILDREN_KNOWN_LUA_OVERRIDE_MEMBERS
+UFIELD_NEXT_DIFFERENT_OUTER_TARGETS=11
+CHILDREN_OUTER_MISMATCH_TARGETS=11
+NEXT_CHILD_EXCEPTION_TARGET_SET_MATCH=1
+LUA_OVERRIDE_CHILD class='LuaEventCenter' child='LUA_OVERRIDES_LuaEventCenter' child_class='LuaOverridesClass' child_outer_name='/Engine/Transient' child_outer_class='Package' valid_wrapper=1
+LUA_OVERRIDE_CHILD class='SPGameLuaCoreTicker' child='LUA_OVERRIDES_SPGameLuaCoreTicker' child_class='LuaOverridesClass' child_outer_name='/Engine/Transient' child_outer_class='Package' valid_wrapper=1
+LUA_OVERRIDE_CHILD class='SPGameMVVMViewModel' child='LUA_OVERRIDES_SPGameMVVMViewModel' child_class='LuaOverridesClass' child_outer_name='/Engine/Transient' child_outer_class='Package' valid_wrapper=1
+LUA_OVERRIDE_CHILD class='LuaDelegateManager' child='LUA_OVERRIDES_LuaDelegateManager' child_class='LuaOverridesClass' child_outer_name='/Engine/Transient' child_outer_class='Package' valid_wrapper=1
+LUA_OVERRIDE_CHILD class='UMG_Common_LoadingUI_C' child='LUA_OVERRIDES_UMG_Common_LoadingUI_C' child_class='LuaOverridesClass' child_outer_name='/Engine/Transient' child_outer_class='Package' valid_wrapper=1
+LUA_OVERRIDE_CHILD class='UMG_Common_Toast_C' child='LUA_OVERRIDES_UMG_Common_Toast_C' child_class='LuaOverridesClass' child_outer_name='/Engine/Transient' child_outer_class='Package' valid_wrapper=1
+LUA_OVERRIDE_CHILD class='UMG_Common_Dialog_C' child='LUA_OVERRIDES_UMG_Common_Dialog_C' child_class='LuaOverridesClass' child_outer_name='/Engine/Transient' child_outer_class='Package' valid_wrapper=1
+LUA_OVERRIDE_CHILD class='BP_SPLuaGameInstanceDev_C' child='LUA_OVERRIDES_BP_SPLuaGameInstanceDev_C' child_class='LuaOverridesClass' child_outer_name='/Engine/Transient' child_outer_class='Package' valid_wrapper=1
+LUA_OVERRIDE_CHILD class='UMG_Popup_Confirm_Text_StartUp_C' child='LUA_OVERRIDES_UMG_Popup_Confirm_Text_StartUp_C' child_class='LuaOverridesClass' child_outer_name='/Engine/Transient' child_outer_class='Package' valid_wrapper=1
+LUA_OVERRIDE_CHILD class='UMG_Common_BottomPlayerInfo_C' child='LUA_OVERRIDES_UMG_Common_BottomPlayerInfo_C' child_class='LuaOverridesClass' child_outer_name='/Engine/Transient' child_outer_class='Package' valid_wrapper=1
+LUA_OVERRIDE_CHILD class='UMG_MapView_C' child='LUA_OVERRIDES_UMG_MapView_C' child_class='LuaOverridesClass' child_outer_name='/Engine/Transient' child_outer_class='Package' valid_wrapper=1
+KNOWN_LUA_OVERRIDE_CHILDREN=11
+UNKNOWN_CHILD_OUTER_MISMATCHES=0
+
+READ STATISTICS
+ReadRequests=52483
+ReadSuccesses=52483
+ReadFailures=0
+BytesReturned=4159312
+ElapsedSeconds=26.976
+CoreAccess=read-only
+CoreModified=NO
+NewCoreCapture=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDARead=NO
+IDAChanged=NO
+RELATIONSHIP_CLOSURE_STATUS=REVIEW_REQUIRED
+REPORT_PATH=/tmp/SilverPalace_Reflection_Relationship_Exceptions_CP45_20261221_130113_33484.txt
+REPORT_BYTES=32410
+PROBE_EXIT_STATUS=0
+REPORT_PATH=/tmp/SilverPalace_Reflection_Relationship_Exceptions_CP45_20261221_130113_33484.txt
+REPORT_EXISTS=YES
+REPORT_BYTES=32410
+REPORT_SHA256=8840aa54f909337fa1c24f22cf0830abca8074cc3c6efb757e61f0b3bdfcbbfb
+REPORT_BLOB_LOCAL=cc15d11672c46c6fca81f66fec54a402525ea81e
+ARCHIVED=archive/reports/probes/SilverPalace_Reflection_Relationship_Exceptions_CP45_20261221_130113_33484.txt
+COMMIT=76c27fbc66c8a54a7ea62e10f1b375e28e5d96cc
+GIT_BLOB=cc15d11672c46c6fca81f66fec54a402525ea81e
+READBACK=VERIFIED
+REPORT_READBACK=VERIFIED
+PROBE_EXIT_STATUS=0
