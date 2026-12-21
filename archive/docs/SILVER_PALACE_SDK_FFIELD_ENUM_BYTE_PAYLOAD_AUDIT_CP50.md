@@ -69,3 +69,43 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/47240c
 ```
 
 **Status: CORRECTED_PREPARED_NOT_RUN.** The corrected audit has not yet been executed by the user. Item 2 remains OPEN; `FPropertyLayoutValidated=NO`.
+
+
+## CP50 second run failure and preflight correction (2026-12-21)
+
+The second user run used tag `20261221_153336_88946`. The updated source passed `py_compile` and all nine self-tests, but stopped in `verify_manifests()` with:
+
+```
+AttributeError: 'sqlite3.Row' object has no attribute 'get'
+```
+
+This was another assistant-authored bug. CP38 manifest rows are `sqlite3.Row` objects. Although indexed access (`row["column"]`) is supported, they do not implement dictionary `.get()`. The error was in the diagnostic f-string passed to `require()`; Python evaluates that f-string before entering `require()`, even when the comparison condition is true. The audit again stopped before data-row analysis and emitted no report.
+
+The full user-pasted terminal output is preserved as a normalized (not byte-identical) receipt at `archive/reports/probes/SilverPalace_FField_Enum_Byte_Payload_CP50_Chat_Receipt_20261221_153336_88946.txt`. The runner's terminal log is separately archived at `archive/reports/probes/SilverPalace_FField_Enum_Byte_Payload_CP50_Terminal_20261221_153336_88946.txt`; Git blob `2a02f97fd8380e62c9ff4a94bed3fcb41aad919f`, byte readback PASS. No CP50 audit report was produced.
+
+### Second correction
+
+- Added `require_manifest_value(row, key, expected, label)`, using only `row[key]`, and routed CP38 sidecar validation through it.
+- Added SQLite-backed regression tests for a real `sqlite3.Row`: matching provenance succeeds; mismatching provenance raises the intended `RuntimeError` and includes the actual value.
+- A full manual source review then found another latent bug in `summarize()`: `sizes_by_class` was a plain `Counter` but was indexed as a nested counter. Changed it to `collections.defaultdict(collections.Counter)`.
+- The same review corrected the size aggregation so nested EnumProperty rows, which do not carry `element_size_candidate`, do not create a fabricated `"None"` size bucket.
+- Added regression cases for canonical ElementSize-by-target-class aggregation and for nested EnumProperty rows without a size candidate. CP50 self-test count is now 12.
+
+Latest immutable artifacts:
+- Source commit: `70225d86d0fe2876008348e0733e7e4fd1f7c974`; blob `72cbbaa7009077c8657b34c3cfa344f6e69a4fdb`.
+- Runner commit: `e9ac0e6aacfbdca6ab060a7237fbfd9b6f1d0310`; blob `9e5ae49256d0e411029d1bb80687a52b543b3614`.
+
+### Additional checks completed in this assistant environment
+
+- SQLite `sqlite3.Row` exact helper behavior: matching and mismatching provenance diagnostics PASS.
+- Synthetic two-database `verify_manifests()` integration exercise with the expected CP37/CP38 row counts: correct provenance PASS; deliberately incorrect provenance rejected with the expected diagnostic PASS.
+- Synthetic `summarize()` cases: canonical ElementSize-by-target-class aggregation PASS; nested EnumProperty without an ElementSize field produces no invented size bucket PASS.
+- These are targeted synthetic tests of the changed logic, not execution of the full CP50 source against the user's actual two databases. The container could not resolve `raw.githubusercontent.com`, so a full local source compile/audit is not claimed. The immutable runner still performs `py_compile`, all 12 self-tests, and the full audit on the user's Mac before any report is archived.
+
+Run only this latest immutable runner:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/e9ac0e6aacfbdca6ab060a7237fbfd9b6f1d0310/archive/source/tools/core_sdk_explorer/ffield_enum_byte_payload_audit_cp50_runner.py -o /tmp/sp_cp50_runner.py && python3 /tmp/sp_cp50_runner.py
+```
+
+**Status: SECOND_CORRECTION_PREPARED_NOT_RUN.** Do not use the older runner revisions. CP50 has not yet completed its actual CP37/CP38 audit. Roadmap item 2 remains OPEN; `FPropertyLayoutValidated=NO`.
