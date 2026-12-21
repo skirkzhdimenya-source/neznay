@@ -3173,3 +3173,35 @@ Rerun the CP28 audit using only commit `f0f4b5662972b169ed85a11bc603b5fb6d41d7f3
 3. Require output counts of 40,639 type rows (8,542 / 8,956 / 23,141), all 132,274 FField rows, 172,913 total rows, zero duplicate addresses, zero unresolved FField owners, and zero partial type/field rows. Preserve all raw windows and keep `FPropertyLayoutValidated=NO`.
 4. No 11.7-GB core reread is justified for this correction: CP28 established that all FField owners survive the filter. Only revisit core reads if the transformed catalog fails one of these checks or if a later SDK extraction requires raw data not present in CP27.
 5. Keep CP29 offline, read-only and separate from IDA. Do not rename functions or mutate the IDB as part of this phase.
+
+
+## CP29 prepared — corrected classifier and offline catalog projection (2026-12-21)
+
+### Classifier correction
+
+- Updated `archive/source/tools/core_sdk_explorer/uobject_reflection_relationship_validation_probe.py`.
+- Commit: `0e3bc1a5f195141e65ca0134274659f8fdfac666`.
+- Git blob: `8aa08cdcd167ac89b8ffc23cc0d5203cf2a1db9f`.
+- Removed the broad `endswith("Class")` UCLASS fallback. Classification now relies only on the explicit `UCLASS_TYPES`, `USCRIPTSTRUCT_TYPES`, and `UFUNCTION_TYPES` sets.
+- Added negative self-tests for all 14 suffix-only class names identified in CP28. The unchanged positive tests still cover UClass, generated UClass, UScriptStruct, and UFunction examples.
+- Assistant-side isolated test of the exact classifier rule passed all positive cases and all 14 negative cases. The full script remains available for compile validation alongside CP29 on the user's Mac.
+
+### CP29 offline projection source
+
+- Added `archive/source/tools/core_sdk_explorer/reflection_catalog_offline_reclassification_cp29.py`.
+- Commit: `dda0fdcc6e4e197a2c7a7c4436bc8d82998f38b1`.
+- Git blob: `50e336a51df87bbc39cdd77692191b0b4ea6a4b1`.
+- This standalone Python 3 script reads only the existing pinned CP27 gzip (15,680,129 bytes; SHA-256 `8332ff10758b1c3a93f940389e88b7fcebc51918059d6186e0c3ed36286d769e`). It does not import the core reader or attach to IDA.
+- It classifies every `reflected_type` row from its stored `object_class`, drops only the exact 34 CP28-confirmed suffix-only false positives, and retains every FField only if its Owner-tag-1 address remains in the retained type set and its stored source category agrees. It also checks the exact 14-name exclusion set, all row/address counts, row statuses, unique addresses, input ordering, and output byte-for-byte JSONL readback after gzip reopen.
+- It reindexes `catalog_record_index` in the projected file. Every other retained raw field/header/value is kept as-is. The original CP27 gzip is never modified.
+- Exact source bytes were reconstructed and checked against the Git blob: 16,687 UTF-8 bytes; Git blob `50e336a51df87bbc39cdd77692191b0b4ea6a4b1`. Full-file Python compile and all CP29 self-tests passed: explicit category positives, all 14 suffix-only exclusions, pointer parsing, and count arithmetic.
+- Projected acceptance targets are 40,639 type rows (UCLASS 8,542; USCRIPTSTRUCT 8,956; UFUNCTION 23,141), 132,274 FField rows, 172,913 total rows, no duplicates, no unresolved owners, and zero partial output rows. The three known PARTIAL types must be among the 34 dropped rows.
+- The script hard-pins the existing CP27 input bytes/hash and will stop rather than silently transform a different file. It writes a new timestamped gzip and report under `/tmp/`; it refuses to overwrite an existing final or partial output path.
+
+### Current state / next user run
+
+- CP10 classifier fix: committed and read back.
+- CP29 projection script: committed and read back, exact Git blob checked; assistant-side full-file compile/self-tests passed.
+- User-side CP29 run: **NOT YET RUN**. Next action is to download the exact immutable CP29 source and the corrected CP10 source from their commit-pinned raw URLs, verify both Git blobs, run `py_compile` for both, run CP29 `--self-test`, then execute CP29 against the already existing gzip. No 11.7-GB core reread, new capture, process attach, live-memory read, game write or IDA mutation is required.
+- The same terminal block should automatically archive the corrected gzip to `archive/data/`, report and sealed Terminal log to `archive/reports/probes/`, with Git blob equality, byte readback, root layout, unchanged `j.txt`, and recursive `truncated=false` checks. Seal the Terminal log before calculating its hash; do not append to it afterward.
+- Keep `FPropertyLayoutValidated=NO`. CP29 is classification cleanup only, not property-offset validation or a finished SDK dump.
