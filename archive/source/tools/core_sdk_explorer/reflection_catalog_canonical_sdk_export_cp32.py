@@ -675,7 +675,7 @@ def self_test():
 def run():
     started = datetime.now().astimezone()
     input_bytes, input_sha, types, fields, input_rows, category_counts = load_catalog(INPUT)
-    records, summary = build_model(types, fields, enforce_cp32=True)
+    records, summary = build_model(types, fields)
     audit_expected(summary)
 
     tag = started.strftime("%Y%m%d_%H%M%S")
