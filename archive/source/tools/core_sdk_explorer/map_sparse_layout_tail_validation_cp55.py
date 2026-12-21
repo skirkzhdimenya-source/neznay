@@ -60,6 +60,11 @@ def split_qword(raw):
     return struct.unpack("<II", raw)
 
 
+def report_tag_line(tag):
+    require(isinstance(tag, str) and bool(tag.strip()), "CP55 tag must be non-empty text")
+    return f"CP55_TAG={tag}"
+
+
 def load_cp54_map_rows(report_path):
     require(report_path.is_file(), f"CP54 report missing: {report_path}")
     size = report_path.stat().st_size
@@ -120,7 +125,7 @@ def validate_report_row(row):
     }
 
 
-def audit(report_path, output_path):
+def audit(report_path, output_path, tag):
     rows, report_identity = load_cp54_map_rows(report_path)
     expected_rows = [validate_report_row(row) for row in rows]
     require(CORE.is_file(), f"Existing core missing: {CORE}")
@@ -201,7 +206,7 @@ def audit(report_path, output_path):
             require(space.read_requests == EXPECTED_MAP_ROWS, f"Unexpected core read request count: {space.read_requests}")
             require(space.read_successes + space.read_failures == EXPECTED_MAP_ROWS, "Core read statistics do not cover all targeted qwords")
             require(bytes_requested == EXPECTED_MAP_ROWS * 8, f"Unexpected number of bytes requested: {bytes_requested}")
-            require(len(records) + len([x for x in failures if x.get("failure") in {"SOURCE_QWORD_NOT_FILE_BACKED", "SOURCE_QWORD_READ_FAILED"}]) == EXPECTED_MAP_ROWS, "Not all MapProperty rows produced a record or read failure")
+            require(len(records) + len([x for x in failures if x.get("failure") in {"SOURCE_QWORD_MAPPING_OR_READ_FAILED"}]) == EXPECTED_MAP_ROWS, "Not all MapProperty rows produced a record or read failure")
 
             all_checks_pass = (
                 len(records) == EXPECTED_MAP_ROWS
@@ -217,7 +222,7 @@ def audit(report_path, output_path):
 
             lines = [
                 "SILVER PALACE MAP LAYOUT SPARSE ARRAY TAIL VALIDATION — CP55",
-                f"CP55_TAG={args.tag}",
+                report_tag_line(tag),
                 "ROADMAP_ITEM=2_FField_FProperty",
                 "MODE=FINITE_KNOWN_SOURCE_READ_ONLY_CORE_QWORD",
                 f"CP54_REPORT_BYTES={report_identity['bytes']}",
@@ -292,6 +297,7 @@ def run_self_tests():
         git_blob_sha(b"hello") == "b6fc4c620b67d95f953a5c1c1230aaab5db5a1b0",
         align_up(192 + 8, 16) == 208,
         align_up(1 + 1, 4) == 4,
+        report_tag_line("self-test") == "CP55_TAG=self-test",
     ]
     require(all(checks), f"Self-test failures: {[i for i, ok in enumerate(checks, 1) if not ok]}")
     return len(checks)
@@ -311,7 +317,7 @@ def main():
         print(f"CP55_SELF_TEST_CASES={count}")
         print("CP55_SELF_TEST=PASS")
         return 0
-    return audit(Path(args.cp54_report).expanduser(), Path(args.report).expanduser())
+    return audit(Path(args.cp54_report).expanduser(), Path(args.report).expanduser(), args.tag)
 
 
 if __name__ == "__main__":
