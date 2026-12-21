@@ -5310,3 +5310,41 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/e55404
 The runner pins CP48's immutable source Git blob, executes `py_compile`, five source self-tests and the audit, then auto-archives the report and terminal log with Git blob/byte-readback checks. It also checks root layout and non-truncated tree. Since the user supplied the updated root `j.txt` as a CP47 receipt, the runner treats current blob `764560bad2fc698e137162ce0f6295f567d1f178` as preserve-only; it never writes or restores `j.txt`.
 
 **Current state: CP48 PREPARED_NOT_RUN. CP47 OFFLINE_RECONCILIATION_COMPLETE. `FPropertyLayoutValidated=NO`. No IDA/core action. Do not advance to UFunction item 3.**
+
+
+## CP48 actual run — BoolProperty payload, PropertyCollector and StructProperty exceptions (2026-12-21)
+
+Roadmap item 2 — FField/FProperty remains current and OPEN. CP48 was actually run by the user after CP47. This is the completed bounded offline audit, not a prepared-only script.
+
+### Execution and archived evidence
+- CP48 run tag: `20261221_144402_70664`; report timestamp: `20261221_154405_+0100`.
+- Audit source commit: `92e9cb292e453724ccab1134367f0fb553078082`; source blob: `19787a4acd3200fabcd708fe2e73e3395985d6b7`.
+- Runner commit: `e554041e25766de0006f68323f724d8a3ac0626b`; runner blob: `8adbf5d80fe63129996ce6fd0a9260e5fd2444ff`.
+- GitHub authentication=PASS; immutable source identity=PASS; `py_compile=PASS`; 5/5 self-tests PASS; audit exit=0; runner exit=0.
+- CP37 SQLite: 998,715,392 bytes; SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`. CP38 SQLite: 53,800,960 bytes; SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`. Both opened read-only with `PRAGMA query_only=ON`.
+- Report: `archive/reports/probes/SilverPalace_FField_Payload_Exception_CP48_20261221_144402_70664.txt`; 56,360 bytes; SHA-256 `e44f0ca2fc271498d981d2d6fc6dfc8ed4c2da8714df0577e84c6a4a2f0e3759`; Git blob `98f423527415bbacc652fe7edab7f7d5e01d99c6`.
+- Terminal log: `archive/reports/probes/SilverPalace_FField_Payload_Exception_CP48_Terminal_20261221_144402_70664.txt`; Git blob `02cf3d204f337e9e245eda7929d4d13ab017f4a3`.
+- Both files were uploaded to main and byte-identical readback passed. Runner post-check: root entries exactly `archive/` and `j.txt`; current `j.txt` blob `764560bad2fc698e137162ce0f6295f567d1f178` unchanged; recursive tree not truncated (436 entries). Preserve this newer user-supplied j.txt; do not restore the earlier blob.
+- No core reads, live-process access, IDA access, or game memory writes.
+
+### BoolProperty payload observations (not yet semantic promotions)
+- 20,576 canonical BoolProperty rows: no null/zero +0x70 qwords; none has a CP37 registry-target row at +0x70.
+- Little-endian byte distributions across +0x70..+0x77: +0x70 is 1 for all 20,576; +0x71 is 0 for all; +0x72 is a one-bit mask (1: 18,198; 2: 636; 4: 448; 8: 352; 16: 280; 32: 246; 64: 224; 128: 192); +0x73 is 255 for 17,068, otherwise equals the corresponding mask (1: 1,130; 2: 636; 4: 448; 8: 352; 16: 280; 32: 246; 64: 224; 128: 192); +0x74..+0x77 are zero for all rows.
+- All 96 nested BoolProperty samples have the same bytes `01 00 01 FF 00 00 00 00`; their qword value is present in the canonical population. Exact qword overlap count=96.
+- The four-byte pattern is strongly consistent with a BoolProperty storage descriptor analogous to FieldSize / ByteOffset / ByteMask / FieldMask, but those member names are NOT promoted yet. The code check confirmed CP48 decodes the qword little-endian; the displayed qword frequencies and byte distributions are consistent.
+- Next validation must group canonical BoolProperty rows by exact owner and Offset_Internal and test mask disjointness/overlap, repeated masks, and field-mask variants. Do not assign member names or CPF bits solely from the byte pattern.
+
+### PropertyCollector exception
+- Exact owner: ScriptStruct `PropertyCollector`, address `0x79136B9D0`, Outer package `/Script/UnLua`, no SuperStruct; PropertiesSize candidate=1.
+- Exactly 30 child FFields, all Owner tag-1 and owner-matched; chain NULL-terminated. Field classes: 23 StructProperty, 2 EnumProperty, 1 BoolProperty, 2 ObjectProperty, 1 IntProperty, 1 StrProperty.
+- All 30 exported names are None and Offset_Internal candidates are zero; max candidate field end=96. All remain retained as an explicit exception; explanation unresolved.
+- 27 typed registry refs: 25 at +0x70 and 2 at +0x78. No field was dropped or normalized.
+
+### StructProperty target-size relation
+- 30,440 StructProperty +0x70 registry references: 30,425 exact target PropertiesSize equality; 14 exact 8-byte round-ups; 1 OTHER_DIFFERENCE; no missing target/size and no smaller ElementSize cases.
+- The 15 exceptions comprise 7 AnimBlueprintGeneratedMutableData targets and 8 UserDefinedStruct targets. The sole non-round-up case is `ST_WaterfallSettings_Material_Sewage`: target PropertiesSize=200, ElementSize candidate=208 (delta +8). Six of the other seven UserDefinedStruct exceptions and all seven generated-mutable exceptions are exact 8-byte round-ups. Keep all 15 explicit; do not generalize a universal alignment rule.
+
+### CP48 conclusion and next action
+CP48 completed its requested offline reconciliation but did not validate the overall FProperty layout. It narrowed the next work to (1) BoolProperty mask/offset grouping, (2) target-struct child-field extent analysis for the 15 StructProperty size exceptions, and (3) the still-unexplained PropertyCollector owner/field metadata. Prefer a bounded offline CP49 using the existing CP37/CP38 indexes. Only if the offline checks cannot decide the captured-build layout should a targeted read-only core probe be designed. No broad rescan and no IDA work during item 2.
+
+**Roadmap item 2 remains OPEN; `FPropertyLayoutValidated=NO`. Do not advance to UFunction item 3.**
