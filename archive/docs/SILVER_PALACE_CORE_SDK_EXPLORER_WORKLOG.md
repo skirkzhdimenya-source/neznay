@@ -3760,3 +3760,21 @@ Archived artifacts:
 The user's final wrapper reports `GITHUB_ARCHIVE_STATUS=SUCCESS`; root exactly `archive` + `j.txt`; unchanged `j.txt` blob `373cef88ca2876c342b2a778cafdeff4b2d68986`; full recursive tree 363 entries, `truncated=false`. The archived terminal log commit is `24f57110327a9033c3b6a353027f70195f70324a`.
 
 **Current CP34 status: BUILD_AND_DATABASE_CHECK_COMPLETE; INTERACTIVE_SHELL_SMOKE_TEST_PENDING.** The next acceptance step is to launch the shell against the new database and exercise representative commands (at minimum `help`, `stats`, a type lookup, and a field/chain lookup). Do not mark the entire Navigator workstream complete until those interactive commands return valid results. No core capture/read, live process attachment/read, game write or IDA mutation occurred. `FPropertyLayoutValidated=NO` remains.
+
+## CP34 interactive shell smoke test — initial commands pass
+
+The user opened the newly built local SQLite database with the CP34 interactive shell:
+`/Users/denisrazuvaev/SilverPalace_SDK_Navigator_CP34_20261221_080718.sqlite`.
+
+Observed command results:
+- `help`: PASS; all documented commands were printed.
+- `stats`: PASS; schema `silver-palace-core-sdk/1`, read-only mode, and counts match the checked database: 40,639 types, 32,726 chains, 53 aliases, 132,274 fields, 205,693 total records.
+- `find Actor 5`: PASS; returned five matching types and five named FFields with property classes and Owner addresses. Example type results include `AbilityTargetDataFromActor` at `0x7888B0B10` (UFUNCTION) and `AbilityTask_SpawnActor` at `0x78B0AC810` (UCLASS). The field search returned `Actor` / `ActiveActor` / `ActiveRegionScaleFactors` fields with addresses and owner refs.
+- `quit`: PASS; shell returned to the macOS Terminal prompt.
+
+The pasted output is preserved as a normalized Chat Receipt, not a byte-identical local Terminal log:
+[SilverPalace_SDK_Navigator_CP34_Interactive_Smoke_Chat_Receipt_20261221_01.txt](https://github.com/skirkzhdimenya-source/neznay/blob/main/archive/reports/probes/SilverPalace_SDK_Navigator_CP34_Interactive_Smoke_Chat_Receipt_20261221_01.txt); Git blob `a449f6ec143d47dac9df6be990684c5315e8f8a7`; exact GitHub content readback VERIFIED.
+
+**Status: CP34 shell launch, help, stats, find, and quit verified.** Type/address resolution followed by fields/chain navigation has not yet been exercised. Next use the exact returned type address `0x7888B0B10` with `type` and `fields`, then inspect an actual returned FField address with `field`, and the reported ChildProperties head with `chain` where available. Do not mark the interactive Navigator fully smoke-tested until these resolution commands are observed.
+
+The CP32 input hash, DB identity and `FPropertyLayoutValidated=NO` are unchanged. No core capture/read, live process attachment/read, game write or IDA mutation occurred.
