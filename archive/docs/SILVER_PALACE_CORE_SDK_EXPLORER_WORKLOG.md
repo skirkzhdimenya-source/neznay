@@ -3501,3 +3501,54 @@ Use the now-archived gzip as the immutable input. Validate the `silver-palace-co
 - preserve external Outer metadata as source metadata rather than treating non-reflected objects as absent SDK types.
 
 Do not change the schema or `FPropertyLayoutValidated=NO` merely to make a validator pass. CP33 should remain a read-only offline validator and archive its report/log automatically. Only after CP33 passes should the next workstream plan target FProperty payload layout reconstruction.
+
+
+## CP33 prepared — semantic integrity validation of the archived canonical SDK
+
+### Purpose and immutable inputs
+
+CP32 canonical SDK is already archived and byte-verified at:
+- Dataset: `archive/data/SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz`.
+- Data commit: `c73856e5baf28eb62b34c62811a8b89d87e7482c`.
+- Git blob: `8d90ba2217e911cb7416ca0c815a93bc12446e81`.
+- Bytes: 15,191,073.
+- SHA-256: `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`.
+- The archive recovery output printed matching local/remote Git blob IDs and `SDK_BYTE_READBACK=VERIFIED`; the later `set -u` wrapper error occurred after those lines and prevented the final wrapper status block. The independent GitHub path/blob/size/root/tree checks passed.
+
+CP33 reads only that gzip. It does not read the 11.7-GB core, attach to the game, read/write live memory, or access/modify IDA.
+
+### Immutable validator source
+
+Added [reflection_catalog_semantic_integrity_cp33.py](https://github.com/skirkzhdimenya-source/neznay/blob/a2688a253162daeab3eb59625a09ca8b07baca3f/archive/source/tools/core_sdk_explorer/reflection_catalog_semantic_integrity_cp33.py).
+
+- Latest source commit: `a2688a253162daeab3eb59625a09ca8b07baca3f`.
+- Git blob: `739df9d9d1eca6a44455d1093d5e298711677a98`.
+- Exact GitHub source readback completed; source size is 38,925 UTF-8 characters.
+- A draft synthetic-fixture CP29 digest typo was identified during review and corrected in the immutable follow-up commit above. The final fetched source contains the exact pinned CP29 SHA and no remaining typo.
+- Assistant-side Mac/Python execution has NOT been performed. The container could not resolve raw.githubusercontent.com, so do not mark CP33 compiled or self-tested. The user-side block must run `py_compile`, the seven-case synthetic self-test, and only then the actual read-only audit.
+
+### Validation contract
+
+The validator pins the exact CP32 gzip byte size and SHA-256, decompresses the complete JSONL stream, rejects blank/non-newline-terminated records and duplicate JSON object keys, checks schema version `silver-palace-core-sdk/1`, manifest and record counts, and enforces the CP32 record ordering.
+
+It validates:
+- Unique type, chain, alias and FField record IDs/addresses, with no type/FField address overlap.
+- Every canonical type and alias reference resolves; alias targets are canonical, not another alias.
+- Each `sdk_type.child_chain_ref` agrees with source ChildProperties metadata, and the complete type-to-chain backlinks equal each chain's `source_type_refs`.
+- Each chain has one canonical non-alias owner, a NULL termination marker, consistent source/alias lists and field count, and unique ordered field refs.
+- Every canonical field appears in exactly one chain and every chain member resolves to one `sdk_field`.
+- Every `sdk_field.owner_type_ref` resolves, carries Owner tag 1, and matches the chain canonical owner; source category/status metadata is consistent.
+- Every FField.Next reference is exactly the next item in its chain, terminal references are null, and no cross-owner links or cycles exist.
+- Every SuperStruct reference resolves to an exported type, source stub name/class/address metadata agrees, and no cycles exist.
+- The 53 Function/LuaFunction alias rows match their canonical Function, shared chain, same reflected name, and expected distinct `LuaOverridesClass` Outer metadata. External Outer objects are retained as source metadata and are not incorrectly required to resolve as sdk_type records.
+- Fixed CP32 snapshot totals: 40,639 types, 32,726 chains, 53 aliases, 132,274 fields, 205,693 total records; 12,557 SuperStruct edges / 28,082 null roots; 99,548 FField.Next edges / 32,726 null terminals; 7,860 null ChildProperties heads; 40,639 Outer stubs with 22,469 targets also in the exported reflected-type set.
+
+Synthetic self-tests include a valid miniature alias/chain model and negative cases for dangling canonical references, dangling Next, misordered chain links, incorrect LuaOverrides Outer name, manifest count mismatch, and inconsistent chain source backlinks.
+
+### User-side run status and next action
+
+Status: `PREPARED_NOT_RUN`. Do not claim CP33 audit complete until the user pastes the actual run results and the report has been archived/read back.
+
+The Terminal wrapper should download this exact commit-pinned source, verify Git blob `739df9d9d1eca6a44455d1093d5e298711677a98`, verify the already-archived gzip's local size/SHA (download it from the pinned data commit only if missing), run compile/self-tests/audit, preserve a unique report and sealed terminal log, upload both under `archive/reports/probes/`, compare Git blob IDs and byte-readback, and verify root layout, unchanged `j.txt`, and recursive `truncated=false`.
+
+`FPropertyLayoutValidated=NO` remains. After a successful CP33 run, the next task is to inspect the canonical SDK for readable SDK index/API navigation; only after that should FProperty payload-layout reconstruction be planned.
