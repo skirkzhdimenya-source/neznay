@@ -6125,3 +6125,59 @@ Corrected runner command:
     curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/aeffabcb4d41a18b0a09298ca7a48fc7f5fb978c/archive/source/tools/core_sdk_explorer/map_sparse_layout_tail_validation_cp55_runner.py -o /tmp/sp_cp55_runner.py && python3 /tmp/sp_cp55_runner.py
 
 State: the corrected source and runner are committed and individually read back. Their new py_compile, 11 self-tests and report generation have not yet been executed on the user's Mac. CP55's qword reads are completed, but the report/formula evidence must be regenerated to recover outcomes. Roadmap item 2 remains OPEN; FPropertyLayoutValidated=NO; UFunction/item 3 is blocked.
+
+
+## CP55 actual successful run — MapProperty sparse-layout tail COMPLETE (2026-12-21)
+
+User run tag: `20261221_183523_55349`. This supersedes the earlier CP55 PREPARED state and the first attempt's report-assembly failure. The first attempt's 1,690 reads were successful, but report assembly failed at `args.tag`; the corrected source/runner resolved this and the second run is the accepted complete result.
+
+### Execution and integrity
+
+- Corrected source commit/blob: `1c9f4b18fd8e45cc3928fbdcb2376419e4df77ea` / `2f9ae427fa92efdada17b89afa20d1a782465c84`; downloaded 15,176 bytes; exact Git blob verified.
+- Corrected runner commit/blob: `aeffabcb4d41a18b0a09298ca7a48fc7f5fb978c` / `29ce8bcfa48579355a3f5d34c02622833428f204`.
+- Core reader helper commit/blob: `042a1095a7868a31bf49ca9e11f3f27646203dfc` / `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`.
+- CP54 immutable report input verified by exact Git blob, SHA-256 and 1,771,171-byte size.
+- `py_compile` passed for both Python files; 11/11 CP55 self-tests passed; audit exit=0; runner exit=0; final `GITHUB_ARCHIVE_STATUS=SUCCESS`.
+- `CP55_STATUS=MAP_SPARSE_LAYOUT_TAIL_VALIDATED`; `CP55_CONSISTENCY_STATUS=PASS`.
+
+### Actual core reads
+
+- Existing `~/sp.multikey.core` only, read-only mmap; no new capture, no live process, no IDA, no game writes, no core modification.
+- Exactly 1,690 already-known MapProperty source rows, one qword at +0x90 per source; 13,520 bytes requested and returned.
+- `CORE_READS=1690`; `CORE_READ_SUCCESSES=1690`; `CORE_READ_FAILURES=0`; `CORE_READ_BYTES=13520`.
+- Every source mapping was FILE_BACKED (1,690/1,690); 1,690 validated rows; 0 failure rows.
+
+### Five row-complete validations
+
+All five checks passed on 1,690/1,690 MapProperty rows:
+1. SparseArrayLayout Alignment is a power of two and >=4.
+2. `HashNextIdOffset = Align(ValueOffset + Value ElementSize, Alignment)`.
+3. `HashIndexOffset = HashNextIdOffset + 4`.
+4. `SetLayout.Size = Align(HashNextIdOffset + 8, Alignment)`.
+5. `SparseArrayLayout.Size = SetLayout.Size`.
+
+Observed `SparseArrayLayout.Alignment`: 4 = 418; 8 = 1,211; 16 = 61. Padding between `ValueOffset + Value ElementSize` and `HashNextIdOffset`: 0 = 1,487; 2 = 24; 3 = 42; 4 = 122; 5 = 2; 6 = 3; 7 = 10. Every row matched its directly observed Alignment; no formula mismatch.
+
+### Captured-build layout interpretation
+
+Combined with CP54's validated 336/336 SetProperty payloads, CP55 closes MapProperty's remaining captured-build SetLayout/SparseArrayLayout tail. CP37/CP38 child relations +0x70/+0x78 supply KeyProp/ValueProp candidates. MapProperty payload is row-completely supported as:
+- +0x80.low ValueOffset;
+- +0x84 SetLayout.HashNextIdOffset;
+- +0x88.low SetLayout.HashIndexOffset;
+- +0x8C SetLayout.Size;
+- +0x90.low SparseArrayLayout.Alignment;
+- +0x94 SparseArrayLayout.Size, equal to SetLayout.Size 1,690/1,690.
+
+This is confirmed for the captured Silver Palace build and the complete known sample, not a universal UE offset guarantee. Official structure labels are documented in the CP55 guide; do not infer offsets across engine versions/builds.
+
+### Archived evidence and verification
+
+- Report: `archive/reports/probes/SilverPalace_Map_Sparse_Layout_CP55_20261221_183523_55349.txt`; 1,160,140 bytes; SHA-256 `f88e4dedddd07a5c6fce29c492e180e438382a3fb709da92495c1a2931450f14`; blob `cf0f8438550b18990e90561464b49603450bd3d6`.
+- Terminal log: `archive/reports/probes/SilverPalace_Map_Sparse_Layout_CP55_Terminal_20261221_183523_55349.txt`; 5,107 bytes; SHA-256 `8a4d4072477e000864e39351974f3067d746be54860e054db9ce607b07961456`; blob `734572a25ff438be41fd45b40b3bb268710940bf`.
+- Finalization receipt: `archive/reports/probes/SilverPalace_Map_Sparse_Layout_CP55_Finalization_20261221_183523_55349.txt`; 1,282 bytes; SHA-256 `209a506bee57690072633f9e37b39ce02d97b0a793dae73d1a93c29b0c3b928f`; blob `2caea7f768ef4467e7e913f4d9053b23e5322b05`.
+- Normalized user terminal-output Chat Receipt: `archive/reports/probes/SilverPalace_Map_Sparse_Layout_CP55_Chat_Receipt_20261221_183523_55349.txt`; 8,122 characters; blob `af8fff17bede8cd7e7fa78b22d9b112f6bc8d8fd`.
+- All four evidence blobs were independently fetched from GitHub after archival and matched their expected blob IDs. Runner finalization verified root exactly `archive/` + `j.txt`, unchanged `j.txt` blob `764560bad2fc698e137162ce0f6295f567d1f178`, and recursive tree 493 entries with `truncated=false` (the Chat Receipt was committed after runner finalization).
+
+### Roadmap state and next work
+
+CP54 + CP55 complete the MapProperty/SetProperty numeric layout subtask. They do NOT close roadmap item 2. `FPropertyLayoutValidated=NO`; UFunction/item 3 is still blocked. Remaining stage-2 work includes PropertyCollector owner-size/bounds exception (30/30 chain intact but PropertiesSize candidate 1 vs max field end 96), the StructProperty `ST_WaterfallSettings_Material_Sewage` 200/208 difference, semantics of generic +0x34/+0x38/+0x40/+0x44 slots and the remaining per-subclass payload matrix. Continue bounded offline-first probes only; do not begin UFunction yet.
