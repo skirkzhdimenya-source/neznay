@@ -145,22 +145,14 @@ def audit(report_path, output_path):
                 slot_address = parent + 0x90
                 mapping_status, _ = space.classify(slot_address)
                 status_counts[mapping_status] += 1
-                if mapping_status != "FILE_BACKED":
-                    failures.append({
-                        "parent_address": expected["parent_address"],
-                        "slot_address": f"0x{slot_address:X}",
-                        "failure": "SOURCE_QWORD_NOT_FILE_BACKED",
-                        "mapping_status": mapping_status,
-                    })
-                    continue
-
                 read = space.read(slot_address, 8)
                 bytes_requested += 8
-                if read.status != "OK" or len(read.data) != 8:
+                if mapping_status != "FILE_BACKED" or read.status != "OK" or len(read.data) != 8:
                     failures.append({
                         "parent_address": expected["parent_address"],
                         "slot_address": f"0x{slot_address:X}",
-                        "failure": "SOURCE_QWORD_READ_FAILED",
+                        "failure": "SOURCE_QWORD_MAPPING_OR_READ_FAILED",
+                        "mapping_status": mapping_status,
                         "read_status": read.status,
                         "bytes_returned": len(read.data),
                         "detail": read.detail,
