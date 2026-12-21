@@ -354,6 +354,7 @@ def run():
             next_ptrs = {}
             next_stats = collections.Counter()
             next_examples = []
+            next_different_outer_targets = set()
             field_read_errors = []
             for address, node in field_nodes.items():
                 raw = class_headers.get(address)
@@ -388,8 +389,10 @@ def run():
                     next_stats["UField_TARGET"] += 1
                     same_outer = objects[next_ptr].get("outer_va") == node.get("outer_va")
                     next_stats["SAME_OUTER" if same_outer else "DIFFERENT_OUTER"] += 1
-                    if not same_outer and len(next_examples) < 80:
-                        next_examples.append((address, next_ptr, "DIFFERENT_OUTER"))
+                    if not same_outer:
+                        next_different_outer_targets.add(next_ptr)
+                        if len(next_examples) < 80:
+                            next_examples.append((address, next_ptr, "DIFFERENT_OUTER"))
 
             next_edges = {
                 source: target for source, target in next_ptrs.items()
@@ -427,6 +430,7 @@ def run():
             child_lengths = []
             child_memberships = collections.Counter()
             child_outer_mismatches = []
+            child_outer_mismatch_targets = set()
             child_errors = []
             child_chain_nodes = set()
             for class_va, head in class_children.items():
@@ -459,6 +463,7 @@ def run():
                         child_stats["OUTER_MATCH"] += 1
                     else:
                         child_stats["OUTER_MISMATCH"] += 1
+                        child_outer_mismatch_targets.add(current)
                         if len(child_outer_mismatches) < 100:
                             child_outer_mismatches.append((class_va, current))
                     nxt = next_ptrs.get(current)
@@ -543,6 +548,9 @@ def run():
             report.extend([
                 "",
                 "UCLASS_CHILDREN_KNOWN_LUA_OVERRIDE_MEMBERS",
+                f"UFIELD_NEXT_DIFFERENT_OUTER_TARGETS={len(next_different_outer_targets)}",
+                f"CHILDREN_OUTER_MISMATCH_TARGETS={len(child_outer_mismatch_targets)}",
+                f"NEXT_CHILD_EXCEPTION_TARGET_SET_MATCH={int(next_different_outer_targets == child_outer_mismatch_targets)}",
             ])
             known_lua_override_count = 0
             unknown_outer_mismatches = 0
@@ -555,6 +563,7 @@ def run():
                     child.get("class_type") == "LuaOverridesClass"
                     and child.get("name") == expected_wrapper_name
                     and outer_obj is not None
+                    and child_va in next_different_outer_targets
                 )
                 if valid_wrapper:
                     known_lua_override_count += 1
@@ -590,7 +599,7 @@ def run():
                 or child_errors or next_stats["NOT_IN_REGISTRY"]
                 or next_stats["TARGET_NOT_UFIELD_DERIVED"]
                 or unknown_outer_mismatches or missing_from_children
-                or cdo_rows
+                or next_different_outer_targets != child_outer_mismatch_targets or cdo_rows
             )
             report.append("RELATIONSHIP_CLOSURE_STATUS=" + ("REVIEW_REQUIRED" if hard_errors else "COMPLETE"))
             report.append(f"REPORT_PATH={REPORT_PATH}")
