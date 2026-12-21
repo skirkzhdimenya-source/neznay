@@ -4197,3 +4197,98 @@ Safety invariants: use only existing `~/sp.multikey.core` via read-only mmap and
 ### Next primary SDK stage
 
 After CP38 validates and archives, review whether its materialized nested fields contain further nested-child pointers that are needed to make container property types complete. Then progress to the main UFunction work: parameter fields and types, return/out/parm flags, parameter block size, FunctionFlags and native/thunk/interpreter `Func` classification.
+
+
+## CP38 complete — nested FField objects materialized, validated and archived (2026-12-21 09:50:14)
+
+### Execution and source verification
+
+The user ran CP38 with tag `20261221_095014`.
+- CP38 source commit used: `7a41bba75de96e44d00c761c18c1d6bcdac44f33`, blob `6ca5d772c1c5d83c711e05947a5b329842228098`.
+- All seven pinned helper source blobs and CP38 source blob matched their expected immutable IDs.
+- All eight Python source files passed `python3 -m py_compile`.
+- CP32, CP37 and UObject registry exact byte sizes and SHA-256 values passed.
+- Existing `~/sp.multikey.core` passed the 11,733,532,672-byte precheck and CP15's core/slide/runtime-array/name-state initialization.
+- CP38 self-tests: 14/14 PASS, including 3 negative cases.
+- Probe, database check and report acceptance all exited 0.
+
+### Materialization results
+
+CP38 consumed only the already CP19-validated nested child references from CP37; it did not repeat a broad FField scan.
+
+- CP37 nested parent/slot relationships: 10,784.
+- Unique nested target addresses: 10,784.
+- Materialized nested FField identities: 10,784.
+- Separate nested parent/slot relation rows: 10,784.
+- This run establishes that these 10,784 targets were all unique in this specific input; the unique count was calculated rather than assumed.
+- Class/slot populations:
+  - ArrayProperty +0x78: 7,033
+  - MapProperty +0x70: 1,690
+  - MapProperty +0x78: 1,690
+  - SetProperty +0x70: 336
+  - OptionalProperty +0x70: 35
+- Owner tag 0 / exact parent FField: 10,784/10,784.
+- CP19 name counters reconciled:
+  - ArrayProperty +0x78: 7,033
+  - MapProperty +0x70: 1,683
+  - MapProperty +0x78: 7
+  - SetProperty +0x70: 336
+  - OptionalProperty +0x70: 35
+- Decoded nested FFieldClass histogram (all 10,784):
+  - BoolProperty 96; ByteProperty 139; ClassProperty 89; DelegateProperty 3; DoubleProperty 40; EnumProperty 405; FieldPathProperty 1; FloatProperty 407; Int64Property 107; Int8Property 5; IntProperty 1,494; InterfaceProperty 6; NameProperty 677; ObjectProperty 1,710; SoftClassProperty 7; SoftObjectProperty 92; StrProperty 635; StructProperty 4,667; TextProperty 9; UInt16Property 4; UInt32Property 91; UInt64Property 15; WeakObjectProperty 85.
+- Extension reads failed: 0. `EXTENSION_PAYLOAD_STATUS=COMPLETE`.
+- Further nested-child pointer candidates discovered inside these 10,784 records: none (`FUTURE_NESTED_CHILD_CANDIDATES={}`). Therefore no recursive nested-FField closure pass is justified by CP38 output.
+- Registry-type candidate slots reported as file-backed are preserved in the report; these remain candidate relations, not newly promoted semantic member names.
+
+### Read-only and quality counters
+
+- Core read requests/successes/failures: 117,305 / 117,305 / 0.
+- Bytes returned: 5,926,649.
+- FName cache entries: 7,214.
+- FFieldClass descriptor cache entries: 23.
+- Existing core opened via read-only mmap.
+- No new core capture, process attach, live-memory read, game memory write, IDA read or IDA mutation.
+- CP32 and CP37 inputs unchanged.
+- `FPropertyLayoutValidated=NO` remains.
+
+### Output artifacts and verified archive
+
+Nested FField JSONL gzip:
+- Local path at run: `/tmp/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.jsonl.gz`.
+- 1,425,534 bytes.
+- SHA-256 `2bd8829777164b272dd241bd86e82cd04ea93d91ebfde3e6729ba4a6a658625d`.
+- Git blob `96f4a8010606e85312789dd0a99f5bdfa325042e`.
+- 21,569 JSONL records: 1 manifest + 10,784 unique nested FField objects + 10,784 parent/slot relations.
+- Canonical archived path: `archive/data/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.jsonl.gz`.
+- Upload commit `156170854077b4cdf0389c7a6f3629534eb2a26f`; wrapper reported `ARCHIVE_READBACK=VERIFIED`.
+
+Report:
+- `archive/reports/probes/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.txt`.
+- 3,662 bytes; SHA-256 `2b5e0637689a8e37f58ae93825bb3b654fc4a85255ee150bb74d92649ba9582a`.
+- Git blob `93ce261a7d40f1ad4b06ae42300c8f590a35e0b1`.
+- Upload commit `c44ea42b849511739c4e45c28fc79ef9cad65e38`; wrapper reported `REPORT_READBACK=VERIFIED`.
+
+Sealed terminal log:
+- `archive/reports/probes/SilverPalace_SDK_Nested_FFields_CP38_Terminal_20261221_095014.txt`.
+- Git blob `6ebcd147ffc25f98baa71b1956c09bfaaa36bd6b`, 12,284 bytes per Git tree.
+- Terminal archive commit `3d422fd01ed6bccf73ff5b43c078c446f3cf547b`; wrapper reported `TERMINAL_READBACK=VERIFIED`.
+
+User-pasted output receipt:
+- `archive/reports/probes/SilverPalace_SDK_Nested_FFields_CP38_Chat_Receipt_20261221_095014.md`.
+- Saved from the uploaded chat receipt as a Chat Receipt (not represented as a separate original terminal log).
+- Receipt commit `261b6c3eb24a004bc6ed512c1a1527e6e3b943d2`.
+
+SQLite index (local, not uploaded):
+- `/Users/denisrazuvaev/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite`.
+- 53,800,960 bytes; SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`.
+- `PRAGMA integrity_check=ok`.
+- Tables: 10,784 `sdk_nested_ffield`, 10,784 `sdk_nested_ffield_relation`.
+- Address lookup uses the table primary key.
+
+The user wrapper reported `PROBE_EXIT_STATUS=0`, `GITHUB_ARCHIVE_STATUS=SUCCESS`, data/report/terminal readbacks VERIFIED, root exactly `archive,j.txt`, unchanged `j.txt` blob `373cef88ca2876c342b2a778cafdeff4b2d68986`, and recursive tree `truncated=false` (387 entries at that run).
+
+### Interpretation and next project step
+
+CP38 fills the missing container-child FField identity layer for all 10,784 CP37 nested relations. The child records include decoded field names/classes, their exact parent Owner relationship, raw FField headers, extension bytes and candidate pointer slots. The histogram shows a large set of StructProperty and ObjectProperty children, making this a real addition to the SDK model rather than merely a reference counter.
+
+No nested-child pointers were found inside the just-materialized fields, so do not spend a cycle on recursive container expansion. The next high-value step returns to the main roadmap: **UFunction parameter model** — parameter FFields/types, CPF/property parameter flags (still unnamed until verified), return/out/parm direction, parameter block size, FunctionFlags and native/exec-thunk/Blueprint VM `Func` classification. The FProperty common layout remains explicitly unvalidated.
