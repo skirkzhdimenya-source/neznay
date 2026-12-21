@@ -1,0 +1,42 @@
+github.com
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   957  100   957    0     0   3691      0 --:--:-- --:--:-- --:--:--  3680
+INPUT_BYTES=reflection_catalog_ufunction_population_reconciliation_cp41.py.gz bytes=6352 sha256=70f4a41889c62ff140b4497a68bef348022e258ce3c246c870bb105e0035f306
+INPUT_VERIFIED=reflection_catalog_ufunction_population_reconciliation_cp41.py.gz bytes=6352 sha256=70f4a41889c62ff140b4497a68bef348022e258ce3c246c870bb105e0035f306
+INPUT_BYTES=cp41_input_checksum_pin_fix.py bytes=957 sha256=a77ccab8c2b384bf836a5d74ff28755b7a41f0640048a9d0c53694dd7aa25eeb
+INPUT_VERIFIED=cp41_input_checksum_pin_fix.py bytes=957 sha256=a77ccab8c2b384bf836a5d74ff28755b7a41f0640048a9d0c53694dd7aa25eeb
+INPUT_BYTES=SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz bytes=15191073 sha256=a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478
+INPUT_VERIFIED=SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz bytes=15191073 sha256=a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478
+INPUT_BYTES=SilverPalace_SDK_UFunction_Header_Survey_CP39_20261221_103305.jsonl.gz bytes=3129643 sha256=bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987
+INPUT_VERIFIED=SilverPalace_SDK_UFunction_Header_Survey_CP39_20261221_103305.jsonl.gz bytes=3129643 sha256=bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987
+CP32_REMOTE_GIT_BLOB=8d90ba2217e911cb7416ca0c815a93bc12446e81
+CP39_REMOTE_GIT_BLOB=f0c7e3624f91a6c9765b9d6f9ce0908acbe33ce5
+CP41_PIN_PATCH=PASS
+CP41_EFFECTIVE_SOURCE_SHA256=d81d8be3757cb04ca1171d8e04e2666eca5541d52698e5489090db8bc3afb2c8
+CP41_EFFECTIVE_SOURCE_BYTES=17791
+CP41_SELF_TEST_CASES=5
+CP41_SELF_TEST=PASS
+CP41_INPUT_CP32=VERIFIED
+CP41_INPUT_CP39=VERIFIED
+CP41_OUTPUT_BYTES=2488111
+CP41_OUTPUT_SHA256=a2c8767c262e06d3dc77a81fe21ac66bcb4d2358037726312617bdcc2d17fcb1
+CP41_OUTPUT_GIT_BLOB=56727eb2a42da8ea2f4eb83c94648271251286d3
+CP41_REPORT_BYTES=31604
+CP41_REPORT_SHA256=eb0ad80804944c2b93fb21031382538d8c77d5ca8f658c1807b87e2bc51dc35e
+CP41_RECORD_COUNTS={'sdk_ufunction_population_reconciliation_manifest_cp41': 1, 'sdk_ufunction_reconciliation': 23141, 'sdk_ufunction_field_reconciliation': 53057, 'sdk_ufunction_d8_target_group': 19258}
+CP41_D8_GROUPS=19258
+CP41_STATUS=COMPLETE
+PROBE_EXIT_STATUS=0
+ARCHIVED=archive/data/SilverPalace_SDK_UFunction_Population_Reconciliation_CP41_20261221_121733.jsonl.gz BLOB=56727eb2a42da8ea2f4eb83c94648271251286d3 READBACK=VERIFIED
+ARCHIVED=archive/reports/probes/SilverPalace_SDK_UFunction_Population_Reconciliation_CP41_20261221_121733.txt BLOB=acea566b2118a562230d3fdc02be55b07daf7a5a READBACK=VERIFIED
+DATA_READBACK=VERIFIED
+REPORT_READBACK=VERIFIED
+J_TXT_UNCHANGED=PASS
+ROOT_LAYOUT_VALID=PASS
+TREE_TRUNCATED=false
