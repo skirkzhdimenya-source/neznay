@@ -3519,12 +3519,12 @@ CP33 reads only that gzip. It does not read the 11.7-GB core, attach to the game
 
 ### Immutable validator source
 
-Added [reflection_catalog_semantic_integrity_cp33.py](https://github.com/skirkzhdimenya-source/neznay/blob/a2688a253162daeab3eb59625a09ca8b07baca3f/archive/source/tools/core_sdk_explorer/reflection_catalog_semantic_integrity_cp33.py).
+Added [reflection_catalog_semantic_integrity_cp33.py](https://github.com/skirkzhdimenya-source/neznay/blob/6e612186c577e8c9b784f6dab80064310dbb9305/archive/source/tools/core_sdk_explorer/reflection_catalog_semantic_integrity_cp33.py).
 
-- Latest source commit: `a2688a253162daeab3eb59625a09ca8b07baca3f`.
-- Git blob: `739df9d9d1eca6a44455d1093d5e298711677a98`.
-- Exact GitHub source readback completed; source size is 38,925 UTF-8 characters.
-- A draft synthetic-fixture CP29 digest typo was identified during review and corrected in the immutable follow-up commit above. The final fetched source contains the exact pinned CP29 SHA and no remaining typo.
+- Latest source commit: `6e612186c577e8c9b784f6dab80064310dbb9305`.
+- Git blob: `a37ed49ff4423ad8a6cd937d2acb60a661869c9a`.
+- Exact GitHub source readback completed; source size is 40,232 UTF-8 characters.
+- Review corrections: the synthetic fixture's CP29 digest was corrected; the category-count branch was simplified; semantic failures now produce a timestamped `REVIEW_REQUIRED` report (or `ERROR` report) with a report path/SHA instead of leaving only stderr.
 - Assistant-side Mac/Python execution has NOT been performed. The container could not resolve raw.githubusercontent.com, so do not mark CP33 compiled or self-tested. The user-side block must run `py_compile`, the seven-case synthetic self-test, and only then the actual read-only audit.
 
 ### Validation contract
@@ -3543,12 +3543,12 @@ It validates:
 - The 53 Function/LuaFunction alias rows match their canonical Function, shared chain, same reflected name, and expected distinct `LuaOverridesClass` Outer metadata. External Outer objects are retained as source metadata and are not incorrectly required to resolve as sdk_type records.
 - Fixed CP32 snapshot totals: 40,639 types, 32,726 chains, 53 aliases, 132,274 fields, 205,693 total records; 12,557 SuperStruct edges / 28,082 null roots; 99,548 FField.Next edges / 32,726 null terminals; 7,860 null ChildProperties heads; 40,639 Outer stubs with 22,469 targets also in the exported reflected-type set.
 
-Synthetic self-tests include a valid miniature alias/chain model and negative cases for dangling canonical references, dangling Next, misordered chain links, incorrect LuaOverrides Outer name, manifest count mismatch, and inconsistent chain source backlinks.
+Synthetic self-tests include a valid miniature alias/chain model and negative cases for dangling canonical references, dangling Next, misordered chain links, incorrect LuaOverrides Outer name, manifest count mismatch, and inconsistent chain source backlinks. Any semantic validation exception is also written to a failure report so that it can be archived.
 
 ### User-side run status and next action
 
 Status: `PREPARED_NOT_RUN`. Do not claim CP33 audit complete until the user pastes the actual run results and the report has been archived/read back.
 
-The Terminal wrapper should download this exact commit-pinned source, verify Git blob `739df9d9d1eca6a44455d1093d5e298711677a98`, verify the already-archived gzip's local size/SHA (download it from the pinned data commit only if missing), run compile/self-tests/audit, preserve a unique report and sealed terminal log, upload both under `archive/reports/probes/`, compare Git blob IDs and byte-readback, and verify root layout, unchanged `j.txt`, and recursive `truncated=false`.
+The Terminal wrapper should download this exact commit-pinned source, verify Git blob `a37ed49ff4423ad8a6cd937d2acb60a661869c9a`, verify the already-archived gzip's local size/SHA (download it from the pinned data commit only if missing), run compile/self-tests/audit, preserve a unique report and sealed terminal log, upload both under `archive/reports/probes/`, compare Git blob IDs and byte-readback, and verify root layout, unchanged `j.txt`, and recursive `truncated=false`.
 
 `FPropertyLayoutValidated=NO` remains. After a successful CP33 run, the next task is to inspect the canonical SDK for readable SDK index/API navigation; only after that should FProperty payload-layout reconstruction be planned.
