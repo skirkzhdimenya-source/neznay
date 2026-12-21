@@ -5272,3 +5272,41 @@ CP47 has done its intended job: all three existing data layers reconcile exactly
 Next step should be a bounded **CP48 offline payload audit**, not a new full core scan: (1) decode and tabulate raw +0x70..+0x77 components for the 20,576 canonical BoolProperties and compare with CP38's 96 Bool nested fields; (2) query PropertyCollector's sdk_type metadata (object class, source category, SuperStruct/Outer) and all 30 associated FField raw metadata/reference rows; (3) print full details of the 15 StructProperty target-size exceptions. Only after CP48 should we design the smallest read-only core probe needed to confirm any unresolved per-class layout. No IDA work during item 2.
 
 **Roadmap item 2 remains OPEN; `FPropertyLayoutValidated=NO`. CP47 status: OFFLINE_RECONCILIATION_COMPLETE. Do not advance to UFunction item 3.**
+
+
+## CP48 prepared — targeted BoolProperty / PropertyCollector / Struct size audit (2026-12-21)
+
+Roadmap item 2 — FField/FProperty remains current and open. CP47's actual offline reconciliation completed successfully and was archived; CP48 is a bounded follow-up using only the already-built CP37 and CP38 SQLite indexes. It does not open the core, read live memory, inspect IDA, or write game memory.
+
+### New CP48 source, runner and guide
+- Audit source: `archive/source/tools/core_sdk_explorer/ffield_payload_exception_reconciliation_cp48.py`
+- Final source commit: `92e9cb292e453724ccab1134367f0fb553078082`
+- Source Git blob: `19787a4acd3200fabcd708fe2e73e3395985d6b7`
+- Runner: `archive/source/tools/core_sdk_explorer/ffield_payload_exception_reconciliation_cp48_runner.py`
+- Runner commit: `e554041e25766de0006f68323f724d8a3ac0626b`
+- Runner Git blob: `8adbf5d80fe63129996ce6fd0a9260e5fd2444ff`
+- Guide: `archive/docs/SILVER_PALACE_SDK_FFIELD_PAYLOAD_EXCEPTION_AUDIT_CP48.md`
+- Guide commit: `3036df731bd74087a054c30be5995875990dac23`
+- Guide Git blob: `204fb329b3f2e7381b520f25508f84459b3ecfc7`
+
+### Scope
+1. Read all 20,576 canonical BoolProperty rows from CP37 and decode the raw +0x70 qword into eight little-endian bytes. Compare exact qwords and byte distributions with all 96 nested BoolProperty raw extension windows from CP38. Print candidate target-status evidence and samples, but do not assign BoolProperty member names.
+2. Query the exact PropertyCollector sdk_type row and all 30 owned sdk_field rows, including raw pointer candidates and every CP37 typed reference row for those fields. Require exact owner address `0x79136B9D0` and 30 fields.
+3. Re-evaluate all 30,440 StructProperty +0x70 target rows, classifying exact target PropertiesSize equality, exact 8-byte round-up, other differences and missing size/target rows. Print every non-equal row.
+
+Inputs are pinned by exact size/SHA-256 and CP37/CP38 manifests. Both DBs are opened with `mode=ro` and `PRAGMA query_only=ON`. The CP37 manifest pins CP32; the CP38 manifest pins CP32 and the CP37 sidecar. No semantic promotions are performed.
+
+### CP47-derived hypotheses to test, not assume
+- The 96 nested BoolProperty samples all showed bytes +0x70..+0x73 = `01 00 01 FF`; the 20,576 canonical BoolProperty records have a non-null qword at +0x70, but it is not a classified CP37 registry reference. CP48 must determine whether the qword/byte pattern matches and whether variants exist.
+- All 15 CP47 StructProperty rows with ElementSize greater than target PropertiesSize numerically equal the target size rounded up to 8 bytes (examples: 44→48, 25→32, 113→120). CP48 must test this across the full 30,440-row population; do not promote the rule beyond the observed relation.
+- PropertyCollector remains unresolved: 30 fields, all names None and Offset_Internal candidates zero; max candidate end 96 while owner PropertiesSize candidate is 1.
+
+### One-line user command
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/e554041e25766de0006f68323f724d8a3ac0626b/archive/source/tools/core_sdk_explorer/ffield_payload_exception_reconciliation_cp48_runner.py -o /tmp/sp_cp48_runner.py && python3 /tmp/sp_cp48_runner.py
+```
+
+The runner pins CP48's immutable source Git blob, executes `py_compile`, five source self-tests and the audit, then auto-archives the report and terminal log with Git blob/byte-readback checks. It also checks root layout and non-truncated tree. Since the user supplied the updated root `j.txt` as a CP47 receipt, the runner treats current blob `764560bad2fc698e137162ce0f6295f567d1f178` as preserve-only; it never writes or restores `j.txt`.
+
+**Current state: CP48 PREPARED_NOT_RUN. CP47 OFFLINE_RECONCILIATION_COMPLETE. `FPropertyLayoutValidated=NO`. No IDA/core action. Do not advance to UFunction item 3.**
