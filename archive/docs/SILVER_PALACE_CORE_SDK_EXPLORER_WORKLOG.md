@@ -5348,3 +5348,34 @@ Roadmap item 2 — FField/FProperty remains current and OPEN. CP48 was actually 
 CP48 completed its requested offline reconciliation but did not validate the overall FProperty layout. It narrowed the next work to (1) BoolProperty mask/offset grouping, (2) target-struct child-field extent analysis for the 15 StructProperty size exceptions, and (3) the still-unexplained PropertyCollector owner/field metadata. Prefer a bounded offline CP49 using the existing CP37/CP38 indexes. Only if the offline checks cannot decide the captured-build layout should a targeted read-only core probe be designed. No broad rescan and no IDA work during item 2.
 
 **Roadmap item 2 remains OPEN; `FPropertyLayoutValidated=NO`. Do not advance to UFunction item 3.**
+
+
+## CP49 prepared — BoolProperty owner/offset masks and StructProperty child extents (2026-12-21)
+
+Roadmap item 2 — FField/FProperty remains current and OPEN. CP49 is PREPARED_NOT_RUN; it is the next bounded offline audit after CP48. It does not open or mmap the core, access a live process, inspect IDA, or write game memory.
+
+### CP49 artifacts
+- Audit source: `archive/source/tools/core_sdk_explorer/ffield_bool_mask_struct_extent_cp49.py`
+- Source commit: `923bebdf8b167c20a5d5d726a064bd9aa270f4b2`
+- Source Git blob: `5c488a307c1ffb35b48884ac4eb1dfc816d1fd5f`
+- One-command runner: `archive/source/tools/core_sdk_explorer/ffield_bool_mask_struct_extent_cp49_runner.py`
+- Runner commit: `4aed416fedc0a597a1204192d8d8d1a27b7527b1`
+- Runner Git blob: `a1cf7af41c1524ff4e570dc3a77d3e651042637b`
+- Guide: `archive/docs/SILVER_PALACE_SDK_FFIELD_BOOL_MASK_STRUCT_EXTENT_CP49.md`
+- Guide commit: `8c804b124406564fd44157c5a30fb37a5f5cda2c`
+- Guide Git blob: `13b94a133ed5bbbd25b35a4715ce319a4c04237a`
+- Source, runner and guide were read back from main with exact content matches. Local py_compile was not performed in this execution environment because it could not resolve raw.githubusercontent.com; the runner performs py_compile and six self-tests on the user's Mac before any audit.
+
+### Scope
+1. For all 20,576 canonical BoolProperty rows, decode +0x70..+0x77, group by exact Owner + Offset_Internal candidates, measure duplicate/overlapping/disjoint masks and compare with all 96 nested BoolProperty samples. No member names or CPF bits are promoted.
+2. For every unique target type in the 15 non-equal CP48 StructProperty references, enumerate its canonical child fields and calculate maximum candidate Offset_Internal + ElementSize. Compare that extent against target PropertiesSize and report parent reference ElementSize populations.
+3. Carry PropertyCollector's 30-field exception forward as unresolved; do not omit or normalize it.
+
+### User command
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/4aed416fedc0a597a1204192d8d8d1a27b7527b1/archive/source/tools/core_sdk_explorer/ffield_bool_mask_struct_extent_cp49_runner.py -o /tmp/sp_cp49_runner.py && python3 /tmp/sp_cp49_runner.py
+```
+
+The runner pins the immutable source Git blob, executes py_compile, self-tests and the offline audit, then archives the full report and terminal log with Git blob and byte-identical readback checks. It requires root exactly archive/ + j.txt, preserves current j.txt blob `764560bad2fc698e137162ce0f6295f567d1f178`, and requires recursive tree truncated=false.
+
+**Status: CP49 PREPARED_NOT_RUN. CP48 is the latest completed probe. `FPropertyLayoutValidated=NO`; item 2 remains OPEN. Do not advance to UFunction item 3.**
