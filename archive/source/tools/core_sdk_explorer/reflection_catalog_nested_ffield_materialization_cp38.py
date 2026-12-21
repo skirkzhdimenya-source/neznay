@@ -162,6 +162,21 @@ def expected_owner_relation(field, parent_address):
     return field.get("owner_tag") == 0 and field.get("owner_pointer") == parent_address
 
 
+def group_nested_refs_by_target(refs):
+    grouped = collections.defaultdict(list)
+    for row in refs:
+        target_ref = parse_address(row.get("target_address"), "Nested target")
+        grouped[target_ref].append(row)
+    for target_ref, rows in grouped.items():
+        parents = {row.get("source_field_ref") for row in rows}
+        require(len(parents) == 1,
+                f"One nested FField address is referenced by multiple parents: {address_text(target_ref)}")
+        slot_keys = {(row.get("source_field_ref"), row.get("slot_offset")) for row in rows}
+        require(len(slot_keys) == len(rows),
+                f"Duplicate nested parent/slot reference for {address_text(target_ref)}")
+    return dict(grouped)
+
+
 def validate_input_file(path, expected_bytes, expected_sha, label):
     require(path.is_file(), f"{label} missing: {path}")
     size = path.stat().st_size
@@ -247,14 +262,13 @@ def load_cp37_nested_refs(path, fields):
         identity = (source_ref, offset)
         require(identity not in by_source_slot, f"Duplicate nested source/slot {identity!r}")
         by_source_slot.add(identity)
-        if target_ref in by_target:
-            fail(f"Duplicate nested target address {address_text(target_ref)} referenced by multiple rows")
-        by_target[target_ref] = row
+        by_target.setdefault(target_ref, []).append(row)
         refs.append(row)
         population[(field_class, offset)] += 1
 
     require(len(refs) == TOTAL_NESTED_REFERENCES, f"Nested relation count mismatch: {len(refs)}")
-    require(len(by_target) == TOTAL_NESTED_REFERENCES, "Nested target addresses are not unique")
+    require(0 < len(by_target) <= TOTAL_NESTED_REFERENCES,
+            "Unique nested target count is outside the valid range")
     require(dict(population) == EXPECTED_NESTED_COUNTS,
             f"Nested class/slot populations mismatch: {dict(population)!r}")
     return refs, by_target, population
@@ -273,15 +287,19 @@ def pointer_details(space, pointer, objects):
 
 
 def materialize_one(space, objects, blocks, current_block, current_cursor,
-                    name_cache, descriptor_cache, row, parent_fields, read_cache,
+                    name_cache, descriptor_cache, rows, parent_fields, read_cache,
                     extension_cache):
+    require(bool(rows), "Nested target has no incoming reference rows")
+    row = rows[0]
     target_address = parse_address(row["target_address"], "Nested target")
     parent_address = parse_address(row["source_field_ref"], "Nested parent")
+    require(all(parse_address(item["source_field_ref"], "Nested parent") == parent_address
+                for item in rows),
+            f"Nested address {address_text(target_address)} has more than one parent")
     parent_row = parent_fields[parent_address]
     parent_meta = parent_row["source_metadata"]
     parent_class = row["source_field_class"]
     parent_name = row["source_field_name"]
-    offset = parse_offset(row["slot_offset"])
 
     field, status = cp19.candidate_field(
         space, target_address, objects, parent_address, blocks, current_block,
@@ -302,8 +320,34 @@ def materialize_one(space, objects, blocks, current_block, current_cursor,
     require(field["owner_pointer_status"] == "FILE_BACKED",
             "Nested FField Owner pointer is not file-backed")
 
-    name_match, expected_name = nested_name_rule(parent_class, offset, parent_name, field["name"])
     require(field["class_name"] is not None, "Nested FField class missing")
+    relation_rows = []
+    for relation in rows:
+        relation_class = relation["source_field_class"]
+        relation_offset = parse_offset(relation["slot_offset"])
+        relation_parent_name = relation["source_field_name"]
+        require(relation_class == parent_class and relation_parent_name == parent_name,
+                "Shared nested target has inconsistent parent metadata")
+        relation_name_match, relation_expected_name = nested_name_rule(
+            relation_class, relation_offset, relation_parent_name, field["name"]
+        )
+        relation_rows.append({
+            "record_type": "sdk_nested_ffield_relation",
+            "parent_field_ref": address_text(parent_address),
+            "parent_field_name": relation_parent_name,
+            "parent_field_class": relation_class,
+            "slot_offset": f"+0x{relation_offset:X}",
+            "nested_field_ref": address_text(target_address),
+            "nested_field_name": field["name"],
+            "nested_field_class": field["class_name"],
+            "name_rule_expected": relation_expected_name,
+            "name_rule_match": relation_name_match,
+            "validation_status": "FFIELD_SIGNATURE_AND_OWNER_TAG0_PARENT_VERIFIED",
+        })
+    relation_offsets = sorted({item["slot_offset"] for item in relation_rows})
+    relation_expected_names = sorted({item["name_rule_expected"] for item in relation_rows})
+    name_match = all(item["name_rule_match"] for item in relation_rows)
+    expected_name = " | ".join(relation_expected_names)
 
     raw_extension, read_result = cp14.read_exact(space, target_address + 0x30, EXTENSION_SIZE)
     require(raw_extension is not None, f"Nested extension read failed: {read_result.status}")
@@ -370,7 +414,7 @@ def materialize_one(space, objects, blocks, current_block, current_cursor,
         "source_cp32_parent_field_ref": address_text(parent_address),
         "source_cp32_parent_field_name": parent_name,
         "source_cp32_parent_field_class": parent_class,
-        "source_slot_offset": f"+0x{offset:X}",
+        "source_slot_offsets": relation_offsets,
         "parent_child_name_rule_expected": expected_name,
         "parent_child_name_rule_match": name_match,
         "validation_status": "FFIELD_SIGNATURE_AND_OWNER_TAG0_PARENT_VERIFIED",
@@ -389,20 +433,7 @@ def materialize_one(space, objects, blocks, current_block, current_cursor,
         "name_rule_expected": expected_name,
         "source_metadata": metadata,
     }
-    relation_row = {
-        "record_type": "sdk_nested_ffield_relation",
-        "parent_field_ref": address_text(parent_address),
-        "parent_field_name": parent_name,
-        "parent_field_class": parent_class,
-        "slot_offset": f"+0x{offset:X}",
-        "nested_field_ref": address_text(target_address),
-        "nested_field_name": field["name"],
-        "nested_field_class": field["class_name"],
-        "name_rule_expected": expected_name,
-        "name_rule_match": name_match,
-        "validation_status": "FFIELD_SIGNATURE_AND_OWNER_TAG0_PARENT_VERIFIED",
-    }
-    return nested_row, relation_row
+    return nested_row, relation_rows
 
 
 def create_sqlite(path, nested_rows, relation_rows, source_hashes):
@@ -523,7 +554,8 @@ def check_database(path):
         require(manifest[1] == CP32_SHA256 and manifest[2] == CP37_SHA256, "Nested SQLite source hashes mismatch")
         field_count = db.execute("SELECT COUNT(*) FROM sdk_nested_ffield").fetchone()[0]
         relation_count = db.execute("SELECT COUNT(*) FROM sdk_nested_ffield_relation").fetchone()[0]
-        require(field_count == manifest[3] == TOTAL_NESTED_REFERENCES, "Nested field table count mismatch")
+        require(0 < field_count == manifest[3] <= TOTAL_NESTED_REFERENCES,
+                "Nested field table count mismatch")
         require(relation_count == manifest[4] == TOTAL_NESTED_REFERENCES, "Nested relation table count mismatch")
         plan = db.execute(
             "EXPLAIN QUERY PLAN SELECT * FROM sdk_nested_ffield WHERE address=?",
@@ -566,33 +598,33 @@ def build(args):
     try:
         cp14.verify_registry_items(space, groups, chunks)
         for target_address in sorted(by_target):
-            row = by_target[target_address]
-            nested_row, relation_row = materialize_one(
+            nested_row, generated_relations = materialize_one(
                 space, objects, blocks, current_block, current_cursor,
-                name_cache, descriptor_cache, row, fields, read_cache, extension_cache
+                name_cache, descriptor_cache, by_target[target_address],
+                fields, read_cache, extension_cache
             )
             nested_rows.append(nested_row)
-            relation_rows.append(relation_row)
-        require(len(nested_rows) == TOTAL_NESTED_REFERENCES, "Materialized nested row count mismatch")
-        require(len({row["address"] for row in nested_rows}) == TOTAL_NESTED_REFERENCES,
-                "Materialized nested FField addresses are not unique")
+            relation_rows.extend(generated_relations)
+        require(len(nested_rows) == len(by_target), "Materialized unique nested field count mismatch")
+        require(0 < len(nested_rows) <= TOTAL_NESTED_REFERENCES, "Unique nested field count outside valid range")
         require(len(relation_rows) == TOTAL_NESTED_REFERENCES, "Nested relationship row count mismatch")
 
         owner_matches = sum(1 for row in nested_rows if row["source_metadata"]["owner_tag"] == 0)
-        require(owner_matches == TOTAL_NESTED_REFERENCES, "Not all nested Owner tag-0 checks passed")
+        require(owner_matches == len(nested_rows), "Not all unique nested Owner tag-0 checks passed")
         actual_name_matches = collections.Counter()
         class_histogram = collections.Counter()
         nested_subchild_candidates = collections.Counter()
         registry_resolutions = collections.Counter()
-        for row, relation in zip(nested_rows, relation_rows):
-            key = (relation["parent_field_class"], parse_offset(relation["slot_offset"]))
-            actual_name_matches[key] += int(relation["name_rule_match"])
+        for row in nested_rows:
             class_histogram[row["field_class"]] += 1
             metadata = row["source_metadata"]
             for candidate in metadata["nested_child_pointer_candidates"]:
                 nested_subchild_candidates[(row["field_class"], candidate["offset"])] += 1
             for candidate in metadata["registry_type_reference_candidates"]:
                 registry_resolutions[(row["field_class"], candidate["offset"], candidate["status"])] += 1
+        for relation in relation_rows:
+            key = (relation["parent_field_class"], parse_offset(relation["slot_offset"]))
+            actual_name_matches[key] += int(relation["name_rule_match"])
 
         require(dict(actual_name_matches) == EXPECTED_NAME_MATCHES,
                 f"CP19 nested name-match counters changed: {dict(actual_name_matches)!r}")
@@ -653,7 +685,7 @@ def build(args):
             f"MATERIALIZED_NESTED_FFIELDS={len(nested_rows)}",
             f"NESTED_RELATION_ROWS={len(relation_rows)}",
             f"NESTED_CLASS_SLOT_POPULATION={dict((f'{key[0]}|+0x{key[1]:X}', value) for key,value in sorted(population.items()))!r}",
-            f"OWNER_TAG0_PARENT_MATCHES={owner_matches}/{TOTAL_NESTED_REFERENCES}",
+            f"OWNER_TAG0_PARENT_MATCHES={owner_matches}/{len(nested_rows)}",
             f"NESTED_NAME_MATCH_COUNTS={dict((f'{key[0]}|+0x{key[1]:X}', value) for key,value in sorted(actual_name_matches.items()))!r}",
             f"NESTED_FFIELD_CLASS_HISTOGRAM={dict(sorted(class_histogram.items()))!r}",
             f"FUTURE_NESTED_CHILD_CANDIDATES={dict((f'{key[0]}|{key[1]}', value) for key,value in sorted(nested_subchild_candidates.items()))!r}",
@@ -733,8 +765,21 @@ def self_test():
             "Expected nested population total mismatch")
     require(len(EXPECTED_NAME_MATCHES) == len(EXPECTED_NESTED_COUNTS),
             "Name-match coverage keys mismatch")
+    grouped = group_nested_refs_by_target([
+        {"target_address":"0x10","source_field_ref":"0x20","slot_offset":"+0x70"},
+        {"target_address":"0x10","source_field_ref":"0x20","slot_offset":"+0x78"},
+    ])
+    require(len(grouped[16]) == 2, "Same-parent nested target deduplication failed")
+    try:
+        group_nested_refs_by_target([
+            {"target_address":"0x10","source_field_ref":"0x20","slot_offset":"+0x70"},
+            {"target_address":"0x10","source_field_ref":"0x30","slot_offset":"+0x70"},
+        ])
+        fail("Cross-parent nested target reuse was accepted")
+    except RuntimeError:
+        pass
     print("CP38_SELF_TEST=PASS")
-    print("CP38_SELF_TEST_CASES=11")
+    print("CP38_SELF_TEST_CASES=13")
     print("CP38_SELF_TEST_NEGATIVE_CASES=2")
 
 
