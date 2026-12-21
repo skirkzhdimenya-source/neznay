@@ -65,7 +65,7 @@ def parse_pointer(value):
 
 
 def classify_source(class_type):
-    if class_type in UCLASS_TYPES or (class_type or "").endswith("Class"):
+    if class_type in UCLASS_TYPES:
         return "UCLASS"
     if class_type in USCRIPTSTRUCT_TYPES:
         return "USCRIPTSTRUCT"
@@ -592,6 +592,17 @@ def self_test():
         fail("UFUNCTION category self-test")
     if classify_source("StaticMesh") is not None:
         fail("Ordinary object exclusion self-test")
+    suffix_only_names = (
+        "LuaOverridesClass", "MVVMViewClass", "LinkerPlaceholderClass",
+        "AsyncActionLoadPrimaryAssetClass", "SoundClass", "SoundNodeSoundClass",
+        "AtomSoundClass", "SkyBlueprintBaseClass", "BlackboardKeyType_Class",
+        "BTDecorator_IsBBEntryOfClass", "EnvQueryGenerator_ActorsOfClass",
+        "MVVMViewModelBlueprintGeneratedClass", "RigVMMemoryStorageGeneratorClass",
+        "TargetingFilterTask_ActorClass",
+    )
+    for name in suffix_only_names:
+        if classify_source(name) is not None:
+            fail(f"Suffix-only false-positive class exclusion: {name}")
     if parse_pointer(0x78CE62810) != 0x78CE62810:
         fail("Integer pointer normalization")
     if parse_pointer("0x78CE62810") != 0x78CE62810:
@@ -606,6 +617,7 @@ def self_test():
     print("SELF_TEST=PASS")
     print("POINTER_NORMALIZATION=PASS")
     print("USTRUCT_CATEGORY_CLASSIFICATION=PASS")
+    print("UCLASS_SUFFIX_FALSE_POSITIVE_EXCLUSION=PASS")
     print("SUPERSTRUCT_ROOT_CHAIN_GRAPH=PASS")
     print("SUPERSTRUCT_CYCLE_DETECTION=PASS")
 
