@@ -5724,3 +5724,47 @@ After the result, preserve the complete terminal output, review every source/tar
 
 ### Next step
 CP51 closes the EnumProperty underlying-property relation. It does not complete item 2. Next bounded investigation should resolve the identity of nested EnumProperty +0x78 enum targets and nested ByteProperty +0x70 enum candidates against the exact UObject registry, using only existing CP38 nested field source addresses and the existing core/registry. Then return to PropertyCollector, scalar slots, BoolProperty member semantics, StructProperty +8 size difference and remaining subclass payload coverage. Keep `FPropertyLayoutValidated=NO`; no UFunction transition.
+
+
+## CP52 prepared — nested EnumProperty / ByteProperty UEnum identity validation (2026-12-21)
+
+CP51 completed the EnumProperty +0x70 underlying-property relation. CP52 is the next bounded probe within stage 2. **CP52 status: PREPARED_NOT_RUN.** The source and runner are committed, but no compile, self-test, core read or user-Mac audit result is claimed yet. `FPropertyLayoutValidated=NO`; UFunction/item 3 remains blocked.
+
+### Scope and method
+
+Use only the 544 already-materialized CP38 nested FField rows:
+- 405 nested EnumProperty sources; read exactly qword +0x78 (enum reference).
+- 139 nested ByteProperty sources; read exactly qword +0x70 (optional enum reference), preserving 45 previously observed non-null candidates and 94 NULLs.
+
+For each source row, CP52 reads exactly one qword from that known source address in the existing core and compares the direct value with CP38's saved `pointer_slots_raw` address/status. For each non-null value, it checks the exact address against the existing UObject registry and compares the saved CP38 UObject metadata (`name`, class type, class name, outer name, registry index) with the registry identity. It does not read the target UObject's memory or follow any secondary pointer.
+
+Expected positive result:
+- 405/405 nested EnumProperty +0x78 values are exact UObjects with class type Enum, saved pointer and metadata match CP38.
+- 45/45 non-null nested ByteProperty +0x70 values are exact UObjects with class type Enum and saved metadata matches CP38.
+- 94/94 nested ByteProperty +0x70 NULL values remain NULL and match CP38.
+
+Every mismatch, wrong UObject class, file-backed unresolved address, failed source read or missing saved identity is retained per row. No general memory scan, new core capture, live process, IDA or game write.
+
+### Immutable artifacts and runner
+
+- Source: `archive/source/tools/core_sdk_explorer/nested_enum_byte_uobject_reference_validation_cp52.py`
+  - commit `0a0969335db92516ec64675dbcd58cb5808319be`
+  - Git blob `cea619967c0e5f69894d8896ae304ef9d1fb2656`
+  - 19 self-test cases.
+- Runner: `archive/source/tools/core_sdk_explorer/nested_enum_byte_uobject_reference_validation_cp52_runner.py`
+  - commit `26aa99d79dba1b518a5e209e3410928b85589274`
+  - Git blob `eb7af5c56c5fce5940fd59ce0f352588896080b1`
+- Guide: `archive/docs/SILVER_PALACE_SDK_NESTED_ENUM_BYTE_UOBJECT_CP52.md`
+  - latest Git blob `6b798fa271586a44a0aa488575d94f9cc4856762`
+  - latest guide formatting correction commit `7708feb0a2e974a4e2b19582cfe8c78fb6c871d3`.
+- Six helper modules are pinned to immutable commit `042a1095a7868a31bf49ca9e11f3f27646203dfc`; their exact blob hashes are listed in the CP52 guide and verified by the runner.
+
+The runner checks GitHub auth and repository invariants, downloads CP52 and all six dependencies, verifies Git blob hashes, compiles all seven Python files, runs 19 self-tests, executes the targeted audit, then archives report, terminal log and finalization receipt under `archive/reports/probes/` with Git blob/byte readback and root/j/tree checks. Probe and archive statuses remain separate. This runner has not yet been executed by the user.
+
+Use only this immutable one-command runner:
+
+\`\`\`bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/26aa99d79dba1b518a5e209e3410928b85589274/archive/source/tools/core_sdk_explorer/nested_enum_byte_uobject_reference_validation_cp52_runner.py -o /tmp/sp_cp52_runner.py && python3 /tmp/sp_cp52_runner.py
+\`\`\`
+
+After the user's run, preserve the complete terminal output, inspect both identity validation flags and every source/target row, update this worklog and Issue #1, and verify repository invariants. Even a successful CP52 run closes only nested UEnum reference identity; it does not accept all of stage 2. Keep `FPropertyLayoutValidated=NO`.
