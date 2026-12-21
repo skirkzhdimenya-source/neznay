@@ -246,6 +246,20 @@ def audit_generated_struct_relations(space, objects, uclasses, missing_from_chil
         all_targets = set(generated)
         constant_targets = {va for va, row in generated.items() if row["name"] == "AnimBlueprintGeneratedConstantData"}
         mutable_targets = {va for va, row in generated.items() if row["name"] == "AnimBlueprintGeneratedMutableData"}
+        if (len(generated), len(owner_targets), len(constant_targets), len(mutable_targets)) != (58, 34, 34, 24):
+            fail(
+                "CP44 generated-struct population mismatch: "
+                f"targets={len(generated)} owners={len(owner_targets)} "
+                f"constant={len(constant_targets)} mutable={len(mutable_targets)}"
+            )
+        for owner_va, target_vas in owner_targets.items():
+            owner_constant_count = sum(generated[va]["name"] == "AnimBlueprintGeneratedConstantData" for va in target_vas)
+            owner_mutable_count = sum(generated[va]["name"] == "AnimBlueprintGeneratedMutableData" for va in target_vas)
+            if owner_constant_count != 1 or owner_mutable_count > 1:
+                fail(
+                    f"Generated-struct per-owner multiplicity mismatch for 0x{owner_va:X}: "
+                    f"constant={owner_constant_count} mutable={owner_mutable_count}"
+                )
         property_refs = {}
         property_owner_matches = set()
         for target_va, row in generated.items():
@@ -292,6 +306,7 @@ def audit_generated_struct_relations(space, objects, uclasses, missing_from_chil
         target_property_match = {}
         target_class_pointer_match = {}
         generated_rows = []
+        mutable_source_fields = []
         unresolved = 0
         for target_va, row in sorted(generated.items()):
             refs = property_refs[target_va]
@@ -305,6 +320,7 @@ def audit_generated_struct_relations(space, objects, uclasses, missing_from_chil
                 and ref[8] == row["name"]
                 and ref[9] == "ScriptStruct"
                 and ref[10] == "UOBJECT_REGISTRY_TARGET_VERIFIED"
+                and ref[11] == "REFLECTION_TYPE_EXPORTED"
             ]
             pointer_hits = [
                 (owner_va, offset)
@@ -312,6 +328,8 @@ def audit_generated_struct_relations(space, objects, uclasses, missing_from_chil
                 if owner_va == row["owner_va"]
             ]
             target_property_match[target_va] = len(own_refs) == 1
+            if row["name"] == "AnimBlueprintGeneratedMutableData" and len(own_refs) == 1:
+                mutable_source_fields.append(own_refs[0][0])
             all_class_hits = class_pointer_hits.get(target_va, [])
             target_class_pointer_match[target_va] = len(pointer_hits) == 1 and len(all_class_hits) == 1
             relation = generated_struct_relation_kind(row["name"])
@@ -372,6 +390,7 @@ def audit_generated_struct_relations(space, objects, uclasses, missing_from_chil
         else:
             slot = None
 
+        mutable_source_fields_unique = len(mutable_source_fields) == len(set(mutable_source_fields)) == len(mutable_targets)
         constant_valid = sum(
             1 for target_va in constant_targets
             if target_class_pointer_match.get(target_va, False)
@@ -407,6 +426,7 @@ def audit_generated_struct_relations(space, objects, uclasses, missing_from_chil
             f"GENERATED_STRUCT_SAME_OWNER_FSTRUCTPROPERTY_MATCHES={len(property_owner_matches)}",
             f"GENERATED_CONSTANT_DATA_CLASS_POINTER_MATCHES={constant_valid}",
             f"GENERATED_MUTABLE_DATA_PROPERTY_MATCHES={mutable_valid}",
+            f"GENERATED_MUTABLE_DATA_SOURCE_FIELDS_UNIQUE={int(mutable_source_fields_unique)}",
             f"GENERATED_CONSTANT_DATA_CLASS_POINTER_SLOT_OFFSETS={dict(sorted(class_pointer_offset_counts.items()))!r}",
             f"GENERATED_CONSTANT_DATA_UNIQUE_COMMON_SLOT={int(unique_constant_slot)}",
             f"GENERATED_CONSTANT_DATA_COMMON_SLOT_OFFSET={('+0x' + format(slot, 'X')) if slot is not None else 'NONE'}",
@@ -418,17 +438,18 @@ def audit_generated_struct_relations(space, objects, uclasses, missing_from_chil
         ])
         for owner_va, reason in owner_read_errors:
             report.append(f"GENERATED_STRUCT_OWNER_READ_ERROR owner=0x{owner_va:X} reason={reason}")
-        report.append(f"GENERATED_STRUCT_RELATIONSHIP_CLOSURE={int(unresolved == 0 and not owner_read_errors and unique_constant_slot and global_slot_matches == len(constant_targets) and global_slot_wrong_owner == 0 and constant_valid == len(constant_targets) and mutable_valid == len(mutable_targets) and all_owner_targets_reciprocal)}")
+        report.append(f"GENERATED_STRUCT_RELATIONSHIP_CLOSURE={int(unresolved == 0 and not owner_read_errors and unique_constant_slot and global_slot_matches == len(constant_targets) and global_slot_wrong_owner == 0 and constant_valid == len(constant_targets) and mutable_valid == len(mutable_targets) and mutable_source_fields_unique and all_owner_targets_reciprocal)}")
         return {
             "unresolved": unresolved + len(owner_read_errors),
             "constant_valid": constant_valid,
             "mutable_valid": mutable_valid,
+            "mutable_source_fields_unique": mutable_source_fields_unique,
             "unique_constant_slot": unique_constant_slot,
             "global_slot_matches": global_slot_matches,
             "global_slot_wrong_owner": global_slot_wrong_owner,
             "owner_read_errors": len(owner_read_errors),
             "all_outer_reciprocal": all_owner_targets_reciprocal,
-            "closure": unresolved == 0 and not owner_read_errors and unique_constant_slot and global_slot_matches == len(constant_targets) and global_slot_wrong_owner == 0 and constant_valid == len(constant_targets) and mutable_valid == len(mutable_targets) and all_owner_targets_reciprocal,
+            "closure": unresolved == 0 and not owner_read_errors and unique_constant_slot and global_slot_matches == len(constant_targets) and global_slot_wrong_owner == 0 and constant_valid == len(constant_targets) and mutable_valid == len(mutable_targets) and mutable_source_fields_unique and all_owner_targets_reciprocal,
         }
     finally:
         connection.close()
