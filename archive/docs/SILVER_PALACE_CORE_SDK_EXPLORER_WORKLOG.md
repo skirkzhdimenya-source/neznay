@@ -5829,3 +5829,57 @@ Next bounded task: return to the still-open PropertyCollector and scalar-layout 
 
 Begin CP53 with a bounded offline-first residual coverage/reconciliation pass over the already archived CP32/CP37/CP38 indexes and relevant reports. Its output should identify which exact per-class slots and semantic questions remain genuinely unclassified, distinguish known exact UObject/FField relations from file-backed candidates, and isolate PropertyCollector without rerunning the broad census. Only after reviewing that matrix should any new core read be proposed, and then only for finite known source addresses. Do not infer generic Unreal member names or flags from zeroes or offsets by analogy.
 
+
+
+## CP53 prepared — offline residual FField/FProperty coverage audit (2026-12-21)
+
+Status: **PREPARED_NOT_RUN**. This is the next bounded stage-2 action after the completed CP52 nested UEnum identity validation. No real audit has yet been run against the user's CP37/CP38 SQLite files. FPropertyLayoutValidated=NO; UFunction/item 3 is blocked.
+
+### Scope and method
+
+CP53 is offline-first and opens only the existing CP37 and CP38 SQLite indexes read-only with PRAGMA query_only=ON. It checks input sizes/SHA-256, schema versions, provenance hashes and exact table counts. It does not open the core, use a live process, access IDA or write game memory.
+
+The audit is intentionally broader than a repeat of PropertyCollector's old report:
+1. Reconcile all 234,149 CP37 typed-reference rows against the source field's raw qword, saved candidate-target row, exact target identity/class, export status and validation status. Expected totals: 163,847 PROPERTY_LINK_CANDIDATE, 59,518 REGISTRY_TYPE_REFERENCE, 10,784 NESTED_FFIELD_CHILD.
+2. Reconstruct expected per-class/per-slot counts for link, registry and nested relations, including null/non-null cases and class allowlists.
+3. Reconcile all 10,784 CP38 nested parent/slot/child rows against the canonical source pointer, exact child row, child class/name, Owner tag 0 and parent Owner reference. Preserve the existing Map name-rule mismatch distribution (Map +0x70: 1,683 matches; +0x78: 7 matches).
+4. Reconstruct PropertyCollector (0x79136B9D0) from ChildProperties.head by following sdk_field.next_field_ref; detect cycles, missing/out-of-owner addresses and incomplete sets. Preserve all 30 fields and all 27 typed references.
+5. Produce per-class scalar candidate matrices for +0x30/+0x34/+0x38/+0x40/+0x44; require the canonical and nested +0x34/+0x40 populations to remain all-zero without assigning meanings.
+6. Enumerate nonzero raw qwords without a typed relation separately as opaque raw values, not assumed pointers.
+7. Recompute the owner-size bounds profile and retain the PropertyCollector exception.
+
+The expected PropertyCollector profile is 30 children (23 StructProperty, 2 EnumProperty, 1 BoolProperty, 2 ObjectProperty, 1 IntProperty, 1 StrProperty); null-terminated Next chain; all names None; all +0x44 offset candidates zero; max candidate field end 96; PropertiesSize candidate 1; typed references: 25 at +0x70 and 2 at +0x78. CP47's prior owner-bounds profile is 12,845 PASS, 1 FAIL (PropertyCollector), 19,880 NO_SIZE.
+
+A consistency failure writes its report and causes a nonzero runner result; the runner still attempts to archive report and terminal log. CP53_STATUS=OFFLINE_RESIDUAL_COVERAGE_COMPLETE is emitted only when all pinned checks pass. No semantics or generic C++ names are promoted.
+
+### Immutable source and runner
+
+All source modules are pinned to commit 2fc52e4d643bb629668cc76753355499ef83d3fb:
+- ffield_residual_coverage_audit_cp53_schema.py blob db7ee31c48ec6a411f41c7195a20e0abfd8f1882.
+- ffield_residual_coverage_audit_cp53_checks.py blob f57faa2a907d365414f8512784c4969ce85b034f.
+- ffield_residual_coverage_audit_cp53.py blob cd1e5e9582e73bec3e6a2a458ea4df9a32945813.
+
+Runner commit/blob: 7576b4635575f5c7b42e3389c772a57d48500bd6 / b63d0c8651a010399e59bbdca256d2a1a921fc89.
+Guide: archive/docs/SILVER_PALACE_SDK_FFIELD_RESIDUAL_COVERAGE_CP53.md, blob 846e5336bca1deeeede3920c22df7d2fe0de88ed.
+
+The runner checks gh auth status and repository invariants, downloads all three source modules from the immutable commit, verifies exact Git blob hashes, compiles all three files, runs 10 self-tests, executes the audit using the default CP37/CP38 files under the user's home directory, then automatically archives report, terminal log and finalization receipt in archive/reports/probes/. Every upload is Git-blob and byte-readback verified; root layout, unchanged j.txt, and non-truncated recursive tree are checked before/after.
+
+Use only this immutable one-line command:
+    curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/7576b4635575f5c7b42e3389c772a57d48500bd6/archive/source/tools/core_sdk_explorer/ffield_residual_coverage_audit_cp53_runner.py -o /tmp/sp_cp53_runner.py && python3 /tmp/sp_cp53_runner.py
+
+Local syntax compilation and the 10 built-in self-tests for the authored modules passed in the assistant environment. This is not a real audit result: the assistant environment does not contain the user's CP37/CP38 databases, and CP53 has not been run on the user's Mac. Do not mark the audit complete until the user supplies the runner output and the report has been reviewed.
+
+### Next action and acceptance
+
+The user runs the immutable one-line CP53 runner. Review:
+- exact module download hashes, PY_COMPILE=PASS, self-test 10/10;
+- manifest/table counts and exact relation totals;
+- typed-reference and expected-slot mismatch counts;
+- nested Owner/name/identity reconciliation;
+- PropertyCollector chain order, 30-row set, owner profile and typed references;
+- scalar +0x34/+0x40 all-zero totals and residual opaque slot matrix;
+- owner bounds;
+- CP53_CONSISTENCY_STATUS=PASS, CP53_STATUS=OFFLINE_RESIDUAL_COVERAGE_COMPLETE;
+- separate probe/archive statuses and readback/invariant checks.
+
+Even a clean CP53 result only closes this offline residual coverage audit; it does not by itself accept all FField/FProperty semantics. Keep FPropertyLayoutValidated=NO, do not start UFunction, and choose the next finite unresolved subclass payload investigation based on CP53's output. No broad core scan or IDA work during stage 2.
