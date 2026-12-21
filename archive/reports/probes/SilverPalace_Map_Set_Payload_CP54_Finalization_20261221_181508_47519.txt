@@ -1,0 +1,14 @@
+SILVER PALACE CP54 FINALIZATION RECEIPT
+CP54_TAG=20261221_181508_47519
+PROBE_EXIT_STATUS=0
+GITHUB_ARCHIVE_STATUS=REPORT_AND_TERMINAL_SUCCESS
+REPORT_PATH=SilverPalace_Map_Set_Payload_CP54_20261221_181508_47519.txt
+POST_REPORT_AND_LOG_STATE={"j_txt_blob": "764560bad2fc698e137162ce0f6295f567d1f178", "root_entries": ["archive", "j.txt"], "tree_entries": 481, "tree_truncated": false}
+FPropertyLayoutValidated=NO
+UFUNCTION_STAGE=NOT_STARTED
+CORE_READS=0
+IDA_ACCESS=NO
+LIVE_PROCESS_ACCESS=NO
+GAME_MEMORY_WRITES=NO
+ARCHIVED_FILE={"blob": "17286f0d8a243b62e4e3c48230851b737d6b71f8", "bytes": 1771171, "commit": "73013fa7abd3dce17ce16b70e263ee8331c4274b", "path": "archive/reports/probes/SilverPalace_Map_Set_Payload_CP54_20261221_181508_47519.txt", "readback": "VERIFIED", "sha256": "df7c2f1ec8ffff2dd69192a89d05239936913a3b69e02b9e650e5b846a990875"}
+ARCHIVED_FILE={"blob": "e19831ee25d1778c1b2f04845e548ae70c16c803", "bytes": 2890, "commit": "1925b03fa50905ce3b7c0950e4c797e9a61dad44", "path": "archive/reports/probes/SilverPalace_Map_Set_Payload_CP54_Terminal_20261221_181508_47519.txt", "readback": "VERIFIED", "sha256": "c379489e395aa8da734737deff9f7945683d150dc145c3e9dad9de947783fd32"}
