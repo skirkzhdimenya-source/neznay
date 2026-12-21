@@ -3909,3 +3909,29 @@ The source path `archive/source/tools/core_sdk_explorer/core_ida_image_identity_
 
 
 CP35 source review follow-up: the trailing-command-bytes self-test fixture is also corrected to append exactly one zero byte (rather than the four printable bytes represented by an escaped backslash sequence). This does not change the result of the UUID comparison; it makes the malformed-command fixture precise. Current corrected source commit: `f6b93252c9b0c88c704e1a392ca30961b1e15194`, blob `6e7628059b7da285d9053b2990227f5d0ad9dcf8`. The user-visible first-run evidence remains unchanged and is archived separately.
+
+
+## CP36 prepared — identify the receiver of the UE-rooted +0x38 bit-test function
+
+### Evidence that motivates this narrow trace
+
+CP35 established that the embedded core executable and the active IDA input share the same Mach-O LC_UUID `149022EB5FDB350F8818F8AB7AE9DAA0`. The current active IDA image can therefore be used for targeted static correlation to this core snapshot.
+
+CP23's broad displacement scan remains rejected as semantic evidence. CP24 did, however, find a Reflection-specific cluster:
+- `0x1013843C8`, `0x10138441C`, `0x101384470`, `0x1013844EC`, and `0x101384528` are pure-virtual fallback stubs for FProperty's GetCPPType / GetCPPTypeForwardDeclaration / Identical / ExportText / ImportText methods. They record UnrealType.h source locations and call the pure-virtual diagnostic helper; they are not concrete native payload implementations.
+- `0x101384588` is the analogous FObjectPropertyBase::GetCPPTypeCustom pure-virtual fallback.
+- `0x1013A3910` is a separate UE-anchored function whose xref context references the `UClass*` type string at `0x10A9066B8`. Its body loads a 64-bit word from receiver candidate `X0+0x38` and tests bits `0x0100000000000000` and `0x0004000000000000`. The CP24 report does not establish receiver class/provenance; it must not yet be named as an FProperty method or used to promote +0x38.
+
+### New probe source
+
+- Added `archive/source/tools/core_sdk_explorer/ffield_native_use_property_flags_trace_ida_cp36.py`.
+- Immutable source commit: `0541342ecd299a5ed7ff265d3f5ec596b6a98621`.
+- Source blob: `undefined`.
+- The source is intentionally narrow: it checks the active IDA input's Mach-O LC_UUID against the CP35-confirmed UUID; inspects the full body/decompilation of `0x1013A3910`; enumerates code/data xrefs to that function and its `UClass*` string; dumps bounded qword neighborhoods around data-reference cells; and inspects xrefs to the already confirmed FProperty pure-virtual fallback anchors.
+- No broad instruction census and no IDB mutation. There is no rename payload, no name/comment application, and no FProperty member-name promotion.
+
+### Execution status / interpretation gate
+
+**Status: PREPARED_NOT_RUN.** The source is committed and must be fetched by its immutable commit URL, syntax-checked with `python3 -m py_compile`, then run in the existing IDA database with **File → Script file…**. Do not execute it under system Python; it imports IDA modules.
+
+Review whether the incoming xrefs establish that `0x1013A3910` is stored in a UClassProperty/FProperty-derived vtable slot or whether the code is unrelated. Only if the receiver's type/provenance is independently established can the +0x38 bits be considered property flags. Otherwise classify the candidate as unresolved and trace a different UE-rooted concrete method. `FPropertyLayoutValidated=NO` remains.
