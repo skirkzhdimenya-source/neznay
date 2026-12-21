@@ -17,8 +17,8 @@ It surveys the 23,141 UFUNCTION records already represented in CP32 and their 53
 
 Current CP39 source:
 - `archive/source/tools/core_sdk_explorer/reflection_catalog_ufunction_header_parameter_survey_cp39.py`
-- immutable implementation commit: `f89e52d73d38e83555fc1470360f708fa6dc2bb4`
-- Git blob: `b7faf9b41a19f81a87d4f1b3de2a301f50b929c3`
+- immutable implementation commit: `56e789e90a58ccc291c4da7f8a4564c756caabb5`
+- Git blob: `78dd0dae7f588d29c440e871f52953e65b3d0d11`
 
 It imports the already validated CP15/CP14 read-only core helpers from immutable dependency commit `042a1095a7868a31bf49ca9e11f3f27646203dfc`:
 - `core_address_space_probe.py`: `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`
