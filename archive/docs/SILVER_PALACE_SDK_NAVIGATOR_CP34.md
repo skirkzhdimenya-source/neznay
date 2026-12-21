@@ -9,8 +9,8 @@ CP34 does not read the original core dump, attach to the game, inspect live memo
 ## Source
 
 - Script: `archive/source/tools/core_sdk_explorer/reflection_sdk_navigator_cp34.py`
-- Initial implementation commit: `d58272c9bc0948c38b04bbf03871fcc07048f39a`
-- Git blob: `78269afa58958a43c5a6c658c5228705910ff3e9`
+- Current implementation commit: `f9bd282a5ee761f234688ac25eb092a8485ba132`
+- Git blob: `b3208062c4f898389f4dceadf3be1f92ec8f7ef9`
 - Runtime: macOS Terminal, Python 3, standard library only (`sqlite3`, `gzip`, `hashlib`, etc.); no third-party packages.
 
 The script pins the exact CP32 gzip by byte size and SHA-256, verifies the manifest and snapshot row counts, then creates a local SQLite database. It refuses to overwrite an existing database or partial build. SQLite is checked with `PRAGMA integrity_check`. The shell opens the database with `mode=ro` and `PRAGMA query_only=ON`.
@@ -33,7 +33,7 @@ a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478
 
 ## Build
 
-Download the immutable script from its commit-pinned raw GitHub URL, run `python3 -m py_compile`, then `python3 SCRIPT --self-test`. The first release self-test target is 9 checks.
+Download the immutable script from its commit-pinned raw GitHub URL, run `python3 -m py_compile`, then `python3 SCRIPT --self-test`. The current release self-test target is 10 checks.
 
 Build a local database at a new path:
 
@@ -46,10 +46,11 @@ The output path must not already exist. The build prints the database path, byte
 ## Open interactive Navigator
 
 ```bash
+python3 SCRIPT check "$HOME/SilverPalace_SDK_Navigator_CP34.sqlite"
 python3 SCRIPT shell "$HOME/SilverPalace_SDK_Navigator_CP34.sqlite"
 ```
 
-Type `help` in the `sdk>` prompt.
+The `check` command opens SQLite read-only and verifies the indexed record totals, category distribution, chain/field counts, key reference targets, and SQLite integrity. Type `help` in the `sdk>` prompt.
 
 ## Commands
 
@@ -66,6 +67,7 @@ Type `help` in the `sdk>` prompt.
 | `aliases <address-or-name>` | Show Function/LuaFunction canonical alias relations |
 | `outer <address-or-name>` | Show the preserved Outer stub and whether the target is present among exported types |
 | `stats` | Show schema and record counts |
+| `check <database>` | Validate the built SQLite index (run outside the shell) |
 | `help` / `quit` | Help / exit |
 
 Use hexadecimal addresses such as `0x10A2...`. Quote names containing spaces. If an exact name is ambiguous, use the address shown in the result list.
@@ -82,4 +84,4 @@ Use hexadecimal addresses such as `0x10A2...`. Quote names containing spaces. If
 
 ## Acceptance
 
-CP34 must pass source compilation and self-tests, build from the exact pinned CP32 gzip, verify all expected row counts and a clean SQLite integrity check, and run basic database smoke queries before being considered complete. Reports and sealed terminal output must be archived with Git blob equality and byte-for-byte readback. The derived SQLite file is local to the user's Mac and is reproducible from the archived CP32 gzip; it is not itself the canonical source dataset.
+CP34 must pass source compilation and its 10 self-tests, build from the exact pinned CP32 gzip, verify all expected row counts and a clean SQLite integrity check, and pass `check` before being considered complete. Reports and sealed terminal output must be archived with Git blob equality and byte-for-byte readback. The derived SQLite file is local to the user's Mac and is reproducible from the archived CP32 gzip; it is not itself the canonical source dataset.
