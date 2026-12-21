@@ -3399,3 +3399,51 @@ Current main before this worklog append: `974eb5e6ea76f6bd3d8891140ade22ba97f101
 - No new core capture or reread is planned for the immediate next pass; use committed CP29/CP31 evidence first.
 
 Worklog updated after main `5c6d8f62f30892c55f80e5db4366d1f0a9b150e6`.
+
+
+## CP32 prepared — canonical offline SDK export and completeness audit (2026-12-21)
+
+### Goal
+
+Build a canonical normalized SDK data set from the corrected CP29 catalog, with every reflected type and every FField retained once, every distinct ChildProperties list exported once, and the 53 CP31-confirmed LuaFunction wrappers represented as explicit alias references to their canonical Function rather than duplicate FFields. Independently revalidate all relationships that determine export completeness. No new core capture or reread is planned.
+
+### Immutable source
+
+- Added `archive/source/tools/core_sdk_explorer/reflection_catalog_canonical_sdk_export_cp32.py`.
+- Latest source commit: `2aec2e2e20b866161046376081f508003ed38265`.
+- Git blob: `8b59612f68bcbe5d3089fb320f93faf040cd6e12`.
+- Exact GitHub source readback verified. The source includes synthetic tests for pointer parsing, graph cycles, canonical chain de-duplication, Function/LuaFunction aliasing, Owner/Next relations, and negative Outer/Next cases.
+- The source has NOT yet been run on the user's Mac. User-side `py_compile`, `--self-test`, and the actual CP32 export remain pending. Do not mark CP32 complete before the user-run output confirms them.
+
+### Pinned input and export design
+
+- Input is only `/tmp/SilverPalace_Reflection_Catalog_Corrected_CP29_20261221_043734.jsonl.gz`, expected 15,676,358 bytes and SHA-256 `3c398b17fb856e69c99fe6bbba061a317617f493e06bd2a935469952336ab06b`.
+- The script rechecks the full CP29 row count, type categories, unique addresses, child chain heads/counts/order/termination, field membership, field Owner tags/addresses/categories, FField.Next targets/order/termination/ownership/cycles, and SuperStruct target/stub metadata/cycles. It also reports Outer stub coverage as metadata; Outer targets are not incorrectly required to be reflected types.
+- Output format: one versioned JSONL gzip with record types `sdk_manifest`, `sdk_type`, `sdk_chain`, `sdk_alias`, and `sdk_field`.
+- Every source reflected type remains one `sdk_type`. For the 53 alias types, `canonical_type_ref` / `alias_of` points to the normal Function; each also gets an explicit `sdk_alias` record. The original source metadata remains attached, but per-type `child_properties.field_addresses` arrays are omitted from the normalized type record and referenced once through the canonical chain record.
+- Each distinct ChildProperties head produces one `sdk_chain`; each field appears in one `sdk_field` record; the chain contains ordered field references. Each FField row includes canonical `owner_type_ref` and `next_field_ref`.
+- Expected output records: 1 manifest + 40,639 types + 32,726 unique chains + 53 aliases + 132,274 fields = 205,693 JSONL rows.
+
+### CP32 acceptance targets derived from completed CP29–CP31 evidence
+
+- Types: 40,639 = UCLASS 8,542 + USCRIPTSTRUCT 8,956 + UFUNCTION 23,141.
+- FFields: 132,274 unique addresses, all included exactly once.
+- Type rows with non-null ChildProperties heads: 32,779; NULL heads: 7,860.
+- Canonical unique ChildProperties chains: 32,726 (subtract the 53 repeated Function/LuaFunction head references).
+- Source chain field-address occurrences before alias de-dup: 132,413; canonical chain field references after de-dup: 132,274. Exactly 139 repeated memberships are removed from the canonical representation, without dropping any actual FField record.
+- Alias types / alias edges: 53. The CP31 Outer structure remains pinned: distinct LuaOverridesClass named `LUA_OVERRIDES_<canonical Function Outer name>`; canonical Outer class counts `Class=50`, `WidgetBlueprintGeneratedClass=3`.
+- SuperStruct: 12,557 exported type edges + 28,082 NULL roots; 0 unresolved targets, metadata mismatches, or cycles (rechecked by CP32).
+- FField.Next over unique field records: 99,548 exported edges + 32,726 unique NULL terminals; 0 missing targets, cross-owner edges, order mismatches, or cycles (rechecked by CP32).
+- Expected field membership distribution: 132,135 fields with one source membership and 139 fields with two memberships; no other multiplicity.
+
+### Output paths and next user action
+
+- Canonical data: `/tmp/SilverPalace_SDK_Canonical_CP32_<tag>.jsonl.gz`.
+- Report: `/tmp/SilverPalace_CP32_Canonical_SDK_Export_<tag>.txt`.
+- The Terminal wrapper must compile and run self-tests, execute the offline export, then automatically archive the gzip under `archive/data/` and both report + sealed terminal log under `archive/reports/probes/`. It must compare Git blob IDs and byte-readback for all three artifacts, then verify root entries, unchanged `j.txt`, and recursive `truncated=false`.
+- Source was reviewed after initial creation and corrected before user handoff: the source-list tuple unpack is now three elements, the chain traversal uses a linear enumerate pass, and membership distribution is pinned explicitly. The latest exact source blob above includes those corrections.
+- `FPropertyLayoutValidated=NO` remains. CP32 canonicalizes metadata/relationships; it does not infer concrete FProperty payload offsets.
+
+No core read, new capture, process attach, live-memory read, game-memory write or IDA mutation in CP32 preparation.
+
+Worklog updated after main `2aec2e2e20b866161046376081f508003ed38265`.
