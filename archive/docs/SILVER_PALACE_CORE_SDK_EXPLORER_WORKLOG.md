@@ -3610,3 +3610,49 @@ Updated `archive/source/tools/core_sdk_explorer/reflection_catalog_semantic_inte
 - Test target remains 9 total (1 positive fixture + 8 negative cases). This source is `PREPARED_NOT_RUN`; do not assume the corrected self-test or full semantic audit passes before the next Mac run.
 
 Third attempt did not reach CP32 file parsing; it generated no CP33 semantic report. The wrapper stopped at the failing self-test before its report/log archive stage. No CP32 regeneration, core read/capture, process attach, live-memory read, game write or IDA mutation occurred. `FPropertyLayoutValidated=NO` remains.
+
+
+## CP33 completed — canonical SDK semantic integrity audit passed (2026-12-21)
+
+The user executed the corrected CP33 source on macOS against the already-archived CP32 gzip. All gates passed:
+- Source commit `99149611ce34d537c18cf2ffc52039e9a0faef37`; Git blob `bd98b2f60b5032c0a2f6ecab508e2a820954e707`; source identity VERIFIED.
+- CP32 input: 15,191,073 bytes; SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`; identity VERIFIED.
+- macOS `py_compile=0`.
+- Synthetic self-test PASS: 9 total cases, including 8 negative cases.
+- Actual gzip audit: `AUDIT_STATUS=COMPLETE`; `PROBE_EXIT_STATUS=0`.
+
+### Validated canonical SDK model
+
+Schema: `silver-palace-core-sdk/1`; 205,693 JSONL rows:
+- manifest: 1
+- `sdk_type`: 40,639 (UCLASS 8,542; USCRIPTSTRUCT 8,956; UFUNCTION 23,141)
+- `sdk_chain`: 32,726
+- `sdk_alias`: 53
+- `sdk_field`: 132,274
+
+Semantic relationship totals:
+- 7,860 types have NULL ChildProperties heads.
+- 32,779 type-to-chain source references resolve to 32,726 unique canonical chain backlinks.
+- All 132,274 canonical field references are covered by chains exactly once.
+- SuperStruct: 12,557 resolved edges and 28,082 null roots; 0 cycles.
+- FField.Next: 99,548 resolved edges and 32,726 null terminals; 0 cycles.
+- Shared LuaFunction aliases account for 139 shared-chain field references; canonical Function Outer class distribution is Class=50 and WidgetBlueprintGeneratedClass=3.
+- 40,639 Outer stubs are retained; 22,469 targets resolve to exported reflected types. External Outer targets remain preserved as source metadata.
+- Dangling type/chain/alias/field references: 0.
+- Duplicate type/chain/alias/field records: 0.
+- Cross-owner Next links: 0.
+- SuperStruct cycles: 0; FField.Next cycles: 0.
+
+The report confirms this was strictly offline/read-only: no core read, new capture, process attach, live-memory read, game-memory write, or IDA change. `FPropertyLayoutValidated=NO` is intentionally unchanged; CP33 proves semantic consistency of the canonical SDK records and graph links, not concrete native FProperty payload offsets/layout.
+
+### CP33 final artifacts
+
+- Semantic report: [SilverPalace_CP33_Final_Semantic_Integrity_20261221_075044.txt](https://github.com/skirkzhdimenya-source/neznay/blob/main/archive/reports/probes/SilverPalace_CP33_Final_Semantic_Integrity_20261221_075044.txt); SHA-256 `95aee7b37266ae13758e45414748bc8bb219294444bf1778ad5a4ff7722209d0`; Git blob `4644f1d4fdc440ffc6eec3b37d63af2df31e96ad`; report archive commit `35156feb0ed532b72dd8ea4903be75a7af0127f3`; byte readback VERIFIED.
+- Sealed terminal log: [SilverPalace_CP33_Final_Terminal_20261221_075044.txt](https://github.com/skirkzhdimenya-source/neznay/blob/main/archive/reports/probes/SilverPalace_CP33_Final_Terminal_20261221_075044.txt); SHA-256 `865c53c6fd46d09cbe3d7816d329334a41f42bd16eacacd2dc77feab0c86605e`; Git blob `0f7eeaca4cf5447a889b65eaec511d1cd631ea8c`; terminal archive commit `965fda4fd1417d417a9d80048c1603fe78cf1470`; byte readback VERIFIED.
+- User-pasted terminal result preserved as normalized Chat Receipt, not a byte-identical local log: `archive/reports/probes/SilverPalace_CP33_Semantic_Integrity_Chat_Receipt_20261221_075044.txt`; Git blob `6d72aeef9524702ac9f97362ae85cf924ad750f3`; receipt commit `afc10c1dbc9c6a5940fcb39ce715f6e1204132bf`; exact GitHub content readback VERIFIED.
+
+Final user wrapper reported `GITHUB_ARCHIVE_STATUS=SUCCESS`; report and terminal local/remote Git blob IDs match and both byte readbacks are VERIFIED. Root is exactly `archive` + `j.txt`; `j.txt` remains unchanged at blob `373cef88ca2876c342b2a778cafdeff4b2d68986`; complete recursive tree has 355 entries and `truncated=false` at the user's pre-receipt snapshot. No earlier failure report or receipt was overwritten.
+
+### Next workstream
+
+CP33 is complete. Next step should build a readable offline SDK index/navigation layer over the pinned canonical CP32 dataset, using the validated type/chain/alias/field references. It should provide deterministic lookup by type name/address, class/category, SuperStruct, ChildProperties chain, alias pair, field name/address/owner and Next links, while retaining source metadata and clearly labelling unresolved external Outer references. This is separate from the still-unvalidated native FProperty payload layout. Do not change `FPropertyLayoutValidated=NO` until independent layout evidence is obtained.
