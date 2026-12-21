@@ -1,0 +1,38 @@
+SILVER PALACE CP29 — OFFLINE REFLECTION CATALOG RECLASSIFICATION
+===============================================================
+Transforms the pre-existing CP27 gzip only. The original CP27 source dataset is not modified.
+No core read, new capture, process attach, live-memory read, game write or IDA mutation.
+INPUT_PATH=/tmp/SilverPalace_Reflection_Catalog_Preliminary_20261220_163507_65540.jsonl.gz
+INPUT_BYTES=15680129
+INPUT_SHA256=8332ff10758b1c3a93f940389e88b7fcebc51918059d6186e0c3ed36286d769e
+INPUT_JSONL_ROWS=172947
+INPUT_TYPE_ROWS=40673
+INPUT_FIELD_ROWS=132274
+EXPLICIT_UCLASS_METACLASS_SET=['AnimBlueprintGeneratedClass', 'BlueprintGeneratedClass', 'Class', 'ControlRigBlueprintGeneratedClass', 'MVVMInstancedViewModelGeneratedClass', 'MVVMViewModelGeneratedClass', 'RigVMBlueprintGeneratedClass', 'WidgetBlueprintGeneratedClass']
+CORRECTED_CATEGORY_COUNTS={'UCLASS': 8542, 'USCRIPTSTRUCT': 8956, 'UFUNCTION': 23141}
+DROPPED_SUFFIX_ONLY_TYPE_ROWS=34
+DROPPED_PARTIAL_TYPE_ROWS=3
+DROPPED_SUFFIX_ONLY_DISTINCT_CLASS_NAMES=14
+DROPPED_SUFFIX_ONLY_CLASS_HISTOGRAM={'AsyncActionLoadPrimaryAssetClass': 1, 'AtomSoundClass': 1, 'BTDecorator_IsBBEntryOfClass': 1, 'BlackboardKeyType_Class': 1, 'EnvQueryGenerator_ActorsOfClass': 1, 'LinkerPlaceholderClass': 1, 'LuaOverridesClass': 12, 'MVVMViewClass': 10, 'MVVMViewModelBlueprintGeneratedClass': 1, 'RigVMMemoryStorageGeneratorClass': 1, 'SkyBlueprintBaseClass': 1, 'SoundClass': 1, 'SoundNodeSoundClass': 1, 'TargetingFilterTask_ActorClass': 1}
+FFIELD_OWNER_CATEGORY_COUNTS={'UCLASS': 39102, 'USCRIPTSTRUCT': 40115, 'UFUNCTION': 53057}
+OUTPUT_PATH=/tmp/SilverPalace_Reflection_Catalog_Corrected_CP29_20261221_043734.jsonl.gz
+OUTPUT_BYTES=15676358
+OUTPUT_SHA256=3c398b17fb856e69c99fe6bbba061a317617f493e06bd2a935469952336ab06b
+OUTPUT_JSONL_ROWS=172913
+OUTPUT_TYPE_ROWS=40639
+OUTPUT_FIELD_ROWS=132274
+OUTPUT_TYPE_ADDRESS_UNIQUENESS=40639/40639
+OUTPUT_FIELD_ADDRESS_UNIQUENESS=132274/132274
+OUTPUT_FFIELD_OWNER_READBACK=132274/132274
+OUTPUT_PARTIAL_TYPE_ROWS=0
+OUTPUT_PARTIAL_FIELD_ROWS=0
+Original_CP27_Catalog_Modified=NO
+CoreRead=NO
+NewCoreCapture=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
+FPropertyLayoutValidated=NO
+JSONL_READBACK=PASS
+AUDIT_STATUS=COMPLETE
