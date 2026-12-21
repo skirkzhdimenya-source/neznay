@@ -4568,3 +4568,80 @@ Per-function disassembly windows are capped at 12 contexts and the report decomp
 **PREPARED_NOT_RUN.** The assistant has not executed this source in IDA and does not claim py_compile or IDA runtime success. The user must download the exact immutable source, verify Git blob 82eeadaa330f50a0f65d2940150dbb84cf52f305, download and verify the CP39 sidecar, run python3 -m py_compile, then execute exactly /tmp/ufunction_header_native_use_ida_probe_cp40.py in the existing IDA database through **File → Script file…**.
 
 The script writes /tmp/SilverPalace_UFunction_Header_Native_Use_IDA_CP40_<timestamp>.txt and copies the full report to the macOS clipboard. Review the report before any semantic naming. No rename/comment/type delta is part of CP40.
+
+
+## CP40 actual IDA result — all non-null +0xD8 targets are exact function entries (2026-12-21)
+
+### User report preservation and execution identity
+
+The user pasted the CP40 IDA output in chat. It is archived as a normalized Chat Receipt, not a byte-identical local report/Terminal file:
+- `archive/reports/ida/SilverPalace_UFunction_Header_Native_Use_IDA_CP40_Chat_Receipt_20261221.txt`
+- Git blob: `dcb6b8eabfcd27d75f803f03eb73a4c9a13edb50`
+- 32,468 UTF-8 characters; exact GitHub content readback verified.
+- Line endings/chat-rendered spacing were normalized; no byte identity with the original IDA local report is claimed.
+
+IDA input identity passed:
+- Image base `0x100000000`.
+- Executable 223,521,760 bytes.
+- SHA-256 `978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b`.
+- UUID `149022EB5FDB350F8818F8AB7AE9DAA0`, equal to the CP35 embedded core UUID.
+- Runtime slide `0x4D0000`; explicit runtime-to-IDA address conversion passed.
+- CP39 sidecar 3,129,643 bytes, SHA-256 `bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987`, expected Git blob `f0c7e3624f91a6c9765b9d6f9ce0908acbe33ce5`; record counts passed (1 manifest, 23,141 UFunction headers, 53,057 child fields).
+
+### +0xD8 pointer boundary result
+
+- UFunction header records: 23,141.
+- +0xD8 targets classified by CP39 as main-image executable: 23,136; null/missing: 5.
+- All 23,136 non-null targets mapped to loaded code and are exact IDA function starts. No function-interior or unresolved targets were reported.
+- Unique target/function-entry addresses: 19,257.
+- Most common target: `0x1013EFAE8` / `sub_1013EFAE8`, referenced by 3,784 UFunction rows.
+- Next: `0x104D046BC` by 61 rows; `0x104D04168` by 7 rows; the next displayed targets by two rows each.
+
+Interpretation: this strongly supports the raw +0xD8 UFunction header qword as an executable function pointer for this matched core/IDA executable. It does **not** by itself prove the C++ field name `UFunction::Func`, nor classify each pointer as native thunk, exec thunk, Blueprint VM/shared dispatcher or another execution helper.
+
+The sampled `sub_1013EFAE8` uses virtual calls through the receiver vtable at byte offsets +632 and +640, calls `sub_10129CFCC`, iterates a returned property-like structure using values at +44/+48/+56 and either zeroes output bytes or calls a virtual at +312. This looks compatible with a generic function/property/parameter execution helper but remains a hypothesis until receiver and call contract are resolved. No rename is justified.
+
+### Anchored code-use result and false positives
+
+- CP40 enumerated 14 UFunction/ProcessEvent-like string anchors, 16 named-function candidates and 17 anchored functions.
+- The only exact candidate displacement hits were four +0xB8 sites in `sub_104CFABF4`; their actual base is SP and their target is stack local `var_78`. They are not UFunction header accesses.
+- The string `attempt to call UFunction` anchors a Lua/UFunction call-guard/error path at `sub_104CFABF4`. Its body checks object/function validity and emits errors for released objects and Lua Initialize calls. This provides a useful call-path lead but does not yet prove direct reads from the UFunction +0xB4/+0xB6/+0xB8/+0xD8 header.
+- Lexical ProcessEvent/ProcessInternal matches include Objective-C, Swift, FBSDK and CRI audio routines; they are false-positive name/string matches, not Unreal ProcessEvent evidence.
+- Therefore CP40 did not locate genuine UE-rooted direct native-code uses of +0xB4/+0xB6/+0xB8. This is a coverage limitation of the selected anchors, not a refutation of CP39's broad metadata correlations.
+
+### Representative data cases
+
+- `SetWidgetAlignment`: +0xB4=6 and six candidate-bit-7 child fields; common +0xD8 target `sub_1013EFAE8`.
+- `SetWidgetPadding`: +0xB4=4 and four candidate-bit-7 child fields; same common target.
+- `QuickSortString`: +0xB4=4 and four candidate-bit-7 child fields; same common target.
+- `OnHitPerformance`: +0xB4=5 and five candidate-bit-7 child fields; same common target.
+- `Test Point for Occlusion`: +0xB4=4 and four candidate-bit-7 child fields; same common target.
+- `ExecuteUbergraph_BP_Weather`: +0xB4=1 and one candidate-bit-7 field; same common target.
+- Empty examples `AbilityConfirmOrCancel__DelegateSignature` and `AbilityListGranted` have +0xB4=0, +0xB6=0 and no direct child fields, with executable +0xD8 targets.
+- `_GetConvertedTextFromLocalizationIdsAndTryRemember` and its `__Overridden` variant each have +0xB4=4, four candidate-bit-7 fields, +0xB6=56 exactly equal to candidate maximum field extent, and +0xB8=40 equal to the unique candidate-bit-10 `ReturnValue` offset.
+- `AbandonPlotItem`: +0xB4=3, +0xB6=6, +0xB8=5; unique candidate-bit-10 `ReturnValue` at offset 5.
+- `AbilityTargetDataFromActor`: +0xB4=2, +0xB6=48, +0xB8=8; unique candidate-bit-10 `ReturnValue` at offset 8.
+
+These strongly reinforce parameter-count, parameter-size/extent, return-offset and parameter/return-field-bit candidates. However, the candidate names and CPF bit names remain unpromoted because CP40 did not find a genuine UFunction-header code-use site that independently decodes those fields.
+
+### Status and safety
+
+CP40 is COMPLETE as a bounded static IDA cross-check:
+- `D8ExecutablePointerCandidate=STRONGLY_SUPPORTED`
+- `UFunctionFuncMemberNamePromoted=NO`
+- `NativeFuncClassificationValidated=NO`
+- `NumParmsValidated=NO`
+- `ParmsSizeValidated=NO`
+- `ReturnValueOffsetValidated=NO`
+- `CPFBitNamesPromoted=NO`
+- `FPropertyLayoutValidated=NO`
+
+The user report states: no IDB changes, renames, comments, byte patches, type/structure modifications, process attachment, live-memory read, game write or new core capture.
+
+### Next concrete action
+
+Do not repeat CP23's broad scan and do not widen generic substring searches for ProcessEvent. Use a tightly scoped static IDA trace:
+1. `sub_1013EFAE8`, adjacent `sub_1013EFC04`, and `sub_10129CFCC`: establish the common +0xD8 target receiver/call contract and whether this is a shared script/parameter dispatcher.
+2. `sub_104D046BC` and `sub_104D04168`: inspect the second/third most common executable targets.
+3. `sub_104CFABF4`: inspect selected direct callers/callees to connect the Lua UFunction guard to actual invocation.
+Collect exact function bodies, incoming code/data xrefs, direct callers/callees and vtable-call argument setup. Do not infer the meaning of +0xD8 from function-pointer shape alone. No IDA rename is part of this next trace.
