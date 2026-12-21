@@ -6100,3 +6100,28 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/556949
 ```
 
 **Preparation only:** CP55 has not been run on the user's Mac. The runner is committed and source/runner pins were read back, but py_compile, self-tests and actual core reads remain unexecuted. Do not claim a CP55 validation result until the full terminal output is supplied and reviewed. `FPropertyLayoutValidated=NO`; item 2 remains open; UFunction/item 3 is blocked.
+
+
+## CP55 first invocation — core reads completed, report generation failed (2026-12-21)
+
+User run tag: 20261221_182856_52646. The old runner pinned source c1c1af8f5841e416e6957342ef2abdb699bf43fe / a759212973ce1d3319d321fe59798f5c382a82ce. Download/blob verification, py_compile of both modules and 10/10 old self-tests passed. The audit failed with NameError: name 'args' is not defined at the CP55_TAG report-header line inside audit().
+
+Important execution-order correction: this exception happened after the finite read loop, not before it. The audit reached report-header construction only after all 1,690 source rows had been processed, space.read_requests == 1690 passed, bytes_requested == 13,520 passed, and the record/read-failure accounting assertion passed. A row is appended to records only after read.status == OK and exactly 8 bytes are returned; because the accounting assertion passed, all 1,690 rows produced valid read records. Thus CP55 performed 1,690/1,690 successful read-only qword reads (13,520 bytes requested) from the known CP54 MapProperty source addresses. The five per-row formula checks were calculated, but their counters and row data remained in memory and were lost when report header construction raised. No formula outcome is claimed from this attempt.
+
+User-pasted terminal output was preserved as a normalized transcription (local username and opaque temp path redacted; not a byte-identical local log): archive/reports/probes/SilverPalace_Map_Sparse_Layout_CP55_Failed_Run_Chat_Receipt_20261221_182856_52646.txt.
+
+Runner-generated archived evidence:
+- Diagnostic report: archive/reports/probes/SilverPalace_Map_Sparse_Layout_CP55_20261221_182856_52646.txt; 335 bytes; SHA-256 0d2d8c0315acce97859f3304549ca8206627688312763e1f3db1fd72df2b1048; blob 17a9798052b6afa34068e2a0d51e454c0c8ce76e.
+- Terminal log: archive/reports/probes/SilverPalace_Map_Sparse_Layout_CP55_Terminal_20261221_182856_52646.txt; 5,446 bytes; SHA-256 8592bb0885f326841c81f50745057d81e1b5400b61920210336a0de5f91b7c44; blob f2bcfe6319a63694e5bedca6cc83722f1bc2e5ef.
+- Finalization receipt: archive/reports/probes/SilverPalace_Map_Sparse_Layout_CP55_Finalization_20261221_182856_52646.txt; 1,278 bytes; SHA-256 05d9ae2622a20b4bb9021ebac09529be9aa5811d069f8f0cb402fc56a3f41a89; blob 1a6ce9dd0152b8ee0aeb68c79cf39e94e6484a1c.
+- Runner archive status was SUCCESS; root was exactly archive/ plus j.txt, j.txt blob 764560bad2fc698e137162ce0f6295f567d1f178, recursive tree 489 entries and truncated=false.
+
+Correction prepared and read back from main:
+- Source: archive/source/tools/core_sdk_explorer/map_sparse_layout_tail_validation_cp55.py; commit 1c9f4b18fd8e45cc3928fbdcb2376419e4df77ea; blob 2f9ae427fa92efdada17b89afa20d1a782465c84. audit() now accepts tag as an explicit argument; main() passes args.tag; a report_tag_line() helper and regression self-test raise the self-test count to 11. The source also fixes the read-failure row-accounting key to SOURCE_QWORD_MAPPING_OR_READ_FAILED.
+- Runner: archive/source/tools/core_sdk_explorer/map_sparse_layout_tail_validation_cp55_runner.py; commit aeffabcb4d41a18b0a09298ca7a48fc7f5fb978c; blob 29ce8bcfa48579355a3f5d34c02622833428f204. It pins the corrected source commit/blob and runs the self-test count dynamically.
+- Guide: archive/docs/SILVER_PALACE_SDK_MAP_SPARSE_LAYOUT_TAIL_CP55.md; commit 511c61060f75c5d56c73b17417af329a8c2f6076; blob c355c92912c409d4533a97c35a34ec435ca5df74.
+
+Corrected runner command:
+    curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/aeffabcb4d41a18b0a09298ca7a48fc7f5fb978c/archive/source/tools/core_sdk_explorer/map_sparse_layout_tail_validation_cp55_runner.py -o /tmp/sp_cp55_runner.py && python3 /tmp/sp_cp55_runner.py
+
+State: the corrected source and runner are committed and individually read back. Their new py_compile, 11 self-tests and report generation have not yet been executed on the user's Mac. CP55's qword reads are completed, but the report/formula evidence must be regenerated to recover outcomes. Roadmap item 2 remains OPEN; FPropertyLayoutValidated=NO; UFunction/item 3 is blocked.
