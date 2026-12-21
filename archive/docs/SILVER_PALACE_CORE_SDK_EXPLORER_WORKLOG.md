@@ -6281,3 +6281,30 @@ The user executed the initial CP56 runner with run tag 20261221_185623_62850. Pr
     curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d131ff337e445b8dc70bc3ab66c41c48f1ba2b48/archive/source/tools/core_sdk_explorer/propertycollector_struct_alignment_validation_cp56_runner.py -o /tmp/sp_cp56_runner.py && python3 /tmp/sp_cp56_runner.py
 
 Current state: CP56 CORRECTED_PREPARED_NOT_RUN. Run tag above is a failed SQL-query attempt only. FPropertyLayoutValidated=NO; roadmap item 2 remains OPEN; UFunction/item 3 is blocked. On the next actual successful audit, verify all 12 target identities, all 15 StructProperty references, child extents, every +0x5C alignment formula and the 30-field PropertyCollector fingerprint. Do not claim the PropertyCollector/200→208 explanations as fully validated until that run passes.
+
+
+## CP56 corrected run succeeded — PropertyCollector and UStruct alignment reconciled (2026-12-21)
+
+The user executed the corrected immutable CP56 runner on macOS with run tag `20261221_190237_65056`. This supersedes the earlier `CORRECTED_PREPARED_NOT_RUN` state and the first SQL-query failure as the current status; the original failed attempt remains preserved above as historical evidence.
+
+### Actual execution
+
+- Corrected runner downloaded the immutable source at commit `305923dedb06595a17e7c7a01108b66d3b82da84`, blob `d9ec3bf7a172035ef20d4f4ba0eb66d419516398`, 24,887 bytes; source SHA-256 `18bb57cec01ebd30618a6417e245ef4bdbe6d0a725aff281c74dbf852bfba7eb`.
+- CP49 report input verified: 43,842 bytes, SHA-256 `f74e8fe9bf43996d15a5a8cb6ea4ab5cd59f4a0bd23ea53350a739bbb7ac875d`, Git blob `b00693a4be9a24108840cd35285c2d5d5df3313e`.
+- Existing CP37 DB verified: 998,715,392 bytes, SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`.
+- `py_compile=PASS`; all 13 self-tests passed.
+- Offline audit exited 0 with `CP56_CONSISTENCY_STATUS=PASS` and `CP56_STATUS=PROPERTYCOLLECTOR_AND_STRUCT_ALIGNMENT_RECONCILED`.
+- 12/12 unique Struct targets passed the alignment formula; all 15 StructProperty references reconciled; 12/12 child extents matched PropertiesSize.
+- PropertyCollector identity was reconciled with 30 linked fields and `PROPERTYCOLLECTOR_ALIGNMENT=1`; `CP56_FAILURE_ROWS=0`.
+- Explicit safety/scope markers: `CORE_READS=0`, `LIVE_PROCESS_ACCESS=NO`, `IDA_ACCESS=NO`, `GAME_MEMORY_WRITES=NO`.
+- Report: `archive/reports/probes/SilverPalace_PropertyCollector_Struct_Alignment_CP56_20261221_190237_65056.txt`; 17,553 bytes; SHA-256 `e0076f0fa3cacf6785e39ff5301b918401c2ee582fce3a63af03c3a2de8df33f`; blob `23bfae08d828a61f6df2e668bf6dc6627340a653`; readback verified.
+- Terminal log: `archive/reports/probes/SilverPalace_PropertyCollector_Struct_Alignment_CP56_Terminal_20261221_190237_65056.txt`; 4,578 bytes; SHA-256 `8bb2a9c3c6a91d505c9f3a32bfe1a51c6c5df5353bfb5f2758eedaf6465cbfc1`; blob `ceb00ef78d89e009b3bda10a82a8266a07df933c`; readback verified.
+- Finalization receipt: `archive/reports/probes/SilverPalace_PropertyCollector_Struct_Alignment_CP56_Finalization_20261221_190237_65056.txt`; 1,238 bytes; SHA-256 `ed01b7917ea954a7bd223a5a78bae9ef1d371d1aaaf1e7f1590558f047975821`; blob `639b9e81a76cd34895bf321d0f90f9fe5001968e`; readback verified.
+- User-supplied output archived separately as normalized transcription (absolute local paths/account name redacted): `archive/reports/probes/SilverPalace_PropertyCollector_Struct_Alignment_CP56_Chat_Receipt_20261221_190237_65056.txt`.
+- Runner reported `GITHUB_ARCHIVE_STATUS=SUCCESS`; final root `archive/` + `j.txt`; j.txt blob unchanged at `764560bad2fc698e137162ce0f6295f567d1f178`; recursive tree 503 entries, `truncated=false`.
+
+### Interpretation and remaining gate
+
+CP56 closes the two exceptions it was designed to test: (1) the 30 PropertyCollector FFields are now reconciled against the 1-byte alignment candidate and the captured registry shape; (2) all 12 target Struct layouts, including the 200-byte Sewage target referenced with ElementSize 208, pass the alignment formula and child-extent checks.
+
+This does **not** close roadmap item 2. `FPropertyLayoutValidated=NO` remains in force until the generic FProperty scalar/flag slots (+0x34/+0x38/+0x40/+0x44) and the remaining subclass payload matrix are verified. No IDA work or UFunction/item 3 is authorized. Next probe should continue item 2 with the generic FProperty slots and remaining subclass payloads, using only existing offline evidence and updating this worklog after the result.
