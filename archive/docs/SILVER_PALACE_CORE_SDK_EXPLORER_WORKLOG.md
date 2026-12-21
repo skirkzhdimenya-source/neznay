@@ -4292,3 +4292,88 @@ The user wrapper reported `PROBE_EXIT_STATUS=0`, `GITHUB_ARCHIVE_STATUS=SUCCESS`
 CP38 fills the missing container-child FField identity layer for all 10,784 CP37 nested relations. The child records include decoded field names/classes, their exact parent Owner relationship, raw FField headers, extension bytes and candidate pointer slots. The histogram shows a large set of StructProperty and ObjectProperty children, making this a real addition to the SDK model rather than merely a reference counter.
 
 No nested-child pointers were found inside the just-materialized fields, so do not spend a cycle on recursive container expansion. The next high-value step returns to the main roadmap: **UFunction parameter model** — parameter FFields/types, CPF/property parameter flags (still unnamed until verified), return/out/parm direction, parameter block size, FunctionFlags and native/exec-thunk/Blueprint VM `Func` classification. The FProperty common layout remains explicitly unvalidated.
+
+
+## CP39 prepared — targeted UFunction header / parameter candidate survey (2026-12-21)
+
+### Project direction
+
+CP38 completed the nested container-child FField identity layer. Its output contained no further nested-child pointers, so recursive nested-field expansion is not warranted. The next primary SDK gap is now UFunction metadata: parameter FField/type records, return/out/parm direction, parameter block size, FunctionFlags and native `Func` classification.
+
+The evidence already available is strong enough to avoid another general reflection scan:
+- CP32 has 23,141 UFUNCTION type records and their canonical ChildProperties chain references.
+- CP32 exports 132,274 canonical ChildProperties FFields, including 53,057 whose canonical Owner category is UFUNCTION (CP29 confirmed the owner-category counts).
+- CP32 type rows preserve the first 0x60 bytes of every type object as raw hex, a neutral raw qword candidate at +0x28, and the SuperStruct / ChildProperties references.
+- CP32's shared Function/LuaFunction alias map has 53 aliases; those LuaFunction rows share the canonical Function's field chain and must not double-count direct parameter fields.
+- CP12's prior UFunction +0x28 Next evidence was 20,213 SAME_OUTER links and 11 DIFFERENT_OUTER anomalies. The 11 anomalies are known LuaOverridesClass cases; they are not presumed to be malformed.
+
+### CP39 implementation
+
+Added source:
+- `archive/source/tools/core_sdk_explorer/reflection_catalog_ufunction_header_parameter_survey_cp39.py`
+- final implementation commit: `f89e52d73d38e83555fc1470360f708fa6dc2bb4`
+- final Git blob: `b7faf9b41a19f81a87d4f1b3de2a301f50b929c3`
+- 54,250 UTF-8 bytes.
+
+Guide:
+- `archive/docs/SILVER_PALACE_SDK_UFUNCTION_PARAMETER_SURVEY_CP39.md`
+- Git blob: `951ea8089a793a347c21d5279961050df9067042`.
+
+CP39 imports only the previously validated CP15/CP14 read-only core helpers, pinned to immutable dependency revision `042a1095a7868a31bf49ca9e11f3f27646203dfc`:
+- `core_address_space_probe.py`: `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`
+- `guobjectarray_discovery_probe.py`: `4bb17b8beb7ac35745a1a78aff1e6d4628077838`
+- `uobject_reflection_relationship_validation_probe.py`: `8aa08cdcd167ac89b8ffc23cc0d5203cf2a1db9f`
+- `ustruct_childproperties_validation_probe.py`: `2baaf1dc62175827f23c89dff91f288f6d42b409`
+- `ffield_full_chain_validation_probe.py`: `a7d8212da067a503290b2f38f96cb7b2656da1ae`.
+
+Pinned source datasets:
+- CP32: 15,191,073 bytes, SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`.
+- UObject registry: 61,276,873 bytes, SHA-256 `ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672`.
+- Existing `~/sp.multikey.core`: expected size 11,733,532,672 bytes.
+
+### Survey design
+
+CP39 reads a bounded 0xE0-byte window at each existing CP32 UFunction address. The 0xE0 length is a raw read window, **not** a claim about the full object allocation size. It rechecks the first 0x60 bytes byte-for-byte against CP32, then cross-checks:
+- +0x28 against CP32's neutral raw qword candidate (the prior UField::Next candidate);
+- +0x40 against the CP32 SuperStruct reference;
+- +0x50 against the validated ChildProperties chain head.
+
+It resolves the 53 Function/LuaFunction aliases through the CP32 alias map and counts only canonical direct FFields as the parameter-child candidate set. It requires the canonical UFunction child-field population to remain 53,057. The earlier CP12 +0x28 relationship counts (20,213 SAME_OUTER / 11 DIFFERENT_OUTER) are now an explicit reconciliation gate.
+
+The survey then reports:
+- aligned raw U8/U16/U32/U64 candidate distributions from +0x60 to +0xDF;
+- qword slot classifications against the embedded main image's executable and non-executable ranges, UObjects, reflected types, canonical FFields and other core file-backed addresses;
+- candidate field flag-bit populations derived from raw FField +0x38 qwords;
+- correlations between raw header bytes and candidate field counts / candidate flag-bit counts;
+- correlations between raw header U16 words and candidate field-end extents and single-flagged-child offsets.
+
+These are correlation/ranking statistics only. No UFunction member offsets, CPF bit names or FProperty field semantics are promoted. A qword into executable main-image space is not alone proof of a UFunction `Func` member or its dispatch role.
+
+### Expected output
+
+CP39 creates a separate JSONL gzip sidecar:
+- 1 `sdk_ufunction_header_survey_manifest`;
+- 23,141 `sdk_ufunction_header_candidate` records (canonical Functions and alias rows, with canonical mapping explicit);
+- 53,057 `sdk_ufunction_child_field_candidate` records (canonical fields only).
+
+Expected total: 76,199 rows. The sidecar includes raw UFunction windows, raw qword target classifications and canonical parameter-child field candidate values. The gzip is reopened and record counts verified before the report is accepted.
+
+### Acceptance and safety status
+
+**PREPARED_NOT_RUN.** The source and guide were read back from main with the recorded Git blobs. Mac-side download/blob checks, dependency/source `py_compile`, the 17 self-tests, targeted read-only core reads, output JSONL readback and automatic artifact archival are not yet run. No runtime completion is claimed.
+
+Safety policy for the run: use only existing `~/sp.multikey.core` by read-only mmap and the pinned CP32 / registry inputs; do not capture another core, attach to the game, read live memory, write game memory or mutate IDA. CP32 and the prior SDK source datasets remain unchanged.
+
+CP39 intentionally reports:
+- `UFunctionMemberNamesPromoted=NO`
+- `CPFBitNamesPromoted=NO`
+- `FunctionFlagsValidated=NO`
+- `ParmsSizeValidated=NO`
+- `NumParmsValidated=NO`
+- `ReturnValueOffsetValidated=NO`
+- `NativeFuncClassificationValidated=NO`
+- `FPropertyLayoutValidated=NO`.
+
+### Next step after the user run
+
+Use the actual CP39 correlations to select a small number of UFunction header offsets and property flag bits that have broad independent support. Then validate with representative functions with no params, ordinary params, out params and return fields, and use native-use/registration evidence where needed. Only then create a semantic follow-up that names parameter direction, return offset, parameter size and execution dispatch. IDA naming, if warranted, must be incremental and separately verified.
