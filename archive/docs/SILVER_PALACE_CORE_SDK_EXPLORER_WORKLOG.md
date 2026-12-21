@@ -4029,3 +4029,84 @@ During source review, the initial SQL manifest placeholder count and zero-pointe
 ### Next step after CP37 acceptance
 
 If CP37 passes all fixed population, owner-lineage, cycle and database-integrity gates, use only its nested-child addresses to materialize the missing nested FField identities from the existing core. This must be a targeted dereference of the known Array/Map/Set/Optional addresses, not another broad core scan. Then continue the main sequence with UFunction parameter/type/return/out flags, parameter size and Func classification. Keep `FPropertyLayoutValidated=NO` until the scalar and subclass payload layouts are independently closed.
+
+
+## CP37 user run — property-reference model and SQLite build completed (2026-12-21 09:33)
+
+### Execution identity and gates
+
+The user ran the immutable source `reflection_catalog_property_reference_enrichment_cp37.py` from commit `c4870e8ef61f80bb8fd6ffca032c505da0b7da5e`, expected blob `63ec76cdfaa338de16e5204176ddb3995af0d41f`. The user-side source Git blob matched exactly. CP32 input matched 15,191,073 bytes and SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`. macOS `py_compile` passed; all 11 CP37 self-tests passed. Build exit 0; `AUDIT_STATUS=COMPLETE`; database check exit 0.
+
+### New typed reference layer
+
+From the existing CP32 SDK data only:
+- 40,639 type rows indexed;
+- 132,274 FField rows indexed;
+- 32,726 canonical chains indexed;
+- 234,149 normalized `sdk_property_ref` rows produced.
+
+Relation counts:
+- `PROPERTY_LINK_CANDIDATE`: 163,847.
+- `REGISTRY_TYPE_REFERENCE`: 59,518.
+- `NESTED_FFIELD_CHILD`: 10,784.
+
+Target export status:
+- 163,847 targets resolve to canonical exported SDK FFields.
+- 53,046 registry targets are also in the exported Reflection type set.
+- 6,472 registry targets remain valid UObject registry stubs outside the selected Reflection type set.
+- 10,784 nested FField child addresses are CP19-validated but their names/classes remain explicitly null because CP32 does not export their full identities.
+
+Four link populations and graph gates:
+- +0x48: 104,863 non-null / 27,411 null; cycles 0.
+- +0x50: 23,554 non-null / 108,720 null; cycles 0.
+- +0x58: 10,368 non-null / 121,906 null; cycles 0.
+- +0x60: 25,062 non-null / 107,212 null; cycles 0.
+- Owner lineage validation PASS; registry target class validation PASS; all population gates match CP19.
+
+### SQLite navigator
+
+Local database:
+`/Users/denisrazuvaev/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite`
+- 998,715,392 bytes.
+- SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`.
+- SQLite integrity `ok`.
+- Counts: 40,639 types / 132,274 fields / 234,149 property references.
+- Query plan confirms the source-field lookup uses `idx_property_ref_source`.
+- This derived DB remains local and reproducible; it is not uploaded to the repository.
+
+### Archived report and terminal log
+
+The report was archived and its fetched Git blob matches:
+- `archive/reports/probes/SilverPalace_SDK_Property_Reference_Enrichment_CP37_20261221_093301.txt`
+- blob `6d640b2d9a3d4a4633b98c8fc6b6beb7c7e4dbd5`, 2,950 bytes.
+
+The terminal log was archived and its fetched Git blob matches:
+- `archive/reports/probes/SilverPalace_SDK_Property_Reference_Enrichment_CP37_Terminal_20261221_093301.txt`
+- blob `8f8266be9ec17dae9aaec56be50fbfc404e3dd24`, 6,645 bytes.
+
+User-pasted run is preserved as a normalized Chat Receipt, not claimed byte-identical to local files:
+- `archive/reports/probes/SilverPalace_SDK_Property_Reference_Enrichment_CP37_Chat_Receipt_20261221_093301.txt`
+- commit `c4488981e280d652440c091589836a4d2f1cf4c0`.
+
+### Binary sidecar: repository entry exists; byte readback still pending
+
+Expected sidecar:
+- Local path: `/tmp/SilverPalace_SDK_Property_References_CP37_20261221_093301.jsonl.gz`
+- 6,157,162 bytes.
+- SHA-256 `9b078f0c0a47219d079cbbeb06cfbbb248d43e216acbae96e6b964adad2bd673`.
+
+The initial Terminal wrapper printed `transform: short source buffer` while attempting `gh api -H "Accept: application/vnd.github.raw+json"` retrieval. Its final status was `REFERENCE_DATASET_READBACK=FAILED` / `GITHUB_ARCHIVE_STATUS=FAILED_OR_PARTIAL`.
+
+A separate Git tree lookup immediately afterward confirmed that the sidecar **does exist** at:
+`archive/data/SilverPalace_SDK_Property_References_CP37_20261221_093301.jsonl.gz`
+with size 6,157,162 bytes and Git blob `e7e17c7bd1305088c8163a5c2f32d2f52035aed8`. Thus the upload appears to have succeeded; the failure is on the raw/text retrieval path. The exact local-vs-remote byte comparison is not yet claimed. The next check must use Git Blobs API's Base64 `content`, decode it on macOS, and compare the decoded bytes and Git blob SHA to the local gzip. Do not rerun CP37 or upload a duplicate unless that comparison shows a mismatch or the tree entry is absent.
+
+### Safety and repository state
+
+`CORE_READ=NO`, `NEW_CORE_CAPTURE=NO`, `PROCESS_ATTACHED=NO`, `LIVE_MEMORY_READ=NO`, `GAME_MEMORY_WRITTEN=NO`, `IDA_READ=NO`, `IDA_CHANGED=NO`, `CP32_SOURCE_MODIFIED=NO`. `FPropertyLayoutValidated=NO` remains.
+
+At the user's initial final check: main `a9f5988633af4e05cbcece5431995b648f87b9d7`; root exactly `archive/` and `j.txt`; `j.txt` blob unchanged at `373cef88ca2876c342b2a778cafdeff4b2d68986`; recursive tree 380 entries, `truncated=false`.
+
+### Next step after binary readback
+
+Once the gzip byte comparison passes, mark CP37 archive complete. Then build the next SDK stage by materializing only the CP19-validated nested FField addresses to fill their missing name/class/type identities; do not repeat broad core scans. After that, progress to UFunction parameter/type/return/out flags, parameter size and `Func` classification.
