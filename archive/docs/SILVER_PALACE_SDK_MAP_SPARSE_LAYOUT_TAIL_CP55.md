@@ -1,6 +1,6 @@
 # Silver Palace MapProperty sparse-layout tail validation — CP55
 
-Status: **PREPARED_NOT_RUN**. This is a finite direct read under roadmap item 2 (FField/FProperty). It uses the existing core read-only and exactly 1,690 already-known MapProperty source addresses. It is not a general scan.
+Status: **CORRECTED_RUNNER_PREPARED — RETRY_PENDING**. The first invocation completed its 1,690 finite qword reads, but failed while assembling the report because of an audit tag-scope bug. The corrected immutable runner is committed below; it has not yet been executed. It uses the existing core read-only and exactly 1,690 already-known MapProperty source addresses. It is not a general scan.
 
 ## Purpose
 
@@ -63,18 +63,44 @@ Epic API references:
 
 ## Immutable source and runner
 
-- CP55 audit source commit: `c1c1af8f5841e416e6957342ef2abdb699bf43fe`
-- CP55 audit source Git blob: `a759212973ce1d3319d321fe59798f5c382a82ce`
-- Runner commit: `5569492add9fab014d844f137b22ad995ba9b06f`
-- Runner Git blob: `d6e0f527b50065e2379fa84a837cfb80dc3be2d4`
+- Corrected CP55 audit source commit: `1c9f4b18fd8e45cc3928fbdcb2376419e4df77ea`
+- Corrected CP55 audit source Git blob: `2f9ae427fa92efdada17b89afa20d1a782465c84`
+- Corrected runner commit: `aeffabcb4d41a18b0a09298ca7a48fc7f5fb978c`
+- Corrected runner Git blob: `29ce8bcfa48579355a3f5d34c02622833428f204`
 - Core reader helper commit/blob: `042a1095a7868a31bf49ca9e11f3f27646203dfc` / `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`
 
-The runner fetches all three immutable inputs (audit source, helper and CP54 report), checks exact Git blob IDs and the CP54 report SHA-256/byte size, compiles both Python modules, runs 10 self-tests, executes the finite core read, then automatically archives report, terminal log and finalization receipt under `archive/reports/probes/` with byte-for-byte GitHub readback verification. It also checks root layout, unchanged j.txt and non-truncated recursive tree.
+The runner fetches all three immutable inputs (audit source, helper and CP54 report), checks exact Git blob IDs and the CP54 report SHA-256/byte size, compiles both Python modules, runs 11 self-tests, executes the finite core read, then automatically archives report, terminal log and finalization receipt under `archive/reports/probes/` with byte-for-byte GitHub readback verification. It also checks root layout, unchanged j.txt and non-truncated recursive tree.
 
 ## Run
 
 Use this immutable command in macOS Terminal:
 
-    curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/5569492add9fab014d844f137b22ad995ba9b06f/archive/source/tools/core_sdk_explorer/map_sparse_layout_tail_validation_cp55_runner.py -o /tmp/sp_cp55_runner.py && python3 /tmp/sp_cp55_runner.py
+    curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/aeffabcb4d41a18b0a09298ca7a48fc7f5fb978c/archive/source/tools/core_sdk_explorer/map_sparse_layout_tail_validation_cp55_runner.py -o /tmp/sp_cp55_runner.py && python3 /tmp/sp_cp55_runner.py
 
-**Prepared only.** No CP55 core read has been performed yet. `FPropertyLayoutValidated=NO`; item 2 remains open; UFunction/item 3 is blocked.
+**Corrected runner is prepared, not yet rerun.** The first run's audit reached report assembly only after all 1,690 qword reads had produced valid records and after the 13,520-byte request-count gate passed. Thus the finite reads succeeded, but the formula pass counts were lost when `NameError: args is not defined` interrupted report construction. The corrected source passes the tag explicitly into `audit()`, adds a regression self-test for the report tag, and fixes the read-failure status key. The new runner is pinned to the corrected source. Its 11 self-tests and audit still require the user's next run. `FPropertyLayoutValidated=NO`; item 2 remains open; UFunction/item 3 is blocked.
+
+
+## First invocation and correction — 2026-12-21
+
+User run tag: 20261221_182856_52646. The previous runner downloaded and verified the old source, compiled both modules, and passed 10/10 old self-tests. The audit then raised NameError: name 'args' is not defined at report construction because audit() referenced the argparse namespace instead of receiving the tag as an argument.
+
+This exception occurred after the bounded read loop. Control-flow evidence: the audit reached the report header only after it completed 1,690 source iterations, passed the exact space.read_requests == 1690 gate, passed the 13,520-byte requested-read gate, and passed the row-accounting assertion. Each row is appended to the validated-record list only after an OK 8-byte read. Therefore the first invocation completed 1,690/1,690 successful qword reads. The five formula results were calculated in memory but were not written to the report; their pass counts remain unknown and must be regenerated.
+
+Archived first-run evidence:
+- User output normalized transcription: archive/reports/probes/SilverPalace_Map_Sparse_Layout_CP55_Failed_Run_Chat_Receipt_20261221_182856_52646.txt.
+- Runner diagnostic report (335 bytes; SHA-256 0d2d8c0315acce97859f3304549ca8206627688312763e1f3db1fd72df2b1048; blob 17a9798052b6afa34068e2a0d51e454c0c8ce76e): archive/reports/probes/SilverPalace_Map_Sparse_Layout_CP55_20261221_182856_52646.txt.
+- Terminal log (5,446 bytes; SHA-256 8592bb0885f326841c81f50745057d81e1b5400b61920210336a0de5f91b7c44; blob f2bcfe6319a63694e5bedca6cc83722f1bc2e5ef): archive/reports/probes/SilverPalace_Map_Sparse_Layout_CP55_Terminal_20261221_182856_52646.txt.
+- Finalization receipt (1,278 bytes; SHA-256 05d9ae2622a20b4bb9021ebac09529be9aa5811d069f8f0cb402fc56a3f41a89; blob 1a6ce9dd0152b8ee0aeb68c79cf39e94e6484a1c): archive/reports/probes/SilverPalace_Map_Sparse_Layout_CP55_Finalization_20261221_182856_52646.txt.
+
+Correction details:
+- audit(report_path, output_path, tag) now receives args.tag explicitly from main().
+- The report tag formatter is covered by a new 11th self-test.
+- The read-failure row-accounting check now recognizes SOURCE_QWORD_MAPPING_OR_READ_FAILED.
+- Corrected source commit/blob: 1c9f4b18fd8e45cc3928fbdcb2376419e4df77ea / 2f9ae427fa92efdada17b89afa20d1a782465c84.
+- Corrected runner commit/blob: aeffabcb4d41a18b0a09298ca7a48fc7f5fb978c / 29ce8bcfa48579355a3f5d34c02622833428f204.
+
+Retry command:
+
+    curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/aeffabcb4d41a18b0a09298ca7a48fc7f5fb978c/archive/source/tools/core_sdk_explorer/map_sparse_layout_tail_validation_cp55_runner.py -o /tmp/sp_cp55_runner.py && python3 /tmp/sp_cp55_runner.py
+
+This corrected runner is committed and read back, but its compile, 11 self-tests and second report generation have not yet been run. FPropertyLayoutValidated=NO; item 2 remains open; UFunction/item 3 remains blocked.
