@@ -1,6 +1,6 @@
 # Silver Palace PropertyCollector / UStruct alignment audit — CP56
 
-Status: **PREPARED_NOT_RUN**. This is a finite offline audit under roadmap item 2 (FField/FProperty). It performs no core reads and uses only the existing CP37 SQLite index plus the immutable CP49 report.
+Status: **CORRECTED_PREPARED_NOT_RUN**. This is a finite offline audit under roadmap item 2 (FField/FProperty). It performs no core reads and uses only the existing CP37 SQLite index plus the immutable CP49 report.
 
 ## Purpose
 
