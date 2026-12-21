@@ -3975,3 +3975,57 @@ Review whether the incoming xrefs establish that `0x1013A3910` is stored in a UC
 ### Next step
 
 Prepare CP37 as a targeted static IDA comparison of the two exact target tables (`0x10B637D08..0x10B637DA0` and `0x10B6469B0..0x10B646A48`) against nearby FProperty/FObjectPropertyBase method-pointer tables, with function-body/caller/callee inspection for the immediate neighboring entries. The objective is to identify a concrete owning class and receiver convention, or explicitly conclude the tables are not demonstrably FProperty-derived. Do not change IDA names or comments unless the evidence establishes semantics. Keep `FPropertyLayoutValidated=NO`.
+
+
+## Стратегическая коррекция после CP36 — CP37 возвращён к расширению SDK (2026-12-21)
+
+### Почему CP37 IDA table comparison отложен
+
+В предыдущей записи CP36 ближайшим действием был предложен статический IDA diff двух method-pointer окон вокруг `0x1013A3910`. После сверки всей последовательности CP17–CP36 с реальной структурой CP32/CP34 это признано низкоприоритетным для основной цели: оно могло бы прояснить один receiver, но не расширяло бы Reflection SDK.
+
+Эта рекомендация **отложена, не удалена из истории**. Возвращаться к ней следует только если конкретный unresolved вопрос блокирует восстановление поля/ссылки, нужной SDK-модели. Следующее действие должно увеличивать покрытие данных SDK.
+
+### CP37 — offline property-reference enrichment подготовлен
+
+**Цель:** использовать уже экспортированные CP32 `source_metadata`, CP19–CP22 validation results и построенную SuperStruct graph, чтобы сформировать отдельный нормализованный слой property-reference edges. Не повторять чтение core и не модифицировать исходный CP32 gzip.
+
+- Source: `archive/source/tools/core_sdk_explorer/reflection_catalog_property_reference_enrichment_cp37.py`.
+- Immutable source commit: `c4870e8ef61f80bb8fd6ffca032c505da0b7da5e`.
+- Current Git blob: `63ec76cdfaa338de16e5204176ddb3995af0d41f`; 49,857 UTF-8 bytes.
+- Source path was fetched back from current `main`; returned blob matches the recorded source blob.
+- Documentation: `archive/docs/SILVER_PALACE_SDK_PROPERTY_REFERENCES_CP37.md`; blob `f9be1f330aed1a4f788cdb00af73746238d865aa`.
+- Exact source input is the CP32 gzip, 15,191,073 bytes, SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`; expected record counts: 40,639 types, 32,726 chains, 53 aliases, 132,274 fields, 205,693 total.
+- The script refuses different input bytes/hash/counts and preserves CP32 unchanged.
+
+### What the CP37 reference layer represents
+
+1. **Property-link candidates** at +0x48/+0x50/+0x58/+0x60. For every non-null pointer it cross-checks the target against CP32 `sdk_field` identity/name/class/Owner, checks that the target Owner is the source Owner or a SuperStruct ancestor, and checks each per-slot graph for cycles. It retains the neutral name `PROPERTY_LINK_CANDIDATE`; it does not invent standard Unreal PropertyLink member names.
+
+   CP19 population expectations (non-null/null): +0x48 104,863/27,411; +0x50 23,554/108,720; +0x58 10,368/121,906; +0x60 25,062/107,212.
+
+2. **Registry type references** from the CP19 class-specific slots, including InterfaceProperty. Individual target UObject stubs and target object classes must match the CP32 metadata and CP19's full class/slot audit. Targets outside the selected 40,639 reflected-type export remain explicit registry-stub-only references rather than being dropped.
+
+3. **Nested FField children** for Array/Map/Set/Optional. CP19 validated the complete class/slot populations as valid external FFields with Owner tag 0 pointing to the parent FField. CP32 stores the addresses but not the complete nested FField identity. CP37 therefore records the target address and CP19 validation provenance while deliberately leaving target name/class null and marking the target as not exported in CP32. This is a known SDK coverage gap, not a missing or invalid target.
+
+4. **Scalar candidates** are available as named candidate columns in the local database: FField +0x30, +0x38, +0x44, and owner +0x58. They remain candidates, +0x38 bits remain uninterpreted, and no CPF bit names or generic Unreal member names are promoted.
+
+### CP37 outputs and local interface
+
+The script creates:
+- a separate compressed JSONL sidecar with its own manifest and `sdk_property_ref` rows;
+- a local SQLite database containing `sdk_type`, `sdk_field`, and indexed `sdk_property_ref` tables;
+- a text audit report with counts, source hashes, SQLite integrity and read-only invariants.
+
+The interactive shell is read-only and supports `refs`, `incoming`, `owner-refs`, `field`, `stats`, `help`, and `quit`.
+
+The reference sidecar is a derived dataset and must be preserved under `archive/data/` after a successful user run; report and terminal log belong under `archive/reports/probes/`. The SQLite database remains local/reproducible, like CP34.
+
+### Source review corrections and execution status
+
+During source review, the initial SQL manifest placeholder count and zero-pointer handling were found and corrected before asking the user to run it. A further correction made the Owner reference column generic so nested FField Owner tag-0 references are not mislabeled as UObject/type owners. Self-tests explicitly cover the `0x0` pointer sentinel.
+
+**Status: PREPARED_NOT_RUN.** The current source readback/blob is verified, but no claim is made that Python compilation, the 11 self-tests, the CP37 build, or database checks have run on the user's Mac. The actual runtime must be accepted only from the user's resulting report and terminal output.
+
+### Next step after CP37 acceptance
+
+If CP37 passes all fixed population, owner-lineage, cycle and database-integrity gates, use only its nested-child addresses to materialize the missing nested FField identities from the existing core. This must be a targeted dereference of the known Array/Map/Set/Optional addresses, not another broad core scan. Then continue the main sequence with UFunction parameter/type/return/out flags, parameter size and Func classification. Keep `FPropertyLayoutValidated=NO` until the scalar and subclass payload layouts are independently closed.
