@@ -1,0 +1,117 @@
+# Silver Palace PropertyCollector / UStruct alignment audit — CP56
+
+Status: **PREPARED_NOT_RUN**. This is a finite offline audit under roadmap item 2 (FField/FProperty). It performs no core reads and uses only the existing CP37 SQLite index plus the immutable CP49 report.
+
+## Purpose
+
+Two unresolved cases may share a layout explanation:
+
+1. `/Script/UnLua/PropertyCollector` has `PropertiesSize=1`, but CP48/CP53 found 30 linked child FFields and a maximum candidate field end of 96. This appears inconsistent only if those child FFields are interpreted as real storage members.
+2. `ST_WaterfallSettings_Material_Sewage` has `PropertiesSize=200`, while its sole referencing StructProperty has `ElementSize=208`. CP49 found that the target's 20 child fields are complete and end exactly at 200.
+
+Unreal documents `PropertiesSize` as the total property size where the allocated structure may be larger due to alignment. `UStruct` exposes both `MinAlignment` and `PropertiesSize`; `GetStructureSize` is the actual allocated size. Epic's UE-36849 describes the implementation formula as `Align(PropertiesSize, MinAlignment)`:
+- UStruct::GetPropertiesSize: https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UObject/UStruct/GetPropertiesSize?application_version=5.5
+- UStruct API fields/functions: https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UObject/UStruct?application_version=5.5
+- UE-36849 formula description: https://issues.unrealengine.com/issue/UE-36849
+
+CP56 tests whether the raw owner dword at +0x5C behaves as `MinAlignment` for all 12 unique targets and all 15 StructProperty references from CP49.
+
+## Immutable inputs
+
+### CP49 target extent report
+
+- Path: `archive/reports/probes/SilverPalace_FField_Bool_Mask_Struct_Extent_CP49_20261221_150744_79229.txt`
+- Commit: `4cd207af52b75a78305de059a0d85e38f4444245`
+- Git blob: `b00693a4be9a24108840cd35285c2d5d5df3313e`
+- Bytes: 43,842
+- SHA-256: `f74e8fe9bf43996d15a5a8cb6ea4ab5cd59f4a0bd23ea53350a739bbb7ac875d`
+- Contains 12 unique target summaries covering 15 StructProperty references.
+
+### Existing CP37 SQLite index
+
+- Local path: `~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite`
+- Bytes: 998,715,392
+- SHA-256: `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`
+- Expected tables: 40,639 `sdk_type`, 132,274 `sdk_field`, 234,149 `sdk_property_ref`.
+- Opened using SQLite `mode=ro` and `PRAGMA query_only=ON`; the database is never modified or uploaded.
+
+## Target set inherited from CP49
+
+| Target type | PropertiesSize | Referring StructProperty ElementSize | References |
+|---|---:|---:|---:|
+| St_BuildinglightParameters_PointLight | 113 | 120 | 2 |
+| St_BuildinglightParameters_SpotLight | 121 | 128 | 3 |
+| St_BuildinglightParameters_RectLight | 113 | 120 | 1 |
+| ST_WaterfallSettings_StaticMeshBake | 25 | 32 | 1 |
+| ST_WaterfallSettings_Material_Sewage | 200 | 208 | 1 |
+| AnimBlueprintGeneratedMutableData (target 1) | 44 | 48 | 1 |
+| AnimBlueprintGeneratedMutableData (target 2) | 395 | 400 | 1 |
+| AnimBlueprintGeneratedMutableData (target 3) | 171 | 176 | 1 |
+| AnimBlueprintGeneratedMutableData (target 4) | 33 | 40 | 1 |
+| AnimBlueprintGeneratedMutableData (target 5) | 25 | 32 | 1 |
+| AnimBlueprintGeneratedMutableData (target 6) | 50 | 56 | 1 |
+| AnimBlueprintGeneratedMutableData (target 7) | 172 | 176 | 1 |
+| **Total** | **12 unique targets** |  | **15 references** |
+
+The target labels are disambiguated by exact target addresses in the report. The table records the observed CP49 sizes only; it does not pre-assign +0x5C semantics.
+
+## Exact validation
+
+For each of the 12 target types, CP56:
+
+1. Fetches the exact CP37 `sdk_type` row by address and compares name, object class, source category, SuperStruct and PropertiesSize to CP49.
+2. Reads the raw `owner_dword_0x58_candidate` and `owner_dword_0x5C_candidate` from the saved source metadata (also cross-checking the raw header dword when present).
+3. Treats +0x5C only as a **MinAlignment candidate** and tests that it is a positive power of two.
+4. Re-enumerates the exact StructProperty +0x70 registry references from CP37, comparing the source count and ElementSize histogram to CP49.
+5. Tests every referencing property against `ElementSize == Align(PropertiesSize, +0x5C candidate)`.
+6. Recomputes child-field count, missing offset/size count and maximum child end from CP37; requires the maximum end to equal PropertiesSize for all 12 targets.
+
+The expected positive outcome for the Sewage target is `PropertiesSize=200`, +0x5C candidate `16`, and `Align(200,16)=208`. This remains a hypothesis until the user's run returns the recorded dword and row-level formula result.
+
+## PropertyCollector investigation
+
+CP56 independently checks the exact CP37 type row at `0x79136B9D0`:
+
+- `/Script/UnLua/PropertyCollector`, object class ScriptStruct, source category USCRIPTSTRUCT, no SuperStruct.
+- +0x58 / PropertiesSize candidate = 1.
+- +0x5C candidate = 1.
+- Exactly 30 child FFields; all names None and all Offset_Internal candidates zero.
+- Exact class distribution: StructProperty 23, EnumProperty 2, ObjectProperty 2, BoolProperty 1, IntProperty 1, StrProperty 1.
+- Exact typed reference distribution: +0x70 = 25, +0x78 = 2.
+
+### Upstream UnLua source fingerprint
+
+A public immutable Tencent/UnLua source revision contains this definition:
+
+`USTRUCT(noexport) struct FPropertyCollector { };`
+
+Its PropertyRegistry:
+- locates `PropertyCollector` as a UScriptStruct;
+- constructs cached synthetic Bool/Int/Float/String/Name/Text property descriptors using that owner, `NAME_None`, `RF_Transient` and offset zero;
+- creates dynamic descriptors for UClass, UScriptStruct and UEnum through GetFieldProperty, with an EnumProperty child named `UnderlyingType`.
+
+The exact captured 30-field class/reference/name/offset fingerprint is strongly consistent with this design. Public source provenance:
+- Header at commit `3f112e8689405eaad79bd1f8f0bc8d598c8f7fc1`, blob `49d624278f4ecf327b6f5bb7f2af5e1354b21163`: https://github.com/Tencent/UnLua/blob/3f112e8689405eaad79bd1f8f0bc8d598c8f7fc1/Plugins/UnLua/Source/UnLua/Private/Registries/PropertyRegistry.h
+- Registry implementation at the same commit, blob `58cdab1ee4bc00d8002d56c36cad80f39a78ccbd`: https://github.com/Tencent/UnLua/blob/3f112e8689405eaad79bd1f8f0bc8d598c8f7fc1/Plugins/UnLua/Source/UnLua/Private/Registries/PropertyRegistry.cpp
+
+**Important provenance limit:** the exact commit of the UnLua fork shipped inside Silver Palace has not been established. CP56 will report this as an upstream fingerprint match, not claim byte-identical plugin source. If the match holds, the 30 linked FFields are best explained as synthetic/transient property descriptors owned by an empty marker struct, not 30 storage members occupying its one-byte native size.
+
+## Source and runner
+
+- CP56 audit source commit/blob: `f096c59143b5b737f434b31d4981f852fa6b6dbd` / `4b0350070d1dc1ba8af3b396dddfd7c12ab2ec61`.
+- CP56 runner commit/blob: `6227a628e8c9bf3615e9212b4f9cc596082a98ed` / `5d8d66b0909d497acd72da9821d22e03b5c652bb`.
+- 12 self-tests cover alignment math, powers of two, dword extraction, integer conversion and Git blob hashing.
+
+The runner pins both the CP56 source and CP49 report, verifies the existing local CP37 database by exact byte size and SHA-256, compiles the source, runs self-tests, executes the offline audit, and automatically archives report, terminal log and finalization receipt under `archive/reports/probes/` with Git blob and byte-for-byte readback checks. It also checks root layout, unchanged `j.txt` and a non-truncated recursive tree.
+
+No core read, fresh core, live process, IDA or game-memory write is part of CP56.
+
+## Run
+
+Use this immutable command in macOS Terminal:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/6227a628e8c9bf3615e9212b4f9cc596082a98ed/archive/source/tools/core_sdk_explorer/propertycollector_struct_alignment_validation_cp56_runner.py -o /tmp/sp_cp56_runner.py && python3 /tmp/sp_cp56_runner.py
+```
+
+**PREPARED_NOT_RUN:** the runner and source are committed and read back, but its compile, 12 self-tests and actual SQLite audit have not been run on the user's Mac. CP56 will distinguish probe success from GitHub archival success. `FPropertyLayoutValidated=NO`; roadmap item 2 remains open; UFunction/item 3 is blocked.
