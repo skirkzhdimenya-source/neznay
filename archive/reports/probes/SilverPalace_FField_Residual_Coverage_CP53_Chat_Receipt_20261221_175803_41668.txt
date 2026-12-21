@@ -1,0 +1,249 @@
+CP53 USER-SUPPLIED TERMINAL OUTPUT — NORMALIZED CHAT RECEIPT
+Run tag: 20261221_175803_41668
+Normalization: local account name in shell prompts and absolute /Users/... paths are redacted; all technical result fields, hashes, GitHub paths, exit codes and statuses are retained. The GitHub token was already masked in the supplied output.
+
+Last login: Mon Dec 21 18:19:49 on ttys000
+
+[redacted]@MacBook-Pro ~ % curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/7576b4635575f5c7b42e3389c772a57d48500bd6/archive/source/tools/core_sdk_explorer/ffield_residual_coverage_audit_cp53_runner.py -o /tmp/sp_cp53_runner.py && python3 /tmp/sp_cp53_runner.py
+
+CP53_TAG=20261221_175803_41668
+
+ROADMAP_ITEM=2_FField_FProperty
+
+SCOPE=OFFLINE_CP37_CP38_SQLITE_ONLY
+
+CORE_READS=0
+
+LIVE_PROCESS_ACCESS=NO
+
+IDA_ACCESS=NO
+
+GAME_MEMORY_WRITES=NO
+
+GITHUB_AUTH_COMMAND=gh auth status
+
+GITHUB_AUTH_EXIT=0
+
+github.com
+
+✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+
+- Active account: true
+
+- Git operations protocol: https
+
+- Token: gho_************************************
+
+- Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+
+PREFLIGHT_ROOT_ENTRIES=['archive', 'j.txt']
+
+PREFLIGHT_J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+
+PREFLIGHT_TREE_ENTRIES=472
+
+PREFLIGHT_TREE_TRUNCATED=false
+
+PREFLIGHT_REPOSITORY_INVARIANTS=PASS
+
+CP53_SOURCE_COMMIT=2fc52e4d643bb629668cc76753355499ef83d3fb
+
+DOWNLOAD_CP53_SOURCE_1_ffield_residual_coverage_audit_cp53_schema.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/2fc52e4d643bb629668cc76753355499ef83d3fb/archive/source/tools/core_sdk_explorer/ffield_residual_coverage_audit_cp53_schema.py --output $TMPDIR/sp_cp53_20261221_175803_41668/source/ffield_residual_coverage_audit_cp53_schema.py
+
+DOWNLOAD_CP53_SOURCE_1_ffield_residual_coverage_audit_cp53_schema.py_EXIT=0
+
+ffield_residual_coverage_audit_cp53_schema.py_GIT_BLOB=db7ee31c48ec6a411f41c7195a20e0abfd8f1882
+
+ffield_residual_coverage_audit_cp53_schema.py_DOWNLOAD=VERIFIED
+
+DOWNLOAD_CP53_SOURCE_2_ffield_residual_coverage_audit_cp53_checks.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/2fc52e4d643bb629668cc76753355499ef83d3fb/archive/source/tools/core_sdk_explorer/ffield_residual_coverage_audit_cp53_checks.py --output $TMPDIR/sp_cp53_20261221_175803_41668/source/ffield_residual_coverage_audit_cp53_checks.py
+
+DOWNLOAD_CP53_SOURCE_2_ffield_residual_coverage_audit_cp53_checks.py_EXIT=0
+
+ffield_residual_coverage_audit_cp53_checks.py_GIT_BLOB=f57faa2a907d365414f8512784c4969ce85b034f
+
+ffield_residual_coverage_audit_cp53_checks.py_DOWNLOAD=VERIFIED
+
+DOWNLOAD_CP53_SOURCE_3_ffield_residual_coverage_audit_cp53.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/2fc52e4d643bb629668cc76753355499ef83d3fb/archive/source/tools/core_sdk_explorer/ffield_residual_coverage_audit_cp53.py --output $TMPDIR/sp_cp53_20261221_175803_41668/source/ffield_residual_coverage_audit_cp53.py
+
+DOWNLOAD_CP53_SOURCE_3_ffield_residual_coverage_audit_cp53.py_EXIT=0
+
+ffield_residual_coverage_audit_cp53.py_GIT_BLOB=cd1e5e9582e73bec3e6a2a458ea4df9a32945813
+
+ffield_residual_coverage_audit_cp53.py_DOWNLOAD=VERIFIED
+
+PY_COMPILE_COMMAND=python3.15 -m py_compile <3 CP53 source modules>
+
+PY_COMPILE_EXIT=0
+
+PY_COMPILE_FILES=3
+
+PY_COMPILE=PASS
+
+CP53_SELF_TEST_COMMAND=python3.15 ffield_residual_coverage_audit_cp53.py self-test
+
+CP53_SELF_TEST_EXIT=0
+
+CP53_SELF_TEST=PASS
+
+CP53_SELF_TEST_CASES=10
+
+CP53_SELF_TEST_STATUS=PASS
+
+CP53_AUDIT_COMMAND=python3.15 ffield_residual_coverage_audit_cp53.py audit --report <TMPDIR>/SilverPalace_FField_Residual_Coverage_CP53_20261221_175803_41668.txt --tag 20261221_175803_41668
+
+CP53_AUDIT_EXIT=0
+
+CP53_STATUS=OFFLINE_RESIDUAL_COVERAGE_COMPLETE
+
+CP53_TAG=20261221_175803_41668
+
+CANONICAL_FIELD_ROWS=132274
+
+TYPED_PROPERTY_REFERENCE_ROWS=234149
+
+NESTED_FIELD_ROWS=10784
+
+NESTED_RELATION_ROWS=10784
+
+PROPERTYCOLLECTOR_CHAIN_ROWS=30
+
+PROPERTYCOLLECTOR_CHAIN_ERROR=None
+
+PROPERTYCOLLECTOR_FIELD_COUNT=30
+
+TYPED_REFERENCE_MISMATCHES=0
+
+EXPECTED_SLOT_RELATION_MISMATCHES=0
+
+NESTED_RELATION_MISMATCHES=0
+
+OWNER_BOUND_COUNTS={'PASS': 12845, 'FAIL': 1, 'NO_SIZE': 19880}
+
+FPropertyLayoutValidated=NO
+
+CP53_CONSISTENCY_STATUS=PASS
+
+REPORT_PATH=<TMPDIR>/SilverPalace_FField_Residual_Coverage_CP53_20261221_175803_41668.txt
+
+REPORT_BYTES=285562
+
+REPORT_SHA256=b04260d3a18b930a31427d9ea25fbd5f163b7f81844d0808fe2f8a0d6a880b84
+
+PROBE_EXIT_STATUS=0
+
+REPORT_LOCAL=<TMPDIR>/SilverPalace_FField_Residual_Coverage_CP53_20261221_175803_41668.txt
+
+REPORT_BYTES=285562
+
+REPORT_SHA256=b04260d3a18b930a31427d9ea25fbd5f163b7f81844d0808fe2f8a0d6a880b84
+
+REPORT_GIT_BLOB=3eeaafb53a2992cd1680b2ee55df31660992dc1f
+
+REPORT_EXISTS=YES
+
+TERMINAL_LOG_LOCAL=<TMPDIR>/SilverPalace_FField_Residual_Coverage_CP53_Terminal_20261221_175803_41668.txt
+
+TERMINAL_LOG_BYTES=5170
+
+TERMINAL_LOG_SHA256=5fde40c97e059bf769894c997f89d0f17ba5909d8cce62ff0b30106784f1a5a3
+
+PRE_ARCHIVE_ROOT_ENTRIES=['archive', 'j.txt']
+
+PRE_ARCHIVE_J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+
+PRE_ARCHIVE_TREE_ENTRIES=472
+
+PRE_ARCHIVE_TREE_TRUNCATED=false
+
+PRE_ARCHIVE_REPOSITORY_INVARIANTS=PASS
+
+REPORT_EXISTENCE_EXIT=1
+
+REPORT_EXISTENCE_ERROR=gh: Not Found (HTTP 404)
+
+REPORT_ARCHIVED_PATH=archive/reports/probes/SilverPalace_FField_Residual_Coverage_CP53_20261221_175803_41668.txt
+
+REPORT_COMMIT=d87fc5800f5350d552b97e1dfb41d0ecd7846aa6
+
+REPORT_GIT_BLOB=3eeaafb53a2992cd1680b2ee55df31660992dc1f
+
+REPORT_BYTES=285562
+
+REPORT_SHA256=b04260d3a18b930a31427d9ea25fbd5f163b7f81844d0808fe2f8a0d6a880b84
+
+REPORT_READBACK=VERIFIED
+
+TERMINAL_LOG_EXISTENCE_EXIT=1
+
+TERMINAL_LOG_EXISTENCE_ERROR=gh: Not Found (HTTP 404)
+
+TERMINAL_LOG_ARCHIVED_PATH=archive/reports/probes/SilverPalace_FField_Residual_Coverage_CP53_Terminal_20261221_175803_41668.txt
+
+TERMINAL_LOG_COMMIT=35caf364fea676f8d6616b8abeff276cb1b322cd
+
+TERMINAL_LOG_GIT_BLOB=2ad9001e03561163419054a5553ee4fbaa66ee21
+
+TERMINAL_LOG_BYTES=5170
+
+TERMINAL_LOG_SHA256=5fde40c97e059bf769894c997f89d0f17ba5909d8cce62ff0b30106784f1a5a3
+
+TERMINAL_LOG_READBACK=VERIFIED
+
+POST_REPORT_AND_LOG_ROOT_ENTRIES=['archive', 'j.txt']
+
+POST_REPORT_AND_LOG_J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+
+POST_REPORT_AND_LOG_TREE_ENTRIES=474
+
+POST_REPORT_AND_LOG_TREE_TRUNCATED=false
+
+POST_REPORT_AND_LOG_REPOSITORY_INVARIANTS=PASS
+
+FINALIZATION_RECEIPT_EXISTENCE_EXIT=1
+
+FINALIZATION_RECEIPT_EXISTENCE_ERROR=gh: Not Found (HTTP 404)
+
+FINALIZATION_RECEIPT_ARCHIVED_PATH=archive/reports/probes/SilverPalace_FField_Residual_Coverage_CP53_Finalization_20261221_175803_41668.txt
+
+FINALIZATION_RECEIPT_COMMIT=0c9924f267d4a869bfe4e1db5fb6b19a1854cac4
+
+FINALIZATION_RECEIPT_GIT_BLOB=187976a50b16671ba7269d2e5febc943c6ebd0f3
+
+FINALIZATION_RECEIPT_BYTES=1212
+
+FINALIZATION_RECEIPT_SHA256=cbe7f1d45d325ada27653252335a43995cfbd488b0cbf96825e9c3e0ce239acf
+
+FINALIZATION_RECEIPT_READBACK=VERIFIED
+
+FINAL_ROOT_ENTRIES=['archive', 'j.txt']
+
+FINAL_J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+
+FINAL_TREE_ENTRIES=475
+
+FINAL_TREE_TRUNCATED=false
+
+FINAL_REPOSITORY_INVARIANTS=PASS
+
+FINALIZATION_RECEIPT_PATH=archive/reports/probes/SilverPalace_FField_Residual_Coverage_CP53_Finalization_20261221_175803_41668.txt
+
+FINALIZATION_RECEIPT_BLOB=187976a50b16671ba7269d2e5febc943c6ebd0f3
+
+FINALIZATION_RECEIPT_READBACK=VERIFIED
+
+FINAL_ROOT_LAYOUT_VALID=True
+
+FINAL_J_TXT_UNCHANGED=True
+
+FINAL_TREE_TRUNCATED=false
+
+GITHUB_ARCHIVE_STATUS=SUCCESS
+
+TERMINAL_LOG_LOCAL=<TMPDIR>/SilverPalace_FField_Residual_Coverage_CP53_Terminal_20261221_175803_41668.txt
+
+GITHUB_ARCHIVE_STATUS=SUCCESS
+
+RUNNER_EXIT_STATUS=0
+
+[redacted]@MacBook-Pro ~ %
