@@ -98,9 +98,9 @@ The exact captured 30-field class/reference/name/offset fingerprint is strongly 
 
 ## Source and runner
 
-- CP56 audit source commit/blob: `f096c59143b5b737f434b31d4981f852fa6b6dbd` / `4b0350070d1dc1ba8af3b396dddfd7c12ab2ec61`.
-- CP56 runner commit/blob: `6227a628e8c9bf3615e9212b4f9cc596082a98ed` / `5d8d66b0909d497acd72da9821d22e03b5c652bb`.
-- 12 self-tests cover alignment math, powers of two, dword extraction, integer conversion and Git blob hashing.
+- CP56 initial audit source commit/blob (failed SQL query): `f096c59143b5b737f434b31d4981f852fa6b6dbd` / `4b0350070d1dc1ba8af3b396dddfd7c12ab2ec61`.\n- CP56 corrected audit source commit/blob: `305923dedb06595a17e7c7a01108b66b3d82da84` / `d9ec3bf7a172035ef20d4f4ba0eb66d419516398`. 
+- CP56 initial runner commit/blob: `6227a628e8c9bf3615e9212b4f9cc596082a98ed` / `5d8d66b0909d497acd72da9821d22e03b5c652bb`.\n- CP56 corrected runner commit/blob: `d131ff337e445b8dc70bc3ab66c41c48f1ba2b48` / `cfd62b102df07c756483cf0563dd2c0f5a7c6fdc`. 
+- Initial 12 self-tests passed. Corrected source adds a 13th SQLite schema regression test that executes the exact reference query against the real `sdk_field.owner_type_ref` column alias.
 
 The runner pins both the CP56 source and CP49 report, verifies the existing local CP37 database by exact byte size and SHA-256, compiles the source, runs self-tests, executes the offline audit, and automatically archives report, terminal log and finalization receipt under `archive/reports/probes/` with Git blob and byte-for-byte readback checks. It also checks root layout, unchanged `j.txt` and a non-truncated recursive tree.
 
@@ -111,7 +111,28 @@ No core read, fresh core, live process, IDA or game-memory write is part of CP56
 Use this immutable command in macOS Terminal:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/6227a628e8c9bf3615e9212b4f9cc596082a98ed/archive/source/tools/core_sdk_explorer/propertycollector_struct_alignment_validation_cp56_runner.py -o /tmp/sp_cp56_runner.py && python3 /tmp/sp_cp56_runner.py
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d131ff337e445b8dc70bc3ab66c41c48f1ba2b48/archive/source/tools/core_sdk_explorer/propertycollector_struct_alignment_validation_cp56_runner.py -o /tmp/sp_cp56_runner.py && python3 /tmp/sp_cp56_runner.py
 ```
 
-**PREPARED_NOT_RUN:** the runner and source are committed and read back, but its compile, 12 self-tests and actual SQLite audit have not been run on the user's Mac. CP56 will distinguish probe success from GitHub archival success. `FPropertyLayoutValidated=NO`; roadmap item 2 remains open; UFunction/item 3 is blocked.
+### First user run — SQL schema mismatch (2026-12-21)
+
+Run tag: `20261221_185623_62850`.
+
+- The initial source passed `py_compile` and 12/12 self-tests. CP49 report and CP37 SQLite byte size/SHA-256 checks both passed.
+- The audit stopped before any substantive result at `sqlite3.OperationalError: no such column: f.source_owner_type_ref`.
+- CP37 `sdk_field` stores this relation column as `owner_type_ref`; `source_owner_type_ref` belongs to `sdk_property_ref`. The query is corrected to select `f.owner_type_ref AS source_owner_type_ref`.
+- Corrected source commit/blob: `305923dedb06595a17e7c7a01108b66b3d82da84` / `d9ec3bf7a172035ef20d4f4ba0eb66d419516398`.
+- Corrected runner commit/blob: `d131ff337e445b8dc70bc3ab66c41c48f1ba2b48` / `cfd62b102df07c756483cf0563dd2c0f5a7c6fdc`; it pins the corrected source.
+- A 13th self-test now creates a minimal CP37-shaped in-memory SQLite schema and executes the same reference query, verifying the alias and ElementSize/owner values.
+- No core reads, live-process access, IDA or game-memory writes occurred. The runner archived the terminal log and finalization receipt with exact Git blob/byte readback. It correctly reported `GITHUB_ARCHIVE_STATUS=FAILED` because no audit report was produced; this is not a successful CP56 run.
+- User-supplied normalized output is preserved at `archive/reports/probes/SilverPalace_PropertyCollector_Struct_Alignment_CP56_Chat_Receipt_20261221_185623_62850.txt`, blob `ebfd55082fa3fb5630013208b7cf898c61943624`.
+- Runner terminal log: `archive/reports/probes/SilverPalace_PropertyCollector_Struct_Alignment_CP56_Terminal_20261221_185623_62850.txt`, blob `52d5a44f6d23dfb6ead89b80ca69b19aa767afbd`.
+- Runner finalization receipt: `archive/reports/probes/SilverPalace_PropertyCollector_Struct_Alignment_CP56_Finalization_20261221_185623_62850.txt`, blob `cab8e6521dd020a571ff8d8df0b44cad691feb62`.
+
+**Current status: CP56 CORRECTED_PREPARED_NOT_RUN.** The corrected runner pins immutable source and CP49 inputs. The corrected `py_compile`, 13 self-tests and real CP37 audit have not yet been executed. `FPropertyLayoutValidated=NO`; roadmap item 2 remains open; UFunction/item 3 is blocked.
+
+Run the corrected immutable command:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d131ff337e445b8dc70bc3ab66c41c48f1ba2b48/archive/source/tools/core_sdk_explorer/propertycollector_struct_alignment_validation_cp56_runner.py -o /tmp/sp_cp56_runner.py && python3 /tmp/sp_cp56_runner.py
+```
