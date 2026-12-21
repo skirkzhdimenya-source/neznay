@@ -4785,3 +4785,33 @@ No core read, IDA read or modification, process attachment, live-memory read, ga
 Do not return to one-function-at-a-time reconstruction. The population data now justifies one narrowly scoped static IDA trace of the dominant target `sub_1013EFAE8` at IDA EA `0x1013EFAE8`, with the goal of establishing receiver/call contract and whether it is a shared parameter/script dispatcher. Use only its exact function body, incoming code xrefs/callers, immediate callees and required type/field accesses. Do not repeat CP23's broad displacement scan, do not rename the candidate target or header fields, and do not classify the remaining 19,256 target groups based on address shape alone. Return to the structural FProperty/UFunction SDK model once the dispatch question is bounded.
 
 The CP41 guide is `archive/docs/SILVER_PALACE_SDK_UFUNCTION_POPULATION_RECONCILIATION_CP41.md`; Issue #1 has the matching run result and next step.
+
+
+## CP42 prepared — dominant UFunction +0xD8 target IDA trace (2026-12-21)
+
+CP41's actual population run selected one bounded IDA follow-up: the dominant +0xD8 target at IDA EA `0x1013EFAE8`, used by 3,784 rows (3,756 canonical + 28 aliases). CP42 is prepared but **PREPARED_NOT_RUN** until the user runs it in the existing IDA database.
+
+### Immutable source and guide
+
+- Source: `archive/source/tools/core_sdk_explorer/ufunction_d8_dispatch_target_trace_ida_cp42.py`
+- Final immutable source commit: `f800dd3dd57698b24c708d060d250f57699fddf4`
+- Final source Git blob: `ec74783ef22d0259bd5e3eb015256cc1df5c3150`
+- Source readback from `main`: exact.
+- Guide: `archive/docs/SILVER_PALACE_SDK_UFUNCTION_D8_DISPATCH_TRACE_CP42.md`
+- Guide blob: `4ecc0a432a6414aae2a1fd7ed2550afb2884f296`; exact readback.
+
+### Scope
+
+- Validate active IDA image base, input executable size/SHA-256 and LC_UUID against CP26/CP35.
+- Require exact function start `0x1013EFAE8`; emit bounded body and optional Hex-Rays pseudocode.
+- Inspect incoming code refs (sample cap 160), up to 32 caller functions with local callsite context, data refs to the exact target start, direct callees from `BL`, and indirect `BLR` sites with nearby register/stack context.
+- Inspect only the two already identified support addresses `0x1013EFC04` and `0x10129CFCC`, when exact function starts.
+- No sidecar download, no core read, no broad scan, no IDB rename/comment/type/structure change, no process/live-memory/game access.
+
+The script writes `/tmp/SilverPalace_UFunction_D8_Dispatch_Trace_IDA_CP42_<timestamp>.txt` and copies its report to the macOS clipboard. User must run the downloaded script through IDA **File → Script file…**, not system Python. The Terminal launcher only downloads the immutable file, checks its Git blob and runs syntax compilation.
+
+### Expected interpretation limits
+
+The target's shared +0xD8 usage does not alone identify `UFunction::Func`, or distinguish native thunk, exec thunk, Blueprint VM, Lua adapter or generic parameter dispatcher. Indirect branch instructions must be interpreted from exact pseudocode and register/stack setup. No function or field rename is part of CP42. All semantic status flags remain NO: UFunction member names, CPF bits, NumParms, ParmsSize, ReturnValueOffset, UFunction::Func member name, native dispatch classification and FProperty layout.
+
+Next after user result: archive the pasted IDA report as a normalized Chat Receipt under `archive/reports/ida/`, analyze whether receiver and call contract are actually established, update the worklog and Issue #1, then return to the core structural SDK model. CP42 must not expand into a function-by-function survey.
