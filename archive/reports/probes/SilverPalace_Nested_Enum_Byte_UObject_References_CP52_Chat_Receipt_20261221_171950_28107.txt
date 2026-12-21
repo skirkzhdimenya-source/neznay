@@ -1,0 +1,73 @@
+CP52 USER CHAT RECEIPT — NORMALIZED TRANSCRIPTION
+Run tag: 20261221_171950_28107
+Source: user-pasted macOS Terminal output in the conversation.
+This is a normalized receipt of the pasted run summary, not a byte-identical copy of the Terminal session. The exact archived Terminal log is stored separately. Local shell username/home-path details are omitted; no credential material is included.
+
+COMMAND:
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/26aa99d79dba1b518a5e209e3410928b85589274/archive/source/tools/core_sdk_explorer/nested_enum_byte_uobject_reference_validation_cp52_runner.py -o /tmp/sp_cp52_runner.py && python3 /tmp/sp_cp52_runner.py
+
+EXECUTION:
+GITHUB_AUTH_EXIT=0
+CP52_SOURCE_DOWNLOAD=VERIFIED
+All six immutable helper dependency downloads=VERIFIED
+PY_COMPILE_EXIT=0
+PY_COMPILE_FILES=7
+PY_COMPILE=PASS
+CP52_SELF_TEST_EXIT=0
+CP52_SELF_TEST_CASES=19
+CP52_SELF_TEST_STATUS=PASS
+CP52_AUDIT_EXIT=0
+CP52_STATUS=COMPLETE
+PROBE_EXIT_STATUS=0
+RUNNER_EXIT_STATUS=0
+GITHUB_ARCHIVE_STATUS=SUCCESS
+
+AUDIT SUMMARY:
+CP52_TAG=20261221_171950_28107
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=NESTED_ENUMPROPERTY_PLUS_0x78_AND_BYTEPROPERTY_PLUS_0x70
+NESTED_ENUMPROPERTY_SOURCES=405
+NESTED_BYTEPROPERTY_SOURCES=139
+SOURCE_ROWS=544
+SOURCE_READ_STATUS_COUNTS={'OK': 544}
+SAVED_SLOT_MATCH_COUNTS={'True': 544}
+TARGET_IDENTITY_COUNTS={'NULL': 94, 'UENUM_REGISTRY': 450}
+TARGET_UOBJECT_CLASS_TYPE_COUNTS={'Enum': 450}
+SAVED_UOBJECT_IDENTITY_COMPARISON_COUNTS={'MATCH': 450}
+NESTED_ENUMPROPERTY_PLUS_0x78_UENUM_IDENTITY_VALIDATED=YES
+NESTED_BYTEPROPERTY_PLUS_0x70_UENUM_IDENTITY_VALIDATED=YES
+UNIQUE_NON_NULL_TARGETS=167
+Row-level independent reconciliation of the archived report: 544 rows parsed; ByteProperty +0x70 = 139 source / 139 reads OK / 45 UEnum registry targets / 94 NULL / 139 saved-slot matches / 45 saved-UObject identity matches; EnumProperty +0x78 = 405 source / 405 reads OK / 405 UEnum registry targets / 405 saved-slot matches / 405 saved-UObject identity matches; 167 unique non-null target VAs; target class type Enum for all 450; mismatch count 0.
+
+SAFETY / ACCESS SCOPE:
+NO_NEW_CORE_CAPTURE=YES
+LIVE_PROCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITE=NO
+The runner used the existing core read-only and compared only the configured known source qwords and saved registry identity metadata; it did not read target UObject memory or follow secondary pointers.
+
+ARCHIVED EXACT RUNNER OUTPUTS:
+Report: archive/reports/probes/SilverPalace_Nested_Enum_Byte_UObject_References_CP52_20261221_171950_28107.txt
+Report bytes=477717
+Report SHA256=cd24fba0f7dd2580e051c7f336bedcdbd023e52328f677748656851afabdc355
+Report Git blob=d6395170e386dcc1ae98bafaaf6dd48243cf66de
+Report byte readback=VERIFIED
+
+Terminal log: archive/reports/probes/SilverPalace_Nested_Enum_Byte_UObject_References_CP52_Terminal_20261221_171950_28107.txt
+Terminal log bytes=8490
+Terminal log SHA256=0fab7daabcb1760efdaa570352766c051944d781b98948b495e36fc721047a11
+Terminal log Git blob=2de06dd450de6f79ae05880d4a7581459dd1b711
+Terminal log byte readback=VERIFIED
+
+Finalization receipt: archive/reports/probes/SilverPalace_Nested_Enum_Byte_UObject_References_CP52_Finalization_20261221_171950_28107.txt
+Finalization receipt Git blob=bcf7577792955b68e39c75f8958422e0722597d0
+Finalization receipt byte readback=VERIFIED
+The receipt's embedded pre-self-upload status is not the final archive state; the Terminal log confirms GITHUB_ARCHIVE_STATUS=SUCCESS.
+
+REPOSITORY INVARIANTS:
+Root entries=['archive','j.txt']
+j.txt blob=764560bad2fc698e137162ce0f6295f567d1f178 (unchanged)
+Final recursive tree entries=466
+TREE_TRUNCATED=false
+ROOT_LAYOUT_VALID=true
+J_TXT_UNCHANGED=true
