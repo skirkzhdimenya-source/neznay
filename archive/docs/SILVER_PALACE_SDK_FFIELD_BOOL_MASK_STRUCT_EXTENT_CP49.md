@@ -41,20 +41,26 @@ PropertyCollector remains an explicit unresolved exception from CP48; CP49 does 
 ## Immutable source and runner
 
 - Source: `archive/source/tools/core_sdk_explorer/ffield_bool_mask_struct_extent_cp49.py`
-- Source commit: `923bebdf8b167c20a5d5d726a064bd9aa270f4b2`
-- Source Git blob: `5c488a307c1ffb35b48884ac4eb1dfc816d1fd5f`
+- Source commit: `eb636c4373003525bc248a65016ef6b368c33283`
+- Source Git blob: `5df2188efcfeea6bef1bf86aa36f1d09b7e47d45`
 - Runner: `archive/source/tools/core_sdk_explorer/ffield_bool_mask_struct_extent_cp49_runner.py`
-- Runner commit: `4aed416fedc0a597a1204192d8d8d1a27b7527b1`
-- Runner Git blob: `a1cf7af41c1524ff4e570dc3a77d3e651042637b`
+- Runner commit: `be0c8d75dc9a384e55b5ad25a2cc0b67396dd12a`
+- Runner Git blob: `405b286e09ca710d380f53e4bcc3a32a59554016`
 
 Run this single line in macOS Terminal:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/4aed416fedc0a597a1204192d8d8d1a27b7527b1/archive/source/tools/core_sdk_explorer/ffield_bool_mask_struct_extent_cp49_runner.py -o /tmp/sp_cp49_runner.py && python3 /tmp/sp_cp49_runner.py
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/be0c8d75dc9a384e55b5ad25a2cc0b67396dd12a/archive/source/tools/core_sdk_explorer/ffield_bool_mask_struct_extent_cp49_runner.py -o /tmp/sp_cp49_runner.py && python3 /tmp/sp_cp49_runner.py
 ```
 
-The runner verifies its pinned source blob, executes `py_compile`, six self-tests and the offline audit, then archives the full report and terminal log into `archive/reports/probes/` with Git blob and byte-identical readback checks. It also checks the root layout, unchanged current `j.txt` blob `764560bad2fc698e137162ce0f6295f567d1f178`, and a non-truncated recursive tree.
+The runner verifies its pinned source blob, executes `py_compile`, seven self-tests and the offline audit, then archives the full report and terminal log into `archive/reports/probes/` with Git blob and byte-identical readback checks. It also checks the root layout, unchanged current `j.txt` blob `764560bad2fc698e137162ce0f6295f567d1f178`, and a non-truncated recursive tree.
+
+## Correction after first CP49 attempt
+
+The first CP49 run (`20261221_145920_76211`) passed `py_compile` and 6 self-tests but the audit stopped before processing any data because `descriptor_valid()` required an 8-byte input while its canonical-combination caller correctly passed the four descriptor bytes. This was an implementation contract mismatch, not a SQLite/input failure. The runner preserved the terminal log in `archive/reports/probes/SilverPalace_FField_Bool_Mask_Struct_Extent_CP49_Terminal_20261221_145920_76211.txt`; no report was produced and the runner correctly returned `GITHUB_ARCHIVE_STATUS=FAILED` even though the terminal log itself was archived successfully.
+
+The source was corrected to accept a minimum of four bytes and inspect only the first four descriptor bytes. A four-byte input self-test was added, bringing the count to seven. The runner is now pinned to the corrected source. The corrected audit has not yet been run.
 
 ## Current status
 
-**CP49 PREPARED_NOT_RUN.** CP48 remains the latest completed probe. `FPropertyLayoutValidated=NO`; roadmap item 2 remains OPEN. Do not advance to UFunction item 3.
+**CP49 CORRECTED_PREPARED_NOT_RUN.** CP48 remains the latest completed probe. `FPropertyLayoutValidated=NO`; roadmap item 2 remains OPEN. Do not advance to UFunction item 3.
