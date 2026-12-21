@@ -1,0 +1,15 @@
+SILVER PALACE CP56 FINALIZATION RECEIPT
+CP56_TAG=20261221_190237_65056
+PROBE_EXIT_STATUS=0
+GITHUB_ARCHIVE_STATUS_BEFORE_RECEIPT=PARTIAL_SUCCESS
+REPORT_PATH=SilverPalace_PropertyCollector_Struct_Alignment_CP56_20261221_190237_65056.txt
+CP37_DB=LOCAL_READ_ONLY_INPUT_NOT_ARCHIVED
+CP37_DB_BYTES=998715392
+CP37_DB_SHA256=20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0
+CORE_READS=0
+LIVE_PROCESS_ACCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITES=NO
+FPropertyLayoutValidated=NO
+ARCHIVED_FILE={"blob": "23bfae08d828a61f6df2e668bf6dc6627340a653", "bytes": 17553, "commit": "0c0f5efc5bac0045e2bde9a31c7960b69aed89a5", "label": "REPORT", "path": "archive/reports/probes/SilverPalace_PropertyCollector_Struct_Alignment_CP56_20261221_190237_65056.txt", "readback": "VERIFIED", "sha256": "e0076f0fa3cacf6785e39ff5301b918401c2ee582fce3a63af03c3a2de8df33f"}
+ARCHIVED_FILE={"blob": "ceb00ef78d89e009b3bda10a82a8266a07df933c", "bytes": 4578, "commit": "85213fe594cdc08b9ce36ae232c5d6a1bba7321e", "label": "TERMINAL_LOG", "path": "archive/reports/probes/SilverPalace_PropertyCollector_Struct_Alignment_CP56_Terminal_20261221_190237_65056.txt", "readback": "VERIFIED", "sha256": "8bb2a9c3c6a91d505c9f3a32bfe1a51c6c5df5353bfb5f2758eedaf6465cbfc1"}
