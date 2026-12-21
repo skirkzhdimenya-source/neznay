@@ -5768,3 +5768,64 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/26aa99
 \`\`\`
 
 After the user's run, preserve the complete terminal output, inspect both identity validation flags and every source/target row, update this worklog and Issue #1, and verify repository invariants. Even a successful CP52 run closes only nested UEnum reference identity; it does not accept all of stage 2. Keep `FPropertyLayoutValidated=NO`.
+
+
+
+## CP52 actual user run — nested EnumProperty / ByteProperty UEnum identity COMPLETE (2026-12-21)
+
+This entry supersedes the earlier **PREPARED_NOT_RUN** state above. The user executed the immutable CP52 runner on macOS and supplied the complete terminal output.
+
+### Execution identity and scope
+
+- Run tag: `20261221_171950_28107`.
+- Source commit/blob: `0a0969335db92516ec64675dbcd58cb5808319be` / `cea619967c0e5f69894d8896ae304ef9d1fb2656`.
+- Runner commit/blob: `26aa99d79dba1b518a5e209e3410928b85589274` / `eb7af5c56c5fce5940fd59ce0f352588896080b1`.
+- Six pinned helper modules downloaded with their expected Git blob IDs verified.
+- All 7 Python files passed `py_compile`; 19/19 self-tests passed; audit exit=0; runner exit=0; final `GITHUB_ARCHIVE_STATUS=SUCCESS`.
+- Existing `~/sp.multikey.core` only, read-only mmap. The audit read exactly one configured qword from each of 544 known CP38 nested FField sources. It did not read target UObject memory or follow secondary pointers.
+- `NO_NEW_CORE_CAPTURE=YES`; `LIVE_PROCESS=NO`; `IDA_ACCESS=NO`; `GAME_MEMORY_WRITE=NO`.
+
+### Findings — all 544 source rows reconcile
+
+Source qword read and saved CP38 slot comparison:
+
+| Population / slot | Sources | Read OK | Non-null UEnum | NULL | Saved-slot match |
+|---|---:|---:|---:|---:|---:|
+| Nested EnumProperty +0x78 | 405 | 405 | 405 | 0 | 405 |
+| Nested ByteProperty +0x70 | 139 | 139 | 45 | 94 | 139 |
+| **Total** | **544** | **544** | **450** | **94** | **544** |
+
+- Report identity counts: `UENUM_REGISTRY=450`, `NULL=94`.
+- All 450 non-null targets have UObject class type `Enum`.
+- Saved CP38 UObject identity comparisons: `MATCH=450`; the compared identity includes VA, name, class type, class name, outer name and registry index.
+- Both explicit gates passed:
+  - `NESTED_ENUMPROPERTY_PLUS_0x78_UENUM_IDENTITY_VALIDATED=YES`
+  - `NESTED_BYTEPROPERTY_PLUS_0x70_UENUM_IDENTITY_VALIDATED=YES`
+- The report contains 167 unique non-null target VAs shared by the 450 source references.
+- Independent row-level reconciliation of the archived report parsed all 544 `SOURCE_ROW` records: source reads=544 OK; saved raw slots=544 exact; EnumProperty=405/405 registry identity and saved identity matches; ByteProperty=45/45 non-null registry identity and saved identity matches plus 94/94 NULL; all 450 target class types are `Enum`; **mismatches=0**.
+- This validates the captured-build nested relations: nested EnumProperty +0x78 and the non-null nested ByteProperty +0x70 each reference an exact UObject-registry Enum. The 94 null ByteProperty slots remain null. This does not establish a generic C++ member spelling or complete all FProperty subclass layouts.
+
+### Archived evidence
+
+- Exact report: `archive/reports/probes/SilverPalace_Nested_Enum_Byte_UObject_References_CP52_20261221_171950_28107.txt`; 477,717 bytes; SHA-256 `cd24fba0f7dd2580e051c7f336bedcdbd023e52328f677748656851afabdc355`; blob `d6395170e386dcc1ae98bafaaf6dd48243cf66de`; readback VERIFIED.
+- Exact Terminal log: `archive/reports/probes/SilverPalace_Nested_Enum_Byte_UObject_References_CP52_Terminal_20261221_171950_28107.txt`; 8,490 bytes; SHA-256 `0fab7daabcb1760efdaa570352766c051944d781b98948b495e36fc721047a11`; blob `2de06dd450de6f79ae05880d4a7581459dd1b711`; readback VERIFIED.
+- Finalization receipt: `archive/reports/probes/SilverPalace_Nested_Enum_Byte_UObject_References_CP52_Finalization_20261221_171950_28107.txt`; 1,314 bytes; blob `bcf7577792955b68e39c75f8958422e0722597d0`; readback VERIFIED. Its embedded archive status predates its self-upload; the separately archived terminal log proves final `GITHUB_ARCHIVE_STATUS=SUCCESS` and receipt readback VERIFIED.
+- User-pasted terminal result normalized as a chat receipt (not byte-identical to the terminal session): `archive/reports/probes/SilverPalace_Nested_Enum_Byte_UObject_References_CP52_Chat_Receipt_20261221_171950_28107.txt`; 3,660 bytes; blob `4a632039836a97e22597017a799feb7400547d88`; readback verified. Local shell username/home-path details were omitted.
+- Runner preflight and final checks: root exactly `archive/` + `j.txt`; `j.txt` blob `764560bad2fc698e137162ce0f6295f567d1f178` unchanged; final recursive tree 466 entries, `truncated=false`. After adding the chat receipt, the assistant rechecked main: root still exactly `archive/` + `j.txt`; j.txt blob unchanged; recursive tree 467 entries, `truncated=false`.
+
+### Item-2 state and next bounded work
+
+CP52 closes the nested enum-reference identity question only. **Roadmap item 2 — FField/FProperty remains OPEN; `FPropertyLayoutValidated=NO`. UFunction/item 3 is still blocked.** No IDA work is authorized during stage 2.
+
+Do not repeat the already completed CP49 BoolProperty owner/offset mask grouping, CP49 StructProperty child-extent analysis, CP50 canonical EnumProperty/ByteProperty reconciliation, CP51 EnumProperty +0x70 underlying-FField materialization, or CP52 nested UEnum identity scan.
+
+Next bounded task: return to the still-open PropertyCollector and scalar-layout uncertainties using existing CP32/CP37/CP38 data first. Keep explicit:
+1. PropertyCollector's 30 child fields (23 StructProperty, 2 EnumProperty, 1 BoolProperty, 2 ObjectProperty, 1 IntProperty, 1 StrProperty), all exported names null and Offset_Internal candidates zero; its PropertiesSize candidate is 1 while max candidate field end is 96. Do not discard these fields or fold them into ordinary UStruct bounds.
+2. +0x34 and +0x40 remain zero across 132,274 canonical and 10,784 nested FFields; their meaning remains unknown.
+3. +0x38 remains raw flags with no promoted CPF bit names.
+4. +0x44 remains an Offset_Internal candidate; preserve the PropertyCollector exception.
+5. The StructProperty +8 discrepancy for `ST_WaterfallSettings_Material_Sewage` (target PropertiesSize/child max-end 200, referencing ElementSize candidate 208) remains unresolved; do not generalize alignment.
+6. Remaining per-class payload coverage for Object/Class/Interface/Weak/Soft/Lazy, Array/Map/Set/Optional, delegates and FieldPath still needs an evidence-based matrix.
+
+Begin CP53 with a bounded offline-first residual coverage/reconciliation pass over the already archived CP32/CP37/CP38 indexes and relevant reports. Its output should identify which exact per-class slots and semantic questions remain genuinely unclassified, distinguish known exact UObject/FField relations from file-backed candidates, and isolate PropertyCollector without rerunning the broad census. Only after reviewing that matrix should any new core read be proposed, and then only for finite known source addresses. Do not infer generic Unreal member names or flags from zeroes or offsets by analogy.
+
