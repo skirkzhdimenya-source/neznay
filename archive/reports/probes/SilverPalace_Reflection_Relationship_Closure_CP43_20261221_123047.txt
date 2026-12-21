@@ -1,0 +1,104 @@
+SILVER PALACE REFLECTION RELATIONSHIP CLOSURE — CP43
+====================================================
+CoreBytes=11733532672
+CoreSlide=0x4D0000
+RegistryObjects=375561
+CP32Bytes=15191073
+CP32SHA256=a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478
+CP32TypeRows=40639
+CanonicalUClassRows=8542
+UFieldBase=0x78C3E8410
+UFieldDerivedClassDescriptors=59
+UFieldDerivedRegistryObjects=43939
+UClassSuperGraphCycles=0
+UClassSuperGraphUnresolved=0
+
+UCLASS HEADER / CHILDREN / CDO VALIDATION
+UCLASS_HEADERS_VALID=8542
+UCLASS_HEADER_ERRORS=0
+UCLASS_CHILDREN_NON_NULL=2255
+UCLASS_CHILDREN_NULL=6287
+UCLASS_CHILDREN_READABLE_CLASSES=8542
+
+CLASSDEFAULTOBJECT COUNTS
+CDO_CLASSPRIVATE_MATCH=8535
+CDO_DEFAULT_NAME_PREFIX=8535
+CDO_FULL_RELATION_MATCH=8535
+CDO_NULL=7
+CDO_OUTER_SAME_AS_CLASS_OUTER=8535
+CDO_OUTER_TARGET_PACKAGE=8535
+CDO_REGISTRY_TARGET=8535
+CDO_UNIQUE_TARGETS=8535
+CDO_SHARED_TARGET_GROUPS=0
+
+CLASSWITHIN COUNTS
+CLASSWITHIN_REGISTRY_TARGET=8542
+CLASSWITHIN_TARGET_IS_CANONICAL_UCLASS=8542
+
+UFIELD NEXT GRAPH
+UFIELD_DERIVED_OBJECTS=43939
+UFIELD_HEADERS_READ=43939
+UFIELD_HEADER_ERRORS=0
+UFIELD_NEXT_EDGES=20224
+UFIELD_NEXT_CYCLES=0
+UFIELD_NEXT_ROOTS=23715
+UFIELD_NEXT_MULTIPLE_INDEGREE_TARGETS=0
+UFIELD_NEXT_DIFFERENT_OUTER=11
+UFIELD_NEXT_NULL=23715
+UFIELD_NEXT_SAME_OUTER=20213
+UFIELD_NEXT_UField_TARGET=20224
+UFIELD_NEXT_EXCEPTION source='DestroyWaitingList' source_va=0x789740610 source_class='Function' target_va=0x7883E1C10 target_name='LUA_OVERRIDES_LuaEventCenter' target_class='LuaOverridesClass' reason=DIFFERENT_OUTER
+UFIELD_NEXT_EXCEPTION source='OnCoreTick' source_va=0x78918D910 source_class='Function' target_va=0x78C260410 target_name='LUA_OVERRIDES_SPGameLuaCoreTicker' target_class='LuaOverridesClass' reason=DIFFERENT_OUTER
+UFIELD_NEXT_EXCEPTION source='_GetConvertedTextFromLocalizationIdsAndTryRemember' source_va=0x78919E110 source_class='Function' target_va=0x78BF7F010 target_name='LUA_OVERRIDES_SPGameMVVMViewModel' target_class='LuaOverridesClass' reason=DIFFERENT_OUTER
+UFIELD_NEXT_EXCEPTION source='OnInitialize' source_va=0x789216210 source_class='Function' target_va=0x78C181C10 target_name='LUA_OVERRIDES_LuaDelegateManager' target_class='LuaOverridesClass' reason=DIFFERENT_OUTER
+UFIELD_NEXT_EXCEPTION source='ExecuteUbergraph_BP_SPLuaGameInstanceDev' source_va=0x7885CFE10 source_class='Function' target_va=0x7887DB810 target_name='LUA_OVERRIDES_BP_SPLuaGameInstanceDev_C' target_class='LuaOverridesClass' reason=DIFFERENT_OUTER
+UFIELD_NEXT_EXCEPTION source='SetPercent' source_va=0x787956F10 source_class='Function' target_va=0x78BEC8810 target_name='LUA_OVERRIDES_UMG_Common_LoadingUI_C' target_class='LuaOverridesClass' reason=DIFFERENT_OUTER
+UFIELD_NEXT_EXCEPTION source='ExecuteUbergraph_UMG_Common_Toast' source_va=0x787957710 source_class='Function' target_va=0x78BECB810 target_name='LUA_OVERRIDES_UMG_Common_Toast_C' target_class='LuaOverridesClass' reason=DIFFERENT_OUTER
+UFIELD_NEXT_EXCEPTION source='NewEventDispatcher__DelegateSignature' source_va=0x787957F10 source_class='Function' target_va=0x78C47C810 target_name='LUA_OVERRIDES_UMG_Common_Dialog_C' target_class='LuaOverridesClass' reason=DIFFERENT_OUTER
+UFIELD_NEXT_EXCEPTION source='Gamepad_A_Event__DelegateSignature' source_va=0x78756A410 source_class='Function' target_va=0x78755A810 target_name='LUA_OVERRIDES_UMG_Popup_Confirm_Text_StartUp_C' target_class='LuaOverridesClass' reason=DIFFERENT_OUTER
+UFIELD_NEXT_EXCEPTION source='SetUserId' source_va=0x78763C510 source_class='Function' target_va=0x78BF7E810 target_name='LUA_OVERRIDES_UMG_Common_BottomPlayerInfo_C' target_class='LuaOverridesClass' reason=DIFFERENT_OUTER
+UFIELD_NEXT_EXCEPTION source='ExecuteUbergraph_UMG_MapView' source_va=0x7700B9F10 source_class='Function' target_va=0x775C00410 target_name='LUA_OVERRIDES_UMG_MapView_C' target_class='LuaOverridesClass' reason=DIFFERENT_OUTER
+
+UCLASS CHILDREN / UFIELDS NEXT CHAIN AUDIT
+UCLASS_CHILDREN_CHAINS=2255
+UCLASS_CHILDREN_NULL_HEADS=6287
+UCLASS_CHILDREN_TOTAL_MEMBERS=22422
+UCLASS_CHILDREN_TERMINATED_NULL=2255
+UCLASS_CHILDREN_CYCLE_CHAINS=0
+UCLASS_CHILDREN_HEAD_NOT_UFIELD=0
+UCLASS_CHILDREN_OUTER_MATCH=22411
+UCLASS_CHILDREN_OUTER_MISMATCH=11
+UCLASS_CHILDREN_SHARED_MEMBERS=0
+UFIELD_OBJECTS_OUTER_UCLASS=22469
+UFIELD_CLASS_OUTER_MISSING_FROM_CHILDREN=58
+UCLASS_CHILDREN_MEMBER_OUTER_NOT_UCLASS=11
+UCLASS_CHILDREN_ERRORS=0
+UCLASS_CHILDREN_AVG_LENGTH=9.943
+CHILD_OUTER_MISMATCH class='LuaEventCenter' class_va=0x78B47B010 child='LUA_OVERRIDES_LuaEventCenter' child_va=0x7883E1C10 child_class='LuaOverridesClass' child_outer=0x78ADF9910
+CHILD_OUTER_MISMATCH class='SPGameLuaCoreTicker' class_va=0x78B577C10 child='LUA_OVERRIDES_SPGameLuaCoreTicker' child_va=0x78C260410 child_class='LuaOverridesClass' child_outer=0x78ADF9910
+CHILD_OUTER_MISMATCH class='SPGameMVVMViewModel' class_va=0x78B578810 child='LUA_OVERRIDES_SPGameMVVMViewModel' child_va=0x78BF7F010 child_class='LuaOverridesClass' child_outer=0x78ADF9910
+CHILD_OUTER_MISMATCH class='LuaDelegateManager' class_va=0x78B5A5810 child='LUA_OVERRIDES_LuaDelegateManager' child_va=0x78C181C10 child_class='LuaOverridesClass' child_outer=0x78ADF9910
+CHILD_OUTER_MISMATCH class='UMG_Common_LoadingUI_C' class_va=0x78DAE1E10 child='LUA_OVERRIDES_UMG_Common_LoadingUI_C' child_va=0x78BEC8810 child_class='LuaOverridesClass' child_outer=0x78ADF9910
+CHILD_OUTER_MISMATCH class='UMG_Common_Toast_C' class_va=0x78DAE3610 child='LUA_OVERRIDES_UMG_Common_Toast_C' child_va=0x78BECB810 child_class='LuaOverridesClass' child_outer=0x78ADF9910
+CHILD_OUTER_MISMATCH class='UMG_Common_Dialog_C' class_va=0x78DB2C010 child='LUA_OVERRIDES_UMG_Common_Dialog_C' child_va=0x78C47C810 child_class='LuaOverridesClass' child_outer=0x78ADF9910
+CHILD_OUTER_MISMATCH class='BP_SPLuaGameInstanceDev_C' class_va=0x792A32A10 child='LUA_OVERRIDES_BP_SPLuaGameInstanceDev_C' child_va=0x7887DB810 child_class='LuaOverridesClass' child_outer=0x78ADF9910
+CHILD_OUTER_MISMATCH class='UMG_Popup_Confirm_Text_StartUp_C' class_va=0x795444610 child='LUA_OVERRIDES_UMG_Popup_Confirm_Text_StartUp_C' child_va=0x78755A810 child_class='LuaOverridesClass' child_outer=0x78ADF9910
+CHILD_OUTER_MISMATCH class='UMG_Common_BottomPlayerInfo_C' class_va=0x795543610 child='LUA_OVERRIDES_UMG_Common_BottomPlayerInfo_C' child_va=0x78BF7E810 child_class='LuaOverridesClass' child_outer=0x78ADF9910
+CHILD_OUTER_MISMATCH class='UMG_MapView_C' class_va=0x7C6FEE410 child='LUA_OVERRIDES_UMG_MapView_C' child_va=0x775C00410 child_class='LuaOverridesClass' child_outer=0x78ADF9910
+
+READ STATISTICS
+ReadRequests=52483
+ReadSuccesses=52483
+ReadFailures=0
+BytesReturned=4159312
+ElapsedSeconds=15.860
+CoreAccess=read-only
+CoreModified=NO
+NewCoreCapture=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDARead=NO
+IDAChanged=NO
+RELATIONSHIP_CLOSURE_STATUS=REVIEW_REQUIRED
+REPORT_PATH=/tmp/SilverPalace_Reflection_Relationship_Closure_CP43_20261221_123047.txt
