@@ -137,8 +137,30 @@ def archive_file(path, label):
         [f"repos/{REPO}/contents/{remote}?ref={BRANCH}"],
         f"{label}_EXISTENCE_CHECK", check=False
     )
+    local_blob = git_blob_sha(data)
     if existing is not None:
-        raise RuntimeError(f"Refusing to overwrite existing archive path: {remote}")
+        existing_info = json.loads(existing)
+        if existing_info.get("sha") != local_blob:
+            raise RuntimeError(f"Refusing to overwrite non-identical archive path: {remote}")
+        existing_readback = gh_bytes(
+            ["-H", "Accept: application/vnd.github.raw",
+             f"repos/{REPO}/contents/{remote}?ref={BRANCH}"],
+            f"{label}_EXISTING_READBACK"
+        )
+        if existing_readback != data:
+            raise RuntimeError(f"Existing archive path has different bytes: {remote}")
+        item = {
+            "path": remote, "commit": "ALREADY_PRESENT",
+            "blob": local_blob, "bytes": len(data),
+            "sha256": sha256(data), "readback": "VERIFIED",
+        }
+        UPLOADED.append(item)
+        emit(f"{label}_ARCHIVED_PATH={remote}")
+        emit(f"{label}_GIT_BLOB={local_blob}")
+        emit(f"{label}_BYTES={len(data)}")
+        emit(f"{label}_SHA256={item['sha256']}")
+        emit(f"{label}_READBACK=VERIFIED")
+        return item
     payload = {
         "message": f"Archive Silver Palace CP51 {path.name}",
         "content": base64.b64encode(data).decode("ascii"),
@@ -153,7 +175,6 @@ def archive_file(path, label):
     )
     response = json.loads(response_raw)
     remote_blob = response.get("content", {}).get("sha")
-    local_blob = git_blob_sha(data)
     if remote_blob != local_blob:
         raise RuntimeError(f"Git blob mismatch for {remote}: {remote_blob} != {local_blob}")
     readback = gh_bytes(
@@ -295,7 +316,7 @@ def main():
         archive_file(REPORT, "REPORT")
         archive_file(LOG, "TERMINAL_LOG")
         after = repo_invariants("POST_REPORT_AND_LOG")
-        GITHUB_ARCHIVE_STATUS = "SUCCESS"
+        GITHUB_ARCHIVE_STATUS = "IN_PROGRESS"
     except Exception as exc:
         GITHUB_ARCHIVE_STATUS = "FAILED"
         emit(f"GITHUB_ARCHIVE_ERROR={type(exc).__name__}: {exc}")
@@ -329,28 +350,67 @@ def main():
     emit(f"FINAL_TREE_TRUNCATED={str(final_state['tree_truncated']).lower()}")
     emit(f"GITHUB_ARCHIVE_STATUS={GITHUB_ARCHIVE_STATUS}")
     emit(f"RUNNER_EXIT_STATUS={0 if PROBE_EXIT_STATUS == 0 else 1}")
-    if PROBE_EXIT_STATUS != 0:
-        raise RuntimeError("CP51 probe failed; archived evidence is retained")
+    return 0 if PROBE_EXIT_STATUS == 0 else 1
+
+
+def best_effort_failure_archive(reason):
+    global GITHUB_ARCHIVE_STATUS
+    if GITHUB_ARCHIVE_STATUS == "SUCCESS":
+        return
+    if GITHUB_ARCHIVE_STATUS == "AUTH_REQUIRED":
+        return
+    try:
+        auth = subprocess.run(
+            ["gh", "auth", "status"], stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT
+        )
+        if auth.returncode:
+            GITHUB_ARCHIVE_STATUS = "AUTH_REQUIRED"
+            emit("FAILURE_ARCHIVE_AUTH=FAILED")
+            return
+        if not REPORT.exists():
+            write_diagnostic_report(reason)
+        LOG.write_text("\n".join(EVENTS) + "\n", encoding="utf-8")
+        final_state = repo_invariants("FAILURE_ARCHIVE_PREFLIGHT")
+        archive_file(REPORT, "FAILURE_REPORT")
+        archive_file(LOG, "FAILURE_TERMINAL_LOG")
+        final_state = repo_invariants("FAILURE_ARCHIVE_FINAL")
+        receipt_lines = [
+            "SILVER PALACE CP51 FAILURE FINALIZATION RECEIPT",
+            f"CP51_TAG={TAG}",
+            f"PROBE_EXIT_STATUS={PROBE_EXIT_STATUS}",
+            f"REASON={reason}",
+            "GITHUB_ARCHIVE_STATUS=SUCCESS_WITH_PROBE_OR_PRECHECK_FAILURE",
+            f"FINAL_STATE={json.dumps(final_state, sort_keys=True)}",
+        ]
+        for item in UPLOADED:
+            receipt_lines.append("ARCHIVED_FILE=" + json.dumps(item, sort_keys=True))
+        RECEIPT.write_text("\n".join(receipt_lines) + "\n", encoding="utf-8")
+        archive_file(RECEIPT, "FAILURE_FINALIZATION_RECEIPT")
+        repo_invariants("FAILURE_RECEIPT_FINAL")
+        GITHUB_ARCHIVE_STATUS = "SUCCESS_WITH_PROBE_OR_PRECHECK_FAILURE"
+    except Exception as archive_error:
+        GITHUB_ARCHIVE_STATUS = "FAILED"
+        emit(f"FAILURE_ARCHIVE_ERROR={type(archive_error).__name__}: {archive_error}")
 
 
 def run():
     status = 0
     try:
-        main()
+        status = main()
     except Exception as exc:
         status = 1
         emit(f"CP51_RUNNER_ERROR={type(exc).__name__}: {exc}")
         for line in traceback.format_exc().rstrip().splitlines():
             emit(line)
-        if not REPORT.exists():
-            write_diagnostic_report(f"{type(exc).__name__}: {exc}")
+        best_effort_failure_archive(f"{type(exc).__name__}: {exc}")
         emit(f"REPORT_LOCAL={REPORT}")
-        emit("GITHUB_ARCHIVE_STATUS=" + GITHUB_ARCHIVE_STATUS)
         emit("LOCAL_EVIDENCE_PRESERVED=YES")
     finally:
         if not LOG.exists():
             LOG.write_text("\n".join(EVENTS) + "\n", encoding="utf-8")
         emit(f"TERMINAL_LOG_LOCAL={LOG}")
+        emit(f"GITHUB_ARCHIVE_STATUS={GITHUB_ARCHIVE_STATUS}")
         emit(f"RUNNER_EXIT_STATUS={status}")
     return status
 
