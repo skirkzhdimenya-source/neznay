@@ -1,0 +1,43 @@
+CP33 CORRECTED SDK SEMANTIC INTEGRITY VALIDATION
+TAG=20261221_074130
+SOURCE_COMMIT=e018133b50ab3821794aaf0cc065e6fefe6aba68
+github.com
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+SOURCE_LOCAL_GIT_BLOB=d5a710bfdeedf1da7394859cf982140a38a40228
+SOURCE_STATUS=VERIFIED
+SDK_LOCAL_BYTES=15191073
+SDK_LOCAL_SHA256=a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478
+SDK_LOCAL_IDENTITY=VERIFIED
+MAIN_BEFORE=8291ccccd22b910496d0e7d897a9680d0ce87a50
+ROOT_BEFORE=archive j.txt
+J_TXT_BASELINE=373cef88ca2876c342b2a778cafdeff4b2d68986
+COMPILE_STATUS=0
+CP33_SELF_TEST=PASS
+CP33_SELF_TEST_CASES=8
+CP33_SELF_TEST_NEGATIVE_CASES=7
+SELF_TEST_EXIT_STATUS=0
+SELF_TEST_EXPECTED_CASE_COUNTS=VERIFIED
+CP33_AUDIT_ERROR=0x75A8B0E10.source child head: zero address must be represented as null
+SILVER PALACE CP33 — CANONICAL SDK SEMANTIC INTEGRITY VALIDATION
+=================================================================
+Read-only validation of the archived CP32 gzip. No core read, process attach, live-memory read, game write or IDA mutation.
+INPUT_PATH=/tmp/SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz
+VALIDATION_ERROR=AuditError: 0x75A8B0E10.source child head: zero address must be represented as null
+FPropertyLayoutValidated=NO
+AUDIT_STATUS=REVIEW_REQUIRED
+PROBE_EXIT_STATUS=2
+REPORT_PATH=/tmp/SilverPalace_CP33_SDK_Semantic_Integrity_Failure_20261221_074138.txt
+REPORT_BYTES=508
+REPORT_SHA256=3e3f0b3ed1fded5663ed51d90be33b14a043c7a32365cc0610359acd4e5fe76b
+PROBE_EXIT_STATUS=2
+AUDIT_STATUS=REVIEW_REQUIRED
+PROBE_EXIT_STATUS=2
+REPORT_PATH=/tmp/SilverPalace_CP33_SDK_Semantic_Integrity_Failure_20261221_074138.txt
+REPORT_BYTES=508
+REPORT_SHA256=3e3f0b3ed1fded5663ed51d90be33b14a043c7a32365cc0610359acd4e5fe76b
+TERMINAL_LOG_PATH=/tmp/SilverPalace_CP33_Corrected_Terminal_20261221_074130.txt
+TERMINAL_LOG_SEALED=YES
