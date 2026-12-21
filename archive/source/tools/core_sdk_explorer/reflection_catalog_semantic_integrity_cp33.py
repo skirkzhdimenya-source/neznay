@@ -697,8 +697,8 @@ def write_failure_report(error, input_path, exit_status):
         "AUDIT_STATUS=REVIEW_REQUIRED" if exit_status == 2 else "AUDIT_STATUS=ERROR",
         f"PROBE_EXIT_STATUS={exit_status}",
     ]
-    report_path.write_text("\\n".join(report) + "\\n", encoding="utf-8")
-    print("\\n".join(report))
+    report_path.write_text("\n".join(report) + "\n", encoding="utf-8")
+    print("\n".join(report))
     print(f"REPORT_PATH={report_path}")
     print(f"REPORT_BYTES={report_path.stat().st_size}")
     print(f"REPORT_SHA256={sha256_file(report_path)}")
