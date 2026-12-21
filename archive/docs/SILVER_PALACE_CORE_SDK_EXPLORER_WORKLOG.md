@@ -3738,3 +3738,25 @@ Updated guide: `archive/docs/SILVER_PALACE_SDK_NAVIGATOR_CP34.md`, blob `b6bcba5
 Next user run must re-download the immutable corrected source, run `py_compile`, all 10 synthetic checks, build a fresh local SQLite path from the existing pinned CP32 gzip, execute the read-only `check`, then archive report and sealed terminal log. The previous database path was reported in the failed run, but build was skipped before DB creation; still use a new timestamped output path to preserve the no-overwrite rule.
 
 Current status remains `PREPARED_NOT_RUN`. No CP32 regeneration, core read/capture, process attach, live-memory read, game write or IDA mutation. `FPropertyLayoutValidated=NO` remains.
+
+## CP34 successful corrected build and database integrity check — 20261221_080718
+
+The user's corrected CP34 run on macOS succeeded using immutable source commit `644ef9b0998fc5caeff0fe1ce37f225922a60e4b` (Git blob `c5a12da11f95aff2e25107c5fd99141355a71a69`) and the pinned CP32 canonical gzip (15,191,073 bytes; SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`). The 10-case synthetic self-test passed; `py_compile=0`. The user wrapper reports `CP34_SELF_TEST_NEGATIVE_CASES=0` and `SELF_TEST_EXPECTED_CASES=VERIFIED`.
+
+The local derived SQLite database was built successfully:
+- Path: `/Users/denisrazuvaev/SilverPalace_SDK_Navigator_CP34_20261221_080718.sqlite`
+- Size: 831,987,712 bytes
+- SHA-256: `2c011ca9c3c0b7ca4dfd6b12c55813501b3cebb8b6e1bf8addaacaea0cf4112a`
+- Build exit status 0; `SQLITE_INTEGRITY_CHECK=ok`; database is opened read-only by the Navigator.
+- Original CP32 source gzip was not modified.
+
+The read-only database check passed with exit status 0. Counts: 40,639 types (8,542 UCLASS / 23,141 UFUNCTION / 8,956 USCRIPTSTRUCT), 32,726 chains, 53 aliases, 132,274 fields. Additional verified relationships: 32,779 type→chain refs; 7,860 NULL child-chain types; 12,557 SuperStruct edges / 28,082 NULL roots; 99,548 FField.Next edges / 32,726 NULL terminals; 132,274 chain-field refs. Every reported dangling-reference category is 0. `DATABASE_CHECK=PASS`; `DATABASE_MODE=READ_ONLY`; `FPropertyLayoutValidated=NO` remains unchanged.
+
+Archived artifacts:
+- Build report: [SilverPalace_SDK_Navigator_CP34_Run_20261221_080718.txt](https://github.com/skirkzhdimenya-source/neznay/blob/main/archive/reports/probes/SilverPalace_SDK_Navigator_CP34_Run_20261221_080718.txt), Git blob `9b075346c1e758c1a2022fc1c21570400886fd40`, local/remote blob equality and report readback VERIFIED.
+- Sealed terminal log: [SilverPalace_SDK_Navigator_CP34_Terminal_20261221_080718.txt](https://github.com/skirkzhdimenya-source/neznay/blob/main/archive/reports/probes/SilverPalace_SDK_Navigator_CP34_Terminal_20261221_080718.txt), SHA-256 `4634411eb6892bf0b3fe71a18dbf95b49bdb5160e073d029c3a14c18771f9eae`, Git blob `cb7c3cce738bebc95d5342871a7335569c0a0a4a`, local/remote blob equality and terminal readback VERIFIED.
+- User-pasted terminal output: normalized Chat Receipt [SilverPalace_SDK_Navigator_CP34_Chat_Receipt_20261221_080718.txt](https://github.com/skirkzhdimenya-source/neznay/blob/main/archive/reports/probes/SilverPalace_SDK_Navigator_CP34_Chat_Receipt_20261221_080718.txt), Git blob `32e6cafb4691e71f9f41de3ab2538fa7f1262d27`, exact GitHub content readback VERIFIED. It is explicitly not described as byte-identical to the local Terminal log.
+
+The user's final wrapper reports `GITHUB_ARCHIVE_STATUS=SUCCESS`; root exactly `archive` + `j.txt`; unchanged `j.txt` blob `373cef88ca2876c342b2a778cafdeff4b2d68986`; full recursive tree 363 entries, `truncated=false`. The archived terminal log commit is `24f57110327a9033c3b6a353027f70195f70324a`.
+
+**Current CP34 status: BUILD_AND_DATABASE_CHECK_COMPLETE; INTERACTIVE_SHELL_SMOKE_TEST_PENDING.** The next acceptance step is to launch the shell against the new database and exercise representative commands (at minimum `help`, `stats`, a type lookup, and a field/chain lookup). Do not mark the entire Navigator workstream complete until those interactive commands return valid results. No core capture/read, live process attachment/read, game write or IDA mutation occurred. `FPropertyLayoutValidated=NO` remains.
