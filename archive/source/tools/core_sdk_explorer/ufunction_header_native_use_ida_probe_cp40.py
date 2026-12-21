@@ -67,6 +67,7 @@ MAX_XREFS_PER_STRING = 12
 MAX_ANCHORED_FUNCTIONS = 50
 MAX_NAME_ROWS = 120
 MAX_OFFSET_SITES_PER_FUNCTION = 80
+MAX_OFFSET_WINDOWS_PER_FUNCTION = 12
 MAX_TARGET_FUNCTIONS = 18
 MAX_TARGET_INSTRUCTIONS = 18
 MAX_SAMPLE_FUNCTIONS = 12
@@ -400,12 +401,15 @@ def emit_anchored_function(function, reason, decompile=False):
     )
     sites = scan_exact_candidate_operands(function)
     add(f"  EXACT_TARGET_DISPLACEMENT_SITES={len(sites)}")
-    for site in sites[:MAX_OFFSET_SITES_PER_FUNCTION]:
+    for site_index, site in enumerate(sites[:MAX_OFFSET_SITES_PER_FUNCTION]):
         add(
             f"  OFFSET_SITE ea=0x{site['ea']:X} disp=+0x{site['displacement']:X} "
             f"mnemonic={site['mnemonic']} op={site['operand_index']} instruction={site['instruction']}"
         )
-        emit_disasm_window(function, site["ea"])
+        if site_index < MAX_OFFSET_WINDOWS_PER_FUNCTION:
+            emit_disasm_window(function, site["ea"])
+    if len(sites) > MAX_OFFSET_WINDOWS_PER_FUNCTION:
+        add(f"  OFFSET_WINDOWS_TRUNCATED shown={MAX_OFFSET_WINDOWS_PER_FUNCTION} total_sites={len(sites)}")
     if len(sites) > MAX_OFFSET_SITES_PER_FUNCTION:
         add(f"  OFFSET_SITES_TRUNCATED shown={MAX_OFFSET_SITES_PER_FUNCTION} total={len(sites)}")
     emit_calls(function)
