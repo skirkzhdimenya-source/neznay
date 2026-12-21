@@ -3883,3 +3883,26 @@ The bundle strings alone do not prove the core/IDA executable match. The existin
 Next user action: run the commit-pinned Terminal block that downloads CP1, CP2 and CP35 from immutable commit `043d4e119cbec593cdcc364f3f7f654b9de87e8a`, checks each Git blob, runs `py_compile` and the five CP35 self-tests, executes the read-only identity probe, then automatically archives its report and terminal log to `archive/reports/probes/` with Git blob equality, byte readback, root layout, unchanged `j.txt`, and `truncated=false` checks.
 
 If UUID matches, proceed to a narrow Reflection-rooted native-use trace for the remaining FProperty scalar/link semantics. If it mismatches, first locate/use the correct executable identity for this core; do not apply IDA offsets across builds. In either case keep `FPropertyLayoutValidated=NO` until all layout fields and relationships are independently confirmed.
+
+
+## CP35 first user run — embedded core UUID equals IDA UUID; comparison-format bug corrected
+
+User ran the initial CP35 on the existing core `/Users/denisrazuvaev/sp.multikey.core`. Source hashes and compilation passed; all five original parser self-tests passed. The probe found exactly one embedded main ARM64 `MH_EXECUTE` header:
+- Header file offset `0x114000`, runtime VA `0x1004D0000`, preferred text base `0x100000000`, slide `0x4D0000`, segment index 0.
+- Exactly one `LC_UUID` was found.
+- Core UUID raw hex: `149022EB5FDB350F8818F8AB7AE9DAA0`.
+- CP26 IDA UUID: `149022EB-5FDB-350F-8818-F8AB7AE9DAA0`.
+
+**Interpretation correction:** these represent the exact same 16 UUID bytes. Initial CP35 returned `IDA_UUID_MATCH=NO` only because it compared an unhyphenated hex string to a hyphenated UUID literal. Its `IDENTITY_STATUS=MISMATCH` and exit code 3 are therefore invalid conclusions, not evidence of different executables. The core/IDA Mach-O UUID match is established by normalizing the formatting; exact executable SHA equality is not asserted from this LC_UUID comparison alone.
+
+The pasted output is preserved as a normalized Chat Receipt (not byte-identical to local report/log): `archive/reports/probes/SilverPalace_Core_IDA_Image_Identity_CP35_Chat_Receipt_20261221_080109.txt`. The actual report and terminal log were separately uploaded by the user's wrapper and both Git blob/readback checks passed:
+- Report: `archive/reports/probes/SilverPalace_Core_IDA_Image_Identity_CP35_Report_20261221_080109.txt`, blob `763b9335d6a2baa1113334b60d97de2322410554`, readback VERIFIED.
+- Terminal log: `archive/reports/probes/SilverPalace_Core_IDA_Image_Identity_CP35_Terminal_20261221_080109.txt`, blob `cb8a899a3e3438e707bc7cf94937a5d03dc3d903`, readback VERIFIED.
+
+The wrapper failed after those two uploads: it placed the main probe block in a `...` pipeline with `tee`, so `J_TXT_BASELINE` and other shell variables were set in a subshell and were unavailable to the parent during the final repository-invariant gate. Thus the user did **not** obtain final `ROOT_LAYOUT_VALID`, `J_TXT_UNCHANGED`, or `TREE_TRUNCATED` markers from that run. Do not claim those checks from the first run.
+
+### CP35 source correction
+
+The source path `archive/source/tools/core_sdk_explorer/core_ida_image_identity_probe_cp35.py` has been updated on current `main` to normalize UUIDs before comparison (remove hyphens, uppercase, validate exactly 32 hex digits). Added self-tests cover plain and hyphenated UUID normalization, mixed-format equality, and invalid input. The original source commit remains immutable and is retained for audit; the corrected run must pin the new immutable commit/blob.
+
+**Status:** core executable `LC_UUID` equals active IDA image `LC_UUID`; corrected CP35 source committed but rerun pending. The corrected probe still reads only the existing core. The wrapper must avoid pipeline subshell variable loss (capture its main block to a log with simple redirection, then display the log) and must complete root/j.txt/tree verification after both uploads. Keep `FPropertyLayoutValidated=NO`; the next research step after the corrected gate is a targeted Reflection-native FProperty-use trace, not another broad scan.
