@@ -3539,3 +3539,38 @@ Updated the validator at [reflection_catalog_semantic_integrity_cp33.py](https:/
 Status: `CORRECTED_SOURCE_PREPARED_NOT_RUN`. Do not mark the semantic audit complete until this corrected exact source passes Mac `py_compile`, all 8 synthetic test cases, and the full pinned CP32 gzip audit. Use the same already-present dataset; do not regenerate CP32 or read the original core. The corrected probe still produces timestamped failure reports on semantic exceptions.
 
 `FPropertyLayoutValidated=NO` remains. If the corrected CP33 run passes, the next step is a readable SDK index/API navigation view; FProperty payload-layout reconstruction remains a separate later stage.
+
+
+## CP33 second corrected user run — source zero ChildProperties sentinel identified
+
+The user ran corrected source commit `e018133b50ab3821794aaf0cc065e6fefe6aba68`, Git blob `d5a710bfdeedf1da7394859cf982140a38a40228`, against the pinned CP32 gzip. Source and SDK identities matched. macOS `py_compile=0`; all 8 synthetic tests passed (7 negative). The real offline audit returned `REVIEW_REQUIRED` at type `0x75A8B0E10`:
+
+```text
+0x75A8B0E10.source child head: zero address must be represented as null
+AUDIT_STATUS=REVIEW_REQUIRED
+PROBE_EXIT_STATUS=2
+```
+
+This second rejection is another CP33 validator overconstraint, not evidence that the SDK gzip is corrupt. Exact CP32 source inspection explains the distinction:
+- CP32 copies the original `child_properties` object into each type's `source_metadata`, excluding only the large `field_addresses` list. Thus the original source `head` sentinel `"0x0"` is deliberately preserved there.
+- Separately, CP32 normalizes the exported `child_chain_ref` using `None if not head else fmt(head)`; therefore a no-chain type has `source_metadata.child_properties.head == "0x0"` while `sdk_type.child_chain_ref == null`.
+- CP33's strict address parser incorrectly rejected the preserved source sentinel when validating the raw source metadata. The normalized SDK reference policy remains correct: exported refs must use null, not zero.
+
+Second-run evidence was archived without overwriting the first attempt:
+- Failure report: `archive/reports/probes/SilverPalace_CP33_Corrected_SDK_Semantic_Integrity_20261221_074130.txt`; SHA-256 `3e3f0b3ed1fded5663ed51d90be33b14a043c7a32365cc0610359acd4e5fe76b`; Git blob `241be0971cf258fd97aaa83ba2bc59b0d0bfb166`; upload commit `afdfdb40c6c199c50ba2d6a93d08998e982f398f`; readback VERIFIED.
+- Sealed terminal log: `archive/reports/probes/SilverPalace_CP33_Corrected_Terminal_20261221_074130.txt`; SHA-256 `727fb1166bc4dc9b28f2b2e09ac8fb78ec6795ac37e511cf78b6b7b5976f395e`; Git blob `67996b4b5fd51543bbb5cd4caa20ab889de1ecfd`; upload commit `8aaa342e05bd7a3a47291599e3b7bd13619b686e`; readback VERIFIED.
+- User-pasted terminal result preserved as normalized Chat Receipt (not a byte-identical local log): `archive/reports/probes/SilverPalace_CP33_Corrected_Chat_Receipt_20261221_074130.txt`; Git blob `65cb45188d0eef40e10172536f9763c7405dea1b`; receipt readback VERIFIED.
+
+The second-run wrapper itself reported `GITHUB_ARCHIVE_STATUS=SUCCESS`; root exactly `archive` + `j.txt`; unchanged `j.txt` blob `373cef88ca2876c342b2a778cafdeff4b2d68986`; complete recursive tree 351 entries, `truncated=false`. CP33 semantic status nevertheless remains REVIEW_REQUIRED until a corrected validator run passes.
+
+### CP33 corrected for source NULL_HEAD sentinel — prepared, not run
+
+Updated `archive/source/tools/core_sdk_explorer/reflection_catalog_semantic_integrity_cp33.py`:
+- Immutable source commit: `3f8fcdfaef815094bb0722f6e5e0f6f83670e96a`.
+- Git blob: `2ad3bd1fc018babcfc411ba0913efbdfaeddf6a6`.
+- Exact GitHub readback verified.
+- Address parsing now accepts only the exact raw source sentinel `"0x0"` as null, and only for `source_metadata.child_properties.head`. All normalized SDK references (including `child_chain_ref`) continue to reject zero addresses.
+- Synthetic fixture now includes a UCLASS/NULL_HEAD row with raw `head="0x0"`, normalized `child_chain_ref=null`, zero fields, and false chain-storage marker. Added an explicit negative test proving that a top-level `child_chain_ref="0x0"` remains invalid.
+- Self-test target: 9 total cases, 8 negative. The new source is `PREPARED_NOT_RUN`; user-side compile, 9 tests, and full CP32 gzip audit are still pending.
+
+No CP32 gzip regeneration or schema change. No core read/capture, process attach, live-memory read, game write or IDA mutation. `FPropertyLayoutValidated=NO` remains.
