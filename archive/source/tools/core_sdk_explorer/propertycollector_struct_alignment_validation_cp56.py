@@ -381,7 +381,7 @@ def audit(cp49_report_path, cp37_db_path, output_path, tag):
             f"CP37_MANIFEST_COUNTS={manifest_counts!r}",
             f"CP56_UNIQUE_STRUCT_TARGETS={len(records)}",
             f"CP56_STRUCTPROPERTY_REFERENCES={reference_rows_total}",
-            f"CP56_ALIGNMENT_CANDIDATE_COUNTS={dict(sorted(alignment_counts.items()))!r}",
+            f"CP56_ALIGNMENT_CANDIDATE_COUNTS={dict(sorted(alignment_counts.items(), key=lambda item: (-1 if item[0] is None else item[0])))!r}",
             f"CP56_TARGET_FORMULA_PASS={formula_passes}",
             f"CP56_CHILD_EXTENT_PASS={extent_passes}",
             f"CP56_FAILURE_ROWS={len(failures)}",
