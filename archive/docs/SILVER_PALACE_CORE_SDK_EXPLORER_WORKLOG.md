@@ -3574,3 +3574,39 @@ Updated `archive/source/tools/core_sdk_explorer/reflection_catalog_semantic_inte
 - Self-test target: 9 total cases, 8 negative. The new source is `PREPARED_NOT_RUN`; user-side compile, 9 tests, and full CP32 gzip audit are still pending.
 
 No CP32 gzip regeneration or schema change. No core read/capture, process attach, live-memory read, game write or IDA mutation. `FPropertyLayoutValidated=NO` remains.
+
+
+## CP33 third attempt — stale self-test indices after adding NULL_HEAD fixture
+
+The user ran CP33 source commit `3f8fcdfaef815094bb0722f6e5e0f6f83670e96a`, blob `2ad3bd1fc018babcfc411ba0913efbdfaeddf6a6`, against the exact CP32 gzip (15,191,073 bytes; SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`). Source and SDK identity passed; macOS `py_compile=0`. The self-test exited 1 before the full CP33 data audit:
+
+```text
+AuditError: Negative self-test accepted invalid fixture: misordered chain
+SELF_TEST_EXIT_STATUS=1
+```
+
+Source review identified a stale fixture index after the prior addition of the no-chain UCLASS row:
+- Synthetic record indices are now: manifest 0; sdk_type 1–4; sdk_chain 5–6; sdk_alias 7; sdk_field 8–10.
+- The misordered-chain negative test still wrote `bad[4]["field_refs"]`, which changes a `sdk_type` row, not a chain. The validator correctly had no reason to reject the fixture, exposing a test-targeting bug.
+- The alias Outer negative test also still targeted index 6 (the second chain), and the chain-source-backlink test targeted index 5 rather than index 6. These indexes are corrected together.
+- The updated tests now use a small `fixture_row(records, index, expected_kind, label)` helper that asserts the intended record_type before applying each mutation. This prevents a future fixture extension from silently moving a test mutation onto the wrong record.
+
+The user's raw terminal excerpt has been retained as a normalized Chat Receipt (not a byte-identical local terminal log):
+- `archive/reports/probes/SilverPalace_CP33_Final_PreSelfTest_Failure_Chat_Receipt_20261221_074758.txt`
+- Git blob `cbf4e3030d83f887481a0180de819d993b365e96`
+- Receipt commit `06c1942bb67b3ed3b3a7e267e6d9c468f4ff2954`
+- Exact GitHub content readback VERIFIED.
+
+### CP33 self-test index correction — prepared, not run
+
+Updated `archive/source/tools/core_sdk_explorer/reflection_catalog_semantic_integrity_cp33.py`:
+- New immutable source commit: `99149611ce34d537c18cf2ffc52039e9a0faef37`.
+- Git blob: `bd98b2f60b5032c0a2f6ecab508e2a820954e707`.
+- Exact GitHub source readback VERIFIED.
+- Corrected misordered-chain target to sdk_chain index 5.
+- Corrected alias Outer target to sdk_alias index 7.
+- Corrected chain-source-backlink target to sdk_chain index 6.
+- Added expected-record-type guards for those edits, as well as storage-marker and zero child_chain_ref mutations.
+- Test target remains 9 total (1 positive fixture + 8 negative cases). This source is `PREPARED_NOT_RUN`; do not assume the corrected self-test or full semantic audit passes before the next Mac run.
+
+Third attempt did not reach CP32 file parsing; it generated no CP33 semantic report. The wrapper stopped at the failing self-test before its report/log archive stage. No CP32 regeneration, core read/capture, process attach, live-memory read, game write or IDA mutation occurred. `FPropertyLayoutValidated=NO` remains.
