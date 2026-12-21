@@ -1,0 +1,679 @@
+SILVER PALACE FPROPERTY FLAGS NATIVE TRACE — CP36
+================================================
+Purpose: resolve the native receiver/class provenance of the UE-rooted +0x38 bit-test function at 0x1013A3910.
+This is a narrow static IDA trace rooted in the existing UClass* string xref and FProperty pure-virtual fallback anchors.
+No broad displacement census, process attach, live-memory read, game write, byte patch, type mutation or IDB rename is performed.
+EXPECTED_IMAGEBASE=0x100000000
+ACTUAL_IMAGEBASE=0x100000000
+INPUT_FILE=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+INPUT_FILE_UUID=149022EB5FDB350F8818F8AB7AE9DAA0
+EXPECTED_CORE_MATCHED_UUID=149022EB5FDB350F8818F8AB7AE9DAA0
+INPUT_UUID_MATCH=YES
+
+A. TARGET FUNCTION BODY
+
+FUNCTION_TARGET label=UClass_pointer_type_string_candidate requested_ea=0x1013A3910 current_name='sub_1013A3910'
+FUNCTION=0x1013A3910-0x1013A39AC size=0x9C name='sub_1013A3910'
+  0x1013A3910: SUB             SP, SP, #0x20
+  0x1013A3914: STP             X29, X30, [SP,#0x10+var_s0]
+  0x1013A3918: ADD             X29, SP, #0x10
+  0x1013A391C: LDR             X9, [X0,#0x38]
+  0x1013A3920: TBNZ            X9, #0x38, loc_1013A395C ; '8'
+  0x1013A3924: TBZ             X9, #0x32, loc_1013A3994 ; '2'
+  0x1013A3928: LDR             W9, [X3,#8]
+  0x1013A392C: LDR             X10, [X3]
+  0x1013A3930: ADRL            X11, word_10A89FC26
+  0x1013A3938: CMP             W9, #0
+  0x1013A393C: CSEL            X9, X11, X10, EQ
+  0x1013A3940: STR             X9, [SP,#0x10+var_10]
+  0x1013A3944: ADRL            X0, aTsubclassofS; "TSubclassOf<%s>"
+  0x1013A394C: BL              sub_100F8B23C
+  0x1013A3950: LDP             X29, X30, [SP,#0x10+var_s0]
+  0x1013A3954: ADD             SP, SP, #0x20 ; ' '
+  0x1013A3958: RET
+  0x1013A395C: TBNZ            W2, #8, loc_1013A3994
+  0x1013A3960: LDR             W9, [X3,#8]
+  0x1013A3964: LDR             X10, [X3]
+  0x1013A3968: ADRL            X11, word_10A89FC26
+  0x1013A3970: CMP             W9, #0
+  0x1013A3974: CSEL            X9, X11, X10, EQ
+  0x1013A3978: STR             X9, [SP,#0x10+var_10]
+  0x1013A397C: ADRL            X0, aT_1015; "T"
+  0x1013A3984: BL              sub_100F8B23C
+  0x1013A3988: LDP             X29, X30, [SP,#0x10+var_s0]
+  0x1013A398C: ADD             SP, SP, #0x20 ; ' '
+  0x1013A3990: RET
+  0x1013A3994: ADRL            X1, aUclass_1; "UClass*"
+  0x1013A399C: MOV             X0, X8
+  0x1013A39A0: LDP             X29, X30, [SP,#0x10+var_s0]
+  0x1013A39A4: ADD             SP, SP, #0x20 ; ' '
+  0x1013A39A8: B               sub_100F84164
+INSTRUCTIONS_SHOWN=34
+DECOMPILER_STATUS=OK
+PSEUDOCODE_BEGIN
+_QWORD *__usercall sub_1013A3910@<X0>(__int64 a1@<X0>, __int16 a2@<W2>, __int64 a3@<X3>, _QWORD *a4@<X8>)
+{
+  __int64 v4; // x9
+  __int16 *v5; // x9
+  __int16 *v7; // x9
+
+  v4 = *(_QWORD *)(a1 + 56);
+  if ( (v4 & 0x100000000000000LL) == 0 )
+  {
+    if ( (v4 & 0x4000000000000LL) != 0 )
+    {
+      if ( *(_DWORD *)(a3 + 8) != 0 )
+        v5 = *(__int16 **)a3;
+      else
+        v5 = &word_10A89FC26;
+      return sub_100F8B23C(a4, L"TSubclassOf<%s>", v5);
+    }
+    return (_QWORD *)sub_100F84164(a4, L"UClass*");
+  }
+  if ( (a2 & 0x100) != 0 )
+    return (_QWORD *)sub_100F84164(a4, L"UClass*");
+  if ( *(_DWORD *)(a3 + 8) != 0 )
+    v7 = *(__int16 **)a3;
+  else
+    v7 = &word_10A89FC26;
+  return sub_100F8B23C(a4, "T", v7);
+}
+
+PSEUDOCODE_END
+DIRECT_CODE_REFS_TO=0
+
+B. TARGET FUNCTION AND STRING XREFS
+
+XREFS_TO label=target_0x1013A3910 target=0x1013A3910 name='sub_1013A3910'
+XREF_COUNT=2
+XREF from=0x10B637D58 type=1 iscode=False function=<none> insn=DCQ sub_1013A3910
+
+DATA_NEIGHBORHOOD label=target_0x1013A3910_xref_10B637D58 anchor_cell=0x10B637D58
+     qword ea=0x10B637D08 value=0x101383B98 function=0x101383B98:sub_101383B98
+     qword ea=0x10B637D10 value=0x10138235C function=0x10138235C:sub_10138235C
+     qword ea=0x10B637D18 value=0x1013D373C function=0x1013D373C:sub_1013D373C
+     qword ea=0x10B637D20 value=0x1013D3744 function=0x1013D3744:sub_1013D3744
+     qword ea=0x10B637D28 value=0x1012E3410 function=0x1012E3410:sub_1012E3410
+     qword ea=0x10B637D30 value=0x10137AE70 function=0x10137AE70:sub_10137AE70
+     qword ea=0x10B637D38 value=0x10137AE7C function=0x10137AE7C:sub_10137AE7C
+     qword ea=0x10B637D40 value=0x10137AEC0 function=0x10137AEC0:sub_10137AEC0
+     qword ea=0x10B637D48 value=0x10137AEF0 function=0x10137AEF0:sub_10137AEF0
+     qword ea=0x10B637D50 value=0x1013A3B60 function=0x1013A3B60:sub_1013A3B60
+  => qword ea=0x10B637D58 value=0x1013A3910 function=0x1013A3910:sub_1013A3910
+     qword ea=0x10B637D60 value=0x1013845DC function=0x1013845DC:sub_1013845DC
+     qword ea=0x10B637D68 value=0x1013B76D0 function=0x1013B76D0:sub_1013B76D0
+     qword ea=0x10B637D70 value=0x1013B76F8 function=0x1013B76F8:sub_1013B76F8
+     qword ea=0x10B637D78 value=0x1013B7700 function=0x1013B7700:sub_1013B7700
+     qword ea=0x10B637D80 value=0x1013B7BBC function=0x1013B7BBC:sub_1013B7BBC
+     qword ea=0x10B637D88 value=0x1013B7AD8 function=0x1013B7AD8:sub_1013B7AD8
+     qword ea=0x10B637D90 value=0x1013B7C9C function=0x1013B7C9C:sub_1013B7C9C
+     qword ea=0x10B637D98 value=0x101383ED8 function=0x101383ED8:sub_101383ED8
+     qword ea=0x10B637DA0 value=0x101383BEC function=0x101383BEC:sub_101383BEC
+XREF from=0x10B646A00 type=1 iscode=False function=<none> insn=DCQ sub_1013A3910
+
+DATA_NEIGHBORHOOD label=target_0x1013A3910_xref_10B646A00 anchor_cell=0x10B646A00
+     qword ea=0x10B6469B0 value=0x101383B98 function=0x101383B98:sub_101383B98
+     qword ea=0x10B6469B8 value=0x10138235C function=0x10138235C:sub_10138235C
+     qword ea=0x10B6469C0 value=0x1013D373C function=0x1013D373C:sub_1013D373C
+     qword ea=0x10B6469C8 value=0x1013D3744 function=0x1013D3744:sub_1013D3744
+     qword ea=0x10B6469D0 value=0x1012E3410 function=0x1012E3410:sub_1012E3410
+     qword ea=0x10B6469D8 value=0x10137AE70 function=0x10137AE70:sub_10137AE70
+     qword ea=0x10B6469E0 value=0x10137AE7C function=0x10137AE7C:sub_10137AE7C
+     qword ea=0x10B6469E8 value=0x10137AEC0 function=0x10137AEC0:sub_10137AEC0
+     qword ea=0x10B6469F0 value=0x10137AEF0 function=0x10137AEF0:sub_10137AEF0
+     qword ea=0x10B6469F8 value=0x1013A3B60 function=0x1013A3B60:sub_1013A3B60
+  => qword ea=0x10B646A00 value=0x1013A3910 function=0x1013A3910:sub_1013A3910
+     qword ea=0x10B646A08 value=0x1013845DC function=0x1013845DC:sub_1013845DC
+     qword ea=0x10B646A10 value=0x1013B76D0 function=0x1013B76D0:sub_1013B76D0
+     qword ea=0x10B646A18 value=0x1013B76F8 function=0x1013B76F8:sub_1013B76F8
+     qword ea=0x10B646A20 value=0x1013B7700 function=0x1013B7700:sub_1013B7700
+     qword ea=0x10B646A28 value=0x1013B7BBC function=0x1013B7BBC:sub_1013B7BBC
+     qword ea=0x10B646A30 value=0x1013B7AD8 function=0x1013B7AD8:sub_1013B7AD8
+     qword ea=0x10B646A38 value=0x1013B7C9C function=0x1013B7C9C:sub_1013B7C9C
+     qword ea=0x10B646A40 value=0x101383ED8 function=0x101383ED8:sub_101383ED8
+     qword ea=0x10B646A48 value=0x101383BEC function=0x101383BEC:sub_101383BEC
+
+XREFS_TO label=UClass_star_string_0x10A9066B8 target=0x10A9066B8 name='aUclass_1'
+XREF_COUNT=1
+XREF from=0x1013A3994 type=1 iscode=False function=0x1013A3910:sub_1013A3910 insn=ADRL            X1, aUclass_1; "UClass*"
+
+C. RELATED FPROPERTY PURE-VIRTUAL FALLBACK XREFS
+
+XREFS_TO label=FProperty_GetCPPType_PureVirtualFallback target=0x1013843C8 name='sub_1013843C8'
+XREF_COUNT=3
+XREF from=0x10B633628 type=1 iscode=False function=<none> insn=DCQ sub_1013843C8
+
+DATA_NEIGHBORHOOD label=FProperty_GetCPPType_PureVirtualFallback_xref_10B633628 anchor_cell=0x10B633628
+     qword ea=0x10B6335D8 value=0x1012D8338 function=0x1012D8338:nullsub_1457
+     qword ea=0x10B6335E0 value=0x1012DA174 function=0x1012DA174:nullsub_1461
+     qword ea=0x10B6335E8 value=0x1012D7634 function=0x1012D7634:sub_1012D7634
+     qword ea=0x10B6335F0 value=0x1012DA2A8 function=0x1012DA2A8:sub_1012DA2A8
+     qword ea=0x10B6335F8 value=0x1012DA0D4 function=0x1012DA0D4:nullsub_1460
+     qword ea=0x10B633600 value=0x101378D68 function=0x101378D68:sub_101378D68
+     qword ea=0x10B633608 value=0x10129EE88 function=0x10129EE88:sub_10129EE88
+     qword ea=0x10B633610 value=0x10129EE90 function=0x10129EE90:nullsub_1397
+     qword ea=0x10B633618 value=0x1013791A8 function=0x1013791A8:sub_1013791A8
+     qword ea=0x10B633620 value=0x10137922C function=0x10137922C:sub_10137922C
+  => qword ea=0x10B633628 value=0x1013843C8 function=0x1013843C8:sub_1013843C8
+     qword ea=0x10B633630 value=0x10138441C function=0x10138441C:sub_10138441C
+     qword ea=0x10B633638 value=0x10129EEAC function=0x10129EEAC:sub_10129EEAC
+     qword ea=0x10B633640 value=0x10129EEB4 function=0x10129EEB4:sub_10129EEB4
+     qword ea=0x10B633648 value=0x10129EEBC function=0x10129EEBC:sub_10129EEBC
+     qword ea=0x10B633650 value=0x10129EEC4 function=0x10129EEC4:nullsub_1398
+     qword ea=0x10B633658 value=0x10129EEC8 function=0x10129EEC8:nullsub_1399
+     qword ea=0x10B633660 value=0x101379514 function=0x101379514:nullsub_1537
+     qword ea=0x10B633668 value=0x101379518 function=0x101379518:sub_101379518
+     qword ea=0x10B633670 value=0x101384470 function=0x101384470:sub_101384470
+XREF from=0x10B633A60 type=1 iscode=False function=<none> insn=DCQ sub_1013843C8
+
+DATA_NEIGHBORHOOD label=FProperty_GetCPPType_PureVirtualFallback_xref_10B633A60 anchor_cell=0x10B633A60
+     qword ea=0x10B633A10 value=0x1012D8338 function=0x1012D8338:nullsub_1457
+     qword ea=0x10B633A18 value=0x1013822F8 function=0x1013822F8:sub_1013822F8
+     qword ea=0x10B633A20 value=0x1013828A0 function=0x1013828A0:sub_1013828A0
+     qword ea=0x10B633A28 value=0x1012DA2A8 function=0x1012DA2A8:sub_1012DA2A8
+     qword ea=0x10B633A30 value=0x1012DA0D4 function=0x1012DA0D4:nullsub_1460
+     qword ea=0x10B633A38 value=0x101382750 function=0x101382750:sub_101382750
+     qword ea=0x10B633A40 value=0x10129EE88 function=0x10129EE88:sub_10129EE88
+     qword ea=0x10B633A48 value=0x10129EE90 function=0x10129EE90:nullsub_1397
+     qword ea=0x10B633A50 value=0x1013791A8 function=0x1013791A8:sub_1013791A8
+     qword ea=0x10B633A58 value=0x10137922C function=0x10137922C:sub_10137922C
+  => qword ea=0x10B633A60 value=0x1013843C8 function=0x1013843C8:sub_1013843C8
+     qword ea=0x10B633A68 value=0x10138441C function=0x10138441C:sub_10138441C
+     qword ea=0x10B633A70 value=0x10129EEAC function=0x10129EEAC:sub_10129EEAC
+     qword ea=0x10B633A78 value=0x10129EEB4 function=0x10129EEB4:sub_10129EEB4
+     qword ea=0x10B633A80 value=0x10129EEBC function=0x10129EEBC:sub_10129EEBC
+     qword ea=0x10B633A88 value=0x10129EEC4 function=0x10129EEC4:nullsub_1398
+     qword ea=0x10B633A90 value=0x10129EEC8 function=0x10129EEC8:nullsub_1399
+     qword ea=0x10B633A98 value=0x101379514 function=0x101379514:nullsub_1537
+     qword ea=0x10B633AA0 value=0x101379518 function=0x101379518:sub_101379518
+     qword ea=0x10B633AA8 value=0x1013824A4 function=0x1013824A4:sub_1013824A4
+XREF from=0x10B638D20 type=1 iscode=False function=<none> insn=DCQ sub_1013843C8
+
+DATA_NEIGHBORHOOD label=FProperty_GetCPPType_PureVirtualFallback_xref_10B638D20 anchor_cell=0x10B638D20
+     qword ea=0x10B638CD0 value=0x1012D8338 function=0x1012D8338:nullsub_1457
+     qword ea=0x10B638CD8 value=0x1012DA174 function=0x1012DA174:nullsub_1461
+     qword ea=0x10B638CE0 value=0x1012D7634 function=0x1012D7634:sub_1012D7634
+     qword ea=0x10B638CE8 value=0x1012DA2A8 function=0x1012DA2A8:sub_1012DA2A8
+     qword ea=0x10B638CF0 value=0x1012DA0D4 function=0x1012DA0D4:nullsub_1460
+     qword ea=0x10B638CF8 value=0x101378D68 function=0x101378D68:sub_101378D68
+     qword ea=0x10B638D00 value=0x10129EE88 function=0x10129EE88:sub_10129EE88
+     qword ea=0x10B638D08 value=0x10129EE90 function=0x10129EE90:nullsub_1397
+     qword ea=0x10B638D10 value=0x1013791A8 function=0x1013791A8:sub_1013791A8
+     qword ea=0x10B638D18 value=0x10137922C function=0x10137922C:sub_10137922C
+  => qword ea=0x10B638D20 value=0x1013843C8 function=0x1013843C8:sub_1013843C8
+     qword ea=0x10B638D28 value=0x10138441C function=0x10138441C:sub_10138441C
+     qword ea=0x10B638D30 value=0x10129EEAC function=0x10129EEAC:sub_10129EEAC
+     qword ea=0x10B638D38 value=0x10129EEB4 function=0x10129EEB4:sub_10129EEB4
+     qword ea=0x10B638D40 value=0x10129EEBC function=0x10129EEBC:sub_10129EEBC
+     qword ea=0x10B638D48 value=0x10129EEC4 function=0x10129EEC4:nullsub_1398
+     qword ea=0x10B638D50 value=0x10129EEC8 function=0x10129EEC8:nullsub_1399
+     qword ea=0x10B638D58 value=0x101379514 function=0x101379514:nullsub_1537
+     qword ea=0x10B638D60 value=0x101379518 function=0x101379518:sub_101379518
+     qword ea=0x10B638D68 value=0x101384470 function=0x101384470:sub_101384470
+
+XREFS_TO label=FProperty_GetCPPTypeForwardDeclaration_PureVirtualFallback target=0x10138441C name='sub_10138441C'
+XREF_COUNT=7
+XREF from=0x10B633630 type=1 iscode=False function=<none> insn=DCQ sub_10138441C
+
+DATA_NEIGHBORHOOD label=FProperty_GetCPPTypeForwardDeclaration_PureVirtualFallback_xref_10B633630 anchor_cell=0x10B633630
+     qword ea=0x10B6335E0 value=0x1012DA174 function=0x1012DA174:nullsub_1461
+     qword ea=0x10B6335E8 value=0x1012D7634 function=0x1012D7634:sub_1012D7634
+     qword ea=0x10B6335F0 value=0x1012DA2A8 function=0x1012DA2A8:sub_1012DA2A8
+     qword ea=0x10B6335F8 value=0x1012DA0D4 function=0x1012DA0D4:nullsub_1460
+     qword ea=0x10B633600 value=0x101378D68 function=0x101378D68:sub_101378D68
+     qword ea=0x10B633608 value=0x10129EE88 function=0x10129EE88:sub_10129EE88
+     qword ea=0x10B633610 value=0x10129EE90 function=0x10129EE90:nullsub_1397
+     qword ea=0x10B633618 value=0x1013791A8 function=0x1013791A8:sub_1013791A8
+     qword ea=0x10B633620 value=0x10137922C function=0x10137922C:sub_10137922C
+     qword ea=0x10B633628 value=0x1013843C8 function=0x1013843C8:sub_1013843C8
+  => qword ea=0x10B633630 value=0x10138441C function=0x10138441C:sub_10138441C
+     qword ea=0x10B633638 value=0x10129EEAC function=0x10129EEAC:sub_10129EEAC
+     qword ea=0x10B633640 value=0x10129EEB4 function=0x10129EEB4:sub_10129EEB4
+     qword ea=0x10B633648 value=0x10129EEBC function=0x10129EEBC:sub_10129EEBC
+     qword ea=0x10B633650 value=0x10129EEC4 function=0x10129EEC4:nullsub_1398
+     qword ea=0x10B633658 value=0x10129EEC8 function=0x10129EEC8:nullsub_1399
+     qword ea=0x10B633660 value=0x101379514 function=0x101379514:nullsub_1537
+     qword ea=0x10B633668 value=0x101379518 function=0x101379518:sub_101379518
+     qword ea=0x10B633670 value=0x101384470 function=0x101384470:sub_101384470
+     qword ea=0x10B633678 value=0x1013844B0 function=0x1013844B0:sub_1013844B0
+XREF from=0x10B633A68 type=1 iscode=False function=<none> insn=DCQ sub_10138441C
+
+DATA_NEIGHBORHOOD label=FProperty_GetCPPTypeForwardDeclaration_PureVirtualFallback_xref_10B633A68 anchor_cell=0x10B633A68
+     qword ea=0x10B633A18 value=0x1013822F8 function=0x1013822F8:sub_1013822F8
+     qword ea=0x10B633A20 value=0x1013828A0 function=0x1013828A0:sub_1013828A0
+     qword ea=0x10B633A28 value=0x1012DA2A8 function=0x1012DA2A8:sub_1012DA2A8
+     qword ea=0x10B633A30 value=0x1012DA0D4 function=0x1012DA0D4:nullsub_1460
+     qword ea=0x10B633A38 value=0x101382750 function=0x101382750:sub_101382750
+     qword ea=0x10B633A40 value=0x10129EE88 function=0x10129EE88:sub_10129EE88
+     qword ea=0x10B633A48 value=0x10129EE90 function=0x10129EE90:nullsub_1397
+     qword ea=0x10B633A50 value=0x1013791A8 function=0x1013791A8:sub_1013791A8
+     qword ea=0x10B633A58 value=0x10137922C function=0x10137922C:sub_10137922C
+     qword ea=0x10B633A60 value=0x1013843C8 function=0x1013843C8:sub_1013843C8
+  => qword ea=0x10B633A68 value=0x10138441C function=0x10138441C:sub_10138441C
+     qword ea=0x10B633A70 value=0x10129EEAC function=0x10129EEAC:sub_10129EEAC
+     qword ea=0x10B633A78 value=0x10129EEB4 function=0x10129EEB4:sub_10129EEB4
+     qword ea=0x10B633A80 value=0x10129EEBC function=0x10129EEBC:sub_10129EEBC
+     qword ea=0x10B633A88 value=0x10129EEC4 function=0x10129EEC4:nullsub_1398
+     qword ea=0x10B633A90 value=0x10129EEC8 function=0x10129EEC8:nullsub_1399
+     qword ea=0x10B633A98 value=0x101379514 function=0x101379514:nullsub_1537
+     qword ea=0x10B633AA0 value=0x101379518 function=0x101379518:sub_101379518
+     qword ea=0x10B633AA8 value=0x1013824A4 function=0x1013824A4:sub_1013824A4
+     qword ea=0x10B633AB0 value=0x1013844B0 function=0x1013844B0:sub_1013844B0
+XREF from=0x10B638D28 type=1 iscode=False function=<none> insn=DCQ sub_10138441C
+
+DATA_NEIGHBORHOOD label=FProperty_GetCPPTypeForwardDeclaration_PureVirtualFallback_xref_10B638D28 anchor_cell=0x10B638D28
+     qword ea=0x10B638CD8 value=0x1012DA174 function=0x1012DA174:nullsub_1461
+     qword ea=0x10B638CE0 value=0x1012D7634 function=0x1012D7634:sub_1012D7634
+     qword ea=0x10B638CE8 value=0x1012DA2A8 function=0x1012DA2A8:sub_1012DA2A8
+     qword ea=0x10B638CF0 value=0x1012DA0D4 function=0x1012DA0D4:nullsub_1460
+     qword ea=0x10B638CF8 value=0x101378D68 function=0x101378D68:sub_101378D68
+     qword ea=0x10B638D00 value=0x10129EE88 function=0x10129EE88:sub_10129EE88
+     qword ea=0x10B638D08 value=0x10129EE90 function=0x10129EE90:nullsub_1397
+     qword ea=0x10B638D10 value=0x1013791A8 function=0x1013791A8:sub_1013791A8
+     qword ea=0x10B638D18 value=0x10137922C function=0x10137922C:sub_10137922C
+     qword ea=0x10B638D20 value=0x1013843C8 function=0x1013843C8:sub_1013843C8
+  => qword ea=0x10B638D28 value=0x10138441C function=0x10138441C:sub_10138441C
+     qword ea=0x10B638D30 value=0x10129EEAC function=0x10129EEAC:sub_10129EEAC
+     qword ea=0x10B638D38 value=0x10129EEB4 function=0x10129EEB4:sub_10129EEB4
+     qword ea=0x10B638D40 value=0x10129EEBC function=0x10129EEBC:sub_10129EEBC
+     qword ea=0x10B638D48 value=0x10129EEC4 function=0x10129EEC4:nullsub_1398
+     qword ea=0x10B638D50 value=0x10129EEC8 function=0x10129EEC8:nullsub_1399
+     qword ea=0x10B638D58 value=0x101379514 function=0x101379514:nullsub_1537
+     qword ea=0x10B638D60 value=0x101379518 function=0x101379518:sub_101379518
+     qword ea=0x10B638D68 value=0x101384470 function=0x101384470:sub_101384470
+     qword ea=0x10B638D70 value=0x1013844B0 function=0x1013844B0:sub_1013844B0
+XREF from=0x10B63CEB8 type=1 iscode=False function=<none> insn=DCQ sub_10138441C
+
+DATA_NEIGHBORHOOD label=FProperty_GetCPPTypeForwardDeclaration_PureVirtualFallback_xref_10B63CEB8 anchor_cell=0x10B63CEB8
+     qword ea=0x10B63CE68 value=0x1013822F8 function=0x1013822F8:sub_1013822F8
+     qword ea=0x10B63CE70 value=0x1013828A0 function=0x1013828A0:sub_1013828A0
+     qword ea=0x10B63CE78 value=0x1012DA2A8 function=0x1012DA2A8:sub_1012DA2A8
+     qword ea=0x10B63CE80 value=0x1012DA0D4 function=0x1012DA0D4:nullsub_1460
+     qword ea=0x10B63CE88 value=0x101382750 function=0x101382750:sub_101382750
+     qword ea=0x10B63CE90 value=0x10129EE88 function=0x10129EE88:sub_10129EE88
+     qword ea=0x10B63CE98 value=0x10129EE90 function=0x10129EE90:nullsub_1397
+     qword ea=0x10B63CEA0 value=0x1013791A8 function=0x1013791A8:sub_1013791A8
+     qword ea=0x10B63CEA8 value=0x1013D3604 function=0x1013D3604:sub_1013D3604
+     qword ea=0x10B63CEB0 value=0x1013D360C function=0x1013D360C:sub_1013D360C
+  => qword ea=0x10B63CEB8 value=0x10138441C function=0x10138441C:sub_10138441C
+     qword ea=0x10B63CEC0 value=0x10129EEAC function=0x10129EEAC:sub_10129EEAC
+     qword ea=0x10B63CEC8 value=0x10129EEB4 function=0x10129EEB4:sub_10129EEB4
+     qword ea=0x10B63CED0 value=0x10129EEBC function=0x10129EEBC:sub_10129EEBC
+     qword ea=0x10B63CED8 value=0x10129EEC4 function=0x10129EEC4:nullsub_1398
+     qword ea=0x10B63CEE0 value=0x10129EEC8 function=0x10129EEC8:nullsub_1399
+     qword ea=0x10B63CEE8 value=0x1013D36DC function=0x1013D36DC:sub_1013D36DC
+     qword ea=0x10B63CEF0 value=0x101379518 function=0x101379518:sub_101379518
+     qword ea=0x10B63CEF8 value=0x1013824A4 function=0x1013824A4:sub_1013824A4
+     qword ea=0x10B63CF00 value=0x1013844B0 function=0x1013844B0:sub_1013844B0
+XREF from=0x10B63D0C0 type=1 iscode=False function=<none> insn=DCQ sub_10138441C
+
+DATA_NEIGHBORHOOD label=FProperty_GetCPPTypeForwardDeclaration_PureVirtualFallback_xref_10B63D0C0 anchor_cell=0x10B63D0C0
+     qword ea=0x10B63D070 value=0x1013822F8 function=0x1013822F8:sub_1013822F8
+     qword ea=0x10B63D078 value=0x1013828A0 function=0x1013828A0:sub_1013828A0
+     qword ea=0x10B63D080 value=0x1012DA2A8 function=0x1012DA2A8:sub_1012DA2A8
+     qword ea=0x10B63D088 value=0x1012DA0D4 function=0x1012DA0D4:nullsub_1460
+     qword ea=0x10B63D090 value=0x101382750 function=0x101382750:sub_101382750
+     qword ea=0x10B63D098 value=0x10129EE88 function=0x10129EE88:sub_10129EE88
+     qword ea=0x10B63D0A0 value=0x10129EE90 function=0x10129EE90:nullsub_1397
+     qword ea=0x10B63D0A8 value=0x1013791A8 function=0x1013791A8:sub_1013791A8
+     qword ea=0x10B63D0B0 value=0x1013D3848 function=0x1013D3848:sub_1013D3848
+     qword ea=0x10B63D0B8 value=0x1013D6A28 function=0x1013D6A28:sub_1013D6A28
+  => qword ea=0x10B63D0C0 value=0x10138441C function=0x10138441C:sub_10138441C
+     qword ea=0x10B63D0C8 value=0x10129EEAC function=0x10129EEAC:sub_10129EEAC
+     qword ea=0x10B63D0D0 value=0x10129EEB4 function=0x10129EEB4:sub_10129EEB4
+     qword ea=0x10B63D0D8 value=0x10129EEBC function=0x10129EEBC:sub_10129EEBC
+     qword ea=0x10B63D0E0 value=0x10129EEC4 function=0x10129EEC4:nullsub_1398
+     qword ea=0x10B63D0E8 value=0x10129EEC8 function=0x10129EEC8:nullsub_1399
+     qword ea=0x10B63D0F0 value=0x1013D3850 function=0x1013D3850:sub_1013D3850
+     qword ea=0x10B63D0F8 value=0x101379518 function=0x101379518:sub_101379518
+     qword ea=0x10B63D100 value=0x1013824A4 function=0x1013824A4:sub_1013824A4
+     qword ea=0x10B63D108 value=0x1013844B0 function=0x1013844B0:sub_1013844B0
+XREF from=0x10B63DD48 type=1 iscode=False function=<none> insn=DCQ sub_10138441C
+
+DATA_NEIGHBORHOOD label=FProperty_GetCPPTypeForwardDeclaration_PureVirtualFallback_xref_10B63DD48 anchor_cell=0x10B63DD48
+     qword ea=0x10B63DCF8 value=0x1013822F8 function=0x1013822F8:sub_1013822F8
+     qword ea=0x10B63DD00 value=0x1013828A0 function=0x1013828A0:sub_1013828A0
+     qword ea=0x10B63DD08 value=0x1012DA2A8 function=0x1012DA2A8:sub_1012DA2A8
+     qword ea=0x10B63DD10 value=0x1012DA0D4 function=0x1012DA0D4:nullsub_1460
+     qword ea=0x10B63DD18 value=0x101382750 function=0x101382750:sub_101382750
+     qword ea=0x10B63DD20 value=0x10129EE88 function=0x10129EE88:sub_10129EE88
+     qword ea=0x10B63DD28 value=0x10129EE90 function=0x10129EE90:nullsub_1397
+     qword ea=0x10B63DD30 value=0x1013791A8 function=0x1013791A8:sub_1013791A8
+     qword ea=0x10B63DD38 value=0x1013D390C function=0x1013D390C:sub_1013D390C
+     qword ea=0x10B63DD40 value=0x1013C71B8 function=0x1013C71B8:sub_1013C71B8
+  => qword ea=0x10B63DD48 value=0x10138441C function=0x10138441C:sub_10138441C
+     qword ea=0x10B63DD50 value=0x10129EEAC function=0x10129EEAC:sub_10129EEAC
+     qword ea=0x10B63DD58 value=0x10129EEB4 function=0x10129EEB4:sub_10129EEB4
+     qword ea=0x10B63DD60 value=0x10129EEBC function=0x10129EEBC:sub_10129EEBC
+     qword ea=0x10B63DD68 value=0x10129EEC4 function=0x10129EEC4:nullsub_1398
+     qword ea=0x10B63DD70 value=0x10129EEC8 function=0x10129EEC8:nullsub_1399
+     qword ea=0x10B63DD78 value=0x1013C757C function=0x1013C757C:sub_1013C757C
+     qword ea=0x10B63DD80 value=0x101379518 function=0x101379518:sub_101379518
+     qword ea=0x10B63DD88 value=0x1013824A4 function=0x1013824A4:sub_1013824A4
+     qword ea=0x10B63DD90 value=0x1013844B0 function=0x1013844B0:sub_1013844B0
+XREF from=0x10B63DF50 type=1 iscode=False function=<none> insn=DCQ sub_10138441C
+
+DATA_NEIGHBORHOOD label=FProperty_GetCPPTypeForwardDeclaration_PureVirtualFallback_xref_10B63DF50 anchor_cell=0x10B63DF50
+     qword ea=0x10B63DF00 value=0x1013822F8 function=0x1013822F8:sub_1013822F8
+     qword ea=0x10B63DF08 value=0x1013828A0 function=0x1013828A0:sub_1013828A0
+     qword ea=0x10B63DF10 value=0x1012DA2A8 function=0x1012DA2A8:sub_1012DA2A8
+     qword ea=0x10B63DF18 value=0x1012DA0D4 function=0x1012DA0D4:nullsub_1460
+     qword ea=0x10B63DF20 value=0x101382750 function=0x101382750:sub_101382750
+     qword ea=0x10B63DF28 value=0x10129EE88 function=0x10129EE88:sub_10129EE88
+     qword ea=0x10B63DF30 value=0x10129EE90 function=0x10129EE90:nullsub_1397
+     qword ea=0x10B63DF38 value=0x1013791A8 function=0x1013791A8:sub_1013791A8
+     qword ea=0x10B63DF40 value=0x1013D3764 function=0x1013D3764:sub_1013D3764
+     qword ea=0x10B63DF48 value=0x1013D80A0 function=0x1013D80A0:sub_1013D80A0
+  => qword ea=0x10B63DF50 value=0x10138441C function=0x10138441C:sub_10138441C
+     qword ea=0x10B63DF58 value=0x10129EEAC function=0x10129EEAC:sub_10129EEAC
+     qword ea=0x10B63DF60 value=0x10129EEB4 function=0x10129EEB4:sub_10129EEB4
+     qword ea=0x10B63DF68 value=0x10129EEBC function=0x10129EEBC:sub_10129EEBC
+     qword ea=0x10B63DF70 value=0x10129EEC4 function=0x10129EEC4:nullsub_1398
+     qword ea=0x10B63DF78 value=0x10129EEC8 function=0x10129EEC8:nullsub_1399
+     qword ea=0x10B63DF80 value=0x1013CC6A8 function=0x1013CC6A8:sub_1013CC6A8
+     qword ea=0x10B63DF88 value=0x101379518 function=0x101379518:sub_101379518
+     qword ea=0x10B63DF90 value=0x1013824A4 function=0x1013824A4:sub_1013824A4
+     qword ea=0x10B63DF98 value=0x1013844B0 function=0x1013844B0:sub_1013844B0
+
+XREFS_TO label=FProperty_Identical_PureVirtualFallback target=0x101384470 name='sub_101384470'
+XREF_COUNT=2
+XREF from=0x10B633670 type=1 iscode=False function=<none> insn=DCQ sub_101384470
+
+DATA_NEIGHBORHOOD label=FProperty_Identical_PureVirtualFallback_xref_10B633670 anchor_cell=0x10B633670
+     qword ea=0x10B633620 value=0x10137922C function=0x10137922C:sub_10137922C
+     qword ea=0x10B633628 value=0x1013843C8 function=0x1013843C8:sub_1013843C8
+     qword ea=0x10B633630 value=0x10138441C function=0x10138441C:sub_10138441C
+     qword ea=0x10B633638 value=0x10129EEAC function=0x10129EEAC:sub_10129EEAC
+     qword ea=0x10B633640 value=0x10129EEB4 function=0x10129EEB4:sub_10129EEB4
+     qword ea=0x10B633648 value=0x10129EEBC function=0x10129EEBC:sub_10129EEBC
+     qword ea=0x10B633650 value=0x10129EEC4 function=0x10129EEC4:nullsub_1398
+     qword ea=0x10B633658 value=0x10129EEC8 function=0x10129EEC8:nullsub_1399
+     qword ea=0x10B633660 value=0x101379514 function=0x101379514:nullsub_1537
+     qword ea=0x10B633668 value=0x101379518 function=0x101379518:sub_101379518
+  => qword ea=0x10B633670 value=0x101384470 function=0x101384470:sub_101384470
+     qword ea=0x10B633678 value=0x1013844B0 function=0x1013844B0:sub_1013844B0
+     qword ea=0x10B633680 value=0x1013793E8 function=0x1013793E8:sub_1013793E8
+     qword ea=0x10B633688 value=0x10137947C function=0x10137947C:sub_10137947C
+     qword ea=0x10B633690 value=0x10129F00C function=0x10129F00C:sub_10129F00C
+     qword ea=0x10B633698 value=0x101379720 function=0x101379720:sub_101379720
+     qword ea=0x10B6336A0 value=0x1013844EC function=0x1013844EC:sub_1013844EC
+     qword ea=0x10B6336A8 value=0x101384528 function=0x101384528:sub_101384528
+     qword ea=0x10B6336B0 value=0x10137AE64 function=0x10137AE64:nullsub_1538
+     qword ea=0x10B6336B8 value=0x10137AE68 function=0x10137AE68:sub_10137AE68
+XREF from=0x10B638D68 type=1 iscode=False function=<none> insn=DCQ sub_101384470
+
+DATA_NEIGHBORHOOD label=FProperty_Identical_PureVirtualFallback_xref_10B638D68 anchor_cell=0x10B638D68
+     qword ea=0x10B638D18 value=0x10137922C function=0x10137922C:sub_10137922C
+     qword ea=0x10B638D20 value=0x1013843C8 function=0x1013843C8:sub_1013843C8
+     qword ea=0x10B638D28 value=0x10138441C function=0x10138441C:sub_10138441C
+     qword ea=0x10B638D30 value=0x10129EEAC function=0x10129EEAC:sub_10129EEAC
+     qword ea=0x10B638D38 value=0x10129EEB4 function=0x10129EEB4:sub_10129EEB4
+     qword ea=0x10B638D40 value=0x10129EEBC function=0x10129EEBC:sub_10129EEBC
+     qword ea=0x10B638D48 value=0x10129EEC4 function=0x10129EEC4:nullsub_1398
+     qword ea=0x10B638D50 value=0x10129EEC8 function=0x10129EEC8:nullsub_1399
+     qword ea=0x10B638D58 value=0x101379514 function=0x101379514:nullsub_1537
+     qword ea=0x10B638D60 value=0x101379518 function=0x101379518:sub_101379518
+  => qword ea=0x10B638D68 value=0x101384470 function=0x101384470:sub_101384470
+     qword ea=0x10B638D70 value=0x1013844B0 function=0x1013844B0:sub_1013844B0
+     qword ea=0x10B638D78 value=0x1013793E8 function=0x1013793E8:sub_1013793E8
+     qword ea=0x10B638D80 value=0x10137947C function=0x10137947C:sub_10137947C
+     qword ea=0x10B638D88 value=0x10129F00C function=0x10129F00C:sub_10129F00C
+     qword ea=0x10B638D90 value=0x101379720 function=0x101379720:sub_101379720
+     qword ea=0x10B638D98 value=0x1013A1DB4 function=0x1013A1DB4:sub_1013A1DB4
+     qword ea=0x10B638DA0 value=0x1013A2630 function=0x1013A2630:sub_1013A2630
+     qword ea=0x10B638DA8 value=0x10137AE64 function=0x10137AE64:nullsub_1538
+     qword ea=0x10B638DB0 value=0x10137AE68 function=0x10137AE68:sub_10137AE68
+
+XREFS_TO label=FProperty_ExportText_PureVirtualFallback target=0x1013844EC name='sub_1013844EC'
+XREF_COUNT=1
+XREF from=0x10B6336A0 type=1 iscode=False function=<none> insn=DCQ sub_1013844EC
+
+DATA_NEIGHBORHOOD label=FProperty_ExportText_PureVirtualFallback_xref_10B6336A0 anchor_cell=0x10B6336A0
+     qword ea=0x10B633650 value=0x10129EEC4 function=0x10129EEC4:nullsub_1398
+     qword ea=0x10B633658 value=0x10129EEC8 function=0x10129EEC8:nullsub_1399
+     qword ea=0x10B633660 value=0x101379514 function=0x101379514:nullsub_1537
+     qword ea=0x10B633668 value=0x101379518 function=0x101379518:sub_101379518
+     qword ea=0x10B633670 value=0x101384470 function=0x101384470:sub_101384470
+     qword ea=0x10B633678 value=0x1013844B0 function=0x1013844B0:sub_1013844B0
+     qword ea=0x10B633680 value=0x1013793E8 function=0x1013793E8:sub_1013793E8
+     qword ea=0x10B633688 value=0x10137947C function=0x10137947C:sub_10137947C
+     qword ea=0x10B633690 value=0x10129F00C function=0x10129F00C:sub_10129F00C
+     qword ea=0x10B633698 value=0x101379720 function=0x101379720:sub_101379720
+  => qword ea=0x10B6336A0 value=0x1013844EC function=0x1013844EC:sub_1013844EC
+     qword ea=0x10B6336A8 value=0x101384528 function=0x101384528:sub_101384528
+     qword ea=0x10B6336B0 value=0x10137AE64 function=0x10137AE64:nullsub_1538
+     qword ea=0x10B6336B8 value=0x10137AE68 function=0x10137AE68:sub_10137AE68
+     qword ea=0x10B6336C0 value=0x101378D9C function=0x101378D9C:sub_101378D9C
+     qword ea=0x10B6336C8 value=0x101378DD4 function=0x101378DD4:sub_101378DD4
+     qword ea=0x10B6336D0 value=0x101378E84 function=0x101378E84:sub_101378E84
+     qword ea=0x10B6336D8 value=0x101378F44 function=0x101378F44:sub_101378F44
+     qword ea=0x10B6336E0 value=0x101378E10 function=0x101378E10:sub_101378E10
+     qword ea=0x10B6336E8 value=0x101378E48 function=0x101378E48:sub_101378E48
+
+XREFS_TO label=FProperty_ImportText_PureVirtualFallback target=0x101384528 name='sub_101384528'
+XREF_COUNT=4
+XREF from=0x10B6336A8 type=1 iscode=False function=<none> insn=DCQ sub_101384528
+
+DATA_NEIGHBORHOOD label=FProperty_ImportText_PureVirtualFallback_xref_10B6336A8 anchor_cell=0x10B6336A8
+     qword ea=0x10B633658 value=0x10129EEC8 function=0x10129EEC8:nullsub_1399
+     qword ea=0x10B633660 value=0x101379514 function=0x101379514:nullsub_1537
+     qword ea=0x10B633668 value=0x101379518 function=0x101379518:sub_101379518
+     qword ea=0x10B633670 value=0x101384470 function=0x101384470:sub_101384470
+     qword ea=0x10B633678 value=0x1013844B0 function=0x1013844B0:sub_1013844B0
+     qword ea=0x10B633680 value=0x1013793E8 function=0x1013793E8:sub_1013793E8
+     qword ea=0x10B633688 value=0x10137947C function=0x10137947C:sub_10137947C
+     qword ea=0x10B633690 value=0x10129F00C function=0x10129F00C:sub_10129F00C
+     qword ea=0x10B633698 value=0x101379720 function=0x101379720:sub_101379720
+     qword ea=0x10B6336A0 value=0x1013844EC function=0x1013844EC:sub_1013844EC
+  => qword ea=0x10B6336A8 value=0x101384528 function=0x101384528:sub_101384528
+     qword ea=0x10B6336B0 value=0x10137AE64 function=0x10137AE64:nullsub_1538
+     qword ea=0x10B6336B8 value=0x10137AE68 function=0x10137AE68:sub_10137AE68
+     qword ea=0x10B6336C0 value=0x101378D9C function=0x101378D9C:sub_101378D9C
+     qword ea=0x10B6336C8 value=0x101378DD4 function=0x101378DD4:sub_101378DD4
+     qword ea=0x10B6336D0 value=0x101378E84 function=0x101378E84:sub_101378E84
+     qword ea=0x10B6336D8 value=0x101378F44 function=0x101378F44:sub_101378F44
+     qword ea=0x10B6336E0 value=0x101378E10 function=0x101378E10:sub_101378E10
+     qword ea=0x10B6336E8 value=0x101378E48 function=0x101378E48:sub_101378E48
+     qword ea=0x10B6336F0 value=0x101379000 function=0x101379000:nullsub_1533
+XREF from=0x10B638648 type=1 iscode=False function=<none> insn=DCQ sub_101384528
+
+DATA_NEIGHBORHOOD label=FProperty_ImportText_PureVirtualFallback_xref_10B638648 anchor_cell=0x10B638648
+     qword ea=0x10B6385F8 value=0x10129EEC8 function=0x10129EEC8:nullsub_1399
+     qword ea=0x10B638600 value=0x101379514 function=0x101379514:nullsub_1537
+     qword ea=0x10B638608 value=0x1013B3158 function=0x1013B3158:sub_1013B3158
+     qword ea=0x10B638610 value=0x1013B24D0 function=0x1013B24D0:sub_1013B24D0
+     qword ea=0x10B638618 value=0x1013844B0 function=0x1013844B0:sub_1013844B0
+     qword ea=0x10B638620 value=0x1013B25EC function=0x1013B25EC:sub_1013B25EC
+     qword ea=0x10B638628 value=0x10137947C function=0x10137947C:sub_10137947C
+     qword ea=0x10B638630 value=0x10129F00C function=0x10129F00C:sub_10129F00C
+     qword ea=0x10B638638 value=0x101379720 function=0x101379720:sub_101379720
+     qword ea=0x10B638640 value=0x1013B2934 function=0x1013B2934:sub_1013B2934
+  => qword ea=0x10B638648 value=0x101384528 function=0x101384528:sub_101384528
+     qword ea=0x10B638650 value=0x10137AE64 function=0x10137AE64:nullsub_1538
+     qword ea=0x10B638658 value=0x10137AE68 function=0x10137AE68:sub_10137AE68
+     qword ea=0x10B638660 value=0x101378D9C function=0x101378D9C:sub_101378D9C
+     qword ea=0x10B638668 value=0x101378DD4 function=0x101378DD4:sub_101378DD4
+     qword ea=0x10B638670 value=0x101378E84 function=0x101378E84:sub_101378E84
+     qword ea=0x10B638678 value=0x101378F44 function=0x101378F44:sub_101378F44
+     qword ea=0x10B638680 value=0x101378E10 function=0x101378E10:sub_101378E10
+     qword ea=0x10B638688 value=0x101378E48 function=0x101378E48:sub_101378E48
+     qword ea=0x10B638690 value=0x101379000 function=0x101379000:nullsub_1533
+XREF from=0x10B63D340 type=1 iscode=False function=<none> insn=DCQ sub_101384528
+
+DATA_NEIGHBORHOOD label=FProperty_ImportText_PureVirtualFallback_xref_10B63D340 anchor_cell=0x10B63D340
+     qword ea=0x10B63D2F0 value=0x10129EEC8 function=0x10129EEC8:nullsub_1399
+     qword ea=0x10B63D2F8 value=0x1013D41F4 function=0x1013D41F4:sub_1013D41F4
+     qword ea=0x10B63D300 value=0x1013B3158 function=0x1013B3158:sub_1013B3158
+     qword ea=0x10B63D308 value=0x1013B24D0 function=0x1013B24D0:sub_1013B24D0
+     qword ea=0x10B63D310 value=0x1013844B0 function=0x1013844B0:sub_1013844B0
+     qword ea=0x10B63D318 value=0x1013B25EC function=0x1013B25EC:sub_1013B25EC
+     qword ea=0x10B63D320 value=0x10137947C function=0x10137947C:sub_10137947C
+     qword ea=0x10B63D328 value=0x10129F00C function=0x10129F00C:sub_10129F00C
+     qword ea=0x10B63D330 value=0x101379720 function=0x101379720:sub_101379720
+     qword ea=0x10B63D338 value=0x1013B2934 function=0x1013B2934:sub_1013B2934
+  => qword ea=0x10B63D340 value=0x101384528 function=0x101384528:sub_101384528
+     qword ea=0x10B63D348 value=0x1013D420C function=0x1013D420C:sub_1013D420C
+     qword ea=0x10B63D350 value=0x10137AE68 function=0x10137AE68:sub_10137AE68
+     qword ea=0x10B63D358 value=0x101378D9C function=0x101378D9C:sub_101378D9C
+     qword ea=0x10B63D360 value=0x101378DD4 function=0x101378DD4:sub_101378DD4
+     qword ea=0x10B63D368 value=0x101378E84 function=0x101378E84:sub_101378E84
+     qword ea=0x10B63D370 value=0x101378F44 function=0x101378F44:sub_101378F44
+     qword ea=0x10B63D378 value=0x101378E10 function=0x101378E10:sub_101378E10
+     qword ea=0x10B63D380 value=0x101378E48 function=0x101378E48:sub_101378E48
+     qword ea=0x10B63D388 value=0x1013D4308 function=0x1013D4308:sub_1013D4308
+XREF from=0x10B63D520 type=1 iscode=False function=<none> insn=DCQ sub_101384528
+
+DATA_NEIGHBORHOOD label=FProperty_ImportText_PureVirtualFallback_xref_10B63D520 anchor_cell=0x10B63D520
+     qword ea=0x10B63D4D0 value=0x10129EEC8 function=0x10129EEC8:nullsub_1399
+     qword ea=0x10B63D4D8 value=0x1013D43F4 function=0x1013D43F4:sub_1013D43F4
+     qword ea=0x10B63D4E0 value=0x1013B3158 function=0x1013B3158:sub_1013B3158
+     qword ea=0x10B63D4E8 value=0x1013B24D0 function=0x1013B24D0:sub_1013B24D0
+     qword ea=0x10B63D4F0 value=0x1013844B0 function=0x1013844B0:sub_1013844B0
+     qword ea=0x10B63D4F8 value=0x1013B25EC function=0x1013B25EC:sub_1013B25EC
+     qword ea=0x10B63D500 value=0x10137947C function=0x10137947C:sub_10137947C
+     qword ea=0x10B63D508 value=0x10129F00C function=0x10129F00C:sub_10129F00C
+     qword ea=0x10B63D510 value=0x101379720 function=0x101379720:sub_101379720
+     qword ea=0x10B63D518 value=0x1013B2934 function=0x1013B2934:sub_1013B2934
+  => qword ea=0x10B63D520 value=0x101384528 function=0x101384528:sub_101384528
+     qword ea=0x10B63D528 value=0x1013D440C function=0x1013D440C:sub_1013D440C
+     qword ea=0x10B63D530 value=0x10137AE68 function=0x10137AE68:sub_10137AE68
+     qword ea=0x10B63D538 value=0x101378D9C function=0x101378D9C:sub_101378D9C
+     qword ea=0x10B63D540 value=0x101378DD4 function=0x101378DD4:sub_101378DD4
+     qword ea=0x10B63D548 value=0x101378E84 function=0x101378E84:sub_101378E84
+     qword ea=0x10B63D550 value=0x101378F44 function=0x101378F44:sub_101378F44
+     qword ea=0x10B63D558 value=0x101378E10 function=0x101378E10:sub_101378E10
+     qword ea=0x10B63D560 value=0x101378E48 function=0x101378E48:sub_101378E48
+     qword ea=0x10B63D568 value=0x1013D44C4 function=0x1013D44C4:sub_1013D44C4
+
+XREFS_TO label=FObjectPropertyBase_GetCPPTypeCustom_PureVirtualFallback target=0x101384588 name='sub_101384588'
+XREF_COUNT=5
+XREF from=0x10B633B90 type=1 iscode=False function=<none> insn=DCQ sub_101384588
+
+DATA_NEIGHBORHOOD label=FObjectPropertyBase_GetCPPTypeCustom_PureVirtualFallback_xref_10B633B90 anchor_cell=0x10B633B90
+     qword ea=0x10B633B40 value=0x101383B98 function=0x101383B98:sub_101383B98
+     qword ea=0x10B633B48 value=0x10138235C function=0x10138235C:sub_10138235C
+     qword ea=0x10B633B50 value=0x10137950C function=0x10137950C:sub_10137950C
+     qword ea=0x10B633B58 value=0x1012E2E54 function=0x1012E2E54:sub_1012E2E54
+     qword ea=0x10B633B60 value=0x1012E340C function=0x1012E340C:nullsub_1463
+     qword ea=0x10B633B68 value=0x10137AE70 function=0x10137AE70:sub_10137AE70
+     qword ea=0x10B633B70 value=0x10137AE7C function=0x10137AE7C:sub_10137AE7C
+     qword ea=0x10B633B78 value=0x10137AEC0 function=0x10137AEC0:sub_10137AEC0
+     qword ea=0x10B633B80 value=0x10137AEF0 function=0x10137AEF0:sub_10137AEF0
+     qword ea=0x10B633B88 value=0x101384310 function=0x101384310:sub_101384310
+  => qword ea=0x10B633B90 value=0x101384588 function=0x101384588:sub_101384588
+     qword ea=0x10B633B98 value=0x1013845DC function=0x1013845DC:sub_1013845DC
+     qword ea=0x10B633BA0 value=0x101383BB4 function=0x101383BB4:sub_101383BB4
+     qword ea=0x10B633BA8 value=0x101383BCC function=0x101383BCC:sub_101383BCC
+     qword ea=0x10B633BB0 value=0x101383BD4 function=0x101383BD4:sub_101383BD4
+     qword ea=0x10B633BB8 value=0x101383BE0 function=0x101383BE0:nullsub_1540
+     qword ea=0x10B633BC0 value=0x101383BBC function=0x101383BBC:sub_101383BBC
+     qword ea=0x10B633BC8 value=0x101383BDC function=0x101383BDC:nullsub_1539
+     qword ea=0x10B633BD0 value=0x101383ED8 function=0x101383ED8:sub_101383ED8
+     qword ea=0x10B633BD8 value=0x101383BEC function=0x101383BEC:sub_101383BEC
+XREF from=0x10B63CFE0 type=1 iscode=False function=<none> insn=DCQ sub_101384588
+
+DATA_NEIGHBORHOOD label=FObjectPropertyBase_GetCPPTypeCustom_PureVirtualFallback_xref_10B63CFE0 anchor_cell=0x10B63CFE0
+     qword ea=0x10B63CF90 value=0x101383B98 function=0x101383B98:sub_101383B98
+     qword ea=0x10B63CF98 value=0x10138235C function=0x10138235C:sub_10138235C
+     qword ea=0x10B63CFA0 value=0x1013D373C function=0x1013D373C:sub_1013D373C
+     qword ea=0x10B63CFA8 value=0x1013D3744 function=0x1013D3744:sub_1013D3744
+     qword ea=0x10B63CFB0 value=0x1012E340C function=0x1012E340C:nullsub_1463
+     qword ea=0x10B63CFB8 value=0x10137AE70 function=0x10137AE70:sub_10137AE70
+     qword ea=0x10B63CFC0 value=0x10137AE7C function=0x10137AE7C:sub_10137AE7C
+     qword ea=0x10B63CFC8 value=0x10137AEC0 function=0x10137AEC0:sub_10137AEC0
+     qword ea=0x10B63CFD0 value=0x10137AEF0 function=0x10137AEF0:sub_10137AEF0
+     qword ea=0x10B63CFD8 value=0x101384310 function=0x101384310:sub_101384310
+  => qword ea=0x10B63CFE0 value=0x101384588 function=0x101384588:sub_101384588
+     qword ea=0x10B63CFE8 value=0x1013845DC function=0x1013845DC:sub_1013845DC
+     qword ea=0x10B63CFF0 value=0x101383BB4 function=0x101383BB4:sub_101383BB4
+     qword ea=0x10B63CFF8 value=0x101383BCC function=0x101383BCC:sub_101383BCC
+     qword ea=0x10B63D000 value=0x101383BD4 function=0x101383BD4:sub_101383BD4
+     qword ea=0x10B63D008 value=0x101383BE0 function=0x101383BE0:nullsub_1540
+     qword ea=0x10B63D010 value=0x101383BBC function=0x101383BBC:sub_101383BBC
+     qword ea=0x10B63D018 value=0x101383BDC function=0x101383BDC:nullsub_1539
+     qword ea=0x10B63D020 value=0x101383ED8 function=0x101383ED8:sub_101383ED8
+     qword ea=0x10B63D028 value=0x101383BEC function=0x101383BEC:sub_101383BEC
+XREF from=0x10B63D1E8 type=1 iscode=False function=<none> insn=DCQ sub_101384588
+
+DATA_NEIGHBORHOOD label=FObjectPropertyBase_GetCPPTypeCustom_PureVirtualFallback_xref_10B63D1E8 anchor_cell=0x10B63D1E8
+     qword ea=0x10B63D198 value=0x101383B98 function=0x101383B98:sub_101383B98
+     qword ea=0x10B63D1A0 value=0x10138235C function=0x10138235C:sub_10138235C
+     qword ea=0x10B63D1A8 value=0x1013D38E4 function=0x1013D38E4:sub_1013D38E4
+     qword ea=0x10B63D1B0 value=0x1013D38EC function=0x1013D38EC:sub_1013D38EC
+     qword ea=0x10B63D1B8 value=0x1012E340C function=0x1012E340C:nullsub_1463
+     qword ea=0x10B63D1C0 value=0x10137AE70 function=0x10137AE70:sub_10137AE70
+     qword ea=0x10B63D1C8 value=0x10137AE7C function=0x10137AE7C:sub_10137AE7C
+     qword ea=0x10B63D1D0 value=0x10137AEC0 function=0x10137AEC0:sub_10137AEC0
+     qword ea=0x10B63D1D8 value=0x10137AEF0 function=0x10137AEF0:sub_10137AEF0
+     qword ea=0x10B63D1E0 value=0x101384310 function=0x101384310:sub_101384310
+  => qword ea=0x10B63D1E8 value=0x101384588 function=0x101384588:sub_101384588
+     qword ea=0x10B63D1F0 value=0x1013845DC function=0x1013845DC:sub_1013845DC
+     qword ea=0x10B63D1F8 value=0x101383BB4 function=0x101383BB4:sub_101383BB4
+     qword ea=0x10B63D200 value=0x101383BCC function=0x101383BCC:sub_101383BCC
+     qword ea=0x10B63D208 value=0x101383BD4 function=0x101383BD4:sub_101383BD4
+     qword ea=0x10B63D210 value=0x101383BE0 function=0x101383BE0:nullsub_1540
+     qword ea=0x10B63D218 value=0x101383BBC function=0x101383BBC:sub_101383BBC
+     qword ea=0x10B63D220 value=0x101383BDC function=0x101383BDC:nullsub_1539
+     qword ea=0x10B63D228 value=0x101383ED8 function=0x101383ED8:sub_101383ED8
+     qword ea=0x10B63D230 value=0x101383BEC function=0x101383BEC:sub_101383BEC
+XREF from=0x10B63DE70 type=1 iscode=False function=<none> insn=DCQ sub_101384588
+
+DATA_NEIGHBORHOOD label=FObjectPropertyBase_GetCPPTypeCustom_PureVirtualFallback_xref_10B63DE70 anchor_cell=0x10B63DE70
+     qword ea=0x10B63DE20 value=0x101383B98 function=0x101383B98:sub_101383B98
+     qword ea=0x10B63DE28 value=0x10138235C function=0x10138235C:sub_10138235C
+     qword ea=0x10B63DE30 value=0x1013D3B74 function=0x1013D3B74:sub_1013D3B74
+     qword ea=0x10B63DE38 value=0x1013D3B7C function=0x1013D3B7C:sub_1013D3B7C
+     qword ea=0x10B63DE40 value=0x1012E340C function=0x1012E340C:nullsub_1463
+     qword ea=0x10B63DE48 value=0x10137AE70 function=0x10137AE70:sub_10137AE70
+     qword ea=0x10B63DE50 value=0x10137AE7C function=0x10137AE7C:sub_10137AE7C
+     qword ea=0x10B63DE58 value=0x10137AEC0 function=0x10137AEC0:sub_10137AEC0
+     qword ea=0x10B63DE60 value=0x10137AEF0 function=0x10137AEF0:sub_10137AEF0
+     qword ea=0x10B63DE68 value=0x101384310 function=0x101384310:sub_101384310
+  => qword ea=0x10B63DE70 value=0x101384588 function=0x101384588:sub_101384588
+     qword ea=0x10B63DE78 value=0x1013845DC function=0x1013845DC:sub_1013845DC
+     qword ea=0x10B63DE80 value=0x101383BB4 function=0x101383BB4:sub_101383BB4
+     qword ea=0x10B63DE88 value=0x101383BCC function=0x101383BCC:sub_101383BCC
+     qword ea=0x10B63DE90 value=0x101383BD4 function=0x101383BD4:sub_101383BD4
+     qword ea=0x10B63DE98 value=0x101383BE0 function=0x101383BE0:nullsub_1540
+     qword ea=0x10B63DEA0 value=0x101383BBC function=0x101383BBC:sub_101383BBC
+     qword ea=0x10B63DEA8 value=0x101383BDC function=0x101383BDC:nullsub_1539
+     qword ea=0x10B63DEB0 value=0x101383ED8 function=0x101383ED8:sub_101383ED8
+     qword ea=0x10B63DEB8 value=0x101383BEC function=0x101383BEC:sub_101383BEC
+XREF from=0x10B63E078 type=1 iscode=False function=<none> insn=DCQ sub_101384588
+
+DATA_NEIGHBORHOOD label=FObjectPropertyBase_GetCPPTypeCustom_PureVirtualFallback_xref_10B63E078 anchor_cell=0x10B63E078
+     qword ea=0x10B63E028 value=0x101383B98 function=0x101383B98:sub_101383B98
+     qword ea=0x10B63E030 value=0x10138235C function=0x10138235C:sub_10138235C
+     qword ea=0x10B63E038 value=0x1013D3820 function=0x1013D3820:sub_1013D3820
+     qword ea=0x10B63E040 value=0x1013D3828 function=0x1013D3828:sub_1013D3828
+     qword ea=0x10B63E048 value=0x1012E340C function=0x1012E340C:nullsub_1463
+     qword ea=0x10B63E050 value=0x10137AE70 function=0x10137AE70:sub_10137AE70
+     qword ea=0x10B63E058 value=0x10137AE7C function=0x10137AE7C:sub_10137AE7C
+     qword ea=0x10B63E060 value=0x10137AEC0 function=0x10137AEC0:sub_10137AEC0
+     qword ea=0x10B63E068 value=0x10137AEF0 function=0x10137AEF0:sub_10137AEF0
+     qword ea=0x10B63E070 value=0x101384310 function=0x101384310:sub_101384310
+  => qword ea=0x10B63E078 value=0x101384588 function=0x101384588:sub_101384588
+     qword ea=0x10B63E080 value=0x1013845DC function=0x1013845DC:sub_1013845DC
+     qword ea=0x10B63E088 value=0x101383BB4 function=0x101383BB4:sub_101383BB4
+     qword ea=0x10B63E090 value=0x101383BCC function=0x101383BCC:sub_101383BCC
+     qword ea=0x10B63E098 value=0x101383BD4 function=0x101383BD4:sub_101383BD4
+     qword ea=0x10B63E0A0 value=0x101383BE0 function=0x101383BE0:nullsub_1540
+     qword ea=0x10B63E0A8 value=0x101383BBC function=0x101383BBC:sub_101383BBC
+     qword ea=0x10B63E0B0 value=0x101383BDC function=0x101383BDC:nullsub_1539
+     qword ea=0x10B63E0B8 value=0x101383ED8 function=0x101383ED8:sub_101383ED8
+     qword ea=0x10B63E0C0 value=0x101383BEC function=0x101383BEC:sub_101383BEC
+
+D. TARGET FUNCTION SAFETY / INTERPRETATION
+The +0x38 load is observed in the target function, but its receiver type is not established by this probe unless incoming references or adjacent vtable/type metadata prove it.
+Do not label +0x38 PropertyFlags solely from the bit tests.
+IDB_MODIFIED=NO
+FUNCTION_RENAMES=0
+COMMENTS_ADDED=0
+BYTES_PATCHED=0
+TYPE_INFO_CHANGED=NO
+STRUCTURES_CHANGED=NO
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+GAME_MEMORY_WRITTEN=NO
+FPropertyLayoutValidated=NO
+CP36_STATUS=READ_ONLY_TARGETED_XREF_TRACE_COMPLETE
