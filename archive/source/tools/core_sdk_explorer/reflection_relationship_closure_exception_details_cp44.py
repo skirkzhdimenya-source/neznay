@@ -24,7 +24,7 @@ CP32_CANDIDATES = (
 CP32_BYTES = 15_191_073
 CP32_SHA256 = "a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478"
 RUN_TAG = os.environ.get("SP_REPORT_TAG") or time.strftime("%Y%m%d_%H%M%S", time.gmtime())
-REPORT_PATH = Path(f"/tmp/SilverPalace_Reflection_Relationship_Closure_CP43_{RUN_TAG}.txt")
+REPORT_PATH = Path(f"/tmp/SilverPalace_Reflection_Relationship_Exceptions_CP44_{RUN_TAG}.txt")
 CORE_BYTES = 11_733_532_672
 PREFERRED_ARRAY = 0x10D535EB8
 RUNTIME_ARRAY = 0x10DA05EB8
@@ -186,7 +186,7 @@ def run():
                     fail(f"Inactive UObject chunk {index} is non-NULL")
 
             report = [
-                "SILVER PALACE REFLECTION RELATIONSHIP CLOSURE — CP43",
+                "SILVER PALACE REFLECTION RELATIONSHIP EXCEPTION DETAILS — CP44",
                 "====================================================",
                 f"CoreBytes={CORE.stat().st_size}",
                 f"CoreSlide=0x{image['slide']:X}",
@@ -621,7 +621,7 @@ def self_test():
         fail("Multiple-cycle self-test failed")
     if len(CP32_CANDIDATES) != 2 or not CORE.name.endswith(".core"):
         fail("Pinned path self-test failed")
-    print("CP43_SELF_TEST=PASS")
+    print("CP44_SELF_TEST=PASS")
     print("FUNCTIONAL_GRAPH_CYCLE_TEST=PASS")
     print("MULTIPLE_CYCLE_TEST=PASS")
     print("READ_ONLY_SOURCE_GATES=PASS")
@@ -633,6 +633,6 @@ if __name__ == "__main__":
         try:
             run()
         except Exception as exc:
-            print(f"CP43_STATUS=FAILED: {type(exc).__name__}: {exc}", file=sys.stderr)
+            print(f"CP44_STATUS=FAILED: {type(exc).__name__}: {exc}", file=sys.stderr)
             print(traceback.format_exc(), file=sys.stderr)
             raise SystemExit(1)
