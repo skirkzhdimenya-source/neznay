@@ -3656,3 +3656,47 @@ Final user wrapper reported `GITHUB_ARCHIVE_STATUS=SUCCESS`; report and terminal
 ### Next workstream
 
 CP33 is complete. Next step should build a readable offline SDK index/navigation layer over the pinned canonical CP32 dataset, using the validated type/chain/alias/field references. It should provide deterministic lookup by type name/address, class/category, SuperStruct, ChildProperties chain, alias pair, field name/address/owner and Next links, while retaining source metadata and clearly labelling unresolved external Outer references. This is separate from the still-unvalidated native FProperty payload layout. Do not change `FPropertyLayoutValidated=NO` until independent layout evidence is obtained.
+
+
+## CP34 prepared — read-only SDK Navigator v1 (not run)
+
+CP33 established that the canonical CP32 dataset is semantically consistent. CP34 now adds the next planned layer: a local terminal Navigator backed by a derived SQLite index. The index is generated only from the pinned CP32 gzip and is not the canonical source dataset.
+
+### Source and documentation
+
+- Script: `archive/source/tools/core_sdk_explorer/reflection_sdk_navigator_cp34.py`
+- Latest immutable source commit: `f9bd282a5ee761f234688ac25eb092a8485ba132`
+- Git blob: `b3208062c4f898389f4dceadf3be1f92ec8f7ef9`
+- Exact GitHub source readback verified.
+- User guide: `archive/docs/SILVER_PALACE_SDK_NAVIGATOR_CP34.md`
+- Guide commit: `9ab127605c5ea263ce242c8ba5c0b1b6ee385b35`
+- Guide blob: `07bff758f759634dfdd8ae1120df5bc1464ed2bc`
+- Exact guide readback verified.
+
+The container could not resolve `raw.githubusercontent.com`, so assistant-side `py_compile` / Python execution is not claimed. Source has been statically reviewed, but the user's Mac must run the 10-case self-test and real build before CP34 can be marked complete.
+
+### Design
+
+CP34 uses only Python's standard library. The build stage:
+- pins the input CP32 gzip by exact byte size `15,191,073` and SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`;
+- checks schema `silver-palace-core-sdk/1`, source catalog identity/size, manifest totals, record ordering and expected snapshot counts;
+- creates indexed SQLite tables for manifest, types, chains, aliases and FFields;
+- retains the full per-type and per-field source metadata JSON;
+- refuses to overwrite an existing DB or partial DB;
+- runs SQLite `PRAGMA integrity_check` before publishing the local DB.
+
+The interactive shell opens the SQLite database with URI `mode=ro` and `PRAGMA query_only=ON`. Available navigation commands: `find`, `type`, `list`, `fields`, `chain`, `field`, `super`, `subclasses`, `aliases`, `outer`, `stats`, `help`, and `quit`.
+
+The separate `check` command opens the derived database read-only and verifies record/category totals, chain/field counts, SuperStruct and Next edge/terminal counts, key reference targets, and SQLite integrity. A 10-case synthetic self-test covers name/address lookup, category/class filtering, inheritance, chain order, field metadata/Owner/Next, alias lookup, reverse Next lookup, optional limits and normalized-reference resolution.
+
+### Current status and next action
+
+Status: `PREPARED_NOT_RUN`. Do not claim a SQLite database exists yet. The user must:
+1. Download this exact source commit to `/tmp/reflection_sdk_navigator_cp34.py`.
+2. Run `python3 -m py_compile` and `python3 SCRIPT --self-test` (expected 10 self-test cases).
+3. Build a new local SQLite path from the existing CP32 gzip.
+4. Run `python3 SCRIPT check "$DB"` and verify expected totals / `DATABASE_CHECK=PASS`.
+5. Archive the Navigator build report and a sealed terminal log in GitHub with blob + byte readback; retain the derived SQLite database locally on the Mac (it is reproducible and is not uploaded as the canonical SDK).
+6. After build/check pass, open the interactive shell and exercise representative lookups before calling CP34 complete.
+
+No CP32 regeneration, core read/capture, process attach, live-memory read, game write or IDA mutation. `FPropertyLayoutValidated=NO` remains. The Navigator must not represent an unresolved/non-exported Outer stub as a broken type edge.
