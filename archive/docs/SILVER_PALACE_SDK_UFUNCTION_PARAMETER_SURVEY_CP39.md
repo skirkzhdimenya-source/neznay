@@ -100,7 +100,7 @@ The user's pasted output is separately saved as a normalized Chat Receipt:
 - `archive/reports/probes/SilverPalace_SDK_UFunction_Header_Survey_CP39_Chat_Receipt_20261221_101129.txt`
 - Git blob `8c1d75f9f67bd22f3003be3851de6a39653600a2`, 6,771 bytes.
 
-Corrected the self-test to inspect `statuses[None]`. This changes only the test expectation; no survey algorithm or semantic interpretation changed. Corrected source commit/blob are listed above. The corrected source still requires Mac-side `py_compile` and self-test execution before any core read. CP39 remains **PREPARED_NOT_RUN** with respect to the actual UFunction survey.
+Corrected the self-test to inspect `statuses[None]`. This changes only the test expectation; no survey algorithm or semantic interpretation changed. Corrected source commit/blob are listed above. The corrected source and its CP39 self-tests were subsequently executed successfully; the complete candidate-survey result is recorded in the later section below.
 
 ## Safety and status
 
@@ -116,7 +116,7 @@ It deliberately reports:
 - `NativeFuncClassificationValidated=NO`
 - `FPropertyLayoutValidated=NO`
 
-**Current status: PREPARED_NOT_RUN.** The user's Mac-side immutable source/dependency blob checks, `py_compile`, self-tests, targeted core read, JSONL readback and automatic report/data/terminal archival have not yet been executed. No runtime result is claimed.
+**Current status: COMPLETE for the CP39 candidate survey; semantic layout validation remains pending.** See the actual-run section below. No UFunction/CPF semantics have been promoted.
 
 ## Next stage after CP39
 
@@ -127,3 +127,52 @@ Use CP39's actual correlation results to identify at most a small set of header 
 - native-use/registration evidence where needed.
 
 Only after independent confirmation should a subsequent stage assign member names, decode parameter direction and return semantics, and classify native `Func` dispatch. Any IDA name/comment changes are separate, incremental operations under the IDA rules; CP39 itself is not an IDA probe.
+
+
+## Actual CP39 Mac run — COMPLETE candidate survey (2026-12-21 10:33:05)
+
+The corrected immutable source was executed successfully on the Mac.
+
+- Run tag: `20261221_103305`.
+- Corrected source commit: `ed2461b07306cdefb7b067458ac12e9cd0027b37`.
+- Corrected source Git blob: `d602f2c9d4dc0067b30ff53117270535b4f7c079`.
+- All six pinned source/dependency blobs matched; all six `py_compile` checks passed.
+- CP39 self-test: **17/17 PASS**, including one negative case.
+- CP32 input: 15,191,073 bytes, SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`.
+- UObject registry: 61,276,873 bytes, SHA-256 `ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672`.
+- Existing core: 11,733,532,672 bytes.
+
+### Survey result
+
+- UFunction header windows: 23,141/23,141; first 0x60 bytes matched CP32 for 23,141/23,141.
+- SuperStruct +0x40 and ChildProperties +0x50: 23,141/23,141 exact matches each.
+- +0x28 Outer relationships reconciled exactly: 20,213 SAME_OUTER, 2,917 NULL and 11 DIFFERENT_OUTER; the CP12 baseline checks SAME_OUTER=20,213 / DIFFERENT_OUTER=11 passed.
+- Canonical UFunctions: 23,088; Function/LuaFunction aliases: 53.
+- Canonical direct UFunction ChildProperties fields: 53,057.
+- Header read failures: none.
+- Core read counters: 104,427 requests / 104,427 successes / 0 failures; 9,411,667 bytes returned.
+- Sidecar rows: 76,199 (1 manifest + 23,141 UFunction header rows + 53,057 canonical child-field rows).
+
+### Highest-ranked semantic candidates (not promoted)
+
+1. **Header byte +0xB4 ↔ child-field candidate bit 7 count.** Exact equality on all 23,088 canonical UFunctions (23,088/23,088). This is a strong candidate for a parameter count byte, but neither the header field nor the property bit is named.
+2. **Header U16 +0xB6 ↔ direct child-field extent.** On 19,933 comparable functions, exact equality with the maximum child-field end occurred 19,193 times; the same number also met the greater-or-equal test. This strongly prioritizes +0xB6 as a parameter-block extent/size candidate.
+3. **Header U16 +0xB8 ↔ the offset of the unique child field with candidate bit 10.** Exact equality on all 9,882 functions having exactly one such field (9,882/9,882). This strongly prioritizes +0xB8 as a return/output-offset candidate.
+4. **Header qword +0xD8.** 23,136/23,141 targets classified in the main image's executable `__TEXT` range. This strongly prioritizes +0xD8 as a native function-pointer candidate, but target classification alone does not establish its member name or dispatch semantics.
+
+The child chains contain many Blueprint-generated temporary/local fields. Do not equate the 53,057 direct ChildProperties fields with parameters. The exact +0xB4 correlation is specifically against the per-function count of fields carrying candidate bit 7.
+
+### Archive and repository verification
+
+- Sidecar: `archive/data/SilverPalace_SDK_UFunction_Header_Survey_CP39_20261221_103305.jsonl.gz`; 3,129,643 bytes; SHA-256 `bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987`; Git blob `f0c7e3624f91a6c9765b9d6f9ce0908acbe33ce5`.
+- Report: `archive/reports/probes/SilverPalace_SDK_UFunction_Header_Survey_CP39_20261221_103305.txt`; 106,139 bytes; SHA-256 `7ad74cc5f56efe9ab5e7e7c700681b04f615d7d9e7b7f61ae49b68203a47bd9c`; Git blob `c46fa8e25104f5780f54ce8060c1c5adc253a3a5`.
+- Sealed terminal: `archive/reports/probes/SilverPalace_SDK_UFunction_Header_Survey_CP39_Terminal_20261221_103305.txt`; 113,260 bytes; SHA-256 `3f9638dfe98e437030155d4f67876d6bc99a421b81587b011d153b2530458000`; Git blob `b0c9d4ea1e69904fc1a4c70f838e05c95894f329`.
+- Data, report and terminal uploads all reported VERIFIED readback.
+- Final main commit after terminal archival: `c141113867f0dd86e68043ec19f035d538dd835e`.
+- Repository root: exactly `archive,j.txt`; `j.txt` remains blob `373cef88ca2876c342b2a778cafdeff4b2d68986`; recursive tree has 395 entries and `truncated=false).
+
+### Semantic limits remain unchanged
+
+`UFunctionMemberNamesPromoted=NO`, `CPFBitNamesPromoted=NO`, `FunctionFlagsValidated=NO`, `ParmsSizeValidated=NO`, `NumParmsValidated=NO`, `ReturnValueOffsetValidated=NO`, `NativeFuncClassificationValidated=NO`, and `FPropertyLayoutValidated=NO`.
+
+CP39 is **COMPLETE as a candidate survey**, not a semantic layout validation. The next stage must independently validate only +0xB4, +0xB6, +0xB8, +0xD8 and candidate property bits 7/10 using carefully selected representative functions and code/registration evidence. Keep the 53 alias rows separate from the 23,088 canonical Functions. Do not perform another broad reflection scan.
