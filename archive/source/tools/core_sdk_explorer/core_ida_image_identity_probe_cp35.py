@@ -85,7 +85,7 @@ def self_test():
         ("missing_uuid", parse_uuid_load_commands(ordinary_command, 0, 1, len(ordinary_command))[0] == "LC_UUID_MISSING"),
         ("duplicate_uuid", parse_uuid_load_commands(uuid_command + uuid_command, 0, 2, 48)[0] == "LC_UUID_DUPLICATE"),
         ("invalid_command_size", parse_uuid_load_commands(struct.pack("<II", LC_UUID, 4), 0, 1, 8)[0] == "COMMAND_SIZE_INVALID"),
-        ("trailing_command_bytes", parse_uuid_load_commands(ordinary_command + b"\\x00", 0, 1, 9)[0] == "COMMAND_BYTES_MISMATCH"),
+        ("trailing_command_bytes", parse_uuid_load_commands(ordinary_command + b"\x00", 0, 1, 9)[0] == "COMMAND_BYTES_MISMATCH"),
         ("normalize_unhyphenated_uuid", normalize_uuid(sample_hex) == sample_hex),
         ("normalize_hyphenated_uuid", normalize_uuid(sample_dashed) == sample_hex),
         ("mixed_format_uuid_equality", normalize_uuid(sample_hex) == normalize_uuid(sample_dashed)),
