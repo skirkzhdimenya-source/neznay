@@ -107,3 +107,84 @@ The useful result is not merely the number of matches. Review:
 - whether representative CP39 child fields support or contradict the proposed count/extent/return-offset correlations.
 
 Only after that evidence may the next step promote specific member/flag semantics. No IDA rename is part of CP40.
+
+
+## Actual CP40 IDA run — static cross-check completed (2026-12-21)
+
+### User report preservation
+
+The user pasted the full CP40 IDA report in chat. It is archived as a normalized Chat Receipt, not a byte-identical local IDA/Terminal file:
+- `archive/reports/ida/SilverPalace_UFunction_Header_Native_Use_IDA_CP40_Chat_Receipt_20261221.txt`
+- Git blob: `dcb6b8eabfcd27d75f803f03eb73a4c9a13edb50`
+- 32,468 UTF-8 characters; GitHub content readback matched the created content exactly.
+- The receipt explicitly states that newline/chat-rendering normalization was applied and no byte identity with the original local report is claimed.
+
+### Execution identity and CP39 input
+
+- IDA image base: `0x100000000`.
+- IDA input size: 223,521,760 bytes.
+- IDA input SHA-256: `978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b`.
+- IDA UUID: `149022EB5FDB350F8818F8AB7AE9DAA0`, matching CP35 core UUID.
+- Runtime-to-IDA conversion passed using CP35 slide `0x4D0000`.
+- CP39 sidecar bytes/hash/blob all matched; 76,199 rows with 1 manifest, 23,141 UFunction headers and 53,057 child fields.
+
+### +0xD8 exact target mapping
+
+- UFunction header rows: 23,141.
+- Rows with `MAIN_IMAGE_EXEC` at +0xD8: 23,136.
+- Null/missing rows: 5.
+- Every one of the 23,136 non-null pointers mapped to a loaded IDA code address that is **exactly the start of an IDA function**. No function-interior targets and no unresolved targets were reported.
+- Unique target addresses / exact function entries: 19,257.
+- Most common target: `0x1013EFAE8`, `sub_1013EFAE8`, referenced by 3,784 UFunction rows.
+- Next common targets: `0x104D046BC` by 61 rows and `0x104D04168` by 7 rows; the remaining most-common addresses shown in the report occur twice each.
+
+This is strong independent evidence that the raw +0xD8 qword is an executable function pointer in the tested core/IDA-matched binary. It does **not** by itself prove the C++ member name `UFunction::Func` or distinguish native thunk, exec thunk, Blueprint VM, or shared dispatch behavior.
+
+The sampled `sub_1013EFAE8` body uses indirect virtual calls at byte offsets +632 and +640 and a property-like iteration path through `sub_10129CFCC`; it reads a count at candidate object +44, a stride at +48, and a qword at +56, then either zeroes output bytes or calls a virtual at +312 for each item. This is suggestive of generic function/property execution or parameter handling, but CP40 did not establish the receiver types or the exact semantics of these offsets. No rename is justified.
+
+### Anchored code-use scan and false-positive review
+
+- 14 string anchors, 16 name candidates and 17 anchored functions were enumerated.
+- The only exact candidate displacement hit in the selected anchored functions was +0xB8, four instructions/sites in `sub_104CFABF4`.
+- The decompilation and disassembly show those +0xB8 operands address a stack local, `[SP,#0x130+var_78]`, and not a UFunction object member. This is a concrete stack-relative false positive.
+- The string `attempt to call UFunction` anchors `sub_104CFABF4`, which is a Lua/UFunction call-guard/error path: it produces errors for released objects and Lua Initialize calls, checks object/function state, and uses virtual dispatch. The CP40 report did not prove that this code reads +0xB4/+0xB6/+0xB8/+0xD8 from a UFunction header.
+- Other `ProcessEvent`/ `ProcessInternal` name hits are Objective-C/Swift/FBSDK/CRI audio code or Objective-C message thunks. They are unrelated false-positive lexical matches, not Unreal ProcessEvent evidence.
+- Therefore CP40 did not produce a genuine UE-rooted direct native-code use for +0xB4/+0xB6/+0xB8. This does not disprove the CP39 correlations; it only means the narrow string/name roots did not find the consuming code.
+
+### Representative metadata cases
+
+- `SetWidgetAlignment`: +0xB4=6, six candidate-bit-7 child fields, +0xB8=0xFFFF; it uses common D8 target `sub_1013EFAE8`.
+- `SetWidgetPadding`: +0xB4=4 and four candidate-bit-7 fields; same common target.
+- `QuickSortString`: +0xB4=4 and four candidate-bit-7 fields; same common target.
+- `OnHitPerformance`: +0xB4=5 and five candidate-bit-7 fields; same common target.
+- `Test Point for Occlusion`: +0xB4=4 and four candidate-bit-7 fields; same common target.
+- `ExecuteUbergraph_BP_Weather`: +0xB4=1 and one candidate-bit-7 field; same common target.
+- Zero-candidate-field cases include `AbilityConfirmOrCancel__DelegateSignature` and `AbilityListGranted`; both have +0xB4=0, +0xB6=0 and no direct child fields, with executable +0xD8 targets.
+- `_GetConvertedTextFromLocalizationIdsAndTryRemember`: +0xB4=4, four candidate-bit-7 fields, +0xB6=56 exactly equals the candidate maximum field extent, and +0xB8=40 equals the unique candidate-bit-10 `ReturnValue` field offset.
+- Its `__Overridden` variant independently repeats the same 4 / 56 / 40 pattern and unique `ReturnValue` field at offset 40.
+- `AbandonPlotItem`: +0xB4=3, +0xB6=6, +0xB8=5; unique candidate-bit-10 field is `ReturnValue` at offset 5.
+- `AbilityTargetDataFromActor`: +0xB4=2, +0xB6=48, +0xB8=8; unique candidate-bit-10 field is `ReturnValue` at offset 8.
+
+These examples strengthen the CP39 interpretation candidates for parameter count, parameter extent/size, and return-value offset, and the candidate property bits. However, the candidate names/bits are not promoted by CP40 because direct same-object native use was not found in the selected anchors, and the script's exact-displacement search can legitimately encounter stack variables.
+
+### Final semantic status
+
+CP40 completed as an IDA pointer-boundary and bounded anchor cross-check:
+- `D8ExecutablePointerCandidate=STRONGLY_SUPPORTED`
+- `UFunctionFuncMemberNamePromoted=NO`
+- `NativeFuncClassificationValidated=NO`
+- `NumParmsValidated=NO`
+- `ParmsSizeValidated=NO`
+- `ReturnValueOffsetValidated=NO`
+- `CPFBitNamesPromoted=NO`
+- `FPropertyLayoutValidated=NO`
+
+No IDB renames, comments, byte patches, type or structure changes, process attach, live-memory reads, game writes or core captures occurred.
+
+### Next targeted action
+
+Do not repeat the broad scan and do not widen the generic `ProcessEvent` string search. The highest-value next trace is tightly scoped to:
+1. `sub_1013EFAE8` and its adjacent `sub_1013EFC04` plus `sub_10129CFCC`, to establish the common +0xD8 target's receiver/call contract and whether its body is a generic script/parameter dispatcher;
+2. `sub_104D046BC` and `sub_104D04168`, representing the second and third most common exact +0xD8 targets;
+3. `sub_104CFABF4` and selected direct callers/callees, only insofar as it exposes a verified UFunction invocation route.
+The follow-up must inspect exact function bodies, incoming data/code xrefs, direct callers/callees and vtable-call argument setup. It must not infer the meaning of +0xD8 from function-pointer shape alone.
