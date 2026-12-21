@@ -543,6 +543,23 @@ def super_command(connection, token):
         depth += 1
 
 
+def list_command(connection, selector, limit):
+    key = selector.casefold()
+    rows = connection.execute(
+        """SELECT * FROM sdk_type
+           WHERE lower(source_category)=? OR lower(object_class)=?
+              OR instr(lower(source_category),?)>0 OR instr(lower(object_class),?)>0
+           ORDER BY source_category,object_class,name COLLATE NOCASE,address LIMIT ?""",
+        (key, key, key, key, limit),
+    ).fetchall()
+    print(f"TYPE LIST FILTER: {selector!r}  RESULTS: {len(rows)}")
+    if not rows:
+        print("Совпадений нет. Поддерживаемые категории: UCLASS, USCRIPTSTRUCT, UFUNCTION.")
+        return
+    for row in rows:
+        print_type_summary(row)
+
+
 def subclasses_command(connection, token, limit):
     row = resolve_one_type(connection, token)
     if row is None:
@@ -659,6 +676,7 @@ def print_help():
   field <адрес>              FField, Owner, Previous, Next и metadata
   super <адрес|имя>          Цепочка наследования вверх по SuperStruct
   subclasses <адрес|имя>     Прямые наследники типа
+  list <category|class> [limit] Фильтр типов по категории/классу
   aliases <адрес|имя>        Function/LuaFunction alias-связи
   outer <адрес|имя>          Outer stub и статус его разрешения
   stats                      Сводка базы и количества записей
@@ -718,6 +736,9 @@ def run_command(connection, line):
         return True
     if command == "subclasses" and len(parts) in (2, 3):
         subclasses_command(connection, parts[1], parse_limit(parts))
+        return True
+    if command == "list" and len(parts) in (2, 3):
+        list_command(connection, parts[1], parse_limit(parts))
         return True
     if command == "aliases" and len(parts) == 2:
         aliases_command(connection, parts[1])
@@ -825,6 +846,13 @@ def self_test():
     child = connection.execute("SELECT * FROM sdk_type WHERE address='0x110'").fetchone()
     if parent is None or child is None or child["super_struct_ref"] != parent["address"]:
         fail("CP34 inheritance lookup self-test failed")
+    exact_name = get_type(connection, "BP_Actor")
+    address_lookup = get_type(connection, "0x110")
+    if len(exact_name) != 1 or len(address_lookup) != 1 or exact_name[0]["address"] != address_lookup[0]["address"]:
+        fail("CP34 name/address lookup self-test failed")
+    class_rows = connection.execute("SELECT COUNT(*) FROM sdk_type WHERE lower(object_class)='class'").fetchone()[0]
+    if class_rows != 2:
+        fail("CP34 object_class filter self-test failed")
     chain = load_chain(connection, "0x500")
     if chain is None or json.loads(chain["field_refs_json"]) != ["0x500", "0x510"]:
         fail("CP34 chain order self-test failed")
@@ -841,7 +869,7 @@ def self_test():
         fail("CP34 Next reverse lookup self-test failed")
     connection.close()
     print("CP34_SELF_TEST=PASS")
-    print("CP34_SELF_TEST_CASES=6")
+    print("CP34_SELF_TEST_CASES=8")
     print("CP34_SELF_TEST_NEGATIVE_CASES=0")
 
 
