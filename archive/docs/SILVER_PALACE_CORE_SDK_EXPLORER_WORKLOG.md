@@ -4438,3 +4438,63 @@ The corrected source has been read back from main. The source change is a syntac
 - `FunctionFlagsValidated=NO`, `ParmsSizeValidated=NO`, `NumParmsValidated=NO`, `ReturnValueOffsetValidated=NO`, `NativeFuncClassificationValidated=NO`, and `FPropertyLayoutValidated=NO` remain.
 
 Next step: provide a corrected Terminal wrapper pinned to immutable source commit `ed2461b07306cdefb7b067458ac12e9cd0027b37` / blob `d602f2c9d4dc0067b30ff53117270535b4f7c079`. It must rerun the six source compile checks and CP39 self-test before calling the survey build. Retain the already archived 10:11 terminal and chat receipt; do not overwrite or duplicate them.
+
+
+## CP39 actual UFunction header / parameter candidate survey — COMPLETE (2026-12-21 10:33:05)
+
+### Run and input verification
+
+Run tag: `20261221_103305`.
+
+The corrected CP39 source ran successfully:
+- Source commit: `ed2461b07306cdefb7b067458ac12e9cd0027b37`; source blob: `d602f2c9d4dc0067b30ff53117270535b4f7c079`.
+- All six CP39/dependency sources matched their immutable Git blobs and passed `py_compile`.
+- CP39 self-tests: 17/17 PASS; one negative case.
+- CP32: 15,191,073 bytes, SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`.
+- UObject registry: 61,276,873 bytes, SHA-256 `ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672`.
+- Existing `~/sp.multikey.core`: 11,733,532,672 bytes; read-only mmap.
+
+### Confirmed survey invariants
+
+- 23,141 UFunction rows and 23,088 canonical UFunctions, with 53 Function/LuaFunction aliases kept explicit.
+- 53,057 canonical direct UFunction ChildProperties FFields.
+- Header window: 0xE0 bytes per row; first 0x60 bytes matched CP32 for 23,141/23,141.
+- UFunction SuperStruct at raw candidate +0x40 and ChildProperties at +0x50 matched CP32 for 23,141/23,141 each.
+- Raw +0x28 Outer relation: SAME_OUTER=20,213; NULL=2,917; DIFFERENT_OUTER=11. Prior CP12 SAME_OUTER/DIFFERENT_OUTER baseline reconciled exactly (20,213/11).
+- No header read failures. Core reads: 104,427 requests / 104,427 successes / 0 failures; 9,411,667 bytes returned.
+- Sidecar exactly 76,199 rows: manifest 1, header candidates 23,141, canonical child fields 53,057.
+
+### Highest-value correlations for the next targeted validation
+
+- Header byte +0xB4 exactly matched the number of direct child fields with candidate FField +0x38 bit 7 in all 23,088 canonical UFunctions. This is the strongest candidate for a parameter-count byte, but is not yet named `NumParms` and bit 7 is not yet named `CPF_Parm`.
+- Header U16 +0xB6 matched the maximum child-field extent for 19,193 of 19,933 comparable functions. This is a strong parameter-block size candidate, not yet validated as `ParmsSize`.
+- Header U16 +0xB8 exactly matched the candidate +0x44 offset of the only direct child field carrying candidate bit 10 for 9,882 of 9,882 functions with exactly one such field. This is a strong return/output offset candidate, not yet validated as `ReturnValueOffset`.
+- Header qword +0xD8 pointed into main-image executable `__TEXT` for 23,136/23,141 UFunctions. This is a strong native function-pointer candidate, not yet validated as UFunction `Func` or assigned dispatch semantics.
+- Do not interpret the complete 53,057-field population as parameters: samples contain Blueprint-generated temporaries and locals. Keep field bit 7/10 and all header names as neutral candidates until independent confirmation.
+
+### Archived artifacts
+
+- Sidecar: `archive/data/SilverPalace_SDK_UFunction_Header_Survey_CP39_20261221_103305.jsonl.gz`; 3,129,643 bytes; SHA-256 `bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987`; Git blob `f0c7e3624f91a6c9765b9d6f9ce0908acbe33ce5`.
+- Report: `archive/reports/probes/SilverPalace_SDK_UFunction_Header_Survey_CP39_20261221_103305.txt`; 106,139 bytes; SHA-256 `7ad74cc5f56efe9ab5e7e7c700681b04f615d7d9e7b7f61ae49b68203a47bd9c`; Git blob `c46fa8e25104f5780f54ce8060c1c5adc253a3a5`.
+- Sealed terminal: `archive/reports/probes/SilverPalace_SDK_UFunction_Header_Survey_CP39_Terminal_20261221_103305.txt`; 113,260 bytes; SHA-256 `3f9638dfe98e437030155d4f67876d6bc99a421b81587b011d153b2530458000`; Git blob `b0c9d4ea1e69904fc1a4c70f838e05c95894f329`.
+- Wrapper reported data/report/terminal readbacks VERIFIED.
+- Final archive main commit: `c141113867f0dd86e68043ec19f035d538dd835e`.
+- Repository root exactly `archive,j.txt`; unchanged `j.txt` blob `373cef88ca2876c342b2a778cafdeff4b2d68986`; recursive tree 395 entries, `truncated=false`.
+
+### Safety and semantic state
+
+No new core capture, process attachment, live-memory read, game memory write, IDA read or IDA mutation. CP32 and the existing registry/core were not modified.
+
+Remain explicitly unvalidated:
+- `UFunctionMemberNamesPromoted=NO`
+- `CPFBitNamesPromoted=NO`
+- `FunctionFlagsValidated=NO`
+- `ParmsSizeValidated=NO`
+- `NumParmsValidated=NO`
+- `ReturnValueOffsetValidated=NO`
+- `NativeFuncClassificationValidated=NO`
+- `FPropertyLayoutValidated=NO`
+
+### Next concrete step
+
+A narrow independent validation pass should focus on +0xB4/+0xB6/+0xB8/+0xD8 and candidate FField flag bits 7/10. Select canonical UFunctions representing zero parameters, ordinary inputs, out parameters, a unique return field, multiple parameter flags and Blueprint-generated locals. Reconcile header bytes with field-chain membership/extent, then validate the candidate header fields and +0xD8 through actual code/registration references. Do not repeat broad UFunction/FField scans and do not assign standard Unreal names merely from CP39 correlations.
