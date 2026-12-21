@@ -154,12 +154,11 @@ def load_catalog(path):
     return size, digest, types, fields, row_count, category_counts
 
 
-def build_model(types, fields, enforce_cp32=False):
+def build_model(types, fields):
     head_sources = collections.defaultdict(list)
     memberships = collections.defaultdict(list)
     source_chain_references = 0
     null_head_types = 0
-    malformed = []
 
     for source_address, source in types.items():
         if source.get("row_status") != "OK":
@@ -281,29 +280,31 @@ def build_model(types, fields, enforce_cp32=False):
             if canonical_owner != source_addresses[0]:
                 fail(f"Unique ChildProperties head {fmt(head)} is not owned by its only source type")
 
-        for source_address, source in sources:
-            for field_address in sequence:
+        for source_address, source, source_sequence in sources:
+            if source_sequence != sequence:
+                fail(f"Internal source sequence mismatch at head {fmt(head)}")
+            for position, field_address in enumerate(sequence):
                 field = fields[field_address]
                 owner = field.get("owner") or {}
                 owner_address = ptr(owner.get("address"), "FField Owner")
-                if owner.get("row_status") == "PARTIAL":
-                    fail(f"FField Owner metadata partial at {fmt(field_address)}")
                 if owner.get("tag") != 1 or owner_address != canonical_owner:
                     fail(f"FField {fmt(field_address)} Owner mismatch for head {fmt(head)}")
                 if field.get("childproperties_source_category") != source.get("source_category"):
                     fail(f"FField source-category mismatch at {fmt(field_address)}")
                 next_address = ptr(field.get("next"), "FField.Next", allow_null=True)
-                position = sequence.index(field_address)
                 expected_next = sequence[position + 1] if position + 1 < len(sequence) else 0
                 if next_address != expected_next:
                     fail(f"FField.Next order mismatch at {fmt(field_address)}")
                 field_occurrence_counts[field_address] += 1
 
+        ordered_source_addresses = [canonical_owner] + [
+            address for address in source_addresses if address != canonical_owner
+        ]
         chain_rows.append({
             "record_type": "sdk_chain",
             "chain_ref": fmt(head),
             "canonical_owner_type_ref": fmt(canonical_owner),
-            "source_type_refs": [fmt(address) for address in source_addresses],
+            "source_type_refs": [fmt(address) for address in ordered_source_addresses],
             "alias_type_refs": [fmt(address) for address in aliases],
             "field_refs": [fmt(address) for address in sequence],
             "field_count": len(sequence),
@@ -318,9 +319,7 @@ def build_model(types, fields, enforce_cp32=False):
         canonical_owner_by_head[head] = canonical_owner
 
     membership_distribution = collections.Counter(len(items) for items in memberships.values())
-    duplicate_extras = sum(count - 1 for count in membership_distribution.elements()) if False else sum(
-        len(items) - 1 for items in memberships.values()
-    )
+    duplicate_extras = sum(len(items) - 1 for items in memberships.values())
     if duplicate_field_addresses != {address for address, items in memberships.items() if len(items) > 1}:
         fail("Shared-chain alias map does not account for every duplicated FField membership")
     if any(len(items) not in (1, 2) for items in memberships.values()):
@@ -336,7 +335,6 @@ def build_model(types, fields, enforce_cp32=False):
     field_owner_refs = {}
     next_edges = {}
     next_terminals = 0
-    next_cross_owner = 0
     for field_address, field in fields.items():
         if field.get("row_status") != "OK":
             fail(f"Partial FField row at {fmt(field_address)}")
@@ -358,10 +356,6 @@ def build_model(types, fields, enforce_cp32=False):
             if next_address not in fields:
                 fail(f"FField.Next target is not exported at {fmt(field_address)}: {fmt(next_address)}")
             next_edges[field_address] = next_address
-            if field_owner_refs[field_address] == next_address:
-                next_cross_owner += 1
-    if next_cross_owner:
-        fail(f"Unexpected FField.Next owner-address collision count: {next_cross_owner}")
     next_cycles = cycle_count(set(fields), next_edges)
     if next_cycles:
         fail(f"FField.Next graph has {next_cycles} cycles")
@@ -430,7 +424,7 @@ def build_model(types, fields, enforce_cp32=False):
         source_metadata["child_properties"] = {
             key: value for key, value in child.items() if key != "field_addresses"
         }
-        source_metadata["child_properties_field_addresses_stored_in_sdk_chain"] = True
+        source_metadata["child_properties_field_addresses_stored_in_sdk_chain"] = bool(head)
         super_stub = row.get("super_struct")
         super_ref = None if super_stub is None else fmt(ptr(super_stub.get("address"), "SuperStruct reference"))
         type_records.append({
@@ -545,8 +539,16 @@ def audit_expected(summary):
             fail(f"CP32 acceptance mismatch for {key}: got {summary.get(key)!r}, expected {value!r}")
     if summary["superstruct_cycles"] != 0 or summary["ffield_next_cycles"] != 0:
         fail("CP32 graph cycle gate failed")
-    if summary["canonical_outer_class_counts"] != {"Class": 50, "WidgetBlueprintGeneratedClass": 3}:
+    if dict(summary["membership_distribution"]) != {
+        1: EXPECTED_FIELDS - EXPECTED_DUPLICATE_FIELDS,
+        2: EXPECTED_DUPLICATE_FIELDS,
+    }:
+        fail(f"Canonical FField membership distribution changed: {dict(summary['membership_distribution'])!r}")
+    if dict(summary["canonical_outer_class_counts"]) != {"Class": 50, "WidgetBlueprintGeneratedClass": 3}:
         fail(f"CP31 canonical Outer class distribution changed: {summary['canonical_outer_class_counts']!r}")
+    expected_export_records = 1 + EXPECTED_TYPES + EXPECTED_UNIQUE_CHAINS + EXPECTED_ALIAS_TYPES + EXPECTED_FIELDS
+    if summary["canonical_export_records"] != expected_export_records:
+        fail(f"Canonical SDK record count mismatch: {summary['canonical_export_records']!r}")
 
 
 def write_jsonl_gzip(path, records):
