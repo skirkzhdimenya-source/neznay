@@ -206,6 +206,7 @@ def audit_property_collector(db37, report):
         "FROM sdk_type WHERE name='PropertyCollector' ORDER BY address"
     ).fetchall()
     require(len(owners) == 1, f"PropertyCollector exact-name population changed: {len(owners)}")
+    require(owners[0]["address"] == PROPERTY_COLLECTOR, f"PropertyCollector address mismatch: {owners[0]['address']}")
     owner = owners[0]
     owner_ref = owner["address"]
     owner_md = json_load(owner["source_metadata_json"], "PropertyCollector sdk_type metadata")
