@@ -1,0 +1,71 @@
+CP50 USER-SUPPLIED TERMINAL OUTPUT — NORMALIZED CHAT TRANSCRIPTION
+Run tag: 20261221_152607_86268
+Status: audit failed before dataset analysis; terminal log separately auto-archived.
+This file is a normalized transcription of the complete console output pasted in chat. It is not claimed to be byte-identical to the local terminal log.
+
+COMMAND:
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/981595c14e2df7f8547514f13b4a03231fe39be4/archive/source/tools/core_sdk_explorer/ffield_enum_byte_payload_audit_cp50_runner.py -o /tmp/sp_cp50_runner.py && python3 /tmp/sp_cp50_runner.py
+
+CP50_TAG=20261221_152607_86268
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=OFFLINE_CP37_CP38_ONLY
+GITHUB_AUTH_EXIT=0
+github.com
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+ROOT_ENTRIES=['archive', 'j.txt']
+J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+TREE_ENTRIES=446
+TREE_TRUNCATED=false
+REPOSITORY_INVARIANTS=PASS
+SOURCE_COMMIT=d2c17cb8c04d684aebdd25d15b03e3d9e8d7137e
+SOURCE_GIT_BLOB=fb5a6b7e5bf207947cb9b913dc3dd966a18a5e92
+PY_COMPILE_EXIT=0
+PY_COMPILE=PASS
+CP50_SELF_TEST_EXIT=0
+CP50_SELF_TEST=PASS
+CP50_SELF_TEST_CASES=8
+CP50_AUDIT_EXIT=1
+CP50_ERROR=RuntimeError: CP38 upstream provenance mismatch
+Traceback (most recent call last):
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/ffield_enum_byte_payload_audit_cp50_20261221_152607_86268.py", line 358, in <module>
+    main()
+    ~~~~^^
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/ffield_enum_byte_payload_audit_cp50_20261221_152607_86268.py", line 354, in main
+    run(args)
+    ~~~~^^^^^^
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/ffield_enum_byte_payload_audit_cp50_20261221_152607_86268.py", line 196, in run
+    counts = verify_manifests(db37, db38)
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/ffield_enum_byte_payload_audit_cp50_20261221_152607_86268.py", line 170, in verify_manifests
+    require(m38["cp32_sha256"] == CP32_SHA and m38["cp37_sha256"] == CP37_SHA,
+            "CP38 upstream provenance mismatch")
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/ffield_enum_byte_payload_audit_cp50_20261221_152607_86268.py", line 29, in require
+    raise RuntimeError(message)
+RuntimeError: CP38 upstream provenance mismatch
+CP50_RUNNER_ERROR=RuntimeError: CP50_AUDIT failed with exit 1
+Traceback (most recent call last):
+  File "/tmp/sp_cp50_runner.py", line 138, in run
+    main()
+    ~~~~^^
+  File "/tmp/sp_cp50_runner.py", line 124, in main
+    run_command([sys.executable, str(SCRIPT), "audit", "--report", str(REPORT)], "CP50_AUDIT")
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sp_cp50_runner.py", line 41, in run_command
+    raise RuntimeError(f"{label} failed with exit {process.returncode}")
+RuntimeError: CP50_AUDIT failed with exit 1
+TERMINAL_LOG_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FField_Enum_Byte_Payload_CP50_Terminal_20261221_152607_86268.txt
+ARCHIVED_PATH=archive/reports/probes/SilverPalace_FField_Enum_Byte_Payload_CP50_Terminal_20261221_152607_86268.txt
+ARCHIVE_COMMIT=2523cddcf44755bab226d8ef1c3071887fa1119c
+ARCHIVE_GIT_BLOB=cb7561306cbb687fe2066c76049e9db5f2530c1b
+ARCHIVE_BYTE_READBACK=PASS
+TERMINAL_LOG_ARCHIVE_STATUS=SUCCESS
+ROOT_ENTRIES=['archive', 'j.txt']
+J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+TREE_ENTRIES=447
+TREE_TRUNCATED=false
+REPOSITORY_INVARIANTS=PASS
+GITHUB_ARCHIVE_STATUS=FAILED
+RUNNER_EXIT_STATUS=1
