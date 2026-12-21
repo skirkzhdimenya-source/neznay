@@ -439,7 +439,6 @@ def candidate_header_summaries(function_records):
             raw = row["raw"]
             if raw is not None:
                 counter[struct.unpack_from("<I", raw, offset)[0]] += 1
-        values = list(counter.elements())
         u32_stats[offset] = {
             "counter": counter,
             "valid": sum(counter.values()),
@@ -541,7 +540,7 @@ def select_numparm_byte_candidates(function_records, u8_stats):
     scored = []
     for offset, stats in u8_stats.items():
         comparable = 0
-        <=_field_count = 0
+        le_field_count = 0
         equal_field_count = 0
         for row in function_records:
             raw = row["raw"]
@@ -551,7 +550,7 @@ def select_numparm_byte_candidates(function_records, u8_stats):
             value = raw[offset]
             comparable += 1
             if value <= count:
-                <=_field_count += 1
+                le_field_count += 1
             if value == count:
                 equal_field_count += 1
         nonzero = stats["nonzero"]
@@ -559,7 +558,7 @@ def select_numparm_byte_candidates(function_records, u8_stats):
             scored.append({
                 "offset": offset,
                 "comparable": comparable,
-                "value_le_child_field_count": <=_field_count,
+                "value_le_child_field_count": le_field_count,
                 "equal_child_field_count": equal_field_count,
                 "nonzero": nonzero,
                 "unique": stats["unique"],
@@ -977,7 +976,7 @@ def build(args):
             report.append(
                 f"U32_CANDIDATE offset=+0x{offset:X} valid={stats['valid']} "
                 f"nonzero={stats['nonzero']} unique={stats['unique']} "
-                f"max=0x{stats['maximum']:X} le_ffff={stats['le_ffff']} "
+                f"max={'NONE' if stats['maximum'] is None else hex(stats['maximum'])} le_ffff={stats['le_ffff']} "
                 f"le_ffffff={stats['le_ffffff']} top={summarize_counter(stats['counter'], 8)!r}"
             )
 
