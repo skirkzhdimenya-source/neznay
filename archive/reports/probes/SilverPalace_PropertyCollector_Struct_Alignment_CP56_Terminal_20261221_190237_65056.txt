@@ -1,0 +1,74 @@
+CP56_TAG=20261221_190237_65056
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=OFFLINE_CP37_SQLITE_QUERY_ONLY_AND_PINNED_CP49_REPORT
+CP37_DB=/Users/denisrazuvaev/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite
+CORE_READS=0
+LIVE_PROCESS_ACCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITES=NO
+GITHUB_AUTH_COMMAND=gh auth status
+GITHUB_AUTH_EXIT=0
+github.com
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+PREFLIGHT_ROOT_ENTRIES=['archive', 'j.txt']
+PREFLIGHT_J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+PREFLIGHT_TREE_ENTRIES=500
+PREFLIGHT_TREE_TRUNCATED=false
+PREFLIGHT_REPOSITORY_INVARIANTS=PASS
+CP56_SOURCE_DOWNLOAD_URL=https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/305923dedb06595a17e7c7a01108b66b3d82da84/archive/source/tools/core_sdk_explorer/propertycollector_struct_alignment_validation_cp56.py
+CP56_SOURCE_DOWNLOAD_BYTES=24887
+CP56_SOURCE_DOWNLOAD_GIT_BLOB=d9ec3bf7a172035ef20d4f4ba0eb66d419516398
+CP56_SOURCE_DOWNLOAD_SHA256=18bb57cec01ebd30618a6417e245ef4bdbe6d0a725aff281c74dbf852bfba7eb
+CP56_SOURCE_COMMIT=305923dedb06595a17e7c7a01108b66b3d82da84
+CP56_SOURCE_DOWNLOAD=VERIFIED
+CP49_REPORT_DOWNLOAD_URL=https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/4cd207af52b75a78305de059a0d85e38f4444245/archive/reports/probes/SilverPalace_FField_Bool_Mask_Struct_Extent_CP49_20261221_150744_79229.txt
+CP49_REPORT_DOWNLOAD_BYTES=43842
+CP49_REPORT_DOWNLOAD_GIT_BLOB=b00693a4be9a24108840cd35285c2d5d5df3313e
+CP49_REPORT_DOWNLOAD_SHA256=f74e8fe9bf43996d15a5a8cb6ea4ab5cd59f4a0bd23ea53350a739bbb7ac875d
+CP49_REPORT_COMMIT=4cd207af52b75a78305de059a0d85e38f4444245
+CP49_REPORT_DOWNLOAD=VERIFIED
+CP37_DB_BYTES=998715392
+CP37_DB_SHA256=20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0
+CP37_DB_INPUT=VERIFIED
+PY_COMPILE_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 -m py_compile /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp56_20261221_190237_65056_3dtqqppt/propertycollector_struct_alignment_validation_cp56.py
+PY_COMPILE_EXIT=0
+PY_COMPILE=PASS
+CP56_SELF_TEST_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp56_20261221_190237_65056_3dtqqppt/propertycollector_struct_alignment_validation_cp56.py self-test
+CP56_SELF_TEST_EXIT=0
+CP56_SELF_TEST_CASES=13
+CP56_SELF_TEST=PASS
+CP56_AUDIT_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp56_20261221_190237_65056_3dtqqppt/propertycollector_struct_alignment_validation_cp56.py audit --cp49-report /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp56_20261221_190237_65056_3dtqqppt/SilverPalace_FField_Bool_Mask_Struct_Extent_CP49_20261221_150744_79229.txt --cp37-db /Users/denisrazuvaev/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite --report /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_PropertyCollector_Struct_Alignment_CP56_20261221_190237_65056.txt --tag 20261221_190237_65056
+CP56_AUDIT_EXIT=0
+CP56_STATUS=PROPERTYCOLLECTOR_AND_STRUCT_ALIGNMENT_RECONCILED
+CP56_CONSISTENCY_STATUS=PASS
+CP56_UNIQUE_STRUCT_TARGETS=12
+CP56_STRUCTPROPERTY_REFERENCES=15
+CP56_TARGET_FORMULA_PASS=12
+CP56_CHILD_EXTENT_PASS=12
+PROPERTYCOLLECTOR_FIELDS=30
+PROPERTYCOLLECTOR_ALIGNMENT=1
+CP56_FAILURE_ROWS=0
+REPORT_PATH=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_PropertyCollector_Struct_Alignment_CP56_20261221_190237_65056.txt
+REPORT_BYTES=17553
+REPORT_SHA256=e0076f0fa3cacf6785e39ff5301b918401c2ee582fce3a63af03c3a2de8df33f
+PROBE_EXIT_STATUS=0
+REPORT_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_PropertyCollector_Struct_Alignment_CP56_20261221_190237_65056.txt
+REPORT_BYTES=17553
+REPORT_SHA256=e0076f0fa3cacf6785e39ff5301b918401c2ee582fce3a63af03c3a2de8df33f
+REPORT_GIT_BLOB=23bfae08d828a61f6df2e668bf6dc6627340a653
+REPORT_EXISTS=YES
+REPORT_ARCHIVED_PATH=archive/reports/probes/SilverPalace_PropertyCollector_Struct_Alignment_CP56_20261221_190237_65056.txt
+REPORT_COMMIT=0c0f5efc5bac0045e2bde9a31c7960b69aed89a5
+REPORT_GIT_BLOB=23bfae08d828a61f6df2e668bf6dc6627340a653
+REPORT_BYTES=17553
+REPORT_SHA256=e0076f0fa3cacf6785e39ff5301b918401c2ee582fce3a63af03c3a2de8df33f
+REPORT_READBACK=VERIFIED
+POST_REPORT_ROOT_ENTRIES=['archive', 'j.txt']
+POST_REPORT_J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+POST_REPORT_TREE_ENTRIES=501
+POST_REPORT_TREE_TRUNCATED=false
+POST_REPORT_REPOSITORY_INVARIANTS=PASS
