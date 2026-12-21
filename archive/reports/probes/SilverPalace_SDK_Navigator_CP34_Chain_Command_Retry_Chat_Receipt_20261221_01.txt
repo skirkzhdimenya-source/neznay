@@ -1,0 +1,44 @@
+SILVER PALACE SDK NAVIGATOR — CP34 CHAIN COMMAND RETRY
+ARCHIVE_RECORD=CHAT_RECEIPT
+TRANSCRIPT_STATUS=NORMALIZED_TRANSCRIPTION_NOT_BYTE_IDENTICAL
+SOURCE=User-pasted Terminal transcript in ChatGPT, attached Markdown(7)
+DATABASE_PATH=/Users/denisrazuvaev/SilverPalace_SDK_Navigator_CP34_20261221_080718.sqlite
+DATABASE_MODE=READ-ONLY
+
+PRECONDITION_FROM_PREVIOUS_USER_OUTPUT:
+TYPE=AbilityTargetDataFromActor at 0x7888B0B10
+CHILD_CHAIN=0x7888B8BF0
+FIELDS_COMMAND_RESOLVED_SAME_CHAIN=YES
+CHAIN_FIELD_COUNT=2
+CHAIN_FIELDS=Actor (0x7888B8BF0) -> ReturnValue (0x7888B8B50) -> NULL
+
+CURRENT_COMMAND_SEQUENCE_AS_PASTED:
+chain 0x7888B8BF0
+field 0x789C0AE50
+quit
+
+OBSERVED:
+- The transcript contains repeated echoes of the three commands in rapid groups.
+- At multiple points the shell printed: "Неизвестная команда или неверные аргументы. Введи help."
+- The standalone field result was produced for 0x789C0AE50 PendingActor, ObjectProperty.
+- Owner=0x7912A48D0 TransitVehicleActorState.
+- Previous=0x789C0AEF0 ActiveActor.
+- Next=0x789C0ADB0 Transform.
+- The raw metadata candidate +0x48 points to 0x789C0ADB0; role remains FPROPERTY_LINK_CANDIDATE. This is not native payload layout validation.
+- A final standalone "field 0x789C0AE50" produced the PendingActor details.
+- A final "quit" was followed by the macOS Terminal prompt, so shell exit is confirmed.
+- No successful output from the explicit "chain 0x7888B8BF0" command is visible in this transcript.
+
+SOURCE_CODE_REVIEW:
+The pinned CP34 source routes "chain" only when shlex parsing yields exactly 2 or 3 tokens, then loads the chain by canonical address. The "fields" command on the same type already successfully loaded and traversed ChildChain 0x7888B8BF0. Therefore the address itself is valid; the generic parser error points to the command line being combined with other pasted input / extra tokens, not a missing chain in the database. Repeat the command alone at a fresh sdk> prompt and wait for its output before entering another command.
+
+SMOKE_TEST_SUMMARY:
+FIELD_LOOKUP_PENDINGACTOR=PASS
+CHAIN_COMMAND=NOT_CONFIRMED_DUE_TO_INPUT_OR_ARGUMENT_PARSE
+QUIT=PASS
+DATABASE_CHECK=PASS_FROM_PRIOR_RUN
+FPropertyLayoutValidated=NO
+
+LIMITATION=This Chat Receipt is a normalized summary of the user's chat paste; it is not a byte-identical local Terminal log. No standalone terminal log was provided.
+
+END_OF_RECEIPT
