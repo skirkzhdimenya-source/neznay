@@ -39,7 +39,7 @@ Expected local names are timestamped:
 - `SilverPalace_SDK_UFunction_Population_Reconciliation_CP41_<tag>.txt`
 - `SilverPalace_SDK_UFunction_Population_Reconciliation_CP41_Terminal_<tag>.txt`
 
-No output from the actual full-population CP41 run exists yet. The local development self-test is not a substitute for the Mac run or its archived report.
+The full-population macOS run completed successfully on 2026-12-21 (run tag `20261221_121733`). The actual report and sidecar paths, checksums, population results and next-step decision are recorded below under **Actual full-population result**; the development self-test was followed by the real 23,141-row dataset run.
 
 ## Semantic limits
 
@@ -69,3 +69,31 @@ First-attempt archival:
 - CP41 data/report were not created, because the input preflight exited with status 1 before running the probe.
 
 The user's pasted terminal excerpt is preserved separately as a normalized Chat Receipt under `archive/reports/probes/`; it is not represented as a byte-identical local Terminal log. The next launch should reuse the already downloaded CP32/CP39 files in `/tmp/SilverPalace_CP41_20261221_120103/`, apply the immutable checksum patch, then compile/self-test/run CP41. Do not redownload or rewrite CP32/CP39. No CP41 population result exists yet.
+
+
+## Actual full-population result — 2026-12-21
+
+Run tag: `20261221_121733`; `CP41_STATUS=COMPLETE`; all pinned inputs and the corrected effective source passed fingerprint checks; the self-test passed 5/5.
+
+### Archived artifacts
+
+- Sidecar: `archive/data/SilverPalace_SDK_UFunction_Population_Reconciliation_CP41_20261221_121733.jsonl.gz`; 2,488,111 bytes; SHA-256 `a2c8767c262e06d3dc77a81fe21ac66bcb4d2358037726312617bdcc2d17fcb1`; Git blob `56727eb2a42da8ea2f4eb83c94648271251286d3`; exact GitHub byte-readback VERIFIED.
+- Report: `archive/reports/probes/SilverPalace_SDK_UFunction_Population_Reconciliation_CP41_20261221_121733.txt`; 31,604 bytes; SHA-256 `eb0ad80804944c2b93fb21031382538d8c77d5ca8f658c1807b87e2bc51dc35e`; Git blob `acea566b2118a562230d3fdc02be55b07daf7a5a`; exact byte-readback VERIFIED.
+- Terminal log: `archive/reports/probes/SilverPalace_SDK_UFunction_Population_Reconciliation_CP41_Terminal_20261221_121733.txt`; Git blob `07e52b9407c9867f305d88aa7b0d83955dbf621a`; exact byte-readback VERIFIED.
+
+Output records: 1 manifest, 23,141 UFunction rows (23,088 canonical functions + 53 aliases), 53,057 direct-child field rows, and 19,258 +0xD8 target groups including NULL.
+
+### Results
+
+- +0xB4 vs direct-child raw candidate bit 7: 19,675 MATCH; 3,208 MATCH_ZERO_FIELDS; 205 MATCH_ZERO_BIT7. All 23,088 canonical functions are accounted for.
+- +0xB6 vs every direct child: 19,140 MATCH; 740 MISMATCH; 3,208 NO_VALID_EXTENT. Strict all-field extent has the same 19,140 / 740 / 3,208 split. Against candidate-bit-7 fields only: 19,675 MATCH; 3,413 NO_BIT7_FIELDS. Therefore the +0xB6 candidate matches the extent of all present/comparable bit-7 fields, while the all-field definition is not interchangeable.
+- +0xB8 vs candidate bit 10: 9,882 MATCH_UNIQUE; 13,201 NO_BIT10_FIELD_FFFF; 5 NO_BIT10_FIELD_NON_SENTINEL. The 0xFFFF sentinel hypothesis remains unconfirmed.
+- +0xD8: 23,136 non-null executable targets, 5 NULL rows, 19,257 unique non-null addresses. Largest target group is core VA `0x1018BFAE8` / IDA EA candidate `0x1013EFAE8`, 3,784 rows (3,756 canonical + 28 aliases); next groups are `0x104D046BC` (61) and `0x104D04168` (7) in IDA EA. Dispatch semantics remain UNCLASSIFIED.
+
+Raw +0xB0 distributions remain in the report/sidecar without semantic interpretation. No core/IDA/live-memory/game operation or data-set rewrite took place. All semantic promotion flags remain NO: UFunction member names, CPF bit names, NumParms, ParmsSize, ReturnValueOffset, UFunction::Func member name, native dispatch classification and FProperty layout.
+
+The assistant-authored CP32 hash typo in the earlier prepared section has been corrected in this guide; the canonical CP32 SHA-256 is `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`.
+
+### Next step
+
+Use one bounded static IDA trace of the dominant target `sub_1013EFAE8` to establish its receiver/call contract and whether it is a shared parameter/script dispatcher. Do not repeat CP23's broad displacement scan or infer dispatch category from target frequency. Then return to the core structural SDK recovery; no one-function-at-a-time UFunction reconstruction is planned.
