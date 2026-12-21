@@ -19,6 +19,7 @@ CP37_PATH = Path.home() / "SilverPalace_SDK_Property_Navigator_CP37_20261221_093
 CP37_BYTES = 998_715_392
 CP37_SHA256 = "20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0"
 CP32_SHA256 = "a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478"
+CP32_BYTES = 15_191_073
 CP37_SCHEMA = "silver-palace-core-sdk-property-refs/1"
 EXPECTED_TYPES = 40_639
 EXPECTED_FIELDS = 132_274
@@ -111,6 +112,8 @@ def verify_cp37(path):
     require(manifest["schema_version"] == CP37_SCHEMA, "CP37 schema mismatch")
     require(manifest["source_sdk_sha256"] == CP32_SHA256,
             "CP37 source SDK SHA-256 provenance mismatch")
+    require(manifest["source_sdk_bytes"] == CP32_BYTES,
+            "CP37 source SDK byte-count provenance mismatch")
     require(manifest["property_reference_count"] == EXPECTED_REFS,
             "CP37 typed-reference manifest count mismatch")
     counts = {
@@ -176,12 +179,12 @@ def load_source_rows(db):
     targets = sorted({item["pointer"] for item in result})
     require(len(targets) == EXPECTED_UNIQUE_TARGETS,
             f"Unique FieldPathProperty +0x70 target count mismatch: {len(targets)}")
-    typed_refs = db.execute(
-        "SELECT COUNT(*) FROM sdk_property_ref "
-        "WHERE source_field_class='FieldPathProperty' AND slot_offset='+0x70'"
-    ).fetchone()[0]
-    require(typed_refs == 0,
-            f"FieldPathProperty +0x70 unexpectedly already exists as typed relation: {typed_refs}")
+    typed_ref_rows = db.execute(
+        "SELECT slot_offset FROM sdk_property_ref WHERE source_field_class='FieldPathProperty'"
+    ).fetchall()
+    typed_refs = [row[0] for row in typed_ref_rows if parse_offset(row[0]) == POINTER_OFFSET]
+    require(not typed_refs,
+            f"FieldPathProperty +0x70 unexpectedly already exists as typed relation: {typed_refs!r}")
     return result, targets
 
 
@@ -364,6 +367,8 @@ def run_audit(args):
                 f"Core qword read unique target count mismatch: {len(target_references)}")
         require(raw_matches == EXPECTED_FIELD_PATHS,
                 f"Raw source pointer/CP37 saved pointer matches: {raw_matches}")
+        source_failure_map = {row["source_address"]: row for row in source_failures}
+        source_failures = list(source_failure_map.values())
         require(not source_failures,
                 f"FieldPathProperty source header/raw pointer failures: {len(source_failures)}")
 
@@ -438,6 +443,7 @@ def run_audit(args):
             "",
             "CP57_SUMMARY",
             f"CP57_SOURCE_FIELDS_VALIDATED={len(source_records)-len(source_failures)}",
+            f"CP57_SOURCE_FAILURE_ROWS={len(source_failures)}",
             f"CP57_SOURCE_POINTER_RAW_MATCHES={raw_matches}",
             f"CP57_UNIQUE_TARGETS={len(targets)}",
             f"CP57_TARGET_DESCRIPTORS_NAME_DECODED={descriptor_passes}",
