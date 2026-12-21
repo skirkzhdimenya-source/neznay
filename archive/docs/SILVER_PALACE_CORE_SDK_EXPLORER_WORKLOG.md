@@ -6053,3 +6053,50 @@ Runner repository checks: root exactly `archive/` + `j.txt`; j.txt blob `764560b
 CP54 supports a high-confidence captured-build identification of the SetProperty layout and the first four MapProperty layout dwords. **Roadmap item 2 remains OPEN; `FPropertyLayoutValidated=NO`; UFunction/item 3 is blocked.** PropertyCollector, the StructProperty 200/208 difference, raw scalar/flag semantics and other subclasses remain open.
 
 Next bounded probe CP55: use the existing `~/sp.multikey.core` strictly read-only and the 1,690 already-known MapProperty source addresses from the immutable CP54 report; read exactly one qword at +0x90 per source (13,520 bytes total). Verify +0x90.low = SparseArrayLayout.Alignment and +0x90.high = SparseArrayLayout.Size equals the recorded +0x8C SetLayout.Size for all 1,690; also use the observed alignment to validate the Map HashNextIdOffset and Size formulas on every row. Reuse the validated `core_address_space_probe.py` reader pinned at commit `042a1095a7868a31bf49ca9e11f3f27646203dfc`, blob `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`. No broad scan, no new core, no live process, no IDA, no game writes.
+
+
+## CP55 prepared — MapProperty embedded SparseArrayLayout tail validation (2026-12-21)
+
+Status: **PREPARED_NOT_RUN**. This follows the completed CP54 Map/Set payload correlation. It is the next finite operation under roadmap item 2 only.
+
+### Purpose and exact read scope
+
+CP54 strongly correlated the first four dwords of MapProperty's captured-build layout with FScriptMapLayout + embedded FScriptSetLayout:
+- +0x80.low ValueOffset candidate
+- +0x84 HashNextIdOffset candidate
+- +0x88.low HashIndexOffset candidate
+- +0x8C SetLayout.Size candidate
+
+CP55 reads exactly one qword at +0x90 from each of the 1,690 already-known MapProperty source addresses listed in the immutable CP54 report. Total intended reads: 1,690; requested bytes: 13,520. It does not enumerate addresses or scan other core regions.
+
+The qword is split into:
+- low uint32: candidate embedded SparseArrayLayout.Alignment;
+- high uint32: candidate embedded SparseArrayLayout.Size.
+
+Per-row checks:
+1. Alignment is a power of two and >=4.
+2. CP54 HashNextIdOffset = Align(ValueOffset + exact nested ValueProp ElementSize, Alignment).
+3. CP54 HashIndexOffset = HashNextIdOffset + 4.
+4. CP54 SetLayout.Size = Align(HashNextIdOffset + 8, Alignment).
+5. CP55 SparseArrayLayout.Size = CP54 SetLayout.Size.
+
+Every source mapping/read result and every formula mismatch is retained; the runner exits nonzero on any failed row/check. This is a finite direct read-only mmap over the existing core, not a broad scan. No live process, IDA, game writes, core modifications or new core capture.
+
+### Immutable inputs and artifacts
+
+- CP54 immutable report commit/path: commit `73013fa7abd3dce17ce16b70e263ee8331c4274b`, `archive/reports/probes/SilverPalace_Map_Set_Payload_CP54_20261221_181508_47519.txt`.
+  - Bytes 1,771,171; SHA-256 `df7c2f1ec8ffff2dd69192a89d05239936913a3b69e02b9e650e5b846a990875`; Git blob `17286f0d8a243b62e4e3c48230851b737d6b71f8`.
+- Core reader helper: commit `042a1095a7868a31bf49ca9e11f3f27646203dfc`; `core_address_space_probe.py` blob `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`.
+- CP55 audit source commit/blob: `c1c1af8f5841e416e6957342ef2abdb699bf43fe` / `a759212973ce1d3319d321fe59798f5c382a82ce`.
+- CP55 runner commit/blob: `5569492add9fab014d844f137b22ad995ba9b06f` / `d6e0f527b50065e2379fa84a837cfb80dc3be2d4`.
+- Guide: `archive/docs/SILVER_PALACE_SDK_MAP_SPARSE_LAYOUT_TAIL_CP55.md`, blob `5bf381d226aa9f88fd68ab7d973ee509b3402037`.
+
+Runner checks GitHub auth and repository invariants; fetches and verifies exact source, helper and CP54 report by commit/blob (also CP54 SHA-256/size); compiles both Python modules; runs 10 self-tests; executes the finite audit; and archives report, terminal log and finalization receipt with Git blob/byte readback. It verifies root layout, unchanged j.txt and non-truncated recursive tree.
+
+Use only this immutable command:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/5569492add9fab014d844f137b22ad995ba9b06f/archive/source/tools/core_sdk_explorer/map_sparse_layout_tail_validation_cp55_runner.py -o /tmp/sp_cp55_runner.py && python3 /tmp/sp_cp55_runner.py
+```
+
+**Preparation only:** CP55 has not been run on the user's Mac. The runner is committed and source/runner pins were read back, but py_compile, self-tests and actual core reads remain unexecuted. Do not claim a CP55 validation result until the full terminal output is supplied and reviewed. `FPropertyLayoutValidated=NO`; item 2 remains open; UFunction/item 3 is blocked.
