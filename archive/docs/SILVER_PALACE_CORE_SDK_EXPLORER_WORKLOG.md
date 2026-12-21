@@ -5191,3 +5191,23 @@ CP47 operates only on the already-existing CP32 canonical SDK gzip, CP37 SQLite 
 - The source passed local `py_compile` and its 3 self-tests. **The audit itself has NOT been run on the user's Mac.** No CP47 report exists yet and no runtime results are claimed.
 
 **Current gate remains `FPropertyLayoutValidated=NO`. CP47 status: PREPARED_NOT_RUN.** After user execution, preserve the complete report and terminal log under `archive/reports/probes/`, verify byte-identical readback plus repository invariants, then use the measured matrix to design only the minimum targeted follow-up needed for item 2. Do not advance to UFunction until item 2 is explicitly closed.
+
+
+## CP47 terminal runner correction — one-command launcher (2026-12-21)
+
+The first interactive shell wrapper sent for CP47 used a complicated nested shell function/quote structure and left the user's zsh at the continuation prompt `function dquote>`. The user interrupted it with Ctrl+C. The visible terminal receipt contained no `CP47_TAG`, `PY_COMPILE=PASS`, audit output, or report path; therefore CP47 was **not run**, and no CP47 execution result is claimed.
+
+A simpler standalone Python launcher is now committed:
+- Source: `archive/source/tools/core_sdk_explorer/ffield_offline_reconciliation_cp47_runner.py`
+- Commit: `d6e95597679cf7220e0dc12efbfc4fe99514adce`
+- Git blob: `87772778aa7eb164a42d2d9255a7069eda942866`
+
+The user should run only this one-line Terminal command (no multiline shell function):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d6e95597679cf7220e0dc12efbfc4fe99514adce/archive/source/tools/core_sdk_explorer/ffield_offline_reconciliation_cp47_runner.py -o /tmp/sp_cp47_runner.py && python3 /tmp/sp_cp47_runner.py
+```
+
+The launcher uses the immutable CP47 source commit, verifies its Git blob and SHA-256, runs py_compile/self-tests/audit, and archives the report and terminal log under `archive/reports/probes/` through the user's existing `gh` authentication. It verifies GitHub blob IDs, byte readbacks, exact root layout, unchanged `j.txt`, and a non-truncated recursive tree. It does not open the core, access IDA, attach to the game, or write game memory. The launcher itself has been read back from main; its runtime has not yet been executed by the user.
+
+**Current state remains: CP47 PREPARED_NOT_RUN; FPropertyLayoutValidated=NO.**
