@@ -5639,6 +5639,8 @@ The purpose is to determine whether the 405 nested file-backed pointers are true
 
 CP50 is complete for its stated offline catalog-reconciliation scope. CP51 now implements the next targeted check from the previous CP50 decision gate. **CP51 is PREPARED_NOT_RUN: no actual core read, CP51 self-test, compile, or Mac audit result is claimed yet.** Roadmap item 2 remains OPEN; `FPropertyLayoutValidated=NO`; do not start UFunction/item 3.
 
+Historical status note: this PREPARED_NOT_RUN section records the state before the user's successful CP51 execution. It is superseded by the later `## Actual user run — CP51 COMPLETE` section below; retain it as history.
+
 ### Exact scope and method
 
 - Source populations are pinned by the validated CP37/CP38 SQLite catalogs: 4,858 canonical EnumProperty rows and 405 nested EnumProperty rows.
@@ -5674,3 +5676,51 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/92a417
 ```
 
 After the result, preserve the complete terminal output, review every source/target/read/Owner classification, update this worklog and Issue #1, and verify repository invariants. Even a successful CP51 audit is not by itself stage-2 acceptance: the full FField/FProperty layout reconciliation remains required and `FPropertyLayoutValidated=NO`.
+
+
+## Actual user run — CP51 COMPLETE (2026-12-21)
+
+### Execution identity
+- Run tag: `20261221_164510_14961`.
+- Tested source commit/blob: `d545785e53bee661e28f3fce531d13192767a689` / `49d49a3dc221d96c4b2b3728cc01dc5267a8a8f5`.
+- Executed runner commit/blob: `92a417d6497074dbcd8aee00d43f98e2fcd12ef9` / `d094e77484b5887e2c1ca081483f8813b9b0f1b1`.
+- Subsequent runner receipt-label correction: commit `911513a0869e9a62f4a4227a1577d4c7c071e136`, blob `1df87ca3fc6198af4509c0df46ecd61244755ef7`; not rerun, no audit logic change.
+- `py_compile=PASS` for all 8 files; 13/13 self-tests PASS; audit exit=0; runner exit=0; final archive status SUCCESS.
+- CP37/CP38 manifests, schema, table counts and SQLite integrity passed; both databases read-only/query-only.
+- Existing core only, read-only mmap. Core requests=91,832; successes=91,832; failures=0; bytes returned=4,523,107. No new capture, process attach, live read, IDA access, game write or core modification.
+
+### Findings
+- Exact source coverage: 4,858 canonical CP37 EnumProperty rows + 405 nested CP38 EnumProperty rows = 5,263.
+- Source qword +0x70 read status: OK for 5,263/5,263; NULL=0; read failures=0; every target FILE_BACKED.
+- Canonical CP37 metadata still lacks a saved +0x70 slot for all 4,858 records; CP51 recovered those qwords directly from the existing core.
+- Nested CP38 +0x70 saved-pointer comparison: 405 MATCH; 0 mismatch.
+- Unique non-null targets: 5,263; every one referenced by one source only.
+- Target header validation: 5,263/5,263 `F_FIELD_HEADER_AND_NAMES_VALIDATED`; vtable and FFieldClass pointers FILE_BACKED; class/name decoders status OK.
+- Target FName: `UnderlyingType` for all 5,263.
+- Owner: tag 0 for 5,263/5,263; Owner pointer exactly matched the referencing EnumProperty source address; mismatches=0.
+- Target Next raw value was NULL for 5,263/5,263 and was not followed.
+- Target FFieldClass distribution:
+
+| FFieldClass | Canonical | Nested | Total |
+|---|---:|---:|---:|
+| ByteProperty | 4,586 | 371 | 4,957 |
+| IntProperty | 190 | 11 | 201 |
+| Int8Property | 17 | 0 | 17 |
+| Int64Property | 1 | 0 | 1 |
+| UInt16Property | 11 | 2 | 13 |
+| UInt32Property | 53 | 21 | 74 |
+| Total | 4,858 | 405 | 5,263 |
+
+- Supported build-specific relation: EnumProperty +0x70 points to its owned child FField named `UnderlyingType`; target class is one of the numeric types above. Do not infer a C++ member spelling from this alone.
+- Raw flags retained only: 0x00000001=538, 0x00000040=2, 0x00000045=4,723; no bit names promoted.
+- Six vtables and six FFieldClass descriptors observed; these remain captured-build observations.
+
+### Archived evidence
+- Report: `archive/reports/probes/SilverPalace_FField_EnumProperty_Underlying_CP51_20261221_164510_14961.txt`; 9,038,088 bytes; SHA-256 `698dc54d38139ac83b14a2a4a15fade8fae77c6981cd422085c953558e920e8b`; blob `879d1306c0cd63aaecd25979bcd56c4958c2902b`; byte readback VERIFIED.
+- Terminal log: `archive/reports/probes/SilverPalace_FField_EnumProperty_Underlying_CP51_Terminal_20261221_164510_14961.txt`; blob `c62dfec21a0870a802f08c5b658cb6a07727b998`; byte readback VERIFIED.
+- Finalization receipt: `archive/reports/probes/SilverPalace_FField_EnumProperty_Underlying_CP51_Finalization_20261221_164510_14961.txt`; blob `ed87c184900d622cf2e4d28e18cbd01b08532da6`; readback VERIFIED. Its pre-self-upload status field says IN_PROGRESS; subsequent runner terminal output confirms final GITHUB_ARCHIVE_STATUS=SUCCESS and receipt readback VERIFIED.
+- User chat output normalized as a receipt with username redacted: `archive/reports/probes/SilverPalace_FField_EnumProperty_Underlying_CP51_Chat_Receipt_20261221_164510_14961.txt`; blob `01a0cfa61627f59c3d1acdf1153f726a184a00ae`.
+- Root remained exactly archive/ + j.txt; j.txt blob `764560bad2fc698e137162ce0f6295f567d1f178` unchanged; recursive tree was non-truncated, 459 entries in final runner output.
+
+### Next step
+CP51 closes the EnumProperty underlying-property relation. It does not complete item 2. Next bounded investigation should resolve the identity of nested EnumProperty +0x78 enum targets and nested ByteProperty +0x70 enum candidates against the exact UObject registry, using only existing CP38 nested field source addresses and the existing core/registry. Then return to PropertyCollector, scalar slots, BoolProperty member semantics, StructProperty +8 size difference and remaining subclass payload coverage. Keep `FPropertyLayoutValidated=NO`; no UFunction transition.
