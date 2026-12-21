@@ -271,7 +271,8 @@ def load_cp37_nested_refs(path, fields):
             "Unique nested target count is outside the valid range")
     require(dict(population) == EXPECTED_NESTED_COUNTS,
             f"Nested class/slot populations mismatch: {dict(population)!r}")
-    return refs, by_target, population
+    grouped = group_nested_refs_by_target(refs)
+    return refs, grouped, population
 
 
 def pointer_details(space, pointer, objects):
@@ -770,17 +771,18 @@ def self_test():
         {"target_address":"0x10","source_field_ref":"0x20","slot_offset":"+0x78"},
     ])
     require(len(grouped[16]) == 2, "Same-parent nested target deduplication failed")
+    cross_parent_rejected = False
     try:
         group_nested_refs_by_target([
             {"target_address":"0x10","source_field_ref":"0x20","slot_offset":"+0x70"},
             {"target_address":"0x10","source_field_ref":"0x30","slot_offset":"+0x70"},
         ])
-        fail("Cross-parent nested target reuse was accepted")
     except RuntimeError:
-        pass
+        cross_parent_rejected = True
+    require(cross_parent_rejected, "Cross-parent nested target reuse was not rejected")
     print("CP38_SELF_TEST=PASS")
-    print("CP38_SELF_TEST_CASES=13")
-    print("CP38_SELF_TEST_NEGATIVE_CASES=2")
+    print("CP38_SELF_TEST_CASES=14")
+    print("CP38_SELF_TEST_NEGATIVE_CASES=3")
 
 
 def main():
