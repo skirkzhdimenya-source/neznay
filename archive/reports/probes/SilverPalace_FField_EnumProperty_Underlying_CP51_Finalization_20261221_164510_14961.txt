@@ -1,0 +1,11 @@
+SILVER PALACE CP51 FINALIZATION RECEIPT
+CP51_TAG=20261221_164510_14961
+PROBE_EXIT_STATUS=0
+GITHUB_ARCHIVE_STATUS=IN_PROGRESS
+PREFLIGHT={"j_txt_blob": "764560bad2fc698e137162ce0f6295f567d1f178", "root_entries": ["archive", "j.txt"], "tree_entries": 456, "tree_truncated": false}
+POST_REPORT_AND_LOG={"j_txt_blob": "764560bad2fc698e137162ce0f6295f567d1f178", "root_entries": ["archive", "j.txt"], "tree_entries": 458, "tree_truncated": false}
+ARCHIVED_FILE={"blob": "879d1306c0cd63aaecd25979bcd56c4958c2902b", "bytes": 9038088, "commit": "959a66014d2a00fe5c45547cc66d3b1a4d44697c", "path": "archive/reports/probes/SilverPalace_FField_EnumProperty_Underlying_CP51_20261221_164510_14961.txt", "readback": "VERIFIED", "sha256": "698dc54d38139ac83b14a2a4a15fade8fae77c6981cd422085c953558e920e8b"}
+ARCHIVED_FILE={"blob": "c62dfec21a0870a802f08c5b658cb6a07727b998", "bytes": 9505, "commit": "b659e98662b3ceb453524402d97eb509e2ab5c41", "path": "archive/reports/probes/SilverPalace_FField_EnumProperty_Underlying_CP51_Terminal_20261221_164510_14961.txt", "readback": "VERIFIED", "sha256": "d1f3e64f225d060b0c360f2875b4573e8867242d7cf0b15e3f7a8219e5a9f2e1"}
+FPropertyLayoutValidated=NO
+SEMANTIC_PROMOTION=NOT_PERFORMED
+UFUNCTION_STAGE=NOT_STARTED
