@@ -5454,3 +5454,58 @@ CP50 should use only the already verified CP37/CP38 SQLite inputs to investigate
 No new broad core scan, no IDA work, and no semantic member-name promotion. This CP50 audit must not treat a file-backed pointer as a validated FField. After CP50, decide whether the EnumProperty underlying-property relation requires a small, read-only materialization of only its exact candidate addresses.
 
 **Roadmap item 2 — FField/FProperty remains OPEN. \`FPropertyLayoutValidated=NO\`. UFunction/item 3 is still blocked. CP49 status: OFFLINE_TARGETED_AUDIT_COMPLETE.**
+
+
+## CP50 prepared — EnumProperty / ByteProperty candidate payload audit (2026-12-21)
+
+Roadmap item 2 — FField/FProperty remains the current OPEN item. CP49 actual run has been completed and archived; CP50 is prepared but has **not** been run. \`FPropertyLayoutValidated=NO\` remains mandatory. This action does not start UFunction item 3.
+
+### CP49 closure evidence relevant to CP50
+- Successful CP49 run: \`20261221_150744_79229\`; corrected source commit \`eb636c4373003525bc248a65016ef6b368c33283\`, blob \`5df2188efcfeea6bef1bf86aa36f1d09b7e47d45\`; runner commit \`be0c8d75dc9a384e55b5ad25a2cc0b67396dd12a\`, blob \`405b286e09ca710d380f53e4bcc3a32a59554016\`.
+- py_compile PASS, seven self-tests PASS, audit/runner exit 0.
+- 20,576/20,576 BoolProperty descriptors valid. Exact Owner + Offset groups: 18,230; multi-field groups: 653; all 653 mask sets pairwise disjoint; overlap groups/pairs=0. All 96 nested BoolProperty descriptors match \`(1,0,1,255)\`.
+- 15 StructProperty non-equal references point to 12 unique targets. All 12 targets' maximum child-field end exactly equals target PropertiesSize. This does not explain the separate reference ElementSize=208 vs target PropertiesSize=200 case \`ST_WaterfallSettings_Material_Sewage\`; preserve +8 as unresolved.
+- Report: \`archive/reports/probes/SilverPalace_FField_Bool_Mask_Struct_Extent_CP49_20261221_150744_79229.txt\`, SHA-256 \`f74e8fe9bf43996d15a5a8cb6ea4ab5cd59f4a0bd23ea53350a739bbb7ac875d\`, Git blob \`b00693a4be9a24108840cd35285c2d5d5df3313e\`.
+- Terminal: \`archive/reports/probes/SilverPalace_FField_Bool_Mask_Struct_Extent_CP49_Terminal_20261221_150744_79229.txt\`, Git blob \`bcbc8742cc109269bbe90c8a833e24f49bc4040c\`. Both files were fetched from main and blob IDs matched the successful user run; runner reported byte readback PASS.
+
+### CP50 source, runner and guide
+- Audit source: \`archive/source/tools/core_sdk_explorer/ffield_enum_byte_payload_audit_cp50.py\`
+  - Commit: \`d2c17cb8c04d684aebdd25d15b03e3d9e8d7137e\`
+  - Blob: \`fb5a6b7e5bf207947cb9b913dc3dd966a18a5e92\`
+  - 19,217 UTF-8 bytes; 362 lines.
+- One-command runner: \`archive/source/tools/core_sdk_explorer/ffield_enum_byte_payload_audit_cp50_runner.py\`
+  - Corrected final commit: \`981595c14e2df7f8547514f13b4a03231fe39be4\`
+  - Blob: \`6fd030a41c776dc7fe2cc406911c3afc0fd4e618\`
+  - Its immutable source URL and local temporary filename both point to the exact \`ffield_enum_byte_payload_audit_cp50.py\` name. The intermediate initial runner commit \`43c470635fce7c9e1ef824da4832662e64ae5605\` had a source filename mismatch and must not be used.
+- Guide: \`archive/docs/SILVER_PALACE_SDK_FFIELD_ENUM_BYTE_PAYLOAD_AUDIT_CP50.md\`
+  - Commit: \`d14208f026f945f9190d1513d1f61f3f12ed759c\`
+  - Blob: \`1809bb7f8176a50f39f849a72a25d2a18fdf5333\`
+- The source, corrected runner and guide were individually fetched back from main. Each exact authored content matched its readback.
+
+### CP50 method and acceptance
+1. Pin CP37/CP38 byte sizes, SHA-256, schema manifests, record counts and SQLite integrity; open both SQLite files read-only with \`PRAGMA query_only=ON\`.
+2. Reconcile all 4,858 canonical EnumProperty +0x78 candidates with the typed CP37 registry-reference rows and their exact target pointers/classes.
+3. Reconcile canonical ByteProperty +0x70 optional enum candidates: 1,614 expected non-null Enum/UserDefinedEnum targets and 454 expected NULL cases.
+4. Inspect the +0x70 underlying-property candidate for canonical EnumProperty and +0x70/+0x78 slots for 405 nested EnumProperty and 139 nested ByteProperty records.
+5. Classify pointers only when the exact target address exists in the canonical FField index, the CP38 materialized nested FField index, or the exported Reflection type index; optionally retain raw candidate metadata, otherwise mark unresolved. A merely file-backed address is never promoted to FField identity.
+6. Tabulate canonical EnumProperty ElementSize candidate distributions by resolved underlying target class where an identity exists. No semantic member names or flags are promoted.
+
+Pinned inputs:
+- CP37 SQLite: 998,715,392 bytes; SHA-256 \`20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0\`.
+- CP38 SQLite: 53,800,960 bytes; SHA-256 \`17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd\`.
+- Upstream CP32 provenance: 15,191,073 bytes; SHA-256 \`a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478\`.
+
+The one-line Terminal command is:
+
+\`\`\`bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/981595c14e2df7f8547514f13b4a03231fe39be4/archive/source/tools/core_sdk_explorer/ffield_enum_byte_payload_audit_cp50_runner.py -o /tmp/sp_cp50_runner.py && python3 /tmp/sp_cp50_runner.py
+\`\`\`
+
+The runner pins CP50 source blob \`fb5a6b7e5bf207947cb9b913dc3dd966a18a5e92\`, executes \`py_compile\`, eight self-tests and the audit, then auto-archives the full report and terminal output under \`archive/reports/probes/\`. It verifies Git blob identities, byte readbacks, root exactly \`archive/\` + \`j.txt\`, unchanged \`j.txt\` blob \`764560bad2fc698e137162ce0f6295f567d1f178\`, and recursive \`truncated=false\`.
+
+**CP50 status: PREPARED_NOT_RUN. No user-side py_compile, self-test or audit result is claimed yet.** No core reads, live-process access, IDA access, or game-memory writes are part of CP50.
+
+### Next decision gate
+After CP50 runs, inspect whether canonical EnumProperty +0x70 resolves to exact canonical/nested FField identities, exported Reflection types, raw UObjects, or unresolved file-backed pointers. If the offline catalogs do not resolve the addresses, the next action may be a narrowly scoped read-only materialization of only those unique EnumProperty +0x70 candidate addresses using the proven CP15/CP19 FField signature and Owner checks. Do not follow arbitrary pointers or repeat a broad FField scan. Keep the 454 NULL ByteProperty enum references, PropertyCollector's 30 records, all four scalar ambiguities (+0x34/+0x38/+0x40 etc.), link semantics, and StructProperty +8 exception explicit.
+
+**Roadmap item 2 — FField/FProperty remains OPEN. \`FPropertyLayoutValidated=NO\`. UFunction/item 3 is still blocked.**
