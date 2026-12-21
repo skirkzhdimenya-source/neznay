@@ -230,6 +230,12 @@ def audit_generated_struct_relations(space, objects, uclasses, missing_from_chil
                 fail(f"Unexpected generated ScriptStruct name at 0x{target_va:X}: {target.get('name')!r}")
             if owner_va not in uclasses or owner is None or owner.get("class_type") != "AnimBlueprintGeneratedClass":
                 fail(f"Generated ScriptStruct Outer is not a canonical AnimBlueprintGeneratedClass: 0x{target_va:X}")
+            type_row = connection.execute(
+                "SELECT name,object_class,source_category FROM sdk_type WHERE address=?",
+                (address_text(target_va),),
+            ).fetchone()
+            if type_row != (target.get("name"), "ScriptStruct", "USCRIPTSTRUCT"):
+                fail(f"CP32 canonical type row mismatch for generated struct 0x{target_va:X}: {type_row!r}")
             generated[target_va] = {
                 "name": target.get("name"),
                 "owner_va": owner_va,
@@ -261,6 +267,7 @@ def audit_generated_struct_relations(space, objects, uclasses, missing_from_chil
                     and ref[8] == row["name"]
                     and ref[9] == "ScriptStruct"
                     and ref[10] == "UOBJECT_REGISTRY_TARGET_VERIFIED"
+                    and ref[11] == "REFLECTION_TYPE_EXPORTED"
                 ):
                     property_owner_matches.add(target_va)
 
@@ -943,6 +950,8 @@ def run():
                 or next_stats["TARGET_NOT_UFIELD_DERIVED"]
                 or unknown_outer_mismatches or generated_relation_result["unresolved"]
                 or not generated_relation_result["closure"]
+                or cdo_null_reverse_unmatched != 0
+                or cdo_null_reverse_valid != len(cdo_null_rows)
                 or next_different_outer_targets != child_outer_mismatch_targets or cdo_rows
             )
             report.append("RELATIONSHIP_CLOSURE_STATUS=" + ("REVIEW_REQUIRED" if hard_errors else "COMPLETE"))
