@@ -5533,3 +5533,53 @@ After CP50 runs, inspect whether canonical EnumProperty +0x70 resolves to exact 
 - Guide updated; exact rerun command points to the immutable corrected runner revision.
 
 **CP50 status: CORRECTED_PREPARED_NOT_RUN.** The corrected source/runner have not yet been executed on the user's Mac. Item 2 remains OPEN, `FPropertyLayoutValidated=NO`. Do not advance to UFunction/item 3.
+
+
+## CP50 second user run and expanded code review (2026-12-21)
+
+### Second user run — `sqlite3.Row.get` failure
+
+- User run tag: `20261221_153336_88946`.
+- CP50 source/runner from the prior correction were fetched successfully by the user's Mac; repository invariants passed; source `py_compile=PASS`; all 9 then-current self-tests passed.
+- Audit exited 1 in `verify_manifests()` with `AttributeError: 'sqlite3.Row' object has no attribute 'get'` at the CP38 sidecar-provenance diagnostic f-string. Python eagerly evaluates the f-string before calling `require()`; therefore `.get()` failed even when the SHA comparison itself was true.
+- This was another assistant-authored implementation defect, not invalid user databases. The audit stopped before any data-row queries and produced no CP50 report. Scope remained offline CP37/CP38 SQLite; no core read, process access, IDA access, or game-memory write.
+- Complete user console output is preserved as a normalized (not byte-identical) receipt: `archive/reports/probes/SilverPalace_FField_Enum_Byte_Payload_CP50_Chat_Receipt_20261221_153336_88946.txt`; Git blob `ee71cfe3e01c22bc7bba62e18c1548e18a97ee28`.
+- Runner terminal log: `archive/reports/probes/SilverPalace_FField_Enum_Byte_Payload_CP50_Terminal_20261221_153336_88946.txt`; Git blob `2a02f97fd8380e62c9ff4a94bed3fcb41aad919f`; runner reported byte readback PASS. No separate audit report was emitted.
+
+### Second correction and additional latent bug found by review
+
+- Added `require_manifest_value(row, key, expected, label)` using `row[key]` and routed CP38 `cp37_sha256` validation through it.
+- Added real in-memory SQLite self-tests using `sqlite3.Row` for both matching and mismatching provenance paths; mismatch must raise the intended `RuntimeError` containing the actual value, never `AttributeError`.
+- Manual review of the next audit stage found another latent bug before the next user run: `sizes_by_class` was created as a flat `Counter` but later indexed as a nested class→size counter. Changed it to `collections.defaultdict(collections.Counter)`.
+- Fixed the nested EnumProperty size summary: CP38 nested rows do not contain `element_size_candidate`, so they must not generate a fabricated `"None"` size bucket.
+- Added synthetic summarize regression tests for canonical ElementSize-by-target-class aggregation and nested rows without ElementSize. CP50 self-tests now report 12 cases.
+
+### Current immutable artifacts
+
+- Corrected audit source: `archive/source/tools/core_sdk_explorer/ffield_enum_byte_payload_audit_cp50.py`
+  - Commit: `70225d86d0fe2876008348e0733e7e4fd1f7c974`
+  - Git blob: `72cbbaa7009077c8657b34c3cfa344f6e69a4fdb`
+- Corrected one-command runner: `archive/source/tools/core_sdk_explorer/ffield_enum_byte_payload_audit_cp50_runner.py`
+  - Commit: `e9ac0e6aacfbdca6ab060a7237fbfd9b6f1d0310`
+  - Git blob: `9e5ae49256d0e411029d1bb80687a52b543b3614`
+  - Runner pins exactly the source commit/blob above.
+
+### Synthetic validation performed in the assistant environment
+
+- `sqlite3.Row` helper test: matching provenance and mismatching diagnostic PASS (9 ms).
+- Synthetic CP37/CP38 SQLite `verify_manifests()` exercise using the required row counts: correct provenance PASS; deliberately incorrect provenance rejected with the intended diagnostic PASS (386 ms).
+- Synthetic `summarize()` tests: canonical ElementSize-by-target-class PASS; nested EnumProperty without an ElementSize field produces no invented bucket PASS (4 ms).
+- These checks exercise copied/isolated logic with real in-memory SQLite row objects. They do NOT constitute a run of the full CP50 source against the user's actual two databases. The assistant container could not resolve `raw.githubusercontent.com` (curl exit 6), so no local full-source `py_compile` or full audit is claimed. The runner will perform `py_compile`, all 12 self-tests and the actual audit on the user's Mac.
+- Runner pin, source/runner/guide readbacks, current main, root, unchanged `j.txt`, and recursive non-truncated tree were checked after publication. At the last verification: root exactly `archive/` + `j.txt`; `j.txt` blob `764560bad2fc698e137162ce0f6295f567d1f178`; tree count 450; `truncated=false`.
+
+Use only the latest runner revision:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/e9ac0e6aacfbdca6ab060a7237fbfd9b6f1d0310/archive/source/tools/core_sdk_explorer/ffield_enum_byte_payload_audit_cp50_runner.py -o /tmp/sp_cp50_runner.py && python3 /tmp/sp_cp50_runner.py
+```
+
+**CP50 status: SECOND_CORRECTION_PREPARED_NOT_RUN.** The actual EnumProperty/ByteProperty audit has not completed. Roadmap item 2 remains OPEN; `FPropertyLayoutValidated=NO`. Do not advance to UFunction/item 3.
+
+### Timing accountability
+
+Starting with this run, record the assistant work-cycle start and end timestamps and the start/end/duration of each meaningful tool or repository action. Record parallel operations as a timed batch with each sub-call's duration. Distinguish tool execution from reasoning/wait gaps; if a gap was not independently timed, label it unmeasured rather than inventing an activity or duration. Present the timestamps in Europe/Brussels local time and retain UTC source timestamps where available.
