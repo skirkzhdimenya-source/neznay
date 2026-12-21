@@ -1,0 +1,8 @@
+SILVER PALACE CP33 — CANONICAL SDK SEMANTIC INTEGRITY VALIDATION
+=================================================================
+Read-only validation of the archived CP32 gzip. No core read, process attach, live-memory read, game write or IDA mutation.
+INPUT_PATH=/tmp/SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz
+VALIDATION_ERROR=AuditError: 0x75A8B0E10.source child head: zero address must be represented as null
+FPropertyLayoutValidated=NO
+AUDIT_STATUS=REVIEW_REQUIRED
+PROBE_EXIT_STATUS=2
