@@ -3271,3 +3271,37 @@ Rerun the CP28 audit using only commit `f0f4b5662972b169ed85a11bc603b5fb6d41d7f3
 - CP30 is **PREPARED_NOT_RUN**. Assistant-side exact-source compilation and self-tests passed; user-side Mac compile, self-tests and actual catalog audit have not yet run.
 - Next: download only the final immutable source from commit `8b60f78fe6341e9ff8b402c74d969f569f3c8c0e`, verify blob `0da96c53276927f001307d1a77fdf47eca3aa723`, run `python3 -m py_compile`, `--self-test`, then execute against the existing CP29 gzip. Automatically archive the full report and sealed Terminal log under `archive/reports/probes/`, verifying each Git blob and byte readback; also verify root layout, unchanged `j.txt`, and recursive `truncated=false`.
 - Do not reread or recreate the core, rerun CP27/CP29, attach to the game, read/write live memory, or mutate IDA for this stage. Keep the CP27 source catalog unchanged and `FPropertyLayoutValidated=NO`.
+
+
+## CP30 user results — SuperStruct clean; ChildProperties aliases match the known Function/LuaFunction exception family (2026-12-21)
+
+### Preserved user result and run identity
+
+- Full user-pasted terminal result preserved as a normalized Chat_Receipt (not byte-identical local scrollback): `archive/reports/probes/SilverPalace_CP30_Offline_Relationship_Graph_Audit_Chat_Receipt_20261221_055944.txt`; Git blob `3c8b565c77e7b2d7e567bbe2aeea4ceabb97ce86`; readback VERIFIED.
+- Full probe report: `archive/reports/probes/SilverPalace_CP30_Offline_Relationship_Graph_Audit_20261221_055945.txt`; Git blob `dbec261e72fffdabfe53ca470097360ba1744703`; 5,318 bytes; SHA-256 `580275accd1ef14f6998317abd098f17a3db0b53c60188440fd0756018f23a24`; readback VERIFIED.
+- Sealed terminal log: `archive/reports/probes/SilverPalace_CP30_Offline_Relationship_Graph_Audit_Terminal_20261221_055944.txt`; Git blob `3f5f9ec07607c59f78461dc19a92b0ae629ffdbf`; 6,757 bytes; SHA-256 `210e79b4f723bdb0946a1c5d25482e7cb37188c2f7e4ebbea1ba818f919b824b`; readback VERIFIED.
+- CP30 source commit `8b60f78fe6341e9ff8b402c74d969f569f3c8c0e`; expected/actual source blob `0da96c53276927f001307d1a77fdf47eca3aa723`. Mac compile and all four self-tests passed. Probe exit 2 and `AUDIT_STATUS=REVIEW_REQUIRED`, which is retained honestly pending review of the alias cases.
+- Input was the exact CP29 gzip (15,676,358 bytes; SHA-256 `3c398b17fb856e69c99fe6bbba061a317617f493e06bd2a935469952336ab06b`). No core read, new capture, process attach, live-memory read, game write or IDA mutation.
+
+### Results that passed
+
+- SuperStruct: 12,557 edges to exported reflected types; 28,082 NULL pointers; zero unresolved/unexported targets; zero cycles; zero source-stub target name/class mismatches. Category edges: UCLASS→UCLASS 8,534; UFUNCTION→UFUNCTION 524; USCRIPTSTRUCT→USCRIPTSTRUCT 3,499.
+- ChildProperties: 32,779 non-null heads and 32,779 NULL-terminated chains; zero head mismatches, stored count mismatches, schema errors or missing FField targets. All 132,274 distinct catalog FFields appear in at least one chain.
+- FField.Next: 99,548 edges to exported fields and 32,779 NULL terminals; zero missing targets, cross-owner Next edges, sequence/order mismatches or cycles.
+- The result is not a broken Next graph: recorded Next edges agree exactly with each chain's stored field_addresses order.
+
+### The 139 duplicate memberships — compare against established CP16 evidence
+
+- CP30 found 132,413 ChildProperties field-address occurrences but only 132,274 distinct FField addresses: **139 extra occurrences**. Exactly 139 distinct field addresses have non-single membership (the report examples show count 2); exactly 139 owner mismatches occur in the corresponding noncanonical chain memberships. No field is absent from all chains.
+- This pattern matches the previously established CP15/CP16 exception family from the same existing 1.0.0.31 core snapshot:
+  - CP15 saw 53 repeated UFunction ChildProperties head references and 139 FField nodes whose normalized tagged Owner did not match the per-source LuaFunction object.
+  - CP16 resolved all 53 groups as two sources sharing one chain: a normal `Function` object and a same-named `LuaFunction` object. In every group, the normalized FField Owner points to the normal Function source (53/53). The 139 nodes across those shared chains are well-formed and NULL-terminated. CP16's established interpretation is that the LuaFunction reflection object reuses the canonical normal Function's property chain.
+  - CP29 retains both Function and LuaFunction objects in its 40,639 reflected-type catalog. Therefore CP30's 139 duplicate field memberships and owner mismatches are consistent with the previously explained Function/LuaFunction shared-head aliases, not new malformed fields.
+- This is a strong cross-check, but CP30 itself did not emit the complete source-pair mapping. Do not silently erase the duplicate references or call them independently resolved in the CP30 report. CP31 should join all 139 repeated FField addresses back to their two type-row memberships, verify exactly 53 two-source shared-head pairs, class types Function/LuaFunction, same function name/Outer and chain contents, and confirm the FField Owner resolves to the canonical Function in every pair.
+- The raw CP30 `CHILDPROPERTIES_AND_FFIELD_NEXT_GRAPH_ERRORS=278` is the sum of 139 non-single memberships + 139 owner mismatches. It is not a count of 278 distinct broken fields. Expected shared-head alias handling should explain those exact two sets once CP31 validates the join.
+
+### Repository state and next step
+
+- At the user's final archive verification: `GITHUB_ARCHIVE_STATUS=SUCCESS`; report and terminal Git blob equality / byte readback VERIFIED; root exactly `archive/` and `j.txt`; `j.txt` unchanged at blob `373cef88ca2876c342b2a778cafdeff4b2d68986`; recursive tree 330 entries, `truncated=false`; main `fad8487f2a24362a36da9c1978afc338800b604a`.
+- After separately saving the Chat_Receipt, main advanced; all three CP30 evidence artifacts were read back, root remains `archive/` and `j.txt`, and the recursive tree is complete.
+- Next: CP31 offline alias reconciliation against CP29. No core reread or IDA work is needed. Keep `FPropertyLayoutValidated=NO`.
