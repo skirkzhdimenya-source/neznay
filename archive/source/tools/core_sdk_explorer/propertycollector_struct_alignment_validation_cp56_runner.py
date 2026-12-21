@@ -13,9 +13,9 @@ import urllib.request
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "f096c59143b5b737f434b31d4981f852fa6b6dbd"
+SOURCE_COMMIT = "305923dedb06595a17e7c7a01108b66b3d82da84"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/propertycollector_struct_alignment_validation_cp56.py"
-SOURCE_BLOB = "4b0350070d1dc1ba8af3b396dddfd7c12ab2ec61"
+SOURCE_BLOB = "d9ec3bf7a172035ef20d4f4ba0eb66d419516398"
 CP49_REPORT_COMMIT = "4cd207af52b75a78305de059a0d85e38f4444245"
 CP49_REPORT_PATH = "archive/reports/probes/SilverPalace_FField_Bool_Mask_Struct_Extent_CP49_20261221_150744_79229.txt"
 CP49_REPORT_BYTES = 43842
