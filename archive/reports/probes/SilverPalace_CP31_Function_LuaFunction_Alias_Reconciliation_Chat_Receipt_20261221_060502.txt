@@ -1,0 +1,81 @@
+SILVER PALACE CP31 — CHAT RECEIPT
+Normalized transcription of the user's terminal output pasted in chat.
+The actual sealed Terminal log is archived separately and is the byte-preserving run record.
+
+SOURCE_COMMIT=4660faaaf03900a8a1a696fd2f469e2abe8753b2
+SOURCE_BLOB=fd830ffc44339a19b738d87ddb222e97cd2a6e36
+CP31_POINTER_PARSER_SELF_TEST=PASS
+CP31_SHARED_HEAD_PAIR_SELF_TEST=PASS
+CP31_ALIAS_NAME_GUARD_SELF_TEST=PASS
+CP31_ALIAS_CLASS_GUARD_SELF_TEST=PASS
+CP31_SELF_TEST=PASS
+
+INPUT: corrected CP29 gzip, 15,676,358 bytes
+INPUT_SHA256=3c398b17fb856e69c99fe6bbba061a317617f493e06bd2a935469952336ab06b
+JSONL_ROWS=172913
+TYPE_ROWS=40639
+FIELD_ROWS=132274
+TYPE_CATEGORY_COUNTS={'UCLASS': 8542, 'USCRIPTSTRUCT': 8956, 'UFUNCTION': 23141}
+
+CHILDPROPERTIES_FIELD_ADDRESS_OCCURRENCES=132413
+CHILDPROPERTIES_DISTINCT_FIELD_ADDRESSES=132274
+FIELDS_ABSENT_FROM_ALL_CHAINS=0
+FIELDS_WITH_NON_SINGLE_MEMBERSHIP=139
+EXTRA_MEMBERSHIP_OCCURRENCES=139
+DUPLICATE_MEMBERSHIP_COUNT_DISTRIBUTION={2: 139}
+SHARED_CHILDPROPERTIES_HEADS=53
+SHARED_HEAD_SOURCE_COUNT_DISTRIBUTION={2: 53}
+HEADS_REFERENCED_BY_MORE_THAN_TWO_SOURCES=0
+RECONCILED_SOURCE_PAIRS=53
+PAIR_OBJECT_CLASS_DISTRIBUTION={('Function', 'LuaFunction'): 53}
+PAIRS_WITH_SAME_REFLECTED_NAME=53
+PAIRS_WITH_SAME_OUTER=0
+PAIRS_WITH_IDENTICAL_HEAD_AND_CHAIN=53
+PAIRS_WITH_NULL_TERMINATED_CHAIN=53
+PAIRS_WHERE_FFIELD_OWNER_IS_CANONICAL_FUNCTION=53
+PAIRED_DUPLICATE_FIELDS=139
+DUPLICATE_FIELDS_NOT_IN_RECOGNIZED_ALIAS_PAIRS=0
+NON_ALIAS_OWNER_MISMATCHES=0
+MALFORMED_CHAIN_ROWS=0
+
+INITIAL_RESULT:
+ALIAS_RECONCILIATION_ERRORS=1
+AUDIT_STATUS=REVIEW_REQUIRED
+PROBE_EXIT_STATUS=2
+
+Interpretation established by cross-checking the historical CP16 report:
+the same-Outer requirement in the first CP31 source was incorrect. For all 53 groups, the LuaFunction source has a distinct LuaOverridesClass Outer named LUA_OVERRIDES_<canonical Function Outer name>. The normal Function's Outer class distribution is Class=50 and WidgetBlueprintGeneratedClass=3. Thus PAIRS_WITH_SAME_OUTER=0 is expected and is not evidence of malformed ChildProperties/FField chains.
+
+REPORT:
+Local path=/tmp/SilverPalace_CP31_Function_LuaFunction_Alias_Reconciliation_20261221_060503.txt
+Bytes=26670
+SHA256=ff97d59b2f46636c03caede5fc9fb29cbce5923bc166d81ddcf4f38bdaf44ce9
+Git blob=ae67a90fbbb09c235c89cfa71e9332a6bd93fddf
+Repository path=archive/reports/probes/SilverPalace_CP31_Function_LuaFunction_Alias_Reconciliation_20261221_060503.txt
+Report archive commit=8ac3769a61f8fad9561de992f9a850b06b4bdf47
+Report readback=VERIFIED
+
+SEALED TERMINAL LOG:
+Local path=/tmp/SilverPalace_CP31_Function_LuaFunction_Alias_Reconciliation_Terminal_20261221_060502.txt
+Bytes=28168
+SHA256=fb7d3966145dd548c01b4818354f144eaa1385e6301df31f85a3fa864f8c6bff
+Git blob=efa0ce5bb272ccacaa37922bffecad02627ed7ba
+Repository path=archive/reports/probes/SilverPalace_CP31_Function_LuaFunction_Alias_Reconciliation_Terminal_20261221_060502.txt
+Terminal archive commit=b37ab2e772e129c4be2f51cb65893019fca7806a
+Terminal readback=VERIFIED
+
+GITHUB_AUTH_STATUS=VERIFIED
+REPORT_UPLOAD_STATUS=SUCCESS
+TERMINAL_UPLOAD_STATUS=SUCCESS
+REPORT_READBACK=VERIFIED
+TERMINAL_READBACK=VERIFIED
+ROOT_ENTRIES=archive j.txt
+ROOT_LAYOUT_VALID=YES
+J_TXT_BASELINE=373cef88ca2876c342b2a778cafdeff4b2d68986
+J_TXT_FINAL=373cef88ca2876c342b2a778cafdeff4b2d68986
+J_TXT_UNCHANGED=YES
+TREE_ENTRIES=334
+TREE_TRUNCATED=false
+GITHUB_ARCHIVE_STATUS=SUCCESS
+
+All actions in this run were offline against the committed CP29 gzip. No core read, new capture, process attach, live-memory read, game memory write or IDA mutation. FPropertyLayoutValidated=NO.
