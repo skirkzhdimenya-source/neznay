@@ -298,14 +298,15 @@ def build_identity_index(db37, db38):
             if uobject is None:
                 continue
             require(isinstance(uobject, dict), f"{row['address']} {pointer_item.get('offset')}: UObject metadata is not an object")
-            uobject_address = parse_address(uobject.get("address"), f"{row['address']} {pointer_item.get('offset')} UObject address")
+            # CP38 delegates UObject metadata to CP18.object_meta(), whose saved keys are va/name/class_type.
+            uobject_address = parse_address(uobject.get("va"), f"{row['address']} {pointer_item.get('offset')} UObject va")
             require(pointer_address == uobject_address,
-                    f"{row['address']} {pointer_item.get('offset')}: raw pointer/UObject address mismatch")
+                    f"{row['address']} {pointer_item.get('offset')}: raw pointer/UObject va mismatch")
             require(isinstance(uobject.get("name"), str) and uobject.get("name"),
                     f"{row['address']} {pointer_item.get('offset')}: UObject name missing")
-            require(isinstance(uobject.get("object_class"), str) and uobject.get("object_class"),
-                    f"{row['address']} {pointer_item.get('offset')}: UObject class missing")
-            add_identity(index, uobject_address, "UOBJECT", uobject["name"], uobject["object_class"],
+            require(isinstance(uobject.get("class_type"), str) and uobject.get("class_type"),
+                    f"{row['address']} {pointer_item.get('offset')}: UObject class_type missing")
+            add_identity(index, uobject_address, "UOBJECT", uobject["name"], uobject["class_type"],
                          "sdk_nested_ffield.source_metadata_json", "nested raw pointer UObject")
         nested[addr] = {"name": row["field_name"], "class": row["field_class"], "parent": parent, "metadata": metadata}
 
@@ -617,9 +618,9 @@ def create_fixture_db(path37, path38, defect=None):
         metadata_address = "0x5001" if defect == "nested_uobject_mismatch" else raw_address
         nested_slots = [
             {"offset":item["offset"], "address":raw_address, "status":"FILE_BACKED",
-             "uobject":{"address":metadata_address,
+             "uobject":{"va":metadata_address,
                         "name":"NestedConflict" if defect == "nested_uobject_conflict" else "NestedOnlyObject",
-                        "object_class":"Class", "registry_index":999}}
+                        "class_type":"Class", "registry_index":999}}
             if item["offset"] == "+0x78" else item
             for item in nested_slots
         ]
