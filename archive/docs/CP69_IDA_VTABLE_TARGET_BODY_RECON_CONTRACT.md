@@ -96,3 +96,26 @@ Pre-delivery validation on this exact committed source:
 - `python3 -m py_compile`: PASS.
 - Two helper tests (vtable/class/offset matrix and immediate parser): PASS.
 - Real IDA API integration: NOT RUN.
+
+
+## Actual CP69 common-span body scan — results and corrected direction (2026-12-22)
+
+Actual report archived at:
+- `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_Target_Bodies_CP69_20261222_185901.txt`
+- Git blob: `0e4e6f4c4e7048ee2dc2e0ca6e8e0a84e104b94a`.
+
+Run result:
+- The IDA script re-read 1,920 qword rows from 40 vtables and inspected all 660 unique function targets.
+- `FUNC_ITEMS_ERRORS=0`; 264 short bodies <=0x20; 30 targets have >=20 rows.
+- 64 pure-immediate scalar-return pattern candidates and 20 broader immediate-write-with-return candidates were recorded. These are syntax/body-pattern counts, not semantic method identifications.
+- Hex-Rays reported 104 successes, 0 no-pseudocode, 0 errors.
+- No GetFieldSize implementation identified; IDB unmodified; no process/core/SQLite/live-memory operations.
+
+Important interpretation guardrails:
+1. Slot +0xD8 in all 40 vtables points to the same function `0x10129F00C`. Its body shifts arguments and tail-dispatches through `[object_vtable + 0xE8]`; this is a forwarding thunk, not a direct constant-return implementation. It must not be renamed or called GetFieldSize by slot ordinal.
+2. Slot +0xE8 has 18 distinct implementation targets across the property classes. The target bodies are nontrivial (roughly 0xA0–0x5DC bytes and multiple calls/loads/branches). Existing scan mostly captured compact statistics for these because most are low-occurrence and >0x80 bytes; full body/pseudocode inspection remains the next bounded task.
+3. Multiple +0x160 implementations return scalar widths matching property value representations: Byte=1, Int/UInt32/Float=4, Int64/UInt64/Double=8, Int8=1, Int16/UInt16=2. Enum/Optional dispatch via nested object vtable +0x160; StructProperty reads a nested object's +0x5C dword. This is strongly consistent with a property element/value-size query and is not the allocation size of the FProperty object. Exact semantic method name remains unconfirmed.
+4. Therefore no concrete FField/FProperty object allocation size has yet been established. Do not equate value width with FField instance size.
+
+Next bounded action: build a dedicated, read-only IDA inspection of the exact 18 +0xE8 targets. Capture full disassembly, Hex-Rays pseudocode, direct call targets and xrefs. Use it to identify the virtual operation reached through the +0xD8 thunk. In parallel/afterward, trace the real FFieldClass constructor/allocation size contract; keep the Stage 2 gate closed until it is evidenced.
+Stage 2 OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction BLOCKED.
