@@ -1,0 +1,61 @@
+CP61_TAG=20261222_062136_76118
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=READ_ONLY_CP37_SQLITE_ONLY
+NO_NEW_CORE_CAPTURE=YES
+CORE_READS=0
+LIVE_PROCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITE=NO
+CP37_DB_LOCAL=/Users/denisrazuvaev/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite
+GITHUB_AUTH_EXIT=0
+github.com
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+PREFLIGHT_ROOT_ENTRIES=['archive', 'j.txt']
+PREFLIGHT_J_TXT_BLOB=14e89f27bdb478bc3e0357b42366823d5b2cc785
+PREFLIGHT_TREE_ENTRIES=549
+PREFLIGHT_TREE_TRUNCATED=false
+PREFLIGHT_REPOSITORY_INVARIANTS=PASS
+DOWNLOAD_CP61_SOURCE_EXIT=0
+CP61_SOURCE_COMMIT=7ed832fd4c79705c75e323dbf08647a47a05a7dc
+CP61_SOURCE_GIT_BLOB=1649e1285dc156381f39e60c4f8c32256d888522
+CP61_SOURCE_DOWNLOAD=VERIFIED
+PY_COMPILE_EXIT=0
+PY_COMPILE=PASS
+CP61_SELF_TEST_EXIT=0
+CP61_SELF_TEST=PASS
+CP61_SELF_TEST_CASES=13
+CP61_SELF_TEST_NEGATIVE_CASES=1
+CP61_AUDIT_EXIT=1
+Traceback (most recent call last):
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp61_20261222_062136_76118_brdmuo88/fproperty_reference_target_semantic_audit_cp61.py", line 499, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp61_20261222_062136_76118_brdmuo88/fproperty_reference_target_semantic_audit_cp61.py", line 493, in main
+    return audit_database(db, args.report, args.tag)
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp61_20261222_062136_76118_brdmuo88/fproperty_reference_target_semantic_audit_cp61.py", line 249, in audit_database
+    target_unique_sets[key].add(pointer)
+    ^^^^^^^^^^^^^^^^^^
+NameError: name 'target_unique_sets' is not defined
+PROBE_EXIT_STATUS=1
+REPORT_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FProperty_Reference_Target_Semantic_CP61_20261222_062136_76118.txt
+REPORT_BYTES=347
+REPORT_SHA256=1531aba67faca44485b6c3fcce711753bf5679c3d61ae56329cf945fa3fcfb6a
+REPORT_GIT_BLOB=a882c3662963bed7207bf3d5c7e81950967fe077
+REPORT_EXISTS=YES
+PRE_ARCHIVE_ROOT_ENTRIES=['archive', 'j.txt']
+PRE_ARCHIVE_J_TXT_BLOB=14e89f27bdb478bc3e0357b42366823d5b2cc785
+PRE_ARCHIVE_TREE_ENTRIES=549
+PRE_ARCHIVE_TREE_TRUNCATED=false
+PRE_ARCHIVE_REPOSITORY_INVARIANTS=PASS
+REPORT_EXISTENCE_CHECK_EXIT=1
+REPORT_EXISTENCE_CHECK_ERROR=gh: Not Found (HTTP 404)
+REPORT_ARCHIVED_PATH=archive/reports/probes/SilverPalace_FProperty_Reference_Target_Semantic_CP61_20261222_062136_76118.txt
+REPORT_COMMIT=bda72984249d3a7f5b01588c62a2cb583df9ff32
+REPORT_GIT_BLOB=a882c3662963bed7207bf3d5c7e81950967fe077
+REPORT_BYTES=347
+REPORT_SHA256=1531aba67faca44485b6c3fcce711753bf5679c3d61ae56329cf945fa3fcfb6a
+REPORT_READBACK=VERIFIED
