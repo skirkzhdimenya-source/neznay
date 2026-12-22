@@ -15,9 +15,9 @@ import time
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "20645455cf1e2b8f77b823329a03becfb3168403"
+SOURCE_COMMIT = "4a0925a99094cfa3e1ffdfe11a13583b887634a2"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/ffield_opaque_tail_sqlite_contract_recon_cp70.py"
-SOURCE_BLOB = "33f5b9b0f3864a7e2e35c9b6f39700093dc06d8e"
+SOURCE_BLOB = "63bf9078e9b8c18d12b90008fe03827bebfc8802"
 EXPECTED_J_BLOB = "14e89f27bdb478bc3e0357b42366823d5b2cc785"
 TAG = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}"
 TMP = pathlib.Path(tempfile.gettempdir())
@@ -374,9 +374,15 @@ def fake_gh_self_test():
         failed_report.write_text("diagnostic failure report\n", encoding="utf-8")
         failed_log.write_text("PROBE_EXIT_STATUS=1\n", encoding="utf-8")
         simulated_probe_status = 1
+        archived_before_failed_probe = len(ARCHIVED)
         archive_file(failed_report, "FAKE_PROBE_FAILURE_REPORT", env)
         archive_file(failed_log, "FAKE_PROBE_FAILURE_TERMINAL", env)
-        simulated_archive_status = "SUCCESS" if len(ARCHIVED) >= 2 else "FAILED"
+        simulated_archive_status = (
+            "SUCCESS" if len(ARCHIVED) == archived_before_failed_probe + 2
+            and {pathlib.Path(item["path"]).name for item in ARCHIVED[-2:]}
+                == {failed_report.name, failed_log.name}
+            else "FAILED"
+        )
         if simulated_probe_status != 1 or simulated_archive_status != "SUCCESS":
             raise RuntimeError("probe/archive status channels were conflated")
         cases += 1
