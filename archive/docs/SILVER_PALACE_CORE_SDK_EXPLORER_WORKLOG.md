@@ -7447,3 +7447,46 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/774d56
 ```
 
 **Current gate: RETRY_PREPARED_FFIELD_FNAME_OFFSET_FIXED_NOT_RUN.** Run must first pass py_compile, all 20 self-tests, exact source/upstream pins, database hashes and schema guards. Then inspect the full output/report. Keep `REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED`, second +0x68 FName word `RAW_UNINTERPRETED`, full FNamePool layout `NOT_VALIDATED`, `FPropertyLayoutValidated=NO`, roadmap item 2 OPEN. Do not start UFunction/item 3, FunctionFlags/ParmsSize interpretation or IDA association.
+
+
+## CP66 successful full-population run — RepNotify FName correlation (2026-12-22)
+
+User-run tag: `20261222_083341_23927`.
+
+### Execution / provenance
+- Corrected source commit/blob: `362254ae82f7a39643716c94ade5f278e4356fdb` / `2d834bc2a4edab15c6100b0ee99dd611ca6a2839`.
+- Corrected runner commit/blob: `774d567cdbe2208feae84e1e06a4c475362dddc7` / `53c38d71932494f9186d8a702ebd12a0d35ce0e7`.
+- Exact source and all seven pinned upstream files at `57158df66100894d30bfab1ef1050c8ca62b4707` verified by Git blob.
+- `py_compile=PASS`; 20/20 self-tests pass, with 3 negative cases.
+- CP37 DB: 998,715,392 bytes, SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`. CP38 DB: 53,800,960 bytes, SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`. Both read-only SQLite checks/manifests/counts passed.
+- Audit exit 0. No core reads, new capture, live process, IDA access, game writes or SQLite writes.
+
+### Complete FField population gates
+- CP37 canonical FFields 132,274; CP38 nested FFields 10,784; total 143,058.
+- Saved FName ID/second-word pairs matched raw FField headers at +0x20 for 143,058/143,058. Header layout explicitly records Owner at +0x10, Next at +0x18, FName at +0x20, flags at +0x28.
+- All 10,784 CP38 relation rows retained their validated status; all 10,784 nested fields resolved through parent chains to a canonical owner.
+
+### +0x68 / CPF_RepNotify / UFunction results
+- `CPF_RepNotify` rows: 80. Nonzero +0x68 qwords: 80. Zero +0x68 qwords: 142,978.
+- `FLAGGED_WITH_ZERO_FNAME=0`; `NONZERO_FNAME_WITHOUT_REPNOTIFY_FLAG=0`.
+- All 80 also have CPF_Net; no RepNotify row lacks CPF_Net.
+- RepNotify-bearing classes: ArrayProperty 12, BoolProperty 15, ClassProperty 2, DoubleProperty 1, FloatProperty 5, IntProperty 2, NameProperty 2, ObjectProperty 17, SoftObjectProperty 1, StrProperty 1, StructProperty 20, WeakObjectProperty 2. Distribution spans 12 common FProperty subclasses.
+- Of 23,141 exported UFunction rows, all 80 nonzero +0x68 values matched an exact two-word raw FName pair. All 80 were classified as a direct-owner match (`Outer == FField Owner`); inherited 0, same-name other-owner 0, unresolved 0, ambiguous 0.
+- The 80 candidate FNameEntryIds fell within the current observed FName block/cursor range. This is only a bounded range consistency check; full FNamePool layout/decoding remains unvalidated.
+
+### Code review clarification
+The report prose line saying “only its low uint32 is tested against saved FNameEntryId-based UFunction identities” is imprecise. The source first forms a tuple from both uint32 words of the +0x68 qword, and indexes exported UFunctions by their complete raw two-word UObject FName pair at +0x18. It then performs `function_by_name_pair.get(pair, [])`. Therefore every one of the 80 UFunction matches requires exact equality of both raw words. Only the separate FNameEntryId range check interprets the first uint32 as an ID candidate. The second uint32 remains semantically unnamed even though its raw bits participate in exact tuple equality. No code change was required for this clarification; it documents the behavior of the pinned source that actually ran.
+
+### Assessment / next step
+The captured-build evidence strongly supports +0x68 as `FName RepNotifyFunc`: 1:1 correlation with CPF_RepNotify, no false positives/negatives in the complete 143,058-field population, and exact raw FName-pair + direct Owner-to-UFunction resolution for all 80 nonzero cases. However, the CP66 generated result intentionally retains `REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED`. Keep that status until the individual 80 field-to-function links are exported and reviewed; do not treat this as proof that the full FProperty layout is complete.
+
+Next bounded Stage-2 task: **CP67 read-only row-level RepNotify mapping export** from existing CP37/CP38 SQLite only. Emit each of the 80 mappings with field address/name/class, canonical owner, full raw +0x68 pair, UFunction address/name/Outer, exact match multiplicity and direct-owner resolution. Do not read the core, inspect FunctionFlags/ParmsSize, or access/modify IDA. Review mapping and duplicate/ambiguity cases before promoting the single +0x68 member label. The overall `FPropertyLayoutValidated=NO` gate remains unchanged.
+
+### Archived artifacts
+- Generated CP66 report: `archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_20261222_083341_23927.txt`, blob `85af2c2c2f82964777e1f1c00f70153d11378a92`, 8,158 bytes, SHA-256 `89364782c04df6052d0057e6d91d192a26e0d184f39f34dc079f730000aa268a`.
+- Runner terminal log: `archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_Terminal_20261222_083341_23927.txt`, blob `abbaf6a5522dc85c2b0be5dfcf4ab2c7b5405431`.
+- Finalization receipt: `archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_Finalization_20261222_083341_23927.txt`, blob `e99fc93b1964567e8ac393686beef1c9b34ce957`.
+- User transcript Chat Receipt: `archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_Chat_Receipt_20261222_083341_23927.txt`, blob `119c970c7c4fe002e879f324a55061c01357c8ca` (credential masked; home path normalized).
+- Runner archive readbacks passed; final runner status `SUCCESS`. Root exactly `archive/` + `j.txt`; j.txt blob unchanged `14e89f27bdb478bc3e0357b42366823d5b2cc785`; full recursive tree non-truncated.
+
+**Current CP66/Stage-2 status:** CP66 complete with consistency PASS. Next: CP67 row-level RepNotify mapping export. Keep `REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED`, `FNAME_SECOND_WORD_STATUS=RAW_UNINTERPRETED`, `FNAMEPOOL_FULL_LAYOUT_STATUS=NOT_VALIDATED`, `FPropertyLayoutValidated=NO`, roadmap item 2 OPEN. Do not start UFunction/item 3, FunctionFlags/ParmsSize work or IDA association.
