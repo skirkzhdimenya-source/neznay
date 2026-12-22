@@ -1,5 +1,7 @@
 # Silver Palace FField/FProperty Offline Reconciliation — CP47
 
+**Current status: COMPLETE — `CP47_STATUS=OFFLINE_RECONCILIATION_COMPLETE`.** Actual run `20261221_143050_66165` has both report and terminal log archived; the terminal records compile, self-tests, audit exit 0 and archive success. This is a reconciliation result, not FProperty layout validation.
+
 ## Purpose and roadmap position
 
 CP47 is a bounded, offline reconciliation of the already archived CP32 canonical SDK export, the CP37 property-reference SQLite index, and the CP38 nested-FField SQLite index. It is the first action under roadmap item 2 — FField/FProperty.
@@ -64,4 +66,4 @@ Fetch the source from the immutable commit above, verify the Git blob, run `py_c
 
 CP47 is an evidence reconciliation, not a layout validation. A successful result can establish coverage, consistency, special-case bounds, and identify exactly which class-specific payloads still need targeted inspection. It cannot alone justify generic C++ member names or promote the complete FProperty layout.
 
-**Status before user execution: PREPARED_NOT_RUN.**
+**Historical handoff status: PREPARED_NOT_RUN. Superseded by the actual user run below.**
