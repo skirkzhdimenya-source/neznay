@@ -1,6 +1,6 @@
 # Silver Palace FieldPathProperty +0x70 target materialization — CP57
 
-Status: **PREPARED_NOT_RUN**. This is a finite stage-2 FField/FProperty audit using the existing CP37 SQLite index and the existing `~/sp.multikey.core`. It reads only the 12 known FieldPathProperty source headers/slots and the 3 distinct targets already recorded in CP37. It does not scan for addresses or follow target tail pointers.
+Status: **CORRECTED_PREPARED_NOT_RUN**. This is a finite stage-2 FField/FProperty audit using the existing CP37 SQLite index and the existing `~/sp.multikey.core`. CP37 supplies only the 12 known FieldPathProperty source addresses, names and Owners; CP57 reads the opaque qword at `source+0x70` directly from the existing core and derives the distinct target set from those reads. It does not scan for addresses or follow target tail pointers.
 
 ## Why this is the next bounded question
 
@@ -45,28 +45,28 @@ CP57 tests whether the 12 captured `+0x70` values really point to FFieldClass-li
 ### CP57 implementation
 
 - Source: `archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57.py`
-  - Commit: `cafea866d3bc39cef795ec4a24ea9811cb425faf`
-  - Blob: `9c5f639dfd55e699c09b6df683a88e61705a8e4a`
+  - Corrected commit: `4eefa61fdac92c3016ed3ffe86838a49c0685f8d`
+  - Corrected blob: `94ac1082a6ea0236f5ee60d9b29362a1732e8d95`
 - Runner: `archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57_runner.py`
-  - Commit: `d16c07451465ba16150ed9b9e627b8e56658e2bd`
-  - Blob: `195862ef1b53a4b95aeecb75f01c09694849d9fe`
-- Runner pins the source and five existing reader dependencies, verifies Git blobs, runs `py_compile` and 8 source self-tests, executes the audit, and automatically archives report, terminal log and finalization receipt with Git blob and byte-for-byte readback checks. It also checks the repository root, unchanged `j.txt`, and non-truncated recursive tree.
+  - Corrected commit: `bd74b89f12eb70c68cfb4dfb68ca78742cdf5244`
+  - Corrected blob: `a7400cab354fb16bc0720ceeba2cd8a085baafbb`
+- Runner pins the corrected source and five existing reader dependencies, verifies Git blobs, runs `py_compile` and 10 source self-tests, executes the audit, and automatically archives report, terminal log and finalization receipt with Git blob and byte-for-byte readback checks. It also checks the repository root, unchanged `j.txt`, and non-truncated recursive tree.
 
 ## Exact CP57 checks
 
 1. Verify CP37 database bytes/SHA, manifest schema/provenance, expected table counts and SQLite integrity.
 2. Select exactly the 12 rows with `field_class='FieldPathProperty'`.
-3. Extract exactly one saved `candidate_pointer_targets` item at `+0x70` per row. Require 12 non-null sources and exactly 3 unique target addresses.
-4. Require the candidate slot is not already represented as a typed `sdk_property_ref` relation for this class/offset.
-5. For each of the 12 source FFields, read its bounded 0x30-byte header with CP15 and validate:
+3. Do **not** expect a saved `candidate_pointer_targets` item at `+0x70`: CP37 intentionally omits this opaque slot because it is not one of its typed relation classes. Confirm the slot is absent from typed `sdk_property_ref` relations, but do not require a saved pointer value.
+4. For each of the 12 source FFields, read its bounded 0x30-byte header with CP15 and validate:
    - decoded FFieldClass name is `FieldPathProperty`;
    - decoded FName matches the CP37 field name;
    - Owner tag/pointer matches the CP37 `owner_type_ref`;
-   - the actual qword at `source+0x70` matches the saved CP37 candidate pointer.
-6. For each of the 3 distinct targets, read exactly 0x20 bytes and decode the first FName through the existing CP14 name pool using the same descriptor-name method CP15 uses for FFieldClass pointers. Record the full bounded descriptor bytes and raw qwords at +0x08/+0x10/+0x18 without interpreting/following them.
+   - read exactly one qword directly from the existing core at `source+0x70`; require it to be non-null.
+5. Derive the target set solely from those 12 qwords and require exactly 3 unique values (the count is an expectation inherited from CP53, not a hardcoded list of addresses).
+6. For each discovered target, read exactly 0x20 bytes and decode the first FName through the existing CP14 name pool using the same descriptor-name method CP15 uses for FFieldClass pointers. A target passes the descriptor-name gate only if it resolves to one of the known 30 FFieldClass names. Record the full bounded descriptor bytes and raw qwords at +0x08/+0x10/+0x18 without interpreting/following them.
 7. Classify whether each target coincides with an existing UObject registry entry, CP37 canonical FField address, or exported CP37 reflection type. Such collisions fail the descriptor classification rather than being silently accepted.
 
-Expected audit gates: 12/12 source headers and raw slot values match; exactly 3 unique targets; 3/3 target addresses are file-backed and yield valid FName decodes; zero identity collisions.
+Expected audit gates: 12/12 source headers validate; all 12 source qwords are read and non-null; exactly 3 unique targets are derived; 3/3 target addresses are file-backed and decode to known FFieldClass names; zero identity collisions.
 
 ## Interpretation limits
 
@@ -75,14 +75,20 @@ Expected audit gates: 12/12 source headers and raw slot values match; exactly 3 
 - If a target is not file-backed, does not decode as a valid name, or collides with an existing typed identity, CP57 preserves the failure row and leaves the slot opaque.
 - CP57 does not decode the generic `+0x34/+0x38/+0x40/+0x44` scalar semantics and does not close stage 2.
 
+## First run result and correction
+
+The first user run (tag `20261222_040530_25891`) successfully downloaded all inputs, passed `py_compile` for 6 files and passed 8/8 self-tests. The audit failed before opening the core because it incorrectly required a `candidate_pointer_targets` item at `+0x70`; CP37 has no such item by design for this opaque slot. No core reads occurred in that failed attempt.
+
+The corrected source removes that dependency, uses the 12 CP37 field addresses/names/Owners, reads `source+0x70` directly from the existing core, derives the three targets from the read values, and requires their decoded names to match the known 30-name FFieldClass set. The raw user-pasted terminal transcript, runner diagnostic report, terminal log and finalization receipt are all archived separately in `archive/reports/probes/`.
+
 ## Run
 
 Use this immutable macOS Terminal command:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d16c07451465ba16150ed9b9e627b8e56658e2bd/archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57_runner.py -o /tmp/sp_cp57_runner.py && python3 /tmp/sp_cp57_runner.py
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/bd74b89f12eb70c68cfb4dfb68ca78742cdf5244/archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57_runner.py -o /tmp/sp_cp57_runner.py && python3 /tmp/sp_cp57_runner.py
 ```
 
-The runner uses the existing CP37 database and existing core; it does not create a dump or contact the live game process.
+The corrected runner uses the existing CP37 database and existing core; it does not create a dump or contact the live game process.
 
-**Current status: PREPARED_NOT_RUN.** Do not treat compilation, self-tests or the CP57 audit as passed until the user-run transcript reports them. `FPropertyLayoutValidated=NO`; roadmap item 2 remains OPEN; UFunction/item 3 and IDA association remain blocked.
+**Current status: CORRECTED_PREPARED_NOT_RUN.** The first runner's compilation and 8/8 self-tests passed, but the audit failed before core access. Do not treat corrected source compilation, its 10 self-tests or the corrected CP57 audit as passed until this immutable corrected runner has been executed by the user. `FPropertyLayoutValidated=NO`; roadmap item 2 remains OPEN; UFunction/item 3 and IDA association remain blocked.
