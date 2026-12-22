@@ -56,6 +56,26 @@ EXPECTED_NESTED_RELATIONS = {
     ("SetProperty", "+0x70"): 336,
     ("OptionalProperty", "+0x70"): 35,
 }
+EXPECTED_CANONICAL_OPAQUE = {
+    ("BoolProperty", "+0x78"): (118, 118),
+    ("BoolProperty", "+0x80"): (117, 117),
+    ("ByteProperty", "+0x78"): (71, 71),
+    ("ByteProperty", "+0x80"): (49, 49),
+    ("EnumProperty", "+0x80"): (28, 28),
+    ("EnumProperty", "+0x88"): (27, 27),
+    ("FloatProperty", "+0x70"): (84, 84),
+    ("FloatProperty", "+0x78"): (81, 81),
+    ("IntProperty", "+0x70"): (23, 23),
+    ("IntProperty", "+0x78"): (24, 24),
+    ("NameProperty", "+0x70"): (1, 1),
+    ("NameProperty", "+0x78"): (1, 1),
+    ("ObjectProperty", "+0x78"): (5, 5),
+    ("ObjectProperty", "+0x80"): (3, 3),
+    ("StructProperty", "+0x78"): (134, 134),
+    ("StructProperty", "+0x80"): (125, 125),
+    ("TextProperty", "+0x70"): (17, 17),
+    ("TextProperty", "+0x78"): (16, 16),
+}
 
 
 def require(condition, message):
@@ -248,6 +268,10 @@ def cp37_metadata_report(lines, db):
     candidate_map_types = collections.Counter()
     candidate_value_stats = collections.Counter()
     candidate_unique = collections.defaultdict(set)
+    canonical_opaque_rows = collections.Counter()
+    canonical_opaque_values = collections.defaultdict(set)
+    candidate_metadata_rows = collections.Counter()
+    candidate_target_contract_states = collections.Counter()
     target_item_types = collections.Counter()
     target_keys = collections.Counter()
     target_offsets = collections.Counter()
@@ -372,6 +396,31 @@ def cp37_metadata_report(lines, db):
                     if cls in RESIDUAL_CLASSES and offset in RESIDUAL_CLASSES[cls]:
                         if len(target_samples[(cls, str(offset))]) < MAX_EXAMPLES:
                             target_samples[(cls, str(offset))].append(item)
+        if cls in RESIDUAL_CLASSES and isinstance(candidates, dict):
+            for slot in RESIDUAL_CLASSES[cls]:
+                if slot not in candidates:
+                    candidate_target_contract_states[(cls, slot, "CANDIDATE_VALUE_MISSING")] += 1
+                    continue
+                raw_state, raw_value = parse_address_state(candidates[slot])
+                if raw_state != "VALID_UINT64":
+                    candidate_target_contract_states[(cls, slot, "RAW_" + raw_state)] += 1
+                    continue
+                if not isinstance(targets, list):
+                    candidate_target_contract_states[(cls, slot, "TARGET_LIST_NOT_LIST")] += 1
+                    continue
+                if not all(isinstance(item, dict) for item in targets):
+                    candidate_target_contract_states[(cls, slot, "TARGET_LIST_HAS_NON_OBJECT")] += 1
+                    continue
+                matches = [item for item in targets if item.get("offset") == slot]
+                if len(matches) == 0:
+                    canonical_opaque_rows[(cls, slot)] += 1
+                    canonical_opaque_values[(cls, slot)].add(raw_value)
+                    candidate_target_contract_states[(cls, slot, "CANONICAL_OPAQUE_NO_TARGET_ENTRY")] += 1
+                elif len(matches) == 1:
+                    candidate_metadata_rows[(cls, slot)] += 1
+                    candidate_target_contract_states[(cls, slot, "CANDIDATE_TARGET_ENTRY_PRESENT")] += 1
+                else:
+                    candidate_target_contract_states[(cls, slot, "DUPLICATE_TARGET_ENTRIES")] += 1
 
     counter_line(lines, "CP37_FIELD_CLASS_ROW_COUNTS", class_rows)
     counter_line(lines, "CP37_METADATA_TOP_LEVEL_KEY_COUNTS", top_keys)
@@ -397,6 +446,11 @@ def cp37_metadata_report(lines, db):
                     f"count={len(values)} samples={sorted(values)[:MAX_EXAMPLES]!r}")
     emit(lines, f"CP37_CANDIDATE_POINTER_EXAMPLES={json.dumps({str(k):v for k,v in candidate_examples.items()}, sort_keys=True, default=str)}")
     counter_line(lines, "CP37_CANDIDATE_POINTER_TARGET_LIST_TYPES", target_item_types)
+    counter_line(lines, "CP37_CANDIDATE_TARGET_CONTRACT_STATES", candidate_target_contract_states)
+    for key, expected in sorted(EXPECTED_CANONICAL_OPAQUE.items()):
+        actual = (canonical_opaque_rows[key], len(canonical_opaque_values[key]))
+        emit(lines, f"CP37_CANONICAL_OPAQUE class={key[0]} slot={key[1]} rows={actual[0]} unique_values={actual[1]} expected={expected!r} match={actual == expected}")
+    counter_line(lines, "CP37_CANDIDATE_METADATA_SLOT_COUNTS", candidate_metadata_rows)
     counter_line(lines, "CP37_CANDIDATE_POINTER_TARGET_KEYS", target_keys)
     counter_line(lines, "CP37_CANDIDATE_POINTER_TARGET_OFFSETS", target_offsets)
     emit(lines, f"CP37_MALFORMED_METADATA_ROWS={malformed}")
