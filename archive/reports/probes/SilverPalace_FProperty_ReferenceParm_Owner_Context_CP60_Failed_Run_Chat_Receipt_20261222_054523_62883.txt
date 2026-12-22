@@ -1,0 +1,225 @@
+Last login: Tue Dec 22 06:24:04 on ttys000
+
+denisrazuvaev@MacBook-Pro ~ % curl -fsSL [https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/f3bb874400a84d1a6af74b0329c842ac2bad263b/archive/source/tools/core_sdk_explorer/fproperty_referenceparm_owner_context_cp60_runner.py](https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/f3bb874400a84d1a6af74b0329c842ac2bad263b/archive/source/tools/core_sdk_explorer/fproperty_referenceparm_owner_context_cp60_runner.py) -o /tmp/sp_cp60_runner.py && python3 /tmp/sp_cp60_runner.py
+
+CP60_TAG=20261222_054523_62883
+
+ROADMAP_ITEM=2_FField_FProperty
+
+SCOPE=READ_ONLY_CP37_CP38_SQLITE_NO_CORE_READS
+
+NO_NEW_CORE_CAPTURE=YES
+
+LIVE_PROCESS=NO
+
+IDA_ACCESS=NO
+
+GAME_MEMORY_WRITE=NO
+
+GITHUB_AUTH_COMMAND=gh auth status
+
+GITHUB_AUTH_EXIT=0
+
+github.com
+
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+
+  - Active account: true
+
+  - Git operations protocol: https
+
+  - Token: gho_************************************
+
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+
+PREFLIGHT_ROOT_ENTRIES=['archive', 'j.txt']
+
+PREFLIGHT_J_TXT_BLOB=14e89f27bdb478bc3e0357b42366823d5b2cc785
+
+PREFLIGHT_TREE_ENTRIES=537
+
+PREFLIGHT_TREE_TRUNCATED=false
+
+PREFLIGHT_REPOSITORY_INVARIANTS=PASS
+
+DOWNLOAD_CP60_SOURCE_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/82cc29797b02f2d33d9925bfe2d9b691e17670a0/archive/source/tools/core_sdk_explorer/fproperty_referenceparm_owner_context_cp60.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp60_20261222_054523_62883_1wdx4yb4/source/fproperty_referenceparm_owner_context_cp60.py
+
+DOWNLOAD_CP60_SOURCE_EXIT=0
+
+CP60_SOURCE_COMMIT=82cc29797b02f2d33d9925bfe2d9b691e17670a0
+
+CP60_SOURCE_GIT_BLOB=f6a0e4c6e9bd0a5d8704a18a21a51da75d09c87a
+
+CP60_SOURCE_DOWNLOAD=VERIFIED
+
+DOWNLOAD_CP59_HELPER_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d28be40b8686f6be906a8241c247431e536afdd8/archive/source/tools/core_sdk_explorer/fproperty_flags_mask_reconciliation_cp59.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp60_20261222_054523_62883_1wdx4yb4/source/fproperty_flags_mask_reconciliation_cp59.py
+
+DOWNLOAD_CP59_HELPER_EXIT=0
+
+CP59_HELPER_GIT_BLOB=d3ddfe7dbcc8a0811ac642bcc143c89c00a811fc
+
+CP59_HELPER_DOWNLOAD=VERIFIED
+
+CP59_HELPER_COMMIT=d28be40b8686f6be906a8241c247431e536afdd8
+
+DOWNLOAD_EPROPERTYFLAGS_HEADER_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/UnrealEngine/UnrealEngine/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/CoreUObject/Public/UObject/ObjectMacros.h --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp60_20261222_054523_62883_1wdx4yb4/source/ObjectMacros.h
+
+DOWNLOAD_EPROPERTYFLAGS_HEADER_EXIT=0
+
+EPROPERTYFLAGS_HEADER_COMMIT=57158df66100894d30bfab1ef1050c8ca62b4707
+
+EPROPERTYFLAGS_HEADER_PATH=Engine/Source/Runtime/CoreUObject/Public/UObject/ObjectMacros.h
+
+EPROPERTYFLAGS_HEADER_GIT_BLOB=4356a27f915d034143c55e2be691a0823c7ffdb5
+
+EPROPERTYFLAGS_HEADER_DOWNLOAD=VERIFIED
+
+PY_COMPILE_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 -m py_compile /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp60_20261222_054523_62883_1wdx4yb4/source/fproperty_flags_mask_reconciliation_cp59.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp60_20261222_054523_62883_1wdx4yb4/source/fproperty_referenceparm_owner_context_cp60.py
+
+PY_COMPILE_EXIT=0
+
+PY_COMPILE_FILES=2
+
+PY_COMPILE=PASS
+
+CP60_SELF_TEST_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp60_20261222_054523_62883_1wdx4yb4/source/fproperty_referenceparm_owner_context_cp60.py self-test
+
+CP60_SELF_TEST_EXIT=1
+
+Traceback (most recent call last):
+
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp60_20261222_054523_62883_1wdx4yb4/source/fproperty_referenceparm_owner_context_cp60.py", line 559, in <module>
+
+    raise SystemExit(main())
+
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp60_20261222_054523_62883_1wdx4yb4/source/fproperty_referenceparm_owner_context_cp60.py", line 552, in main
+
+    return self_test()
+
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp60_20261222_054523_62883_1wdx4yb4/source/fproperty_referenceparm_owner_context_cp60.py", line 429, in self_test
+
+    bits, names = parse_reference_flags_header(header)
+
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp60_20261222_054523_62883_1wdx4yb4/source/fproperty_referenceparm_owner_context_cp60.py", line 38, in parse_reference_flags_header
+
+    bit_to_name, name_to_value = cp59.parse_epropertyflags_header(path)
+
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp60_20261222_054523_62883_1wdx4yb4/source/fproperty_flags_mask_reconciliation_cp59.py", line 218, in parse_epropertyflags_header
+
+    require(line_count >= 45, f"Unexpectedly small EPropertyFlags enum: {line_count} entries")
+
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp60_20261222_054523_62883_1wdx4yb4/source/fproperty_flags_mask_reconciliation_cp59.py", line 74, in require
+
+    raise RuntimeError(message)
+
+RuntimeError: Unexpectedly small EPropertyFlags enum: 5 entries
+
+CP60_RUNNER_ERROR=RuntimeError: CP60 self-test failed
+
+Traceback (most recent call last):
+
+  File "/tmp/sp_cp60_runner.py", line 415, in run
+
+    status = main()
+
+  File "/tmp/sp_cp60_runner.py", line 297, in main
+
+    raise RuntimeError("CP60 self-test failed")
+
+RuntimeError: CP60 self-test failed
+
+FAILURE_ARCHIVE_PREFLIGHT_ROOT_ENTRIES=['archive', 'j.txt']
+
+FAILURE_ARCHIVE_PREFLIGHT_J_TXT_BLOB=14e89f27bdb478bc3e0357b42366823d5b2cc785
+
+FAILURE_ARCHIVE_PREFLIGHT_TREE_ENTRIES=537
+
+FAILURE_ARCHIVE_PREFLIGHT_TREE_TRUNCATED=false
+
+FAILURE_ARCHIVE_PREFLIGHT_REPOSITORY_INVARIANTS=PASS
+
+FAILURE_REPORT_EXISTENCE_CHECK_EXIT=1
+
+FAILURE_REPORT_EXISTENCE_CHECK_ERROR=gh: Not Found (HTTP 404)
+
+FAILURE_REPORT_ARCHIVED_PATH=archive/reports/probes/SilverPalace_FProperty_ReferenceParm_Owner_Context_CP60_20261222_054523_62883.txt
+
+FAILURE_REPORT_COMMIT=86f6333786214f324aeb40449b4a7ac6e915e866
+
+FAILURE_REPORT_GIT_BLOB=8fcd070c59ea56bf5b16058fef5c1158685778b7
+
+FAILURE_REPORT_BYTES=292
+
+FAILURE_REPORT_SHA256=6d53890be89639dbf2b9499dfd0dac318e5150c72167eeba2155c874985cbfb1
+
+FAILURE_REPORT_READBACK=VERIFIED
+
+FAILURE_TERMINAL_LOG_EXISTENCE_CHECK_EXIT=1
+
+FAILURE_TERMINAL_LOG_EXISTENCE_CHECK_ERROR=gh: Not Found (HTTP 404)
+
+FAILURE_TERMINAL_LOG_ARCHIVED_PATH=archive/reports/probes/SilverPalace_FProperty_ReferenceParm_Owner_Context_CP60_Terminal_20261222_054523_62883.txt
+
+FAILURE_TERMINAL_LOG_COMMIT=a6f2ba8dcd0e077ff931a1b90bd6f12c3b070a11
+
+FAILURE_TERMINAL_LOG_GIT_BLOB=c042cebe4f9ec487dfe01db2ec0af27cb876b331
+
+FAILURE_TERMINAL_LOG_BYTES=5328
+
+FAILURE_TERMINAL_LOG_SHA256=94370c07848f11fa94b6a580fceb131c9a1aad8df5fb8a6a3a9f42ce8477e3d6
+
+FAILURE_TERMINAL_LOG_READBACK=VERIFIED
+
+FAILURE_ARCHIVE_FINAL_ROOT_ENTRIES=['archive', 'j.txt']
+
+FAILURE_ARCHIVE_FINAL_J_TXT_BLOB=14e89f27bdb478bc3e0357b42366823d5b2cc785
+
+FAILURE_ARCHIVE_FINAL_TREE_ENTRIES=539
+
+FAILURE_ARCHIVE_FINAL_TREE_TRUNCATED=false
+
+FAILURE_ARCHIVE_FINAL_REPOSITORY_INVARIANTS=PASS
+
+FAILURE_FINALIZATION_RECEIPT_EXISTENCE_CHECK_EXIT=1
+
+FAILURE_FINALIZATION_RECEIPT_EXISTENCE_CHECK_ERROR=gh: Not Found (HTTP 404)
+
+FAILURE_FINALIZATION_RECEIPT_ARCHIVED_PATH=archive/reports/probes/SilverPalace_FProperty_ReferenceParm_Owner_Context_CP60_Finalization_20261222_054523_62883.txt
+
+FAILURE_FINALIZATION_RECEIPT_COMMIT=54395feb1d61518bb9236c1c212e2817f09dd01f
+
+FAILURE_FINALIZATION_RECEIPT_GIT_BLOB=c549a8a596f9b0a3dfd170e63d755d272e9e935c
+
+FAILURE_FINALIZATION_RECEIPT_BYTES=1074
+
+FAILURE_FINALIZATION_RECEIPT_SHA256=a493143d23570d20450b5ef238b509fa4ea314f2fed7768d38fa02e3f5676450
+
+FAILURE_FINALIZATION_RECEIPT_READBACK=VERIFIED
+
+FAILURE_RECEIPT_FINAL_ROOT_ENTRIES=['archive', 'j.txt']
+
+FAILURE_RECEIPT_FINAL_J_TXT_BLOB=14e89f27bdb478bc3e0357b42366823d5b2cc785
+
+FAILURE_RECEIPT_FINAL_TREE_ENTRIES=540
+
+FAILURE_RECEIPT_FINAL_TREE_TRUNCATED=false
+
+FAILURE_RECEIPT_FINAL_REPOSITORY_INVARIANTS=PASS
+
+REPORT_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FProperty_ReferenceParm_Owner_Context_CP60_20261222_054523_62883.txt
+
+LOCAL_EVIDENCE_PRESERVED=YES
+
+TERMINAL_LOG_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FProperty_ReferenceParm_Owner_Context_CP60_Terminal_20261222_054523_62883.txt
+
+GITHUB_ARCHIVE_STATUS=SUCCESS_WITH_PROBE_OR_PRECHECK_FAILURE
+
+RUNNER_EXIT_STATUS=1
+
+denisrazuvaev@MacBook-Pro ~ %
