@@ -7668,3 +7668,51 @@ CP67 already produced an 80-row JSONL and all 80 were independently validated by
 - Captured-build member status is `REPNOTIFYFUNC_OFFSET_STATUS=CONFIRMED_IN_CAPTURED_BUILD`; overall `FPropertyLayoutValidated=NO`, second FName word raw/uninterpreted, full FNamePool layout not validated, roadmap item 2 remains OPEN. No Stage 3/FunctionFlags/ParmsSize/IDA work.
 
 The new validation standard applies to every future probe, not just CP67.
+
+
+## CP67 independent data recheck and handoff QA — 2026-12-22
+
+### Archived row-level evidence re-read
+
+The 80-row JSONL was fetched by its committed Git blob `7b970bfdae6d107846ea3a6fd52a702338d0c4a1` and independently re-evaluated, rather than relying only on the previous summary:
+
+- JSONL lines: 80; unique FField addresses: 80.
+- Exact-pair global multiplicity histogram: `1:71, 2:4, 5:5`.
+- Direct-owner multiplicity histogram: `1:80`.
+- Filtering each row's actual candidate records by `ufunction_outer == canonical_owner_address` gives exactly one direct candidate for all 80 rows; owner-scoped violations: 0.
+- Reused direct-owner target addresses: `0x78A55D610` for six fields and `0x78A77A010` for two fields.
+- This reconfirms the row-level evidence for `FProperty +0x68 = FName RepNotifyFunc` in the captured build. The complete FProperty layout remains unvalidated.
+
+### Current CP67 source/runner static review
+
+Active source commit/blob: `da4a2a62e31dedf0107a56dd5076611629a5575f` / `e20f0e638e756284ec5acd2f7e10525ba22bebb3`.
+
+Active runner commit/blob: `d07f4b9a87dfd7f7bee34885343ec88ca6c74e1c` / `7e11efdc6a8e4e093bb2ec08f751c9d47b4bd6fb`.
+
+CP66 dependency commit/blob: `362254ae82f7a39643716c94ade5f278e4356fdb` / `2d834bc2a4edab15c6100b0ee99dd611ca6a2839`.
+
+The exact pinned files were read back from GitHub and inspected. Static review found that the current runner is still not a valid user handoff:
+
+1. The source reports 11 synthetic cases, but those tests do not invoke the exact `argparse` CLI entrypoint. The added path test checks `normalize_database_path()`, not the complete parsed-arguments → `main()` → `audit()` boundary.
+2. The runner runs only `py_compile` and the 11 source helper tests before immediately scanning the user's real CP37/CP38 files. There is no reduced SQLite fixture that exercises the exact consumed schema, manifest metadata, read-only path and success/failure relationships.
+3. There is no fake-`gh` runner simulation for expected initial 404, identical/conflicting existing files, upload, readback, transient/permanent 404, non-404 errors, byte mismatch, authentication and independent probe/archive statuses.
+4. On the success path, the finalization receipt hardcodes `REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED`, contradicting the source's `CONFIRMED_IN_CAPTURED_BUILD` status after a clean 80/80 gate.
+5. The runner writes and archives its terminal log before the finalization receipt and final invariant checks. Since `LOG.exists()` is then true, the `finally` block does not rewrite it; the archived terminal log omits the final sequence of events.
+
+These findings are implementation/handoff defects. They do not invalidate the already archived CP67 row data. The old 10-test runner at `2926cfc...` is superseded; the current 11-test runner has **not** been executed in this cycle. The assistant environment could read the pinned GitHub files but local download/compile was unavailable because `raw.githubusercontent.com` DNS resolution failed. No current compile/test pass is claimed and no new Terminal command is authorized.
+
+### Required correction before the next CP67 handoff
+
+- Add actual CLI entrypoint integration using the same `argparse` types/defaults the user path invokes.
+- Add disposable CP37/CP38 SQLite fixtures matching the exact production `PRAGMA table_info`, manifests and metadata; cover at least successful output, missing columns, malformed/empty metadata, dangling owner, duplicate identity and nested-parent failure; verify read-only/query-only and unchanged DBs.
+- Add a fake-`gh` executable/process adapter suite covering auth, expected not-found, identical/conflicting existing file, upload, readback, transient/permanent 404, non-404 failure, byte mismatch and separate probe/archive status.
+- Derive the receipt's RepNotify status from the actual probe result; never hardcode the stale state.
+- Make the terminal log complete without circularly claiming its own upload/readback in a log that had to be uploaded earlier. Use a staged/final event journal plus a final local log snapshot and receipt ordering, with tests for the final bytes/readback.
+- Execute every applicable gate against exact immutable source/dependency/runner pins before any user command.
+
+### Stage-2 roadmap status
+
+- `FProperty +0x68 = FName RepNotifyFunc`: `CONFIRMED_IN_CAPTURED_BUILD` from the 80/80 owner-scoped row evidence.
+- `FPropertyLayoutValidated=NO`; roadmap item 2 remains OPEN.
+- Keep the second FName word raw/uninterpreted and full FNamePool layout not validated.
+- Do not begin Stage 3, FunctionFlags/ParmsSize or IDA association until Stage 2's complete acceptance criteria are met.
