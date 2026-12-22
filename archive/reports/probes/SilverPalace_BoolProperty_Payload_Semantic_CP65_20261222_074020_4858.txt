@@ -1,0 +1,91 @@
+SILVER PALACE BOOLPROPERTY PAYLOAD SEMANTIC RECONCILIATION — CP65
+CP65_TAG=20261222_074020_4858
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=READ_ONLY_CP37_CP38_SQLITE_ONLY
+CORE_READS=0
+NEW_CORE_CAPTURE=NO
+LIVE_PROCESS_ACCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITES=NO
+DATABASE_WRITES=NO
+CP37_BYTES=998715392
+CP37_SHA256=20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0
+CP37_SCHEMA=silver-palace-core-sdk-property-refs/1
+CP37_COUNTS={'sdk_type': 40639, 'sdk_field': 132274, 'sdk_property_ref': 234149}
+CP38_BYTES=53800960
+CP38_SHA256=17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd
+CP38_SCHEMA=silver-palace-core-sdk-nested-ffield/1
+CP38_COUNTS={'sdk_nested_ffield': 10784, 'sdk_nested_ffield_relation': 10784}
+
+PINNED_FBOOLPROPERTY_SOURCE_CONTRACT
+UPSTREAM_COMMIT=57158df66100894d30bfab1ef1050c8ca62b4707
+UNREAL_TYPE_HEADER_BLOB=6390b9fba64668ba1123cc6667759b5e9a5ed885
+FBoolProperty_CLASS_DECLARATION=UnrealType.h:2605
+FIELD_SIZE=UnrealType.h:2613; documented equal to ElementSize; zero means uninitialized
+BYTE_OFFSET=UnrealType.h:2615; documented storage-byte offset in range 0..7
+BYTE_MASK=UnrealType.h:2617; mask used when writing true value
+FIELD_MASK=UnrealType.h:2619; equal to ByteMask or 0xFF for native bool
+GET_VALUE=UnrealType.h:2698-2703; reads *(container + ByteOffset) & FieldMask
+SET_VALUE=UnrealType.h:2720-2725; preserves bits outside FieldMask and writes ByteMask when true
+IS_NATIVE_BOOL=UnrealType.h:2744-2747; FieldMask == 0xFF
+SOURCE_LIMIT=The pinned header supplies semantic member names/behavior, but does not prove the target game's fork has the same physical layout or that raw +0x70 is this struct's beginning.
+
+CANONICAL_BOOLPROPERTY_PAYLOAD
+CANONICAL_BOOL_ROWS=20576
+CANONICAL_DESCRIPTOR_HISTOGRAM={(1, 0, 1, 1): 1130, (1, 0, 1, 255): 17068, (1, 0, 2, 2): 636, (1, 0, 4, 4): 448, (1, 0, 8, 8): 352, (1, 0, 16, 16): 280, (1, 0, 32, 32): 246, (1, 0, 64, 64): 224, (1, 0, 128, 128): 192}
+CANONICAL_KIND_COUNTS={'BITFIELD': 3508, 'NATIVE_BOOL': 17068}
+CANONICAL_FIELD_SIZE_COUNTS={1: 20576}
+CANONICAL_BYTE_OFFSET_COUNTS={0: 20576}
+CANONICAL_BYTE_MASK_COUNTS={1: 18198, 2: 636, 4: 448, 8: 352, 16: 280, 32: 246, 64: 224, 128: 192}
+CANONICAL_FIELD_MASK_COUNTS={1: 1130, 2: 636, 4: 448, 8: 352, 16: 280, 32: 246, 64: 224, 128: 192, 255: 17068}
+CANONICAL_OWNER_OFFSET_GROUPS=18230
+CANONICAL_MULTI_FIELD_OWNER_OFFSET_GROUPS=653
+CANONICAL_BYTE_MASK_OVERLAP_GROUPS=0
+CANONICAL_BYTE_MASK_OVERLAP_PAIRS=0
+CANONICAL_EFFECTIVE_FIELD_MASK_OVERLAP_GROUPS=0
+CANONICAL_EFFECTIVE_FIELD_MASK_OVERLAP_PAIRS=0
+CANONICAL_NATIVE_BOOL_MIXED_GROUPS=0
+CANONICAL_ELEMENT_SIZE_MISMATCHES=0
+CANONICAL_MISSING_NAMES=0
+CANONICAL_MISSING_OWNER_OFFSET=0
+CANONICAL_NATIVE_BOOL_SAMPLES=[{"address": "0x75C82A3B0", "descriptor": [1, 0, 1, 255], "name": "__BoolProperty", "offset": 64, "owner": "0x7ADDFC2B0"}, {"address": "0x75C82A4F0", "descriptor": [1, 0, 1, 255], "name": "__BoolProperty", "offset": 72, "owner": "0x7ADDFC2B0"}, {"address": "0x75C82B5D0", "descriptor": [1, 0, 1, 255], "name": "__BoolProperty", "offset": 1, "owner": "0x7ADDFD7B0"}, {"address": "0x75C82B8F0", "descriptor": [1, 0, 1, 255], "name": "__BoolProperty", "offset": 32, "owner": "0x7ADDFD7B0"}, {"address": "0x75C830330", "descriptor": [1, 0, 1, 255], "name": "CallFunc_Greater_DoubleDouble_ReturnValue", "offset": 1249, "owner": "0x75AE1A710"}, {"address": "0x75C830A10", "descriptor": [1, 0, 1, 255], "name": "CallFunc_EqualEqual_DoubleDouble_ReturnValue", "offset": 1323, "owner": "0x75AE1A710"}, {"address": "0x75C830B50", "descriptor": [1, 0, 1, 255], "name": "CallFunc_EqualEqual_DoubleDouble_ReturnValue", "offset": 1322, "owner": "0x75AE1A710"}, {"address": "0x75C830D30", "descriptor": [1, 0, 1, 255], "name": "CallFunc_BooleanAND_ReturnValue", "offset": 1321, "owner": "0x75AE1A710"}, {"address": "0x75C830E70", "descriptor": [1, 0, 1, 255], "name": "CallFunc_Less_DoubleDouble_ReturnValue", "offset": 1320, "owner": "0x75AE1A710"}, {"address": "0x75C831370", "descriptor": [1, 0, 1, 255], "name": "CallFunc_BooleanAND_ReturnValue", "offset": 1298, "owner": "0x75AE1A710"}, {"address": "0x75C8314B0", "descriptor": [1, 0, 1, 255], "name": "CallFunc_Greater_DoubleDouble_ReturnValue", "offset": 1297, "owner": "0x75AE1A710"}, {"address": "0x75C831690", "descriptor": [1, 0, 1, 255], "name": "CallFunc_Greater_DoubleDouble_ReturnValue", "offset": 1296, "owner": "0x75AE1A710"}]
+CANONICAL_BITFIELD_SAMPLES=[{"address": "0x788862270", "descriptor": [1, 0, 4, 4], "name": "bExitOnBindFailure", "offset": 2196, "owner": "0x78B088410"}, {"address": "0x788862310", "descriptor": [1, 0, 2, 2], "name": "AllowPlayerPortUnreach", "offset": 2196, "owner": "0x78B088410"}, {"address": "0x7888623B0", "descriptor": [1, 0, 1, 1], "name": "LogPortUnreach", "offset": 2196, "owner": "0x78B088410"}, {"address": "0x7888D2C70", "descriptor": [1, 0, 16, 16], "name": "bShouldCopyBoundPropertiesOnExitState", "offset": 65, "owner": "0x78B0C9C10"}, {"address": "0x7888D2D10", "descriptor": [1, 0, 8, 8], "name": "bShouldCopyBoundPropertiesOnTick", "offset": 65, "owner": "0x78B0C9C10"}, {"address": "0x7888D2DB0", "descriptor": [1, 0, 4, 4], "name": "bShouldCallTickOnlyOnEvents", "offset": 65, "owner": "0x78B0C9C10"}, {"address": "0x7888D2E50", "descriptor": [1, 0, 1, 1], "name": "bShouldStateChangeOnReselect", "offset": 65, "owner": "0x78B0C9C10"}, {"address": "0x7888D8E70", "descriptor": [1, 0, 1, 1], "name": "bUseAsyncTargeting", "offset": 100, "owner": "0x78B0CAC10"}, {"address": "0x7888D9AF0", "descriptor": [1, 0, 1, 1], "name": "bAscending", "offset": 40, "owner": "0x78B0CC410"}, {"address": "0x7888DA6D0", "descriptor": [1, 0, 8, 8], "name": "bTraceComplex", "offset": 96, "owner": "0x78B0CD010"}, {"address": "0x7888DA770", "descriptor": [1, 0, 4, 4], "name": "bIgnoreInstigatorActor", "offset": 96, "owner": "0x78B0CD010"}, {"address": "0x7888DA810", "descriptor": [1, 0, 2, 2], "name": "bIgnoreSourceActor", "offset": 96, "owner": "0x78B0CD010"}]
+CANONICAL_BYTE_MASK_OVERLAP_SAMPLES=[]
+CANONICAL_EFFECTIVE_MASK_OVERLAP_SAMPLES=[]
+
+NESTED_BOOLPROPERTY_PAYLOAD
+NESTED_BOOL_ROWS=96
+NESTED_DESCRIPTOR_HISTOGRAM={(1, 0, 1, 255): 96}
+NESTED_KIND_COUNTS={'NATIVE_BOOL': 96}
+NESTED_ELEMENT_SIZE_COUNTS_AT_0x30={1: 96}
+NESTED_BYTE_OFFSET_COUNTS={0: 96}
+NESTED_FIELD_SIZE_MISMATCHES=0
+NESTED_MISSING_NAMES=0
+NESTED_MISSING_PARENT_REFS=0
+NESTED_NATIVE_BOOL_SAMPLES=[{"address": "0x7688F6090", "descriptor": [1, 0, 1, 255], "element_size": 1, "name": "BooleanArray", "owner_parent": "0x7688F5F50"}, {"address": "0x76A9D81F0", "descriptor": [1, 0, 1, 255], "element_size": 1, "name": "HasComponent", "owner_parent": "0x76A9D8150"}, {"address": "0x76A9D85B0", "descriptor": [1, 0, 1, 255], "element_size": 1, "name": "bool", "owner_parent": "0x76A9D8510"}, {"address": "0x7888081F0", "descriptor": [1, 0, 1, 255], "element_size": 1, "name": "IsControlActive", "owner_parent": "0x788808150"}, {"address": "0x78880EF90", "descriptor": [1, 0, 1, 255], "element_size": 1, "name": "ControlsMask", "owner_parent": "0x78880EEF0"}, {"address": "0x78886C010", "descriptor": [1, 0, 1, 255], "element_size": 1, "name": "GrantResults", "owner_parent": "0x788867F30"}, {"address": "0x7889043D0", "descriptor": [1, 0, 1, 255], "element_size": 1, "name": "Value", "owner_parent": "0x788904330"}, {"address": "0x788918970", "descriptor": [1, 0, 1, 255], "element_size": 1, "name": "Value", "owner_parent": "0x7889188D0"}, {"address": "0x788C110F0", "descriptor": [1, 0, 1, 255], "element_size": 1, "name": "AutoSelectMeshLODByDistance", "owner_parent": "0x7913FFCD0"}, {"address": "0x788CAEE50", "descriptor": [1, 0, 1, 255], "element_size": 1, "name": "ReturnValue", "owner_parent": "0x788CAEDB0"}, {"address": "0x788EFCAB0", "descriptor": [1, 0, 1, 255], "element_size": 1, "name": "OutTransparentMeshIsHidden", "owner_parent": "0x788EFCA10"}, {"address": "0x788EFCE70", "descriptor": [1, 0, 1, 255], "element_size": 1, "name": "OutMeshIsHidden", "owner_parent": "0x788EFCDD0"}]
+
+COMBINED_POPULATION
+COMBINED_BOOL_ROWS=20672
+COMBINED_NATIVE_BOOL_ROWS=17164
+COMBINED_BITFIELD_ROWS=3508
+COMBINED_FIELD_SIZE_EQUALS_ELEMENT_SIZE_ROWS=20672
+COMBINED_DESCRIPTOR_INVALID_ROWS=0
+BYTE_MASK_OVERLAP_GATE=PASS
+CANONICAL_EFFECTIVE_FIELD_MASK_OVERLAPS=REPORTED_SEPARATELY; native FieldMask 0xFF intentionally represents full-byte read/clear semantics
+
+INTERPRETATION
+CAPTURED_PAYLOAD_SHAPE=The first four bytes at the candidate +0x70 descriptor match FieldSize, ByteOffset, ByteMask and FieldMask semantics across canonical and nested BoolProperty populations.
+NATIVE_BOOL_RULE=FieldMask 0xFF; ByteMask 1 in the observed native-bool population. GetPropertyValue reads the full byte; SetPropertyValue clears FieldMask and writes ByteMask when true.
+BITFIELD_RULE=FieldMask equals the one-hot ByteMask; bitfield members sharing an owner storage offset use disjoint ByteMasks.
+CANONICAL_GROUPING=The CP49 baseline owner+Offset_Internal grouping is reproduced; all multi-field groups are also tested for effective FieldMask overlap, with native-bool full-byte semantics reported separately.
+MEMBER_NAME_STATUS=SUPPORTED_BY_FULL_POPULATION_AND_PINNED_SOURCE_NOT_PROMOTED
+OFFSET_STATUS=+0x70 remains a captured-build descriptor offset candidate; exact game-fork member layout is not source-identically proven.
+
+INTERPRETATION_BOUNDARY
+No raw +0x70 qword is treated as a pointer; only its first four little-endian bytes are decoded as the descriptor candidate.
+No CP37 or CP38 database is modified. No core, live process, IDA database or game memory was accessed.
+FPropertyLayoutValidated=NO
+UFUNCTION_STAGE_STARTED=NO
+CP65_FAILURE_ROWS=0
+CP65_CONSISTENCY_STATUS=PASS
+CP65_STATUS=BOOLPROPERTY_PAYLOAD_SEMANTIC_RECONCILIATION_COMPLETE
