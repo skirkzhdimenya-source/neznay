@@ -28,7 +28,7 @@ CP37 must reconcile to 40,639 types, 132,274 canonical fields and 234,149 typed 
 6. Check known parameter implications: CPF_OutParm and CPF_ReturnParm imply CPF_Parm; CPF_ReferenceParm implies CPF_Parm|CPF_OutParm.
 7. Produce per-bit totals and per-FieldClass distributions, plus per-class raw-mask histograms and CPF_TObjectPtr class breakdown.
 
-The runner compiles the source and executes 24 self-test cases before touching the local databases. Audit failures still produce a report and cause the runner to archive the evidence with a nonzero probe status.
+The runner compiles the source and executes 25 self-test cases before touching the local databases. Audit failures still produce a report and cause the runner to archive the evidence with a nonzero probe status.
 
 ## Version and interpretation boundaries
 
@@ -49,19 +49,23 @@ The pinned header snapshot contains some additional flag names whose exact intro
 
 A successful CP59 supports interpreting +0x38 as an EPropertyFlags-compatible 64-bit mask. It does not close the remaining subclass payload gates, does not set FPropertyLayoutValidated=YES, and does not authorize UFunction/item 3 or IDA association.
 
+## Corrections after the first preflight attempt
+
+The first user invocation (tag `20261222_051251_51018`) stopped before the database audit because two negative-test enum fixtures put multiple enumerators on one line, while the parser deliberately consumes one enumerator per line. Reviewing the complete path then exposed two additional pre-run defects: the self-test sample lacked `CPF_ReturnParm` and `CPF_ReferenceParm`, and the row inspector did not receive the parsed `name_to_value` mapping. All three are corrected in the immutable source below. A synthetic row-inspector integration case was added; the self-test suite is now 25 cases. The original failed report, terminal log and finalization receipt remain archived; no SQLite audit was reached.
+
 ## Immutable source and runner
 
 - Source: archive/source/tools/core_sdk_explorer/fproperty_flags_mask_reconciliation_cp59.py
-  - Commit: 54d7923d56a784c9a05dd02b7e38173506d27006
-  - Git blob: 78e5cb6ad6b371c4c8eb6a3a3af49efdc8fbddb1
+  - Commit: d28be40b8686f6be906a8241c247431e536afdd8
+  - Git blob: d3ddfe7dbcc8a0811ac642bcc143c89c00a811fc
 - Runner: archive/source/tools/core_sdk_explorer/fproperty_flags_mask_reconciliation_cp59_runner.py
-  - Commit: a725b18043131fa4e60bf634e41d862c7cd5db42
-  - Git blob: 9e24f4069a7b7383ee84dd36cfaa43d091ad4bd0
+  - Commit: 01757c2e1dc212d59e2205fed8c48199fe27c8c0
+  - Git blob: 09f121d049405e8e9f2d23cf3d2ce7304268a357
 
 The runner pins both the CP59 source blob and the external ObjectMacros.h blob. It uses the user's current j.txt blob 14e89f27bdb478bc3e0357b42366823d5b2cc785 as the repository invariant; it will not restore the older CP58-time j.txt version. Report, terminal log and finalization receipt are automatically archived under archive/reports/probes/, with byte-for-byte Git readback checks.
 
 ## Exact macOS Terminal command
 
-    curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/a725b18043131fa4e60bf634e41d862c7cd5db42/archive/source/tools/core_sdk_explorer/fproperty_flags_mask_reconciliation_cp59_runner.py -o /tmp/sp_cp59_runner.py && python3 /tmp/sp_cp59_runner.py
+    curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/01757c2e1dc212d59e2205fed8c48199fe27c8c0/archive/source/tools/core_sdk_explorer/fproperty_flags_mask_reconciliation_cp59_runner.py -o /tmp/sp_cp59_runner.py && python3 /tmp/sp_cp59_runner.py
 
 Prepared, not run. The source and runner are committed and read back. The user's Mac compilation, 24 self-tests and actual CP37/CP38 database audit are not yet established.
