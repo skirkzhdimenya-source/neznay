@@ -6404,3 +6404,50 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/bd74b8
 ```
 
 Even a successful CP57 is only one subclass payload closure. `FPropertyLayoutValidated=NO`; item 2 remains OPEN; do not start UFunction/item 3 or IDA association.
+
+
+## CP57 second user run — source pass, base FFieldClass names rejected by incomplete whitelist (2026-12-22)
+
+### User run tag `20261222_041109_28033`
+
+- The corrected source and five pinned dependencies downloaded with exact Git blob verification.
+- `py_compile=PASS` for six Python files; CP57 self-test passed 10/10.
+- CP37 remained the pinned 998,715,392-byte SQLite dataset with SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`, opened read-only/query-only.
+- All 12 source FFields passed header, FieldClass, Name and Owner checks. All 12 exact `source+0x70` qword reads succeeded and were nonzero. Three unique target addresses were derived.
+- Target names decoded correctly as:
+  - `0x10D6EA680`: `Field`, referenced by one source.
+  - `0x10D6EB710`: `Property`, referenced by ten sources.
+  - `0x10D6EB750`: `ArrayProperty`, referenced by one source.
+- The two reported failure rows were caused by the probe's hardcoded 30-name allowlist, not a read or identity collision. It incorrectly excluded the base names `Field` and `Property`. The prior CP15 full-chain report also proves the allowlist was incomplete: its ordinary FieldClass histograms include `Int16Property`, omitted from the 30-name set.
+- Exact target bytes from the user report:
+  - `Field`: `e5cb020000000000010000000000000001000000000000000000000000000000`; raw qwords +0x08=1 and +0x10=1.
+  - `Property`: `2a2a000000000000008000000000000001800000000000000000000000000000`; raw qwords +0x08=0x8000 and +0x10=0x8001.
+  - `ArrayProperty`: `4000000000000000000020000000000001802000000000000000000000000000`; raw qwords +0x08=0x200000 and +0x10=0x208001.
+- The Epic API describes FFieldClass as the type object for an FField and lists Name, Id, CastFlags and ClassFlags members. Its EClassCastFlags documentation says cast flags are inherited. The observed +0x08/+0x10 pairs are consistent with candidate Id/CastFlags fields, but the exact offsets/member names remain candidates for this captured build; no offset semantics are promoted. References: [FFieldClass API](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/FFieldClass) and [EClassCastFlags](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/EClassCastFlags).
+- Core access: 56 read requests, 0 failures, 2,575 bytes returned. Read-only mmap. No new core capture, process attach, live-memory read, IDA access/change or game-memory write.
+- `CP57_FAILURE_ROWS=2`; `CP57_CONSISTENCY_STATUS=FAIL`; `CP57_STATUS=INCOMPLETE_OR_FAILED`; `FPropertyLayoutValidated=NO`. This was a false-negative allowlist failure after successful source and target reads, not a complete CP57 pass.
+- Archived user-run report: `archive/reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_20261222_041109_28033.txt`, blob `9b6fc0c14777511e8d7db4905320cc3689fe9ba0`, reported 15,031 bytes, SHA-256 `090dec54c9c81b835e9ee00d5413b1faa68aaac577f7601d3d9198c12a248fe6`.
+- Archived terminal log: `archive/reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_Terminal_20261222_041109_28033.txt`, blob `f448032d684b2124f289d1bcffb0e48270b1c268`, reported 22,225 bytes, SHA-256 `4078733fa16245fcef4961791f7922d4dfb2c6691a7f565eae3320844284c1e1`.
+- Archived finalization receipt: `archive/reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_Finalization_20261222_041109_28033.txt`, blob `1347a27f2b755d3e923ed11e593af5921e9dd20c`.
+- User's pasted transcript: `archive/reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_Chat_Receipt_20261222_041109_28033.txt`, blob `5a7eb431f47b12b5691d3cb10d33e73bbf3084ec`; normalized transcript, not byte-identical to terminal log. Automatic runner archival succeeded; root layout, unchanged j.txt and non-truncated tree passed.
+
+### Third CP57 source revision — broader descriptor evidence, still candidate-only
+
+- Replaced the incomplete 30-name set with all 31 non-None ordinary FFieldClass names seen in CP15's full-chain histogram, including Int16Property.
+- Added separate base descriptor checks for `Field` and `Property`; they are accepted only when their FName and exact captured raw +0x08/+0x10 signatures match:
+  - Field: 1 / 1.
+  - Property: 0x8000 / 0x8001.
+- The ordinary known-name set recognizes ArrayProperty. The code keeps qwords raw and reports +0x08/+0x10 as Id/CastFlags candidates; it does not rename captured members or promote these offsets.
+- Added self-tests for the missing Int16Property name, the two base-name signatures and mismatches. Source self-test marker is now 19 cases.
+- Source: `archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57.py`, commit `f33680cf32d24ae4177ee1207e41e65342be537d`, blob `34ae05b066af98d861f2630f50fe66e4d496a151`.
+- Runner: `archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57_runner.py`, commit `bf664c029d5d37eec65bf813df30f06144d3cae1`, blob `a5a8354b3bbefc9593df1737cdb23ef1a1a2df4b`. It pins that exact source commit/blob and the same five CP15/CP14 dependencies.
+- Guide: `archive/docs/SILVER_PALACE_SDK_FIELDPATHPROPERTY_TARGET_CP57.md`, blob `8f21acc7eb443e24ae01a1f5d4f28eeec67d2c15`.
+- The source/runner/guide have been committed and read back. The third revision has NOT been executed on the user's Mac: its py_compile, 19 self-tests and actual core audit are not yet established.
+
+Exact next command:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/bf664c029d5d37eec65bf813df30f06144d3cae1/archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57_runner.py -o /tmp/sp_cp57_runner.py && python3 /tmp/sp_cp57_runner.py
+```
+
+Stage-2 remains OPEN. `FPropertyLayoutValidated=NO`; the generic scalar/flags and remaining subclass payload matrix are still unresolved. Do not start UFunction/item 3 or IDA association.
