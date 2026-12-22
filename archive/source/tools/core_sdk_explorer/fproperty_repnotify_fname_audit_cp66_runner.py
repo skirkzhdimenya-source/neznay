@@ -12,9 +12,9 @@ import traceback
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "2ef7c0ba1ea84d9213602357e98f24eab3432412"
+SOURCE_COMMIT = "362254ae82f7a39643716c94ade5f278e4356fdb"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66.py"
-SOURCE_BLOB = "7355e9282dd9c8712bee5acf0ace48938eab3a77"
+SOURCE_BLOB = "2d834bc2a4edab15c6100b0ee99dd611ca6a2839"
 UPSTREAM_COMMIT = "57158df66100894d30bfab1ef1050c8ca62b4707"
 UPSTREAM_FILES = [
     ("UnrealType_h", "Engine/Source/Runtime/CoreUObject/Public/UObject/UnrealType.h",
@@ -177,7 +177,7 @@ def write_diagnostic_report(reason):
     if REPORT.exists():
         return
     REPORT.write_text("\n".join([
-        "SILVER PALACE FPROPERTY HEADER CANDIDATE DISCRIMINATION — CP66",
+        "SILVER PALACE FPROPERTY +0x68 REPNOTIFY FNAME AUDIT — CP66",
         f"CP66_TAG={TAG}",
         "CP66_STATUS=PRECHECK_FAILED",
         f"ERROR={reason}",
