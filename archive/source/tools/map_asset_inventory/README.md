@@ -31,6 +31,8 @@ Scores are only a triage aid. A high score is not proof that an actor is a puzzl
 
 - \`MapAssetInventory.csproj\` and \`Program.cs\` perform a broad CUE4Parse inventory pass.
 - \`ReviewCandidates.py\` ranks path/name candidates from that inventory.
+
+The source-based CUE4Parse projects use the existing local checkout at `~/CUE4Parse`. The API review for this workstream is pinned to exact upstream commit `a7e32148515693b0ec6debe4ca69141e2ca8b78c` (short ID `a7e32148`). Before building a project that uses a local `ProjectReference`, verify `git -C "$HOME/CUE4Parse" rev-parse HEAD` equals that full commit; stop if the checkout is missing or differs. The `.Upstream.csproj` variants instead require `CUE4PARSE_SOURCE_ROOT`, while projects using `PackageReference` are NuGet-based and must be treated as a separate dependency route. Do not silently mix these variants.
 - \`CheckMissingKeys.py\` checks whether selected GUIDs already have entries in macOS Keychain without printing key bytes.
 - The current-map key-probe/capture helpers are retained for historical reproducibility only and are not part of the current workflow.
 - `CaptureCurrent33Core.sh` is historical only. It now refuses to start when `~/sp.multikey.core` already exists, and it does not delete or replace that file. Do not run it for the current offline SDK work.
