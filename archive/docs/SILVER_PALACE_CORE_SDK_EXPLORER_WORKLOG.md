@@ -7374,7 +7374,7 @@ Runner: `archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_
 - Pins source commit/blob and all seven upstream source blobs; requires py_compile and all 20 self-tests before opening the databases; verifies the exact schemas of sdk_type, sdk_field, sdk_nested_ffield and sdk_nested_ffield_relation before issuing the main SELECTs.
 - Automatically archives full report, terminal log and finalization receipt under archive/reports/probes/ with blob/byte readback; checks root, j.txt and non-truncated full tree.
 
-Guide: `archive/docs/SILVER_PALACE_SDK_FPROPERTY_REPNOTIFY_FNAME_CP66.md`, blob `4d1890c24bb6522ed115af0c2be8c52dd5b88973`.
+Guide: `archive/docs/SILVER_PALACE_SDK_FPROPERTY_REPNOTIFY_FNAME_CP66.md`, blob `6e77477c393380337c72afe70dc519fb62f1de70`.
 
 Exact macOS command:
 
@@ -7406,7 +7406,7 @@ User-run tag: `20261222_080705_14224`.
 - Added an explicit canonical/nested FField address-disjointness gate.
 - Corrected source commit/blob: `2ef7c0ba1ea84d9213602357e98f24eab3432412` / `7355e9282dd9c8712bee5acf0ace48938eab3a77`.
 - Corrected immutable runner commit/blob: `c3eb8b7f039a8e0df87f429115cc8aa79a0c49fc` / `2ca9d7ff336a42dd65c51da514f1913949b6729c`.
-- Updated guide: `archive/docs/SILVER_PALACE_SDK_FPROPERTY_REPNOTIFY_FNAME_CP66.md`, blob `ed706c17857c1cb0b7ea8a5e74f25af9111f1c90`.
+- Updated guide: `archive/docs/SILVER_PALACE_SDK_FPROPERTY_REPNOTIFY_FNAME_CP66.md`, blob `6e77477c393380337c72afe70dc519fb62f1de70`.
 - Exact retry command:
 
 ```bash
