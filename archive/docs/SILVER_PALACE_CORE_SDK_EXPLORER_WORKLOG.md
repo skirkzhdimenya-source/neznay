@@ -7991,3 +7991,51 @@ python3 /tmp/sp_cp70_recon_runner.py
 The runner archives report, terminal log and finalization receipt and keeps `PROBE_EXIT_STATUS` separate from `GITHUB_ARCHIVE_STATUS`. After reviewing the scout report, reconcile the main CP70 consumer against actual producer keys/types/NULL/status combinations; only then run the identity audit.
 
 Roadmap remains unchanged: `FPropertyLayoutValidated=NO`, Stage 2 OPEN, Stage 3/UFunction BLOCKED, CP69/GetFieldSize DEFERRED. No new extraction, dump, rebuild or IDA analysis.
+
+
+## CP70 — actual CP37/CP38 producer-contract reconnaissance complete; hardened identity audit prepared (2026-12-22)
+
+The separate CP70 input scout actually ran on the user's Mac, tag `20261222_155138_91351`, and completed with `PROBE_EXIT_STATUS=0` and `GITHUB_ARCHIVE_STATUS=SUCCESS`. It passed GitHub auth and repo invariant checks, 13 fake-GitHub archive cases, exact source blob pin, `py_compile`, all 9 scout self-tests and the full CLI integration before opening the real databases.
+
+Both existing SQLite inputs were opened read-only (`mode=ro`, `PRAGMA query_only=ON`). Initial/final file sizes and SHA-256 values match. No core, live process, IDA or game memory was accessed.
+
+Inputs and counts:
+- CP37 `~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite`: 998,715,392 bytes, SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`; `sdk_type=40,639`, `sdk_field=132,274`, `sdk_property_ref=234,149`.
+- CP38 `~/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite`: 53,800,960 bytes, SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`; `sdk_nested_ffield=10,784`, `sdk_nested_ffield_relation=10,784`.
+
+CP37 findings:
+- All 132,274 field metadata rows use one 16-key source shape; no malformed JSON or SQL-column/JSON identity mismatches.
+- Every raw 0x30-byte header's +0x08 descriptor matches `field_class_descriptor`.
+- All canonical field addresses and Owner references validate.
+- All 59,518 registry-type references have `UOBJECT_REGISTRY_TARGET_VERIFIED` and `UOBJECT_REGISTRY_MATCH`; there are no per-address identity conflicts.
+- `sdk_type` vs registry identity counts: 6,049 exact matches; 2,512 registry-reference-only; 34,590 sdk_type-only. Different producer coverage is expected; do not force sets to be equal.
+- All 18 canonical CP68 residual groups exactly match CP53 row/unique counts, with every nonzero value lacking a candidate-target entry at that slot. Total: 924 distinct canonical opaque values.
+
+CP38 findings:
+- All 10,784 nested rows use one 34-key metadata shape; no malformed JSON or column/metadata mismatches.
+- All addresses, parent canonical references, Owner tags, descriptors and raw-header +0x08 comparisons validate.
+- Every extension is `OK`; every nested row has all nine qword slots +0x48..+0x88, with no duplicates.
+- The 18 corresponding residual slots are present and NULL in this nested population. This is a separate population from canonical CP37; it does not contradict CP37's 924 nonzero opaque values.
+- 7,196 nonzero UObject metadata entries from other nested qword offsets have exact six-key CP18 shape (`va`, `name`, `class_type`, `class_name`, `outer_name`, `index`) and `raw address == va`.
+- All 10,784 nested relationships pass all seven checks: canonical parent, materialized child, verified status, parent identity, child identity, child Owner and parent raw-pointer match. Relation child set equals the materialized nested set.
+- MapProperty +0x78 has 1,683 `name_rule_match=0` and 7 matches; MapProperty +0x70 has 1,683 matches and 7 non-matches. These still pass parent/child address, Owner and raw-pointer checks. Keep this as a separate name-rule quality observation, not a failed relationship.
+
+Scout archive, all three artifacts verified by blob and byte readback:
+- Report `archive/reports/probes/SilverPalace_FProperty_Contract_Recon_CP70_20261222_155138_91351.txt`, blob `87e79b4666e829d8d6fc2532b37f8ab1e8d51aa3`, 2,442,813 bytes.
+- Full terminal `archive/reports/probes/SilverPalace_FProperty_Contract_Recon_CP70_Terminal_20261222_155138_91351.txt`, blob `dcc779114047a0b48d6b70fb3234e7a327d65b14`, 2,450,520 bytes.
+- Receipt `archive/reports/probes/SilverPalace_FProperty_Contract_Recon_CP70_Finalization_20261222_155138_91351.txt`, blob `81e7ca2eb3d119226018d2568a7a35c8fcf1f27c`, 1,156 bytes.
+- Post-run repository invariants PASS: root `archive/` + `j.txt`, j.txt blob unchanged `14e89f27bdb478bc3e0357b42366823d5b2cc785`, full recursive tree not truncated.
+
+Hardened main CP70 identity analyzer:
+- source path `archive/source/tools/core_sdk_explorer/ffield_opaque_tail_identity_reconciliation_cp70.py`
+- commit/blob `2f28020bdea14cc54b78d0eccc3a4fce378171aa` / `bcbe960e2f48844946e59d22a83c3533cd0b7148`
+- validates boolean-vs-NULL address parsing, exact raw header length, CP38 metadata identity and status fields, all nine complete-extension slot offsets, duplicate/unexpected offsets, raw address/status pairs, exact six-key UObject shape and address/va equality, integer index and required string values. It validates CP37 registry target_kind/export status and records nested-vs-canonical address overlap without promoting ambiguity to semantics. Four extra negative fixtures cover bad UObject keys, raw-pointer status mismatch, missing slot on an OK extension, and duplicate slot.
+- **Not yet executed:** the updated source's self-tests have not been run after this commit. Do not mark the analyzer as tested until the next runner returns PASS.
+
+Pinned CP70 identity runner:
+- path `archive/source/tools/core_sdk_explorer/ffield_opaque_tail_identity_reconciliation_cp70_runner.py`
+- commit/blob `868494c27db4574a0329c9fd0b56210013ceae97` / `0587886278bc7c1194241fe433cdf846326879ed`
+- exact source pin points to the hardened analyzer commit/blob above. Its audit timeout remains 900 seconds.
+- local next command is in `archive/docs/SILVER_PALACE_SDK_FPROPERTY_OPAQUE_TAIL_IDENTITY_CP70.md`; it verifies runner blob, then runs `py_compile`, the 30-case source self-test suite (12 negative, 4 ambiguity), 13 fake-GitHub archive cases, and only then the real read-only identity audit.
+
+Current status remains: CP70 identity audit PENDING; `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED; CP69/GetFieldSize DEFERRED. No new extraction, core dump, database rebuild, live process or IDA analysis.
