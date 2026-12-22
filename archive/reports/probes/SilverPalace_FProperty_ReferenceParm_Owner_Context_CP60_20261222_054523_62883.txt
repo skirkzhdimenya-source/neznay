@@ -1,0 +1,11 @@
+SILVER PALACE FPROPERTY REFERENCEPARM OWNER CONTEXT — CP60
+CP60_TAG=20261222_054523_62883
+CP60_STATUS=PRECHECK_FAILED
+ERROR=RuntimeError: CP60 self-test failed
+FPropertyLayoutValidated=NO
+CoreReads=0
+NewCoreCapture=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
