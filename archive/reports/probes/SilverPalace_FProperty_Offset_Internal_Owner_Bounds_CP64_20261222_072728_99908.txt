@@ -1,0 +1,91 @@
+SILVER PALACE FPROPERTY OFFSET_INTERNAL OWNER-BOUNDS AUDIT — CP64
+CP64_TAG=20261222_072728_99908
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=READ_ONLY_CP37_CP38_SQLITE_ONLY
+CORE_READS=0
+NEW_CORE_CAPTURE=NO
+LIVE_PROCESS_ACCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITES=NO
+DATABASE_WRITES=NO
+CP37_BYTES=998715392
+CP37_SHA256=20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0
+CP37_MANIFEST_SCHEMA=silver-palace-core-sdk-property-refs/1
+CP37_COUNTS={'sdk_type': 40639, 'sdk_field': 132274, 'sdk_property_ref': 234149}
+CP38_BYTES=53800960
+CP38_SHA256=17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd
+CP38_MANIFEST_SCHEMA=silver-palace-core-sdk-nested-ffield/1
+CP38_COUNTS={'sdk_nested_ffield': 10784, 'sdk_nested_ffield_relation': 10784}
+CANONICAL_FIELDS=132274
+
+PINNED_SOURCE_CONTRACT
+UNREAL_UPSTREAM_COMMIT=57158df66100894d30bfab1ef1050c8ca62b4707
+UNREAL_TYPE_HEADER_BLOB=6390b9fba64668ba1123cc6667759b5e9a5ed885
+UNREAL_OFFSET_INTERNAL_DECLARATION=int32		Offset_Internal;
+UNREAL_CONTAINER_VALUE_ADDRESSING=return (uint8*)ContainerPtr + Offset_Internal + static_cast<size_t>(GetElementSize()) * ArrayIndex;
+UNREAL_IS_IN_CONTAINER=return Offset_Internal + GetSize() <= ContainerSize;
+UNREAL_IS_IN_USSTRUCT_CONTAINER=return Offset_Internal + GetSize() <= (ContainerClass ? ContainerClass->GetPropertiesSize() : MAX_int32);
+SOURCE_LIMIT=The pinned upstream contract establishes how Offset_Internal is used; it does not prove the target game fork has identical member layout or that captured +0x44 is that member.
+
+CANONICAL_FIELD_VALUE_COVERAGE
+OFFSET_INTERNAL_MISSING=0
+OFFSET_INTERNAL_NEGATIVE=0
+OFFSET_INTERNAL_NONNEGATIVE=132274
+ELEMENT_SIZE_MISSING=0
+ELEMENT_SIZE_NONPOSITIVE=0
+ELEMENT_SIZE_POSITIVE=132274
+OFFSET_PLUS_SIZE_INT32_OVERFLOW=0
+OFFSET_VALUE_HISTOGRAM_PREFIX={0: 24763, 1: 696, 2: 337, 3: 157, 4: 3394, 5: 228, 6: 121, 7: 75, 8: 9606, 9: 239, 10: 126, 11: 56, 12: 1909, 13: 135, 14: 79, 15: 32, 16: 6467, 17: 182, 18: 82, 19: 43, 20: 1105, 21: 68, 22: 36, 23: 23, 24: 3799, 25: 165, 26: 70, 27: 31, 28: 773, 29: 64, 30: 40, 31: 20}
+ELEMENT_SIZE_VALUE_HISTOGRAM_PREFIX={1: 27434, 2: 337, 3: 85, 4: 31512, 5: 13, 6: 18, 7: 5, 8: 30459, 9: 7, 10: 1, 11: 8, 12: 804, 13: 1, 14: 3, 16: 18037, 17: 1, 18: 2, 20: 307, 24: 5923, 25: 1, 28: 126, 32: 2509, 36: 80, 40: 2459, 44: 34, 48: 3081, 52: 10, 56: 665, 60: 19, 64: 286, 68: 1, 72: 714}
+
+OWNER_BOUNDS
+OWNER_BOUND_PROFILE={'FAIL': 1, 'NO_SIZE': 19880, 'PASS': 12845}
+EXPECTED_CP58_OWNER_BOUND_PROFILE={'PASS': 12845, 'FAIL': 1, 'NO_SIZE': 19880}
+KNOWN_SIZE_OWNER_GROUPS=12846
+KNOWN_SIZE_OWNER_FIELD_ROWS=79217
+KNOWN_SIZE_FIELD_ROWS_IN_BOUNDS=79187
+PASS_OWNER_MAX_END_EQUALS_PROPERTIES_SIZE=7700
+PASS_OWNER_MAX_END_BELOW_PROPERTIES_SIZE=5145
+OWNER_BOUND_PROFILE_BY_SOURCE_CATEGORY={'UCLASS': {'PASS': 5454}, 'UFUNCTION': {'NO_SIZE': 19880}, 'USCRIPTSTRUCT': {'FAIL': 1, 'PASS': 7391}}
+OWNER_BOUND_PROFILE_BY_OBJECT_CLASS={'AnimBlueprintGeneratedClass': {'PASS': 34}, 'BlueprintGeneratedClass': {'PASS': 108}, 'Class': {'PASS': 4778}, 'DelegateFunction': {'NO_SIZE': 519}, 'Function': {'NO_SIZE': 19319}, 'ScriptStruct': {'FAIL': 1, 'PASS': 7363}, 'SparseDelegateFunction': {'NO_SIZE': 42}, 'UserDefinedStruct': {'PASS': 28}, 'WidgetBlueprintGeneratedClass': {'PASS': 534}}
+OWNER_BOUND_FAILURE_ROWS=[{"field_count": 30, "max_candidate_end": 96, "name": "PropertyCollector", "object_class": "ScriptStruct", "owner": "0x79136B9D0", "properties_size": 1, "source_category": "USCRIPTSTRUCT"}]
+
+NO_SIZE_OWNER_CLASSIFICATION
+NO_SIZE_OWNER_GROUPS=19880
+NO_SIZE_OWNER_FIELD_ROWS=53057
+NO_SIZE_OWNER_SOURCE_CATEGORIES={'UFUNCTION': 19880}
+NO_SIZE_OWNER_OBJECT_CLASSES={'DelegateFunction': 519, 'Function': 19319, 'SparseDelegateFunction': 42}
+NO_SIZE_OWNER_FIELD_ROWS_BY_SOURCE_CATEGORY={'UFUNCTION': 53057}
+NO_SIZE_OWNER_FIELD_ROWS_BY_OBJECT_CLASS={'DelegateFunction': 831, 'Function': 52121, 'SparseDelegateFunction': 105}
+NO_SIZE_OWNER_ALL_UFUNCTION=True
+NO_SIZE_OWNER_METADATA_KEY_FREQUENCIES={'base_chain_raw_pointer_candidate': 19880, 'chain_complete': 19880, 'chain_status': 19880, 'child_properties': 19880, 'child_properties_field_addresses_stored_in_sdk_chain': 19880, 'class_children_head_candidate': 19880, 'class_object': 19880, 'name': 19880, 'object_class': 19880, 'object_path': 19880, 'outer': 19880, 'outer_path_status': 19880, 'owner_dword_0x58_candidate': 19880, 'owner_dword_0x5C_candidate': 19880, 'raw_header_extent_note': 19880, 'raw_header_hex': 19880, 'raw_header_read_window_bytes': 19880, 'raw_header_status': 19880, 'raw_qword_0x28_candidate': 19880, 'registry_index': 19880, 'row_status': 19880, 'source_category': 19880, 'super_struct': 19880}
+NO_SIZE_OWNER_SIZE_OR_PARAMETER_METADATA_KEYS={}
+NO_SIZE_OWNER_MAX_END_PERCENTILES={'p50': 16, 'p90': 88, 'p99': 417, 'max': 8640}
+NO_SIZE_OWNER_SAMPLES=[{"field_count": 12, "max_candidate_end": 392, "missing_bounds_fields": 0, "name": "AddFencePost", "object_class": "Function", "owner": "0x75AE19010", "source_category": "UFUNCTION"}, {"field_count": 1, "max_candidate_end": 16, "missing_bounds_fields": 0, "name": "AnimGraph", "object_class": "Function", "owner": "0x75AD8BC10", "source_category": "UFUNCTION"}, {"field_count": 1, "max_candidate_end": 16, "missing_bounds_fields": 0, "name": "AnimGraph", "object_class": "Function", "owner": "0x75B0F0010", "source_category": "UFUNCTION"}, {"field_count": 1, "max_candidate_end": 16, "missing_bounds_fields": 0, "name": "AnimGraph", "object_class": "Function", "owner": "0x75B0F0510", "source_category": "UFUNCTION"}, {"field_count": 1, "max_candidate_end": 16, "missing_bounds_fields": 0, "name": "AnimGraph", "object_class": "Function", "owner": "0x75B0F0810", "source_category": "UFUNCTION"}, {"field_count": 1, "max_candidate_end": 16, "missing_bounds_fields": 0, "name": "AnimGraph", "object_class": "Function", "owner": "0x75B0F1910", "source_category": "UFUNCTION"}, {"field_count": 6, "max_candidate_end": 296, "missing_bounds_fields": 0, "name": "BndEvt__BP_InteractableActor_Bomb_Sphere_K2Node_ComponentBoundEvent_1_ComponentBeginOverlapSignature__DelegateSignature", "object_class": "Function", "owner": "0x761A96B10", "source_category": "UFUNCTION"}, {"field_count": 4, "max_candidate_end": 128, "missing_bounds_fields": 0, "name": "CheckFXRing", "object_class": "Function", "owner": "0x75B11D410", "source_category": "UFUNCTION"}, {"field_count": 1, "max_candidate_end": 4, "missing_bounds_fields": 0, "name": "ExecuteUbergraph_ABP_ALI_Drowsy_Template", "object_class": "Function", "owner": "0x75B0F0110", "source_category": "UFUNCTION"}, {"field_count": 1, "max_candidate_end": 4, "missing_bounds_fields": 0, "name": "ExecuteUbergraph_ABP_ALI_SkCtrl_Munin", "object_class": "Function", "owner": "0x75B0F0910", "source_category": "UFUNCTION"}, {"field_count": 2, "max_candidate_end": 584, "missing_bounds_fields": 0, "name": "ExecuteUbergraph_ABP_ALI_SkillProcess_Custom", "object_class": "Function", "owner": "0x75AD8BB10", "source_category": "UFUNCTION"}, {"field_count": 34, "max_candidate_end": 740, "missing_bounds_fields": 0, "name": "ExecuteUbergraph_ABP_ALI_Sneak_Template", "object_class": "Function", "owner": "0x75B0F2410", "source_category": "UFUNCTION"}, {"field_count": 58, "max_candidate_end": 1408, "missing_bounds_fields": 0, "name": "ExecuteUbergraph_ABP_ALI_SpecialMoveBase", "object_class": "Function", "owner": "0x75AE1A710", "source_category": "UFUNCTION"}, {"field_count": 1, "max_candidate_end": 4, "missing_bounds_fields": 0, "name": "ExecuteUbergraph_ABP_Weapon_Common", "object_class": "Function", "owner": "0x75B0F0610", "source_category": "UFUNCTION"}, {"field_count": 14, "max_candidate_end": 100, "missing_bounds_fields": 0, "name": "ExecuteUbergraph_BP_InteractableActorWindTunnel_HorizontalwithVFX", "object_class": "Function", "owner": "0x75B11C010", "source_category": "UFUNCTION"}, {"field_count": 2, "max_candidate_end": 5, "missing_bounds_fields": 0, "name": "ExecuteUbergraph_UMG_GuideTips_2K", "object_class": "Function", "owner": "0x774E46710", "source_category": "UFUNCTION"}, {"field_count": 20, "max_candidate_end": 336, "missing_bounds_fields": 0, "name": "FindStartAndEnd", "object_class": "Function", "owner": "0x75B11C110", "source_category": "UFUNCTION"}, {"field_count": 2, "max_candidate_end": 32, "missing_bounds_fields": 0, "name": "Foot Placement", "object_class": "Function", "owner": "0x75B0F0A10", "source_category": "UFUNCTION"}, {"field_count": 24, "max_candidate_end": 242, "missing_bounds_fields": 0, "name": "GetEditorWindowName", "object_class": "Function", "owner": "0x76E905310", "source_category": "UFUNCTION"}, {"field_count": 2, "max_candidate_end": 32, "missing_bounds_fields": 0, "name": "Hand Asignment", "object_class": "Function", "owner": "0x75B0F0B10", "source_category": "UFUNCTION"}, {"field_count": 2, "max_candidate_end": 32, "missing_bounds_fields": 0, "name": "InnerHandHoldIK", "object_class": "Function", "owner": "0x75B0F0C10", "source_category": "UFUNCTION"}, {"field_count": 2, "max_candidate_end": 2, "missing_bounds_fields": 0, "name": "Is Start or Turn Start", "object_class": "Function", "owner": "0x75B0F2510", "source_category": "UFUNCTION"}, {"field_count": 2, "max_candidate_end": 32, "missing_bounds_fields": 0, "name": "LookAtProcess", "object_class": "Function", "owner": "0x75B0F0D10", "source_category": "UFUNCTION"}, {"field_count": 1, "max_candidate_end": 16, "missing_bounds_fields": 0, "name": "Movement Output", "object_class": "Function", "owner": "0x75B0F0210", "source_category": "UFUNCTION"}, {"field_count": 1, "max_candidate_end": 16, "missing_bounds_fields": 0, "name": "Movement Output", "object_class": "Function", "owner": "0x75B0F2610", "source_category": "UFUNCTION"}, {"field_count": 5, "max_candidate_end": 5, "missing_bounds_fields": 0, "name": "PostAction", "object_class": "Function", "owner": "0x776A04F10", "source_category": "UFUNCTION"}, {"field_count": 1, "max_candidate_end": 1, "missing_bounds_fields": 0, "name": "PreConstruct", "object_class": "Function", "owner": "0x7629A8310", "source_category": "UFUNCTION"}, {"field_count": 2, "max_candidate_end": 32, "missing_bounds_fields": 0, "name": "RawInPose", "object_class": "Function", "owner": "0x75B0F0410", "source_category": "UFUNCTION"}, {"field_count": 2, "max_candidate_end": 32, "missing_bounds_fields": 0, "name": "RawInPose", "object_class": "Function", "owner": "0x75B0F0710", "source_category": "UFUNCTION"}, {"field_count": 1, "max_candidate_end": 8, "missing_bounds_fields": 0, "name": "SequenceEvent__ENTRYPOINTUMG_Boss_HealthWidget_New", "object_class": "Function", "owner": "0x7634F8010", "source_category": "UFUNCTION"}, {"field_count": 1, "max_candidate_end": 8, "missing_bounds_fields": 0, "name": "SequenceEvent__ENTRYPOINTUMG_Boss_HealthWidget_New", "object_class": "Function", "owner": "0x7634F8110", "source_category": "UFUNCTION"}, {"field_count": 1, "max_candidate_end": 8, "missing_bounds_fields": 0, "name": "SequenceEvent__ENTRYPOINTUMG_Boss_HealthWidget_New", "object_class": "Function", "owner": "0x7634F8210", "source_category": "UFUNCTION"}, {"field_count": 1, "max_candidate_end": 8, "missing_bounds_fields": 0, "name": "SequenceEvent__ENTRYPOINTUMG_Boss_HealthWidget_New", "object_class": "Function", "owner": "0x7634F8310", "source_category": "UFUNCTION"}, {"field_count": 1, "max_candidate_end": 8, "missing_bounds_fields": 0, "name": "SequenceEvent__ENTRYPOINTUMG_Boss_HealthWidget_New", "object_class": "Function", "owner": "0x7634F8410", "source_category": "UFUNCTION"}, {"field_count": 1, "max_candidate_end": 8, "missing_bounds_fields": 0, "name": "SequenceEvent__ENTRYPOINTUMG_Boss_HealthWidget_New", "object_class": "Function", "owner": "0x7634FB110", "source_category": "UFUNCTION"}, {"field_count": 1, "max_candidate_end": 8, "missing_bounds_fields": 0, "name": "SequenceEvent__ENTRYPOINTUMG_Boss_HealthWidget_New", "object_class": "Function", "owner": "0x7634FBE10", "source_category": "UFUNCTION"}, {"field_count": 2, "max_candidate_end": 32, "missing_bounds_fields": 0, "name": "SkillProcessLayer", "object_class": "Function", "owner": "0x75ADFA010", "source_category": "UFUNCTION"}, {"field_count": 2, "max_candidate_end": 32, "missing_bounds_fields": 0, "name": "UpperBody Output", "object_class": "Function", "owner": "0x75B0F0310", "source_category": "UFUNCTION"}, {"field_count": 2, "max_candidate_end": 32, "missing_bounds_fields": 0, "name": "UpperBody Output", "object_class": "Function", "owner": "0x75B0F2710", "source_category": "UFUNCTION"}, {"field_count": 2, "max_candidate_end": 32, "missing_bounds_fields": 0, "name": "VehicleInteract", "object_class": "Function", "owner": "0x75B0F0E10", "source_category": "UFUNCTION"}]
+NO_SIZE_INTERPRETATION=CP37 populates properties_size_candidate only for UCLASS and USCRIPTSTRUCT rows. UFUNCTION owners need their distinct parameter-block extent; CP64 deliberately does not infer or import ParmsSize and does not start the UFunction roadmap item.
+
+PROPERTYCOLLECTOR_SYNTHETIC_OWNER_RECHECK
+CP56_REPORT_COMMIT=0c0f5efc5bac0045e2bde9a31c7960b69aed89a5
+CP56_REPORT_BYTES=17553
+CP56_REPORT_SHA256=e0076f0fa3cacf6785e39ff5301b918401c2ee582fce3a63af03c3a2de8df33f
+CP56_REPORT_GIT_BLOB=23bfae08d828a61f6df2e668bf6dc6627340a653
+PROPERTYCOLLECTOR_ROW={"address": "0x79136B9D0", "all_element_sizes_positive": true, "all_names_none": true, "all_offset_internal_zero": true, "field_class_counts": {"BoolProperty": 1, "EnumProperty": 2, "IntProperty": 1, "ObjectProperty": 2, "StrProperty": 1, "StructProperty": 23}, "field_count": 30, "max_candidate_field_end": 96, "name": "PropertyCollector", "next_chain": {"cycle": false, "head_count": 1, "terminates_null": true, "visited": 30}, "object_class": "ScriptStruct", "object_path": "/Script/UnLua/PropertyCollector", "properties_size_candidate": 1, "source_category": "USCRIPTSTRUCT", "super_struct_ref": null}
+PROPERTYCOLLECTOR_CHECKS={'identity': True, 'properties_size_one': True, 'field_count_30': True, 'class_histogram': True, 'all_names_none': True, 'all_offset_zero': True, 'max_end_96': True, 'chain': True}
+PROPERTYCOLLECTOR_INTERPRETATION=The exact empty USCRIPTSTRUCT/noexport synthetic-owner fingerprint remains the single PropertiesSize bound exception. CP56 matches an upstream UnLua implementation pattern, but the exact shipped plugin commit is unverified. These 30 fields are not treated as ordinary storage members.
+
+OFFSET_INTERNAL_CANDIDATE_INTERPRETATION
+KNOWN_SIZED_OWNER_BOUNDS=The candidate +0x44 plus ElementSize fits PropertiesSize for all 12,845 sized owners; source-category breakdown is reported above.
+SYNTHETIC_EXCEPTION=One PropertyCollector owner is excluded from ordinary storage bounds by the independently rechecked CP56 fingerprint.
+NO_SIZE_OWNER_BOUNDS=NOT_TESTED; 19880 owner groups are classified by source category and object class above. CP37's PropertiesSize field is not a valid extent for these rows.
+SEMANTIC_STATUS=SUPPORTED_BY_USTRUCT_BOUNDS_NOT_PROMOTED
+PROMOTION_BLOCKER=Captured +0x44 has not yet been independently reconciled against an authoritative target-build member offset and the separate UFunction parameter-block extent.
+
+INTERPRETATION_BOUNDARY
+The audit validates owner-context consistency and classifies non-applicable PropertiesSize groups; it does not infer another member name for any slot.
+A no-size UFUNCTION owner is not a size-bound failure. It requires a separate ParmsSize control, which is intentionally out of scope here.
+No CP37/CP38 data was modified. No core, live process, IDA database or game memory was accessed.
+FPropertyLayoutValidated=NO
+UFUNCTION_STAGE_STARTED=NO
+CP64_FAILURE_ROWS=0
+CP64_CONSISTENCY_STATUS=PASS
+CP64_STATUS=OFFSET_INTERNAL_OWNER_CONTEXT_AUDIT_COMPLETE
