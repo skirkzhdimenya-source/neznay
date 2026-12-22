@@ -4,7 +4,7 @@
 
 CP51 is the next bounded investigation inside roadmap item 2 — FField/FProperty. CP50 established that the available offline metadata does not contain canonical EnumProperty +0x70 slot values, while all 405 nested EnumProperty +0x70 values are file-backed but unresolved. CP51 reads the actual source qwords from the existing core and validates only their distinct non-null targets.
 
-**Status: PREPARED_NOT_RUN.** The script and runner are committed. No compile, self-test, core read or audit run by the user is claimed yet. `FPropertyLayoutValidated=NO`; UFunction/item 3 remains blocked.
+**Current status: COMPLETE — `CP51_STATUS=COMPLETE` (run `20261221_164510_14961`).** The report and matching terminal log are archived; the terminal records successful compile, self-tests, audit exit 0 and probe exit 0. `FPropertyLayoutValidated=NO`; UFunction/item 3 remains blocked.
 
 ## Exact scope
 
