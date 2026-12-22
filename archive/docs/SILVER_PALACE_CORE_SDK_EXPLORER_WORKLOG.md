@@ -6756,3 +6756,14 @@ The production CP59 parser is intentionally strict and was not wrong. The CP60 s
 Use the exact command in \`archive/docs/SILVER_PALACE_SDK_FPROPERTY_REFERENCEPARM_CONTEXT_CP60.md\` for the corrected runner. The corrected Mac-side compile and 23/23 test pass are not yet established; the actual CP37/CP38 audit remains NOT RUN.
 
 \`FPropertyLayoutValidated=NO\`; roadmap item 2 remains OPEN. UFunction/item 3 and IDA association remain blocked. No user databases, core files or game state were modified.
+
+
+### Independent verification of corrected CP60 self-test logic
+
+After preparing the corrected source/runner, an independent Python harness reproduced the CP60 helper/parser logic, the 45-entry synthetic header, all 23 self-test assertions, and the separate in-memory CP37/CP38 SQLite fixtures.
+
+- Result: 23/23 checks passed.
+- The positive header parsed 45 entries with 44 distinct nonzero one-hot bits. The negative header retained all 45 entries and reached the intended CPF_Parm value mismatch.
+- Separate database fixtures validated canonical owner resolution, nested parent and slot resolution, exact combination counts and owner grouping; four database-relationship failure scenarios were correctly rejected.
+- This is an independent harness of the CP60 self-test logic, **not** a claim that the exact pinned CP60 script or macOS runner has been executed after correction. The next user runner invocation must still pass its own py_compile and 23 self-tests before opening the real databases.
+
