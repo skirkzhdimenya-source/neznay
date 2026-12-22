@@ -1,6 +1,6 @@
 # Silver Palace FProperty ReferenceParm Owner / Parent Context Diagnostic — CP60
 
-Status: CORRECTED_PREPARED_NOT_RUN after the first user invocation stopped in self-tests before opening CP37/CP38. This is a bounded diagnostic under roadmap item 2 (FField/FProperty). The user's UE5.4/5.5 estimate is only the working reference; the shipped engine minor version remains unverified.
+Status: EXECUTED on 2026-12-22 (run tag 20261222_055708_67488). CP60 self-tests and the read-only CP37/CP38 audit passed; 141 CPF_ReferenceParm companion-flag anomalies are classified below. Roadmap item 2 remains open. The user's UE5.4/5.5 estimate is only the working reference; the shipped engine minor version remains unverified.
 
 ## Purpose
 
@@ -99,3 +99,41 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/2d109f
 ```
 
 Corrected revision prepared, not yet run on the user's Mac. Do not rerun CP59. Review the CP60 report to determine whether ReferenceParm rows are UFunction-owned, ordinary property-owned, nested-container children, or a mixture before deciding on any semantic interpretation.
+
+
+## Actual CP60 user execution — run tag 20261222_055708_67488 (2026-12-22)
+
+The corrected runner was executed on the user's Mac. This supersedes the earlier "corrected but not run" status above.
+
+### Execution and input verification
+
+- Runner exit: 0. Both Python modules passed `py_compile` (2/2).
+- Exact CP60 self-test: PASS, 23/23; four negative cases passed.
+- CP60 audit exit: 0; consistency status PASS.
+- CP37 SHA-256 matched the pinned value: `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`.
+- CP38 SHA-256 matched the pinned value: `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`.
+- Exact `CPF_ReferenceParm` population: 4,828, matching CP59. All 4,828 are canonical CP37 rows; none are CP38 nested rows.
+- The full report contains 659,348 bytes; SHA-256 `29c27d03b107709bae4007ddaa309be839bc78794afe49095b3c0e0b6804d10d`; Git blob `ae2ad69334ba86314718d45931a5b333063afdcb`.
+- Runner archived and read back the report, terminal log and finalization receipt. The final tree had 544 entries, was not truncated, root was exactly `archive/` + `j.txt`, and `j.txt` remained blob `14e89f27bdb478bc3e0357b42366823d5b2cc785`.
+
+### Exact result
+
+Flag combinations across the 4,828 ReferenceParm rows:
+
+- `Parm=0, OutParm=0, ReturnParm=0`: 119.
+- `Parm=1, OutParm=0, ReturnParm=0`: 22.
+- `Parm=1, OutParm=1, ReturnParm=0`: 4,556.
+- `Parm=1, OutParm=1, ReturnParm=1`: 131.
+
+Therefore 4,687 satisfy the pinned header's companion-flag expectation; 141 violate it (119 missing both Parm and OutParm; 22 missing OutParm only). No anomalous row sets ReturnParm.
+
+### Owner / field classification of all 141 anomalies
+
+- All 141 are canonical FProperties owned by a `UFUNCTION` / `Function` object. The 141 rows span 84 distinct owner Function addresses / anomaly owner-context groups. Every row has full owner identity; none requires a nested-parent or slot context.
+- The 119 rows missing both Parm and OutParm are all `ArrayProperty`. Their names fall into compiler-generated naming patterns: 52 `K2Node_MakeArray_Array`, 63 `CallFunc_*` outputs/temporaries, and 4 `Temp_object_Variable`. They span 62 distinct owner Functions. Treat "generated locals/temporaries" as a strong naming-based interpretation, not a proven code-generation cause.
+- The 22 rows with Parm but no OutParm span 22 distinct owner Functions. They comprise 14 `StructProperty`, 6 `ArrayProperty` and 2 `TextProperty`. Every one also carries `CPF_ConstParm=0x2`; `CPF_Parm=0x80` is set and `CPF_OutParm=0x100` is absent. These are const-qualified reference parameters by the recorded flags, but they still fail the pinned comment's explicit companion-flag expectation.
+- The pinned `ObjectMacros.h` comment for `CPF_ReferenceParm=0x08000000` says `CPF_OutParam and CPF_Param should also be set`. The two anomaly populations should remain separate: generated-looking non-Parm ArrayProperties versus ConstParm+Parm function parameters without OutParm. Neither population is suppressed or relabeled.
+
+### Interpretation boundary / next gate
+
+This establishes the exact anomaly count and owner context; it does not prove why the shipped build contains these flag combinations, nor prove the public header is byte-identical to the game's fork. Do not change flags or infer a parser defect from owner names alone. Keep `FPropertyLayoutValidated=NO`, roadmap item 2 OPEN, and UFunction/item 3 plus IDA association blocked. The next step is a bounded explanation of how the two anomaly populations receive these raw flags, still using the existing saved metadata/core evidence only and without live-process, IDA or game writes.
