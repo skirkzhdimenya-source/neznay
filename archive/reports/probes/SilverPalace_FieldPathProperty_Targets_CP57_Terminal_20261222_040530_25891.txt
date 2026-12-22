@@ -1,0 +1,80 @@
+CP57_TAG=20261222_040530_25891
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=TARGETED_READ_ONLY_EXISTING_CORE
+NO_NEW_CORE_CAPTURE=YES
+LIVE_PROCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITE=NO
+GITHUB_AUTH_COMMAND=gh auth status
+GITHUB_AUTH_EXIT=0
+github.com
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+PREFLIGHT_ROOT_ENTRIES=['archive', 'j.txt']
+PREFLIGHT_J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+PREFLIGHT_TREE_ENTRIES=507
+PREFLIGHT_TREE_TRUNCATED=false
+PREFLIGHT_REPOSITORY_INVARIANTS=PASS
+DOWNLOAD_CP57_SOURCE_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/cafea866d3bc39cef795ec4a24ea9811cb425faf/archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261222_040530_25891_4_y0yo7b/source/fieldpath_property_target_materialization_cp57.py
+DOWNLOAD_CP57_SOURCE_EXIT=0
+CP57_SOURCE_COMMIT=cafea866d3bc39cef795ec4a24ea9811cb425faf
+CP57_SOURCE_GIT_BLOB=9c5f639dfd55e699c09b6df683a88e61705a8e4a
+CP57_SOURCE_DOWNLOAD=VERIFIED
+DOWNLOAD_DEPENDENCY_1_core_address_space_probe.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/042a1095a7868a31bf49ca9e11f3f27646203dfc/archive/source/tools/core_sdk_explorer/core_address_space_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261222_040530_25891_4_y0yo7b/source/core_address_space_probe.py
+DOWNLOAD_DEPENDENCY_1_core_address_space_probe.py_EXIT=0
+DEPENDENCY_1_core_address_space_probe.py_GIT_BLOB=f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147
+DEPENDENCY_1_core_address_space_probe.py_DOWNLOAD=VERIFIED
+DOWNLOAD_DEPENDENCY_2_guobjectarray_discovery_probe.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/042a1095a7868a31bf49ca9e11f3f27646203dfc/archive/source/tools/core_sdk_explorer/guobjectarray_discovery_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261222_040530_25891_4_y0yo7b/source/guobjectarray_discovery_probe.py
+DOWNLOAD_DEPENDENCY_2_guobjectarray_discovery_probe.py_EXIT=0
+DEPENDENCY_2_guobjectarray_discovery_probe.py_GIT_BLOB=4bb17b8beb7ac35745a1a78aff1e6d4628077838
+DEPENDENCY_2_guobjectarray_discovery_probe.py_DOWNLOAD=VERIFIED
+DOWNLOAD_DEPENDENCY_3_uobject_reflection_relationship_validation_probe.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/042a1095a7868a31bf49ca9e11f3f27646203dfc/archive/source/tools/core_sdk_explorer/uobject_reflection_relationship_validation_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261222_040530_25891_4_y0yo7b/source/uobject_reflection_relationship_validation_probe.py
+DOWNLOAD_DEPENDENCY_3_uobject_reflection_relationship_validation_probe.py_EXIT=0
+DEPENDENCY_3_uobject_reflection_relationship_validation_probe.py_GIT_BLOB=8aa08cdcd167ac89b8ffc23cc0d5203cf2a1db9f
+DEPENDENCY_3_uobject_reflection_relationship_validation_probe.py_DOWNLOAD=VERIFIED
+DOWNLOAD_DEPENDENCY_4_ustruct_childproperties_validation_probe.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/042a1095a7868a31bf49ca9e11f3f27646203dfc/archive/source/tools/core_sdk_explorer/ustruct_childproperties_validation_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261222_040530_25891_4_y0yo7b/source/ustruct_childproperties_validation_probe.py
+DOWNLOAD_DEPENDENCY_4_ustruct_childproperties_validation_probe.py_EXIT=0
+DEPENDENCY_4_ustruct_childproperties_validation_probe.py_GIT_BLOB=2baaf1dc62175827f23c89dff91f288f6d42b409
+DEPENDENCY_4_ustruct_childproperties_validation_probe.py_DOWNLOAD=VERIFIED
+DOWNLOAD_DEPENDENCY_5_ffield_full_chain_validation_probe.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/042a1095a7868a31bf49ca9e11f3f27646203dfc/archive/source/tools/core_sdk_explorer/ffield_full_chain_validation_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261222_040530_25891_4_y0yo7b/source/ffield_full_chain_validation_probe.py
+DOWNLOAD_DEPENDENCY_5_ffield_full_chain_validation_probe.py_EXIT=0
+DEPENDENCY_5_ffield_full_chain_validation_probe.py_GIT_BLOB=a7d8212da067a503290b2f38f96cb7b2656da1ae
+DEPENDENCY_5_ffield_full_chain_validation_probe.py_DOWNLOAD=VERIFIED
+PY_COMPILE_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 -m py_compile /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261222_040530_25891_4_y0yo7b/source/fieldpath_property_target_materialization_cp57.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261222_040530_25891_4_y0yo7b/source/core_address_space_probe.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261222_040530_25891_4_y0yo7b/source/guobjectarray_discovery_probe.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261222_040530_25891_4_y0yo7b/source/uobject_reflection_relationship_validation_probe.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261222_040530_25891_4_y0yo7b/source/ustruct_childproperties_validation_probe.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261222_040530_25891_4_y0yo7b/source/ffield_full_chain_validation_probe.py
+PY_COMPILE_EXIT=0
+PY_COMPILE_FILES=6
+PY_COMPILE=PASS
+CP57_SELF_TEST_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261222_040530_25891_4_y0yo7b/source/fieldpath_property_target_materialization_cp57.py self-test
+CP57_SELF_TEST_EXIT=0
+CP57_SELF_TEST=PASS
+CP57_SELF_TEST_CASES=8
+CP57_SELF_TEST_STATUS=PASS
+CP57_AUDIT_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261222_040530_25891_4_y0yo7b/source/fieldpath_property_target_materialization_cp57.py audit --report /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FieldPathProperty_Targets_CP57_20261222_040530_25891.txt --tag 20261222_040530_25891
+CP57_AUDIT_EXIT=1
+CP57_ERROR=RuntimeError: Expected exactly one candidate pointer at +0x70; got 0
+Traceback (most recent call last):
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261222_040530_25891_4_y0yo7b/source/fieldpath_property_target_materialization_cp57.py", line 503, in main
+    return run_audit(args)
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261222_040530_25891_4_y0yo7b/source/fieldpath_property_target_materialization_cp57.py", line 274, in run_audit
+    source_rows, targets = load_source_rows(db)
+                           ~~~~~~~~~~~~~~~~^^^^
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261222_040530_25891_4_y0yo7b/source/fieldpath_property_target_materialization_cp57.py", line 162, in load_source_rows
+    slot = candidate_slot(metadata, POINTER_OFFSET)
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261222_040530_25891_4_y0yo7b/source/fieldpath_property_target_materialization_cp57.py", line 142, in candidate_slot
+    require(len(matches) == 1,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^
+            f"Expected exactly one candidate pointer at +0x{offset:X}; got {len(matches)}")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp51_20261222_040530_25891_4_y0yo7b/source/fieldpath_property_target_materialization_cp57.py", line 45, in require
+    raise RuntimeError(message)
+RuntimeError: Expected exactly one candidate pointer at +0x70; got 0
+PROBE_EXIT_STATUS=1
+REPORT_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FieldPathProperty_Targets_CP57_20261222_040530_25891.txt
+REPORT_BYTES=340
+REPORT_SHA256=45039276b8606fa5ca3683bc913dfd7293db56bff73d728fe06f7fcab69d52e3
+REPORT_GIT_BLOB=78fff2ffd447ed62aef719e7753d5abca458aca8
+REPORT_EXISTS=YES
+PROBE_RESULT=FAILED_OR_INCOMPLETE; report preserved for review
