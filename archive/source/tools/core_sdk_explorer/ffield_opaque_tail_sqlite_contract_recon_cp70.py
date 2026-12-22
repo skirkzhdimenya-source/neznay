@@ -677,7 +677,7 @@ def cp38_metadata_report(lines, db, canonical_addresses):
         pointer_list_types[(cls, value_type(slots))] += 1
         if isinstance(slots, list):
             all_offsets = [item.get("offset") for item in slots if isinstance(item, dict)]
-            for duplicate in {value for value in all_offsets if all_offsets.count(duplicate) > 1}:
+            for duplicate in {value for value in all_offsets if all_offsets.count(value) > 1}:
                 pointer_duplicate_offsets[(cls, str(duplicate))] += 1
                 if len(pointer_duplicate_examples[(cls, str(duplicate))]) < MAX_EXAMPLES:
                     pointer_duplicate_examples[(cls, str(duplicate))].append(row["address"])
@@ -755,7 +755,7 @@ def cp38_metadata_report(lines, db, canonical_addresses):
                     "uobject": target,
                 })
             if cls in RESIDUAL_CLASSES and offset in RESIDUAL_CLASSES[cls]:
-                state_key = (cls, offset, str(item.get("status")), value_type(target))
+                state_key = (cls, offset, str(slot_status), value_type(target))
                 if len(pointer_slot_examples[state_key]) < MAX_EXAMPLES:
                     pointer_slot_examples[state_key].append({
                         "field_address": row["address"],
