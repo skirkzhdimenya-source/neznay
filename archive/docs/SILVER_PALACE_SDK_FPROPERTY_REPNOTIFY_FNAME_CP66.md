@@ -1,6 +1,6 @@
 # Silver Palace FProperty +0x68 RepNotify FName audit — CP66
 
-Status: **RETRY_PREPARED_NOT_RUN**. The first runner execution passed its downloads, source blob checks, py_compile and original self-tests, then stopped before row auditing because CP66 queried a nonexistent CP37 sdk_type column. The schema query is corrected and all four input-table schemas are now checked before the full-population audit. No payload result is claimed. of the common FProperty +0x68 candidate against the pinned Unreal source contract, saved canonical/nested FField metadata, CPF_RepNotify, and the already-exported UFunction name/Outer identities. No result is claimed until the user-run immutable runner completes.
+Status: **RETRY_PREPARED_FFIELD_FNAME_OFFSET_FIXED_NOT_RUN**. Two user runs have exposed and corrected CP66 implementation defects (first a nonexistent CP37 column; second an incorrect FField Name offset). The current source now compares FName at +0x20 and explicitly treats +0x10 as Owner. The corrected source and runner are committed, but the offset fix has not yet been executed on the user's Mac. No +0x68 payload result is claimed.
 
 ## Why this field is the next target
 
@@ -46,7 +46,7 @@ Both databases are opened with SQLite URI `mode=ro`, `PRAGMA query_only=ON`, and
 ## CP66 checks
 
 1. **Complete population:** process every CP37 canonical FField (132,274) and CP38 nested FField (10,784), for 143,058 total records.
-2. **Saved name/header integrity:** compare each saved CP37 `name_entry_id/name_number_raw` or CP38 `field_name_id/field_name_number` pair against the raw FField header bytes at +0x10. The full row set must match before the +0x68 interpretation is assessed.
+2. **Saved name/header integrity:** compare each saved CP37 `name_entry_id/name_number_raw` or CP38 `field_name_id/field_name_number` pair against the raw FField header bytes at **+0x20**. In the established FField header, **+0x10 is Owner (tagged pointer), not FName**; +0x18 is Next and +0x28 is raw flags. The full row set must match before the +0x68 interpretation is assessed.
 3. **Raw candidate:** read the +0x68 qword from the preserved +0x30..+0x8F extension bytes. For canonical records, also compare it with the saved `candidate_pointer_values["+0x68"]` value when that candidate exists. Do not dereference this qword as a pointer.
 4. **Flag correlation:** independently decode the raw +0x38 EPropertyFlags word and classify whether CPF_RepNotify is set. Compare the flag population with zero/nonzero +0x68 values; retain every mismatch rather than suppressing it. CPF_Net is measured separately, not required as an invariant.
 5. **FName identity:** split the candidate qword into two raw little-endian uint32 words. The first is compared with saved UFunction UObject FName identities; the second remains explicitly raw and is not named Number or DisplayIndex.
@@ -67,14 +67,14 @@ Both databases are opened with SQLite URI `mode=ro`, `PRAGMA query_only=ON`, and
 
 Source: `archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66.py`
 
-- Commit: `2ef7c0ba1ea84d9213602357e98f24eab3432412`
-- Git blob: `7355e9282dd9c8712bee5acf0ace48938eab3a77`
+- Commit: `362254ae82f7a39643716c94ade5f278e4356fdb`
+- Git blob: `2d834bc2a4edab15c6100b0ee99dd611ca6a2839`
 - The source includes the complete CP37/CP38 read-only audit and 20 synthetic self-tests (3 negative cases), including expected-column checks for all four SQLite tables.
 
 Runner: `archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66_runner.py`
 
-- Commit: `c3eb8b7f039a8e0df87f429115cc8aa79a0c49fc`
-- Git blob: `2ca9d7ff336a42dd65c51da514f1913949b6729c`
+- Commit: `774d567cdbe2208feae84e1e06a4c475362dddc7`
+- Git blob: `53c38d71932494f9186d8a702ebd12a0d35ce0e7`
 - Pins the source commit/blob and all seven upstream source blobs. It requires `py_compile` and all 20 self-tests to pass before opening CP37/CP38.
 - Automatically archives the full report, complete terminal log and finalization receipt under `archive/reports/probes/`; verifies Git blob and byte-identical readback; checks root layout, unchanged `j.txt`, and non-truncated recursive tree.
 - The assistant environment has not executed the user's local CP37/CP38 audit. Do not treat preparation as a PASS.
@@ -82,7 +82,21 @@ Runner: `archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_
 ## Exact macOS Terminal command
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/c3eb8b7f039a8e0df87f429115cc8aa79a0c49fc/archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66_runner.py -o /tmp/sp_cp66_runner.py && python3 /tmp/sp_cp66_runner.py
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/774d567cdbe2208feae84e1e06a4c475362dddc7/archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66_runner.py -o /tmp/sp_cp66_runner.py && python3 /tmp/sp_cp66_runner.py
 ```
 
-**RETRY_PREPARED_NOT_RUN.** The first user run tag `20261222_080705_14224` passed all seven upstream blob checks, CP66 source blob verification, `py_compile`, and the then-current 15 self-tests. The audit then failed immediately at its first `sdk_type` SELECT with `sqlite3.OperationalError: no such column: canonical_type_ref`. This was a CP66 SQL defect: the actual CP37 schema has `super_struct_ref` and no `canonical_type_ref`. No FField rows were processed and no conclusion about +0x68 was produced. The user's complete terminal transcript was preserved as `archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_Chat_Receipt_20261222_080705_14224.txt`. The runner also archived its short diagnostic report, complete terminal log, and finalization receipt; their blobs are `d27fb6d77cc0711966a78a5bbb25450f9d9395ed`, `2a7ef5935c2f576aa3626e00c4b7ea85ed68e5e1`, and `0c28263f0b5d0451910114cfd27e622e9794426a` respectively. The corrected source removes the nonexistent column, uses the verified CP37 schema, checks all four SQLite table schemas before audit, and expands self-tests from 15 to 20 (3 negative cases). The runner is repinned to the corrected source and requires all 20 tests. Re-run using the new immutable runner command above. After the retry, review the entire report, not only summary counters. The first run's user transcript, guide/worklog update and Issue #1 correction have already been preserved; apply the same archival workflow to the retry. Keep the Stage-2 gate unchanged until evidence has been assessed.
+**Current status: RETRY_PREPARED_FFIELD_FNAME_OFFSET_FIXED_NOT_RUN.** The first user run tag `20261222_080705_14224` passed all seven upstream blob checks, source blob verification, py_compile and its then-current 15 self-tests, but stopped before row processing because CP66 queried nonexistent `canonical_type_ref`. The actual CP37 schema has `super_struct_ref`; no +0x68 evidence was produced. Its full user transcript, diagnostic report, terminal log and finalization receipt are archived as documented above.
+
+The second user run tag `20261222_082321_20111` passed GitHub authentication and repository preflight, exact CP66 source/upstream blob checks, `py_compile`, and all 20 self-tests. The audit again exited 1 at its first canonical FField, address `0x75A040010`: CP66 reported raw pair `(3435095057, 7)` versus saved pair `(7631020, 0)`. This was a CP66 offset bug, not an observed RepNotify mismatch. The validator read the FField header at +0x10, but established FField layout places Owner at +0x10 and FName at +0x20. CP15's `read_field()` reads Owner from +0x10, Next from +0x18, FName words from +0x20, and flags from +0x28; CP58 independently reuses that reader to validate saved canonical/nested field identities. CP32's export stores its saved CP37 name words from the same CP15 field object. Thus the raw pair in this failure is the two halves of Owner, not FName. No FField population was processed and no +0x68 analysis result was produced.
+
+The corrected source now defines `FFIELD_OWNER_OFFSET=0x10` and `FFIELD_NAME_OFFSET=0x20`, validates the saved pairs at +0x20, reports both offsets explicitly, and extends the existing FName-header self-test to distinguish the Owner and FName slots. The test count remains 20 (3 negative cases), but this newly corrected source has **not yet been run on the user's Mac**.
+
+Second-run evidence archived by its runner:
+- Diagnostic report: `archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_20261222_082321_20111.txt`, blob `75e907f910a0e98e1cc90ad2e46f45d36e3be26b`.
+- Complete terminal log: `archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_Terminal_20261222_082321_20111.txt`, blob `b889d1c46baaef2023a5205b42fec8950a3a8567`.
+- Finalization receipt: `archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_Finalization_20261222_082321_20111.txt`, blob `1db54f3cc541bd152370aaf0b2de076e28a2131f`.
+- Full user transcript Chat Receipt: `archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_Chat_Receipt_20261222_082321_20111.txt`, blob `f04b3ebcbf42926810cb8fb34959b14aeb74462a`.
+
+Corrected source commit/blob: `362254ae82f7a39643716c94ade5f278e4356fdb` / `2d834bc2a4edab15c6100b0ee99dd611ca6a2839`. Corrected canonical-path runner commit/blob: `774d567cdbe2208feae84e1e06a4c475362dddc7` / `53c38d71932494f9186d8a702ebd12a0d35ce0e7`. The runner pins this source and all seven upstream files, and still requires py_compile plus all 20 self-tests before opening CP37/CP38.
+
+Run the exact immutable command above. After that run, review the complete report and row-level anomalies, not just summary counters. Keep `REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED`, `FPropertyLayoutValidated=NO`, Stage-2 item 2 OPEN; no UFunction/item-3, FunctionFlags/ParmsSize or IDA work.
