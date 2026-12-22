@@ -1,0 +1,7 @@
+SILVER PALACE CP67 FAILURE FINALIZATION RECEIPT
+CP67_TAG=20261222_084946_29634
+PROBE_EXIT_STATUS=1
+REASON=RuntimeError: REPORT_READBACK failed
+FINAL_STATE={"j_txt_blob": "14e89f27bdb478bc3e0357b42366823d5b2cc785", "root_entries": ["archive", "j.txt"], "tree_entries": 604, "tree_truncated": false}
+ARCHIVED_FILE={"blob": "3f0a4d5f86df5f4eca648b2840d4a1787ef0a088", "bytes": 425, "commit": "ALREADY_PRESENT", "path": "archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_20261222_084946_29634.txt", "readback": "VERIFIED", "sha256": "0109904a6e00e0821c9517d817b28aa517ce79b58ce37f34a351d509cab22c92"}
+ARCHIVED_FILE={"blob": "4e067107fa55c8684e6d5be305263c16556063d7", "bytes": 4620, "commit": "d8bf1ab065cb2ed7f5605ba153a4fec74427f00c", "path": "archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_Terminal_20261222_084946_29634.txt", "readback": "VERIFIED", "sha256": "9f1770a6b39315960530bc7986a663583e4fb89398c52a60a2bb069411104025"}
