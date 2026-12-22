@@ -7900,3 +7900,30 @@ python3 /tmp/sp_cp70_runner.py
 The runner validates the repository root is exactly `archive/` + `j.txt`, keeps `j.txt` unchanged, and requires a complete non-truncated recursive tree. The final status fields must be reviewed separately: `PROBE_EXIT_STATUS`, `GITHUB_ARCHIVE_STATUS`, `REPORT_READBACK`, `TERMINAL_READBACK`, `J_TXT_UNCHANGED`, `ROOT_LAYOUT_VALID`, and `TREE_TRUNCATED`.
 
 CP70 identity results alone do not close FProperty layout. Keep `FPropertyLayoutValidated=NO`, Stage 2 OPEN, Stage 3/UFunction blocked and CP69 deferred. No IDA work is authorized.
+
+
+## CP70 first real invocation and timeout correction — 2026-12-22
+
+The user ran the original CP70 runner with tag `20261222_120434_2427`. The user-provided terminal transcript was archived at `archive/reports/probes/SilverPalace_FProperty_Opaque_Tail_CP70_Chat_Transcript_20261222_120434_2427.md`; diagnostic report, terminal log and finalization receipt were also committed by the runner under `archive/reports/probes/`.
+
+What passed in that run:
+- GitHub authentication and repository preflight (root exactly `archive/` + `j.txt`, unchanged `j.txt` blob, recursive tree not truncated).
+- Immutable CP70 source blob verification and Python compilation.
+- CP70 self-test / CLI / SQLite fixtures: 26 tests PASS (8 negative, 4 ambiguity).
+- Fake-`gh` archive simulation: 13 cases PASS.
+- Automatic archival of the diagnostic report, terminal log and receipt: byte readback verified; GitHub archive status SUCCESS.
+
+What did not happen:
+- The real CP37/CP38 audit subprocess exceeded a hardcoded 30-second limit in the original runner and raised `TimeoutExpired`.
+- The original runner left `PROBE_EXIT_STATUS=NOT_RUN`; this marker was misleading because the audit had been started and killed by the timeout. No real-data identity result was produced.
+- The diagnostic report explicitly says `DATABASE_WRITES=NO`, `CORE_READS=0`, `IDA_ACCESS=NO`. No core scan, new dump, live process, IDA or game-memory operation occurred.
+
+Runner-only correction (audit source unchanged):
+- Helper/network commands keep their 30-second timeout.
+- The real SQLite audit receives a 900-second timeout.
+- Timeout handling now preserves captured stdout, logs an explicit timeout marker and reports exit code 124; it no longer leaves the status as NOT_RUN.
+- Locally mirrored runner regression: Python compile PASS; a deliberate 0.2-second child timeout returned 124 and preserved partial stdout; fake-`gh` suite re-run PASS, 13/13.
+- Corrected runner commit: `ccc2d7b1aaf4aaa7699d8b0bbd08e42d5f353828`; blob `4bb0cb66a5057f5b4f25d20cae2f2554eecb901b`.
+- CP70 analyzer source remains unchanged at commit `a185b0ee91c3f165006cfd4a1f6a81e16f1348f1`, blob `0882ec1c1d7219b97dce588313f11aafda0941c1`.
+
+The real-data CP70 audit remains PENDING. Reuse the same local CP37/CP38 databases in mode=ro; do not rebuild or re-export them. No findings from the timed-out run may be interpreted as positive or negative identity matches. Keep `FPropertyLayoutValidated=NO`, Stage 2 OPEN, Stage 3/UFunction blocked and CP69 deferred.
