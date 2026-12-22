@@ -1,0 +1,149 @@
+SILVER PALACE CP66 — USER-PASTED TERMINAL RECEIPT
+Run tag: 20261222_080705_14224
+Source: verbatim user-pasted terminal transcript, with local absolute home paths shortened to ~/ and masked GitHub token preserved as masked. The runner's own terminal log is a separate artifact.
+
+Last login: Tue Dec 22 08:40:18 on ttys000
+
+denisrazuvaev@MacBook-Pro ~ % curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/71b0c613a32d5a2d522e8cf0d0cbd45ed7e551d7/archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66_runner.py -o /tmp/sp_cp66_runner.py && python3 /tmp/sp_cp66_runner.py
+
+CP66_TAG=20261222_080705_14224
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=READ_ONLY_CP37_CP38_SQLITE_ONLY
+NO_NEW_CORE_CAPTURE=YES
+CORE_READS=0
+LIVE_PROCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITE=NO
+CP37_DB_LOCAL=~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite
+CP38_DB_LOCAL=~/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite
+GITHUB_AUTH_EXIT=0
+github.com
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+PREFLIGHT_ROOT_ENTRIES=['archive', 'j.txt']
+PREFLIGHT_J_TXT_BLOB=14e89f27bdb478bc3e0357b42366823d5b2cc785
+PREFLIGHT_TREE_ENTRIES=587
+PREFLIGHT_TREE_TRUNCATED=false
+PREFLIGHT_REPOSITORY_INVARIANTS=PASS
+DOWNLOAD_CP66_SOURCE_EXIT=0
+CP66_SOURCE_COMMIT=b7e207aa3023fd7709018729deb447b3a961905b
+CP66_SOURCE_GIT_BLOB=6d0a813faf6ae93255f2d19283fa31c3698ebd30
+CP66_SOURCE_DOWNLOAD=VERIFIED
+DOWNLOAD_UnrealType_h_EXIT=0
+UnrealType_h_UPSTREAM_COMMIT=57158df66100894d30bfab1ef1050c8ca62b4707
+UnrealType_h_UPSTREAM_PATH=Engine/Source/Runtime/CoreUObject/Public/UObject/UnrealType.h
+UnrealType_h_UPSTREAM_GIT_BLOB=6390b9fba64668ba1123cc6667759b5e9a5ed885
+UnrealType_h_DOWNLOAD=VERIFIED
+DOWNLOAD_NameTypes_h_EXIT=0
+NameTypes_h_UPSTREAM_COMMIT=57158df66100894d30bfab1ef1050c8ca62b4707
+NameTypes_h_UPSTREAM_PATH=Engine/Source/Runtime/Core/Public/UObject/NameTypes.h
+NameTypes_h_UPSTREAM_GIT_BLOB=5d87c755ad6e036c37207175c564bc8f5bacd6c9
+NameTypes_h_DOWNLOAD=VERIFIED
+DOWNLOAD_ObjectMacros_h_EXIT=0
+ObjectMacros_h_UPSTREAM_COMMIT=57158df66100894d30bfab1ef1050c8ca62b4707
+ObjectMacros_h_UPSTREAM_PATH=Engine/Source/Runtime/CoreUObject/Public/UObject/ObjectMacros.h
+ObjectMacros_h_UPSTREAM_GIT_BLOB=4356a27f915d034143c55e2be691a0823c7ffdb5
+ObjectMacros_h_DOWNLOAD=VERIFIED
+DOWNLOAD_UhtProperty_cs_EXIT=0
+UhtProperty_cs_UPSTREAM_COMMIT=57158df66100894d30bfab1ef1050c8ca62b4707
+UhtProperty_cs_UPSTREAM_PATH=Engine/Source/Programs/Shared/EpicGames.UHT/Types/UhtProperty.cs
+UhtProperty_cs_UPSTREAM_GIT_BLOB=222bac7ca0fb06b849a3ffe5d0ff1fcd32e80f84
+UhtProperty_cs_DOWNLOAD=VERIFIED
+DOWNLOAD_Property_cpp_EXIT=0
+Property_cpp_UPSTREAM_COMMIT=57158df66100894d30bfab1ef1050c8ca62b4707
+Property_cpp_UPSTREAM_PATH=Engine/Source/Runtime/CoreUObject/Private/UObject/Property.cpp
+Property_cpp_UPSTREAM_GIT_BLOB=309d43fd659a98057f424c7045c8e6ed9879a910
+Property_cpp_DOWNLOAD=VERIFIED
+DOWNLOAD_DataReplication_cpp_EXIT=0
+DataReplication_cpp_UPSTREAM_COMMIT=57158df66100894d30bfab1ef1050c8ca62b4707
+DataReplication_cpp_UPSTREAM_PATH=Engine/Source/Runtime/Engine/Private/DataReplication.cpp
+DataReplication_cpp_UPSTREAM_GIT_BLOB=346305269f69fd67463965796120ced62feaa0c7
+DataReplication_cpp_DOWNLOAD=VERIFIED
+DOWNLOAD_RepLayout_cpp_EXIT=0
+RepLayout_cpp_UPSTREAM_COMMIT=57158df66100894d30bfab1ef1050c8ca62b4707
+RepLayout_cpp_UPSTREAM_PATH=Engine/Source/Runtime/Engine/Private/RepLayout.cpp
+RepLayout_cpp_UPSTREAM_GIT_BLOB=04340381f6c4a13c3739e8ac4ecf9d6aa750916f
+RepLayout_cpp_DOWNLOAD=VERIFIED
+PY_COMPILE_EXIT=0
+PY_COMPILE=PASS
+CP66_SELF_TEST_EXIT=0
+CP66_SELF_TEST=PASS
+CP66_SELF_TEST_CASES=15
+CP66_SELF_TEST_NEGATIVE_CASES=2
+CP66_AUDIT_EXIT=1
+CP66_AUDIT_ERROR=OperationalError: no such column: canonical_type_ref
+Traceback (most recent call last):
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp66_20261222_080705_14224_07wlg_2h/fproperty_repnotify_fname_audit_cp66.py", line 820, in main
+    return run_audit(args)
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp66_20261222_080705_14224_07wlg_2h/fproperty_repnotify_fname_audit_cp66.py", line 763, in run_audit
+    report, result = audit_database(db37, db38, upstream_info)
+                     ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp66_20261222_080705_14224_07wlg_2h/fproperty_repnotify_fname_audit_cp66.py", line 311, in audit_database
+    type_rows = db37.execute(
+                ~~~~~~~~~~~~^
+        "SELECT address,name,object_class,source_category,canonical_type_ref,super_struct_ref,source_metadata_json "
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "FROM sdk_type ORDER BY address"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).fetchall()
+sqlite3.OperationalError: no such column: canonical_type_ref
+PROBE_EXIT_STATUS=1
+REPORT_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FProperty_RepNotify_FName_CP66_20261222_080705_14224.txt
+REPORT_BYTES=352
+REPORT_SHA256=4e0a06bb65cef31ff44bda30bcd5f38582cc5c33e744f2fedd6650bfbbe4a43d
+REPORT_GIT_BLOB=d27fb6d77cc0711966a78a5bbb25450f9d9395ed
+REPORT_EXISTS=YES
+PRE_ARCHIVE_ROOT_ENTRIES=['archive', 'j.txt']
+PRE_ARCHIVE_J_TXT_BLOB=14e89f27bdb478bc3e0357b42366823d5b2cc785
+PRE_ARCHIVE_TREE_ENTRIES=587
+PRE_ARCHIVE_TREE_TRUNCATED=false
+PRE_ARCHIVE_REPOSITORY_INVARIANTS=PASS
+REPORT_EXISTENCE_CHECK_EXIT=1
+REPORT_EXISTENCE_CHECK_ERROR=gh: Not Found (HTTP 404)
+REPORT_ARCHIVED_PATH=archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_20261222_080705_14224.txt
+REPORT_COMMIT=c07f7cdb006012095fcac9784f42967c77048aa7
+REPORT_GIT_BLOB=d27fb6d77cc0711966a78a5bbb25450f9d9395ed
+REPORT_BYTES=352
+REPORT_SHA256=4e0a06bb65cef31ff44bda30bcd5f38582cc5c33e744f2fedd6650bfbbe4a43d
+REPORT_READBACK=VERIFIED
+TERMINAL_LOG_EXISTENCE_CHECK_EXIT=1
+TERMINAL_LOG_EXISTENCE_CHECK_ERROR=gh: Not Found (HTTP 404)
+TERMINAL_LOG_ARCHIVED_PATH=archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_Terminal_20261222_080705_14224.txt
+TERMINAL_LOG_COMMIT=60222268e53ae77ee5a51d4a840f84eba47fa590
+TERMINAL_LOG_GIT_BLOB=2a7ef5935c2f576aa3626e00c4b7ea85ed68e5e1
+TERMINAL_LOG_BYTES=5423
+TERMINAL_LOG_SHA256=e18e8eb6d5b0ce8d5504d465b67924ab0b65cefa2707fcd9faa470ac46564d18
+TERMINAL_LOG_READBACK=VERIFIED
+POST_REPORT_AND_LOG_ROOT_ENTRIES=['archive', 'j.txt']
+POST_REPORT_AND_LOG_J_TXT_BLOB=14e89f27bdb478bc3e0357b42366823d5b2cc785
+POST_REPORT_AND_LOG_TREE_ENTRIES=589
+POST_REPORT_AND_LOG_TREE_TRUNCATED=false
+POST_REPORT_AND_LOG_REPOSITORY_INVARIANTS=PASS
+FINALIZATION_RECEIPT_EXISTENCE_CHECK_EXIT=1
+FINALIZATION_RECEIPT_EXISTENCE_CHECK_ERROR=gh: Not Found (HTTP 404)
+FINALIZATION_RECEIPT_ARCHIVED_PATH=archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_Finalization_20261222_080705_14224.txt
+FINALIZATION_RECEIPT_GIT_BLOB=0c28263f0b5d0451910114cfd27e622e9794426a
+FINALIZATION_RECEIPT_BYTES=1588
+FINALIZATION_RECEIPT_SHA256=486b00a818d54bf8e3548dd509b79cbef5b9065ddc4b831dba1096d55b2a32c5
+FINALIZATION_RECEIPT_READBACK=VERIFIED
+FINAL_ROOT_ENTRIES=['archive', 'j.txt']
+FINAL_J_TXT_BLOB=14e89f27bdb478bc3e0357b42366823d5b2cc785
+FINAL_TREE_ENTRIES=590
+FINAL_TREE_TRUNCATED=false
+FINAL_REPOSITORY_INVARIANTS=PASS
+FINALIZATION_RECEIPT_PATH=archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_Finalization_20261222_080705_14224.txt
+FINALIZATION_RECEIPT_BLOB=0c28263f0b5d0451910114cfd27e622e9794426a
+FINALIZATION_RECEIPT_READBACK=VERIFIED
+FINAL_ROOT_LAYOUT_VALID=True
+FINAL_J_TXT_UNCHANGED=True
+FINAL_TREE_TRUNCATED=false
+GITHUB_ARCHIVE_STATUS=SUCCESS_WITH_PROBE_FAILURE
+RUNNER_EXIT_STATUS=1
+
+TERMINAL_LOG_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FProperty_RepNotify_FName_CP66_Terminal_20261222_080705_14224.txt
+GITHUB_ARCHIVE_STATUS=SUCCESS_WITH_PROBE_FAILURE
+RUNNER_EXIT_STATUS=1
+denisrazuvaev@MacBook-Pro ~ %
