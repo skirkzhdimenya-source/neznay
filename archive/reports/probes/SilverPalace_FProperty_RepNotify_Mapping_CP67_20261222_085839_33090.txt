@@ -1,0 +1,141 @@
+SILVER PALACE FPROPERTY +0x68 REPNOTIFY FNAME ROW MAPPING EXPORT — CP67
+CP67_TAG=20261222_085839_33090
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=READ_ONLY_CP37_CP38_SQLITE_ONLY
+CORE_READS=0
+NEW_CORE_CAPTURE=NO
+LIVE_PROCESS_ACCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITES=NO
+DATABASE_WRITES=NO
+CP37_SCHEMA=silver-palace-core-sdk-property-refs/1
+CP37_BYTES=998715392
+CP37_SHA256=20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0
+CP37_COUNTS={'sdk_type': 40639, 'sdk_field': 132274, 'sdk_property_ref': 234149}
+CP38_SCHEMA=silver-palace-core-sdk-nested-ffield/1
+CP38_BYTES=53800960
+CP38_SHA256=17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd
+CP38_COUNTS={'sdk_nested_ffield': 10784, 'sdk_nested_ffield_relation': 10784}
+
+SOURCE_AND_MATCH_CONTRACT
+CP66 source dependency is pinned by the runner to its immutable commit and Git blob.
+Every +0x68 value is retained as a raw 64-bit qword and split into two raw little-endian uint32 words.
+UFunction identity matching compares BOTH uint32 words exactly against the raw UObject FName pair at +0x18.
+Direct owner means the exported UFunction Outer address equals the canonical CP37 sdk_type owner address.
+No FName second-word semantic name, full FNamePool decoding, FunctionFlags, ParmsSize or UFunction physical layout is inferred.
+
+POPULATION_GATES
+CANONICAL_FFIELDS=132274
+NESTED_FFIELDS=10784
+TOTAL_FFIELDS=143058
+FFIELD_NAME_HEADER_VALIDATED=143058
+CP38_VALIDATED_RELATION_ROWS=10784
+EXPORTED_UFUNCTION_ROWS=23141
+CPF_REPNOTIFY_ADDRESS_COUNT=80
+NONZERO_PLUS_0X68_ROWS=80
+CPF_NET_WITHOUT_REPNOTIFY_ROWS=190
+
+ROW_EXPORT
+ROWS_FILE=SilverPalace_FProperty_RepNotify_Mapping_CP67_Rows_20261222_085839_33090.jsonl
+ROWS_COUNT=80
+ROWS_BYTES=87823
+ROWS_SHA256=8ec4d42e3073eab2a3c047336218831994aa757e736dc1c06394040d1a6c1c55
+ROWS_FORMAT=JSONL_ONE_OBJECT_PER_FFIELD
+ROWS_RESOLUTION_HISTOGRAM={'DIRECT_OWNER_EXACT_PAIR_UNIQUE': 71, 'EXACT_PAIR_MATCH_OTHER_OUTER': 9}
+EXACT_PAIR_MULTIPLICITY_HISTOGRAM={1: 71, 2: 4, 5: 5}
+DIRECT_OWNER_MULTIPLICITY_HISTOGRAM={1: 80}
+UNIQUE_DIRECT_OWNER_ROWS=71
+REUSED_UFUNCTION_TARGETS={'0x789449D10': 5, '0x789891810': 5, '0x7898D8E10': 5, '0x7898EAA10': 2, '0x789973D10': 2, '0x789AF4710': 2, '0x789E81410': 2, '0x789FD8410': 5, '0x789FD9B10': 5, '0x78A55D610': 6, '0x78A77A010': 2}
+
+ROW_SUMMARY
+0x78889E270 | CP37_CANONICAL | StructProperty | TargetLocation | owner=0x78B0AAC10 | RepNotifyRaw=0x000000000007059E | FNameRaw=(0x0007059E,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x788D61FF0 | CP37_CANONICAL | ObjectProperty | SourceFlipbook | owner=0x78B73CC10 | RepNotifyRaw=0x000000000006654E | FNameRaw=(0x0006654E,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789455050 | CP37_CANONICAL | BoolProperty | bEnabled | owner=0x78BAF4010 | RepNotifyRaw=0x000000000003680A | FNameRaw=(0x0003680A,0x00000000) | exact=5 | direct=1 | result=EXACT_PAIR_MATCH_OTHER_OUTER
+0x789896EF0 | CP37_CANONICAL | BoolProperty | bEnabled | owner=0x78B9EC810 | RepNotifyRaw=0x000000000003680A | FNameRaw=(0x0003680A,0x00000000) | exact=5 | direct=1 | result=EXACT_PAIR_MATCH_OTHER_OUTER
+0x7898A5FF0 | CP37_CANONICAL | StructProperty | TheTimeline | owner=0x78B9F6410 | RepNotifyRaw=0x000000000003A000 | FNameRaw=(0x0003A000,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x7898AED10 | CP37_CANONICAL | StructProperty | NaniteSettings | owner=0x78BA00410 | RepNotifyRaw=0x000000000003A23A | FNameRaw=(0x0003A23A,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x7898AFB70 | CP37_CANONICAL | FloatProperty | WorldGravityZ | owner=0x78BA00410 | RepNotifyRaw=0x000000000003A245 | FNameRaw=(0x0003A245,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x7898C3E90 | CP37_CANONICAL | ObjectProperty | ReplicatedMaterial1 | owner=0x78BA16010 | RepNotifyRaw=0x000000000003A7E9 | FNameRaw=(0x0003A7E9,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x7898C3F30 | CP37_CANONICAL | ObjectProperty | ReplicatedMaterial0 | owner=0x78BA16010 | RepNotifyRaw=0x000000000003A7DB | FNameRaw=(0x0003A7DB,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x7898CC010 | CP37_CANONICAL | ObjectProperty | ReplicatedPhysAsset | owner=0x78BA16010 | RepNotifyRaw=0x000000000003A802 | FNameRaw=(0x0003A802,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x7898CC0B0 | CP37_CANONICAL | ObjectProperty | ReplicatedMesh | owner=0x78BA16010 | RepNotifyRaw=0x000000000003A7F7 | FNameRaw=(0x0003A7F7,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x7898DDCD0 | CP37_CANONICAL | BoolProperty | bEnabled | owner=0x78BA1A810 | RepNotifyRaw=0x000000000003680A | FNameRaw=(0x0003680A,0x00000000) | exact=5 | direct=1 | result=EXACT_PAIR_MATCH_OTHER_OUTER
+0x7898EFB70 | CP37_CANONICAL | ObjectProperty | Controller | owner=0x78BA23C10 | RepNotifyRaw=0x000000000003AF77 | FNameRaw=(0x0003AF77,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x7898EFCB0 | CP37_CANONICAL | ObjectProperty | PlayerState | owner=0x78BA23C10 | RepNotifyRaw=0x000000000003AF80 | FNameRaw=(0x0003AF80,0x00000000) | exact=2 | direct=1 | result=EXACT_PAIR_MATCH_OTHER_OUTER
+0x7898F9A50 | CP37_CANONICAL | StructProperty | RepRootMotion | owner=0x78BA23810 | RepNotifyRaw=0x000000000003B06A | FNameRaw=(0x0003B06A,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x7898FAA90 | CP37_CANONICAL | BoolProperty | bIsCrouched | owner=0x78BA23810 | RepNotifyRaw=0x000000000003B03C | FNameRaw=(0x0003B03C,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x7898FADB0 | CP37_CANONICAL | FloatProperty | ReplayLastTransformUpdateTimeStamp | owner=0x78BA23810 | RepNotifyRaw=0x000000000003B045 | FNameRaw=(0x0003B045,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x7898FB0D0 | CP37_CANONICAL | StructProperty | ReplicatedBasedMovement | owner=0x78BA23810 | RepNotifyRaw=0x000000000003B05A | FNameRaw=(0x0003B05A,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789920650 | CP37_CANONICAL | ObjectProperty | ChildActor | owner=0x78BA29810 | RepNotifyRaw=0x000000000003BCC2 | FNameRaw=(0x0003BCC2,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789979690 | CP37_CANONICAL | ObjectProperty | Pawn | owner=0x78BA24810 | RepNotifyRaw=0x000000000003B100 | FNameRaw=(0x0003B100,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789979910 | CP37_CANONICAL | ObjectProperty | PlayerState | owner=0x78BA24810 | RepNotifyRaw=0x000000000003AF80 | FNameRaw=(0x0003AF80,0x00000000) | exact=2 | direct=1 | result=EXACT_PAIR_MATCH_OTHER_OUTER
+0x78999B030 | CP37_CANONICAL | ObjectProperty | AsyncPhysicsDataComponent_DEPRECARED | owner=0x78BA24410 | RepNotifyRaw=0x000000000003B38D | FNameRaw=(0x0003B38D,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x7899EED10 | CP37_CANONICAL | DoubleProperty | ReplicatedWorldTimeSecondsDouble | owner=0x78BA51C10 | RepNotifyRaw=0x000000000003DEBA | FNameRaw=(0x0003DEBA,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x7899EEDB0 | CP37_CANONICAL | FloatProperty | ReplicatedWorldTimeSeconds | owner=0x78BA51C10 | RepNotifyRaw=0x000000000003DEA9 | FNameRaw=(0x0003DEA9,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x7899EEE50 | CP37_CANONICAL | BoolProperty | bReplicatedHasBegunPlay | owner=0x78BA51C10 | RepNotifyRaw=0x000000000003DE9A | FNameRaw=(0x0003DE9A,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x7899EF030 | CP37_CANONICAL | ClassProperty | SpectatorClass | owner=0x78BA51C10 | RepNotifyRaw=0x000000000003DECE | FNameRaw=(0x0003DECE,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x7899EF170 | CP37_CANONICAL | ClassProperty | GameModeClass | owner=0x78BA51C10 | RepNotifyRaw=0x000000000003DE8F | FNameRaw=(0x0003DE8F,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x7899EF210 | CP37_CANONICAL | IntProperty | ElapsedTime | owner=0x78BA51810 | RepNotifyRaw=0x000000000003DED9 | FNameRaw=(0x0003DED9,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x7899EF350 | CP37_CANONICAL | NameProperty | MatchState | owner=0x78BA51810 | RepNotifyRaw=0x000000000003DEE3 | FNameRaw=(0x0003DEE3,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789AD28B0 | CP37_CANONICAL | StructProperty | LevelInstanceSpawnGuid | owner=0x78BA61010 | RepNotifyRaw=0x0000000000041DEC | FNameRaw=(0x00041DEC,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789AF8290 | CP37_CANONICAL | ArrayProperty | InstanceTransforms | owner=0x78BA65410 | RepNotifyRaw=0x0000000000041F44 | FNameRaw=(0x00041F44,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789AF8830 | CP37_CANONICAL | SoftObjectProperty | StaticMesh | owner=0x78BA65810 | RepNotifyRaw=0x000000000002FFB3 | FNameRaw=(0x0002FFB3,0x00000000) | exact=2 | direct=1 | result=EXACT_PAIR_MATCH_OTHER_OUTER
+0x789B072B0 | CP37_CANONICAL | StructProperty | ReplicatedRigidState | owner=0x78BA71810 | RepNotifyRaw=0x00000000000423B9 | FNameRaw=(0x000423B9,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789B0C010 | CP37_CANONICAL | ArrayProperty | ParticleChildToParents | owner=0x78BA71C10 | RepNotifyRaw=0x0000000000042462 | FNameRaw=(0x00042462,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789B0C1F0 | CP37_CANONICAL | ArrayProperty | ParticleBoneIds | owner=0x78BA71C10 | RepNotifyRaw=0x0000000000042456 | FNameRaw=(0x00042456,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789B0C3D0 | CP37_CANONICAL | WeakObjectProperty | ChildClusteredComponent | owner=0x78BA71C10 | RepNotifyRaw=0x0000000000042439 | FNameRaw=(0x00042439,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789B0C510 | CP37_CANONICAL | WeakObjectProperty | ParentClusterUnion | owner=0x78BA71C10 | RepNotifyRaw=0x0000000000042449 | FNameRaw=(0x00042449,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789B13D50 | CP37_CANONICAL | StructProperty | ReplicatedStates | owner=0x78BA72810 | RepNotifyRaw=0x000000000004278B | FNameRaw=(0x0004278B,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789B13DF0 | CP37_CANONICAL | StructProperty | ReplicatedInputs | owner=0x78BA72810 | RepNotifyRaw=0x000000000004277D | FNameRaw=(0x0004277D,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789B292D0 | CP37_CANONICAL | StrProperty | PlayerNamePrivate | owner=0x78BA77010 | RepNotifyRaw=0x0000000000042AB4 | FNameRaw=(0x00042AB4,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789B294B0 | CP37_CANONICAL | StructProperty | UniqueID | owner=0x78BA77010 | RepNotifyRaw=0x0000000000042AC4 | FNameRaw=(0x00042AC4,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789B297D0 | CP37_CANONICAL | BoolProperty | bIsInactive | owner=0x78BA77010 | RepNotifyRaw=0x0000000000042AA2 | FNameRaw=(0x00042AA2,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789B29B90 | CP37_CANONICAL | IntProperty | PlayerId | owner=0x78BA77010 | RepNotifyRaw=0x0000000000042AAC | FNameRaw=(0x00042AAC,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789B29C30 | CP37_CANONICAL | FloatProperty | Score | owner=0x78BA77010 | RepNotifyRaw=0x0000000000042ABD | FNameRaw=(0x00042ABD,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789B70D30 | CP37_CANONICAL | ArrayProperty | RepEffectiveLoadedDataLayerNames | owner=0x78BA9B810 | RepNotifyRaw=0x00000000000435CA | FNameRaw=(0x000435CA,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789B70E70 | CP37_CANONICAL | ArrayProperty | RepEffectiveActiveDataLayerNames | owner=0x78BA9B810 | RepNotifyRaw=0x00000000000435B7 | FNameRaw=(0x000435B7,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789B70FB0 | CP37_CANONICAL | ArrayProperty | RepLoadedDataLayerNames | owner=0x78BA9B810 | RepNotifyRaw=0x00000000000435DD | FNameRaw=(0x000435DD,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789B710F0 | CP37_CANONICAL | ArrayProperty | RepActiveDataLayerNames | owner=0x78BA9B810 | RepNotifyRaw=0x00000000000435A9 | FNameRaw=(0x000435A9,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789E86810 | CP37_CANONICAL | ObjectProperty | StaticMesh | owner=0x78B86E010 | RepNotifyRaw=0x000000000002FFB3 | FNameRaw=(0x0002FFB3,0x00000000) | exact=2 | direct=1 | result=EXACT_PAIR_MATCH_OTHER_OUTER
+0x789FCE770 | CP37_CANONICAL | FloatProperty | ServerStartTimeSeconds | owner=0x78B936C10 | RepNotifyRaw=0x000000000003643B | FNameRaw=(0x0003643B,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789FD7170 | CP37_CANONICAL | BoolProperty | bEnabled | owner=0x78B944C10 | RepNotifyRaw=0x000000000003680A | FNameRaw=(0x0003680A,0x00000000) | exact=5 | direct=1 | result=EXACT_PAIR_MATCH_OTHER_OUTER
+0x789FDE9F0 | CP37_CANONICAL | BoolProperty | bCurrentlyActive | owner=0x78B94B410 | RepNotifyRaw=0x00000000000369D1 | FNameRaw=(0x000369D1,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x789FE97D0 | CP37_CANONICAL | BoolProperty | bEnabled | owner=0x78B94C810 | RepNotifyRaw=0x000000000003680A | FNameRaw=(0x0003680A,0x00000000) | exact=5 | direct=1 | result=EXACT_PAIR_MATCH_OTHER_OUTER
+0x78A014FB0 | CP37_CANONICAL | ObjectProperty | Instigator | owner=0x78CE62C10 | RepNotifyRaw=0x000000000002AEFB | FNameRaw=(0x0002AEFB,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A0159B0 | CP37_CANONICAL | ObjectProperty | Owner | owner=0x78CE62C10 | RepNotifyRaw=0x000000000002AF04 | FNameRaw=(0x0002AF04,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A015A50 | CP37_CANONICAL | StructProperty | ReplicatedMovement | owner=0x78CE62C10 | RepNotifyRaw=0x000000000002AF0B | FNameRaw=(0x0002AF0B,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A0163B0 | CP37_CANONICAL | StructProperty | AttachmentReplication | owner=0x78CE62C10 | RepNotifyRaw=0x000000000002AEEC | FNameRaw=(0x0002AEEC,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A017F30 | CP37_CANONICAL | BoolProperty | bReplicateMovement | owner=0x78CE62C10 | RepNotifyRaw=0x000000000002AF18 | FNameRaw=(0x0002AF18,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A4C9730 | CP37_CANONICAL | BoolProperty | bIsActive | owner=0x78B865C10 | RepNotifyRaw=0x000000000002F251 | FNameRaw=(0x0002F251,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A560790 | CP37_CANONICAL | BoolProperty | bVisible | owner=0x78B865810 | RepNotifyRaw=0x000000000002F4C3 | FNameRaw=(0x0002F4C3,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A560830 | CP37_CANONICAL | BoolProperty | bAbsoluteScale | owner=0x78B865810 | RepNotifyRaw=0x000000000002F4BA | FNameRaw=(0x0002F4BA,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A5608D0 | CP37_CANONICAL | BoolProperty | bAbsoluteRotation | owner=0x78B865810 | RepNotifyRaw=0x000000000002F4BA | FNameRaw=(0x0002F4BA,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A560970 | CP37_CANONICAL | BoolProperty | bAbsoluteLocation | owner=0x78B865810 | RepNotifyRaw=0x000000000002F4BA | FNameRaw=(0x0002F4BA,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A560B50 | CP37_CANONICAL | StructProperty | RelativeScale3D | owner=0x78B865810 | RepNotifyRaw=0x000000000002F4BA | FNameRaw=(0x0002F4BA,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A560BF0 | CP37_CANONICAL | StructProperty | RelativeRotation | owner=0x78B865810 | RepNotifyRaw=0x000000000002F4BA | FNameRaw=(0x0002F4BA,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A560C90 | CP37_CANONICAL | StructProperty | RelativeLocation | owner=0x78B865810 | RepNotifyRaw=0x000000000002F4BA | FNameRaw=(0x0002F4BA,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A560E70 | CP37_CANONICAL | ArrayProperty | AttachChildren | owner=0x78B865810 | RepNotifyRaw=0x000000000002F499 | FNameRaw=(0x0002F499,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A560FB0 | CP37_CANONICAL | NameProperty | AttachSocketName | owner=0x78B865810 | RepNotifyRaw=0x000000000002F4AE | FNameRaw=(0x0002F4AE,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A561050 | CP37_CANONICAL | ObjectProperty | AttachParent | owner=0x78B865810 | RepNotifyRaw=0x000000000002F4A4 | FNameRaw=(0x0002F4A4,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A5910F0 | CP37_CANONICAL | StructProperty | RepDynamicData | owner=0x78B8B6410 | RepNotifyRaw=0x0000000000031445 | FNameRaw=(0x00031445,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A591190 | CP37_CANONICAL | StructProperty | RepStateData | owner=0x78B8B6410 | RepNotifyRaw=0x0000000000031450 | FNameRaw=(0x00031450,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A591230 | CP37_CANONICAL | StructProperty | RepData | owner=0x78B8B6410 | RepNotifyRaw=0x000000000003143D | FNameRaw=(0x0003143D,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A775050 | CP37_CANONICAL | ArrayProperty | SimulatedTasks | owner=0x78BBAC410 | RepNotifyRaw=0x000000000004AC05 | FNameRaw=(0x0004AC05,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A782BD0 | CP37_CANONICAL | ArrayProperty | SpawnedAttributes | owner=0x78B0B4010 | RepNotifyRaw=0x00000000000711B7 | FNameRaw=(0x000711B7,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A783AD0 | CP37_CANONICAL | StructProperty | RepAnimMontageInfo | owner=0x78B0B4010 | RepNotifyRaw=0x000000000007119B | FNameRaw=(0x0007119B,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A7885B0 | CP37_CANONICAL | StructProperty | ActivatableAbilities | owner=0x78B0B4010 | RepNotifyRaw=0x0000000000071177 | FNameRaw=(0x00071177,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A7892D0 | CP37_CANONICAL | ObjectProperty | AvatarActor | owner=0x78B0B4010 | RepNotifyRaw=0x0000000000071191 | FNameRaw=(0x00071191,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A789370 | CP37_CANONICAL | ObjectProperty | OwnerActor | owner=0x78B0B4010 | RepNotifyRaw=0x0000000000071191 | FNameRaw=(0x00071191,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A7897D0 | CP37_CANONICAL | ArrayProperty | ServerDebugStrings | owner=0x78B0B4010 | RepNotifyRaw=0x00000000000711AA | FNameRaw=(0x000711AA,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+0x78A789910 | CP37_CANONICAL | ArrayProperty | ClientDebugStrings | owner=0x78B0B4010 | RepNotifyRaw=0x0000000000071184 | FNameRaw=(0x00071184,0x00000000) | exact=1 | direct=1 | result=DIRECT_OWNER_EXACT_PAIR_UNIQUE
+
+ASSESSMENT
+The JSONL file is the authoritative row-level export; each row retains all exact-pair UFunction matches and their Outer identities.
+A gate pass means all 80 rows have exactly one whole-pair UFunction match and exactly one direct-owner match in the saved export.
+This is a row-level consistency result, not a promotion of the physical FProperty member name.
+REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED
+FNAME_SECOND_WORD_STATUS=RAW_UNINTERPRETED
+FNAMEPOOL_FULL_LAYOUT_STATUS=NOT_VALIDATED
+FPropertyLayoutValidated=NO
+UFUNCTION_STAGE_STARTED=NO
+CP67_STATUS=CP67_MAPPING_GATE_REVIEW_REQUIRED
