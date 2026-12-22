@@ -8305,3 +8305,26 @@ Actual report reconnaissance:
 Next consumer scans only this exact 660-target inventory in the existing IDB. It records function bodies and conservative scalar immediate-return candidates; it does not promote a method name or infer GetFieldSize from a constant alone. The target `0x10129F00C` at +0xD8 in all 40 tables is explicitly included.
 
 No core, SQLite, live process, debugger or IDB modification. `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
+
+
+## CP69 common-span function-body scan — exact source committed and pre-delivery checks (2026-12-22)
+
+The implementation is committed and readback matched the exact locally tested source:
+- Path: `archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_target_body_recon_probe.py`
+- Commit: `fe0f663621c0ff54a832199710613bc09af33c19`
+- Git blob: `ed027baa08214e1d99095475a3eef60435159197`.
+
+Important implementation detail:
+- The script does NOT embed a static list of 660 function records and does NOT read the saved report file at runtime. The saved CP69 tail report path/blob is pinned as provenance only.
+- Instead it re-reads the 40 × 48 qwords in the common +0x20..+0x198 span directly from the currently open IDB, then builds a target inventory from current IDA function records.
+- It requires all 1,920 rows to be readable and resolve to `__text` functions, exactly 40 rows per offset, exactly 660 unique target EAs, and full coverage of all 31 source classes. Any mismatch stops the scan before body inspection.
+- It inspects each function body (maximum 512 instructions, truncation explicit), records immediate W0/X0 writes, and marks two candidate patterns only. No method is renamed or semantically promoted.
+- Report path is under /tmp, opened exclusively; terminal output is copied to clipboard. No automatic GitHub report upload is implemented.
+
+Exact-source validation:
+- Local `git hash-object` and GitHub readback blob both equal `ed027baa08214e1d99095475a3eef60435159197`.
+- `python3 -m py_compile`: PASS.
+- Two local helper tests: PASS (40-vtable/31-class/48-offset matrix and immediate-operand parser).
+- Real IDA API integration: NOT RUN.
+
+Next step remains the actual read-only run in existing IDA Pro 9.4. No core, SQLite, live process, debugger or IDB modification. `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
