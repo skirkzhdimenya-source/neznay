@@ -304,11 +304,10 @@ def owner_bounds(db37, canonical_rows):
     }
     max_ends = {}
     for row in canonical_rows:
-        values = row.get("_core_values")
-        if values is None:
+        size = parse_integer(row["element_size_candidate"], "ElementSize candidate", True)
+        offset = parse_integer(row["offset_internal_candidate"], "Offset_Internal candidate", True)
+        if size is None or offset is None:
             continue
-        size = values["plus30"]
-        offset = values["plus44"]
         end = offset + size
         owner = row["owner_type_ref"]
         max_ends[owner] = max(max_ends.get(owner, -1), end)
