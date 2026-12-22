@@ -1,5 +1,7 @@
 # Silver Palace SDK Nested FField Materialization — CP38
 
+**Current status: CP38 COMPLETE.** The matching report records `EXTENSION_PAYLOAD_STATUS=COMPLETE`, `AUDIT_STATUS=COMPLETE`, and `PROBE_EXIT_STATUS=0`; the corresponding terminal log records successful compile, self-test, database check and report acceptance. The JSONL export, report and terminal log are preserved in GitHub. The SQLite database itself remains local.
+
 ## Purpose
 
 CP38 materializes the nested FField objects whose addresses were already identified and validated by CP19 and carried forward as `NESTED_FFIELD_CHILD` references by CP37.
@@ -102,6 +104,6 @@ The number of unique target addresses is reported from the actual data and is no
 
 ## Status and next stage
 
-**Current status: PREPARED_NOT_RUN.** The source and dependency pins are recorded; no claim is made that the Mac compile, self-tests, core reads or output checks have run.
+**Historical handoff status: PREPARED_NOT_RUN. Superseded by the archived user run below.**
 
 After successful CP38 acceptance, review any nested-child candidate pointers discovered within the materialized rows. Only if they exist and add type depth should a later targeted recursive closure be performed. Then continue the main Core SDK plan with UFunction parameter/type/return/out flags, parameter size and `Func` classification.
