@@ -1,0 +1,52 @@
+SILVER PALACE FPROPERTY GETFIELDSIZE VTABLE STATIC IDA — CP69 FINDINGS SUMMARY
+Date: 2026-12-22
+Source inventory tag: 20261222_171315_19005
+IDA image base: 0x100000000
+Input executable: SilverPalaceClient
+Evidence type: analyst summary of the IDA transcript supplied by the user; this is not a byte-for-byte copy of the full transcript.
+
+EXECUTION / READ-ONLY STATUS
+- CP69 IDA static probe self-tests: PASS, 5 cases.
+- ActualImageBase=0x100000000 (expected match).
+- Inventory rows: 40; unique vtables: 40; unique descriptors: 31; class names: 31.
+- VTABLES_READ=40/40; no vtable address lacked a segment or readable 0x20-byte window.
+- Every reported vtable is in __const; all four displayed entries resolve to aligned code targets in __text and IDA function records.
+- Slot target cardinality: slot 0 = 40 unique targets; slot 1 = 40; slot 2 = 16; slot 3 = 1.
+- The 31 descriptor candidates resolve into the IDA __bss segment.
+- IDB_MODIFIED=NO; function renames=0; comments=0; byte patches=0; type changes=NO; no debugger/live process/core access.
+
+OBSERVED SLOT PATTERNS
+- Slot 0: most primitive/property vtables point to a short branch to nullsub_1458. Several container-like classes have nontrivial cleanup-shaped code; ArrayProperty, MapProperty, OptionalProperty and SetProperty access child-property pointers in the +0x70/+0x78 range. These bodies have not been semantically named.
+- Slot 1: the displayed wrappers commonly call nullsub_1458 and then branch to the symbol labelled operator delete(void*). This is strongly consistent with a deleting-destructor path. Slot 0 is therefore a paired complete-object-destructor candidate, but the roles remain hypotheses pending a broader binary/source comparison.
+- Slot 2: 40 class-vtable references resolve to 16 unique function addresses. The first probe printed function boundaries, but did not dump their full bodies. No method role has been assigned.
+- Slot 3: all 40 vtables share 0x1012DA0D8 (IDA name sub_1012DA0D8). Its body was not disassembled by the first probe. Its role remains unknown.
+
+DISTINCT SLOT-2 TARGET MATRIX (IDA EA -> class families)
+0x101378AE8 -> DoubleProperty, FloatProperty, Int16Property, Int64Property, Int8Property, IntProperty, NameProperty, StrProperty, TextProperty, UInt16Property, UInt32Property, UInt64Property
+0x1013826C4 -> LazyObjectProperty, ObjectProperty, SoftObjectProperty, WeakObjectProperty
+0x1012D7470 -> EnumProperty
+0x10139F268 -> BoolProperty
+0x1013A0EA8 -> ByteProperty
+0x1013B3010 -> MulticastInlineDelegateProperty, MulticastSparseDelegateProperty
+0x1013C9298 -> StructProperty
+0x1012DC9DC -> FieldPathProperty
+0x10137E40C -> ArrayProperty
+0x1013A31F4 -> ClassProperty
+0x1013A506C -> DelegateProperty
+0x1013A6954 -> InterfaceProperty
+0x1013ADEB4 -> MapProperty
+0x1013B86EC -> OptionalProperty
+0x1013C3E7C -> SetProperty
+0x1013C6D38 -> SoftClassProperty
+
+INTERPRETATION / LIMITS
+- The observable slot-0/slot-1 pair is compatible with the standard C++ virtual-destructor pair model: complete-object destructor followed by deleting destructor; the latter invokes operator delete. This is a behavioural hypothesis from the disassembly, not a promotion of names in IDA.
+- The previously inspected public Field.h snapshot placed GetFieldClassPrivate/GetFieldSize ahead of the explicit FField destructor, which does not line up directly with this observed slot-0/slot-1 pattern. The target binary's actual vtable ordering must take precedence; source snapshot/version/config mismatch remains unresolved.
+- The current transcript does not prove which virtual slot is GetFieldSize, nor does it provide any concrete size return values.
+- Next bounded check is to inspect full bodies/pseudocode for all 16 slot-2 targets and the shared slot-3 target 0x1012DA0D8. Do not rename functions or close Stage 2 based on slot ordinal alone.
+
+NEXT READ-ONLY SOURCE
+archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_slot2_targets_probe.py
+Commit: c152a9171cb68781eb864393f3a83c1d3e0a1bec
+Git blob: 7b68563fb6b7bfd3b7ce757a4b38d4a2568262a2
+The probe validates its 16-target/31-class matrix, reads full function disassembly (up to the explicit per-function cap), attempts Hex-Rays pseudocode when available, and records xrefs for all 17 targets. It performs no IDB mutation.
