@@ -17,7 +17,7 @@ CP38_DEFAULT = pathlib.Path.home() / "SilverPalace_SDK_Nested_FFields_CP38_20261
 CP37_BYTES = 998715392
 CP37_SHA256 = "20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0"
 CP38_BYTES = 53800960
-CP38_SHA256 = "17fb9412c030d3d2940f0e5dddef712d26f6db6dc91044a70d147bed9540bd"
+CP38_SHA256 = "17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd"
 RUNTIME_SLIDE = 0x4D0000
 EXPECTED_CP37_COUNTS = {"sdk_type": 40639, "sdk_field": 132274, "sdk_property_ref": 234149}
 EXPECTED_CP38_COUNTS = {"sdk_nested_ffield": 10784, "sdk_nested_ffield_relation": 10784}
@@ -291,6 +291,9 @@ def render_inventory(groups):
 
 
 def run_self_tests():
+    require(len(CP37_SHA256) == 64 and all(ch in "0123456789abcdef" for ch in CP37_SHA256) and
+            len(CP38_SHA256) == 64 and all(ch in "0123456789abcdef" for ch in CP38_SHA256),
+            "pinned SHA-256 length/hex test failed")
     require(parse_pointer("0x10D6EBB10", "test") == 0x10D6EBB10, "pointer parse test failed")
     require(parse_pointer("0x1", "test") == 1, "small pointer parse test failed")
     try:
@@ -305,7 +308,7 @@ def run_self_tests():
         require("exactly 0x30 bytes" in str(exc), "unexpected raw-header rejection")
     require((0x10D6EBB10 - RUNTIME_SLIDE) == 0x10D21BB10, "runtime slide test failed")
     print("CP69_SQLITE_VTABLE_RECON_SELF_TESTS=PASS")
-    print("CP69_SQLITE_VTABLE_RECON_SELF_TEST_CASES=5")
+    print("CP69_SQLITE_VTABLE_RECON_SELF_TEST_CASES=6")
 
 
 def main():
