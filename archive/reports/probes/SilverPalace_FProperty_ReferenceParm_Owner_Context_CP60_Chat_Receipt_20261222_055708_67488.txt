@@ -1,0 +1,249 @@
+NORMALIZED CHAT RECEIPT — USER-PASTED CP60 TERMINAL OUTPUT
+Run tag: 20261222_055708_67488
+This file preserves the terminal output pasted by the user in chat. The runner's own terminal log is archived separately. This is a normalized transcription of the pasted chat content, not a byte-identical copy of a local terminal-log file. The Markdown-rendered URL in the original message is normalized to its plain URL here. The GitHub CLI token remains masked exactly as shown in the pasted output.
+
+Last login: Tue Dec 22 06:45:22 on ttys001
+
+denisrazuvaev@MacBook-Pro ~ % curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/2d109fbeee15f352a451b538501d845e4fd4692c/archive/source/tools/core_sdk_explorer/fproperty_referenceparm_owner_context_cp60_runner.py -o /tmp/sp_cp60_runner.py && python3 /tmp/sp_cp60_runner.py
+
+CP60_TAG=20261222_055708_67488
+
+ROADMAP_ITEM=2_FField_FProperty
+
+SCOPE=READ_ONLY_CP37_CP38_SQLITE_NO_CORE_READS
+
+NO_NEW_CORE_CAPTURE=YES
+
+LIVE_PROCESS=NO
+
+IDA_ACCESS=NO
+
+GAME_MEMORY_WRITE=NO
+
+GITHUB_AUTH_COMMAND=gh auth status
+
+GITHUB_AUTH_EXIT=0
+
+github.com
+
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+
+  - Active account: true
+
+  - Git operations protocol: https
+
+  - Token: gho_**************************************************
+
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+
+PREFLIGHT_ROOT_ENTRIES=['archive', 'j.txt']
+
+PREFLIGHT_J_TXT_BLOB=14e89f27bdb478bc3e0357b42366823d5b2cc785
+
+PREFLIGHT_TREE_ENTRIES=541
+
+PREFLIGHT_TREE_TRUNCATED=false
+
+PREFLIGHT_REPOSITORY_INVARIANTS=PASS
+
+DOWNLOAD_CP60_SOURCE_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/996f7a93678a84d095781e44ee0a25c6bb87dc32/archive/source/tools/core_sdk_explorer/fproperty_referenceparm_owner_context_cp60.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp60_20261222_055708_67488__2lza0wf/source/fproperty_referenceparm_owner_context_cp60.py
+
+DOWNLOAD_CP60_SOURCE_EXIT=0
+
+CP60_SOURCE_COMMIT=996f7a93678a84d095781e44ee0a25c6bb87dc32
+
+CP60_SOURCE_GIT_BLOB=5987e72f12924b19a5347bcd5b0c5feafdd20536
+
+CP60_SOURCE_DOWNLOAD=VERIFIED
+
+DOWNLOAD_CP59_HELPER_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d28be40b8686f6be906a8241c247431e536afdd8/archive/source/tools/core_sdk_explorer/fproperty_flags_mask_reconciliation_cp59.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp60_20261222_055708_67488__2lza0wf/source/fproperty_flags_mask_reconciliation_cp59.py
+
+DOWNLOAD_CP59_HELPER_EXIT=0
+
+CP59_HELPER_GIT_BLOB=d3ddfe7dbcc8a0811ac642bcc143c89c00a811fc
+
+CP59_HELPER_DOWNLOAD=VERIFIED
+
+CP59_HELPER_COMMIT=d28be40b8686f6be906a8241c247431e536afdd8
+
+DOWNLOAD_EPROPERTYFLAGS_HEADER_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/UnrealEngine/UnrealEngine/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/CoreUObject/Public/UObject/ObjectMacros.h --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp60_20261222_055708_67488__2lza0wf/source/ObjectMacros.h
+
+DOWNLOAD_EPROPERTYFLAGS_HEADER_EXIT=0
+
+EPROPERTYFLAGS_HEADER_COMMIT=57158df66100894d30bfab1ef1050c8ca62b4707
+
+EPROPERTYFLAGS_HEADER_PATH=Engine/Source/Runtime/CoreUObject/Public/UObject/ObjectMacros.h
+
+EPROPERTYFLAGS_HEADER_GIT_BLOB=4356a27f915d034143c55e2be691a0823c7ffdb5
+
+EPROPERTYFLAGS_HEADER_DOWNLOAD=VERIFIED
+
+PY_COMPILE_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 -m py_compile /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp60_20261222_055708_67488__2lza0wf/source/fproperty_flags_mask_reconciliation_cp59.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp60_20261222_055708_67488__2lza0wf/source/fproperty_referenceparm_owner_context_cp60.py
+
+PY_COMPILE_EXIT=0
+
+PY_COMPILE_FILES=2
+
+PY_COMPILE=PASS
+
+CP60_SELF_TEST_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp60_20261222_055708_67488__2lza0wf/source/fproperty_referenceparm_owner_context_cp60.py self-test
+
+CP60_SELF_TEST_EXIT=0
+
+CP60_SELF_TEST=PASS
+
+CP60_SELF_TEST_CASES=23
+
+CP60_SELF_TEST_NEGATIVE_CASES=4
+
+CP60_SELF_TEST_STATUS=PASS
+
+CP60_AUDIT_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp60_20261222_055708_67488__2lza0wf/source/fproperty_referenceparm_owner_context_cp60.py audit --report /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FProperty_ReferenceParm_Owner_Context_CP60_20261222_055708_67488.txt --tag 20261222_055708_67488 --header-file /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp60_20261222_055708_67488__2lza0wf/source/ObjectMacros.h
+
+CP60_AUDIT_EXIT=0
+
+CP37_SHA256=20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0
+
+CP38_SHA256=17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd
+
+REFERENCEPARM_ROWS_EXACT=4828
+
+REFERENCEPARM_CONTRACT_ANOMALY_ROWS=141
+
+REFERENCEPARM_VALID_ROWS=4687
+
+REFERENCEPARM_OWNER_GROUPS=4171
+
+REFERENCEPARM_ANOMALY_OWNER_GROUPS=84
+
+CP60_STATUS=DIAGNOSTIC_COMPLETE_WITH_CONTRACT_ANOMALY
+
+CP60_CONSISTENCY_STATUS=PASS
+
+REPORT=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FProperty_ReferenceParm_Owner_Context_CP60_20261222_055708_67488.txt
+
+REPORT_BYTES=659348
+
+REPORT_SHA256=29c27d03b107709bae4007ddaa309be839bc78794afe49095b3c0e0b6804d10d
+
+REPORT_GIT_BLOB=ae2ad69334ba86314718d45931a5b333063afdcb
+
+REPORT_EXISTS=YES
+
+PROBE_EXIT_STATUS=0
+
+REPORT_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FProperty_ReferenceParm_Owner_Context_CP60_20261222_055708_67488.txt
+
+REPORT_BYTES=659348
+
+REPORT_SHA256=29c27d03b107709bae4007ddaa309be839bc78794afe49095b3c0e0b6804d10d
+
+REPORT_GIT_BLOB=ae2ad69334ba86314718d45931a5b333063afdcb
+
+REPORT_EXISTS=YES
+
+TERMINAL_LOG_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FProperty_ReferenceParm_Owner_Context_CP60_Terminal_20261222_055708_67488.txt
+
+TERMINAL_LOG_BYTES=4882
+
+TERMINAL_LOG_SHA256=1293920a4cf3a053a0d2dadb3778e099d6aa2facf9c013f4b5d42d34ab4770a5
+
+PRE_ARCHIVE_ROOT_ENTRIES=['archive', 'j.txt']
+
+PRE_ARCHIVE_J_TXT_BLOB=14e89f27bdb478bc3e0357b42366823d5b2cc785
+
+PRE_ARCHIVE_TREE_ENTRIES=541
+
+PRE_ARCHIVE_TREE_TRUNCATED=false
+
+PRE_ARCHIVE_REPOSITORY_INVARIANTS=PASS
+
+REPORT_EXISTENCE_CHECK_EXIT=1
+
+REPORT_EXISTENCE_CHECK_ERROR=gh: Not Found (HTTP 404)
+
+REPORT_ARCHIVED_PATH=archive/reports/probes/SilverPalace_FProperty_ReferenceParm_Owner_Context_CP60_20261222_055708_67488.txt
+
+REPORT_COMMIT=f7fc41211ee1ba41c5e46e80b884b236af436e68
+
+REPORT_GIT_BLOB=ae2ad69334ba86314718d45931a5b333063afdcb
+
+REPORT_BYTES=659348
+
+REPORT_SHA256=29c27d03b107709bae4007ddaa309be839bc78794afe49095b3c0e0b6804d10d
+
+REPORT_READBACK=VERIFIED
+
+TERMINAL_LOG_EXISTENCE_CHECK_EXIT=1
+
+TERMINAL_LOG_EXISTENCE_CHECK_ERROR=gh: Not Found (HTTP 404)
+
+TERMINAL_LOG_ARCHIVED_PATH=archive/reports/probes/SilverPalace_FProperty_ReferenceParm_Owner_Context_CP60_Terminal_20261222_055708_67488.txt
+
+TERMINAL_LOG_COMMIT=4234980b4d68f41815bfa041ddff69e74649bb5b
+
+TERMINAL_LOG_GIT_BLOB=9df354cdebd534a6e641910f6544422e193c3d76
+
+TERMINAL_LOG_BYTES=4882
+
+TERMINAL_LOG_SHA256=1293920a4cf3a053a0d2dadb3778e099d6aa2facf9c013f4b5d42d34ab4770a5
+
+TERMINAL_LOG_READBACK=VERIFIED
+
+POST_REPORT_AND_LOG_ROOT_ENTRIES=['archive', 'j.txt']
+
+POST_REPORT_AND_LOG_J_TXT_BLOB=14e89f27bdb478bc3e0357b42366823d5b2cc785
+
+POST_REPORT_AND_LOG_TREE_ENTRIES=543
+
+POST_REPORT_AND_LOG_TREE_TRUNCATED=false
+
+POST_REPORT_AND_LOG_REPOSITORY_INVARIANTS=PASS
+
+FINALIZATION_RECEIPT_EXISTENCE_CHECK_EXIT=1
+
+FINALIZATION_RECEIPT_EXISTENCE_CHECK_ERROR=gh: Not Found (HTTP 404)
+
+FINALIZATION_RECEIPT_ARCHIVED_PATH=archive/reports/probes/SilverPalace_FProperty_ReferenceParm_Owner_Context_CP60_Finalization_20261222_055708_67488.txt
+
+FINALIZATION_RECEIPT_COMMIT=a85492892c0959f04ecef9c1d04bcd048be24987
+
+FINALIZATION_RECEIPT_GIT_BLOB=920429019250a417c41071e64fc9b53448b2a74f
+
+FINALIZATION_RECEIPT_BYTES=1318
+
+FINALIZATION_RECEIPT_SHA256=717b979acd27375c41746eaf67f8cf91ae6dc6e204fdd290583fca210274cd22
+
+FINALIZATION_RECEIPT_READBACK=VERIFIED
+
+FINAL_ROOT_ENTRIES=['archive', 'j.txt']
+
+FINAL_J_TXT_BLOB=14e89f27bdb478bc3e0357b42366823d5b2cc785
+
+FINAL_TREE_ENTRIES=544
+
+FINAL_TREE_TRUNCATED=false
+
+FINAL_REPOSITORY_INVARIANTS=PASS
+
+FINALIZATION_RECEIPT_PATH=archive/reports/probes/SilverPalace_FProperty_ReferenceParm_Owner_Context_CP60_Finalization_20261222_055708_67488.txt
+
+FINALIZATION_RECEIPT_BLOB=920429019250a417c41071e64fc9b53448b2a74f
+
+FINALIZATION_RECEIPT_READBACK=VERIFIED
+
+FINAL_ROOT_LAYOUT_VALID=True
+
+FINAL_J_TXT_UNCHANGED=True
+
+FINAL_TREE_TRUNCATED=false
+
+GITHUB_ARCHIVE_STATUS=SUCCESS
+
+RUNNER_EXIT_STATUS=0
+
+TERMINAL_LOG_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FProperty_ReferenceParm_Owner_Context_CP60_Terminal_20261222_055708_67488.txt
+
+GITHUB_ARCHIVE_STATUS=SUCCESS
+
+RUNNER_EXIT_STATUS=0
