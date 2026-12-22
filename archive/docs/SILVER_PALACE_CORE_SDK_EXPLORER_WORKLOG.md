@@ -7034,3 +7034,50 @@ CP62, even if fully successful, validates only the OptionalProperty value-child 
 ### Unchanged Stage-2 gate and next bounded work
 
 CP62 validates one subclass payload relation, not the entire FField/FProperty layout. Keep FPropertyLayoutValidated=NO and roadmap item 2 OPEN. Do not start UFunction/item 3 or IDA association. Continue within saved offline CP37/CP38 evidence only, focusing on the still-unresolved common-header semantics (+0x34, +0x40, +0x44) and remaining subclass payload gates. Do not infer names from zero values or offset patterns.
+
+
+## CP63 prepared — discriminate +0x34 ArrayDim and +0x40 RepIndex candidates (2026-12-22)
+
+### Rationale and pinned source
+
+CP62 validated the captured-build OptionalProperty +0x70 ValueProperty relationship, but Stage 2 still has common-header semantic gaps. CP58 had already directly reconciled the saved scalar window for 143,058 canonical+nested FFields: +0x34 and +0x40 are zero for every row; +0x30 is positive everywhere; +0x44 is nonnegative everywhere and remains only an Offset_Internal candidate.
+
+CP63 tests two explicit candidate mappings against immutable upstream source at commit 57158df66100894d30bfab1ef1050c8ca62b4707:
+
+- UnrealType.h blob 6390b9fba64668ba1123cc6667759b5e9a5ed885: ArrayDim is int32 (line 193), RepIndex is uint16 (line 198), GetSize() returns ArrayDim * GetElementSize() (line 1225), and Offset_Internal is declared at line 222 and used in container pointer/bounds logic.
+- Class.cpp blob 0daf1bcff30958cf04e8021054027cb054834e54: direct CPF_Net properties owned by a UCLASS receive unique RepIndex values, with ClassReps advanced once per ArrayDim element (lines 5683-5740).
+- ObjectMacros.h blob 4356a27f915d034143c55e2be691a0823c7ffdb5: CPF_Net = 0x20. CP59 had counted 270 such rows.
+
+The upstream snapshot is an explicit reference, not proof the game's fork is identical. If either candidate is falsified, no alternative field name will be guessed.
+
+### CP63 source and runner
+
+- Source path: archive/source/tools/core_sdk_explorer/fproperty_header_candidate_discrimination_cp63.py
+- Source commit/blob: 9fdd2bb59525908261934a2043674e1c745140b3 / 85637ba87a45cb399e879880478d50a5db77c9fb.
+- Runner path: archive/source/tools/core_sdk_explorer/fproperty_header_candidate_discrimination_cp63_runner.py
+- Runner commit/blob: aef4860af8d6702ed888c24f02a3684875363b22 / 5661b6d6a93bf8c40323878ca535399181314be4.
+- The source has 19 self-tests. Runner pins and downloads the exact source plus all three upstream source files and verifies their Git blobs before running py_compile and the 19 self-tests. Only after those gates does it open CP37 and CP38 in SQLite read-only mode with PRAGMA query_only=ON.
+
+### Exact saved inputs and constraints
+
+- CP37 local path ~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite; 998,715,392 bytes; SHA-256 20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0; counts sdk_type=40,639 / sdk_field=132,274 / sdk_property_ref=234,149.
+- CP38 local path ~/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite; 53,800,960 bytes; SHA-256 17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd; counts sdk_nested_ffield=10,784 / sdk_nested_ffield_relation=10,784.
+- Scope is strictly READ_ONLY_CP37_CP38_SQLITE_ONLY. No core reads or new capture, no live process, no IDA, no game writes, no DB writes.
+
+### Planned discrimination
+
+- +0x34: test all 143,058 candidates for zero/positive/negative. Since a usable ArrayDim must be positive under the pinned GetSize contract, any nonpositive row falsifies +0x34=ArrayDim. ElementSize context must be present and positive for all rows, consistent with CP58.
+- +0x40: parse the pinned EPropertyFlags enum and require CPF_Net=0x20; resolve canonical CPF_Net owners through sdk_type; group only direct UCLASS owner populations. Test the candidate as a full uint16 and check duplicates only where one UCLASS has multiple CPF_Net properties. Any duplicate or out-of-range value falsifies the RepIndex hypothesis. If no suitable multi-property owner group exists, report NOT_DISPROVEN rather than claiming validation.
+- +0x44: retain as Offset_Internal candidate; report missing/negative/nonnegative coverage only. No semantic promotion.
+
+### Command and status
+
+\`\`\`bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/aef4860af8d6702ed888c24f02a3684875363b22/archive/source/tools/core_sdk_explorer/fproperty_header_candidate_discrimination_cp63_runner.py -o /tmp/sp_cp63_runner.py && python3 /tmp/sp_cp63_runner.py
+\`\`\`
+
+**PREPARED_NOT_RUN.** No compile, self-test or audit pass is claimed until the user's Mac runner executes. The runner archives report, terminal log and finalization receipt automatically and verifies readback and repository invariants.
+
+### Gate remains unchanged
+
+CP63 can only falsify or leave unresolved the two tested candidate mappings. Keep FPropertyLayoutValidated=NO and roadmap item 2 OPEN. Do not start UFunction/item 3 or IDA association.
