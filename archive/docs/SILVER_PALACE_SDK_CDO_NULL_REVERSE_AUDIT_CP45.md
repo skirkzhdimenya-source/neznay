@@ -1,6 +1,6 @@
 # Silver Palace Reflection CDO NULL reverse-target audit — CP45
 
-**Status: PREPARED_NOT_RUN. Roadmap item 1 only.**
+**Current status: EXECUTED_WITH_REVIEW_REQUIRED (run `20261221_130113_33484`).** The archived report and matching terminal log exist; the report explicitly says `RELATIONSHIP_CLOSURE_STATUS=REVIEW_REQUIRED`. This is a completed diagnostic run, not a closed relationship gate. CP46 is a later bounded follow-up and must not retroactively change CP45's own result.
 
 CP45 is a narrow follow-up to CP44. It reuses the already validated CP1/CP3/CP10 readers, the existing `~/sp.multikey.core`, the existing UObject Registry, and the pinned CP32 canonical SDK dataset. It does not create a new core, attach to the game, read live memory, write game memory, or access/change IDA.
 
