@@ -8,13 +8,14 @@ import pathlib
 import subprocess
 import sys
 import tempfile
+import time
 import traceback
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "554e088f77285c42bac89635bc01996bc7919788"
+SOURCE_COMMIT = "24e7df037ec9ca549b85d1dd5403d8b933fb868f"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/fproperty_repnotify_mapping_export_cp67.py"
-SOURCE_BLOB = "90e7c5837f85943d36f40ad5ecb85449d93634a9"
+SOURCE_BLOB = "c987d76cfd64f004fba260ee65a0b9852fcb7922"
 CP66_COMMIT = "362254ae82f7a39643716c94ade5f278e4356fdb"
 CP66_PATH = "archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66.py"
 CP66_BLOB = "2d834bc2a4edab15c6100b0ee99dd611ca6a2839"
@@ -64,6 +65,24 @@ def gh_bytes(args, label, check=True):
     return process.stdout
 
 
+def verified_readback(remote, expected_data, label, attempts=8):
+    """Retry transient GitHub 404s after a successful contents upload."""
+    for attempt in range(1, attempts + 1):
+        actual = gh_bytes(
+            ["-H", "Accept: application/vnd.github.raw",
+             f"repos/{REPO}/contents/{remote}?ref={BRANCH}"],
+            f"{label}_READBACK_ATTEMPT_{attempt}",
+            check=False,
+        )
+        if actual is not None:
+            if actual != expected_data:
+                raise RuntimeError(f"Byte-for-byte readback mismatch: {remote}")
+            return
+        if attempt < attempts:
+            time.sleep(1)
+    raise RuntimeError(f"GitHub readback remained unavailable after {attempts} attempts: {remote}")
+
+
 def repo_invariants(label):
     root_raw = gh_bytes([f"repos/{REPO}/contents?ref={BRANCH}"], f"{label}_ROOT")
     j_raw = gh_bytes([f"repos/{REPO}/contents/j.txt?ref={BRANCH}"], f"{label}_J_TXT")
@@ -95,11 +114,7 @@ def archive_file(path, label):
         info = json.loads(existing)
         if info.get("sha") != local_blob:
             raise RuntimeError(f"Refusing to overwrite non-identical archive path: {remote}")
-        readback = gh_bytes(["-H", "Accept: application/vnd.github.raw",
-                             f"repos/{REPO}/contents/{remote}?ref={BRANCH}"],
-                            f"{label}_EXISTING_READBACK")
-        if readback != data:
-            raise RuntimeError(f"Existing archive path readback mismatch: {remote}")
+        verified_readback(remote, data, f"{label}_EXISTING")
         item = {"path": remote, "commit": "ALREADY_PRESENT", "blob": local_blob,
                 "bytes": len(data), "sha256": sha256(data), "readback": "VERIFIED"}
     else:
@@ -113,11 +128,7 @@ def archive_file(path, label):
         remote_blob = response.get("content", {}).get("sha")
         if remote_blob != local_blob:
             raise RuntimeError(f"Git blob mismatch for {remote}: {remote_blob} != {local_blob}")
-        readback = gh_bytes(["-H", "Accept: application/vnd.github.raw",
-                             f"repos/{REPO}/contents/{remote}?ref={BRANCH}"],
-                            f"{label}_READBACK")
-        if readback != data:
-            raise RuntimeError(f"Byte-for-byte readback mismatch for {remote}")
+        verified_readback(remote, data, label)
         item = {"path": remote, "commit": response.get("commit", {}).get("sha"),
                 "blob": remote_blob, "bytes": len(data), "sha256": sha256(data),
                 "readback": "VERIFIED"}
@@ -224,7 +235,7 @@ def main():
     emit(f"CP67_SELF_TEST_EXIT={tests.returncode}")
     for line in test_output.rstrip().splitlines():
         emit(line)
-    if tests.returncode or "CP67_SELF_TEST=PASS" not in test_output or "CP67_SELF_TEST_CASES=9" not in test_output:
+    if tests.returncode or "CP67_SELF_TEST=PASS" not in test_output or "CP67_SELF_TEST_CASES=10" not in test_output:
         raise RuntimeError("CP67 self-test failed or the 9-case suite was not reported")
 
     audit = subprocess.run([
