@@ -1,8 +1,23 @@
 # Silver Palace FProperty opaque-tail identity reconciliation — CP70
 
 Date: 2026-12-22  
-Status: **SECOND REAL RUN EXPOSED CP38 NESTED-UOBJECT METADATA SCHEMA MISMATCH; ANALYZER AND RUNNER FIX COMMITTED; REAL AUDIT RERUN PENDING**  
+Status: **CP70 AUDIT BLOCKED; READ-ONLY CP37/CP38 CONTRACT RECONNAISSANCE RUNNER PREPARED; FIRST LOCAL SCOUT RUN PENDING**  
 Roadmap: item 2 — FField/FProperty. This does not close Stage 2 and does not authorize Stage 3.
+
+## Current next action — reconnaissance only
+
+The two prior CP70 production attempts yielded no identity findings. The timeout issue and the CP38 nested-UObject key mismatch were implementation defects. Do not run the old CP70 identity analyzer yet.
+
+The required first action is a separate read-only reconnaissance pass over the two existing local databases. It inventories the actual SQLite schema and real JSON shapes before the CP70 consumer is changed again.
+
+- Reconnaissance source commit/blob: `4a0925a99094cfa3e1ffdfe11a13583b887634a2` / `63bf9078e9b8c18d12b90008fe03827bebfc8802`.
+- Reconnaissance runner commit/blob: `ff74622ab894307d56680c4acf764ac17897b997` / `67499bb60f6fc30df27a8a746d87be98bcf1bd9b`.
+- The runner pins the exact source commit/blob. It runs `py_compile`, the source's 9-case self-test (including producer-shaped SQLite fixtures and a full CLI integration), and 13 fake-GitHub archive cases before opening the real databases.
+- The source opens each database with SQLite `mode=ro` and `PRAGMA query_only=ON`; it captures file identity before inspection and re-hashes both files afterward. The self-test verifies that SQLite writes are rejected and that the fixture database bytes stay unchanged.
+- The runner automatically archives the report, terminal log and finalization receipt. Probe status and GitHub archive status remain separate.
+- **Validation boundary:** I could verify the exact Git blobs and runner/source pins, but the assistant execution container could not resolve GitHub's raw host, so I did not execute Python, the 9 source self-tests or the 13 fake-GitHub cases here. The runner performs those checks itself and must stop before the real DB scan if any fails. Do not describe this as a locally executed/preflight-passed probe.
+
+The scout report will show `sqlite_master`, column/index definitions, manifests, table counts, `quick_check`, real producer JSON key/type distributions, CP37 opaque candidate states, CP38 pointer-slot and nested-UObject states, CP37↔CP38 relation cross-checks, and before/after database hashes. Only after reviewing that report may the main CP70 analyzer contract be revised.
 
 ## Purpose and scope
 
@@ -126,11 +141,9 @@ The failure was in CP70's identity-index builder, not evidence of a NULL opaque-
 - Full terminal log: `archive/reports/probes/SilverPalace_FProperty_Opaque_Tail_CP70_Terminal_20261222_130211_24993.txt`, blob `f542b51f8c493428c736e24e9ffc910114815306`.
 - Finalization receipt: `archive/reports/probes/SilverPalace_FProperty_Opaque_Tail_CP70_Finalization_20261222_130211_24993.txt`, blob `08d6d2351328b7f0f6b4496c7a591a446f0f1fe8`.
 
-### Corrected immutable files
+### Historical failed audit implementation
 
-- Analyzer source commit/blob: `d55c8538cd91af4ac6d9f23b51f74fc5411a3f32` / `676a4c79ab19f9fe1ad504f91e8fb553fee3e5a0`.
-- Runner commit/blob: `0df63e6604961acc91468431916acd1d078943e5` / `6d5c5728e7cf7c9659748ff0661f07fdf56c1dc1`. Its source pin was updated to the preceding exact commit/blob; the 900-second audit timeout is retained.
-- Source and runner were fetched back from GitHub and their new hashes/pin were verified. The runner itself will perform py_compile, the CP70 self-tests and fake-GitHub archive tests before opening the two real databases.
+The earlier CP70 analyzer and runner are retained for audit history only. Their prior source pin and rerun command are superseded by the reconnaissance process above. Do not execute that old command.
 
 This failure produced no identity findings. CP37/CP38 remained mode=ro; `DATABASE_WRITES=NO`, `CORE_READS=0`, `IDA_ACCESS=NO`, `LIVE_PROCESS_ACCESS=NO`, `GAME_MEMORY_WRITES=NO`. Do not rebuild either database or rescan the core.
 
