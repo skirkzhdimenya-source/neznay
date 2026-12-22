@@ -684,7 +684,7 @@ enum EPropertyFlags : uint64 { CPF_None = 0, CPF_A = 1, CPF_B = 1, };
             "Valid ReferenceParm implication check failed")
 
     print("CP59_SELF_TEST=PASS")
-    print("CP59_SELF_TEST_CASES=20")
+    print("CP59_SELF_TEST_CASES=24")
     print("CP59_SELF_TEST_NEGATIVE_CASES=3")
 
 
