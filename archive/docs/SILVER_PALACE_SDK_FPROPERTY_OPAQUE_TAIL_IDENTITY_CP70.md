@@ -1,7 +1,7 @@
 # Silver Palace FProperty opaque-tail identity reconciliation — CP70
 
 Date: 2026-12-22  
-Status: **IMPLEMENTED; FIRST REAL RUN STOPPED BY 30-SECOND RUNNER LIMIT; TIMEOUT FIX COMMITTED; REAL CP37/CP38 AUDIT PENDING**  
+Status: **SECOND REAL RUN EXPOSED CP38 NESTED-UOBJECT METADATA SCHEMA MISMATCH; ANALYZER AND RUNNER FIX COMMITTED; REAL AUDIT RERUN PENDING**  
 Roadmap: item 2 — FField/FProperty. This does not close Stage 2 and does not authorize Stage 3.
 
 ## Purpose and scope
@@ -104,3 +104,42 @@ The runner uses the default CP37/CP38 paths above. Do not pass the hidden synthe
 ## Current roadmap state
 
 `FPropertyLayoutValidated=NO`; Stage 2 remains OPEN. Stage 3/UFunction and IDA association remain blocked. CP69/GetFieldSize remains deferred. CP70 identity matches alone cannot close FProperty layout.
+
+
+## Second actual user invocation — CP38 nested UObject metadata schema mismatch (2026-12-22)
+
+Run tag: `20261222_130211_24993`. The corrected runner's 900-second audit timeout worked: the real SQLite audit started and exited with code 1 before classifying any opaque-tail values. Archive status was SUCCESS; report, terminal log and finalization receipt all passed Git blob and byte-for-byte readback. The repository root remained exactly `archive/` + `j.txt`; the `j.txt` blob was unchanged; the recursive tree was not truncated.
+
+### Root cause
+
+The failure was in CP70's identity-index builder, not evidence of a NULL opaque-tail qword and not a malformed SQLite input:
+
+- CP70 read CP38 `pointer_slots_raw[].uobject` as though it had `address` and `object_class` keys.
+- CP38's `pointer_details()` stores the direct result of CP18 `object_meta()`. The pinned CP18 function returns `va`, `name`, `class_type`, `class_name`, `outer_name` and `index`.
+- Thus `uobject.get("address")` returned None even though the CP38 object uses the valid `va` field. The failure label “UObject address is NULL” was misleading: it was a CP70/CP38 schema-contract mismatch.
+- CP70 now parses `uobject["va"]`, compares it against the raw pointer address, and uses `name` + `class_type` for the indexed UObject identity. The CP70 positive nested-UObject fixtures now use the exact CP38 key names; the existing mismatch fixture still requires unequal raw/metadata addresses to fail.
+
+### Artifacts
+
+- Exact user transcript: `archive/reports/probes/SilverPalace_FProperty_Opaque_Tail_CP70_Chat_Transcript_20261222_130211_24993.md` (archived and read back byte-for-byte).
+- Diagnostic report: `archive/reports/probes/SilverPalace_FProperty_Opaque_Tail_CP70_20261222_130211_24993.txt`, blob `f30ca7250bd083c3d8795e734574a1b001d6a7b1`.
+- Full terminal log: `archive/reports/probes/SilverPalace_FProperty_Opaque_Tail_CP70_Terminal_20261222_130211_24993.txt`, blob `f542b51f8c493428c736e24e9ffc910114815306`.
+- Finalization receipt: `archive/reports/probes/SilverPalace_FProperty_Opaque_Tail_CP70_Finalization_20261222_130211_24993.txt`, blob `08d6d2351328b7f0f6b4496c7a591a446f0f1fe8`.
+
+### Corrected immutable files
+
+- Analyzer source commit/blob: `d55c8538cd91af4ac6d9f23b51f74fc5411a3f32` / `676a4c79ab19f9fe1ad504f91e8fb553fee3e5a0`.
+- Runner commit/blob: `0df63e6604961acc91468431916acd1d078943e5` / `6d5c5728e7cf7c9659748ff0661f07fdf56c1dc1`. Its source pin was updated to the preceding exact commit/blob; the 900-second audit timeout is retained.
+- Source and runner were fetched back from GitHub and their new hashes/pin were verified. The runner itself will perform py_compile, the CP70 self-tests and fake-GitHub archive tests before opening the two real databases.
+
+This failure produced no identity findings. CP37/CP38 remained mode=ro; `DATABASE_WRITES=NO`, `CORE_READS=0`, `IDA_ACCESS=NO`, `LIVE_PROCESS_ACCESS=NO`, `GAME_MEMORY_WRITES=NO`. Do not rebuild either database or rescan the core.
+
+### Next exact command
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/0df63e6604961acc91468431916acd1d078943e5/archive/source/tools/core_sdk_explorer/ffield_opaque_tail_identity_reconciliation_cp70_runner.py -o /tmp/sp_cp70_runner.py &&
+test "$(git hash-object /tmp/sp_cp70_runner.py)" = "6d5c5728e7cf7c9659748ff0661f07fdf56c1dc1" &&
+python3 /tmp/sp_cp70_runner.py
+```
+
+The same pinned CP37/CP38 files are used. A successful audit must still be reviewed as data; do not infer member names or pointer/function semantics from address identity alone. Keep `FPropertyLayoutValidated=NO`, Stage 2 OPEN, Stage 3/UFunction blocked and CP69 deferred.
