@@ -6542,3 +6542,27 @@ Following the user's decision to treat UE 5.4/5.5 as an approximate working refe
     curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/32e8f769edfc3a0f7553f72b206a0564d4933073/archive/source/tools/core_sdk_explorer/fproperty_common_header_direct_reconciliation_cp58_runner.py -o /tmp/sp_cp58_runner.py && python3 /tmp/sp_cp58_runner.py
 
 **Status: PREPARED_NOT_RUN.** The source and runner are committed/read back. No claim is made that the user's Mac has compiled the source, passed self-tests, or completed the core audit. FPropertyLayoutValidated=NO; stage 2 remains OPEN; UFunction/item 3 and IDA association remain blocked. Next action is the user-run CP58 command above, then preserve its complete terminal result as a normalized Chat Receipt and update this worklog plus Issue #1.
+
+
+## CP58 actual user run — COMPLETE / PASS (2026-12-22)
+
+Run tag: \`20261222_044534_41439\`. The user supplied the terminal transcript via the current repository \`j.txt\`; it matches the separately archived runner output after line-ending normalization and shell-prompt removal.
+
+- \`py_compile=PASS\` for six files; CP58 self-tests \`18/18 PASS\`; audit/runner exit 0.
+- Exact CP37/CP38 inputs verified. Total 143,058 known fields: 132,274 canonical + 10,784 nested.
+- Header identity + Owner checks 143,058/143,058. Scalar reads 143,058/143,058 at field+0x30, zero failures.
+- Saved value comparisons: all five slots (+0x30/+0x34/+0x38/+0x40/+0x44) compared 143,058/143,058, no missing values and no mismatches (715,290 total comparisons).
+- +0x34 and +0x40 are zero for all 143,058 fields.
+- CP53 owner-bound profile exactly reproduced: PASS 12,845; FAIL 1 (PropertyCollector); NO_SIZE 19,880.
+- +0x38 bit frequencies include bit 9=112,114; bit 30=79,510; bit 36=113,393; bit 51=111,817; bit 52=94,917; bit 56=6,709. Bit 56 is consistent with UE5.4+ CPF_TObjectPtr, increasing confidence that +0x38 is EPropertyFlags; this remains a hypothesis pending full mask validation.
+- Core read-only: 393,637 read requests, zero failures. No new capture/live memory/IDA/game writes.
+- Report: \`archive/reports/probes/SilverPalace_FProperty_Common_Header_CP58_20261222_044534_41439.txt\` (blob \`a84cdcaf615ac27839f8bfa20b620c34969d631c\`).
+- Terminal log: \`archive/reports/probes/SilverPalace_FProperty_Common_Header_CP58_Terminal_20261222_044534_41439.txt\` (blob \`df902b1581c1f866183766299afbf2973cb6bce1\`).
+- Finalization receipt: \`archive/reports/probes/SilverPalace_FProperty_Common_Header_CP58_Finalization_20261222_044534_41439.txt\` (blob \`265f3651b89c72cd032043ab0a04bf0dfbabdced\`).
+- Runner automatic archival and readback passed for all three artifacts.
+
+The current main \`j.txt\` was subsequently committed by the user as blob \`14e89f27bdb478bc3e0357b42366823d5b2cc785\` (2,711,449 bytes; commit \`deea63192361f4e3ba5417c7ae1de684c30b152a\`, “Update j.txt”). The runner's own preflight/finalization checks at run time had confirmed the prior expected blob \`764560bad2fc698e137162ce0f6295f567d1f178\`; do not overwrite or restore the user's newer j.txt without explicit instruction.
+
+### Next subtask
+
+CP59: validate the entire raw +0x38 bitset against the UE EPropertyFlags values. Use the user's UE5.4/5.5 working estimate; account for CPF_TObjectPtr bit 56 and 5.5 additions, count every used/unused/reserved/unknown bit, test mutual-exclusion/invariant groups, and report class-specific populations. Do not assign flag names just from frequency or a couple of examples. Keep \`FPropertyLayoutValidated=NO\` until all remaining subclass payload gates also close.
