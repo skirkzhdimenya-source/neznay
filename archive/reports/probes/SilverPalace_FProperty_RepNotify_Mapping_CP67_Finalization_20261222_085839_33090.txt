@@ -1,0 +1,17 @@
+SILVER PALACE CP67 FINALIZATION RECEIPT
+CP67_TAG=20261222_085839_33090
+PROBE_EXIT_STATUS=1
+GITHUB_ARCHIVE_STATUS=SUCCESS_WITH_PROBE_FAILURE
+PRE_ARCHIVE={"j_txt_blob": "14e89f27bdb478bc3e0357b42366823d5b2cc785", "root_entries": ["archive", "j.txt"], "tree_entries": 606, "tree_truncated": false}
+POST_REPORT_ROWS_AND_LOG={"j_txt_blob": "14e89f27bdb478bc3e0357b42366823d5b2cc785", "root_entries": ["archive", "j.txt"], "tree_entries": 609, "tree_truncated": false}
+TERMINAL_LOG={"blob": "87be0e008dbe8e51459d7c0166a513dd22c65a89", "bytes": 4386, "commit": "350ffe49de238fc0495a33e40cae19e3c64e0e8f", "path": "archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_Terminal_20261222_085839_33090.txt", "readback": "VERIFIED", "sha256": "b4df3be2c27b67841cdfe617ffeec09f5eb5fd586591f362615634ff25ea4775"}
+REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED
+FNAME_SECOND_WORD_STATUS=RAW_UNINTERPRETED
+FNAMEPOOL_FULL_LAYOUT_STATUS=NOT_VALIDATED
+FPropertyLayoutValidated=NO
+UFUNCTION_STAGE_STARTED=NO
+CORE_READS=0
+DATABASE_WRITES=NO
+ARCHIVED_FILE={"blob": "4070b9b6d398511a731316c63a441dcef46b01df", "bytes": 19989, "commit": "4d903395f75a8bf9d304b21c4c8856beee7f6a4f", "path": "archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_20261222_085839_33090.txt", "readback": "VERIFIED", "sha256": "56c3de21b2d47c1045501c858f9243d819b56a118febd34211479783014e5508"}
+ARCHIVED_FILE={"blob": "7b970bfdae6d107846ea3a6fd52a702338d0c4a1", "bytes": 87823, "commit": "d4301f8bd9b9c3f7ef8e6a6920ed51753692c17c", "path": "archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_Rows_20261222_085839_33090.jsonl", "readback": "VERIFIED", "sha256": "8ec4d42e3073eab2a3c047336218831994aa757e736dc1c06394040d1a6c1c55"}
+ARCHIVED_FILE={"blob": "87be0e008dbe8e51459d7c0166a513dd22c65a89", "bytes": 4386, "commit": "350ffe49de238fc0495a33e40cae19e3c64e0e8f", "path": "archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_Terminal_20261222_085839_33090.txt", "readback": "VERIFIED", "sha256": "b4df3be2c27b67841cdfe617ffeec09f5eb5fd586591f362615634ff25ea4775"}
