@@ -568,9 +568,18 @@ def cp38_metadata_report(lines, db, canonical_addresses):
     pointer_offsets = collections.Counter()
     pointer_statuses = collections.Counter()
     pointer_address_types = collections.Counter()
+    pointer_address_parse_states = collections.Counter()
+    pointer_status_address_consistency = collections.Counter()
     pointer_item_key_counts = collections.Counter()
     pointer_item_value_types = collections.defaultdict(collections.Counter)
+    pointer_non_object_items = collections.Counter()
+    pointer_duplicate_offsets = collections.Counter()
+    pointer_duplicate_examples = collections.defaultdict(list)
+    residual_slot_missing_examples = collections.defaultdict(list)
     uobject_presence = collections.Counter()
+    uobject_contract_states = collections.Counter()
+    uobject_contract_examples = collections.defaultdict(list)
+    residual_slot_presence = collections.Counter()
     uobject_keysets = collections.Counter()
     uobject_key_types = collections.defaultdict(collections.Counter)
     uobject_examples = collections.defaultdict(list)
@@ -666,18 +675,85 @@ def cp38_metadata_report(lines, db, canonical_addresses):
         extension_states[(cls, str(meta.get("extension_read_status")))] += 1
         slots = meta.get("pointer_slots_raw")
         pointer_list_types[(cls, value_type(slots))] += 1
+        if isinstance(slots, list):
+            all_offsets = [item.get("offset") for item in slots if isinstance(item, dict)]
+            for duplicate in {value for value in all_offsets if all_offsets.count(duplicate) > 1}:
+                pointer_duplicate_offsets[(cls, str(duplicate))] += 1
+                if len(pointer_duplicate_examples[(cls, str(duplicate))]) < MAX_EXAMPLES:
+                    pointer_duplicate_examples[(cls, str(duplicate))].append(row["address"])
+            pointer_non_object_items[(cls, "ALL_POINTER_SLOT_ITEMS")] += sum(not isinstance(item, dict) for item in slots)
+        if cls in RESIDUAL_CLASSES:
+            if not isinstance(slots, list):
+                for expected_slot in RESIDUAL_CLASSES[cls]:
+                    unavailable = str(meta.get("extension_read_status"))
+                    state = "SLOT_LIST_MISSING_EXTENSION_" + unavailable
+                    residual_slot_presence[(cls, expected_slot, state)] += 1
+                    if len(residual_slot_missing_examples[(cls, expected_slot, state)]) < MAX_EXAMPLES:
+                        residual_slot_missing_examples[(cls, expected_slot, state)].append(row["address"])
+            else:
+                for expected_slot in RESIDUAL_CLASSES[cls]:
+                    matches = [item for item in slots if isinstance(item, dict) and item.get("offset") == expected_slot]
+                    if len(matches) > 1:
+                        state = "DUPLICATE_SLOT"
+                    elif not matches:
+                        state = "SLOT_NOT_CAPTURED_EXTENSION_" + str(meta.get("extension_read_status"))
+                        if meta.get("extension_read_status") in (None, "OK"):
+                            state = "MISSING_WITH_EXTENSION_OK"
+                    else:
+                        state = "SLOT_PRESENT"
+                    residual_slot_presence[(cls, expected_slot, state)] += 1
+                    if state != "SLOT_PRESENT" and len(residual_slot_missing_examples[(cls, expected_slot, state)]) < MAX_EXAMPLES:
+                        residual_slot_missing_examples[(cls, expected_slot, state)].append(row["address"])
         if not isinstance(slots, list):
             continue
         for item in slots:
             if not isinstance(item, dict):
                 pointer_item_key_counts[(cls, "<NON_OBJECT_ITEM>")] += 1
+                pointer_non_object_items[(cls, value_type(item))] += 1
                 continue
             offset = str(item.get("offset"))
             pointer_offsets[(cls, offset)] += 1
-            pointer_statuses[(cls, offset, str(item.get("status")))] += 1
-            pointer_address_types[(cls, offset, value_type(item.get("address")))] += 1
+            slot_status = item.get("status")
+            pointer_statuses[(cls, offset, str(slot_status))] += 1
+            raw_address = item.get("address")
+            pointer_address_types[(cls, offset, value_type(raw_address))] += 1
+            raw_state, raw_value = parse_address_state(raw_address)
+            pointer_address_parse_states[(cls, offset, raw_state)] += 1
+            if raw_state == "NULL_AS_CONSUMER":
+                consistency = "MATCH" if slot_status == "NULL" else "STATUS_ADDRESS_MISMATCH"
+            elif raw_state == "VALID_UINT64":
+                consistency = "MATCH" if slot_status not in (None, "NULL") else "STATUS_ADDRESS_MISMATCH"
+            else:
+                consistency = "INVALID_RAW_ADDRESS_" + raw_state
+            pointer_status_address_consistency[(cls, offset, consistency)] += 1
             target = item.get("uobject")
             uobject_presence[(cls, offset, value_type(target))] += 1
+            if isinstance(target, dict):
+                va_state, va_value = parse_address_state(target.get("va"))
+                if raw_state != "VALID_UINT64":
+                    identity_state = "RAW_POINTER_" + raw_state
+                elif va_state != "VALID_UINT64":
+                    identity_state = "UOBJECT_VA_" + va_state
+                elif raw_value != va_value:
+                    identity_state = "RAW_VA_MISMATCH"
+                elif not isinstance(target.get("name"), str) or not target.get("name"):
+                    identity_state = "UOBJECT_NAME_MISSING_OR_INVALID"
+                elif not isinstance(target.get("class_type"), str) or not target.get("class_type"):
+                    identity_state = "UOBJECT_CLASS_TYPE_MISSING_OR_INVALID"
+                else:
+                    identity_state = "RAW_VA_MATCH_COMPLETE_IDENTITY"
+            elif target is None:
+                identity_state = "UOBJECT_ABSENT"
+            else:
+                identity_state = "UOBJECT_NON_OBJECT"
+            uobject_contract_states[(cls, offset, identity_state)] += 1
+            if identity_state != "RAW_VA_MATCH_COMPLETE_IDENTITY" and len(uobject_contract_examples[(cls, offset, identity_state)]) < MAX_EXAMPLES:
+                uobject_contract_examples[(cls, offset, identity_state)].append({
+                    "field_address": row["address"],
+                    "raw_address": raw_address,
+                    "status": slot_status,
+                    "uobject": target,
+                })
             if cls in RESIDUAL_CLASSES and offset in RESIDUAL_CLASSES[cls]:
                 state_key = (cls, offset, str(item.get("status")), value_type(target))
                 if len(pointer_slot_examples[state_key]) < MAX_EXAMPLES:
@@ -720,7 +796,16 @@ def cp38_metadata_report(lines, db, canonical_addresses):
     counter_line(lines, "CP38_POINTER_SLOT_OFFSETS", pointer_offsets)
     counter_line(lines, "CP38_POINTER_SLOT_STATUS", pointer_statuses)
     counter_line(lines, "CP38_POINTER_SLOT_ADDRESS_TYPES", pointer_address_types)
+    counter_line(lines, "CP38_POINTER_SLOT_ADDRESS_PARSE_STATES", pointer_address_parse_states)
+    counter_line(lines, "CP38_POINTER_STATUS_ADDRESS_CONSISTENCY", pointer_status_address_consistency)
+    counter_line(lines, "CP38_RESIDUAL_SLOT_PRESENCE", residual_slot_presence)
+    emit(lines, f"CP38_RESIDUAL_SLOT_MISSING_EXAMPLES={json.dumps({str(k):v for k,v in residual_slot_missing_examples.items()}, sort_keys=True)}")
     counter_line(lines, "CP38_POINTER_SLOT_ITEM_KEYS", pointer_item_key_counts)
+    counter_line(lines, "CP38_POINTER_NON_OBJECT_ITEMS", pointer_non_object_items)
+    counter_line(lines, "CP38_POINTER_DUPLICATE_OFFSETS", pointer_duplicate_offsets)
+    emit(lines, f"CP38_POINTER_DUPLICATE_OFFSET_EXAMPLES={json.dumps(dict(pointer_duplicate_examples), sort_keys=True)}")
+    counter_line(lines, "CP38_NESTED_UOBJECT_RAW_VA_CONTRACT", uobject_contract_states)
+    emit(lines, f"CP38_NESTED_UOBJECT_RAW_VA_EXCEPTION_EXAMPLES={json.dumps({str(k):v for k,v in uobject_contract_examples.items()}, sort_keys=True)}")
     for key, counter in sorted(pointer_item_value_types.items()):
         counter_line(lines, f"CP38_POINTER_SLOT_ITEM_VALUE_TYPES key={key}", counter)
     counter_line(lines, "CP38_NESTED_UOBJECT_PRESENCE_TYPES", uobject_presence)
@@ -989,7 +1074,13 @@ def run_self_tests():
         ))
         slots = []
         for offset in range(0x48, 0x90, 8):
-            if offset == 0x78:
+            if offset == 0x70:
+                target = {
+                    "va": "0xB000", "name": "DeliberateMismatch", "class_type": "Class",
+                    "class_name": "Class", "outer_name": "Package", "index": 13,
+                }
+                address, status = "0xA000", "FILE_BACKED"
+            elif offset == 0x78:
                 target = {
                     "va": "0x9000", "name": "Default__Owner", "class_type": "Class",
                     "class_name": "Class", "outer_name": "Package", "index": 12,
