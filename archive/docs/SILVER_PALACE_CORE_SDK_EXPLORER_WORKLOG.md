@@ -8258,3 +8258,10 @@ Validation:
 The script only reads the existing IDB. For each of the 40 known address points, it records a bounded raw qword window (maximum 0x200 bytes, clipped before the next known vtable address and by the containing segment), the target segment, IDA function-record presence, and data references from each storage qword. It does not treat the window as the full vtable, does not assign method names, and does not infer a GetFieldSize implementation. It creates a new report with exclusive file-open mode and copies the full output to the clipboard.
 
 Next action is the actual user-side IDA 9.4 run against the existing SilverPalaceClient IDB. No new core, SQLite scan, live process, debugger, or IDB modification is requested. Review the raw qword sequence and stop reasons before preparing any body-inspection consumer. `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
+
+
+Pre-delivery bound sanity check on the exact committed source:
+- 40 unique vtable addresses.
+- Minimum gap between adjacent known address points: `0x1B0`.
+- Thus the next-known-vtable limit cannot truncate the first four qwords (0x20 bytes) already verified by the prior IDA pass.
+- This is address spacing only, not a vtable-size claim.
