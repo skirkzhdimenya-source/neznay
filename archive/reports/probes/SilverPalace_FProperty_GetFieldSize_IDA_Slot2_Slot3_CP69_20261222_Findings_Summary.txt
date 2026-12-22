@@ -1,0 +1,64 @@
+SILVER PALACE FPROPERTY CP69 SLOT-2 / SLOT-3 TARGET BODY INSPECTION — FINDINGS SUMMARY
+Date: 2026-12-22
+Source vtable inventory tag: 20261222_171315_19005
+Probe source: archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_slot2_targets_probe.py
+Probe source commit/blob: ab6cae1eca74c788cc73337dbe9d64f121f44469 / 6defe4b61039f02b217dfe2ea230206c75834c73
+IDA image base: 0x100000000
+Input executable: SilverPalaceClient
+Evidence: user-supplied output from the actual IDA Pro 9.4 run.
+
+EXECUTION / READ-ONLY STATUS
+- CP69_SLOT_TARGET_SELF_TESTS=PASS; four self-test cases.
+- SLOT2_UNIQUE_TARGETS=16; SOURCE_CLASS_COVERAGE=31.
+- Shared slot-3 target: 0x1012DA0D8.
+- TARGETS_INSPECTED=17; all targets were in __text and had IDA function records.
+- Hex-Rays pseudocode and complete disassembly were produced for the inspected functions; no decompiler errors were reported.
+- IDB_MODIFIED=NO; function renames=0; comments=0; byte patches=0; type information unchanged.
+- No debugger/process attach, live memory read, core read, or game memory write.
+
+CONFIRMED BEHAVIOURAL OBSERVATIONS
+1. Every one of the 16 distinct slot-2 targets delegates first to the common routine sub_101378AE8 (direct call or tail-compatible path).
+2. sub_101378AE8 is archive/stream-oriented:
+   - It treats its second argument as an object containing a cursor/end pair reached through +0x08.
+   - It repeatedly checks cursor + 1/2/4/8 against the end pointer.
+   - Fast paths load values directly from the stream and advance the cursor.
+   - Slow paths dispatch through the second argument's vtable at byte offset +0x178 (observed indirect call) or use helpers sub_101162C34, sub_101162CC0, and sub_101162BA0.
+   - It writes common state into the first argument at offsets including +0x2C, +0x30, +0x38, and +0x40, with additional flag processing and a virtual call at byte offset +0x128.
+3. Specialized slot-2 bodies then process subtype-specific data:
+   - Object-like properties use additional state around +0x70 and reference-resolution helpers.
+   - Array/Map/Set/Optional/Struct/Enum/Bool and related variants add their own metadata/reference handling.
+   - Several bodies contain type-specific reference checks and deferred fixup/registration calls.
+4. This behaviour is strongly consistent with archive serialization/deserialization of reflected FProperty metadata. The exact virtual-method name is NOT promoted: slot number alone and behavioural resemblance do not prove the declaration name. No slot-2 function returned a concrete sizeof constant in the inspected bodies.
+5. The shared slot-3 target at 0x1012DA0D8 is exactly a three-instruction forwarding thunk:
+   - LDR X8, [X0]
+   - LDR X1, [X8,#0x40]
+   - BR X1
+   It forwards to the virtual function pointer at byte offset +0x40 in the vtable of the object passed in X0. This proves dispatch forwarding, not the semantic name of the forwarded method.
+
+TARGET MATRIX
+0x101378AE8 -> DoubleProperty, FloatProperty, Int16Property, Int64Property, IntProperty, Int8Property, NameProperty, StrProperty, TextProperty, UInt16Property, UInt32Property, UInt64Property
+0x1013826C4 -> LazyObjectProperty, ObjectProperty, SoftObjectProperty, WeakObjectProperty
+0x1012D7470 -> EnumProperty
+0x10139F268 -> BoolProperty
+0x1013A0EA8 -> ByteProperty
+0x1013B3010 -> MulticastInlineDelegateProperty, MulticastSparseDelegateProperty
+0x1013C9298 -> StructProperty
+0x1012DC9DC -> FieldPathProperty
+0x10137E40C -> ArrayProperty
+0x1013A31F4 -> ClassProperty
+0x1013A506C -> DelegateProperty
+0x1013A6954 -> InterfaceProperty
+0x1013ADEB4 -> MapProperty
+0x1013B86EC -> OptionalProperty
+0x1013C3E7C -> SetProperty
+0x1013C6D38 -> SoftClassProperty
+
+INTERPRETATION / LIMITS
+- Slot 2: semantic role remains UNRESOLVED. Behaviour is archive serialization/deserialization of reflected property state; this is not evidence for GetFieldSize.
+- Slot 3: semantic role remains UNRESOLVED. Its body is a forwarding thunk to object-vtable byte offset +0x40; the destination method has not yet been resolved.
+- The previous slot-0/slot-1 destructor-pair interpretation remains a behavioural hypothesis only.
+- No concrete FField/FProperty allocation size has been established.
+- FPropertyLayoutValidated=NO; Stage 2 remains OPEN; Stage 3/UFunction remains BLOCKED.
+
+NEXT BOUNDED QUESTION
+Inspect the remaining vtable entries from the actual 40-vtable inventory using a separate read-only IDA reconnaissance pass. Establish the data-backed extent/shape of each table before assigning any method ordinal, then examine candidate bodies for a size-returning implementation. Keep slot names and FProperty layout unpromoted until direct evidence exists.
