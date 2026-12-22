@@ -7343,7 +7343,7 @@ CP66 therefore performs a whole-population identity audit, not a one-off offset 
 
 ### Full-population checks
 
-1. Compare every saved canonical/nested FField name pair to the raw FField header at +0x10 (CP37 name_entry_id/name_number_raw; CP38 field_name_id/field_name_number).
+1. Compare every saved canonical/nested FField name pair to the raw FField header at +0x20 (CP37 name_entry_id/name_number_raw; CP38 field_name_id/field_name_number). The +0x10 slot is Owner; +0x18 is Next.
 2. Read +0x68 from the retained raw +0x30..+0x8F extension bytes. For canonical records, compare with candidate_pointer_values[+0x68] whenever that candidate is present. Never dereference the qword as a pointer.
 3. Independently decode +0x38 from raw extension bytes and reconcile it to the saved CPF mask column for canonical rows; classify the CPF_RepNotify bit (bit 32) versus +0x68 zero/nonzero values. CPF_Net (bit 5) is counted separately and is not assumed to be a required companion.
 4. Split +0x68 into two raw little-endian uint32 words. Compare the exact pair with the raw UObject FName at +0x18 for every exported UFUNCTION. Keep the second word uninterpreted.
@@ -7716,3 +7716,51 @@ These findings are implementation/handoff defects. They do not invalidate the al
 - `FPropertyLayoutValidated=NO`; roadmap item 2 remains OPEN.
 - Keep the second FName word raw/uninterpreted and full FNamePool layout not validated.
 - Do not begin Stage 3, FunctionFlags/ParmsSize or IDA association until Stage 2's complete acceptance criteria are met.
+
+
+
+## CP68 static declaration-to-residual reconciliation — 2026-12-22
+
+This was a source/report reconciliation only. It reused the committed CP53 residual-coverage report and pinned public Unreal declarations. No CP37/CP38 SQLite database, core dump, live process, IDA database or game state was read or changed.
+
+### ByteProperty +0x70 — Enum member candidate
+
+The CP53 report's exact typed-reference inventory records:
+
+- `ByteProperty +0x70 REGISTRY_TYPE_REFERENCE=1614`; 454 of 2,068 ByteProperty rows are NULL.
+- The 1,614 non-null targets split into 1,565 `UEnum / Enum` and 49 `UEnum / UserDefinedEnum` registry matches.
+- Every non-null target is marked `UOBJECT_REGISTRY_TARGET_VERIFIED` and `UOBJECT_REGISTRY_MATCH`; NULL values remain legitimate nulls and are not failures.
+
+The pinned Unreal declaration at `UnrealEngine/UnrealEngine`, commit `57158df66100894d30bfab1ef1050c8ca62b4707`, file `Engine/Source/Runtime/CoreUObject/Public/UObject/UnrealType.h`, blob `6390b9fba64668ba1123cc6667759b5e9a5ed885`, declares `TObjectPtr<UEnum> Enum` in `FByteProperty` at line 2211.
+
+This is strong cross-evidence for the semantic candidate `FByteProperty::Enum` at captured slot +0x70. Because this public header contains 5.8-era conditional/deprecation material and is not the shipping game's exact source snapshot, retain the member label as `SUPPORTED_CANDIDATE_ONLY`; do not claim exact-build source identity.
+
+### StructProperty +0x70 — Struct member candidate
+
+The same CP53 inventory records:
+
+- `StructProperty +0x70 REGISTRY_TYPE_REFERENCE=30440`.
+- All 30,440 targets are exact USTRUCT registry matches: 30,370 `UScriptStruct / ScriptStruct` and 70 `UScriptStruct / UserDefinedStruct`.
+- All targets are marked `UOBJECT_REGISTRY_TARGET_VERIFIED` and `UOBJECT_REGISTRY_MATCH`.
+
+The same pinned `UnrealType.h` blob declares `TObjectPtr<class UScriptStruct> Struct` in `FStructProperty` at line 6408. This strongly supports `FStructProperty::Struct` for captured +0x70, but remains `SUPPORTED_CANDIDATE_ONLY` pending an exact shipping-build source/constructor cross-check.
+
+### Boundary on other raw windows
+
+The pinned `EnumProperty.h` at the same upstream commit (blob `745ea4f20fdc884b360e524df1ed6eb402881c42`) declares `FEnumProperty::UnderlyingProp` and `FEnumProperty::Enum`; the already completed CP51/CP52 row-level checks cover the nested UnderlyingType and UEnum slots. Do not reinterpret the separate residual +0x80/+0x88 qwords from CP53 as those members.
+
+The pinned `Field.h` blob `7f3d26ab5d1754c76dca54f70bfc8a9ced23288c` shows that `FFieldClass` stores its name, class/id/cast flags, superclass, default object and `ConstructFn`; it exposes no `GetSize` or class-size member. Therefore the captured FFieldClass descriptor cannot, by itself, certify the allocation extent of an individual property object. Raw qwords at +0x78/+0x80/+0x88 outside the already proven class members remain opaque until exact object-size/constructor evidence exists.
+
+The same upstream header makes some fields conditional on `WITH_EDITORONLY_DATA`, `WITH_METADATA` and `UE_WITH_CONSTINIT_UOBJECT`; for example, `FBoolProperty::SetBitFunc` exists only under `UE_WITH_CONSTINIT_UOBJECT`. The current public source also carries 5.8-era deprecation annotations. These declarations are useful semantic references, not an offset template for the estimated UE 5.4/5.5 target. No member name or offset was promoted from compile-condition assumptions.
+
+### Current Stage-2 interpretation
+
+- `FByteProperty +0x70 -> Enum`: `SUPPORTED_CANDIDATE_ONLY`; 1,614 exact UEnum targets, 454 NULL.
+- `FStructProperty +0x70 -> Struct`: `SUPPORTED_CANDIDATE_ONLY`; 30,440 exact UScriptStruct targets.
+- CP51/CP52 enum and nested-byte relations remain closed under their prior row-level evidence.
+- The unresolved nonzero qwords beyond confirmed class members are not automatically property payloads; allocation boundary remains unproven.
+- `FPropertyLayoutValidated=NO`; Stage 2 stays OPEN. No Stage 3/UFunction or IDA association.
+
+### Next bounded investigation
+
+Continue from existing reports only. Prioritize a class-by-class inventory that distinguishes (1) source-declared subclass members already covered by exact CP53/CP51/CP52 references, (2) conditional members whose compile-time feature is unknown, and (3) qwords outside any established class member range. Do not schedule a new broad core/SQLite scan until a specific unresolved relation needs row-level evidence.
