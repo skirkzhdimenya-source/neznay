@@ -8328,3 +8328,28 @@ Exact-source validation:
 - Real IDA API integration: NOT RUN.
 
 Next step remains the actual read-only run in existing IDA Pro 9.4. No core, SQLite, live process, debugger or IDB modification. `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
+
+
+## CP69 vtable common-span function-body scan — actual report and goal check (2026-12-22)
+
+Actual IDA report archived byte-identically at:
+- `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_Target_Bodies_CP69_20261222_185901.txt`
+- Git blob: `0e4e6f4c4e7048ee2dc2e0ca6e8e0a84e104b94a`.
+
+Actual execution:
+- 1,920 pointer rows from 40 vtables / 48 offsets; exactly 660 unique functions inspected.
+- `FUNC_ITEMS_ERRORS=0`; 264 functions <=0x20 bytes; 30 high-support functions (>=20 rows).
+- 64 pure immediate scalar-return patterns; 20 broader immediate-write-with-return patterns.
+- Hex-Rays 104 OK / 0 no-pseudocode / 0 errors.
+- `GETFIELDSIZE_IDENTIFIED=NO`; `IDB_MODIFIED=NO`; no process/core/SQLite/live-memory operations.
+
+Key results:
+- The common +0xD8 pointer target `0x10129F00C` is an 8-instruction forwarding thunk. It moves/adjusts arguments, loads the current object's vtable pointer, loads the function at vtable +0xE8 and tail-branches to it. Do not label +0xD8 as GetFieldSize.
+- +0xE8 contains 18 distinct implementation targets across the 40 vtables. They are larger, nontrivial methods with calls/loads/branches; the current report captures compact metrics for most, so a dedicated full inspection is still needed.
+- +0x160 has pure immediate returns matching property payload/value representation widths (e.g. Byte=1, Int/UInt32/Float=4, Int64/UInt64/Double=8, Int8=1, Int16/UInt16=2); some composite properties dispatch through nested objects or read a nested dword. Strongly consistent with element/value size rather than sizeof(FProperty), but exact method name still unconfirmed.
+- No FField/FProperty allocation size was established. These findings keep the main task on track: distinguish property payload width from FField object allocation size.
+
+Findings summary:
+- `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_Target_Bodies_CP69_20261222_185901_Findings_Summary.txt`.
+
+Next bounded action: dedicated static/read-only IDA body inspection of the exact 18 +0xE8 targets (full disassembly, pseudocode, direct call targets and xrefs), because the common +0xD8 thunk forwards there. Then trace the actual FFieldClass/allocator/GetFieldSize contract. Stage 2 remains OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction remains BLOCKED.
