@@ -656,8 +656,8 @@ Added `tools/map_asset_inventory/chest_probe/DefaultKeyProbe.csproj` and `Defaul
 
 Run from the existing `~/SilverPalaceMapInventory/chest_probe` folder:
 
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/DefaultKeyProbe.csproj" -o DefaultKeyProbe.csproj
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/DefaultKeyProbe.cs" -o DefaultKeyProbe.cs
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/tools/map_asset_inventory/chest_probe/DefaultKeyProbe.csproj" -o DefaultKeyProbe.csproj
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/tools/map_asset_inventory/chest_probe/DefaultKeyProbe.cs" -o DefaultKeyProbe.cs
     dotnet run --project DefaultKeyProbe.csproj
 
 Expected report fields include target UTOC count, encryption GUID, encrypted/index flags, key SHA-256 fingerprint, directory-index PASS/FAIL, and whether CUE4Parse subsequently mounted the reader. A PASS is the required confirmation; a fingerprint alone is not proof.
