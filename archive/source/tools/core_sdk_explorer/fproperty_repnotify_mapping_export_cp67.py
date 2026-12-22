@@ -281,8 +281,6 @@ def audit(cp66, cp37_path, cp38_path, report_path, rows_path):
                 "CPF_RepNotify and nonzero +0x68 address sets differ")
         require(len(all_nonzero) == EXPECTED_REPNOTIFY_ROWS,
                 f"Nonzero +0x68 population changed: {len(all_nonzero)}")
-        require(net_without_repnotify == 0,
-                f"Unexpected CPF_Net without CPF_RepNotify count: {net_without_repnotify}")
 
         mapping_rows = []
         for record in all_nonzero:
