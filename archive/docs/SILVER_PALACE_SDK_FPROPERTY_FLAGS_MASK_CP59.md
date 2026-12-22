@@ -1,6 +1,6 @@
 # Silver Palace FProperty EPropertyFlags mask reconciliation — CP59
 
-Status: PREPARED_NOT_RUN. This is a bounded continuation of roadmap item 2 (FField/FProperty). The user's UE 5.4/5.5 estimate is the working reference, not a proven build version.
+Status: EXECUTED_WITH_REFERENCEPARM_CONTRACT_ANOMALY. The full bit-mask cross-check passed, but the parameter implication gate reported rows with CPF_ReferenceParm missing CPF_Parm and/or CPF_OutParm. This is a bounded continuation of roadmap item 2 (FField/FProperty). The user's UE 5.4/5.5 estimate is the working reference, not a proven build version.
 
 ## Purpose
 
@@ -66,6 +66,31 @@ The runner pins both the CP59 source blob and the external ObjectMacros.h blob. 
 
 ## Exact macOS Terminal command
 
+This runner has already been executed by the user; do not ask for a repeat CP59 run. The exact immutable command used was:
+
     curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/01757c2e1dc212d59e2205fed8c48199fe27c8c0/archive/source/tools/core_sdk_explorer/fproperty_flags_mask_reconciliation_cp59_runner.py -o /tmp/sp_cp59_runner.py && python3 /tmp/sp_cp59_runner.py
 
-Prepared, not run. The source and runner are committed and read back. The user's Mac compilation, 24 self-tests and actual CP37/CP38 database audit are not yet established.
+## Actual user run — 2026-12-22
+
+Run tag: `20261222_052405_55097`.
+
+- `py_compile=PASS`; `25/25` self-tests PASS.
+- CP37/CP38 identity, size, SHA-256, schema, manifest and row counts passed. All 143,058 canonical+nested FFields were audited read-only; `CORE_READS=0`.
+- Full bit-frequency vector matches CP58 exactly: 64/64 counts, 0 mismatches.
+- Header mask: 0 unknown set bits; UE5.4/5.5 profile: 0 bits outside bit60 ceiling; NativeAccessSpecifier conflicts=0.
+- `CPF_TObjectPtr` bit56 count=6,709; highest used bit=56.
+- `CPF_ReferenceParm` bit27 appears in 4,828 rows. The pinned header comment says its companion `CPF_Parm` and `CPF_OutParm` flags should also be set. CP59 shows at least 100 rows that lack the companions, but `PARAMETER_FLAG_IMPLICATION_FAILURES=100` is capped by the report sample array and is not the exact total. This must remain an unresolved consistency anomaly, not be suppressed to force PASS.
+- CP59 aggregate failure count=1 (the parameter implication gate); `CP59_CONSISTENCY_STATUS=FAIL`; runner exit=1. This was a completed data audit with an invariant failure, not a crash.
+- Source/header/mask agreement supports +0x38 as EPropertyFlags-compatible; it does not prove the shipped fork is identical to the pinned source header.
+
+Archived readback-verified evidence:
+- Report `archive/reports/probes/SilverPalace_FProperty_Flags_Mask_CP59_20261222_052405_55097.txt`, blob `85de2e3a7d30bfc7416e4ee255f25b9608332e4a`, SHA-256 `a1c68894dc7e3b6b56de3966c378297dee2fa239bd719fbd4c3521d4da2d5665`.
+- Terminal `archive/reports/probes/SilverPalace_FProperty_Flags_Mask_CP59_Terminal_20261222_052405_55097.txt`, blob `65b59fd1ce41463197746f9fe334c49593e39ba6`, SHA-256 `6b45497e96045097d9ddd6b6c94c429dd82056d6e6dbf140ec14d461c090c8af`.
+- Receipt `archive/reports/probes/SilverPalace_FProperty_Flags_Mask_CP59_Finalization_20261222_052405_55097.txt`, blob `1d9c917be9749d2783caf4924804f4c13f385b4e`, SHA-256 `c33384d79e51da935f079f5db53508a30112c3fee40d1b83b082ba455f955711`.
+- Runner confirmed root exactly `archive/` + `j.txt`; j.txt blob `14e89f27bdb478bc3e0357b42366823d5b2cc785` unchanged; recursive tree not truncated.
+
+## Next diagnostic — CP60, not a CP59 rerun
+
+Use CP37's `owner_type_ref` joined to `sdk_type.name/object_class/source_category`, plus CP38 nested parent relations, to report exact counts for every `CPF_ReferenceParm` + `CPF_Parm` + `CPF_OutParm` combination and classify each flagged row by canonical/nested kind, owner class/name, field class and parent context. Do not remove the documented invariant. Correct CP59's capped failure count only if changing/re-running that audit becomes necessary; CP60 should independently compute exact populations.
+
+`FPropertyLayoutValidated=NO`; roadmap item 2 remains OPEN; UFunction/item 3 and IDA association remain blocked.
