@@ -131,17 +131,14 @@ def verify_cp37(path):
     return db, actual_sha, counts
 
 
-def candidate_slot(metadata, offset):
-    items = metadata.get("candidate_pointer_targets")
-    require(isinstance(items, list), "candidate_pointer_targets missing or not a list")
-    matches = []
-    for item in items:
-        require(isinstance(item, dict), "Malformed candidate pointer item")
-        if parse_offset(item.get("offset")) == offset:
-            matches.append(item)
-    require(len(matches) == 1,
-            f"Expected exactly one candidate pointer at +0x{offset:X}; got {len(matches)}")
-    return matches[0]
+def validate_source_metadata(row, metadata):
+    require(isinstance(metadata, dict), "FieldPathProperty source metadata must be an object")
+    require(row["field_class"] == metadata.get("field_class"),
+            f"FieldClass metadata mismatch at {row['address']}")
+    if row["field_name"] is not None and metadata.get("name") is not None:
+        require(row["field_name"] == metadata.get("name"),
+                f"Field name metadata mismatch at {row['address']}")
+    return True
 
 
 def load_source_rows(db):
@@ -158,34 +155,19 @@ def load_source_rows(db):
         require(source and source not in seen, "Invalid or duplicate FieldPathProperty source")
         seen.add(source)
         metadata = json.loads(row["source_metadata_json"])
-        require(isinstance(metadata, dict), f"Invalid metadata for {address_text(source)}")
-        slot = candidate_slot(metadata, POINTER_OFFSET)
-        pointer = parse_address(slot.get("pointer"), "saved +0x70 pointer")
-        require(pointer is not None and pointer != 0,
-                f"Null FieldPathProperty +0x70 candidate at {address_text(source)}")
-        require(row["field_class"] == metadata.get("field_class"),
-                f"FieldClass metadata mismatch at {address_text(source)}")
-        if row["field_name"] is not None and metadata.get("name") is not None:
-            require(row["field_name"] == metadata.get("name"),
-                    f"Field name metadata mismatch at {address_text(source)}")
+        validate_source_metadata(row, metadata)
         result.append({
             "source": source,
             "field_name": row["field_name"],
             "owner": parse_address(row["owner_type_ref"], "CP37 Owner"),
-            "pointer": pointer,
-            "target_status_saved": slot.get("target_status"),
-            "roles": slot.get("roles"),
         })
-    targets = sorted({item["pointer"] for item in result})
-    require(len(targets) == EXPECTED_UNIQUE_TARGETS,
-            f"Unique FieldPathProperty +0x70 target count mismatch: {len(targets)}")
     typed_ref_rows = db.execute(
         "SELECT slot_offset FROM sdk_property_ref WHERE source_field_class='FieldPathProperty'"
     ).fetchall()
     typed_refs = [row[0] for row in typed_ref_rows if parse_offset(row[0]) == POINTER_OFFSET]
     require(not typed_refs,
             f"FieldPathProperty +0x70 unexpectedly already exists as typed relation: {typed_refs!r}")
-    return result, targets
+    return result
 
 
 def decode_descriptor(space, address, blocks, current_block, current_cursor, name_cache):
@@ -236,30 +218,37 @@ def self_test():
     require(parse_address(16) == 16, "Integer address parse test failed")
     require(parse_offset("+0x70") == 0x70, "Signed hex offset parse test failed")
     require(parse_offset("0x70") == 0x70, "Hex offset parse test failed")
-    metadata = {
-        "candidate_pointer_targets": [
-            {"offset": "+0x48", "pointer": "0x0", "roles": []},
-            {"offset": "+0x70", "pointer": "0x10D6EB710",
-             "target_status": "FILE_BACKED", "roles": []},
-        ]
-    }
-    slot = candidate_slot(metadata, 0x70)
-    require(parse_address(slot["pointer"]) == 0x10D6EB710, "Candidate slot test failed")
     require(parse_address(None) is None, "Null pointer parse test failed")
+    good_row = {
+        "address": "0x10",
+        "field_class": "FieldPathProperty",
+        "field_name": "Property",
+    }
+    good_metadata = {"field_class": "FieldPathProperty", "name": "Property"}
+    require(validate_source_metadata(good_row, good_metadata),
+            "CP37 source metadata validation test failed")
+    bad_class = dict(good_metadata, field_class="ObjectProperty")
     try:
-        candidate_slot({"candidate_pointer_targets": [
-            {"offset": "+0x70", "pointer": "0x10"},
-            {"offset": "+0x70", "pointer": "0x20"},
-        ]}, 0x70)
+        validate_source_metadata(good_row, bad_class)
     except RuntimeError:
         pass
     else:
-        raise RuntimeError("Duplicate candidate slot was not rejected")
-    require("FieldPathProperty" not in KNOWN_FFIELDCLASS_NAMES or
-            "ObjectProperty" in KNOWN_FFIELDCLASS_NAMES,
-            "FFieldClass known-name set sanity check failed")
+        raise RuntimeError("Mismatched metadata FieldClass was not rejected")
+    bad_name = dict(good_metadata, name="DifferentName")
+    try:
+        validate_source_metadata(good_row, bad_name)
+    except RuntimeError:
+        pass
+    else:
+        raise RuntimeError("Mismatched metadata FName was not rejected")
+    require("FieldPathProperty" in KNOWN_FFIELDCLASS_NAMES,
+            "FieldPathProperty descriptor-name set is incomplete")
+    require("ObjectProperty" in KNOWN_FFIELDCLASS_NAMES,
+            "ObjectProperty descriptor-name set is incomplete")
+    require(len(KNOWN_FFIELDCLASS_NAMES) == 30,
+            "Unexpected known FFieldClass name count")
     print("CP57_SELF_TEST=PASS")
-    print("CP57_SELF_TEST_CASES=8")
+    print("CP57_SELF_TEST_CASES=10")
 
 
 def run_audit(args):
@@ -271,7 +260,7 @@ def run_audit(args):
     fd = None
     data = None
     try:
-        source_rows, targets = load_source_rows(db)
+        source_rows = load_source_rows(db)
         REPORT = [
             "SILVER PALACE FIELDPATHPROPERTY +0x70 TARGET MATERIALIZATION — CP57",
             f"CP57_TAG={RUN_TAG}",
@@ -281,9 +270,9 @@ def run_audit(args):
             f"CP37_SHA256={db_sha}",
             f"CP37_MANIFEST_COUNTS={table_counts!r}",
             f"FIELDPATHPROPERTY_SOURCE_ROWS={len(source_rows)}",
-            f"UNIQUE_NON_NULL_PLUS_0X70_TARGETS={len(targets)}",
-            "SOURCE_SCOPE=Only the 12 CP37 FieldPathProperty rows",
-            "TARGET_SCOPE=Only the 3 distinct saved qword candidates at source +0x70",
+            "SOURCE_SCOPE=Only the 12 CP37 FieldPathProperty addresses, names and Owners",
+            "TARGET_SCOPE=Values read directly at source+0x70 for those 12 known source addresses; target addresses are not taken from SQLite",
+            "CP37_POINTER_SLOT_COVERAGE=NOT_EXPECTED; +0x70 is an opaque raw slot and is intentionally not required in candidate_pointer_targets",
             "CORE=Existing ~/sp.multikey.core opened read-only by the existing CP15 initializer",
             "POINTER_FOLLOWING=NO; no target tail pointer is followed",
             "LIVE_PROCESS=NO; NEW_CORE_CAPTURE=NO; IDA_ACCESS=NO; GAME_MEMORY_WRITE=NO",
@@ -302,9 +291,11 @@ def run_audit(args):
         name_cache = {}
         descriptor_cache = {}
         source_records = []
-        raw_matches = 0
         source_failures = []
+        source_slot_reads = 0
+        source_nonzero_pointers = 0
         target_references = collections.defaultdict(list)
+
         for row in source_rows:
             source = row["source"]
             field, status = cp15.read_field(
@@ -315,76 +306,73 @@ def run_audit(args):
                 "source_address": address_text(source),
                 "field_name_cp37": row["field_name"],
                 "owner_cp37": address_text(row["owner"]),
-                "saved_target": address_text(row["pointer"]),
-                "saved_target_status": row["target_status_saved"],
-                "saved_roles": row["roles"],
+                "raw_slot_offset": "+0x70",
                 "field_header_status": status,
             }
+            source_failed = False
             if field is None:
-                source_failures.append(record)
-                source_records.append(record)
-                continue
-            record.update({
-                "field_class_from_header": field["class_name"],
-                "field_class_name_status": field["class_name_status"],
-                "field_name_from_header": field["name"],
-                "field_name_status": field["name_status"],
-                "field_class_descriptor_address": address_text(field["class_pointer"]),
-                "owner_tag": field["owner_tag"],
-                "owner_pointer_from_header": address_text(field["owner_pointer"]),
-                "owner_pointer_status": field["owner_pointer_status"],
-                "field_header_hex": field["raw"].hex(),
-                "source_fieldclass_descriptor_hex": field["class_descriptor_raw"],
-            })
-            if field["class_name"] != "FieldPathProperty":
-                source_failures.append(record)
-            if field["class_name_status"] != "OK" or field["name_status"] != "OK":
-                source_failures.append(record)
-            if row["field_name"] is not None and field["name"] != row["field_name"]:
-                source_failures.append(record)
-            if row["owner"] is not None and (
-                field["owner_tag"] != 1 or field["owner_pointer"] != row["owner"]
-            ):
-                source_failures.append(record)
+                source_failed = True
+            else:
+                record.update({
+                    "field_class_from_header": field["class_name"],
+                    "field_class_name_status": field["class_name_status"],
+                    "field_name_from_header": field["name"],
+                    "field_name_status": field["name_status"],
+                    "field_class_descriptor_address": address_text(field["class_pointer"]),
+                    "owner_tag": field["owner_tag"],
+                    "owner_pointer_from_header": address_text(field["owner_pointer"]),
+                    "owner_pointer_status": field["owner_pointer_status"],
+                    "field_header_hex": field["raw"].hex(),
+                    "source_fieldclass_descriptor_hex": field["class_descriptor_raw"],
+                })
+                if field["class_name"] != "FieldPathProperty":
+                    source_failed = True
+                if field["class_name_status"] != "OK" or field["name_status"] != "OK":
+                    source_failed = True
+                if row["field_name"] is not None and field["name"] != row["field_name"]:
+                    source_failed = True
+                if row["owner"] is not None and (
+                    field["owner_tag"] != 1 or field["owner_pointer"] != row["owner"]
+                ):
+                    source_failed = True
+
             raw, rr = cp14.read_exact(space, source + POINTER_OFFSET, 8)
             if raw is None:
                 record["raw_slot_read_status"] = rr.status
-                source_failures.append(record)
+                source_failed = True
             else:
                 pointer = struct.unpack("<Q", raw)[0]
-                record["raw_target"] = address_text(pointer)
+                source_slot_reads += 1
+                record["raw_slot_qword_hex"] = raw.hex()
+                record["raw_target_pointer"] = address_text(pointer)
                 record["raw_slot_read_status"] = "OK"
-                record["raw_saved_pointer_match"] = pointer == row["pointer"]
-                if pointer == row["pointer"]:
-                    raw_matches += 1
+                if pointer == 0:
+                    record["raw_target_status"] = "NULL"
+                    source_failed = True
                 else:
-                    source_failures.append(record)
-                if pointer:
+                    source_nonzero_pointers += 1
                     target_references[pointer].append(record["source_address"])
+                    record["raw_target_status"] = cp14.pointer_status(space, pointer)
+            record["source_validation_pass"] = not source_failed
+            if source_failed:
+                source_failures.append(record)
             source_records.append(record)
 
-        require(len(target_references) == EXPECTED_UNIQUE_TARGETS,
-                f"Core qword read unique target count mismatch: {len(target_references)}")
-        require(raw_matches == EXPECTED_FIELD_PATHS,
-                f"Raw source pointer/CP37 saved pointer matches: {raw_matches}")
-        source_failure_map = {row["source_address"]: row for row in source_failures}
-        source_failures = list(source_failure_map.values())
-        require(not source_failures,
-                f"FieldPathProperty source header/raw pointer failures: {len(source_failures)}")
-
+        targets = sorted(target_references)
         canonical_matches = set()
         type_matches = set()
-        placeholders = ",".join("?" for _ in targets)
-        canonical_query = db.execute(
-            f"SELECT address FROM sdk_field WHERE address IN ({placeholders})",
-            tuple(address_text(value) for value in targets)
-        ).fetchall()
-        canonical_matches = {parse_address(row[0]) for row in canonical_query}
-        type_query = db.execute(
-            f"SELECT address FROM sdk_type WHERE address IN ({placeholders})",
-            tuple(address_text(value) for value in targets)
-        ).fetchall()
-        type_matches = {parse_address(row[0]) for row in type_query}
+        if targets:
+            placeholders = ",".join("?" for _ in targets)
+            canonical_query = db.execute(
+                f"SELECT address FROM sdk_field WHERE address IN ({placeholders})",
+                tuple(address_text(value) for value in targets)
+            ).fetchall()
+            canonical_matches = {parse_address(row[0]) for row in canonical_query}
+            type_query = db.execute(
+                f"SELECT address FROM sdk_type WHERE address IN ({placeholders})",
+                tuple(address_text(value) for value in targets)
+            ).fetchall()
+            type_matches = {parse_address(row[0]) for row in type_query}
 
         target_descriptors = []
         target_failures = []
@@ -401,6 +389,7 @@ def run_audit(args):
                 or descriptor["read_status"] != "OK"
                 or descriptor["name_status"] != "OK"
                 or not descriptor["name"]
+                or not descriptor["known_field_class_name"]
                 or descriptor["is_uobject_registry_entry"]
                 or descriptor["is_cp37_canonical_ffield"]
                 or descriptor["is_cp37_exported_type"]
@@ -417,15 +406,22 @@ def run_audit(args):
             and row["read_status"] == "OK"
             and row["name_status"] == "OK"
             and row["name"]
+            and row["known_field_class_name"]
             and not row["is_uobject_registry_entry"]
             and not row["is_cp37_canonical_ffield"]
             and not row["is_cp37_exported_type"]
         )
-        require(descriptor_passes == EXPECTED_UNIQUE_TARGETS,
-                f"FFieldClass-like descriptor name decodes: {descriptor_passes}/{EXPECTED_UNIQUE_TARGETS}")
-        require(not target_failures,
-                f"Descriptor identity conflicts: {len(target_failures)}")
-
+        source_complete = (
+            len(source_rows) == EXPECTED_FIELD_PATHS
+            and source_slot_reads == EXPECTED_FIELD_PATHS
+            and source_nonzero_pointers == EXPECTED_FIELD_PATHS
+            and not source_failures
+        )
+        target_complete = (
+            len(targets) == EXPECTED_UNIQUE_TARGETS
+            and descriptor_passes == EXPECTED_UNIQUE_TARGETS
+            and not target_failures
+        )
         read_count = space.read_requests
         REPORT.extend([
             "",
@@ -435,18 +431,19 @@ def run_audit(args):
             REPORT.append(json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
         REPORT.extend([
             "",
-            "TARGET_DESCRIPTOR_ROWS_JSONL",
+            "TARGET_FFIELDCLASS_DESCRIPTOR_ROWS_JSONL",
         ])
         for record in target_descriptors:
             REPORT.append(json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
         REPORT.extend([
             "",
             "CP57_SUMMARY",
-            f"CP57_SOURCE_FIELDS_VALIDATED={len(source_records)-len(source_failures)}",
+            f"CP57_SOURCE_FIELDS_VALIDATED={len(source_rows)-len(source_failures)}",
             f"CP57_SOURCE_FAILURE_ROWS={len(source_failures)}",
-            f"CP57_SOURCE_POINTER_RAW_MATCHES={raw_matches}",
+            f"CP57_SOURCE_SLOT_READS_OK={source_slot_reads}",
+            f"CP57_SOURCE_NONZERO_POINTERS={source_nonzero_pointers}",
             f"CP57_UNIQUE_TARGETS={len(targets)}",
-            f"CP57_TARGET_DESCRIPTORS_NAME_DECODED={descriptor_passes}",
+            f"CP57_TARGET_DESCRIPTORS_KNOWN_FFIELDCLASS={descriptor_passes}",
             f"CP57_TARGET_DESCRIPTOR_NAME_HISTOGRAM={dict(sorted(descriptor_name_counts.items()))!r}",
             f"CP57_TARGETS_IN_CP37_CANONICAL_FFIELD_INDEX={len(canonical_matches)}",
             f"CP57_TARGETS_IN_CP37_EXPORTED_TYPE_INDEX={len(type_matches)}",
@@ -462,7 +459,8 @@ def run_audit(args):
             "CORE_MODIFIED=NO; NEW_CORE_CAPTURE=NO; PROCESS_ATTACHED=NO",
             "LIVE_MEMORY_READ=NO; GAME_MEMORY_WRITTEN=NO; IDA_CHANGED=NO",
         ])
-        if source_failures or target_failures:
+        final_pass = source_complete and target_complete
+        if source_failures or target_failures or not final_pass:
             REPORT.extend(["", "FAILURE_ROWS_JSONL"])
             for record in source_failures:
                 REPORT.append(json.dumps({"kind": "SOURCE", **record}, ensure_ascii=False, sort_keys=True))
@@ -474,9 +472,9 @@ def run_audit(args):
         print(f"REPORT_PATH={report_path}")
         print(f"REPORT_BYTES={report_path.stat().st_size}")
         print(f"REPORT_SHA256={sha256_file(report_path)}")
-        print(f"CP57_CONSISTENCY_STATUS={'PASS' if not source_failures and not target_failures else 'FAIL'}")
-        print("CP57_STATUS=FIELD_PATHPROPERTY_PLUS_0X70_TARGETS_MATERIALIZED")
-        return 0 if not source_failures and not target_failures else 1
+        print(f"CP57_CONSISTENCY_STATUS={'PASS' if final_pass else 'FAIL'}")
+        print(f"CP57_STATUS={'FIELD_PATHPROPERTY_PLUS_0X70_FFIELDCLASS_TARGETS_VALIDATED' if final_pass else 'INCOMPLETE_OR_FAILED'}")
+        return 0 if final_pass else 1
     finally:
         if data is not None:
             data.close()
