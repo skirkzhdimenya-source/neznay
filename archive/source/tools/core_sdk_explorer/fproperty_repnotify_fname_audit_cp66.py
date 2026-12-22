@@ -533,6 +533,8 @@ def audit_database(db37, db38, upstream_info):
     canonical_count = len(field_rows)
     require(nested_count == len(nested_rows), "nested processing count mismatch")
 
+    require(set(canonical_owner).isdisjoint(set(nested_parent)),
+            "Canonical and nested FField address sets overlap")
     relation_children = set()
     relation_keys = set()
     for rel in relations:
@@ -759,6 +761,26 @@ def self_test():
         "properties_size_candidate", "source_metadata_json",
     ], "CP66 self-test schema")
     tests += 1
+    schema_db.execute("CREATE TABLE sdk_field(address TEXT, field_name TEXT, field_class TEXT, owner_type_ref TEXT, next_field_ref TEXT, element_size_candidate INTEGER, value_34_raw INTEGER, flags_38_raw_candidate TEXT, value_40_raw INTEGER, offset_internal_candidate INTEGER, source_metadata_json TEXT)")
+    verify_table_columns(schema_db, "sdk_field", [
+        "address", "field_name", "field_class", "owner_type_ref", "next_field_ref",
+        "element_size_candidate", "value_34_raw", "flags_38_raw_candidate",
+        "value_40_raw", "offset_internal_candidate", "source_metadata_json",
+    ], "CP66 self-test sdk_field schema")
+    tests += 1
+    schema_db.execute("CREATE TABLE sdk_nested_ffield(address TEXT, field_name TEXT, field_class TEXT, owner_parent_field_ref TEXT, next_field_ref TEXT, owner_tag INTEGER, name_match INTEGER, source_metadata_json TEXT)")
+    verify_table_columns(schema_db, "sdk_nested_ffield", [
+        "address", "field_name", "field_class", "owner_parent_field_ref", "next_field_ref",
+        "owner_tag", "name_match", "source_metadata_json",
+    ], "CP66 self-test nested schema")
+    tests += 1
+    schema_db.execute("CREATE TABLE sdk_nested_ffield_relation(parent_field_ref TEXT, slot_offset TEXT, nested_field_ref TEXT, parent_field_name TEXT, parent_field_class TEXT, nested_field_name TEXT, nested_field_class TEXT, name_rule_expected TEXT, name_rule_match INTEGER, validation_status TEXT)")
+    verify_table_columns(schema_db, "sdk_nested_ffield_relation", [
+        "parent_field_ref", "slot_offset", "nested_field_ref", "parent_field_name",
+        "parent_field_class", "nested_field_name", "nested_field_class",
+        "name_rule_expected", "name_rule_match", "validation_status",
+    ], "CP66 self-test relation schema")
+    tests += 1
     try:
         verify_table_columns(schema_db, "sdk_type", ["address", "canonical_type_ref"],
                              "CP66 self-test negative schema")
@@ -783,7 +805,7 @@ def self_test():
     tests += 1
     print("CP66_SELF_TEST=PASS")
     print(f"CP66_SELF_TEST_CASES={tests}")
-    print("CP66_SELF_TEST_NEGATIVE_CASES=2")
+    print("CP66_SELF_TEST_NEGATIVE_CASES=3")
     return 0
 
 
