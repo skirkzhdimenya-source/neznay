@@ -1,6 +1,7 @@
+
 # Silver Palace FBoolProperty payload semantic reconciliation — CP65
 
-Status: **PREPARED_NOT_RUN**. CP65 is a bounded Stage-2 probe for roadmap item 2 (FField/FProperty). The source and runner are committed and read back. No CP65 macOS compile, self-test or CP37/CP38 audit result is claimed yet. `FPropertyLayoutValidated=NO` remains.
+Status: **COMPLETE / PASS**. User-run CP65 completed on macOS at tag `20261222_074020_4858`; compile, 21 self-tests, CP37/CP38 audit and automatic GitHub archival passed. BoolProperty payload semantics are supported across all 20,672 canonical+nested rows, but `+0x70` member names remain not promoted and `FPropertyLayoutValidated=NO` remains.
 
 ## Purpose
 
@@ -100,3 +101,52 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/7bce3f
 ```
 
 **PREPARED_NOT_RUN.** The current assistant environment has not executed CP65 py_compile, its self-tests or the CP37/CP38 audit. Do not treat any CP65 status as passed until the user-run transcript and archived full report are inspected.
+
+## CP65 actual user run — BoolProperty payload reconciled (2026-12-22)
+
+Run tag: `20261222_074020_4858`.
+
+### Execution and input verification
+
+- CP65 source commit/blob: `b38330d75a605f6599d385a14ea21db27b5c0279` / `8add20abc1c7e54ceb678af7d78dc9ba4b00d2c0`; exact download verified.
+- Pinned UnrealType.h commit/blob: `57158df66100894d30bfab1ef1050c8ca62b4707` / `6390b9fba64668ba1123cc6667759b5e9a5ed885`; exact download verified.
+- `py_compile=PASS`; self-tests `21/21 PASS` (5 negative cases); audit exit 0; `CP65_CONSISTENCY_STATUS=PASS`; failure rows 0; runner exit 0.
+- CP37 and CP38 hashes, sizes, schemas, manifest provenance and exact table counts all matched pinned expectations. Scope remained `READ_ONLY_CP37_CP38_SQLITE_ONLY`; core reads 0; no new capture, live process, IDA, game-memory or database writes.
+
+### Canonical BoolProperty — 20,576 rows
+
+- Descriptor histogram exactly reproduced CP49:
+  - `(FieldSize=1, ByteOffset=0, ByteMask=1, FieldMask=0xFF)`: 17,068 native bool.
+  - `(1,0,1,1)`: 1,130 bitfield.
+  - `(1,0,2,2)`: 636; `(1,0,4,4)`: 448; `(1,0,8,8)`: 352; `(1,0,16,16)`: 280; `(1,0,32,32)`: 246; `(1,0,64,64)`: 224; `(1,0,128,128)`: 192.
+- Kind totals: 17,068 native bool and 3,508 bitfield.
+- `FieldSize=1` in 20,576/20,576; captured `ByteOffset=0` in 20,576/20,576.
+- `FieldSize` vs saved `ElementSize` mismatches 0; missing field names 0; missing Owner/Offset_Internal 0.
+- Owner+Offset_Internal groups 18,230; multi-field groups 653. ByteMask overlap groups/pairs 0/0; effective FieldMask overlap groups/pairs 0/0; mixed native-bool/bitfield groups 0.
+
+### Nested BoolProperty — 96 rows
+
+- All 96 descriptors are `(1,0,1,0xFF)` and classify as native bool.
+- FieldSize / saved +0x30 ElementSize mismatches 0; saved ElementSize is 1 in 96/96.
+- ByteOffset is 0 in 96/96; missing names 0; missing parent refs 0.
+
+### Combined interpretation
+
+- Total rows 20,672: native bool 17,164; bitfield 3,508; invalid descriptors 0.
+- `FieldSize=ElementSize` across 20,672/20,672; ByteOffset zero across all canonical and nested rows.
+- ByteMask and effective FieldMask overlap gates both PASS. No mixed native-bool/bitfield owner+offset groups were present.
+- Captured +0x70 first-four-byte payload strongly supports the `FieldSize`, `ByteOffset`, `ByteMask`, `FieldMask` semantic model for this build. Native bool uses `FieldMask=0xFF` and `ByteMask=1`: reads/clears address the full byte, while setting true writes bit 0. Bitfield descriptors have `FieldMask=ByteMask`, with disjoint masks among fields sharing an owner and offset.
+- This does not prove that the target game's fork preserves the exact upstream physical member layout. Keep the four generic member names and +0x70 physical offset as `SUPPORTED_NOT_PROMOTED`; no IDA or core follow-up was performed.
+
+### Archived artifacts
+
+- Full report: `archive/reports/probes/SilverPalace_BoolProperty_Payload_Semantic_CP65_20261222_074020_4858.txt`; 9,691 bytes; SHA-256 `8a47da6c650c6dd1d5c0c12a4a70884f789870813914cdd2ba86a43ca791ab5b`; Git blob `362d3650529d1937e0b2a580fe72e67059a8391c`; readback VERIFIED.
+- Terminal log: `archive/reports/probes/SilverPalace_BoolProperty_Payload_Semantic_CP65_Terminal_20261222_074020_4858.txt`; 2,907 bytes; SHA-256 `b817da164c6aa233b3f303466a28513ec909022c02a0158b50daa2a53bc2964b`; Git blob `e8acae1a35524a2ea9d7c08934d078c7346d183a`; readback VERIFIED.
+- Finalization receipt: `archive/reports/probes/SilverPalace_BoolProperty_Payload_Semantic_CP65_Finalization_20261222_074020_4858.txt`; 1,598 bytes; SHA-256 `53fe5bd20db0690f8d9c99bc5527401f5a9d5ee4d27b0f8614ea1d9bdce97cfb`; Git blob `07ae4fd57c0cb52f2ec8086d28b2f61fcdd9f30b`; readback VERIFIED.
+- User terminal output normalized as `archive/reports/probes/SilverPalace_BoolProperty_Payload_Semantic_CP65_Chat_Receipt_20261222_074020_4858.txt` (separate from runner's terminal log).
+- Runner verified report/log/receipt Git blobs and byte-identical readback. The pre-upload HTTP 404 checks were expected existence checks before timestamped files were created; uploads then completed successfully.
+- Final runner state: root exactly `archive/` + `j.txt`; `j.txt` blob unchanged `14e89f27bdb478bc3e0357b42366823d5b2cc785`; tree 583 entries, `truncated=false`.
+
+### Roadmap status
+
+`CP65_STATUS=BOOLPROPERTY_PAYLOAD_SEMANTIC_RECONCILIATION_COMPLETE`; `CP65_BOOLPROPERTY_PAYLOAD_STATUS=SUPPORTED_NOT_PROMOTED`. This closes the BoolProperty payload semantic subtask only. `FPropertyLayoutValidated=NO`; roadmap item 2 remains OPEN; UFunction/item 3 and IDA association remain blocked.
