@@ -6996,3 +6996,41 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/a9bb8d
 ### Stage-2 gate unchanged
 
 CP62, even if fully successful, validates only the OptionalProperty value-child relation. Keep `FPropertyLayoutValidated=NO` and roadmap item 2 OPEN until the remaining common-header and subclass payload gates close. Do not start UFunction/item 3, CP38/core live reads, IDA association or game writes.
+
+
+## CP62 result — OptionalProperty ValueProperty relation validated (2026-12-22)
+
+### Execution and input verification
+
+- Run tag: 20261222_064654_85146.
+- The user-run macOS runner downloaded the pinned CP62 source and reported DOWNLOAD_CP62_SOURCE=VERIFIED.
+- py_compile=PASS; all 20 self-tests passed, including 12 negative cases. Audit exit status 0; CP62_CONSISTENCY_STATUS=PASS; CP62_FAILURE_ROWS=0.
+- Scope remained READ_ONLY_CP37_CP38_SQLITE_ONLY: CP37 and CP38 SQLite only, no core reads or new core capture, no live process, no IDA, no game-memory writes, and no database writes.
+- CP37 identity verified: 998,715,392 bytes; SHA-256 20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0; counts sdk_type=40,639, sdk_field=132,274, sdk_property_ref=234,149.
+- CP38 identity verified: 53,800,960 bytes; SHA-256 17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd; counts sdk_nested_ffield=10,784, sdk_nested_ffield_relation=10,784.
+
+### Captured-build result
+
+- OPTIONALPROPERTY_ROWS=35; OPTIONALPROPERTY_PLUS0X70_RELATIONS=35; 35 unique nested children; zero row failures.
+- Exact CP37 parent raw pointer to CP38 nested child address: 35/35.
+- Relation name-rule match: 35/35.
+- Child Owner parent identity and Owner tag 0: 35/35.
+- Child FFieldClass belongs to the canonical CP37 field-class set: 35/35.
+- Owner source categories: 13 UCLASS and 22 USCRIPTSTRUCT.
+- Child classes: BoolProperty=2, DoubleProperty=2, EnumProperty=4, FloatProperty=12, IntProperty=1, ObjectProperty=1, StructProperty=13.
+- Together with the pinned PropertyOptional.h declaration (FOptionalPropertyLayout::ValueProperty is an FProperty*; FOptionalProperty inherits the layout), the row-level evidence validates the captured-build mapping OptionalProperty +0x70 to FOptionalPropertyLayout::ValueProperty.
+- Parent +0x34 and +0x40 are zero across 35/35 rows each, but remain semantically unnamed. Parent +0x38 remains a raw flags-mask observation; +0x44 remains a raw Offset_Internal candidate. No member-name promotion was made for these fields.
+- Parent and child ElementSize candidates were both present for all 35 rows; parent candidate was greater than child candidate in all 35/35 comparisons. This is correlation only. FOptionalPropertyLayout::CalcSize() was not validated because child GetMinAlignment and intrusive-unset-state data are absent from CP37/CP38.
+
+### Archived artifacts and repository checks
+
+- Full report: archive/reports/probes/SilverPalace_OptionalProperty_ValueChild_CP62_20261222_064654_85146.txt; 29,567 bytes; SHA-256 04cd3d0ca7a24f7580526caef9648b53a918cea69f6bed489f59defe13e0e12b; Git blob a4784ebb9026db9516eaaae6ec7ba7db6555fe41; report commit 51c0be01a94dba5db3e4b406faf7c6f37dcc7bd5.
+- Runner terminal log: archive/reports/probes/SilverPalace_OptionalProperty_ValueChild_CP62_Terminal_20261222_064654_85146.txt; 2,430 bytes; SHA-256 883d11fd5067785b281cbf55121b39e1835c8afc6a691aa6b7d4798a388238df; Git blob ec127f27fe2e30f8dec5ee7b2193d91d854125b4; commit 8339a33002767c96e3baf219ef1826b9c9a0c004.
+- Finalization receipt: archive/reports/probes/SilverPalace_OptionalProperty_ValueChild_CP62_Finalization_20261222_064654_85146.txt; 1,597 bytes; SHA-256 50883598b19057fa2095613b874628f4aaed6b9f3a993c172221edbdc7d1ce02; Git blob 45ed67b16a0e70efa304769a8e429a9d0fb98b03; commit cddd02f5d54c77ec6c5c3d5892ce1f3b4263d557.
+- User-provided terminal output is preserved separately as a normalized Chat Receipt (not byte-identical to the local terminal log): archive/reports/probes/SilverPalace_OptionalProperty_ValueChild_CP62_Chat_Receipt_20261222_064654_85146.txt. Git blob f87ee3f5e0846784a60245718bcee62df72e1a01.
+- The runner verified all three generated artifacts by readback. Its final repository checks passed: root exactly archive/ + j.txt; j.txt blob 14e89f27bdb478bc3e0357b42366823d5b2cc785 unchanged; recursive tree complete (truncated=false, 562 entries at runner finalization).
+- Assistant-side commit adds the Chat Receipt and updates this worklog and the CP62 guide; the post-commit readback and repository invariants are recorded after the commit is created.
+
+### Unchanged Stage-2 gate and next bounded work
+
+CP62 validates one subclass payload relation, not the entire FField/FProperty layout. Keep FPropertyLayoutValidated=NO and roadmap item 2 OPEN. Do not start UFunction/item 3 or IDA association. Continue within saved offline CP37/CP38 evidence only, focusing on the still-unresolved common-header semantics (+0x34, +0x40, +0x44) and remaining subclass payload gates. Do not infer names from zero values or offset patterns.

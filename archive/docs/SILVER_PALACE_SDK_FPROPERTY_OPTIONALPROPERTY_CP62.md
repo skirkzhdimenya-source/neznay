@@ -1,6 +1,6 @@
 # Silver Palace OptionalProperty value-child semantic audit — CP62
 
-Status: **PREPARED_NOT_RUN**. CP62 is a bounded continuation of roadmap item 2 (FField/FProperty). The source and runner are committed and read back from `main`; no macOS compile, self-test or CP37/CP38 audit result is claimed yet. `FPropertyLayoutValidated=NO` remains.
+Status: **OPTIONALPROPERTY_VALUEPROPERTY_RELATION_VALIDATED**. The user-run macOS runner completed successfully: py_compile passed, 20/20 self-tests passed (12 negative cases), the CP37/CP38 audit passed with zero failures, and all 35 OptionalProperty child relations matched. `FPropertyLayoutValidated=NO` remains because this closes only one subclass relation.
 
 ## Purpose
 
@@ -72,6 +72,19 @@ The runner pins the immutable source commit/blob, runs `py_compile`, requires th
 curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/a9bb8d0e780b1e33b9317965850859ba5d7c5081/archive/source/tools/core_sdk_explorer/optionalproperty_value_child_semantic_audit_cp62_runner.py -o /tmp/sp_cp62_runner.py && python3 /tmp/sp_cp62_runner.py
 ```
 
-## Current gate
+## Execution result — 2026-12-22
 
-**PREPARED_NOT_RUN.** The exact macOS runner must first report `py_compile=PASS` and 20/20 self-tests. After execution, inspect every OptionalProperty parent/child row and any failures before promoting the member mapping. Even a clean CP62 result closes only this one subclass payload relation: `FPropertyLayoutValidated=NO`, roadmap item 2 remains OPEN, and UFunction/item 3 plus IDA association remain blocked.
+- Run tag: 20261222_064654_85146.
+- py_compile passed; all 20 self-tests passed (12 negative cases); audit exit 0; consistency PASS; zero failure rows.
+- CP37 and CP38 file hashes, manifest counts and expected populations were verified by the runner.
+- All 35 OptionalProperty +0x70 parent pointers matched their CP38 nested child addresses; 35/35 name-rule matches; 35/35 Owner parent/tag-0 matches; 35/35 child field classes in the canonical FieldClass set.
+- Pinned source declaration plus captured row-level matches validate the captured-build mapping +0x70 to FOptionalPropertyLayout::ValueProperty.
+- Parent ElementSize candidate exceeded child candidate in all 35 rows; no CalcSize() formula was inferred. +0x34/+0x40 remain unnamed zero-valued fields, +0x38 remains raw flags, and +0x44 remains an Offset_Internal candidate.
+- Full report: archive/reports/probes/SilverPalace_OptionalProperty_ValueChild_CP62_20261222_064654_85146.txt.
+- Terminal log: archive/reports/probes/SilverPalace_OptionalProperty_ValueChild_CP62_Terminal_20261222_064654_85146.txt.
+- Finalization receipt: archive/reports/probes/SilverPalace_OptionalProperty_ValueChild_CP62_Finalization_20261222_064654_85146.txt.
+- Normalized user chat receipt: archive/reports/probes/SilverPalace_OptionalProperty_ValueChild_CP62_Chat_Receipt_20261222_064654_85146.txt.
+
+## Stage-2 gate unchanged
+
+CP62 closes only the OptionalProperty ValueProperty relation. FPropertyLayoutValidated=NO; roadmap item 2 remains OPEN. Continue only with bounded offline CP37/CP38 checks for remaining common-header and subclass payload semantics. UFunction/item 3 and IDA association remain blocked until the complete Stage-2 gate is closed.
