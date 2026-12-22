@@ -1,0 +1,13 @@
+SILVER PALACE CP66 FINALIZATION RECEIPT
+CP66_TAG=20261222_083341_23927
+PROBE_EXIT_STATUS=0
+GITHUB_ARCHIVE_STATUS=REPORT_AND_TERMINAL_SUCCESS
+PRE_ARCHIVE={"j_txt_blob": "14e89f27bdb478bc3e0357b42366823d5b2cc785", "root_entries": ["archive", "j.txt"], "tree_entries": 595, "tree_truncated": false}
+POST_REPORT_AND_LOG={"j_txt_blob": "14e89f27bdb478bc3e0357b42366823d5b2cc785", "root_entries": ["archive", "j.txt"], "tree_entries": 597, "tree_truncated": false}
+TERMINAL_LOG={"blob": "abbaf6a5522dc85c2b0be5dfcf4ab2c7b5405431", "bytes": 4816, "commit": "6583e0c75241b4dfcc143af42c820fe2d8912846", "path": "archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_Terminal_20261222_083341_23927.txt", "readback": "VERIFIED", "sha256": "45faa3c6fd29ee8672bd55670b455395e4befe362662f28d467d655c1e3f988d"}
+FPropertyLayoutValidated=NO
+UFUNCTION_STAGE=NOT_STARTED
+CORE_READS=0
+DATABASE_WRITES=NO
+ARCHIVED_FILE={"blob": "85af2c2c2f82964777e1f1c00f70153d11378a92", "bytes": 8158, "commit": "9c36357e30636211ee63eb80f683dd75cbe341cc", "path": "archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_20261222_083341_23927.txt", "readback": "VERIFIED", "sha256": "89364782c04df6052d0057e6d91d192a26e0d184f39f34dc079f730000aa268a"}
+ARCHIVED_FILE={"blob": "abbaf6a5522dc85c2b0be5dfcf4ab2c7b5405431", "bytes": 4816, "commit": "6583e0c75241b4dfcc143af42c820fe2d8912846", "path": "archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_Terminal_20261222_083341_23927.txt", "readback": "VERIFIED", "sha256": "45faa3c6fd29ee8672bd55670b455395e4befe362662f28d467d655c1e3f988d"}
