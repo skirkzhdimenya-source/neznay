@@ -137,13 +137,32 @@ python3 /tmp/sp_cp70_runner.py
 
 The runner pins analyzer commit/blob above. It must archive the full report, terminal log and finalization receipt and verify each by readback. Probe result and GitHub archive result remain separate.
 
-## 5. Roadmap state
+## 5. Actual CP70 identity audit result — completed 2026-12-22
 
-No CP70 identity audit result is claimed yet. After that one run, review the identity report; address identity alone does not determine a semantic member name or pointer role.
+User-side run:
+- Tag: `20261222_161859_525`.
+- Exact runner: `868494c27db4574a0329c9fd0b56210013ceae97`, blob `0587886278bc7c1194241fe433cdf846326879ed`.
+- Exact analyzer: `2f28020bdea14cc54b78d0eccc3a4fce378171aa`, blob `bcbe960e2f48844946e59d22a83c3533cd0b7148`.
+- `py_compile`, 30 source tests (12 negative, 4 ambiguity), 13 fake-GitHub archive cases and full CLI integration passed.
+- Real read-only CP37/CP38 audit completed with `PROBE_EXIT_STATUS=0`; archive completed with `GITHUB_ARCHIVE_STATUS=SUCCESS`.
+- CP37/CP38 were opened with `mode=ro` and `PRAGMA query_only=ON`; initial/final hashes matched. No core, IDA database, live process, game memory or database writes.
+
+Results:
+- `CANONICAL_FFIELD_IDENTITIES=132274`; `NESTED_FFIELD_IDENTITIES=10784`.
+- `FFIELDCLASS_DESCRIPTOR_CONFLICTS=0`; canonical/nested address overlap is zero.
+- `NESTED_UOBJECT_IDENTITIES_INDEXED=7196`; this is reuse of existing CP18 metadata as an identity index, not a new UObject workstream.
+- All 18 canonical residual class/slot populations reconcile exactly with CP53: 924 nonzero rows and 924 unique values. No existing candidate target was found for those slots; all 924 remain `CANONICAL UNRESOLVED`. Corresponding CP38 nested slots are NULL.
+- `CANONICAL_CANDIDATE_METADATA_COUNTS={}`. No semantic member names or pointer roles were promoted.
+
+Archived artifacts:
+- Report: `archive/reports/probes/SilverPalace_FProperty_Opaque_Tail_CP70_20261222_161859_525.txt`, blob `3f64797bc13608381805f49e101e43d7c1fabc88`, 57,288 bytes.
+- Terminal: `archive/reports/probes/SilverPalace_FProperty_Opaque_Tail_CP70_Terminal_20261222_161859_525.txt`, blob `b0eecb505712644c033ab30f1e82853cdb46a585`, 64,632 bytes.
+- Receipt: `archive/reports/probes/SilverPalace_FProperty_Opaque_Tail_CP70_Finalization_20261222_161859_525.txt`, blob `a099845ea0d108bdffab6b15b694472f2801061d`.
+
+This supersedes the earlier "PENDING" state above. CP70 reconciles identities only; it does not establish concrete FField allocation sizes or semantic roles for the 924 values.
 
 - `FPropertyLayoutValidated=NO`
 - Stage 2: OPEN
 - Stage 3/UFunction: BLOCKED
-- CP69/GetFieldSize: DEFERRED
 
-No new core extraction, dump, rebuild or IDA analysis.
+The next bounded question is whether the 924 residual values lie inside their concrete FField allocations. CP69's `GetFieldSize` route is now relevant to that specific question, but its probe is still PREPARATION ONLY and is not ready for user handoff. No new core extraction, dump, rebuild, live process or IDB modification.
