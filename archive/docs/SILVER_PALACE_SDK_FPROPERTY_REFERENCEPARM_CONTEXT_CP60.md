@@ -1,6 +1,6 @@
 # Silver Palace FProperty ReferenceParm Owner / Parent Context Diagnostic — CP60
 
-Status: PREPARED_NOT_RUN. This is a bounded diagnostic under roadmap item 2 (FField/FProperty). The user's UE5.4/5.5 estimate is only the working reference; the shipped engine minor version remains unverified.
+Status: CORRECTED_PREPARED_NOT_RUN after the first user invocation stopped in self-tests before opening CP37/CP38. This is a bounded diagnostic under roadmap item 2 (FField/FProperty). The user's UE5.4/5.5 estimate is only the working reference; the shipped engine minor version remains unverified.
 
 ## Purpose
 
@@ -47,11 +47,11 @@ The CP59 helper module is downloaded separately and verified:
 ## CP60 source and runner
 
 - Source: `archive/source/tools/core_sdk_explorer/fproperty_referenceparm_owner_context_cp60.py`
-- Source commit: `82cc29797b02f2d33d9925bfe2d9b691e17670a0`
-- Source blob: `f6a0e4c6e9bd0a5d8704a18a21a51da75d09c87a`
+- Source commit: `996f7a93678a84d095781e44ee0a25c6bb87dc32`
+- Source blob: `5987e72f12924b19a5347bcd5b0c5feafdd20536`
 - Runner: `archive/source/tools/core_sdk_explorer/fproperty_referenceparm_owner_context_cp60_runner.py`
-- Final runner commit: `f3bb874400a84d1a6af74b0329c842ac2bad263b`
-- Runner blob: `586b51b71a2f6219ea326852bf53aa16229adcba`
+- Final runner commit: `2d109fbeee15f352a451b538501d845e4fd4692c`
+- Runner blob: `23312a413592fe54e3f33900699b100ee923ef4f`
 
 The runner pins both Python sources and the external header; it compiles both Python files, runs the CP60 synthetic self-tests, executes the SQLite-only diagnostic, then archives the full report, terminal log and finalization receipt with Git blob and byte-for-byte readback checks. It also checks the repository root, unchanged `j.txt` blob and non-truncated recursive tree.
 
@@ -60,9 +60,31 @@ The runner pins both Python sources and the external header; it compiles both Py
 - CP60 source py_compile: PASS.
 - CP60 runner py_compile: PASS.
 - Runner module initialization: PASS (including helper path initialization).
-- CP60 synthetic SQLite tests: 22/22 PASS, including 4 negative cases. The fixtures use separate CP37/CP38 connections and exercise canonical Owner resolution, nested parent/slot resolution, flag combinations, owner grouping, and rejection of missing Owner/relations.
-- The exact source and runner blobs were fetched back from GitHub and compared to the locally checked source/runner content.
-- The actual CP37/CP38 audit has NOT been run in this preparation. No exact anomaly total or owner distribution is claimed.
+- The first actual user invocation is documented below. Its py_compile passed, but the self-test stopped at the first header fixture because it contained only five enum entries while the shared CP59 parser requires at least 45. Therefore no CP60 test-suite pass or database audit was obtained from that run.
+- The corrected source now creates a 45-entry one-hot synthetic enum fixture and mutates CPF_Parm to a wrong value for the negative case. A separate local parser-fixture check passed (45 entries, 44 nonzero unique bits, valid parse, negative mutation reaches the flag-value check); this is not represented as a full CP60 self-test run.
+- The corrected immutable source and runner have been fetched back from GitHub and their blobs verified. The corrected runner will compile both modules and run the complete self-test suite before opening the databases.
+- The actual CP37/CP38 audit has NOT been run. No exact anomaly total or owner distribution is claimed.
+
+## First actual user invocation — preflight self-test failure (2026-12-22)
+
+Run tag: \`20261222_054523_62883\`.
+
+- GitHub authentication, repository invariants, CP60 source download, CP59 helper download and pinned ObjectMacros header download all passed.
+- Both Python modules passed \`py_compile\` (2/2).
+- \`CP60_SELF_TEST_EXIT=1\` on the first synthetic header parse: \`RuntimeError: Unexpectedly small EPropertyFlags enum: 5 entries\`. The CP60 test fixture contained only the four required flags plus \`CPF_None\`, while the shared CP59 parser correctly requires at least 45 enum entries.
+- This occurred before either CP37 or CP38 SQLite database was opened. No CP60 audit, owner classification, core read, process access, IDA operation or game write occurred. No database or flag conclusion is drawn from this failed invocation.
+- The runner archived and read back the short precheck report (blob \`8fcd070c59ea56bf5b16058fef5c1158685778b7\`), terminal log (blob \`c042cebe4f9ec487dfe01db2ec0af27cb876b331\`) and failure finalization receipt (blob \`c549a8a596f9b0a3dfd170e63d755d272e9e935c\`).
+- The exact user-pasted terminal transcript is separately preserved as a normalized Chat Receipt, not represented as a byte-identical local terminal file: \`archive/reports/probes/SilverPalace_FProperty_ReferenceParm_Owner_Context_CP60_Failed_Run_Chat_Receipt_20261222_054523_62883.txt\`, blob \`0103887a73b176366ea36b7f5074250ede317fcf\`.
+- At failure finalization, root was exactly \`archive/\` + \`j.txt\`; \`j.txt\` blob remained \`14e89f27bdb478bc3e0357b42366823d5b2cc785\`; recursive tree \`truncated=false\`.
+
+## Correction prepared — parser-compatible test fixture
+
+- Corrected source commit/blob: \`996f7a93678a84d095781e44ee0a25c6bb87dc32\` / \`5987e72f12924b19a5347bcd5b0c5feafdd20536\`.
+- Corrected runner commit/blob: \`2d109fbeee15f352a451b538501d845e4fd4692c\` / \`23312a413592fe54e3f33900699b100ee923ef4f\`.
+- The CP60 fixture now contains 45 distinct enum entries including \`CPF_None\` and the four required parameter flags. The extra synthetic bits are one-hot and avoid bit positions 6, 7, 8, 10 and 27. The negative fixture is derived from the valid 45-entry header by changing only \`CPF_Parm\` from \`0x80\` to \`0x40\`; bit 6 is reserved in the fixture so the parser does not fail early on a duplicate bit.
+- The production parser's minimum-entry rule was not weakened. An isolated check of the fixture and parser rules confirmed 45 entries, 44 unique nonzero bits, a valid positive parse, and a negative parse that reaches the expected required-flag value mismatch.
+- The corrected runner pins the corrected source blob and continues to pin the CP59 helper and ObjectMacros header. It will run \`py_compile\` on both files and then all 23 self-tests before opening CP37/CP38.
+- The corrected Mac-side compile/self-test and actual database audit remain NOT RUN.
 
 ## Safety and interpretation gates
 
@@ -73,7 +95,7 @@ Read-only CP37/CP38 SQLite only; no core mmap/read, new core capture, live-proce
 ## Exact macOS Terminal command
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/f3bb874400a84d1a6af74b0329c842ac2bad263b/archive/source/tools/core_sdk_explorer/fproperty_referenceparm_owner_context_cp60_runner.py -o /tmp/sp_cp60_runner.py && python3 /tmp/sp_cp60_runner.py
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/2d109fbeee15f352a451b538501d845e4fd4692c/archive/source/tools/core_sdk_explorer/fproperty_referenceparm_owner_context_cp60_runner.py -o /tmp/sp_cp60_runner.py && python3 /tmp/sp_cp60_runner.py
 ```
 
-Prepared, not run on the user's Mac. Do not rerun CP59. Review the CP60 report to determine whether ReferenceParm rows are UFunction-owned, ordinary property-owned, nested-container children, or a mixture before deciding on any semantic interpretation.
+Corrected revision prepared, not yet run on the user's Mac. Do not rerun CP59. Review the CP60 report to determine whether ReferenceParm rows are UFunction-owned, ordinary property-owned, nested-container children, or a mixture before deciding on any semantic interpretation.
