@@ -54,10 +54,12 @@ def build_mapping_row(field, owner_address, owner_resolution, pair, matches,
         })
     if owner is None:
         resolution = "OWNER_UNRESOLVED"
-    elif len(matches) == 1 and len(direct) == 1:
-        resolution = "DIRECT_OWNER_EXACT_PAIR_UNIQUE"
     elif len(direct) > 1:
         resolution = "DIRECT_OWNER_EXACT_PAIR_AMBIGUOUS"
+    elif len(direct) == 1 and len(matches) == 1:
+        resolution = "DIRECT_OWNER_EXACT_PAIR_UNIQUE"
+    elif len(direct) == 1:
+        resolution = "DIRECT_OWNER_EXACT_PAIR_UNIQUE_WITH_OTHER_OUTER_MATCHES"
     elif inherited:
         resolution = "INHERITED_OWNER_EXACT_PAIR"
     elif matches:
@@ -88,6 +90,25 @@ def build_mapping_row(field, owner_address, owner_resolution, pair, matches,
         "resolution": resolution,
         "exact_pair_ufunction_matches": match_records,
     }
+
+
+def count_unique_direct_owner_rows(mapping_rows):
+    return sum(
+        item.get("canonical_owner_address") is not None
+        and item.get("direct_owner_match_multiplicity") == 1
+        for item in mapping_rows
+    )
+
+
+def repeated_direct_owner_targets(mapping_rows):
+    counts = collections.Counter(
+        match["ufunction_address"]
+        for item in mapping_rows
+        for match in item["exact_pair_ufunction_matches"]
+        if item.get("canonical_owner_address") is not None
+        and match["ufunction_outer"] == item["canonical_owner_address"]
+    )
+    return {address: count for address, count in sorted(counts.items()) if count > 1}
 
 
 def normalize_database_path(path):
@@ -320,16 +341,15 @@ def audit(cp66, cp37_path, cp38_path, report_path, rows_path):
         direct_histogram = collections.Counter(
             item["direct_owner_match_multiplicity"] for item in mapping_rows
         )
-        target_reuse = collections.Counter(
-            match["ufunction_address"]
-            for item in mapping_rows
-            for match in item["exact_pair_ufunction_matches"]
+        reused_targets = repeated_direct_owner_targets(mapping_rows)
+        unique_direct_rows = count_unique_direct_owner_rows(mapping_rows)
+        rows_with_global_pair_collisions = sum(
+            item["exact_pair_match_multiplicity"] > 1 for item in mapping_rows
         )
-        reused_targets = {
-            address: count for address, count in sorted(target_reuse.items()) if count > 1
-        }
-        unique_direct_rows = sum(
-            item["resolution"] == "DIRECT_OWNER_EXACT_PAIR_UNIQUE" for item in mapping_rows
+        rows_with_unique_owner_and_global_collisions = sum(
+            item["exact_pair_match_multiplicity"] > 1
+            and item["direct_owner_match_multiplicity"] == 1
+            for item in mapping_rows
         )
         report_status = (
             "CP67_MAPPING_GATE_PASS"
@@ -398,7 +418,9 @@ def audit(cp66, cp37_path, cp38_path, report_path, rows_path):
             f"EXACT_PAIR_MULTIPLICITY_HISTOGRAM={dict(sorted(exact_pair_histogram.items()))!r}",
             f"DIRECT_OWNER_MULTIPLICITY_HISTOGRAM={dict(sorted(direct_histogram.items()))!r}",
             f"UNIQUE_DIRECT_OWNER_ROWS={unique_direct_rows}",
-            f"REUSED_UFUNCTION_TARGETS={reused_targets!r}",
+            f"ROWS_WITH_GLOBAL_PAIR_COLLISIONS={rows_with_global_pair_collisions}",
+            f"ROWS_WITH_UNIQUE_OWNER_AND_GLOBAL_COLLISIONS={rows_with_unique_owner_and_global_collisions}",
+            f"REUSED_DIRECT_OWNER_UFUNCTION_TARGETS={reused_targets!r}",
             "",
             "ROW_SUMMARY",
         ]
@@ -435,7 +457,9 @@ def audit(cp66, cp37_path, cp38_path, report_path, rows_path):
         print(f"CP67_RESOLUTION_HISTOGRAM={dict(sorted(resolution_counts.items()))!r}")
         print(f"CP67_EXACT_PAIR_MULTIPLICITY_HISTOGRAM={dict(sorted(exact_pair_histogram.items()))!r}")
         print(f"CP67_DIRECT_OWNER_MULTIPLICITY_HISTOGRAM={dict(sorted(direct_histogram.items()))!r}")
-        print(f"CP67_REUSED_UFUNCTION_TARGETS={reused_targets!r}")
+        print(f"CP67_ROWS_WITH_GLOBAL_PAIR_COLLISIONS={rows_with_global_pair_collisions}")
+        print(f"CP67_ROWS_WITH_UNIQUE_OWNER_AND_GLOBAL_COLLISIONS={rows_with_unique_owner_and_global_collisions}")
+        print(f"CP67_REUSED_DIRECT_OWNER_UFUNCTION_TARGETS={reused_targets!r}")
         print(f"CP67_ROWS_FILE={rows_path}")
         print(f"CP67_ROWS_SHA256={rows_hash}")
         print(f"CP67_REPORT={report_path}")
@@ -492,6 +516,53 @@ def self_test():
                             [wrong_outer], types, supers, FakeCP66)
     require(row["resolution"] == "EXACT_PAIR_MATCH_OTHER_OUTER" and
             row["other_outer_match_multiplicity"] == 1, "exact pair with unrelated Outer")
+    tests += 1
+
+    global_functions = []
+    collision_types = {}
+    collision_supers = {}
+    collision_rows = []
+    for index in range(5):
+        owner_address = f"0x{0x100 + index:X}"
+        collision_types[owner_address] = {
+            "address": owner_address, "name": f"Owner{index}",
+            "object_class": "UClass", "source_category": "UCLASS",
+            "super_struct_ref": None,
+        }
+        collision_supers[owner_address] = None
+        global_functions.append({
+            "address": f"0x{0x500 + index:X}",
+            "name": "OnRep_bEnabled", "object_class": "UFunction",
+            "source_category": "UFUNCTION", "outer": owner_address,
+        })
+    for index, direct_function in enumerate(global_functions):
+        owner_address = f"0x{0x100 + index:X}"
+        collision_field = dict(field, address=f"0x{0x900 + index:X}")
+        row = build_mapping_row(
+            collision_field, owner_address, "CANONICAL_OWNER", pair,
+            global_functions, collision_types, collision_supers, FakeCP66
+        )
+        collision_rows.append(row)
+        require(
+            row["resolution"] == "DIRECT_OWNER_EXACT_PAIR_UNIQUE_WITH_OTHER_OUTER_MATCHES"
+            and row["exact_pair_match_multiplicity"] == 5
+            and row["direct_owner_match_multiplicity"] == 1
+            and row["other_outer_match_multiplicity"] == 4,
+            "same FName across five classes must resolve uniquely by direct Outer",
+        )
+    require(count_unique_direct_owner_rows(collision_rows) == 5,
+            "five global name collisions still produce five unique owner matches")
+    require(repeated_direct_owner_targets(collision_rows) == {},
+            "cross-class same-name functions are not counted as reused direct targets")
+
+    repeated_owner_fields = [
+        dict(collision_rows[0], field_address="0xA00"),
+        dict(collision_rows[0], field_address="0xA10"),
+    ]
+    require(
+        repeated_direct_owner_targets(repeated_owner_fields) == {"0x500": 2},
+        "actual direct-owner function reused by two fields is counted",
+    )
     tests += 1
 
     nested = dict(field, source="CP38_NESTED", immediate_owner="0xA00",
