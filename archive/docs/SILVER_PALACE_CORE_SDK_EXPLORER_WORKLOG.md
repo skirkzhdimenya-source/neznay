@@ -6566,3 +6566,37 @@ The current main \`j.txt\` was subsequently committed by the user as blob \`14e8
 ### Next subtask
 
 CP59: validate the entire raw +0x38 bitset against the UE EPropertyFlags values. Use the user's UE5.4/5.5 working estimate; account for CPF_TObjectPtr bit 56 and 5.5 additions, count every used/unused/reserved/unknown bit, test mutual-exclusion/invariant groups, and report class-specific populations. Do not assign flag names just from frequency or a couple of examples. Keep \`FPropertyLayoutValidated=NO\` until all remaining subclass payload gates also close.
+
+
+## CP59 EPropertyFlags full-mask reconciliation prepared (2026-12-22)
+
+### Purpose and scope
+
+Continue stage 2 directly; no separate exact-engine-version task. Use the user's approximate UE5.4/5.5 reference without promoting member names from version assumptions. CP59 checks all saved +0x38 64-bit candidates against the pinned EPropertyFlags enum.
+
+- Inputs are CP37 read-only SQLite (132,274 canonical FFields) and CP38 read-only SQLite (10,784 nested FFields), exact sizes, hashes, schemas, manifests and row counts pinned.
+- CP58 already re-read +0x30..+0x47 from the existing core for all 143,058 fields, matched all five scalar values at every row and recorded exact +0x38 bit frequencies. CP59 therefore uses only the saved CP37/CP38 databases; CORE_READS=0.
+- Downloads ObjectMacros.h from pinned public source snapshot commit 57158df66100894d30bfab1ef1050c8ca62b4707, blob 4356a27f915d034143c55e2be691a0823c7ffdb5; parses EPropertyFlags directly.
+- Checks one-hot flag definitions, unique bit positions, all 64 observed CP58 bit frequencies, unknown bits, UE5.4/5.5 ceiling bit 60, NativeAccessSpecifier mutual exclusion, and parameter flag implications.
+- Prints per-bit totals, per-class bit profiles, full per-class mask histograms and TObjectPtr class breakdown.
+- The exact-version hints for bits56–60 are reference metadata only; the engine's exact minor version/fork remains unverified.
+
+### Immutable CP59 artifacts
+
+- Source: archive/source/tools/core_sdk_explorer/fproperty_flags_mask_reconciliation_cp59.py
+  - Commit 54d7923d56a784c9a05dd02b7e38173506d27006
+  - Blob 78e5cb6ad6b371c4c8eb6a3a3af49efdc8fbddb1
+- Runner: archive/source/tools/core_sdk_explorer/fproperty_flags_mask_reconciliation_cp59_runner.py
+  - Commit a725b18043131fa4e60bf634e41d862c7cd5db42
+  - Blob 9e24f4069a7b7383ee84dd36cfaa43d091ad4bd0
+- Pinned external header:
+  UnrealEngine/UnrealEngine/Engine/Source/Runtime/CoreUObject/Public/UObject/ObjectMacros.h
+  at commit 57158df66100894d30bfab1ef1050c8ca62b4707, blob 4356a27f915d034143c55e2be691a0823c7ffdb5.
+- Runner checks immutable blobs, runs py_compile and 24 self-tests, executes CP59, then auto-archives report, terminal log and finalization receipt. It verifies report/log/receipt byte readback and repository invariants.
+- Expected current j.txt blob is pinned to 14e89f27bdb478bc3e0357b42366823d5b2cc785; root remains exactly archive/ plus j.txt.
+
+### Exact run command
+
+    curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/a725b18043131fa4e60bf634e41d862c7cd5db42/archive/source/tools/core_sdk_explorer/fproperty_flags_mask_reconciliation_cp59_runner.py -o /tmp/sp_cp59_runner.py && python3 /tmp/sp_cp59_runner.py
+
+Status: PREPARED_NOT_RUN. No claim is made that the user's Mac has compiled the source, passed self-tests or audited CP37/CP38. FPropertyLayoutValidated=NO; stage 2 remains OPEN; UFunction/item 3 and IDA association remain blocked. Next action is the CP59 command above, then preserve the complete terminal output and update this worklog plus Issue #1.

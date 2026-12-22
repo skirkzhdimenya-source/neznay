@@ -1,0 +1,67 @@
+# Silver Palace FProperty EPropertyFlags mask reconciliation — CP59
+
+Status: PREPARED_NOT_RUN. This is a bounded continuation of roadmap item 2 (FField/FProperty). The user's UE 5.4/5.5 estimate is the working reference, not a proven build version.
+
+## Purpose
+
+Audit every saved +0x38 64-bit candidate from the complete CP37 canonical and CP38 nested FField populations against the EPropertyFlags one-hot enum in a pinned ObjectMacros.h source snapshot.
+
+CP58 already re-read the exact 0x18-byte scalar window from the existing core for all 143,058 known fields and matched all five saved scalar slots. CP59 therefore does not re-open, map, or read the core; it consumes only the verified CP37/CP38 SQLite metadata.
+
+## Pinned inputs
+
+| Input | Default local path | Bytes | SHA-256 |
+|---|---|---:|---|
+| CP37 Property Navigator | ~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite | 998,715,392 | 20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0 |
+| CP38 Nested FFields | ~/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite | 53,800,960 | 17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd |
+| Unreal reference header | UnrealEngine/UnrealEngine at commit 57158df66100894d30bfab1ef1050c8ca62b4707 | downloaded by runner | Git blob 4356a27f915d034143c55e2be691a0823c7ffdb5 |
+
+CP37 must reconcile to 40,639 types, 132,274 canonical fields and 234,149 typed references. CP38 must reconcile to 10,784 nested FFields and 10,784 nested relations. Both SQLite files are opened read-only with query_only=ON and integrity checks.
+
+## Checks performed by CP59
+
+1. Parse the enum EPropertyFlags : uint64 block directly from the pinned ObjectMacros.h. Every nonzero value must be one-hot, every bit position unique, and CPF_None must equal zero.
+2. Load all 132,274 canonical and 10,784 nested field rows. Decode the saved +0x38 candidate as unsigned 64-bit and compare the CP37 metadata value to its stored flags column where both exist.
+3. Reconcile all 64 bit frequencies to the exact frequency vector established by CP58's direct reads from the existing core. This detects drift in the saved database values as well as a different extraction interpretation.
+4. Calculate the complete pinned-header mask and the UE5.4/5.5 working-profile mask (bits 0–60). Any set bit without a name in the pinned header, or any bit above the UE5.5 profile ceiling, is reported and fails the audit.
+5. Check the NativeAccessSpecifierPublic/Protected/Private group for mutual exclusion.
+6. Check known parameter implications: CPF_OutParm and CPF_ReturnParm imply CPF_Parm; CPF_ReferenceParm implies CPF_Parm|CPF_OutParm.
+7. Produce per-bit totals and per-FieldClass distributions, plus per-class raw-mask histograms and CPF_TObjectPtr class breakdown.
+
+The runner compiles the source and executes 24 self-test cases before touching the local databases. Audit failures still produce a report and cause the runner to archive the evidence with a nonzero probe status.
+
+## Version and interpretation boundaries
+
+The user-provided 5.4/5.5 estimate is only an approximate reference. The bit-introduction hints are taken from a public UE5 flag-version reference, not used as proof of the shipped minor version:
+
+- bit 56: CPF_TObjectPtr, shown as UE5.4+.
+- bits 57–58: experimental override flags, shown as UE5.4+.
+- bits 59–60: experimental never-overridden / self-reference flags, shown as UE5.5+.
+- bit 61: CPF_ForcePostConstructLink, shown as UE5.8+ and outside the CP59 profile.
+
+Pinned source header: https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/CoreUObject/Public/UObject/ObjectMacros.h
+
+Version-hint reference: https://github.com/as0ler/skills/blob/892eaf10e2511a3b9409b3628d333dd3ee6d84f5/unreal5/references/flags.md
+
+Epic's UE5.5 FProperty API documents PropertyFlags as EPropertyFlags and separately lists ElementSize: https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UObject/FProperty?application_version=5.5
+
+The pinned header snapshot contains some additional flag names whose exact introduction version is not asserted here. CP59 uses the header for names and one-hot bit positions, and uses the 5.4/5.5 ceiling only as the approximate compatibility profile. It does not claim the shipped game fork is identical to this source snapshot.
+
+A successful CP59 supports interpreting +0x38 as an EPropertyFlags-compatible 64-bit mask. It does not close the remaining subclass payload gates, does not set FPropertyLayoutValidated=YES, and does not authorize UFunction/item 3 or IDA association.
+
+## Immutable source and runner
+
+- Source: archive/source/tools/core_sdk_explorer/fproperty_flags_mask_reconciliation_cp59.py
+  - Commit: 54d7923d56a784c9a05dd02b7e38173506d27006
+  - Git blob: 78e5cb6ad6b371c4c8eb6a3a3af49efdc8fbddb1
+- Runner: archive/source/tools/core_sdk_explorer/fproperty_flags_mask_reconciliation_cp59_runner.py
+  - Commit: a725b18043131fa4e60bf634e41d862c7cd5db42
+  - Git blob: 9e24f4069a7b7383ee84dd36cfaa43d091ad4bd0
+
+The runner pins both the CP59 source blob and the external ObjectMacros.h blob. It uses the user's current j.txt blob 14e89f27bdb478bc3e0357b42366823d5b2cc785 as the repository invariant; it will not restore the older CP58-time j.txt version. Report, terminal log and finalization receipt are automatically archived under archive/reports/probes/, with byte-for-byte Git readback checks.
+
+## Exact macOS Terminal command
+
+    curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/a725b18043131fa4e60bf634e41d862c7cd5db42/archive/source/tools/core_sdk_explorer/fproperty_flags_mask_reconciliation_cp59_runner.py -o /tmp/sp_cp59_runner.py && python3 /tmp/sp_cp59_runner.py
+
+Prepared, not run. The source and runner are committed and read back. The user's Mac compilation, 24 self-tests and actual CP37/CP38 database audit are not yet established.
