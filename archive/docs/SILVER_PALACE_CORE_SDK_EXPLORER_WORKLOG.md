@@ -8201,3 +8201,6 @@ Validation of this next script in the assistant environment:
 - Mock IDA entrypoint passes for all 17 targets and report creation/clipboard invocation. This is a mock API test only, not a real IDA integration pass.
 
 Stage 2 remains OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction BLOCKED.
+
+
+The slot-target probe was tightened before handoff: its report is now created with exclusive file-open mode, and the mock entrypoint regression explicitly verifies an existing report is not overwritten. The exact updated source is blob `6defe4b61039f02b217dfe2ea230206c75834c73`; the overwrite-refusal test passed.
