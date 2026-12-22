@@ -660,31 +660,171 @@ def run_self_tests():
     require(value_type(None) == "null" and value_type(True) == "bool"
             and value_type({"x": 1}) == "object" and value_type([1]) == "list",
             "JSON value type self-test failed")
+
     with tempfile.TemporaryDirectory(prefix="cp70_sqlite_recon_test_") as tmp:
-        path = pathlib.Path(tmp) / "fixture.sqlite"
-        write = sqlite3.connect(path)
-        write.execute("CREATE TABLE sample(address TEXT, metadata_json TEXT)")
-        write.execute("INSERT INTO sample VALUES(?,?)", ("0x10", '{"va":"0x10"}'))
-        write.commit()
-        write.close()
-        db_path, read = open_readonly(path, "SELF_TEST")
+        root = pathlib.Path(tmp)
+        readonly_path = root / "readonly.sqlite"
+        writer = sqlite3.connect(readonly_path)
+        writer.executescript("""
+            CREATE TABLE sample(address TEXT, metadata_json TEXT);
+            CREATE INDEX idx_sample_address ON sample(address);
+            INSERT INTO sample VALUES('0x10','{"va":"0x10"}');
+        """)
+        writer.commit()
+        writer.close()
+        original = readonly_path.read_bytes()
+        db_path, reader = open_readonly(readonly_path, "SELF_TEST")
         try:
-            require(read.execute("SELECT COUNT(*) FROM sample").fetchone()[0] == 1,
-                    "read-only fixture query self-test failed")
-            write_blocked = False
+            require(reader.execute("SELECT COUNT(*) FROM sample").fetchone()[0] == 1,
+                    "read-only fixture query failed")
+            blocked = False
             try:
-                read.execute("CREATE TABLE forbidden(x)")
+                reader.execute("CREATE TABLE forbidden(x)")
             except sqlite3.OperationalError:
-                write_blocked = True
-            require(write_blocked, "query_only write rejection self-test failed")
-            require(read.execute("PRAGMA quick_check").fetchone()[0] == "ok",
-                    "fixture quick_check self-test failed")
+                blocked = True
+            require(blocked, "query_only did not reject a write")
+            schema_lines = []
+            schema_inventory(schema_lines, reader, "SELF_TEST")
+            schema_text = "\n".join(schema_lines)
+            require("idx_sample_address" in schema_text and "metadata_json" in schema_text,
+                    "schema/index inventory failed")
+            require(reader.execute("PRAGMA quick_check").fetchone()[0] == "ok",
+                    "fixture quick_check failed")
         finally:
-            read.close()
-        require(db_path.stat().st_size == path.stat().st_size,
-                "fixture size changed after read-only self-test")
+            reader.close()
+        require(readonly_path.read_bytes() == original,
+                "read-only fixture database bytes changed")
+
+        def raw_header(descriptor):
+            raw = bytearray(0x30)
+            raw[8:16] = int(descriptor).to_bytes(8, "little")
+            return raw.hex()
+
+        cp37 = root / "cp37.sqlite"
+        d37 = sqlite3.connect(cp37)
+        d37.executescript("""
+            CREATE TABLE sdk_manifest(singleton INTEGER PRIMARY KEY,schema_version TEXT,source_sdk_sha256 TEXT,source_sdk_bytes INTEGER,property_reference_count INTEGER);
+            CREATE TABLE sdk_type(address TEXT PRIMARY KEY,name TEXT,object_class TEXT,source_category TEXT,super_struct_ref TEXT,properties_size_candidate INTEGER,source_metadata_json TEXT);
+            CREATE TABLE sdk_field(address TEXT PRIMARY KEY,field_name TEXT,field_class TEXT,owner_type_ref TEXT,next_field_ref TEXT,element_size_candidate INTEGER,value_34_raw INTEGER,flags_38_raw_candidate TEXT,value_40_raw INTEGER,offset_internal_candidate INTEGER,source_metadata_json TEXT);
+            CREATE TABLE sdk_property_ref(id INTEGER PRIMARY KEY,source_field_ref TEXT,source_field_name TEXT,source_field_class TEXT,source_owner_type_ref TEXT,source_owner_type_name TEXT,slot_offset TEXT,relation_kind TEXT,target_address TEXT,target_kind TEXT,target_name TEXT,target_class TEXT,target_owner_ref TEXT,target_owner_relation TEXT,target_owner_ancestor_distance INTEGER,target_export_status TEXT,validation_status TEXT,raw_target_status TEXT,evidence_basis_json TEXT);
+            CREATE INDEX idx_property_ref_source ON sdk_property_ref(source_field_ref,slot_offset);
+        """)
+        d37.execute("INSERT INTO sdk_manifest VALUES(1,?,?,?,?)", (
+            EXPECTED_CP37_MANIFEST["schema_version"],
+            EXPECTED_CP37_MANIFEST["source_sdk_sha256"],
+            EXPECTED_CP37_MANIFEST["source_sdk_bytes"],
+            EXPECTED_CP37_MANIFEST["property_reference_count"],
+        ))
+        d37.execute("INSERT INTO sdk_type VALUES(?,?,?,?,?,?,?)", (
+            "0x1000", "Owner", "ScriptStruct", "USCRIPTSTRUCT", None, 64, "{}"
+        ))
+        cp37_meta = {
+            "field_class": "BoolProperty",
+            "name": "bEnabled",
+            "field_class_descriptor": "0x2000",
+            "raw_field_header_hex": raw_header(0x2000),
+            "candidate_pointer_values": {"+0x78": "0x7000", "+0x80": "0x8000"},
+            "candidate_pointer_targets": [
+                {"offset": "+0x78", "address": "0x7000", "status": "FILE_BACKED"}
+            ],
+        }
+        d37.execute("INSERT INTO sdk_field VALUES(?,?,?,?,?,?,?,?,?,?,?)", (
+            "0x1100", "bEnabled", "BoolProperty", "0x1000", None,
+            1, 0, "0", 0, 0, json.dumps(cp37_meta, separators=(",", ":"))
+        ))
+        d37.execute("INSERT INTO sdk_type VALUES(?,?,?,?,?,?,?)", (
+            "0x7000", "SomeObject", "Class", "UCLASS", None, 128, "{}"
+        ))
+        d37.execute("""
+            INSERT INTO sdk_property_ref(
+                id,source_field_ref,source_field_name,source_field_class,source_owner_type_ref,
+                source_owner_type_name,slot_offset,relation_kind,target_address,target_kind,
+                target_name,target_class,target_owner_ref,target_owner_relation,
+                target_owner_ancestor_distance,target_export_status,validation_status,
+                raw_target_status,evidence_basis_json
+            ) VALUES(1,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+        """, (
+            "0x1100", "bEnabled", "BoolProperty", "0x1000", "Owner", "+0x78",
+            "REGISTRY_TYPE_REFERENCE", "0x7000", "UOBJECT", "SomeObject", "Class",
+            None, None, None, "VERIFIED", "UOBJECT_REGISTRY_TARGET_VERIFIED",
+            "UOBJECT_REGISTRY_MATCH", "{}"
+        ))
+        d37.commit()
+        d37.close()
+
+        cp38 = root / "cp38.sqlite"
+        d38 = sqlite3.connect(cp38)
+        d38.executescript("""
+            CREATE TABLE sdk_nested_manifest(singleton INTEGER PRIMARY KEY,schema_version TEXT,cp32_sha256 TEXT,cp37_sha256 TEXT,nested_field_count INTEGER,nested_relation_count INTEGER);
+            CREATE TABLE sdk_nested_ffield(address TEXT PRIMARY KEY,field_name TEXT,field_class TEXT,owner_parent_field_ref TEXT,next_field_ref TEXT,owner_tag INTEGER,name_match INTEGER,source_metadata_json TEXT);
+            CREATE TABLE sdk_nested_ffield_relation(parent_field_ref TEXT,slot_offset TEXT,nested_field_ref TEXT,parent_field_name TEXT,parent_field_class TEXT,nested_field_name TEXT,nested_field_class TEXT,name_rule_expected TEXT,name_rule_match INTEGER,validation_status TEXT,PRIMARY KEY(parent_field_ref,slot_offset));
+            CREATE INDEX idx_nested_field_name ON sdk_nested_ffield(field_name COLLATE NOCASE);
+        """)
+        d38.execute("INSERT INTO sdk_nested_manifest VALUES(1,?,?,?,?,?)", (
+            EXPECTED_CP38_MANIFEST["schema_version"],
+            EXPECTED_CP38_MANIFEST["cp32_sha256"],
+            EXPECTED_CP38_MANIFEST["cp37_sha256"], 1, 1
+        ))
+        slots = []
+        for offset in range(0x48, 0x90, 8):
+            if offset == 0x78:
+                target = {
+                    "va": "0x9000", "name": "Default__Owner", "class_type": "Class",
+                    "class_name": "Class", "outer_name": "Package", "index": 12,
+                }
+                address, status = "0x9000", "FILE_BACKED"
+            else:
+                target = None
+                address, status = "0x0", "NULL"
+            slots.append({
+                "offset": "+0x%X" % offset,
+                "address": address,
+                "status": status,
+                "uobject": target,
+            })
+        cp38_meta = {
+            "field_name": "InnerBool",
+            "field_class": "BoolProperty",
+            "field_class_descriptor": "0x3000",
+            "raw_field_header_hex": raw_header(0x3000),
+            "owner_tag": 0,
+            "owner_parent_field_ref": "0x1100",
+            "extension_read_status": "OK",
+            "pointer_slots_raw": slots,
+        }
+        d38.execute("INSERT INTO sdk_nested_ffield VALUES(?,?,?,?,?,?,?,?)", (
+            "0x5000", "InnerBool", "BoolProperty", "0x1100", None, 0, 1,
+            json.dumps(cp38_meta, separators=(",", ":"))
+        ))
+        d38.execute("INSERT INTO sdk_nested_ffield_relation VALUES(?,?,?,?,?,?,?,?,?,?)", (
+            "0x1100", "+0x78", "0x5000", "Array", "ArrayProperty",
+            "InnerBool", "BoolProperty", "Inner", 1,
+            "FFIELD_SIGNATURE_AND_OWNER_TAG0_PARENT_VERIFIED"
+        ))
+        d38.commit()
+        d38.close()
+
+        lines = []
+        counts37 = inspect_cp37(lines, cp37)["counts"]
+        counts38 = inspect_cp38(lines, cp38)["counts"]
+        report = "\n".join(lines)
+        require(counts37 == {"sdk_type": 2, "sdk_field": 1, "sdk_property_ref": 1},
+                "CP37 fixture integration counts mismatch")
+        require(counts38 == {"sdk_nested_ffield": 1, "sdk_nested_ffield_relation": 1},
+                "CP38 fixture integration counts mismatch")
+        for marker in (
+            "CP37_COLUMN_VS_METADATA_MISMATCHES",
+            "CP37_RAW_HEADER_DESCRIPTOR_CONSISTENCY",
+            "CP37_CANDIDATE_POINTER_EXAMPLES",
+            "CP38_COLUMN_VS_METADATA_MISMATCHES",
+            "CP38_RAW_HEADER_DESCRIPTOR_CONSISTENCY",
+            "CP38_RESIDUAL_POINTER_SLOT_EXAMPLES",
+            "CP38_NESTED_UOBJECT_EXAMPLES",
+            "CP38_RELATION_EXAMPLES",
+        ):
+            require(marker in report, f"producer-shaped report integration missing {marker}")
     print("CP70_SQLITE_RECON_SELF_TESTS=PASS")
-    print("CP70_SQLITE_RECON_SELF_TEST_CASES=4")
+    print("CP70_SQLITE_RECON_SELF_TEST_CASES=8")
 
 
 def main():
