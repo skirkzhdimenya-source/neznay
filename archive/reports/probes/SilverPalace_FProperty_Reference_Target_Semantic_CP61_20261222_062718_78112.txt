@@ -1,0 +1,103 @@
+SILVER PALACE FPROPERTY REFERENCE TARGET SEMANTIC AUDIT — CP61
+CP61_TAG=20261222_062718_78112
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=READ_ONLY_CP37_SQLITE_ONLY
+CP37_SQLITE_BYTES=998715392
+CP37_SHA256=20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0
+CP37_COUNTS={'sdk_type': 40639, 'sdk_field': 132274, 'sdk_property_ref': 234149}
+TARGET_INDEX_REGISTRY_ROWS=59518
+TARGET_INDEX_SDK_TYPE_ROWS=40639
+TARGET_INDEX_UNIQUE_ADDRESSES=43151
+FIELDCLASS_POPULATIONS={'ClassProperty': 746, 'DelegateProperty': 244, 'InterfaceProperty': 124, 'LazyObjectProperty': 6, 'MulticastInlineDelegateProperty': 857, 'MulticastSparseDelegateProperty': 40, 'ObjectProperty': 18601, 'SoftClassProperty': 49, 'SoftObjectProperty': 433, 'WeakObjectProperty': 793}
+
+PINNED_SOURCE_MEMBER_MAPPING
+ObjectProperty +0x70 -> FObjectPropertyBase::PropertyClass
+ClassProperty +0x70 -> inherited FObjectPropertyBase::PropertyClass
+ClassProperty +0x78 -> FClassProperty::MetaClass
+SoftObjectProperty +0x70 -> inherited FObjectPropertyBase::PropertyClass
+SoftClassProperty +0x70 -> inherited FObjectPropertyBase::PropertyClass
+SoftClassProperty +0x78 -> FSoftClassProperty::MetaClass (source member; CP61 row target checked below)
+WeakObjectProperty +0x70 -> inherited FObjectPropertyBase::PropertyClass
+LazyObjectProperty +0x70 -> inherited FObjectPropertyBase::PropertyClass
+InterfaceProperty +0x70 -> FInterfaceProperty::InterfaceClass
+DelegateProperty +0x70 -> FDelegateProperty::SignatureFunction
+MulticastInlineDelegateProperty +0x70 -> FMulticastDelegateProperty::SignatureFunction
+MulticastSparseDelegateProperty +0x70 -> FMulticastDelegateProperty::SignatureFunction
+
+EXISTING_TYPED_SLOT_RECONCILIATION
+ClassProperty +0x70 MEMBER=PropertyClass ROWS=746 NON_NULL=746 NULL=0 TYPED_RELATIONS=746 UNIQUE_TARGETS=3 EXPECTED_NON_NULL=746 ALLOWED_TARGET_CLASSES=['Class']
+ClassProperty +0x78 MEMBER=MetaClass ROWS=746 NON_NULL=746 NULL=0 TYPED_RELATIONS=746 UNIQUE_TARGETS=191 EXPECTED_NON_NULL=746 ALLOWED_TARGET_CLASSES=['BlueprintGeneratedClass', 'Class', 'WidgetBlueprintGeneratedClass']
+DelegateProperty +0x70 MEMBER=SignatureFunction ROWS=244 NON_NULL=244 NULL=0 TYPED_RELATIONS=244 UNIQUE_TARGETS=102 EXPECTED_NON_NULL=244 ALLOWED_TARGET_CLASSES=['DelegateFunction', 'Function', 'SparseDelegateFunction']
+InterfaceProperty +0x70 MEMBER=InterfaceClass ROWS=124 NON_NULL=124 NULL=0 TYPED_RELATIONS=124 UNIQUE_TARGETS=40 EXPECTED_NON_NULL=124 ALLOWED_TARGET_CLASSES=['BlueprintGeneratedClass', 'Class']
+LazyObjectProperty +0x70 MEMBER=PropertyClass ROWS=6 NON_NULL=6 NULL=0 TYPED_RELATIONS=6 UNIQUE_TARGETS=4 EXPECTED_NON_NULL=6 ALLOWED_TARGET_CLASSES=['Class']
+MulticastInlineDelegateProperty +0x70 MEMBER=SignatureFunction ROWS=857 NON_NULL=857 NULL=0 TYPED_RELATIONS=857 UNIQUE_TARGETS=574 EXPECTED_NON_NULL=857 ALLOWED_TARGET_CLASSES=['DelegateFunction', 'Function']
+MulticastSparseDelegateProperty +0x70 MEMBER=SignatureFunction ROWS=40 NON_NULL=40 NULL=0 TYPED_RELATIONS=40 UNIQUE_TARGETS=40 EXPECTED_NON_NULL=40 ALLOWED_TARGET_CLASSES=['SparseDelegateFunction']
+ObjectProperty +0x70 MEMBER=PropertyClass ROWS=18601 NON_NULL=18568 NULL=33 TYPED_RELATIONS=18568 UNIQUE_TARGETS=2058 EXPECTED_NON_NULL=18568 ALLOWED_TARGET_CLASSES=['BlueprintGeneratedClass', 'Class', 'WidgetBlueprintGeneratedClass']
+SoftClassProperty +0x70 MEMBER=PropertyClass ROWS=49 NON_NULL=49 NULL=0 TYPED_RELATIONS=49 UNIQUE_TARGETS=1 EXPECTED_NON_NULL=49 ALLOWED_TARGET_CLASSES=['Class']
+SoftObjectProperty +0x70 MEMBER=PropertyClass ROWS=433 NON_NULL=433 NULL=0 TYPED_RELATIONS=433 UNIQUE_TARGETS=122 EXPECTED_NON_NULL=433 ALLOWED_TARGET_CLASSES=['BlueprintGeneratedClass', 'Class', 'WidgetBlueprintGeneratedClass']
+WeakObjectProperty +0x70 MEMBER=PropertyClass ROWS=793 NON_NULL=793 NULL=0 TYPED_RELATIONS=793 UNIQUE_TARGETS=203 EXPECTED_NON_NULL=793 ALLOWED_TARGET_CLASSES=['Class']
+
+SOFTCLASSPROPERTY_METACLASS_NEW_SLOT
+SOFTCLASS_METACLASS_ROWS=49
+SOFTCLASS_METACLASS_NON_NULL=49
+SOFTCLASS_METACLASS_NULL=0
+SOFTCLASS_METACLASS_TYPED_RELATIONS_ALREADY_PRESENT=0
+SOFTCLASS_METACLASS_RESOLVED_VIA_EXISTING_REGISTRY_OR_SDK_TYPE=49
+SOFTCLASS_METACLASS_UNRESOLVED=0
+SOFTCLASS_METACLASS_UNIQUE_TARGETS=25
+SOFTCLASS_METACLASS_OVERLAP_WITH_CLASSPROPERTY_METACLASS_TARGETS=12
+SOFTCLASS_METACLASS_TARGET_CLASS_COUNTS={'Class': 49}
+SOFTCLASS_METACLASS_TARGET_ORIGIN_COUNTS={"('SoftClassProperty', '+0x78', 'REGISTRY_AND_SDK_TYPE')": 44, "('SoftClassProperty', '+0x78', 'CP37_SDK_TYPE')": 5}
+SOFTCLASS_METACLASS_UNRESOLVED_SAMPLES=[]
+
+TARGET_CLASS_DISTRIBUTIONS
+  ('ClassProperty', '+0x70', 'Class')=746
+  ('ClassProperty', '+0x78', 'Class')=746
+  ('DelegateProperty', '+0x70', 'DelegateFunction')=237
+  ('DelegateProperty', '+0x70', 'Function')=6
+  ('DelegateProperty', '+0x70', 'SparseDelegateFunction')=1
+  ('InterfaceProperty', '+0x70', 'BlueprintGeneratedClass')=12
+  ('InterfaceProperty', '+0x70', 'Class')=112
+  ('LazyObjectProperty', '+0x70', 'Class')=6
+  ('MulticastInlineDelegateProperty', '+0x70', 'DelegateFunction')=784
+  ('MulticastInlineDelegateProperty', '+0x70', 'Function')=73
+  ('MulticastSparseDelegateProperty', '+0x70', 'SparseDelegateFunction')=40
+  ('ObjectProperty', '+0x70', 'BlueprintGeneratedClass')=78
+  ('ObjectProperty', '+0x70', 'Class')=17798
+  ('ObjectProperty', '+0x70', 'WidgetBlueprintGeneratedClass')=692
+  ('SoftClassProperty', '+0x70', 'Class')=49
+  ('SoftClassProperty', '+0x78', 'Class')=49
+  ('SoftObjectProperty', '+0x70', 'BlueprintGeneratedClass')=1
+  ('SoftObjectProperty', '+0x70', 'Class')=432
+  ('WeakObjectProperty', '+0x70', 'Class')=793
+TARGET_ORIGIN_DISTRIBUTIONS
+  ('ClassProperty', '+0x70', 'REFLECTION_TYPE_EXPORTED')=746
+  ('ClassProperty', '+0x78', 'REFLECTION_TYPE_EXPORTED')=746
+  ('DelegateProperty', '+0x70', 'REFLECTION_TYPE_EXPORTED')=244
+  ('InterfaceProperty', '+0x70', 'REFLECTION_TYPE_EXPORTED')=124
+  ('LazyObjectProperty', '+0x70', 'REFLECTION_TYPE_EXPORTED')=6
+  ('MulticastInlineDelegateProperty', '+0x70', 'REFLECTION_TYPE_EXPORTED')=857
+  ('MulticastSparseDelegateProperty', '+0x70', 'REFLECTION_TYPE_EXPORTED')=40
+  ('ObjectProperty', '+0x70', 'REFLECTION_TYPE_EXPORTED')=18568
+  ('SoftClassProperty', '+0x70', 'REFLECTION_TYPE_EXPORTED')=49
+  ('SoftClassProperty', '+0x78', 'CP37_SDK_TYPE')=5
+  ('SoftClassProperty', '+0x78', 'REGISTRY_AND_SDK_TYPE')=44
+  ('SoftObjectProperty', '+0x70', 'REFLECTION_TYPE_EXPORTED')=433
+  ('WeakObjectProperty', '+0x70', 'REFLECTION_TYPE_EXPORTED')=793
+
+CP61_FAILURE_ROWS=0
+
+SAFETY_AND_STAGE_GATES
+SQLITE_OPEN_MODE=READ_ONLY
+SQLITE_QUERY_ONLY=1
+CORE_READS=0
+NEW_CORE_CAPTURE=NO
+LIVE_PROCESS_ACCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITES=NO
+DATABASE_WRITES=NO
+FLAGS_MODIFIED=NO
+FPropertyLayoutValidated=NO
+CP61_SOFTCLASS_METACLASS_STATUS=RESOLVED
+CP61_CONSISTENCY_STATUS=PASS
+CP61_STATUS=REFERENCE_TARGET_MEMBER_AUDIT_COMPLETE
