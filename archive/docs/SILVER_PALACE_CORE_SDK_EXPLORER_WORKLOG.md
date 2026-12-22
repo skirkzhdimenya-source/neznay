@@ -8106,3 +8106,29 @@ This is a distinct first read-only reconnaissance invocation, not the final IDA 
 The scout's first real-database read is intentionally the data-reconnaissance step: its entire purpose is to inventory the vtable addresses not retained in the earlier CP70 report. It is not an analyzer that classifies results or promotes any target method. Stop if any internal preflight fails; do not treat report/archive success as a completed CP69 layout result. The terminal transcript and report must be reviewed before writing the IDA-side probe.
 
 Only the SQLite vtable scout command is authorized at this point. No IDA script, IDB modification, semantic rename, slot promotion, or Stage 3/UFunction work is authorized yet. Stage 2 stays OPEN; `FPropertyLayoutValidated=NO`.
+
+
+## CP69 first Mac invocation failed on a malformed CP38 digest pin; correction committed (2026-12-22)
+
+Run tag: `20261222_170850_17438`.
+
+Observed execution:
+- GitHub authentication and repository-root/`j.txt`/full-tree invariants passed.
+- All 13 fake-GitHub archive cases passed.
+- The original immutable scout blob was downloaded and verified; Python compilation and its five helper self-tests passed.
+- The real SQLite scout stopped at `CP38 SHA-256 mismatch` before producing any vtable inventory. This is a failed reconnaissance invocation, not a partial vtable result.
+- Error report, full terminal transcript, and receipt were uploaded and byte-readback verified; GitHub archiving succeeded. No CP37/CP38 write, core read, IDA access, live-process access, or game-memory write occurred.
+
+Contract-first root cause:
+- CP38 producer report `archive/reports/probes/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.txt`, blob `93ce261a7d40f1ad4b06ae42300c8f590a35e0b1`, records the 53,800,960-byte SQLite output and SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`.
+- The successful CP70 analyzer independently pins the identical 64-character SHA-256.
+- The user's Mac output for `~/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite` reports the same 64-character digest.
+- The CP69 scout mistakenly contained `17fb9412c030d3d2940f0e5dddef712d26f6db6dc91044a70d147bed9540bd`, a 62-character malformed literal missing `0a`. The database did not change; the CP69 source pin was wrong.
+
+Corrected source/runner on `main`:
+- Scout commit/blob: `5629ac72e2a0676a6801d9fd869d6aa1e3433ec2` / `510e70c77880afff81bd4dda0a4f4ac71ea5fb41`.
+- Runner commit/blob: `33e51d7c788d48fb27efebd7dc1aa76caf6f7f45` / `8c9fb3b675cf2e7be0ff94eeddb28e54006f1d99`.
+- Added a self-test requiring both pinned SHA values to be 64 lowercase hexadecimal characters.
+- Readback verified for both exact updated files. The CP69 technical boundary note was also updated (commit/blob `fc0dcf11ae23b208fd59316d2a62bddfe737babc` / `d6f0a5bfac2bdaeb5e47737f4f69c69ae6df4f14`).
+
+The corrected runner has not yet been executed on the Mac; no actual vtable inventory exists. Next action remains the corrected read-only SQLite scout only. Review every class/vtable/descriptor row before preparing the IDA static probe. No IDB modification, semantic rename, slot promotion, or Stage 3/UFunction work is authorized. `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3 BLOCKED.
