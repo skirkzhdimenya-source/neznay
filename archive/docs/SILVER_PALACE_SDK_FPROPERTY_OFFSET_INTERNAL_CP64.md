@@ -1,6 +1,6 @@
 # Silver Palace FProperty Offset_Internal owner-context audit — CP64
 
-Status: **PREPARED_NOT_RUN**. CP64 is prepared for roadmap item 2 (FField/FProperty). The source and runner are committed to main and read back. No CP64 Mac py_compile, self-test, or CP37/CP38 audit result is claimed yet. FPropertyLayoutValidated=NO remains.
+Status: **COMPLETE / PASS**. User-run CP64 completed on macOS at tag `20261222_072728_99908`; compile, 21 self-tests, offline CP37/CP38 audit and automatic GitHub archival all passed. `FPropertyLayoutValidated=NO` remains because `+0x44` is supported but not promoted and UFunction parameter-block bounds remain outside this probe.
 
 ## Purpose
 
