@@ -15,9 +15,9 @@ import time
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "9c2aa4d802cf6b128687f63f19f8bb7666ce67e5"
+SOURCE_COMMIT = "5629ac72e2a0676a6801d9fd869d6aa1e3433ec2"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_sqlite_vtable_recon.py"
-SOURCE_BLOB = "47a764210ed9f509c0543094c33dc3a77d3dcf8d"
+SOURCE_BLOB = "510e70c77880afff81bd4dda0a4f4ac71ea5fb41"
 EXPECTED_J_BLOB = "14e89f27bdb478bc3e0357b42366823d5b2cc785"
 TAG = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}"
 TMP = pathlib.Path(tempfile.gettempdir())
