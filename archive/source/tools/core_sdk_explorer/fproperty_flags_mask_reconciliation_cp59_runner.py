@@ -12,9 +12,9 @@ import traceback
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "7dfdf8551c140f6351119b6723bf9c50a2d526c3"
+SOURCE_COMMIT = "54d7923d56a784c9a05dd02b7e38173506d27006"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/fproperty_flags_mask_reconciliation_cp59.py"
-SOURCE_BLOB = "e8d9ac1ec9cd756a3a78f469494f8264cdfa7f86"
+SOURCE_BLOB = "78e5cb6ad6b371c4c8eb6a3a3af49efdc8fbddb1"
 HEADER_REPO = "UnrealEngine/UnrealEngine"
 HEADER_COMMIT = "57158df66100894d30bfab1ef1050c8ca62b4707"
 HEADER_PATH = "Engine/Source/Runtime/CoreUObject/Public/UObject/ObjectMacros.h"
@@ -202,7 +202,7 @@ def write_diagnostic_report(reason):
         return
     REPORT.write_text(
         "\n".join([
-            "SILVER PALACE FPROPERTY COMMON HEADER — CP59",
+            "SILVER PALACE FPROPERTY FLAGS MASK — CP59",
             f"CP59_TAG={TAG}",
             "CP59_STATUS=PRECHECK_FAILED",
             f"ERROR={reason}",
