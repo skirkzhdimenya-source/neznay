@@ -357,6 +357,12 @@ def audit(cp66, cp37_path, cp38_path, report_path, rows_path):
             else "CP67_MAPPING_GATE_REVIEW_REQUIRED"
         )
 
+        repnotify_offset_status = (
+            "CONFIRMED_IN_CAPTURED_BUILD"
+            if report_status == "CP67_MAPPING_GATE_PASS"
+            else "SUPPORTED_NOT_PROMOTED"
+        )
+
         report_path = Path(report_path)
         rows_path = Path(rows_path)
         require(not report_path.exists(), f"Refusing to overwrite report: {report_path}")
@@ -438,9 +444,9 @@ def audit(cp66, cp37_path, cp38_path, report_path, rows_path):
             "",
             "ASSESSMENT",
             "The JSONL file is the authoritative row-level export; each row retains all exact-pair UFunction matches and their Outer identities.",
-            "A gate pass means all 80 rows have exactly one whole-pair UFunction match and exactly one direct-owner match in the saved export.",
-            "This is a row-level consistency result, not a promotion of the physical FProperty member name.",
-            "REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED",
+            "A gate pass means all 80 rows have exactly one complete-pair UFunction match whose Outer equals the canonical property owner; same-name matches under other Outers are retained but do not make the owner-scoped mapping ambiguous.",
+            "The complete 80-row owner-scoped review supports the captured-build member identification; it does not validate the rest of FProperty.",
+            f"REPNOTIFYFUNC_OFFSET_STATUS={repnotify_offset_status}",
             "FNAME_SECOND_WORD_STATUS=RAW_UNINTERPRETED",
             "FNAMEPOOL_FULL_LAYOUT_STATUS=NOT_VALIDATED",
             "FPropertyLayoutValidated=NO",
@@ -463,6 +469,7 @@ def audit(cp66, cp37_path, cp38_path, report_path, rows_path):
         print(f"CP67_ROWS_FILE={rows_path}")
         print(f"CP67_ROWS_SHA256={rows_hash}")
         print(f"CP67_REPORT={report_path}")
+        print(f"CP67_REPNOTIFYFUNC_OFFSET_STATUS={repnotify_offset_status}")
         print(f"CP67_STATUS={report_status}")
         return 0 if report_status == "CP67_MAPPING_GATE_PASS" else 1
     finally:
