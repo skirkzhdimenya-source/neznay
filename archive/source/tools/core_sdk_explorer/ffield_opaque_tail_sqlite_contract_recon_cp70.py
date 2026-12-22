@@ -122,10 +122,10 @@ def json_types(value):
 
 
 def parse_address_state(value):
-    if value is None or value == 0 or value == "0x0":
-        return "NULL_AS_CONSUMER", None
     if isinstance(value, bool):
         return "INVALID_BOOLEAN", None
+    if value is None or value == 0 or value == "0x0":
+        return "NULL_AS_CONSUMER", None
     if isinstance(value, int):
         parsed = value
     elif isinstance(value, str):
