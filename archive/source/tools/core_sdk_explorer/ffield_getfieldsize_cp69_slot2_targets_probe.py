@@ -284,7 +284,8 @@ def main():
         add("IDB_MODIFIED=NO PROCESS_ATTACHED=NO LIVE_MEMORY_READ=NO GAME_MEMORY_WRITTEN=NO FPropertyLayoutValidated=NO")
     report_text = "\n".join(REPORT) + "\n"
     try:
-        OUTPUT.write_text(report_text, encoding="utf-8")
+        with OUTPUT.open("x", encoding="utf-8") as handle:
+            handle.write(report_text)
         add(f"REPORT_PATH={OUTPUT}")
         add(f"REPORT_BYTES={OUTPUT.stat().st_size}")
         add(f"REPORT_SHA256={hashlib.sha256(report_text.encode('utf-8')).hexdigest()}")
