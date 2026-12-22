@@ -12,9 +12,9 @@ import traceback
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "62bf02a0ba4d452e5de3e4cdaa56ea8dc996eef1"
+SOURCE_COMMIT = "b7e207aa3023fd7709018729deb447b3a961905b"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66.py"
-SOURCE_BLOB = "ef52135b84b5656bc8c42861c1eade399037cecf"
+SOURCE_BLOB = "6d0a813faf6ae93255f2d19283fa31c3698ebd30"
 UPSTREAM_COMMIT = "57158df66100894d30bfab1ef1050c8ca62b4707"
 UPSTREAM_FILES = [
     ("UnrealType_h", "Engine/Source/Runtime/CoreUObject/Public/UObject/UnrealType.h",
