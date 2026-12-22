@@ -323,8 +323,7 @@ def inspect_one(item, totals, decompiler_state, index):
                     if ida_lines is not None:
                         value = ida_lines.tag_remove(value)
                     pseudo.append(value)
-                text = "
-".join(pseudo)
+                text = "\n".join(pseudo)
                 add("  DECOMPILER_STATUS=OK")
                 for value in text[:MAX_PSEUDOCODE_CHARS].splitlines():
                     add("  C: " + value)
@@ -391,23 +390,17 @@ def main():
         add("TRACEBACK:")
         add(traceback.format_exc().rstrip())
         add("IDB_MODIFIED=NO PROCESS_ATTACHED=NO LIVE_MEMORY_READ=NO GAME_MEMORY_WRITTEN=NO CORE_READ=NO SQLITE_READ=NO FPropertyLayoutValidated=NO")
-    base_text = "
-".join(REPORT) + "
-"
+    base_text = "\n".join(REPORT) + "\n"
     try:
         with OUTPUT.open("x", encoding="utf-8") as handle:
             handle.write(base_text)
         metadata = (
-            f"REPORT_PATH={OUTPUT}
-"
-            f"REPORT_BYTES={OUTPUT.stat().st_size}
-"
-            f"REPORT_SHA256={hashlib.sha256(base_text.encode('utf-8')).hexdigest()}
-"
+            f"REPORT_PATH={OUTPUT}\n"
+            f"REPORT_BYTES={OUTPUT.stat().st_size}\n"
+            f"REPORT_SHA256={hashlib.sha256(base_text.encode('utf-8')).hexdigest()}\n"
         )
     except Exception as exc:
-        metadata = f"REPORT_WRITE_ERROR={type(exc).__name__}:{exc}
-"
+        metadata = f"REPORT_WRITE_ERROR={type(exc).__name__}:{exc}\n"
     final_text = base_text + metadata
     print(final_text, end="")
     try:
