@@ -8167,3 +8167,37 @@ Prepared IDA static probe:
 - Next evidence required: for all 40 vtables, confirm vtable addresses are mapped/readable, examine the first four target pointers, inspect slot-0/slot-1 code bodies, and compare slot-0 return behavior to each corresponding descriptor. Keep alternate vtables as separate rows.
 
 Roadmap status is unchanged: `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED. No IDB edit, semantic rename, slot promotion or Stage 3 work is authorized before reviewing the real IDA report.
+
+
+## CP69 IDA vtable static pass — all 40 candidates readable; slot 2/3 body inspection next (2026-12-22)
+
+User-supplied IDA 9.4 output for the existing SilverPalaceClient IDB reports:
+- `ActualImageBase=0x100000000`; source inventory tag `20261222_171315_19005`.
+- 40/40 vtables read from `__const`, with 160 first-four-slot entries pointing to aligned functions in `__text`; no missing vtable segments or unreadable vtable bytes.
+- 31 FField classes, 40 unique vtable addresses, 31 descriptor addresses.
+- Unique slot targets: slot 0 = 40, slot 1 = 40, slot 2 = 16, slot 3 = 1. The single common slot-3 target is `0x1012DA0D8`.
+- Static probe reported no IDB mutations, renames, comments, byte patches, type changes, debugger/live process/core access.
+
+Behavioural observations (not semantic promotions):
+- Slot 0 entries commonly branch to `nullsub_1458`; nontrivial container-property entries perform cleanup-shaped access around +0x70/+0x78.
+- Slot 1 wrappers commonly call `nullsub_1458` and branch to the IDA-labelled `operator delete(void*)`, consistent with a deleting-destructor entry. Slot 0 is a paired complete-object-destructor candidate.
+- Slot 2 maps all 40 vtable rows to 16 unique targets. Their full bodies remain uninspected.
+- Slot 3 maps all 40 rows to one shared target, whose body remains uninspected.
+
+The first-pass output therefore does **not** establish a GetFieldSize slot or any returned size. Public Field.h declaration order does not line up directly with the destructor-pair pattern observed in the target binary. Keep the binary observations separate from the public-source prediction and resolve the discrepancy from actual method bodies; do not promote slot names based on ordinals.
+
+An analyst-generated findings summary (not a verbatim copy of the entire user transcript) is archived:
+- `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_IDA_VTable_CP69_20261222_Findings_Summary.txt`, blob `19f2bf09963dd768dd6524c97cb9018df1c86c60`.
+
+Next exact immutable IDA source:
+- `archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_slot2_targets_probe.py`
+- commit/blob `c152a9171cb68781eb864393f3a83c1d3e0a1bec` / `7b68563fb6b7bfd3b7ce757a4b38d4a2568262a2`.
+- It inspects 16 slot-2 functions plus the common slot-3 function with full disassembly, optional Hex-Rays pseudocode and xrefs. It does not modify the IDB.
+
+Validation of this next script in the assistant environment:
+- Exact local source Git blob matches committed blob.
+- `py_compile=PASS`.
+- Four helper self-tests pass (valid target matrix, duplicate target rejection, below-image rejection, missing-class rejection).
+- Mock IDA entrypoint passes for all 17 targets and report creation/clipboard invocation. This is a mock API test only, not a real IDA integration pass.
+
+Stage 2 remains OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction BLOCKED.
