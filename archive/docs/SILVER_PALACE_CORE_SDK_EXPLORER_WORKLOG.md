@@ -8204,3 +8204,24 @@ Stage 2 remains OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction BLOCKED.
 
 
 The slot-target probe was tightened before handoff: its report is now created with exclusive file-open mode, and the mock entrypoint regression explicitly verifies an existing report is not overwritten. The exact updated source is blob `6defe4b61039f02b217dfe2ea230206c75834c73`; the overwrite-refusal test passed.
+
+
+## CP69 slot-2 / slot-3 target bodies inspected — actual IDA result (2026-12-22)
+
+The user executed the immutable read-only IDA probe against the existing SilverPalaceClient IDB:
+- Source commit/blob: `ab6cae1eca74c788cc73337dbe9d64f121f44469` / `6defe4b61039f02b217dfe2ea230206c75834c73`.
+- `CP69_SLOT_TARGET_SELF_TESTS=PASS`, 4 cases; `SLOT2_UNIQUE_TARGETS=16`; `SOURCE_CLASS_COVERAGE=31`; `TARGETS_INSPECTED=17`.
+- Actual image base matched `0x100000000`; all 17 targets were in `__text` and had IDA function records. Full disassembly and Hex-Rays pseudocode were emitted.
+- IDB remained unchanged: zero renames/comments/patches/type changes. No core/live-process/debugger access or game memory writes.
+
+Confirmed behavioural findings:
+- All 16 unique slot-2 targets call/delegate to `sub_101378AE8` as their common base routine.
+- `sub_101378AE8` operates on a cursor/end stream pair under its second argument (+0x08), checks and consumes 1/2/4/8-byte values, uses direct fast reads and virtual archive-read dispatch at vtable byte offset +0x178, and writes common state into its first argument at offsets including +0x2C, +0x30, +0x38 and +0x40. The slot-specific bodies then process subtype metadata/references for object, enum, bool, array, map, set, optional, struct and other property families.
+- This is strongly consistent with reflected FProperty archive serialization/deserialization. The exact virtual declaration name is not established; slot 2 remains semantically UNRESOLVED and is not GetFieldSize evidence.
+- Common slot-3 target `0x1012DA0D8` is a three-instruction forwarding thunk: load the receiver vtable, load the function pointer at byte offset +0x40, and branch to it. This proves forwarding only; the destination method name is unknown.
+- No concrete sizeof constant or FProperty allocation boundary was established.
+
+New analyst findings summary:
+- `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_IDA_Slot2_Slot3_CP69_20261222_Findings_Summary.txt`; includes exact matrix of 16 targets and scope/limitations.
+
+Next bounded task: inspect the remaining entries for the actual 40-vtable inventory in a separate read-only IDA reconnaissance pass. First derive each table's data-backed extent and raw pointer sequence; then inspect candidate method bodies for a concrete size-returning implementation. Do not infer semantic method names from slot ordinals. `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
