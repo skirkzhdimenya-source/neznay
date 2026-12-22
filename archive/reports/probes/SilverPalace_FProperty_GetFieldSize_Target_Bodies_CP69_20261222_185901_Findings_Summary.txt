@@ -1,0 +1,61 @@
+SILVER PALACE FPROPERTY CP69 VTABLE COMMON-SPAN TARGET BODY RECONNAISSANCE — FINDINGS
+Date: 2026-12-22
+Source report: archive/reports/probes/SilverPalace_FProperty_GetFieldSize_Target_Bodies_CP69_20261222_185901.txt
+Git blob: 0e4e6f4c4e7048ee2dc2e0ca6e8e0a84e104b94a
+Pinned source vtable-tail report:
+archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Tail_CP69_20261222_184307.txt
+Git blob: 5ba5ea712e400559df1749d8cb10bc2e63b219c5
+Probe source:
+archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_target_body_recon_probe.py
+Commit/blob: fe0f663621c0ff54a832199710613bc09af33c19 / ed027baa08214e1d99095475a3eef60435159197
+
+ACTUAL IDA RUN RESULT
+- CP69_TARGET_BODY_SELF_TESTS=PASS.
+- ActualImageBase=0x100000000.
+- Common span matrix re-read: 1,920 pointer rows, 48 offsets, all 40 vtables, 31 classes.
+- Unique functions found: 660.
+- FUNCTIONS_INSPECTED=660; FUNC_ITEMS_ERRORS=0.
+- Short functions <=0x20 bytes: 264.
+- High-support functions (>=20 pointer rows): 30.
+- PURE_IMMEDIATE_SCALAR_RETURN_CANDIDATES=64.
+- IMMEDIATE_SCALAR_WRITE_WITH_RETURN_CANDIDATES=20 (broader heuristic; not necessarily constant-return functions).
+- Hex-Rays: 104 OK, 0 no-pseudocode, 0 errors.
+- GETFIELDSIZE_IDENTIFIED=NO.
+- IDB_MODIFIED=NO; no renames/comments/patches/type changes.
+- No process attach/live-memory read/game-memory write/core/SQLite access.
+- FPropertyLayoutValidated=NO.
+
+CRITICAL TARGET AT +0xD8
+All 40 vtables point at +0xD8 to the same target 0x10129F00C. Its full 8-instruction body is a forwarding thunk:
+  MOV X7, X6
+  MOV X6, X5
+  MOV X5, X4
+  MOV X4, X3
+  LDR X8, [X0]
+  LDR X8, [X8,#0xE8]
+  MOV W3, #0
+  BR X8
+Hex-Rays shows an indirect call through the current object's vtable at byte offset +0xE8, with argument adjustment. This is not a direct constant-return body. Its semantic role remains UNKNOWN; do not name it GetFieldSize based on its location.
+
+The +0xE8 slot in the 40 vtables resolves to 18 unique functions, distributed over the property-class families. They are nontrivial bodies (about 0xA0–0x5DC bytes, with calls/loads/branches); none was classified as a simple immediate-return candidate. The current report contains compact instruction statistics for most of these low-occurrence larger bodies, not full disassembly/pseudocode for all 18. Their method role remains UNKNOWN.
+
++0x160 FAMILY — LIKELY PROPERTY VALUE/ELEMENT WIDTH, NOT FFIELD ALLOCATION SIZE
+Multiple scalar property classes have pure immediate returns at +0x160:
+- ByteProperty -> 1
+- IntProperty / UInt32Property / FloatProperty -> 4
+- Int64Property / UInt64Property / DoubleProperty -> 8
+- Int8Property -> 1
+- Int16Property / UInt16Property -> 2
+- Object/Class/SoftObject/SoftClass/WeakObject/Interface/Array/Map/Set/Delegate/String/Text-related entries include several returns of 4 or 8, consistent with underlying value/reference representation widths.
+Other classes use forwarding or field-read implementations at this same offset (EnumProperty/OptionalProperty dispatch through a nested object's vtable +0x160; StructProperty reads a size-related dword from a nested object at +0x5C).
+This cross-class pattern is strong evidence that +0x160 is a property-value or element-size/representation query, not sizeof(the FProperty object). Exact semantic name is NOT CONFIRMED.
+
+Other constant-return candidates at +0x68/+0x80/+0x88/+0x90/+0xD0/+0xB0/+0xC8/+0x100/+0x168/+0x198 remain raw candidates; no roles assigned. The 64 + 20 counts are syntactic body-pattern heuristics only.
+
+GOAL CHECK
+This work remains exactly within Stage 2 FField/FProperty layout/allocation reconnaissance. It does NOT prove FField allocation sizes or finish Stage 2. It also does NOT start Stage 3/UFunction. No detour to gameplay, map UI or runtime instrumentation occurred.
+
+NEXT BOUNDED QUESTION
+Inspect the exact 18 unique implementations targeted by vtable slot +0xE8, using a dedicated read-only probe that records complete disassembly, Hex-Rays pseudocode, direct call targets and cross-references for each. Since +0xD8 forwards to +0xE8, this is the next concrete unresolved dispatch edge to understand. Only after confirming the role of this method family should we decide whether it participates in FField sizing or is an unrelated inherited property operation.
+Continue separately to trace the actual FField allocation/size path (FFieldClass construction/allocator contract and any GetFieldSize override). Do not equate value element size with FField object size.
+Stage 2 OPEN; FPropertyLayoutValidated=NO; Stage 3/UFunction BLOCKED.
