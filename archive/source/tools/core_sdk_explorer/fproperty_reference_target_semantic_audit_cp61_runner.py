@@ -12,9 +12,9 @@ import traceback
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "7ed832fd4c79705c75e323dbf08647a47a05a7dc"
+SOURCE_COMMIT = "8ee76171dc2a7b2d981d488d2ff41b572e8a8d2f"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/fproperty_reference_target_semantic_audit_cp61.py"
-SOURCE_BLOB = "1649e1285dc156381f39e60c4f8c32256d888522"
+SOURCE_BLOB = "d7def513d865ad73597b38ecb448574038169029"
 EXPECTED_J_BLOB = "14e89f27bdb478bc3e0357b42366823d5b2cc785"
 TAG = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}"
 TMP = pathlib.Path(tempfile.gettempdir())
@@ -206,10 +206,12 @@ def main():
     test_process = subprocess.run([sys.executable, str(SOURCE_FILE), "self-test"],
                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     emit(f"CP61_SELF_TEST_EXIT={test_process.returncode}")
-    for line in test_process.stdout.decode("utf-8", "replace").rstrip().splitlines():
+    test_output = test_process.stdout.decode("utf-8", "replace")
+    for line in test_output.rstrip().splitlines():
         emit(line)
-    if test_process.returncode:
-        raise RuntimeError("CP61 self-test failed")
+    if (test_process.returncode or "CP61_SELF_TEST=PASS" not in test_output or
+            "CP61_SELF_TEST_CASES=14" not in test_output):
+        raise RuntimeError("CP61 self-test failed or expected 14-case suite was not reported")
 
     audit_process = subprocess.run(
         [sys.executable, str(SOURCE_FILE), "audit", "--report", str(REPORT),
