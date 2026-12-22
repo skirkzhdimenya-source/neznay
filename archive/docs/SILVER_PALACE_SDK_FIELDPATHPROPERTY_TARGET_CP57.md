@@ -1,6 +1,6 @@
 # Silver Palace FieldPathProperty +0x70 target materialization — CP57
 
-Status: **THIRD_REVISION_PREPARED_NOT_RUN**. This is a finite stage-2 FField/FProperty audit using the existing CP37 SQLite index and the existing `~/sp.multikey.core`. CP37 supplies only the 12 known FieldPathProperty source addresses, names and Owners; CP57 reads the opaque qword at `source+0x70` directly from the existing core and derives the distinct target set from those reads. It does not scan for addresses or follow target tail pointers.
+Status: **COMPLETE / PASS — `CP57_STATUS=FIELD_PATHPROPERTY_PLUS_0X70_FFIELDCLASS_TARGETS_VALIDATED`** (successful run `20261222_041845_30687`). Report, terminal log and finalization receipt are archived. The historical third-revision pre-run label below is superseded. This is a finite stage-2 FField/FProperty audit using the existing CP37 SQLite index and the existing `~/sp.multikey.core`. CP37 supplies only the 12 known FieldPathProperty source addresses, names and Owners; CP57 reads the opaque qword at `source+0x70` directly from the existing core and derives the distinct target set from those reads. It does not scan for addresses or follow target tail pointers.
 
 ## Why this is the next bounded question
 
