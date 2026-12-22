@@ -1,0 +1,174 @@
+CP57 USER TERMINAL CHAT RECEIPT — NORMALIZED TRANSCRIPTION
+Run tag: 20261222_041845_30687
+Date: 2026-12-22
+Status: SUCCESS — normalized transcription of the user's pasted Terminal output, not byte-identical to the local terminal-log file. Temporary paths and the local home-directory prefix are normalized. The runner's complete terminal log is separately archived and byte-readback verified.
+
+INVOCATION
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/bf664c029d5d37eec65bf813df30f06144d3cae1/archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57_runner.py -o /tmp/sp_cp57_runner.py && python3 /tmp/sp_cp57_runner.py
+
+PREFLIGHT
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=TARGETED_READ_ONLY_EXISTING_CORE
+NO_NEW_CORE_CAPTURE=YES
+LIVE_PROCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITE=NO
+GITHUB_AUTH_EXIT=0
+PREFLIGHT_ROOT_ENTRIES=['archive', 'j.txt']
+PREFLIGHT_J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+PREFLIGHT_TREE_ENTRIES=515
+PREFLIGHT_TREE_TRUNCATED=false
+PREFLIGHT_REPOSITORY_INVARIANTS=PASS
+
+PINNED INPUTS
+CP57_SOURCE_COMMIT=f33680cf32d24ae4177ee1207e41e65342be537d
+CP57_SOURCE_GIT_BLOB=34ae05b066af98d861f2630f50fe66e4d496a151
+CP57_SOURCE_DOWNLOAD=VERIFIED
+Dependency commit=042a1095a7868a31bf49ca9e11f3f27646203dfc
+core_address_space_probe.py blob=f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147
+guobjectarray_discovery_probe.py blob=4bb17b8beb7ac35745a1a78aff1e6d4628077838
+uobject_reflection_relationship_validation_probe.py blob=8aa08cdcd167ac89b8ffc23cc0d5203cf2a1db9f
+ustruct_childproperties_validation_probe.py blob=2baaf1dc62175827f23c89dff91f288f6d42b409
+ffield_full_chain_validation_probe.py blob=a7d8212da067a503290b2f38f96cb7b2656da1ae
+All five dependency downloads and Git-blob checks: VERIFIED.
+
+COMPILE / TEST
+PY_COMPILE_EXIT=0
+PY_COMPILE_FILES=6
+PY_COMPILE=PASS
+CP57_SELF_TEST_EXIT=0
+CP57_SELF_TEST=PASS
+CP57_SELF_TEST_CASES=19
+CP57_SELF_TEST_STATUS=PASS
+
+AUDIT INPUTS
+CP37_BYTES=998715392
+CP37_SHA256=20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0
+CP37_MANIFEST_COUNTS={'sdk_type': 40639, 'sdk_field': 132274, 'sdk_property_ref': 234149}
+FIELDPATHPROPERTY_SOURCE_ROWS=12
+CP37_POINTER_SLOT_COVERAGE=NOT_EXPECTED; +0x70 is an opaque raw slot and is intentionally not required in candidate_pointer_targets
+CORE=Existing ~/sp.multikey.core opened read-only by the existing CP15 initializer
+CoreBytes=11733532672
+DatasetBytes=61276873
+DatasetSHA256=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
+UCLASSSelected=8542
+USCRIPTSTRUCTSelected=8956
+UFUNCTIONSelected=23141
+MachCPUType=0x100000C
+CoreSegmentCount=9736
+ComputedSlide=0x4D0000
+RuntimeArrayAddress=0x10DA05EB8
+NameCurrentBlock=174
+NameCurrentCursor=0x9348
+InitializedNameBlocks=175
+KNOWN_FNAME_CONTROLS=2/2
+UOBJECT_REGISTRY_OBJECTS=375561
+FNAME_CURRENT_BLOCK=174
+FNAME_CURRENT_CURSOR=0x9348
+
+SOURCE VALIDATION
+Each of the 12 source fields had:
+- FieldClass decoded as FieldPathProperty.
+- Header name equal to CP37 name.
+- Owner pointer equal to CP37 Owner.
+- One successful qword read at source+0x70, nonzero and file-backed.
+- source_validation_pass=true.
+
+SOURCE -> TARGET MAPPING
+source_address | field_name | owner_cp37 | raw_target_pointer | target name
+0x789CA32B0 | BoundPropertyPath | 0x7912DAA10 | 0x10D6EB710 | Property
+0x789E25690 | PropertyToEdit | 0x79135DCF0 | 0x10D6EB710 | Property
+0x78A0A72B0 | Property | 0x7911AE850 | 0x10D6EB710 | Property
+0x78A0D1E10 | Property | 0x7911BF2D0 | 0x10D6EB710 | Property
+0x78A0D1FF0 | Property | 0x7911BF3B0 | 0x10D6EB710 | Property
+0x78A5240B0 | Value | 0x78A4FBB10 | 0x10D6EA680 | Field
+0x78A76C010 | Attribute | 0x791159510 | 0x10D6EB710 | Property
+0x78A7B1EB0 | Property | 0x79116A4D0 | 0x10D6EB750 | ArrayProperty
+0x78A7B2130 | Property | 0x79116A5B0 | 0x10D6EB710 | Property
+0x78A7B2630 | Property | 0x79116A770 | 0x10D6EB710 | Property
+0x78A7D0AB0 | ResolveParamsProperty | 0x79117C470 | 0x10D6EB710 | Property
+0x78A7F1370 | BoundObjectProperty | 0x791185C10 | 0x10D6EB710 | Property
+
+TARGET DESCRIPTORS
+1) address=0x10D6EA680
+name=Field
+descriptor_bytes_0x20=e5cb020000000000010000000000000001000000000000000000000000000000
+raw_u64_at_0x08=0x1
+raw_u64_at_0x10=0x1
+fieldclass_base_signature_status=MATCH
+fieldclass_id_candidate=0x1
+fieldclass_cast_flags_candidate=0x1
+referencing_source_addresses=['0x78A5240B0']
+
+2) address=0x10D6EB710
+name=Property
+descriptor_bytes_0x20=2a2a000000000000008000000000000001800000000000000000000000000000
+raw_u64_at_0x08=0x8000
+raw_u64_at_0x10=0x8001
+fieldclass_base_signature_status=MATCH
+fieldclass_id_candidate=0x8000
+fieldclass_cast_flags_candidate=0x8001
+referencing_source_addresses=['0x789CA32B0', '0x789E25690', '0x78A0A72B0', '0x78A0D1E10', '0x78A0D1FF0', '0x78A76C010', '0x78A7B2130', '0x78A7B2630', '0x78A7D0AB0', '0x78A7F1370']
+
+3) address=0x10D6EB750
+name=ArrayProperty
+descriptor_bytes_0x20=4000000000000000000020000000000001802000000000000000000000000000
+raw_u64_at_0x08=0x200000
+raw_u64_at_0x10=0x208001
+fieldclass_base_signature_status=NOT_APPLICABLE
+referencing_source_addresses=['0x78A7B1EB0']
+
+CP57 SUMMARY
+CP57_SOURCE_FIELDS_VALIDATED=12
+CP57_SOURCE_FAILURE_ROWS=0
+CP57_SOURCE_SLOT_READS_OK=12
+CP57_SOURCE_NONZERO_POINTERS=12
+CP57_UNIQUE_TARGETS=3
+CP57_TARGET_DESCRIPTORS_KNOWN_FFIELDCLASS=3
+CP57_TARGET_BASE_CLASS_CANDIDATES=2
+CP57_FFIELDCLASS_NAME_EVIDENCE=CP15_31_OBSERVED_NAMES_PLUS_TWO_BASE_SIGNATURES
+CP57_TARGET_DESCRIPTOR_NAME_HISTOGRAM={'ArrayProperty': 1, 'Field': 1, 'Property': 1}
+CP57_TARGETS_IN_CP37_CANONICAL_FFIELD_INDEX=0
+CP57_TARGETS_IN_CP37_EXPORTED_TYPE_INDEX=0
+CP57_TARGETS_IN_UOBJECT_REGISTRY=0
+CP57_FAILURE_ROWS=0
+CP57_PROPERTYCLASS_INTERPRETATION=SUPPORTED_CANDIDATE_ONLY; API MEMBER NAME NOT PROMOTED
+FPropertyLayoutValidated=NO
+UFUNCTION_STAGE=NOT_STARTED
+CORE_READ_REQUESTS_TOTAL=56
+CORE_READ_FAILURES=0
+CORE_BYTES_RETURNED=2575
+CORE_ACCESS=READ_ONLY
+CORE_MODIFIED=NO; NEW_CORE_CAPTURE=NO; PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO; GAME_MEMORY_WRITTEN=NO; IDA_CHANGED=NO
+CP57_CONSISTENCY_STATUS=PASS
+CP57_STATUS=FIELD_PATHPROPERTY_PLUS_0X70_FFIELDCLASS_TARGETS_VALIDATED
+PROBE_EXIT_STATUS=0
+REPORT_BYTES=14283
+REPORT_SHA256=d71ffdaf71601cd8871f858ba550633b35504820be3b2e68b54f4f17ce5e81ef
+
+AUTOMATIC GITHUB ARCHIVE
+Report path=archive/reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_20261222_041845_30687.txt
+Report commit=d8c5c269a6ee2ffe4fe634c8f3264174694053a7
+Report Git blob=074befe5eed6a81c83cfef20cc7c4210255e6bce
+Report READBACK=VERIFIED
+Terminal log path=archive/reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_Terminal_20261222_041845_30687.txt
+Terminal log commit=ef32a7efa708017b73159ea5ac38729151c2bc7f
+Terminal log Git blob=fac082ab5627f3511949d6f373cb989ee171f6fc
+Terminal log READBACK=VERIFIED
+Finalization receipt path=archive/reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_Finalization_20261222_041845_30687.txt
+Finalization receipt commit=bd1e0ddd6c40a9d62132f0a192b364d79a352b91
+Finalization receipt Git blob=b6a77f56567394d65afb820a00a610bed53bdd44
+Finalization receipt READBACK=VERIFIED
+POST_REPORT_AND_LOG_ROOT_ENTRIES=['archive', 'j.txt']
+POST_REPORT_AND_LOG_J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+POST_REPORT_AND_LOG_TREE_ENTRIES=517
+POST_REPORT_AND_LOG_TREE_TRUNCATED=false
+POST_REPORT_AND_LOG_REPOSITORY_INVARIANTS=PASS
+FINAL_ROOT_ENTRIES=['archive', 'j.txt']
+FINAL_J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+FINAL_TREE_ENTRIES=518
+FINAL_TREE_TRUNCATED=false
+FINAL_REPOSITORY_INVARIANTS=PASS
+GITHUB_ARCHIVE_STATUS=SUCCESS
+RUNNER_EXIT_STATUS=0

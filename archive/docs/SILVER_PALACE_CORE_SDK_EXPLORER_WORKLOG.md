@@ -6451,3 +6451,62 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/bf664c
 ```
 
 Stage-2 remains OPEN. `FPropertyLayoutValidated=NO`; the generic scalar/flags and remaining subclass payload matrix are still unresolved. Do not start UFunction/item 3 or IDA association.
+
+
+---
+
+## CP57 third user run — FieldPathProperty +0x70 targets validated (2026-12-22)
+
+Run tag: \`20261222_041845_30687\`. This successful third revision supersedes the earlier two CP57 failures while retaining both failures as historical evidence.
+
+### Execution and integrity
+
+- Immutable runner commit \`bf664c029d5d37eec65bf813df30f06144d3cae1\`; runner blob \`a5a8354b3bbefc9593df1737cdb23ef1a1a2df4b\`.
+- Immutable source commit \`f33680cf32d24ae4177ee1207e41e65342be537d\`; source blob \`34ae05b066af98d861f2630f50fe66e4d496a151\`.
+- Five pinned dependencies all downloaded and matched their expected blobs: CP15 address-space, GUObjectArray, UObject relationship, UStruct ChildProperties and FField chain readers.
+- \`py_compile=PASS\` for all six Python files; CP57 self-tests \`19/19 PASS\`; audit and runner both exited 0.
+- The same local CP37 SQLite database was verified (998,715,392 bytes; SHA-256 \`20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0\`) and opened read-only/query-only.
+- Existing \`~/sp.multikey.core\` only: 11,733,532,672 bytes, 9,736 segments, computed slide \`0x4D0000\`. Core mode was read-only mmap.
+
+### Confirmed source-to-target mapping
+
+All 12 CP37 FieldPathProperty source rows passed field header, FieldClass name, field name and Owner validation. Each exact \`source+0x70\` qword was read from the existing core; all 12 reads were successful/nonzero. The three unique targets were derived from these qwords, not loaded from a stored CP37 pointer table.
+
+| Source address | Field name | CP37 Owner | +0x70 target | Decoded target name |
+|---|---|---|---|---|
+| \`0x789CA32B0\` | BoundPropertyPath | \`0x7912DAA10\` | \`0x10D6EB710\` | Property |
+| \`0x789E25690\` | PropertyToEdit | \`0x79135DCF0\` | \`0x10D6EB710\` | Property |
+| \`0x78A0A72B0\` | Property | \`0x7911AE850\` | \`0x10D6EB710\` | Property |
+| \`0x78A0D1E10\` | Property | \`0x7911BF2D0\` | \`0x10D6EB710\` | Property |
+| \`0x78A0D1FF0\` | Property | \`0x7911BF3B0\` | \`0x10D6EB710\` | Property |
+| \`0x78A5240B0\` | Value | \`0x78A4FBB10\` | \`0x10D6EA680\` | Field |
+| \`0x78A76C010\` | Attribute | \`0x791159510\` | \`0x10D6EB710\` | Property |
+| \`0x78A7B1EB0\` | Property | \`0x79116A4D0\` | \`0x10D6EB750\` | ArrayProperty |
+| \`0x78A7B2130\` | Property | \`0x79116A5B0\` | \`0x10D6EB710\` | Property |
+| \`0x78A7B2630\` | Property | \`0x79116A770\` | \`0x10D6EB710\` | Property |
+| \`0x78A7D0AB0\` | ResolveParamsProperty | \`0x79117C470\` | \`0x10D6EB710\` | Property |
+| \`0x78A7F1370\` | BoundObjectProperty | \`0x791185C10\` | \`0x10D6EB710\` | Property |
+
+### Target descriptor evidence
+
+- \`0x10D6EA680\`: FName \`Field\`; descriptor bytes \`e5cb020000000000010000000000000001000000000000000000000000000000\`; raw qwords +0x08=1, +0x10=1. The specific captured base-descriptor signature matched.
+- \`0x10D6EB710\`: FName \`Property\`; descriptor bytes \`2a2a000000000000008000000000000001800000000000000000000000000000\`; raw qwords +0x08=\`0x8000\`, +0x10=\`0x8001\`. The specific captured base-descriptor signature matched.
+- \`0x10D6EB750\`: FName \`ArrayProperty\`; descriptor bytes \`4000000000000000000020000000000001802000000000000000000000000000\`; raw qwords +0x08=\`0x200000\`, +0x10=\`0x208001\`. Its name matched the CP15 observed ordinary FFieldClass-name set.
+- All three targets were file-backed and decoded successfully. None is a CP37 canonical FField, CP37 exported type or UObject registry entry. No collision rows remained.
+- Summary gates: \`CP57_SOURCE_FIELDS_VALIDATED=12\`; \`CP57_SOURCE_FAILURE_ROWS=0\`; \`CP57_SOURCE_SLOT_READS_OK=12\`; \`CP57_SOURCE_NONZERO_POINTERS=12\`; \`CP57_UNIQUE_TARGETS=3\`; \`CP57_TARGET_DESCRIPTORS_KNOWN_FFIELDCLASS=3\`; \`CP57_TARGET_BASE_CLASS_CANDIDATES=2\`; \`CP57_FAILURE_ROWS=0\`; \`CP57_CONSISTENCY_STATUS=PASS\`; \`CP57_STATUS=FIELD_PATHPROPERTY_PLUS_0X70_FFIELDCLASS_TARGETS_VALIDATED\`.
+- Core accounting: 56 read requests, 0 read failures, 2,575 bytes returned. \`CORE_ACCESS=READ_ONLY\`; \`CORE_MODIFIED=NO\`; no new capture, process attach, live-memory read, IDA access/change or game-memory write.
+
+### Interpretation boundary
+
+The direct source qwords and target descriptor evidence establish that this captured \`FieldPathProperty +0x70\` slot points to FFieldClass-like descriptors named \`Field\`, \`Property\` or \`ArrayProperty\`. The two base descriptors additionally pass their captured raw-signature checks. The Unreal API's \`FFieldPathProperty.PropertyClass : FFieldClass*\` remains a supported member interpretation, but the exact API member name/offset is **not promoted** from this probe. The report explicitly retains \`CP57_PROPERTYCLASS_INTERPRETATION=SUPPORTED_CANDIDATE_ONLY; API MEMBER NAME NOT PROMOTED\`.
+
+\`FPropertyLayoutValidated=NO\` remains unchanged. Stage 2 is still OPEN: the generic scalar/flags candidates (including +0x34/+0x38/+0x40/+0x44) and the remaining subclass payload matrix are not fully closed. UFunction/item 3 and IDA association remain unstarted/blocked.
+
+### Archived artifacts
+
+- Raw audit report: \`archive/reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_20261222_041845_30687.txt\`; 14,283 bytes; SHA-256 \`d71ffdaf71601cd8871f858ba550633b35504820be3b2e68b54f4f17ce5e81ef\`; Git blob \`074befe5eed6a81c83cfef20cc7c4210255e6bce\`; readback verified.
+- Terminal log: \`archive/reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_Terminal_20261222_041845_30687.txt\`; 21,531 bytes; SHA-256 \`a104a184c43ccc726de95ad1a2c745d056ba7963a36b4fdf44cce627e177f5d4\`; Git blob \`fac082ab5627f3511949d6f373cb989ee171f6fc\`; readback verified.
+- Finalization receipt: \`archive/reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_Finalization_20261222_041845_30687.txt\`; 1,294 bytes; SHA-256 \`cde9f7b6000b1bb830812306e4a23f4e1ce4a53e627adfe01c1729f74801f156\`; Git blob \`b6a77f56567394d65afb820a00a610bed53bdd44\`; readback verified.
+- User-pasted terminal result is additionally normalized into \`archive/reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_Chat_Receipt_20261222_041845_30687.txt\`; it is not byte-identical to the local terminal log.
+
+Runner archival finished with \`GITHUB_ARCHIVE_STATUS=SUCCESS\`, \`RUNNER_EXIT_STATUS=0\`. Final root layout was exactly \`archive/\` and \`j.txt\`; j.txt remained blob \`764560bad2fc698e137162ce0f6295f567d1f178\`; recursive tree inspection passed with 518 entries and \`truncated=false\` before this assistant's documentation update.

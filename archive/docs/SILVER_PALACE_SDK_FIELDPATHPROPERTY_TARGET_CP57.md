@@ -123,4 +123,38 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/bf664c
 
 The corrected runner uses the existing CP37 database and existing core; it does not create a dump or contact the live game process.
 
-**Current status: THIRD_REVISION_PREPARED_NOT_RUN.** The prior audit did read the core but failed its incomplete descriptor-name whitelist; source validation itself passed 12/12. Do not treat the third source's compile, 19 self-tests or updated CP57 audit as passed until this immutable runner has been executed by the user. `FPropertyLayoutValidated=NO`; roadmap item 2 remains OPEN; UFunction/item 3 and IDA association remain blocked.
+
+
+## Third user-run result — successful (2026-12-22)
+
+Run tag: \`20261222_041845_30687\`. This successful run supersedes the previous \`THIRD_REVISION_PREPARED_NOT_RUN\` status. It executed exactly the third source revision and runner pinned above.
+
+### Execution
+
+- All six Python files passed \`py_compile\`.
+- CP57 source self-tests passed \`19/19\`.
+- Audit exit 0; runner exit 0; \`CP57_CONSISTENCY_STATUS=PASS\`.
+- All 12 source FFields passed header, FieldClass, Name and Owner checks. All 12 qwords at \`source+0x70\` were read successfully and nonzero.
+- Three distinct targets were derived and validated:
+  - \`0x10D6EA680\` — \`Field\`, one source; captured base signature +0x08/+0x10 = 1/1.
+  - \`0x10D6EB710\` — \`Property\`, ten sources; captured base signature +0x08/+0x10 = 0x8000/0x8001.
+  - \`0x10D6EB750\` — \`ArrayProperty\`, one source; matches the CP15 observed ordinary FFieldClass-name set.
+- All three targets were file-backed and had no CP37 canonical FField, CP37 exported-type or UObject-registry collisions. Zero failure rows.
+- Core accounting: 56 read requests, zero failures, 2,575 bytes. Read-only mmap; no new capture, live process, IDA or game write.
+
+### Confirmed interpretation and limits
+
+The captured \`FieldPathProperty +0x70\` qwords point to FFieldClass-like descriptors for \`Field\`, \`Property\` and \`ArrayProperty\`. The \`Field\` and \`Property\` base descriptors also pass the captured-build raw-signature checks. The API \`PropertyClass : FFieldClass*\` interpretation remains supported but candidate-only: this probe does not promote the exact API member name or prove the member declaration for this build.
+
+The earlier first/second run failures remain recorded above: the first was an invalid CP37 saved-pointer assumption before core access; the second was an incomplete name allowlist after all 12 reads. The third revision fixed the base-name gate and passed end-to-end.
+
+### Run artifacts
+
+- Report: \`archive/reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_20261222_041845_30687.txt\` — 14,283 bytes; SHA-256 \`d71ffdaf71601cd8871f858ba550633b35504820be3b2e68b54f4f17ce5e81ef\`; blob \`074befe5eed6a81c83cfef20cc7c4210255e6bce\`.
+- Terminal log: \`archive/reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_Terminal_20261222_041845_30687.txt\` — 21,531 bytes; SHA-256 \`a104a184c43ccc726de95ad1a2c745d056ba7963a36b4fdf44cce627e177f5d4\`; blob \`fac082ab5627f3511949d6f373cb989ee171f6fc\`.
+- Finalization receipt: \`archive/reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_Finalization_20261222_041845_30687.txt\` — blob \`b6a77f56567394d65afb820a00a610bed53bdd44\`.
+- Normalized user Chat Receipt: \`archive/reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_Chat_Receipt_20261222_041845_30687.txt\`.
+
+Automatic runner archival succeeded; root layout and unchanged j.txt checks passed; recursive tree was not truncated.
+
+**Current CP57 status: COMPLETE / PASS.** This closes only the FieldPathProperty +0x70 target-validation subtask, not stage 2 as a whole. \`FPropertyLayoutValidated=NO\`; roadmap item 2 remains OPEN; generic scalar/flag semantics and remaining subclass payload work still block UFunction/item 3 and IDA association.
