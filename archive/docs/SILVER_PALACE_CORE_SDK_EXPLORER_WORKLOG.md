@@ -8285,3 +8285,23 @@ Analyst summary:
 - `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Tail_CP69_20261222_184307_Findings_Summary.txt` (created from the actual report; preserves the observation limits and the no-promotion rule).
 
 Interpretation: no GetFieldSize slot/body, full vtable extent, or FProperty allocation size has yet been confirmed. Next bounded task is a static read-only scan of the 660 distinct function targets in the common span, prioritizing short scalar-return bodies and targets shared at identical offsets. In particular inspect `sub_10129F00C` and the repeated function families above. A constant return alone is not enough to assign a GetFieldSize role. `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
+
+
+## CP69 vtable target-body scan — contract established before implementation (2026-12-22)
+
+The exact saved tail report is now the sole input for the next static IDA body scan:
+- Report path: `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Tail_CP69_20261222_184307.txt`
+- Report blob: `5ba5ea712e400559df1749d8cb10bc2e63b219c5`.
+- Producer script commit/blob: `84952f32dbe9b095affc316f08b76c22a11615e2` / `9120e20a78b4ad5baefbed6f43871e795bcc343c`.
+
+Contract is recorded in `archive/docs/CP69_IDA_VTABLE_TARGET_BODY_RECON_CONTRACT.md`.
+
+Actual report reconnaissance:
+- The common span from +0x20 through +0x198 contains exactly 48 aligned qword offsets, each observed in all 40 vtable windows and each classified `TARGET_HAS_FUNCTION` in `__text`.
+- This yields 1,920 real pointer rows and 660 unique function targets after deduplication by raw target EA.
+- Function start/end/name, source class, offset, and occurrence count are retained from the report. The new IDA pass will re-check every function range before inspecting it.
+- Targets beyond +0x198 are excluded because the later region is mixed code/non-text/NULL/unmapped and not a common, complete span.
+
+Next consumer scans only this exact 660-target inventory in the existing IDB. It records function bodies and conservative scalar immediate-return candidates; it does not promote a method name or infer GetFieldSize from a constant alone. The target `0x10129F00C` at +0xD8 in all 40 tables is explicitly included.
+
+No core, SQLite, live process, debugger or IDB modification. `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
