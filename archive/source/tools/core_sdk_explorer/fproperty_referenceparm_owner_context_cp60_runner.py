@@ -12,9 +12,9 @@ import traceback
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "82cc29797b02f2d33d9925bfe2d9b691e17670a0"
+SOURCE_COMMIT = "996f7a93678a84d095781e44ee0a25c6bb87dc32"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/fproperty_referenceparm_owner_context_cp60.py"
-SOURCE_BLOB = "f6a0e4c6e9bd0a5d8704a18a21a51da75d09c87a"
+SOURCE_BLOB = "5987e72f12924b19a5347bcd5b0c5feafdd20536"
 HEADER_REPO = "UnrealEngine/UnrealEngine"
 HEADER_COMMIT = "57158df66100894d30bfab1ef1050c8ca62b4707"
 HEADER_PATH = "Engine/Source/Runtime/CoreUObject/Public/UObject/ObjectMacros.h"
