@@ -1,0 +1,103 @@
+SILVER PALACE FPROPERTY HEADER CANDIDATE DISCRIMINATION — CP63
+CP63_TAG=20261222_070950_93420
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=READ_ONLY_CP37_CP38_SQLITE_ONLY
+CORE_READS=0
+NEW_CORE_CAPTURE=NO
+LIVE_PROCESS_ACCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITES=NO
+DATABASE_WRITES=NO
+CP37_BYTES=998715392
+CP37_SHA256=20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0
+CP37_COUNTS={'sdk_type': 40639, 'sdk_field': 132274, 'sdk_property_ref': 234149}
+CP38_BYTES=53800960
+CP38_SHA256=17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd
+CP38_COUNTS={'sdk_nested_ffield': 10784, 'sdk_nested_ffield_relation': 10784}
+TOTAL_FIELDS=143058
+
+PINNED_UPSTREAM_SOURCE
+UPSTREAM_COMMIT=57158df66100894d30bfab1ef1050c8ca62b4707
+UNREAL_TYPE_HEADER_BLOB=6390b9fba64668ba1123cc6667759b5e9a5ed885
+CLASS_CPP_BLOB=0daf1bcff30958cf04e8021054027cb054834e54
+OBJECT_MACROS_BLOB=4356a27f915d034143c55e2be691a0823c7ffdb5
+FProperty_ArrayDim=UnrealType.h:193 (int32); constructor copies InParams.ArrayDim at :281
+FProperty_RepIndex=UnrealType.h:198 (uint16)
+FProperty_GetSize=UnrealType.h:1225 returns ArrayDim * GetElementSize()
+FProperty_Offset_Internal=UnrealType.h:222; ContainerPtrToValuePtr adds Offset_Internal at :759
+FProperty_IsInContainer=UnrealType.h:877-882 uses Offset_Internal + GetSize()
+CPF_Net=ObjectMacros.h enum value 0x20
+Class.cpp:5683-5690 selects owned CPF_Net properties; :5713-5728 sorts non-native class properties by offset; :5731-5740 assigns a distinct RepIndex and advances ClassReps by ArrayDim
+
+PLUS34_ARRAYDIM_CANDIDATE_TEST
+PLUS34_TOTAL=143058
+PLUS34_ZERO=143058
+PLUS34_POSITIVE=0
+PLUS34_NEGATIVE=0
+PLUS34_NONPOSITIVE=143058
+PLUS34_ARRAYDIM_CANDIDATE_STATUS=FALSIFIED_AS_ARRAYDIM
+PLUS30_ELEMENTSIZE_POSITIVE_ROWS=143058
+PLUS30_ELEMENTSIZE_MISSING_ROWS=0
+PLUS30_ELEMENTSIZE_NONPOSITIVE_ROWS=0
+PLUS34_INTERPRETATION=All-zero +0x34 cannot be a usable positive ArrayDim under the pinned FProperty GetSize contract; no replacement member name is assigned.
+
+PLUS40_REPINDEX_CANDIDATE_TEST
+PLUS40_TOTAL=143058
+PLUS40_ZERO=143058
+PLUS40_NONZERO=0
+PLUS40_VALUE_HISTOGRAM={0: 143058}
+CPF_NET_MASK=0x20
+CPF_NET_ROWS=270
+CPF_NET_CANONICAL_ROWS=270
+CPF_NET_NESTED_ROWS=0
+CPF_NET_FIELDCLASS_COUNTS={'ArrayProperty': 19, 'BoolProperty': 49, 'ByteProperty': 8, 'ClassProperty': 3, 'DoubleProperty': 1, 'EnumProperty': 2, 'FloatProperty': 38, 'IntProperty': 6, 'InterfaceProperty': 1, 'NameProperty': 3, 'ObjectProperty': 37, 'SoftObjectProperty': 1, 'StrProperty': 1, 'StructProperty': 52, 'UInt32Property': 47, 'WeakObjectProperty': 2}
+CPF_NET_CANONICAL_OWNER_SOURCE_CATEGORIES={'UCLASS': 270}
+CPF_NET_UCLASS_OWNER_GROUPS=52
+CPF_NET_UCLASS_OWNER_GROUP_HISTOGRAM={1: 19, 2: 6, 3: 4, 4: 5, 5: 3, 6: 2, 7: 2, 8: 1, 9: 1, 10: 1, 11: 2, 12: 2, 14: 1, 15: 1, 17: 1, 47: 1}
+CPF_NET_UCLASS_MULTI_PROPERTY_OWNER_GROUPS=33
+PLUS40_REPINDEX_DUPLICATE_OWNER_GROUPS=33
+PLUS40_REPINDEX_DUPLICATE_COLLISIONS=218
+PLUS40_REPINDEX_OUT_OF_UINT16_ROWS=0
+PLUS40_REPINDEX_CANDIDATE_STATUS=FALSIFIED_AS_REPINDEX
+CPF_NET_UNRESOLVED_OWNERS=0
+PLUS40_MULTI_OWNER_COLLISION_SAMPLES=[{"candidate_rep_indexes": [0, 0, 0, 0, 0], "collision_count": 4, "field_classes": ["BoolProperty", "StructProperty", "ObjectProperty", "BoolProperty", "StructProperty"], "field_names": ["bDebug", "Filter", "SourceActor", "bDestroyOnConfirmation", "StartLocation"], "owner": "0x78B0A7810", "owner_name": "GameplayAbilityTargetActor", "property_count": 5, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0, 0], "collision_count": 3, "field_classes": ["FloatProperty", "StructProperty", "EnumProperty", "NameProperty"], "field_names": ["FinishClampVelocity", "FinishSetVelocity", "FinishVelocityMode", "ForceName"], "owner": "0x78B0AA410", "owner_name": "AbilityTask_ApplyRootMotion_Base", "property_count": 4, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0, 0, 0, 0], "collision_count": 5, "field_classes": ["BoolProperty", "ObjectProperty", "BoolProperty", "FloatProperty", "FloatProperty", "StructProperty"], "field_names": ["bEnableGravity", "StrengthOverTime", "bIsAdditive", "Duration", "Strength", "WorldDirection"], "owner": "0x78B0AA010", "owner_name": "AbilityTask_ApplyRootMotionConstantForce", "property_count": 6, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0, 0, 0, 0, 0, 0], "collision_count": 7, "field_classes": ["ObjectProperty", "ObjectProperty", "BoolProperty", "FloatProperty", "FloatProperty", "FloatProperty", "FloatProperty", "StructProperty"], "field_names": ["TimeMappingCurve", "PathOffsetCurve", "bFinishOnLanded", "MinimumLandedTriggerTime", "Duration", "Height", "Distance", "Rotation"], "owner": "0x78B0AA810", "owner_name": "AbilityTask_ApplyRootMotionJumpForce", "property_count": 8, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "collision_count": 16, "field_classes": ["ObjectProperty", "ObjectProperty", "ObjectProperty", "ObjectProperty", "BoolProperty", "ByteProperty", "BoolProperty", "FloatProperty", "BoolProperty", "FloatProperty", "EnumProperty", "StructProperty"], "field_names": ["TargetLerpSpeedVerticalCurve", "TargetLerpSpeedHorizontalCurve", "TimeMappingCurve", "PathOffsetCurve", "bRestrictSpeedToExpected", "NewMovementMode", "bSetNewMovementMode", "ReachedDestinationDistance", "bDisableDestinationReachedInterrupt", "Duration", "OffsetAlignment", "TargetLocationOffset"], "owner": "0x78B0AAC10", "owner_name": "AbilityTask_ApplyRootMotionMoveToActorForce", "property_count": 17, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0, 0, 0, 0, 0], "collision_count": 6, "field_classes": ["ObjectProperty", "BoolProperty", "ByteProperty", "BoolProperty", "FloatProperty", "StructProperty", "StructProperty"], "field_names": ["PathOffsetCurve", "bRestrictSpeedToExpected", "NewMovementMode", "bSetNewMovementMode", "Duration", "TargetLocation", "StartLocation"], "owner": "0x78B0AB010", "owner_name": "AbilityTask_ApplyRootMotionMoveToForce", "property_count": 7, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "collision_count": 11, "field_classes": ["StructProperty", "BoolProperty", "ObjectProperty", "ObjectProperty", "BoolProperty", "BoolProperty", "BoolProperty", "FloatProperty", "FloatProperty", "FloatProperty", "ObjectProperty", "StructProperty"], "field_names": ["FixedWorldDirection", "bUseFixedWorldDirection", "StrengthOverTime", "StrengthDistanceFalloff", "bNoZForce", "bIsAdditive", "bIsPush", "Radius", "Duration", "Strength", "LocationActor", "Location"], "owner": "0x78B0AB410", "owner_name": "AbilityTask_ApplyRootMotionRadialForce", "property_count": 12, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0, 0, 0], "collision_count": 4, "field_classes": ["ObjectProperty", "ObjectProperty", "FloatProperty", "StructProperty", "StructProperty"], "field_names": ["LerpCurveVector", "LerpCurve", "DurationOfMovement", "TargetLocation", "StartLocation"], "owner": "0x78B0AB810", "owner_name": "AbilityTask_MoveToLocation", "property_count": 5, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "collision_count": 11, "field_classes": ["FloatProperty", "FloatProperty", "FloatProperty", "FloatProperty", "FloatProperty", "FloatProperty", "FloatProperty", "FloatProperty", "FloatProperty", "FloatProperty", "FloatProperty", "FloatProperty"], "field_names": ["Strength", "LifeSteal", "DodgeChance", "ArmorDamageReduction", "CritMultiplier", "CritChance", "PhysicalDamage", "SpellDamage", "MaxMana", "Mana", "Health", "MaxHealth"], "owner": "0x78B0B6010", "owner_name": "AbilitySystemTestAttributeSet", "property_count": 12, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0], "collision_count": 1, "field_classes": ["StructProperty", "StructProperty"], "field_names": ["RegisteredHandle", "DefinitionRef"], "owner": "0x78B0D4410", "owner_name": "SmartObjectComponent", "property_count": 2, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0, 0, 0, 0], "collision_count": 5, "field_classes": ["ObjectProperty", "FloatProperty", "FloatProperty", "StructProperty", "FloatProperty", "BoolProperty"], "field_names": ["PauserPlayerState", "CinematicTimeDilation", "TimeDilation", "NaniteSettings", "WorldGravityZ", "bHighPriorityLoading"], "owner": "0x78BA00410", "owner_name": "WorldSettings", "property_count": 6, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0, 0], "collision_count": 3, "field_classes": ["ObjectProperty", "ObjectProperty", "ObjectProperty", "ObjectProperty"], "field_names": ["ReplicatedMaterial1", "ReplicatedMaterial0", "ReplicatedPhysAsset", "ReplicatedMesh"], "owner": "0x78BA16010", "owner_name": "SkeletalMeshActor", "property_count": 4, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0], "collision_count": 2, "field_classes": ["ObjectProperty", "ObjectProperty", "ByteProperty"], "field_names": ["Controller", "PlayerState", "RemoteViewPitch"], "owner": "0x78BA23C10", "owner_name": "Pawn", "property_count": 3, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "collision_count": 10, "field_classes": ["StructProperty", "IntProperty", "FloatProperty", "BoolProperty", "BoolProperty", "StructProperty", "ByteProperty", "FloatProperty", "FloatProperty", "FloatProperty", "StructProperty"], "field_names": ["RepRootMotion", "JumpMaxCount", "JumpMaxHoldTime", "bProxyIsJumpForceApplied", "bIsCrouched", "ReplicatedGravityDirection", "ReplicatedMovementMode", "ReplayLastTransformUpdateTimeStamp", "ReplicatedServerLastTransformUpdateTimeStamp", "AnimRootMotionTranslationScale", "ReplicatedBasedMovement"], "owner": "0x78BA23810", "owner_name": "Character", "property_count": 11, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0, 0, 0, 0, 0, 0, 0], "collision_count": 8, "field_classes": ["StructProperty", "FloatProperty", "BoolProperty", "BoolProperty", "BoolProperty", "BoolProperty", "BoolProperty", "IntProperty", "StructProperty"], "field_names": ["DefaultUpVector", "LoopPosition", "bLoopPositionOverride", "bClosedLoop", "bInputSplinePointsToConstructionScript", "bSplineHasBeenEdited", "bStationaryEndpoints", "ReparamStepsPerSegment", "SplineCurves"], "owner": "0x78BA32010", "owner_name": "SplineComponent", "property_count": 9, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0], "collision_count": 1, "field_classes": ["ObjectProperty", "ObjectProperty"], "field_names": ["Pawn", "PlayerState"], "owner": "0x78BA24810", "owner_name": "Controller", "property_count": 2, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0], "collision_count": 2, "field_classes": ["StructProperty", "ObjectProperty", "StructProperty"], "field_names": ["SpawnLocation", "AsyncPhysicsDataComponent_DEPRECARED", "TargetViewRotation"], "owner": "0x78BA24410", "owner_name": "PlayerController", "property_count": 3, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "collision_count": 46, "field_classes": ["UInt32Property", "UInt32Property", "UInt32Property", "UInt32Property", "UInt32Property", "UInt32Property", "UInt32Property", "UInt32Property", "UInt32Property", "UInt32Property", "UInt32Property", "UInt32Property"], "field_names": ["NetSaturated", "NetGUIDInRate", "NetGUIDOutRate", "ObjPathBytes", "NumNetGUIDsUnAckd", "NumNetGUIDsPending", "NumNetGUIDsAckd", "NumInitiallyDormantActors", "NumDormantActors", "NumNetActors", "NumActors", "NumReplicatedActors"], "owner": "0x78BA46010", "owner_name": "ServerStatReplicator", "property_count": 47, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0, 0, 0], "collision_count": 4, "field_classes": ["DoubleProperty", "FloatProperty", "BoolProperty", "ClassProperty", "ClassProperty"], "field_names": ["ReplicatedWorldTimeSecondsDouble", "ReplicatedWorldTimeSeconds", "bReplicatedHasBegunPlay", "SpectatorClass", "GameModeClass"], "owner": "0x78BA51C10", "owner_name": "GameStateBase", "property_count": 5, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0], "collision_count": 1, "field_classes": ["IntProperty", "NameProperty"], "field_names": ["ElapsedTime", "MatchState"], "owner": "0x78BA51810", "owner_name": "GameState", "property_count": 2, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0, 0], "collision_count": 3, "field_classes": ["ArrayProperty", "ArrayProperty", "ArrayProperty", "ClassProperty"], "field_names": ["ValidIndices", "FreeIndices", "InstanceTransforms", "RepresentedClass"], "owner": "0x78BA65410", "owner_name": "LightWeightInstanceManager", "property_count": 4, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0], "collision_count": 2, "field_classes": ["ArrayProperty", "ArrayProperty", "SoftObjectProperty"], "field_names": ["DataIndicesToRenderingIndices", "RenderingIndicesToDataIndices", "StaticMesh"], "owner": "0x78BA65810", "owner_name": "LightWeightInstanceStaticMeshManager", "property_count": 3, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0, 0], "collision_count": 3, "field_classes": ["ArrayProperty", "ArrayProperty", "WeakObjectProperty", "WeakObjectProperty"], "field_names": ["ParticleChildToParents", "ParticleBoneIds", "ChildClusteredComponent", "ParentClusterUnion"], "owner": "0x78BA71C10", "owner_name": "ClusterUnionReplicatedProxyComponent", "property_count": 4, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0], "collision_count": 1, "field_classes": ["StructProperty", "StructProperty"], "field_names": ["ReplicatedStates", "ReplicatedInputs"], "owner": "0x78BA72810", "owner_name": "NetworkPhysicsComponent", "property_count": 2, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "collision_count": 10, "field_classes": ["StrProperty", "StructProperty", "IntProperty", "BoolProperty", "BoolProperty", "BoolProperty", "BoolProperty", "BoolProperty", "ByteProperty", "IntProperty", "FloatProperty"], "field_names": ["PlayerNamePrivate", "UniqueID", "StartTime", "bFromPreviousLevel", "bIsInactive", "bIsABot", "bOnlySpectator", "bIsSpectator", "CompressedPing", "PlayerId", "Score"], "owner": "0x78BA77010", "owner_name": "PlayerState", "property_count": 11, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0, 0], "collision_count": 3, "field_classes": ["ArrayProperty", "ArrayProperty", "ArrayProperty", "ArrayProperty"], "field_names": ["RepEffectiveLoadedDataLayerNames", "RepEffectiveActiveDataLayerNames", "RepLoadedDataLayerNames", "RepActiveDataLayerNames"], "owner": "0x78BA9B810", "owner_name": "WorldDataLayers", "property_count": 4, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0, 0, 0, 0, 0], "collision_count": 6, "field_classes": ["StructProperty", "StructProperty", "FloatProperty", "IntProperty", "StructProperty", "BoolProperty", "InterfaceProperty"], "field_names": ["NetSyncProps", "PlaybackSettings", "DurationSubFrames", "DurationFrames", "StartTime", "bReversePlayback", "Observer"], "owner": "0x78B89DC10", "owner_name": "MovieSceneSequencePlayer", "property_count": 7, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], "collision_count": 9, "field_classes": ["ObjectProperty", "ByteProperty", "ObjectProperty", "StructProperty", "StructProperty", "ByteProperty", "BoolProperty", "BoolProperty", "BoolProperty", "BoolProperty"], "field_names": ["Instigator", "Role", "Owner", "ReplicatedMovement", "AttachmentReplication", "RemoteRole", "bCanBeDamaged", "bTearOff", "bHidden", "bReplicateMovement"], "owner": "0x78CE62C10", "owner_name": "Actor", "property_count": 10, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0], "collision_count": 1, "field_classes": ["ObjectProperty", "ObjectProperty"], "field_names": ["LevelSequenceAsset", "SequencePlayer"], "owner": "0x78B934C10", "owner_name": "LevelSequenceActor", "property_count": 2, "source_category": "UCLASS"}, {"candidate_rep_indexes": [0, 0], "collision_count": 1, "field_classes": ["BoolProperty", "BoolProperty"], "field_names": ["bIsActive", "bReplicates"], "owner": "0x78B865C10", "owner_name": "ActorComponent", "property_count": 2, "source_category": "UCLASS"}]
+CPF_NET_UNRESOLVED_OWNER_SAMPLES=[]
+
+PLUS44_OFFSET_INTERNAL_STATUS
+PLUS44_NONNEGATIVE_ROWS=143058
+PLUS44_NEGATIVE_ROWS=0
+PLUS44_MISSING_ROWS=0
+PLUS44_STATUS=RETAINED_AS_OFFSET_INTERNAL_CANDIDATE_NOT_PROMOTED
+PLUS44_PRIOR_CP58_OWNER_BOUND_PROFILE={'PASS': 12845, 'FAIL': 1, 'NO_SIZE': 19880}
+PLUS44_INTERPRETATION=CP58 owner-size bounds and pinned UnrealType.h behavior support this candidate, but CP63 does not independently establish a captured member offset or promote the name.
+
+INTERPRETATION_BOUNDARY
+The tests discriminate only the explicit hypotheses +0x34=ArrayDim and +0x40=RepIndex under the pinned upstream contracts.
+A falsified slot hypothesis does not assign that slot any other member name.
+The target build may differ from the pinned upstream snapshot; no member order is inferred from documentation alone.
+CPF_Net owner collision logic uses CP37 canonical FFields with source_category=UCLASS only; nested CPF_Net rows are counted separately.
+All raw candidate values and flags are preserved; no flags are modified.
+CP63_FAILURE_ROWS=0
+CP63_FAILURE_DETAILS=[]
+CP63_CONSISTENCY_STATUS=PASS
+CP63_STATUS=HEADER_CANDIDATE_DISCRIMINATION_COMPLETE
+FPropertyLayoutValidated=NO
+UFUNCTION_STAGE_STARTED=NO
+CORE_ACCESS=NONE
+DATABASE_WRITES=NO
+CPF_NET_FIELDS ArrayProperty=19
+CPF_NET_FIELDS BoolProperty=49
+CPF_NET_FIELDS ByteProperty=8
+CPF_NET_FIELDS ClassProperty=3
+CPF_NET_FIELDS DoubleProperty=1
+CPF_NET_FIELDS EnumProperty=2
+CPF_NET_FIELDS FloatProperty=38
+CPF_NET_FIELDS IntProperty=6
+CPF_NET_FIELDS InterfaceProperty=1
+CPF_NET_FIELDS NameProperty=3
+CPF_NET_FIELDS ObjectProperty=37
+CPF_NET_FIELDS SoftObjectProperty=1
+CPF_NET_FIELDS StrProperty=1
+CPF_NET_FIELDS StructProperty=52
+CPF_NET_FIELDS UInt32Property=47
+CPF_NET_FIELDS WeakObjectProperty=2
