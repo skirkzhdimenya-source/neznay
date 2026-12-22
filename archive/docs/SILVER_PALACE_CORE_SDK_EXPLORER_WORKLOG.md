@@ -8240,3 +8240,21 @@ Contract provenance:
 The next probe consumes only those 40 (class, vtable EA) pairs and the existing IDB. It will read exact 8-byte qwords within the loaded vtable segment, with a 0x200-byte observation cap and the next known vtable start as hard read bounds. These are observation limits, not asserted table extents. It must report raw values, target segments, IDA function records, data references, unreadable/NULL/non-code statuses, and the exact stop reason. It must not infer that every pointer after slot 3 is a vtable method or assign method names.
 
 No SQLite/core/live-process/debugger/game-memory/IDB mutation is permitted. The actual table lengths, all method roles, GetFieldSize location, and concrete allocation sizes remain UNKNOWN. Stage 2 stays OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction BLOCKED.
+
+
+## CP69 vtable-tail raw reconnaissance probe prepared (2026-12-22)
+
+The input contract is documented in `archive/docs/CP69_IDA_VTABLE_TAIL_RECON_CONTRACT.md`. The read-only IDA script is committed:
+- `archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_vtable_tail_recon_probe.py`
+- Commit/blob: `84952f32dbe9b095affc316f08b76c22a11615e2` / `9120e20a78b4ad5baefbed6f43871e795bcc343c`.
+
+Validation:
+- Exact local source `git hash-object` matches the committed Git blob.
+- `python3 -m py_compile`: PASS.
+- Five helper/inventory self-tests: PASS.
+- 40 distinct address points and all 31 source classes accepted by the exact inventory matrix.
+- Real IDA API integration: NOT RUN; this limitation remains explicit.
+
+The script only reads the existing IDB. For each of the 40 known address points, it records a bounded raw qword window (maximum 0x200 bytes, clipped before the next known vtable address and by the containing segment), the target segment, IDA function-record presence, and data references from each storage qword. It does not treat the window as the full vtable, does not assign method names, and does not infer a GetFieldSize implementation. It creates a new report with exclusive file-open mode and copies the full output to the clipboard.
+
+Next action is the actual user-side IDA 9.4 run against the existing SilverPalaceClient IDB. No new core, SQLite scan, live process, debugger, or IDB modification is requested. Review the raw qword sequence and stop reasons before preparing any body-inspection consumer. `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
