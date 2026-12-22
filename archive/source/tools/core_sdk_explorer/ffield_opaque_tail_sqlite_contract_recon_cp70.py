@@ -226,6 +226,8 @@ def cp37_metadata_report(lines, db):
     malformed = 0
     malformed_samples = []
     top_samples = {}
+    candidate_examples = collections.defaultdict(list)
+    descriptor_raw_consistency = collections.Counter()
     column_metadata_mismatches = collections.Counter()
 
     query = """
@@ -258,6 +260,12 @@ def cp37_metadata_report(lines, db):
                 "field_class_column": row["field_class"],
                 "metadata_keys": sorted(meta),
                 "metadata_key_types": json_types(meta),
+                "field_class_descriptor": meta.get("field_class_descriptor"),
+                "raw_field_header_hex": meta.get("raw_field_header_hex"),
+                "residual_candidate_pointer_values": {
+                    slot: (meta.get("candidate_pointer_values") or {}).get(slot)
+                    for slot in RESIDUAL_CLASSES[cls]
+                } if isinstance(meta.get("candidate_pointer_values"), dict) else meta.get("candidate_pointer_values"),
             }
         descriptor = meta.get("field_class_descriptor")
         descriptor_types[(cls, value_type(descriptor))] += 1
@@ -265,6 +273,34 @@ def cp37_metadata_report(lines, db):
         raw_header_types[(cls, value_type(raw_header))] += 1
         if isinstance(raw_header, str):
             raw_header_lengths[(cls, len(raw_header))] += 1
+        raw_descriptor = None
+        raw_header_error = None
+        if isinstance(raw_header, str):
+            try:
+                raw_bytes = bytes.fromhex(raw_header)
+                if len(raw_bytes) >= 16:
+                    raw_descriptor = int.from_bytes(raw_bytes[8:16], "little")
+            except ValueError as exc:
+                raw_header_error = str(exc)
+        descriptor_number = None
+        try:
+            if isinstance(descriptor, bool):
+                raise ValueError("boolean descriptor")
+            if isinstance(descriptor, int):
+                descriptor_number = descriptor
+            elif isinstance(descriptor, str):
+                text = descriptor.strip()
+                descriptor_number = int(text[2:], 16) if text.lower().startswith("0x") else int(text, 10)
+        except (ValueError, TypeError):
+            pass
+        if raw_descriptor is None:
+            descriptor_raw_consistency[(cls, "RAW_DESCRIPTOR_UNAVAILABLE")] += 1
+        elif descriptor_number is None:
+            descriptor_raw_consistency[(cls, "METADATA_DESCRIPTOR_UNPARSEABLE")] += 1
+        elif raw_descriptor == descriptor_number:
+            descriptor_raw_consistency[(cls, "MATCH")] += 1
+        else:
+            descriptor_raw_consistency[(cls, "MISMATCH")] += 1
         candidates = meta.get("candidate_pointer_values")
         candidate_map_types[(cls, value_type(candidates))] += 1
         if isinstance(candidates, dict):
@@ -280,6 +316,15 @@ def cp37_metadata_report(lines, db):
                 else:
                     category = "OTHER_TYPE_" + value_type(value)
                 candidate_value_stats[(cls, slot, category)] += 1
+                if len(candidate_examples[(cls, slot, category)]) < MAX_EXAMPLES:
+                    candidate_examples[(cls, slot, category)].append({
+                        "field_address": row["address"],
+                        "field_name": row["field_name"],
+                        "value": value,
+                        "field_class_descriptor": descriptor,
+                        "raw_header_descriptor": f"0x{raw_descriptor:X}" if raw_descriptor is not None else None,
+                        "raw_header_error": raw_header_error,
+                    })
                 if category == "NONZERO_SCALAR":
                     candidate_unique[(cls, slot)].add(str(value))
         targets = meta.get("candidate_pointer_targets")
@@ -306,6 +351,7 @@ def cp37_metadata_report(lines, db):
                      for keys, count in values.items()
                  }))
     counter_line(lines, "CP37_DESCRIPTOR_VALUE_TYPES", descriptor_types)
+    counter_line(lines, "CP37_RAW_HEADER_DESCRIPTOR_CONSISTENCY", descriptor_raw_consistency)
     counter_line(lines, "CP37_RAW_HEADER_VALUE_TYPES", raw_header_types)
     counter_line(lines, "CP37_RAW_HEADER_HEX_LENGTHS", raw_header_lengths)
     counter_line(lines, "CP37_COLUMN_VS_METADATA_MISMATCHES", column_metadata_mismatches)
@@ -314,6 +360,7 @@ def cp37_metadata_report(lines, db):
     for key, values in sorted(candidate_unique.items()):
         emit(lines, f"CP37_CANDIDATE_POINTER_UNIQUE_VALUES {key!r} "
                     f"count={len(values)} samples={sorted(values)[:MAX_EXAMPLES]!r}")
+    emit(lines, f"CP37_CANDIDATE_POINTER_EXAMPLES={json.dumps({str(k):v for k,v in candidate_examples.items()}, sort_keys=True, default=str)}")
     counter_line(lines, "CP37_CANDIDATE_POINTER_TARGET_LIST_TYPES", target_item_types)
     counter_line(lines, "CP37_CANDIDATE_POINTER_TARGET_KEYS", target_keys)
     counter_line(lines, "CP37_CANDIDATE_POINTER_TARGET_OFFSETS", target_offsets)
@@ -387,6 +434,8 @@ def cp38_metadata_report(lines, db):
     uobject_keysets = collections.Counter()
     uobject_key_types = collections.defaultdict(collections.Counter)
     uobject_examples = collections.defaultdict(list)
+    pointer_slot_examples = collections.defaultdict(list)
+    descriptor_raw_consistency = collections.Counter()
     metadata_examples = {}
     malformed = 0
     malformed_samples = []
@@ -428,7 +477,41 @@ def cp38_metadata_report(lines, db):
                 "name_match_column": row["name_match"],
                 "metadata_keys": sorted(meta),
                 "metadata_key_types": json_types(meta),
+                "field_class_descriptor": meta.get("field_class_descriptor"),
+                "raw_field_header_hex": meta.get("raw_field_header_hex"),
+                "extension_read_status": meta.get("extension_read_status"),
+                "owner_parent_field_ref": meta.get("owner_parent_field_ref"),
+                "owner_tag": meta.get("owner_tag"),
             }
+        raw_header = meta.get("raw_field_header_hex")
+        descriptor = meta.get("field_class_descriptor")
+        raw_descriptor = None
+        if isinstance(raw_header, str):
+            try:
+                raw_bytes = bytes.fromhex(raw_header)
+                if len(raw_bytes) >= 16:
+                    raw_descriptor = int.from_bytes(raw_bytes[8:16], "little")
+            except ValueError:
+                raw_descriptor = None
+        descriptor_number = None
+        try:
+            if isinstance(descriptor, bool):
+                raise ValueError("boolean descriptor")
+            if isinstance(descriptor, int):
+                descriptor_number = descriptor
+            elif isinstance(descriptor, str):
+                text = descriptor.strip()
+                descriptor_number = int(text[2:], 16) if text.lower().startswith("0x") else int(text, 10)
+        except (ValueError, TypeError):
+            descriptor_number = None
+        if raw_descriptor is None:
+            descriptor_raw_consistency[(cls, "RAW_DESCRIPTOR_UNAVAILABLE")] += 1
+        elif descriptor_number is None:
+            descriptor_raw_consistency[(cls, "METADATA_DESCRIPTOR_UNPARSEABLE")] += 1
+        elif raw_descriptor == descriptor_number:
+            descriptor_raw_consistency[(cls, "MATCH")] += 1
+        else:
+            descriptor_raw_consistency[(cls, "MISMATCH")] += 1
         extension_states[(cls, str(meta.get("extension_read_status")))] += 1
         slots = meta.get("pointer_slots_raw")
         pointer_list_types[(cls, value_type(slots))] += 1
@@ -442,11 +525,18 @@ def cp38_metadata_report(lines, db):
             pointer_offsets[(cls, offset)] += 1
             pointer_statuses[(cls, offset, str(item.get("status")))] += 1
             pointer_address_types[(cls, offset, value_type(item.get("address")))] += 1
+            target = item.get("uobject")
+            uobject_presence[(cls, offset, value_type(target))] += 1
+            if cls in RESIDUAL_CLASSES and offset in RESIDUAL_CLASSES[cls]:
+                state_key = (cls, offset, str(item.get("status")), value_type(target))
+                if len(pointer_slot_examples[state_key]) < MAX_EXAMPLES:
+                    pointer_slot_examples[state_key].append({
+                        "field_address": row["address"],
+                        "raw_slot": item,
+                    })
             for key, value in item.items():
                 pointer_item_key_counts[(cls, key)] += 1
                 pointer_item_value_types[(cls, key)][value_type(value)] += 1
-            target = item.get("uobject")
-            uobject_presence[(cls, offset, value_type(target))] += 1
             if isinstance(target, dict):
                 keyset = tuple(sorted(target))
                 uobject_keysets[(cls, offset, keyset)] += 1
@@ -471,6 +561,7 @@ def cp38_metadata_report(lines, db):
                      for keys, count in values.items()
                  }))
     counter_line(lines, "CP38_COLUMN_VS_METADATA_MISMATCHES", column_metadata_mismatches)
+    counter_line(lines, "CP38_RAW_HEADER_DESCRIPTOR_CONSISTENCY", descriptor_raw_consistency)
     counter_line(lines, "CP38_EXTENSION_READ_STATUS", extension_states)
     counter_line(lines, "CP38_POINTER_SLOTS_LIST_TYPES", pointer_list_types)
     counter_line(lines, "CP38_POINTER_SLOT_OFFSETS", pointer_offsets)
@@ -480,6 +571,7 @@ def cp38_metadata_report(lines, db):
     for key, counter in sorted(pointer_item_value_types.items()):
         counter_line(lines, f"CP38_POINTER_SLOT_ITEM_VALUE_TYPES key={key}", counter)
     counter_line(lines, "CP38_NESTED_UOBJECT_PRESENCE_TYPES", uobject_presence)
+    emit(lines, f"CP38_RESIDUAL_POINTER_SLOT_EXAMPLES={json.dumps({str(k):v for k,v in pointer_slot_examples.items()}, sort_keys=True)}")
     counter_line(lines, "CP38_NESTED_UOBJECT_KEYSETS",
                  collections.Counter({
                      (cls, offset, keyset): count
