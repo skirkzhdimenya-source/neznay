@@ -1,0 +1,251 @@
+CP59_TAG=20261222_052405_55097
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=READ_ONLY_CP37_CP38_SQLITE_NO_CORE_READS
+NO_NEW_CORE_CAPTURE=YES
+LIVE_PROCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITE=NO
+GITHUB_AUTH_COMMAND=gh auth status
+GITHUB_AUTH_EXIT=0
+github.com
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+PREFLIGHT_ROOT_ENTRIES=['archive', 'j.txt']
+PREFLIGHT_J_TXT_BLOB=14e89f27bdb478bc3e0357b42366823d5b2cc785
+PREFLIGHT_TREE_ENTRIES=531
+PREFLIGHT_TREE_TRUNCATED=false
+PREFLIGHT_REPOSITORY_INVARIANTS=PASS
+DOWNLOAD_CP59_SOURCE_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d28be40b8686f6be906a8241c247431e536afdd8/archive/source/tools/core_sdk_explorer/fproperty_flags_mask_reconciliation_cp59.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp59_20261222_052405_55097_fefi3rsp/source/fproperty_flags_mask_reconciliation_cp59.py
+DOWNLOAD_CP59_SOURCE_EXIT=0
+CP59_SOURCE_COMMIT=d28be40b8686f6be906a8241c247431e536afdd8
+CP59_SOURCE_GIT_BLOB=d3ddfe7dbcc8a0811ac642bcc143c89c00a811fc
+CP59_SOURCE_DOWNLOAD=VERIFIED
+DOWNLOAD_EPROPERTYFLAGS_HEADER_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/UnrealEngine/UnrealEngine/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/CoreUObject/Public/UObject/ObjectMacros.h --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp59_20261222_052405_55097_fefi3rsp/source/ObjectMacros.h
+DOWNLOAD_EPROPERTYFLAGS_HEADER_EXIT=0
+EPROPERTYFLAGS_HEADER_COMMIT=57158df66100894d30bfab1ef1050c8ca62b4707
+EPROPERTYFLAGS_HEADER_PATH=Engine/Source/Runtime/CoreUObject/Public/UObject/ObjectMacros.h
+EPROPERTYFLAGS_HEADER_GIT_BLOB=4356a27f915d034143c55e2be691a0823c7ffdb5
+EPROPERTYFLAGS_HEADER_DOWNLOAD=VERIFIED
+PY_COMPILE_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 -m py_compile /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp59_20261222_052405_55097_fefi3rsp/source/fproperty_flags_mask_reconciliation_cp59.py
+PY_COMPILE_EXIT=0
+PY_COMPILE_FILES=1
+PY_COMPILE=PASS
+CP59_SELF_TEST_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp59_20261222_052405_55097_fefi3rsp/source/fproperty_flags_mask_reconciliation_cp59.py self-test
+CP59_SELF_TEST_EXIT=0
+CP59_SELF_TEST=PASS
+CP59_SELF_TEST_CASES=25
+CP59_SELF_TEST_NEGATIVE_CASES=3
+CP59_SELF_TEST_STATUS=PASS
+CP59_AUDIT_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp59_20261222_052405_55097_fefi3rsp/source/fproperty_flags_mask_reconciliation_cp59.py audit --report /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FProperty_Flags_Mask_CP59_20261222_052405_55097.txt --tag 20261222_052405_55097 --header-file /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp59_20261222_052405_55097_fefi3rsp/source/ObjectMacros.h
+CP59_AUDIT_EXIT=1
+SILVER PALACE FPROPERTY EPROPERTYFLAGS MASK RECONCILIATION — CP59
+CP59_TAG=20261222_052405_55097
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=ALL_KNOWN_CANONICAL_AND_NESTED_FFIELDS
+MODE=READ_ONLY_CP37_CP38_SQLITE; NO_CORE_READS
+ENGINE_REFERENCE=UE5.4_OR_UE5.5_APPROXIMATE_USER_ESTIMATE_NOT_VERIFIED
+VERSION_CEILING=UE5.5_BIT_60
+REFERENCE_HEADER=UnrealEngine/UnrealEngine Engine/Source/Runtime/CoreUObject/Public/UObject/ObjectMacros.h
+REFERENCE_HEADER_COMMIT=57158df66100894d30bfab1ef1050c8ca62b4707
+REFERENCE_HEADER_GIT_BLOB=4356a27f915d034143c55e2be691a0823c7ffdb5
+REFERENCE_HEADER_SCOPE=Pinned EPropertyFlags enum snapshot; not asserted to be byte-identical to shipped game fork
+CP37_BYTES=998715392
+CP37_SHA256=20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0
+CP37_COUNTS={'sdk_type': 40639, 'sdk_field': 132274, 'sdk_property_ref': 234149}
+CP38_BYTES=53800960
+CP38_SHA256=17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd
+CP38_COUNTS={'sdk_nested_ffield': 10784, 'sdk_nested_ffield_relation': 10784}
+CANONICAL_FIELD_ROWS=132274
+NESTED_FIELD_ROWS=10784
+TOTAL_FIELDS=143058
+HEADER_EPROPERTYFLAGS_ENTRY_COUNT=60
+HEADER_NONZERO_FLAG_BITS=59
+HEADER_HIGHEST_DEFINED_BIT=61
+REFERENCE_MASK_UE54_55=0x1FFFFFDFFF3FFFFF
+PINNED_HEADER_MASK=0x3FFFFFDFFF3FFFFF
+ZERO_FLAGS_ROWS=6615
+NONZERO_FLAGS_ROWS=136443
+UNIQUE_CLASS_MASK_PAIRS=3183
+UNIQUE_RAW_FLAG_MASKS=2039
+HIGHEST_USED_BIT=56
+USED_BITS=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19, 21, 24, 25, 27, 28, 29, 30, 31, 32, 33, 34, 36, 39, 40, 41, 42, 43, 44, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56]
+UNUSED_UE54_55_REFERENCE_BITS=[12, 20, 22, 23, 26, 35, 37, 38, 45, 57, 58, 59, 60]
+UNKNOWN_SET_BITS={}
+OUT_OF_UE54_55_PROFILE_BITS={}
+
+BIT_FREQUENCIES
+BIT_0 CPF_Edit=0x0000000000000001 COUNT=44785 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[StructProperty=9036, FloatProperty=8789, BoolProperty=8436, IntProperty=3984, ObjectProperty=2908, EnumProperty=2562, ArrayProperty=2369, NameProperty=1371, StrProperty=1195, DoubleProperty=1114]
+BIT_1 CPF_ConstParm=0x0000000000000002 COUNT=6451 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[StructProperty=3160, ObjectProperty=1049, ArrayProperty=743, NameProperty=370, IntProperty=223, FloatProperty=184, BoolProperty=136, TextProperty=115, EnumProperty=92, DelegateProperty=79]
+BIT_2 CPF_BlueprintVisible=0x0000000000000004 COUNT=35311 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[ObjectProperty=7384, FloatProperty=5907, StructProperty=5859, BoolProperty=5504, IntProperty=2749, EnumProperty=1500, ArrayProperty=1478, NameProperty=1303, DoubleProperty=1083, StrProperty=817]
+BIT_3 CPF_ExportObject=0x0000000000000008 COUNT=5869 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[ObjectProperty=5122, ArrayProperty=321, WeakObjectProperty=280, MapProperty=55, StructProperty=20, IntProperty=19, NameProperty=13, FloatProperty=7, SetProperty=7, EnumProperty=7]
+BIT_4 CPF_BlueprintReadOnly=0x0000000000000010 COUNT=15415 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[ObjectProperty=5950, StructProperty=2158, FloatProperty=1984, BoolProperty=1492, IntProperty=1393, ArrayProperty=533, EnumProperty=476, NameProperty=348, MapProperty=249, StrProperty=223]
+BIT_5 CPF_Net=0x0000000000000020 COUNT=270 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[StructProperty=52, BoolProperty=49, UInt32Property=47, FloatProperty=38, ObjectProperty=37, ArrayProperty=19, ByteProperty=8, IntProperty=6, NameProperty=3, ClassProperty=3]
+BIT_6 CPF_EditFixedSize=0x0000000000000040 COUNT=142 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[ArrayProperty=127, MapProperty=9, StructProperty=4, FloatProperty=1, EnumProperty=1]
+BIT_7 CPF_Parm=0x0000000000000080 COUNT=43479 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[StructProperty=9791, BoolProperty=7149, ObjectProperty=6723, IntProperty=5403, FloatProperty=4692, StrProperty=1913, ArrayProperty=1737, NameProperty=1603, EnumProperty=1277, DoubleProperty=783]
+BIT_8 CPF_OutParm=0x0000000000000100 COUNT=17262 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[StructProperty=6004, BoolProperty=3645, ArrayProperty=1591, ObjectProperty=1489, IntProperty=1177, FloatProperty=1096, StrProperty=519, EnumProperty=358, NameProperty=328, DoubleProperty=292]
+BIT_9 CPF_ZeroConstructor=0x0000000000000200 COUNT=112114 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[ObjectProperty=20311, FloatProperty=17594, BoolProperty=17164, IntProperty=14046, StructProperty=11203, ArrayProperty=6583, EnumProperty=5263, NameProperty=4655, StrProperty=4465, DoubleProperty=3512]
+BIT_10 CPF_ReturnParm=0x0000000000000400 COUNT=9882 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[BoolProperty=3286, StructProperty=1867, ObjectProperty=1341, IntProperty=876, FloatProperty=797, ArrayProperty=444, StrProperty=432, EnumProperty=210, DoubleProperty=178, Int64Property=97]
+BIT_11 CPF_DisableEditOnTemplate=0x0000000000000800 COUNT=694 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[BoolProperty=189, StructProperty=120, IntProperty=105, FloatProperty=72, ObjectProperty=50, EnumProperty=43, ArrayProperty=42, NameProperty=28, MapProperty=12, WeakObjectProperty=10]
+BIT_12 CPF_NonNullable=0x0000000000001000 COUNT=0 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[<NONE>]
+BIT_13 CPF_Transient=0x0000000000002000 COUNT=8838 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[ObjectProperty=2483, StructProperty=1797, BoolProperty=902, ArrayProperty=835, FloatProperty=686, MapProperty=559, IntProperty=533, WeakObjectProperty=407, EnumProperty=201, NameProperty=70]
+BIT_14 CPF_Config=0x0000000000004000 COUNT=2402 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[BoolProperty=679, StructProperty=479, FloatProperty=307, IntProperty=197, ArrayProperty=196, StrProperty=185, EnumProperty=81, ByteProperty=66, NameProperty=53, UInt32Property=43]
+BIT_15 CPF_RequiredParm=0x0000000000008000 COUNT=1 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[ObjectProperty=1]
+BIT_16 CPF_DisableEditOnInstance=0x0000000000010000 COUNT=11571 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[ObjectProperty=4372, FloatProperty=2021, StructProperty=1624, BoolProperty=937, IntProperty=754, ArrayProperty=467, EnumProperty=280, MapProperty=232, NameProperty=224, DoubleProperty=179]
+BIT_17 CPF_EditConst=0x0000000000020000 COUNT=3969 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[StructProperty=954, BoolProperty=544, IntProperty=455, ObjectProperty=428, FloatProperty=426, ArrayProperty=290, EnumProperty=229, NameProperty=191, StrProperty=171, MapProperty=76]
+BIT_18 CPF_GlobalConfig=0x0000000000040000 COUNT=338 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[BoolProperty=105, StructProperty=79, FloatProperty=46, StrProperty=43, IntProperty=27, ArrayProperty=23, ByteProperty=8, EnumProperty=4, SoftObjectProperty=1, NameProperty=1]
+BIT_19 CPF_InstancedReference=0x0000000000080000 COUNT=8336 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[ObjectProperty=7176, MulticastInlineDelegateProperty=695, WeakObjectProperty=286, DelegateProperty=82, MulticastSparseDelegateProperty=40, IntProperty=17, NameProperty=10, StructProperty=7, EnumProperty=7, SoftObjectProperty=6]
+BIT_20 CPF_ExperimentalExternalObjects=0x0000000000100000 COUNT=0 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[<NONE>]
+BIT_21 CPF_DuplicateTransient=0x0000000000200000 COUNT=493 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[StructProperty=354, BoolProperty=41, ObjectProperty=39, ArrayProperty=22, IntProperty=16, EnumProperty=9, MapProperty=5, StrProperty=3, SetProperty=2, MulticastInlineDelegateProperty=1]
+BIT_24 CPF_SaveGame=0x0000000001000000 COUNT=222 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[StructProperty=57, DoubleProperty=39, IntProperty=34, FloatProperty=23, UInt32Property=18, Int64Property=13, NameProperty=9, UInt64Property=9, BoolProperty=8, ByteProperty=8]
+BIT_25 CPF_NoClear=0x0000000002000000 COUNT=65 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[StructProperty=22, ClassProperty=20, ObjectProperty=8, SoftClassProperty=6, NameProperty=4, ArrayProperty=4, BoolProperty=1]
+BIT_26 CPF_Virtual=0x0000000004000000 COUNT=0 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[<NONE>]
+BIT_27 CPF_ReferenceParm=0x0000000008000000 COUNT=4828 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[StructProperty=3260, ArrayProperty=891, NameProperty=214, TextProperty=93, DelegateProperty=73, IntProperty=70, MapProperty=55, SetProperty=48, ObjectProperty=25, FloatProperty=21]
+BIT_28 CPF_BlueprintAssignable=0x0000000010000000 COUNT=868 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[MulticastInlineDelegateProperty=828, MulticastSparseDelegateProperty=40]
+BIT_29 CPF_Deprecated=0x0000000020000000 COUNT=430 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[BoolProperty=95, FloatProperty=76, ObjectProperty=68, StructProperty=60, IntProperty=30, ArrayProperty=28, EnumProperty=16, NameProperty=11, StrProperty=11, ClassProperty=7]
+BIT_30 CPF_IsPlainOldData=0x0000000040000000 COUNT=79510 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[FloatProperty=17594, BoolProperty=17164, IntProperty=14046, StructProperty=11900, EnumProperty=5263, NameProperty=4655, DoubleProperty=3512, ByteProperty=2207, Int64Property=953, WeakObjectProperty=878]
+BIT_31 CPF_RepSkip=0x0000000080000000 COUNT=4646 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[ObjectProperty=4587, BoolProperty=15, StructProperty=11, FloatProperty=7, IntProperty=6, ArrayProperty=5, WeakObjectProperty=4, NameProperty=2, DelegateProperty=2, ByteProperty=2]
+BIT_32 CPF_RepNotify=0x0000000100000000 COUNT=80 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[StructProperty=20, ObjectProperty=17, BoolProperty=15, ArrayProperty=12, FloatProperty=5, ClassProperty=2, IntProperty=2, NameProperty=2, WeakObjectProperty=2, DoubleProperty=1]
+BIT_33 CPF_Interp=0x0000000200000000 COUNT=954 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[FloatProperty=543, StructProperty=146, DoubleProperty=105, BoolProperty=90, ObjectProperty=24, IntProperty=16, ByteProperty=14, EnumProperty=9, StrProperty=2, ArrayProperty=2]
+BIT_34 CPF_NonTransactional=0x0000000400000000 COUNT=414 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[ObjectProperty=325, IntProperty=21, BoolProperty=17, ArrayProperty=15, StrProperty=10, FloatProperty=7, EnumProperty=6, StructProperty=5, WeakObjectProperty=2, ClassProperty=2]
+BIT_35 CPF_EditorOnly=0x0000000800000000 COUNT=0 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[<NONE>]
+BIT_36 CPF_NoDestructor=0x0000001000000000 COUNT=113393 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[StructProperty=20837, BoolProperty=20672, ObjectProperty=20311, FloatProperty=17594, IntProperty=14046, EnumProperty=5263, NameProperty=4655, DoubleProperty=3512, ByteProperty=2207, Int64Property=953]
+BIT_38 CPF_AutoWeak=0x0000004000000000 COUNT=0 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[<NONE>]
+BIT_39 CPF_ContainsInstancedReference=0x0000008000000000 COUNT=1805 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[StructProperty=1042, ArrayProperty=557, MapProperty=143, IntProperty=17, EnumProperty=13, NameProperty=12, SetProperty=7, ObjectProperty=4, UInt32Property=3, StrProperty=2]
+BIT_40 CPF_AssetRegistrySearchable=0x0000010000000000 COUNT=183 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[ByteProperty=39, BoolProperty=25, IntProperty=20, EnumProperty=20, ObjectProperty=18, StructProperty=17, FloatProperty=15, NameProperty=11, StrProperty=9, ArrayProperty=6]
+BIT_41 CPF_SimpleDisplay=0x0000020000000000 COUNT=3 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[BoolProperty=3]
+BIT_42 CPF_AdvancedDisplay=0x0000040000000000 COUNT=2298 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[BoolProperty=766, FloatProperty=507, StructProperty=315, IntProperty=184, EnumProperty=137, ObjectProperty=111, ByteProperty=82, ArrayProperty=71, NameProperty=28, StrProperty=25]
+BIT_43 CPF_Protected=0x0000080000000000 COUNT=6287 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[ObjectProperty=1083, StructProperty=997, BoolProperty=886, FloatProperty=688, IntProperty=650, ArrayProperty=626, MapProperty=358, EnumProperty=230, WeakObjectProperty=207, NameProperty=145]
+BIT_44 CPF_BlueprintCallable=0x0000100000000000 COUNT=162 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[MulticastInlineDelegateProperty=162]
+BIT_45 CPF_BlueprintAuthorityOnly=0x0000200000000000 COUNT=0 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[<NONE>]
+BIT_46 CPF_TextExportTransient=0x0000400000000000 COUNT=28 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[ArrayProperty=16, ObjectProperty=6, FloatProperty=2, IntProperty=1, ByteProperty=1, MulticastSparseDelegateProperty=1, EnumProperty=1]
+BIT_47 CPF_NonPIEDuplicateTransient=0x0000800000000000 COUNT=16 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[ObjectProperty=10, ArrayProperty=4, BoolProperty=1, MapProperty=1]
+BIT_48 CPF_ExposeOnSpawn=0x0001000000000000 COUNT=99 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[ObjectProperty=30, BoolProperty=18, StructProperty=12, FloatProperty=12, DoubleProperty=6, NameProperty=5, ByteProperty=4, ClassProperty=3, IntProperty=3, ArrayProperty=2]
+BIT_49 CPF_PersistentInstance=0x0002000000000000 COUNT=3666 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[ObjectProperty=3661, EnumProperty=2, StructProperty=2, NameProperty=1]
+BIT_50 CPF_UObjectWrapper=0x0004000000000000 COUNT=9084 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[ObjectProperty=5596, WeakObjectProperty=878, ArrayProperty=833, ClassProperty=741, SoftObjectProperty=515, MapProperty=283, InterfaceProperty=115, SetProperty=60, SoftClassProperty=56, LazyObjectProperty=6]
+BIT_51 CPF_HasGetValueTypeHash=0x0008000000000000 COUNT=111817 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[BoolProperty=20672, ObjectProperty=20311, FloatProperty=17594, StructProperty=14248, IntProperty=14046, EnumProperty=5263, NameProperty=4655, StrProperty=4465, DoubleProperty=3512, ByteProperty=2207]
+BIT_52 CPF_NativeAccessSpecifierPublic=0x0010000000000000 COUNT=94917 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[StructProperty=20471, BoolProperty=16397, FloatProperty=14303, IntProperty=9668, ObjectProperty=9666, ArrayProperty=5248, EnumProperty=3934, StrProperty=3469, NameProperty=3180, ByteProperty=1769]
+BIT_53 CPF_NativeAccessSpecifierProtected=0x0020000000000000 COUNT=6287 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[ObjectProperty=1083, StructProperty=997, BoolProperty=886, FloatProperty=688, IntProperty=650, ArrayProperty=626, MapProperty=358, EnumProperty=230, WeakObjectProperty=207, NameProperty=145]
+BIT_54 CPF_NativeAccessSpecifierPrivate=0x0040000000000000 COUNT=4982 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[ObjectProperty=986, StructProperty=843, ArrayProperty=714, BoolProperty=654, MapProperty=379, FloatProperty=256, IntProperty=254, WeakObjectProperty=239, EnumProperty=154, NameProperty=98]
+BIT_55 CPF_SkipSerialization=0x0080000000000000 COUNT=20 VERSION_HINT=Pinned header snapshot; introduction version not asserted CLASSES=[ArrayProperty=11, ObjectProperty=2, FloatProperty=2, BoolProperty=1, ByteProperty=1, SoftObjectProperty=1, EnumProperty=1, MapProperty=1]
+BIT_56 CPF_TObjectPtr=0x0100000000000000 COUNT=6709 VERSION_HINT=UE5.4+ CPF_TObjectPtr CLASSES=[ObjectProperty=5501, ArrayProperty=685, MapProperty=212, StructProperty=71, ClassProperty=57, SetProperty=51, IntProperty=42, EnumProperty=34, NameProperty=25, StrProperty=9]
+BIT_57 CPF_ExperimentalOverridableLogic=0x0200000000000000 COUNT=0 VERSION_HINT=UE5.4+ CPF_ExperimentalOverridableLogic CLASSES=[<NONE>]
+BIT_58 CPF_ExperimentalAlwaysOverriden=0x0400000000000000 COUNT=0 VERSION_HINT=UE5.4+ CPF_ExperimentalAlwaysOverriden CLASSES=[<NONE>]
+BIT_59 CPF_ExperimentalNeverOverriden=0x0800000000000000 COUNT=0 VERSION_HINT=UE5.5+ CPF_ExperimentalNeverOverriden CLASSES=[<NONE>]
+BIT_60 CPF_AllowSelfReference=0x1000000000000000 COUNT=0 VERSION_HINT=UE5.5+ CPF_AllowSelfReference CLASSES=[<NONE>]
+BIT_61 CPF_ForcePostConstructLink=0x2000000000000000 COUNT=0 VERSION_HINT=UE5.8+ CPF_ForcePostConstructLink (outside this profile) CLASSES=[<NONE>]
+
+PER_CLASS_POPULATION_AND_TOP_RAW_MASKS
+ArrayProperty: COUNT=7033 TOP_MASKS=[0x0010000000000200=961, 0x0010000008000382=616, 0x0010000000000205=490, 0x0010000000000380=395, 0x0010000000000201=388, 0x0010000000000780=341, 0x0010000000002200=272, 0x0040000000000200=211, 0x0020080000000200=161, 0x0010000000000215=154, 0x0010000000010201=147, 0x0040000000002200=135]
+BoolProperty: COUNT=20672 TOP_MASKS=[0x0018001040000780=3278, 0x0018001040000280=2926, 0x0008001040000200=1936, 0x0018001040000205=1893, 0x0018001040000201=1164, 0x0018001000000005=930, 0x0018001040000200=888, 0x0018001000000001=847, 0x0018001040010201=443, 0x0018001040002200=371, 0x0018001000000000=361, 0x0018001040000215=341]
+ByteProperty: COUNT=2207 TOP_MASKS=[0x0018001040000280=580, 0x0018001040000201=268, 0x0018001040000205=218, 0x0018001040000200=209, 0x0008001040000200=190, 0x0018001040000215=95, 0x0008001040000204=74, 0x0018001040000780=69, 0x0018001040004201=39, 0x0018001040010201=36, 0x0008001040000294=29, 0x0018001040020201=20]
+ClassProperty: COUNT=835 TOP_MASKS=[0x001C001000000280=219, 0x001C001000000201=60, 0x000C001000000200=58, 0x001C001000000205=45, 0x0018001000000280=42, 0x001C001000000200=42, 0x001C001000010201=34, 0x001C001000000215=26, 0x0018001000000780=19, 0x011C001000000200=18, 0x0018001000000282=15, 0x001C001000000780=13]
+DelegateProperty: COUNT=247 TOP_MASKS=[0x0018001000080200=59, 0x0018001000000280=56, 0x0018001008000382=51, 0x0008001000000200=29, 0x0018041008000382=21, 0x0018001000080201=11, 0x0018001000000282=6, 0x0008001000080200=3, 0x0018001000080204=2, 0x0048001080080200=2, 0x0008001008000396=1, 0x0018001000082200=1]
+DoubleProperty: COUNT=3512 TOP_MASKS=[0x0008001040000200=1399, 0x0008001040000205=494, 0x0018001040000280=400, 0x0018001040000780=178, 0x0008001040010205=163, 0x0018001040000205=141, 0x0018001040000200=104, 0x0018001040000201=104, 0x0018001040000380=98, 0x0008001240000205=96, 0x0008001040000294=58, 0x0018001040000214=37]
+EnumProperty: COUNT=5263 TOP_MASKS=[0x0018001040000280=782, 0x0018001040000205=766, 0x0018001040000201=620, 0x0008001040000200=584, 0x0018001040000200=337, 0x0018001040000215=212, 0x0018001040000780=210, 0x0008001040000201=152, 0x0018001040010201=146, 0x0018001040000380=130, 0x0018001040002200=86, 0x0008001040000204=85]
+FieldPathProperty: COUNT=13 TOP_MASKS=[0x0018000000000000=5, 0x0048000000000000=4, 0x0008000020000000=1, 0x0018000000020001=1, 0x0018000008000182=1, 0x0048000000000001=1]
+FloatProperty: COUNT=17594 TOP_MASKS=[0x0018001040000280=3219, 0x0018001040000205=2577, 0x0018001040000201=1750, 0x0008001040000200=1734, 0x0018001040010201=1199, 0x0018001040000780=796, 0x0018001040000200=775, 0x0018001040000215=687, 0x0018001040010215=413, 0x0008001040000204=365, 0x0018001040002200=324, 0x0018001240000205=321]
+Int16Property: COUNT=40 TOP_MASKS=[0x0018001040004200=13, 0x0018001040000200=11, 0x0048001040000200=7, 0x0018001040000201=5, 0x0018001040000280=1, 0x0018001040000282=1, 0x0018001040000380=1, 0x00180010C0000200=1]
+Int64Property: COUNT=953 TOP_MASKS=[0x0018001040000280=404, 0x0018001040000200=122, 0x0018001040000780=97, 0x0008001040000200=93, 0x0018001040000205=29, 0x0018001040000204=21, 0x0018001040000380=21, 0x0018001040020201=18, 0x0018001040000201=17, 0x0018001040000214=16, 0x0018001048000380=15, 0x0018001041000201=13]
+Int8Property: COUNT=61 TOP_MASKS=[0x0018001040000200=17, 0x0018001040000201=7, 0x0018001040002200=7, 0x0018001040004200=6, 0x0008001040000200=5, 0x0028081040000200=5, 0x0018041040000201=4, 0x0018001040004201=2, 0x0018001040030201=2, 0x0048001040000200=2, 0x0018001040000280=1, 0x0018001040000282=1]
+IntProperty: COUNT=14046 TOP_MASKS=[0x0018001040000280=3610, 0x0008001040000200=2448, 0x0018001040000200=953, 0x0018001040000780=864, 0x0018001040000205=851, 0x0018001040000201=763, 0x0008001040000294=414, 0x0018001040010201=411, 0x0018001040000215=351, 0x0018001040002200=305, 0x0018001040000380=207, 0x0008001040000201=172]
+InterfaceProperty: COUNT=130 TOP_MASKS=[0x001C001040000200=34, 0x001C001040000280=29, 0x000C001040000200=19, 0x0008001040000200=14, 0x001C001048000382=10, 0x001C001040000780=9, 0x001C001040002200=3, 0x002C081040002200=3, 0x001C041040000280=2, 0x004C001040000200=2, 0x004C001040002200=2, 0x0008001040000294=1]
+LazyObjectProperty: COUNT=6 TOP_MASKS=[0x004C001040000000=3, 0x001C001040000001=2, 0x002C081040000000=1]
+MapProperty: COUNT=1690 TOP_MASKS=[0x0040000000002000=160, 0x0010000000000000=145, 0x0020080000002000=139, 0x0020080000000000=99, 0x0010000000000015=90, 0x0010000000010001=90, 0x0040000000000000=89, 0x0010000000000005=82, 0x0010000000002000=74, 0x0010000000000001=46, 0x0114000000010015=46, 0x0010000008000182=44]
+MulticastInlineDelegateProperty: COUNT=857 TOP_MASKS=[0x0010000010080200=638, 0x0000100010000200=89, 0x0000100010010205=73, 0x0010000000080204=12, 0x0020080010080200=12, 0x0040000010080200=9, 0x0010000000080200=6, 0x00100000000A0201=6, 0x0010000010082200=4, 0x0010000000082200=2, 0x0040000000080200=2, 0x0010000010280200=1]
+MulticastSparseDelegateProperty: COUNT=40 TOP_MASKS=[0x0010001010080000=38, 0x0010401010080000=1, 0x0020081010080000=1]
+NameProperty: COUNT=4655 TOP_MASKS=[0x0018001040000280=1090, 0x0008001040000200=531, 0x0008001040000204=511, 0x0018001040000205=389, 0x0018001040000200=361, 0x0018001040000201=279, 0x0018001048000382=211, 0x0018001040000282=152, 0x0018001040010201=134, 0x0018001040000215=102, 0x0018001040000780=79, 0x0008001040000201=68]
+ObjectProperty: COUNT=20311 TOP_MASKS=[0x000A00108009021C=3357, 0x0018001000000280=2900, 0x0008001000000200=1300, 0x0008001080002214=1143, 0x0018001000000780=1066, 0x0018001000000282=932, 0x0018001000080280=848, 0x010C001000000200=580, 0x011C001000000200=534, 0x0008001000080200=444, 0x012C081000000200=426, 0x011C001000010215=383]
+OptionalProperty: COUNT=35 TOP_MASKS=[0x0018001040010201=9, 0x0018001040000200=3, 0x0018001040000205=3, 0x0010000000000201=2, 0x0010001040000200=2, 0x0018001040002200=2, 0x0020081000002200=2, 0x0048001040000201=2, 0x0010001000000200=1, 0x0010001000000201=1, 0x0018001040000201=1, 0x0018001040002204=1]
+SetProperty: COUNT=336 TOP_MASKS=[0x0010000008000182=39, 0x0010000000000000=36, 0x0020080000000000=27, 0x0040000000002000=25, 0x0010000000000005=19, 0x0010000000000001=16, 0x0040000000000000=15, 0x0010000000002000=13, 0x0144000000002000=13, 0x0010000000010001=11, 0x0010000000020001=10, 0x0010000000000580=9]
+SoftClassProperty: COUNT=56 TOP_MASKS=[0x001C000008000182=9, 0x001C000000000000=7, 0x001C000000000080=6, 0x001C000000010001=5, 0x001C000000000580=4, 0x001C000002004001=3, 0x000C000000000000=2, 0x000C000000000001=2, 0x001C000000000001=2, 0x002C080000000000=2, 0x004C000000004000=2, 0x004C000002004001=2]
+SoftObjectProperty: COUNT=525 TOP_MASKS=[0x001C000000000005=90, 0x001C000000000001=57, 0x000C000000000000=54, 0x001C000000010001=33, 0x001C000000000015=31, 0x001C000000010015=28, 0x001C000000000000=24, 0x000C000000000001=22, 0x001C000000000080=15, 0x002C080000002000=14, 0x001C000000004001=13, 0x002C080000000005=12]
+StrProperty: COUNT=4465 TOP_MASKS=[0x0018000000000280=1305, 0x0008000000000200=614, 0x0018000000000780=423, 0x0018000000000205=413, 0x0018000000000200=338, 0x0018000000000201=213, 0x0018000000000204=122, 0x0008000000000201=114, 0x0018000000020201=81, 0x0018000000000380=79, 0x0018000000004201=69, 0x0018000000000215=68]
+StructProperty: COUNT=35107 TOP_MASKS=[0x0000000000000000=6594, 0x0008001040000200=1531, 0x0018001040000280=1345, 0x0000001000000000=1088, 0x0018001040000205=886, 0x0010001000000000=715, 0x0018001040000780=662, 0x0010000008000182=643, 0x0018001040000200=615, 0x0010001008000182=602, 0x0018001048000382=600, 0x0018001040000201=572]
+TextProperty: COUNT=416 TOP_MASKS=[0x0010000000000580=74, 0x0010000008000182=72, 0x0010000000000080=33, 0x0010000000000005=31, 0x0010000000000001=23, 0x0000000000000000=20, 0x0000000000010005=20, 0x0010000000000000=17, 0x0000000000000002=16, 0x0000000008000196=16, 0x0010000000000015=11, 0x0010000000000180=9]
+UInt16Property: COUNT=136 TOP_MASKS=[0x0018001040000200=68, 0x0018001040000201=24, 0x0048001040000200=19, 0x0008001040000200=4, 0x0028081040000200=4, 0x0018001040002200=3, 0x0018001040004200=2, 0x0018001040020201=2, 0x0028081040010201=2, 0x0048001040002200=2, 0x0018001040000282=1, 0x0018001040000380=1]
+UInt32Property: COUNT=783 TOP_MASKS=[0x0018001040000200=169, 0x0018001040000201=131, 0x0018001040000280=90, 0x0008001040000200=77, 0x0018001040010201=69, 0x0018001040000220=47, 0x0018001040002200=29, 0x0018001040004201=19, 0x0048001040000200=19, 0x0018001041000201=18, 0x0018001040000780=14, 0x0028081040000200=13]
+UInt64Property: COUNT=156 TOP_MASKS=[0x0018001040000200=82, 0x0008001040000200=12, 0x0018001040000280=12, 0x0018001041000201=9, 0x0018001040002200=6, 0x0048001040000200=6, 0x0018001040000201=5, 0x0018001040000780=4, 0x0028081040002200=4, 0x0018001040020201=3, 0x0048001040002200=3, 0x0028081040000200=2]
+WeakObjectProperty: COUNT=878 TOP_MASKS=[0x001C001040000200=131, 0x004C001040002200=120, 0x002C081040002200=81, 0x001C001040002200=63, 0x004C001040082208=60, 0x002C081040000200=54, 0x001C001040080208=45, 0x000C001040000200=43, 0x004C001040000200=41, 0x001C001040082208=35, 0x000C001040080208=32, 0x002C081040082208=30]
+
+OBJECT_POINTER_FLAG_PROFILE
+CPF_TObjectPtr_BIT_56_COUNT=6709
+CPF_TObjectPtr_CLASS ObjectProperty=5501
+CPF_TObjectPtr_CLASS ArrayProperty=685
+CPF_TObjectPtr_CLASS MapProperty=212
+CPF_TObjectPtr_CLASS StructProperty=71
+CPF_TObjectPtr_CLASS ClassProperty=57
+CPF_TObjectPtr_CLASS SetProperty=51
+CPF_TObjectPtr_CLASS IntProperty=42
+CPF_TObjectPtr_CLASS EnumProperty=34
+CPF_TObjectPtr_CLASS NameProperty=25
+CPF_TObjectPtr_CLASS StrProperty=9
+CPF_TObjectPtr_CLASS Int64Property=8
+CPF_TObjectPtr_CLASS UInt32Property=5
+CPF_TObjectPtr_CLASS FloatProperty=3
+CPF_TObjectPtr_CLASS SoftClassProperty=2
+CPF_TObjectPtr_CLASS UInt64Property=2
+CPF_TObjectPtr_CLASS WeakObjectProperty=1
+CPF_TObjectPtr_CLASS SoftObjectProperty=1
+
+MUTUAL_EXCLUSION_AND_IMPLICATION_CHECKS
+NATIVE_ACCESS_SPECIFIER_CONFLICTS=0
+PARAMETER_FLAG_IMPLICATION_FAILURES=100
+CP58_EXPECTED_FREQUENCY_MISMATCHES=0
+PARAMETER_FLAG_FAILURE {"address": "0x75E8B0010", "class": "ArrayProperty", "flags": "0x0000000008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x75E8B0DD0", "class": "ArrayProperty", "flags": "0x0000000008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x75E8B3170", "class": "ArrayProperty", "flags": "0x0000008008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x760914DD0", "class": "ArrayProperty", "flags": "0x0000008008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x760914FB0", "class": "ArrayProperty", "flags": "0x0000008008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x760915A50", "class": "ArrayProperty", "flags": "0x0000008008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x760917030", "class": "ArrayProperty", "flags": "0x0000008008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x760917E90", "class": "ArrayProperty", "flags": "0x0000008008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x761082EF0", "class": "ArrayProperty", "flags": "0x0000000008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x761083170", "class": "ArrayProperty", "flags": "0x0000000008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x7610832B0", "class": "ArrayProperty", "flags": "0x0000000008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x7610833F0", "class": "ArrayProperty", "flags": "0x0000000008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x761083530", "class": "ArrayProperty", "flags": "0x0000000008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x761083670", "class": "ArrayProperty", "flags": "0x0000000008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x762192770", "class": "ArrayProperty", "flags": "0x0000000008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x7621928B0", "class": "ArrayProperty", "flags": "0x0000000008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x7621929F0", "class": "ArrayProperty", "flags": "0x0000000008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x762192B30", "class": "ArrayProperty", "flags": "0x0000000008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x762192C70", "class": "ArrayProperty", "flags": "0x0000000008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x762192DB0", "class": "ArrayProperty", "flags": "0x0000000008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x762192EF0", "class": "ArrayProperty", "flags": "0x0000000008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x762193030", "class": "ArrayProperty", "flags": "0x0000000008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x762193170", "class": "ArrayProperty", "flags": "0x0000000008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x7672485B0", "class": "ArrayProperty", "flags": "0x0000000008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+PARAMETER_FLAG_FAILURE {"address": "0x7676EE8B0", "class": "ArrayProperty", "flags": "0x0000000008000000", "kind": "CANONICAL", "violations": ["CPF_ReferenceParm expects CPF_Parm|CPF_OutParm"]}
+
+INTERPRETATION_BOUNDARY
+CP58 already re-read the exact 0x18-byte scalar window for all 143,058 fields from the existing core and matched every saved +0x38 candidate. CP59 therefore performs a reproducible mask audit over those same pinned CP37/CP38 values without another core read.
+A complete match to the pinned EPropertyFlags one-hot definitions and UE5.4/5.5 bit ceiling strongly supports +0x38 as an EPropertyFlags-compatible 64-bit mask.
+The pinned upstream source header is a reference snapshot, not proof that the shipped game fork is byte-identical or that every member name is unchanged.
+Bits 56-60 carry the approximate UE5.4/5.5 version hints shown above; the exact engine minor version remains unverified.
+No FProperty member offset is promoted from API order. No UFunction work or IDA association is started.
+
+CP59_FAILURE_ROWS=1
+FAILURE Parameter flag implication checks failed
+CP59_HEADER_MASK_MATCH_STATUS=PASS
+CP59_UE54_55_PROFILE_STATUS=PASS
+CP59_CONSISTENCY_STATUS=FAIL
+CP59_STATUS=INCOMPLETE_OR_FAILED
+FPropertyLayoutValidated=NO
+UFUNCTION_STAGE_STARTED=NO
+CORE_READS=0
+CORE_MODIFIED=NO
+NEW_CORE_CAPTURE=NO
+LIVE_PROCESS_ACCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITES=NO
+REPORT_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FProperty_Flags_Mask_CP59_20261222_052405_55097.txt
+PROBE_EXIT_STATUS=1
+REPORT_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FProperty_Flags_Mask_CP59_20261222_052405_55097.txt
+REPORT_BYTES=33830
+REPORT_SHA256=a1c68894dc7e3b6b56de3966c378297dee2fa239bd719fbd4c3521d4da2d5665
+REPORT_GIT_BLOB=85de2e3a7d30bfc7416e4ee255f25b9608332e4a
+REPORT_EXISTS=YES
+PROBE_RESULT=FAILED_OR_INCOMPLETE; report preserved for review
