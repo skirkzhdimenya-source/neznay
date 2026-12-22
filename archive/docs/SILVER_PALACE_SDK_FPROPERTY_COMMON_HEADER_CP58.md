@@ -1,6 +1,6 @@
 # Silver Palace FProperty common-header direct reconciliation — CP58
 
-Status: **PREPARED_NOT_RUN**. This is the next bounded probe for roadmap item 2 (FField/FProperty). The user's UE version estimate (5.4/5.5) is recorded as approximate context only; no captured member offset or semantic name is selected from that estimate.
+Status: **COMPLETE / PASS — `CP58_STATUS=COMMON_HEADER_RAW_RECONCILIATION_PASS`** (run `20261222_044534_41439`). Report, matching terminal log and finalization receipt are archived; the audit records zero failure rows. `FPropertyLayoutValidated=NO` remains. This is the next bounded probe for roadmap item 2 (FField/FProperty). The user's UE version estimate (5.4/5.5) is recorded as approximate context only; no captured member offset or semantic name is selected from that estimate.
 
 ## Purpose
 
