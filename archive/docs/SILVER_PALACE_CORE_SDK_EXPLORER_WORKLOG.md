@@ -7820,3 +7820,16 @@ This future probe is IDA-static plus read-only CP37/CP38 SQLite. It requires no 
 A research note was added at `archive/docs/SILVER_PALACE_SDK_FPROPERTY_GETFIELDSIZE_VTABLE_BOUNDARY_CP69.md`. This is preparation only: no source/runner probe has been built or executed, no target vtable slot has been identified, and no `sizeof` value has been recovered from Silver Palace. There is no user command.
 
 Before handoff, apply all applicable gates in `PROBE_PREDELIVERY_VALIDATION.md`: unit/regression, actual entrypoint, exact SQLite fixtures, IDA API shim, fake-`gh` archive simulation, pinned source/dependency/runner hashes, and repo invariants. Since these checks are not yet run, retain `FPropertyLayoutValidated=NO`, Stage 2 OPEN, and keep Stage 3/UFunction blocked.
+
+## CP69 vtable slot declaration-order verification — 2026-12-22
+
+The public-source slot prediction was checked against the actual declaration order and the Itanium C++ ABI before probe implementation:
+
+- In the pinned Field.h blob 7f3d26ab5d1754c76dca54f70bfc8a9ced23288c, conditional FField::GetFieldClassPrivate() is declared at lines 618–620; FField::GetFieldSize() is declared at 633–636; the explicit virtual destructor ~FField() is declared later at line 670.
+- DECLARE_FIELD_API places the conditional override declaration before the GetFieldSize override point (lines 304–309). The conditional implementation returns &TClass::ConstInitClass (lines 290–292, 367–368), which gives the expected descriptor-pointer role to identify in the target.
+- Itanium C++ ABI §2.5.2 orders virtual function entries by declaration order and allocates a pair of entries for a virtual destructor. Because ~FField() is declared after the earlier methods, those destructor entries follow them. It does not shift GetFieldSize to slots 2/3.
+- Therefore the pinned-source prediction remains: no UE_WITH_CONSTINIT_UOBJECT → GetFieldSize slot 0; feature enabled → GetFieldClassPrivate slot 0 and GetFieldSize slot 1.
+
+This closes only the source/ABI ordering ambiguity. The Silver Palace feature configuration, actual vtable contents, method bodies, returned sizes and class-by-class consistency remain unverified. Keep inspection of both slots, require descriptor-return disambiguation where present, and retain every vtable row. No target IDA database was accessed in this static review; no probe was built/run or command authorized. CP69 note: archive/docs/SILVER_PALACE_SDK_FPROPERTY_GETFIELDSIZE_VTABLE_BOUNDARY_CP69.md, blob d3030fea62caf9bc7b67a2c45ec40f0e1ad49690.
+
+The initial suspicion that the virtual destructor might occupy slots 0/1 and shift the relevant methods to 2/3 was rejected after checking the ABI's explicit declaration-order rule. Do not revive that discarded assumption.
