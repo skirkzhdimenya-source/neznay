@@ -238,7 +238,7 @@ Analyst-generated summary archived at `archive/reports/probes/SilverPalace_FProp
 
 Next bounded probe:
 - `archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_slot2_targets_probe.py`
-- Commit/blob: `c152a9171cb68781eb864393f3a83c1d3e0a1bec` / `7b68563fb6b7bfd3b7ce757a4b38d4a2568262a2`.
+- Commit/blob: `ab6cae1eca74c788cc73337dbe9d64f121f44469` / `6defe4b61039f02b217dfe2ea230206c75834c73`.
 - It inspects all 16 distinct slot-2 targets plus the single common slot-3 target, records full function disassembly and xrefs, and attempts Hex-Rays pseudocode where available. It makes no IDB changes and assigns no method names.
 
 No GetFieldSize return constant has yet been confirmed. `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
