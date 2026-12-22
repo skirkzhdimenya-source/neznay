@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 import sqlite3
+import struct
 import sys
 import traceback
 from pathlib import Path
@@ -514,7 +515,10 @@ def audit_database(db37, db38, upstream_info):
         relation_keys.add(key)
         require(rel["validation_status"] == "FFIELD_SIGNATURE_AND_OWNER_TAG0_PARENT_VERIFIED",
                 f"CP38 relation validation status changed at {key!r}")
-        relation_children.add(rel["nested_field_ref"])
+        child = rel["nested_field_ref"]
+        require(nested_parent.get(child) == rel["parent_field_ref"],
+                f"CP38 relation parent does not match nested Owner at {key!r}")
+        relation_children.add(child)
     require(relation_children == set(nested_parent),
             "CP38 nested fields and validated relation child set differ")
 
