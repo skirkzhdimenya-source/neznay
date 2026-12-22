@@ -7490,3 +7490,61 @@ Next bounded Stage-2 task: **CP67 read-only row-level RepNotify mapping export**
 - Runner archive readbacks passed; final runner status `SUCCESS`. Root exactly `archive/` + `j.txt`; j.txt blob unchanged `14e89f27bdb478bc3e0357b42366823d5b2cc785`; full recursive tree non-truncated.
 
 **Current CP66/Stage-2 status:** CP66 complete with consistency PASS. Next: CP67 row-level RepNotify mapping export. Keep `REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED`, `FNAME_SECOND_WORD_STATUS=RAW_UNINTERPRETED`, `FNAMEPOOL_FULL_LAYOUT_STATUS=NOT_VALIDATED`, `FPropertyLayoutValidated=NO`, roadmap item 2 OPEN. Do not start UFunction/item 3, FunctionFlags/ParmsSize work or IDA association.
+
+
+## CP67 prepared — row-level RepNotify FName to UFunction mapping export (2026-12-22)
+
+### Purpose and hard scope
+
+CP66 completed the whole-population consistency audit and found 80 nonzero FProperty-relative +0x68 qwords. All 80 matched the complete two-word raw FName pair of an exported UFunction, and all 80 were direct-owner matches. The member remains `REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED` until those individual links have been exported and reviewed.
+
+CP67 is limited to emitting those 80 records as a machine-readable JSONL file and an accompanying text report. It reads only the existing CP37/CP38 SQLite files in read-only/query-only mode. It does not read the core, create a capture, access a live process, write either database, inspect IDA, or write game memory.
+
+### Exact export content
+
+One JSON object is emitted for each nonzero +0x68 field. Each object includes:
+- canonical/nested source, FField address/name/class, immediate owner reference and owner tag;
+- the nested-owner resolution path to the canonical CP37 sdk_type owner;
+- canonical owner address/name/object class/source category/SuperStruct reference;
+- the original +0x68 qword and both raw little-endian uint32 words, with the second word expressly uninterpreted;
+- exact full-pair UFunction match multiplicity, direct-owner multiplicity, inherited-owner multiplicity and other-Outer multiplicity;
+- every exact-pair UFunction candidate's address/name/object class/Outer address and saved Outer name/class;
+- a per-row resolution result that retains duplicate or wrong-Outer candidates rather than silently discarding them.
+
+CP67 rechecks the CP37/CP38 manifest and pinned hashes, exact table schemas/counts, all 143,058 FField saved-name/header pairs, all 10,784 validated CP38 parent relations, and equality of the CPF_RepNotify address set with the nonzero +0x68 address set. It expects exactly 80 mapping rows and reports the multiplicity histograms and reused function targets. Unrelated CPF_Net-only fields are not treated as a mapping failure.
+
+The unique direct-owner gate requires every one of the 80 rows to have exactly one exported UFunction matching the complete two-word raw FName pair and exactly one matching UFunction whose Outer is the canonical owner. Any discrepancy remains visible in JSONL/report and produces `CP67_MAPPING_GATE_REVIEW_REQUIRED`.
+
+### Immutable implementation
+
+Source: `archive/source/tools/core_sdk_explorer/fproperty_repnotify_mapping_export_cp67.py`
+- Commit: `554e088f77285c42bac89635bc01996bc7919788`
+- Blob: `90e7c5837f85943d36f40ad5ecb85449d93634a9`
+
+Runner: `archive/source/tools/core_sdk_explorer/fproperty_repnotify_mapping_export_cp67_runner.py`
+- Commit: `2e45eeb3dc8036d9fb7126688174e9963ae2ed34`
+- Blob: `4a1fbf1b74268db275bde33ea31da39a51090358`
+- Pins the source and CP66 dependency by immutable commit/blob, compiles both, runs nine synthetic tests, then executes the read-only export.
+- Automatically archives the text report, JSONL rows, full terminal log and finalization receipt in `archive/reports/probes/`; it checks Git blob hashes and byte-identical readbacks and verifies repository invariants.
+
+Guide: `archive/docs/SILVER_PALACE_SDK_FPROPERTY_REPNOTIFY_MAPPING_CP67.md`
+- Blob: `d61e219ee771d155159192cfb42a4fd28d7bfa92`
+
+Exact macOS command:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/2e45eeb3dc8036d9fb7126688174e9963ae2ed34/archive/source/tools/core_sdk_explorer/fproperty_repnotify_mapping_export_cp67_runner.py -o /tmp/sp_cp67_runner.py && python3 /tmp/sp_cp67_runner.py
+```
+
+### Execution status and gates
+
+**CP67 = PREPARED_NOT_RUN.** The current assistant environment has not run `py_compile`, the nine self-tests, or the user's local CP37/CP38 audit for CP67. No 80-row CP67 result is claimed yet. The user's runner will perform compile/self-test, exact CP37/CP38 hash/schema checks, export, and automatic archival.
+
+Even after a clean CP67 mapping gate:
+- retain `REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED` pending review of the exported 80 records;
+- retain `FNAME_SECOND_WORD_STATUS=RAW_UNINTERPRETED`;
+- retain `FNAMEPOOL_FULL_LAYOUT_STATUS=NOT_VALIDATED`;
+- retain `FPropertyLayoutValidated=NO` and roadmap item 2 OPEN;
+- do not begin UFunction/item 3, FunctionFlags/ParmsSize interpretation, or IDA association.
+
+Next step: execute the exact command and review the complete report plus the 80 JSONL records, especially duplicate exact-pair candidates, owner multiplicity and any non-direct Outer cases.
