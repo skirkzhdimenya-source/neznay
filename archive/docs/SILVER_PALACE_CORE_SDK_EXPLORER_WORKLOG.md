@@ -6510,3 +6510,35 @@ The direct source qwords and target descriptor evidence establish that this capt
 - User-pasted terminal result is additionally normalized into \`archive/reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_Chat_Receipt_20261222_041845_30687.txt\`; it is not byte-identical to the local terminal log.
 
 Runner archival finished with \`GITHUB_ARCHIVE_STATUS=SUCCESS\`, \`RUNNER_EXIT_STATUS=0\`. Final root layout was exactly \`archive/\` and \`j.txt\`; j.txt remained blob \`764560bad2fc698e137162ce0f6295f567d1f178\`; recursive tree inspection passed with 518 entries and \`truncated=false\` before this assistant's documentation update.
+
+
+## CP58 FProperty common-header direct reconciliation prepared (2026-12-22)
+
+Following the user's decision to treat UE 5.4/5.5 as an approximate working reference and skip a separate exact-version task, stage 2 continues directly. The version estimate is context only; no offsets or member names are promoted from it.
+
+### CP58 purpose and bounded scope
+
+- Directly re-read the existing common scalar window at each known CP37 canonical and CP38 nested FField address.
+- Expected rows: 132,274 canonical + 10,784 nested = 143,058.
+- For each row, reuse CP15's established 0x30-byte FField header reader to validate FieldClass, FName and Owner. Canonical Owner must be tag 1 and point to CP37 owner_type_ref; nested Owner must be tag 0 and point to CP38 owner_parent_field_ref.
+- Read exactly 0x18 bytes at field-relative +0x30 and decode only as raw candidates: +0x30 u32, +0x34 i32, +0x38 u64, +0x40 u32, +0x44 i32.
+- Compare direct core values to saved CP37/CP38 candidate values wherever those values exist. Missing saved candidate values are counted rather than invented.
+- Reconfirm +0x34/+0x40 zeros; report +0x30 size and +0x44 offset histograms; keep +0x38 as opaque raw flags and report bit frequencies only.
+- Reproduce the CP53 owner-bound control from CP37's saved scalar columns (rather than changing the prior population definition): PASS 12,845; FAIL 1 (PropertyCollector); NO_SIZE 19,880.
+- No broad core scan, no new capture, no live-process memory, no IDA, no game writes, and no FProperty semantic promotion.
+
+### CP58 immutable artifacts
+
+- Source: archive/source/tools/core_sdk_explorer/fproperty_common_header_direct_reconciliation_cp58.py
+  - Commit: 831ba641692a75f9cb34d334c07ba3f692e0a787
+  - Blob: eb7c8f4aecdbf24220bead4b6e23d895d7d05311
+- Runner: archive/source/tools/core_sdk_explorer/fproperty_common_header_direct_reconciliation_cp58_runner.py
+  - Commit: 32e8f769edfc3a0f7553f72b206a0564d4933073
+  - Blob: 250f944e0ae6adc710e6c6f5792ced971a927f98
+- The runner pins five existing CP15/CP14 dependencies to commit 042a1095a7868a31bf49ca9e11f3f27646203dfc, verifies source Git blobs, runs py_compile and 18 self-test cases, then executes CP58 and automatically archives report, terminal log and finalization receipt to archive/reports/probes/.
+
+### Exact run command
+
+    curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/32e8f769edfc3a0f7553f72b206a0564d4933073/archive/source/tools/core_sdk_explorer/fproperty_common_header_direct_reconciliation_cp58_runner.py -o /tmp/sp_cp58_runner.py && python3 /tmp/sp_cp58_runner.py
+
+**Status: PREPARED_NOT_RUN.** The source and runner are committed/read back. No claim is made that the user's Mac has compiled the source, passed self-tests, or completed the core audit. FPropertyLayoutValidated=NO; stage 2 remains OPEN; UFunction/item 3 and IDA association remain blocked. Next action is the user-run CP58 command above, then preserve its complete terminal result as a normalized Chat Receipt and update this worklog plus Issue #1.
