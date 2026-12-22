@@ -1039,6 +1039,18 @@ def run_self_tests():
             "0x1100", "Array", "ArrayProperty", "0x1000", None,
             16, 0, "0", 0, 0, json.dumps(cp37_meta, separators=(",", ":"))
         ))
+        bool_meta = {
+            "field_class": "BoolProperty",
+            "name": "bEnabled",
+            "field_class_descriptor": "0x2100",
+            "raw_field_header_hex": raw_header(0x2100),
+            "candidate_pointer_values": {"+0x78": "0x7100", "+0x80": "0x0"},
+            "candidate_pointer_targets": [],
+        }
+        d37.execute("INSERT INTO sdk_field VALUES(?,?,?,?,?,?,?,?,?,?,?)", (
+            "0x1104", "bEnabled", "BoolProperty", "0x1000", None,
+            1, 0, "0", 0, 0, json.dumps(bool_meta, separators=(",", ":"))
+        ))
         d37.execute("INSERT INTO sdk_type VALUES(?,?,?,?,?,?,?)", (
             "0x7000", "SomeObject", "Class", "UCLASS", None, 128, "{}"
         ))
@@ -1125,7 +1137,7 @@ def run_self_tests():
             set(cp37_result["canonical_field_addresses"])
         )["counts"]
         report = "\n".join(lines)
-        require(counts37 == {"sdk_type": 2, "sdk_field": 1, "sdk_property_ref": 1},
+        require(counts37 == {"sdk_type": 2, "sdk_field": 2, "sdk_property_ref": 1},
                 "CP37 fixture integration counts mismatch")
         require(counts38 == {"sdk_nested_ffield": 1, "sdk_nested_ffield_relation": 1},
                 "CP38 fixture integration counts mismatch")
@@ -1139,6 +1151,8 @@ def run_self_tests():
                 "CP38 expected relation count comparison is not functioning")
         require("CP38_RELATION_CHILD_SET_MATCH=True" in report,
                 "nested relation child-set cross-check did not match fixture")
+        require("CP37_CANONICAL_OPAQUE class=BoolProperty slot=+0x78 rows=1 unique_values=1 expected=(118, 118) match=False" in report,
+                "CP37 canonical opaque versus candidate-target accounting failed")
         require("CP38_RESIDUAL_SLOT_PRESENCE" in report,
                 "CP38 residual slot presence report missing")
         for marker in (
