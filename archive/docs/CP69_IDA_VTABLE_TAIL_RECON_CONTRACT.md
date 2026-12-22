@@ -74,3 +74,8 @@ Pre-delivery checks performed on the exact downloaded-equivalent source:
 - Real IDA API integration: NOT RUN; it must not be represented as tested here.
 
 The probe writes an exclusive /tmp report and copies the terminal output to the clipboard. It uses no SQLite input and does not mutate IDB.
+
+
+## Address-spacing sanity check
+
+A local AST read of the exact committed 40-row address matrix found 40 unique addresses and a minimum gap of `0x1B0` between adjacent known vtable address points. Every next-known-vtable bound therefore leaves at least `0x20` bytes for the four already observed qwords. This is only an address-spacing check; it does not establish any table's actual length.
