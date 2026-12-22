@@ -12,9 +12,9 @@ import traceback
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "cafea866d3bc39cef795ec4a24ea9811cb425faf"
+SOURCE_COMMIT = "4eefa61fdac92c3016ed3ffe86838a49c0685f8d"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57.py"
-SOURCE_BLOB = "9c5f639dfd55e699c09b6df683a88e61705a8e4a"
+SOURCE_BLOB = "94ac1082a6ea0236f5ee60d9b29362a1732e8d95"
 DEPENDENCY_COMMIT = "042a1095a7868a31bf49ca9e11f3f27646203dfc"
 DEPENDENCIES = [
     ("core_address_space_probe.py", "f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147"),
@@ -26,7 +26,7 @@ DEPENDENCIES = [
 EXPECTED_J_BLOB = "764560bad2fc698e137162ce0f6295f567d1f178"
 TAG = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}"
 TMP = pathlib.Path(tempfile.gettempdir())
-WORK = pathlib.Path(tempfile.mkdtemp(prefix=f"sp_cp51_{TAG}_"))
+WORK = pathlib.Path(tempfile.mkdtemp(prefix=f"sp_cp57_{TAG}_"))
 SOURCE_DIR = WORK / "source"
 SOURCE_DIR.mkdir()
 SOURCE_FILE = SOURCE_DIR / pathlib.Path(SOURCE_PATH).name
