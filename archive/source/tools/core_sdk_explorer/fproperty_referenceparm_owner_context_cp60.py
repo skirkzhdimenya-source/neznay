@@ -416,27 +416,43 @@ def self_test():
 
     with tempfile.TemporaryDirectory() as temp:
         header = pathlib.Path(temp) / "ObjectMacros.h"
+        header_entries = [
+            "CPF_None = 0,",
+            "CPF_Parm = 0x80,",
+            "CPF_OutParm = 0x100,",
+            "CPF_ReturnParm = 0x400,",
+            "CPF_ReferenceParm = 0x8000000,",
+        ]
+        reserved_bits = {6, 7, 8, 10, 27}
+        for bit in range(64):
+            if bit in reserved_bits:
+                continue
+            if len(header_entries) >= 45:
+                break
+            header_entries.append(f"CPF_TestBit{bit:02d} = 0x{1 << bit:X},")
+        require(len(header_entries) >= 45,
+                "Unable to build a synthetic EPropertyFlags enum of 45 entries")
         header.write_text(
-            "enum EPropertyFlags : uint64 {\n"
-            " CPF_None = 0,\n"
-            " CPF_Parm = 0x80,\n"
-            " CPF_OutParm = 0x100,\n"
-            " CPF_ReturnParm = 0x400,\n"
-            " CPF_ReferenceParm = 0x8000000,\n"
-            "};\n",
+            "enum EPropertyFlags : uint64 {\\n"
+            + "\\n".join(header_entries)
+            + "\\n};\\n",
             encoding="utf-8",
         )
         bits, names = parse_reference_flags_header(header)
+        check(len(names) >= 45,
+              "Synthetic header does not meet the CP59 parser minimum enum size")
         check(names["CPF_ReferenceParm"] == REQUIRED_FLAGS["CPF_ReferenceParm"],
               "ReferenceParm header parse failed")
         check(bits[7] == "CPF_Parm" and bits[8] == "CPF_OutParm",
               "Parameter bits parsed incorrectly")
 
         bad_header = pathlib.Path(temp) / "BadObjectMacros.h"
-        bad_header.write_text(
-            "enum EPropertyFlags : uint64 {\n CPF_None = 0,\n CPF_Parm = 0x40,\n};\n",
-            encoding="utf-8",
+        bad_text = header.read_text(encoding="utf-8").replace(
+            "CPF_Parm = 0x80,", "CPF_Parm = 0x40,", 1
         )
+        require(bad_text != header.read_text(encoding="utf-8"),
+                "Bad-header self-test mutation did not change CPF_Parm")
+        bad_header.write_text(bad_text, encoding="utf-8")
         must_fail(lambda: parse_reference_flags_header(bad_header), "flag mismatch")
 
     good = REQUIRED_FLAGS["CPF_ReferenceParm"] | REQUIRED_FLAGS["CPF_Parm"] | REQUIRED_FLAGS["CPF_OutParm"]
