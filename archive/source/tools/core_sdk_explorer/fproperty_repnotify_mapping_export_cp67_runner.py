@@ -13,9 +13,9 @@ import traceback
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "ec938e5d98104559f9119d7476e9b41d0d329c67"
+SOURCE_COMMIT = "da4a2a62e31dedf0107a56dd5076611629a5575f"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/fproperty_repnotify_mapping_export_cp67.py"
-SOURCE_BLOB = "94ee9de2528890ce423dd4a1ca503abc88307631"
+SOURCE_BLOB = "e20f0e638e756284ec5acd2f7e10525ba22bebb3"
 CP66_COMMIT = "362254ae82f7a39643716c94ade5f278e4356fdb"
 CP66_PATH = "archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66.py"
 CP66_BLOB = "2d834bc2a4edab15c6100b0ee99dd611ca6a2839"
@@ -182,7 +182,7 @@ def write_diagnostic_report(reason):
         "IDA_ACCESS=NO",
         "GAME_MEMORY_WRITES=NO",
         "DATABASE_WRITES=NO",
-        "REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED",
+        f"REPNOTIFYFUNC_OFFSET_STATUS={'CONFIRMED_IN_CAPTURED_BUILD' if PROBE_EXIT_STATUS == 0 else 'SUPPORTED_NOT_PROMOTED'}",
         "FPropertyLayoutValidated=NO",
     ]) + "\n", encoding="utf-8")
 
@@ -252,6 +252,10 @@ def main():
     for line in audit.stdout.decode("utf-8", "replace").rstrip().splitlines():
         emit(line)
     emit(f"PROBE_EXIT_STATUS={PROBE_EXIT_STATUS}")
+    emit(
+        "REPNOTIFYFUNC_OFFSET_STATUS="
+        + ("CONFIRMED_IN_CAPTURED_BUILD" if PROBE_EXIT_STATUS == 0 else "SUPPORTED_NOT_PROMOTED")
+    )
 
     if not REPORT.is_file() or REPORT.stat().st_size == 0:
         write_diagnostic_report(f"CP67 audit did not create its report; exit={PROBE_EXIT_STATUS}")
@@ -339,6 +343,7 @@ def best_effort_failure_archive(reason):
             f"PROBE_EXIT_STATUS={PROBE_EXIT_STATUS}",
             f"REASON={reason}",
             f"FINAL_STATE={json.dumps(final_state, sort_keys=True)}",
+            "REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED",
         ]
         for item in UPLOADED:
             receipt_lines.append("ARCHIVED_FILE=" + json.dumps(item, sort_keys=True))
