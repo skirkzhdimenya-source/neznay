@@ -24,7 +24,7 @@
 - Lua-интеграция: присутствуют явные следы UnLua, пути поиска Lua-скриптов, Lua API wrappers и игровые/UI идентификаторы, связанные с Lua.
 - Основной статический анализ: IDA Pro 9.4; Ghidra доступна как дополнительный инструмент.
 - Разбор cooked assets: CUE4Parse, профиль EGame.GAME_SilverPalace.
-- Локальный CUE4Parse checkout: ~/CUE4Parse, проверенная ревизия a7e32148.
+- Локальный CUE4Parse checkout: `~/CUE4Parse`, проверенная ревизия `a7e32148515693b0ec6debe4ca69141e2ca8b78c` (short ID `a7e32148`). Source-based `.csproj` must verify this exact `HEAD`; `.Upstream.csproj` uses `CUE4PARSE_SOURCE_ROOT`, and NuGet `PackageReference` projects are a separate route.
 - Установлены .NET SDK 8.0.414 и 11.0.101.
 
 ## 3. Существующий core и правила работы с версиями
