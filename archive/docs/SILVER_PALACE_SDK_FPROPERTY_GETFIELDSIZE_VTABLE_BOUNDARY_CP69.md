@@ -174,3 +174,41 @@ Corrected immutable files on `main`:
 The failed invocation's error report, terminal transcript, and finalization receipt were archived and byte-readback verified by the runner. `PROBE_EXIT_STATUS=1` for that run; `GITHUB_ARCHIVE_STATUS=SUCCESS`. No database write, core read, IDA access, live-process access, or game-memory write occurred.
 
 The corrected scout has **not** yet been run against the Mac databases. This does not constitute a vtable inventory or an IDA result. The next step is one new invocation of the updated runner; review its archived real-data report before authoring any IDA-side probe. Stage 2 remains OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction remains BLOCKED.
+
+
+## CP69 real SQLite vtable inventory completed; IDA static probe prepared (2026-12-22)
+
+The corrected read-only scout completed against the existing CP37/CP38 databases on the Mac.
+
+Run identity:
+- Tag: `20261222_171315_19005`.
+- `PROBE_EXIT_STATUS=0`; `GITHUB_ARCHIVE_STATUS=SUCCESS`.
+- CP37: 998,715,392 bytes; SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`; 132,274 `sdk_field` rows.
+- CP38: 53,800,960 bytes; SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`; 10,784 `sdk_nested_ffield` rows.
+- Both input integrity checks passed; the run was SQLite read-only only. No core, IDA, live process, or game memory was accessed.
+
+Actual inventory:
+- 31 distinct FField class names, 40 distinct vtable addresses, and 31 distinct FFieldClass descriptor addresses.
+- All 40 vtable candidates and all 31 descriptor candidates were represented as preferred-image IDA EAs by subtracting the already-established `0x4D0000` runtime slide. This arithmetic is only a candidate conversion; IDA segment membership remains to be checked.
+- The 40 rows reconcile exactly to 132,274 CP37 fields and 10,784 CP38 nested fields.
+- 23 rows have CP38 nested population; 17 are CP37-only.
+- Nine class names have two distinct vtables sharing one descriptor: BoolProperty, ByteProperty, EnumProperty, FloatProperty, IntProperty, NameProperty, ObjectProperty, StructProperty and TextProperty.
+- Eight classes have no CP38 nested population in this capture: ArrayProperty, Int16Property, LazyObjectProperty, MapProperty, MulticastInlineDelegateProperty, MulticastSparseDelegateProperty and OptionalProperty, SetProperty.
+- These are population/inventory facts only. No vtable was rejected, no semantic slot name was assigned, and no GetFieldSize result has been established.
+
+Archived source evidence:
+- Report: `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Recon_CP69_20261222_171315_19005.txt`, blob `0a0421f7c5f6f00abf53602a5b66517cc3e003c2`, 9,653 bytes.
+- Full terminal: `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Recon_CP69_Terminal_20261222_171315_19005.txt`, blob `4e7d66baae3c622975c8a28d14b16870e98dfb83`, 17,428 bytes.
+- Receipt: `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Recon_CP69_Finalization_20261222_171315_19005.txt`, blob `35b580a53f590c575f27c8221c0369e26a749e5f`.
+- All three were uploaded by the runner and byte-readback verified.
+
+Next read-only IDA script:
+- `archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_ida_vtable_static_probe.py`
+- Commit: `070df13376db39ab1d0d88111a0edb791c3c658d`.
+- Blob: `b0fa1e54a856bacb05fb248c580cdeacef1d28ea`.
+- It embeds the 40 candidate rows from the archived report, verifies the class/vtable/descriptor totals and population sums, reads four 64-bit entries at each vtable, and records target segment/function/disassembly context. It displays eight instructions for slots 0/1 and a short context for slots 2/3. It does not infer a role from a slot ordinal.
+- The exact 40-row set was compared against the archived report; all rows match, with no duplicates.
+- Exact committed source was byte-matched to the locally compiled file. `py_compile` passed; five inventory/self-test cases passed; a mock IDA API harness traversed 40 vtables/160 entries and exercised report creation/entrypoint. These are syntax/unit/mock checks, not a real IDA integration run.
+- Real IDA 9.4 API/database integration remains `NOT_RUN_HERE`; the APIs used are the read-only APIs already present in prior repo probes. The script first checks image base `0x100000000` and aborts address reads if it differs.
+
+No IDB mutation, rename, comment, type change, byte patch, core read or live-process access is part of this step. The result will be used to distinguish the competing slot hypotheses: compare slot-0 return values against each corresponding FFieldClass descriptor and inspect slot-1 return bodies for a stable size-like constant. No slot role is promoted before examining actual IDA output and every vtable variant. Stage 2 remains OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction remains BLOCKED.
