@@ -859,18 +859,18 @@ def run_self_tests():
             "0x1000", "Owner", "ScriptStruct", "USCRIPTSTRUCT", None, 64, "{}"
         ))
         cp37_meta = {
-            "field_class": "BoolProperty",
-            "name": "bEnabled",
+            "field_class": "ArrayProperty",
+            "name": "Array",
             "field_class_descriptor": "0x2000",
             "raw_field_header_hex": raw_header(0x2000),
-            "candidate_pointer_values": {"+0x78": "0x7000", "+0x80": "0x8000"},
+            "candidate_pointer_values": {"+0x78": "0x5000"},
             "candidate_pointer_targets": [
-                {"offset": "+0x78", "address": "0x7000", "status": "FILE_BACKED"}
+                {"offset": "+0x78", "address": "0x5000", "status": "FILE_BACKED"}
             ],
         }
         d37.execute("INSERT INTO sdk_field VALUES(?,?,?,?,?,?,?,?,?,?,?)", (
-            "0x1100", "bEnabled", "BoolProperty", "0x1000", None,
-            1, 0, "0", 0, 0, json.dumps(cp37_meta, separators=(",", ":"))
+            "0x1100", "Array", "ArrayProperty", "0x1000", None,
+            16, 0, "0", 0, 0, json.dumps(cp37_meta, separators=(",", ":"))
         ))
         d37.execute("INSERT INTO sdk_type VALUES(?,?,?,?,?,?,?)", (
             "0x7000", "SomeObject", "Class", "UCLASS", None, 128, "{}"
@@ -884,7 +884,7 @@ def run_self_tests():
                 raw_target_status,evidence_basis_json
             ) VALUES(1,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
         """, (
-            "0x1100", "bEnabled", "BoolProperty", "0x1000", "Owner", "+0x78",
+            "0x1100", "Array", "ArrayProperty", "0x1000", "Owner", "+0x78",
             "REGISTRY_TYPE_REFERENCE", "0x7000", "UOBJECT", "SomeObject", "Class",
             None, None, None, "VERIFIED", "UOBJECT_REGISTRY_TARGET_VERIFIED",
             "UOBJECT_REGISTRY_MATCH", "{}"
@@ -945,8 +945,12 @@ def run_self_tests():
         d38.close()
 
         lines = []
-        counts37 = inspect_cp37(lines, cp37)["counts"]
-        counts38 = inspect_cp38(lines, cp38)["counts"]
+        cp37_result = inspect_cp37(lines, cp37)
+        counts37 = cp37_result["counts"]
+        counts38 = inspect_cp38(
+            lines, cp38, cp37_result["path"],
+            set(cp37_result["canonical_field_addresses"])
+        )["counts"]
         report = "\n".join(lines)
         require(counts37 == {"sdk_type": 2, "sdk_field": 1, "sdk_property_ref": 1},
                 "CP37 fixture integration counts mismatch")
