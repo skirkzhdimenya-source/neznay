@@ -50,3 +50,24 @@ archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_slot2_targets_pr
 Commit: ab6cae1eca74c788cc73337dbe9d64f121f44469
 Git blob: 6defe4b61039f02b217dfe2ea230206c75834c73
 The probe validates its 16-target/31-class matrix, reads full function disassembly (up to the explicit per-function cap), attempts Hex-Rays pseudocode when available, and records xrefs for all 17 targets. It performs no IDB mutation.
+
+
+## CP69 slot-2 / slot-3 body inspection — actual IDA result (2026-12-22)
+
+The immutable slot-target probe was executed in the existing SilverPalaceClient IDB:
+- Source commit/blob: `ab6cae1eca74c788cc73337dbe9d64f121f44469` / `6defe4b61039f02b217dfe2ea230206c75834c73`.
+- Four helper self-tests passed; all 16 unique slot-2 targets plus the common slot-3 target were inspected (17 functions).
+- Actual image base matched `0x100000000`; all inspected targets resolved into `__text` and had function records.
+- IDB remained unchanged; no process/core/live-memory access occurred.
+
+Confirmed behavioural findings:
+- All 16 slot-2 targets call or delegate to the common `sub_101378AE8` archive routine.
+- `sub_101378AE8` uses a cursor/end stream pair, consumes 1/2/4/8-byte values through fast and virtual archive-read paths, and writes common property state at offsets including +0x2C, +0x30, +0x38, +0x40. Type-specific targets then process references/metadata for their property family.
+- This is strongly consistent with reflected-property archive serialization/deserialization. The virtual method's exact declaration name is not proven; slot 2 remains semantically UNRESOLVED and is not GetFieldSize evidence.
+- Shared slot 3 target `0x1012DA0D8` is a three-instruction thunk that tail-dispatches through the passed object's vtable at byte offset +0x40. The forwarded method name remains unknown.
+- No inspected slot-2 body returned a concrete sizeof constant. No allocation boundary or property layout was validated.
+
+Archived analyst findings summary:
+- `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_IDA_Slot2_Slot3_CP69_20261222_Findings_Summary.txt` (created with this update; report records the full 16-target matrix and evidence limits).
+
+The next bounded task is a read-only IDA reconnaissance of the remaining entries for the existing 40-vtable inventory. First establish the actual data-backed table extents and raw pointer sequences; only then inspect candidate function bodies for a concrete size-returning implementation. Do not assign method names from slot ordinals. Keep `FPropertyLayoutValidated=NO`, Stage 2 OPEN, and Stage 3/UFunction BLOCKED.
