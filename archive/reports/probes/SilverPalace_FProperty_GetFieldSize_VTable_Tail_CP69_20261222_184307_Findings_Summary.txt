@@ -1,0 +1,55 @@
+SILVER PALACE FPROPERTY CP69 VTABLE TAIL RECONNAISSANCE — FINDINGS SUMMARY
+Date: 2026-12-22
+Source report: archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Tail_CP69_20261222_184307.txt
+Source report Git blob: 5ba5ea712e400559df1749d8cb10bc2e63b219c5
+Source probe: archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_vtable_tail_recon_probe.py
+Source probe commit/blob: 84952f32dbe9b095affc316f08b76c22a11615e2 / 9120e20a78b4ad5baefbed6f43871e795bcc343c
+IDA image base: 0x100000000
+Input executable: SilverPalaceClient
+Evidence: actual user-uploaded report from IDA Pro 9.4.
+
+EXECUTION / READ-ONLY STATUS
+- CP69_VTABLE_TAIL_SELF_TESTS=PASS, 5 cases.
+- ActualImageBase=0x100000000.
+- 40/40 known vtable address points were in __const; no source-segment failures.
+- QWORDS_READ=2,511; FIRST_FOUR_RECHECKED=160; UNREADABLE_QWORDS=0.
+- 33 observation windows stopped at the explicit 0x200 cap; 7 stopped at the next known vtable address; 0 reached segment end.
+- IDB_MODIFIED=NO; zero renames/comments/patches/type changes.
+- No core reads, debugger/process attach, live-memory reads, or game-memory writes.
+
+CONFIRMED RAW POINTER MATRIX
+- For every one of the 40 vtable address points, offsets +0x20 through +0x198 form a contiguous 48-qword run of values each classified by IDA as a function pointer with a function record in __text.
+- This is 1,920 observed function-pointer rows and 660 distinct function target addresses in that common span. It establishes a common observed function-pointer span of at least 0x1A0 bytes from each address point, not the complete length of any vtable.
+- Offset is relative to the vtable address point; qword index = offset / 8.
+- Highly repeated targets include:
+  - +0x40 (index 8): 0x1012DA0D4 / nullsub_1460, 40/40 rows.
+  - +0xD8 (index 27): 0x10129F00C / sub_10129F00C, 40/40 rows; IDA function size 0x20.
+  - +0x108 (index 33): 0x101378D9C, 35/40.
+  - +0x110 (index 34): 0x101378DD4, 35/40.
+  - +0x118 (index 35): 0x101378E84, 35/40.
+  - +0x120 (index 36): 0x101378F44, 35/40.
+  - +0x128 (index 37): 0x101378E10, 35/40.
+  - +0x130 (index 38): 0x101378E48, 35/40.
+  - +0x150 (index 42): 0x1013794FC, 33/40.
+  - +0x178 (index 47): 0x10137AE70, 34/40.
+  - +0x180 (index 48): 0x10137AE7C, 29/40.
+  - +0x188 (index 49): 0x10137AEC0, 30/40.
+  - +0x190 (index 50): 0x10137AEF0, 30/40.
+  - +0x198 (index 51): 0x101379650, 22/40.
+- The complete 660-target span contains 950 function targets only if all qwords/windows including the beyond-common-span region are counted; the common +0x20..+0x198 span specifically contains 660 unique function targets.
+
+BOUNDARY / AMBIGUITY FINDINGS
+- At +0x1A0 and +0x1A8, the population becomes mixed: 22 function targets, 8 non-text targets, and 10 NULL qwords per 40-row population.
+- At +0x1B0 onward, not all 40 windows remain available because the next-known-vtable bound clips some windows. Observed entries mix code targets, non-text pointers, NULL and values outside defined segments.
+- 33 windows reach the arbitrary observation cap, which is not an asserted vtable length. 7 windows reach a next-known-vtable boundary, also not an asserted vtable length.
+- No complete table extent was established. Do not treat all qwords through +0x1F8 as virtual function entries.
+
+INTERPRETATION / LIMITS
+- The 660 code targets are a candidate body inventory, not semantic method identifications.
+- The frequent shared targets may represent common inherited implementations or thunks; support counts alone do not prove method names.
+- Neither offset +0xD8 nor any other offset is promoted to GetFieldSize.
+- No method roles were assigned and no allocation size was established.
+- FPropertyLayoutValidated=NO; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
+
+NEXT BOUNDED QUESTION
+Inspect function bodies from the 660-target common function-pointer span. Prioritize (a) short scalar-return candidates and (b) targets reused by multiple property vtables at the same offset. Specifically inspect sub_10129F00C and the repeated target families listed above. The scan must be static and read-only; a constant-return body is only a candidate until its vtable role is independently established.
