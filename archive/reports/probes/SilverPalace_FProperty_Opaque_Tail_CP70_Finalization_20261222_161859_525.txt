@@ -1,0 +1,15 @@
+SILVER PALACE CP70 FINALIZATION RECEIPT
+CP70_TAG=20261222_161859_525
+PROBE_EXIT_STATUS=0
+GITHUB_ARCHIVE_STATUS=SUCCESS
+REPORT=SilverPalace_FProperty_Opaque_Tail_CP70_20261222_161859_525.txt
+TERMINAL=SilverPalace_FProperty_Opaque_Tail_CP70_Terminal_20261222_161859_525.txt
+FPropertyLayoutValidated=NO
+STAGE_2=OPEN
+STAGE_3=BLOCKED
+CORE_READS=0
+IDA_ACCESS=NO
+LIVE_PROCESS_ACCESS=NO
+GAME_MEMORY_WRITES=NO
+ARCHIVED={"blob": "3f64797bc13608381805f49e101e43d7c1fabc88", "bytes": 57288, "commit": "a9e0a26516f95ffa4c85bc0076c0419fe7617ba8", "path": "archive/reports/probes/SilverPalace_FProperty_Opaque_Tail_CP70_20261222_161859_525.txt", "sha256": "00eb457dcbdb09c2b2df8cecaa09a9e25d468d8fcae1ea00356c5fdfd87af451", "status": "UPLOADED_AND_VERIFIED"}
+ARCHIVED={"blob": "b0eecb505712644c033ab30f1e82853cdb46a585", "bytes": 64632, "commit": "0958a460d38f1bc1dcad3bc5edb914403aaee758", "path": "archive/reports/probes/SilverPalace_FProperty_Opaque_Tail_CP70_Terminal_20261222_161859_525.txt", "sha256": "73e1dca9fd51a006ebdf7ad20dfaa3ee80b9a8055104abb29fd2c6a868e4d33f", "status": "UPLOADED_AND_VERIFIED"}
