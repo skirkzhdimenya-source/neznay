@@ -6811,3 +6811,43 @@ Source review completed using the pinned upstream snapshot `57158df66100894d30bf
 Detailed source notes and paths are in `archive/reports/probes/SilverPalace_FProperty_ReferenceParm_Origin_Source_Analysis_20261222.txt` and in the updated CP60 guide.
 
 Stage 2 remains OPEN; `FPropertyLayoutValidated=NO`. Next later decision: retain the 22-owner FUNC_Net proof as explicitly unverified until item sequencing permits that metadata validation.
+
+
+## CP61 prepared — object/class/interface/weak/soft/lazy/delegate reference-target semantics (2026-12-22)
+
+### Goal and rationale
+
+Continue roadmap item 2 without starting UFunction/item 3. CP53/CP37 already resolve registry-reference candidate slots to exact UObject registry addresses and allowed object-class families, but deliberately leave the semantic member names unpromoted. This CP61 pass tests those existing targets against pinned Unreal type declarations and checks one previously unclassified slot: `SoftClassProperty +0x78`.
+
+CP53 showed `SoftClassProperty +0x78 NONZERO_ROWS=49 UNIQUE_RAW_VALUES=25`, but its `REGISTRY_SLOTS` map included only SoftClassProperty +0x70. Thus +0x78 was retained as opaque, not guessed as a target. Pinned `UnrealType.h` at commit `57158df66100894d30bfab1ef1050c8ca62b4707`, blob `6390b9fba64668ba1123cc6667759b5e9a5ed885`, declares `FSoftClassProperty::MetaClass` at line 3566, inherited `FObjectPropertyBase::PropertyClass` at line 2789, `FClassProperty::MetaClass` at line 3481, `FInterfaceProperty::InterfaceClass` at line 3647, and delegate `SignatureFunction` members at lines 6503/6574. This is source evidence for candidate labels, not a row-level proof by itself.
+
+### CP61 immutable source and runner
+
+- Source: `archive/source/tools/core_sdk_explorer/fproperty_reference_target_semantic_audit_cp61.py`
+  - Commit: `7ed832fd4c79705c75e323dbf08647a47a05a7dc`
+  - Git blob: `1649e1285dc156381f39e60c4f8c32256d888522`
+- Runner: `archive/source/tools/core_sdk_explorer/fproperty_reference_target_semantic_audit_cp61_runner.py`
+  - Commit: `cad02427ca75fe0ea9d6960feaa22fe7a362b48e`
+  - Git blob: `fe30b533e968605032e72a425fe5583983f63c8e`
+- Guide: `archive/docs/SILVER_PALACE_SDK_FPROPERTY_REFERENCE_TARGETS_CP61.md` (committed with the CP61 preparation record).
+
+### Inputs, scope, and checks
+
+- CP37 only: `~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite`; expected 998,715,392 bytes and SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`.
+- Manifest: `silver-palace-core-sdk-property-refs/1`; expected 40,639 sdk_type, 132,274 sdk_field and 234,149 sdk_property_ref rows; exact CP32 provenance is checked.
+- The target index is built entirely from the already saved 59,518 CP37 registry-reference rows plus 40,639 exported sdk_type rows. CP61 does not read a new address from core or memory.
+- Known object/class/soft/interface/weak/lazy/delegate slots are checked against exact CP37 `REGISTRY_TYPE_REFERENCE` rows, expected non-null/null counts, candidate raw address, allowed target class, and target name.
+- The new SoftClassProperty +0x78 candidate is checked for all 49 source rows. Its addresses are resolved from existing CP37 target indices; unresolved targets are counted and shown, not silently omitted. Expected target family is UClass-derived classes (Class / BlueprintGeneratedClass / WidgetBlueprintGeneratedClass).
+- Read-only SQLite: `mode=ro`, `PRAGMA query_only=ON`. No database writes.
+- Runner performs immutable source blob check, `py_compile`, 13 self-tests, and CP37 hash/schema/count gates before the database audit.
+- It auto-archives the report, terminal log and finalization receipt to `archive/reports/probes/` and checks readbacks plus root/j.txt/tree invariants.
+
+### Status and command
+
+**PREPARED_NOT_RUN.** The assistant's current environment is network-isolated, so a separate local py_compile/self-test run could not be performed here. The exact macOS runner must report its compile and all 13 self-tests as PASS before opening CP37. Do not treat preparation or the pinned upstream declaration as an audit result.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/cad02427ca75fe0ea9d6960feaa22fe7a362b48e/archive/source/tools/core_sdk_explorer/fproperty_reference_target_semantic_audit_cp61_runner.py -o /tmp/sp_cp61_runner.py && python3 /tmp/sp_cp61_runner.py
+```
+
+No new core capture, core reads, live-process access, IDA, game writes or SQLite mutation in this preparation. `FPropertyLayoutValidated=NO`; item 2 OPEN; UFunction/item 3 and IDA association remain blocked. Next action is the user's one-command CP61 run, then inspect all 49 SoftClass MetaClass candidates and every known-slot reconciliation result before deciding what remains in the payload matrix.
