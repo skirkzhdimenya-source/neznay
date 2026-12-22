@@ -433,9 +433,9 @@ def self_test():
         require(len(header_entries) >= 45,
                 "Unable to build a synthetic EPropertyFlags enum of 45 entries")
         header.write_text(
-            "enum EPropertyFlags : uint64 {\\n"
-            + "\\n".join(header_entries)
-            + "\\n};\\n",
+            "enum EPropertyFlags : uint64 {\n"
+            + "\n".join(header_entries)
+            + "\n};\n",
             encoding="utf-8",
         )
         bits, names = parse_reference_flags_header(header)
