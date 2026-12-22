@@ -47,6 +47,6 @@ INTERPRETATION / LIMITS
 
 NEXT READ-ONLY SOURCE
 archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_slot2_targets_probe.py
-Commit: c152a9171cb68781eb864393f3a83c1d3e0a1bec
-Git blob: 7b68563fb6b7bfd3b7ce757a4b38d4a2568262a2
+Commit: ab6cae1eca74c788cc73337dbe9d64f121f44469
+Git blob: 6defe4b61039f02b217dfe2ea230206c75834c73
 The probe validates its 16-target/31-class matrix, reads full function disassembly (up to the explicit per-function cap), attempts Hex-Rays pseudocode when available, and records xrefs for all 17 targets. It performs no IDB mutation.
