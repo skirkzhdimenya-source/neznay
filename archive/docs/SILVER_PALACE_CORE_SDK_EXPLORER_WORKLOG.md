@@ -8191,7 +8191,7 @@ An analyst-generated findings summary (not a verbatim copy of the entire user tr
 
 Next exact immutable IDA source:
 - `archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_slot2_targets_probe.py`
-- commit/blob `c152a9171cb68781eb864393f3a83c1d3e0a1bec` / `7b68563fb6b7bfd3b7ce757a4b38d4a2568262a2`.
+- commit/blob `ab6cae1eca74c788cc73337dbe9d64f121f44469` / `6defe4b61039f02b217dfe2ea230206c75834c73`.
 - It inspects 16 slot-2 functions plus the common slot-3 function with full disassembly, optional Hex-Rays pseudocode and xrefs. It does not modify the IDB.
 
 Validation of this next script in the assistant environment:
