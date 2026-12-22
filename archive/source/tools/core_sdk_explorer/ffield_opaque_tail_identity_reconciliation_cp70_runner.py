@@ -15,9 +15,9 @@ import time
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "60c2324cb48da2cbf6d3798736781c7742d27e83"
+SOURCE_COMMIT = "a185b0ee91c3f165006cfd4a1f6a81e16f1348f1"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/ffield_opaque_tail_identity_reconciliation_cp70.py"
-SOURCE_BLOB = "d6237be00c3ab1f2eda6b6a1dd88d0e6a145d532"
+SOURCE_BLOB = "0882ec1c1d7219b97dce588313f11aafda0941c1"
 EXPECTED_J_BLOB = "14e89f27bdb478bc3e0357b42366823d5b2cc785"
 TAG = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}"
 TMP = pathlib.Path(tempfile.gettempdir())
