@@ -6881,3 +6881,63 @@ The user executed CP61 with tag `20261222_062136_76118`.
 ### Current state / next action
 
 **CORRECTED_RUNNER_READY_NOT_YET_EXECUTED.** The first CP61 run is a probe-code failure, not a CP37 semantic result. The next action is to rerun using the immutable corrected runner URL in `SILVER_PALACE_SDK_FPROPERTY_REFERENCE_TARGETS_CP61.md`, then review the full report. Keep `FPropertyLayoutValidated=NO`; do not start UFunction/item 3, CP38, core, live process, or IDA. CP61 remains restricted to the saved CP37 SQLite database in read-only mode.
+
+
+## CP61 successful corrected execution — reference-target/member audit complete (2026-12-22)
+
+User-run tag: `20261222_062718_78112`. This successful run supersedes the prior prepared/failed/ready states while retaining those entries as history.
+
+### Execution and integrity
+
+- Corrected immutable source commit/blob verified: `8ee76171dc2a7b2d981d488d2ff41b572e8a8d2f` / `d7def513d865ad73597b38ecb448574038169029`.
+- Runner source commit/blob: `0178c09fb5df8e1411a9a433c611d583129e2be3` / `1562cbb5a4aaff64dff62e63e24057da368d117d`.
+- `py_compile=PASS`; CP61 self-test PASS, 14 cases including one negative; audit exit 0.
+- CP37 verified: 998,715,392 bytes; SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`; counts `sdk_type=40,639`, `sdk_field=132,274`, `sdk_property_ref=234,149`. SQLite is `mode=ro`, `PRAGMA query_only=ON`.
+- Target index consists of 59,518 registry-reference rows and 40,639 sdk_type rows, yielding 43,151 unique target addresses.
+- Strict scope: CP37 SQLite only; CORE_READS=0; no new core capture, no live process, no IDA, no game writes, no DB writes.
+
+### Existing reference slots
+
+Every existing known slot reconciled to its exact non-null CP37 registry relation and allowed target class, with no failures. Total typed non-null rows checked: 22,606.
+
+| Field class / slot | Rows | Non-null | Null | Unique targets |
+|---|---:|---:|---:|---:|
+| ClassProperty +0x70 PropertyClass | 746 | 746 | 0 | 3 |
+| ClassProperty +0x78 MetaClass | 746 | 746 | 0 | 191 |
+| DelegateProperty +0x70 SignatureFunction | 244 | 244 | 0 | 102 |
+| InterfaceProperty +0x70 InterfaceClass | 124 | 124 | 0 | 40 |
+| LazyObjectProperty +0x70 PropertyClass | 6 | 6 | 0 | 4 |
+| MulticastInlineDelegateProperty +0x70 SignatureFunction | 857 | 857 | 0 | 574 |
+| MulticastSparseDelegateProperty +0x70 SignatureFunction | 40 | 40 | 0 | 40 |
+| ObjectProperty +0x70 PropertyClass | 18,601 | 18,568 | 33 | 2,058 |
+| SoftClassProperty +0x70 PropertyClass | 49 | 49 | 0 | 1 |
+| SoftObjectProperty +0x70 PropertyClass | 433 | 433 | 0 | 122 |
+| WeakObjectProperty +0x70 PropertyClass | 793 | 793 | 0 | 203 |
+
+The ObjectProperty null population (33) is preserved and matches the expected null count; it was not treated as an unresolved pointer. Typed relations for all non-null rows passed exact-address, validation/raw-target status, class-family and nonempty-name checks. Total 22,606 non-null references.
+
+### Newly classified SoftClassProperty +0x78
+
+- 49 source rows; 49 non-null; 0 null.
+- 49 resolved from the combined existing CP37 target index; 0 unresolved.
+- 25 distinct target addresses; class distribution is `Class=49`.
+- Identity origin distribution: 44 target addresses are available in both registry-reference and sdk_type sources; 5 are available only in sdk_type.
+- 12 of the 25 unique addresses overlap the ClassProperty +0x78 MetaClass target set.
+- Existing typed registry relations already present for SoftClassProperty +0x78: 0. Resolution used exact raw pointer addresses against the CP37 index and did not insert/update any `sdk_property_ref` row.
+- With the pinned Unreal `FSoftClassProperty::MetaClass` declaration (UnrealType.h commit `57158df66100894d30bfab1ef1050c8ca62b4707`, blob `6390b9fba64668ba1123cc6667759b5e9a5ed885`, line 3566), the 49/49 UClass-object targets strongly corroborate the +0x78 MetaClass member mapping for the captured build.
+
+### CP61 final result and artifacts
+
+- `CP61_CONSISTENCY_STATUS=PASS`.
+- `CP61_FAILURE_ROWS=0`.
+- `CP61_SOFTCLASS_METACLASS_STATUS=RESOLVED`.
+- `CP61_STATUS=REFERENCE_TARGET_MEMBER_AUDIT_COMPLETE`.
+- Full report: `archive/reports/probes/SilverPalace_FProperty_Reference_Target_Semantic_CP61_20261222_062718_78112.txt`; 6,786 bytes; SHA-256 `80db2b2bd644f4d97e0b4fd22178b5d21d7ead5a7a98e740eda458d1c65814a8`; Git blob `8e01b39645c773d2ba8c2080222b67245bd1f62f`; commit `147174ada92a189be800a4f2db9355b12c5ba724`.
+- Terminal log: `archive/reports/probes/SilverPalace_FProperty_Reference_Target_Semantic_CP61_Terminal_20261222_062718_78112.txt`; 2,373 bytes; SHA-256 `bd0a014b4c2934463cc765cafb09d269e73eeb72ae9a72b645416432db557919`; Git blob `79640e7aa227e229fc60b0b17b6dc5fd557094b7`; commit `37b353bf857ef7dc3269ead6d6789fe442c55148`.
+- Finalization receipt: `archive/reports/probes/SilverPalace_FProperty_Reference_Target_Semantic_CP61_Finalization_20261222_062718_78112.txt`; 1,620 bytes; SHA-256 `65f40f099949eb0bca5e381df723514e8aee672dfc390b2959c048615e5ee412`; Git blob `c1c9fda7a73f9c992cfe44a5245dd9dc6d55541f`; commit `9b5793793cae33f7bc8fa20bba350a5150118d9a`.
+- All report/log/receipt readbacks were verified. Runner reports `GITHUB_ARCHIVE_STATUS=SUCCESS`; root exactly `archive` + `j.txt`; j.txt blob `14e89f27bdb478bc3e0357b42366823d5b2cc785` unchanged; recursive tree not truncated.
+- User-pasted terminal output is separately archived as a normalized Chat Receipt, not byte-identical to the local terminal log.
+
+### Next step / unchanged gate
+
+CP61 closes only the scoped reference-target/member audit. It does **not** close the full FField/FProperty layout stage. Keep `FPropertyLayoutValidated=NO` and roadmap item 2 OPEN. Next bounded action: inventory unresolved subclass payload/common-header evidence and validate remaining candidate semantics from saved CP37/CP38 metadata, especially flags and the unresolved +0x34/+0x40/+0x44 common-header slots, without inferring member names from repeated zero or offset patterns. No UFunction/item 3, core/live-process, IDA or game writes until all Stage 2 gates close.

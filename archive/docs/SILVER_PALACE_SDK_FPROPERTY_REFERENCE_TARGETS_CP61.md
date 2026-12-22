@@ -1,6 +1,6 @@
 # Silver Palace FProperty reference-target member audit — CP61
 
-Status: **INITIAL RUN FAILED — SOURCE BUG FIXED; RETEST READY**. The first user run passed source download, `py_compile`, and the original 13 self-tests, but the audit stopped with a `NameError` before producing any CP61 findings. The missing initializers have now been fixed in a new immutable source revision, and the runner is pinned to it with a 14-case self-test gate. No target mapping is claimed until the corrected run succeeds.
+Status: **CP61 PASS — REFERENCE_TARGET_MEMBER_AUDIT_COMPLETE** (run tag `20261222_062718_78112`). The corrected runner passed `py_compile`, all 14 self-tests, and the CP37-only audit with zero consistency failures. All 49 `SoftClassProperty +0x78` pointers resolve to `Class` targets. This closes the CP61 reference-target semantic audit, not the complete FField/FProperty layout gate: `FPropertyLayoutValidated=NO`.
 
 ## Purpose
 
@@ -52,6 +52,7 @@ The new SoftClassProperty candidate slot:
 - It has no CP53 typed registry relation yet. CP61 resolves its raw candidate address against the existing CP37 target index formed from all 59,518 registry-reference rows plus the 40,639 sdk_type records.
 - Report includes number resolved, unresolved, unique targets, target class/name/origin distributions, and overlap with ClassProperty MetaClass targets.
 - Target class must be one of Class, BlueprintGeneratedClass or WidgetBlueprintGeneratedClass. No registry match means unresolved; it is not a failure of CP37 database integrity by itself.
+- **Actual CP61 result:** 49/49 pointers resolved, 0 unresolved, 25 distinct target addresses; all 49 rows resolve to object class `Class`. Forty-four targets are present in both registry-reference and `sdk_type` indices; five are present only in `sdk_type`. Twelve of the 25 unique addresses overlap the `ClassProperty +0x78` MetaClass target set. No existing typed `REGISTRY_TYPE_REFERENCE` relation was present for the SoftClassProperty +0x78 slot; resolution was from the exact raw address against the combined existing CP37 target index.
 
 ## Immutable CP61 artifacts
 
@@ -67,7 +68,7 @@ Corrected runner:
 
 The first-run source and runner are retained in Git history: source commit `7ed832fd4c79705c75e323dbf08647a47a05a7dc` / blob `1649e1285dc156381f39e60c4f8c32256d888522`; runner commit `cad02427ca75fe0ea9d6960feaa22fe7a362b48e` / blob `fe30b533e968605032e72a425fe5583983f63c8e`.
 
-Runner downloads the exact immutable CP61 source, checks its Git blob, runs `py_compile` and 13 self-test cases, and only then opens CP37. It checks CP37 file size/hash, schema manifest and all three table counts before querying. SQLite is opened as `mode=ro` with `PRAGMA query_only=ON`.
+Runner downloads the exact immutable CP61 source, checks its Git blob, runs `py_compile` and requires all 14 self-test cases to report PASS before opening CP37. It checks CP37 file size/hash, schema manifest and all three table counts before querying. SQLite is opened as `mode=ro` with `PRAGMA query_only=ON`.
 
 ## Exact user command
 
@@ -77,6 +78,29 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/0178c0
 
 The runner writes timestamped report and terminal log under `/tmp/`, then automatically archives report, terminal log and finalization receipt to `archive/reports/probes/` using the already-authenticated GitHub CLI session. It verifies Git blob IDs, byte-for-byte readback, root layout, unchanged `j.txt`, and a non-truncated recursive tree.
 
+
+## Successful corrected execution — 2026-12-22
+
+Run tag: `20261222_062718_78112`.
+
+- Source download verified: source commit `8ee76171dc2a7b2d981d488d2ff41b572e8a8d2f`, blob `d7def513d865ad73597b38ecb448574038169029`.
+- `py_compile=PASS`; `CP61_SELF_TEST_CASES=14`, including one negative case; audit exit 0.
+- CP37 identity and manifest passed: 998,715,392 bytes; SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`; `sdk_type=40,639`, `sdk_field=132,274`, `sdk_property_ref=234,149`.
+- Target index: 59,518 registry-reference rows + 40,639 sdk_type rows; 43,151 unique target addresses.
+- All 11 known slot groups reconciled with exact candidate addresses and existing typed registry references: **22,606 non-null rows** checked; no missing relation, raw-target mismatch, validation-status mismatch, target-class mismatch, population mismatch or missing target names. All 33 null ObjectProperty +0x70 rows were preserved as nulls (ObjectProperty total 18,601; non-null 18,568).
+- For the newly audited SoftClassProperty +0x78: 49 rows, 49 non-null, 0 null; **49 resolved / 0 unresolved**, 25 unique target addresses, all target objects class `Class`; 44 target addresses have registry+sdk_type identity, 5 sdk_type-only identity; 12 unique targets overlap the ClassProperty +0x78 MetaClass target set. Existing typed registry relations for this new slot: 0. No relation was written to CP37.
+- Final status: `CP61_CONSISTENCY_STATUS=PASS`, `CP61_FAILURE_ROWS=0`, `CP61_SOFTCLASS_METACLASS_STATUS=RESOLVED`, `CP61_STATUS=REFERENCE_TARGET_MEMBER_AUDIT_COMPLETE`.
+- Semantic reading: combined with the pinned `UnrealType.h` declaration of `FSoftClassProperty::MetaClass`, all 49 row targets matching UClass objects provide strong row-level corroboration for the +0x78 MetaClass candidate. The target-member audit is complete for the scoped slots. This does **not** close the entire FProperty layout.
+- Full report: `archive/reports/probes/SilverPalace_FProperty_Reference_Target_Semantic_CP61_20261222_062718_78112.txt`, 6,786 bytes, SHA-256 `80db2b2bd644f4d97e0b4fd22178b5d21d7ead5a7a98e740eda458d1c65814a8`, Git blob `8e01b39645c773d2ba8c2080222b67245bd1f62f`, commit `147174ada92a189be800a4f2db9355b12c5ba724`.
+- Terminal log: `archive/reports/probes/SilverPalace_FProperty_Reference_Target_Semantic_CP61_Terminal_20261222_062718_78112.txt`, 2,373 bytes, SHA-256 `bd0a014b4c2934463cc765cafb09d269e73eeb72ae9a72b645416432db557919`, Git blob `79640e7aa227e229fc60b0b17b6dc5fd557094b7`, commit `37b353bf857ef7dc3269ead6d6789fe442c55148`.
+- Finalization receipt: `archive/reports/probes/SilverPalace_FProperty_Reference_Target_Semantic_CP61_Finalization_20261222_062718_78112.txt`, 1,620 bytes, SHA-256 `65f40f099949eb0bca5e381df723514e8aee672dfc390b2959c048615e5ee412`, Git blob `c1c9fda7a73f9c992cfe44a5245dd9dc6d55541f`, commit `9b5793793cae33f7bc8fa20bba350a5150118d9a`.
+- All three artifacts have verified GitHub readbacks. Runner archive status: `SUCCESS`; root exactly `archive/` + `j.txt`; j.txt blob unchanged `14e89f27bdb478bc3e0357b42366823d5b2cc785`; recursive tree `truncated=false`.
+- User's pasted output is preserved separately as a normalized Chat Receipt (not byte-identical to the local terminal log).
+
+### Next FProperty work
+
+CP61 closes only the scoped reference-target/member audit. Keep `FPropertyLayoutValidated=NO` and roadmap item 2 OPEN. Continue with a bounded inventory of the remaining subclass payload and common-header gaps using the existing saved metadata: flag-slot semantics and per-class payload coverage remain separate gates; the common +0x34/+0x40 zero patterns and +0x44 Offset_Internal-like candidate must not be assigned member names from zero/value coincidence alone. Do not start UFunction/item 3, CP38/core/live-process work, or IDA association until the complete Stage 2 gates close.
+
 ## Execution and interpretation limits
 
 - **First execution (tag `20261222_062136_76118`):** source download verification passed; `py_compile` passed; all 13 original self-tests passed; the audit then exited 1 with `NameError: name 'target_unique_sets' is not defined` at the first target-set accumulation. Code review also found `unresolved_soft_samples` lacked initialization and would fail later. This is a script defect, not evidence of bad CP37 data. The audit report is only a 347-byte PRECHECK_FAILED diagnostic; no SoftClass +0x78 target conclusions were produced.
@@ -84,10 +108,10 @@ The runner writes timestamped report and terminal log under `/tmp/`, then automa
 - **Correction:** the new `new_audit_tracking()` factory initializes both `defaultdict(set)` and the unresolved-sample list before row traversal. A regression self-test validates both containers. The corrected runner pins source commit/blob and refuses to proceed unless `CP61_SELF_TEST_CASES=14` is explicitly reported.
 - CP61 reads only the existing CP37 SQLite file. It does not open CP38, `~/sp.multikey.core`, a live process, IDA or game memory.
 - It does not modify flags, databases, source metadata or game state.
-- CP61 will establish the candidate target-slot mapping for the captured CP37 metadata; it will not by itself close the complete subclass payload/layout matrix.
+- CP61 has established the scoped candidate target-slot mapping for the captured CP37 metadata; it does not close the complete subclass payload/layout matrix.
 - `FPropertyLayoutValidated=NO`; roadmap item 2 remains OPEN. UFunction/item 3 and IDA association remain blocked.
 
 
-## Retest state
+## Final status
 
-The corrected command above is ready to run. The expected scope remains CP37 SQLite only, read-only. A successful rerun must still be inspected for all known-slot reconciliations, every SoftClassProperty +0x78 row, target resolution/class distributions, and failures. Even a clean CP61 result does not close the overall FProperty layout gate: `FPropertyLayoutValidated=NO`, roadmap item 2 remains open, and UFunction/item 3 plus IDA association remain blocked.
+CP61 is complete for the scoped reference-target/member audit. The successful run above supersedes the earlier prepared/failed statuses, which remain in the document as execution history. `FPropertyLayoutValidated=NO`; roadmap item 2 remains OPEN; UFunction/item 3 and IDA association remain blocked.
