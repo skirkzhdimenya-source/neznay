@@ -52,6 +52,8 @@ A change is not complete until the root-layout check passes. If an upload or pri
 
 These repository-layout and time-limit rules also apply to the Silver Palace reverse-engineering and map/HUD research. Keep IDA scripts and analysis outputs in their existing `archive/source/` and `archive/reports/` locations. Keep Lua bytecode bundles and other binary evidence in `archive/evidence/`.
 
+The existing `~/sp.multikey.core` is a preserved research input. No probe or capture helper may delete, truncate, replace, or silently recreate it. A historical capture script targeting this path must stop before any destructive operation when the file already exists. A new capture requires a separate explicit decision; it is never an implicit preflight action.
+
 ## 6. User-pasted IDA reports
 
 When the user pastes an IDA/analysis report directly into chat, treat that text as the report input. The assistant must save the supplied report itself, preserving its full contents, under `archive/reports/ida/` (or the more specific existing report subdirectory when appropriate) before continuing the investigation. Use a descriptive filename based on the report heading and a `.txt` extension for a plain-text trace. Do not replace the supplied report with an assistant-written summary, do not require a separate `_Analysis.md` file, and do not ask the user to upload or re-upload the pasted text. Record useful conclusions in the relevant existing research/documentation file when they belong there; create another descriptive document only when it represents a genuinely separate durable artifact. After saving, read back the file and verify the canonical path and repository layout.
@@ -139,3 +141,5 @@ A Terminal probe must not be handed to the user on the strength of compilation a
 Every observed user-run defect becomes a permanent regression case. Reuse archived outputs after classification/aggregation fixes; do not ask for a second expensive extraction when the existing artifact is sufficient. Distinguish probe exit from archive status and expected pre-upload 404s from real upload failures.
 
 The complete mandatory checklist and CP66/CP67 regression cases are in [PROBE_PREDELIVERY_VALIDATION.md](PROBE_PREDELIVERY_VALIDATION.md). A probe is NOT READY until the applicable gates pass; do not use the user's Mac as the first integration test.
+
+For every Silver Palace Core SDK Explorer analyzer/consumer, [DEVELOPMENT_RELIABILITY_PROTOCOL.md](DEVELOPMENT_RELIABILITY_PROTOCOL.md) is also mandatory. Establish the producer contract before implementation. When an existing local SQLite database is an input, first build and run a separate read-only reconnaissance script, archive its schema/data report, and only then write the main consumer. CP37/CP38 SQLite remain local inputs; uploading the database files to GitHub is not required. Synthetic fixtures do not replace this reconnaissance.
