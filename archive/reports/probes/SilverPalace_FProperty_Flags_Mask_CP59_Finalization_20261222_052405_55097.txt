@@ -1,0 +1,12 @@
+SILVER PALACE CP59 FINALIZATION RECEIPT
+CP59_TAG=20261222_052405_55097
+PROBE_EXIT_STATUS=1
+GITHUB_ARCHIVE_STATUS=REPORT_AND_TERMINAL_SUCCESS
+FINALIZATION_RECEIPT_STATUS=SELF_ARCHIVE_IN_PROGRESS
+PREFLIGHT={"j_txt_blob": "14e89f27bdb478bc3e0357b42366823d5b2cc785", "root_entries": ["archive", "j.txt"], "tree_entries": 531, "tree_truncated": false}
+POST_REPORT_AND_LOG={"j_txt_blob": "14e89f27bdb478bc3e0357b42366823d5b2cc785", "root_entries": ["archive", "j.txt"], "tree_entries": 533, "tree_truncated": false}
+ARCHIVED_FILE={"blob": "85de2e3a7d30bfc7416e4ee255f25b9608332e4a", "bytes": 33830, "commit": "fdaed205325a5e6534318b61a6a72ece39d21e12", "path": "archive/reports/probes/SilverPalace_FProperty_Flags_Mask_CP59_20261222_052405_55097.txt", "readback": "VERIFIED", "sha256": "a1c68894dc7e3b6b56de3966c378297dee2fa239bd719fbd4c3521d4da2d5665"}
+ARCHIVED_FILE={"blob": "65b59fd1ce41463197746f9fe334c49593e39ba6", "bytes": 37347, "commit": "8d02aa1f12b5c5ca04dcafccfc124f0e8c09cc5c", "path": "archive/reports/probes/SilverPalace_FProperty_Flags_Mask_CP59_Terminal_20261222_052405_55097.txt", "readback": "VERIFIED", "sha256": "6b45497e96045097d9ddd6b6c94c429dd82056d6e6dbf140ec14d461c090c8af"}
+FPropertyLayoutValidated=NO
+SEMANTIC_PROMOTION=NOT_PERFORMED
+UFUNCTION_STAGE=NOT_STARTED
