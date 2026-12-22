@@ -13,9 +13,9 @@ import traceback
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "24e7df037ec9ca549b85d1dd5403d8b933fb868f"
+SOURCE_COMMIT = "ec938e5d98104559f9119d7476e9b41d0d329c67"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/fproperty_repnotify_mapping_export_cp67.py"
-SOURCE_BLOB = "c987d76cfd64f004fba260ee65a0b9852fcb7922"
+SOURCE_BLOB = "94ee9de2528890ce423dd4a1ca503abc88307631"
 CP66_COMMIT = "362254ae82f7a39643716c94ade5f278e4356fdb"
 CP66_PATH = "archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66.py"
 CP66_BLOB = "2d834bc2a4edab15c6100b0ee99dd611ca6a2839"
@@ -54,13 +54,15 @@ def gh_bytes(args, label, check=True):
     process = subprocess.run(["gh", "api", *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     if process.returncode:
         error = process.stderr.decode("utf-8", "replace").strip()
+        not_found = "HTTP 404" in error or '"status":404' in error
+        if not check and not_found:
+            emit(f"{label}_NOT_FOUND=EXPECTED")
+            return None
         emit(f"{label}_EXIT={process.returncode}")
         if error:
             emit(f"{label}_ERROR={error}")
         if check:
             raise RuntimeError(f"{label} failed")
-        if "HTTP 404" in error or '"status":404' in error:
-            return None
         raise RuntimeError(f"{label} failed for a reason other than not-found")
     return process.stdout
 
@@ -235,7 +237,7 @@ def main():
     emit(f"CP67_SELF_TEST_EXIT={tests.returncode}")
     for line in test_output.rstrip().splitlines():
         emit(line)
-    if tests.returncode or "CP67_SELF_TEST=PASS" not in test_output or "CP67_SELF_TEST_CASES=10" not in test_output:
+    if tests.returncode or "CP67_SELF_TEST=PASS" not in test_output or "CP67_SELF_TEST_CASES=11" not in test_output:
         raise RuntimeError("CP67 self-test failed or the 9-case suite was not reported")
 
     audit = subprocess.run([
