@@ -1,0 +1,8 @@
+SILVER PALACE CP59 FAILURE FINALIZATION RECEIPT
+CP59_TAG=20261222_051251_51018
+PROBE_EXIT_STATUS=1
+REASON=RuntimeError: CP59 self-test failed
+GITHUB_ARCHIVE_STATUS=SUCCESS_WITH_PROBE_OR_PRECHECK_FAILURE
+FINAL_STATE={"j_txt_blob": "14e89f27bdb478bc3e0357b42366823d5b2cc785", "root_entries": ["archive", "j.txt"], "tree_entries": 530, "tree_truncated": false}
+ARCHIVED_FILE={"blob": "9abb3bf8cee9334f2b9f95c26c7e91b55f1acb1c", "bytes": 275, "commit": "c03e6ff96baa7ccd1cbdd377e4bea1a043c85a52", "path": "archive/reports/probes/SilverPalace_FProperty_Flags_Mask_CP59_20261222_051251_51018.txt", "readback": "VERIFIED", "sha256": "03835eb31949bfbc3dc565724d622a06e4e29558d0bf72f8d418643a8dba9e36"}
+ARCHIVED_FILE={"blob": "0b13c472d955feae893eeeba3ae4f52e6551137c", "bytes": 5002, "commit": "51df87e47257ae39d5e677473401a9a0dc53de28", "path": "archive/reports/probes/SilverPalace_FProperty_Flags_Mask_CP59_Terminal_20261222_051251_51018.txt", "readback": "VERIFIED", "sha256": "bba8083002b23f8d097c58e1f784fcf294839feb004ec0545dcf0d011921ae95"}
