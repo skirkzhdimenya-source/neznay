@@ -7764,3 +7764,59 @@ The same upstream header makes some fields conditional on `WITH_EDITORONLY_DATA`
 ### Next bounded investigation
 
 Continue from existing reports only. Prioritize a class-by-class inventory that distinguishes (1) source-declared subclass members already covered by exact CP53/CP51/CP52 references, (2) conditional members whose compile-time feature is unknown, and (3) qwords outside any established class member range. Do not schedule a new broad core/SQLite scan until a specific unresolved relation needs row-level evidence.
+
+
+## CP69 exact FField allocation-boundary route — 2026-12-22
+
+### Finding
+
+A more direct target-size mechanism was identified in the pinned public Unreal source:
+
+- Upstream repository: `UnrealEngine/UnrealEngine`
+- Commit: `57158df66100894d30bfab1ef1050c8ca62b4707`
+- `Engine/Source/Runtime/CoreUObject/Public/UObject/Field.h`
+- Blob: `7f3d26ab5d1754c76dca54f70bfc8a9ced23288c`
+
+The base `FField` virtual `GetFieldSize() const` returns `sizeof(FField)` (around line 633). The `DECLARE_FIELD_API(TClass, ...)` macro declares the override to return `sizeof(TClass)` (around line 347). The same macro's allocation uses `FMemory::Malloc(InSize)`; `IMPLEMENT_FIELD(TClass)` constructs the concrete class with `new TClass(InOwner, InName)`.
+
+This means a target build retaining this engine mechanism can expose the exact concrete FField allocation size through its vtable. This is preferable to inferring the allocation end from the last raw qword or from an unrelated owner PropertiesSize.
+
+**Not yet confirmed in the Silver Palace binary.** The source is a public newer Unreal source snapshot, not the exact game's source. Target vtable slot and returned constant remain hypotheses until checked against the existing IDA database.
+
+### Why the vtable data is already available
+
+CP32's canonical SDK export retains the original FField `raw_field_header_hex` in `sdk_field.source_metadata_json`; CP37 preserves that metadata JSON. CP38 nested FField metadata explicitly contains `vtable`, `field_class_descriptor`, and `raw_field_header_hex`. Thus both canonical and nested vtable pointers can be recovered from existing CP37/CP38 databases without reopening the core dump.
+
+Existing local input pins:
+- CP37: `~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite`; 998,715,392 bytes; SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`.
+- CP38: `~/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite`; 53,800,960 bytes; SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`.
+
+The vtable is the first uint64 at FField header +0x00; ClassPrivate is +0x08; Owner +0x10; Next +0x18; FName +0x20. CP38's explicit `vtable` must match the raw-header qword. Any discrepancy is a hard failure.
+
+### Target vtable method slot is conditional
+
+In the public header, `GetFieldClassPrivate()` is a virtual method before `GetFieldSize()` only under `UE_WITH_CONSTINIT_UOBJECT`. Therefore the likely target slot for `GetFieldSize()` is:
+- slot 0 when that compile feature is absent;
+- slot 1 when present.
+
+Do not assume which configuration Silver Palace used. The future IDA probe must inspect both slots and identify the size method by its body/decompiled return value, while independently recognizing the class-descriptor-returning method when present. It must not infer the role from slot number alone.
+
+Existing static IDA/core identity pins: image base `0x100000000`; runtime slide `0x4D0000`; static EA = runtime VA - slide; executable 223,521,760 bytes; SHA-256 `978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b`; UUID `149022EB5FDB350F8818F8AB7AE9DAA0`.
+
+### Acceptance conditions for the future bounded probe
+
+- Extract one representative sample and every distinct vtable per class from CP37+CP38, with exact class/descriptor/header checks.
+- Map each slot 0/1 target through the established slide and require a loaded executable IDA segment/function.
+- Prove the candidate function returns a constant SIZE_T for the concrete class. It must be consistent across all vtables of that class; same function address across equal-size classes is permitted.
+- Independently disambiguate `GetFieldClassPrivate` from `GetFieldSize` by descriptor-pointer evidence where present.
+- Cover every field class represented by canonical+nested populations; unresolved or mixed slot behavior blocks promotion.
+- Compare each returned size against all independently validated member ends. Explicitly check MapProperty through +0x98 and SetProperty's complete sparse-layout tail.
+- Report all classes and vtables, not only a histogram; no IDB changes or semantic renames.
+
+This future probe is IDA-static plus read-only CP37/CP38 SQLite. It requires no core reads, no new capture, no live process, no game writes.
+
+### Pre-delivery state
+
+A research note was added at `archive/docs/SILVER_PALACE_SDK_FPROPERTY_GETFIELDSIZE_VTABLE_BOUNDARY_CP69.md`. This is preparation only: no source/runner probe has been built or executed, no target vtable slot has been identified, and no `sizeof` value has been recovered from Silver Palace. There is no user command.
+
+Before handoff, apply all applicable gates in `PROBE_PREDELIVERY_VALIDATION.md`: unit/regression, actual entrypoint, exact SQLite fixtures, IDA API shim, fake-`gh` archive simulation, pinned source/dependency/runner hashes, and repo invariants. Since these checks are not yet run, retain `FPropertyLayoutValidated=NO`, Stage 2 OPEN, and keep Stage 3/UFunction blocked.
