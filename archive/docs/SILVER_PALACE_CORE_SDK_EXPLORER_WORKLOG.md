@@ -6687,3 +6687,39 @@ Runner archived and byte-readback verified:
 Earlier assistant wording that the ReferenceParm implication was an over-strict/unsupported rule was incorrect. The pinned header itself specifies the companion flags, so preserve the contract. The exact anomaly population and owner context must be extracted with a focused CP37/CP38-only diagnostic before changing any mask or gate. CP59's current `PARAMETER_FLAG_IMPLICATION_FAILURES=100` reporting cap must not be reused as a total.
 
 Stage 2 remains OPEN; `FPropertyLayoutValidated=NO`; UFunction/item 3 and IDA association remain blocked. Next bounded diagnostic: exact ReferenceParm flag-combination counts and Owner/parent classification using existing CP37/CP38 SQLite only.
+
+
+## CP60 prepared — exact CPF_ReferenceParm owner and nested-parent context diagnostic (2026-12-22)
+
+### Goal
+
+CP59 completed the full +0x38 EPropertyFlags mask audit and matched its complete bit-frequency vector to CP58, but reported at least 100 rows that violated the pinned CPF_ReferenceParm companion-flag comment. The earlier CP59 sample cap meant the exact anomaly count and owner distribution were not known. CP60 is a diagnostic over the existing CP37/CP38 SQLite databases only; it does not change or suppress the CP59 contract.
+
+### Implementation
+
+- Source: `archive/source/tools/core_sdk_explorer/fproperty_referenceparm_owner_context_cp60.py`; commit `82cc29797b02f2d33d9925bfe2d9b691e17670a0`; blob `f6a0e4c6e9bd0a5d8704a18a21a51da75d09c87a`.
+- Runner: `archive/source/tools/core_sdk_explorer/fproperty_referenceparm_owner_context_cp60_runner.py`; final commit `f3bb874400a84d1a6af74b0329c842ac2bad263b`; blob `586b51b71a2f6219ea326852bf53aa16229adcba`.
+- Guide: `archive/docs/SILVER_PALACE_SDK_FPROPERTY_REFERENCEPARM_CONTEXT_CP60.md`.
+- CP60 pins the exact CP37/CP38 sizes and SHA-256 values already established in CP47/CP56/CP58, the CP59 helper source commit/blob, and the same pinned upstream `ObjectMacros.h` commit/blob used by CP59.
+- All 132,274 canonical CP37 fields resolve `owner_type_ref` into `sdk_type`, including owner name, object class and source category.
+- All 10,784 CP38 nested fields resolve their owner-parent FField through the canonical CP37 address map. Their CP38 parent/slot relation is checked against the exact nested Owner pointer. CP37 and CP38 are separate SQLite databases; they are opened separately and linked in Python via the validated CP37 canonical map, not with an invalid cross-database SQL JOIN.
+- CP60 reports exact Parm/OutParm/ReturnParm combinations, canonical/nested and FieldClass distributions, all owner-context groups, and every contract-anomaly row without the earlier 100-row sample cap.
+- Contract anomalies are diagnostic findings, not CP60 processing failures. CP60 exits 0 only when the exact CPF_ReferenceParm population reconciles to CP59's 4,828 rows and all CP37/CP38 Owner/parent/slot contexts resolve. The report still states explicitly whether contract anomalies remain.
+
+### Pre-run checks
+
+- Local CP60 source py_compile: PASS; exact local Git blob matches the committed GitHub source.
+- Local CP60 runner py_compile and module initialization: PASS; exact local Git blob matches the committed GitHub runner.
+- CP60 self-tests: 22/22 PASS, including four negative cases using separate synthetic CP37/CP38 connections.
+- The actual CP37/CP38 audit has NOT been run yet. No exact ReferenceParm anomaly count or owner distribution is claimed.
+- Runner verifies both Python source blobs and the pinned ObjectMacros header, compiles both Python files, runs all self-tests, and automatically archives the report, terminal transcript and finalization receipt with Git blob/byte readback. It also checks root layout, unchanged `j.txt`, and `truncated=false` on the recursive tree.
+
+### Inputs and scope
+
+CP37: `~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite`, 998,715,392 bytes, SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`.
+
+CP38: `~/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite`, 53,800,960 bytes, SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`.
+
+The exact user command is in the CP60 guide. Scope is read-only CP37/CP38 SQLite only; no core reads, new capture, live process, IDA, game writes or database mutation.
+
+`FPropertyLayoutValidated=NO` remains; item 2 is OPEN. Do not start UFunction/item 3 or IDA association until all FField/FProperty layout gates close.
