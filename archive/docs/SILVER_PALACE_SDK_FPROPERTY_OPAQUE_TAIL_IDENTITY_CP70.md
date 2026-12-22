@@ -1,70 +1,43 @@
 # Silver Palace FProperty opaque-tail identity reconciliation — CP70
 
 Date: 2026-12-22  
-Status: **IDENTITY AUDIT BLOCKED; FIRST CP37/CP38 READ-ONLY CONTRACT SCOUT PREPARED; LOCAL SCOUT RUN PENDING**  
+Status: **CP37/CP38 CONTRACT RECONNAISSANCE COMPLETE; PRODUCER-CONTRACT-HARDENED CP70 ANALYZER AND PINNED RUNNER COMMITTED; FINAL IDENTITY AUDIT PENDING LOCAL SELF-TEST/RUN**  
 Roadmap: Stage 2 — FField/FProperty. Stage 2 remains OPEN; Stage 3/UFunction remains BLOCKED.
 
-## 1. Objective and scope
+## 1. Scope and safety
 
-CP70's eventual objective is to classify the 18 remaining CP68 opaque nonzero qword slots by matching their exact raw values against identities already present in CP37/CP38. Address equality alone must never be treated as proof of a semantic member name, property type, pointer role or function pointer.
+CP70's eventual objective is to classify the 18 remaining CP68 opaque nonzero qword slots by matching their exact raw values against identities already present in CP37/CP38. Address equality alone is never proof of a semantic member name, property type, pointer role or function pointer.
 
-The 18 residual class/slot pairs are:
+The 18 residual class/slot pairs are BoolProperty (+0x78/+0x80), ByteProperty (+0x78/+0x80), EnumProperty (+0x80/+0x88), FloatProperty (+0x70/+0x78), IntProperty (+0x70/+0x78), NameProperty (+0x70/+0x78), ObjectProperty (+0x78/+0x80), StructProperty (+0x78/+0x80), TextProperty (+0x70/+0x78).
 
-- BoolProperty: +0x78, +0x80
-- ByteProperty: +0x78, +0x80
-- EnumProperty: +0x80, +0x88
-- FloatProperty: +0x70, +0x78
-- IntProperty: +0x70, +0x78
-- NameProperty: +0x70, +0x78
-- ObjectProperty: +0x78, +0x80
-- StructProperty: +0x78, +0x80
-- TextProperty: +0x70, +0x78
+No new core dump, core scan, live process, game-memory write, IDA session, SQLite write, database rebuild or new extraction is allowed. CP37 and CP38 remain local read-only inputs.
 
-No new core dump, core scan, live process, game-memory write, IDA session, SQLite write, database rebuild or new extraction is allowed for this task.
+## 2. Completed first step: actual CP37/CP38 reconnaissance
 
-## 2. Why the prior CP70 audit attempts failed
+Scout tag: `20261222_155138_91351`  
+Result: `PROBE_EXIT_STATUS=0`, `GITHUB_ARCHIVE_STATUS=SUCCESS`.
 
-The first production attempt, tag `20261222_120434_2427`, reached the real audit but its subprocess was killed by a 30-second timeout. The runner incorrectly left `PROBE_EXIT_STATUS=NOT_RUN`. It produced no audit findings.
+Before the real scan, the local runner passed GitHub auth and repository-invariant checks, 13 fake-GitHub archive cases, source blob verification, `py_compile`, and all 9 scout self-tests including producer-shaped SQLite fixtures and full CLI integration. Both real databases were opened using SQLite `mode=ro` and `PRAGMA query_only=ON`; initial and final hashes match.
 
-The second production attempt, tag `20261222_130211_24993`, used the corrected 900-second timeout and reached the real SQLite audit. It failed because CP70 assumed CP38's nested UObject metadata used keys `address` and `object_class`. CP38 actually stores the CP18 `object_meta()` result, whose keys are `va`, `name`, `class_type`, `class_name`, `outer_name` and `index`. The resulting “UObject address is NULL” was a consumer/producer contract mismatch, not a NULL raw pointer and not a data finding.
-
-That source/consumer mismatch was fixed in the old CP70 analyzer, but it has not been re-run and must not be re-run until the actual CP37/CP38 contract has been independently inspected.
-
-## 3. Mandatory next step: read-only contract reconnaissance
-
-The only next action is a separate reconnaissance script. It does not classify opaque-tail identities or modify the main CP70 analyzer. It discovers the actual input contract from the two existing local databases:
-
-- SQLite `sqlite_master`, tables, columns and indexes.
-- Manifest rows and expected schema/count values.
-- Database file identity, size, SHA-256, SQLite version, journal mode and `quick_check`.
-- Actual CP37 `sdk_field.source_metadata_json` key sets, value types, descriptors, header data, candidate pointer values and target-entry relationships.
-- Actual CP37 `sdk_type` and `sdk_property_ref` identity/status combinations.
-- Actual CP38 `sdk_nested_ffield.source_metadata_json` key sets, extension states, `pointer_slots_raw` item shapes, slot coverage, duplicate offsets, nested UObject key sets and raw-address/`uobject.va` consistency.
-- Every CP38 nested relation cross-checked against the referenced CP37 parent and the raw pointer in the parent's metadata.
-- Database file hashes repeated after the scan; both must match the initial hashes.
-
-Known local inputs from the existing runs:
+### Existing database identities
 
 | Input | Size | SHA-256 |
 |---|---:|---|
 | CP37 Property Navigator | 998,715,392 bytes | `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0` |
 | CP38 Nested FFields | 53,800,960 bytes | `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd` |
 
-Expected table counts from the prior successful producers:
+### CP37 confirmed facts
 
-| Database | Table | Rows |
-|---|---|---:|
-| CP37 | sdk_type | 40,639 |
-| CP37 | sdk_field | 132,274 |
-| CP37 | sdk_property_ref | 234,149 |
-| CP38 | sdk_nested_ffield | 10,784 |
-| CP38 | sdk_nested_ffield_relation | 10,784 |
+- Schema, manifest, expected row counts and source hashes match. `quick_check=ok`.
+- `sdk_type=40,639`, `sdk_field=132,274`, `sdk_property_ref=234,149`.
+- Every one of the 132,274 `sdk_field.source_metadata_json` rows has the same 16-key producer schema; no malformed JSON rows or SQL-column/JSON identity mismatches.
+- Every raw FField header is exactly 96 hex characters (0x30 bytes). Its qword at +0x08 matches `field_class_descriptor` on all 132,274 rows.
+- Every canonical FField address is valid uint64; every canonical Owner resolves to an `sdk_type`.
+- All 59,518 registry-type references have `UOBJECT_REGISTRY_TARGET_VERIFIED` and `UOBJECT_REGISTRY_MATCH`; no conflicting target identity was found at one address.
+- `sdk_type` versus registry reference address identity: 6,049 exact identity matches, 2,512 registry-reference-only identities and 34,590 sdk_type-only identities. Coverage differs by producer design; it is not a reason to force the two sets to have equal row counts.
+- All 18 canonical opaque class/slot populations match the previous CP53 row and unique-value counts exactly. Each nonzero pointer value has no corresponding `candidate_pointer_targets` entry for that slot.
 
-Expected CP38 nested relation counts already established by the previous producer output: ArrayProperty +0x78 = 7,033; MapProperty +0x70 = 1,690; MapProperty +0x78 = 1,690; SetProperty +0x70 = 336; OptionalProperty +0x70 = 35.
-
-The prior CP53 opaque population expectations are retained for comparison, not as assumptions about the new scout result:
-
-| Class / slot | Rows | Unique values |
+| Canonical class / slot | Nonzero rows | Unique values |
 |---|---:|---:|
 | BoolProperty +0x78 / +0x80 | 118 / 117 | 118 / 117 |
 | ByteProperty +0x78 / +0x80 | 71 / 49 | 71 / 49 |
@@ -75,44 +48,102 @@ The prior CP53 opaque population expectations are retained for comparison, not a
 | ObjectProperty +0x78 / +0x80 | 5 / 3 | 5 / 3 |
 | StructProperty +0x78 / +0x80 | 134 / 125 | 134 / 125 |
 | TextProperty +0x70 / +0x78 | 17 / 16 | 17 / 16 |
+| **Total** | **924** | **924** |
 
-## 4. Immutable reconnaissance files
+### CP38 confirmed facts
 
-Source:
-- Path: `archive/source/tools/core_sdk_explorer/ffield_opaque_tail_sqlite_contract_recon_cp70.py`
-- Commit: `4a0925a99094cfa3e1ffdfe11a13583b887634a2`
-- Git blob: `63bf9078e9b8c18d12b90008fe03827bebfc8802`
+- Schema, manifest, expected counts and source hashes match. `quick_check=ok`.
+- `sdk_nested_ffield=10,784`, `sdk_nested_ffield_relation=10,784`.
+- Every nested row has the same 34-key `source_metadata_json` schema; there are no malformed rows or SQL-column/JSON identity mismatches.
+- All 10,784 nested addresses are valid; all 10,784 parents resolve to canonical CP37 fields; every Owner tag is zero.
+- Every CP38 raw header is 96 hex characters; descriptor at +0x08 matches `field_class_descriptor`. Name and descriptor status are producer-validated.
+- All extensions have status `OK`; every nested row has all nine qword offsets +0x48 through +0x88, with no duplicate offsets.
+- The 18 residual offsets are present and NULL in the CP38 nested population. This is a different population from CP37's canonical FFields; these NULLs do not contradict the 924 CP37 opaque nonzero candidates.
 
-Runner:
-- Path: `archive/source/tools/core_sdk_explorer/ffield_opaque_tail_sqlite_contract_recon_cp70_runner.py`
-- Commit: `ff74622ab894307d56680c4acf764ac17897b997`
-- Git blob: `67499bb60f6fc30df27a8a746d87be98bcf1bd9b`
-- Pins the source commit/blob above.
-- Reconnaissance subprocess limit: 900 seconds.
+| Nested class / slot | CP38 rows | Slot state |
+|---|---:|---|
+| BoolProperty +0x78 / +0x80 | 96 / 96 | NULL |
+| ByteProperty +0x78 / +0x80 | 139 / 139 | NULL |
+| EnumProperty +0x80 / +0x88 | 405 / 405 | NULL |
+| FloatProperty +0x70 / +0x78 | 407 / 407 | NULL |
+| IntProperty +0x70 / +0x78 | 1,494 / 1,494 | NULL |
+| NameProperty +0x70 / +0x78 | 677 / 677 | NULL |
+| ObjectProperty +0x78 / +0x80 | 1,710 / 1,710 | NULL |
+| StructProperty +0x78 / +0x80 | 4,667 / 4,667 | NULL |
+| TextProperty +0x70 / +0x78 | 9 / 9 | NULL |
 
-Before opening the real databases, the runner will perform GitHub authentication/repository checks, 13 fake-GitHub archive cases, `py_compile`, and the source's 9-case test suite. The source suite includes producer-shaped temporary CP37/CP38 databases and a full CLI integration invocation; it verifies the two fixture database files remain unchanged. The real inputs are opened using SQLite `mode=ro` and `PRAGMA query_only=ON`.
+- Elsewhere in CP38's nested qword slots, 7,196 nonzero UObject metadata records were observed. Every raw pointer equals its `uobject.va`; every record has exactly the six CP18 producer keys `va`, `name`, `class_type`, `class_name`, `outer_name`, `index`, with valid value types.
+- All 10,784 nested relations independently satisfy: canonical parent, materialized child, verified relation status, parent identity match, child identity match, child Owner match and parent raw-pointer match. The child set equals the materialized nested-field set.
 
-**Validation boundary:** I verified the exact source and runner Git blobs and the runner's source pin by GitHub readback. I did not execute Python or the embedded 9/13 test suites in the assistant environment because its execution container could not resolve `raw.githubusercontent.com`. The runner runs those checks before any real-database scan and must stop/record failure if one fails. Therefore this is not described as an assistant-executed or preflight-passed probe.
+Expected relation populations all match: ArrayProperty +0x78 = 7,033; MapProperty +0x70 = 1,690; MapProperty +0x78 = 1,690; SetProperty +0x70 = 336; OptionalProperty +0x70 = 35.
 
-## 5. One local command
+**Separate naming-quality exception:** MapProperty +0x78 has 1,683 `name_rule_match=0` and 7 matches; MapProperty +0x70 has 1,683 matches and 7 non-matches. Those rows still pass the independent parent/child address, Owner and raw-pointer checks. Keep this as a name-rule observation; do not convert it into a failed relationship or infer that the relation target is wrong.
 
-Run this one block in macOS Terminal. It downloads the immutable runner, verifies the exact Git blob locally, then runs the preflight and the read-only scout. The default CP37/CP38 paths are the existing files listed above.
+### Scout archive
+
+All three artifacts are in GitHub and passed blob/byte readback:
+
+- Report: `archive/reports/probes/SilverPalace_FProperty_Contract_Recon_CP70_20261222_155138_91351.txt`
+  - Blob: `87e79b4666e829d8d6fc2532b37f8ab1e8d51aa3`
+  - 2,442,813 bytes
+- Full terminal: `archive/reports/probes/SilverPalace_FProperty_Contract_Recon_CP70_Terminal_20261222_155138_91351.txt`
+  - Blob: `dcc779114047a0b48d6b70fb3234e7a327d65b14`
+  - 2,450,520 bytes
+- Finalization receipt: `archive/reports/probes/SilverPalace_FProperty_Contract_Recon_CP70_Finalization_20261222_155138_91351.txt`
+  - Blob: `81e7ca2eb3d119226018d2568a7a35c8fcf1f27c`
+  - 1,156 bytes
+
+Post-run read-only integrity: CP37 and CP38 sizes and SHA-256 values match their pre-scan values. Repository invariants passed: root exactly `archive/` and `j.txt`; `j.txt` blob unchanged (`14e89f27bdb478bc3e0357b42366823d5b2cc785`); recursive tree not truncated.
+
+## 3. Hardened CP70 identity analyzer
+
+The earlier two failed CP70 attempts are retained as history; neither produced identity findings:
+- `20261222_120434_2427`: prior 30-second audit timeout.
+- `20261222_130211_24993`: old consumer expected CP38 UObject keys `address`/`object_class` rather than CP18's `va`/`name`/`class_type`/other fields.
+
+The actual producer contract is now applied to the identity analyzer:
+
+- Boolean `False` is rejected as an address before NULL checks.
+- Raw FField headers must have the observed 96-hex-character/0x30-byte shape.
+- CP38 nested metadata address must agree with the SQL address; decoded field-name and FFieldClass status must be `OK`.
+- Complete CP38 extensions must contain all nine qword slots; duplicate or unexpected offsets are rejected. Partial slots remain representable only when the producer says the extension is not `OK`.
+- Each raw pointer/status combination is checked. A nested UObject is accepted only with the exact six CP18 keys, correct types and `raw address == uobject.va`.
+- Registry `target_kind` and export status are checked against the CP37 producer mapping.
+- The report also records CP38/canonical address overlap and per-slot nested identity states without promoting ambiguous identity to semantics.
+- Four negative fixtures were added for bad UObject shape, pointer status mismatch, missing slot on an `OK` extension and duplicate slot.
+
+Immutable analyzer source:
+- Path: `archive/source/tools/core_sdk_explorer/ffield_opaque_tail_identity_reconciliation_cp70.py`
+- Commit: `2f28020bdea14cc54b78d0eccc3a4fce378171aa`
+- Git blob: `bcbe960e2f48844946e59d22a83c3533cd0b7148`
+
+Immutable runner pinned to that exact source commit/blob:
+- Path: `archive/source/tools/core_sdk_explorer/ffield_opaque_tail_identity_reconciliation_cp70_runner.py`
+- Commit: `868494c27db4574a0329c9fd0b56210013ceae97`
+- Git blob: `0587886278bc7c1194241fe433cdf846326879ed`
+- Actual SQLite audit timeout: 900 seconds; short helper/network subprocesses retain 30 seconds.
+
+**Test boundary:** GitHub exact blob and runner pin readback are verified. The newly hardened identity analyzer's Python tests have not yet been executed by the assistant or on the user's Mac. The next local runner invocation performs source download/blob verification, `py_compile`, the full CP70 self-test suite (now 30 cases, including 12 negative and 4 ambiguity cases), and 13 fake-GitHub archive tests before it reads the real CP37/CP38 databases. If any preflight fails, stop; do not treat it as an identity audit.
+
+## 4. One next command
+
+Run once in macOS Terminal, against the same existing local CP37/CP38 databases:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/ff74622ab894307d56680c4acf764ac17897b997/archive/source/tools/core_sdk_explorer/ffield_opaque_tail_sqlite_contract_recon_cp70_runner.py -o /tmp/sp_cp70_recon_runner.py &&
-test "$(git hash-object /tmp/sp_cp70_recon_runner.py)" = "67499bb60f6fc30df27a8a746d87be98bcf1bd9b" &&
-python3 /tmp/sp_cp70_recon_runner.py
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/868494c27db4574a0329c9fd0b56210013ceae97/archive/source/tools/core_sdk_explorer/ffield_opaque_tail_identity_reconciliation_cp70_runner.py -o /tmp/sp_cp70_runner.py &&
+test "$(git hash-object /tmp/sp_cp70_runner.py)" = "0587886278bc7c1194241fe433cdf846326879ed" &&
+python3 /tmp/sp_cp70_runner.py
 ```
 
-The runner writes a uniquely tagged report, terminal log and finalization receipt in `/tmp`, then archives all three under `archive/reports/probes/` with Git blob and byte-for-byte readback checks. It reports `PROBE_EXIT_STATUS` separately from `GITHUB_ARCHIVE_STATUS`; a successful archive does not turn a failed scout into a successful scout.
+The runner pins analyzer commit/blob above. It must archive the full report, terminal log and finalization receipt and verify each by readback. Probe result and GitHub archive result remain separate.
 
-## 6. What happens after the scout
+## 5. Roadmap state
 
-Do not run the old `ffield_opaque_tail_identity_reconciliation_cp70_runner.py` yet. First review the scout's real producer schema, metadata key/type distributions, NULL/status combinations, parent/child consistency and raw-pointer/UObject identity comparisons. Record confirmed input shapes and exceptions. Then update the identity consumer and derive its fixtures from those observed producer shapes. Only after that may CP70's identity audit run once against the same existing databases.
-
-Current roadmap flags remain:
+No CP70 identity audit result is claimed yet. After that one run, review the identity report; address identity alone does not determine a semantic member name or pointer role.
 
 - `FPropertyLayoutValidated=NO`
 - Stage 2: OPEN
 - Stage 3/UFunction: BLOCKED
 - CP69/GetFieldSize: DEFERRED
+
+No new core extraction, dump, rebuild or IDA analysis.
