@@ -6361,3 +6361,46 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/d16c07
 ### Stage-2 gate remains open
 
 Even if CP57 validates all three target descriptors, `PropertyClass` stays a supported candidate interpretation only; CP57 does not promote the member name into the SDK. Generic `+0x34/+0x40` remain zero-valued but semantically unnamed; `+0x38` remains a raw flags candidate; `+0x44` remains an Offset_Internal candidate. `FPropertyLayoutValidated=NO`; item 2 remains OPEN; do not start UFunction/item 3 or IDA association.
+
+
+## CP57 first user run failed before core reads; corrected source prepared (2026-12-22)
+
+### User run CP57 tag 20261222_040530_25891
+
+- Runner downloaded the intended CP57 source and all five pinned dependencies. All Git blob checks passed.
+- `py_compile=PASS` for six files.
+- CP57 source self-test passed 8/8.
+- CP57 audit exited 1 before calling `cp15.initialize_core()`:
+  - `RuntimeError: Expected exactly one candidate pointer at +0x70; got 0`.
+  - Failure occurred in `load_source_rows()` while attempting to extract a `candidate_pointer_targets` item from CP37 metadata.
+- This is an assistant probe-assumption bug, not evidence of CP37 corruption or core-memory failure. CP37 typed relation construction deliberately recognizes only the defined link, nested-property and registry-pointer roles. CP53 had already recorded FieldPathProperty +0x70 as a nonzero raw qword candidate without a typed relation. Therefore a saved CP37 candidate pointer is not present and must not be required.
+- The failed run stopped before core mapping/read: `CORE_ACCESS=READ_ONLY_OR_NOT_STARTED`; there were zero CP57 direct core reads and no target descriptor results.
+- Runner archive succeeded and all three generated artefacts were read back:
+  - Diagnostic report: [CP57 first-run report](../reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_20261222_040530_25891.txt), blob `78fff2ffd447ed62aef719e7753d5abca458aca8`, 340 bytes, SHA-256 `45039276b8606fa5ca3683bc913dfd7293db56bff73d728fe06f7fcab69d52e3`.
+  - Terminal log: [CP57 first-run terminal log](../reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_Terminal_20261222_040530_25891.txt), blob `553d0326ca897263dcfe62ec9eb2e1175b04c0dd`, 8,431 bytes, SHA-256 `37e418748a8a273bf868e18df84a8eece3adde16e249e4c2a21e0effbb65c495`.
+  - Finalization receipt: [CP57 first-run receipt](../reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_Finalization_20261222_040530_25891.txt), blob `d5623f62fe5ac602d432f5a03654a8997e51e971`, 1,291 bytes, SHA-256 `6d89da146b83934d531c2ace366a34c4a4ccebc9ccdef646a90b078701374c89`.
+  - User-pasted terminal transcript, separately preserved as a normalized transcription (not byte-identical local log): [CP57 Chat Receipt](../reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_Chat_Receipt_20261222_040530_25891.txt), blob `009124f940bce0cd5a16121022881d9ae821a8db`, 9,696 chars. Local temp paths/account identifiers normalized; credentials remain redacted.
+- Automatic GitHub archival status was SUCCESS. Root layout remained `archive/` + `j.txt`; j.txt blob unchanged; recursive tree not truncated.
+
+### Corrected CP57 source and runner
+
+- Removed the requirement for a saved `candidate_pointer_targets` item at +0x70. CP37 is used only for the 12 known source addresses, source field names/classes and Owner references.
+- The corrected audit reads one qword directly from the existing core at each exact known `source+0x70` address, then derives the distinct target set from those 12 observed values. It still refuses to scan the address space or follow target tail pointers.
+- Added explicit source metadata validation tests; self-test count is now 10.
+- All discovered target descriptors must decode by the existing CP14/CP15 FName method to one of the known 30 FFieldClass names, and must not collide with CP37 canonical FFields, exported types or UObject registry entries.
+- Source: `archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57.py`
+  - Corrected commit: `4eefa61fdac92c3016ed3ffe86838a49c0685f8d`
+  - Blob: `94ac1082a6ea0236f5ee60d9b29362a1732e8d95`.
+- Runner: `archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57_runner.py`
+  - Corrected commit: `bd74b89f12eb70c68cfb4dfb68ca78742cdf5244`
+  - Blob: `a7400cab354fb16bc0720ceeba2cd8a085baafbb`.
+- Guide: `archive/docs/SILVER_PALACE_SDK_FIELDPATHPROPERTY_TARGET_CP57.md`; corrected blob `111005018e2170550a1b00e073ea2c8b9e3dcbfc`.
+- Work state: `CORRECTED_PREPARED_NOT_RUN`. The corrected source and 10 tests have not been executed on the user's Mac. Do not claim a corrected compile/self-test/audit result.
+
+### Corrected immutable run command
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/bd74b89f12eb70c68cfb4dfb68ca78742cdf5244/archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57_runner.py -o /tmp/sp_cp57_runner.py && python3 /tmp/sp_cp57_runner.py
+```
+
+Even a successful CP57 is only one subclass payload closure. `FPropertyLayoutValidated=NO`; item 2 remains OPEN; do not start UFunction/item 3 or IDA association.
