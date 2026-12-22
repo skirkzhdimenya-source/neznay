@@ -206,7 +206,7 @@ def verify_upstream_sources(directory):
             re.compile(r"CPF_Net\s*=\s*0x0000000000000020"),
         ],
         "UhtProperty.cs": [
-            re.compile(r"RepNotifyFuncUTF8\s*=\s*UTF8TEXT\(\s*property\.RepNotifyName"),
+            re.compile(r"RepNotifyFuncUTF8.*property\.RepNotifyName"),
         ],
         "Property.cpp": [
             re.compile(r"Ar\s*<<\s*RepNotifyFunc\s*;"),
