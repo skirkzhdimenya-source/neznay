@@ -1,0 +1,74 @@
+CP59_TAG=20261222_051251_51018
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=READ_ONLY_CP37_CP38_SQLITE_NO_CORE_READS
+NO_NEW_CORE_CAPTURE=YES
+LIVE_PROCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITE=NO
+GITHUB_AUTH_COMMAND=gh auth status
+GITHUB_AUTH_EXIT=0
+github.com
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+PREFLIGHT_ROOT_ENTRIES=['archive', 'j.txt']
+PREFLIGHT_J_TXT_BLOB=14e89f27bdb478bc3e0357b42366823d5b2cc785
+PREFLIGHT_TREE_ENTRIES=528
+PREFLIGHT_TREE_TRUNCATED=false
+PREFLIGHT_REPOSITORY_INVARIANTS=PASS
+DOWNLOAD_CP59_SOURCE_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/54d7923d56a784c9a05dd02b7e38173506d27006/archive/source/tools/core_sdk_explorer/fproperty_flags_mask_reconciliation_cp59.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp59_20261222_051251_51018_0_3ifqbm/source/fproperty_flags_mask_reconciliation_cp59.py
+DOWNLOAD_CP59_SOURCE_EXIT=0
+CP59_SOURCE_COMMIT=54d7923d56a784c9a05dd02b7e38173506d27006
+CP59_SOURCE_GIT_BLOB=78e5cb6ad6b371c4c8eb6a3a3af49efdc8fbddb1
+CP59_SOURCE_DOWNLOAD=VERIFIED
+DOWNLOAD_EPROPERTYFLAGS_HEADER_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/UnrealEngine/UnrealEngine/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/CoreUObject/Public/UObject/ObjectMacros.h --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp59_20261222_051251_51018_0_3ifqbm/source/ObjectMacros.h
+DOWNLOAD_EPROPERTYFLAGS_HEADER_EXIT=0
+EPROPERTYFLAGS_HEADER_COMMIT=57158df66100894d30bfab1ef1050c8ca62b4707
+EPROPERTYFLAGS_HEADER_PATH=Engine/Source/Runtime/CoreUObject/Public/UObject/ObjectMacros.h
+EPROPERTYFLAGS_HEADER_GIT_BLOB=4356a27f915d034143c55e2be691a0823c7ffdb5
+EPROPERTYFLAGS_HEADER_DOWNLOAD=VERIFIED
+PY_COMPILE_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 -m py_compile /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp59_20261222_051251_51018_0_3ifqbm/source/fproperty_flags_mask_reconciliation_cp59.py
+PY_COMPILE_EXIT=0
+PY_COMPILE_FILES=1
+PY_COMPILE=PASS
+CP59_SELF_TEST_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp59_20261222_051251_51018_0_3ifqbm/source/fproperty_flags_mask_reconciliation_cp59.py self-test
+CP59_SELF_TEST_EXIT=1
+Traceback (most recent call last):
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp59_20261222_051251_51018_0_3ifqbm/source/fproperty_flags_mask_reconciliation_cp59.py", line 638, in self_test
+            parse_epropertyflags_text("""
+            ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+    enum EPropertyFlags : uint64 { CPF_None = 0, CPF_Bad = 3, };
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    """)
+    ^^^^
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp59_20261222_051251_51018_0_3ifqbm/source/fproperty_flags_mask_reconciliation_cp59.py", line 709, in parse_epropertyflags_text
+    require(entry is not None, f"Unparsed EPropertyFlags line: {raw_line!r}")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp59_20261222_051251_51018_0_3ifqbm/source/fproperty_flags_mask_reconciliation_cp59.py", line 74, in require
+    raise RuntimeError(message)
+RuntimeError: Unparsed EPropertyFlags line: ' CPF_None = 0, CPF_Bad = 3, '
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp59_20261222_051251_51018_0_3ifqbm/source/fproperty_flags_mask_reconciliation_cp59.py", line 768, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp59_20261222_051251_51018_0_3ifqbm/source/fproperty_flags_mask_reconciliation_cp59.py", line 741, in main
+    self_test()
+    ~~~~~~~~~^^
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp59_20261222_051251_51018_0_3ifqbm/source/fproperty_flags_mask_reconciliation_cp59.py", line 643, in self_test
+    require("not one-hot" in str(exc), "Non-one-hot rejection was not specific")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp59_20261222_051251_51018_0_3ifqbm/source/fproperty_flags_mask_reconciliation_cp59.py", line 74, in require
+    raise RuntimeError(message)
+RuntimeError: Non-one-hot rejection was not specific
+CP59_RUNNER_ERROR=RuntimeError: CP59 self-test failed
+Traceback (most recent call last):
+  File "/tmp/sp_cp59_runner.py", line 408, in run
+    status = main()
+  File "/tmp/sp_cp59_runner.py", line 290, in main
+    raise RuntimeError("CP59 self-test failed")
+RuntimeError: CP59 self-test failed
