@@ -49,6 +49,13 @@ EXPECTED_CP38_MANIFEST = {
     "nested_relation_count": 10784,
 }
 MAX_EXAMPLES = 3
+EXPECTED_NESTED_RELATIONS = {
+    ("ArrayProperty", "+0x78"): 7033,
+    ("MapProperty", "+0x70"): 1690,
+    ("MapProperty", "+0x78"): 1690,
+    ("SetProperty", "+0x70"): 336,
+    ("OptionalProperty", "+0x70"): 35,
+}
 
 
 def require(condition, message):
@@ -92,6 +99,28 @@ def json_types(value):
     if isinstance(value, dict):
         return {key: value_type(item) for key, item in sorted(value.items())}
     return value_type(value)
+
+
+def parse_address_state(value):
+    if value is None or value == 0 or value == "0x0":
+        return "NULL_AS_CONSUMER", None
+    if isinstance(value, bool):
+        return "INVALID_BOOLEAN", None
+    if isinstance(value, int):
+        parsed = value
+    elif isinstance(value, str):
+        raw = value.strip()
+        if not raw:
+            return "INVALID_EMPTY_STRING", None
+        try:
+            parsed = int(raw, 16) if raw.lower().startswith("0x") else int(raw, 10)
+        except ValueError:
+            return "INVALID_NUMERIC_STRING", None
+    else:
+        return "INVALID_TYPE_" + value_type(value).upper(), None
+    if not 0 < parsed <= 0xFFFFFFFFFFFFFFFF:
+        return "INVALID_UINT64_RANGE", parsed
+    return "VALID_UINT64", parsed
 
 
 def hash_file(path):
@@ -227,8 +256,11 @@ def cp37_metadata_report(lines, db):
     malformed_samples = []
     top_samples = {}
     candidate_examples = collections.defaultdict(list)
+    candidate_address_parse_states = collections.Counter()
     descriptor_raw_consistency = collections.Counter()
     column_metadata_mismatches = collections.Counter()
+    canonical_addresses = set()
+    canonical_address_parse_states = collections.Counter()
 
     query = """
         SELECT address,field_name,field_class,source_metadata_json
@@ -237,6 +269,10 @@ def cp37_metadata_report(lines, db):
     for row in db.execute(query):
         cls = row["field_class"] or "<NULL_CLASS>"
         class_rows[cls] += 1
+        address_state, parsed_field_address = parse_address_state(row["address"])
+        canonical_address_parse_states[address_state] += 1
+        if parsed_field_address is not None and address_state == "VALID_UINT64":
+            canonical_addresses.add(parsed_field_address)
         try:
             meta = json_object(row["source_metadata_json"], f"CP37 {row['address']}")
         except Exception as exc:
@@ -309,12 +345,9 @@ def cp37_metadata_report(lines, db):
                     candidate_value_stats[(cls, slot, "MISSING")] += 1
                     continue
                 value = candidates[slot]
-                if value is None or value == 0 or value == "0x0":
-                    category = "NULL_OR_ZERO"
-                elif isinstance(value, str) or isinstance(value, int):
-                    category = "NONZERO_SCALAR"
-                else:
-                    category = "OTHER_TYPE_" + value_type(value)
+                address_state, parsed_value = parse_address_state(value)
+                candidate_address_parse_states[(cls, slot, address_state)] += 1
+                category = address_state
                 candidate_value_stats[(cls, slot, category)] += 1
                 if len(candidate_examples[(cls, slot, category)]) < MAX_EXAMPLES:
                     candidate_examples[(cls, slot, category)].append({
@@ -325,7 +358,7 @@ def cp37_metadata_report(lines, db):
                         "raw_header_descriptor": f"0x{raw_descriptor:X}" if raw_descriptor is not None else None,
                         "raw_header_error": raw_header_error,
                     })
-                if category == "NONZERO_SCALAR":
+                if category == "VALID_UINT64":
                     candidate_unique[(cls, slot)].add(str(value))
         targets = meta.get("candidate_pointer_targets")
         target_item_types[(cls, value_type(targets))] += 1
@@ -356,7 +389,9 @@ def cp37_metadata_report(lines, db):
     counter_line(lines, "CP37_RAW_HEADER_HEX_LENGTHS", raw_header_lengths)
     counter_line(lines, "CP37_COLUMN_VS_METADATA_MISMATCHES", column_metadata_mismatches)
     counter_line(lines, "CP37_CANDIDATE_POINTER_MAP_TYPES", candidate_map_types)
+    counter_line(lines, "CP37_CANDIDATE_POINTER_ADDRESS_PARSE_STATES", candidate_address_parse_states)
     counter_line(lines, "CP37_CANDIDATE_POINTER_VALUE_STATES", candidate_value_stats)
+    counter_line(lines, "CP37_CANONICAL_FIELD_ADDRESS_PARSE_STATES", canonical_address_parse_states)
     for key, values in sorted(candidate_unique.items()):
         emit(lines, f"CP37_CANDIDATE_POINTER_UNIQUE_VALUES {key!r} "
                     f"count={len(values)} samples={sorted(values)[:MAX_EXAMPLES]!r}")
@@ -368,6 +403,7 @@ def cp37_metadata_report(lines, db):
     emit(lines, f"CP37_MALFORMED_METADATA_SAMPLES={malformed_samples!r}")
     emit(lines, f"CP37_RESIDUAL_CLASS_METADATA_EXAMPLES={json.dumps(top_samples, sort_keys=True)}")
     emit(lines, f"CP37_RESIDUAL_POINTER_TARGET_EXAMPLES={json.dumps({str(k):v for k,v in target_samples.items()}, sort_keys=True, default=str)}")
+    return canonical_addresses
 
 
 def cp37_identity_reference_report(lines, db):
@@ -375,8 +411,14 @@ def cp37_identity_reference_report(lines, db):
     type_rows = collections.Counter()
     type_metadata_keys = collections.Counter()
     type_examples = []
+    type_addresses = set()
+    type_address_states = collections.Counter()
     for row in db.execute("SELECT address,name,object_class,source_metadata_json FROM sdk_type ORDER BY address"):
         type_rows[(value_type(row["address"]), value_type(row["name"]), value_type(row["object_class"]))] += 1
+        state, parsed = parse_address_state(row["address"])
+        type_address_states[state] += 1
+        if state == "VALID_UINT64":
+            type_addresses.add(parsed)
         try:
             meta = json_object(row["source_metadata_json"], f"CP37 sdk_type {row['address']}")
             for key in meta:
@@ -391,8 +433,24 @@ def cp37_identity_reference_report(lines, db):
                 "source_metadata_json": row["source_metadata_json"],
             })
     counter_line(lines, "CP37_SDK_TYPE_IDENTITY_TYPES", type_rows)
+    counter_line(lines, "CP37_SDK_TYPE_ADDRESS_PARSE_STATES", type_address_states)
     counter_line(lines, "CP37_SDK_TYPE_METADATA_KEYS", type_metadata_keys)
     emit(lines, f"CP37_SDK_TYPE_EXAMPLES={json.dumps(type_examples, sort_keys=True)}")
+    owner_states = collections.Counter()
+    owner_examples = collections.defaultdict(list)
+    for row in db.execute("SELECT address,field_class,owner_type_ref FROM sdk_field ORDER BY address"):
+        owner_state, owner_address = parse_address_state(row["owner_type_ref"])
+        if owner_state == "VALID_UINT64":
+            owner_state = "OWNER_RESOLVED" if owner_address in type_addresses else "OWNER_DANGLING"
+        owner_states[owner_state] += 1
+        if owner_state != "OWNER_RESOLVED" and len(owner_examples[owner_state]) < MAX_EXAMPLES:
+            owner_examples[owner_state].append({
+                "field_address": row["address"],
+                "field_class": row["field_class"],
+                "owner_type_ref": row["owner_type_ref"],
+            })
+    counter_line(lines, "CP37_CANONICAL_OWNER_RESOLUTION", owner_states)
+    emit(lines, f"CP37_CANONICAL_OWNER_EXCEPTION_EXAMPLES={json.dumps(dict(owner_examples), sort_keys=True)}")
 
     ref_states = collections.Counter()
     ref_targets = collections.Counter()
@@ -417,7 +475,7 @@ def cp37_identity_reference_report(lines, db):
     emit(lines, f"CP37_REGISTRY_TARGET_CONFLICT_SAMPLES={list(conflicts.items())[:MAX_EXAMPLES]!r}")
 
 
-def cp38_metadata_report(lines, db):
+def cp38_metadata_report(lines, db, canonical_addresses):
     emit(lines, "--- CP38 SDK_NESTED_FFIELD SOURCE_METADATA_JSON ---")
     class_rows = collections.Counter()
     top_keys = collections.Counter()
@@ -440,6 +498,9 @@ def cp38_metadata_report(lines, db):
     malformed = 0
     malformed_samples = []
     column_metadata_mismatches = collections.Counter()
+    nested_parent_resolution = collections.Counter()
+    nested_address_parse_states = collections.Counter()
+    nested_addresses = set()
 
     for row in db.execute("""
         SELECT address,field_name,field_class,owner_parent_field_ref,owner_tag,name_match,source_metadata_json
@@ -447,6 +508,14 @@ def cp38_metadata_report(lines, db):
     """):
         cls = row["field_class"] or "<NULL_CLASS>"
         class_rows[cls] += 1
+        nested_state, nested_address = parse_address_state(row["address"])
+        nested_address_parse_states[nested_state] += 1
+        if nested_state == "VALID_UINT64":
+            nested_addresses.add(nested_address)
+        parent_state, parent_address = parse_address_state(row["owner_parent_field_ref"])
+        if parent_state == "VALID_UINT64":
+            parent_state = "PARENT_CANONICAL" if parent_address in canonical_addresses else "PARENT_DANGLING"
+        nested_parent_resolution[(parent_state, row["owner_tag"])] += 1
         try:
             meta = json_object(row["source_metadata_json"], f"CP38 {row['address']}")
         except Exception as exc:
@@ -561,6 +630,8 @@ def cp38_metadata_report(lines, db):
                      for keys, count in values.items()
                  }))
     counter_line(lines, "CP38_COLUMN_VS_METADATA_MISMATCHES", column_metadata_mismatches)
+    counter_line(lines, "CP38_NESTED_FIELD_ADDRESS_PARSE_STATES", nested_address_parse_states)
+    counter_line(lines, "CP38_NESTED_PARENT_CANONICAL_RESOLUTION", nested_parent_resolution)
     counter_line(lines, "CP38_RAW_HEADER_DESCRIPTOR_CONSISTENCY", descriptor_raw_consistency)
     counter_line(lines, "CP38_EXTENSION_READ_STATUS", extension_states)
     counter_line(lines, "CP38_POINTER_SLOTS_LIST_TYPES", pointer_list_types)
@@ -583,12 +654,16 @@ def cp38_metadata_report(lines, db):
     emit(lines, f"CP38_NESTED_UOBJECT_EXAMPLES={json.dumps({str(k):v for k,v in uobject_examples.items()}, sort_keys=True, default=str)}")
     emit(lines, f"CP38_MALFORMED_METADATA_ROWS={malformed}")
     emit(lines, f"CP38_MALFORMED_METADATA_SAMPLES={malformed_samples!r}")
+    return nested_addresses
 
 
-def cp38_relation_report(lines, db):
+def cp38_relation_report(lines, db, db37, canonical_addresses, nested_addresses):
     emit(lines, "--- CP38 NESTED RELATION INPUTS ---")
     counts = collections.Counter()
     examples = collections.defaultdict(list)
+    contract_states = collections.Counter()
+    relation_examples = collections.defaultdict(list)
+    referenced_children = set()
     for row in db.execute("""
         SELECT parent_field_ref,slot_offset,nested_field_ref,parent_field_name,parent_field_class,
                nested_field_name,nested_field_class,name_rule_expected,name_rule_match,validation_status
@@ -605,8 +680,68 @@ def cp38_relation_report(lines, db):
         group = (row["parent_field_class"], row["slot_offset"])
         if len(examples[group]) < MAX_EXAMPLES:
             examples[group].append(dict(row))
+        parent_state, parent_address = parse_address_state(row["parent_field_ref"])
+        child_state, child_address = parse_address_state(row["nested_field_ref"])
+        referenced_children.add(child_address if child_state == "VALID_UINT64" else None)
+        parent_row = db37.execute(
+            "SELECT field_name,field_class,source_metadata_json FROM sdk_field WHERE address=?",
+            (row["parent_field_ref"],),
+        ).fetchone()
+        child_row = db.execute(
+            "SELECT field_name,field_class,owner_parent_field_ref,source_metadata_json FROM sdk_nested_ffield WHERE address=?",
+            (row["nested_field_ref"],),
+        ).fetchone()
+        states = []
+        states.append("PARENT_CANONICAL" if parent_state == "VALID_UINT64" and parent_address in canonical_addresses else "PARENT_MISSING_OR_DANGLING")
+        states.append("CHILD_MATERIALIZED" if child_state == "VALID_UINT64" and child_address in nested_addresses else "CHILD_MISSING_OR_DANGLING")
+        states.append("STATUS_VALID" if row["validation_status"] == "FFIELD_SIGNATURE_AND_OWNER_TAG0_PARENT_VERIFIED" else "STATUS_MISMATCH")
+        if parent_row is None:
+            states.append("PARENT_ROW_MISSING")
+            parent_values = None
+        else:
+            if (parent_row["field_name"], parent_row["field_class"]) == (row["parent_field_name"], row["parent_field_class"]):
+                states.append("PARENT_IDENTITY_MATCH")
+            else:
+                states.append("PARENT_IDENTITY_MISMATCH")
+            parent_meta = json_object(parent_row["source_metadata_json"], f"CP37 relation parent {row['parent_field_ref']}")
+            parent_values = parent_meta.get("candidate_pointer_values")
+        if child_row is None:
+            states.append("CHILD_ROW_MISSING")
+        else:
+            if (child_row["field_name"], child_row["field_class"]) == (row["nested_field_name"], row["nested_field_class"]):
+                states.append("CHILD_IDENTITY_MATCH")
+            else:
+                states.append("CHILD_IDENTITY_MISMATCH")
+            if child_row["owner_parent_field_ref"] == row["parent_field_ref"]:
+                states.append("CHILD_OWNER_MATCH")
+            else:
+                states.append("CHILD_OWNER_MISMATCH")
+        if isinstance(parent_values, dict) and row["slot_offset"] in parent_values and child_state == "VALID_UINT64":
+            pointer_state, pointer_address = parse_address_state(parent_values[row["slot_offset"]])
+            if pointer_state == "VALID_UINT64" and pointer_address == child_address:
+                states.append("PARENT_POINTER_MATCH")
+            else:
+                states.append("PARENT_POINTER_MISMATCH")
+        else:
+            states.append("PARENT_POINTER_MISSING")
+        contract_key = tuple(states)
+        contract_states[contract_key] += 1
+        if len(relation_examples[group]) < MAX_EXAMPLES:
+            relation_examples[group].append({
+                "parent_field_ref": row["parent_field_ref"],
+                "slot_offset": row["slot_offset"],
+                "nested_field_ref": row["nested_field_ref"],
+                "contract_states": states,
+                "parent_pointer_value": parent_values.get(row["slot_offset"]) if isinstance(parent_values, dict) else None,
+            })
     counter_line(lines, "CP38_RELATION_CLASS_SLOT_STATUS_COUNTS", counts)
+    for key, wanted in sorted(EXPECTED_NESTED_RELATIONS.items()):
+        actual = counts.get(key, 0)
+        emit(lines, f"CP38_EXPECTED_RELATION class={key[0]} slot={key[1]} actual={actual} expected={wanted} match={actual == wanted}")
+    counter_line(lines, "CP38_RELATION_CONTRACT_STATES", contract_states)
+    emit(lines, f"CP38_RELATION_CHILD_SET_MATCH={referenced_children == nested_addresses}")
     emit(lines, f"CP38_RELATION_EXAMPLES={json.dumps({str(k):v for k,v in examples.items()}, sort_keys=True)}")
+    emit(lines, f"CP38_RELATION_CONTRACT_EXAMPLES={json.dumps({str(k):v for k,v in relation_examples.items()}, sort_keys=True)}")
 
 
 def inspect_cp37(lines, path):
@@ -616,27 +751,30 @@ def inspect_cp37(lines, path):
         schema_inventory(lines, db, "CP37")
         manifest_report(lines, db, "sdk_manifest", "CP37", EXPECTED_CP37_MANIFEST)
         actual = row_counts(lines, db, "CP37", EXPECTED_COUNTS["CP37"])
-        cp37_metadata_report(lines, db)
+        canonical_addresses = cp37_metadata_report(lines, db)
         cp37_identity_reference_report(lines, db)
         return {
             "path": str(resolved),
             "bytes": resolved.stat().st_size,
             "sha256": digest,
             "counts": actual,
+            "canonical_field_addresses": sorted(canonical_addresses),
         }
     finally:
         db.close()
 
 
-def inspect_cp38(lines, path):
+def inspect_cp38(lines, path, cp37_path, canonical_addresses):
     resolved, db = open_readonly(path, "CP38")
+    db37 = None
     try:
+        db37_path, db37 = open_readonly(cp37_path, "CP37_RELATIONS")
         digest = database_header(lines, resolved, db, "CP38")
         schema_inventory(lines, db, "CP38")
         manifest_report(lines, db, "sdk_nested_manifest", "CP38", EXPECTED_CP38_MANIFEST)
         actual = row_counts(lines, db, "CP38", EXPECTED_COUNTS["CP38"])
-        cp38_metadata_report(lines, db)
-        cp38_relation_report(lines, db)
+        nested_addresses = cp38_metadata_report(lines, db, set(canonical_addresses))
+        cp38_relation_report(lines, db, db37, set(canonical_addresses), nested_addresses)
         return {
             "path": str(resolved),
             "bytes": resolved.stat().st_size,
@@ -644,6 +782,8 @@ def inspect_cp38(lines, path):
             "counts": actual,
         }
     finally:
+        if db37 is not None:
+            db37.close()
         db.close()
 
 
@@ -854,7 +994,7 @@ def main():
     ]
     cp37 = inspect_cp37(lines, args.cp37)
     emit(lines, "")
-    cp38 = inspect_cp38(lines, args.cp38)
+    cp38 = inspect_cp38(lines, args.cp38, cp37["path"], set(cp37["canonical_field_addresses"]))
     emit(lines, "")
     emit(lines, "--- INPUT CONTRACT SUMMARY ---")
     emit(lines, f"CP37_IDENTITY={json.dumps(cp37, sort_keys=True)}")
