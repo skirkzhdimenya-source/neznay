@@ -1,0 +1,156 @@
+NORMALIZED_CHAT_RECEIPT=YES
+SOURCE=User-pasted CP57 terminal session and output for tag 20261222_041109_28033
+NOTE=The full program output is copied from the runner's separately archived terminal log; the command line is transcribed from the user's message. This receipt is a normalized transcription, not a byte-identical terminal session file.
+USER_COMMAND=curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/bd74b89f12eb70c68cfb4dfb68ca78742cdf5244/archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57_runner.py -o /tmp/sp_cp57_runner.py && python3 /tmp/sp_cp57_runner.py
+USER_PROMPT=denisrazuvaev@MacBook-Pro ~ %
+TERMINAL_OUTPUT_BEGIN
+CP57_TAG=20261222_041109_28033
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=TARGETED_READ_ONLY_EXISTING_CORE
+NO_NEW_CORE_CAPTURE=YES
+LIVE_PROCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITE=NO
+GITHUB_AUTH_COMMAND=gh auth status
+GITHUB_AUTH_EXIT=0
+github.com
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+PREFLIGHT_ROOT_ENTRIES=['archive', 'j.txt']
+PREFLIGHT_J_TXT_BLOB=764560bad2fc698e137162ce0f6295f567d1f178
+PREFLIGHT_TREE_ENTRIES=511
+PREFLIGHT_TREE_TRUNCATED=false
+PREFLIGHT_REPOSITORY_INVARIANTS=PASS
+DOWNLOAD_CP57_SOURCE_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/4eefa61fdac92c3016ed3ffe86838a49c0685f8d/archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp57_20261222_041109_28033_w8azm655/source/fieldpath_property_target_materialization_cp57.py
+DOWNLOAD_CP57_SOURCE_EXIT=0
+CP57_SOURCE_COMMIT=4eefa61fdac92c3016ed3ffe86838a49c0685f8d
+CP57_SOURCE_GIT_BLOB=94ac1082a6ea0236f5ee60d9b29362a1732e8d95
+CP57_SOURCE_DOWNLOAD=VERIFIED
+DOWNLOAD_DEPENDENCY_1_core_address_space_probe.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/042a1095a7868a31bf49ca9e11f3f27646203dfc/archive/source/tools/core_sdk_explorer/core_address_space_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp57_20261222_041109_28033_w8azm655/source/core_address_space_probe.py
+DOWNLOAD_DEPENDENCY_1_core_address_space_probe.py_EXIT=0
+DEPENDENCY_1_core_address_space_probe.py_GIT_BLOB=f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147
+DEPENDENCY_1_core_address_space_probe.py_DOWNLOAD=VERIFIED
+DOWNLOAD_DEPENDENCY_2_guobjectarray_discovery_probe.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/042a1095a7868a31bf49ca9e11f3f27646203dfc/archive/source/tools/core_sdk_explorer/guobjectarray_discovery_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp57_20261222_041109_28033_w8azm655/source/guobjectarray_discovery_probe.py
+DOWNLOAD_DEPENDENCY_2_guobjectarray_discovery_probe.py_EXIT=0
+DEPENDENCY_2_guobjectarray_discovery_probe.py_GIT_BLOB=4bb17b8beb7ac35745a1a78aff1e6d4628077838
+DEPENDENCY_2_guobjectarray_discovery_probe.py_DOWNLOAD=VERIFIED
+DOWNLOAD_DEPENDENCY_3_uobject_reflection_relationship_validation_probe.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/042a1095a7868a31bf49ca9e11f3f27646203dfc/archive/source/tools/core_sdk_explorer/uobject_reflection_relationship_validation_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp57_20261222_041109_28033_w8azm655/source/uobject_reflection_relationship_validation_probe.py
+DOWNLOAD_DEPENDENCY_3_uobject_reflection_relationship_validation_probe.py_EXIT=0
+DEPENDENCY_3_uobject_reflection_relationship_validation_probe.py_GIT_BLOB=8aa08cdcd167ac89b8ffc23cc0d5203cf2a1db9f
+DEPENDENCY_3_uobject_reflection_relationship_validation_probe.py_DOWNLOAD=VERIFIED
+DOWNLOAD_DEPENDENCY_4_ustruct_childproperties_validation_probe.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/042a1095a7868a31bf49ca9e11f3f27646203dfc/archive/source/tools/core_sdk_explorer/ustruct_childproperties_validation_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp57_20261222_041109_28033_w8azm655/source/ustruct_childproperties_validation_probe.py
+DOWNLOAD_DEPENDENCY_4_ustruct_childproperties_validation_probe.py_EXIT=0
+DEPENDENCY_4_ustruct_childproperties_validation_probe.py_GIT_BLOB=2baaf1dc62175827f23c89dff91f288f6d42b409
+DEPENDENCY_4_ustruct_childproperties_validation_probe.py_DOWNLOAD=VERIFIED
+DOWNLOAD_DEPENDENCY_5_ffield_full_chain_validation_probe.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/042a1095a7868a31bf49ca9e11f3f27646203dfc/archive/source/tools/core_sdk_explorer/ffield_full_chain_validation_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp57_20261222_041109_28033_w8azm655/source/ffield_full_chain_validation_probe.py
+DOWNLOAD_DEPENDENCY_5_ffield_full_chain_validation_probe.py_EXIT=0
+DEPENDENCY_5_ffield_full_chain_validation_probe.py_GIT_BLOB=a7d8212da067a503290b2f38f96cb7b2656da1ae
+DEPENDENCY_5_ffield_full_chain_validation_probe.py_DOWNLOAD=VERIFIED
+PY_COMPILE_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 -m py_compile /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp57_20261222_041109_28033_w8azm655/source/fieldpath_property_target_materialization_cp57.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp57_20261222_041109_28033_w8azm655/source/core_address_space_probe.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp57_20261222_041109_28033_w8azm655/source/guobjectarray_discovery_probe.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp57_20261222_041109_28033_w8azm655/source/uobject_reflection_relationship_validation_probe.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp57_20261222_041109_28033_w8azm655/source/ustruct_childproperties_validation_probe.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp57_20261222_041109_28033_w8azm655/source/ffield_full_chain_validation_probe.py
+PY_COMPILE_EXIT=0
+PY_COMPILE_FILES=6
+PY_COMPILE=PASS
+CP57_SELF_TEST_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp57_20261222_041109_28033_w8azm655/source/fieldpath_property_target_materialization_cp57.py self-test
+CP57_SELF_TEST_EXIT=0
+CP57_SELF_TEST=PASS
+CP57_SELF_TEST_CASES=10
+CP57_SELF_TEST_STATUS=PASS
+CP57_AUDIT_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp57_20261222_041109_28033_w8azm655/source/fieldpath_property_target_materialization_cp57.py audit --report /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FieldPathProperty_Targets_CP57_20261222_041109_28033.txt --tag 20261222_041109_28033
+CP57_AUDIT_EXIT=1
+SILVER PALACE FIELDPATHPROPERTY +0x70 TARGET MATERIALIZATION — CP57
+CP57_TAG=20261222_041109_28033
+ROADMAP_ITEM=2_FField_FProperty
+MODE=OFFLINE_CP37_SQLITE_QUERY_ONLY_AND_TARGETED_EXISTING_CORE_READS
+CP37_BYTES=998715392
+CP37_SHA256=20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0
+CP37_MANIFEST_COUNTS={'sdk_type': 40639, 'sdk_field': 132274, 'sdk_property_ref': 234149}
+FIELDPATHPROPERTY_SOURCE_ROWS=12
+SOURCE_SCOPE=Only the 12 CP37 FieldPathProperty addresses, names and Owners
+TARGET_SCOPE=Values read directly at source+0x70 for those 12 known source addresses; target addresses are not taken from SQLite
+CP37_POINTER_SLOT_COVERAGE=NOT_EXPECTED; +0x70 is an opaque raw slot and is intentionally not required in candidate_pointer_targets
+CORE=Existing ~/sp.multikey.core opened read-only by the existing CP15 initializer
+POINTER_FOLLOWING=NO; no target tail pointer is followed
+LIVE_PROCESS=NO; NEW_CORE_CAPTURE=NO; IDA_ACCESS=NO; GAME_MEMORY_WRITE=NO
+Core=/Users/denisrazuvaev/sp.multikey.core
+CoreBytes=11733532672
+DatasetBytes=61276873
+DatasetSHA256=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
+UCLASSSelected=8542
+USCRIPTSTRUCTSelected=8956
+UFUNCTIONSelected=23141
+MachCPUType=0x100000C
+CoreSegmentCount=9736
+ComputedSlide=0x4D0000
+RuntimeArrayAddress=0x10DA05EB8
+NameCurrentBlock=174
+NameCurrentCursor=0x9348
+InitializedNameBlocks=175
+KNOWN_FNAME_CONTROLS=2/2
+CORE_EXPECTED_BYTES=11733532672
+CORE_SEGMENTS=9736
+CORE_INITIAL_READ_REQUESTS=8
+UOBJECT_REGISTRY_OBJECTS=375561
+FNAME_CURRENT_BLOCK=174
+FNAME_CURRENT_CURSOR=0x9348
+
+SOURCE_FIELDPATHPROPERTY_ROWS_JSONL
+{"field_class_descriptor_address":"0x10D6EA6C0","field_class_from_header":"FieldPathProperty","field_class_name_status":"OK","field_header_hex":"28edaf0b01000000c0a66e0d0100000011aa2d9107000000000000000000000099021400000000004500000001000000","field_header_status":"OK","field_name_cp37":"BoundPropertyPath","field_name_from_header":"BoundPropertyPath","field_name_status":"OK","owner_cp37":"0x7912DAA10","owner_pointer_from_header":"0x7912DAA10","owner_pointer_status":"FILE_BACKED","owner_tag":1,"raw_slot_offset":"+0x70","raw_slot_qword_hex":"10b76e0d01000000","raw_slot_read_status":"OK","raw_target_pointer":"0x10D6EB710","raw_target_status":"FILE_BACKED","source_address":"0x789CA32B0","source_fieldclass_descriptor_hex":"a40f0a0000000000000000000000100001800000000010000000000000000000","source_validation_pass":true}
+{"field_class_descriptor_address":"0x10D6EA6C0","field_class_from_header":"FieldPathProperty","field_class_name_status":"OK","field_header_hex":"28edaf0b01000000c0a66e0d01000000f1dc359107000000f055e289070000009cec1400000000004500000001000000","field_header_status":"OK","field_name_cp37":"PropertyToEdit","field_name_from_header":"PropertyToEdit","field_name_status":"OK","owner_cp37":"0x79135DCF0","owner_pointer_from_header":"0x79135DCF0","owner_pointer_status":"FILE_BACKED","owner_tag":1,"raw_slot_offset":"+0x70","raw_slot_qword_hex":"10b76e0d01000000","raw_slot_read_status":"OK","raw_target_pointer":"0x10D6EB710","raw_target_status":"FILE_BACKED","source_address":"0x789E25690","source_fieldclass_descriptor_hex":"a40f0a0000000000000000000000100001800000000010000000000000000000","source_validation_pass":true}
+{"field_class_descriptor_address":"0x10D6EA6C0","field_class_from_header":"FieldPathProperty","field_class_name_status":"OK","field_header_hex":"28edaf0b01000000c0a66e0d0100000051e81a910700000010720a8a070000002a2a0000000000004500000001000000","field_header_status":"OK","field_name_cp37":"Property","field_name_from_header":"Property","field_name_status":"OK","owner_cp37":"0x7911AE850","owner_pointer_from_header":"0x7911AE850","owner_pointer_status":"FILE_BACKED","owner_tag":1,"raw_slot_offset":"+0x70","raw_slot_qword_hex":"10b76e0d01000000","raw_slot_read_status":"OK","raw_target_pointer":"0x10D6EB710","raw_target_status":"FILE_BACKED","source_address":"0x78A0A72B0","source_fieldclass_descriptor_hex":"a40f0a0000000000000000000000100001800000000010000000000000000000","source_validation_pass":true}
+{"field_class_descriptor_address":"0x10D6EA6C0","field_class_from_header":"FieldPathProperty","field_class_name_status":"OK","field_header_hex":"28edaf0b01000000c0a66e0d01000000d1f21b9107000000701d0d8a070000002a2a0000000000004500000001000000","field_header_status":"OK","field_name_cp37":"Property","field_name_from_header":"Property","field_name_status":"OK","owner_cp37":"0x7911BF2D0","owner_pointer_from_header":"0x7911BF2D0","owner_pointer_status":"FILE_BACKED","owner_tag":1,"raw_slot_offset":"+0x70","raw_slot_qword_hex":"10b76e0d01000000","raw_slot_read_status":"OK","raw_target_pointer":"0x10D6EB710","raw_target_status":"FILE_BACKED","source_address":"0x78A0D1E10","source_fieldclass_descriptor_hex":"a40f0a0000000000000000000000100001800000000010000000000000000000","source_validation_pass":true}
+{"field_class_descriptor_address":"0x10D6EA6C0","field_class_from_header":"FieldPathProperty","field_class_name_status":"OK","field_header_hex":"28edaf0b01000000c0a66e0d01000000b1f31b9107000000501f0d8a070000002a2a0000000000004500000001000000","field_header_status":"OK","field_name_cp37":"Property","field_name_from_header":"Property","field_name_status":"OK","owner_cp37":"0x7911BF3B0","owner_pointer_from_header":"0x7911BF3B0","owner_pointer_status":"FILE_BACKED","owner_tag":1,"raw_slot_offset":"+0x70","raw_slot_qword_hex":"10b76e0d01000000","raw_slot_read_status":"OK","raw_target_pointer":"0x10D6EB710","raw_target_status":"FILE_BACKED","source_address":"0x78A0D1FF0","source_fieldclass_descriptor_hex":"a40f0a0000000000000000000000100001800000000010000000000000000000","source_validation_pass":true}
+{"field_class_descriptor_address":"0x10D6EA6C0","field_class_from_header":"FieldPathProperty","field_class_name_status":"OK","field_header_hex":"28edaf0b01000000c0a66e0d0100000011bb4f8a070000000000000000000000400b0000000000004500000001000000","field_header_status":"OK","field_name_cp37":"Value","field_name_from_header":"Value","field_name_status":"OK","owner_cp37":"0x78A4FBB10","owner_pointer_from_header":"0x78A4FBB10","owner_pointer_status":"FILE_BACKED","owner_tag":1,"raw_slot_offset":"+0x70","raw_slot_qword_hex":"80a66e0d01000000","raw_slot_read_status":"OK","raw_target_pointer":"0x10D6EA680","raw_target_status":"FILE_BACKED","source_address":"0x78A5240B0","source_fieldclass_descriptor_hex":"a40f0a0000000000000000000000100001800000000010000000000000000000","source_validation_pass":true}
+{"field_class_descriptor_address":"0x10D6EA6C0","field_class_from_header":"FieldPathProperty","field_class_name_status":"OK","field_header_hex":"28edaf0b01000000c0a66e0d010000001195159107000000307f768a07000000f7d00000000000004500000001000000","field_header_status":"OK","field_name_cp37":"Attribute","field_name_from_header":"Attribute","field_name_status":"OK","owner_cp37":"0x791159510","owner_pointer_from_header":"0x791159510","owner_pointer_status":"FILE_BACKED","owner_tag":1,"raw_slot_offset":"+0x70","raw_slot_qword_hex":"10b76e0d01000000","raw_slot_read_status":"OK","raw_target_pointer":"0x10D6EB710","raw_target_status":"FILE_BACKED","source_address":"0x78A76C010","source_fieldclass_descriptor_hex":"a40f0a0000000000000000000000100001800000000010000000000000000000","source_validation_pass":true}
+{"field_class_descriptor_address":"0x10D6EA6C0","field_class_from_header":"FieldPathProperty","field_class_name_status":"OK","field_header_hex":"28edaf0b01000000c0a66e0d01000000d1a416910700000000000000000000002a2a0000000000004500000001000000","field_header_status":"OK","field_name_cp37":"Property","field_name_from_header":"Property","field_name_status":"OK","owner_cp37":"0x79116A4D0","owner_pointer_from_header":"0x79116A4D0","owner_pointer_status":"FILE_BACKED","owner_tag":1,"raw_slot_offset":"+0x70","raw_slot_qword_hex":"50b76e0d01000000","raw_slot_read_status":"OK","raw_target_pointer":"0x10D6EB750","raw_target_status":"FILE_BACKED","source_address":"0x78A7B1EB0","source_fieldclass_descriptor_hex":"a40f0a0000000000000000000000100001800000000010000000000000000000","source_validation_pass":true}
+{"field_class_descriptor_address":"0x10D6EA6C0","field_class_from_header":"FieldPathProperty","field_class_name_status":"OK","field_header_hex":"28edaf0b01000000c0a66e0d01000000b1a516910700000090207b8a070000002a2a0000000000004500000001000000","field_header_status":"OK","field_name_cp37":"Property","field_name_from_header":"Property","field_name_status":"OK","owner_cp37":"0x79116A5B0","owner_pointer_from_header":"0x79116A5B0","owner_pointer_status":"FILE_BACKED","owner_tag":1,"raw_slot_offset":"+0x70","raw_slot_qword_hex":"10b76e0d01000000","raw_slot_read_status":"OK","raw_target_pointer":"0x10D6EB710","raw_target_status":"FILE_BACKED","source_address":"0x78A7B2130","source_fieldclass_descriptor_hex":"a40f0a0000000000000000000000100001800000000010000000000000000000","source_validation_pass":true}
+{"field_class_descriptor_address":"0x10D6EA6C0","field_class_from_header":"FieldPathProperty","field_class_name_status":"OK","field_header_hex":"28edaf0b01000000c0a66e0d0100000071a716910700000000000000000000002a2a0000000000004500000001000000","field_header_status":"OK","field_name_cp37":"Property","field_name_from_header":"Property","field_name_status":"OK","owner_cp37":"0x79116A770","owner_pointer_from_header":"0x79116A770","owner_pointer_status":"FILE_BACKED","owner_tag":1,"raw_slot_offset":"+0x70","raw_slot_qword_hex":"10b76e0d01000000","raw_slot_read_status":"OK","raw_target_pointer":"0x10D6EB710","raw_target_status":"FILE_BACKED","source_address":"0x78A7B2630","source_fieldclass_descriptor_hex":"a40f0a0000000000000000000000100001800000000010000000000000000000","source_validation_pass":true}
+{"field_class_descriptor_address":"0x10D6EA6C0","field_class_from_header":"FieldPathProperty","field_class_name_status":"OK","field_header_hex":"28edaf0b01000000c0a66e0d0100000071c41791070000000000000000000000bb901100000000004500000001000000","field_header_status":"OK","field_name_cp37":"ResolveParamsProperty","field_name_from_header":"ResolveParamsProperty","field_name_status":"OK","owner_cp37":"0x79117C470","owner_pointer_from_header":"0x79117C470","owner_pointer_status":"FILE_BACKED","owner_tag":1,"raw_slot_offset":"+0x70","raw_slot_qword_hex":"10b76e0d01000000","raw_slot_read_status":"OK","raw_target_pointer":"0x10D6EB710","raw_target_status":"FILE_BACKED","source_address":"0x78A7D0AB0","source_fieldclass_descriptor_hex":"a40f0a0000000000000000000000100001800000000010000000000000000000","source_validation_pass":true}
+{"field_class_descriptor_address":"0x10D6EA6C0","field_class_from_header":"FieldPathProperty","field_class_name_status":"OK","field_header_hex":"28edaf0b01000000c0a66e0d01000000115c189107000000000000000000000046a01100000000004500000001000000","field_header_status":"OK","field_name_cp37":"BoundObjectProperty","field_name_from_header":"BoundObjectProperty","field_name_status":"OK","owner_cp37":"0x791185C10","owner_pointer_from_header":"0x791185C10","owner_pointer_status":"FILE_BACKED","owner_tag":1,"raw_slot_offset":"+0x70","raw_slot_qword_hex":"10b76e0d01000000","raw_slot_read_status":"OK","raw_target_pointer":"0x10D6EB710","raw_target_status":"FILE_BACKED","source_address":"0x78A7F1370","source_fieldclass_descriptor_hex":"a40f0a0000000000000000000000100001800000000010000000000000000000","source_validation_pass":true}
+
+TARGET_FFIELDCLASS_DESCRIPTOR_ROWS_JSONL
+{"address":"0x10D6EA680","descriptor_bytes_0x20":"e5cb020000000000010000000000000001000000000000000000000000000000","is_cp37_canonical_ffield":false,"is_cp37_exported_type":false,"is_uobject_registry_entry":false,"known_field_class_name":false,"name":"Field","name_id":183269,"name_number_raw":0,"name_status":"OK","pointer_status":"FILE_BACKED","raw_u64_at_0x08":"0x1","raw_u64_at_0x10":"0x1","raw_u64_at_0x18":"0x0","read_status":"OK","referencing_source_addresses":["0x78A5240B0"]}
+{"address":"0x10D6EB710","descriptor_bytes_0x20":"2a2a000000000000008000000000000001800000000000000000000000000000","is_cp37_canonical_ffield":false,"is_cp37_exported_type":false,"is_uobject_registry_entry":false,"known_field_class_name":false,"name":"Property","name_id":10794,"name_number_raw":0,"name_status":"OK","pointer_status":"FILE_BACKED","raw_u64_at_0x08":"0x8000","raw_u64_at_0x10":"0x8001","raw_u64_at_0x18":"0x0","read_status":"OK","referencing_source_addresses":["0x789CA32B0","0x789E25690","0x78A0A72B0","0x78A0D1E10","0x78A0D1FF0","0x78A76C010","0x78A7B2130","0x78A7B2630","0x78A7D0AB0","0x78A7F1370"]}
+{"address":"0x10D6EB750","descriptor_bytes_0x20":"4000000000000000000020000000000001802000000000000000000000000000","is_cp37_canonical_ffield":false,"is_cp37_exported_type":false,"is_uobject_registry_entry":false,"known_field_class_name":true,"name":"ArrayProperty","name_id":64,"name_number_raw":0,"name_status":"OK","pointer_status":"FILE_BACKED","raw_u64_at_0x08":"0x200000","raw_u64_at_0x10":"0x208001","raw_u64_at_0x18":"0x0","read_status":"OK","referencing_source_addresses":["0x78A7B1EB0"]}
+
+CP57_SUMMARY
+CP57_SOURCE_FIELDS_VALIDATED=12
+CP57_SOURCE_FAILURE_ROWS=0
+CP57_SOURCE_SLOT_READS_OK=12
+CP57_SOURCE_NONZERO_POINTERS=12
+CP57_UNIQUE_TARGETS=3
+CP57_TARGET_DESCRIPTORS_KNOWN_FFIELDCLASS=1
+CP57_TARGET_DESCRIPTOR_NAME_HISTOGRAM={'ArrayProperty': 1, 'Field': 1, 'Property': 1}
+CP57_TARGETS_IN_CP37_CANONICAL_FFIELD_INDEX=0
+CP57_TARGETS_IN_CP37_EXPORTED_TYPE_INDEX=0
+CP57_TARGETS_IN_UOBJECT_REGISTRY=0
+CP57_FAILURE_ROWS=2
+CP57_PROPERTYCLASS_INTERPRETATION=SUPPORTED_CANDIDATE_ONLY; API MEMBER NAME NOT PROMOTED
+FPropertyLayoutValidated=NO
+UFUNCTION_STAGE=NOT_STARTED
+CORE_READ_REQUESTS_TOTAL=56
+CORE_READ_FAILURES=0
+CORE_BYTES_RETURNED=2575
+CORE_ACCESS=READ_ONLY
+CORE_MODIFIED=NO; NEW_CORE_CAPTURE=NO; PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO; GAME_MEMORY_WRITTEN=NO; IDA_CHANGED=NO
+
+FAILURE_ROWS_JSONL
+{"address": "0x10D6EA680", "descriptor_bytes_0x20": "e5cb020000000000010000000000000001000000000000000000000000000000", "is_cp37_canonical_ffield": false, "is_cp37_exported_type": false, "is_uobject_registry_entry": false, "kind": "TARGET", "known_field_class_name": false, "name": "Field", "name_id": 183269, "name_number_raw": 0, "name_status": "OK", "pointer_status": "FILE_BACKED", "raw_u64_at_0x08": "0x1", "raw_u64_at_0x10": "0x1", "raw_u64_at_0x18": "0x0", "read_status": "OK", "referencing_source_addresses": ["0x78A5240B0"]}
+{"address": "0x10D6EB710", "descriptor_bytes_0x20": "2a2a000000000000008000000000000001800000000000000000000000000000", "is_cp37_canonical_ffield": false, "is_cp37_exported_type": false, "is_uobject_registry_entry": false, "kind": "TARGET", "known_field_class_name": false, "name": "Property", "name_id": 10794, "name_number_raw": 0, "name_status": "OK", "pointer_status": "FILE_BACKED", "raw_u64_at_0x08": "0x8000", "raw_u64_at_0x10": "0x8001", "raw_u64_at_0x18": "0x0", "read_status": "OK", "referencing_source_addresses": ["0x789CA32B0", "0x789E25690", "0x78A0A72B0", "0x78A0D1E10", "0x78A0D1FF0", "0x78A76C010", "0x78A7B2130", "0x78A7B2630", "0x78A7D0AB0", "0x78A7F1370"]}
+REPORT_PATH=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FieldPathProperty_Targets_CP57_20261222_041109_28033.txt
+REPORT_BYTES=15031
+REPORT_SHA256=090dec54c9c81b835e9ee00d5413b1faa68aaac577f7601d3d9198c12a248fe6
+CP57_CONSISTENCY_STATUS=FAIL
+CP57_STATUS=INCOMPLETE_OR_FAILED
+PROBE_EXIT_STATUS=1
+REPORT_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FieldPathProperty_Targets_CP57_20261222_041109_28033.txt
+REPORT_BYTES=15031
+REPORT_SHA256=090dec54c9c81b835e9ee00d5413b1faa68aaac577f7601d3d9198c12a248fe6
+REPORT_GIT_BLOB=9b6fc0c14777511e8d7db4905320cc3689fe9ba0
+REPORT_EXISTS=YES
+PROBE_RESULT=FAILED_OR_INCOMPLETE; report preserved for review
+
+TERMINAL_OUTPUT_END
