@@ -154,3 +154,23 @@ The runner pins the exact scout source commit/blob, runs compilation and helper 
 **Validation boundary:** code was reviewed against the archived CP70 producer-contract reconnaissance and the exact CP37/CP38 producer DDL. Local working copies passed Python compilation/helper smoke tests, and a local runner mirror passed its 13 fake-GitHub archive cases. However, the local mirrors' Git blob hashes did not match the committed source/runner blobs; therefore those local test results are not recorded as exact-commit pre-delivery passes. The committed runner has not yet been executed on the user's Mac and the real vtable inventory has not been generated. Its built-in gates run before SQLite access; results must be reviewed from the archived report and terminal log. No IDA API shim or target vtable slot/body has been validated.
 
 The CP69 SQLite vtable scout runner is the next authorized read-only reconnaissance invocation; it is not the final IDA probe. Its runner checks the immutable source blob, compiles both files, runs helper self-tests and the fake-GitHub archive suite before opening CP37/CP38. The first real-database read is intentionally this scout's purpose; it only inventories already-confirmed producer fields and must be stopped on any preflight error. No IDA script is authorized until the archived real vtable inventory is reviewed and an IDA API/static-analysis preflight is complete. The current opened IDA database must be kept unchanged. Stage 2 stays OPEN; `FPropertyLayoutValidated=NO`; Stage 3 stays BLOCKED.
+
+
+## CP69 first SQLite-scouter invocation — digest-pin defect and correction (2026-12-22)
+
+The first Mac invocation (tag `20261222_170850_17438`) passed GitHub authentication, repository invariants, all 13 fake-GitHub archive cases, immutable scout download/blob verification, Python compilation, and the scout's five original helper checks. It then stopped before inventory generation at the CP38 SHA-256 gate. No vtable rows were read or emitted.
+
+This was a source typo, not a changed or damaged database:
+- The CP69 scout contained a 62-character CP38 digest: `17fb9412c030d3d2940f0e5dddef712d26f6db6dc91044a70d147bed9540bd`.
+- The original CP38 producer report `archive/reports/probes/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.txt` (blob `93ce261a7d40f1ad4b06ae42300c8f590a35e0b1`) records `SQLITE_BYTES=53800960` and the full 64-character `SQLITE_SHA256=17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`.
+- The successful CP70 analyzer independently pins the same 64-character value; the user's actual Mac run reported that exact digest for the same CP38 path.
+- Therefore the CP69 digest literal was missing `0a`; the local SQLite file is consistent with the archived producer artifact and the successful CP70 input pin.
+
+Corrected immutable files on `main`:
+- Scout commit/blob: `5629ac72e2a0676a6801d9fd869d6aa1e3433ec2` / `510e70c77880afff81bd4dda0a4f4ac71ea5fb41`.
+- Runner commit/blob: `33e51d7c788d48fb27efebd7dc1aa76caf6f7f45` / `8c9fb3b675cf2e7be0ff94eeddb28e54006f1d99`.
+- The scout now also self-checks that both pinned SHA-256 values are exactly 64 lowercase hexadecimal characters before any database open.
+
+The failed invocation's error report, terminal transcript, and finalization receipt were archived and byte-readback verified by the runner. `PROBE_EXIT_STATUS=1` for that run; `GITHUB_ARCHIVE_STATUS=SUCCESS`. No database write, core read, IDA access, live-process access, or game-memory write occurred.
+
+The corrected scout has **not** yet been run against the Mac databases. This does not constitute a vtable inventory or an IDA result. The next step is one new invocation of the updated runner; review its archived real-data report before authoring any IDA-side probe. Stage 2 remains OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction remains BLOCKED.
