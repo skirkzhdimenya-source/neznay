@@ -12,9 +12,9 @@ import traceback
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "6a854b9b26a733f2547f1f681a30c2665ef6b572"
+SOURCE_COMMIT = "268a062b1be924f176a1ff430a6d79d9a4db6ae7"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/optionalproperty_value_child_semantic_audit_cp62.py"
-SOURCE_BLOB = "f7f717fa7e40ab79282b70c334443e54b1fd7d39"
+SOURCE_BLOB = "40a313f640c8a1ba94a3c8bb3a2cb3a4af9639ac"
 EXPECTED_J_BLOB = "14e89f27bdb478bc3e0357b42366823d5b2cc785"
 TAG = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}"
 TMP = pathlib.Path(tempfile.gettempdir())
@@ -132,7 +132,7 @@ def write_diagnostic_report(reason):
     if REPORT.exists():
         return
     REPORT.write_text("\n".join([
-        "SILVER PALACE FPROPERTY REFERENCE TARGET SEMANTIC AUDIT — CP62",
+        "SILVER PALACE OPTIONALPROPERTY VALUE-CHILD SEMANTIC AUDIT — CP62",
         f"CP62_TAG={TAG}",
         "CP62_STATUS=PRECHECK_FAILED",
         f"ERROR={reason}",
@@ -155,7 +155,7 @@ def main():
     global PROBE_EXIT_STATUS, GITHUB_ARCHIVE_STATUS
     emit(f"CP62_TAG={TAG}")
     emit("ROADMAP_ITEM=2_FField_FProperty")
-    emit("SCOPE=READ_ONLY_CP37_SQLITE_ONLY")
+    emit("SCOPE=READ_ONLY_CP37_CP38_SQLITE_ONLY")
     emit("NO_NEW_CORE_CAPTURE=YES")
     emit("CORE_READS=0")
     emit("LIVE_PROCESS=NO")
