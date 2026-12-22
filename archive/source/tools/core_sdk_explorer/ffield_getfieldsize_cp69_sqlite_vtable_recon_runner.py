@@ -16,13 +16,13 @@ import time
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
 SOURCE_COMMIT = "9c2aa4d802cf6b128687f63f19f8bb7666ce67e5"
-SOURCE_PATH = "archive/source/tools/core_sdk_explorer/ffield_opaque_tail_getfieldsize_cp69_sqlite_vtable_recon.py"
+SOURCE_PATH = "archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_sqlite_vtable_recon.py"
 SOURCE_BLOB = "47a764210ed9f509c0543094c33dc3a77d3dcf8d"
 EXPECTED_J_BLOB = "14e89f27bdb478bc3e0357b42366823d5b2cc785"
 TAG = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}"
 TMP = pathlib.Path(tempfile.gettempdir())
 WORK = pathlib.Path(tempfile.mkdtemp(prefix=f"sp_cp69_vtable_recon_{TAG}_"))
-SOURCE = WORK / "ffield_opaque_tail_getfieldsize_cp69_sqlite_vtable_recon.py"
+SOURCE = WORK / "ffield_getfieldsize_cp69_sqlite_vtable_recon.py"
 REPORT = TMP / f"SilverPalace_FProperty_GetFieldSize_VTable_Recon_CP69_{TAG}.txt"
 TERMINAL = TMP / f"SilverPalace_FProperty_GetFieldSize_VTable_Recon_CP69_Terminal_{TAG}.txt"
 RECEIPT = TMP / f"SilverPalace_FProperty_GetFieldSize_VTable_Recon_CP69_Finalization_{TAG}.txt"
