@@ -8093,3 +8093,16 @@ The scout is CP37/CP38 SQLite read-only only. It checks pinned file sizes/SHA-25
 Validation is intentionally NOT marked complete: local working copies passed py_compile/helper tests and a local runner mirror passed 13 fake-GitHub archive cases, but their Git blob hashes did not match the committed source/runner hashes. Thus these are not exact-commit pre-delivery passes. The committed runner has not been executed on the user's Mac, no actual vtable inventory report exists, and the IDA API shim/target slot/body have not been validated. No invocation command is authorized yet.
 
 Keep IDA database unchanged. Stage 2 stays OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction remains BLOCKED.
+
+
+## CP69 SQLite vtable scout — next authorized read-only invocation (2026-12-22)
+
+The immutable scout and runner are committed:
+- Scout commit/blob: `9c2aa4d802cf6b128687f63f19f8bb7666ce67e5` / `47a764210ed9f509c0543094c33dc3a77d3dcf8d`.
+- Runner commit/blob: `a7d00801df1dd7782782b82ee4a659d7cba5cfe2` / `862f85dddb367aa756f625276065a5d5d2ee3b23`.
+
+This is a distinct first read-only reconnaissance invocation, not the final IDA probe. The runner must verify its downloaded source blob, compile runner and source, run the source's five helper self-tests and the fake-GitHub archive simulation before it opens CP37/CP38. Then the scout checks pinned local SQLite sizes/SHA-256, exact metadata shapes, raw 0x30-byte headers and vtable/descriptor consistency, and records every distinct class/vtable/descriptor tuple. It opens only the existing CP37/CP38 databases with `mode=ro` and `PRAGMA query_only=ON`; no core, live process, IDA or game memory is accessed, and no SQLite/database writes are performed.
+
+The scout's first real-database read is intentionally the data-reconnaissance step: its entire purpose is to inventory the vtable addresses not retained in the earlier CP70 report. It is not an analyzer that classifies results or promotes any target method. Stop if any internal preflight fails; do not treat report/archive success as a completed CP69 layout result. The terminal transcript and report must be reviewed before writing the IDA-side probe.
+
+Only the SQLite vtable scout command is authorized at this point. No IDA script, IDB modification, semantic rename, slot promotion, or Stage 3/UFunction work is authorized yet. Stage 2 stays OPEN; `FPropertyLayoutValidated=NO`.
