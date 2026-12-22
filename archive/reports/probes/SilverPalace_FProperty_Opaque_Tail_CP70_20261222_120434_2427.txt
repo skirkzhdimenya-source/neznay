@@ -1,0 +1,10 @@
+SILVER PALACE FPROPERTY OPAQUE-TAIL IDENTITY RECONCILIATION — CP70
+CP70_TAG=20261222_120434_2427
+CP70_STATUS=PRECHECK_OR_AUDIT_FAILURE
+ERROR=TimeoutExpired: Command '['/opt/homebrew/opt/python@3.15/bin/python3.15', '-S', '/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp70_20261222_120434_2427_gj1mj7nu/ffield_opaque_tail_identity_reconciliation_cp70.py', 'audit', '--cp37', '/Users/denisrazuvaev/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite', '--cp38', '/Users/denisrazuvaev/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite', '--report', '/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FProperty_Opaque_Tail_CP70_20261222_120434_2427.txt', '--tag', '20261222_120434_2427']' timed out after 30 seconds
+CORE_READS=0
+IDA_ACCESS=NO
+LIVE_PROCESS_ACCESS=NO
+GAME_MEMORY_WRITES=NO
+DATABASE_WRITES=NO
+FPropertyLayoutValidated=NO
