@@ -212,3 +212,33 @@ Next read-only IDA script:
 - Real IDA 9.4 API/database integration remains `NOT_RUN_HERE`; the APIs used are the read-only APIs already present in prior repo probes. The script first checks image base `0x100000000` and aborts address reads if it differs.
 
 No IDB mutation, rename, comment, type change, byte patch, core read or live-process access is part of this step. The result will be used to distinguish the competing slot hypotheses: compare slot-0 return values against each corresponding FFieldClass descriptor and inspect slot-1 return bodies for a stable size-like constant. No slot role is promoted before examining actual IDA output and every vtable variant. Stage 2 remains OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction remains BLOCKED.
+
+
+## CP69 first real IDA vtable pass — observed destructor-pair pattern; method slot still unresolved (2026-12-22)
+
+The user ran the immutable IDA vtable probe in the existing IDA 9.4 database. The reported static checks completed:
+- Image base matched `0x100000000`.
+- All 40/40 vtables were readable from `__const`; all first four entries were aligned targets in `__text` and recognized as IDA functions.
+- Slot cardinalities: slot 0 = 40 unique targets; slot 1 = 40; slot 2 = 16; slot 3 = one shared target.
+- Slot 3 common target: `0x1012DA0D8` (`sub_1012DA0D8`).
+- No IDB names, comments, types, bytes or structures were changed; no process/core/debugger access.
+
+Observed, not promoted:
+- Slot 0 is often a short branch to `nullsub_1458`; several nontrivial property/container bodies access child-property pointers around +0x70/+0x78.
+- Slot 1 commonly calls `nullsub_1458` then branches to the function IDA labels `operator delete(void*)`. This is strongly consistent with the deleting-destructor entry; slot 0 is a paired complete-object-destructor candidate.
+- Slot 2 resolves to 16 unique functions, grouped by the class families recorded in the CP69 findings summary. Their full bodies were not included by the first probe and remain unexamined.
+- Slot 3 is shared by all 40 vtables, but the first pass did not disassemble its body.
+
+Important source/binary discrepancy:
+- The pinned public `Field.h` snapshot used in the earlier CP69 note placed `GetFieldClassPrivate` and `GetFieldSize` before the explicit `FField` destructor.
+- The binary evidence instead makes slots 0/1 look like the complete/deleting destructor pair. The Itanium C++ ABI documents a two-entry virtual destructor pair (complete-object destructor, then deleting destructor), with the latter calling the deallocation function. That supports the *behavioural pattern*, but does not explain the mismatch with the public header's declaration order.
+- Treat the target binary as authoritative. The pinned source snapshot may differ in engine revision, compile-time configuration, or ABI details; exact cause remains UNKNOWN. No virtual slot is named from source order or ordinal alone.
+
+Analyst-generated summary archived at `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_IDA_VTable_CP69_20261222_Findings_Summary.txt`, blob `19f2bf09963dd768dd6524c97cb9018df1c86c60`. It is explicitly a findings summary of the user-supplied transcript, not a byte-for-byte archival copy of that entire transcript.
+
+Next bounded probe:
+- `archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_slot2_targets_probe.py`
+- Commit/blob: `c152a9171cb68781eb864393f3a83c1d3e0a1bec` / `7b68563fb6b7bfd3b7ce757a4b38d4a2568262a2`.
+- It inspects all 16 distinct slot-2 targets plus the single common slot-3 target, records full function disassembly and xrefs, and attempts Hex-Rays pseudocode where available. It makes no IDB changes and assigns no method names.
+
+No GetFieldSize return constant has yet been confirmed. `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
