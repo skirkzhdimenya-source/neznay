@@ -226,6 +226,7 @@ def cp37_metadata_report(lines, db):
     malformed = 0
     malformed_samples = []
     top_samples = {}
+    column_metadata_mismatches = collections.Counter()
 
     query = """
         SELECT address,field_name,field_class,source_metadata_json
@@ -243,6 +244,10 @@ def cp37_metadata_report(lines, db):
             continue
         keyset = tuple(sorted(meta))
         class_keysets[cls][keyset] += 1
+        if meta.get("field_class") != row["field_class"]:
+            column_metadata_mismatches[(cls, "field_class")] += 1
+        if meta.get("name") != row["field_name"]:
+            column_metadata_mismatches[(cls, "field_name_vs_name")] += 1
         for key, value in meta.items():
             top_keys[key] += 1
             key_types[key][value_type(value)] += 1
@@ -303,6 +308,7 @@ def cp37_metadata_report(lines, db):
     counter_line(lines, "CP37_DESCRIPTOR_VALUE_TYPES", descriptor_types)
     counter_line(lines, "CP37_RAW_HEADER_VALUE_TYPES", raw_header_types)
     counter_line(lines, "CP37_RAW_HEADER_HEX_LENGTHS", raw_header_lengths)
+    counter_line(lines, "CP37_COLUMN_VS_METADATA_MISMATCHES", column_metadata_mismatches)
     counter_line(lines, "CP37_CANDIDATE_POINTER_MAP_TYPES", candidate_map_types)
     counter_line(lines, "CP37_CANDIDATE_POINTER_VALUE_STATES", candidate_value_stats)
     for key, values in sorted(candidate_unique.items()):
@@ -384,6 +390,7 @@ def cp38_metadata_report(lines, db):
     metadata_examples = {}
     malformed = 0
     malformed_samples = []
+    column_metadata_mismatches = collections.Counter()
 
     for row in db.execute("""
         SELECT address,field_name,field_class,owner_parent_field_ref,owner_tag,name_match,source_metadata_json
@@ -400,6 +407,14 @@ def cp38_metadata_report(lines, db):
             continue
         keys = tuple(sorted(meta))
         class_keysets[cls][keys] += 1
+        if meta.get("field_class") != row["field_class"]:
+            column_metadata_mismatches[(cls, "field_class")] += 1
+        if meta.get("field_name") != row["field_name"]:
+            column_metadata_mismatches[(cls, "field_name")] += 1
+        if meta.get("owner_parent_field_ref") != row["owner_parent_field_ref"]:
+            column_metadata_mismatches[(cls, "owner_parent_field_ref")] += 1
+        if meta.get("owner_tag") != row["owner_tag"]:
+            column_metadata_mismatches[(cls, "owner_tag")] += 1
         for key, value in meta.items():
             top_keys[key] += 1
             key_types[key][value_type(value)] += 1
@@ -455,6 +470,7 @@ def cp38_metadata_report(lines, db):
                      for cls, values in class_keysets.items()
                      for keys, count in values.items()
                  }))
+    counter_line(lines, "CP38_COLUMN_VS_METADATA_MISMATCHES", column_metadata_mismatches)
     counter_line(lines, "CP38_EXTENSION_READ_STATUS", extension_states)
     counter_line(lines, "CP38_POINTER_SLOTS_LIST_TYPES", pointer_list_types)
     counter_line(lines, "CP38_POINTER_SLOT_OFFSETS", pointer_offsets)
