@@ -177,6 +177,10 @@ def resolve_target(pointer, targets):
     return targets.get(pointer)
 
 
+def new_audit_tracking():
+    return collections.defaultdict(set), []
+
+
 def audit_database(db, report_path, tag):
     counts = verify_database(db)
     targets, registry_count, sdk_type_count = build_target_index(db)
@@ -193,6 +197,7 @@ def audit_database(db, report_path, tag):
     target_classes = collections.Counter()
     target_names = collections.defaultdict(set)
     target_origin_counts = collections.Counter()
+    target_unique_sets, unresolved_soft_samples = new_audit_tracking()
     failures = []
     soft_meta_rows = []
     class_meta_addresses = set()
@@ -466,6 +471,12 @@ def self_test():
     require(SLOT_SPECS[("SoftClassProperty", "+0x70")][0] == "PropertyClass", "SoftClassProperty inherited member")
     tests += 1
     require(UNMAPPED_CANDIDATE == ("SoftClassProperty", "+0x78"), "SoftClassProperty MetaClass candidate")
+    tests += 1
+    target_unique_sets, unresolved_soft_samples = new_audit_tracking()
+    target_unique_sets[("Fixture", "+0x70")].add(0xABC)
+    require(target_unique_sets[("Fixture", "+0x70")] == {0xABC},
+            "audit target-unique accumulator initialization")
+    require(unresolved_soft_samples == [], "audit unresolved-sample accumulator initialization")
     tests += 1
     print("CP61_SELF_TEST=PASS")
     print(f"CP61_SELF_TEST_CASES={tests}")
