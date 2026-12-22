@@ -289,6 +289,24 @@ def build_identity_index(db37, db38):
         descriptor = metadata_field_descriptor(metadata, f"sdk_nested_ffield {row['address']}")
         add_identity(index, row["address"], "NESTED_FFIELD", row["field_name"], row["field_class"], "sdk_nested_ffield", "nested field")
         add_identity(index, descriptor, "FFIELDCLASS_DESCRIPTOR", row["field_class"], "FFieldClass", "sdk_nested_ffield +0x08", "nested descriptor")
+        pointer_slots = metadata.get("pointer_slots_raw")
+        require(isinstance(pointer_slots, list), f"{row['address']}: nested pointer_slots_raw missing or malformed")
+        for pointer_item in pointer_slots:
+            require(isinstance(pointer_item, dict), f"{row['address']}: malformed nested pointer slot")
+            pointer_address = parse_address(pointer_item.get("address"), f"{row['address']} {pointer_item.get('offset')} raw pointer", allow_null=True)
+            uobject = pointer_item.get("uobject")
+            if uobject is None:
+                continue
+            require(isinstance(uobject, dict), f"{row['address']} {pointer_item.get('offset')}: UObject metadata is not an object")
+            uobject_address = parse_address(uobject.get("address"), f"{row['address']} {pointer_item.get('offset')} UObject address")
+            require(pointer_address == uobject_address,
+                    f"{row['address']} {pointer_item.get('offset')}: raw pointer/UObject address mismatch")
+            require(isinstance(uobject.get("name"), str) and uobject.get("name"),
+                    f"{row['address']} {pointer_item.get('offset')}: UObject name missing")
+            require(isinstance(uobject.get("object_class"), str) and uobject.get("object_class"),
+                    f"{row['address']} {pointer_item.get('offset')}: UObject class missing")
+            add_identity(index, uobject_address, "UOBJECT", uobject["name"], uobject["object_class"],
+                         "sdk_nested_ffield.source_metadata_json", "nested raw pointer UObject")
         nested[addr] = {"name": row["field_name"], "class": row["field_class"], "parent": parent, "metadata": metadata}
 
     for row in db37.execute("""
@@ -594,6 +612,17 @@ def create_fixture_db(path37, path38, defect=None):
     if defect == "nested_extension_unreadable":
         nested_slots = [item for item in nested_slots if item["offset"] != "+0x78"]
         extension_status = "UNMAPPED"
+    if defect in {"nested_uobject", "nested_uobject_mismatch", "nested_uobject_conflict"}:
+        raw_address = "0x3000" if defect == "nested_uobject_conflict" else "0x5000"
+        metadata_address = "0x5001" if defect == "nested_uobject_mismatch" else raw_address
+        nested_slots = [
+            {"offset":item["offset"], "address":raw_address, "status":"FILE_BACKED",
+             "uobject":{"address":metadata_address,
+                        "name":"NestedConflict" if defect == "nested_uobject_conflict" else "NestedOnlyObject",
+                        "object_class":"Class", "registry_index":999}}
+            if item["offset"] == "+0x78" else item
+            for item in nested_slots
+        ]
     nested_meta = {"field_name":"Inner","field_class":"BoolProperty","field_class_descriptor":"0xF000",
       "raw_field_header_hex":(0xA001).to_bytes(8,"little").hex()+(0xF000).to_bytes(8,"little").hex()+("00"*16),
       "owner_parent_field_ref":"0x1101","extension_read_status":extension_status,
@@ -646,7 +675,7 @@ def self_test():
                 "CLI overwrite refusal not enforced")
         report_count += 1
         # Negative SQLite fixtures: malformed JSON, dangling owner, nested parent failure, missing column.
-        for defect in ("malformed_metadata","duplicate_json_key","dangling_owner","nested_parent_failure","missing_column","missing_slot","raw_header_descriptor_mismatch"):
+        for defect in ("malformed_metadata","duplicate_json_key","dangling_owner","nested_parent_failure","missing_column","missing_slot","raw_header_descriptor_mismatch","nested_uobject_mismatch"):
             x37,x38 = root/f"{defect}37.sqlite",root/f"{defect}38.sqlite"
             create_fixture_db(x37,x38,defect=defect)
             xo = root/f"{defect}.txt"
@@ -669,6 +698,16 @@ def self_test():
             amb = subprocess.run(ambcmd,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,env=test_env)
             require(amb.returncode == 0 and expected_text in xo.read_text(),
                     f"{defect}: conflicting identity not preserved as ambiguous: "+amb.stdout[-1000:])
+            report_count += 1
+        for defect, expected_text in (("nested_uobject", "BoolProperty +0x78 NESTED KNOWN_UOBJECT=1"),
+                                      ("nested_uobject_conflict", "BoolProperty +0x78 NESTED AMBIGUOUS_WITHIN_FAMILY=1")):
+            x37,x38 = root/f"{defect}37.sqlite",root/f"{defect}38.sqlite"
+            create_fixture_db(x37,x38,defect=defect)
+            xo = root/f"{defect}.txt"
+            uobjcmd = [sys.executable,"-S",str(Path(__file__).resolve()),"audit","--cp37",str(x37),"--cp38",str(x38),"--report",str(xo),"--tag",defect,"--test-fixture"]
+            uobj = subprocess.run(uobjcmd,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,env=test_env)
+            require(uobj.returncode == 0 and expected_text in xo.read_text(),
+                    f"{defect}: nested UObject identity not classified: "+uobj.stdout[-1000:])
             report_count += 1
         x37,x38 = root/"nested_unreadable37.sqlite",root/"nested_unreadable38.sqlite"
         create_fixture_db(x37,x38,defect="nested_extension_unreadable")
@@ -705,8 +744,8 @@ def self_test():
         report_count += 1
     print(f"CP70_SELF_TEST=PASS")
     print(f"CP70_SELF_TEST_CASES={report_count+7}")
-    print(f"CP70_SELF_TEST_NEGATIVE_CASES=7")
-    print(f"CP70_SELF_TEST_AMBIGUITY_CASES=3")
+    print(f"CP70_SELF_TEST_NEGATIVE_CASES=8")
+    print(f"CP70_SELF_TEST_AMBIGUITY_CASES=4")
     print(f"CP70_CLI_INTEGRATION=PASS")
 
 
