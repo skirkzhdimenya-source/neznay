@@ -7857,3 +7857,46 @@ Proceed with an offline, read-only CP37/CP38 opaque-tail identity reconciliation
 CP69 remains DEFERRED. Revisit GetFieldSize/vtable only if the residual identity pass exposes a concrete question that depends on the object-allocation boundary. Stage 2 remains OPEN; no Stage 3/UFunction, FunctionFlags/ParmsSize interpretation or IDA association.
 
 No probe command is authorized: Rule 11 exact CLI, SQLite-fixture, fake-gh and remaining pre-delivery validation gates must be completed before any handoff.
+
+
+## CP70 — FProperty opaque-tail identity reconciliation prepared and pre-delivery-tested (2026-12-22)
+
+CP70 implements the next bounded Stage-2 task from the CP68 residual class matrix. It reads only the existing CP37 Property Navigator and CP38 Nested FFields SQLite databases in read-only mode. It does not open the core, create a dump, attach to the game, read live memory, use IDA, or write game state.
+
+The residual canonical CP37 list is exactly 18 class/slot combinations:
+- BoolProperty +0x78/+0x80; ByteProperty +0x78/+0x80; EnumProperty +0x80/+0x88.
+- FloatProperty +0x70/+0x78; IntProperty +0x70/+0x78; NameProperty +0x70/+0x78.
+- ObjectProperty +0x78/+0x80; StructProperty +0x78/+0x80; TextProperty +0x70/+0x78.
+
+Canonical CP37 rows and nested CP38 rows are classified and reported separately. CP53's expected opaque counts (nonzero rows / unique raw values) are applied only to canonical rows. CP38 nested relation counts are independently checked: ArrayProperty +0x78=7,033; MapProperty +0x70=1,690; MapProperty +0x78=1,690; SetProperty +0x70=336; OptionalProperty +0x70=35.
+
+Identity lookup is restricted to existing indexed identities: canonical FField, nested FField, FFieldClass descriptors (corroborated with raw header +0x08), and UObject identities from CP37's validated registry relations plus CP38 nested `pointer_slots_raw[].uobject` entries whose embedded identity address exactly equals the raw slot address. Conflicting identities are retained as AMBIGUOUS; NULL, unresolved and unreadable-extension outcomes remain explicit. An address match does not, by itself, prove a C++ member name, physical in-object membership, pointer-vs-scalar semantics or a function pointer.
+
+Pinned existing local inputs:
+- CP37 `~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite`: 998,715,392 bytes; SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`.
+- CP38 `~/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite`: 53,800,960 bytes; SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`.
+Expected rows: CP37 sdk_type=40,639, sdk_field=132,274, sdk_property_ref=234,149; CP38 sdk_nested_ffield=10,784, sdk_nested_ffield_relation=10,784.
+
+Committed artifacts:
+- Source `archive/source/tools/core_sdk_explorer/ffield_opaque_tail_identity_reconciliation_cp70.py`; immutable source commit `a185b0ee91c3f165006cfd4a1f6a81e16f1348f1`; blob `0882ec1c1d7219b97dce588313f11aafda0941c1`.
+- Runner `archive/source/tools/core_sdk_explorer/ffield_opaque_tail_identity_reconciliation_cp70_runner.py`; immutable runner commit `4619b05f97b67045d58722f51f560dd8e120b0a6`; blob `26b6be07b8008d56a2df60c55b7f200267fc5766`.
+- Guide `archive/docs/SILVER_PALACE_SDK_FPROPERTY_OPAQUE_TAIL_IDENTITY_CP70.md`; blob `c0873b5a685fafa0f14712250e287c8de61a44ca`.
+
+Actual pre-delivery validation executed on the exact locally tested source/runner bytes:
+- Source `py_compile` and runner `py_compile`: PASS.
+- CP70 self-test and exact CLI/SQLite fixtures: 26 tests PASS, including 8 negative and 4 ambiguity cases. These exercised valid output, exact schema and declared-type checks, manifest/integrity gates, read-only writes rejected, fixture DB bytes unchanged, report overwrite refusal, missing input/column/slot, malformed/duplicate JSON metadata, dangling owner, raw-header descriptor mismatch, nested-parent failures, nested UObject address/identity conflict and unreadable extension.
+- Fake `gh` runner integration: 13 cases PASS (auth, expected 404, upload/readback, identical/conflicting file, transient/permanent readback failure, non-404 API failure, upload failure, byte mismatch, truncated tree, invalid root and probe/archive status separation).
+- Full runner entrypoint end-to-end: success fixture PASS (probe exit 0, archive SUCCESS, 3 archived files); intentionally failed audit PASS (probe exit 1, archive SUCCESS, 3 diagnostic files archived).
+- The test fixtures are synthetic and do not stand in for the user's full databases.
+
+**Real CP37/CP38 audit has NOT yet been run.** The databases exist on the user's Mac but are not available in this assistant runtime. The one remaining user-side action is to run the immutable runner once against those already-existing databases. It automatically archives the report, terminal log and finalization receipt and verifies their Git blob and byte-for-byte readback. The exact command is:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/4619b05f97b67045d58722f51f560dd8e120b0a6/archive/source/tools/core_sdk_explorer/ffield_opaque_tail_identity_reconciliation_cp70_runner.py -o /tmp/sp_cp70_runner.py &&
+test "$(git hash-object /tmp/sp_cp70_runner.py)" = "26b6be07b8008d56a2df60c55b7f200267fc5766" &&
+python3 /tmp/sp_cp70_runner.py
+```
+
+The runner validates the repository root is exactly `archive/` + `j.txt`, keeps `j.txt` unchanged, and requires a complete non-truncated recursive tree. The final status fields must be reviewed separately: `PROBE_EXIT_STATUS`, `GITHUB_ARCHIVE_STATUS`, `REPORT_READBACK`, `TERMINAL_READBACK`, `J_TXT_UNCHANGED`, `ROOT_LAYOUT_VALID`, and `TREE_TRUNCATED`.
+
+CP70 identity results alone do not close FProperty layout. Keep `FPropertyLayoutValidated=NO`, Stage 2 OPEN, Stage 3/UFunction blocked and CP69 deferred. No IDA work is authorized.
