@@ -176,13 +176,13 @@ def validate_matrix_document(matrix):
             start = normalize_ea(fn.get("start"))
             end = normalize_ea(fn.get("end"))
             name = fn.get("name")
-            if not (start <= raw < end) or end <= start or not name:
-                raise ValueError("saved function range does not contain target")
+            if start != raw or end <= start or not name:
+                raise ValueError("saved target is not an exact IDA function entry with valid bounds")
             target_key = raw
             if target_key not in observed_function_targets:
                 observed_function_targets[target_key] = {
                     "start": start, "end": end, "name": name,
-                    "classes": set(), "offsets": set(), "vtables": set(),
+                    "classes": set(), "offsets": set(), "vtables": set(), "rows": 0,
                 }
             item = observed_function_targets[target_key]
             if (item["start"], item["end"], item["name"]) != (start, end, name):
@@ -190,6 +190,7 @@ def validate_matrix_document(matrix):
             item["classes"].add(cls)
             item["offsets"].add(offset)
             item["vtables"].add(vtable)
+            item["rows"] += 1
             target_rows[target_key].append(row)
 
     if len(seen_storage) != 431:
@@ -243,6 +244,8 @@ def validate_matrix_document(matrix):
             raise ValueError(f"function map boundary/name mismatch at 0x{target:X}")
         if set(item.get("classes", [])) != observed["classes"]:
             raise ValueError(f"function class provenance mismatch at 0x{target:X}")
+        if item.get("rows") != observed["rows"]:
+            raise ValueError(f"function qword occurrence count mismatch at 0x{target:X}")
         if {normalize_ea(x) for x in item.get("offsets", [])} != observed["offsets"]:
             raise ValueError(f"function offset provenance mismatch at 0x{target:X}")
         if {normalize_ea(x) for x in item.get("vtables", [])} != observed["vtables"]:
@@ -430,6 +433,12 @@ def build_live_inventory(matrix, validated):
             errors.append(
                 f"CLASSIFICATION_MISMATCH class={cls} storage=0x{storage:X} "
                 f"actual={actual_classification} expected={expected_classification}"
+            )
+            continue
+        if actual_classification == "TARGET_HAS_FUNCTION" and target_segment[2] != "__text":
+            errors.append(
+                f"FUNCTION_TARGET_NOT_TEXT storage=0x{storage:X} "
+                f"actual_segment={target_segment[2]}"
             )
             continue
         if actual_classification == "NON_TEXT_TARGET":
