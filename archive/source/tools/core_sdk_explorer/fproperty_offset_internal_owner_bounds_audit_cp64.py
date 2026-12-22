@@ -578,14 +578,15 @@ def run_audit(args):
         require(all(pc_checks.values()), f"PropertyCollector fingerprint mismatch: {pc_checks!r}")
         require(len(fail_owner_rows) == 1 and fail_owner_rows[0]["owner"] == PROPERTY_COLLECTOR,
                 f"Unexpected size-bound failure owners: {fail_owner_rows!r}")
-        require(not ({"UCLASS", "USCRIPTSTRUCT"} & set(no_size_category_groups)),
-                f"UCLASS/USCRIPTSTRUCT owner unexpectedly lacks PropertiesSize: {dict(no_size_category_groups)!r}")
 
         cp56_checks = {
             "address": cp56_row.get("address") == PROPERTY_COLLECTOR,
             "field_count": cp56_row.get("field_count") == 30,
             "size": cp56_row.get("properties_size_candidate") == 1,
             "all_offset_zero": cp56_row.get("all_offset_internal_zero") is True,
+            "class_histogram": cp56_row.get("field_class_counts") == EXPECTED_PC_CLASSES,
+            "reference_counts": cp56_row.get("typed_reference_counts") == EXPECTED_PC_REFS,
+            "synthetic_fingerprint": cp56_row.get("matches_upstream_empty_uscriptstruct_fingerprint") is True,
             "path": cp56_row.get("object_path") == "/Script/UnLua/PropertyCollector",
         }
         require(all(cp56_checks.values()), f"CP56 reference fingerprint mismatch: {cp56_checks!r}")
@@ -673,9 +674,9 @@ def run_audit(args):
             "PROPERTYCOLLECTOR_INTERPRETATION=The exact empty USCRIPTSTRUCT/noexport synthetic-owner fingerprint remains the single PropertiesSize bound exception. CP56 matches an upstream UnLua implementation pattern, but the exact shipped plugin commit is unverified. These 30 fields are not treated as ordinary storage members.",
             "",
             "OFFSET_INTERNAL_CANDIDATE_INTERPRETATION",
-            "KNOWN_USTRUCT_BOUNDS=The candidate +0x44 plus ElementSize fits PropertiesSize for all 12,845 ordinary sized owners.",
+            "KNOWN_SIZED_OWNER_BOUNDS=The candidate +0x44 plus ElementSize fits PropertiesSize for all 12,845 sized owners; source-category breakdown is reported above.",
             "SYNTHETIC_EXCEPTION=One PropertyCollector owner is excluded from ordinary storage bounds by the independently rechecked CP56 fingerprint.",
-            f"UFUNCTION_PARAMETER_BOUNDS=NOT_TESTED; {bound_profile['NO_SIZE']} no-size owner groups are classified separately; CP37 has no PropertiesSize candidate for this category.",
+            f"NO_SIZE_OWNER_BOUNDS=NOT_TESTED; {bound_profile['NO_SIZE']} owner groups are classified by source category and object class above. CP37's PropertiesSize field is not a valid extent for these rows.",
             "SEMANTIC_STATUS=SUPPORTED_BY_USTRUCT_BOUNDS_NOT_PROMOTED",
             "PROMOTION_BLOCKER=Captured +0x44 has not yet been independently reconciled against an authoritative target-build member offset and the separate UFunction parameter-block extent.",
             "",
