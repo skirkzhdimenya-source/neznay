@@ -8379,7 +8379,7 @@ It pins the exact 40-row (class, vtable EA, expected qword) matrix and all 18 ex
 ### Committed IDA-only probe
 
 - Source: `archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_slot_e8_target_body_probe.py`
-- Final commit: `7231c5a7406530a352f5325ffe4fcb0138e7c74c`
+- Final source commit: `74d346fc5088dea7227a2672b0d5210fca1a0f4b` (restored on top of the current main tree after final integrity validation).
 - Final Git blob: `4a421e6f552c38c1deda08ae8768c51ac35cd8a3`
 
 The probe:
