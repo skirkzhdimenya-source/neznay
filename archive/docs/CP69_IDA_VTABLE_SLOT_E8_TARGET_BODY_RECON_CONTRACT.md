@@ -150,3 +150,48 @@ Still UNKNOWN:
 - Whether the public Unreal header snapshot corresponds to this exact game build.
 
 The next decision after inspecting the 18 bodies must be evidence-based: if their role is unrelated to object sizing, stop pursuing this thunk edge and trace the actual FFieldClass construction/allocation path. Do not proceed to Stage 3/UFunction merely because this subtask is complete.
+
+
+## 6. Actual CP69 IDA run — semantic role resolved (2026-12-22)
+
+Actual report archived at:
+- `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_SlotE8_Targets_CP69_20261222_193044.txt`
+- Git blob: `b4b7553f9f711b5e2c0d9287074b704a1b519d07`
+- 407,186 bytes; 6,177 lines.
+
+The exact final probe source was:
+- `archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_slot_e8_target_body_probe.py`
+- Git blob: `4a421e6f552c38c1deda08ae8768c51ac35cd8a3`
+- Source commit: `74d346fc5088dea7227a2672b0d5210fca1a0f4b`
+
+Actual run validation:
+- 40/40 current vtable +0xE8 qwords matched the exact matrix; 31 classes; 18 unique targets; all 18 function boundaries matched.
+- 18/18 function bodies decoded completely: 2,722 decoded instruction items; zero decode failures.
+- Hex-Rays 18/18 OK; no truncation, no missing pseudocode, no decompiler errors/unavailable cases.
+- IDB unmodified; no process/core/SQLite/live-memory/debugger access.
+- `GETFIELDSIZE_IDENTIFIED=NO`; `FPropertyLayoutValidated=NO`.
+
+### +0xE8 is FProperty::ExportText_Internal, not GetFieldSize
+
+High-confidence identification from the target binary:
+- All 18 decompiled targets have the receiver plus seven explicit arguments, matching Unreal Engine 5.5's documented `FProperty::ExportText_Internal` virtual signature: FString output, value/container pointer, EPropertyPointerType, default value, parent, PortFlags and ExportRootScope.
+- Per-class behaviour confirms text export: Bool builds textual true/false output; Enum resolves enumerator text and an invalid case; Name/Str/Text produce textual representations; object/interface/delegate properties export references/names; array/map/set/optional/struct paths emit composite delimiters and recursively delegate nested export.
+- The common output append helper `sub_100F84DBC` is a direct BL target 41 times across the 18 bodies.
+- Official API signature: https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UObject/FProperty/ExportText_Internal?application_version=5.5
+
+The +0xD8 thunk `0x10129F00C` forwards to vtable +0xE8 after:
+`MOV X7,X6; MOV X6,X5; MOV X5,X4; MOV X4,X3; LDR X8,[X0]; LDR X8,[X8,#0xE8]; MOV W3,#0; BR X8`.
+This shifts later arguments and supplies zero for the new pointer-type parameter. It strongly resembles an adapter from an older ExportTextItem-style virtual signature into ExportText_Internal. The exact name of the wrapper remains unconfirmed and must not be assigned in IDA.
+
+Therefore:
+- Stop probing +0xD8/+0xE8 for GetFieldSize.
+- +0x160 remains a payload/value representation-width candidate (1/2/4/8), not FProperty object size.
+- The actual GetFieldSize slot and concrete object sizes remain UNKNOWN.
+- Zero direct incoming code xrefs at each function entry does not imply the virtual functions are unused; their addresses are referenced via vtable data.
+- `DIRECT_CODE_XREF_TARGET` report rows include intra-function control-flow targets and are not, as a group, an external callee list.
+
+### Next offline step
+
+Reprocess the saved CP69 660-target common-span report together with the 40-vtable tail report. Group constant-return candidate bodies by vtable byte offset and class provenance, excluding +0x160 payload-width implementations. Test whether any other observed virtual offset returns plausible concrete class-instance sizes. Only if the saved artifacts cannot answer the question should the next read-only IDA inspection follow the actual FFieldClass construction/allocator/GetFieldSize call path.
+
+Stage 2 remains OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction remains BLOCKED.

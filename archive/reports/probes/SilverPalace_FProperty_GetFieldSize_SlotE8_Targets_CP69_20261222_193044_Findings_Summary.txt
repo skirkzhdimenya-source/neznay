@@ -1,0 +1,82 @@
+SILVER PALACE FPROPERTY CP69 VTABLE SLOT +0xE8 TARGET BODY RECONNAISSANCE — FINDINGS
+
+Date: 2026-12-22
+Actual IDA report: archive/reports/probes/SilverPalace_FProperty_GetFieldSize_SlotE8_Targets_CP69_20261222_193044.txt
+Git blob: b4b7553f9f711b5e2c0d9287074b704a1b519d07
+Size: 407,186 bytes; 6,177 lines.
+Probe source: archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_slot_e8_target_body_probe.py
+Final source blob: 4a421e6f552c38c1deda08ae8768c51ac35cd8a3
+Source commit: 74d346fc5088dea7227a2672b0d5210fca1a0f4b
+
+ACTUAL IDA RUN
+
+- CP69_SLOT_E8_SELF_TESTS=PASS; 5 cases.
+- ActualImageBase=0x100000000.
+- All 40/40 current vtable +0xE8 qwords matched the exact saved matrix.
+- 40 unique vtable addresses; 31 source classes; 18 unique function targets.
+- All 18 live IDA function ranges matched the saved report boundaries.
+- FUNCTIONS_INSPECTED=18; FUNCTION_ITEMS_ERRORS=0.
+- BODY_DECODE_COMPLETE=18; BODY_DECODE_FAILURES=0.
+- Total decoded instruction items: 2,722.
+- DECOMPILER_OK=18; no pseudocode truncation, no no-pseudocode results, no decompiler errors, no decompiler-unavailable results.
+- Incoming direct code xrefs to each function entry: 0. This is compatible with virtual dispatch through vtable data; it does not mean the functions are unused.
+- IDB_MODIFIED=NO; no rename/comment/byte/type/structure changes; no process attach, live-memory read, game-memory write, core, SQLite or debugger access.
+- GETFIELDSIZE_IDENTIFIED=NO; FPropertyLayoutValidated=NO; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
+
+SEMANTIC IDENTIFICATION OF +0xE8
+
+The strongest interpretation is that the 18 +0xE8 functions are per-class implementations of FProperty::ExportText_Internal, not GetFieldSize.
+
+The public Unreal Engine 5.5 API documents this exact virtual signature:
+  FString& ValueStr,
+  const void* PropertyValueOrContainer,
+  EPropertyPointerType PointerType,
+  const void* DefaultValue,
+  UObject* Parent,
+  int32 PortFlags,
+  UObject* ExportRootScope
+Source: https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UObject/FProperty/ExportText_Internal?application_version=5.5
+
+The decompiled IDA signatures consistently map the object plus seven explicit parameters:
+  a1 = this
+  a2 = output string / FString reference
+  a3 = property value or container pointer
+  a4 = integer enum-like pointer type
+  a5 = default value
+  a6 = parent
+  a7 = port flags
+  a8 = export root scope
+
+The body behaviour independently matches text export:
+- BoolProperty constructs "True"/"F" text.
+- EnumProperty resolves an enum value/name and has an "(INVALID)" case.
+- Numeric property classes share a small body that delegates value-to-text conversion and appends the resulting string.
+- NameProperty, StrProperty and TextProperty convert/quote or append their respective textual representations.
+- Object/class/interface/soft-object and delegate properties build textual references or names.
+- Array, Map, Set, Optional and Struct implementations emit composite delimiters and delegate export of nested values.
+- Across the 18 bodies, direct calls to the common helper sub_100F84DBC appear 41 times; the bodies also contain normal memory-copy, allocation/free, conversion and virtual dispatch operations. This is consistent with building output strings, not returning the allocation size of the FProperty object.
+
+The shared +0xD8 thunk 0x10129F00C is also explained by this signature adaptation. Its eight instructions are:
+  MOV X7, X6
+  MOV X6, X5
+  MOV X5, X4
+  MOV X4, X3
+  LDR X8, [X0]
+  LDR X8, [X8,#0xE8]
+  MOV W3, #0
+  BR X8
+It shifts the later arguments one register to the right, injects zero into the new third explicit argument (W3), then tail-branches through vtable +0xE8. This strongly suggests a compatibility/forwarding wrapper that calls ExportText_Internal with a default EPropertyPointerType value. The exact semantic name of the +0xD8 wrapper itself remains a hypothesis; do not rename it.
+
+BOUNDARY AND LIMITS
+
+- +0xE8 is now ruled out as the GetFieldSize implementation for this property-vtable set with high confidence.
+- The report does not identify FField::GetFieldSize or any concrete FField/FProperty allocation size.
+- The +0x160 family previously observed returning 1/2/4/8 is still best understood as property payload/value representation width, not object allocation size.
+- A zero incoming CodeRefsTo count is expected to be possible for virtual functions whose entrypoints are referenced by vtable data.
+- The output's DIRECT_CODE_XREF_TARGET rows include direct control-flow/code references from decoded instructions, including intra-function branch destinations; do not interpret that entire list as a list of external callees. The actual BL instructions and their destinations remain visible in the report.
+
+NEXT ACTION
+
+Do not spend another probe on +0xD8/+0xE8. Reprocess the already archived CP69 660-target common-span report and the 40-vtable tail report to classify other candidate constant-return implementations by offset and class provenance, while keeping +0x160 separate. Determine whether any slot among the existing saved qwords consistently returns plausible concrete class sizes, or whether the target's GetFieldSize slot is outside the already observed windows. If the saved artifact cannot answer it, inspect the actual FFieldClass construction/allocator/GetFieldSize call path in the existing IDA database. No core, live process, SQLite or IDB edits are required for that offline classification step.
+
+No method has been renamed; no SDK layout is validated. Stage 2 remains OPEN; Stage 3/UFunction remains BLOCKED.

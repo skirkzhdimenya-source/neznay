@@ -8407,3 +8407,43 @@ The exact final source was fetched back from the immutable commit and byte-match
 The next unavoidable integration step is to run this exact pinned file once in the existing IDA database and inspect the resulting report. If any function fails the range gate, stop without attempting to adjust the address matrix; trace the difference against the saved inputs first.
 
 Stage 2 remains OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction remains BLOCKED.
+
+
+## CP69 actual slot +0xE8 run — identified as ExportText_Internal; sizing branch closed (2026-12-22)
+
+The user ran the committed static IDA probe in the existing SilverPalaceClient IDB and uploaded the report.
+
+Report (moved byte-identically from repository root into the canonical probe archive):
+- `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_SlotE8_Targets_CP69_20261222_193044.txt`
+- Git blob `b4b7553f9f711b5e2c0d9287074b704a1b519d07`; 407,186 bytes; 6,177 lines.
+
+Actual result:
+- Self-tests PASS (5).
+- IDA image base `0x100000000`.
+- 40/40 source vtable rows validated; 40 unique tables; 31 class labels; 18 unique +0xE8 function targets.
+- All 18 function start/end records matched exactly.
+- 18/18 bodies fully decoded; 2,722 instruction items; zero decode failures.
+- Hex-Rays 18/18 OK; zero truncation, no-pseudocode, errors or unavailable cases.
+- IDB remained unchanged. No process attach/live-memory/core/SQLite/debugger/game-memory operation.
+- Final flags: `GETFIELDSIZE_IDENTIFIED=NO`, `FPropertyLayoutValidated=NO`, Stage 2 OPEN, Stage 3/UFunction BLOCKED.
+
+### Semantic result
+
+The +0xE8 implementations are high-confidence per-class implementations of `FProperty::ExportText_Internal`, not `GetFieldSize`. Their decompiled receiver-plus-seven-argument signatures match the official UE 5.5 documented signature: output `FString&`, property value/container pointer, `EPropertyPointerType`, default value, parent, PortFlags and ExportRootScope (https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UObject/FProperty/ExportText_Internal?application_version=5.5).
+
+The body semantics confirm this:
+- BoolProperty formats textual true/false; EnumProperty resolves enumerator text/invalid values.
+- Numeric implementations convert scalar values to text.
+- Name, Str and Text paths produce textual values; object/class/interface/soft-object/delegate paths export object references or names.
+- Array, Map, Set, Optional and Struct paths create composite textual representations and delegate nested property exports.
+- The common append-style helper `sub_100F84DBC` is called directly 41 times across the 18 functions.
+
+The common +0xD8 thunk `0x10129F00C` is an 8-instruction argument adapter: it shifts X3/X4/X5/X6 into X4/X5/X6/X7, loads the current object's vtable target at +0xE8, sets W3=0, then tail-branches. This strongly matches a legacy ExportTextItem-style wrapper inserting the `EPropertyPointerType` parameter for ExportText_Internal. Keep the exact +0xD8 method name as UNKNOWN; no IDA rename.
+
+There were zero direct incoming code xrefs to each function entry; this is not evidence that virtual methods are unused because calls can be made through vtable data. The report's `DIRECT_CODE_XREF_TARGET` aggregate includes intra-function branch destinations and must not be read as an external callee-only list.
+
+### Revised next step
+
+The +0xD8/+0xE8 path is closed for GetFieldSize; do not issue another probe for it. Reprocess the already archived CP69 660-target common-span report and the 40-vtable tail report offline. Group constant-return candidates by exact vtable offset and class provenance, excluding the +0x160 payload/value-width family. Determine whether another observed slot returns per-class object-size constants. If not, trace the real FFieldClass construction/allocation/GetFieldSize call path in the current static IDA database.
+
+No allocation size has yet been confirmed. Stage 2 stays OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction stays BLOCKED.

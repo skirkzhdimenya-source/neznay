@@ -242,3 +242,23 @@ Next bounded probe:
 - It inspects all 16 distinct slot-2 targets plus the single common slot-3 target, records full function disassembly and xrefs, and attempts Hex-Rays pseudocode where available. It makes no IDB changes and assigns no method names.
 
 No GetFieldSize return constant has yet been confirmed. `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
+
+
+## CP69 actual +0xE8 target-body result — ruled out as GetFieldSize (2026-12-22)
+
+The immutable report now exists at `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_SlotE8_Targets_CP69_20261222_193044.txt` (407,186 bytes; Git blob `b4b7553f9f711b5e2c0d9287074b704a1b519d07`).
+
+Actual target-IDB run:
+- 40/40 vtable +0xE8 pointer rows matched; 31 classes; 18 unique target functions.
+- All 18 function boundaries matched. All 18 bodies decoded completely (2,722 instruction items; zero decode failures); Hex-Rays succeeded 18/18 without truncation/errors.
+- IDB unchanged; no core, SQLite, live process, debugger or live-memory access.
+
+**Semantic result:** +0xE8 is high-confidence `FProperty::ExportText_Internal`, not `GetFieldSize`. The 18 function signatures and argument roles match the official Unreal Engine 5.5 API signature (FString& ValueStr, property value/container, EPropertyPointerType, DefaultValue, Parent, PortFlags, ExportRootScope). The bodies implement class-specific textual export: scalar formatting, enum/name/object/string/text conversion, and composite array/map/set/optional/struct/delegate representations. Official API: https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UObject/FProperty/ExportText_Internal?application_version=5.5
+
+The shared +0xD8 thunk `0x10129F00C` shifts X3-X6 into X4-X7, sets X3/W3 to zero, then tail-branches to the +0xE8 target. This is consistent with an adapter inserting the new EPropertyPointerType parameter into an older ExportTextItem-style call. The exact +0xD8 wrapper name is still a hypothesis, not an IDA label to promote.
+
+The +0x160 family returning 1/2/4/8 remains a property payload/value-width query candidate, not concrete FProperty object size. Neither +0xE8 nor +0x160 closes Stage 2.
+
+**Next:** stop the +0xD8/+0xE8 branch. Offline-reanalyse the already saved CP69 660-target common-span body report and 40-vtable tail report, grouping immediate-return candidates by vtable offset and class. Keep +0x160 excluded as payload-width evidence. Determine whether another observed slot has per-class constants consistent with concrete object size; otherwise trace the real FFieldClass construction / allocator / GetFieldSize call path in the existing static IDA database.
+
+Stage 2 stays OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction remains BLOCKED.
