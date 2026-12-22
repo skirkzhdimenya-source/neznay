@@ -827,6 +827,7 @@ def cp38_metadata_report(lines, db, canonical_addresses):
 def cp38_relation_report(lines, db, db37, canonical_addresses, nested_addresses):
     emit(lines, "--- CP38 NESTED RELATION INPUTS ---")
     counts = collections.Counter()
+    class_slot_counts = collections.Counter()
     examples = collections.defaultdict(list)
     contract_states = collections.Counter()
     relation_examples = collections.defaultdict(list)
@@ -845,6 +846,7 @@ def cp38_relation_report(lines, db, db37, canonical_addresses, nested_addresses)
         )
         counts[key] += 1
         group = (row["parent_field_class"], row["slot_offset"])
+        class_slot_counts[group] += 1
         if len(examples[group]) < MAX_EXAMPLES:
             examples[group].append(dict(row))
         parent_state, parent_address = parse_address_state(row["parent_field_ref"])
@@ -902,8 +904,9 @@ def cp38_relation_report(lines, db, db37, canonical_addresses, nested_addresses)
                 "parent_pointer_value": parent_values.get(row["slot_offset"]) if isinstance(parent_values, dict) else None,
             })
     counter_line(lines, "CP38_RELATION_CLASS_SLOT_STATUS_COUNTS", counts)
+    counter_line(lines, "CP38_RELATION_CLASS_SLOT_COUNTS", class_slot_counts)
     for key, wanted in sorted(EXPECTED_NESTED_RELATIONS.items()):
-        actual = counts.get(key, 0)
+        actual = class_slot_counts.get(key, 0)
         emit(lines, f"CP38_EXPECTED_RELATION class={key[0]} slot={key[1]} actual={actual} expected={wanted} match={actual == wanted}")
     counter_line(lines, "CP38_RELATION_CONTRACT_STATES", contract_states)
     emit(lines, f"CP38_RELATION_CHILD_SET_MATCH={referenced_children == nested_addresses}")
