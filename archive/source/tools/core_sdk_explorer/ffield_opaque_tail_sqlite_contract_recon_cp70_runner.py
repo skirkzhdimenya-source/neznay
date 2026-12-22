@@ -15,9 +15,9 @@ import time
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "1f2bb9afd06d1c47f9273471d71bb7ca94b6643b"
+SOURCE_COMMIT = "ad39a59273ea89004de5815130a4205daec14e86"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/ffield_opaque_tail_sqlite_contract_recon_cp70.py"
-SOURCE_BLOB = "2a5f1ed1658eaf2c6582a3d4c9bc02104bc85e9c"
+SOURCE_BLOB = "df0fee63a235b43177a9f931ed62c459a8f52c89"
 EXPECTED_J_BLOB = "14e89f27bdb478bc3e0357b42366823d5b2cc785"
 TAG = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}"
 TMP = pathlib.Path(tempfile.gettempdir())
