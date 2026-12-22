@@ -8447,3 +8447,35 @@ There were zero direct incoming code xrefs to each function entry; this is not e
 The +0xD8/+0xE8 path is closed for GetFieldSize; do not issue another probe for it. Reprocess the already archived CP69 660-target common-span report and the 40-vtable tail report offline. Group constant-return candidates by exact vtable offset and class provenance, excluding the +0x160 payload/value-width family. Determine whether another observed slot returns per-class object-size constants. If not, trace the real FFieldClass construction/allocation/GetFieldSize call path in the current static IDA database.
 
 No allocation size has yet been confirmed. Stage 2 stays OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction stays BLOCKED.
+
+
+## CP69 tail +0x1A0…+0x1F8 target-body probe source committed — NOT READY (2026-12-22)
+
+The raw CP69 tail report was normalized into a lossless row matrix and its contract committed before the consumer. The matrix contains 431 rows across 40 vtable windows: 310 function pointers (206 unique targets), 72 non-text targets, 34 null qwords and 15 targets without a segment. Nine of the unique function targets were already inspected in the saved 660-target common-span report; 197 function bodies are new.
+
+New read-only IDA consumer source:
+- `archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_vtable_tail_target_body_probe.py`
+- Commit: `0d1fa5b832a729263b8de0ff3ba7ff399627ae81`
+- Git blob: `31a4eac5319eb853ccaabf551c6d05b4499113ae`
+
+The source:
+- consumes the normalized, pinned matrix JSON from `/tmp/SilverPalace_FProperty_GetFieldSize_VTable_Tail_CP69_Analysis_Matrix.json`;
+- verifies the exact matrix Git blob before parsing;
+- re-reads all 431 qword locations from the existing IDA database;
+- checks source vtable segments, exact raw qword values and producer classifications;
+- requires all 310 function targets to be in `__text` and their live IDA start/end/name records to match exactly;
+- skips nine previously inspected functions and inspects the 197 new target bodies once each;
+- records full decoded disassembly, scalar immediate writes, function completeness and Hex-Rays status;
+- writes a local `/tmp` report and copies output to Clipboard; no automatic GitHub upload;
+- makes no IDB changes and performs no core/SQLite/live-process/debugger/game-memory operation.
+
+Additional integrity evidence from the saved matrix:
+- All 310 function pointer values are in `__text`.
+- All 310 raw function pointer values equal their saved IDA function entry start addresses.
+- All per-function row occurrence counts are retained in the matrix; the latest source now checks row-derived occurrence counts as well as classes, offsets and vtable provenance.
+
+**Important handoff status: NOT READY.** I reviewed the committed source and hardened the live checks, but I could not execute `python3 -m py_compile`, the seven embedded matrix self-tests, or the mock IDA API end-to-end harness in this environment. Real IDA integration is also NOT RUN. The user must not be used as the first syntax/mock integration test. No Terminal download block or IDA launch instruction is authorized yet.
+
+Next engineering action: run syntax validation on the exact immutable source, run all seven matrix self-tests against the exact pinned JSON matrix, and exercise the mock IDA harness including success and negative paths (raw qword mismatch, classification mismatch, non-`__text` function pointer, function range/name mismatch, instruction decode failure/truncation and Hex-Rays unavailable/error/truncated/complete). Only then, if all gates pass, provide the immutable download and exact IDA File → Script file… command.
+
+This remains the bounded CP69 Stage 2 investigation. Do not reopen +0xD8/+0xE8 for GetFieldSize; +0xE8 is identified as `FProperty::ExportText_Internal`. Stage 2 remains OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction BLOCKED.

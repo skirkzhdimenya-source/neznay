@@ -74,3 +74,25 @@ The IDA script must:
 - Output states `GETFIELDSIZE_IDENTIFIED=NO` unless independent evidence proves it; `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
 
 Still unknown after this scan may include: actual target-build `FField::GetFieldSize()` slot, whether it lies beyond the 0x200 observation cap, and actual concrete class allocation sizes. If no suitable candidate is found in this bounded saved window, stop expanding vtable scans speculatively and trace the real `FFieldClass` / allocation / GetFieldSize call path in the existing IDA database.
+
+
+## 7. Current implementation status — source committed, handoff not authorized (2026-12-22)
+
+Implementation source:
+- `archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_vtable_tail_target_body_probe.py`
+- Commit: `0d1fa5b832a729263b8de0ff3ba7ff399627ae81`
+- Git blob: `31a4eac5319eb853ccaabf551c6d05b4499113ae`
+
+The source embeds the 431-row tail matrix provenance and reads the normalized JSON matrix from:
+`/tmp/SilverPalace_FProperty_GetFieldSize_VTable_Tail_CP69_Analysis_Matrix.json`.
+It revalidates the 431 qwords and classifications, checks all 310 function targets and exact function start/end/name records, skips the 9 targets already in the previous common-span report, and is intended to inspect the remaining 197 unique bodies.
+
+Additional hardening before handoff:
+- All 310 saved function qwords are confirmed to be in the `__text` segment.
+- All 310 raw function pointer values equal their saved IDA function start EAs (zero interior-function pointers).
+- The consumer now rejects any live function pointer not in `__text`.
+- The matrix validator now requires exact equality between each function's saved qword occurrence count and its row-derived count.
+
+**Validation status:** static source review only. The exact final source has not yet been run through `python3 -m py_compile` or the mock IDA API harness in this environment. Real IDA integration has also not been run. Therefore it is explicitly **NOT READY**; do not provide a download/run command and do not ask the user to be the first test environment. Keep all roadmap gates unchanged. The source must first pass syntax validation, the seven embedded matrix self-tests against the exact saved matrix, and a mock IDA end-to-end harness covering qword match/mismatch, non-text targets, function-boundary mismatch, function-item decode failure/truncation, and decompiler unavailable/error/complete outcomes.
+
+The matrix and source remain committed for reproducibility, not as authorization to run. Stage 2 OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction BLOCKED.
