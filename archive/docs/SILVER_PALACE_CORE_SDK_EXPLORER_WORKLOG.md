@@ -7628,3 +7628,43 @@ The common process weakness was insufficient integration-level synthetic coverag
 ### Stage-2 status after reviewing the data
 
 Promote the captured-build member identity to `FProperty +0x68 = FName RepNotifyFunc` (`REPNOTIFYFUNC_OFFSET_STATUS=CONFIRMED_IN_CAPTURED_BUILD`), because all 80 actual rows have one exact-pair direct-owner UFunction. Keep `FPropertyLayoutValidated=NO`: this confirms one member only, not the complete FProperty layout. Keep `FNAME_SECOND_WORD_STATUS=RAW_UNINTERPRETED`, `FNAMEPOOL_FULL_LAYOUT_STATUS=NOT_VALIDATED`, roadmap item 2 OPEN. Do not start Stage 3, FunctionFlags/ParmsSize, or IDA association.
+
+
+## Systemic probe-handoff correction — mandatory pre-delivery validation (2026-12-22)
+
+The user correctly called out a repeated pattern: successive probes were being delivered after compile/helper tests but before the full integration contract had been exercised. This shifted debugging and test cycles onto the user's Mac. This is an assistant-side process defect, not random user-machine instability.
+
+### Root causes evidenced by the CP66/CP67 history
+
+1. CP66 first attempt: SQL selected nonexistent `canonical_type_ref`; actual CP37 schema uses `super_struct_ref`. The source was not gated against the exact table schema.
+2. CP66 second attempt: FName was read from FField Owner slot +0x10 rather than FName +0x20. A header test did not use distinct synthetic Owner/Next/FName words to assert every offset.
+3. CP67 first attempt: actual CLI entrypoint passed `argparse` string paths to CP66 `verify_input()`, which expected `pathlib.Path`. Helper tests did not invoke the real CLI entrypoint with parsed types.
+4. CP67 second attempt: same complete FName pairs across several class Outers were classified as globally ambiguous. Tests did not model cross-class duplicate function names or separately verify row classification and gate aggregation.
+5. The old CP67 reused-target histogram counted all global candidate matches, not only exact direct-owner matches.
+6. New GitHub paths naturally returned 404 on existence checks before upload; the runner logged these expected not-found responses with failure-looking exit markers.
+
+### New mandatory standard
+
+Added [`archive/docs/PROBE_PREDELIVERY_VALIDATION.md`](PROBE_PREDELIVERY_VALIDATION.md) and rule 11 to `archive/docs/REPOSITORY_RULES.md`. Future user-run commands require, as applicable:
+- pinned source/dependency/runner blob verification and compilation;
+- unit tests plus permanent regression tests for all previous failures;
+- exact CLI entrypoint integration with actual parsed argument types;
+- SQLite fixtures matching exact `PRAGMA table_info` schemas, manifests and metadata, using read-only/query-only mode;
+- external runner simulation for expected 404, upload/readback, transient failure, conflicts and separate probe/archive statuses;
+- exact handoff/pin/default-path review before producing a command.
+
+A probe is NOT READY when only `py_compile` and helper tests pass. Do not deliver "it compiles, try it". If a required preflight cannot be run in the current environment, state that explicitly; do not imply it passed.
+
+### Reuse existing user-side data
+
+CP67 already produced an 80-row JSONL and all 80 were independently validated by owner-scoped matching. The fixed classifier/aggregate logic was reprocessed against the saved rows. A full 998 MB/54 MB CP37/CP38 scan is unnecessary for that correction and must not be repeated.
+
+### Current CP67 implementation state
+
+- Source with owner-scoped resolution, direct-only reuse histogram and five-owner duplicate-name regression: commit `da4a2a62e31dedf0107a56dd5076611629a5575f`, blob `e20f0e638e756284ec5acd2f7e10525ba22bebb3`.
+- Runner pins that source and requires 11 self-tests; expected existence-check 404s are labeled as expected: commit `d07f4b9a87dfd7f7bee34885343ec88ca6c74e1c`, blob `7e11efdc6a8e4e093bb2ec08f751c9d47b4bd6fb`.
+- The archived user JSONL was verified separately: 80/80 exactly one direct-owner full-pair UFunction, zero owner-scoped violations. Real direct-target reuse only: `SceneComponent::OnRep_Transform` for six fields; `AbilitySystemComponent::OnRep_OwningActor` for two.
+- The 11 revised tests are committed but have not been executed in the user's Mac environment in this cycle. Do not claim them as run/passed. The assistant's current environment could not resolve external GitHub DNS, so local execution of those exact source files was not possible here either. This limitation must be stated when relevant.
+- Captured-build member status is `REPNOTIFYFUNC_OFFSET_STATUS=CONFIRMED_IN_CAPTURED_BUILD`; overall `FPropertyLayoutValidated=NO`, second FName word raw/uninterpreted, full FNamePool layout not validated, roadmap item 2 remains OPEN. No Stage 3/FunctionFlags/ParmsSize/IDA work.
+
+The new validation standard applies to every future probe, not just CP67.

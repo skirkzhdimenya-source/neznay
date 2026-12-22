@@ -130,3 +130,12 @@ Every future probe run block must make these states explicit and separate:
 - `J_TXT_UNCHANGED`, `ROOT_LAYOUT_VALID`, and `TREE_TRUNCATED` — repository invariant checks.
 
 A successful probe with a failed GitHub upload is a locally preserved probe result, not a completed archival step. Never conflate the two.
+
+
+## 11. Mandatory pre-delivery probe validation
+
+A Terminal probe must not be handed to the user on the strength of compilation and helper-level self-tests alone. Before supplying the exact run command, execute the static, unit/regression, exact CLI entrypoint, SQLite-fixture and runner/archive simulation checks applicable to that probe. Pin and verify the exact source/dependency/runner commits and blobs that were tested.
+
+Every observed user-run defect becomes a permanent regression case. Reuse archived outputs after classification/aggregation fixes; do not ask for a second expensive extraction when the existing artifact is sufficient. Distinguish probe exit from archive status and expected pre-upload 404s from real upload failures.
+
+The complete mandatory checklist and CP66/CP67 regression cases are in [PROBE_PREDELIVERY_VALIDATION.md](PROBE_PREDELIVERY_VALIDATION.md). A probe is NOT READY until the applicable gates pass; do not use the user's Mac as the first integration test.
