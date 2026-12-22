@@ -1,0 +1,92 @@
+SILVER PALACE FPROPERTY +0x68 REPNOTIFY FNAME AUDIT — CP66
+CP66_TAG=20261222_083341_23927
+CP37_BYTES=998715392
+CP37_SHA256=20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0
+CP37_SCHEMA=silver-palace-core-sdk-property-refs/1
+CP37_COUNTS={'sdk_type': 40639, 'sdk_field': 132274, 'sdk_property_ref': 234149}
+CP38_BYTES=53800960
+CP38_SHA256=17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd
+CP38_SCHEMA=silver-palace-core-sdk-nested-ffield/1
+CP38_COUNTS={'sdk_nested_ffield': 10784, 'sdk_nested_ffield_relation': 10784}
+
+CP66_TAG=20261222_083341_23927
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=READ_ONLY_CP37_CP38_SQLITE_ONLY
+CORE_READS=0
+NEW_CORE_CAPTURE=NO
+LIVE_PROCESS_ACCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITES=NO
+DATABASE_WRITES=NO
+UPSTREAM_COMMIT=57158df66100894d30bfab1ef1050c8ca62b4707
+UPSTREAM_SOURCE_CONTRACTS={"DataReplication.cpp": {"bytes": 100223, "markers": 2}, "NameTypes.h": {"bytes": 66909, "markers": 3}, "ObjectMacros.h": {"bytes": 136713, "markers": 2}, "Property.cpp": {"bytes": 87119, "markers": 2}, "RepLayout.cpp": {"bytes": 312631, "markers": 1}, "UhtProperty.cs": {"bytes": 115372, "markers": 1}, "UnrealType.h": {"bytes": 309205, "markers": 3}}
+CP37_COUNTS={'sdk_type': 40639, 'sdk_field': 132274, 'sdk_property_ref': 234149}
+CP38_COUNTS={'sdk_nested_ffield': 10784, 'sdk_nested_ffield_relation': 10784}
+
+CAPTURED_POPULATION_AND_FNAME_HEADER_CROSSCHECK
+CANONICAL_FFIELDS=132274
+NESTED_FFIELDS=10784
+TOTAL_FFIELDS=143058
+Ffield_NAME_HEADER_PAIR_MATCHES=143058/143058
+FFIELD_NAME_OFFSET=+0x20; FFIELD_OWNER_OFFSET=+0x10 (not an FName)
+CP38_VALIDATED_RELATION_ROWS=10784
+NESTED_ROOT_OWNER_RESOLUTION={'CANONICAL_OWNER': 10784}
+
+PINNED_SOURCE_MEMBER_SEMANTICS
+FProperty::RepNotifyFunc is declared as FName after the four FProperty link members in UnrealType.h.
+UHT writes RepNotifyFuncUTF8 from RepNotifyName; Property.cpp serializes and copies RepNotifyFunc.
+DataReplication.cpp checks CPF_RepNotify before resolving Property->RepNotifyFunc; RepLayout.cpp resolves the same FName.
+The pinned upstream declarations do not alone prove that the target fork preserves the same physical offset.
+CAPTURED_SLOT_TESTED=field-relative +0x68, sourced from raw CP37/CP38 extension bytes, not followed as a pointer.
+
+CPF_REPNOTIFY FLAG CORRELATION
+CPF_REPNOTIFY_MASK=0x0000000100000000
+CPF_NET_MASK=0x0000000000000020
+REPNOTIFY_FLAGGED_ROWS=80
+REPNOTIFY_NONZERO_FNAME_ROWS=80
+REPNOTIFY_ZERO_FNAME_ROWS=142978
+FLAGGED_WITH_ZERO_FNAME=0
+NONZERO_FNAME_WITHOUT_REPNOTIFY_FLAG=0
+CPF_NET_AND_REPNOTIFY_ROWS=80
+CPF_REPNOTIFY_WITHOUT_CPF_NET_ROWS=0
+FLAGGED_ZERO_EXAMPLES=[]
+UNFLAGGED_NONZERO_EXAMPLES=[]
+
+FNAME_ENTRY_ID CANDIDATE RANGE CHECK
+NONZERO_FNAME_ID_COUNT=80
+ID_OUTSIDE_OBSERVED_BLOCK_OR_CURSOR_RANGE=0
+NAMEPOOL_CURRENT_BLOCK_CANDIDATE=174
+NAMEPOOL_CURRENT_CURSOR_CANDIDATE=0x9348
+ID_FORMULA=BlockIndex=EntryId>>16; OffsetBytes=(EntryId&0xFFFF)*2; confirmed only as high-confidence snapshot candidate for sampled IDs.
+The +0x68 second uint32 is retained as RAW; this audit does not name it Number or DisplayIndex.
+
+EXPORTED UFUNCTION NAME / OUTER MATCHING
+EXPORTED_UFUNCTION_ROWS=23141
+FUNCTION_NAME_GLOBAL_MATCHES=80
+DIRECT_OWNER_UFUNCTION_MATCHES=80
+INHERITED_OWNER_UFUNCTION_MATCHES=0
+GLOBAL_NAME_MATCH_OTHER_OWNER=0
+FUNCTION_NAME_UNRESOLVED=0
+FUNCTION_NAME_AMBIGUOUS=0
+FUNCTION_MATCH_CLASSIFICATION_HISTOGRAM={'DIRECT_OWNER_UFUNCTION_MATCH': 80}
+FUNCTION_UNRESOLVED_OR_AMBIGUOUS_EXAMPLES=[]
+
+FIELDCLASS COVERAGE
+FIELDCLASS_POPULATION={'CANONICAL:ArrayProperty': 7033, 'CANONICAL:BoolProperty': 20576, 'CANONICAL:ByteProperty': 2068, 'CANONICAL:ClassProperty': 746, 'CANONICAL:DelegateProperty': 244, 'CANONICAL:DoubleProperty': 3472, 'CANONICAL:EnumProperty': 4858, 'CANONICAL:FieldPathProperty': 12, 'CANONICAL:FloatProperty': 17187, 'CANONICAL:Int16Property': 40, 'CANONICAL:Int64Property': 846, 'CANONICAL:Int8Property': 56, 'CANONICAL:IntProperty': 12552, 'CANONICAL:InterfaceProperty': 124, 'CANONICAL:LazyObjectProperty': 6, 'CANONICAL:MapProperty': 1690, 'CANONICAL:MulticastInlineDelegateProperty': 857, 'CANONICAL:MulticastSparseDelegateProperty': 40, 'CANONICAL:NameProperty': 3978, 'CANONICAL:ObjectProperty': 18601, 'CANONICAL:OptionalProperty': 35, 'CANONICAL:SetProperty': 336, 'CANONICAL:SoftClassProperty': 49, 'CANONICAL:SoftObjectProperty': 433, 'CANONICAL:StrProperty': 3830, 'CANONICAL:StructProperty': 30440, 'CANONICAL:TextProperty': 407, 'CANONICAL:UInt16Property': 132, 'CANONICAL:UInt32Property': 692, 'CANONICAL:UInt64Property': 141, 'CANONICAL:WeakObjectProperty': 793, 'NESTED:BoolProperty': 96, 'NESTED:ByteProperty': 139, 'NESTED:ClassProperty': 89, 'NESTED:DelegateProperty': 3, 'NESTED:DoubleProperty': 40, 'NESTED:EnumProperty': 405, 'NESTED:FieldPathProperty': 1, 'NESTED:FloatProperty': 407, 'NESTED:Int64Property': 107, 'NESTED:Int8Property': 5, 'NESTED:IntProperty': 1494, 'NESTED:InterfaceProperty': 6, 'NESTED:NameProperty': 677, 'NESTED:ObjectProperty': 1710, 'NESTED:SoftClassProperty': 7, 'NESTED:SoftObjectProperty': 92, 'NESTED:StrProperty': 635, 'NESTED:StructProperty': 4667, 'NESTED:TextProperty': 9, 'NESTED:UInt16Property': 4, 'NESTED:UInt32Property': 91, 'NESTED:UInt64Property': 15, 'NESTED:WeakObjectProperty': 85}
+REPNOTIFY_FLAGS_BY_FIELDCLASS={'ArrayProperty': 12, 'BoolProperty': 15, 'ClassProperty': 2, 'DoubleProperty': 1, 'FloatProperty': 5, 'IntProperty': 2, 'NameProperty': 2, 'ObjectProperty': 17, 'SoftObjectProperty': 1, 'StrProperty': 1, 'StructProperty': 20, 'WeakObjectProperty': 2}
+CPF_NET_FLAGS_BY_FIELDCLASS={'ArrayProperty': 19, 'BoolProperty': 49, 'ByteProperty': 8, 'ClassProperty': 3, 'DoubleProperty': 1, 'EnumProperty': 2, 'FloatProperty': 38, 'IntProperty': 6, 'InterfaceProperty': 1, 'NameProperty': 3, 'ObjectProperty': 37, 'SoftObjectProperty': 1, 'StrProperty': 1, 'StructProperty': 52, 'UInt32Property': 47, 'WeakObjectProperty': 2}
+PLUS_0X68_ZERO_NONZERO_BY_FIELDCLASS={('ArrayProperty', 'NONZERO'): 12, ('ArrayProperty', 'ZERO'): 7021, ('BoolProperty', 'NONZERO'): 15, ('BoolProperty', 'ZERO'): 20657, ('ByteProperty', 'ZERO'): 2207, ('ClassProperty', 'NONZERO'): 2, ('ClassProperty', 'ZERO'): 833, ('DelegateProperty', 'ZERO'): 247, ('DoubleProperty', 'NONZERO'): 1, ('DoubleProperty', 'ZERO'): 3511, ('EnumProperty', 'ZERO'): 5263, ('FieldPathProperty', 'ZERO'): 13, ('FloatProperty', 'NONZERO'): 5, ('FloatProperty', 'ZERO'): 17589, ('Int16Property', 'ZERO'): 40, ('Int64Property', 'ZERO'): 953, ('Int8Property', 'ZERO'): 61, ('IntProperty', 'NONZERO'): 2, ('IntProperty', 'ZERO'): 14044, ('InterfaceProperty', 'ZERO'): 130, ('LazyObjectProperty', 'ZERO'): 6, ('MapProperty', 'ZERO'): 1690, ('MulticastInlineDelegateProperty', 'ZERO'): 857, ('MulticastSparseDelegateProperty', 'ZERO'): 40, ('NameProperty', 'NONZERO'): 2, ('NameProperty', 'ZERO'): 4653, ('ObjectProperty', 'NONZERO'): 17, ('ObjectProperty', 'ZERO'): 20294, ('OptionalProperty', 'ZERO'): 35, ('SetProperty', 'ZERO'): 336, ('SoftClassProperty', 'ZERO'): 56, ('SoftObjectProperty', 'NONZERO'): 1, ('SoftObjectProperty', 'ZERO'): 524, ('StrProperty', 'NONZERO'): 1, ('StrProperty', 'ZERO'): 4464, ('StructProperty', 'NONZERO'): 20, ('StructProperty', 'ZERO'): 35087, ('TextProperty', 'ZERO'): 416, ('UInt16Property', 'ZERO'): 136, ('UInt32Property', 'ZERO'): 783, ('UInt64Property', 'ZERO'): 156, ('WeakObjectProperty', 'NONZERO'): 2, ('WeakObjectProperty', 'ZERO'): 876}
+
+INTERPRETATION
+CP66 validates saved FField-name ID/second-word pairs against the raw FField header at +0x20; +0x10 is the Owner pointer, not FName.
+The +0x68 value is treated as an opaque 64-bit FName candidate; only its low uint32 is tested against saved FNameEntryId-based UFunction identities.
+UFunction matches are classified using exact Name pair plus direct owner / super-struct ancestry. No FunctionFlags, ParmsSize or UFunction physical layout is inspected.
+REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED
+FNAME_SECOND_WORD_STATUS=RAW_UNINTERPRETED
+FNAMEPOOL_FULL_LAYOUT_STATUS=NOT_VALIDATED
+FPropertyLayoutValidated=NO
+UFUNCTION_STAGE_STARTED=NO
+CP66_FAILURE_ROWS=0
+CP66_FAILURE_EXAMPLES=[]
+CP66_CONSISTENCY_STATUS=PASS
+CP66_STATUS=FPROPERTY_PLUS0X68_REPNOTIFY_FNAME_AUDIT_COMPLETE
