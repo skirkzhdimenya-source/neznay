@@ -301,7 +301,7 @@ def self_test():
     require(not is_known_fieldclass_descriptor_name("Unknown", 0x1, 0x1),
             "Unknown descriptor name was accepted")
     print("CP57_SELF_TEST=PASS")
-    print("CP57_SELF_TEST_CASES=16")
+    print("CP57_SELF_TEST_CASES=19")
 
 
 def run_audit(args):
