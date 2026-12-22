@@ -173,7 +173,19 @@ def next_chain_audit(field_rows):
     targets = {row["next_field_ref"] for row in field_rows if row["next_field_ref"] is not None}
     heads = sorted(set(by_address) - targets)
     if len(heads) != 1:
-        return {"head_count": len(heads), "visited": 0, "terminates_null": False, "cycle": False}
+        cycle = False
+        for start in by_address:
+            current_probe = start
+            seen_probe = set()
+            while current_probe is not None and current_probe in by_address:
+                if current_probe in seen_probe:
+                    cycle = True
+                    break
+                seen_probe.add(current_probe)
+                current_probe = by_address[current_probe]["next_field_ref"]
+            if cycle:
+                break
+        return {"head_count": len(heads), "visited": 0, "terminates_null": False, "cycle": cycle}
     current = heads[0]
     seen = set()
     while current is not None:
