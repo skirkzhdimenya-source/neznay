@@ -35,7 +35,7 @@ UPSTREAM_FILES = [
 EXPECTED_J_BLOB = "14e89f27bdb478bc3e0357b42366823d5b2cc785"
 TAG = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}"
 TMP = pathlib.Path(tempfile.gettempdir())
-WORK = pathlib.Path(tempfile.mkdtemp(prefix=f"sp_cp65_{TAG}_"))
+WORK = pathlib.Path(tempfile.mkdtemp(prefix=f"sp_cp66_{TAG}_"))
 SOURCE_FILE = WORK / pathlib.Path(SOURCE_PATH).name
 UPSTREAM_DIR = WORK / "upstream"
 UPSTREAM_DIR.mkdir()
