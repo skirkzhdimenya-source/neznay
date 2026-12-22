@@ -958,6 +958,17 @@ def inspect_cp38(lines, path, cp37_path, canonical_addresses):
         db.close()
 
 
+def verify_readonly_input_unchanged(lines, label, identity):
+    path = pathlib.Path(identity["path"])
+    size_after = path.stat().st_size
+    sha_after = hash_file(path)
+    emit(lines, f"{label}_POST_READ_BYTES={size_after}")
+    emit(lines, f"{label}_POST_READ_SHA256={sha_after}")
+    unchanged = size_after == identity["bytes"] and sha_after == identity["sha256"]
+    emit(lines, f"{label}_READ_ONLY_INPUT_INTEGRITY={'PASS' if unchanged else 'FAIL'}")
+    require(unchanged, f"{label} SQLite file changed during reconnaissance")
+
+
 def run_self_tests():
     valid = json_object('{"va":"0x10","name":"X","class_type":"Class"}', "fixture")
     require(valid["va"] == "0x10" and valid["class_type"] == "Class",
@@ -1192,6 +1203,9 @@ def run_self_tests():
         cli_text = cli_report.read_text(encoding="utf-8")
         require("SCOUT_STATUS=COMPLETE" in cli_text and "CP37_IDENTITY=" in cli_text and "CP38_IDENTITY=" in cli_text,
                 "full CLI report is missing final CP37/CP38 contract sections")
+        require("CP37_READ_ONLY_INPUT_INTEGRITY=PASS" in cli_text
+                and "CP38_READ_ONLY_INPUT_INTEGRITY=PASS" in cli_text,
+                "full CLI did not verify both SQLite inputs remained unchanged")
         require(hash_file(cp37) == hash37 and hash_file(cp38) == hash38,
                 "full CLI integration modified one of its SQLite inputs")
     print("CP70_SQLITE_RECON_SELF_TESTS=PASS")
@@ -1226,6 +1240,10 @@ def main():
     cp37 = inspect_cp37(lines, args.cp37)
     emit(lines, "")
     cp38 = inspect_cp38(lines, args.cp38, cp37["path"], set(cp37["canonical_field_addresses"]))
+    emit(lines, "")
+    emit(lines, "--- READ-ONLY INPUT INTEGRITY AFTER RECONNAISSANCE ---")
+    verify_readonly_input_unchanged(lines, "CP37", cp37)
+    verify_readonly_input_unchanged(lines, "CP38", cp38)
     emit(lines, "")
     emit(lines, "--- INPUT CONTRACT SUMMARY ---")
     emit(lines, f"CP37_IDENTITY={json.dumps(cp37, sort_keys=True)}")
