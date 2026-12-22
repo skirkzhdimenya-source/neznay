@@ -6640,3 +6640,50 @@ Immutable corrected artifacts:
   - Blob `db536e07ac27f06b87646889a06d43072d63d7d9`
 
 Corrected runner remains PREPARED_NOT_RUN on the user's Mac. Next action is the immutable command in the updated CP59 guide. On a user run, confirm py_compile, all 25 self-tests, then inspect every CP59 audit gate and archive readbacks before any semantic conclusion. `FPropertyLayoutValidated=NO`; roadmap item 2 remains OPEN; UFunction/item 3 and IDA association remain blocked.
+
+
+## CP59 actual user run — full +0x38 mask reconciled; ReferenceParm contract anomaly OPEN (2026-12-22)
+
+Run tag: `20261222_052405_55097`.
+
+### Execution and input verification
+
+- Corrected immutable source commit/blob: `d28be40b8686f6be906a8241c247431e536afdd8` / `d3ddfe7dbcc8a0811ac642bcc143c89c00a811fc`.
+- Corrected immutable runner commit/blob: `01757c2e1dc212d59e2205fed8c48199fe27c8c0` / `09f121d049405e8e9f2d23cf3d2ce7304268a357`.
+- `py_compile=PASS`; all `25/25` self-tests passed, including 3 negative cases; self-test exit 0.
+- CP37/CP38 files passed byte-size, SHA-256, schema, manifest and row-count checks; SQLite read-only/query-only.
+- Audit processed 132,274 canonical + 10,784 nested FFields = 143,058. No core reads, no live process, no IDA, no game writes, no new capture.
+- Audit exit 1 / runner exit 1 because its parameter-flag contract gate found inconsistencies; this is a completed data audit with a reported consistency failure, not a Python exception or self-test failure.
+
+### What passed
+
+- All 64 bit-frequency counts match CP58's direct reads exactly; mismatches=0.
+- Pinned header: 60 enum entries including CPF_None; 59 nonzero one-hot bits; highest defined bit 61.
+- No unknown set bits; no bits outside the chosen UE5.4/5.5 profile (0–60).
+- NativeAccessSpecifier mutual-exclusion conflicts=0.
+- +0x38 supports an EPropertyFlags-compatible 64-bit mask.
+- Used bits are 0–11, 13–19, 21, 24–25, 27–34, 36, 39–44, 46–56. Highest used bit=56.
+- CPF_TObjectPtr bit 56 count=6,709. Zero-mask fields=6,615; nonzero=136,443; unique class/mask pairs=3,183; unique raw masks=2,039.
+
+### Unresolved ReferenceParm contract inconsistency
+
+- Bit 27 / CPF_ReferenceParm appears in 4,828 rows.
+- CP59 applies the header contract that CPF_ReferenceParm should also carry CPF_Parm (bit 7) and CPF_OutParm (bit 8).
+- Its displayed first 100 examples all lack one or both required companion bits; the samples shown have neither bit 7 nor bit 8. The diagnostic array is capped at 100, so `PARAMETER_FLAG_IMPLICATION_FAILURES=100` is a sample-cap count, **not an exact population count**. Exact rows missing Parm, OutParm, or both remain unknown.
+- The pinned ObjectMacros.h at commit `57158df66100894d30bfab1ef1050c8ca62b4707`, blob `4356a27f915d034143c55e2be691a0823c7ffdb5`, explicitly comments on CPF_ReferenceParm: “Value is passed by reference; CPF_OutParam and CPF_Param should also be set.” The contract must not be deleted to force PASS.
+- CP59 aggregate `CP59_FAILURE_ROWS=1`; `CP59_CONSISTENCY_STATUS=FAIL`. It is not evidence that the dump or +0x38 slot is corrupt. Need classify flagged rows by canonical/nested kind, exact Owner object class/name, field class, flag combination, and nested parent context before assigning cause.
+- In particular, determine whether CPF_ReferenceParm-only rows are owned by Function/DelegateFunction/SparseDelegateFunction or by ordinary Class/ScriptStruct owners. CP37 stores `owner_type_ref` and joins it to `sdk_type.name/object_class/source_category`; CP38 nested rows point to their parent FField. Use these existing relations rather than a new core/live/IDA probe.
+
+### Archived evidence
+
+Runner archived and byte-readback verified:
+- Report: `archive/reports/probes/SilverPalace_FProperty_Flags_Mask_CP59_20261222_052405_55097.txt`; blob `85de2e3a7d30bfc7416e4ee255f25b9608332e4a`; SHA-256 `a1c68894dc7e3b6b56de3966c378297dee2fa239bd719fbd4c3521d4da2d5665`.
+- Terminal log: `archive/reports/probes/SilverPalace_FProperty_Flags_Mask_CP59_Terminal_20261222_052405_55097.txt`; blob `65b59fd1ce41463197746f9fe334c49593e39ba6`; SHA-256 `6b45497e96045097d9ddd6b6c94c429dd82056d6e6dbf140ec14d461c090c8af`.
+- Finalization receipt: `archive/reports/probes/SilverPalace_FProperty_Flags_Mask_CP59_Finalization_20261222_052405_55097.txt`; blob `1d9c917be9749d2783caf4924804f4c13f385b4e`; SHA-256 `c33384d79e51da935f079f5db53508a30112c3fee40d1b83b082ba455f955711`.
+- Runner finalization confirmed root exactly `archive/` + `j.txt`, j.txt blob `14e89f27bdb478bc3e0357b42366823d5b2cc785` unchanged, recursive tree not truncated.
+
+### Correct interpretation and next action
+
+Earlier assistant wording that the ReferenceParm implication was an over-strict/unsupported rule was incorrect. The pinned header itself specifies the companion flags, so preserve the contract. The exact anomaly population and owner context must be extracted with a focused CP37/CP38-only diagnostic before changing any mask or gate. CP59's current `PARAMETER_FLAG_IMPLICATION_FAILURES=100` reporting cap must not be reused as a total.
+
+Stage 2 remains OPEN; `FPropertyLayoutValidated=NO`; UFunction/item 3 and IDA association remain blocked. Next bounded diagnostic: exact ReferenceParm flag-combination counts and Owner/parent classification using existing CP37/CP38 SQLite only.
