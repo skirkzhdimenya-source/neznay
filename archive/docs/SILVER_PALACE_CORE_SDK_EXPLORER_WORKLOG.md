@@ -7927,3 +7927,34 @@ Runner-only correction (audit source unchanged):
 - CP70 analyzer source remains unchanged at commit `a185b0ee91c3f165006cfd4a1f6a81e16f1348f1`, blob `0882ec1c1d7219b97dce588313f11aafda0941c1`.
 
 The real-data CP70 audit remains PENDING. Reuse the same local CP37/CP38 databases in mode=ro; do not rebuild or re-export them. No findings from the timed-out run may be interpreted as positive or negative identity matches. Keep `FPropertyLayoutValidated=NO`, Stage 2 OPEN, Stage 3/UFunction blocked and CP69 deferred.
+
+
+## CP70 second real invocation — CP38 nested UObject metadata schema mismatch and correction (2026-12-22)
+
+User run tag `20261222_130211_24993`. The 900-second timeout correction worked: the real CP37/CP38 audit launched and exited 1 during identity-index construction, before any residual opaque-tail classifications. The failure was a CP70/CP38 metadata schema mismatch, not a database write, timeout, or evidence that the audited opaque qword was NULL.
+
+CP38's `pointer_details()` stores CP18 `object_meta()` output directly. CP18's exact object schema is `va`, `name`, `class_type`, `class_name`, `outer_name`, `index`. CP70 incorrectly requested `address` and `object_class`; therefore `uobject.get("address")` returned None and generated the misleading `UObject address is NULL` error at nested FField `0x75A1463B0`, extension offset `+0x70`. CP70 now validates raw pointer against `va` and indexes identity using `name` and `class_type`. Positive fixtures were corrected to match the real CP38 schema; the raw/metadata mismatch fixture remains a hard-failure test.
+
+Actual run status:
+- `PROBE_EXIT_STATUS=1`; no identity findings and no success report.
+- `GITHUB_ARCHIVE_STATUS=SUCCESS`; diagnostic report, terminal output and finalization receipt were archived and their readbacks verified.
+- User transcript was archived at `archive/reports/probes/SilverPalace_FProperty_Opaque_Tail_CP70_Chat_Transcript_20261222_130211_24993.md` and read back exactly.
+- Root remained `archive/` + `j.txt`; j.txt blob unchanged `14e89f27bdb478bc3e0357b42366823d5b2cc785`; final recursive tree 624 entries, `truncated=false`.
+- Read-only scope held: `DATABASE_WRITES=NO`, `CORE_READS=0`, `IDA_ACCESS=NO`, `LIVE_PROCESS_ACCESS=NO`, `GAME_MEMORY_WRITES=NO`.
+
+Artifacts for run `20261222_130211_24993`:
+- Diagnostic report blob `f30ca7250bd083c3d8795e734574a1b001d6a7b1`.
+- Terminal log blob `f542b51f8c493428c736e24e9ffc910114815306`.
+- Finalization receipt blob `08d6d2351328b7f0f6b4496c7a591a446f0f1fe8`.
+
+Corrected immutable analyzer source commit/blob: `d55c8538cd91af4ac6d9f23b51f74fc5411a3f32` / `676a4c79ab19f9fe1ad504f91e8fb553fee3e5a0`. Corrected runner commit/blob: `0df63e6604961acc91468431916acd1d078943e5` / `6d5c5728e7cf7c9659748ff0661f07fdf56c1dc1`; source pin readback verified. Runner retains the 900-second audit timeout and runs its compile, self-test and fake-GitHub checks before the real DB audit.
+
+Next: rerun exactly once against the same CP37/CP38 read-only SQLite databases with the new immutable runner. Exact command:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/0df63e6604961acc91468431916acd1d078943e5/archive/source/tools/core_sdk_explorer/ffield_opaque_tail_identity_reconciliation_cp70_runner.py -o /tmp/sp_cp70_runner.py &&
+test "$(git hash-object /tmp/sp_cp70_runner.py)" = "6d5c5728e7cf7c9659748ff0661f07fdf56c1dc1" &&
+python3 /tmp/sp_cp70_runner.py
+```
+
+No new extraction, dump, DB rebuild, live process, IDA or Stage 3 task. Keep `FPropertyLayoutValidated=NO`, Stage 2 OPEN, Stage 3/UFunction blocked and CP69 deferred.
