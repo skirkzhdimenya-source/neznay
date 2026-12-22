@@ -1,5 +1,7 @@
 # Silver Palace FField/FProperty Bool mask and struct extent audit — CP49
 
+**Current status: AUDIT RESULT COMPLETE; TERMINAL-ARCHIVE GAP.** The report for run `20261221_150744_79229` is archived and records `CP49_STATUS=OFFLINE_TARGETED_AUDIT_COMPLETE`. A matching successful-run terminal log/finalization receipt was not found. Do not label the full runner handoff as completely archived until that missing evidence is recovered or explicitly recorded as unavailable. `FPropertyLayoutValidated=NO` remains.
+
 ## Roadmap position
 
 CP49 is a bounded offline audit under roadmap item 2 — FField/FProperty. It follows the completed CP48 reconciliation. Its purpose is to test BoolProperty raw payloads against exact owner/offset grouping and to inspect the child-field extents of the StructProperty target types that failed exact size equality.
@@ -63,4 +65,4 @@ The source was corrected to accept a minimum of four bytes and inspect only the 
 
 ## Current status
 
-**CP49 CORRECTED_PREPARED_NOT_RUN.** CP48 remains the latest completed probe. `FPropertyLayoutValidated=NO`; roadmap item 2 remains OPEN. Do not advance to UFunction item 3.
+**Historical handoff status: CORRECTED_PREPARED_NOT_RUN. Superseded by the successful report below.** The corresponding successful-run terminal log is not present under tag `20261221_150744_79229`; the terminal log in this directory belongs to the earlier failed run `20261221_145920_76211`.
