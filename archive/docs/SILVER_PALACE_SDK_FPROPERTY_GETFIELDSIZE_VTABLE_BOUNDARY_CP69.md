@@ -1,0 +1,97 @@
+# Silver Palace FProperty object extent via FField::GetFieldSize — CP69 research note
+
+**Status: PREPARATION ONLY — no new probe executed; no user command authorized.**
+
+## Question
+
+CP53 retained a raw 0x60-byte window from each known FField address +0x30 through +0x8F. The end of that read window was not a proven allocation boundary. This note identifies a stronger way to recover the actual concrete FField allocation size from the existing static IDA database, without a new core capture or a broad core scan.
+
+## Key API mechanism found
+
+Pinned public Unreal source:
+- Repository: `UnrealEngine/UnrealEngine`
+- Commit: `57158df66100894d30bfab1ef1050c8ca62b4707`
+- File: `Engine/Source/Runtime/CoreUObject/Public/UObject/Field.h`
+- Git blob: `7f3d26ab5d1754c76dca54f70bfc8a9ced23288c`
+
+The header has two important mechanisms:
+
+1. Base `FField` declares virtual `SIZE_T GetFieldSize() const` and its default implementation returns `sizeof(FField)` (around line 633).
+2. The `DECLARE_FIELD_API(TClass, ...)` macro emits a virtual override returning `sizeof(TClass)` (around line 347). The same macro's class-specific allocation operator passes its `InSize` to `FMemory::Malloc(InSize)`. `IMPLEMENT_FIELD(TClass)` constructs the class with `new TClass(InOwner, InName)`.
+
+Consequently, in a target build that uses this implementation pattern, the vtable's `GetFieldSize()` virtual returns the exact compile-time size of the concrete field class, which is also the size passed to its field allocation operator. This is a more direct allocation-boundary witness than trying to infer the size from the last nonzero qword.
+
+**Version caveat:** the pinned public header is a newer public source snapshot, not the exact Silver Palace source tree. The game has been estimated to use UE 5.4/5.5, but that estimate is unverified. Therefore this is a method hypothesis to test against the target binary, not a promoted target-build fact.
+
+## Existing inputs already contain the vtable pointers
+
+No new core dump is required to obtain vtable pointers:
+
+- CP32's canonical FField exporter preserves each source row's raw header as `raw_field_header_hex`; its SDK canonicalization copies the original field metadata into `sdk_field.source_metadata_json`.
+- CP37 preserves `source_metadata_json` for every canonical field.
+- CP38 nested FField metadata explicitly retains `vtable`, `field_class_descriptor`, and `raw_field_header_hex`.
+
+The already-used immutable local SQLite inputs are:
+
+| Input | Local path | Bytes | SHA-256 |
+|---|---|---:|---|
+| CP37 canonical FFields | `~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite` | 998,715,392 | `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0` |
+| CP38 nested FFields | `~/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite` | 53,800,960 | `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd` |
+
+For CP37, extract the runtime vtable pointer from the first little-endian uint64 in `raw_field_header_hex` (absolute FField header offset +0x00); independently verify that the next uint64 at +0x08 equals the saved `field_class_descriptor` where present. For CP38, compare the explicit `vtable` field with the first uint64 in `raw_field_header_hex`. Preserve all mismatches as hard failures.
+
+Existing executable identity:
+- IDA image base: `0x100000000`.
+- Core runtime slide: `0x4D0000`.
+- Static EA conversion: `IDA_EA = runtime_pointer - 0x4D0000`.
+- Existing IDA/core executable identity from CP40/CP36: 223,521,760 bytes; SHA-256 `978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b`; LC_UUID `149022EB5FDB350F8818F8AB7AE9DAA0`.
+
+## Vtable slot ambiguity must be resolved from the target, not assumed
+
+The public `Field.h` has a conditional virtual `GetFieldClassPrivate()` under `UE_WITH_CONSTINIT_UOBJECT`, before `GetFieldSize()`. Consequently:
+
+- with that feature, `GetFieldSize()` is expected at virtual slot 1;
+- without it, `GetFieldSize()` is expected at virtual slot 0.
+
+Do not hardcode either slot as the answer. The target probe must inspect at least slots 0 and 1 (and retain nearby entries for diagnostics) across every distinct vtable represented by the canonical+nested field classes.
+
+A target slot may be accepted as `GetFieldSize()` only when all of the following hold:
+
+1. Its pointer maps through the known slide to an executable IDA segment and a valid code/function entry for every distinct field-class vtable tested.
+2. The code/decompiler evidence demonstrates a constant `SIZE_T` return, not merely a pointer return or a function that happens to read a nearby field.
+3. The returned size is stable for every vtable of the same `field_class`. Identical implementation addresses across classes are acceptable when the concrete `sizeof` values are equal.
+4. The competing `GetFieldClassPrivate()` slot, if present, is independently recognized by its returned class-descriptor pointer or equivalent relocation/data-reference evidence. The two virtual methods must not be confused.
+5. The same slot role is consistent across the complete observed class set. Any unresolved class, non-code target, invalid vtable or inconsistent method layout blocks promotion.
+6. Each returned size is at least the end of every independently established member in that class. In particular, check MapProperty through +0x98 and SetProperty through the end of its captured sparse-layout payload. Do not label later bytes as in-object or out-of-object until the size result supports that classification.
+
+The public declaration alone is not enough. The slot identity and return value must come from the Silver Palace executable in the user's existing IDA database.
+
+## Intended bounded probe scope
+
+The eventual probe is IDA-static plus read-only CP37/CP38 SQLite only:
+
+- no core reads; no new core capture;
+- no process attach or live-memory reads;
+- no game-memory writes;
+- no IDB type, structure, byte, name or comment modifications;
+- one or more representative rows per distinct canonical/nested `field_class`, while retaining all distinct vtable addresses for that class;
+- source report must include field-class populations, vtable pointers, descriptor pointers, slot 0/1 function targets, segment/function classification, disassembly/decomp evidence, inferred size or unresolved status, and maximum independently known member end.
+
+The probe should be a read-only delta report; no semantic function rename is needed. It should preserve the full per-class evidence for every vtable, rather than only a histogram.
+
+## Mandatory pre-delivery validation before any user handoff
+
+The implementation is NOT READY and no invocation command is authorized. Before a user command exists, build and run:
+
+- pure unit tests for raw-header parsing, tagged/untagged pointer handling, runtime-to-IDA address conversion, vtable deduplication, and size-return classification;
+- exact CLI/IDA entrypoint tests with missing, malformed, duplicate and inconsistent metadata;
+- disposable SQLite fixtures matching the exact CP37/CP38 table and manifest schemas, opened with `mode=ro` and `PRAGMA query_only=ON`;
+- an IDA API shim/fixture that proves slot 0/1 classification, valid function/segment checks, unresolved/ambiguous outcomes and class-size invariants;
+- fake-`gh` tests for authentication, expected 404, upload, readback, conflicts, transient/permanent failures and byte mismatch;
+- pinned source/runner blob checks, compilation, exact output paths, and repo root/`j.txt`/recursive-tree invariant verification.
+
+The user must not be the first integration test. The complete gates are specified in `archive/docs/PROBE_PREDELIVERY_VALIDATION.md`.
+
+## Current conclusion
+
+`FField::GetFieldSize()` is the strongest newly discovered route for exact concrete allocation extent. It has not yet been identified in the Silver Palace vtables, and no sizes have been extracted from the target IDB. Until the target-slot proof and all pre-delivery gates pass, retain `FPropertyLayoutValidated=NO`, keep roadmap item 2 OPEN, and do not begin Stage 3/UFunction or IDA association work.
