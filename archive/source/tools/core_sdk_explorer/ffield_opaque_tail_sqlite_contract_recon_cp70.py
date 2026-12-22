@@ -7,6 +7,7 @@ import hashlib
 import json
 import pathlib
 import sqlite3
+import subprocess
 import sys
 import tempfile
 from urllib.parse import quote
@@ -1172,8 +1173,24 @@ def run_self_tests():
             "CP38_RELATION_EXAMPLES",
         ):
             require(marker in report, f"producer-shaped report integration missing {marker}")
+
+        hash37 = hash_file(cp37)
+        hash38 = hash_file(cp38)
+        cli_report = root / "cli_integration_report.txt"
+        cli_command = [
+            sys.executable, "-S", str(pathlib.Path(__file__).resolve()),
+            "--cp37", str(cp37), "--cp38", str(cp38), "--report", str(cli_report),
+        ]
+        cli = subprocess.run(cli_command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=120)
+        require(cli.returncode == 0, "full CLI integration failed: " + cli.stdout.decode("utf-8", "replace")[-3000:])
+        require(cli_report.is_file(), "full CLI integration did not create its report")
+        cli_text = cli_report.read_text(encoding="utf-8")
+        require("SCOUT_STATUS=COMPLETE" in cli_text and "CP37_IDENTITY=" in cli_text and "CP38_IDENTITY=" in cli_text,
+                "full CLI report is missing final CP37/CP38 contract sections")
+        require(hash_file(cp37) == hash37 and hash_file(cp38) == hash38,
+                "full CLI integration modified one of its SQLite inputs")
     print("CP70_SQLITE_RECON_SELF_TESTS=PASS")
-    print("CP70_SQLITE_RECON_SELF_TEST_CASES=8")
+    print("CP70_SQLITE_RECON_SELF_TEST_CASES=9")
 
 
 def main():
