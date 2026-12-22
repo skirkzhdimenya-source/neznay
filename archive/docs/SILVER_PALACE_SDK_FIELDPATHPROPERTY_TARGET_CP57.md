@@ -1,6 +1,6 @@
 # Silver Palace FieldPathProperty +0x70 target materialization — CP57
 
-Status: **CORRECTED_PREPARED_NOT_RUN**. This is a finite stage-2 FField/FProperty audit using the existing CP37 SQLite index and the existing `~/sp.multikey.core`. CP37 supplies only the 12 known FieldPathProperty source addresses, names and Owners; CP57 reads the opaque qword at `source+0x70` directly from the existing core and derives the distinct target set from those reads. It does not scan for addresses or follow target tail pointers.
+Status: **THIRD_REVISION_PREPARED_NOT_RUN**. This is a finite stage-2 FField/FProperty audit using the existing CP37 SQLite index and the existing `~/sp.multikey.core`. CP37 supplies only the 12 known FieldPathProperty source addresses, names and Owners; CP57 reads the opaque qword at `source+0x70` directly from the existing core and derives the distinct target set from those reads. It does not scan for addresses or follow target tail pointers.
 
 ## Why this is the next bounded question
 
@@ -45,12 +45,12 @@ CP57 tests whether the 12 captured `+0x70` values really point to FFieldClass-li
 ### CP57 implementation
 
 - Source: `archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57.py`
-  - Corrected commit: `4eefa61fdac92c3016ed3ffe86838a49c0685f8d`
-  - Corrected blob: `94ac1082a6ea0236f5ee60d9b29362a1732e8d95`
+  - Current commit: `f33680cf32d24ae4177ee1207e41e65342be537d`
+  - Current blob: `34ae05b066af98d861f2630f50fe66e4d496a151`
 - Runner: `archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57_runner.py`
-  - Corrected commit: `bd74b89f12eb70c68cfb4dfb68ca78742cdf5244`
-  - Corrected blob: `a7400cab354fb16bc0720ceeba2cd8a085baafbb`
-- Runner pins the corrected source and five existing reader dependencies, verifies Git blobs, runs `py_compile` and 10 source self-tests, executes the audit, and automatically archives report, terminal log and finalization receipt with Git blob and byte-for-byte readback checks. It also checks the repository root, unchanged `j.txt`, and non-truncated recursive tree.
+  - Current commit: `bf664c029d5d37eec65bf813df30f06144d3cae1`
+  - Current blob: `a5a8354b3bbefc9593df1737cdb23ef1a1a2df4b`
+- Runner pins the corrected source and five existing reader dependencies, verifies Git blobs, runs `py_compile` and 19 source self-tests, executes the audit, and automatically archives report, terminal log and finalization receipt with Git blob and byte-for-byte readback checks. It also checks the repository root, unchanged `j.txt`, and non-truncated recursive tree.
 
 ## Exact CP57 checks
 
@@ -63,10 +63,10 @@ CP57 tests whether the 12 captured `+0x70` values really point to FFieldClass-li
    - Owner tag/pointer matches the CP37 `owner_type_ref`;
    - read exactly one qword directly from the existing core at `source+0x70`; require it to be non-null.
 5. Derive the target set solely from those 12 qwords and require exactly 3 unique values (the count is an expectation inherited from CP53, not a hardcoded list of addresses).
-6. For each discovered target, read exactly 0x20 bytes and decode the first FName through the existing CP14 name pool using the same descriptor-name method CP15 uses for FFieldClass pointers. A target passes the descriptor-name gate only if it resolves to one of the known 30 FFieldClass names. Record the full bounded descriptor bytes and raw qwords at +0x08/+0x10/+0x18 without interpreting/following them.
+6. For each discovered target, read exactly 0x20 bytes and decode the first FName through the existing CP14 name pool using the same descriptor-name method CP15 uses for FFieldClass pointers. The accepted ordinary-name set is the 31 non-None names observed in CP15's full-chain histograms (including Int16Property, which the prior 30-name list accidentally omitted). The base names Field and Property are evaluated separately: their captured qwords at +0x08/+0x10 must match the exact CP57-observed signatures (Field: 0x1/0x1; Property: 0x8000/0x8001). This prevents accepting those two names on FName alone. Preserve the full 0x20-byte descriptor and raw qwords at +0x08/+0x10/+0x18; do not follow the remaining values.
 7. Classify whether each target coincides with an existing UObject registry entry, CP37 canonical FField address, or exported CP37 reflection type. Such collisions fail the descriptor classification rather than being silently accepted.
 
-Expected audit gates: 12/12 source headers validate; all 12 source qwords are read and non-null; exactly 3 unique targets are derived; 3/3 target addresses are file-backed and decode to known FFieldClass names; zero identity collisions.
+Expected audit gates: 12/12 source headers validate; all 12 source qwords are read and non-null; exactly 3 unique targets are derived; ArrayProperty matches the CP15 observed-name set; Field and Property match their captured base-descriptor signatures; 3/3 target descriptors pass the name/signature gate; zero identity collisions.
 
 ## Interpretation limits
 
@@ -79,16 +79,48 @@ Expected audit gates: 12/12 source headers validate; all 12 source qwords are re
 
 The first user run (tag `20261222_040530_25891`) successfully downloaded all inputs, passed `py_compile` for 6 files and passed 8/8 self-tests. The audit failed before opening the core because it incorrectly required a `candidate_pointer_targets` item at `+0x70`; CP37 has no such item by design for this opaque slot. No core reads occurred in that failed attempt.
 
-The corrected source removes that dependency, uses the 12 CP37 field addresses/names/Owners, reads `source+0x70` directly from the existing core, derives the three targets from the read values, and requires their decoded names to match the known 30-name FFieldClass set. The raw user-pasted terminal transcript, runner diagnostic report, terminal log and finalization receipt are all archived separately in `archive/reports/probes/`.
+The third source revision does not require all targets to belong to the ordinary CP15 field-name histogram. It uses the 31 non-None CP15 names, adds the two base descriptors only when their captured +0x08/+0x10 signatures match, and keeps those offset/member labels as candidates. The raw user-pasted terminal transcript, runner diagnostic report, terminal log and finalization receipt are archived separately in `archive/reports/probes/`.
+
+
+## Second corrected-run result — whitelist rejected two base descriptors
+
+The second user run tag was `20261222_041109_28033`.
+
+- The corrected source/runner download and immutable blob checks passed.
+- `py_compile=PASS` for six files; 10/10 source self-tests passed.
+- All 12 FieldPathProperty source headers, CP37 names and Owner values passed. All 12 qwords at `source+0x70` were read successfully and nonzero; exactly three unique targets were derived.
+- The target descriptors decoded to `Field`, `Property` and `ArrayProperty`. The current 30-name whitelist incorrectly omitted all three: it also omitted `Int16Property`, which is present in the CP15 full-chain histogram. The two failures were only the whitelist check for `Field` and `Property`; reads, names and identity-collision checks were successful.
+- Target raw pairs from the user report:
+  - `Field` at `0x10D6EA680`: `+0x08=0x1`, `+0x10=0x1`.
+  - `Property` at `0x10D6EB710`: `+0x08=0x8000`, `+0x10=0x8001`.
+  - `ArrayProperty` at `0x10D6EB750`: `+0x08=0x200000`, `+0x10=0x208001`.
+- Epic's current public FFieldClass API lists Name, Id, CastFlags and ClassFlags members; its EClassCastFlags documentation states that cast flags are inherited. The observed raw pairs are consistent with candidate Id/CastFlags data, including the inherited UField/FProperty/FArrayProperty bits, but they do not prove the exact captured-build offsets or names. References: [FFieldClass API](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/FFieldClass), [EClassCastFlags](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/EClassCastFlags).
+- Core access was read-only: 56 read requests, 0 read failures, 2,575 bytes. No new capture, live process, IDA or game-memory write.
+- Raw report: `archive/reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_20261222_041109_28033.txt`, blob `9b6fc0c14777511e8d7db4905320cc3689fe9ba0`, 15,031 reported bytes, SHA-256 `090dec54c9c81b835e9ee00d5413b1faa68aaac577f7601d3d9198c12a248fe6`.
+- Terminal log: `archive/reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_Terminal_20261222_041109_28033.txt`, blob `f448032d684b2124f289d1bcffb0e48270b1c268`, 22,225 reported bytes, SHA-256 `4078733fa16245fcef4961791f7922d4dfb2c6691a7f565eae3320844284c1e1`.
+- Finalization receipt: `archive/reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_Finalization_20261222_041109_28033.txt`, blob `1347a27f2b755d3e923ed11e593af5921e9dd20c`.
+- User Chat Receipt: `archive/reports/probes/SilverPalace_FieldPathProperty_Targets_CP57_Chat_Receipt_20261222_041109_28033.txt`, blob `5a7eb431f47b12b5691d3cb10d33e73bbf3084ec`. It is explicitly a normalized transcription copied from the full terminal log plus the user's invocation line, not a byte-identical terminal file.
+- Automatic GitHub archival succeeded. Root remained exactly `archive/` and `j.txt`; `j.txt` blob unchanged; recursive tree not truncated.
+
+### Third source revision
+
+- The accepted CP15 ordinary descriptor-name set is corrected to 31 non-None names, including Int16Property.
+- Field and Property are now handled as two base-descriptor candidates with explicit captured-signature checks:
+  - Field: raw +0x08/+0x10 = 1/1.
+  - Property: raw +0x08/+0x10 = 0x8000/0x8001.
+- The report retains the raw bytes and exposes +0x08/+0x10 only as Id/CastFlags candidates; no exact member offsets are promoted.
+- Source: `f33680cf32d24ae4177ee1207e41e65342be537d`, blob `34ae05b066af98d861f2630f50fe66e4d496a151`.
+- Runner: `bf664c029d5d37eec65bf813df30f06144d3cae1`, blob `a5a8354b3bbefc9593df1737cdb23ef1a1a2df4b`.
+- Source self-test count is now 19. Neither the updated source's compile/self-tests nor this third revision's core audit has been run on the user's Mac.
 
 ## Run
 
 Use this immutable macOS Terminal command:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/bd74b89f12eb70c68cfb4dfb68ca78742cdf5244/archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57_runner.py -o /tmp/sp_cp57_runner.py && python3 /tmp/sp_cp57_runner.py
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/bf664c029d5d37eec65bf813df30f06144d3cae1/archive/source/tools/core_sdk_explorer/fieldpath_property_target_materialization_cp57_runner.py -o /tmp/sp_cp57_runner.py && python3 /tmp/sp_cp57_runner.py
 ```
 
 The corrected runner uses the existing CP37 database and existing core; it does not create a dump or contact the live game process.
 
-**Current status: CORRECTED_PREPARED_NOT_RUN.** The first runner's compilation and 8/8 self-tests passed, but the audit failed before core access. Do not treat corrected source compilation, its 10 self-tests or the corrected CP57 audit as passed until this immutable corrected runner has been executed by the user. `FPropertyLayoutValidated=NO`; roadmap item 2 remains OPEN; UFunction/item 3 and IDA association remain blocked.
+**Current status: THIRD_REVISION_PREPARED_NOT_RUN.** The prior audit did read the core but failed its incomplete descriptor-name whitelist; source validation itself passed 12/12. Do not treat the third source's compile, 19 self-tests or updated CP57 audit as passed until this immutable runner has been executed by the user. `FPropertyLayoutValidated=NO`; roadmap item 2 remains OPEN; UFunction/item 3 and IDA association remain blocked.
