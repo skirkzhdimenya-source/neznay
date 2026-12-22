@@ -636,7 +636,10 @@ enum EPropertyFlags : uint64
 
     try:
         parse_epropertyflags_text("""
-enum EPropertyFlags : uint64 { CPF_None = 0, CPF_Bad = 3, };
+enum EPropertyFlags : uint64 {
+    CPF_None = 0,
+    CPF_Bad = 3,
+};
 """)
         raise RuntimeError("Non-one-hot flag value was accepted")
     except RuntimeError as exc:
@@ -644,7 +647,11 @@ enum EPropertyFlags : uint64 { CPF_None = 0, CPF_Bad = 3, };
 
     try:
         parse_epropertyflags_text("""
-enum EPropertyFlags : uint64 { CPF_None = 0, CPF_A = 1, CPF_B = 1, };
+enum EPropertyFlags : uint64 {
+    CPF_None = 0,
+    CPF_A = 1,
+    CPF_B = 1,
+};
 """)
         raise RuntimeError("Duplicate flag bit was accepted")
     except RuntimeError as exc:
