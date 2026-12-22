@@ -122,9 +122,9 @@ def self_test():
     classes, vtables, descriptors = validate_inventory(VTABLES)
     if len(classes) != 31 or len(vtables) != 40 or len(descriptors) != 31:
         raise RuntimeError("inventory self-test failed")
+    row = VTABLES[0]
     if sum(1 for item in VTABLES if item[4] > 0) != 23:
         raise RuntimeError("CP38 shared-population group count self-test failed")
-    row = VTABLES[0]
     bad = list(VTABLES)
     bad[1] = (bad[1][0], *bad[0][1:])
     try:
