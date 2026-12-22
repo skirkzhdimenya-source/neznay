@@ -12,9 +12,9 @@ import traceback
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "b7e207aa3023fd7709018729deb447b3a961905b"
+SOURCE_COMMIT = "2b3695a58cb39d3a2127fc7e2b1e8b7cc877150c"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66.py"
-SOURCE_BLOB = "6d0a813faf6ae93255f2d19283fa31c3698ebd30"
+SOURCE_BLOB = "3f70c2f1d0eea59a87c19a842a510af9aadb4edd"
 UPSTREAM_COMMIT = "57158df66100894d30bfab1ef1050c8ca62b4707"
 UPSTREAM_FILES = [
     ("UnrealType_h", "Engine/Source/Runtime/CoreUObject/Public/UObject/UnrealType.h",
@@ -260,8 +260,8 @@ def main():
     for line in test_output.rstrip().splitlines():
         emit(line)
     if (test_process.returncode or "CP66_SELF_TEST=PASS" not in test_output or
-            "CP66_SELF_TEST_CASES=15" not in test_output):
-        raise RuntimeError("CP66 self-test failed or expected 15-case suite was not reported")
+            "CP66_SELF_TEST_CASES=17" not in test_output):
+        raise RuntimeError("CP66 self-test failed or expected 17-case suite was not reported")
 
     audit_process = subprocess.run(
         [sys.executable, str(SOURCE_FILE), "audit", "--report", str(REPORT),
