@@ -371,8 +371,8 @@ def fake_gh_self_test():
         env = fake_env(root, state)
         failed_report = root / "probe_failed.txt"
         failed_log = root / "probe_failed_terminal.txt"
-        failed_report.write_text("diagnostic failure report\\n", encoding="utf-8")
-        failed_log.write_text("PROBE_EXIT_STATUS=1\\n", encoding="utf-8")
+        failed_report.write_text("diagnostic failure report\n", encoding="utf-8")
+        failed_log.write_text("PROBE_EXIT_STATUS=1\n", encoding="utf-8")
         simulated_probe_status = 1
         archive_file(failed_report, "FAKE_PROBE_FAILURE_REPORT", env)
         archive_file(failed_log, "FAKE_PROBE_FAILURE_TERMINAL", env)
@@ -447,9 +447,9 @@ def main():
         diagnostic_report("CP70 reconnaissance did not reach report creation")
         repo_state(label="PRE_ARCHIVE")
         archive_file(REPORT, "CP70_RECON_REPORT")
-        TERMINAL.write_text("\\n".join(EVENTS) + "\\n", encoding="utf-8")
+        TERMINAL.write_text("\n".join(EVENTS) + "\n", encoding="utf-8")
         archive_file(TERMINAL, "CP70_RECON_TERMINAL")
-        RECEIPT.write_text("\\n".join([
+        RECEIPT.write_text("\n".join([
             "SILVER PALACE CP70 SQLITE RECON FINALIZATION RECEIPT",
             f"CP70_RECON_TAG={TAG}",
             f"PROBE_EXIT_STATUS={PROBE_EXIT_STATUS}",
@@ -459,7 +459,7 @@ def main():
             "NO_DATABASE_WRITES=YES", "NO_CORE_READS=YES", "NO_IDA_ACCESS=YES",
             "NO_LIVE_PROCESS_ACCESS=YES", "NO_GAME_MEMORY_WRITES=YES",
             *("ARCHIVED="+json.dumps(item, sort_keys=True) for item in ARCHIVED),
-        ]) + "\\n", encoding="utf-8")
+        ]) + "\n", encoding="utf-8")
         archive_file(RECEIPT, "CP70_RECON_RECEIPT")
         final = repo_state(label="FINAL")
         GITHUB_ARCHIVE_STATUS = "SUCCESS" if (
