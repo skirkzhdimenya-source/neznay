@@ -13,7 +13,7 @@ Download and run:
 
     mkdir -p ~/SilverPalaceMapInventory
     cd ~/SilverPalaceMapInventory
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/ReviewActorInventory.py" -o ReviewActorInventory.py
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/tools/map_asset_inventory/ReviewActorInventory.py" -o ReviewActorInventory.py
     python3 ReviewActorInventory.py /tmp/SilverPalace_MainMiddleNear
 
 Outputs are written to:
@@ -33,8 +33,9 @@ Scores are only a triage aid. A high score is not proof that an actor is a puzzl
 - \`ReviewCandidates.py\` ranks path/name candidates from that inventory.
 - \`CheckMissingKeys.py\` checks whether selected GUIDs already have entries in macOS Keychain without printing key bytes.
 - The current-map key-probe/capture helpers are retained for historical reproducibility only and are not part of the current workflow.
+- `CaptureCurrent33Core.sh` is historical only. It now refuses to start when `~/sp.multikey.core` already exists, and it does not delete or replace that file. Do not run it for the current offline SDK work.
 
-Never print or commit AES key bytes. Record only GUID, container provenance, mount status, and non-secret fingerprints.
+AES key-material policy for this project: the user explicitly requires the saved GUID-to-key mappings to remain in `archive/data/AES_Key.txt`. Preserve all existing mappings and append newly recovered mappings when needed; do not delete, redact, or replace previously saved entries. Routine reports should identify keys by GUID, container provenance, mount status, and non-secret fingerprints rather than dumping key bytes.
 
 ## Inspect the TreasureChest actor in its World Partition cell
 
@@ -47,8 +48,8 @@ Run from the existing `~/SilverPalaceMapInventory` folder:
     cd ~/SilverPalaceMapInventory
     mkdir -p chest_probe
     cd chest_probe
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/ChestProbe.csproj" -o ChestProbe.csproj
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/Program.cs" -o Program.cs
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/tools/map_asset_inventory/chest_probe/ChestProbe.csproj" -o ChestProbe.csproj
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/tools/map_asset_inventory/chest_probe/Program.cs" -o Program.cs
     rm -f /tmp/SilverPalace_TreasureChest_Probe.txt
     dotnet run --project ChestProbe.csproj -- /tmp/SilverPalace_AES_Key_All342.txt /tmp/SilverPalace_TreasureChest_Probe.txt
     grep -A35 -E 'IMPORT_DETAIL (SkeletalMesh|SkinnedAsset)' /tmp/SilverPalace_TreasureChest_Probe.txt
@@ -286,7 +287,7 @@ The provider callback `sub_107D14EBC` copies a fixed 32-byte constant from `__co
 Do not run the previous `ChestProbe.csproj` / `Program.cs` for this zero-GUID test: its no-match branch performs the already completed wide core scan. Use the isolated project instead; it explicitly excludes the existing `Program.cs`:
 
     cd ~/SilverPalaceMapInventory/chest_probe
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/DefaultKeyProbe.csproj" -o DefaultKeyProbe.csproj
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/tools/map_asset_inventory/chest_probe/DefaultKeyProbe.csproj" -o DefaultKeyProbe.csproj
     curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/e6b8f128dc10419456260d95195c6a1e29fd4ea0/tools/map_asset_inventory/chest_probe/DefaultKeyProbe.cs" -o DefaultKeyProbe.cs
     dotnet run --project DefaultKeyProbe.csproj
 
@@ -316,7 +317,7 @@ The current probe checks that the exact reader is mounted, resolves package ID `
 Run from `~/SilverPalaceMapInventory/chest_probe`:
 
 ```bash
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/DefaultKeyProbe.cs" -o DefaultKeyProbe.cs
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/tools/map_asset_inventory/chest_probe/DefaultKeyProbe.cs" -o DefaultKeyProbe.cs
 dotnet run --project DefaultKeyProbe.csproj
 ```
 
@@ -332,7 +333,7 @@ Run:
 
 ```bash
 cd ~/SilverPalaceMapInventory/chest_probe
-curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/tools/map_asset_inventory/chest_probe/ChestMeshExport.csproj" -o ChestMeshExport.csproj
+curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/tools/map_asset_inventory/chest_probe/ChestMeshExport.csproj" -o ChestMeshExport.csproj
 curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/e8a564358bd8f89d4accaec44e384fdccbc913fd/tools/map_asset_inventory/chest_probe/ChestMeshExport.cs" -o ChestMeshExport.cs
 dotnet run --project ChestMeshExport.csproj
 ```
