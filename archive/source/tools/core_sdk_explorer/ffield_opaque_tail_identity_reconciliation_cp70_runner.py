@@ -46,25 +46,37 @@ def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def run(args, label, env=None, check=False):
+def run(args, label, env=None, check=False, timeout=30):
     env = os.environ if env is None else env
     emit(f"{label}_COMMAND=" + " ".join(str(x) for x in args))
     command = list(args)
     if command and command[0] == "gh" and env and env.get("FAKE_GH_SCRIPT"):
         command = [sys.executable, "-S", env["FAKE_GH_SCRIPT"], *command[1:]]
-    proc = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env, timeout=30)
-    output = proc.stdout or b""
+    timed_out = False
+    try:
+        proc = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env, timeout=timeout)
+        output = proc.stdout or b""
+        return_code = proc.returncode
+    except subprocess.TimeoutExpired as exc:
+        timed_out = True
+        output = exc.stdout or b""
+        if isinstance(output, str):
+            output = output.encode("utf-8", "replace")
+        return_code = 124
+        emit(f"{label}_TIMEOUT_LIMIT_SECONDS={timeout}")
+        emit(f"{label}_TIMED_OUT=YES")
     try:
         display = output.decode("utf-8")
     except UnicodeDecodeError:
         display = f"<binary output: {len(output)} bytes sha256={sha256(output)}>"
-    emit(f"{label}_EXIT={proc.returncode}")
+    emit(f"{label}_EXIT={return_code}")
     if display:
         for line in display.rstrip("\n").splitlines():
             emit(line)
-    if check and proc.returncode:
-        raise RuntimeError(f"{label} failed with exit {proc.returncode}")
-    return proc.returncode, output
+    if check and return_code:
+        reason = f"timed out after {timeout} seconds" if timed_out else f"failed with exit {return_code}"
+        raise RuntimeError(f"{label} {reason}")
+    return return_code, output
 
 
 def gh(args, label, env=None, check=True):
@@ -417,7 +429,10 @@ def main():
         ]
         if args.test_fixture:
             audit_args.append("--test-fixture")
-        PROBE_EXIT_STATUS, _ = run(audit_args, "CP70_AUDIT")
+        audit_timeout = 900
+        emit(f"CP70_AUDIT_TIMEOUT_LIMIT_SECONDS={audit_timeout}")
+        emit("CP70_AUDIT_PROGRESS=STARTED; hashing and read-only validation of CP37/CP38 may take several minutes")
+        PROBE_EXIT_STATUS, _ = run(audit_args, "CP70_AUDIT", timeout=audit_timeout)
         if not REPORT.is_file() or REPORT.stat().st_size == 0:
             diagnostic_report(f"CP70 audit exit={PROBE_EXIT_STATUS}; no report produced")
         GITHUB_ARCHIVE_STATUS = "PENDING"
