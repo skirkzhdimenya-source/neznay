@@ -1,6 +1,6 @@
 # Silver Palace FProperty header candidate discrimination — CP63
 
-Status: **PREPARED_NOT_RUN**. CP63 is a bounded continuation of roadmap item 2 (FField/FProperty). The source and runner are committed to \`main\` and read back. No CP63 macOS \`py_compile\`, self-test or CP37/CP38 audit result is claimed yet. \`FPropertyLayoutValidated=NO\` remains.
+Status: **COMPLETE — USER-RUN PASS**. CP63 has executed against the saved CP37/CP38 SQLite indexes. It falsified the captured-slot hypotheses `+0x34=ArrayDim` and `+0x40=RepIndex`; it did not assign replacement member names. `+0x44` remains an unpromoted `Offset_Internal` candidate. `FPropertyLayoutValidated=NO` remains.
 
 ## Purpose
 
@@ -99,8 +99,40 @@ Runner:
 curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/aef4860af8d6702ed888c24f02a3684875363b22/archive/source/tools/core_sdk_explorer/fproperty_header_candidate_discrimination_cp63_runner.py -o /tmp/sp_cp63_runner.py && python3 /tmp/sp_cp63_runner.py
 \`\`\`
 
-**PREPARED_NOT_RUN.** The current assistant environment has not executed the Mac runner, source \`py_compile\`, self-tests or the CP37/CP38 audit. Do not treat the hypotheses as resolved until the user-run transcript and archived full report are inspected.
+**RUN COMPLETE.** The exact user-run transcript and full report have been archived. Runner markers: `PY_COMPILE=PASS`, `CP63_SELF_TEST_CASES=19`, `CP63_AUDIT_EXIT=0`, `CP63_FAILURE_ROWS=0`, `PROBE_EXIT_STATUS=0`, `GITHUB_ARCHIVE_STATUS=SUCCESS`.
 
 ## Stage-2 gate unchanged
 
 Even a clean CP63 result discriminates only these candidate slots. Keep \`FPropertyLayoutValidated=NO\` and roadmap item 2 OPEN until the remaining common-header and subclass payload gates close. Do not start UFunction/item 3 or IDA association.
+
+
+## Actual CP63 run — 2026-12-22
+
+Run tag: `20261222_070950_93420`.
+
+| Gate | Result |
+|---|---:|
+| Immutable source + pinned upstream blobs | VERIFIED |
+| `py_compile` | PASS |
+| Self-tests | 19/19 PASS (2 negative cases) |
+| CP37/CP38 audit | PASS |
+| Failure rows | 0 |
+| Probe exit | 0 |
+| GitHub auto-archive + readback | SUCCESS |
+
+### Captured-slot findings
+
+- `+0x34`: 143,058/143,058 zero; positive 0; negative 0. Since the pinned `FProperty::GetSize()` contract multiplies by a positive `ArrayDim`, `+0x34=ArrayDim` is **FALSIFIED** for this captured candidate population. `+0x30` was positive in 143,058/143,058 rows and remains an ElementSize-like candidate. No replacement name is assigned to `+0x34`.
+- `+0x40`: 143,058/143,058 zero. The audit found 270 canonical `CPF_Net=0x20` rows, all with UCLASS owners; 52 owner groups, including 33 multi-property groups, had 218 duplicate candidate-index collisions. All candidate values were in uint16 range, but the repeated zero indexes contradict the pinned `Class.cpp` distinct-`RepIndex` assignment contract. `+0x40=RepIndex` is **FALSIFIED** for this captured candidate population. No replacement name is assigned.
+- `+0x44`: nonnegative 143,058/143,058; negative 0; missing 0. CP63 retains it only as an `Offset_Internal` candidate, not a confirmed member mapping. CP58 owner-bounds profile remains PASS 12,845 / FAIL 1 (PropertyCollector synthetic-owner exception) / NO_SIZE 19,880.
+
+The upstream snapshot is pinned at `57158df66100894d30bfab1ef1050c8ca62b4707`; it is a reference contract, not proof the game's fork is identical. A falsified slot candidate does not prove which member is stored there. No raw flags or values were modified.
+
+### Archived artifacts
+
+- Full report: [CP63 report](https://github.com/skirkzhdimenya-source/neznay/blob/main/archive/reports/probes/SilverPalace_FProperty_Header_Candidate_CP63_20261222_070950_93420.txt) — 18,087 bytes; SHA-256 `2e6d2ad2ccc6b696e8a2078204bbb8d88d6e6a7f147f583c090c2ca55c986b57`; Git blob `fa5b0de15cec716a8a06b7254565e2202b60f23b`.
+- Runner terminal log: [CP63 terminal log](https://github.com/skirkzhdimenya-source/neznay/blob/main/archive/reports/probes/SilverPalace_FProperty_Header_Candidate_CP63_Terminal_20261222_070950_93420.txt) — 3,269 bytes; SHA-256 `ef0eb7f1f0aac28d59142c83f964b10eed19134dfec1e6bab1f6806b118e3971`; Git blob `9b4e959236f73cf75722beab5ecec9e6e4433eb2`.
+- Finalization receipt: [CP63 finalization receipt](https://github.com/skirkzhdimenya-source/neznay/blob/main/archive/reports/probes/SilverPalace_FProperty_Header_Candidate_CP63_Finalization_20261222_070950_93420.txt) — 1,594 bytes; Git blob `2f7dbda7603e3e8706aa1bb9de216c4ef2f7cc31`.
+- User-pasted transcript is saved separately as a normalized Chat Receipt, not a byte-identical local log.
+
+The pre-archive existence checks returned HTTP 404 because those timestamped files did not yet exist; subsequent upload, Git blob checks and readbacks succeeded. Stage 2 remains OPEN: `FPropertyLayoutValidated=NO`. UFunction and IDA remain blocked.

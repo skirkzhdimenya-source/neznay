@@ -7081,3 +7081,61 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/aef486
 ### Gate remains unchanged
 
 CP63 can only falsify or leave unresolved the two tested candidate mappings. Keep FPropertyLayoutValidated=NO and roadmap item 2 OPEN. Do not start UFunction/item 3 or IDA association.
+
+
+## CP63 executed — +0x34 ArrayDim and +0x40 RepIndex candidates falsified (2026-12-22)
+
+### Run and gates
+
+User-run tag: `20261222_070950_93420`. The user supplied the complete terminal transcript; it is archived separately as a normalized Chat Receipt (not byte-identical to the local terminal log).
+
+- Scope: `READ_ONLY_CP37_CP38_SQLITE_ONLY`.
+- No new core capture; core reads 0; no live process, IDA access, game-memory writes, or SQLite database writes.
+- CP37 identity verified: 998,715,392 bytes; SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`; counts 40,639 sdk_type / 132,274 sdk_field / 234,149 sdk_property_ref.
+- CP38 identity verified: 53,800,960 bytes; SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`; counts 10,784 sdk_nested_ffield / 10,784 sdk_nested_ffield_relation.
+- Immutable source and all three pinned upstream files downloaded and verified against Git blobs.
+- `py_compile=PASS`; 19/19 self-tests passed (2 negative cases); audit exit 0; consistency PASS; failure rows 0; runner exit 0.
+
+### Confirmed negative results
+
+**`+0x34 = FProperty::ArrayDim` is falsified for the captured candidate population.**
+
+- All 143,058 canonical+nested rows had `+0x34=0`; positive=0; negative=0.
+- The pinned upstream `FProperty::GetSize()` contract returns `ArrayDim * GetElementSize()`; a usable array dimension must be positive.
+- `+0x30` ElementSize-like candidate was positive in 143,058/143,058 rows, with 0 missing and 0 nonpositive.
+- No alternate member name is assigned to `+0x34`.
+
+**`+0x40 = FProperty::RepIndex` is falsified for the captured candidate population.**
+
+- All 143,058 candidate rows had `+0x40=0`.
+- Pinned `CPF_Net=0x20` mask matched 270 canonical rows; nested CPF_Net rows=0.
+- All 270 canonical CPF_Net owners resolved and all had source category UCLASS.
+- Owner grouping produced 52 UCLASS groups; 33 groups had multiple CPF_Net properties. All candidate +0x40 values in these groups were 0, yielding 218 duplicate collisions across the 33 groups.
+- No candidate value was outside uint16 range; unresolved owners=0.
+- The pinned `Class.cpp` source assigns distinct RepIndex values to eligible direct CPF_Net properties owned by a UCLASS and advances ClassReps per ArrayDim. The repeated zero candidates contradict that contract.
+- No alternate member name is assigned to `+0x40`.
+
+**`+0x44` remains an unconfirmed `Offset_Internal` candidate.**
+
+- Nonnegative=143,058; negative=0; missing=0.
+- CP58 owner-bounds profile remains PASS 12,845 / FAIL 1 / NO_SIZE 19,880; the single failure is the known PropertyCollector synthetic-owner exception.
+- CP63 does not independently promote the semantic name. The pinned upstream commit is a reference snapshot only; the exact Silver Palace engine fork/revision is not proven identical.
+
+### Archived evidence
+
+- Full raw report: `archive/reports/probes/SilverPalace_FProperty_Header_Candidate_CP63_20261222_070950_93420.txt` (18,087 bytes; SHA-256 `2e6d2ad2ccc6b696e8a2078204bbb8d88d6e6a7f147f583c090c2ca55c986b57`; Git blob `fa5b0de15cec716a8a06b7254565e2202b60f23b`).
+- Runner terminal log: `archive/reports/probes/SilverPalace_FProperty_Header_Candidate_CP63_Terminal_20261222_070950_93420.txt` (3,269 bytes; SHA-256 `ef0eb7f1f0aac28d59142c83f964b10eed19134dfec1e6bab1f6806b118e3971`; Git blob `9b4e959236f73cf75722beab5ecec9e6e4433eb2`).
+- Finalization receipt: `archive/reports/probes/SilverPalace_FProperty_Header_Candidate_CP63_Finalization_20261222_070950_93420.txt` (1,594 bytes; Git blob `2f7dbda7603e3e8706aa1bb9de216c4ef2f7cc31`).
+- User-pasted output: `archive/reports/probes/SilverPalace_FProperty_Header_Candidate_CP63_Chat_Receipt_20261222_070950_93420.txt`, explicitly normalized rather than byte-identical to the local terminal log.
+
+Runner GitHub archive succeeded: report, terminal log and finalization receipt each had verified Git blob/byte readback. Initial HTTP 404 existence checks were expected for not-yet-created timestamped paths; they did not prevent successful upload. Runner's final checks: root exactly `archive/` + `j.txt`; j.txt blob unchanged `14e89f27bdb478bc3e0357b42366823d5b2cc785`; recursive tree complete, `truncated=false`, 569 entries at runner finalization.
+
+### Interpretation and next bounded work
+
+The two candidate slots are now rejected, but their actual member meanings remain unknown. Do not assign substitute names from positional expectations or upstream member order. Keep +0x30 as ElementSize-like, +0x38 as raw flags, and +0x44 as Offset_Internal candidate until direct captured evidence closes each mapping.
+
+Next bounded probe should focus on +0x44 / Offset_Internal: extend the owner-bounds analysis for the 19,880 rows with no available owner size, isolate the single PropertyCollector synthetic-owner exception, and seek independent owner-relative or source-level confirmation. Keep all work on saved CP37/CP38 SQLite and pinned source references. Do not use a zeroed candidate as evidence for another member name.
+
+### Stage-2 gate unchanged
+
+`FPropertyLayoutValidated=NO`; roadmap item 2 remains OPEN. Do not begin UFunction/item 3 or IDA association.
