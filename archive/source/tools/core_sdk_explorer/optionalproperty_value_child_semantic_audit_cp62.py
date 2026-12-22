@@ -431,7 +431,7 @@ def audit(cp37_path, cp38_path, report_path, tag):
             f"CHILD_OWNER_PARENT_AND_TAG0_MATCHES={len(rows) - sum(1 for f in failures if f[1] in ('OPTIONAL_CHILD_OWNER_PARENT_MISMATCH','OPTIONAL_CHILD_OWNER_TAG_NOT_ZERO','OPTIONAL_CHILD_METADATA_OWNER_MISMATCH'))}/{len(rows)}",
             f"CHILD_CLASS_IN_CANONICAL_FIELDCLASS_SET={optional_value_children_in_known_set}/{len(rows)}",
             f"OWNER_SOURCE_CATEGORIES={dict(sorted(owner_source_categories.items(), key=lambda x: str(x[0])))}",
-            f"CHILD_FIELDCLASS_COUNTS={dict(sorted(child_class_hist.items()))}",
+            f"CHILD_FIELDCLASS_COUNTS={dict(sorted(child_class_hist.items(), key=lambda x: str(x[0])))}",
             f"CHILD_NAME_COUNTS={dict(sorted(child_name_hist.items(), key=lambda x: str(x[0])))}",
             f"CHILD_NAME_MATCH_COLUMN_COUNTS={dict(sorted(child_name_match_hist.items()))}",
             "",
