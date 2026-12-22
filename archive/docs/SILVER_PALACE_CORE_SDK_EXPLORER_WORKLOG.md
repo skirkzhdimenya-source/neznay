@@ -7958,3 +7958,36 @@ python3 /tmp/sp_cp70_runner.py
 ```
 
 No new extraction, dump, DB rebuild, live process, IDA or Stage 3 task. Keep `FPropertyLayoutValidated=NO`, Stage 2 OPEN, Stage 3/UFunction blocked and CP69 deferred.
+
+
+## CP70 — independent CP37/CP38 read-only contract reconnaissance prepared (2026-12-22)
+
+State: the two earlier CP70 production attempts yielded no identity findings. Do not execute the old `ffield_opaque_tail_identity_reconciliation_cp70_runner.py` until the producer contract has been inspected.
+
+First CP70 run `20261222_120434_2427` was interrupted by a hardcoded 30-second audit timeout. Second run `20261222_130211_24993` reached the real SQLite scan, then exposed a CP70 consumer assumption: it looked for nested UObject metadata keys `address`/`object_class`, while CP38 directly stores CP18 `object_meta()` keys `va`/`name`/`class_type`/`class_name`/`outer_name`/`index`. Neither run produced identity findings.
+
+The mandatory next action is a separate read-only reconnaissance pass over the already-existing CP37/CP38 SQLite databases. Its source inventories actual schemas, manifests, row counts, quick_check, JSON keysets/types, pointer-slot states, nested UObject identity states and CP37↔CP38 relation consistency. It re-hashes both files after the scan and requires equality with their before-scan hashes. SQLite opens with `mode=ro` and `PRAGMA query_only=ON`; no core, live process, IDA, game-memory or database writes.
+
+Recon source:
+- path `archive/source/tools/core_sdk_explorer/ffield_opaque_tail_sqlite_contract_recon_cp70.py`
+- commit `4a0925a99094cfa3e1ffdfe11a13583b887634a2`
+- blob `63bf9078e9b8c18d12b90008fe03827bebfc8802`
+
+Recon runner:
+- path `archive/source/tools/core_sdk_explorer/ffield_opaque_tail_sqlite_contract_recon_cp70_runner.py`
+- commit `ff74622ab894307d56680c4acf764ac17897b997`
+- blob `67499bb60f6fc30df27a8a746d87be98bcf1bd9b`
+- exact source pin in runner verified by GitHub readback.
+
+Before opening the real databases, the runner executes py_compile, the scout's 9-case test suite (producer-shaped CP37/CP38 fixtures plus full CLI integration), and 13 fake-GitHub archive cases. The assistant verified GitHub blob identities and pin consistency but did not execute Python here: the isolated execution container could not resolve `raw.githubusercontent.com`. This is explicit; do not mark assistant-side preflight as passed. The runner must stop/archive failure if any local deterministic test fails before the real DB scan.
+
+One local command (default paths are the previously recorded existing databases):
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/ff74622ab894307d56680c4acf764ac17897b997/archive/source/tools/core_sdk_explorer/ffield_opaque_tail_sqlite_contract_recon_cp70_runner.py -o /tmp/sp_cp70_recon_runner.py &&
+test "$(git hash-object /tmp/sp_cp70_recon_runner.py)" = "67499bb60f6fc30df27a8a746d87be98bcf1bd9b" &&
+python3 /tmp/sp_cp70_recon_runner.py
+```
+
+The runner archives report, terminal log and finalization receipt and keeps `PROBE_EXIT_STATUS` separate from `GITHUB_ARCHIVE_STATUS`. After reviewing the scout report, reconcile the main CP70 consumer against actual producer keys/types/NULL/status combinations; only then run the identity audit.
+
+Roadmap remains unchanged: `FPropertyLayoutValidated=NO`, Stage 2 OPEN, Stage 3/UFunction BLOCKED, CP69/GetFieldSize DEFERRED. No new extraction, dump, rebuild or IDA analysis.
