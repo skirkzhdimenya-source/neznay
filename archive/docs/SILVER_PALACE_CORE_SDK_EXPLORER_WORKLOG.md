@@ -8225,3 +8225,18 @@ New analyst findings summary:
 - `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_IDA_Slot2_Slot3_CP69_20261222_Findings_Summary.txt`; includes exact matrix of 16 targets and scope/limitations.
 
 Next bounded task: inspect the remaining entries for the actual 40-vtable inventory in a separate read-only IDA reconnaissance pass. First derive each table's data-backed extent and raw pointer sequence; then inspect candidate method bodies for a concrete size-returning implementation. Do not infer semantic method names from slot ordinals. `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
+
+
+## CP69 vtable-tail reconnaissance — contract established before implementation (2026-12-22)
+
+A bounded read-only IDA pass is being prepared to inspect raw qwords after the first four entries of the 40 actual FField vtable address points. The input contract is recorded at:
+- `archive/docs/CP69_IDA_VTABLE_TAIL_RECON_CONTRACT.md`.
+
+Contract provenance:
+- Real 40-row CP37/CP38 inventory report blob `0a0421f7c5f6f00abf53602a5b66517cc3e003c2`.
+- Exact committed IDA address matrix source `ffield_getfieldsize_cp69_ida_vtable_static_probe.py`, commit/blob `070df13376db39ab1d0d88111a0edb791c3c658d` / `b0fa1e54a856bacb05fb248c580cdeacef1d28ea`.
+- Actual IDA result confirms 40/40 address points are readable in `__const`, with the first four entries resolving to code in `__text`, image base `0x100000000`. It does not confirm the tables' total lengths.
+
+The next probe consumes only those 40 (class, vtable EA) pairs and the existing IDB. It will read exact 8-byte qwords within the loaded vtable segment, with a 0x200-byte observation cap and the next known vtable start as hard read bounds. These are observation limits, not asserted table extents. It must report raw values, target segments, IDA function records, data references, unreadable/NULL/non-code statuses, and the exact stop reason. It must not infer that every pointer after slot 3 is a vtable method or assign method names.
+
+No SQLite/core/live-process/debugger/game-memory/IDB mutation is permitted. The actual table lengths, all method roles, GetFieldSize location, and concrete allocation sizes remain UNKNOWN. Stage 2 stays OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction BLOCKED.
