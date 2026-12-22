@@ -1,7 +1,7 @@
 # Silver Palace FProperty opaque-tail identity reconciliation — CP70
 
 Date: 2026-12-22  
-Status: **IMPLEMENTED AND PREDELIVERY-TESTED; REAL CP37/CP38 AUDIT PENDING**  
+Status: **IMPLEMENTED; FIRST REAL RUN STOPPED BY 30-SECOND RUNNER LIMIT; TIMEOUT FIX COMMITTED; REAL CP37/CP38 AUDIT PENDING**  
 Roadmap: item 2 — FField/FProperty. This does not close Stage 2 and does not authorize Stage 3.
 
 ## Purpose and scope
@@ -57,10 +57,26 @@ The exact committed source and runner bytes were locally tested before pinning:
 - Python compilation: PASS for CP70 source and runner.
 - CP70 source self-test / CLI / SQLite fixtures: PASS, 26 cases total, including 8 negative cases and 4 ambiguity cases. Fixtures cover success, report overwrite refusal, missing inputs, malformed/duplicate JSON metadata, missing columns, missing pointer slots, raw-header/descriptor mismatch, dangling Owner, nested-parent failure, read-only write rejection, nested UObject identity matches/conflicts, and unavailable extension data. Fixture database bytes are checked unchanged.
 - Runner fake-`gh` suite: PASS, 13 cases covering authentication, expected 404, upload/readback, identical existing file, conflicting existing file, transient/permanent readback 404, non-404 API failures, upload failure, byte mismatch, truncated tree, invalid root, and probe/archive status separation.
-- Runner entrypoint end-to-end: PASS for both a successful fixture audit and an intentionally failed audit. In both cases the report, terminal log and finalization receipt were archived and read back; the probe exit status remained separate from GitHub archive status.
-- Repo preflight before source/runner commits: root exactly `archive/` and `j.txt`; j.txt blob unchanged; complete recursive tree with truncated=false.
+- Runner entrypoint end-to-end fixture validation was recorded as PASS for successful and intentionally failed fixture audits. The first actual user run below exposed a separate production-duration issue that the short fixtures did not catch.
+- Repo preflight: root exactly `archive/` and `j.txt`; j.txt blob unchanged; complete recursive tree with truncated=false.
+- Timeout-fix regression on a local mirrored runner copy: `py_compile` PASS; injected child timeout returned code 124, preserved partial stdout and emitted an explicit timeout marker; the 13-case fake-`gh` suite passed again. The exact modified runner was committed and its Git blob read back from main.
 
-No actual user CP37/CP38 database was available in the assistant runtime, so the real-data CP70 audit has **not** been run. The user's Mac is not being used as the first integration-test environment for script or runner defects; the remaining action is the one read-only run against the already-existing local databases.
+## First actual user invocation and timeout correction
+
+The user ran the original pinned runner `4619b05f97b67045d58722f51f560dd8e120b0a6` with tag `20261222_120434_2427`.
+
+- Authentication, repository invariants, source pin, Python compilation, 26 CP70 tests (8 negative, 4 ambiguity) and 13 fake-`gh` cases all passed.
+- The real CP37/CP38 audit subprocess then hit the runner's hardcoded `timeout=30` seconds. It ended as `TimeoutExpired`; the runner incorrectly left `PROBE_EXIT_STATUS=NOT_RUN`. This was a runner timeout, not a CP70 data finding and not an audit success.
+- The runner archived its diagnostic report, terminal log and finalization receipt successfully. The archived full terminal output identifies `DATABASE_WRITES=NO`, `CORE_READS=0`, `IDA_ACCESS=NO`, and `GITHUB_ARCHIVE_STATUS=SUCCESS`.
+- The user's supplied transcript was preserved byte-for-byte as returned by Files at `archive/reports/probes/SilverPalace_FProperty_Opaque_Tail_CP70_Chat_Transcript_20261222_120434_2427.md`.
+
+The runner was corrected without changing the audit source:
+- Short helper/network processes retain their 30-second limit.
+- The actual SQLite audit now has a 900-second limit and emits a start marker.
+- If the limit is reached, the process is recorded as `PROBE_EXIT_STATUS=124` with an explicit timeout marker and any captured stdout, rather than the misleading `NOT_RUN`.
+- Corrected runner immutable commit: `ccc2d7b1aaf4aaa7699d8b0bbd08e42d5f353828`; Git blob: `4bb0cb66a5057f5b4f25d20cae2f2554eecb901b`. The old audit source remains pinned to `a185b0ee91c3f165006cfd4a1f6a81e16f1348f1` / `0882ec1c1d7219b97dce588313f11aafda0941c1`.
+
+The real-data audit remains **PENDING**. The first user run did not produce identity results. The only next action is one rerun using the corrected immutable runner against the same existing read-only CP37/CP38 databases; no new extraction, core dump, IDA analysis or database rebuild is required.
 
 ## Immutable source and runner
 
@@ -68,18 +84,18 @@ No actual user CP37/CP38 database was available in the assistant runtime, so the
   - Commit: `a185b0ee91c3f165006cfd4a1f6a81e16f1348f1`
   - Git blob: `0882ec1c1d7219b97dce588313f11aafda0941c1`
 - Runner: `archive/source/tools/core_sdk_explorer/ffield_opaque_tail_identity_reconciliation_cp70_runner.py`
-  - Commit: `4619b05f97b67045d58722f51f560dd8e120b0a6`
-  - Git blob: `26b6be07b8008d56a2df60c55b7f200267fc5766`
+  - Corrected commit: `ccc2d7b1aaf4aaa7699d8b0bbd08e42d5f353828`
+  - Git blob: `4bb0cb66a5057f5b4f25d20cae2f2554eecb901b`
 
-Runner behavior: verify GitHub CLI authentication and repository invariants; download the exact immutable source and check its Git blob; compile both files; run source self-tests; audit the two default local SQLite paths; then archive the full report, terminal log and finalization receipt under `archive/reports/probes/` with blob and byte-for-byte readback checks. It does not create, rescan or modify the core file, attach to the game, access live memory, use IDA, or write game memory.
+Runner behavior: verify GitHub CLI authentication and repository invariants; download the exact immutable source and check its Git blob; compile the runner and source; run source self-tests; audit the two default local SQLite paths with a 900-second audit limit; then archive the full report, terminal log and finalization receipt under `archive/reports/probes/` with blob and byte-for-byte readback checks. Short helper/network processes retain 30-second timeouts. Audit timeout is reported as exit 124. It does not create, rescan or modify the core file, attach to the game, access live memory, use IDA, or write game memory.
 
 ## User invocation
 
 One copyable macOS Terminal block:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/4619b05f97b67045d58722f51f560dd8e120b0a6/archive/source/tools/core_sdk_explorer/ffield_opaque_tail_identity_reconciliation_cp70_runner.py -o /tmp/sp_cp70_runner.py &&
-test "$(git hash-object /tmp/sp_cp70_runner.py)" = "26b6be07b8008d56a2df60c55b7f200267fc5766" &&
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/ccc2d7b1aaf4aaa7699d8b0bbd08e42d5f353828/archive/source/tools/core_sdk_explorer/ffield_opaque_tail_identity_reconciliation_cp70_runner.py -o /tmp/sp_cp70_runner.py &&
+test "$(git hash-object /tmp/sp_cp70_runner.py)" = "4bb0cb66a5057f5b4f25d20cae2f2554eecb901b" &&
 python3 /tmp/sp_cp70_runner.py
 ```
 
