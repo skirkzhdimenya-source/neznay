@@ -89,6 +89,15 @@ def open_readonly(path, label):
     return db, path
 
 
+def verify_table_columns(db, table, expected, label):
+    require(table.isidentifier(), f"{label}: unsafe table identifier")
+    rows = db.execute(f"PRAGMA table_info({table})").fetchall()
+    actual = [row["name"] for row in rows]
+    require(actual == expected,
+            f"{label} schema mismatch: actual={actual!r}; expected={expected!r}")
+    return actual
+
+
 def verify_input(path, expected_bytes, expected_sha, label):
     actual_bytes = path.stat().st_size
     require(actual_bytes == expected_bytes,
@@ -308,8 +317,26 @@ def classify_matches(matches, ancestry):
 
 
 def audit_database(db37, db38, upstream_info):
+    verify_table_columns(db37, "sdk_type", [
+        "address", "name", "object_class", "source_category", "super_struct_ref",
+        "properties_size_candidate", "source_metadata_json",
+    ], "CP37 sdk_type")
+    verify_table_columns(db37, "sdk_field", [
+        "address", "field_name", "field_class", "owner_type_ref", "next_field_ref",
+        "element_size_candidate", "value_34_raw", "flags_38_raw_candidate",
+        "value_40_raw", "offset_internal_candidate", "source_metadata_json",
+    ], "CP37 sdk_field")
+    verify_table_columns(db38, "sdk_nested_ffield", [
+        "address", "field_name", "field_class", "owner_parent_field_ref", "next_field_ref",
+        "owner_tag", "name_match", "source_metadata_json",
+    ], "CP38 sdk_nested_ffield")
+    verify_table_columns(db38, "sdk_nested_ffield_relation", [
+        "parent_field_ref", "slot_offset", "nested_field_ref", "parent_field_name",
+        "parent_field_class", "nested_field_name", "nested_field_class",
+        "name_rule_expected", "name_rule_match", "validation_status",
+    ], "CP38 sdk_nested_ffield_relation")
     type_rows = db37.execute(
-        "SELECT address,name,object_class,source_category,canonical_type_ref,super_struct_ref,source_metadata_json "
+        "SELECT address,name,object_class,source_category,super_struct_ref,source_metadata_json "
         "FROM sdk_type ORDER BY address"
     ).fetchall()
     field_rows = db37.execute(
@@ -352,7 +379,7 @@ def audit_database(db37, db38, upstream_info):
         item = {
             "address": address, "name": row["name"], "object_class": row["object_class"],
             "source_category": row["source_category"], "outer": outer,
-            "name_pair": pair, "canonical_type_ref": row["canonical_type_ref"],
+            "name_pair": pair,
         }
         type_by_address[address] = item
         type_name_raw_pairs[address] = pair
@@ -503,7 +530,6 @@ def audit_database(db37, db38, upstream_info):
 
     require(header_name_validated == len(field_rows) + len(nested_rows),
             "FField name/header cross-check population mismatch")
-    require(canonical_count == 0, "internal canonical count sentinel changed")
     canonical_count = len(field_rows)
     require(nested_count == len(nested_rows), "nested processing count mismatch")
 
@@ -725,6 +751,22 @@ def self_test():
     require(resolve_root_owner("n1", {}, {"n1":"n1"})[1] == "PARENT_CYCLE",
             "nested owner cycle rejection")
     tests += 1
+    schema_db = sqlite3.connect(":memory:")
+    schema_db.row_factory = sqlite3.Row
+    schema_db.execute("CREATE TABLE sdk_type(address TEXT, name TEXT, object_class TEXT, source_category TEXT, super_struct_ref TEXT, properties_size_candidate INTEGER, source_metadata_json TEXT)")
+    verify_table_columns(schema_db, "sdk_type", [
+        "address", "name", "object_class", "source_category", "super_struct_ref",
+        "properties_size_candidate", "source_metadata_json",
+    ], "CP66 self-test schema")
+    tests += 1
+    try:
+        verify_table_columns(schema_db, "sdk_type", ["address", "canonical_type_ref"],
+                             "CP66 self-test negative schema")
+        raise RuntimeError("nonexistent canonical_type_ref accepted")
+    except RuntimeError as exc:
+        require("schema mismatch" in str(exc), "missing-column schema rejection")
+    tests += 1
+    schema_db.close()
     require(metadata_pair({"id":123,"second":456},"id","second","self") == (123,456),
             "saved FName pair parsing")
     tests += 1
