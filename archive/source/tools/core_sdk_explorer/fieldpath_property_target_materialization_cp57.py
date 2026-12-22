@@ -27,16 +27,25 @@ EXPECTED_REFS = 234_149
 EXPECTED_FIELD_PATHS = 12
 EXPECTED_UNIQUE_TARGETS = 3
 POINTER_OFFSET = 0x70
+# 31 non-None descriptor names observed in the CP15 full-chain report.
+# The two base descriptors below were not present as ordinary ChildProperties nodes.
 KNOWN_FFIELDCLASS_NAMES = {
     "ArrayProperty", "BoolProperty", "ByteProperty", "ClassProperty",
     "DelegateProperty", "DoubleProperty", "EnumProperty", "FieldPathProperty",
-    "FloatProperty", "Int64Property", "Int8Property", "IntProperty",
-    "InterfaceProperty", "LazyObjectProperty", "MapProperty",
+    "FloatProperty", "Int16Property", "Int64Property", "Int8Property",
+    "IntProperty", "InterfaceProperty", "LazyObjectProperty", "MapProperty",
     "MulticastInlineDelegateProperty", "MulticastSparseDelegateProperty",
     "NameProperty", "ObjectProperty", "OptionalProperty", "SetProperty",
     "SoftClassProperty", "SoftObjectProperty", "StrProperty", "StructProperty",
     "TextProperty", "UInt16Property", "UInt32Property", "UInt64Property",
     "WeakObjectProperty",
+}
+
+# Candidate FFieldClass descriptor signatures observed for the two base names.
+# The +0x08/+0x10 member interpretations remain candidates, not promoted offsets.
+BASE_FFIELDCLASS_SIGNATURES = {
+    "Field": (0x1, 0x1),
+    "Property": (0x8000, 0x8001),
 }
 
 
@@ -170,6 +179,21 @@ def load_source_rows(db):
     return result
 
 
+def base_fieldclass_signature_status(name, raw_id, raw_cast_flags):
+    expected = BASE_FFIELDCLASS_SIGNATURES.get(name)
+    if expected is None:
+        return "NOT_APPLICABLE"
+    if (raw_id, raw_cast_flags) == expected:
+        return "MATCH"
+    return "MISMATCH"
+
+
+def is_known_fieldclass_descriptor_name(name, raw_id, raw_cast_flags):
+    if name in KNOWN_FFIELDCLASS_NAMES:
+        return True
+    return base_fieldclass_signature_status(name, raw_id, raw_cast_flags) == "MATCH"
+
+
 def decode_descriptor(space, address, blocks, current_block, current_cursor, name_cache):
     pointer_status = cp14.pointer_status(space, address)
     result = {
@@ -181,6 +205,9 @@ def decode_descriptor(space, address, blocks, current_block, current_cursor, nam
         "name": None,
         "name_status": None,
         "known_field_class_name": False,
+        "fieldclass_base_signature_status": "NOT_DECODED",
+        "fieldclass_id_candidate": None,
+        "fieldclass_cast_flags_candidate": None,
         "descriptor_bytes_0x20": None,
         "raw_u64_at_0x08": None,
         "raw_u64_at_0x10": None,
@@ -198,16 +225,26 @@ def decode_descriptor(space, address, blocks, current_block, current_cursor, nam
         space, name_id, blocks, current_block, current_cursor, name_cache
     )
     name = cp15.safe_name(decoded)
+    raw_id = struct.unpack_from("<Q", raw, 8)[0]
+    raw_cast_flags = struct.unpack_from("<Q", raw, 16)[0]
+    base_signature_status = base_fieldclass_signature_status(
+        name, raw_id, raw_cast_flags
+    )
     result.update({
         "read_status": "OK",
         "name_id": name_id,
         "name_number_raw": struct.unpack_from("<I", raw, 4)[0],
         "name": name,
         "name_status": decoded["status"],
-        "known_field_class_name": name in KNOWN_FFIELDCLASS_NAMES,
+        "known_field_class_name": is_known_fieldclass_descriptor_name(
+            name, raw_id, raw_cast_flags
+        ),
+        "fieldclass_base_signature_status": base_signature_status,
+        "fieldclass_id_candidate": address_text(raw_id),
+        "fieldclass_cast_flags_candidate": address_text(raw_cast_flags),
         "descriptor_bytes_0x20": raw.hex(),
-        "raw_u64_at_0x08": address_text(struct.unpack_from("<Q", raw, 8)[0]),
-        "raw_u64_at_0x10": address_text(struct.unpack_from("<Q", raw, 16)[0]),
+        "raw_u64_at_0x08": address_text(raw_id),
+        "raw_u64_at_0x10": address_text(raw_cast_flags),
         "raw_u64_at_0x18": address_text(struct.unpack_from("<Q", raw, 24)[0]),
     })
     return result
@@ -245,10 +282,26 @@ def self_test():
             "FieldPathProperty descriptor-name set is incomplete")
     require("ObjectProperty" in KNOWN_FFIELDCLASS_NAMES,
             "ObjectProperty descriptor-name set is incomplete")
-    require(len(KNOWN_FFIELDCLASS_NAMES) == 30,
-            "Unexpected known FFieldClass name count")
+    require("Int16Property" in KNOWN_FFIELDCLASS_NAMES,
+            "CP15 Int16Property descriptor name was omitted")
+    require(len(KNOWN_FFIELDCLASS_NAMES) == 31,
+            "Unexpected CP15 observed FFieldClass name count")
+    require(base_fieldclass_signature_status("Field", 0x1, 0x1) == "MATCH",
+            "Field base descriptor signature test failed")
+    require(base_fieldclass_signature_status("Property", 0x8000, 0x8001) == "MATCH",
+            "Property base descriptor signature test failed")
+    require(base_fieldclass_signature_status("Field", 0x1, 0x0) == "MISMATCH",
+            "Invalid Field base descriptor signature was accepted")
+    require(base_fieldclass_signature_status("Property", 0x8000, 0x8000) == "MISMATCH",
+            "Invalid Property base descriptor signature was accepted")
+    require(is_known_fieldclass_descriptor_name("Field", 0x1, 0x1),
+            "Valid Field base descriptor name was rejected")
+    require(is_known_fieldclass_descriptor_name("Property", 0x8000, 0x8001),
+            "Valid Property base descriptor name was rejected")
+    require(not is_known_fieldclass_descriptor_name("Unknown", 0x1, 0x1),
+            "Unknown descriptor name was accepted")
     print("CP57_SELF_TEST=PASS")
-    print("CP57_SELF_TEST_CASES=10")
+    print("CP57_SELF_TEST_CASES=16")
 
 
 def run_audit(args):
@@ -444,6 +497,8 @@ def run_audit(args):
             f"CP57_SOURCE_NONZERO_POINTERS={source_nonzero_pointers}",
             f"CP57_UNIQUE_TARGETS={len(targets)}",
             f"CP57_TARGET_DESCRIPTORS_KNOWN_FFIELDCLASS={descriptor_passes}",
+            f"CP57_TARGET_BASE_CLASS_CANDIDATES={sum(1 for row in target_descriptors if row['fieldclass_base_signature_status'] == 'MATCH')}",
+            "CP57_FFIELDCLASS_NAME_EVIDENCE=CP15_31_OBSERVED_NAMES_PLUS_TWO_BASE_SIGNATURES",
             f"CP57_TARGET_DESCRIPTOR_NAME_HISTOGRAM={dict(sorted(descriptor_name_counts.items()))!r}",
             f"CP57_TARGETS_IN_CP37_CANONICAL_FFIELD_INDEX={len(canonical_matches)}",
             f"CP57_TARGETS_IN_CP37_EXPORTED_TYPE_INDEX={len(type_matches)}",
