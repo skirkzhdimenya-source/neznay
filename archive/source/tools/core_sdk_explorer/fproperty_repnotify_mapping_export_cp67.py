@@ -90,7 +90,14 @@ def build_mapping_row(field, owner_address, owner_resolution, pair, matches,
     }
 
 
+def normalize_database_path(path):
+    """Normalize CLI or API path inputs before calling CP66 path-based helpers."""
+    return Path(path).expanduser()
+
+
 def audit(cp66, cp37_path, cp38_path, report_path, rows_path):
+    cp37_path = normalize_database_path(cp37_path)
+    cp38_path = normalize_database_path(cp38_path)
     cp66.verify_input(cp37_path, CP37_BYTES, CP37_SHA256, "CP37")
     cp66.verify_input(cp38_path, CP38_BYTES, CP38_SHA256, "CP38")
     db37, cp37_path = cp66.open_readonly(cp37_path, "CP37")
@@ -441,6 +448,11 @@ def audit(cp66, cp37_path, cp38_path, report_path, rows_path):
 
 def self_test():
     tests = 0
+    path_probe = normalize_database_path("~/cp67-path-self-test.sqlite")
+    require(isinstance(path_probe, Path) and path_probe == Path.home() / "cp67-path-self-test.sqlite",
+            "CLI string paths normalize to expanded pathlib.Path")
+    tests += 1
+
     pair = (0x12345678, 0x90ABCDEF)
     qword = int.from_bytes(bytes.fromhex("78563412EFCDAB90"), "little")
     require((qword & 0xFFFFFFFF, qword >> 32) == pair, "raw FName pair unpack")
