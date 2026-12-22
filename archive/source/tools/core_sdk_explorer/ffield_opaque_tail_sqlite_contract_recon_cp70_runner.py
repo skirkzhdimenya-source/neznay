@@ -185,7 +185,7 @@ def archive_file(file_path, label, env=None):
 def diagnostic_report(reason):
     if REPORT.exists():
         return
-    REPORT.write_text("\\n".join([
+    REPORT.write_text("\n".join([
         "SILVER PALACE CP70 SQLITE INPUT CONTRACT RECONNAISSANCE",
         f"CP70_RECON_TAG={TAG}",
         "SCOUT_STATUS=PRECHECK_OR_SCOUT_FAILURE",
