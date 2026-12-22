@@ -311,7 +311,7 @@ def parameter_flag_violations(flags, name_to_value):
 
 
 
-def inspect_flag_rows(rows, bit_to_name):
+def inspect_flag_rows(rows, bit_to_name, name_to_value):
     bit_counts = collections.Counter()
     bit_by_class = collections.defaultdict(collections.Counter)
     class_counts = collections.Counter()
@@ -456,7 +456,7 @@ def run_audit(args):
         counts37, counts38 = validate_manifest(db37, db38)
         bit_to_name, name_to_value = parse_epropertyflags_header(args.header_file)
         rows = load_flag_rows(db37, db38)
-        metrics = inspect_flag_rows(rows, bit_to_name)
+        metrics = inspect_flag_rows(rows, bit_to_name, name_to_value)
 
         expected_mismatches = []
         for bit in range(64):
@@ -692,8 +692,24 @@ enum EPropertyFlags : uint64 {
     require(parameter_flag_violations((1 << 7) | (1 << 8) | (1 << 27), name_to_value) == [],
             "Valid ReferenceParm implication check failed")
 
+    synthetic_metrics = inspect_flag_rows(
+        [{
+            "address": "SELF_TEST",
+            "kind": "CANONICAL",
+            "field_class": "SelfTestField",
+            "flags": (1 << 7) | (1 << 8) | (1 << 27),
+        }],
+        bit_to_name,
+        name_to_value,
+    )
+    require(
+        synthetic_metrics["class_counts"]["SelfTestField"] == 1
+        and synthetic_metrics["parameter_failures"] == [],
+        "Full flag-row inspector regression failed",
+    )
+
     print("CP59_SELF_TEST=PASS")
-    print("CP59_SELF_TEST_CASES=24")
+    print("CP59_SELF_TEST_CASES=25")
     print("CP59_SELF_TEST_NEGATIVE_CASES=3")
 
 
