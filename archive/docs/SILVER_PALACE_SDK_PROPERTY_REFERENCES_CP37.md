@@ -1,5 +1,7 @@
 # Silver Palace SDK Property Reference Enrichment — CP37
 
+**Current status: CP37 AUDIT COMPLETE; REPORT AND TERMINAL LOG PRESERVED.** The archived report records `AUDIT_STATUS=COMPLETE` and `PROBE_EXIT_STATUS=0`; the matching terminal log is also present in `archive/reports/probes/`. Its historical final marker says `GITHUB_ARCHIVE_STATUS=TERMINAL_UPLOAD_PENDING`, so the data audit is complete but the original finalization marker must not be represented as a clean archive-finalization pass.
+
 ## Purpose
 
 CP37 derives a normalized property-reference layer from the already archived CP32 canonical SDK gzip. It is an offline transformation and does not reopen the 11.7-GB core, inspect IDA, attach to the game, read live memory, or write game memory.
@@ -92,6 +94,6 @@ CP37 must:
 6. keep nested target identity explicitly unresolved where CP32 has no target record;
 7. preserve `FPropertyLayoutValidated=NO`.
 
-**Current status: PREPARED_NOT_RUN.** The source is committed and will be read back from main. It has not yet been compiled or run on the user's Mac. No runtime completion is claimed here.
+**Historical handoff status: PREPARED_NOT_RUN. Superseded by the archived user run below.**
 
 The next development stage after CP37 acceptance is to materialize the CP19-validated nested FField objects from their already known addresses only, rather than repeat a broad scan, and then continue the primary plan with UFunction parameter/flags/Func extraction.
