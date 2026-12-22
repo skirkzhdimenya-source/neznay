@@ -41,6 +41,8 @@ If the assistant cannot execute a required check in its available environment, s
 - Assert that the database remains unchanged and that every row count/gate matches the fixture's known expected values.
 - If the full probe requires huge real datasets, keep the production checks, but test the extraction/aggregation pipeline on a reduced fixture that preserves the exact consumed schema and relationships.
 
+**A real-database reconnaissance step is required before implementing a new SQLite consumer.** First inspect the producer code, then write a separate read-only scout that opens the user's existing database with `mode=ro` and `PRAGMA query_only=ON`; inventories `sqlite_master`, `PRAGMA table_info`, indexes, manifests, row counts and `quick_check`; and samples the actual JSON structures/NULL/status combinations the consumer will use. This scout is the first user-side run for that data source. Its report and terminal log are archived automatically. The SQLite database itself stays on the user's Mac; uploading it to GitHub is not required. Only after inspecting the scout report may the main consumer be implemented. Synthetic fixtures remain regression tests, not a substitute for this step.
+
 ### E. External runner / GitHub archive simulation
 - Exercise the runner with a fake `gh` executable or injected process adapter. Do not rely on manual inspection of the happy path.
 - Cover authenticated and unauthenticated states, new path (expected 404), already-existing identical file, conflicting existing file, successful upload, immediate readback, transient 404 then success, permanent 404, non-404 API failure and byte mismatch.
@@ -78,4 +80,4 @@ These cases are mandatory examples for future reflection probes:
 
 ## 5. Handoff rule
 
-A probe is **NOT READY** until A–F pass or every unavailable check is explicitly called out and the user is not asked to perform an avoidable validation cycle. No "it compiles, try it" handoffs. The standard is intended to reduce user reruns, not add another manual command for the user.
+A probe is **NOT READY** until A–F pass or every unavailable check is explicitly called out and the user is not asked to perform an avoidable validation cycle. No "it compiles, try it" handoffs. The standard is intended to reduce user reruns, not add another manual command for the user. For Silver Palace Core SDK Explorer, this checklist must be used together with [DEVELOPMENT_RELIABILITY_PROTOCOL.md](DEVELOPMENT_RELIABILITY_PROTOCOL.md); the contract-first reconnaissance gate takes precedence over writing the analyzer.
