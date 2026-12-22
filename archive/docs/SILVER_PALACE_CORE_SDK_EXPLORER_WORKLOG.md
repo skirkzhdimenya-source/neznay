@@ -6851,3 +6851,33 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/cad024
 ```
 
 No new core capture, core reads, live-process access, IDA, game writes or SQLite mutation in this preparation. `FPropertyLayoutValidated=NO`; item 2 OPEN; UFunction/item 3 and IDA association remain blocked. Next action is the user's one-command CP61 run, then inspect all 49 SoftClass MetaClass candidates and every known-slot reconciliation result before deciding what remains in the payload matrix.
+
+
+## CP61 first user execution — probe-source defect found and corrected (2026-12-22)
+
+### First-run evidence
+
+The user executed CP61 with tag `20261222_062136_76118`.
+
+- Scope markers: `ROADMAP_ITEM=2_FField_FProperty`, `SCOPE=READ_ONLY_CP37_SQLITE_ONLY`, `CORE_READS=0`, `LIVE_PROCESS=NO`, `IDA_ACCESS=NO`, `GAME_MEMORY_WRITE=NO`.
+- Immutable source download was verified against the then-current source commit/blob.
+- `py_compile=PASS`.
+- The original 13 self-tests passed, including one negative conflict test.
+- The actual audit exited 1 at `audit_database()`, line 249: `NameError: name 'target_unique_sets' is not defined`.
+- Static review found a second uninitialized local, `unresolved_soft_samples`, which would have raised later in the unresolved-target path. No SoftClass +0x78 mapping or CP61 semantic finding can be claimed from this run.
+- The failure report is diagnostic only: `archive/reports/probes/SilverPalace_FProperty_Reference_Target_Semantic_CP61_20261222_062136_76118.txt`, 347 bytes, SHA-256 `1531aba67faca44485b6c3fcce711753bf5679c3d61ae56329cf945fa3fcfb6a`, Git blob `a882c3662963bed7207bf3d5c7e81950967fe077`.
+- Full terminal log: `archive/reports/probes/SilverPalace_FProperty_Reference_Target_Semantic_CP61_Terminal_20261222_062136_76118.txt`, 2,841 bytes, SHA-256 `dcf487f88d082da191b17d45f666e36276ced2b421eaf4d12579c5af6d15f4ba`, Git blob `99cc4943652ade25ffeb0877ae793851ccf7347a`.
+- Finalization receipt: `archive/reports/probes/SilverPalace_FProperty_Reference_Target_Semantic_CP61_Finalization_20261222_062136_76118.txt`, Git blob `ef58cc07221c3cbf94e2a622ec84b5b626803d18`.
+- The runner archived report, terminal log and receipt and verified all readbacks. `GITHUB_ARCHIVE_STATUS=SUCCESS_WITH_PROBE_FAILURE`. Root layout, unchanged `j.txt` blob `14e89f27bdb478bc3e0357b42366823d5b2cc785`, and non-truncated tree all passed.
+
+### Corrected immutable revision
+
+- Corrected source: commit `8ee76171dc2a7b2d981d488d2ff41b572e8a8d2f`, blob `d7def513d865ad73597b38ecb448574038169029`.
+- The source now creates both tracking containers before the audit loops through the helper `new_audit_tracking()`: a `collections.defaultdict(set)` for unique targets and a list for unresolved samples.
+- The self-test suite now has 14 cases; its new regression check validates both initialized containers.
+- Corrected runner: commit `0178c09fb5df8e1411a9a433c611d583129e2be3`, blob `1562cbb5a4aaff64dff62e63e24057da368d117d`. It pins the corrected source commit/blob and requires the explicit `CP61_SELF_TEST_CASES=14` line before it opens CP37.
+- Both corrected files were read back from `main`. The current recursive tree was complete (`truncated=false)); root remained exactly `archive` and `j.txt`; `j.txt` blob was unchanged.
+
+### Current state / next action
+
+**CORRECTED_RUNNER_READY_NOT_YET_EXECUTED.** The first CP61 run is a probe-code failure, not a CP37 semantic result. The next action is to rerun using the immutable corrected runner URL in `SILVER_PALACE_SDK_FPROPERTY_REFERENCE_TARGETS_CP61.md`, then review the full report. Keep `FPropertyLayoutValidated=NO`; do not start UFunction/item 3, CP38, core, live process, or IDA. CP61 remains restricted to the saved CP37 SQLite database in read-only mode.
