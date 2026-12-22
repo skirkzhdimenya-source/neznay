@@ -36,6 +36,7 @@ RESIDUAL_SLOTS = {
     "TextProperty": ("+0x70", "+0x78"),
 }
 ALL_QWORD_SLOTS = tuple(f"+0x{x:X}" for x in range(0x48, 0x90, 8))
+CP38_UOBJECT_KEYS = {"va", "name", "class_type", "class_name", "outer_name", "index"}
 EXPECTED_CP37 = {"sdk_type": 40_639, "sdk_field": 132_274, "sdk_property_ref": 234_149}
 EXPECTED_CP38 = {"sdk_nested_ffield": 10_784, "sdk_nested_ffield_relation": 10_784}
 EXPECTED_NESTED_RELATIONS = {
@@ -98,12 +99,12 @@ def require(condition: bool, message: str) -> None:
 
 
 def parse_address(value, label="address", allow_null=False):
+    if isinstance(value, bool):
+        raise RuntimeError(f"{label} is boolean, not an address")
     if value is None or value == 0 or value == "0x0":
         if allow_null:
             return None
         raise RuntimeError(f"{label} is NULL")
-    if isinstance(value, bool):
-        raise RuntimeError(f"{label} is boolean, not an address")
     if isinstance(value, int):
         parsed = value
     elif isinstance(value, str):
@@ -140,8 +141,8 @@ def metadata_field_descriptor(metadata, label):
     descriptor = metadata.get("field_class_descriptor")
     raw_descriptor = None
     if raw is not None:
-        require(isinstance(raw, str) and len(raw) >= 32 and len(raw) % 2 == 0,
-                f"{label}: malformed raw_field_header_hex")
+        require(isinstance(raw, str) and len(raw) == 96,
+                f"{label}: raw_field_header_hex must be the producer's exact 0x30-byte/96-hex-character header")
         try:
             raw_bytes = bytes.fromhex(raw)
         except ValueError as exc:
@@ -228,6 +229,55 @@ def get_nested_pointer(metadata, slot, label):
     return value, str(status or "STATUS_MISSING")
 
 
+def index_nested_pointer_identities(index, metadata, label):
+    """Validate CP38/CP18 pointer slots and index complete nested UObject identities."""
+    raw = metadata.get("pointer_slots_raw")
+    require(isinstance(raw, list), f"{label}: pointer_slots_raw missing or malformed")
+    require(all(isinstance(item, dict) for item in raw),
+            f"{label}: pointer_slots_raw contains a non-object item")
+    offsets = [item.get("offset") for item in raw]
+    require(len(offsets) == len(set(offsets)), f"{label}: duplicate pointer_slots_raw offsets")
+    require(set(offsets) <= set(ALL_QWORD_SLOTS),
+            f"{label}: unexpected pointer slot offsets {sorted(set(offsets) - set(ALL_QWORD_SLOTS))!r}")
+    if metadata.get("extension_read_status") == "OK":
+        require(set(offsets) == set(ALL_QWORD_SLOTS),
+                f"{label}: complete extension does not contain all nine producer qword slots")
+    counts = collections.Counter()
+    for item in raw:
+        offset = item.get("offset")
+        pointer_address = parse_address(item.get("address"), f"{label} {offset} raw pointer", allow_null=True)
+        status = item.get("status")
+        if pointer_address is None:
+            require(status == "NULL", f"{label} {offset}: zero raw address without NULL status")
+            counts[(offset, "RAW_NULL")] += 1
+        else:
+            require(status not in (None, "NULL"),
+                    f"{label} {offset}: nonzero raw address with missing/NULL status")
+            counts[(offset, "RAW_NONZERO")] += 1
+        uobject = item.get("uobject")
+        if uobject is None:
+            counts[(offset, "UOBJECT_ABSENT")] += 1
+            continue
+        require(isinstance(uobject, dict), f"{label} {offset}: nested UObject metadata is not an object")
+        require(pointer_address is not None, f"{label} {offset}: UObject metadata exists for a NULL raw pointer")
+        require(set(uobject) == CP38_UOBJECT_KEYS,
+                f"{label} {offset}: CP18 UObject metadata keys differ; "
+                f"missing={sorted(CP38_UOBJECT_KEYS - set(uobject))}, "
+                f"extra={sorted(set(uobject) - CP38_UOBJECT_KEYS)}")
+        uobject_address = parse_address(uobject.get("va"), f"{label} {offset} UObject va")
+        require(pointer_address == uobject_address, f"{label} {offset}: raw pointer/UObject va mismatch")
+        for key in ("name", "class_type"):
+            require(isinstance(uobject.get(key), str) and uobject[key], f"{label} {offset}: UObject {key} missing")
+        for key in ("class_name", "outer_name"):
+            require(isinstance(uobject.get(key), str), f"{label} {offset}: UObject {key} must be a string")
+        require(isinstance(uobject.get("index"), int) and not isinstance(uobject.get("index"), bool),
+                f"{label} {offset}: UObject index must be an integer")
+        add_identity(index, uobject_address, "UOBJECT", uobject["name"], uobject["class_type"],
+                     "sdk_nested_ffield.source_metadata_json", "nested raw pointer UObject")
+        counts[(offset, "RAW_VA_MATCH_COMPLETE_IDENTITY")] += 1
+    return counts
+
+
 def verify_manifests(db37, db38, fixture=False):
     m37 = db37.execute("SELECT schema_version,source_sdk_sha256,source_sdk_bytes,property_reference_count FROM sdk_manifest WHERE singleton=1").fetchone()
     require(m37 is not None, "CP37 manifest missing")
@@ -255,6 +305,7 @@ def build_identity_index(db37, db38):
     canonical = {}
     nested = {}
     owners = set()
+    nested_pointer_contract_counts = collections.Counter()
 
     for row in db37.execute("SELECT address,name,object_class,source_metadata_json FROM sdk_type ORDER BY address"):
         require(isinstance(row["name"], str) and row["name"], f"sdk_type {row['address']} name missing")
@@ -282,36 +333,24 @@ def build_identity_index(db37, db38):
         require(parent in canonical, f"Nested FField parent missing from canonical index: {row['address']} -> {row['owner_parent_field_ref']}")
         require(row["owner_tag"] == 0, f"Nested FField Owner tag is not zero: {row['address']}")
         metadata = parse_json_object(row["source_metadata_json"], f"sdk_nested_ffield {row['address']} metadata")
+        require(parse_address(metadata.get("address"), "nested metadata address") == addr,
+                f"{row['address']}: metadata address mismatch")
         require(metadata.get("field_class") == row["field_class"], f"{row['address']}: nested field_class mismatch")
         require(metadata.get("field_name") == row["field_name"], f"{row['address']}: nested field_name mismatch")
+        require(metadata.get("field_name_status") == "OK",
+                f"{row['address']}: CP38 field name was not decoded cleanly")
+        require(metadata.get("field_class_descriptor_status") == "OK",
+                f"{row['address']}: CP38 FFieldClass descriptor was not decoded cleanly")
         require(parse_address(metadata.get("owner_parent_field_ref"), "nested metadata parent") == parent,
                 f"{row['address']}: metadata parent mismatch")
         descriptor = metadata_field_descriptor(metadata, f"sdk_nested_ffield {row['address']}")
         add_identity(index, row["address"], "NESTED_FFIELD", row["field_name"], row["field_class"], "sdk_nested_ffield", "nested field")
         add_identity(index, descriptor, "FFIELDCLASS_DESCRIPTOR", row["field_class"], "FFieldClass", "sdk_nested_ffield +0x08", "nested descriptor")
-        pointer_slots = metadata.get("pointer_slots_raw")
-        require(isinstance(pointer_slots, list), f"{row['address']}: nested pointer_slots_raw missing or malformed")
-        for pointer_item in pointer_slots:
-            require(isinstance(pointer_item, dict), f"{row['address']}: malformed nested pointer slot")
-            pointer_address = parse_address(pointer_item.get("address"), f"{row['address']} {pointer_item.get('offset')} raw pointer", allow_null=True)
-            uobject = pointer_item.get("uobject")
-            if uobject is None:
-                continue
-            require(isinstance(uobject, dict), f"{row['address']} {pointer_item.get('offset')}: UObject metadata is not an object")
-            # CP38 delegates UObject metadata to CP18.object_meta(), whose saved keys are va/name/class_type.
-            uobject_address = parse_address(uobject.get("va"), f"{row['address']} {pointer_item.get('offset')} UObject va")
-            require(pointer_address == uobject_address,
-                    f"{row['address']} {pointer_item.get('offset')}: raw pointer/UObject va mismatch")
-            require(isinstance(uobject.get("name"), str) and uobject.get("name"),
-                    f"{row['address']} {pointer_item.get('offset')}: UObject name missing")
-            require(isinstance(uobject.get("class_type"), str) and uobject.get("class_type"),
-                    f"{row['address']} {pointer_item.get('offset')}: UObject class_type missing")
-            add_identity(index, uobject_address, "UOBJECT", uobject["name"], uobject["class_type"],
-                         "sdk_nested_ffield.source_metadata_json", "nested raw pointer UObject")
+        nested_pointer_contract_counts.update(index_nested_pointer_identities(index, metadata, f"nested {row['address']}"))
         nested[addr] = {"name": row["field_name"], "class": row["field_class"], "parent": parent, "metadata": metadata}
 
     for row in db37.execute("""
-        SELECT target_address,target_name,target_class,validation_status,raw_target_status
+        SELECT target_address,target_kind,target_name,target_class,target_export_status,validation_status,raw_target_status
         FROM sdk_property_ref
         WHERE relation_kind='REGISTRY_TYPE_REFERENCE'
         ORDER BY target_address
@@ -320,6 +359,18 @@ def build_identity_index(db37, db38):
                 f"Unvalidated UObject registry relation at {row['target_address']}")
         require(row["raw_target_status"] == "UOBJECT_REGISTRY_MATCH",
                 f"UObject registry raw target not matched at {row['target_address']}")
+        expected_kind = (
+            "UCLASS" if row["target_class"] in {"Class", "WidgetBlueprintGeneratedClass", "BlueprintGeneratedClass"}
+            else "USCRIPTSTRUCT" if row["target_class"] in {"ScriptStruct", "UserDefinedStruct"}
+            else "UENUM" if row["target_class"] in {"Enum", "UserDefinedEnum"}
+            else "UFUNCTION" if row["target_class"] in {"Function", "DelegateFunction", "SparseDelegateFunction"}
+            else "UOBJECT"
+        )
+        require(row["target_kind"] == expected_kind,
+                f"UObject registry target_kind mismatch at {row['target_address']}: "
+                f"class={row['target_class']!r} kind={row['target_kind']!r} expected={expected_kind!r}")
+        require(row["target_export_status"] in {"REFLECTION_TYPE_EXPORTED", "UOBJECT_REGISTRY_STUB_ONLY"},
+                f"Unexpected UObject registry export status at {row['target_address']}: {row['target_export_status']!r}")
         addr = parse_address(row["target_address"], "registry target")
         require(isinstance(row["target_name"], str) and row["target_name"], f"Registry target name missing at {row['target_address']}")
         require(isinstance(row["target_class"], str) and row["target_class"], f"Registry target class missing at {row['target_address']}")
@@ -332,7 +383,18 @@ def build_identity_index(db37, db38):
         for name, cls in families.get("FFIELDCLASS_DESCRIPTOR", set()):
             descriptor_names[addr].add(name)
     descriptor_conflicts = {address_text(a): sorted(names) for a, names in descriptor_names.items() if len(names) != 1}
-    return index, canonical, nested, descriptor_conflicts
+    nested_canonical_overlap = set(canonical).intersection(nested)
+    nested_canonical_overlap_matches = sum(
+        canonical[address]["name"] == nested[address]["name"]
+        and canonical[address]["class"] == nested[address]["class"]
+        for address in nested_canonical_overlap
+    )
+    overlap_summary = {
+        "address_count": len(nested_canonical_overlap),
+        "identity_matches": nested_canonical_overlap_matches,
+        "identity_mismatches": len(nested_canonical_overlap) - nested_canonical_overlap_matches,
+    }
+    return index, canonical, nested, descriptor_conflicts, nested_pointer_contract_counts, overlap_summary
 
 
 def verify_nested_relations(db37, db38, canonical, nested):
@@ -399,7 +461,7 @@ def run_audit(db37_path, db38_path, report_path, tag, fixture=False):
         quick38 = db38.execute("PRAGMA quick_check").fetchone()[0]
         require(quick37 == "ok" and quick38 == "ok", f"SQLite quick_check: CP37={quick37}, CP38={quick38}")
 
-        identity_index, canonical, nested, descriptor_conflicts = build_identity_index(db37, db38)
+        identity_index, canonical, nested, descriptor_conflicts, nested_pointer_contract_counts, overlap_summary = build_identity_index(db37, db38)
         nested_relations = verify_nested_relations(db37, db38, canonical, nested)
         if not fixture:
             require(dict(nested_relations) == EXPECTED_NESTED_RELATIONS,
@@ -493,6 +555,9 @@ def run_audit(db37_path, db38_path, report_path, tag, fixture=False):
             f"NESTED_FFIELD_IDENTITIES={len(nested)}",
             f"IDENTITY_ADDRESS_KEYS={len(identity_index)}",
             f"FFIELDCLASS_DESCRIPTOR_CONFLICTS={len(descriptor_conflicts)}",
+            f"NESTED_CANONICAL_ADDRESS_OVERLAP={overlap_summary!r}",
+            f"NESTED_POINTER_SLOT_CONTRACT_COUNTS={dict((f'{k[0]}|{k[1]}',v) for k,v in sorted(nested_pointer_contract_counts.items()))!r}",
+            f"NESTED_UOBJECT_IDENTITIES_INDEXED={sum(v for (offset,state),v in nested_pointer_contract_counts.items() if state == 'RAW_VA_MATCH_COMPLETE_IDENTITY')}",
             f"NESTED_RELATION_POPULATIONS={dict((f'{k[0]}|{k[1]}',v) for k,v in sorted(nested_relations.items()))!r}",
             "",
             "CP53_CANONICAL_OPAQUE_POPULATION_RECONCILIATION",
@@ -567,7 +632,7 @@ def create_fixture_db(path37, path38, defect=None):
       CREATE TABLE sdk_nested_ffield(address TEXT PRIMARY KEY,field_name TEXT,field_class TEXT,owner_parent_field_ref TEXT,next_field_ref TEXT,owner_tag INTEGER,name_match INTEGER,source_metadata_json TEXT);
       CREATE TABLE sdk_nested_ffield_relation(parent_field_ref TEXT,slot_offset TEXT,nested_field_ref TEXT,parent_field_name TEXT,parent_field_class TEXT,nested_field_name TEXT,nested_field_class TEXT,name_rule_expected TEXT,name_rule_match INTEGER,validation_status TEXT,PRIMARY KEY(parent_field_ref,slot_offset));
     """)
-    header = (0xA000).to_bytes(8,"little") + (0xF000).to_bytes(8,"little") + b"\0"*16
+    header = (0xA000).to_bytes(8,"little") + (0xF000).to_bytes(8,"little") + b"\0"*32
     d37.execute("INSERT INTO sdk_manifest VALUES(1,?,?,?,?)",(CP37_SCHEMA,CP32_SHA256,15191073,1))
     d38.execute("INSERT INTO sdk_nested_manifest VALUES(1,?,?,?,?,?)",(CP38_SCHEMA,CP32_SHA256,CP37_SIDECAR_SHA256,1,1))
     d37.execute("INSERT INTO sdk_type VALUES(?,?,?,?,?,?,?)",("0x1000","Owner","ScriptStruct","USCRIPTSTRUCT",None,64,"{}"))
@@ -613,22 +678,33 @@ def create_fixture_db(path37, path38, defect=None):
     if defect == "nested_extension_unreadable":
         nested_slots = [item for item in nested_slots if item["offset"] != "+0x78"]
         extension_status = "UNMAPPED"
-    if defect in {"nested_uobject", "nested_uobject_mismatch", "nested_uobject_conflict"}:
+    if defect == "nested_slot_coverage":
+        nested_slots = [item for item in nested_slots if item["offset"] != "+0x88"]
+    if defect == "nested_slot_duplicate":
+        nested_slots.append(dict(next(item for item in nested_slots if item["offset"] == "+0x78")))
+    if defect == "nested_slot_status_mismatch":
+        next(item for item in nested_slots if item["offset"] == "+0x48")["status"] = "FILE_BACKED"
+    if defect in {"nested_uobject", "nested_uobject_mismatch", "nested_uobject_conflict", "nested_uobject_bad_shape"}:
         raw_address = "0x3000" if defect == "nested_uobject_conflict" else "0x5000"
         metadata_address = "0x5001" if defect == "nested_uobject_mismatch" else raw_address
         nested_slots = [
             {"offset":item["offset"], "address":raw_address, "status":"FILE_BACKED",
-             "uobject":{"va":metadata_address,
-                        "name":"NestedConflict" if defect == "nested_uobject_conflict" else "NestedOnlyObject",
-                        "class_type":"Class", "registry_index":999}}
+             "uobject":(
+                 {"address":metadata_address,"name":"NestedOnlyObject","object_class":"Class"}
+                 if defect == "nested_uobject_bad_shape"
+                 else {"va":metadata_address,
+                       "name":"NestedConflict" if defect == "nested_uobject_conflict" else "NestedOnlyObject",
+                       "class_type":"Class", "class_name":"Class", "outer_name":"Package", "index":999}
+             )}
             if item["offset"] == "+0x78" else item
             for item in nested_slots
         ]
-    nested_meta = {"field_name":"Inner","field_class":"BoolProperty","field_class_descriptor":"0xF000",
-      "raw_field_header_hex":(0xA001).to_bytes(8,"little").hex()+(0xF000).to_bytes(8,"little").hex()+("00"*16),
-      "owner_parent_field_ref":"0x1101","extension_read_status":extension_status,
-      "pointer_slots_raw":nested_slots}
     nested_address = "0x1100" if defect == "duplicate_identity" else "0x2100"
+    nested_meta = {"address":nested_address,"field_name":"Inner","field_name_status":"OK",
+      "field_class":"BoolProperty","field_class_descriptor":"0xF000","field_class_descriptor_status":"OK",
+      "raw_field_header_hex":(0xA001).to_bytes(8,"little").hex()+(0xF000).to_bytes(8,"little").hex()+("00"*32),
+      "owner_parent_field_ref":"0x1101","owner_tag":0,"owner_pointer_status":"FILE_BACKED",
+      "extension_read_status":extension_status,"pointer_slots_raw":nested_slots}
     d38.execute("INSERT INTO sdk_nested_ffield VALUES(?,?,?,?,?,?,?,?)",
         (nested_address,"Inner","BoolProperty","0x1101",None,0,1,json.dumps(nested_meta)))
     relation_parent = "0xDEAD" if defect == "nested_parent_failure" else "0x1101"
@@ -646,6 +722,12 @@ def self_test():
     require(parse_address("0x10") == 16, "hex address parser")
     require(parse_address("16") == 16, "decimal address parser")
     require(parse_address("0x0", allow_null=True) is None, "null pointer parser")
+    bool_address_rejected = False
+    try:
+        parse_address(False, "boolean fixture")
+    except RuntimeError:
+        bool_address_rejected = True
+    require(bool_address_rejected, "boolean False was incorrectly treated as a NULL address")
     require(classify_identity({}) == "UNRESOLVED", "unresolved classification")
     require(classify_identity({"CANONICAL_FFIELD":{("x","BoolProperty","sdk_field")}}) == "KNOWN_CANONICAL_FFIELD", "canonical classification")
     require(classify_identity({"CANONICAL_FFIELD":{("x","BoolProperty","sdk_field")},"UOBJECT":{("y","Class","sdk_property_ref")}}) == "AMBIGUOUS_CROSS_FAMILY", "cross-family ambiguity")
@@ -676,7 +758,7 @@ def self_test():
                 "CLI overwrite refusal not enforced")
         report_count += 1
         # Negative SQLite fixtures: malformed JSON, dangling owner, nested parent failure, missing column.
-        for defect in ("malformed_metadata","duplicate_json_key","dangling_owner","nested_parent_failure","missing_column","missing_slot","raw_header_descriptor_mismatch","nested_uobject_mismatch"):
+        for defect in ("malformed_metadata","duplicate_json_key","dangling_owner","nested_parent_failure","missing_column","missing_slot","raw_header_descriptor_mismatch","nested_uobject_mismatch","nested_uobject_bad_shape","nested_slot_status_mismatch","nested_slot_coverage","nested_slot_duplicate"):
             x37,x38 = root/f"{defect}37.sqlite",root/f"{defect}38.sqlite"
             create_fixture_db(x37,x38,defect=defect)
             xo = root/f"{defect}.txt"
@@ -745,7 +827,7 @@ def self_test():
         report_count += 1
     print(f"CP70_SELF_TEST=PASS")
     print(f"CP70_SELF_TEST_CASES={report_count+7}")
-    print(f"CP70_SELF_TEST_NEGATIVE_CASES=8")
+    print(f"CP70_SELF_TEST_NEGATIVE_CASES=12")
     print(f"CP70_SELF_TEST_AMBIGUITY_CASES=4")
     print(f"CP70_CLI_INTEGRATION=PASS")
 
