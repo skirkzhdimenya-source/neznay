@@ -8265,3 +8265,23 @@ Pre-delivery bound sanity check on the exact committed source:
 - Minimum gap between adjacent known address points: `0x1B0`.
 - Thus the next-known-vtable limit cannot truncate the first four qwords (0x20 bytes) already verified by the prior IDA pass.
 - This is address spacing only, not a vtable-size claim.
+
+
+## CP69 vtable-tail raw reconnaissance — actual uploaded IDA report (2026-12-22)
+
+The user uploaded the generated IDA report; it was archived byte-identically at:
+- `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Tail_CP69_20261222_184307.txt`
+- Git blob: `5ba5ea712e400559df1749d8cb10bc2e63b219c5`
+- Original upload was removed from the repository root only after the archived blob SHA matched exactly.
+
+Actual report result:
+- 40/40 known vtable address points were in `__const`; 2,511 qwords read; 160 first-four entries rechecked; zero unreadable qwords.
+- 33 windows stopped at the explicit 0x200 observation cap; 7 stopped at the next known vtable address; zero reached the segment end.
+- In the common span +0x20 through +0x198, every one of 40 tables has a contiguous 48-qword run (1,920 entries total) classified as function pointers with IDA function records in `__text`. This yields 660 distinct function targets in that common span and gives a lower-bound observed pointer span of 0x1A0 bytes from each address point. It does NOT establish the complete vtable extent.
+- Frequently repeated targets: +0x40 -> `0x1012DA0D4` (40/40); +0xD8 -> `0x10129F00C` (40/40, function size 0x20); +0x108/+0x110/+0x118/+0x120/+0x128/+0x130 -> six common functions each 35/40; +0x150 -> `0x1013794FC` (33/40); +0x178 -> `0x10137AE70` (34/40); +0x180/+0x188/+0x190 -> common implementations reused by 29–30/40; +0x198 -> `0x101379650` (22/40).
+- From +0x1A0 onward the matrix becomes mixed (code, non-text, NULL, unmapped); the next-vtable/cap limits prevent inferring a full extent. Keep every tail value as raw evidence.
+
+Analyst summary:
+- `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Tail_CP69_20261222_184307_Findings_Summary.txt` (created from the actual report; preserves the observation limits and the no-promotion rule).
+
+Interpretation: no GetFieldSize slot/body, full vtable extent, or FProperty allocation size has yet been confirmed. Next bounded task is a static read-only scan of the 660 distinct function targets in the common span, prioritizing short scalar-return bodies and targets shared at identical offsets. In particular inspect `sub_10129F00C` and the repeated function families above. A constant return alone is not enough to assign a GetFieldSize role. `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
