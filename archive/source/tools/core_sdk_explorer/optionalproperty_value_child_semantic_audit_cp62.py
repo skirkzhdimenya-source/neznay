@@ -394,6 +394,10 @@ def audit(cp37_path, cp38_path, report_path, tag):
         relation_name_matches = sum(1 for row in rows if truthy_database_flag(row["relation_name_rule_match"]))
         parent34_zero = sum(1 for row in rows if row["parent_plus34_raw"] == 0)
         parent40_zero = sum(1 for row in rows if row["parent_plus40_raw"] == 0)
+        if parent34_zero != EXPECTED_OPTIONAL:
+            failures.append(("OPTIONAL_PLUS34_ZERO_POPULATION", parent34_zero, EXPECTED_OPTIONAL))
+        if parent40_zero != EXPECTED_OPTIONAL:
+            failures.append(("OPTIONAL_PLUS40_ZERO_POPULATION", parent40_zero, EXPECTED_OPTIONAL))
         status = "PASS" if not failures else "FAIL"
         report = [
             "SILVER PALACE OPTIONALPROPERTY VALUE-CHILD SEMANTIC AUDIT — CP62",
@@ -436,7 +440,7 @@ def audit(cp37_path, cp38_path, report_path, tag):
             f"PARENT_PLUS34_HISTOGRAM={dict(sorted(parent34_hist.items(), key=lambda x: str(x[0])))}",
             f"PARENT_PLUS40_ZERO={parent40_zero}/{len(rows)}",
             f"PARENT_PLUS40_HISTOGRAM={dict(sorted(parent40_hist.items(), key=lambda x: str(x[0])))}",
-            f"PARENT_PLUS38_RAW_MASK_HISTOGRAM={dict(sorted(parent38_hist.items(), key=lambda x: str(x[0]))}",
+            f"PARENT_PLUS38_RAW_MASK_HISTOGRAM={dict(sorted(parent38_hist.items(), key=lambda x: str(x[0])))}",
             f"PARENT_PLUS44_RAW_CANDIDATE_HISTOGRAM={dict(sorted(parent44_hist.items(), key=lambda x: str(x[0])))}",
             "",
             "ELEMENTSIZE_CANDIDATE_CORRELATION_ONLY",
