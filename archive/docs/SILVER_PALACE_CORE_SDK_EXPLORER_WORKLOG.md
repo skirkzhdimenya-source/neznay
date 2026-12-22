@@ -6941,3 +6941,58 @@ The ObjectProperty null population (33) is preserved and matches the expected nu
 ### Next step / unchanged gate
 
 CP61 closes only the scoped reference-target/member audit. It does **not** close the full FField/FProperty layout stage. Keep `FPropertyLayoutValidated=NO` and roadmap item 2 OPEN. Next bounded action: inventory unresolved subclass payload/common-header evidence and validate remaining candidate semantics from saved CP37/CP38 metadata, especially flags and the unresolved +0x34/+0x40/+0x44 common-header slots, without inferring member names from repeated zero or offset patterns. No UFunction/item 3, core/live-process, IDA or game writes until all Stage 2 gates close.
+
+
+## CP62 prepared — OptionalProperty value-child / ValueProperty correlation (2026-12-22)
+
+### Why this next bounded stage
+
+CP61 closes the scoped reference-target audit, but Stage 2 still has subclass payload coverage gaps. CP53 already showed 35 canonical `OptionalProperty` rows and 35 exact CP38 nested-child relations at `+0x70`. That makes OptionalProperty the next narrow opportunity to connect a captured-build child pointer with a pinned semantic member declaration without reopening core or relying on a conventional offset table.
+
+Pinned public Unreal source at commit `57158df66100894d30bfab1ef1050c8ca62b4707`, header `Engine/Source/Runtime/CoreUObject/Public/UObject/PropertyOptional.h`, blob `72736c4bd37b629105cf2d37f21179680141d0d4`:
+- `FOptionalPropertyLayout::ValueProperty` is `FProperty*` (line 149).
+- `GetValueProperty()` returns that member (lines 20–23).
+- `FOptionalProperty` inherits `FProperty` and `FOptionalPropertyLayout` (line 185).
+- A constructor initializes the layout base with an `FProperty*` (lines 195–201).
+
+This is source-side member evidence, not captured-offset proof. CP62 will test the exact stored CP37 +0x70 pointer against the corresponding CP38 nested child and all saved relation/Owner identities.
+
+### Inputs / exact scope
+
+- CP37: `~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite`; 998,715,392 bytes; SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`.
+- CP38: `~/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite`; 53,800,960 bytes; SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`.
+- CP37 manifest/provenance/counts and CP38 manifest/provenance/counts are pinned, including the distinction between CP37 SQLite SHA and CP37 sidecar SHA stored by CP38.
+- CP62 reads only those saved SQLite databases in `mode=ro` and `PRAGMA query_only=ON`. No core, live process, IDA, game writes or database writes.
+
+### Planned checks
+
+- Exactly 35 CP37 `OptionalProperty` parent rows and 35 CP38 nested relation rows for parent class OptionalProperty / slot `+0x70`.
+- Exact raw CP37 `+0x70` pointer equals the CP38 nested child address.
+- Relation parent/child address, parent/child names and field classes agree exactly with their CP37/CP38 rows.
+- CP38 child Owner parent equals the CP37 parent, Owner tag is 0, and nested metadata Owner agrees.
+- The CP37 candidate target descriptor is FILE_BACKED and carries the nested-FField candidate role; the nested relation has the expected validation status and name-rule match.
+- Child field class is present in the existing canonical CP37 FieldClass population; parent Owner resolves in CP37 sdk_type.
+- Reconcile CP58 common-header values for this subclass: `+0x34=0` and `+0x40=0` across 35 rows each, without assigning member names. Preserve raw +0x38 and +0x44 candidate histograms.
+- Compare parent and nested-child `+0x30` ElementSize candidates and emit per-row details. This is correlation only: do not claim `FOptionalPropertyLayout::CalcSize()` has been reconstructed because child `GetMinAlignment` and intrusive-unset-state state are not available in the CP37/CP38 schemas.
+
+### Immutable source and runner
+
+- Source: `archive/source/tools/core_sdk_explorer/optionalproperty_value_child_semantic_audit_cp62.py`
+  - Commit `268a062b1be924f176a1ff430a6d79d9a4db6ae7`
+  - Blob `40a313f640c8a1ba94a3c8bb3a2cb3a4af9639ac`
+- Runner: `archive/source/tools/core_sdk_explorer/optionalproperty_value_child_semantic_audit_cp62_runner.py`
+  - Commit `a9bb8d0e780b1e33b9317965850859ba5d7c5081`
+  - Blob `1202e636ed40ef1f9fa2dad0f90f823ab431815b`
+- Runner pins the source, runs py_compile, requires all 20 self-tests, verifies both DB hashes/manifests/counts, then audits CP37/CP38 only. It automatically archives report, terminal log and finalization receipt with Git blob/byte readback and root/j/tree checks.
+
+### Command / status
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/a9bb8d0e780b1e33b9317965850859ba5d7c5081/archive/source/tools/core_sdk_explorer/optionalproperty_value_child_semantic_audit_cp62_runner.py -o /tmp/sp_cp62_runner.py && python3 /tmp/sp_cp62_runner.py
+```
+
+**PREPARED_NOT_RUN.** The assistant's network-isolated environment could not run the exact pinned file's py_compile or self-test suite. No CP37/CP38 audit result is claimed. The macOS runner must show `py_compile=PASS` and 20/20 before it audits the two DBs. Preserve all row-level results; no target or size semantics are promoted on preparation alone.
+
+### Stage-2 gate unchanged
+
+CP62, even if fully successful, validates only the OptionalProperty value-child relation. Keep `FPropertyLayoutValidated=NO` and roadmap item 2 OPEN until the remaining common-header and subclass payload gates close. Do not start UFunction/item 3, CP38/core live reads, IDA association or game writes.
