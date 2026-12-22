@@ -1,6 +1,6 @@
 # CP67 — FProperty +0x68 RepNotify row-level mapping export
 
-**Status: CP67_ROWS_EXPORTED_AND_OWNER_SCOPED_REVIEW_PASS; corrected implementation committed but not re-executed on the user's Mac.** This guide describes a read-only export prepared from the successfully completed CP66 result. It does not claim that CP67 has been executed against the local CP37/CP38 databases.
+**Status: ROW_LEVEL_EVIDENCE_REVIEW_PASS; CURRENT_IMPLEMENTATION_HANDOFF_NOT_READY.** The 80-row export from the earlier user execution is complete and independently rechecked. The current corrected source/runner are committed, but their 11-case suite has not been run and the required CLI, SQLite-fixture and GitHub-runner integration gates have not passed. This document contains historical commands; none is currently authorized for execution.
 
 ## Purpose
 
@@ -8,41 +8,41 @@ CP66 established that all 80 captured `CPF_RepNotify` fields have nonzero `+0x68
 
 CP67 exports each one of those 80 records separately. It is the next bounded Stage-2 task, not the UFunction/Stage-3 investigation.
 
-## Inputs and provenance
+## Current immutable implementation and handoff gate
 
-The runner uses only the existing local read-only SQLite databases:
+### Inputs and scope
 
-- CP37: `~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite`
-  - 998,715,392 bytes
-  - SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`
-  - schema `silver-palace-core-sdk-property-refs/1`
-- CP38: `~/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite`
-  - 53,800,960 bytes
-  - SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`
-  - schema `silver-palace-core-sdk-nested-ffield/1`
+The implementation operates on the existing local read-only CP37 and CP38 SQLite databases:
+- CP37: `~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite`, 998,715,392 bytes, SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`.
+- CP38: `~/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite`, 53,800,960 bytes, SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`.
 
-The exporter loads the pinned CP66 implementation as a dependency:
+Pinned CP66 dependency:
+- Commit `362254ae82f7a39643716c94ade5f278e4356fdb`
+- Blob `2d834bc2a4edab15c6100b0ee99dd611ca6a2839`
 
-- CP66 commit `362254ae82f7a39643716c94ade5f278e4356fdb`
-- CP66 source blob `2d834bc2a4edab15c6100b0ee99dd611ca6a2839`
+Current corrected CP67 source:
+- Commit `da4a2a62e31dedf0107a56dd5076611629a5575f`
+- Blob `e20f0e638e756284ec5acd2f7e10525ba22bebb3`
 
-The corrected CP67 source is pinned by the runner to:
+Current corrected CP67 runner:
+- Commit `d07f4b9a87dfd7f7bee34885343ec88ca6c74e1c`
+- Blob `7e11efdc6a8e4e093bb2ec08f751c9d47b4bd6fb`
 
-- Commit `24e7df037ec9ca549b85d1dd5403d8b933fb868f`
-- Blob `c987d76cfd64f004fba260ee65a0b9852fcb7922`
+The previous source `24e7df...` / runner `2926cfc...` and their 10-test command are superseded history. **Do not run the old command shown in the historical section below. There is no current user-run command in this guide.**
 
-The corrected runner commit used by the command below is `2926cfc79d52a9ad68b7caa092741bcb114d2dc6`; runner blob `ca03cae53bd4346662ee31553fcd0407c1b27203`.
+### Current handoff gate: NOT READY
 
-## Exact macOS Terminal command
+The archived 80-row JSONL is sufficient to establish the owner-scoped mapping result; a repeat full CP37/CP38 extraction is not needed. However, static review of the current source/runner found that the current preflight is incomplete:
 
-Run this one command in Terminal on the Mac that already has the two databases and authenticated GitHub CLI:
+1. The source's 11 tests exercise helpers/classification and a path-normalization helper; they do not invoke the actual CLI entrypoint with parsed arguments.
+2. The runner compiles the CP66/CP67 scripts and runs those 11 helper tests, then immediately executes the production audit against the real databases. It has no small SQLite integration fixture with success and malformed/missing/dangling/nested-relationship cases.
+3. The runner has no fake-`gh` simulation for authentication, expected 404, upload, readback, conflicts, transient/permanent failures and byte mismatch.
+4. The success-path finalization receipt hardcodes `REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED`, even though the CP67 source emits `CONFIRMED_IN_CAPTURED_BUILD` on a clean owner-scoped gate.
+5. The runner writes and uploads the terminal log before the final receipt and final repository checks. Because the log file already exists, the finalizer does not rewrite it; the archived log therefore cannot contain the complete final sequence of events.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/2926cfc79d52a9ad68b7caa092741bcb114d2dc6/archive/source/tools/core_sdk_explorer/fproperty_repnotify_mapping_export_cp67_runner.py -o /tmp/sp_cp67_runner.py && python3 /tmp/sp_cp67_runner.py
-```
+These are handoff/integration defects, not evidence that the archived row mappings are wrong. The applicable requirements are in `archive/docs/PROBE_PREDELIVERY_VALIDATION.md` and repository rule 11. Until the corrected implementation passes those gates against exact immutable pins, do not send a command to the user or ask for another full scan.
 
-The runner checks `gh auth status`, the current `main` branch, repository root layout, unchanged `j.txt`, and a complete non-truncated recursive tree before starting. It downloads the two pinned source files and verifies their Git blob hashes, compiles both sources, runs the ten synthetic CP67 tests, then audits the existing CP37/CP38 files.
-
+The assistant environment could read the pinned source/runner and verify their GitHub blobs, but could not download raw GitHub files into its local execution environment because DNS resolution for `raw.githubusercontent.com` failed. Therefore the current 11 tests are **NOT RUN here**; no compile or runtime pass is claimed.
 
 ## First user execution — path-type defect (2026-12-22)
 
@@ -113,7 +113,7 @@ The complete archived CP67 JSONL has now been independently reviewed: all 80 row
 - `FPropertyLayoutValidated=NO`
 - Roadmap item 2 (FField/FProperty) remains OPEN.
 
-The next decision after the user's run is to review the 80 exported mappings and any duplicate/ambiguity cases. Do not start UFunction/Stage 3 or IDA association from CP67.
+The archived 80-row mapping review is complete. Do not repeat the extraction merely to recheck classification, and do not start UFunction/Stage 3, FunctionFlags/ParmsSize interpretation or IDA association from CP67.
 
 
 ## CP67 second user execution — owner-scoped mapping review and gate correction (2026-12-22)
@@ -174,3 +174,12 @@ The repeated CP66/CP67 iterations exposed a broader process mistake: earlier syn
 The previous CP67 report's `REVIEW_REQUIRED` label is superseded by this row-level review of the archived evidence. All 80 captured fields have one exact-pair UFunction under the canonical owner; the nine global name collisions do not weaken that owner-scoped identity. Promote `FProperty +0x68 = FName RepNotifyFunc` as `CONFIRMED_IN_CAPTURED_BUILD`.
 
 Keep the broader `FPropertyLayoutValidated=NO`, `FNAME_SECOND_WORD_STATUS=RAW_UNINTERPRETED`, and `FNAMEPOOL_FULL_LAYOUT_STATUS=NOT_VALIDATED`. Roadmap item 2 remains OPEN; do not start UFunction/Stage 3, FunctionFlags/ParmsSize interpretation, or IDA association from CP67.
+
+
+## Current static QA review — 2026-12-22
+
+The current active source/runner pins and handoff gate are stated near the top of this guide. The old 10-case source/runner references and old retry commands below are retained only as execution history. They are superseded and must not be executed.
+
+The archived JSONL was read back from GitHub and independently checked again: 80 lines, 80 unique FField addresses, exact-pair global multiplicities `1:71, 2:4, 5:5`, direct-owner multiplicities `1:80`, and zero owner-scoped violations after independently filtering each row's saved candidates by `ufunction_outer == canonical_owner_address`. Direct-owner target reuse remains limited to `0x78A55D610` (six fields) and `0x78A77A010` (two fields).
+
+The active implementation is not preflight-ready until the 11-case suite is actually run and exact CLI/SQLite fixture/fake-`gh` integration coverage is added and executed. The known receipt-status and terminal-log ordering defects must also be corrected and tested.
