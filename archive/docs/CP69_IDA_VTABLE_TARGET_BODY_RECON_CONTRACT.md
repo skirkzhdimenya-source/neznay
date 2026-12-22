@@ -47,17 +47,17 @@ The raw report beyond `0x198` is deliberately excluded from this common-span con
 
 ## Consumer behaviour
 
-The probe embeds the 660 target records derived from the exact report, validates the matrix and expected counts, checks image base, re-resolves every target's IDA function and compares start/end bounds, then inspects function instructions read-only.
+The current implementation does not embed the 660 target rows and does not parse the report file at runtime. It uses the report's pinned path/blob as provenance, re-reads all 40 × 48 qwords from the existing IDB at runtime, and constructs the deduplicated target inventory directly from the actual IDB. It validates 1,920 readable function-pointer rows, 40 rows at each of the 48 offsets, 660 unique target EAs, and coverage of all 31 source classes before inspecting bodies. Each target's current function bounds are obtained from IDA and used to scan the function; no report-derived function-name/bound comparison is performed.
 
 Per target it records:
 - target, function start/end/name and body byte size;
 - vtable offsets, source classes and occurrence count;
 - instruction count, return count, calls, loads and stores;
 - immediate writes to scalar return registers W0/X0;
-- conservative `IMMEDIATE_RETURN_CANDIDATE` flag when all observed returns can be tied to immediate scalar constants without assuming unknown control flow;
+- `PURE_IMMEDIATE_SCALAR_RETURN_CANDIDATE` when the entire decoded body contains one immediate W0/X0 write, at least one RET, and no calls, loads, stores or branches (with a narrow allowed mnemonic set);\n- broader `IMMEDIATE_SCALAR_WRITE_WITH_RETURN_CANDIDATE` when there is an immediate W0/X0 write, at least one RET and no calls. This second classification may include unrelated logic and is intentionally low-confidence;
 - decompiler pseudocode only for conservative candidates and selected small bodies, when Hex-Rays is available.
 
-The output must include complete disassembly for every candidate and every short scalar-return-shaped body; all other targets get a compact audit row. Any inability to decode a function is reported explicitly.
+The output includes complete decoded disassembly for bodies <= 0x20 bytes, immediate-write candidates, and functions reused by at least 20 pointer rows. Other targets get a compact audit row. Function disassembly is capped at 512 instructions; truncation is explicit. Hex-Rays pseudocode is attempted for candidates and high-support functions <= 0x80 bytes, when available. Any inability to inspect a function is reported explicitly.
 
 ## Known unknowns
 
@@ -74,3 +74,25 @@ The output must include complete disassembly for every candidate and every short
 - All IDA function ranges are checked against the actual IDB; mismatches are explicit.
 - No IDB writes and no core/live-process/debugger access.
 - All constant-return findings remain candidate-only; `FPropertyLayoutValidated=NO`, Stage 2 OPEN, Stage 3 BLOCKED.
+
+
+## Exact committed implementation and pre-delivery validation
+
+Implementation:
+- Source: `archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_target_body_recon_probe.py`
+- Commit: `fe0f663621c0ff54a832199710613bc09af33c19`
+- Git blob: `ed027baa08214e1d99095475a3eef60435159197`
+
+Implementation behaviour:
+- Re-reads the 40 × 48 qword matrix in the currently open IDB at runtime; it does not embed the 660 target rows and does not open the saved report file.
+- The report path and Git blob are pinned as provenance only.
+- It requires 1,920 valid pointer rows, 40 entries at every offset, 660 unique function targets, and all 31 class labels. Invalid/missing/unmapped/non-function entries stop the scan before body inspection.
+- Function bodies are inspected from the current IDA function records; body decoding is capped at 512 instructions per function, with truncation reported.
+- It records immediate scalar writes to W0/X0 and only marks them as candidates. It does not assign GetFieldSize or any method name.
+- It writes an exclusive /tmp report and copies terminal output to the clipboard. It does not upload the report to GitHub automatically.
+
+Pre-delivery validation on this exact committed source:
+- GitHub readback blob equals the local `git hash-object`: `ed027baa08214e1d99095475a3eef60435159197`.
+- `python3 -m py_compile`: PASS.
+- Two helper tests (vtable/class/offset matrix and immediate parser): PASS.
+- Real IDA API integration: NOT RUN.
