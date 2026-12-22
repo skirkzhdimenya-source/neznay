@@ -1,0 +1,103 @@
+SILVER PALACE FPROPERTY CPF_ReferenceParm ORIGIN — SOURCE REVIEW
+DATE=2026-12-22
+RELATED_CP60_TAG=20261222_055708_67488
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=EXISTING_CP60_SQLITE_AUDIT_PLUS_PINNED_UPSTREAM_SOURCE_REVIEW
+NO_NEW_CORE_CAPTURE=YES
+CORE_READS_IN_THIS_REVIEW=0
+LIVE_PROCESS_ACCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITES=NO
+DATABASE_WRITES=NO
+
+1. PURPOSE
+
+Explain the two distinct CPF_ReferenceParm populations found in CP60. CP60 itself is the user-executed read-only CP37/CP38 audit. This report adds a source-level explanation using the same pinned upstream snapshot as the ObjectMacros.h contract. It does not modify any property flags, databases, source probes, or prior CP60 evidence.
+
+2. CP60 FACTS RETAINED
+
+CP60 exact population: 4,828 CPF_ReferenceParm fields, matching CP59. Of these, 4,687 satisfy the pinned header's companion-bit predicate and 141 do not.
+
+The 141 split into:
+- 119: Parm=0, OutParm=0, ReturnParm=0. All are canonical ArrayProperty fields.
+- 22: Parm=1, OutParm=0, ReturnParm=0. All also carry CPF_ConstParm. Field classes: 14 StructProperty, 6 ArrayProperty, 2 TextProperty.
+
+All 141 are canonical fields owned by UFUNCTION / Function objects. No anomaly row is a CP38 nested FField. The 119 fields span 62 owner Function addresses and have generated-looking names:
+- K2Node_MakeArray_Array: 52
+- CallFunc_*: 63
+- Temp_object_Variable: 4
+
+The 22 rows span 22 distinct owner Function addresses. Names include Server*/Client* functions and NetMulticast_InvokeGameplayCueAddedAndWhileActive_FromSpec. These names strongly resemble RPC entry points, but the owner FUNC_Net bit has not been validated in the saved CP37/CP38 metadata.
+
+3. POPULATION A — 119 BLUEPRINT LOCAL ARRAY FIELDS: SOURCE MECHANISM CONFIRMED
+
+Pinned source:
+- Repository: UnrealEngine/UnrealEngine
+- Commit: 57158df66100894d30bfab1ef1050c8ca62b4707
+- File: Engine/Source/Editor/KismetCompiler/Private/KismetCompiler.cpp
+- Git blob: dbb43540a49a59d27aa525cdd1ef66026c8a8451
+
+Relevant source regions:
+- CreatePropertiesFromList(): lines 1438–1520.
+- The array-specific branch is inside the bPropertiesAreParameters path (around lines 1493–1518). For an ArrayProperty it sets CPF_ReferenceParm; CPF_OutParm is added only when the incoming PropertyFlags mask already contains CPF_Parm.
+- CreateLocalVariablesForFunction(): line 1659 onward. Its Context.Locals and Context.EventGraphLocals calls are at lines 1669 and 1673. Both pass CPF_None as the property flags while passing true for bPropertiesAreParameters.
+
+This combination is decisive:
+- A generated local array enters the array branch with CPF_None.
+- The compiler adds CPF_ReferenceParm.
+- CPF_Parm is absent, so the conditional that adds CPF_OutParm does not run.
+- The resulting property has ReferenceParm only, exactly the CP60 119-row combination.
+
+The field names observed by CP60 (K2Node_MakeArray_Array, CallFunc_* and Temp_object_Variable) are consistent with graph-generated local terminals/temporaries. All 119 have ArrayProperty class, which is exactly the class handled by this branch. This is a direct source-level explanation, not merely a name-based guess. It does not imply the stored bits are corrupt.
+
+Source link:
+https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Editor/KismetCompiler/Private/KismetCompiler.cpp
+
+Interpretation: these 119 should be tracked separately as compiler-generated local-array ReferenceParm uses, not treated as ordinary function-parameter contract failures. CP59's generic bit implication check counted them because it does not distinguish UFunction locals from CPF_Parm parameters. Do not rewrite or suppress the bits; refine the semantic classification only after all related evidence is reviewed.
+
+4. POPULATION B — 22 CONST REFERENCE PARAMETERS WITHOUT OUTPARM: UHT RPC PATH MATCH, OWNER FLAGS NOT YET PROVEN
+
+Pinned source files at the same commit:
+- Engine/Source/Programs/Shared/EpicGames.UHT/Parsers/UhtFunctionParser.cs
+  - Git blob: f6d2e9f16199c744085cf7fe417850d42bd083c3
+  - ParseParameterList() around lines 628–640.
+- Engine/Source/Programs/Shared/EpicGames.UHT/Parsers/UhtPropertyParser.cs
+  - Git blob: fa93216c695b2bda9a27b3b149570976dc3e57e8
+  - Reference qualifier parsing around lines 630–660.
+
+The source flow is:
+- UhtFunctionParser chooses ReplicatedParameter when the owner UFunction carries EFunctionFlags.Net; otherwise it chooses RegularParameter.
+- ParseParameterList later adds CPF_Parm to the parsed property.
+- For a '&' argument in the RegularParameter category, UhtPropertyParser adds CPF_OutParm; a const reference additionally receives CPF_ReferenceParm.
+- For a '&' argument in the ReplicatedParameter category, UhtPropertyParser adds CPF_ReferenceParm only, without adding CPF_OutParm. If the declaration is const, CPF_ConstParm is already present.
+
+Therefore a const reference parameter owned by a Net/RPC UFunction can have exactly:
+CPF_Parm | CPF_ConstParm | CPF_ReferenceParm
+without CPF_OutParm. This exactly matches the 22 CP60 flag combinations and is a source-supported candidate explanation.
+
+However, CP60 read only CP37/CP38 and did not verify the owners' UFunction FunctionFlags. The Server*/Client*/NetMulticast_* naming pattern supports the RPC interpretation but is not a substitute for checking FUNC_Net. The older CP39 header survey explicitly left FunctionFlagsValidated=NO. This report therefore does NOT mark the 22 owner rows as proven Net functions and does NOT close their row-level classification.
+
+The extra bit 0x0010000000000000 in these rows is CPF_NativeAccessSpecifierPublic in the pinned EPropertyFlags enum. It is a property native-access metadata bit, not the UFunction FUNC_Net flag, and cannot be used to prove an RPC owner.
+
+Source links:
+https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Programs/Shared/EpicGames.UHT/Parsers/UhtFunctionParser.cs
+https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Programs/Shared/EpicGames.UHT/Parsers/UhtPropertyParser.cs
+https://github.com/UnrealEngine/UnrealEngine/blob/57158df66100894d30bfab1ef1050c8ca62b4707/Engine/Source/Runtime/CoreUObject/Public/UObject/ObjectMacros.h
+
+5. CONTRACT AND AUDIT INTERPRETATION
+
+The pinned ObjectMacros.h comment at CPF_ReferenceParm says the companion CPF_OutParam and CPF_Param bits should also be set. CP60/CP59 correctly report literal rows that do not satisfy that generic predicate. The source review shows why a blanket predicate over every UFunction-owned property is too broad:
+- 119 are local generated ArrayProperty fields, not CPF_Parm function arguments. Their flag pattern is intentionally produced by the Kismet local-property path in the pinned source.
+- 22 are CPF_Parm const-reference fields and match the UHT Net/RPC parameter path if their owning functions are FUNC_Net. That owner bit remains unverified.
+
+Do not merge the two groups. Do not rename or clear CPF_ReferenceParm. Do not mark the entire 141-row population as malformed database data. The next audit/gate decision should distinguish local properties from actual function parameters and retain the RPC owner-flag uncertainty.
+
+6. NEXT CONSTRAINTS
+
+- Keep FPropertyLayoutValidated=NO; roadmap item 2 remains OPEN.
+- Do not start UFunction/item 3 or IDA association in this review.
+- Do not use the unvalidated CP39 FunctionFlags candidate as proof of FUNC_Net.
+- A later permitted, narrowly-scoped verification of the 22 owner flags is still needed before the RPC explanation is marked row-level confirmed.
+- No new core capture, core reads, live-process access, IDA access, game writes, or SQLite mutation occurred in this source review.
+
+END
