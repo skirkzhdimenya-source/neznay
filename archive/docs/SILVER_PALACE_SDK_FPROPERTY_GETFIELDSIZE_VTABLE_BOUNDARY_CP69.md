@@ -1,6 +1,6 @@
 # Silver Palace FProperty object extent via FField::GetFieldSize — CP69 research note
 
-**Status: PREPARATION ONLY — no new probe executed; no user command authorized.**
+**Status: SQLITE VTABLE INPUT SCOUT COMMITTED; exact pre-delivery validation incomplete; no user command authorized.**
 
 ## Question
 
@@ -134,3 +134,23 @@ The next implementation must still follow the contract-first protocol. The real 
 - Both local DBs remain pinned by the exact size/SHA-256 values above and must be opened read-only.
 
 No CP69 implementation, target vtable slot, returned size, or user command is claimed here yet. The future probe must inspect both candidate slots in the existing IDA database and preserve every class/vtable outcome. It must not infer the role from slot number alone, rename anything, modify the IDB, or touch the core/live process/game.
+
+
+## CP69 SQLite vtable inventory scout prepared — 2026-12-22
+
+Two source files have been added to `main` to prepare a real input inventory before any IDA-side probe:
+
+- Scout: `archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_sqlite_vtable_recon.py`
+  - source commit: `9c2aa4d802cf6b128687f63f19f8bb7666ce67e5`
+  - source Git blob: `47a764210ed9f509c0543094c33dc3a77d3dcf8d`
+- Runner: `archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_sqlite_vtable_recon_runner.py`
+  - latest runner commit: `a7d00801df1dd7782782b82ee4a659d7cba5cfe2`
+  - runner Git blob: `862f85dddb367aa756f625276065a5d5d2ee3b23`
+
+The scout is deliberately limited to the exact CP37/CP38 producer tables and saved metadata already reconciled by CP70. It opens both databases through SQLite `mode=ro` and `PRAGMA query_only=ON`, checks file bytes/SHA-256, metadata keysets, 0x30-byte raw FField headers, vtable values at +0x00, and FFieldClass descriptor values at +0x08. It emits every distinct (field_class, vtable, descriptor) triple, class counts, sample field address and raw header, CP38 vtable status, and a candidate static EA using the previously verified slide. Tagged/noncanonical pointers are preserved as unresolved; they are not masked.
+
+The runner pins the exact scout source commit/blob, runs compilation and helper self-tests, executes the SQLite scout, and automatically archives report, terminal log and finalization receipt with byte-for-byte readback plus repository-root/j.txt/tree checks.
+
+**Validation boundary:** code was reviewed against the archived CP70 producer-contract reconnaissance and the exact CP37/CP38 producer DDL. Local working copies passed Python compilation/helper smoke tests, and a local runner mirror passed its 13 fake-GitHub archive cases. However, the local mirrors' Git blob hashes did not match the committed source/runner blobs; therefore those local test results are not recorded as exact-commit pre-delivery passes. The committed runner has not yet been executed on the user's Mac, the real vtable inventory has not been generated, and no IDA API shim or target vtable slot/body has been validated.
+
+No CP69 invocation command is authorized yet. Do not run this scout or any IDA script until the exact-commit pre-delivery gates are reconciled. The current opened IDA database must be kept unchanged. Stage 2 stays OPEN; `FPropertyLayoutValidated=NO`; Stage 3 stays BLOCKED.
