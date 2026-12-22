@@ -1,0 +1,8 @@
+SILVER PALACE CP60 FAILURE FINALIZATION RECEIPT
+CP60_TAG=20261222_054523_62883
+PROBE_EXIT_STATUS=1
+REASON=RuntimeError: CP60 self-test failed
+GITHUB_ARCHIVE_STATUS=SUCCESS_WITH_PROBE_OR_PRECHECK_FAILURE
+FINAL_STATE={"j_txt_blob": "14e89f27bdb478bc3e0357b42366823d5b2cc785", "root_entries": ["archive", "j.txt"], "tree_entries": 539, "tree_truncated": false}
+ARCHIVED_FILE={"blob": "8fcd070c59ea56bf5b16058fef5c1158685778b7", "bytes": 292, "commit": "86f6333786214f324aeb40449b4a7ac6e915e866", "path": "archive/reports/probes/SilverPalace_FProperty_ReferenceParm_Owner_Context_CP60_20261222_054523_62883.txt", "readback": "VERIFIED", "sha256": "6d53890be89639dbf2b9499dfd0dac318e5150c72167eeba2155c874985cbfb1"}
+ARCHIVED_FILE={"blob": "c042cebe4f9ec487dfe01db2ec0af27cb876b331", "bytes": 5328, "commit": "a6f2ba8dcd0e077ff931a1b90bd6f12c3b070a11", "path": "archive/reports/probes/SilverPalace_FProperty_ReferenceParm_Owner_Context_CP60_Terminal_20261222_054523_62883.txt", "readback": "VERIFIED", "sha256": "94370c07848f11fa94b6a580fceb131c9a1aad8df5fb8a6a3a9f42ce8477e3d6"}
