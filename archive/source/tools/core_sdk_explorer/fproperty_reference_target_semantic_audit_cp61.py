@@ -171,10 +171,6 @@ def build_reference_index(db):
     return result
 
 
-def target_distribution(counter):
-    return {f"{key[0]}|{key[1]}": value for key, value in sorted(counter.items())}
-
-
 def resolve_target(pointer, targets):
     if pointer is None:
         return None
@@ -250,7 +246,7 @@ def audit_database(db, report_path, tag):
             if target_class not in allowed:
                 failures.append(("UNEXPECTED_TYPED_TARGET_CLASS", field_class, slot, address_text(source), target_class, sorted(allowed)))
             slot_stats[key]["typed_relations"] += 1
-            slot_stats[key]["target_unique"].add(pointer)
+            target_unique_sets[key].add(pointer)
             target_classes[(field_class, slot, target_class)] += 1
             target_names[(field_class, slot)].add(relation["target_name"])
             target_origin_counts[(field_class, slot, relation["target_export_status"])] += 1
@@ -287,8 +283,8 @@ def audit_database(db, report_path, tag):
         target = resolve_target(pointer, targets)
         if target is None:
             slot_stats[UNMAPPED_CANDIDATE]["unresolved"] += 1
-            if len(slot_stats[UNMAPPED_CANDIDATE]["unresolved_samples"]) < 20:
-                slot_stats[UNMAPPED_CANDIDATE]["unresolved_samples"].append((address_text(source), row["field_name"], address_text(pointer)))
+            if len(unresolved_soft_samples) < 20:
+                unresolved_soft_samples.append((address_text(source), row["field_name"], address_text(pointer)))
             continue
         slot_stats[UNMAPPED_CANDIDATE]["resolved"] += 1
         if target.get("target_class") not in UCLASS_TARGETS:
@@ -296,7 +292,7 @@ def audit_database(db, report_path, tag):
         target_classes[("SoftClassProperty", "+0x78", target.get("target_class"))] += 1
         target_names[("SoftClassProperty", "+0x78")].add(target.get("target_name"))
         target_origin_counts[("SoftClassProperty", "+0x78", target.get("origin"))] += 1
-        slot_stats[UNMAPPED_CANDIDATE]["target_unique"].add(pointer)
+        target_unique_sets[UNMAPPED_CANDIDATE].add(pointer)
 
     soft_stats = slot_stats[UNMAPPED_CANDIDATE]
     if (soft_stats["rows"], soft_stats["nonnull"], soft_stats["null"]) != (49, 49, 0):
@@ -313,7 +309,6 @@ def audit_database(db, report_path, tag):
         if target_class is None:
             failures.append(("TARGET_CLASS_MISSING", field_class, slot, count))
 
-    unresolved_sample = soft_stats.get("unresolved_samples", [])
     soft_status = "RESOLVED" if soft_resolved == 49 and soft_unresolved == 0 else "PARTIAL"
     status = "PASS" if not failures else "FAIL"
     report = [
@@ -353,7 +348,7 @@ def audit_database(db, report_path, tag):
             f"{class_name} {slot} MEMBER={member} ROWS={stats['rows']} "
             f"NON_NULL={stats['nonnull']} NULL={stats['null']} "
             f"TYPED_RELATIONS={stats['typed_relations']} "
-            f"UNIQUE_TARGETS={len(stats['target_unique'])} "
+            f"UNIQUE_TARGETS={len(target_unique_sets[key])} "
             f"EXPECTED_NON_NULL={expected_nonnull} ALLOWED_TARGET_CLASSES={sorted(allowed)}"
         )
     report.extend([
@@ -367,9 +362,9 @@ def audit_database(db, report_path, tag):
         f"SOFTCLASS_METACLASS_UNRESOLVED={soft_unresolved}",
         f"SOFTCLASS_METACLASS_UNIQUE_TARGETS={soft_meta_unique}",
         f"SOFTCLASS_METACLASS_OVERLAP_WITH_CLASSPROPERTY_METACLASS_TARGETS={class_meta_overlap}",
-        f"SOFTCLASS_METACLASS_TARGET_CLASS_COUNTS={target_distribution(collections.Counter({(k[2],):v for k,v in target_classes.items() if k[0]=='SoftClassProperty' and k[1]=='+0x78'}))!r}",
+        f"SOFTCLASS_METACLASS_TARGET_CLASS_COUNTS={dict((k[2],v) for k,v in target_classes.items() if k[0]=='SoftClassProperty' and k[1]=='+0x78')!r}",
         f"SOFTCLASS_METACLASS_TARGET_ORIGIN_COUNTS={dict((str(k),v) for k,v in target_origin_counts.items() if k[0]=='SoftClassProperty' and k[1]=='+0x78')!r}",
-        "SOFTCLASS_METACLASS_UNRESOLVED_SAMPLES=" + repr(unresolved_sample),
+        "SOFTCLASS_METACLASS_UNRESOLVED_SAMPLES=" + repr(unresolved_soft_samples),
         "",
         "TARGET_CLASS_DISTRIBUTIONS",
     ])
