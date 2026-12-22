@@ -8039,3 +8039,36 @@ Pinned CP70 identity runner:
 - local next command is in `archive/docs/SILVER_PALACE_SDK_FPROPERTY_OPAQUE_TAIL_IDENTITY_CP70.md`; it verifies runner blob, then runs `py_compile`, the 30-case source self-test suite (12 negative, 4 ambiguity), 13 fake-GitHub archive cases, and only then the real read-only identity audit.
 
 Current status remains: CP70 identity audit PENDING; `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED; CP69/GetFieldSize DEFERRED. No new extraction, core dump, database rebuild, live process or IDA analysis.
+
+
+## CP70 — actual opaque-tail identity audit completed; CP69 boundary question now actionable (2026-12-22)
+
+This section supersedes the preceding CP70 identity-audit `PENDING` note. The user ran the exact pinned runner on the Mac; the archived report, terminal and receipt were read back from GitHub.
+
+Run identity:
+- Tag: `20261222_161859_525`.
+- Runner commit/blob: `868494c27db4574a0329c9fd0b56210013ceae97` / `0587886278bc7c1194241fe433cdf846326879ed`.
+- Analyzer commit/blob: `2f28020bdea14cc54b78d0eccc3a4fce378171aa` / `bcbe960e2f48844946e59d22a83c3533cd0b7148`.
+- `py_compile`, 30 analyzer tests (12 negative, 4 ambiguity), 13 fake-GitHub archive cases and actual CLI integration passed.
+- Real audit: `PROBE_EXIT_STATUS=0`; GitHub archive: `GITHUB_ARCHIVE_STATUS=SUCCESS`.
+- CP37 and CP38 opened read-only (`mode=ro`, `PRAGMA query_only=ON`); before/after hashes match. `CORE_READS=0`, `IDA_ACCESS=NO`, `LIVE_PROCESS_ACCESS=NO`, `GAME_MEMORY_WRITES=NO`, `DATABASE_WRITES=NO`.
+
+Confirmed result:
+- Canonical FField identities: 132,274; nested FField identities: 10,784.
+- FFieldClass descriptor conflicts: 0; nested/canonical address overlap: 0.
+- Existing nested UObject identity metadata indexed: 7,196. This only reuses CP18 metadata; it creates no UObject reconstruction task.
+- All 18 CP68 canonical residual class/slot groups exactly match the CP53 counts: 924 nonzero rows and 924 unique raw values. No existing candidate target metadata was found for these slots; all 924 remain canonical UNRESOLVED. The corresponding 18 CP38 nested slot populations are NULL.
+- `CANONICAL_CANDIDATE_METADATA_COUNTS={}`. CP70 promotes no semantic member names and no pointer roles.
+
+Artifacts (all archived and byte-readback verified):
+- Report `archive/reports/probes/SilverPalace_FProperty_Opaque_Tail_CP70_20261222_161859_525.txt`, blob `3f64797bc13608381805f49e101e43d7c1fabc88`, 57,288 bytes.
+- Terminal `archive/reports/probes/SilverPalace_FProperty_Opaque_Tail_CP70_Terminal_20261222_161859_525.txt`, blob `b0eecb505712644c033ab30f1e82853cdb46a585`, 64,632 bytes.
+- Receipt `archive/reports/probes/SilverPalace_FProperty_Opaque_Tail_CP70_Finalization_20261222_161859_525.txt`, blob `a099845ea0d108bdffab6b15b694472f2801061d`.
+
+Interpretation and next bounded task:
+- CP70 closes the requested identity reconciliation, not semantic interpretation or object-size validation.
+- The concrete remaining question is whether the 924 raw values at the 18 class/slot groups are inside their concrete FField allocations or outside the allocation boundary.
+- The already researched CP69 `FField::GetFieldSize()` vtable route directly addresses this boundary question. CP70's unresolved results make that route relevant; it is no longer merely speculative follow-up.
+- CP69 remains PREPARATION ONLY: no probe has yet been built or executed. Follow the contract-first protocol and all gates in `PROBE_PREDELIVERY_VALIDATION.md` before any user command. The probe must stay read-only: CP37/CP38 SQLite + existing IDA database only; no core, live process, game writes or IDB modifications.
+
+Roadmap remains `FPropertyLayoutValidated=NO`, Stage 2 OPEN, Stage 3/UFunction BLOCKED. Do not start Stage 3 or IDA association until Stage 2 is closed.
