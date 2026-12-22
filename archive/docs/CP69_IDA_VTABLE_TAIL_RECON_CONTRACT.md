@@ -57,3 +57,20 @@ No external schema, guessed Unreal offsets, SQLite JSON, or synthetic vtable dat
 - Report distinguishes raw qword, target segment, function-record presence, datarefs and every stop reason.
 - No method names or sizes are inferred.
 - The actual IDA run must report unchanged IDB and no core/live-process/debugger/game-memory access.
+
+
+## Prepared read-only implementation
+
+Source:
+- `archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_vtable_tail_recon_probe.py`
+- Commit: `84952f32dbe9b095affc316f08b76c22a11615e2`
+- Git blob: `9120e20a78b4ad5baefbed6f43871e795bcc343c`
+
+Pre-delivery checks performed on the exact downloaded-equivalent source:
+- Local `git hash-object` equals the committed/read-back blob SHA.
+- `python3 -m py_compile`: PASS.
+- Five helper/inventory self-test cases: PASS.
+- Exact inventory accepted: 40 distinct vtable addresses, 31 class names.
+- Real IDA API integration: NOT RUN; it must not be represented as tested here.
+
+The probe writes an exclusive /tmp report and copies the terminal output to the clipboard. It uses no SQLite input and does not mutate IDB.
