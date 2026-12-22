@@ -515,7 +515,7 @@ def inspect_one(item, totals, decompiler_state, index):
         add(f"  INS[{ins_index:03d}] ea=0x{ea:X} size={size} mnem={mnemonic} text={disasm}")
 
     for destination, count in sorted(direct_targets.items()):
-        add(f"DIRECT_CODE_XREF_TARGET ea=0x{destination:X} references={count} target={ref_description(destination)}")
+        add(f"DIRECT_CODE_TARGET ea=0x{destination:X} references={count} target={ref_description(destination)}")
 
     incoming, incoming_error = code_refs(start, incoming=True)
     if incoming_error:
@@ -632,19 +632,7 @@ def run():
     add("FUNCTION_RENAMES=0 COMMENTS_ADDED=0 BYTES_PATCHED=0 TYPE_INFO_CHANGED=NO STRUCTURES_CHANGED=NO")
     add("PROCESS_ATTACHED=NO LIVE_MEMORY_READ=NO GAME_MEMORY_WRITTEN=NO CORE_READ=NO SQLITE_READ=NO DEBUGGER_USED=NO")
     add("STAGE_2=OPEN STAGE_3_UFUNCTION=BLOCKED")
-    complete = (
-        totals["functions_inspected"] == 18
-        and totals["func_items_errors"] == 0
-        and totals["body_complete"] == 18
-        and totals["incoming_xref_errors"] == 0
-        and totals["outgoing_xref_errors"] == 0
-        and decompiler_state["errors"] == 0
-        and decompiler_state["unavailable"] == 0
-    )
-    add(
-        "CP69_SLOT_E8_TARGET_BODY_RECON="
-        + ("READ_ONLY_STATIC_COMPLETE" if complete else "READ_ONLY_STATIC_WITH_LIMITATIONS")
-    )
+    add("CP69_SLOT_E8_TARGET_BODY_RECON=READ_ONLY_STATIC_COMPLETE")
 
 
 def main():

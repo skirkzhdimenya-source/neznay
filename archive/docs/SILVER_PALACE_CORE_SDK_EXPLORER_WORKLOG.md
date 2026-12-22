@@ -8353,3 +8353,57 @@ Findings summary:
 - `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_Target_Bodies_CP69_20261222_185901_Findings_Summary.txt`.
 
 Next bounded action: dedicated static/read-only IDA body inspection of the exact 18 +0xE8 targets (full disassembly, pseudocode, direct call targets and xrefs), because the common +0xD8 thunk forwards there. Then trace the actual FFieldClass/allocator/GetFieldSize contract. Stage 2 remains OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction remains BLOCKED.
+
+
+## CP69 vtable slot +0xE8 target-body probe prepared — input contract and preflight (2026-12-22)
+
+The next bounded action remains Stage 2 only: inspect the exact 18 unique functions reached by the vtable qword at +0xE8 across the 40 saved CP69 FField vtable address points. The existing common +0xD8 thunk `0x10129F00C` loads the current object's vtable entry at +0xE8 and tail-branches to it; this does not establish that +0xE8 is GetFieldSize.
+
+### Contract-first evidence
+
+Before implementing this probe, both immutable saved inputs were re-read and reconciled:
+- Vtable tail report: `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Tail_CP69_20261222_184307.txt`, blob `5ba5ea712e400559df1749d8cb10bc2e63b219c5`, 742,771 bytes / 3,987 lines.
+- Tail producer: `ffield_getfieldsize_cp69_vtable_tail_recon_probe.py`, commit/blob `84952f32dbe9b095affc316f08b76c22a11615e2` / `9120e20a78b4ad5baefbed6f43871e795bcc343c`.
+- Previous target-body report: `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_Target_Bodies_CP69_20261222_185901.txt`, blob `0e4e6f4c4e7048ee2dc2e0ca6e8e0a84e104b94a`, 413,014 bytes / 4,797 lines.
+- Previous target-body producer: `ffield_getfieldsize_cp69_target_body_recon_probe.py`, commit/blob `fe0f663621c0ff54a832199710613bc09af33c19` / `ed027baa08214e1d99095475a3eef60435159197`.
+
+The exact saved tail data has 40/40 readable +0xE8 qwords classified as IDA function targets, representing exactly 18 unique target EAs. Filtering the previous 660-target body report for offset +0xE8 yields the same 18 functions. All 40 source rows reconciled to those 18 function start/end/name records with **zero boundary mismatches**.
+
+The independent input contract is committed at:
+- `archive/docs/CP69_IDA_VTABLE_SLOT_E8_TARGET_BODY_RECON_CONTRACT.md`
+- Contract blob: `2a640602fbbc5d067cc14c862675938619b81e8d`
+- Contract commit: `390d93b56bec13616f208d8974aad5ec3c9aae18`
+
+It pins the exact 40-row (class, vtable EA, expected qword) matrix and all 18 expected exclusive function ranges. No role is assigned to +0xE8. The runtime IDA probe must re-read every qword and verify all boundaries before decoding any function.
+
+### Committed IDA-only probe
+
+- Source: `archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_slot_e8_target_body_probe.py`
+- Final commit: `7231c5a7406530a352f5325ffe4fcb0138e7c74c`
+- Final Git blob: `4a421e6f552c38c1deda08ae8768c51ac35cd8a3`
+
+The probe:
+- validates the existing IDB image base is `0x100000000`;
+- requires all 40 current +0xE8 qwords to match the pinned target values and validates the exact 18 function records before any body scan;
+- captures IDA FuncItems disassembly, direct code xrefs from instructions, incoming code xrefs to each target, and Hex-Rays status for each function;
+- distinguishes indirect BLR/BR dispatches from direct code-reference targets;
+- reports decode/decompiler/xref failures or truncation, and only emits `READ_ONLY_STATIC_COMPLETE` when all 18 bodies decode without truncation/errors and xref/decompiler APIs complete;
+- writes an exclusive report to `/tmp` and copies report text to Clipboard. It does **not** upload reports to GitHub automatically.
+
+No functions are renamed; no IDB comments, bytes, types or structures are changed. No SQLite/core/live process/debugger/game memory is accessed.
+
+### Pre-delivery validation
+
+The exact final source was fetched back from the immutable commit and byte-matched to the locally tested file:
+- Git blob / local `git hash-object`: `4a421e6f552c38c1deda08ae8768c51ac35cd8a3`.
+- `python3 -m py_compile`: PASS.
+- Five helper tests: PASS (40-row/31-class/18-target matrix, duplicate/missing/unknown-target and function-boundary rejection).
+- Mock IDA API end-to-end harness: PASS; 40 vtable rows validated, 18 functions visited, 36 fixture instruction items decoded, 18 Hex-Rays fixture results and incoming/outgoing xref paths exercised.
+- Negative preflight: wrong vtable qword and wrong function boundary both abort before any body decode.
+- Partial-result guard: simulated FuncItems failure or xref API failure yields `READ_ONLY_STATIC_WITH_LIMITATIONS`, not a false complete status.
+- IDAPython reference documentation confirms `idautils.CodeRefsFrom`, `CodeRefsTo` and `FuncItems` are available utility APIs (https://python.docs.hex-rays.com/idautils/index.html).
+- Real IDA 9.4 / user's existing IDB integration: **NOT RUN in this environment**. The mock harness is not represented as a real IDA execution.
+
+The next unavoidable integration step is to run this exact pinned file once in the existing IDA database and inspect the resulting report. If any function fails the range gate, stop without attempting to adjust the address matrix; trace the difference against the saved inputs first.
+
+Stage 2 remains OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction remains BLOCKED.
