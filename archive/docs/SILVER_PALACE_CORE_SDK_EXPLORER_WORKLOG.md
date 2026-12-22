@@ -7413,4 +7413,37 @@ User-run tag: `20261222_080705_14224`.
 curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/c3eb8b7f039a8e0df87f429115cc8aa79a0c49fc/archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66_runner.py -o /tmp/sp_cp66_runner.py && python3 /tmp/sp_cp66_runner.py
 ```
 
-**Status: RETRY_PREPARED_NOT_RUN.** The current environment cannot execute against the user's local SQLite files, and the corrected source's 20 tests have not yet been executed here. The next user run must pass py_compile, all 20 tests, input/upstream hash checks and all schema guards before any +0x68 row analysis. Keep `REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED`, `FPropertyLayoutValidated=NO`, Stage-2 item 2 OPEN; no UFunction/item-3 or IDA work.
+**Status at the end of the schema-correction cycle: superseded by the second user run below.** The initial corrected SQL implementation was not the final CP66 state. Keep `REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED`, `FPropertyLayoutValidated=NO`, Stage-2 item 2 OPEN; no UFunction/item-3 or IDA work.
+
+### CP66 second user run — FField Name header offset defect found (2026-12-22)
+
+User-run tag: `20261222_082321_20111`.
+
+- GitHub authentication passed. Repository preflight passed with root `archive/` + `j.txt`, unchanged `j.txt` blob `14e89f27bdb478bc3e0357b42366823d5b2cc785`, complete recursive tree and no truncation.
+- Corrected SQL source commit/blob `2ef7c0ba1ea84d9213602357e98f24eab3432412` / `7355e9282dd9c8712bee5acf0ace48938eab3a77` and all seven pinned upstream source blobs verified.
+- `py_compile=PASS`; all 20/20 self-tests passed (3 negative cases).
+- Main audit then failed on the first canonical FField at `0x75A040010`: CP66 reported `raw=(3435095057, 7)` and `saved=(7631020, 0)`. It failed in `validate_field_header` before the complete population was processed. No +0x68 row results or semantic conclusion were produced.
+- Root cause: CP66 extracted the FName pair at header offset +0x10. The established FField header layout is vtable +0x00, FFieldClass* +0x08, Owner raw/tagged pointer +0x10, Next +0x18, FName pair +0x20, and flags +0x28. CP15 `read_field()` directly unpacks Owner from +0x10, Next from +0x18, and FName words from +0x20. CP58 independently used that CP15 reader to verify CP37/CP38 names/classes/Owners against the existing core. CP32's export serializes `name_entry_id`, `name_number_raw` and `raw_field_header_hex` from that same CP15 field object. CP38's nested materialization retains the equivalent saved pair and raw header. The failed raw pair was thus Owner's two uint32 halves, not FName. This is a CP66 bug; it does not indicate malformed CP37/CP38 data.
+- The full user transcript was archived at `archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_Chat_Receipt_20261222_082321_20111.txt`, blob `f04b3ebcbf42926810cb8fb34959b14aeb74462a` (credential redacted; home path normalized).
+- Runner diagnostic report blob: `75e907f910a0e98e1cc90ad2e46f45d36e3be26b`, path `archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_20261222_082321_20111.txt`.
+- Complete terminal log blob: `b889d1c46baaef2023a5205b42fec8950a3a8567`, path `archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_Terminal_20261222_082321_20111.txt`.
+- Finalization receipt blob: `1db54f3cc541bd152370aaf0b2de076e28a2131f`, path `archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_Finalization_20261222_082321_20111.txt`. Runner status was `SUCCESS_WITH_PROBE_FAILURE`; its archive readbacks and final repository invariants passed.
+
+### CP66 FField Name-offset correction — third run prepared, not yet user-executed
+
+- Corrected source now declares `FFIELD_OWNER_OFFSET = 0x10` and `FFIELD_NAME_OFFSET = 0x20`, validates each canonical/nested saved Name pair at +0x20, and explicitly documents +0x10 as Owner.
+- The 20-case self-test now writes separate synthetic Owner and FName values into +0x10/+0x20 and verifies both slot interpretations; it retains 3 negative cases.
+- Corrected immutable source commit/blob: `362254ae82f7a39643716c94ade5f278e4356fdb` / `2d834bc2a4edab15c6100b0ee99dd611ca6a2839`.
+- Corrected runner commit/blob at canonical archive path: `774d567cdbe2208feae84e1e06a4c475362dddc7` / `53c38d71932494f9186d8a702ebd12a0d35ce0e7`. It pins the corrected source commit/blob and retains all seven upstream pins and auto-archival behavior.
+- The assistant-side source/runner content and GitHub blob readbacks were verified. The corrected source's py_compile/self-tests and actual CP37/CP38 audit have **not** yet been executed on the user's Mac.
+- During runner repinning, a path-only API argument briefly created a duplicate runner at repository root. This was corrected with a Git tree move: the same runner blob is now only at `archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66_runner.py`. Root was rechecked as exactly `archive/`, `j.txt`; j.txt remains blob `14e89f27bdb478bc3e0357b42366823d5b2cc785`; full recursive tree count 594 at the move readback, `truncated=false`.
+- Updated CP66 guide: `archive/docs/SILVER_PALACE_SDK_FPROPERTY_REPNOTIFY_FNAME_CP66.md`, blob `cee4750be9c5f86a21a209c9ccfb7f5d93c165e1`.
+- Second-run Chat Receipt, diagnostic report, terminal log and finalization receipt remain immutable under `archive/reports/probes/`.
+
+Exact next macOS command:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/774d567cdbe2208feae84e1e06a4c475362dddc7/archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66_runner.py -o /tmp/sp_cp66_runner.py && python3 /tmp/sp_cp66_runner.py
+```
+
+**Current gate: RETRY_PREPARED_FFIELD_FNAME_OFFSET_FIXED_NOT_RUN.** Run must first pass py_compile, all 20 self-tests, exact source/upstream pins, database hashes and schema guards. Then inspect the full output/report. Keep `REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED`, second +0x68 FName word `RAW_UNINTERPRETED`, full FNamePool layout `NOT_VALIDATED`, `FPropertyLayoutValidated=NO`, roadmap item 2 OPEN. Do not start UFunction/item 3, FunctionFlags/ParmsSize interpretation or IDA association.
