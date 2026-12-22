@@ -149,15 +149,17 @@ def schema_inventory(lines, db, label):
 
 def database_header(lines, path, db, label):
     stat = path.stat()
+    digest = hash_file(path)
     emit(lines, f"--- {label} DATABASE IDENTITY ---")
     emit(lines, f"PATH={path}")
     emit(lines, f"BYTES={stat.st_size}")
     emit(lines, f"MTIME_NS={stat.st_mtime_ns}")
-    emit(lines, f"SHA256={hash_file(path)}")
+    emit(lines, f"SHA256={digest}")
     emit(lines, f"SQLITE_VERSION={sqlite3.sqlite_version}")
     emit(lines, f"QUERY_ONLY={db.execute('PRAGMA query_only').fetchone()[0]}")
     emit(lines, f"JOURNAL_MODE={db.execute('PRAGMA journal_mode').fetchone()[0]}")
     emit(lines, f"QUICK_CHECK={db.execute('PRAGMA quick_check').fetchone()[0]}")
+    return digest
 
 
 def row_counts(lines, db, label, expected):
@@ -178,7 +180,7 @@ def row_counts(lines, db, label, expected):
     return actual
 
 
-def manifest_report(lines, db, table, label):
+def manifest_report(lines, db, table, label, expected=None):
     emit(lines, f"--- {label} MANIFEST ---")
     exists = db.execute(
         "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
@@ -189,6 +191,13 @@ def manifest_report(lines, db, table, label):
         return None
     rows = [dict(row) for row in db.execute(f'SELECT * FROM "{table}"')]
     emit(lines, f"MANIFEST_ROWS={json.dumps(rows, sort_keys=True, default=str)}")
+    if expected is not None:
+        if len(rows) != 1:
+            emit(lines, f"MANIFEST_EXPECTED_MATCH=NO expected_singleton=1 actual_rows={len(rows)}")
+        else:
+            for key, wanted in expected.items():
+                actual = rows[0].get(key)
+                emit(lines, f"MANIFEST_FIELD {key} actual={actual!r} expected={wanted!r} match={actual == wanted}")
     return rows
 
 
@@ -495,16 +504,16 @@ def cp38_relation_report(lines, db):
 def inspect_cp37(lines, path):
     resolved, db = open_readonly(path, "CP37")
     try:
-        database_header(lines, resolved, db, "CP37")
+        digest = database_header(lines, resolved, db, "CP37")
         schema_inventory(lines, db, "CP37")
-        manifest_report(lines, db, "sdk_manifest", "CP37")
+        manifest_report(lines, db, "sdk_manifest", "CP37", EXPECTED_CP37_MANIFEST)
         actual = row_counts(lines, db, "CP37", EXPECTED_COUNTS["CP37"])
         cp37_metadata_report(lines, db)
         cp37_identity_reference_report(lines, db)
         return {
             "path": str(resolved),
             "bytes": resolved.stat().st_size,
-            "sha256": hash_file(resolved),
+            "sha256": digest,
             "counts": actual,
         }
     finally:
@@ -514,16 +523,16 @@ def inspect_cp37(lines, path):
 def inspect_cp38(lines, path):
     resolved, db = open_readonly(path, "CP38")
     try:
-        database_header(lines, resolved, db, "CP38")
+        digest = database_header(lines, resolved, db, "CP38")
         schema_inventory(lines, db, "CP38")
-        manifest_report(lines, db, "sdk_nested_manifest", "CP38")
+        manifest_report(lines, db, "sdk_nested_manifest", "CP38", EXPECTED_CP38_MANIFEST)
         actual = row_counts(lines, db, "CP38", EXPECTED_COUNTS["CP38"])
         cp38_metadata_report(lines, db)
         cp38_relation_report(lines, db)
         return {
             "path": str(resolved),
             "bytes": resolved.stat().st_size,
-            "sha256": hash_file(resolved),
+            "sha256": digest,
             "counts": actual,
         }
     finally:
@@ -576,12 +585,13 @@ def main():
     )
     parser.add_argument("--cp37", default=str(CP37_DEFAULT))
     parser.add_argument("--cp38", default=str(CP38_DEFAULT))
-    parser.add_argument("--report", required=True)
+    parser.add_argument("--report")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     if args.self_test:
         run_self_tests()
         return 0
+    require(bool(args.report), "--report is required unless --self-test is used")
     lines = [
         "SILVER PALACE CP70 INPUT CONTRACT RECONNAISSANCE",
         "MODE=CP37_CP38_SQLITE_READ_ONLY",
