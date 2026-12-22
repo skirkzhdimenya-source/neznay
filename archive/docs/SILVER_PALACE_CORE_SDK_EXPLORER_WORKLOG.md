@@ -8132,3 +8132,38 @@ Corrected source/runner on `main`:
 - Readback verified for both exact updated files. The CP69 technical boundary note was also updated (commit/blob `fc0dcf11ae23b208fd59316d2a62bddfe737babc` / `d6f0a5bfac2bdaeb5e47737f4f69c69ae6df4f14`).
 
 The corrected runner has not yet been executed on the Mac; no actual vtable inventory exists. Next action remains the corrected read-only SQLite scout only. Review every class/vtable/descriptor row before preparing the IDA static probe. No IDB modification, semantic rename, slot promotion, or Stage 3/UFunction work is authorized. `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3 BLOCKED.
+
+
+## CP69 read-only SQLite vtable inventory completed; IDA static step prepared (2026-12-22)
+
+Run tag: `20261222_171315_19005`.
+
+The corrected runner completed:
+- `PROBE_EXIT_STATUS=0`, `GITHUB_ARCHIVE_STATUS=SUCCESS`.
+- CP37: 998,715,392 bytes, SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`, 132,274 canonical fields.
+- CP38: 53,800,960 bytes, SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`, 10,784 nested fields.
+- Both SQLite read-only integrity checks passed. No database writes, core reads, IDA access, live-process access, or game-memory writes occurred.
+
+Verified inventory:
+- 40 distinct class/vtable/descriptor triples: 31 class names, 40 unique vtable addresses, 31 unique descriptor addresses.
+- Population sums exactly reconcile to 132,274 CP37 and 10,784 CP38 rows.
+- CP37-only triples: 17; CP38-only: 0; shared CP37/CP38: 23.
+- Nine class names have two distinct vtables but one shared FFieldClass descriptor: BoolProperty, ByteProperty, EnumProperty, FloatProperty, IntProperty, NameProperty, ObjectProperty, StructProperty, TextProperty.
+- Eight classes have only CP37 population in this capture: ArrayProperty, Int16Property, LazyObjectProperty, MapProperty, MulticastInlineDelegateProperty, MulticastSparseDelegateProperty, OptionalProperty, SetProperty.
+- Do not interpret these variants as errors or promote them to semantic class distinctions. No slot/function role has been assigned.
+
+Archived artifacts:
+- Report `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Recon_CP69_20261222_171315_19005.txt`, blob `0a0421f7c5f6f00abf53602a5b66517cc3e003c2`.
+- Full terminal `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Recon_CP69_Terminal_20261222_171315_19005.txt`, blob `4e7d66baae3c622975c8a28d14b16870e98dfb83`.
+- Finalization receipt `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Recon_CP69_Finalization_20261222_171315_19005.txt`, blob `35b580a53f590c575f27c8221c0369e26a749e5f`.
+- All artifacts have successful byte-readback verification.
+
+Prepared IDA static probe:
+- Path: `archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_ida_vtable_static_probe.py`.
+- Commit/blob: `070df13376db39ab1d0d88111a0edb791c3c658d` / `b0fa1e54a856bacb05fb248c580cdeacef1d28ea`.
+- All 40 embedded candidates match the archived inventory row-for-row.
+- Exact source blob was matched to the local tested file. `py_compile` passed. Five self-tests passed. A mock IDA API harness validated 40 vtable reads / 160 slots, disassembly-window handling and report entrypoint/file creation.
+- Real IDA API integration is still `NOT_RUN_HERE`; no IDA result or size constant is claimed. The probe checks the expected image base `0x100000000` before reading addresses and performs no IDB changes.
+- Next evidence required: for all 40 vtables, confirm vtable addresses are mapped/readable, examine the first four target pointers, inspect slot-0/slot-1 code bodies, and compare slot-0 return behavior to each corresponding descriptor. Keep alternate vtables as separate rows.
+
+Roadmap status is unchanged: `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED. No IDB edit, semantic rename, slot promotion or Stage 3 work is authorized before reviewing the real IDA report.
