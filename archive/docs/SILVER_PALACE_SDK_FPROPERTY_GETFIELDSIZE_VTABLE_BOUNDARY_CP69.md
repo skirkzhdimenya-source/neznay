@@ -114,3 +114,23 @@ The Itanium C++ ABI §2.5.2 states that virtual-function entries follow member d
 This resolves the source/ABI ordering question only. It does **not** prove which configuration the Silver Palace binary uses, nor identify either target method. The probe must still inspect both slots and classify their bodies/returns in IDA; no slot may be promoted from its number alone.
 
 Reference for ABI order: https://itanium-cxx-abi.github.io/cxx-abi/abi.html#vtable
+
+
+## CP70 result — the allocation-boundary question is now concrete
+
+CP70 actually completed after the original preparation note was written. Its archived identity report shows:
+- 18 remaining canonical class/slot groups exactly reconcile to 924 nonzero rows and 924 unique raw values.
+- None of those values matched an existing canonical/nested FField, FFieldClass descriptor or indexed UObject identity.
+- All 924 remain unresolved raw values; no pointer role or semantic member name was promoted.
+- The matching CP38 nested slot populations are NULL; they are a separate population and do not clear the canonical values.
+
+Source evidence: CP70 report tag `20261222_161859_525`, blob `3f64797bc13608381805f49e101e43d7c1fabc88`.
+
+This supplies the concrete question required by the earlier deferral rule: **are the 924 residual qwords actually inside the corresponding concrete property-object allocations, or are they beyond those allocations?** The identity pass cannot answer that. Therefore CP69 is now the next bounded Stage-2 investigation, not an optional speculative detour.
+
+The next implementation must still follow the contract-first protocol. The real CP37/CP38 producer contracts have already been independently inspected in CP70:
+- CP37 `sdk_field`: 132,274 rows; `source_metadata_json` contains a 0x30-byte `raw_field_header_hex` for every row and `field_class_descriptor`; the raw header's +0x08 qword matches that descriptor on every row. The first little-endian qword is the saved vtable pointer.
+- CP38 `sdk_nested_ffield`: 10,784 rows; the 34-key metadata contains `vtable`, `vtable_status`, `field_class_descriptor` and `raw_field_header_hex`; the explicit vtable value must match the first raw-header qword.
+- Both local DBs remain pinned by the exact size/SHA-256 values above and must be opened read-only.
+
+No CP69 implementation, target vtable slot, returned size, or user command is claimed here yet. The future probe must inspect both candidate slots in the existing IDA database and preserve every class/vtable outcome. It must not infer the role from slot number alone, rename anything, modify the IDB, or touch the core/live process/game.
