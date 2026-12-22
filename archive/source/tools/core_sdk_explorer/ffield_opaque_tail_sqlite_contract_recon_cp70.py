@@ -971,6 +971,11 @@ def run_self_tests():
     require(value_type(None) == "null" and value_type(True) == "bool"
             and value_type({"x": 1}) == "object" and value_type([1]) == "list",
             "JSON value type self-test failed")
+    require(parse_address_state(False) == ("INVALID_BOOLEAN", None)
+            and parse_address_state(True) == ("INVALID_BOOLEAN", None)
+            and parse_address_state(None) == ("NULL_AS_CONSUMER", None)
+            and parse_address_state("0x0") == ("NULL_AS_CONSUMER", None),
+            "pointer address NULL/boolean self-test failed")
 
     with tempfile.TemporaryDirectory(prefix="cp70_sqlite_recon_test_") as tmp:
         root = pathlib.Path(tmp)
