@@ -1,5 +1,7 @@
 # Silver Palace FField/FProperty Targeted Payload Reconciliation — CP48
 
+**Current status: COMPLETE — `CP48_STATUS=OFFLINE_TARGETED_RECONCILIATION_COMPLETE` (run `20261221_144402_70664`).** Report and matching terminal log are preserved.
+
 ## Purpose and roadmap position
 
 CP48 is the next bounded action under roadmap item 2 — FField/FProperty. It follows CP47's completed reconciliation and targets only three evidence sets:
@@ -64,4 +66,4 @@ At CP48 preparation time, the current user-supplied `j.txt` blob is `764560bad2f
 
 ## Current status
 
-**PREPARED_NOT_RUN.** CP48 has not been run on the user's Mac. CP47's findings remain current. `FPropertyLayoutValidated=NO`; roadmap item 2 remains open. Do not advance to UFunction item 3.
+**Historical handoff status: PREPARED_NOT_RUN. Superseded by the actual user run below.** The archived report and matching terminal log for run `20261221_144402_70664` both record `CP48_STATUS=OFFLINE_TARGETED_RECONCILIATION_COMPLETE`, audit exit 0 and archive success. `FPropertyLayoutValidated=NO`; roadmap item 2 remains open.
