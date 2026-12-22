@@ -22,15 +22,15 @@ HEADER_BLOB = "4356a27f915d034143c55e2be691a0823c7ffdb5"
 EXPECTED_J_BLOB = "14e89f27bdb478bc3e0357b42366823d5b2cc785"
 TAG = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}"
 TMP = pathlib.Path(tempfile.gettempdir())
-WORK = pathlib.Path(tempfile.mkdtemp(prefix=f"sp_cp59_{TAG}_"))
+WORK = pathlib.Path(tempfile.mkdtemp(prefix=f"sp_cp60_{TAG}_"))
 SOURCE_DIR = WORK / "source"
 SOURCE_DIR.mkdir()
 SOURCE_FILE = SOURCE_DIR / pathlib.Path(SOURCE_PATH).name
-HELPER_FILE = SOURCE_DIR / HELPER_FILENAME
-HEADER_FILE = SOURCE_DIR / "ObjectMacros.h"
+HELPER_FILENAME = "fproperty_flags_mask_reconciliation_cp59.py"
 HELPER_COMMIT = "d28be40b8686f6be906a8241c247431e536afdd8"
 HELPER_BLOB = "d3ddfe7dbcc8a0811ac642bcc143c89c00a811fc"
-HELPER_FILENAME = "fproperty_flags_mask_reconciliation_cp59.py"
+HELPER_FILE = SOURCE_DIR / HELPER_FILENAME
+HEADER_FILE = SOURCE_DIR / "ObjectMacros.h"
 REPORT = TMP / f"SilverPalace_FProperty_ReferenceParm_Owner_Context_CP60_{TAG}.txt"
 LOG = TMP / f"SilverPalace_FProperty_ReferenceParm_Owner_Context_CP60_Terminal_{TAG}.txt"
 RECEIPT = TMP / f"SilverPalace_FProperty_ReferenceParm_Owner_Context_CP60_Finalization_{TAG}.txt"
