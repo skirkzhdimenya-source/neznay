@@ -7139,3 +7139,46 @@ Next bounded probe should focus on +0x44 / Offset_Internal: extend the owner-bou
 ### Stage-2 gate unchanged
 
 `FPropertyLayoutValidated=NO`; roadmap item 2 remains OPEN. Do not begin UFunction/item 3 or IDA association.
+
+## CP64 prepared — +0x44 / Offset_Internal owner-context audit (2026-12-22)
+
+### Rationale
+
+CP63 falsified the explicit captured-slot candidates +0x34=ArrayDim and +0x40=RepIndex. It retained +0x44 only as an Offset_Internal candidate. CP58 canonical-owner bound profile for +0x44 plus ElementSize was PASS 12,845 / FAIL 1 / NO_SIZE 19,880. The one failing owner is PropertyCollector; CP56 established a strong synthetic empty-UnLua-UScriptStruct fingerprint. The 19,880 NO_SIZE groups are not failures: CP37 properties_size_candidate is populated from source metadata only for UCLASS and USCRIPTSTRUCT records. CP64 must classify their actual category/class rather than assume it.
+
+### CP64 source and runner
+
+- Source path: archive/source/tools/core_sdk_explorer/fproperty_offset_internal_owner_bounds_audit_cp64.py
+- Source commit/blob: 22ed1127f51a28fe51c399078c2a2723f52df355 / bd03679ac22e48388f94d7a47a3fa3fdc6b94b9c.
+- Runner path: archive/source/tools/core_sdk_explorer/fproperty_offset_internal_owner_bounds_audit_cp64_runner.py
+- Runner commit/blob: 625e8dc0bf125c9acb2f15cc4bf564a61f8133c2 / 26aec9847bdf7504b98a1d32b58d80b4bf8759ff.
+- Source self-test suite: 21 cases. Runner pins 21, plus immutable UnrealType.h source blob 6390b9fba64668ba1123cc6667759b5e9a5ed885 at commit 57158df66100894d30bfab1ef1050c8ca62b4707 and CP56 report commit/blob/bytes/SHA fingerprint.
+- Runner requires py_compile and 21/21 self-tests before opening CP37/CP38. It verifies both SQLite inputs and provenance in read-only/query-only mode, then automatically archives report, terminal log and finalization receipt under archive/reports/probes/ with Git blob and byte readback plus root/j.txt/tree checks.
+- No local CP64 compile, self-test or dataset audit has been run or claimed in the assistant environment.
+
+### Exact CP64 purpose and checks
+
+- Recompute the CP58 profile using canonical CP37 fields and candidate end = +0x44 Offset_Internal + ElementSize.
+- Require all CP37 owner refs resolve; offsets nonmissing/nonnegative; ElementSizes nonmissing/positive; no end overflow; exact profile PASS 12,845 / FAIL 1 / NO_SIZE 19,880.
+- Split sized-owner pass/failure counts by source_category and object_class; report owners whose max end equals versus falls below PropertiesSize.
+- Classify all 19,880 NO_SIZE groups by actual source_category/object_class, total field counts per category/class, metadata key frequencies, parameter/size/offset-like keys, max-end percentiles, and a bounded sample. A null PropertiesSize does not mean a failed storage bound; do not infer or import UFunction ParmsSize.
+- Recheck PropertyCollector at 0x79136B9D0: ScriptStruct/USCRIPTSTRUCT, /Script/UnLua/PropertyCollector, no super, PropertiesSize 1, exactly 30 children, exact class histogram, all names None, all offsets zero, positive ElementSizes, max end 96, exactly one null-terminated Next chain without cycles. Cross-check all these fingerprints and +0x70/+0x78 typed-reference counts against the pinned CP56 report.
+- Pinned UnrealType.h establishes public upstream behavior of Offset_Internal at declaration line 222, ContainerPtrToValuePtr line 759, and IsInContainer lines 877–882. This is reference evidence only; it does not prove the target game fork exact layout.
+
+### Inputs and scope
+
+CP37: ~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite, 998,715,392 bytes, SHA-256 20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0, counts sdk_type=40,639 / sdk_field=132,274 / sdk_property_ref=234,149.
+
+CP38: ~/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite, 53,800,960 bytes, SHA-256 17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd, counts sdk_nested_ffield=10,784 / sdk_nested_ffield_relation=10,784. CP38 is verified as a source/provenance/integrity control; offset-owner grouping remains canonical CP37 only, consistent with CP58.
+
+Scope strictly READ_ONLY_CP37_CP38_SQLITE_ONLY: no core reads or capture, live process, IDA, game-memory writes, or database writes. No UFunction/ParmsSize stage.
+
+Guide: [SILVER_PALACE_SDK_FPROPERTY_OFFSET_INTERNAL_CP64.md](SILVER_PALACE_SDK_FPROPERTY_OFFSET_INTERNAL_CP64.md).
+
+### Exact runner command
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/625e8dc0bf125c9acb2f15cc4bf564a61f8133c2/archive/source/tools/core_sdk_explorer/fproperty_offset_internal_owner_bounds_audit_cp64_runner.py -o /tmp/sp_cp64_runner.py && python3 /tmp/sp_cp64_runner.py
+```
+
+**PREPARED_NOT_RUN.** Wait for the user-run transcript before recording any CP64 result. Keep FPropertyLayoutValidated=NO, roadmap item 2 OPEN, and UFunction/item 3 plus IDA association blocked.
