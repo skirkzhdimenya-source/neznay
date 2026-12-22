@@ -7182,3 +7182,51 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/625e8d
 ```
 
 **PREPARED_NOT_RUN.** Wait for the user-run transcript before recording any CP64 result. Keep FPropertyLayoutValidated=NO, roadmap item 2 OPEN, and UFunction/item 3 plus IDA association blocked.
+## CP64 executed — +0x44 owner-context audit complete; UFUNCTION NO_SIZE population classified (2026-12-22)
+
+Run tag: `20261222_072728_99908`. User supplied the full terminal output; normalized Chat Receipt archived separately.
+
+### Execution and integrity
+
+- Scope: `READ_ONLY_CP37_CP38_SQLITE_ONLY`; `CORE_READS=0`, `NO_NEW_CORE_CAPTURE=YES`, `LIVE_PROCESS=NO`, `IDA_ACCESS=NO`, `GAME_MEMORY_WRITE=NO`, `DATABASE_WRITES=NO`.
+- CP37 verified: 998,715,392 bytes; SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`; counts 40,639 sdk_type / 132,274 sdk_field / 234,149 sdk_property_ref.
+- CP38 verified: 53,800,960 bytes; SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`; counts 10,784 sdk_nested_ffield / 10,784 sdk_nested_ffield_relation.
+- Immutable CP64 source, pinned UnrealType.h and CP56 PropertyCollector report downloads all passed blob/fingerprint checks.
+- `py_compile=PASS`; self-tests 21/21 PASS (2 negative); audit exit 0; `CP64_CONSISTENCY_STATUS=PASS`; `CP64_FAILURE_ROWS=0`; `PROBE_EXIT_STATUS=0`; runner exit 0; GitHub auto-archive SUCCESS.
+
+### Owner bounds
+
+- Canonical CP37 FFields audited: 132,274. Offset candidate coverage: missing=0, negative=0, nonnegative=132,274. ElementSize coverage: missing=0, nonpositive=0, positive=132,274. Offset+ElementSize int32 overflow=0.
+- CP58 owner-bound control reproduced exactly: PASS=12,845; FAIL=1; NO_SIZE=19,880.
+- Sized owner groups=12,846; fields in those groups=79,217; candidate rows in passing bounds=79,187. PASS group max end equals PropertiesSize for 7,700 and is below it for 5,145.
+- Category breakdown: UCLASS PASS=5,454; USCRIPTSTRUCT PASS=7,391 / FAIL=1; UFUNCTION NO_SIZE=19,880.
+- NO_SIZE object classes: Function=19,319; DelegateFunction=519; SparseDelegateFunction=42. They contain 53,057 fields: Function=52,121; DelegateFunction=831; SparseDelegateFunction=105. Thus all 19,880 CP37 NO_SIZE owners are positively identified as UFUNCTION, rather than an unexplained mixed population.
+- NO_SIZE max candidate end percentiles: p50=16 / p90=88 / p99=417 / max=8,640. CP37 has no PropertiesSize storage-bound candidate for this owner category; CP64 did not infer or import ParmsSize.
+
+### PropertyCollector
+
+- Exact identity: `0x79136B9D0`, ScriptStruct/USCRIPTSTRUCT `/Script/UnLua/PropertyCollector`, no SuperStruct, PropertiesSize candidate=1.
+- 30/30 child fields; class histogram exact (23 StructProperty, 2 EnumProperty, 1 BoolProperty, 2 ObjectProperty, 1 IntProperty, 1 StrProperty); all names None; all candidate offsets zero; all ElementSizes positive; maximum candidate end=96.
+- Next chain exact: one head, 30 nodes visited, null-terminated, no cycle. Every independent CP56 report comparison passed.
+- This confirms the known sole size-bound exception is consistent with the previously documented synthetic/transient owner pattern. The exact shipped UnLua plugin source version remains unverified.
+
+### Interpretation
+
+- `+0x44 + ElementSize` fits PropertiesSize for all applicable sized owners. Status is `SUPPORTED_BY_USTRUCT_BOUNDS_NOT_PROMOTED` / `CP64_OFFSET_INTERNAL_STATUS=SUPPORTED_NOT_PROMOTED`.
+- Pinned upstream UnrealType.h at commit `57158df66100894d30bfab1ef1050c8ca62b4707` declares `int32 Offset_Internal` at line 222, uses it for container value addressing at line 759 and in `IsInContainer` bounds at lines 877–882. This is a source contract only, not proof the Silver Palace fork's captured member layout is byte-identical.
+- The 19,880 NO_SIZE group has no storage-size failures hidden in it: it is entirely UFUNCTION. A ParmsSize comparison is item-3 work and remains blocked until Stage 2 closes.
+- CP63's `+0x34=ArrayDim` and `+0x40=RepIndex` hypotheses remain falsified; no alternative slot names are assigned. CP59's +0x38 flags mask result is unchanged.
+- `FPropertyLayoutValidated=NO`; roadmap item 2 remains OPEN. Do not start UFunction/item 3 or IDA association.
+
+### Archived artifacts
+
+- Report: `archive/reports/probes/SilverPalace_FProperty_Offset_Internal_Owner_Bounds_CP64_20261222_072728_99908.txt` — 15,681 bytes; SHA-256 `795323772e763485be919210b0e8f225b4e47970f92b895fd7fc742674ea9855`; Git blob `023c714f327938bba3a1bd901e7cd5c4dcc0f062`; readback VERIFIED.
+- Terminal log: `archive/reports/probes/SilverPalace_FProperty_Offset_Internal_Owner_Bounds_CP64_Terminal_20261222_072728_99908.txt` — 3,150 bytes; SHA-256 `f55b7a88008706d44378a0f3a83de66c2f5aa7231267a3f3449e06fe6b043ace`; Git blob `873da509aadbce58845e1f381487171c517d2a1b`; readback VERIFIED.
+- Finalization receipt: `archive/reports/probes/SilverPalace_FProperty_Offset_Internal_Owner_Bounds_CP64_Finalization_20261222_072728_99908.txt` — 1,630 bytes; SHA-256 `50c3367030664269734bc8287722362361a590add06592e39bfe52c06615494d`; Git blob `60877f4c62ed5da9df72e63997d78b7de0f4f1a4`; readback VERIFIED.
+- Normalized user Chat Receipt: `archive/reports/probes/SilverPalace_FProperty_Offset_Internal_Owner_Bounds_CP64_Chat_Receipt_20261222_072728_99908.txt`; absolute account-specific paths shortened to `~/`.
+- Runner archive exit statuses for initial timestamped existence checks were expected HTTP 404 before creation; report, terminal and receipt uploads then completed and their blob/byte readbacks passed.
+- Runner final invariants: root exactly `archive/` + `j.txt`; j.txt blob unchanged `14e89f27bdb478bc3e0357b42366823d5b2cc785`; final tree 576 entries; `truncated=false`.
+
+### Next bounded Stage-2 work
+
+CP64 closes the owner-bounds classification subtask, not the overall FProperty layout. Do not use the newly classified UFUNCTION population to jump ahead into ParmsSize validation. Continue Stage 2 with the remaining unclosed property-subclass payload semantics from the CP53 residual inventory, keeping `+0x30` as ElementSize-like and +0x34/+0x40 unnamed. Choose the next finite payload gate from saved CP37/CP38 evidence only; no core, live process, IDA or game writes.

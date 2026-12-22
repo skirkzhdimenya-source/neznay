@@ -75,3 +75,51 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/625e8d
 ## Stage-2 gate unchanged
 
 Even if CP64 confirms that +0x44 + ElementSize fits every applicable sized owner and reproduces the PropertyCollector synthetic exception, the captured +0x44=Offset_Internal mapping remains supported but not promoted until independently tied to the target-build member. FPropertyLayoutValidated=NO; roadmap item 2 remains OPEN. Do not begin UFunction/item 3 or IDA association.
+## CP64 actual user run — Offset_Internal owner-context audit COMPLETE (2026-12-22)
+
+Run tag: `20261222_072728_99908`.
+
+### Execution and integrity
+
+- CP64 source commit/blob: `22ed1127f51a28fe51c399078c2a2723f52df355` / `bd03679ac22e48388f94d7a47a3fa3fdc6b94b9c`; download verified.
+- UnrealType.h reference commit/blob: `57158df66100894d30bfab1ef1050c8ca62b4707` / `6390b9fba64668ba1123cc6667759b5e9a5ed885`; download verified.
+- CP56 PropertyCollector reference report commit/blob: `0c0f5efc5bac0045e2bde9a31c7960b69aed89a5` / `23bfae08d828a61f6df2e668bf6dc6627340a653`; 17,553 bytes, SHA-256 `e0076f0fa3cacf6785e39ff5301b918401c2ee582fce3a63af03c3a2de8df33f`; download verified.
+- `py_compile=PASS`; self-tests `21/21 PASS` (2 negative cases); audit exit 0; `CP64_CONSISTENCY_STATUS=PASS`; failure rows 0; runner exit 0.
+- CP37: 998,715,392 bytes; SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`; 40,639 sdk_type / 132,274 sdk_field / 234,149 sdk_property_ref.
+- CP38: 53,800,960 bytes; SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`; 10,784 sdk_nested_ffield / 10,784 sdk_nested_ffield_relation.
+- Scope was `READ_ONLY_CP37_CP38_SQLITE_ONLY`; core reads 0; no new capture, live process, IDA, game writes or database writes.
+
+### Offset_Internal owner-bound results
+
+- Canonical CP37 fields: 132,274. Offset candidate missing=0, negative=0; ElementSize missing=0, nonpositive=0; offset+size int32 overflow=0.
+- Exact owner profile reproduced: PASS=12,845; FAIL=1; NO_SIZE=19,880. Known-size owner groups=12,846; their field rows=79,217; rows covered by passing owner bounds=79,187 (the remaining 30 rows belong to the PropertyCollector synthetic-owner exception).
+- PASS owner groups: max property end equals PropertiesSize for 7,700; max end is below PropertiesSize for 5,145.
+- Source categories: UCLASS PASS=5,454; USCRIPTSTRUCT PASS=7,391 and FAIL=1; UFUNCTION NO_SIZE=19,880.
+- Object classes among NO_SIZE: Function=19,319, DelegateFunction=519, SparseDelegateFunction=42. These groups contain 53,057 canonical child FFields: Function=52,121, DelegateFunction=831, SparseDelegateFunction=105.
+- NO_SIZE max candidate end percentiles: p50=16, p90=88, p99=417, max=8,640. CP37's `properties_size_candidate` is not a valid parameter-block bound for UFUNCTION rows. This probe deliberately did not import or validate ParmsSize.
+- Result: `+0x44 + ElementSize` fits PropertiesSize for every applicable sized owner. This is strong owner-context support, but not a promotion of the captured +0x44 member name.
+
+### PropertyCollector exception rechecked
+
+- Address `0x79136B9D0`, ScriptStruct / USCRIPTSTRUCT `/Script/UnLua/PropertyCollector`, no SuperStruct, PropertiesSize candidate=1.
+- Exactly 30 child fields; class counts: StructProperty=23, EnumProperty=2, BoolProperty=1, ObjectProperty=2, IntProperty=1, StrProperty=1.
+- All names None; all +0x44 offsets zero; all ElementSizes positive; maximum candidate end=96.
+- Next chain: one head, all 30 nodes visited, terminates at null, no cycle.
+- Every CP56 comparison passed. The synthetic empty/noexport UnLua marker-owner pattern remains a strong explanation, but exact shipped UnLua source commit is unverified.
+
+### Semantic and roadmap boundary
+
+- `CP64_OFFSET_INTERNAL_STATUS=SUPPORTED_NOT_PROMOTED`.
+- The pinned UnrealType.h declares `int32 Offset_Internal` at line 222, uses it in `ContainerPtrToValuePtr` at line 759 and bounds it via `IsInContainer` at lines 877–882. This is public upstream behavior evidence only; it does not prove that the game's fork has the same physical member layout.
+- NO_SIZE is now fully classified as UFUNCTION owner rows, not a population of failures. Any ParmsSize comparison would be UFunction/item-3 work and remains blocked until Stage 2 closes.
+- `+0x34=ArrayDim` and `+0x40=RepIndex` remain falsified by CP63; no replacement names are assigned. `+0x38` raw flags mask was reconciled in CP59; no additional CPF names are introduced here.
+- `FPropertyLayoutValidated=NO`; roadmap item 2 remains OPEN; UFunction/item 3 and IDA association remain blocked.
+
+### Archived artifacts
+
+- Report: `archive/reports/probes/SilverPalace_FProperty_Offset_Internal_Owner_Bounds_CP64_20261222_072728_99908.txt`; 15,681 bytes; SHA-256 `795323772e763485be919210b0e8f225b4e47970f92b895fd7fc742674ea9855`; Git blob `023c714f327938bba3a1bd901e7cd5c4dcc0f062`.
+- Terminal log: `archive/reports/probes/SilverPalace_FProperty_Offset_Internal_Owner_Bounds_CP64_Terminal_20261222_072728_99908.txt`; 3,150 bytes; SHA-256 `f55b7a88008706d44378a0f3a83de66c2f5aa7231267a3f3449e06fe6b043ace`; Git blob `873da509aadbce58845e1f381487171c517d2a1b`.
+- Finalization receipt: `archive/reports/probes/SilverPalace_FProperty_Offset_Internal_Owner_Bounds_CP64_Finalization_20261222_072728_99908.txt`; 1,630 bytes; SHA-256 `50c3367030664269734bc8287722362361a590add06592e39bfe52c06615494d`; Git blob `60877f4c62ed5da9df72e63997d78b7de0f4f1a4`.
+- User-supplied terminal output, normalized to shorten absolute account-specific database paths: `archive/reports/probes/SilverPalace_FProperty_Offset_Internal_Owner_Bounds_CP64_Chat_Receipt_20261222_072728_99908.txt`.
+- Runner confirmed report/log/receipt byte readback and Git blob verification. Initial timestamped-path HTTP 404 checks were expected before those files were created; all subsequent uploads/readbacks succeeded.
+- At runner finalization: root exactly `archive/` + `j.txt`; j.txt blob unchanged `14e89f27bdb478bc3e0357b42366823d5b2cc785`; tree 576 entries, `truncated=false`.
