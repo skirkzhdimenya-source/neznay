@@ -95,3 +95,22 @@ The user must not be the first integration test. The complete gates are specifie
 ## Current conclusion
 
 `FField::GetFieldSize()` is the strongest newly discovered route for exact concrete allocation extent. It has not yet been identified in the Silver Palace vtables, and no sizes have been extracted from the target IDB. Until the target-slot proof and all pre-delivery gates pass, retain `FPropertyLayoutValidated=NO`, keep roadmap item 2 OPEN, and do not begin Stage 3/UFunction or IDA association work.
+
+
+## Virtual-slot order cross-check — 2026-12-22
+
+The slot prediction is grounded in the declaration order of the same pinned `Field.h` snapshot, not merely in a count of virtual methods:
+
+- `GetFieldClassPrivate()` is declared in `FField` at lines 618–620, and only under `UE_WITH_CONSTINIT_UOBJECT`.
+- `GetFieldSize()` is declared at lines 633–636 and returns `sizeof(FField)` in the base implementation.
+- The explicit virtual destructor `~FField()` is declared later, at line 670.
+- `DECLARE_FIELD_API` inserts the optional override declaration for `GetFieldClassPrivate()` before the inherited `GetFieldSize()` slot; `UE_DEFINE_GET_FIELD_CLASS_PRIVATE(TClass)` defines the override as `return &TClass::ConstInitClass;` (lines 290–292, 304–309, 367–368).
+
+The Itanium C++ ABI §2.5.2 states that virtual-function entries follow member declaration order and that a virtual destructor contributes a pair of entries. Because this destructor is explicitly declared after `GetFieldSize()` in `FField`, its two entries follow these earlier virtual methods; it does not shift them to slots 2/3. Accordingly, the source-level prediction remains:
+
+- `UE_WITH_CONSTINIT_UOBJECT` absent: `GetFieldSize()` at slot 0;
+- `UE_WITH_CONSTINIT_UOBJECT` present: `GetFieldClassPrivate()` at slot 0 and `GetFieldSize()` at slot 1.
+
+This resolves the source/ABI ordering question only. It does **not** prove which configuration the Silver Palace binary uses, nor identify either target method. The probe must still inspect both slots and classify their bodies/returns in IDA; no slot may be promoted from its number alone.
+
+Reference for ABI order: https://itanium-cxx-abi.github.io/cxx-abi/abi.html#vtable
