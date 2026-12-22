@@ -7548,3 +7548,34 @@ Even after a clean CP67 mapping gate:
 - do not begin UFunction/item 3, FunctionFlags/ParmsSize interpretation, or IDA association.
 
 Next step: execute the exact command and review the complete report plus the 80 JSONL records, especially duplicate exact-pair candidates, owner multiplicity and any non-direct Outer cases.
+
+
+## CP67 first user execution — CLI path-type integration defect (2026-12-22)
+
+User-run tag: `20261222_084946_29634`.
+
+- Pinned CP67 source/CP66 dependency downloaded and Git blob verified. CP66 + CP67 `py_compile=PASS`; all 9 original CP67 self-tests passed.
+- CP67 audit exited 1 before SQLite row processing. The runner passes `args.cp37_db` and `args.cp38_db` as `str`, while CP66 `verify_input()` calls `.stat()` directly. Exact error: `AttributeError: 'str' object has no attribute 'stat'`. This is a CP67 integration bug; it is not a failure of CP37/CP38 hashes, schema or data.
+- `ROWS_EXISTS=NO`; no 80-row map was produced, and no CP67 mapping or promotion conclusion is claimed.
+- Scope markers from the user run: `CORE_READS=0`, `NEW_CORE_CAPTURE=NO`, `LIVE_PROCESS=NO`, `IDA_ACCESS=NO`, `GAME_MEMORY_WRITE=NO`, `DATABASE_WRITES=NO`.
+- Diagnostic report: `archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_20261222_084946_29634.txt`; 425 bytes; SHA-256 `0109904a6e00e0821c9517d817b28aa517ce79c3f...`; blob `3f0a4d5f86df5f4eca648b2840d4a1787ef0a088`.
+- Full terminal log: `archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_Terminal_20261222_084946_29634.txt`; 4,620 bytes; SHA-256 `9f1770a6b39315960530bc7986a663583e4fb89398c52a60a2bb069411104025`; blob `4e067107fa55c8684e6d5be305263c16556063d7`.
+- Failure finalization receipt: `archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_Finalization_20261222_084946_29634.txt`; 969 bytes; SHA-256 `01a242bb66c1f76fb34ecde6a0949c1005568fc0cdc61a4b51be7c5c6d59ef69`; blob `8e6633a67cd043cbd68ec66d75736fb48bcc955a`.
+- The runner initially saw a transient 404 on post-upload readback; its failure recovery subsequently found the report. The corrected runner implements up to 8 readback attempts with one-second intervals.
+- User-pasted terminal output is separately preserved at `archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_Chat_Receipt_20261222_084946_29634.txt`, labeled normalized transcription rather than byte-identical local log.
+
+### Corrected retry
+
+- CP67 source now converts both CLI database inputs to expanded `pathlib.Path` objects before calling CP66 `verify_input()` and `open_readonly()`. A tenth synthetic self-test asserts string-to-Path normalization.
+- Updated runner pins the corrected source, requires 10 self-tests, and retries transient GitHub readback 404s.
+- Corrected source commit/blob: `24e7df037ec9ca549b85d1dd5403d8b933fb868f` / `c987d76cfd64f004fba260ee65a0b9852fcb7922`.
+- Corrected runner commit/blob: `2926cfc79d52a9ad68b7caa092741bcb114d2dc6` / `ca03cae53bd4346662ee31553fcd0407c1b27203`.
+- Guide: `archive/docs/SILVER_PALACE_SDK_FPROPERTY_REPNOTIFY_MAPPING_CP67.md` now records the failed execution, correction, exact retry command and preserved gate state.
+
+Exact next macOS command:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/2926cfc79d52a9ad68b7caa092741bcb114d2dc6/archive/source/tools/core_sdk_explorer/fproperty_repnotify_mapping_export_cp67_runner.py -o /tmp/sp_cp67_runner.py && python3 /tmp/sp_cp67_runner.py
+```
+
+Status: `CP67_RETRY_PREPARED_NOT_RUN`. Do not treat the first CP67 run as data evidence. Do not promote +0x68. Retain `REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED`, `FNAME_SECOND_WORD_STATUS=RAW_UNINTERPRETED`, `FNAMEPOOL_FULL_LAYOUT_STATUS=NOT_VALIDATED`, `FPropertyLayoutValidated=NO`, roadmap item 2 OPEN; no Stage 3, FunctionFlags/ParmsSize, or IDA association.

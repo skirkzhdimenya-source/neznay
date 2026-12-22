@@ -1,6 +1,6 @@
 # CP67 — FProperty +0x68 RepNotify row-level mapping export
 
-**Status: CP67_PREPARED_NOT_RUN.** This guide describes a read-only export prepared from the successfully completed CP66 result. It does not claim that CP67 has been executed against the local CP37/CP38 databases.
+**Status: CP67_RETRY_PREPARED_AFTER_PATH_TYPE_FIX_NOT_RUN.** This guide describes a read-only export prepared from the successfully completed CP66 result. It does not claim that CP67 has been executed against the local CP37/CP38 databases.
 
 ## Purpose
 
@@ -26,22 +26,49 @@ The exporter loads the pinned CP66 implementation as a dependency:
 - CP66 commit `362254ae82f7a39643716c94ade5f278e4356fdb`
 - CP66 source blob `2d834bc2a4edab15c6100b0ee99dd611ca6a2839`
 
-The CP67 source is pinned by the runner to:
+The corrected CP67 source is pinned by the runner to:
 
-- Commit `554e088f77285c42bac89635bc01996bc7919788`
-- Blob `90e7c5837f85943d36f40ad5ecb85449d93634a9`
+- Commit `24e7df037ec9ca549b85d1dd5403d8b933fb868f`
+- Blob `c987d76cfd64f004fba260ee65a0b9852fcb7922`
 
-The runner commit used by the command below is `2e45eeb3dc8036d9fb7126688174e9963ae2ed34`; runner blob `4a1fbf1b74268db275bde33ea31da39a51090358`.
+The corrected runner commit used by the command below is `2926cfc79d52a9ad68b7caa092741bcb114d2dc6`; runner blob `ca03cae53bd4346662ee31553fcd0407c1b27203`.
 
 ## Exact macOS Terminal command
 
 Run this one command in Terminal on the Mac that already has the two databases and authenticated GitHub CLI:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/2e45eeb3dc8036d9fb7126688174e9963ae2ed34/archive/source/tools/core_sdk_explorer/fproperty_repnotify_mapping_export_cp67_runner.py -o /tmp/sp_cp67_runner.py && python3 /tmp/sp_cp67_runner.py
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/2926cfc79d52a9ad68b7caa092741bcb114d2dc6/archive/source/tools/core_sdk_explorer/fproperty_repnotify_mapping_export_cp67_runner.py -o /tmp/sp_cp67_runner.py && python3 /tmp/sp_cp67_runner.py
 ```
 
-The runner checks `gh auth status`, the current `main` branch, repository root layout, unchanged `j.txt`, and a complete non-truncated recursive tree before starting. It downloads the two pinned source files and verifies their Git blob hashes, compiles both sources, runs the nine synthetic CP67 tests, then audits the existing CP37/CP38 files.
+The runner checks `gh auth status`, the current `main` branch, repository root layout, unchanged `j.txt`, and a complete non-truncated recursive tree before starting. It downloads the two pinned source files and verifies their Git blob hashes, compiles both sources, runs the ten synthetic CP67 tests, then audits the existing CP37/CP38 files.
+
+
+## First user execution — path-type defect (2026-12-22)
+
+User-run tag: `20261222_084946_29634`.
+
+- CP66 dependency and CP67 source pinned blobs verified; both `py_compile` checks passed; all 9 original synthetic tests passed.
+- The database audit exited 1 before reading SQLite rows: CP67 passed the CLI string `args.cp37_db` directly to CP66 `verify_input()`, which calls `path.stat()`. The resulting `AttributeError: 'str' object has no attribute 'stat'` is an integration defect in CP67, not a CP37/CP38 data inconsistency.
+- No row mapping was produced: `ROWS_EXISTS=NO`. The 80 mapping set was not exported or reviewed. Scope stayed CP37/CP38 SQLite-only; core reads, new capture, live process, IDA, game-memory writes and database writes were all zero/no.
+- Local diagnostic report: 425 bytes, SHA-256 `0109904a6e00e0821c9517d817b28aa517ce79c3f... `; archived at `archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_20261222_084946_29634.txt`, blob `3f0a4d5f86df5f4eca648b2840d4a1787ef0a088`.
+- Full terminal log: 4,620 bytes, SHA-256 `9f1770a6b39315960530bc7986a663583e4fb89398c52a60a2bb069411104025`; archived as `archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_Terminal_20261222_084946_29634.txt`, blob `4e067107fa55c8684e6d5be305263c16556063d7`.
+- Failure finalization receipt: 969 bytes, SHA-256 `01a242bb66c1f76fb34ecde6a0949c1005568fc0cdc61a4b51be7c5c6d59ef69`; archived as `archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_Finalization_20261222_084946_29634.txt`, blob `8e6633a67cd043cbd68ec66d75736fb48bcc955a`.
+- The first post-upload GitHub readback transiently returned HTTP 404; the runner's failure-recovery path subsequently found and read back the report. The corrected runner now retries transient 404s during readback.
+- The full user-pasted output is preserved separately as a normalized Chat Receipt; it is not claimed to be a byte-identical local Terminal log.
+
+**Correction:** CP67 now normalizes both database arguments to expanded `pathlib.Path` values before calling CP66. A tenth synthetic test checks that string CLI paths become Path objects. The runner's self-test gate is updated to require 10 cases and its archive readback retries up to 8 times with one-second intervals.
+
+Corrected source commit/blob: `24e7df037ec9ca549b85d1dd5403d8b933fb868f` / `c987d76cfd64f004fba260ee65a0b9852fcb7922`.
+Corrected runner commit/blob: `2926cfc79d52a9ad68b7caa092741bcb114d2dc6` / `ca03cae53bd4346662ee31553fcd0407c1b27203`.
+
+Exact retry command:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/2926cfc79d52a9ad68b7caa092741bcb114d2dc6/archive/source/tools/core_sdk_explorer/fproperty_repnotify_mapping_export_cp67_runner.py -o /tmp/sp_cp67_runner.py && python3 /tmp/sp_cp67_runner.py
+```
+
+Status: `CP67_RETRY_PREPARED_NOT_RUN`. Do not infer any UFunction mapping result from the failed run. Preserve `REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED`, `FNAME_SECOND_WORD_STATUS=RAW_UNINTERPRETED`, `FNAMEPOOL_FULL_LAYOUT_STATUS=NOT_VALIDATED`, `FPropertyLayoutValidated=NO`, and roadmap item 2 OPEN. Do not start Stage 3, FunctionFlags/ParmsSize interpretation, or IDA association.
 
 ## Exported row fields
 
@@ -72,7 +99,7 @@ The exporter does not reject unrelated `CPF_Net` fields; `CPF_Net` alone is not 
 
 The runner stores the generated report, JSONL rows, full terminal log and finalization receipt in `archive/reports/probes/`. For each file it verifies the remote Git blob against the local blob and performs a byte-for-byte GitHub readback. It then verifies that repository root still contains exactly `archive/` and `j.txt`, `j.txt` retains blob `14e89f27bdb478bc3e0357b42366823d5b2cc785`, and the recursive tree is not truncated.
 
-The actual probe status and archival status are reported separately. If GitHub authentication or upload fails, local files remain in `/tmp/` and the runner does not claim archival success.
+The actual probe status and archival status are reported separately. The runner retries transient GitHub 404 responses during byte readback after upload. If authentication or upload still fails, local files remain in `/tmp/` and the runner does not claim archival success.
 
 ## Scope exclusions and current gates
 

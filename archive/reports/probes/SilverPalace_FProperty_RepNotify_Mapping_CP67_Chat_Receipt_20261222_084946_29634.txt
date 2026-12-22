@@ -1,0 +1,244 @@
+SILVER PALACE CP67 USER-PASTED TERMINAL OUTPUT — CHAT RECEIPT
+RUN_TAG=20261222_084946_29634
+PRESERVATION=Normalized transcription of the complete user-pasted terminal output in chat.
+NOTES=The GitHub CLI token was already masked in the supplied text. Absolute home paths were normalized to ~/ in this receipt. This is not claimed to be a byte-identical local Terminal log.
+
+Last login: Tue Dec 22 09:39:16 on ttys000
+
+denisrazuvaev@MacBook-Pro ~ % curl -fsSL [https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/2e45eeb3dc8036d9fb7126688174e9963ae2ed34/archive/source/tools/core_sdk_explorer/fproperty_repnotify_mapping_export_cp67_runner.py](https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/2e45eeb3dc8036d9fb7126688174e9963ae2ed34/archive/source/tools/core_sdk_explorer/fproperty_repnotify_mapping_export_cp67_runner.py) -o /tmp/sp_cp67_runner.py && python3 /tmp/sp_cp67_runner.py
+
+CP67_TAG=20261222_084946_29634
+
+ROADMAP_ITEM=2_FField_FProperty
+
+SCOPE=READ_ONLY_CP37_CP38_SQLITE_ONLY
+
+CORE_READS=0
+
+NEW_CORE_CAPTURE=NO
+
+LIVE_PROCESS=NO
+
+IDA_ACCESS=NO
+
+GAME_MEMORY_WRITE=NO
+
+DATABASE_WRITES=NO
+
+CP37_DB_LOCAL=~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite
+
+CP38_DB_LOCAL=~/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite
+
+GITHUB_AUTH_EXIT=0
+
+github.com
+
+ ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+
+ - Active account: true
+
+ - Git operations protocol: https
+
+ - Token: gho_********************************
+
+ - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+
+PREFLIGHT_ROOT_ENTRIES=['archive', 'j.txt']
+
+PREFLIGHT_J_TXT_BLOB=14e89f27bdb478bc3e0357b42366823d5b2cc785
+
+PREFLIGHT_TREE_ENTRIES=602
+
+PREFLIGHT_TREE_TRUNCATED=false
+
+PREFLIGHT_REPOSITORY_INVARIANTS=PASS
+
+DOWNLOAD_CP67_SOURCE_EXIT=0
+
+CP67_SOURCE_COMMIT=554e088f77285c42bac89635bc01996bc7919788
+
+CP67_SOURCE_PATH=archive/source/tools/core_sdk_explorer/fproperty_repnotify_mapping_export_cp67.py
+
+CP67_SOURCE_GIT_BLOB=90e7c5837f85943d36f40ad5ecb85449d93634a9
+
+CP67_SOURCE_DOWNLOAD=VERIFIED
+
+DOWNLOAD_CP66_DEPENDENCY_EXIT=0
+
+CP66_DEPENDENCY_COMMIT=362254ae82f7a39643716c94ade5f278e4356fdb
+
+CP66_DEPENDENCY_PATH=archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66.py
+
+CP66_DEPENDENCY_GIT_BLOB=2d834bc2a4edab15c6100b0ee99dd611ca6a2839
+
+CP66_DEPENDENCY_DOWNLOAD=VERIFIED
+
+CP66_PY_COMPILE_EXIT=0
+
+CP66_PY_COMPILE=PASS
+
+CP67_PY_COMPILE_EXIT=0
+
+CP67_PY_COMPILE=PASS
+
+CP67_SELF_TEST_EXIT=0
+
+CP67_SELF_TEST=PASS
+
+CP67_SELF_TEST_CASES=9
+
+CP67_SELF_TEST_NEGATIVE_CASES=3
+
+CP67_AUDIT_EXIT=1
+
+CP67_AUDIT_ERROR=AttributeError: 'str' object has no attribute 'stat'
+
+Traceback (most recent call last):
+
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp67_20261222_084946_29634_mx_ns9wh/fproperty_repnotify_mapping_export_cp67.py", line 548, in main
+
+    return audit(load_cp66(args.cp66_source), args.cp37_db, args.cp38_db,
+
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp67_20261222_084946_29634_mx_ns9wh/fproperty_repnotify_mapping_export_cp67.py", line 94, in audit
+
+    cp66.verify_input(cp37_path, CP37_BYTES, CP37_SHA256, "CP37")
+
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp67_20261222_084946_29634_mx_ns9wh/fproperty_repnotify_fname_audit_cp66.py", line 104, in verify_input
+
+    actual_bytes = path.stat().st_size
+
+                   ^^^^^^^^^
+
+AttributeError: 'str' object has no attribute 'stat'
+
+PROBE_EXIT_STATUS=1
+
+REPORT_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FProperty_RepNotify_Mapping_CP67_20261222_084946_29634.txt
+
+REPORT_BYTES=425
+
+REPORT_SHA256=0109904a6e00e0821c9517d817b28aa517ce79c3f...
+
+REPORT_GIT_BLOB=3f0a4d5f86df5f4eca648b2840d4a1787ef0a088
+
+REPORT_EXISTS=YES
+
+ROWS_EXISTS=NO
+
+PRE_ARCHIVE_ROOT_ENTRIES=['archive', 'j.txt']
+
+PRE_ARCHIVE_J_TXT_BLOB=14e89f27bdb478bc3e0357b42366823d5b2cc785
+
+PRE_ARCHIVE_TREE_ENTRIES=602
+
+PRE_ARCHIVE_TREE_TRUNCATED=false
+
+PRE_ARCHIVE_REPOSITORY_INVARIANTS=PASS
+
+REPORT_EXISTENCE_CHECK_EXIT=1
+
+REPORT_EXISTENCE_CHECK_ERROR=gh: Not Found (HTTP 404)
+
+REPORT_READBACK_EXIT=1
+
+REPORT_READBACK_ERROR=gh: Not Found (HTTP 404)
+
+CP67_RUNNER_ERROR=RuntimeError: REPORT_READBACK failed
+
+Traceback (most recent call last):
+
+  File "/tmp/sp_cp67_runner.py", line 344, in run
+
+    status = main()
+
+  File "/tmp/sp_cp67_runner.py", line 263, in main
+
+    archive_file(REPORT, "REPORT")
+
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/tmp/sp_cp67_runner.py", line 116, in archive_file
+
+    readback = gh_bytes(["-H", "Accept: application/vnd.github.raw",
+
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/tmp/sp_cp67_runner.py", line 60, in gh_bytes
+
+    raise RuntimeError(f"{label} failed")
+
+RuntimeError: REPORT_READBACK failed
+
+FAILURE_ARCHIVE_PREFLIGHT_ROOT_ENTRIES=['archive', 'j.txt']
+
+FAILURE_ARCHIVE_PREFLIGHT_J_TXT_BLOB=14e89f27bdb478bc3e0357b42366823d5b2cc785
+
+FAILURE_ARCHIVE_PREFLIGHT_TREE_ENTRIES=603
+
+FAILURE_ARCHIVE_PREFLIGHT_TREE_TRUNCATED=false
+
+FAILURE_ARCHIVE_PREFLIGHT_REPOSITORY_INVARIANTS=PASS
+
+FAILURE_REPORT_ARCHIVED_PATH=archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_20261222_084946_29634.txt
+
+FAILURE_REPORT_COMMIT=ALREADY_PRESENT
+
+FAILURE_REPORT_GIT_BLOB=3f0a4d5f86df5f4eca648b2840d4a1787ef0a088
+
+FAILURE_REPORT_BYTES=425
+
+FAILURE_REPORT_SHA256=0109904a6e00e0821c9517d817b28aa517ce79c92...
+
+FAILURE_REPORT_READBACK=VERIFIED
+
+FAILURE_TERMINAL_LOG_EXISTENCE_CHECK_EXIT=1
+
+FAILURE_TERMINAL_LOG_EXISTENCE_CHECK_ERROR=gh: Not Found (HTTP 404)
+
+FAILURE_TERMINAL_LOG_ARCHIVED_PATH=archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_Terminal_20261222_084946_29634.txt
+
+FAILURE_TERMINAL_LOG_COMMIT=d8bf1ab065cb2ed7f5605ba153a4fec74427f00c
+
+FAILURE_TERMINAL_LOG_GIT_BLOB=4e067107fa55c8684e6d5be305263c16556063d7
+
+FAILURE_TERMINAL_LOG_BYTES=4620
+
+FAILURE_TERMINAL_LOG_SHA256=9f1770a6b39315960530bc7986a663583e4fb89398c52a60a2bb069411104025
+
+FAILURE_FINALIZATION_RECEIPT_EXISTENCE_CHECK_EXIT=1
+
+FAILURE_FINALIZATION_RECEIPT_EXISTENCE_CHECK_ERROR=gh: Not Found (HTTP 404)
+
+FAILURE_FINALIZATION_RECEIPT_ARCHIVED_PATH=archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_Finalization_20261222_084946_29634.txt
+
+FAILURE_FINALIZATION_RECEIPT_COMMIT=e28ddc1f56e5a356fd4c52287fd6d01875670ec3
+
+FAILURE_FINALIZATION_RECEIPT_GIT_BLOB=8e6633a67cd043cbd68ec66d75736fb48bcc955a
+
+FAILURE_FINALIZATION_RECEIPT_BYTES=969
+
+FAILURE_FINALIZATION_RECEIPT_SHA256=01a242bb66c1f76fb34ecde6a0949c1005568fc0cdc61a4b51be7c5c6d59ef69
+
+FAILURE_RECEIPT_FINAL_ROOT_ENTRIES=['archive', 'j.txt']
+
+FAILURE_RECEIPT_FINAL_J_TXT_BLOB=14e89f27bdb478bc3e0357b42366823d5b2cc785
+
+FAILURE_RECEIPT_FINAL_TREE_ENTRIES=605
+
+FAILURE_RECEIPT_FINAL_TREE_TRUNCATED=false
+
+REPORT_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FProperty_RepNotify_Mapping_CP67_20261222_084946_29634.txt
+
+LOCAL_EVIDENCE_PRESERVED=YES
+
+TERMINAL_LOG_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FProperty_RepNotify_Mapping_CP67_Terminal_20261222_084946_29634.txt
+
+GITHUB_ARCHIVE_STATUS=SUCCESS_WITH_PRECHECK_OR_PROBE_FAILURE
+
+RUNNER_EXIT_STATUS=1
+
+denisrazuvaev@MacBook-Pro ~ %
