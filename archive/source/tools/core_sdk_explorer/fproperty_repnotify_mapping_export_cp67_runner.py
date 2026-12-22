@@ -12,9 +12,9 @@ import traceback
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "9e90a01143c3526c016318eb0841f7695a254d3e"
+SOURCE_COMMIT = "554e088f77285c42bac89635bc01996bc7919788"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/fproperty_repnotify_mapping_export_cp67.py"
-SOURCE_BLOB = "cb0b4dc4447b16e8125b293d937e4857927805ed"
+SOURCE_BLOB = "90e7c5837f85943d36f40ad5ecb85449d93634a9"
 CP66_COMMIT = "362254ae82f7a39643716c94ade5f278e4356fdb"
 CP66_PATH = "archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66.py"
 CP66_BLOB = "2d834bc2a4edab15c6100b0ee99dd611ca6a2839"
