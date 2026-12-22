@@ -7833,3 +7833,27 @@ The public-source slot prediction was checked against the actual declaration ord
 This closes only the source/ABI ordering ambiguity. The Silver Palace feature configuration, actual vtable contents, method bodies, returned sizes and class-by-class consistency remain unverified. Keep inspection of both slots, require descriptor-return disambiguation where present, and retain every vtable row. No target IDA database was accessed in this static review; no probe was built/run or command authorized. CP69 note: archive/docs/SILVER_PALACE_SDK_FPROPERTY_GETFIELDSIZE_VTABLE_BOUNDARY_CP69.md, blob d3030fea62caf9bc7b67a2c45ec40f0e1ad49690.
 
 The initial suspicion that the virtual destructor might occupy slots 0/1 and shift the relevant methods to 2/3 was rejected after checking the ABI's explicit declaration-order rule. Do not revive that discarded assumption.
+
+
+
+## CP68 follow-up — class-by-class FProperty residual matrix (2026-12-22)
+
+A static reconciliation was added at [SILVER_PALACE_SDK_FPROPERTY_RESIDUAL_CLASS_MATRIX_AFTER_CP68.md](SILVER_PALACE_SDK_FPROPERTY_RESIDUAL_CLASS_MATRIX_AFTER_CP68.md), commit `72f3c799429fd48bf495972860960aa6a17e3210`, blob `adfb20626fb669daf486696eb68f2a2339096e73`.
+
+This work re-read the committed CP53 residual report and reconciled its class/slot list against CP50–CP67. No CP37/CP38 local database, core, live process, IDA database or game state was opened; no probe was built/run and no Terminal command was authorized.
+
+### Reconciliation results
+
+- Removed from the old CP53 opaque list: common +0x68 rows, now `FName RepNotifyFunc CONFIRMED_IN_CAPTURED_BUILD` after CP66/CP67; Map/Set payload tails after CP54/CP55; SoftClassProperty +0x78 after CP61; FieldPathProperty +0x70 descriptor identity after CP57 (member name remains candidate only).
+- Preserved as supported/candidate payload relations: BoolProperty +0x70 descriptor semantics (20,672 rows, names/physical offset not promoted); ByteProperty +0x70 UEnum references (canonical and nested NULLs preserved); EnumProperty +0x70 UnderlyingType child and +0x78 UEnum; OptionalProperty +0x70 ValueProperty (35/35); reference-family +0x70 slots; StructProperty +0x70 USTRUCT references (30,440, member label candidate only); MapProperty and SetProperty tails; ArrayProperty +0x78 nested-child relation.
+- Residual opaque slots are now enumerated exactly by class/offset/count in the matrix: BoolProperty +0x78/+0x80; ByteProperty +0x78/+0x80; EnumProperty +0x80/+0x88; FloatProperty +0x70/+0x78; IntProperty +0x70/+0x78; NameProperty +0x70/+0x78; ObjectProperty +0x78/+0x80; StructProperty +0x78/+0x80; TextProperty +0x70/+0x78. These are raw values only: no in-object, pointer or function-pointer claim is made.
+- Common-header status remains explicit: +0x34 and +0x40 are zero for 143,058/143,058 and the ArrayDim/RepIndex candidates are falsified; +0x38 is EPropertyFlags-compatible with the ReferenceParm exceptions still visible; +0x44 remains an Offset_Internal candidate supported by owner-bound checks but not exact-build member-name promoted.
+- Two separate exceptions remain: 22 Parm+ConstParm+ReferenceParm rows without OutParm (RPC/Net explanation is a strong match but FUNC_Net has not been validated); and StructProperty ST_WaterfallSettings_Material_Sewage child extent/PropertiesSize 200 versus ElementSize candidate 208. PropertyCollector remains the separately documented synthetic-owner exception.
+
+### Next bounded step and guardrails
+
+Proceed with an offline, read-only CP37/CP38 opaque-tail identity reconciliation limited to the exact class/slot list in the matrix. Match only against existing validated canonical/nested FField, FFieldClass descriptor and UObject identity indexes; retain null/unresolved/duplicate outcomes; do not promote member names from identity matches alone. No broad core scan is justified.
+
+CP69 remains DEFERRED. Revisit GetFieldSize/vtable only if the residual identity pass exposes a concrete question that depends on the object-allocation boundary. Stage 2 remains OPEN; no Stage 3/UFunction, FunctionFlags/ParmsSize interpretation or IDA association.
+
+No probe command is authorized: Rule 11 exact CLI, SQLite-fixture, fake-gh and remaining pre-delivery validation gates must be completed before any handoff.
