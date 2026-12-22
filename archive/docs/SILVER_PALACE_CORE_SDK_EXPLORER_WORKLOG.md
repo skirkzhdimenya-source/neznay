@@ -7364,14 +7364,14 @@ All files are pinned at UnrealEngine/UnrealEngine commit `57158df66100894d30bfab
 ### Immutable CP66 artifacts
 
 Source: `archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66.py`
-- Commit: `b7e207aa3023fd7709018729deb447b3a961905b`
-- Blob: `6d0a813faf6ae93255f2d19283fa31c3698ebd30`
-- 15 synthetic self-tests; audit verifies CP37/CP38 read-only identities and records all row-level anomalies.
+- Commit: `2ef7c0ba1ea84d9213602357e98f24eab3432412`
+- Blob: `7355e9282dd9c8712bee5acf0ace48938eab3a77`
+- 20 synthetic self-tests (3 negative cases), including exact expected-column guards for all four SQLite input tables; audit verifies CP37/CP38 read-only identities and records row-level anomalies.
 
 Runner: `archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66_runner.py`
-- Commit: `71b0c613a32d5a2d522e8cf0d0cbd45ed7e551d7`
-- Blob: `7a114cfa7056e4eae0e93aae475ef89ec67141fd`
-- Pins source commit/blob and all seven upstream source blobs; requires py_compile and all 15 self-tests before opening the databases.
+- Commit: `c3eb8b7f039a8e0df87f429115cc8aa79a0c49fc`
+- Blob: `2ca9d7ff336a42dd65c51da514f1913949b6729c`
+- Pins source commit/blob and all seven upstream source blobs; requires py_compile and all 20 self-tests before opening the databases; verifies the exact schemas of sdk_type, sdk_field, sdk_nested_ffield and sdk_nested_ffield_relation before issuing the main SELECTs.
 - Automatically archives full report, terminal log and finalization receipt under archive/reports/probes/ with blob/byte readback; checks root, j.txt and non-truncated full tree.
 
 Guide: `archive/docs/SILVER_PALACE_SDK_FPROPERTY_REPNOTIFY_FNAME_CP66.md`, blob `4d1890c24bb6522ed115af0c2be8c52dd5b88973`.
@@ -7379,9 +7379,38 @@ Guide: `archive/docs/SILVER_PALACE_SDK_FPROPERTY_REPNOTIFY_FNAME_CP66.md`, blob 
 Exact macOS command:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/71b0c613a32d5a2d522e8cf0d0cbd45ed7e551d7/archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66_runner.py -o /tmp/sp_cp66_runner.py && python3 /tmp/sp_cp66_runner.py
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/c3eb8b7f039a8e0df87f429115cc8aa79a0c49fc/archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66_runner.py -o /tmp/sp_cp66_runner.py && python3 /tmp/sp_cp66_runner.py
 ```
 
 ### Current gate
 
 **CP66 = PREPARED_NOT_RUN.** The current assistant environment did not execute the user's local CP37/CP38 databases. The runner must report py_compile PASS, all 15 self-tests PASS, exact input/source blob checks, and then the full audit before any semantic conclusion. Keep `REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED`, second FName word `RAW_UNINTERPRETED`, full FNamePool `NOT_VALIDATED`, `FPropertyLayoutValidated=NO`, and roadmap item 2 OPEN. Do not start UFunction/item 3, ParmsSize/FunctionFlags validation or IDA association in CP66.
+
+
+### CP66 first user run — runner succeeded, SQL schema defect corrected (2026-12-22)
+
+User-run tag: `20261222_080705_14224`.
+
+- GitHub authentication, repository preflight and all repository invariants passed.
+- CP66 source blob and all seven pinned upstream source blobs passed exact Git blob verification.
+- `py_compile=PASS`; the original 15/15 self-tests passed.
+- The main audit stopped at its first `sdk_type` SELECT with `sqlite3.OperationalError: no such column: canonical_type_ref`. The user database was not malformed: the authoritative CP37 table definition contains `super_struct_ref` but no `canonical_type_ref`. No FField row was processed, so this run produced **no evidence about +0x68**.
+- The full user terminal transcript was preserved in `archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_Chat_Receipt_20261222_080705_14224.txt` (Git blob `4394b95b2f0abe31af8beae20208885e60f4318c`).
+- The runner archived its diagnostic report (blob `d27fb6d77cc0711966a78a5bbb25450f9d9395ed`), complete terminal log (blob `2a7ef5935c2f576aa3626e00c4b7ea85ed68e5e1`) and finalization receipt (blob `0c28263f0b5d0451910114cfd27e622e9794426a`); all readbacks passed. Final root layout and unchanged j.txt passed.
+
+### CP66 source correction — retry prepared
+
+- Corrected the CP37 `sdk_type` query to use only actual columns: `address,name,object_class,source_category,super_struct_ref,source_metadata_json`. Removed the nonexistent `canonical_type_ref` access.
+- Added exact `PRAGMA table_info` schema guards for all four consumed tables: CP37 `sdk_type`, CP37 `sdk_field`, CP38 `sdk_nested_ffield`, and CP38 `sdk_nested_ffield_relation`.
+- Expanded the synthetic suite to 20 tests (3 negative cases), including positive schema checks for all four tables and a negative check proving that a nonexistent `canonical_type_ref` is rejected before the audit.
+- Added an explicit canonical/nested FField address-disjointness gate.
+- Corrected source commit/blob: `2ef7c0ba1ea84d9213602357e98f24eab3432412` / `7355e9282dd9c8712bee5acf0ace48938eab3a77`.
+- Corrected immutable runner commit/blob: `c3eb8b7f039a8e0df87f429115cc8aa79a0c49fc` / `2ca9d7ff336a42dd65c51da514f1913949b6729c`.
+- Updated guide: `archive/docs/SILVER_PALACE_SDK_FPROPERTY_REPNOTIFY_FNAME_CP66.md`, blob `ed706c17857c1cb0b7ea8a5e74f25af9111f1c90`.
+- Exact retry command:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/c3eb8b7f039a8e0df87f429115cc8aa79a0c49fc/archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66_runner.py -o /tmp/sp_cp66_runner.py && python3 /tmp/sp_cp66_runner.py
+```
+
+**Status: RETRY_PREPARED_NOT_RUN.** The current environment cannot execute against the user's local SQLite files, and the corrected source's 20 tests have not yet been executed here. The next user run must pass py_compile, all 20 tests, input/upstream hash checks and all schema guards before any +0x68 row analysis. Keep `REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED`, `FPropertyLayoutValidated=NO`, Stage-2 item 2 OPEN; no UFunction/item-3 or IDA work.
