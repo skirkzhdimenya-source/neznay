@@ -467,12 +467,14 @@ def cp37_identity_reference_report(lines, db):
     type_examples = []
     type_addresses = set()
     type_address_states = collections.Counter()
+    type_identities = collections.defaultdict(set)
     for row in db.execute("SELECT address,name,object_class,source_metadata_json FROM sdk_type ORDER BY address"):
         type_rows[(value_type(row["address"]), value_type(row["name"]), value_type(row["object_class"]))] += 1
         state, parsed = parse_address_state(row["address"])
         type_address_states[state] += 1
         if state == "VALID_UINT64":
             type_addresses.add(parsed)
+            type_identities[parsed].add((row["name"], row["object_class"]))
         try:
             meta = json_object(row["source_metadata_json"], f"CP37 sdk_type {row['address']}")
             for key in meta:
@@ -509,6 +511,7 @@ def cp37_identity_reference_report(lines, db):
     ref_states = collections.Counter()
     ref_targets = collections.Counter()
     ref_target_key_conflicts = collections.defaultdict(set)
+    ref_identity_map = collections.defaultdict(set)
     for row in db.execute("""
         SELECT target_address,target_name,target_class,validation_status,raw_target_status
         FROM sdk_property_ref
@@ -518,6 +521,9 @@ def cp37_identity_reference_report(lines, db):
         ref_states[(row["validation_status"], row["raw_target_status"])] += 1
         ref_targets[(row["target_name"], row["target_class"])] += 1
         ref_target_key_conflicts[row["target_address"]].add((row["target_name"], row["target_class"]))
+        ref_state, ref_address = parse_address_state(row["target_address"])
+        if ref_state == "VALID_UINT64":
+            ref_identity_map[ref_address].add((row["target_name"], row["target_class"]))
     counter_line(lines, "CP37_REGISTRY_TYPE_REFERENCE_STATUS", ref_states)
     counter_line(lines, "CP37_REGISTRY_TARGET_NAME_CLASS_COUNTS", ref_targets)
     conflicts = {
@@ -527,6 +533,28 @@ def cp37_identity_reference_report(lines, db):
     }
     emit(lines, f"CP37_REGISTRY_TARGET_CONFLICT_ADDRESS_COUNT={len(conflicts)}")
     emit(lines, f"CP37_REGISTRY_TARGET_CONFLICT_SAMPLES={list(conflicts.items())[:MAX_EXAMPLES]!r}")
+    cross_source_states = collections.Counter()
+    cross_source_examples = collections.defaultdict(list)
+    for address in set(type_identities) | set(ref_identity_map):
+        typed = type_identities.get(address, set())
+        referenced = ref_identity_map.get(address, set())
+        if not typed:
+            state = "REGISTRY_REFERENCE_ONLY"
+        elif not referenced:
+            state = "SDK_TYPE_ONLY"
+        elif typed == referenced:
+            state = "EXACT_IDENTITY_MATCH"
+        else:
+            state = "IDENTITY_SET_DIFFERENCE"
+        cross_source_states[state] += 1
+        if state != "EXACT_IDENTITY_MATCH" and len(cross_source_examples[state]) < MAX_EXAMPLES:
+            cross_source_examples[state].append({
+                "address": f"0x{address:X}",
+                "sdk_type_identities": sorted(typed, key=repr),
+                "registry_reference_identities": sorted(referenced, key=repr),
+            })
+    counter_line(lines, "CP37_SDK_TYPE_VS_REGISTRY_REFERENCE_IDENTITY", cross_source_states)
+    emit(lines, f"CP37_SDK_TYPE_VS_REGISTRY_REFERENCE_EXCEPTION_EXAMPLES={json.dumps(dict(cross_source_examples), sort_keys=True)}")
 
 
 def cp38_metadata_report(lines, db, canonical_addresses):
