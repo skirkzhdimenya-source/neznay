@@ -1,6 +1,6 @@
 # Silver Palace FField/FProperty residual coverage audit — CP53
 
-Status: **PREPARED_NOT_RUN**. This probe is the next bounded action in roadmap item 2 (FField/FProperty). It is offline-only and does not accept the FProperty layout or authorize UFunction work.
+Status: **COMPLETE — `CP53_CONSISTENCY_STATUS=PASS` / `CP53_STATUS=OFFLINE_RESIDUAL_COVERAGE_COMPLETE`** (run `20261221_175803_41668`). Report and matching terminal log are archived; compile, self-tests, audit and archive all passed. This offline result does not accept the complete FProperty layout or authorize UFunction work.
 
 ## Purpose
 
