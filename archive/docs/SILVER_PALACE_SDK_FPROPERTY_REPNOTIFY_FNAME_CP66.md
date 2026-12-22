@@ -1,6 +1,6 @@
 # Silver Palace FProperty +0x68 RepNotify FName audit — CP66
 
-Status: **RETRY_PREPARED_FFIELD_FNAME_OFFSET_FIXED_NOT_RUN**. Two user runs have exposed and corrected CP66 implementation defects (first a nonexistent CP37 column; second an incorrect FField Name offset). The current source now compares FName at +0x20 and explicitly treats +0x10 as Owner. The corrected source and runner are committed, but the offset fix has not yet been executed on the user's Mac. No +0x68 payload result is claimed.
+Status: **CP66_EXECUTED_CONSISTENCY_PASS**. User-run tag `20261222_083341_23927` completed the full CP37/CP38 read-only audit, all 20 tests passed, and all 143,058 saved FField-name pairs matched at header +0x20. See the successful run section at the end of this guide. `REPNOTIFYFUNC_OFFSET_STATUS` remains `SUPPORTED_NOT_PROMOTED` pending a row-level mapping export.
 
 ## Why this field is the next target
 
@@ -100,3 +100,52 @@ Second-run evidence archived by its runner:
 Corrected source commit/blob: `362254ae82f7a39643716c94ade5f278e4356fdb` / `2d834bc2a4edab15c6100b0ee99dd611ca6a2839`. Corrected canonical-path runner commit/blob: `774d567cdbe2208feae84e1e06a4c475362dddc7` / `53c38d71932494f9186d8a702ebd12a0d35ce0e7`. The runner pins this source and all seven upstream files, and still requires py_compile plus all 20 self-tests before opening CP37/CP38.
 
 Run the exact immutable command above. After that run, review the complete report and row-level anomalies, not just summary counters. Keep `REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED`, `FPropertyLayoutValidated=NO`, Stage-2 item 2 OPEN; no UFunction/item-3, FunctionFlags/ParmsSize or IDA work.
+
+
+## Successful user run — full population and RepNotify correlation (2026-12-22)
+
+User-run tag: `20261222_083341_23927`.
+
+### Execution and input verification
+
+- Corrected immutable source commit/blob: `362254ae82f7a39643716c94ade5f278e4356fdb` / `2d834bc2a4edab15c6100b0ee99dd611ca6a2839`.
+- Corrected runner commit/blob: `774d567cdbe2208feae84e1e06a4c475362dddc7` / `53c38d71932494f9186d8a702ebd12a0d35ce0e7`.
+- Source and all seven upstream Unreal source blobs at `57158df66100894d30bfab1ef1050c8ca62b4707` passed exact blob checks.
+- `py_compile=PASS`; all 20 self-tests passed (3 negative cases).
+- CP37 SQLite: 998,715,392 bytes, SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`. CP38 SQLite: 53,800,960 bytes, SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`. Both passed manifest, counts, integrity and read-only checks.
+- Audit exit 0. No core reads, new capture, live process, IDA access, game writes or SQLite writes.
+
+### Captured FField identity gates
+
+- CP37 canonical FFields: 132,274; CP38 nested FFields: 10,784; total: 143,058.
+- Saved name ID/second-word pairs matched the raw FField header at +0x20 for `143058/143058`. The report explicitly records Owner at +0x10, not FName.
+- All 10,784 CP38 relation rows passed their pre-existing validation status, and every nested FField resolved through its parent chain to a canonical owner (`CANONICAL_OWNER=10784`).
+
+### RepNotify correlation
+
+- `CPF_RepNotify` rows: **80**; nonzero +0x68 qwords: **80**; zero +0x68 qwords: **142,978**.
+- Flagged rows with zero +0x68: **0**. Nonzero +0x68 without CPF_RepNotify: **0**.
+- All 80 RepNotify rows also carried CPF_Net; none had CPF_RepNotify without CPF_Net.
+- The 80 rows span 12 property classes: Array 12, Bool 15, Class 2, Double 1, Float 5, Int 2, Name 2, Object 17, SoftObject 1, Str 1, Struct 20, WeakObject 2. This is broad common-member behavior, not an isolated subclass payload.
+- Among 23,141 exported UFunction records, the 80 nonzero +0x68 values all had exact raw FName-pair matches and all resolved to a UFunction with direct `Outer == FField Owner`: direct 80; inherited 0; same-name other-owner 0; unresolved 0; ambiguous 0.
+- All 80 first-word FNameEntryId candidates fell within the observed block/cursor range. This is a bounded range check only; it does not validate the full FNamePool layout or decoding.
+
+### Important source-code/report wording clarification
+
+The generated report contains one imprecise sentence saying only the low uint32 of +0x68 is tested against UFunction identities. Inspection of the exact source shows that the function index is keyed by the complete two-word pair extracted from each UFunction UObject FName at +0x18, and each +0x68 value is looked up using that same complete pair (`function_by_name_pair.get(pair, [])`). Thus the 80 reported UFunction matches require **exact equality of both raw 32-bit words**. The first word alone is separately used for the candidate FNameEntryId range check. The second word remains semantically unnamed/uninterpreted even though its raw value participates in exact pair equality. This clarification concerns report wording only; it does not change the pinned executable that produced the results.
+
+### Assessment and next bounded step
+
+This is strong captured-build evidence for the hypothesis that common FProperty +0x68 is `FName RepNotifyFunc`: exact 1:1 correlation with CPF_RepNotify, no false-positive/false-negative rows, and exact FName pair plus direct-owner resolution to UFunction for every nonzero case. However, the CP66 machine report deliberately records `REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED`. Retain that status until the 80 individual field-to-function mappings are emitted and reviewed. This does **not** prevent recognizing this member as strongly supported, and it does not imply the complete FProperty layout is validated.
+
+Next step within roadmap item 2: a bounded read-only CP67 mapping export from the existing CP37/CP38 SQLite databases. It should emit all 80 rows with FField address/name/class, canonical owner, full raw +0x68 pair, matching UFunction address/name/Outer, exact-match multiplicity and direct-owner resolution; it must not read the core, inspect FunctionFlags/ParmsSize, or alter IDA. After that review, decide whether to promote the +0x68 member label while keeping `FPropertyLayoutValidated=NO` until all other common/subclass layout gates close.
+
+### Archived run artifacts
+
+- Full generated report: `archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_20261222_083341_23927.txt`, Git blob `85af2c2c2f82964777e1f1c00f70153d11378a92`, 8,158 bytes, SHA-256 `89364782c04df6052d0057e6d91d192a26e0d184f39f34dc079f730000aa268a`.
+- Full runner terminal log: `archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_Terminal_20261222_083341_23927.txt`, blob `abbaf6a5522dc85c2b0be5dfcf4ab2c7b5405431`.
+- Finalization receipt: `archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_Finalization_20261222_083341_23927.txt`, blob `e99fc93b1964567e8ac393686beef1c9b34ce957`.
+- Full user transcript Chat Receipt: `archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_Chat_Receipt_20261222_083341_23927.txt`, blob `119c970c7c4fe002e879f324a55061c01357c8ca` (credential masked; home path normalized).
+- Runner reported `GITHUB_ARCHIVE_STATUS=SUCCESS`; report, log, receipt and repository readbacks passed. Final root exactly `archive/` + `j.txt`; j.txt blob unchanged `14e89f27bdb478bc3e0357b42366823d5b2cc785`; full tree non-truncated.
+
+**Current status: CP66 COMPLETE / CP67 ROW-LEVEL MAPPING EXPORT NEXT.** Keep `REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED`, `FNAME_SECOND_WORD_STATUS=RAW_UNINTERPRETED`, `FNAMEPOOL_FULL_LAYOUT_STATUS=NOT_VALIDATED`, `FPropertyLayoutValidated=NO`, roadmap item 2 OPEN. Do not start UFunction/item 3, FunctionFlags/ParmsSize interpretation, or IDA association.
