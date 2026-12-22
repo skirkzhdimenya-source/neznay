@@ -1,6 +1,6 @@
 # Silver Palace generated AnimBlueprint struct relationship audit — CP46
 
-**Status: PREPARED_NOT_RUN. Roadmap item 1 only: Reflection relationships.**
+**Current status: COMPLETE — `RELATIONSHIP_CLOSURE_STATUS=COMPLETE` (run `20261221_131902_39589`).** The report and matching terminal log are preserved; the terminal records compile, self-test and probe exit success.
 
 ## Why CP46 exists
 
