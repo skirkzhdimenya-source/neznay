@@ -7579,3 +7579,52 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/2926cf
 ```
 
 Status: `CP67_RETRY_PREPARED_NOT_RUN`. Do not treat the first CP67 run as data evidence. Do not promote +0x68. Retain `REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED`, `FNAME_SECOND_WORD_STATUS=RAW_UNINTERPRETED`, `FNAMEPOOL_FULL_LAYOUT_STATUS=NOT_VALIDATED`, `FPropertyLayoutValidated=NO`, roadmap item 2 OPEN; no Stage 3, FunctionFlags/ParmsSize, or IDA association.
+
+
+## CP67 second user execution — owner-scoped mapping review and gate correction (2026-12-22)
+
+User-run tag: `20261222_085839_33090`.
+
+The corrected path-normalization source passed CP66/CP67 compile checks and all 10 then-current CP67 tests. CP37/CP38 audits emitted the complete 80-row JSONL, but old gate exited 1 with `CP67_MAPPING_GATE_REVIEW_REQUIRED`. This was a false negative in owner-scoped mapping classification, not a row extraction or database error.
+
+### 80-row evidence review
+
+- 80 JSONL rows and 80 unique field addresses.
+- All 80 carry `direct_owner_match_multiplicity=1`; independently selecting each row's candidates where `ufunction_outer == canonical_owner_address` yields exactly one candidate. Zero owner-scoped violations.
+- Exact-pair global multiplicities: 71 rows with one candidate, 4 rows with two, and 5 rows with five. Nine rows have same-name UFunctions from other classes.
+- Collision groups: `OnRep_bEnabled` across AtomGameplayVolume/SkyLight/AudioVolume/Light/ExponentialHeightFog (5); `OnRep_PlayerState` across Pawn/Controller (2); `OnRep_StaticMesh` across LightWeightInstanceStaticMeshManager/StaticMeshComponent (2). Every row in each group has exactly one direct-owner UFunction.
+- Root cause in `build_mapping_row()`: old logic only labelled a row `DIRECT_OWNER_EXACT_PAIR_UNIQUE` when both `len(matches)==1` and `len(direct)==1`. If one direct candidate existed alongside same-name functions under other Outers, the code fell through to `EXACT_PAIR_MATCH_OTHER_OUTER`. The aggregate gate counted that label, so it reported 71 instead of the correct 80 direct-owner mappings.
+- The gate now means exactly one direct-owner exact-pair match per field. Rows with extra global candidates get `DIRECT_OWNER_EXACT_PAIR_UNIQUE_WITH_OTHER_OUTER_MATCHES`; candidate multiplicity remains fully visible.
+- Old `REUSED_UFUNCTION_TARGETS` summed every matching candidate from every row, so the 9 global collision rows created misleading cross-row target-reuse counts. The corrected `REUSED_DIRECT_OWNER_UFUNCTION_TARGETS` only counts exact candidates where `Outer == canonical owner`.
+- Actual direct-owner target reuse: `SceneComponent::OnRep_Transform` (`0x78A55D610`) is referenced by six transform fields (bAbsoluteScale, bAbsoluteRotation, bAbsoluteLocation, RelativeScale3D, RelativeRotation, RelativeLocation); `AbilitySystemComponent::OnRep_OwningActor` (`0x78A77A010`) is referenced by AvatarActor and OwnerActor.
+- Correct interpretation of the existing exported rows: 80/80 direct-owner mappings unique; the 9 other-Outer names are normal class-scoped FName collisions, not unresolved/ambiguous property targets.
+
+### Trace of repeated-looking failures
+
+1. CP66 first attempt: incorrect SQL schema assumption (`canonical_type_ref` vs actual `super_struct_ref`).
+2. CP66 second attempt: FField header FName offset was incorrectly read at +0x10 instead of +0x20.
+3. CP67 first attempt: CLI path strings were passed to CP66's `verify_input()` which requires `Path`; fixed by normalizing both paths.
+4. CP67 second attempt: owner-scoped mapping was mistakenly gated on global FName-pair uniqueness; the data was exported completely, but the code labelled 9 valid matches as review-required.
+5. The apparent multiple error lines in this run were not separate executions. `CP67_AUDIT_EXIT=1` and `PROBE_EXIT_STATUS=1` are the same audit status; `RUNNER_EXIT_STATUS=1` propagates it. Existence-check HTTP 404 responses occur before upload because the unique new artifact path does not yet exist; all subsequent report/JSONL/log/receipt readbacks were verified. Updated runner suppresses expected pre-upload 404s as `NOT_FOUND=EXPECTED`.
+
+The common process weakness was insufficient integration-level synthetic coverage: earlier tests exercised single owner/unique name cases but omitted CLI-path integration and same-FName UFunctions across multiple classes. CP67 source now has an 11-case synthetic suite including five different class owners that share `OnRep_bEnabled`, direct-owner filtering, and a check that unrelated global candidates are not reported as reused direct targets.
+
+### Corrected implementation commits
+
+- Source commit/blob: `da4a2a62e31dedf0107a56dd5076611629a5575f` / `e20f0e638e756284ec5acd2f7e10525ba22bebb3`.
+- Runner commit/blob: `d07f4b9a87dfd7f7bee34885343ec88ca6c74e1c` / `7e11efdc6a8e4e093bb2ec08f751c9d47b4bd6fb`.
+- New source classifies a unique direct owner separately from other-Outer collisions, gates on `direct_owner_match_multiplicity==1`, reports global collision rows separately, and counts reused targets only after direct Outer filtering. On a clean 80/80 gate it emits `REPNOTIFYFUNC_OFFSET_STATUS=CONFIRMED_IN_CAPTURED_BUILD`.
+- Runner pins the corrected source, requires 11 tests, and logs expected pre-upload 404s as `NOT_FOUND=EXPECTED`.
+- The source and runner blobs were read back from GitHub. The new 11-case suite has not been run on the user's Mac in this cycle. The already-archived JSONL was independently checked and satisfies the corrected gate, so rerunning the large CP37/CP38 extraction is not necessary to establish the current mapping result.
+
+### Archived second-run artifacts
+
+- Report `archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_20261222_085839_33090.txt`, blob `4070b9b6d398511a731316c63a441dcef46b01df`, 19,989 bytes, SHA-256 `56c3de21b2d47c1045501c858f9243d819b56a118febd34211479783014e5508`.
+- JSONL `archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_Rows_20261222_085839_33090.jsonl`, blob `7b970bfdae6d107846ea3a6fd52a702338d0c4a1`, 87,823 bytes, SHA-256 `8ec4d42e3073eab2a3c047336218831994aa757e736dc1c06394040d1a6c1c55`.
+- Terminal `archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_Terminal_20261222_085839_33090.txt`, blob `87be0e008dbe8e51459d7c0166a513dd22c65a89`, SHA-256 `b4df3be2c27b67841cdfe617ffeec09f5eb5fd586591f362615634ff25ea4775`.
+- Finalization receipt `archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_Finalization_20261222_085839_33090.txt`, blob `e5f6eded61156f43f4790c2c776a7f4aa4f4c98a`, SHA-256 `a37406c1d46cbd8a4b4d80700d3571ccf4da2e4c41596c8a399ee655ab9d98e4`.
+- User Chat Receipt is committed separately at `archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_Chat_Receipt_20261222_085839_33090.txt`.
+
+### Stage-2 status after reviewing the data
+
+Promote the captured-build member identity to `FProperty +0x68 = FName RepNotifyFunc` (`REPNOTIFYFUNC_OFFSET_STATUS=CONFIRMED_IN_CAPTURED_BUILD`), because all 80 actual rows have one exact-pair direct-owner UFunction. Keep `FPropertyLayoutValidated=NO`: this confirms one member only, not the complete FProperty layout. Keep `FNAME_SECOND_WORD_STATUS=RAW_UNINTERPRETED`, `FNAMEPOOL_FULL_LAYOUT_STATUS=NOT_VALIDATED`, roadmap item 2 OPEN. Do not start Stage 3, FunctionFlags/ParmsSize, or IDA association.

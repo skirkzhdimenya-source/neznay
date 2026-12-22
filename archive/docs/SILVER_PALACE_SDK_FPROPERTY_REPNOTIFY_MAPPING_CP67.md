@@ -1,6 +1,6 @@
 # CP67 — FProperty +0x68 RepNotify row-level mapping export
 
-**Status: CP67_RETRY_PREPARED_AFTER_PATH_TYPE_FIX_NOT_RUN.** This guide describes a read-only export prepared from the successfully completed CP66 result. It does not claim that CP67 has been executed against the local CP37/CP38 databases.
+**Status: CP67_ROWS_EXPORTED_AND_OWNER_SCOPED_REVIEW_PASS; corrected implementation committed but not re-executed on the user's Mac.** This guide describes a read-only export prepared from the successfully completed CP66 result. It does not claim that CP67 has been executed against the local CP37/CP38 databases.
 
 ## Purpose
 
@@ -91,9 +91,9 @@ A clean mapping gate requires:
 1. All 143,058 FField records to pass the already established saved-name/header consistency check.
 2. All 10,784 CP38 nested relations to retain their validated parent relationship.
 3. The captured `CPF_RepNotify` address set to equal the nonzero `+0x68` address set, with exactly 80 records.
-4. Every row to have exactly one exported UFunction whose complete raw FName pair matches, and exactly one such UFunction whose `Outer` is the canonical owner.
+4. Every row to have exactly one exported UFunction whose complete raw FName pair matches with `Outer == canonical owner`. Additional same-name UFunctions under other Outers are retained as global-name collisions, not treated as ambiguity when the owner-scoped match is unique.
 
-The exporter does not reject unrelated `CPF_Net` fields; `CPF_Net` alone is not the CP67 gate. A mapping discrepancy is emitted in the report/JSONL and produces `CP67_MAPPING_GATE_REVIEW_REQUIRED`, not a promotion.
+The exporter does not reject unrelated `CPF_Net` fields; `CPF_Net` alone is not the CP67 gate. A missing owner-scoped match or more than one direct-owner match is emitted in the report/JSONL and produces `CP67_MAPPING_GATE_REVIEW_REQUIRED`. Global name collisions under other Outers are reported separately.
 
 ## Automatic archival
 
@@ -105,12 +105,72 @@ The actual probe status and archival status are reported separately. The runner 
 
 CP67 does not read the core dump, create another capture, inspect a live process, write either SQLite database, access IDA or write game memory. It does not interpret `FunctionFlags`, `ParmsSize`, the second FName word, or the complete FNamePool layout.
 
-Even if all 80 rows pass, this is only the row-level evidence review for one candidate member:
+The complete archived CP67 JSONL has now been independently reviewed: all 80 rows have exactly one direct-owner match, so the member is promoted for this captured build:
 
-- `REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED`
+- `REPNOTIFYFUNC_OFFSET_STATUS=CONFIRMED_IN_CAPTURED_BUILD`
 - `FNAME_SECOND_WORD_STATUS=RAW_UNINTERPRETED`
 - `FNAMEPOOL_FULL_LAYOUT_STATUS=NOT_VALIDATED`
 - `FPropertyLayoutValidated=NO`
 - Roadmap item 2 (FField/FProperty) remains OPEN.
 
 The next decision after the user's run is to review the 80 exported mappings and any duplicate/ambiguity cases. Do not start UFunction/Stage 3 or IDA association from CP67.
+
+
+## CP67 second user execution — owner-scoped mapping review and gate correction (2026-12-22)
+
+User-run tag: `20261222_085839_33090`.
+
+The corrected path-normalization source successfully passed both compile checks and all 10 prior self-tests. CP37/CP38 were read in the existing read-only scope. The audit emitted all 80 JSONL rows and the full report. It returned `CP67_MAPPING_GATE_REVIEW_REQUIRED` because the original gate conflated global FName-pair uniqueness with owner-scoped UFunction identity. This is a gate/classification defect, not an input, data extraction, or archive failure.
+
+### Evidence read back from the archived JSONL
+
+- 80 rows; 80 unique FField addresses.
+- All 80 have `direct_owner_match_multiplicity=1`; independently filtering each row's saved UFunction candidates by `ufunction_outer == canonical_owner_address` gives exactly one candidate for every row. There are zero owner-scoped violations.
+- Global exact-pair histogram: `1:71, 2:4, 5:5`. Nine rows contain other exported UFunctions with the same full raw FName pair under a different Outer.
+- The nine global-name collision rows are normal class-scoped name reuse:
+  - `OnRep_bEnabled`: 5 fields/classes — AtomGameplayVolume, SkyLight, AudioVolume, Light, ExponentialHeightFog; one direct-owner candidate per row.
+  - `OnRep_PlayerState`: 2 fields — Pawn and Controller; one direct-owner candidate per row.
+  - `OnRep_StaticMesh`: 2 fields — LightWeightInstanceStaticMeshManager and StaticMeshComponent; one direct-owner candidate per row.
+- The old classifier only returned `DIRECT_OWNER_EXACT_PAIR_UNIQUE` when `len(matches)==1 and len(direct)==1`. When there was exactly one direct match plus other classes' same-name functions, it fell through to `EXACT_PAIR_MATCH_OTHER_OUTER`. The gate then counted the classification label rather than the direct-owner multiplicity, reporting 71/80 instead of 80/80.
+- The correct gate is owner-scoped: exactly one matching UFunction whose `Outer` equals the canonical property owner. Same-name candidates under other Outers remain visible and counted, but do not invalidate the field-to-function mapping.
+- The old `REUSED_UFUNCTION_TARGETS` histogram also counted every global candidate in every row, making unrelated same-name functions appear reused across the collision group. The corrected metric counts only candidates with `Outer == canonical owner`. In the actual data, the direct-owner reused targets are:
+  - `SceneComponent::OnRep_Transform` at `0x78A55D610`, used by six fields: bAbsoluteScale, bAbsoluteRotation, bAbsoluteLocation, RelativeScale3D, RelativeRotation, RelativeLocation.
+  - `AbilitySystemComponent::OnRep_OwningActor` at `0x78A77A010`, used by AvatarActor and OwnerActor.
+- Therefore the complete owner-scoped mapping result is 80/80 unique direct-owner matches. The 9 rows are not unresolved or owner-ambiguous.
+
+### Why the log looked like two failures
+
+There was one actual audit result, propagated by the wrapper:
+- `CP67_AUDIT_EXIT=1` / `PROBE_EXIT_STATUS=1` describe the audit's gate result.
+- `RUNNER_EXIT_STATUS=1` is the wrapper propagating the same nonzero probe exit; it is not a second run.
+- `REPORT_EXISTENCE_CHECK_EXIT=1`, `ROWS_JSONL_EXISTENCE_CHECK_EXIT=1`, and the finalization receipt's existence-check 404 are expected before first upload because those unique paths do not yet exist. Report/JSONL/terminal/finalization receipt were subsequently uploaded and every readback verified. `GITHUB_ARCHIVE_STATUS=SUCCESS_WITH_PROBE_FAILURE` means the archive succeeded while the old gate failed.
+- The runner now logs these expected pre-upload 404s as `*_NOT_FOUND=EXPECTED`, without presenting them as errors.
+
+The repeated CP66/CP67 iterations exposed a broader process mistake: earlier synthetic suites did not model the complete integration boundary and did not include same-FName functions across multiple classes. A regression case now creates five class owners with the same `OnRep_bEnabled` FName, verifies one direct Outer per field, keeps all four global collisions visible, and ensures unrelated candidates are not counted as reused direct targets.
+
+### Corrected immutable implementation
+
+- CP67 source: `archive/source/tools/core_sdk_explorer/fproperty_repnotify_mapping_export_cp67.py`
+  - Commit `da4a2a62e31dedf0107a56dd5076611629a5575f`
+  - Blob `e20f0e638e756284ec5acd2f7e10525ba22bebb3`
+  - Owner-scoped status classification; gate counts unique direct-owner matches; global collision rows reported separately; reused target histogram filters on exact owner; 11 synthetic tests including the five-class regression.
+  - On a clean owner-scoped gate, source emits `REPNOTIFYFUNC_OFFSET_STATUS=CONFIRMED_IN_CAPTURED_BUILD`; otherwise it remains `SUPPORTED_NOT_PROMOTED`.
+- CP67 runner: `archive/source/tools/core_sdk_explorer/fproperty_repnotify_mapping_export_cp67_runner.py`
+  - Commit `d07f4b9a87dfd7f7bee34885343ec88ca6c74e1c`
+  - Blob `7e11efdc6a8e4e093bb2ec08f751c9d47b4bd6fb`
+  - Pins the corrected source, requires 11 self-tests, and labels expected pre-upload 404s as `NOT_FOUND=EXPECTED`.
+- The new code and runner have been committed and read back from GitHub. The new 11-test suite has **not** been run on the user's Mac in this cycle. The archived 80-row JSONL itself was independently checked and meets the corrected owner-scoped rule, so no repeat CP37/CP38 extraction is necessary just to establish this result.
+
+### User-run artifacts
+
+- Report: `archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_20261222_085839_33090.txt`; 19,989 bytes; SHA-256 `56c3de21b2d47c1045501c858f9243d819b56a118febd34211479783014e5508`; blob `4070b9b6d398511a731316c63a441dcef46b01df`.
+- JSONL: `archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_Rows_20261222_085839_33090.jsonl`; 87,823 bytes; SHA-256 `8ec4d42e3073eab2a3c047336218831994aa757e736dc1c06394040d1a6c1c55`; blob `7b970bfdae6d107846ea3a6fd52a702338d0c4a1`.
+- Terminal log: `archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_Terminal_20261222_085839_33090.txt`; 4,386 bytes; SHA-256 `b4df3be2c27b67841cdfe617ffeec09f5eb5fd586591f362615634ff25ea4775`; blob `87be0e008dbe8e51459d7c0166a513dd22c65a89`.
+- Finalization receipt: `archive/reports/probes/SilverPalace_FProperty_RepNotify_Mapping_CP67_Finalization_20261222_085839_33090.txt`; 2,089 bytes; SHA-256 `a37406c1d46cbd8a4b4d80700d3571ccf4da2e4c41596c8a399ee655ab9d98e4`; blob `e5f6eded61156f43f4790c2c776a7f4aa4f4c98a`.
+- The complete user-pasted terminal output is preserved separately in the normalized Chat Receipt path below.
+
+### Assessment / current gates
+
+The previous CP67 report's `REVIEW_REQUIRED` label is superseded by this row-level review of the archived evidence. All 80 captured fields have one exact-pair UFunction under the canonical owner; the nine global name collisions do not weaken that owner-scoped identity. Promote `FProperty +0x68 = FName RepNotifyFunc` as `CONFIRMED_IN_CAPTURED_BUILD`.
+
+Keep the broader `FPropertyLayoutValidated=NO`, `FNAME_SECOND_WORD_STATUS=RAW_UNINTERPRETED`, and `FNAMEPOOL_FULL_LAYOUT_STATUS=NOT_VALIDATED`. Roadmap item 2 remains OPEN; do not start UFunction/Stage 3, FunctionFlags/ParmsSize interpretation, or IDA association from CP67.
