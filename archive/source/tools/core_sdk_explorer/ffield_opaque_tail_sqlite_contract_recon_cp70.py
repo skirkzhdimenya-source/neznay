@@ -1225,6 +1225,8 @@ def main():
         run_self_tests()
         return 0
     require(bool(args.report), "--report is required unless --self-test is used")
+    report = pathlib.Path(args.report).expanduser()
+    require(not report.exists(), f"Refusing to overwrite existing report: {report}")
     lines = [
         "SILVER PALACE CP70 INPUT CONTRACT RECONNAISSANCE",
         "MODE=CP37_CP38_SQLITE_READ_ONLY",
@@ -1257,8 +1259,6 @@ def main():
             emit(lines, f"{label}_EXPECTED_COUNT {table} actual={actual} expected={count} match={actual == count}")
     emit(lines, "SCOUT_STATUS=COMPLETE")
     emit(lines, "NEXT_STEP=REVIEW_THIS_REPORT_AND_FIX_THE_CP70_INPUT_CONTRACT_BEFORE_WRITING_OR_RUNNING_THE_MAIN_ANALYZER")
-    report = pathlib.Path(args.report).expanduser()
-    require(not report.exists(), f"Refusing to overwrite existing report: {report}")
     report.parent.mkdir(parents=True, exist_ok=True)
     data = "\n".join(lines) + "\n"
     report.write_text(data, encoding="utf-8")
