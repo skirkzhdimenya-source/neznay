@@ -4,7 +4,7 @@
 
 CP52 follows CP51 inside roadmap item 2 — FField/FProperty. CP51 confirmed the child `UnderlyingType` property of all canonical and nested EnumProperty instances. CP52 checks the other side of those enum definitions: whether the enum-reference slots in nested fields point to exact UEnum objects in the captured UObject registry.
 
-**Status: PREPARED_NOT_RUN.** The source and runner are committed, but no compile, self-test, core read or audit result is claimed yet. `FPropertyLayoutValidated=NO`; UFunction/item 3 remains blocked.
+**Current status: COMPLETE — `CP52_STATUS=COMPLETE` (run `20261221_171950_28107`).** The report and matching terminal log are archived; the terminal records successful compile, self-tests, audit exit 0 and probe exit 0. `FPropertyLayoutValidated=NO`; UFunction/item 3 remains blocked.
 
 ## Exact bounded scope
 
