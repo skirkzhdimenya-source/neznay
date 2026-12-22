@@ -1,0 +1,630 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import collections
+import hashlib
+import json
+import pathlib
+import sqlite3
+import sys
+import tempfile
+from urllib.parse import quote
+
+CP37_DEFAULT = pathlib.Path.home() / "SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite"
+CP38_DEFAULT = pathlib.Path.home() / "SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite"
+RESIDUAL_CLASSES = {
+    "BoolProperty": ("+0x78", "+0x80"),
+    "ByteProperty": ("+0x78", "+0x80"),
+    "EnumProperty": ("+0x80", "+0x88"),
+    "FloatProperty": ("+0x70", "+0x78"),
+    "IntProperty": ("+0x70", "+0x78"),
+    "NameProperty": ("+0x70", "+0x78"),
+    "ObjectProperty": ("+0x78", "+0x80"),
+    "StructProperty": ("+0x78", "+0x80"),
+    "TextProperty": ("+0x70", "+0x78"),
+}
+EXPECTED_COUNTS = {
+    "CP37": {
+        "sdk_type": 40639,
+        "sdk_field": 132274,
+        "sdk_property_ref": 234149,
+    },
+    "CP38": {
+        "sdk_nested_ffield": 10784,
+        "sdk_nested_ffield_relation": 10784,
+    },
+}
+EXPECTED_CP37_MANIFEST = {
+    "schema_version": "silver-palace-core-sdk-property-refs/1",
+    "source_sdk_sha256": "a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478",
+    "source_sdk_bytes": 15191073,
+    "property_reference_count": 234149,
+}
+EXPECTED_CP38_MANIFEST = {
+    "schema_version": "silver-palace-core-sdk-nested-ffield/1",
+    "cp32_sha256": "a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478",
+    "cp37_sha256": "9b078f0c0a47219d079cbbeb06cfbbb248d43e216acbae96e6b964adad2bd673",
+    "nested_field_count": 10784,
+    "nested_relation_count": 10784,
+}
+MAX_EXAMPLES = 3
+
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        require(key not in result, f"duplicate JSON key: {key!r}")
+        result[key] = value
+    return result
+
+
+def json_object(raw, label):
+    value = json.loads(raw, object_pairs_hook=unique_object)
+    require(isinstance(value, dict), f"{label}: expected JSON object")
+    return value
+
+
+def value_type(value):
+    if value is None:
+        return "null"
+    if isinstance(value, bool):
+        return "bool"
+    if isinstance(value, int):
+        return "int"
+    if isinstance(value, float):
+        return "float"
+    if isinstance(value, str):
+        return "str"
+    if isinstance(value, list):
+        return "list"
+    if isinstance(value, dict):
+        return "object"
+    return type(value).__name__
+
+
+def json_types(value):
+    if isinstance(value, dict):
+        return {key: value_type(item) for key, item in sorted(value.items())}
+    return value_type(value)
+
+
+def hash_file(path):
+    digest = hashlib.sha256()
+    with pathlib.Path(path).open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def open_readonly(path, label):
+    path = pathlib.Path(path).expanduser()
+    require(path.is_file(), f"{label} SQLite file missing: {path}")
+    uri = f"file:{quote(str(path.resolve()), safe='/')}?mode=ro"
+    db = sqlite3.connect(uri, uri=True)
+    db.row_factory = sqlite3.Row
+    db.execute("PRAGMA query_only=ON")
+    require(db.execute("PRAGMA query_only").fetchone()[0] == 1,
+            f"{label}: SQLite query_only is not enabled")
+    return path, db
+
+
+def emit(lines, value=""):
+    lines.append(str(value))
+
+
+def schema_inventory(lines, db, label):
+    emit(lines, f"--- {label} SQLITE MASTER ---")
+    objects = list(db.execute(
+        "SELECT type,name,tbl_name,sql FROM sqlite_master "
+        "WHERE type IN ('table','index','view','trigger') ORDER BY type,name"
+    ))
+    for row in objects:
+        emit(lines, f"SQLITE_MASTER type={row['type']} name={row['name']} "
+                    f"table={row['tbl_name']} sql={row['sql']!r}")
+    tables = [row["name"] for row in objects if row["type"] == "table"]
+    for table in tables:
+        safe = table.replace('"', '""')
+        emit(lines, f"TABLE {table}")
+        for row in db.execute(f'PRAGMA table_info("{safe}")'):
+            emit(lines, f"  COLUMN cid={row['cid']} name={row['name']} "
+                        f"type={row['type']!r} notnull={row['notnull']} "
+                        f"default={row['dflt_value']!r} pk={row['pk']}")
+        for index in db.execute(f'PRAGMA index_list("{safe}")'):
+            index_name = index["name"]
+            safe_index = index_name.replace('"', '""')
+            columns = [
+                dict(item)
+                for item in db.execute(f'PRAGMA index_info("{safe_index}")')
+            ]
+            emit(lines, f"  INDEX name={index_name} unique={index['unique']} "
+                        f"origin={index['origin']} partial={index['partial']} "
+                        f"columns={columns!r}")
+
+
+def database_header(lines, path, db, label):
+    stat = path.stat()
+    emit(lines, f"--- {label} DATABASE IDENTITY ---")
+    emit(lines, f"PATH={path}")
+    emit(lines, f"BYTES={stat.st_size}")
+    emit(lines, f"MTIME_NS={stat.st_mtime_ns}")
+    emit(lines, f"SHA256={hash_file(path)}")
+    emit(lines, f"SQLITE_VERSION={sqlite3.sqlite_version}")
+    emit(lines, f"QUERY_ONLY={db.execute('PRAGMA query_only').fetchone()[0]}")
+    emit(lines, f"JOURNAL_MODE={db.execute('PRAGMA journal_mode').fetchone()[0]}")
+    emit(lines, f"QUICK_CHECK={db.execute('PRAGMA quick_check').fetchone()[0]}")
+
+
+def row_counts(lines, db, label, expected):
+    emit(lines, f"--- {label} ROW COUNTS ---")
+    actual = {}
+    for table, wanted in expected.items():
+        exists = db.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
+            (table,),
+        ).fetchone()
+        if not exists:
+            emit(lines, f"TABLE_COUNT {table}=MISSING expected={wanted}")
+            continue
+        count = db.execute(f'SELECT COUNT(*) FROM "{table}"').fetchone()[0]
+        actual[table] = count
+        emit(lines, f"TABLE_COUNT {table}={count} expected={wanted} "
+                    f"match={count == wanted}")
+    return actual
+
+
+def manifest_report(lines, db, table, label):
+    emit(lines, f"--- {label} MANIFEST ---")
+    exists = db.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",
+        (table,),
+    ).fetchone()
+    if not exists:
+        emit(lines, f"MANIFEST_TABLE={table} MISSING")
+        return None
+    rows = [dict(row) for row in db.execute(f'SELECT * FROM "{table}"')]
+    emit(lines, f"MANIFEST_ROWS={json.dumps(rows, sort_keys=True, default=str)}")
+    return rows
+
+
+def counter_line(lines, heading, counter):
+    emit(lines, heading)
+    for key, count in sorted(counter.items(), key=lambda item: repr(item[0])):
+        emit(lines, f"  {key!r}={count}")
+
+
+def cp37_metadata_report(lines, db):
+    emit(lines, "--- CP37 SDK_FIELD SOURCE_METADATA_JSON ---")
+    top_keys = collections.Counter()
+    key_types = collections.defaultdict(collections.Counter)
+    class_rows = collections.Counter()
+    class_keysets = collections.defaultdict(collections.Counter)
+    descriptor_types = collections.Counter()
+    raw_header_types = collections.Counter()
+    raw_header_lengths = collections.Counter()
+    candidate_map_types = collections.Counter()
+    candidate_value_stats = collections.Counter()
+    candidate_unique = collections.defaultdict(set)
+    target_item_types = collections.Counter()
+    target_keys = collections.Counter()
+    target_offsets = collections.Counter()
+    target_samples = collections.defaultdict(list)
+    malformed = 0
+    malformed_samples = []
+    top_samples = {}
+
+    query = """
+        SELECT address,field_name,field_class,source_metadata_json
+        FROM sdk_field ORDER BY address
+    """
+    for row in db.execute(query):
+        cls = row["field_class"] or "<NULL_CLASS>"
+        class_rows[cls] += 1
+        try:
+            meta = json_object(row["source_metadata_json"], f"CP37 {row['address']}")
+        except Exception as exc:
+            malformed += 1
+            if len(malformed_samples) < MAX_EXAMPLES:
+                malformed_samples.append((row["address"], str(exc)))
+            continue
+        keyset = tuple(sorted(meta))
+        class_keysets[cls][keyset] += 1
+        for key, value in meta.items():
+            top_keys[key] += 1
+            key_types[key][value_type(value)] += 1
+        if cls in RESIDUAL_CLASSES and cls not in top_samples:
+            top_samples[cls] = {
+                "address": row["address"],
+                "field_name_column": row["field_name"],
+                "field_class_column": row["field_class"],
+                "metadata_keys": sorted(meta),
+                "metadata_key_types": json_types(meta),
+            }
+        descriptor = meta.get("field_class_descriptor")
+        descriptor_types[(cls, value_type(descriptor))] += 1
+        raw_header = meta.get("raw_field_header_hex")
+        raw_header_types[(cls, value_type(raw_header))] += 1
+        if isinstance(raw_header, str):
+            raw_header_lengths[(cls, len(raw_header))] += 1
+        candidates = meta.get("candidate_pointer_values")
+        candidate_map_types[(cls, value_type(candidates))] += 1
+        if isinstance(candidates, dict):
+            for slot in RESIDUAL_CLASSES.get(cls, ()):
+                if slot not in candidates:
+                    candidate_value_stats[(cls, slot, "MISSING")] += 1
+                    continue
+                value = candidates[slot]
+                if value is None or value == 0 or value == "0x0":
+                    category = "NULL_OR_ZERO"
+                elif isinstance(value, str) or isinstance(value, int):
+                    category = "NONZERO_SCALAR"
+                else:
+                    category = "OTHER_TYPE_" + value_type(value)
+                candidate_value_stats[(cls, slot, category)] += 1
+                if category == "NONZERO_SCALAR":
+                    candidate_unique[(cls, slot)].add(str(value))
+        targets = meta.get("candidate_pointer_targets")
+        target_item_types[(cls, value_type(targets))] += 1
+        if isinstance(targets, list):
+            for item in targets:
+                if isinstance(item, dict):
+                    for key in item:
+                        target_keys[(cls, key)] += 1
+                    offset = item.get("offset")
+                    target_offsets[(cls, str(offset))] += 1
+                    if cls in RESIDUAL_CLASSES and offset in RESIDUAL_CLASSES[cls]:
+                        if len(target_samples[(cls, str(offset))]) < MAX_EXAMPLES:
+                            target_samples[(cls, str(offset))].append(item)
+
+    counter_line(lines, "CP37_FIELD_CLASS_ROW_COUNTS", class_rows)
+    counter_line(lines, "CP37_METADATA_TOP_LEVEL_KEY_COUNTS", top_keys)
+    for key, counter in sorted(key_types.items()):
+        counter_line(lines, f"CP37_METADATA_VALUE_TYPES key={key}", counter)
+    counter_line(lines, "CP37_FIELD_CLASS_KEYSET_COUNTS",
+                 collections.Counter({
+                     (cls, keys): count
+                     for cls, values in class_keysets.items()
+                     for keys, count in values.items()
+                 }))
+    counter_line(lines, "CP37_DESCRIPTOR_VALUE_TYPES", descriptor_types)
+    counter_line(lines, "CP37_RAW_HEADER_VALUE_TYPES", raw_header_types)
+    counter_line(lines, "CP37_RAW_HEADER_HEX_LENGTHS", raw_header_lengths)
+    counter_line(lines, "CP37_CANDIDATE_POINTER_MAP_TYPES", candidate_map_types)
+    counter_line(lines, "CP37_CANDIDATE_POINTER_VALUE_STATES", candidate_value_stats)
+    for key, values in sorted(candidate_unique.items()):
+        emit(lines, f"CP37_CANDIDATE_POINTER_UNIQUE_VALUES {key!r} "
+                    f"count={len(values)} samples={sorted(values)[:MAX_EXAMPLES]!r}")
+    counter_line(lines, "CP37_CANDIDATE_POINTER_TARGET_LIST_TYPES", target_item_types)
+    counter_line(lines, "CP37_CANDIDATE_POINTER_TARGET_KEYS", target_keys)
+    counter_line(lines, "CP37_CANDIDATE_POINTER_TARGET_OFFSETS", target_offsets)
+    emit(lines, f"CP37_MALFORMED_METADATA_ROWS={malformed}")
+    emit(lines, f"CP37_MALFORMED_METADATA_SAMPLES={malformed_samples!r}")
+    emit(lines, f"CP37_RESIDUAL_CLASS_METADATA_EXAMPLES={json.dumps(top_samples, sort_keys=True)}")
+    emit(lines, f"CP37_RESIDUAL_POINTER_TARGET_EXAMPLES={json.dumps({str(k):v for k,v in target_samples.items()}, sort_keys=True, default=str)}")
+
+
+def cp37_identity_reference_report(lines, db):
+    emit(lines, "--- CP37 SDK_TYPE AND SDK_PROPERTY_REF IDENTITY INPUTS ---")
+    type_rows = collections.Counter()
+    type_metadata_keys = collections.Counter()
+    type_examples = []
+    for row in db.execute("SELECT address,name,object_class,source_metadata_json FROM sdk_type ORDER BY address"):
+        type_rows[(value_type(row["address"]), value_type(row["name"]), value_type(row["object_class"]))] += 1
+        try:
+            meta = json_object(row["source_metadata_json"], f"CP37 sdk_type {row['address']}")
+            for key in meta:
+                type_metadata_keys[key] += 1
+        except Exception:
+            type_metadata_keys["<MALFORMED_JSON>"] += 1
+        if len(type_examples) < MAX_EXAMPLES:
+            type_examples.append({
+                "address": row["address"],
+                "name": row["name"],
+                "object_class": row["object_class"],
+                "source_metadata_json": row["source_metadata_json"],
+            })
+    counter_line(lines, "CP37_SDK_TYPE_IDENTITY_TYPES", type_rows)
+    counter_line(lines, "CP37_SDK_TYPE_METADATA_KEYS", type_metadata_keys)
+    emit(lines, f"CP37_SDK_TYPE_EXAMPLES={json.dumps(type_examples, sort_keys=True)}")
+
+    ref_states = collections.Counter()
+    ref_targets = collections.Counter()
+    ref_target_key_conflicts = collections.defaultdict(set)
+    for row in db.execute("""
+        SELECT target_address,target_name,target_class,validation_status,raw_target_status
+        FROM sdk_property_ref
+        WHERE relation_kind='REGISTRY_TYPE_REFERENCE'
+        ORDER BY target_address
+    """):
+        ref_states[(row["validation_status"], row["raw_target_status"])] += 1
+        ref_targets[(row["target_name"], row["target_class"])] += 1
+        ref_target_key_conflicts[row["target_address"]].add((row["target_name"], row["target_class"]))
+    counter_line(lines, "CP37_REGISTRY_TYPE_REFERENCE_STATUS", ref_states)
+    counter_line(lines, "CP37_REGISTRY_TARGET_NAME_CLASS_COUNTS", ref_targets)
+    conflicts = {
+        address: sorted(values, key=repr)
+        for address, values in ref_target_key_conflicts.items()
+        if len(values) > 1
+    }
+    emit(lines, f"CP37_REGISTRY_TARGET_CONFLICT_ADDRESS_COUNT={len(conflicts)}")
+    emit(lines, f"CP37_REGISTRY_TARGET_CONFLICT_SAMPLES={list(conflicts.items())[:MAX_EXAMPLES]!r}")
+
+
+def cp38_metadata_report(lines, db):
+    emit(lines, "--- CP38 SDK_NESTED_FFIELD SOURCE_METADATA_JSON ---")
+    class_rows = collections.Counter()
+    top_keys = collections.Counter()
+    key_types = collections.defaultdict(collections.Counter)
+    class_keysets = collections.defaultdict(collections.Counter)
+    extension_states = collections.Counter()
+    pointer_list_types = collections.Counter()
+    pointer_offsets = collections.Counter()
+    pointer_statuses = collections.Counter()
+    pointer_address_types = collections.Counter()
+    pointer_item_key_counts = collections.Counter()
+    pointer_item_value_types = collections.defaultdict(collections.Counter)
+    uobject_presence = collections.Counter()
+    uobject_keysets = collections.Counter()
+    uobject_key_types = collections.defaultdict(collections.Counter)
+    uobject_examples = collections.defaultdict(list)
+    metadata_examples = {}
+    malformed = 0
+    malformed_samples = []
+
+    for row in db.execute("""
+        SELECT address,field_name,field_class,owner_parent_field_ref,owner_tag,name_match,source_metadata_json
+        FROM sdk_nested_ffield ORDER BY address
+    """):
+        cls = row["field_class"] or "<NULL_CLASS>"
+        class_rows[cls] += 1
+        try:
+            meta = json_object(row["source_metadata_json"], f"CP38 {row['address']}")
+        except Exception as exc:
+            malformed += 1
+            if len(malformed_samples) < MAX_EXAMPLES:
+                malformed_samples.append((row["address"], str(exc)))
+            continue
+        keys = tuple(sorted(meta))
+        class_keysets[cls][keys] += 1
+        for key, value in meta.items():
+            top_keys[key] += 1
+            key_types[key][value_type(value)] += 1
+        if cls in RESIDUAL_CLASSES and cls not in metadata_examples:
+            metadata_examples[cls] = {
+                "address": row["address"],
+                "field_name_column": row["field_name"],
+                "field_class_column": row["field_class"],
+                "owner_parent_field_ref_column": row["owner_parent_field_ref"],
+                "owner_tag_column": row["owner_tag"],
+                "name_match_column": row["name_match"],
+                "metadata_keys": sorted(meta),
+                "metadata_key_types": json_types(meta),
+            }
+        extension_states[(cls, str(meta.get("extension_read_status")))] += 1
+        slots = meta.get("pointer_slots_raw")
+        pointer_list_types[(cls, value_type(slots))] += 1
+        if not isinstance(slots, list):
+            continue
+        for item in slots:
+            if not isinstance(item, dict):
+                pointer_item_key_counts[(cls, "<NON_OBJECT_ITEM>")] += 1
+                continue
+            offset = str(item.get("offset"))
+            pointer_offsets[(cls, offset)] += 1
+            pointer_statuses[(cls, offset, str(item.get("status")))] += 1
+            pointer_address_types[(cls, offset, value_type(item.get("address")))] += 1
+            for key, value in item.items():
+                pointer_item_key_counts[(cls, key)] += 1
+                pointer_item_value_types[(cls, key)][value_type(value)] += 1
+            target = item.get("uobject")
+            uobject_presence[(cls, offset, value_type(target))] += 1
+            if isinstance(target, dict):
+                keyset = tuple(sorted(target))
+                uobject_keysets[(cls, offset, keyset)] += 1
+                for key, value in target.items():
+                    uobject_key_types[(cls, offset, key)][value_type(value)] += 1
+                sample_key = (cls, offset, keyset)
+                if len(uobject_examples[sample_key]) < MAX_EXAMPLES:
+                    uobject_examples[sample_key].append({
+                        "field_address": row["address"],
+                        "raw_slot": item,
+                        "uobject": target,
+                    })
+
+    counter_line(lines, "CP38_FIELD_CLASS_ROW_COUNTS", class_rows)
+    counter_line(lines, "CP38_METADATA_TOP_LEVEL_KEY_COUNTS", top_keys)
+    for key, counter in sorted(key_types.items()):
+        counter_line(lines, f"CP38_METADATA_VALUE_TYPES key={key}", counter)
+    counter_line(lines, "CP38_FIELD_CLASS_KEYSET_COUNTS",
+                 collections.Counter({
+                     (cls, keys): count
+                     for cls, values in class_keysets.items()
+                     for keys, count in values.items()
+                 }))
+    counter_line(lines, "CP38_EXTENSION_READ_STATUS", extension_states)
+    counter_line(lines, "CP38_POINTER_SLOTS_LIST_TYPES", pointer_list_types)
+    counter_line(lines, "CP38_POINTER_SLOT_OFFSETS", pointer_offsets)
+    counter_line(lines, "CP38_POINTER_SLOT_STATUS", pointer_statuses)
+    counter_line(lines, "CP38_POINTER_SLOT_ADDRESS_TYPES", pointer_address_types)
+    counter_line(lines, "CP38_POINTER_SLOT_ITEM_KEYS", pointer_item_key_counts)
+    for key, counter in sorted(pointer_item_value_types.items()):
+        counter_line(lines, f"CP38_POINTER_SLOT_ITEM_VALUE_TYPES key={key}", counter)
+    counter_line(lines, "CP38_NESTED_UOBJECT_PRESENCE_TYPES", uobject_presence)
+    counter_line(lines, "CP38_NESTED_UOBJECT_KEYSETS",
+                 collections.Counter({
+                     (cls, offset, keyset): count
+                     for (cls, offset, keyset), count in uobject_keysets.items()
+                 }))
+    for (cls, offset, key), counter in sorted(uobject_key_types.items()):
+        counter_line(lines, f"CP38_NESTED_UOBJECT_VALUE_TYPES class={cls} slot={offset} key={key}", counter)
+    emit(lines, f"CP38_RESIDUAL_CLASS_METADATA_EXAMPLES={json.dumps(metadata_examples, sort_keys=True)}")
+    emit(lines, f"CP38_NESTED_UOBJECT_EXAMPLES={json.dumps({str(k):v for k,v in uobject_examples.items()}, sort_keys=True, default=str)}")
+    emit(lines, f"CP38_MALFORMED_METADATA_ROWS={malformed}")
+    emit(lines, f"CP38_MALFORMED_METADATA_SAMPLES={malformed_samples!r}")
+
+
+def cp38_relation_report(lines, db):
+    emit(lines, "--- CP38 NESTED RELATION INPUTS ---")
+    counts = collections.Counter()
+    examples = collections.defaultdict(list)
+    for row in db.execute("""
+        SELECT parent_field_ref,slot_offset,nested_field_ref,parent_field_name,parent_field_class,
+               nested_field_name,nested_field_class,name_rule_expected,name_rule_match,validation_status
+        FROM sdk_nested_ffield_relation
+        ORDER BY parent_field_class,slot_offset,parent_field_ref
+    """):
+        key = (
+            row["parent_field_class"],
+            row["slot_offset"],
+            row["name_rule_match"],
+            row["validation_status"],
+        )
+        counts[key] += 1
+        group = (row["parent_field_class"], row["slot_offset"])
+        if len(examples[group]) < MAX_EXAMPLES:
+            examples[group].append(dict(row))
+    counter_line(lines, "CP38_RELATION_CLASS_SLOT_STATUS_COUNTS", counts)
+    emit(lines, f"CP38_RELATION_EXAMPLES={json.dumps({str(k):v for k,v in examples.items()}, sort_keys=True)}")
+
+
+def inspect_cp37(lines, path):
+    resolved, db = open_readonly(path, "CP37")
+    try:
+        database_header(lines, resolved, db, "CP37")
+        schema_inventory(lines, db, "CP37")
+        manifest_report(lines, db, "sdk_manifest", "CP37")
+        actual = row_counts(lines, db, "CP37", EXPECTED_COUNTS["CP37"])
+        cp37_metadata_report(lines, db)
+        cp37_identity_reference_report(lines, db)
+        return {
+            "path": str(resolved),
+            "bytes": resolved.stat().st_size,
+            "sha256": hash_file(resolved),
+            "counts": actual,
+        }
+    finally:
+        db.close()
+
+
+def inspect_cp38(lines, path):
+    resolved, db = open_readonly(path, "CP38")
+    try:
+        database_header(lines, resolved, db, "CP38")
+        schema_inventory(lines, db, "CP38")
+        manifest_report(lines, db, "sdk_nested_manifest", "CP38")
+        actual = row_counts(lines, db, "CP38", EXPECTED_COUNTS["CP38"])
+        cp38_metadata_report(lines, db)
+        cp38_relation_report(lines, db)
+        return {
+            "path": str(resolved),
+            "bytes": resolved.stat().st_size,
+            "sha256": hash_file(resolved),
+            "counts": actual,
+        }
+    finally:
+        db.close()
+
+
+def run_self_tests():
+    valid = json_object('{"va":"0x10","name":"X","class_type":"Class"}', "fixture")
+    require(valid["va"] == "0x10" and valid["class_type"] == "Class",
+            "valid JSON object self-test failed")
+    duplicate_rejected = False
+    try:
+        json_object('{"va":"0x10","va":"0x20"}', "duplicate fixture")
+    except RuntimeError:
+        duplicate_rejected = True
+    require(duplicate_rejected, "duplicate JSON key self-test failed")
+    require(value_type(None) == "null" and value_type(True) == "bool"
+            and value_type({"x": 1}) == "object" and value_type([1]) == "list",
+            "JSON value type self-test failed")
+    with tempfile.TemporaryDirectory(prefix="cp70_sqlite_recon_test_") as tmp:
+        path = pathlib.Path(tmp) / "fixture.sqlite"
+        write = sqlite3.connect(path)
+        write.execute("CREATE TABLE sample(address TEXT, metadata_json TEXT)")
+        write.execute("INSERT INTO sample VALUES(?,?)", ("0x10", '{"va":"0x10"}'))
+        write.commit()
+        write.close()
+        db_path, read = open_readonly(path, "SELF_TEST")
+        try:
+            require(read.execute("SELECT COUNT(*) FROM sample").fetchone()[0] == 1,
+                    "read-only fixture query self-test failed")
+            write_blocked = False
+            try:
+                read.execute("CREATE TABLE forbidden(x)")
+            except sqlite3.OperationalError:
+                write_blocked = True
+            require(write_blocked, "query_only write rejection self-test failed")
+            require(read.execute("PRAGMA quick_check").fetchone()[0] == "ok",
+                    "fixture quick_check self-test failed")
+        finally:
+            read.close()
+        require(db_path.stat().st_size == path.stat().st_size,
+                "fixture size changed after read-only self-test")
+    print("CP70_SQLITE_RECON_SELF_TESTS=PASS")
+    print("CP70_SQLITE_RECON_SELF_TEST_CASES=4")
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description="Read-only CP37/CP38 SQLite schema and real metadata reconnaissance"
+    )
+    parser.add_argument("--cp37", default=str(CP37_DEFAULT))
+    parser.add_argument("--cp38", default=str(CP38_DEFAULT))
+    parser.add_argument("--report", required=True)
+    parser.add_argument("--self-test", action="store_true")
+    args = parser.parse_args()
+    if args.self_test:
+        run_self_tests()
+        return 0
+    lines = [
+        "SILVER PALACE CP70 INPUT CONTRACT RECONNAISSANCE",
+        "MODE=CP37_CP38_SQLITE_READ_ONLY",
+        "PURPOSE=DISCOVER_ACTUAL_SCHEMA_AND_JSON_CONTRACT_BEFORE_MAIN_ANALYZER",
+        "NO_DATABASE_WRITES=YES",
+        "NO_CORE_READS=YES",
+        "NO_IDA_ACCESS=YES",
+        "NO_LIVE_PROCESS_ACCESS=YES",
+        "NO_GAME_MEMORY_WRITES=YES",
+        "RESIDUAL_CLASSES=" + json.dumps(RESIDUAL_CLASSES, sort_keys=True),
+        "",
+    ]
+    cp37 = inspect_cp37(lines, args.cp37)
+    emit(lines, "")
+    cp38 = inspect_cp38(lines, args.cp38)
+    emit(lines, "")
+    emit(lines, "--- INPUT CONTRACT SUMMARY ---")
+    emit(lines, f"CP37_IDENTITY={json.dumps(cp37, sort_keys=True)}")
+    emit(lines, f"CP38_IDENTITY={json.dumps(cp38, sort_keys=True)}")
+    for label, item, expected in (
+        ("CP37", cp37, EXPECTED_COUNTS["CP37"]),
+        ("CP38", cp38, EXPECTED_COUNTS["CP38"]),
+    ):
+        for table, count in expected.items():
+            actual = item["counts"].get(table)
+            emit(lines, f"{label}_EXPECTED_COUNT {table} actual={actual} expected={count} match={actual == count}")
+    emit(lines, "SCOUT_STATUS=COMPLETE")
+    emit(lines, "NEXT_STEP=REVIEW_THIS_REPORT_AND_FIX_THE_CP70_INPUT_CONTRACT_BEFORE_WRITING_OR_RUNNING_THE_MAIN_ANALYZER")
+    report = pathlib.Path(args.report).expanduser()
+    require(not report.exists(), f"Refusing to overwrite existing report: {report}")
+    report.parent.mkdir(parents=True, exist_ok=True)
+    data = "\n".join(lines) + "\n"
+    report.write_text(data, encoding="utf-8")
+    print(data, end="")
+    print(f"CP70_SQLITE_RECON_REPORT={report}")
+    print(f"CP70_SQLITE_RECON_REPORT_BYTES={report.stat().st_size}")
+    print(f"CP70_SQLITE_RECON_REPORT_SHA256={hash_file(report)}")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        print(f"CP70_SQLITE_RECON_ERROR={type(exc).__name__}: {exc}", file=sys.stderr)
+        raise
