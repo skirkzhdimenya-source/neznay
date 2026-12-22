@@ -6786,3 +6786,28 @@ The corrected immutable CP60 runner was executed successfully on the user's Mac.
 - Runner finalization verified root exactly `archive/` + `j.txt`, unchanged `j.txt` blob `14e89f27bdb478bc3e0357b42366823d5b2cc785`, complete recursive tree (`truncated=false`), and successful report/log/receipt GitHub readback.
 
 Status remains `FPropertyLayoutValidated=NO`; roadmap item 2 is OPEN. CP60 is a complete diagnostic with contract anomalies, not a property-layout validation. Do not start UFunction/item 3 or IDA association yet. Next bounded investigation: explain the two distinct raw-flag populations using existing saved evidence only; no new core capture, live process, IDA or game writes.
+
+
+### CP60 source-origin review — 2026-12-22
+
+Source review completed using the pinned upstream snapshot `57158df66100894d30bfab1ef1050c8ca62b4707`. This was a code/documentation review only: no SQLite/core reads, no database changes, no live process, no IDA, and no game writes.
+
+**119 missing-both rows: mechanism confirmed.**
+- KismetCompiler.cpp blob: `dbb43540a49a59d27aa525cdd1ef66026c8a8451`.
+- `CreateLocalVariablesForFunction()` creates `Context.Locals` and `Context.EventGraphLocals` with `CPF_None` while passing `bPropertiesAreParameters=true` into `CreatePropertiesFromList()` (source lines 1659–1673).
+- The ArrayProperty branch in `CreatePropertiesFromList()` adds `CPF_ReferenceParm`; it adds `CPF_OutParm` only if incoming `PropertyFlags` contains `CPF_Parm` (around lines 1493–1518).
+- This yields ReferenceParm-only local array properties, exactly matching all 119 CP60 rows. They are all ArrayProperty; names include 52 `K2Node_MakeArray_Array`, 63 `CallFunc_*`, and 4 `Temp_object_Variable`; they span 62 owner Functions.
+- Interpretation: this is a compiler-generated local-array property pattern, not evidence that the SQLite flags are corrupt. Keep raw flags unchanged; revise the audit classification so these local fields are not mistaken for ordinary CPF_Parm parameter defects.
+
+**22 Parm+ConstParm+ReferenceParm rows without OutParm: UHT Net/RPC path matches, but owner proof remains pending.**
+- UhtFunctionParser.cs blob: `f6d2e9f16199c744085cf7fe417850d42bd083c3`. It chooses `ReplicatedParameter` for functions with `EFunctionFlags.Net` and later adds `CPF_Parm` (around lines 628–640).
+- UhtPropertyParser.cs blob: `fa93216c695b2bda9a27b3b149570976dc3e57e8`. When parsing '&', the RegularParameter path adds OutParm; the ReplicatedParameter path adds ReferenceParm without OutParm. Const is independently recorded as ConstParm.
+- This is an exact implementation path for the 22 observed flag combinations. Their owner names are Server*/Client*/NetMulticast_* and therefore strongly resemble RPC functions.
+- But CP60 did not inspect UFunction FunctionFlags. Existing CP39 left `FunctionFlagsValidated=NO`; the owner names are not proof of `FUNC_Net`. Do not promote the 22 to row-level confirmed RPC cases yet.
+- Their extra bit `0x0010000000000000` is `CPF_NativeAccessSpecifierPublic`, a property flag, not `FUNC_Net`.
+
+**Contract interpretation.** Keep all 141 raw mismatches visible. They are two distinct implementation patterns: 119 source-explained local arrays and 22 source-matched but not yet owner-verified UHT Net/RPC const-reference parameters. Do not clear, rename, or suppress CPF_ReferenceParm. Do not start UFunction/item 3 or IDA association as part of this source review.
+
+Detailed source notes and paths are in `archive/reports/probes/SilverPalace_FProperty_ReferenceParm_Origin_Source_Analysis_20261222.txt` and in the updated CP60 guide.
+
+Stage 2 remains OPEN; `FPropertyLayoutValidated=NO`. Next later decision: retain the 22-owner FUNC_Net proof as explicitly unverified until item sequencing permits that metadata validation.
