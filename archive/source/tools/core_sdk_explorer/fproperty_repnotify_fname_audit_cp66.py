@@ -33,6 +33,8 @@ UPSTREAM_BLOBS = {
 }
 REP_NOTIFY_MASK = 1 << 32
 CPF_NET_MASK = 1 << 5
+FFIELD_OWNER_OFFSET = 0x10
+FFIELD_NAME_OFFSET = 0x20
 NAMEPOOL_CURRENT_BLOCK = 174
 NAMEPOOL_CURRENT_CURSOR = 0x9348
 RUN_TAG = "UNSET"
@@ -243,7 +245,7 @@ def verify_upstream_sources(directory):
 def validate_field_header(meta, field_class, address, nested=False):
     raw = bytes_from_hex(meta.get("raw_field_header_hex"),
                          f"FField raw header {address}", 0x30)
-    actual = fname_pair(raw, 0x10, f"FField {address}")
+    actual = fname_pair(raw, FFIELD_NAME_OFFSET, f"FField {address}")
     if nested:
         saved = metadata_pair(meta, "field_name_id", "field_name_number", f"nested {address}")
     else:
@@ -633,6 +635,7 @@ def audit_database(db37, db38, upstream_info):
         f"NESTED_FFIELDS={nested_count}",
         f"TOTAL_FFIELDS={total_rows}",
         f"Ffield_NAME_HEADER_PAIR_MATCHES={header_name_validated}/{total_rows}",
+        "FFIELD_NAME_OFFSET=+0x20; FFIELD_OWNER_OFFSET=+0x10 (not an FName)",
         f"CP38_VALIDATED_RELATION_ROWS={len(relations)}",
         f"NESTED_ROOT_OWNER_RESOLUTION={dict(nested_owner_resolution)!r}",
         "",
@@ -682,7 +685,7 @@ def audit_database(db37, db38, upstream_info):
         f"PLUS_0X68_ZERO_NONZERO_BY_FIELDCLASS={dict(sorted(((fc, state), n) for (fc, state), n in pointer_nonzero_histogram.items()))!r}",
         "",
         "INTERPRETATION",
-        "CP66 validates that saved FField-name ID/second-word pairs match their raw headers across the complete canonical+nested population.",
+        "CP66 validates saved FField-name ID/second-word pairs against the raw FField header at +0x20; +0x10 is the Owner pointer, not FName.",
         "The +0x68 value is treated as an opaque 64-bit FName candidate; only its low uint32 is tested against saved FNameEntryId-based UFunction identities.",
         "UFunction matches are classified using exact Name pair plus direct owner / super-struct ancestry. No FunctionFlags, ParmsSize or UFunction physical layout is inspected.",
         "REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED",
@@ -793,9 +796,12 @@ def self_test():
             "saved FName pair parsing")
     tests += 1
     raw_header = bytearray(0x30)
-    raw_header[0x10:0x18] = bytes.fromhex("78563412EFCDAB90")
-    require(fname_pair(bytes(raw_header),0x10,"self") == (0x12345678,0x90ABCDEF),
-            "FField header FName extraction")
+    raw_header[FFIELD_OWNER_OFFSET:FFIELD_OWNER_OFFSET + 8] = bytes.fromhex("1122334455667788")
+    raw_header[FFIELD_NAME_OFFSET:FFIELD_NAME_OFFSET + 8] = bytes.fromhex("78563412EFCDAB90")
+    require(fname_pair(bytes(raw_header),FFIELD_NAME_OFFSET,"self") == (0x12345678,0x90ABCDEF),
+            "FField header FName extraction at +0x20")
+    require(fname_pair(bytes(raw_header),FFIELD_OWNER_OFFSET,"self") == (0x44332211,0x88776655),
+            "FField +0x10 is Owner pointer, not FName")
     tests += 1
     raw_ext = bytearray(0x60)
     raw_ext[0x38:0x40] = bytes.fromhex("78563412EFCDAB90")
