@@ -1129,13 +1129,28 @@ def run_self_tests():
                 "CP37 fixture integration counts mismatch")
         require(counts38 == {"sdk_nested_ffield": 1, "sdk_nested_ffield_relation": 1},
                 "CP38 fixture integration counts mismatch")
+        require("CP38_NESTED_UOBJECT_RAW_VA_CONTRACT" in report,
+                "nested UObject raw-va contract report missing")
+        require("RAW_VA_MATCH_COMPLETE_IDENTITY" in report,
+                "valid nested UObject raw-va match not recognized")
+        require("RAW_VA_MISMATCH" in report,
+                "nested UObject raw-va mismatch was not recognized")
+        require("CP38_EXPECTED_RELATION class=ArrayProperty slot=+0x78 actual=1 expected=7033 match=False" in report,
+                "CP38 expected relation count comparison is not functioning")
+        require("CP38_RELATION_CHILD_SET_MATCH=True" in report,
+                "nested relation child-set cross-check did not match fixture")
+        require("CP38_RESIDUAL_SLOT_PRESENCE" in report,
+                "CP38 residual slot presence report missing")
         for marker in (
             "CP37_COLUMN_VS_METADATA_MISMATCHES",
             "CP37_RAW_HEADER_DESCRIPTOR_CONSISTENCY",
             "CP37_CANDIDATE_POINTER_EXAMPLES",
+            "CP37_CANONICAL_OPAQUE",
+            "CP37_SDK_TYPE_VS_REGISTRY_REFERENCE_IDENTITY",
             "CP38_COLUMN_VS_METADATA_MISMATCHES",
             "CP38_RAW_HEADER_DESCRIPTOR_CONSISTENCY",
             "CP38_RESIDUAL_POINTER_SLOT_EXAMPLES",
+            "CP38_POINTER_DUPLICATE_OFFSETS",
             "CP38_NESTED_UOBJECT_EXAMPLES",
             "CP38_RELATION_EXAMPLES",
         ):
