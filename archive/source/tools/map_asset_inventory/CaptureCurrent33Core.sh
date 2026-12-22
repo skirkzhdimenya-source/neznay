@@ -2,6 +2,12 @@
 set -euo pipefail
 
 CORE="$HOME/sp.multikey.core"
+if [ -e "$CORE" ] || [ -L "$CORE" ]; then
+    echo "ERROR: Refusing to overwrite an existing core: $CORE"
+    echo "The existing core is preserved. Move it yourself only if you explicitly intend to capture a replacement."
+    exit 1
+fi
+
 VERSION_DIR="$HOME/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.33-001"
 LOG="/tmp/SilverPalace_Current33_CoreCapture.log"
 META="/tmp/SilverPalace_Current33_CoreCapture.txt"
@@ -43,17 +49,11 @@ if [ ! -x "$LLDB" ]; then
     exit 1
 fi
 
-OLD_ALLOCATED_KB=0
-if [ -f "$CORE" ]; then
-    OLD_ALLOCATED_KB="$(du -k "$CORE" | awk '{print $1}')"
-fi
-
 AVAILABLE_KB="$(df -Pk "$HOME" | awk 'NR==2 { print $4 }')"
-PROJECTED_FREE_KB=$((AVAILABLE_KB + OLD_ALLOCATED_KB))
 
-if [ "$PROJECTED_FREE_KB" -lt 12500000 ]; then
-    echo "ERROR: Not enough projected free space after deleting the old core."
-    echo "Projected available KB: $PROJECTED_FREE_KB"
+if [ "$AVAILABLE_KB" -lt 12500000 ]; then
+    echo "ERROR: Not enough available free space to create a new core."
+    echo "Available KB: $AVAILABLE_KB"
     echo "Required KB: 12500000"
     exit 1
 fi
@@ -68,12 +68,16 @@ echo "Open files from current content:"
 printf '%s\n' "$OPEN_FILES"
 echo "LLDB: $LLDB"
 "$LLDB" --version
-echo "Old core allocated KB: $OLD_ALLOCATED_KB"
-echo "Projected free KB after removing old core: $PROJECTED_FREE_KB"
+echo "Existing core target: absent"
+echo "Available free KB: $AVAILABLE_KB"
 echo
-echo "The old ~/sp.multikey.core will now be deleted and recreated from the live .33 process."
+echo "A new core will be created only because the target path is absent."
 
-rm -f "$CORE"
+if [ -e "$CORE" ] || [ -L "$CORE" ]; then
+    echo "ERROR: Core target appeared during preflight; refusing to overwrite: $CORE"
+    exit 1
+fi
+
 rm -f "$MANIFEST" "$PROBE_REPORT" "$META" "$LOG"
 
 set +e
