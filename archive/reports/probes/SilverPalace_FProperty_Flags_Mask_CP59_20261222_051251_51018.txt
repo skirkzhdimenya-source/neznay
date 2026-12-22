@@ -1,0 +1,11 @@
+SILVER PALACE FPROPERTY FLAGS MASK — CP59
+CP59_TAG=20261222_051251_51018
+CP59_STATUS=PRECHECK_FAILED
+ERROR=RuntimeError: CP59 self-test failed
+FPropertyLayoutValidated=NO
+CoreReads=0
+NewCoreCapture=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
