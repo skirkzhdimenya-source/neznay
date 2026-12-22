@@ -7317,3 +7317,71 @@ Run tag: `20261222_074020_4858`. User-supplied terminal output is preserved sepa
 ### Next Stage-2 direction
 
 CP65 closes the BoolProperty payload semantic subtask. Continue the CP53 residual subclass-payload inventory with the next finite, saved-data-backed class; preserve the UFunction/item-3 gate. No broad core scan, live process, IDA or memory writes. The common +0x34/+0x40 windows remain unnamed; do not infer further member names from adjacency or upstream source order.
+
+
+## CP66 prepared — common FProperty +0x68 RepNotify FName reconciliation (2026-12-22)
+
+### Rationale and relationship to completed work
+
+CP65 closes the BoolProperty payload check, while the CP53 residual inventory still contains opaque common qwords without typed relationships. The next candidate is the FProperty common slot at field-relative +0x68. The pinned UnrealType.h declares `FName RepNotifyFunc` after the four FProperty link members (+0x48, +0x50, +0x58, +0x60 already covered by the link audits). This is a strong source-layout hypothesis, not a promotion based on member order.
+
+Independent pinned source behavior provides a useful discriminator:
+- UHT writes RepNotifyName to RepNotifyFuncUTF8.
+- Property.cpp serializes and copies RepNotifyFunc.
+- DataReplication.cpp checks CPF_RepNotify before resolving Property->RepNotifyFunc.
+- RepLayout.cpp resolves the same FName to a UFunction.
+
+CP66 therefore performs a whole-population identity audit, not a one-off offset scan. It reuses the saved canonical/nested FField metadata and exported UFunction name/Outer relationships.
+
+### Exact audit scope
+
+- CP37 read-only SQLite: 132,274 canonical sdk_field rows, 40,639 sdk_type rows, 234,149 sdk_property_ref rows.
+- CP38 read-only SQLite: 10,784 sdk_nested_ffield rows and 10,784 validated nested relation rows.
+- Total audited FFields: 143,058.
+- No core reads, new capture, live process, IDA, game-memory writes, or SQLite writes.
+- SQLite connections use URI mode=ro and PRAGMA query_only=ON; database integrity and exact pinned hashes/schema/counts are checked.
+
+### Full-population checks
+
+1. Compare every saved canonical/nested FField name pair to the raw FField header at +0x10 (CP37 name_entry_id/name_number_raw; CP38 field_name_id/field_name_number).
+2. Read +0x68 from the retained raw +0x30..+0x8F extension bytes. For canonical records, compare with candidate_pointer_values[+0x68] whenever that candidate is present. Never dereference the qword as a pointer.
+3. Independently decode +0x38 from raw extension bytes and reconcile it to the saved CPF mask column for canonical rows; classify the CPF_RepNotify bit (bit 32) versus +0x68 zero/nonzero values. CPF_Net (bit 5) is counted separately and is not assumed to be a required companion.
+4. Split +0x68 into two raw little-endian uint32 words. Compare the exact pair with the raw UObject FName at +0x18 for every exported UFUNCTION. Keep the second word uninterpreted.
+5. For each nonzero target pair, classify exact UFunction-name matches by direct owner, inherited SuperStruct owner, same global function name under another owner, ambiguous, or unresolved. For nested fields, resolve the CP38 Owner-parent chain to its canonical CP37 owner and validate it against the CP38 relation table.
+6. Apply the previously supported captured-snapshot FNameEntryId candidate formula only as a bounded range observation: high16 block, low16 multiplied by two for byte offset, against known initialized block indices and the active-block cursor. This does not claim full FNamePool layout or decoding.
+
+### Pinned external source identities
+
+All files are pinned at UnrealEngine/UnrealEngine commit `57158df66100894d30bfab1ef1050c8ca62b4707` and are blob-checked by the runner:
+- UnrealType.h: `6390b9fba64668ba1123cc6667759b5e9a5ed885`
+- NameTypes.h: `5d87c755ad6e036c37207175c564bc8f5bacd6c9`
+- ObjectMacros.h: `4356a27f915d034143c55e2be691a0823c7ffdb5`
+- UhtProperty.cs: `222bac7ca0fb06b849a3ffe5d0ff1fcd32e80f84`
+- Property.cpp: `309d43fd659a98057f424c7045c8e6ed9879a910`
+- DataReplication.cpp: `346305269f69fd67463965796120ced62feaa0c7`
+- RepLayout.cpp: `04340381f6c4a13c3739e8ac4ecf9d6aa750916f`
+
+### Immutable CP66 artifacts
+
+Source: `archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66.py`
+- Commit: `b7e207aa3023fd7709018729deb447b3a961905b`
+- Blob: `6d0a813faf6ae93255f2d19283fa31c3698ebd30`
+- 15 synthetic self-tests; audit verifies CP37/CP38 read-only identities and records all row-level anomalies.
+
+Runner: `archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66_runner.py`
+- Commit: `71b0c613a32d5a2d522e8cf0d0cbd45ed7e551d7`
+- Blob: `7a114cfa7056e4eae0e93aae475ef89ec67141fd`
+- Pins source commit/blob and all seven upstream source blobs; requires py_compile and all 15 self-tests before opening the databases.
+- Automatically archives full report, terminal log and finalization receipt under archive/reports/probes/ with blob/byte readback; checks root, j.txt and non-truncated full tree.
+
+Guide: `archive/docs/SILVER_PALACE_SDK_FPROPERTY_REPNOTIFY_FNAME_CP66.md`, blob `4d1890c24bb6522ed115af0c2be8c52dd5b88973`.
+
+Exact macOS command:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/71b0c613a32d5a2d522e8cf0d0cbd45ed7e551d7/archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66_runner.py -o /tmp/sp_cp66_runner.py && python3 /tmp/sp_cp66_runner.py
+```
+
+### Current gate
+
+**CP66 = PREPARED_NOT_RUN.** The current assistant environment did not execute the user's local CP37/CP38 databases. The runner must report py_compile PASS, all 15 self-tests PASS, exact input/source blob checks, and then the full audit before any semantic conclusion. Keep `REPNOTIFYFUNC_OFFSET_STATUS=SUPPORTED_NOT_PROMOTED`, second FName word `RAW_UNINTERPRETED`, full FNamePool `NOT_VALIDATED`, `FPropertyLayoutValidated=NO`, and roadmap item 2 OPEN. Do not start UFunction/item 3, ParmsSize/FunctionFlags validation or IDA association in CP66.
