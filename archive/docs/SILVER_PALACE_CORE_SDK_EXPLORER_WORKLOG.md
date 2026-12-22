@@ -8072,3 +8072,24 @@ Interpretation and next bounded task:
 - CP69 remains PREPARATION ONLY: no probe has yet been built or executed. Follow the contract-first protocol and all gates in `PROBE_PREDELIVERY_VALIDATION.md` before any user command. The probe must stay read-only: CP37/CP38 SQLite + existing IDA database only; no core, live process, game writes or IDB modifications.
 
 Roadmap remains `FPropertyLayoutValidated=NO`, Stage 2 OPEN, Stage 3/UFunction BLOCKED. Do not start Stage 3 or IDA association until Stage 2 is closed.
+
+
+## CP69 SQLite vtable inventory scout prepared — 2026-12-22
+
+The CP70 real-data identity pass made the allocation-boundary question actionable: the 924 canonical residual qwords remain unresolved across 18 class/slot groups. CP69 therefore proceeds through the existing FField vtable, but first needs an exact inventory of the real vtable addresses retained in CP37/CP38.
+
+Committed source:
+- `archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_sqlite_vtable_recon.py`
+- commit `9c2aa4d802cf6b128687f63f19f8bb7666ce67e5`
+- blob `47a764210ed9f509c0543094c33dc3a77d3dcf8d`
+
+Committed runner:
+- `archive/source/tools/core_sdk_explorer/ffield_getfieldsize_cp69_sqlite_vtable_recon_runner.py`
+- latest commit `a7d00801df1dd7782782b82ee4a659d7cba5cfe2`
+- blob `862f85dddb367aa756f625276065a5d5d2ee3b23`
+
+The scout is CP37/CP38 SQLite read-only only. It checks pinned file sizes/SHA-256, producer table/metadata shapes, raw 0x30-byte headers, vtable +0x00, FFieldClass descriptor +0x08, and gathers every distinct (field_class, vtable, descriptor) triple with populations and representative raw-header evidence. It does not open the core, touch the live game, access IDA or write either SQLite database. The runner pins the source, runs compilation/helper self-tests, executes the scout and archives report/terminal/receipt with readback and repository invariants.
+
+Validation is intentionally NOT marked complete: local working copies passed py_compile/helper tests and a local runner mirror passed 13 fake-GitHub archive cases, but their Git blob hashes did not match the committed source/runner hashes. Thus these are not exact-commit pre-delivery passes. The committed runner has not been executed on the user's Mac, no actual vtable inventory report exists, and the IDA API shim/target slot/body have not been validated. No invocation command is authorized yet.
+
+Keep IDA database unchanged. Stage 2 stays OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction remains BLOCKED.
