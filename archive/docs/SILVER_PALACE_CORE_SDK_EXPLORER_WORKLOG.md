@@ -7230,3 +7230,47 @@ Run tag: `20261222_072728_99908`. User supplied the full terminal output; normal
 ### Next bounded Stage-2 work
 
 CP64 closes the owner-bounds classification subtask, not the overall FProperty layout. Do not use the newly classified UFUNCTION population to jump ahead into ParmsSize validation. Continue Stage 2 with the remaining unclosed property-subclass payload semantics from the CP53 residual inventory, keeping `+0x30` as ElementSize-like and +0x34/+0x40 unnamed. Choose the next finite payload gate from saved CP37/CP38 evidence only; no core, live process, IDA or game writes.
+
+## CP65 prepared — BoolProperty payload semantic reconciliation (2026-12-22)
+
+### Rationale
+
+CP49 observed four-byte BoolProperty descriptor patterns in the candidate +0x70 payload but intentionally left the generic member names as hypotheses. Pinned UnrealType.h at commit 57158df66100894d30bfab1ef1050c8ca62b4707 explicitly documents FBoolProperty members FieldSize, ByteOffset, ByteMask and FieldMask and their read/write behavior. CP65 tests those semantics against all saved canonical and nested BoolProperty rows.
+
+### CP65 source and runner
+
+- Source: archive/source/tools/core_sdk_explorer/boolproperty_payload_semantic_reconciliation_cp65.py
+- Source commit/blob: b38330d75a605f6599d385a14ea21db27b5c0279 / 8add20abc1c7e54ceb678af7d78dc9ba4b00d2c0.
+- Runner: archive/source/tools/core_sdk_explorer/boolproperty_payload_semantic_reconciliation_cp65_runner.py
+- Runner commit/blob: 7bce3f2624e893ffa54d78a931a8decd93131920 / 7414e4311e179f62551e3f8c958d352b0b4c6091.
+- CP65 self-test suite: 21 cases. Runner pins source and UnrealType.h blob 6390b9fba64668ba1123cc6667759b5e9a5ed885, requires py_compile and all 21 cases before the dataset audit, and auto-archives report, terminal log and finalization receipt with Git blob/byte readback and root/j/tree checks.
+- Assistant environment did not run CP65 py_compile/self-tests against the user's datasets; no pass is claimed before the user's immutable runner executes.
+
+### Exact CP65 checks
+
+- Verify CP37/CP38 hashes, sizes, schema, provenance, table counts and SQLite integrity using read-only/query-only mode.
+- Canonical: query all 20,576 BoolProperty rows. Decode the first four little-endian bytes of saved candidate_pointer_values[+0x70] as FieldSize/ByteOffset/ByteMask/FieldMask; compare FieldSize against sdk_field.element_size_candidate.
+- Nested: query all 96 BoolProperty rows. Decode descriptor bytes at parent-relative +0x70 from raw_extension_0x30_to_0x8F_hex and compare FieldSize against the +0x30 dword in that extension.
+- Validate FieldSize 1..8, ByteOffset 0..7, one-hot ByteMask, and either native-bool FieldMask=0xFF with ByteMask=1 or bitfield FieldMask=ByteMask. Reconcile all descriptor distributions against CP49's exact baseline.
+- Recompute the 18,230 canonical owner+Offset_Internal groups and 653 multi-field groups. Require zero ByteMask overlap, but separately report effective FieldMask overlap because native-bool FieldMask=0xFF is deliberately distinct from its ByteMask=1 write bit.
+- Report native bool vs bitfield counts, FieldSize/ElementSize matches, ByteOffset distributions, descriptor histograms, samples, and any effective mask overlaps. Never reinterpret raw +0x70 as a pointer.
+
+### Pinned source and data
+
+UnrealType.h commit: 57158df66100894d30bfab1ef1050c8ca62b4707; Git blob: 6390b9fba64668ba1123cc6667759b5e9a5ed885. Relevant source lines: FieldSize 2613; ByteOffset 2615; ByteMask 2617; FieldMask 2619; GetPropertyValue 2698–2703; SetPropertyValue 2720–2725; IsNativeBool 2744–2747.
+
+CP49 baseline report: archive/reports/probes/SilverPalace_FField_Bool_Mask_Struct_Extent_CP49_20261221_150744_79229.txt; 43,840 bytes; blob b00693a4be9a24108840cd35285c2d5d5df3313e. Canonical 20,576 rows: native bool descriptor (1,0,1,255)=17,068; bitfield descriptors total=3,508. Nested 96/96 rows=(1,0,1,255). CP49 groups=18,230; multi-field groups=653; prior ByteMask overlap=0. CP65 recomputes all values independently from CP37/CP38.
+
+Inputs: CP37 998,715,392 bytes, SHA-256 20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0; CP38 53,800,960 bytes, SHA-256 17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd.
+
+Scope strictly READ_ONLY_CP37_CP38_SQLITE_ONLY; no core, live process, IDA, game-memory or database writes. `FPropertyLayoutValidated=NO`; item 2 stays OPEN; UFunction/item 3 and IDA association stay blocked.
+
+Guide: [SILVER_PALACE_SDK_FPROPERTY_BOOLPROPERTY_CP65.md](SILVER_PALACE_SDK_FPROPERTY_BOOLPROPERTY_CP65.md).
+
+### Exact runner command
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/7bce3f2624e893ffa54d78a931a8decd93131920/archive/source/tools/core_sdk_explorer/boolproperty_payload_semantic_reconciliation_cp65_runner.py -o /tmp/sp_cp65_runner.py && python3 /tmp/sp_cp65_runner.py
+```
+
+**PREPARED_NOT_RUN.** Await the user-run transcript; no semantic promotion or Stage-2 closure is implied.
