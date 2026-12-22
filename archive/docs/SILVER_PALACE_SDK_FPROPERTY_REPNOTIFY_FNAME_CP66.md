@@ -1,6 +1,6 @@
 # Silver Palace FProperty +0x68 RepNotify FName audit — CP66
 
-Status: **PREPARED_NOT_RUN**. CP66 is a full-population, offline-only audit of the common FProperty +0x68 candidate against the pinned Unreal source contract, saved canonical/nested FField metadata, CPF_RepNotify, and the already-exported UFunction name/Outer identities. No result is claimed until the user-run immutable runner completes.
+Status: **RETRY_PREPARED_NOT_RUN**. The first runner execution passed its downloads, source blob checks, py_compile and original self-tests, then stopped before row auditing because CP66 queried a nonexistent CP37 sdk_type column. The schema query is corrected and all four input-table schemas are now checked before the full-population audit. No payload result is claimed. of the common FProperty +0x68 candidate against the pinned Unreal source contract, saved canonical/nested FField metadata, CPF_RepNotify, and the already-exported UFunction name/Outer identities. No result is claimed until the user-run immutable runner completes.
 
 ## Why this field is the next target
 
@@ -67,14 +67,14 @@ Both databases are opened with SQLite URI `mode=ro`, `PRAGMA query_only=ON`, and
 
 Source: `archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66.py`
 
-- Commit: `b7e207aa3023fd7709018729deb447b3a961905b`
-- Git blob: `6d0a813faf6ae93255f2d19283fa31c3698ebd30`
-- The source includes the complete CP37/CP38 read-only audit and 15 synthetic self-tests.
+- Commit: `2ef7c0ba1ea84d9213602357e98f24eab3432412`
+- Git blob: `7355e9282dd9c8712bee5acf0ace48938eab3a77`
+- The source includes the complete CP37/CP38 read-only audit and 20 synthetic self-tests (3 negative cases), including expected-column checks for all four SQLite tables.
 
 Runner: `archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66_runner.py`
 
-- Commit: `71b0c613a32d5a2d522e8cf0d0cbd45ed7e551d7`
-- Git blob: `7a114cfa7056e4eae0e93aae475ef89ec67141fd`
+- Commit: `c3eb8b7f039a8e0df87f429115cc8aa79a0c49fc`
+- Git blob: `2ca9d7ff336a42dd65c51da514f1913949b6729c`
 - Pins the source commit/blob and all seven upstream source blobs. It requires `py_compile` and all 15 self-tests to pass before opening CP37/CP38.
 - Automatically archives the full report, complete terminal log and finalization receipt under `archive/reports/probes/`; verifies Git blob and byte-identical readback; checks root layout, unchanged `j.txt`, and non-truncated recursive tree.
 - The assistant environment has not executed the user's local CP37/CP38 audit. Do not treat preparation as a PASS.
@@ -82,7 +82,7 @@ Runner: `archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_
 ## Exact macOS Terminal command
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/71b0c613a32d5a2d522e8cf0d0cbd45ed7e551d7/archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66_runner.py -o /tmp/sp_cp66_runner.py && python3 /tmp/sp_cp66_runner.py
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/c3eb8b7f039a8e0df87f429115cc8aa79a0c49fc/archive/source/tools/core_sdk_explorer/fproperty_repnotify_fname_audit_cp66_runner.py -o /tmp/sp_cp66_runner.py && python3 /tmp/sp_cp66_runner.py
 ```
 
-**PREPARED_NOT_RUN.** After the user's run, review the entire report, not only the summary counters. Preserve the user-pasted terminal result as a normalized Chat Receipt, update this guide/worklog and Issue #1, and keep the Stage-2 gate unchanged until evidence has been assessed.
+**RETRY_PREPARED_NOT_RUN.** The first user run tag `20261222_080705_14224` passed all seven upstream blob checks, CP66 source blob verification, `py_compile`, and the then-current 15 self-tests. The audit then failed immediately at its first `sdk_type` SELECT with `sqlite3.OperationalError: no such column: canonical_type_ref`. This was a CP66 SQL defect: the actual CP37 schema has `super_struct_ref` and no `canonical_type_ref`. No FField rows were processed and no conclusion about +0x68 was produced. The user's complete terminal transcript was preserved as `archive/reports/probes/SilverPalace_FProperty_RepNotify_FName_CP66_Chat_Receipt_20261222_080705_14224.txt`. The runner also archived its short diagnostic report, complete terminal log, and finalization receipt; their blobs are `d27fb6d77cc0711966a78a5bbb25450f9d9395ed`, `2a7ef5935c2f576aa3626e00c4b7ea85ed68e5e1`, and `0c28263f0b5d0451910114cfd27e622e9794426a` respectively. The corrected source removes the nonexistent column, uses the verified CP37 schema, checks all four SQLite table schemas before audit, and expands self-tests from 15 to 20 (3 negative cases). The runner is repinned to the corrected source and requires all 20 tests. Re-run using the new immutable runner command above. After that run, review the entire report, not only the summary counters. Preserve the user-pasted terminal result as a normalized Chat Receipt, update this guide/worklog and Issue #1, and keep the Stage-2 gate unchanged until evidence has been assessed.
