@@ -6600,3 +6600,43 @@ Continue stage 2 directly; no separate exact-engine-version task. Use the user's
     curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/a725b18043131fa4e60bf634e41d862c7cd5db42/archive/source/tools/core_sdk_explorer/fproperty_flags_mask_reconciliation_cp59_runner.py -o /tmp/sp_cp59_runner.py && python3 /tmp/sp_cp59_runner.py
 
 Status: PREPARED_NOT_RUN. No claim is made that the user's Mac has compiled the source, passed self-tests or audited CP37/CP38. FPropertyLayoutValidated=NO; stage 2 remains OPEN; UFunction/item 3 and IDA association remain blocked. Next action is the CP59 command above, then preserve the complete terminal output and update this worklog plus Issue #1.
+
+
+## CP59 preflight failure and corrected retry preparation (2026-12-22)
+
+### First user invocation — FAILED BEFORE DATABASE AUDIT
+
+Run tag: `20261222_051251_51018`.
+
+- The immutable source and pinned ObjectMacros.h both downloaded with exact blob verification. `py_compile` passed.
+- The self-test exited 1 before opening CP37/CP38. The first negative enum fixture put multiple enumerators on one line; the line-oriented parser therefore emitted `Unparsed EPropertyFlags line` instead of reaching the expected non-one-hot check. The duplicate-bit fixture had the same malformed shape.
+- Reviewing the rest of the source exposed two further blockers before any database audit: the sample enum omitted `CPF_ReturnParm` and `CPF_ReferenceParm` even though the implication test reads them; and `inspect_flag_rows()` referenced `name_to_value` without receiving it as an argument.
+- No CP37/CP38 database was opened, no rows were audited, and no core reads/live process/IDA/game writes occurred. No mask conclusion is drawn from CP59 attempt 1.
+
+### Failure evidence retained
+
+The runner automatically archived and read back:
+- Diagnostic report: `archive/reports/probes/SilverPalace_FProperty_Flags_Mask_CP59_20261222_051251_51018.txt`; blob `9abb3bf8cee9334f2b9f95c26c7e91b55f1acb1c`; SHA-256 `03835eb31949bfbc3dc565724d622a06e4e29558d0bf72f8d418643a8dba9e36`.
+- Full terminal log: `archive/reports/probes/SilverPalace_FProperty_Flags_Mask_CP59_Terminal_20261222_051251_51018.txt`; blob `0b13c472d955feae893eeeba3ae4f52e6551137c`; SHA-256 `bba8083002b23f8d097c58e1f784fcf294839feb004ec0545dcf0d011921ae95`.
+- Failure finalization receipt: `archive/reports/probes/SilverPalace_FProperty_Flags_Mask_CP59_Finalization_20261222_051251_51018.txt`; blob `e3987859fda0a48bba6885c8e567fc980842b927`; SHA-256 `c63b76cc3a1dfc690a0184681b22234156156ec8bc318eb46cb4d1915a0e8f7b`.
+- Runner confirmed repository root exactly `archive/` + `j.txt`, j.txt blob `14e89f27bdb478bc3e0357b42366823d5b2cc785` unchanged, recursive tree not truncated. Preserve this user's j.txt version.
+
+### Corrections committed and read back
+
+1. Both negative enum fixtures now use one enumerator per line, so the one-hot and duplicate-bit checks reach their intended assertions.
+2. The synthetic header now contains `CPF_ReturnParm` (bit 10) and `CPF_ReferenceParm` (bit 27), required by the parameter implication helper.
+3. `inspect_flag_rows(rows, bit_to_name, name_to_value)` now receives the parsed flag-name map; the audit call passes it. A synthetic full-row-inspector test was added, bringing the self-test count to 25.
+4. Assistant-side syntax and regression execution of the corrected implementation passed: `CP59_SELF_TEST=PASS`, `CP59_SELF_TEST_CASES=25`, and the new inspector integration case passed. This is not a CP37/CP38 audit and does not replace the user's full runner invocation.
+
+Immutable corrected artifacts:
+- Source: `archive/source/tools/core_sdk_explorer/fproperty_flags_mask_reconciliation_cp59.py`
+  - Commit `d28be40b8686f6be906a8241c247431e536afdd8`
+  - Blob `d3ddfe7dbcc8a0811ac642bcc143c89c00a811fc`
+- Runner (pins the corrected source commit/blob and unchanged pinned header):
+  - Commit `01757c2e1dc212d59e2205fed8c48199fe27c8c0`
+  - Blob `09f121d049405e8e9f2d23cf3d2ce7304268a357`
+- Guide: `archive/docs/SILVER_PALACE_SDK_FPROPERTY_FLAGS_MASK_CP59.md`
+  - Commit `cdfa6eced1001f57513e87fde57dc280eb30de09`
+  - Blob `db536e07ac27f06b87646889a06d43072d63d7d9`
+
+Corrected runner remains PREPARED_NOT_RUN on the user's Mac. Next action is the immutable command in the updated CP59 guide. On a user run, confirm py_compile, all 25 self-tests, then inspect every CP59 audit gate and archive readbacks before any semantic conclusion. `FPropertyLayoutValidated=NO`; roadmap item 2 remains OPEN; UFunction/item 3 and IDA association remain blocked.
