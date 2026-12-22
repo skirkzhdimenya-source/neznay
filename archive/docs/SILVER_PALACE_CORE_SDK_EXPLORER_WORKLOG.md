@@ -6710,7 +6710,7 @@ CP59 completed the full +0x38 EPropertyFlags mask audit and matched its complete
 
 - Local CP60 source py_compile: PASS; exact local Git blob matches the committed GitHub source.
 - Local CP60 runner py_compile and module initialization: PASS; exact local Git blob matches the committed GitHub runner.
-- CP60 self-tests: 22/22 PASS, including four negative cases using separate synthetic CP37/CP38 connections.
+- The earlier assistant-side note claimed 22/22 synthetic tests passed, but the first actual macOS run exposed that the fixture failed at the parser's 45-entry minimum before the suite completed. That claim is superseded by the documented failure and corrected fixture below.
 - The actual CP37/CP38 audit has NOT been run yet. No exact ReferenceParm anomaly count or owner distribution is claimed.
 - Runner verifies both Python source blobs and the pinned ObjectMacros header, compiles both Python files, runs all self-tests, and automatically archives the report, terminal transcript and finalization receipt with Git blob/byte readback. It also checks root layout, unchanged `j.txt`, and `truncated=false` on the recursive tree.
 
@@ -6723,3 +6723,36 @@ CP38: `~/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite`, 53,800,96
 The exact user command is in the CP60 guide. Scope is read-only CP37/CP38 SQLite only; no core reads, new capture, live process, IDA, game writes or database mutation.
 
 `FPropertyLayoutValidated=NO` remains; item 2 is OPEN. Do not start UFunction/item 3 or IDA association until all FField/FProperty layout gates close.
+
+
+## CP60 first actual user invocation failed before SQLite; synthetic header fixture corrected (2026-12-22)
+
+### User run — tag 20261222_054523_62883
+
+The user ran the first CP60 runner. Preserve this as a preflight failure, not a database audit.
+
+- Repository preflight passed: root exactly \`archive/\` + \`j.txt\`; j.txt blob \`14e89f27bdb478bc3e0357b42366823d5b2cc785\`; recursive tree \`truncated=false\`.
+- CP60 source, CP59 helper and pinned ObjectMacros header downloaded with exact Git blob matches.
+- \`py_compile=PASS\` for both Python files.
+- CP60 self-test exited 1 immediately in \`parse_reference_flags_header(header)\`: the synthetic fixture had only five entries, while the shared CP59 parser enforces \`line_count >= 45\`. Error: \`Unexpectedly small EPropertyFlags enum: 5 entries\`.
+- **The failure occurred before CP37 or CP38 SQLite was opened.** No database rows were audited; no owner distribution or exact contract-anomaly count is available. No core read, new capture, live process, IDA or game write occurred.
+- Runner automatically archived and read back report blob \`8fcd070c59ea56bf5b16058fef5c1158685778b7\`, terminal blob \`c042cebe4f9ec487dfe01db2ec0af27cb876b331\`, and finalization receipt blob \`c549a8a596f9b0a3dfd170e63d755d272e9e935c\`.
+- The user-pasted full output is separately preserved as a normalized Chat Receipt (not byte-identical local output): \`archive/reports/probes/SilverPalace_FProperty_ReferenceParm_Owner_Context_CP60_Failed_Run_Chat_Receipt_20261222_054523_62883.txt\`, blob \`0103887a73b176366ea36b7f5074250ede317fcf\`.
+- j.txt remained unchanged at blob \`14e89f27bdb478bc3e0357b42366823d5b2cc785\`; root/tree invariants passed at runner finalization.
+
+### Root cause and correction
+
+The production CP59 parser is intentionally strict and was not wrong. The CP60 synthetic header was under-specified: it tested required flag constants with only five enum entries, contradicting the parser's 45-entry minimum.
+
+- Corrected source: \`archive/source/tools/core_sdk_explorer/fproperty_referenceparm_owner_context_cp60.py\`; commit/blob \`996f7a93678a84d095781e44ee0a25c6bb87dc32\` / \`5987e72f12924b19a5347bcd5b0c5feafdd20536\`.
+- The positive synthetic header now contains 45 distinct entries, including CPF_None and CPF_Parm/OutParm/ReturnParm/ReferenceParm. The filler flags are one-hot and skip bits 6, 7, 8, 10 and 27.
+- The negative header is derived from the same valid 45-entry fixture and changes only CPF_Parm from 0x80 to 0x40. Bit 6 is left unused so the shared parser reaches the intended required-flag mismatch rather than a duplicate-bit error.
+- The production parser and its minimum 45-entry condition are unchanged.
+- Isolated parser-fixture verification: 45 enum entries, 44 distinct nonzero bits, positive parse PASS, negative fixture parsed structurally and reached the expected CPF_Parm value mismatch. This is a fixture-level check, **not** a full CP60 self-test suite or actual database audit.
+- Corrected runner: \`archive/source/tools/core_sdk_explorer/fproperty_referenceparm_owner_context_cp60_runner.py\`; commit/blob \`2d109fbeee15f352a451b538501d845e4fd4692c\` / \`23312a413592fe54e3f33900699b100ee923ef4f\`. It pins the corrected source. It still verifies the CP59 helper and ObjectMacros header blobs, compiles both source files, runs 23 self-tests, then audits CP37/CP38 and archives evidence automatically.
+
+### Next action and gates
+
+Use the exact command in \`archive/docs/SILVER_PALACE_SDK_FPROPERTY_REFERENCEPARM_CONTEXT_CP60.md\` for the corrected runner. The corrected Mac-side compile and 23/23 test pass are not yet established; the actual CP37/CP38 audit remains NOT RUN.
+
+\`FPropertyLayoutValidated=NO\`; roadmap item 2 remains OPEN. UFunction/item 3 and IDA association remain blocked. No user databases, core files or game state were modified.
