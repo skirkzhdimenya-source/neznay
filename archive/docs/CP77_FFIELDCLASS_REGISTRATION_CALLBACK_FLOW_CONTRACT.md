@@ -2,7 +2,7 @@
 
 Date: 2026-12-23  
 Roadmap: item 2 — build-specific FField / FProperty model  
-Status: input contract established from the exact CP75/CP76 producers and archived reports; consumer not yet run in IDA.
+Status: first IDA run reached report assembly but failed with KeyError: 'targets'; consumer revised to retain both CP76 provenance and parsed counts and to enumerate all observed transfers without selecting one.
 
 ## 1. Exact question and boundary
 
@@ -11,9 +11,9 @@ CP74 recorded 31 executable function pointers at the candidate FFieldClass descr
 CP77 asks what happens on the source side of those references:
 1. Which complete owner functions contain the 37 ADRL X5,target instructions and the two direct calls to target functions?
 2. Which call/branch sites follow each ADRL X5 reference, and what arguments are set up in X0-X7 before the transfer?
-3. Do the 25 short registration wrappers converge on the named FProperty_RegisterTypeDescriptor entry or entries?
+3. What direct branch destinations occur after each of the 25 registration-wrapper ADRL X5 sites, and which are verified function starts?
 4. What do the 12 static-initialization wrapper functions call after loading the same target address into X5?
-5. What do the resolved helper functions do with the X5 argument (including moves, spills, reloads, and stores), as shown by exact disassembly and decompilation where available?
+5. Which of the observed transfer destinations merit a separate function-body investigation after the complete owner-function evidence has been reviewed?
 6. Do the two direct call references in sub_101346B2C represent a separate construction/initialization path?
 
 CP77 is reconnaissance, not semantic promotion. The report must preserve distinct paths and must not rename +0x30 as ConstructFn merely because a callback is passed through X5.
@@ -81,9 +81,11 @@ These are real body observations, not proof of the semantic type of +0x30.
 
 ## 4. Consumer parsing contract
 
-CP77 reads exactly two local UTF-8 text reports:
+CP77 reads exactly two pinned UTF-8 text reports:
 1. CP76 report above: 51,708 bytes, SHA-256 and Git blob pinned above.
 2. CP75 report above: 175,983 bytes, SHA-256 and Git blob pinned above.
+
+For each input, CP77 uses the existing `/tmp` copy when present. If it is absent, CP77 streams the archived file from the pinned GitHub repository through `gh api` directly into memory. It does not create replacement local input files. Both sources are subjected to the same byte-count, SHA-256 and Git-blob checks before parsing.
 
 Required CP76 records:
 - target header: TARGET class=<name> runtime_va=<hex> ida_ea=<hex>
@@ -109,10 +111,10 @@ CP77 reuses those target function starts; it does not repeat core or SQLite read
 3. Verify active input path, size, SHA-256, and imagebase exactly match the IDA identity above.
 4. For every CP76 xref row, verify the live IDA xref still has the recorded source, target, type, and owner-function boundaries.
 5. For all 37 ADRL X5 rows, decode the complete source owner function and retain the instruction sequence from the ADRL through the subsequent call/branch and function return. Do not truncate silently.
-6. For the 25 registration-wrapper rows, record each terminal B target and resolve direct/thunk destinations using only verified executable code. Group by resolved implementation address.
-7. For the 12 static-initialization rows, record the complete owner functions, all direct calls, and argument-register setup around the ADRL X5 site. Inspect the unique called helper functions as bounded complete functions when possible.
-8. For the two Code_Near_Call rows, record the call-site context and verify the exact target function boundary.
-9. Inspect each resolved unique helper's full bounded disassembly, incoming xrefs, direct call targets, X5/W5 uses, and decompilation when Hex-Rays is available. If a body exceeds the documented cap, mark it TRUNCATED and do not claim complete analysis.
+6. For each of the 25 registration-wrapper rows and 12 static-initialization rows, enumerate every decoded direct B, BL and conditional B.* target after the ADRL X5 instruction. Preserve the source instruction EA, mnemonic, exact disassembly, target EA and whether the destination lies inside or outside the owning function. Do not select the last branch, presume one branch is the tail transfer, or label any destination as a helper at this stage.
+7. For every unique direct-transfer destination, record its segment permissions and IDA function boundaries/name when available. Distinguish exact function starts, addresses inside an existing function, and addresses with no function. Do not inspect or decompile destination bodies in this probe.
+8. For the two Code_Near_Call rows, preserve the complete owning function bodies and the exact verified call targets.
+9. Keep indirect transfers (such as BR/BLR and conditional register-based flow) visible in the complete disassembly. Do not invent a static destination when the target is held in a register.
 10. Report exactly where X5 is consumed, moved, spilled, reloaded, or stored. A pointer being passed as an argument is not proof of its eventual structure field offset.
 11. Do not infer a field offset from a decompiler variable name or a generic helper's name. Report raw operand offsets and address calculations.
 12. Keep semantic conclusions conservative. The script must always leave CONSTRUCTFN_IDENTIFIED=NO and FPropertyLayoutValidated=NO pending human review of the helper flow and independent field-layout evidence.
@@ -125,24 +127,16 @@ CP77 reuses those target function starts; it does not repeat core or SQLite read
 - No core reads, SQLite reads, live-process access, debugger, Frida, network process inspection, or game-memory writes.
 - No new core capture.
 - No new map/HUD/gameplay work; this probe belongs only to Core SDK Explorer Stage 2.
-- Do not execute self-tests inside IDA. Tests and syntax checks run outside IDA.
-- No SystemExit entrypoint; call main() and print only compact success/failure status in IDA. Full report, terminal log, and receipt are copied/archived automatically.
+- No IDA database mutations. The probe does not create test fixtures or synthetic IDA state.
+- No SystemExit entrypoint; call main() and print only one compact success/failure line in IDA. The full report is copied to the clipboard and archived automatically. No terminal-log file, finalization-receipt file, JSON request-body file, or `cp77_archive_*` directory is created.
 
 ## 7. Required outputs and completion controls
 
-Archive automatically under archive/reports/probes/:
-- full CP77 report;
-- complete terminal log;
-- finalization receipt.
+Archive exactly one artifact under `archive/reports/probes/`: the full CP77 report. Keep one local copy of that same report in `/tmp` and copy its contents to the clipboard. The upload request body is streamed to `gh api --input -`; no JSON payload file is written.
 
-Before source delivery, require:
-- source hash and contract blob pins;
-- Python syntax/import check outside IDA;
-- focused tests against CP75/CP76 report records extracted from the actual producers;
-- byte-count/hash verification of both local report inputs;
-- exact report contract and all three xref groups validated.
+Before the user run, inspect the exact source changes against this contract and the actual CP75/CP76 producers. Verify the pinned input hashes in the script and confirm that all IDA calls are read-only and bounded. Do not present parser checks or synthetic tests as evidence about the IDA collection path.
 
-Actual IDA integration is a separate user run. The script is not integration-tested merely because syntax/tests pass.
+Actual IDA integration is established only by the user's run in the existing IDA database and review of its archived full report.
 
 Required final states:
 - CP77_STATUS=COMPLETE/PARTIAL/FAILED;
