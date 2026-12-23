@@ -28,7 +28,7 @@ CP38_SHA256 = "17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd"
 CP37_SCHEMA = "silver-palace-core-sdk-property-refs/1"
 CP38_SCHEMA = "silver-palace-core-sdk-nested-ffield/1"
 CP32_SHA256 = "a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478"
-CP37_SIDECAR_SHA256 = "9b078f0c0a47209adf6e96e6b964adad2bd673"
+CP37_SIDECAR_SHA256 = "9b078f0c0a47219d079cbbeb06cfbbb248d43e216acbae96e6b964adad2bd673"
 TAG = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}"
 HOME = pathlib.Path.home()
 TMP = pathlib.Path("/tmp")
@@ -141,6 +141,21 @@ def parse_uint(value, label):
     require(result>=0,f"{label}: negative value")
     return result
 
+def parse_int(value,label):
+    if isinstance(value,bool):
+        raise RuntimeError(f"{label}: boolean is not an integer")
+    if isinstance(value,int):
+        return value
+    if isinstance(value,str):
+        s=value.strip()
+        if not s:
+            raise RuntimeError(f"{label}: empty value")
+        try:
+            return int(s,0)
+        except ValueError:
+            return int(s,16) if any(ch in "abcdefABCDEF" for ch in s) else int(s,10)
+    raise RuntimeError(f"{label}: unsupported type {type(value).__name__}")
+
 def parse_pointer(value,label,allow_null=True):
     if value is None or value==0 or value=="0x0":
         if allow_null:
@@ -168,7 +183,7 @@ def parse_metadata(value,label):
     require(isinstance(result,dict),f"{label}: source_metadata_json is not an object")
     return result
 
-def validate_header(metadata,label):
+def validate_header(metadata,label,name_id,name_number,next_ref):
     raw=metadata.get("raw_field_header_hex")
     require(isinstance(raw,str) and len(raw)==96,f"{label}: raw_field_header_hex is not 0x30 bytes")
     try:
@@ -181,6 +196,13 @@ def validate_header(metadata,label):
     require(vtable!=0,f"{label}: null vtable in captured FField header")
     metadata_descriptor=parse_pointer(metadata.get("field_class_descriptor"),f"{label} FFieldClass descriptor",False)
     require(descriptor==metadata_descriptor,f"{label}: raw +0x08 descriptor disagrees with producer metadata")
+    raw_next=int.from_bytes(data[0x18:0x20],"little")
+    expected_next=parse_pointer(next_ref,f"{label} Next pointer")
+    require(raw_next==expected_next,f"{label}: raw header +0x18 Next pointer mismatch")
+    raw_name_id=int.from_bytes(data[0x20:0x24],"little")
+    raw_name_number=int.from_bytes(data[0x24:0x28],"little")
+    require(raw_name_id==name_id and raw_name_number==name_number,
+            f"{label}: raw header +0x20 FName pair mismatch")
     flags=int.from_bytes(data[0x28:0x30],"little")
     stored=metadata.get("field_flags_0x28_raw")
     require(stored is not None,f"{label}: missing +0x28 field flags")
@@ -196,11 +218,11 @@ def scalar_record(metadata,kind,label):
         keys=("+0x30_i32","+0x34_i32","+0x38_u64_raw","+0x40_u32","+0x44_i32")
     missing=[key for key in keys if key not in values]
     require(not missing,f"{label}: missing producer scalar keys {missing}")
-    element=parse_uint(values[keys[0]],f"{label} +0x30 ElementSize")
-    value34=parse_uint(values[keys[1]],f"{label} +0x34 raw")
+    element=parse_int(values[keys[0]],f"{label} +0x30 ElementSize")
+    value34=parse_int(values[keys[1]],f"{label} +0x34 raw")
     flags38=parse_uint(values[keys[2]],f"{label} +0x38 flags")
     value40=parse_uint(values[keys[3]],f"{label} +0x40 raw")
-    offset44=parse_uint(values[keys[4]],f"{label} +0x44 raw")
+    offset44=parse_int(values[keys[4]],f"{label} +0x44 raw")
     require(element>0,f"{label}: +0x30 ElementSize candidate is not positive")
     require(value34==0,f"{label}: +0x34 differs from the CP63 all-zero population")
     require(value40==0,f"{label}: +0x40 differs from the CP63 all-zero population")
@@ -344,13 +366,13 @@ def create_model_database(db37,db38,id37,id38):
             require(field_class in ALLOCATION_SIZE,f"{label}: unknown property class {field_class!r}")
             meta=parse_metadata(row["source_metadata_json"],label)
             require(meta.get("name")==name and meta.get("field_class")==field_class,f"{label}: table/metadata identity mismatch")
-            header,vtable,descriptor,field_flags=validate_header(meta,label)
+            name_id=parse_uint(meta.get("name_entry_id"),f"{label} FName id")
+            name_number=parse_uint(meta.get("name_number_raw"),f"{label} FName number")
+            header,vtable,descriptor,field_flags=validate_header(meta,label,name_id,name_number,row["next_field_ref"])
             scalars=scalar_record(meta,"canonical",label)
             expected_db=(row["element_size_candidate"],row["value_34_raw"],row["flags_38_raw_candidate"],row["value_40_raw"],row["offset_internal_candidate"])
             expected_meta=(scalars[0],scalars[1],f"0x{scalars[2]:X}",scalars[3],scalars[4])
             require(expected_db==expected_meta,f"{label}: scalar JSON/SQLite mismatch: {expected_db!r} != {expected_meta!r}")
-            require(parse_uint(meta.get("name_entry_id"),f"{label} FName id")>=0,f"{label}: invalid FName id")
-            require(parse_uint(meta.get("name_number_raw"),f"{label} FName number")>=0,f"{label}: invalid FName number")
             extension=meta.get("raw_extension_0x30_to_0x8F_hex")
             require(isinstance(extension,str) and len(extension)==192,f"{label}: raw extension is not the producer's 0x60-byte window")
             try:
@@ -383,7 +405,7 @@ def create_model_database(db37,db38,id37,id38):
             ))
         require(dict(cp37_classes)==CP37_EXPECTED,f"CP37 class histogram mismatch: {dict(cp37_classes)!r}")
         require(len(canonical_addresses)==132274,f"Canonical unique address count mismatch: {len(canonical_addresses)}")
-        out.executemany("INSERT INTO ffield_layout VALUES("+",".join("?" for _ in range(22))+")",field_rows)
+        out.executemany("INSERT INTO ffield_layout VALUES("+",".join("?" for _ in range(21))+")",field_rows)
         del field_rows
         for row in db38.execute("""
           SELECT address,field_name,field_class,owner_parent_field_ref,next_field_ref,
@@ -405,7 +427,9 @@ def create_model_database(db37,db38,id37,id38):
             require(meta.get("owner_parent_field_ref")==row["owner_parent_field_ref"],f"{label}: parent metadata mismatch")
             require(row["owner_tag"]==0 and meta.get("owner_tag")==0,f"{label}: nested Owner tag is not zero")
             require(bool(row["name_match"])==bool(meta.get("parent_child_name_rule_match")),f"{label}: name-match metadata mismatch")
-            header,vtable,descriptor,field_flags=validate_header(meta,label)
+            name_id=parse_uint(meta.get("field_name_id"),f"{label} FName id")
+            name_number=parse_uint(meta.get("field_name_number"),f"{label} FName number")
+            header,vtable,descriptor,field_flags=validate_header(meta,label,name_id,name_number,row["next_field_ref"])
             scalars=scalar_record(meta,"nested",label)
             require(meta.get("extension_read_status")=="OK",f"{label}: extension read status is not OK")
             pointer_slots=meta.get("pointer_slots_raw")
@@ -428,6 +452,11 @@ def create_model_database(db37,db38,id37,id38):
                         stat[1].add(pointer)
             cp38_classes[field_class]+=1
             descriptors[field_class].add(descriptor)
+            common_values["element"]+=1
+            common_values["unknown34_zero"]+=int(scalars[1]==0)
+            common_values["flags38"]+=1
+            common_values["unknown40_zero"]+=int(scalars[3]==0)
+            common_values["offset44"]+=1
             field_rows=[(
                 address,"NESTED",name,field_class,row["owner_parent_field_ref"],row["next_field_ref"],
                 row["owner_tag"],int(bool(row["name_match"])),f"0x{vtable:X}",f"0x{descriptor:X}",
@@ -436,7 +465,7 @@ def create_model_database(db37,db38,id37,id38):
                 meta["raw_field_header_hex"],"sdk_nested_ffield",
                 sha256_bytes(row["source_metadata_json"].encode("utf-8"))
             )]
-            out.executemany("INSERT INTO ffield_layout VALUES("+",".join("?" for _ in range(22))+")",field_rows)
+            out.executemany("INSERT INTO ffield_layout VALUES("+",".join("?" for _ in range(21))+")",field_rows)
         require(dict(cp38_classes)==CP38_EXPECTED,f"CP38 class histogram mismatch: {dict(cp38_classes)!r}")
         require(len(nested_addresses)==10784,f"Nested unique address count mismatch: {len(nested_addresses)}")
         require(len(canonical_addresses|nested_addresses)==143058,f"Combined unique FField count mismatch: {len(canonical_addresses|nested_addresses)}")
@@ -484,9 +513,6 @@ def create_model_database(db37,db38,id37,id38):
              OR n.field_name!=r.nested_field_name OR n.field_class!=r.nested_field_class
         """).fetchone()[0]
         require(relation_mismatches==0,f"Nested relation identity mismatches: {relation_mismatches}")
-        out.execute("INSERT INTO property_class_layout VALUES(?,?,?,?,?,?,?)",(
-            "","",0,0,0,0,""
-        )) if False else None
         for field_class,size in sorted(ALLOCATION_SIZE.items()):
             c=cp37_classes[field_class]
             n=cp38_classes[field_class]
@@ -777,6 +803,7 @@ def archive_file(path,remote,label):
     return record
 
 def run_self_tests():
+    require(parse_int(-4,"self-test signed int")==-4,"Self-test: signed int")
     require(len(ALLOCATION_SIZE)==31,"Self-test: expected 31 property allocation classes")
     require(sum(v[0] for v in RESIDUAL.values())==924,"Self-test: residual row total differs")
     for (field_class,slot),(rows,unique) in RESIDUAL.items():
@@ -853,6 +880,9 @@ if __name__=="__main__":
     try:
         main()
     except Exception as exc:
+        pathlib.Path(str(MODEL_DB)+".partial").unlink(missing_ok=True)
+        if MODEL_GZ.exists():
+            MODEL_GZ.unlink()
         emit(f"CP80_STATUS=FAILED")
         emit(f"ERROR={type(exc).__name__}: {exc}")
         emit("FPropertyLayoutValidated=NO")
