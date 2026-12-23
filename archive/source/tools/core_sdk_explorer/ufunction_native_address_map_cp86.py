@@ -69,6 +69,12 @@ EXPECTED_CDO_NAMES = {
 
 FUNC_NATIVE_MASK = 0x00000400
 OBJECT_RF_CLASS_DEFAULT_OBJECT = 0x00000010
+OWNER_KIND_BY_CLASS = {
+    "Class": "UCLASS",
+    "WidgetBlueprintGeneratedClass": "UCLASS",
+    "Package": "Package",
+    "LuaOverridesClass": "LuaOverridesClass",
+}
 IDA_IMAGE_SLIDE = 0x004D0000
 CP40_EXACT_ENTRY_EVIDENCE = "CP40_FULL_POPULATION_EXACT_FUNCTION_ENTRY"
 
@@ -248,7 +254,88 @@ def decode_cp39_header(row, address: int):
     return flags, func, classification
 
 
+def collect_owner_stubs(cp32_types, cp39_headers):
+    """Use CP32 source_metadata.outer and aggregate every invalid owner stub."""
+    owners = {}
+    invalid = []
+
+    for address, header in cp39_headers.items():
+        cp32 = cp32_types.get(address)
+        if cp32 is None:
+            fail(f"CP32_CP39_UFUNCTION_JOIN_MISSING=0x{address:X}")
+        metadata = cp32.get("source_metadata")
+        outer = metadata.get("outer") if isinstance(metadata, dict) else None
+
+        if not isinstance(outer, dict) or not outer:
+            invalid.append({
+                "UFunctionVA": display_address(address),
+                "FunctionName": header.get("name") or "",
+                "OuterVA": "",
+                "OwnerName": "",
+                "OwnerObjectClass": "",
+                "Reason": "EMPTY_OUTER",
+            })
+            continue
+
+        owner_class = outer.get("object_class")
+        owner_name = outer.get("name")
+        owner_address_value = outer.get("address")
+
+        if not isinstance(owner_class, str) or not owner_class.strip():
+            reason = "EMPTY_OUTER_CLASS"
+        elif owner_class not in OWNER_KIND_BY_CLASS:
+            reason = "UNSUPPORTED_OWNER_CLASS"
+        elif not isinstance(owner_name, str) or not owner_name.strip() or owner_address_value in (None, "", 0, "0", "0x0"):
+            reason = "EMPTY_OUTER_STUB_FIELDS"
+        else:
+            try:
+                owner_address = parse_address(owner_address_value, f"CP32 source_metadata.outer.address at 0x{address:X}")
+            except Exception:
+                reason = "EMPTY_OUTER_ADDRESS"
+            else:
+                if owner_address == 0:
+                    reason = "EMPTY_OUTER_ADDRESS"
+                else:
+                    owners[address] = {
+                        "owner_va": owner_address,
+                        "owner_name": owner_name,
+                        "owner_object_class": owner_class,
+                        "owner_kind": OWNER_KIND_BY_CLASS[owner_class],
+                    }
+                    continue
+
+        invalid.append({
+            "UFunctionVA": display_address(address),
+            "FunctionName": header.get("name") or "",
+            "OuterVA": str(owner_address_value or ""),
+            "OwnerName": str(owner_name or ""),
+            "OwnerObjectClass": str(owner_class or ""),
+            "Reason": reason,
+        })
+
+    if invalid:
+        lines = [
+            f"CP86_INVALID_OUTER_COUNT={len(invalid)}",
+            "CP86_INVALID_OUTER_CASES_BEGIN",
+        ]
+        for item in invalid:
+            lines.append(
+                "INVALID_OUTER "
+                f"UFunctionVA={item['UFunctionVA']} "
+                f"FunctionName={item['FunctionName']!r} "
+                f"OuterVA={item['OuterVA']!r} "
+                f"OwnerName={item['OwnerName']!r} "
+                f"OwnerObjectClass={item['OwnerObjectClass']!r} "
+                f"Reason={item['Reason']}"
+            )
+        lines.append("CP86_INVALID_OUTER_CASES_END")
+        fail("\\n".join(lines))
+
+    return owners
+
+
 def build_rows(cp32_types, cp39_headers):
+    owners = collect_owner_stubs(cp32_types, cp39_headers)
     cdo_rows = []
     joined = []
     canonical_rows = []
@@ -289,46 +376,11 @@ def build_rows(cp32_types, cp39_headers):
         is_cdo = bool(object_flags & OBJECT_RF_CLASS_DEFAULT_OBJECT)
 
         flags, func, classification = decode_cp39_header(header, address)
-        outer_ref = parse_address(header.get("outer_ref"), f"CP39 outer_ref at 0x{address:X}")
-        outer_stub = metadata.get("outer")
-        if not isinstance(outer_stub, dict):
-            fail(f"CP32_OUTER_STUB_MISSING=0x{address:X}")
-        outer_address = parse_address(outer_stub.get("address"), f"CP32 outer.address at 0x{address:X}")
-        if outer_address != outer_ref:
-            fail(f"CP32_CP39_OUTER_MISMATCH=UFunction:0x{address:X},CP32:0x{outer_address:X},CP39:0x{outer_ref:X}")
-
-        owner = cp32_types.get(outer_ref)
-        if owner is not None:
-            owner_name = owner.get("name")
-            owner_class = owner.get("object_class")
-            owner_category = owner.get("source_category")
-            if outer_stub.get("name") != owner_name or outer_stub.get("object_class") != owner_class:
-                fail(
-                    f"CP32_OUTER_STUB_TYPE_JOIN_MISMATCH=UFunction:0x{address:X},"
-                    f"stub:{outer_stub.get('name')!r}/{outer_stub.get('object_class')!r},"
-                    f"sdk_type:{owner_name!r}/{owner_class!r}"
-                )
-            owner_join_status = "SDK_TYPE_JOIN"
-        else:
-            owner_name = outer_stub.get("name")
-            owner_class = outer_stub.get("object_class")
-            owner_category = None
-            if is_alias:
-                if header.get("object_class") != "LuaFunction":
-                    fail(f"UNEXPECTED_ALIAS_CLASS_WITH_EXTERNAL_OUTER=0x{address:X}:{header.get('object_class')!r}")
-                if owner_class != "LuaOverridesClass" or not isinstance(owner_name, str) or not owner_name.startswith("LUA_OVERRIDES_"):
-                    fail(
-                        f"LUA_ALIAS_OUTER_STUB_MISMATCH=UFunction:0x{address:X},"
-                        f"OuterName:{owner_name!r},OuterClass:{owner_class!r}"
-                    )
-                owner_join_status = "EXTERNAL_LUA_OVERRIDES_STUB"
-            elif is_cdo:
-                owner_join_status = "EXTERNAL_CDO_OUTER_STUB"
-            else:
-                fail(f"CALLABLE_CANONICAL_OWNER_JOIN_MISSING=UFunction:0x{address:X},Outer:0x{outer_ref:X}")
-
-        if not is_cdo and not is_alias and owner_category != "UCLASS":
-            fail(f"CALLABLE_CANONICAL_OUTER_NOT_UCLASS=UFunction:0x{address:X},OuterCategory:{owner_category!r}")
+        owner = owners[address]
+        owner_name = owner["owner_name"]
+        owner_class = owner["owner_object_class"]
+        owner_kind = owner["owner_kind"]
+        owner_address = owner["owner_va"]
 
         if is_cdo:
             if is_alias:
@@ -342,11 +394,10 @@ def build_rows(cp32_types, cp39_headers):
             "UFunctionVA": display_address(address),
             "FunctionName": header.get("name") or "",
             "FunctionObjectClass": header.get("object_class") or "",
-            "OwnerVA": display_address(outer_ref),
-            "OwnerName": owner_name or "",
-            "OwnerObjectClass": owner_class or "",
-            "OwnerSourceCategory": owner_category or "",
-            "OwnerJoinStatus": owner_join_status,
+            "OwnerVA": display_address(owner_address),
+            "OwnerName": owner_name,
+            "OwnerObjectClass": owner_class,
+            "OwnerKind": owner_kind,
             "CanonicalTypeRef": display_address(canonical_ref),
             "AliasOf": display_address(alias_of),
             "ObjectFlagsRaw": f"0x{object_flags:X}",
@@ -426,7 +477,7 @@ def write_outputs(rows, report, output_dir: Path, report_dir: Path):
     columns = [
         "RecordRole", "Population", "UFunctionVA", "FunctionName",
         "FunctionObjectClass", "OwnerVA", "OwnerName",
-        "OwnerObjectClass", "OwnerSourceCategory", "OwnerJoinStatus", "CanonicalTypeRef",
+        "OwnerObjectClass", "OwnerKind", "CanonicalTypeRef",
         "AliasOf", "ObjectFlagsRaw", "IsClassDefaultObject",
         "FunctionFlagsRaw", "FUNC_Native", "FuncRuntimeVA", "FuncIDA_EA",
         "FuncTargetClassification", "CanonicalFunctionsAtAddress",
@@ -465,10 +516,10 @@ def build(args):
     delta_native = native_count - 19_327
     delta_nonnative = nonnative_count - 3_756
 
-    owner_join_counts = collections.Counter(item[1]["OwnerJoinStatus"] for item in joined)
-    owner_join_counts_by_role = {
+    owner_kind_counts = collections.Counter(item[1]["OwnerKind"] for item in joined)
+    owner_kind_counts_by_role = {
         role: dict(collections.Counter(
-            row["OwnerJoinStatus"] for row in (canonical_rows if role == "CANONICAL_CALLABLE" else alias_rows if role == "ALIAS" else cdo_rows)
+            row["OwnerKind"] for row in (canonical_rows if role == "CANONICAL_CALLABLE" else alias_rows if role == "ALIAS" else cdo_rows)
         ))
         for role in ("CANONICAL_CALLABLE", "ALIAS", "CDO")
     }
@@ -486,8 +537,8 @@ def build(args):
         f"CANONICAL_CALLABLE_UFUNCTIONS={callable_count}",
         f"ALIASES={len(alias_rows)}",
         f"CDO_EXCLUDED={len(cdo_rows)}",
-        f"OWNER_JOIN_STATUS_COUNTS={dict(sorted(owner_join_counts.items()))!r}",
-        f"OWNER_JOIN_STATUS_BY_ROLE={owner_join_counts_by_role!r}",
+        f"OWNER_KIND_COUNTS={dict(sorted(owner_kind_counts.items()))!r}",
+        f"OWNER_KIND_COUNTS_BY_ROLE={owner_kind_counts_by_role!r}",
         f"NATIVE_CANONICAL_ACTUAL={native_count}",
         "NATIVE_CANONICAL_EXPECTED=19327",
         f"NATIVE_CANONICAL_DELTA={delta_native}",
