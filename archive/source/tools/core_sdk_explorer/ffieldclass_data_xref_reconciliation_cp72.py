@@ -249,7 +249,13 @@ def build_window_groups(rows):
     intervals.sort(key=lambda x: (x["segment"], x["start"]))
     groups = []
     for interval in intervals:
-        if groups and groups[-1]["segment"] == interval["segment"] and interval["start"] <= groups[-1]["end"]:
+        same_segment = (
+            groups
+            and groups[-1]["segment"] == interval["segment"]
+            and groups[-1]["segment_start"] == interval["segment_start"]
+            and groups[-1]["segment_end"] == interval["segment_end"]
+        )
+        if same_segment and interval["start"] <= groups[-1]["end"]:
             groups[-1]["end"] = max(groups[-1]["end"], interval["end"])
             groups[-1]["cells"].append(interval["cells"][0])
         else:
