@@ -617,7 +617,7 @@ def format_function_block(lines: list[str], label: str, info: dict, dump: dict) 
         )
     x5_items = [
         item for item in dump.get("instructions", [])
-        if re.search(r"\\b[WX]5\\b", item["text"])
+        if re.search(r"\b[WX]5\b", item["text"])
     ]
     store_items = [
         item for item in dump.get("instructions", [])
