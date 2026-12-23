@@ -8849,3 +8849,94 @@ Status remains unchanged until the actual report is reviewed:
 - `GETFIELDSIZE_IDENTIFIED=NO`
 - `FPropertyLayoutValidated=NO`
 - Stage 2 OPEN; Stage 3/UFunction BLOCKED.
+
+
+## CP73 first real runner attempt — stopped before core read because local registry gzip was not staged (2026-12-23)
+
+User ran CP73 runner tag `20261223_053211_16842` with Python `3.15.2`.
+
+What passed:
+- Runner download and hash passed.
+- GitHub authentication passed.
+- Repository preflight invariants passed.
+- Exact CP73 consumer, test, CP73 contract, CP69 report, CP15 report and five dependency downloads all matched their pinned Git blobs.
+- Seven Python sources compiled; CP73 self-test 5/5 passed; consumer mock suite 12/12 passed.
+- Automatic upload and byte-identical readback succeeded for the failed CP73 report, full terminal transcript and finalization receipt.
+- No core dump was created/replaced; no live process, debugger, IDA, SQLite or game memory was accessed.
+
+Actual archived failure evidence:
+- Report: `archive/reports/probes/SilverPalace_FFieldClass_Descriptor_Tail_CP73_20261223_053211_16842.txt`, blob `2f857745b5b3b8ac1e65fc9455d59a85a2f758e0`.
+- Terminal: `archive/reports/probes/SilverPalace_FFieldClass_Descriptor_Tail_CP73_Terminal_20261223_053211_16842.txt`, blob `b3ce4ef317d3736007617b4c45bea9132ab0dbed`.
+- Receipt: `archive/reports/probes/SilverPalace_FFieldClass_Descriptor_Tail_CP73_Finalization_20261223_053211_16842.txt`, blob `4074fe277d6432bd55bd43cc811d76646ee527a7`.
+- All three were fetched back from GitHub and their exact blobs matched the terminal receipt.
+
+Root cause:
+- CP15 initialization requires `/tmp/SilverPalace_UObject_Registry_20261220.jsonl.gz`. That local file was absent, and the original CP73 runner did not stage it before calling CP15.
+- The report states `CORE_ACCESS=READ_ONLY_OR_NOT_STARTED`; the traceback stops at CP15's initial `DATASET.is_file()` test. Therefore **the existing 11.7-GB core was not opened or read**. CP73 did not inspect any descriptor tail.
+- The old runner's receipt printed `REAL_CORE_INTEGRATION=COMPLETED`; this label was inaccurate. It meant the probe subprocess had returned and its failed report was archived, not that core integration ran. The corrected runner receipt now uses `REAL_CORE_INTEGRATION=ATTEMPTED`, with explicit successful registry staging recorded separately.
+
+## CP73 archived registry recovery — exact CP6 input pinned (2026-12-23)
+
+The missing local file is not a missing or unrecoverable project artifact. The exact CP6 gzip is already committed:
+- Archive path: `archive/data/SilverPalace_UObject_Registry_20261220.jsonl.gz`.
+- Immutable source commit: `92013e72c32d1b0b3019f35b95677de80eb7f8b0`.
+- Git blob: `6fb7d26285cf26c56af9b535167f11fe40437300`.
+- Size: 61,276,873 bytes.
+- SHA-256: `ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672`.
+- CP6 export report blob: `2456915134bfed7545e35c21211f023f571a5da9`.
+
+The CP6 report identifies 379,591 JSONL rows, full gzip readback in exact registry-index order, 375,561 OK rows, 4,030 NULL_ITEM rows and zero partial rows or row exceptions.
+
+Contract addendum:
+- `archive/docs/CP73_FFIELDCLASS_DESCRIPTOR_TAIL_RECON_CONTRACT.md`
+- Updated blob: `ba04a90b83f0b78ac47cf08e86dfc482ca06e1c1`.
+- It now pins the immutable CP6 archive source, exact Git blob, byte size and SHA-256, and specifies safe local staging.
+- If the expected local file already exists, the corrected runner verifies size, SHA-256 and Git blob and refuses to overwrite a mismatch. If absent, it downloads only from the pinned CP6 commit into a unique temporary file, verifies all three values, then uses a same-directory atomic hard link to create the target without overwriting a path that appeared concurrently.
+- CP15 still performs its own SHA-256, JSONL order/count, object count, NULL count, categories and record validations while loading read-only.
+
+Updated CP73 consumer:
+- Commit: `c810a6532ad185e184db1ca63281848aae67621e`.
+- Blob: `8713220ed332255f339ece0d3f75af91e9c25668`.
+- Its report now includes registry archive commit/path/blob/expected bytes/SHA provenance.
+
+Updated registry-staging test harness:
+- Commit: `cba350e00f3e701c24c0410ca471101f5c196253`.
+- Blob: `f8186d472bf6e0293c46d3c90bb856930286428a`.
+- Adds five tests: Git blob/SHA calculation and valid existing input; download and atomic staging of exact bytes; refusal to overwrite a mismatched existing input; rejection/cleanup of a bad download; refusal to overwrite a concurrently appearing target.
+
+Corrected runner:
+- Final commit: `0575d3c4f1d0d7a17e9f29158478e2fd2668fc73`.
+- Blob: `4c00980725a15d861080b5a9da26922974a80d01`.
+- Pins the updated consumer/test/contract; stages and verifies the archived CP6 gzip before invoking CP73; includes its own file in `py_compile`; passes its exact local path to runner-specific tests; records verified registry staging in the receipt; labels the subsequent core subprocess honestly as `ATTEMPTED`.
+
+## CP73 corrected staging preflight — Python 3.11.18 PASS (2026-12-23)
+
+Temporary GitHub Actions run:
+- Run ID `51258121185`.
+- Commit tested: `ab2593dc0d4bb885e330bd2e87409ecec6cc755c`.
+- Result: SUCCESS.
+- Python: 3.11.18.
+- Exact contract/consumer/test/runner Git blob pins: PASS.
+- `py_compile` for consumer, test, runner and five dependencies: PASS.
+- CP73 consumer self-test: 5/5 PASS.
+- Consumer + runner registry-staging mock suite: 17/17 PASS.
+- Five added runner tests all passed, including bad download and race/overwrite protection.
+- This workflow used only mock bytes for registry staging; it did not download the 61-MB dataset, open the real core, or run the real CP73 probe. `REAL_CORE_INTEGRATION=NOT_RUN`.
+
+The temporary workflow `.github/workflows/cp73-preflight.yml` was deleted in cleanup commit `fa451aca8df6c240c03f696e3800802a0e1f2bbe`.
+
+Final repository verification after cleanup:
+- HEAD: `fa451aca8df6c240c03f696e3800802a0e1f2bbe`.
+- Root entries exactly `archive` and `j.txt`.
+- Recursive tree: 682 entries; `truncated=false`.
+- `j.txt` unchanged, blob `14e89f27bdb478bc3e0357b42366823d5b2cc785`.
+- Contract, consumer, test and runner were fetched back; all four Git blobs matched exactly.
+- The original failed CP73 report, terminal log and receipt remain archived unchanged.
+
+**Next handoff:** use the corrected runner below. It first performs the exact-source/dependency preflight and 17 tests, then stages the exact CP6 registry gzip to the CP15 path. Only after size/SHA/Git-blob verification does it attempt the real CP73 existing-core probe. It does not create a new core or use IDA/SQLite/live memory.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/0575d3c4f1d0d7a17e9f29158478e2fd2668fc73/archive/source/tools/core_sdk_explorer/ffieldclass_descriptor_tail_recon_cp73_runner.py -o /tmp/ffieldclass_descriptor_tail_recon_cp73_runner.py && test "$(git hash-object /tmp/ffieldclass_descriptor_tail_recon_cp73_runner.py)" = "4c00980725a15d861080b5a9da26922974a80d01" && python3 -m py_compile /tmp/ffieldclass_descriptor_tail_recon_cp73_runner.py && python3 /tmp/ffieldclass_descriptor_tail_recon_cp73_runner.py
+```
+
+No Stage 2 promotion: `FIELDCLASS_REGISTRY_IDENTIFIED=NO`, `CONSTRUCTFN_IDENTIFIED=NO`, `ALLOCATION_SIZE_IDENTIFIED=NO`, `GETFIELDSIZE_IDENTIFIED=NO`, `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
