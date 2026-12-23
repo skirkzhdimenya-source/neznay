@@ -1,0 +1,83 @@
+SILVER PALACE FFIELDCLASS STATIC PROPERTY-NAME DATA-XREF RECONCILIATION — CP72 PREFLIGHT
+DATE=2026-12-23
+ROADMAP_ITEM=2_FField_FProperty
+TASK=RECONCILE_STATIC_DATA_XREF_CELLS_FOR_PROPERTY_CLASS_NAME_STRINGS
+MODE=STATIC_IDA_READ_ONLY
+
+CONTRACT_PATH=archive/docs/CP72_STATIC_PROPERTY_NAME_DATA_XREF_RECON_CONTRACT.md
+CONTRACT_GIT_BLOB=b3b0c05614c62ca210793b47f218c49a6b69bbb9
+
+CP71_ACTUAL_REPORT=archive/reports/probes/SilverPalace_FFieldClass_Registration_Construction_CP71_20261223_051013.txt
+CP71_ACTUAL_REPORT_BLOB=56021954741f1dca725d3dd02f0f3f3be86b65ad
+
+CP71_FIXED_SOURCE=archive/source/tools/core_sdk_explorer/ffieldclass_registration_construction_trace_cp71.py
+CP71_FIXED_SOURCE_BLOB=2a77d0f846b2fcdfcc5c52780f242316e38cc3cf
+CP71_FIXED_TEST=archive/source/tools/core_sdk_explorer/test_ffieldclass_registration_construction_trace_cp71.py
+CP71_FIXED_TEST_BLOB=f1d7b1dadbe04aee70daaf10acfa6ae7452843bd
+
+CP72_SOURCE=archive/source/tools/core_sdk_explorer/ffieldclass_data_xref_reconciliation_cp72.py
+CP72_SOURCE_BLOB=34c4bdb204e6059fb678062f87a7a12fd5b27b71
+CP72_TEST=archive/source/tools/core_sdk_explorer/test_ffieldclass_data_xref_reconciliation_cp72.py
+CP72_TEST_BLOB=e0c3b165d043c2af84905ecd8b6bf275947a57b3
+
+EXPECTED_INPUT_SIZE=223521760
+EXPECTED_INPUT_SHA256=978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b
+EXPECTED_IMAGEBASE=0x100000000
+CP71_BYTEPROPERTY_RUNTIME_VA=0x10D6EBB50
+CP71_TRIED_STATIC_EA=0x10D21BB50
+CP71_ANCHOR_VERIFICATION=FAILED_NO_SEGMENT_RAW_32_BYTES_FF
+CP71_ANCHOR_XREF_ENUMERATION=SKIPPED
+NO_ALTERNATE_SLIDE_GUESSES=YES
+
+CP71_PROPERTY_NAME_STRINGS_FOUND=26
+CP71_PROPERTY_NAME_XREF_ROWS=40
+CP71_CODE_XREFS_TO_HYP_NAME_REGISTRY_INIT=25
+CP71_DATA_XREF_ROWS=15
+CP71_DIRECT_CALLEE_AGGREGATION_DEFECT=FIXED
+CP71_DIRECT_CALLEE_REGRESSION_TEST=PASS
+
+PREFLIGHT_RUN_ID=51245841701
+PREFLIGHT_RUN_URL=https://github.com/skirkzhdimenya-source/neznay/actions/runs/51245841701
+PREFLIGHT_TESTED_COMMIT=265df9776e685e6d187408092919e46f8f222269
+PREFLIGHT_PYTHON=3.11.18
+PY_COMPILE_CP71_SOURCE_AND_TEST=PASS
+PY_COMPILE_CP72_SOURCE_AND_TEST=PASS
+CP71_PREFLIGHT=PASS
+CP71_PREFLIGHT_CASES=6
+CP72_PREFLIGHT=PASS
+CP72_PREFLIGHT_CASES=6
+COMBINED_WORKFLOW_CONCLUSION=SUCCESS
+
+CP72_MOCK_TEST_COVERAGE:
+- Positive exact 15 data-xref validation against saved string-EA/source-cell pairs.
+- 9 distinct property strings and 15 data-reference cells.
+- Merged bounded data windows; exact segment identity prevents merging separate segments with the same segment name.
+- Qword parsing and classification for zero, known string EA, function start/interior function, mapped segment and scalar/unmapped candidates.
+- Outgoing XrefsFrom and incoming XrefsTo.
+- Exact missing data-xref rejection and missing segment exclusion.
+- Failed data-window read status.
+- Name-registry init/helper function boundary checks, full mock decode, direct BL target aggregation and unresolved BLR.
+- Instruction decode failure and cap truncation.
+- Hex-Rays unavailable/error.
+- Input identity mismatch abort.
+- Static checks for prohibited IDB mutation APIs.
+- CP71 direct-callee aggregation regression confirmed: direct callee appears even when candidate count is below the cap.
+
+PREFLIGHT_SCOPE=SYNTAX_AND_MOCK_IDAPYTHON_ONLY
+REAL_IDA_INTEGRATION=NOT_RUN
+IDB_MODIFIED=NO
+LIVE_PROCESS_ACCESS=NO
+CORE_READ=NO
+SQLITE_READ=NO
+DEBUGGER_USED=NO
+GAME_MEMORY_WRITE=NO
+
+GETFIELDSIZE_IDENTIFIED=NO
+FPropertyLayoutValidated=NO
+FIELDCLASS_REGISTRY_IDENTIFIED=NO
+CONSTRUCTFN_IDENTIFIED=NO
+ALLOCATION_SIZE_IDENTIFIED=NO
+STAGE_2=OPEN
+STAGE_3_UFUNCTION=BLOCKED
+
+NEXT=Run the exact CP72 immutable source once in the existing SilverPalaceClient IDA database. Review the real segment/window/qword/xref/function results before assigning table semantics. This mock preflight does not close Stage 2.
