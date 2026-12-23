@@ -8730,3 +8730,19 @@ Combined CP71/CP72 preflight:
 **Real CP72 IDA integration is NOT RUN.** The next handoff is one run in the existing SilverPalaceClient IDA database using the immutable CP72 source. The actual report must show the live status of the 15 xrefs, data segments/windows, qword contents, incoming/outgoing references and NameRegistry function boundaries before any table interpretation.
 
 State unchanged: `FIELDCLASS_REGISTRY_IDENTIFIED=NO`; `CONSTRUCTFN_IDENTIFIED=NO`; `ALLOCATION_SIZE_IDENTIFIED=NO`; `GETFIELDSIZE_IDENTIFIED=NO`; `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
+
+
+## CP72 preflight cleanup and repository invariant verification (2026-12-23)
+
+The temporary workflow `.github/workflows/cp72-preflight.yml` was deleted after the combined successful run. Cleanup commit: `bb8200a4af6b9cb6e666e0ce3005279a8d9287a3`.
+
+Final repository verification:
+- HEAD `bb8200a4af6b9cb6e666e0ce3005279a8d9287a3`.
+- Root entries exactly `archive` and `j.txt`.
+- Recursive tree: 673 entries; `truncated=false`.
+- `j.txt` blob unchanged: `14e89f27bdb478bc3e0357b42366823d5b2cc785`.
+- Temporary `.github/workflows/cp72-preflight.yml` and empty `.github` directory absent.
+- CP71 fixed source/test hashes, CP72 source/test hashes, CP72 contract and preflight report were fetched back and matched their pinned blobs.
+- CP72 summary report: `archive/reports/probes/SilverPalace_FFieldClass_Data_Xref_CP72_Preflight_20261223.txt`, blob `7cf0787805c7718131c65d40adb26566429304d0`.
+
+Real CP72 integration is still NOT RUN. The next step is to run the exact immutable CP72 source in the existing SilverPalaceClient IDA database, then analyze the resulting archived data-window report.
