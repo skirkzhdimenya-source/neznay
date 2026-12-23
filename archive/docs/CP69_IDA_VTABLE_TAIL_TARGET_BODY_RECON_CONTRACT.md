@@ -108,3 +108,25 @@ The corrected immutable source and exact pinned matrix passed on a standard publ
 **Handoff is now authorized for real IDA integration.** This mock harness is not a substitute for the user's existing IDA database: the real run must still verify image base, all 431 qwords, 310 function pointers, exact IDA boundaries/names, and the 197 actual function bodies. The script remains read-only and must not modify the IDB. Do not claim real IDA integration until the resulting IDA report is reviewed. Keep all roadmap gates unchanged: `GETFIELDSIZE_IDENTIFIED=NO` unless independent evidence proves it; `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
 
 The matrix and source remain committed for reproducibility, not as authorization to run. Stage 2 OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction BLOCKED.
+
+
+## 8. Real IDA integration result — tail target-body scan complete (2026-12-23)
+
+The real IDA run has now been reviewed. The raw report is archived at `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Tail_TargetBodies_CP69_20261223_043220.txt` (blob `e9c0dfc11efe30167ff39cd3a4e6bfb05fec440f`); findings summary: `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Tail_TargetBodies_CP69_20261223_Findings_Summary.txt`.
+
+- Exact image base and matrix validated: 40 windows, 431 qword rows, 310 function-pointer rows, 206 unique targets.
+- 197 new function bodies inspected; 197/197 decoded completely; zero decode failures or FuncItems errors.
+- Hex-Rays 197/197 OK; no truncation, pseudocode gaps, errors or unavailable results.
+- `IDB_MODIFIED=NO`; no IDB rename/comment/patch/type/structure change and no live process/core/SQLite/debugger access.
+
+Semantic cross-check against the official Unreal Engine 5.5 `FNumericProperty` API:
+- `+0x1A0` matches `IsFloatingPoint()` (true for Float/Double, false for integral numeric property classes).
+- `+0x1A8` matches `IsInteger()` (inverse result pattern).
+- `+0x1B0` matches `GetIntPropertyEnum()`: non-Byte numeric classes return null; ByteProperty returns its qword member at `this + 0x70`.
+- API: https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/CoreUObject/UObject/FNumericProperty?application_version=5.5
+
+These semantic names are recorded as high-confidence API-equivalence identifications; no IDA names were changed. None of these methods is `GetFieldSize`.
+
+**The bounded +0x1A0..+0x1F8 body inspection is complete and did not identify GetFieldSize or a concrete FProperty allocation size.** The +0x160 numeric payload/value-width family remains a separate concept.
+
+Next: stop expanding this tail scan and trace the actual `FField::GetFieldSize` / concrete size path through FFieldClass construction/registration and allocation behavior in the existing static IDA database. Keep all roadmap gates unchanged: `GETFIELDSIZE_IDENTIFIED=NO`; `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
