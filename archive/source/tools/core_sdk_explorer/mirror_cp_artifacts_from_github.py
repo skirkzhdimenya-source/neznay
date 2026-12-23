@@ -57,10 +57,11 @@ def fetch_bytes(url, expected_size, expected_git_blob, destination):
     partial = destination.with_name(
         destination.name + f".{os.getpid()}.download.partial"
     )
+    if partial.exists() or partial.is_symlink():
+        fail(f"refusing pre-existing partial download path: {partial}")
     last_error = None
 
     for attempt in range(1, 5):
-        partial.unlink(missing_ok=True)
         git_digest = hashlib.sha1()
         git_digest.update(f"blob {expected_size}\0".encode("ascii"))
         sha256_digest = hashlib.sha256()
@@ -334,8 +335,10 @@ def main():
     }
     manifest_path = root / "MANIFEST.json"
     manifest_partial = root / f"MANIFEST.json.{os.getpid()}.partial"
+    if manifest_partial.exists() or manifest_partial.is_symlink():
+        fail(f"refusing pre-existing manifest partial: {manifest_partial}")
     encoded = (json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode("utf-8")
-    with manifest_partial.open("wb") as output:
+    with manifest_partial.open("xb") as output:
         output.write(encoded)
         output.flush()
         os.fsync(output.fileno())
