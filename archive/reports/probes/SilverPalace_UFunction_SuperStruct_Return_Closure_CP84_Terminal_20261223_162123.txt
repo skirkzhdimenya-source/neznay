@@ -1,0 +1,56 @@
+SILVER PALACE UFUNCTION SUPERSTRUCT RETURN CLOSURE CP84 — TERMINAL
+CP41_B8_BASELINE={'NO_BIT10_FIELD_FFFF': 13201, 'MATCH_UNIQUE': 9882, 'NO_BIT10_FIELD_NON_SENTINEL': 5}
+CP84_SELF_TESTS=55/55 PASS
+REPOSITORY_BEFORE_ROOT_ENTRIES=['SilverPalace_FFieldClass_Registration_Callback_Flow_CP77_20261223_090620_63079.txt', 'archive', 'j.txt']
+REPOSITORY_BEFORE_J_TXT_BLOB=2ede57ccf837a6f5d1c573ad6671acf51645057a
+REPOSITORY_BEFORE_TREE_ENTRIES=744
+REPOSITORY_BEFORE_TREE_TRUNCATED=false
+REPOSITORY_BEFORE_INVARIANTS=PASS
+INPUT_SilverPalace=VERIFIED path=/tmp/sp_cp84_20261223_162123/SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz bytes=15191073 sha256=a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478 git_blob=8d90ba2217e911cb7416ca0c815a93bc12446e81
+INPUT_SilverPalace=VERIFIED path=/tmp/sp_cp84_20261223_162123/SilverPalace_SDK_UFunction_Header_Survey_CP39_20261221_103305.jsonl.gz bytes=3129643 sha256=bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987 git_blob=f0c7e3624f91a6c9765b9d6f9ce0908acbe33ce5
+INPUT_SilverPalace=VERIFIED path=/tmp/sp_cp84_20261223_162123/SilverPalace_SDK_UFunction_Population_Reconciliation_CP41_20261221_121733.txt bytes=31604 sha256=eb0ad80804944c2b93fb21031382538d8c77d5ca8f658c1807b87e2bc51dc35e git_blob=acea566b2118a562230d3fdc02be55b07daf7a5a
+CP41_B8_BASELINE={'NO_BIT10_FIELD_FFFF': 13201, 'MATCH_UNIQUE': 9882, 'NO_BIT10_FIELD_NON_SENTINEL': 5}
+CP80_SQLITE_PATH=/Users/denisrazuvaev/SilverPalace_SDK_FField_Layout_Model_CP80_20261223_124229_60625.sqlite
+CP80_SQLITE_BYTES=257830912
+CP80_SQLITE_SHA256=292fdf60b64be0f7998992ac9139986e00a29309974af5e9cdaad327d93cd97e
+CP80_SQLITE_QUICK_CHECK=ok
+CP80_SQLITE_POPULATION_COUNTS={'CANONICAL': 132274, 'NESTED': 10784}
+CP80_SQLITE_READ_ONLY=PASS
+CP32_RECORD_COUNTS={'sdk_manifest': 1, 'sdk_type': 40639, 'sdk_chain': 32726, 'sdk_alias': 53, 'sdk_field': 132274}
+CP32_TYPE_ROWS=40639
+CP39_RECORD_COUNTS={'sdk_ufunction_header_survey_manifest': 1, 'sdk_ufunction_header_candidate': 23141, 'sdk_ufunction_child_field_candidate': 53057}
+CP39_UFUNCTION_HEADERS=23141
+CP39_DIRECT_CHILD_FIELDS=53057
+CP39_CP32_UFUNCTION_IDENTITY_AND_SUPERSTRUCT_LINKS=PASS
+CP39_PER_FUNCTION_DIRECT_COUNT_ERRORS=[]
+CP39_PER_FUNCTION_ORDINAL_ERRORS=[]
+CP39_PER_FUNCTION_CHILD_COUNTS_AND_ORDINALS=PASS
+CP39_CP80_FULL_JOIN_ROWS=53057
+CP39_CP80_FULL_JOIN_UNIQUE_FIELD_REFS=53057
+CP39_CP80_FULL_JOIN_EXACT_MATCHES=53057
+CP39_CP80_FULL_JOIN_MISMATCH_ROWS=0
+CP39_CP80_FULL_JOIN_MISMATCH_CATEGORIES={'EXACT_MATCH': 53057}
+CP41_B8_COUNTS_REPRODUCED_FROM_CP39_CP80={'NO_BIT10_FIELD_FFFF': 13201, 'MATCH_UNIQUE': 9882, 'NO_BIT10_FIELD_NON_SENTINEL': 5}
+CP41_B8_BASELINE_REPRODUCED=YES
+CP84_EXCEPTION_FUNCTIONS=[('0x7889F6090', 'Default__LuaFunction'), ('0x78A880C10', 'Default__Function'), ('0x78A880D10', 'Default__DelegateFunction'), ('0x78AB4ED10', 'Default__SparseDelegateFunction'), ('0x78AB55E10', 'Default__LinkerPlaceholderFunction')]
+CP84_ANCESTRY_CLASSIFICATIONS={'NO_INHERITED_RETURN_FOUND': 5}
+CP84_CASE={"chain_stop_reason":"NULL_SUPERSTRUCT","classification":"NO_INHERITED_RETURN_FOUND","direct_return_fields":[],"first_ancestor_with_return":null,"function":{"address":"0x7889F6090","b8_hex":"0x0000","b8_raw_u16":0,"canonical_type_ref":"0x7889F6090","name":"Default__LuaFunction","object_class":"LuaFunction","super_struct_ref":null},"offset_matching_return_fields":[],"return_fields_at_first_ancestor":[],"superstruct_chain_examined":[]}
+CP84_CASE={"chain_stop_reason":"NULL_SUPERSTRUCT","classification":"NO_INHERITED_RETURN_FOUND","direct_return_fields":[],"first_ancestor_with_return":null,"function":{"address":"0x78A880C10","b8_hex":"0x0000","b8_raw_u16":0,"canonical_type_ref":"0x78A880C10","name":"Default__Function","object_class":"Function","super_struct_ref":null},"offset_matching_return_fields":[],"return_fields_at_first_ancestor":[],"superstruct_chain_examined":[]}
+CP84_CASE={"chain_stop_reason":"NULL_SUPERSTRUCT","classification":"NO_INHERITED_RETURN_FOUND","direct_return_fields":[],"first_ancestor_with_return":null,"function":{"address":"0x78A880D10","b8_hex":"0x0000","b8_raw_u16":0,"canonical_type_ref":"0x78A880D10","name":"Default__DelegateFunction","object_class":"DelegateFunction","super_struct_ref":null},"offset_matching_return_fields":[],"return_fields_at_first_ancestor":[],"superstruct_chain_examined":[]}
+CP84_CASE={"chain_stop_reason":"NULL_SUPERSTRUCT","classification":"NO_INHERITED_RETURN_FOUND","direct_return_fields":[],"first_ancestor_with_return":null,"function":{"address":"0x78AB4ED10","b8_hex":"0x0000","b8_raw_u16":0,"canonical_type_ref":"0x78AB4ED10","name":"Default__SparseDelegateFunction","object_class":"SparseDelegateFunction","super_struct_ref":null},"offset_matching_return_fields":[],"return_fields_at_first_ancestor":[],"superstruct_chain_examined":[]}
+CP84_CASE={"chain_stop_reason":"NULL_SUPERSTRUCT","classification":"NO_INHERITED_RETURN_FOUND","direct_return_fields":[],"first_ancestor_with_return":null,"function":{"address":"0x78AB55E10","b8_hex":"0x0000","b8_raw_u16":0,"canonical_type_ref":"0x78AB55E10","name":"Default__LinkerPlaceholderFunction","object_class":"LinkerPlaceholderFunction","super_struct_ref":null},"offset_matching_return_fields":[],"return_fields_at_first_ancestor":[],"superstruct_chain_examined":[]}
+CP80_SQLITE_UNCHANGED=YES
+SQLITE_WRITES=0
+CP84_REPORT=/tmp/sp_cp84_20261223_162123/SilverPalace_UFunction_SuperStruct_Return_Closure_CP84_20261223_162123.txt
+CP84_REPORT_BYTES=6417
+CP84_REPORT_SHA256=ebe0b657ceae58a1fa140a861db24e0a6f3d51b021cc236be241a2caf525e7b5
+CORE_READS=0
+IDA_ACCESS=NO
+LIVE_PROCESS_ACCESS=NO
+SQLITE_WRITES=0
+CP84_STATUS=COMPLETE_REVIEW_REQUIRED
+PROBE_EXIT_STATUS=0
+GITHUB_ARCHIVE_STATUS=PENDING
+CP84_STATUS=COMPLETE_REVIEW_REQUIRED
+PROBE_EXIT_STATUS=0
+GITHUB_ARCHIVE_STATUS=PENDING_AT_TERMINAL_CAPTURE
