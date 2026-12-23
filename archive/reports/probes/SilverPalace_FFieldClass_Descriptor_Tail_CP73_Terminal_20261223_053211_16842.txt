@@ -1,0 +1,163 @@
+PYTHON_VERSION=3.15.2
+CP73_TAG=20261223_053211_16842
+ROADMAP_ITEM=2_FField_FProperty
+SCOPE=BOUNDED_READ_ONLY_EXISTING_CORE_DESCRIPTOR_TAILS
+NO_NEW_CORE_CAPTURE=YES
+LIVE_PROCESS=NO
+IDA_ACCESS=NO
+SQLITE_ACCESS=NO
+GAME_MEMORY_WRITE=NO
+CONTRACT_BLOB=208ac3419486d8af0a226b0c01b94d1bf3f6f475
+GITHUB_AUTH_COMMAND=gh auth status
+GITHUB_AUTH_EXIT=0
+github.com
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+PREFLIGHT_ROOT_ENTRIES=['archive', 'j.txt']
+PREFLIGHT_J_TXT_BLOB=14e89f27bdb478bc3e0357b42366823d5b2cc785
+PREFLIGHT_TREE_ENTRIES=679
+PREFLIGHT_TREE_TRUNCATED=false
+PREFLIGHT_REPOSITORY_INVARIANTS=PASS
+DOWNLOAD_CP73_SOURCE_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/b5e03bfed528dcd822bdd53f5e0bb01212d49f7a/archive/source/tools/core_sdk_explorer/ffieldclass_descriptor_tail_recon_cp73.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/ffieldclass_descriptor_tail_recon_cp73.py
+DOWNLOAD_CP73_SOURCE_EXIT=0
+CP73_SOURCE_COMMIT=b5e03bfed528dcd822bdd53f5e0bb01212d49f7a
+CP73_SOURCE_GIT_BLOB=3afc831569c448a65083c00485e1841bb3dfa911
+CP73_SOURCE_DOWNLOAD=VERIFIED
+DOWNLOAD_CP73_TEST_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/8aa46868c42f151d6aa0bd81f57d10a1c560c0ce/archive/source/tools/core_sdk_explorer/test_ffieldclass_descriptor_tail_recon_cp73.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/test_ffieldclass_descriptor_tail_recon_cp73.py
+DOWNLOAD_CP73_TEST_EXIT=0
+CP73_TEST_COMMIT=8aa46868c42f151d6aa0bd81f57d10a1c560c0ce
+CP73_TEST_GIT_BLOB=21e8640a4fde1bca9ab90de9ef2c68357a2bf284
+CP73_TEST_DOWNLOAD=VERIFIED
+DOWNLOAD_CP73_CONTRACT_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/489aa61a897fa0720050e4f32dd7b94cdcd55c07/archive/docs/CP73_FFIELDCLASS_DESCRIPTOR_TAIL_RECON_CONTRACT.md --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/CP73_FFIELDCLASS_DESCRIPTOR_TAIL_RECON_CONTRACT.md
+DOWNLOAD_CP73_CONTRACT_EXIT=0
+CP73_CONTRACT_COMMIT=489aa61a897fa0720050e4f32dd7b94cdcd55c07
+CP73_CONTRACT_GIT_BLOB=208ac3419486d8af0a226b0c01b94d1bf3f6f475
+CP73_CONTRACT_DOWNLOAD=VERIFIED
+DOWNLOAD_CP69_INVENTORY_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/489aa61a897fa0720050e4f32dd7b94cdcd55c07/archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Recon_CP69_20261222_171315_19005.txt --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/SilverPalace_FProperty_GetFieldSize_VTable_Recon_CP69_20261222_171315_19005.txt
+DOWNLOAD_CP69_INVENTORY_EXIT=0
+CP69_INVENTORY_COMMIT=489aa61a897fa0720050e4f32dd7b94cdcd55c07
+CP69_INVENTORY_GIT_BLOB=0a0421f7c5f6f00abf53602a5b66517cc3e003c2
+CP69_INVENTORY_DOWNLOAD=VERIFIED
+DOWNLOAD_CP15_REPORT_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/489aa61a897fa0720050e4f32dd7b94cdcd55c07/archive/reports/probes/SilverPalace_FField_Full_Chain_Validation_20261220_122450.txt --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/SilverPalace_FField_Full_Chain_Validation_20261220_122450.txt
+DOWNLOAD_CP15_REPORT_EXIT=0
+CP15_REPORT_COMMIT=489aa61a897fa0720050e4f32dd7b94cdcd55c07
+CP15_REPORT_GIT_BLOB=76c2ba7a9f849aea21cb3e86c488468c83f29d2f
+CP15_REPORT_DOWNLOAD=VERIFIED
+DOWNLOAD_DEPENDENCY_1_core_address_space_probe.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/4473c89422e52eaa0e2eda2469b7a13e20c71c8c/archive/source/tools/core_sdk_explorer/core_address_space_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/core_address_space_probe.py
+DOWNLOAD_DEPENDENCY_1_core_address_space_probe.py_EXIT=0
+DEPENDENCY_1_core_address_space_probe.py_COMMIT=4473c89422e52eaa0e2eda2469b7a13e20c71c8c
+DEPENDENCY_1_core_address_space_probe.py_GIT_BLOB=f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147
+DEPENDENCY_1_core_address_space_probe.py_DOWNLOAD=VERIFIED
+DOWNLOAD_DEPENDENCY_2_guobjectarray_discovery_probe.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/4473c89422e52eaa0e2eda2469b7a13e20c71c8c/archive/source/tools/core_sdk_explorer/guobjectarray_discovery_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/guobjectarray_discovery_probe.py
+DOWNLOAD_DEPENDENCY_2_guobjectarray_discovery_probe.py_EXIT=0
+DEPENDENCY_2_guobjectarray_discovery_probe.py_COMMIT=4473c89422e52eaa0e2eda2469b7a13e20c71c8c
+DEPENDENCY_2_guobjectarray_discovery_probe.py_GIT_BLOB=4bb17b8beb7ac35745a1a78aff1e6d4628077838
+DEPENDENCY_2_guobjectarray_discovery_probe.py_DOWNLOAD=VERIFIED
+DOWNLOAD_DEPENDENCY_3_uobject_reflection_relationship_validation_probe.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/4473c89422e52eaa0e2eda2469b7a13e20c71c8c/archive/source/tools/core_sdk_explorer/uobject_reflection_relationship_validation_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/uobject_reflection_relationship_validation_probe.py
+DOWNLOAD_DEPENDENCY_3_uobject_reflection_relationship_validation_probe.py_EXIT=0
+DEPENDENCY_3_uobject_reflection_relationship_validation_probe.py_COMMIT=4473c89422e52eaa0e2eda2469b7a13e20c71c8c
+DEPENDENCY_3_uobject_reflection_relationship_validation_probe.py_GIT_BLOB=183eff7e3d98f88ed36b8a88d598b4f7a3437ce6
+DEPENDENCY_3_uobject_reflection_relationship_validation_probe.py_DOWNLOAD=VERIFIED
+DOWNLOAD_DEPENDENCY_4_ustruct_childproperties_validation_probe.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/4473c89422e52eaa0e2eda2469b7a13e20c71c8c/archive/source/tools/core_sdk_explorer/ustruct_childproperties_validation_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/ustruct_childproperties_validation_probe.py
+DOWNLOAD_DEPENDENCY_4_ustruct_childproperties_validation_probe.py_EXIT=0
+DEPENDENCY_4_ustruct_childproperties_validation_probe.py_COMMIT=4473c89422e52eaa0e2eda2469b7a13e20c71c8c
+DEPENDENCY_4_ustruct_childproperties_validation_probe.py_GIT_BLOB=2baaf1dc62175827f23c89dff91f288f6d42b409
+DEPENDENCY_4_ustruct_childproperties_validation_probe.py_DOWNLOAD=VERIFIED
+DOWNLOAD_DEPENDENCY_5_ffield_full_chain_validation_probe.py_COMMAND=curl --fail --location --silent --show-error --retry 2 --connect-timeout 20 https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/4473c89422e52eaa0e2eda2469b7a13e20c71c8c/archive/source/tools/core_sdk_explorer/ffield_full_chain_validation_probe.py --output /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/ffield_full_chain_validation_probe.py
+DOWNLOAD_DEPENDENCY_5_ffield_full_chain_validation_probe.py_EXIT=0
+DEPENDENCY_5_ffield_full_chain_validation_probe.py_COMMIT=4473c89422e52eaa0e2eda2469b7a13e20c71c8c
+DEPENDENCY_5_ffield_full_chain_validation_probe.py_GIT_BLOB=a7d8212da067a503290b2f38f96cb7b2656da1ae
+DEPENDENCY_5_ffield_full_chain_validation_probe.py_DOWNLOAD=VERIFIED
+PY_COMPILE_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 -m py_compile /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/ffieldclass_descriptor_tail_recon_cp73.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/test_ffieldclass_descriptor_tail_recon_cp73.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/core_address_space_probe.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/guobjectarray_discovery_probe.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/uobject_reflection_relationship_validation_probe.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/ustruct_childproperties_validation_probe.py /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/ffield_full_chain_validation_probe.py
+PY_COMPILE_EXIT=0
+PY_COMPILE_FILES=7
+PY_COMPILE=PASS
+SYNTAX_TESTED=YES
+CP73_SOURCE_SELF_TEST_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/ffieldclass_descriptor_tail_recon_cp73.py --self-test
+CP73_SOURCE_SELF_TEST_EXIT=0
+CP73_SELF_TEST=PASS
+CP73_SELF_TEST_CASES=5
+CP73_SOURCE_SELF_TEST_STATUS=PASS
+CP73_MOCK_TESTS_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/test_ffieldclass_descriptor_tail_recon_cp73.py
+CP73_MOCK_TESTS_EXIT=0
+test_ambiguous_descriptor_is_partial (__main__.CP73Tests.test_ambiguous_descriptor_is_partial) ... ok
+test_exact_input_matrix_and_controls (__main__.CP73Tests.test_exact_input_matrix_and_controls) ... ok
+test_forbidden_runtime_imports_absent (__main__.CP73Tests.test_forbidden_runtime_imports_absent) ... ok
+test_mock_full_run_completes_31_descriptors (__main__.CP73Tests.test_mock_full_run_completes_31_descriptors) ... ok
+test_qword_classification_preserves_null_and_unmapped (__main__.CP73Tests.test_qword_classification_preserves_null_and_unmapped) ... ok
+test_raw_prefix_mismatch_is_partial (__main__.CP73Tests.test_raw_prefix_mismatch_is_partial) ... ok
+test_report_is_never_overwritten (__main__.CP73Tests.test_report_is_never_overwritten) ... ok
+test_short_tail_read_is_partial (__main__.CP73Tests.test_short_tail_read_is_partial) ... ok
+test_unmapped_descriptor_is_partial (__main__.CP73Tests.test_unmapped_descriptor_is_partial) ... ok
+test_window_clips_at_next_descriptor (__main__.CP73Tests.test_window_clips_at_next_descriptor) ... ok
+test_window_clips_at_segment_end (__main__.CP73Tests.test_window_clips_at_segment_end) ... ok
+test_wrong_decoded_name_is_partial (__main__.CP73Tests.test_wrong_decoded_name_is_partial) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.008s
+
+OK
+UNIT_TESTED=YES
+MOCK_INTEGRATION_TESTED=YES
+REAL_CORE_INTEGRATION=ABOUT_TO_RUN
+CP73_REAL_CORE_PROBE_COMMAND=/opt/homebrew/opt/python@3.15/bin/python3.15 /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/ffieldclass_descriptor_tail_recon_cp73.py --report /var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FFieldClass_Descriptor_Tail_CP73_20261223_053211_16842.txt --tag 20261223_053211_16842
+CP73_REAL_CORE_PROBE_EXIT=1
+SILVER PALACE FFIELDCLASS DESCRIPTOR-TAIL RAW RECONNAISSANCE — CP73
+Purpose: inspect only the bounded, previously unread tail of 31 CP69-inventoried runtime descriptors.
+All descriptor-tail bytes/qwords are raw observations; no member or allocation semantics are assigned.
+Source: existing core + existing read-only registry helper; no IDA, SQLite or live process access.
+CP73_TAG=20261223_053211_16842
+CONTRACT_PATH=archive/docs/CP73_FFIELDCLASS_DESCRIPTOR_TAIL_RECON_CONTRACT.md
+CONTRACT_BLOB=208ac3419486d8af0a226b0c01b94d1bf3f6f475
+CP69_INVENTORY_PATH=archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Recon_CP69_20261222_171315_19005.txt
+CP69_INVENTORY_BLOB=0a0421f7c5f6f00abf53602a5b66517cc3e003c2
+CP15_REPORT_PATH=archive/reports/probes/SilverPalace_FField_Full_Chain_Validation_20261220_122450.txt
+CP15_REPORT_BLOB=76c2ba7a9f849aea21cb3e86c488468c83f29d2f
+CP15_SOURCE_BLOB=a7d8212da067a503290b2f38f96cb7b2656da1ae
+CP14_SOURCE_BLOB=2baaf1dc62175827f23c89dff91f288f6d42b409
+DEPENDENCY_COMMIT=4473c89422e52eaa0e2eda2469b7a13e20c71c8c
+EXPECTED_DESCRIPTOR_COUNT=31
+
+CP73_STATUS=FAILED
+ERROR=RuntimeError: Existing committed registry gzip not found: /tmp/SilverPalace_UObject_Registry_20261220.jsonl.gz
+CORE_ACCESS=READ_ONLY_OR_NOT_STARTED
+CORE_MODIFIED=NO
+NEW_CORE_CAPTURE=NO
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+DEBUGGER_USED=NO
+GAME_MEMORY_WRITTEN=NO
+IDA_ACCESSED=NO
+SQLITE_ACCESSED=NO
+FIELDCLASS_REGISTRY_IDENTIFIED=NO
+CONSTRUCTFN_IDENTIFIED=NO
+ALLOCATION_SIZE_IDENTIFIED=NO
+GETFIELDSIZE_IDENTIFIED=NO
+FPropertyLayoutValidated=NO
+STAGE_2=OPEN
+STAGE_3_UFUNCTION=BLOCKED
+TRACEBACK:
+Traceback (most recent call last):
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/ffieldclass_descriptor_tail_recon_cp73.py", line 487, in main
+    report_text, clipboard_status = run(output, clipboard=True)
+                                    ~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/ffieldclass_descriptor_tail_recon_cp73.py", line 357, in run
+    fd, data, space, objects, groups, chunks, blocks, current_block, current_cursor = cp15.initialize_core()
+                                                                                      ~~~~~~~~~~~~~~~~~~~~^^
+  File "/private/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/ffield_full_chain_validation_probe.py", line 391, in initialize_core
+    fail(f"Existing committed registry gzip not found: {DATASET}")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/ffield_full_chain_validation_probe.py", line 33, in fail
+    raise RuntimeError(message)
+RuntimeError: Existing committed registry gzip not found: /tmp/SilverPalace_UObject_Registry_20261220.jsonl.gz
+REPORT_PATH=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FFieldClass_Descriptor_Tail_CP73_20261223_053211_16842.txt
+PROBE_EXIT_STATUS=1
+CP73_STATUS=FAILED
+REPORT_LOCAL=/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/SilverPalace_FFieldClass_Descriptor_Tail_CP73_20261223_053211_16842.txt
+REPORT_BYTES=2942
+REPORT_SHA256=367ac3a863b0f08f376ace0d7e0b991bfba77307aeba0d85e8aa141a194630df
+REPORT_GIT_BLOB=2f857745b5b3b8ac1e65fc9455d59a85a2f758e0
+PROBE_RESULT=PARTIAL_OR_FAILED_REPORT_PRESERVED
