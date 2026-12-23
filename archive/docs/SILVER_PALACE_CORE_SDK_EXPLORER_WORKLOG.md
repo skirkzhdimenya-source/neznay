@@ -10066,8 +10066,8 @@ CP29 `UFUNCTION_TYPES` классифицировал строки по `object_
 ### Immutable source and guide
 
 - Source: `archive/source/tools/core_sdk_explorer/ufunction_d8_dataref_trace_ida_cp85.py`
-- Immutable source commit: `b844d855e233c1d8c81cd341267ce87dc37bb828`
-- Source Git blob: `109f7c00688809346c4378f74f2d837fe75f3428`
+- Immutable source commit: `0e81e21e99fd47af8b3f21f4da9d9ea81e37332c`
+- Source Git blob: `0cbf03cfdf075e7dcbf4fcffe1c3441f0b1ce1b1`
 - Guide: `archive/docs/SILVER_PALACE_SDK_UFUNCTION_D8_DATAREF_TRACE_CP85.md`
 - Guide Git blob: `015661b1774f04d5fdc49b43c5424cf96c2b8cc1`
 - Both files were read back from GitHub `main`.
