@@ -69,9 +69,7 @@ EXPECTED_CDO_NAMES = {
 
 FUNC_NATIVE_MASK = 0x00000400
 OBJECT_RF_CLASS_DEFAULT_OBJECT = 0x00000010
-OWNER_KIND_BY_CLASS = {
-    "Class": "UCLASS",
-    "WidgetBlueprintGeneratedClass": "UCLASS",
+EXTERNAL_OWNER_KIND_BY_CLASS = {
     "Package": "Package",
     "LuaOverridesClass": "LuaOverridesClass",
 }
@@ -254,8 +252,81 @@ def decode_cp39_header(row, address: int):
     return flags, func, classification
 
 
+def classify_owner_stub(outer, cp32_types, function_address: int, function_name: str):
+    """Classify Outer by CP32 sdk_type category first, then external owner class."""
+    if not isinstance(outer, dict) or not outer:
+        return None, {"OwnerClassType": "<EMPTY>", "Reason": "EMPTY_OUTER"}
+
+    owner_class_type = outer.get("object_class")
+    owner_name = outer.get("name")
+    address_value = outer.get("address")
+
+    if not isinstance(owner_class_type, str) or not owner_class_type.strip():
+        return None, {"OwnerClassType": "<EMPTY>", "Reason": "EMPTY_OWNER_CLASS_TYPE"}
+
+    if address_value in (None, "", 0, "0", "0x0"):
+        return None, {"OwnerClassType": owner_class_type, "Reason": "EMPTY_OUTER_ADDRESS"}
+
+    try:
+        owner_address = parse_address(
+            address_value,
+            f"CP32 source_metadata.outer.address at 0x{function_address:X}",
+        )
+    except Exception as error:
+        return None, {
+            "OwnerClassType": owner_class_type,
+            "Reason": f"INVALID_OUTER_ADDRESS:{error}",
+        }
+
+    sdk_type = cp32_types.get(owner_address)
+    if sdk_type is not None:
+        if sdk_type.get("source_category") == "UCLASS":
+            return {
+                "owner_va": owner_address,
+                "owner_name": owner_name or "",
+                "owner_class_type": owner_class_type,
+                "owner_kind": "UCLASS",
+            }, None
+        return None, {
+            "OwnerClassType": owner_class_type,
+            "Reason": "OUTER_IN_SDK_TYPE_BUT_NOT_UCLASS",
+            "SDKTypeCategory": sdk_type.get("source_category"),
+        }
+
+    external_kind = EXTERNAL_OWNER_KIND_BY_CLASS.get(owner_class_type)
+    if external_kind is not None:
+        return {
+            "owner_va": owner_address,
+            "owner_name": owner_name or "",
+            "owner_class_type": owner_class_type,
+            "owner_kind": external_kind,
+        }, None
+
+    return None, {
+        "OwnerClassType": owner_class_type,
+        "Reason": "UNSUPPORTED_EXTERNAL_OWNER_CLASS",
+    }
+
+
+def summarize_invalid_owners(invalid):
+    grouped = collections.defaultdict(list)
+    for item in invalid:
+        class_type = item.get("OwnerClassType") or "<EMPTY>"
+        grouped[class_type].append(item)
+    return {
+        class_type: {
+            "count": len(items),
+            "reason_counts": dict(sorted(collections.Counter(
+                item.get("Reason", "UNKNOWN") for item in items
+            ).items())),
+            "examples": items[:3],
+        }
+        for class_type, items in sorted(grouped.items())
+    }
+
+
 def collect_owner_stubs(cp32_types, cp39_headers):
-    """Use source_metadata.outer; aggregate every missing or unsupported Outer."""
+    """Collect all owner issues; never emit an unbounded per-function error list."""
     owners = {}
     invalid = []
 
@@ -266,67 +337,123 @@ def collect_owner_stubs(cp32_types, cp39_headers):
         metadata = cp32.get("source_metadata")
         outer = metadata.get("outer") if isinstance(metadata, dict) else None
 
-        if not isinstance(outer, dict) or not outer:
+        owner, issue = classify_owner_stub(
+            outer,
+            cp32_types,
+            address,
+            header.get("name") or "",
+        )
+        if issue is not None:
             invalid.append({
                 "UFunctionVA": display_address(address),
                 "FunctionName": header.get("name") or "",
-                "OuterVA": "",
-                "OwnerName": "",
-                "OwnerObjectClass": "",
-                "Reason": "EMPTY_OUTER",
+                "OuterVA": str(outer.get("address") or "") if isinstance(outer, dict) else "",
+                "OwnerName": str(outer.get("name") or "") if isinstance(outer, dict) else "",
+                **issue,
             })
-            continue
-
-        owner_class = outer.get("object_class")
-        if not isinstance(owner_class, str) or owner_class not in OWNER_KIND_BY_CLASS:
-            invalid.append({
-                "UFunctionVA": display_address(address),
-                "FunctionName": header.get("name") or "",
-                "OuterVA": str(outer.get("address") or ""),
-                "OwnerName": str(outer.get("name") or ""),
-                "OwnerObjectClass": str(owner_class or ""),
-                "Reason": "UNSUPPORTED_OWNER_CLASS",
-            })
-            continue
-
-        owner_address = 0
-        owner_address_value = outer.get("address")
-        if owner_address_value not in (None, "", 0, "0", "0x0"):
-            try:
-                owner_address = parse_address(
-                    owner_address_value,
-                    f"CP32 source_metadata.outer.address at 0x{address:X}",
-                    allow_null=True,
-                )
-            except Exception:
-                owner_address = 0
-
-        owners[address] = {
-            "owner_va": owner_address,
-            "owner_name": outer.get("name") or "",
-            "owner_object_class": owner_class,
-            "owner_kind": OWNER_KIND_BY_CLASS[owner_class],
-        }
+        else:
+            owners[address] = owner
 
     if invalid:
+        grouped = summarize_invalid_owners(invalid)
         lines = [
             f"CP86_INVALID_OUTER_COUNT={len(invalid)}",
-            "CP86_INVALID_OUTER_CASES_BEGIN",
+            f"CP86_INVALID_OUTER_CLASS_COUNT={len(grouped)}",
+            "CP86_INVALID_OUTER_SUMMARY_BEGIN",
         ]
-        for item in invalid:
+        for class_type, summary in grouped.items():
             lines.append(
-                "INVALID_OUTER "
-                f"UFunctionVA={item['UFunctionVA']} "
-                f"FunctionName={item['FunctionName']!r} "
-                f"OuterVA={item['OuterVA']!r} "
-                f"OwnerName={item['OwnerName']!r} "
-                f"OwnerObjectClass={item['OwnerObjectClass']!r} "
-                f"Reason={item['Reason']}"
+                f"INVALID_OUTER_CLASS OwnerClassType={class_type!r} "
+                f"count={summary['count']} reasons={summary['reason_counts']!r}"
             )
-        lines.append("CP86_INVALID_OUTER_CASES_END")
+            for example in summary["examples"]:
+                lines.append(
+                    "  EXAMPLE "
+                    f"UFunctionVA={example['UFunctionVA']} "
+                    f"FunctionName={example['FunctionName']!r} "
+                    f"OuterVA={example['OuterVA']!r} "
+                    f"OwnerName={example['OwnerName']!r} "
+                    f"Reason={example['Reason']}"
+                )
+        lines.append("CP86_INVALID_OUTER_SUMMARY_END")
         fail("\n".join(lines))
 
     return owners
+
+
+def self_test_owner_classification():
+    """Exercise all three OwnerKinds and the failure-summary contract."""
+    fake_types = {
+        0x1000: {"record_type": "sdk_type", "source_category": "UCLASS", "object_class": "Class"},
+        0x1010: {"record_type": "sdk_type", "source_category": "UCLASS", "object_class": "WidgetBlueprintGeneratedClass"},
+        0x1020: {"record_type": "sdk_type", "source_category": "UCLASS", "object_class": "BlueprintGeneratedClass"},
+        0x1030: {"record_type": "sdk_type", "source_category": "UCLASS", "object_class": "AnimBlueprintGeneratedClass"},
+        0x1040: {"record_type": "sdk_type", "source_category": "UCLASS", "object_class": "FutureGeneratedClassSubclass"},
+        0x1050: {"record_type": "sdk_type", "source_category": "UCLASS", "object_class": "AnyOtherClassSubclass"},
+        0x1060: {"record_type": "sdk_type", "source_category": "USCRIPTSTRUCT", "object_class": "ScriptStruct"},
+    }
+    cases = [
+        ({"address": "0x1000", "name": "NativeClass", "object_class": "Class"}, "UCLASS"),
+        ({"address": "0x1010", "name": "WidgetBP", "object_class": "WidgetBlueprintGeneratedClass"}, "UCLASS"),
+        ({"address": "0x1020", "name": "BP_Class", "object_class": "BlueprintGeneratedClass"}, "UCLASS"),
+        ({"address": "0x1030", "name": "ABP_Class", "object_class": "AnimBlueprintGeneratedClass"}, "UCLASS"),
+        ({"address": "0x1040", "name": "FutureBP", "object_class": "FutureGeneratedClassSubclass"}, "UCLASS"),
+        ({"address": "0x1050", "name": "OtherClass", "object_class": "AnyOtherClassSubclass"}, "UCLASS"),
+        ({"address": "0x2000", "name": "/Script/Engine", "object_class": "Package"}, "Package"),
+        ({"address": "0x2010", "name": "LUA_OVERRIDES_BP_Test_C", "object_class": "LuaOverridesClass"}, "LuaOverridesClass"),
+    ]
+    for index, (outer, expected_kind) in enumerate(cases, 1):
+        owner, issue = classify_owner_stub(outer, fake_types, 0x8000 + index * 0x10, f"Fn{index}")
+        if issue is not None or owner["owner_kind"] != expected_kind:
+            fail(f"CP86_OWNER_SELF_TEST_FAILED=case:{index},owner:{owner!r},issue:{issue!r}")
+        if owner["owner_class_type"] != outer["object_class"]:
+            fail(f"CP86_OWNER_CLASS_TYPE_SELF_TEST_FAILED=case:{index}")
+
+    invalid = []
+    for index in range(7):
+        _owner, issue = classify_owner_stub(
+            {"address": f"0x{0x3000 + index * 0x10:X}",
+             "name": f"Unknown{index}", "object_class": "UnsupportedExternalClass"},
+            fake_types, 0x9000 + index * 0x10, f"BadFn{index}",
+        )
+        invalid.append({
+            "UFunctionVA": f"0x{0x9000 + index * 0x10:X}",
+            "FunctionName": f"BadFn{index}",
+            **issue,
+        })
+    _owner, issue = classify_owner_stub(None, fake_types, 0xA000, "EmptyOuter")
+    invalid.append({
+        "UFunctionVA": "0xA000",
+        "FunctionName": "EmptyOuter",
+        **issue,
+    })
+    _owner, issue = classify_owner_stub(
+        {"address": "0x1060", "name": "NotAClass", "object_class": "ScriptStruct"},
+        fake_types, 0xA010, "OuterIsStruct",
+    )
+    invalid.append({
+        "UFunctionVA": "0xA010",
+        "FunctionName": "OuterIsStruct",
+        **issue,
+    })
+
+    summary = summarize_invalid_owners(invalid)
+    if summary["UnsupportedExternalClass"]["count"] != 7:
+        fail("CP86_OWNER_SELF_TEST_INVALID_CLASS_COUNT_FAILED")
+    if len(summary["UnsupportedExternalClass"]["examples"]) != 3:
+        fail("CP86_OWNER_SELF_TEST_EXAMPLE_CAP_FAILED")
+    if summary["<EMPTY>"]["count"] != 1:
+        fail("CP86_OWNER_SELF_TEST_EMPTY_OUTER_FAILED")
+    if summary["ScriptStruct"]["reason_counts"] != {"OUTER_IN_SDK_TYPE_BUT_NOT_UCLASS": 1}:
+        fail("CP86_OWNER_SELF_TEST_NON_UCLASS_SDK_TYPE_FAILED")
+
+    print("CP86_OWNER_CLASSIFICATION_SELF_TEST=PASS")
+    print(f"CP86_OWNER_CLASSIFICATION_SELF_TEST_CASES={len(cases)}")
+    print("CP86_OWNER_CLASSIFICATION_SELF_TEST_KINDS=UCLASS,Package,LuaOverridesClass")
+    print("CP86_OWNER_CLASSIFICATION_INVALID_SUMMARY=PASS_MAX_3_EXAMPLES_PER_CLASS")
+
+
+
 
 def build_rows(cp32_types, cp39_headers):
     owners = collect_owner_stubs(cp32_types, cp39_headers)
@@ -372,7 +499,7 @@ def build_rows(cp32_types, cp39_headers):
         flags, func, classification = decode_cp39_header(header, address)
         owner = owners[address]
         owner_name = owner["owner_name"]
-        owner_class = owner["owner_object_class"]
+        owner_class_type = owner["owner_class_type"]
         owner_kind = owner["owner_kind"]
         owner_address = owner["owner_va"]
 
@@ -390,7 +517,7 @@ def build_rows(cp32_types, cp39_headers):
             "FunctionObjectClass": header.get("object_class") or "",
             "OwnerVA": display_address(owner_address),
             "OwnerName": owner_name,
-            "OwnerObjectClass": owner_class,
+            "OwnerClassType": owner_class_type,
             "OwnerKind": owner_kind,
             "CanonicalTypeRef": display_address(canonical_ref),
             "AliasOf": display_address(alias_of),
@@ -471,7 +598,7 @@ def write_outputs(rows, report, output_dir: Path, report_dir: Path):
     columns = [
         "RecordRole", "Population", "UFunctionVA", "FunctionName",
         "FunctionObjectClass", "OwnerVA", "OwnerName",
-        "OwnerObjectClass", "OwnerKind", "CanonicalTypeRef",
+        "OwnerClassType", "OwnerKind", "CanonicalTypeRef",
         "AliasOf", "ObjectFlagsRaw", "IsClassDefaultObject",
         "FunctionFlagsRaw", "FUNC_Native", "FuncRuntimeVA", "FuncIDA_EA",
         "FuncTargetClassification", "CanonicalFunctionsAtAddress",
@@ -511,6 +638,7 @@ def build(args):
     delta_nonnative = nonnative_count - 3_756
 
     owner_kind_counts = collections.Counter(item[1]["OwnerKind"] for item in joined)
+    owner_class_type_counts = collections.Counter(item[1]["OwnerClassType"] for item in joined)
     owner_kind_counts_by_role = {
         role: dict(collections.Counter(
             row["OwnerKind"] for row in (canonical_rows if role == "CANONICAL_CALLABLE" else alias_rows if role == "ALIAS" else cdo_rows)
@@ -544,6 +672,7 @@ def build(args):
         f"ALIASES={len(alias_rows)}",
         f"CDO_EXCLUDED={len(cdo_rows)}",
         f"OWNER_KIND_COUNTS={dict(sorted(owner_kind_counts.items()))!r}",
+        f"OWNER_CLASS_TYPE_COUNTS={dict(sorted(owner_class_type_counts.items()))!r}",
         f"OWNER_KIND_COUNTS_BY_ROLE={owner_kind_counts_by_role!r}",
         f"CANONICAL_DELEGATEFUNCTION_PACKAGE_OWNER_ROWS={canonical_delegatefunction_package_owners}",
         f"CANONICAL_LUAOVERRIDES_OWNER_ROWS={canonical_luaoverride_owners}",
@@ -597,6 +726,7 @@ def main():
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
     parser.add_argument("--report-dir", type=Path, default=DEFAULT_REPORT_DIR)
     args = parser.parse_args()
+    self_test_owner_classification()
     build(args)
 
 
