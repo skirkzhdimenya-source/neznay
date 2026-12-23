@@ -10006,3 +10006,55 @@ These tests do not constitute an integration run against the user's local CP80 d
 ### Next bounded operation
 
 After CP84's actual report, terminal and receipt are inspected, CP85 will statically inspect the two unresolved CP42 data-reference sites to the dominant `+0xD8` target: `0x10129D108` and `0x1013EF350`. No bulk IDA renames or UFunction member-name promotion is authorized.
+
+
+## CP84 actual run: пять исключений +0xB8 оказались UFunction CDO — 2026-12-23
+
+Фактический Mac-запуск CP84 завершён с `PROBE_EXIT_STATUS=0`, архивирование трёх артефактов подтвердило Git blob и byte-identical readback. Исторический статус пробы: `CP84_STATUS=COMPLETE_REVIEW_REQUIRED`; это не переименовывать в PASS.
+
+### Проверенный результат интеграции
+
+- CP80: read-only, `quick_check=ok`, исходный SHA-256 `292fdf60b64be0f7998992ac9139986e00a29309974af5e9cdaad327d93cd97e` сохранился; SQLite writes = 0.
+- CP39 -> CP80: 53,057 прямых ChildProperties строк, 53,057 точных однозначных совпадений, 0 mismatches.
+- CP41 +0xB8 baseline воспроизведён: 13,201 `NO_BIT10_FIELD_FFFF`, 9,882 `MATCH_UNIQUE`, пять `NO_BIT10_FIELD_NON_SENTINEL`.
+- Пять исключений имели +0xB8=0, 0 прямых полей и `SuperStruct=null`.
+- CP84 report: `archive/reports/probes/SilverPalace_UFunction_SuperStruct_Return_Closure_CP84_20261223_162123.txt`, Git blob `88ce12f767954891d7b8c666cb98622198138029`.
+- Terminal log: `archive/reports/probes/SilverPalace_UFunction_SuperStruct_Return_Closure_CP84_Terminal_20261223_162123.txt`, Git blob `d9d319ecb83a44a284d7de84916bed5122dcb9e8`.
+- Finalization receipt: `archive/reports/probes/SilverPalace_UFunction_SuperStruct_Return_Closure_CP84_Finalization_20261223_162123.txt`, Git blob `1274320d84e89dd497db3e3094066670469f737c`.
+- Все три артефакта имеют статус VERIFIED; финальная проверка репозитория PASS.
+
+### CP84R1 — CDO identity подтверждена сырым UObject header
+
+Follow-up audit: `archive/reports/probes/SilverPalace_UFunction_ClassDefaultObject_Audit_CP84R1_20261223.txt`, Git blob `4da0008eb3ac9afeec7e0cfb0eca6086cab83e4c`.
+
+Пять адресов:
+- `0x7889F6090 Default__LuaFunction`
+- `0x78A880C10 Default__Function`
+- `0x78A880D10 Default__DelegateFunction`
+- `0x78AB4ED10 Default__SparseDelegateFunction`
+- `0x78AB55E10 Default__LinkerPlaceholderFunction`
+
+CP27 exporter читает raw header размером 0x60 непосредственно из `node["va"]`; CP32 сохраняет `raw_header_hex` внутри `source_metadata`. У каждого из пяти объектов:
+- little-endian uint32 по +0x08 равен `0x31`;
+- +0x0C совпадает с `registry_index`;
+- +0x10 совпадает с `class_object.address`;
+- +0x20 совпадает с `outer.address`.
+
+По документированным Unreal `EObjectFlags`: `0x01=RF_Public`, `0x10=RF_ClassDefaultObject`, `0x20=RF_ArchetypeObject`. Следовательно `0x31` подтверждает CDO identity, а не только соглашение имени `Default__`. В каждом из пяти случаев также `SuperStruct=null`, `ChildProperties head=0`, `field_count=0`, owner dword candidates +0x58/+0x5C равны нулю.
+
+CP29 `UFUNCTION_TYPES` классифицировал строки по `object_class` и не фильтровал `RF_ClassDefaultObject`; поэтому эти пять CDO вошли в CP32/CP39/CP41 UFUNCTION population. CP41 независимо показывает ровно пять `+0xD8=NULL` строк с теми же пятью именами.
+
+### Семантическое следствие
+
+Эти пять исключений CP84 — не обычные callable UFunction с потерянной цепочкой наследования. Это CDO для пяти UFunction-классов. Сохранять их в общем UObject/reflection inventory, но исключать из популяции callable UFunction для анализа параметров и ReturnValueOffset по проверенному `ObjectFlags & 0x10`, а не по префиксу имени.
+
+Не менять задним числом CP84 report или CP41. Статусы остаются:
+- `CP84_STATUS=COMPLETE_REVIEW_REQUIRED`;
+- `RETURN_VALUE_OFFSET_VALIDATED=NO`;
+- UFunction semantic overlay / SDK export не создан.
+
+Это закрывает объяснение пяти исключений, но само по себе не доказывает полную валидацию ReturnValueOffset для всех обычных функций. Stage 2 не открывать.
+
+### Следующий ограниченный шаг
+
+После фиксации CP84R1 следующий отдельный шаг — CP85: статический read-only анализ IDA двух data-reference ячеек из CP42: `0x10129D108` и `0x1013EF350`. Без bulk renames и IDB mutation.
