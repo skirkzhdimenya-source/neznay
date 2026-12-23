@@ -1,0 +1,9 @@
+SILVER PALACE CP75 FAILURE FINALIZATION RECEIPT
+CP75_TAG=20261223_075145_63079
+IDB_MODIFIED=NO
+FAILURE_REPORT_ARCHIVE={"blob": "7b600e681adcc12705ddff7ee1ceb49e91c0584e", "bytes": 1325, "commit": "dd21624e642847da5e561c7f7c7090bcbccaae44", "j_txt_blob": "14e89f27bdb478bc3e0357b42366823d5b2cc785", "path": "archive/reports/probes/SilverPalace_FFieldClass_ConstructFn_IDA_Association_CP75_FAILURE_20261223_075145_63079.txt", "sha256": "4b69a5e8bf67e3087125233caab2b41631254442722351d2731329bd24000753", "status": "UPLOADED_AND_VERIFIED", "tree_entries": 696}
+FAILURE_LOG_ARCHIVE={"blob": "04b0370fff8c45a00e6f6dd9ce9833b765a706b8", "bytes": 1326, "commit": "3bc17ae18fa8499e61a123e0198d7c444c174037", "j_txt_blob": "14e89f27bdb478bc3e0357b42366823d5b2cc785", "path": "archive/reports/probes/SilverPalace_FFieldClass_ConstructFn_IDA_Association_CP75_FAILURE_Terminal_20261223_075145_63079.txt", "sha256": "01ec679dc170fcb9aa0b68359881244fdbf70521b4bf9624ab21c260ad9b1d01", "status": "UPLOADED_AND_VERIFIED", "tree_entries": 697}
+CONSTRUCTFN_IDENTIFIED=NO
+FPropertyLayoutValidated=NO
+STAGE_2=OPEN
+STAGE_3_UFUNCTION=BLOCKED
