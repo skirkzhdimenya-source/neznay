@@ -10205,9 +10205,9 @@ Native +0xD8 entries must be exported as native function/exec-thunk addresses, n
 ## CP86 — native UFunction address map
 
 - Source: `archive/source/tools/core_sdk_explorer/ufunction_native_address_map_cp86.py`
-- Current source blob: `4b3db2407dfa6540754c9de97c58738fcf9c94ff`
-- Current source commit: `e69950d7f9ec39ddaf11c0f59e7cb90bc57c8076`
-- Status: `PREPARED_NOT_RUN_AFTER_OWNER_KIND_REVISION`. The previous local run stopped at the now-superseded owner join; it produced no CSV or report.
+- Current source blob: `e11fe5ea8fcce8014f68622c1b9d36f4298e52fb`
+- Current source commit: `2152304fb794d2162a41f83afeda1ea7dd34873a`
+- Status: `PREPARED_NOT_RUN_AFTER_OWNER_KIND_REVISION`. The earlier local run stopped at the now-superseded owner join; it produced no CSV or report.
 - CP32/CP39 inputs remain pinned by exact size, SHA-256, Git blob, JSONL record counts and producer manifest contracts. Each UFunction still joins to its CP32 `sdk_type` row, but owner identity is now taken directly from that row's `source_metadata.outer`; owner membership in `sdk_type` is not required.
 - Valid `OwnerKind` mapping: `Class` / `WidgetBlueprintGeneratedClass` → `UCLASS`; `Package` → `Package`; `LuaOverridesClass` → `LuaOverridesClass`. Name and object class are taken from `source_metadata.outer`.
 - Empty Outer stubs and unsupported owner classes are collected across the full UFunction population and reported together before stopping. Other permitted Outer groups are retained in the CSV; none are filtered by owner class.
