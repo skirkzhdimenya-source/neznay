@@ -587,9 +587,9 @@ def inspect_cross_database_join_contract(db37: sqlite3.Connection, db38: sqlite3
             LEFT JOIN cp37.sdk_field p ON p.address=r.parent_field_ref
             LEFT JOIN main.sdk_nested_ffield n ON n.address=r.nested_field_ref
             WHERE p.address IS NULL OR n.address IS NULL
-               OR p.field_name!=r.parent_field_name OR p.field_class!=r.parent_field_class
-               OR n.field_name!=r.nested_field_name OR n.field_class!=r.nested_field_class
-               OR n.owner_parent_field_ref!=r.parent_field_ref
+               OR p.field_name IS NOT r.parent_field_name OR p.field_class IS NOT r.parent_field_class
+               OR n.field_name IS NOT r.nested_field_name OR n.field_class IS NOT r.nested_field_class
+               OR n.owner_parent_field_ref IS NOT r.parent_field_ref
         """).fetchone()[0],
         "property_reference_source_orphans": db37.execute("""
             SELECT COUNT(*) FROM sdk_property_ref r
@@ -599,7 +599,7 @@ def inspect_cross_database_join_contract(db37: sqlite3.Connection, db38: sqlite3
         "property_reference_source_identity_mismatches": db37.execute("""
             SELECT COUNT(*) FROM sdk_property_ref r
             JOIN sdk_field f ON f.address=r.source_field_ref
-            WHERE r.source_field_class!=f.field_class OR r.source_owner_type_ref!=f.owner_type_ref
+            WHERE r.source_field_class IS NOT f.field_class OR r.source_owner_type_ref IS NOT f.owner_type_ref
         """).fetchone()[0],
         "property_reference_ffield_target_orphans": db38.execute("""
             SELECT COUNT(*) FROM cp37.sdk_property_ref p
