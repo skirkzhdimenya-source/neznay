@@ -8523,3 +8523,33 @@ Successful Actions run:
 - The temporary workflow was deleted in cleanup commit 165c8ab14c7245ce724d3e8f3aa14a8bafd2c6e7; root invariant was restored and rechecked.
 
 **Handoff status: READY FOR REAL IDA INTEGRATION.** This does not claim a real IDA run. Next, run the exact immutable source against the existing IDA database using the pinned JSON in /tmp, then review the produced report. Do not modify the IDB. Until the real report is reviewed, keep GETFIELDSIZE_IDENTIFIED=NO, FPropertyLayoutValidated=NO, Stage 2 OPEN, and Stage 3/UFunction BLOCKED.
+
+
+## CP69 tail target-body consumer — real IDA integration complete; GetFieldSize still unresolved (2026-12-23)
+
+The user ran the immutable consumer against the existing static SilverPalaceClient IDA database. The full report was uploaded to the repository; it was moved out of the repository root into the required canonical probe archive, with exact blob readback verified:
+- Raw report: `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Tail_TargetBodies_CP69_20261223_043220.txt`
+- Git blob: `e9c0dfc11efe30167ff39cd3a4e6bfb05fec440f`
+- Compact findings: `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Tail_TargetBodies_CP69_20261223_Findings_Summary.txt`
+
+Real-run validation:
+- Actual image base: `0x100000000`.
+- Exact matrix: 40 vtable windows, 431 qword rows, 310 function-pointer rows, 206 unique targets.
+- Nine previously inspected targets skipped; 197 new target bodies inspected.
+- All 197 bodies decoded completely; 0 decode failures and 0 FuncItems errors.
+- Hex-Rays: 197/197 OK; 0 truncations, 0 missing pseudocode, 0 errors, 0 unavailable.
+- `IDB_MODIFIED=NO`; no IDB renames/comments/patches/type/structure changes.
+- No process attach, live-memory read, game write, core/SQLite read or debugger use.
+
+High-confidence semantic API-equivalence identifications, cross-checked against the official UE 5.5 `FNumericProperty` documentation:
+- `+0x1A0` = `FNumericProperty::IsFloatingPoint()`: Float/Double classes return 1; integral numeric classes return 0.
+- `+0x1A8` = `FNumericProperty::IsInteger()`: inverse result pattern.
+- `+0x1B0` = `FNumericProperty::GetIntPropertyEnum()`: most numeric classes return null; ByteProperty returns the qword at `this + 0x70`.
+- Reference: https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/CoreUObject/UObject/FNumericProperty?application_version=5.5
+- No IDA labels were changed; these names are analytical identifications, not IDB mutations.
+
+The scan inspected 197 new bodies in the recorded tail window `+0x1A0..+0x1F8`. It classified 26 pure immediate-return candidates and four immediate scalar-write-with-return candidates. The newly identified numeric functions are type-category predicates / enum access, not object-size functions. No `GetFieldSize` or concrete `FProperty` allocation size was identified. Keep the separate `+0x160` payload/value-width evidence distinct.
+
+**State:** real CP69 tail IDA integration is complete; the bounded scan is closed. `GETFIELDSIZE_IDENTIFIED=NO`; `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
+
+Next bounded investigation: stop extending the `+0x1A0..+0x1F8` scan and trace the actual `FField::GetFieldSize` / concrete field-size path through FFieldClass construction/registration and allocation behavior in the existing static IDA database. Do not create another core dump, attach to the game, read live memory, mutate the IDB, or proceed to UFunction until the Stage 2 gate is independently met.
