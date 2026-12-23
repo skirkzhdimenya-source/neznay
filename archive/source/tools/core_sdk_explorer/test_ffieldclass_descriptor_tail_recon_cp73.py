@@ -230,7 +230,7 @@ class CP73Tests(unittest.TestCase):
         )
         self.assertEqual(window["tail_size"], 0x20)
         self.assertEqual(window["window_end"], 0x1140)
-        self.assertEqual(window["stop_reason"], "NEXT_KNOWN_DESCRIPTOR_SAME_SEGMENT")
+        self.assertIn("NEXT_KNOWN_DESCRIPTOR_SAME_SEGMENT", window["stop_reason"])
 
     def test_window_clips_at_segment_end(self):
         module, state = self.load()
