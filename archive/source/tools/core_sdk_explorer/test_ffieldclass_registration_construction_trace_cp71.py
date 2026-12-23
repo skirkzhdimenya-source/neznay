@@ -216,7 +216,14 @@ def build_modules(state):
 
 
 def load_probe():
-    state = {}
+    state = {
+        "probe": SimpleNamespace(
+            FIELDCLASS_ANCHOR=0x10D21BB50,
+            FIELDCLASS_ANCHOR_RAW=bytes.fromhex(
+                "0300000000000000400000000000000041800001000000000000000000000000"
+            ),
+        )
+    }
     modules = build_modules(state)
     spec = importlib.util.spec_from_file_location(MODULE_NAME, SOURCE)
     module = importlib.util.module_from_spec(spec)
