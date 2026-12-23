@@ -1,6 +1,6 @@
 # Silver Palace Core SDK Explorer — UFunction SuperStruct return closure CP84
 
-Status: **PREPARED; not yet run against the user's local CP80 database.**
+Status: **actual CP84 integration run inspected; five exceptional rows subsequently confirmed as UFunction class default objects (CDOs); ReturnValueOffset is not promoted.**
 
 ## Purpose
 
@@ -85,11 +85,11 @@ On the exact corrected local source:
 - Exact CLI `--self-test`: **55/55 PASS**.
 - Regression checks include the real CP83 SoftClassProperty CP39/CP80 sample, case-insensitive raw hex comparison, direct-child joins, canonical-vs-nested selection, missing/duplicate/dangling identities, per-function counts and ordinals, CP41 baseline categories, inherited first-ancestor resolution, bit-10-without-bit-7 rejection, ancestry cycle/unresolved parent handling, read-only SQLite behavior, and GitHub archival/invariant failures.
 
-These are preparation tests only. CP84 has **not** been run against the actual CP80 SQLite in this environment; the database is local to the user's Mac. The first user-side run is the integration check, not a syntax-only trial.
+These preparation tests were followed by the actual Mac integration run on 2026-12-23. The run joined all 53,057 CP39 child rows to CP80 exactly and reproduced the CP41 +0xB8 counts. Its five exceptions were then resolved by the separate CP84R1 raw-UObject-header audit as CDOs; see the post-run section below. The historical CP84 report remains COMPLETE_REVIEW_REQUIRED and RETURN_VALUE_OFFSET_VALIDATED remains NO.
 
-## One-block macOS invocation
+## One-block macOS invocation (historical; executed 2026-12-23)
 
-Download into a temporary directory, verify both compressed and expanded bytes, compile, then execute the exact entrypoint. The entrypoint runs its 55 tests automatically before opening the real local database.
+Historical command used for the actual Mac integration run. It is retained for reproducibility and does not need to be rerun.
 
 ```bash
 set -euo pipefail
@@ -113,4 +113,29 @@ python3 -m py_compile "$PY"
 python3 "$PY"
 ```
 
-After the Mac run, inspect the archived full report, terminal log and finalization receipt before any semantic promotion. The next bounded operation, after reviewing CP84, is CP85: static IDA inspection of CP42's two data-reference sites `0x10129D108` and `0x1013EF350`. No IDA mutation belongs to CP84.
+The actual report, complete terminal log and finalization receipt are archived and inspected. CP85 remains the next bounded operation: static IDA inspection of CP42's two data-reference sites `0x10129D108` and `0x1013EF350`. No IDA mutation belongs to CP84.
+
+
+## Actual CP84 integration run and CP84R1 CDO resolution — 2026-12-23
+
+Run tag: `20261223_162123`.
+
+- Actual CP80 read-only integration completed; CP80 SHA-256 remained `292fdf60b64be0f7998992ac9139986e00a29309974af5e9cdaad327d93cd97e`; SQLite writes: 0.
+- CP39 -> CP80 direct-child join: 53,057 rows, 53,057 exact matches, 0 mismatches.
+- CP41 +0xB8 aggregate reproduced exactly: 13,201 `NO_BIT10_FIELD_FFFF`, 9,882 `MATCH_UNIQUE`, 5 `NO_BIT10_FIELD_NON_SENTINEL`.
+- All three run artifacts (report, terminal log, finalization receipt) were archived with GitHub readback verification. Repository invariants passed.
+- The five exception rows are `Default__LuaFunction`, `Default__Function`, `Default__DelegateFunction`, `Default__SparseDelegateFunction`, and `Default__LinkerPlaceholderFunction`; each had +0xB8=0, zero direct fields and NULL SuperStruct in CP84.
+
+The follow-up raw-header audit is archived at:
+`archive/reports/probes/SilverPalace_UFunction_ClassDefaultObject_Audit_CP84R1_20261223.txt`.
+
+CP84R1 independently confirms all five are CDOs:
+- The CP27 producer reads a 0x60-byte header at the UObject address; CP32 preserves that exact raw header in `source_metadata.raw_header_hex`.
+- The little-endian uint32 at +0x08 is `0x31` for each object. The adjacent +0x0C InternalIndex equals the exported registry index; +0x10 equals `class_object.address`; +0x20 equals `outer.address`.
+- In standard Unreal `EObjectFlags`, `0x10` is `RF_ClassDefaultObject` and `0x20` is `RF_ArchetypeObject`; `0x01` is `RF_Public`. Thus `0x31` confirms all five are class-default objects, not ordinary callable function definitions.
+- CP29's `UFUNCTION_TYPES` filter classified by `object_class` and did not exclude `RF_ClassDefaultObject`; that is why the five objects entered CP39/CP41's UFunction population.
+- CP41 independently reports exactly five +0xD8 NULL rows with those same five names.
+
+**Consumer treatment:** retain these objects in the canonical UObject/reflection inventory and classify them as UFunction-class CDOs; exclude them from callable-UFunction parameter and ReturnValueOffset populations using the validated ObjectFlags bit `0x10`, not a name-prefix heuristic.
+
+This follow-up explains the five CP84 anomalies; it does not rewrite CP84's historical status. `CP84_STATUS=COMPLETE_REVIEW_REQUIRED` and `RETURN_VALUE_OFFSET_VALIDATED=NO` remain unchanged. No UFunction semantic overlay or SDK export has been written. The next bounded operation remains CP85, static IDA inspection of `0x10129D108` and `0x1013EF350`.
