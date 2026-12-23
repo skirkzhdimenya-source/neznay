@@ -1,0 +1,661 @@
+SILVER PALACE FFIELDCLASS REGISTRATION / CONSTRUCTION TRACE — CP71
+Purpose: trace verified property-class name xrefs, FFieldClass descriptor references, construction/initializer callees and allocation call sites.
+This is a bounded static IDA probe; it does not scan core/SQLite or access a live process.
+No method names, FFieldClass member offsets, allocation sizes or GetFieldSize roles are promoted from names or source order alone.
+IDB_MUTATION=FORBIDDEN
+EXPECTED_IMAGEBASE=0x100000000
+EXPECTED_INPUT_SIZE=223521760
+EXPECTED_INPUT_SHA256=978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b
+FIELDCLASS_ANCHOR_RUNTIME_VA=0x10D6EBB50
+CORE_RUNTIME_SLIDE=0x4D0000
+FIELDCLASS_ANCHOR_IDA_EA=0x10D21BB50
+FIELDCLASS_ANCHOR_NAME=ByteProperty
+FIELDCLASS_ANCHOR_RAW_EXPECTED=0300000000000000400000000000000041800001000000000000000000000000
+STRING_TARGET_COUNT=69
+MAX_CANDIDATE_FUNCTIONS=32
+MAX_CALLEE_FUNCTIONS=24
+MAX_FUNCTION_INSTRUCTIONS=180
+MAX_PSEUDOCODE_FUNCTIONS=16
+MAX_PSEUDOCODE_CHARS=8000
+MAX_ANCHOR_OBSERVATION_BYTES=0x80
+MAX_ANCHOR_FUNCTION_TARGETS=8
+
+A. INPUT IDENTITY
+INPUT_FILE=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+INPUT_FILE_EXISTS=YES
+INPUT_FILE_SIZE=223521760
+INPUT_SHA256=978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b
+INPUT_SIZE_MATCH=YES
+INPUT_SHA256_MATCH=YES
+ACTUAL_IMAGEBASE=0x100000000
+IMAGEBASE_MATCH=YES
+INPUT_IDENTITY_MATCH=YES
+
+B. VERIFIED FFieldClass DESCRIPTOR ANCHOR
+
+FFIELDCLASS_DESCRIPTOR_ANCHOR
+ANCHOR_RUNTIME_VA=0x10D6EBB50
+ANCHOR_CORE_SLIDE=0x4D0000
+ANCHOR_IDA_EA=0x10D21BB50
+ANCHOR_TRANSLATION=RUNTIME_VA_MINUS_CORE_SLIDE
+ANCHOR_SEGMENT=None
+ANCHOR_SEGMENT_COVERS_DESCRIPTOR_0x20=NO
+ANCHOR_READ_STATUS=OK
+ANCHOR_RAW_ACTUAL=ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+ANCHOR_RAW_MATCH=NO
+ANCHOR_XREF_ENUMERATION=SKIPPED_UNVERIFIED_ANCHOR
+ANCHOR_VALIDATION=FAIL
+ANCHOR_POINTER_XREF_FOLLOWING=SKIPPED_ANCHOR_VALIDATION_FAILED
+ANCHOR_OBJECT_WINDOW_STATUS=SKIPPED_UNVERIFIED_ANCHOR
+
+C. PROPERTY CLASS NAME STRING INVENTORY
+STRING_ENUMERATION_ERRORS=[]
+PROPERTY_CLASS_STRINGS_FOUND=26
+STRING_POPULATION name='AddCppProperty' count=0
+STRING_POPULATION name='ArrayProperty' count=1
+STRING_POPULATION name='BoolProperty' count=1
+STRING_POPULATION name='ByteProperty' count=1
+STRING_POPULATION name='ClassProperty' count=1
+STRING_POPULATION name='DelegateProperty' count=1
+STRING_POPULATION name='DoubleProperty' count=1
+STRING_POPULATION name='EnumProperty' count=1
+STRING_POPULATION name='FArrayProperty' count=0
+STRING_POPULATION name='FBoolProperty' count=0
+STRING_POPULATION name='FByteProperty' count=0
+STRING_POPULATION name='FClassProperty' count=0
+STRING_POPULATION name='FDelegateProperty' count=0
+STRING_POPULATION name='FDoubleProperty' count=0
+STRING_POPULATION name='FEnumProperty' count=0
+STRING_POPULATION name='FField::Construct' count=0
+STRING_POPULATION name='FFieldClass' count=0
+STRING_POPULATION name='FFieldClass::Construct' count=0
+STRING_POPULATION name='FFieldPathProperty' count=0
+STRING_POPULATION name='FFloatProperty' count=0
+STRING_POPULATION name='FInt16Property' count=0
+STRING_POPULATION name='FInt64Property' count=0
+STRING_POPULATION name='FInt8Property' count=0
+STRING_POPULATION name='FIntProperty' count=0
+STRING_POPULATION name='FInterfaceProperty' count=0
+STRING_POPULATION name='FLazyObjectProperty' count=0
+STRING_POPULATION name='FMapProperty' count=0
+STRING_POPULATION name='FMulticastInlineDelegateProperty' count=0
+STRING_POPULATION name='FMulticastSparseDelegateProperty' count=0
+STRING_POPULATION name='FNameProperty' count=0
+STRING_POPULATION name='FObjectProperty' count=0
+STRING_POPULATION name='FOptionalProperty' count=0
+STRING_POPULATION name='FSetProperty' count=0
+STRING_POPULATION name='FSoftClassProperty' count=0
+STRING_POPULATION name='FSoftObjectProperty' count=0
+STRING_POPULATION name='FStrProperty' count=0
+STRING_POPULATION name='FStructProperty' count=0
+STRING_POPULATION name='FTextProperty' count=0
+STRING_POPULATION name='FUInt16Property' count=0
+STRING_POPULATION name='FUInt32Property' count=0
+STRING_POPULATION name='FUInt64Property' count=0
+STRING_POPULATION name='FWeakObjectProperty' count=0
+STRING_POPULATION name='FieldPathProperty' count=0
+STRING_POPULATION name='FloatProperty' count=1
+STRING_POPULATION name='GetAllFieldClasses' count=0
+STRING_POPULATION name='GetFieldSize' count=0
+STRING_POPULATION name='GetNameToFieldClassMap' count=0
+STRING_POPULATION name='Int16Property' count=1
+STRING_POPULATION name='Int64Property' count=1
+STRING_POPULATION name='Int8Property' count=1
+STRING_POPULATION name='IntProperty' count=1
+STRING_POPULATION name='InterfaceProperty' count=1
+STRING_POPULATION name='LazyObjectProperty' count=1
+STRING_POPULATION name='MapProperty' count=1
+STRING_POPULATION name='MulticastInlineDelegateProperty' count=0
+STRING_POPULATION name='MulticastSparseDelegateProperty' count=0
+STRING_POPULATION name='NameProperty' count=1
+STRING_POPULATION name='ObjectProperty' count=1
+STRING_POPULATION name='OptionalProperty' count=1
+STRING_POPULATION name='SetProperty' count=1
+STRING_POPULATION name='SoftClassProperty' count=0
+STRING_POPULATION name='SoftObjectProperty' count=1
+STRING_POPULATION name='StrProperty' count=1
+STRING_POPULATION name='StructProperty' count=1
+STRING_POPULATION name='TextProperty' count=1
+STRING_POPULATION name='UInt16Property' count=1
+STRING_POPULATION name='UInt32Property' count=1
+STRING_POPULATION name='UInt64Property' count=1
+STRING_POPULATION name='WeakObjectProperty' count=0
+
+STRING ea=0x10A244923 value='ArrayProperty' xrefs=1
+  STRING_XREF from=0x101182D40 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aArrayproperty; "ArrayProperty"
+XREF_CONTEXT ea=0x101182D40 disasm=ADRL            X1, aArrayproperty; "ArrayProperty" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+  CTX 0x101182D30 MOV             X0, X19
+  CTX 0x101182D34 MOV             W2, #0xE
+  CTX 0x101182D38 BL              HYP_NameRegistry_FindOrAdd
+  CTX 0x101182D3C STR             W0, [X20,#0x20]
+  CTX 0x101182D40 ADRL            X1, aArrayproperty; "ArrayProperty"
+  CTX 0x101182D48 MOV             X0, X19
+  CTX 0x101182D4C MOV             W2, #0xD
+  CTX 0x101182D50 BL              HYP_NameRegistry_FindOrAdd
+  CTX 0x101182D54 STR             W0, [X20,#0x24]
+  CTX 0x101182D58 ADRL            X1, aStructproperty; "StructProperty"
+  CTX 0x101182D60 MOV             X0, X19
+  CTX 0x101182D64 MOV             W2, #0xE
+  CTX 0x101182D68 BL              HYP_NameRegistry_FindOrAdd
+
+STRING ea=0x10A2448CC value='BoolProperty' xrefs=2
+  STRING_XREF from=0x101182CB0 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aBoolproperty; "BoolProperty"
+XREF_CONTEXT ea=0x101182CB0 disasm=ADRL            X1, aBoolproperty; "BoolProperty" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+  STRING_XREF from=0x10CAF4768 type=1 function=NONE disasm=DCQ aBoolproperty
+XREF_CONTEXT ea=0x10CAF4768 disasm=DCQ aBoolproperty function=NONE
+
+STRING ea=0x10A2448B3 value='ByteProperty' xrefs=1
+  STRING_XREF from=0x101182C7C type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aByteproperty; "ByteProperty"
+XREF_CONTEXT ea=0x101182C7C disasm=ADRL            X1, aByteproperty; "ByteProperty" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+
+STRING ea=0x10A4A04BE value='ClassProperty' xrefs=1
+  STRING_XREF from=0x10CAF4A50 type=1 function=NONE disasm=DCQ aClassproperty
+XREF_CONTEXT ea=0x10CAF4A50 disasm=DCQ aClassproperty function=NONE
+
+STRING ea=0x10A244903 value='DelegateProperty' xrefs=1
+  STRING_XREF from=0x101182D10 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aDelegateproper; "DelegateProperty"
+XREF_CONTEXT ea=0x101182D10 disasm=ADRL            X1, aDelegateproper; "DelegateProperty" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+
+STRING ea=0x10A244914 value='DoubleProperty' xrefs=3
+  STRING_XREF from=0x101182D28 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aDoubleproperty; "DoubleProperty"
+XREF_CONTEXT ea=0x101182D28 disasm=ADRL            X1, aDoubleproperty; "DoubleProperty" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+  STRING_XREF from=0x10CAF4320 type=1 function=NONE disasm=DCQ aDoubleproperty
+XREF_CONTEXT ea=0x10CAF4320 disasm=DCQ aDoubleproperty function=NONE
+  STRING_XREF from=0x10CAF4730 type=1 function=NONE disasm=DCQ aDoubleproperty
+XREF_CONTEXT ea=0x10CAF4730 disasm=DCQ aDoubleproperty function=NONE
+
+STRING ea=0x10A244A5E value='EnumProperty' xrefs=2
+  STRING_XREF from=0x101182F68 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aEnumproperty; "EnumProperty"
+XREF_CONTEXT ea=0x101182F68 disasm=ADRL            X1, aEnumproperty; "EnumProperty" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+  STRING_XREF from=0x10CAF4850 type=1 function=NONE disasm=DCQ aEnumproperty
+XREF_CONTEXT ea=0x10CAF4850 disasm=DCQ aEnumproperty function=NONE
+
+STRING ea=0x10A2448D9 value='FloatProperty' xrefs=5
+  STRING_XREF from=0x101182CC8 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aFloatproperty; "FloatProperty"
+XREF_CONTEXT ea=0x101182CC8 disasm=ADRL            X1, aFloatproperty; "FloatProperty" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+  STRING_XREF from=0x10B7F79B8 type=1 function=NONE disasm=DCQ aFloatproperty
+XREF_CONTEXT ea=0x10B7F79B8 disasm=DCQ aFloatproperty function=NONE
+  STRING_XREF from=0x10B7F7E30 type=1 function=NONE disasm=DCQ aFloatproperty
+XREF_CONTEXT ea=0x10B7F7E30 disasm=DCQ aFloatproperty function=NONE
+  STRING_XREF from=0x10CAF40E0 type=1 function=NONE disasm=DCQ aFloatproperty
+XREF_CONTEXT ea=0x10CAF40E0 disasm=DCQ aFloatproperty function=NONE
+  STRING_XREF from=0x10CAF46C0 type=1 function=NONE disasm=DCQ aFloatproperty
+XREF_CONTEXT ea=0x10CAF46C0 disasm=DCQ aFloatproperty function=NONE
+
+STRING ea=0x10A2449E6 value='Int16Property' xrefs=1
+  STRING_XREF from=0x101182E60 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aInt16property; "Int16Property"
+XREF_CONTEXT ea=0x101182E60 disasm=ADRL            X1, aInt16property; "Int16Property" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+
+STRING ea=0x10A2449CA value='Int64Property' xrefs=3
+  STRING_XREF from=0x101182E30 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aInt64property; "Int64Property"
+XREF_CONTEXT ea=0x101182E30 disasm=ADRL            X1, aInt64property; "Int64Property" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+  STRING_XREF from=0x10CAF42E8 type=1 function=NONE disasm=DCQ aInt64property
+XREF_CONTEXT ea=0x10CAF42E8 disasm=DCQ aInt64property function=NONE
+  STRING_XREF from=0x10CAF46F8 type=1 function=NONE disasm=DCQ aInt64property
+XREF_CONTEXT ea=0x10CAF46F8 disasm=DCQ aInt64property function=NONE
+
+STRING ea=0x10A2449F4 value='Int8Property' xrefs=1
+  STRING_XREF from=0x101182E78 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aInt8property; "Int8Property"
+XREF_CONTEXT ea=0x101182E78 disasm=ADRL            X1, aInt8property; "Int8Property" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+
+STRING ea=0x10A2448C0 value='IntProperty' xrefs=3
+  STRING_XREF from=0x101182C98 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aIntproperty; "IntProperty"
+XREF_CONTEXT ea=0x101182C98 disasm=ADRL            X1, aIntproperty; "IntProperty" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+  STRING_XREF from=0x10CAF4688 type=1 function=NONE disasm=DCQ aIntproperty
+XREF_CONTEXT ea=0x10CAF4688 disasm=DCQ aIntproperty function=NONE
+  STRING_XREF from=0x10CAF5678 type=1 function=NONE disasm=DCQ aIntproperty
+XREF_CONTEXT ea=0x10CAF5678 disasm=DCQ aIntproperty function=NONE
+
+STRING ea=0x10A244978 value='InterfaceProperty' xrefs=1
+  STRING_XREF from=0x101182DD0 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aInterfaceprope; "InterfaceProperty"
+XREF_CONTEXT ea=0x101182DD0 disasm=ADRL            X1, aInterfaceprope; "InterfaceProperty" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+
+STRING ea=0x10A2449A4 value='LazyObjectProperty' xrefs=1
+  STRING_XREF from=0x101182E00 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aLazyobjectprop; "LazyObjectProperty"
+XREF_CONTEXT ea=0x101182E00 disasm=ADRL            X1, aLazyobjectprop; "LazyObjectProperty" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+
+STRING ea=0x10A244A2E value='MapProperty' xrefs=1
+  STRING_XREF from=0x101182ED8 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aMapproperty; "MapProperty"
+XREF_CONTEXT ea=0x101182ED8 disasm=ADRL            X1, aMapproperty; "MapProperty" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+
+STRING ea=0x10A2448F6 value='NameProperty' xrefs=2
+  STRING_XREF from=0x101182CF8 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aNameproperty; "NameProperty"
+XREF_CONTEXT ea=0x101182CF8 disasm=ADRL            X1, aNameproperty; "NameProperty" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+  STRING_XREF from=0x10CAF47A8 type=1 function=NONE disasm=DCQ aNameproperty
+XREF_CONTEXT ea=0x10CAF47A8 disasm=DCQ aNameproperty function=NONE
+
+STRING ea=0x10A2448E7 value='ObjectProperty' xrefs=2
+  STRING_XREF from=0x101182CE0 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aObjectproperty; "ObjectProperty"
+XREF_CONTEXT ea=0x101182CE0 disasm=ADRL            X1, aObjectproperty; "ObjectProperty" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+  STRING_XREF from=0x10CAF4A98 type=1 function=NONE disasm=DCQ aObjectproperty
+XREF_CONTEXT ea=0x10CAF4A98 disasm=DCQ aObjectproperty function=NONE
+
+STRING ea=0x10A244A6B value='OptionalProperty' xrefs=1
+  STRING_XREF from=0x101182F80 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aOptionalproper; "OptionalProperty"
+XREF_CONTEXT ea=0x101182F80 disasm=ADRL            X1, aOptionalproper; "OptionalProperty" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+
+STRING ea=0x10A244A3A value='SetProperty' xrefs=1
+  STRING_XREF from=0x101182EF0 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aSetproperty; "SetProperty"
+XREF_CONTEXT ea=0x101182EF0 disasm=ADRL            X1, aSetproperty; "SetProperty" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+
+STRING ea=0x10A2449B7 value='SoftObjectProperty' xrefs=1
+  STRING_XREF from=0x101182E18 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aSoftobjectprop; "SoftObjectProperty"
+XREF_CONTEXT ea=0x101182E18 disasm=ADRL            X1, aSoftobjectprop; "SoftObjectProperty" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+
+STRING ea=0x10A24495F value='StrProperty' xrefs=1
+  STRING_XREF from=0x101182DA0 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aStrproperty; "StrProperty"
+XREF_CONTEXT ea=0x101182DA0 disasm=ADRL            X1, aStrproperty; "StrProperty" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+
+STRING ea=0x10A244931 value='StructProperty' xrefs=1
+  STRING_XREF from=0x101182D58 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aStructproperty; "StructProperty"
+XREF_CONTEXT ea=0x101182D58 disasm=ADRL            X1, aStructproperty; "StructProperty" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+
+STRING ea=0x10A24496B value='TextProperty' xrefs=1
+  STRING_XREF from=0x101182DB8 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aTextproperty; "TextProperty"
+XREF_CONTEXT ea=0x101182DB8 disasm=ADRL            X1, aTextproperty; "TextProperty" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+
+STRING ea=0x10A244A1F value='UInt16Property' xrefs=1
+  STRING_XREF from=0x101182EC0 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aUint16property; "UInt16Property"
+XREF_CONTEXT ea=0x101182EC0 disasm=ADRL            X1, aUint16property; "UInt16Property" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+
+STRING ea=0x10A244A10 value='UInt32Property' xrefs=1
+  STRING_XREF from=0x101182EA8 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aUint32property; "UInt32Property"
+XREF_CONTEXT ea=0x101182EA8 disasm=ADRL            X1, aUint32property; "UInt32Property" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+
+STRING ea=0x10A244A01 value='UInt64Property' xrefs=1
+  STRING_XREF from=0x101182E90 type=1 function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C disasm=ADRL            X1, aUint64property; "UInt64Property"
+XREF_CONTEXT ea=0x101182E90 disasm=ADRL            X1, aUint64property; "UInt64Property" function=HYP_NameRegistry_Init:0x101182B5C-0x10118438C
+STRING_XREF_OWNER_FUNCTION_RANKING=[('HYP_NameRegistry_Init', '0x101182B5C', 25)]
+STRING_XREF_ROWS=40
+STRING_XREF_OWNER_FUNCTIONS=1
+ANCHOR_DIRECT_FUNCTION_POINTER_TARGETS=0
+ANALYSIS_CANDIDATE_FUNCTIONS=1
+
+D. EXISTING IDA NAMES
+
+EXISTING_IDA_NAMES_MATCHING_FFIELDCLASS_OR_GETFIELDSIZE=0
+
+E. CANDIDATE FUNCTION / CALL GRAPH TRACE
+
+CANDIDATE_FUNCTION_BODIES
+
+FUNCTION_BODY label=STRING_XREF_OWNER start=0x101182B5C end=0x10118438C size=0x1830 name='HYP_NameRegistry_Init'
+BODY_STATUS=INCOMPLETE decoded=180 decode_errors=0 truncated=YES
+  INS[0000] ea=0x101182B5C size=4 mnem=SUB text=SUB             SP, SP, #0x70
+  INS[0001] ea=0x101182B60 size=4 mnem=STP text=STP             X26, X25, [SP,#0x60+var_40]
+  INS[0002] ea=0x101182B64 size=4 mnem=STP text=STP             X24, X23, [SP,#0x60+var_30]
+  INS[0003] ea=0x101182B68 size=4 mnem=STP text=STP             X22, X21, [SP,#0x60+var_20]
+  INS[0004] ea=0x101182B6C size=4 mnem=STP text=STP             X20, X19, [SP,#0x60+var_10]
+  INS[0005] ea=0x101182B70 size=4 mnem=STP text=STP             X29, X30, [SP,#0x60+var_s0]
+  INS[0006] ea=0x101182B74 size=4 mnem=ADD text=ADD             X29, SP, #0x60
+  INS[0007] ea=0x101182B78 size=4 mnem=MOV text=MOV             X19, X0
+  INS[0008] ea=0x101182B7C size=4 mnem=ADD text=ADD             X8, X0, #0x22,LSL#12 ; '"'
+  INS[0009] ea=0x101182B80 size=4 mnem=ADD text=ADD             X22, X8, #0xC00
+  INS[0010] ea=0x101182B84 size=4 mnem=ADD text=ADD             X8, X0, #0x20,LSL#12 ; ' '
+  INS[0011] ea=0x101182B88 size=4 mnem=ADD text=ADD             X20, X8, #0x100
+  INS[0012] ea=0x101182B8C size=4 mnem=ADD text=ADD             X8, X0, #0x10,LSL#12
+  INS[0013] ea=0x101182B90 size=4 mnem=ADD text=ADD             X23, X8, #0x1CC
+  INS[0014] ea=0x101182B94 size=4 mnem=MOV text=MOV             X24, X23
+  INS[0015] ea=0x101182B98 size=4 mnem=MOV text=MOV             X1, #0; pthread_rwlockattr_t *
+  INS[0016] ea=0x101182B9C size=4 mnem=BL text=BL              j__pthread_rwlock_init
+  INS[0017] ea=0x101182BA0 size=4 mnem=ADD text=ADD             X0, X19, #0xC8; void *
+  INS[0018] ea=0x101182BA4 size=8 mnem=MOV text=MOV             W1, #0x10008; size_t
+  INS[0019] ea=0x101182BAC size=4 mnem=BL text=BL              j__bzero
+  INS[0020] ea=0x101182BB0 size=4 mnem=MOV text=MOV             W0, #0x20000
+  INS[0021] ea=0x101182BB4 size=4 mnem=MOV text=MOV             W1, #2
+  INS[0022] ea=0x101182BB8 size=4 mnem=BL text=BL              sub_100FF3B5C
+  INS[0023] ea=0x101182BBC size=4 mnem=STR text=STR             X0, [X19,#0xD0]
+  INS[0024] ea=0x101182BC0 size=4 mnem=ADD text=ADD             X8, X19, #0x10,LSL#12
+  INS[0025] ea=0x101182BC4 size=4 mnem=ADD text=ADD             X21, X8, #0x100
+  INS[0026] ea=0x101182BC8 size=4 mnem=MOV text=MOV             W25, #0x10000
+  INS[0027] ea=0x101182BCC size=4 mnem=MOV text=MOV             X0, X21; pthread_rwlock_t *
+  INS[0028] ea=0x101182BD0 size=4 mnem=MOV text=MOV             X1, #0; pthread_rwlockattr_t *
+  INS[0029] ea=0x101182BD4 size=4 mnem=BL text=BL              j__pthread_rwlock_init
+  INS[0030] ea=0x101182BD8 size=4 mnem=MOVI text=MOVI            V0.16B, #0
+  INS[0031] ea=0x101182BDC size=4 mnem=STUR text=STUR            Q0, [X21,#0xC8]
+  INS[0032] ea=0x101182BE0 size=4 mnem=STUR text=STUR            Q0, [X21,#0xD8]
+  INS[0033] ea=0x101182BE4 size=4 mnem=STR text=STR             WZR, [X21,#0xE8]
+  INS[0034] ea=0x101182BE8 size=4 mnem=ADD text=ADD             X21, X21, #0x100
+  INS[0035] ea=0x101182BEC size=4 mnem=SUBS text=SUBS            X25, X25, #0x100
+  INS[0036] ea=0x101182BF0 size=4 mnem=B.NE text=B.NE            loc_101182BCC
+  INS[0037] ea=0x101182BF4 size=4 mnem=MOV text=MOV             X0, X20; void *
+  INS[0038] ea=0x101182BF8 size=4 mnem=MOV text=MOV             W1, #0xAFC; size_t
+  INS[0039] ea=0x101182BFC size=4 mnem=BL text=BL              j__bzero
+  INS[0040] ea=0x101182C00 size=4 mnem=STR text=STR             XZR, [X22]
+  INS[0041] ea=0x101182C04 size=4 mnem=ADRP text=ADRP            X8, #qword_10A629A48@PAGE
+  INS[0042] ea=0x101182C08 size=4 mnem=LDR text=LDR             D0, [X8,#qword_10A629A48@PAGEOFF]
+  INS[0043] ea=0x101182C0C size=4 mnem=STR text=STR             D0, [X22,#8]
+  INS[0044] ea=0x101182C10 size=4 mnem=STR text=STR             XZR, [X22,#0x50]
+  INS[0045] ea=0x101182C14 size=4 mnem=ADRP text=ADRP            X8, #xmmword_10A629B20@PAGE
+  INS[0046] ea=0x101182C18 size=4 mnem=LDR text=LDR             Q0, [X8,#xmmword_10A629B20@PAGEOFF]
+  INS[0047] ea=0x101182C1C size=4 mnem=STUR text=STUR            Q0, [X22,#0x58]
+  INS[0048] ea=0x101182C20 size=4 mnem=STR text=STR             XZR, [X22,#0x468]
+  INS[0049] ea=0x101182C24 size=4 mnem=STR text=STR             WZR, [X22,#0x470]
+  INS[0050] ea=0x101182C28 size=4 mnem=MOV text=MOV             W21, #0x10000
+  INS[0051] ea=0x101182C2C size=4 mnem=MOV text=MOV             W25, #0xFF
+  INS[0052] ea=0x101182C30 size=4 mnem=STUR text=STUR            X19, [X24,#0xC]
+  INS[0053] ea=0x101182C34 size=4 mnem=MOV text=MOV             W0, #0x400
+  INS[0054] ea=0x101182C38 size=4 mnem=MOV text=MOV             W1, #4
+  INS[0055] ea=0x101182C3C size=4 mnem=BL text=BL              sub_100FEB818
+  INS[0056] ea=0x101182C40 size=4 mnem=STUR text=STUR            X0, [X24,#4]
+  INS[0057] ea=0x101182C44 size=4 mnem=MOV text=MOV             W1, #0x400; size_t
+  INS[0058] ea=0x101182C48 size=4 mnem=BL text=BL              j__bzero
+  INS[0059] ea=0x101182C4C size=4 mnem=STR text=STR             W25, [X24]
+  INS[0060] ea=0x101182C50 size=4 mnem=ADD text=ADD             X24, X24, #0x100
+  INS[0061] ea=0x101182C54 size=4 mnem=SUBS text=SUBS            X21, X21, #0x100
+  INS[0062] ea=0x101182C58 size=4 mnem=B.NE text=B.NE            loc_101182C30
+  INS[0063] ea=0x101182C5C size=8 mnem=MOV text=MOV             W21, #0x20C00
+  INS[0064] ea=0x101182C64 size=8 mnem=ADRL text=ADRL            X1, aNone_2; "None"
+  INS[0065] ea=0x101182C6C size=4 mnem=MOV text=MOV             X0, X19
+  INS[0066] ea=0x101182C70 size=4 mnem=MOV text=MOV             W2, #4
+  INS[0067] ea=0x101182C74 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0068] ea=0x101182C78 size=4 mnem=STR text=STR             W0, [X20]
+  INS[0069] ea=0x101182C7C size=8 mnem=ADRL text=ADRL            X1, aByteproperty; "ByteProperty"
+  INS[0070] ea=0x101182C84 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0071] ea=0x101182C88 size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[0072] ea=0x101182C8C size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0073] ea=0x101182C90 size=4 mnem=MOV text=MOV             X24, X20
+  INS[0074] ea=0x101182C94 size=4 mnem=STR text=STR             W0, [X24,#4]!
+  INS[0075] ea=0x101182C98 size=8 mnem=ADRL text=ADRL            X1, aIntproperty; "IntProperty"
+  INS[0076] ea=0x101182CA0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0077] ea=0x101182CA4 size=4 mnem=MOV text=MOV             W2, #0xB
+  INS[0078] ea=0x101182CA8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0079] ea=0x101182CAC size=4 mnem=STR text=STR             W0, [X20,#8]
+  INS[0080] ea=0x101182CB0 size=8 mnem=ADRL text=ADRL            X1, aBoolproperty; "BoolProperty"
+  INS[0081] ea=0x101182CB8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0082] ea=0x101182CBC size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[0083] ea=0x101182CC0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0084] ea=0x101182CC4 size=4 mnem=STR text=STR             W0, [X20,#0xC]
+  INS[0085] ea=0x101182CC8 size=8 mnem=ADRL text=ADRL            X1, aFloatproperty; "FloatProperty"
+  INS[0086] ea=0x101182CD0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0087] ea=0x101182CD4 size=4 mnem=MOV text=MOV             W2, #0xD
+  INS[0088] ea=0x101182CD8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0089] ea=0x101182CDC size=4 mnem=STR text=STR             W0, [X20,#0x10]
+  INS[0090] ea=0x101182CE0 size=8 mnem=ADRL text=ADRL            X1, aObjectproperty; "ObjectProperty"
+  INS[0091] ea=0x101182CE8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0092] ea=0x101182CEC size=4 mnem=MOV text=MOV             W2, #0xE
+  INS[0093] ea=0x101182CF0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0094] ea=0x101182CF4 size=4 mnem=STR text=STR             W0, [X20,#0x14]
+  INS[0095] ea=0x101182CF8 size=8 mnem=ADRL text=ADRL            X1, aNameproperty; "NameProperty"
+  INS[0096] ea=0x101182D00 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0097] ea=0x101182D04 size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[0098] ea=0x101182D08 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0099] ea=0x101182D0C size=4 mnem=STR text=STR             W0, [X20,#0x18]
+  INS[0100] ea=0x101182D10 size=8 mnem=ADRL text=ADRL            X1, aDelegateproper; "DelegateProperty"
+  INS[0101] ea=0x101182D18 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0102] ea=0x101182D1C size=4 mnem=MOV text=MOV             W2, #0x10
+  INS[0103] ea=0x101182D20 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0104] ea=0x101182D24 size=4 mnem=STR text=STR             W0, [X20,#0x1C]
+  INS[0105] ea=0x101182D28 size=8 mnem=ADRL text=ADRL            X1, aDoubleproperty; "DoubleProperty"
+  INS[0106] ea=0x101182D30 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0107] ea=0x101182D34 size=4 mnem=MOV text=MOV             W2, #0xE
+  INS[0108] ea=0x101182D38 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0109] ea=0x101182D3C size=4 mnem=STR text=STR             W0, [X20,#0x20]
+  INS[0110] ea=0x101182D40 size=8 mnem=ADRL text=ADRL            X1, aArrayproperty; "ArrayProperty"
+  INS[0111] ea=0x101182D48 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0112] ea=0x101182D4C size=4 mnem=MOV text=MOV             W2, #0xD
+  INS[0113] ea=0x101182D50 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0114] ea=0x101182D54 size=4 mnem=STR text=STR             W0, [X20,#0x24]
+  INS[0115] ea=0x101182D58 size=8 mnem=ADRL text=ADRL            X1, aStructproperty; "StructProperty"
+  INS[0116] ea=0x101182D60 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0117] ea=0x101182D64 size=4 mnem=MOV text=MOV             W2, #0xE
+  INS[0118] ea=0x101182D68 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0119] ea=0x101182D6C size=4 mnem=STR text=STR             W0, [X20,#0x28]
+  INS[0120] ea=0x101182D70 size=8 mnem=ADRL text=ADRL            X1, aVectorproperty; "VectorProperty"
+  INS[0121] ea=0x101182D78 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0122] ea=0x101182D7C size=4 mnem=MOV text=MOV             W2, #0xE
+  INS[0123] ea=0x101182D80 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0124] ea=0x101182D84 size=4 mnem=STR text=STR             W0, [X20,#0x2C]
+  INS[0125] ea=0x101182D88 size=8 mnem=ADRL text=ADRL            X1, aRotatorpropert; "RotatorProperty"
+  INS[0126] ea=0x101182D90 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0127] ea=0x101182D94 size=4 mnem=MOV text=MOV             W2, #0xF
+  INS[0128] ea=0x101182D98 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0129] ea=0x101182D9C size=4 mnem=STR text=STR             W0, [X20,#0x30]
+  INS[0130] ea=0x101182DA0 size=8 mnem=ADRL text=ADRL            X1, aStrproperty; "StrProperty"
+  INS[0131] ea=0x101182DA8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0132] ea=0x101182DAC size=4 mnem=MOV text=MOV             W2, #0xB
+  INS[0133] ea=0x101182DB0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0134] ea=0x101182DB4 size=4 mnem=STR text=STR             W0, [X20,#0x34]
+  INS[0135] ea=0x101182DB8 size=8 mnem=ADRL text=ADRL            X1, aTextproperty; "TextProperty"
+  INS[0136] ea=0x101182DC0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0137] ea=0x101182DC4 size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[0138] ea=0x101182DC8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0139] ea=0x101182DCC size=4 mnem=STR text=STR             W0, [X20,#0x38]
+  INS[0140] ea=0x101182DD0 size=8 mnem=ADRL text=ADRL            X1, aInterfaceprope; "InterfaceProperty"
+  INS[0141] ea=0x101182DD8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0142] ea=0x101182DDC size=4 mnem=MOV text=MOV             W2, #0x11
+  INS[0143] ea=0x101182DE0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0144] ea=0x101182DE4 size=4 mnem=STR text=STR             W0, [X20,#0x3C]
+  INS[0145] ea=0x101182DE8 size=8 mnem=ADRL text=ADRL            X1, aMulticastdeleg; "MulticastDelegateProperty"
+  INS[0146] ea=0x101182DF0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0147] ea=0x101182DF4 size=4 mnem=MOV text=MOV             W2, #0x19
+  INS[0148] ea=0x101182DF8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0149] ea=0x101182DFC size=4 mnem=STR text=STR             W0, [X20,#0x40]
+  INS[0150] ea=0x101182E00 size=8 mnem=ADRL text=ADRL            X1, aLazyobjectprop; "LazyObjectProperty"
+  INS[0151] ea=0x101182E08 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0152] ea=0x101182E0C size=4 mnem=MOV text=MOV             W2, #0x12
+  INS[0153] ea=0x101182E10 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0154] ea=0x101182E14 size=4 mnem=STR text=STR             W0, [X20,#0x48]
+  INS[0155] ea=0x101182E18 size=8 mnem=ADRL text=ADRL            X1, aSoftobjectprop; "SoftObjectProperty"
+  INS[0156] ea=0x101182E20 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0157] ea=0x101182E24 size=4 mnem=MOV text=MOV             W2, #0x12
+  INS[0158] ea=0x101182E28 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0159] ea=0x101182E2C size=4 mnem=STR text=STR             W0, [X20,#0x4C]
+  INS[0160] ea=0x101182E30 size=8 mnem=ADRL text=ADRL            X1, aInt64property; "Int64Property"
+  INS[0161] ea=0x101182E38 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0162] ea=0x101182E3C size=4 mnem=MOV text=MOV             W2, #0xD
+  INS[0163] ea=0x101182E40 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0164] ea=0x101182E44 size=4 mnem=STR text=STR             W0, [X20,#0x50]
+  INS[0165] ea=0x101182E48 size=8 mnem=ADRL text=ADRL            X1, aInt32property; "Int32Property"
+  INS[0166] ea=0x101182E50 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0167] ea=0x101182E54 size=4 mnem=MOV text=MOV             W2, #0xD
+  INS[0168] ea=0x101182E58 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0169] ea=0x101182E5C size=4 mnem=STR text=STR             W0, [X20,#0x54]
+  INS[0170] ea=0x101182E60 size=8 mnem=ADRL text=ADRL            X1, aInt16property; "Int16Property"
+  INS[0171] ea=0x101182E68 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0172] ea=0x101182E6C size=4 mnem=MOV text=MOV             W2, #0xD
+  INS[0173] ea=0x101182E70 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0174] ea=0x101182E74 size=4 mnem=STR text=STR             W0, [X20,#0x58]
+  INS[0175] ea=0x101182E78 size=8 mnem=ADRL text=ADRL            X1, aInt8property; "Int8Property"
+  INS[0176] ea=0x101182E80 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0177] ea=0x101182E84 size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[0178] ea=0x101182E88 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  INS[0179] ea=0x101182E8C size=4 mnem=STR text=STR             W0, [X20,#0x5C]
+  CALL site=0x101182B9C target=0x107C16004 name=j__pthread_rwlock_init function=0x107C16004-0x107C16008
+  CALL site=0x101182BAC target=0x107C15A2C name=j__bzero function=0x107C15A2C-0x107C15A30
+  CALL site=0x101182BB8 target=0x100FF3B5C name=sub_100FF3B5C function=0x100FF3B5C-0x100FF3C64
+  CALL site=0x101182BD4 target=0x107C16004 name=j__pthread_rwlock_init function=0x107C16004-0x107C16008
+  CALL site=0x101182BFC target=0x107C15A2C name=j__bzero function=0x107C15A2C-0x107C15A30
+  CALL site=0x101182C3C target=0x100FEB818 name=sub_100FEB818 function=0x100FEB818-0x100FEB898
+  CALL site=0x101182C48 target=0x107C15A2C name=j__bzero function=0x107C15A2C-0x107C15A30
+  CALL site=0x101182C74 target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  CALL site=0x101182C8C target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  CALL site=0x101182CA8 target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  CALL site=0x101182CC0 target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  CALL site=0x101182CD8 target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  CALL site=0x101182CF0 target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  CALL site=0x101182D08 target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  CALL site=0x101182D20 target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  CALL site=0x101182D38 target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  CALL site=0x101182D50 target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  CALL site=0x101182D68 target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  CALL site=0x101182D80 target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  CALL site=0x101182D98 target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  CALL site=0x101182DB0 target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  CALL site=0x101182DC8 target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  CALL site=0x101182DE0 target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  CALL site=0x101182DF8 target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  CALL site=0x101182E10 target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  CALL site=0x101182E28 target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  CALL site=0x101182E40 target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  CALL site=0x101182E58 target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  CALL site=0x101182E70 target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  CALL site=0x101182E88 target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+DECOMPILER_STATUS=TRUNCATED chars=8000
+  C: __int64 __fastcall HYP_NameRegistry_Init(__int64 a1)
+  C: {
+  C:   __int64 v2; // x22
+  C:   unsigned int *v3; // x20
+  C:   __int64 v4; // x23
+  C:   __int64 v5; // x24
+  C:   __int64 v6; // x21
+  C:   __int64 i; // x25
+  C:   __int64 j; // x21
+  C:   void *v9; // x0
+  C:   unsigned int *v10; // x24
+  C:   unsigned int v11; // w8
+  C:   __int64 v12; // x26
+  C:   unsigned int v14; // w8
+  C:   int v15; // w8
+  C:   int v16; // w11
+  C:   _DWORD *v17; // x9
+  C:   __int64 k; // x10
+  C:   int v19; // w9
+  C:   int v20; // w8
+  C:   _DWORD *v21; // x11
+  C:   __int64 m; // x12
+  C:   int v24; // [xsp+Ch] [xbp-54h] BYREF
+  C:   unsigned int *v25; // [xsp+10h] [xbp-50h] BYREF
+  C:   int *v26; // [xsp+18h] [xbp-48h]
+  C: 
+  C:   v2 = a1 + 142336;
+  C:   v3 = (unsigned int *)(a1 + 131328);
+  C:   v4 = a1 + 65996;
+  C:   v5 = a1 + 65996;
+  C:   j__pthread_rwlock_init((pthread_rwlock_t *)a1, a2: nullptr);
+  C:   j__bzero(a1: (void *)(a1 + 200), a2: 0x10008u);
+  C:   *(_QWORD *)(a1 + 208) = sub_100FF3B5C(a1: 0x20000, a2: 2);
+  C:   v6 = a1 + 65792;
+  C:   for ( i = 0x10000; i != 0; i -= 256 )
+  C:   {
+  C:     j__pthread_rwlock_init(a1: (pthread_rwlock_t *)v6, a2: nullptr);
+  C:     *(_OWORD *)(v6 + 200) = 0u;
+  C:     *(_OWORD *)(v6 + 216) = 0u;
+  C:     *(_DWORD *)(v6 + 232) = 0;
+  C:     v6 += 256;
+  C:   }
+  C:   j__bzero(a1: v3, a2: 0xAFCu);
+  C:   *(_QWORD *)v2 = 0;
+  C:   *(_QWORD *)(v2 + 8) = 0x20000000000LL;
+  C:   *(_QWORD *)(v2 + 80) = 0;
+  C:   *(_OWORD *)(v2 + 88) = xmmword_10A629B20;
+  C:   *(_QWORD *)(v2 + 1128) = 0;
+  C:   *(_DWORD *)(v2 + 1136) = 0;
+  C:   for ( j = 0x10000; j != 0; j -= 256 )
+  C:   {
+  C:     *(_QWORD *)(v5 + 12) = a1;
+  C:     v9 = (void *)sub_100FEB818(a1: 1024, a2: 4);
+  C:     *(_QWORD *)(v5 + 4) = v9;
+  C:     j__bzero(a1: v9, a2: 0x400u);
+  C:     *(_DWORD *)v5 = 255;
+  C:     v5 += 256;
+  C:   }
+  C:   *v3 = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"None", a3: 4);
+  C:   v3[1] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"ByteProperty", a3: 12);
+  C:   v10 = v3 + 1;
+  C:   v3[2] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"IntProperty", a3: 11);
+  C:   v3[3] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"BoolProperty", a3: 12);
+  C:   v3[4] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"FloatProperty", a3: 13);
+  C:   v3[5] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"ObjectProperty", a3: 14);
+  C:   v3[6] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"NameProperty", a3: 12);
+  C:   v3[7] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"DelegateProperty", a3: 16);
+  C:   v3[8] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"DoubleProperty", a3: 14);
+  C:   v3[9] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"ArrayProperty", a3: 13);
+  C:   v3[10] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"StructProperty", a3: 14);
+  C:   v3[11] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"VectorProperty", a3: 14);
+  C:   v3[12] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"RotatorProperty", a3: 15);
+  C:   v3[13] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"StrProperty", a3: 11);
+  C:   v3[14] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"TextProperty", a3: 12);
+  C:   v3[15] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"InterfaceProperty", a3: 17);
+  C:   v3[16] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"MulticastDelegateProperty", a3: 25);
+  C:   v3[18] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"LazyObjectProperty", a3: 18);
+  C:   v3[19] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"SoftObjectProperty", a3: 18);
+  C:   v3[20] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Int64Property", a3: 13);
+  C:   v3[21] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Int32Property", a3: 13);
+  C:   v3[22] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Int16Property", a3: 13);
+  C:   v3[23] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Int8Property", a3: 12);
+  C:   v3[24] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"UInt64Property", a3: 14);
+  C:   v3[25] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"UInt32Property", a3: 14);
+  C:   v3[26] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"UInt16Property", a3: 14);
+  C:   v3[28] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"MapProperty", a3: 11);
+  C:   v3[29] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"SetProperty", a3: 11);
+  C:   v3[30] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Core", a3: 4);
+  C:   v3[31] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Engine", a3: 6);
+  C:   v3[32] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Editor", a3: 6);
+  C:   v3[33] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"CoreUObject", a3: 11);
+  C:   v3[34] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"EnumProperty", a3: 12);
+  C:   v3[35] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"OptionalProperty", a3: 16);
+  C:   v3[36] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Utf8StrProperty", a3: 15);
+  C:   v3[37] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"AnsiStrProperty", a3: 15);
+  C:   v3[50] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Cylinder", a3: 8);
+  C:   v3[51] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"BoxSphereBounds", a3: 15);
+  C:   v3[52] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Sphere", a3: 6);
+  C:   v3[53] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Box", a3: 3);
+  C:   v3[54] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Vector2D", a3: 8);
+  C:   v3[55] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"IntRect", a3: 7);
+  C:   v3[56] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"IntPoint", a3: 8);
+  C:   v3[57] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Vector4", a3: 7);
+  C:   v3[58] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Name", a3: 4);
+  C:   v3[59] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Vector", a3: 6);
+  C:   v3[60] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Rotator", a3: 7);
+  C:   v3[61] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"SHVector", a3: 8);
+  C:   v3[62] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Color", a3: 5);
+  C:   v3[63] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Plane", a3: 5);
+  C:   v3[64] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Matrix", a3: 6);
+  C:   v3[65] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"LinearColor", a3: 11);
+  C:   v3[66] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"AdvanceFrame", a3: 12);
+  C:   v3[67] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Pointer", a3: 7);
+  C:   v3[68] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Double", a3: 6);
+  C:   v3[69] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Quat", a3: 4);
+  C:   v3[70] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Self", a3: 4);
+  C:   v3[71] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Transform", a3: 9);
+  C:   v3[72] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Vector3f", a3: 8);
+  C:   v3[73] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Vector3d", a3: 8);
+  C:   v3[74] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Plane4f", a3: 7);
+  C:   v3[75] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Plane4d", a3: 7);
+  C:   v3[76] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Matrix44f", a3: 9);
+  C:   v3[77] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Matrix44d", a3: 9);
+  C:   v3[78] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Quat4f", a3: 6);
+  C:   v3[79] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Quat4d", a3: 6);
+  C:   v3[80] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Transform3f", a3: 11);
+  C:   v3[81] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Transform3d", a3: 11);
+  C:   v3[82] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Box3f", a3: 5);
+  C:   v3[83] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Box3d", a3: 5);
+  C:   v3[84] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"BoxSphereBounds3f", a3: 17);
+  C:   v3[85] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"BoxSphereBounds3d", a3: 17);
+  C:   v3[86] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Vector4f", a3: 8);
+  C:   v3[87] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Vector4d", a3: 8);
+  C:   v3[88] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Rotator3f", a3: 9);
+  C:   v3[89] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Rotator3d", a3: 9);
+  C:   v3[90] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Vector2f", a3: 8);
+  C:   v3[91] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Vector2d", a3: 8);
+  C:   v3[92] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Box2D", a3: 5);
+  C:   v3[93] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Box2f", a3: 5);
+  C:   v3[94] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Box2d", a3: 5);
+  C:   v3[95] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"IntVector", a3: 9);
+  C:   v3[96] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"IntVector
+
+DIRECT_CALLEE_INVENTORY count=0
+
+F. BOUNDED FINDINGS SUMMARY
+PROPERTY_CLASS_STRING_NAMES_FOUND=26
+PROPERTY_CLASS_STRING_XREF_ROWS=40
+STRING_XREF_OWNER_FUNCTIONS=1
+DIRECT_CALLEE_FUNCTIONS=0
+ANCHOR_DIRECT_FUNCTION_POINTER_TARGETS=0
+ANALYSIS_CANDIDATE_FUNCTIONS=1
+FIELDCLASS_DESCRIPTOR_ANCHOR_XREFS=0
+FIELDCLASS_DESCRIPTOR_RAW_MATCH=NO
+FIELDCLASS_REGISTRY_IDENTIFIED=NO
+FFIELD_CONSTRUCT_PATH_IDENTIFIED=NO
+GETFIELDSIZE_IDENTIFIED=NO
+FPropertyLayoutValidated=NO
+STAGE_2=OPEN STAGE_3_UFUNCTION=BLOCKED
+IDB_MODIFIED=NO
+RENAMES=0 COMMENTS=0 PATCHES=0 TYPES=0 STRUCTURES=0
+PROCESS_ATTACHED=NO LIVE_MEMORY_READ=NO GAME_MEMORY_WRITTEN=NO
+CORE_READ=NO SQLITE_READ=NO DEBUGGER_USED=NO
+CP71_STATUS=READ_ONLY_STATIC_CLASS_STRING_AND_DESCRIPTOR_XREF_TRACE_COMPLETE
+
+OUTPUT=/tmp/SilverPalace_FFieldClass_Registration_Construction_CP71_20261223_051013.txt
+CLIPBOARD_STATUS=OK
