@@ -618,7 +618,7 @@ def main():
     code_refs, data_refs, anchor_ok = collect_descriptor_xrefs()
     add("ANCHOR_VALIDATION=%s" % ("PASS" if anchor_ok else "FAIL"))
     if not anchor_ok:
-        add("ANCHOR_POINTER_XREF_FOLLOWING=SKIPPED_RAW_BYTES_MISMATCH")
+        add("ANCHOR_POINTER_XREF_FOLLOWING=SKIPPED_ANCHOR_VALIDATION_FAILED")
     else:
         inspect_descriptor_pointer_cells()
 
