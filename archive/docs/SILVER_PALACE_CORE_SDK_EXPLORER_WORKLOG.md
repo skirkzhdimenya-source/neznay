@@ -10624,3 +10624,17 @@ No CP89 report was written because the exception occurs before the report file i
 - Required next action: preserve the exact local failed CP89 terminal log under a collision-free unique remote path, verify its Git blob and byte-identical readback, create and archive a CP89 failure receipt, then run CP89R1. Do not overwrite or delete the pre-existing collision target.
 - CP37, core and IDA remain read-only/unmodified; no new core capture or game-memory write is authorized.
 
+
+
+## CP89R1 archive-wrapper bootstrap failure — python3 unavailable to helper (2026-12-24 00:09 local)
+
+**Status: NO CP89R1 execution. This is a wrapper failure, not an analyzer result.**
+
+- The user's next Terminal attempt stopped at the first CP88 Git-blob verification with exact output: `blob_sha:1: command not found: python3`.
+- The failing helper was assistant-authored `blob_sha()`, which unnecessarily depended on `python3` even though the previous terminal environment had demonstrated that `shasum`, `wc`, `gh`, and `curl` were available.
+- It stopped before source download, CP89 failed-log archival, failure-receipt creation by the local wrapper, CP89R1 compilation, self-test, or CP37 scan. No report or terminal log for this wrapper was created and no project file was changed by that attempt.
+- The pasted output excerpt was saved as `archive/reports/probes/SilverPalace_CP89R1_Archiver_Bootstrap_Failure_Chat_Receipt_20261224_000947.txt`; Git blob `4f6d60dacb49a1e857f4af0514b30bc27dc024d6`; publication commit `7ff5171643b40ab099dbe377f0605248c20f2ec3`; exact GitHub content readback verified. This is explicitly a user-pasted terminal-output excerpt, not a full terminal log.
+- The original CP89 failed terminal log remains a local 739-byte file, reported by the user as SHA-256 `58bb69bcea096ea5fe545c7ca4fd2900981409f26cd32f1d171720d340bc3c33`, Git blob `b1563ff066d527f3720cef2caca6fc9c0d0d7058`. It has not yet been uploaded and read back.
+- Corrective orchestration requirement: Git blob SHA-1 must be computed with the native shell stream `{ printf 'blob %s\\0' "$bytes"; cat "$file"; } | shasum -a 1`, without Python or the Git CLI. Python discovery must be separate and explicit, and no analyzer invocation may begin until the interpreter has been resolved.
+- CP89R1 source remains published at blob `7cf3bd959b5d3d9055700b3858c16dfe8feebb74`. Static review confirms `analyze_hierarchy()` returns `missing_parent` and `run()` unpacks it. One output-only typo remains in the added self-test label (`CP89R1R1_SELF_TEST`); the tested behavior checks the returned cross-category mismatch and is unaffected.
+- No CP89R1 syntax, self-test, integration, or production status is claimed. No +0x58 semantic conclusion is accepted.
