@@ -1,4 +1,5 @@
 name: CP76 incoming xref preflight
+# Re-run after the final CP76 source and contract pins were updated.
 
 on:
   push:
