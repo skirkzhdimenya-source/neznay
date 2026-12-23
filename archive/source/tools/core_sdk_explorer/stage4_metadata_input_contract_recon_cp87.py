@@ -138,7 +138,6 @@ def scan_jsonl_gzip(path, label, expected_counts, want_enums=False):
     enums = []
     enum_class_counts = collections.Counter()
     enum_names = collections.Counter()
-    object_by_va = {}
     rows = 0
 
     with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
@@ -161,12 +160,6 @@ def scan_jsonl_gzip(path, label, expected_counts, want_enums=False):
             class_name = ((class_info.get("class_name") or {}).get("base_name"))
             name = ((obj.get("name") or {}).get("base_name"))
             object_va = row.get("object_va")
-
-            if status == "OK" and object_va and obj:
-                object_by_va[object_va] = {
-                    "name": name, "class_name": class_name,
-                    "registry_index": index,
-                }
 
             if want_enums and status == "OK" and class_name in {"Enum", "UserDefinedEnum"}:
                 enum_class_counts[class_name] += 1
@@ -204,7 +197,6 @@ def scan_jsonl_gzip(path, label, expected_counts, want_enums=False):
         "enum_unique_names": len(enum_names),
         "enum_duplicate_names": sum(1 for count in enum_names.values() if count > 1),
         "enum_name_counts": enum_names,
-        "object_by_va": object_by_va,
     }
 
 
@@ -230,8 +222,8 @@ def audit_cp37(db):
 
     category_counts = collections.Counter()
     class_counts = collections.Counter()
-    size_stats = collections.defaultdict(collections.Counter)
-    align_stats = collections.defaultdict(collections.Counter)
+    size_stats = collections.defaultdict(lambda: {"rows": 0, "nonnull": 0, "null": 0, "zero": 0, "nonzero": 0, "values": set()})
+    align_stats = collections.defaultdict(lambda: {"nonnull": 0, "values": set()})
     metadata_key_counts = collections.Counter()
     raw_header_status = collections.Counter()
     type_rows = {}
@@ -515,6 +507,9 @@ def summarize(registry, cp37, cp38, cp80, identities):
         f"CP37_FIELD_METADATA_KEYS={dict(cp37['field_metadata_key_counts'])}",
         f"CP37_FIELD_CLASS_TOP25={cp37['field_class_counts'].most_common(25)}",
         f"CP37_UENUM_PROPERTY_REFERENCE_ROWS={cp37['enum_reference_rows']}",
+        f"CP37_SCHEMA={ {name: [col['name'] for col in cols] for name, cols in cp37['schema'].items()} }",
+        f"CP38_SCHEMA={ {name: [col['name'] for col in cols] for name, cols in cp38['schema'].items()} }",
+        f"CP80_SCHEMA={ {name: [col['name'] for col in cols] for name, cols in cp80['schema'].items()} }",
         "",
         "CP38_NESTED_FFIELD_CATALOG",
         f"CP38_TABLE_COUNTS={cp38['table_counts']}",
