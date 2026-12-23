@@ -9905,3 +9905,53 @@ The CP83 validator now permits `flags_38_raw_candidate` to be NULL, INTEGER, or 
 CP83 is **not complete**. The first run's failure evidence is preserved, and the corrected source is committed. The user must run the corrected pinned source once from `/tmp`. Its success remains `STAGE_3_RECON_STATUS=COMPLETE_NOT_CONSUMER_READY`; only after inspecting its actual report, terminal and receipt may the CP39/CP80 input contract be frozen and CP84 designed. Do not start UFunction semantic analysis, re-run CP39/CP40/CP41/CP42, or revisit Stage 2. All transient CP83 downloads and generated artifacts stay under `/tmp`.
 
 Repository invariants were rechecked after the source correction: root CP77 blob and archived CP77 blob both remain `c628dec75007983065035ddc8c4024a05e53d310`; `j.txt` remains `2ede57ccf837a6f5d1c573ad6671acf51645057a`; root entries remain exactly the three established entries; recursive tree is non-truncated.
+
+
+## CP83 actual-input reconnaissance COMPLETE — 2026-12-23 16:05 UTC
+
+Run tag: `20261223_160531_196727`. This entry supersedes the earlier CP83 preparation and failure-correction entries for current status; those remain as historical records.
+
+### Result and evidence
+
+- `CP83_SELF_TESTS=35/35 PASS`.
+- `STAGE_3_RECON_STATUS=COMPLETE_NOT_CONSUMER_READY`.
+- Report: `archive/reports/probes/SilverPalace_UFunction_Input_Contract_Recon_CP83_20261223_160531_196727.txt`; 159,736 bytes; SHA-256 `d2d7e10f4304782bef50380988b25fcb7ef49eed61dba3b8130b18fc188a5bb6`; Git blob `4a837b5bdd7c1ee8fdefc7caafc9a9a73b801ad0`.
+- Terminal: `archive/reports/probes/SilverPalace_UFunction_Input_Contract_Recon_CP83_Terminal_20261223_160531_196727.txt`; 3,273 bytes; Git blob `f6cbc4bf78d330f54ceca99d3651e33afc486330`.
+- Receipt: `archive/reports/probes/SilverPalace_UFunction_Input_Contract_Recon_CP83_Finalization_20261223_160531_196727.txt`; 2,311 bytes; Git blob `7c70a240b7345e98e90d96b8dfe1ba0cb50d5479`.
+- All three artifacts were automatically archived by the user's run with verified GitHub readback.
+
+### CP80 facts captured on actual database
+
+- Exact input: `~/SilverPalace_SDK_FField_Layout_Model_CP80_20261223_124229_60625.sqlite`; 257,830,912 bytes; SHA-256 `292fdf60b64be0f7998992ac9139986e00a29309974af5e9cdaad327d93cd97e`.
+- `quick_check=ok`; exact producer/schema/constraints/indexes and table populations passed.
+- Seven counts: 143,058 `ffield_layout`; 1 `layout_manifest`; 23 `member_semantics`; 10,784 `nested_relation`; 31 `property_class_layout`; 234,149 `property_reference`; 18 `residual_extent_audit`.
+- FField rows are 132,274 CANONICAL (`sdk_field`) and 10,784 NESTED (`sdk_nested_ffield`). Capture status: 141,368 COMPLETE; 1,690 PARTIAL_CAPTURE.
+- All consumer-relevant columns in `ffield_layout` have zero NULLs. Text columns: `address`, `population`, `field_name`, `field_class`, `owner_ref`, `property_flags_0x38_raw`, `raw_payload_capture_status`. Integer columns: `element_size_0x30`, `offset_0x44_raw_candidate`.
+- CP80 remained byte-identical; SQLite writes = 0.
+
+### CP39 facts captured from the pinned sidecar
+
+- Exact sidecar: 3,129,643 bytes; SHA-256 `bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987`; Git blob `f0c7e3624f91a6c9765b9d6f9ce0908acbe33ce5`.
+- Counts: 1 manifest, 23,141 UFunction header records, 53,057 canonical direct child-field records; total 76,199.
+- 23,088 canonical UFunctions and 53 aliases. Classes: Function 22,361; LuaFunction 69; DelegateFunction 667; SparseDelegateFunction 43; LinkerPlaceholderFunction 1.
+- All 23,141 headers are `OK`, 224 bytes each, with prefix cross-check MATCH. Preserve `raw_header_0xE0_hex` as exactly 224 bytes.
+- Header nested values: `qword_pointer_slot_candidates` is exactly 16 objects with string `offset`, `value`, `target_classification`; `u_field_next_plus_0x28_candidate` is an object containing string `outer_relation` and string `value`; `field_flags_38_candidate_bit_counts` is 64 INTEGER entries.
+- All child rows have the exact 10-key set recorded in the CP83 contract. Their `element_size_candidate` and `offset_internal_candidate` are INTEGER; `flags_38_raw_candidate` is STRING in all 53,057 rows. Preserve its raw hex string; never interpret CP83's original type as integer.
+- The 27 CP39-to-CP80 joins in CP83 are representative field-class examples only. They are not a full population join. CP84 must join all 53,057 direct children to CP80 canonical `ffield_layout.address`, report all mismatch categories and reject silent row loss.
+- Do not add CP80 NESTED/CP38 fields to direct UFunction ChildProperties / NumParms counts. Keep constructor `allocation_size` independent from FProperty `ElementSize`/offset-derived extent.
+
+### Execution boundary
+
+- `CP80_SQLITE_READ_ONLY=PASS`; `CP80_SQLITE_UNCHANGED=YES`; `SQLITE_WRITES=0`.
+- `CORE_READS=0`; `IDA_ACCESS=NO`; `LIVE_PROCESS_ACCESS=NO`; `UFUNCTION_SEMANTIC_ANALYSIS=NOT_PERFORMED`.
+- CP83 performed contract reconnaissance only. It did not promote member names, flag names, NumParms, ParmsSize, ReturnValueOffset, FunctionFlags or Func.
+
+### Documentation / source references
+
+- Corrected CP83 source: `archive/source/tools/core_sdk_explorer/ufunction_input_contract_recon_cp83.py`; blob `0c69d875bb5b821a585cba6b2fa58ac9e566e27f`; 74,992 bytes; run from `/tmp`. The user verified with `git hash-object` before execution.
+- Frozen actual contract doc: `archive/docs/SILVER_PALACE_SDK_UFUNCTION_INPUT_CONTRACT_RECON_CP83.md`; blob `2d4c44107ceff6daeae87bfa5edd2906107cf47d`. It includes the actual CP80/CP39 schemas/types/populations and the sample-vs-full-join distinction.
+- No new core extraction or CP37/CP38/CP39/CP40/CP41/CP42 rerun is needed.
+
+### Next bounded operation
+
+Follow CP43 from the CP42 section: resolve the two dominant +0xD8 target data-reference sites `0x10129D108` and `0x1013EF350` to containing IDA functions and short local disassembly windows, then inspect the five CP41 `NO_BIT10_FIELD_NON_SENTINEL` functions along their SuperStruct ancestry. Keep all IDA mutations disabled; do not rename the dispatcher or promote UFunction member names from address shape. Only after resolving the five ancestry cases may the offline UFunction semantic overlay move toward implementation. Preserve 22 ConstParm+Parm+ReferenceParm cases and the 119 local-like ArrayProperty rows separately. `GETFIELDSIZE_IDENTIFIED=NO` remains independent.
