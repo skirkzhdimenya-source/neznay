@@ -31,7 +31,7 @@ except Exception:
     ida_hexrays = None
 
 # CP78 input contract, established from the actual CP77 producer and archived run:
-# report bytes=183554; Git blob=c628dec75007983065035ddc8c4024a05e53d310.
+# report bytes=183556; Git blob=c628dec75007983065035ddc8c4024a05e53d310.
 # CP77 producer source blob=a1d40c03b3be29549e2be86638d2eff880a65bc5.
 # Read only CP77 sections B/C/D and its COMPLETE summary. Do not read CP75/CP76,
 # core, SQLite, or live process. Inspect only CP77-recorded transfer destinations,
@@ -48,7 +48,7 @@ CP77_REPORT_PATH = (
     "SilverPalace_FFieldClass_Registration_Callback_Flow_CP77_"
     "20261223_090620_63079.txt"
 )
-CP77_REPORT_BYTES = 183554
+CP77_REPORT_BYTES = 183556
 CP77_REPORT_GIT_BLOB = "c628dec75007983065035ddc8c4024a05e53d310"
 CP77_REPORT_LOCAL = Path("/tmp") / Path(CP77_REPORT_PATH).name
 CP77_PRODUCER_BLOB = "a1d40c03b3be29549e2be86638d2eff880a65bc5"
