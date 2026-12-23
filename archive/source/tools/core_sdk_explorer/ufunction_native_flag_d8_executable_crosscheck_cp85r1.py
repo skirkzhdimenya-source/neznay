@@ -350,12 +350,14 @@ def self_test():
     if git_blob_sha(b"abc") != "f2ba8f84ab5c1bce84a7b441cb1959cfc7093b7f":
         raise AssertionError("Git blob SHA-1 implementation mismatch")
     sample = []
-    for address, canonical_ref, flags, d8, cls in [
-        ("0x1000", "0x1000", 0x4020401, 0x100000100, "MAIN_IMAGE_EXEC:__TEXT"),
-        ("0x2000", "0x2000", 0x20401, 0, "NULL"),
-        ("0x3000", "0x3000", 0x8000000, 0x100000200, "MAIN_IMAGE_EXEC:__TEXT"),
+    for address, canonical_ref, flags, d8, cls, object_flags in [
+        ("0x1000", "0x1000", 0x4020401, 0x100000100, "MAIN_IMAGE_EXEC:__TEXT", 0),
+        ("0x2000", "0x2000", 0x20401, 0, "NULL", 0),
+        ("0x3000", "0x3000", 0x8000000, 0x100000200, "MAIN_IMAGE_EXEC:__TEXT", 0),
+        ("0x4000", "0x4000", 0x4020401, 0, "NULL", RF_CLASS_DEFAULT_OBJECT),
     ]:
         raw = bytearray(HEADER_BYTES)
+        struct.pack_into("<I", raw, OBJECT_FLAGS_OFFSET, object_flags)
         struct.pack_into("<I", raw, FLAGS_OFFSET, flags)
         struct.pack_into("<Q", raw, D8_OFFSET, d8)
         row = {
@@ -378,8 +380,15 @@ def self_test():
     assert sample[1]["d8_bucket"] == "NULL"
     assert sample[2]["native_bit_candidate"] is False
     assert sample[2]["d8_bucket"] == "MAIN_IMAGE_EXEC"
-    assert sample[0]["canonical"] and sample[1]["canonical"] and sample[2]["canonical"]
-    print("CP85R1_SELF_TESTS=9/9 PASS")
+    assert all(row["canonical"] for row in sample)
+    assert sample[3]["is_cdo"] is True
+    summary_lines = []
+    summary = summarize_rows(sample, "SELF_TEST", summary_lines.append)
+    assert summary["native_rows"] == 2
+    assert summary["native_exec_rows"] == 1
+    assert len(summary["nonexec_native"]) == 1
+    assert len(summary["cdo_rows"]) == 1
+    print("CP85R1_SELF_TESTS=10/10 PASS")
     return 0
 
 def main():
