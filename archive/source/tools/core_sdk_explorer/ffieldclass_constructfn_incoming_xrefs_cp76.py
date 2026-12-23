@@ -33,7 +33,7 @@ REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
 J_TXT_BLOB = "14e89f27bdb478bc3e0357b42366823d5b2cc785"
 CONTRACT_PATH = "archive/docs/CP76_FFIELDCLASS_CONSTRUCTFN_INCOMING_XREF_CONTRACT.md"
-CONTRACT_BLOB = "0111dcb4dfa6eebdd069c840c64c6bfe3e64b77d"
+CONTRACT_BLOB = "21cdc81390e210a41cd9028e8bf1d7e06b1e6e2a"
 
 CP75_REPORT_PATH = (
     "archive/reports/probes/"
