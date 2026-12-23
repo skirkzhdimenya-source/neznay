@@ -9454,13 +9454,13 @@ These 924 values are therefore outside the corresponding allocated FProperty obj
 
 ## CP80 prepared — unified offline FField/FProperty layout integration from CP37/CP38 — 2026-12-23
 
-**Status: FIRST_ATTEMPT_FAILED; CORRECTED_SOURCE_PREPARED_NOT_RUN.** This is the first integrated consumer for the Stage-2 canonical and nested populations after CP79. The first user-side execution passed py_compile, embedded self-tests, CP37/CP38 identity checks and SQLite quick_check, then failed at the first canonical row because CP80 compared an 8-byte value where the actual CP15 producer contract reads 4-byte flags. The corrected immutable source is committed and read back, but has not yet been rerun on the user's actual databases. Do not mark Stage 2 closed until the corrected run passes all gates.
+**Status: ATTEMPT_1_FAILED_ON_HEADER_FLAGS_WIDTH; ATTEMPT_2_FAILED_ON_CP38_SCHEMA_ASSUMPTION; CROSS_DATABASE_FIX_PREPARED_NOT_RUN.** This is the first integrated consumer for the Stage-2 canonical and nested populations after CP79. The first user-side execution passed py_compile, embedded self-tests, CP37/CP38 identity checks and SQLite quick_check, then failed at the first canonical row because CP80 compared an 8-byte value where the actual CP15 producer contract reads 4-byte flags. The corrected immutable source is committed and read back, but has not yet been rerun on the user's actual databases. Do not mark Stage 2 closed until the corrected run passes all gates.
 
 ### Scope and exact inputs
 
 - Source: archive/source/tools/core_sdk_explorer/fproperty_layout_integration_cp80.py.
-- Immutable source commit: 5988e8692996e043767a91e71b73ec6369b1d909.
-- Source Git blob: 84207b0af0a9d3e7b8fd71830c062badce07af01.
+- Current immutable source commit: 2aea19a63cd1e5c6e8beff1d8d7062a0e67fe970.
+- Current source Git blob: 67a2bf5220c077e1098e9706ff3c939e1f87f197.
 - The source readback from main returned the exact blob above.
 - CP37 input: ~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite, 998,715,392 bytes, SHA-256 20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0.
 - CP38 input: ~/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite, 53,800,960 bytes, SHA-256 17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd.
@@ -9503,9 +9503,9 @@ The model retains raw subclass payload bytes only within each class's allocation
 
 The single command downloads the immutable source, verifies its Git blob, compiles it, runs its embedded self-tests, performs the read-only integration, builds the local SQLite + JSONL model and archives the verified outputs:
 
-    curl -fsSL 'https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/5988e8692996e043767a91e71b73ec6369b1d909/archive/source/tools/core_sdk_explorer/fproperty_layout_integration_cp80.py' -o /tmp/sp_cp80_layout_integration.py && test "$(git hash-object /tmp/sp_cp80_layout_integration.py)" = '84207b0af0a9d3e7b8fd71830c062badce07af01' && python3 -m py_compile /tmp/sp_cp80_layout_integration.py && python3 /tmp/sp_cp80_layout_integration.py
+    curl -fsSL 'https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/2aea19a63cd1e5c6e8beff1d8d7062a0e67fe970/archive/source/tools/core_sdk_explorer/fproperty_layout_integration_cp80.py' -o /tmp/sp_cp80_layout_integration.py && test "$(git hash-object /tmp/sp_cp80_layout_integration.py)" = '67a2bf5220c077e1098e9706ff3c939e1f87f197' && python3 -m py_compile /tmp/sp_cp80_layout_integration.py && python3 /tmp/sp_cp80_layout_integration.py
 
-Execution status: FIRST_ATTEMPT_PY_COMPILE=PASS; FIRST_ATTEMPT_SELF_TESTS=PASS; CP37_CP38_INPUT_IDENTITY_AND_QUICK_CHECK=PASS; FIRST_INTEGRATION=FAILED_ON_64_BIT_VS_32_BIT_FLAGS_WIDTH; FAILURE_REPORT_ARCHIVE_READBACK=404; FPropertyLayoutValidated=NO. Corrected source readback=PASS; POST_CORRECTION_PY_COMPILE=NOT_VERIFIED; POST_CORRECTION_SELF_TESTS=NOT_VERIFIED; POST_CORRECTION_FULL_INTEGRATION=NOT_RUN. Stage 2 remains OPEN pending the corrected CP80 result.
+Execution status: ATTEMPT_1_PY_COMPILE=PASS; ATTEMPT_1_SELF_TESTS=PASS; CP37_CP38_INPUT_IDENTITY_AND_QUICK_CHECK=PASS; ATTEMPT_1_INTEGRATION=FAILED_ON_32_BIT_VS_64_BIT_FLAGS_WIDTH; ATTEMPT_2_SELF_TESTS=PASS; ATTEMPT_2_CP37_CP38_INPUT_IDENTITY_AND_QUICK_CHECK=PASS; ATTEMPT_2_INTEGRATION=FAILED_ON_CP38_MISSING_SDK_FIELD_TABLE; FPropertyLayoutValidated=NO. Current cross-database correction source readback=PASS; CORRECTED_PY_COMPILE=NOT_VERIFIED; CORRECTED_SELF_TESTS=NOT_VERIFIED; CORRECTED_FULL_INTEGRATION=NOT_RUN. Stage 2 remains OPEN.
 
 
 ### CP80 first execution — producer-width mismatch found and corrected — 2026-12-23
@@ -9535,3 +9535,39 @@ Corrected one-command execution:
     curl -fsSL 'https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/5988e8692996e043767a91e71b73ec6369b1d909/archive/source/tools/core_sdk_explorer/fproperty_layout_integration_cp80.py' -o /tmp/sp_cp80_layout_integration.py && test "$(git hash-object /tmp/sp_cp80_layout_integration.py)" = '84207b0af0a9d3e7b8fd71830c062badce07af01' && python3 -m py_compile /tmp/sp_cp80_layout_integration.py && python3 /tmp/sp_cp80_layout_integration.py
 
 Until this corrected run passes on the user's actual CP37/CP38 databases, FPropertyLayoutValidated=NO and Stage 2 remains OPEN.
+
+### CP80 second execution — CP37/CP38 cross-database schema mismatch — 2026-12-23
+
+**Second user-side run result: FAILED at the first CP38-parent validation.** The exact output confirms that CP37 and CP38 file sizes, SHA-256 hashes, and SQLite quick_check all pass, and the embedded self-tests pass. Failure is `OperationalError: no such table: sdk_field` while executing a query on the CP38 connection. No successful model/finalization is claimed; `FPropertyLayoutValidated=NO`.
+
+#### Producer contract checked before changing the consumer
+
+The actual producer is `archive/source/tools/core_sdk_explorer/reflection_catalog_nested_ffield_materialization_cp38.py`. Its SQLite creation code creates exactly these CP38 tables:
+
+- `sdk_nested_manifest`
+- `sdk_nested_ffield`
+- `sdk_nested_ffield_relation`
+
+It does not create `sdk_field`. That canonical table belongs to CP37. The CP38 producer separately reads CP32/CP37 source data when constructing the nested records, but deliberately writes only the three nested tables to its output SQLite. The CP80 assumption that the CP38 database itself contained CP37's `sdk_field` was false.
+
+The same connection-boundary defect affected more than the first failing SQL statement. CP80 had four cross-database checks that mixed CP37 and CP38 tables without attaching the other database: nested parent resolution; relation-row parent/name/class identity; CP37 nested-reference-to-CP38 relation parity; and CP38 relation-to-CP37 nested-reference parity.
+
+#### Correction now committed
+
+- Current immutable source commit: `2aea19a63cd1e5c6e8beff1d8d7062a0e67fe970`.
+- Current Git blob: `67a2bf5220c077e1098e9706ff3c939e1f87f197`.
+- CP80 now asserts the physical CP38 table set equals the exact three-table producer schema.
+- It explicitly attaches the pinned CP37 SQLite file to the already read-only CP38 connection as schema `cp37`, using a `mode=ro` URI. It verifies the attached absolute path, required CP37 tables and `PRAGMA query_only=ON`.
+- Cross-database queries now explicitly qualify `main.sdk_nested_ffield` / `main.sdk_nested_ffield_relation` and `cp37.sdk_field` / `cp37.sdk_property_ref`. The two independent input connections remain read-only; there are no input-database writes.
+- A local synthetic SQLite namespace check exercised the attachment and all four cross-database JOIN shapes successfully (zero mismatches on the fixture). This checks SQL namespace wiring only; it is not evidence that the actual CP37/CP38 data integration passed.
+- The previous user run did not finalize the model. The new script version uses a fresh timestamp/PID tag for its output paths. No prior partial output is treated as a successful model.
+
+#### Verification boundary and next run
+
+The corrected source has been fetched back from GitHub main and its Git blob matches `67a2bf5220c077e1098e9706ff3c939e1f87f197`. The four cross-database SQL shapes were separately exercised against a small local SQLite fixture. The corrected full CP80 file has **not** been run against the user's actual CP37/CP38 databases here; do not claim py_compile, embedded self-tests or end-to-end integration passed for this latest source until the user's run reports them.
+
+The only next user-side execution is:
+
+    curl -fsSL 'https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/2aea19a63cd1e5c6e8beff1d8d7062a0e67fe970/archive/source/tools/core_sdk_explorer/fproperty_layout_integration_cp80.py' -o /tmp/sp_cp80_layout_integration.py && test "$(git hash-object /tmp/sp_cp80_layout_integration.py)" = '67a2bf5220c077e1098e9706ff3c939e1f87f197' && python3 -m py_compile /tmp/sp_cp80_layout_integration.py && python3 /tmp/sp_cp80_layout_integration.py
+
+Until that exact run passes every database, identity, relationship, payload, allocation-bound, residual, model-integrity and archive-readback gate, keep `FPropertyLayoutValidated=NO`, Stage 2 OPEN, and Stage 3/UFunction BLOCKED.
