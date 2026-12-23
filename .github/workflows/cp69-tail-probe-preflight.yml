@@ -262,5 +262,39 @@ jobs:
           check(totals["func_items_errors"] == 1, "FuncItems error status")
           print("MOCK_IDA_FUNC_ITEMS_ERROR=PASS")
 
+          # Exercise the entire consumer run() with a complete mocked IDA surface.
+          import tempfile
+          configure_live_fixture()
+          mocks["ida_nalt"].get_imagebase = lambda: 0x100000000
+          mocks["idc"].get_input_file_path = lambda: "mock-existing.idb"
+          mocks["idautils"].FuncItems = lambda start: [start]
+          mocks["ida_ua"].decode_insn = lambda insn, ea: 4
+          mocks["idc"].print_insn_mnem = lambda ea: "RET"
+          mocks["idc"].print_operand = lambda ea, idx: ""
+          mocks["idc"].generate_disasm_line = lambda ea, flags: "RET"
+          mocks["ida_hexrays"].decompile = lambda ea: types.SimpleNamespace(get_pseudocode=lambda: [PseudoLine("return;")])
+          probe.HEXRAYS_AVAILABLE = True
+          probe.MAX_INSTRUCTIONS = 4096
+          probe.MAX_PSEUDOCODE_CHARS = 100000
+          with tempfile.NamedTemporaryFile(mode="wb") as exact_matrix:
+              exact_matrix.write(matrix_path.read_bytes())
+              exact_matrix.flush()
+              probe.MATRIX_PATH = Path(exact_matrix.name)
+              probe.REPORT = []
+              probe.run()
+          full_report = "\\n".join(probe.REPORT)
+          for required in (
+              "LIVE_QWORD_ROWS_VALIDATED=431",
+              "LIVE_FUNCTION_POINTER_ROWS_VALIDATED=310",
+              "LIVE_UNIQUE_FUNCTION_TARGETS_VALIDATED=206",
+              "FUNCTIONS_INSPECTED=197",
+              "BODY_DECODE_COMPLETE=197",
+              "DECOMPILER_OK=197",
+              "CP69_TAIL_TARGET_BODY_RECON=READ_ONLY_STATIC_COMPLETE",
+              "FPropertyLayoutValidated=NO",
+              "STAGE_2=OPEN STAGE_3_UFUNCTION=BLOCKED",
+          ):
+              check(required in full_report, "full run() report missing " + required)
+          print("MOCK_IDA_FULL_RUN=PASS bodies=197 complete=197 hexrays=197")
           print("CP69_PREFLIGHT=PASS")
           PY
