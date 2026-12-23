@@ -1,0 +1,56 @@
+SILVER PALACE FFIELDCLASS REGISTRATION / CONSTRUCTION TRACE — CP71 PREFLIGHT
+DATE=2026-12-23
+ROADMAP_ITEM=2_FField_FProperty
+TASK=TRACE_FFIELDCLASS_REGISTRATION_AND_FFIELD_CONSTRUCTION
+MODE=STATIC_IDA_READ_ONLY
+
+SOURCE_PATH=archive/source/tools/core_sdk_explorer/ffieldclass_registration_construction_trace_cp71.py
+SOURCE_GIT_BLOB=5726b2733e397dc6814fc8d337cc26aad594d05c
+SOURCE_UPDATE_COMMIT=b047998aaee733a5a20e9b4aa5ab32607f629a06
+TEST_PATH=archive/source/tools/core_sdk_explorer/test_ffieldclass_registration_construction_trace_cp71.py
+TEST_GIT_BLOB=4761fe48437a941b6a1b2a56ca7fef7b0caa6dc6
+TEST_COMMIT=2b46692c3bdc35cd3503beaed473da38b5461873
+CONTRACT_PATH=archive/docs/CP69_FFIELDCLASS_REGISTRATION_AND_CONSTRUCTION_TRACE_CONTRACT.md
+
+INPUT_EXPECTED_IMAGEBASE=0x100000000
+INPUT_EXPECTED_BYTES=223521760
+INPUT_EXPECTED_SHA256=978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b
+
+FIELDCLASS_DESCRIPTOR_RUNTIME_VA=0x10D6EBB50
+CORE_RUNTIME_SLIDE=0x4D0000
+FIELDCLASS_DESCRIPTOR_STATIC_IDA_EA=0x10D21BB50
+FIELDCLASS_DESCRIPTOR_RAW_BYTES=0300000000000000400000000000000041800001000000000000000000000000
+ANCHOR_REQUIREMENTS=IDA_SEGMENT_COVERS_ALL_0x20_BYTES_AND_EXACT_RAW_MATCH_BEFORE_XREF_ENUMERATION
+
+PREFLIGHT_RUN_ID=51241915662
+PREFLIGHT_RUN_URL=https://github.com/skirkzhdimenya-source/neznay/actions/runs/51241915662
+PREFLIGHT_TESTED_COMMIT=bbf8449ca4f9cbe5410c7e9e390ef46d0d461ebd
+PREFLIGHT_PYTHON=3.11.18
+PY_COMPILE=PASS
+CP71_PREFLIGHT=PASS
+CP71_PREFLIGHT_CASES=6
+
+TEST_COVERAGE:
+- Positive mocked main() execution with exact expected imagebase, pinned input size/SHA fixture, FFieldClass anchor bytes, string inventory/xrefs, function bounds/body/callees, report creation, clipboard and mocked archive readback.
+- Missing IDA segment; anchor bytes absent; anchor bytes mismatch; all prevent descriptor xref enumeration.
+- Function boundary, full decode, decode failure and instruction-cap truncation.
+- Hex-Rays unavailable, thrown error and pseudocode truncation.
+- Input identity mismatch abort.
+- Mock GitHub archive success/readback; destination overwrite refusal; root invariant failure; j.txt blob invariant failure.
+- Static source check for prohibited IDB mutation APIs.
+
+PREFLIGHT_SCOPE=SYNTAX_AND_MOCK_IDA_API_ONLY
+REAL_IDA_INTEGRATION=NOT_RUN
+IDB_MODIFIED=NO
+LIVE_PROCESS_ACCESS=NO
+CORE_READ=NO
+SQLITE_READ=NO
+DEBUGGER_USED=NO
+GAME_MEMORY_WRITE=NO
+
+GETFIELDSIZE_IDENTIFIED=NO
+FPropertyLayoutValidated=NO
+STAGE_2=OPEN
+STAGE_3_UFUNCTION=BLOCKED
+
+NEXT=Run the exact pinned source in the existing SilverPalaceClient IDA database, review the actual report and archive it. This preflight does not establish a real IDA result or close the Stage 2 gate.
