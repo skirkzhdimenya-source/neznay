@@ -614,6 +614,7 @@ def run_self_test():
     print("CP88_SELF_TEST_CASES=3")
 
 def run():
+    started = time.perf_counter()
     require(REPORT_DIR.is_dir(), f"LOCAL_ARCHIVE_REPORT_DIRECTORY_MISSING={REPORT_DIR}")
     require(not REPORT_PATH.exists(), f"REFUSING_TO_OVERWRITE={REPORT_PATH}")
     require(CORE.is_file(), f"EXISTING_CORE_MISSING={CORE}")
@@ -742,7 +743,7 @@ def run():
     REPORT.extend([
         "",
         f"CP88_FINAL_STATUS={run_status}",
-        f"ELAPSED_SECONDS={time.perf_counter() - started:.3f}" if (started := time.perf_counter()) else "",
+        f"ELAPSED_SECONDS={time.perf_counter() - started:.3f}",
     ])
     report_bytes = ("\n".join(REPORT) + "\n").encode("utf-8")
     with REPORT_PATH.open("xb") as handle:
