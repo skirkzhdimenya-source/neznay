@@ -249,15 +249,8 @@ def test_source_contract_and_positive_run():
     with tempfile.TemporaryDirectory(prefix="cp71_test_") as tmp:
         tmp_path = Path(tmp)
         input_path = tmp_path / "fake_silverpalaceclient"
-        input_path.write_bytes(b"fixture")
-        orig_stat = Path.stat
-
-        def fake_stat(self, *args, **kwargs):
-            if str(self) == str(input_path):
-                return SimpleNamespace(st_size=module.EXPECTED_INPUT_SIZE)
-            return orig_stat(self, *args, **kwargs)
-
-        Path.stat = fake_stat
+        with input_path.open("wb") as handle:
+            handle.truncate(module.EXPECTED_INPUT_SIZE)
         state["input_path"] = str(input_path)
         module.sha256_file = lambda _path: module.EXPECTED_INPUT_SHA256
         module.OUTPUT = tmp_path / "report.txt"
@@ -270,10 +263,7 @@ def test_source_contract_and_positive_run():
             "blob": git_blob(data),
             "bytes": len(data),
         }
-        try:
-            module.main()
-        finally:
-            Path.stat = orig_stat
+        module.main()
 
         report = module.OUTPUT.read_text(encoding="utf-8")
         assert "ACTUAL_IMAGEBASE=0x100000000" in report
@@ -345,15 +335,8 @@ def test_input_identity_abort():
     with tempfile.TemporaryDirectory(prefix="cp71_abort_") as tmp:
         tmp_path = Path(tmp)
         input_path = tmp_path / "fake_input"
-        input_path.write_bytes(b"x")
-        orig_stat = Path.stat
-
-        def fake_stat(self, *args, **kwargs):
-            if str(self) == str(input_path):
-                return SimpleNamespace(st_size=module.EXPECTED_INPUT_SIZE)
-            return orig_stat(self, *args, **kwargs)
-
-        Path.stat = fake_stat
+        with input_path.open("wb") as handle:
+            handle.truncate(module.EXPECTED_INPUT_SIZE)
         state["input_path"] = str(input_path)
         module.sha256_file = lambda _path: "bad-sha"
         module.OUTPUT = tmp_path / "report.txt"
@@ -362,10 +345,7 @@ def test_input_identity_abort():
         module.archive_with_gh = lambda _path, data: {
             "status": "UPLOADED_AND_VERIFIED", "blob": git_blob(data), "bytes": len(data)
         }
-        try:
-            module.main()
-        finally:
-            Path.stat = orig_stat
+        module.main()
         report = module.OUTPUT.read_text(encoding="utf-8")
         assert "PROBE_ABORTED=INPUT_IDENTITY_MISMATCH" in report
         assert "IDB_MODIFIED=NO" in report
