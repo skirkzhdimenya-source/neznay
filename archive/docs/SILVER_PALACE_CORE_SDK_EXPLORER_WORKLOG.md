@@ -10407,3 +10407,47 @@ CP87 re-fingerprints all five inputs before and after the audit. CP37, CP38 and 
 - Does not read the core, IDA, live process or game memory; does not change inputs or SQLite.
 - Local report name: `~/SilverPalace_Core_SDK_Archive/archive/reports/probes/SilverPalace_Stage4_Input_Contract_Recon_CP87_<RUN_TAG>.txt`. The source archives the report to `archive/reports/probes/` on GitHub `main`, then verifies its Git blob and byte-identical readback, root entry names, and `j.txt` blob.
 - Stage 4 implementation remains blocked until this actual-input report is reviewed. The subsequent bounded work will separately validate UClass/UStruct instance-size semantics and inspect UEnum Names array storage from the existing core. No generic Unreal offsets are assumed.
+
+## CP87 actual user run — Stage 4 input-contract reconnaissance COMPLETE (2026-12-23)
+
+This section supersedes the earlier **PREPARED_NOT_RUN** status. The user ran the immutable CP87 source on the Mac and supplied the complete terminal output.
+
+### Actual input identity and execution
+
+- CP87 source: `archive/source/tools/core_sdk_explorer/stage4_metadata_input_contract_recon_cp87.py`; immutable source commit `95dfc4277edfdfe486d705aa2635453280954ed6`; blob `f13c5971d3293c38bce010cf876b30654c5c0c1d`.
+- Four source self-tests passed: `CP87_SELF_TEST=PASS`, `CP87_SELF_TEST_CASES=4`.
+- All five pinned inputs were found and verified; the previously missing local UObject registry gzip was restored from the already verified GitHub artifact, not regenerated:
+  - CP32: 15,191,073 bytes; SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`.
+  - UObject registry: 61,276,873 bytes; SHA-256 `ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672`; Git blob `6fb7d26285cf26c56af9b535167f11fe40437300`.
+  - CP37: 998,715,392 bytes; SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`.
+  - CP38: 53,800,960 bytes; SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`.
+  - CP80: 257,830,912 bytes; SHA-256 `292fdf60b64be0f7998992ac9139986e00a29309974af5e9cdaad327d93cd97e`.
+- CP87 verified every input remained unchanged. SQLite was opened read-only with query-only enabled; SQLite writes = 0. No core, IDA, live process, or game memory was read or modified.
+
+### Actual findings
+
+- CP32 has 40,639 SDK types: UCLASS 8,542; USCRIPTSTRUCT 8,956; UFUNCTION 23,141; no UENUM type rows.
+- CP37 contains 40,639 type rows and 132,274 direct FField rows. All raw type-header windows are 0x60 bytes; +0x58/+0x5C dwords agree with the captured raw bytes (0 mismatches), and `properties_size_candidate` exactly copies the +0x58 candidate. This is provenance consistency only, not proof of the semantic name `PropertiesSize`.
+- UCLASS +0x58 candidate: 8,542/8,542 non-null; 7 zero; 477 unique values; min 0, max 448,384. USCRIPTSTRUCT +0x58 candidate: 8,956/8,956 non-null; 4 zero; 308 unique values; min 0, max 14,960. +0x5C alignment candidates have only the listed small value sets. None are promoted to instance-size facts.
+- CP37 SuperStruct graph: 12,557 edges, 28,082 nulls, 0 cycles. Direct FField rows: 132,274; 32,726 owners; 0 orphans. ArrayDim-like metadata key presence: 0 rows.
+- CP38 contains 10,784 nested FFields and 10,784 nested relations.
+- CP80 contains 143,058 FField rows (132,274 canonical + 10,784 nested), 234,149 property references and 31 property-class layout rows. `FPropertyLayoutValidated=1`; semantic completeness remains `PARTIAL_MEMBER_NAMING; RAW_UNKNOWN_FIELDS_PRESERVED`. Those 31 class-layout sizes are FField ConstructFn allocation sizes, not UClass/UStruct instance sizes.
+- Enum-property identity evidence remains: ByteProperty +0x70 has 1,565 `Enum` targets and 49 `UserDefinedEnum` targets; EnumProperty +0x78 has 4,858 `Enum` targets. These are object references, not enum value/name arrays.
+- Registry inventory: 375,561 OK objects plus 4,030 NULL slots. UEnum inventory = 3,243 unique names (3,232 class `Enum`, 11 `UserDefinedEnum`), duplicate names = 0, CDO flags bit 0x10 = 2.
+
+### Archived actual report
+
+- Local report: `~/SilverPalace_Core_SDK_Archive/archive/reports/probes/SilverPalace_Stage4_Input_Contract_Recon_CP87_20261223_203159.txt`.
+- 14,883 bytes; SHA-256 `452baf5d5566cebcd5edba61e804443a116430b874319c922e96e1da2672b44b`.
+- GitHub path: `archive/reports/probes/SilverPalace_Stage4_Input_Contract_Recon_CP87_20261223_203159.txt`.
+- Report blob `3cd132bd304facd8e3c6fcf7cb4b9de86764d838`; commit `503f7e5625ce44884d372c22a992cd476c19e1be`; byte-for-byte GitHub readback verified. Root entries unchanged; `j.txt` blob unchanged; recursive tree count 765, not truncated.
+- `CP87_STATUS=CONTRACT_RECON_COMPLETE`; `CP87_FINAL_STATUS=PASS`.
+
+### Stage 4 decision after actual CP87
+
+- Input contract reconnaissance is complete. A Stage 4 consumer is still not implemented.
+- CP37 +0x58 remains a raw candidate for class/struct size semantics; CP87 has not validated it as PropertiesSize or object allocation size.
+- Existing CP10 UEnum scan used fixed 0x200-byte windows and reported qword pointer correlations only. It did not preserve decoded UEnum value/name pairs or raw enum tail data. Its high-offset candidates remain subject to adjacent-allocation noise because UObject allocation extents were unknown.
+- Next bounded task: CP88, a targeted read-only UEnum tail reconnaissance against the existing core and registry. Start only from the actual CP10-observed low candidate slots (+0x30 and +0x40), validate every source UObject header and FUObjectItem reciprocal link, test TArray-like header counts and read only candidate target buffers, and validate candidate FName/value pairs using the exact saved CP6 FName decoder. Keep offsets and member names as hypotheses. Do not export a final enum SDK or promote UEnum member names from this reconnaissance alone.
+- CP88 must keep UClass/UStruct instance-size semantics as a separate unresolved question. Do not use the unvalidated +0x58 candidate as an object-bound guarantee. Read the existing core strictly O_RDONLY; no capture, live process, IDA, or game-memory writes.
+
