@@ -17,9 +17,9 @@ BRANCH = "main"
 SOURCE_COMMIT = "b5e03bfed528dcd822bdd53f5e0bb01212d49f7a"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/ffieldclass_descriptor_tail_recon_cp73.py"
 SOURCE_BLOB = "3afc831569c448a65083c00485e1841bb3dfa911"
-TEST_COMMIT = "b41ddea74dd51cd4f5054449d820af7b149be1b7"
+TEST_COMMIT = "8aa46868c42f151d6aa0bd81f57d10a1c560c0ce"
 TEST_PATH = "archive/source/tools/core_sdk_explorer/test_ffieldclass_descriptor_tail_recon_cp73.py"
-TEST_BLOB = "4327b8ce52e165ebd6fad4eab3a058eeade70447"
+TEST_BLOB = "21e8640a4fde1bca9ab90de9ef2c68357a2bf284"
 EVIDENCE_COMMIT = "489aa61a897fa0720050e4f32dd7b94cdcd55c07"
 EVIDENCE_FILES = [
     ("CP73_CONTRACT", "archive/docs/CP73_FFIELDCLASS_DESCRIPTOR_TAIL_RECON_CONTRACT.md",
@@ -266,6 +266,9 @@ def write_diagnostic_report(reason):
 
 def main_run():
     global PROBE_EXIT_STATUS, CP73_STATUS, GITHUB_ARCHIVE_STATUS
+    if sys.version_info < (3, 11):
+        raise RuntimeError(f"Python 3.11+ required; found {sys.version.split()[0]}")
+    emit(f"PYTHON_VERSION={sys.version.split()[0]}")
     emit(f"CP73_TAG={TAG}")
     emit("ROADMAP_ITEM=2_FField_FProperty")
     emit("SCOPE=BOUNDED_READ_ONLY_EXISTING_CORE_DESCRIPTOR_TAILS")
