@@ -664,11 +664,12 @@ def create_model_database(db37,db38,id37,id38):
                 nested_slot_out_of_bounds+=1
         require(nested_slot_out_of_bounds==0,
                 f"Nested relation qwords outside parent object allocations: {nested_slot_out_of_bounds}")
-        ffield_target_orphans=0
-        all_ffield_addresses=canonical_addresses|nested_addresses
-        for row in db37.execute("SELECT target_address FROM sdk_property_ref WHERE target_kind='FFIELD'"):
-            if int(row["target_address"],16) not in all_ffield_addresses:
-                ffield_target_orphans+=1
+        ffield_target_orphans=db38.execute("""
+          SELECT COUNT(*) FROM cp37.sdk_property_ref p
+          LEFT JOIN cp37.sdk_field f ON f.address=p.target_address
+          LEFT JOIN main.sdk_nested_ffield n ON n.address=p.target_address
+          WHERE p.target_kind='FFIELD' AND f.address IS NULL AND n.address IS NULL
+        """).fetchone()[0]
         require(ffield_target_orphans==0,
                 f"Property-reference FField target orphans: {ffield_target_orphans}")
         for field_class,size in sorted(ALLOCATION_SIZE.items()):
@@ -1031,8 +1032,33 @@ def run_self_tests():
         require(size in (0x70,0x78,0x80,0x90,0xA0),f"Self-test: invalid allocation extent for {field_class}")
     require(len(CP37_EXPECTED)==31 and sum(CP37_EXPECTED.values())==132274,"Self-test: CP37 histogram")
     require(len(CP38_EXPECTED)==23 and sum(CP38_EXPECTED.values())==10784,"Self-test: CP38 histogram")
+    target_db=sqlite3.connect(":memory:")
+    target_db.execute("ATTACH DATABASE ':memory:' AS cp37")
+    target_db.executescript("""
+      CREATE TABLE cp37.sdk_property_ref(target_address TEXT NOT NULL,target_kind TEXT NOT NULL);
+      CREATE TABLE cp37.sdk_field(address TEXT PRIMARY KEY);
+      CREATE TABLE main.sdk_nested_ffield(address TEXT PRIMARY KEY);
+    """)
+    target_db.executemany("INSERT INTO cp37.sdk_property_ref VALUES(?,'FFIELD')",[
+        ("0x75A041F50",),("0x75A1463B0",)
+    ])
+    target_db.execute("INSERT INTO cp37.sdk_property_ref VALUES(?,'UCLASS')",("0x78B695010",))
+    target_db.execute("INSERT INTO cp37.sdk_field VALUES(?)",("0x75A041F50",))
+    target_db.execute("INSERT INTO main.sdk_nested_ffield VALUES(?)",("0x75A1463B0",))
+    target_query="""
+      SELECT COUNT(*) FROM cp37.sdk_property_ref p
+      LEFT JOIN cp37.sdk_field f ON f.address=p.target_address
+      LEFT JOIN main.sdk_nested_ffield n ON n.address=p.target_address
+      WHERE p.target_kind='FFIELD' AND f.address IS NULL AND n.address IS NULL
+    """
+    require(target_db.execute(target_query).fetchone()[0]==0,
+            "Self-test: canonical and nested FField targets must resolve; UClass targets are excluded")
+    target_db.execute("INSERT INTO cp37.sdk_property_ref VALUES(?,'FFIELD')",("0x75A1463B1",))
+    require(target_db.execute(target_query).fetchone()[0]==1,
+            "Self-test: an unmatched FField address must remain an orphan")
+    target_db.close()
     emit("SELF_TESTS=PASS")
-    emit("SELF_TESTS_SCOPE=CONSTANTS_OWNER_TAGGING_SCALAR_BYTES_AND_BOUNDARY_CLASSIFICATION")
+    emit("SELF_TESTS_SCOPE=CONSTANTS_OWNER_TAGGING_SCALAR_BYTES_BOUNDARIES_AND_CP37_CP38_FFIELD_TARGET_SQL_JOIN")
 
 def main():
     before=repo_state("REPOSITORY_BEFORE")
