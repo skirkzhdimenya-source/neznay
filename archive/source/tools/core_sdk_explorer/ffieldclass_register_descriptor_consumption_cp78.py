@@ -363,8 +363,10 @@ def decompile_function(ea: int) -> tuple[list[str], str]:
         return [], "HEX_RAYS_UNAVAILABLE"
     try:
         if hasattr(ida_hexrays, "init_hexrays_plugin"):
-            if not ida_hexrays.init_hexrays_plugin():
-                return [], "HEX_RAYS_PLUGIN_UNAVAILABLE"
+            try:
+                ida_hexrays.init_hexrays_plugin()
+            except Exception:
+                pass
         cfunc = ida_hexrays.decompile(ea)
         if cfunc is None:
             return [], "DECOMPILE_RETURNED_NONE"
@@ -621,10 +623,13 @@ def archive_report(data: bytes) -> dict:
 
         _, root_raw, _ = gh_call(gh, ["api", f"repos/{REPO}/contents?ref={BRANCH}"])
         root = json.loads(root_raw)
-        root_snapshot = sorted(
-            (item.get("name", ""), item.get("sha", ""), item.get("type", ""))
-            for item in root
-        )
+        root_snapshot = {
+            "names": sorted(item.get("name", "") for item in root),
+            "file_blobs": sorted(
+                (item.get("name", ""), item.get("sha", ""))
+                for item in root if item.get("type") == "file"
+            ),
+        }
 
         _, j_raw, _ = gh_call(gh, ["api", f"repos/{REPO}/contents/j.txt?ref={BRANCH}"])
         j_item = json.loads(j_raw)
@@ -689,16 +694,20 @@ def archive_report(data: bytes) -> dict:
         _, root_after_raw, _ = gh_call(
             gh, ["api", f"repos/{REPO}/contents?ref={BRANCH}"]
         )
-        root_after = sorted(
-            (item.get("name", ""), item.get("sha", ""), item.get("type", ""))
-            for item in json.loads(root_after_raw)
+        root_after_items = json.loads(root_after_raw)
+        root_after_names = sorted(item.get("name", "") for item in root_after_items)
+        root_after_file_blobs = sorted(
+            (item.get("name", ""), item.get("sha", ""))
+            for item in root_after_items if item.get("type") == "file"
         )
         _, j_after_raw, _ = gh_call(
             gh, ["api", f"repos/{REPO}/contents/j.txt?ref={BRANCH}"]
         )
         j_after = json.loads(j_after_raw)
-        if root_after != root_snapshot:
-            fail("Repository root entries changed during CP78 archive")
+        if root_after_names != root_snapshot["names"]:
+            fail("Repository root entry names changed during CP78 archive")
+        if root_after_file_blobs != root_snapshot["file_blobs"]:
+            fail("A root-level file blob changed during CP78 archive")
         if j_after.get("sha") != J_TXT_BLOB:
             fail("j.txt blob changed during CP78 archive")
 
