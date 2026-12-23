@@ -10545,3 +10545,46 @@ This section supersedes the earlier **PREPARED_NOT_RUN** status. The user ran th
 - The next Stage 4 priority is a separate, contract-first validation of the CP37/CP32 UCLASS and USCRIPTSTRUCT raw `+0x58` field. It remains only `owner_dword_0x58_candidate` / `properties_size_candidate`, not proven `PropertiesSize`, instance allocation size, or an object-bound guarantee. Inspect the exact producer and saved input contract, then compare the candidate against independently evidenced layout/size relationships. Keep `+0x5C` semantics separate and unproven.
 - Stage 4 is **IN PROGRESS**. CP88 does not complete UClass/UStruct/UEnum metadata restoration and does not authorize SDK export or IDA association yet.
 - Scope invariants held: existing core O_RDONLY + ACCESS_READ; core not modified; no new core; no process attach/live read/game write; IDA not opened or modified; registry unchanged; no SQLite opened.
+
+
+## CP88 — terminal log and finalization receipt archived (2026-12-23)
+
+The CP88 report and complete terminal log are now present both in the user's local archive (confirmed by the user's local size/SHA/Git-blob output) and in GitHub.
+
+- Report: `archive/reports/probes/SilverPalace_UEnum_Tail_Storage_Recon_CP88_20261223_213819.txt`; 6,886 bytes; SHA-256 `6d7947d8e61d90e3759e5c3b61c91d77d2d2247f0b7575e57727fe8a1d21a890`; Git blob `b88823e474578020c987ea144b9a4a44643c36ed`; GitHub byte readback verified.
+- Full terminal log: local path `archive/reports/probes/SilverPalace_UEnum_Tail_Storage_Recon_CP88_20261223_213819_terminal.txt`; 1,946 bytes; SHA-256 `35fdf0e4ef39b0dfab83d214bcd2cfe0940dab972e18b7c1848a2f8c4bafdd90`; Git blob `d3d436cb21a6674fb769dfcca35806fa2ae1298d`. GitHub copy is stored under the content-addressed path `archive/reports/probes/SilverPalace_UEnum_Tail_Storage_Recon_CP88_20261223_213819_terminal_d3d436cb21a6674fb769dfcca35806fa2ae1298d.txt`; commit `07d4a50628cf19ae7343f1c61ffc85f2c8d905a1`; exact content and Git blob readback verified. The remote bytes were reconstructed from the complete terminal output pasted by the user; both SHA-256 and Git blob exactly match the locally reported identities.
+- Finalization receipt: `archive/reports/probes/SilverPalace_UEnum_Tail_Storage_Recon_CP88_Finalization_20261223_213819.txt`; Git blob `bcb5d72dd95303a1789e38ed6b0ae2c791717f17`; commit `93867bc20e8f198b41b251002252106b5b23bd7e`; exact GitHub content readback verified.
+- The receipt's local copy is still to be downloaded into `~/SilverPalace_Core_SDK_Archive/archive/reports/probes/` and verified by the next CP89 Terminal wrapper. Until that local receipt sync is confirmed, CP88's report and terminal log are fully archived, but the complete receipt retention pair remains a pending local-sync item.
+- Repository root remains the known three entries; `j.txt` blob remains `2ede57ccf837a6f5d1c573ad6671acf51645057a`; latest verified recursive tree before this worklog update had no truncation.
+
+## CP89 — UClass / UStruct +0x58 size-semantics reconnaissance prepared (2026-12-23)
+
+**Status: immutable source published; user-side py_compile, self-test and real CP37 SQLite run are pending. No +0x58 semantic promotion is made.**
+
+### Exact producer and input contract
+
+- CP27 producer: `archive/source/tools/core_sdk_explorer/reflection_catalog_export_probe.py`, Git blob `621d67c00b2fc8f71f88d49b3fb093c4f9434acf`. It reads a 0x60-byte type-header window, extracts the uint32 at +0x58 and +0x5C, and explicitly says the 0x60-byte read window is not a claim about full UObject allocation extent.
+- CP32 preserves the type producer metadata and raw 0x60-byte header; the exact +0x58 value remains `owner_dword_0x58_candidate`.
+- CP37 copies that same metadata value directly into `sdk_type.properties_size_candidate`; this is not an independent semantic measurement. CP37 preserves `super_struct_ref`, direct FField owners, and scalar candidate data.
+- Pinned local-only CP37 SQLite: `~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite`; 998,715,392 bytes; SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`. It must not be uploaded or rewritten.
+- CP87 verified the actual schema and population: UCLASS 8,542; USCRIPTSTRUCT 8,956; UFUNCTION 23,141; CP37 total 40,639 types, 132,274 fields, 234,149 property references. It found no ArrayDim-like metadata keys.
+- CP80 independently confirms FProperty +0x30 ElementSize for 143,058 canonical+nested FFields. FProperty +0x44 remains an Offset_Internal candidate only. CP80's 31 ConstructFn allocation sizes are FField allocation sizes and are not UClass/UStruct sizes.
+- CP53 already performed the prior owner bound audit: PASS 12,845; FAIL 1 (PropertyCollector, candidate size 1 vs maximum candidate field end 96); NO_SIZE 19,880. CP89 must preserve this known exception and must not relabel the other rows as exact size proofs.
+
+### Bounded CP89 method
+
+- Validate the exact CP37 SQLite file identity, schema, manifest, row counts, required indexes and quick_check through SQLite read-only mode with `PRAGMA query_only=ON`.
+- Reconcile every UCLASS/USCRIPTSTRUCT +0x58 candidate against the producer's raw header bytes [0x58,0x5C), and separately cross-check +0x5C against [0x5C,0x60). This is provenance/integrity validation, not semantic proof.
+- Reconcile all 132,274 canonical FField +0x30 and +0x44 scalar candidates against their saved raw extension bytes and owner references.
+- Compute per-type direct-owner candidate bounds using one ElementSize only; compare child +0x58 candidates with SuperStruct parent and ancestor candidates; separately report inherited single-element field-end lower bounds.
+- Preserve PropertyCollector, missing/zero candidates, negative or unusable scalar cases, and all counterexamples. A single-element end does not account for unknown array dimensions or padding. Inherited field-end comparisons additionally assume a common absolute offset coordinate and remain diagnostic only.
+- Keep +0x58, +0x5C, +0x44 and ArrayDim semantics unpromoted. No core read, new core, live process, IDA, game-memory write, or input modification.
+
+### Immutable source
+
+- Path: `archive/source/tools/core_sdk_explorer/class_struct_size_semantics_recon_cp89.py`.
+- Current source commit: `cbd4a326e680d3727da5af60526fc66eb2fa5e0e`.
+- Current source Git blob: `1a243a477c4c4b6cd4d237a203fbfdd1bd8932a2`.
+- UTF-8 bytes: 28117.
+- The source has not yet been compiled or run on the user's Mac. Its `--self-test` and the real-input CP37 audit remain pending.
+- First user execution must download this exact commit, verify the Git blob, store the source in the canonical local archive, run `py_compile`, then `--self-test`, then the actual read-only audit. Archive the resulting report, full terminal log and finalization receipt locally and in GitHub with byte-identical readback. Do not mark CP89 complete before the actual output is reviewed.
