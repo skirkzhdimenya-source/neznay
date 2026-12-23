@@ -93,6 +93,18 @@ Additional hardening before handoff:
 - The consumer now rejects any live function pointer not in `__text`.
 - The `functions[]` records do not duplicate qword occurrence counts; the consumer derives per-target counts from the exact 431 `rows[]` records, then checks the live IDA readback count for each target against that derived count.
 
-**Validation status:** static source review only. A data-contract defect was found during exact-matrix preflight and corrected in the source: all 206 `functions[]` records lack a `rows` property, so the former consumer check would reject the genuine matrix before IDA access. The corrected consumer derives the expected per-target occurrence count from `rows[]` and compares it with the live qword readback aggregation.  The exact final source has not yet been run through `python3 -m py_compile` or the mock IDA API harness in this environment. Real IDA integration has also not been run. Therefore it is explicitly **NOT READY**; do not provide a download/run command and do not ask the user to be the first test environment. Keep all roadmap gates unchanged. The source must first pass syntax validation, the seven embedded matrix self-tests against the exact saved matrix, and a mock IDA end-to-end harness covering qword match/mismatch, non-text targets, function-boundary mismatch, function-item decode failure/truncation, and decompiler unavailable/error/complete outcomes.
+**Validation status: syntax + matrix unit tests + mock end-to-end passed; real IDA integration pending.** A data-contract defect was found during exact-matrix preflight and corrected in the source: all 206 `functions[]` records lack a `rows` property, so the former consumer check would reject the genuine matrix before IDA access. The corrected consumer derives the expected per-target occurrence count from `rows[]` and compares it with the live qword readback aggregation.
+
+The corrected immutable source and exact pinned matrix passed on a standard public GitHub-hosted Ubuntu runner:
+- Source blob: `629d4fb677157bfd63702982de535976a42728b4`; matrix blob: `0827803dfaf9aa40483a2baeff5c963c7820accd`.
+- `python3 -m py_compile` passed under Python 3.14.4.
+- All seven embedded matrix self-tests passed against the committed JSON.
+- Mock live inventory passed for 431 qwords, 310 function rows and 206 unique function targets.
+- Negative tests passed for qword mismatch, non-text classification mismatch, non-`__text` function target, and function-boundary mismatch.
+- Body/decompiler tests passed for complete decode, decode failure, instruction truncation, Hex-Rays unavailable/error/truncation and `FuncItems` failure.
+- The complete mocked `run()` path passed: 197/197 new bodies inspected, 197/197 decodes complete, 197/197 pseudocode results available; final status `READ_ONLY_STATIC_COMPLETE`.
+- Successful run: `51238048910` (`https://github.com/skirkzhdimenya-source/neznay/actions/runs/51238048910`). The temporary workflow was removed after the run; repository root invariants were restored.
+
+**Handoff is now authorized for real IDA integration.** This mock harness is not a substitute for the user's existing IDA database: the real run must still verify image base, all 431 qwords, 310 function pointers, exact IDA boundaries/names, and the 197 actual function bodies. The script remains read-only and must not modify the IDB. Do not claim real IDA integration until the resulting IDA report is reviewed. Keep all roadmap gates unchanged: `GETFIELDSIZE_IDENTIFIED=NO` unless independent evidence proves it; `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
 
 The matrix and source remain committed for reproducibility, not as authorization to run. Stage 2 OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction BLOCKED.
