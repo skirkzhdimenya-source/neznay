@@ -1,0 +1,20 @@
+SILVER PALACE UFUNCTION INPUT CONTRACT RECON CP83 — FINALIZATION RECEIPT
+RUN_TAG=20261223_160531_196727
+STAGE_3_RECON_STATUS=COMPLETE_NOT_CONSUMER_READY
+CP39_INPUT=archive/data/SilverPalace_SDK_UFunction_Header_Survey_CP39_20261221_103305.jsonl.gz
+CP39_COMMIT=c141113867f0dd86e68043ec19f035d538dd835e
+CP39_SHA256=bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987
+CP39_GIT_BLOB=f0c7e3624f91a6c9765b9d6f9ce0908acbe33ce5
+CP80_SQLITE=~/SilverPalace_SDK_FField_Layout_Model_CP80_20261223_124229_60625.sqlite
+CP80_SQLITE_SHA256=292fdf60b64be0f7998992ac9139986e00a29309974af5e9cdaad327d93cd97e
+REPORT_ARCHIVE=archive/reports/probes/SilverPalace_UFunction_Input_Contract_Recon_CP83_20261223_160531_196727.txt
+TERMINAL_ARCHIVE=archive/reports/probes/SilverPalace_UFunction_Input_Contract_Recon_CP83_Terminal_20261223_160531_196727.txt
+ARCHIVE_RECORD={"blob": "966823349580ee4ac51e817a81eda0068b7889e0", "bytes": 18, "commit": "fake-commit", "path": "archive/reports/probes/report.txt", "sha256": "934ac159cf148cd3341487cc39dc659c5554fc00479efe29a1f190f2e0854ff6"}
+ARCHIVE_RECORD={"blob": "966823349580ee4ac51e817a81eda0068b7889e0", "bytes": 18, "commit": "ALREADY_PRESENT_IDENTICAL", "path": "archive/reports/probes/report.txt", "sha256": "934ac159cf148cd3341487cc39dc659c5554fc00479efe29a1f190f2e0854ff6"}
+ARCHIVE_RECORD={"blob": "4a837b5bdd7c1ee8fdefc7caafc9a9a73b801ad0", "bytes": 159736, "commit": "7f69e2ad88a97565000dcdc17bd3d75a2560ebad", "path": "archive/reports/probes/SilverPalace_UFunction_Input_Contract_Recon_CP83_20261223_160531_196727.txt", "sha256": "d2d7e10f4304782bef50380988b25fcb7ef49eed61dba3b8130b18fc188a5bb6"}
+ARCHIVE_RECORD={"blob": "f6cbc4bf78d330f54ceca99d3651e33afc486330", "bytes": 3273, "commit": "a5d61bbb85619a6af6bba847a9cbb5258709b0da", "path": "archive/reports/probes/SilverPalace_UFunction_Input_Contract_Recon_CP83_Terminal_20261223_160531_196727.txt", "sha256": "63c718e9c01b95406256322ee9aff5daac7d2da3c9c670cfb71f635d6bddf737"}
+REPOSITORY_ROOT_ENTRIES=['SilverPalace_FFieldClass_Registration_Callback_Flow_CP77_20261223_090620_63079.txt', 'archive', 'j.txt']
+J_TXT_BLOB_UNCHANGED=2ede57ccf837a6f5d1c573ad6671acf51645057a
+RECURSIVE_TREE_TRUNCATED=false
+CORE_READS=0; IDA_ACCESS=NO; LIVE_PROCESS_ACCESS=NO; SQLITE_WRITES=0
+UFUNCTION_SEMANTIC_ANALYSIS=NOT_PERFORMED
