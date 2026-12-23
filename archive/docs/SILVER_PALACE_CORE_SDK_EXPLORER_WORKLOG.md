@@ -10058,3 +10058,44 @@ CP29 `UFUNCTION_TYPES` классифицировал строки по `object_
 ### Следующий ограниченный шаг
 
 После фиксации CP84R1 следующий отдельный шаг — CP85: статический read-only анализ IDA двух data-reference ячеек из CP42: `0x10129D108` и `0x1013EF350`. Без bulk renames и IDB mutation.
+
+## CP85 prepared — resolve the two CP42 +0xD8 data-reference source EAs (2026-12-23)
+
+**Purpose:** determine which IDA functions contain the two xref-producing instruction addresses reported by CP42 for the dominant +0xD8 target `0x1013EFAE8`, and capture their bounded local and function-level static context.
+
+### Immutable source and guide
+
+- Source: `archive/source/tools/core_sdk_explorer/ufunction_d8_dataref_trace_ida_cp85.py`
+- Immutable source commit: `b844d855e233c1d8c81cd341267ce87dc37bb828`
+- Source Git blob: `109f7c00688809346c4378f74f2d837fe75f3428`
+- Guide: `archive/docs/SILVER_PALACE_SDK_UFUNCTION_D8_DATAREF_TRACE_CP85.md`
+- Guide Git blob: `015661b1774f04d5fdc49b43c5424cf96c2b8cc1`
+- Both files were read back from GitHub `main`.
+
+### Exact scope
+
+- Validate the existing IDA image base, executable byte size, SHA-256 and LC_UUID against the previously verified CP26/CP35 identity.
+- Require the dominant target `0x1013EFAE8` to remain an exact function entry.
+- Recheck that `idautils.DataRefsTo(0x1013EFAE8)` returns exactly the two CP42 source EAs: `0x10129D108` and `0x1013EF350`.
+- For each source EA, resolve its containing function; record up to 22 preceding and 18 following instructions, operand details, outgoing xrefs, containing-function disassembly and available Hex-Rays pseudocode.
+- Emit a direct-callee summary and indirect call-site addresses. Keep inspection limited to the two containing functions.
+- If the xref set differs or either source EA has no containing function, report REVIEW_REQUIRED rather than force a semantic conclusion.
+
+The CP42 wording `DATA_XREF cell=...` is historical output text. The addresses are the source EAs returned by `DataRefsTo` and lie in `__text`; they are not presumed to be standalone data objects. CP85 explicitly reports the actual instruction and surrounding code.
+
+### Persistence and safety
+
+- The report writes directly to `~/SilverPalace_Core_SDK_Archive/archive/reports/ida/` using exclusive creation; no `/tmp`-only output and no overwrite of an existing report.
+- The report prints local path, byte count and SHA-256, and is copied to the macOS clipboard for review/archive.
+- No core read, process attach, live-memory read, game write, global scan or sidecar download.
+- No IDB rename/comment, patch, type-info or structure change.
+- No UFunction member-name, dispatch-category or ReturnValueOffset promotion.
+
+### Status and next action
+
+- `CP85_STATUS=PREPARED_NOT_RUN`. No IDA runtime result is claimed.
+- Before execution, download this exact immutable source, verify Git blob and run `python3 -m py_compile` on the exact downloaded file.
+- Run the script only through **IDA → File → Script file…** in the existing SilverPalaceClient database.
+- Review the complete report, then archive the exact report bytes and update the Stage 3 evidence/status.
+- CP84 remains historically `COMPLETE_REVIEW_REQUIRED`; `RETURN_VALUE_OFFSET_VALIDATED=NO`. Stage 3 is still in progress; do not begin Stage 4 yet.
+
