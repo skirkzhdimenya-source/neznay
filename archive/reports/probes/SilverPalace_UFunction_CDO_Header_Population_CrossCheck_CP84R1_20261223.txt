@@ -1,0 +1,90 @@
+SILVER PALACE CORE SDK EXPLORER — CP84R1 POPULATION-WIDE UObject HEADER CROSS-CHECK
+===================================================================================
+
+Date: 2026-12-23
+Purpose: preserve the user's additional read-only CP32 header alignment check for the
+five UFunction-class CDOs identified by CP84R1. This is a supplemental verification
+record, not a new numbered CP and not a rewrite of CP84.
+
+PROVENANCE
+----------
+This report records the Terminal command and output pasted by the user in the
+conversation. The assistant did not have direct access to the user's Mac filesystem.
+The input identity below was independently matched to the already archived CP32
+dataset in GitHub and to the exact path shown in the pasted Terminal output.
+
+CP32 local input used by the user:
+  /tmp/sp_cp84_20261223_162123/SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz
+  bytes=15191073
+  sha256=a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478
+  git_blob=8d90ba2217e911cb7416ca0c815a93bc12446e81
+
+The input path is under /tmp and is temporary. The exact data file itself is already
+committed to GitHub at:
+  archive/data/SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz
+
+CHECK PERFORMED
+---------------
+The pasted Python command reads CP32 gzip JSONL and examines sdk_type rows with
+source_metadata.raw_header_hex. It interprets only the byte ranges used by the
+command:
+  +0x08..+0x0B: little-endian uint32 printed as the candidate ObjectFlags value;
+  +0x0C..+0x0F: little-endian uint32 compared with source_metadata.registry_index;
+  +0x10..+0x17: little-endian uint64 compared with source_metadata.class_object.address.
+
+No raw-header offset was guessed from a name. The producer's 0x60-byte raw header
+capture and CP32's exact source_metadata shape are documented in the prior CP84R1
+audit. This supplemental command verifies the +0x0C and +0x10 alignment over the
+entire sdk_type population and prints the +0x08 value for the five named objects.
+
+USER-PASTED TERMINAL OUTPUT
+---------------------------
+Default__LuaFunction 0x31 CDO_BIT = True
+Default__Function 0x31 CDO_BIT = True
+Default__DelegateFunction 0x31 CDO_BIT = True
+Default__SparseDelegateFunction 0x31 CDO_BIT = True
+Default__LinkerPlaceholderFunction 0x31 CDO_BIT = True
+rows 40639 index_match 40639 class_match 40639
+
+RESULT
+------
+CP84R1_SDK_TYPE_ROWS_WITH_RAW_HEADER=40639
+CP84R1_INTERNAL_INDEX_MATCHES=40639/40639
+CP84R1_CLASSPRIVATE_MATCHES=40639/40639
+CP84R1_FIVE_TARGET_FLAGS=0x31
+CP84R1_FIVE_TARGET_RF_CLASS_DEFAULT_OBJECT=YES
+
+For each of the five targets, the low ObjectFlags word includes bit 0x10. The five
+objects are therefore retained in the general UObject/Reflection inventory but
+excluded from the callable-UFunction parameter and ReturnValueOffset population by
+the validated RF_ClassDefaultObject bit, not by their Default__ names.
+
+SCOPE LIMITS
+------------
+- This supplemental command did not read ClassDefaultObject from the UClass object
+  and did not verify the reverse ClassDefaultObject pointer.
+- It did not re-run CP84, CP39, CP41, CP42, CP80 or any core/IDA/live-process probe.
+- It did not write SQLite, core, IDB or repository source.
+- It does not validate ReturnValueOffset for the normal callable UFunction population.
+- CP84 historical status remains COMPLETE_REVIEW_REQUIRED.
+- RETURN_VALUE_OFFSET_VALIDATED remains NO.
+- The Stage 4 UClass work may later validate the reverse ClassDefaultObject relation;
+  that additional check is not required to retain the five as CDOs because the
+  RF_ClassDefaultObject bit is already confirmed.
+
+REPRODUCIBLE SOURCE
+-------------------
+The read-only reusable verifier is archived at:
+  archive/source/tools/core_sdk_explorer/ufunction_cdo_header_population_crosscheck_cp84r1.py
+
+Its default input location is the persistent local mirror:
+  ~/SilverPalace_Core_SDK_Archive/archive/data/SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz
+
+The original user run used the /tmp input path recorded above. The reusable verifier
+requires the exact CP32 size and SHA-256 before parsing and supports --input for an
+explicit path.
+
+CP84R1_POPULATION_HEADER_ALIGNMENT=CONFIRMED_FROM_USER_OUTPUT
+CP84R1_FIVE_CDO_IDENTITIES=CONFIRMED
+CP84_HISTORICAL_STATUS=COMPLETE_REVIEW_REQUIRED
+RETURN_VALUE_OFFSET_VALIDATED=NO
