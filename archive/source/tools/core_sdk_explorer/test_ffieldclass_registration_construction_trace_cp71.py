@@ -87,7 +87,11 @@ def build_modules(state):
                 return None
             if state.get("anchor_mismatch"):
                 return b"\x00" * size
-            return state["probe"].FIELDCLASS_ANCHOR_RAW[:size]
+            raw = bytearray(state["probe"].FIELDCLASS_ANCHOR_RAW + b"\x00" * max(0, size - 0x20))
+            target = state.get("anchor_tail_target")
+            if target and size >= 0x48:
+                raw[0x40:0x48] = int(target).to_bytes(8, "little")
+            return bytes(raw[:size])
         if ea == DATA_CELL:
             return state["probe"].FIELDCLASS_ANCHOR.to_bytes(8, "little")[:size]
         return b"\x00" * size
@@ -246,6 +250,7 @@ def test_source_contract_and_positive_run():
         "0300000000000000400000000000000041800001000000000000000000000000"
     )
 
+    state["anchor_tail_target"] = CALLEE
     with tempfile.TemporaryDirectory(prefix="cp71_test_") as tmp:
         tmp_path = Path(tmp)
         input_path = tmp_path / "fake_silverpalaceclient"
@@ -271,6 +276,9 @@ def test_source_contract_and_positive_run():
         assert "ANCHOR_IDA_EA=0x10D21BB50" in report
         assert "ANCHOR_SEGMENT_COVERS_DESCRIPTOR_0x20=YES" in report
         assert "ANCHOR_RAW_MATCH=YES" in report
+        assert "ANCHOR_OBJECT_WINDOW_BYTES_READ=0x80" in report
+        assert "ANCHOR_OBJECT_SIZE_INFERRED=NO" in report
+        assert "ANCHOR_FUNCTION_POINTER_TARGET ea=0x101010200" in report
         assert "ANCHOR_CODE_XREFS=1 ANCHOR_DATA_XREFS=1" in report
         assert "name=INDIRECT_OR_UNRESOLVED" in report
         assert "PROPERTY_CLASS_STRINGS_FOUND=" in report
