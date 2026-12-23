@@ -175,6 +175,8 @@ def build_modules(state):
     idc.generate_disasm_line = disasm
     modules["idc"] = idc
 
+    state["xrefs_to_map"] = xrefs_to
+    state["xrefs_from_map"] = xrefs_from
     idautils = types.ModuleType("idautils")
     idautils.Strings = lambda: [FakeString(ea, name) for name, ea in string_rows]
     idautils.XrefsTo = lambda ea, flags=0: list(xrefs_to.get(ea, []))
@@ -246,7 +248,13 @@ def test_exact_input_contract_and_windows():
 
 def test_mismatched_xref_and_missing_segment():
     module, state, modules = load_probe()
-    state["missing_xref_cells"].add(DATA_ROWS[0][2])
+    cell_ea = DATA_ROWS[0][2]
+    string_ea = DATA_ROWS[0][1]
+    state["missing_xref_cells"].add(cell_ea)
+    state["xrefs_to_map"][string_ea] = [
+        ref for ref in state["xrefs_to_map"].get(string_ea, [])
+        if ref.frm != cell_ea
+    ]
     _, issues = module.validate_data_xref_rows()
     assert len(issues) == 1
     assert issues[0][3] == "EXPECTED_SOURCE_XREF_MISSING"
