@@ -9647,6 +9647,28 @@ The immutable CP80 source at commit `2aea19a63cd1e5c6e8beff1d8d7062a0e67fe970` /
 - CP81 report: `archive/reports/probes/SilverPalace_CP37_CP38_SQLite_Recon_CP81_20261223_114509_37964.txt`; Git blob `a0169672f7986799a7701157f04172ce1af32b7b`; 221,446 bytes.
 - CP81 terminal log: `archive/reports/probes/SilverPalace_CP37_CP38_SQLite_Recon_CP81_Terminal_20261223_114509_37964.txt`; Git blob `1cddcdafa4e2274c5affb66ff701975fd10c4f85`; 219,019 bytes.
 - CP81 receipt: `archive/reports/probes/SilverPalace_CP37_CP38_SQLite_Recon_CP81_Finalization_20261223_114509_37964.txt`; Git blob `8998a8540ee7f32ccd1e6073f40e01e43794c6a6`; 1,270 bytes.
-- Repository guards passed: root entries preserved; `j.txt` blob remains `14e89f27bdb478bc3e0357b42366823d5b2cc785`; recursive tree is untruncated (728 entries at finalization).
+- At CP81 finalization, repository guards passed: root entries were preserved; `j.txt` still had its pre-run blob `14e89f27bdb478bc3e0357b42366823d5b2cc785`; recursive tree was untruncated (728 entries). The user subsequently committed the CP81 terminal transcript as the new `j.txt` content (commit `1dc4fb3c818319cefcfe68260f4cbeb0350ef88e`); its current blob is `2ede57ccf837a6f5d1c573ad6671acf51645057a`. Root entries remain unchanged and the current recursive tree remains untruncated.
 - **Next action:** execute the pinned CP80 integration source against the actual local CP37/CP38 files. No further CP81 rerun is needed.
 - **Stage gate unchanged:** `CP80_INTEGRATION_STATUS=NOT_RUN`; `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED. `GETFIELDSIZE_IDENTIFIED=NO` remains separate from ConstructFn allocation sizes.
+
+
+## CP80 repository-guard refresh after CP81 transcript upload — 2026-12-23
+
+The completed CP81 run passed its internal repository invariant at finalization, when `j.txt` still had blob `14e89f27bdb478bc3e0357b42366823d5b2cc785`. Afterward, the user committed the terminal transcript into the root `j.txt` file (GitHub commit `1dc4fb3c818319cefcfe68260f4cbeb0350ef88e`, message `Update j.txt`). The current, intentional `j.txt` blob is now `2ede57ccf837a6f5d1c573ad6671acf51645057a`; root entries remain `SilverPalace_FFieldClass_Registration_Callback_Flow_CP77_20261223_090620_63079.txt`, `archive`, and `j.txt`.
+
+The previously pinned CP80 consumer still expected the old `j.txt` blob, so its preflight repository guard would have failed before opening the input databases. Patched exactly one line in CP80: `EXPECTED_J_BLOB` now matches the current `j.txt` blob. No CP80 parsing, validation, model, or output logic changed.
+
+- New immutable CP80 source commit: `506bbe2e0e0b37208cb11d7ede925ffc1aa358eb`.
+- New CP80 source Git blob: `6d868abc3e25d8cedc619b50fff231c4805554bd`.
+- GitHub readback confirms the new blob and the expected `j.txt` guard value.
+- Commit comparison against the immediately preceding worklog commit confirms exactly one modified file, with 1 addition and 1 deletion: `archive/source/tools/core_sdk_explorer/fproperty_layout_integration_cp80.py`.
+- Root entries are unchanged; current recursive tree has 728 entries and `truncated=false`.
+- This constant-only source patch has not been run or compiled on the user's Mac. CP80 integration is still NOT RUN.
+
+### Exact next execution
+
+```bash
+curl -fsSL 'https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/506bbe2e0e0b37208cb11d7ede925ffc1aa358eb/archive/source/tools/core_sdk_explorer/fproperty_layout_integration_cp80.py' -o /tmp/sp_cp80_layout_integration.py && test "$(git hash-object /tmp/sp_cp80_layout_integration.py)" = '6d868abc3e25d8cedc619b50fff231c4805554bd' && python3 -m py_compile /tmp/sp_cp80_layout_integration.py && python3 /tmp/sp_cp80_layout_integration.py
+```
+
+Until this exact CP80 run passes all integration, payload, allocation-bound, residual, model-integrity and archive-readback checks, keep `FPropertyLayoutValidated=NO`, Stage 2 OPEN, and Stage 3/UFunction BLOCKED. `GETFIELDSIZE_IDENTIFIED=NO` remains distinct from constructor allocation-size evidence.
