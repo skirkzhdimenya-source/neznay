@@ -689,7 +689,7 @@ def main():
     rows, candidate_functions = collect_string_xrefs(strings)
     add("STRING_XREF_ROWS=%d" % len(rows))
     add("STRING_XREF_OWNER_FUNCTIONS=%d" % len(candidate_functions))
-    combined_candidates = list(dict.fromkeys(candidate_functions + anchor_function_targets))
+    combined_candidates = list(dict.fromkeys(anchor_function_targets + candidate_functions))
     add("ANCHOR_DIRECT_FUNCTION_POINTER_TARGETS=%d" % len(anchor_function_targets))
     add("ANALYSIS_CANDIDATE_FUNCTIONS=%d" % len(combined_candidates))
 
