@@ -53,9 +53,11 @@ MAX_NAME_LENGTH = 0x3FF
 
 UENUM_TYPES = {"Enum", "UserDefinedEnum"}
 TAIL_CANDIDATE_OFFSETS = (0x30, 0x40)
-MAX_ARRAY_NUM = 65_536
+MAX_ARRAY_NUM = 4_096
+MAX_ARRAY_MAX = 65_536
 MAX_ARRAY_BYTES = 16 * 1024 * 1024
-MAX_STRING_UNITS = 16_384
+MAX_STRING_UNITS = 4_096
+MAX_STRING_MAX = 65_536
 MAX_SAMPLES = 12
 
 REPORT = [
@@ -393,6 +395,9 @@ def inspect_pair_array(space, row, header, resolver):
     if count > maximum:
         result["status"] = "NUM_EXCEEDS_MAX"
         return result
+    if maximum > MAX_ARRAY_MAX:
+        result["status"] = "MAX_CAPACITY_GUARD"
+        return result
     if count > MAX_ARRAY_NUM or count * 16 > MAX_ARRAY_BYTES:
         result["status"] = "ARRAY_SIZE_GUARD"
         return result
@@ -422,6 +427,9 @@ def inspect_string_array(space, row, header):
         return result
     if count > maximum:
         result["status"] = "NUM_EXCEEDS_MAX"
+        return result
+    if maximum > MAX_STRING_MAX:
+        result["status"] = "MAX_CAPACITY_GUARD"
         return result
     if count > MAX_STRING_UNITS:
         result["status"] = "STRING_SIZE_GUARD"
