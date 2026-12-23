@@ -9202,3 +9202,55 @@ Correction to avoid this on future runs:
 - Added the missing `sys` import used by the failure-report path's stderr messages.
 - Updated source commit: `e5abd7b56a6eeb6f22245050c1fe605811ed789e`; Git blob `c5c0678e7ef5c047515b1df559b2bb288455f7d9`.
 - This is a source/UI cleanup only. It does not change the already completed CP75 observations or the IDB. Do not rerun CP75 merely to suppress the old benign message.
+
+
+## CP76 incoming xref provenance probe prepared — 2026-12-23
+
+Question and contract:
+- CP76 follows CP75's verified 31 exact function-entry associations by enumerating incoming IDA xrefs to each target. CP75 alone recorded outgoing calls; it did not identify the storage/dispatch references that point at the 31 entries.
+- Contract: `archive/docs/CP76_FFIELDCLASS_CONSTRUCTFN_INCOMING_XREF_CONTRACT.md`.
+- Contract commit: `41aff8c898c60a60c78fbab714a2901dc891b9c8`; Git blob: `dec73db694ac7b4e6d4f0098fa0cd1114063418b`.
+- The contract pins the actual CP75 report by byte count, SHA-256 and Git blob, and the active IDA binary by path, size, SHA-256 and imagebase.
+- The xref producer API is grounded in the already executed CP71 code: `idautils.XrefsTo(ea, 0)`, `xref.frm`, `xref.type`, `idc.generate_disasm_line`, `ida_funcs.get_func`. CP71 successfully enumerated real IDA string xrefs. CP76 preserves raw numeric xref kinds plus `idautils.XrefTypeName` classification.
+- Code, data and unknown xref types remain separate. The detailed-report limit is 64 xrefs per target, but totals by type count every API-returned xref. Non-executable source qwords are read only for emitted rows; pointer-match metrics explicitly state that capped scope. A data xref alone does not promote `+0x30 = ConstructFn`.
+
+CP76 consumer:
+- `archive/source/tools/core_sdk_explorer/ffieldclass_constructfn_incoming_xrefs_cp76.py`.
+- Final source commit: `b292e83268212daa6d052e19b445db99cbb2e1bd`.
+- Final Git blob: `09ded5c9c78e3fa0e6ad23aa4ca18df1572af76e`.
+- It strictly parses the archived CP75 report, verifies size/SHA-256/Git blob, requires 31 exact byte-match/function-start rows and verifies the active IDA binary identity before querying xrefs.
+- For each target it calls `XrefsTo` once; records returned/emitted/omitted counts, source location/segment/owning function, xref type and bounded source context. It optionally reads an 8-byte little-endian qword for emitted non-executable-segment source references only.
+- It does not create IDB objects, rename, patch, comment, create xrefs, alter types, structures, functions, data items, flags or segments. It does not read core/SQLite or access a live process/debugger.
+- Normal completion uses a plain `main()` call and prints only two compact summary lines in IDA; it does not raise `SystemExit` or dump the complete report into the IDA output pane. Full report/terminal log/receipt are clipboard/archive outputs.
+- Failure handling also archives failure report, terminal log and receipt best-effort without propagating an exception into the IDA output pane.
+
+Tests:
+- `archive/source/tools/core_sdk_explorer/test_ffieldclass_constructfn_incoming_xrefs_cp76.py`.
+- Commit: `2ddc2b743a5c218677c7e70dfd91181eaf128250`.
+- Git blob: `3095133f01fe14afff0c69d4527bf4c0717d7336`.
+- Final GitHub Actions preflight run: `51285140413`, conclusion SUCCESS, Python 3.13.
+- `py_compile` passed for consumer and test source.
+- 6/6 unit tests passed:
+  1. actual archived CP75 report validates against pinned hashes and yields 31 targets;
+  2. tampered CP75 report is rejected;
+  3. Code/Data/Unknown xref type classification;
+  4. all returned xrefs are counted even when details are capped at 64;
+  5. executable-segment bytes are never misinterpreted as stored pointer qwords;
+  6. a changed IDA function boundary aborts before calling XrefsTo.
+- The test suite runs only in GitHub Actions; the user is not asked to run a test harness in IDA.
+
+Temporary workflow cleanup:
+- The temporary `.github/workflows/cp76-preflight.yml` workflow was removed after the final successful run.
+- The final preflight commit was `c8ac36d47bc3f679426ccb943fff31f8e64279b0`; successful run `51285140413`.
+- Workflow deletion commit: `cd613e981d7723f75bcec802739254e43b58f8d0`.
+
+Status and next step:
+- CP76 is `SYNTAX_TESTED=PASS`, `UNIT_TESTED=6/6 PASS`.
+- `INTEGRATION_TESTED=NOT RUN`: the actual CP76 read-only incoming-xref probe has not yet been executed in the user's existing IDA database.
+- The next operational step is one real CP76 run in the current IDA database, then review the archived incoming xrefs before deciding whether any static data references support a callback-pointer interpretation.
+- Do not infer `ConstructFn` from xref presence alone. `CONSTRUCTFN_IDENTIFIED=NO`; `FPropertyLayoutValidated=NO`; `GETFIELDSIZE_IDENTIFIED=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
+
+Repository state at this worklog append:
+- Previous verified head before this append: `cd613e981d7723f75bcec802739254e43b58f8d0`.
+- Root entries exactly `archive`, `j.txt`; recursive tree 705 entries, `truncated=false`.
+- `j.txt` remains unchanged, Git blob `14e89f27bdb478bc3e0357b42366823d5b2cc785`.
