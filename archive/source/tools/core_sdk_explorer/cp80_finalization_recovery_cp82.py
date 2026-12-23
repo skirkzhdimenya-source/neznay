@@ -136,7 +136,7 @@ def verify_model_database():
         "ffield_layout": 143058,
         "property_reference": 234149,
         "nested_relation": 10784,
-        "member_semantics": 22,
+        "member_semantics": 23,
         "residual_extent_audit": 18
     }, f"Model table counts mismatch: {counts!r}")
     manifest = dict(db.execute("SELECT * FROM layout_manifest WHERE singleton=1").fetchone())
@@ -215,10 +215,10 @@ def download_and_verify_remote_model(report_text):
         "sdk_ffield_layout": 143058,
         "sdk_property_ref": 234149,
         "sdk_nested_ffield_relation": 10784,
-        "sdk_member_semantics": 22,
+        "sdk_member_semantics": 23,
         "sdk_residual_extent_audit": 18
     }, f"JSONL record populations mismatch: {kinds!r}")
-    require(records == 388063, f"JSONL total record count mismatch: {records}")
+    require(records == 388064, f"JSONL total record count mismatch: {records}")
     emit(f"MODEL_REMOTE_PATH={MODEL_REMOTE}")
     emit(f"MODEL_REMOTE_BYTES={size}")
     emit(f"MODEL_REMOTE_SHA256={digest}")
@@ -334,7 +334,7 @@ def main():
         f"MODEL_JSONL_SHA256={MODEL_GZ_SHA256}",
         f"MODEL_JSONL_GIT_BLOB={MODEL_GZ_BLOB}",
         "MODEL_JSONL_REMOTE_READBACK=BYTE_FOR_BYTE_HASH_VERIFIED",
-        "MODEL_JSONL_RECORDS=388063",
+        "MODEL_JSONL_RECORDS=388064",
         f"REPORT_ARCHIVE={report_remote}",
         f"TERMINAL_ARCHIVE={terminal_remote}",
         "ORIGINAL_FAILURE_REPORT=archive/reports/probes/SilverPalace_FField_Layout_Integration_CP80_FAILURE_20261223_124229_60625.txt",
