@@ -90,3 +90,14 @@ The main CP83 run against the user's actual local CP80 database has intentionall
 2. Inspect the archived report, terminal log and finalization receipt, including all actual schema/JSON examples and the CP39-to-CP80 sample lookups.
 3. Freeze the exact input contract in the Stage 3 worklog.
 4. Only then implement the UFunction consumer and its real-contract fixtures. No CP37/CP38 rerun, new core read, process attach, debugger, Frida or IDA step is authorized or required by this scout.
+## Source artifact availability — follow-up
+
+The exact CP83 Python source is archived in Git as the gzip artifact
+`archive/source/tools/core_sdk_explorer/ufunction_input_contract_recon_cp83.py.gz`.
+
+- Git blob: `e4340e74b4acd5a1e6659f16aa45b1669ee3e250`
+- Gzip size: `18,555` bytes
+- Gzip SHA-256: `0ee2413685b8f2a61312b7c6da64894c88440070285e67519d6d2ad2016d8f03`
+- Decompressed Python SHA-256: `d64de66779eff6e7496ecee7fdeb10af00300841cb3c865b23b7669de2df5122`
+
+This supersedes the earlier pre-upload note. Download the pinned gzip artifact, verify its SHA-256, decompress it, and verify the Python SHA-256 before execution.
