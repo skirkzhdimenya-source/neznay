@@ -9339,8 +9339,8 @@ Repository state at this CP77 preparation append:
 ### Revised CP77 scope and output discipline
 
 - Existing consumer path retained: `archive/source/tools/core_sdk_explorer/ffieldclass_registration_callback_flow_cp77.py`.
-- Final revised source commit: `b08621120d648332c09854ee777dd620e2294d21`.
-- Final source Git blob: `f918b4edb0955fd9177675575128eb99fb47458a`.
+- Final revised source commit: `1dc4cd6ef72c053c1ab2272a3d11a1ad6c07b84d`.
+- Final source Git blob: `a1d40c03b3be29549e2be86638d2eff880a65bc5`.
 - Report metadata now combines the pinned CP76 provenance dictionary with its parsed counters before report construction.
 - The collector no longer chooses the last `B` instruction after an `ADRL X5` as a presumed helper. It records every direct `B`, `BL`, conditional `B.*`, `CBZ`, `CBNZ`, `TBZ` and `TBNZ` destination after each ADRL X5 reference, preserving source address, target address, instruction text, and owner-function-relative relation. Register-indirect `BR`/`BLR` remain in the full disassembly without invented destinations.
 - Each unique destination receives read-only segment and IDA function-boundary/name information. This pass does not select or decompile helper bodies; the candidate list must be reviewed from the actual report before the next targeted investigation.
