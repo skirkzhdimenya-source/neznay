@@ -1,0 +1,34 @@
+name: CP76 incoming xref preflight
+
+on:
+  push:
+    paths:
+      - ".github/workflows/cp76-preflight.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Syntax check
+        run: |
+          python -m py_compile \
+            archive/source/tools/core_sdk_explorer/ffieldclass_constructfn_incoming_xrefs_cp76.py \
+            archive/source/tools/core_sdk_explorer/test_ffieldclass_constructfn_incoming_xrefs_cp76.py
+      - name: Test against actual archived CP75 report
+        env:
+          CP76_CP75_REPORT: ${{ github.workspace }}/archive/reports/probes/SilverPalace_FFieldClass_ConstructFn_IDA_Association_CP75_20261223_080201_63079.txt
+        run: |
+          python -m unittest discover \
+            -s archive/source/tools/core_sdk_explorer \
+            -p "test_ffieldclass_constructfn_incoming_xrefs_cp76.py" \
+            -v
