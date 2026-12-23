@@ -48,9 +48,9 @@ No new core read, SQLite access, IDA access, process attach, live-memory read, g
 ## Immutable source
 
 - Source: `archive/source/tools/core_sdk_explorer/ufunction_native_flag_d8_executable_crosscheck_cp85r1.py`
-- Source commit: `cb37be46760a566ba675516025d4fab2175b1174`
-- Git blob: `8d61a846cf0418903133747911cfb8473a0d5399`
-- UTF-8 bytes: 18,369
+- Source commit: `5f6f9ee20b72d4344ec2760f78378adb45ec007f`
+- Git blob: `7fa0514995504eb794e281ac056a877bc5a6fc41`
+- UTF-8 bytes: 18,810
 
 ## Status
 
