@@ -1,0 +1,40 @@
+name: CP75 IDA association preflight
+
+on:
+  push:
+    paths:
+      - ".github/workflows/cp75-preflight.yml"
+      - "archive/source/tools/core_sdk_explorer/ffieldclass_constructfn_ida_association_cp75.py"
+      - "archive/source/tools/core_sdk_explorer/test_ffieldclass_constructfn_ida_association_cp75.py"
+      - "archive/docs/CP75_IDA_CONSTRUCTFN_TARGET_ASSOCIATION_CONTRACT.md"
+      - "archive/reports/probes/SilverPalace_FFieldClass_Parent_Target_Callback_CP74_20261223_072435_54913.txt"
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11.18"
+
+      - name: Compile exact CP75 source and tests
+        run: |
+          python -m py_compile \
+            archive/source/tools/core_sdk_explorer/ffieldclass_constructfn_ida_association_cp75.py \
+            archive/source/tools/core_sdk_explorer/test_ffieldclass_constructfn_ida_association_cp75.py
+          echo "CP75_PY_COMPILE=PASS"
+
+      - name: Run CP75 source self-test
+        run: |
+          python archive/source/tools/core_sdk_explorer/ffieldclass_constructfn_ida_association_cp75.py --self-test
+
+      - name: Run CP75 unit and actual-report integration tests
+        run: |
+          python archive/source/tools/core_sdk_explorer/test_ffieldclass_constructfn_ida_association_cp75.py
