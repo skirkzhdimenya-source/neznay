@@ -244,8 +244,6 @@ def validate_matrix_document(matrix):
             raise ValueError(f"function map boundary/name mismatch at 0x{target:X}")
         if set(item.get("classes", [])) != observed["classes"]:
             raise ValueError(f"function class provenance mismatch at 0x{target:X}")
-        if item.get("rows") != observed["rows"]:
-            raise ValueError(f"function qword occurrence count mismatch at 0x{target:X}")
         if {normalize_ea(x) for x in item.get("offsets", [])} != observed["offsets"]:
             raise ValueError(f"function offset provenance mismatch at 0x{target:X}")
         if {normalize_ea(x) for x in item.get("vtables", [])} != observed["vtables"]:
@@ -505,6 +503,12 @@ def build_live_inventory(matrix, validated):
     for target in sorted(observed):
         item = observed[target]
         expected = expected_map[target]
+        expected_occurrences = validated["observed_function_targets"][target]["rows"]
+        if item["rows"] != expected_occurrences:
+            raise RuntimeError(
+                f"live qword occurrence count mismatch at 0x{target:X}: "
+                f"actual={item['rows']} expected={expected_occurrences}"
+            )
         results.append({
             "target": target,
             "start": item["start"],
