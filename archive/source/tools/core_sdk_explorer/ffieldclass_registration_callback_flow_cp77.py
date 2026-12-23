@@ -82,8 +82,6 @@ MAX_HELPER_TARGETS = 24
 TAG = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}"
 TMP = Path("/tmp")
 OUTPUT = TMP / f"SilverPalace_FFieldClass_Registration_Callback_Flow_CP77_{TAG}.txt"
-TERMINAL_LOG = TMP / f"SilverPalace_FFieldClass_Registration_Callback_Flow_CP77_Terminal_{TAG}.txt"
-RECEIPT = TMP / f"SilverPalace_FFieldClass_Registration_Callback_Flow_CP77_Finalization_{TAG}.txt"
 
 EVENTS: list[str] = []
 
@@ -112,11 +110,36 @@ def git_blob_sha(data: bytes) -> str:
     return hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
 
 
-def read_pinned_report(path: Path, expected_bytes: int, expected_sha256: str,
-                       expected_blob: str, label: str) -> tuple[str, dict]:
-    if not path.is_file():
-        fail(f"{label} report is missing: {path}")
-    raw = path.read_bytes()
+def read_pinned_report(path: Path, repo_path: str, expected_bytes: int,
+                       expected_sha256: str, expected_blob: str,
+                       label: str) -> tuple[str, dict]:
+    source = str(path)
+    if path.is_file():
+        raw = path.read_bytes()
+    else:
+        gh = shutil.which("gh")
+        if not gh:
+            for candidate in ("/opt/homebrew/bin/gh", "/usr/local/bin/gh"):
+                if Path(candidate).is_file():
+                    gh = candidate
+                    break
+        if not gh:
+            fail(f"{label} report is absent from /tmp and GitHub CLI is unavailable")
+        process = subprocess.run(
+            [
+                gh, "api", "-H", "Accept: application/vnd.github.raw",
+                f"repos/{REPO}/contents/{repo_path}?ref={BRANCH}",
+            ],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=False,
+        )
+        if process.returncode:
+            error = process.stderr.decode("utf-8", "replace")[-800:]
+            fail(f"{label} report fetch from GitHub failed: {error}")
+        raw = process.stdout
+        source = f"github:{repo_path}@{BRANCH}"
+
     if len(raw) != expected_bytes:
         fail(f"{label} byte count mismatch: {len(raw)}")
     digest = sha256_bytes(raw)
@@ -130,12 +153,11 @@ def read_pinned_report(path: Path, expected_bytes: int, expected_sha256: str,
     except UnicodeDecodeError as exc:
         fail(f"{label} report is not strict UTF-8: {exc}")
     return text, {
-        "path": str(path),
+        "path": source,
         "bytes": len(raw),
         "sha256": digest,
         "git_blob": blob,
     }
-
 
 def one_value(lines: list[str], prefix: str, label: str) -> str:
     found = [line[len(prefix):] for line in lines if line.startswith(prefix)]
@@ -745,19 +767,21 @@ def format_function_block(lines: list[str], label: str, info: dict, dump: dict,
 
 
 def build_report(identity: dict, cp75_meta: dict, cp76_meta: dict,
-                 xrefs: list[dict], verified: list[dict],
-                 owner_dumps: dict, helper_dumps: dict,
-                 helper_roles: dict, status: str) -> str:
+                  xrefs: list[dict], verified: list[dict],
+                  owner_dumps: dict, transfer_rows: list[dict],
+                  transfer_targets: dict, status: str) -> str:
     lines = [
         "SILVER PALACE FFIELDCLASS REGISTRATION CALLBACK FLOW — CP77",
         f"CP77_TAG={TAG}",
         f"CONTRACT_PATH={CONTRACT_PATH}",
         f"CONTRACT_BLOB={CONTRACT_BLOB}",
         f"CP76_REPORT_PATH={CP76_REPORT_PATH}",
+        f"CP76_REPORT_SOURCE={cp76_meta['path']}",
         f"CP76_REPORT_BYTES={cp76_meta['bytes']}",
         f"CP76_REPORT_SHA256={cp76_meta['sha256']}",
         f"CP76_REPORT_GIT_BLOB={cp76_meta['git_blob']}",
         f"CP75_REPORT_PATH={CP75_REPORT_PATH}",
+        f"CP75_REPORT_SOURCE={cp75_meta['path']}",
         f"CP75_REPORT_BYTES={cp75_meta['bytes']}",
         f"CP75_REPORT_SHA256={cp75_meta['sha256']}",
         f"CP75_REPORT_GIT_BLOB={cp75_meta['git_blob']}",
@@ -770,13 +794,14 @@ def build_report(identity: dict, cp75_meta: dict, cp76_meta: dict,
         "A. CP76 XREF GROUPS",
         f"XREFS_TOTAL={len(xrefs)}",
         f"XREFS_ADRL_X5={sum(x['group'] in ('REGISTRATION_TAIL', 'STATIC_INIT') for x in xrefs)}",
-        f"XREFS_REGISTRATION_TAIL={sum(x['group'] == 'REGISTRATION_TAIL' for x in xrefs)}",
-        f"XREFS_STATIC_INIT={sum(x['group'] == 'STATIC_INIT' for x in xrefs)}",
-        f"XREFS_DIRECT_CALL={sum(x['group'] == 'DIRECT_CALL' for x in xrefs)}",
+        f"XREFS_REGISTRATION_TAIL={cp76_meta['groups'].get('REGISTRATION_TAIL', 0)}",
+        f"XREFS_STATIC_INIT={cp76_meta['groups'].get('STATIC_INIT', 0)}",
+        f"XREFS_DIRECT_CALL={cp76_meta['groups'].get('DIRECT_CALL', 0)}",
         f"OWNER_FUNCTIONS_UNIQUE={len(owner_dumps)}",
         "",
         "B. XREF ROWS AND LIVE IDA VERIFICATION",
     ]
+
     for row, live in zip(xrefs, verified):
         lines.extend([
             f"XREF target_class={row['target_name']} target_ea=0x{row['target_ea']:X} "
@@ -788,37 +813,79 @@ def build_report(identity: dict, cp75_meta: dict, cp76_meta: dict,
             f"  LIVE_MNEMONIC={live['mnemonic']} LIVE_OPERAND_TARGET=0x{live['operand_target']:X}",
             f"  CP76_SOURCE_DISASM={row['disasm']}",
         ])
+        if row["group"] != "DIRECT_CALL":
+            transfers = [
+                item for item in transfer_rows
+                if item["xref_from"] == row["from"]
+            ]
+            lines.append(f"  POST_XREF_DIRECT_TRANSFER_COUNT={len(transfers)}")
         for ctx in row["context"]:
             lines.append(f"  CP76_CTX ea=0x{ctx['ea']:X} text={ctx['text']}")
 
     lines.extend(["", "C. COMPLETE XREF-OWNER FUNCTION BODIES"])
     for start in sorted(owner_dumps):
         info, dump = owner_dumps[start]
-        label = "OWNER_FUNCTION"
-        format_function_block(lines, label, info, dump)
+        format_function_block(lines, "OWNER_FUNCTION", info, dump)
 
-    lines.extend(["", "D. UNIQUE HELPER TARGETS AND THEIR BODIES"])
-    for ea in sorted(helper_dumps):
-        entry = helper_dumps[ea]
-        roles = ",".join(sorted(helper_roles.get(ea, set())))
-        lines.append(f"HELPER_ROLE ea=0x{ea:X} roles={roles}")
-        format_function_block(
-            lines,
-            "HELPER_FUNCTION",
-            entry["info"],
-            entry["dump"],
-            pseudocode=entry["pseudocode"],
-            xrefs=entry["xrefs"],
+    lines.extend([
+        "",
+        "D. ALL DIRECT CONTROL TRANSFERS AFTER EACH ADRL X5 REFERENCE",
+        "No transfer is selected as 'the helper'. Every decoded direct B, BL, and B. target after each ADRL is listed.",
+        "Indirect transfers remain visible in the owner disassembly and are not assigned a guessed destination.",
+    ])
+    for item in transfer_rows:
+        target_info = transfer_targets[item["target"]]
+        seg = target_info["segment"]
+        fn = target_info["function"]
+        seg_text = "NONE" if seg is None else (
+            f"{seg['name']} start=0x{seg['start']:X} end=0x{seg['end']:X} "
+            f"perm=0x{seg['perm']:X} executable={'YES' if seg['executable'] else 'NO'}"
         )
+        if fn is None:
+            fn_text = "NONE"
+        else:
+            relation = "EXACT_FUNCTION_START" if fn["start"] == item["target"] else "INSIDE_FUNCTION"
+            fn_text = (
+                f"{fn['name']} start=0x{fn['start']:X} end=0x{fn['end']:X} "
+                f"relation={relation}"
+            )
+        lines.extend([
+            f"TRANSFER xref_class={item['xref_target_name']} "
+            f"xref_from=0x{item['xref_from']:X} owner=0x{item['owner_start']:X} "
+            f"site=0x{item['site']:X} mnemonic={item['mnemonic']} "
+            f"target=0x{item['target']:X} relation={item['relation']}",
+            f"  DISASM={item['text']}",
+            f"  TARGET_SEGMENT={seg_text}",
+            f"  TARGET_FUNCTION={fn_text}",
+        ])
 
     owner_errors = sum(
         dump["status"] != "OK" or dump.get("truncated", False)
         for _, dump in owner_dumps.values()
     )
-    helper_errors = sum(
-        entry["dump"]["status"] != "OK" or entry["dump"].get("truncated", False)
-        for entry in helper_dumps.values()
+    target_values = list(transfer_targets.items())
+    target_executable = sum(
+        info["segment"] is not None and info["segment"]["executable"]
+        for _, info in target_values
     )
+    target_function_starts = sum(
+        info["function"] is not None and info["function"]["start"] == ea
+        for ea, info in target_values
+    )
+    target_inside_functions = sum(
+        info["function"] is not None and info["function"]["start"] != ea
+        for ea, info in target_values
+    )
+    target_without_functions = sum(
+        info["function"] is None for _, info in target_values
+    )
+
+    lines.extend(["", "E. ANALYSIS EVENTS"])
+    if EVENTS:
+        lines.extend(f"EVENT {event}" for event in EVENTS)
+    else:
+        lines.append("EVENTS=NONE")
+
     lines.extend([
         "",
         "FINAL SUMMARY",
@@ -834,9 +901,13 @@ def build_report(identity: dict, cp75_meta: dict, cp76_meta: dict,
         f"XREFS_DIRECT_CALL={cp76_meta['groups'].get('DIRECT_CALL', 0)}",
         f"OWNER_FUNCTIONS_TOTAL={len(owner_dumps)}",
         f"OWNER_FUNCTION_ERRORS_OR_TRUNCATIONS={owner_errors}",
-        f"HELPER_FUNCTIONS_INSPECTED={len(helper_dumps)}",
-        f"HELPER_FUNCTION_ERRORS_OR_TRUNCATIONS={helper_errors}",
-        f"IDB_MODIFIED=NO",
+        f"DIRECT_TRANSFER_ROWS_TOTAL={len(transfer_rows)}",
+        f"DIRECT_TRANSFER_TARGETS_UNIQUE={len(transfer_targets)}",
+        f"TRANSFER_TARGETS_EXECUTABLE_SEGMENT={target_executable}",
+        f"TRANSFER_TARGETS_EXACT_FUNCTION_START={target_function_starts}",
+        f"TRANSFER_TARGETS_INSIDE_FUNCTION={target_inside_functions}",
+        f"TRANSFER_TARGETS_WITHOUT_FUNCTION={target_without_functions}",
+        "IDB_MODIFIED=NO",
         "RENAMES=0 COMMENTS=0 PATCHES=0 TYPES=0 ENUMS=0 STRUCTURES=0 SEGMENTS=0 FLAGS=0 FUNCTIONS_CREATED=0 XREFS_CREATED=0 DATA_ITEMS_CREATED=0",
         "CORE_READ=NO SQLITE_READ=NO LIVE_PROCESS_ACCESS=NO DEBUGGER_USED=NO FRIDA_USED=NO GAME_MEMORY_WRITTEN=NO",
         "CONSTRUCTFN_IDENTIFIED=NO",
@@ -846,18 +917,17 @@ def build_report(identity: dict, cp75_meta: dict, cp76_meta: dict,
     ])
     return "\n".join(lines) + "\n"
 
-
-def run_probe() -> tuple[str, dict, dict, dict]:
+def run_probe() -> tuple[str, dict, dict]:
     if not IDA_API_AVAILABLE:
         fail("IDA Python APIs are unavailable; run from the existing SilverPalaceClient IDA database")
 
     cp76_text, cp76_meta = read_pinned_report(
-        CP76_LOCAL_REPORT, CP76_REPORT_BYTES, CP76_REPORT_SHA256,
-        CP76_REPORT_GIT_BLOB, "CP76"
+        CP76_LOCAL_REPORT, CP76_REPORT_PATH, CP76_REPORT_BYTES,
+        CP76_REPORT_SHA256, CP76_REPORT_GIT_BLOB, "CP76"
     )
     cp75_text, cp75_meta = read_pinned_report(
-        CP75_LOCAL_REPORT, CP75_REPORT_BYTES, CP75_REPORT_SHA256,
-        CP75_REPORT_GIT_BLOB, "CP75"
+        CP75_LOCAL_REPORT, CP75_REPORT_PATH, CP75_REPORT_BYTES,
+        CP75_REPORT_SHA256, CP75_REPORT_GIT_BLOB, "CP75"
     )
     cp75_targets = parse_cp75_targets(cp75_text)
     xrefs, cp76_meta_parsed = parse_cp76_report(cp76_text, cp75_targets)
@@ -879,87 +949,62 @@ def run_probe() -> tuple[str, dict, dict, dict]:
         dump = disassemble_function(current, MAX_OWNER_INSTRUCTIONS)
         owner_dumps[start] = (current, dump)
 
-    helper_roles: dict[int, set[str]] = collections.defaultdict(set)
-    target_eas = {row["target_ea"] for row in xrefs}
-
+    transfer_rows = []
+    transfer_target_eas = set()
     for row in xrefs:
         if row["group"] == "DIRECT_CALL":
             continue
         owner_start = row["owner"]["start"]
-        owner_info = owner_dumps[owner_start][0]
-        body = owner_dumps[owner_start][1]["instructions"]
-        after = [item for item in body if item["ea"] > row["from"]]
-        if row["group"] == "REGISTRATION_TAIL":
-            candidates = [
-                item for item in after
-                if item["mnemonic"] == "B" and item["target"] is not None
-            ]
-            if not candidates:
-                fail(f"No direct tail B after registration ADRL at 0x{row['from']:X}")
-            transfer = candidates[-1]
-            helper_roles[transfer["target"]].add("REGISTRATION_TAIL")
-        elif row["group"] == "STATIC_INIT":
-            # The initialization helpers may run both before and after the ADRL.
-            calls = [
-                item for item in owner_dumps[owner_start][1]["instructions"]
-                if item["mnemonic"] == "BL" and item["target"] is not None
-            ]
-            if not calls:
-                fail(f"No direct BL in static-init wrapper at 0x{row['from']:X}")
-            for call in calls:
-                if call["target"] not in target_eas:
-                    helper_roles[call["target"]].add("STATIC_INIT_WRAPPER_CALL")
+        owner_info, owner_dump = owner_dumps[owner_start]
+        for item in owner_dump["instructions"]:
+            if item["ea"] <= row["from"] or item["target"] is None:
+                continue
+            relation = (
+                "INSIDE_OWNER_FUNCTION"
+                if owner_info["start"] <= item["target"] < owner_info["end"]
+                else "OUTSIDE_OWNER_FUNCTION"
+            )
+            transfer_rows.append({
+                "xref_target_name": row["target_name"],
+                "xref_from": row["from"],
+                "owner_start": owner_start,
+                "site": item["ea"],
+                "mnemonic": item["mnemonic"],
+                "text": item["text"],
+                "target": item["target"],
+                "relation": relation,
+            })
+            transfer_target_eas.add(item["target"])
 
-    if len(helper_roles) > MAX_HELPER_TARGETS:
-        fail(f"Unique helper target count exceeds bound: {len(helper_roles)}")
-
-    helper_dumps = {}
-    for ea, roles in sorted(helper_roles.items()):
-        seg = segment_info(ea)
-        if seg is None or not seg["executable"]:
-            record(f"HELPER_NO_EXECUTABLE_SEGMENT ea=0x{ea:X}")
-            continue
-        info = function_info(ea)
-        if info is None:
-            record(f"HELPER_NO_FUNCTION ea=0x{ea:X}")
-            continue
-        if info["start"] != ea:
-            record(f"HELPER_NOT_FUNCTION_START ea=0x{ea:X} function_start=0x{info['start']:X}")
-        dump = disassemble_function(info, MAX_HELPER_INSTRUCTIONS)
-        pseudocode = decompile_function(info["start"])
-        xrefs_info = helper_xrefs(info["start"])
-        helper_dumps[ea] = {
-            "info": info,
-            "dump": dump,
-            "pseudocode": pseudocode,
-            "xrefs": xrefs_info,
+    transfer_targets = {}
+    for ea in sorted(transfer_target_eas):
+        transfer_targets[ea] = {
+            "segment": segment_info(ea),
+            "function": function_info(ea),
         }
 
     status = "COMPLETE"
     if any(dump["status"] != "OK" or dump.get("truncated", False)
            for _, dump in owner_dumps.values()):
         status = "PARTIAL"
-    if any(entry["dump"]["status"] != "OK" or entry["dump"].get("truncated", False)
-           for entry in helper_dumps.values()):
-        status = "PARTIAL"
-    if not helper_dumps:
-        status = "PARTIAL"
 
+    cp76_report_meta = dict(cp76_meta)
+    cp76_report_meta.update(cp76_meta_parsed)
     report = build_report(
-        identity, cp75_meta, cp76_meta, xrefs, verified,
-        owner_dumps, helper_dumps, helper_roles, status
+        identity, cp75_meta, cp76_report_meta, xrefs, verified,
+        owner_dumps, transfer_rows, transfer_targets, status
     )
     stats = {
         "status": status,
         "xrefs": len(xrefs),
         "owners": len(owner_dumps),
-        "helpers": len(helper_dumps),
+        "transfer_rows": len(transfer_rows),
+        "transfer_targets": len(transfer_targets),
         "registration": sum(x["group"] == "REGISTRATION_TAIL" for x in xrefs),
         "static_init": sum(x["group"] == "STATIC_INIT" for x in xrefs),
         "direct_calls": sum(x["group"] == "DIRECT_CALL" for x in xrefs),
     }
-    return report, identity, stats, {"cp75": cp75_meta, "cp76": cp76_meta}
-
+    return report, identity, stats
 
 def copy_clipboard(content: str) -> str:
     try:
@@ -985,12 +1030,11 @@ def archive_with_gh(relative_path: str, data: bytes) -> dict:
     if not gh:
         return {"status": "SKIPPED_GH_NOT_FOUND"}
 
-    work = TMP / f"cp77_archive_{TAG}"
-    work.mkdir(parents=True, exist_ok=True)
-
-    def call(args: list[str], check: bool = True) -> tuple[int, bytes, str]:
+    def call(args: list[str], check: bool = True,
+             input_data: bytes | None = None) -> tuple[int, bytes, str]:
         process = subprocess.run(
             [gh] + args,
+            input=input_data,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
         )
@@ -1043,14 +1087,10 @@ def archive_with_gh(relative_path: str, data: bytes) -> dict:
                 "content": __import__("base64").b64encode(data).decode("ascii"),
                 "branch": BRANCH,
             }
-            payload_path = work / (Path(relative_path).name + ".json")
-            payload_path.write_text(
-                json.dumps(payload, separators=(",", ":")),
-                encoding="utf-8",
+            _, uploaded_raw, _ = call(
+                ["api", "--method", "PUT", endpoint, "--input", "-"],
+                input_data=json.dumps(payload, separators=(",", ":")).encode("utf-8"),
             )
-            _, uploaded_raw, _ = call([
-                "api", "--method", "PUT", endpoint, "--input", str(payload_path)
-            ])
             uploaded = json.loads(uploaded_raw)
             blob = uploaded.get("content", {}).get("sha")
             if blob != expected_blob:
@@ -1093,78 +1133,33 @@ def archive_with_gh(relative_path: str, data: bytes) -> dict:
     except Exception as exc:
         return {"status": "FAILED", "error": f"{type(exc).__name__}: {exc}"}
 
-
-def finalize_archive(report_text: str, identity: dict, stats: dict,
-                     metadata: dict) -> dict:
-    for path in (OUTPUT, TERMINAL_LOG, RECEIPT):
-        if path.exists():
-            fail(f"Refusing to overwrite existing CP77 output: {path}")
+def finalize_archive(report_text: str) -> dict:
+    if OUTPUT.exists():
+        fail(f"Refusing to overwrite existing CP77 output: {OUTPUT}")
 
     report_bytes = report_text.encode("utf-8")
     with OUTPUT.open("xb") as handle:
         handle.write(report_bytes)
     clipboard = copy_clipboard(report_text)
-
-    EVENTS.extend([
-        f"CP77_TAG={TAG}",
-        f"CP77_REPORT={OUTPUT}",
-        f"CP77_REPORT_BYTES={len(report_bytes)}",
-        f"CP77_REPORT_SHA256={sha256_bytes(report_bytes)}",
-        f"CP77_REPORT_GIT_BLOB={git_blob_sha(report_bytes)}",
-        f"CLIPBOARD_STATUS={clipboard}",
-    ])
-    terminal_text = "\n".join(EVENTS) + "\n" + report_text
-    TERMINAL_LOG.write_text(terminal_text, encoding="utf-8")
-
     report_archive = archive_with_gh(
         "archive/reports/probes/" + OUTPUT.name, report_bytes
     )
-    terminal_archive = archive_with_gh(
-        "archive/reports/probes/" + TERMINAL_LOG.name, TERMINAL_LOG.read_bytes()
-    )
-
-    receipt_lines = [
-        "SILVER PALACE CP77 FINALIZATION RECEIPT",
-        f"CP77_TAG={TAG}",
-        f"CP77_STATUS={stats['status']}",
-        "IDA_READ_ONLY=YES",
-        f"IDA_INPUT_PATH={identity['path']}",
-        f"IDA_INPUT_SIZE={identity['size']}",
-        f"IDA_INPUT_SHA256={identity['sha256']}",
-        f"IDA_IMAGEBASE=0x{identity['imagebase']:X}",
-        f"CP76_REPORT_BLOB={metadata['cp76']['git_blob']}",
-        f"CP75_REPORT_BLOB={metadata['cp75']['git_blob']}",
-        f"XREFS_TOTAL={stats['xrefs']}",
-        f"XREFS_REGISTRATION_TAIL={stats['registration']}",
-        f"XREFS_STATIC_INIT={stats['static_init']}",
-        f"XREFS_DIRECT_CALL={stats['direct_calls']}",
-        f"OWNER_FUNCTIONS={stats['owners']}",
-        f"HELPER_FUNCTIONS={stats['helpers']}",
-        "IDB_MODIFIED=NO",
-        "RENAMES=0 COMMENTS=0 PATCHES=0 TYPES=0 ENUMS=0 STRUCTURES=0 SEGMENTS=0 FLAGS=0 FUNCTIONS_CREATED=0 XREFS_CREATED=0 DATA_ITEMS_CREATED=0",
-        "CORE_READ=NO SQLITE_READ=NO LIVE_PROCESS_ACCESS=NO DEBUGGER_USED=NO FRIDA_USED=NO GAME_MEMORY_WRITTEN=NO",
-        "CONSTRUCTFN_IDENTIFIED=NO",
-        "FPropertyLayoutValidated=NO",
-        "STAGE_2=OPEN",
-        "STAGE_3_UFUNCTION=BLOCKED",
-        "REPORT_ARCHIVE=" + json.dumps(report_archive, sort_keys=True),
-        "TERMINAL_LOG_ARCHIVE=" + json.dumps(terminal_archive, sort_keys=True),
-    ]
-    receipt_text = "\n".join(receipt_lines) + "\n"
-    RECEIPT.write_text(receipt_text, encoding="utf-8")
-    receipt_archive = archive_with_gh(
-        "archive/reports/probes/" + RECEIPT.name, receipt_text.encode("utf-8")
-    )
     return {
         "report": report_archive,
-        "terminal": terminal_archive,
-        "receipt": receipt_archive,
-        "status": stats["status"],
+        "clipboard": clipboard,
     }
 
 
 def finalize_failure(exc: Exception) -> dict:
     failure = f"CP77_FAILURE={type(exc).__name__}: {exc}"
+    if OUTPUT.exists():
+        return {
+            "report": {
+                "status": "NOT_WRITTEN_PATH_EXISTS",
+                "path": str(OUTPUT),
+            }
+        }
+
     report_text = "\n".join([
         "SILVER PALACE FFIELDCLASS REGISTRATION CALLBACK FLOW — CP77 FAILURE",
         f"CP77_TAG={TAG}",
@@ -1179,66 +1174,39 @@ def finalize_failure(exc: Exception) -> dict:
     ]) + "\n"
     report_bytes = report_text.encode("utf-8")
     try:
-        OUTPUT.write_bytes(report_bytes)
-        TERMINAL_LOG.write_text(failure + "\n", encoding="utf-8")
-        report_archive = archive_with_gh(
-            "archive/reports/probes/" + OUTPUT.name, report_bytes
-        )
-        log_archive = archive_with_gh(
-            "archive/reports/probes/" + TERMINAL_LOG.name,
-            TERMINAL_LOG.read_bytes(),
-        )
-        receipt_text = "\n".join([
-            "SILVER PALACE CP77 FAILURE RECEIPT",
-            f"CP77_TAG={TAG}",
-            "CP77_STATUS=FAILED",
-            failure,
-            "IDA_READ_ONLY=YES",
-            "CONSTRUCTFN_IDENTIFIED=NO",
-            "FPropertyLayoutValidated=NO",
-            "STAGE_2=OPEN",
-            "STAGE_3_UFUNCTION=BLOCKED",
-            "REPORT_ARCHIVE=" + json.dumps(report_archive, sort_keys=True),
-            "TERMINAL_LOG_ARCHIVE=" + json.dumps(log_archive, sort_keys=True),
-        ]) + "\n"
-        RECEIPT.write_text(receipt_text, encoding="utf-8")
-        receipt_archive = archive_with_gh(
-            "archive/reports/probes/" + RECEIPT.name,
-            receipt_text.encode("utf-8"),
-        )
+        with OUTPUT.open("xb") as handle:
+            handle.write(report_bytes)
         return {
-            "report": report_archive,
-            "terminal": log_archive,
-            "receipt": receipt_archive,
+            "report": archive_with_gh(
+                "archive/reports/probes/" + OUTPUT.name, report_bytes
+            )
         }
     except Exception as archive_exc:
-        return {"status": "FAILURE_FINALIZATION_ERROR", "error": str(archive_exc)}
-
+        return {
+            "report": {
+                "status": "FAILURE_FINALIZATION_ERROR",
+                "error": f"{type(archive_exc).__name__}: {archive_exc}",
+            }
+        }
 
 def main() -> None:
     try:
-        report_text, identity, stats, metadata = run_probe()
-        archived = finalize_archive(report_text, identity, stats, metadata)
+        report_text, identity, stats = run_probe()
+        archived = finalize_archive(report_text)
         print(
             f"CP77 completed: status={stats['status']} xrefs={stats['xrefs']} "
-            f"wrappers={stats['owners']} helpers={stats['helpers']} report={OUTPUT.name}",
-            flush=True,
-        )
-        print(
-            f"CP77 archive: report={archived['report'].get('status')} "
-            f"terminal={archived['terminal'].get('status')} "
-            f"receipt={archived['receipt'].get('status')}",
+            f"owners={stats['owners']} transfers={stats['transfer_rows']} "
+            f"unique_targets={stats['transfer_targets']} "
+            f"report={OUTPUT.name} archive={archived['report'].get('status')}",
             flush=True,
         )
     except Exception as exc:
         archived = finalize_failure(exc)
         print(
             f"CP77 failed: {type(exc).__name__}: {exc}; "
-            f"report={archived.get('report', {}).get('status', 'UNKNOWN')} "
-            f"log={archived.get('terminal', {}).get('status', 'UNKNOWN')}",
+            f"report={archived.get('report', {}).get('status', 'UNKNOWN')}",
             flush=True,
         )
-
 
 if __name__ == "__main__":
     main()
