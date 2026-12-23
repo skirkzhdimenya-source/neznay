@@ -1,0 +1,2323 @@
+SILVER PALACE FFIELDCLASS STATIC PROPERTY-NAME DATA-XREF RECONCILIATION — CP72
+Purpose: inspect the 15 actual static data-xref cells saved in CP71 and test whether they form any evidenced descriptor/registration table.
+This probe does not reuse the failed CP71 ByteProperty FFieldClass anchor or attempt alternate slide arithmetic.
+No class names, member offsets, table membership, ConstructFn roles, allocation sizes or GetFieldSize roles are inferred from proximity alone.
+IDB_MUTATION=FORBIDDEN
+CP71_REPORT_GIT_BLOB=56021954741f1dca725d3dd02f0f3f3be86b65ad
+EXPECTED_IMAGEBASE=0x100000000
+EXPECTED_INPUT_SIZE=223521760
+EXPECTED_INPUT_SHA256=978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b
+DATA_XREF_EXPECTED_ROWS=15
+WINDOW_BEFORE=0x40
+WINDOW_AFTER=0x40
+MAX_GROUP_BYTES=0x3000
+MAX_FUNCTION_INSTRUCTIONS=2048
+MAX_PSEUDOCODE_CHARS=30000
+
+INPUT IDENTITY
+INPUT_FILE=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+INPUT_FILE_EXISTS=YES
+INPUT_FILE_SIZE=223521760
+INPUT_SHA256=978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b
+ACTUAL_IMAGEBASE=0x100000000
+INPUT_IDENTITY_MATCH=YES
+IMAGEBASE_MATCH=YES
+EXPECTED_DISTINCT_STRINGS=9
+FOUND_DISTINCT_STRINGS=9
+STRING_VERIFY name='BoolProperty' expected_ea=0x10A2448CC found=['0x10A2448CC'] status=MATCH
+STRING_VERIFY name='ClassProperty' expected_ea=0x10A4A04BE found=['0x10A4A04BE'] status=MATCH
+STRING_VERIFY name='DoubleProperty' expected_ea=0x10A244914 found=['0x10A244914'] status=MATCH
+STRING_VERIFY name='EnumProperty' expected_ea=0x10A244A5E found=['0x10A244A5E'] status=MATCH
+STRING_VERIFY name='FloatProperty' expected_ea=0x10A2448D9 found=['0x10A2448D9'] status=MATCH
+STRING_VERIFY name='Int64Property' expected_ea=0x10A2449CA found=['0x10A2449CA'] status=MATCH
+STRING_VERIFY name='IntProperty' expected_ea=0x10A2448C0 found=['0x10A2448C0'] status=MATCH
+STRING_VERIFY name='NameProperty' expected_ea=0x10A2448F6 found=['0x10A2448F6'] status=MATCH
+STRING_VERIFY name='ObjectProperty' expected_ea=0x10A2448E7 found=['0x10A2448E7'] status=MATCH
+
+A. REVALIDATE EXACT CP71 DATA-XREF ROWS
+DATA_XREF_VERIFY name='BoolProperty' string_ea=0x10A2448CC cell_ea=0x10CAF4768 total_xrefs=2 exact_match=YES segment=None
+  EXACT_XREF from=0x10CAF4768 to=0x10A2448CC type=1 disasm=DCQ aBoolproperty
+DATA_XREF_VERIFY name='ClassProperty' string_ea=0x10A4A04BE cell_ea=0x10CAF4A50 total_xrefs=1 exact_match=YES segment=None
+  EXACT_XREF from=0x10CAF4A50 to=0x10A4A04BE type=1 disasm=DCQ aClassproperty
+DATA_XREF_VERIFY name='DoubleProperty' string_ea=0x10A244914 cell_ea=0x10CAF4320 total_xrefs=3 exact_match=YES segment=None
+  EXACT_XREF from=0x10CAF4320 to=0x10A244914 type=1 disasm=DCQ aDoubleproperty
+DATA_XREF_VERIFY name='DoubleProperty' string_ea=0x10A244914 cell_ea=0x10CAF4730 total_xrefs=3 exact_match=YES segment=None
+  EXACT_XREF from=0x10CAF4730 to=0x10A244914 type=1 disasm=DCQ aDoubleproperty
+DATA_XREF_VERIFY name='EnumProperty' string_ea=0x10A244A5E cell_ea=0x10CAF4850 total_xrefs=2 exact_match=YES segment=None
+  EXACT_XREF from=0x10CAF4850 to=0x10A244A5E type=1 disasm=DCQ aEnumproperty
+DATA_XREF_VERIFY name='FloatProperty' string_ea=0x10A2448D9 cell_ea=0x10B7F79B8 total_xrefs=5 exact_match=YES segment=None
+  EXACT_XREF from=0x10B7F79B8 to=0x10A2448D9 type=1 disasm=DCQ aFloatproperty
+DATA_XREF_VERIFY name='FloatProperty' string_ea=0x10A2448D9 cell_ea=0x10B7F7E30 total_xrefs=5 exact_match=YES segment=None
+  EXACT_XREF from=0x10B7F7E30 to=0x10A2448D9 type=1 disasm=DCQ aFloatproperty
+DATA_XREF_VERIFY name='FloatProperty' string_ea=0x10A2448D9 cell_ea=0x10CAF40E0 total_xrefs=5 exact_match=YES segment=None
+  EXACT_XREF from=0x10CAF40E0 to=0x10A2448D9 type=1 disasm=DCQ aFloatproperty
+DATA_XREF_VERIFY name='FloatProperty' string_ea=0x10A2448D9 cell_ea=0x10CAF46C0 total_xrefs=5 exact_match=YES segment=None
+  EXACT_XREF from=0x10CAF46C0 to=0x10A2448D9 type=1 disasm=DCQ aFloatproperty
+DATA_XREF_VERIFY name='Int64Property' string_ea=0x10A2449CA cell_ea=0x10CAF42E8 total_xrefs=3 exact_match=YES segment=None
+  EXACT_XREF from=0x10CAF42E8 to=0x10A2449CA type=1 disasm=DCQ aInt64property
+DATA_XREF_VERIFY name='Int64Property' string_ea=0x10A2449CA cell_ea=0x10CAF46F8 total_xrefs=3 exact_match=YES segment=None
+  EXACT_XREF from=0x10CAF46F8 to=0x10A2449CA type=1 disasm=DCQ aInt64property
+DATA_XREF_VERIFY name='IntProperty' string_ea=0x10A2448C0 cell_ea=0x10CAF4688 total_xrefs=3 exact_match=YES segment=None
+  EXACT_XREF from=0x10CAF4688 to=0x10A2448C0 type=1 disasm=DCQ aIntproperty
+DATA_XREF_VERIFY name='IntProperty' string_ea=0x10A2448C0 cell_ea=0x10CAF5678 total_xrefs=3 exact_match=YES segment=None
+  EXACT_XREF from=0x10CAF5678 to=0x10A2448C0 type=1 disasm=DCQ aIntproperty
+DATA_XREF_VERIFY name='NameProperty' string_ea=0x10A2448F6 cell_ea=0x10CAF47A8 total_xrefs=2 exact_match=YES segment=None
+  EXACT_XREF from=0x10CAF47A8 to=0x10A2448F6 type=1 disasm=DCQ aNameproperty
+DATA_XREF_VERIFY name='ObjectProperty' string_ea=0x10A2448E7 cell_ea=0x10CAF4A98 total_xrefs=2 exact_match=YES segment=None
+  EXACT_XREF from=0x10CAF4A98 to=0x10A2448E7 type=1 disasm=DCQ aObjectproperty
+DATA_XREF_VALIDATED_ROWS=15
+DATA_XREF_FAILED_ROWS=0
+DATA_XREF_CONTRACT_MATCH=YES
+
+B. MERGED BOUNDED DATA WINDOWS
+WINDOW_GROUP_COUNT=0
+TOTAL_DATA_QWORDS=0
+TOTAL_OUTGOING_XREFS=0
+MAPPED_QWORD_TARGET_UNIQUES=0
+
+C. INCOMING REFERENCES TO DATA CELLS
+CELL_INCOMING_XREFS cell=0x10CAF4768 count=1
+  CELL_IN_XREF from=0x10CAF4E10 type=1 owner=NONE segment=None disasm=DCQ off_10CAF4768
+CELL_INCOMING_XREFS cell=0x10CAF4A50 count=1
+  CELL_IN_XREF from=0x10CAF4E70 type=1 owner=NONE segment=None disasm=DCQ off_10CAF4A50
+CELL_INCOMING_XREFS cell=0x10CAF4320 count=1
+  CELL_IN_XREF from=0x10CAF4360 type=1 owner=NONE segment=None disasm=DCQ off_10CAF4320
+CELL_INCOMING_XREFS cell=0x10CAF4730 count=1
+  CELL_IN_XREF from=0x10CAF4E08 type=1 owner=NONE segment=None disasm=DCQ off_10CAF4730
+CELL_INCOMING_XREFS cell=0x10CAF4850 count=1
+  CELL_IN_XREF from=0x10CAF4E30 type=1 owner=NONE segment=None disasm=DCQ off_10CAF4850
+CELL_INCOMING_XREFS cell=0x10B7F79B8 count=1
+  CELL_IN_XREF from=0x10B7F79F0 type=1 owner=NONE segment=None disasm=DCQ off_10B7F79B8
+CELL_INCOMING_XREFS cell=0x10B7F7E30 count=1
+  CELL_IN_XREF from=0x10B7F7EA8 type=1 owner=NONE segment=None disasm=DCQ off_10B7F7E30
+CELL_INCOMING_XREFS cell=0x10CAF40E0 count=1
+  CELL_IN_XREF from=0x10CAF4168 type=1 owner=NONE segment=None disasm=DCQ off_10CAF40E0
+CELL_INCOMING_XREFS cell=0x10CAF46C0 count=1
+  CELL_IN_XREF from=0x10CAF4DF8 type=1 owner=NONE segment=None disasm=DCQ off_10CAF46C0
+CELL_INCOMING_XREFS cell=0x10CAF42E8 count=1
+  CELL_IN_XREF from=0x10CAF4358 type=1 owner=NONE segment=None disasm=DCQ off_10CAF42E8
+CELL_INCOMING_XREFS cell=0x10CAF46F8 count=1
+  CELL_IN_XREF from=0x10CAF4E00 type=1 owner=NONE segment=None disasm=DCQ off_10CAF46F8
+CELL_INCOMING_XREFS cell=0x10CAF4688 count=1
+  CELL_IN_XREF from=0x10CAF4DF0 type=1 owner=NONE segment=None disasm=DCQ off_10CAF4688
+CELL_INCOMING_XREFS cell=0x10CAF5678 count=1
+  CELL_IN_XREF from=0x10CAF56B0 type=1 owner=NONE segment=None disasm=DCQ off_10CAF5678
+CELL_INCOMING_XREFS cell=0x10CAF47A8 count=1
+  CELL_IN_XREF from=0x10CAF4E18 type=1 owner=NONE segment=None disasm=DCQ off_10CAF47A8
+CELL_INCOMING_XREFS cell=0x10CAF4A98 count=1
+  CELL_IN_XREF from=0x10CAF4E78 type=1 owner=NONE segment=None disasm=DCQ off_10CAF4A98
+
+D. CP71 NAME-REGISTRY FUNCTIONS — SEPARATE FROM FFieldClass
+
+FUNCTION label=HYP_NameRegistry_Init start=0x101182B5C end=0x10118438C size=0x1830 name='HYP_NameRegistry_Init' EXPECTED_END=0x10118438C BOUNDARY_MATCH=YES
+  INS[0000] ea=0x101182B5C size=4 mnem=SUB text=SUB             SP, SP, #0x70
+  INS[0001] ea=0x101182B60 size=4 mnem=STP text=STP             X26, X25, [SP,#0x60+var_40]
+  INS[0002] ea=0x101182B64 size=4 mnem=STP text=STP             X24, X23, [SP,#0x60+var_30]
+  INS[0003] ea=0x101182B68 size=4 mnem=STP text=STP             X22, X21, [SP,#0x60+var_20]
+  INS[0004] ea=0x101182B6C size=4 mnem=STP text=STP             X20, X19, [SP,#0x60+var_10]
+  INS[0005] ea=0x101182B70 size=4 mnem=STP text=STP             X29, X30, [SP,#0x60+var_s0]
+  INS[0006] ea=0x101182B74 size=4 mnem=ADD text=ADD             X29, SP, #0x60
+  INS[0007] ea=0x101182B78 size=4 mnem=MOV text=MOV             X19, X0
+  INS[0008] ea=0x101182B7C size=4 mnem=ADD text=ADD             X8, X0, #0x22,LSL#12 ; '"'
+  INS[0009] ea=0x101182B80 size=4 mnem=ADD text=ADD             X22, X8, #0xC00
+  INS[0010] ea=0x101182B84 size=4 mnem=ADD text=ADD             X8, X0, #0x20,LSL#12 ; ' '
+  INS[0011] ea=0x101182B88 size=4 mnem=ADD text=ADD             X20, X8, #0x100
+  INS[0012] ea=0x101182B8C size=4 mnem=ADD text=ADD             X8, X0, #0x10,LSL#12
+  INS[0013] ea=0x101182B90 size=4 mnem=ADD text=ADD             X23, X8, #0x1CC
+  INS[0014] ea=0x101182B94 size=4 mnem=MOV text=MOV             X24, X23
+  INS[0015] ea=0x101182B98 size=4 mnem=MOV text=MOV             X1, #0; pthread_rwlockattr_t *
+  INS[0016] ea=0x101182B9C size=4 mnem=BL text=BL              j__pthread_rwlock_init
+  CALL site=0x101182B9C mnem=BL target=0x107C16004 name=j__pthread_rwlock_init function=0x107C16004-0x107C16008
+  INS[0017] ea=0x101182BA0 size=4 mnem=ADD text=ADD             X0, X19, #0xC8; void *
+  INS[0018] ea=0x101182BA4 size=8 mnem=MOV text=MOV             W1, #0x10008; size_t
+  INS[0019] ea=0x101182BAC size=4 mnem=BL text=BL              j__bzero
+  CALL site=0x101182BAC mnem=BL target=0x107C15A2C name=j__bzero function=0x107C15A2C-0x107C15A30
+  INS[0020] ea=0x101182BB0 size=4 mnem=MOV text=MOV             W0, #0x20000
+  INS[0021] ea=0x101182BB4 size=4 mnem=MOV text=MOV             W1, #2
+  INS[0022] ea=0x101182BB8 size=4 mnem=BL text=BL              sub_100FF3B5C
+  CALL site=0x101182BB8 mnem=BL target=0x100FF3B5C name=sub_100FF3B5C function=0x100FF3B5C-0x100FF3C64
+  INS[0023] ea=0x101182BBC size=4 mnem=STR text=STR             X0, [X19,#0xD0]
+  INS[0024] ea=0x101182BC0 size=4 mnem=ADD text=ADD             X8, X19, #0x10,LSL#12
+  INS[0025] ea=0x101182BC4 size=4 mnem=ADD text=ADD             X21, X8, #0x100
+  INS[0026] ea=0x101182BC8 size=4 mnem=MOV text=MOV             W25, #0x10000
+  INS[0027] ea=0x101182BCC size=4 mnem=MOV text=MOV             X0, X21; pthread_rwlock_t *
+  INS[0028] ea=0x101182BD0 size=4 mnem=MOV text=MOV             X1, #0; pthread_rwlockattr_t *
+  INS[0029] ea=0x101182BD4 size=4 mnem=BL text=BL              j__pthread_rwlock_init
+  CALL site=0x101182BD4 mnem=BL target=0x107C16004 name=j__pthread_rwlock_init function=0x107C16004-0x107C16008
+  INS[0030] ea=0x101182BD8 size=4 mnem=MOVI text=MOVI            V0.16B, #0
+  INS[0031] ea=0x101182BDC size=4 mnem=STUR text=STUR            Q0, [X21,#0xC8]
+  INS[0032] ea=0x101182BE0 size=4 mnem=STUR text=STUR            Q0, [X21,#0xD8]
+  INS[0033] ea=0x101182BE4 size=4 mnem=STR text=STR             WZR, [X21,#0xE8]
+  INS[0034] ea=0x101182BE8 size=4 mnem=ADD text=ADD             X21, X21, #0x100
+  INS[0035] ea=0x101182BEC size=4 mnem=SUBS text=SUBS            X25, X25, #0x100
+  INS[0036] ea=0x101182BF0 size=4 mnem=B.NE text=B.NE            loc_101182BCC
+  INS[0037] ea=0x101182BF4 size=4 mnem=MOV text=MOV             X0, X20; void *
+  INS[0038] ea=0x101182BF8 size=4 mnem=MOV text=MOV             W1, #0xAFC; size_t
+  INS[0039] ea=0x101182BFC size=4 mnem=BL text=BL              j__bzero
+  CALL site=0x101182BFC mnem=BL target=0x107C15A2C name=j__bzero function=0x107C15A2C-0x107C15A30
+  INS[0040] ea=0x101182C00 size=4 mnem=STR text=STR             XZR, [X22]
+  INS[0041] ea=0x101182C04 size=4 mnem=ADRP text=ADRP            X8, #qword_10A629A48@PAGE
+  INS[0042] ea=0x101182C08 size=4 mnem=LDR text=LDR             D0, [X8,#qword_10A629A48@PAGEOFF]
+  INS[0043] ea=0x101182C0C size=4 mnem=STR text=STR             D0, [X22,#8]
+  INS[0044] ea=0x101182C10 size=4 mnem=STR text=STR             XZR, [X22,#0x50]
+  INS[0045] ea=0x101182C14 size=4 mnem=ADRP text=ADRP            X8, #xmmword_10A629B20@PAGE
+  INS[0046] ea=0x101182C18 size=4 mnem=LDR text=LDR             Q0, [X8,#xmmword_10A629B20@PAGEOFF]
+  INS[0047] ea=0x101182C1C size=4 mnem=STUR text=STUR            Q0, [X22,#0x58]
+  INS[0048] ea=0x101182C20 size=4 mnem=STR text=STR             XZR, [X22,#0x468]
+  INS[0049] ea=0x101182C24 size=4 mnem=STR text=STR             WZR, [X22,#0x470]
+  INS[0050] ea=0x101182C28 size=4 mnem=MOV text=MOV             W21, #0x10000
+  INS[0051] ea=0x101182C2C size=4 mnem=MOV text=MOV             W25, #0xFF
+  INS[0052] ea=0x101182C30 size=4 mnem=STUR text=STUR            X19, [X24,#0xC]
+  INS[0053] ea=0x101182C34 size=4 mnem=MOV text=MOV             W0, #0x400
+  INS[0054] ea=0x101182C38 size=4 mnem=MOV text=MOV             W1, #4
+  INS[0055] ea=0x101182C3C size=4 mnem=BL text=BL              sub_100FEB818
+  CALL site=0x101182C3C mnem=BL target=0x100FEB818 name=sub_100FEB818 function=0x100FEB818-0x100FEB898
+  INS[0056] ea=0x101182C40 size=4 mnem=STUR text=STUR            X0, [X24,#4]
+  INS[0057] ea=0x101182C44 size=4 mnem=MOV text=MOV             W1, #0x400; size_t
+  INS[0058] ea=0x101182C48 size=4 mnem=BL text=BL              j__bzero
+  CALL site=0x101182C48 mnem=BL target=0x107C15A2C name=j__bzero function=0x107C15A2C-0x107C15A30
+  INS[0059] ea=0x101182C4C size=4 mnem=STR text=STR             W25, [X24]
+  INS[0060] ea=0x101182C50 size=4 mnem=ADD text=ADD             X24, X24, #0x100
+  INS[0061] ea=0x101182C54 size=4 mnem=SUBS text=SUBS            X21, X21, #0x100
+  INS[0062] ea=0x101182C58 size=4 mnem=B.NE text=B.NE            loc_101182C30
+  INS[0063] ea=0x101182C5C size=8 mnem=MOV text=MOV             W21, #0x20C00
+  INS[0064] ea=0x101182C64 size=8 mnem=ADRL text=ADRL            X1, aNone_2; "None"
+  INS[0065] ea=0x101182C6C size=4 mnem=MOV text=MOV             X0, X19
+  INS[0066] ea=0x101182C70 size=4 mnem=MOV text=MOV             W2, #4
+  INS[0067] ea=0x101182C74 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182C74 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0068] ea=0x101182C78 size=4 mnem=STR text=STR             W0, [X20]
+  INS[0069] ea=0x101182C7C size=8 mnem=ADRL text=ADRL            X1, aByteproperty; "ByteProperty"
+  INS[0070] ea=0x101182C84 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0071] ea=0x101182C88 size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[0072] ea=0x101182C8C size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182C8C mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0073] ea=0x101182C90 size=4 mnem=MOV text=MOV             X24, X20
+  INS[0074] ea=0x101182C94 size=4 mnem=STR text=STR             W0, [X24,#4]!
+  INS[0075] ea=0x101182C98 size=8 mnem=ADRL text=ADRL            X1, aIntproperty; "IntProperty"
+  INS[0076] ea=0x101182CA0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0077] ea=0x101182CA4 size=4 mnem=MOV text=MOV             W2, #0xB
+  INS[0078] ea=0x101182CA8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182CA8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0079] ea=0x101182CAC size=4 mnem=STR text=STR             W0, [X20,#8]
+  INS[0080] ea=0x101182CB0 size=8 mnem=ADRL text=ADRL            X1, aBoolproperty; "BoolProperty"
+  INS[0081] ea=0x101182CB8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0082] ea=0x101182CBC size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[0083] ea=0x101182CC0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182CC0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0084] ea=0x101182CC4 size=4 mnem=STR text=STR             W0, [X20,#0xC]
+  INS[0085] ea=0x101182CC8 size=8 mnem=ADRL text=ADRL            X1, aFloatproperty; "FloatProperty"
+  INS[0086] ea=0x101182CD0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0087] ea=0x101182CD4 size=4 mnem=MOV text=MOV             W2, #0xD
+  INS[0088] ea=0x101182CD8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182CD8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0089] ea=0x101182CDC size=4 mnem=STR text=STR             W0, [X20,#0x10]
+  INS[0090] ea=0x101182CE0 size=8 mnem=ADRL text=ADRL            X1, aObjectproperty; "ObjectProperty"
+  INS[0091] ea=0x101182CE8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0092] ea=0x101182CEC size=4 mnem=MOV text=MOV             W2, #0xE
+  INS[0093] ea=0x101182CF0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182CF0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0094] ea=0x101182CF4 size=4 mnem=STR text=STR             W0, [X20,#0x14]
+  INS[0095] ea=0x101182CF8 size=8 mnem=ADRL text=ADRL            X1, aNameproperty; "NameProperty"
+  INS[0096] ea=0x101182D00 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0097] ea=0x101182D04 size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[0098] ea=0x101182D08 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182D08 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0099] ea=0x101182D0C size=4 mnem=STR text=STR             W0, [X20,#0x18]
+  INS[0100] ea=0x101182D10 size=8 mnem=ADRL text=ADRL            X1, aDelegateproper; "DelegateProperty"
+  INS[0101] ea=0x101182D18 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0102] ea=0x101182D1C size=4 mnem=MOV text=MOV             W2, #0x10
+  INS[0103] ea=0x101182D20 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182D20 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0104] ea=0x101182D24 size=4 mnem=STR text=STR             W0, [X20,#0x1C]
+  INS[0105] ea=0x101182D28 size=8 mnem=ADRL text=ADRL            X1, aDoubleproperty; "DoubleProperty"
+  INS[0106] ea=0x101182D30 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0107] ea=0x101182D34 size=4 mnem=MOV text=MOV             W2, #0xE
+  INS[0108] ea=0x101182D38 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182D38 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0109] ea=0x101182D3C size=4 mnem=STR text=STR             W0, [X20,#0x20]
+  INS[0110] ea=0x101182D40 size=8 mnem=ADRL text=ADRL            X1, aArrayproperty; "ArrayProperty"
+  INS[0111] ea=0x101182D48 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0112] ea=0x101182D4C size=4 mnem=MOV text=MOV             W2, #0xD
+  INS[0113] ea=0x101182D50 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182D50 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0114] ea=0x101182D54 size=4 mnem=STR text=STR             W0, [X20,#0x24]
+  INS[0115] ea=0x101182D58 size=8 mnem=ADRL text=ADRL            X1, aStructproperty; "StructProperty"
+  INS[0116] ea=0x101182D60 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0117] ea=0x101182D64 size=4 mnem=MOV text=MOV             W2, #0xE
+  INS[0118] ea=0x101182D68 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182D68 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0119] ea=0x101182D6C size=4 mnem=STR text=STR             W0, [X20,#0x28]
+  INS[0120] ea=0x101182D70 size=8 mnem=ADRL text=ADRL            X1, aVectorproperty; "VectorProperty"
+  INS[0121] ea=0x101182D78 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0122] ea=0x101182D7C size=4 mnem=MOV text=MOV             W2, #0xE
+  INS[0123] ea=0x101182D80 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182D80 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0124] ea=0x101182D84 size=4 mnem=STR text=STR             W0, [X20,#0x2C]
+  INS[0125] ea=0x101182D88 size=8 mnem=ADRL text=ADRL            X1, aRotatorpropert; "RotatorProperty"
+  INS[0126] ea=0x101182D90 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0127] ea=0x101182D94 size=4 mnem=MOV text=MOV             W2, #0xF
+  INS[0128] ea=0x101182D98 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182D98 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0129] ea=0x101182D9C size=4 mnem=STR text=STR             W0, [X20,#0x30]
+  INS[0130] ea=0x101182DA0 size=8 mnem=ADRL text=ADRL            X1, aStrproperty; "StrProperty"
+  INS[0131] ea=0x101182DA8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0132] ea=0x101182DAC size=4 mnem=MOV text=MOV             W2, #0xB
+  INS[0133] ea=0x101182DB0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182DB0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0134] ea=0x101182DB4 size=4 mnem=STR text=STR             W0, [X20,#0x34]
+  INS[0135] ea=0x101182DB8 size=8 mnem=ADRL text=ADRL            X1, aTextproperty; "TextProperty"
+  INS[0136] ea=0x101182DC0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0137] ea=0x101182DC4 size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[0138] ea=0x101182DC8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182DC8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0139] ea=0x101182DCC size=4 mnem=STR text=STR             W0, [X20,#0x38]
+  INS[0140] ea=0x101182DD0 size=8 mnem=ADRL text=ADRL            X1, aInterfaceprope; "InterfaceProperty"
+  INS[0141] ea=0x101182DD8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0142] ea=0x101182DDC size=4 mnem=MOV text=MOV             W2, #0x11
+  INS[0143] ea=0x101182DE0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182DE0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0144] ea=0x101182DE4 size=4 mnem=STR text=STR             W0, [X20,#0x3C]
+  INS[0145] ea=0x101182DE8 size=8 mnem=ADRL text=ADRL            X1, aMulticastdeleg; "MulticastDelegateProperty"
+  INS[0146] ea=0x101182DF0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0147] ea=0x101182DF4 size=4 mnem=MOV text=MOV             W2, #0x19
+  INS[0148] ea=0x101182DF8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182DF8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0149] ea=0x101182DFC size=4 mnem=STR text=STR             W0, [X20,#0x40]
+  INS[0150] ea=0x101182E00 size=8 mnem=ADRL text=ADRL            X1, aLazyobjectprop; "LazyObjectProperty"
+  INS[0151] ea=0x101182E08 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0152] ea=0x101182E0C size=4 mnem=MOV text=MOV             W2, #0x12
+  INS[0153] ea=0x101182E10 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182E10 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0154] ea=0x101182E14 size=4 mnem=STR text=STR             W0, [X20,#0x48]
+  INS[0155] ea=0x101182E18 size=8 mnem=ADRL text=ADRL            X1, aSoftobjectprop; "SoftObjectProperty"
+  INS[0156] ea=0x101182E20 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0157] ea=0x101182E24 size=4 mnem=MOV text=MOV             W2, #0x12
+  INS[0158] ea=0x101182E28 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182E28 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0159] ea=0x101182E2C size=4 mnem=STR text=STR             W0, [X20,#0x4C]
+  INS[0160] ea=0x101182E30 size=8 mnem=ADRL text=ADRL            X1, aInt64property; "Int64Property"
+  INS[0161] ea=0x101182E38 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0162] ea=0x101182E3C size=4 mnem=MOV text=MOV             W2, #0xD
+  INS[0163] ea=0x101182E40 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182E40 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0164] ea=0x101182E44 size=4 mnem=STR text=STR             W0, [X20,#0x50]
+  INS[0165] ea=0x101182E48 size=8 mnem=ADRL text=ADRL            X1, aInt32property; "Int32Property"
+  INS[0166] ea=0x101182E50 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0167] ea=0x101182E54 size=4 mnem=MOV text=MOV             W2, #0xD
+  INS[0168] ea=0x101182E58 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182E58 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0169] ea=0x101182E5C size=4 mnem=STR text=STR             W0, [X20,#0x54]
+  INS[0170] ea=0x101182E60 size=8 mnem=ADRL text=ADRL            X1, aInt16property; "Int16Property"
+  INS[0171] ea=0x101182E68 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0172] ea=0x101182E6C size=4 mnem=MOV text=MOV             W2, #0xD
+  INS[0173] ea=0x101182E70 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182E70 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0174] ea=0x101182E74 size=4 mnem=STR text=STR             W0, [X20,#0x58]
+  INS[0175] ea=0x101182E78 size=8 mnem=ADRL text=ADRL            X1, aInt8property; "Int8Property"
+  INS[0176] ea=0x101182E80 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0177] ea=0x101182E84 size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[0178] ea=0x101182E88 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182E88 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0179] ea=0x101182E8C size=4 mnem=STR text=STR             W0, [X20,#0x5C]
+  INS[0180] ea=0x101182E90 size=8 mnem=ADRL text=ADRL            X1, aUint64property; "UInt64Property"
+  INS[0181] ea=0x101182E98 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0182] ea=0x101182E9C size=4 mnem=MOV text=MOV             W2, #0xE
+  INS[0183] ea=0x101182EA0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182EA0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0184] ea=0x101182EA4 size=4 mnem=STR text=STR             W0, [X20,#0x60]
+  INS[0185] ea=0x101182EA8 size=8 mnem=ADRL text=ADRL            X1, aUint32property; "UInt32Property"
+  INS[0186] ea=0x101182EB0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0187] ea=0x101182EB4 size=4 mnem=MOV text=MOV             W2, #0xE
+  INS[0188] ea=0x101182EB8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182EB8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0189] ea=0x101182EBC size=4 mnem=STR text=STR             W0, [X20,#0x64]
+  INS[0190] ea=0x101182EC0 size=8 mnem=ADRL text=ADRL            X1, aUint16property; "UInt16Property"
+  INS[0191] ea=0x101182EC8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0192] ea=0x101182ECC size=4 mnem=MOV text=MOV             W2, #0xE
+  INS[0193] ea=0x101182ED0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182ED0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0194] ea=0x101182ED4 size=4 mnem=STR text=STR             W0, [X20,#0x68]
+  INS[0195] ea=0x101182ED8 size=8 mnem=ADRL text=ADRL            X1, aMapproperty; "MapProperty"
+  INS[0196] ea=0x101182EE0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0197] ea=0x101182EE4 size=4 mnem=MOV text=MOV             W2, #0xB
+  INS[0198] ea=0x101182EE8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182EE8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0199] ea=0x101182EEC size=4 mnem=STR text=STR             W0, [X20,#0x70]
+  INS[0200] ea=0x101182EF0 size=8 mnem=ADRL text=ADRL            X1, aSetproperty; "SetProperty"
+  INS[0201] ea=0x101182EF8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0202] ea=0x101182EFC size=4 mnem=MOV text=MOV             W2, #0xB
+  INS[0203] ea=0x101182F00 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182F00 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0204] ea=0x101182F04 size=4 mnem=STR text=STR             W0, [X20,#0x74]
+  INS[0205] ea=0x101182F08 size=8 mnem=ADRL text=ADRL            X1, aCore; "Core"
+  INS[0206] ea=0x101182F10 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0207] ea=0x101182F14 size=4 mnem=MOV text=MOV             W2, #4
+  INS[0208] ea=0x101182F18 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182F18 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0209] ea=0x101182F1C size=4 mnem=STR text=STR             W0, [X20,#0x78]
+  INS[0210] ea=0x101182F20 size=8 mnem=ADRL text=ADRL            X1, aEngine_2; "Engine"
+  INS[0211] ea=0x101182F28 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0212] ea=0x101182F2C size=4 mnem=MOV text=MOV             W2, #6
+  INS[0213] ea=0x101182F30 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182F30 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0214] ea=0x101182F34 size=4 mnem=STR text=STR             W0, [X20,#0x7C]
+  INS[0215] ea=0x101182F38 size=8 mnem=ADRL text=ADRL            X1, aEditor; "Editor"
+  INS[0216] ea=0x101182F40 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0217] ea=0x101182F44 size=4 mnem=MOV text=MOV             W2, #6
+  INS[0218] ea=0x101182F48 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182F48 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0219] ea=0x101182F4C size=4 mnem=STR text=STR             W0, [X20,#0x80]
+  INS[0220] ea=0x101182F50 size=8 mnem=ADRL text=ADRL            X1, aCoreuobject; "CoreUObject"
+  INS[0221] ea=0x101182F58 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0222] ea=0x101182F5C size=4 mnem=MOV text=MOV             W2, #0xB
+  INS[0223] ea=0x101182F60 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182F60 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0224] ea=0x101182F64 size=4 mnem=STR text=STR             W0, [X20,#0x84]
+  INS[0225] ea=0x101182F68 size=8 mnem=ADRL text=ADRL            X1, aEnumproperty; "EnumProperty"
+  INS[0226] ea=0x101182F70 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0227] ea=0x101182F74 size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[0228] ea=0x101182F78 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182F78 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0229] ea=0x101182F7C size=4 mnem=STR text=STR             W0, [X20,#0x88]
+  INS[0230] ea=0x101182F80 size=8 mnem=ADRL text=ADRL            X1, aOptionalproper; "OptionalProperty"
+  INS[0231] ea=0x101182F88 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0232] ea=0x101182F8C size=4 mnem=MOV text=MOV             W2, #0x10
+  INS[0233] ea=0x101182F90 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182F90 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0234] ea=0x101182F94 size=4 mnem=STR text=STR             W0, [X20,#0x8C]
+  INS[0235] ea=0x101182F98 size=8 mnem=ADRL text=ADRL            X1, aUtf8strpropert; "Utf8StrProperty"
+  INS[0236] ea=0x101182FA0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0237] ea=0x101182FA4 size=4 mnem=MOV text=MOV             W2, #0xF
+  INS[0238] ea=0x101182FA8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182FA8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0239] ea=0x101182FAC size=4 mnem=STR text=STR             W0, [X20,#0x90]
+  INS[0240] ea=0x101182FB0 size=8 mnem=ADRL text=ADRL            X1, aAnsistrpropert; "AnsiStrProperty"
+  INS[0241] ea=0x101182FB8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0242] ea=0x101182FBC size=4 mnem=MOV text=MOV             W2, #0xF
+  INS[0243] ea=0x101182FC0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182FC0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0244] ea=0x101182FC4 size=4 mnem=STR text=STR             W0, [X20,#0x94]
+  INS[0245] ea=0x101182FC8 size=8 mnem=ADRL text=ADRL            X1, aCylinder; "Cylinder"
+  INS[0246] ea=0x101182FD0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0247] ea=0x101182FD4 size=4 mnem=MOV text=MOV             W2, #8
+  INS[0248] ea=0x101182FD8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182FD8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0249] ea=0x101182FDC size=4 mnem=STR text=STR             W0, [X20,#0xC8]
+  INS[0250] ea=0x101182FE0 size=8 mnem=ADRL text=ADRL            X1, aBoxspherebound; "BoxSphereBounds"
+  INS[0251] ea=0x101182FE8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0252] ea=0x101182FEC size=4 mnem=MOV text=MOV             W2, #0xF
+  INS[0253] ea=0x101182FF0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101182FF0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0254] ea=0x101182FF4 size=4 mnem=STR text=STR             W0, [X20,#0xCC]
+  INS[0255] ea=0x101182FF8 size=8 mnem=ADRL text=ADRL            X1, aSphere; "Sphere"
+  INS[0256] ea=0x101183000 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0257] ea=0x101183004 size=4 mnem=MOV text=MOV             W2, #6
+  INS[0258] ea=0x101183008 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183008 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0259] ea=0x10118300C size=4 mnem=STR text=STR             W0, [X20,#0xD0]
+  INS[0260] ea=0x101183010 size=8 mnem=ADRL text=ADRL            X1, aBox; "Box"
+  INS[0261] ea=0x101183018 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0262] ea=0x10118301C size=4 mnem=MOV text=MOV             W2, #3
+  INS[0263] ea=0x101183020 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183020 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0264] ea=0x101183024 size=4 mnem=STR text=STR             W0, [X20,#0xD4]
+  INS[0265] ea=0x101183028 size=8 mnem=ADRL text=ADRL            X1, aVector2d; "Vector2D"
+  INS[0266] ea=0x101183030 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0267] ea=0x101183034 size=4 mnem=MOV text=MOV             W2, #8
+  INS[0268] ea=0x101183038 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183038 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0269] ea=0x10118303C size=4 mnem=STR text=STR             W0, [X20,#0xD8]
+  INS[0270] ea=0x101183040 size=8 mnem=ADRL text=ADRL            X1, aIntrect; "IntRect"
+  INS[0271] ea=0x101183048 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0272] ea=0x10118304C size=4 mnem=MOV text=MOV             W2, #7
+  INS[0273] ea=0x101183050 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183050 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0274] ea=0x101183054 size=4 mnem=STR text=STR             W0, [X20,#0xDC]
+  INS[0275] ea=0x101183058 size=8 mnem=ADRL text=ADRL            X1, aIntpoint; "IntPoint"
+  INS[0276] ea=0x101183060 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0277] ea=0x101183064 size=4 mnem=MOV text=MOV             W2, #8
+  INS[0278] ea=0x101183068 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183068 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0279] ea=0x10118306C size=4 mnem=STR text=STR             W0, [X20,#0xE0]
+  INS[0280] ea=0x101183070 size=8 mnem=ADRL text=ADRL            X1, aVector4; "Vector4"
+  INS[0281] ea=0x101183078 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0282] ea=0x10118307C size=4 mnem=MOV text=MOV             W2, #7
+  INS[0283] ea=0x101183080 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183080 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0284] ea=0x101183084 size=4 mnem=STR text=STR             W0, [X20,#0xE4]
+  INS[0285] ea=0x101183088 size=8 mnem=ADRL text=ADRL            X1, aName_2; "Name"
+  INS[0286] ea=0x101183090 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0287] ea=0x101183094 size=4 mnem=MOV text=MOV             W2, #4
+  INS[0288] ea=0x101183098 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183098 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0289] ea=0x10118309C size=4 mnem=STR text=STR             W0, [X20,#0xE8]
+  INS[0290] ea=0x1011830A0 size=8 mnem=ADRL text=ADRL            X1, aVector_0; "Vector"
+  INS[0291] ea=0x1011830A8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0292] ea=0x1011830AC size=4 mnem=MOV text=MOV             W2, #6
+  INS[0293] ea=0x1011830B0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011830B0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0294] ea=0x1011830B4 size=4 mnem=STR text=STR             W0, [X20,#0xEC]
+  INS[0295] ea=0x1011830B8 size=8 mnem=ADRL text=ADRL            X1, aRotator; "Rotator"
+  INS[0296] ea=0x1011830C0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0297] ea=0x1011830C4 size=4 mnem=MOV text=MOV             W2, #7
+  INS[0298] ea=0x1011830C8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011830C8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0299] ea=0x1011830CC size=4 mnem=STR text=STR             W0, [X20,#0xF0]
+  INS[0300] ea=0x1011830D0 size=8 mnem=ADRL text=ADRL            X1, aShvector; "SHVector"
+  INS[0301] ea=0x1011830D8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0302] ea=0x1011830DC size=4 mnem=MOV text=MOV             W2, #8
+  INS[0303] ea=0x1011830E0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011830E0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0304] ea=0x1011830E4 size=4 mnem=STR text=STR             W0, [X20,#0xF4]
+  INS[0305] ea=0x1011830E8 size=8 mnem=ADRL text=ADRL            X1, aColor_2; "Color"
+  INS[0306] ea=0x1011830F0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0307] ea=0x1011830F4 size=4 mnem=MOV text=MOV             W2, #5
+  INS[0308] ea=0x1011830F8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011830F8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0309] ea=0x1011830FC size=4 mnem=STR text=STR             W0, [X20,#0xF8]
+  INS[0310] ea=0x101183100 size=8 mnem=ADRL text=ADRL            X1, aPlane; "Plane"
+  INS[0311] ea=0x101183108 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0312] ea=0x10118310C size=4 mnem=MOV text=MOV             W2, #5
+  INS[0313] ea=0x101183110 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183110 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0314] ea=0x101183114 size=4 mnem=STR text=STR             W0, [X20,#0xFC]
+  INS[0315] ea=0x101183118 size=8 mnem=ADRL text=ADRL            X1, aMatrix; "Matrix"
+  INS[0316] ea=0x101183120 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0317] ea=0x101183124 size=4 mnem=MOV text=MOV             W2, #6
+  INS[0318] ea=0x101183128 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183128 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0319] ea=0x10118312C size=4 mnem=STR text=STR             W0, [X20,#0x100]
+  INS[0320] ea=0x101183130 size=8 mnem=ADRL text=ADRL            X1, aLinearcolor; "LinearColor"
+  INS[0321] ea=0x101183138 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0322] ea=0x10118313C size=4 mnem=MOV text=MOV             W2, #0xB
+  INS[0323] ea=0x101183140 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183140 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0324] ea=0x101183144 size=4 mnem=STR text=STR             W0, [X20,#0x104]
+  INS[0325] ea=0x101183148 size=8 mnem=ADRL text=ADRL            X1, aAdvanceframe; "AdvanceFrame"
+  INS[0326] ea=0x101183150 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0327] ea=0x101183154 size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[0328] ea=0x101183158 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183158 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0329] ea=0x10118315C size=4 mnem=STR text=STR             W0, [X20,#0x108]
+  INS[0330] ea=0x101183160 size=8 mnem=ADRL text=ADRL            X1, aPointer; "Pointer"
+  INS[0331] ea=0x101183168 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0332] ea=0x10118316C size=4 mnem=MOV text=MOV             W2, #7
+  INS[0333] ea=0x101183170 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183170 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0334] ea=0x101183174 size=4 mnem=STR text=STR             W0, [X20,#0x10C]
+  INS[0335] ea=0x101183178 size=8 mnem=ADRL text=ADRL            X1, aDouble_1; "Double"
+  INS[0336] ea=0x101183180 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0337] ea=0x101183184 size=4 mnem=MOV text=MOV             W2, #6
+  INS[0338] ea=0x101183188 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183188 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0339] ea=0x10118318C size=4 mnem=STR text=STR             W0, [X20,#0x110]
+  INS[0340] ea=0x101183190 size=8 mnem=ADRL text=ADRL            X1, aQuat; "Quat"
+  INS[0341] ea=0x101183198 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0342] ea=0x10118319C size=4 mnem=MOV text=MOV             W2, #4
+  INS[0343] ea=0x1011831A0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011831A0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0344] ea=0x1011831A4 size=4 mnem=STR text=STR             W0, [X20,#0x114]
+  INS[0345] ea=0x1011831A8 size=8 mnem=ADRL text=ADRL            X1, aSelf_2; "Self"
+  INS[0346] ea=0x1011831B0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0347] ea=0x1011831B4 size=4 mnem=MOV text=MOV             W2, #4
+  INS[0348] ea=0x1011831B8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011831B8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0349] ea=0x1011831BC size=4 mnem=STR text=STR             W0, [X20,#0x118]
+  INS[0350] ea=0x1011831C0 size=8 mnem=ADRL text=ADRL            X1, aTransform_0; "Transform"
+  INS[0351] ea=0x1011831C8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0352] ea=0x1011831CC size=4 mnem=MOV text=MOV             W2, #9
+  INS[0353] ea=0x1011831D0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011831D0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0354] ea=0x1011831D4 size=4 mnem=STR text=STR             W0, [X20,#0x11C]
+  INS[0355] ea=0x1011831D8 size=8 mnem=ADRL text=ADRL            X1, aVector3f; "Vector3f"
+  INS[0356] ea=0x1011831E0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0357] ea=0x1011831E4 size=4 mnem=MOV text=MOV             W2, #8
+  INS[0358] ea=0x1011831E8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011831E8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0359] ea=0x1011831EC size=4 mnem=STR text=STR             W0, [X20,#0x120]
+  INS[0360] ea=0x1011831F0 size=8 mnem=ADRL text=ADRL            X1, aVector3d; "Vector3d"
+  INS[0361] ea=0x1011831F8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0362] ea=0x1011831FC size=4 mnem=MOV text=MOV             W2, #8
+  INS[0363] ea=0x101183200 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183200 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0364] ea=0x101183204 size=4 mnem=STR text=STR             W0, [X20,#0x124]
+  INS[0365] ea=0x101183208 size=8 mnem=ADRL text=ADRL            X1, aPlane4f; "Plane4f"
+  INS[0366] ea=0x101183210 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0367] ea=0x101183214 size=4 mnem=MOV text=MOV             W2, #7
+  INS[0368] ea=0x101183218 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183218 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0369] ea=0x10118321C size=4 mnem=STR text=STR             W0, [X20,#0x128]
+  INS[0370] ea=0x101183220 size=8 mnem=ADRL text=ADRL            X1, aPlane4d; "Plane4d"
+  INS[0371] ea=0x101183228 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0372] ea=0x10118322C size=4 mnem=MOV text=MOV             W2, #7
+  INS[0373] ea=0x101183230 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183230 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0374] ea=0x101183234 size=4 mnem=STR text=STR             W0, [X20,#0x12C]
+  INS[0375] ea=0x101183238 size=8 mnem=ADRL text=ADRL            X1, aMatrix44f; "Matrix44f"
+  INS[0376] ea=0x101183240 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0377] ea=0x101183244 size=4 mnem=MOV text=MOV             W2, #9
+  INS[0378] ea=0x101183248 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183248 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0379] ea=0x10118324C size=4 mnem=STR text=STR             W0, [X20,#0x130]
+  INS[0380] ea=0x101183250 size=8 mnem=ADRL text=ADRL            X1, aMatrix44d; "Matrix44d"
+  INS[0381] ea=0x101183258 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0382] ea=0x10118325C size=4 mnem=MOV text=MOV             W2, #9
+  INS[0383] ea=0x101183260 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183260 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0384] ea=0x101183264 size=4 mnem=STR text=STR             W0, [X20,#0x134]
+  INS[0385] ea=0x101183268 size=8 mnem=ADRL text=ADRL            X1, aQuat4f; "Quat4f"
+  INS[0386] ea=0x101183270 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0387] ea=0x101183274 size=4 mnem=MOV text=MOV             W2, #6
+  INS[0388] ea=0x101183278 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183278 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0389] ea=0x10118327C size=4 mnem=STR text=STR             W0, [X20,#0x138]
+  INS[0390] ea=0x101183280 size=8 mnem=ADRL text=ADRL            X1, aQuat4d; "Quat4d"
+  INS[0391] ea=0x101183288 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0392] ea=0x10118328C size=4 mnem=MOV text=MOV             W2, #6
+  INS[0393] ea=0x101183290 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183290 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0394] ea=0x101183294 size=4 mnem=STR text=STR             W0, [X20,#0x13C]
+  INS[0395] ea=0x101183298 size=8 mnem=ADRL text=ADRL            X1, aTransform3f; "Transform3f"
+  INS[0396] ea=0x1011832A0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0397] ea=0x1011832A4 size=4 mnem=MOV text=MOV             W2, #0xB
+  INS[0398] ea=0x1011832A8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011832A8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0399] ea=0x1011832AC size=4 mnem=STR text=STR             W0, [X20,#0x140]
+  INS[0400] ea=0x1011832B0 size=8 mnem=ADRL text=ADRL            X1, aTransform3d; "Transform3d"
+  INS[0401] ea=0x1011832B8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0402] ea=0x1011832BC size=4 mnem=MOV text=MOV             W2, #0xB
+  INS[0403] ea=0x1011832C0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011832C0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0404] ea=0x1011832C4 size=4 mnem=STR text=STR             W0, [X20,#0x144]
+  INS[0405] ea=0x1011832C8 size=8 mnem=ADRL text=ADRL            X1, aBox3f; "Box3f"
+  INS[0406] ea=0x1011832D0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0407] ea=0x1011832D4 size=4 mnem=MOV text=MOV             W2, #5
+  INS[0408] ea=0x1011832D8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011832D8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0409] ea=0x1011832DC size=4 mnem=STR text=STR             W0, [X20,#0x148]
+  INS[0410] ea=0x1011832E0 size=8 mnem=ADRL text=ADRL            X1, aBox3d; "Box3d"
+  INS[0411] ea=0x1011832E8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0412] ea=0x1011832EC size=4 mnem=MOV text=MOV             W2, #5
+  INS[0413] ea=0x1011832F0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011832F0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0414] ea=0x1011832F4 size=4 mnem=STR text=STR             W0, [X20,#0x14C]
+  INS[0415] ea=0x1011832F8 size=8 mnem=ADRL text=ADRL            X1, aBoxspherebound_0; "BoxSphereBounds3f"
+  INS[0416] ea=0x101183300 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0417] ea=0x101183304 size=4 mnem=MOV text=MOV             W2, #0x11
+  INS[0418] ea=0x101183308 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183308 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0419] ea=0x10118330C size=4 mnem=STR text=STR             W0, [X20,#0x150]
+  INS[0420] ea=0x101183310 size=8 mnem=ADRL text=ADRL            X1, aBoxspherebound_1; "BoxSphereBounds3d"
+  INS[0421] ea=0x101183318 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0422] ea=0x10118331C size=4 mnem=MOV text=MOV             W2, #0x11
+  INS[0423] ea=0x101183320 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183320 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0424] ea=0x101183324 size=4 mnem=STR text=STR             W0, [X20,#0x154]
+  INS[0425] ea=0x101183328 size=8 mnem=ADRL text=ADRL            X1, aVector4f; "Vector4f"
+  INS[0426] ea=0x101183330 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0427] ea=0x101183334 size=4 mnem=MOV text=MOV             W2, #8
+  INS[0428] ea=0x101183338 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183338 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0429] ea=0x10118333C size=4 mnem=STR text=STR             W0, [X20,#0x158]
+  INS[0430] ea=0x101183340 size=8 mnem=ADRL text=ADRL            X1, aVector4d; "Vector4d"
+  INS[0431] ea=0x101183348 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0432] ea=0x10118334C size=4 mnem=MOV text=MOV             W2, #8
+  INS[0433] ea=0x101183350 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183350 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0434] ea=0x101183354 size=4 mnem=STR text=STR             W0, [X20,#0x15C]
+  INS[0435] ea=0x101183358 size=8 mnem=ADRL text=ADRL            X1, aRotator3f; "Rotator3f"
+  INS[0436] ea=0x101183360 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0437] ea=0x101183364 size=4 mnem=MOV text=MOV             W2, #9
+  INS[0438] ea=0x101183368 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183368 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0439] ea=0x10118336C size=4 mnem=STR text=STR             W0, [X20,#0x160]
+  INS[0440] ea=0x101183370 size=8 mnem=ADRL text=ADRL            X1, aRotator3d; "Rotator3d"
+  INS[0441] ea=0x101183378 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0442] ea=0x10118337C size=4 mnem=MOV text=MOV             W2, #9
+  INS[0443] ea=0x101183380 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183380 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0444] ea=0x101183384 size=4 mnem=STR text=STR             W0, [X20,#0x164]
+  INS[0445] ea=0x101183388 size=8 mnem=ADRL text=ADRL            X1, aVector2f; "Vector2f"
+  INS[0446] ea=0x101183390 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0447] ea=0x101183394 size=4 mnem=MOV text=MOV             W2, #8
+  INS[0448] ea=0x101183398 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183398 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0449] ea=0x10118339C size=4 mnem=STR text=STR             W0, [X20,#0x168]
+  INS[0450] ea=0x1011833A0 size=8 mnem=ADRL text=ADRL            X1, aVector2d_0; "Vector2d"
+  INS[0451] ea=0x1011833A8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0452] ea=0x1011833AC size=4 mnem=MOV text=MOV             W2, #8
+  INS[0453] ea=0x1011833B0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011833B0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0454] ea=0x1011833B4 size=4 mnem=STR text=STR             W0, [X20,#0x16C]
+  INS[0455] ea=0x1011833B8 size=8 mnem=ADRL text=ADRL            X1, aBox2d; "Box2D"
+  INS[0456] ea=0x1011833C0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0457] ea=0x1011833C4 size=4 mnem=MOV text=MOV             W2, #5
+  INS[0458] ea=0x1011833C8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011833C8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0459] ea=0x1011833CC size=4 mnem=STR text=STR             W0, [X20,#0x170]
+  INS[0460] ea=0x1011833D0 size=8 mnem=ADRL text=ADRL            X1, aBox2f; "Box2f"
+  INS[0461] ea=0x1011833D8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0462] ea=0x1011833DC size=4 mnem=MOV text=MOV             W2, #5
+  INS[0463] ea=0x1011833E0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011833E0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0464] ea=0x1011833E4 size=4 mnem=STR text=STR             W0, [X20,#0x174]
+  INS[0465] ea=0x1011833E8 size=8 mnem=ADRL text=ADRL            X1, aBox2d_0; "Box2d"
+  INS[0466] ea=0x1011833F0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0467] ea=0x1011833F4 size=4 mnem=MOV text=MOV             W2, #5
+  INS[0468] ea=0x1011833F8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011833F8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0469] ea=0x1011833FC size=4 mnem=STR text=STR             W0, [X20,#0x178]
+  INS[0470] ea=0x101183400 size=8 mnem=ADRL text=ADRL            X1, aIntvector; "IntVector"
+  INS[0471] ea=0x101183408 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0472] ea=0x10118340C size=4 mnem=MOV text=MOV             W2, #9
+  INS[0473] ea=0x101183410 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183410 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0474] ea=0x101183414 size=4 mnem=STR text=STR             W0, [X20,#0x17C]
+  INS[0475] ea=0x101183418 size=8 mnem=ADRL text=ADRL            X1, aIntvector4; "IntVector4"
+  INS[0476] ea=0x101183420 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0477] ea=0x101183424 size=4 mnem=MOV text=MOV             W2, #0xA
+  INS[0478] ea=0x101183428 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183428 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0479] ea=0x10118342C size=4 mnem=STR text=STR             W0, [X20,#0x180]
+  INS[0480] ea=0x101183430 size=8 mnem=ADRL text=ADRL            X1, aUintvector; "UintVector"
+  INS[0481] ea=0x101183438 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0482] ea=0x10118343C size=4 mnem=MOV text=MOV             W2, #0xA
+  INS[0483] ea=0x101183440 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183440 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0484] ea=0x101183444 size=4 mnem=STR text=STR             W0, [X20,#0x184]
+  INS[0485] ea=0x101183448 size=8 mnem=ADRL text=ADRL            X1, aUintvector4; "UintVector4"
+  INS[0486] ea=0x101183450 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0487] ea=0x101183454 size=4 mnem=MOV text=MOV             W2, #0xB
+  INS[0488] ea=0x101183458 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183458 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0489] ea=0x10118345C size=4 mnem=STR text=STR             W0, [X20,#0x188]
+  INS[0490] ea=0x101183460 size=8 mnem=ADRL text=ADRL            X1, aObject_3; "Object"
+  INS[0491] ea=0x101183468 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0492] ea=0x10118346C size=4 mnem=MOV text=MOV             W2, #6
+  INS[0493] ea=0x101183470 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183470 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0494] ea=0x101183474 size=4 mnem=STR text=STR             W0, [X20,#0x190]
+  INS[0495] ea=0x101183478 size=8 mnem=ADRL text=ADRL            X1, aCamera; "Camera"
+  INS[0496] ea=0x101183480 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0497] ea=0x101183484 size=4 mnem=MOV text=MOV             W2, #6
+  INS[0498] ea=0x101183488 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183488 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0499] ea=0x10118348C size=4 mnem=STR text=STR             W0, [X20,#0x194]
+  INS[0500] ea=0x101183490 size=8 mnem=ADRL text=ADRL            X1, aActor; "Actor"
+  INS[0501] ea=0x101183498 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0502] ea=0x10118349C size=4 mnem=MOV text=MOV             W2, #5
+  INS[0503] ea=0x1011834A0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011834A0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0504] ea=0x1011834A4 size=4 mnem=STR text=STR             W0, [X20,#0x198]
+  INS[0505] ea=0x1011834A8 size=8 mnem=ADRL text=ADRL            X1, aObjectredirect; "ObjectRedirector"
+  INS[0506] ea=0x1011834B0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0507] ea=0x1011834B4 size=4 mnem=MOV text=MOV             W2, #0x10
+  INS[0508] ea=0x1011834B8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011834B8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0509] ea=0x1011834BC size=4 mnem=STR text=STR             W0, [X20,#0x19C]
+  INS[0510] ea=0x1011834C0 size=8 mnem=ADRL text=ADRL            X1, aObjectarchetyp; "ObjectArchetype"
+  INS[0511] ea=0x1011834C8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0512] ea=0x1011834CC size=4 mnem=MOV text=MOV             W2, #0xF
+  INS[0513] ea=0x1011834D0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011834D0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0514] ea=0x1011834D4 size=4 mnem=STR text=STR             W0, [X20,#0x1A0]
+  INS[0515] ea=0x1011834D8 size=8 mnem=ADRL text=ADRL            X1, aClass_2; "Class"
+  INS[0516] ea=0x1011834E0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0517] ea=0x1011834E4 size=4 mnem=MOV text=MOV             W2, #5
+  INS[0518] ea=0x1011834E8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011834E8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0519] ea=0x1011834EC size=4 mnem=STR text=STR             W0, [X20,#0x1A4]
+  INS[0520] ea=0x1011834F0 size=8 mnem=ADRL text=ADRL            X1, aScriptstruct; "ScriptStruct"
+  INS[0521] ea=0x1011834F8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0522] ea=0x1011834FC size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[0523] ea=0x101183500 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183500 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0524] ea=0x101183504 size=4 mnem=STR text=STR             W0, [X20,#0x1A8]
+  INS[0525] ea=0x101183508 size=8 mnem=ADRL text=ADRL            X1, aFunction_1; "Function"
+  INS[0526] ea=0x101183510 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0527] ea=0x101183514 size=4 mnem=MOV text=MOV             W2, #8
+  INS[0528] ea=0x101183518 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183518 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0529] ea=0x10118351C size=4 mnem=STR text=STR             W0, [X20,#0x1AC]
+  INS[0530] ea=0x101183520 size=8 mnem=ADRL text=ADRL            X1, aPawn; "Pawn"
+  INS[0531] ea=0x101183528 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0532] ea=0x10118352C size=4 mnem=MOV text=MOV             W2, #4
+  INS[0533] ea=0x101183530 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183530 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0534] ea=0x101183534 size=4 mnem=STR text=STR             W0, [X20,#0x1B0]
+  INS[0535] ea=0x101183538 size=8 mnem=ADRL text=ADRL            X1, aInt32vector; "Int32Vector"
+  INS[0536] ea=0x101183540 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0537] ea=0x101183544 size=4 mnem=MOV text=MOV             W2, #0xB
+  INS[0538] ea=0x101183548 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183548 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0539] ea=0x10118354C size=4 mnem=STR text=STR             W0, [X20,#0x258]
+  INS[0540] ea=0x101183550 size=8 mnem=ADRL text=ADRL            X1, aInt64vector; "Int64Vector"
+  INS[0541] ea=0x101183558 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0542] ea=0x10118355C size=4 mnem=MOV text=MOV             W2, #0xB
+  INS[0543] ea=0x101183560 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183560 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0544] ea=0x101183564 size=4 mnem=STR text=STR             W0, [X20,#0x25C]
+  INS[0545] ea=0x101183568 size=8 mnem=ADRL text=ADRL            X1, aUint32vector; "Uint32Vector"
+  INS[0546] ea=0x101183570 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0547] ea=0x101183574 size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[0548] ea=0x101183578 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183578 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0549] ea=0x10118357C size=4 mnem=STR text=STR             W0, [X20,#0x260]
+  INS[0550] ea=0x101183580 size=8 mnem=ADRL text=ADRL            X1, aUint64vector; "Uint64Vector"
+  INS[0551] ea=0x101183588 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0552] ea=0x10118358C size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[0553] ea=0x101183590 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183590 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0554] ea=0x101183594 size=4 mnem=STR text=STR             W0, [X20,#0x264]
+  INS[0555] ea=0x101183598 size=8 mnem=ADRL text=ADRL            X1, aInt32vector4; "Int32Vector4"
+  INS[0556] ea=0x1011835A0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0557] ea=0x1011835A4 size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[0558] ea=0x1011835A8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011835A8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0559] ea=0x1011835AC size=4 mnem=STR text=STR             W0, [X20,#0x268]
+  INS[0560] ea=0x1011835B0 size=8 mnem=ADRL text=ADRL            X1, aInt64vector4; "Int64Vector4"
+  INS[0561] ea=0x1011835B8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0562] ea=0x1011835BC size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[0563] ea=0x1011835C0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011835C0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0564] ea=0x1011835C4 size=4 mnem=STR text=STR             W0, [X20,#0x26C]
+  INS[0565] ea=0x1011835C8 size=8 mnem=ADRL text=ADRL            X1, aUint32vector4; "Uint32Vector4"
+  INS[0566] ea=0x1011835D0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0567] ea=0x1011835D4 size=4 mnem=MOV text=MOV             W2, #0xD
+  INS[0568] ea=0x1011835D8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011835D8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0569] ea=0x1011835DC size=4 mnem=STR text=STR             W0, [X20,#0x270]
+  INS[0570] ea=0x1011835E0 size=8 mnem=ADRL text=ADRL            X1, aUint64vector4; "Uint64Vector4"
+  INS[0571] ea=0x1011835E8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0572] ea=0x1011835EC size=4 mnem=MOV text=MOV             W2, #0xD
+  INS[0573] ea=0x1011835F0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011835F0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0574] ea=0x1011835F4 size=4 mnem=STR text=STR             W0, [X20,#0x274]
+  INS[0575] ea=0x1011835F8 size=8 mnem=ADRL text=ADRL            X1, aIntvector2; "IntVector2"
+  INS[0576] ea=0x101183600 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0577] ea=0x101183604 size=4 mnem=MOV text=MOV             W2, #0xA
+  INS[0578] ea=0x101183608 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183608 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0579] ea=0x10118360C size=4 mnem=STR text=STR             W0, [X20,#0x278]
+  INS[0580] ea=0x101183610 size=8 mnem=ADRL text=ADRL            X1, aInt32vector2; "Int32Vector2"
+  INS[0581] ea=0x101183618 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0582] ea=0x10118361C size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[0583] ea=0x101183620 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183620 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0584] ea=0x101183624 size=4 mnem=STR text=STR             W0, [X20,#0x27C]
+  INS[0585] ea=0x101183628 size=8 mnem=ADRL text=ADRL            X1, aInt64vector2; "Int64Vector2"
+  INS[0586] ea=0x101183630 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0587] ea=0x101183634 size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[0588] ea=0x101183638 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183638 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0589] ea=0x10118363C size=4 mnem=STR text=STR             W0, [X20,#0x280]
+  INS[0590] ea=0x101183640 size=8 mnem=ADRL text=ADRL            X1, aUintvector2; "UintVector2"
+  INS[0591] ea=0x101183648 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0592] ea=0x10118364C size=4 mnem=MOV text=MOV             W2, #0xB
+  INS[0593] ea=0x101183650 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183650 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0594] ea=0x101183654 size=4 mnem=STR text=STR             W0, [X20,#0x284]
+  INS[0595] ea=0x101183658 size=8 mnem=ADRL text=ADRL            X1, aUint32vector2; "Uint32Vector2"
+  INS[0596] ea=0x101183660 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0597] ea=0x101183664 size=4 mnem=MOV text=MOV             W2, #0xD
+  INS[0598] ea=0x101183668 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183668 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0599] ea=0x10118366C size=4 mnem=STR text=STR             W0, [X20,#0x288]
+  INS[0600] ea=0x101183670 size=8 mnem=ADRL text=ADRL            X1, aUint64vector2; "Uint64Vector2"
+  INS[0601] ea=0x101183678 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0602] ea=0x10118367C size=4 mnem=MOV text=MOV             W2, #0xD
+  INS[0603] ea=0x101183680 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183680 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0604] ea=0x101183684 size=4 mnem=STR text=STR             W0, [X20,#0x28C]
+  INS[0605] ea=0x101183688 size=8 mnem=ADRL text=ADRL            X1, aUintpoint; "UintPoint"
+  INS[0606] ea=0x101183690 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0607] ea=0x101183694 size=4 mnem=MOV text=MOV             W2, #9
+  INS[0608] ea=0x101183698 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183698 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0609] ea=0x10118369C size=4 mnem=STR text=STR             W0, [X20,#0x290]
+  INS[0610] ea=0x1011836A0 size=8 mnem=ADRL text=ADRL            X1, aInt32point; "Int32Point"
+  INS[0611] ea=0x1011836A8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0612] ea=0x1011836AC size=4 mnem=MOV text=MOV             W2, #0xA
+  INS[0613] ea=0x1011836B0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011836B0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0614] ea=0x1011836B4 size=4 mnem=STR text=STR             W0, [X20,#0x294]
+  INS[0615] ea=0x1011836B8 size=8 mnem=ADRL text=ADRL            X1, aInt64point; "Int64Point"
+  INS[0616] ea=0x1011836C0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0617] ea=0x1011836C4 size=4 mnem=MOV text=MOV             W2, #0xA
+  INS[0618] ea=0x1011836C8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011836C8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0619] ea=0x1011836CC size=4 mnem=STR text=STR             W0, [X20,#0x298]
+  INS[0620] ea=0x1011836D0 size=8 mnem=ADRL text=ADRL            X1, aUint32point; "Uint32Point"
+  INS[0621] ea=0x1011836D8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0622] ea=0x1011836DC size=4 mnem=MOV text=MOV             W2, #0xB
+  INS[0623] ea=0x1011836E0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011836E0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0624] ea=0x1011836E4 size=4 mnem=STR text=STR             W0, [X20,#0x29C]
+  INS[0625] ea=0x1011836E8 size=8 mnem=ADRL text=ADRL            X1, aUint64point; "Uint64Point"
+  INS[0626] ea=0x1011836F0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0627] ea=0x1011836F4 size=4 mnem=MOV text=MOV             W2, #0xB
+  INS[0628] ea=0x1011836F8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011836F8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0629] ea=0x1011836FC size=4 mnem=STR text=STR             W0, [X20,#0x2A0]
+  INS[0630] ea=0x101183700 size=8 mnem=ADRL text=ADRL            X1, aRay; "Ray"
+  INS[0631] ea=0x101183708 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0632] ea=0x10118370C size=4 mnem=MOV text=MOV             W2, #3
+  INS[0633] ea=0x101183710 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183710 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0634] ea=0x101183714 size=4 mnem=STR text=STR             W0, [X20,#0x2A4]
+  INS[0635] ea=0x101183718 size=8 mnem=ADRL text=ADRL            X1, aRay3f; "Ray3f"
+  INS[0636] ea=0x101183720 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0637] ea=0x101183724 size=4 mnem=MOV text=MOV             W2, #5
+  INS[0638] ea=0x101183728 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183728 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0639] ea=0x10118372C size=4 mnem=STR text=STR             W0, [X20,#0x2A8]
+  INS[0640] ea=0x101183730 size=8 mnem=ADRL text=ADRL            X1, aRay3d; "Ray3d"
+  INS[0641] ea=0x101183738 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0642] ea=0x10118373C size=4 mnem=MOV text=MOV             W2, #5
+  INS[0643] ea=0x101183740 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183740 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0644] ea=0x101183744 size=4 mnem=STR text=STR             W0, [X20,#0x2AC]
+  INS[0645] ea=0x101183748 size=8 mnem=ADRL text=ADRL            X1, aSphere3f; "Sphere3f"
+  INS[0646] ea=0x101183750 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0647] ea=0x101183754 size=4 mnem=MOV text=MOV             W2, #8
+  INS[0648] ea=0x101183758 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183758 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0649] ea=0x10118375C size=4 mnem=STR text=STR             W0, [X20,#0x2B0]
+  INS[0650] ea=0x101183760 size=8 mnem=ADRL text=ADRL            X1, aSphere3d; "Sphere3d"
+  INS[0651] ea=0x101183768 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0652] ea=0x10118376C size=4 mnem=MOV text=MOV             W2, #8
+  INS[0653] ea=0x101183770 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183770 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0654] ea=0x101183774 size=4 mnem=STR text=STR             W0, [X20,#0x2B4]
+  INS[0655] ea=0x101183778 size=8 mnem=ADRL text=ADRL            X1, aState_4; "State"
+  INS[0656] ea=0x101183780 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0657] ea=0x101183784 size=4 mnem=MOV text=MOV             W2, #5
+  INS[0658] ea=0x101183788 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183788 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0659] ea=0x10118378C size=4 mnem=STR text=STR             W0, [X20,#0x320]
+  INS[0660] ea=0x101183790 size=8 mnem=ADRL text=ADRL            X1, aTrue_0; "TRUE"
+  INS[0661] ea=0x101183798 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0662] ea=0x10118379C size=4 mnem=MOV text=MOV             W2, #4
+  INS[0663] ea=0x1011837A0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011837A0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0664] ea=0x1011837A4 size=4 mnem=STR text=STR             W0, [X20,#0x324]
+  INS[0665] ea=0x1011837A8 size=8 mnem=ADRL text=ADRL            X1, aFalse_0; "FALSE"
+  INS[0666] ea=0x1011837B0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0667] ea=0x1011837B4 size=4 mnem=MOV text=MOV             W2, #5
+  INS[0668] ea=0x1011837B8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011837B8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0669] ea=0x1011837BC size=4 mnem=STR text=STR             W0, [X20,#0x328]
+  INS[0670] ea=0x1011837C0 size=8 mnem=ADRL text=ADRL            X1, aEnum_0; "Enum"
+  INS[0671] ea=0x1011837C8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0672] ea=0x1011837CC size=4 mnem=MOV text=MOV             W2, #4
+  INS[0673] ea=0x1011837D0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011837D0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0674] ea=0x1011837D4 size=4 mnem=STR text=STR             W0, [X20,#0x32C]
+  INS[0675] ea=0x1011837D8 size=8 mnem=ADRL text=ADRL            X1, aDefault; "Default"
+  INS[0676] ea=0x1011837E0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0677] ea=0x1011837E4 size=4 mnem=MOV text=MOV             W2, #7
+  INS[0678] ea=0x1011837E8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011837E8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0679] ea=0x1011837EC size=4 mnem=STR text=STR             W0, [X20,#0x330]
+  INS[0680] ea=0x1011837F0 size=8 mnem=ADRL text=ADRL            X1, aSkip; "Skip"
+  INS[0681] ea=0x1011837F8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0682] ea=0x1011837FC size=4 mnem=MOV text=MOV             W2, #4
+  INS[0683] ea=0x101183800 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183800 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0684] ea=0x101183804 size=4 mnem=STR text=STR             W0, [X20,#0x334]
+  INS[0685] ea=0x101183808 size=8 mnem=ADRL text=ADRL            X1, aInput_2; "Input"
+  INS[0686] ea=0x101183810 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0687] ea=0x101183814 size=4 mnem=MOV text=MOV             W2, #5
+  INS[0688] ea=0x101183818 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183818 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0689] ea=0x10118381C size=4 mnem=STR text=STR             W0, [X20,#0x338]
+  INS[0690] ea=0x101183820 size=8 mnem=ADRL text=ADRL            X1, aPackage_2; "Package"
+  INS[0691] ea=0x101183828 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0692] ea=0x10118382C size=4 mnem=MOV text=MOV             W2, #7
+  INS[0693] ea=0x101183830 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183830 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0694] ea=0x101183834 size=4 mnem=STR text=STR             W0, [X20,#0x33C]
+  INS[0695] ea=0x101183838 size=8 mnem=ADRL text=ADRL            X1, aGroups; "Groups"
+  INS[0696] ea=0x101183840 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0697] ea=0x101183844 size=4 mnem=MOV text=MOV             W2, #6
+  INS[0698] ea=0x101183848 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183848 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0699] ea=0x10118384C size=4 mnem=STR text=STR             W0, [X20,#0x340]
+  INS[0700] ea=0x101183850 size=8 mnem=ADRL text=ADRL            X1, aInterface; "Interface"
+  INS[0701] ea=0x101183858 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0702] ea=0x10118385C size=4 mnem=MOV text=MOV             W2, #9
+  INS[0703] ea=0x101183860 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183860 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0704] ea=0x101183864 size=4 mnem=STR text=STR             W0, [X20,#0x344]
+  INS[0705] ea=0x101183868 size=8 mnem=ADRL text=ADRL            X1, aComponents_1; "Components"
+  INS[0706] ea=0x101183870 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0707] ea=0x101183874 size=4 mnem=MOV text=MOV             W2, #0xA
+  INS[0708] ea=0x101183878 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183878 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0709] ea=0x10118387C size=4 mnem=STR text=STR             W0, [X20,#0x348]
+  INS[0710] ea=0x101183880 size=8 mnem=ADRL text=ADRL            X1, aGlobal_0; "Global"
+  INS[0711] ea=0x101183888 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0712] ea=0x10118388C size=4 mnem=MOV text=MOV             W2, #6
+  INS[0713] ea=0x101183890 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183890 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0714] ea=0x101183894 size=4 mnem=STR text=STR             W0, [X20,#0x34C]
+  INS[0715] ea=0x101183898 size=8 mnem=ADRL text=ADRL            X1, aSuper; "Super"
+  INS[0716] ea=0x1011838A0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0717] ea=0x1011838A4 size=4 mnem=MOV text=MOV             W2, #5
+  INS[0718] ea=0x1011838A8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011838A8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0719] ea=0x1011838AC size=4 mnem=STR text=STR             W0, [X20,#0x350]
+  INS[0720] ea=0x1011838B0 size=8 mnem=ADRL text=ADRL            X1, aOuter; "Outer"
+  INS[0721] ea=0x1011838B8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0722] ea=0x1011838BC size=4 mnem=MOV text=MOV             W2, #5
+  INS[0723] ea=0x1011838C0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011838C0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0724] ea=0x1011838C4 size=4 mnem=STR text=STR             W0, [X20,#0x354]
+  INS[0725] ea=0x1011838C8 size=8 mnem=ADRL text=ADRL            X1, aMap_0; "Map"
+  INS[0726] ea=0x1011838D0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0727] ea=0x1011838D4 size=4 mnem=MOV text=MOV             W2, #3
+  INS[0728] ea=0x1011838D8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011838D8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0729] ea=0x1011838DC size=4 mnem=STR text=STR             W0, [X20,#0x358]
+  INS[0730] ea=0x1011838E0 size=8 mnem=ADRL text=ADRL            X1, aRole_1; "Role"
+  INS[0731] ea=0x1011838E8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0732] ea=0x1011838EC size=4 mnem=MOV text=MOV             W2, #4
+  INS[0733] ea=0x1011838F0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011838F0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0734] ea=0x1011838F4 size=4 mnem=STR text=STR             W0, [X20,#0x35C]
+  INS[0735] ea=0x1011838F8 size=8 mnem=ADRL text=ADRL            X1, aRemoterole; "RemoteRole"
+  INS[0736] ea=0x101183900 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0737] ea=0x101183904 size=4 mnem=MOV text=MOV             W2, #0xA
+  INS[0738] ea=0x101183908 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183908 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0739] ea=0x10118390C size=4 mnem=STR text=STR             W0, [X20,#0x360]
+  INS[0740] ea=0x101183910 size=8 mnem=ADRL text=ADRL            X1, aPersistentleve; "PersistentLevel"
+  INS[0741] ea=0x101183918 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0742] ea=0x10118391C size=4 mnem=MOV text=MOV             W2, #0xF
+  INS[0743] ea=0x101183920 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183920 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0744] ea=0x101183924 size=4 mnem=STR text=STR             W0, [X20,#0x364]
+  INS[0745] ea=0x101183928 size=8 mnem=ADRL text=ADRL            X1, aTheworld; "TheWorld"
+  INS[0746] ea=0x101183930 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0747] ea=0x101183934 size=4 mnem=MOV text=MOV             W2, #8
+  INS[0748] ea=0x101183938 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183938 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0749] ea=0x10118393C size=4 mnem=STR text=STR             W0, [X20,#0x368]
+  INS[0750] ea=0x101183940 size=8 mnem=ADRL text=ADRL            X1, aPackagemetadat; "PackageMetaData"
+  INS[0751] ea=0x101183948 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0752] ea=0x10118394C size=4 mnem=MOV text=MOV             W2, #0xF
+  INS[0753] ea=0x101183950 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183950 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0754] ea=0x101183954 size=4 mnem=STR text=STR             W0, [X20,#0x36C]
+  INS[0755] ea=0x101183958 size=8 mnem=ADRL text=ADRL            X1, aInitialstate; "InitialState"
+  INS[0756] ea=0x101183960 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0757] ea=0x101183964 size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[0758] ea=0x101183968 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183968 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0759] ea=0x10118396C size=4 mnem=STR text=STR             W0, [X20,#0x370]
+  INS[0760] ea=0x101183970 size=8 mnem=ADRL text=ADRL            X1, aGame; "Game"
+  INS[0761] ea=0x101183978 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0762] ea=0x10118397C size=4 mnem=MOV text=MOV             W2, #4
+  INS[0763] ea=0x101183980 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183980 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0764] ea=0x101183984 size=4 mnem=STR text=STR             W0, [X20,#0x374]
+  INS[0765] ea=0x101183988 size=8 mnem=ADRL text=ADRL            X1, aSelectioncolor; "SelectionColor"
+  INS[0766] ea=0x101183990 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0767] ea=0x101183994 size=4 mnem=MOV text=MOV             W2, #0xE
+  INS[0768] ea=0x101183998 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183998 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0769] ea=0x10118399C size=4 mnem=STR text=STR             W0, [X20,#0x378]
+  INS[0770] ea=0x1011839A0 size=8 mnem=ADRL text=ADRL            X1, aUi_0; "UI"
+  INS[0771] ea=0x1011839A8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0772] ea=0x1011839AC size=4 mnem=MOV text=MOV             W2, #2
+  INS[0773] ea=0x1011839B0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011839B0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0774] ea=0x1011839B4 size=4 mnem=STR text=STR             W0, [X20,#0x37C]
+  INS[0775] ea=0x1011839B8 size=8 mnem=ADRL text=ADRL            X1, aExecuteubergra; "ExecuteUbergraph"
+  INS[0776] ea=0x1011839C0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0777] ea=0x1011839C4 size=4 mnem=MOV text=MOV             W2, #0x10
+  INS[0778] ea=0x1011839C8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011839C8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0779] ea=0x1011839CC size=4 mnem=STR text=STR             W0, [X20,#0x380]
+  INS[0780] ea=0x1011839D0 size=8 mnem=ADRL text=ADRL            X1, aDeviceid_0; "DeviceID"
+  INS[0781] ea=0x1011839D8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0782] ea=0x1011839DC size=4 mnem=MOV text=MOV             W2, #8
+  INS[0783] ea=0x1011839E0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011839E0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0784] ea=0x1011839E4 size=4 mnem=STR text=STR             W0, [X20,#0x384]
+  INS[0785] ea=0x1011839E8 size=8 mnem=ADRL text=ADRL            X1, aRootstat; "RootStat"
+  INS[0786] ea=0x1011839F0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0787] ea=0x1011839F4 size=4 mnem=MOV text=MOV             W2, #8
+  INS[0788] ea=0x1011839F8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011839F8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0789] ea=0x1011839FC size=4 mnem=STR text=STR             W0, [X20,#0x388]
+  INS[0790] ea=0x101183A00 size=8 mnem=ADRL text=ADRL            X1, aMoveactor; "MoveActor"
+  INS[0791] ea=0x101183A08 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0792] ea=0x101183A0C size=4 mnem=MOV text=MOV             W2, #9
+  INS[0793] ea=0x101183A10 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183A10 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0794] ea=0x101183A14 size=4 mnem=STR text=STR             W0, [X20,#0x38C]
+  INS[0795] ea=0x101183A18 size=8 mnem=ADRL text=ADRL            X1, aAll_3; "All"
+  INS[0796] ea=0x101183A20 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0797] ea=0x101183A24 size=4 mnem=MOV text=MOV             W2, #3
+  INS[0798] ea=0x101183A28 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183A28 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0799] ea=0x101183A2C size=4 mnem=STR text=STR             W0, [X20,#0x398]
+  INS[0800] ea=0x101183A30 size=8 mnem=ADRL text=ADRL            X1, aMeshemitterver; "MeshEmitterVertexColor"
+  INS[0801] ea=0x101183A38 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0802] ea=0x101183A3C size=4 mnem=MOV text=MOV             W2, #0x16
+  INS[0803] ea=0x101183A40 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183A40 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0804] ea=0x101183A44 size=4 mnem=STR text=STR             W0, [X20,#0x39C]
+  INS[0805] ea=0x101183A48 size=8 mnem=ADRL text=ADRL            X1, aTextureoffsetp; "TextureOffsetParameter"
+  INS[0806] ea=0x101183A50 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0807] ea=0x101183A54 size=4 mnem=MOV text=MOV             W2, #0x16
+  INS[0808] ea=0x101183A58 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183A58 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0809] ea=0x101183A5C size=4 mnem=STR text=STR             W0, [X20,#0x3A0]
+  INS[0810] ea=0x101183A60 size=8 mnem=ADRL text=ADRL            X1, aTexturescalepa; "TextureScaleParameter"
+  INS[0811] ea=0x101183A68 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0812] ea=0x101183A6C size=4 mnem=MOV text=MOV             W2, #0x15
+  INS[0813] ea=0x101183A70 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183A70 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0814] ea=0x101183A74 size=4 mnem=STR text=STR             W0, [X20,#0x3A4]
+  INS[0815] ea=0x101183A78 size=8 mnem=ADRL text=ADRL            X1, aImpactvel; "ImpactVel"
+  INS[0816] ea=0x101183A80 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0817] ea=0x101183A84 size=4 mnem=MOV text=MOV             W2, #9
+  INS[0818] ea=0x101183A88 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183A88 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0819] ea=0x101183A8C size=4 mnem=STR text=STR             W0, [X20,#0x3A8]
+  INS[0820] ea=0x101183A90 size=8 mnem=ADRL text=ADRL            X1, aSlidevel; "SlideVel"
+  INS[0821] ea=0x101183A98 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0822] ea=0x101183A9C size=4 mnem=MOV text=MOV             W2, #8
+  INS[0823] ea=0x101183AA0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183AA0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0824] ea=0x101183AA4 size=4 mnem=STR text=STR             W0, [X20,#0x3AC]
+  INS[0825] ea=0x101183AA8 size=8 mnem=ADRL text=ADRL            X1, aTextureoffset1; "TextureOffset1Parameter"
+  INS[0826] ea=0x101183AB0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0827] ea=0x101183AB4 size=4 mnem=MOV text=MOV             W2, #0x17
+  INS[0828] ea=0x101183AB8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183AB8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0829] ea=0x101183ABC size=4 mnem=STR text=STR             W0, [X20,#0x3B0]
+  INS[0830] ea=0x101183AC0 size=8 mnem=ADRL text=ADRL            X1, aMeshemitterdyn; "MeshEmitterDynamicParameter"
+  INS[0831] ea=0x101183AC8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0832] ea=0x101183ACC size=4 mnem=MOV text=MOV             W2, #0x1B
+  INS[0833] ea=0x101183AD0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183AD0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0834] ea=0x101183AD4 size=4 mnem=STR text=STR             W0, [X20,#0x3B4]
+  INS[0835] ea=0x101183AD8 size=8 mnem=ADRL text=ADRL            X1, aExpressioninpu; "ExpressionInput"
+  INS[0836] ea=0x101183AE0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0837] ea=0x101183AE4 size=4 mnem=MOV text=MOV             W2, #0xF
+  INS[0838] ea=0x101183AE8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183AE8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0839] ea=0x101183AEC size=4 mnem=STR text=STR             W0, [X20,#0x3B8]
+  INS[0840] ea=0x101183AF0 size=8 mnem=ADRL text=ADRL            X1, aUntitled; "Untitled"
+  INS[0841] ea=0x101183AF8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0842] ea=0x101183AFC size=4 mnem=MOV text=MOV             W2, #8
+  INS[0843] ea=0x101183B00 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183B00 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0844] ea=0x101183B04 size=4 mnem=STR text=STR             W0, [X20,#0x3BC]
+  INS[0845] ea=0x101183B08 size=8 mnem=ADRL text=ADRL            X1, aTimer_3; "Timer"
+  INS[0846] ea=0x101183B10 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0847] ea=0x101183B14 size=4 mnem=MOV text=MOV             W2, #5
+  INS[0848] ea=0x101183B18 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183B18 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0849] ea=0x101183B1C size=4 mnem=STR text=STR             W0, [X20,#0x3C0]
+  INS[0850] ea=0x101183B20 size=8 mnem=ADRL text=ADRL            X1, aTeam; "Team"
+  INS[0851] ea=0x101183B28 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0852] ea=0x101183B2C size=4 mnem=MOV text=MOV             W2, #4
+  INS[0853] ea=0x101183B30 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183B30 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0854] ea=0x101183B34 size=4 mnem=STR text=STR             W0, [X20,#0x3C4]
+  INS[0855] ea=0x101183B38 size=8 mnem=ADRL text=ADRL            X1, aLow_1; "Low"
+  INS[0856] ea=0x101183B40 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0857] ea=0x101183B44 size=4 mnem=MOV text=MOV             W2, #3
+  INS[0858] ea=0x101183B48 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183B48 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0859] ea=0x101183B4C size=4 mnem=STR text=STR             W0, [X20,#0x3C8]
+  INS[0860] ea=0x101183B50 size=8 mnem=ADRL text=ADRL            X1, aHigh_1; "High"
+  INS[0861] ea=0x101183B58 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0862] ea=0x101183B5C size=4 mnem=MOV text=MOV             W2, #4
+  INS[0863] ea=0x101183B60 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183B60 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0864] ea=0x101183B64 size=4 mnem=STR text=STR             W0, [X20,#0x3CC]
+  INS[0865] ea=0x101183B68 size=8 mnem=ADRL text=ADRL            X1, aNetworkguid; "NetworkGUID"
+  INS[0866] ea=0x101183B70 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0867] ea=0x101183B74 size=4 mnem=MOV text=MOV             W2, #0xB
+  INS[0868] ea=0x101183B78 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183B78 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0869] ea=0x101183B7C size=4 mnem=STR text=STR             W0, [X20,#0x3D0]
+  INS[0870] ea=0x101183B80 size=8 mnem=ADRL text=ADRL            X1, aGamethread; "GameThread"
+  INS[0871] ea=0x101183B88 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0872] ea=0x101183B8C size=4 mnem=MOV text=MOV             W2, #0xA
+  INS[0873] ea=0x101183B90 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183B90 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0874] ea=0x101183B94 size=4 mnem=STR text=STR             W0, [X20,#0x3D4]
+  INS[0875] ea=0x101183B98 size=8 mnem=ADRL text=ADRL            X1, aRenderthread; "RenderThread"
+  INS[0876] ea=0x101183BA0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0877] ea=0x101183BA4 size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[0878] ea=0x101183BA8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183BA8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0879] ea=0x101183BAC size=4 mnem=STR text=STR             W0, [X20,#0x3D8]
+  INS[0880] ea=0x101183BB0 size=8 mnem=ADRL text=ADRL            X1, aOtherchildren; "OtherChildren"
+  INS[0881] ea=0x101183BB8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0882] ea=0x101183BBC size=4 mnem=MOV text=MOV             W2, #0xD
+  INS[0883] ea=0x101183BC0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183BC0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0884] ea=0x101183BC4 size=4 mnem=STR text=STR             W0, [X20,#0x3DC]
+  INS[0885] ea=0x101183BC8 size=8 mnem=ADRL text=ADRL            X1, aLocation_1; "Location"
+  INS[0886] ea=0x101183BD0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0887] ea=0x101183BD4 size=4 mnem=MOV text=MOV             W2, #8
+  INS[0888] ea=0x101183BD8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183BD8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0889] ea=0x101183BDC size=4 mnem=STR text=STR             W0, [X20,#0x3E0]
+  INS[0890] ea=0x101183BE0 size=8 mnem=ADRL text=ADRL            X1, aRotation; "Rotation"
+  INS[0891] ea=0x101183BE8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0892] ea=0x101183BEC size=4 mnem=MOV text=MOV             W2, #8
+  INS[0893] ea=0x101183BF0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183BF0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0894] ea=0x101183BF4 size=4 mnem=STR text=STR             W0, [X20,#0x3E4]
+  INS[0895] ea=0x101183BF8 size=8 mnem=ADRL text=ADRL            X1, aBsp; "BSP"
+  INS[0896] ea=0x101183C00 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0897] ea=0x101183C04 size=4 mnem=MOV text=MOV             W2, #3
+  INS[0898] ea=0x101183C08 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183C08 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0899] ea=0x101183C0C size=4 mnem=STR text=STR             W0, [X20,#0x3E8]
+  INS[0900] ea=0x101183C10 size=8 mnem=ADRL text=ADRL            X1, aEditorsettings; "EditorSettings"
+  INS[0901] ea=0x101183C18 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0902] ea=0x101183C1C size=4 mnem=MOV text=MOV             W2, #0xE
+  INS[0903] ea=0x101183C20 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183C20 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0904] ea=0x101183C24 size=4 mnem=STR text=STR             W0, [X20,#0x3EC]
+  INS[0905] ea=0x101183C28 size=8 mnem=ADRL text=ADRL            X1, aAudiothread; "AudioThread"
+  INS[0906] ea=0x101183C30 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0907] ea=0x101183C34 size=4 mnem=MOV text=MOV             W2, #0xB
+  INS[0908] ea=0x101183C38 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183C38 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0909] ea=0x101183C3C size=4 mnem=STR text=STR             W0, [X20,#0x3F0]
+  INS[0910] ea=0x101183C40 size=8 mnem=ADRL text=ADRL            X1, aId_8; "ID"
+  INS[0911] ea=0x101183C48 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0912] ea=0x101183C4C size=4 mnem=MOV text=MOV             W2, #2
+  INS[0913] ea=0x101183C50 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183C50 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0914] ea=0x101183C54 size=4 mnem=STR text=STR             W0, [X20,#0x3F4]
+  INS[0915] ea=0x101183C58 size=8 mnem=ADRL text=ADRL            X1, aUserdefinedenu; "UserDefinedEnum"
+  INS[0916] ea=0x101183C60 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0917] ea=0x101183C64 size=4 mnem=MOV text=MOV             W2, #0xF
+  INS[0918] ea=0x101183C68 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183C68 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0919] ea=0x101183C6C size=4 mnem=STR text=STR             W0, [X20,#0x3F8]
+  INS[0920] ea=0x101183C70 size=8 mnem=ADRL text=ADRL            X1, aControl_0; "Control"
+  INS[0921] ea=0x101183C78 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0922] ea=0x101183C7C size=4 mnem=MOV text=MOV             W2, #7
+  INS[0923] ea=0x101183C80 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183C80 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0924] ea=0x101183C84 size=4 mnem=STR text=STR             W0, [X20,#0x3FC]
+  INS[0925] ea=0x101183C88 size=8 mnem=ADRL text=ADRL            X1, aVoice; "Voice"
+  INS[0926] ea=0x101183C90 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0927] ea=0x101183C94 size=4 mnem=MOV text=MOV             W2, #5
+  INS[0928] ea=0x101183C98 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183C98 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0929] ea=0x101183C9C size=4 mnem=STR text=STR             W0, [X20,#0x400]
+  INS[0930] ea=0x101183CA0 size=8 mnem=ADRL text=ADRL            X1, aZlib_0; "Zlib"
+  INS[0931] ea=0x101183CA8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0932] ea=0x101183CAC size=4 mnem=MOV text=MOV             W2, #4
+  INS[0933] ea=0x101183CB0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183CB0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0934] ea=0x101183CB4 size=4 mnem=STR text=STR             W0, [X20,#0x404]
+  INS[0935] ea=0x101183CB8 size=8 mnem=ADRL text=ADRL            X1, aGzip_1; "Gzip"
+  INS[0936] ea=0x101183CC0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0937] ea=0x101183CC4 size=4 mnem=MOV text=MOV             W2, #4
+  INS[0938] ea=0x101183CC8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183CC8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0939] ea=0x101183CCC size=4 mnem=STR text=STR             W0, [X20,#0x408]
+  INS[0940] ea=0x101183CD0 size=8 mnem=ADRL text=ADRL            X1, aLz4; "LZ4"
+  INS[0941] ea=0x101183CD8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0942] ea=0x101183CDC size=4 mnem=MOV text=MOV             W2, #3
+  INS[0943] ea=0x101183CE0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183CE0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0944] ea=0x101183CE4 size=4 mnem=STR text=STR             W0, [X20,#0x40C]
+  INS[0945] ea=0x101183CE8 size=8 mnem=ADRL text=ADRL            X1, aMobile_2; "Mobile"
+  INS[0946] ea=0x101183CF0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0947] ea=0x101183CF4 size=4 mnem=MOV text=MOV             W2, #6
+  INS[0948] ea=0x101183CF8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183CF8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0949] ea=0x101183CFC size=4 mnem=STR text=STR             W0, [X20,#0x410]
+  INS[0950] ea=0x101183D00 size=8 mnem=ADRL text=ADRL            X1, aOodle; "Oodle"
+  INS[0951] ea=0x101183D08 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0952] ea=0x101183D0C size=4 mnem=MOV text=MOV             W2, #5
+  INS[0953] ea=0x101183D10 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183D10 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0954] ea=0x101183D14 size=4 mnem=STR text=STR             W0, [X20,#0x414]
+  INS[0955] ea=0x101183D18 size=8 mnem=ADRL text=ADRL            X1, aDgram; "DGram"
+  INS[0956] ea=0x101183D20 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0957] ea=0x101183D24 size=4 mnem=MOV text=MOV             W2, #5
+  INS[0958] ea=0x101183D28 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183D28 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0959] ea=0x101183D2C size=4 mnem=STR text=STR             W0, [X20,#0x460]
+  INS[0960] ea=0x101183D30 size=8 mnem=ADRL text=ADRL            X1, aStream_1; "Stream"
+  INS[0961] ea=0x101183D38 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0962] ea=0x101183D3C size=4 mnem=MOV text=MOV             W2, #6
+  INS[0963] ea=0x101183D40 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183D40 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0964] ea=0x101183D44 size=4 mnem=STR text=STR             W0, [X20,#0x464]
+  INS[0965] ea=0x101183D48 size=8 mnem=ADRL text=ADRL            X1, aGamenetdriver; "GameNetDriver"
+  INS[0966] ea=0x101183D50 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0967] ea=0x101183D54 size=4 mnem=MOV text=MOV             W2, #0xD
+  INS[0968] ea=0x101183D58 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183D58 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0969] ea=0x101183D5C size=4 mnem=STR text=STR             W0, [X20,#0x468]
+  INS[0970] ea=0x101183D60 size=8 mnem=ADRL text=ADRL            X1, aPendingnetdriv; "PendingNetDriver"
+  INS[0971] ea=0x101183D68 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0972] ea=0x101183D6C size=4 mnem=MOV text=MOV             W2, #0x10
+  INS[0973] ea=0x101183D70 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183D70 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0974] ea=0x101183D74 size=4 mnem=STR text=STR             W0, [X20,#0x46C]
+  INS[0975] ea=0x101183D78 size=8 mnem=ADRL text=ADRL            X1, aBeaconnetdrive; "BeaconNetDriver"
+  INS[0976] ea=0x101183D80 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0977] ea=0x101183D84 size=4 mnem=MOV text=MOV             W2, #0xF
+  INS[0978] ea=0x101183D88 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183D88 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0979] ea=0x101183D8C size=4 mnem=STR text=STR             W0, [X20,#0x470]
+  INS[0980] ea=0x101183D90 size=8 mnem=ADRL text=ADRL            X1, aFlushnetdorman; "FlushNetDormancy"
+  INS[0981] ea=0x101183D98 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0982] ea=0x101183D9C size=4 mnem=MOV text=MOV             W2, #0x10
+  INS[0983] ea=0x101183DA0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183DA0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0984] ea=0x101183DA4 size=4 mnem=STR text=STR             W0, [X20,#0x474]
+  INS[0985] ea=0x101183DA8 size=8 mnem=ADRL text=ADRL            X1, aDemonetdriver; "DemoNetDriver"
+  INS[0986] ea=0x101183DB0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0987] ea=0x101183DB4 size=4 mnem=MOV text=MOV             W2, #0xD
+  INS[0988] ea=0x101183DB8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183DB8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0989] ea=0x101183DBC size=4 mnem=STR text=STR             W0, [X20,#0x478]
+  INS[0990] ea=0x101183DC0 size=8 mnem=ADRL text=ADRL            X1, aGamesession; "GameSession"
+  INS[0991] ea=0x101183DC8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0992] ea=0x101183DCC size=4 mnem=MOV text=MOV             W2, #0xB
+  INS[0993] ea=0x101183DD0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183DD0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0994] ea=0x101183DD4 size=4 mnem=STR text=STR             W0, [X20,#0x47C]
+  INS[0995] ea=0x101183DD8 size=8 mnem=ADRL text=ADRL            X1, aPartysession; "PartySession"
+  INS[0996] ea=0x101183DE0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[0997] ea=0x101183DE4 size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[0998] ea=0x101183DE8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183DE8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[0999] ea=0x101183DEC size=4 mnem=STR text=STR             W0, [X20,#0x480]
+  INS[1000] ea=0x101183DF0 size=8 mnem=ADRL text=ADRL            X1, aGameport; "GamePort"
+  INS[1001] ea=0x101183DF8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1002] ea=0x101183DFC size=4 mnem=MOV text=MOV             W2, #8
+  INS[1003] ea=0x101183E00 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183E00 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1004] ea=0x101183E04 size=4 mnem=STR text=STR             W0, [X20,#0x484]
+  INS[1005] ea=0x101183E08 size=8 mnem=ADRL text=ADRL            X1, aBeaconport; "BeaconPort"
+  INS[1006] ea=0x101183E10 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1007] ea=0x101183E14 size=4 mnem=MOV text=MOV             W2, #0xA
+  INS[1008] ea=0x101183E18 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183E18 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1009] ea=0x101183E1C size=4 mnem=STR text=STR             W0, [X20,#0x488]
+  INS[1010] ea=0x101183E20 size=8 mnem=ADRL text=ADRL            X1, aMeshport; "MeshPort"
+  INS[1011] ea=0x101183E28 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1012] ea=0x101183E2C size=4 mnem=MOV text=MOV             W2, #8
+  INS[1013] ea=0x101183E30 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183E30 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1014] ea=0x101183E34 size=4 mnem=STR text=STR             W0, [X20,#0x48C]
+  INS[1015] ea=0x101183E38 size=8 mnem=ADRL text=ADRL            X1, aMeshnetdriver; "MeshNetDriver"
+  INS[1016] ea=0x101183E40 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1017] ea=0x101183E44 size=4 mnem=MOV text=MOV             W2, #0xD
+  INS[1018] ea=0x101183E48 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183E48 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1019] ea=0x101183E4C size=4 mnem=STR text=STR             W0, [X20,#0x490]
+  INS[1020] ea=0x101183E50 size=8 mnem=ADRL text=ADRL            X1, aLivestreamvoic; "LiveStreamVoice"
+  INS[1021] ea=0x101183E58 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1022] ea=0x101183E5C size=4 mnem=MOV text=MOV             W2, #0xF
+  INS[1023] ea=0x101183E60 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183E60 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1024] ea=0x101183E64 size=4 mnem=STR text=STR             W0, [X20,#0x494]
+  INS[1025] ea=0x101183E68 size=8 mnem=ADRL text=ADRL            X1, aLivestreamanim; "LiveStreamAnimation"
+  INS[1026] ea=0x101183E70 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1027] ea=0x101183E74 size=4 mnem=MOV text=MOV             W2, #0x13
+  INS[1028] ea=0x101183E78 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183E78 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1029] ea=0x101183E7C size=4 mnem=STR text=STR             W0, [X20,#0x498]
+  INS[1030] ea=0x101183E80 size=8 mnem=ADRL text=ADRL            X1, aDatastream; "DataStream"
+  INS[1031] ea=0x101183E88 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1032] ea=0x101183E8C size=4 mnem=MOV text=MOV             W2, #0xA
+  INS[1033] ea=0x101183E90 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183E90 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1034] ea=0x101183E94 size=4 mnem=STR text=STR             W0, [X20,#0x49C]
+  INS[1035] ea=0x101183E98 size=8 mnem=ADRL text=ADRL            X1, aLinear; "Linear"
+  INS[1036] ea=0x101183EA0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1037] ea=0x101183EA4 size=4 mnem=MOV text=MOV             W2, #6
+  INS[1038] ea=0x101183EA8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183EA8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1039] ea=0x101183EAC size=4 mnem=STR text=STR             W0, [X20,#0x4B0]
+  INS[1040] ea=0x101183EB0 size=8 mnem=ADRL text=ADRL            X1, aPoint_0; "Point"
+  INS[1041] ea=0x101183EB8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1042] ea=0x101183EBC size=4 mnem=MOV text=MOV             W2, #5
+  INS[1043] ea=0x101183EC0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183EC0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1044] ea=0x101183EC4 size=4 mnem=STR text=STR             W0, [X20,#0x4B4]
+  INS[1045] ea=0x101183EC8 size=8 mnem=ADRL text=ADRL            X1, aAniso; "Aniso"
+  INS[1046] ea=0x101183ED0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1047] ea=0x101183ED4 size=4 mnem=MOV text=MOV             W2, #5
+  INS[1048] ea=0x101183ED8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183ED8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1049] ea=0x101183EDC size=4 mnem=STR text=STR             W0, [X20,#0x4B8]
+  INS[1050] ea=0x101183EE0 size=8 mnem=ADRL text=ADRL            X1, aLightmapresolu; "LightMapResolution"
+  INS[1051] ea=0x101183EE8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1052] ea=0x101183EEC size=4 mnem=MOV text=MOV             W2, #0x12
+  INS[1053] ea=0x101183EF0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183EF0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1054] ea=0x101183EF4 size=4 mnem=STR text=STR             W0, [X20,#0x4BC]
+  INS[1055] ea=0x101183EF8 size=8 mnem=ADRL text=ADRL            X1, aUngrouped; "UnGrouped"
+  INS[1056] ea=0x101183F00 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1057] ea=0x101183F04 size=4 mnem=MOV text=MOV             W2, #9
+  INS[1058] ea=0x101183F08 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183F08 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1059] ea=0x101183F0C size=4 mnem=STR text=STR             W0, [X20,#0x4DC]
+  INS[1060] ea=0x101183F10 size=8 mnem=ADRL text=ADRL            X1, aVoicechat; "VoiceChat"
+  INS[1061] ea=0x101183F18 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1062] ea=0x101183F1C size=4 mnem=MOV text=MOV             W2, #9
+  INS[1063] ea=0x101183F20 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183F20 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1064] ea=0x101183F24 size=4 mnem=STR text=STR             W0, [X20,#0x4E0]
+  INS[1065] ea=0x101183F28 size=8 mnem=ADRL text=ADRL            X1, aPlaying_0; "Playing"
+  INS[1066] ea=0x101183F30 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1067] ea=0x101183F34 size=4 mnem=MOV text=MOV             W2, #7
+  INS[1068] ea=0x101183F38 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183F38 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1069] ea=0x101183F3C size=4 mnem=STR text=STR             W0, [X20,#0x500]
+  INS[1070] ea=0x101183F40 size=8 mnem=ADRL text=ADRL            X1, aSpectating; "Spectating"
+  INS[1071] ea=0x101183F48 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1072] ea=0x101183F4C size=4 mnem=MOV text=MOV             W2, #0xA
+  INS[1073] ea=0x101183F50 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183F50 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1074] ea=0x101183F54 size=4 mnem=STR text=STR             W0, [X20,#0x508]
+  INS[1075] ea=0x101183F58 size=8 mnem=ADRL text=ADRL            X1, aInactive; "Inactive"
+  INS[1076] ea=0x101183F60 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1077] ea=0x101183F64 size=4 mnem=MOV text=MOV             W2, #8
+  INS[1078] ea=0x101183F68 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183F68 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1079] ea=0x101183F6C size=4 mnem=STR text=STR             W0, [X20,#0x514]
+  INS[1080] ea=0x101183F70 size=8 mnem=ADRL text=ADRL            X1, aPerfwarning; "PerfWarning"
+  INS[1081] ea=0x101183F78 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1082] ea=0x101183F7C size=4 mnem=MOV text=MOV             W2, #0xB
+  INS[1083] ea=0x101183F80 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183F80 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1084] ea=0x101183F84 size=4 mnem=STR text=STR             W0, [X20,#0x578]
+  INS[1085] ea=0x101183F88 size=8 mnem=ADRL text=ADRL            X1, aInfo_4; "Info"
+  INS[1086] ea=0x101183F90 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1087] ea=0x101183F94 size=4 mnem=MOV text=MOV             W2, #4
+  INS[1088] ea=0x101183F98 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183F98 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1089] ea=0x101183F9C size=4 mnem=STR text=STR             W0, [X20,#0x57C]
+  INS[1090] ea=0x101183FA0 size=8 mnem=ADRL text=ADRL            X1, aInit_2; "Init"
+  INS[1091] ea=0x101183FA8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1092] ea=0x101183FAC size=4 mnem=MOV text=MOV             W2, #4
+  INS[1093] ea=0x101183FB0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183FB0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1094] ea=0x101183FB4 size=4 mnem=STR text=STR             W0, [X20,#0x580]
+  INS[1095] ea=0x101183FB8 size=8 mnem=ADRL text=ADRL            X1, aExit_0; "Exit"
+  INS[1096] ea=0x101183FC0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1097] ea=0x101183FC4 size=4 mnem=MOV text=MOV             W2, #4
+  INS[1098] ea=0x101183FC8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183FC8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1099] ea=0x101183FCC size=4 mnem=STR text=STR             W0, [X20,#0x584]
+  INS[1100] ea=0x101183FD0 size=8 mnem=ADRL text=ADRL            X1, aCmd_3; "Cmd"
+  INS[1101] ea=0x101183FD8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1102] ea=0x101183FDC size=4 mnem=MOV text=MOV             W2, #3
+  INS[1103] ea=0x101183FE0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183FE0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1104] ea=0x101183FE4 size=4 mnem=STR text=STR             W0, [X20,#0x588]
+  INS[1105] ea=0x101183FE8 size=8 mnem=ADRL text=ADRL            X1, aWarning_3; "Warning"
+  INS[1106] ea=0x101183FF0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1107] ea=0x101183FF4 size=4 mnem=MOV text=MOV             W2, #7
+  INS[1108] ea=0x101183FF8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101183FF8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1109] ea=0x101183FFC size=4 mnem=STR text=STR             W0, [X20,#0x58C]
+  INS[1110] ea=0x101184000 size=8 mnem=ADRL text=ADRL            X1, aError_4; "Error"
+  INS[1111] ea=0x101184008 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1112] ea=0x10118400C size=4 mnem=MOV text=MOV             W2, #5
+  INS[1113] ea=0x101184010 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101184010 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1114] ea=0x101184014 size=4 mnem=STR text=STR             W0, [X20,#0x590]
+  INS[1115] ea=0x101184018 size=8 mnem=ADRL text=ADRL            X1, aFontcharacter; "FontCharacter"
+  INS[1116] ea=0x101184020 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1117] ea=0x101184024 size=4 mnem=MOV text=MOV             W2, #0xD
+  INS[1118] ea=0x101184028 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101184028 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1119] ea=0x10118402C size=4 mnem=STR text=STR             W0, [X20,#0x640]
+  INS[1120] ea=0x101184030 size=8 mnem=ADRL text=ADRL            X1, aInitchild2star; "InitChild2StartBone"
+  INS[1121] ea=0x101184038 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1122] ea=0x10118403C size=4 mnem=MOV text=MOV             W2, #0x13
+  INS[1123] ea=0x101184040 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101184040 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1124] ea=0x101184044 size=4 mnem=STR text=STR             W0, [X20,#0x644]
+  INS[1125] ea=0x101184048 size=8 mnem=ADRL text=ADRL            X1, aSoundcuelocali; "SoundCueLocalized"
+  INS[1126] ea=0x101184050 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1127] ea=0x101184054 size=4 mnem=MOV text=MOV             W2, #0x11
+  INS[1128] ea=0x101184058 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101184058 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1129] ea=0x10118405C size=4 mnem=STR text=STR             W0, [X20,#0x648]
+  INS[1130] ea=0x101184060 size=8 mnem=ADRL text=ADRL            X1, aSoundcue; "SoundCue"
+  INS[1131] ea=0x101184068 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1132] ea=0x10118406C size=4 mnem=MOV text=MOV             W2, #8
+  INS[1133] ea=0x101184070 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101184070 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1134] ea=0x101184074 size=4 mnem=STR text=STR             W0, [X20,#0x64C]
+  INS[1135] ea=0x101184078 size=8 mnem=ADRL text=ADRL            X1, aRawdistributio; "RawDistributionFloat"
+  INS[1136] ea=0x101184080 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1137] ea=0x101184084 size=4 mnem=MOV text=MOV             W2, #0x14
+  INS[1138] ea=0x101184088 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101184088 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1139] ea=0x10118408C size=4 mnem=STR text=STR             W0, [X20,#0x650]
+  INS[1140] ea=0x101184090 size=8 mnem=ADRL text=ADRL            X1, aRawdistributio_0; "RawDistributionVector"
+  INS[1141] ea=0x101184098 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1142] ea=0x10118409C size=4 mnem=MOV text=MOV             W2, #0x15
+  INS[1143] ea=0x1011840A0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011840A0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1144] ea=0x1011840A4 size=4 mnem=STR text=STR             W0, [X20,#0x654]
+  INS[1145] ea=0x1011840A8 size=8 mnem=ADRL text=ADRL            X1, aInterpcurveflo; "InterpCurveFloat"
+  INS[1146] ea=0x1011840B0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1147] ea=0x1011840B4 size=4 mnem=MOV text=MOV             W2, #0x10
+  INS[1148] ea=0x1011840B8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011840B8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1149] ea=0x1011840BC size=4 mnem=STR text=STR             W0, [X20,#0x658]
+  INS[1150] ea=0x1011840C0 size=8 mnem=ADRL text=ADRL            X1, aInterpcurvevec; "InterpCurveVector2D"
+  INS[1151] ea=0x1011840C8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1152] ea=0x1011840CC size=4 mnem=MOV text=MOV             W2, #0x13
+  INS[1153] ea=0x1011840D0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011840D0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1154] ea=0x1011840D4 size=4 mnem=STR text=STR             W0, [X20,#0x65C]
+  INS[1155] ea=0x1011840D8 size=8 mnem=ADRL text=ADRL            X1, aInterpcurvevec_0; "InterpCurveVector"
+  INS[1156] ea=0x1011840E0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1157] ea=0x1011840E4 size=4 mnem=MOV text=MOV             W2, #0x11
+  INS[1158] ea=0x1011840E8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011840E8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1159] ea=0x1011840EC size=4 mnem=STR text=STR             W0, [X20,#0x660]
+  INS[1160] ea=0x1011840F0 size=8 mnem=ADRL text=ADRL            X1, aInterpcurvetwo; "InterpCurveTwoVectors"
+  INS[1161] ea=0x1011840F8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1162] ea=0x1011840FC size=4 mnem=MOV text=MOV             W2, #0x15
+  INS[1163] ea=0x101184100 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101184100 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1164] ea=0x101184104 size=4 mnem=STR text=STR             W0, [X20,#0x664]
+  INS[1165] ea=0x101184108 size=8 mnem=ADRL text=ADRL            X1, aInterpcurvequa; "InterpCurveQuat"
+  INS[1166] ea=0x101184110 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1167] ea=0x101184114 size=4 mnem=MOV text=MOV             W2, #0xF
+  INS[1168] ea=0x101184118 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101184118 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1169] ea=0x10118411C size=4 mnem=STR text=STR             W0, [X20,#0x668]
+  INS[1170] ea=0x101184120 size=8 mnem=ADRL text=ADRL            X1, aFramerate; "FrameRate"
+  INS[1171] ea=0x101184128 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1172] ea=0x10118412C size=4 mnem=MOV text=MOV             W2, #9
+  INS[1173] ea=0x101184130 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101184130 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1174] ea=0x101184134 size=4 mnem=STR text=STR             W0, [X20,#0x66C]
+  INS[1175] ea=0x101184138 size=8 mnem=ADRL text=ADRL            X1, aAi_0; "AI"
+  INS[1176] ea=0x101184140 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1177] ea=0x101184144 size=4 mnem=MOV text=MOV             W2, #2
+  INS[1178] ea=0x101184148 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101184148 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1179] ea=0x10118414C size=4 mnem=STR text=STR             W0, [X20,#0x708]
+  INS[1180] ea=0x101184150 size=8 mnem=ADRL text=ADRL            X1, aNavmesh; "NavMesh"
+  INS[1181] ea=0x101184158 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1182] ea=0x10118415C size=4 mnem=MOV text=MOV             W2, #7
+  INS[1183] ea=0x101184160 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101184160 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1184] ea=0x101184164 size=4 mnem=STR text=STR             W0, [X20,#0x70C]
+  INS[1185] ea=0x101184168 size=8 mnem=ADRL text=ADRL            X1, aPerformancecap; "PerformanceCapture"
+  INS[1186] ea=0x101184170 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1187] ea=0x101184174 size=4 mnem=MOV text=MOV             W2, #0x12
+  INS[1188] ea=0x101184178 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101184178 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1189] ea=0x10118417C size=4 mnem=STR text=STR             W0, [X20,#0x7D0]
+  INS[1190] ea=0x101184180 size=8 mnem=ADRL text=ADRL            X1, aEditorlayout; "EditorLayout"
+  INS[1191] ea=0x101184188 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1192] ea=0x10118418C size=4 mnem=MOV text=MOV             W2, #0xC
+  INS[1193] ea=0x101184190 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101184190 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1194] ea=0x101184194 size=4 mnem=STR text=STR             W0, [X20,#0x960]
+  INS[1195] ea=0x101184198 size=8 mnem=ADRL text=ADRL            X1, aEditorkeybindi; "EditorKeyBindings"
+  INS[1196] ea=0x1011841A0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1197] ea=0x1011841A4 size=4 mnem=MOV text=MOV             W2, #0x11
+  INS[1198] ea=0x1011841A8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011841A8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1199] ea=0x1011841AC size=4 mnem=STR text=STR             W0, [X20,#0x964]
+  INS[1200] ea=0x1011841B0 size=8 mnem=ADRL text=ADRL            X1, aGameusersettin; "GameUserSettings"
+  INS[1201] ea=0x1011841B8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1202] ea=0x1011841BC size=4 mnem=MOV text=MOV             W2, #0x10
+  INS[1203] ea=0x1011841C0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011841C0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1204] ea=0x1011841C4 size=4 mnem=STR text=STR             W0, [X20,#0x968]
+  INS[1205] ea=0x1011841C8 size=8 mnem=ADRL text=ADRL            X1, aFilename_6; "Filename"
+  INS[1206] ea=0x1011841D0 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1207] ea=0x1011841D4 size=4 mnem=MOV text=MOV             W2, #8
+  INS[1208] ea=0x1011841D8 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011841D8 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1209] ea=0x1011841DC size=4 mnem=STR text=STR             W0, [X20,#0xAF0]
+  INS[1210] ea=0x1011841E0 size=8 mnem=ADRL text=ADRL            X1, aLerp; "Lerp"
+  INS[1211] ea=0x1011841E8 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1212] ea=0x1011841EC size=4 mnem=MOV text=MOV             W2, #4
+  INS[1213] ea=0x1011841F0 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x1011841F0 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1214] ea=0x1011841F4 size=4 mnem=STR text=STR             W0, [X20,#0xAF4]
+  INS[1215] ea=0x1011841F8 size=8 mnem=ADRL text=ADRL            X1, aRoot_1; "Root"
+  INS[1216] ea=0x101184200 size=4 mnem=MOV text=MOV             X0, X19
+  INS[1217] ea=0x101184204 size=4 mnem=MOV text=MOV             W2, #4
+  INS[1218] ea=0x101184208 size=4 mnem=BL text=BL              HYP_NameRegistry_FindOrAdd
+  CALL site=0x101184208 mnem=BL target=0x10118438C name=HYP_NameRegistry_FindOrAdd function=0x10118438C-0x1011845BC
+  INS[1219] ea=0x10118420C size=4 mnem=STR text=STR             W0, [X20,#0xAF8]
+  INS[1220] ea=0x101184210 size=4 mnem=STR text=STR             WZR, [X20,#0xAFC]
+  INS[1221] ea=0x101184214 size=4 mnem=STR text=STR             WZR, [SP,#0x60+var_54]
+  INS[1222] ea=0x101184218 size=4 mnem=ADD text=ADD             X25, SP, #0x60+var_54
+  INS[1223] ea=0x10118421C size=4 mnem=STP text=STP             X20, X25, [SP,#0x60+var_50]
+  INS[1224] ea=0x101184220 size=4 mnem=ADD text=ADD             X0, X19, X21
+  INS[1225] ea=0x101184224 size=4 mnem=ADD text=ADD             X1, SP, #0x60+var_50
+  INS[1226] ea=0x101184228 size=4 mnem=MOV text=MOV             X2, #0
+  INS[1227] ea=0x10118422C size=4 mnem=BL text=BL              sub_10118CBE4
+  CALL site=0x10118422C mnem=BL target=0x10118CBE4 name=sub_10118CBE4 function=0x10118CBE4-0x10118CD68
+  INS[1228] ea=0x101184230 size=4 mnem=LDR text=LDR             W8, [X20,#0xAFC]
+  INS[1229] ea=0x101184234 size=4 mnem=LDR text=LDR             W9, [X20]
+  INS[1230] ea=0x101184238 size=4 mnem=CMP text=CMP             W9, W8
+  INS[1231] ea=0x10118423C size=4 mnem=CSEL text=CSEL            W8, W9, W8, HI
+  INS[1232] ea=0x101184240 size=4 mnem=STR text=STR             W8, [X20,#0xAFC]
+  INS[1233] ea=0x101184244 size=4 mnem=MOV text=MOV             X26, #0xFFFFFFFFFFFFFD42
+  INS[1234] ea=0x101184248 size=4 mnem=B text=B               loc_101184258
+  INS[1235] ea=0x10118424C size=4 mnem=ADD text=ADD             X24, X24, #4
+  INS[1236] ea=0x101184250 size=4 mnem=ADDS text=ADDS            X26, X26, #1
+  INS[1237] ea=0x101184254 size=4 mnem=B.CS text=B.CS            loc_101184294
+  INS[1238] ea=0x101184258 size=4 mnem=LDR text=LDR             W8, [X24]
+  INS[1239] ea=0x10118425C size=4 mnem=CBZ text=CBZ             W8, loc_10118424C
+  INS[1240] ea=0x101184260 size=4 mnem=ADD text=ADD             W8, W26, #0x2BF
+  INS[1241] ea=0x101184264 size=4 mnem=STR text=STR             W8, [SP,#0x60+var_54]
+  INS[1242] ea=0x101184268 size=4 mnem=STP text=STP             X24, X25, [SP,#0x60+var_50]
+  INS[1243] ea=0x10118426C size=4 mnem=ADD text=ADD             X0, X19, X21
+  INS[1244] ea=0x101184270 size=4 mnem=ADD text=ADD             X1, SP, #0x60+var_50
+  INS[1245] ea=0x101184274 size=4 mnem=MOV text=MOV             X2, #0
+  INS[1246] ea=0x101184278 size=4 mnem=BL text=BL              sub_10118CBE4
+  CALL site=0x101184278 mnem=BL target=0x10118CBE4 name=sub_10118CBE4 function=0x10118CBE4-0x10118CD68
+  INS[1247] ea=0x10118427C size=4 mnem=LDR text=LDR             W8, [X20,#0xAFC]
+  INS[1248] ea=0x101184280 size=4 mnem=LDR text=LDR             W9, [X24]
+  INS[1249] ea=0x101184284 size=4 mnem=CMP text=CMP             W9, W8
+  INS[1250] ea=0x101184288 size=4 mnem=CSEL text=CSEL            W8, W9, W8, HI
+  INS[1251] ea=0x10118428C size=4 mnem=STR text=STR             W8, [X20,#0xAFC]
+  INS[1252] ea=0x101184290 size=4 mnem=B text=B               loc_10118424C
+  INS[1253] ea=0x101184294 size=4 mnem=MOV text=MOV             W8, #0
+  INS[1254] ea=0x101184298 size=4 mnem=MOV text=MOV             W11, #0
+  INS[1255] ea=0x10118429C size=4 mnem=ADD text=ADD             X9, X19, #0x10,LSL#12
+  INS[1256] ea=0x1011842A0 size=4 mnem=ADD text=ADD             X9, X9, #0x1E0
+  INS[1257] ea=0x1011842A4 size=4 mnem=MOV text=MOV             W10, #0x100
+  INS[1258] ea=0x1011842A8 size=4 mnem=LDR text=LDR             W12, [X9]
+  INS[1259] ea=0x1011842AC size=4 mnem=LDR text=LDR             W13, [X9,#0x100]
+  INS[1260] ea=0x1011842B0 size=4 mnem=ADD text=ADD             W8, W12, W8
+  INS[1261] ea=0x1011842B4 size=4 mnem=ADD text=ADD             W11, W13, W11
+  INS[1262] ea=0x1011842B8 size=4 mnem=LDR text=LDR             W12, [X9,#8]
+  INS[1263] ea=0x1011842BC size=4 mnem=LDR text=LDR             W13, [X9,#0x108]
+  INS[1264] ea=0x1011842C0 size=4 mnem=ADD text=ADD             W8, W8, W12
+  INS[1265] ea=0x1011842C4 size=4 mnem=ADD text=ADD             W11, W11, W13
+  INS[1266] ea=0x1011842C8 size=4 mnem=ADD text=ADD             X9, X9, #0x200
+  INS[1267] ea=0x1011842CC size=4 mnem=SUBS text=SUBS            X10, X10, #2
+  INS[1268] ea=0x1011842D0 size=4 mnem=B.NE text=B.NE            loc_1011842A8
+  INS[1269] ea=0x1011842D4 size=4 mnem=MOV text=MOV             W9, #0
+  INS[1270] ea=0x1011842D8 size=4 mnem=ADD text=ADD             W8, W11, W8
+  INS[1271] ea=0x1011842DC size=4 mnem=ADD text=ADD             X11, X23, #0x118
+  INS[1272] ea=0x1011842E0 size=4 mnem=MOV text=MOV             W12, #0x100
+  INS[1273] ea=0x1011842E4 size=4 mnem=LDUR text=LDUR            W13, [X11,#-0x100]
+  INS[1274] ea=0x1011842E8 size=4 mnem=LDR text=LDR             W14, [X11]
+  INS[1275] ea=0x1011842EC size=4 mnem=ADD text=ADD             W9, W13, W9
+  INS[1276] ea=0x1011842F0 size=4 mnem=ADD text=ADD             W10, W14, W10
+  INS[1277] ea=0x1011842F4 size=4 mnem=ADD text=ADD             X11, X11, #0x200
+  INS[1278] ea=0x1011842F8 size=4 mnem=SUBS text=SUBS            X12, X12, #2
+  INS[1279] ea=0x1011842FC size=4 mnem=B.NE text=B.NE            loc_1011842E4
+  INS[1280] ea=0x101184300 size=4 mnem=ADD text=ADD             W9, W10, W9
+  INS[1281] ea=0x101184304 size=4 mnem=SUB text=SUB             W8, W8, W9
+  INS[1282] ea=0x101184308 size=4 mnem=LDR text=LDR             W9, [X22,#8]
+  INS[1283] ea=0x10118430C size=4 mnem=LDR text=LDR             W10, [X22,#0x64]
+  INS[1284] ea=0x101184310 size=4 mnem=SUB text=SUB             W9, W9, W10
+  INS[1285] ea=0x101184314 size=4 mnem=CMP text=CMP             W8, W9
+  INS[1286] ea=0x101184318 size=4 mnem=B.EQ text=B.EQ            loc_10118436C
+  INS[1287] ea=0x10118431C size=8 mnem=ADRL text=ADRL            X0, aDuplicateHardc; "Duplicate hardcoded name"
+  INS[1288] ea=0x101184324 size=8 mnem=ADRL text=ADRL            X1, aUnrealed; "UnrealEd"
+  INS[1289] ea=0x10118432C size=8 mnem=ADRL text=ADRL            X2, aD_46; "D"
+  INS[1290] ea=0x101184334 size=4 mnem=ADD text=ADD             X8, SP, #0x60+var_50
+  INS[1291] ea=0x101184338 size=4 mnem=BL text=BL              sub_10101DB24
+  CALL site=0x101184338 mnem=BL target=0x10101DB24 name=sub_10101DB24 function=0x10101DB24-0x10101DC10
+  INS[1292] ea=0x10118433C size=4 mnem=ADD text=ADD             X1, SP, #0x60+var_50
+  INS[1293] ea=0x101184340 size=4 mnem=MOV text=MOV             W0, #0
+  INS[1294] ea=0x101184344 size=4 mnem=BL text=BL              sub_101116044
+  CALL site=0x101184344 mnem=BL target=0x101116044 name=sub_101116044 function=0x101116044-0x101116128
+  INS[1295] ea=0x101184348 size=4 mnem=LDR text=LDR             X0, [SP,#0x60+var_50]
+  INS[1296] ea=0x10118434C size=4 mnem=CBZ text=CBZ             X0, loc_10118435C
+  INS[1297] ea=0x101184350 size=4 mnem=LDR text=LDR             X8, [X0]
+  INS[1298] ea=0x101184354 size=4 mnem=LDR text=LDR             X8, [X8,#0x18]
+  INS[1299] ea=0x101184358 size=4 mnem=BLR text=BLR             X8
+  CALL site=0x101184358 mnem=BLR target=UNKNOWN name=INDIRECT_OR_UNRESOLVED
+  INS[1300] ea=0x10118435C size=8 mnem=ADRL text=ADRL            X1, aF_1542; "F"
+  INS[1301] ea=0x101184364 size=4 mnem=MOV text=MOV             W0, #0
+  INS[1302] ea=0x101184368 size=4 mnem=BL text=BL              sub_10107485C
+  CALL site=0x101184368 mnem=BL target=0x10107485C name=sub_10107485C function=0x10107485C-0x101074884
+  INS[1303] ea=0x10118436C size=4 mnem=MOV text=MOV             X0, X19
+  INS[1304] ea=0x101184370 size=4 mnem=LDP text=LDP             X29, X30, [SP,#0x60+var_s0]
+  INS[1305] ea=0x101184374 size=4 mnem=LDP text=LDP             X20, X19, [SP,#0x60+var_10]
+  INS[1306] ea=0x101184378 size=4 mnem=LDP text=LDP             X22, X21, [SP,#0x60+var_20]
+  INS[1307] ea=0x10118437C size=4 mnem=LDP text=LDP             X24, X23, [SP,#0x60+var_30]
+  INS[1308] ea=0x101184380 size=4 mnem=LDP text=LDP             X26, X25, [SP,#0x60+var_40]
+  INS[1309] ea=0x101184384 size=4 mnem=ADD text=ADD             SP, SP, #0x70 ; 'p'
+  INS[1310] ea=0x101184388 size=4 mnem=RET text=RET
+FUNCTION_DECODE_STATUS=COMPLETE decoded=1311 errors=0 truncated=NO
+FUNCTION_DECOMPILER_STATUS=OK chars=20785
+  C: __int64 __fastcall HYP_NameRegistry_Init(__int64 a1)
+  C: {
+  C:   __int64 v2; // x22
+  C:   unsigned int *v3; // x20
+  C:   __int64 v4; // x23
+  C:   __int64 v5; // x24
+  C:   __int64 v6; // x21
+  C:   __int64 i; // x25
+  C:   __int64 j; // x21
+  C:   void *v9; // x0
+  C:   unsigned int *v10; // x24
+  C:   unsigned int v11; // w8
+  C:   __int64 v12; // x26
+  C:   unsigned int v14; // w8
+  C:   int v15; // w8
+  C:   int v16; // w11
+  C:   _DWORD *v17; // x9
+  C:   __int64 k; // x10
+  C:   int v19; // w9
+  C:   int v20; // w8
+  C:   _DWORD *v21; // x11
+  C:   __int64 m; // x12
+  C:   int v24; // [xsp+Ch] [xbp-54h] BYREF
+  C:   unsigned int *v25; // [xsp+10h] [xbp-50h] BYREF
+  C:   int *v26; // [xsp+18h] [xbp-48h]
+  C: 
+  C:   v2 = a1 + 142336;
+  C:   v3 = (unsigned int *)(a1 + 131328);
+  C:   v4 = a1 + 65996;
+  C:   v5 = a1 + 65996;
+  C:   j__pthread_rwlock_init((pthread_rwlock_t *)a1, a2: nullptr);
+  C:   j__bzero(a1: (void *)(a1 + 200), a2: 0x10008u);
+  C:   *(_QWORD *)(a1 + 208) = sub_100FF3B5C(a1: 0x20000, a2: 2);
+  C:   v6 = a1 + 65792;
+  C:   for ( i = 0x10000; i != 0; i -= 256 )
+  C:   {
+  C:     j__pthread_rwlock_init(a1: (pthread_rwlock_t *)v6, a2: nullptr);
+  C:     *(_OWORD *)(v6 + 200) = 0u;
+  C:     *(_OWORD *)(v6 + 216) = 0u;
+  C:     *(_DWORD *)(v6 + 232) = 0;
+  C:     v6 += 256;
+  C:   }
+  C:   j__bzero(a1: v3, a2: 0xAFCu);
+  C:   *(_QWORD *)v2 = 0;
+  C:   *(_QWORD *)(v2 + 8) = 0x20000000000LL;
+  C:   *(_QWORD *)(v2 + 80) = 0;
+  C:   *(_OWORD *)(v2 + 88) = xmmword_10A629B20;
+  C:   *(_QWORD *)(v2 + 1128) = 0;
+  C:   *(_DWORD *)(v2 + 1136) = 0;
+  C:   for ( j = 0x10000; j != 0; j -= 256 )
+  C:   {
+  C:     *(_QWORD *)(v5 + 12) = a1;
+  C:     v9 = (void *)sub_100FEB818(a1: 1024, a2: 4);
+  C:     *(_QWORD *)(v5 + 4) = v9;
+  C:     j__bzero(a1: v9, a2: 0x400u);
+  C:     *(_DWORD *)v5 = 255;
+  C:     v5 += 256;
+  C:   }
+  C:   *v3 = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"None", a3: 4);
+  C:   v3[1] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"ByteProperty", a3: 12);
+  C:   v10 = v3 + 1;
+  C:   v3[2] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"IntProperty", a3: 11);
+  C:   v3[3] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"BoolProperty", a3: 12);
+  C:   v3[4] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"FloatProperty", a3: 13);
+  C:   v3[5] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"ObjectProperty", a3: 14);
+  C:   v3[6] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"NameProperty", a3: 12);
+  C:   v3[7] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"DelegateProperty", a3: 16);
+  C:   v3[8] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"DoubleProperty", a3: 14);
+  C:   v3[9] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"ArrayProperty", a3: 13);
+  C:   v3[10] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"StructProperty", a3: 14);
+  C:   v3[11] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"VectorProperty", a3: 14);
+  C:   v3[12] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"RotatorProperty", a3: 15);
+  C:   v3[13] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"StrProperty", a3: 11);
+  C:   v3[14] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"TextProperty", a3: 12);
+  C:   v3[15] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"InterfaceProperty", a3: 17);
+  C:   v3[16] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"MulticastDelegateProperty", a3: 25);
+  C:   v3[18] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"LazyObjectProperty", a3: 18);
+  C:   v3[19] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"SoftObjectProperty", a3: 18);
+  C:   v3[20] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Int64Property", a3: 13);
+  C:   v3[21] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Int32Property", a3: 13);
+  C:   v3[22] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Int16Property", a3: 13);
+  C:   v3[23] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Int8Property", a3: 12);
+  C:   v3[24] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"UInt64Property", a3: 14);
+  C:   v3[25] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"UInt32Property", a3: 14);
+  C:   v3[26] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"UInt16Property", a3: 14);
+  C:   v3[28] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"MapProperty", a3: 11);
+  C:   v3[29] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"SetProperty", a3: 11);
+  C:   v3[30] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Core", a3: 4);
+  C:   v3[31] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Engine", a3: 6);
+  C:   v3[32] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Editor", a3: 6);
+  C:   v3[33] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"CoreUObject", a3: 11);
+  C:   v3[34] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"EnumProperty", a3: 12);
+  C:   v3[35] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"OptionalProperty", a3: 16);
+  C:   v3[36] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Utf8StrProperty", a3: 15);
+  C:   v3[37] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"AnsiStrProperty", a3: 15);
+  C:   v3[50] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Cylinder", a3: 8);
+  C:   v3[51] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"BoxSphereBounds", a3: 15);
+  C:   v3[52] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Sphere", a3: 6);
+  C:   v3[53] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Box", a3: 3);
+  C:   v3[54] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Vector2D", a3: 8);
+  C:   v3[55] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"IntRect", a3: 7);
+  C:   v3[56] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"IntPoint", a3: 8);
+  C:   v3[57] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Vector4", a3: 7);
+  C:   v3[58] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Name", a3: 4);
+  C:   v3[59] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Vector", a3: 6);
+  C:   v3[60] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Rotator", a3: 7);
+  C:   v3[61] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"SHVector", a3: 8);
+  C:   v3[62] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Color", a3: 5);
+  C:   v3[63] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Plane", a3: 5);
+  C:   v3[64] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Matrix", a3: 6);
+  C:   v3[65] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"LinearColor", a3: 11);
+  C:   v3[66] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"AdvanceFrame", a3: 12);
+  C:   v3[67] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Pointer", a3: 7);
+  C:   v3[68] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Double", a3: 6);
+  C:   v3[69] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Quat", a3: 4);
+  C:   v3[70] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Self", a3: 4);
+  C:   v3[71] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Transform", a3: 9);
+  C:   v3[72] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Vector3f", a3: 8);
+  C:   v3[73] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Vector3d", a3: 8);
+  C:   v3[74] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Plane4f", a3: 7);
+  C:   v3[75] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Plane4d", a3: 7);
+  C:   v3[76] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Matrix44f", a3: 9);
+  C:   v3[77] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Matrix44d", a3: 9);
+  C:   v3[78] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Quat4f", a3: 6);
+  C:   v3[79] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Quat4d", a3: 6);
+  C:   v3[80] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Transform3f", a3: 11);
+  C:   v3[81] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Transform3d", a3: 11);
+  C:   v3[82] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Box3f", a3: 5);
+  C:   v3[83] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Box3d", a3: 5);
+  C:   v3[84] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"BoxSphereBounds3f", a3: 17);
+  C:   v3[85] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"BoxSphereBounds3d", a3: 17);
+  C:   v3[86] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Vector4f", a3: 8);
+  C:   v3[87] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Vector4d", a3: 8);
+  C:   v3[88] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Rotator3f", a3: 9);
+  C:   v3[89] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Rotator3d", a3: 9);
+  C:   v3[90] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Vector2f", a3: 8);
+  C:   v3[91] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Vector2d", a3: 8);
+  C:   v3[92] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Box2D", a3: 5);
+  C:   v3[93] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Box2f", a3: 5);
+  C:   v3[94] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Box2d", a3: 5);
+  C:   v3[95] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"IntVector", a3: 9);
+  C:   v3[96] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"IntVector4", a3: 10);
+  C:   v3[97] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"UintVector", a3: 10);
+  C:   v3[98] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"UintVector4", a3: 11);
+  C:   v3[100] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Object", a3: 6);
+  C:   v3[101] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Camera", a3: 6);
+  C:   v3[102] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Actor", a3: 5);
+  C:   v3[103] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"ObjectRedirector", a3: 16);
+  C:   v3[104] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"ObjectArchetype", a3: 15);
+  C:   v3[105] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Class", a3: 5);
+  C:   v3[106] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"ScriptStruct", a3: 12);
+  C:   v3[107] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Function", a3: 8);
+  C:   v3[108] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Pawn", a3: 4);
+  C:   v3[150] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Int32Vector", a3: 11);
+  C:   v3[151] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Int64Vector", a3: 11);
+  C:   v3[152] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Uint32Vector", a3: 12);
+  C:   v3[153] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Uint64Vector", a3: 12);
+  C:   v3[154] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Int32Vector4", a3: 12);
+  C:   v3[155] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Int64Vector4", a3: 12);
+  C:   v3[156] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Uint32Vector4", a3: 13);
+  C:   v3[157] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Uint64Vector4", a3: 13);
+  C:   v3[158] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"IntVector2", a3: 10);
+  C:   v3[159] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Int32Vector2", a3: 12);
+  C:   v3[160] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Int64Vector2", a3: 12);
+  C:   v3[161] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"UintVector2", a3: 11);
+  C:   v3[162] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Uint32Vector2", a3: 13);
+  C:   v3[163] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Uint64Vector2", a3: 13);
+  C:   v3[164] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"UintPoint", a3: 9);
+  C:   v3[165] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Int32Point", a3: 10);
+  C:   v3[166] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Int64Point", a3: 10);
+  C:   v3[167] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Uint32Point", a3: 11);
+  C:   v3[168] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Uint64Point", a3: 11);
+  C:   v3[169] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Ray", a3: 3);
+  C:   v3[170] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Ray3f", a3: 5);
+  C:   v3[171] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Ray3d", a3: 5);
+  C:   v3[172] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Sphere3f", a3: 8);
+  C:   v3[173] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Sphere3d", a3: 8);
+  C:   v3[200] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"State", a3: 5);
+  C:   v3[201] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"TRUE", a3: 4);
+  C:   v3[202] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"FALSE", a3: 5);
+  C:   v3[203] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Enum", a3: 4);
+  C:   v3[204] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Default", a3: 7);
+  C:   v3[205] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Skip", a3: 4);
+  C:   v3[206] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Input", a3: 5);
+  C:   v3[207] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Package", a3: 7);
+  C:   v3[208] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Groups", a3: 6);
+  C:   v3[209] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Interface", a3: 9);
+  C:   v3[210] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Components", a3: 10);
+  C:   v3[211] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Global", a3: 6);
+  C:   v3[212] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Super", a3: 5);
+  C:   v3[213] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Outer", a3: 5);
+  C:   v3[214] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Map", a3: 3);
+  C:   v3[215] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Role", a3: 4);
+  C:   v3[216] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"RemoteRole", a3: 10);
+  C:   v3[217] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"PersistentLevel", a3: 15);
+  C:   v3[218] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"TheWorld", a3: 8);
+  C:   v3[219] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"PackageMetaData", a3: 15);
+  C:   v3[220] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"InitialState", a3: 12);
+  C:   v3[221] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Game", a3: 4);
+  C:   v3[222] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"SelectionColor", a3: 14);
+  C:   v3[223] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"UI", a3: 2);
+  C:   v3[224] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"ExecuteUbergraph", a3: 16);
+  C:   v3[225] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"DeviceID", a3: 8);
+  C:   v3[226] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"RootStat", a3: 8);
+  C:   v3[227] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"MoveActor", a3: 9);
+  C:   v3[230] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"All", a3: 3);
+  C:   v3[231] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"MeshEmitterVertexColor", a3: 22);
+  C:   v3[232] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"TextureOffsetParameter", a3: 22);
+  C:   v3[233] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"TextureScaleParameter", a3: 21);
+  C:   v3[234] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"ImpactVel", a3: 9);
+  C:   v3[235] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"SlideVel", a3: 8);
+  C:   v3[236] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"TextureOffset1Parameter", a3: 23);
+  C:   v3[237] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"MeshEmitterDynamicParameter", a3: 27);
+  C:   v3[238] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"ExpressionInput", a3: 15);
+  C:   v3[239] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Untitled", a3: 8);
+  C:   v3[240] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Timer", a3: 5);
+  C:   v3[241] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Team", a3: 4);
+  C:   v3[242] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Low", a3: 3);
+  C:   v3[243] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"High", a3: 4);
+  C:   v3[244] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"NetworkGUID", a3: 11);
+  C:   v3[245] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"GameThread", a3: 10);
+  C:   v3[246] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"RenderThread", a3: 12);
+  C:   v3[247] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"OtherChildren", a3: 13);
+  C:   v3[248] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Location", a3: 8);
+  C:   v3[249] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Rotation", a3: 8);
+  C:   v3[250] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"BSP", a3: 3);
+  C:   v3[251] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"EditorSettings", a3: 14);
+  C:   v3[252] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"AudioThread", a3: 11);
+  C:   v3[253] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"ID", a3: 2);
+  C:   v3[254] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"UserDefinedEnum", a3: 15);
+  C:   v3[255] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Control", a3: 7);
+  C:   v3[256] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Voice", a3: 5);
+  C:   v3[257] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Zlib", a3: 4);
+  C:   v3[258] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Gzip", a3: 4);
+  C:   v3[259] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"LZ4", a3: 3);
+  C:   v3[260] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Mobile", a3: 6);
+  C:   v3[261] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Oodle", a3: 5);
+  C:   v3[280] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"DGram", a3: 5);
+  C:   v3[281] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Stream", a3: 6);
+  C:   v3[282] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"GameNetDriver", a3: 13);
+  C:   v3[283] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"PendingNetDriver", a3: 16);
+  C:   v3[284] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"BeaconNetDriver", a3: 15);
+  C:   v3[285] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"FlushNetDormancy", a3: 16);
+  C:   v3[286] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"DemoNetDriver", a3: 13);
+  C:   v3[287] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"GameSession", a3: 11);
+  C:   v3[288] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"PartySession", a3: 12);
+  C:   v3[289] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"GamePort", a3: 8);
+  C:   v3[290] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"BeaconPort", a3: 10);
+  C:   v3[291] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"MeshPort", a3: 8);
+  C:   v3[292] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"MeshNetDriver", a3: 13);
+  C:   v3[293] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"LiveStreamVoice", a3: 15);
+  C:   v3[294] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"LiveStreamAnimation", a3: 19);
+  C:   v3[295] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"DataStream", a3: 10);
+  C:   v3[300] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Linear", a3: 6);
+  C:   v3[301] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Point", a3: 5);
+  C:   v3[302] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Aniso", a3: 5);
+  C:   v3[303] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"LightMapResolution", a3: 18);
+  C:   v3[311] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"UnGrouped", a3: 9);
+  C:   v3[312] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"VoiceChat", a3: 9);
+  C:   v3[320] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Playing", a3: 7);
+  C:   v3[322] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Spectating", a3: 10);
+  C:   v3[325] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Inactive", a3: 8);
+  C:   v3[350] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"PerfWarning", a3: 11);
+  C:   v3[351] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Info", a3: 4);
+  C:   v3[352] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Init", a3: 4);
+  C:   v3[353] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Exit", a3: 4);
+  C:   v3[354] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Cmd", a3: 3);
+  C:   v3[355] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Warning", a3: 7);
+  C:   v3[356] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Error", a3: 5);
+  C:   v3[400] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"FontCharacter", a3: 13);
+  C:   v3[401] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"InitChild2StartBone", a3: 19);
+  C:   v3[402] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"SoundCueLocalized", a3: 17);
+  C:   v3[403] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"SoundCue", a3: 8);
+  C:   v3[404] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"RawDistributionFloat", a3: 20);
+  C:   v3[405] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"RawDistributionVector", a3: 21);
+  C:   v3[406] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"InterpCurveFloat", a3: 16);
+  C:   v3[407] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"InterpCurveVector2D", a3: 19);
+  C:   v3[408] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"InterpCurveVector", a3: 17);
+  C:   v3[409] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"InterpCurveTwoVectors", a3: 21);
+  C:   v3[410] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"InterpCurveQuat", a3: 15);
+  C:   v3[411] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"FrameRate", a3: 9);
+  C:   v3[450] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"AI", a3: 2);
+  C:   v3[451] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"NavMesh", a3: 7);
+  C:   v3[500] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"PerformanceCapture", a3: 18);
+  C:   v3[600] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"EditorLayout", a3: 12);
+  C:   v3[601] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"EditorKeyBindings", a3: 17);
+  C:   v3[602] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"GameUserSettings", a3: 16);
+  C:   v3[700] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Filename", a3: 8);
+  C:   v3[701] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Lerp", a3: 4);
+  C:   v3[702] = HYP_NameRegistry_FindOrAdd(a1, a2: (__int64)"Root", a3: 4);
+  C:   v3[703] = 0;
+  C:   v24 = 0;
+  C:   v25 = v3;
+  C:   v26 = &v24;
+  C:   sub_10118CBE4(a1: a1 + 134144, a2: &v25, a3: 0);
+  C:   v11 = v3[703];
+  C:   if ( *v3 > v11 )
+  C:     v11 = *v3;
+  C:   v3[703] = v11;
+  C:   v12 = -702;
+  C:   do
+  C:   {
+  C:     if ( *v10 != 0 )
+  C:     {
+  C:       v24 = v12 + 703;
+  C:       v25 = v10;
+  C:       v26 = &v24;
+  C:       sub_10118CBE4(a1: a1 + 134144, a2: &v25, a3: 0);
+  C:       v14 = v3[703];
+  C:       if ( *v10 > v14 )
+  C:         v14 = *v10;
+  C:       v3[703] = v14;
+  C:     }
+  C:     ++v10;
+  C:   }
+  C:   while ( !__CFADD__(v12++, 1) );
+  C:   v15 = 0;
+  C:   v16 = 0;
+  C:   v17 = (_DWORD *)(a1 + 66016);
+  C:   for ( k = 256; k != 0; k -= 2 )
+  C:   {
+  C:     v15 += *v17 + v17[2];
+  C:     v16 += v17[64] + v17[66];
+  C:     v17 += 128;
+  C:   }
+  C:   v19 = 0;
+  C:   v20 = v16 + v15;
+  C:   v21 = (_DWORD *)(v4 + 280);
+  C:   for ( m = 256; m != 0; m -= 2 )
+  C:   {
+  C:     v19 += *(v21 - 64);
+  C:     LODWORD(k) = *v21 + k;
+  C:     v21 += 128;
+  C:   }
+  C:   if ( v20 - ((_DWORD)k + v19) != *(_DWORD *)(v2 + 8) - *(_DWORD *)(v2 + 100) )
+  C:   {
+  C:     sub_10101DB24(a1: &v25, a2: L"Duplicate hardcoded name", a3: L"UnrealEd", a4: "D");
+  C:     sub_101116044(a1: 0, a2: &v25);
+  C:     if ( v25 != nullptr )
+  C:       (*(void (__fastcall **)(unsigned int *))(*(_QWORD *)v25 + 24LL))(a1: v25);
+  C:     sub_10107485C(a1: 0, a2: "F");
+  C:   }
+  C:   return a1;
+  C: }
+
+FUNCTION label=HYP_NameRegistry_FindOrAdd start=0x10118438C end=0x1011845BC size=0x230 name='HYP_NameRegistry_FindOrAdd' EXPECTED_END=0x1011845BC BOUNDARY_MATCH=YES
+  INS[0000] ea=0x10118438C size=4 mnem=SUB text=SUB             SP, SP, #0x70
+  INS[0001] ea=0x101184390 size=4 mnem=STP text=STP             X28, X27, [SP,#0x60+var_50]
+  INS[0002] ea=0x101184394 size=4 mnem=STP text=STP             X26, X25, [SP,#0x60+var_40]
+  INS[0003] ea=0x101184398 size=4 mnem=STP text=STP             X24, X23, [SP,#0x60+var_30]
+  INS[0004] ea=0x10118439C size=4 mnem=STP text=STP             X22, X21, [SP,#0x60+var_20]
+  INS[0005] ea=0x1011843A0 size=4 mnem=STP text=STP             X20, X19, [SP,#0x60+var_10]
+  INS[0006] ea=0x1011843A4 size=4 mnem=STP text=STP             X29, X30, [SP,#0x60+var_s0]
+  INS[0007] ea=0x1011843A8 size=4 mnem=ADD text=ADD             X29, SP, #0x60
+  INS[0008] ea=0x1011843AC size=4 mnem=MOV text=MOV             X19, X2
+  INS[0009] ea=0x1011843B0 size=4 mnem=MOV text=MOV             X21, X1
+  INS[0010] ea=0x1011843B4 size=4 mnem=MOV text=MOV             X20, X0
+  INS[0011] ea=0x1011843B8 size=4 mnem=MOV text=MOV             X0, X1
+  INS[0012] ea=0x1011843BC size=4 mnem=MOV text=MOV             X1, X19
+  INS[0013] ea=0x1011843C0 size=4 mnem=TBNZ text=TBNZ            X2, #0x20, loc_1011843CC ; ' '
+  INS[0014] ea=0x1011843C4 size=4 mnem=BL text=BL              sub_1011822D8
+  CALL site=0x1011843C4 mnem=BL target=0x1011822D8 name=sub_1011822D8 function=0x1011822D8-0x101182984
+  INS[0015] ea=0x1011843C8 size=4 mnem=B text=B               loc_1011843D0
+  INS[0016] ea=0x1011843CC size=4 mnem=BL text=BL              sub_101182984
+  CALL site=0x1011843CC mnem=BL target=0x101182984 name=sub_101182984 function=0x101182984-0x101182B5C
+  INS[0017] ea=0x1011843D0 size=4 mnem=MOV text=MOV             X23, X0
+  INS[0018] ea=0x1011843D4 size=4 mnem=MOV text=MOV             X22, X1
+  INS[0019] ea=0x1011843D8 size=4 mnem=MOV text=MOV             W8, W23
+  INS[0020] ea=0x1011843DC size=4 mnem=ADD text=ADD             X8, X20, X8,LSL#8
+  INS[0021] ea=0x1011843E0 size=4 mnem=ADD text=ADD             X8, X8, #0x10,LSL#12
+  INS[0022] ea=0x1011843E4 size=4 mnem=ADD text=ADD             X20, X8, #0x100
+  INS[0023] ea=0x1011843E8 size=4 mnem=MOV text=MOV             X0, X20; pthread_rwlock_t *
+  INS[0024] ea=0x1011843EC size=4 mnem=BL text=BL              j__pthread_rwlock_wrlock
+  CALL site=0x1011843EC mnem=BL target=0x107C16018 name=j__pthread_rwlock_wrlock function=0x107C16018-0x107C1601C
+  INS[0025] ea=0x1011843F0 size=4 mnem=LSR text=LSR             X8, X23, #0x20 ; ' '
+  INS[0026] ea=0x1011843F4 size=4 mnem=LDR text=LDR             W27, [X20,#0xCC]
+  INS[0027] ea=0x1011843F8 size=4 mnem=AND text=AND             W25, W27, W8
+  INS[0028] ea=0x1011843FC size=4 mnem=LDR text=LDR             X26, [X20,#0xD0]
+  INS[0029] ea=0x101184400 size=4 mnem=LDR text=LDR             W8, [X26,W25,UXTW#2]
+  INS[0030] ea=0x101184404 size=4 mnem=CBZ text=CBZ             W8, loc_1011844E4
+  INS[0031] ea=0x101184408 size=4 mnem=LSR text=LSR             X9, X22, #0x20 ; ' '
+  INS[0032] ea=0x10118440C size=4 mnem=STR text=STR             X9, [SP,#0x60+var_60]
+  INS[0033] ea=0x101184410 size=4 mnem=MOV text=MOV             W28, W22
+  INS[0034] ea=0x101184414 size=4 mnem=UBFX text=UBFX            X24, X22, #0x20, #0x10 ; ' '
+  INS[0035] ea=0x101184418 size=4 mnem=UBFX text=UBFX            X23, X22, #0x26, #0xA ; '&'
+  INS[0036] ea=0x10118441C size=4 mnem=TBNZ text=TBNZ            X19, #0x20, loc_101184490 ; ' '
+  INS[0037] ea=0x101184420 size=4 mnem=B text=B               loc_101184434
+  INS[0038] ea=0x101184424 size=4 mnem=ADD text=ADD             W8, W25, #1
+  INS[0039] ea=0x101184428 size=4 mnem=AND text=AND             W25, W8, W27
+  INS[0040] ea=0x10118442C size=4 mnem=LDR text=LDR             W8, [X26,W25,UXTW#2]
+  INS[0041] ea=0x101184430 size=4 mnem=CBZ text=CBZ             W8, loc_1011844DC
+  INS[0042] ea=0x101184434 size=4 mnem=AND text=AND             X9, X8, #0xE0000000
+  INS[0043] ea=0x101184438 size=4 mnem=CMP text=CMP             X9, X28
+  INS[0044] ea=0x10118443C size=4 mnem=B.NE text=B.NE            loc_101184424
+  INS[0045] ea=0x101184440 size=4 mnem=LDR text=LDR             X9, [X20,#0xD8]
+  INS[0046] ea=0x101184444 size=4 mnem=UBFX text=UBFX            X10, X8, #0x10, #0xD
+  INS[0047] ea=0x101184448 size=4 mnem=ADD text=ADD             X9, X9, X10,LSL#3
+  INS[0048] ea=0x10118444C size=4 mnem=LDR text=LDR             X9, [X9,#0xD0]
+  INS[0049] ea=0x101184450 size=4 mnem=UBFIZ text=UBFIZ           X8, X8, #1, #0x10
+  INS[0050] ea=0x101184454 size=4 mnem=ADD text=ADD             X8, X9, X8
+  INS[0051] ea=0x101184458 size=4 mnem=LDRH text=LDRH            W9, [X8]
+  INS[0052] ea=0x10118445C size=4 mnem=CMP text=CMP             W9, W24
+  INS[0053] ea=0x101184460 size=4 mnem=B.NE text=B.NE            loc_101184424
+  INS[0054] ea=0x101184464 size=4 mnem=ADD text=ADD             X0, X8, #2
+  INS[0055] ea=0x101184468 size=4 mnem=MOV text=MOV             X1, X21
+  INS[0056] ea=0x10118446C size=4 mnem=MOV text=MOV             X2, X23
+  INS[0057] ea=0x101184470 size=4 mnem=BL text=BL              sub_100FB2270
+  CALL site=0x101184470 mnem=BL target=0x100FB2270 name=sub_100FB2270 function=0x100FB2270-0x100FB22D0
+  INS[0058] ea=0x101184474 size=4 mnem=CBZ text=CBZ             W0, loc_1011845A0
+  INS[0059] ea=0x101184478 size=4 mnem=LDR text=LDR             X26, [X20,#0xD0]
+  INS[0060] ea=0x10118447C size=4 mnem=B text=B               loc_101184424
+  INS[0061] ea=0x101184480 size=4 mnem=ADD text=ADD             W8, W25, #1
+  INS[0062] ea=0x101184484 size=4 mnem=AND text=AND             W25, W8, W27
+  INS[0063] ea=0x101184488 size=4 mnem=LDR text=LDR             W8, [X26,W25,UXTW#2]
+  INS[0064] ea=0x10118448C size=4 mnem=CBZ text=CBZ             W8, loc_1011844DC
+  INS[0065] ea=0x101184490 size=4 mnem=AND text=AND             X9, X8, #0xE0000000
+  INS[0066] ea=0x101184494 size=4 mnem=CMP text=CMP             X9, X28
+  INS[0067] ea=0x101184498 size=4 mnem=B.NE text=B.NE            loc_101184480
+  INS[0068] ea=0x10118449C size=4 mnem=LDR text=LDR             X9, [X20,#0xD8]
+  INS[0069] ea=0x1011844A0 size=4 mnem=UBFX text=UBFX            X10, X8, #0x10, #0xD
+  INS[0070] ea=0x1011844A4 size=4 mnem=ADD text=ADD             X9, X9, X10,LSL#3
+  INS[0071] ea=0x1011844A8 size=4 mnem=LDR text=LDR             X9, [X9,#0xD0]
+  INS[0072] ea=0x1011844AC size=4 mnem=UBFIZ text=UBFIZ           X8, X8, #1, #0x10
+  INS[0073] ea=0x1011844B0 size=4 mnem=ADD text=ADD             X8, X9, X8
+  INS[0074] ea=0x1011844B4 size=4 mnem=LDRH text=LDRH            W9, [X8]
+  INS[0075] ea=0x1011844B8 size=4 mnem=CMP text=CMP             W9, W24
+  INS[0076] ea=0x1011844BC size=4 mnem=B.NE text=B.NE            loc_101184480
+  INS[0077] ea=0x1011844C0 size=4 mnem=ADD text=ADD             X0, X8, #2
+  INS[0078] ea=0x1011844C4 size=4 mnem=MOV text=MOV             X1, X21
+  INS[0079] ea=0x1011844C8 size=4 mnem=MOV text=MOV             X2, X23
+  INS[0080] ea=0x1011844CC size=4 mnem=BL text=BL              sub_100FB22D0
+  CALL site=0x1011844CC mnem=BL target=0x100FB22D0 name=sub_100FB22D0 function=0x100FB22D0-0x100FB233C
+  INS[0081] ea=0x1011844D0 size=4 mnem=CBZ text=CBZ             W0, loc_1011845A0
+  INS[0082] ea=0x1011844D4 size=4 mnem=LDR text=LDR             X26, [X20,#0xD0]
+  INS[0083] ea=0x1011844D8 size=4 mnem=B text=B               loc_101184480
+  INS[0084] ea=0x1011844DC size=4 mnem=LDR text=LDR             X8, [SP,#0x60+var_60]
+  INS[0085] ea=0x1011844E0 size=4 mnem=B text=B               loc_1011844E8
+  INS[0086] ea=0x1011844E4 size=4 mnem=LSR text=LSR             X8, X22, #0x20 ; ' '
+  INS[0087] ea=0x1011844E8 size=4 mnem=ADD text=ADD             X23, X26, X25,LSL#2
+  INS[0088] ea=0x1011844EC size=4 mnem=LDR text=LDR             X0, [X20,#0xD8]
+  INS[0089] ea=0x1011844F0 size=4 mnem=STRB text=STRB            WZR, [SP,#0x60+var_54]
+  INS[0090] ea=0x1011844F4 size=4 mnem=ADD text=ADD             X3, SP, #0x60+var_58
+  INS[0091] ea=0x1011844F8 size=4 mnem=AND text=AND             X4, X8, #0xFFFF
+  INS[0092] ea=0x1011844FC size=4 mnem=MOV text=MOV             X1, X21
+  INS[0093] ea=0x101184500 size=4 mnem=MOV text=MOV             X2, X19
+  INS[0094] ea=0x101184504 size=4 mnem=BL text=BL              sub_10118D4AC
+  CALL site=0x101184504 mnem=BL target=0x10118D4AC name=sub_10118D4AC function=0x10118D4AC-0x10118D5C0
+  INS[0095] ea=0x101184508 size=4 mnem=LSR text=LSR             X8, X0, #0x20 ; ' '
+  INS[0096] ea=0x10118450C size=4 mnem=ORR text=ORR             W21, W8, W0,LSL#16
+  INS[0097] ea=0x101184510 size=4 mnem=LDRB text=LDRB            W8, [SP,#0x60+var_54]
+  INS[0098] ea=0x101184514 size=4 mnem=CMP text=CMP             W8, #1
+  INS[0099] ea=0x101184518 size=4 mnem=B.NE text=B.NE            loc_101184520
+  INS[0100] ea=0x10118451C size=4 mnem=STRB text=STRB            WZR, [SP,#0x60+var_54]
+  INS[0101] ea=0x101184520 size=4 mnem=ORR text=ORR             W8, W21, W22
+  INS[0102] ea=0x101184524 size=4 mnem=STR text=STR             W8, [X23]
+  INS[0103] ea=0x101184528 size=4 mnem=LDP text=LDP             W9, W8, [X20,#0xC8]
+  INS[0104] ea=0x10118452C size=4 mnem=ADD text=ADD             W9, W9, #1
+  INS[0105] ea=0x101184530 size=4 mnem=STR text=STR             W9, [X20,#0xC8]
+  INS[0106] ea=0x101184534 size=4 mnem=ADD text=ADD             W9, W9, W9,LSL#2
+  INS[0107] ea=0x101184538 size=4 mnem=LSL text=LSL             W9, W9, #1
+  INS[0108] ea=0x10118453C size=4 mnem=ADD text=ADD             W10, W8, W8,LSL#3
+  INS[0109] ea=0x101184540 size=4 mnem=ADD text=ADD             W10, W10, #9
+  INS[0110] ea=0x101184544 size=4 mnem=CMP text=CMP             W9, W10
+  INS[0111] ea=0x101184548 size=4 mnem=B.LS text=B.LS            loc_10118455C
+  INS[0112] ea=0x10118454C size=4 mnem=LSL text=LSL             W8, W8, #1
+  INS[0113] ea=0x101184550 size=4 mnem=ADD text=ADD             W1, W8, #2
+  INS[0114] ea=0x101184554 size=4 mnem=MOV text=MOV             X0, X20
+  INS[0115] ea=0x101184558 size=4 mnem=BL text=BL              sub_10118A944
+  CALL site=0x101184558 mnem=BL target=0x10118A944 name=sub_10118A944 function=0x10118A944-0x10118AAC8
+  INS[0116] ea=0x10118455C size=4 mnem=UBFX text=UBFX            X8, X19, #0x20, #8 ; ' '
+  INS[0117] ea=0x101184560 size=4 mnem=LDR text=LDR             D0, [X20,#0xE0]
+  INS[0118] ea=0x101184564 size=4 mnem=MOVI text=MOVI            V1.2S, #1
+  INS[0119] ea=0x101184568 size=4 mnem=INS text=INS             V1.S[1], W8
+  INS[0120] ea=0x10118456C size=4 mnem=ADD text=ADD             V0.2S, V0.2S, V1.2S
+  INS[0121] ea=0x101184570 size=4 mnem=STR text=STR             D0, [X20,#0xE0]
+  INS[0122] ea=0x101184574 size=4 mnem=MOV text=MOV             X0, X20; pthread_rwlock_t *
+  INS[0123] ea=0x101184578 size=4 mnem=BL text=BL              j__pthread_rwlock_unlock
+  CALL site=0x101184578 mnem=BL target=0x107C16014 name=j__pthread_rwlock_unlock function=0x107C16014-0x107C16018
+  INS[0124] ea=0x10118457C size=4 mnem=MOV text=MOV             X0, X21
+  INS[0125] ea=0x101184580 size=4 mnem=LDP text=LDP             X29, X30, [SP,#0x60+var_s0]
+  INS[0126] ea=0x101184584 size=4 mnem=LDP text=LDP             X20, X19, [SP,#0x60+var_10]
+  INS[0127] ea=0x101184588 size=4 mnem=LDP text=LDP             X22, X21, [SP,#0x60+var_20]
+  INS[0128] ea=0x10118458C size=4 mnem=LDP text=LDP             X24, X23, [SP,#0x60+var_30]
+  INS[0129] ea=0x101184590 size=4 mnem=LDP text=LDP             X26, X25, [SP,#0x60+var_40]
+  INS[0130] ea=0x101184594 size=4 mnem=LDP text=LDP             X28, X27, [SP,#0x60+var_50]
+  INS[0131] ea=0x101184598 size=4 mnem=ADD text=ADD             SP, SP, #0x70 ; 'p'
+  INS[0132] ea=0x10118459C size=4 mnem=RET text=RET
+  INS[0133] ea=0x1011845A0 size=4 mnem=ADD text=ADD             X23, X26, X25,LSL#2
+  INS[0134] ea=0x1011845A4 size=4 mnem=LDR text=LDR             W8, [X23]
+  INS[0135] ea=0x1011845A8 size=4 mnem=CBZ text=CBZ             W8, loc_1011845B4
+  INS[0136] ea=0x1011845AC size=4 mnem=AND text=AND             W21, W8, #0x1FFFFFFF
+  INS[0137] ea=0x1011845B0 size=4 mnem=B text=B               loc_101184574
+  INS[0138] ea=0x1011845B4 size=4 mnem=LDR text=LDR             X8, [SP,#0x60+var_60]
+  INS[0139] ea=0x1011845B8 size=4 mnem=B text=B               loc_1011844EC
+FUNCTION_DECODE_STATUS=COMPLETE decoded=140 errors=0 truncated=NO
+FUNCTION_DECOMPILER_STATUS=OK chars=3278
+  C: __int64 __fastcall HYP_NameRegistry_FindOrAdd(__int64 a1, __int64 a2, __int64 a3)
+  C: {
+  C:   __int64 v6; // x0
+  C:   unsigned __int64 v7; // x1
+  C:   unsigned int v8; // x23^4
+  C:   unsigned __int64 v9; // x22
+  C:   unsigned __int64 v10; // x20
+  C:   unsigned int v11; // w27
+  C:   __int64 v12; // x25
+  C:   __int64 v13; // x26
+  C:   unsigned __int64 v14; // x8
+  C:   unsigned __int16 *v15; // x8
+  C:   unsigned __int16 *v16; // x8
+  C:   unsigned __int64 v17; // x8
+  C:   _DWORD *v18; // x23
+  C:   __int64 v19; // x0
+  C:   __int64 v20; // x0
+  C:   __int64 v21; // x21
+  C:   int v22; // w8
+  C:   int v23; // w9
+  C:   int32x2_t v24; // d1
+  C:   _BYTE v26[4]; // [xsp+8h] [xbp-58h] BYREF
+  C:   char v27; // [xsp+Ch] [xbp-54h]
+  C: 
+  C:   if ( (a3 & 0x100000000LL) != 0 )
+  C:     v6 = sub_101182984(a1: a2, a2: a3);
+  C:   else
+  C:     v6 = sub_1011822D8(a1: a2, a2: a3);
+  C:   v8 = HIDWORD(v6);
+  C:   v9 = v7;
+  C:   v10 = a1 + ((unsigned __int64)(unsigned int)v6 << 8) + 65792;
+  C:   j__pthread_rwlock_wrlock(a1: (pthread_rwlock_t *)v10);
+  C:   v11 = *(_DWORD *)(v10 + 204);
+  C:   v12 = v11 & v8;
+  C:   v13 = *(_QWORD *)(v10 + 208);
+  C:   v14 = *(unsigned int *)(v13 + 4LL * (unsigned int)v12);
+  C:   if ( (_DWORD)v14 == 0 )
+  C:   {
+  C:     v17 = HIDWORD(v9);
+  C: LABEL_19:
+  C:     v18 = (_DWORD *)(v13 + 4 * v12);
+  C:     goto LABEL_20;
+  C:   }
+  C:   if ( (a3 & 0x100000000LL) == 0 )
+  C:   {
+  C:     while ( 1 )
+  C:     {
+  C:       if ( (v14 & 0xE0000000) == (unsigned int)v9 )
+  C:       {
+  C:         v15 = (unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(v10 + 216) + 8 * ((v14 >> 16) & 0x1FFF) + 208)
+  C:                                  + 2LL * (unsigned __int16)v14);
+  C:         if ( *v15 == WORD2(v9) )
+  C:         {
+  C:           if ( (unsigned int)sub_100FB2270(a1: v15 + 1, a2, a3: (v9 >> 38) & 0x3FF) == 0 )
+  C:             goto LABEL_26;
+  C:           v13 = *(_QWORD *)(v10 + 208);
+  C:         }
+  C:       }
+  C:       v12 = ((_DWORD)v12 + 1) & v11;
+  C:       v14 = *(unsigned int *)(v13 + 4LL * (unsigned int)v12);
+  C:       if ( (_DWORD)v14 == 0 )
+  C:         goto LABEL_17;
+  C:     }
+  C:   }
+  C:   while ( 1 )
+  C:   {
+  C:     if ( (v14 & 0xE0000000) == (unsigned int)v9 )
+  C:     {
+  C:       v16 = (unsigned __int16 *)(*(_QWORD *)(*(_QWORD *)(v10 + 216) + 8 * ((v14 >> 16) & 0x1FFF) + 208)
+  C:                                + 2LL * (unsigned __int16)v14);
+  C:       if ( *v16 != WORD2(v9) )
+  C:         goto LABEL_12;
+  C:       if ( (unsigned int)sub_100FB22D0(a1: v16 + 1, a2, a3: (v9 >> 38) & 0x3FF) == 0 )
+  C:         break;
+  C:       v13 = *(_QWORD *)(v10 + 208);
+  C:     }
+  C: LABEL_12:
+  C:     v12 = ((_DWORD)v12 + 1) & v11;
+  C:     v14 = *(unsigned int *)(v13 + 4LL * (unsigned int)v12);
+  C:     if ( (_DWORD)v14 == 0 )
+  C:     {
+  C: LABEL_17:
+  C:       v17 = HIDWORD(v9);
+  C:       goto LABEL_19;
+  C:     }
+  C:   }
+  C: LABEL_26:
+  C:   v18 = (_DWORD *)(v13 + 4 * v12);
+  C:   if ( *v18 != 0 )
+  C:   {
+  C:     v21 = *v18 & 0x1FFFFFFF;
+  C:     goto LABEL_25;
+  C:   }
+  C:   v17 = HIDWORD(v9);
+  C: LABEL_20:
+  C:   v19 = *(_QWORD *)(v10 + 216);
+  C:   v27 = 0;
+  C:   v20 = sub_10118D4AC(a1: v19, a2, a3, a4: v26, a5: (unsigned __int16)v17);
+  C:   v21 = (unsigned int)(HIDWORD(v20) | ((_DWORD)v20 << 16));
+  C:   if ( v27 == 1 )
+  C:     v27 = 0;
+  C:   *v18 = v21 | v9;
+  C:   v22 = *(_DWORD *)(v10 + 204);
+  C:   v23 = *(_DWORD *)(v10 + 200) + 1;
+  C:   *(_DWORD *)(v10 + 200) = v23;
+  C:   if ( 10 * v23 > (unsigned int)(9 * v22 + 9) )
+  C:     sub_10118A944(a1: v10, a2: (unsigned int)(2 * v22 + 2));
+  C:   v24.i32[0] = 1;
+  C:   v24.i32[1] = BYTE4(a3);
+  C:   *(int32x2_t *)(v10 + 224) = vadd_s32(*(int32x2_t *)(v10 + 224), v24);
+  C: LABEL_25:
+  C:   j__pthread_rwlock_unlock(a1: (pthread_rwlock_t *)v10);
+  C:   return v21;
+  C: }
+
+DIRECT_CALLEE_INVENTORY count=17
+  CALLEE ea=0x100FB2270 end=0x100FB22D0 size=0x60 name='sub_100FB2270'
+  CALLEE ea=0x100FB22D0 end=0x100FB233C size=0x6C name='sub_100FB22D0'
+  CALLEE ea=0x100FEB818 end=0x100FEB898 size=0x80 name='sub_100FEB818'
+  CALLEE ea=0x100FF3B5C end=0x100FF3C64 size=0x108 name='sub_100FF3B5C'
+  CALLEE ea=0x10101DB24 end=0x10101DC10 size=0xEC name='sub_10101DB24'
+  CALLEE ea=0x10107485C end=0x101074884 size=0x28 name='sub_10107485C'
+  CALLEE ea=0x101116044 end=0x101116128 size=0xE4 name='sub_101116044'
+  CALLEE ea=0x1011822D8 end=0x101182984 size=0x6AC name='sub_1011822D8'
+  CALLEE ea=0x101182984 end=0x101182B5C size=0x1D8 name='sub_101182984'
+  CALLEE ea=0x10118438C end=0x1011845BC size=0x230 name='HYP_NameRegistry_FindOrAdd'
+  CALLEE ea=0x10118A944 end=0x10118AAC8 size=0x184 name='sub_10118A944'
+  CALLEE ea=0x10118CBE4 end=0x10118CD68 size=0x184 name='sub_10118CBE4'
+  CALLEE ea=0x10118D4AC end=0x10118D5C0 size=0x114 name='sub_10118D4AC'
+  CALLEE ea=0x107C15A2C end=0x107C15A30 size=0x4 name='j__bzero'
+  CALLEE ea=0x107C16004 end=0x107C16008 size=0x4 name='j__pthread_rwlock_init'
+  CALLEE ea=0x107C16014 end=0x107C16018 size=0x4 name='j__pthread_rwlock_unlock'
+  CALLEE ea=0x107C16018 end=0x107C1601C size=0x4 name='j__pthread_rwlock_wrlock'
+
+E. FINDINGS SUMMARY
+CP71_DATA_XREF_ROWS_EXPECTED=15
+CP72_DATA_XREF_ROWS_VALIDATED=15
+CP72_DATA_XREF_CONTRACT_MATCH=YES
+CP72_STRING_EA_CONTRACT_MATCH=YES
+MERGED_DATA_WINDOW_GROUPS=0
+MAPPED_QWORD_TARGET_UNIQUES=0
+NAME_REGISTRY_FUNCTIONS_INSPECTED=2
+DIRECT_CALLEE_FUNCTIONS=17
+FIELDCLASS_REGISTRY_IDENTIFIED=NO
+FFIELD_CONSTRUCT_PATH_IDENTIFIED=NO
+CONSTRUCTFN_IDENTIFIED=NO
+ALLOCATION_SIZE_IDENTIFIED=NO
+GETFIELDSIZE_IDENTIFIED=NO
+FPropertyLayoutValidated=NO
+STAGE_2=OPEN STAGE_3_UFUNCTION=BLOCKED
+IDB_MODIFIED=NO
+RENAMES=0 COMMENTS=0 PATCHES=0 TYPES=0 STRUCTURES=0
+PROCESS_ATTACHED=NO LIVE_MEMORY_READ=NO GAME_MEMORY_WRITTEN=NO
+CORE_READ=NO SQLITE_READ=NO DEBUGGER_USED=NO
+CP72_STATUS=READ_ONLY_STATIC_DATA_XREF_RECON_COMPLETE
+
+OUTPUT=/tmp/SilverPalace_FFieldClass_Data_Xref_CP72_20261223_052411.txt
+CLIPBOARD_STATUS=OK
