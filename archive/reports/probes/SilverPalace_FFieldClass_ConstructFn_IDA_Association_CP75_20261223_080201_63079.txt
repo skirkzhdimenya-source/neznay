@@ -1,0 +1,2513 @@
+SILVER PALACE FFIELDCLASS CONSTRUCTFN IDA ASSOCIATION — CP75
+CP75_TAG=20261223_080201_63079
+CONTRACT_PATH=archive/docs/CP75_IDA_CONSTRUCTFN_TARGET_ASSOCIATION_CONTRACT.md
+CONTRACT_BLOB=769615f661f0a562b6ced93fc4d4dd16645b0d11
+CP74_REPORT_PATH=archive/reports/probes/SilverPalace_FFieldClass_Parent_Target_Callback_CP74_20261223_072435_54913.txt
+CP74_REPORT_COMMIT=646e7fe5d3624638b3f196177851e044e538e5c8
+CP74_REPORT_BYTES=17985
+CP74_REPORT_SHA256=f5b119b2c3512042ef2914bd75ae7bd6c50d3604a4c9e7cfc6fa5ce823cb4cf4
+CP74_REPORT_GIT_BLOB=af0991118b72746588bfc4f0b77c88f443dd64d5
+CP74_REPORTED_CONTRACT_BLOB=ba04a90b83f0b78ac47cf08e86dfc482ca06e1c1
+CP74_CORRECT_CONTRACT_BLOB=a85619911d603bb6c337801fe7dbc30562c2c671
+CP74_PROVENANCE_NOTE=STALE_CONTRACT_BLOB_ONLY; EXECUTED_SOURCE_DIFFERS_FROM_CORRECTED_SOURCE_BY_THIS_LITERAL_ONLY
+IDA_INPUT_PATH=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+IDA_INPUT_SIZE=223521760
+IDA_INPUT_SHA256=978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b
+IDA_IMAGEBASE=0x100000000
+CORE_RUNTIME_SLIDE=0x4D0000
+CORE_EXECUTABLE_SEGMENT_VM=0x1004D0000
+CORE_EXECUTABLE_SEGMENT_SIZE=0xB580000
+CANDIDATE_EA_FORMULA=runtime_va-0x4D0000
+TARGETS_TOTAL=31
+IDA_INPUT_IDENTITY=PASS
+
+PER-TARGET READ-ONLY IDA OBSERVATIONS
+
+TARGET class=EnumProperty runtime_va=0x1017A6654 ida_ea=0x1012D6654
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1012D6654
+  FUNCTION_END=0x1012D6748
+  FUNCTION_SIZE=0xF4
+  FUNCTION_NAME=sub_1012D6654
+  FUNCTION_DECODED_INSTRUCTIONS=58
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1012D6654 size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x1012D6658 size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1012D665C size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1012D6660 size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1012D6664 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1012D6668 size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1012D666C size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x1012D6670 size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1012D6674 size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1012D6678 size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1012D667C size=4 mnemonic=MOV text=MOV             W0, #0x80
+  INS ea=0x1012D6680 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1012D6684 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1012D6688 size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1012D668C size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21A480
+  INS ea=0x1012D6694 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1012D6698 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1012D6740
+  INS ea=0x1012D669C size=8 mnemonic=ADRL text=ADRL            X8, unk_10D21A640
+  INS ea=0x1012D66A4 size=4 mnemonic=STP text=STP             XZR, XZR, [X21,#0x18]
+  INS ea=0x1012D66A8 size=4 mnemonic=STP text=STP             X8, XZR, [X21,#8]
+  INS ea=0x1012D66AC size=4 mnemonic=STR text=STR             WZR, [X21,#0x28]
+  INS ea=0x1012D66B0 size=4 mnemonic=STR text=STR             XZR, [X21,#0x68]
+  INS ea=0x1012D66B4 size=8 mnemonic=ADRL text=ADRL            X23, off_10B62EA28
+  INS ea=0x1012D66BC size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1012D66C0 size=4 mnemonic=STR text=STR             XZR, [X21,#0x78]
+  INS ea=0x1012D66C4 size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x1012D66C8 size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_1012D66D4
+  INS ea=0x1012D66CC size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1012D66D0 size=4 mnemonic=B text=B               loc_1012D6708
+  INS ea=0x1012D66D4 size=4 mnemonic=ADRP text=ADRP            X25, #byte_10D5244C8@PAGE
+  INS ea=0x1012D66D8 size=4 mnemonic=LDRB text=LDRB            W8, [X25,#byte_10D5244C8@PAGEOFF]
+  INS ea=0x1012D66DC size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1012D66E0 size=4 mnemonic=B.EQ text=B.EQ            loc_1012D66F4
+  INS ea=0x1012D66E4 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1012D66F4
+  INS ea=0x1012D66E8 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1012D66EC size=4 mnemonic=BL text=BL              sub_1012DCEC0
+  INS ea=0x1012D66F0 size=4 mnemonic=LDRB text=LDRB            W8, [X25,#byte_10D5244C8@PAGEOFF]
+  INS ea=0x1012D66F4 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1012D66F8 size=4 mnemonic=CBZ text=CBZ             X22, loc_1012D6708
+  INS ea=0x1012D66FC size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1012D6708
+  INS ea=0x1012D6700 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1012D6704 size=4 mnemonic=BL text=BL              sub_1012DCEC0
+  INS ea=0x1012D6708 size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x1012D670C size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1012D6710 size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1012D6714 size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1012D6718 size=4 mnemonic=BL text=BL              sub_1013784E0
+  INS ea=0x1012D671C size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1012D6720 size=4 mnemonic=STP text=STP             XZR, XZR, [X21,#0x70]
+  INS ea=0x1012D6724 size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1012D6728 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1012D672C size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1012D6730 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1012D6734 size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1012D6738 size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x1012D673C size=4 mnemonic=RET text=RET
+  INS ea=0x1012D6740 size=4 mnemonic=BL text=BL              sub_107C07158
+  INS ea=0x1012D6744 size=4 mnemonic=B text=B               loc_1012D669C
+  CALL site=0x1012D6684 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1012D66EC mnemonic=BL target=0x1012DCEC0 function=0x1012DCEC0:sub_1012DCEC0
+  CALL site=0x1012D6704 mnemonic=BL target=0x1012DCEC0 function=0x1012DCEC0:sub_1012DCEC0
+  CALL site=0x1012D6718 mnemonic=BL target=0x1013784E0 function=0x1013784E0:sub_1013784E0
+  CALL site=0x1012D6740 mnemonic=BL target=0x107C07158 function=0x107C07158:sub_107C07158
+
+TARGET class=FieldPathProperty runtime_va=0x1017AB9E4 ida_ea=0x1012DB9E4
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1012DB9E4
+  FUNCTION_END=0x1012DBAF0
+  FUNCTION_SIZE=0x10C
+  FUNCTION_NAME=FFieldPathProperty_CreateRegistrationDescriptor
+  FUNCTION_DECODED_INSTRUCTIONS=64
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1012DB9E4 size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x1012DB9E8 size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1012DB9EC size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1012DB9F0 size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1012DB9F4 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1012DB9F8 size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1012DB9FC size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x1012DBA00 size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1012DBA04 size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1012DBA08 size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1012DBA0C size=4 mnemonic=MOV text=MOV             W0, #0x78 ; 'x'
+  INS ea=0x1012DBA10 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1012DBA14 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1012DBA18 size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1012DBA1C size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21A4A0
+  INS ea=0x1012DBA24 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1012DBA28 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1012DBAE8
+  INS ea=0x1012DBA2C size=8 mnemonic=ADRL text=ADRL            X8, unk_10D21A6C0
+  INS ea=0x1012DBA34 size=4 mnemonic=STP text=STP             XZR, XZR, [X21,#0x18]
+  INS ea=0x1012DBA38 size=4 mnemonic=STP text=STP             X8, XZR, [X21,#8]
+  INS ea=0x1012DBA3C size=4 mnemonic=STR text=STR             WZR, [X21,#0x28]
+  INS ea=0x1012DBA40 size=4 mnemonic=STR text=STR             XZR, [X21,#0x68]
+  INS ea=0x1012DBA44 size=8 mnemonic=ADRL text=ADRL            X23, off_10B62ED28
+  INS ea=0x1012DBA4C size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1012DBA50 size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x1012DBA54 size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_1012DBA60
+  INS ea=0x1012DBA58 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1012DBA5C size=4 mnemonic=B text=B               loc_1012DBAA8
+  INS ea=0x1012DBA60 size=4 mnemonic=ADRP text=ADRP            X25, #byte_10D5244C8@PAGE
+  INS ea=0x1012DBA64 size=4 mnemonic=LDRB text=LDRB            W8, [X25,#byte_10D5244C8@PAGEOFF]
+  INS ea=0x1012DBA68 size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1012DBA6C size=4 mnemonic=B.EQ text=B.EQ            loc_1012DBA80
+  INS ea=0x1012DBA70 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1012DBA80
+  INS ea=0x1012DBA74 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1012DBA78 size=4 mnemonic=BL text=BL              sub_1012DCEC0
+  INS ea=0x1012DBA7C size=4 mnemonic=LDRB text=LDRB            W8, [X25,#byte_10D5244C8@PAGEOFF]
+  INS ea=0x1012DBA80 size=4 mnemonic=CBZ text=CBZ             X22, loc_1012DBA94
+  INS ea=0x1012DBA84 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1012DBA94
+  INS ea=0x1012DBA88 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1012DBA8C size=4 mnemonic=BL text=BL              sub_1012DCEC0
+  INS ea=0x1012DBA90 size=4 mnemonic=LDRB text=LDRB            W8, [X25,#byte_10D5244C8@PAGEOFF]
+  INS ea=0x1012DBA94 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1012DBA98 size=4 mnemonic=CBZ text=CBZ             X22, loc_1012DBAA8
+  INS ea=0x1012DBA9C size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1012DBAA8
+  INS ea=0x1012DBAA0 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1012DBAA4 size=4 mnemonic=BL text=BL              sub_1012DCEC0
+  INS ea=0x1012DBAA8 size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x1012DBAAC size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1012DBAB0 size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1012DBAB4 size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1012DBAB8 size=4 mnemonic=BL text=BL              sub_1013784E0
+  INS ea=0x1012DBABC size=4 mnemonic=MOV text=MOV             W8, #0x20 ; ' '
+  INS ea=0x1012DBAC0 size=4 mnemonic=STR text=STR             W8, [X21,#0x30]
+  INS ea=0x1012DBAC4 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1012DBAC8 size=4 mnemonic=STR text=STR             XZR, [X21,#0x70]
+  INS ea=0x1012DBACC size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1012DBAD0 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1012DBAD4 size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1012DBAD8 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1012DBADC size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1012DBAE0 size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x1012DBAE4 size=4 mnemonic=RET text=RET
+  INS ea=0x1012DBAE8 size=4 mnemonic=BL text=BL              sub_107C07180
+  INS ea=0x1012DBAEC size=4 mnemonic=B text=B               loc_1012DBA2C
+  CALL site=0x1012DBA14 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1012DBA78 mnemonic=BL target=0x1012DCEC0 function=0x1012DCEC0:sub_1012DCEC0
+  CALL site=0x1012DBA8C mnemonic=BL target=0x1012DCEC0 function=0x1012DCEC0:sub_1012DCEC0
+  CALL site=0x1012DBAA4 mnemonic=BL target=0x1012DCEC0 function=0x1012DCEC0:sub_1012DCEC0
+  CALL site=0x1012DBAB8 mnemonic=BL target=0x1013784E0 function=0x1013784E0:sub_1013784E0
+  CALL site=0x1012DBAE8 mnemonic=BL target=0x107C07180 function=0x107C07180:sub_107C07180
+
+TARGET class=ArrayProperty runtime_va=0x10184B0E8 ida_ea=0x10137B0E8
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x10137B0E8
+  FUNCTION_END=0x10137B230
+  FUNCTION_SIZE=0x148
+  FUNCTION_NAME=FArrayProperty_CreateRegistrationDescriptor
+  FUNCTION_DECODED_INSTRUCTIONS=78
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x10137B0E8 size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x10137B0EC size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x10137B0F0 size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x10137B0F4 size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x10137B0F8 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x10137B0FC size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x10137B100 size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x10137B104 size=4 mnemonic=MOV text=MOV             X20, X2
+  INS ea=0x10137B108 size=4 mnemonic=MOV text=MOV             X21, X1
+  INS ea=0x10137B10C size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x10137B110 size=4 mnemonic=MOV text=MOV             W0, #0x80
+  INS ea=0x10137B114 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x10137B118 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x10137B11C size=4 mnemonic=MOV text=MOV             X19, X0
+  INS ea=0x10137B120 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21B698
+  INS ea=0x10137B128 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x10137B12C size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_10137B228
+  INS ea=0x10137B130 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21B750
+  INS ea=0x10137B138 size=4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x10137B13C size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x10137B140 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x10137B144 size=4 mnemonic=STR text=STR             XZR, [X19,#0x68]
+  INS ea=0x10137B148 size=8 mnemonic=ADRL text=ADRL            X23, off_10B6337A8
+  INS ea=0x10137B150 size=4 mnemonic=STR text=STR             X23, [X19]
+  INS ea=0x10137B154 size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x10137B158 size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_10137B164
+  INS ea=0x10137B15C size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x10137B160 size=4 mnemonic=B text=B               loc_10137B1C4
+  INS ea=0x10137B164 size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x10137B16C size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x10137B170 size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x10137B174 size=4 mnemonic=B.EQ text=B.EQ            loc_10137B188
+  INS ea=0x10137B178 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_10137B188
+  INS ea=0x10137B17C size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x10137B180 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x10137B184 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x10137B188 size=4 mnemonic=CBZ text=CBZ             X22, loc_10137B19C
+  INS ea=0x10137B18C size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_10137B19C
+  INS ea=0x10137B190 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x10137B194 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x10137B198 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x10137B19C size=4 mnemonic=CBZ text=CBZ             X22, loc_10137B1B0
+  INS ea=0x10137B1A0 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_10137B1B0
+  INS ea=0x10137B1A4 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x10137B1A8 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x10137B1AC size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x10137B1B0 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x10137B1B4 size=4 mnemonic=CBZ text=CBZ             X22, loc_10137B1C4
+  INS ea=0x10137B1B8 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_10137B1C4
+  INS ea=0x10137B1BC size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x10137B1C0 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x10137B1C4 size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x10137B1C8 size=4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x10137B1CC size=4 mnemonic=MOV text=MOV             X2, X21
+  INS ea=0x10137B1D0 size=4 mnemonic=MOV text=MOV             X3, X20
+  INS ea=0x10137B1D4 size=4 mnemonic=BL text=BL              sub_1012D9FB8
+  INS ea=0x10137B1D8 size=4 mnemonic=STR text=STR             XZR, [X19,#0x38]
+  INS ea=0x10137B1DC size=4 mnemonic=STRH text=STRH            WZR, [X19,#0x40]
+  INS ea=0x10137B1E0 size=4 mnemonic=STRB text=STRB            WZR, [X19,#0x42]
+  INS ea=0x10137B1E4 size=4 mnemonic=MOVI text=MOVI            V0.16B, #0
+  INS ea=0x10137B1E8 size=4 mnemonic=STUR text=STUR            Q0, [X19,#0x44]
+  INS ea=0x10137B1EC size=4 mnemonic=STUR text=STUR            Q0, [X19,#0x54]
+  INS ea=0x10137B1F0 size=4 mnemonic=STR text=STR             Q0, [X19,#0x60]
+  INS ea=0x10137B1F4 size=4 mnemonic=STR text=STR             X23, [X19]
+  INS ea=0x10137B1F8 size=4 mnemonic=STR text=STR             XZR, [X19,#0x78]
+  INS ea=0x10137B1FC size=4 mnemonic=STRB text=STRB            WZR, [X19,#0x70]
+  INS ea=0x10137B200 size=4 mnemonic=ADRP text=ADRP            X8, #qword_10A5D2600@PAGE
+  INS ea=0x10137B204 size=4 mnemonic=LDR text=LDR             D0, [X8,#qword_10A5D2600@PAGEOFF]
+  INS ea=0x10137B208 size=4 mnemonic=STUR text=STUR            D0, [X19,#0x2C]
+  INS ea=0x10137B20C size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x10137B210 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x10137B214 size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x10137B218 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x10137B21C size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x10137B220 size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x10137B224 size=4 mnemonic=RET text=RET
+  INS ea=0x10137B228 size=4 mnemonic=BL text=BL              sub_107C0733C
+  INS ea=0x10137B22C size=4 mnemonic=B text=B               loc_10137B130
+  CALL site=0x10137B118 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x10137B140 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x10137B180 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x10137B194 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x10137B1A8 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x10137B1C0 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x10137B1D4 mnemonic=BL target=0x1012D9FB8 function=0x1012D9FB8:sub_1012D9FB8
+  CALL site=0x10137B228 mnemonic=BL target=0x107C0733C function=0x107C0733C:sub_107C0733C
+
+TARGET class=BoolProperty runtime_va=0x10186ECCC ida_ea=0x10139ECCC
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x10139ECCC
+  FUNCTION_END=0x10139EDEC
+  FUNCTION_SIZE=0x120
+  FUNCTION_NAME=sub_10139ECCC
+  FUNCTION_DECODED_INSTRUCTIONS=66
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x10139ECCC size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x10139ECD0 size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x10139ECD4 size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x10139ECD8 size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x10139ECDC size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x10139ECE0 size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x10139ECE4 size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x10139ECE8 size=4 mnemonic=MOV text=MOV             X20, X2
+  INS ea=0x10139ECEC size=4 mnemonic=MOV text=MOV             X21, X1
+  INS ea=0x10139ECF0 size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x10139ECF4 size=4 mnemonic=MOV text=MOV             W0, #0x78 ; 'x'
+  INS ea=0x10139ECF8 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x10139ECFC size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x10139ED00 size=4 mnemonic=MOV text=MOV             X19, X0
+  INS ea=0x10139ED04 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21B900
+  INS ea=0x10139ED0C size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x10139ED10 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_10139EDE4
+  INS ea=0x10139ED14 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21BB10
+  INS ea=0x10139ED1C size=4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x10139ED20 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x10139ED24 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x10139ED28 size=4 mnemonic=STR text=STR             XZR, [X19,#0x68]
+  INS ea=0x10139ED2C size=8 mnemonic=ADRL text=ADRL            X23, off_10B637728
+  INS ea=0x10139ED34 size=4 mnemonic=STR text=STR             X23, [X19]
+  INS ea=0x10139ED38 size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x10139ED3C size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_10139ED48
+  INS ea=0x10139ED40 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x10139ED44 size=4 mnemonic=B text=B               loc_10139ED80
+  INS ea=0x10139ED48 size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x10139ED50 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x10139ED54 size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x10139ED58 size=4 mnemonic=B.EQ text=B.EQ            loc_10139ED6C
+  INS ea=0x10139ED5C size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_10139ED6C
+  INS ea=0x10139ED60 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x10139ED64 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x10139ED68 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x10139ED6C size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x10139ED70 size=4 mnemonic=CBZ text=CBZ             X22, loc_10139ED80
+  INS ea=0x10139ED74 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_10139ED80
+  INS ea=0x10139ED78 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x10139ED7C size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x10139ED80 size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x10139ED84 size=4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x10139ED88 size=4 mnemonic=MOV text=MOV             X2, X21
+  INS ea=0x10139ED8C size=4 mnemonic=MOV text=MOV             X3, X20
+  INS ea=0x10139ED90 size=4 mnemonic=BL text=BL              sub_1013784E0
+  INS ea=0x10139ED94 size=4 mnemonic=STR text=STR             X23, [X19]
+  INS ea=0x10139ED98 size=4 mnemonic=LDR text=LDR             X8, [X19,#0x38]
+  INS ea=0x10139ED9C size=12 mnemonic=MOV text=MOV             X9, #0xFFFFFFEFBFFFFDFF
+  INS ea=0x10139EDA8 size=4 mnemonic=AND text=AND             X8, X8, X9
+  INS ea=0x10139EDAC size=4 mnemonic=ORR text=ORR             X8, X8, #0x1000000000
+  INS ea=0x10139EDB0 size=4 mnemonic=STR text=STR             X8, [X19,#0x38]
+  INS ea=0x10139EDB4 size=4 mnemonic=MOV text=MOV             W8, #1
+  INS ea=0x10139EDB8 size=4 mnemonic=STR text=STR             W8, [X19,#0x30]
+  INS ea=0x10139EDBC size=4 mnemonic=ADRP text=ADRP            X8, #qword_10A62BAC8@PAGE
+  INS ea=0x10139EDC0 size=4 mnemonic=LDR text=LDR             D0, [X8,#qword_10A62BAC8@PAGEOFF]
+  INS ea=0x10139EDC4 size=4 mnemonic=STR text=STR             S0, [X19,#0x70]
+  INS ea=0x10139EDC8 size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x10139EDCC size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x10139EDD0 size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x10139EDD4 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x10139EDD8 size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x10139EDDC size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x10139EDE0 size=4 mnemonic=RET text=RET
+  INS ea=0x10139EDE4 size=4 mnemonic=BL text=BL              sub_107C073F8
+  INS ea=0x10139EDE8 size=4 mnemonic=B text=B               loc_10139ED14
+  CALL site=0x10139ECFC mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x10139ED24 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x10139ED64 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x10139ED7C mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x10139ED90 mnemonic=BL target=0x1013784E0 function=0x1013784E0:sub_1013784E0
+  CALL site=0x10139EDE4 mnemonic=BL target=0x107C073F8 function=0x107C073F8:sub_107C073F8
+
+TARGET class=ByteProperty runtime_va=0x101870634 ida_ea=0x1013A0634
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013A0634
+  FUNCTION_END=0x1013A0730
+  FUNCTION_SIZE=0xFC
+  FUNCTION_NAME=sub_1013A0634
+  FUNCTION_DECODED_INSTRUCTIONS=59
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013A0634 size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x1013A0638 size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013A063C size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013A0640 size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013A0644 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013A0648 size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013A064C size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x1013A0650 size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013A0654 size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013A0658 size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013A065C size=4 mnemonic=MOV text=MOV             W0, #0x78 ; 'x'
+  INS ea=0x1013A0660 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013A0664 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013A0668 size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013A066C size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21B908
+  INS ea=0x1013A0674 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013A0678 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013A0728
+  INS ea=0x1013A067C size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21BB50
+  INS ea=0x1013A0684 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013A0688 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013A068C size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013A0690 size=4 mnemonic=MOVI text=MOVI            V0.16B, #0
+  INS ea=0x1013A0694 size=4 mnemonic=INS text=INS             V0.D[0], V0.D[0]
+  INS ea=0x1013A0698 size=4 mnemonic=STUR text=STUR            Q0, [X21,#0x68]
+  INS ea=0x1013A069C size=8 mnemonic=ADRL text=ADRL            X23, off_10B637938
+  INS ea=0x1013A06A4 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013A06A8 size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x1013A06AC size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_1013A06B8
+  INS ea=0x1013A06B0 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013A06B4 size=4 mnemonic=B text=B               loc_1013A06F0
+  INS ea=0x1013A06B8 size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x1013A06C0 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013A06C4 size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013A06C8 size=4 mnemonic=B.EQ text=B.EQ            loc_1013A06DC
+  INS ea=0x1013A06CC size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013A06DC
+  INS ea=0x1013A06D0 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013A06D4 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013A06D8 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013A06DC size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013A06E0 size=4 mnemonic=CBZ text=CBZ             X22, loc_1013A06F0
+  INS ea=0x1013A06E4 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013A06F0
+  INS ea=0x1013A06E8 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013A06EC size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013A06F0 size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x1013A06F4 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013A06F8 size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013A06FC size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013A0700 size=4 mnemonic=BL text=BL              sub_1012A1454
+  INS ea=0x1013A0704 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013A0708 size=4 mnemonic=STR text=STR             XZR, [X21,#0x70]
+  INS ea=0x1013A070C size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013A0710 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013A0714 size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013A0718 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013A071C size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013A0720 size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x1013A0724 size=4 mnemonic=RET text=RET
+  INS ea=0x1013A0728 size=4 mnemonic=BL text=BL              sub_107C07400
+  INS ea=0x1013A072C size=4 mnemonic=B text=B               loc_1013A067C
+  CALL site=0x1013A0664 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013A068C mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013A06D4 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013A06EC mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013A0700 mnemonic=BL target=0x1012A1454 function=0x1012A1454:sub_1012A1454
+  CALL site=0x1013A0728 mnemonic=BL target=0x107C07400 function=0x107C07400:sub_107C07400
+
+TARGET class=ClassProperty runtime_va=0x101872DF0 ida_ea=0x1013A2DF0
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013A2DF0
+  FUNCTION_END=0x1013A2EE8
+  FUNCTION_SIZE=0xF8
+  FUNCTION_NAME=sub_1013A2DF0
+  FUNCTION_DECODED_INSTRUCTIONS=58
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013A2DF0 size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x1013A2DF4 size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013A2DF8 size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013A2DFC size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013A2E00 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013A2E04 size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013A2E08 size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x1013A2E0C size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013A2E10 size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013A2E14 size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013A2E18 size=4 mnemonic=MOV text=MOV             W0, #0x80
+  INS ea=0x1013A2E1C size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013A2E20 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013A2E24 size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013A2E28 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21B910
+  INS ea=0x1013A2E30 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013A2E34 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013A2EE0
+  INS ea=0x1013A2E38 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21BB90
+  INS ea=0x1013A2E40 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013A2E44 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013A2E48 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013A2E4C size=4 mnemonic=STP text=STP             XZR, XZR, [X21,#0x68]
+  INS ea=0x1013A2E50 size=8 mnemonic=ADRL text=ADRL            X23, off_10B637BB8
+  INS ea=0x1013A2E58 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013A2E5C size=4 mnemonic=STR text=STR             XZR, [X21,#0x78]
+  INS ea=0x1013A2E60 size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x1013A2E64 size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_1013A2E70
+  INS ea=0x1013A2E68 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013A2E6C size=4 mnemonic=B text=B               loc_1013A2EA8
+  INS ea=0x1013A2E70 size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x1013A2E78 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013A2E7C size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013A2E80 size=4 mnemonic=B.EQ text=B.EQ            loc_1013A2E94
+  INS ea=0x1013A2E84 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013A2E94
+  INS ea=0x1013A2E88 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013A2E8C size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013A2E90 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013A2E94 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013A2E98 size=4 mnemonic=CBZ text=CBZ             X22, loc_1013A2EA8
+  INS ea=0x1013A2E9C size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013A2EA8
+  INS ea=0x1013A2EA0 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013A2EA4 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013A2EA8 size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x1013A2EAC size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013A2EB0 size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013A2EB4 size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013A2EB8 size=4 mnemonic=BL text=BL              sub_1012A9004
+  INS ea=0x1013A2EBC size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013A2EC0 size=4 mnemonic=STR text=STR             XZR, [X21,#0x78]
+  INS ea=0x1013A2EC4 size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013A2EC8 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013A2ECC size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013A2ED0 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013A2ED4 size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013A2ED8 size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x1013A2EDC size=4 mnemonic=RET text=RET
+  INS ea=0x1013A2EE0 size=4 mnemonic=BL text=BL              sub_107C0740C
+  INS ea=0x1013A2EE4 size=4 mnemonic=B text=B               loc_1013A2E38
+  CALL site=0x1013A2E20 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013A2E48 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013A2E8C mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013A2EA4 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013A2EB8 mnemonic=BL target=0x1012A9004 function=0x1012A9004:sub_1012A9004
+  CALL site=0x1013A2EE0 mnemonic=BL target=0x107C0740C function=0x107C0740C:sub_107C0740C
+
+TARGET class=DelegateProperty runtime_va=0x101873C50 ida_ea=0x1013A3C50
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013A3C50
+  FUNCTION_END=0x1013A3D68
+  FUNCTION_SIZE=0x118
+  FUNCTION_NAME=sub_1013A3C50
+  FUNCTION_DECODED_INSTRUCTIONS=66
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013A3C50 size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x1013A3C54 size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013A3C58 size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013A3C5C size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013A3C60 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013A3C64 size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013A3C68 size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x1013A3C6C size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013A3C70 size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013A3C74 size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013A3C78 size=4 mnemonic=MOV text=MOV             W0, #0x78 ; 'x'
+  INS ea=0x1013A3C7C size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013A3C80 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013A3C84 size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013A3C88 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21B918
+  INS ea=0x1013A3C90 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013A3C94 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013A3D60
+  INS ea=0x1013A3C98 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21BBD0
+  INS ea=0x1013A3CA0 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013A3CA4 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013A3CA8 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013A3CAC size=4 mnemonic=MOVI text=MOVI            V0.16B, #0
+  INS ea=0x1013A3CB0 size=4 mnemonic=INS text=INS             V0.D[0], V0.D[0]
+  INS ea=0x1013A3CB4 size=4 mnemonic=STUR text=STUR            Q0, [X21,#0x68]
+  INS ea=0x1013A3CB8 size=8 mnemonic=ADRL text=ADRL            X23, off_10B637DC0
+  INS ea=0x1013A3CC0 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013A3CC4 size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x1013A3CC8 size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_1013A3CD4
+  INS ea=0x1013A3CCC size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013A3CD0 size=4 mnemonic=B text=B               loc_1013A3D20
+  INS ea=0x1013A3CD4 size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x1013A3CDC size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013A3CE0 size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013A3CE4 size=4 mnemonic=B.EQ text=B.EQ            loc_1013A3CF8
+  INS ea=0x1013A3CE8 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013A3CF8
+  INS ea=0x1013A3CEC size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013A3CF0 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013A3CF4 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013A3CF8 size=4 mnemonic=CBZ text=CBZ             X22, loc_1013A3D0C
+  INS ea=0x1013A3CFC size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013A3D0C
+  INS ea=0x1013A3D00 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013A3D04 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013A3D08 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013A3D0C size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013A3D10 size=4 mnemonic=CBZ text=CBZ             X22, loc_1013A3D20
+  INS ea=0x1013A3D14 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013A3D20
+  INS ea=0x1013A3D18 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013A3D1C size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013A3D20 size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x1013A3D24 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013A3D28 size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013A3D2C size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013A3D30 size=4 mnemonic=BL text=BL              sub_1013784E0
+  INS ea=0x1013A3D34 size=4 mnemonic=MOV text=MOV             W8, #0x10
+  INS ea=0x1013A3D38 size=4 mnemonic=STR text=STR             W8, [X21,#0x30]
+  INS ea=0x1013A3D3C size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013A3D40 size=4 mnemonic=STR text=STR             XZR, [X21,#0x70]
+  INS ea=0x1013A3D44 size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013A3D48 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013A3D4C size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013A3D50 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013A3D54 size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013A3D58 size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x1013A3D5C size=4 mnemonic=RET text=RET
+  INS ea=0x1013A3D60 size=4 mnemonic=BL text=BL              sub_107C07418
+  INS ea=0x1013A3D64 size=4 mnemonic=B text=B               loc_1013A3C98
+  CALL site=0x1013A3C80 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013A3CA8 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013A3CF0 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013A3D04 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013A3D1C mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013A3D30 mnemonic=BL target=0x1013784E0 function=0x1013784E0:sub_1013784E0
+  CALL site=0x1013A3D60 mnemonic=BL target=0x107C07418 function=0x107C07418:sub_107C07418
+
+TARGET class=InterfaceProperty runtime_va=0x101875B74 ida_ea=0x1013A5B74
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013A5B74
+  FUNCTION_END=0x1013A5C8C
+  FUNCTION_SIZE=0x118
+  FUNCTION_NAME=sub_1013A5B74
+  FUNCTION_DECODED_INSTRUCTIONS=66
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013A5B74 size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x1013A5B78 size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013A5B7C size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013A5B80 size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013A5B84 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013A5B88 size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013A5B8C size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x1013A5B90 size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013A5B94 size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013A5B98 size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013A5B9C size=4 mnemonic=MOV text=MOV             W0, #0x78 ; 'x'
+  INS ea=0x1013A5BA0 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013A5BA4 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013A5BA8 size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013A5BAC size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21B928
+  INS ea=0x1013A5BB4 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013A5BB8 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013A5C84
+  INS ea=0x1013A5BBC size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21BC10
+  INS ea=0x1013A5BC4 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013A5BC8 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013A5BCC size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013A5BD0 size=4 mnemonic=MOVI text=MOVI            V0.16B, #0
+  INS ea=0x1013A5BD4 size=4 mnemonic=INS text=INS             V0.D[0], V0.D[0]
+  INS ea=0x1013A5BD8 size=4 mnemonic=STUR text=STUR            Q0, [X21,#0x68]
+  INS ea=0x1013A5BDC size=8 mnemonic=ADRL text=ADRL            X23, off_10B637F70
+  INS ea=0x1013A5BE4 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013A5BE8 size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x1013A5BEC size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_1013A5BF8
+  INS ea=0x1013A5BF0 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013A5BF4 size=4 mnemonic=B text=B               loc_1013A5C44
+  INS ea=0x1013A5BF8 size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x1013A5C00 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013A5C04 size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013A5C08 size=4 mnemonic=B.EQ text=B.EQ            loc_1013A5C1C
+  INS ea=0x1013A5C0C size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013A5C1C
+  INS ea=0x1013A5C10 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013A5C14 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013A5C18 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013A5C1C size=4 mnemonic=CBZ text=CBZ             X22, loc_1013A5C30
+  INS ea=0x1013A5C20 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013A5C30
+  INS ea=0x1013A5C24 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013A5C28 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013A5C2C size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013A5C30 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013A5C34 size=4 mnemonic=CBZ text=CBZ             X22, loc_1013A5C44
+  INS ea=0x1013A5C38 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013A5C44
+  INS ea=0x1013A5C3C size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013A5C40 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013A5C44 size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x1013A5C48 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013A5C4C size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013A5C50 size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013A5C54 size=4 mnemonic=BL text=BL              sub_1013784E0
+  INS ea=0x1013A5C58 size=4 mnemonic=MOV text=MOV             W8, #0x10
+  INS ea=0x1013A5C5C size=4 mnemonic=STR text=STR             W8, [X21,#0x30]
+  INS ea=0x1013A5C60 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013A5C64 size=4 mnemonic=STR text=STR             XZR, [X21,#0x70]
+  INS ea=0x1013A5C68 size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013A5C6C size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013A5C70 size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013A5C74 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013A5C78 size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013A5C7C size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x1013A5C80 size=4 mnemonic=RET text=RET
+  INS ea=0x1013A5C84 size=4 mnemonic=BL text=BL              sub_107C07424
+  INS ea=0x1013A5C88 size=4 mnemonic=B text=B               loc_1013A5BBC
+  CALL site=0x1013A5BA4 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013A5BCC mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013A5C14 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013A5C28 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013A5C40 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013A5C54 mnemonic=BL target=0x1013784E0 function=0x1013784E0:sub_1013784E0
+  CALL site=0x1013A5C84 mnemonic=BL target=0x107C07424 function=0x107C07424:sub_107C07424
+
+TARGET class=LazyObjectProperty runtime_va=0x101876AF0 ida_ea=0x1013A6AF0
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff0301d1f65701a9f44f02a9fd7b03a9
+  IDA_BYTES=ff0301d1f65701a9f44f02a9fd7b03a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013A6AF0
+  FUNCTION_END=0x1013A6BAC
+  FUNCTION_SIZE=0xBC
+  FUNCTION_NAME=sub_1013A6AF0
+  FUNCTION_DECODED_INSTRUCTIONS=43
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013A6AF0 size=4 mnemonic=SUB text=SUB             SP, SP, #0x40
+  INS ea=0x1013A6AF4 size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x30+var_20]
+  INS ea=0x1013A6AF8 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x30+var_10]
+  INS ea=0x1013A6AFC size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x30+var_s0]
+  INS ea=0x1013A6B00 size=4 mnemonic=ADD text=ADD             X29, SP, #0x30
+  INS ea=0x1013A6B04 size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013A6B08 size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013A6B0C size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013A6B10 size=4 mnemonic=MOV text=MOV             W0, #0x78 ; 'x'
+  INS ea=0x1013A6B14 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013A6B18 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013A6B1C size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013A6B20 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21B930
+  INS ea=0x1013A6B28 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013A6B2C size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013A6BA4
+  INS ea=0x1013A6B30 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21BC50
+  INS ea=0x1013A6B38 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013A6B3C size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013A6B40 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013A6B44 size=4 mnemonic=STP text=STP             XZR, XZR, [X21,#0x68]
+  INS ea=0x1013A6B48 size=8 mnemonic=ADRL text=ADRL            X8, off_10B638120
+  INS ea=0x1013A6B50 size=4 mnemonic=STR text=STR             X8, [X21]
+  INS ea=0x1013A6B54 size=4 mnemonic=LDR text=LDR             X8, [X22]
+  INS ea=0x1013A6B58 size=4 mnemonic=STR text=STR             X8, [SP,#0x30+var_28]
+  INS ea=0x1013A6B5C size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013A6B7C
+  INS ea=0x1013A6B60 size=4 mnemonic=ANDS text=ANDS            X0, X8, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013A6B64 size=4 mnemonic=B.EQ text=B.EQ            loc_1013A6B7C
+  INS ea=0x1013A6B68 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D5244C8
+  INS ea=0x1013A6B70 size=4 mnemonic=LDRB text=LDRB            W8, [X8]
+  INS ea=0x1013A6B74 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013A6B7C
+  INS ea=0x1013A6B78 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013A6B7C size=4 mnemonic=ADD text=ADD             X1, SP, #0x30+var_28
+  INS ea=0x1013A6B80 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013A6B84 size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013A6B88 size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013A6B8C size=4 mnemonic=BL text=BL              sub_1013D6AF8
+  INS ea=0x1013A6B90 size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x30+var_s0]
+  INS ea=0x1013A6B94 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x30+var_10]
+  INS ea=0x1013A6B98 size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x30+var_20]
+  INS ea=0x1013A6B9C size=4 mnemonic=ADD text=ADD             SP, SP, #0x40 ; '@'
+  INS ea=0x1013A6BA0 size=4 mnemonic=RET text=RET
+  INS ea=0x1013A6BA4 size=4 mnemonic=BL text=BL              sub_107C0742C
+  INS ea=0x1013A6BA8 size=4 mnemonic=B text=B               loc_1013A6B30
+  CALL site=0x1013A6B18 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013A6B40 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013A6B78 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013A6B8C mnemonic=BL target=0x1013D6AF8 function=0x1013D6AF8:sub_1013D6AF8
+  CALL site=0x1013A6BA4 mnemonic=BL target=0x107C0742C function=0x107C0742C:sub_107C0742C
+
+TARGET class=MapProperty runtime_va=0x101878FD0 ida_ea=0x1013A8FD0
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013A8FD0
+  FUNCTION_END=0x1013A90E4
+  FUNCTION_SIZE=0x114
+  FUNCTION_NAME=sub_1013A8FD0
+  FUNCTION_DECODED_INSTRUCTIONS=65
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013A8FD0 size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x1013A8FD4 size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013A8FD8 size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013A8FDC size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013A8FE0 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013A8FE4 size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013A8FE8 size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x1013A8FEC size=4 mnemonic=MOV text=MOV             X20, X2
+  INS ea=0x1013A8FF0 size=4 mnemonic=MOV text=MOV             X21, X1
+  INS ea=0x1013A8FF4 size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013A8FF8 size=4 mnemonic=MOV text=MOV             W0, #0xA0
+  INS ea=0x1013A8FFC size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013A9000 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013A9004 size=4 mnemonic=MOV text=MOV             X19, X0
+  INS ea=0x1013A9008 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21B948
+  INS ea=0x1013A9010 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013A9014 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013A90DC
+  INS ea=0x1013A9018 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21BC90
+  INS ea=0x1013A9020 size=4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x1013A9024 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013A9028 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013A902C size=4 mnemonic=STR text=STR             XZR, [X19,#0x68]
+  INS ea=0x1013A9030 size=8 mnemonic=ADRL text=ADRL            X23, off_10B638368
+  INS ea=0x1013A9038 size=4 mnemonic=STR text=STR             X23, [X19]
+  INS ea=0x1013A903C size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x1013A9040 size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_1013A904C
+  INS ea=0x1013A9044 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013A9048 size=4 mnemonic=B text=B               loc_1013A9098
+  INS ea=0x1013A904C size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x1013A9054 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013A9058 size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013A905C size=4 mnemonic=B.EQ text=B.EQ            loc_1013A9070
+  INS ea=0x1013A9060 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013A9070
+  INS ea=0x1013A9064 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013A9068 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013A906C size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013A9070 size=4 mnemonic=CBZ text=CBZ             X22, loc_1013A9084
+  INS ea=0x1013A9074 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013A9084
+  INS ea=0x1013A9078 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013A907C size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013A9080 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013A9084 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013A9088 size=4 mnemonic=CBZ text=CBZ             X22, loc_1013A9098
+  INS ea=0x1013A908C size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013A9098
+  INS ea=0x1013A9090 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013A9094 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013A9098 size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x1013A909C size=4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x1013A90A0 size=4 mnemonic=MOV text=MOV             X2, X21
+  INS ea=0x1013A90A4 size=4 mnemonic=MOV text=MOV             X3, X20
+  INS ea=0x1013A90A8 size=4 mnemonic=BL text=BL              sub_1013784E0
+  INS ea=0x1013A90AC size=4 mnemonic=MOV text=MOV             W8, #0x50 ; 'P'
+  INS ea=0x1013A90B0 size=4 mnemonic=STR text=STR             W8, [X19,#0x30]
+  INS ea=0x1013A90B4 size=4 mnemonic=STR text=STR             X23, [X19]
+  INS ea=0x1013A90B8 size=4 mnemonic=STP text=STP             XZR, XZR, [X19,#0x70]
+  INS ea=0x1013A90BC size=4 mnemonic=STRB text=STRB            WZR, [X19,#0x98]
+  INS ea=0x1013A90C0 size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013A90C4 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013A90C8 size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013A90CC size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013A90D0 size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013A90D4 size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x1013A90D8 size=4 mnemonic=RET text=RET
+  INS ea=0x1013A90DC size=4 mnemonic=BL text=BL              sub_107C07434
+  INS ea=0x1013A90E0 size=4 mnemonic=B text=B               loc_1013A9018
+  CALL site=0x1013A9000 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013A9028 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013A9068 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013A907C mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013A9094 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013A90A8 mnemonic=BL target=0x1013784E0 function=0x1013784E0:sub_1013784E0
+  CALL site=0x1013A90DC mnemonic=BL target=0x107C07434 function=0x107C07434:sub_107C07434
+
+TARGET class=MulticastInlineDelegateProperty runtime_va=0x101883A38 ida_ea=0x1013B3A38
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff0301d1f65701a9f44f02a9fd7b03a9
+  IDA_BYTES=ff0301d1f65701a9f44f02a9fd7b03a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013B3A38
+  FUNCTION_END=0x1013B3AF4
+  FUNCTION_SIZE=0xBC
+  FUNCTION_NAME=sub_1013B3A38
+  FUNCTION_DECODED_INSTRUCTIONS=43
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013B3A38 size=4 mnemonic=SUB text=SUB             SP, SP, #0x40
+  INS ea=0x1013B3A3C size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x30+var_20]
+  INS ea=0x1013B3A40 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x30+var_10]
+  INS ea=0x1013B3A44 size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x30+var_s0]
+  INS ea=0x1013B3A48 size=4 mnemonic=ADD text=ADD             X29, SP, #0x30
+  INS ea=0x1013B3A4C size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013B3A50 size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013B3A54 size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013B3A58 size=4 mnemonic=MOV text=MOV             W0, #0x78 ; 'x'
+  INS ea=0x1013B3A5C size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B3A60 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013B3A64 size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013B3A68 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21B958
+  INS ea=0x1013B3A70 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013B3A74 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B3AEC
+  INS ea=0x1013B3A78 size=8 mnemonic=ADRL text=ADRL            X2, qword_10D21BD10
+  INS ea=0x1013B3A80 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B3A84 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B3A88 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013B3A8C size=4 mnemonic=STP text=STP             XZR, XZR, [X21,#0x68]
+  INS ea=0x1013B3A90 size=8 mnemonic=ADRL text=ADRL            X8, off_10B638738
+  INS ea=0x1013B3A98 size=4 mnemonic=STR text=STR             X8, [X21]
+  INS ea=0x1013B3A9C size=4 mnemonic=LDR text=LDR             X8, [X22]
+  INS ea=0x1013B3AA0 size=4 mnemonic=STR text=STR             X8, [SP,#0x30+var_28]
+  INS ea=0x1013B3AA4 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B3AC4
+  INS ea=0x1013B3AA8 size=4 mnemonic=ANDS text=ANDS            X0, X8, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013B3AAC size=4 mnemonic=B.EQ text=B.EQ            loc_1013B3AC4
+  INS ea=0x1013B3AB0 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D5244C8
+  INS ea=0x1013B3AB8 size=4 mnemonic=LDRB text=LDRB            W8, [X8]
+  INS ea=0x1013B3ABC size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B3AC4
+  INS ea=0x1013B3AC0 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B3AC4 size=4 mnemonic=ADD text=ADD             X1, SP, #0x30+var_28
+  INS ea=0x1013B3AC8 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B3ACC size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013B3AD0 size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013B3AD4 size=4 mnemonic=BL text=BL              sub_1013D79B8
+  INS ea=0x1013B3AD8 size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x30+var_s0]
+  INS ea=0x1013B3ADC size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x30+var_10]
+  INS ea=0x1013B3AE0 size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x30+var_20]
+  INS ea=0x1013B3AE4 size=4 mnemonic=ADD text=ADD             SP, SP, #0x40 ; '@'
+  INS ea=0x1013B3AE8 size=4 mnemonic=RET text=RET
+  INS ea=0x1013B3AEC size=4 mnemonic=BL text=BL              sub_107C07454
+  INS ea=0x1013B3AF0 size=4 mnemonic=B text=B               loc_1013B3A78
+  CALL site=0x1013B3A60 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013B3A88 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013B3AC0 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B3AD4 mnemonic=BL target=0x1013D79B8 function=0x1013D79B8:sub_1013D79B8
+  CALL site=0x1013B3AEC mnemonic=BL target=0x107C07454 function=0x107C07454:sub_107C07454
+
+TARGET class=MulticastSparseDelegateProperty runtime_va=0x101884334 ida_ea=0x1013B4334
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff0301d1f65701a9f44f02a9fd7b03a9
+  IDA_BYTES=ff0301d1f65701a9f44f02a9fd7b03a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013B4334
+  FUNCTION_END=0x1013B43F0
+  FUNCTION_SIZE=0xBC
+  FUNCTION_NAME=sub_1013B4334
+  FUNCTION_DECODED_INSTRUCTIONS=43
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013B4334 size=4 mnemonic=SUB text=SUB             SP, SP, #0x40
+  INS ea=0x1013B4338 size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x30+var_20]
+  INS ea=0x1013B433C size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x30+var_10]
+  INS ea=0x1013B4340 size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x30+var_s0]
+  INS ea=0x1013B4344 size=4 mnemonic=ADD text=ADD             X29, SP, #0x30
+  INS ea=0x1013B4348 size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013B434C size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013B4350 size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013B4354 size=4 mnemonic=MOV text=MOV             W0, #0x78 ; 'x'
+  INS ea=0x1013B4358 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B435C size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013B4360 size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013B4364 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21B960
+  INS ea=0x1013B436C size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013B4370 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B43E8
+  INS ea=0x1013B4374 size=8 mnemonic=ADRL text=ADRL            X2, qword_10D21BD50
+  INS ea=0x1013B437C size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B4380 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B4384 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013B4388 size=4 mnemonic=STP text=STP             XZR, XZR, [X21,#0x68]
+  INS ea=0x1013B438C size=8 mnemonic=ADRL text=ADRL            X8, off_10B638918
+  INS ea=0x1013B4394 size=4 mnemonic=STR text=STR             X8, [X21]
+  INS ea=0x1013B4398 size=4 mnemonic=LDR text=LDR             X8, [X22]
+  INS ea=0x1013B439C size=4 mnemonic=STR text=STR             X8, [SP,#0x30+var_28]
+  INS ea=0x1013B43A0 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B43C0
+  INS ea=0x1013B43A4 size=4 mnemonic=ANDS text=ANDS            X0, X8, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013B43A8 size=4 mnemonic=B.EQ text=B.EQ            loc_1013B43C0
+  INS ea=0x1013B43AC size=8 mnemonic=ADRL text=ADRL            X8, byte_10D5244C8
+  INS ea=0x1013B43B4 size=4 mnemonic=LDRB text=LDRB            W8, [X8]
+  INS ea=0x1013B43B8 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B43C0
+  INS ea=0x1013B43BC size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B43C0 size=4 mnemonic=ADD text=ADD             X1, SP, #0x30+var_28
+  INS ea=0x1013B43C4 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B43C8 size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013B43CC size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013B43D0 size=4 mnemonic=BL text=BL              sub_1013D7AA8
+  INS ea=0x1013B43D4 size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x30+var_s0]
+  INS ea=0x1013B43D8 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x30+var_10]
+  INS ea=0x1013B43DC size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x30+var_20]
+  INS ea=0x1013B43E0 size=4 mnemonic=ADD text=ADD             SP, SP, #0x40 ; '@'
+  INS ea=0x1013B43E4 size=4 mnemonic=RET text=RET
+  INS ea=0x1013B43E8 size=4 mnemonic=BL text=BL              sub_107C07458
+  INS ea=0x1013B43EC size=4 mnemonic=B text=B               loc_1013B4374
+  CALL site=0x1013B435C mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013B4384 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013B43BC mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B43D0 mnemonic=BL target=0x1013D7AA8 function=0x1013D7AA8:sub_1013D7AA8
+  CALL site=0x1013B43E8 mnemonic=BL target=0x107C07458 function=0x107C07458:sub_107C07458
+
+TARGET class=NameProperty runtime_va=0x1018843F0 ida_ea=0x1013B43F0
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013B43F0
+  FUNCTION_END=0x1013B4510
+  FUNCTION_SIZE=0x120
+  FUNCTION_NAME=sub_1013B43F0
+  FUNCTION_DECODED_INSTRUCTIONS=68
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013B43F0 size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x1013B43F4 size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013B43F8 size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013B43FC size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013B4400 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013B4404 size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013B4408 size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x1013B440C size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013B4410 size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013B4414 size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013B4418 size=4 mnemonic=MOV text=MOV             W0, #0x70 ; 'p'
+  INS ea=0x1013B441C size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B4420 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013B4424 size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013B4428 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21B968
+  INS ea=0x1013B4430 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013B4434 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B4508
+  INS ea=0x1013B4438 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21BD90
+  INS ea=0x1013B4440 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B4444 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B4448 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013B444C size=4 mnemonic=STR text=STR             XZR, [X21,#0x68]
+  INS ea=0x1013B4450 size=8 mnemonic=ADRL text=ADRL            X23, off_10B638B00
+  INS ea=0x1013B4458 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013B445C size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x1013B4460 size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_1013B446C
+  INS ea=0x1013B4464 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013B4468 size=4 mnemonic=B text=B               loc_1013B44CC
+  INS ea=0x1013B446C size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x1013B4474 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B4478 size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013B447C size=4 mnemonic=B.EQ text=B.EQ            loc_1013B4490
+  INS ea=0x1013B4480 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B4490
+  INS ea=0x1013B4484 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B4488 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B448C size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B4490 size=4 mnemonic=CBZ text=CBZ             X22, loc_1013B44A4
+  INS ea=0x1013B4494 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B44A4
+  INS ea=0x1013B4498 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B449C size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B44A0 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B44A4 size=4 mnemonic=CBZ text=CBZ             X22, loc_1013B44B8
+  INS ea=0x1013B44A8 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B44B8
+  INS ea=0x1013B44AC size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B44B0 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B44B4 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B44B8 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013B44BC size=4 mnemonic=CBZ text=CBZ             X22, loc_1013B44CC
+  INS ea=0x1013B44C0 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B44CC
+  INS ea=0x1013B44C4 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B44C8 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B44CC size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x1013B44D0 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B44D4 size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013B44D8 size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013B44DC size=4 mnemonic=BL text=BL              sub_1013784E0
+  INS ea=0x1013B44E0 size=4 mnemonic=MOV text=MOV             W8, #8
+  INS ea=0x1013B44E4 size=4 mnemonic=STR text=STR             W8, [X21,#0x30]
+  INS ea=0x1013B44E8 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013B44EC size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013B44F0 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013B44F4 size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013B44F8 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013B44FC size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013B4500 size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x1013B4504 size=4 mnemonic=RET text=RET
+  INS ea=0x1013B4508 size=4 mnemonic=BL text=BL              sub_107C0745C
+  INS ea=0x1013B450C size=4 mnemonic=B text=B               loc_1013B4438
+  CALL site=0x1013B4420 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013B4448 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013B4488 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B449C mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B44B0 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B44C8 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B44DC mnemonic=BL target=0x1013784E0 function=0x1013784E0:sub_1013784E0
+  CALL site=0x1013B4508 mnemonic=BL target=0x107C0745C function=0x107C0745C:sub_107C0745C
+
+TARGET class=Int8Property runtime_va=0x101884CF0 ida_ea=0x1013B4CF0
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013B4CF0
+  FUNCTION_END=0x1013B4DE0
+  FUNCTION_SIZE=0xF0
+  FUNCTION_NAME=sub_1013B4CF0
+  FUNCTION_DECODED_INSTRUCTIONS=56
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013B4CF0 size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x1013B4CF4 size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013B4CF8 size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013B4CFC size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013B4D00 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013B4D04 size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013B4D08 size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x1013B4D0C size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013B4D10 size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013B4D14 size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013B4D18 size=4 mnemonic=MOV text=MOV             W0, #0x70 ; 'p'
+  INS ea=0x1013B4D1C size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B4D20 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013B4D24 size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013B4D28 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21B978
+  INS ea=0x1013B4D30 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013B4D34 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B4DD8
+  INS ea=0x1013B4D38 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21BE10
+  INS ea=0x1013B4D40 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B4D44 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B4D48 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013B4D4C size=4 mnemonic=STR text=STR             XZR, [X21,#0x68]
+  INS ea=0x1013B4D50 size=8 mnemonic=ADRL text=ADRL            X23, off_10B638F30
+  INS ea=0x1013B4D58 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013B4D5C size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x1013B4D60 size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_1013B4D6C
+  INS ea=0x1013B4D64 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013B4D68 size=4 mnemonic=B text=B               loc_1013B4DA4
+  INS ea=0x1013B4D6C size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x1013B4D74 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B4D78 size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013B4D7C size=4 mnemonic=B.EQ text=B.EQ            loc_1013B4D90
+  INS ea=0x1013B4D80 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B4D90
+  INS ea=0x1013B4D84 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B4D88 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B4D8C size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B4D90 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013B4D94 size=4 mnemonic=CBZ text=CBZ             X22, loc_1013B4DA4
+  INS ea=0x1013B4D98 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B4DA4
+  INS ea=0x1013B4D9C size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B4DA0 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B4DA4 size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x1013B4DA8 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B4DAC size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013B4DB0 size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013B4DB4 size=4 mnemonic=BL text=BL              sub_1013D7B98
+  INS ea=0x1013B4DB8 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013B4DBC size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013B4DC0 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013B4DC4 size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013B4DC8 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013B4DCC size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013B4DD0 size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x1013B4DD4 size=4 mnemonic=RET text=RET
+  INS ea=0x1013B4DD8 size=4 mnemonic=BL text=BL              sub_107C07468
+  INS ea=0x1013B4DDC size=4 mnemonic=B text=B               loc_1013B4D38
+  CALL site=0x1013B4D20 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013B4D48 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013B4D88 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B4DA0 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B4DB4 mnemonic=BL target=0x1013D7B98 function=0x1013D7B98:sub_1013D7B98
+  CALL site=0x1013B4DD8 mnemonic=BL target=0x107C07468 function=0x107C07468:sub_107C07468
+
+TARGET class=Int16Property runtime_va=0x101884E18 ida_ea=0x1013B4E18
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013B4E18
+  FUNCTION_END=0x1013B4F08
+  FUNCTION_SIZE=0xF0
+  FUNCTION_NAME=sub_1013B4E18
+  FUNCTION_DECODED_INSTRUCTIONS=56
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013B4E18 size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x1013B4E1C size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013B4E20 size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013B4E24 size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013B4E28 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013B4E2C size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013B4E30 size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x1013B4E34 size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013B4E38 size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013B4E3C size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013B4E40 size=4 mnemonic=MOV text=MOV             W0, #0x70 ; 'p'
+  INS ea=0x1013B4E44 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B4E48 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013B4E4C size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013B4E50 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21B980
+  INS ea=0x1013B4E58 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013B4E5C size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B4F00
+  INS ea=0x1013B4E60 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21BE50
+  INS ea=0x1013B4E68 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B4E6C size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B4E70 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013B4E74 size=4 mnemonic=STR text=STR             XZR, [X21,#0x68]
+  INS ea=0x1013B4E78 size=8 mnemonic=ADRL text=ADRL            X23, off_10B639170
+  INS ea=0x1013B4E80 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013B4E84 size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x1013B4E88 size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_1013B4E94
+  INS ea=0x1013B4E8C size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013B4E90 size=4 mnemonic=B text=B               loc_1013B4ECC
+  INS ea=0x1013B4E94 size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x1013B4E9C size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B4EA0 size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013B4EA4 size=4 mnemonic=B.EQ text=B.EQ            loc_1013B4EB8
+  INS ea=0x1013B4EA8 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B4EB8
+  INS ea=0x1013B4EAC size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B4EB0 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B4EB4 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B4EB8 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013B4EBC size=4 mnemonic=CBZ text=CBZ             X22, loc_1013B4ECC
+  INS ea=0x1013B4EC0 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B4ECC
+  INS ea=0x1013B4EC4 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B4EC8 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B4ECC size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x1013B4ED0 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B4ED4 size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013B4ED8 size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013B4EDC size=4 mnemonic=BL text=BL              sub_1013D7C84
+  INS ea=0x1013B4EE0 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013B4EE4 size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013B4EE8 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013B4EEC size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013B4EF0 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013B4EF4 size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013B4EF8 size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x1013B4EFC size=4 mnemonic=RET text=RET
+  INS ea=0x1013B4F00 size=4 mnemonic=BL text=BL              sub_107C07470
+  INS ea=0x1013B4F04 size=4 mnemonic=B text=B               loc_1013B4E60
+  CALL site=0x1013B4E48 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013B4E70 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013B4EB0 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B4EC8 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B4EDC mnemonic=BL target=0x1013D7C84 function=0x1013D7C84:sub_1013D7C84
+  CALL site=0x1013B4F00 mnemonic=BL target=0x107C07470 function=0x107C07470:sub_107C07470
+
+TARGET class=IntProperty runtime_va=0x101884F40 ida_ea=0x1013B4F40
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013B4F40
+  FUNCTION_END=0x1013B5030
+  FUNCTION_SIZE=0xF0
+  FUNCTION_NAME=sub_1013B4F40
+  FUNCTION_DECODED_INSTRUCTIONS=56
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013B4F40 size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x1013B4F44 size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013B4F48 size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013B4F4C size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013B4F50 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013B4F54 size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013B4F58 size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x1013B4F5C size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013B4F60 size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013B4F64 size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013B4F68 size=4 mnemonic=MOV text=MOV             W0, #0x70 ; 'p'
+  INS ea=0x1013B4F6C size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B4F70 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013B4F74 size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013B4F78 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21B988
+  INS ea=0x1013B4F80 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013B4F84 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B5028
+  INS ea=0x1013B4F88 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21BE90
+  INS ea=0x1013B4F90 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B4F94 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B4F98 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013B4F9C size=4 mnemonic=STR text=STR             XZR, [X21,#0x68]
+  INS ea=0x1013B4FA0 size=8 mnemonic=ADRL text=ADRL            X23, off_10B62A6E8
+  INS ea=0x1013B4FA8 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013B4FAC size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x1013B4FB0 size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_1013B4FBC
+  INS ea=0x1013B4FB4 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013B4FB8 size=4 mnemonic=B text=B               loc_1013B4FF4
+  INS ea=0x1013B4FBC size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x1013B4FC4 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B4FC8 size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013B4FCC size=4 mnemonic=B.EQ text=B.EQ            loc_1013B4FE0
+  INS ea=0x1013B4FD0 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B4FE0
+  INS ea=0x1013B4FD4 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B4FD8 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B4FDC size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B4FE0 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013B4FE4 size=4 mnemonic=CBZ text=CBZ             X22, loc_1013B4FF4
+  INS ea=0x1013B4FE8 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B4FF4
+  INS ea=0x1013B4FEC size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B4FF0 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B4FF4 size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x1013B4FF8 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B4FFC size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013B5000 size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013B5004 size=4 mnemonic=BL text=BL              sub_1012A27E8
+  INS ea=0x1013B5008 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013B500C size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013B5010 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013B5014 size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013B5018 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013B501C size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013B5020 size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x1013B5024 size=4 mnemonic=RET text=RET
+  INS ea=0x1013B5028 size=4 mnemonic=BL text=BL              sub_107C07478
+  INS ea=0x1013B502C size=4 mnemonic=B text=B               loc_1013B4F88
+  CALL site=0x1013B4F70 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013B4F98 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013B4FD8 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B4FF0 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B5004 mnemonic=BL target=0x1012A27E8 function=0x1012A27E8:sub_1012A27E8
+  CALL site=0x1013B5028 mnemonic=BL target=0x107C07478 function=0x107C07478:sub_107C07478
+
+TARGET class=Int64Property runtime_va=0x101885068 ida_ea=0x1013B5068
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013B5068
+  FUNCTION_END=0x1013B5158
+  FUNCTION_SIZE=0xF0
+  FUNCTION_NAME=sub_1013B5068
+  FUNCTION_DECODED_INSTRUCTIONS=56
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013B5068 size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x1013B506C size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013B5070 size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013B5074 size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013B5078 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013B507C size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013B5080 size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x1013B5084 size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013B5088 size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013B508C size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013B5090 size=4 mnemonic=MOV text=MOV             W0, #0x70 ; 'p'
+  INS ea=0x1013B5094 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B5098 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013B509C size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013B50A0 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21B990
+  INS ea=0x1013B50A8 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013B50AC size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B5150
+  INS ea=0x1013B50B0 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21BED0
+  INS ea=0x1013B50B8 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B50BC size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B50C0 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013B50C4 size=4 mnemonic=STR text=STR             XZR, [X21,#0x68]
+  INS ea=0x1013B50C8 size=8 mnemonic=ADRL text=ADRL            X23, off_10B62B148
+  INS ea=0x1013B50D0 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013B50D4 size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x1013B50D8 size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_1013B50E4
+  INS ea=0x1013B50DC size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013B50E0 size=4 mnemonic=B text=B               loc_1013B511C
+  INS ea=0x1013B50E4 size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x1013B50EC size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B50F0 size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013B50F4 size=4 mnemonic=B.EQ text=B.EQ            loc_1013B5108
+  INS ea=0x1013B50F8 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B5108
+  INS ea=0x1013B50FC size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B5100 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B5104 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B5108 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013B510C size=4 mnemonic=CBZ text=CBZ             X22, loc_1013B511C
+  INS ea=0x1013B5110 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B511C
+  INS ea=0x1013B5114 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B5118 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B511C size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x1013B5120 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B5124 size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013B5128 size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013B512C size=4 mnemonic=BL text=BL              sub_1012A508C
+  INS ea=0x1013B5130 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013B5134 size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013B5138 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013B513C size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013B5140 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013B5144 size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013B5148 size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x1013B514C size=4 mnemonic=RET text=RET
+  INS ea=0x1013B5150 size=4 mnemonic=BL text=BL              sub_107C07480
+  INS ea=0x1013B5154 size=4 mnemonic=B text=B               loc_1013B50B0
+  CALL site=0x1013B5098 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013B50C0 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013B5100 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B5118 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B512C mnemonic=BL target=0x1012A508C function=0x1012A508C:sub_1012A508C
+  CALL site=0x1013B5150 mnemonic=BL target=0x107C07480 function=0x107C07480:sub_107C07480
+
+TARGET class=UInt16Property runtime_va=0x101885190 ida_ea=0x1013B5190
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013B5190
+  FUNCTION_END=0x1013B5280
+  FUNCTION_SIZE=0xF0
+  FUNCTION_NAME=sub_1013B5190
+  FUNCTION_DECODED_INSTRUCTIONS=56
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013B5190 size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x1013B5194 size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013B5198 size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013B519C size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013B51A0 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013B51A4 size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013B51A8 size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x1013B51AC size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013B51B0 size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013B51B4 size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013B51B8 size=4 mnemonic=MOV text=MOV             W0, #0x70 ; 'p'
+  INS ea=0x1013B51BC size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B51C0 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013B51C4 size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013B51C8 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21B998
+  INS ea=0x1013B51D0 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013B51D4 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B5278
+  INS ea=0x1013B51D8 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21BF10
+  INS ea=0x1013B51E0 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B51E4 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B51E8 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013B51EC size=4 mnemonic=STR text=STR             XZR, [X21,#0x68]
+  INS ea=0x1013B51F0 size=8 mnemonic=ADRL text=ADRL            X23, off_10B6393B0
+  INS ea=0x1013B51F8 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013B51FC size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x1013B5200 size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_1013B520C
+  INS ea=0x1013B5204 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013B5208 size=4 mnemonic=B text=B               loc_1013B5244
+  INS ea=0x1013B520C size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x1013B5214 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B5218 size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013B521C size=4 mnemonic=B.EQ text=B.EQ            loc_1013B5230
+  INS ea=0x1013B5220 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B5230
+  INS ea=0x1013B5224 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B5228 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B522C size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B5230 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013B5234 size=4 mnemonic=CBZ text=CBZ             X22, loc_1013B5244
+  INS ea=0x1013B5238 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B5244
+  INS ea=0x1013B523C size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B5240 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B5244 size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x1013B5248 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B524C size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013B5250 size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013B5254 size=4 mnemonic=BL text=BL              sub_1013D7D70
+  INS ea=0x1013B5258 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013B525C size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013B5260 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013B5264 size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013B5268 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013B526C size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013B5270 size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x1013B5274 size=4 mnemonic=RET text=RET
+  INS ea=0x1013B5278 size=4 mnemonic=BL text=BL              sub_107C07488
+  INS ea=0x1013B527C size=4 mnemonic=B text=B               loc_1013B51D8
+  CALL site=0x1013B51C0 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013B51E8 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013B5228 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B5240 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B5254 mnemonic=BL target=0x1013D7D70 function=0x1013D7D70:sub_1013D7D70
+  CALL site=0x1013B5278 mnemonic=BL target=0x107C07488 function=0x107C07488:sub_107C07488
+
+TARGET class=UInt32Property runtime_va=0x1018852B8 ida_ea=0x1013B52B8
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013B52B8
+  FUNCTION_END=0x1013B53A8
+  FUNCTION_SIZE=0xF0
+  FUNCTION_NAME=sub_1013B52B8
+  FUNCTION_DECODED_INSTRUCTIONS=56
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013B52B8 size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x1013B52BC size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013B52C0 size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013B52C4 size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013B52C8 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013B52CC size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013B52D0 size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x1013B52D4 size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013B52D8 size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013B52DC size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013B52E0 size=4 mnemonic=MOV text=MOV             W0, #0x70 ; 'p'
+  INS ea=0x1013B52E4 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B52E8 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013B52EC size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013B52F0 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21B9A0
+  INS ea=0x1013B52F8 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013B52FC size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B53A0
+  INS ea=0x1013B5300 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21BF50
+  INS ea=0x1013B5308 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B530C size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B5310 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013B5314 size=4 mnemonic=STR text=STR             XZR, [X21,#0x68]
+  INS ea=0x1013B5318 size=8 mnemonic=ADRL text=ADRL            X23, off_10B62ABE8
+  INS ea=0x1013B5320 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013B5324 size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x1013B5328 size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_1013B5334
+  INS ea=0x1013B532C size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013B5330 size=4 mnemonic=B text=B               loc_1013B536C
+  INS ea=0x1013B5334 size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x1013B533C size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B5340 size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013B5344 size=4 mnemonic=B.EQ text=B.EQ            loc_1013B5358
+  INS ea=0x1013B5348 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B5358
+  INS ea=0x1013B534C size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B5350 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B5354 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B5358 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013B535C size=4 mnemonic=CBZ text=CBZ             X22, loc_1013B536C
+  INS ea=0x1013B5360 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B536C
+  INS ea=0x1013B5364 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B5368 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B536C size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x1013B5370 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B5374 size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013B5378 size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013B537C size=4 mnemonic=BL text=BL              sub_1012A3F74
+  INS ea=0x1013B5380 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013B5384 size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013B5388 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013B538C size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013B5390 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013B5394 size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013B5398 size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x1013B539C size=4 mnemonic=RET text=RET
+  INS ea=0x1013B53A0 size=4 mnemonic=BL text=BL              sub_107C07490
+  INS ea=0x1013B53A4 size=4 mnemonic=B text=B               loc_1013B5300
+  CALL site=0x1013B52E8 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013B5310 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013B5350 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B5368 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B537C mnemonic=BL target=0x1012A3F74 function=0x1012A3F74:sub_1012A3F74
+  CALL site=0x1013B53A0 mnemonic=BL target=0x107C07490 function=0x107C07490:sub_107C07490
+
+TARGET class=UInt64Property runtime_va=0x1018853E0 ida_ea=0x1013B53E0
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013B53E0
+  FUNCTION_END=0x1013B54D0
+  FUNCTION_SIZE=0xF0
+  FUNCTION_NAME=sub_1013B53E0
+  FUNCTION_DECODED_INSTRUCTIONS=56
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013B53E0 size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x1013B53E4 size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013B53E8 size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013B53EC size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013B53F0 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013B53F4 size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013B53F8 size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x1013B53FC size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013B5400 size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013B5404 size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013B5408 size=4 mnemonic=MOV text=MOV             W0, #0x70 ; 'p'
+  INS ea=0x1013B540C size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B5410 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013B5414 size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013B5418 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21B9A8
+  INS ea=0x1013B5420 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013B5424 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B54C8
+  INS ea=0x1013B5428 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21BF90
+  INS ea=0x1013B5430 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B5434 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B5438 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013B543C size=4 mnemonic=STR text=STR             XZR, [X21,#0x68]
+  INS ea=0x1013B5440 size=8 mnemonic=ADRL text=ADRL            X23, off_10B62B608
+  INS ea=0x1013B5448 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013B544C size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x1013B5450 size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_1013B545C
+  INS ea=0x1013B5454 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013B5458 size=4 mnemonic=B text=B               loc_1013B5494
+  INS ea=0x1013B545C size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x1013B5464 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B5468 size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013B546C size=4 mnemonic=B.EQ text=B.EQ            loc_1013B5480
+  INS ea=0x1013B5470 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B5480
+  INS ea=0x1013B5474 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B5478 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B547C size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B5480 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013B5484 size=4 mnemonic=CBZ text=CBZ             X22, loc_1013B5494
+  INS ea=0x1013B5488 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B5494
+  INS ea=0x1013B548C size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B5490 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B5494 size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x1013B5498 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B549C size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013B54A0 size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013B54A4 size=4 mnemonic=BL text=BL              sub_1012A66F8
+  INS ea=0x1013B54A8 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013B54AC size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013B54B0 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013B54B4 size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013B54B8 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013B54BC size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013B54C0 size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x1013B54C4 size=4 mnemonic=RET text=RET
+  INS ea=0x1013B54C8 size=4 mnemonic=BL text=BL              sub_107C07498
+  INS ea=0x1013B54CC size=4 mnemonic=B text=B               loc_1013B5428
+  CALL site=0x1013B5410 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013B5438 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013B5478 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B5490 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B54A4 mnemonic=BL target=0x1012A66F8 function=0x1012A66F8:sub_1012A66F8
+  CALL site=0x1013B54C8 mnemonic=BL target=0x107C07498 function=0x107C07498:sub_107C07498
+
+TARGET class=FloatProperty runtime_va=0x101885508 ida_ea=0x1013B5508
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013B5508
+  FUNCTION_END=0x1013B55F8
+  FUNCTION_SIZE=0xF0
+  FUNCTION_NAME=sub_1013B5508
+  FUNCTION_DECODED_INSTRUCTIONS=56
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013B5508 size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x1013B550C size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013B5510 size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013B5514 size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013B5518 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013B551C size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013B5520 size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x1013B5524 size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013B5528 size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013B552C size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013B5530 size=4 mnemonic=MOV text=MOV             W0, #0x70 ; 'p'
+  INS ea=0x1013B5534 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B5538 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013B553C size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013B5540 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21B9B0
+  INS ea=0x1013B5548 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013B554C size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B55F0
+  INS ea=0x1013B5550 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21BFD0
+  INS ea=0x1013B5558 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B555C size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B5560 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013B5564 size=4 mnemonic=STR text=STR             XZR, [X21,#0x68]
+  INS ea=0x1013B5568 size=8 mnemonic=ADRL text=ADRL            X23, off_10B62BB48
+  INS ea=0x1013B5570 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013B5574 size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x1013B5578 size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_1013B5584
+  INS ea=0x1013B557C size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013B5580 size=4 mnemonic=B text=B               loc_1013B55BC
+  INS ea=0x1013B5584 size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x1013B558C size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B5590 size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013B5594 size=4 mnemonic=B.EQ text=B.EQ            loc_1013B55A8
+  INS ea=0x1013B5598 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B55A8
+  INS ea=0x1013B559C size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B55A0 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B55A4 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B55A8 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013B55AC size=4 mnemonic=CBZ text=CBZ             X22, loc_1013B55BC
+  INS ea=0x1013B55B0 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B55BC
+  INS ea=0x1013B55B4 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B55B8 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B55BC size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x1013B55C0 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B55C4 size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013B55C8 size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013B55CC size=4 mnemonic=BL text=BL              sub_1012A7C7C
+  INS ea=0x1013B55D0 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013B55D4 size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013B55D8 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013B55DC size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013B55E0 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013B55E4 size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013B55E8 size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x1013B55EC size=4 mnemonic=RET text=RET
+  INS ea=0x1013B55F0 size=4 mnemonic=BL text=BL              sub_107C074A0
+  INS ea=0x1013B55F4 size=4 mnemonic=B text=B               loc_1013B5550
+  CALL site=0x1013B5538 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013B5560 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013B55A0 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B55B8 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B55CC mnemonic=BL target=0x1012A7C7C function=0x1012A7C7C:sub_1012A7C7C
+  CALL site=0x1013B55F0 mnemonic=BL target=0x107C074A0 function=0x107C074A0:sub_107C074A0
+
+TARGET class=DoubleProperty runtime_va=0x101885630 ida_ea=0x1013B5630
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013B5630
+  FUNCTION_END=0x1013B5720
+  FUNCTION_SIZE=0xF0
+  FUNCTION_NAME=sub_1013B5630
+  FUNCTION_DECODED_INSTRUCTIONS=56
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013B5630 size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x1013B5634 size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013B5638 size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013B563C size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013B5640 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013B5644 size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013B5648 size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x1013B564C size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013B5650 size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013B5654 size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013B5658 size=4 mnemonic=MOV text=MOV             W0, #0x70 ; 'p'
+  INS ea=0x1013B565C size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B5660 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013B5664 size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013B5668 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21B9B8
+  INS ea=0x1013B5670 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013B5674 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B5718
+  INS ea=0x1013B5678 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21C010
+  INS ea=0x1013B5680 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B5684 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B5688 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013B568C size=4 mnemonic=STR text=STR             XZR, [X21,#0x68]
+  INS ea=0x1013B5690 size=8 mnemonic=ADRL text=ADRL            X23, off_10B62C068
+  INS ea=0x1013B5698 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013B569C size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x1013B56A0 size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_1013B56AC
+  INS ea=0x1013B56A4 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013B56A8 size=4 mnemonic=B text=B               loc_1013B56E4
+  INS ea=0x1013B56AC size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x1013B56B4 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B56B8 size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013B56BC size=4 mnemonic=B.EQ text=B.EQ            loc_1013B56D0
+  INS ea=0x1013B56C0 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B56D0
+  INS ea=0x1013B56C4 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B56C8 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B56CC size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B56D0 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013B56D4 size=4 mnemonic=CBZ text=CBZ             X22, loc_1013B56E4
+  INS ea=0x1013B56D8 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B56E4
+  INS ea=0x1013B56DC size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B56E0 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B56E4 size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x1013B56E8 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B56EC size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013B56F0 size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013B56F4 size=4 mnemonic=BL text=BL              sub_1012A8F30
+  INS ea=0x1013B56F8 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013B56FC size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013B5700 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013B5704 size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013B5708 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013B570C size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013B5710 size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x1013B5714 size=4 mnemonic=RET text=RET
+  INS ea=0x1013B5718 size=4 mnemonic=BL text=BL              sub_107C074A8
+  INS ea=0x1013B571C size=4 mnemonic=B text=B               loc_1013B5678
+  CALL site=0x1013B5660 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013B5688 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013B56C8 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B56E0 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B56F4 mnemonic=BL target=0x1012A8F30 function=0x1012A8F30:sub_1012A8F30
+  CALL site=0x1013B5718 mnemonic=BL target=0x107C074A8 function=0x107C074A8:sub_107C074A8
+
+TARGET class=ObjectProperty runtime_va=0x101886914 ida_ea=0x1013B6914
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff0301d1f65701a9f44f02a9fd7b03a9
+  IDA_BYTES=ff0301d1f65701a9f44f02a9fd7b03a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013B6914
+  FUNCTION_END=0x1013B69D0
+  FUNCTION_SIZE=0xBC
+  FUNCTION_NAME=sub_1013B6914
+  FUNCTION_DECODED_INSTRUCTIONS=43
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013B6914 size=4 mnemonic=SUB text=SUB             SP, SP, #0x40
+  INS ea=0x1013B6918 size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x30+var_20]
+  INS ea=0x1013B691C size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x30+var_10]
+  INS ea=0x1013B6920 size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x30+var_s0]
+  INS ea=0x1013B6924 size=4 mnemonic=ADD text=ADD             X29, SP, #0x30
+  INS ea=0x1013B6928 size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013B692C size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013B6930 size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013B6934 size=4 mnemonic=MOV text=MOV             W0, #0x78 ; 'x'
+  INS ea=0x1013B6938 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B693C size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013B6940 size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013B6944 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21B9C8
+  INS ea=0x1013B694C size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013B6950 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B69C8
+  INS ea=0x1013B6954 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21C090
+  INS ea=0x1013B695C size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B6960 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B6964 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013B6968 size=4 mnemonic=STP text=STP             XZR, XZR, [X21,#0x68]
+  INS ea=0x1013B696C size=8 mnemonic=ADRL text=ADRL            X8, off_10B6395F0
+  INS ea=0x1013B6974 size=4 mnemonic=STR text=STR             X8, [X21]
+  INS ea=0x1013B6978 size=4 mnemonic=LDR text=LDR             X8, [X22]
+  INS ea=0x1013B697C size=4 mnemonic=STR text=STR             X8, [SP,#0x30+var_28]
+  INS ea=0x1013B6980 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B69A0
+  INS ea=0x1013B6984 size=4 mnemonic=ANDS text=ANDS            X0, X8, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013B6988 size=4 mnemonic=B.EQ text=B.EQ            loc_1013B69A0
+  INS ea=0x1013B698C size=8 mnemonic=ADRL text=ADRL            X8, byte_10D5244C8
+  INS ea=0x1013B6994 size=4 mnemonic=LDRB text=LDRB            W8, [X8]
+  INS ea=0x1013B6998 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B69A0
+  INS ea=0x1013B699C size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B69A0 size=4 mnemonic=ADD text=ADD             X1, SP, #0x30+var_28
+  INS ea=0x1013B69A4 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B69A8 size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013B69AC size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013B69B0 size=4 mnemonic=BL text=BL              sub_1012A9004
+  INS ea=0x1013B69B4 size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x30+var_s0]
+  INS ea=0x1013B69B8 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x30+var_10]
+  INS ea=0x1013B69BC size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x30+var_20]
+  INS ea=0x1013B69C0 size=4 mnemonic=ADD text=ADD             SP, SP, #0x40 ; '@'
+  INS ea=0x1013B69C4 size=4 mnemonic=RET text=RET
+  INS ea=0x1013B69C8 size=4 mnemonic=BL text=BL              sub_107C074B0
+  INS ea=0x1013B69CC size=4 mnemonic=B text=B               loc_1013B6954
+  CALL site=0x1013B693C mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013B6964 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013B699C mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B69B0 mnemonic=BL target=0x1012A9004 function=0x1012A9004:sub_1012A9004
+  CALL site=0x1013B69C8 mnemonic=BL target=0x107C074B0 function=0x107C074B0:sub_107C074B0
+
+TARGET class=OptionalProperty runtime_va=0x10188838C ida_ea=0x1013B838C
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013B838C
+  FUNCTION_END=0x1013B8480
+  FUNCTION_SIZE=0xF4
+  FUNCTION_NAME=sub_1013B838C
+  FUNCTION_DECODED_INSTRUCTIONS=57
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013B838C size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x1013B8390 size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013B8394 size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013B8398 size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013B839C size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013B83A0 size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013B83A4 size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x1013B83A8 size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013B83AC size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013B83B0 size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013B83B4 size=4 mnemonic=MOV text=MOV             W0, #0x78 ; 'x'
+  INS ea=0x1013B83B8 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B83BC size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013B83C0 size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013B83C4 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21B9E0
+  INS ea=0x1013B83CC size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013B83D0 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B8478
+  INS ea=0x1013B83D4 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21C0D0
+  INS ea=0x1013B83DC size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B83E0 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013B83E4 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013B83E8 size=4 mnemonic=STP text=STP             XZR, XZR, [X21,#0x68]
+  INS ea=0x1013B83EC size=8 mnemonic=ADRL text=ADRL            X23, off_10B6398B8
+  INS ea=0x1013B83F4 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013B83F8 size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x1013B83FC size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_1013B8408
+  INS ea=0x1013B8400 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013B8404 size=4 mnemonic=B text=B               loc_1013B8440
+  INS ea=0x1013B8408 size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x1013B8410 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B8414 size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013B8418 size=4 mnemonic=B.EQ text=B.EQ            loc_1013B842C
+  INS ea=0x1013B841C size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B842C
+  INS ea=0x1013B8420 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B8424 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B8428 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013B842C size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013B8430 size=4 mnemonic=CBZ text=CBZ             X22, loc_1013B8440
+  INS ea=0x1013B8434 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013B8440
+  INS ea=0x1013B8438 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013B843C size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013B8440 size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x1013B8444 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013B8448 size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013B844C size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013B8450 size=4 mnemonic=BL text=BL              sub_1013784E0
+  INS ea=0x1013B8454 size=4 mnemonic=STR text=STR             XZR, [X21,#0x70]
+  INS ea=0x1013B8458 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013B845C size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013B8460 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013B8464 size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013B8468 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013B846C size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013B8470 size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x1013B8474 size=4 mnemonic=RET text=RET
+  INS ea=0x1013B8478 size=4 mnemonic=BL text=BL              sub_107C074B8
+  INS ea=0x1013B847C size=4 mnemonic=B text=B               loc_1013B83D4
+  CALL site=0x1013B83BC mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013B83E4 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013B8424 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B843C mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013B8450 mnemonic=BL target=0x1013784E0 function=0x1013784E0:sub_1013784E0
+  CALL site=0x1013B8478 mnemonic=BL target=0x107C074B8 function=0x107C074B8:sub_107C074B8
+
+TARGET class=SetProperty runtime_va=0x1018920A8 ida_ea=0x1013C20A8
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013C20A8
+  FUNCTION_END=0x1013C21B8
+  FUNCTION_SIZE=0x110
+  FUNCTION_NAME=sub_1013C20A8
+  FUNCTION_DECODED_INSTRUCTIONS=64
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013C20A8 size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x1013C20AC size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013C20B0 size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013C20B4 size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013C20B8 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013C20BC size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013C20C0 size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x1013C20C4 size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013C20C8 size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013C20CC size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013C20D0 size=4 mnemonic=MOV text=MOV             W0, #0x90
+  INS ea=0x1013C20D4 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013C20D8 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013C20DC size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013C20E0 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21BA08
+  INS ea=0x1013C20E8 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013C20EC size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013C21B0
+  INS ea=0x1013C20F0 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21C110
+  INS ea=0x1013C20F8 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013C20FC size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013C2100 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013C2104 size=4 mnemonic=STR text=STR             XZR, [X21,#0x68]
+  INS ea=0x1013C2108 size=8 mnemonic=ADRL text=ADRL            X23, off_10B63ABA8
+  INS ea=0x1013C2110 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013C2114 size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x1013C2118 size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_1013C2124
+  INS ea=0x1013C211C size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013C2120 size=4 mnemonic=B text=B               loc_1013C2170
+  INS ea=0x1013C2124 size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x1013C212C size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013C2130 size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013C2134 size=4 mnemonic=B.EQ text=B.EQ            loc_1013C2148
+  INS ea=0x1013C2138 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013C2148
+  INS ea=0x1013C213C size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013C2140 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013C2144 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013C2148 size=4 mnemonic=CBZ text=CBZ             X22, loc_1013C215C
+  INS ea=0x1013C214C size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013C215C
+  INS ea=0x1013C2150 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013C2154 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013C2158 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013C215C size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013C2160 size=4 mnemonic=CBZ text=CBZ             X22, loc_1013C2170
+  INS ea=0x1013C2164 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013C2170
+  INS ea=0x1013C2168 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013C216C size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013C2170 size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x1013C2174 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013C2178 size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013C217C size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013C2180 size=4 mnemonic=BL text=BL              sub_1013784E0
+  INS ea=0x1013C2184 size=4 mnemonic=MOV text=MOV             W8, #0x50 ; 'P'
+  INS ea=0x1013C2188 size=4 mnemonic=STR text=STR             W8, [X21,#0x30]
+  INS ea=0x1013C218C size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013C2190 size=4 mnemonic=STR text=STR             XZR, [X21,#0x70]
+  INS ea=0x1013C2194 size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013C2198 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013C219C size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013C21A0 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013C21A4 size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013C21A8 size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x1013C21AC size=4 mnemonic=RET text=RET
+  INS ea=0x1013C21B0 size=4 mnemonic=BL text=BL              sub_107C074CC
+  INS ea=0x1013C21B4 size=4 mnemonic=B text=B               loc_1013C20F0
+  CALL site=0x1013C20D8 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013C2100 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013C2140 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013C2154 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013C216C mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013C2180 mnemonic=BL target=0x1013784E0 function=0x1013784E0:sub_1013784E0
+  CALL site=0x1013C21B0 mnemonic=BL target=0x107C074CC function=0x107C074CC:sub_107C074CC
+
+TARGET class=SoftClassProperty runtime_va=0x101896630 ida_ea=0x1013C6630
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013C6630
+  FUNCTION_END=0x1013C6728
+  FUNCTION_SIZE=0xF8
+  FUNCTION_NAME=sub_1013C6630
+  FUNCTION_DECODED_INSTRUCTIONS=58
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013C6630 size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x1013C6634 size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013C6638 size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013C663C size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013C6640 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013C6644 size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013C6648 size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x1013C664C size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013C6650 size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013C6654 size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013C6658 size=4 mnemonic=MOV text=MOV             W0, #0x80
+  INS ea=0x1013C665C size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013C6660 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013C6664 size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013C6668 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21BA10
+  INS ea=0x1013C6670 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013C6674 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013C6720
+  INS ea=0x1013C6678 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21C150
+  INS ea=0x1013C6680 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013C6684 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013C6688 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013C668C size=4 mnemonic=STP text=STP             XZR, XZR, [X21,#0x68]
+  INS ea=0x1013C6690 size=8 mnemonic=ADRL text=ADRL            X23, off_10B63AD98
+  INS ea=0x1013C6698 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013C669C size=4 mnemonic=STR text=STR             XZR, [X21,#0x78]
+  INS ea=0x1013C66A0 size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x1013C66A4 size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_1013C66B0
+  INS ea=0x1013C66A8 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013C66AC size=4 mnemonic=B text=B               loc_1013C66E8
+  INS ea=0x1013C66B0 size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x1013C66B8 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013C66BC size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013C66C0 size=4 mnemonic=B.EQ text=B.EQ            loc_1013C66D4
+  INS ea=0x1013C66C4 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013C66D4
+  INS ea=0x1013C66C8 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013C66CC size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013C66D0 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013C66D4 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013C66D8 size=4 mnemonic=CBZ text=CBZ             X22, loc_1013C66E8
+  INS ea=0x1013C66DC size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013C66E8
+  INS ea=0x1013C66E0 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013C66E4 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013C66E8 size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x1013C66EC size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013C66F0 size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013C66F4 size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013C66F8 size=4 mnemonic=BL text=BL              sub_1012A90E0
+  INS ea=0x1013C66FC size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013C6700 size=4 mnemonic=STR text=STR             XZR, [X21,#0x78]
+  INS ea=0x1013C6704 size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013C6708 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013C670C size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013C6710 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013C6714 size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013C6718 size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x1013C671C size=4 mnemonic=RET text=RET
+  INS ea=0x1013C6720 size=4 mnemonic=BL text=BL              sub_107C074D4
+  INS ea=0x1013C6724 size=4 mnemonic=B text=B               loc_1013C6678
+  CALL site=0x1013C6660 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013C6688 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013C66CC mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013C66E4 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013C66F8 mnemonic=BL target=0x1012A90E0 function=0x1012A90E0:sub_1012A90E0
+  CALL site=0x1013C6720 mnemonic=BL target=0x107C074D4 function=0x107C074D4:sub_107C074D4
+
+TARGET class=SoftObjectProperty runtime_va=0x101896FA0 ida_ea=0x1013C6FA0
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff0301d1f65701a9f44f02a9fd7b03a9
+  IDA_BYTES=ff0301d1f65701a9f44f02a9fd7b03a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013C6FA0
+  FUNCTION_END=0x1013C705C
+  FUNCTION_SIZE=0xBC
+  FUNCTION_NAME=sub_1013C6FA0
+  FUNCTION_DECODED_INSTRUCTIONS=43
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013C6FA0 size=4 mnemonic=SUB text=SUB             SP, SP, #0x40
+  INS ea=0x1013C6FA4 size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x30+var_20]
+  INS ea=0x1013C6FA8 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x30+var_10]
+  INS ea=0x1013C6FAC size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x30+var_s0]
+  INS ea=0x1013C6FB0 size=4 mnemonic=ADD text=ADD             X29, SP, #0x30
+  INS ea=0x1013C6FB4 size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013C6FB8 size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013C6FBC size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013C6FC0 size=4 mnemonic=MOV text=MOV             W0, #0x78 ; 'x'
+  INS ea=0x1013C6FC4 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013C6FC8 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013C6FCC size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013C6FD0 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21BA18
+  INS ea=0x1013C6FD8 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013C6FDC size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013C7054
+  INS ea=0x1013C6FE0 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21C190
+  INS ea=0x1013C6FE8 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013C6FEC size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013C6FF0 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013C6FF4 size=4 mnemonic=STP text=STP             XZR, XZR, [X21,#0x68]
+  INS ea=0x1013C6FF8 size=8 mnemonic=ADRL text=ADRL            X8, off_10B63AFA0
+  INS ea=0x1013C7000 size=4 mnemonic=STR text=STR             X8, [X21]
+  INS ea=0x1013C7004 size=4 mnemonic=LDR text=LDR             X8, [X22]
+  INS ea=0x1013C7008 size=4 mnemonic=STR text=STR             X8, [SP,#0x30+var_28]
+  INS ea=0x1013C700C size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013C702C
+  INS ea=0x1013C7010 size=4 mnemonic=ANDS text=ANDS            X0, X8, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013C7014 size=4 mnemonic=B.EQ text=B.EQ            loc_1013C702C
+  INS ea=0x1013C7018 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D5244C8
+  INS ea=0x1013C7020 size=4 mnemonic=LDRB text=LDRB            W8, [X8]
+  INS ea=0x1013C7024 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013C702C
+  INS ea=0x1013C7028 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013C702C size=4 mnemonic=ADD text=ADD             X1, SP, #0x30+var_28
+  INS ea=0x1013C7030 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013C7034 size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013C7038 size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013C703C size=4 mnemonic=BL text=BL              sub_1012A90E0
+  INS ea=0x1013C7040 size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x30+var_s0]
+  INS ea=0x1013C7044 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x30+var_10]
+  INS ea=0x1013C7048 size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x30+var_20]
+  INS ea=0x1013C704C size=4 mnemonic=ADD text=ADD             SP, SP, #0x40 ; '@'
+  INS ea=0x1013C7050 size=4 mnemonic=RET text=RET
+  INS ea=0x1013C7054 size=4 mnemonic=BL text=BL              sub_107C074E0
+  INS ea=0x1013C7058 size=4 mnemonic=B text=B               loc_1013C6FE0
+  CALL site=0x1013C6FC8 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013C6FF0 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013C7028 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013C703C mnemonic=BL target=0x1012A90E0 function=0x1012A90E0:sub_1012A90E0
+  CALL site=0x1013C7054 mnemonic=BL target=0x107C074E0 function=0x107C074E0:sub_107C074E0
+
+TARGET class=StructProperty runtime_va=0x101898ACC ida_ea=0x1013C8ACC
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013C8ACC
+  FUNCTION_END=0x1013C8BCC
+  FUNCTION_SIZE=0x100
+  FUNCTION_NAME=sub_1013C8ACC
+  FUNCTION_DECODED_INSTRUCTIONS=60
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013C8ACC size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x1013C8AD0 size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013C8AD4 size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013C8AD8 size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013C8ADC size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013C8AE0 size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013C8AE4 size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x1013C8AE8 size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013C8AEC size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013C8AF0 size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013C8AF4 size=4 mnemonic=MOV text=MOV             W0, #0x78 ; 'x'
+  INS ea=0x1013C8AF8 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013C8AFC size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013C8B00 size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013C8B04 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21BA70
+  INS ea=0x1013C8B0C size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013C8B10 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013C8BC4
+  INS ea=0x1013C8B14 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21C1D0
+  INS ea=0x1013C8B1C size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013C8B20 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013C8B24 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013C8B28 size=4 mnemonic=MOVI text=MOVI            V0.16B, #0
+  INS ea=0x1013C8B2C size=4 mnemonic=INS text=INS             V0.D[0], V0.D[0]
+  INS ea=0x1013C8B30 size=4 mnemonic=STUR text=STUR            Q0, [X21,#0x68]
+  INS ea=0x1013C8B34 size=8 mnemonic=ADRL text=ADRL            X23, off_10B63B1A8
+  INS ea=0x1013C8B3C size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013C8B40 size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x1013C8B44 size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_1013C8B50
+  INS ea=0x1013C8B48 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013C8B4C size=4 mnemonic=B text=B               loc_1013C8B88
+  INS ea=0x1013C8B50 size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x1013C8B58 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013C8B5C size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013C8B60 size=4 mnemonic=B.EQ text=B.EQ            loc_1013C8B74
+  INS ea=0x1013C8B64 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013C8B74
+  INS ea=0x1013C8B68 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013C8B6C size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013C8B70 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1013C8B74 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1013C8B78 size=4 mnemonic=CBZ text=CBZ             X22, loc_1013C8B88
+  INS ea=0x1013C8B7C size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013C8B88
+  INS ea=0x1013C8B80 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1013C8B84 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013C8B88 size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x1013C8B8C size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013C8B90 size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013C8B94 size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013C8B98 size=4 mnemonic=BL text=BL              sub_1013784E0
+  INS ea=0x1013C8B9C size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1013C8BA0 size=4 mnemonic=STR text=STR             XZR, [X21,#0x70]
+  INS ea=0x1013C8BA4 size=4 mnemonic=STR text=STR             WZR, [X21,#0x30]
+  INS ea=0x1013C8BA8 size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1013C8BAC size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1013C8BB0 size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1013C8BB4 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1013C8BB8 size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1013C8BBC size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x1013C8BC0 size=4 mnemonic=RET text=RET
+  INS ea=0x1013C8BC4 size=4 mnemonic=BL text=BL              sub_107C074F8
+  INS ea=0x1013C8BC8 size=4 mnemonic=B text=B               loc_1013C8B14
+  CALL site=0x1013C8AFC mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013C8B24 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013C8B6C mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013C8B84 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013C8B98 mnemonic=BL target=0x1013784E0 function=0x1013784E0:sub_1013784E0
+  CALL site=0x1013C8BC4 mnemonic=BL target=0x107C074F8 function=0x107C074F8:sub_107C074F8
+
+TARGET class=WeakObjectProperty runtime_va=0x10189C130 ida_ea=0x1013CC130
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff0301d1f65701a9f44f02a9fd7b03a9
+  IDA_BYTES=ff0301d1f65701a9f44f02a9fd7b03a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1013CC130
+  FUNCTION_END=0x1013CC1EC
+  FUNCTION_SIZE=0xBC
+  FUNCTION_NAME=sub_1013CC130
+  FUNCTION_DECODED_INSTRUCTIONS=43
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1013CC130 size=4 mnemonic=SUB text=SUB             SP, SP, #0x40
+  INS ea=0x1013CC134 size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x30+var_20]
+  INS ea=0x1013CC138 size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x30+var_10]
+  INS ea=0x1013CC13C size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x30+var_s0]
+  INS ea=0x1013CC140 size=4 mnemonic=ADD text=ADD             X29, SP, #0x30
+  INS ea=0x1013CC144 size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x1013CC148 size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1013CC14C size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013CC150 size=4 mnemonic=MOV text=MOV             W0, #0x78 ; 'x'
+  INS ea=0x1013CC154 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013CC158 size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x1013CC15C size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x1013CC160 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21BA88
+  INS ea=0x1013CC168 size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013CC16C size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013CC1E4
+  INS ea=0x1013CC170 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21C210
+  INS ea=0x1013CC178 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013CC17C size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x1013CC180 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x1013CC184 size=4 mnemonic=STP text=STP             XZR, XZR, [X21,#0x68]
+  INS ea=0x1013CC188 size=8 mnemonic=ADRL text=ADRL            X8, off_10B63B458
+  INS ea=0x1013CC190 size=4 mnemonic=STR text=STR             X8, [X21]
+  INS ea=0x1013CC194 size=4 mnemonic=LDR text=LDR             X8, [X22]
+  INS ea=0x1013CC198 size=4 mnemonic=STR text=STR             X8, [SP,#0x30+var_28]
+  INS ea=0x1013CC19C size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013CC1BC
+  INS ea=0x1013CC1A0 size=4 mnemonic=ANDS text=ANDS            X0, X8, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013CC1A4 size=4 mnemonic=B.EQ text=B.EQ            loc_1013CC1BC
+  INS ea=0x1013CC1A8 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D5244C8
+  INS ea=0x1013CC1B0 size=4 mnemonic=LDRB text=LDRB            W8, [X8]
+  INS ea=0x1013CC1B4 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1013CC1BC
+  INS ea=0x1013CC1B8 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1013CC1BC size=4 mnemonic=ADD text=ADD             X1, SP, #0x30+var_28
+  INS ea=0x1013CC1C0 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1013CC1C4 size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1013CC1C8 size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1013CC1CC size=4 mnemonic=BL text=BL              sub_1013D8170
+  INS ea=0x1013CC1D0 size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x30+var_s0]
+  INS ea=0x1013CC1D4 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x30+var_10]
+  INS ea=0x1013CC1D8 size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x30+var_20]
+  INS ea=0x1013CC1DC size=4 mnemonic=ADD text=ADD             SP, SP, #0x40 ; '@'
+  INS ea=0x1013CC1E0 size=4 mnemonic=RET text=RET
+  INS ea=0x1013CC1E4 size=4 mnemonic=BL text=BL              sub_107C07504
+  INS ea=0x1013CC1E8 size=4 mnemonic=B text=B               loc_1013CC170
+  CALL site=0x1013CC158 mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x1013CC180 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1013CC1B8 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1013CC1CC mnemonic=BL target=0x1013D8170 function=0x1013D8170:sub_1013D8170
+  CALL site=0x1013CC1E4 mnemonic=BL target=0x107C07504 function=0x107C07504:sub_107C07504
+
+TARGET class=StrProperty runtime_va=0x1018D293C ida_ea=0x10140293C
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x10140293C
+  FUNCTION_END=0x101402A5C
+  FUNCTION_SIZE=0x120
+  FUNCTION_NAME=sub_10140293C
+  FUNCTION_DECODED_INSTRUCTIONS=68
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x10140293C size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x101402940 size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x101402944 size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x101402948 size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x10140294C size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x101402950 size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x101402954 size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x101402958 size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x10140295C size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x101402960 size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x101402964 size=4 mnemonic=MOV text=MOV             W0, #0x70 ; 'p'
+  INS ea=0x101402968 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x10140296C size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x101402970 size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x101402974 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21CBC0
+  INS ea=0x10140297C size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x101402980 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_101402A54
+  INS ea=0x101402984 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21CDF0
+  INS ea=0x10140298C size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x101402990 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x101402994 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x101402998 size=4 mnemonic=STR text=STR             XZR, [X21,#0x68]
+  INS ea=0x10140299C size=8 mnemonic=ADRL text=ADRL            X23, off_10B642D70
+  INS ea=0x1014029A4 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1014029A8 size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x1014029AC size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_1014029B8
+  INS ea=0x1014029B0 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1014029B4 size=4 mnemonic=B text=B               loc_101402A18
+  INS ea=0x1014029B8 size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x1014029C0 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1014029C4 size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1014029C8 size=4 mnemonic=B.EQ text=B.EQ            loc_1014029DC
+  INS ea=0x1014029CC size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1014029DC
+  INS ea=0x1014029D0 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1014029D4 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1014029D8 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1014029DC size=4 mnemonic=CBZ text=CBZ             X22, loc_1014029F0
+  INS ea=0x1014029E0 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1014029F0
+  INS ea=0x1014029E4 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1014029E8 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1014029EC size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1014029F0 size=4 mnemonic=CBZ text=CBZ             X22, loc_101402A04
+  INS ea=0x1014029F4 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_101402A04
+  INS ea=0x1014029F8 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1014029FC size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x101402A00 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x101402A04 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x101402A08 size=4 mnemonic=CBZ text=CBZ             X22, loc_101402A18
+  INS ea=0x101402A0C size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_101402A18
+  INS ea=0x101402A10 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x101402A14 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x101402A18 size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x101402A1C size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x101402A20 size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x101402A24 size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x101402A28 size=4 mnemonic=BL text=BL              sub_1013784E0
+  INS ea=0x101402A2C size=4 mnemonic=MOV text=MOV             W8, #0x10
+  INS ea=0x101402A30 size=4 mnemonic=STR text=STR             W8, [X21,#0x30]
+  INS ea=0x101402A34 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x101402A38 size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x101402A3C size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x101402A40 size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x101402A44 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x101402A48 size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x101402A4C size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x101402A50 size=4 mnemonic=RET text=RET
+  INS ea=0x101402A54 size=4 mnemonic=BL text=BL              sub_107C076E8
+  INS ea=0x101402A58 size=4 mnemonic=B text=B               loc_101402984
+  CALL site=0x10140296C mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x101402994 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x1014029D4 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1014029E8 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1014029FC mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x101402A14 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x101402A28 mnemonic=BL target=0x1013784E0 function=0x1013784E0:sub_1013784E0
+  CALL site=0x101402A54 mnemonic=BL target=0x107C076E8 function=0x107C076E8:sub_107C076E8
+
+TARGET class=TextProperty runtime_va=0x1018D45FC ida_ea=0x1014045FC
+  TARGET_STATUS=BYTE_MATCH
+  IDA_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES covers_16_bytes=YES
+  EXPECTED_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  IDA_BYTES=ff8301d1fa6701a9f85f02a9f65703a9
+  BYTE_MATCH=YES
+  IDA_CODE_FLAG=YES
+  FUNCTION_STATUS=EXACT_FUNCTION_START
+  FUNCTION_START=0x1014045FC
+  FUNCTION_END=0x101404708
+  FUNCTION_SIZE=0x10C
+  FUNCTION_NAME=sub_1014045FC
+  FUNCTION_DECODED_INSTRUCTIONS=63
+  FUNCTION_DECODE_ERRORS=0
+  FUNCTION_TRUNCATED=NO
+  INS ea=0x1014045FC size=4 mnemonic=SUB text=SUB             SP, SP, #0x60
+  INS ea=0x101404600 size=4 mnemonic=STP text=STP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x101404604 size=4 mnemonic=STP text=STP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x101404608 size=4 mnemonic=STP text=STP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x10140460C size=4 mnemonic=STP text=STP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x101404610 size=4 mnemonic=STP text=STP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x101404614 size=4 mnemonic=ADD text=ADD             X29, SP, #0x50
+  INS ea=0x101404618 size=4 mnemonic=MOV text=MOV             X19, X2
+  INS ea=0x10140461C size=4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x101404620 size=4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x101404624 size=4 mnemonic=MOV text=MOV             W0, #0x70 ; 'p'
+  INS ea=0x101404628 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x10140462C size=4 mnemonic=BL text=BL              sub_100FEB818
+  INS ea=0x101404630 size=4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x101404634 size=8 mnemonic=ADRL text=ADRL            X8, byte_10D21CBC8
+  INS ea=0x10140463C size=4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x101404640 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_101404700
+  INS ea=0x101404644 size=8 mnemonic=ADRL text=ADRL            X2, unk_10D21CE30
+  INS ea=0x10140464C size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x101404650 size=4 mnemonic=MOV text=MOV             W1, #0
+  INS ea=0x101404654 size=4 mnemonic=BL text=BL              sub_1012D9F9C
+  INS ea=0x101404658 size=4 mnemonic=STR text=STR             XZR, [X21,#0x68]
+  INS ea=0x10140465C size=8 mnemonic=ADRL text=ADRL            X23, off_10B642FB0
+  INS ea=0x101404664 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x101404668 size=4 mnemonic=LDR text=LDR             X24, [X22]
+  INS ea=0x10140466C size=4 mnemonic=TBNZ text=TBNZ            W24, #0, loc_101404678
+  INS ea=0x101404670 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x101404674 size=4 mnemonic=B text=B               loc_1014046C4
+  INS ea=0x101404678 size=8 mnemonic=ADRL text=ADRL            X25, byte_10D5244C8
+  INS ea=0x101404680 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x101404684 size=4 mnemonic=ANDS text=ANDS            X22, X24, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x101404688 size=4 mnemonic=B.EQ text=B.EQ            loc_10140469C
+  INS ea=0x10140468C size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_10140469C
+  INS ea=0x101404690 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x101404694 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x101404698 size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x10140469C size=4 mnemonic=CBZ text=CBZ             X22, loc_1014046B0
+  INS ea=0x1014046A0 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1014046B0
+  INS ea=0x1014046A4 size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1014046A8 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1014046AC size=4 mnemonic=LDRB text=LDRB            W8, [X25]
+  INS ea=0x1014046B0 size=4 mnemonic=STR text=STR             X24, [SP,#0x50+var_48]
+  INS ea=0x1014046B4 size=4 mnemonic=CBZ text=CBZ             X22, loc_1014046C4
+  INS ea=0x1014046B8 size=4 mnemonic=TBZ text=TBZ             W8, #0, loc_1014046C4
+  INS ea=0x1014046BC size=4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1014046C0 size=4 mnemonic=BL text=BL              sub_1012DCEBC
+  INS ea=0x1014046C4 size=4 mnemonic=ADD text=ADD             X1, SP, #0x50+var_48
+  INS ea=0x1014046C8 size=4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1014046CC size=4 mnemonic=MOV text=MOV             X2, X20
+  INS ea=0x1014046D0 size=4 mnemonic=MOV text=MOV             X3, X19
+  INS ea=0x1014046D4 size=4 mnemonic=BL text=BL              sub_1013784E0
+  INS ea=0x1014046D8 size=4 mnemonic=MOV text=MOV             W8, #0x10
+  INS ea=0x1014046DC size=4 mnemonic=STR text=STR             W8, [X21,#0x30]
+  INS ea=0x1014046E0 size=4 mnemonic=STR text=STR             X23, [X21]
+  INS ea=0x1014046E4 size=4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x50+var_s0]
+  INS ea=0x1014046E8 size=4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x50+var_10]
+  INS ea=0x1014046EC size=4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x50+var_20]
+  INS ea=0x1014046F0 size=4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x50+var_30]
+  INS ea=0x1014046F4 size=4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x50+var_40]
+  INS ea=0x1014046F8 size=4 mnemonic=ADD text=ADD             SP, SP, #0x60 ; '`'
+  INS ea=0x1014046FC size=4 mnemonic=RET text=RET
+  INS ea=0x101404700 size=4 mnemonic=BL text=BL              sub_107C076F0
+  INS ea=0x101404704 size=4 mnemonic=B text=B               loc_101404644
+  CALL site=0x10140462C mnemonic=BL target=0x100FEB818 function=0x100FEB818:sub_100FEB818
+  CALL site=0x101404654 mnemonic=BL target=0x1012D9F9C function=0x1012D9F9C:sub_1012D9F9C
+  CALL site=0x101404694 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1014046A8 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1014046C0 mnemonic=BL target=0x1012DCEBC function=0x1012DCEBC:sub_1012DCEBC
+  CALL site=0x1014046D4 mnemonic=BL target=0x1013784E0 function=0x1013784E0:sub_1013784E0
+  CALL site=0x101404700 mnemonic=BL target=0x107C076F0 function=0x107C076F0:sub_107C076F0
+
+FINAL SUMMARY
+TARGET_TRANSLATION_MATCHED=31/31
+TARGET_BYTE_MATCHED=31/31
+TARGET_EXECUTABLE_SEGMENT=31/31
+EXACT_FUNCTION_START=31
+INSIDE_EXISTING_FUNCTION=0
+NO_DEFINED_FUNCTION=0
+FUNCTION_DISASSEMBLY_COMPLETE=31
+FUNCTION_DISASSEMBLY_TRUNCATED=0
+CP75_STATUS=COMPLETE
+CONSTRUCTFN_IDENTIFIED=NO
+FPropertyLayoutValidated=NO
+STAGE_2=OPEN
+STAGE_3_UFUNCTION=BLOCKED
+IDA_ACCESSED=YES
+IDB_MODIFIED=NO
+RENAMES=0 COMMENTS=0 PATCHES=0 TYPES=0 STRUCTURES=0 SEGMENTS=0 FLAGS=0 FUNCTIONS_CREATED=0
+CORE_READ=NO
+SQLITE_READ=NO
+LIVE_PROCESS_ACCESS=NO
+DEBUGGER_USED=NO
+GAME_MEMORY_WRITTEN=NO
