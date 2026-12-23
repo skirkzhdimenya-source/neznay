@@ -8795,7 +8795,7 @@ The input contract was committed before the consumer:
 - Blob: `208ac3419486d8af0a226b0c01b94d1bf3f6f475`
 
 The contract pins and reconciles:
-- Actual CP69 CP37/CP38 vtable inventory report blob `0a0421f7f85c6f00abf53602a5b66517cc3e003c2`? **Correction: exact report blob is `0a0421f7c5f6f00abf53602a5b66517cc3e003c2`.**
+- Actual CP69 CP37/CP38 vtable inventory report blob `0a0421f7c5f6f00abf53602a5b66517cc3e003c2`.
 - Exact 31 unique descriptor runtime VAs and expected decoded FName strings.
 - CP15 actual report blob `76c2ba7a9f849aea21cb3e86c488468c83f29d2f`, and exact CP15/CP14 producer/dependency source blobs.
 - Five raw descriptor-prefix controls (ArrayProperty, ByteProperty, IntProperty, ObjectProperty, StructProperty).
