@@ -73,7 +73,7 @@ Otherwise the result remains `CP84_STATUS=COMPLETE_REVIEW_REQUIRED` and `RETURN_
 
 - CP80 is opened with SQLite `mode=ro` and `PRAGMA query_only=ON`; its exact size/hash, schema, manifest, table populations and `quick_check` are checked before analysis. Its bytes are re-hashed after the run.
 - No SQLite writes, core reads, IDA access, process attach, live-memory reads, debugger, Frida or game writes.
-- Outputs and downloads stay under `/tmp`.
+- The historical CP84 run used `/tmp` only for temporary downloads and staging; this was not durable local retention. Future runs must copy verified final artifacts to `~/SilverPalace_Core_SDK_Archive/` before cleanup, under `SILVER_PALACE_LOCAL_ARTIFACT_RETENTION_POLICY.md`.
 - Report, complete terminal log and finalization receipt are archived to `archive/reports/probes/` with Git blob and byte-identical readback checks. The runner verifies the exact repository root entries, unchanged root and archived CP77 blobs, unchanged `j.txt`, and a non-truncated recursive tree.
 - CP37/CP38 remain local and are not opened or uploaded.
 
@@ -139,3 +139,22 @@ CP84R1 independently confirms all five are CDOs:
 **Consumer treatment:** retain these objects in the canonical UObject/reflection inventory and classify them as UFunction-class CDOs; exclude them from callable-UFunction parameter and ReturnValueOffset populations using the validated ObjectFlags bit `0x10`, not a name-prefix heuristic.
 
 This follow-up explains the five CP84 anomalies; it does not rewrite CP84's historical status. `CP84_STATUS=COMPLETE_REVIEW_REQUIRED` and `RETURN_VALUE_OFFSET_VALIDATED=NO` remain unchanged. No UFunction semantic overlay or SDK export has been written. The next bounded operation remains CP85, static IDA inspection of `0x10129D108` and `0x1013EF350`.
+
+
+## Supplementary CP84R1 population-wide header alignment check — 2026-12-23
+
+A subsequent user-pasted read-only Terminal run independently checked the raw UObject header alignment over all CP32 sdk_type records:
+
+- CP32 input size/SHA-256 matched the already archived CP32 dataset.
+- Rows with raw headers: 40,639.
+- Raw +0x0C matched source_metadata.registry_index: 40,639/40,639.
+- Raw +0x10 matched source_metadata.class_object.address: 40,639/40,639.
+- All five CP84 exception names had raw +0x08 = 0x31 and RF_ClassDefaultObject bit 0x10 set.
+
+The exact user-provided output is preserved at:
+`archive/reports/probes/SilverPalace_UFunction_CDO_Header_Population_CrossCheck_CP84R1_20261223.txt`.
+
+A reusable read-only verifier is preserved at:
+`archive/source/tools/core_sdk_explorer/ufunction_cdo_header_population_crosscheck_cp84r1.py`.
+
+This recheck did not test the reverse UClass.ClassDefaultObject pointer; that remains a Stage 4 UClass check. It does not alter CP84's historical status or promote ReturnValueOffset.
