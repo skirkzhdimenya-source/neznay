@@ -1,0 +1,101 @@
+# CP72 property-name static data-xref reconciliation — input contract
+
+Date: 2026-12-23
+ROADMAP_ITEM=2_FField_FProperty
+TASK=RECONCILE_STATIC_DATA_XREF_CELLS_FOR_PROPERTY_CLASS_NAME_STRINGS
+MODE=STATIC_IDA_READ_ONLY
+STATUS=INPUT_CONTRACT_ESTABLISHED_CONSUMER_NOT_YET_IMPLEMENTED
+
+## 1. Objective
+
+CP71 found that property-class name strings have two distinct usage paths:
+- 25 code references inside one name-registry initialization function;
+- 15 data references at static addresses, not assigned to a function by IDA.
+
+CP72 is restricted to the 15 saved data-reference cells and their bounded surrounding data. It must determine whether they belong to one or more static descriptor/registration tables, without asserting this from proximity alone.
+
+The non-code cells are the strongest remaining concrete candidates from CP71. No result may be labelled FFieldClass, registration, ConstructFn or allocation until the bytes, cell layout, references and call chain support it.
+
+## 2. Exact actual input
+
+- Report: `archive/reports/probes/SilverPalace_FFieldClass_Registration_Construction_CP71_20261223_051013.txt`
+- Git blob: `56021954741f1dca725d3dd02f0f3f3be86b65ad`
+- Bytes: 45,397 (receipt bytes 45,397; file API returns 45,395 UTF-8 characters because it excludes the terminal CR/LF representation).
+- Report SHA/Blob was independently fetched and matched the receipt.
+- CP71 actual result:
+  - input binary file size 223,521,760 bytes; SHA-256 `978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b`;
+  - imagebase `0x100000000`;
+  - input identity matched.
+- The FFieldClass ByteProperty runtime/core VA `0x10D6EBB50`, normalized candidate EA `0x10D21BB50`, was NOT verified in IDA:
+  - `ida_segment.get_segm_by_ea(0x10D21BB50)` returned None;
+  - no segment covered its first 0x20 bytes;
+  - IDA returned 32 bytes of `FF`, not the CP51 saved descriptor bytes;
+  - xref enumeration and the 0x80-byte observation window were skipped.
+- Treat this as a failed mapping/anchor, not proof that the object is absent. CP72 must not reuse or manually adjust this address.
+
+## 3. Exact saved data-xref input rows
+
+All rows below were printed in CP71 as a `STRING_XREF` whose `function=NONE` and whose disassembly is `DCQ a<Name>`. The source EA is the storage cell that refers to the target C-string EA.
+
+| Property string | String EA | Data-xref cell EA |
+|---|---:|---:|
+| BoolProperty | 0x10A2448CC | 0x10CAF4768 |
+| ClassProperty | 0x10A4A04BE | 0x10CAF4A50 |
+| DoubleProperty | 0x10A244914 | 0x10CAF4320 |
+| DoubleProperty | 0x10A244914 | 0x10CAF4730 |
+| EnumProperty | 0x10A244A5E | 0x10CAF4850 |
+| FloatProperty | 0x10A2448D9 | 0x10B7F79B8 |
+| FloatProperty | 0x10A2448D9 | 0x10B7F7E30 |
+| FloatProperty | 0x10A2448D9 | 0x10CAF40E0 |
+| FloatProperty | 0x10A2448D9 | 0x10CAF46C0 |
+| Int64Property | 0x10A2449CA | 0x10CAF42E8 |
+| Int64Property | 0x10A2449CA | 0x10CAF46F8 |
+| IntProperty | 0x10A2448C0 | 0x10CAF4688 |
+| IntProperty | 0x10A2448C0 | 0x10CAF5678 |
+| NameProperty | 0x10A2448F6 | 0x10CAF47A8 |
+| ObjectProperty | 0x10A2448E7 | 0x10CAF4A98 |
+
+Expected saved-row count: 15; unique source cells: 15; unique string EAs: 9. There are two broad observed address groups (`0x10CAF...` and `0x10B7F...`), but these are only address clusters, not evidence that the rows belong to one structure.
+
+The CP72 consumer must re-read every exact string and exact XrefsTo relationship from IDA and compare the expected source cells and target values. Any mismatch must be reported and must not be silently normalized.
+
+## 4. CP71 name-registry function — separate, not a FFieldClass conclusion
+
+- Candidate function: `0x101182B5C–0x10118438C`, name `HYP_NameRegistry_Init`, observed extent `0x1830`.
+- CP71 found 25 code xrefs from property-name strings to this function.
+- The first 180 decoded instructions show repeated direct `BL` calls to `0x10118438C`, IDA function `HYP_NameRegistry_FindOrAdd`, with string addresses such as ByteProperty, IntProperty, BoolProperty and the other property names; its returned 32-bit value is stored into an indexed integer array.
+- CP71 body decode was deliberately capped at 180 instructions (incomplete); Hex-Rays pseudocode was capped at 8,000 characters (truncated). This is sufficient to classify the observed prefix as name-registry initialization, but not the complete function.
+- The helper is contiguous at the caller's end: `0x10118438C–0x1011845BC`, size `0x230`.
+- Treat `HYP_NameRegistry_Init` and `HYP_NameRegistry_FindOrAdd` as hypotheses, not confirmed Unreal API names. This path registers/finds names; it does not by itself prove FFieldClass construction/registration.
+- CP71 source defect: the direct-callee aggregation loop was incorrectly nested beneath `if len(candidate_starts) > MAX_CANDIDATE_FUNCTIONS`. As a result, `DIRECT_CALLEE_INVENTORY count=0` is invalid in CP71 even though its body section explicitly prints the direct `BL` calls and target function boundaries. The source correction moves aggregation inside the candidate loop and adds a regression assertion. Do not rely on the CP71 aggregate count.
+
+## 5. Consumer requirements
+
+The CP72 consumer must:
+1. assert the same executable size, SHA-256 and imagebase before any substantive inventory;
+2. locate the 9 exact strings and verify the 15 exact data xref source cells;
+3. print the segment name/range for every source cell;
+4. read a bounded window around each source cell, clipped to its containing segment. Preserve exact raw bytes and qword values; report missing segment/bytes explicitly;
+5. classify each qword as zero, exact string EA, exact function start, in-function address, mapped data, or unmapped; do not infer pointer semantics from integer-looking values;
+6. group overlapping/nearby windows so shared bytes are not double-counted; keep address proximity distinct from proven common-table membership;
+7. collect incoming xrefs to each data cell and to plausible pointer targets, with source EA, segment, function boundary and disassembly;
+8. inspect any candidate code functions from these xrefs only after exact xref validation, using bounded full-body decoding and Hex-Rays where possible;
+9. inspect the bounded complete body of `HYP_NameRegistry_FindOrAdd` and a sufficiently larger bounded portion of `HYP_NameRegistry_Init`, keeping their name-registry semantics distinct from property-class construction;
+10. report whether a stable record stride/table base, function-pointer/constructor field, superclass link, or allocator size is actually observed. If not, leave it UNKNOWN;
+11. avoid the invalid ByteProperty descriptor address from CP71; no arbitrary subtract-slide retries;
+12. make zero IDB mutations and no core/SQLite/live-process/debugger/game-memory operation.
+
+## 6. Preflight and acceptance
+
+Before handoff, the exact source must pass:
+- syntax check on Python 3.11;
+- mock-IDAPython positive path for all 15 xref records and grouped data windows;
+- mismatched/missing string and xref rejection;
+- missing segment, partial window, failed byte read, qword classification and overlapping-window cases;
+- function bounds, decode error, instruction cap and decompiler unavailable/error/truncation cases;
+- exact input identity abort;
+- report/receipt hash and archive readback tests.
+
+The mock test is not real IDA integration. The actual run must produce a report from the existing static IDA database. Any table/constructor identification requires actual target-binary evidence.
+
+No claim of `GETFIELDSIZE_IDENTIFIED=YES`, no claim of `FPropertyLayoutValidated=YES`, and no move to Stage 3/UFunction is allowed unless the independent Stage 2 size/layout evidence is complete.
