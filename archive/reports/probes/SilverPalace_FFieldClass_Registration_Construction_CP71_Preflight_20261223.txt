@@ -5,11 +5,11 @@ TASK=TRACE_FFIELDCLASS_REGISTRATION_AND_FFIELD_CONSTRUCTION
 MODE=STATIC_IDA_READ_ONLY
 
 SOURCE_PATH=archive/source/tools/core_sdk_explorer/ffieldclass_registration_construction_trace_cp71.py
-SOURCE_GIT_BLOB=5726b2733e397dc6814fc8d337cc26aad594d05c
-SOURCE_UPDATE_COMMIT=b047998aaee733a5a20e9b4aa5ab32607f629a06
+SOURCE_GIT_BLOB=6ced795e15b8ea233f83c85accbc8800706c1e3a
+SOURCE_UPDATE_COMMIT=19a7ed475268ddb3c161b4f0e8363622b516071c
 TEST_PATH=archive/source/tools/core_sdk_explorer/test_ffieldclass_registration_construction_trace_cp71.py
-TEST_GIT_BLOB=4761fe48437a941b6a1b2a56ca7fef7b0caa6dc6
-TEST_COMMIT=2b46692c3bdc35cd3503beaed473da38b5461873
+TEST_GIT_BLOB=f679040a3896006c8887eb419c2a5e0a0617fbc5
+TEST_COMMIT=b486ed4fa42a67e8a1af98fb4004d3874e2b4c97
 CONTRACT_PATH=archive/docs/CP69_FFIELDCLASS_REGISTRATION_AND_CONSTRUCTION_TRACE_CONTRACT.md
 
 INPUT_EXPECTED_IMAGEBASE=0x100000000
@@ -21,17 +21,21 @@ CORE_RUNTIME_SLIDE=0x4D0000
 FIELDCLASS_DESCRIPTOR_STATIC_IDA_EA=0x10D21BB50
 FIELDCLASS_DESCRIPTOR_RAW_BYTES=0300000000000000400000000000000041800001000000000000000000000000
 ANCHOR_REQUIREMENTS=IDA_SEGMENT_COVERS_ALL_0x20_BYTES_AND_EXACT_RAW_MATCH_BEFORE_XREF_ENUMERATION
+ANCHOR_OBSERVATION_WINDOW_CAP=0x80
+ANCHOR_OBSERVATION_WINDOW_IS_NOT_AN_OBJECT_SIZE
+ANCHOR_QWORDS_THAT_MAP_TO_FUNCTION_STARTS=INCLUDED_AS_DIRECT_ANALYSIS_CANDIDATES
+INDIRECT_BLR_CALLS=RECORDED_AS_DIRECT_TARGET_OR_INDIRECT_OR_UNRESOLVED
 
-PREFLIGHT_RUN_ID=51241915662
-PREFLIGHT_RUN_URL=https://github.com/skirkzhdimenya-source/neznay/actions/runs/51241915662
-PREFLIGHT_TESTED_COMMIT=bbf8449ca4f9cbe5410c7e9e390ef46d0d461ebd
+PREFLIGHT_RUN_ID=51242533597
+PREFLIGHT_RUN_URL=https://github.com/skirkzhdimenya-source/neznay/actions/runs/51242533597
+PREFLIGHT_TESTED_COMMIT=b486ed4fa42a67e8a1af98fb4004d3874e2b4c97
 PREFLIGHT_PYTHON=3.11.18
 PY_COMPILE=PASS
 CP71_PREFLIGHT=PASS
 CP71_PREFLIGHT_CASES=6
 
 TEST_COVERAGE:
-- Positive mocked main() execution with exact expected imagebase, pinned input size/SHA fixture, FFieldClass anchor bytes, string inventory/xrefs, function bounds/body/callees, report creation, clipboard and mocked archive readback.
+- Positive mocked main() execution with exact expected imagebase, pinned input size/SHA fixture, FFieldClass anchor bytes and segment, 0x80-byte observation window, qword-to-function-start detection, property-class string inventory/xrefs, owner ranking, code/data xrefs, complete function bounds/body/callees, direct BL and indirect BLR call reporting, report creation, clipboard and mocked archive readback.
 - Missing IDA segment; anchor bytes absent; anchor bytes mismatch; all prevent descriptor xref enumeration.
 - Function boundary, full decode, decode failure and instruction-cap truncation.
 - Hex-Rays unavailable, thrown error and pseudocode truncation.
