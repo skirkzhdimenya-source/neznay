@@ -14,9 +14,9 @@ import traceback
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "72f8a8b0182cc946d430254c8f107c9644a00d56"
+SOURCE_COMMIT = "28d4c383031e6b46d9c7d1f84bf7bbc0814803df"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/ffieldclass_parent_target_and_callback_pointer_recon_cp74.py"
-SOURCE_BLOB = "3dc5bd9c1d291ff5e5fc003aecc357c179866d15"
+SOURCE_BLOB = "1b109b33f1d7c2a8f419e6ebab674529bff975c0"
 TEST_COMMIT = "53f455a68d4cb1ac97641a89adf777d0078c49eb"
 TEST_PATH = "archive/source/tools/core_sdk_explorer/test_ffieldclass_parent_target_and_callback_pointer_recon_cp74.py"
 TEST_BLOB = "3c748b9ea57dc4ebb7debc5baffc6ffb6c934b99"
