@@ -9854,3 +9854,25 @@ Stage 2 — FField/FProperty structural layout — is now CLOSED as structurally
 Stage 3 — UFunction — is now UNBLOCKED and is the next stage in the existing six-stage project plan. In particular, preserve the 22 ReferenceParm parameter-context cases for UFunction context. Do not mix this stage transition with the separate GetFieldSize investigation; GETFIELDSIZE_IDENTIFIED remains NO.
 
 The CP80 large-file Contents API client timeout is retained as historical failure evidence. It did not corrupt or lose the model: GitHub had committed the full gzip before the client timeout, and CP82 verified the exact remote bytes without repeating CP37/CP38 integration.
+
+
+## CP83 — UFunction input-contract reconnaissance preflight prepared — 2026-12-23
+
+Stage 3 begins with the mandatory read-only contract scout. The implementation and local deterministic preflight now exist, but the scout has not yet been run against the actual CP80 SQLite. No UFunction semantic consumer has been implemented before that real-input contract is inspected.
+
+### Contract document and local source artifact
+
+- Contract: `archive/docs/SILVER_PALACE_SDK_UFUNCTION_INPUT_CONTRACT_RECON_CP83.md`; committed document Git blob `93dd16aeaaae98a0e54a75bbf0a55ac7fddee157`.
+- Local scout source: `/mnt/data/cp83/ufunction_input_contract_recon_cp83.py` and gzip `/mnt/data/cp83/ufunction_input_contract_recon_cp83.py.gz`.
+- Gzip: 18,555 bytes; SHA-256 `0ee2413685b8f2a61312b7c6da64894c88440070285e67519d6d2ad2016d8f03`; calculated Git blob `e4340e74b4acd5a1e6659f16aa45b1669ee3e250`.
+- Decompressed source SHA-256: `d64de66779eff6e7496ecee7fdeb10af00300841cb3c865b23b7669de2df5122`.
+- The gzip decompresses byte-for-byte to the pinned local Python source. Local `py_compile`, CLI `--help`, and `--self-test` pass (29/29).
+- Exact CP39 and CP80 producer source blobs were re-fetched at their immutable commits and match the producer contracts.
+
+**Archival limitation:** the source gzip has not yet been uploaded as a Git object or committed to `main`; no remote CP83 source commit is claimed. The GitHub Contents/Git Data write is intentionally not substituted with a guessed or mismatched blob. The contract document is committed separately.
+
+### Scope and next gate
+
+CP83 only checks the already-saved CP80 SQLite contract and CP39 JSONL gzip contract, produces actual schema/type/NULL/JSON examples and sample cross-lookups, and archives its report/terminal/receipt with exact readback. CP80 is opened with `mode=ro` and `PRAGMA query_only=ON`; its size/SHA are checked before/after; neither CP80 SQLite nor CP37/CP38 is uploaded. It performs no core reads, live process access, debugger/Frida/IDA, UFunction offset calculations, CPF flag interpretation, FunctionFlags/Func/dispatch promotion, or SQLite writes. It does not resolve the five historical +0xB8 exceptions. `GETFIELDSIZE_IDENTIFIED=NO` stays independent.
+
+The real user-side CP83 reconnaissance remains the first actual-input gate. Its success status is `STAGE_3_RECON_STATUS=COMPLETE_NOT_CONSUMER_READY`. Inspect the report and freeze the exact contract before writing CP84. Preserve the 22 genuine `ConstParm+Parm+ReferenceParm` UFunction parameter cases separately from the 119 generated/local-like ArrayProperty rows without Parm/OutParm. Do not rerun CP39/CP40/CP41/CP42 or CP37/CP38.
