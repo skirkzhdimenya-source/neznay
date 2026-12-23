@@ -589,6 +589,7 @@ def create_model_database(db37,db38,id37,id38):
           WHERE p.address IS NULL OR n.address IS NULL
              OR p.field_name!=r.parent_field_name OR p.field_class!=r.parent_field_class
              OR n.field_name!=r.nested_field_name OR n.field_class!=r.nested_field_class
+             OR n.owner_parent_field_ref!=r.parent_field_ref
         """).fetchone()[0]
         require(relation_mismatches==0,f"Nested relation identity mismatches: {relation_mismatches}")
         ref_source_orphans=db37.execute("""
