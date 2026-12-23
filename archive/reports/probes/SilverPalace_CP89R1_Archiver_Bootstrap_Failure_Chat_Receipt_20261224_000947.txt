@@ -1,0 +1,31 @@
+SILVER PALACE CORE SDK EXPLORER
+CP89R1 ARCHIVER BOOTSTRAP FAILURE — CHAT RECEIPT
+================================================
+
+RECORD_TYPE=USER_PASTED_TERMINAL_OUTPUT_EXCERPT
+EVENT_TIME_LOCAL=2026-12-24 00:09:47 Europe/Brussels
+HOST_LABEL=MacBook-Pro
+PROCEDURE=CP89R1 local archive/verification wrapper
+OBSERVED_OUTPUT:
+=== VERIFY EXISTING CP88 ARCHIVE ===
+blob_sha:1: command not found: python3
+[Процесс завершен]
+
+FAILURE_POINT=first local Git-blob verification of CP88 report
+ROOT_CAUSE=assistant-authored blob_sha helper invoked python3 without confirming that python3 was available in the active shell PATH
+CP88_FILES_MODIFIED=NO
+WORKLOG_MODIFIED=NO
+CP89_FAILED_LOG_UPLOADED=NO
+CP89_FAILURE_RECEIPT_UPLOADED_BY_TERMINAL=NO
+CP89R1_SOURCE_FETCHED_BY_TERMINAL=NO
+CP89R1_PY_COMPILE_RUN=NO
+CP89R1_SELF_TEST_RUN=NO
+CP89R1_REAL_CP37_ANALYSIS_RUN=NO
+CP89R1_REPORT_GENERATED=NO
+CP89R1_TERMINAL_LOG_GENERATED=NO
+
+INTERPRETATION:
+The wrapper stopped before reaching CP89 failed-log archival, CP89R1 source download, compilation, self-test, or CP37 scan. This was an orchestration/runtime-path failure, not an analyzer result. It must not be interpreted as a CP89R1 test failure.
+
+NEXT_REQUIRED_ACTION:
+Use a shell-only Git blob hash implementation based on the already-used macOS shasum/wc/cat utilities. Resolve a Python interpreter path separately before starting the analyzer. Archive the original CP89 failure log and this receipt with content-addressed paths and byte-identical GitHub readback before attempting CP89R1 again.
