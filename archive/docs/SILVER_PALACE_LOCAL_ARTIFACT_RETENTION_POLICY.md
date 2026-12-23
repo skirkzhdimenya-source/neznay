@@ -72,7 +72,7 @@ These are not ordinary probe outputs and must never be copied into the GitHub re
 The CP37, CP38 and CP80 paths, sizes and hashes above come from their real run outputs, not filename guesses. The SQLite inputs must be copied (never moved) to:
 `~/SilverPalace_Core_SDK_Archive/local-only/sqlite/`
 
-Use `archive/source/tools/core_sdk_explorer/preserve_local_only_sqlite_inputs.py`. It verifies each original against the pinned byte size and SHA-256, checks free space, copies only missing databases, verifies the copied bytes and local readback, refuses conflicts, writes a local-only JSON manifest and never uploads or deletes anything. Run `--dry-run` before the first copy.
+Use `archive/source/tools/core_sdk_explorer/preserve_local_only_sqlite_inputs.py`. It verifies each original against the pinned byte size and SHA-256, checks free space, copies only missing databases, verifies the copied bytes and local readback, refuses conflicts, writes `local-only/LOCAL_INPUTS_MANIFEST.json` and never uploads or deletes anything. Run `--dry-run` before the first copy.
 
 The raw core dump is already a separate large local-only input and must remain at its existing non-temporary location. Do not duplicate its ~11.7 GB payload merely to populate the artifact mirror. Before using it in a future probe, verify that the path still exists and confirm its current size. Do not upload it to GitHub.
 
