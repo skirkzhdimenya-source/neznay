@@ -398,15 +398,27 @@ def collect_descriptor_xrefs():
     add("ANCHOR_IDA_EA=0x%X" % FIELDCLASS_ANCHOR)
     add("ANCHOR_TRANSLATION=RUNTIME_VA_MINUS_CORE_SLIDE")
     add("ANCHOR_SEGMENT=%r" % seg)
+    segment_covers = (
+        seg is not None
+        and seg["start"] <= FIELDCLASS_ANCHOR
+        and FIELDCLASS_ANCHOR + len(FIELDCLASS_ANCHOR_RAW) <= seg["end"]
+    )
+    add("ANCHOR_SEGMENT_COVERS_DESCRIPTOR_0x20=%s" % (
+        "YES" if segment_covers else "NO"
+    ))
     raw = ida_bytes.get_bytes(FIELDCLASS_ANCHOR, len(FIELDCLASS_ANCHOR_RAW))
     if raw is None:
         add("ANCHOR_READ_STATUS=UNMAPPED")
         add("ANCHOR_RAW_ACTUAL=NONE")
-        add("ANCHOR_RAW_MATCH=NO")
+        raw_match = False
     else:
         add("ANCHOR_READ_STATUS=OK")
         add("ANCHOR_RAW_ACTUAL=%s" % raw.hex())
-        add("ANCHOR_RAW_MATCH=%s" % ("YES" if raw == FIELDCLASS_ANCHOR_RAW else "NO"))
+        raw_match = raw == FIELDCLASS_ANCHOR_RAW
+    add("ANCHOR_RAW_MATCH=%s" % ("YES" if raw_match else "NO"))
+    if not segment_covers or not raw_match:
+        add("ANCHOR_XREF_ENUMERATION=SKIPPED_UNVERIFIED_ANCHOR")
+        return [], [], False
     refs = xrefs_to(FIELDCLASS_ANCHOR)
     add("ANCHOR_XREF_COUNT=%d" % len(refs))
     code_refs = []
