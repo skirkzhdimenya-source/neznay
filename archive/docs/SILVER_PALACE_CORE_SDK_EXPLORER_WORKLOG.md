@@ -10205,15 +10205,16 @@ Native +0xD8 entries must be exported as native function/exec-thunk addresses, n
 ## CP86 — native UFunction address map
 
 - Source: `archive/source/tools/core_sdk_explorer/ufunction_native_address_map_cp86.py`
-- Current source blob: `e11fe5ea8fcce8014f68622c1b9d36f4298e52fb`
-- Current source commit: `2152304fb794d2162a41f83afeda1ea7dd34873a`
-- Status: `PREPARED_NOT_RUN_AFTER_OWNER_KIND_REVISION`. The earlier local run stopped at the now-superseded owner join; it produced no CSV or report.
-- CP32/CP39 inputs remain pinned by exact size, SHA-256, Git blob, JSONL record counts and producer manifest contracts. Each UFunction still joins to its CP32 `sdk_type` row, but owner identity is now taken directly from that row's `source_metadata.outer`; owner membership in `sdk_type` is not required.
-- Valid `OwnerKind` mapping: `Class` / `WidgetBlueprintGeneratedClass` → `UCLASS`; `Package` → `Package`; `LuaOverridesClass` → `LuaOverridesClass`. Name and object class are taken from `source_metadata.outer`.
-- Empty Outer stubs and unsupported owner classes are collected across the full UFunction population and reported together before stopping. Other permitted Outer groups are retained in the CSV; none are filtered by owner class.
-- The report includes the group counts for canonical `DelegateFunction` with Package owner, canonical functions with `LuaOverridesClass` owner, and aliases with `LuaOverridesClass` owner; expected reference counts from the user's clarification are 589 / 83 / 53. These are reported as population observations, not additional hard-coded gates.
+- Current source blob: `25023dff3c374062b528b401df0ca03c40027b46`
+- Current source commit: `f7848b1bad1da209a6d6a9e02261dd47ccfc1c71`
+- Status: `PREPARED_AFTER_OWNER_CLASSIFICATION_TESTS; FULL_INPUT_RUN_PENDING`. The two earlier local runs stopped in the superseded static owner-class allowlist and produced no export.
+- Owner classification now uses the CP32 `sdk_type` address map first: when `Outer.address` resolves to an `sdk_type` row whose `source_category == "UCLASS"`, `OwnerKind=UCLASS` regardless of the stub's `object_class`. The exact `source_metadata.outer.object_class` is preserved in CSV column `OwnerClassType`.
+- Only when Outer is outside `sdk_type` is its stub class used to distinguish the two supported external kinds: `Package` → `OwnerKind=Package`; `LuaOverridesClass` → `OwnerKind=LuaOverridesClass`. Any other external class, empty Outer, or an Outer resolving to a non-UCLASS sdk_type is rejected.
+- Invalid owners are collected across the full population and summarized by `OwnerClassType` and reason, with at most three example functions per class (no unbounded per-function dump).
+- The exporter runs an embedded owner-classification self-test before reading real inputs. Ten cases cover native Class, WidgetBlueprintGeneratedClass, BlueprintGeneratedClass, AnimBlueprintGeneratedClass, an unlisted/future UClass subclass, UCLASS precedence even when the stub class says Package, external Package, external LuaOverridesClass, empty class type on a confirmed UCLASS address, empty Outer, unsupported external class, and non-UCLASS sdk_type rejection. Invalid summary cap is also tested.
+- The user's attached CP86 failure log contains 1,161 rejected rows: 794 `BlueprintGeneratedClass`, 367 `AnimBlueprintGeneratedClass`. These rows were replayed through the updated classifier with their Outer addresses represented as UCLASS sdk_type entries, matching the user's stated membership rule; all 1,161 classified as `UCLASS`. This is a rule/fixture replay, not yet a full read of the actual local CP32 input.
 - The two strict callable-canonical controls remain unchanged: `FUNC_Native=0x400` must produce 19,327 rows; bit-clear must produce 3,756 rows. Any mismatch exits before writing outputs and prints actual, expected and delta.
 - One combined CSV is written to `archive/data/SilverPalace_UFunction_Native_Address_Map_CP86_20261223.csv`; its report is written to `archive/reports/probes/SilverPalace_UFunction_Native_Address_Map_CP86_20261223.txt`.
 - `SharedAddress` counts canonical callable UFunctions per +0xD8 target; aliases do not increase the count. `AutoRenameEligible` is true only for native canonical rows with `SharedAddress=false`. CP86 does not perform renames or modify IDA.
 - CP40's prior exact-function-entry validation is reused. No new IDA/core/live-process probes are required. CP85 and CP85R1 remain deferred/not run.
-- UFunction Stage 3 remains open pending a successful CP86 local run and the separate callable-only ReturnValueOffset closure.
+- UFunction Stage 3 remains open pending a successful full CP86 local run and the separate callable-only ReturnValueOffset closure.
