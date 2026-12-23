@@ -76,9 +76,11 @@ def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def run_capture(label, args, check=False):
+def run_capture(label, args, check=False, env=None):
     emit(f"{label}_COMMAND=" + " ".join(str(part) for part in args))
-    process = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    process = subprocess.run(
+        args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env
+    )
     output = process.stdout.decode("utf-8", "replace")
     emit(f"{label}_EXIT={process.returncode}")
     if output:
@@ -432,9 +434,12 @@ def main_run():
         raise RuntimeError("CP73 source self-test failed")
     emit("CP73_SOURCE_SELF_TEST_STATUS=PASS")
 
+    mock_test_env = os.environ.copy()
+    mock_test_env["CP73_RUNNER_LOCAL_PATH"] = str(pathlib.Path(__file__).resolve())
     rc, _ = run_capture(
         "CP73_MOCK_TESTS",
         [sys.executable, str(TEST_FILE)],
+        env=mock_test_env,
     )
     if rc:
         raise RuntimeError("CP73 mock integration test harness failed")
