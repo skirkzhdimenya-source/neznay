@@ -9955,3 +9955,54 @@ Run tag: `20261223_160531_196727`. This entry supersedes the earlier CP83 prepar
 ### Next bounded operation
 
 Follow CP43 from the CP42 section: resolve the two dominant +0xD8 target data-reference sites `0x10129D108` and `0x1013EF350` to containing IDA functions and short local disassembly windows, then inspect the five CP41 `NO_BIT10_FIELD_NON_SENTINEL` functions along their SuperStruct ancestry. Keep all IDA mutations disabled; do not rename the dispatcher or promote UFunction member names from address shape. Only after resolving the five ancestry cases may the offline UFunction semantic overlay move toward implementation. Preserve 22 ConstParm+Parm+ReferenceParm cases and the 119 local-like ArrayProperty rows separately. `GETFIELDSIZE_IDENTIFIED=NO` remains independent.
+
+
+## CP84 prepared — UFunction full child join and inherited ReturnParm closure (2026-12-23)
+
+**Current UFunction Stage 3 position: CP84 is prepared, not yet run on the user's actual CP80 database.** This supersedes the older CP84 draft/source commit. The corrected immutable source mirrors CP42's actual return-property predicate.
+
+### Corrected source and guide
+
+- Source: `archive/source/tools/core_sdk_explorer/ufunction_superstruct_return_closure_cp84.py.gz`
+- Corrected immutable source commit: `5f76e925f5abeab5e0d96119547e36f7b037c455`
+- Source Git blob: `508c302e622c9ba13e8c99c19c4dd3f148de1d3e`
+- Gzip: 17,351 bytes; SHA-256 `bb1001f089c916d62be94c963b757f6437c300649b59cfd77aa92667d8e89e39`.
+- Expanded Python: 70,527 bytes; SHA-256 `ec19f15c4098e5b259f274b132d3e8e81531240b68559d5c54da9336b93b7a1d`.
+- Guide: `archive/docs/SILVER_PALACE_SDK_UFUNCTION_SUPERSTRUCT_RETURN_CLOSURE_CP84.md`; committed separately immediately after the source.
+- The previous draft at commit `2e783b2788ffaad90392da94eabd6fab281aa8f7` was superseded because its inherited search did not implement the complete CP42 helper predicate. Do not execute or hand off that earlier source revision.
+
+### Actual input contracts reused
+
+- CP80 local SQLite: `~/SilverPalace_SDK_FField_Layout_Model_CP80_20261223_124229_60625.sqlite`; 257,830,912 bytes; SHA-256 `292fdf60b64be0f7998992ac9139986e00a29309974af5e9cdaad327d93cd97e`.
+- CP32 canonical SDK: commit `c73856e5baf28eb62b34c62811a8b89d87e7482c`; 15,191,073 bytes; SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`; blob `8d90ba2217e911cb7416ca0c815a93bc12446e81`.
+- CP39 sidecar: commit `227bc1eebcf827c2245ac8a361b5b6a4e98c9282`; 3,129,643 bytes; SHA-256 `bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987`; blob `f0c7e3624f91a6c9765b9d6f9ce0908acbe33ce5`.
+- CP41 report: commit `a9b2f09a81a32ba967f2dd93ba2a07a77f7eb851`; 31,604 bytes; SHA-256 `eb0ad80804944c2b93fb21031382538d8c77d5ca8f658c1807b87e2bc51dc35e`; blob `acea566b2118a562230d3fdc02be55b07daf7a5a`.
+- The CP83 real-input contract reconnaissance is complete and remains the source of the CP80/CP39 schema facts. No CP83 or CP39-CP42 rerun is needed.
+
+### Scope
+
+1. One-to-one join every one of 53,057 CP39 direct child-field rows to CP80 canonical `ffield_layout.address`, checking owner, name, class, ElementSize, PropertyFlags, FField flags, offset, uniqueness and per-function counts/ordinals. CP80 NESTED/CP38 fields are excluded from direct UFunction child fields.
+2. Independently re-derive the historical CP41 `+0xB8` baseline using bit 10 (`0x400`) alone, and compare the exact aggregate: 9,882 `MATCH_UNIQUE`, 13,201 `NO_BIT10_FIELD_FFFF`, five `NO_BIT10_FIELD_NON_SENTINEL`.
+3. Resolve those five functions via nearest-first CP32 SuperStruct traversal, but with the exact CP42 helper rule: `CPF_Parm=0x80` must be set, and `CPF_ReturnParm=0x400` selects the field. Thus the inherited scan requires `(PropertyFlags & 0x480) == 0x480`; a bit-10-only field is deliberately skipped. Stop on the first ancestor containing qualifying fields, exactly matching `sub_10129CFCC` behavior.
+
+This distinction is important: CP41's baseline bit-10 count exists for exact aggregate reconciliation; it is **not** the complete runtime return-property predicate. CP42 pseudocode visibly tests bit 7 first and bit 10 second. The corrected CP84 added a regression case for bit 10 set without bit 7 and will not misclassify that row as a return property.
+
+### Promotion gate and safety
+
+`RETURN_VALUE_OFFSET_VALIDATED=YES` is possible only if the 53,057-row join is exact, the independently derived CP41 baseline agrees, and all five cases resolve to exactly one qualifying inherited field on their first matching ancestor with offset equal to raw `+0xB8`. Otherwise the result remains review-required / unvalidated.
+
+The probe uses only the existing read-only CP80 SQLite and pinned CP32/CP39/CP41 artifacts. No CP37/CP38 DB access, core read, IDA access, process attach, live-memory read, debugger, Frida, game write or SQLite mutation. Report, terminal log and finalization receipt will auto-archive under `archive/reports/probes/` with Git blob and byte-identical readback plus repository invariant checks.
+
+### Pre-delivery checks
+
+On the exact corrected local source:
+- `py_compile`: PASS.
+- CLI `--help`: PASS.
+- Exact entrypoint `--self-test`: **55/55 PASS**.
+- Gzip/source sizes, SHA-256 and final Git blob verified. The exact final Git blob was reconstructed from six transfer chunks and matched the local file: `508c302e622c9ba13e8c99c19c4dd3f148de1d3e`.
+
+These tests do not constitute an integration run against the user's local CP80 database. CP84 remains **PREPARED_NOT_RUN** until that single actual Mac run is supplied and reviewed.
+
+### Next bounded operation
+
+After CP84's actual report, terminal and receipt are inspected, CP85 will statically inspect the two unresolved CP42 data-reference sites to the dominant `+0xD8` target: `0x10129D108` and `0x1013EF350`. No bulk IDA renames or UFunction member-name promotion is authorized.
