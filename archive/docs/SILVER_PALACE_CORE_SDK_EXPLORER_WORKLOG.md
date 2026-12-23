@@ -8940,3 +8940,72 @@ curl -fsSL https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/0575d3
 ```
 
 No Stage 2 promotion: `FIELDCLASS_REGISTRY_IDENTIFIED=NO`, `CONSTRUCTFN_IDENTIFIED=NO`, `ALLOCATION_SIZE_IDENTIFIED=NO`, `GETFIELDSIZE_IDENTIFIED=NO`, `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
+
+
+## CP73 actual FFieldClass descriptor-tail result — 2026-12-23
+
+User executed the corrected CP73 runner against the existing `~/sp.multikey.core`. This was a real existing-core, read-only integration, not the earlier precheck failure.
+
+Pinned actual report:
+- Path: `archive/reports/probes/SilverPalace_FFieldClass_Descriptor_Tail_CP73_20261223_054153_20021.txt`.
+- Report commit: `dd5dc4fa361d465e91ba361c89ebf81ddea980c6`.
+- Git blob: `8ea8d4d03e4c699c5585de1309adf7d4dd92e1ec`.
+- 45,067 bytes; SHA-256 `7b3cad15b122f4187e3e3a570f4f37bc02a86f5d140e84b9b173b71c6d303f39`.
+- CP73: COMPLETE; 31/31 descriptors complete; all 31 decoded FNames match; no descriptor limitations.
+- Existing core: 11,733,532,672 bytes; ARM64 MH_CORE; 9,736 segments; computed image slide 0x4D0000; runtime UObject array 0x10DA05EB8; 2/2 FName controls.
+- Existing registry gzip was staged from the exact archived CP6 artifact and verified: 61,276,873 bytes; SHA-256 `ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672`; Git blob `6fb7d26285cf26c56af9b535167f11fe40437300`.
+- UObject reciprocal validation: UCLASS 8,576/8,576; USCRIPTSTRUCT 8,956/8,956; UFUNCTION 23,141/23,141.
+- Core read stats: 81,478 requests; 81,478 successes; zero failures; 4,234,129 bytes returned.
+- Read-only controls: core unmodified; no new capture; no live process/debugger/game write; no IDA or SQLite access.
+
+Raw CP73 descriptor-tail observations:
+- All 31 descriptor prefixes at +0x00..+0x1F decode to their expected property FNames.
+- +0x20 contains six unique file-backed qword targets, with source-row frequencies 13, 4, 10, 2, 1, 1:
+  - 0x10D6EB710 (13)
+  - 0x10D6EB790 (4)
+  - 0x10D6EBDD0 (10)
+  - 0x10D6EBCD0 (2)
+  - 0x10D6EC090 (1; exact known ObjectProperty descriptor)
+  - 0x10D6EC190 (1; exact known SoftObjectProperty descriptor)
+- Two direct raw links are especially informative:
+  - ClassProperty descriptor 0x10D6EBB90 -> ObjectProperty descriptor 0x10D6EC090.
+  - SoftClassProperty descriptor 0x10D6EC150 -> SoftObjectProperty descriptor 0x10D6EC190.
+  These make a parent/superclass interpretation of +0x20 a strong hypothesis, but CP73 alone does not establish member semantics.
+- +0x28 and +0x38 are zero in all 31 rows.
+- +0x30 is 31 unique file-backed target addresses, one per descriptor. Their individual values are preserved verbatim in the CP73 report; no ConstructFn/callback semantics or function-start status are assigned.
+- CP73 final status remains: FIELDCLASS_REGISTRY_IDENTIFIED=NO; CONSTRUCTFN_IDENTIFIED=NO; ALLOCATION_SIZE_IDENTIFIED=NO; GETFIELDSIZE_IDENTIFIED=NO; FPropertyLayoutValidated=NO; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
+
+## CP74 parent-target / code-target follow-up prepared — 2026-12-23
+
+Exact CP74 contract:
+- `archive/docs/CP74_FFIELDCLASS_PARENT_TARGET_AND_CALLBACK_POINTER_RECON_CONTRACT.md`.
+- Commit `9ff9250e172a74afe332308f4e4f880415264b8d`; final actual Git blob `a85619911d603bb6c337801fe7dbc30562c2c671`.
+- It pins the actual CP73 report and all six +0x20 targets plus all 31 +0x30 target addresses.
+
+CP74 consumer:
+- `archive/source/tools/core_sdk_explorer/ffieldclass_parent_target_and_callback_pointer_recon_cp74.py`.
+- Final source commit `28d4c383031e6b46d9c7d1f84bf7bbc0814803df`; Git blob `1b109b33f1d7c2a8f419e6ebab674529bff975c0`.
+- It verifies the actual CP73 report's byte count, SHA-256, Git blob, exact 31-row matrix and name controls.
+- It reuses the already validated CP14/CP15 FName decoder and read-only core address-space mapping.
+- It reads exactly 0x20 bytes at the six +0x20 target addresses and decodes each target FName; known ObjectProperty and SoftObjectProperty targets are positive controls.
+- It classifies all 31 +0x30 target addresses, records exact segment identity/protection and reads only the first 0x10 bytes when the entire window remains within the same file-backed segment.
+- It does not convert runtime addresses to IDA EAs, assign semantic field/function names, infer struct/allocation size, or modify IDA/SQLite/live memory.
+
+CP74 mock test harness:
+- `archive/source/tools/core_sdk_explorer/test_ffieldclass_parent_target_and_callback_pointer_recon_cp74.py`.
+- Final commit `53f455a68d4cb1ac97641a89adf777d0078c49eb`; Git blob `3c748b9ea57dc4ebb7debc5baffc6ffb6c934b99`.
+- 15 test cases include the actual pinned CP73 report integration check, exact target-matrix validation, tampered/missing rows, parent FName decode and mismatch, unmapped/ambiguous targets, file-backed segment boundary clipping, executable/non-executable target protection, non-file-backed target, short read, and forbidden runtime/database imports.
+
+CP74 runner:
+- `archive/source/tools/core_sdk_explorer/ffieldclass_parent_target_and_callback_pointer_recon_cp74_runner.py`.
+- Final commit `54a49b235c0f7f4ddb1402b4f5934e95a80cd01d`; Git blob `8084cf2d06a9ceb5a04ed5a71d78c1a9aea7add9`.
+- It pins the CP74 contract, source, tests, actual CP73 report, five reader/dependency sources, and archived CP6 registry; validates exact Git blobs; stages the registry safely without overwriting a mismatched local file; runs syntax/self/mock gates; then invokes the actual core probe and archives report/log/receipt with byte-identical readback.
+- A contract blob constant was corrected in the final source and runner to the actual CP74 contract blob above. No probe logic changed in this correction.
+
+CP74 preflight:
+- GitHub Actions run `51259921305`: `CP74 offline preflight`, SUCCESS, Python 3.11.18.
+- `py_compile=PASS`; self-test 4/4; mock suite 15/15, including successful validation of the actual archived CP73 report.
+- This preflight did not open the real core. The final source/runner commits after the run only corrected the pinned CP74 contract blob constant; the test logic and probe logic were unchanged.
+- Temporary `.github/workflows/cp74-preflight.yml` was deleted after the preflight. Final repository root was verified as exactly `archive` and `j.txt`; recursive tree is complete (`truncated=false`); `j.txt` remains blob `14e89f27bdb478bc3e0357b42366823d5b2cc785`.
+
+CP74 remains prepared but not yet run against the real core. Its output must be inspected before accepting the +0x20 parent hypothesis or assigning any role to +0x30. Stage 2 remains OPEN; Stage 3/UFunction remains BLOCKED.
