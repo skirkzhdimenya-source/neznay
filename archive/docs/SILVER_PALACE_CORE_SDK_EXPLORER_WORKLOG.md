@@ -9317,3 +9317,42 @@ Focused tests:
 Repository state at this CP77 preparation append:
 - The temporary CP77 preflight workflow has been deleted.
 - Root entries must remain exactly `archive`, `j.txt`; `j.txt` blob remains `14e89f27bdb478bc3e0357b42366823d5b2cc785`; recursive tree must remain `truncated=false`.
+
+
+
+## CP77 first IDA execution failed during report assembly; collector revised — 2026-12-23
+
+### Actual user-run result
+
+- Run tag: `20261223_084035_63079`.
+- User's IDA output: `CP77 failed: KeyError: 'targets'; report=UPLOADED_AND_VERIFIED log=UPLOADED_AND_VERIFIED`.
+- Archived failure report: `archive/reports/probes/SilverPalace_FFieldClass_Registration_Callback_Flow_CP77_20261223_084035_63079.txt`; Git blob `5b0d811c9b2220b6d08de57145453c007e21270f`; 383 bytes.
+- Archived terminal log: `archive/reports/probes/SilverPalace_FFieldClass_Registration_Callback_Flow_CP77_Terminal_20261223_084035_63079.txt`; Git blob `038630b47b7c9a0bc198525a0cd30628f3a78dc5`; 33 bytes.
+- Archived finalization receipt: `archive/reports/probes/SilverPalace_FFieldClass_Registration_Callback_Flow_CP77_Finalization_20261223_084035_63079.txt`; it verifies report/log uploads and preserves the CP76 `j.txt` blob invariant.
+
+### Confirmed failure mechanism
+
+- The parser returned two separate dictionaries: CP76 provenance (`path`, `bytes`, `sha256`, `git_blob`) and parsed CP76 counts (`targets`, `xrefs`, `groups`, etc.).
+- `build_report()` required fields from both dictionaries, but the caller passed only the provenance dictionary. Report formatting therefore raised `KeyError: 'targets'`.
+- This exception occurred after live xref verification, owner-function disassembly and candidate-target analysis had run, but before the full report was written. Those in-memory findings were not archived and must not be treated as available evidence. The three archived CP77 files above contain only the failure record; there is no complete CP77 analysis report from this run.
+
+### Revised CP77 scope and output discipline
+
+- Existing consumer path retained: `archive/source/tools/core_sdk_explorer/ffieldclass_registration_callback_flow_cp77.py`.
+- Revised source commit: `bdde7aeb680eb5269707115fa84add0a9a3e062f`.
+- Revised source Git blob: `dbd05e857e139acbd9d6e798fe220513797c9d9b`.
+- Report metadata now combines the pinned CP76 provenance dictionary with its parsed counters before report construction.
+- The collector no longer chooses the last `B` instruction after an `ADRL X5` as a presumed helper. It records every direct `B`, `BL` and conditional `B.*` destination after each ADRL X5 reference, preserving source address, target address, instruction text, and owner-function-relative relation.
+- Each unique destination receives read-only segment and IDA function-boundary/name information. This pass does not select or decompile helper bodies; the candidate list must be reviewed from the actual report before the next targeted investigation.
+- If a pinned CP75/CP76 local `/tmp` copy is absent, the consumer streams that exact archived report from GitHub into memory and still verifies its byte count, SHA-256 and Git blob. It does not create local replacement copies.
+- A successful run now creates one local full-report file, copies it to the clipboard and archives that one report. It does not create a terminal-log file, finalization receipt, JSON upload-body files or a `cp77_archive_*` directory. The GitHub request body is streamed through `gh api --input -`.
+- The CP77-specific parser-only test module was removed: it did not cover IDA-side collection and is not used as evidence for this probe.
+- Updated contract: `archive/docs/CP77_FFIELDCLASS_REGISTRATION_CALLBACK_FLOW_CONTRACT.md`, commit `13642c9f72531e275cc325c70d62bbc6533e21d2`, blob `cf0673282d841076fcd16f24f5670497a30e5042`.
+- Test-module deletion commit: `61d01cdcc6621421f593c731923c6cd0c4669a0d`.
+
+### Current research state
+
+- No complete CP77 function-flow report exists yet. The corrected collector has not been run in IDA.
+- CP75 and CP76 reports remain the authoritative inputs and are already archived in the repository; local copies in `/tmp` are conveniences, not the only copies.
+- `CONSTRUCTFN_IDENTIFIED=NO`; `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
+- Next action: one corrected CP77 run in the existing IDA database, then inspect its one archived full report before deciding which destination functions warrant a separate probe.
