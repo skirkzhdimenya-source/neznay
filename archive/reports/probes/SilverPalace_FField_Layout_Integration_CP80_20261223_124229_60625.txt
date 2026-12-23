@@ -1,0 +1,140 @@
+SILVER PALACE FFIELD/ FPROPERTY UNIFIED LAYOUT INTEGRATION — CP80
+CP80_TAG=20261223_124229_60625
+CP80_STATUS=COMPLETE
+MODE=OFFLINE_READ_ONLY_CP37_CP38_SQLITE_INTEGRATION
+CP37_PATH=/Users/denisrazuvaev/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite
+CP37_BYTES=998715392
+CP37_SHA256=20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0
+CP37_QUICK_CHECK=ok
+CP38_PATH=/Users/denisrazuvaev/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite
+CP38_BYTES=53800960
+CP38_SHA256=17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd
+CP38_QUICK_CHECK=ok
+CP37_COUNTS={'sdk_type': 40639, 'sdk_field': 132274, 'sdk_property_ref': 234149}
+CP38_COUNTS={'sdk_nested_ffield': 10784, 'sdk_nested_ffield_relation': 10784}
+COMBINED_FFIELD_COUNT=143058
+CLASS_COVERAGE=31/31
+CANONICAL_OWNER_TYPE_ORPHANS=0
+CANONICAL_NEXT_ORPHANS=0
+CANONICAL_NEXT_OWNER_MISMATCHES=0
+NESTED_PARENT_ORPHANS=0
+NESTED_RELATION_IDENTITY_MISMATCHES=0
+PROPERTY_REFERENCE_SOURCE_ORPHANS=0
+PROPERTY_REFERENCE_OWNER_MISMATCHES=0
+PROPERTY_REFERENCE_FFIELD_TARGET_ORPHANS=0
+PROPERTY_REFERENCE_SLOT_OUT_OF_BOUNDS=0
+NESTED_SLOT_OUT_OF_BOUNDS=0
+CP37_CP38_NESTED_REFERENCE_SET_DIFF=0/0
+CP70_NESTED_RESIDUAL_NONZERO={}
+COMMON_SCALAR_COUNTS={'element': 143058, 'unknown34_zero': 143058, 'flags38': 143058, 'unknown40_zero': 143058, 'offset44': 143058}
+CP70_RESIDUAL_NONZERO_ROWS=924
+CP70_RESIDUAL_UNIQUE_VALUES=924
+CP70_RESIDUAL_CLASSIFICATION=ALL_18_GROUPS_OUTSIDE_CONCRETE_OBJECT_ALLOCATION
+MODEL_DATABASE=/Users/denisrazuvaev/SilverPalace_SDK_FField_Layout_Model_CP80_20261223_124229_60625.sqlite
+MODEL_DATABASE_BYTES=257830912
+MODEL_DATABASE_SHA256=292fdf60b64be0f7998992ac9139986e00a29309974af5e9cdaad327d93cd97e
+MODEL_DATABASE_INTEGRITY=ok
+MODEL_TABLE_COUNTS={'ffield_layout': 143058, 'property_class_layout': 31, 'property_reference': 234149, 'nested_relation': 10784, 'residual_extent_audit': 18}
+RAW_PAYLOAD_CAPTURE_COVERAGE={'COMPLETE': 141368, 'PARTIAL_CAPTURE': 1690}
+RAW_PAYLOAD_PARTIAL_CLASSES=['MapProperty']
+UNKNOWN_HEADER_TAIL_0x2C_DISTINCT_VALUES=13
+MODEL_JSONL_GZIP=/tmp/SilverPalace_SDK_FField_Layout_Model_CP80_20261223_124229_60625.jsonl.gz
+MODEL_JSONL_GZIP_BYTES=20242680
+MODEL_JSONL_GZIP_SHA256=dc5e3c090f36a747aaefd5e7f0faa8ff1bad84fe5b92d878eddc786bb538191f
+MODEL_JSONL_GIT_BLOB=f509391e9d2b8bb2bbbded4c4013a3e420ca23dd
+
+31 CLASS ALLOCATION TABLE — CP75 COMPLETE CONSTRUCTFN BODIES
+ArrayProperty size=0x80 canonical=7033 nested=0 total=7033
+BoolProperty size=0x78 canonical=20576 nested=96 total=20672
+ByteProperty size=0x78 canonical=2068 nested=139 total=2207
+ClassProperty size=0x80 canonical=746 nested=89 total=835
+DelegateProperty size=0x78 canonical=244 nested=3 total=247
+DoubleProperty size=0x70 canonical=3472 nested=40 total=3512
+EnumProperty size=0x80 canonical=4858 nested=405 total=5263
+FieldPathProperty size=0x78 canonical=12 nested=1 total=13
+FloatProperty size=0x70 canonical=17187 nested=407 total=17594
+Int16Property size=0x70 canonical=40 nested=0 total=40
+Int64Property size=0x70 canonical=846 nested=107 total=953
+Int8Property size=0x70 canonical=56 nested=5 total=61
+IntProperty size=0x70 canonical=12552 nested=1494 total=14046
+InterfaceProperty size=0x78 canonical=124 nested=6 total=130
+LazyObjectProperty size=0x78 canonical=6 nested=0 total=6
+MapProperty size=0xA0 canonical=1690 nested=0 total=1690
+MulticastInlineDelegateProperty size=0x78 canonical=857 nested=0 total=857
+MulticastSparseDelegateProperty size=0x78 canonical=40 nested=0 total=40
+NameProperty size=0x70 canonical=3978 nested=677 total=4655
+ObjectProperty size=0x78 canonical=18601 nested=1710 total=20311
+OptionalProperty size=0x78 canonical=35 nested=0 total=35
+SetProperty size=0x90 canonical=336 nested=0 total=336
+SoftClassProperty size=0x80 canonical=49 nested=7 total=56
+SoftObjectProperty size=0x78 canonical=433 nested=92 total=525
+StrProperty size=0x70 canonical=3830 nested=635 total=4465
+StructProperty size=0x78 canonical=30440 nested=4667 total=35107
+TextProperty size=0x70 canonical=407 nested=9 total=416
+UInt16Property size=0x70 canonical=132 nested=4 total=136
+UInt32Property size=0x70 canonical=692 nested=91 total=783
+UInt64Property size=0x70 canonical=141 nested=15 total=156
+WeakObjectProperty size=0x78 canonical=793 nested=85 total=878
+
+18 RESIDUAL SLOT GROUPS — CP70 COUNTS RECHECKED AGAINST CP37 RAW EXTENSIONS
+BoolProperty +0x78 rows=118 unique=118 allocation=120 classification=OUTSIDE_OBJECT_EXTENT
+BoolProperty +0x80 rows=117 unique=117 allocation=120 classification=OUTSIDE_OBJECT_EXTENT
+ByteProperty +0x78 rows=71 unique=71 allocation=120 classification=OUTSIDE_OBJECT_EXTENT
+ByteProperty +0x80 rows=49 unique=49 allocation=120 classification=OUTSIDE_OBJECT_EXTENT
+EnumProperty +0x80 rows=28 unique=28 allocation=128 classification=OUTSIDE_OBJECT_EXTENT
+EnumProperty +0x88 rows=27 unique=27 allocation=128 classification=OUTSIDE_OBJECT_EXTENT
+FloatProperty +0x70 rows=84 unique=84 allocation=112 classification=OUTSIDE_OBJECT_EXTENT
+FloatProperty +0x78 rows=81 unique=81 allocation=112 classification=OUTSIDE_OBJECT_EXTENT
+IntProperty +0x70 rows=23 unique=23 allocation=112 classification=OUTSIDE_OBJECT_EXTENT
+IntProperty +0x78 rows=24 unique=24 allocation=112 classification=OUTSIDE_OBJECT_EXTENT
+NameProperty +0x70 rows=1 unique=1 allocation=112 classification=OUTSIDE_OBJECT_EXTENT
+NameProperty +0x78 rows=1 unique=1 allocation=112 classification=OUTSIDE_OBJECT_EXTENT
+ObjectProperty +0x78 rows=5 unique=5 allocation=120 classification=OUTSIDE_OBJECT_EXTENT
+ObjectProperty +0x80 rows=3 unique=3 allocation=120 classification=OUTSIDE_OBJECT_EXTENT
+StructProperty +0x78 rows=134 unique=134 allocation=120 classification=OUTSIDE_OBJECT_EXTENT
+StructProperty +0x80 rows=125 unique=125 allocation=120 classification=OUTSIDE_OBJECT_EXTENT
+TextProperty +0x70 rows=17 unique=17 allocation=112 classification=OUTSIDE_OBJECT_EXTENT
+TextProperty +0x78 rows=16 unique=16 allocation=112 classification=OUTSIDE_OBJECT_EXTENT
+
+SEMANTIC CONFIDENCE LEDGER
++0x30 of FFieldClass descriptor ConstructFn: allocation callback [CONFIRMED] — CP73–CP79 write, registry, lookup and indirect dispatch evidence; 31/31 targets matched.
+BoolProperty BoolProperty +0x70: FieldSize/ByteOffset/ByteMask/FieldMask behavior [SUPPORTED_NOT_PROMOTED] — CP65 behavioral model passes 20,672/20,672; C++ member names and physical declaration offset are not promoted.
+ByteProperty ByteProperty +0x70: UEnum target [TARGET_IDENTITY_VALIDATED] — CP50/CP52 canonical and nested target identities; member label remains candidate.
+FField +0x00: vtable pointer [CONFIRMED] — CP37/CP38 raw 0x30-byte headers; pointer bytes [0x00,0x08).
+FField +0x08: FFieldClass descriptor pointer [CONFIRMED] — Raw header +0x08 matches producer descriptor for every field.
+FField +0x10: Owner / tagged FFieldVariant [CONFIRMED] — Canonical Owner resolves to sdk_type; CP38 nested Owner tag 0 points to parent FField.
+FField +0x18: Next [CONFIRMED] — CP37 canonical Next targets resolve within canonical population; CP38 stores exact raw Next.
+FField +0x20: FName pair [CONFIRMED] — CP66 matched saved FName pairs against raw headers for 143,058/143,058 fields.
+FField +0x28: 32-bit field flags [CONFIRMED] — CP15 producer uses struct.unpack_from('<I', raw, 0x28); CP80 compares exactly the four bytes [0x28,0x2C).
+FField +0x2C: unclassified 32-bit raw header tail [UNKNOWN_RAW] — Bytes [0x2C,0x30) are preserved separately; no padding/member-name assumption is made.
+FProperty +0x30: ElementSize [CONFIRMED] — CP58 reconciled 143,058/143,058 canonical and nested values.
+FProperty +0x34: unknown 32-bit value; zero in captured population [UNKNOWN_ZERO] — CP63 falsified ArrayDim; do not label padding.
+FProperty +0x38: EPropertyFlags-compatible 64-bit mask [CONFIRMED_COMPATIBLE] — CP59 reconciled captured masks; preserve 22 ReferenceParm context exceptions.
+FProperty +0x40: unknown 32-bit value; zero in captured population [UNKNOWN_ZERO] — CP63 falsified RepIndex; do not label padding.
+FProperty +0x44: signed 32-bit raw value; Offset_Internal candidate [SUPPORTED_NOT_PROMOTED] — CP64 owner-bound audit supports the candidate; exact member spelling not promoted.
+FProperty +0x48..+0x60: four property-link relation slots [RELATIONSHIPS_VALIDATED] — CP53 typed FField targets and owner/SuperStruct lineage.
+FProperty +0x68: RepNotifyFunc FName [CONFIRMED_IN_CAPTURED_BUILD] — CP66/CP67: 80/80 flagged fields map to one owner-scoped UFunction.
+FProperty +0x70+: concrete subclass payload [CLASS_SPECIFIC] — CP50–CP68 payload audits; member-name confidence remains per-class.
+FieldPathProperty FieldPathProperty +0x70: FFieldClass descriptor [TARGET_IDENTITY_VALIDATED] — CP57 all 12 rows and 3 descriptors; member label PropertyClass remains candidate.
+StructProperty StructProperty +0x70: UScriptStruct target [TARGET_IDENTITY_VALIDATED] — CP53 30,440 exact target identities; member label Struct remains candidate.
+UFunction parameter context ReferenceParm flags: 22 Parm+ConstParm+ReferenceParm rows without OutParm [PRESERVE_FOR_STAGE_3] — CP60: 119 local/temp rows separated; 22 parameter-owner cases remain for UFunction context.
+owner PropertiesSize vs ElementSize StructProperty extent: one 200 vs 208 discrepancy [PRESERVED_EXCEPTION] — CP53/CP68 exception remains explicit; no normalization.
+virtual method GetFieldSize: not identified [NOT_IDENTIFIED] — Separate from constructor allocation sizes; not required to assign object extents.
+
+VALIDATION DECISION
+FField headers, tagged Owner pointers, Next/FName pairs, class descriptors, raw scalar bytes, allocation-truncated subclass payloads, per-class extents, CP37 references and CP38 nested relations were integrated from pinned producer databases.
+Unknown +0x34/+0x40 values remain raw UNKNOWN_ZERO slots; +0x44 remains an Offset_Internal candidate. No unknown slot is renamed to padding.
+Bool/Byte/Struct/FieldPath C++ member labels remain candidates where exact-build declaration names were not proven.
+22 ReferenceParm context cases and the one StructProperty 200-vs-208 extent exception remain explicit for later interpretation.
+GETFIELDSIZE_IDENTIFIED=NO; concrete object allocation sizes are independently identified from ConstructFn.
+FPropertyLayoutValidated=YES
+FPropertySemanticCompleteness=PARTIAL_WITH_EXPLICIT_UNKNOWN_FIELDS
+STAGE_2_STATUS=STRUCTURAL_LAYOUT_VALIDATED; SEMANTIC_CANDIDATES_PRESERVED
+STAGE_3_UFUNCTION=UNBLOCKED_BY_FPROPERTY_LAYOUT_GATE
+CORE_READS=NO
+LIVE_PROCESS_ACCESS=NO
+IDA_ACCESS=NO
+GAME_MEMORY_WRITES=NO
+INPUT_DATABASE_WRITES=NO
+NEW_CORE_CAPTURE=NO
+PROBE_EXIT_STATUS=0
