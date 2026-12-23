@@ -242,7 +242,7 @@ def input_identity() -> dict:
 
 
 def segment_info(ea: int, size: int) -> dict | None:
-    seg = ida_segment.get_segm_by_ea(ea)
+    seg = ida_segment.getseg(ea)
     if seg is None:
         return None
     start = int(seg.start_ea)
