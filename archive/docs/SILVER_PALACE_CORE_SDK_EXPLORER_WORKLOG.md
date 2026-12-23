@@ -10205,10 +10205,11 @@ Native +0xD8 entries must be exported as native function/exec-thunk addresses, n
 ## CP86 — native UFunction address map (implementation prepared)
 
 - Source: `archive/source/tools/core_sdk_explorer/ufunction_native_address_map_cp86.py`
-- Source blob: `8566a64db308a1c51f04cd28232beefe4632b395`
-- Implementation commit: `c711aaf7dd585ac53081920373a6148399c6925e`
-- Status: `PREPARED_NOT_RUN`. The real integration run must use the exact local CP32/CP39 copies in `~/SilverPalace_Core_SDK_Archive/`.
+- Source blob: `0d36290f57e0563dfb76e8734784bef1080a4ffe`
+- Implementation commit: `bfe8eb5f25c7929ae42b6ea7c90f71098e2cefa5`
+- Status: `PREPARED_AFTER_OWNER_JOIN_FIX; NOT YET RE-RUN`. The user's first run stopped at the strict Outer join before the two population controls; no CSV/report was written.
 - CP32 and CP39 inputs are pinned by exact size, SHA-256, Git blob, JSONL record counts and producer manifest contracts. The exporter joins each CP39 UFunction to its CP32 sdk_type and its `outer_ref` to the owning UClass; it checks the raw +0xD8 sidecar against the QWORD decoded from the raw header.
+- CP32 producer data confirms `source_metadata.outer` is a preserved object stub and that Outer targets are not universally in `sdk_type`. LuaFunction aliases have an external `LuaOverridesClass` Outer (CP32 producer validates the `LUA_OVERRIDES_` name pattern). CP86 now validates and preserves this stub for aliases rather than incorrectly requiring a UClass join. Canonical callable functions still require a real CP32 `sdk_type`/`UCLASS` owner join; the report records owner-join states by role.
 - The five CP84R1-confirmed `RF_ClassDefaultObject` rows are separated as CDO exclusions. The two callable-canonical population controls are strict: `FUNC_Native=0x400` must produce 19,327 rows; bit-clear must produce 3,756 rows. Any mismatch exits before writing the CSV and prints actual, expected and delta.
 - One combined CSV is written to `archive/data/SilverPalace_UFunction_Native_Address_Map_CP86_20261223.csv`; its report is written to `archive/reports/probes/SilverPalace_UFunction_Native_Address_Map_CP86_20261223.txt`.
 - `SharedAddress` is computed by counting canonical callable UFunctions per +0xD8 target; aliases do not increase that count. `AutoRenameEligible` is true only for native canonical rows with `SharedAddress=false`. Aliases and CDOs are not rename candidates.
