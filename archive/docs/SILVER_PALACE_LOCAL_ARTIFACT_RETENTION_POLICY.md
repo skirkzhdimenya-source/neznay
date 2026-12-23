@@ -80,13 +80,13 @@ Their existing locations must be verified from the user's actual machine before 
 
 ## Current repository inventory snapshot
 
-At main commit `e2c52e962c1488631d2155b6792b0a4e8514280e`, the recursive Git tree was complete (`truncated=false`, 748 entries). A filename/path scan found 433 CP-tagged blobs (CP27–CP84 naming range), totalling 97,880,293 bytes:
+At main commit `20059d7ad6e7db374880eae17928b80ff00da9d9`, the recursive Git tree was complete (`truncated=false`, 753 entries). A filename/path scan found 435 CP-tagged blobs (CP27–CP84 naming range), totalling 97,892,256 bytes:
 
 | Category | Files |
 |---|---:|
-| Source / runners / tests | 98 |
+| Source / runners / tests | 99 |
 | Documentation | 50 |
-| Reports / terminal logs / receipts / structured report outputs | 277 |
+| Reports / terminal logs / receipts / structured report outputs | 278 |
 | Primary files under `archive/data/` | 7 |
 | Root-level CP evidence | 1 |
 
