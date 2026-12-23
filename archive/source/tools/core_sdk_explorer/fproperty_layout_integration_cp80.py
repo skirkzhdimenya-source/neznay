@@ -992,7 +992,7 @@ def run_self_tests():
     require(len(CP37_EXPECTED)==31 and sum(CP37_EXPECTED.values())==132274,"Self-test: CP37 histogram")
     require(len(CP38_EXPECTED)==23 and sum(CP38_EXPECTED.values())==10784,"Self-test: CP38 histogram")
     emit("SELF_TESTS=PASS")
-    emit("SELF_TESTS_SCOPE=CONSTANTS_AND_BOUNDARY_CLASSIFICATION_ONLY")
+    emit("SELF_TESTS_SCOPE=CONSTANTS_OWNER_TAGGING_SCALAR_BYTES_AND_BOUNDARY_CLASSIFICATION")
 
 def main():
     before=repo_state("REPOSITORY_BEFORE")
