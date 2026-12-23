@@ -83,12 +83,18 @@ For each xref source:
 - do not create instructions, functions, xrefs or data items;
 - if the xref source is inside a function, report the function bounds and context only; do not make a semantic function-name assignment.
 
-For xrefs whose source segment is non-executable and has at least 8 readable bytes remaining:
+For each emitted xref whose source segment is non-executable and has at least 8 readable bytes remaining:
 - read exactly 8 bytes at the xref source address;
 - report the raw bytes and their little-endian qword value;
 - report RAW_QWORD_EQUALS_TARGET=YES/NO;
 - if the read is short, absent, or crosses the segment boundary, report the specific unavailable/boundary status. Never substitute zero.
 For executable source segments, do not interpret instruction bytes as a stored pointer qword.
+
+The 64-per-target cap is a report/inspection cap only:
+- XrefsTo must still be fully enumerated for each of the 31 targets;
+- total counts by xref category must include every returned xref, including rows omitted from detailed output;
+- qword reads and detailed source context are performed only for emitted rows;
+- summary fields measuring exact qword matches must explicitly identify that their scope is emitted rows only.
 
 Bounds:
 - max xrefs emitted per target: 64; report the number omitted when the API returns more;
