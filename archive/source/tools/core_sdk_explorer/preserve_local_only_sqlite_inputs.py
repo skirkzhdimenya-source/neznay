@@ -151,6 +151,24 @@ def copy_verified(source, destination, item):
         raise
 
 
+def core_local_reference():
+    if CORE_REFERENCE.is_file() and not CORE_REFERENCE.is_symlink():
+        return {
+            "id": "RAW_CORE",
+            "path": str(CORE_REFERENCE),
+            "bytes": CORE_REFERENCE.stat().st_size,
+            "sha256": "NOT_COMPUTED",
+            "status": "KEPT_AT_EXISTING_LOCAL_PATH_NOT_COPIED",
+            "github_upload": "PROHIBITED_LOCAL_ONLY_INPUT",
+        }
+    return {
+        "id": "RAW_CORE",
+        "path": str(CORE_REFERENCE),
+        "status": "NOT_FOUND_AT_LAST_CHECK",
+        "github_upload": "PROHIBITED_LOCAL_ONLY_INPUT",
+    }
+
+
 def write_manifest(path, root, entries, external_local_inputs):
     path.parent.mkdir(parents=True, exist_ok=True)
     existing = {}
@@ -217,6 +235,8 @@ def main():
 
     print("LOCAL_ONLY_SQLITE_PRESERVATION=START")
     print(f"LOCAL_ARCHIVE_ROOT={root}")
+    core_reference = core_local_reference()
+    print(f"RAW_CORE_LOCAL_REFERENCE={core_reference!r}")
     for candidate in (root, root / "local-only", root / "local-only" / "sqlite"):
         if candidate.is_symlink():
             fail(f"refusing symlink directory in local archive path: {candidate}")
@@ -274,23 +294,6 @@ def main():
             f"git_blob={result['git_blob_sha1']}"
         )
 
-    if CORE_REFERENCE.is_file() and not CORE_REFERENCE.is_symlink():
-        core_reference = {
-            "id": "RAW_CORE",
-            "path": str(CORE_REFERENCE),
-            "bytes": CORE_REFERENCE.stat().st_size,
-            "sha256": "NOT_COMPUTED",
-            "status": "KEPT_AT_EXISTING_LOCAL_PATH_NOT_COPIED",
-            "github_upload": "PROHIBITED_LOCAL_ONLY_INPUT",
-        }
-    else:
-        core_reference = {
-            "id": "RAW_CORE",
-            "path": str(CORE_REFERENCE),
-            "status": "NOT_FOUND_AT_LAST_CHECK",
-            "github_upload": "PROHIBITED_LOCAL_ONLY_INPUT",
-        }
-    print(f"RAW_CORE_LOCAL_REFERENCE={core_reference!r}")
     manifest_path = write_manifest(root / MANIFEST_RELATIVE, root, results, [core_reference])
     print(f"LOCAL_ONLY_MANIFEST={manifest_path}")
     print(f"LOCAL_ONLY_MANIFEST_SHA256={sha256_file(manifest_path)}")
