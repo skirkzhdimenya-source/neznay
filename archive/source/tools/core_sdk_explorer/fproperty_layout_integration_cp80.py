@@ -293,6 +293,18 @@ def validate_inputs():
     counts38={table:db38.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0] for table in ("sdk_nested_ffield","sdk_nested_ffield_relation")}
     require(counts37=={"sdk_type":40639,"sdk_field":132274,"sdk_property_ref":234149},f"CP37 row counts mismatch: {counts37!r}")
     require(counts38=={"sdk_nested_ffield":10784,"sdk_nested_ffield_relation":10784},f"CP38 row counts mismatch: {counts38!r}")
+    cp38_tables={r["name"] for r in db38.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    require(cp38_tables==set(CP38_COLUMNS),f"CP38 physical table set differs from producer contract: {sorted(cp38_tables)!r}")
+    cp37_uri="file:"+str(CP37_PATH.resolve()).replace("?","%3F")+"?mode=ro"
+    db38.execute("ATTACH DATABASE ? AS cp37",(cp37_uri,))
+    attached={r["name"]:r["file"] for r in db38.execute("PRAGMA database_list")}
+    require(attached.get("cp37")==str(CP37_PATH.resolve()),
+            f"CP37 was not attached at the pinned read-only path: {attached!r}")
+    attached_tables={r["name"] for r in db38.execute("SELECT name FROM cp37.sqlite_master WHERE type='table'")}
+    require(set(CP37_COLUMNS).issubset(attached_tables),
+            f"Attached CP37 tables missing: {sorted(set(CP37_COLUMNS)-attached_tables)!r}")
+    require(db38.execute("PRAGMA query_only").fetchone()[0]==1,
+            "Cross-database CP37/CP38 connection is not query-only")
     return db37,db38,id37,id38,counts37,counts38
 
 def create_model_database(db37,db38,id37,id38):
@@ -578,15 +590,15 @@ def create_model_database(db37,db38,id37,id38):
         require(next_owner_mismatches==0,
                 f"Canonical Next edges cross FField Owner types: {next_owner_mismatches}")
         nested_parent_orphans=db38.execute("""
-          SELECT COUNT(*) FROM sdk_nested_ffield n
-          LEFT JOIN sdk_field p ON p.address=n.owner_parent_field_ref
+          SELECT COUNT(*) FROM main.sdk_nested_ffield n
+          LEFT JOIN cp37.sdk_field p ON p.address=n.owner_parent_field_ref
           WHERE p.address IS NULL
         """).fetchone()[0]
         require(nested_parent_orphans==0,f"Nested parent references outside CP37 canonical set: {nested_parent_orphans}")
         relation_mismatches=db38.execute("""
-          SELECT COUNT(*) FROM sdk_nested_ffield_relation r
-          LEFT JOIN sdk_field p ON p.address=r.parent_field_ref
-          LEFT JOIN sdk_nested_ffield n ON n.address=r.nested_field_ref
+          SELECT COUNT(*) FROM main.sdk_nested_ffield_relation r
+          LEFT JOIN cp37.sdk_field p ON p.address=r.parent_field_ref
+          LEFT JOIN main.sdk_nested_ffield n ON n.address=r.nested_field_ref
           WHERE p.address IS NULL OR n.address IS NULL
              OR p.field_name!=r.parent_field_name OR p.field_class!=r.parent_field_class
              OR n.field_name!=r.nested_field_name OR n.field_class!=r.nested_field_class
@@ -613,17 +625,17 @@ def create_model_database(db37,db38,id37,id38):
           "PROPERTY_LINK_CANDIDATE":163847,
           "REGISTRY_TYPE_REFERENCE":59518
         },f"CP37 relation-kind populations mismatch: {relation_kind_counts!r}")
-        nested_ref_missing=db37.execute("""
-          SELECT COUNT(*) FROM sdk_property_ref p
-          LEFT JOIN sdk_nested_ffield_relation n
+        nested_ref_missing=db38.execute("""
+          SELECT COUNT(*) FROM cp37.sdk_property_ref p
+          LEFT JOIN main.sdk_nested_ffield_relation n
             ON n.parent_field_ref=p.source_field_ref
            AND n.slot_offset=p.slot_offset
            AND n.nested_field_ref=p.target_address
           WHERE p.relation_kind='NESTED_FFIELD_CHILD' AND n.parent_field_ref IS NULL
         """).fetchone()[0]
         nested_relation_missing=db38.execute("""
-          SELECT COUNT(*) FROM sdk_nested_ffield_relation n
-          LEFT JOIN sdk_property_ref p
+          SELECT COUNT(*) FROM main.sdk_nested_ffield_relation n
+          LEFT JOIN cp37.sdk_property_ref p
             ON p.source_field_ref=n.parent_field_ref
            AND p.slot_offset=n.slot_offset
            AND p.target_address=n.nested_field_ref
