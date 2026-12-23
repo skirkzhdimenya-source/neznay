@@ -10149,3 +10149,55 @@ If the candidate bit-set group is entirely executable, that is consistency evide
 
 Run CP85R1 against the existing local CP39 mirror only after exact source hash, `py_compile`, and built-in self-test gates pass. Inspect the resulting canonical non-CDO cross-tab before deciding whether the separate CP85 IDA reference trace is still needed. This work remains within UFunction Stage 3; Stage 4 UClass/UStruct/UEnum is not being started or reclassified as blocked by CP85 alone.
 
+## User independent cross-check: +0xB0 bit 0x400 cleanly partitions +0xD8 targets (2026-12-23)
+
+The user ran an independent read-only Python grouping over the already mirrored CP39 JSONL.GZ. Their exact Terminal output is preserved as a normalized Chat Receipt:
+- `archive/reports/probes/SilverPalace_UFunction_NativeFlag_D8_Independent_CrossCheck_Chat_Receipt_20261223.txt`
+- Git blob: `6aa4a394d5467be70bf54fa60db21beda1a29acf` (created from the pasted output; it is a normalized receipt, not byte-identical to the local terminal transcript).
+
+### User's actual counts
+
+- `skipped=53058`, `null=5`.
+- +0xB0 bit `0x400` set: 19,352 non-NULL rows; 19,256 unique +0xD8 targets.
+- +0xB0 bit `0x400` clear: 3,784 non-NULL rows; exactly one unique +0xD8 target, runtime/core VA `0x1018BFAE8`.
+- Leading bit-set targets: runtime/core VA `0x1051D46BC` (61 rows), `0x1051D4168` (7), `0x1065648EC` (2).
+- Counts reconcile: 19,352 + 3,784 + 5 = 23,141 CP39 UFunction header records. The skipped rows reconcile to the known 1 manifest + 53,057 child-field records.
+
+The user snippet recursively searches arbitrary long hex strings and does not itself enforce the CP39 SHA/Git-blob, record_type/manifest, row counts, canonical/alias split, or CDO filter. Its observed counts reconcile with the pinned CP39 contract, but the production export must read only `raw_header_0xE0_hex` from `sdk_ufunction_header_candidate`, verify the exact input size/SHA/blob/schema/counts, and explicitly separate aliases and CDOs.
+
+### Independent prior proof — no new IDA run needed for entry validation
+
+CP40's actual IDA report already checked every non-NULL +0xD8 record after runtime-to-IDA conversion:
+- `archive/reports/ida/SilverPalace_UFunction_Header_Native_Use_IDA_CP40_Chat_Receipt_20261221.txt`
+- `PLUS_D8_IDA_TARGET_STATUS_COUNTS={'EXACT_FUNCTION_ENTRY': 23136, 'LOADED_CODE_BYTES': 23136, 'NULL_OR_MISSING': 5}`
+- 19,257 unique targets; all 19,257 were exact function entries; no interior/unresolved targets.
+- Therefore the 19,256 unique +0xD8 targets in the user's bit-set/native-candidate subset are already covered by CP40's exact-entry validation.
+
+CP41 provides the canonical/alias split for the common bit-clear target:
+- `archive/reports/probes/SilverPalace_SDK_UFunction_Population_Reconciliation_CP41_20261221_121733.txt`
+- Common target core VA `0x1018BFAE8`: 3,784 rows = 3,756 canonical + 28 aliases.
+- Total aliases = 53; five additional canonical rows are the NULL CDOs identified by CP84R1.
+- The remaining 25 aliases therefore belong to the bit-set target population. Do not export aliases as distinct canonical UFunctions.
+
+### Semantic interpretation
+
+This clean partition strongly supports:
+- raw UFunction +0xB0 as `FunctionFlags`;
+- `(+0xB0 & 0x400) != 0` as `FUNC_Native`;
+- raw UFunction +0xD8 as the `Func` execution-pointer slot.
+
+Epic's public EFunctionFlags documents `FUNC_Native=0x00000400`; its UFunction API exposes `GetNativeFunc()` / `SetNativeFunc()` using `FNativeFuncPtr`. These definitions corroborate, but do not alone prove, this exact Silver Palace build's offsets/names.
+
+The 3,784 bit-clear UFunctions all sharing `0x1018BFAE8` (IDA EA `0x1013EFAE8`) is consistent with a shared script/bytecode executor. CP42's already-inspected pseudocode shows a bytecode path through `sub_1013EFC04` plus parameter/return-property initialization. The exact symbol name (e.g. `UObject::ProcessInternal`) remains unproven.
+
+Native +0xD8 entries must be exported as native function/exec-thunk addresses, not automatically described as underlying C++ implementation bodies.
+
+### Decision and next bounded task
+
+- Do not run the separately prepared CP85 two-xref trace for the native-address export; its caller-context question is not needed to produce the map.
+- Do not run CP85R1's redundant bit-cross-tab; the user has supplied that cross-tab, and the result is cross-checked against the preserved CP39/CP40/CP41 populations.
+- Keep both prepared scripts recorded as **NOT RUN / DEFERRED**, not as completed probes.
+- Next: a reproducible offline native UFunction address-map export from the pinned CP39 + CP32 sidecars. Join each UFunction `outer_ref` to the owning UClass row/name; export canonical native functions separately from aliases; exclude the five verified CDOs from callable rows; retain raw flags, bit state, runtime +0xD8, IDA EA after subtracting the verified CP35 slide `0x4D0000`, and the CP40 exact-entry evidence. Require explicit owner-join/accounting output; never silently drop unresolved owners.
+- The previous CP84 `RETURN_VALUE_OFFSET_VALIDATED=NO` status remains unchanged until the callable-only reclassification is formally documented. CP84R1 proves the five +0xB8 exceptions are CDOs, not ordinary callable functions. Reconcile this with the 9,882 direct return-field matches + 13,201 no-return sentinel rows (23,083 callable canonical rows) before declaring UFunction Stage 3 closed.
+- After the native-address export and formal callable-only +0xB8 closure, proceed to roadmap Stage 4 (UClass/UStruct/UEnum). No bulk IDA renames are authorized by this result.
+
