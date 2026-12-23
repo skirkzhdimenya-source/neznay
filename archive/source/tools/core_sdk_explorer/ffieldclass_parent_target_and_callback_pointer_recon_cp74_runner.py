@@ -17,9 +17,9 @@ BRANCH = "main"
 SOURCE_COMMIT = "72f8a8b0182cc946d430254c8f107c9644a00d56"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/ffieldclass_parent_target_and_callback_pointer_recon_cp74.py"
 SOURCE_BLOB = "3dc5bd9c1d291ff5e5fc003aecc357c179866d15"
-TEST_COMMIT = "e80e570deaef9152c48cefc62fcc15193ba1d327"
+TEST_COMMIT = "53f455a68d4cb1ac97641a89adf777d0078c49eb"
 TEST_PATH = "archive/source/tools/core_sdk_explorer/test_ffieldclass_parent_target_and_callback_pointer_recon_cp74.py"
-TEST_BLOB = "0fe9c32437a10214ae195e9d5e5e129e6e62177c"
+TEST_BLOB = "3c748b9ea57dc4ebb7debc5baffc6ffb6c934b99"
 CONTRACT_COMMIT = "9ff9250e172a74afe332308f4e4f880415264b8d"
 CONTRACT_PATH = "archive/docs/CP74_FFIELDCLASS_PARENT_TARGET_AND_CALLBACK_POINTER_RECON_CONTRACT.md"
 CONTRACT_BLOB = "ba04a90b83f0b78ac47cf08e86dfc482ca06e1c1"
@@ -397,6 +397,7 @@ def main_run():
     emit("CP74_SOURCE_SELF_TEST_STATUS=PASS")
 
     test_env = os.environ.copy()
+    test_env["CP74_CP73_REPORT"] = str(CP73_REPORT_FILE)
     rc, _ = run_capture("CP74_MOCK_TESTS", [sys.executable, str(TEST_FILE)], env=test_env)
     if rc:
         raise RuntimeError("CP74 mock test harness failed")
