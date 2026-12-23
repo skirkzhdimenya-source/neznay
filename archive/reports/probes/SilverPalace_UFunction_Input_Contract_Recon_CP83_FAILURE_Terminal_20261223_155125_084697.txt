@@ -1,0 +1,22 @@
+SILVER PALACE UFUNCTION INPUT CONTRACT RECON CP83 — FAILURE TERMINAL
+CP83_SELF_TESTS=29/29 PASS
+REPOSITORY_BEFORE_ROOT_ENTRIES=['SilverPalace_FFieldClass_Registration_Callback_Flow_CP77_20261223_090620_63079.txt', 'archive', 'j.txt']
+REPOSITORY_BEFORE_J_TXT_BLOB=2ede57ccf837a6f5d1c573ad6671acf51645057a
+REPOSITORY_BEFORE_TREE_ENTRIES=737
+REPOSITORY_TREE_TRUNCATED=false
+REPOSITORY_BEFORE_INVARIANTS=PASS
+CP39_DOWNLOAD=VERIFIED /tmp/SilverPalace_SDK_UFunction_Header_Survey_CP39_20261221_103305.jsonl.gz
+CP39_INPUT_BYTES=3129643
+CP39_INPUT_SHA256=bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987
+CP39_INPUT_GIT_BLOB=f0c7e3624f91a6c9765b9d6f9ce0908acbe33ce5
+CP80_SQLITE_BYTES=257830912
+CP80_SQLITE_SHA256=292fdf60b64be0f7998992ac9139986e00a29309974af5e9cdaad327d93cd97e
+CP80_SQLITE_QUICK_CHECK=ok
+CP80_SQLITE_TABLE_COUNTS={'ffield_layout': 143058, 'layout_manifest': 1, 'member_semantics': 23, 'nested_relation': 10784, 'property_class_layout': 31, 'property_reference': 234149, 'residual_extent_audit': 18}
+CP80_SQLITE_SCHEMA_TABLES=['ffield_layout', 'layout_manifest', 'member_semantics', 'nested_relation', 'property_class_layout', 'property_reference', 'residual_extent_audit']
+CP80_SQLITE_INDEXES=['idx_ffield_layout_class', 'idx_ffield_layout_name', 'idx_ffield_layout_owner', 'idx_nested_relation_target', 'idx_property_reference_source', 'idx_property_reference_target']
+CP80_SQLITE_READ_ONLY=PASS
+CP80_SQLITE_PRODUCER_CONTRACT=PASS
+STAGE_3_RECON_STATUS=FAILED
+ERROR=RuntimeError: CP39 child flags_38_raw_candidate has unexpected type STRING at 0x75FAEC3D0
+PROBE_STATUS=FAILED
