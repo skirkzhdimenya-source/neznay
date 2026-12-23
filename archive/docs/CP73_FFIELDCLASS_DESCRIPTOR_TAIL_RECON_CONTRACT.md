@@ -186,3 +186,27 @@ Before any Terminal handoff:
 - Distinguish `SYNTAX_TESTED`, `UNIT_TESTED`, `MOCK_INTEGRATION_TESTED`, and `REAL_CORE_INTEGRATION_NOT_RUN`.
 
 No CP73 consumer, IDA script, user command, or stage promotion is authorized by this contract alone.
+
+
+## 4.1 Registry gzip provenance and safe local staging (contract addendum)
+
+The registry gzip required by CP15 is not an untracked or user-generated replacement input. The exact successful CP6 producer artifact is already archived in this repository:
+
+- Archived path: `archive/data/SilverPalace_UObject_Registry_20261220.jsonl.gz`
+- Immutable source commit: `92013e72c32d1b0b3019f35b95677de80eb7f8b0`
+- Git blob: `6fb7d26285cf26c56af9b535167f11fe40437300`
+- Bytes: `61,276,873`
+- SHA-256: `ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672`
+- CP6 export report: `archive/reports/probes/SilverPalace_UObject_Registry_20261220.txt`, blob `2456915134bfed7545e35c21211f023f571a5da9`.
+
+The CP6 report records a complete 379,591-index export; all JSONL records were reopened from the gzip and read back in exact index order; 375,561 rows were OK, 4,030 were NULL_ITEM, and there were zero partial rows or row exceptions. The dataset size and SHA-256 above match that successful export report.
+
+The CP73 runner must prepare the exact local CP15 input before invoking CP15 initialization:
+
+1. Expected local target remains `/tmp/SilverPalace_UObject_Registry_20261220.jsonl.gz`.
+2. If the file exists, verify exact byte size, SHA-256 and Git blob. On any mismatch, abort and preserve the file; never overwrite or silently replace an existing local input.
+3. If the file is absent, download only from the immutable raw URL for commit `92013e72c32d1b0b3019f35b95677de80eb7f8b0` and the archived path above, into a unique temporary file.
+4. Verify exact byte size, SHA-256 and Git blob before atomically creating the expected local path. Refuse to overwrite a path that appeared during the download.
+5. The CP15 loader then independently validates the SHA-256, JSONL row count/order, object counts, NULL count, categories, and every record while using it read-only.
+
+This retrieval is an exact-byte staging step for the already committed CP6 producer artifact, not a new export, regenerated registry, substituted dataset, or core operation. CP37/CP38 SQLite files remain out of scope. The CP73 probe must continue to use no SQLite, IDA, live process, debugger or game-memory write.
