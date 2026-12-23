@@ -28,6 +28,7 @@ ALWAYS_INCLUDE = {
     "archive/docs/SILVER_PALACE_CORE_SDK_EXPLORER_WORKLOG.md",
     "archive/docs/SILVER_PALACE_LOCAL_ARTIFACT_RETENTION_POLICY.md",
     "archive/source/tools/core_sdk_explorer/mirror_cp_artifacts_from_github.py",
+    "archive/source/tools/core_sdk_explorer/preserve_local_only_sqlite_inputs.py",
 }
 
 
