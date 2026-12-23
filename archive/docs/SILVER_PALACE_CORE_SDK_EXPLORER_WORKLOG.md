@@ -10099,3 +10099,51 @@ The CP42 wording `DATA_XREF cell=...` is historical output text. The addresses a
 - Review the complete report, then archive the exact report bytes and update the Stage 3 evidence/status.
 - CP84 remains historically `COMPLETE_REVIEW_REQUIRED`; `RETURN_VALUE_OFFSET_VALIDATED=NO`. Stage 3 is still in progress; do not begin Stage 4 yet.
 
+## CP85R1 prepared — UFunction +0xB0 bit 0x400 vs +0xD8 executable population cross-check (2026-12-23)
+
+**Purpose:** test the user's proposed relationship across the full already-saved UFunction population, rather than only tracing the two CP42 references. This is a read-only offline CP39 sidecar analysis and does not replace the separate CP85 IDA data-reference trace.
+
+### Immutable source and guide
+
+- Source: `archive/source/tools/core_sdk_explorer/ufunction_native_flag_d8_executable_crosscheck_cp85r1.py`
+- Source commit: `cb37be46760a566ba675516025d4fab2175b1174`
+- Source Git blob: `8d61a846cf0418903133747911cfb8473a0d5399`
+- Source UTF-8 bytes: 18,369.
+- Guide: `archive/docs/SILVER_PALACE_SDK_UFUNCTION_NATIVE_FLAG_D8_CROSSCHECK_CP85R1.md`
+- Guide blob: `824d6f32933ad9dded22908c6b59c976b7d6e125`
+- Both source and guide have exact GitHub main readback.
+
+### Confirmed input contract and available evidence
+
+The exact CP39 input already exists in the persistent local mirror:
+- `archive/data/SilverPalace_SDK_UFunction_Header_Survey_CP39_20261221_103305.jsonl.gz`
+- 3,129,643 bytes; SHA-256 `bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987`; Git blob `f0c7e3624f91a6c9765b9d6f9ce0908acbe33ce5`.
+- Exact schema from the CP39 producer: `sdk_ufunction_header_survey_manifest`, 23,141 `sdk_ufunction_header_candidate` rows, 53,057 `sdk_ufunction_child_field_candidate` rows.
+- Every header candidate stores the exact 0xE0 raw header and the qword pointer candidate array including raw `+0xD8` value and executable-target classification.
+- Existing report says +0xD8 has 23,136 `MAIN_IMAGE_EXEC:__TEXT` targets and five NULL rows. This is the aggregate; it does not contain the cross-tab against +0xB0 bit 0x400.
+- CP39's `+0xB0` is preserved as raw U32 candidate data only. Its meaning has not been independently promoted to `FunctionFlags`.
+- CP84R1 verified the five UFunction-class default objects via raw UObject `ObjectFlags & 0x10`; the primary callable cross-tab excludes those five CDOs and reports them separately.
+
+### Computation and promotion limits
+
+The source reads raw U32 `+0xB0`, tests bit `0x400` as a candidate, and cross-tabulates it against the saved +0xD8 target class. It verifies the raw +0xD8 qword against the sidecar value, validates the CP39 manifest/row counts and exact input hashes, reports canonical rows and aliases separately, and re-hashes the input after processing.
+
+The output explicitly keeps these statuses unpromoted:
+- `FunctionFlagsValidated=NO`
+- `FUNC_NativeValidated=NO`
+- `UFunctionFuncMemberNamePromoted=NO`
+- `NativeFuncClassificationValidated=NO`
+
+If the candidate bit-set group is entirely executable, that is consistency evidence only. If bit-clear rows are also executable, +0xD8 is not exclusive to Native functions. Any candidate bit-set non-executable/NULL row is reported as an exception.
+
+### Execution boundary and status
+
+- No new core read, SQLite access, IDA access, process attach, live-memory read, game write or dataset rewrite.
+- Output is written directly under `~/SilverPalace_Core_SDK_Archive/archive/reports/probes/`; terminal logs/receipts must follow the local+GitHub retention protocol.
+- Built-in deterministic self-tests are included, but the exact source has not yet been executed in this environment and the actual CP39 local input has not been read in this turn.
+- **`CP85R1_STATUS=PREPARED_NOT_RUN`**. No actual cross-tab counts are claimed.
+
+### Next action
+
+Run CP85R1 against the existing local CP39 mirror only after exact source hash, `py_compile`, and built-in self-test gates pass. Inspect the resulting canonical non-CDO cross-tab before deciding whether the separate CP85 IDA reference trace is still needed. This work remains within UFunction Stage 3; Stage 4 UClass/UStruct/UEnum is not being started or reclassified as blocked by CP85 alone.
+
