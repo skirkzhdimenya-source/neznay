@@ -9672,3 +9672,55 @@ curl -fsSL 'https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/506bb
 ```
 
 Until this exact CP80 run passes all integration, payload, allocation-bound, residual, model-integrity and archive-readback checks, keep `FPropertyLayoutValidated=NO`, Stage 2 OPEN, and Stage 3/UFunction BLOCKED. `GETFIELDSIZE_IDENTIFIED=NO` remains distinct from constructor allocation-size evidence.
+
+ 
+## CP80 third execution — FField target address comparison bug identified and corrected — 2026-12-23
+
+**User-side CP80 result: FAILED at the FField target-orphan gate.** The exact user output records:
+- SELF_TESTS=PASS on the previous source.
+- CP37/CP38 exact byte sizes and SHA-256 identities match the pinned files; both SQLite quick_check values are ok.
+- Repository preflight invariants passed: the three known root entries are unchanged, current j.txt blob is 2ede57ccf837a6f5d1c573ad6671acf51645057a, recursive tree count was 728 and truncated=false.
+- Failure: RuntimeError: Property-reference FField target orphans: 174631.
+- The failure report is retained at archive/reports/probes/SilverPalace_FField_Layout_Integration_CP80_20261223_115520_41756.txt, Git blob 57231a0e1484d42a2590cdac1cb264b51197724b, 1,036 bytes; report archive status was VERIFIED.
+- No successful model database or model JSONL export was finalized. Keep FPropertyLayoutValidated=NO.
+
+### Root cause established against CP81 and the producer contract
+
+This is a CP80 consumer comparison bug, not an input-database inconsistency.
+
+- CP80 built canonical_addresses and nested_addresses directly from SQLite address TEXT columns, so both sets contain hexadecimal strings such as "0x75A040010".
+- The old CP80 target check converted each sdk_property_ref.target_address to an integer with int(address, 16), then tested that integer against the string sets. Python never considers an integer equal to the corresponding string; consequently every one of the 174,631 rows with target_kind='FFIELD' was counted as an orphan.
+- The 174,631 population is exactly the sum of PROPERTY_LINK_CANDIDATE=163,847 and NESTED_FFIELD_CHILD=10,784; the 59,518 registry-type references have UObject target kinds and are outside this FField check.
+- CP81's already completed actual-database query used the correct cross-database SQL join from target_address to both CP37 sdk_field.address and CP38 sdk_nested_ffield.address, and reported property_reference_ffield_target_orphans=0. It also reported zero for all other nine cross-database relationship checks.
+- CP37 producer inspection confirms the contract: property-link targets are canonical SDK FFields, while nested-child targets are CP38 materialized FFields. Both addresses are persisted as canonical hexadecimal text. The failure was caused only by mixing integer and string representations in CP80.
+
+### CP80 correction committed
+
+The failing Python set-membership check is replaced by the exact read-only SQL join already validated by CP81:
+
+    SELECT COUNT(*)
+    FROM cp37.sdk_property_ref p
+    LEFT JOIN cp37.sdk_field f ON f.address=p.target_address
+    LEFT JOIN main.sdk_nested_ffield n ON n.address=p.target_address
+    WHERE p.target_kind='FFIELD' AND f.address IS NULL AND n.address IS NULL
+
+A focused regression test was added to CP80's self-test suite using real address examples present in the CP81 report:
+- canonical FField target 0x75A041F50 resolves through CP37;
+- nested FField target 0x75A1463B0 resolves through CP38;
+- registry UClass target 0x78B695010 is excluded by target_kind;
+- a one-character-mutated target 0x75A1463B1 remains an orphan.
+
+The exact SQL fixture was run independently in an in-memory SQLite database and returned zero unresolved targets for the valid canonical/nested records, then one orphan after the deliberately changed address was inserted. This is a focused SQL fixture result, not a claim that the updated full CP80 file has been compiled or run against the user's local databases.
+
+- New immutable CP80 source commit: aca094d58f893e9eef9649e9edc57340ab733fdf.
+- New CP80 source Git blob: c327a3320b54a2dbd5cde24c541573eda5a2cc47.
+- Source bytes: 71,499.
+- GitHub readback at both the immutable commit and current main matches the new blob exactly.
+- The only source logic change is the target-resolution check plus its focused regression fixture; all other integration checks and the model semantic labels remain unchanged.
+- The current j.txt blob remains 2ede57ccf837a6f5d1c573ad6671acf51645057a; root entries remain unchanged.
+
+### Next execution — only the corrected CP80 source
+
+    curl -fsSL 'https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/aca094d58f893e9eef9649e9edc57340ab733fdf/archive/source/tools/core_sdk_explorer/fproperty_layout_integration_cp80.py' -o /tmp/sp_cp80_layout_integration.py && test "$(git hash-object /tmp/sp_cp80_layout_integration.py)" = 'c327a3320b54a2dbd5cde24c541573eda5a2cc47' && python3 -m py_compile /tmp/sp_cp80_layout_integration.py && python3 /tmp/sp_cp80_layout_integration.py
+
+Until this corrected CP80 run passes the actual-input, all relationship/payload/allocation/residual/model-integrity checks and final archive readback, keep FPropertyLayoutValidated=NO, Stage 2 OPEN, and Stage 3/UFunction BLOCKED. GETFIELDSIZE_IDENTIFIED=NO remains separate from the constructor allocation-size findings.
