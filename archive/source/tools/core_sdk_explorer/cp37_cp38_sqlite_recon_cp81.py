@@ -528,6 +528,100 @@ def archive_file(path: pathlib.Path, remote: str, label: str) -> dict[str, objec
     emit(f"{label}_ARCHIVE_STATUS=VERIFIED")
     return record
 
+def inspect_cross_database_join_contract(db37: sqlite3.Connection, db38: sqlite3.Connection) -> None:
+    cp37_uri = "file:" + str(CP37_PATH.resolve()).replace("?", "%3F") + "?mode=ro"
+    db38.execute("ATTACH DATABASE ? AS cp37", (cp37_uri,))
+    attached = {r["name"]: r["file"] for r in db38.execute("PRAGMA database_list")}
+    require(attached.get("cp37") == str(CP37_PATH.resolve()),
+            f"CP37 is not attached at the pinned read-only path: {attached!r}")
+    require(db38.execute("PRAGMA query_only").fetchone()[0] == 1,
+            "Cross-database CP37/CP38 connection is not query_only")
+    attached_tables = {r["name"] for r in db38.execute("SELECT name FROM cp37.sqlite_master WHERE type='table'")}
+    require(set(CP37_COLUMNS).issubset(attached_tables),
+            f"Attached CP37 tables missing: {sorted(set(CP37_COLUMNS)-attached_tables)!r}")
+    emit(f"CP81_ATTACHED_DATABASES={json.dumps(attached, ensure_ascii=False, sort_keys=True)}")
+    emit(f"CP81_CP37_ATTACHED_TABLES={json.dumps(sorted(attached_tables), ensure_ascii=False)}")
+
+    checks = {
+        "canonical_owner_type_orphans": db37.execute("""
+            SELECT COUNT(*) FROM sdk_field f
+            LEFT JOIN sdk_type t ON t.address=f.owner_type_ref
+            WHERE t.address IS NULL
+        """).fetchone()[0],
+        "canonical_next_field_orphans": db37.execute("""
+            SELECT COUNT(*) FROM sdk_field f
+            LEFT JOIN sdk_field n ON n.address=f.next_field_ref
+            WHERE f.next_field_ref IS NOT NULL AND n.address IS NULL
+        """).fetchone()[0],
+        "canonical_next_owner_mismatches": db37.execute("""
+            SELECT COUNT(*) FROM sdk_field f
+            JOIN sdk_field n ON n.address=f.next_field_ref
+            WHERE f.owner_type_ref!=n.owner_type_ref
+        """).fetchone()[0],
+        "nested_parent_orphans": db38.execute("""
+            SELECT COUNT(*) FROM main.sdk_nested_ffield n
+            LEFT JOIN cp37.sdk_field p ON p.address=n.owner_parent_field_ref
+            WHERE p.address IS NULL
+        """).fetchone()[0],
+        "nested_relation_identity_mismatches": db38.execute("""
+            SELECT COUNT(*) FROM main.sdk_nested_ffield_relation r
+            LEFT JOIN cp37.sdk_field p ON p.address=r.parent_field_ref
+            LEFT JOIN main.sdk_nested_ffield n ON n.address=r.nested_field_ref
+            WHERE p.address IS NULL OR n.address IS NULL
+               OR p.field_name!=r.parent_field_name OR p.field_class!=r.parent_field_class
+               OR n.field_name!=r.nested_field_name OR n.field_class!=r.nested_field_class
+               OR n.owner_parent_field_ref!=r.parent_field_ref
+        """).fetchone()[0],
+        "property_reference_source_orphans": db37.execute("""
+            SELECT COUNT(*) FROM sdk_property_ref r
+            LEFT JOIN sdk_field f ON f.address=r.source_field_ref
+            WHERE f.address IS NULL
+        """).fetchone()[0],
+        "property_reference_source_identity_mismatches": db37.execute("""
+            SELECT COUNT(*) FROM sdk_property_ref r
+            JOIN sdk_field f ON f.address=r.source_field_ref
+            WHERE r.source_field_class!=f.field_class OR r.source_owner_type_ref!=f.owner_type_ref
+        """).fetchone()[0],
+        "property_reference_ffield_target_orphans": db38.execute("""
+            SELECT COUNT(*) FROM cp37.sdk_property_ref p
+            LEFT JOIN cp37.sdk_field f ON f.address=p.target_address
+            LEFT JOIN main.sdk_nested_ffield n ON n.address=p.target_address
+            WHERE p.target_kind='FFIELD' AND f.address IS NULL AND n.address IS NULL
+        """).fetchone()[0],
+        "cp37_nested_reference_missing_from_cp38": db38.execute("""
+            SELECT COUNT(*) FROM cp37.sdk_property_ref p
+            LEFT JOIN main.sdk_nested_ffield_relation n
+              ON n.parent_field_ref=p.source_field_ref
+             AND n.slot_offset=p.slot_offset
+             AND n.nested_field_ref=p.target_address
+            WHERE p.relation_kind='NESTED_FFIELD_CHILD' AND n.parent_field_ref IS NULL
+        """).fetchone()[0],
+        "cp38_nested_relation_missing_from_cp37": db38.execute("""
+            SELECT COUNT(*) FROM main.sdk_nested_ffield_relation n
+            LEFT JOIN cp37.sdk_property_ref p
+              ON p.source_field_ref=n.parent_field_ref
+             AND p.slot_offset=n.slot_offset
+             AND p.target_address=n.nested_field_ref
+             AND p.relation_kind='NESTED_FFIELD_CHILD'
+            WHERE p.id IS NULL
+        """).fetchone()[0],
+    }
+    relation_kind_counts = {
+        r["relation_kind"]: r["n"]
+        for r in db37.execute("SELECT relation_kind,COUNT(*) AS n FROM sdk_property_ref GROUP BY relation_kind")
+    }
+    emit(f"CP37_PROPERTY_REFERENCE_RELATION_KIND_COUNTS={json.dumps(relation_kind_counts, ensure_ascii=False, sort_keys=True)}")
+    emit(f"CP81_CROSS_DATABASE_JOIN_CHECKS={json.dumps(checks, ensure_ascii=False, sort_keys=True)}")
+    expected_relation_counts = {
+        "NESTED_FFIELD_CHILD": 10784,
+        "PROPERTY_LINK_CANDIDATE": 163847,
+        "REGISTRY_TYPE_REFERENCE": 59518,
+    }
+    require(relation_kind_counts == expected_relation_counts,
+            f"CP37 relation-kind populations differ from CP80's exact input contract: {relation_kind_counts!r}")
+    nonzero = {key: value for key, value in checks.items() if value != 0}
+    require(not nonzero, f"CP37/CP38 relationship contract has nonzero mismatches: {nonzero!r}")
+
 def make_report(cp37_identity: dict[str, object], cp38_identity: dict[str, object],
                 cp37_tables: list[str], cp38_tables: list[str],
                 cp37_counts: dict[str, int], cp38_counts: dict[str, int]) -> None:
@@ -603,6 +697,7 @@ def main() -> None:
         inspect_cp37_relations(db37)
         inspect_cp38_pointer_slots(db38)
         inspect_relations(db38)
+        inspect_cross_database_join_contract(db37, db38)
         emit("CP37_REQUIRED_JSON_FIELDS=raw_field_header_hex,field_class_descriptor,field_flags_0x28_raw,candidate_scalar_values,raw_extension_0x30_to_0x8F_hex,extension_read_status,extension_read_window_bytes")
         emit("CP37_SCALAR_JSON_KEYS=+0x30_u32,+0x34_u32,+0x38_u64,+0x40_u32,+0x44_i32")
         emit("CP38_SCALAR_JSON_KEYS=+0x30_i32,+0x34_i32,+0x38_u64_raw,+0x40_u32,+0x44_i32")
