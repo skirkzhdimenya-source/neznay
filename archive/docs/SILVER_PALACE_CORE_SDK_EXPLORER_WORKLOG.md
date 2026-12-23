@@ -10451,3 +10451,55 @@ This section supersedes the earlier **PREPARED_NOT_RUN** status. The user ran th
 - Next bounded task: CP88, a targeted read-only UEnum tail reconnaissance against the existing core and registry. Start only from the actual CP10-observed low candidate slots (+0x30 and +0x40), validate every source UObject header and FUObjectItem reciprocal link, test TArray-like header counts and read only candidate target buffers, and validate candidate FName/value pairs using the exact saved CP6 FName decoder. Keep offsets and member names as hypotheses. Do not export a final enum SDK or promote UEnum member names from this reconnaissance alone.
 - CP88 must keep UClass/UStruct instance-size semantics as a separate unresolved question. Do not use the unvalidated +0x58 candidate as an object-bound guarantee. Read the existing core strictly O_RDONLY; no capture, live process, IDA, or game-memory writes.
 
+## CP88 — targeted UEnum tail storage reconnaissance prepared (2026-12-23)
+
+**Status: PREPARED_NOT_RUN.** The immutable source and exact dependencies are committed and read back from GitHub. User-side syntax compilation, self-test and execution against the existing core have not been run. Do not treat any candidate as a confirmed UEnum member.
+
+### CP10 evidence used to bound the probe
+
+The complete corrected CP10 report is `archive/reports/probes/SilverPalace_UStruct_Layout_Candidate_Probe_Corrected_20261220.txt`, blob `a9f69e36cf8e1956f5e8b83ffb0486c26ed89699`, from commit `dda1fba89ecf025309879e1760a7eee49af9ca54`.
+
+For the UENUM group, CP10 selected 3,243 objects and verified all 3,243 raw UObject headers and FUObjectItem reciprocal pointers; header mismatches, read failures and item pointer mismatches were zero. In its fixed 0x200-byte scan:
+- UEnum +0x30: 3,243 reads; 12 zero; 3,231 aligned nonzero file-backed non-UObject targets; no UObject registry targets.
+- UEnum +0x40: 3,243 reads; 2 zero; 3,241 aligned nonzero file-backed non-UObject targets; no UObject registry targets.
+- These are address correlations from CP10, not semantic member validation. CP10 did not decode the target buffers into enum names/values. Its fixed high-offset window remains subject to adjacent-allocation noise because UEnum instance allocation size is not yet validated.
+
+### Producer and input contract
+
+- CP88 uses the existing UObject registry at `~/SilverPalace_Core_SDK_Archive/archive/data/SilverPalace_UObject_Registry_20261220.jsonl.gz`, expected 61,276,873 bytes and SHA-256 `ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672`. It expects the CP87-confirmed population: 379,591 rows, 375,561 objects, 4,030 NULL items, 3,243 UEnum-class objects, classes `Enum` 3,232 and `UserDefinedEnum` 11, and 2 objects with CDO flag bit 0x10.
+- The UObject raw header contract comes from the exact producer `uobject_registry_full_export.py`: 0x28 bytes; VTable +0x00, ObjectFlags +0x08, InternalIndex +0x0C, ClassPrivate +0x10, FName entry ID +0x18, raw second FName word +0x1C, Outer +0x20. CP88 rechecks the entire raw header against each registry record and verifies the FUObjectItem pointer at `chunk + local_index * 0x18`.
+- CP88 reuses the exact saved CP6 producer function `uobject_registry_full_export.resolve_name()`; it does not introduce another FName decoder. Producer constants: NameRegistry `0x10D6BDE00`; allocator `NameRegistry + 0xC0); Blocks pointer table offset `+0x10); expected allocator state `CurrentBlock=174`, `CurrentByteCursor=0x9348`; block size `0x20000`. FName entry ID is split into block index `entry_id >> 16` and offset units `entry_id & 0xFFFF`, with byte offset `units * 2`. The two previously validated decoder controls are entry 373074 = `SPMapStatus` and 1711570 = `Default__SPMapStatus`.
+- The CP87 registry artifact has already been restored from the byte-verified GitHub copy to the expected local archive path. CP88 does not regenerate the registry or create a new core.
+
+### CP88 method and hard bounds
+
+- Re-validate the existing 11,733,532,672-byte `~/sp.multikey.core`, embedded image slide, UObject array header, active chunk pointers, every selected UEnum's raw 0x28-byte header, all registry indices and all FUObjectItem back-references.
+- Read the FName allocator state and all active block pointers; verify the two known FName controls using the exact CP6 decoder.
+- Read only the UEnum tail window `+0x30..+0x4F`, because these two low pointer slots are the observed CP10 leads. Do not repeat the broad fixed 0x200-byte scan.
+- At +0x30, test a candidate `<pointer:u64, num:u32, max:u32>` header and candidate 16-byte `<FName words:u32,u32; value:i64>` entries. Every candidate FName must decode through the verified saved FName pool; preserve its second FName word raw.
+- At +0x40, test the same candidate array-header shape and attempt bounded NUL-terminated UTF-16LE and UTF-8 string decoding. This is a separate candidate test; do not assume the field is FString/CppType.
+- Hard limits: candidate pair count <= 4,096; candidate capacity <= 65,536; candidate string units <= 4,096; candidate string capacity <= 65,536. Candidate data pointers must be file-backed and complete reads must succeed. The probe records rejected headers and examples as well as successful decodes.
+- The report retains all offsets and member names as hypotheses. Even a high all-name decode rate is reconnaissance evidence only; it does not by itself prove a C++ member spelling or exact UObject allocation extent.
+- Scope: existing core O_RDONLY + mmap.ACCESS_READ; registry gzip read-only; no SQLite, IDA, live process, game write, attach or new core capture. CP37 +0x58 class/struct size semantics remain a separate unresolved task and are not used as an object-bound guarantee.
+
+### Immutable source and dependencies
+
+- CP88 source: `archive/source/tools/core_sdk_explorer/uenum_tail_storage_recon_cp88.py`.
+- Final source commit: `7354fb5ed254ce40631772a74c7cf1ddfa0018c5`.
+- Final source blob: `68116e994919bb41f931f331434259f44c7af785`; 826 lines.
+- Exact dependency blobs at the same immutable commit:
+  - CP1 `core_address_space_probe.py`: `f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147`.
+  - CP3 `guobjectarray_discovery_probe.py`: `4bb17b8beb7ac35745a1a78aff1e6d4628077838`.
+  - CP6 producer `uobject_registry_full_export.py`: `63526cb15d679d4e9ee4d5ae8d2268493bfe3a24`.
+- All four files were fetched again from commit `7354fb5ed254ce40631772a74c7cf1ddfa0018c5`; each remote Git blob matched the expected identity. CP88 source is committed and read back. Assistant-side Python compilation was not available in the current environment; user-side `py_compile` and the three-case self-test are mandatory before the core scan.
+- The source writes a unique local report under `~/SilverPalace_Core_SDK_Archive/archive/reports/probes/`, uploads it to GitHub main, and checks Git blob/byte readback, root entries, unchanged `j.txt`, and a non-truncated recursive tree.
+
+### Run gates
+
+1. Download CP88 plus CP1/CP3/CP6 from immutable commit `7354fb5ed254ce40631772a74c7cf1ddfa0018c5`; verify the four exact Git blobs.
+2. Preserve those exact source files in the local archive before deleting the temporary work directory.
+3. Run `python3 -m py_compile` for all four sources.
+4. Run CP88 `--self-test`; it checks the TArray header parser and FName/value pair parser.
+5. Only if both gates pass, run CP88 against the existing core. Preserve the full terminal log and report locally and in GitHub; verify the local and remote byte identities.
+6. Review all candidate status counts and examples. A no-hit result is a valid reconnaissance outcome and must not be patched by guessing another offset. After the report is reviewed, decide whether a separate allocation-size validation is required before extending the UEnum scan.
+
