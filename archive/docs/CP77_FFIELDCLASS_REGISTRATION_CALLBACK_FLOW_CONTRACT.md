@@ -115,7 +115,7 @@ CP77 reuses those target function starts; it does not repeat core or SQLite read
 7. For every unique direct-transfer destination, record its segment permissions and IDA function boundaries/name when available. Distinguish exact function starts, addresses inside an existing function, and addresses with no function. Do not inspect or decompile destination bodies in this probe.
 8. For the two Code_Near_Call rows, preserve the complete owning function bodies and the exact verified call targets.
 9. Keep indirect transfers (such as BR/BLR and conditional register-based flow) visible in the complete disassembly. Do not invent a static destination when the target is held in a register.
-10. Report exactly where X5 is consumed, moved, spilled, reloaded, or stored. A pointer being passed as an argument is not proof of its eventual structure field offset.
+10. Report every X5/W5 use, move, spill, reload and store visible in the complete owner-function bodies. Do not claim how a destination function consumes X5 until a later probe inspects that function body. A pointer being passed as an argument is not proof of its eventual structure field offset.
 11. Do not infer a field offset from a decompiler variable name or a generic helper's name. Report raw operand offsets and address calculations.
 12. Keep semantic conclusions conservative. The script must always leave CONSTRUCTFN_IDENTIFIED=NO and FPropertyLayoutValidated=NO pending human review of the helper flow and independent field-layout evidence.
 
@@ -154,4 +154,4 @@ Required final states:
 - STAGE_2=OPEN;
 - STAGE_3_UFUNCTION=BLOCKED.
 
-A successful CP77 run provides helper-flow evidence only. It does not by itself close Stage 2 or promote the +0x30 member to ConstructFn.
+A successful CP77 run provides an owner-function and direct-transfer inventory only. It does not establish what a destination function does with X5, close Stage 2, or promote the +0x30 member to ConstructFn.
