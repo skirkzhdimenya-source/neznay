@@ -1,0 +1,48 @@
+SILVER PALACE FFIELDCLASS DESCRIPTOR-TAIL RAW RECONNAISSANCE — CP73
+Purpose: inspect only the bounded, previously unread tail of 31 CP69-inventoried runtime descriptors.
+All descriptor-tail bytes/qwords are raw observations; no member or allocation semantics are assigned.
+Source: existing core + existing read-only registry helper; no IDA, SQLite or live process access.
+CP73_TAG=20261223_053211_16842
+CONTRACT_PATH=archive/docs/CP73_FFIELDCLASS_DESCRIPTOR_TAIL_RECON_CONTRACT.md
+CONTRACT_BLOB=208ac3419486d8af0a226b0c01b94d1bf3f6f475
+CP69_INVENTORY_PATH=archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Recon_CP69_20261222_171315_19005.txt
+CP69_INVENTORY_BLOB=0a0421f7c5f6f00abf53602a5b66517cc3e003c2
+CP15_REPORT_PATH=archive/reports/probes/SilverPalace_FField_Full_Chain_Validation_20261220_122450.txt
+CP15_REPORT_BLOB=76c2ba7a9f849aea21cb3e86c488468c83f29d2f
+CP15_SOURCE_BLOB=a7d8212da067a503290b2f38f96cb7b2656da1ae
+CP14_SOURCE_BLOB=2baaf1dc62175827f23c89dff91f288f6d42b409
+DEPENDENCY_COMMIT=4473c89422e52eaa0e2eda2469b7a13e20c71c8c
+EXPECTED_DESCRIPTOR_COUNT=31
+
+CP73_STATUS=FAILED
+ERROR=RuntimeError: Existing committed registry gzip not found: /tmp/SilverPalace_UObject_Registry_20261220.jsonl.gz
+CORE_ACCESS=READ_ONLY_OR_NOT_STARTED
+CORE_MODIFIED=NO
+NEW_CORE_CAPTURE=NO
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+DEBUGGER_USED=NO
+GAME_MEMORY_WRITTEN=NO
+IDA_ACCESSED=NO
+SQLITE_ACCESSED=NO
+FIELDCLASS_REGISTRY_IDENTIFIED=NO
+CONSTRUCTFN_IDENTIFIED=NO
+ALLOCATION_SIZE_IDENTIFIED=NO
+GETFIELDSIZE_IDENTIFIED=NO
+FPropertyLayoutValidated=NO
+STAGE_2=OPEN
+STAGE_3_UFUNCTION=BLOCKED
+TRACEBACK:
+Traceback (most recent call last):
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/ffieldclass_descriptor_tail_recon_cp73.py", line 487, in main
+    report_text, clipboard_status = run(output, clipboard=True)
+                                    ~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/ffieldclass_descriptor_tail_recon_cp73.py", line 357, in run
+    fd, data, space, objects, groups, chunks, blocks, current_block, current_cursor = cp15.initialize_core()
+                                                                                      ~~~~~~~~~~~~~~~~~~~~^^
+  File "/private/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/ffield_full_chain_validation_probe.py", line 391, in initialize_core
+    fail(f"Existing committed registry gzip not found: {DATASET}")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/zy/gv5fmjrs1816k0l0bsyd0yjw0000gn/T/sp_cp73_20261223_053211_16842_s65oawrz/source/ffield_full_chain_validation_probe.py", line 33, in fail
+    raise RuntimeError(message)
+RuntimeError: Existing committed registry gzip not found: /tmp/SilverPalace_UObject_Registry_20261220.jsonl.gz
