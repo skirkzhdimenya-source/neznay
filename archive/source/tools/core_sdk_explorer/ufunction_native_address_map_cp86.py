@@ -24,22 +24,34 @@ DEFAULT_OUTPUT_DIR = ARCHIVE_ROOT / "archive/data"
 CP32_BYTES = 15_191_073
 CP32_SHA256 = "a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478"
 CP32_GIT_BLOB = "8d90ba2217e911cb7416ca0c815a93bc12446e81"
-CP32_COUNTS = {
+CP32_FILE_COUNTS = {
     "sdk_manifest": 1,
     "sdk_type": 40_639,
     "sdk_chain": 32_726,
     "sdk_alias": 53,
     "sdk_field": 132_274,
 }
+CP32_MANIFEST_COUNTS = {
+    "sdk_type": 40_639,
+    "sdk_chain": 32_726,
+    "sdk_alias": 53,
+    "sdk_field": 132_274,
+    "total": 205_693,
+}
 CP32_SCHEMA = "silver-palace-core-sdk/1"
 
 CP39_BYTES = 3_129_643
 CP39_SHA256 = "bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987"
 CP39_GIT_BLOB = "f0c7e3624f91a6c9765b9d6f9ce0908acbe33ce5"
-CP39_COUNTS = {
+CP39_FILE_COUNTS = {
     "sdk_ufunction_header_survey_manifest": 1,
     "sdk_ufunction_header_candidate": 23_141,
     "sdk_ufunction_child_field_candidate": 53_057,
+}
+CP39_MANIFEST_COUNTS = {
+    "sdk_ufunction_header_candidate": 23_141,
+    "sdk_ufunction_child_field_candidate": 53_057,
+    "total": 76_199,
 }
 CP39_SCHEMA = "silver-palace-core-sdk-ufunction-header-survey/1"
 
@@ -152,7 +164,7 @@ def validate_cp32(records):
     manifest = manifests[0]
     if manifest.get("schema_version") != CP32_SCHEMA:
         fail(f"CP32_SCHEMA_MISMATCH={manifest.get('schema_version')!r}")
-    if manifest.get("record_counts") != CP32_COUNTS:
+    if manifest.get("record_counts") != CP32_MANIFEST_COUNTS:
         fail(f"CP32_MANIFEST_COUNTS_MISMATCH={manifest.get('record_counts')!r}")
 
     types = {}
@@ -179,7 +191,7 @@ def validate_cp39(records, cp32_manifest):
     manifest = manifests[0]
     if manifest.get("schema_version") != CP39_SCHEMA:
         fail(f"CP39_SCHEMA_MISMATCH={manifest.get('schema_version')!r}")
-    if manifest.get("record_counts") != CP39_COUNTS:
+    if manifest.get("record_counts") != CP39_MANIFEST_COUNTS:
         fail(f"CP39_MANIFEST_COUNTS_MISMATCH={manifest.get('record_counts')!r}")
     if manifest.get("cp32_sdk_bytes") != CP32_BYTES or manifest.get("cp32_sdk_sha256") != CP32_SHA256:
         fail("CP39_DOES_NOT_REFERENCE_THE_EXPECTED_CP32_INPUT")
@@ -338,6 +350,9 @@ def build_rows(cp32_types, cp39_headers):
             f"canonical_callable:{len(canonical_rows)},aliases:{len(alias_rows)},"
             f"CDO:{len(cdo_rows)},total:{EXPECTED_UFUNCTIONS}"
         )
+    canonical_total = len(canonical_rows) + len(cdo_rows)
+    if canonical_total != EXPECTED_CANONICAL:
+        fail(f"CP86_CANONICAL_TOTAL={canonical_total},expected:{EXPECTED_CANONICAL}")
     if len(alias_rows) != EXPECTED_ALIASES:
         fail(f"CP86_ALIAS_COUNT={len(alias_rows)},expected:{EXPECTED_ALIASES}")
     if len(cdo_rows) != len(EXPECTED_CDO_NAMES):
@@ -411,8 +426,8 @@ def write_outputs(rows, report, output_dir: Path):
 def build(args):
     cp32_bytes = verify_input(args.cp32, CP32_BYTES, CP32_SHA256, CP32_GIT_BLOB, "CP32")
     cp39_bytes = verify_input(args.cp39, CP39_BYTES, CP39_SHA256, CP39_GIT_BLOB, "CP39")
-    cp32_records, _ = read_jsonl_gzip(args.cp32, CP32_COUNTS, "CP32")
-    cp39_records, _ = read_jsonl_gzip(args.cp39, CP39_COUNTS, "CP39")
+    cp32_records, _ = read_jsonl_gzip(args.cp32, CP32_FILE_COUNTS, "CP32")
+    cp39_records, _ = read_jsonl_gzip(args.cp39, CP39_FILE_COUNTS, "CP39")
 
     cp32_manifest, cp32_types = validate_cp32(cp32_records)
     cp39_manifest, cp39_headers = validate_cp39(cp39_records, cp32_manifest)
