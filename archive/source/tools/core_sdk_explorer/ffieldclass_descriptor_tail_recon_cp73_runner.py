@@ -446,7 +446,7 @@ def main_run():
         raise RuntimeError("CP73 mock integration test harness failed")
     emit("UNIT_TESTED=YES")
     emit("MOCK_INTEGRATION_TESTED=YES")
-    emit("REAL_CORE_INTEGRATION=ABOUT_TO_RUN")
+    emit("REGISTRY_STAGING=ABOUT_TO_RUN")
 
     registry = ensure_registry_dataset()
     REGISTRY_STAGING_INFO = registry
