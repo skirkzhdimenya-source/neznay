@@ -104,7 +104,7 @@ The next consumer must:
 1. assert the existing IDA imagebase and verify that the CP51 descriptor anchor is mapped/readable;
 2. search the concrete property-class string set in the IDA database, enumerate every string xref and owning function, and preserve the exact referenced string and EA;
 3. inspect bounded instruction windows and complete function bodies around those references, recording called functions and Hex-Rays status where available;
-4. enumerate data/code xrefs to 0x10D6EBB50, inspect its mapped segment and a bounded raw data window, and follow only directly evidenced references;
+4. normalize the CP51 runtime/core VA 0x10D6EBB50 to static IDA EA 0x10D21BB50 using the established 0x4D0000 slide; require complete 0x20-byte segment coverage and exact descriptor-byte match before following any xrefs; then record a capped 0x80-byte observation window without inferring object size and promote qwords to body candidates only when they equal exact function starts;
 5. report any static class registry/table candidates only when the data layout and population are observed; otherwise leave them UNKNOWN;
 6. trace ConstructFn/construction/allocation paths only from verified call/data references, recording allocation sizes as observed constants/expressions and not treating payload widths as object sizes;
 7. explicitly report whether FField::GetFieldSize was found and why; if not, preserve it as unresolved;
@@ -168,3 +168,40 @@ The consumer checks the executable path's file size and SHA-256 against the pinn
 - **Real IDA integration remains NOT RUN.** The expected input SHA and anchor mapping must still be confirmed by the consumer in the actual opened database.
 
 Handoff status: `READY_FOR_REAL_IDA_INTEGRATION`, not production-run verified. Keep `GETFIELDSIZE_IDENTIFIED=NO`, `FPropertyLayoutValidated=NO`, Stage 2 OPEN and Stage 3/UFunction BLOCKED. This probe is the next static trace step, not evidence that GetFieldSize or a concrete FProperty size is resolved.
+
+
+## 8. Final CP71 source and preflight — direct descriptor-window and BLR coverage (2026-12-23)
+
+The final read-only source and mock test harness are pinned as follows:
+
+Consumer:
+- Path: `archive/source/tools/core_sdk_explorer/ffieldclass_registration_construction_trace_cp71.py`
+- Blob: `6ced795e15b8ea233f83c85accbc8800706c1e3a`
+- Commit: `19a7ed475268ddb3c161b4f0e8363622b516071c`
+
+Test harness:
+- Path: `archive/source/tools/core_sdk_explorer/test_ffieldclass_registration_construction_trace_cp71.py`
+- Blob: `f679040a3896006c8887eb419c2a5e0a0617fbc5`
+- Commit: `b486ed4fa42a67e8a1af98fb4004d3874e2b4c97`
+
+Final preflight record:
+- Path: `archive/reports/probes/SilverPalace_FFieldClass_Registration_Construction_CP71_Preflight_20261223.txt`
+- Blob: `93db19b5fdb401de1630cccfce184348880b26c4`
+- Successful run: [51242533597](https://github.com/skirkzhdimenya-source/neznay/actions/runs/51242533597)
+- Tested commit `b486ed4fa42a67e8a1af98fb4004d3874e2b4c97`, Python 3.11.18.
+- Both source and harness passed `python -m py_compile`; all six top-level mock tests passed.
+
+The final source additionally:
+- records direct `BL` and indirect `BLR` call sites; unresolved indirect calls remain visibly unresolved;
+- after validating the static descriptor anchor, reads at most 0x80 bytes, clipped at the containing segment boundary;
+- prints each qword with mapped-segment and exact-function-start classification;
+- promotes a qword to a direct function-body candidate only when it equals the exact start of an IDA function;
+- reports that the 0x80-byte window is an observation cap only, not an inferred FFieldClass object extent or size;
+- checks the executable SHA/size and imagebase before any substantive inventory;
+- performs no IDB mutation, live process access, core or SQLite reads, debugger use, or game-memory writes.
+
+Mock coverage includes success and negative paths for anchor segment missing, raw bytes absent/mismatched, input identity abort, function decode failure/truncation, Hex-Rays unavailable/error/truncation, direct/indirect calls, and mocked archive/root/j.txt verification.
+
+**Real IDA integration is still NOT RUN.** The fake IDA API and fake GitHub archiver are preflight only. The actual run must still verify the pinned binary identity, imagebase, static descriptor bytes/segment, and produce the report from the user's existing IDA database.
+
+Handoff status: `READY_FOR_REAL_IDA_INTEGRATION`, not production-run verified. Keep `GETFIELDSIZE_IDENTIFIED=NO`, `FPropertyLayoutValidated=NO`, Stage 2 OPEN, Stage 3/UFunction BLOCKED.
