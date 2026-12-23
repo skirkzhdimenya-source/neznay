@@ -10202,16 +10202,18 @@ Native +0xD8 entries must be exported as native function/exec-thunk addresses, n
 - After the native-address export and formal callable-only +0xB8 closure, proceed to roadmap Stage 4 (UClass/UStruct/UEnum). No bulk IDA renames are authorized by this result.
 
 
-## CP86 — native UFunction address map (implementation prepared)
+## CP86 — native UFunction address map
 
 - Source: `archive/source/tools/core_sdk_explorer/ufunction_native_address_map_cp86.py`
-- Source blob: `0d36290f57e0563dfb76e8734784bef1080a4ffe`
-- Implementation commit: `bfe8eb5f25c7929ae42b6ea7c90f71098e2cefa5`
-- Status: `PREPARED_AFTER_OWNER_JOIN_FIX; NOT YET RE-RUN`. The user's first run stopped at the strict Outer join before the two population controls; no CSV/report was written.
-- CP32 and CP39 inputs are pinned by exact size, SHA-256, Git blob, JSONL record counts and producer manifest contracts. The exporter joins each CP39 UFunction to its CP32 sdk_type and its `outer_ref` to the owning UClass; it checks the raw +0xD8 sidecar against the QWORD decoded from the raw header.
-- CP32 producer data confirms `source_metadata.outer` is a preserved object stub and that Outer targets are not universally in `sdk_type`. LuaFunction aliases have an external `LuaOverridesClass` Outer (CP32 producer validates the `LUA_OVERRIDES_` name pattern). CP86 now validates and preserves this stub for aliases rather than incorrectly requiring a UClass join. Canonical callable functions still require a real CP32 `sdk_type`/`UCLASS` owner join; the report records owner-join states by role.
-- The five CP84R1-confirmed `RF_ClassDefaultObject` rows are separated as CDO exclusions. The two callable-canonical population controls are strict: `FUNC_Native=0x400` must produce 19,327 rows; bit-clear must produce 3,756 rows. Any mismatch exits before writing the CSV and prints actual, expected and delta.
+- Current source blob: `4b3db2407dfa6540754c9de97c58738fcf9c94ff`
+- Current source commit: `e69950d7f9ec39ddaf11c0f59e7cb90bc57c8076`
+- Status: `PREPARED_NOT_RUN_AFTER_OWNER_KIND_REVISION`. The previous local run stopped at the now-superseded owner join; it produced no CSV or report.
+- CP32/CP39 inputs remain pinned by exact size, SHA-256, Git blob, JSONL record counts and producer manifest contracts. Each UFunction still joins to its CP32 `sdk_type` row, but owner identity is now taken directly from that row's `source_metadata.outer`; owner membership in `sdk_type` is not required.
+- Valid `OwnerKind` mapping: `Class` / `WidgetBlueprintGeneratedClass` → `UCLASS`; `Package` → `Package`; `LuaOverridesClass` → `LuaOverridesClass`. Name and object class are taken from `source_metadata.outer`.
+- Empty Outer stubs and unsupported owner classes are collected across the full UFunction population and reported together before stopping. Other permitted Outer groups are retained in the CSV; none are filtered by owner class.
+- The report includes the group counts for canonical `DelegateFunction` with Package owner, canonical functions with `LuaOverridesClass` owner, and aliases with `LuaOverridesClass` owner; expected reference counts from the user's clarification are 589 / 83 / 53. These are reported as population observations, not additional hard-coded gates.
+- The two strict callable-canonical controls remain unchanged: `FUNC_Native=0x400` must produce 19,327 rows; bit-clear must produce 3,756 rows. Any mismatch exits before writing outputs and prints actual, expected and delta.
 - One combined CSV is written to `archive/data/SilverPalace_UFunction_Native_Address_Map_CP86_20261223.csv`; its report is written to `archive/reports/probes/SilverPalace_UFunction_Native_Address_Map_CP86_20261223.txt`.
-- `SharedAddress` is computed by counting canonical callable UFunctions per +0xD8 target; aliases do not increase that count. `AutoRenameEligible` is true only for native canonical rows with `SharedAddress=false`. Aliases and CDOs are not rename candidates.
-- Uses CP40's already completed full-population exact-function-entry validation. Does not open or modify IDA, rename functions, read the core, or attach to a live process. CP85 and CP85R1 remain deferred/not run.
-- UFunction Stage 3 remains open pending the successful CP86 local run and the separate callable-only ReturnValueOffset closure.
+- `SharedAddress` counts canonical callable UFunctions per +0xD8 target; aliases do not increase the count. `AutoRenameEligible` is true only for native canonical rows with `SharedAddress=false`. CP86 does not perform renames or modify IDA.
+- CP40's prior exact-function-entry validation is reused. No new IDA/core/live-process probes are required. CP85 and CP85R1 remain deferred/not run.
+- UFunction Stage 3 remains open pending a successful CP86 local run and the separate callable-only ReturnValueOffset closure.
