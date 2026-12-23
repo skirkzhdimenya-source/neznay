@@ -592,7 +592,7 @@ def finalize_archive(report_text: str, identity: dict, summary: dict, results: l
         f"CP75_REPORT_GIT_BLOB={git_blob_sha(report_bytes)}",
         f"CLIPBOARD_STATUS={clipboard_status}",
     ])
-    terminal_text = "\n".join(EVENTS) + "\n"
+    terminal_text = "\n".join(EVENTS) + "\n" + report_text
     TERMINAL_LOG.write_text(terminal_text, encoding="utf-8")
 
     report_archive = archive_with_gh("archive/reports/probes/" + OUTPUT.name, report_bytes)
@@ -780,6 +780,35 @@ def main(argv=None) -> int:
         if not failure_path.exists():
             failure_path.write_text(failure, encoding="utf-8")
             copy_clipboard(failure)
+        failure_bytes = failure_path.read_bytes()
+        failure_log = TMP / f"SilverPalace_FFieldClass_ConstructFn_IDA_Association_CP75_FAILURE_Terminal_{TAG}.txt"
+        failure_log.write_text(failure + "\n", encoding="utf-8")
+        failure_archive = archive_with_gh(
+            "archive/reports/probes/" + failure_path.name, failure_bytes
+        )
+        log_archive = archive_with_gh(
+            "archive/reports/probes/" + failure_log.name, failure_log.read_bytes()
+        )
+        failure_receipt = TMP / f"SilverPalace_FFieldClass_ConstructFn_IDA_Association_CP75_FAILURE_Finalization_{TAG}.txt"
+        receipt_text = "\n".join([
+            "SILVER PALACE CP75 FAILURE FINALIZATION RECEIPT",
+            f"CP75_TAG={TAG}",
+            "IDB_MODIFIED=NO",
+            f"FAILURE_REPORT_ARCHIVE={json.dumps(failure_archive, sort_keys=True)}",
+            f"FAILURE_LOG_ARCHIVE={json.dumps(log_archive, sort_keys=True)}",
+            "CONSTRUCTFN_IDENTIFIED=NO",
+            "FPropertyLayoutValidated=NO",
+            "STAGE_2=OPEN",
+            "STAGE_3_UFUNCTION=BLOCKED",
+        ]) + "\n"
+        failure_receipt.write_text(receipt_text, encoding="utf-8")
+        receipt_archive = archive_with_gh(
+            "archive/reports/probes/" + failure_receipt.name,
+            receipt_text.encode("utf-8")
+        )
+        print(f"FAILURE_REPORT_ARCHIVE={failure_archive.get('status')}", file=sys.stderr)
+        print(f"FAILURE_LOG_ARCHIVE={log_archive.get('status')}", file=sys.stderr)
+        print(f"FAILURE_RECEIPT_ARCHIVE={receipt_archive.get('status')}", file=sys.stderr)
         print(failure, file=sys.stderr)
         print(f"FAILURE_REPORT_LOCAL={failure_path}", file=sys.stderr)
         return 1
