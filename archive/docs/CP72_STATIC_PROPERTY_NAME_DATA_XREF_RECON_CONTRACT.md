@@ -4,7 +4,7 @@ Date: 2026-12-23
 ROADMAP_ITEM=2_FField_FProperty
 TASK=RECONCILE_STATIC_DATA_XREF_CELLS_FOR_PROPERTY_CLASS_NAME_STRINGS
 MODE=STATIC_IDA_READ_ONLY
-STATUS=INPUT_CONTRACT_ESTABLISHED_CONSUMER_NOT_YET_IMPLEMENTED
+STATUS=CONSUMER_AND_MOCK_PREFLIGHT_COMPLETE_REAL_IDA_INTEGRATION_NOT_RUN
 
 ## 1. Objective
 
@@ -145,3 +145,42 @@ The source and regression harness were corrected:
 - The regression assertion requires a direct callee to appear when the candidate count is below the cap. A combined final workflow is checking this corrected CP71 consumer and CP72 consumer before user handoff.
 
 No GetFieldSize result, FFieldClass descriptor address, ConstructFn or allocation size was established by CP71. Stage 2 stays OPEN.
+
+
+## 8. CP72 consumer and combined CP71/CP72 preflight complete (2026-12-23)
+
+CP72 consumer:
+- Path: `archive/source/tools/core_sdk_explorer/ffieldclass_data_xref_reconciliation_cp72.py`
+- Blob: `34c4bdb204e6059fb678062f87a7a12fd5b27b71`
+
+CP72 test harness:
+- Path: `archive/source/tools/core_sdk_explorer/test_ffieldclass_data_xref_reconciliation_cp72.py`
+- Blob: `e0c3b165d043c2af84905ecd8b6bf275947a57b3`
+
+The consumer:
+- revalidates the 9 exact property-name string EAs and all 15 expected `XrefsTo` source-cell relationships;
+- records each source cell's segment and bounded local window, clips reads to segment boundaries, merges only overlapping windows from the same exact segment, and reports raw bytes/qwords;
+- classifies each qword conservatively and captures outgoing `XrefsFrom` plus incoming `XrefsTo` at each exact source cell;
+- inspects the full bounded function bodies and Hex-Rays output for CP71's two NameRegistry hypotheses, while keeping them separate from any FFieldClass claim;
+- verifies input path size/SHA and imagebase before substantive analysis;
+- makes no IDB mutation or live/core/SQLite/debugger/game-memory operation;
+- generates a unique report and receipt, copies the report, and attempts verified GitHub archival with root/`j.txt` checks.
+
+Combined final preflight:
+- Actions run [51245841701](https://github.com/skirkzhdimenya-source/neznay/actions/runs/51245841701)
+- Tested commit `265df9776e685e6d187408092919e46f8f222269`
+- Python 3.11.18
+- Compile CP71 source/test: PASS
+- Compile CP72 source/test: PASS
+- Corrected CP71 direct-callee aggregation regression test: PASS
+- CP71 preflight: 6/6 test groups PASS
+- CP72 preflight: 6/6 test groups PASS
+- Workflow conclusion: SUCCESS.
+
+Preflight summary:
+- Path: `archive/reports/probes/SilverPalace_FFieldClass_Data_Xref_CP72_Preflight_20261223.txt`
+- Blob: `7cf0787805c7718131c65d40adb26566429304d0`
+
+**Real IDA integration remains NOT RUN.** The mock IDAPython APIs and mocked archive path are only syntax/consumer tests. The next actual run must still verify the 15 xrefs, their data segments/windows, qword contents, incoming/outgoing references and NameRegistry function boundaries in the existing SilverPalaceClient IDB. Do not assign descriptor-table, FFieldClass, ConstructFn or allocation semantics from proximity alone.
+
+Keep `FIELDCLASS_REGISTRY_IDENTIFIED=NO`, `CONSTRUCTFN_IDENTIFIED=NO`, `ALLOCATION_SIZE_IDENTIFIED=NO`, `GETFIELDSIZE_IDENTIFIED=NO`, `FPropertyLayoutValidated=NO`, Stage 2 OPEN and Stage 3/UFunction BLOCKED.
