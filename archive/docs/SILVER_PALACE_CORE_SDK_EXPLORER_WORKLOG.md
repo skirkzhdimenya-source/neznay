@@ -8746,3 +8746,38 @@ Final repository verification:
 - CP72 summary report: `archive/reports/probes/SilverPalace_FFieldClass_Data_Xref_CP72_Preflight_20261223.txt`, blob `7cf0787805c7718131c65d40adb26566429304d0`.
 
 Real CP72 integration is still NOT RUN. The next step is to run the exact immutable CP72 source in the existing SilverPalaceClient IDA database, then analyze the resulting archived data-window report.
+
+
+## CP72 actual IDA integration reviewed — property-name xrefs do not expose FFieldClass storage (2026-12-23)
+
+The user supplied the CP72 finalization receipt. The exact report was fetched from the repository and its Git blob matched the receipt:
+- Report: `archive/reports/probes/SilverPalace_FFieldClass_Data_Xref_CP72_20261223_052411.txt`
+- Blob: `1dda18cce50b7e40f92a5b20d3c9eed9287a5e96`
+- Receipt: 183,804 bytes; archive status UPLOADED_AND_VERIFIED; clipboard OK.
+
+Input identity passed:
+- SilverPalaceClient executable size: 223,521,760 bytes.
+- SHA-256: `978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b`.
+- IDA imagebase: `0x100000000`.
+
+Actual CP72 findings:
+- All 9 expected property-name strings were found at their pinned EAs.
+- All 15/15 exact CP71 string-data XrefTo rows were revalidated with no mismatches.
+- Every one of the 15 xref source cells returned `segment=None`; all bounded data windows were therefore skipped. `WINDOW_GROUP_COUNT=0`, `TOTAL_DATA_QWORDS=0`, `TOTAL_OUTGOING_XREFS=0`.
+- Each source cell had one incoming data xref from another cell that also had no IDA segment. These address relationships do not establish table membership or record semantics.
+- `HYP_NameRegistry_Init` and `HYP_NameRegistry_FindOrAdd` were fully decoded/decompiled within their exact function bounds. The observed calls pass property-name strings into the name registry and store returned name IDs; this is not FFieldClass construction or registration.
+- The corrected direct-callee inventory contains 17 functions. Keep the two NameRegistry labels hypothetical.
+
+Final CP72 state:
+- `FIELDCLASS_REGISTRY_IDENTIFIED=NO`
+- `FFIELD_CONSTRUCT_PATH_IDENTIFIED=NO`
+- `CONSTRUCTFN_IDENTIFIED=NO`
+- `ALLOCATION_SIZE_IDENTIFIED=NO`
+- `GETFIELDSIZE_IDENTIFIED=NO`
+- `FPropertyLayoutValidated=NO`
+- Stage 2 OPEN; Stage 3/UFunction BLOCKED.
+- `IDB_MODIFIED=NO`; no IDB mutations, core/SQLite reads, process attach, live-memory reads, debugger use or game-memory writes.
+
+Decision:
+- CP71/CP72 property-name string xref branch is CLOSED. Do not repeat NameRegistry inspection, retry the unsegmented cells, or guess an alternate slide.
+- The next Stage-2 investigation should use already validated runtime FFieldClass descriptor addresses from the CP69 CP37/CP38 inventory and the existing core address-space reader. CP15/CP51 had read only the first 0x20 bytes of each descriptor. A new contract-first probe may inspect only the previously unobserved, bounded descriptor tail, validating the existing descriptor name and clipping every read to the exact core file-backed segment and the next known descriptor address. All tail qwords remain raw observations until independently classified; no ConstructFn, function-pointer, descriptor-size or allocation-size semantics may be inferred from adjacency or a readable value.
