@@ -50,7 +50,7 @@ class FakeIDA:
             SEGPERM_EXEC = 4
             def __init__(self, outer):
                 self.outer = outer
-            def get_segm_by_ea(self, ea):
+            def getseg(self, ea):
                 return self.outer.segment if self.outer.segment.start_ea <= ea < self.outer.segment.end_ea else None
             def get_segm_name(self, seg):
                 return "__text"
