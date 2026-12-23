@@ -229,6 +229,17 @@ def scalar_record(metadata,kind,label):
     require(flags38<=0xFFFFFFFFFFFFFFFF,f"{label}: +0x38 exceeds uint64")
     return element,value34,flags38,value40,offset44
 
+def validate_owner_qword(raw_owner,expected_pointer,expected_tag,label):
+    require(isinstance(raw_owner,int) and 0<=raw_owner<=0xFFFFFFFFFFFFFFFF,
+            f"{label}: raw Owner outside uint64")
+    require((raw_owner & 1)==expected_tag,
+            f"{label}: Owner tag {(raw_owner & 1)} != expected {expected_tag}")
+    normalized=raw_owner & ~1
+    expected=parse_pointer(expected_pointer,f"{label} normalized Owner",False)
+    require(normalized==expected,
+            f"{label}: normalized Owner 0x{normalized:X} != expected 0x{expected:X}")
+    return expected_tag
+
 def validate_scalar_bytes(raw_extension,scalars,label):
     require(len(raw_extension)==0x60,f"{label}: raw extension must be 0x60 bytes")
     raw_values=(
@@ -320,6 +331,8 @@ def create_model_database(db37,db38,id37,id38):
       offset_0x44_raw_candidate INTEGER NOT NULL,
       allocation_size INTEGER NOT NULL, allocation_size_hex TEXT NOT NULL,
       raw_field_header_hex TEXT NOT NULL, raw_payload_within_allocation_hex TEXT NOT NULL,
+      raw_payload_capture_bytes INTEGER NOT NULL, allocation_payload_bytes INTEGER NOT NULL,
+      raw_payload_capture_status TEXT NOT NULL,
       source_table TEXT NOT NULL, source_metadata_json_sha256 TEXT NOT NULL
     ) WITHOUT ROWID;
     CREATE TABLE property_reference(
@@ -389,8 +402,7 @@ def create_model_database(db37,db38,id37,id38):
                     f"{label}: scalar JSON/SQLite mismatch")
             owner_raw=int.from_bytes(header[0x10:0x18],"little")
             owner_ref=parse_pointer(row["owner_type_ref"],f"{label} canonical Owner",False)
-            require(owner_raw & 1==1 and (owner_raw & ~1)==owner_ref,
-                    f"{label}: raw tagged Owner does not match canonical sdk_type Owner")
+            validate_owner_qword(owner_raw,owner_ref,1,label)
             extension=meta.get("raw_extension_0x30_to_0x8F_hex")
             require(isinstance(extension,str) and len(extension)==192,f"{label}: raw extension is not the producer's 0x60-byte window")
             try:
@@ -400,7 +412,10 @@ def create_model_database(db37,db38,id37,id38):
             require(meta.get("extension_read_status")=="OK",f"{label}: extension read status is not OK")
             require(meta.get("extension_read_window_bytes")==0x60,f"{label}: extension window length mismatch")
             validate_scalar_bytes(ext,scalars,label)
-            payload_hex=extension[:(ALLOCATION_SIZE[field_class]-0x30)*2]
+            allocation_payload_bytes=ALLOCATION_SIZE[field_class]-0x30
+            payload_hex=extension[:allocation_payload_bytes*2]
+            payload_capture_bytes=len(payload_hex)//2
+            payload_capture_status="COMPLETE" if payload_capture_bytes==allocation_payload_bytes else "PARTIAL_CAPTURE"
             for (res_class,slot),(expected_rows,expected_unique) in RESIDUAL.items():
                 if field_class==res_class:
                     off=int(slot,16)
@@ -421,12 +436,13 @@ def create_model_database(db37,db38,id37,id38):
                 1,None,f"0x{vtable:X}",f"0x{descriptor:X}",f"0x{field_flags:X}",
                 scalars[0],scalars[1],f"0x{scalars[2]:X}",scalars[3],scalars[4],
                 ALLOCATION_SIZE[field_class],f"0x{ALLOCATION_SIZE[field_class]:X}",
-                meta["raw_field_header_hex"],payload_hex,"sdk_field",
+                meta["raw_field_header_hex"],payload_hex,payload_capture_bytes,allocation_payload_bytes,
+                payload_capture_status,"sdk_field",
                 sha256_bytes(row["source_metadata_json"].encode("utf-8"))
             ))
         require(dict(cp37_classes)==CP37_EXPECTED,f"CP37 class histogram mismatch: {dict(cp37_classes)!r}")
         require(len(canonical_addresses)==132274,f"Canonical unique address count mismatch: {len(canonical_addresses)}")
-        out.executemany("INSERT INTO ffield_layout VALUES("+",".join("?" for _ in range(22))+")",field_rows)
+        out.executemany("INSERT INTO ffield_layout VALUES("+",".join("?" for _ in range(25))+")",field_rows)
         del field_rows
         for row in db38.execute("""
           SELECT address,field_name,field_class,owner_parent_field_ref,next_field_ref,
@@ -450,8 +466,7 @@ def create_model_database(db37,db38,id37,id38):
             owner_raw=int.from_bytes(bytes.fromhex(meta["raw_field_header_hex"])[0x10:0x18],"little")
             require(owner_raw==parse_pointer(meta.get("owner_raw"),f"{label} raw Owner",False),
                     f"{label}: raw Owner qword disagrees with producer metadata")
-            require(owner_raw & 1==0 and owner_raw==parse_pointer(row["owner_parent_field_ref"],f"{label} parent Owner",False),
-                    f"{label}: raw tag-0 Owner does not point to exact parent FField")
+            validate_owner_qword(owner_raw,row["owner_parent_field_ref"],0,label)
             require(bool(row["name_match"])==bool(meta.get("parent_child_name_rule_match")),f"{label}: name-match metadata mismatch")
             name_id=parse_uint(meta.get("field_name_id"),f"{label} FName id")
             name_number=parse_uint(meta.get("field_name_number"),f"{label} FName number")
@@ -478,7 +493,10 @@ def create_model_database(db37,db38,id37,id38):
             require(meta.get("extension_window_bytes")==0x60,
                     f"{label}: extension window byte count mismatch")
             validate_scalar_bytes(raw_extension,scalars,label)
-            payload_hex=raw_extension_hex[:(ALLOCATION_SIZE[field_class]-0x30)*2]
+            allocation_payload_bytes=ALLOCATION_SIZE[field_class]-0x30
+            payload_hex=raw_extension_hex[:allocation_payload_bytes*2]
+            payload_capture_bytes=len(payload_hex)//2
+            payload_capture_status="COMPLETE" if payload_capture_bytes==allocation_payload_bytes else "PARTIAL_CAPTURE"
             for slot,item in pointer_map.items():
                 slot_offset=int(slot[3:],16)
                 raw_pointer=int.from_bytes(raw_extension[slot_offset-0x30:slot_offset-0x30+8],"little")
@@ -505,10 +523,11 @@ def create_model_database(db37,db38,id37,id38):
                 row["owner_tag"],int(bool(row["name_match"])),f"0x{vtable:X}",f"0x{descriptor:X}",
                 f"0x{field_flags:X}",scalars[0],scalars[1],f"0x{scalars[2]:X}",scalars[3],scalars[4],
                 ALLOCATION_SIZE[field_class],f"0x{ALLOCATION_SIZE[field_class]:X}",
-                meta["raw_field_header_hex"],payload_hex,"sdk_nested_ffield",
+                meta["raw_field_header_hex"],payload_hex,payload_capture_bytes,allocation_payload_bytes,
+                payload_capture_status,"sdk_nested_ffield",
                 sha256_bytes(row["source_metadata_json"].encode("utf-8"))
             )]
-            out.executemany("INSERT INTO ffield_layout VALUES("+",".join("?" for _ in range(22))+")",field_rows)
+            out.executemany("INSERT INTO ffield_layout VALUES("+",".join("?" for _ in range(25))+")",field_rows)
         require(dict(cp38_classes)==CP38_EXPECTED,f"CP38 class histogram mismatch: {dict(cp38_classes)!r}")
         require(len(nested_addresses)==10784,f"Nested unique address count mismatch: {len(nested_addresses)}")
         require(len(canonical_addresses|nested_addresses)==143058,f"Combined unique FField count mismatch: {len(canonical_addresses|nested_addresses)}")
@@ -792,6 +811,10 @@ def make_report(ids,counts,stats,model_info):
         class_lines.append(f"{row['field_class']} size={row['allocation_size_hex']} canonical={row['canonical_count']} nested={row['nested_count']} total={row['total_count']}")
     semantics=[dict(r) for r in db.execute("SELECT offset,scope,interpretation,status,evidence FROM member_semantics ORDER BY scope,offset")]
     residual=[dict(r) for r in db.execute("SELECT field_class,slot_offset,nonzero_rows,unique_values,allocation_size,classification FROM residual_extent_audit ORDER BY field_class,slot_offset")]
+    payload_coverage=dict(db.execute("SELECT raw_payload_capture_status,COUNT(*) FROM ffield_layout GROUP BY raw_payload_capture_status"))
+    payload_partial_classes=[r["field_class"] for r in db.execute(
+        "SELECT DISTINCT field_class FROM ffield_layout WHERE raw_payload_capture_status='PARTIAL_CAPTURE' ORDER BY field_class"
+    )]
     db.close()
     lines=[
       "SILVER PALACE FFIELD/ FPROPERTY UNIFIED LAYOUT INTEGRATION — CP80",
@@ -830,6 +853,8 @@ def make_report(ids,counts,stats,model_info):
       f"MODEL_DATABASE_SHA256={sha256_file(MODEL_DB)}",
       f"MODEL_DATABASE_INTEGRITY={stats['model_integrity']}",
       f"MODEL_TABLE_COUNTS={stats['counts']!r}",
+      f"RAW_PAYLOAD_CAPTURE_COVERAGE={payload_coverage!r}",
+      f"RAW_PAYLOAD_PARTIAL_CLASSES={payload_partial_classes!r}",
       f"MODEL_JSONL_GZIP={model_info['path']}",
       f"MODEL_JSONL_GZIP_BYTES={model_info['bytes']}",
       f"MODEL_JSONL_GZIP_SHA256={model_info['sha256']}",
@@ -934,6 +959,17 @@ def archive_file(path,remote,label):
 
 def run_self_tests():
     require(parse_int(-4,"self-test signed int")==-4,"Self-test: signed int")
+    require(validate_owner_qword(0x123456781,0x123456780,1,"self-test canonical Owner")==1,
+            "Self-test: tagged UObject Owner")
+    require(validate_owner_qword(0x123456780,0x123456780,0,"self-test nested Owner")==0,
+            "Self-test: untagged parent FField Owner")
+    fixture=bytearray(0x60)
+    fixture[0:4]=(4).to_bytes(4,"little")
+    fixture[4:8]=(0).to_bytes(4,"little")
+    fixture[8:16]=(0x1122334455667788).to_bytes(8,"little")
+    fixture[16:20]=(0).to_bytes(4,"little")
+    fixture[20:24]=(-12).to_bytes(4,"little",signed=True)
+    validate_scalar_bytes(bytes(fixture),(4,0,0x1122334455667788,0,-12),"self-test scalars")
     require(len(ALLOCATION_SIZE)==31,"Self-test: expected 31 property allocation classes")
     require(sum(v[0] for v in RESIDUAL.values())==924,"Self-test: residual row total differs")
     for (field_class,slot),(rows,unique) in RESIDUAL.items():
