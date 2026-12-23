@@ -100,14 +100,17 @@ def type_name(value: object) -> str:
         return "object"
     return type(value).__name__
 
-def json_no_dupes(text: str, label: str) -> dict[str, object]:
+def json_value_no_dupes(text: str, label: str) -> object:
     def hook(pairs: list[tuple[str, object]]) -> dict[str, object]:
         result: dict[str, object] = {}
         for key, value in pairs:
             require(key not in result, f"{label}: duplicate JSON key {key!r}")
             result[key] = value
         return result
-    value = json.loads(text, object_pairs_hook=hook)
+    return json.loads(text, object_pairs_hook=hook)
+
+def json_no_dupes(text: str, label: str) -> dict[str, object]:
+    value = json_value_no_dupes(text, label)
     require(isinstance(value, dict), f"{label}: JSON root is not an object")
     return value
 
@@ -322,7 +325,7 @@ def inspect_cp37_relations(db: sqlite3.Connection) -> None:
         ).fetchone()
         require(row is not None, f"CP37: relation kind has no real example: {kind}")
         example = dict(row)
-        example["evidence_basis_json_parsed"] = json_no_dupes(example["evidence_basis_json"], f"CP37 evidence {kind}")
+        example["evidence_basis_json_parsed"] = json_value_no_dupes(example["evidence_basis_json"], f"CP37 evidence {kind}")
         emit(f"CP37_REAL_PROPERTY_REFERENCE_{kind}={json.dumps(example, ensure_ascii=False, sort_keys=True, separators=(',', ':'))}")
 
 def inspect_cp38_pointer_slots(db: sqlite3.Connection) -> None:
