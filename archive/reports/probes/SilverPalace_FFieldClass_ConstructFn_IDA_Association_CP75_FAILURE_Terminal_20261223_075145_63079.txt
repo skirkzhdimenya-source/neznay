@@ -1,0 +1,26 @@
+SILVER PALACE CP75 PROBE FAILURE
+CP75_TAG=20261223_075145_63079
+ERROR=AttributeError: module 'ida_segment' has no attribute 'get_segm_by_ea'
+TRACEBACK:
+Traceback (most recent call last):
+  File "/private/tmp/ffieldclass_constructfn_ida_association_cp75.py", line 759, in main
+    report_text, identity, summary, results = run_probe(args.cp74_report)
+                                              ~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/private/tmp/ffieldclass_constructfn_ida_association_cp75.py", line 647, in run_probe
+    results = [inspect_target(row) for row in rows]
+               ~~~~~~~~~~~~~~^^^^^
+  File "/private/tmp/ffieldclass_constructfn_ida_association_cp75.py", line 367, in inspect_target
+    seg = segment_info(ea, 0x10)
+  File "/private/tmp/ffieldclass_constructfn_ida_association_cp75.py", line 245, in segment_info
+    seg = ida_segment.get_segm_by_ea(ea)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'ida_segment' has no attribute 'get_segm_by_ea'. Did you mean: 'get_segm_by_sel'?
+IDA_ACCESSED=YES
+IDB_MODIFIED=NO
+RENAMES=0 COMMENTS=0 PATCHES=0 TYPES=0 STRUCTURES=0 SEGMENTS=0 FLAGS=0 FUNCTIONS_CREATED=0
+CORE_READ=NO SQLITE_READ=NO LIVE_PROCESS_ACCESS=NO DEBUGGER_USED=NO GAME_MEMORY_WRITTEN=NO
+CONSTRUCTFN_IDENTIFIED=NO
+FPropertyLayoutValidated=NO
+STAGE_2=OPEN
+STAGE_3_UFUNCTION=BLOCKED
+
