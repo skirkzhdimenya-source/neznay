@@ -8501,3 +8501,25 @@ Independent exact-matrix check confirmed provenance and all structural populatio
 **Handoff remains NOT READY.** The corrected exact source has still not passed `python3 -m py_compile`, the consumer's embedded seven-case Python self-test, or a mock IDA API end-to-end harness. Real IDA integration is not run. No Terminal download block or IDA launch instruction is authorized. Do not treat the JavaScript matrix check as a substitute for these gates.
 
 Next: execute syntax and unit tests on the exact corrected immutable source, then mock IDA success and negative paths before asking the user to run it in the existing IDA database. Stage 2 OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction BLOCKED.
+
+## CP69 tail target-body consumer — syntax, matrix and mock full-run preflight PASSED (2026-12-23)
+
+The corrected immutable consumer passed the full non-IDA preflight on a standard public GitHub-hosted Ubuntu runner. The exact source and matrix blobs were asserted before tests:
+- Source 629d4fb677157bfd63702982de535976a42728b4.
+- Matrix 0827803dfaf9aa40483a2baeff5c963c7820accd.
+
+Results:
+- Python 3.14.4 python3 -m py_compile: PASS.
+- Consumer's embedded matrix self-tests: 7/7 PASS against the exact saved matrix.
+- Mock IDA live inventory: 431/431 qword rows, 310/310 function pointer rows, 206/206 unique function targets.
+- Negative cases: raw qword mismatch, non-text classification mismatch, non-text function pointer, and function-boundary mismatch all rejected.
+- Body/decompiler cases: complete body, decode failure, instruction truncation, Hex-Rays unavailable, decompiler error, pseudocode truncation, and FuncItems error all produced the expected states.
+- Full mocked run(): 197 new function bodies inspected; 197/197 bodies decoded completely; 197/197 Hex-Rays pseudocode results returned; final marker CP69_TAIL_TARGET_BODY_RECON=READ_ONLY_STATIC_COMPLETE.
+
+Successful Actions run:
+- Run ID 51238048910: https://github.com/skirkzhdimenya-source/neznay/actions/runs/51238048910
+- Tested commit 55226e582f891ca3528df61771aee638335cc664.
+- The first harness attempt exposed an incorrect expectation in the mock test itself (two mocked failures but expected one); the test was corrected to provide one instruction, then the full run passed.
+- The temporary workflow was deleted in cleanup commit 165c8ab14c7245ce724d3e8f3aa14a8bafd2c6e7; root invariant was restored and rechecked.
+
+**Handoff status: READY FOR REAL IDA INTEGRATION.** This does not claim a real IDA run. Next, run the exact immutable source against the existing IDA database using the pinned JSON in /tmp, then review the produced report. Do not modify the IDB. Until the real report is reviewed, keep GETFIELDSIZE_IDENTIFIED=NO, FPropertyLayoutValidated=NO, Stage 2 OPEN, and Stage 3/UFunction BLOCKED.
