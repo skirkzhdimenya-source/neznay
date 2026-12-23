@@ -245,6 +245,7 @@ class CP73Tests(unittest.TestCase):
 
     def test_qword_classification_preserves_null_and_unmapped(self):
         module, state = self.load()
+        state.initialize_core()
         self.assertEqual(module.classify_qword(state.space, 0), "NULL")
         self.assertEqual(module.classify_qword(state.space, 0x12345678), "UNMAPPED")
 
