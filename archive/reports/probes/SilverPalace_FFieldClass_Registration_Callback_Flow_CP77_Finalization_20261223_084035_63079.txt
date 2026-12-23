@@ -1,0 +1,11 @@
+SILVER PALACE CP77 FAILURE RECEIPT
+CP77_TAG=20261223_084035_63079
+CP77_STATUS=FAILED
+CP77_FAILURE=KeyError: 'targets'
+IDA_READ_ONLY=YES
+CONSTRUCTFN_IDENTIFIED=NO
+FPropertyLayoutValidated=NO
+STAGE_2=OPEN
+STAGE_3_UFUNCTION=BLOCKED
+REPORT_ARCHIVE={"blob": "5b0d811c9b2220b6d08de57145453c007e21270f", "bytes": 383, "commit": "82c969354604b3defaf7fa0ce70179bf987195e3", "j_txt_blob": "14e89f27bdb478bc3e0357b42366823d5b2cc785", "path": "archive/reports/probes/SilverPalace_FFieldClass_Registration_Callback_Flow_CP77_20261223_084035_63079.txt", "sha256": "ff618edd2cf232e18eee2e377d2181c32348a2f800714a1a36e59ed776f28d7f", "status": "UPLOADED_AND_VERIFIED", "tree_entries": 712}
+TERMINAL_LOG_ARCHIVE={"blob": "038630b47b7c9a0bc198525a0cd30628f3a78dc5", "bytes": 33, "commit": "08d9476b4d905725463104cc3896ecdec061e9ce", "j_txt_blob": "14e89f27bdb478bc3e0357b42366823d5b2cc785", "path": "archive/reports/probes/SilverPalace_FFieldClass_Registration_Callback_Flow_CP77_Terminal_20261223_084035_63079.txt", "sha256": "d2c8711e1a7b0f36007a6dea2a495063df639b397992d1f1f5224299a4c7c079", "status": "UPLOADED_AND_VERIFIED", "tree_entries": 713}
