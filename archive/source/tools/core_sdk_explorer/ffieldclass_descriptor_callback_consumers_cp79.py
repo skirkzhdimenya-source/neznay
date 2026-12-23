@@ -38,7 +38,7 @@ BRANCH = "main"
 J_TXT_BLOB = "14e89f27bdb478bc3e0357b42366823d5b2cc785"
 
 CONTRACT_PATH = "archive/docs/CP79_REGISTRATION_DESCRIPTOR_CALLBACK_CONSUMPTION_CONTRACT.md"
-CONTRACT_BLOB = "PENDING"
+CONTRACT_BLOB = "1b6a8d1c77243c6eba700e878fc3f531a2948d60"
 
 CP78_REPORT_PATH = (
     "archive/reports/probes/"
@@ -548,11 +548,6 @@ def run_probe() -> tuple[str, dict]:
     selected_starts = sorted_starts[:MAX_UNIQUE_FUNCTIONS]
 
     function_results = {}
-    for start in selected_starts:
-        entry = all_function_refs[start]
-        function_results[start] = format_function(
-            [], start, entry["info"], entry["refs"]
-        )
 
     lines = [
         "SILVER PALACE FFIELDCLASS DESCRIPTOR CALLBACK CONSUMERS — CP79",
@@ -599,8 +594,8 @@ def run_probe() -> tuple[str, dict]:
         entry = all_function_refs[start]
         info = entry["info"]
         refs = entry["refs"]
-        stats = function_results[start]
-        format_function(lines, start, info, refs)
+        stats = format_function(lines, start, info, refs)
+        function_results[start] = stats
         total_offset_30 += stats["offset_30"]
         total_indirect += stats["indirect"]
         cooccur_functions += int(stats["both_cooccur"])
