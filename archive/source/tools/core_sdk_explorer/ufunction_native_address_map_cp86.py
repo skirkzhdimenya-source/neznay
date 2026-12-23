@@ -257,12 +257,10 @@ def classify_owner_stub(outer, cp32_types, function_address: int, function_name:
     if not isinstance(outer, dict) or not outer:
         return None, {"OwnerClassType": "<EMPTY>", "Reason": "EMPTY_OUTER"}
 
-    owner_class_type = outer.get("object_class")
+    owner_class_value = outer.get("object_class")
+    owner_class_type = "" if owner_class_value is None else str(owner_class_value)
     owner_name = outer.get("name")
     address_value = outer.get("address")
-
-    if not isinstance(owner_class_type, str) or not owner_class_type.strip():
-        return None, {"OwnerClassType": "<EMPTY>", "Reason": "EMPTY_OWNER_CLASS_TYPE"}
 
     if address_value in (None, "", 0, "0", "0x0"):
         return None, {"OwnerClassType": owner_class_type, "Reason": "EMPTY_OUTER_ADDRESS"}
@@ -399,6 +397,7 @@ def self_test_owner_classification():
         ({"address": "0x1030", "name": "ABP_Class", "object_class": "AnimBlueprintGeneratedClass"}, "UCLASS"),
         ({"address": "0x1040", "name": "FutureBP", "object_class": "FutureGeneratedClassSubclass"}, "UCLASS"),
         ({"address": "0x1050", "name": "OtherClass", "object_class": "UnlistedOwnerClassType"}, "UCLASS"),
+        ({"address": "0x1050", "name": "MissingClassType", "object_class": None}, "UCLASS"),
         ({"address": "0x1000", "name": "/Script/ButActuallyAClass", "object_class": "Package"}, "UCLASS"),
         ({"address": "0x2000", "name": "/Script/Engine", "object_class": "Package"}, "Package"),
         ({"address": "0x2010", "name": "LUA_OVERRIDES_BP_Test_C", "object_class": "LuaOverridesClass"}, "LuaOverridesClass"),
@@ -407,7 +406,7 @@ def self_test_owner_classification():
         owner, issue = classify_owner_stub(outer, fake_types, 0x8000 + index * 0x10, f"Fn{index}")
         if issue is not None or owner["owner_kind"] != expected_kind:
             fail(f"CP86_OWNER_SELF_TEST_FAILED=case:{index},owner:{owner!r},issue:{issue!r}")
-        if owner["owner_class_type"] != outer["object_class"]:
+        if owner["owner_class_type"] != (outer.get("object_class") or ""):
             fail(f"CP86_OWNER_CLASS_TYPE_SELF_TEST_FAILED=case:{index}")
 
     invalid = []
