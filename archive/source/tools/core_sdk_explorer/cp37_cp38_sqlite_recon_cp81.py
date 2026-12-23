@@ -233,6 +233,57 @@ def summarize_json_column(db: sqlite3.Connection, table: str, key_column: str, j
         emit(f"{label}_ACTUAL_SAMPLE_KEY_{key}={json.dumps(sample, ensure_ascii=False, sort_keys=True, separators=(',', ':'))}")
     return summary, samples
 
+def inspect_metadata_values(db: sqlite3.Connection, table: str, key_column: str, json_column: str,
+                            label: str, top_keys: tuple[str, ...], scalar_object: str,
+                            scalar_keys: tuple[str, ...]) -> None:
+    total = 0
+    top_stats: dict[str, dict[str, object]] = {
+        key: {"present": 0, "missing": 0, "types": collections.Counter(), "values": collections.Counter()}
+        for key in top_keys
+    }
+    scalar_stats: dict[str, dict[str, object]] = {
+        key: {"present": 0, "missing": 0, "types": collections.Counter(), "values": collections.Counter()}
+        for key in scalar_keys
+    }
+    def value_key(value: object) -> str:
+        if isinstance(value, str):
+            return value
+        return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    for row in db.execute(f"SELECT {key_column},{json_column} FROM {table} ORDER BY {key_column}"):
+        total += 1
+        meta = json_no_dupes(row[json_column], f"{label} value census {row[key_column]}")
+        for key, stats in top_stats.items():
+            if key not in meta:
+                stats["missing"] += 1
+                continue
+            value = meta[key]
+            stats["present"] += 1
+            stats["types"][type_name(value)] += 1
+            stats["values"][value_key(value)] += 1
+        scalar = meta.get(scalar_object)
+        if isinstance(scalar, dict):
+            for key, stats in scalar_stats.items():
+                if key not in scalar:
+                    stats["missing"] += 1
+                    continue
+                value = scalar[key]
+                stats["present"] += 1
+                stats["types"][type_name(value)] += 1
+                stats["values"][value_key(value)] += 1
+        else:
+            for stats in scalar_stats.values():
+                stats["missing"] += 1
+    for collection_name, stats_map in (("top", top_stats), ("nested_"+scalar_object, scalar_stats)):
+        for key, stats in stats_map.items():
+            emit(f"{label}_VALUE_CENSUS_{collection_name}_{key}=" + json.dumps({
+                "rows": total,
+                "present": stats["present"],
+                "missing": stats["missing"],
+                "types": dict(stats["types"]),
+                "distinct_values": len(stats["values"]),
+                "most_common_values": stats["values"].most_common(12),
+            }, ensure_ascii=False, sort_keys=True))
+
 def metadata_examples_by_class(db: sqlite3.Connection, table: str, address_col: str, class_col: str, name_col: str, metadata_col: str, label: str) -> list[dict[str, object]]:
     examples = []
     actual_classes = [r[0] for r in db.execute(f"SELECT DISTINCT {class_col} FROM {table} ORDER BY {class_col}")]
@@ -280,6 +331,8 @@ def inspect_cp38_pointer_slots(db: sqlite3.Connection) -> None:
     status_counts: collections.Counter[str] = collections.Counter()
     uobject_presence: collections.Counter[str] = collections.Counter()
     uobject_field_types: dict[str, collections.Counter[str]] = collections.defaultdict(collections.Counter)
+    uobject_value_counts: dict[str, collections.Counter[str]] = collections.defaultdict(collections.Counter)
+    uobject_distinct_values: dict[str, set[str]] = collections.defaultdict(set)
     samples: dict[str, dict[str, object]] = {}
     total = 0
     per_row_slot_sets: collections.Counter[tuple[str, ...]] = collections.Counter()
@@ -327,11 +380,15 @@ def inspect_cp38_pointer_slots(db: sqlite3.Connection) -> None:
             if isinstance(uobject, dict):
                 for key, value in uobject.items():
                     uobject_field_types[key][type_name(value)] += 1
+                    rendered = json.dumps(value, ensure_ascii=False, sort_keys=True) if not isinstance(value, str) else value
+                    uobject_value_counts[key][rendered] += 1
+                    uobject_distinct_values[key].add(rendered)
     emit(f"CP38_POINTER_SLOT_TOTAL={total}")
     emit(f"CP38_POINTER_SLOT_COUNT_BY_OFFSET={json.dumps(dict(slot_counts), ensure_ascii=False, sort_keys=True)}")
     emit(f"CP38_POINTER_SLOT_STATUS_COUNTS={json.dumps(dict(status_counts), ensure_ascii=False, sort_keys=True)}")
     emit(f"CP38_POINTER_SLOT_UBOJECT_PRESENCE={json.dumps(dict(uobject_presence), ensure_ascii=False, sort_keys=True)}")
     emit(f"CP38_UBOJECT_FIELD_TYPES={json.dumps({k:dict(v) for k,v in sorted(uobject_field_types.items())}, ensure_ascii=False, sort_keys=True)}")
+    emit(f"CP38_UBOJECT_VALUE_CENSUS={json.dumps({k:{'distinct_values':len(uobject_distinct_values[k]),'most_common_values':uobject_value_counts[k].most_common(12)} for k in sorted(uobject_value_counts)}, ensure_ascii=False, sort_keys=True)}")
     emit(f"CP38_POINTER_SLOT_SHAPE_COUNTS={json.dumps(dict(shape_counts), ensure_ascii=False, sort_keys=True)}")
     emit(f"CP38_POINTER_SLOT_SETS_PER_FIELD={json.dumps({','.join(map(str,k)):v for k,v in sorted(per_row_slot_sets.items())}, ensure_ascii=False, sort_keys=True)}")
     emit(f"CP38_FIELDS_WITH_INCOMPLETE_POINTER_SLOT_SET={json.dumps(incomplete_rows, ensure_ascii=False, sort_keys=True)}")
@@ -524,10 +581,22 @@ def main() -> None:
         emit("CP37_SCHEMA_CONTRACT=PASS")
         emit("CP38_SCHEMA_CONTRACT=PASS")
         _, _ = summarize_json_column(db37, "sdk_field", "address", "source_metadata_json", "CP37_SDK_FIELD")
+        inspect_metadata_values(
+            db37, "sdk_field", "address", "source_metadata_json", "CP37",
+            ("extension_read_status", "extension_read_window_bytes", "row_status", "field_flags_0x28_raw"),
+            "candidate_scalar_values",
+            ("+0x30_u32", "+0x34_u32", "+0x38_u64", "+0x40_u32", "+0x44_i32"),
+        )
         metadata_examples_by_class(
             db37, "sdk_field", "address", "field_class", "field_name", "source_metadata_json", "CP37"
         )
         _, _ = summarize_json_column(db38, "sdk_nested_ffield", "address", "source_metadata_json", "CP38_NESTED_FFIELD")
+        inspect_metadata_values(
+            db38, "sdk_nested_ffield", "address", "source_metadata_json", "CP38",
+            ("extension_read_status", "extension_window_bytes", "validation_status", "owner_tag", "parent_child_name_rule_match"),
+            "candidate_scalar_values",
+            ("+0x30_i32", "+0x34_i32", "+0x38_u64_raw", "+0x40_u32", "+0x44_i32"),
+        )
         metadata_examples_by_class(
             db38, "sdk_nested_ffield", "address", "field_class", "field_name", "source_metadata_json", "CP38"
         )
