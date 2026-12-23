@@ -223,6 +223,9 @@ def inspect_parent_target(
         return result
     segment = matches[0].segment
     result["segment"] = describe_segment(segment)
+    if target + PREFIX_BYTES > segment.file_vm_end:
+        result["status"] = "WINDOW_CROSSES_FILE_BACKED_SEGMENT_END"
+        return result
     raw, rr = cp14.read_exact(space, target, PREFIX_BYTES)
     if raw is None or len(raw) != PREFIX_BYTES:
         result["status"] = "READ_" + rr.status
