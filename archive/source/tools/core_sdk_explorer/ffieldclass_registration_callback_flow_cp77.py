@@ -534,10 +534,16 @@ def verify_live_xref(row: dict) -> dict:
 
 def direct_transfer(ea: int, mnemonic: str) -> int | None:
     mnemonic = mnemonic.upper()
-    if mnemonic not in ("B", "BL") and not mnemonic.startswith("B."):
+    if mnemonic in ("B", "BL") or mnemonic.startswith("B."):
+        target_operand = 0
+    elif mnemonic in ("CBZ", "CBNZ"):
+        target_operand = 1
+    elif mnemonic in ("TBZ", "TBNZ"):
+        target_operand = 2
+    else:
         return None
     try:
-        value = int(idc.get_operand_value(int(ea), 0))
+        value = int(idc.get_operand_value(int(ea), target_operand))
     except Exception:
         return None
     badaddr = int(getattr(ida_idaapi, "BADADDR", 0xFFFFFFFFFFFFFFFF))
@@ -688,8 +694,8 @@ def build_report(identity: dict, cp75_meta: dict, cp76_meta: dict,
     lines.extend([
         "",
         "D. ALL DIRECT CONTROL TRANSFERS AFTER EACH ADRL X5 REFERENCE",
-        "No transfer is selected as 'the helper'. Every decoded direct B, BL, and B. target after each ADRL is listed.",
-        "Indirect transfers remain visible in the owner disassembly and are not assigned a guessed destination.",
+        "No transfer is selected as 'the helper'. Every decoded direct B, BL, B., CBZ, CBNZ, TBZ and TBNZ target after each ADRL is listed.",
+        "Register-indirect transfers such as BR/BLR remain visible in the owner disassembly and are not assigned a guessed destination.",
     ])
     for item in transfer_rows:
         target_info = transfer_targets[item["target"]]
