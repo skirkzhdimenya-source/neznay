@@ -8,6 +8,7 @@ import json
 import os
 import re
 import shutil
+import sys
 import subprocess
 import traceback
 from pathlib import Path
@@ -815,4 +816,4 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    main()
