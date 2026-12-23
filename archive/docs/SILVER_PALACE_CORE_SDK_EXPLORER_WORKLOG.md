@@ -9459,8 +9459,8 @@ These 924 values are therefore outside the corresponding allocated FProperty obj
 ### Scope and exact inputs
 
 - Source: archive/source/tools/core_sdk_explorer/fproperty_layout_integration_cp80.py.
-- Immutable source commit: 12d2556b73d54bdc338292ff03b0a0efc196a64e.
-- Source Git blob: eb5ef848350c5e12437c8e8bd201d129ed327cbf.
+- Immutable source commit: 5988e8692996e043767a91e71b73ec6369b1d909.
+- Source Git blob: 84207b0af0a9d3e7b8fd71830c062badce07af01.
 - The source readback from main returned the exact blob above.
 - CP37 input: ~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite, 998,715,392 bytes, SHA-256 20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0.
 - CP38 input: ~/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite, 53,800,960 bytes, SHA-256 17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd.
@@ -9503,6 +9503,35 @@ The model retains raw subclass payload bytes only within each class's allocation
 
 The single command downloads the immutable source, verifies its Git blob, compiles it, runs its embedded self-tests, performs the read-only integration, builds the local SQLite + JSONL model and archives the verified outputs:
 
-    curl -fsSL 'https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/12d2556b73d54bdc338292ff03b0a0efc196a64e/archive/source/tools/core_sdk_explorer/fproperty_layout_integration_cp80.py' -o /tmp/sp_cp80_layout_integration.py && test "$(git hash-object /tmp/sp_cp80_layout_integration.py)" = 'eb5ef848350c5e12437c8e8bd201d129ed327cbf' && python3 -m py_compile /tmp/sp_cp80_layout_integration.py && python3 /tmp/sp_cp80_layout_integration.py
+    curl -fsSL 'https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/5988e8692996e043767a91e71b73ec6369b1d909/archive/source/tools/core_sdk_explorer/fproperty_layout_integration_cp80.py' -o /tmp/sp_cp80_layout_integration.py && test "$(git hash-object /tmp/sp_cp80_layout_integration.py)" = '84207b0af0a9d3e7b8fd71830c062badce07af01' && python3 -m py_compile /tmp/sp_cp80_layout_integration.py && python3 /tmp/sp_cp80_layout_integration.py
 
 Execution status at preparation: SOURCE_COMMITTED_AND_READ_BACK=YES; PY_COMPILE=NOT_RUN; SELF_TESTS=NOT_RUN; INTEGRATION_TESTED=NOT_RUN; FPropertyLayoutValidated=NO; Stage 2 remains OPEN pending the real CP80 result.
+
+
+### CP80 first execution — producer-width mismatch found and corrected — 2026-12-23
+
+**First run result: FAILED at first canonical FField; no model DB was finalized.**
+
+User-side exact input checks passed:
+- CP37: 998,715,392 bytes; SHA-256 20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0; quick_check=ok.
+- CP38: 53,800,960 bytes; SHA-256 17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd; quick_check=ok.
+- Embedded CP80 self-tests passed.
+
+Failure: CP37 FField 0x75A040010, "raw header +0x28 flags mismatch". Cause proven by reading the actual producer CP15 source, archive/source/tools/core_sdk_explorer/ffield_full_chain_validation_probe.py: the producer decodes flags using struct.unpack_from("<I", raw, 0x28), i.e. exactly 4 bytes. The first CP80 incorrectly compared 8 bytes [0x28,0x30), which also included the separate bytes [0x2C,0x30). This is an integration consumer bug, not evidence that CP37/CP38 databases are corrupt.
+
+Corrected immutable CP80 source:
+- Commit: 5988e8692996e043767a91e71b73ec6369b1d909.
+- Git blob: 84207b0af0a9d3e7b8fd71830c062badce07af01.
+- validate_header now compares only data[0x28:0x2C] to field_flags_0x28_raw.
+- The remaining four bytes [0x2C,0x30) are preserved as unknown_header_tail_0x2C_raw_hex in the integrated model. No member name or padding claim is made.
+- A self-test constructs a nonzero 0x2C..0x30 tail and confirms that it does not contaminate the 32-bit flags comparison.
+- The ffield_layout table and canonical/nested row inserts were extended to preserve the unknown four-byte tail.
+- GitHub raw readback after upload now retries 404 up to five times at 200 ms intervals before failing. This addresses transient post-upload readback visibility; it does not suppress a persistent 404 or claim an archive succeeded without exact byte comparison.
+
+No CP80 integration was rerun on local databases while preparing this correction. The corrected source was read back from main with the blob above. The first failure output is retained as the factual record; no successful archive/model is claimed.
+
+Corrected one-command execution:
+
+    curl -fsSL 'https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/5988e8692996e043767a91e71b73ec6369b1d909/archive/source/tools/core_sdk_explorer/fproperty_layout_integration_cp80.py' -o /tmp/sp_cp80_layout_integration.py && test "$(git hash-object /tmp/sp_cp80_layout_integration.py)" = '84207b0af0a9d3e7b8fd71830c062badce07af01' && python3 -m py_compile /tmp/sp_cp80_layout_integration.py && python3 /tmp/sp_cp80_layout_integration.py
+
+Until this corrected run passes on the user's actual CP37/CP38 databases, FPropertyLayoutValidated=NO and Stage 2 remains OPEN.
