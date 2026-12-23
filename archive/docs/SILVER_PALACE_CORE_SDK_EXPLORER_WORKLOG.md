@@ -9395,3 +9395,59 @@ Repository state at this CP77 preparation append:
 - Root entries remain SilverPalace_FFieldClass_Registration_Callback_Flow_CP77_20261223_090620_63079.txt, archive, and j.txt. The root CP77 report is a byte-identical duplicate of its archived copy and is left untouched.
 - j.txt remains blob 14e89f27bdb478bc3e0357b42366823d5b2cc785.
 - Recursive tree: 719 entries, truncated=false.
+
+## CP79 read-side dispatch confirmed; ConstructFn allocation bounds recovered from saved CP75 code — 2026-12-23
+
+This closes the narrow CP77–CP79 callback-tracing branch. No new IDA run was needed for the allocation-size reconciliation below; it was derived from the already archived CP73/CP75/CP70 reports.
+
+### 1. FFieldClass +0x30 dispatch chain
+
+- CP73 report: archive/reports/probes/SilverPalace_FFieldClass_Descriptor_Tail_CP73_20261223_054153_20021.txt; blob 8ea8d4d03e4c699c5585de1309adf7d4dd92e1ec. It contains 31 named class descriptors and 31 non-null +0x30 code pointers.
+- CP75 report: archive/reports/probes/SilverPalace_FFieldClass_ConstructFn_IDA_Association_CP75_20261223_080201_63079.txt; blob c9c6328064827cb86fdf4b1417df4eb665301ede. The 31 CP73 +0x30 runtime values match the 31 CP75 runtime_va targets exactly, class by class. CP75 verified all 31 as exact function starts with byte matches and complete, non-truncated bodies.
+- CP77 report: archive/reports/probes/SilverPalace_FFieldClass_Registration_Callback_Flow_CP77_20261223_090620_63079.txt; blob c628dec75007983065035ddc8c4024a05e53d310. Its 39 live xrefs cover all 31 targets; the target EAs match CP75's 31 IDA EAs exactly.
+- CP78 report: archive/reports/probes/SilverPalace_FFieldClass_Register_Descriptor_Consumption_CP78_20261223_091657_63079.txt; blob d0db07eb2b4f04eae493aa9461813462450b3acc. At 0x1012D972C, FProperty_RegisterTypeDescriptor executes STR X5,[X0,#0x30]. The function also inserts the record pointer into the registry array qword_10D21A500 and the name lookup structure qword_10D21A840.
+- CP79 actual report: archive/reports/probes/SilverPalace_FFieldClass_Descriptor_Callback_Consumers_CP79_20261223_092650_63079.txt; blob a280c7c8ffb9d2ac1383a63e43402253f9169bf4; CP79_STATUS=COMPLETE. Both lookup paths resolve an entry in qword_10D21A840 (24-byte entries: name key at +0x00, descriptor pointer at +0x08), load the descriptor's +0x30 pointer, move call arguments into X0-X2, and branch through X3:
+  - sub_1012D9524: LDR X8,[X9,#8] at 0x1012D95D8, LDR X3,[X8,#0x30] at 0x1012D95E0, BR X3 at 0x1012D95FC.
+  - sub_1012DA5A0: resolves the same descriptor pointer from the hash entry, LDR X3,[X8,#0x30] at 0x1012DA660, BR X3 at 0x1012DA67C.
+- This identifies the FFieldClass descriptor registry and its +0x30 callback/ConstructFn behavior from the target's write path, lookup path, indirect dispatch, and exact 31/31 pointer-set match. This is target-behavior evidence; it does not claim that a public upstream source snapshot is the exact shipping source revision.
+- Set CONSTRUCTFN_IDENTIFIED=YES and FIELDCLASS_REGISTRY_IDENTIFIED=YES. Do not continue tracing the 31 callback addresses one by one.
+
+### 2. Concrete per-class allocation-size arguments already present in CP75
+
+Offline parsing of the 31 complete CP75 callback bodies found that every target calls the same allocation helper sub_100FEB818 exactly once. Immediately before each call, W0 receives one class-specific immediate size and W1 is zero. The returned pointer is then initialized as the corresponding concrete property object (including its class vtable and base/subclass members). No callback body was truncated.
+
+| Requested size | Property classes | Count |
+|---:|---|---:|
+| 0x70 | NameProperty, Int8Property, Int16Property, IntProperty, Int64Property, UInt16Property, UInt32Property, UInt64Property, FloatProperty, DoubleProperty, StrProperty, TextProperty | 12 |
+| 0x78 | FieldPathProperty, BoolProperty, ByteProperty, DelegateProperty, InterfaceProperty, LazyObjectProperty, MulticastInlineDelegateProperty, MulticastSparseDelegateProperty, ObjectProperty, OptionalProperty, SoftObjectProperty, StructProperty, WeakObjectProperty | 13 |
+| 0x80 | EnumProperty, ArrayProperty, ClassProperty, SoftClassProperty | 4 |
+| 0x90 | SetProperty | 1 |
+| 0xA0 | MapProperty | 1 |
+
+The known payload extents independently agree with these sizes: FProperty common header ends at +0x70; Array/Enum/Class/SoftClass known fields reach +0x80; SetProperty's final known tail reaches +0x90; MapProperty's final known tail reaches +0xA0. This is stronger than treating +0x160 property value width as object size; those are separate measurements.
+
+Status: ALLOCATION_SIZE_IDENTIFIED=YES for the 31 registered property classes by their complete ConstructFn allocation paths. GETFIELDSIZE_IDENTIFIED remains NO: the specific virtual method named GetFieldSize has not been identified, and its absence does not erase the concrete constructor allocation evidence.
+
+### 3. CP70 opaque tail rows now fall outside the concrete object extents
+
+CP70 report: archive/reports/probes/SilverPalace_FProperty_Opaque_Tail_CP70_20261222_161859_525.txt; blob 3f64797bc13608381805f49e101e43d7c1fabc88. Its 18 unresolved class/slot groups total 924 canonical nonzero rows. Comparing each slot offset with the CP75 allocation size for that class shows that all 18 groups begin exactly at or beyond the allocation boundary:
+
+- BoolProperty size 0x78; residual +0x78/+0x80.
+- ByteProperty size 0x78; residual +0x78/+0x80.
+- EnumProperty size 0x80; residual +0x80/+0x88.
+- FloatProperty size 0x70; residual +0x70/+0x78.
+- IntProperty size 0x70; residual +0x70/+0x78.
+- NameProperty size 0x70; residual +0x70/+0x78.
+- ObjectProperty size 0x78; residual +0x78/+0x80.
+- StructProperty size 0x78; residual +0x78/+0x80.
+- TextProperty size 0x70; residual +0x70/+0x78.
+
+These 924 values are therefore outside the corresponding allocated FProperty object, not unresolved in-object subclass members. Keep their raw values in the source evidence, but remove them from the in-object member-candidate set. No further pointer-type/identity scan of these 18 slots is warranted.
+
+### 4. Stage-2 direction after CP79
+
+- The callback-specific IDA branch CP77–CP79 is complete. Do not build another per-address callback probe.
+- Reconcile the 31-class allocation-size table with the existing CP37/CP38 canonical and nested FField populations and the CP68 common/subclass matrix. Preserve exact sizes and unknown field meanings separately.
+- Remaining Stage-2 issues are the generic common-header meanings (+0x34 and +0x40 are zero; ArrayDim/RepIndex hypotheses were falsified; +0x44 Offset_Internal remains a strongly supported candidate), the 22 Parm+ConstParm+ReferenceParm rows without OutParm, and member-name promotion boundaries for Bool/Byte/Struct/FieldPath payloads.
+- Next work should update the existing offline FField/FProperty layout/export model using these already archived results, not collect more individual function addresses. No additional IDA handoff is needed for the callback branch.
+- Keep FPropertyLayoutValidated=NO until the integrated schema and remaining common-header contracts are reconciled. Stage 2 stays OPEN; Stage 3/UFunction stays BLOCKED.
