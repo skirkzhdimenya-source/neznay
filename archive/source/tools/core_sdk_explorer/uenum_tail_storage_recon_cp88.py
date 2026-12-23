@@ -733,7 +733,7 @@ def run():
                 "SQLITE_OPENED=NO",
                 "CP88_STATUS=UENUM_TAIL_RECON_COMPLETE",
                 f"CP88_PAIR_ARRAY_VALID_ROWS={pair_summary['fully_valid']}",
-                f"CP88_STRING_ARRAY_DECODED_ROWS={sum(string_summary.values()) - string_summary.get('NOT_DECODED', 0)}",
+                f"CP88_STRING_ARRAY_DECODED_ROWS={string_summary.get('DECODED', 0)}",
             ])
             run_status = "PASS"
 
