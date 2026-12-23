@@ -269,6 +269,7 @@ def test_source_contract_and_positive_run():
         assert "ACTUAL_IMAGEBASE=0x100000000" in report
         assert "INPUT_IDENTITY_MATCH=YES" in report
         assert "ANCHOR_IDA_EA=0x10D21BB50" in report
+        assert "ANCHOR_SEGMENT_COVERS_DESCRIPTOR_0x20=YES" in report
         assert "ANCHOR_RAW_MATCH=YES" in report
         assert "ANCHOR_CODE_XREFS=1 ANCHOR_DATA_XREFS=1" in report
         assert "PROPERTY_CLASS_STRINGS_FOUND=" in report
@@ -284,7 +285,17 @@ def test_source_contract_and_positive_run():
 
 def test_anchor_missing_and_mismatch():
     module, state, modules = load_probe()
+
     module.REPORT = []
+    state["segment_missing"] = True
+    _, code_refs, ok = module.collect_descriptor_xrefs()
+    assert not ok
+    assert code_refs == []
+    assert "ANCHOR_SEGMENT_COVERS_DESCRIPTOR_0x20=NO" in "\n".join(module.REPORT)
+    assert "ANCHOR_XREF_ENUMERATION=SKIPPED_UNVERIFIED_ANCHOR" in "\n".join(module.REPORT)
+
+    module.REPORT = []
+    state["segment_missing"] = False
     state["anchor_missing"] = True
     _, _, ok = module.collect_descriptor_xrefs()
     assert not ok
@@ -303,6 +314,8 @@ def test_decode_and_decompiler_failure_states():
     complete = module.decode_function(F1)
     assert complete["status"] == "COMPLETE"
     assert complete["decoded_items"] == 3
+    assert complete["info"]["start"] == F1
+    assert complete["info"]["end"] == F1 + 12
 
     state["decode_fail_at"] = F1 + 4
     failed = module.decode_function(F1)
