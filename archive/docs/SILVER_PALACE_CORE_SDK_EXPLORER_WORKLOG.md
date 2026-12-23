@@ -9724,3 +9724,62 @@ The exact SQL fixture was run independently in an in-memory SQLite database and 
     curl -fsSL 'https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/aca094d58f893e9eef9649e9edc57340ab733fdf/archive/source/tools/core_sdk_explorer/fproperty_layout_integration_cp80.py' -o /tmp/sp_cp80_layout_integration.py && test "$(git hash-object /tmp/sp_cp80_layout_integration.py)" = 'c327a3320b54a2dbd5cde24c541573eda5a2cc47' && python3 -m py_compile /tmp/sp_cp80_layout_integration.py && python3 /tmp/sp_cp80_layout_integration.py
 
 Until this corrected CP80 run passes the actual-input, all relationship/payload/allocation/residual/model-integrity checks and final archive readback, keep FPropertyLayoutValidated=NO, Stage 2 OPEN, and Stage 3/UFunction BLOCKED. GETFIELDSIZE_IDENTIFIED=NO remains separate from the constructor allocation-size findings.
+
+
+## CP80 full integration completed; GitHub upload client timeout recovered without rerunning integration — 2026-12-23
+
+**User-side CP80 corrected integration reached the complete data-validation/model-generation stage.** The exact terminal output records:
+- SELF_TESTS=PASS, including the CP37/CP38 FField target SQL join regression.
+- CP37/CP38 identities and SHA-256 values match the pinned databases; both quick_check=ok.
+- INTEGRATION_STATUS=COMPLETE.
+- FPropertyLayoutValidated=YES.
+- A persistent model SQLite was created at ~/SilverPalace_SDK_FField_Layout_Model_CP80_20261223_124229_60625.sqlite, SHA-256 292fdf60b64be0f7998992ac9139986e00a29309974af5e9cdaad327d93cd97e.
+- JSONL gzip was generated at /tmp/SilverPalace_SDK_FField_Layout_Model_CP80_20261223_124229_60625.jsonl.gz, local SHA-256 dc5e3c090f36a747aaefd5e7f0faa8ff1bad84fe5b92d878eddc786bb538191f.
+- The first GitHub Contents API PUT for that large gzip exceeded the CP80 script's 60-second subprocess timeout. The exception handler then removed the local temporary gzip, printed CP80_STATUS=FAILED, and reset the final output marker to FPropertyLayoutValidated=NO. This exception happened after database integration and model generation, not during the data validation.
+
+### Remote model upload independently recovered and byte-verified
+
+The expected model archive path exists on GitHub:
+archive/data/SilverPalace_SDK_FField_Layout_Model_CP80_20261223_124229_60625.jsonl.gz.
+
+Fetched the entire remote file through GitHub and independently computed its SHA-256:
+- Remote bytes: 20,242,680.
+- Remote SHA-256: dc5e3c090f36a747aaefd5e7f0faa8ff1bad84fe5b92d878eddc786bb538191f.
+- This exactly matches the local gzip SHA-256 printed before the timeout.
+- Remote Git blob: f509391e9d2b8bb2bbbded4c4013a3e420ca23dd.
+- Therefore the timed-out client request did complete on GitHub and the model gzip is intact. No second upload of the large model file is needed.
+- The already archived failure transcript remains preserved at archive/reports/probes/SilverPalace_FField_Layout_Integration_CP80_FAILURE_20261223_124229_60625.txt, blob 180c1ef5929eb72e821bcbec6239d95eba58d6ab, 1,849 bytes.
+- The original CP80 report was written before attempting the model upload; the recovery runner checks the still-local report and the still-present model SQLite, rather than recreating the integration.
+
+### CP82 finalization-only recovery runner
+
+A separate recovery runner has been committed. It does NOT reopen CP37/CP38, rerun CP80 integration, rebuild the model database, or upload the 20 MB gzip again. It:
+1. Verifies the saved model SQLite hash, query-only integrity_check, exact table set, and exact row counts.
+2. Downloads the already-present remote gzip to a temporary path and checks byte size, SHA-256, Git blob, gzip decompression, JSON parsing, and every record-type population against the model SQLite.
+3. Requires the original CP80 report and failure transcript to exist locally and match the original recorded state.
+4. Archives the completed CP80 report, a recovery terminal log that preserves the original timeout transcript, and a finalization receipt. Small artifacts use a 240-second upload timeout and immediate byte-for-byte GitHub readback.
+5. Preserves root entries, the known CP77 duplicate, and the current j.txt blob.
+
+The JSONL export contains these exact populations from the CP80 source writer:
+- manifest: 1
+- class allocation rows: 31
+- unified FField rows: 143,058
+- property references: 234,149
+- nested relations: 10,784
+- semantic ledger rows: 23
+- residual extent rows: 18
+- total: 388,064 records.
+
+Immutable CP82 source:
+- Path: archive/source/tools/core_sdk_explorer/cp80_finalization_recovery_cp82.py.
+- Commit: ca4f47d52b990b7c8624fa5fcbb1b5af2995b8cf.
+- Git blob: 187bc9e34c87250610903948e8f88e38456d7173.
+- Source bytes: 18,527.
+- GitHub readback on current main matches the blob.
+- No local Mac execution/compile is claimed for CP82 at preparation time.
+
+### One recovery-only command
+
+    curl -fsSL 'https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/ca4f47d52b990b7c8624fa5fcbb1b5af2995b8cf/archive/source/tools/core_sdk_explorer/cp80_finalization_recovery_cp82.py' -o /tmp/sp_cp82_finalize.py && test "$(git hash-object /tmp/sp_cp82_finalize.py)" = '187bc9e34c87250610903948e8f88e38456d7173' && python3 -m py_compile /tmp/sp_cp82_finalize.py && python3 /tmp/sp_cp82_finalize.py
+
+**Gate status until CP82 finalization succeeds:** CP80's actual integration and model generation are complete, and the 20 MB model artifact has already been independently SHA-256 verified on GitHub. However, the CP80 report, recovery terminal log and finalization receipt have not yet been archived/readback-verified. Keep the formal FPropertyLayoutValidated stage gate OPEN pending this finalization-only run; do not rerun CP80. GETFIELDSIZE_IDENTIFIED=NO remains distinct from constructor allocation-size evidence.
