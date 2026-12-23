@@ -282,10 +282,24 @@ def inspect_cp38_pointer_slots(db: sqlite3.Connection) -> None:
     uobject_field_types: dict[str, collections.Counter[str]] = collections.defaultdict(collections.Counter)
     samples: dict[str, dict[str, object]] = {}
     total = 0
+    per_row_slot_sets: collections.Counter[tuple[str, ...]] = collections.Counter()
+    incomplete_rows: list[dict[str, object]] = []
     for row in db.execute("SELECT address,field_name,field_class,source_metadata_json FROM sdk_nested_ffield ORDER BY address"):
         meta = json_no_dupes(row["source_metadata_json"], f"CP38 {row['address']}")
         slots = meta.get("pointer_slots_raw")
         require(isinstance(slots, list), f"CP38 {row['address']}: pointer_slots_raw is not a list")
+        row_offsets = [item.get("offset") for item in slots if isinstance(item, dict)]
+        row_offset_set = tuple(sorted(x for x in row_offsets if isinstance(x, str)))
+        per_row_slot_sets[row_offset_set] += 1
+        if len(row_offsets) != 9 or set(row_offsets) != {f"+0x{x:X}" for x in range(0x48, 0x90, 8)}:
+            if len(incomplete_rows) < 20:
+                incomplete_rows.append({
+                    "field_address": row["address"],
+                    "field_name": row["field_name"],
+                    "field_class": row["field_class"],
+                    "slot_count": len(row_offsets),
+                    "offsets": row_offsets,
+                })
         for item in slots:
             total += 1
             require(isinstance(item, dict), f"CP38 {row['address']}: pointer slot item is not an object")
@@ -318,10 +332,15 @@ def inspect_cp38_pointer_slots(db: sqlite3.Connection) -> None:
     emit(f"CP38_POINTER_SLOT_UBOJECT_PRESENCE={json.dumps(dict(uobject_presence), ensure_ascii=False, sort_keys=True)}")
     emit(f"CP38_UBOJECT_FIELD_TYPES={json.dumps({k:dict(v) for k,v in sorted(uobject_field_types.items())}, ensure_ascii=False, sort_keys=True)}")
     emit(f"CP38_POINTER_SLOT_SHAPE_COUNTS={json.dumps(dict(shape_counts), ensure_ascii=False, sort_keys=True)}")
+    emit(f"CP38_POINTER_SLOT_SETS_PER_FIELD={json.dumps({','.join(map(str,k)):v for k,v in sorted(per_row_slot_sets.items())}, ensure_ascii=False, sort_keys=True)}")
+    emit(f"CP38_FIELDS_WITH_INCOMPLETE_POINTER_SLOT_SET={json.dumps(incomplete_rows, ensure_ascii=False, sort_keys=True)}")
     for shape, sample in sorted(samples.items()):
         emit(f"CP38_POINTER_SLOT_REAL_SAMPLE_{shape}={json.dumps(sample, ensure_ascii=False, sort_keys=True, separators=(',', ':'))}")
     required = {f"+0x{x:X}" for x in range(0x48, 0x90, 8)}
     require(set(slot_counts) == required, f"CP38 pointer offsets differ from CP80 consumer requirement: {sorted(slot_counts)}")
+    require(not incomplete_rows and len(per_row_slot_sets) == 1 and next(iter(per_row_slot_sets)) == tuple(sorted(required))
+            and sum(per_row_slot_sets.values()) == 10784,
+            "CP38: not every real sdk_nested_ffield record has exactly the nine CP80 pointer slots")
 
 def inspect_relations(db: sqlite3.Connection) -> None:
     for name, query in {
