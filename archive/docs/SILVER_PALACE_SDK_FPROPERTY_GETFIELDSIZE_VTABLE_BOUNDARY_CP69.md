@@ -262,3 +262,29 @@ The +0x160 family returning 1/2/4/8 remains a property payload/value-width query
 **Next:** stop the +0xD8/+0xE8 branch. Offline-reanalyse the already saved CP69 660-target common-span body report and 40-vtable tail report, grouping immediate-return candidates by vtable offset and class. Keep +0x160 excluded as payload-width evidence. Determine whether another observed slot has per-class constants consistent with concrete object size; otherwise trace the real FFieldClass construction / allocator / GetFieldSize call path in the existing static IDA database.
 
 Stage 2 stays OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction remains BLOCKED.
+
+
+## CP69 actual tail target-body result — real IDA integration complete (2026-12-23)
+
+The user ran the immutable CP69 tail target-body consumer in the existing IDA database. The complete raw output is archived at `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Tail_TargetBodies_CP69_20261223_043220.txt` (Git blob `e9c0dfc11efe30167ff39cd3a4e6bfb05fec440f`); the compact interpretation is at `archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Tail_TargetBodies_CP69_20261223_Findings_Summary.txt`.
+
+Integrity and coverage:
+- Actual image base `0x100000000`; exact matrix revalidated: 40 vtable windows, 431 qword rows, 310 function-pointer rows, 206 unique targets.
+- Nine bodies already covered by the common-span report were skipped; all 197 new function targets were inspected.
+- All 197 bodies decoded completely; zero decode failures or FuncItems errors.
+- Hex-Rays succeeded 197/197; no truncation, missing pseudocode, errors or unavailable results.
+- `IDB_MODIFIED=NO`; no rename, comment, patch, type or structure changes. No process attach, live-memory/core/SQLite access, game write or debugger use.
+
+**Three virtual methods are now identified with high confidence from target behavior and the official Unreal Engine 5.5 FNumericProperty API:**
+- `+0x1A0` — `FNumericProperty::IsFloatingPoint()`: FloatProperty and DoubleProperty return 1; integral property classes return 0.
+- `+0x1A8` — `FNumericProperty::IsInteger()`: the inverse class pattern.
+- `+0x1B0` — `FNumericProperty::GetIntPropertyEnum()`: ordinary numeric classes share a null-return function; ByteProperty returns the qword at `this + 0x70`, consistent with the ByteProperty enum member.
+- API cross-check: https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/CoreUObject/UObject/FNumericProperty?application_version=5.5
+
+These are semantic API-equivalence identifications only. The IDB was not renamed or otherwise modified.
+
+**GetFieldSize was not found in this tail window.** The report contains 26 pure immediate-return candidates and four conditional immediate-write-with-return candidates; the three identified numeric slots are predicates/enum access, not FProperty object size. Keep the known `+0x160` payload/value-width family separate from object allocation size. The inspected tail ends at `+0x1F8`; this result does not identify a method outside the recorded window.
+
+Next bounded action: stop the `+0x1A0..+0x1F8` tail scan and trace the actual `FField::GetFieldSize` / concrete field-size path through `FFieldClass` construction/registration and allocation behavior in the existing static IDA database. Do not rename IDA items or start Stage 3.
+
+`GETFIELDSIZE_IDENTIFIED=NO`; `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
