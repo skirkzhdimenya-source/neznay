@@ -114,3 +114,23 @@ The next consumer must:
 Before handoff, the exact source must pass syntax tests plus a mock IDA API harness for string xrefs, data/code xrefs, function boundaries, missing segments, decode errors, truncation and decompiler unavailable/error cases. The actual user run is the integration gate; no mock result may be labelled real IDA integration.
 
 No claim of GETFIELDSIZE_IDENTIFIED=YES, no claim of FPropertyLayoutValidated=YES, and no move to Stage 3/UFunction is allowed unless independent target-binary evidence closes the Stage 2 layout gate.
+
+
+## 6. Runtime/core VA versus static IDA EA — address normalization correction (2026-12-23)
+
+The CP51 `ffieldclass_pointer=0x10D6EBB50` is an address read from the existing core address space, not an already-normalized static IDA EA. CP51 records `ComputedSlide=0x4D0000`; other project work independently confirms that runtime/core VAs are IDA EAs plus this slide (for example, the object-array address is translated between the CP core and static IDA database by exactly `0x4D0000`).
+
+Therefore the probe must use:
+- observed runtime/core VA: `0x10D6EBB50`;
+- confirmed core/IDA slide: `0x4D0000`;
+- static IDA EA candidate: `0x10D21BB50` (`0x10D6EBB50 - 0x4D0000`).
+
+The probe now reports both addresses and the normalization expression, then independently verifies that the static EA is mapped and its first 0x20 bytes match the CP51 saved descriptor bytes. If that readback fails, all descriptor-xref following is skipped and the anchor remains unverified. The CP51 runtime address must never be passed directly to IDA xref/segment APIs.
+
+Source update:
+- `archive/source/tools/core_sdk_explorer/ffieldclass_registration_construction_trace_cp71.py`
+- Commit: `3063330ecb6372dc83f9948db80685a33d7dd7b9`
+- Blob: `deed8f30c58a83c20314c3d5f31a0d7da50ddc66`
+- Exact source readback verified. This is a source correction, not a real IDA run.
+
+The probe remains subject to syntax, unit and mock-IDA preflight before handoff. No GetFieldSize or layout gate has changed.
