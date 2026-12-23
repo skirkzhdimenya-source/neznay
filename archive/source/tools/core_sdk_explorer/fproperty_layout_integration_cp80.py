@@ -346,6 +346,7 @@ def create_model_database(db37,db38,id37,id38):
     cp38_classes=collections.Counter()
     descriptors=collections.defaultdict(set)
     residual_stats=collections.defaultdict(lambda:[0,set()])
+    nested_residual_stats=collections.defaultdict(lambda:[0,set()])
     canonical_addresses=set()
     nested_addresses=set()
     common_values={"element":0,"unknown34_zero":0,"flags38":0,"unknown40_zero":0,"offset44":0}
@@ -370,9 +371,10 @@ def create_model_database(db37,db38,id37,id38):
             name_number=parse_uint(meta.get("name_number_raw"),f"{label} FName number")
             header,vtable,descriptor,field_flags=validate_header(meta,label,name_id,name_number,row["next_field_ref"])
             scalars=scalar_record(meta,"canonical",label)
-            expected_db=(row["element_size_candidate"],row["value_34_raw"],row["flags_38_raw_candidate"],row["value_40_raw"],row["offset_internal_candidate"])
-            expected_meta=(scalars[0],scalars[1],f"0x{scalars[2]:X}",scalars[3],scalars[4])
-            require(expected_db==expected_meta,f"{label}: scalar JSON/SQLite mismatch: {expected_db!r} != {expected_meta!r}")
+            require(row["element_size_candidate"]==scalars[0] and row["value_34_raw"]==scalars[1]
+                    and parse_uint(row["flags_38_raw_candidate"],f"{label} SQLite +0x38 flags")==scalars[2]
+                    and row["value_40_raw"]==scalars[3] and row["offset_internal_candidate"]==scalars[4],
+                    f"{label}: scalar JSON/SQLite mismatch")
             extension=meta.get("raw_extension_0x30_to_0x8F_hex")
             require(isinstance(extension,str) and len(extension)==192,f"{label}: raw extension is not the producer's 0x60-byte window")
             try:
@@ -442,12 +444,27 @@ def create_model_database(db37,db38,id37,id38):
                 require(slot not in pointer_map,f"{label}: duplicate pointer slot {slot}")
                 pointer_map[slot]=item
             require(set(pointer_map)=={f"+0x{x:X}" for x in range(0x48,0x90,8)},f"{label}: pointer slot set differs from CP38 producer contract")
+            raw_extension_hex=meta.get("raw_extension_0x30_to_0x8F_hex")
+            require(isinstance(raw_extension_hex,str) and len(raw_extension_hex)==192,
+                    f"{label}: raw extension is not the producer's 0x60-byte window")
+            try:
+                raw_extension=bytes.fromhex(raw_extension_hex)
+            except ValueError as exc:
+                raise RuntimeError(f"{label}: malformed raw extension hex: {exc}") from exc
+            require(meta.get("extension_window_bytes")==0x60,
+                    f"{label}: extension window byte count mismatch")
+            for slot,item in pointer_map.items():
+                slot_offset=int(slot[3:],16)
+                raw_pointer=int.from_bytes(raw_extension[slot_offset-0x30:slot_offset-0x30+8],"little")
+                saved_pointer=parse_pointer(item.get("address"),f"{label} {slot}")
+                require(raw_pointer==saved_pointer,
+                        f"{label}: pointer_slots_raw {slot} disagrees with raw extension bytes")
             for (res_class,slot),(expected_rows,expected_unique) in RESIDUAL.items():
                 if field_class==res_class:
                     item=pointer_map[slot]
                     pointer=parse_pointer(item.get("address"),f"{label} {slot}")
                     if pointer:
-                        stat=residual_stats[(field_class,slot)]
+                        stat=nested_residual_stats[(field_class,slot)]
                         stat[0]+=1
                         stat[1].add(pointer)
             cp38_classes[field_class]+=1
@@ -488,6 +505,12 @@ def create_model_database(db37,db38,id37,id38):
         residual_total=sum(v[0] for v in residual_stats.values())
         residual_unique=sum(len(v[1]) for v in residual_stats.values())
         require(residual_total==924 and residual_unique==924,f"CP70 aggregate residual mismatch: {residual_total}/{residual_unique}")
+        nested_nonzero_residuals={
+            f"{field_class}|{slot}":stats[0]
+            for (field_class,slot),stats in nested_residual_stats.items() if stats[0]
+        }
+        require(not nested_nonzero_residuals,
+                f"CP70 nested residual slots were expected NULL: {nested_nonzero_residuals!r}")
         type_orphans=db37.execute("""
           SELECT COUNT(*) FROM sdk_field f LEFT JOIN sdk_type t ON t.address=f.owner_type_ref
           WHERE t.address IS NULL
@@ -513,6 +536,72 @@ def create_model_database(db37,db38,id37,id38):
              OR n.field_name!=r.nested_field_name OR n.field_class!=r.nested_field_class
         """).fetchone()[0]
         require(relation_mismatches==0,f"Nested relation identity mismatches: {relation_mismatches}")
+        ref_source_orphans=db37.execute("""
+          SELECT COUNT(*) FROM sdk_property_ref r
+          LEFT JOIN sdk_field f ON f.address=r.source_field_ref
+          WHERE f.address IS NULL
+        """).fetchone()[0]
+        ref_owner_mismatches=db37.execute("""
+          SELECT COUNT(*) FROM sdk_property_ref r
+          JOIN sdk_field f ON f.address=r.source_field_ref
+          WHERE r.source_field_class!=f.field_class OR r.source_owner_type_ref!=f.owner_type_ref
+        """).fetchone()[0]
+        require(ref_source_orphans==0,f"Property-reference source orphans: {ref_source_orphans}")
+        require(ref_owner_mismatches==0,f"Property-reference source class/Owner mismatches: {ref_owner_mismatches}")
+        relation_kind_counts={r["relation_kind"]:r["n"] for r in db37.execute(
+          "SELECT relation_kind,COUNT(*) AS n FROM sdk_property_ref GROUP BY relation_kind"
+        )}
+        require(relation_kind_counts=={
+          "NESTED_FFIELD_CHILD":10784,
+          "PROPERTY_LINK_CANDIDATE":163847,
+          "REGISTRY_TYPE_REFERENCE":59518
+        },f"CP37 relation-kind populations mismatch: {relation_kind_counts!r}")
+        nested_ref_missing=db37.execute("""
+          SELECT COUNT(*) FROM sdk_property_ref p
+          LEFT JOIN sdk_nested_ffield_relation n
+            ON n.parent_field_ref=p.source_field_ref
+           AND n.slot_offset=p.slot_offset
+           AND n.nested_field_ref=p.target_address
+          WHERE p.relation_kind='NESTED_FFIELD_CHILD' AND n.parent_field_ref IS NULL
+        """).fetchone()[0]
+        nested_relation_missing=db38.execute("""
+          SELECT COUNT(*) FROM sdk_nested_ffield_relation n
+          LEFT JOIN sdk_property_ref p
+            ON p.source_field_ref=n.parent_field_ref
+           AND p.slot_offset=n.slot_offset
+           AND p.target_address=n.nested_field_ref
+           AND p.relation_kind='NESTED_FFIELD_CHILD'
+          WHERE p.id IS NULL
+        """).fetchone()[0]
+        require(nested_ref_missing==0 and nested_relation_missing==0,
+                f"CP37/CP38 nested relation sets differ: missing_in_CP38={nested_ref_missing}, missing_in_CP37={nested_relation_missing}")
+        ref_slot_out_of_bounds=0
+        for row in db37.execute("SELECT source_field_class,slot_offset FROM sdk_property_ref"):
+            require(row["source_field_class"] in ALLOCATION_SIZE,
+                    f"Reference has unknown source class {row['source_field_class']!r}")
+            require(isinstance(row["slot_offset"],str) and row["slot_offset"].startswith("+0x"),
+                    f"Malformed property-reference slot {row['slot_offset']!r}")
+            slot=int(row["slot_offset"][3:],16)
+            if slot+8>ALLOCATION_SIZE[row["source_field_class"]]:
+                ref_slot_out_of_bounds+=1
+        require(ref_slot_out_of_bounds==0,
+                f"Property-reference qwords outside object allocations: {ref_slot_out_of_bounds}")
+        nested_slot_out_of_bounds=0
+        for row in db38.execute("SELECT parent_field_class,slot_offset FROM sdk_nested_ffield_relation"):
+            require(row["parent_field_class"] in ALLOCATION_SIZE,
+                    f"Nested relation has unknown parent class {row['parent_field_class']!r}")
+            slot=int(row["slot_offset"][3:],16)
+            if slot+8>ALLOCATION_SIZE[row["parent_field_class"]]:
+                nested_slot_out_of_bounds+=1
+        require(nested_slot_out_of_bounds==0,
+                f"Nested relation qwords outside parent object allocations: {nested_slot_out_of_bounds}")
+        ffield_target_orphans=0
+        all_ffield_addresses=canonical_addresses|nested_addresses
+        for row in db37.execute("SELECT target_address FROM sdk_property_ref WHERE target_kind='FFIELD'"):
+            if int(row["target_address"],16) not in all_ffield_addresses:
+                ffield_target_orphans+=1
+        require(ffield_target_orphans==0,
+                f"Property-reference FField target orphans: {ffield_target_orphans}")
         for field_class,size in sorted(ALLOCATION_SIZE.items()):
             c=cp37_classes[field_class]
             n=cp38_classes[field_class]
@@ -566,6 +655,14 @@ def create_model_database(db37,db38,id37,id38):
         "next_orphans":next_orphans,
         "nested_parent_orphans":nested_parent_orphans,
         "relation_mismatches":relation_mismatches,
+        "ref_source_orphans":ref_source_orphans,
+        "ref_owner_mismatches":ref_owner_mismatches,
+        "ffield_target_orphans":ffield_target_orphans,
+        "ref_slot_out_of_bounds":ref_slot_out_of_bounds,
+        "nested_slot_out_of_bounds":nested_slot_out_of_bounds,
+        "nested_ref_missing":nested_ref_missing,
+        "nested_relation_missing":nested_relation_missing,
+        "nested_nonzero_residuals":nested_nonzero_residuals,
         "model_integrity":integrity,
     }
 
@@ -691,6 +788,13 @@ def make_report(ids,counts,stats,model_info):
       f"CANONICAL_NEXT_ORPHANS={stats['next_orphans']}",
       f"NESTED_PARENT_ORPHANS={stats['nested_parent_orphans']}",
       f"NESTED_RELATION_IDENTITY_MISMATCHES={stats['relation_mismatches']}",
+      f"PROPERTY_REFERENCE_SOURCE_ORPHANS={stats['ref_source_orphans']}",
+      f"PROPERTY_REFERENCE_OWNER_MISMATCHES={stats['ref_owner_mismatches']}",
+      f"PROPERTY_REFERENCE_FFIELD_TARGET_ORPHANS={stats['ffield_target_orphans']}",
+      f"PROPERTY_REFERENCE_SLOT_OUT_OF_BOUNDS={stats['ref_slot_out_of_bounds']}",
+      f"NESTED_SLOT_OUT_OF_BOUNDS={stats['nested_slot_out_of_bounds']}",
+      f"CP37_CP38_NESTED_REFERENCE_SET_DIFF={stats['nested_ref_missing']}/{stats['nested_relation_missing']}",
+      f"CP70_NESTED_RESIDUAL_NONZERO={stats['nested_nonzero_residuals']!r}",
       f"COMMON_SCALAR_COUNTS={stats['common']!r}",
       f"CP70_RESIDUAL_NONZERO_ROWS={stats['residual_rows']}",
       f"CP70_RESIDUAL_UNIQUE_VALUES={stats['residual_unique']}",
