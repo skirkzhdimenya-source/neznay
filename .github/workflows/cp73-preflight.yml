@@ -1,0 +1,59 @@
+name: CP73 Descriptor Tail Preflight
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/cp73-preflight.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cp73-preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify pinned files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git hash-object archive/docs/CP73_FFIELDCLASS_DESCRIPTOR_TAIL_RECON_CONTRACT.md)" = "ba04a90b83f0b78ac47cf08e86dfc482ca06e1c1"
+          test "$(git hash-object archive/source/tools/core_sdk_explorer/ffieldclass_descriptor_tail_recon_cp73.py)" = "8713220ed332255f339ece0d3f75af91e9c25668"
+          test "$(git hash-object archive/source/tools/core_sdk_explorer/test_ffieldclass_descriptor_tail_recon_cp73.py)" = "f8186d472bf6e0293c46d3c90bb856930286428a"
+          test "$(git hash-object archive/source/tools/core_sdk_explorer/ffieldclass_descriptor_tail_recon_cp73_runner.py)" = "4c00980725a15d861080b5a9da26922974a80d01"
+          echo "CP73_EXACT_BLOBS=PASS"
+
+      - name: Compile consumer, tests, runner and pinned dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile \
+            archive/source/tools/core_sdk_explorer/ffieldclass_descriptor_tail_recon_cp73.py \
+            archive/source/tools/core_sdk_explorer/test_ffieldclass_descriptor_tail_recon_cp73.py \
+            archive/source/tools/core_sdk_explorer/ffieldclass_descriptor_tail_recon_cp73_runner.py \
+            archive/source/tools/core_sdk_explorer/core_address_space_probe.py \
+            archive/source/tools/core_sdk_explorer/guobjectarray_discovery_probe.py \
+            archive/source/tools/core_sdk_explorer/uobject_reflection_relationship_validation_probe.py \
+            archive/source/tools/core_sdk_explorer/ustruct_childproperties_validation_probe.py \
+            archive/source/tools/core_sdk_explorer/ffield_full_chain_validation_probe.py
+          echo "CP73_PY_COMPILE=PASS"
+
+      - name: Run CP73 consumer self-test
+        run: python archive/source/tools/core_sdk_explorer/ffieldclass_descriptor_tail_recon_cp73.py --self-test
+
+      - name: Run consumer and registry-staging mock tests
+        env:
+          CP73_RUNNER_LOCAL_PATH: \${{ github.workspace }}/archive/source/tools/core_sdk_explorer/ffieldclass_descriptor_tail_recon_cp73_runner.py
+        run: python archive/source/tools/core_sdk_explorer/test_ffieldclass_descriptor_tail_recon_cp73.py
