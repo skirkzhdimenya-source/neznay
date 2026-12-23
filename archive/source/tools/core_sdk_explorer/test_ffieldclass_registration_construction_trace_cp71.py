@@ -281,6 +281,8 @@ def test_source_contract_and_positive_run():
         assert "ANCHOR_FUNCTION_POINTER_TARGET ea=0x101010200" in report
         assert "ANCHOR_CODE_XREFS=1 ANCHOR_DATA_XREFS=1" in report
         assert "name=INDIRECT_OR_UNRESOLVED" in report
+        assert "DIRECT_CALLEE_INVENTORY count=1" in report
+        assert "CALLEE ea=0x101010200" in report
         assert "PROPERTY_CLASS_STRINGS_FOUND=" in report
         assert "GETFIELDSIZE_IDENTIFIED=NO" in report
         assert "FPropertyLayoutValidated=NO" in report
