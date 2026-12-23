@@ -132,7 +132,7 @@ def decode_name_value_pairs(raw, count, resolver):
     printable = all_ok and all(
         isinstance(item["name"], str)
         and bool(item["name"])
-        and all(ch.isprintable() or ch in "\\t\\r\\n" for ch in item["name"])
+        and all(ch.isprintable() or ch in "\t\r\n" for ch in item["name"])
         for item in entries
     )
     return {
@@ -150,9 +150,9 @@ def decode_string_array(space, pointer, count):
     if raw16 is not None:
         try:
             text16 = raw16.decode("utf-16le", errors="strict")
-            if text16.endswith("\\x00") and "\\x00" not in text16[:-1]:
+            if text16.endswith("\x00") and "\x00" not in text16[:-1]:
                 value = text16[:-1]
-                if all(ch.isprintable() or ch in "\\t\\r\\n" for ch in value):
+                if all(ch.isprintable() or ch in "\t\r\n" for ch in value):
                     candidates.append(("UTF16LE_NUL_TERMINATED", value, raw16.hex()))
         except UnicodeDecodeError:
             pass
@@ -160,9 +160,9 @@ def decode_string_array(space, pointer, count):
     if raw8 is not None:
         try:
             text8 = raw8.decode("utf-8", errors="strict")
-            if text8.endswith("\\x00") and "\\x00" not in text8[:-1]:
+            if text8.endswith("\x00") and "\x00" not in text8[:-1]:
                 value = text8[:-1]
-                if all(ch.isprintable() or ch in "\\t\\r\\n" for ch in value):
+                if all(ch.isprintable() or ch in "\t\r\n" for ch in value):
                     candidates.append(("UTF8_NUL_TERMINATED", value, raw8.hex()))
         except UnicodeDecodeError:
             pass
@@ -193,7 +193,7 @@ def load_registry():
     import gzip
     with gzip.open(DATASET, "rt", encoding="utf-8", newline="") as handle:
         for expected_index, line in enumerate(handle):
-            require(line.endswith("\\n"), f"REGISTRY_MISSING_NEWLINE_ROW={expected_index}")
+            require(line.endswith("\n"), f"REGISTRY_MISSING_NEWLINE_ROW={expected_index}")
             row = json.loads(line)
             require(row.get("record_type") == "uobject_registry_entry",
                     f"REGISTRY_RECORD_TYPE_MISMATCH_ROW={expected_index}")
@@ -604,7 +604,7 @@ def archive_report(path):
     require(remote_blob == local_blob,
             f"GITHUB_GIT_BLOB_MISMATCH local={local_blob} remote={remote_blob}")
     readback = gh_json(f"repos/{REPO}/contents/{remote_path}?ref={BRANCH}")
-    remote_bytes = base64.b64decode(readback["content"].replace("\\n", ""))
+    remote_bytes = base64.b64decode(readback["content"].replace("\n", ""))
     require(readback["sha"] == local_blob and remote_bytes == data,
             "GITHUB_BYTE_READBACK_MISMATCH")
     return remote_path, local_blob, remote_blob, uploaded["commit"]["sha"]
