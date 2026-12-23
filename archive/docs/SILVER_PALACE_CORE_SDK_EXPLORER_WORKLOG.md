@@ -10588,3 +10588,39 @@ The CP88 report and complete terminal log are now present both in the user's loc
 - UTF-8 bytes: 28117.
 - The source has not yet been compiled or run on the user's Mac. Its `--self-test` and the real-input CP37 audit remain pending.
 - First user execution must download this exact commit, verify the Git blob, store the source in the canonical local archive, run `py_compile`, then `--self-test`, then the actual read-only audit. Archive the resulting report, full terminal log and finalization receipt locally and in GitHub with byte-identical readback. Do not mark CP89 complete before the actual output is reviewed.
+
+
+## CP89 — first actual-input attempt failed during report assembly (2026-12-23)
+
+**Status: FAILED; no CP89 report was emitted. Do not treat +0x58 as validated.**
+
+### Exact user-provided execution result
+
+- CP89 source was fetched from the pinned immutable commit and verified: blob `1a243a477c4c4b6cd4d237a203fbfdd1bd8932a2`, 28,117 bytes.
+- `py_compile`: PASS.
+- Built-in self-test: PASS, 5 cases.
+- Actual-input execution reached `CP89_CORE_SCAN=START`, then exited with `NameError: name 'missing_parent' is not defined`.
+- The CP89 runner then attempted to archive its full terminal log and printed `REMOTE_ARCHIVE_COLLISION` for the suffixed path `SilverPalace_Class_Struct_Size_Semantics_Recon_CP89_20261223_220149_37317_terminal_b1563ff066d527f3720cef2caca6fc9c0d0d7058.txt`. The user has not yet supplied the full log bytes or a successful byte-readback receipt for that log.
+
+### Source-level root cause
+
+The exact immutable CP89 source defines `missing_parent` locally inside `analyze_hierarchy()`, but omitted it from that function's returned tuple and from the caller's unpacking assignment. The report formatter then references `missing_parent` after the function scope has ended. The error is reproducible directly from the source at the report-assembly lines; it is an implementation bug, not evidence of corrupted CP37 input.
+
+No CP89 report was written because the exception occurs before the report file is opened. No semantic conclusion about `+0x58` is accepted from this failed run.
+
+### Corrected source CP89R1 — published, execution pending
+
+- Path: `archive/source/tools/core_sdk_explorer/class_struct_size_semantics_recon_cp89r1.py`.
+- Source blob: `7cf3bd959b5d3d9055700b3858c16dfe8feebb74`.
+- Publication commit: `da060fe3025437d0b7864106f5ec2428257682ab`.
+- Fix: `analyze_hierarchy()` now returns `missing_parent`, and `run()` explicitly unpacks it.
+- A new hierarchy self-test exercises a cross-category SuperStruct mismatch and verifies the returned mismatch tuple, so this scope/return contract is covered before the actual CP37 scan.
+- Exact source fetch and blob were verified from GitHub main in the preparation turn. **CP89R1 has not yet been compiled or run on the user's Mac.**
+
+### Archive and repository status
+
+- CP89R1 source is present on main and its Git blob was verified.
+- A read-only recursive tree inspection at main commit `da060fe3025437d0b7864106f5ec2428257682ab` reported 771 entries and `truncated=false`; it contained no CP89 terminal-log, CP89 report or CP89 finalization-receipt path. Therefore the terminal-log archive collision printed by the user's earlier CLI run remains unresolved and must be reconciled against the exact local log before CP89 is considered archived.
+- Required next action: preserve the exact local failed CP89 terminal log under a collision-free unique remote path, verify its Git blob and byte-identical readback, create and archive a CP89 failure receipt, then run CP89R1. Do not overwrite or delete the pre-existing collision target.
+- CP37, core and IDA remain read-only/unmodified; no new core capture or game-memory write is authorized.
+
