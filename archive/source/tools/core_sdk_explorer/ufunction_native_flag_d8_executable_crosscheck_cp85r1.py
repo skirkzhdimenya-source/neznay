@@ -13,6 +13,8 @@ from pathlib import Path
 EXPECTED_INPUT_BYTES = 3_129_643
 EXPECTED_INPUT_SHA256 = "bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987"
 EXPECTED_INPUT_GIT_BLOB = "f0c7e3624f91a6c9765b9d6f9ce0908acbe33ce5"
+EXPECTED_MANIFEST_TYPE = "sdk_ufunction_header_survey_manifest"
+EXPECTED_SCHEMA_VERSION = "silver-palace-core-sdk-ufunction-header-survey/1"
 EXPECTED_HEADER_ROWS = 23_141
 EXPECTED_CANONICAL_ROWS = 23_088
 EXPECTED_ALIAS_ROWS = 53
@@ -210,6 +212,7 @@ def analyze(input_path, output_path=None):
         raise ValueError(f"CP39 Git blob mismatch: {blob}")
 
     manifest_count = 0
+    manifest = None
     header_rows = []
     child_rows = 0
     record_counts = collections.Counter()
@@ -222,8 +225,9 @@ def analyze(input_path, output_path=None):
                 raise ValueError(f"JSONL record is not an object at line {line_number}")
             kind = row.get("record_type")
             record_counts[kind] += 1
-            if kind == "manifest" or kind == "sdk_manifest":
+            if kind == EXPECTED_MANIFEST_TYPE:
                 manifest_count += 1
+                manifest = row
             elif kind == "sdk_ufunction_header_candidate":
                 header_rows.append(classify_row(row))
             elif kind == "sdk_ufunction_child_field_candidate":
@@ -232,7 +236,19 @@ def analyze(input_path, output_path=None):
                 raise ValueError(f"unexpected CP39 record_type at line {line_number}: {kind!r}")
 
     if manifest_count != 1:
-        raise ValueError(f"expected one manifest, got {manifest_count}")
+        raise ValueError(f"expected one {EXPECTED_MANIFEST_TYPE} record, got {manifest_count}")
+    if manifest.get("schema_version") != EXPECTED_SCHEMA_VERSION:
+        raise ValueError(f"CP39 schema_version mismatch: {manifest.get('schema_version')!r}")
+    if manifest.get("header_window_bytes") != HEADER_BYTES:
+        raise ValueError(f"CP39 manifest header_window_bytes mismatch: {manifest.get('header_window_bytes')!r}")
+    manifest_counts = manifest.get("record_counts")
+    expected_manifest_counts = {
+        "sdk_ufunction_header_candidate": EXPECTED_HEADER_ROWS,
+        "sdk_ufunction_child_field_candidate": EXPECTED_CHILD_ROWS,
+        "total": 1 + EXPECTED_HEADER_ROWS + EXPECTED_CHILD_ROWS,
+    }
+    if manifest_counts != expected_manifest_counts:
+        raise ValueError(f"CP39 manifest record_counts mismatch: {manifest_counts!r}")
     if len(header_rows) != EXPECTED_HEADER_ROWS:
         raise ValueError(f"UFunction header-row count mismatch: {len(header_rows)}")
     if child_rows != EXPECTED_CHILD_ROWS:
@@ -243,8 +259,8 @@ def analyze(input_path, output_path=None):
         raise ValueError(
             f"canonical/alias count mismatch: canonical={canonical_rows}, aliases={alias_rows}"
         )
-    if record_counts.get("manifest", record_counts.get("sdk_manifest", 0)) != 1:
-        raise ValueError("manifest record count contract failed")
+    if record_counts.get(EXPECTED_MANIFEST_TYPE) != 1:
+        raise ValueError("manifest record type count contract failed")
 
     canonical = [row for row in header_rows if row["canonical"]]
     all_summary = []
