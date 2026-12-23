@@ -81,3 +81,11 @@ These cases are mandatory examples for future reflection probes:
 ## 5. Handoff rule
 
 A probe is **NOT READY** until A–F pass or every unavailable check is explicitly called out and the user is not asked to perform an avoidable validation cycle. No "it compiles, try it" handoffs. The standard is intended to reduce user reruns, not add another manual command for the user. For Silver Palace Core SDK Explorer, this checklist must be used together with [DEVELOPMENT_RELIABILITY_PROTOCOL.md](DEVELOPMENT_RELIABILITY_PROTOCOL.md); the contract-first reconnaissance gate takes precedence over writing the analyzer.
+
+## 6. Persistent local archive gate
+
+Every future probe must preserve a durable local copy in `~/SilverPalace_Core_SDK_Archive/` in addition to the GitHub copy. `/tmp` is staging only and must never be the sole location of a source, machine-readable result, report, terminal log or receipt.
+
+Before handoff, the exact output files must be copied under the persistent root with repository-relative paths, then checked by byte size, SHA-256 and Git blob SHA-1 after local readback. The GitHub archive must independently pass the existing remote readback check. The runner must print both `LOCAL_ARCHIVE_STATUS=VERIFIED` and `GITHUB_ARCHIVE_STATUS=SUCCESS`; if either fails, archival is incomplete and temporary staging must not be cleaned automatically.
+
+Existing files with different bytes are conflicts: never overwrite or delete them silently. The persistent archive is never pruned by probes. For previously archived CP artifacts, use `archive/source/tools/core_sdk_explorer/mirror_cp_artifacts_from_github.py` to reconstruct the local mirror from one immutable GitHub commit without rerunning the probes. See `SILVER_PALACE_LOCAL_ARTIFACT_RETENTION_POLICY.md`.
