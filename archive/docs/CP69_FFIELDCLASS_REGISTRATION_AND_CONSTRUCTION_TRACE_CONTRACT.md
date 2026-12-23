@@ -136,38 +136,10 @@ Source update:
 The probe remains subject to syntax, unit and mock-IDA preflight before handoff. No GetFieldSize or layout gate has changed.
 
 
-## 7. CP71 consumer and mock preflight complete — real IDA integration ready, not yet run (2026-12-23)
+## 7. Earlier CP71 preflight snapshot — superseded
 
-The bounded read-only consumer and reproducible mock-IDAPython preflight are committed:
+The earlier CP71 source/test hashes and workflow run in this section were superseded by the final source and preflight recorded in Section 8. Use Section 8 and the final preflight report as authoritative. The real IDA integration status remains NOT RUN.
 
-Consumer:
-- Path: `archive/source/tools/core_sdk_explorer/ffieldclass_registration_construction_trace_cp71.py`
-- Latest source blob: `5726b2733e397dc6814fc8d337cc26aad594d05c`
-- Source update commit: `b047998aaee733a5a20e9b4aa5ab32607f629a06`
-
-Test harness:
-- Path: `archive/source/tools/core_sdk_explorer/test_ffieldclass_registration_construction_trace_cp71.py`
-- Blob: `4761fe48437a941b6a1b2a56ca7fef7b0caa6dc6`
-
-Preflight summary:
-- `archive/reports/probes/SilverPalace_FFieldClass_Registration_Construction_CP71_Preflight_20261223.txt`
-- Blob: `9a519da3d000e1786e6a6fb37a4cb30cc26b80bb`
-
-**Address normalization is fixed and enforced.** CP51's `0x10D6EBB50` is a runtime/core VA. With the verified slide `0x4D0000`, the static IDA EA candidate is `0x10D21BB50`. The probe prints both values and refuses to enumerate descriptor xrefs unless (a) an IDA segment covers the entire 0x20-byte anchor and (b) the exact 0x20 saved descriptor bytes match. Missing segment, missing bytes or mismatch all skip descriptor-xref enumeration.
-
-The consumer checks the executable path's file size and SHA-256 against the pinned IDA input (223,521,760 bytes; SHA-256 `978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b`) and imagebase `0x100000000` before probing. It is read-only: only IDA string/xref/segment/byte/function/disassembly/decompiler APIs are used. It creates a report and receipt in `/tmp`, copies the finished report to clipboard, and uses the user's authenticated `gh` CLI to archive both under `archive/reports/probes/`, verifying repository root and `j.txt` invariants.
-
-**Preflight result: PASS.**
-- Successful workflow run: [51241915662](https://github.com/skirkzhdimenya-source/neznay/actions/runs/51241915662)
-- Tested commit: `bbf8449ca4f9cbe5410c7e9e390ef46d0d461ebd`
-- Python: 3.11.18 (same Python minor version as the target IDA environment).
-- `python -m py_compile`: source and test harness both PASS.
-- Mock IDA preflight: all six top-level tests PASS.
-- Covered positive run, string xrefs and owner ranking, code/data xrefs, function bounds/body/callees, descriptor anchor success/missing segment/missing bytes/mismatch, decode error/truncation, Hex-Rays unavailable/error/truncation, input-identity abort, GitHub archive readback and invariant failures, and static checks against IDB mutation APIs.
-- The mock GitHub archiver is a fake API implementation; it does not prove a real upload from the user's Mac.
-- **Real IDA integration remains NOT RUN.** The expected input SHA and anchor mapping must still be confirmed by the consumer in the actual opened database.
-
-Handoff status: `READY_FOR_REAL_IDA_INTEGRATION`, not production-run verified. Keep `GETFIELDSIZE_IDENTIFIED=NO`, `FPropertyLayoutValidated=NO`, Stage 2 OPEN and Stage 3/UFunction BLOCKED. This probe is the next static trace step, not evidence that GetFieldSize or a concrete FProperty size is resolved.
 
 
 ## 8. Final CP71 source and preflight — direct descriptor-window and BLR coverage (2026-12-23)
