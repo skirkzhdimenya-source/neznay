@@ -10503,3 +10503,45 @@ For the UENUM group, CP10 selected 3,243 objects and verified all 3,243 raw UObj
 5. Only if both gates pass, run CP88 against the existing core. Preserve the full terminal log and report locally and in GitHub; verify the local and remote byte identities.
 6. Review all candidate status counts and examples. A no-hit result is a valid reconnaissance outcome and must not be patched by guessing another offset. After the report is reviewed, decide whether a separate allocation-size validation is required before extending the UEnum scan.
 
+## CP88 actual user run — targeted UEnum tail reconnaissance COMPLETE (2026-12-23)
+
+This section supersedes the earlier **PREPARED_NOT_RUN** status. The user ran the immutable CP88 source against the existing core and supplied the terminal output plus the archived report.
+
+### Execution and input verification
+
+- Immutable source commit: `7354fb5ed254ce40631772a74c7cf1ddfa0018c5`; source blob: `68116e994919bb41f931f331434259f44c7af785`.
+- All four downloaded source files matched their expected Git blobs. The UObject registry gzip matched the pinned 61,276,873-byte size and SHA-256 `ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672`.
+- `CP88_PY_COMPILE=PASS`; `CP88_SELF_TEST=PASS`; `CP88_SELF_TEST_CASES=3`.
+- The existing core was read as a 11,733,532,672-byte file. Embedded main image slide `0x4D0000`; UObject array runtime address `0x10DA05EB8`; header `(32400439216, 0, 1048576, 379591, 16, 6)`; six active chunks out of 16.
+- Full registry: 379,591 rows, 375,561 objects, 4,030 NULL slots, zero malformed rows. UEnum inventory: 3,243 unique names; 3,232 class `Enum`, 11 `UserDefinedEnum`, two CDO-flagged objects.
+- FName allocator state matched expected `CurrentBlock=174`, `CurrentByteCursor=0x9348`; 175 blocks verified; two known FName controls passed using the exact CP6 producer decoder.
+- All 3,243 UEnum source object headers and FUObjectItem reciprocal pointers verified; zero validation failures. The selected tail window `+0x30..+0x4F` was read for all 3,243 objects.
+
+### Actual candidate results
+
+- Candidate `+0x30`, tested as a TArray-like header whose elements would be 16-byte `FName words + int64 value` pairs:
+  - Statuses: 3,231 `PARTIAL_OR_INVALID_NAMES`, 12 `NULL_DATA_POINTER`.
+  - Fully valid candidate arrays: **0 / 3,243**.
+  - For class `Enum`: 3,231 partial/invalid and one null; all 11 `UserDefinedEnum` candidates had null data pointers.
+  - Decision: this specific `+0x30` FName/value-array hypothesis is **not supported** and must not be used as the enum Names array layout.
+- Candidate `+0x40`, tested as bounded NUL-terminated UTF-16LE / UTF-8 string storage:
+  - 186 / 3,243 byte windows produced a nominal decode; 3,055 were not decoded and two had null pointers.
+  - Class breakdown: `Enum` 184 decoded, 3,047 not decoded, one null; `UserDefinedEnum` two decoded, eight not decoded, one null.
+  - Decoded sample strings are nonsensical Unicode fragments (for example `ཤ\n`, `᫆\n`, `ᷳ\n`); decoded value/object-name equality rows = 0.
+  - Decision: these 186 decodes are not semantic evidence for FString, CppType, or another string member. Keep `+0x40` unclassified.
+- No offsets, member names, or object extents were promoted. The UObject allocation extent is still unknown; `+0x40` is not an object-size boundary.
+- Overall `CP88_STATUS=UENUM_TAIL_RECON_COMPLETE` and `CP88_FINAL_STATUS=PASS` mean the bounded reconnaissance executed and its validations passed, **not** that either candidate data structure was discovered.
+
+### Archived report and repository state
+
+- Local report: `~/SilverPalace_Core_SDK_Archive/archive/reports/probes/SilverPalace_UEnum_Tail_Storage_Recon_CP88_20261223_213819.txt`; 6,886 bytes; SHA-256 `6d7947d8e61d90e3759e5c3b61c91d77d2d2247f0b7575e57727fe8a1d21a890`.
+- GitHub report path: `archive/reports/probes/SilverPalace_UEnum_Tail_Storage_Recon_CP88_20261223_213819.txt`; blob `b88823e474578020c987ea144b9a4a44643c36ed`; commit `b1aaee4460d82f0eda7ffcc90aaf56ca35afa7fd`; GitHub byte readback verified.
+- Root entries unchanged; `j.txt` blob remained `2ede57ccf837a6f5d1c573ad6671acf51645057a`; recursive tree count 767; `truncated=false`.
+- The wrapper then encountered `REMOTE_ARCHIVE_COLLISION` for the expected terminal-log path `archive/reports/probes/SilverPalace_UEnum_Tail_Storage_Recon_CP88_20261223_213819_terminal.txt`. It correctly refused to overwrite a different existing remote blob. The report itself is verified; terminal-log remote archival remains pending and must be retried under a collision-resistant new filename. Do not claim `CP88_EXECUTION_EXIT_CODE` or full terminal-log archival from this run; execution reached report creation and upload before the wrapper's log collision.
+
+### Stage 4 decision and next bounded task
+
+- UEnum tail reconnaissance is complete as a **negative / inconclusive candidate result**. Do not guess more UEnum offsets from this report. Preserve the verified 3,243-object inventory and CP88 report for the eventual SDK exporter; enum Names/value storage remains unresolved.
+- The next Stage 4 priority is a separate, contract-first validation of the CP37/CP32 UCLASS and USCRIPTSTRUCT raw `+0x58` field. It remains only `owner_dword_0x58_candidate` / `properties_size_candidate`, not proven `PropertiesSize`, instance allocation size, or an object-bound guarantee. Inspect the exact producer and saved input contract, then compare the candidate against independently evidenced layout/size relationships. Keep `+0x5C` semantics separate and unproven.
+- Stage 4 is **IN PROGRESS**. CP88 does not complete UClass/UStruct/UEnum metadata restoration and does not authorize SDK export or IDA association yet.
+- Scope invariants held: existing core O_RDONLY + ACCESS_READ; core not modified; no new core; no process attach/live read/game write; IDA not opened or modified; registry unchanged; no SQLite opened.
