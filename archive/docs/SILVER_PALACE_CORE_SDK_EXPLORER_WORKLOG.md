@@ -9571,3 +9571,37 @@ The only next user-side execution is:
     curl -fsSL 'https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/2aea19a63cd1e5c6e8beff1d8d7062a0e67fe970/archive/source/tools/core_sdk_explorer/fproperty_layout_integration_cp80.py' -o /tmp/sp_cp80_layout_integration.py && test "$(git hash-object /tmp/sp_cp80_layout_integration.py)" = '67a2bf5220c077e1098e9706ff3c939e1f87f197' && python3 -m py_compile /tmp/sp_cp80_layout_integration.py && python3 /tmp/sp_cp80_layout_integration.py
 
 Until that exact run passes every database, identity, relationship, payload, allocation-bound, residual, model-integrity and archive-readback gate, keep `FPropertyLayoutValidated=NO`, Stage 2 OPEN, and Stage 3/UFunction BLOCKED.
+
+
+## CP81: CP37/CP38 read-only SQLite contract reconnaissance prepared — 2026-12-23
+
+**Status: SOURCE_PREPARED_NOT_RUN.** CP80's second user-side execution exposed a producer-schema mismatch: CP38 writes only its three nested tables, while canonical `sdk_field` belongs to CP37. The cross-database consumer correction is committed as CP80 source commit `2aea19a63cd1e5c6e8beff1d8d7062a0e67fe970` / blob `67a2bf5220c077e1098e9706ff3c939e1f87f197`, but has not yet been run against the user's actual databases. Before another CP80 run, the mandatory contract-first protocol requires a read-only reconnaissance pass over those saved SQLite files.
+
+### Producer chain confirmed from repository source
+
+- CP37 producer: `archive/source/tools/core_sdk_explorer/reflection_catalog_property_reference_enrichment_cp37.py`. It loads CP32 JSONL rows, builds `sdk_field.source_metadata_json` from the row's `source_metadata`, stores the canonical FField owner and Next references in separate SQL columns, and materializes CP37's four tables plus indexes.
+- CP32 producer: `archive/source/tools/core_sdk_explorer/reflection_catalog_canonical_sdk_export_cp32.py`. Its `sdk_field.source_metadata` is copied from the upstream CP29 `reflected_field` row, excluding `record_type`, `catalog_record_index`, `address`, `owner`, and `next`.
+- CP29 field serializer: `archive/source/tools/core_sdk_explorer/reflection_catalog_export_probe.py::serialize_field`. It emits `name`, `name_entry_id`, `name_number_raw`, `field_class`, `field_class_descriptor`, `field_flags_0x28_raw`, `candidate_scalar_values`, `raw_field_header_hex`, `raw_extension_0x30_to_0x8F_hex`, `extension_read_window_bytes`, and `extension_read_status`, among other fields. CP81 will inventory actual saved presence, types, nulls and representative values rather than assume this list is exhaustive.
+- CP38 producer: `archive/source/tools/core_sdk_explorer/reflection_catalog_nested_ffield_materialization_cp38.py`. Its `materialize_one()` constructs nested metadata; `pointer_details()` creates each pointer-slot record; and the CP38 SQLite writer creates exactly `sdk_nested_manifest`, `sdk_nested_ffield`, and `sdk_nested_ffield_relation`.
+- CP38's `pointer_details()` calls CP18 `object_meta()` for UObject registry matches. That producer returns an object with `va`, `name`, `class_type`, `class_name`, `outer_name`, and `index`, or null when no registry object is present. CP81 records actual database variants and status combinations.
+- CP80's actual read paths and queries were reviewed. CP81 checks the schema/DDL/indexes, manifests, exact file identities and row totals, all CP37 canonical metadata JSON, all CP38 nested metadata JSON, CP37 relation groups and real examples, all CP38 `pointer_slots_raw` item shapes, and both directions of the CP37/CP38 nested relation join contract.
+
+### CP81 scope and exact source
+
+- Scope: local CP37/CP38 only; SQLite `mode=ro`; `PRAGMA query_only=ON`; no SQLite writes, core reads, new capture, live process, debugger, Frida, IDA or game-memory writes.
+- CP37 remains pinned to 998,715,392 bytes and SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`.
+- CP38 remains pinned to 53,800,960 bytes and SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`. Its manifest CP37 value is the compressed CP37 sidecar hash `9b078f0c0a47219d079cbbeb06cfbbb248d43e216acbae96e6b964adad2bd673`, not the SQLite hash.
+- Source: `archive/source/tools/core_sdk_explorer/cp37_cp38_sqlite_recon_cp81.py`.
+- Immutable source commit: `435be775a64b87e27476b13250b513e2800904c2`.
+- Source Git blob: `20982cdbdd2ea68673030c335829dd303f3d7d34`; bytes: 36,998.
+- The latest source blob was fetched back from GitHub after commit and matched exactly.
+- The reconnaissance aggregates pointer-slot shapes and UObject-value types across the 10,784 actual CP38 rows. It specifically checks that each row, not merely the aggregate population, contains exactly the nine CP80-required offsets `+0x48` through `+0x88`, without duplicates or missing slots.
+- On successful execution, the report, terminal log and finalization receipt are automatically archived under `archive/reports/probes/` with Git blob and byte-for-byte readback checks. The repo guard preserves the known root CP77 duplicate, `j.txt` blob `14e89f27bdb478bc3e0357b42366823d5b2cc785`, and an untruncated recursive tree.
+
+### CP81 one-command execution
+
+```bash
+curl -fsSL 'https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/435be775a64b87e27476b13250b513e2800904c2/archive/source/tools/core_sdk_explorer/cp37_cp38_sqlite_recon_cp81.py' -o /tmp/sp_cp81_recon.py && test "$(git hash-object /tmp/sp_cp81_recon.py)" = '20982cdbdd2ea68673030c335829dd303f3d7d34' && python3 -m py_compile /tmp/sp_cp81_recon.py && python3 /tmp/sp_cp81_recon.py
+```
+
+Execution status: source GitHub readback PASS; source `py_compile` and user-local SQLite reconnaissance NOT RUN; actual metadata/slot distributions UNKNOWN until CP81's real output is reviewed. This is a prerequisite reconnaissance step, not the CP80 integration result. Keep `FPropertyLayoutValidated=NO`, Stage 2 OPEN, and Stage 3/UFunction BLOCKED. Do not retry CP80 or advance to Stage 3 before reviewing CP81's actual data-derived contract.
