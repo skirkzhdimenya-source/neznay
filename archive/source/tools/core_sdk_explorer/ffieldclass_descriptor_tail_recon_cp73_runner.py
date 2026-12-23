@@ -17,9 +17,9 @@ BRANCH = "main"
 SOURCE_COMMIT = "c810a6532ad185e184db1ca63281848aae67621e"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/ffieldclass_descriptor_tail_recon_cp73.py"
 SOURCE_BLOB = "8713220ed332255f339ece0d3f75af91e9c25668"
-TEST_COMMIT = "8aa46868c42f151d6aa0bd81f57d10a1c560c0ce"
+TEST_COMMIT = "cba350e00f3e701c24c0410ca471101f5c196253"
 TEST_PATH = "archive/source/tools/core_sdk_explorer/test_ffieldclass_descriptor_tail_recon_cp73.py"
-TEST_BLOB = "21e8640a4fde1bca9ab90de9ef2c68357a2bf284"
+TEST_BLOB = "f8186d472bf6e0293c46d3c90bb856930286428a"
 EVIDENCE_COMMIT = "8a277894a5ac4db7c384875276ae7b50723613af"
 EVIDENCE_FILES = [
     ("CP73_CONTRACT", "archive/docs/CP73_FFIELDCLASS_DESCRIPTOR_TAIL_RECON_CONTRACT.md",
@@ -59,6 +59,7 @@ PROBE_EXIT_STATUS = 1
 CP73_STATUS = "NOT_RUN"
 GITHUB_ARCHIVE_STATUS = "NOT_ATTEMPTED"
 UPLOADED = []
+REGISTRY_STAGING_INFO = None
 
 
 def emit(value=""):
@@ -365,7 +366,7 @@ def write_diagnostic_report(reason):
 
 
 def main_run():
-    global PROBE_EXIT_STATUS, CP73_STATUS, GITHUB_ARCHIVE_STATUS
+    global PROBE_EXIT_STATUS, CP73_STATUS, GITHUB_ARCHIVE_STATUS, REGISTRY_STAGING_INFO
     if sys.version_info < (3, 11):
         raise RuntimeError(f"Python 3.11+ required; found {sys.version.split()[0]}")
     emit(f"PYTHON_VERSION={sys.version.split()[0]}")
@@ -448,6 +449,7 @@ def main_run():
     emit("REAL_CORE_INTEGRATION=ABOUT_TO_RUN")
 
     registry = ensure_registry_dataset()
+    REGISTRY_STAGING_INFO = registry
     emit("REGISTRY_STAGING=VERIFIED")
     emit(f"REGISTRY_STAGED_FROM_COMMIT={registry['source_commit']}")
     emit(f"REGISTRY_STAGED_FROM_PATH={registry['source_path']}")
@@ -509,6 +511,7 @@ def main_run():
         "UNIT_TESTED=YES",
         "MOCK_INTEGRATION_TESTED=YES",
         "REAL_CORE_INTEGRATION=ATTEMPTED",
+        f"REGISTRY_STAGING_INFO={json.dumps(REGISTRY_STAGING_INFO, sort_keys=True)}",
         f"PRE_ARCHIVE={json.dumps(before_archive, sort_keys=True)}",
         f"POST_REPORT_AND_LOG={json.dumps(after_report_log, sort_keys=True)}",
     ]
