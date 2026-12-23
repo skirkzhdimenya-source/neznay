@@ -298,14 +298,37 @@ def build_rows(cp32_types, cp39_headers):
             fail(f"CP32_CP39_OUTER_MISMATCH=UFunction:0x{address:X},CP32:0x{outer_address:X},CP39:0x{outer_ref:X}")
 
         owner = cp32_types.get(outer_ref)
-        owner_name = owner.get("name") if owner else None
-        owner_class = owner.get("object_class") if owner else None
-        owner_category = owner.get("source_category") if owner else None
-        if not is_cdo:
-            if owner is None:
-                fail(f"CALLABLE_UFUNCTION_OWNER_JOIN_MISSING=UFunction:0x{address:X},Outer:0x{outer_ref:X}")
-            if owner_category != "UCLASS":
-                fail(f"CALLABLE_UFUNCTION_OUTER_NOT_UCLASS=UFunction:0x{address:X},OuterCategory:{owner_category!r}")
+        if owner is not None:
+            owner_name = owner.get("name")
+            owner_class = owner.get("object_class")
+            owner_category = owner.get("source_category")
+            if outer_stub.get("name") != owner_name or outer_stub.get("object_class") != owner_class:
+                fail(
+                    f"CP32_OUTER_STUB_TYPE_JOIN_MISMATCH=UFunction:0x{address:X},"
+                    f"stub:{outer_stub.get('name')!r}/{outer_stub.get('object_class')!r},"
+                    f"sdk_type:{owner_name!r}/{owner_class!r}"
+                )
+            owner_join_status = "SDK_TYPE_JOIN"
+        else:
+            owner_name = outer_stub.get("name")
+            owner_class = outer_stub.get("object_class")
+            owner_category = None
+            if is_alias:
+                if header.get("object_class") != "LuaFunction":
+                    fail(f"UNEXPECTED_ALIAS_CLASS_WITH_EXTERNAL_OUTER=0x{address:X}:{header.get('object_class')!r}")
+                if owner_class != "LuaOverridesClass" or not isinstance(owner_name, str) or not owner_name.startswith("LUA_OVERRIDES_"):
+                    fail(
+                        f"LUA_ALIAS_OUTER_STUB_MISMATCH=UFunction:0x{address:X},"
+                        f"OuterName:{owner_name!r},OuterClass:{owner_class!r}"
+                    )
+                owner_join_status = "EXTERNAL_LUA_OVERRIDES_STUB"
+            elif is_cdo:
+                owner_join_status = "EXTERNAL_CDO_OUTER_STUB"
+            else:
+                fail(f"CALLABLE_CANONICAL_OWNER_JOIN_MISSING=UFunction:0x{address:X},Outer:0x{outer_ref:X}")
+
+        if not is_cdo and not is_alias and owner_category != "UCLASS":
+            fail(f"CALLABLE_CANONICAL_OUTER_NOT_UCLASS=UFunction:0x{address:X},OuterCategory:{owner_category!r}")
 
         if is_cdo:
             if is_alias:
@@ -320,9 +343,10 @@ def build_rows(cp32_types, cp39_headers):
             "FunctionName": header.get("name") or "",
             "FunctionObjectClass": header.get("object_class") or "",
             "OwnerVA": display_address(outer_ref),
-            "OwnerClassName": owner_name or "",
+            "OwnerName": owner_name or "",
             "OwnerObjectClass": owner_class or "",
             "OwnerSourceCategory": owner_category or "",
+            "OwnerJoinStatus": owner_join_status,
             "CanonicalTypeRef": display_address(canonical_ref),
             "AliasOf": display_address(alias_of),
             "ObjectFlagsRaw": f"0x{object_flags:X}",
@@ -401,8 +425,8 @@ def write_outputs(rows, report, output_dir: Path, report_dir: Path):
 
     columns = [
         "RecordRole", "Population", "UFunctionVA", "FunctionName",
-        "FunctionObjectClass", "OwnerVA", "OwnerClassName",
-        "OwnerObjectClass", "OwnerSourceCategory", "CanonicalTypeRef",
+        "FunctionObjectClass", "OwnerVA", "OwnerName",
+        "OwnerObjectClass", "OwnerSourceCategory", "OwnerJoinStatus", "CanonicalTypeRef",
         "AliasOf", "ObjectFlagsRaw", "IsClassDefaultObject",
         "FunctionFlagsRaw", "FUNC_Native", "FuncRuntimeVA", "FuncIDA_EA",
         "FuncTargetClassification", "CanonicalFunctionsAtAddress",
@@ -441,6 +465,14 @@ def build(args):
     delta_native = native_count - 19_327
     delta_nonnative = nonnative_count - 3_756
 
+    owner_join_counts = collections.Counter(item[1]["OwnerJoinStatus"] for item in joined)
+    owner_join_counts_by_role = {
+        role: dict(collections.Counter(
+            row["OwnerJoinStatus"] for row in (canonical_rows if role == "CANONICAL_CALLABLE" else alias_rows if role == "ALIAS" else cdo_rows)
+        ))
+        for role in ("CANONICAL_CALLABLE", "ALIAS", "CDO")
+    }
+
     report_lines = [
         "SILVER PALACE CORE SDK EXPLORER — CP86 NATIVE UFUNCTION ADDRESS MAP",
         "====================================================================",
@@ -454,6 +486,8 @@ def build(args):
         f"CANONICAL_CALLABLE_UFUNCTIONS={callable_count}",
         f"ALIASES={len(alias_rows)}",
         f"CDO_EXCLUDED={len(cdo_rows)}",
+        f"OWNER_JOIN_STATUS_COUNTS={dict(sorted(owner_join_counts.items()))!r}",
+        f"OWNER_JOIN_STATUS_BY_ROLE={owner_join_counts_by_role!r}",
         f"NATIVE_CANONICAL_ACTUAL={native_count}",
         "NATIVE_CANONICAL_EXPECTED=19327",
         f"NATIVE_CANONICAL_DELTA={delta_native}",
