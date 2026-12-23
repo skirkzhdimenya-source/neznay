@@ -464,6 +464,18 @@ def summarize_candidate(label, results, category_key):
                 string_nonempty += 1
             if value == row["name"]:
                 string_equal += 1
+    status_samples = defaultdict(list)
+    for item in results:
+        status = item["status"]
+        if len(status_samples[status]) < 4:
+            status_samples[status].append({
+                "enum": item["row"]["name"],
+                "class": item["row"]["class_name"],
+                "registry_index": item["row"]["registry_index"],
+                "data_va": f"0x{item['header']['data']:X}",
+                "num": item["header"]["num"],
+                "max": item["header"]["max"],
+            })
     REPORT.extend([
         "",
         label,
@@ -472,6 +484,7 @@ def summarize_candidate(label, results, category_key):
         f"{label}_FULLY_VALID_ROWS={len(valid)}/{len(results)}",
         f"{label}_NUM_TOP={num_counts.most_common(16)}",
         f"{label}_MAX_TOP={max_counts.most_common(16)}",
+        f"{label}_STATUS_SAMPLES={dict(status_samples)}",
     ])
     if valid:
         REPORT.extend([
