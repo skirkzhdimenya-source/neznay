@@ -8479,3 +8479,25 @@ Additional integrity evidence from the saved matrix:
 Next engineering action: run syntax validation on the exact immutable source, run all seven matrix self-tests against the exact pinned JSON matrix, and exercise the mock IDA harness including success and negative paths (raw qword mismatch, classification mismatch, non-`__text` function pointer, function range/name mismatch, instruction decode failure/truncation and Hex-Rays unavailable/error/truncated/complete). Only then, if all gates pass, provide the immutable download and exact IDA File → Script file… command.
 
 This remains the bounded CP69 Stage 2 investigation. Do not reopen +0xD8/+0xE8 for GetFieldSize; +0xE8 is identified as `FProperty::ExportText_Internal`. Stage 2 remains OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction BLOCKED.
+
+
+## CP69 tail target-body consumer — matrix occurrence-count defect corrected, preflight still blocked (2026-12-23)
+
+Exact preflight against the committed matrix found a real consumer/data-contract mismatch:
+- All 206 entries in matrix `functions[]` have no `rows` field.
+- The previous consumer compared `item.get("rows")` against a count derived from `rows[]`; this necessarily rejected the genuine matrix before any IDA read.
+- The consumer was corrected to derive expected per-target occurrence counts from the exact 431 `rows[]` records and compare each count with the live IDA qword-readback aggregation.
+
+Corrective source:
+- Commit: `f5874a5382cdd0b6412c4c50b85003c45174eb9b`
+- Blob: `629d4fb677157bfd63702982de535976a42728b4`
+
+Updated contract:
+- Commit: `f0c1a5d5ef6eb56bad495a0df335ce328d81f2da`
+- Blob: `b29a5b5b757341a84cfe5dc54ed0c59f9c858a2c`
+
+Independent exact-matrix check confirmed provenance and all structural populations after excluding the nonexistent duplicated `functions[].rows` field: 40 windows, 431 qword rows, 310 function rows, 206 unique targets, 9 previous targets, 197 new targets, and all per-offset populations. The six negative matrix mutations also rejected their malformed fixtures in the separate JavaScript contract check. This is data-contract verification, not Python execution of the consumer.
+
+**Handoff remains NOT READY.** The corrected exact source has still not passed `python3 -m py_compile`, the consumer's embedded seven-case Python self-test, or a mock IDA API end-to-end harness. Real IDA integration is not run. No Terminal download block or IDA launch instruction is authorized. Do not treat the JavaScript matrix check as a substitute for these gates.
+
+Next: execute syntax and unit tests on the exact corrected immutable source, then mock IDA success and negative paths before asking the user to run it in the existing IDA database. Stage 2 OPEN; `FPropertyLayoutValidated=NO`; Stage 3/UFunction BLOCKED.
