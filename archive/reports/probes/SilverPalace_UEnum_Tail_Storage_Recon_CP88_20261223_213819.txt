@@ -1,0 +1,89 @@
+SILVER PALACE UENUM TAIL STORAGE RECONNAISSANCE — CP88
+=======================================================
+Tests only CP10-observed UEnum low-tail pointer slots +0x30 and +0x40.
+All offsets and member names remain hypotheses; no generic Unreal layout offsets are assumed.
+The existing core is opened read-only. No process attach, live read, game write or IDA operation.
+REGISTRY_PATH=/Users/denisrazuvaev/SilverPalace_Core_SDK_Archive/archive/data/SilverPalace_UObject_Registry_20261220.jsonl.gz
+REGISTRY_BYTES=61276873
+REGISTRY_SHA256=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
+REGISTRY_ROWS=379591
+REGISTRY_OBJECTS=375561
+REGISTRY_NULL_ITEMS=4030
+REGISTRY_MALFORMED_ROWS=0
+REGISTRY_ROW_STATUS_COUNTS={'OK': 375561, 'NULL_ITEM': 4030}
+UENUM_OBJECTS=3243
+UENUM_CLASS_COUNTS={'Enum': 3232, 'UserDefinedEnum': 11}
+UENUM_CDO_FLAGS_BIT_0x10=2
+UENUM_UNIQUE_NAMES=3243
+FNAME_NAME_REGISTRY_VA=0x10D6BDE00
+FNAME_CURRENT_BLOCK=174
+FNAME_CURRENT_CURSOR=0x9348
+FNAME_BLOCKS_VERIFIED=175
+FNAME_KNOWN_CONTROLS=2/2
+FNAME_DECODER_SOURCE=uobject_registry_full_export.resolve_name
+UENUM_OBJECT_HEADER_AND_ITEM_VERIFIED=3243/3243
+UENUM_OBJECT_VALIDATION_COUNTS={'VERIFIED': 3243}
+UENUM_OBJECT_VALIDATION_FAILURE_EXAMPLES=[]
+
+CORE_PATH=/Users/denisrazuvaev/sp.multikey.core
+CORE_BYTES=11733532672
+CORE_SEGMENTS=9736
+EMBEDDED_MAIN_IMAGE_SLIDE=0x4D0000
+UOBJECT_ARRAY_RUNTIME_ADDRESS=0x10DA05EB8
+UOBJECT_ARRAY_HEADER=(32400439216, 0, 1048576, 379591, 16, 6)
+UOBJECT_CHUNKS_ACTIVE=6/16
+UENUM_SOURCE_ROWS_VERIFIED=3243/3243
+UENUM_TAIL_WINDOW_READS=3243
+UENUM_TAIL_READ_FAILURES={}
+UENUM_TAIL_WINDOW_RANGE=+0x30..+0x4F
+UENUM_TAIL_EXTENT_WARNING=UObject allocation size is not yet validated; +0x40 remains a candidate and must not be used as an object-size boundary.
+CANDIDATE_HEADER_SHAPE=<pointer:u64, num:u32, max:u32>
+CANDIDATE_0x30_ELEMENT_SHAPE_TEST=<FName words:u32,u32; value:i64; stride:16>
+CANDIDATE_0x40_STRING_SHAPE_TEST=<TCHAR array; UTF-16LE and UTF-8 NUL-terminated probes>
+
+CANDIDATE_SLOT_0x30_FNAME_VALUE_ARRAY_TEST
+CANDIDATE_SLOT_0x30_FNAME_VALUE_ARRAY_TEST_STATUS_COUNTS={'PARTIAL_OR_INVALID_NAMES': 3231, 'NULL_DATA_POINTER': 12}
+CANDIDATE_SLOT_0x30_FNAME_VALUE_ARRAY_TEST_CLASS_STATUS_COUNTS={'Enum': {'PARTIAL_OR_INVALID_NAMES': 3231, 'NULL_DATA_POINTER': 1}, 'UserDefinedEnum': {'NULL_DATA_POINTER': 11}}
+CANDIDATE_SLOT_0x30_FNAME_VALUE_ARRAY_TEST_FULLY_VALID_ROWS=0/3243
+CANDIDATE_SLOT_0x30_FNAME_VALUE_ARRAY_TEST_NUM_TOP=[(22, 198), (24, 195), (25, 191), (20, 188), (21, 181), (23, 179), (19, 174), (18, 160), (26, 155), (28, 149), (27, 149), (29, 132), (17, 125), (30, 110), (16, 98), (31, 88)]
+CANDIDATE_SLOT_0x30_FNAME_VALUE_ARRAY_TEST_MAX_TOP=[(22, 198), (24, 195), (25, 191), (20, 188), (21, 181), (23, 179), (19, 174), (18, 160), (26, 155), (28, 149), (27, 149), (29, 132), (17, 125), (30, 110), (16, 98), (31, 88)]
+CANDIDATE_SLOT_0x30_FNAME_VALUE_ARRAY_TEST_STATUS_SAMPLES={'PARTIAL_OR_INVALID_NAMES': [{'enum': 'EAutomationEventType', 'class': 'Enum', 'registry_index': 7952, 'data_va': '0x78CA45460', 'num': 21, 'max': 21}, {'enum': 'ERangeBoundTypes', 'class': 'Enum', 'registry_index': 7973, 'data_va': '0x78CA45820', 'num': 23, 'max': 23}, {'enum': 'EInterpCurveMode', 'class': 'Enum', 'registry_index': 7998, 'data_va': '0x78CA45410', 'num': 17, 'max': 17}, {'enum': 'EInputDeviceConnectionState', 'class': 'Enum', 'registry_index': 8027, 'data_va': '0x78E1217B0', 'num': 28, 'max': 28}], 'NULL_DATA_POINTER': [{'enum': 'Default__Enum', 'class': 'Enum', 'registry_index': 7953, 'data_va': '0x0', 'num': 0, 'max': 0}, {'enum': 'Default__UserDefinedEnum', 'class': 'UserDefinedEnum', 'registry_index': 41971, 'data_va': '0x0', 'num': 0, 'max': 0}, {'enum': 'E_Shape_StartUp', 'class': 'UserDefinedEnum', 'registry_index': 64885, 'data_va': '0x0', 'num': 0, 'max': 0}, {'enum': 'E_Shape', 'class': 'UserDefinedEnum', 'registry_index': 77667, 'data_va': '0x0', 'num': 0, 'max': 0}]}
+CANDIDATE_SLOT_0x30_FNAME_VALUE_ARRAY_TEST_NO_FULLY_VALID_ARRAY_ROWS=YES
+
+CANDIDATE_SLOT_0x40_STRING_BUFFER_TEST
+CANDIDATE_SLOT_0x40_STATUS_COUNTS={'NOT_DECODED': 3055, 'NULL_DATA_POINTER': 2, 'DECODED': 186}
+CANDIDATE_SLOT_0x40_CLASS_STATUS_COUNTS={'Enum': {'NOT_DECODED': 3047, 'NULL_DATA_POINTER': 1, 'DECODED': 184}, 'UserDefinedEnum': {'NULL_DATA_POINTER': 1, 'NOT_DECODED': 8, 'DECODED': 2}}
+CANDIDATE_SLOT_0x40_DECODED_ROWS=186/3243
+CANDIDATE_SLOT_0x40_OBJECT_NAME_EQUAL_ROWS=0
+DECODED_STRING_SAMPLE={"class": "Enum", "data_va": "0x78AE03310", "encoding": "UTF16LE_NUL_TERMINATED", "enum": "EQuitPreference", "max": 20, "num": 3, "value": "ཤ\n"}
+DECODED_STRING_SAMPLE={"class": "Enum", "data_va": "0x78AE03A90", "encoding": "UTF16LE_NUL_TERMINATED", "enum": "EComponentPhysicsStateChange", "max": 20, "num": 3, "value": "᫆\n"}
+DECODED_STRING_SAMPLE={"class": "Enum", "data_va": "0x78AE03C10", "encoding": "UTF16LE_NUL_TERMINATED", "enum": "ESearchCase", "max": 20, "num": 3, "value": "ᷳ\n"}
+DECODED_STRING_SAMPLE={"class": "Enum", "data_va": "0x78AE03D90", "encoding": "UTF16LE_NUL_TERMINATED", "enum": "ESearchDir", "max": 20, "num": 3, "value": "Ḭ\n"}
+DECODED_STRING_SAMPLE={"class": "Enum", "data_va": "0x78BD54790", "encoding": "UTF8_NUL_TERMINATED", "enum": "EDataValidationResult", "max": 21, "num": 4, "value": "d(\n"}
+DECODED_STRING_SAMPLE={"class": "Enum", "data_va": "0x78CA44BA0", "encoding": "UTF16LE_NUL_TERMINATED", "enum": "EConstraintType", "max": 3, "num": 3, "value": "ⰷ\n"}
+DECODED_STRING_SAMPLE={"class": "Enum", "data_va": "0x78BD55390", "encoding": "UTF8_NUL_TERMINATED", "enum": "EButtonTouchMethod", "max": 21, "num": 4, "value": "J1\n"}
+DECODED_STRING_SAMPLE={"class": "Enum", "data_va": "0x78BD55810", "encoding": "UTF16LE_NUL_TERMINATED", "enum": "ENavigationSource", "max": 20, "num": 3, "value": "㋨\n"}
+DECODED_STRING_SAMPLE={"class": "Enum", "data_va": "0x78BD55990", "encoding": "UTF8_NUL_TERMINATED", "enum": "ENavigationGenesis", "max": 21, "num": 4, "value": "73\n"}
+DECODED_STRING_SAMPLE={"class": "Enum", "data_va": "0x78BD55E10", "encoding": "UTF16LE_NUL_TERMINATED", "enum": "EOrientation", "max": 20, "num": 3, "value": "㒹\n"}
+DECODED_STRING_SAMPLE={"class": "Enum", "data_va": "0x78BD55F90", "encoding": "UTF16LE_NUL_TERMINATED", "enum": "EScrollDirection", "max": 20, "num": 3, "value": "㓛\n"}
+DECODED_STRING_SAMPLE={"class": "Enum", "data_va": "0x78BD56590", "encoding": "UTF16LE_NUL_TERMINATED", "enum": "ESlateDebuggingStateChangeEvent", "max": 20, "num": 3, "value": "㡼\n"}
+
+SCOPE_AND_SAFETY
+CORE_OPEN_MODE=O_RDONLY
+CORE_MMAP_ACCESS=ACCESS_READ
+CORE_MODIFIED=NO
+NEW_CORE_CAPTURE=NO
+PROCESS_ATTACHED=NO
+LIVE_PROCESS_MEMORY_READ=NO
+GAME_MEMORY_WRITTEN=NO
+IDA_OPENED=NO
+IDA_MODIFIED=NO
+REGISTRY_DATASET_MODIFIED=NO
+FNAME_POOL_WRITE=NO
+SQLITE_OPENED=NO
+CP88_STATUS=UENUM_TAIL_RECON_COMPLETE
+CP88_PAIR_ARRAY_VALID_ROWS=0
+CP88_STRING_ARRAY_DECODED_ROWS=186
+
+CP88_FINAL_STATUS=PASS
+ELAPSED_SECONDS=6.213
