@@ -1,0 +1,114 @@
+SILVER PALACE STAGE 4 INPUT-CONTRACT RECONNAISSANCE — CP87
+===========================================================
+RUN_TAG=20261223_203159
+PURPOSE=Inventory existing UClass/UStruct/UEnum metadata sources before implementing a Stage 4 consumer.
+MODE=READ_ONLY_INPUT_RECONNAISSANCE
+
+PINNED_INPUTS
+CP32_PATH=/Users/denisrazuvaev/SilverPalace_Core_SDK_Archive/archive/data/SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz
+CP32_BYTES=15191073
+CP32_SHA256=a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478
+UOBJECT_REGISTRY_PATH=/Users/denisrazuvaev/SilverPalace_Core_SDK_Archive/archive/data/SilverPalace_UObject_Registry_20261220.jsonl.gz
+UOBJECT_REGISTRY_BYTES=61276873
+UOBJECT_REGISTRY_SHA256=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
+CP37_PATH=/Users/denisrazuvaev/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite
+CP37_BYTES=998715392
+CP37_SHA256=20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0
+CP38_PATH=/Users/denisrazuvaev/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite
+CP38_BYTES=53800960
+CP38_SHA256=17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd
+CP80_PATH=/Users/denisrazuvaev/SilverPalace_SDK_FField_Layout_Model_CP80_20261223_124229_60625.sqlite
+CP80_BYTES=257830912
+CP80_SHA256=292fdf60b64be0f7998992ac9139986e00a29309974af5e9cdaad327d93cd97e
+
+CP32_CANONICAL_SDK
+CP32_RECORD_COUNTS={'sdk_manifest': 1, 'sdk_type': 40639, 'sdk_chain': 32726, 'sdk_alias': 53, 'sdk_field': 132274}
+CP32_TYPE_CATEGORY_COUNTS={'UCLASS': 8542, 'USCRIPTSTRUCT': 8956, 'UFUNCTION': 23141}
+CP32_CONTAINS_UENUM_SDK_TYPE_ROWS=NO
+
+CP37_TYPE_CATALOG
+CP37_TABLE_COUNTS={'sdk_type': 40639, 'sdk_field': 132274, 'sdk_property_ref': 234149}
+CP37_TYPE_CATEGORY_COUNTS={'UFUNCTION': 23141, 'USCRIPTSTRUCT': 8956, 'UCLASS': 8542}
+CP37_RAW_TYPE_HEADER_LENGTH_COUNTS={'0x60_OK': 40639}
+CP37_RAW_HEADER_DWORD_0x58_0x5C_MISMATCHES=0
+CP37_PROPERTIES_SIZE_CANDIDATE_MISMATCHES=0
+CP37_SUPERSTRUCT_EDGES=12557
+CP37_SUPERSTRUCT_NULLS=28082
+CP37_SUPERSTRUCT_CYCLES=0
+CP37_DIRECT_FIELD_ROWS=132274
+CP37_DIRECT_FIELD_OWNER_COUNT=32726
+CP37_DIRECT_FIELD_ORPHANS=0
+CP37_UCLASS_SIZE_CANDIDATE_STATS=rows:8542 nonnull:8542 null:0 zero:7 nonzero:8535 unique:477 min:0 max:448384
+CP37_UCLASS_0x5C_ALIGNMENT_CANDIDATE_STATS=nonnull:8542 unique:3 values:[0, 8, 16]
+CP37_USCRIPTSTRUCT_SIZE_CANDIDATE_STATS=rows:8956 nonnull:8956 null:0 zero:4 nonzero:8952 unique:308 min:0 max:14960
+CP37_USCRIPTSTRUCT_0x5C_ALIGNMENT_CANDIDATE_STATS=nonnull:8956 unique:6 values:[0, 1, 2, 4, 8, 16]
+CP37_TYPE_METADATA_KEYS={'base_chain_raw_pointer_candidate': 40639, 'chain_complete': 40639, 'chain_status': 40639, 'child_properties': 40639, 'child_properties_field_addresses_stored_in_sdk_chain': 40639, 'class_children_head_candidate': 40639, 'class_object': 40639, 'name': 40639, 'object_class': 40639, 'object_path': 40639, 'outer': 40639, 'outer_path_status': 40639, 'owner_dword_0x58_candidate': 40639, 'owner_dword_0x5C_candidate': 40639, 'raw_header_extent_note': 40639, 'raw_header_hex': 40639, 'raw_header_read_window_bytes': 40639, 'raw_header_status': 40639, 'raw_qword_0x28_candidate': 40639, 'registry_index': 40639, 'row_status': 40639, 'source_category': 40639, 'super_struct': 40639}
+CP37_FIELD_SCALAR_STATUS={'offset_present': 132274, 'element_size_present': 132274, 'offset_negative': 0, 'element_size_zero': 0, 'array_dim_key_present': 0}
+CP37_FIELD_METADATA_KEYS={'candidate_pointer_targets': 132274, 'candidate_pointer_values': 132274, 'candidate_scalar_values': 132274, 'childproperties_source_category': 132274, 'extension_extent_note': 132274, 'extension_read_status': 132274, 'extension_read_window_bytes': 132274, 'field_class': 132274, 'field_class_descriptor': 132274, 'field_flags_0x28_raw': 132274, 'name': 132274, 'name_entry_id': 132274, 'name_number_raw': 132274, 'raw_extension_0x30_to_0x8F_hex': 132274, 'raw_field_header_hex': 132274, 'row_status': 132274}
+CP37_FIELD_CLASS_TOP25=[('StructProperty', 30440), ('BoolProperty', 20576), ('ObjectProperty', 18601), ('FloatProperty', 17187), ('IntProperty', 12552), ('ArrayProperty', 7033), ('EnumProperty', 4858), ('NameProperty', 3978), ('StrProperty', 3830), ('DoubleProperty', 3472), ('ByteProperty', 2068), ('MapProperty', 1690), ('MulticastInlineDelegateProperty', 857), ('Int64Property', 846), ('WeakObjectProperty', 793), ('ClassProperty', 746), ('UInt32Property', 692), ('SoftObjectProperty', 433), ('TextProperty', 407), ('SetProperty', 336), ('DelegateProperty', 244), ('UInt64Property', 141), ('UInt16Property', 132), ('InterfaceProperty', 124), ('Int8Property', 56)]
+CP37_UENUM_PROPERTY_REFERENCE_ROWS=[{'source_field_class': 'ByteProperty', 'slot_offset': '+0x70', 'target_class': 'Enum', 'target_export_status': 'UOBJECT_REGISTRY_STUB_ONLY', 'validation_status': 'UOBJECT_REGISTRY_TARGET_VERIFIED', 'n': 1565}, {'source_field_class': 'ByteProperty', 'slot_offset': '+0x70', 'target_class': 'UserDefinedEnum', 'target_export_status': 'UOBJECT_REGISTRY_STUB_ONLY', 'validation_status': 'UOBJECT_REGISTRY_TARGET_VERIFIED', 'n': 49}, {'source_field_class': 'EnumProperty', 'slot_offset': '+0x78', 'target_class': 'Enum', 'target_export_status': 'UOBJECT_REGISTRY_STUB_ONLY', 'validation_status': 'UOBJECT_REGISTRY_TARGET_VERIFIED', 'n': 4858}]
+CP37_SCHEMA={'sdk_field': ['address', 'field_name', 'field_class', 'owner_type_ref', 'next_field_ref', 'element_size_candidate', 'value_34_raw', 'flags_38_raw_candidate', 'value_40_raw', 'offset_internal_candidate', 'source_metadata_json'], 'sdk_manifest': ['singleton', 'schema_version', 'source_sdk_sha256', 'source_sdk_bytes', 'property_reference_count'], 'sdk_property_ref': ['id', 'source_field_ref', 'source_field_name', 'source_field_class', 'source_owner_type_ref', 'source_owner_type_name', 'slot_offset', 'relation_kind', 'target_address', 'target_kind', 'target_name', 'target_class', 'target_owner_ref', 'target_owner_relation', 'target_owner_ancestor_distance', 'target_export_status', 'validation_status', 'raw_target_status', 'evidence_basis_json'], 'sdk_type': ['address', 'name', 'object_class', 'source_category', 'super_struct_ref', 'properties_size_candidate', 'source_metadata_json']}
+CP38_SCHEMA={'sdk_nested_ffield': ['address', 'field_name', 'field_class', 'owner_parent_field_ref', 'next_field_ref', 'owner_tag', 'name_match', 'source_metadata_json'], 'sdk_nested_ffield_relation': ['parent_field_ref', 'slot_offset', 'nested_field_ref', 'parent_field_name', 'parent_field_class', 'nested_field_name', 'nested_field_class', 'name_rule_expected', 'name_rule_match', 'validation_status'], 'sdk_nested_manifest': ['singleton', 'schema_version', 'cp32_sha256', 'cp37_sha256', 'nested_field_count', 'nested_relation_count']}
+CP80_SCHEMA={'ffield_layout': ['address', 'population', 'field_name', 'field_class', 'owner_ref', 'next_field_ref', 'owner_tag', 'name_match', 'vtable', 'field_class_descriptor', 'field_flags_0x28_raw', 'element_size_0x30', 'unknown_0x34_raw', 'property_flags_0x38_raw', 'unknown_0x40_raw', 'offset_0x44_raw_candidate', 'allocation_size', 'allocation_size_hex', 'raw_field_header_hex', 'unknown_header_tail_0x2C_raw_hex', 'raw_payload_within_allocation_hex', 'raw_payload_capture_bytes', 'allocation_payload_bytes', 'raw_payload_capture_status', 'source_table', 'source_metadata_json_sha256'], 'layout_manifest': ['singleton', 'schema_version', 'cp37_path', 'cp37_bytes', 'cp37_sha256', 'cp38_path', 'cp38_bytes', 'cp38_sha256', 'canonical_field_count', 'nested_field_count', 'property_reference_count', 'nested_relation_count', 'allocation_class_count', 'fproperty_layout_validated', 'semantic_completeness'], 'member_semantics': ['offset', 'scope', 'interpretation', 'status', 'evidence'], 'nested_relation': ['parent_field_ref', 'slot_offset', 'nested_field_ref', 'parent_field_name', 'parent_field_class', 'nested_field_name', 'nested_field_class', 'name_rule_expected', 'name_rule_match', 'validation_status'], 'property_class_layout': ['field_class', 'allocation_size', 'allocation_size_hex', 'canonical_count', 'nested_count', 'total_count', 'evidence'], 'property_reference': ['id', 'source_field_ref', 'source_field_name', 'source_field_class', 'source_owner_type_ref', 'source_owner_type_name', 'slot_offset', 'relation_kind', 'target_address', 'target_kind', 'target_name', 'target_class', 'target_owner_ref', 'target_owner_relation', 'target_owner_ancestor_distance', 'target_export_status', 'validation_status', 'raw_target_status', 'evidence_basis_json'], 'residual_extent_audit': ['field_class', 'slot_offset', 'nonzero_rows', 'unique_values', 'allocation_size', 'classification']}
+
+CP38_NESTED_FFIELD_CATALOG
+CP38_TABLE_COUNTS={'sdk_nested_ffield': 10784, 'sdk_nested_ffield_relation': 10784}
+
+CP80_FFIELD_LAYOUT_MODEL
+CP80_TABLE_COUNTS={'ffield_layout': 143058, 'member_semantics': 23, 'nested_relation': 10784, 'property_class_layout': 31, 'property_reference': 234149, 'residual_extent_audit': 18}
+CP80_FFIELD_POPULATIONS={'CANONICAL': 132274, 'NESTED': 10784}
+CP80_FPROPERTY_LAYOUT_VALIDATED=1
+CP80_SEMANTIC_COMPLETENESS=PARTIAL_MEMBER_NAMING; RAW_UNKNOWN_FIELDS_PRESERVED
+CP80_PROPERTY_CLASS_LAYOUT_ROWS=31
+CP80_PROPERTY_CLASS_LAYOUT_MEANING=FField ConstructFn allocation sizes for 31 property classes; not UClass/UStruct instance sizes.
+CP80_UENUM_PROPERTY_REFERENCE_ROWS=[{'source_field_class': 'ByteProperty', 'slot_offset': '+0x70', 'target_class': 'Enum', 'validation_status': 'UOBJECT_REGISTRY_TARGET_VERIFIED', 'n': 1565}, {'source_field_class': 'ByteProperty', 'slot_offset': '+0x70', 'target_class': 'UserDefinedEnum', 'validation_status': 'UOBJECT_REGISTRY_TARGET_VERIFIED', 'n': 49}, {'source_field_class': 'EnumProperty', 'slot_offset': '+0x78', 'target_class': 'Enum', 'validation_status': 'UOBJECT_REGISTRY_TARGET_VERIFIED', 'n': 4858}]
+
+UENUM_OBJECT_INVENTORY_FROM_EXISTING_REGISTRY
+REGISTRY_ROW_STATUS_COUNTS={'NULL_ITEM': 4030, 'OK': 375561}
+UENUM_OBJECTS=3243
+UENUM_CLASS_COUNTS={'Enum': 3232, 'UserDefinedEnum': 11}
+UENUM_UNIQUE_OBJECT_NAMES=3243
+UENUM_DUPLICATE_OBJECT_NAMES=0
+UENUM_CDO_FLAGS_BIT_0x10=2
+UENUM_SAMPLE={"class_name": "Enum", "is_cdo": false, "name": "EAutomationEventType", "object_va": "0x78A4AC510", "outer_va": "0x78B377850", "registry_index": 7952}
+UENUM_SAMPLE={"class_name": "Enum", "is_cdo": true, "name": "Default__Enum", "object_va": "0x78A4AC5B0", "outer_va": "0x78B377850", "registry_index": 7953}
+UENUM_SAMPLE={"class_name": "Enum", "is_cdo": false, "name": "ERangeBoundTypes", "object_va": "0x78A4AE590", "outer_va": "0x78B377850", "registry_index": 7973}
+UENUM_SAMPLE={"class_name": "Enum", "is_cdo": false, "name": "EInterpCurveMode", "object_va": "0x78A4B0650", "outer_va": "0x78B377850", "registry_index": 7998}
+UENUM_SAMPLE={"class_name": "Enum", "is_cdo": false, "name": "EInputDeviceConnectionState", "object_va": "0x78A4B45B0", "outer_va": "0x78B377850", "registry_index": 8027}
+UENUM_SAMPLE={"class_name": "Enum", "is_cdo": false, "name": "ELocalizedTextSourceCategory", "object_va": "0x78A4B4DD0", "outer_va": "0x78B377850", "registry_index": 8030}
+UENUM_SAMPLE={"class_name": "Enum", "is_cdo": false, "name": "ETextGender", "object_va": "0x78A4BA130", "outer_va": "0x78B377990", "registry_index": 8076}
+UENUM_SAMPLE={"class_name": "Enum", "is_cdo": false, "name": "EFormatArgumentType", "object_va": "0x78A4BA590", "outer_va": "0x78B377990", "registry_index": 8077}
+UENUM_SAMPLE={"class_name": "Enum", "is_cdo": false, "name": "EAnimDataModelNotifyType", "object_va": "0x78A4BB0D0", "outer_va": "0x78B377990", "registry_index": 8092}
+UENUM_SAMPLE={"class_name": "Enum", "is_cdo": false, "name": "ETouchIndex", "object_va": "0x78A4BD0F0", "outer_va": "0x78B377B70", "registry_index": 8110}
+UENUM_SAMPLE={"class_name": "Enum", "is_cdo": false, "name": "EMovementMode", "object_va": "0x78A4BE3B0", "outer_va": "0x78B377990", "registry_index": 8121}
+UENUM_SAMPLE={"class_name": "Enum", "is_cdo": false, "name": "EAudioComponentPlayState", "object_va": "0x78A4BEC70", "outer_va": "0x78B377990", "registry_index": 8131}
+UENUM_SAMPLE={"class_name": "Enum", "is_cdo": false, "name": "EDataLayerRuntimeState", "object_va": "0x78A4BF5D0", "outer_va": "0x78B377990", "registry_index": 8140}
+UENUM_SAMPLE={"class_name": "Enum", "is_cdo": false, "name": "EQuartzCommandDelegateSubType", "object_va": "0x78A4C08D0", "outer_va": "0x78B377990", "registry_index": 8159}
+UENUM_SAMPLE={"class_name": "Enum", "is_cdo": false, "name": "EQuartzCommandQuantization", "object_va": "0x78A4C0E70", "outer_va": "0x78B377990", "registry_index": 8162}
+UENUM_SAMPLE={"class_name": "Enum", "is_cdo": false, "name": "EPlatformInterfaceDataType", "object_va": "0x78A4C3670", "outer_va": "0x78B377990", "registry_index": 8188}
+UENUM_SAMPLE={"class_name": "Enum", "is_cdo": false, "name": "EEndPlayReason", "object_va": "0x78A4C8790", "outer_va": "0x78B377990", "registry_index": 8211}
+UENUM_SAMPLE={"class_name": "Enum", "is_cdo": false, "name": "ETickingGroup", "object_va": "0x78A4C8FB0", "outer_va": "0x78B377990", "registry_index": 8223}
+UENUM_SAMPLE={"class_name": "Enum", "is_cdo": false, "name": "EComponentCreationMethod", "object_va": "0x78A4C9410", "outer_va": "0x78B377990", "registry_index": 8228}
+UENUM_SAMPLE={"class_name": "Enum", "is_cdo": false, "name": "ETemperatureSeverityType", "object_va": "0x78A4CA4F0", "outer_va": "0x78B377990", "registry_index": 8235}
+
+CONTRACT_FINDINGS
+1. CP37 sdk_type preserves a 0x60-byte raw type-header window for each exported CP32 reflected type.
+2. CP37 properties_size_candidate is copied from source_metadata.owner_dword_0x58_candidate for UCLASS/USCRIPTSTRUCT; the raw dword consistency check is not semantic proof that this field is PropertiesSize.
+3. CP37 also preserves owner_dword_0x5C_candidate; its meaning is not promoted by this reconnaissance.
+4. CP37 sdk_field preserves Offset_Internal and ElementSize candidates plus raw extension metadata. ArrayDim is not exposed as a dedicated typed CP37 column; key presence is reported above.
+5. CP38 contains nested FFields; CP80 models 143,058 canonical+nested FFields and property references, but its property_class_layout is not UClass/UStruct instance allocation size.
+6. The full UObject registry preserves only the 0x28-byte UObject header. It identifies UEnum objects and their VAs but does not contain UEnum post-header Name/Value array bytes.
+7. The historical CP10 UEnum scan reports pointer correlations only; it does not persist decoded enum name/value pairs or raw object-tail windows.
+8. Stage 4 still needs build-specific validation of class/struct instance sizes and a targeted UEnum Names array extraction from the existing core. No generic UE offsets are assumed.
+
+SCOPE_AND_SAFETY
+SQLITE_MODE=READ_ONLY
+SQLITE_QUERY_ONLY=YES
+SQLITE_WRITES=0
+CORE_READ=NO
+IDA_OPENED=NO
+IDA_MODIFIED=NO
+LIVE_PROCESS_READ=NO
+GAME_MEMORY_WRITTEN=NO
+INPUTS_MODIFIED=NO
+CP87_STATUS=CONTRACT_RECON_COMPLETE
