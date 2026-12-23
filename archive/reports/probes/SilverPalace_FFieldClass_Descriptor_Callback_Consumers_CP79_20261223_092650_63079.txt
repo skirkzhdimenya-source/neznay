@@ -1,0 +1,661 @@
+SILVER PALACE FFIELDCLASS DESCRIPTOR CALLBACK CONSUMERS — CP79
+CP79_TAG=20261223_092650_63079
+CONTRACT_PATH=archive/docs/CP79_REGISTRATION_DESCRIPTOR_CALLBACK_CONSUMPTION_CONTRACT.md
+CONTRACT_BLOB=0f50c56c0576ee65630b07ce172d0caa535cb003
+CP78_REPORT_PATH=archive/reports/probes/SilverPalace_FFieldClass_Register_Descriptor_Consumption_CP78_20261223_091657_63079.txt
+CP78_REPORT_SOURCE=/tmp/SilverPalace_FFieldClass_Register_Descriptor_Consumption_CP78_20261223_091657_63079.txt
+CP78_REPORT_BYTES=29643
+CP78_REPORT_SHA256=ff4c7ab6e424da57175037f7a5d6306893bb39e243d21b0bcd7fb5a0293fec47
+CP78_REPORT_GIT_BLOB=d0db07eb2b4f04eae493aa9461813462450b3acc
+CP78_PRODUCER_SOURCE_BLOB=1d79025e278474d8aa92231e76ac949eb910c899
+IDA_INPUT_PATH=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+IDA_INPUT_SIZE=223521760
+IDA_INPUT_SHA256=978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b
+IDA_IMAGEBASE=0x100000000
+IDA_READ_ONLY=YES
+
+A. REGISTRY GLOBALS AND THEIR XREFS
+
+GLOBAL name=qword_10D21A500 ea=0x10D21A500 anchor_site=0x1012D977C
+  SEGMENT=__bss start=0x10D100A40 end=0x10D4B59B8 perm=0x6 executable=YES
+  XREFS_RETURNED=3
+  XREFS_TRUNCATED=NO
+  XREF source=0x1012D977C target=0x10D21A500 type=Data_Offset type_code=1 mnemonic=ADRL segment=__text owner=FProperty_RegisterTypeDescriptor start=0x1012D9708 end=0x1012D97E8
+    DISASM=ADRL            X0, qword_10D21A500
+  XREF source=0x1012D9794 target=0x10D21A500 type=Data_Read type_code=3 mnemonic=LDR segment=__text owner=FProperty_RegisterTypeDescriptor start=0x1012D9708 end=0x1012D97E8
+    DISASM=LDR             X9, [X8,#(qword_10D21A500 - 0x10D21A490)]
+  XREF source=0x109E717EC target=0x10D21A500 type=Data_Write type_code=2 mnemonic=STR segment=__text owner=sub_109E717C8 start=0x109E717C8 end=0x109E71808
+    DISASM=STR             XZR, [X1,#(qword_10D21A500 - 0x10D21A488)]!
+
+GLOBAL name=qword_10D21A508 ea=0x10D21A508 anchor_site=0x1012D975C
+  SEGMENT=__bss start=0x10D100A40 end=0x10D4B59B8 perm=0x6 executable=YES
+  XREFS_RETURNED=4
+  XREFS_TRUNCATED=NO
+  XREF source=0x1012D975C target=0x10D21A508 type=Data_Offset type_code=1 mnemonic=ADRL segment=__text owner=FProperty_RegisterTypeDescriptor start=0x1012D9708 end=0x1012D97E8
+    DISASM=ADRL            X8, qword_10D21A508
+  XREF source=0x1012D9764 target=0x10D21A508 type=Data_Read type_code=3 mnemonic=LDP segment=__text owner=FProperty_RegisterTypeDescriptor start=0x1012D9708 end=0x1012D97E8
+    DISASM=LDP             W20, W9, [X8]
+  XREF source=0x1012D9770 target=0x10D21A508 type=Data_Write type_code=2 mnemonic=STR segment=__text owner=FProperty_RegisterTypeDescriptor start=0x1012D9708 end=0x1012D97E8
+    DISASM=STR             W10, [X8]
+  XREF source=0x109E717E4 target=0x10D21A508 type=Data_Write type_code=2 mnemonic=STR segment=__text owner=sub_109E717C8 start=0x109E717C8 end=0x109E71808
+    DISASM=STR             XZR, [X19,#(qword_10D21A508 - 0x10D21A488)]
+
+GLOBAL name=qword_10D21A840 ea=0x10D21A840 anchor_site=0x1012D97B0
+  SEGMENT=__bss start=0x10D100A40 end=0x10D4B59B8 perm=0x6 executable=YES
+  XREFS_RETURNED=9
+  XREFS_TRUNCATED=NO
+  XREF source=0x1012D95A8 target=0x10D21A840 type=Data_Offset type_code=1 mnemonic=ADRP segment=__text owner=sub_1012D9524 start=0x1012D9524 end=0x1012D9624
+    DISASM=ADRP            X8, #qword_10D21A840@PAGE
+  XREF source=0x1012D95AC target=0x10D21A840 type=Data_Read type_code=3 mnemonic=LDR segment=__text owner=sub_1012D9524 start=0x1012D9524 end=0x1012D9624
+    DISASM=LDR             X8, [X8,#qword_10D21A840@PAGEOFF]
+  XREF source=0x1012D97B0 target=0x10D21A840 type=Data_Offset type_code=1 mnemonic=ADRL segment=__text owner=FProperty_RegisterTypeDescriptor start=0x1012D9708 end=0x1012D97E8
+    DISASM=ADRL            X0, qword_10D21A840
+  XREF source=0x1012D97F8 target=0x10D21A840 type=Data_Offset type_code=1 mnemonic=ADRL segment=__text owner=sub_1012D97E8 start=0x1012D97E8 end=0x1012D9820
+    DISASM=ADRL            X0, qword_10D21A840
+  XREF source=0x1012D9814 target=0x10D21A840 type=Data_Offset type_code=1 mnemonic=ADRL segment=__text owner=sub_1012D97E8 start=0x1012D97E8 end=0x1012D9820
+    DISASM=ADRL            X0, qword_10D21A840
+  XREF source=0x1012D9994 target=0x10D21A840 type=Data_Offset type_code=1 mnemonic=ADRP segment=__text owner=sub_1012D98DC start=0x1012D98DC end=0x1012D99F4
+    DISASM=ADRP            X8, #qword_10D21A840@PAGE
+  XREF source=0x1012D9998 target=0x10D21A840 type=Data_Read type_code=3 mnemonic=LDR segment=__text owner=sub_1012D98DC start=0x1012D98DC end=0x1012D99F4
+    DISASM=LDR             X8, [X8,#qword_10D21A840@PAGEOFF]
+  XREF source=0x1012DA624 target=0x10D21A840 type=Data_Offset type_code=1 mnemonic=ADRP segment=__text owner=sub_1012DA5A0 start=0x1012DA5A0 end=0x1012DA690
+    DISASM=ADRP            X8, #qword_10D21A840@PAGE
+  XREF source=0x1012DA628 target=0x10D21A840 type=Data_Read type_code=3 mnemonic=LDR segment=__text owner=sub_1012DA5A0 start=0x1012DA5A0 end=0x1012DA690
+    DISASM=LDR             X8, [X8,#qword_10D21A840@PAGEOFF]
+
+B. UNIQUE XREF-OWNER FUNCTION BODIES
+UNIQUE_OWNER_FUNCTIONS=6
+OWNER_FUNCTIONS_INSPECTED=6
+OWNER_FUNCTION_LIST_TRUNCATED=NO
+
+FUNCTION name=sub_1012D9524 start=0x1012D9524 end=0x1012D9624 size=0x100
+  SEGMENT=__text
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=61
+  INSTRUCTIONS_EMITTED=61
+  DECOMPILATION_STATUS=OK
+  GLOBAL_XREFS_IN_FUNCTION=2
+  OFFSET_0X30_MEMORY_OPERANDS=1
+  INDIRECT_BR_OR_BLR=1
+  OFFSET_0X30_AND_INDIRECT_BRANCH_CO_OCCUR=YES
+  COMPLETE_DISASSEMBLY_BEGIN
+  INS ea=0x1012D9524 size=0x4 mnemonic=STP text=STP             X22, X21, [SP,#-0x10+var_20]!
+  INS ea=0x1012D9528 size=0x4 mnemonic=STP text=STP             X20, X19, [SP,#0x20+var_10]
+  INS ea=0x1012D952C size=0x4 mnemonic=STP text=STP             X29, X30, [SP,#0x20+var_s0]
+  INS ea=0x1012D9530 size=0x4 mnemonic=ADD text=ADD             X29, SP, #0x20
+  INS ea=0x1012D9534 size=0x4 mnemonic=MOV text=MOV             X19, X3
+  INS ea=0x1012D9538 size=0x4 mnemonic=MOV text=MOV             X20, X2
+  INS ea=0x1012D953C size=0x4 mnemonic=MOV text=MOV             X21, X1
+  INS ea=0x1012D9540 size=0x8 mnemonic=ADRL text=ADRL            X8, byte_10D21A490
+  INS ea=0x1012D9548 size=0x4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1012D954C size=0x4 mnemonic=TBZ text=TBZ             W8, #0, loc_1012D9614
+  INS ea=0x1012D9550 size=0x4 mnemonic=LDR text=LDR             X22, [X0]
+  INS ea=0x1012D9554 size=0x4 mnemonic=MOV text=MOV             W0, W22
+  INS ea=0x1012D9558 size=0x4 mnemonic=BL text=BL              sub_1011822BC
+  INS ea=0x1012D955C size=0x8 mnemonic=ADRL text=ADRL            X8, dword_10D21A848
+  INS ea=0x1012D9564 size=0x4 mnemonic=LDR text=LDR             W9, [X8]
+  INS ea=0x1012D9568 size=0x4 mnemonic=LDR text=LDR             W8, [X8,#(dword_10D21A874 - 0x10D21A848)]
+  INS ea=0x1012D956C size=0x4 mnemonic=CMP text=CMP             W9, W8
+  INS ea=0x1012D9570 size=0x4 mnemonic=B.EQ text=B.EQ            loc_1012D9600
+  INS ea=0x1012D9574 size=0x4 mnemonic=LSR text=LSR             X8, X22, #0x20 ; ' '
+  INS ea=0x1012D9578 size=0x4 mnemonic=ADD text=ADD             W8, W0, W8
+  INS ea=0x1012D957C size=0x8 mnemonic=ADRL text=ADRL            X9, unk_10D21A878
+  INS ea=0x1012D9584 size=0x4 mnemonic=LDR text=LDR             X10, [X9,#(qword_10D21A880 - 0x10D21A878)]
+  INS ea=0x1012D9588 size=0x4 mnemonic=CMP text=CMP             X10, #0
+  INS ea=0x1012D958C size=0x4 mnemonic=CSEL text=CSEL            X10, X9, X10, EQ
+  INS ea=0x1012D9590 size=0x4 mnemonic=LDR text=LDR             W9, [X9,#(dword_10D21A888 - 0x10D21A878)]
+  INS ea=0x1012D9594 size=0x4 mnemonic=SUB text=SUB             W9, W9, #1
+  INS ea=0x1012D9598 size=0x4 mnemonic=AND text=AND             W8, W9, W8
+  INS ea=0x1012D959C size=0x4 mnemonic=LDR text=LDR             W9, [X10,W8,UXTW#2]
+  INS ea=0x1012D95A0 size=0x4 mnemonic=CMN text=CMN             W9, #1
+  INS ea=0x1012D95A4 size=0x4 mnemonic=B.EQ text=B.EQ            loc_1012D9600
+  INS ea=0x1012D95A8 size=0x4 mnemonic=ADRP text=ADRP            X8, #qword_10D21A840@PAGE
+  INS ea=0x1012D95AC size=0x4 mnemonic=LDR text=LDR             X8, [X8,#qword_10D21A840@PAGEOFF]
+  INS ea=0x1012D95B0 size=0x4 mnemonic=MOV text=MOV             W10, #0x18
+  INS ea=0x1012D95B4 size=0x4 mnemonic=SMADDL text=SMADDL          X9, W9, W10, X8
+  INS ea=0x1012D95B8 size=0x4 mnemonic=LDR text=LDR             X11, [X9]
+  INS ea=0x1012D95BC size=0x4 mnemonic=CMP text=CMP             X11, X22
+  INS ea=0x1012D95C0 size=0x4 mnemonic=B.EQ text=B.EQ            loc_1012D95D4
+  INS ea=0x1012D95C4 size=0x4 mnemonic=LDR text=LDR             W9, [X9,#0x10]
+  INS ea=0x1012D95C8 size=0x4 mnemonic=CMN text=CMN             W9, #1
+  INS ea=0x1012D95CC size=0x4 mnemonic=B.NE text=B.NE            loc_1012D95B4
+  INS ea=0x1012D95D0 size=0x4 mnemonic=B text=B               loc_1012D9600
+  INS ea=0x1012D95D4 size=0x4 mnemonic=CBZ text=CBZ             X9, loc_1012D9600
+  INS ea=0x1012D95D8 size=0x4 mnemonic=LDR text=LDR             X8, [X9,#8]
+  INS ea=0x1012D95DC size=0x4 mnemonic=CBZ text=CBZ             X8, loc_1012D9600
+  INS ea=0x1012D95E0 size=0x4 mnemonic=LDR text=LDR             X3, [X8,#0x30]
+  INS ea=0x1012D95E4 size=0x4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1012D95E8 size=0x4 mnemonic=MOV text=MOV             X1, X20
+  INS ea=0x1012D95EC size=0x4 mnemonic=MOV text=MOV             X2, X19
+  INS ea=0x1012D95F0 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x20+var_s0]
+  INS ea=0x1012D95F4 size=0x4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x20+var_10]
+  INS ea=0x1012D95F8 size=0x4 mnemonic=LDP text=LDP             X22, X21, [SP+0x20+var_20],#0x30
+  INS ea=0x1012D95FC size=0x4 mnemonic=BR text=BR              X3
+  INS ea=0x1012D9600 size=0x4 mnemonic=MOV text=MOV             X0, #0
+  INS ea=0x1012D9604 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x20+var_s0]
+  INS ea=0x1012D9608 size=0x4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x20+var_10]
+  INS ea=0x1012D960C size=0x4 mnemonic=LDP text=LDP             X22, X21, [SP+0x20+var_20],#0x30
+  INS ea=0x1012D9610 size=0x4 mnemonic=RET text=RET
+  INS ea=0x1012D9614 size=0x4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1012D9618 size=0x4 mnemonic=BL text=BL              sub_107C07160
+  INS ea=0x1012D961C size=0x4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1012D9620 size=0x4 mnemonic=B text=B               loc_1012D9550
+  COMPLETE_DISASSEMBLY_END
+  OFFSET_0X30 ea=0x1012D95E0 text=LDR             X3, [X8,#0x30]
+  INDIRECT ea=0x1012D95FC text=BR              X3
+  PSEUDOCODE_BEGIN
+  __int64 __fastcall sub_1012D9524(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4)
+  {
+    unsigned __int8 v7; // w8
+    __int64 v8; // x22
+    int v9; // w0
+    _DWORD *v10; // x10
+    int v11; // w9
+    __int64 v12; // x9
+    __int64 v13; // x8
+    _QWORD *v15; // x22
+  
+    v7 = atomic_load((unsigned __int8 *)&byte_10D21A490);
+    if ( (v7 & 1) == 0 )
+    {
+      v15 = a1;
+      sub_107C07160();
+      a1 = v15;
+    }
+    v8 = *a1;
+    v9 = sub_1011822BC((unsigned int)*a1);
+    if ( dword_10D21A848 == dword_10D21A874 )
+      return 0;
+    v10 = (_DWORD *)qword_10D21A880;
+    if ( qword_10D21A880 == 0 )
+      v10 = &unk_10D21A878;
+    v11 = v10[(dword_10D21A888 - 1) & (v9 + HIDWORD(v8))];
+    if ( v11 == -1 )
+      return 0;
+    while ( 1 )
+    {
+      v12 = qword_10D21A840 + 24LL * v11;
+      if ( *(_QWORD *)v12 == v8 )
+        break;
+      v11 = *(_DWORD *)(v12 + 16);
+      if ( v11 == -1 )
+        return 0;
+    }
+    if ( v12 == 0 )
+      return 0;
+    v13 = *(_QWORD *)(v12 + 8);
+    if ( v13 == 0 )
+      return 0;
+    else
+      return (*(__int64 (__fastcall **)(__int64, __int64, __int64))(v13 + 48))(a2, a3, a4);
+  }
+  PSEUDOCODE_END
+
+FUNCTION name=FProperty_RegisterTypeDescriptor start=0x1012D9708 end=0x1012D97E8 size=0xE0
+  SEGMENT=__text
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=51
+  INSTRUCTIONS_EMITTED=51
+  DECOMPILATION_STATUS=OK
+  GLOBAL_XREFS_IN_FUNCTION=6
+  OFFSET_0X30_MEMORY_OPERANDS=1
+  INDIRECT_BR_OR_BLR=0
+  OFFSET_0X30_AND_INDIRECT_BRANCH_CO_OCCUR=NO
+  COMPLETE_DISASSEMBLY_BEGIN
+  INS ea=0x1012D9708 size=0x4 mnemonic=SUB text=SUB             SP, SP, #0x40
+  INS ea=0x1012D970C size=0x4 mnemonic=STP text=STP             X20, X19, [SP,#0x30+var_10]
+  INS ea=0x1012D9710 size=0x4 mnemonic=STP text=STP             X29, X30, [SP,#0x30+var_s0]
+  INS ea=0x1012D9714 size=0x4 mnemonic=ADD text=ADD             X29, SP, #0x30
+  INS ea=0x1012D9718 size=0x4 mnemonic=MOV text=MOV             X19, X0
+  INS ea=0x1012D971C size=0x4 mnemonic=STP text=STP             XZR, X2, [X0]
+  INS ea=0x1012D9720 size=0x4 mnemonic=STR text=STR             X3, [X0,#0x10]
+  INS ea=0x1012D9724 size=0x4 mnemonic=STR text=STR             WZR, [X0,#0x18]
+  INS ea=0x1012D9728 size=0x4 mnemonic=STP text=STP             X4, XZR, [X0,#0x20]
+  INS ea=0x1012D972C size=0x4 mnemonic=STR text=STR             X5, [X0,#0x30]
+  INS ea=0x1012D9730 size=0x4 mnemonic=STR text=STR             WZR, [X0,#0x38]
+  INS ea=0x1012D9734 size=0x4 mnemonic=ADD text=ADD             X0, SP, #0x30+var_20
+  INS ea=0x1012D9738 size=0x4 mnemonic=ADD text=ADD             X1, X1, #2
+  INS ea=0x1012D973C size=0x4 mnemonic=MOV text=MOV             W2, #1
+  INS ea=0x1012D9740 size=0x4 mnemonic=BL text=BL              sub_101185BE8
+  INS ea=0x1012D9744 size=0x4 mnemonic=LDR text=LDR             X8, [SP,#0x30+var_20]
+  INS ea=0x1012D9748 size=0x4 mnemonic=STR text=STR             X8, [X19]
+  INS ea=0x1012D974C size=0x8 mnemonic=ADRL text=ADRL            X8, byte_10D21A488
+  INS ea=0x1012D9754 size=0x4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1012D9758 size=0x4 mnemonic=TBZ text=TBZ             W8, #0, loc_1012D97D8
+  INS ea=0x1012D975C size=0x8 mnemonic=ADRL text=ADRL            X8, qword_10D21A508
+  INS ea=0x1012D9764 size=0x4 mnemonic=LDP text=LDP             W20, W9, [X8]
+  INS ea=0x1012D9768 size=0x4 mnemonic=SXTW text=SXTW            X20, W20
+  INS ea=0x1012D976C size=0x4 mnemonic=ADD text=ADD             W10, W20, #1
+  INS ea=0x1012D9770 size=0x4 mnemonic=STR text=STR             W10, [X8]
+  INS ea=0x1012D9774 size=0x4 mnemonic=CMP text=CMP             W10, W9
+  INS ea=0x1012D9778 size=0x4 mnemonic=B.LS text=B.LS            loc_1012D978C
+  INS ea=0x1012D977C size=0x8 mnemonic=ADRL text=ADRL            X0, qword_10D21A500
+  INS ea=0x1012D9784 size=0x4 mnemonic=MOV text=MOV             X1, X20
+  INS ea=0x1012D9788 size=0x4 mnemonic=BL text=BL              sub_101327CB0
+  INS ea=0x1012D978C size=0x8 mnemonic=ADRL text=ADRL            X8, byte_10D21A490
+  INS ea=0x1012D9794 size=0x4 mnemonic=LDR text=LDR             X9, [X8,#(qword_10D21A500 - 0x10D21A490)]
+  INS ea=0x1012D9798 size=0x4 mnemonic=STR text=STR             X19, [X9,X20,LSL#3]
+  INS ea=0x1012D979C size=0x4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1012D97A0 size=0x4 mnemonic=TBZ text=TBZ             W8, #0, loc_1012D97E0
+  INS ea=0x1012D97A4 size=0x4 mnemonic=STP text=STP             X19, X19, [SP,#0x30+var_28]
+  INS ea=0x1012D97A8 size=0x4 mnemonic=ADD text=ADD             X8, SP, #0x30+var_28
+  INS ea=0x1012D97AC size=0x4 mnemonic=STR text=STR             X8, [SP,#0x30+var_18]
+  INS ea=0x1012D97B0 size=0x8 mnemonic=ADRL text=ADRL            X0, qword_10D21A840
+  INS ea=0x1012D97B8 size=0x4 mnemonic=ADD text=ADD             X1, SP, #0x30+var_20
+  INS ea=0x1012D97BC size=0x4 mnemonic=MOV text=MOV             X2, #0
+  INS ea=0x1012D97C0 size=0x4 mnemonic=BL text=BL              sub_101327D4C
+  INS ea=0x1012D97C4 size=0x4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x1012D97C8 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x30+var_s0]
+  INS ea=0x1012D97CC size=0x4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x30+var_10]
+  INS ea=0x1012D97D0 size=0x4 mnemonic=ADD text=ADD             SP, SP, #0x40 ; '@'
+  INS ea=0x1012D97D4 size=0x4 mnemonic=RET text=RET
+  INS ea=0x1012D97D8 size=0x4 mnemonic=BL text=BL              sub_107C07164
+  INS ea=0x1012D97DC size=0x4 mnemonic=B text=B               loc_1012D975C
+  INS ea=0x1012D97E0 size=0x4 mnemonic=BL text=BL              sub_107C07168
+  INS ea=0x1012D97E4 size=0x4 mnemonic=B text=B               loc_1012D97A4
+  COMPLETE_DISASSEMBLY_END
+  OFFSET_0X30 ea=0x1012D972C text=STR             X5, [X0,#0x30]
+  PSEUDOCODE_BEGIN
+  // [SP-CORE-SDK-CP26] CONFIRMED
+  // Evidence: CP25 decompilation shows this shared registration routine initializes a descriptor from type name, flags, metadata and callback, appends the descriptor to the global array at qword_10D21A500 and inserts it into the global lookup structure at qword_10D21A840. It is called by FArrayProperty, FObjectPropertyBase and FFieldPathProperty registration paths.
+  __int64 __fastcall FProperty_RegisterTypeDescriptor(
+          __int64 a1,
+          __int64 a2,
+          __int64 a3,
+          __int64 a4,
+          __int64 a5,
+          __int64 a6)
+  {
+    __int64 v7; // x0
+    unsigned __int8 v8; // w8
+    __int64 v9; // x20
+    unsigned __int8 v10; // w8
+    __int64 v12; // [xsp+8h] [xbp-28h] BYREF
+    _QWORD v13[2]; // [xsp+10h] [xbp-20h] BYREF
+  
+    *(_QWORD *)a1 = 0;
+    *(_QWORD *)(a1 + 8) = a3;
+    *(_QWORD *)(a1 + 16) = a4;
+    *(_DWORD *)(a1 + 24) = 0;
+    *(_QWORD *)(a1 + 32) = a5;
+    *(_QWORD *)(a1 + 40) = 0;
+    *(_QWORD *)(a1 + 48) = a6;
+    *(_DWORD *)(a1 + 56) = 0;
+    v7 = sub_101185BE8(v13, a2 + 2, 1);
+    *(_QWORD *)a1 = v13[0];
+    v8 = atomic_load((unsigned __int8 *)&byte_10D21A488);
+    if ( (v8 & 1) == 0 )
+      v7 = sub_107C07164(v7);
+    v9 = (int)qword_10D21A508;
+    LODWORD(qword_10D21A508) = qword_10D21A508 + 1;
+    if ( (unsigned int)qword_10D21A508 > HIDWORD(qword_10D21A508) )
+      v7 = sub_101327CB0(&qword_10D21A500, v9);
+    *(_QWORD *)(qword_10D21A500 + 8 * v9) = a1;
+    v10 = atomic_load((unsigned __int8 *)&byte_10D21A490);
+    if ( (v10 & 1) == 0 )
+      sub_107C07168(v7);
+    v12 = a1;
+    v13[0] = a1;
+    v13[1] = &v12;
+    sub_101327D4C(&qword_10D21A840, v13, 0);
+    return a1;
+  }
+  PSEUDOCODE_END
+
+FUNCTION name=sub_1012D97E8 start=0x1012D97E8 end=0x1012D9820 size=0x38
+  SEGMENT=__text
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=11
+  INSTRUCTIONS_EMITTED=11
+  DECOMPILATION_STATUS=OK
+  GLOBAL_XREFS_IN_FUNCTION=2
+  OFFSET_0X30_MEMORY_OPERANDS=0
+  INDIRECT_BR_OR_BLR=0
+  OFFSET_0X30_AND_INDIRECT_BRANCH_CO_OCCUR=NO
+  COMPLETE_DISASSEMBLY_BEGIN
+  INS ea=0x1012D97E8 size=0x8 mnemonic=ADRL text=ADRL            X8, byte_10D21A490
+  INS ea=0x1012D97F0 size=0x4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1012D97F4 size=0x4 mnemonic=TBZ text=TBZ             W8, #0, loc_1012D9804
+  INS ea=0x1012D97F8 size=0x8 mnemonic=ADRL text=ADRL            X0, qword_10D21A840
+  INS ea=0x1012D9800 size=0x4 mnemonic=RET text=RET
+  INS ea=0x1012D9804 size=0x4 mnemonic=STP text=STP             X29, X30, [SP,#var_10]!
+  INS ea=0x1012D9808 size=0x4 mnemonic=MOV text=MOV             X29, SP
+  INS ea=0x1012D980C size=0x4 mnemonic=BL text=BL              sub_107C0716C
+  INS ea=0x1012D9810 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP+0x10+var_10],#0x10
+  INS ea=0x1012D9814 size=0x8 mnemonic=ADRL text=ADRL            X0, qword_10D21A840
+  INS ea=0x1012D981C size=0x4 mnemonic=RET text=RET
+  COMPLETE_DISASSEMBLY_END
+  PSEUDOCODE_BEGIN
+  __int64 *__fastcall sub_1012D97E8(__int64 a1, __int64 a2)
+  {
+    unsigned __int8 v2; // w8
+  
+    v2 = atomic_load((unsigned __int8 *)&byte_10D21A490);
+    if ( (v2 & 1) == 0 )
+      sub_107C0716C(a1, a2);
+    return &qword_10D21A840;
+  }
+  PSEUDOCODE_END
+
+FUNCTION name=sub_1012D98DC start=0x1012D98DC end=0x1012D99F4 size=0x118
+  SEGMENT=__text
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=67
+  INSTRUCTIONS_EMITTED=67
+  DECOMPILATION_STATUS=OK
+  GLOBAL_XREFS_IN_FUNCTION=2
+  OFFSET_0X30_MEMORY_OPERANDS=0
+  INDIRECT_BR_OR_BLR=1
+  OFFSET_0X30_AND_INDIRECT_BRANCH_CO_OCCUR=NO
+  COMPLETE_DISASSEMBLY_BEGIN
+  INS ea=0x1012D98DC size=0x4 mnemonic=SUB text=SUB             SP, SP, #0x40
+  INS ea=0x1012D98E0 size=0x4 mnemonic=STP text=STP             X22, X21, [SP,#0x30+var_20]
+  INS ea=0x1012D98E4 size=0x4 mnemonic=STP text=STP             X20, X19, [SP,#0x30+var_10]
+  INS ea=0x1012D98E8 size=0x4 mnemonic=STP text=STP             X29, X30, [SP,#0x30+var_s0]
+  INS ea=0x1012D98EC size=0x4 mnemonic=ADD text=ADD             X29, SP, #0x30
+  INS ea=0x1012D98F0 size=0x4 mnemonic=MOV text=MOV             X20, X1
+  INS ea=0x1012D98F4 size=0x4 mnemonic=MOV text=MOV             X19, X0
+  INS ea=0x1012D98F8 size=0x4 mnemonic=LDR text=LDR             X8, [X1]
+  INS ea=0x1012D98FC size=0x4 mnemonic=CBZ text=CBZ             X8, loc_1012D9904
+  INS ea=0x1012D9900 size=0x4 mnemonic=LDR text=LDR             X8, [X8]
+  INS ea=0x1012D9904 size=0x4 mnemonic=STR text=STR             X8, [SP,#0x30+var_28]
+  INS ea=0x1012D9908 size=0x4 mnemonic=LDR text=LDR             X8, [X19]
+  INS ea=0x1012D990C size=0x4 mnemonic=LDR text=LDR             X8, [X8,#0x128]
+  INS ea=0x1012D9910 size=0x4 mnemonic=ADD text=ADD             X1, SP, #0x30+var_28
+  INS ea=0x1012D9914 size=0x4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x1012D9918 size=0x4 mnemonic=BLR text=BLR             X8
+  INS ea=0x1012D991C size=0x4 mnemonic=LDRB text=LDRB            W8, [X19,#0x28]
+  INS ea=0x1012D9920 size=0x4 mnemonic=TBZ text=TBZ             W8, #0, loc_1012D99D4
+  INS ea=0x1012D9924 size=0x4 mnemonic=LDR text=LDR             X8, [SP,#0x30+var_28]
+  INS ea=0x1012D9928 size=0x4 mnemonic=CBZ text=CBZ             X8, loc_1012D99D0
+  INS ea=0x1012D992C size=0x8 mnemonic=ADRL text=ADRL            X8, byte_10D21A490
+  INS ea=0x1012D9934 size=0x4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1012D9938 size=0x4 mnemonic=TBZ text=TBZ             W8, #0, loc_1012D99EC
+  INS ea=0x1012D993C size=0x4 mnemonic=LDR text=LDR             X21, [SP,#0x30+var_28]
+  INS ea=0x1012D9940 size=0x4 mnemonic=MOV text=MOV             W0, W21
+  INS ea=0x1012D9944 size=0x4 mnemonic=BL text=BL              sub_1011822BC
+  INS ea=0x1012D9948 size=0x8 mnemonic=ADRL text=ADRL            X8, dword_10D21A848
+  INS ea=0x1012D9950 size=0x4 mnemonic=LDR text=LDR             W9, [X8]
+  INS ea=0x1012D9954 size=0x4 mnemonic=LDR text=LDR             W8, [X8,#(dword_10D21A874 - 0x10D21A848)]
+  INS ea=0x1012D9958 size=0x4 mnemonic=CMP text=CMP             W9, W8
+  INS ea=0x1012D995C size=0x4 mnemonic=B.EQ text=B.EQ            loc_1012D99CC
+  INS ea=0x1012D9960 size=0x4 mnemonic=LSR text=LSR             X8, X21, #0x20 ; ' '
+  INS ea=0x1012D9964 size=0x4 mnemonic=ADD text=ADD             W8, W0, W8
+  INS ea=0x1012D9968 size=0x8 mnemonic=ADRL text=ADRL            X9, unk_10D21A878
+  INS ea=0x1012D9970 size=0x4 mnemonic=LDR text=LDR             X10, [X9,#(qword_10D21A880 - 0x10D21A878)]
+  INS ea=0x1012D9974 size=0x4 mnemonic=CMP text=CMP             X10, #0
+  INS ea=0x1012D9978 size=0x4 mnemonic=CSEL text=CSEL            X10, X9, X10, EQ
+  INS ea=0x1012D997C size=0x4 mnemonic=LDR text=LDR             W9, [X9,#(dword_10D21A888 - 0x10D21A878)]
+  INS ea=0x1012D9980 size=0x4 mnemonic=SUB text=SUB             W9, W9, #1
+  INS ea=0x1012D9984 size=0x4 mnemonic=AND text=AND             W8, W9, W8
+  INS ea=0x1012D9988 size=0x4 mnemonic=LDR text=LDR             W10, [X10,W8,UXTW#2]
+  INS ea=0x1012D998C size=0x4 mnemonic=CMN text=CMN             W10, #1
+  INS ea=0x1012D9990 size=0x4 mnemonic=B.EQ text=B.EQ            loc_1012D99CC
+  INS ea=0x1012D9994 size=0x4 mnemonic=ADRP text=ADRP            X8, #qword_10D21A840@PAGE
+  INS ea=0x1012D9998 size=0x4 mnemonic=LDR text=LDR             X8, [X8,#qword_10D21A840@PAGEOFF]
+  INS ea=0x1012D999C size=0x4 mnemonic=MOV text=MOV             W9, #0x18
+  INS ea=0x1012D99A0 size=0x4 mnemonic=SMADDL text=SMADDL          X10, W10, W9, X8
+  INS ea=0x1012D99A4 size=0x4 mnemonic=LDR text=LDR             X11, [X10]
+  INS ea=0x1012D99A8 size=0x4 mnemonic=CMP text=CMP             X11, X21
+  INS ea=0x1012D99AC size=0x4 mnemonic=B.EQ text=B.EQ            loc_1012D99C0
+  INS ea=0x1012D99B0 size=0x4 mnemonic=LDR text=LDR             W10, [X10,#0x10]
+  INS ea=0x1012D99B4 size=0x4 mnemonic=CMN text=CMN             W10, #1
+  INS ea=0x1012D99B8 size=0x4 mnemonic=B.NE text=B.NE            loc_1012D99A0
+  INS ea=0x1012D99BC size=0x4 mnemonic=B text=B               loc_1012D99CC
+  INS ea=0x1012D99C0 size=0x4 mnemonic=CBZ text=CBZ             X10, loc_1012D99CC
+  INS ea=0x1012D99C4 size=0x4 mnemonic=LDR text=LDR             X8, [X10,#8]
+  INS ea=0x1012D99C8 size=0x4 mnemonic=B text=B               loc_1012D99D0
+  INS ea=0x1012D99CC size=0x4 mnemonic=MOV text=MOV             X8, #0
+  INS ea=0x1012D99D0 size=0x4 mnemonic=STR text=STR             X8, [X20]
+  INS ea=0x1012D99D4 size=0x4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x1012D99D8 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x30+var_s0]
+  INS ea=0x1012D99DC size=0x4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x30+var_10]
+  INS ea=0x1012D99E0 size=0x4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x30+var_20]
+  INS ea=0x1012D99E4 size=0x4 mnemonic=ADD text=ADD             SP, SP, #0x40 ; '@'
+  INS ea=0x1012D99E8 size=0x4 mnemonic=RET text=RET
+  INS ea=0x1012D99EC size=0x4 mnemonic=BL text=BL              sub_107C07170
+  INS ea=0x1012D99F0 size=0x4 mnemonic=B text=B               loc_1012D993C
+  COMPLETE_DISASSEMBLY_END
+  INDIRECT ea=0x1012D9918 text=BLR             X8
+  PSEUDOCODE_BEGIN
+  _BYTE *__fastcall sub_1012D98DC(_BYTE *a1, _QWORD **a2)
+  {
+    _QWORD *v4; // x8
+    __int64 v5; // x0
+    _QWORD *v6; // x8
+    unsigned __int8 v7; // w8
+    _QWORD *v8; // x21
+    int v9; // w0
+    _DWORD *v10; // x10
+    int v11; // w10
+    __int64 v12; // x10
+    _QWORD *v14; // [xsp+8h] [xbp-28h] BYREF
+  
+    v4 = *a2;
+    if ( *a2 != nullptr )
+      v4 = (_QWORD *)*v4;
+    v14 = v4;
+    v5 = (*(__int64 (__fastcall **)(_BYTE *, _QWORD **))(*(_QWORD *)a1 + 296LL))(a1, &v14);
+    if ( (a1[40] & 1) != 0 )
+    {
+      v6 = v14;
+      if ( v14 != nullptr )
+      {
+        v7 = atomic_load((unsigned __int8 *)&byte_10D21A490);
+        if ( (v7 & 1) == 0 )
+          sub_107C07170(v5);
+        v8 = v14;
+        v9 = sub_1011822BC((unsigned int)v14);
+        if ( dword_10D21A848 == dword_10D21A874 )
+          goto LABEL_16;
+        v10 = (_DWORD *)qword_10D21A880;
+        if ( qword_10D21A880 == 0 )
+          v10 = &unk_10D21A878;
+        v11 = v10[(dword_10D21A888 - 1) & (v9 + HIDWORD(v8))];
+        if ( v11 == -1 )
+          goto LABEL_16;
+        while ( 1 )
+        {
+          v12 = qword_10D21A840 + 24LL * v11;
+          if ( *(_QWORD **)v12 == v8 )
+            break;
+          v11 = *(_DWORD *)(v12 + 16);
+          if ( v11 == -1 )
+            goto LABEL_16;
+        }
+        if ( v12 == 0 )
+  LABEL_16:
+          v6 = nullptr;
+        else
+          v6 = *(_QWORD **)(v12 + 8);
+      }
+      *a2 = v6;
+    }
+    return a1;
+  }
+  PSEUDOCODE_END
+
+FUNCTION name=sub_1012DA5A0 start=0x1012DA5A0 end=0x1012DA690 size=0xF0
+  SEGMENT=__text
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=57
+  INSTRUCTIONS_EMITTED=57
+  DECOMPILATION_STATUS=OK
+  GLOBAL_XREFS_IN_FUNCTION=2
+  OFFSET_0X30_MEMORY_OPERANDS=1
+  INDIRECT_BR_OR_BLR=1
+  OFFSET_0X30_AND_INDIRECT_BRANCH_CO_OCCUR=YES
+  COMPLETE_DISASSEMBLY_BEGIN
+  INS ea=0x1012DA5A0 size=0x4 mnemonic=STP text=STP             X22, X21, [SP,#-0x10+var_20]!
+  INS ea=0x1012DA5A4 size=0x4 mnemonic=STP text=STP             X20, X19, [SP,#0x20+var_10]
+  INS ea=0x1012DA5A8 size=0x4 mnemonic=STP text=STP             X29, X30, [SP,#0x20+var_s0]
+  INS ea=0x1012DA5AC size=0x4 mnemonic=ADD text=ADD             X29, SP, #0x20
+  INS ea=0x1012DA5B0 size=0x4 mnemonic=MOV text=MOV             X19, X3
+  INS ea=0x1012DA5B4 size=0x4 mnemonic=MOV text=MOV             X20, X2
+  INS ea=0x1012DA5B8 size=0x4 mnemonic=MOV text=MOV             X21, X1
+  INS ea=0x1012DA5BC size=0x8 mnemonic=ADRL text=ADRL            X8, byte_10D21A490
+  INS ea=0x1012DA5C4 size=0x4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1012DA5C8 size=0x4 mnemonic=TBZ text=TBZ             W8, #0, loc_1012DA680
+  INS ea=0x1012DA5CC size=0x4 mnemonic=LDR text=LDR             X22, [X0]
+  INS ea=0x1012DA5D0 size=0x4 mnemonic=MOV text=MOV             W0, W22
+  INS ea=0x1012DA5D4 size=0x4 mnemonic=BL text=BL              sub_1011822BC
+  INS ea=0x1012DA5D8 size=0x8 mnemonic=ADRL text=ADRL            X8, dword_10D21A848
+  INS ea=0x1012DA5E0 size=0x4 mnemonic=LDR text=LDR             W9, [X8]
+  INS ea=0x1012DA5E4 size=0x4 mnemonic=LDR text=LDR             W8, [X8,#(dword_10D21A874 - 0x10D21A848)]
+  INS ea=0x1012DA5E8 size=0x4 mnemonic=CMP text=CMP             W9, W8
+  INS ea=0x1012DA5EC size=0x4 mnemonic=B.EQ text=B.EQ            loc_1012DA64C
+  INS ea=0x1012DA5F0 size=0x4 mnemonic=LSR text=LSR             X8, X22, #0x20 ; ' '
+  INS ea=0x1012DA5F4 size=0x4 mnemonic=ADD text=ADD             W8, W0, W8
+  INS ea=0x1012DA5F8 size=0x8 mnemonic=ADRL text=ADRL            X9, unk_10D21A878
+  INS ea=0x1012DA600 size=0x4 mnemonic=LDR text=LDR             X10, [X9,#(qword_10D21A880 - 0x10D21A878)]
+  INS ea=0x1012DA604 size=0x4 mnemonic=CMP text=CMP             X10, #0
+  INS ea=0x1012DA608 size=0x4 mnemonic=CSEL text=CSEL            X10, X9, X10, EQ
+  INS ea=0x1012DA60C size=0x4 mnemonic=LDR text=LDR             W9, [X9,#(dword_10D21A888 - 0x10D21A878)]
+  INS ea=0x1012DA610 size=0x4 mnemonic=SUB text=SUB             W9, W9, #1
+  INS ea=0x1012DA614 size=0x4 mnemonic=AND text=AND             W8, W9, W8
+  INS ea=0x1012DA618 size=0x4 mnemonic=LDR text=LDR             W9, [X10,W8,UXTW#2]
+  INS ea=0x1012DA61C size=0x4 mnemonic=CMN text=CMN             W9, #1
+  INS ea=0x1012DA620 size=0x4 mnemonic=B.EQ text=B.EQ            loc_1012DA64C
+  INS ea=0x1012DA624 size=0x4 mnemonic=ADRP text=ADRP            X8, #qword_10D21A840@PAGE
+  INS ea=0x1012DA628 size=0x4 mnemonic=LDR text=LDR             X8, [X8,#qword_10D21A840@PAGEOFF]
+  INS ea=0x1012DA62C size=0x4 mnemonic=MOV text=MOV             W10, #0x18
+  INS ea=0x1012DA630 size=0x4 mnemonic=SMADDL text=SMADDL          X9, W9, W10, X8
+  INS ea=0x1012DA634 size=0x4 mnemonic=LDR text=LDR             X11, [X9]
+  INS ea=0x1012DA638 size=0x4 mnemonic=CMP text=CMP             X11, X22
+  INS ea=0x1012DA63C size=0x4 mnemonic=B.EQ text=B.EQ            loc_1012DA650
+  INS ea=0x1012DA640 size=0x4 mnemonic=LDR text=LDR             W9, [X9,#0x10]
+  INS ea=0x1012DA644 size=0x4 mnemonic=CMN text=CMN             W9, #1
+  INS ea=0x1012DA648 size=0x4 mnemonic=B.NE text=B.NE            loc_1012DA630
+  INS ea=0x1012DA64C size=0x4 mnemonic=MOV text=MOV             X9, #0
+  INS ea=0x1012DA650 size=0x4 mnemonic=ADD text=ADD             X8, X9, #8
+  INS ea=0x1012DA654 size=0x4 mnemonic=CMP text=CMP             X9, #0
+  INS ea=0x1012DA658 size=0x4 mnemonic=CSEL text=CSEL            X8, XZR, X8, EQ
+  INS ea=0x1012DA65C size=0x4 mnemonic=LDR text=LDR             X8, [X8]
+  INS ea=0x1012DA660 size=0x4 mnemonic=LDR text=LDR             X3, [X8,#0x30]
+  INS ea=0x1012DA664 size=0x4 mnemonic=MOV text=MOV             X0, X21
+  INS ea=0x1012DA668 size=0x4 mnemonic=MOV text=MOV             X1, X20
+  INS ea=0x1012DA66C size=0x4 mnemonic=MOV text=MOV             X2, X19
+  INS ea=0x1012DA670 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x20+var_s0]
+  INS ea=0x1012DA674 size=0x4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x20+var_10]
+  INS ea=0x1012DA678 size=0x4 mnemonic=LDP text=LDP             X22, X21, [SP+0x20+var_20],#0x30
+  INS ea=0x1012DA67C size=0x4 mnemonic=BR text=BR              X3
+  INS ea=0x1012DA680 size=0x4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1012DA684 size=0x4 mnemonic=BL text=BL              sub_107C07178
+  INS ea=0x1012DA688 size=0x4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x1012DA68C size=0x4 mnemonic=B text=B               loc_1012DA5CC
+  COMPLETE_DISASSEMBLY_END
+  OFFSET_0X30 ea=0x1012DA660 text=LDR             X3, [X8,#0x30]
+  INDIRECT ea=0x1012DA67C text=BR              X3
+  PSEUDOCODE_BEGIN
+  __int64 __fastcall sub_1012DA5A0(_QWORD *a1, __int64 a2, __int64 a3, __int64 a4)
+  {
+    unsigned __int8 v7; // w8
+    __int64 v8; // x22
+    int v9; // w0
+    _DWORD *v10; // x10
+    int v11; // w9
+    __int64 v12; // x9
+    __int64 v13; // x8
+    _QWORD *v15; // x22
+  
+    v7 = atomic_load((unsigned __int8 *)&byte_10D21A490);
+    if ( (v7 & 1) == 0 )
+    {
+      v15 = a1;
+      sub_107C07178();
+      a1 = v15;
+    }
+    v8 = *a1;
+    v9 = sub_1011822BC((unsigned int)*a1);
+    if ( dword_10D21A848 == dword_10D21A874 )
+      goto LABEL_9;
+    v10 = (_DWORD *)qword_10D21A880;
+    if ( qword_10D21A880 == 0 )
+      v10 = &unk_10D21A878;
+    v11 = v10[(dword_10D21A888 - 1) & (v9 + HIDWORD(v8))];
+    if ( v11 == -1 )
+    {
+  LABEL_9:
+      v12 = 0;
+    }
+    else
+    {
+      while ( 1 )
+      {
+        v12 = qword_10D21A840 + 24LL * v11;
+        if ( *(_QWORD *)v12 == v8 )
+          break;
+        v11 = *(_DWORD *)(v12 + 16);
+        if ( v11 == -1 )
+          goto LABEL_9;
+      }
+    }
+    v13 = v12 + 8;
+    if ( v12 == 0 )
+      v13 = 0;
+    return (*(__int64 (__fastcall **)(__int64, __int64, __int64))(*(_QWORD *)v13 + 48LL))(a2, a3, a4);
+  }
+  PSEUDOCODE_END
+
+FUNCTION name=sub_109E717C8 start=0x109E717C8 end=0x109E71808 size=0x40
+  SEGMENT=__text
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=14
+  INSTRUCTIONS_EMITTED=14
+  DECOMPILATION_STATUS=OK
+  GLOBAL_XREFS_IN_FUNCTION=2
+  OFFSET_0X30_MEMORY_OPERANDS=0
+  INDIRECT_BR_OR_BLR=0
+  OFFSET_0X30_AND_INDIRECT_BRANCH_CO_OCCUR=NO
+  COMPLETE_DISASSEMBLY_BEGIN
+  INS ea=0x109E717C8 size=0x4 mnemonic=STP text=STP             X20, X19, [SP,#-0x10+var_10]!
+  INS ea=0x109E717CC size=0x4 mnemonic=STP text=STP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E717D0 size=0x4 mnemonic=ADD text=ADD             X29, SP, #0x10
+  INS ea=0x109E717D4 size=0x8 mnemonic=ADRL text=ADRL            X19, byte_10D21A488
+  INS ea=0x109E717DC size=0x4 mnemonic=BL text=BL              sub_107C071E0
+  INS ea=0x109E717E0 size=0x4 mnemonic=CBZ text=CBZ             W0, loc_109E71800
+  INS ea=0x109E717E4 size=0x4 mnemonic=STR text=STR             XZR, [X19,#(qword_10D21A508 - 0x10D21A488)]
+  INS ea=0x109E717E8 size=0x4 mnemonic=MOV text=MOV             X1, X19
+  INS ea=0x109E717EC size=0x4 mnemonic=STR text=STR             XZR, [X1,#(qword_10D21A500 - 0x10D21A488)]!
+  INS ea=0x109E717F0 size=0x8 mnemonic=ADRL text=ADRL            X0, sub_1012D9820
+  INS ea=0x109E717F8 size=0x4 mnemonic=BL text=BL              sub_107C071CC
+  INS ea=0x109E717FC size=0x4 mnemonic=BL text=BL              sub_107C071F0
+  INS ea=0x109E71800 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E71804 size=0x4 mnemonic=B text=B               sub_107C071DC
+  COMPLETE_DISASSEMBLY_END
+  PSEUDOCODE_BEGIN
+  __int64 sub_109E717C8()
+  {
+    __int64 v0; // x0
+    __int64 v1; // x0
+  
+    v0 = sub_107C071E0();
+    if ( (_DWORD)v0 != 0 )
+    {
+      qword_10D21A508 = 0;
+      qword_10D21A500 = 0;
+      v1 = sub_107C071CC(sub_1012D9820, &qword_10D21A500);
+      v0 = sub_107C071F0(v1);
+    }
+    return sub_107C071DC(v0);
+  }
+  PSEUDOCODE_END
+
+FINAL SUMMARY
+CP79_STATUS=COMPLETE
+GLOBALS_INSPECTED=3
+GLOBAL_XREFS_TOTAL=16
+UNIQUE_OWNER_FUNCTIONS=6
+OWNER_FUNCTIONS_INSPECTED=6
+OWNER_FUNCTIONS_WITH_DECODE_ERRORS_OR_TRUNCATION=0
+OFFSET_0X30_MEMORY_OPERANDS=3
+INDIRECT_BR_OR_BLR=3
+FUNCTIONS_WITH_BOTH_PATTERNS=2
+DATA_FLOW_FROM_OFFSET_0X30_TO_INDIRECT_BRANCH=NOT_ESTABLISHED_BY_THIS_INVENTORY
+IDB_MODIFIED=NO
+RENAMES=0 COMMENTS=0 PATCHES=0 TYPES=0 ENUMS=0 STRUCTURES=0 SEGMENTS=0 FLAGS=0 FUNCTIONS_CREATED=0 XREFS_CREATED=0 DATA_ITEMS_CREATED=0
+CORE_READ=NO SQLITE_READ=NO LIVE_PROCESS_ACCESS=NO DEBUGGER_USED=NO FRIDA_USED=NO GAME_MEMORY_WRITTEN=NO
+CONSTRUCTFN_IDENTIFIED=NO
+FPropertyLayoutValidated=NO
+STAGE_2=OPEN
+STAGE_3_UFUNCTION=BLOCKED
