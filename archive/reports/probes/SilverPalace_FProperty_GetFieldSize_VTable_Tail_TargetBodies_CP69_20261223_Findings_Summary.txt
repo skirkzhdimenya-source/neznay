@@ -1,0 +1,54 @@
+SILVER PALACE FPROPERTY CP69 VTABLE TAIL TARGET-BODY FINDINGS SUMMARY
+Date: 2026-12-23
+ROADMAP_ITEM=2_FField_FProperty
+RESULT=REAL_IDA_STATIC_INTEGRATION_COMPLETE
+GETFIELDSIZE_IDENTIFIED=NO
+FPropertyLayoutValidated=NO
+STAGE_2=OPEN
+STAGE_3_UFUNCTION=BLOCKED
+
+PRIMARY_REPORT=archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Tail_TargetBodies_CP69_20261223_043220.txt
+PRIMARY_REPORT_GIT_BLOB=e9c0dfc11efe30167ff39cd3a4e6bfb05fec440f
+PRIMARY_REPORT_GITHUB=https://github.com/skirkzhdimenya-source/neznay/blob/main/archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Tail_TargetBodies_CP69_20261223_043220.txt
+
+A. REAL IDA RUN / INTEGRITY
+- Actual image base: 0x100000000.
+- The exact saved matrix was checked: 40 vtable windows, 431 qword rows, 310 function-pointer rows, 206 unique function targets.
+- Nine targets already covered by the earlier common-span body report were skipped; 197 new function bodies were inspected.
+- Exact qword/function target and boundary validation completed without reported mismatch.
+- 197/197 bodies decoded completely; zero decode failures; zero FuncItems errors.
+- Hex-Rays: 197/197 OK; zero truncations, missing pseudocode, errors or unavailable results.
+- IDB_MODIFIED=NO. No renames, comments, byte patches, type or structure changes.
+- No process attach, live-memory read, game-memory write, core/SQLite read or debugger use.
+
+B. HIGH-CONFIDENCE VIRTUAL-METHOD IDENTIFICATIONS (NOT GetFieldSize)
+1. Vtable offset +0x1A0:
+   Numeric property implementations return 1 for FloatProperty/DoubleProperty and 0 for integral property classes (Byte, Int8/16/32/64, UInt16/32/64).
+   This matches FNumericProperty::IsFloatingPoint().
+   Representative targets: Float 0x1012A6BA4; Double 0x1012A8130; Int 0x1012A18D8; Byte 0x10129FDE4.
+
+2. Vtable offset +0x1A8:
+   The inverse result pattern: 0 for FloatProperty/DoubleProperty and 1 for integral property classes.
+   This matches FNumericProperty::IsInteger().
+   Representative targets: Float 0x1012A6BAC; Double 0x1012A8138; Int 0x1012A18E0; Byte 0x10129FDEC.
+
+3. Vtable offset +0x1B0:
+   Most numeric-property classes share 0x1013B5924, a two-instruction function returning null.
+   ByteProperty uses 0x1013A28F4, which returns *(QWORD *)(this + 0x70).
+   This matches FNumericProperty::GetIntPropertyEnum(): null for ordinary numeric properties and the ByteProperty enum member for FByteProperty.
+   The class API/semantics match the official Unreal Engine 5.5 FNumericProperty documentation:
+   https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/CoreUObject/UObject/FNumericProperty?application_version=5.5
+
+These are semantic API-equivalence identifications from target-body behavior cross-checked against the public API, not IDA labels or a claim that the exact game source revision is available. The IDB remains unchanged.
+
+C. GetFieldSize RESULT
+- The target-body report classifies 26 functions as pure immediate scalar-return candidates and four as immediate scalar-write-with-return candidates.
+- The numeric pure-return groups at +0x1A0/+0x1A8 are boolean category predicates; +0x1B0 is an enum-pointer getter.
+- No inspected target in this +0x1A0..+0x1F8 tail window is established as FField/FProperty object size or concrete allocation size.
+- Keep the +0x160 payload/value-width family separate; it is not object-allocation size.
+- This result closes the bounded tail-body inspection, not Stage 2.
+
+D. NEXT
+Stop scanning this +0x1A0..+0x1F8 tail window for GetFieldSize. Trace the actual FField::GetFieldSize / concrete field-size path from FFieldClass construction/registration and allocation behavior in the existing static IDA database. Do not rename IDA items, inspect live process memory, create another dump, or proceed to UFunction until the Stage 2 layout gate is independently met.
+
+CP69_TAIL_TARGET_BODY_RECON=READ_ONLY_STATIC_COMPLETE
