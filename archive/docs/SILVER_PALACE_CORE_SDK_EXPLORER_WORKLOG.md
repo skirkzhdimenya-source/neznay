@@ -8651,3 +8651,82 @@ Final repository readback:
 - Worklog and all updated files were fetched back and hash-checked.
 
 No Stage 2 advancement: `GETFIELDSIZE_IDENTIFIED=NO`, `FPropertyLayoutValidated=NO`, Stage 2 OPEN, Stage 3/UFunction BLOCKED. Real IDA integration remains NOT RUN.
+
+
+## CP71 actual IDA result — input passed, FFieldClass anchor failed, static data xrefs isolated (2026-12-23)
+
+The user uploaded the CP71 finalization receipt. The actual report was fetched from the exact archived path and the Git blob matched the receipt:
+- `archive/reports/probes/SilverPalace_FFieldClass_Registration_Construction_CP71_20261223_051013.txt`
+- Blob `56021954741f1dca725d3dd02f0f3f3be86b65ad`; 45,397 bytes in the receipt.
+- `IDB_MODIFIED=NO`; report archive readback verified; clipboard copy OK.
+
+Input identity passed:
+- File size 223,521,760 bytes.
+- SHA-256 `978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b`.
+- Imagebase `0x100000000`.
+
+**The ByteProperty FFieldClass anchor did not map in the actual IDB.**
+- CP51 runtime/core VA: `0x10D6EBB50`.
+- CP71 tried static EA `0x10D21BB50` after subtracting `0x4D0000`.
+- IDA returned `ANCHOR_SEGMENT=None`, no segment coverage of 0x20 bytes, and 32 bytes of `FF`.
+- Anchor raw-byte match NO; descriptor xref enumeration and 0x80-byte observation window SKIPPED.
+- This is not proof the descriptor object is absent. It means this EA is not a verified mapping in the current static IDB. Do not retry by guessing another slide/address.
+
+String xref findings:
+- 26 property-related string objects found.
+- 40 total xref rows.
+- 25 code references to one function `HYP_NameRegistry_Init` at `0x101182B5C–0x10118438C`, size `0x1830`.
+- The observed instruction prefix passes property name strings to `HYP_NameRegistry_FindOrAdd` at `0x10118438C` and stores returned 32-bit values in an indexed name array. That confirms the observed prefix is name-registry initialization, not FFieldClass construction.
+- 15 xrefs are data cells, split across the `0x10CAF...` and `0x10B7F...` regions. Exact rows and addresses are in the CP72 input contract below.
+- Name-registry function body was capped at 180 instructions; pseudocode at 8,000 characters, both incomplete/truncated.
+
+CP71 consumer defect found from its actual output:
+- It printed direct call-site rows to `0x10118438C`, but `DIRECT_CALLEE_INVENTORY count=0`.
+- Source review showed the aggregation loop was incorrectly indented beneath the condition `len(candidate_starts) > MAX_CANDIDATE_FUNCTIONS`.
+- Corrected consumer source:
+  - `archive/source/tools/core_sdk_explorer/ffieldclass_registration_construction_trace_cp71.py`
+  - commit `f1cc9d92e317db8ff6373c5cf23f217879b71c33`
+  - blob `2a77d0f846b2fcdfcc5c52780f242316e38cc3cf`
+- Regression harness:
+  - `archive/source/tools/core_sdk_explorer/test_ffieldclass_registration_construction_trace_cp71.py`
+  - commit `329ed81b84b3e91755a6272b19dd5d755fe20ecb`
+  - blob `f1d7b1dadbe04aee70daaf10acfa6ae7452843bd`
+- The combined CP71/CP72 workflow below passed the corrected CP71 regression.
+
+## CP72 static property-name data-xref reconciliation — consumer ready for real IDA integration (2026-12-23)
+
+Input contract committed before the CP72 consumer:
+- `archive/docs/CP72_STATIC_PROPERTY_NAME_DATA_XREF_RECON_CONTRACT.md`
+- Final contract blob `2357717a138932c8439c53b03ec6b9727f04f7fa`.
+
+CP72 source:
+- `archive/source/tools/core_sdk_explorer/ffieldclass_data_xref_reconciliation_cp72.py`
+- Blob `34c4bdb204e6059fb678062f87a7a12fd5b27b71`.
+
+CP72 preflight harness:
+- `archive/source/tools/core_sdk_explorer/test_ffieldclass_data_xref_reconciliation_cp72.py`
+- Blob `e0c3b165d043c2af84905ecd8b6bf275947a57b3`.
+
+CP72 source is based on the actual 15 data-xref rows in the CP71 report. It:
+- rechecks 9 exact property-name strings and all 15 expected `XrefsTo` source-cell relationships;
+- reads clipped local windows around each cell, groups overlapping windows only when the exact segment identity matches, and records raw bytes/qwords;
+- classifies each qword conservatively, and captures `XrefsFrom` plus incoming `XrefsTo` at each exact source cell;
+- inspects the full bounded body/decompiler output for `HYP_NameRegistry_Init` and `HYP_NameRegistry_FindOrAdd` separately from any FFieldClass claim;
+- checks executable size/SHA and imagebase before substantive analysis;
+- performs no IDB mutation, core/SQLite read, process attach, debugger, live-memory read or game-memory write;
+- creates a unique report and receipt, copies the report, and attempts verified archival through the authenticated `gh` CLI.
+
+Combined CP71/CP72 preflight:
+- GitHub Actions run [51245841701](https://github.com/skirkzhdimenya-source/neznay/actions/runs/51245841701).
+- Tested commit `265df9776e685e6d187408092919e46f8f222269`.
+- Python 3.11.18.
+- CP71 source/test `py_compile`: PASS.
+- CP72 source/test `py_compile`: PASS.
+- Corrected CP71 direct-callee aggregation regression: PASS; CP71 mock preflight 6/6 PASS.
+- CP72 mock preflight 6/6 PASS.
+- Workflow conclusion SUCCESS.
+- Preflight record: `archive/reports/probes/SilverPalace_FFieldClass_Data_Xref_CP72_Preflight_20261223.txt`, blob `7cf0787805c7718131c65d40adb26566429304d0`.
+
+**Real CP72 IDA integration is NOT RUN.** The next handoff is one run in the existing SilverPalaceClient IDA database using the immutable CP72 source. The actual report must show the live status of the 15 xrefs, data segments/windows, qword contents, incoming/outgoing references and NameRegistry function boundaries before any table interpretation.
+
+State unchanged: `FIELDCLASS_REGISTRY_IDENTIFIED=NO`; `CONSTRUCTFN_IDENTIFIED=NO`; `ALLOCATION_SIZE_IDENTIFIED=NO`; `GETFIELDSIZE_IDENTIFIED=NO`; `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
