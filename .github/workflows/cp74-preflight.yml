@@ -4,6 +4,9 @@ on:
   push:
     paths:
       - ".github/workflows/cp74-preflight.yml"
+      - "archive/source/tools/core_sdk_explorer/ffieldclass_parent_target_and_callback_pointer_recon_cp74.py"
+      - "archive/source/tools/core_sdk_explorer/test_ffieldclass_parent_target_and_callback_pointer_recon_cp74.py"
+      - "archive/source/tools/core_sdk_explorer/ffieldclass_parent_target_and_callback_pointer_recon_cp74_runner.py"
 
 permissions:
   contents: read
