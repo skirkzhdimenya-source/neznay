@@ -10201,3 +10201,16 @@ Native +0xD8 entries must be exported as native function/exec-thunk addresses, n
 - The previous CP84 `RETURN_VALUE_OFFSET_VALIDATED=NO` status remains unchanged until the callable-only reclassification is formally documented. CP84R1 proves the five +0xB8 exceptions are CDOs, not ordinary callable functions. Reconcile this with the 9,882 direct return-field matches + 13,201 no-return sentinel rows (23,083 callable canonical rows) before declaring UFunction Stage 3 closed.
 - After the native-address export and formal callable-only +0xB8 closure, proceed to roadmap Stage 4 (UClass/UStruct/UEnum). No bulk IDA renames are authorized by this result.
 
+
+## CP86 — native UFunction address map (implementation prepared)
+
+- Source: `archive/source/tools/core_sdk_explorer/ufunction_native_address_map_cp86.py`
+- Source blob: `8566a64db308a1c51f04cd28232beefe4632b395`
+- Implementation commit: `c711aaf7dd585ac53081920373a6148399c6925e`
+- Status: `PREPARED_NOT_RUN`. The real integration run must use the exact local CP32/CP39 copies in `~/SilverPalace_Core_SDK_Archive/`.
+- CP32 and CP39 inputs are pinned by exact size, SHA-256, Git blob, JSONL record counts and producer manifest contracts. The exporter joins each CP39 UFunction to its CP32 sdk_type and its `outer_ref` to the owning UClass; it checks the raw +0xD8 sidecar against the QWORD decoded from the raw header.
+- The five CP84R1-confirmed `RF_ClassDefaultObject` rows are separated as CDO exclusions. The two callable-canonical population controls are strict: `FUNC_Native=0x400` must produce 19,327 rows; bit-clear must produce 3,756 rows. Any mismatch exits before writing the CSV and prints actual, expected and delta.
+- One combined CSV is written to `archive/data/SilverPalace_UFunction_Native_Address_Map_CP86_20261223.csv`; its report is written to `archive/reports/probes/SilverPalace_UFunction_Native_Address_Map_CP86_20261223.txt`.
+- `SharedAddress` is computed by counting canonical callable UFunctions per +0xD8 target; aliases do not increase that count. `AutoRenameEligible` is true only for native canonical rows with `SharedAddress=false`. Aliases and CDOs are not rename candidates.
+- Uses CP40's already completed full-population exact-function-entry validation. Does not open or modify IDA, rename functions, read the core, or attach to a live process. CP85 and CP85R1 remain deferred/not run.
+- UFunction Stage 3 remains open pending the successful CP86 local run and the separate callable-only ReturnValueOffset closure.
