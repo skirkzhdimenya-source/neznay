@@ -9339,15 +9339,15 @@ Repository state at this CP77 preparation append:
 ### Revised CP77 scope and output discipline
 
 - Existing consumer path retained: `archive/source/tools/core_sdk_explorer/ffieldclass_registration_callback_flow_cp77.py`.
-- Revised source commit: `bdde7aeb680eb5269707115fa84add0a9a3e062f`.
-- Revised source Git blob: `dbd05e857e139acbd9d6e798fe220513797c9d9b`.
+- Final revised source commit: `b08621120d648332c09854ee777dd620e2294d21`.
+- Final source Git blob: `f918b4edb0955fd9177675575128eb99fb47458a`.
 - Report metadata now combines the pinned CP76 provenance dictionary with its parsed counters before report construction.
-- The collector no longer chooses the last `B` instruction after an `ADRL X5` as a presumed helper. It records every direct `B`, `BL` and conditional `B.*` destination after each ADRL X5 reference, preserving source address, target address, instruction text, and owner-function-relative relation.
+- The collector no longer chooses the last `B` instruction after an `ADRL X5` as a presumed helper. It records every direct `B`, `BL`, conditional `B.*`, `CBZ`, `CBNZ`, `TBZ` and `TBNZ` destination after each ADRL X5 reference, preserving source address, target address, instruction text, and owner-function-relative relation. Register-indirect `BR`/`BLR` remain in the full disassembly without invented destinations.
 - Each unique destination receives read-only segment and IDA function-boundary/name information. This pass does not select or decompile helper bodies; the candidate list must be reviewed from the actual report before the next targeted investigation.
 - If a pinned CP75/CP76 local `/tmp` copy is absent, the consumer streams that exact archived report from GitHub into memory and still verifies its byte count, SHA-256 and Git blob. It does not create local replacement copies.
 - A successful run now creates one local full-report file, copies it to the clipboard and archives that one report. It does not create a terminal-log file, finalization receipt, JSON upload-body files or a `cp77_archive_*` directory. The GitHub request body is streamed through `gh api --input -`.
 - The CP77-specific parser-only test module was removed: it did not cover IDA-side collection and is not used as evidence for this probe.
-- Updated contract: `archive/docs/CP77_FFIELDCLASS_REGISTRATION_CALLBACK_FLOW_CONTRACT.md`, commit `13642c9f72531e275cc325c70d62bbc6533e21d2`, blob `cf0673282d841076fcd16f24f5670497a30e5042`.
+- Updated contract: `archive/docs/CP77_FFIELDCLASS_REGISTRATION_CALLBACK_FLOW_CONTRACT.md`, final commit `e77150cebcfb833d45fef3d456a06f105defea33`, blob `13f0ac124c430a3792fae2730502652e16b343ef`.
 - Test-module deletion commit: `61d01cdcc6621421f593c731923c6cd0c4669a0d`.
 
 ### Current research state
