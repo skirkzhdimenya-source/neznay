@@ -9454,7 +9454,7 @@ These 924 values are therefore outside the corresponding allocated FProperty obj
 
 ## CP80 prepared — unified offline FField/FProperty layout integration from CP37/CP38 — 2026-12-23
 
-**Status: PREPARED_NOT_RUN.** This is the first integrated consumer for the Stage-2 canonical and nested populations after CP79. Source is committed and read back; no local py_compile, self-test, SQLite read, full integration, or archive run has yet been performed. Do not mark Stage 2 closed until the user-run report passes all gates.
+**Status: FIRST_ATTEMPT_FAILED; CORRECTED_SOURCE_PREPARED_NOT_RUN.** This is the first integrated consumer for the Stage-2 canonical and nested populations after CP79. The first user-side execution passed py_compile, embedded self-tests, CP37/CP38 identity checks and SQLite quick_check, then failed at the first canonical row because CP80 compared an 8-byte value where the actual CP15 producer contract reads 4-byte flags. The corrected immutable source is committed and read back, but has not yet been rerun on the user's actual databases. Do not mark Stage 2 closed until the corrected run passes all gates.
 
 ### Scope and exact inputs
 
@@ -9505,7 +9505,7 @@ The single command downloads the immutable source, verifies its Git blob, compil
 
     curl -fsSL 'https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/5988e8692996e043767a91e71b73ec6369b1d909/archive/source/tools/core_sdk_explorer/fproperty_layout_integration_cp80.py' -o /tmp/sp_cp80_layout_integration.py && test "$(git hash-object /tmp/sp_cp80_layout_integration.py)" = '84207b0af0a9d3e7b8fd71830c062badce07af01' && python3 -m py_compile /tmp/sp_cp80_layout_integration.py && python3 /tmp/sp_cp80_layout_integration.py
 
-Execution status at preparation: SOURCE_COMMITTED_AND_READ_BACK=YES; PY_COMPILE=NOT_RUN; SELF_TESTS=NOT_RUN; INTEGRATION_TESTED=NOT_RUN; FPropertyLayoutValidated=NO; Stage 2 remains OPEN pending the real CP80 result.
+Execution status: FIRST_ATTEMPT_PY_COMPILE=PASS; FIRST_ATTEMPT_SELF_TESTS=PASS; CP37_CP38_INPUT_IDENTITY_AND_QUICK_CHECK=PASS; FIRST_INTEGRATION=FAILED_ON_64_BIT_VS_32_BIT_FLAGS_WIDTH; FAILURE_REPORT_ARCHIVE_READBACK=404; FPropertyLayoutValidated=NO. Corrected source readback=PASS; POST_CORRECTION_PY_COMPILE=NOT_VERIFIED; POST_CORRECTION_SELF_TESTS=NOT_VERIFIED; POST_CORRECTION_FULL_INTEGRATION=NOT_RUN. Stage 2 remains OPEN pending the corrected CP80 result.
 
 
 ### CP80 first execution — producer-width mismatch found and corrected — 2026-12-23
