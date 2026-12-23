@@ -55,5 +55,5 @@ jobs:
 
       - name: Run consumer and registry-staging mock tests
         env:
-          CP73_RUNNER_LOCAL_PATH: \${{ github.workspace }}/archive/source/tools/core_sdk_explorer/ffieldclass_descriptor_tail_recon_cp73_runner.py
+          CP73_RUNNER_LOCAL_PATH: ${{ github.workspace }}/archive/source/tools/core_sdk_explorer/ffieldclass_descriptor_tail_recon_cp73_runner.py
         run: python archive/source/tools/core_sdk_explorer/test_ffieldclass_descriptor_tail_recon_cp73.py
