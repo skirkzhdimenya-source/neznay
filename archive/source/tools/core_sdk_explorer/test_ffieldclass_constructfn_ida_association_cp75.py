@@ -129,6 +129,7 @@ class CP75Tests(unittest.TestCase):
             for name in (
                 "ida_segment", "ida_bytes", "ida_funcs", "ida_ua",
                 "idautils", "idc", "ida_nalt", "IDA_API_AVAILABLE",
+                "MAX_FUNCTION_INSTRUCTIONS",
             )
         }
 
