@@ -82,6 +82,6 @@ The user snippet includes canonical and alias rows together. CP41 shows 28 of th
 
 STATUS
 ------
-This independent population cross-check makes the separately prepared CP85R1 recomputation unnecessary for the same basic cross-tab. CP40 already covers the exact-IDА-entry check for every non-NULL +0xD8 target, making the separate two-xref CP85 trace optional for the requested native-address export. Do not retroactively label the unexecuted CP85/CP85R1 scripts as run.
+This independent population cross-check makes the separately prepared CP85R1 recomputation unnecessary for the same basic cross-tab. CP40 already covers the exact-IDA-entry check for every non-NULL +0xD8 target, making the separate two-xref CP85 trace optional for the requested native-address export. Do not retroactively label the unexecuted CP85/CP85R1 scripts as run.
 
 Recommended next bounded task: create a reproducible offline native UFunction address map from pinned CP39 + CP32, exporting owner class, function name, raw flags, native-bit state, runtime +0xD8, IDA EA after subtracting 0x4D0000, canonical/alias provenance, CDO status and CP40 exact-entry evidence. Keep FunctionFlags/FUNC_Native/Func labels as high-confidence evidence-backed candidates until the version-specific semantic overlay explicitly promotes them.
