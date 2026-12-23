@@ -1,0 +1,305 @@
+SILVER PALACE FFIELDCLASS PARENT-TARGET / CALLBACK-POINTER RECONNAISSANCE — CP74
+Purpose: resolve only the six raw +0x20 targets and characterize the 31 raw +0x30 targets.
+All qword meanings remain unassigned; executable mapping is not proof of function identity.
+CP73_REPORT_PATH=archive/reports/probes/SilverPalace_FFieldClass_Descriptor_Tail_CP73_20261223_054153_20021.txt
+CP73_REPORT_COMMIT=dd5dc4fa361d465e91ba361c89ebf81ddea980c6
+CP73_REPORT_GIT_BLOB=8ea8d4d03e4c699c5585de1309adf7d4dd92e1ec
+CONTRACT_PATH=archive/docs/CP74_FFIELDCLASS_PARENT_TARGET_AND_CALLBACK_POINTER_RECON_CONTRACT.md
+CONTRACT_BLOB=ba04a90b83f0b78ac47cf08e86dfc482ca06e1c1
+CP74_TAG=20261223_072435_54913
+CP73_REPORT_BYTES=45067
+CP73_REPORT_SHA256=7b3cad15b122f4187e3e3a570f4f37bc02a86f5d140e84b9b173b71c6d303f39
+CP73_REPORT_GIT_BLOB=8ea8d4d03e4c699c5585de1309adf7d4dd92e1ec
+CORE_EXPECTED_BYTES=11733532672
+SOURCE_DESCRIPTOR_ROWS=31
+PARENT_TARGETS_UNIQUE=6
+CODE_TARGETS_EXPECTED=31
+NO_IDA_SLIDE_CONVERSION=YES
+NO_FUNCTION_SEMANTICS_ASSIGNED=YES
+Core=/Users/denisrazuvaev/sp.multikey.core
+CoreBytes=11733532672
+DatasetBytes=61276873
+DatasetSHA256=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
+UCLASSSelected=8576
+USCRIPTSTRUCTSelected=8956
+UFUNCTIONSelected=23141
+MachCPUType=0x100000C
+CoreSegmentCount=9736
+ComputedSlide=0x4D0000
+RuntimeArrayAddress=0x10DA05EB8
+NameCurrentBlock=174
+NameCurrentCursor=0x9348
+InitializedNameBlocks=175
+KNOWN_FNAME_CONTROLS=2/2
+
+SOURCE UObject / FUObjectItem RECIPROCAL VALIDATION
+VerifiedUCLASS=8576/8576
+VerifiedUSCRIPTSTRUCT=8956/8956
+VerifiedUFUNCTION=23141/23141
+TotalVerified=40673
+
+PARENT_TARGET va=0x10D6EB710 source_rows=13 expected_name=UNSPECIFIED
+  TARGET_STATUS=OK
+  TARGET_SEGMENT=index=3 name= vm=0x10D5D0000 vmsize=0x4E0000 fileoff=0xD214000 filesize=0x4E0000 maxprot=0x3 initprot=0x3
+  FNAME_ID=0x00002A2A
+  FNAME_DECODE_STATUS=OK
+  DECODED_NAME=Property
+  RAW_PREFIX_0x20=2a2a000000000000008000000000000001800000000000000000000000000000
+
+PARENT_TARGET va=0x10D6EB790 source_rows=4 expected_name=UNSPECIFIED
+  TARGET_STATUS=OK
+  TARGET_SEGMENT=index=3 name= vm=0x10D5D0000 vmsize=0x4E0000 fileoff=0xD214000 filesize=0x4E0000 maxprot=0x3 initprot=0x3
+  FNAME_ID=0x0002E085
+  FNAME_DECODE_STATUS=OK
+  DECODED_NAME=ObjectPropertyBase
+  RAW_PREFIX_0x20=85e0020000000000000000040000000001800004000000000000000000000000
+
+PARENT_TARGET va=0x10D6EBDD0 source_rows=10 expected_name=UNSPECIFIED
+  TARGET_STATUS=OK
+  TARGET_SEGMENT=index=3 name= vm=0x10D5D0000 vmsize=0x4E0000 fileoff=0xD214000 filesize=0x4E0000 maxprot=0x3 initprot=0x3
+  FNAME_ID=0x0002E08F
+  FNAME_DECODE_STATUS=OK
+  DECODED_NAME=NumericProperty
+  RAW_PREFIX_0x20=8fe0020000000000000000010000000001800001000000000000000000000000
+
+PARENT_TARGET va=0x10D6EBCD0 source_rows=2 expected_name=UNSPECIFIED
+  TARGET_STATUS=OK
+  TARGET_SEGMENT=index=3 name= vm=0x10D5D0000 vmsize=0x4E0000 fileoff=0xD214000 filesize=0x4E0000 maxprot=0x3 initprot=0x3
+  FNAME_ID=0x00000079
+  FNAME_DECODE_STATUS=OK
+  DECODED_NAME=MulticastDelegateProperty
+  RAW_PREFIX_0x20=7900000000000000000000020000000001800002000000000000000000000000
+
+PARENT_TARGET va=0x10D6EC090 source_rows=1 expected_name=ObjectProperty
+  TARGET_STATUS=OK
+  TARGET_SEGMENT=index=3 name= vm=0x10D5D0000 vmsize=0x4E0000 fileoff=0xD214000 filesize=0x4E0000 maxprot=0x3 initprot=0x3
+  FNAME_ID=0x00000020
+  FNAME_DECODE_STATUS=OK
+  DECODED_NAME=ObjectProperty
+  RAW_PREFIX_0x20=2000000000000000000001000000000001800104000000000000000000000000
+
+PARENT_TARGET va=0x10D6EC190 source_rows=1 expected_name=SoftObjectProperty
+  TARGET_STATUS=OK
+  TARGET_SEGMENT=index=3 name= vm=0x10D5D0000 vmsize=0x4E0000 fileoff=0xD214000 filesize=0x4E0000 maxprot=0x3 initprot=0x3
+  FNAME_ID=0x00000091
+  FNAME_DECODE_STATUS=OK
+  DECODED_NAME=SoftObjectProperty
+  RAW_PREFIX_0x20=9100000000000000000000200000000001800024000000000000000000000000
+
+RAW +0x20 LINKS — NO MEMBER SEMANTICS ASSIGNED
+RAW_LINK source=EnumProperty source_va=0x10D6EA640 offset=+0x20 target_va=0x10D6EB710 target_name=Property target_status=OK
+RAW_LINK source=FieldPathProperty source_va=0x10D6EA6C0 offset=+0x20 target_va=0x10D6EB710 target_name=Property target_status=OK
+RAW_LINK source=ArrayProperty source_va=0x10D6EB750 offset=+0x20 target_va=0x10D6EB710 target_name=Property target_status=OK
+RAW_LINK source=BoolProperty source_va=0x10D6EBB10 offset=+0x20 target_va=0x10D6EB710 target_name=Property target_status=OK
+RAW_LINK source=ByteProperty source_va=0x10D6EBB50 offset=+0x20 target_va=0x10D6EBDD0 target_name=NumericProperty target_status=OK
+RAW_LINK source=ClassProperty source_va=0x10D6EBB90 offset=+0x20 target_va=0x10D6EC090 target_name=ObjectProperty target_status=OK
+RAW_LINK source=DelegateProperty source_va=0x10D6EBBD0 offset=+0x20 target_va=0x10D6EB710 target_name=Property target_status=OK
+RAW_LINK source=InterfaceProperty source_va=0x10D6EBC10 offset=+0x20 target_va=0x10D6EB710 target_name=Property target_status=OK
+RAW_LINK source=LazyObjectProperty source_va=0x10D6EBC50 offset=+0x20 target_va=0x10D6EB790 target_name=ObjectPropertyBase target_status=OK
+RAW_LINK source=MapProperty source_va=0x10D6EBC90 offset=+0x20 target_va=0x10D6EB710 target_name=Property target_status=OK
+RAW_LINK source=MulticastInlineDelegateProperty source_va=0x10D6EBD10 offset=+0x20 target_va=0x10D6EBCD0 target_name=MulticastDelegateProperty target_status=OK
+RAW_LINK source=MulticastSparseDelegateProperty source_va=0x10D6EBD50 offset=+0x20 target_va=0x10D6EBCD0 target_name=MulticastDelegateProperty target_status=OK
+RAW_LINK source=NameProperty source_va=0x10D6EBD90 offset=+0x20 target_va=0x10D6EB710 target_name=Property target_status=OK
+RAW_LINK source=Int8Property source_va=0x10D6EBE10 offset=+0x20 target_va=0x10D6EBDD0 target_name=NumericProperty target_status=OK
+RAW_LINK source=Int16Property source_va=0x10D6EBE50 offset=+0x20 target_va=0x10D6EBDD0 target_name=NumericProperty target_status=OK
+RAW_LINK source=IntProperty source_va=0x10D6EBE90 offset=+0x20 target_va=0x10D6EBDD0 target_name=NumericProperty target_status=OK
+RAW_LINK source=Int64Property source_va=0x10D6EBED0 offset=+0x20 target_va=0x10D6EBDD0 target_name=NumericProperty target_status=OK
+RAW_LINK source=UInt16Property source_va=0x10D6EBF10 offset=+0x20 target_va=0x10D6EBDD0 target_name=NumericProperty target_status=OK
+RAW_LINK source=UInt32Property source_va=0x10D6EBF50 offset=+0x20 target_va=0x10D6EBDD0 target_name=NumericProperty target_status=OK
+RAW_LINK source=UInt64Property source_va=0x10D6EBF90 offset=+0x20 target_va=0x10D6EBDD0 target_name=NumericProperty target_status=OK
+RAW_LINK source=FloatProperty source_va=0x10D6EBFD0 offset=+0x20 target_va=0x10D6EBDD0 target_name=NumericProperty target_status=OK
+RAW_LINK source=DoubleProperty source_va=0x10D6EC010 offset=+0x20 target_va=0x10D6EBDD0 target_name=NumericProperty target_status=OK
+RAW_LINK source=ObjectProperty source_va=0x10D6EC090 offset=+0x20 target_va=0x10D6EB790 target_name=ObjectPropertyBase target_status=OK
+RAW_LINK source=OptionalProperty source_va=0x10D6EC0D0 offset=+0x20 target_va=0x10D6EB710 target_name=Property target_status=OK
+RAW_LINK source=SetProperty source_va=0x10D6EC110 offset=+0x20 target_va=0x10D6EB710 target_name=Property target_status=OK
+RAW_LINK source=SoftClassProperty source_va=0x10D6EC150 offset=+0x20 target_va=0x10D6EC190 target_name=SoftObjectProperty target_status=OK
+RAW_LINK source=SoftObjectProperty source_va=0x10D6EC190 offset=+0x20 target_va=0x10D6EB790 target_name=ObjectPropertyBase target_status=OK
+RAW_LINK source=StructProperty source_va=0x10D6EC1D0 offset=+0x20 target_va=0x10D6EB710 target_name=Property target_status=OK
+RAW_LINK source=WeakObjectProperty source_va=0x10D6EC210 offset=+0x20 target_va=0x10D6EB790 target_name=ObjectPropertyBase target_status=OK
+RAW_LINK source=StrProperty source_va=0x10D6ECDF0 offset=+0x20 target_va=0x10D6EB710 target_name=Property target_status=OK
+RAW_LINK source=TextProperty source_va=0x10D6ECE30 offset=+0x20 target_va=0x10D6EB710 target_name=Property target_status=OK
+
+RAW +0x30 TARGET SEGMENT / BYTE OBSERVATIONS
+CODE_TARGET source=EnumProperty source_va=0x10D6EA640 offset=+0x30 target_va=0x1017A6654
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=FieldPathProperty source_va=0x10D6EA6C0 offset=+0x30 target_va=0x1017AB9E4
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=ArrayProperty source_va=0x10D6EB750 offset=+0x30 target_va=0x10184B0E8
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=BoolProperty source_va=0x10D6EBB10 offset=+0x30 target_va=0x10186ECCC
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=ByteProperty source_va=0x10D6EBB50 offset=+0x30 target_va=0x101870634
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=ClassProperty source_va=0x10D6EBB90 offset=+0x30 target_va=0x101872DF0
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=DelegateProperty source_va=0x10D6EBBD0 offset=+0x30 target_va=0x101873C50
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=InterfaceProperty source_va=0x10D6EBC10 offset=+0x30 target_va=0x101875B74
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=LazyObjectProperty source_va=0x10D6EBC50 offset=+0x30 target_va=0x101876AF0
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff0301d1f65701a9f44f02a9fd7b03a9
+CODE_TARGET source=MapProperty source_va=0x10D6EBC90 offset=+0x30 target_va=0x101878FD0
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=MulticastInlineDelegateProperty source_va=0x10D6EBD10 offset=+0x30 target_va=0x101883A38
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff0301d1f65701a9f44f02a9fd7b03a9
+CODE_TARGET source=MulticastSparseDelegateProperty source_va=0x10D6EBD50 offset=+0x30 target_va=0x101884334
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff0301d1f65701a9f44f02a9fd7b03a9
+CODE_TARGET source=NameProperty source_va=0x10D6EBD90 offset=+0x30 target_va=0x1018843F0
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=Int8Property source_va=0x10D6EBE10 offset=+0x30 target_va=0x101884CF0
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=Int16Property source_va=0x10D6EBE50 offset=+0x30 target_va=0x101884E18
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=IntProperty source_va=0x10D6EBE90 offset=+0x30 target_va=0x101884F40
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=Int64Property source_va=0x10D6EBED0 offset=+0x30 target_va=0x101885068
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=UInt16Property source_va=0x10D6EBF10 offset=+0x30 target_va=0x101885190
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=UInt32Property source_va=0x10D6EBF50 offset=+0x30 target_va=0x1018852B8
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=UInt64Property source_va=0x10D6EBF90 offset=+0x30 target_va=0x1018853E0
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=FloatProperty source_va=0x10D6EBFD0 offset=+0x30 target_va=0x101885508
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=DoubleProperty source_va=0x10D6EC010 offset=+0x30 target_va=0x101885630
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=ObjectProperty source_va=0x10D6EC090 offset=+0x30 target_va=0x101886914
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff0301d1f65701a9f44f02a9fd7b03a9
+CODE_TARGET source=OptionalProperty source_va=0x10D6EC0D0 offset=+0x30 target_va=0x10188838C
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=SetProperty source_va=0x10D6EC110 offset=+0x30 target_va=0x1018920A8
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=SoftClassProperty source_va=0x10D6EC150 offset=+0x30 target_va=0x101896630
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=SoftObjectProperty source_va=0x10D6EC190 offset=+0x30 target_va=0x101896FA0
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff0301d1f65701a9f44f02a9fd7b03a9
+CODE_TARGET source=StructProperty source_va=0x10D6EC1D0 offset=+0x30 target_va=0x101898ACC
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=WeakObjectProperty source_va=0x10D6EC210 offset=+0x30 target_va=0x10189C130
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff0301d1f65701a9f44f02a9fd7b03a9
+CODE_TARGET source=StrProperty source_va=0x10D6ECDF0 offset=+0x30 target_va=0x1018D293C
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+CODE_TARGET source=TextProperty source_va=0x10D6ECE30 offset=+0x30 target_va=0x1018D45FC
+  TARGET_STATUS=OK
+  SEGMENT=index=0 name= vm=0x1004D0000 vmsize=0xB580000 fileoff=0x114000 filesize=0xB580000 maxprot=0x5 initprot=0x5
+  VM_PROT_EXECUTE=YES
+  RAW_FIRST_0x10=ff8301d1fa6701a9f85f02a9f65703a9
+
+FINAL SUMMARY
+PARENT_TARGETS_TOTAL=6
+PARENT_TARGETS_COMPLETE=6
+CODE_TARGETS_TOTAL=31
+CODE_TARGETS_COMPLETE=31
+CODE_TARGETS_IN_EXECUTABLE_SEGMENT=31
+CP74_STATUS=COMPLETE
+CoreReadRequests=81403
+CoreReadSuccesses=81403
+CoreReadFailures=0
+CoreBytesReturned=4232417
+CORE_ACCESS=READ_ONLY
+CORE_MODIFIED=NO
+NEW_CORE_CAPTURE=NO
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+DEBUGGER_USED=NO
+GAME_MEMORY_WRITTEN=NO
+IDA_ACCESSED=NO
+SQLITE_ACCESSED=NO
+FIELDCLASS_REGISTRY_IDENTIFIED=NO
+CONSTRUCTFN_IDENTIFIED=NO
+ALLOCATION_SIZE_IDENTIFIED=NO
+GETFIELDSIZE_IDENTIFIED=NO
+FPropertyLayoutValidated=NO
+STAGE_2=OPEN
+STAGE_3_UFUNCTION=BLOCKED
