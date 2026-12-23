@@ -14,8 +14,8 @@ The source addresses are the xref-producing instruction addresses reported by CP
 ## Pinned source
 
 - Path: `archive/source/tools/core_sdk_explorer/ufunction_d8_dataref_trace_ida_cp85.py`
-- Immutable source commit: `b844d855e233c1d8c81cd341267ce87dc37bb828`
-- Git blob: `109f7c00688809346c4378f74f2d837fe75f3428`
+- Immutable source commit: `0e81e21e99fd47af8b3f21f4da9d9ea81e37332c`
+- Git blob: `0cbf03cfdf075e7dcbf4fcffe1c3441f0b1ce1b1`
 - Source readback from `main`: exact.
 - Self-contained; imports only Python standard library and IDAPython modules available in the active IDA session.
 
