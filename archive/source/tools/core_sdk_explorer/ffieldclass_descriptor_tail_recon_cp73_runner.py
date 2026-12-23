@@ -20,6 +20,15 @@ SOURCE_BLOB = "3afc831569c448a65083c00485e1841bb3dfa911"
 TEST_COMMIT = "b41ddea74dd51cd4f5054449d820af7b149be1b7"
 TEST_PATH = "archive/source/tools/core_sdk_explorer/test_ffieldclass_descriptor_tail_recon_cp73.py"
 TEST_BLOB = "4327b8ce52e165ebd6fad4eab3a058eeade70447"
+EVIDENCE_COMMIT = "489aa61a897fa0720050e4f32dd7b94cdcd55c07"
+EVIDENCE_FILES = [
+    ("CP73_CONTRACT", "archive/docs/CP73_FFIELDCLASS_DESCRIPTOR_TAIL_RECON_CONTRACT.md",
+     "208ac3419486d8af0a226b0c01b94d1bf3f6f475"),
+    ("CP69_INVENTORY", "archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Recon_CP69_20261222_171315_19005.txt",
+     "0a0421f7c5f6f00abf53602a5b66517cc3e003c2"),
+    ("CP15_REPORT", "archive/reports/probes/SilverPalace_FField_Full_Chain_Validation_20261220_122450.txt",
+     "76c2ba7a9f849aea21cb3e86c488468c83f29d2f"),
+]
 DEPENDENCY_COMMIT = "4473c89422e52eaa0e2eda2469b7a13e20c71c8c"
 DEPENDENCIES = [
     ("core_address_space_probe.py", "f073dfe9dc60ed9f03697c3d2a7985c7ab5ee147"),
@@ -285,6 +294,15 @@ def main_run():
         pathlib.Path(TEST_PATH).name, TEST_COMMIT, TEST_BLOB,
         "CP73_TEST", destination=TEST_FILE, path=TEST_PATH,
     )
+    evidence_paths = []
+    for label, remote_path, expected_blob in EVIDENCE_FILES:
+        evidence_paths.append(
+            download_pinned(
+                pathlib.Path(remote_path).name, EVIDENCE_COMMIT, expected_blob,
+                label, destination=WORK / pathlib.Path(remote_path).name,
+                path=remote_path,
+            )
+        )
     dependency_paths = []
     for index, (filename, expected_blob) in enumerate(DEPENDENCIES, start=1):
         dependency_paths.append(
