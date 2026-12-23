@@ -340,7 +340,7 @@ def instruction_rows(func: object) -> tuple[list[dict], str]:
             if ea < int(func.start_ea) or ea >= int(func.end_ea):
                 continue
             mnemonic = idc.print_insn_mnem(ea) or "UNKNOWN"
-            disasm = idc.get_disasm(ea) or ""
+            disasm = idc.generate_disasm_line(ea, 0) or ""
             size = int(idc.get_item_size(ea) or 0)
             rows.append({
                 "ea": ea,
@@ -436,7 +436,7 @@ def format_callsite(lines: list[str], row: dict) -> bool:
         fail(f"Direct-call owner boundary mismatch at 0x{row['site']:X}")
 
     mnemonic = (idc.print_insn_mnem(row["site"]) or "").upper()
-    disasm = idc.get_disasm(row["site"]) or ""
+    disasm = idc.generate_disasm_line(row["site"], 0) or ""
     operand_target = int(idc.get_operand_value(row["site"], 0))
     if mnemonic != "BL" or operand_target != row["target"]:
         fail(
