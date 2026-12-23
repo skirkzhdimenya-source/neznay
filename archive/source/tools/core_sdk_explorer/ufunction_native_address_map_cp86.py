@@ -518,12 +518,13 @@ def build(args):
         for role in ("CANONICAL_CALLABLE", "ALIAS", "CDO")
     }
 
+    all_canonical_rows = canonical_rows + cdo_rows
     canonical_delegatefunction_package_owners = sum(
-        1 for row in canonical_rows
+        1 for row in all_canonical_rows
         if row["FunctionObjectClass"] == "DelegateFunction" and row["OwnerKind"] == "Package"
     )
     canonical_luaoverride_owners = sum(
-        1 for row in canonical_rows if row["OwnerKind"] == "LuaOverridesClass"
+        1 for row in all_canonical_rows if row["OwnerKind"] == "LuaOverridesClass"
     )
     alias_luaoverride_owners = sum(
         1 for row in alias_rows if row["OwnerKind"] == "LuaOverridesClass"
