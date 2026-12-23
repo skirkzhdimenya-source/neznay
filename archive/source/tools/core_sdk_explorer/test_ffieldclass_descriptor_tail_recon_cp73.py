@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import hashlib
 import importlib.util
 import os
 import struct
@@ -314,6 +315,99 @@ class CP73Tests(unittest.TestCase):
             self.assertNotIn(token, source)
         self.assertNotIn("PTRACE_ATTACH", source)
         self.assertNotIn("process_vm_readv", source)
+
+
+    def load_runner_module(self, directory, payload):
+        runner_path = os.environ.get("CP73_RUNNER_LOCAL_PATH")
+        if not runner_path:
+            self.skipTest("Runner path not supplied by CP73 runner preflight")
+        spec = importlib.util.spec_from_file_location("cp73_runner_under_test", runner_path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        target = Path(directory) / "SilverPalace_UObject_Registry_20261220.jsonl.gz"
+        module.REGISTRY_LOCAL_PATH = target
+        module.REGISTRY_EXPECTED_BYTES = len(payload)
+        module.REGISTRY_EXPECTED_SHA256 = hashlib.sha256(payload).hexdigest()
+        git_header = b"blob " + str(len(payload)).encode("ascii") + b"\0"
+        module.REGISTRY_ARCHIVE_BLOB = hashlib.sha1(git_header + payload).hexdigest()
+        return module, target
+
+    def test_runner_file_hashes_and_existing_registry(self):
+        payload = b"exact-registry-fixture\n"
+        with tempfile.TemporaryDirectory() as directory:
+            runner, target = self.load_runner_module(directory, payload)
+            target.write_bytes(payload)
+            size, sha, blob = runner.file_hashes(target)
+            self.assertEqual(size, len(payload))
+            self.assertEqual(sha, runner.REGISTRY_EXPECTED_SHA256)
+            self.assertEqual(blob, runner.REGISTRY_ARCHIVE_BLOB)
+            result = runner.ensure_registry_dataset()
+            self.assertEqual(Path(result["path"]), target)
+            self.assertEqual(target.read_bytes(), payload)
+
+    def test_runner_downloads_and_atomically_stages_exact_registry(self):
+        payload = b"archived-registry-bytes\n"
+        with tempfile.TemporaryDirectory() as directory:
+            runner, target = self.load_runner_module(directory, payload)
+            captured = {}
+
+            def fake_download(label, args, check=False, env=None):
+                captured["label"] = label
+                captured["url"] = args[-3]
+                Path(args[-1]).write_bytes(payload)
+                return 0, ""
+
+            with mock.patch.object(runner, "run_capture", side_effect=fake_download):
+                result = runner.ensure_registry_dataset()
+            self.assertEqual(result["git_blob"], runner.REGISTRY_ARCHIVE_BLOB)
+            self.assertEqual(target.read_bytes(), payload)
+            self.assertIn(runner.REGISTRY_ARCHIVE_COMMIT, captured["url"])
+            self.assertIn(runner.REGISTRY_ARCHIVE_PATH, captured["url"])
+            self.assertEqual(captured["label"], "DOWNLOAD_REGISTRY_DATASET")
+            self.assertEqual(list(Path(directory).glob("*.partial")), [])
+
+    def test_runner_refuses_to_overwrite_mismatched_existing_registry(self):
+        payload = b"expected-registry\n"
+        wrong = b"preserve-existing-local-file\n"
+        with tempfile.TemporaryDirectory() as directory:
+            runner, target = self.load_runner_module(directory, payload)
+            target.write_bytes(wrong)
+            with self.assertRaises(RuntimeError):
+                runner.ensure_registry_dataset()
+            self.assertEqual(target.read_bytes(), wrong)
+
+    def test_runner_rejects_bad_download_and_cleans_temporary_file(self):
+        payload = b"expected-registry\n"
+        bad_payload = b"wrong-archive-payload\n"
+        with tempfile.TemporaryDirectory() as directory:
+            runner, target = self.load_runner_module(directory, payload)
+
+            def fake_download(label, args, check=False, env=None):
+                Path(args[-1]).write_bytes(bad_payload)
+                return 0, ""
+
+            with mock.patch.object(runner, "run_capture", side_effect=fake_download):
+                with self.assertRaises(RuntimeError):
+                    runner.ensure_registry_dataset()
+            self.assertFalse(target.exists())
+            self.assertEqual(list(Path(directory).glob("*.partial")), [])
+
+    def test_runner_refuses_target_race_without_overwrite(self):
+        payload = b"expected-registry\n"
+        race_payload = b"concurrent-file-preserved\n"
+        with tempfile.TemporaryDirectory() as directory:
+            runner, target = self.load_runner_module(directory, payload)
+
+            def fake_download(label, args, check=False, env=None):
+                Path(args[-1]).write_bytes(payload)
+                target.write_bytes(race_payload)
+                return 0, ""
+
+            with mock.patch.object(runner, "run_capture", side_effect=fake_download):
+                with self.assertRaises(RuntimeError):
+                    runner.ensure_registry_dataset()
+            self.assertEqual(target.read_bytes(), race_payload)
+            self.assertEqual(list(Path(directory).glob("*.partial")), [])
 
 
 if __name__ == "__main__":
