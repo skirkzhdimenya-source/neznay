@@ -16,7 +16,7 @@ import time
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-EXPECTED_J_BLOB = "14e89f27bdb478bc3e0357b42366823d5b2cc785"
+EXPECTED_J_BLOB = "2ede57ccf837a6f5d1c573ad6671acf51645057a"
 KNOWN_ROOT_DUPLICATE = "SilverPalace_FFieldClass_Registration_Callback_Flow_CP77_20261223_090620_63079.txt"
 KNOWN_ROOT_DUPLICATE_BLOB = "c628dec75007983065035ddc8c4024a05e53d310"
 CP37_PATH = pathlib.Path.home() / "SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite"
