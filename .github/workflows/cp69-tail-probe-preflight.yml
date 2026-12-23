@@ -204,6 +204,7 @@ jobs:
           print("MOCK_IDA_BODY_COMPLETE=PASS")
 
           mocks["ida_ua"].decode_insn = lambda insn, ea: 0
+          mocks["idautils"].FuncItems = lambda start: [0x1000]
           totals = collections.Counter()
           decompiler = collections.Counter()
           probe.REPORT = []
