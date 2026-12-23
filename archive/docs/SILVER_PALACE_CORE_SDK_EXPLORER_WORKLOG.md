@@ -10141,6 +10141,7 @@ If the candidate bit-set group is entirely executable, that is consistency evide
 - No new core read, SQLite access, IDA access, process attach, live-memory read, game write or dataset rewrite.
 - Output is written directly under `~/SilverPalace_Core_SDK_Archive/archive/reports/probes/`; terminal logs/receipts must follow the local+GitHub retention protocol.
 - Exact final source validation in the authoring Python environment: syntax compilation PASS; `CP85R1_SELF_TESTS=10/10 PASS`; the Git blob helper matches the known `abc` fixture; exact source bytes/blob were independently recomputed as 18,810 / `7fa0514995504eb794e281ac056a877bc5a6fc41`.
+- A synthetic JSONL integration fixture using the exact CP39 manifest schema, 23,141 header rows, 53 aliases, 53,057 child rows, and CDO/executable/NULL combinations passed the full parser/cross-tab path. This is a synthetic integration fixture, not the user's real CP39 input.
 - The actual CP39 local input has not been read in this turn; no actual cross-tab counts are claimed.
 - **`CP85R1_STATUS=PREPARED_NOT_RUN` (actual input integration).**
 
