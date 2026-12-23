@@ -203,7 +203,7 @@ def validate_header(metadata,label,name_id,name_number,next_ref):
     raw_name_number=int.from_bytes(data[0x24:0x28],"little")
     require(raw_name_id==name_id and raw_name_number==name_number,
             f"{label}: raw header +0x20 FName pair mismatch")
-    flags=int.from_bytes(data[0x28:0x30],"little")
+    flags=int.from_bytes(data[0x28:0x2C],"little")
     stored=metadata.get("field_flags_0x28_raw")
     require(stored is not None,f"{label}: missing +0x28 field flags")
     require(parse_uint(stored,f"{label} +0x28 flags")==flags,f"{label}: raw header +0x28 flags mismatch")
@@ -330,7 +330,8 @@ def create_model_database(db37,db38,id37,id38):
       property_flags_0x38_raw TEXT NOT NULL, unknown_0x40_raw INTEGER NOT NULL,
       offset_0x44_raw_candidate INTEGER NOT NULL,
       allocation_size INTEGER NOT NULL, allocation_size_hex TEXT NOT NULL,
-      raw_field_header_hex TEXT NOT NULL, raw_payload_within_allocation_hex TEXT NOT NULL,
+      raw_field_header_hex TEXT NOT NULL, unknown_header_tail_0x2C_raw_hex TEXT NOT NULL,
+      raw_payload_within_allocation_hex TEXT NOT NULL,
       raw_payload_capture_bytes INTEGER NOT NULL, allocation_payload_bytes INTEGER NOT NULL,
       raw_payload_capture_status TEXT NOT NULL,
       source_table TEXT NOT NULL, source_metadata_json_sha256 TEXT NOT NULL
@@ -436,13 +437,13 @@ def create_model_database(db37,db38,id37,id38):
                 1,None,f"0x{vtable:X}",f"0x{descriptor:X}",f"0x{field_flags:X}",
                 scalars[0],scalars[1],f"0x{scalars[2]:X}",scalars[3],scalars[4],
                 ALLOCATION_SIZE[field_class],f"0x{ALLOCATION_SIZE[field_class]:X}",
-                meta["raw_field_header_hex"],payload_hex,payload_capture_bytes,allocation_payload_bytes,
-                payload_capture_status,"sdk_field",
+                meta["raw_field_header_hex"],header[0x2C:0x30].hex(),payload_hex,
+                payload_capture_bytes,allocation_payload_bytes,payload_capture_status,"sdk_field",
                 sha256_bytes(row["source_metadata_json"].encode("utf-8"))
             ))
         require(dict(cp37_classes)==CP37_EXPECTED,f"CP37 class histogram mismatch: {dict(cp37_classes)!r}")
         require(len(canonical_addresses)==132274,f"Canonical unique address count mismatch: {len(canonical_addresses)}")
-        out.executemany("INSERT INTO ffield_layout VALUES("+",".join("?" for _ in range(25))+")",field_rows)
+        out.executemany("INSERT INTO ffield_layout VALUES("+",".join("?" for _ in range(26))+")",field_rows)
         del field_rows
         for row in db38.execute("""
           SELECT address,field_name,field_class,owner_parent_field_ref,next_field_ref,
@@ -523,11 +524,11 @@ def create_model_database(db37,db38,id37,id38):
                 row["owner_tag"],int(bool(row["name_match"])),f"0x{vtable:X}",f"0x{descriptor:X}",
                 f"0x{field_flags:X}",scalars[0],scalars[1],f"0x{scalars[2]:X}",scalars[3],scalars[4],
                 ALLOCATION_SIZE[field_class],f"0x{ALLOCATION_SIZE[field_class]:X}",
-                meta["raw_field_header_hex"],payload_hex,payload_capture_bytes,allocation_payload_bytes,
-                payload_capture_status,"sdk_nested_ffield",
+                meta["raw_field_header_hex"],header[0x2C:0x30].hex(),payload_hex,
+                payload_capture_bytes,allocation_payload_bytes,payload_capture_status,"sdk_nested_ffield",
                 sha256_bytes(row["source_metadata_json"].encode("utf-8"))
             )]
-            out.executemany("INSERT INTO ffield_layout VALUES("+",".join("?" for _ in range(25))+")",field_rows)
+            out.executemany("INSERT INTO ffield_layout VALUES("+",".join("?" for _ in range(26))+")",field_rows)
         require(dict(cp38_classes)==CP38_EXPECTED,f"CP38 class histogram mismatch: {dict(cp38_classes)!r}")
         require(len(nested_addresses)==10784,f"Nested unique address count mismatch: {len(nested_addresses)}")
         require(len(canonical_addresses|nested_addresses)==143058,f"Combined unique FField count mismatch: {len(canonical_addresses|nested_addresses)}")
@@ -771,7 +772,8 @@ def insert_semantics(out):
       ("+0x10","FField","Owner / tagged FFieldVariant","CONFIRMED","Canonical Owner resolves to sdk_type; CP38 nested Owner tag 0 points to parent FField."),
       ("+0x18","FField","Next","CONFIRMED","CP37 canonical Next targets resolve within canonical population; CP38 stores exact raw Next."),
       ("+0x20","FField","FName pair","CONFIRMED","CP66 matched saved FName pairs against raw headers for 143,058/143,058 fields."),
-      ("+0x28","FField","raw field flags","CONFIRMED","Raw header qword matches each producer field_flags_0x28_raw value."),
+      ("+0x28","FField","32-bit field flags","CONFIRMED","CP15 producer uses struct.unpack_from('<I', raw, 0x28); CP80 compares exactly the four bytes [0x28,0x2C)."),
+      ("+0x2C","FField","unclassified 32-bit raw header tail","UNKNOWN_RAW","Bytes [0x2C,0x30) are preserved separately; no padding/member-name assumption is made."),
       ("+0x30","FProperty","ElementSize","CONFIRMED","CP58 reconciled 143,058/143,058 canonical and nested values."),
       ("+0x34","FProperty","unknown 32-bit value; zero in captured population","UNKNOWN_ZERO","CP63 falsified ArrayDim; do not label padding."),
       ("+0x38","FProperty","EPropertyFlags-compatible 64-bit mask","CONFIRMED_COMPATIBLE","CP59 reconciled captured masks; preserve 22 ReferenceParm context exceptions."),
@@ -824,6 +826,9 @@ def make_report(ids,counts,stats,model_info):
     semantics=[dict(r) for r in db.execute("SELECT offset,scope,interpretation,status,evidence FROM member_semantics ORDER BY scope,offset")]
     residual=[dict(r) for r in db.execute("SELECT field_class,slot_offset,nonzero_rows,unique_values,allocation_size,classification FROM residual_extent_audit ORDER BY field_class,slot_offset")]
     payload_coverage=dict(db.execute("SELECT raw_payload_capture_status,COUNT(*) FROM ffield_layout GROUP BY raw_payload_capture_status"))
+    header_tail_distinct_values=db.execute(
+        "SELECT COUNT(DISTINCT unknown_header_tail_0x2C_raw_hex) FROM ffield_layout"
+    ).fetchone()[0]
     payload_partial_classes=[r["field_class"] for r in db.execute(
         "SELECT DISTINCT field_class FROM ffield_layout WHERE raw_payload_capture_status='PARTIAL_CAPTURE' ORDER BY field_class"
     )]
@@ -868,6 +873,7 @@ def make_report(ids,counts,stats,model_info):
       f"MODEL_TABLE_COUNTS={stats['counts']!r}",
       f"RAW_PAYLOAD_CAPTURE_COVERAGE={payload_coverage!r}",
       f"RAW_PAYLOAD_PARTIAL_CLASSES={payload_partial_classes!r}",
+      f"UNKNOWN_HEADER_TAIL_0x2C_DISTINCT_VALUES={header_tail_distinct_values}",
       f"MODEL_JSONL_GZIP={model_info['path']}",
       f"MODEL_JSONL_GZIP_BYTES={model_info['bytes']}",
       f"MODEL_JSONL_GZIP_SHA256={model_info['sha256']}",
@@ -959,8 +965,17 @@ def archive_file(path,remote,label):
         uploaded,_,_=gh(["--method","PUT",f"repos/{REPO}/contents/{remote}","--input",str(payload_path)],label+"_UPLOAD",True)
         response=json.loads(uploaded)
         require(response.get("content",{}).get("sha")==blob,f"{label}: uploaded Git blob mismatch")
-        raw,rc,error=gh(["-H","Accept: application/vnd.github.raw",f"repos/{REPO}/contents/{remote}?ref={BRANCH}"],label+"_READBACK",False)
-        require(rc==0 and raw==data,f"{label}: byte-for-byte GitHub readback failed: {error}")
+        raw=None
+        error=""
+        for attempt in range(1,6):
+            raw,rc,error=gh(["-H","Accept: application/vnd.github.raw",f"repos/{REPO}/contents/{remote}?ref={BRANCH}"],label+f"_READBACK_{attempt}",False)
+            if rc==0:
+                break
+            if "404" not in error:
+                break
+            if attempt<5:
+                time.sleep(0.2)
+        require(rc==0 and raw==data,f"{label}: byte-for-byte GitHub readback failed after retries: {error}")
         commit=response.get("commit",{}).get("sha","UNKNOWN")
     record={"path":remote,"blob":blob,"bytes":len(data),"sha256":sha256_bytes(data),"commit":commit}
     ARCHIVE_RECORDS.append(record)
@@ -976,6 +991,19 @@ def run_self_tests():
             "Self-test: tagged UObject Owner")
     require(validate_owner_qword(0x123456780,0x123456780,0,"self-test nested Owner")==0,
             "Self-test: untagged parent FField Owner")
+    header_fixture=bytearray(0x30)
+    header_fixture[0x00:0x08]=(0x1234).to_bytes(8,"little")
+    header_fixture[0x08:0x10]=(0x5678).to_bytes(8,"little")
+    header_fixture[0x18:0x20]=(0).to_bytes(8,"little")
+    header_fixture[0x20:0x24]=(77).to_bytes(4,"little")
+    header_fixture[0x24:0x28]=(3).to_bytes(4,"little")
+    header_fixture[0x28:0x2C]=(0xAABBCCDD).to_bytes(4,"little")
+    header_fixture[0x2C:0x30]=(0x11223344).to_bytes(4,"little")
+    validate_header({
+        "raw_field_header_hex":header_fixture.hex(),
+        "field_class_descriptor":"0x5678",
+        "field_flags_0x28_raw":"0xAABBCCDD"
+    },"self-test 32-bit flags",77,3,None)
     fixture=bytearray(0x60)
     fixture[0:4]=(4).to_bytes(4,"little")
     fixture[4:8]=(0).to_bytes(4,"little")
