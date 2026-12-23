@@ -154,6 +154,16 @@ class CP74Tests(unittest.TestCase):
         self.assertEqual(result["status"], "MAP_UNMAPPED")
         self.assertEqual(space.read_calls, [])
 
+    def test_parent_window_does_not_cross_file_backed_segment_end(self):
+        space = FakeSpace()
+        address = 0x4FF0
+        result = cp74.inspect_parent_target(
+            FakeCP14, FakeCP15({7: "ObjectProperty"}), space,
+            address, None, [], 0, 0, {}
+        )
+        self.assertEqual(result["status"], "WINDOW_CROSSES_FILE_BACKED_SEGMENT_END")
+        self.assertEqual(space.read_calls, [])
+
     def test_ambiguous_parent_target_is_not_read(self):
         space = FakeSpace()
         address = 0x2000
