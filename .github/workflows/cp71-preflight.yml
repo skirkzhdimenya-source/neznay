@@ -20,7 +20,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.11"
       - name: Compile exact probe and test harness
         run: |
           python -m py_compile archive/source/tools/core_sdk_explorer/ffieldclass_registration_construction_trace_cp71.py
