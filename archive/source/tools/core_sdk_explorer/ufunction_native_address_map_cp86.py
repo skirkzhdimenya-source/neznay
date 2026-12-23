@@ -20,6 +20,7 @@ ARCHIVE_ROOT = Path.home() / "SilverPalace_Core_SDK_Archive"
 DEFAULT_CP32 = ARCHIVE_ROOT / "archive/data/SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz"
 DEFAULT_CP39 = ARCHIVE_ROOT / "archive/data/SilverPalace_SDK_UFunction_Header_Survey_CP39_20261221_103305.jsonl.gz"
 DEFAULT_OUTPUT_DIR = ARCHIVE_ROOT / "archive/data"
+DEFAULT_REPORT_DIR = ARCHIVE_ROOT / "archive/reports/probes"
 
 CP32_BYTES = 15_191_073
 CP32_SHA256 = "a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478"
@@ -387,15 +388,16 @@ def build_rows(cp32_types, cp39_headers):
     return joined, canonical_rows, alias_rows, cdo_rows, counts_by_func
 
 
-def write_outputs(rows, report, output_dir: Path):
+def write_outputs(rows, report, output_dir: Path, report_dir: Path):
     csv_path = output_dir / "SilverPalace_UFunction_Native_Address_Map_CP86_20261223.csv"
-    report_path = output_dir / "SilverPalace_UFunction_Native_Address_Map_CP86_20261223.txt"
+    report_path = report_dir / "SilverPalace_UFunction_Native_Address_Map_CP86_20261223.txt"
     partial_csv = Path(str(csv_path) + ".partial")
     partial_report = Path(str(report_path) + ".partial")
     for path in (csv_path, report_path, partial_csv, partial_report):
         if path.exists():
             fail(f"REFUSING_TO_OVERWRITE={path}")
     output_dir.mkdir(parents=True, exist_ok=True)
+    report_dir.mkdir(parents=True, exist_ok=True)
 
     columns = [
         "RecordRole", "Population", "UFunctionVA", "FunctionName",
@@ -488,7 +490,7 @@ def build(args):
     report = "\n".join(report_lines) + "\n"
 
     ordered_rows = [item[1] for item in sorted(joined, key=lambda item: (item[0], item[1]["RecordRole"]))]
-    csv_path, report_path = write_outputs(ordered_rows, report, args.output_dir)
+    csv_path, report_path = write_outputs(ordered_rows, report, args.output_dir, args.report_dir)
     print(report, end="")
     print(f"CP86_CSV_PATH={csv_path}")
     print(f"CP86_REPORT_PATH={report_path}")
@@ -499,6 +501,7 @@ def main():
     parser.add_argument("--cp32", type=Path, default=DEFAULT_CP32)
     parser.add_argument("--cp39", type=Path, default=DEFAULT_CP39)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
+    parser.add_argument("--report-dir", type=Path, default=DEFAULT_REPORT_DIR)
     args = parser.parse_args()
     build(args)
 
