@@ -9254,3 +9254,66 @@ Repository state at this worklog append:
 - Previous verified head before this append: `cd613e981d7723f75bcec802739254e43b58f8d0`.
 - Root entries exactly `archive`, `j.txt`; recursive tree 705 entries, `truncated=false`.
 - `j.txt` remains unchanged, Git blob `14e89f27bdb478bc3e0357b42366823d5b2cc785`.
+
+
+## CP76 real IDA incoming-xref run reviewed; CP77 callback-flow probe prepared — 2026-12-23
+
+### CP76 actual integration result
+
+User-provided CP76 finalization receipt and complete archived report were reviewed. The report's Git blob and byte count match the receipt.
+
+- Actual tag: `20261223_082759_63079`; status `COMPLETE`.
+- Report: `archive/reports/probes/SilverPalace_FFieldClass_ConstructFn_Incoming_Xrefs_CP76_20261223_082759_63079.txt`.
+- Archive commit: `607c188aa20311252470dbb04df3f26cf8472c00`.
+- Git blob: `f6c8aab19d44aa2d108fb96aafb7fe1aefb7ed75`.
+- Bytes: `51,708`; SHA-256: `e2d2dad9ad6d028b18fd450ad87414fa4ca23ca61705dacc492c049d736dcfef`.
+- Terminal log archive commit: `53a90652c91b3a1e6d429967ffa06b217dc58d5b`; Git blob `f0acdb20d1a233213bb7d90bcc3d660f23d34379`; bytes 52,029; SHA-256 `192fa5bb48beadd41d4e50254dd12ca94a74685113b1206776c72a21a575a8a1`.
+- Input executable identity matched CP75: 223,521,760 bytes; SHA-256 `978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b`; imagebase `0x100000000`.
+- 31/31 targets had xrefs; 39 total: 37 `Data_Offset`, 2 `Code_Near_Call`, 0 unknown; 0 omitted rows; 38 unique owner functions.
+- Crucial interpretation after reading every xref block: all 37 `Data_Offset` sources are inside executable `__text`, and every source instruction is `ADRL X5, target`. These are code references to callback-like addresses loaded into X5, not qword cells in a non-executable data segment. The CP76 qword read correctly did not apply to executable sources.
+- The 37 ADRL X5 sites divide into 25 small registration wrappers whose terminal branch is `B FProperty_RegisterTypeDescriptor` or `B j_FProperty_RegisterTypeDescriptor`, and 12 distinct static-initialization wrapper functions whose bodies call `sub_107C07528`, `sub_107C0738C`, `sub_107C07530`, `sub_107C07514` and `___cxa_atexit`.
+- The two direct calls originate in `sub_101346B2C`: `Int64Property` target `0x1013B5068` and `SetProperty` target `0x1013C20A8`. These remain a separate path from the 37 ADRL X5 references.
+- All targets had zero omitted xrefs; report final summary shows 0 enumeration errors.
+- IDB unchanged; all mutation counters zero; no core, SQLite, live process, debugger or Frida access.
+- State remains `CONSTRUCTFN_IDENTIFIED=NO`, `FPropertyLayoutValidated=NO`, Stage 2 OPEN, Stage 3/UFunction BLOCKED.
+
+### CP77 contract-first preparation
+
+Question: trace the code that loads the 31 target function addresses into X5 and determine what the common registration helper does with the callback. Keep registration wrappers, static-init wrappers and direct calls distinct. This is helper-flow reconnaissance only; it must not assign a semantic name to descriptor +0x30.
+
+Contract:
+- `archive/docs/CP77_FFIELDCLASS_REGISTRATION_CALLBACK_FLOW_CONTRACT.md`.
+- Commit: `e05b5f6e6c74c7d4a1c2c0c5a11c4ca7883c9cf4`.
+- Git blob: `e95530a9525d44be1b0892f76ba5c19810f9b863`.
+- Contract pins the exact CP75 and CP76 reports by bytes, SHA-256 and Git blob and the exact active IDA executable identity.
+- It establishes expected xref groups 25/12/2 and demands live xref/source operand checks, complete owner-function bodies, registration tail target resolution, helper body/X5/W5/store inspection, helper incoming xrefs, and decompilation when Hex-Rays is available.
+- It explicitly forbids promotion of `+0x30` from callback passing alone.
+
+Consumer:
+- `archive/source/tools/core_sdk_explorer/ffieldclass_registration_callback_flow_cp77.py`.
+- Initial source commit `eec5a97c23301ae5c108136c11dad49965d9ed43`; corrected source commit `dc1f37aee65e8e5682132422f7bf45e61961a000`.
+- Final Git blob: `7f2b81888f31db8f40ef8596889c75b33fe1e3ca`.
+- The static-init path collects direct calls throughout the owner function, both before and after the ADRL callback load.
+- Consumer validates both archived report hashes and parses exact CP75/CP76 producer format; it re-verifies 39 live xrefs and actual ADRL/BL operands in IDA, verifies owner-function bounds, decodes full owner functions, resolves registration tail branches and dumps unique helpers' disassembly, X5/W5 uses, stores, incoming xrefs and Hex-Rays pseudocode where available.
+- The probe is read-only. It uses no core, SQLite, live process, debugger, Frida or game memory. The entrypoint calls plain `main()`; it does not raise `SystemExit` or dump full report into IDA output. It leaves `CONSTRUCTFN_IDENTIFIED=NO` and `FPropertyLayoutValidated=NO`.
+
+Focused tests:
+- `archive/source/tools/core_sdk_explorer/test_ffieldclass_registration_callback_flow_cp77.py`.
+- Commit: `a3c9a3cb9796b480d14ec69ce280f82e7078e2ad`.
+- Final Git blob: `b843c0f282dbb76b4f8a4786737619aecf3c2ce8`.
+- Tests use the actual archived CP75/CP76 reports and validate pinned hashes, 31 targets, 39 xrefs, 25/12/2 grouping, all 37 executable ADRL X5 sources, the two direct calls, the named CP75 creator targets, a negative classifier case, and tampered-report rejection.
+- Temporary GitHub Actions run `51288394085` completed SUCCESS on Python 3.11.18. Both `py_compile` steps passed; 7/7 producer-backed unit tests passed.
+- Temporary `.github/workflows/cp77-preflight.yml` was removed after success. Workflow deletion commit: `11fc1a7aa9d9455dc47d03a6feb30f980da89b67`.
+
+### CP77 status and next action
+
+- `SYNTAX_TESTED=PASS`.
+- `UNIT_TESTED=7/7 PASS` against actual archived producer reports.
+- `INTEGRATION_TESTED=NOT RUN`: CP77 has not yet been executed in the user's existing IDA database. Unit/preflight success does not claim IDA integration.
+- Next step: one actual CP77 read-only run in the existing SilverPalaceClient IDA database, then review the archived report for the resolved registration helper, callback argument flow, helper bodies, and any incomplete function decodes.
+- Do not infer the meaning of +0x30 unless the code shows how the callback is consumed and independent structure/layout evidence supports that member role.
+- `CONSTRUCTFN_IDENTIFIED=NO`; `GETFIELDSIZE_IDENTIFIED=NO`; `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
+
+Repository state at this CP77 preparation append:
+- The temporary CP77 preflight workflow has been deleted.
+- Root entries must remain exactly `archive`, `j.txt`; `j.txt` blob remains `14e89f27bdb478bc3e0357b42366823d5b2cc785`; recursive tree must remain `truncated=false`.
