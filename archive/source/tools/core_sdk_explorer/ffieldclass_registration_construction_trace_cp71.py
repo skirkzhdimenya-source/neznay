@@ -73,6 +73,8 @@ MAX_PSEUDOCODE_FUNCTIONS = 16
 MAX_PSEUDOCODE_CHARS = 8000
 MAX_CONTEXT_BEFORE = 4
 MAX_CONTEXT_AFTER = 8
+MAX_ANCHOR_OBSERVATION_BYTES = 0x80
+MAX_ANCHOR_FUNCTION_TARGETS = 8
 
 PSEUDOCODE_FUNCTIONS = set()
 CONTEXT_FUNCTIONS = set()
@@ -100,6 +102,8 @@ REPORT = [
     "MAX_FUNCTION_INSTRUCTIONS=%d" % MAX_FUNCTION_INSTRUCTIONS,
     "MAX_PSEUDOCODE_FUNCTIONS=%d" % MAX_PSEUDOCODE_FUNCTIONS,
     "MAX_PSEUDOCODE_CHARS=%d" % MAX_PSEUDOCODE_CHARS,
+    "MAX_ANCHOR_OBSERVATION_BYTES=0x%X" % MAX_ANCHOR_OBSERVATION_BYTES,
+    "MAX_ANCHOR_FUNCTION_TARGETS=%d" % MAX_ANCHOR_FUNCTION_TARGETS,
 ]
 
 
@@ -439,6 +443,55 @@ def collect_descriptor_xrefs():
     return code_refs, data_refs, raw == FIELDCLASS_ANCHOR_RAW if raw is not None else False
 
 
+def inspect_descriptor_object_window():
+    seg = seg_info(FIELDCLASS_ANCHOR)
+    if seg is None:
+        add("ANCHOR_OBJECT_WINDOW_STATUS=NO_SEGMENT")
+        return []
+    available = max(0, seg["end"] - FIELDCLASS_ANCHOR)
+    read_size = min(MAX_ANCHOR_OBSERVATION_BYTES, available)
+    if read_size < 0x20:
+        add("ANCHOR_OBJECT_WINDOW_STATUS=INSUFFICIENT_SEGMENT_BYTES")
+        return []
+    raw = ida_bytes.get_bytes(FIELDCLASS_ANCHOR, read_size)
+    if raw is None:
+        add("ANCHOR_OBJECT_WINDOW_STATUS=READ_FAILED")
+        return []
+    add("ANCHOR_OBJECT_WINDOW_STATUS=OK")
+    add("ANCHOR_OBJECT_WINDOW_START=0x%X" % FIELDCLASS_ANCHOR)
+    add("ANCHOR_OBJECT_WINDOW_BYTES_READ=0x%X" % len(raw))
+    add("ANCHOR_OBJECT_WINDOW_CAP=0x%X" % MAX_ANCHOR_OBSERVATION_BYTES)
+    add("ANCHOR_OBJECT_SIZE_INFERRED=NO")
+    add("ANCHOR_OBJECT_WINDOW_RAW=%s" % raw.hex())
+    function_targets = set()
+    complete_qwords = len(raw) // 8
+    for index in range(complete_qwords):
+        offset = index * 8
+        value = int.from_bytes(raw[offset:offset + 8], "little")
+        target_seg = seg_info(value) if value else None
+        target_fn = function_info(value) if value else None
+        is_function_start = target_fn is not None and target_fn["start"] == value
+        add("  ANCHOR_QWORD offset=+0x%02X value=0x%016X segment=%s function=%s function_start=%s" % (
+            offset,
+            value,
+            "NONE" if target_seg is None else "%s:0x%X-0x%X" % (
+                target_seg["name"], target_seg["start"], target_seg["end"]),
+            "NONE" if target_fn is None else "%s:0x%X-0x%X" % (
+                target_fn["name"], target_fn["start"], target_fn["end"]),
+            "YES" if is_function_start else "NO"))
+        if is_function_start:
+            function_targets.add(value)
+    ordered = sorted(function_targets)
+    for ea in ordered[:MAX_ANCHOR_FUNCTION_TARGETS]:
+        add("ANCHOR_FUNCTION_POINTER_TARGET ea=0x%X name=%s" % (ea, safe_func_name(ea)))
+    if len(ordered) > MAX_ANCHOR_FUNCTION_TARGETS:
+        add("ANCHOR_FUNCTION_POINTER_TARGETS_OMITTED=%d" % (
+            len(ordered) - MAX_ANCHOR_FUNCTION_TARGETS))
+    if len(raw) < MAX_ANCHOR_OBSERVATION_BYTES:
+        add("ANCHOR_OBJECT_WINDOW_CLIPPED=YES")
+    return ordered[:MAX_ANCHOR_FUNCTION_TARGETS]
+
+
 def append_call_graph(candidate_starts):
     all_callees = {}
     body_results = {}
@@ -617,10 +670,13 @@ def main():
     add("B. VERIFIED FFieldClass DESCRIPTOR ANCHOR")
     code_refs, data_refs, anchor_ok = collect_descriptor_xrefs()
     add("ANCHOR_VALIDATION=%s" % ("PASS" if anchor_ok else "FAIL"))
+    anchor_function_targets = []
     if not anchor_ok:
         add("ANCHOR_POINTER_XREF_FOLLOWING=SKIPPED_ANCHOR_VALIDATION_FAILED")
+        add("ANCHOR_OBJECT_WINDOW_STATUS=SKIPPED_UNVERIFIED_ANCHOR")
     else:
         inspect_descriptor_pointer_cells()
+        anchor_function_targets = inspect_descriptor_object_window()
 
     add("")
     add("C. PROPERTY CLASS NAME STRING INVENTORY")
@@ -633,6 +689,9 @@ def main():
     rows, candidate_functions = collect_string_xrefs(strings)
     add("STRING_XREF_ROWS=%d" % len(rows))
     add("STRING_XREF_OWNER_FUNCTIONS=%d" % len(candidate_functions))
+    combined_candidates = list(dict.fromkeys(candidate_functions + anchor_function_targets))
+    add("ANCHOR_DIRECT_FUNCTION_POINTER_TARGETS=%d" % len(anchor_function_targets))
+    add("ANALYSIS_CANDIDATE_FUNCTIONS=%d" % len(combined_candidates))
 
     add("")
     add("D. EXISTING IDA NAMES")
@@ -640,7 +699,7 @@ def main():
 
     add("")
     add("E. CANDIDATE FUNCTION / CALL GRAPH TRACE")
-    body_results, callees = append_call_graph(candidate_functions)
+    body_results, callees = append_call_graph(combined_candidates)
 
     add("")
     add("F. BOUNDED FINDINGS SUMMARY")
@@ -648,6 +707,8 @@ def main():
     add("PROPERTY_CLASS_STRING_XREF_ROWS=%d" % len(rows))
     add("STRING_XREF_OWNER_FUNCTIONS=%d" % len(candidate_functions))
     add("DIRECT_CALLEE_FUNCTIONS=%d" % len(callees))
+    add("ANCHOR_DIRECT_FUNCTION_POINTER_TARGETS=%d" % len(anchor_function_targets))
+    add("ANALYSIS_CANDIDATE_FUNCTIONS=%d" % len(combined_candidates))
     add("FIELDCLASS_DESCRIPTOR_ANCHOR_XREFS=%d" % (len(code_refs) + len(data_refs)))
     add("FIELDCLASS_DESCRIPTOR_RAW_MATCH=%s" % ("YES" if anchor_ok else "NO"))
     add("FIELDCLASS_REGISTRY_IDENTIFIED=NO")
