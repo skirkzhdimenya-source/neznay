@@ -766,15 +766,9 @@ def run_probe(report_path: Path = CP75_LOCAL_REPORT) -> tuple[str, dict, dict, l
 
     xrefs_total = sum(r["xrefs_returned"] for r in results)
     targets_with_xrefs = sum(r["xrefs_returned"] > 0 for r in results)
-    code_total = sum(
-        x["category"] == "CODE" for r in results for x in r["xrefs"]
-    )
-    data_total = sum(
-        x["category"] == "DATA" for r in results for x in r["xrefs"]
-    )
-    unknown_total = sum(
-        x["category"] == "UNKNOWN" for r in results for x in r["xrefs"]
-    )
+    code_total = sum(r["xrefs_code_returned"] for r in results)
+    data_total = sum(r["xrefs_data_returned"] for r in results)
+    unknown_total = sum(r["xrefs_unknown_returned"] for r in results)
     data_pointer_matches = sum(
         x["source_qword"].get("equals_target") is True
         for r in results for x in r["xrefs"]
