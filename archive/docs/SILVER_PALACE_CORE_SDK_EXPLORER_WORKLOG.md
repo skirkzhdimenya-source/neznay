@@ -8781,3 +8781,71 @@ Final CP72 state:
 Decision:
 - CP71/CP72 property-name string xref branch is CLOSED. Do not repeat NameRegistry inspection, retry the unsegmented cells, or guess an alternate slide.
 - The next Stage-2 investigation should use already validated runtime FFieldClass descriptor addresses from the CP69 CP37/CP38 inventory and the existing core address-space reader. CP15/CP51 had read only the first 0x20 bytes of each descriptor. A new contract-first probe may inspect only the previously unobserved, bounded descriptor tail, validating the existing descriptor name and clipping every read to the exact core file-backed segment and the next known descriptor address. All tail qwords remain raw observations until independently classified; no ConstructFn, function-pointer, descriptor-size or allocation-size semantics may be inferred from adjacency or a readable value.
+
+
+## CP73 FFieldClass descriptor-tail reconnaissance — contract, consumer and preflight READY (2026-12-23)
+
+Roadmap item 2 only. CP72's property-name xref branch remains closed. CP73 takes the next narrow route through the 31 already inventoried runtime FFieldClass descriptor addresses, reading only the previously unobserved descriptor bytes after +0x20 from the existing core. It does not revisit the unsegmented CP72 IDA cells or perform guessed runtime-to-IDA address conversion.
+
+### Contract-first evidence
+
+The input contract was committed before the consumer:
+- Contract: `archive/docs/CP73_FFIELDCLASS_DESCRIPTOR_TAIL_RECON_CONTRACT.md`
+- Contract commit: `489aa61a897fa0720050e4f32dd7b94cdcd55c07`
+- Blob: `208ac3419486d8af0a226b0c01b94d1bf3f6f475`
+
+The contract pins and reconciles:
+- Actual CP69 CP37/CP38 vtable inventory report blob `0a0421f7f85c6f00abf53602a5b66517cc3e003c2`? **Correction: exact report blob is `0a0421f7c5f6f00abf53602a5b66517cc3e003c2`.**
+- Exact 31 unique descriptor runtime VAs and expected decoded FName strings.
+- CP15 actual report blob `76c2ba7a9f849aea21cb3e86c488468c83f29d2f`, and exact CP15/CP14 producer/dependency source blobs.
+- Five raw descriptor-prefix controls (ArrayProperty, ByteProperty, IntProperty, ObjectProperty, StructProperty).
+- Existing core size `11,733,532,672` bytes and existing read-only registry gzip size/SHA-256.
+
+The descriptor-tail window is capped at total descriptor observation width 0x40 (therefore tail at most 0x20), and clipped to both the exact segment's file-backed end and the next greater known descriptor address in that same segment. All bytes/qwords are output raw; qword values receive only an address-space classification. No targets are dereferenced, no function-pointer or ConstructFn role is assigned, and adjacency is not treated as an object-size or allocation-boundary proof.
+
+### Committed consumer, tests and runner
+
+Consumer:
+- Path: `archive/source/tools/core_sdk_explorer/ffieldclass_descriptor_tail_recon_cp73.py`
+- Git blob: `3afc831569c448a65083c00485e1841bb3dfa911`
+- Immutable source commit used by runner: `b5e03bfed528dcd822bdd53f5e0bb01212d49f7a`.
+
+Mock test harness:
+- Path: `archive/source/tools/core_sdk_explorer/test_ffieldclass_descriptor_tail_recon_cp73.py`
+- Git blob: `21e8640a4fde1bca9ab90de9ef2c68357a2bf284`
+- Immutable test commit used by runner: `8aa46868c42f151d6aa0bd81f57d10a1c560c0ce`.
+
+Runner:
+- Path: `archive/source/tools/core_sdk_explorer/ffieldclass_descriptor_tail_recon_cp73_runner.py`
+- Git blob: `2f2bf659f9755cf103fdd1214bda19ad38ae94ab`
+- Immutable runner commit: `43c6e15849c8c006a0345e22ab7203bd5c9b3a61`.
+
+The runner downloads and checks the exact consumer, test, five CP15 dependencies, CP73 contract, CP69 inventory and CP15 report; compiles every pinned Python source; runs consumer self-tests and the complete mock suite; then invokes the real read-only existing-core probe. It preserves partial/nonzero probe results, uploads report/terminal log/finalization receipt under `archive/reports/probes/`, verifies Git blob and byte-identical readback, and checks root/`j.txt`/recursive-tree invariants.
+
+### Pre-delivery checks performed
+
+- Exact Git blob readback on main: contract, consumer, test, runner and worklog all matched their pinned blobs.
+- Python syntax compilation of exact local consumer, test and runner sources: PASS.
+- Consumer self-test: PASS.
+- Mock test harness: 12/12 PASS, including complete 31-descriptor mock flow; exact pinned matrix and raw controls; next-descriptor and segment-end clipping; NULL/unmapped qword classification; ambiguous and unmapped descriptors; wrong decoded name; raw-prefix mismatch; short tail read; report no-overwrite; and forbidden runtime imports.
+- The first mock attempt exposed a missing fake-state initialization in one qword test; the fixture was corrected and the complete 12-test suite rerun successfully.
+- Runner mock sanity suite: 5/5 PASS for Git blob computation, process output/exit capture, repository invariants, pinned download verification, and mock report/log/receipt archival/readback with a partial probe exit preserved.
+- These are syntax/unit/mock checks only. The real existing-core CP73 integration has **NOT RUN**; no CP73 runtime findings are claimed.
+
+### Final repository readback before handoff
+
+- HEAD: `43c6e15849c8c006a0345e22ab7203bd5c9b3a61`.
+- Root entries exactly `archive` and `j.txt`.
+- Recursive tree: 679 entries; `truncated=false`.
+- `j.txt` unchanged, blob `14e89f27bdb478bc3e0357b42366823d5b2cc785`.
+- All CP73 contract/source/test/runner blobs and the updated worklog were fetched back and matched exactly.
+
+Handoff: run the exact pinned CP73 runner in Terminal against the existing `~/sp.multikey.core`. The runner also requires the existing registry gzip at `/tmp/SilverPalace_UObject_Registry_20261220.jsonl.gz` and authenticated `gh` CLI for archival. Use Python 3.11+. The probe does not use IDA and does not touch SQLite files.
+
+Status remains unchanged until the actual report is reviewed:
+- `FIELDCLASS_REGISTRY_IDENTIFIED=NO`
+- `CONSTRUCTFN_IDENTIFIED=NO`
+- `ALLOCATION_SIZE_IDENTIFIED=NO`
+- `GETFIELDSIZE_IDENTIFIED=NO`
+- `FPropertyLayoutValidated=NO`
+- Stage 2 OPEN; Stage 3/UFunction BLOCKED.
