@@ -9103,3 +9103,36 @@ CP75 preflight:
 - Preflight did not import/run a real IDA database and did not modify any database. It validates syntax, parser, target matrix, mock IDA function lookup, byte comparisons, bounded disassembly/call-site reporting and no-write constraints only.
 
 Temporary workflow `.github/workflows/cp75-preflight.yml` is to be removed after preflight. CP75 remains prepared but **not yet run in the user's existing IDA database**. Do not mark +0x30 as ConstructFn solely from executable-segment membership/prologue bytes. Require exact 31/31 IDA byte matches and inspect the resulting function boundaries/call paths before promoting the semantic label. `CONSTRUCTFN_IDENTIFIED=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
+
+
+## CP75 IDAPython segment lookup compatibility failure and correction — 2026-12-23
+
+First real IDA Pro 9.4 invocation:
+- CP75 tag: `20261223_075145_63079`.
+- Failure report path: `archive/reports/probes/SilverPalace_FFieldClass_ConstructFn_IDA_Association_CP75_FAILURE_20261223_075145_63079.txt`; Git blob `7b600e681adcc12705ddff7ee1ceb49e91c0584e`; SHA-256 `4b69a5e8bf67e3087125233caab2b41631254442722351d2731329bd24000753`.
+- Terminal log path: `archive/reports/probes/SilverPalace_FFieldClass_ConstructFn_IDA_Association_CP75_FAILURE_Terminal_20261223_075145_63079.txt`; Git blob `04b0370fff8c45a00e6f6dd9ce9833b765a706b8`; SHA-256 `01ec679dc170fcb9aa0b68359881244fdbf70521b4bf9624ab21c260ad9b1d01`.
+- Finalization receipt path: `archive/reports/probes/SilverPalace_FFieldClass_ConstructFn_IDA_Association_CP75_FAILURE_Finalization_20261223_075145_63079.txt`; Git blob `704e69fcb072a2822752128ec1632de7d461b430`.
+- Root cause: `segment_info()` called `ida_segment.get_segm_by_ea(ea)`, which is not an available API symbol in the real IDA 9.4 module. The failure happened before any target segment/byte/function observations.
+- Actual failure report confirms `IDB_MODIFIED=NO`, all write counters zero, no core/SQLite/live-process/debugger access and no game-memory write.
+
+API correction contract:
+- `archive/docs/CP75_IDA_SEGMENT_API_COMPATIBILITY_CORRECTION.md`, commit `1227a84cef0411c52c6bab10a8795f182561eb8f`, Git blob `168b7ae709578552433d73ea91a2328ebe3b555e`.
+- Official Hex-Rays IDAPython API reference documents `ida_segment.getseg(ea) -> segment_t *` for obtaining the segment containing a linear address. The original `get_segm_by_ea` symbol was incorrect.
+- The frozen CP75 input contract and original CP74 report were not modified.
+
+Correction:
+- CP75 consumer now calls `ida_segment.getseg(ea)`. Source commit `70344cdaab680f4f47d4760fe4dc484a35c61caa`, Git blob `ba3e16a7bf5dbb097987ece4609bcc478897d7f4`.
+- CP75 test fake now exposes `getseg(ea)` and no longer exposes the nonexistent `get_segm_by_ea(ea)`. Test commit `2363dd94625527a188b6778cfe33fe604e38da4b`, Git blob `847361e901b696adf3eb237537f242c99987bdf8`.
+- Readback confirmed the old symbol is absent from both updated files and the documented API name is present. No other code path, target matrix, IDA fingerprint, CP74 hash controls, segment/byte/function checks or no-write gates were intentionally changed.
+
+Validation status after correction:
+- `SOURCE_READBACK=PASS`; `TEST_READBACK=PASS`; `API_REFERENCE_CHECK=PASS`.
+- `SYNTAX_TESTED=NOT_RUN_AFTER_CORRECTION`; `UNIT_TESTED=NOT_RUN_AFTER_CORRECTION`; the previous 12/12 preflight applies to the pre-fix source/mock only and must not be attributed to this corrected version.
+- `INTEGRATION_TESTED=FAILED_BEFORE_TARGET_INSPECTION`; no target was inspected by the failed run.
+- A fresh syntax/unit preflight is required before another IDA invocation. Then rerun CP75 read-only in the same existing IDA database and review its actual archived report.
+- `CONSTRUCTFN_IDENTIFIED=NO`; `FPropertyLayoutValidated=NO`; `GETFIELDSIZE_IDENTIFIED=NO`; Stage 2 remains OPEN; Stage 3/UFunction remains BLOCKED.
+
+Repository state after correction commits:
+- HEAD `2363dd94625527a188b6778cfe33fe604e38da4b`.
+- Root entries remain exactly `archive`, `j.txt`; recursive tree 699 entries, `truncated=false`.
+- `j.txt` remains unchanged, Git blob `14e89f27bdb478bc3e0357b42366823d5b2cc785`.
