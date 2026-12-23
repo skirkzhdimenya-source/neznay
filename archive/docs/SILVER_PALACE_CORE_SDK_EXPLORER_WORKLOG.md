@@ -10106,9 +10106,9 @@ The CP42 wording `DATA_XREF cell=...` is historical output text. The addresses a
 ### Immutable source and guide
 
 - Source: `archive/source/tools/core_sdk_explorer/ufunction_native_flag_d8_executable_crosscheck_cp85r1.py`
-- Source commit: `cb37be46760a566ba675516025d4fab2175b1174`
-- Source Git blob: `8d61a846cf0418903133747911cfb8473a0d5399`
-- Source UTF-8 bytes: 18,369.
+- Source commit: `5f6f9ee20b72d4344ec2760f78378adb45ec007f`
+- Source Git blob: `7fa0514995504eb794e281ac056a877bc5a6fc41`
+- Source UTF-8 bytes: 18,810.
 - Guide: `archive/docs/SILVER_PALACE_SDK_UFUNCTION_NATIVE_FLAG_D8_CROSSCHECK_CP85R1.md`
 - Guide blob: `824d6f32933ad9dded22908c6b59c976b7d6e125`
 - Both source and guide have exact GitHub main readback.
