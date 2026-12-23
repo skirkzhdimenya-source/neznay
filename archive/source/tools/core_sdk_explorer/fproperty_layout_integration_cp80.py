@@ -533,7 +533,10 @@ def create_model_database(db37,db38,id37,id38):
         require(len(canonical_addresses|nested_addresses)==143058,f"Combined unique FField count mismatch: {len(canonical_addresses|nested_addresses)}")
         require(set(cp37_classes)==set(ALLOCATION_SIZE),f"CP37 class coverage mismatch: {sorted(set(ALLOCATION_SIZE)-set(cp37_classes))!r}")
         require(set(cp37_classes)|set(cp38_classes)==set(ALLOCATION_SIZE),f"Combined class coverage differs from 31 ConstructFn classes")
-        require(all(len(descriptors[name])==1 for name in ALLOCATION_SIZE),f"FFieldClass descriptor identity is not one-to-one by class")
+        require(all(len(descriptors[name])==1 for name in ALLOCATION_SIZE),f"FFieldClass descriptor identity is not stable within class")
+        distinct_descriptor_count=len({next(iter(values)) for values in descriptors.values() if len(values)==1})
+        require(distinct_descriptor_count==31,
+                f"FFieldClass descriptor mapping is not one-to-one: {distinct_descriptor_count}/31 distinct descriptors")
         require(common_values["element"]==143058 and common_values["flags38"]==143058 and common_values["offset44"]==143058,
                 f"Common scalar coverage mismatch: {common_values!r}")
         require(common_values["unknown34_zero"]==143058 and common_values["unknown40_zero"]==143058,
@@ -566,6 +569,13 @@ def create_model_database(db37,db38,id37,id38):
         """).fetchone()[0]
         require(type_orphans==0,f"Canonical Owner type orphans: {type_orphans}")
         require(next_orphans==0,f"Canonical Next FField orphans: {next_orphans}")
+        next_owner_mismatches=db37.execute("""
+          SELECT COUNT(*) FROM sdk_field f
+          JOIN sdk_field n ON n.address=f.next_field_ref
+          WHERE f.owner_type_ref!=n.owner_type_ref
+        """).fetchone()[0]
+        require(next_owner_mismatches==0,
+                f"Canonical Next edges cross FField Owner types: {next_owner_mismatches}")
         nested_parent_orphans=db38.execute("""
           SELECT COUNT(*) FROM sdk_nested_ffield n
           LEFT JOIN sdk_field p ON p.address=n.owner_parent_field_ref
@@ -695,9 +705,10 @@ def create_model_database(db37,db38,id37,id38):
         "residual_rows":residual_total,
         "residual_unique":residual_unique,
         "counts":out_counts,
-        "descriptor_classes":len(descriptors),
+        "descriptor_classes":distinct_descriptor_count,
         "type_orphans":type_orphans,
         "next_orphans":next_orphans,
+        "next_owner_mismatches":next_owner_mismatches,
         "nested_parent_orphans":nested_parent_orphans,
         "relation_mismatches":relation_mismatches,
         "ref_source_orphans":ref_source_orphans,
@@ -835,6 +846,7 @@ def make_report(ids,counts,stats,model_info):
       f"CLASS_COVERAGE={stats['descriptor_classes']}/31",
       f"CANONICAL_OWNER_TYPE_ORPHANS={stats['type_orphans']}",
       f"CANONICAL_NEXT_ORPHANS={stats['next_orphans']}",
+      f"CANONICAL_NEXT_OWNER_MISMATCHES={stats['next_owner_mismatches']}",
       f"NESTED_PARENT_ORPHANS={stats['nested_parent_orphans']}",
       f"NESTED_RELATION_IDENTITY_MISMATCHES={stats['relation_mismatches']}",
       f"PROPERTY_REFERENCE_SOURCE_ORPHANS={stats['ref_source_orphans']}",
