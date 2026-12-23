@@ -8635,3 +8635,19 @@ The temporary workflow `.github/workflows/cp71-preflight.yml` has been deleted a
 **Handoff:** the exact pinned consumer is ready for one actual run in the existing SilverPalaceClient IDA database. It must still confirm the expected input identity, imagebase and the static anchor; if anchor validation fails, do not hand-adjust addresses. Archive and review the real report before selecting the next allocator/ConstructFn investigation.
 
 No Stage 2 change: `GETFIELDSIZE_IDENTIFIED=NO`; `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
+
+
+## CP71 preflight cleanup and repository invariant verification (2026-12-23)
+
+After the final passing workflow run 51242533597, the temporary workflow `.github/workflows/cp71-preflight.yml` was deleted in cleanup commit `ce40c2b58e3b0aacbed22671763e80c2bdb63165`.
+
+Final repository readback:
+- HEAD: `ce40c2b58e3b0aacbed22671763e80c2bdb63165`.
+- Root entries exactly `archive` and `j.txt`.
+- Recursive tree: 667 entries; `truncated=false`.
+- `j.txt` blob unchanged: `14e89f27bdb478bc3e0357b42366823d5b2cc785`.
+- Temporary `.github/workflows/cp71-preflight.yml` and `.github` directory absent.
+- Final source blob `6ced795e15b8ea233f83c85accbc8800706c1e3a), test blob `f679040a3896006c8887eb419c2a5e0a0617fbc5), contract blob `01a0fda9c9ceab01a502d85c36057391f56ee32f), preflight summary blob `93db19b5fdb401de1630cccfce184348880b26c4`.
+- Worklog and all updated files were fetched back and hash-checked.
+
+No Stage 2 advancement: `GETFIELDSIZE_IDENTIFIED=NO`, `FPropertyLayoutValidated=NO`, Stage 2 OPEN, Stage 3/UFunction BLOCKED. Real IDA integration remains NOT RUN.
