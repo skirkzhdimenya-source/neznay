@@ -29,7 +29,8 @@ INPUTS = (
     },
 )
 DEFAULT_ROOT = Path.home() / "SilverPalace_Core_SDK_Archive"
-MANIFEST_RELATIVE = Path("local-only") / "LOCAL_SQLITE_INPUTS_MANIFEST.json"
+CORE_REFERENCE = Path.home() / "sp.multikey.core"
+MANIFEST_RELATIVE = Path("local-only") / "LOCAL_INPUTS_MANIFEST.json"
 RESERVE_BYTES = 64 * 1024 * 1024
 
 
@@ -143,7 +144,7 @@ def copy_verified(source, destination, item):
         raise
 
 
-def write_manifest(path, root, entries):
+def write_manifest(path, root, entries, external_local_inputs):
     path.parent.mkdir(parents=True, exist_ok=True)
     existing = {}
     if path.exists():
@@ -176,6 +177,7 @@ def write_manifest(path, root, entries):
         "archive_root": str(root),
         "github_upload": "PROHIBITED_FOR_ALL_ENTRIES",
         "inputs": [existing[key] for key in sorted(existing)],
+        "external_local_inputs": external_local_inputs,
         "deletion_policy": "NEVER_DELETE_AUTOMATICALLY",
     }
 
@@ -237,7 +239,7 @@ def main():
         print("GITHUB_UPLOAD=NO")
         return 0
 
-    free_bytes = shutil.disk_usage(root.parent if root.exists() else root.parent).free
+    free_bytes = shutil.disk_usage(Path.home()).free
     if free_bytes < pending_bytes + RESERVE_BYTES:
         fail(
             f"insufficient free disk space: available={free_bytes}, "
@@ -258,7 +260,24 @@ def main():
             f"git_blob={result['git_blob_sha1']}"
         )
 
-    manifest_path = write_manifest(root / MANIFEST_RELATIVE, root, results)
+    if CORE_REFERENCE.is_file() and not CORE_REFERENCE.is_symlink():
+        core_reference = {
+            "id": "RAW_CORE",
+            "path": str(CORE_REFERENCE),
+            "bytes": CORE_REFERENCE.stat().st_size,
+            "sha256": "NOT_COMPUTED",
+            "status": "KEPT_AT_EXISTING_LOCAL_PATH_NOT_COPIED",
+            "github_upload": "PROHIBITED_LOCAL_ONLY_INPUT",
+        }
+    else:
+        core_reference = {
+            "id": "RAW_CORE",
+            "path": str(CORE_REFERENCE),
+            "status": "NOT_FOUND_AT_LAST_CHECK",
+            "github_upload": "PROHIBITED_LOCAL_ONLY_INPUT",
+        }
+    print(f"RAW_CORE_LOCAL_REFERENCE={core_reference!r}")
+    manifest_path = write_manifest(root / MANIFEST_RELATIVE, root, results, [core_reference])
     print(f"LOCAL_ONLY_MANIFEST={manifest_path}")
     print(f"LOCAL_ONLY_MANIFEST_SHA256={sha256_file(manifest_path)}")
     print(f"LOCAL_ONLY_DATABASES={len(results)}")
