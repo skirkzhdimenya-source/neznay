@@ -9592,17 +9592,18 @@ Until that exact run passes every database, identity, relationship, payload, all
 - CP37 remains pinned to 998,715,392 bytes and SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`.
 - CP38 remains pinned to 53,800,960 bytes and SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`. Its manifest CP37 value is the compressed CP37 sidecar hash `9b078f0c0a47219d079cbbeb06cfbbb248d43e216acbae96e6b964adad2bd673`, not the SQLite hash.
 - Source: `archive/source/tools/core_sdk_explorer/cp37_cp38_sqlite_recon_cp81.py`.
-- Immutable source commit: `c1f30e265a19f263df6f584ed260d22952c198cc`.
-- Source Git blob: `3653458c32d6d3f816f989e78c81a489a5467c86`; bytes: 40,858; 671 lines.
+- Immutable source commit: `464ce0a02cb122e8aff4d3d38a0dde02b7f94619`.
+- Source Git blob: `bbb4fed7c50ed4b309d95f447c72cc7cd7e9f280`; bytes: 46,357; 766 lines.
 - The latest source blob was fetched back from GitHub after commit and matched exactly.
 - The reconnaissance aggregates pointer-slot shapes and UObject-value types across the 10,784 actual CP38 rows. It specifically checks that each row, not merely the aggregate population, contains exactly the nine CP80-required offsets `+0x48` through `+0x88`, without duplicates or missing slots.
 - The report also emits value censuses for CP37/CP38 extension status/window fields, each producer scalar key, and CP38 UObject details such as `class_type`, `class_name`, `outer_name` and `index`; NULL, missing and actual values remain separate.
+- After attaching CP37 read-only to the CP38 connection, CP81 executes the same cross-database JOIN shapes required by CP80: canonical Owner/Next integrity, nested parent and relation identities, property-reference source identity, FField target resolution, and both directions of nested-reference/relation parity. It reports exact counts and stops if any mismatch is nonzero.
 - On successful execution, the report, terminal log and finalization receipt are automatically archived under `archive/reports/probes/` with Git blob and byte-for-byte readback checks. The repo guard preserves the known root CP77 duplicate, `j.txt` blob `14e89f27bdb478bc3e0357b42366823d5b2cc785`, and an untruncated recursive tree.
 
 ### CP81 one-command execution
 
 ```bash
-curl -fsSL 'https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/c1f30e265a19f263df6f584ed260d22952c198cc/archive/source/tools/core_sdk_explorer/cp37_cp38_sqlite_recon_cp81.py' -o /tmp/sp_cp81_recon.py && test "$(git hash-object /tmp/sp_cp81_recon.py)" = '3653458c32d6d3f816f989e78c81a489a5467c86' && python3 -m py_compile /tmp/sp_cp81_recon.py && python3 /tmp/sp_cp81_recon.py
+curl -fsSL 'https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/464ce0a02cb122e8aff4d3d38a0dde02b7f94619/archive/source/tools/core_sdk_explorer/cp37_cp38_sqlite_recon_cp81.py' -o /tmp/sp_cp81_recon.py && test "$(git hash-object /tmp/sp_cp81_recon.py)" = 'bbb4fed7c50ed4b309d95f447c72cc7cd7e9f280' && python3 -m py_compile /tmp/sp_cp81_recon.py && python3 /tmp/sp_cp81_recon.py
 ```
 
 Execution status: source GitHub readback PASS; source `py_compile` and user-local SQLite reconnaissance NOT RUN; actual metadata/slot distributions UNKNOWN until CP81's real output is reviewed. This is a prerequisite reconnaissance step, not the CP80 integration result. Keep `FPropertyLayoutValidated=NO`, Stage 2 OPEN, and Stage 3/UFunction BLOCKED. Do not retry CP80 or advance to Stage 3 before reviewing CP81's actual data-derived contract.
