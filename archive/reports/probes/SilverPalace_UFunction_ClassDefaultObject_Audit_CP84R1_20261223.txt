@@ -1,4 +1,4 @@
-SILVER PALACE CORES SDK EXPLORER — UFUNCTION CLASS DEFAULT OBJECT AUDIT (CP84R1)
+SILVER PALACE CORE SDK EXPLORER — UFUNCTION CLASS DEFAULT OBJECT AUDIT (CP84R1)
 =================================================================================
 Date: 2026-12-23
 Purpose: explain the five CP84 +0xB8 non-sentinel/no-direct-return exceptions using the
