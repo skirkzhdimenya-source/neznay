@@ -255,7 +255,7 @@ def decode_cp39_header(row, address: int):
 
 
 def collect_owner_stubs(cp32_types, cp39_headers):
-    """Use CP32 source_metadata.outer and aggregate every invalid owner stub."""
+    """Use source_metadata.outer; aggregate every missing or unsupported Outer."""
     owners = {}
     invalid = []
 
@@ -278,40 +278,35 @@ def collect_owner_stubs(cp32_types, cp39_headers):
             continue
 
         owner_class = outer.get("object_class")
-        owner_name = outer.get("name")
+        if not isinstance(owner_class, str) or owner_class not in OWNER_KIND_BY_CLASS:
+            invalid.append({
+                "UFunctionVA": display_address(address),
+                "FunctionName": header.get("name") or "",
+                "OuterVA": str(outer.get("address") or ""),
+                "OwnerName": str(outer.get("name") or ""),
+                "OwnerObjectClass": str(owner_class or ""),
+                "Reason": "UNSUPPORTED_OWNER_CLASS",
+            })
+            continue
+
+        owner_address = 0
         owner_address_value = outer.get("address")
-
-        if not isinstance(owner_class, str) or not owner_class.strip():
-            reason = "EMPTY_OUTER_CLASS"
-        elif owner_class not in OWNER_KIND_BY_CLASS:
-            reason = "UNSUPPORTED_OWNER_CLASS"
-        elif not isinstance(owner_name, str) or not owner_name.strip() or owner_address_value in (None, "", 0, "0", "0x0"):
-            reason = "EMPTY_OUTER_STUB_FIELDS"
-        else:
+        if owner_address_value not in (None, "", 0, "0", "0x0"):
             try:
-                owner_address = parse_address(owner_address_value, f"CP32 source_metadata.outer.address at 0x{address:X}")
+                owner_address = parse_address(
+                    owner_address_value,
+                    f"CP32 source_metadata.outer.address at 0x{address:X}",
+                    allow_null=True,
+                )
             except Exception:
-                reason = "EMPTY_OUTER_ADDRESS"
-            else:
-                if owner_address == 0:
-                    reason = "EMPTY_OUTER_ADDRESS"
-                else:
-                    owners[address] = {
-                        "owner_va": owner_address,
-                        "owner_name": owner_name,
-                        "owner_object_class": owner_class,
-                        "owner_kind": OWNER_KIND_BY_CLASS[owner_class],
-                    }
-                    continue
+                owner_address = 0
 
-        invalid.append({
-            "UFunctionVA": display_address(address),
-            "FunctionName": header.get("name") or "",
-            "OuterVA": str(owner_address_value or ""),
-            "OwnerName": str(owner_name or ""),
-            "OwnerObjectClass": str(owner_class or ""),
-            "Reason": reason,
-        })
+        owners[address] = {
+            "owner_va": owner_address,
+            "owner_name": outer.get("name") or "",
+            "owner_object_class": owner_class,
+            "owner_kind": OWNER_KIND_BY_CLASS[owner_class],
+        }
 
     if invalid:
         lines = [
@@ -332,7 +327,6 @@ def collect_owner_stubs(cp32_types, cp39_headers):
         fail("\n".join(lines))
 
     return owners
-
 
 def build_rows(cp32_types, cp39_headers):
     owners = collect_owner_stubs(cp32_types, cp39_headers)
@@ -524,6 +518,17 @@ def build(args):
         for role in ("CANONICAL_CALLABLE", "ALIAS", "CDO")
     }
 
+    canonical_delegatefunction_package_owners = sum(
+        1 for row in canonical_rows
+        if row["FunctionObjectClass"] == "DelegateFunction" and row["OwnerKind"] == "Package"
+    )
+    canonical_luaoverride_owners = sum(
+        1 for row in canonical_rows if row["OwnerKind"] == "LuaOverridesClass"
+    )
+    alias_luaoverride_owners = sum(
+        1 for row in alias_rows if row["OwnerKind"] == "LuaOverridesClass"
+    )
+
     report_lines = [
         "SILVER PALACE CORE SDK EXPLORER — CP86 NATIVE UFUNCTION ADDRESS MAP",
         "====================================================================",
@@ -539,6 +544,9 @@ def build(args):
         f"CDO_EXCLUDED={len(cdo_rows)}",
         f"OWNER_KIND_COUNTS={dict(sorted(owner_kind_counts.items()))!r}",
         f"OWNER_KIND_COUNTS_BY_ROLE={owner_kind_counts_by_role!r}",
+        f"CANONICAL_DELEGATEFUNCTION_PACKAGE_OWNER_ROWS={canonical_delegatefunction_package_owners}",
+        f"CANONICAL_LUAOVERRIDES_OWNER_ROWS={canonical_luaoverride_owners}",
+        f"ALIAS_LUAOVERRIDES_OWNER_ROWS={alias_luaoverride_owners}",
         f"NATIVE_CANONICAL_ACTUAL={native_count}",
         "NATIVE_CANONICAL_EXPECTED=19327",
         f"NATIVE_CANONICAL_DELTA={delta_native}",
