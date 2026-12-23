@@ -39,6 +39,13 @@ At `FProperty_RegisterTypeDescriptor=0x1012D9708`:
 
 These names and addresses are inputs to CP79's IDA name-resolution gate, not semantic declarations about the globals' internal layout.
 
+The exact live instruction anchors in CP78's disassembly are:
+- `0x1012D975C: ADRL X8, qword_10D21A508`
+- `0x1012D977C: ADRL X0, qword_10D21A500`
+- `0x1012D97B0: ADRL X0, qword_10D21A840`
+
+CP79 verifies each anchor mnemonic and its operand target against the resolved global EA before enumerating its xrefs.
+
 ## 4. CP79 collection contract
 
 CP79 reads only the pinned CP78 text report. It must:
