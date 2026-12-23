@@ -20,7 +20,7 @@ The non-code cells are the strongest remaining concrete candidates from CP71. No
 
 - Report: `archive/reports/probes/SilverPalace_FFieldClass_Registration_Construction_CP71_20261223_051013.txt`
 - Git blob: `56021954741f1dca725d3dd02f0f3f3be86b65ad`
-- Bytes: 45,397 (receipt bytes 45,397; file API returns 45,395 UTF-8 characters because it excludes the terminal CR/LF representation).
+- Bytes: 45,397 (receipt bytes and Git blob readback agree; the text decoder returns 45,395 Unicode characters because the em dash occupies three UTF-8 bytes).
 - Report SHA/Blob was independently fetched and matched the receipt.
 - CP71 actual result:
   - input binary file size 223,521,760 bytes; SHA-256 `978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b`;
@@ -99,3 +99,49 @@ Before handoff, the exact source must pass:
 The mock test is not real IDA integration. The actual run must produce a report from the existing static IDA database. Any table/constructor identification requires actual target-binary evidence.
 
 No claim of `GETFIELDSIZE_IDENTIFIED=YES`, no claim of `FPropertyLayoutValidated=YES`, and no move to Stage 3/UFunction is allowed unless the independent Stage 2 size/layout evidence is complete.
+
+
+## 7. CP71 actual IDA result and consumer defect reconciliation (2026-12-23)
+
+The actual report was fetched from GitHub by the exact path and its Git blob matched the user-provided finalization receipt:
+- `archive/reports/probes/SilverPalace_FFieldClass_Registration_Construction_CP71_20261223_051013.txt`
+- Blob: `56021954741f1dca725d3dd02f0f3f3be86b65ad`
+- Receipt: 45,397 bytes, report archived and verified, clipboard OK, IDB unmodified.
+
+### Input identity passed
+- Input exists at the opened SilverPalaceClient executable.
+- File size 223,521,760 bytes.
+- SHA-256 `978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b`.
+- Imagebase `0x100000000`.
+- All identity checks reported YES.
+
+### The ByteProperty descriptor anchor failed in the actual IDB
+The probe tried the CP51 runtime/core VA `0x10D6EBB50` minus the established core slide `0x4D0000`, yielding candidate IDA EA `0x10D21BB50`. Actual IDA result:
+- `ANCHOR_SEGMENT=None`;
+- `ANCHOR_SEGMENT_COVERS_DESCRIPTOR_0x20=NO`;
+- `ANCHOR_READ_STATUS=OK`, but bytes were 32 bytes of `FF`;
+- `ANCHOR_RAW_MATCH=NO`;
+- descriptor xref enumeration and the 0x80-byte observation window were skipped.
+This does not prove that the FFieldClass object is absent. It proves only that this static EA is not a verified descriptor address in the opened IDB. Do not retry by changing the slide or guessing another address. Any future mapping must be derived from an independently verified image/segment mapping or exact IDB xrefs.
+
+### String xrefs identified two separate classes of use
+- 26 matching property-related string objects found.
+- 40 total xref rows.
+- 25 code references converge on `HYP_NameRegistry_Init` at `0x101182B5C–0x10118438C`, size `0x1830`.
+- The observed prefix repeatedly calls `HYP_NameRegistry_FindOrAdd` at `0x10118438C`, passing property name strings and storing 32-bit return values into a name-index array. This is a name-registry path, not evidence that FFieldClass objects are constructed or registered.
+- Function decoding was capped at 180 instructions and pseudocode at 8,000 characters, both explicitly truncated/incomplete.
+- The other 15 xrefs are data references; they are the CP72 input rows enumerated in Section 3 and are the next target for bounded raw-window and xref reconciliation.
+
+### CP71 direct-callee aggregation defect
+The actual CP71 report printed the direct `BL` call sites to `0x10118438C`, but `DIRECT_CALLEE_INVENTORY count=0`. Source review found the collection loop incorrectly nested underneath the condition that more than 32 candidate functions were present. This aggregate count is invalid; the explicit call-site rows remain valid.
+
+The source and regression harness were corrected:
+- Consumer source: `archive/source/tools/core_sdk_explorer/ffieldclass_registration_construction_trace_cp71.py`
+  - commit `f1cc9d92e317db8ff6373c5cf23f217879b71c33`
+  - blob `2a77d0f846b2fcdfcc5c52780f242316e38cc3cf`
+- Test harness: `archive/source/tools/core_sdk_explorer/test_ffieldclass_registration_construction_trace_cp71.py`
+  - commit `329ed81b84b3e91755a6272b19dd5d755fe20ecb`
+  - blob `f1d7b1dadbe04aee70daaf10acfa6ae7452843bd`
+- The regression assertion requires a direct callee to appear when the candidate count is below the cap. A combined final workflow is checking this corrected CP71 consumer and CP72 consumer before user handoff.
+
+No GetFieldSize result, FFieldClass descriptor address, ConstructFn or allocation size was established by CP71. Stage 2 stays OPEN.
