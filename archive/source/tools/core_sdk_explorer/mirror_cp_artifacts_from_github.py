@@ -98,7 +98,7 @@ def fetch_bytes(url, expected_size, expected_git_blob, destination):
 
             os.replace(partial, destination)
             readback_size = destination.stat().st_size
-            readback_sha256 = hashlib.sha256(destination.read_bytes()).hexdigest()
+            readback_sha256 = sha256_file(destination)
             readback_blob = git_blob_sha1(destination)
             if (
                 readback_size != expected_size
@@ -122,6 +122,9 @@ def fetch_bytes(url, expected_size, expected_git_blob, destination):
                 raise
         except (urllib.error.URLError, TimeoutError, OSError) as error:
             last_error = error
+        except Exception:
+            partial.unlink(missing_ok=True)
+            raise
 
         partial.unlink(missing_ok=True)
         if attempt < 4:
