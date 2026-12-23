@@ -38,7 +38,7 @@ BRANCH = "main"
 J_TXT_BLOB = "14e89f27bdb478bc3e0357b42366823d5b2cc785"
 
 CONTRACT_PATH = "archive/docs/CP79_REGISTRATION_DESCRIPTOR_CALLBACK_CONSUMPTION_CONTRACT.md"
-CONTRACT_BLOB = "1b6a8d1c77243c6eba700e878fc3f531a2948d60"
+CONTRACT_BLOB = "0f50c56c0576ee65630b07ce172d0caa535cb003"
 
 CP78_REPORT_PATH = (
     "archive/reports/probes/"
@@ -63,6 +63,11 @@ GLOBAL_NAMES = (
     "qword_10D21A508",
     "qword_10D21A840",
 )
+GLOBAL_ANCHOR_SITES = {
+    "qword_10D21A500": 0x1012D977C,
+    "qword_10D21A508": 0x1012D975C,
+    "qword_10D21A840": 0x1012D97B0,
+}
 MAX_XREFS_PER_GLOBAL = 1024
 MAX_UNIQUE_FUNCTIONS = 128
 MAX_FUNCTION_INSTRUCTIONS = 4096
@@ -238,9 +243,22 @@ def resolve_global(name: str) -> dict:
     actual_name = idc.get_name(ea) or ""
     if actual_name != name:
         fail(f"IDA name resolution mismatch: requested={name} actual={actual_name}")
+
+    anchor_site = GLOBAL_ANCHOR_SITES[name]
+    anchor_mnemonic = (idc.print_insn_mnem(anchor_site) or "").upper()
+    if anchor_mnemonic != "ADRL":
+        fail(f"CP78 anchor mnemonic mismatch for {name}: {anchor_mnemonic}")
+    anchor_target = int(idc.get_operand_value(anchor_site, 1))
+    if anchor_target != ea:
+        fail(
+            f"CP78 anchor target mismatch for {name}: "
+            f"site=0x{anchor_site:X} target=0x{anchor_target:X} expected=0x{ea:X}"
+        )
+
     return {
         "name": name,
         "ea": ea,
+        "anchor_site": anchor_site,
         "segment": segment_info(ea),
     }
 
@@ -419,7 +437,8 @@ def format_global(lines: list[str], global_info: dict,
 
     lines.extend([
         "",
-        f"GLOBAL name={global_info['name']} ea=0x{global_info['ea']:X}",
+        f"GLOBAL name={global_info['name']} ea=0x{global_info['ea']:X} "
+        f"anchor_site=0x{global_info['anchor_site']:X}",
         f"  SEGMENT={segment_text}",
         f"  XREFS_RETURNED={len(refs)}",
         f"  XREFS_TRUNCATED={'YES' if truncated else 'NO'}",
@@ -528,6 +547,11 @@ def run_probe() -> tuple[str, dict]:
         refs, truncated = collect_xrefs(global_info)
         if not refs:
             fail(f"Expected at least one xref to CP78-confirmed global {global_info['name']}")
+        if not any(row["source"] == global_info["anchor_site"] for row in refs):
+            fail(
+                f"CP78 anchor xref missing for {global_info['name']} "
+                f"at 0x{global_info['anchor_site']:X}"
+            )
         refs_by_global[global_info["name"]] = refs
         global_truncation[global_info["name"]] = truncated
 
