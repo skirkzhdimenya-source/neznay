@@ -1,0 +1,1084 @@
+SILVER PALACE FFIELDCLASS CONSTRUCTFN INCOMING XREF PROVENANCE — CP76
+CP76_TAG=20261223_082759_63079
+CONTRACT_PATH=archive/docs/CP76_FFIELDCLASS_CONSTRUCTFN_INCOMING_XREF_CONTRACT.md
+CONTRACT_BLOB=dec73db694ac7b4e6d4f0098fa0cd1114063418b
+CP75_REPORT_PATH=archive/reports/probes/SilverPalace_FFieldClass_ConstructFn_IDA_Association_CP75_20261223_080201_63079.txt
+CP75_REPORT_BYTES=175983
+CP75_REPORT_SHA256=7196c9b2812839a3a561945838170ebc75c7ee79bf4f0ecfe63be6bca2127514
+CP75_REPORT_GIT_BLOB=c9c6328064827cb86fdf4b1417df4eb665301ede
+IDA_INPUT_PATH=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+IDA_INPUT_SIZE=223521760
+IDA_INPUT_SHA256=978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b
+IDA_IMAGEBASE=0x100000000
+XREF_API=idautils.XrefsTo(ea, 0)
+XREF_TYPE_API=idautils.XrefTypeName(typecode)
+MAX_XREFS_PER_TARGET=64
+MAX_CONTEXT_BEFORE=4
+MAX_CONTEXT_AFTER=8
+MAX_CONTEXT_FUNCTIONS=128
+TARGETS_TOTAL=31
+
+PER-TARGET INCOMING XREF OBSERVATIONS
+
+TARGET class=EnumProperty runtime_va=0x1017A6654 ida_ea=0x1012D6654
+  CP75_FUNCTION_NAME=sub_1012D6654
+  CURRENT_IDA_FUNCTION=name=sub_1012D6654 start=0x1012D6654 end=0x1012D6748 size=0xF4
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x10132AEE4 to=0x1012D6654
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_10132AED8 start=0x10132AED8 end=0x10132AF00 size=0x28
+    SOURCE_DISASM=ADRL            X5, sub_1012D6654
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x10132AED8 text=MOV             X4, X0
+    CTX ea=0x10132AEDC text=ADRL            X1, aF_44; "F"
+    CTX ea=0x10132AEE4 text=ADRL            X5, sub_1012D6654
+    CTX ea=0x10132AEEC text=ADD             X0, X19, #0x1C0
+    CTX ea=0x10132AEF0 text=MOV             X2, #0x1000000000000
+    CTX ea=0x10132AEF4 text=MOV             X3, #0x1000000008001
+    CTX ea=0x10132AEFC text=B               FProperty_RegisterTypeDescriptor
+
+TARGET class=FieldPathProperty runtime_va=0x1017AB9E4 ida_ea=0x1012DB9E4
+  CP75_FUNCTION_NAME=FFieldPathProperty_CreateRegistrationDescriptor
+  CURRENT_IDA_FUNCTION=name=FFieldPathProperty_CreateRegistrationDescriptor start=0x1012DB9E4 end=0x1012DBAF0 size=0x10C
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x10132AE3C to=0x1012DB9E4
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=FFieldPathProperty_RegisterTypeDescriptor start=0x10132AE30 end=0x10132AE58 size=0x28
+    SOURCE_DISASM=ADRL            X5, FFieldPathProperty_CreateRegistrationDescriptor
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x10132AE30 text=MOV             X4, X0
+    CTX ea=0x10132AE34 text=ADRL            X1, aFfieldpathprop; "FFieldPathProperty"
+    CTX ea=0x10132AE3C text=ADRL            X5, FFieldPathProperty_CreateRegistrationDescriptor
+    CTX ea=0x10132AE44 text=ADD             X0, X19, #0x220
+    CTX ea=0x10132AE48 text=MOV             X2, #0x10000000000000
+    CTX ea=0x10132AE4C text=MOV             X3, #0x10000000008001
+    CTX ea=0x10132AE54 text=B               FProperty_RegisterTypeDescriptor
+
+TARGET class=ArrayProperty runtime_va=0x10184B0E8 ida_ea=0x10137B0E8
+  CP75_FUNCTION_NAME=FArrayProperty_CreateRegistrationDescriptor
+  CURRENT_IDA_FUNCTION=name=FArrayProperty_CreateRegistrationDescriptor start=0x10137B0E8 end=0x10137B230 size=0x148
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x10139C718 to=0x10137B0E8
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=FArrayProperty_RegisterTypeDescriptor start=0x10139C710 end=0x10139C738 size=0x28
+    SOURCE_DISASM=ADRL            X5, FArrayProperty_CreateRegistrationDescriptor
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x10139C710 text=ADRL            X1, aFarrayproperty; "FArrayProperty"
+    CTX ea=0x10139C718 text=ADRL            X5, FArrayProperty_CreateRegistrationDescriptor
+    CTX ea=0x10139C720 text=ADD             X0, X19, #0xB8
+    CTX ea=0x10139C724 text=ADD             X4, X19, #0x78 ; 'x'
+    CTX ea=0x10139C728 text=MOV             W2, #0x200000
+    CTX ea=0x10139C72C text=MOV             W3, #0x208001
+    CTX ea=0x10139C734 text=B               j_FProperty_RegisterTypeDescriptor
+
+TARGET class=BoolProperty runtime_va=0x10186ECCC ida_ea=0x10139ECCC
+  CP75_FUNCTION_NAME=sub_10139ECCC
+  CURRENT_IDA_FUNCTION=name=sub_10139ECCC start=0x10139ECCC end=0x10139EDEC size=0x120
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x1013ED13C to=0x10139ECCC
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_1013ED130 start=0x1013ED130 end=0x1013ED158 size=0x28
+    SOURCE_DISASM=ADRL            X5, sub_10139ECCC
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x1013ED130 text=MOV             X4, X0
+    CTX ea=0x1013ED134 text=ADRL            X1, aFboolproperty; "FBoolProperty"
+    CTX ea=0x1013ED13C text=ADRL            X5, sub_10139ECCC
+    CTX ea=0x1013ED144 text=ADD             X0, X19, #0x210
+    CTX ea=0x1013ED148 text=MOV             W2, #0x20000
+    CTX ea=0x1013ED14C text=MOV             W3, #0x28001
+    CTX ea=0x1013ED154 text=B               j_FProperty_RegisterTypeDescriptor
+
+TARGET class=ByteProperty runtime_va=0x101870634 ida_ea=0x1013A0634
+  CP75_FUNCTION_NAME=sub_1013A0634
+  CURRENT_IDA_FUNCTION=name=sub_1013A0634 start=0x1013A0634 end=0x1013A0730 size=0xFC
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=2
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=2
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=2
+  XREFS_OMITTED=0
+  XREF[00] from=0x109E7231C to=0x1013A0634
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_109E722F4 start=0x109E722F4 end=0x109E72358 size=0x64
+    SOURCE_DISASM=ADRL            X5, sub_1013A0634
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x109E72308 text=BL              sub_107C07528
+    CTX ea=0x109E7230C text=CBZ             W0, loc_109E72350
+    CTX ea=0x109E72310 text=BL              sub_107C0738C
+    CTX ea=0x109E72314 text=ADRL            X1, aF_1017; "F"
+    CTX ea=0x109E7231C text=ADRL            X5, sub_1013A0634
+    CTX ea=0x109E72324 text=ADD             X0, X19, #(unk_10D21BB50 - 0x10D21B908)
+    CTX ea=0x109E72328 text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B908)
+    CTX ea=0x109E7232C text=MOV             W2, #0x40 ; '@'
+    CTX ea=0x109E72330 text=MOV             W3, #0x8041
+    CTX ea=0x109E72334 text=BL              sub_107C07530
+    CTX ea=0x109E72338 text=BL              sub_107C07514
+    CTX ea=0x109E7233C text=ADD             X1, X19, #(unk_10D21BB50 - 0x10D21B908); obj
+    CTX ea=0x109E72340 text=BL              ___cxa_atexit
+  XREF[01] from=0x109E72380 to=0x1013A0634
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_109E72358 start=0x109E72358 end=0x109E723BC size=0x64
+    SOURCE_DISASM=ADRL            X5, sub_1013A0634
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x109E7236C text=BL              sub_107C07528
+    CTX ea=0x109E72370 text=CBZ             W0, loc_109E723B4
+    CTX ea=0x109E72374 text=BL              sub_107C0738C
+    CTX ea=0x109E72378 text=ADRL            X1, aF_1017; "F"
+    CTX ea=0x109E72380 text=ADRL            X5, sub_1013A0634
+    CTX ea=0x109E72388 text=ADD             X0, X19, #(unk_10D21BB50 - 0x10D21B908)
+    CTX ea=0x109E7238C text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B908)
+    CTX ea=0x109E72390 text=MOV             W2, #0x40 ; '@'
+    CTX ea=0x109E72394 text=MOV             W3, #0x8041
+    CTX ea=0x109E72398 text=BL              sub_107C07530
+    CTX ea=0x109E7239C text=BL              sub_107C07514
+    CTX ea=0x109E723A0 text=ADD             X1, X19, #(unk_10D21BB50 - 0x10D21B908); obj
+    CTX ea=0x109E723A4 text=BL              ___cxa_atexit
+
+TARGET class=ClassProperty runtime_va=0x101872DF0 ida_ea=0x1013A2DF0
+  CP75_FUNCTION_NAME=sub_1013A2DF0
+  CURRENT_IDA_FUNCTION=name=sub_1013A2DF0 start=0x1013A2DF0 end=0x1013A2EE8 size=0xF8
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x1013ED3E0 to=0x1013A2DF0
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_1013ED3D8 start=0x1013ED3D8 end=0x1013ED400 size=0x28
+    SOURCE_DISASM=ADRL            X5, sub_1013A2DF0
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x1013ED3D8 text=ADRL            X1, aFclassproperty; "FClassProperty"
+    CTX ea=0x1013ED3E0 text=ADRL            X5, sub_1013A2DF0
+    CTX ea=0x1013ED3E8 text=ADD             X0, X19, #0x280
+    CTX ea=0x1013ED3EC text=ADD             X4, X19, #0x780
+    CTX ea=0x1013ED3F0 text=MOV             W2, #0x400
+    CTX ea=0x1013ED3F4 text=MOV             W3, #0x4018401
+    CTX ea=0x1013ED3FC text=B               j_FProperty_RegisterTypeDescriptor
+
+TARGET class=DelegateProperty runtime_va=0x101873C50 ida_ea=0x1013A3C50
+  CP75_FUNCTION_NAME=sub_1013A3C50
+  CURRENT_IDA_FUNCTION=name=sub_1013A3C50 start=0x1013A3C50 end=0x1013A3D68 size=0x118
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x1013ED3BC to=0x1013A3C50
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_1013ED3B0 start=0x1013ED3B0 end=0x1013ED3D8 size=0x28
+    SOURCE_DISASM=ADRL            X5, sub_1013A3C50
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x1013ED3B0 text=MOV             X4, X0
+    CTX ea=0x1013ED3B4 text=ADRL            X1, aFdelegateprope; "FDelegateProperty"
+    CTX ea=0x1013ED3BC text=ADRL            X5, sub_1013A3C50
+    CTX ea=0x1013ED3C4 text=ADD             X0, X19, #0x2B8
+    CTX ea=0x1013ED3C8 text=MOV             W2, #0x800000
+    CTX ea=0x1013ED3CC text=MOV             W3, #0x808001
+    CTX ea=0x1013ED3D4 text=B               j_FProperty_RegisterTypeDescriptor
+
+TARGET class=InterfaceProperty runtime_va=0x101875B74 ida_ea=0x1013A5B74
+  CP75_FUNCTION_NAME=sub_1013A5B74
+  CURRENT_IDA_FUNCTION=name=sub_1013A5B74 start=0x1013A5B74 end=0x1013A5C8C size=0x118
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x1013ED430 to=0x1013A5B74
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_1013ED424 start=0x1013ED424 end=0x1013ED448 size=0x24
+    SOURCE_DISASM=ADRL            X5, sub_1013A5B74
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x1013ED424 text=MOV             X4, X0
+    CTX ea=0x1013ED428 text=ADRL            X1, aF_55; "F"
+    CTX ea=0x1013ED430 text=ADRL            X5, sub_1013A5B74
+    CTX ea=0x1013ED438 text=ADD             X0, X19, #0x2E8
+    CTX ea=0x1013ED43C text=MOV             W2, #0x1000
+    CTX ea=0x1013ED440 text=MOV             W3, #0x9001
+    CTX ea=0x1013ED444 text=B               j_FProperty_RegisterTypeDescriptor
+
+TARGET class=LazyObjectProperty runtime_va=0x101876AF0 ida_ea=0x1013A6AF0
+  CP75_FUNCTION_NAME=sub_1013A6AF0
+  CURRENT_IDA_FUNCTION=name=sub_1013A6AF0 start=0x1013A6AF0 end=0x1013A6BAC size=0xBC
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x1013ED394 to=0x1013A6AF0
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_1013ED388 start=0x1013ED388 end=0x1013ED3B0 size=0x28
+    SOURCE_DISASM=ADRL            X5, sub_1013A6AF0
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x1013ED388 text=MOV             X4, X0
+    CTX ea=0x1013ED38C text=ADRL            X1, aF_53; "F"
+    CTX ea=0x1013ED394 text=ADRL            X5, sub_1013A6AF0
+    CTX ea=0x1013ED39C text=ADD             X0, X19, #0x320
+    CTX ea=0x1013ED3A0 text=MOV             W2, #0x10000000
+    CTX ea=0x1013ED3A4 text=MOV             W3, #0x14008001
+    CTX ea=0x1013ED3AC text=B               j_FProperty_RegisterTypeDescriptor
+
+TARGET class=MapProperty runtime_va=0x101878FD0 ida_ea=0x1013A8FD0
+  CP75_FUNCTION_NAME=sub_1013A8FD0
+  CURRENT_IDA_FUNCTION=name=sub_1013A8FD0 start=0x1013A8FD0 end=0x1013A90E4 size=0x114
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x1013ED254 to=0x1013A8FD0
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_1013ED248 start=0x1013ED248 end=0x1013ED270 size=0x28
+    SOURCE_DISASM=ADRL            X5, sub_1013A8FD0
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x1013ED248 text=MOV             X4, X0
+    CTX ea=0x1013ED24C text=ADRL            X1, aFmapproperty; "FMapProperty"
+    CTX ea=0x1013ED254 text=ADRL            X5, sub_1013A8FD0
+    CTX ea=0x1013ED25C text=ADD             X0, X19, #0x348
+    CTX ea=0x1013ED260 text=MOV             X2, #0x400000000000
+    CTX ea=0x1013ED264 text=MOV             X3, #0x400000008001
+    CTX ea=0x1013ED26C text=B               j_FProperty_RegisterTypeDescriptor
+
+TARGET class=MulticastInlineDelegateProperty runtime_va=0x101883A38 ida_ea=0x1013B3A38
+  CP75_FUNCTION_NAME=sub_1013B3A38
+  CURRENT_IDA_FUNCTION=name=sub_1013B3A38 start=0x1013B3A38 end=0x1013B3AF4 size=0xBC
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x1013ED10C to=0x1013B3A38
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_1013ED104 start=0x1013ED104 end=0x1013ED130 size=0x2C
+    SOURCE_DISASM=ADRL            X5, sub_1013B3A38
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x1013ED104 text=ADRL            X1, aF_1351; "F"
+    CTX ea=0x1013ED10C text=ADRL            X5, sub_1013B3A38
+    CTX ea=0x1013ED114 text=MOV             X3, #0x4000002008001
+    CTX ea=0x1013ED120 text=ADD             X0, X19, #0x3B8
+    CTX ea=0x1013ED124 text=ADD             X4, X19, #0x378
+    CTX ea=0x1013ED128 text=MOV             X2, #0x4000000000000
+    CTX ea=0x1013ED12C text=B               j_FProperty_RegisterTypeDescriptor
+
+TARGET class=MulticastSparseDelegateProperty runtime_va=0x101884334 ida_ea=0x1013B4334
+  CP75_FUNCTION_NAME=sub_1013B4334
+  CURRENT_IDA_FUNCTION=name=sub_1013B4334 start=0x1013B4334 end=0x1013B43F0 size=0xBC
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x1013ED0E0 to=0x1013B4334
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_1013ED0D8 start=0x1013ED0D8 end=0x1013ED104 size=0x2C
+    SOURCE_DISASM=ADRL            X5, sub_1013B4334
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x1013ED0D8 text=ADRL            X1, aFmulticastspar_0; "FMulticastSparseDelegateProperty"
+    CTX ea=0x1013ED0E0 text=ADRL            X5, sub_1013B4334
+    CTX ea=0x1013ED0E8 text=MOV             X3, #0x8000002008001
+    CTX ea=0x1013ED0F4 text=ADD             X0, X19, #0x3F0
+    CTX ea=0x1013ED0F8 text=ADD             X4, X19, #0x370
+    CTX ea=0x1013ED0FC text=MOV             X2, #0x8000000000000
+    CTX ea=0x1013ED100 text=B               j_FProperty_RegisterTypeDescriptor
+
+TARGET class=NameProperty runtime_va=0x1018843F0 ida_ea=0x1013B43F0
+  CP75_FUNCTION_NAME=sub_1013B43F0
+  CURRENT_IDA_FUNCTION=name=sub_1013B43F0 start=0x1013B43F0 end=0x1013B4510 size=0x120
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x1013ED40C to=0x1013B43F0
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_1013ED400 start=0x1013ED400 end=0x1013ED424 size=0x24
+    SOURCE_DISASM=ADRL            X5, sub_1013B43F0
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x1013ED400 text=MOV             X4, X0
+    CTX ea=0x1013ED404 text=ADRL            X1, aF_54; "F"
+    CTX ea=0x1013ED40C text=ADRL            X5, sub_1013B43F0
+    CTX ea=0x1013ED414 text=ADD             X0, X19, #0x428
+    CTX ea=0x1013ED418 text=MOV             W2, #0x2000
+    CTX ea=0x1013ED41C text=MOV             W3, #0xA001
+    CTX ea=0x1013ED420 text=B               j_FProperty_RegisterTypeDescriptor
+
+TARGET class=Int8Property runtime_va=0x101884CF0 ida_ea=0x1013B4CF0
+  CP75_FUNCTION_NAME=sub_1013B4CF0
+  CURRENT_IDA_FUNCTION=name=sub_1013B4CF0 start=0x1013B4CF0 end=0x1013B4DE0 size=0xF0
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=2
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=2
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=2
+  XREFS_OMITTED=0
+  XREF[00] from=0x109E72A74 to=0x1013B4CF0
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_109E72A4C start=0x109E72A4C end=0x109E72AB0 size=0x64
+    SOURCE_DISASM=ADRL            X5, sub_1013B4CF0
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x109E72A60 text=BL              sub_107C07528
+    CTX ea=0x109E72A64 text=CBZ             W0, loc_109E72AA8
+    CTX ea=0x109E72A68 text=BL              sub_107C0738C
+    CTX ea=0x109E72A6C text=ADRL            X1, aFint8property; "FInt8Property"
+    CTX ea=0x109E72A74 text=ADRL            X5, sub_1013B4CF0
+    CTX ea=0x109E72A7C text=ADD             X0, X19, #(unk_10D21BE10 - 0x10D21B978)
+    CTX ea=0x109E72A80 text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B978)
+    CTX ea=0x109E72A84 text=MOV             W2, #2
+    CTX ea=0x109E72A88 text=MOV             W3, #0x8003
+    CTX ea=0x109E72A8C text=BL              sub_107C07530
+    CTX ea=0x109E72A90 text=BL              sub_107C07514
+    CTX ea=0x109E72A94 text=ADD             X1, X19, #(unk_10D21BE10 - 0x10D21B978); obj
+    CTX ea=0x109E72A98 text=BL              ___cxa_atexit
+  XREF[01] from=0x109E72AD8 to=0x1013B4CF0
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_109E72AB0 start=0x109E72AB0 end=0x109E72B14 size=0x64
+    SOURCE_DISASM=ADRL            X5, sub_1013B4CF0
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x109E72AC4 text=BL              sub_107C07528
+    CTX ea=0x109E72AC8 text=CBZ             W0, loc_109E72B0C
+    CTX ea=0x109E72ACC text=BL              sub_107C0738C
+    CTX ea=0x109E72AD0 text=ADRL            X1, aFint8property; "FInt8Property"
+    CTX ea=0x109E72AD8 text=ADRL            X5, sub_1013B4CF0
+    CTX ea=0x109E72AE0 text=ADD             X0, X19, #(unk_10D21BE10 - 0x10D21B978)
+    CTX ea=0x109E72AE4 text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B978)
+    CTX ea=0x109E72AE8 text=MOV             W2, #2
+    CTX ea=0x109E72AEC text=MOV             W3, #0x8003
+    CTX ea=0x109E72AF0 text=BL              sub_107C07530
+    CTX ea=0x109E72AF4 text=BL              sub_107C07514
+    CTX ea=0x109E72AF8 text=ADD             X1, X19, #(unk_10D21BE10 - 0x10D21B978); obj
+    CTX ea=0x109E72AFC text=BL              ___cxa_atexit
+
+TARGET class=Int16Property runtime_va=0x101884E18 ida_ea=0x1013B4E18
+  CP75_FUNCTION_NAME=sub_1013B4E18
+  CURRENT_IDA_FUNCTION=name=sub_1013B4E18 start=0x1013B4E18 end=0x1013B4F08 size=0xF0
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x1013ED228 to=0x1013B4E18
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_1013ED220 start=0x1013ED220 end=0x1013ED248 size=0x28
+    SOURCE_DISASM=ADRL            X5, sub_1013B4E18
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x1013ED220 text=ADRL            X1, aFint16property; "FInt16Property"
+    CTX ea=0x1013ED228 text=ADRL            X5, sub_1013B4E18
+    CTX ea=0x1013ED230 text=ADD             X0, X19, #0x4D0
+    CTX ea=0x1013ED234 text=ADD             X4, X19, #0x450
+    CTX ea=0x1013ED238 text=MOV             W2, #0x80000000
+    CTX ea=0x1013ED23C text=MOV             W3, #0x81008001
+    CTX ea=0x1013ED244 text=B               j_FProperty_RegisterTypeDescriptor
+
+TARGET class=IntProperty runtime_va=0x101884F40 ida_ea=0x1013B4F40
+  CP75_FUNCTION_NAME=sub_1013B4F40
+  CURRENT_IDA_FUNCTION=name=sub_1013B4F40 start=0x1013B4F40 end=0x1013B5030 size=0xF0
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=2
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=2
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=2
+  XREFS_OMITTED=0
+  XREF[00] from=0x109E72BC4 to=0x1013B4F40
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_109E72B9C start=0x109E72B9C end=0x109E72C00 size=0x64
+    SOURCE_DISASM=ADRL            X5, sub_1013B4F40
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x109E72BB0 text=BL              sub_107C07528
+    CTX ea=0x109E72BB4 text=CBZ             W0, loc_109E72BF8
+    CTX ea=0x109E72BB8 text=BL              sub_107C0738C
+    CTX ea=0x109E72BBC text=ADRL            X1, aF_1018; "F"
+    CTX ea=0x109E72BC4 text=ADRL            X5, sub_1013B4F40
+    CTX ea=0x109E72BCC text=ADD             X0, X19, #(unk_10D21BE90 - 0x10D21B988)
+    CTX ea=0x109E72BD0 text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B988)
+    CTX ea=0x109E72BD4 text=MOV             W2, #0x80
+    CTX ea=0x109E72BD8 text=MOV             W3, #0x8081
+    CTX ea=0x109E72BDC text=BL              sub_107C07530
+    CTX ea=0x109E72BE0 text=BL              sub_107C07514
+    CTX ea=0x109E72BE4 text=ADD             X1, X19, #(unk_10D21BE90 - 0x10D21B988); obj
+    CTX ea=0x109E72BE8 text=BL              ___cxa_atexit
+  XREF[01] from=0x109E72C28 to=0x1013B4F40
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_109E72C00 start=0x109E72C00 end=0x109E72C64 size=0x64
+    SOURCE_DISASM=ADRL            X5, sub_1013B4F40
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x109E72C14 text=BL              sub_107C07528
+    CTX ea=0x109E72C18 text=CBZ             W0, loc_109E72C5C
+    CTX ea=0x109E72C1C text=BL              sub_107C0738C
+    CTX ea=0x109E72C20 text=ADRL            X1, aF_1018; "F"
+    CTX ea=0x109E72C28 text=ADRL            X5, sub_1013B4F40
+    CTX ea=0x109E72C30 text=ADD             X0, X19, #(unk_10D21BE90 - 0x10D21B988)
+    CTX ea=0x109E72C34 text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B988)
+    CTX ea=0x109E72C38 text=MOV             W2, #0x80
+    CTX ea=0x109E72C3C text=MOV             W3, #0x8081
+    CTX ea=0x109E72C40 text=BL              sub_107C07530
+    CTX ea=0x109E72C44 text=BL              sub_107C07514
+    CTX ea=0x109E72C48 text=ADD             X1, X19, #(unk_10D21BE90 - 0x10D21B988); obj
+    CTX ea=0x109E72C4C text=BL              ___cxa_atexit
+
+TARGET class=Int64Property runtime_va=0x101885068 ida_ea=0x1013B5068
+  CP75_FUNCTION_NAME=sub_1013B5068
+  CURRENT_IDA_FUNCTION=name=sub_1013B5068 start=0x1013B5068 end=0x1013B5158 size=0xF0
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=2
+  XREFS_CODE_RETURNED=1
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=2
+  XREFS_OMITTED=0
+  XREF[00] from=0x1013474D4 to=0x1013B5068
+    XREF_TYPE_CODE=17
+    XREF_TYPE_NAME=Code_Near_Call
+    XREF_CATEGORY=CODE
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_101346B2C start=0x101346B2C end=0x1013475CC size=0xAA0
+    SOURCE_DISASM=BL              sub_1013B5068
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x1013474C0 text=STR             X19, [SP,#0x1B0+var_140]
+    CTX ea=0x1013474C4 text=ADRL            X1, unk_10D21AF58
+    CTX ea=0x1013474CC text=ADD             X0, SP, #0x1B0+var_140
+    CTX ea=0x1013474D0 text=MOV             W2, #0x40 ; '@'
+    CTX ea=0x1013474D4 text=BL              sub_1013B5068
+    CTX ea=0x1013474D8 text=STR             X0, [X19,#0x70]
+    CTX ea=0x1013474DC text=LDR             X8, [X19,#0x38]
+    CTX ea=0x1013474E0 text=MOV             X9, #0x40000800002000
+    CTX ea=0x1013474EC text=ORR             X8, X8, X9
+    CTX ea=0x1013474F0 text=STR             X8, [X19,#0x38]
+    CTX ea=0x1013474F4 text=LDR             X8, [X22]
+    CTX ea=0x1013474F8 text=LDR             X8, [X8,#0x2C0]
+    CTX ea=0x1013474FC text=MOV             X0, X22
+  XREF[01] from=0x1013ED200 to=0x1013B5068
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_1013ED1F8 start=0x1013ED1F8 end=0x1013ED220 size=0x28
+    SOURCE_DISASM=ADRL            X5, sub_1013B5068
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x1013ED1F8 text=ADRL            X1, aFint64property; "FInt64Property"
+    CTX ea=0x1013ED200 text=ADRL            X5, sub_1013B5068
+    CTX ea=0x1013ED208 text=ADD             X0, X19, #0x540
+    CTX ea=0x1013ED20C text=ADD             X4, X19, #0x440
+    CTX ea=0x1013ED210 text=MOV             W2, #0x400000
+    CTX ea=0x1013ED214 text=MOV             W3, #0x1408001
+    CTX ea=0x1013ED21C text=B               j_FProperty_RegisterTypeDescriptor
+
+TARGET class=UInt16Property runtime_va=0x101885190 ida_ea=0x1013B5190
+  CP75_FUNCTION_NAME=sub_1013B5190
+  CURRENT_IDA_FUNCTION=name=sub_1013B5190 start=0x1013B5190 end=0x1013B5280 size=0xF0
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x1013ED1D8 to=0x1013B5190
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_1013ED1D0 start=0x1013ED1D0 end=0x1013ED1F8 size=0x28
+    SOURCE_DISASM=ADRL            X5, sub_1013B5190
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x1013ED1D0 text=ADRL            X1, aF_1352; "F"
+    CTX ea=0x1013ED1D8 text=ADRL            X5, sub_1013B5190
+    CTX ea=0x1013ED1E0 text=ADD             X0, X19, #0x578
+    CTX ea=0x1013ED1E4 text=ADD             X4, X19, #0x438
+    CTX ea=0x1013ED1E8 text=MOV             W2, #0x40000
+    CTX ea=0x1013ED1EC text=MOV             W3, #0x1048001
+    CTX ea=0x1013ED1F4 text=B               j_FProperty_RegisterTypeDescriptor
+
+TARGET class=UInt32Property runtime_va=0x1018852B8 ida_ea=0x1013B52B8
+  CP75_FUNCTION_NAME=sub_1013B52B8
+  CURRENT_IDA_FUNCTION=name=sub_1013B52B8 start=0x1013B52B8 end=0x1013B53A8 size=0xF0
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=2
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=2
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=2
+  XREFS_OMITTED=0
+  XREF[00] from=0x109E72D9C to=0x1013B52B8
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_109E72D74 start=0x109E72D74 end=0x109E72DD8 size=0x64
+    SOURCE_DISASM=ADRL            X5, sub_1013B52B8
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x109E72D88 text=BL              sub_107C07528
+    CTX ea=0x109E72D8C text=CBZ             W0, loc_109E72DD0
+    CTX ea=0x109E72D90 text=BL              sub_107C0738C
+    CTX ea=0x109E72D94 text=ADRL            X1, aF_1609; "F"
+    CTX ea=0x109E72D9C text=ADRL            X5, sub_1013B52B8
+    CTX ea=0x109E72DA4 text=ADD             X0, X19, #(unk_10D21BF50 - 0x10D21B9A0)
+    CTX ea=0x109E72DA8 text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B9A0)
+    CTX ea=0x109E72DAC text=MOV             W2, #0x800
+    CTX ea=0x109E72DB0 text=MOV             W3, #0x8801
+    CTX ea=0x109E72DB4 text=BL              sub_107C07530
+    CTX ea=0x109E72DB8 text=BL              sub_107C07514
+    CTX ea=0x109E72DBC text=ADD             X1, X19, #(unk_10D21BF50 - 0x10D21B9A0); obj
+    CTX ea=0x109E72DC0 text=BL              ___cxa_atexit
+  XREF[01] from=0x109E72E00 to=0x1013B52B8
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_109E72DD8 start=0x109E72DD8 end=0x109E72E3C size=0x64
+    SOURCE_DISASM=ADRL            X5, sub_1013B52B8
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x109E72DEC text=BL              sub_107C07528
+    CTX ea=0x109E72DF0 text=CBZ             W0, loc_109E72E34
+    CTX ea=0x109E72DF4 text=BL              sub_107C0738C
+    CTX ea=0x109E72DF8 text=ADRL            X1, aF_1609; "F"
+    CTX ea=0x109E72E00 text=ADRL            X5, sub_1013B52B8
+    CTX ea=0x109E72E08 text=ADD             X0, X19, #(unk_10D21BF50 - 0x10D21B9A0)
+    CTX ea=0x109E72E0C text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B9A0)
+    CTX ea=0x109E72E10 text=MOV             W2, #0x800
+    CTX ea=0x109E72E14 text=MOV             W3, #0x8801
+    CTX ea=0x109E72E18 text=BL              sub_107C07530
+    CTX ea=0x109E72E1C text=BL              sub_107C07514
+    CTX ea=0x109E72E20 text=ADD             X1, X19, #(unk_10D21BF50 - 0x10D21B9A0); obj
+    CTX ea=0x109E72E24 text=BL              ___cxa_atexit
+
+TARGET class=UInt64Property runtime_va=0x1018853E0 ida_ea=0x1013B53E0
+  CP75_FUNCTION_NAME=sub_1013B53E0
+  CURRENT_IDA_FUNCTION=name=sub_1013B53E0 start=0x1013B53E0 end=0x1013B54D0 size=0xF0
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=2
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=2
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=2
+  XREFS_OMITTED=0
+  XREF[00] from=0x109E72E64 to=0x1013B53E0
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_109E72E3C start=0x109E72E3C end=0x109E72EA0 size=0x64
+    SOURCE_DISASM=ADRL            X5, sub_1013B53E0
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x109E72E50 text=BL              sub_107C07528
+    CTX ea=0x109E72E54 text=CBZ             W0, loc_109E72E98
+    CTX ea=0x109E72E58 text=BL              sub_107C0738C
+    CTX ea=0x109E72E5C text=ADRL            X1, aF_1610; "F"
+    CTX ea=0x109E72E64 text=ADRL            X5, sub_1013B53E0
+    CTX ea=0x109E72E6C text=ADD             X0, X19, #(unk_10D21BF90 - 0x10D21B9A8)
+    CTX ea=0x109E72E70 text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B9A8)
+    CTX ea=0x109E72E74 text=MOV             W2, #0x200
+    CTX ea=0x109E72E78 text=MOV             W3, #0x8201
+    CTX ea=0x109E72E7C text=BL              sub_107C07530
+    CTX ea=0x109E72E80 text=BL              sub_107C07514
+    CTX ea=0x109E72E84 text=ADD             X1, X19, #(unk_10D21BF90 - 0x10D21B9A8); obj
+    CTX ea=0x109E72E88 text=BL              ___cxa_atexit
+  XREF[01] from=0x109E72EC8 to=0x1013B53E0
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_109E72EA0 start=0x109E72EA0 end=0x109E72F04 size=0x64
+    SOURCE_DISASM=ADRL            X5, sub_1013B53E0
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x109E72EB4 text=BL              sub_107C07528
+    CTX ea=0x109E72EB8 text=CBZ             W0, loc_109E72EFC
+    CTX ea=0x109E72EBC text=BL              sub_107C0738C
+    CTX ea=0x109E72EC0 text=ADRL            X1, aF_1610; "F"
+    CTX ea=0x109E72EC8 text=ADRL            X5, sub_1013B53E0
+    CTX ea=0x109E72ED0 text=ADD             X0, X19, #(unk_10D21BF90 - 0x10D21B9A8)
+    CTX ea=0x109E72ED4 text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B9A8)
+    CTX ea=0x109E72ED8 text=MOV             W2, #0x200
+    CTX ea=0x109E72EDC text=MOV             W3, #0x8201
+    CTX ea=0x109E72EE0 text=BL              sub_107C07530
+    CTX ea=0x109E72EE4 text=BL              sub_107C07514
+    CTX ea=0x109E72EE8 text=ADD             X1, X19, #(unk_10D21BF90 - 0x10D21B9A8); obj
+    CTX ea=0x109E72EEC text=BL              ___cxa_atexit
+
+TARGET class=FloatProperty runtime_va=0x101885508 ida_ea=0x1013B5508
+  CP75_FUNCTION_NAME=sub_1013B5508
+  CURRENT_IDA_FUNCTION=name=sub_1013B5508 start=0x1013B5508 end=0x1013B55F8 size=0xF0
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=2
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=2
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=2
+  XREFS_OMITTED=0
+  XREF[00] from=0x109E72F2C to=0x1013B5508
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_109E72F04 start=0x109E72F04 end=0x109E72F68 size=0x64
+    SOURCE_DISASM=ADRL            X5, sub_1013B5508
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x109E72F18 text=BL              sub_107C07528
+    CTX ea=0x109E72F1C text=CBZ             W0, loc_109E72F60
+    CTX ea=0x109E72F20 text=BL              sub_107C0738C
+    CTX ea=0x109E72F24 text=ADRL            X1, aF_1611; "F"
+    CTX ea=0x109E72F2C text=ADRL            X5, sub_1013B5508
+    CTX ea=0x109E72F34 text=ADD             X0, X19, #(unk_10D21BFD0 - 0x10D21B9B0)
+    CTX ea=0x109E72F38 text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B9B0)
+    CTX ea=0x109E72F3C text=MOV             W2, #0x100
+    CTX ea=0x109E72F40 text=MOV             W3, #0x8101
+    CTX ea=0x109E72F44 text=BL              sub_107C07530
+    CTX ea=0x109E72F48 text=BL              sub_107C07514
+    CTX ea=0x109E72F4C text=ADD             X1, X19, #(unk_10D21BFD0 - 0x10D21B9B0); obj
+    CTX ea=0x109E72F50 text=BL              ___cxa_atexit
+  XREF[01] from=0x109E72F90 to=0x1013B5508
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_109E72F68 start=0x109E72F68 end=0x109E72FCC size=0x64
+    SOURCE_DISASM=ADRL            X5, sub_1013B5508
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x109E72F7C text=BL              sub_107C07528
+    CTX ea=0x109E72F80 text=CBZ             W0, loc_109E72FC4
+    CTX ea=0x109E72F84 text=BL              sub_107C0738C
+    CTX ea=0x109E72F88 text=ADRL            X1, aF_1611; "F"
+    CTX ea=0x109E72F90 text=ADRL            X5, sub_1013B5508
+    CTX ea=0x109E72F98 text=ADD             X0, X19, #(unk_10D21BFD0 - 0x10D21B9B0)
+    CTX ea=0x109E72F9C text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B9B0)
+    CTX ea=0x109E72FA0 text=MOV             W2, #0x100
+    CTX ea=0x109E72FA4 text=MOV             W3, #0x8101
+    CTX ea=0x109E72FA8 text=BL              sub_107C07530
+    CTX ea=0x109E72FAC text=BL              sub_107C07514
+    CTX ea=0x109E72FB0 text=ADD             X1, X19, #(unk_10D21BFD0 - 0x10D21B9B0); obj
+    CTX ea=0x109E72FB4 text=BL              ___cxa_atexit
+
+TARGET class=DoubleProperty runtime_va=0x101885630 ida_ea=0x1013B5630
+  CP75_FUNCTION_NAME=sub_1013B5630
+  CURRENT_IDA_FUNCTION=name=sub_1013B5630 start=0x1013B5630 end=0x1013B5720 size=0xF0
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x1013ED1AC to=0x1013B5630
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_1013ED1A4 start=0x1013ED1A4 end=0x1013ED1D0 size=0x2C
+    SOURCE_DISASM=ADRL            X5, sub_1013B5630
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x1013ED1A4 text=ADRL            X1, aFdoublepropert; "FDoubleProperty"
+    CTX ea=0x1013ED1AC text=ADRL            X5, sub_1013B5630
+    CTX ea=0x1013ED1B4 text=MOV             X3, #0x101008001
+    CTX ea=0x1013ED1C0 text=ADD             X0, X19, #0x658
+    CTX ea=0x1013ED1C4 text=ADD             X4, X19, #0x418
+    CTX ea=0x1013ED1C8 text=MOV             X2, #0x100000000
+    CTX ea=0x1013ED1CC text=B               j_FProperty_RegisterTypeDescriptor
+
+TARGET class=ObjectProperty runtime_va=0x101886914 ida_ea=0x1013B6914
+  CP75_FUNCTION_NAME=sub_1013B6914
+  CURRENT_IDA_FUNCTION=name=sub_1013B6914 start=0x1013B6914 end=0x1013B69D0 size=0xBC
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x1013ED27C to=0x1013B6914
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_1013ED270 start=0x1013ED270 end=0x1013ED298 size=0x28
+    SOURCE_DISASM=ADRL            X5, sub_1013B6914
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x1013ED270 text=MOV             X4, X0
+    CTX ea=0x1013ED274 text=ADRL            X1, aFobjectpropert_1; "FObjectProperty"
+    CTX ea=0x1013ED27C text=ADRL            X5, sub_1013B6914
+    CTX ea=0x1013ED284 text=ADD             X0, X19, #0x6C8
+    CTX ea=0x1013ED288 text=MOV             W2, #0x10000
+    CTX ea=0x1013ED28C text=MOV             W3, #0x4018001
+    CTX ea=0x1013ED294 text=B               j_FProperty_RegisterTypeDescriptor
+
+TARGET class=OptionalProperty runtime_va=0x10188838C ida_ea=0x1013B838C
+  CP75_FUNCTION_NAME=sub_1013B838C
+  CURRENT_IDA_FUNCTION=name=sub_1013B838C start=0x1013B838C end=0x1013B8480 size=0xF4
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x1013ED2A4 to=0x1013B838C
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_1013ED298 start=0x1013ED298 end=0x1013ED2C0 size=0x28
+    SOURCE_DISASM=ADRL            X5, sub_1013B838C
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x1013ED298 text=MOV             X4, X0
+    CTX ea=0x1013ED29C text=ADRL            X1, aFoptionalprope; "FOptionalProperty"
+    CTX ea=0x1013ED2A4 text=ADRL            X5, sub_1013B838C
+    CTX ea=0x1013ED2AC text=ADD             X0, X19, #0x6F0
+    CTX ea=0x1013ED2B0 text=MOV             X2, #0x100000000000000
+    CTX ea=0x1013ED2B4 text=MOV             X3, #0x100000000008001
+    CTX ea=0x1013ED2BC text=B               j_FProperty_RegisterTypeDescriptor
+
+TARGET class=SetProperty runtime_va=0x1018920A8 ida_ea=0x1013C20A8
+  CP75_FUNCTION_NAME=sub_1013C20A8
+  CURRENT_IDA_FUNCTION=name=sub_1013C20A8 start=0x1013C20A8 end=0x1013C21B8 size=0x110
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=2
+  XREFS_CODE_RETURNED=1
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=2
+  XREFS_OMITTED=0
+  XREF[00] from=0x1013474A8 to=0x1013C20A8
+    XREF_TYPE_CODE=17
+    XREF_TYPE_NAME=Code_Near_Call
+    XREF_CATEGORY=CODE
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_101346B2C start=0x101346B2C end=0x1013475CC size=0xAA0
+    SOURCE_DISASM=BL              sub_1013C20A8
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=ALREADY_CAPTURED_FOR_OWNER_FUNCTION
+  XREF[01] from=0x1013ED2CC to=0x1013C20A8
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_1013ED2C0 start=0x1013ED2C0 end=0x1013ED2E8 size=0x28
+    SOURCE_DISASM=ADRL            X5, sub_1013C20A8
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x1013ED2C0 text=MOV             X4, X0
+    CTX ea=0x1013ED2C4 text=ADRL            X1, aF_51; "F"
+    CTX ea=0x1013ED2CC text=ADRL            X5, sub_1013C20A8
+    CTX ea=0x1013ED2D4 text=ADD             X0, X19, #0x708
+    CTX ea=0x1013ED2D8 text=MOV             X2, #0x800000000000
+    CTX ea=0x1013ED2DC text=MOV             X3, #0x800000008001
+    CTX ea=0x1013ED2E4 text=B               j_FProperty_RegisterTypeDescriptor
+
+TARGET class=SoftClassProperty runtime_va=0x101896630 ida_ea=0x1013C6630
+  CP75_FUNCTION_NAME=sub_1013C6630
+  CURRENT_IDA_FUNCTION=name=sub_1013C6630 start=0x1013C6630 end=0x1013C6728 size=0xF8
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x1013ED180 to=0x1013C6630
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_1013ED178 start=0x1013ED178 end=0x1013ED1A4 size=0x2C
+    SOURCE_DISASM=ADRL            X5, sub_1013C6630
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x1013ED178 text=ADRL            X1, aF_1613; "F"
+    CTX ea=0x1013ED180 text=ADRL            X5, sub_1013C6630
+    CTX ea=0x1013ED188 text=MOV             X3, #0x224008001
+    CTX ea=0x1013ED194 text=ADD             X0, X19, #0x740
+    CTX ea=0x1013ED198 text=ADD             X4, X19, #0x780
+    CTX ea=0x1013ED19C text=MOV             X2, #0x200000000
+    CTX ea=0x1013ED1A0 text=B               j_FProperty_RegisterTypeDescriptor
+
+TARGET class=SoftObjectProperty runtime_va=0x101896FA0 ida_ea=0x1013C6FA0
+  CP75_FUNCTION_NAME=sub_1013C6FA0
+  CURRENT_IDA_FUNCTION=name=sub_1013C6FA0 start=0x1013C6FA0 end=0x1013C705C size=0xBC
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x1013ED31C to=0x1013C6FA0
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_1013ED310 start=0x1013ED310 end=0x1013ED338 size=0x28
+    SOURCE_DISASM=ADRL            X5, sub_1013C6FA0
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x1013ED310 text=MOV             X4, X0
+    CTX ea=0x1013ED314 text=ADRL            X1, aFsoftobjectpro; "FSoftObjectProperty"
+    CTX ea=0x1013ED31C text=ADRL            X5, sub_1013C6FA0
+    CTX ea=0x1013ED324 text=ADD             X0, X19, #0x778
+    CTX ea=0x1013ED328 text=MOV             W2, #0x20000000
+    CTX ea=0x1013ED32C text=MOV             W3, #0x24008001
+    CTX ea=0x1013ED334 text=B               j_FProperty_RegisterTypeDescriptor
+
+TARGET class=StructProperty runtime_va=0x101898ACC ida_ea=0x1013C8ACC
+  CP75_FUNCTION_NAME=sub_1013C8ACC
+  CURRENT_IDA_FUNCTION=name=sub_1013C8ACC start=0x1013C8ACC end=0x1013C8BCC size=0x100
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x1013ED344 to=0x1013C8ACC
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_1013ED338 start=0x1013ED338 end=0x1013ED360 size=0x28
+    SOURCE_DISASM=ADRL            X5, sub_1013C8ACC
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x1013ED338 text=MOV             X4, X0
+    CTX ea=0x1013ED33C text=ADRL            X1, aF_52; "F"
+    CTX ea=0x1013ED344 text=ADRL            X5, sub_1013C8ACC
+    CTX ea=0x1013ED34C text=ADD             X0, X19, #0x760
+    CTX ea=0x1013ED350 text=MOV             W2, #0x100000
+    CTX ea=0x1013ED354 text=MOV             W3, #0x108001
+    CTX ea=0x1013ED35C text=B               j_FProperty_RegisterTypeDescriptor
+
+TARGET class=WeakObjectProperty runtime_va=0x10189C130 ida_ea=0x1013CC130
+  CP75_FUNCTION_NAME=sub_1013CC130
+  CURRENT_IDA_FUNCTION=name=sub_1013CC130 start=0x1013CC130 end=0x1013CC1EC size=0xBC
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x1013ED2F4 to=0x1013CC130
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_1013ED2E8 start=0x1013ED2E8 end=0x1013ED310 size=0x28
+    SOURCE_DISASM=ADRL            X5, sub_1013CC130
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x1013ED2E8 text=MOV             X4, X0
+    CTX ea=0x1013ED2EC text=ADRL            X1, aFweakobjectpro; "FWeakObjectProperty"
+    CTX ea=0x1013ED2F4 text=ADRL            X5, sub_1013CC130
+    CTX ea=0x1013ED2FC text=ADD             X0, X19, #0x788
+    CTX ea=0x1013ED300 text=MOV             W2, #0x8000000
+    CTX ea=0x1013ED304 text=MOV             W3, #0xC008001
+    CTX ea=0x1013ED30C text=B               j_FProperty_RegisterTypeDescriptor
+
+TARGET class=StrProperty runtime_va=0x1018D293C ida_ea=0x10140293C
+  CP75_FUNCTION_NAME=sub_10140293C
+  CURRENT_IDA_FUNCTION=name=sub_10140293C start=0x10140293C end=0x101402A5C size=0x120
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x10143A7A0 to=0x10140293C
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_10143A794 start=0x10143A794 end=0x10143A7B8 size=0x24
+    SOURCE_DISASM=ADRL            X5, sub_10140293C
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x10143A794 text=MOV             X4, X0
+    CTX ea=0x10143A798 text=ADRL            X1, aF_56; "F"
+    CTX ea=0x10143A7A0 text=ADRL            X5, sub_10140293C
+    CTX ea=0x10143A7A8 text=ADD             X0, X19, #0x230
+    CTX ea=0x10143A7AC text=MOV             W2, #0x4000
+    CTX ea=0x10143A7B0 text=MOV             W3, #0xC001
+    CTX ea=0x10143A7B4 text=B               j_FProperty_RegisterTypeDescriptor
+
+TARGET class=TextProperty runtime_va=0x1018D45FC ida_ea=0x1014045FC
+  CP75_FUNCTION_NAME=sub_1014045FC
+  CURRENT_IDA_FUNCTION=name=sub_1014045FC start=0x1014045FC end=0x101404708 size=0x10C
+  TARGET_XREF_STATUS=OK
+  XREFS_RETURNED=1
+  XREFS_CODE_RETURNED=0
+  XREFS_DATA_RETURNED=1
+  XREFS_UNKNOWN_RETURNED=0
+  XREFS_EMITTED=1
+  XREFS_OMITTED=0
+  XREF[00] from=0x10143A778 to=0x1014045FC
+    XREF_TYPE_CODE=1
+    XREF_TYPE_NAME=Data_Offset
+    XREF_CATEGORY=DATA
+    SOURCE_SEGMENT=name=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+    SOURCE_FUNCTION=name=sub_10143A76C start=0x10143A76C end=0x10143A794 size=0x28
+    SOURCE_DISASM=ADRL            X5, sub_1014045FC
+    SOURCE_QWORD_STATUS=NOT_APPLICABLE_EXECUTABLE_SOURCE
+    CONTEXT_STATUS=COMPLETE
+    CTX ea=0x10143A76C text=MOV             X4, X0
+    CTX ea=0x10143A770 text=ADRL            X1, aFtextproperty; "FTextProperty"
+    CTX ea=0x10143A778 text=ADRL            X5, sub_1014045FC
+    CTX ea=0x10143A780 text=ADD             X0, X19, #0x268
+    CTX ea=0x10143A784 text=MOV             W2, #0x40000000
+    CTX ea=0x10143A788 text=MOV             W3, #0x40008001
+    CTX ea=0x10143A790 text=B               j_FProperty_RegisterTypeDescriptor
+
+FINAL SUMMARY
+TARGETS_WITH_XREFS=31
+XREFS_TOTAL=39
+CODE_XREFS=2
+DATA_XREFS=37
+UNKNOWN_XREFS=0
+TARGETS_WITH_DATA_POINTER_MATCH=0
+DATA_POINTER_MATCH_ROWS=0
+DATA_POINTER_MATCH_SCOPE=EMITTED_XREF_ROWS_ONLY; OMITTED_XREFS_NOT_QWORD_READ
+EXPANDED_CONTEXT_FUNCTIONS=38
+TARGET_XREF_ENUMERATION_ERRORS=0
+CP76_STATUS=COMPLETE
+CONSTRUCTFN_IDENTIFIED=NO
+FPropertyLayoutValidated=NO
+GETFIELDSIZE_IDENTIFIED=NO
+STAGE_2=OPEN
+STAGE_3_UFUNCTION=BLOCKED
+IDA_ACCESSED=YES
+IDB_MODIFIED=NO
+RENAMES=0 COMMENTS=0 PATCHES=0 TYPES=0 ENUMS=0 STRUCTURES=0 SEGMENTS=0 FLAGS=0 FUNCTIONS_CREATED=0 XREFS_CREATED=0 DATA_ITEMS_CREATED=0
+CORE_READ=NO
+SQLITE_READ=NO
+LIVE_PROCESS_ACCESS=NO
+DEBUGGER_USED=NO
+FRIDA_USED=NO
+GAME_MEMORY_WRITTEN=NO
