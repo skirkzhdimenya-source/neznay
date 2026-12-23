@@ -15,10 +15,21 @@ SPEC = importlib.util.spec_from_file_location("cp75_under_test", SOURCE)
 cp75 = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(cp75)
 
-REPORT_PATH = Path(os.environ.get(
-    "CP75_CP74_REPORT",
-    Path(__file__).resolve().parents[4] / cp75.CP74_REPORT_PATH,
-))
+def resolve_cp74_report_path() -> Path:
+    override = os.environ.get("CP75_CP74_REPORT")
+    if override:
+        return Path(override).expanduser()
+
+    test_file = Path(__file__).resolve()
+    if len(test_file.parents) > 4:
+        repository_report = test_file.parents[4] / cp75.CP74_REPORT_PATH
+        if repository_report.is_file():
+            return repository_report
+
+    return Path("/tmp") / Path(cp75.CP74_REPORT_PATH).name
+
+
+REPORT_PATH = resolve_cp74_report_path()
 
 
 class FakeSegment:
