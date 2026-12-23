@@ -32,7 +32,9 @@ except Exception:
 EXPECTED_IMAGEBASE = 0x100000000
 EXPECTED_INPUT_SIZE = 223521760
 EXPECTED_INPUT_SHA256 = "978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b"
-FIELDCLASS_ANCHOR = 0x10D6EBB50
+FIELDCLASS_ANCHOR_RUNTIME_VA = 0x10D6EBB50
+CORE_RUNTIME_SLIDE = 0x4D0000
+FIELDCLASS_ANCHOR = FIELDCLASS_ANCHOR_RUNTIME_VA - CORE_RUNTIME_SLIDE
 FIELDCLASS_ANCHOR_RAW = bytes.fromhex(
     "0300000000000000400000000000000041800001000000000000000000000000"
 )
@@ -60,14 +62,17 @@ EXTRA_STRINGS = (
 STRING_TARGETS = set(PROPERTY_CLASSES) | set("F" + x for x in PROPERTY_CLASSES) | set(EXTRA_STRINGS)
 
 MAX_STRING_ROWS = 160
-MAX_XREFS_PER_STRING = 32
-MAX_CANDIDATE_FUNCTIONS = 80
-MAX_CALLEE_FUNCTIONS = 48
-MAX_FUNCTION_INSTRUCTIONS = 500
-MAX_PSEUDOCODE_FUNCTIONS = 48
-MAX_PSEUDOCODE_CHARS = 24000
-MAX_CONTEXT_BEFORE = 8
-MAX_CONTEXT_AFTER = 20
+MAX_XREFS_PER_STRING = 16
+MAX_CANDIDATE_FUNCTIONS = 48
+MAX_CALLEE_FUNCTIONS = 32
+MAX_FUNCTION_INSTRUCTIONS = 350
+MAX_PSEUDOCODE_FUNCTIONS = 28
+MAX_PSEUDOCODE_CHARS = 12000
+MAX_CONTEXT_BEFORE = 5
+MAX_CONTEXT_AFTER = 10
+
+PSEUDOCODE_FUNCTIONS = set()
+CONTEXT_FUNCTIONS = set()
 
 STAMP = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
 OUTPUT = Path("/tmp/SilverPalace_FFieldClass_Registration_Construction_CP71_" + STAMP + ".txt")
@@ -81,7 +86,9 @@ REPORT = [
     "EXPECTED_IMAGEBASE=0x%X" % EXPECTED_IMAGEBASE,
     "EXPECTED_INPUT_SIZE=%d" % EXPECTED_INPUT_SIZE,
     "EXPECTED_INPUT_SHA256=%s" % EXPECTED_INPUT_SHA256,
-    "FIELDCLASS_ANCHOR=0x%X" % FIELDCLASS_ANCHOR,
+    "FIELDCLASS_ANCHOR_RUNTIME_VA=0x%X" % FIELDCLASS_ANCHOR_RUNTIME_VA,
+    "CORE_RUNTIME_SLIDE=0x%X" % CORE_RUNTIME_SLIDE,
+    "FIELDCLASS_ANCHOR_IDA_EA=0x%X" % FIELDCLASS_ANCHOR,
     "FIELDCLASS_ANCHOR_NAME=%s" % FIELDCLASS_ANCHOR_NAME,
     "FIELDCLASS_ANCHOR_RAW_EXPECTED=%s" % FIELDCLASS_ANCHOR_RAW.hex(),
     "STRING_TARGET_COUNT=%d" % len(STRING_TARGETS),
@@ -265,11 +272,17 @@ def append_function_body(label, start, include_pseudo=True):
             "NONE" if call["function"] is None else
             "0x%X-0x%X" % (call["function"]["start"], call["function"]["end"])))
     if include_pseudo:
-        status, pseudocode = decompile_function(info["start"])
-        add("DECOMPILER_STATUS=%s chars=%d" % (status, len(pseudocode)))
-        if pseudocode:
-            for line in pseudocode.splitlines():
-                add("  C: " + line)
+        if info["start"] in PSEUDOCODE_FUNCTIONS:
+            add("DECOMPILER_STATUS=ALREADY_REPORTED")
+        elif len(PSEUDOCODE_FUNCTIONS) >= MAX_PSEUDOCODE_FUNCTIONS:
+            add("DECOMPILER_STATUS=SKIPPED_REPORT_CAP")
+        else:
+            PSEUDOCODE_FUNCTIONS.add(info["start"])
+            status, pseudocode = decompile_function(info["start"])
+            add("DECOMPILER_STATUS=%s chars=%d" % (status, len(pseudocode)))
+            if pseudocode:
+                for line in pseudocode.splitlines():
+                    add("  C: " + line)
     return result
 
 
@@ -280,6 +293,9 @@ def append_site_context(ea):
         "NONE" if fn is None else "%s:0x%X-0x%X" % (fn["name"], fn["start"], fn["end"])))
     if fn is None:
         return
+    if fn["start"] in CONTEXT_FUNCTIONS:
+        return
+    CONTEXT_FUNCTIONS.add(fn["start"])
     before = []
     cur = int(ea)
     for _ in range(MAX_CONTEXT_BEFORE):
@@ -366,6 +382,10 @@ def collect_descriptor_xrefs():
     add("")
     add("FFIELDCLASS_DESCRIPTOR_ANCHOR")
     seg = seg_info(FIELDCLASS_ANCHOR)
+    add("ANCHOR_RUNTIME_VA=0x%X" % FIELDCLASS_ANCHOR_RUNTIME_VA)
+    add("ANCHOR_CORE_SLIDE=0x%X" % CORE_RUNTIME_SLIDE)
+    add("ANCHOR_IDA_EA=0x%X" % FIELDCLASS_ANCHOR)
+    add("ANCHOR_TRANSLATION=RUNTIME_VA_MINUS_CORE_SLIDE")
     add("ANCHOR_SEGMENT=%r" % seg)
     raw = ida_bytes.get_bytes(FIELDCLASS_ANCHOR, len(FIELDCLASS_ANCHOR_RAW))
     if raw is None:
@@ -404,6 +424,8 @@ def append_call_graph(candidate_starts):
     for start in candidate_starts[:MAX_CANDIDATE_FUNCTIONS]:
         result = append_function_body("STRING_XREF_OWNER", start, include_pseudo=True)
         body_results[start] = result
+    if len(candidate_starts) > MAX_CANDIDATE_FUNCTIONS:
+        add("CANDIDATE_FUNCTIONS_OMITTED=%d" % (len(candidate_starts) - MAX_CANDIDATE_FUNCTIONS))
         for call in result.get("calls", []):
             target = call.get("target")
             if target is None:
@@ -413,12 +435,15 @@ def append_call_graph(candidate_starts):
                 all_callees[info["start"]] = info
     add("")
     add("DIRECT_CALLEE_INVENTORY count=%d" % len(all_callees))
-    for start, info in sorted(all_callees.items())[:MAX_CALLEE_FUNCTIONS]:
+    selected_callees = sorted(all_callees.items())[:MAX_CALLEE_FUNCTIONS]
+    for start, info in selected_callees:
         add("CALLEE ea=0x%X end=0x%X size=0x%X name=%r" % (
             start, info["end"], info["size"], info["name"]))
         name = info["name"].lower()
         if any(key in name for key in ("new", "malloc", "alloc", "construct", "fieldclass", "property")):
             append_function_body("CALLEE_NAME_PATTERN", start, include_pseudo=True)
+    if len(all_callees) > MAX_CALLEE_FUNCTIONS:
+        add("DIRECT_CALLEE_FUNCTIONS_OMITTED=%d" % (len(all_callees) - MAX_CALLEE_FUNCTIONS))
     return body_results, all_callees
 
 
@@ -600,9 +625,9 @@ def main():
     add("PROPERTY_CLASS_STRING_XREF_ROWS=%d" % len(rows))
     add("STRING_XREF_OWNER_FUNCTIONS=%d" % len(candidate_functions))
     add("DIRECT_CALLEE_FUNCTIONS=%d" % len(callees))
-    add("FIELDC LASS_DESCRIPTOR_ANCHOR_XREFS=%d" % (len(code_refs) + len(data_refs)))
+    add("FIELDCLASS_DESCRIPTOR_ANCHOR_XREFS=%d" % (len(code_refs) + len(data_refs)))
     add("FIELDCLASS_DESCRIPTOR_RAW_MATCH=%s" % ("YES" if anchor_ok else "NO"))
-    add("FIELDC LASS_REGISTRY_IDENTIFIED=NO")
+    add("FIELDCLASS_REGISTRY_IDENTIFIED=NO")
     add("FFIELD_CONSTRUCT_PATH_IDENTIFIED=NO")
     add("GETFIELDSIZE_IDENTIFIED=NO")
     add("FPropertyLayoutValidated=NO")
@@ -616,26 +641,28 @@ def main():
 
 
 def finalize():
-    report_text = "\n".join(REPORT) + "\n"
     if OUTPUT.exists():
         raise RuntimeError("Refusing to overwrite report: %s" % OUTPUT)
-    OUTPUT.write_text(report_text, encoding="utf-8")
-    clipboard_status = copy_clipboard(report_text)
     add("")
     add("OUTPUT=%s" % OUTPUT)
-    add("OUTPUT_BYTES=%d" % len(report_text.encode("utf-8")))
-    add("OUTPUT_GIT_BLOB=%s" % git_blob_sha(report_text.encode("utf-8")))
-    add("CLIPBOARD_STATUS=%s" % clipboard_status)
+    add("CLIPBOARD_STATUS=PENDING")
+    pending_text = "\n".join(REPORT) + "\n"
+    clipboard_status = copy_clipboard(pending_text)
+    REPORT[-1] = "CLIPBOARD_STATUS=%s" % clipboard_status
     final_text = "\n".join(REPORT) + "\n"
     OUTPUT.write_text(final_text, encoding="utf-8")
+    if clipboard_status == "OK":
+        copy_clipboard(final_text)
     relative = "archive/reports/probes/" + OUTPUT.name
-    archive = archive_with_gh(relative, final_text.encode("utf-8"))
+    report_bytes = final_text.encode("utf-8")
+    report_blob = git_blob_sha(report_bytes)
+    archive = archive_with_gh(relative, report_bytes)
     receipt_lines = [
         "SILVER PALACE CP71 FINALIZATION RECEIPT",
         "STATUS=%s" % archive.get("status", "UNKNOWN"),
         "REPORT=%s" % relative,
-        "REPORT_BLOB=%s" % git_blob_sha(final_text.encode("utf-8")),
-        "REPORT_BYTES=%d" % len(final_text.encode("utf-8")),
+        "REPORT_BLOB=%s" % report_blob,
+        "REPORT_BYTES=%d" % len(report_bytes),
         "CLIPBOARD_STATUS=%s" % clipboard_status,
         "IDB_MODIFIED=NO",
         "GETFIELDSIZE_IDENTIFIED=NO",
@@ -644,11 +671,14 @@ def finalize():
     for key, value in archive.items():
         receipt_lines.append("%s=%s" % (key.upper(), value))
     receipt_text = "\n".join(receipt_lines) + "\n"
+    if RECEIPT.exists():
+        raise RuntimeError("Refusing to overwrite receipt: %s" % RECEIPT)
     RECEIPT.write_text(receipt_text, encoding="utf-8")
     receipt_archive = archive_with_gh(
         "archive/reports/probes/" + RECEIPT.name, receipt_text.encode("utf-8"))
     print("CP71_REPORT=%s" % OUTPUT)
-    print("CP71_REPORT_GIT_BLOB=%s" % git_blob_sha(final_text.encode("utf-8")))
+    print("CP71_REPORT_GIT_BLOB=%s" % report_blob)
+    print("CP71_REPORT_BYTES=%d" % len(report_bytes))
     print("CP71_CLIPBOARD_STATUS=%s" % clipboard_status)
     print("CP71_GITHUB_ARCHIVE=%s" % archive.get("status", "UNKNOWN"))
     print("CP71_RECEIPT=%s" % RECEIPT)
