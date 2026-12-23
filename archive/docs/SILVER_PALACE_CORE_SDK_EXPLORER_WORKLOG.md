@@ -8553,3 +8553,45 @@ The scan inspected 197 new bodies in the recorded tail window `+0x1A0..+0x1F8`. 
 **State:** real CP69 tail IDA integration is complete; the bounded scan is closed. `GETFIELDSIZE_IDENTIFIED=NO`; `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
 
 Next bounded investigation: stop extending the `+0x1A0..+0x1F8` scan and trace the actual `FField::GetFieldSize` / concrete field-size path through FFieldClass construction/registration and allocation behavior in the existing static IDA database. Do not create another core dump, attach to the game, read live memory, mutate the IDB, or proceed to UFunction until the Stage 2 gate is independently met.
+
+
+## CP71 FFieldClass registration/construction trace — input contract, consumer and mock preflight completed (2026-12-23)
+
+Scope remains roadmap item 2 only. The next bounded investigation is to trace class-name string xrefs and confirmed FFieldClass descriptor references toward registration, ConstructFn initialization, FField::Construct and concrete property allocation. It must not be confused with CP26's separate FProperty_RegisterTypeDescriptor helper at sub_1012D9708.
+
+Contract-first input provenance is committed in:
+- `archive/docs/CP69_FFIELDCLASS_REGISTRATION_AND_CONSTRUCTION_TRACE_CONTRACT.md`
+- Latest contract readback SHA is recorded in GitHub.
+
+Confirmed input anchors:
+- CP51 source: `ffield_enumproperty_underlying_pointer_materialization_cp51.py`, blob `49d49a3dc221d96c4b2b3728cc01dc5267a8a8f5`.
+- CP51 actual report: `SilverPalace_FField_EnumProperty_Underlying_CP51_20261221_164510_14961.txt`, blob `879d1306c0cd63aaecd25979bcd56c4958c2902b`.
+- CP51 descriptor runtime/core VA `0x10D6EBB50`, name ByteProperty, name ID 3, exact 0x20 bytes `0300000000000000400000000000000041800001000000000000000000000000`.
+- With the established core/IDA slide `0x4D0000`, the static IDA EA candidate is `0x10D21BB50`. Never pass the runtime/core VA directly to IDA segment or xref APIs.
+- CP15 producer verifies FField header +0x08 points to the class descriptor and that a 0x20-byte descriptor was read. It does not prove full FFieldClass layout or object size.
+- Expected opened executable: 223,521,760 bytes, SHA-256 `978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b`, IDA imagebase `0x100000000`.
+
+New read-only consumer:
+- `archive/source/tools/core_sdk_explorer/ffieldclass_registration_construction_trace_cp71.py`
+- Blob: `5726b2733e397dc6814fc8d337cc26aad594d05c`
+- It normalizes runtime-to-static address and requires both full 0x20-byte segment coverage and exact byte match before enumerating descriptor xrefs. It searches concrete property-class strings plus FField/FFieldClass/FProperty API vocabulary, captures string xrefs and owner functions, inspects bounded function bodies/callees, enumerates direct code/data xrefs to the descriptor, and attempts Hex-Rays where available. Output is bounded; omitted xrefs/functions and incomplete bodies are marked.
+- It does not read core/SQLite, attach to the game, use a debugger, mutate the IDB, or infer GetFieldSize from method order or class payload widths.
+- It writes unique report + receipt under /tmp, copies the finished report, and attempts to archive report/receipt into `archive/reports/probes/` via the user's `gh` CLI with root/`j.txt` checks.
+
+Preflight harness:
+- `archive/source/tools/core_sdk_explorer/test_ffieldclass_registration_construction_trace_cp71.py`
+- Blob: `4761fe48437a941b6a1b2a56ca7fef7b0caa6dc6`
+- Six top-level test groups cover positive mocked main path; missing segment/missing bytes/raw mismatch; function boundaries/decode failure/truncation; Hex-Rays unavailable/error/truncation; input identity abort; GitHub archiver success/readback and root/`j.txt` failures; plus static forbidden-IDB-write token checks.
+
+Successful preflight:
+- GitHub Actions run 51241915662: https://github.com/skirkzhdimenya-source/neznay/actions/runs/51241915662
+- Tested commit `bbf8449ca4f9cbe5410c7e9e390ef46d0d461ebd`.
+- Python 3.11.18.
+- `py_compile` on source and harness PASS.
+- `CP71_PREFLIGHT=PASS`, `CP71_PREFLIGHT_CASES=6`.
+- Real IDA integration NOT RUN; fake IDA/gh APIs are not substitutes.
+- Summary report: `archive/reports/probes/SilverPalace_FFieldClass_Registration_Construction_CP71_Preflight_20261223.txt`, blob `9a519da3d000e1786e6a6fb37a4cb30cc26b80bb`.
+
+**Next handoff:** provide the immutable probe download and exact IDA File → Script file… command. The actual run must still verify input identity, imagebase, static anchor segment/raw bytes and actual xrefs. If anchor verification fails, the script deliberately skips descriptor xref following; do not attempt manual offset guessing. The probe report is needed before selecting the next registration/allocator subpath.
+
+No stage advancement: `GETFIELDSIZE_IDENTIFIED=NO`; `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
