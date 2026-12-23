@@ -60,13 +60,23 @@ Use `--dry-run` first to see the selected file count and total bytes. The mirror
 
 ## Inputs that deliberately remain outside GitHub
 
-These are not ordinary probe outputs and must not be copied into the GitHub repository:
+These are not ordinary probe outputs and must never be copied into the GitHub repository:
 
-- CP37/CP38 SQLite databases: remain as local inputs on the Mac.
-- CP80 SQLite database: remains as a local input on the Mac.
-- The large core dump and other raw captures: remain local; they are not part of the CP artifact mirror.
+| Input | Existing source on Mac | Expected bytes | Expected SHA-256 |
+|---|---|---:|---|
+| CP37 SQLite | `~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite` | 998,715,392 | `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0` |
+| CP38 SQLite | `~/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite` | 53,800,960 | `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd` |
+| CP80 SQLite | `~/SilverPalace_SDK_FField_Layout_Model_CP80_20261223_124229_60625.sqlite` | 257,830,912 | `292fdf60b64be0f7998992ac9139986e00a29309974af5e9cdaad327d93cd97e` |
+| Raw core dump | `~/sp.multikey.core` | 11,733,532,672 (last confirmed) | Not pinned in this policy |
 
-Their existing locations must be verified from the user's actual machine before any script refers to them. Do not invent paths, move them, or upload them to GitHub. The derived, non-SQLite JSONL exports and reports may be mirrored if they are already in the repository.
+The CP37, CP38 and CP80 paths, sizes and hashes above come from their real run outputs, not filename guesses. The SQLite inputs must be copied (never moved) to:
+`~/SilverPalace_Core_SDK_Archive/local-only/sqlite/`
+
+Use `archive/source/tools/core_sdk_explorer/preserve_local_only_sqlite_inputs.py`. It verifies each original against the pinned byte size and SHA-256, checks free space, copies only missing databases, verifies the copied bytes and local readback, refuses conflicts, writes a local-only JSON manifest and never uploads or deletes anything. Run `--dry-run` before the first copy.
+
+The raw core dump is already a separate large local-only input and must remain at its existing non-temporary location. Do not duplicate its ~11.7 GB payload merely to populate the artifact mirror. Before using it in a future probe, verify that the path still exists and confirm its current size. Do not upload it to GitHub.
+
+Their existing locations must be verified from the user's actual machine before any script refers to them. Do not invent paths, move them, or upload them to GitHub. The derived, non-SQLite JSONL exports and reports may be mirrored if they are already in the repository. CP37/CP38/CP80 SQLite and the raw core are queried only by user-run local Terminal commands; the user supplies the relevant stdout/report for analysis.
 
 ## Current repository inventory snapshot
 
