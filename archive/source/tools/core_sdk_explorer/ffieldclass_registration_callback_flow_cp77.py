@@ -899,13 +899,13 @@ def run_probe() -> tuple[str, dict, dict, dict]:
             transfer = candidates[-1]
             helper_roles[transfer["target"]].add("REGISTRATION_TAIL")
         elif row["group"] == "STATIC_INIT":
+            # The initialization helpers may run both before and after the ADRL.
             calls = [
-                item for item in after
+                item for item in owner_dumps[owner_start][1]["instructions"]
                 if item["mnemonic"] == "BL" and item["target"] is not None
             ]
             if not calls:
-                fail(f"No direct BL after static-init ADRL at 0x{row['from']:X}")
-            # Record every direct helper called by the static-initialization wrapper.
+                fail(f"No direct BL in static-init wrapper at 0x{row['from']:X}")
             for call in calls:
                 if call["target"] not in target_eas:
                     helper_roles[call["target"]].add("STATIC_INIT_WRAPPER_CALL")
