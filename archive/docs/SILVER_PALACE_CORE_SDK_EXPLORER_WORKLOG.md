@@ -8595,3 +8595,43 @@ Successful preflight:
 **Next handoff:** provide the immutable probe download and exact IDA File → Script file… command. The actual run must still verify input identity, imagebase, static anchor segment/raw bytes and actual xrefs. If anchor verification fails, the script deliberately skips descriptor xref following; do not attempt manual offset guessing. The probe report is needed before selecting the next registration/allocator subpath.
 
 No stage advancement: `GETFIELDSIZE_IDENTIFIED=NO`; `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
+
+
+## CP71 final consumer revision — direct FFieldClass window, BLR tracing and Python 3.11 preflight PASS (2026-12-23)
+
+The CP71 consumer was extended before handoff so it covers indirect construction dispatch as well as direct calls:
+- Direct `BL` and indirect `BLR` sites are recorded; if IDA cannot resolve an indirect target, the report explicitly says `INDIRECT_OR_UNRESOLVED`.
+- After confirming the CP51 ByteProperty descriptor bytes at the normalized static IDA EA `0x10D21BB50`, and only if a segment covers all 0x20 anchor bytes, the probe reads a maximum 0x80-byte observation window clipped at the segment boundary.
+- The window is reported as raw qwords with segment and exact-function-start classification. Only qwords equal to exact IDA function starts become priority body candidates.
+- The 0x80-byte observation cap is explicitly not an inferred FFieldClass object extent, member layout or object size.
+- Anchor segment absent, fewer than 0x20 covered bytes, raw bytes unavailable or byte mismatch all prevent xref enumeration.
+
+Final source:
+- `archive/source/tools/core_sdk_explorer/ffieldclass_registration_construction_trace_cp71.py`
+- Git blob: `6ced795e15b8ea233f83c85accbc8800706c1e3a`
+- Commit: `19a7ed475268ddb3c161b4f0e8363622b516071c`
+
+Final mock test harness:
+- `archive/source/tools/core_sdk_explorer/test_ffieldclass_registration_construction_trace_cp71.py`
+- Git blob: `f679040a3896006c8887eb419c2a5e0a0617fbc5`
+- Commit: `b486ed4fa42a67e8a1af98fb4004d3874e2b4c97`
+
+Final preflight record:
+- `archive/reports/probes/SilverPalace_FFieldClass_Registration_Construction_CP71_Preflight_20261223.txt`
+- Git blob: `93db19b5fdb401de1630cccfce184348880b26c4`
+
+Final successful GitHub Actions run:
+- Run ID `51242533597`: https://github.com/skirkzhdimenya-source/neznay/actions/runs/51242533597
+- Tested commit `b486ed4fa42a67e8a1af98fb4004d3874e2b4c97`.
+- Python 3.11.18.
+- `python -m py_compile` on both files PASS.
+- `CP71_PREFLIGHT=PASS`; six top-level mock groups PASS.
+- Covers positive main path; correct runtime-to-IDA address normalization; valid/missing/mismatched anchor; full-segment-coverage check; qword-to-function-start discovery in the 0x80 window; direct BL and indirect BLR; body boundaries, decode error/truncation; Hex-Rays unavailable/error/truncation; input identity abort; mocked GitHub archival/readback and root/`j.txt` invariant failure; prohibited IDB mutation token checks.
+
+The Actions mock harness uses fake IDA and fake GH APIs. It does NOT prove the actual user IDA database or actual Mac upload. `REAL_IDA_INTEGRATION=NOT_RUN`.
+
+The temporary workflow `.github/workflows/cp71-preflight.yml` has been deleted after the passing run; final repository root invariant and exact `j.txt` blob are to be checked after cleanup.
+
+**Handoff:** the exact pinned consumer is ready for one actual run in the existing SilverPalaceClient IDA database. It must still confirm the expected input identity, imagebase and the static anchor; if anchor validation fails, do not hand-adjust addresses. Archive and review the real report before selecting the next allocator/ConstructFn investigation.
+
+No Stage 2 change: `GETFIELDSIZE_IDENTIFIED=NO`; `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
