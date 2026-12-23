@@ -10363,3 +10363,47 @@ Known existing sources to reconcile before implementation:
 - Previously validated SuperStruct, ChildProperties and FField.Next graphs are reusable. Do not repeat their broad core scans unless a missing field is demonstrated by the Stage 4 contract audit.
 
 Next bounded action: inspect the exact producer(s) and schemas for CP32, CP80 and the historical UEnum selection/export; inventory which raw UClass/UStruct/UEnum fields and enum names/values are already preserved in existing saved inputs. Then run a read-only local input audit against the exact pinned files. Only after the input contract is documented may a Stage 4 analyzer/exporter be designed. Keep unresolved fields explicitly candidate/unavailable, and keep IDA/core/live-process access out unless the contract proves a necessary missing source.
+
+
+## CP87 — Stage 4 metadata input contract reconnaissance prepared (2026-12-23)
+
+**Status: PREPARED_NOT_RUN on the user's Mac.** This is a read-only input-contract scout, not a UClass/UStruct/UEnum consumer and not a core probe.
+
+### Immutable source
+
+- Path: `archive/source/tools/core_sdk_explorer/stage4_metadata_input_contract_recon_cp87.py`.
+- Source commit: `95dfc4277edfdfe486d705aa2635453280954ed6`.
+- Source Git blob: `f13c5971d3293c38bce010cf876b30654c5c0c1d`.
+- It includes `--self-test` (4 lightweight parser/identity cases), exact input fingerprint checks, read-only SQLite access, schema/population audits, and a GitHub report uploader with byte-identical readback.
+- **No claim is made that CP87 has compiled or run on the Mac yet.** The user must run the pinned source's `py_compile` and self-test before the input scan.
+
+### Pinned local inputs
+
+1. CP32 canonical SDK gzip: 15,191,073 bytes; SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`.
+2. UObject registry gzip: 61,276,873 bytes; SHA-256 `ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672`.
+3. CP37 Property Navigator SQLite: 998,715,392 bytes; SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`.
+4. CP38 Nested FFields SQLite: 53,800,960 bytes; SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`.
+5. CP80 FField Layout Model SQLite: 257,830,912 bytes; SHA-256 `292fdf60b64be0f7998992ac9139986e00a29309974af5e9cdaad327d93cd97e`.
+
+CP87 re-fingerprints all five inputs before and after the audit. CP37, CP38 and CP80 are opened with SQLite URI `mode=ro` and `PRAGMA query_only=ON`; every DB also runs `quick_check`.
+
+### Confirmed producer-contract facts
+
+- CP29 type serialization reads exactly `0x60` bytes for each exported UCLASS/USCRIPTSTRUCT/UFUNCTION type. In that window, it decodes little-endian DWORDs at `+0x58` and `+0x5C` but labels them only `owner_dword_0x58_candidate` and `owner_dword_0x5C_candidate`; the producer explicitly says the window is not the full UObject allocation size.
+- CP32 preserves that raw header and those candidate fields in each `sdk_type.source_metadata`; CP32 contains UCLASS, USCRIPTSTRUCT and UFUNCTION, but no UEnum `sdk_type` rows.
+- CP37's `sdk_type.properties_size_candidate` is copied directly from `source_metadata.owner_dword_0x58_candidate` for UCLASS/USCRIPTSTRUCT. This is a copied raw dword candidate, **not yet semantically validated as PropertiesSize**. CP87 checks exact equality against the raw `+0x58` bytes and reports value distributions, but does not rename or promote the field.
+- CP37 also preserves `owner_dword_0x5C_candidate`; its alignment interpretation remains a candidate.
+- CP37's `sdk_field` holds ElementSize and Offset_Internal candidates with the raw metadata extension. It does not expose a dedicated typed ArrayDim column; CP87 reports whether ArrayDim-like keys are present in actual source metadata rather than assuming they exist.
+- CP38 is the nested FField catalog. CP80's seven-table model has 143,058 FField rows and class-specific FField ConstructFn allocation sizes for 31 property classes. Its `property_class_layout` values describe FField allocations, **not** UClass/UStruct instance sizes or PropertiesSize.
+- CP52 already validated EnumProperty/ByteProperty links to UEnum registry identities. This validates references, not enum value/name arrays.
+- The full UObject registry preserves each object's 0x28-byte UObject header and can identify the 3,243 UEnum-class objects, but contains no UEnum post-header Name/Value array bytes.
+- The historical CP10 UEnum scan selected 3,243 objects and recorded qword pointer correlations only. It did not persist decoded name/value entries or raw object-tail windows; its candidate qword hits must not be reinterpreted as enum values.
+
+### CP87 execution scope and outputs
+
+- Validates exact table sets/manifests/row counts for CP37, CP38 and CP80.
+- Cross-checks CP37 raw type-header DWORDs at `+0x58/+0x5C`, candidate provenance, SuperStruct closure/cycles, direct FField owner coverage, raw metadata key availability and UEnum property-reference rows.
+- Revalidates CP32 JSONL record counts and every registry index/order/status; inventories UEnum objects from the saved registry, including names, class family, CDO flags and examples.
+- Does not read the core, IDA, live process or game memory; does not change inputs or SQLite.
+- Local report name: `~/SilverPalace_Core_SDK_Archive/archive/reports/probes/SilverPalace_Stage4_Input_Contract_Recon_CP87_<RUN_TAG>.txt`. The source archives the report to `archive/reports/probes/` on GitHub `main`, then verifies its Git blob and byte-identical readback, root entry names, and `j.txt` blob.
+- Stage 4 implementation remains blocked until this actual-input report is reviewed. The subsequent bounded work will separately validate UClass/UStruct instance-size semantics and inspect UEnum Names array storage from the existing core. No generic Unreal offsets are assumed.
