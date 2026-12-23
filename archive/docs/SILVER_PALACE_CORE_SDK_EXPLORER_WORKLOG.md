@@ -9783,3 +9783,74 @@ Immutable CP82 source:
     curl -fsSL 'https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/ca4f47d52b990b7c8624fa5fcbb1b5af2995b8cf/archive/source/tools/core_sdk_explorer/cp80_finalization_recovery_cp82.py' -o /tmp/sp_cp82_finalize.py && test "$(git hash-object /tmp/sp_cp82_finalize.py)" = '187bc9e34c87250610903948e8f88e38456d7173' && python3 -m py_compile /tmp/sp_cp82_finalize.py && python3 /tmp/sp_cp82_finalize.py
 
 **Gate status until CP82 finalization succeeds:** CP80's actual integration and model generation are complete, and the 20 MB model artifact has already been independently SHA-256 verified on GitHub. However, the CP80 report, recovery terminal log and finalization receipt have not yet been archived/readback-verified. Keep the formal FPropertyLayoutValidated stage gate OPEN pending this finalization-only run; do not rerun CP80. GETFIELDSIZE_IDENTIFIED=NO remains distinct from constructor allocation-size evidence.
+
+
+## CP80 / CP82 finalization verified — Stage 2 structurally complete; Stage 3 UFunction unblocked — 2026-12-23
+
+**This section supersedes the earlier CP82 handoff text saying finalization was still pending. The user has now run the pinned CP82 recovery runner successfully.**
+
+### Final result
+
+- CP80 integration: COMPLETE.
+- CP82 finalization-only recovery: COMPLETE.
+- FPropertyLayoutValidated=YES.
+- FPropertySemanticCompleteness=PARTIAL_WITH_EXPLICIT_UNKNOWN_FIELDS.
+- STAGE_2_STATUS=STRUCTURAL_LAYOUT_VALIDATED; SEMANTIC_CANDIDATES_PRESERVED.
+- STAGE_3_UFUNCTION=UNBLOCKED_BY_FPROPERTY_LAYOUT_GATE.
+- GETFIELDSIZE_IDENTIFIED=NO; this remains a separate unresolved method and is not required for the proven ConstructFn allocation extents.
+
+### Actual model validation
+
+The user's CP82 terminal output records:
+- Model SQLite: 257,830,912 bytes; SHA-256 292fdf60b64be0f7998992ac9139986e00a29309974af5e9cdaad327d93cd97e; query-only integrity_check=ok.
+- Tables and rows: property_class_layout=31; ffield_layout=143,058; property_reference=234,149; nested_relation=10,784; member_semantics=23; residual_extent_audit=18; layout_manifest=1.
+- Combined FField population: 143,058 across all 31 ConstructFn allocation classes.
+- All cross-input integrity checks in the archived CP80 report are zero: canonical Owner type orphans, canonical Next orphans and owner mismatches, nested parent orphans, nested relation identity mismatches, property-reference source orphans and owner mismatches, FField target orphans, property-reference slot bounds violations, nested slot bounds violations, and CP37/CP38 nested relation set differences.
+- CP70's 18 residual groups remain outside the concrete object allocation extents: 924 nonzero rows and 924 unique values.
+- Raw payload capture: 141,368 complete rows and 1,690 partial rows, all partial rows belonging to MapProperty. The raw capture is preserved and the incompleteness is explicit; it is not promoted to full payload knowledge.
+- The model JSONL export was fully decompressed and parsed from the remote GitHub copy. All record-type counts match the exact expected populations: manifest=1, class allocation=31, unified FField=143,058, property references=234,149, nested relations=10,784, semantic ledger=23, residual audit=18; total 388,064 records.
+- 22 ReferenceParm parameter-context cases and the one StructProperty 200-vs-208 extent discrepancy remain explicit for later interpretation.
+- No unknown +0x34/+0x40 values are relabeled as padding; +0x44 remains an Offset_Internal candidate; GetFieldSize remains NOT_IDENTIFIED.
+
+### Final archived artifacts
+
+All three final CP82 archival records report VERIFIED after upload and byte-identical readback. The remote model gzip was independently re-fetched and its byte count, SHA-256 and Git blob verified.
+
+1. Model JSONL gzip:
+   archive/data/SilverPalace_SDK_FField_Layout_Model_CP80_20261223_124229_60625.jsonl.gz
+   Bytes 20,242,680; SHA-256 dc5e3c090f36a747aaefd5e7f0faa8ff1bad84fe5b92d878eddc786bb538191f; Git blob f509391e9d2b8bb2bbbded4c4013a3e420ca23dd.
+2. CP80 integration report:
+   archive/reports/probes/SilverPalace_FField_Layout_Integration_CP80_20261223_124229_60625.txt
+   Git blob 9560d3d77d6f46d2657ad1256e891479d30a608e; 10,609 bytes.
+3. CP80 recovery terminal:
+   archive/reports/probes/SilverPalace_FField_Layout_Integration_CP80_Terminal_20261223_124229_60625.txt
+   Git blob 77842796a5da845cbf4a6c5984aa46d7a5690b23; 4,168 bytes.
+4. CP80 finalization receipt:
+   archive/reports/probes/SilverPalace_FField_Layout_Integration_CP80_Finalization_20261223_124229_60625.txt
+   Git blob 0afdb9bde22979070cc2cf8fec212f9a3ad41c03; 2,630 bytes.
+5. Original CP80 upload-timeout failure transcript remains preserved, not overwritten:
+   archive/reports/probes/SilverPalace_FField_Layout_Integration_CP80_FAILURE_20261223_124229_60625.txt
+   Git blob 180c1ef5929eb72e821bcbec6239d95eba58d6ab; 1,849 bytes.
+
+CP82 finalization runner:
+- Source path: archive/source/tools/core_sdk_explorer/cp80_finalization_recovery_cp82.py.
+- Immutable source commit: ca4f47d52b990b7c8624fa5fcbb1b5af2995b8cf.
+- Source Git blob: 187bc9e34c87250610903948e8f88e38456d7173.
+- User-side output: RECOVERY_STATUS=COMPLETE; GITHUB_ARCHIVE_STATUS=SUCCESS; PROBE_EXIT_STATUS=0.
+
+### Repository invariants after finalization
+
+The actual CP82 run reports:
+- Root entries preserved exactly: SilverPalace_FFieldClass_Registration_Callback_Flow_CP77_20261223_090620_63079.txt, archive, j.txt.
+- Root CP77 duplicate remains blob c628dec75007983065035ddc8c4024a05e53d310.
+- j.txt remains blob 2ede57ccf837a6f5d1c573ad6671acf51645057a.
+- Recursive tree has 735 entries, truncated=false.
+- Repository preflight, intermediate and final invariants all PASS.
+
+### Stage transition
+
+Stage 2 — FField/FProperty structural layout — is now CLOSED as structurally validated. Semantic completeness remains explicitly partial; no unsupported C++ member names or padding assumptions were introduced.
+
+Stage 3 — UFunction — is now UNBLOCKED and is the next stage in the existing six-stage project plan. In particular, preserve the 22 ReferenceParm parameter-context cases for UFunction context. Do not mix this stage transition with the separate GetFieldSize investigation; GETFIELDSIZE_IDENTIFIED remains NO.
+
+The CP80 large-file Contents API client timeout is retained as historical failure evidence. It did not corrupt or lose the model: GitHub had committed the full gzip before the client timeout, and CP82 verified the exact remote bytes without repeating CP37/CP38 integration.
