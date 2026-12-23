@@ -10218,3 +10218,51 @@ Native +0xD8 entries must be exported as native function/exec-thunk addresses, n
 - `SharedAddress` counts canonical callable UFunctions per +0xD8 target; aliases do not increase the count. `AutoRenameEligible` is true only for native canonical rows with `SharedAddress=false`. CP86 does not perform renames or modify IDA.
 - CP40's prior exact-function-entry validation is reused. No new IDA/core/live-process probes are required. CP85 and CP85R1 remain deferred/not run.
 - UFunction Stage 3 remains open pending a successful full CP86 local run and the separate callable-only ReturnValueOffset closure.
+
+
+## CP86 — actual full-input run PASS (2026-12-23)
+
+The user ran the immutable CP86 source against the actual locally mirrored CP32 and CP39 inputs. The built-in owner-classification self-test passed before the full run:
+
+- `CP86_OWNER_CLASSIFICATION_SELF_TEST=PASS`; 10 cases; UCLASS lookup precedence confirmed; invalid-owner summary capped at three examples per class.
+- CP32: 15,191,073 bytes; SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`; reported Git blob `8d90ba2217e911cb7416ca0c815a93bc12446e81`.
+- CP39: 3,129,643 bytes; SHA-256 `bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987`; Git blob `f0c7e3624f91a6c9765b9d6f9ce0908acbe33ce5`.
+
+### Full-population reconciliation
+
+- `UFUNCTION_OBJECTS=23141`
+- `CANONICAL_CALLABLE_UFUNCTIONS=23083`
+- `ALIASES=53`; `CDO_EXCLUDED=5`
+- `NATIVE_CANONICAL_ACTUAL=19327`, expected 19,327, delta 0.
+- `NON_NATIVE_CANONICAL_ACTUAL=3756`, expected 3,756, delta 0.
+- Final gate: `CP86_STATUS=POPULATION_CONTROLS_PASS`.
+
+Owner classification across all 23,141 records:
+
+- OwnerKind: `UCLASS=22411`, `Package=594`, `LuaOverridesClass=136`.
+- OwnerClassType: `Class=19792`, `WidgetBlueprintGeneratedClass=1458`, `BlueprintGeneratedClass=794`, `AnimBlueprintGeneratedClass=367`, `Package=594`, `LuaOverridesClass=136`.
+- Canonical callable OwnerKind split: UCLASS 22,411; LuaOverridesClass 83; Package 589.
+- Alias rows: LuaOverridesClass 53. CDO rows: Package 5.
+- `CANONICAL_DELEGATEFUNCTION_PACKAGE_OWNER_ROWS=553`.
+- Important distinction: 589 is the total number of canonical callable Package-owner rows across the population; 553 of those rows are DelegateFunction. Do not conflate these counts.
+
+Address sharing and rename eligibility:
+
+- `UNIQUE_CANONICAL_FUNC_ADDRESSES=19257`.
+- `SHARED_CANONICAL_FUNC_ADDRESSES=8`; `SHARED_CANONICAL_FUNCTION_ROWS=3834`.
+- `AUTO_RENAME_ELIGIBLE_NATIVE_CANONICAL=19249`.
+- Auto-rename eligibility is only a CSV classification: native canonical and `SharedAddress=false`. No IDA rename was performed. CP40's prior exact-function-entry evidence was reused.
+- No IDA open/modification, core read, live-process read, or input modification occurred.
+
+### Local outputs
+
+- CSV: `~/SilverPalace_Core_SDK_Archive/archive/data/SilverPalace_UFunction_Native_Address_Map_CP86_20261223.csv`
+- Report: `~/SilverPalace_Core_SDK_Archive/archive/reports/probes/SilverPalace_UFunction_Native_Address_Map_CP86_20261223.txt`
+
+The console output was supplied in chat. The local CSV/report bytes were not uploaded or independently read back by this worklog update; the paths above record the user's successful local generation, not GitHub archival of those two files.
+
+### Stage status
+
+- CP86 is complete for the pinned CP32/CP39 input pair and both population controls.
+- UFunction Stage 3 remains open until the callable-only `ReturnValueOffset` closure is formally reconciled using CP84 + CP84R1. Keep `RETURN_VALUE_OFFSET_VALIDATED=NO` until that closure is documented.
+- Do not begin Stage 4 yet. CP85 and CP85R1 remain deferred/not run.
