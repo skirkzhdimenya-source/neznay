@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import ast
 import importlib.util
+import os
 import struct
 import unittest
 from pathlib import Path
@@ -98,6 +99,16 @@ class CP74Tests(unittest.TestCase):
         self.assertEqual(len(rows), 31)
         self.assertEqual(len({r["qwords"]["+0x20"] for r in rows}), 6)
         self.assertEqual(len({r["qwords"]["+0x30"] for r in rows}), 31)
+
+    def test_actual_archived_cp73_report_matches_pinned_contract(self):
+        configured = os.environ.get("CP74_CP73_REPORT")
+        report_path = (
+            Path(configured) if configured else
+            Path(__file__).resolve().parents[4] / cp74.CP73_REPORT_PATH
+        )
+        rows, raw = cp74.validate_cp73_report(report_path)
+        self.assertEqual(len(rows), 31)
+        self.assertEqual(len(raw), cp74.CP73_REPORT_BYTES)
 
     def test_wrong_parent_target_rejected(self):
         text = cp74.build_mock_cp73_report().replace(
