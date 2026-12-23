@@ -22,12 +22,15 @@ import idc
 
 try:
     import ida_hexrays
-    import ida_lines
     HEXRAYS_AVAILABLE = True
 except Exception:
     ida_hexrays = None
-    ida_lines = None
     HEXRAYS_AVAILABLE = False
+
+try:
+    import ida_lines
+except Exception:
+    ida_lines = None
 
 EXPECTED_IMAGEBASE = 0x100000000
 EXPECTED_INPUT_SIZE = 223521760
@@ -62,14 +65,14 @@ EXTRA_STRINGS = (
 STRING_TARGETS = set(PROPERTY_CLASSES) | set("F" + x for x in PROPERTY_CLASSES) | set(EXTRA_STRINGS)
 
 MAX_STRING_ROWS = 160
-MAX_XREFS_PER_STRING = 16
-MAX_CANDIDATE_FUNCTIONS = 48
-MAX_CALLEE_FUNCTIONS = 32
-MAX_FUNCTION_INSTRUCTIONS = 350
-MAX_PSEUDOCODE_FUNCTIONS = 28
-MAX_PSEUDOCODE_CHARS = 12000
-MAX_CONTEXT_BEFORE = 5
-MAX_CONTEXT_AFTER = 10
+MAX_XREFS_PER_STRING = 12
+MAX_CANDIDATE_FUNCTIONS = 32
+MAX_CALLEE_FUNCTIONS = 24
+MAX_FUNCTION_INSTRUCTIONS = 180
+MAX_PSEUDOCODE_FUNCTIONS = 16
+MAX_PSEUDOCODE_CHARS = 8000
+MAX_CONTEXT_BEFORE = 4
+MAX_CONTEXT_AFTER = 8
 
 PSEUDOCODE_FUNCTIONS = set()
 CONTEXT_FUNCTIONS = set()
@@ -92,7 +95,10 @@ REPORT = [
     "FIELDCLASS_ANCHOR_NAME=%s" % FIELDCLASS_ANCHOR_NAME,
     "FIELDCLASS_ANCHOR_RAW_EXPECTED=%s" % FIELDCLASS_ANCHOR_RAW.hex(),
     "STRING_TARGET_COUNT=%d" % len(STRING_TARGETS),
+    "MAX_CANDIDATE_FUNCTIONS=%d" % MAX_CANDIDATE_FUNCTIONS,
+    "MAX_CALLEE_FUNCTIONS=%d" % MAX_CALLEE_FUNCTIONS,
     "MAX_FUNCTION_INSTRUCTIONS=%d" % MAX_FUNCTION_INSTRUCTIONS,
+    "MAX_PSEUDOCODE_FUNCTIONS=%d" % MAX_PSEUDOCODE_FUNCTIONS,
     "MAX_PSEUDOCODE_CHARS=%d" % MAX_PSEUDOCODE_CHARS,
 ]
 
@@ -337,7 +343,7 @@ def find_property_class_strings():
 
 
 def collect_string_xrefs(strings):
-    function_starts = set()
+    function_counts = collections.Counter()
     rows = []
     for item in strings[:MAX_STRING_ROWS]:
         refs = xrefs_to(item["ea"])
@@ -354,10 +360,15 @@ def collect_string_xrefs(strings):
                 row["disasm"]))
             append_site_context(row["from"])
             if info is not None:
-                function_starts.add(info["start"])
+                function_counts[info["start"]] += 1
         if len(refs) > MAX_XREFS_PER_STRING:
             add("  STRING_XREFS_OMITTED=%d" % (len(refs) - MAX_XREFS_PER_STRING))
-    return rows, sorted(function_starts)
+    ranked_functions = sorted(function_counts, key=lambda ea: (-function_counts[ea], ea))
+    add("STRING_XREF_OWNER_FUNCTION_RANKING=%r" % [
+        (safe_func_name(ea), "0x%X" % ea, function_counts[ea])
+        for ea in ranked_functions[:MAX_CANDIDATE_FUNCTIONS]
+    ])
+    return rows, ranked_functions
 
 
 def collect_named_functions():
