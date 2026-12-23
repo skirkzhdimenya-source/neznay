@@ -291,7 +291,7 @@ def metadata_examples_by_class(db: sqlite3.Connection, table: str, address_col: 
     examples = []
     actual_classes = [r[0] for r in db.execute(f"SELECT DISTINCT {class_col} FROM {table} ORDER BY {class_col}")]
     emit(f"{label}_DISTINCT_CLASSES={json.dumps(actual_classes, ensure_ascii=False)}")
-    for field_class in SAMPLE_CLASSES:
+    for field_class in actual_classes:
         row = db.execute(
             f"SELECT {address_col},{name_col},{class_col},{metadata_col} FROM {table} WHERE {class_col}=? ORDER BY {address_col} LIMIT 1",
             (field_class,),
@@ -336,6 +336,8 @@ def inspect_cp38_pointer_slots(db: sqlite3.Connection) -> None:
     uobject_field_types: dict[str, collections.Counter[str]] = collections.defaultdict(collections.Counter)
     uobject_value_counts: dict[str, collections.Counter[str]] = collections.defaultdict(collections.Counter)
     uobject_distinct_values: dict[str, set[str]] = collections.defaultdict(set)
+    slot_key_shapes: collections.Counter[str] = collections.Counter()
+    missing_required_slot_keys: list[dict[str, object]] = []
     samples: dict[str, dict[str, object]] = {}
     total = 0
     per_row_slot_sets: collections.Counter[tuple[str, ...]] = collections.Counter()
@@ -360,6 +362,16 @@ def inspect_cp38_pointer_slots(db: sqlite3.Connection) -> None:
         for item in slots:
             total += 1
             require(isinstance(item, dict), f"CP38 {row['address']}: pointer slot item is not an object")
+            item_keys = set(item)
+            slot_key_shapes[",".join(sorted(item_keys))] += 1
+            required_item_keys = {"offset", "address", "status", "uobject"}
+            missing_item_keys = sorted(required_item_keys - item_keys)
+            if missing_item_keys and len(missing_required_slot_keys) < 20:
+                missing_required_slot_keys.append({
+                    "field_address": row["address"],
+                    "slot_item": item,
+                    "missing_keys": missing_item_keys,
+                })
             offset = item.get("offset")
             status = item.get("status")
             address = item.get("address")
@@ -387,6 +399,8 @@ def inspect_cp38_pointer_slots(db: sqlite3.Connection) -> None:
                     uobject_value_counts[key][rendered] += 1
                     uobject_distinct_values[key].add(rendered)
     emit(f"CP38_POINTER_SLOT_TOTAL={total}")
+    emit(f"CP38_POINTER_SLOT_ITEM_KEY_SHAPES={json.dumps(dict(slot_key_shapes), ensure_ascii=False, sort_keys=True)}")
+    emit(f"CP38_POINTER_SLOT_ITEMS_MISSING_REQUIRED_KEYS={json.dumps(missing_required_slot_keys, ensure_ascii=False, sort_keys=True)}")
     emit(f"CP38_POINTER_SLOT_COUNT_BY_OFFSET={json.dumps(dict(slot_counts), ensure_ascii=False, sort_keys=True)}")
     emit(f"CP38_POINTER_SLOT_STATUS_COUNTS={json.dumps(dict(status_counts), ensure_ascii=False, sort_keys=True)}")
     emit(f"CP38_POINTER_SLOT_UBOJECT_PRESENCE={json.dumps(dict(uobject_presence), ensure_ascii=False, sort_keys=True)}")
@@ -402,6 +416,8 @@ def inspect_cp38_pointer_slots(db: sqlite3.Connection) -> None:
     require(not incomplete_rows and len(per_row_slot_sets) == 1 and next(iter(per_row_slot_sets)) == tuple(sorted(required))
             and sum(per_row_slot_sets.values()) == 10784,
             "CP38: not every real sdk_nested_ffield record has exactly the nine CP80 pointer slots")
+    require(not missing_required_slot_keys,
+            "CP38: at least one real pointer_slots_raw item is missing offset/address/status/uobject key(s)")
 
 def inspect_relations(db: sqlite3.Connection) -> None:
     for name, query in {
@@ -669,6 +685,7 @@ def main() -> None:
         emit(f"CP38_IDENTITY={json.dumps(id38, sort_keys=True)}")
         cp37_tables, cp37_counts = inspect_schema(db37, CP37_COLUMNS, CP37_TYPES, "CP37")
         cp38_tables, cp38_counts = inspect_schema(db38, CP38_COLUMNS, CP38_TYPES, "CP38")
+        require(set(cp37_tables) == set(CP37_COLUMNS), f"CP37 table set differs from actual CP37 producer DDL: {cp37_tables!r}")
         require(set(cp38_tables) == set(CP38_COLUMNS), f"CP38 table set differs from actual CP38 producer DDL: {cp38_tables!r}")
         require({k: cp37_counts[k] for k in EXPECTED_CP37_COUNTS} == EXPECTED_CP37_COUNTS,
                 f"CP37 row counts differ: {cp37_counts!r}")
@@ -680,7 +697,9 @@ def main() -> None:
         _, _ = summarize_json_column(db37, "sdk_field", "address", "source_metadata_json", "CP37_SDK_FIELD")
         inspect_metadata_values(
             db37, "sdk_field", "address", "source_metadata_json", "CP37",
-            ("extension_read_status", "extension_read_window_bytes", "row_status", "field_flags_0x28_raw"),
+            ("name", "name_entry_id", "name_number_raw", "field_class", "field_class_descriptor",
+             "field_flags_0x28_raw", "raw_field_header_hex", "raw_extension_0x30_to_0x8F_hex",
+             "extension_read_status", "extension_read_window_bytes"),
             "candidate_scalar_values",
             ("+0x30_u32", "+0x34_u32", "+0x38_u64", "+0x40_u32", "+0x44_i32"),
         )
@@ -690,7 +709,11 @@ def main() -> None:
         _, _ = summarize_json_column(db38, "sdk_nested_ffield", "address", "source_metadata_json", "CP38_NESTED_FFIELD")
         inspect_metadata_values(
             db38, "sdk_nested_ffield", "address", "source_metadata_json", "CP38",
-            ("extension_read_status", "extension_window_bytes", "validation_status", "owner_tag", "parent_child_name_rule_match"),
+            ("address", "field_name", "field_name_id", "field_name_number", "field_class",
+             "field_class_descriptor", "owner_raw", "owner_tag", "owner_parent_field_ref", "next",
+             "field_flags_0x28_raw", "extension_read_status", "extension_window_bytes",
+             "validation_status", "pointer_slots_raw", "raw_field_header_hex",
+             "raw_extension_0x30_to_0x8F_hex", "parent_child_name_rule_match"),
             "candidate_scalar_values",
             ("+0x30_i32", "+0x34_i32", "+0x38_u64_raw", "+0x40_u32", "+0x44_i32"),
         )
