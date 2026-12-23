@@ -398,7 +398,8 @@ def self_test_owner_classification():
         ({"address": "0x1020", "name": "BP_Class", "object_class": "BlueprintGeneratedClass"}, "UCLASS"),
         ({"address": "0x1030", "name": "ABP_Class", "object_class": "AnimBlueprintGeneratedClass"}, "UCLASS"),
         ({"address": "0x1040", "name": "FutureBP", "object_class": "FutureGeneratedClassSubclass"}, "UCLASS"),
-        ({"address": "0x1050", "name": "OtherClass", "object_class": "AnyOtherClassSubclass"}, "UCLASS"),
+        ({"address": "0x1050", "name": "OtherClass", "object_class": "UnlistedOwnerClassType"}, "UCLASS"),
+        ({"address": "0x1000", "name": "/Script/ButActuallyAClass", "object_class": "Package"}, "UCLASS"),
         ({"address": "0x2000", "name": "/Script/Engine", "object_class": "Package"}, "Package"),
         ({"address": "0x2010", "name": "LUA_OVERRIDES_BP_Test_C", "object_class": "LuaOverridesClass"}, "LuaOverridesClass"),
     ]
@@ -449,7 +450,7 @@ def self_test_owner_classification():
 
     print("CP86_OWNER_CLASSIFICATION_SELF_TEST=PASS")
     print(f"CP86_OWNER_CLASSIFICATION_SELF_TEST_CASES={len(cases)}")
-    print("CP86_OWNER_CLASSIFICATION_SELF_TEST_KINDS=UCLASS,Package,LuaOverridesClass")
+    print("CP86_OWNER_CLASSIFICATION_SELF_TEST_KINDS=UCLASS,Package,LuaOverridesClass; UCLASS_LOOKUP_TAKES_PRECEDENCE=YES")
     print("CP86_OWNER_CLASSIFICATION_INVALID_SUMMARY=PASS_MAX_3_EXAMPLES_PER_CLASS")
 
 
