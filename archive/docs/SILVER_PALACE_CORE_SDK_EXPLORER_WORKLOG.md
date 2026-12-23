@@ -9459,8 +9459,8 @@ These 924 values are therefore outside the corresponding allocated FProperty obj
 ### Scope and exact inputs
 
 - Source: archive/source/tools/core_sdk_explorer/fproperty_layout_integration_cp80.py.
-- Immutable source commit: 7b9c4e0f8d0824633ac7a1669ee4eceb268e6abe.
-- Source Git blob: a5b8381c27fd4fd6710240e436d8a3a52c446d68.
+- Immutable source commit: 12d2556b73d54bdc338292ff03b0a0efc196a64e.
+- Source Git blob: eb5ef848350c5e12437c8e8bd201d129ed327cbf.
 - The source readback from main returned the exact blob above.
 - CP37 input: ~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite, 998,715,392 bytes, SHA-256 20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0.
 - CP38 input: ~/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite, 53,800,960 bytes, SHA-256 17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd.
@@ -9503,6 +9503,6 @@ The model retains raw subclass payload bytes only within each class's allocation
 
 The single command downloads the immutable source, verifies its Git blob, compiles it, runs its embedded self-tests, performs the read-only integration, builds the local SQLite + JSONL model and archives the verified outputs:
 
-    curl -fsSL 'https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/7b9c4e0f8d0824633ac7a1669ee4eceb268e6abe/archive/source/tools/core_sdk_explorer/fproperty_layout_integration_cp80.py' -o /tmp/sp_cp80_layout_integration.py && test "$(git hash-object /tmp/sp_cp80_layout_integration.py)" = 'a5b8381c27fd4fd6710240e436d8a3a52c446d68' && python3 -m py_compile /tmp/sp_cp80_layout_integration.py && python3 /tmp/sp_cp80_layout_integration.py
+    curl -fsSL 'https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/12d2556b73d54bdc338292ff03b0a0efc196a64e/archive/source/tools/core_sdk_explorer/fproperty_layout_integration_cp80.py' -o /tmp/sp_cp80_layout_integration.py && test "$(git hash-object /tmp/sp_cp80_layout_integration.py)" = 'eb5ef848350c5e12437c8e8bd201d129ed327cbf' && python3 -m py_compile /tmp/sp_cp80_layout_integration.py && python3 /tmp/sp_cp80_layout_integration.py
 
 Execution status at preparation: SOURCE_COMMITTED_AND_READ_BACK=YES; PY_COMPILE=NOT_RUN; SELF_TESTS=NOT_RUN; INTEGRATION_TESTED=NOT_RUN; FPropertyLayoutValidated=NO; Stage 2 remains OPEN pending the real CP80 result.
