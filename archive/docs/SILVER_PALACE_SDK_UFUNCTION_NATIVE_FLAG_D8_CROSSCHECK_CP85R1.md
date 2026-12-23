@@ -54,4 +54,4 @@ No new core read, SQLite access, IDA access, process attach, live-memory read, g
 
 ## Status
 
-**CP85R1 = PREPARED_NOT_RUN.** The source is committed and read back. The actual row-level cross-tab has not yet been computed against the user's local mirror. The runner must verify source identity, compile and pass its built-in self-test before opening the CP39 sidecar.
+**CP85R1 = PREPARED_NOT_RUN (actual input integration).** The final source syntax compilation and built-in self-tests pass in the authoring environment: `CP85R1_SELF_TESTS=10/10 PASS`; its Git-blob SHA-1 implementation also matches the known `abc` fixture. The exact source is committed and read back. The actual row-level cross-tab has not yet been computed against the user's local mirror. The Mac runner still verifies source identity, runs `py_compile` and self-tests before opening the CP39 sidecar.
