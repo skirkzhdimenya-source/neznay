@@ -176,6 +176,13 @@ def destination_for(root, repository_path):
     relative = Path(repository_path)
     if relative.is_absolute() or any(part in ("", ".", "..") for part in relative.parts):
         fail(f"unsafe repository path: {repository_path}")
+    if root.is_symlink():
+        fail(f"refusing symlink archive root: {root}")
+    cursor = root
+    for part in relative.parts[:-1]:
+        cursor = cursor / part
+        if cursor.is_symlink():
+            fail(f"refusing symlink directory in local archive path: {cursor}")
     destination = root / relative
     if destination.is_symlink():
         fail(f"refusing to follow local symlink: {destination}")
@@ -235,11 +242,30 @@ def main():
         fail("no CP-tagged GitHub artifacts were selected")
 
     total_bytes = sum(entry["size"] for entry in entries)
+    pending_bytes = 0
+    already_verified = 0
+    for entry in entries:
+        destination = destination_for(root, entry["path"])
+        existing = preserve_existing(entry, destination)
+        if existing is None:
+            pending_bytes += entry["size"]
+        else:
+            already_verified += 1
+
+    free_bytes = __import__("shutil").disk_usage(Path.home()).free
+    required_bytes = pending_bytes + 64 * 1024 * 1024
+    space_ok = free_bytes >= required_bytes
+
     print(f"GITHUB_COMMIT={commit}")
     print(f"GITHUB_TREE_SHA={tree_result.get('sha')}")
     print(f"GITHUB_TREE_TRUNCATED={tree_result.get('truncated')}")
     print(f"CP_ARTIFACT_COUNT={len(entries)}")
     print(f"CP_ARTIFACT_BYTES={total_bytes}")
+    print(f"CP_ARTIFACTS_ALREADY_VERIFIED={already_verified}")
+    print(f"CP_ARTIFACT_BYTES_TO_DOWNLOAD={pending_bytes}")
+    print(f"LOCAL_DISK_FREE_BYTES={free_bytes}")
+    print(f"LOCAL_DISK_REQUIRED_WITH_RESERVE={required_bytes}")
+    print(f"LOCAL_ARCHIVE_SPACE_STATUS={'SUFFICIENT' if space_ok else 'INSUFFICIENT'}")
     print(f"LOCAL_ARCHIVE_ROOT={root}")
 
     if args.dry_run:
@@ -247,6 +273,11 @@ def main():
             print(f"DRY_RUN_FILE={entry['path']} bytes={entry['size']} blob={entry['sha']}")
         print("LOCAL_ARCHIVE_STATUS=DRY_RUN_ONLY")
         return 0
+    if not space_ok:
+        fail(
+            f"insufficient free disk space: available={free_bytes}, "
+            f"required_with_reserve={required_bytes}"
+        )
 
     root.mkdir(parents=True, exist_ok=True)
     results = []
