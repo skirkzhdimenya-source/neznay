@@ -41,7 +41,7 @@ OUTPUT_DIR = (
 )
 
 def git_blob_sha(data):
-    header = f"blob {len(data)}\\0".encode("ascii")
+    header = f"blob {len(data)}\0".encode("ascii")
     return hashlib.sha1(header + data).hexdigest()
 
 def sha256_file(path):
@@ -347,6 +347,8 @@ def analyze(input_path, output_path=None):
     }
 
 def self_test():
+    if git_blob_sha(b"abc") != "f2ba8f84ab5c1bce84a7b441cb1959cfc7093b7f":
+        raise AssertionError("Git blob SHA-1 implementation mismatch")
     sample = []
     for address, canonical_ref, flags, d8, cls in [
         ("0x1000", "0x1000", 0x4020401, 0x100000100, "MAIN_IMAGE_EXEC:__TEXT"),
@@ -377,7 +379,7 @@ def self_test():
     assert sample[2]["native_bit_candidate"] is False
     assert sample[2]["d8_bucket"] == "MAIN_IMAGE_EXEC"
     assert sample[0]["canonical"] and sample[1]["canonical"] and sample[2]["canonical"]
-    print("CP85R1_SELF_TESTS=8/8 PASS")
+    print("CP85R1_SELF_TESTS=9/9 PASS")
     return 0
 
 def main():
