@@ -1,0 +1,175 @@
+SILVER PALACE CORES SDK EXPLORER — UFUNCTION CLASS DEFAULT OBJECT AUDIT (CP84R1)
+=================================================================================
+Date: 2026-12-23
+Purpose: explain the five CP84 +0xB8 non-sentinel/no-direct-return exceptions using the
+already archived CP32 SDK records and exact producer logic. This is a read-only offline audit.
+
+RESULT
+------
+CP84R1_STATUS=FIVE_CDO_IDENTITIES_CONFIRMED
+FIVE_CP84_EXCEPTIONS=ALL_RF_CLASS_DEFAULT_OBJECT
+FIVE_CP84_EXCEPTIONS_ALSO_RF_ARCHETYPE_OBJECT
+CP84_HISTORICAL_STATUS=COMPLETE_REVIEW_REQUIRED (unchanged)
+RETURN_VALUE_OFFSET_VALIDATED=NO (not promoted by this audit)
+SDK_OVERLAY_WRITTEN=NO
+
+INPUTS / EXACT REVISIONS
+------------------------
+CP32 canonical SDK:
+  commit=c73856e5baf28eb62b34c62811a8b89d87e7482c
+  path=archive/data/SilverPalace_SDK_Canonical_CP32_20261221_071015.jsonl.gz
+  bytes=15191073
+  sha256=a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478
+  git_blob=8d90ba2217e911cb7416ca0c815a93bc12446e81
+
+CP32 producer:
+  path=archive/source/tools/core_sdk_explorer/reflection_catalog_canonical_sdk_export_cp32.py
+  git_blob=8b59612f68bcbe5d3089fb320f93faf040cd6e12
+
+CP27 source that created the raw 0x60-byte UObject header:
+  path=archive/source/tools/core_sdk_explorer/reflection_catalog_export_probe.py
+  commit=2aec2e2e20b866161046376081f508003ed38265
+  git_blob=621d67c00b2fc8f71f88d49b3fb093c4f9434acf
+
+CP29 classification source:
+  path=archive/source/tools/core_sdk_explorer/reflection_catalog_offline_reclassification_cp29.py
+  git_blob=50e336a51df87bbc39cdd77692191b0b4ea6a4b1
+
+CP41 population report:
+  path=archive/reports/probes/SilverPalace_SDK_UFunction_Population_Reconciliation_CP41_20261221_121733.txt
+  git_blob=acea566b2118a562230d3fdc02be55b07daf7a5a
+
+CP84 actual run report:
+  path=archive/reports/probes/SilverPalace_UFunction_SuperStruct_Return_Closure_CP84_20261223_162123.txt
+  git_blob=88ce12f767954891d7b8c666cb98622198138029
+
+RAW HEADER VALIDATION
+---------------------
+The CP27 producer reads TYPE_HEADER_SIZE=0x60 at node["va"] and stores raw.hex()
+as raw_header_hex. CP32 carries this field through source_metadata. In all five target
+records the little-endian uint32 at raw-header offset +0x08 is 0x31.
+
+The neighboring words/pointers independently cross-check the UObject header mapping:
+  +0x0C: InternalIndex equals the exported registry_index.
+  +0x10: ClassPrivate equals source_metadata.class_object.address.
+  +0x20: OuterPrivate equals source_metadata.outer.address.
+
+Therefore +0x08 is the UObject ObjectFlags word for these records, not an arbitrary
+word guessed from the name or from a nearby field.
+
+FIVE OBJECTS
+------------
+address      name                                  object_class              registry_index
+0x7889F6090  Default__LuaFunction                  LuaFunction               43162
+0x78A880C10  Default__Function                     Function                  8089
+0x78A880D10  Default__DelegateFunction             DelegateFunction          8090
+0x78AB4ED10  Default__SparseDelegateFunction       SparseDelegateFunction    8226
+0x78AB55E10  Default__LinkerPlaceholderFunction    LinkerPlaceholderFunction 40463
+
+For every row:
+  source_category=UFUNCTION
+  raw_u32_at_plus_0x08=0x31
+  raw_flags_set=0x01|0x10|0x20
+  super_struct_ref=NULL
+  child_chain_ref=NULL
+  child_properties.field_count=0
+  child_properties.chain_status=NULL_HEAD
+  owner_dword_0x58_candidate=0
+  owner_dword_0x5C_candidate=0
+  row_status=OK
+  chain_complete=true
+
+Per-row class / outer cross-checks:
+  Default__LuaFunction:
+    class_object=0x78BAD3810 (LuaFunction, Class)
+    outer=0x78AD7E3B0 (/Script/UnLua, Package)
+  Default__Function:
+    class_object=0x78C3EAC10 (Function, Class)
+    outer=0x78B377850 (/Script/CoreUObject, Package)
+  Default__DelegateFunction:
+    class_object=0x78C3EB010 (DelegateFunction, Class)
+    outer=0x78B377850 (/Script/CoreUObject, Package)
+  Default__SparseDelegateFunction:
+    class_object=0x78C3EB410 (SparseDelegateFunction, Class)
+    outer=0x78B377850 (/Script/CoreUObject, Package)
+  Default__LinkerPlaceholderFunction:
+    class_object=0x78C3EDC10 (LinkerPlaceholderFunction, Class)
+    outer=0x78B377850 (/Script/CoreUObject, Package)
+
+FLAG SEMANTICS
+--------------
+Epic's EObjectFlags documentation defines:
+  RF_Public=0x01
+  RF_ClassDefaultObject=0x10
+  RF_ArchetypeObject=0x20
+
+Thus 0x31 = RF_Public | RF_ClassDefaultObject | RF_ArchetypeObject.
+The decisive CDO identity is the set RF_ClassDefaultObject bit (0x10); 0x20 additionally
+marks the object as an archetype/template. This is not a name-only inference.
+
+Official reference:
+  https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/EObjectFlags
+  https://dev.epicgames.com/documentation/en-us/unreal-engine/creating-objects-in-unreal-engine
+
+WHY THESE ROWS ENTERED THE UFUNCTION SURVEY
+-------------------------------------------
+CP29's explicit UFUNCTION_TYPES set classifies Function, DelegateFunction,
+SparseDelegateFunction, LuaFunction and LinkerPlaceholderFunction by object_class.
+It does not filter RF_ClassDefaultObject. Consequently these five class-default
+objects were also assigned source_category=UFUNCTION and carried into CP32/CP39/CP41.
+
+This is a category-scope issue, not missing SuperStruct ancestry on five ordinary
+callable functions.
+
+INDEPENDENT CP41 / CP84 CROSS-CHECK
+-----------------------------------
+CP41:
+  UFUNCTION_ROWS=23141
+  CANONICAL_FUNCTIONS=23088
+  ALIASES=53
+  D8_NULL_ROWS=5
+  The five D8-null sample names are exactly the five Default__ objects listed above.
+
+CP84:
+  CP39_CP80_FULL_JOIN_ROWS=53057
+  CP39_CP80_FULL_JOIN_EXACT_MATCHES=53057
+  CP39_CP80_FULL_JOIN_MISMATCH_ROWS=0
+  CP41_B8_BASELINE_REPRODUCED=YES
+  The same five rows have raw +0xB8=0, zero direct child fields and NULL SuperStruct.
+
+Interpretation:
+  The five CP84 NO_INHERITED_RETURN_FOUND outcomes are expected for these class-default
+  objects. They are not evidence that five normal functions lost their parent chain.
+  Do not attempt to resolve them by continuing SuperStruct traversal.
+
+POPULATION CONSEQUENCE
+----------------------
+The five records must remain in the canonical UObject/reflection inventory as
+UFUNCTION-class CDOs. They must be excluded from a consumer population intended to model
+callable UFunction definitions, using the validated RF_ClassDefaultObject bit rather than
+a name-prefix heuristic.
+
+For reference, 23141 total CP41 rows minus these five CDO rows leaves 23136 rows
+(including the 53 CP32/CP39 aliases). CP40's previously recorded 23136 non-NULL +0xD8
+values all matched exact IDA function starts. This numeric agreement is a cross-check,
+not a new claim about the semantics of the +0xD8 member.
+
+LIMITS — DO NOT PROMOTE
+----------------------
+- CP84 remains historically COMPLETE_REVIEW_REQUIRED; this report does not rewrite it.
+- RETURN_VALUE_OFFSET_VALIDATED remains NO.
+- No claim is made here that every direct +0xB8 match was exhaustively checked against
+  the complete CP42 CPF_Parm|CPF_ReturnParm predicate.
+- No UFunction semantic overlay or SDK export was written.
+- No CP80 SQLite, CP37/CP38 DB, core dump, live process, debugger, Frida or IDA was read.
+- No IDB/database/repository source was modified by the audit itself.
+
+RECOMMENDED CONSUMER RULE
+-------------------------
+Keep the five CDO rows in the object catalog with an explicit derived role such as
+UFUNCTION_CLASS_DEFAULT_OBJECT. Exclude rows with (ObjectFlags & 0x10) != 0 from
+callable-function parameter/ReturnValueOffset population and retain their raw row
+provenance. Do not remove them from the global object registry.
+
+CP84R1_STATUS=FIVE_CDO_IDENTITIES_CONFIRMED
+RETURN_VALUE_OFFSET_VALIDATED=NO
