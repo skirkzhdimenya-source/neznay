@@ -523,7 +523,11 @@ def run_probe() -> tuple[str, dict]:
     all_function_refs = {}
 
     for global_info in globals_info:
+        if global_info["segment"] is None:
+            fail(f"Required registry global has no segment: {global_info['name']}")
         refs, truncated = collect_xrefs(global_info)
+        if not refs:
+            fail(f"Expected at least one xref to CP78-confirmed global {global_info['name']}")
         refs_by_global[global_info["name"]] = refs
         global_truncation[global_info["name"]] = truncated
 
