@@ -229,6 +229,18 @@ def scalar_record(metadata,kind,label):
     require(flags38<=0xFFFFFFFFFFFFFFFF,f"{label}: +0x38 exceeds uint64")
     return element,value34,flags38,value40,offset44
 
+def validate_scalar_bytes(raw_extension,scalars,label):
+    require(len(raw_extension)==0x60,f"{label}: raw extension must be 0x60 bytes")
+    raw_values=(
+        int.from_bytes(raw_extension[0x00:0x04],"little",signed=False),
+        int.from_bytes(raw_extension[0x04:0x08],"little",signed=False),
+        int.from_bytes(raw_extension[0x08:0x10],"little",signed=False),
+        int.from_bytes(raw_extension[0x10:0x14],"little",signed=False),
+        int.from_bytes(raw_extension[0x14:0x18],"little",signed=True),
+    )
+    require(raw_values==scalars,
+            f"{label}: candidate_scalar_values disagree with raw extension bytes: {scalars!r} != {raw_values!r}")
+
 def open_readonly(path,label,expected_bytes,expected_sha):
     path=pathlib.Path(path)
     require(path.is_file(),f"{label} database missing: {path}")
@@ -307,8 +319,8 @@ def create_model_database(db37,db38,id37,id38):
       property_flags_0x38_raw TEXT NOT NULL, unknown_0x40_raw INTEGER NOT NULL,
       offset_0x44_raw_candidate INTEGER NOT NULL,
       allocation_size INTEGER NOT NULL, allocation_size_hex TEXT NOT NULL,
-      raw_field_header_hex TEXT NOT NULL, source_table TEXT NOT NULL,
-      source_metadata_json_sha256 TEXT NOT NULL
+      raw_field_header_hex TEXT NOT NULL, raw_payload_within_allocation_hex TEXT NOT NULL,
+      source_table TEXT NOT NULL, source_metadata_json_sha256 TEXT NOT NULL
     ) WITHOUT ROWID;
     CREATE TABLE property_reference(
       id INTEGER PRIMARY KEY, source_field_ref TEXT NOT NULL,
@@ -375,6 +387,10 @@ def create_model_database(db37,db38,id37,id38):
                     and parse_uint(row["flags_38_raw_candidate"],f"{label} SQLite +0x38 flags")==scalars[2]
                     and row["value_40_raw"]==scalars[3] and row["offset_internal_candidate"]==scalars[4],
                     f"{label}: scalar JSON/SQLite mismatch")
+            owner_raw=int.from_bytes(header[0x10:0x18],"little")
+            owner_ref=parse_pointer(row["owner_type_ref"],f"{label} canonical Owner",False)
+            require(owner_raw & 1==1 and (owner_raw & ~1)==owner_ref,
+                    f"{label}: raw tagged Owner does not match canonical sdk_type Owner")
             extension=meta.get("raw_extension_0x30_to_0x8F_hex")
             require(isinstance(extension,str) and len(extension)==192,f"{label}: raw extension is not the producer's 0x60-byte window")
             try:
@@ -383,6 +399,8 @@ def create_model_database(db37,db38,id37,id38):
                 raise RuntimeError(f"{label}: malformed raw extension: {exc}") from exc
             require(meta.get("extension_read_status")=="OK",f"{label}: extension read status is not OK")
             require(meta.get("extension_read_window_bytes")==0x60,f"{label}: extension window length mismatch")
+            validate_scalar_bytes(ext,scalars,label)
+            payload_hex=extension[:(ALLOCATION_SIZE[field_class]-0x30)*2]
             for (res_class,slot),(expected_rows,expected_unique) in RESIDUAL.items():
                 if field_class==res_class:
                     off=int(slot,16)
@@ -400,14 +418,15 @@ def create_model_database(db37,db38,id37,id38):
             descriptors[field_class].add(descriptor)
             field_rows.append((
                 address,"CANONICAL",name,field_class,row["owner_type_ref"],row["next_field_ref"],
-                None,None,f"0x{vtable:X}",f"0x{descriptor:X}",f"0x{field_flags:X}",
+                1,None,f"0x{vtable:X}",f"0x{descriptor:X}",f"0x{field_flags:X}",
                 scalars[0],scalars[1],f"0x{scalars[2]:X}",scalars[3],scalars[4],
                 ALLOCATION_SIZE[field_class],f"0x{ALLOCATION_SIZE[field_class]:X}",
-                meta["raw_field_header_hex"],"sdk_field",sha256_bytes(row["source_metadata_json"].encode("utf-8"))
+                meta["raw_field_header_hex"],payload_hex,"sdk_field",
+                sha256_bytes(row["source_metadata_json"].encode("utf-8"))
             ))
         require(dict(cp37_classes)==CP37_EXPECTED,f"CP37 class histogram mismatch: {dict(cp37_classes)!r}")
         require(len(canonical_addresses)==132274,f"Canonical unique address count mismatch: {len(canonical_addresses)}")
-        out.executemany("INSERT INTO ffield_layout VALUES("+",".join("?" for _ in range(21))+")",field_rows)
+        out.executemany("INSERT INTO ffield_layout VALUES("+",".join("?" for _ in range(22))+")",field_rows)
         del field_rows
         for row in db38.execute("""
           SELECT address,field_name,field_class,owner_parent_field_ref,next_field_ref,
@@ -428,6 +447,11 @@ def create_model_database(db37,db38,id37,id38):
                     f"{label}: table/metadata identity mismatch")
             require(meta.get("owner_parent_field_ref")==row["owner_parent_field_ref"],f"{label}: parent metadata mismatch")
             require(row["owner_tag"]==0 and meta.get("owner_tag")==0,f"{label}: nested Owner tag is not zero")
+            owner_raw=int.from_bytes(bytes.fromhex(meta["raw_field_header_hex"])[0x10:0x18],"little")
+            require(owner_raw==parse_pointer(meta.get("owner_raw"),f"{label} raw Owner",False),
+                    f"{label}: raw Owner qword disagrees with producer metadata")
+            require(owner_raw & 1==0 and owner_raw==parse_pointer(row["owner_parent_field_ref"],f"{label} parent Owner",False),
+                    f"{label}: raw tag-0 Owner does not point to exact parent FField")
             require(bool(row["name_match"])==bool(meta.get("parent_child_name_rule_match")),f"{label}: name-match metadata mismatch")
             name_id=parse_uint(meta.get("field_name_id"),f"{label} FName id")
             name_number=parse_uint(meta.get("field_name_number"),f"{label} FName number")
@@ -453,6 +477,8 @@ def create_model_database(db37,db38,id37,id38):
                 raise RuntimeError(f"{label}: malformed raw extension hex: {exc}") from exc
             require(meta.get("extension_window_bytes")==0x60,
                     f"{label}: extension window byte count mismatch")
+            validate_scalar_bytes(raw_extension,scalars,label)
+            payload_hex=raw_extension_hex[:(ALLOCATION_SIZE[field_class]-0x30)*2]
             for slot,item in pointer_map.items():
                 slot_offset=int(slot[3:],16)
                 raw_pointer=int.from_bytes(raw_extension[slot_offset-0x30:slot_offset-0x30+8],"little")
@@ -479,10 +505,10 @@ def create_model_database(db37,db38,id37,id38):
                 row["owner_tag"],int(bool(row["name_match"])),f"0x{vtable:X}",f"0x{descriptor:X}",
                 f"0x{field_flags:X}",scalars[0],scalars[1],f"0x{scalars[2]:X}",scalars[3],scalars[4],
                 ALLOCATION_SIZE[field_class],f"0x{ALLOCATION_SIZE[field_class]:X}",
-                meta["raw_field_header_hex"],"sdk_nested_ffield",
+                meta["raw_field_header_hex"],payload_hex,"sdk_nested_ffield",
                 sha256_bytes(row["source_metadata_json"].encode("utf-8"))
             )]
-            out.executemany("INSERT INTO ffield_layout VALUES("+",".join("?" for _ in range(21))+")",field_rows)
+            out.executemany("INSERT INTO ffield_layout VALUES("+",".join("?" for _ in range(22))+")",field_rows)
         require(dict(cp38_classes)==CP38_EXPECTED,f"CP38 class histogram mismatch: {dict(cp38_classes)!r}")
         require(len(nested_addresses)==10784,f"Nested unique address count mismatch: {len(nested_addresses)}")
         require(len(canonical_addresses|nested_addresses)==143058,f"Combined unique FField count mismatch: {len(canonical_addresses|nested_addresses)}")
@@ -819,7 +845,7 @@ def make_report(ids,counts,stats,model_info):
       *[f"{r['scope']} {r['offset']}: {r['interpretation']} [{r['status']}] — {r['evidence']}" for r in semantics],
       "",
       "VALIDATION DECISION",
-      "FField header bytes, class descriptors, canonical owners/Next, nested parent relations, common scalar columns, per-class allocation bounds, CP37 references and CP38 nested relations were integrated from the pinned producer databases.",
+      "FField headers, tagged Owner pointers, Next/FName pairs, class descriptors, raw scalar bytes, allocation-truncated subclass payloads, per-class extents, CP37 references and CP38 nested relations were integrated from pinned producer databases.",
       "Unknown +0x34/+0x40 values remain raw UNKNOWN_ZERO slots; +0x44 remains an Offset_Internal candidate. No unknown slot is renamed to padding.",
       "Bool/Byte/Struct/FieldPath C++ member labels remain candidates where exact-build declaration names were not proven.",
       "22 ReferenceParm context cases and the one StructProperty 200-vs-208 extent exception remain explicit for later interpretation.",
