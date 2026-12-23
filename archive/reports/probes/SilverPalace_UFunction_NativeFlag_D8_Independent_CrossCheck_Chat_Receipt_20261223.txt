@@ -1,0 +1,87 @@
+SILVER PALACE UFUNCTION +0xB0 BIT 0x400 VS +0xD8 POINTER — USER INDEPENDENT CROSS-CHECK
+=============================================================================================
+
+Date: 2026-12-23
+Provenance: Terminal script and output pasted by the user in this conversation.
+This is a normalized Chat Receipt, not a byte-identical local report. The assistant did not run this snippet or directly access the user's Mac filesystem.
+
+INPUT / METHOD
+--------------
+Local input path in the pasted script:
+  ~/SilverPalace_Core_SDK_Archive/archive/data/SilverPalace_SDK_UFunction_Header_Survey_CP39_20261221_103305.jsonl.gz
+
+The pasted Python recursively searched each JSONL object for an even-length hexadecimal string of at least 0xE0*2 characters, required exactly one match per JSONL record, decoded the first 0xE0 bytes, read:
+  +0xB0: little-endian uint32; test bit 0x400
+  +0xD8: little-endian uint64; discard NULL and group all non-NULL targets by bit state.
+
+The snippet itself did not verify input size, SHA-256, Git blob, JSON record_type, CP39 manifest counts, ObjectFlags/CDO bit, canonical-vs-alias status, or owner/class joins. The observed skipped count equals the known CP39 non-header records (1 manifest + 53,057 child-field records = 53,058), and the 23,141 decoded headers / five NULLs reconcile with the known CP39 population. This is a strong consistency check, but the omitted explicit input-integrity checks should be added to the final exporter.
+
+USER-PASTED TERMINAL OUTPUT
+---------------------------
+skipped 53058 null 5
+native total 19352 unique 19256
+    0x1051d46bc 61
+    0x1051d4168 7
+    0x1065648ec 2
+non_native total 3784 unique 1
+    0x1018bfae8 3784
+
+RESULT
+------
+Decoded UFunction header records: 23,141 (inferred from known CP39 manifest population and skipped count).
+Rows with non-NULL +0xD8: 23,136.
+Rows with +0xB0 bit 0x400 set: 19,352; unique +0xD8 targets: 19,256.
+Rows with +0xB0 bit 0x400 clear: 3,784; unique +0xD8 targets: 1.
+NULL +0xD8 rows, excluded from both groups: 5.
+
+All 3,784 bit-clear rows share runtime/core VA 0x1018BFAE8.
+Using the independently established CP35 slide 0x4D0000:
+  0x1018BFAE8 - 0x4D0000 = IDA EA 0x1013EFAE8.
+
+The common target is the already inspected sub_1013EFAE8. CP42 disassembly/pseudocode shows a script/bytecode path that calls sub_1013EFC04 and a return-property/parameter initialization path. This is consistent with a shared non-native script executor / ProcessInternal-like path, but its exact symbol/name has not been proven.
+
+The leading bit-set targets map as:
+  0x1051D46BC - 0x4D0000 = IDA EA 0x104D046BC (61 rows).
+  0x1051D4168 - 0x4D0000 = IDA EA 0x104D04168 (7 rows).
+  0x1065648EC - 0x4D0000 = IDA EA 0x1060948EC (2 rows).
+
+INDEPENDENT CP40 / CP41 RECONCILIATION
+--------------------------------------
+CP39 pinned sidecar:
+  bytes=3,129,643
+  SHA-256=bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987
+  Git blob=f0c7e3624f91a6c9765b9d6f9ce0908acbe33ce5
+
+CP40 actual IDA receipt:
+  archive/reports/ida/SilverPalace_UFunction_Header_Native_Use_IDA_CP40_Chat_Receipt_20261221.txt
+  Git blob=dcb6b8eabfcd27d75f803f03eb73a4c9a13edb50
+  23,136 / 23,136 non-NULL CP39 +0xD8 rows were loaded code bytes and exact IDA function entries.
+  19,257 unique +0xD8 targets were checked; 19,257 were exact function entries; no interior/unresolved rows were reported.
+
+CP41 actual report:
+  archive/reports/probes/SilverPalace_SDK_UFunction_Population_Reconciliation_CP41_20261221_121733.txt
+  Git blob=acea566b2118a562230d3fdc02be55b07daf7a5a
+  The common target 0x1018BFAE8 has 3,784 rows: 3,756 canonical + 28 aliases.
+  The total CP39 population is 23,088 canonical UFunctions + 53 aliases.
+  Five NULL rows are canonical UFunction-class CDOs, independently verified by CP84R1.
+
+INTERPRETATION
+--------------
+The observed partition is highly consistent with:
+  +0xB0 = UFunction FunctionFlags candidate;
+  +0xB0 bit 0x400 = FUNC_Native candidate;
+  +0xD8 = UFunction native/script execution function pointer candidate.
+
+Epic's public EFunctionFlags documentation defines FUNC_Native as 0x00000400. The Epic UFunction API exposes GetNativeFunc()/SetNativeFunc() using FNativeFuncPtr. This external Unreal agreement is corroboration; it does not replace build-specific byte/code proof.
+
+Important terminology: a native UFunction's +0xD8 target should initially be exported as a native function/exec-thunk entry address, not automatically claimed to be the underlying C++ implementation body. The wrapper/thunk may lead to the implementation via its own calls.
+
+ALIAS / CDO LIMITS
+------------------
+The user snippet includes canonical and alias rows together. CP41 shows 28 of the 53 aliases reside in the 3,784-row shared non-native target group; the other 25 aliases are in the bit-set target population. The five NULL rows are separate and were excluded before grouping. CP84R1 verified those five as RF_ClassDefaultObject via raw UObject header +0x08 bit 0x10. The final native export must deduplicate canonical UFunctions and preserve aliases in a separate mapping, and must exclude CDOs from callable function rows.
+
+STATUS
+------
+This independent population cross-check makes the separately prepared CP85R1 recomputation unnecessary for the same basic cross-tab. CP40 already covers the exact-IDА-entry check for every non-NULL +0xD8 target, making the separate two-xref CP85 trace optional for the requested native-address export. Do not retroactively label the unexecuted CP85/CP85R1 scripts as run.
+
+Recommended next bounded task: create a reproducible offline native UFunction address map from pinned CP39 + CP32, exporting owner class, function name, raw flags, native-bit state, runtime +0xD8, IDA EA after subtracting 0x4D0000, canonical/alias provenance, CDO status and CP40 exact-entry evidence. Keep FunctionFlags/FUNC_Native/Func labels as high-confidence evidence-backed candidates until the version-specific semantic overlay explicitly promotes them.
