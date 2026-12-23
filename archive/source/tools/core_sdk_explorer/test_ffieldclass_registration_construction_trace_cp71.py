@@ -30,7 +30,7 @@ INSTRUCTIONS = {
     F1: ("BL", "BL sub_101010200"),
     F1 + 4: ("MOV", "MOV X0, X1"),
     F1 + 8: ("RET", "RET"),
-    F2: ("MOV", "MOV X0, #1"),
+    F2: ("BLR", "BLR X8"),
     F2 + 4: ("RET", "RET"),
     CALLEE: ("MOV", "MOV X0, X2"),
     CALLEE + 4: ("RET", "RET"),
@@ -272,6 +272,7 @@ def test_source_contract_and_positive_run():
         assert "ANCHOR_SEGMENT_COVERS_DESCRIPTOR_0x20=YES" in report
         assert "ANCHOR_RAW_MATCH=YES" in report
         assert "ANCHOR_CODE_XREFS=1 ANCHOR_DATA_XREFS=1" in report
+        assert "name=INDIRECT_OR_UNRESOLVED" in report
         assert "PROPERTY_CLASS_STRINGS_FOUND=" in report
         assert "GETFIELDSIZE_IDENTIFIED=NO" in report
         assert "FPropertyLayoutValidated=NO" in report
