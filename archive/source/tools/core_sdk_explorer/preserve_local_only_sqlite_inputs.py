@@ -62,6 +62,13 @@ def inspect_source(item):
     path = Path.home() / item["filename"]
     if path.is_symlink() or not path.is_file():
         fail(f"{item['id']} source missing or not a regular file: {path}")
+    for suffix in ("-wal", "-shm"):
+        sidecar = Path(str(path) + suffix)
+        if sidecar.exists() and sidecar.stat().st_size:
+            fail(
+                f"{item['id']} has a non-empty SQLite sidecar {sidecar}; "
+                "refusing to copy a potentially inconsistent database"
+            )
     size = path.stat().st_size
     digest = sha256_file(path)
     if size != item["bytes"] or digest != item["sha256"]:
@@ -210,6 +217,9 @@ def main():
 
     print("LOCAL_ONLY_SQLITE_PRESERVATION=START")
     print(f"LOCAL_ARCHIVE_ROOT={root}")
+    for candidate in (root, root / "local-only", root / "local-only" / "sqlite"):
+        if candidate.is_symlink():
+            fail(f"refusing symlink directory in local archive path: {candidate}")
     sources = {item["id"]: inspect_source(item) for item in INPUTS}
     total = sum(item["bytes"] for item in INPUTS)
     destination_root = root / "local-only" / "sqlite"
@@ -234,16 +244,20 @@ def main():
 
     print(f"LOCAL_ONLY_INPUT_TOTAL_BYTES={total}")
     print(f"LOCAL_ONLY_BYTES_TO_COPY={pending_bytes}")
+    free_bytes = shutil.disk_usage(Path.home()).free
+    required_bytes = pending_bytes + RESERVE_BYTES
+    print(f"LOCAL_DISK_FREE_BYTES={free_bytes}")
+    print(f"LOCAL_DISK_REQUIRED_WITH_RESERVE={required_bytes}")
+    space_ok = free_bytes >= required_bytes
+    print(f"LOCAL_ARCHIVE_SPACE_STATUS={'SUFFICIENT' if space_ok else 'INSUFFICIENT'}")
     if args.dry_run:
         print("LOCAL_ARCHIVE_STATUS=DRY_RUN_ONLY")
         print("GITHUB_UPLOAD=NO")
         return 0
-
-    free_bytes = shutil.disk_usage(Path.home()).free
-    if free_bytes < pending_bytes + RESERVE_BYTES:
+    if not space_ok:
         fail(
             f"insufficient free disk space: available={free_bytes}, "
-            f"required_with_reserve={pending_bytes + RESERVE_BYTES}"
+            f"required_with_reserve={required_bytes}"
         )
 
     destination_root.mkdir(parents=True, exist_ok=True)
