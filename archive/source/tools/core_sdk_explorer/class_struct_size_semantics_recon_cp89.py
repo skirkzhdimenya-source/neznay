@@ -392,6 +392,8 @@ def analyze_hierarchy(types):
     monotonic_examples = []
     inherited_bound = collections.Counter()
     inherited_examples = []
+    inherited_size_bound = collections.Counter()
+    inherited_size_examples = []
     cache = {}
 
     def lineage(address):
@@ -461,9 +463,24 @@ def analyze_hierarchy(types):
         else:
             inherited_bound["CHILD_COVERS_ANCESTOR_SINGLE_ELEMENT_END"] += 1
 
+        ancestor_size = record["max_ancestor_candidate"]
+        if child_size is None:
+            inherited_size_bound["NO_CHILD_CANDIDATE"] += 1
+        elif ancestor_size is None:
+            inherited_size_bound["NO_ANCESTOR_CANDIDATE"] += 1
+        elif child_size < ancestor_size:
+            inherited_size_bound["CHILD_BELOW_MAX_ANCESTOR_CANDIDATE"] += 1
+            if len(inherited_size_examples) < 20:
+                inherited_size_examples.append((
+                    record["address_text"], record["name"], child_size, ancestor_size
+                ))
+        else:
+            inherited_size_bound["CHILD_COVERS_MAX_ANCESTOR_CANDIDATE"] += 1
+
     return (
         relevant, edges, parent_category, cycles, inheritance,
-        monotonic_examples, inherited_bound, inherited_examples
+        monotonic_examples, inherited_bound, inherited_examples,
+        inherited_size_bound, inherited_size_examples
     )
 
 
@@ -500,7 +517,8 @@ def run():
         field_counts, invalid_fields, field_examples = load_fields(connection, types)
         (
             relevant, edges, parent_categories, cycles, inheritance,
-            monotonic_examples, inherited_bound, inherited_examples
+            monotonic_examples, inherited_bound, inherited_examples,
+            inherited_size_bound, inherited_size_examples
         ) = analyze_hierarchy(types)
 
         direct_bound = collections.Counter()
@@ -582,12 +600,15 @@ def run():
         f"CHILD_SIZE_BELOW_PARENT_EXAMPLES={monotonic_examples!r}",
         f"INHERITED_SINGLE_ELEMENT_LOWER_BOUND_COUNTS={dict(inherited_bound)!r}",
         f"INHERITED_LOWER_BOUND_FAILURE_EXAMPLES={inherited_examples!r}",
+        f"INHERITED_SIZE_CANDIDATE_COVERAGE_COUNTS={dict(inherited_size_bound)!r}",
+        f"INHERITED_SIZE_CANDIDATE_FAILURE_EXAMPLES={inherited_size_examples!r}",
         "ARRAY_DIM_STATUS=UNAVAILABLE_IN_CP37_METADATA; CP87_FOUND_NO_ARRAYDIM_LIKE_KEYS",
         "FPROPERTY_PLUS_0X30_STATUS=ELEMENTSIZE_CONFIRMED_BY_CP80",
         "FPROPERTY_PLUS_0X44_STATUS=OFFSET_INTERNAL_CANDIDATE_ONLY; EXACT_MEMBER_NAME_NOT_PROMOTED",
         "PLUS_0X58_STATUS=RAW_DWORD_CANDIDATE; CP37_PROPERTIES_SIZE_COLUMN_IS_A_DIRECT_COPY",
         "PLUS_0X5C_STATUS=RAW_DWORD_ONLY; SEMANTICS_NOT_PROMOTED",
         "SEMANTIC_LIMIT=Single-element field ends are lower bounds only; they do not prove complete class size or account for unknown array dimensions/padding.",
+        "SEMANTIC_LIMIT=Field +0x44 is an unpromoted Offset_Internal candidate; inherited field-end comparisons assume a common absolute offset coordinate and are diagnostic only.",
         "SEMANTIC_LIMIT=Monotonicity and owner-bound correlations are consistency evidence, not direct proof of a C++ member name or allocation extent.",
         f"CP37_BYTES_AFTER={after_size}",
         f"CP37_SHA256_AFTER={after_sha}",
