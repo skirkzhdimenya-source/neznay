@@ -1,0 +1,2512 @@
+SILVER PALACE FFIELDCLASS REGISTRATION CALLBACK FLOW — CP77
+CP77_TAG=20261223_090620_63079
+CONTRACT_PATH=archive/docs/CP77_FFIELDCLASS_REGISTRATION_CALLBACK_FLOW_CONTRACT.md
+CONTRACT_BLOB=13f0ac124c430a3792fae2730502652e16b343ef
+CP76_REPORT_PATH=archive/reports/probes/SilverPalace_FFieldClass_ConstructFn_Incoming_Xrefs_CP76_20261223_082759_63079.txt
+CP76_REPORT_SOURCE=/tmp/SilverPalace_FFieldClass_ConstructFn_Incoming_Xrefs_CP76_20261223_082759_63079.txt
+CP76_REPORT_BYTES=51708
+CP76_REPORT_SHA256=e2d2dad9ad6d028b18fd450ad87414fa4ca23ca61705dacc492c049d736dcfef
+CP76_REPORT_GIT_BLOB=f6c8aab19d44aa2d108fb96aafb7fe1aefb7ed75
+CP75_REPORT_PATH=archive/reports/probes/SilverPalace_FFieldClass_ConstructFn_IDA_Association_CP75_20261223_080201_63079.txt
+CP75_REPORT_SOURCE=/tmp/SilverPalace_FFieldClass_ConstructFn_IDA_Association_CP75_20261223_080201_63079.txt
+CP75_REPORT_BYTES=175983
+CP75_REPORT_SHA256=7196c9b2812839a3a561945838170ebc75c7ee79bf4f0ecfe63be6bca2127514
+CP75_REPORT_GIT_BLOB=c9c6328064827cb86fdf4b1417df4eb665301ede
+IDA_INPUT_PATH=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+IDA_INPUT_SIZE=223521760
+IDA_INPUT_SHA256=978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b
+IDA_IMAGEBASE=0x100000000
+IDA_READ_ONLY=YES
+
+A. CP76 XREF GROUPS
+XREFS_TOTAL=39
+XREFS_ADRL_X5=37
+XREFS_REGISTRATION_TAIL=25
+XREFS_STATIC_INIT=12
+XREFS_DIRECT_CALL=2
+OWNER_FUNCTIONS_UNIQUE=38
+
+B. XREF ROWS AND LIVE IDA VERIFICATION
+XREF target_class=EnumProperty target_ea=0x1012D6654 from=0x10132AEE4 type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_10132AED8 start=0x10132AED8 end=0x10132AF00
+  LIVE_OWNER=sub_10132AED8 start=0x10132AED8 end=0x10132AF00
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1012D6654
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1012D6654
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x10132AED8 text=MOV             X4, X0
+  CP76_CTX ea=0x10132AEDC text=ADRL            X1, aF_44; "F"
+  CP76_CTX ea=0x10132AEE4 text=ADRL            X5, sub_1012D6654
+  CP76_CTX ea=0x10132AEEC text=ADD             X0, X19, #0x1C0
+  CP76_CTX ea=0x10132AEF0 text=MOV             X2, #0x1000000000000
+  CP76_CTX ea=0x10132AEF4 text=MOV             X3, #0x1000000008001
+  CP76_CTX ea=0x10132AEFC text=B               FProperty_RegisterTypeDescriptor
+XREF target_class=FieldPathProperty target_ea=0x1012DB9E4 from=0x10132AE3C type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=FFieldPathProperty_RegisterTypeDescriptor start=0x10132AE30 end=0x10132AE58
+  LIVE_OWNER=FFieldPathProperty_RegisterTypeDescriptor start=0x10132AE30 end=0x10132AE58
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1012DB9E4
+  CP76_SOURCE_DISASM=ADRL            X5, FFieldPathProperty_CreateRegistrationDescriptor
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x10132AE30 text=MOV             X4, X0
+  CP76_CTX ea=0x10132AE34 text=ADRL            X1, aFfieldpathprop; "FFieldPathProperty"
+  CP76_CTX ea=0x10132AE3C text=ADRL            X5, FFieldPathProperty_CreateRegistrationDescriptor
+  CP76_CTX ea=0x10132AE44 text=ADD             X0, X19, #0x220
+  CP76_CTX ea=0x10132AE48 text=MOV             X2, #0x10000000000000
+  CP76_CTX ea=0x10132AE4C text=MOV             X3, #0x10000000008001
+  CP76_CTX ea=0x10132AE54 text=B               FProperty_RegisterTypeDescriptor
+XREF target_class=ArrayProperty target_ea=0x10137B0E8 from=0x10139C718 type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=FArrayProperty_RegisterTypeDescriptor start=0x10139C710 end=0x10139C738
+  LIVE_OWNER=FArrayProperty_RegisterTypeDescriptor start=0x10139C710 end=0x10139C738
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x10137B0E8
+  CP76_SOURCE_DISASM=ADRL            X5, FArrayProperty_CreateRegistrationDescriptor
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x10139C710 text=ADRL            X1, aFarrayproperty; "FArrayProperty"
+  CP76_CTX ea=0x10139C718 text=ADRL            X5, FArrayProperty_CreateRegistrationDescriptor
+  CP76_CTX ea=0x10139C720 text=ADD             X0, X19, #0xB8
+  CP76_CTX ea=0x10139C724 text=ADD             X4, X19, #0x78 ; 'x'
+  CP76_CTX ea=0x10139C728 text=MOV             W2, #0x200000
+  CP76_CTX ea=0x10139C72C text=MOV             W3, #0x208001
+  CP76_CTX ea=0x10139C734 text=B               j_FProperty_RegisterTypeDescriptor
+XREF target_class=BoolProperty target_ea=0x10139ECCC from=0x1013ED13C type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_1013ED130 start=0x1013ED130 end=0x1013ED158
+  LIVE_OWNER=sub_1013ED130 start=0x1013ED130 end=0x1013ED158
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x10139ECCC
+  CP76_SOURCE_DISASM=ADRL            X5, sub_10139ECCC
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x1013ED130 text=MOV             X4, X0
+  CP76_CTX ea=0x1013ED134 text=ADRL            X1, aFboolproperty; "FBoolProperty"
+  CP76_CTX ea=0x1013ED13C text=ADRL            X5, sub_10139ECCC
+  CP76_CTX ea=0x1013ED144 text=ADD             X0, X19, #0x210
+  CP76_CTX ea=0x1013ED148 text=MOV             W2, #0x20000
+  CP76_CTX ea=0x1013ED14C text=MOV             W3, #0x28001
+  CP76_CTX ea=0x1013ED154 text=B               j_FProperty_RegisterTypeDescriptor
+XREF target_class=ByteProperty target_ea=0x1013A0634 from=0x109E7231C type=Data_Offset group=STATIC_INIT
+  CP76_OWNER=sub_109E722F4 start=0x109E722F4 end=0x109E72358
+  LIVE_OWNER=sub_109E722F4 start=0x109E722F4 end=0x109E72358
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013A0634
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013A0634
+  POST_XREF_DIRECT_TRANSFER_COUNT=5
+  CP76_CTX ea=0x109E72308 text=BL              sub_107C07528
+  CP76_CTX ea=0x109E7230C text=CBZ             W0, loc_109E72350
+  CP76_CTX ea=0x109E72310 text=BL              sub_107C0738C
+  CP76_CTX ea=0x109E72314 text=ADRL            X1, aF_1017; "F"
+  CP76_CTX ea=0x109E7231C text=ADRL            X5, sub_1013A0634
+  CP76_CTX ea=0x109E72324 text=ADD             X0, X19, #(unk_10D21BB50 - 0x10D21B908)
+  CP76_CTX ea=0x109E72328 text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B908)
+  CP76_CTX ea=0x109E7232C text=MOV             W2, #0x40 ; '@'
+  CP76_CTX ea=0x109E72330 text=MOV             W3, #0x8041
+  CP76_CTX ea=0x109E72334 text=BL              sub_107C07530
+  CP76_CTX ea=0x109E72338 text=BL              sub_107C07514
+  CP76_CTX ea=0x109E7233C text=ADD             X1, X19, #(unk_10D21BB50 - 0x10D21B908); obj
+  CP76_CTX ea=0x109E72340 text=BL              ___cxa_atexit
+XREF target_class=ByteProperty target_ea=0x1013A0634 from=0x109E72380 type=Data_Offset group=STATIC_INIT
+  CP76_OWNER=sub_109E72358 start=0x109E72358 end=0x109E723BC
+  LIVE_OWNER=sub_109E72358 start=0x109E72358 end=0x109E723BC
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013A0634
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013A0634
+  POST_XREF_DIRECT_TRANSFER_COUNT=5
+  CP76_CTX ea=0x109E7236C text=BL              sub_107C07528
+  CP76_CTX ea=0x109E72370 text=CBZ             W0, loc_109E723B4
+  CP76_CTX ea=0x109E72374 text=BL              sub_107C0738C
+  CP76_CTX ea=0x109E72378 text=ADRL            X1, aF_1017; "F"
+  CP76_CTX ea=0x109E72380 text=ADRL            X5, sub_1013A0634
+  CP76_CTX ea=0x109E72388 text=ADD             X0, X19, #(unk_10D21BB50 - 0x10D21B908)
+  CP76_CTX ea=0x109E7238C text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B908)
+  CP76_CTX ea=0x109E72390 text=MOV             W2, #0x40 ; '@'
+  CP76_CTX ea=0x109E72394 text=MOV             W3, #0x8041
+  CP76_CTX ea=0x109E72398 text=BL              sub_107C07530
+  CP76_CTX ea=0x109E7239C text=BL              sub_107C07514
+  CP76_CTX ea=0x109E723A0 text=ADD             X1, X19, #(unk_10D21BB50 - 0x10D21B908); obj
+  CP76_CTX ea=0x109E723A4 text=BL              ___cxa_atexit
+XREF target_class=ClassProperty target_ea=0x1013A2DF0 from=0x1013ED3E0 type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_1013ED3D8 start=0x1013ED3D8 end=0x1013ED400
+  LIVE_OWNER=sub_1013ED3D8 start=0x1013ED3D8 end=0x1013ED400
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013A2DF0
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013A2DF0
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x1013ED3D8 text=ADRL            X1, aFclassproperty; "FClassProperty"
+  CP76_CTX ea=0x1013ED3E0 text=ADRL            X5, sub_1013A2DF0
+  CP76_CTX ea=0x1013ED3E8 text=ADD             X0, X19, #0x280
+  CP76_CTX ea=0x1013ED3EC text=ADD             X4, X19, #0x780
+  CP76_CTX ea=0x1013ED3F0 text=MOV             W2, #0x400
+  CP76_CTX ea=0x1013ED3F4 text=MOV             W3, #0x4018401
+  CP76_CTX ea=0x1013ED3FC text=B               j_FProperty_RegisterTypeDescriptor
+XREF target_class=DelegateProperty target_ea=0x1013A3C50 from=0x1013ED3BC type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_1013ED3B0 start=0x1013ED3B0 end=0x1013ED3D8
+  LIVE_OWNER=sub_1013ED3B0 start=0x1013ED3B0 end=0x1013ED3D8
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013A3C50
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013A3C50
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x1013ED3B0 text=MOV             X4, X0
+  CP76_CTX ea=0x1013ED3B4 text=ADRL            X1, aFdelegateprope; "FDelegateProperty"
+  CP76_CTX ea=0x1013ED3BC text=ADRL            X5, sub_1013A3C50
+  CP76_CTX ea=0x1013ED3C4 text=ADD             X0, X19, #0x2B8
+  CP76_CTX ea=0x1013ED3C8 text=MOV             W2, #0x800000
+  CP76_CTX ea=0x1013ED3CC text=MOV             W3, #0x808001
+  CP76_CTX ea=0x1013ED3D4 text=B               j_FProperty_RegisterTypeDescriptor
+XREF target_class=InterfaceProperty target_ea=0x1013A5B74 from=0x1013ED430 type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_1013ED424 start=0x1013ED424 end=0x1013ED448
+  LIVE_OWNER=sub_1013ED424 start=0x1013ED424 end=0x1013ED448
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013A5B74
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013A5B74
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x1013ED424 text=MOV             X4, X0
+  CP76_CTX ea=0x1013ED428 text=ADRL            X1, aF_55; "F"
+  CP76_CTX ea=0x1013ED430 text=ADRL            X5, sub_1013A5B74
+  CP76_CTX ea=0x1013ED438 text=ADD             X0, X19, #0x2E8
+  CP76_CTX ea=0x1013ED43C text=MOV             W2, #0x1000
+  CP76_CTX ea=0x1013ED440 text=MOV             W3, #0x9001
+  CP76_CTX ea=0x1013ED444 text=B               j_FProperty_RegisterTypeDescriptor
+XREF target_class=LazyObjectProperty target_ea=0x1013A6AF0 from=0x1013ED394 type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_1013ED388 start=0x1013ED388 end=0x1013ED3B0
+  LIVE_OWNER=sub_1013ED388 start=0x1013ED388 end=0x1013ED3B0
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013A6AF0
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013A6AF0
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x1013ED388 text=MOV             X4, X0
+  CP76_CTX ea=0x1013ED38C text=ADRL            X1, aF_53; "F"
+  CP76_CTX ea=0x1013ED394 text=ADRL            X5, sub_1013A6AF0
+  CP76_CTX ea=0x1013ED39C text=ADD             X0, X19, #0x320
+  CP76_CTX ea=0x1013ED3A0 text=MOV             W2, #0x10000000
+  CP76_CTX ea=0x1013ED3A4 text=MOV             W3, #0x14008001
+  CP76_CTX ea=0x1013ED3AC text=B               j_FProperty_RegisterTypeDescriptor
+XREF target_class=MapProperty target_ea=0x1013A8FD0 from=0x1013ED254 type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_1013ED248 start=0x1013ED248 end=0x1013ED270
+  LIVE_OWNER=sub_1013ED248 start=0x1013ED248 end=0x1013ED270
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013A8FD0
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013A8FD0
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x1013ED248 text=MOV             X4, X0
+  CP76_CTX ea=0x1013ED24C text=ADRL            X1, aFmapproperty; "FMapProperty"
+  CP76_CTX ea=0x1013ED254 text=ADRL            X5, sub_1013A8FD0
+  CP76_CTX ea=0x1013ED25C text=ADD             X0, X19, #0x348
+  CP76_CTX ea=0x1013ED260 text=MOV             X2, #0x400000000000
+  CP76_CTX ea=0x1013ED264 text=MOV             X3, #0x400000008001
+  CP76_CTX ea=0x1013ED26C text=B               j_FProperty_RegisterTypeDescriptor
+XREF target_class=MulticastInlineDelegateProperty target_ea=0x1013B3A38 from=0x1013ED10C type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_1013ED104 start=0x1013ED104 end=0x1013ED130
+  LIVE_OWNER=sub_1013ED104 start=0x1013ED104 end=0x1013ED130
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013B3A38
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013B3A38
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x1013ED104 text=ADRL            X1, aF_1351; "F"
+  CP76_CTX ea=0x1013ED10C text=ADRL            X5, sub_1013B3A38
+  CP76_CTX ea=0x1013ED114 text=MOV             X3, #0x4000002008001
+  CP76_CTX ea=0x1013ED120 text=ADD             X0, X19, #0x3B8
+  CP76_CTX ea=0x1013ED124 text=ADD             X4, X19, #0x378
+  CP76_CTX ea=0x1013ED128 text=MOV             X2, #0x4000000000000
+  CP76_CTX ea=0x1013ED12C text=B               j_FProperty_RegisterTypeDescriptor
+XREF target_class=MulticastSparseDelegateProperty target_ea=0x1013B4334 from=0x1013ED0E0 type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_1013ED0D8 start=0x1013ED0D8 end=0x1013ED104
+  LIVE_OWNER=sub_1013ED0D8 start=0x1013ED0D8 end=0x1013ED104
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013B4334
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013B4334
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x1013ED0D8 text=ADRL            X1, aFmulticastspar_0; "FMulticastSparseDelegateProperty"
+  CP76_CTX ea=0x1013ED0E0 text=ADRL            X5, sub_1013B4334
+  CP76_CTX ea=0x1013ED0E8 text=MOV             X3, #0x8000002008001
+  CP76_CTX ea=0x1013ED0F4 text=ADD             X0, X19, #0x3F0
+  CP76_CTX ea=0x1013ED0F8 text=ADD             X4, X19, #0x370
+  CP76_CTX ea=0x1013ED0FC text=MOV             X2, #0x8000000000000
+  CP76_CTX ea=0x1013ED100 text=B               j_FProperty_RegisterTypeDescriptor
+XREF target_class=NameProperty target_ea=0x1013B43F0 from=0x1013ED40C type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_1013ED400 start=0x1013ED400 end=0x1013ED424
+  LIVE_OWNER=sub_1013ED400 start=0x1013ED400 end=0x1013ED424
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013B43F0
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013B43F0
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x1013ED400 text=MOV             X4, X0
+  CP76_CTX ea=0x1013ED404 text=ADRL            X1, aF_54; "F"
+  CP76_CTX ea=0x1013ED40C text=ADRL            X5, sub_1013B43F0
+  CP76_CTX ea=0x1013ED414 text=ADD             X0, X19, #0x428
+  CP76_CTX ea=0x1013ED418 text=MOV             W2, #0x2000
+  CP76_CTX ea=0x1013ED41C text=MOV             W3, #0xA001
+  CP76_CTX ea=0x1013ED420 text=B               j_FProperty_RegisterTypeDescriptor
+XREF target_class=Int8Property target_ea=0x1013B4CF0 from=0x109E72A74 type=Data_Offset group=STATIC_INIT
+  CP76_OWNER=sub_109E72A4C start=0x109E72A4C end=0x109E72AB0
+  LIVE_OWNER=sub_109E72A4C start=0x109E72A4C end=0x109E72AB0
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013B4CF0
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013B4CF0
+  POST_XREF_DIRECT_TRANSFER_COUNT=5
+  CP76_CTX ea=0x109E72A60 text=BL              sub_107C07528
+  CP76_CTX ea=0x109E72A64 text=CBZ             W0, loc_109E72AA8
+  CP76_CTX ea=0x109E72A68 text=BL              sub_107C0738C
+  CP76_CTX ea=0x109E72A6C text=ADRL            X1, aFint8property; "FInt8Property"
+  CP76_CTX ea=0x109E72A74 text=ADRL            X5, sub_1013B4CF0
+  CP76_CTX ea=0x109E72A7C text=ADD             X0, X19, #(unk_10D21BE10 - 0x10D21B978)
+  CP76_CTX ea=0x109E72A80 text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B978)
+  CP76_CTX ea=0x109E72A84 text=MOV             W2, #2
+  CP76_CTX ea=0x109E72A88 text=MOV             W3, #0x8003
+  CP76_CTX ea=0x109E72A8C text=BL              sub_107C07530
+  CP76_CTX ea=0x109E72A90 text=BL              sub_107C07514
+  CP76_CTX ea=0x109E72A94 text=ADD             X1, X19, #(unk_10D21BE10 - 0x10D21B978); obj
+  CP76_CTX ea=0x109E72A98 text=BL              ___cxa_atexit
+XREF target_class=Int8Property target_ea=0x1013B4CF0 from=0x109E72AD8 type=Data_Offset group=STATIC_INIT
+  CP76_OWNER=sub_109E72AB0 start=0x109E72AB0 end=0x109E72B14
+  LIVE_OWNER=sub_109E72AB0 start=0x109E72AB0 end=0x109E72B14
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013B4CF0
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013B4CF0
+  POST_XREF_DIRECT_TRANSFER_COUNT=5
+  CP76_CTX ea=0x109E72AC4 text=BL              sub_107C07528
+  CP76_CTX ea=0x109E72AC8 text=CBZ             W0, loc_109E72B0C
+  CP76_CTX ea=0x109E72ACC text=BL              sub_107C0738C
+  CP76_CTX ea=0x109E72AD0 text=ADRL            X1, aFint8property; "FInt8Property"
+  CP76_CTX ea=0x109E72AD8 text=ADRL            X5, sub_1013B4CF0
+  CP76_CTX ea=0x109E72AE0 text=ADD             X0, X19, #(unk_10D21BE10 - 0x10D21B978)
+  CP76_CTX ea=0x109E72AE4 text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B978)
+  CP76_CTX ea=0x109E72AE8 text=MOV             W2, #2
+  CP76_CTX ea=0x109E72AEC text=MOV             W3, #0x8003
+  CP76_CTX ea=0x109E72AF0 text=BL              sub_107C07530
+  CP76_CTX ea=0x109E72AF4 text=BL              sub_107C07514
+  CP76_CTX ea=0x109E72AF8 text=ADD             X1, X19, #(unk_10D21BE10 - 0x10D21B978); obj
+  CP76_CTX ea=0x109E72AFC text=BL              ___cxa_atexit
+XREF target_class=Int16Property target_ea=0x1013B4E18 from=0x1013ED228 type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_1013ED220 start=0x1013ED220 end=0x1013ED248
+  LIVE_OWNER=sub_1013ED220 start=0x1013ED220 end=0x1013ED248
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013B4E18
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013B4E18
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x1013ED220 text=ADRL            X1, aFint16property; "FInt16Property"
+  CP76_CTX ea=0x1013ED228 text=ADRL            X5, sub_1013B4E18
+  CP76_CTX ea=0x1013ED230 text=ADD             X0, X19, #0x4D0
+  CP76_CTX ea=0x1013ED234 text=ADD             X4, X19, #0x450
+  CP76_CTX ea=0x1013ED238 text=MOV             W2, #0x80000000
+  CP76_CTX ea=0x1013ED23C text=MOV             W3, #0x81008001
+  CP76_CTX ea=0x1013ED244 text=B               j_FProperty_RegisterTypeDescriptor
+XREF target_class=IntProperty target_ea=0x1013B4F40 from=0x109E72BC4 type=Data_Offset group=STATIC_INIT
+  CP76_OWNER=sub_109E72B9C start=0x109E72B9C end=0x109E72C00
+  LIVE_OWNER=sub_109E72B9C start=0x109E72B9C end=0x109E72C00
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013B4F40
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013B4F40
+  POST_XREF_DIRECT_TRANSFER_COUNT=5
+  CP76_CTX ea=0x109E72BB0 text=BL              sub_107C07528
+  CP76_CTX ea=0x109E72BB4 text=CBZ             W0, loc_109E72BF8
+  CP76_CTX ea=0x109E72BB8 text=BL              sub_107C0738C
+  CP76_CTX ea=0x109E72BBC text=ADRL            X1, aF_1018; "F"
+  CP76_CTX ea=0x109E72BC4 text=ADRL            X5, sub_1013B4F40
+  CP76_CTX ea=0x109E72BCC text=ADD             X0, X19, #(unk_10D21BE90 - 0x10D21B988)
+  CP76_CTX ea=0x109E72BD0 text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B988)
+  CP76_CTX ea=0x109E72BD4 text=MOV             W2, #0x80
+  CP76_CTX ea=0x109E72BD8 text=MOV             W3, #0x8081
+  CP76_CTX ea=0x109E72BDC text=BL              sub_107C07530
+  CP76_CTX ea=0x109E72BE0 text=BL              sub_107C07514
+  CP76_CTX ea=0x109E72BE4 text=ADD             X1, X19, #(unk_10D21BE90 - 0x10D21B988); obj
+  CP76_CTX ea=0x109E72BE8 text=BL              ___cxa_atexit
+XREF target_class=IntProperty target_ea=0x1013B4F40 from=0x109E72C28 type=Data_Offset group=STATIC_INIT
+  CP76_OWNER=sub_109E72C00 start=0x109E72C00 end=0x109E72C64
+  LIVE_OWNER=sub_109E72C00 start=0x109E72C00 end=0x109E72C64
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013B4F40
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013B4F40
+  POST_XREF_DIRECT_TRANSFER_COUNT=5
+  CP76_CTX ea=0x109E72C14 text=BL              sub_107C07528
+  CP76_CTX ea=0x109E72C18 text=CBZ             W0, loc_109E72C5C
+  CP76_CTX ea=0x109E72C1C text=BL              sub_107C0738C
+  CP76_CTX ea=0x109E72C20 text=ADRL            X1, aF_1018; "F"
+  CP76_CTX ea=0x109E72C28 text=ADRL            X5, sub_1013B4F40
+  CP76_CTX ea=0x109E72C30 text=ADD             X0, X19, #(unk_10D21BE90 - 0x10D21B988)
+  CP76_CTX ea=0x109E72C34 text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B988)
+  CP76_CTX ea=0x109E72C38 text=MOV             W2, #0x80
+  CP76_CTX ea=0x109E72C3C text=MOV             W3, #0x8081
+  CP76_CTX ea=0x109E72C40 text=BL              sub_107C07530
+  CP76_CTX ea=0x109E72C44 text=BL              sub_107C07514
+  CP76_CTX ea=0x109E72C48 text=ADD             X1, X19, #(unk_10D21BE90 - 0x10D21B988); obj
+  CP76_CTX ea=0x109E72C4C text=BL              ___cxa_atexit
+XREF target_class=Int64Property target_ea=0x1013B5068 from=0x1013474D4 type=Code_Near_Call group=DIRECT_CALL
+  CP76_OWNER=sub_101346B2C start=0x101346B2C end=0x1013475CC
+  LIVE_OWNER=sub_101346B2C start=0x101346B2C end=0x1013475CC
+  LIVE_MNEMONIC=BL LIVE_OPERAND_TARGET=0x1013B5068
+  CP76_SOURCE_DISASM=BL              sub_1013B5068
+  CP76_CTX ea=0x1013474C0 text=STR             X19, [SP,#0x1B0+var_140]
+  CP76_CTX ea=0x1013474C4 text=ADRL            X1, unk_10D21AF58
+  CP76_CTX ea=0x1013474CC text=ADD             X0, SP, #0x1B0+var_140
+  CP76_CTX ea=0x1013474D0 text=MOV             W2, #0x40 ; '@'
+  CP76_CTX ea=0x1013474D4 text=BL              sub_1013B5068
+  CP76_CTX ea=0x1013474D8 text=STR             X0, [X19,#0x70]
+  CP76_CTX ea=0x1013474DC text=LDR             X8, [X19,#0x38]
+  CP76_CTX ea=0x1013474E0 text=MOV             X9, #0x40000800002000
+  CP76_CTX ea=0x1013474EC text=ORR             X8, X8, X9
+  CP76_CTX ea=0x1013474F0 text=STR             X8, [X19,#0x38]
+  CP76_CTX ea=0x1013474F4 text=LDR             X8, [X22]
+  CP76_CTX ea=0x1013474F8 text=LDR             X8, [X8,#0x2C0]
+  CP76_CTX ea=0x1013474FC text=MOV             X0, X22
+XREF target_class=Int64Property target_ea=0x1013B5068 from=0x1013ED200 type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_1013ED1F8 start=0x1013ED1F8 end=0x1013ED220
+  LIVE_OWNER=sub_1013ED1F8 start=0x1013ED1F8 end=0x1013ED220
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013B5068
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013B5068
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x1013ED1F8 text=ADRL            X1, aFint64property; "FInt64Property"
+  CP76_CTX ea=0x1013ED200 text=ADRL            X5, sub_1013B5068
+  CP76_CTX ea=0x1013ED208 text=ADD             X0, X19, #0x540
+  CP76_CTX ea=0x1013ED20C text=ADD             X4, X19, #0x440
+  CP76_CTX ea=0x1013ED210 text=MOV             W2, #0x400000
+  CP76_CTX ea=0x1013ED214 text=MOV             W3, #0x1408001
+  CP76_CTX ea=0x1013ED21C text=B               j_FProperty_RegisterTypeDescriptor
+XREF target_class=UInt16Property target_ea=0x1013B5190 from=0x1013ED1D8 type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_1013ED1D0 start=0x1013ED1D0 end=0x1013ED1F8
+  LIVE_OWNER=sub_1013ED1D0 start=0x1013ED1D0 end=0x1013ED1F8
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013B5190
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013B5190
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x1013ED1D0 text=ADRL            X1, aF_1352; "F"
+  CP76_CTX ea=0x1013ED1D8 text=ADRL            X5, sub_1013B5190
+  CP76_CTX ea=0x1013ED1E0 text=ADD             X0, X19, #0x578
+  CP76_CTX ea=0x1013ED1E4 text=ADD             X4, X19, #0x438
+  CP76_CTX ea=0x1013ED1E8 text=MOV             W2, #0x40000
+  CP76_CTX ea=0x1013ED1EC text=MOV             W3, #0x1048001
+  CP76_CTX ea=0x1013ED1F4 text=B               j_FProperty_RegisterTypeDescriptor
+XREF target_class=UInt32Property target_ea=0x1013B52B8 from=0x109E72D9C type=Data_Offset group=STATIC_INIT
+  CP76_OWNER=sub_109E72D74 start=0x109E72D74 end=0x109E72DD8
+  LIVE_OWNER=sub_109E72D74 start=0x109E72D74 end=0x109E72DD8
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013B52B8
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013B52B8
+  POST_XREF_DIRECT_TRANSFER_COUNT=5
+  CP76_CTX ea=0x109E72D88 text=BL              sub_107C07528
+  CP76_CTX ea=0x109E72D8C text=CBZ             W0, loc_109E72DD0
+  CP76_CTX ea=0x109E72D90 text=BL              sub_107C0738C
+  CP76_CTX ea=0x109E72D94 text=ADRL            X1, aF_1609; "F"
+  CP76_CTX ea=0x109E72D9C text=ADRL            X5, sub_1013B52B8
+  CP76_CTX ea=0x109E72DA4 text=ADD             X0, X19, #(unk_10D21BF50 - 0x10D21B9A0)
+  CP76_CTX ea=0x109E72DA8 text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B9A0)
+  CP76_CTX ea=0x109E72DAC text=MOV             W2, #0x800
+  CP76_CTX ea=0x109E72DB0 text=MOV             W3, #0x8801
+  CP76_CTX ea=0x109E72DB4 text=BL              sub_107C07530
+  CP76_CTX ea=0x109E72DB8 text=BL              sub_107C07514
+  CP76_CTX ea=0x109E72DBC text=ADD             X1, X19, #(unk_10D21BF50 - 0x10D21B9A0); obj
+  CP76_CTX ea=0x109E72DC0 text=BL              ___cxa_atexit
+XREF target_class=UInt32Property target_ea=0x1013B52B8 from=0x109E72E00 type=Data_Offset group=STATIC_INIT
+  CP76_OWNER=sub_109E72DD8 start=0x109E72DD8 end=0x109E72E3C
+  LIVE_OWNER=sub_109E72DD8 start=0x109E72DD8 end=0x109E72E3C
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013B52B8
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013B52B8
+  POST_XREF_DIRECT_TRANSFER_COUNT=5
+  CP76_CTX ea=0x109E72DEC text=BL              sub_107C07528
+  CP76_CTX ea=0x109E72DF0 text=CBZ             W0, loc_109E72E34
+  CP76_CTX ea=0x109E72DF4 text=BL              sub_107C0738C
+  CP76_CTX ea=0x109E72DF8 text=ADRL            X1, aF_1609; "F"
+  CP76_CTX ea=0x109E72E00 text=ADRL            X5, sub_1013B52B8
+  CP76_CTX ea=0x109E72E08 text=ADD             X0, X19, #(unk_10D21BF50 - 0x10D21B9A0)
+  CP76_CTX ea=0x109E72E0C text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B9A0)
+  CP76_CTX ea=0x109E72E10 text=MOV             W2, #0x800
+  CP76_CTX ea=0x109E72E14 text=MOV             W3, #0x8801
+  CP76_CTX ea=0x109E72E18 text=BL              sub_107C07530
+  CP76_CTX ea=0x109E72E1C text=BL              sub_107C07514
+  CP76_CTX ea=0x109E72E20 text=ADD             X1, X19, #(unk_10D21BF50 - 0x10D21B9A0); obj
+  CP76_CTX ea=0x109E72E24 text=BL              ___cxa_atexit
+XREF target_class=UInt64Property target_ea=0x1013B53E0 from=0x109E72E64 type=Data_Offset group=STATIC_INIT
+  CP76_OWNER=sub_109E72E3C start=0x109E72E3C end=0x109E72EA0
+  LIVE_OWNER=sub_109E72E3C start=0x109E72E3C end=0x109E72EA0
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013B53E0
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013B53E0
+  POST_XREF_DIRECT_TRANSFER_COUNT=5
+  CP76_CTX ea=0x109E72E50 text=BL              sub_107C07528
+  CP76_CTX ea=0x109E72E54 text=CBZ             W0, loc_109E72E98
+  CP76_CTX ea=0x109E72E58 text=BL              sub_107C0738C
+  CP76_CTX ea=0x109E72E5C text=ADRL            X1, aF_1610; "F"
+  CP76_CTX ea=0x109E72E64 text=ADRL            X5, sub_1013B53E0
+  CP76_CTX ea=0x109E72E6C text=ADD             X0, X19, #(unk_10D21BF90 - 0x10D21B9A8)
+  CP76_CTX ea=0x109E72E70 text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B9A8)
+  CP76_CTX ea=0x109E72E74 text=MOV             W2, #0x200
+  CP76_CTX ea=0x109E72E78 text=MOV             W3, #0x8201
+  CP76_CTX ea=0x109E72E7C text=BL              sub_107C07530
+  CP76_CTX ea=0x109E72E80 text=BL              sub_107C07514
+  CP76_CTX ea=0x109E72E84 text=ADD             X1, X19, #(unk_10D21BF90 - 0x10D21B9A8); obj
+  CP76_CTX ea=0x109E72E88 text=BL              ___cxa_atexit
+XREF target_class=UInt64Property target_ea=0x1013B53E0 from=0x109E72EC8 type=Data_Offset group=STATIC_INIT
+  CP76_OWNER=sub_109E72EA0 start=0x109E72EA0 end=0x109E72F04
+  LIVE_OWNER=sub_109E72EA0 start=0x109E72EA0 end=0x109E72F04
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013B53E0
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013B53E0
+  POST_XREF_DIRECT_TRANSFER_COUNT=5
+  CP76_CTX ea=0x109E72EB4 text=BL              sub_107C07528
+  CP76_CTX ea=0x109E72EB8 text=CBZ             W0, loc_109E72EFC
+  CP76_CTX ea=0x109E72EBC text=BL              sub_107C0738C
+  CP76_CTX ea=0x109E72EC0 text=ADRL            X1, aF_1610; "F"
+  CP76_CTX ea=0x109E72EC8 text=ADRL            X5, sub_1013B53E0
+  CP76_CTX ea=0x109E72ED0 text=ADD             X0, X19, #(unk_10D21BF90 - 0x10D21B9A8)
+  CP76_CTX ea=0x109E72ED4 text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B9A8)
+  CP76_CTX ea=0x109E72ED8 text=MOV             W2, #0x200
+  CP76_CTX ea=0x109E72EDC text=MOV             W3, #0x8201
+  CP76_CTX ea=0x109E72EE0 text=BL              sub_107C07530
+  CP76_CTX ea=0x109E72EE4 text=BL              sub_107C07514
+  CP76_CTX ea=0x109E72EE8 text=ADD             X1, X19, #(unk_10D21BF90 - 0x10D21B9A8); obj
+  CP76_CTX ea=0x109E72EEC text=BL              ___cxa_atexit
+XREF target_class=FloatProperty target_ea=0x1013B5508 from=0x109E72F2C type=Data_Offset group=STATIC_INIT
+  CP76_OWNER=sub_109E72F04 start=0x109E72F04 end=0x109E72F68
+  LIVE_OWNER=sub_109E72F04 start=0x109E72F04 end=0x109E72F68
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013B5508
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013B5508
+  POST_XREF_DIRECT_TRANSFER_COUNT=5
+  CP76_CTX ea=0x109E72F18 text=BL              sub_107C07528
+  CP76_CTX ea=0x109E72F1C text=CBZ             W0, loc_109E72F60
+  CP76_CTX ea=0x109E72F20 text=BL              sub_107C0738C
+  CP76_CTX ea=0x109E72F24 text=ADRL            X1, aF_1611; "F"
+  CP76_CTX ea=0x109E72F2C text=ADRL            X5, sub_1013B5508
+  CP76_CTX ea=0x109E72F34 text=ADD             X0, X19, #(unk_10D21BFD0 - 0x10D21B9B0)
+  CP76_CTX ea=0x109E72F38 text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B9B0)
+  CP76_CTX ea=0x109E72F3C text=MOV             W2, #0x100
+  CP76_CTX ea=0x109E72F40 text=MOV             W3, #0x8101
+  CP76_CTX ea=0x109E72F44 text=BL              sub_107C07530
+  CP76_CTX ea=0x109E72F48 text=BL              sub_107C07514
+  CP76_CTX ea=0x109E72F4C text=ADD             X1, X19, #(unk_10D21BFD0 - 0x10D21B9B0); obj
+  CP76_CTX ea=0x109E72F50 text=BL              ___cxa_atexit
+XREF target_class=FloatProperty target_ea=0x1013B5508 from=0x109E72F90 type=Data_Offset group=STATIC_INIT
+  CP76_OWNER=sub_109E72F68 start=0x109E72F68 end=0x109E72FCC
+  LIVE_OWNER=sub_109E72F68 start=0x109E72F68 end=0x109E72FCC
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013B5508
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013B5508
+  POST_XREF_DIRECT_TRANSFER_COUNT=5
+  CP76_CTX ea=0x109E72F7C text=BL              sub_107C07528
+  CP76_CTX ea=0x109E72F80 text=CBZ             W0, loc_109E72FC4
+  CP76_CTX ea=0x109E72F84 text=BL              sub_107C0738C
+  CP76_CTX ea=0x109E72F88 text=ADRL            X1, aF_1611; "F"
+  CP76_CTX ea=0x109E72F90 text=ADRL            X5, sub_1013B5508
+  CP76_CTX ea=0x109E72F98 text=ADD             X0, X19, #(unk_10D21BFD0 - 0x10D21B9B0)
+  CP76_CTX ea=0x109E72F9C text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B9B0)
+  CP76_CTX ea=0x109E72FA0 text=MOV             W2, #0x100
+  CP76_CTX ea=0x109E72FA4 text=MOV             W3, #0x8101
+  CP76_CTX ea=0x109E72FA8 text=BL              sub_107C07530
+  CP76_CTX ea=0x109E72FAC text=BL              sub_107C07514
+  CP76_CTX ea=0x109E72FB0 text=ADD             X1, X19, #(unk_10D21BFD0 - 0x10D21B9B0); obj
+  CP76_CTX ea=0x109E72FB4 text=BL              ___cxa_atexit
+XREF target_class=DoubleProperty target_ea=0x1013B5630 from=0x1013ED1AC type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_1013ED1A4 start=0x1013ED1A4 end=0x1013ED1D0
+  LIVE_OWNER=sub_1013ED1A4 start=0x1013ED1A4 end=0x1013ED1D0
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013B5630
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013B5630
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x1013ED1A4 text=ADRL            X1, aFdoublepropert; "FDoubleProperty"
+  CP76_CTX ea=0x1013ED1AC text=ADRL            X5, sub_1013B5630
+  CP76_CTX ea=0x1013ED1B4 text=MOV             X3, #0x101008001
+  CP76_CTX ea=0x1013ED1C0 text=ADD             X0, X19, #0x658
+  CP76_CTX ea=0x1013ED1C4 text=ADD             X4, X19, #0x418
+  CP76_CTX ea=0x1013ED1C8 text=MOV             X2, #0x100000000
+  CP76_CTX ea=0x1013ED1CC text=B               j_FProperty_RegisterTypeDescriptor
+XREF target_class=ObjectProperty target_ea=0x1013B6914 from=0x1013ED27C type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_1013ED270 start=0x1013ED270 end=0x1013ED298
+  LIVE_OWNER=sub_1013ED270 start=0x1013ED270 end=0x1013ED298
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013B6914
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013B6914
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x1013ED270 text=MOV             X4, X0
+  CP76_CTX ea=0x1013ED274 text=ADRL            X1, aFobjectpropert_1; "FObjectProperty"
+  CP76_CTX ea=0x1013ED27C text=ADRL            X5, sub_1013B6914
+  CP76_CTX ea=0x1013ED284 text=ADD             X0, X19, #0x6C8
+  CP76_CTX ea=0x1013ED288 text=MOV             W2, #0x10000
+  CP76_CTX ea=0x1013ED28C text=MOV             W3, #0x4018001
+  CP76_CTX ea=0x1013ED294 text=B               j_FProperty_RegisterTypeDescriptor
+XREF target_class=OptionalProperty target_ea=0x1013B838C from=0x1013ED2A4 type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_1013ED298 start=0x1013ED298 end=0x1013ED2C0
+  LIVE_OWNER=sub_1013ED298 start=0x1013ED298 end=0x1013ED2C0
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013B838C
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013B838C
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x1013ED298 text=MOV             X4, X0
+  CP76_CTX ea=0x1013ED29C text=ADRL            X1, aFoptionalprope; "FOptionalProperty"
+  CP76_CTX ea=0x1013ED2A4 text=ADRL            X5, sub_1013B838C
+  CP76_CTX ea=0x1013ED2AC text=ADD             X0, X19, #0x6F0
+  CP76_CTX ea=0x1013ED2B0 text=MOV             X2, #0x100000000000000
+  CP76_CTX ea=0x1013ED2B4 text=MOV             X3, #0x100000000008001
+  CP76_CTX ea=0x1013ED2BC text=B               j_FProperty_RegisterTypeDescriptor
+XREF target_class=SetProperty target_ea=0x1013C20A8 from=0x1013474A8 type=Code_Near_Call group=DIRECT_CALL
+  CP76_OWNER=sub_101346B2C start=0x101346B2C end=0x1013475CC
+  LIVE_OWNER=sub_101346B2C start=0x101346B2C end=0x1013475CC
+  LIVE_MNEMONIC=BL LIVE_OPERAND_TARGET=0x1013C20A8
+  CP76_SOURCE_DISASM=BL              sub_1013C20A8
+XREF target_class=SetProperty target_ea=0x1013C20A8 from=0x1013ED2CC type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_1013ED2C0 start=0x1013ED2C0 end=0x1013ED2E8
+  LIVE_OWNER=sub_1013ED2C0 start=0x1013ED2C0 end=0x1013ED2E8
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013C20A8
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013C20A8
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x1013ED2C0 text=MOV             X4, X0
+  CP76_CTX ea=0x1013ED2C4 text=ADRL            X1, aF_51; "F"
+  CP76_CTX ea=0x1013ED2CC text=ADRL            X5, sub_1013C20A8
+  CP76_CTX ea=0x1013ED2D4 text=ADD             X0, X19, #0x708
+  CP76_CTX ea=0x1013ED2D8 text=MOV             X2, #0x800000000000
+  CP76_CTX ea=0x1013ED2DC text=MOV             X3, #0x800000008001
+  CP76_CTX ea=0x1013ED2E4 text=B               j_FProperty_RegisterTypeDescriptor
+XREF target_class=SoftClassProperty target_ea=0x1013C6630 from=0x1013ED180 type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_1013ED178 start=0x1013ED178 end=0x1013ED1A4
+  LIVE_OWNER=sub_1013ED178 start=0x1013ED178 end=0x1013ED1A4
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013C6630
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013C6630
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x1013ED178 text=ADRL            X1, aF_1613; "F"
+  CP76_CTX ea=0x1013ED180 text=ADRL            X5, sub_1013C6630
+  CP76_CTX ea=0x1013ED188 text=MOV             X3, #0x224008001
+  CP76_CTX ea=0x1013ED194 text=ADD             X0, X19, #0x740
+  CP76_CTX ea=0x1013ED198 text=ADD             X4, X19, #0x780
+  CP76_CTX ea=0x1013ED19C text=MOV             X2, #0x200000000
+  CP76_CTX ea=0x1013ED1A0 text=B               j_FProperty_RegisterTypeDescriptor
+XREF target_class=SoftObjectProperty target_ea=0x1013C6FA0 from=0x1013ED31C type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_1013ED310 start=0x1013ED310 end=0x1013ED338
+  LIVE_OWNER=sub_1013ED310 start=0x1013ED310 end=0x1013ED338
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013C6FA0
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013C6FA0
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x1013ED310 text=MOV             X4, X0
+  CP76_CTX ea=0x1013ED314 text=ADRL            X1, aFsoftobjectpro; "FSoftObjectProperty"
+  CP76_CTX ea=0x1013ED31C text=ADRL            X5, sub_1013C6FA0
+  CP76_CTX ea=0x1013ED324 text=ADD             X0, X19, #0x778
+  CP76_CTX ea=0x1013ED328 text=MOV             W2, #0x20000000
+  CP76_CTX ea=0x1013ED32C text=MOV             W3, #0x24008001
+  CP76_CTX ea=0x1013ED334 text=B               j_FProperty_RegisterTypeDescriptor
+XREF target_class=StructProperty target_ea=0x1013C8ACC from=0x1013ED344 type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_1013ED338 start=0x1013ED338 end=0x1013ED360
+  LIVE_OWNER=sub_1013ED338 start=0x1013ED338 end=0x1013ED360
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013C8ACC
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013C8ACC
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x1013ED338 text=MOV             X4, X0
+  CP76_CTX ea=0x1013ED33C text=ADRL            X1, aF_52; "F"
+  CP76_CTX ea=0x1013ED344 text=ADRL            X5, sub_1013C8ACC
+  CP76_CTX ea=0x1013ED34C text=ADD             X0, X19, #0x760
+  CP76_CTX ea=0x1013ED350 text=MOV             W2, #0x100000
+  CP76_CTX ea=0x1013ED354 text=MOV             W3, #0x108001
+  CP76_CTX ea=0x1013ED35C text=B               j_FProperty_RegisterTypeDescriptor
+XREF target_class=WeakObjectProperty target_ea=0x1013CC130 from=0x1013ED2F4 type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_1013ED2E8 start=0x1013ED2E8 end=0x1013ED310
+  LIVE_OWNER=sub_1013ED2E8 start=0x1013ED2E8 end=0x1013ED310
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1013CC130
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1013CC130
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x1013ED2E8 text=MOV             X4, X0
+  CP76_CTX ea=0x1013ED2EC text=ADRL            X1, aFweakobjectpro; "FWeakObjectProperty"
+  CP76_CTX ea=0x1013ED2F4 text=ADRL            X5, sub_1013CC130
+  CP76_CTX ea=0x1013ED2FC text=ADD             X0, X19, #0x788
+  CP76_CTX ea=0x1013ED300 text=MOV             W2, #0x8000000
+  CP76_CTX ea=0x1013ED304 text=MOV             W3, #0xC008001
+  CP76_CTX ea=0x1013ED30C text=B               j_FProperty_RegisterTypeDescriptor
+XREF target_class=StrProperty target_ea=0x10140293C from=0x10143A7A0 type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_10143A794 start=0x10143A794 end=0x10143A7B8
+  LIVE_OWNER=sub_10143A794 start=0x10143A794 end=0x10143A7B8
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x10140293C
+  CP76_SOURCE_DISASM=ADRL            X5, sub_10140293C
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x10143A794 text=MOV             X4, X0
+  CP76_CTX ea=0x10143A798 text=ADRL            X1, aF_56; "F"
+  CP76_CTX ea=0x10143A7A0 text=ADRL            X5, sub_10140293C
+  CP76_CTX ea=0x10143A7A8 text=ADD             X0, X19, #0x230
+  CP76_CTX ea=0x10143A7AC text=MOV             W2, #0x4000
+  CP76_CTX ea=0x10143A7B0 text=MOV             W3, #0xC001
+  CP76_CTX ea=0x10143A7B4 text=B               j_FProperty_RegisterTypeDescriptor
+XREF target_class=TextProperty target_ea=0x1014045FC from=0x10143A778 type=Data_Offset group=REGISTRATION_TAIL
+  CP76_OWNER=sub_10143A76C start=0x10143A76C end=0x10143A794
+  LIVE_OWNER=sub_10143A76C start=0x10143A76C end=0x10143A794
+  LIVE_MNEMONIC=ADRL LIVE_OPERAND_TARGET=0x1014045FC
+  CP76_SOURCE_DISASM=ADRL            X5, sub_1014045FC
+  POST_XREF_DIRECT_TRANSFER_COUNT=1
+  CP76_CTX ea=0x10143A76C text=MOV             X4, X0
+  CP76_CTX ea=0x10143A770 text=ADRL            X1, aFtextproperty; "FTextProperty"
+  CP76_CTX ea=0x10143A778 text=ADRL            X5, sub_1014045FC
+  CP76_CTX ea=0x10143A780 text=ADD             X0, X19, #0x268
+  CP76_CTX ea=0x10143A784 text=MOV             W2, #0x40000000
+  CP76_CTX ea=0x10143A788 text=MOV             W3, #0x40008001
+  CP76_CTX ea=0x10143A790 text=B               j_FProperty_RegisterTypeDescriptor
+
+C. COMPLETE XREF-OWNER FUNCTION BODIES
+
+OWNER_FUNCTION name=FFieldPathProperty_RegisterTypeDescriptor start=0x10132AE30 end=0x10132AE58 size=0x28
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x10132AE30 size=0x4 mnemonic=MOV text=MOV             X4, X0
+  INS ea=0x10132AE34 size=0x8 mnemonic=ADRL text=ADRL            X1, aFfieldpathprop; "FFieldPathProperty"
+  INS ea=0x10132AE3C size=0x8 mnemonic=ADRL text=ADRL            X5, FFieldPathProperty_CreateRegistrationDescriptor
+  INS ea=0x10132AE44 size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x220
+  INS ea=0x10132AE48 size=0x4 mnemonic=MOV text=MOV             X2, #0x10000000000000
+  INS ea=0x10132AE4C size=0x8 mnemonic=MOV text=MOV             X3, #0x10000000008001
+  INS ea=0x10132AE54 size=0x4 mnemonic=B target=0x1012D9708 text=B               FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x10132AE3C text=ADRL            X5, FFieldPathProperty_CreateRegistrationDescriptor
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_10132AED8 start=0x10132AED8 end=0x10132AF00 size=0x28
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x10132AED8 size=0x4 mnemonic=MOV text=MOV             X4, X0
+  INS ea=0x10132AEDC size=0x8 mnemonic=ADRL text=ADRL            X1, aF_44; "F"
+  INS ea=0x10132AEE4 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1012D6654
+  INS ea=0x10132AEEC size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x1C0
+  INS ea=0x10132AEF0 size=0x4 mnemonic=MOV text=MOV             X2, #0x1000000000000
+  INS ea=0x10132AEF4 size=0x8 mnemonic=MOV text=MOV             X3, #0x1000000008001
+  INS ea=0x10132AEFC size=0x4 mnemonic=B target=0x1012D9708 text=B               FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x10132AEE4 text=ADRL            X5, sub_1012D6654
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_101346B2C start=0x101346B2C end=0x1013475CC size=0xAA0
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=666
+  INSTRUCTIONS_DECODED=666
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x101346B2C size=0x4 mnemonic=SUB text=SUB             SP, SP, #0x1C0
+  INS ea=0x101346B30 size=0x4 mnemonic=STP text=STP             D9, D8, [SP,#0x1B0+var_60]
+  INS ea=0x101346B34 size=0x4 mnemonic=STP text=STP             X28, X27, [SP,#0x1B0+var_50]
+  INS ea=0x101346B38 size=0x4 mnemonic=STP text=STP             X26, X25, [SP,#0x1B0+var_40]
+  INS ea=0x101346B3C size=0x4 mnemonic=STP text=STP             X24, X23, [SP,#0x1B0+var_30]
+  INS ea=0x101346B40 size=0x4 mnemonic=STP text=STP             X22, X21, [SP,#0x1B0+var_20]
+  INS ea=0x101346B44 size=0x4 mnemonic=STP text=STP             X20, X19, [SP,#0x1B0+var_10]
+  INS ea=0x101346B48 size=0x4 mnemonic=STP text=STP             X29, X30, [SP,#0x1B0+var_s0]
+  INS ea=0x101346B4C size=0x4 mnemonic=ADD text=ADD             X29, SP, #0x1B0
+  INS ea=0x101346B50 size=0x4 mnemonic=MOV text=MOV             X19, X4
+  INS ea=0x101346B54 size=0x4 mnemonic=MOV text=MOV             X20, X3
+  INS ea=0x101346B58 size=0x4 mnemonic=MOV text=MOV             X24, X2
+  INS ea=0x101346B5C size=0x4 mnemonic=MOV text=MOV             X22, X1
+  INS ea=0x101346B60 size=0x4 mnemonic=MOV text=MOV             X25, X0
+  INS ea=0x101346B64 size=0x4 mnemonic=ADRP text=ADRP            X8, #___stack_chk_guard_ptr@PAGE
+  INS ea=0x101346B68 size=0x4 mnemonic=LDR text=LDR             X8, [X8,#___stack_chk_guard_ptr@PAGEOFF]; /usr/lib/libSystem.B.dylib
+  INS ea=0x101346B6C size=0x4 mnemonic=LDR text=LDR             X8, [X8]; /usr/lib/libSystem.B.dylib
+  INS ea=0x101346B70 size=0x4 mnemonic=STUR text=STUR            X8, [X29,#var_70]
+  INS ea=0x101346B74 size=0x4 mnemonic=MOV text=MOV             X0, X4
+  INS ea=0x101346B78 size=0x4 mnemonic=BL target=0x1013BABB0 text=BL              sub_1013BABB0
+  INS ea=0x101346B7C size=0x4 mnemonic=LDR text=LDR             W8, [X20,#8]
+  INS ea=0x101346B80 size=0x4 mnemonic=LDR text=LDR             W9, [X20,#0x34]
+  INS ea=0x101346B84 size=0x4 mnemonic=CMP text=CMP             W8, W9
+  INS ea=0x101346B88 size=0x4 mnemonic=STR text=STR             X20, [SP,#0x1B0+var_170]
+  INS ea=0x101346B8C size=0x4 mnemonic=B.EQ target=0x101346BEC text=B.EQ            loc_101346BEC
+  INS ea=0x101346B90 size=0x4 mnemonic=ADD text=ADD             X8, X20, #0x38 ; '8'
+  INS ea=0x101346B94 size=0x4 mnemonic=LDR text=LDR             X9, [X20,#0x40]
+  INS ea=0x101346B98 size=0x4 mnemonic=CMP text=CMP             X9, #0
+  INS ea=0x101346B9C size=0x4 mnemonic=CSEL text=CSEL            X8, X8, X9, EQ
+  INS ea=0x101346BA0 size=0x4 mnemonic=LDR text=LDR             W9, [X20,#0x48]
+  INS ea=0x101346BA4 size=0x4 mnemonic=SUB text=SUB             W9, W9, #1
+  INS ea=0x101346BA8 size=0x4 mnemonic=AND text=AND             W9, W9, W0
+  INS ea=0x101346BAC size=0x4 mnemonic=LDR text=LDR             W9, [X8,W9,UXTW#2]
+  INS ea=0x101346BB0 size=0x4 mnemonic=CMN text=CMN             W9, #1
+  INS ea=0x101346BB4 size=0x4 mnemonic=B.EQ target=0x101346BEC text=B.EQ            loc_101346BEC
+  INS ea=0x101346BB8 size=0x4 mnemonic=LDR text=LDR             X8, [X20]
+  INS ea=0x101346BBC size=0x4 mnemonic=MOV text=MOV             W20, #0x68 ; 'h'
+  INS ea=0x101346BC0 size=0x4 mnemonic=SXTW text=SXTW            X21, W9
+  INS ea=0x101346BC4 size=0x4 mnemonic=SMADDL text=SMADDL          X0, W9, W20, X8
+  INS ea=0x101346BC8 size=0x4 mnemonic=MOV text=MOV             X1, X19
+  INS ea=0x101346BCC size=0x4 mnemonic=BL target=0x1013BAA84 text=BL              sub_1013BAA84
+  INS ea=0x101346BD0 size=0x4 mnemonic=LDR text=LDR             X8, [SP,#0x1B0+var_170]
+  INS ea=0x101346BD4 size=0x4 mnemonic=LDR text=LDR             X8, [X8]
+  INS ea=0x101346BD8 size=0x4 mnemonic=TBNZ target=0x101347098 text=TBNZ            W0, #0, loc_101347098
+  INS ea=0x101346BDC size=0x4 mnemonic=SMADDL text=SMADDL          X9, W21, W20, X8
+  INS ea=0x101346BE0 size=0x4 mnemonic=LDR text=LDR             W9, [X9,#0x60]
+  INS ea=0x101346BE4 size=0x4 mnemonic=CMN text=CMN             W9, #1
+  INS ea=0x101346BE8 size=0x4 mnemonic=B.NE target=0x101346BC0 text=B.NE            loc_101346BC0
+  INS ea=0x101346BEC size=0x4 mnemonic=MOV text=MOV             X21, #0
+  INS ea=0x101346BF0 size=0x4 mnemonic=ADD text=ADD             X8, X21, #0x10
+  INS ea=0x101346BF4 size=0x4 mnemonic=CMP text=CMP             X21, #0
+  INS ea=0x101346BF8 size=0x4 mnemonic=STR text=STR             X8, [SP,#0x1B0+var_190]
+  INS ea=0x101346BFC size=0x4 mnemonic=CSEL text=CSEL            X8, XZR, X8, EQ
+  INS ea=0x101346C00 size=0x4 mnemonic=STR text=STR             X8, [SP,#0x1B0+var_168]
+  INS ea=0x101346C04 size=0x4 mnemonic=STR text=STR             X21, [SP,#0x1B0+var_178]
+  INS ea=0x101346C08 size=0x4 mnemonic=CBZ target=0x101347084 text=CBZ             X22, loc_101347084
+  INS ea=0x101346C0C size=0x4 mnemonic=LDR text=LDR             X8, [X22,#0x18]
+  INS ea=0x101346C10 size=0x4 mnemonic=STR text=STR             X8, [SP,#0x1B0+var_140]
+  INS ea=0x101346C14 size=0x4 mnemonic=ADD text=ADD             X8, SP, #0x1B0+__p
+  INS ea=0x101346C18 size=0x4 mnemonic=ADD text=ADD             X0, SP, #0x1B0+var_140
+  INS ea=0x101346C1C size=0x4 mnemonic=BL target=0x10118718C text=BL              sub_10118718C
+  INS ea=0x101346C20 size=0x8 mnemonic=ADRL text=ADRL            X1, aSuper_0; "_Super"
+  INS ea=0x101346C28 size=0x4 mnemonic=ADD text=ADD             X8, SP, #0x1B0+var_140
+  INS ea=0x101346C2C size=0x4 mnemonic=ADD text=ADD             X0, SP, #0x1B0+__p
+  INS ea=0x101346C30 size=0x4 mnemonic=BL target=0x100F86CEC text=BL              sub_100F86CEC
+  INS ea=0x101346C34 size=0x4 mnemonic=LDR text=LDR             X2, [SP,#0x1B0+var_140]
+  INS ea=0x101346C38 size=0x4 mnemonic=LDR text=LDR             W8, [SP,#0x1B0+var_138]
+  INS ea=0x101346C3C size=0x4 mnemonic=SUBS text=SUBS            W8, W8, #1
+  INS ea=0x101346C40 size=0x4 mnemonic=CSEL text=CSEL            W1, WZR, W8, CC
+  INS ea=0x101346C44 size=0x4 mnemonic=ADD text=ADD             X0, SP, #0x1B0+var_148
+  INS ea=0x101346C48 size=0x4 mnemonic=MOV text=MOV             W3, #1
+  INS ea=0x101346C4C size=0x4 mnemonic=BL target=0x101185DA8 text=BL              sub_101185DA8
+  INS ea=0x101346C50 size=0x4 mnemonic=LDP text=LDP             X21, X0, [SP,#0x1B0+var_148]; __p
+  INS ea=0x101346C54 size=0x4 mnemonic=CBZ target=0x101346C5C text=CBZ             X0, loc_101346C5C
+  INS ea=0x101346C58 size=0x4 mnemonic=BL target=0x100FEB898 text=BL              __ZdlPv_0; operator delete(void *)
+  INS ea=0x101346C5C size=0x4 mnemonic=LDR text=LDR             X0, [SP,#0x1B0+__p]; __p
+  INS ea=0x101346C60 size=0x4 mnemonic=CBZ target=0x101346C68 text=CBZ             X0, loc_101346C68
+  INS ea=0x101346C64 size=0x4 mnemonic=BL target=0x100FEB898 text=BL              __ZdlPv_0; operator delete(void *)
+  INS ea=0x101346C68 size=0x4 mnemonic=MOV text=MOV             X0, #0
+  INS ea=0x101346C6C size=0x4 mnemonic=MOV text=MOV             X1, X25
+  INS ea=0x101346C70 size=0x4 mnemonic=MOV text=MOV             X2, X21
+  INS ea=0x101346C74 size=0x4 mnemonic=MOV text=MOV             W3, #0
+  INS ea=0x101346C78 size=0x4 mnemonic=BL target=0x101411D48 text=BL              sub_101411D48
+  INS ea=0x101346C7C size=0x4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x101346C80 size=0x4 mnemonic=CBNZ target=0x101346C94 text=CBNZ            X0, loc_101346C94
+  INS ea=0x101346C84 size=0x8 mnemonic=ADRL text=ADRL            X1, aNewobjectWithE; "NewObject with empty name can't be used"...
+  INS ea=0x101346C8C size=0x4 mnemonic=MOV text=MOV             X0, X24
+  INS ea=0x101346C90 size=0x4 mnemonic=BL target=0x101418698 text=BL              sub_101418698
+  INS ea=0x101346C94 size=0x4 mnemonic=ADD text=ADD             X20, SP, #0x1B0+var_140
+  INS ea=0x101346C98 size=0x4 mnemonic=ADD text=ADD             X0, SP, #0x1B0+var_140
+  INS ea=0x101346C9C size=0x4 mnemonic=STR text=STR             X25, [SP,#0x1B0+var_1A0]
+  INS ea=0x101346CA0 size=0x4 mnemonic=MOV text=MOV             X1, X25
+  INS ea=0x101346CA4 size=0x4 mnemonic=BL target=0x101415854 text=BL              HYP_UObject_InitializeConstructionParams
+  INS ea=0x101346CA8 size=0x4 mnemonic=STR text=STR             X24, [SP,#0x1B0+var_198]
+  INS ea=0x101346CAC size=0x4 mnemonic=STP text=STP             X24, X21, [SP,#0x1B0+var_138]
+  INS ea=0x101346CB0 size=0x4 mnemonic=STR text=STR             WZR, [SP,#0x1B0+var_128]
+  INS ea=0x101346CB4 size=0x4 mnemonic=STRB text=STRB            WZR, [SP,#0x1B0+var_120]
+  INS ea=0x101346CB8 size=0x4 mnemonic=STP text=STP             XZR, XZR, [SP,#0x1B0+var_110]
+  INS ea=0x101346CBC size=0x4 mnemonic=STR text=STR             XZR, [SP,#0x1B0+var_118]
+  INS ea=0x101346CC0 size=0x4 mnemonic=ADD text=ADD             X0, SP, #0x1B0+var_140
+  INS ea=0x101346CC4 size=0x4 mnemonic=BL target=0x10141589C text=BL              HYP_UObject_ConstructFromInitializationParams
+  INS ea=0x101346CC8 size=0x4 mnemonic=MOV text=MOV             X21, X0
+  INS ea=0x101346CCC size=0x4 mnemonic=LDR text=LDR             X8, [SP,#0x1B0+var_100]
+  INS ea=0x101346CD0 size=0x4 mnemonic=CBZ target=0x101346CF0 text=CBZ             X8, loc_101346CF0
+  INS ea=0x101346CD4 size=0x4 mnemonic=LDR text=LDR             X8, [SP,#0x1B0+var_F0]
+  INS ea=0x101346CD8 size=0x4 mnemonic=ADD text=ADD             X9, X20, #0x60 ; '`'
+  INS ea=0x101346CDC size=0x4 mnemonic=CMP text=CMP             X8, #0
+  INS ea=0x101346CE0 size=0x4 mnemonic=CSEL text=CSEL            X0, X9, X8, EQ
+  INS ea=0x101346CE4 size=0x4 mnemonic=LDR text=LDR             X8, [X0]
+  INS ea=0x101346CE8 size=0x4 mnemonic=LDR text=LDR             X8, [X8,#0x10]
+  INS ea=0x101346CEC size=0x4 mnemonic=BLR text=BLR             X8
+  INS ea=0x101346CF0 size=0x4 mnemonic=STP text=STP             XZR, XZR, [SP,#0x1B0+__p]
+  INS ea=0x101346CF4 size=0x4 mnemonic=MOV text=MOV             W20, #0x8001
+  INS ea=0x101346CF8 size=0x4 mnemonic=STR text=STR             X22, [SP,#0x1B0+var_1A8]
+  INS ea=0x101346CFC size=0x4 mnemonic=MOV text=MOV             X25, X22
+  INS ea=0x101346D00 size=0x4 mnemonic=B target=0x101346D1C text=B               loc_101346D1C
+  INS ea=0x101346D04 size=0x4 mnemonic=LDR text=LDR             X8, [X25]
+  INS ea=0x101346D08 size=0x4 mnemonic=LDR text=LDR             X8, [X8,#0x2D0]
+  INS ea=0x101346D0C size=0x4 mnemonic=MOV text=MOV             X0, X25
+  INS ea=0x101346D10 size=0x4 mnemonic=BLR text=BLR             X8
+  INS ea=0x101346D14 size=0x4 mnemonic=MOV text=MOV             X25, X0
+  INS ea=0x101346D18 size=0x4 mnemonic=CBZ target=0x101346F88 text=CBZ             X0, loc_101346F88
+  INS ea=0x101346D1C size=0x4 mnemonic=LDR text=LDR             X26, [X25,#0x50]
+  INS ea=0x101346D20 size=0x4 mnemonic=CBZ target=0x101346D04 text=CBZ             X26, loc_101346D04
+  INS ea=0x101346D24 size=0x4 mnemonic=LDR text=LDR             X8, [X26,#8]
+  INS ea=0x101346D28 size=0x4 mnemonic=LDR text=LDR             W8, [X8,#0x10]
+  INS ea=0x101346D2C size=0x4 mnemonic=MVN text=MVN             W8, W8
+  INS ea=0x101346D30 size=0x4 mnemonic=TST text=TST             X8, X20
+  INS ea=0x101346D34 size=0x4 mnemonic=B.EQ target=0x101346D44 text=B.EQ            loc_101346D44
+  INS ea=0x101346D38 size=0x4 mnemonic=LDR text=LDR             X26, [X26,#0x18]
+  INS ea=0x101346D3C size=0x4 mnemonic=CBNZ target=0x101346D24 text=CBNZ            X26, loc_101346D24
+  INS ea=0x101346D40 size=0x4 mnemonic=B target=0x101346D04 text=B               loc_101346D04
+  INS ea=0x101346D44 size=0x4 mnemonic=LDR text=LDR             X8, [SP,#0x1B0+var_168]
+  INS ea=0x101346D48 size=0x4 mnemonic=ADD text=ADD             X8, X8, #0x38 ; '8'
+  INS ea=0x101346D4C size=0x4 mnemonic=ORR text=ORR             X9, X21, #1
+  INS ea=0x101346D50 size=0x4 mnemonic=STP text=STP             X8, X9, [SP,#0x1B0+var_188]
+  INS ea=0x101346D54 size=0x4 mnemonic=AND text=AND             X27, X21, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x101346D58 size=0x4 mnemonic=ADRP text=ADRP            X8, #qword_10A55D4D0@PAGE
+  INS ea=0x101346D5C size=0x4 mnemonic=LDR text=LDR             D8, [X8,#qword_10A55D4D0@PAGEOFF]
+  INS ea=0x101346D60 size=0x4 mnemonic=MOV text=MOV             W23, #0x8001
+  INS ea=0x101346D64 size=0x4 mnemonic=MOV text=MOV             W24, #0x18
+  INS ea=0x101346D68 size=0x4 mnemonic=B target=0x101346D70 text=B               loc_101346D70
+  INS ea=0x101346D6C size=0x4 mnemonic=CBZ target=0x101346F88 text=CBZ             X26, loc_101346F88
+  INS ea=0x101346D70 size=0x4 mnemonic=LDR text=LDR             X8, [SP,#0x1B0+var_178]
+  INS ea=0x101346D74 size=0x4 mnemonic=CBZ target=0x101346E10 text=CBZ             X8, loc_101346E10
+  INS ea=0x101346D78 size=0x4 mnemonic=LDR text=LDR             X20, [X26,#0x20]
+  INS ea=0x101346D7C size=0x4 mnemonic=MOV text=MOV             W0, W20
+  INS ea=0x101346D80 size=0x4 mnemonic=BL target=0x1011822BC text=BL              sub_1011822BC
+  INS ea=0x101346D84 size=0x4 mnemonic=LDR text=LDR             X9, [SP,#0x1B0+var_168]
+  INS ea=0x101346D88 size=0x4 mnemonic=LDR text=LDR             W8, [X9,#8]
+  INS ea=0x101346D8C size=0x4 mnemonic=LDR text=LDR             W9, [X9,#0x34]
+  INS ea=0x101346D90 size=0x4 mnemonic=CMP text=CMP             W8, W9
+  INS ea=0x101346D94 size=0x4 mnemonic=B.EQ target=0x101346E10 text=B.EQ            loc_101346E10
+  INS ea=0x101346D98 size=0x4 mnemonic=LSR text=LSR             X8, X20, #0x20 ; ' '
+  INS ea=0x101346D9C size=0x4 mnemonic=ADD text=ADD             W8, W0, W8
+  INS ea=0x101346DA0 size=0x4 mnemonic=LDR text=LDR             X10, [SP,#0x1B0+var_168]
+  INS ea=0x101346DA4 size=0x4 mnemonic=LDR text=LDR             X9, [X10,#0x40]
+  INS ea=0x101346DA8 size=0x4 mnemonic=CMP text=CMP             X9, #0
+  INS ea=0x101346DAC size=0x4 mnemonic=LDR text=LDR             X11, [SP,#0x1B0+var_188]
+  INS ea=0x101346DB0 size=0x4 mnemonic=CSEL text=CSEL            X9, X11, X9, EQ
+  INS ea=0x101346DB4 size=0x4 mnemonic=LDR text=LDR             W10, [X10,#0x48]
+  INS ea=0x101346DB8 size=0x4 mnemonic=SUB text=SUB             W10, W10, #1
+  INS ea=0x101346DBC size=0x4 mnemonic=AND text=AND             W8, W10, W8
+  INS ea=0x101346DC0 size=0x4 mnemonic=LDR text=LDR             W9, [X9,W8,UXTW#2]
+  INS ea=0x101346DC4 size=0x4 mnemonic=CMN text=CMN             W9, #1
+  INS ea=0x101346DC8 size=0x4 mnemonic=B.EQ target=0x101346E10 text=B.EQ            loc_101346E10
+  INS ea=0x101346DCC size=0x4 mnemonic=LDR text=LDR             X8, [SP,#0x1B0+var_190]
+  INS ea=0x101346DD0 size=0x4 mnemonic=LDR text=LDR             X8, [X8]
+  INS ea=0x101346DD4 size=0x4 mnemonic=SMADDL text=SMADDL          X9, W9, W24, X8
+  INS ea=0x101346DD8 size=0x4 mnemonic=LDR text=LDR             X10, [X9]
+  INS ea=0x101346DDC size=0x4 mnemonic=CMP text=CMP             X10, X20
+  INS ea=0x101346DE0 size=0x4 mnemonic=B.EQ target=0x101346DF4 text=B.EQ            loc_101346DF4
+  INS ea=0x101346DE4 size=0x4 mnemonic=LDR text=LDR             W9, [X9,#0x10]
+  INS ea=0x101346DE8 size=0x4 mnemonic=CMN text=CMN             W9, #1
+  INS ea=0x101346DEC size=0x4 mnemonic=B.NE target=0x101346DD4 text=B.NE            loc_101346DD4
+  INS ea=0x101346DF0 size=0x4 mnemonic=B target=0x101346E10 text=B               loc_101346E10
+  INS ea=0x101346DF4 size=0x4 mnemonic=CBZ target=0x101346E10 text=CBZ             X9, loc_101346E10
+  INS ea=0x101346DF8 size=0x4 mnemonic=LDR text=LDR             X0, [X9,#8]
+  INS ea=0x101346DFC size=0x4 mnemonic=LDR text=LDR             X8, [X0]
+  INS ea=0x101346E00 size=0x4 mnemonic=LDR text=LDR             X8, [X8,#0x198]
+  INS ea=0x101346E04 size=0x4 mnemonic=MOV text=MOV             X1, X26
+  INS ea=0x101346E08 size=0x4 mnemonic=BLR text=BLR             X8
+  INS ea=0x101346E0C size=0x4 mnemonic=TBNZ target=0x101346F3C text=TBNZ            W0, #0, loc_101346F3C
+  INS ea=0x101346E10 size=0x4 mnemonic=STR text=STR             XZR, [SP,#0x1B0+var_C8]
+  INS ea=0x101346E14 size=0x4 mnemonic=STR text=STR             D8, [SP,#0x1B0+var_C0]
+  INS ea=0x101346E18 size=0x4 mnemonic=STR text=STR             XZR, [SP,#0x1B0+var_90]
+  INS ea=0x101346E1C size=0x4 mnemonic=STR text=STR             D8, [SP,#0x1B0+var_88]
+  INS ea=0x101346E20 size=0x4 mnemonic=MOV text=MOV             W8, #0xFFFFFFFF
+  INS ea=0x101346E24 size=0x4 mnemonic=STR text=STR             W8, [SP,#0x1B0+var_80]
+  INS ea=0x101346E28 size=0x4 mnemonic=LDR text=LDR             X8, [X26]
+  INS ea=0x101346E2C size=0x4 mnemonic=LDR text=LDR             X8, [X8,#0x188]
+  INS ea=0x101346E30 size=0x4 mnemonic=ADD text=ADD             X1, SP, #0x1B0+var_140
+  INS ea=0x101346E34 size=0x4 mnemonic=MOV text=MOV             X0, X26
+  INS ea=0x101346E38 size=0x4 mnemonic=BLR text=BLR             X8
+  INS ea=0x101346E3C size=0x4 mnemonic=LDR text=LDR             W20, [X26,#0x20]
+  INS ea=0x101346E40 size=0x4 mnemonic=ADD text=ADD             X0, SP, #0x1B0+var_140
+  INS ea=0x101346E44 size=0x4 mnemonic=BL target=0x1013A5B4C text=BL              sub_1013A5B4C
+  INS ea=0x101346E48 size=0x4 mnemonic=MOV text=MOV             X28, X0
+  INS ea=0x101346E4C size=0x4 mnemonic=LDR text=LDR             X0, [SP,#0x1B0+var_90]; __p
+  INS ea=0x101346E50 size=0x4 mnemonic=CBZ target=0x101346E58 text=CBZ             X0, loc_101346E58
+  INS ea=0x101346E54 size=0x4 mnemonic=BL target=0x100FEB898 text=BL              __ZdlPv_0; operator delete(void *)
+  INS ea=0x101346E58 size=0x4 mnemonic=LDR text=LDR             X0, [SP,#0x1B0+var_C8]; __p
+  INS ea=0x101346E5C size=0x4 mnemonic=CBZ target=0x101346E64 text=CBZ             X0, loc_101346E64
+  INS ea=0x101346E60 size=0x4 mnemonic=BL target=0x100FEB898 text=BL              __ZdlPv_0; operator delete(void *)
+  INS ea=0x101346E64 size=0x4 mnemonic=LDP text=LDP             W22, W8, [X19,#8]
+  INS ea=0x101346E68 size=0x4 mnemonic=SXTW text=SXTW            X22, W22
+  INS ea=0x101346E6C size=0x4 mnemonic=ADD text=ADD             W9, W22, #1
+  INS ea=0x101346E70 size=0x4 mnemonic=STR text=STR             W9, [X19,#8]
+  INS ea=0x101346E74 size=0x4 mnemonic=CMP text=CMP             W9, W8
+  INS ea=0x101346E78 size=0x4 mnemonic=B.LS target=0x101346E88 text=B.LS            loc_101346E88
+  INS ea=0x101346E7C size=0x4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x101346E80 size=0x4 mnemonic=MOV text=MOV             X1, X22
+  INS ea=0x101346E84 size=0x4 mnemonic=BL target=0x1012ACFAC text=BL              sub_1012ACFAC
+  INS ea=0x101346E88 size=0x4 mnemonic=LDR text=LDR             X8, [X19]
+  INS ea=0x101346E8C size=0x4 mnemonic=MOV text=MOV             W9, #0xC
+  INS ea=0x101346E90 size=0x4 mnemonic=SMADDL text=SMADDL          X8, W22, W9, X8
+  INS ea=0x101346E94 size=0x4 mnemonic=STR text=STR             X20, [X8]
+  INS ea=0x101346E98 size=0x4 mnemonic=STR text=STR             W28, [X8,#8]
+  INS ea=0x101346E9C size=0x4 mnemonic=LDR text=LDR             X8, [SP,#0x1B0+var_180]
+  INS ea=0x101346EA0 size=0x4 mnemonic=STR text=STR             X8, [SP,#0x1B0+var_140]
+  INS ea=0x101346EA4 size=0x4 mnemonic=CBZ target=0x101346EC0 text=CBZ             X27, loc_101346EC0
+  INS ea=0x101346EA8 size=0x8 mnemonic=ADRL text=ADRL            X8, byte_10D5244C8
+  INS ea=0x101346EB0 size=0x4 mnemonic=LDRB text=LDRB            W8, [X8]
+  INS ea=0x101346EB4 size=0x4 mnemonic=TBZ target=0x101346EC0 text=TBZ             W8, #0, loc_101346EC0
+  INS ea=0x101346EB8 size=0x4 mnemonic=MOV text=MOV             X0, X27
+  INS ea=0x101346EBC size=0x4 mnemonic=BL target=0x1012DCEBC text=BL              sub_1012DCEBC
+  INS ea=0x101346EC0 size=0x4 mnemonic=ADD text=ADD             X1, SP, #0x1B0+var_140
+  INS ea=0x101346EC4 size=0x4 mnemonic=MOV text=MOV             X0, X26
+  INS ea=0x101346EC8 size=0x4 mnemonic=MOV text=MOV             X2, #0
+  INS ea=0x101346ECC size=0x4 mnemonic=MOV text=MOV             W3, #0xFFFFFFFF
+  INS ea=0x101346ED0 size=0x8 mnemonic=MOV text=MOV             W4, #0xFFB80007
+  INS ea=0x101346ED8 size=0x4 mnemonic=BL target=0x1012D6BDC text=BL              sub_1012D6BDC
+  INS ea=0x101346EDC size=0x4 mnemonic=MOV text=MOV             X28, X0
+  INS ea=0x101346EE0 size=0x4 mnemonic=LDRSW text=LDRSW           X8, [X19,#8]
+  INS ea=0x101346EE4 size=0x4 mnemonic=LDR text=LDR             X9, [X19]
+  INS ea=0x101346EE8 size=0x4 mnemonic=MOV text=MOV             W10, #0xC
+  INS ea=0x101346EEC size=0x4 mnemonic=SMADDL text=SMADDL          X8, W8, W10, X9
+  INS ea=0x101346EF0 size=0x4 mnemonic=LDUR text=LDUR            W1, [X8,#-4]
+  INS ea=0x101346EF4 size=0x4 mnemonic=MOV text=MOV             X2, X21
+  INS ea=0x101346EF8 size=0x4 mnemonic=LDR text=LDR             X3, [SP,#0x1B0+var_170]
+  INS ea=0x101346EFC size=0x4 mnemonic=MOV text=MOV             X4, X19
+  INS ea=0x101346F00 size=0x4 mnemonic=BL target=0x101347654 text=BL              sub_101347654
+  INS ea=0x101346F04 size=0x4 mnemonic=LDR text=LDR             W8, [X19,#8]
+  INS ea=0x101346F08 size=0x4 mnemonic=SUB text=SUB             W8, W8, #1
+  INS ea=0x101346F0C size=0x4 mnemonic=STR text=STR             W8, [X19,#8]
+  INS ea=0x101346F10 size=0x4 mnemonic=LDP text=LDP             W22, W8, [SP,#0x1B0+var_150]
+  INS ea=0x101346F14 size=0x4 mnemonic=SXTW text=SXTW            X22, W22
+  INS ea=0x101346F18 size=0x4 mnemonic=ADD text=ADD             W9, W22, #1
+  INS ea=0x101346F1C size=0x4 mnemonic=STR text=STR             W9, [SP,#0x1B0+var_150]
+  INS ea=0x101346F20 size=0x4 mnemonic=CMP text=CMP             W9, W8
+  INS ea=0x101346F24 size=0x4 mnemonic=B.LS target=0x101346F34 text=B.LS            loc_101346F34
+  INS ea=0x101346F28 size=0x4 mnemonic=ADD text=ADD             X0, SP, #0x1B0+__p
+  INS ea=0x101346F2C size=0x4 mnemonic=MOV text=MOV             X1, X22
+  INS ea=0x101346F30 size=0x4 mnemonic=BL target=0x101168720 text=BL              sub_101168720
+  INS ea=0x101346F34 size=0x4 mnemonic=LDR text=LDR             X8, [SP,#0x1B0+__p]
+  INS ea=0x101346F38 size=0x4 mnemonic=STR text=STR             X28, [X8,X22,LSL#3]
+  INS ea=0x101346F3C size=0x4 mnemonic=LDR text=LDR             X26, [X26,#0x18]
+  INS ea=0x101346F40 size=0x4 mnemonic=CBZ target=0x101346D6C text=CBZ             X25, loc_101346D6C
+  INS ea=0x101346F44 size=0x4 mnemonic=CBZ target=0x101346F64 text=CBZ             X26, loc_101346F64
+  INS ea=0x101346F48 size=0x4 mnemonic=LDR text=LDR             X8, [X26,#8]
+  INS ea=0x101346F4C size=0x4 mnemonic=LDR text=LDR             W8, [X8,#0x10]
+  INS ea=0x101346F50 size=0x4 mnemonic=MVN text=MVN             W8, W8
+  INS ea=0x101346F54 size=0x4 mnemonic=TST text=TST             X8, X23
+  INS ea=0x101346F58 size=0x4 mnemonic=B.EQ target=0x101346D6C text=B.EQ            loc_101346D6C
+  INS ea=0x101346F5C size=0x4 mnemonic=LDR text=LDR             X26, [X26,#0x18]
+  INS ea=0x101346F60 size=0x4 mnemonic=CBNZ target=0x101346F48 text=CBNZ            X26, loc_101346F48
+  INS ea=0x101346F64 size=0x4 mnemonic=LDR text=LDR             X8, [X25]
+  INS ea=0x101346F68 size=0x4 mnemonic=LDR text=LDR             X8, [X8,#0x2D0]
+  INS ea=0x101346F6C size=0x4 mnemonic=MOV text=MOV             X0, X25
+  INS ea=0x101346F70 size=0x4 mnemonic=BLR text=BLR             X8
+  INS ea=0x101346F74 size=0x4 mnemonic=CBZ target=0x101346F88 text=CBZ             X0, loc_101346F88
+  INS ea=0x101346F78 size=0x4 mnemonic=MOV text=MOV             X25, X0
+  INS ea=0x101346F7C size=0x4 mnemonic=LDR text=LDR             X26, [X0,#0x50]
+  INS ea=0x101346F80 size=0x4 mnemonic=CBNZ target=0x101346F48 text=CBNZ            X26, loc_101346F48
+  INS ea=0x101346F84 size=0x4 mnemonic=B target=0x101346F64 text=B               loc_101346F64
+  INS ea=0x101346F88 size=0x4 mnemonic=BL target=0x10129C790 text=BL              sub_10129C790
+  INS ea=0x101346F8C size=0x4 mnemonic=LDR text=LDR             X25, [SP,#0x1B0+var_1A0]
+  INS ea=0x101346F90 size=0x4 mnemonic=CMP text=CMP             X25, X0
+  INS ea=0x101346F94 size=0x4 mnemonic=MOV text=MOV             X23, X21
+  INS ea=0x101346F98 size=0x4 mnemonic=B.NE target=0x101346FB4 text=B.NE            loc_101346FB4
+  INS ea=0x101346F9C size=0x4 mnemonic=BL target=0x1011EB408 text=BL              sub_1011EB408
+  INS ea=0x101346FA0 size=0x4 mnemonic=MOV text=MOV             X1, X0
+  INS ea=0x101346FA4 size=0x4 mnemonic=LDR text=LDR             X8, [X23]
+  INS ea=0x101346FA8 size=0x4 mnemonic=LDR text=LDR             X8, [X8,#0x330]
+  INS ea=0x101346FAC size=0x4 mnemonic=MOV text=MOV             X0, X23
+  INS ea=0x101346FB0 size=0x4 mnemonic=BLR text=BLR             X8
+  INS ea=0x101346FB4 size=0x4 mnemonic=LDR text=LDR             W8, [SP,#0x1B0+var_150]
+  INS ea=0x101346FB8 size=0x4 mnemonic=CMP text=CMP             W8, #1
+  INS ea=0x101346FBC size=0x4 mnemonic=LDR text=LDR             X21, [SP,#0x1B0+var_178]
+  INS ea=0x101346FC0 size=0x4 mnemonic=B.LT target=0x101346FF0 text=B.LT            loc_101346FF0
+  INS ea=0x101346FC4 size=0x4 mnemonic=SUB text=SUB             X20, X8, #1
+  INS ea=0x101346FC8 size=0x4 mnemonic=LDR text=LDR             X8, [SP,#0x1B0+__p]
+  INS ea=0x101346FCC size=0x4 mnemonic=LDR text=LDR             X1, [X8,X20,LSL#3]
+  INS ea=0x101346FD0 size=0x4 mnemonic=LDR text=LDR             X8, [X23]
+  INS ea=0x101346FD4 size=0x4 mnemonic=LDR text=LDR             X8, [X8,#0x2C0]
+  INS ea=0x101346FD8 size=0x4 mnemonic=MOV text=MOV             X0, X23
+  INS ea=0x101346FDC size=0x4 mnemonic=BLR text=BLR             X8
+  INS ea=0x101346FE0 size=0x4 mnemonic=ADD text=ADD             X8, X20, #1
+  INS ea=0x101346FE4 size=0x4 mnemonic=SUB text=SUB             X20, X20, #1
+  INS ea=0x101346FE8 size=0x4 mnemonic=CMP text=CMP             X8, #1
+  INS ea=0x101346FEC size=0x4 mnemonic=B.HI target=0x101346FC8 text=B.HI            loc_101346FC8
+  INS ea=0x101346FF0 size=0x4 mnemonic=LDR text=LDR             X8, [X23]
+  INS ea=0x101346FF4 size=0x4 mnemonic=LDR text=LDR             X8, [X8,#0x2C8]
+  INS ea=0x101346FF8 size=0x4 mnemonic=MOV text=MOV             X0, X23
+  INS ea=0x101346FFC size=0x4 mnemonic=BLR text=BLR             X8
+  INS ea=0x101347000 size=0x4 mnemonic=MOV text=MOV             X0, X23
+  INS ea=0x101347004 size=0x4 mnemonic=MOV text=MOV             W1, #1
+  INS ea=0x101347008 size=0x4 mnemonic=BL target=0x10128C7E0 text=BL              sub_10128C7E0
+  INS ea=0x10134700C size=0x4 mnemonic=LDR text=LDR             X0, [SP,#0x1B0+__p]; __p
+  INS ea=0x101347010 size=0x4 mnemonic=CBZ target=0x101347018 text=CBZ             X0, loc_101347018
+  INS ea=0x101347014 size=0x4 mnemonic=BL target=0x100FEB898 text=BL              __ZdlPv_0; operator delete(void *)
+  INS ea=0x101347018 size=0x4 mnemonic=LDR text=LDR             X8, [SP,#0x1B0+var_1A8]
+  INS ea=0x10134701C size=0x4 mnemonic=LDR text=LDR             X8, [X8,#0x18]
+  INS ea=0x101347020 size=0x4 mnemonic=STR text=STR             X8, [SP,#0x1B0+var_140]
+  INS ea=0x101347024 size=0x4 mnemonic=ADD text=ADD             X8, SP, #0x1B0+__p
+  INS ea=0x101347028 size=0x4 mnemonic=ADD text=ADD             X0, SP, #0x1B0+var_140
+  INS ea=0x10134702C size=0x4 mnemonic=BL target=0x10118718C text=BL              sub_10118718C
+  INS ea=0x101347030 size=0x8 mnemonic=ADRL text=ADRL            X1, asc_10A9011EE; "_"
+  INS ea=0x101347038 size=0x4 mnemonic=ADD text=ADD             X8, SP, #0x1B0+var_140
+  INS ea=0x10134703C size=0x4 mnemonic=ADD text=ADD             X0, SP, #0x1B0+__p
+  INS ea=0x101347040 size=0x4 mnemonic=BL target=0x100F86CEC text=BL              sub_100F86CEC
+  INS ea=0x101347044 size=0x4 mnemonic=LDR text=LDR             X2, [SP,#0x1B0+var_140]
+  INS ea=0x101347048 size=0x4 mnemonic=LDR text=LDR             W8, [SP,#0x1B0+var_138]
+  INS ea=0x10134704C size=0x4 mnemonic=SUBS text=SUBS            W8, W8, #1
+  INS ea=0x101347050 size=0x4 mnemonic=CSEL text=CSEL            W1, WZR, W8, CC
+  INS ea=0x101347054 size=0x4 mnemonic=ADD text=ADD             X0, SP, #0x1B0+var_148
+  INS ea=0x101347058 size=0x4 mnemonic=MOV text=MOV             W3, #1
+  INS ea=0x10134705C size=0x4 mnemonic=BL target=0x101185DA8 text=BL              sub_101185DA8
+  INS ea=0x101347060 size=0x4 mnemonic=LDP text=LDP             X8, X0, [SP,#0x1B0+var_148]; __p
+  INS ea=0x101347064 size=0x4 mnemonic=STR text=STR             X8, [SP,#0x1B0+var_160]
+  INS ea=0x101347068 size=0x4 mnemonic=LDR text=LDR             X24, [SP,#0x1B0+var_198]
+  INS ea=0x10134706C size=0x4 mnemonic=CBZ target=0x101347074 text=CBZ             X0, loc_101347074
+  INS ea=0x101347070 size=0x4 mnemonic=BL target=0x100FEB898 text=BL              __ZdlPv_0; operator delete(void *)
+  INS ea=0x101347074 size=0x4 mnemonic=LDR text=LDR             X0, [SP,#0x1B0+__p]; __p
+  INS ea=0x101347078 size=0x4 mnemonic=CBZ target=0x1013470C0 text=CBZ             X0, loc_1013470C0
+  INS ea=0x10134707C size=0x4 mnemonic=BL target=0x100FEB898 text=BL              __ZdlPv_0; operator delete(void *)
+  INS ea=0x101347080 size=0x4 mnemonic=B target=0x1013470C0 text=B               loc_1013470C0
+  INS ea=0x101347084 size=0x4 mnemonic=BL target=0x10129C790 text=BL              sub_10129C790
+  INS ea=0x101347088 size=0x4 mnemonic=CMP text=CMP             X25, X0
+  INS ea=0x10134708C size=0x4 mnemonic=B.EQ target=0x1013470A4 text=B.EQ            loc_1013470A4
+  INS ea=0x101347090 size=0x4 mnemonic=MOV text=MOV             X23, #0
+  INS ea=0x101347094 size=0x4 mnemonic=B target=0x1013470AC text=B               loc_1013470AC
+  INS ea=0x101347098 size=0x4 mnemonic=MOV text=MOV             W9, #0x68 ; 'h'
+  INS ea=0x10134709C size=0x4 mnemonic=SMADDL text=SMADDL          X21, W21, W9, X8
+  INS ea=0x1013470A0 size=0x4 mnemonic=B target=0x101346BF0 text=B               loc_101346BF0
+  INS ea=0x1013470A4 size=0x4 mnemonic=BL target=0x1011EB408 text=BL              sub_1011EB408
+  INS ea=0x1013470A8 size=0x4 mnemonic=MOV text=MOV             X23, X0
+  INS ea=0x1013470AC size=0x8 mnemonic=ADRL text=ADRL            X1, aI_837; "I"
+  INS ea=0x1013470B4 size=0x4 mnemonic=ADD text=ADD             X0, SP, #0x1B0+var_160
+  INS ea=0x1013470B8 size=0x4 mnemonic=MOV text=MOV             W2, #1
+  INS ea=0x1013470BC size=0x4 mnemonic=BL target=0x101185BE8 text=BL              sub_101185BE8
+  INS ea=0x1013470C0 size=0x4 mnemonic=LDR text=LDR             X2, [SP,#0x1B0+var_160]
+  INS ea=0x1013470C4 size=0x4 mnemonic=MOV text=MOV             X0, #0
+  INS ea=0x1013470C8 size=0x4 mnemonic=MOV text=MOV             X1, X25
+  INS ea=0x1013470CC size=0x4 mnemonic=MOV text=MOV             W3, #0
+  INS ea=0x1013470D0 size=0x4 mnemonic=BL target=0x101411D48 text=BL              sub_101411D48
+  INS ea=0x1013470D4 size=0x4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x1013470D8 size=0x4 mnemonic=CBNZ target=0x1013470EC text=CBNZ            X0, loc_1013470EC
+  INS ea=0x1013470DC size=0x8 mnemonic=ADRL text=ADRL            X1, aNewobjectWithE; "NewObject with empty name can't be used"...
+  INS ea=0x1013470E4 size=0x4 mnemonic=MOV text=MOV             X0, X24
+  INS ea=0x1013470E8 size=0x4 mnemonic=BL target=0x101418698 text=BL              sub_101418698
+  INS ea=0x1013470EC size=0x4 mnemonic=STR text=STR             X23, [SP,#0x1B0+var_1A0]
+  INS ea=0x1013470F0 size=0x4 mnemonic=ADD text=ADD             X20, SP, #0x1B0+var_140
+  INS ea=0x1013470F4 size=0x4 mnemonic=ADD text=ADD             X0, SP, #0x1B0+var_140
+  INS ea=0x1013470F8 size=0x4 mnemonic=MOV text=MOV             X1, X25
+  INS ea=0x1013470FC size=0x4 mnemonic=BL target=0x101415854 text=BL              HYP_UObject_InitializeConstructionParams
+  INS ea=0x101347100 size=0x4 mnemonic=STP text=STP             X24, X22, [SP,#0x1B0+var_138]
+  INS ea=0x101347104 size=0x4 mnemonic=STR text=STR             WZR, [SP,#0x1B0+var_128]
+  INS ea=0x101347108 size=0x4 mnemonic=STRB text=STRB            WZR, [SP,#0x1B0+var_120]
+  INS ea=0x10134710C size=0x4 mnemonic=STP text=STP             XZR, XZR, [SP,#0x1B0+var_110]
+  INS ea=0x101347110 size=0x4 mnemonic=STR text=STR             XZR, [SP,#0x1B0+var_118]
+  INS ea=0x101347114 size=0x4 mnemonic=ADD text=ADD             X0, SP, #0x1B0+var_140
+  INS ea=0x101347118 size=0x4 mnemonic=BL target=0x10141589C text=BL              HYP_UObject_ConstructFromInitializationParams
+  INS ea=0x10134711C size=0x4 mnemonic=MOV text=MOV             X22, X0
+  INS ea=0x101347120 size=0x4 mnemonic=LDR text=LDR             X8, [SP,#0x1B0+var_100]
+  INS ea=0x101347124 size=0x4 mnemonic=CBZ target=0x101347144 text=CBZ             X8, loc_101347144
+  INS ea=0x101347128 size=0x4 mnemonic=LDR text=LDR             X8, [SP,#0x1B0+var_F0]
+  INS ea=0x10134712C size=0x4 mnemonic=ADD text=ADD             X9, X20, #0x60 ; '`'
+  INS ea=0x101347130 size=0x4 mnemonic=CMP text=CMP             X8, #0
+  INS ea=0x101347134 size=0x4 mnemonic=CSEL text=CSEL            X0, X9, X8, EQ
+  INS ea=0x101347138 size=0x4 mnemonic=LDR text=LDR             X8, [X0]
+  INS ea=0x10134713C size=0x4 mnemonic=LDR text=LDR             X8, [X8,#0x10]
+  INS ea=0x101347140 size=0x4 mnemonic=BLR text=BLR             X8
+  INS ea=0x101347144 size=0x4 mnemonic=STP text=STP             XZR, XZR, [SP,#0x1B0+__p]
+  INS ea=0x101347148 size=0x4 mnemonic=CBZ target=0x101347470 text=CBZ             X21, loc_101347470
+  INS ea=0x10134714C size=0x4 mnemonic=ADD text=ADD             X20, X21, #0x20 ; ' '
+  INS ea=0x101347150 size=0x4 mnemonic=LDR text=LDR             W11, [X21,#0x38]
+  INS ea=0x101347154 size=0x4 mnemonic=CBZ target=0x1013471A8 text=CBZ             W11, loc_1013471A8
+  INS ea=0x101347158 size=0x4 mnemonic=LDR text=LDR             X8, [X21,#0x30]
+  INS ea=0x10134715C size=0x4 mnemonic=CMP text=CMP             X8, #0
+  INS ea=0x101347160 size=0x4 mnemonic=CSEL text=CSEL            X8, X20, X8, EQ
+  INS ea=0x101347164 size=0x4 mnemonic=LDR text=LDR             W10, [X8]
+  INS ea=0x101347168 size=0x4 mnemonic=CBZ target=0x10134742C text=CBZ             W10, loc_10134742C
+  INS ea=0x10134716C size=0x4 mnemonic=MOV text=MOV             W26, #0
+  INS ea=0x101347170 size=0x4 mnemonic=MOV text=MOV             W28, #0
+  INS ea=0x101347174 size=0x4 mnemonic=NEG text=NEG             W8, W10
+  INS ea=0x101347178 size=0x4 mnemonic=AND text=AND             W27, W10, W8
+  INS ea=0x10134717C size=0x4 mnemonic=MOV text=MOV             W8, #1
+  INS ea=0x101347180 size=0x4 mnemonic=ORR text=ORR             X8, X8, X27,LSL#1
+  INS ea=0x101347184 size=0x4 mnemonic=CLZ text=CLZ             X8, X8
+  INS ea=0x101347188 size=0x4 mnemonic=SUB text=SUB             W8, W28, W8
+  INS ea=0x10134718C size=0x4 mnemonic=ADD text=ADD             W8, W8, #0x3E ; '>'
+  INS ea=0x101347190 size=0x4 mnemonic=CMP text=CMP             W8, W11
+  INS ea=0x101347194 size=0x4 mnemonic=CSEL text=CSEL            W8, W8, W11, LT
+  INS ea=0x101347198 size=0x4 mnemonic=MOV text=MOV             X13, X27
+  INS ea=0x10134719C size=0x4 mnemonic=CMP text=CMP             W8, W11
+  INS ea=0x1013471A0 size=0x4 mnemonic=B.NE target=0x1013471C0 text=B.NE            loc_1013471C0
+  INS ea=0x1013471A4 size=0x4 mnemonic=B target=0x101347470 text=B               loc_101347470
+  INS ea=0x1013471A8 size=0x4 mnemonic=MOV text=MOV             W26, #0
+  INS ea=0x1013471AC size=0x4 mnemonic=MOV text=MOV             W8, #0
+  INS ea=0x1013471B0 size=0x4 mnemonic=MOV text=MOV             W28, #0
+  INS ea=0x1013471B4 size=0x4 mnemonic=MOV text=MOV             W13, #1
+  INS ea=0x1013471B8 size=0x4 mnemonic=CMP text=CMP             W8, W11
+  INS ea=0x1013471BC size=0x4 mnemonic=B.EQ target=0x101347470 text=B.EQ            loc_101347470
+  INS ea=0x1013471C0 size=0x4 mnemonic=ORR text=ORR             X9, X22, #1
+  INS ea=0x1013471C4 size=0x4 mnemonic=STR text=STR             X9, [SP,#0x1B0+var_198]
+  INS ea=0x1013471C8 size=0x4 mnemonic=AND text=AND             X9, X22, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x1013471CC size=0x4 mnemonic=STR text=STR             X9, [SP,#0x1B0+var_188]
+  INS ea=0x1013471D0 size=0x4 mnemonic=ADRP text=ADRP            X9, #qword_10A55D4D0@PAGE
+  INS ea=0x1013471D4 size=0x4 mnemonic=LDR text=LDR             D8, [X9,#qword_10A55D4D0@PAGEOFF]
+  INS ea=0x1013471D8 size=0x4 mnemonic=MOV text=MOV             W27, #0xFFFFFFFF
+  INS ea=0x1013471DC size=0x4 mnemonic=STR text=STR             W11, [SP,#0x1B0+var_190]
+  INS ea=0x1013471E0 size=0x4 mnemonic=B target=0x101347244 text=B               loc_101347244
+  INS ea=0x1013471E4 size=0x4 mnemonic=LDR text=LDR             X8, [SP,#0x1B0+__p]
+  INS ea=0x1013471E8 size=0x4 mnemonic=STR text=STR             X24, [X8,X25,LSL#3]
+  INS ea=0x1013471EC size=0x4 mnemonic=LDR text=LDR             X13, [SP,#0x1B0+var_180]
+  INS ea=0x1013471F0 size=0x4 mnemonic=BIC text=BIC             W27, W27, W13
+  INS ea=0x1013471F4 size=0x4 mnemonic=LDR text=LDR             X8, [SP,#0x1B0+var_168]
+  INS ea=0x1013471F8 size=0x4 mnemonic=LDR text=LDR             X8, [X8,#0x20]
+  INS ea=0x1013471FC size=0x4 mnemonic=CMP text=CMP             X8, #0
+  INS ea=0x101347200 size=0x4 mnemonic=CSEL text=CSEL            X11, X20, X8, EQ
+  INS ea=0x101347204 size=0x4 mnemonic=LDR text=LDR             W8, [X21,#0x38]
+  INS ea=0x101347208 size=0x4 mnemonic=LDR text=LDR             W9, [X11,W26,SXTW#2]
+  INS ea=0x10134720C size=0x4 mnemonic=ANDS text=ANDS            W12, W9, W27
+  INS ea=0x101347210 size=0x4 mnemonic=B.EQ target=0x10134739C text=B.EQ            loc_10134739C
+  INS ea=0x101347214 size=0x4 mnemonic=NEG text=NEG             W9, W12
+  INS ea=0x101347218 size=0x4 mnemonic=AND text=AND             W13, W12, W9
+  INS ea=0x10134721C size=0x4 mnemonic=MOV text=MOV             W9, #1
+  INS ea=0x101347220 size=0x4 mnemonic=ORR text=ORR             X9, X9, X13,LSL#1
+  INS ea=0x101347224 size=0x4 mnemonic=CLZ text=CLZ             X9, X9
+  INS ea=0x101347228 size=0x4 mnemonic=SUB text=SUB             W9, W28, W9
+  INS ea=0x10134722C size=0x4 mnemonic=ADD text=ADD             W9, W9, #0x3E ; '>'
+  INS ea=0x101347230 size=0x4 mnemonic=CMP text=CMP             W9, W8
+  INS ea=0x101347234 size=0x4 mnemonic=CSEL text=CSEL            W8, W9, W8, LT
+  INS ea=0x101347238 size=0x4 mnemonic=LDR text=LDR             W11, [SP,#0x1B0+var_190]
+  INS ea=0x10134723C size=0x4 mnemonic=CMP text=CMP             W8, W11
+  INS ea=0x101347240 size=0x4 mnemonic=B.EQ target=0x101347470 text=B.EQ            loc_101347470
+  INS ea=0x101347244 size=0x4 mnemonic=STR text=STR             X13, [SP,#0x1B0+var_180]
+  INS ea=0x101347248 size=0x4 mnemonic=LDR text=LDR             X9, [SP,#0x1B0+var_168]
+  INS ea=0x10134724C size=0x4 mnemonic=LDR text=LDR             X9, [X9]
+  INS ea=0x101347250 size=0x4 mnemonic=MOV text=MOV             W10, #0x18
+  INS ea=0x101347254 size=0x4 mnemonic=SMADDL text=SMADDL          X21, W8, W10, X9
+  INS ea=0x101347258 size=0x4 mnemonic=LDR text=LDR             X24, [X21,#8]!
+  INS ea=0x10134725C size=0x4 mnemonic=STR text=STR             XZR, [SP,#0x1B0+var_C8]
+  INS ea=0x101347260 size=0x4 mnemonic=STR text=STR             D8, [SP,#0x1B0+var_C0]
+  INS ea=0x101347264 size=0x4 mnemonic=STR text=STR             XZR, [SP,#0x1B0+var_90]
+  INS ea=0x101347268 size=0x4 mnemonic=STR text=STR             D8, [SP,#0x1B0+var_88]
+  INS ea=0x10134726C size=0x4 mnemonic=MOV text=MOV             W8, #0xFFFFFFFF
+  INS ea=0x101347270 size=0x4 mnemonic=STR text=STR             W8, [SP,#0x1B0+var_80]
+  INS ea=0x101347274 size=0x4 mnemonic=LDR text=LDR             X8, [X24]
+  INS ea=0x101347278 size=0x4 mnemonic=LDR text=LDR             X8, [X8,#0x188]
+  INS ea=0x10134727C size=0x4 mnemonic=ADD text=ADD             X1, SP, #0x1B0+var_140
+  INS ea=0x101347280 size=0x4 mnemonic=MOV text=MOV             X0, X24
+  INS ea=0x101347284 size=0x4 mnemonic=BLR text=BLR             X8
+  INS ea=0x101347288 size=0x4 mnemonic=CBZ target=0x1013473FC text=CBZ             X24, loc_1013473FC
+  INS ea=0x10134728C size=0x4 mnemonic=LDR text=LDR             W23, [X24,#0x20]
+  INS ea=0x101347290 size=0x4 mnemonic=ADD text=ADD             X0, SP, #0x1B0+var_140
+  INS ea=0x101347294 size=0x4 mnemonic=BL target=0x1013A5B4C text=BL              sub_1013A5B4C
+  INS ea=0x101347298 size=0x4 mnemonic=MOV text=MOV             X24, X0
+  INS ea=0x10134729C size=0x4 mnemonic=LDR text=LDR             X0, [SP,#0x1B0+var_90]; __p
+  INS ea=0x1013472A0 size=0x4 mnemonic=CBZ target=0x1013472A8 text=CBZ             X0, loc_1013472A8
+  INS ea=0x1013472A4 size=0x4 mnemonic=BL target=0x100FEB898 text=BL              __ZdlPv_0; operator delete(void *)
+  INS ea=0x1013472A8 size=0x4 mnemonic=LDR text=LDR             X0, [SP,#0x1B0+var_C8]; __p
+  INS ea=0x1013472AC size=0x4 mnemonic=CBZ target=0x1013472B4 text=CBZ             X0, loc_1013472B4
+  INS ea=0x1013472B0 size=0x4 mnemonic=BL target=0x100FEB898 text=BL              __ZdlPv_0; operator delete(void *)
+  INS ea=0x1013472B4 size=0x4 mnemonic=LDP text=LDP             W25, W8, [X19,#8]
+  INS ea=0x1013472B8 size=0x4 mnemonic=SXTW text=SXTW            X25, W25
+  INS ea=0x1013472BC size=0x4 mnemonic=ADD text=ADD             W9, W25, #1
+  INS ea=0x1013472C0 size=0x4 mnemonic=STR text=STR             W9, [X19,#8]
+  INS ea=0x1013472C4 size=0x4 mnemonic=CMP text=CMP             W9, W8
+  INS ea=0x1013472C8 size=0x4 mnemonic=B.LS target=0x1013472D8 text=B.LS            loc_1013472D8
+  INS ea=0x1013472CC size=0x4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x1013472D0 size=0x4 mnemonic=MOV text=MOV             X1, X25
+  INS ea=0x1013472D4 size=0x4 mnemonic=BL target=0x1012ACFAC text=BL              sub_1012ACFAC
+  INS ea=0x1013472D8 size=0x4 mnemonic=LDR text=LDR             X8, [X19]
+  INS ea=0x1013472DC size=0x4 mnemonic=MOV text=MOV             W9, #0xC
+  INS ea=0x1013472E0 size=0x4 mnemonic=SMADDL text=SMADDL          X8, W25, W9, X8
+  INS ea=0x1013472E4 size=0x4 mnemonic=STR text=STR             X23, [X8]
+  INS ea=0x1013472E8 size=0x4 mnemonic=STR text=STR             W24, [X8,#8]
+  INS ea=0x1013472EC size=0x4 mnemonic=LDR text=LDR             X24, [X21]
+  INS ea=0x1013472F0 size=0x4 mnemonic=LDR text=LDR             X8, [SP,#0x1B0+var_198]
+  INS ea=0x1013472F4 size=0x4 mnemonic=STR text=STR             X8, [SP,#0x1B0+var_140]
+  INS ea=0x1013472F8 size=0x4 mnemonic=LDR text=LDR             X8, [SP,#0x1B0+var_188]
+  INS ea=0x1013472FC size=0x4 mnemonic=CBZ target=0x101347318 text=CBZ             X8, loc_101347318
+  INS ea=0x101347300 size=0x8 mnemonic=ADRL text=ADRL            X8, byte_10D5244C8
+  INS ea=0x101347308 size=0x4 mnemonic=LDRB text=LDRB            W8, [X8]
+  INS ea=0x10134730C size=0x4 mnemonic=TBZ target=0x101347318 text=TBZ             W8, #0, loc_101347318
+  INS ea=0x101347310 size=0x4 mnemonic=LDR text=LDR             X0, [SP,#0x1B0+var_188]
+  INS ea=0x101347314 size=0x4 mnemonic=BL target=0x1012DCEBC text=BL              sub_1012DCEBC
+  INS ea=0x101347318 size=0x4 mnemonic=ADD text=ADD             X1, SP, #0x1B0+var_140
+  INS ea=0x10134731C size=0x4 mnemonic=MOV text=MOV             X0, X24
+  INS ea=0x101347320 size=0x4 mnemonic=MOV text=MOV             X2, #0
+  INS ea=0x101347324 size=0x4 mnemonic=MOV text=MOV             W3, #0xFFFFFFFF
+  INS ea=0x101347328 size=0x8 mnemonic=MOV text=MOV             W4, #0xFFB80007
+  INS ea=0x101347330 size=0x4 mnemonic=BL target=0x1012D6BDC text=BL              sub_1012D6BDC
+  INS ea=0x101347334 size=0x4 mnemonic=MOV text=MOV             X24, X0
+  INS ea=0x101347338 size=0x4 mnemonic=LDRSW text=LDRSW           X8, [X19,#8]
+  INS ea=0x10134733C size=0x4 mnemonic=LDR text=LDR             X9, [X19]
+  INS ea=0x101347340 size=0x4 mnemonic=MOV text=MOV             W10, #0xC
+  INS ea=0x101347344 size=0x4 mnemonic=SMADDL text=SMADDL          X8, W8, W10, X9
+  INS ea=0x101347348 size=0x4 mnemonic=LDUR text=LDUR            W1, [X8,#-4]
+  INS ea=0x10134734C size=0x4 mnemonic=MOV text=MOV             X2, X22
+  INS ea=0x101347350 size=0x4 mnemonic=LDR text=LDR             X3, [SP,#0x1B0+var_170]
+  INS ea=0x101347354 size=0x4 mnemonic=MOV text=MOV             X4, X19
+  INS ea=0x101347358 size=0x4 mnemonic=BL target=0x101347654 text=BL              sub_101347654
+  INS ea=0x10134735C size=0x4 mnemonic=LDR text=LDR             W8, [X19,#8]
+  INS ea=0x101347360 size=0x4 mnemonic=SUB text=SUB             W8, W8, #1
+  INS ea=0x101347364 size=0x4 mnemonic=STR text=STR             W8, [X19,#8]
+  INS ea=0x101347368 size=0x4 mnemonic=MOV text=MOV             X0, X24
+  INS ea=0x10134736C size=0x4 mnemonic=BL target=0x1013475CC text=BL              sub_1013475CC
+  INS ea=0x101347370 size=0x4 mnemonic=LDP text=LDP             W25, W8, [SP,#0x1B0+var_150]
+  INS ea=0x101347374 size=0x4 mnemonic=SXTW text=SXTW            X25, W25
+  INS ea=0x101347378 size=0x4 mnemonic=ADD text=ADD             W9, W25, #1
+  INS ea=0x10134737C size=0x4 mnemonic=STR text=STR             W9, [SP,#0x1B0+var_150]
+  INS ea=0x101347380 size=0x4 mnemonic=CMP text=CMP             W9, W8
+  INS ea=0x101347384 size=0x4 mnemonic=LDR text=LDR             X21, [SP,#0x1B0+var_178]
+  INS ea=0x101347388 size=0x4 mnemonic=B.LS target=0x1013471E4 text=B.LS            loc_1013471E4
+  INS ea=0x10134738C size=0x4 mnemonic=ADD text=ADD             X0, SP, #0x1B0+__p
+  INS ea=0x101347390 size=0x4 mnemonic=MOV text=MOV             X1, X25
+  INS ea=0x101347394 size=0x4 mnemonic=BL target=0x101168720 text=BL              sub_101168720
+  INS ea=0x101347398 size=0x4 mnemonic=B target=0x1013471E4 text=B               loc_1013471E4
+  INS ea=0x10134739C size=0x4 mnemonic=SXTW text=SXTW            X12, W26
+  INS ea=0x1013473A0 size=0x4 mnemonic=SUBS text=SUBS            W9, W8, #1
+  INS ea=0x1013473A4 size=0x4 mnemonic=ADD text=ADD             W10, W8, #0x1E
+  INS ea=0x1013473A8 size=0x4 mnemonic=CSEL text=CSEL            W9, W10, W9, LT
+  INS ea=0x1013473AC size=0x4 mnemonic=ASR text=ASR             W9, W9, #5
+  INS ea=0x1013473B0 size=0x4 mnemonic=ADD text=ADD             W28, W28, #0x20 ; ' '
+  INS ea=0x1013473B4 size=0x4 mnemonic=CMP text=CMP             W26, W9
+  INS ea=0x1013473B8 size=0x4 mnemonic=CSEL text=CSEL            W9, W26, W9, GT
+  INS ea=0x1013473BC size=0x4 mnemonic=B.GE target=0x101347418 text=B.GE            loc_101347418
+  INS ea=0x1013473C0 size=0x4 mnemonic=SXTW text=SXTW            X10, W9
+  INS ea=0x1013473C4 size=0x4 mnemonic=ADD text=ADD             X9, X10, #1
+  INS ea=0x1013473C8 size=0x4 mnemonic=ADD text=ADD             W26, W26, #1
+  INS ea=0x1013473CC size=0x4 mnemonic=SUB text=SUB             X10, X10, X12
+  INS ea=0x1013473D0 size=0x4 mnemonic=ADD text=ADD             X11, X11, X12,LSL#2
+  INS ea=0x1013473D4 size=0x4 mnemonic=ADD text=ADD             X11, X11, #4
+  INS ea=0x1013473D8 size=0x4 mnemonic=LDR text=LDR             W12, [X11],#4
+  INS ea=0x1013473DC size=0x4 mnemonic=CBNZ target=0x101347424 text=CBNZ            W12, loc_101347424
+  INS ea=0x1013473E0 size=0x4 mnemonic=ADD text=ADD             W28, W28, #0x20 ; ' '
+  INS ea=0x1013473E4 size=0x4 mnemonic=ADD text=ADD             W26, W26, #1
+  INS ea=0x1013473E8 size=0x4 mnemonic=SUBS text=SUBS            X10, X10, #1
+  INS ea=0x1013473EC size=0x4 mnemonic=B.NE target=0x1013473D8 text=B.NE            loc_1013473D8
+  INS ea=0x1013473F0 size=0x4 mnemonic=MOV text=MOV             W27, #0xFFFFFFFF
+  INS ea=0x1013473F4 size=0x4 mnemonic=MOV text=MOV             X26, X9
+  INS ea=0x1013473F8 size=0x4 mnemonic=B target=0x101347238 text=B               loc_101347238
+  INS ea=0x1013473FC size=0x4 mnemonic=MOV text=MOV             X23, #0
+  INS ea=0x101347400 size=0x4 mnemonic=ADD text=ADD             X0, SP, #0x1B0+var_140
+  INS ea=0x101347404 size=0x4 mnemonic=BL target=0x1013A5B4C text=BL              sub_1013A5B4C
+  INS ea=0x101347408 size=0x4 mnemonic=MOV text=MOV             X24, X0
+  INS ea=0x10134740C size=0x4 mnemonic=LDR text=LDR             X0, [SP,#0x1B0+var_90]
+  INS ea=0x101347410 size=0x4 mnemonic=CBNZ target=0x1013472A4 text=CBNZ            X0, loc_1013472A4
+  INS ea=0x101347414 size=0x4 mnemonic=B target=0x1013472A8 text=B               loc_1013472A8
+  INS ea=0x101347418 size=0x4 mnemonic=ADD text=ADD             X9, X12, #1
+  INS ea=0x10134741C size=0x4 mnemonic=MOV text=MOV             X26, X9
+  INS ea=0x101347420 size=0x4 mnemonic=B target=0x101347238 text=B               loc_101347238
+  INS ea=0x101347424 size=0x4 mnemonic=MOV text=MOV             W27, #0xFFFFFFFF
+  INS ea=0x101347428 size=0x4 mnemonic=B target=0x101347214 text=B               loc_101347214
+  INS ea=0x10134742C size=0x4 mnemonic=SUBS text=SUBS            W9, W11, #1
+  INS ea=0x101347430 size=0x4 mnemonic=ADD text=ADD             W10, W11, #0x1E
+  INS ea=0x101347434 size=0x4 mnemonic=CSEL text=CSEL            W9, W10, W9, LT
+  INS ea=0x101347438 size=0x4 mnemonic=CMP text=CMP             W11, #0x21 ; '!'
+  INS ea=0x10134743C size=0x4 mnemonic=B.LT target=0x101347470 text=B.LT            loc_101347470
+  INS ea=0x101347440 size=0x4 mnemonic=ASR text=ASR             W10, W9, #5
+  INS ea=0x101347444 size=0x4 mnemonic=BIC text=BIC             W9, W10, W9,ASR#31
+  INS ea=0x101347448 size=0x4 mnemonic=NEG text=NEG             X9, X9
+  INS ea=0x10134744C size=0x4 mnemonic=MOV text=MOV             W28, #0x20 ; ' '
+  INS ea=0x101347450 size=0x4 mnemonic=MOV text=MOV             W26, #1
+  INS ea=0x101347454 size=0x4 mnemonic=LDR text=LDR             W10, [X8,X26,LSL#2]
+  INS ea=0x101347458 size=0x4 mnemonic=CBNZ target=0x1013475BC text=CBNZ            W10, loc_1013475BC
+  INS ea=0x10134745C size=0x4 mnemonic=ADD text=ADD             W28, W28, #0x20 ; ' '
+  INS ea=0x101347460 size=0x4 mnemonic=ADD text=ADD             X26, X26, #1
+  INS ea=0x101347464 size=0x4 mnemonic=ADD text=ADD             X10, X9, X26
+  INS ea=0x101347468 size=0x4 mnemonic=CMP text=CMP             X10, #1
+  INS ea=0x10134746C size=0x4 mnemonic=B.NE target=0x101347454 text=B.NE            loc_101347454
+  INS ea=0x101347470 size=0x4 mnemonic=ORR text=ORR             X8, X22, #1
+  INS ea=0x101347474 size=0x4 mnemonic=STR text=STR             X8, [SP,#0x1B0+var_140]
+  INS ea=0x101347478 size=0x4 mnemonic=ANDS text=ANDS            X0, X22, #0xFFFFFFFFFFFFFFFE
+  INS ea=0x10134747C size=0x4 mnemonic=B.EQ target=0x101347494 text=B.EQ            loc_101347494
+  INS ea=0x101347480 size=0x8 mnemonic=ADRL text=ADRL            X8, byte_10D5244C8
+  INS ea=0x101347488 size=0x4 mnemonic=LDRB text=LDRB            W8, [X8]
+  INS ea=0x10134748C size=0x4 mnemonic=TBZ target=0x101347494 text=TBZ             W8, #0, loc_101347494
+  INS ea=0x101347490 size=0x4 mnemonic=BL target=0x1012DCEBC text=BL              sub_1012DCEBC
+  INS ea=0x101347494 size=0x8 mnemonic=ADRL text=ADRL            X20, qword_10D21AEF8
+  INS ea=0x10134749C size=0x4 mnemonic=ADD text=ADD             X0, SP, #0x1B0+var_140
+  INS ea=0x1013474A0 size=0x4 mnemonic=MOV text=MOV             X1, X20
+  INS ea=0x1013474A4 size=0x4 mnemonic=MOV text=MOV             W2, #0x44 ; 'D'
+  INS ea=0x1013474A8 size=0x4 mnemonic=BL target=0x1013C20A8 text=BL              sub_1013C20A8
+  INS ea=0x1013474AC size=0x4 mnemonic=MOV text=MOV             X19, X0
+  INS ea=0x1013474B0 size=0x4 mnemonic=ADD text=ADD             X8, X20, #(byte_10D21AF60 - 0x10D21AEF8)
+  INS ea=0x1013474B4 size=0x4 mnemonic=LDARB text=LDARB           W8, [X8]
+  INS ea=0x1013474B8 size=0x4 mnemonic=LDR text=LDR             X20, [SP,#0x1B0+var_1A0]
+  INS ea=0x1013474BC size=0x4 mnemonic=TBZ target=0x1013475C0 text=TBZ             W8, #0, loc_1013475C0
+  INS ea=0x1013474C0 size=0x4 mnemonic=STR text=STR             X19, [SP,#0x1B0+var_140]
+  INS ea=0x1013474C4 size=0x8 mnemonic=ADRL text=ADRL            X1, unk_10D21AF58
+  INS ea=0x1013474CC size=0x4 mnemonic=ADD text=ADD             X0, SP, #0x1B0+var_140
+  INS ea=0x1013474D0 size=0x4 mnemonic=MOV text=MOV             W2, #0x40 ; '@'
+  INS ea=0x1013474D4 size=0x4 mnemonic=BL target=0x1013B5068 text=BL              sub_1013B5068
+  INS ea=0x1013474D8 size=0x4 mnemonic=STR text=STR             X0, [X19,#0x70]
+  INS ea=0x1013474DC size=0x4 mnemonic=LDR text=LDR             X8, [X19,#0x38]
+  INS ea=0x1013474E0 size=0xC mnemonic=MOV text=MOV             X9, #0x40000800002000
+  INS ea=0x1013474EC size=0x4 mnemonic=ORR text=ORR             X8, X8, X9
+  INS ea=0x1013474F0 size=0x4 mnemonic=STR text=STR             X8, [X19,#0x38]
+  INS ea=0x1013474F4 size=0x4 mnemonic=LDR text=LDR             X8, [X22]
+  INS ea=0x1013474F8 size=0x4 mnemonic=LDR text=LDR             X8, [X8,#0x2C0]
+  INS ea=0x1013474FC size=0x4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x101347500 size=0x4 mnemonic=MOV text=MOV             X1, X19
+  INS ea=0x101347504 size=0x4 mnemonic=BLR text=BLR             X8
+  INS ea=0x101347508 size=0x4 mnemonic=LDR text=LDR             X8, [X22]
+  INS ea=0x10134750C size=0x4 mnemonic=LDR text=LDR             X8, [X8,#0x330]
+  INS ea=0x101347510 size=0x4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x101347514 size=0x4 mnemonic=MOV text=MOV             X1, X20
+  INS ea=0x101347518 size=0x4 mnemonic=BLR text=BLR             X8
+  INS ea=0x10134751C size=0x4 mnemonic=LDR text=LDR             W8, [SP,#0x1B0+var_150]
+  INS ea=0x101347520 size=0x4 mnemonic=CMP text=CMP             W8, #1
+  INS ea=0x101347524 size=0x4 mnemonic=B.LT target=0x101347554 text=B.LT            loc_101347554
+  INS ea=0x101347528 size=0x4 mnemonic=SUB text=SUB             X19, X8, #1
+  INS ea=0x10134752C size=0x4 mnemonic=LDR text=LDR             X8, [SP,#0x1B0+__p]
+  INS ea=0x101347530 size=0x4 mnemonic=LDR text=LDR             X1, [X8,X19,LSL#3]
+  INS ea=0x101347534 size=0x4 mnemonic=LDR text=LDR             X8, [X22]
+  INS ea=0x101347538 size=0x4 mnemonic=LDR text=LDR             X8, [X8,#0x2C0]
+  INS ea=0x10134753C size=0x4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x101347540 size=0x4 mnemonic=BLR text=BLR             X8
+  INS ea=0x101347544 size=0x4 mnemonic=ADD text=ADD             X8, X19, #1
+  INS ea=0x101347548 size=0x4 mnemonic=SUB text=SUB             X19, X19, #1
+  INS ea=0x10134754C size=0x4 mnemonic=CMP text=CMP             X8, #1
+  INS ea=0x101347550 size=0x4 mnemonic=B.HI target=0x10134752C text=B.HI            loc_10134752C
+  INS ea=0x101347554 size=0x4 mnemonic=LDR text=LDR             X8, [X22]
+  INS ea=0x101347558 size=0x4 mnemonic=LDR text=LDR             X8, [X8,#0x2C8]
+  INS ea=0x10134755C size=0x4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x101347560 size=0x4 mnemonic=BLR text=BLR             X8
+  INS ea=0x101347564 size=0x4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x101347568 size=0x4 mnemonic=MOV text=MOV             W1, #1
+  INS ea=0x10134756C size=0x4 mnemonic=BL target=0x10128C7E0 text=BL              sub_10128C7E0
+  INS ea=0x101347570 size=0x4 mnemonic=LDR text=LDR             X0, [SP,#0x1B0+__p]; __p
+  INS ea=0x101347574 size=0x4 mnemonic=CBZ target=0x10134757C text=CBZ             X0, loc_10134757C
+  INS ea=0x101347578 size=0x4 mnemonic=BL target=0x100FEB898 text=BL              __ZdlPv_0; operator delete(void *)
+  INS ea=0x10134757C size=0x4 mnemonic=LDUR text=LDUR            X8, [X29,#var_70]
+  INS ea=0x101347580 size=0x4 mnemonic=ADRP text=ADRP            X9, #___stack_chk_guard_ptr@PAGE
+  INS ea=0x101347584 size=0x4 mnemonic=LDR text=LDR             X9, [X9,#___stack_chk_guard_ptr@PAGEOFF]; /usr/lib/libSystem.B.dylib
+  INS ea=0x101347588 size=0x4 mnemonic=LDR text=LDR             X9, [X9]; /usr/lib/libSystem.B.dylib
+  INS ea=0x10134758C size=0x4 mnemonic=CMP text=CMP             X9, X8
+  INS ea=0x101347590 size=0x4 mnemonic=B.NE target=0x1013475C8 text=B.NE            loc_1013475C8
+  INS ea=0x101347594 size=0x4 mnemonic=MOV text=MOV             X0, X22
+  INS ea=0x101347598 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x1B0+var_s0]
+  INS ea=0x10134759C size=0x4 mnemonic=LDP text=LDP             X20, X19, [SP,#0x1B0+var_10]
+  INS ea=0x1013475A0 size=0x4 mnemonic=LDP text=LDP             X22, X21, [SP,#0x1B0+var_20]
+  INS ea=0x1013475A4 size=0x4 mnemonic=LDP text=LDP             X24, X23, [SP,#0x1B0+var_30]
+  INS ea=0x1013475A8 size=0x4 mnemonic=LDP text=LDP             X26, X25, [SP,#0x1B0+var_40]
+  INS ea=0x1013475AC size=0x4 mnemonic=LDP text=LDP             X28, X27, [SP,#0x1B0+var_50]
+  INS ea=0x1013475B0 size=0x4 mnemonic=LDP text=LDP             D9, D8, [SP,#0x1B0+var_60]
+  INS ea=0x1013475B4 size=0x4 mnemonic=ADD text=ADD             SP, SP, #0x1C0
+  INS ea=0x1013475B8 size=0x4 mnemonic=RET text=RET
+  INS ea=0x1013475BC size=0x4 mnemonic=B target=0x101347174 text=B               loc_101347174
+  INS ea=0x1013475C0 size=0x4 mnemonic=BL target=0x107C0723C text=BL              sub_107C0723C
+  INS ea=0x1013475C4 size=0x4 mnemonic=B target=0x1013474C0 text=B               loc_1013474C0
+  INS ea=0x1013475C8 size=0x4 mnemonic=BL target=0x107C15984 text=BL              j____stack_chk_fail
+  X5_W5_INSTRUCTIONS=0
+  STORE_INSTRUCTIONS=50
+  STORE ea=0x101346B70 text=STUR            X8, [X29,#var_70]
+  STORE ea=0x101346B88 text=STR             X20, [SP,#0x1B0+var_170]
+  STORE ea=0x101346BF8 text=STR             X8, [SP,#0x1B0+var_190]
+  STORE ea=0x101346C00 text=STR             X8, [SP,#0x1B0+var_168]
+  STORE ea=0x101346C04 text=STR             X21, [SP,#0x1B0+var_178]
+  STORE ea=0x101346C10 text=STR             X8, [SP,#0x1B0+var_140]
+  STORE ea=0x101346C9C text=STR             X25, [SP,#0x1B0+var_1A0]
+  STORE ea=0x101346CA8 text=STR             X24, [SP,#0x1B0+var_198]
+  STORE ea=0x101346CB0 text=STR             WZR, [SP,#0x1B0+var_128]
+  STORE ea=0x101346CB4 text=STRB            WZR, [SP,#0x1B0+var_120]
+  STORE ea=0x101346CBC text=STR             XZR, [SP,#0x1B0+var_118]
+  STORE ea=0x101346CF8 text=STR             X22, [SP,#0x1B0+var_1A8]
+  STORE ea=0x101346E10 text=STR             XZR, [SP,#0x1B0+var_C8]
+  STORE ea=0x101346E14 text=STR             D8, [SP,#0x1B0+var_C0]
+  STORE ea=0x101346E18 text=STR             XZR, [SP,#0x1B0+var_90]
+  STORE ea=0x101346E1C text=STR             D8, [SP,#0x1B0+var_88]
+  STORE ea=0x101346E24 text=STR             W8, [SP,#0x1B0+var_80]
+  STORE ea=0x101346E70 text=STR             W9, [X19,#8]
+  STORE ea=0x101346E94 text=STR             X20, [X8]
+  STORE ea=0x101346E98 text=STR             W28, [X8,#8]
+  STORE ea=0x101346EA0 text=STR             X8, [SP,#0x1B0+var_140]
+  STORE ea=0x101346F0C text=STR             W8, [X19,#8]
+  STORE ea=0x101346F1C text=STR             W9, [SP,#0x1B0+var_150]
+  STORE ea=0x101346F38 text=STR             X28, [X8,X22,LSL#3]
+  STORE ea=0x101347020 text=STR             X8, [SP,#0x1B0+var_140]
+  STORE ea=0x101347064 text=STR             X8, [SP,#0x1B0+var_160]
+  STORE ea=0x1013470EC text=STR             X23, [SP,#0x1B0+var_1A0]
+  STORE ea=0x101347104 text=STR             WZR, [SP,#0x1B0+var_128]
+  STORE ea=0x101347108 text=STRB            WZR, [SP,#0x1B0+var_120]
+  STORE ea=0x101347110 text=STR             XZR, [SP,#0x1B0+var_118]
+  STORE ea=0x1013471C4 text=STR             X9, [SP,#0x1B0+var_198]
+  STORE ea=0x1013471CC text=STR             X9, [SP,#0x1B0+var_188]
+  STORE ea=0x1013471DC text=STR             W11, [SP,#0x1B0+var_190]
+  STORE ea=0x1013471E8 text=STR             X24, [X8,X25,LSL#3]
+  STORE ea=0x101347244 text=STR             X13, [SP,#0x1B0+var_180]
+  STORE ea=0x10134725C text=STR             XZR, [SP,#0x1B0+var_C8]
+  STORE ea=0x101347260 text=STR             D8, [SP,#0x1B0+var_C0]
+  STORE ea=0x101347264 text=STR             XZR, [SP,#0x1B0+var_90]
+  STORE ea=0x101347268 text=STR             D8, [SP,#0x1B0+var_88]
+  STORE ea=0x101347270 text=STR             W8, [SP,#0x1B0+var_80]
+  STORE ea=0x1013472C0 text=STR             W9, [X19,#8]
+  STORE ea=0x1013472E4 text=STR             X23, [X8]
+  STORE ea=0x1013472E8 text=STR             W24, [X8,#8]
+  STORE ea=0x1013472F4 text=STR             X8, [SP,#0x1B0+var_140]
+  STORE ea=0x101347364 text=STR             W8, [X19,#8]
+  STORE ea=0x10134737C text=STR             W9, [SP,#0x1B0+var_150]
+  STORE ea=0x101347474 text=STR             X8, [SP,#0x1B0+var_140]
+  STORE ea=0x1013474C0 text=STR             X19, [SP,#0x1B0+var_140]
+  STORE ea=0x1013474D8 text=STR             X0, [X19,#0x70]
+  STORE ea=0x1013474F0 text=STR             X8, [X19,#0x38]
+
+OWNER_FUNCTION name=FArrayProperty_RegisterTypeDescriptor start=0x10139C710 end=0x10139C738 size=0x28
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x10139C710 size=0x8 mnemonic=ADRL text=ADRL            X1, aFarrayproperty; "FArrayProperty"
+  INS ea=0x10139C718 size=0x8 mnemonic=ADRL text=ADRL            X5, FArrayProperty_CreateRegistrationDescriptor
+  INS ea=0x10139C720 size=0x4 mnemonic=ADD text=ADD             X0, X19, #0xB8
+  INS ea=0x10139C724 size=0x4 mnemonic=ADD text=ADD             X4, X19, #0x78 ; 'x'
+  INS ea=0x10139C728 size=0x4 mnemonic=MOV text=MOV             W2, #0x200000
+  INS ea=0x10139C72C size=0x8 mnemonic=MOV text=MOV             W3, #0x208001
+  INS ea=0x10139C734 size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x10139C718 text=ADRL            X5, FArrayProperty_CreateRegistrationDescriptor
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_1013ED0D8 start=0x1013ED0D8 end=0x1013ED104 size=0x2C
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x1013ED0D8 size=0x8 mnemonic=ADRL text=ADRL            X1, aFmulticastspar_0; "FMulticastSparseDelegateProperty"
+  INS ea=0x1013ED0E0 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013B4334
+  INS ea=0x1013ED0E8 size=0xC mnemonic=MOV text=MOV             X3, #0x8000002008001
+  INS ea=0x1013ED0F4 size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x3F0
+  INS ea=0x1013ED0F8 size=0x4 mnemonic=ADD text=ADD             X4, X19, #0x370
+  INS ea=0x1013ED0FC size=0x4 mnemonic=MOV text=MOV             X2, #0x8000000000000
+  INS ea=0x1013ED100 size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x1013ED0E0 text=ADRL            X5, sub_1013B4334
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_1013ED104 start=0x1013ED104 end=0x1013ED130 size=0x2C
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x1013ED104 size=0x8 mnemonic=ADRL text=ADRL            X1, aF_1351; "F"
+  INS ea=0x1013ED10C size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013B3A38
+  INS ea=0x1013ED114 size=0xC mnemonic=MOV text=MOV             X3, #0x4000002008001
+  INS ea=0x1013ED120 size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x3B8
+  INS ea=0x1013ED124 size=0x4 mnemonic=ADD text=ADD             X4, X19, #0x378
+  INS ea=0x1013ED128 size=0x4 mnemonic=MOV text=MOV             X2, #0x4000000000000
+  INS ea=0x1013ED12C size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x1013ED10C text=ADRL            X5, sub_1013B3A38
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_1013ED130 start=0x1013ED130 end=0x1013ED158 size=0x28
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x1013ED130 size=0x4 mnemonic=MOV text=MOV             X4, X0
+  INS ea=0x1013ED134 size=0x8 mnemonic=ADRL text=ADRL            X1, aFboolproperty; "FBoolProperty"
+  INS ea=0x1013ED13C size=0x8 mnemonic=ADRL text=ADRL            X5, sub_10139ECCC
+  INS ea=0x1013ED144 size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x210
+  INS ea=0x1013ED148 size=0x4 mnemonic=MOV text=MOV             W2, #0x20000
+  INS ea=0x1013ED14C size=0x8 mnemonic=MOV text=MOV             W3, #0x28001
+  INS ea=0x1013ED154 size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x1013ED13C text=ADRL            X5, sub_10139ECCC
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_1013ED178 start=0x1013ED178 end=0x1013ED1A4 size=0x2C
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x1013ED178 size=0x8 mnemonic=ADRL text=ADRL            X1, aF_1613; "F"
+  INS ea=0x1013ED180 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013C6630
+  INS ea=0x1013ED188 size=0xC mnemonic=MOV text=MOV             X3, #0x224008001
+  INS ea=0x1013ED194 size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x740
+  INS ea=0x1013ED198 size=0x4 mnemonic=ADD text=ADD             X4, X19, #0x780
+  INS ea=0x1013ED19C size=0x4 mnemonic=MOV text=MOV             X2, #0x200000000
+  INS ea=0x1013ED1A0 size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x1013ED180 text=ADRL            X5, sub_1013C6630
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_1013ED1A4 start=0x1013ED1A4 end=0x1013ED1D0 size=0x2C
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x1013ED1A4 size=0x8 mnemonic=ADRL text=ADRL            X1, aFdoublepropert; "FDoubleProperty"
+  INS ea=0x1013ED1AC size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013B5630
+  INS ea=0x1013ED1B4 size=0xC mnemonic=MOV text=MOV             X3, #0x101008001
+  INS ea=0x1013ED1C0 size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x658
+  INS ea=0x1013ED1C4 size=0x4 mnemonic=ADD text=ADD             X4, X19, #0x418
+  INS ea=0x1013ED1C8 size=0x4 mnemonic=MOV text=MOV             X2, #0x100000000
+  INS ea=0x1013ED1CC size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x1013ED1AC text=ADRL            X5, sub_1013B5630
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_1013ED1D0 start=0x1013ED1D0 end=0x1013ED1F8 size=0x28
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x1013ED1D0 size=0x8 mnemonic=ADRL text=ADRL            X1, aF_1352; "F"
+  INS ea=0x1013ED1D8 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013B5190
+  INS ea=0x1013ED1E0 size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x578
+  INS ea=0x1013ED1E4 size=0x4 mnemonic=ADD text=ADD             X4, X19, #0x438
+  INS ea=0x1013ED1E8 size=0x4 mnemonic=MOV text=MOV             W2, #0x40000
+  INS ea=0x1013ED1EC size=0x8 mnemonic=MOV text=MOV             W3, #0x1048001
+  INS ea=0x1013ED1F4 size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x1013ED1D8 text=ADRL            X5, sub_1013B5190
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_1013ED1F8 start=0x1013ED1F8 end=0x1013ED220 size=0x28
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x1013ED1F8 size=0x8 mnemonic=ADRL text=ADRL            X1, aFint64property; "FInt64Property"
+  INS ea=0x1013ED200 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013B5068
+  INS ea=0x1013ED208 size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x540
+  INS ea=0x1013ED20C size=0x4 mnemonic=ADD text=ADD             X4, X19, #0x440
+  INS ea=0x1013ED210 size=0x4 mnemonic=MOV text=MOV             W2, #0x400000
+  INS ea=0x1013ED214 size=0x8 mnemonic=MOV text=MOV             W3, #0x1408001
+  INS ea=0x1013ED21C size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x1013ED200 text=ADRL            X5, sub_1013B5068
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_1013ED220 start=0x1013ED220 end=0x1013ED248 size=0x28
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x1013ED220 size=0x8 mnemonic=ADRL text=ADRL            X1, aFint16property; "FInt16Property"
+  INS ea=0x1013ED228 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013B4E18
+  INS ea=0x1013ED230 size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x4D0
+  INS ea=0x1013ED234 size=0x4 mnemonic=ADD text=ADD             X4, X19, #0x450
+  INS ea=0x1013ED238 size=0x4 mnemonic=MOV text=MOV             W2, #0x80000000
+  INS ea=0x1013ED23C size=0x8 mnemonic=MOV text=MOV             W3, #0x81008001
+  INS ea=0x1013ED244 size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x1013ED228 text=ADRL            X5, sub_1013B4E18
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_1013ED248 start=0x1013ED248 end=0x1013ED270 size=0x28
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x1013ED248 size=0x4 mnemonic=MOV text=MOV             X4, X0
+  INS ea=0x1013ED24C size=0x8 mnemonic=ADRL text=ADRL            X1, aFmapproperty; "FMapProperty"
+  INS ea=0x1013ED254 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013A8FD0
+  INS ea=0x1013ED25C size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x348
+  INS ea=0x1013ED260 size=0x4 mnemonic=MOV text=MOV             X2, #0x400000000000
+  INS ea=0x1013ED264 size=0x8 mnemonic=MOV text=MOV             X3, #0x400000008001
+  INS ea=0x1013ED26C size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x1013ED254 text=ADRL            X5, sub_1013A8FD0
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_1013ED270 start=0x1013ED270 end=0x1013ED298 size=0x28
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x1013ED270 size=0x4 mnemonic=MOV text=MOV             X4, X0
+  INS ea=0x1013ED274 size=0x8 mnemonic=ADRL text=ADRL            X1, aFobjectpropert_1; "FObjectProperty"
+  INS ea=0x1013ED27C size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013B6914
+  INS ea=0x1013ED284 size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x6C8
+  INS ea=0x1013ED288 size=0x4 mnemonic=MOV text=MOV             W2, #0x10000
+  INS ea=0x1013ED28C size=0x8 mnemonic=MOV text=MOV             W3, #0x4018001
+  INS ea=0x1013ED294 size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x1013ED27C text=ADRL            X5, sub_1013B6914
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_1013ED298 start=0x1013ED298 end=0x1013ED2C0 size=0x28
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x1013ED298 size=0x4 mnemonic=MOV text=MOV             X4, X0
+  INS ea=0x1013ED29C size=0x8 mnemonic=ADRL text=ADRL            X1, aFoptionalprope; "FOptionalProperty"
+  INS ea=0x1013ED2A4 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013B838C
+  INS ea=0x1013ED2AC size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x6F0
+  INS ea=0x1013ED2B0 size=0x4 mnemonic=MOV text=MOV             X2, #0x100000000000000
+  INS ea=0x1013ED2B4 size=0x8 mnemonic=MOV text=MOV             X3, #0x100000000008001
+  INS ea=0x1013ED2BC size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x1013ED2A4 text=ADRL            X5, sub_1013B838C
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_1013ED2C0 start=0x1013ED2C0 end=0x1013ED2E8 size=0x28
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x1013ED2C0 size=0x4 mnemonic=MOV text=MOV             X4, X0
+  INS ea=0x1013ED2C4 size=0x8 mnemonic=ADRL text=ADRL            X1, aF_51; "F"
+  INS ea=0x1013ED2CC size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013C20A8
+  INS ea=0x1013ED2D4 size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x708
+  INS ea=0x1013ED2D8 size=0x4 mnemonic=MOV text=MOV             X2, #0x800000000000
+  INS ea=0x1013ED2DC size=0x8 mnemonic=MOV text=MOV             X3, #0x800000008001
+  INS ea=0x1013ED2E4 size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x1013ED2CC text=ADRL            X5, sub_1013C20A8
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_1013ED2E8 start=0x1013ED2E8 end=0x1013ED310 size=0x28
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x1013ED2E8 size=0x4 mnemonic=MOV text=MOV             X4, X0
+  INS ea=0x1013ED2EC size=0x8 mnemonic=ADRL text=ADRL            X1, aFweakobjectpro; "FWeakObjectProperty"
+  INS ea=0x1013ED2F4 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013CC130
+  INS ea=0x1013ED2FC size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x788
+  INS ea=0x1013ED300 size=0x4 mnemonic=MOV text=MOV             W2, #0x8000000
+  INS ea=0x1013ED304 size=0x8 mnemonic=MOV text=MOV             W3, #0xC008001
+  INS ea=0x1013ED30C size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x1013ED2F4 text=ADRL            X5, sub_1013CC130
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_1013ED310 start=0x1013ED310 end=0x1013ED338 size=0x28
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x1013ED310 size=0x4 mnemonic=MOV text=MOV             X4, X0
+  INS ea=0x1013ED314 size=0x8 mnemonic=ADRL text=ADRL            X1, aFsoftobjectpro; "FSoftObjectProperty"
+  INS ea=0x1013ED31C size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013C6FA0
+  INS ea=0x1013ED324 size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x778
+  INS ea=0x1013ED328 size=0x4 mnemonic=MOV text=MOV             W2, #0x20000000
+  INS ea=0x1013ED32C size=0x8 mnemonic=MOV text=MOV             W3, #0x24008001
+  INS ea=0x1013ED334 size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x1013ED31C text=ADRL            X5, sub_1013C6FA0
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_1013ED338 start=0x1013ED338 end=0x1013ED360 size=0x28
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x1013ED338 size=0x4 mnemonic=MOV text=MOV             X4, X0
+  INS ea=0x1013ED33C size=0x8 mnemonic=ADRL text=ADRL            X1, aF_52; "F"
+  INS ea=0x1013ED344 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013C8ACC
+  INS ea=0x1013ED34C size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x760
+  INS ea=0x1013ED350 size=0x4 mnemonic=MOV text=MOV             W2, #0x100000
+  INS ea=0x1013ED354 size=0x8 mnemonic=MOV text=MOV             W3, #0x108001
+  INS ea=0x1013ED35C size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x1013ED344 text=ADRL            X5, sub_1013C8ACC
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_1013ED388 start=0x1013ED388 end=0x1013ED3B0 size=0x28
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x1013ED388 size=0x4 mnemonic=MOV text=MOV             X4, X0
+  INS ea=0x1013ED38C size=0x8 mnemonic=ADRL text=ADRL            X1, aF_53; "F"
+  INS ea=0x1013ED394 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013A6AF0
+  INS ea=0x1013ED39C size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x320
+  INS ea=0x1013ED3A0 size=0x4 mnemonic=MOV text=MOV             W2, #0x10000000
+  INS ea=0x1013ED3A4 size=0x8 mnemonic=MOV text=MOV             W3, #0x14008001
+  INS ea=0x1013ED3AC size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x1013ED394 text=ADRL            X5, sub_1013A6AF0
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_1013ED3B0 start=0x1013ED3B0 end=0x1013ED3D8 size=0x28
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x1013ED3B0 size=0x4 mnemonic=MOV text=MOV             X4, X0
+  INS ea=0x1013ED3B4 size=0x8 mnemonic=ADRL text=ADRL            X1, aFdelegateprope; "FDelegateProperty"
+  INS ea=0x1013ED3BC size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013A3C50
+  INS ea=0x1013ED3C4 size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x2B8
+  INS ea=0x1013ED3C8 size=0x4 mnemonic=MOV text=MOV             W2, #0x800000
+  INS ea=0x1013ED3CC size=0x8 mnemonic=MOV text=MOV             W3, #0x808001
+  INS ea=0x1013ED3D4 size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x1013ED3BC text=ADRL            X5, sub_1013A3C50
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_1013ED3D8 start=0x1013ED3D8 end=0x1013ED400 size=0x28
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x1013ED3D8 size=0x8 mnemonic=ADRL text=ADRL            X1, aFclassproperty; "FClassProperty"
+  INS ea=0x1013ED3E0 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013A2DF0
+  INS ea=0x1013ED3E8 size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x280
+  INS ea=0x1013ED3EC size=0x4 mnemonic=ADD text=ADD             X4, X19, #0x780
+  INS ea=0x1013ED3F0 size=0x4 mnemonic=MOV text=MOV             W2, #0x400
+  INS ea=0x1013ED3F4 size=0x8 mnemonic=MOV text=MOV             W3, #0x4018401
+  INS ea=0x1013ED3FC size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x1013ED3E0 text=ADRL            X5, sub_1013A2DF0
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_1013ED400 start=0x1013ED400 end=0x1013ED424 size=0x24
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x1013ED400 size=0x4 mnemonic=MOV text=MOV             X4, X0
+  INS ea=0x1013ED404 size=0x8 mnemonic=ADRL text=ADRL            X1, aF_54; "F"
+  INS ea=0x1013ED40C size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013B43F0
+  INS ea=0x1013ED414 size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x428
+  INS ea=0x1013ED418 size=0x4 mnemonic=MOV text=MOV             W2, #0x2000
+  INS ea=0x1013ED41C size=0x4 mnemonic=MOV text=MOV             W3, #0xA001
+  INS ea=0x1013ED420 size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x1013ED40C text=ADRL            X5, sub_1013B43F0
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_1013ED424 start=0x1013ED424 end=0x1013ED448 size=0x24
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x1013ED424 size=0x4 mnemonic=MOV text=MOV             X4, X0
+  INS ea=0x1013ED428 size=0x8 mnemonic=ADRL text=ADRL            X1, aF_55; "F"
+  INS ea=0x1013ED430 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013A5B74
+  INS ea=0x1013ED438 size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x2E8
+  INS ea=0x1013ED43C size=0x4 mnemonic=MOV text=MOV             W2, #0x1000
+  INS ea=0x1013ED440 size=0x4 mnemonic=MOV text=MOV             W3, #0x9001
+  INS ea=0x1013ED444 size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x1013ED430 text=ADRL            X5, sub_1013A5B74
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_10143A76C start=0x10143A76C end=0x10143A794 size=0x28
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x10143A76C size=0x4 mnemonic=MOV text=MOV             X4, X0
+  INS ea=0x10143A770 size=0x8 mnemonic=ADRL text=ADRL            X1, aFtextproperty; "FTextProperty"
+  INS ea=0x10143A778 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1014045FC
+  INS ea=0x10143A780 size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x268
+  INS ea=0x10143A784 size=0x4 mnemonic=MOV text=MOV             W2, #0x40000000
+  INS ea=0x10143A788 size=0x8 mnemonic=MOV text=MOV             W3, #0x40008001
+  INS ea=0x10143A790 size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x10143A778 text=ADRL            X5, sub_1014045FC
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_10143A794 start=0x10143A794 end=0x10143A7B8 size=0x24
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=7
+  INSTRUCTIONS_DECODED=7
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x10143A794 size=0x4 mnemonic=MOV text=MOV             X4, X0
+  INS ea=0x10143A798 size=0x8 mnemonic=ADRL text=ADRL            X1, aF_56; "F"
+  INS ea=0x10143A7A0 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_10140293C
+  INS ea=0x10143A7A8 size=0x4 mnemonic=ADD text=ADD             X0, X19, #0x230
+  INS ea=0x10143A7AC size=0x4 mnemonic=MOV text=MOV             W2, #0x4000
+  INS ea=0x10143A7B0 size=0x4 mnemonic=MOV text=MOV             W3, #0xC001
+  INS ea=0x10143A7B4 size=0x4 mnemonic=B target=0x1012D6800 text=B               j_FProperty_RegisterTypeDescriptor
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x10143A7A0 text=ADRL            X5, sub_10140293C
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_109E722F4 start=0x109E722F4 end=0x109E72358 size=0x64
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=22
+  INSTRUCTIONS_DECODED=22
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x109E722F4 size=0x4 mnemonic=STP text=STP             X20, X19, [SP,#-0x10+var_10]!
+  INS ea=0x109E722F8 size=0x4 mnemonic=STP text=STP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E722FC size=0x4 mnemonic=ADD text=ADD             X29, SP, #0x10
+  INS ea=0x109E72300 size=0x8 mnemonic=ADRL text=ADRL            X19, byte_10D21B908
+  INS ea=0x109E72308 size=0x4 mnemonic=BL target=0x107C07528 text=BL              sub_107C07528
+  INS ea=0x109E7230C size=0x4 mnemonic=CBZ target=0x109E72350 text=CBZ             W0, loc_109E72350
+  INS ea=0x109E72310 size=0x4 mnemonic=BL target=0x107C0738C text=BL              sub_107C0738C
+  INS ea=0x109E72314 size=0x8 mnemonic=ADRL text=ADRL            X1, aF_1017; "F"
+  INS ea=0x109E7231C size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013A0634
+  INS ea=0x109E72324 size=0x4 mnemonic=ADD text=ADD             X0, X19, #(unk_10D21BB50 - 0x10D21B908)
+  INS ea=0x109E72328 size=0x4 mnemonic=ADD text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B908)
+  INS ea=0x109E7232C size=0x4 mnemonic=MOV text=MOV             W2, #0x40 ; '@'
+  INS ea=0x109E72330 size=0x4 mnemonic=MOV text=MOV             W3, #0x8041
+  INS ea=0x109E72334 size=0x4 mnemonic=BL target=0x107C07530 text=BL              sub_107C07530
+  INS ea=0x109E72338 size=0x4 mnemonic=BL target=0x107C07514 text=BL              sub_107C07514
+  INS ea=0x109E7233C size=0x4 mnemonic=ADD text=ADD             X1, X19, #(unk_10D21BB50 - 0x10D21B908); obj
+  INS ea=0x109E72340 size=0x4 mnemonic=BL target=0x109FDCF54 text=BL              ___cxa_atexit
+  INS ea=0x109E72344 size=0x4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x109E72348 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E7234C size=0x4 mnemonic=B target=0x107C0752C text=B               sub_107C0752C
+  INS ea=0x109E72350 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72354 size=0x4 mnemonic=B target=0x107C07524 text=B               sub_107C07524
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x109E7231C text=ADRL            X5, sub_1013A0634
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_109E72358 start=0x109E72358 end=0x109E723BC size=0x64
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=22
+  INSTRUCTIONS_DECODED=22
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x109E72358 size=0x4 mnemonic=STP text=STP             X20, X19, [SP,#-0x10+var_10]!
+  INS ea=0x109E7235C size=0x4 mnemonic=STP text=STP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72360 size=0x4 mnemonic=ADD text=ADD             X29, SP, #0x10
+  INS ea=0x109E72364 size=0x8 mnemonic=ADRL text=ADRL            X19, byte_10D21B908
+  INS ea=0x109E7236C size=0x4 mnemonic=BL target=0x107C07528 text=BL              sub_107C07528
+  INS ea=0x109E72370 size=0x4 mnemonic=CBZ target=0x109E723B4 text=CBZ             W0, loc_109E723B4
+  INS ea=0x109E72374 size=0x4 mnemonic=BL target=0x107C0738C text=BL              sub_107C0738C
+  INS ea=0x109E72378 size=0x8 mnemonic=ADRL text=ADRL            X1, aF_1017; "F"
+  INS ea=0x109E72380 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013A0634
+  INS ea=0x109E72388 size=0x4 mnemonic=ADD text=ADD             X0, X19, #(unk_10D21BB50 - 0x10D21B908)
+  INS ea=0x109E7238C size=0x4 mnemonic=ADD text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B908)
+  INS ea=0x109E72390 size=0x4 mnemonic=MOV text=MOV             W2, #0x40 ; '@'
+  INS ea=0x109E72394 size=0x4 mnemonic=MOV text=MOV             W3, #0x8041
+  INS ea=0x109E72398 size=0x4 mnemonic=BL target=0x107C07530 text=BL              sub_107C07530
+  INS ea=0x109E7239C size=0x4 mnemonic=BL target=0x107C07514 text=BL              sub_107C07514
+  INS ea=0x109E723A0 size=0x4 mnemonic=ADD text=ADD             X1, X19, #(unk_10D21BB50 - 0x10D21B908); obj
+  INS ea=0x109E723A4 size=0x4 mnemonic=BL target=0x109FDCF54 text=BL              ___cxa_atexit
+  INS ea=0x109E723A8 size=0x4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x109E723AC size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E723B0 size=0x4 mnemonic=B target=0x107C0752C text=B               sub_107C0752C
+  INS ea=0x109E723B4 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E723B8 size=0x4 mnemonic=B target=0x107C07524 text=B               sub_107C07524
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x109E72380 text=ADRL            X5, sub_1013A0634
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_109E72A4C start=0x109E72A4C end=0x109E72AB0 size=0x64
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=22
+  INSTRUCTIONS_DECODED=22
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x109E72A4C size=0x4 mnemonic=STP text=STP             X20, X19, [SP,#-0x10+var_10]!
+  INS ea=0x109E72A50 size=0x4 mnemonic=STP text=STP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72A54 size=0x4 mnemonic=ADD text=ADD             X29, SP, #0x10
+  INS ea=0x109E72A58 size=0x8 mnemonic=ADRL text=ADRL            X19, byte_10D21B978
+  INS ea=0x109E72A60 size=0x4 mnemonic=BL target=0x107C07528 text=BL              sub_107C07528
+  INS ea=0x109E72A64 size=0x4 mnemonic=CBZ target=0x109E72AA8 text=CBZ             W0, loc_109E72AA8
+  INS ea=0x109E72A68 size=0x4 mnemonic=BL target=0x107C0738C text=BL              sub_107C0738C
+  INS ea=0x109E72A6C size=0x8 mnemonic=ADRL text=ADRL            X1, aFint8property; "FInt8Property"
+  INS ea=0x109E72A74 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013B4CF0
+  INS ea=0x109E72A7C size=0x4 mnemonic=ADD text=ADD             X0, X19, #(unk_10D21BE10 - 0x10D21B978)
+  INS ea=0x109E72A80 size=0x4 mnemonic=ADD text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B978)
+  INS ea=0x109E72A84 size=0x4 mnemonic=MOV text=MOV             W2, #2
+  INS ea=0x109E72A88 size=0x4 mnemonic=MOV text=MOV             W3, #0x8003
+  INS ea=0x109E72A8C size=0x4 mnemonic=BL target=0x107C07530 text=BL              sub_107C07530
+  INS ea=0x109E72A90 size=0x4 mnemonic=BL target=0x107C07514 text=BL              sub_107C07514
+  INS ea=0x109E72A94 size=0x4 mnemonic=ADD text=ADD             X1, X19, #(unk_10D21BE10 - 0x10D21B978); obj
+  INS ea=0x109E72A98 size=0x4 mnemonic=BL target=0x109FDCF54 text=BL              ___cxa_atexit
+  INS ea=0x109E72A9C size=0x4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x109E72AA0 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72AA4 size=0x4 mnemonic=B target=0x107C0752C text=B               sub_107C0752C
+  INS ea=0x109E72AA8 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72AAC size=0x4 mnemonic=B target=0x107C07524 text=B               sub_107C07524
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x109E72A74 text=ADRL            X5, sub_1013B4CF0
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_109E72AB0 start=0x109E72AB0 end=0x109E72B14 size=0x64
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=22
+  INSTRUCTIONS_DECODED=22
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x109E72AB0 size=0x4 mnemonic=STP text=STP             X20, X19, [SP,#-0x10+var_10]!
+  INS ea=0x109E72AB4 size=0x4 mnemonic=STP text=STP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72AB8 size=0x4 mnemonic=ADD text=ADD             X29, SP, #0x10
+  INS ea=0x109E72ABC size=0x8 mnemonic=ADRL text=ADRL            X19, byte_10D21B978
+  INS ea=0x109E72AC4 size=0x4 mnemonic=BL target=0x107C07528 text=BL              sub_107C07528
+  INS ea=0x109E72AC8 size=0x4 mnemonic=CBZ target=0x109E72B0C text=CBZ             W0, loc_109E72B0C
+  INS ea=0x109E72ACC size=0x4 mnemonic=BL target=0x107C0738C text=BL              sub_107C0738C
+  INS ea=0x109E72AD0 size=0x8 mnemonic=ADRL text=ADRL            X1, aFint8property; "FInt8Property"
+  INS ea=0x109E72AD8 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013B4CF0
+  INS ea=0x109E72AE0 size=0x4 mnemonic=ADD text=ADD             X0, X19, #(unk_10D21BE10 - 0x10D21B978)
+  INS ea=0x109E72AE4 size=0x4 mnemonic=ADD text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B978)
+  INS ea=0x109E72AE8 size=0x4 mnemonic=MOV text=MOV             W2, #2
+  INS ea=0x109E72AEC size=0x4 mnemonic=MOV text=MOV             W3, #0x8003
+  INS ea=0x109E72AF0 size=0x4 mnemonic=BL target=0x107C07530 text=BL              sub_107C07530
+  INS ea=0x109E72AF4 size=0x4 mnemonic=BL target=0x107C07514 text=BL              sub_107C07514
+  INS ea=0x109E72AF8 size=0x4 mnemonic=ADD text=ADD             X1, X19, #(unk_10D21BE10 - 0x10D21B978); obj
+  INS ea=0x109E72AFC size=0x4 mnemonic=BL target=0x109FDCF54 text=BL              ___cxa_atexit
+  INS ea=0x109E72B00 size=0x4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x109E72B04 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72B08 size=0x4 mnemonic=B target=0x107C0752C text=B               sub_107C0752C
+  INS ea=0x109E72B0C size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72B10 size=0x4 mnemonic=B target=0x107C07524 text=B               sub_107C07524
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x109E72AD8 text=ADRL            X5, sub_1013B4CF0
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_109E72B9C start=0x109E72B9C end=0x109E72C00 size=0x64
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=22
+  INSTRUCTIONS_DECODED=22
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x109E72B9C size=0x4 mnemonic=STP text=STP             X20, X19, [SP,#-0x10+var_10]!
+  INS ea=0x109E72BA0 size=0x4 mnemonic=STP text=STP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72BA4 size=0x4 mnemonic=ADD text=ADD             X29, SP, #0x10
+  INS ea=0x109E72BA8 size=0x8 mnemonic=ADRL text=ADRL            X19, byte_10D21B988
+  INS ea=0x109E72BB0 size=0x4 mnemonic=BL target=0x107C07528 text=BL              sub_107C07528
+  INS ea=0x109E72BB4 size=0x4 mnemonic=CBZ target=0x109E72BF8 text=CBZ             W0, loc_109E72BF8
+  INS ea=0x109E72BB8 size=0x4 mnemonic=BL target=0x107C0738C text=BL              sub_107C0738C
+  INS ea=0x109E72BBC size=0x8 mnemonic=ADRL text=ADRL            X1, aF_1018; "F"
+  INS ea=0x109E72BC4 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013B4F40
+  INS ea=0x109E72BCC size=0x4 mnemonic=ADD text=ADD             X0, X19, #(unk_10D21BE90 - 0x10D21B988)
+  INS ea=0x109E72BD0 size=0x4 mnemonic=ADD text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B988)
+  INS ea=0x109E72BD4 size=0x4 mnemonic=MOV text=MOV             W2, #0x80
+  INS ea=0x109E72BD8 size=0x4 mnemonic=MOV text=MOV             W3, #0x8081
+  INS ea=0x109E72BDC size=0x4 mnemonic=BL target=0x107C07530 text=BL              sub_107C07530
+  INS ea=0x109E72BE0 size=0x4 mnemonic=BL target=0x107C07514 text=BL              sub_107C07514
+  INS ea=0x109E72BE4 size=0x4 mnemonic=ADD text=ADD             X1, X19, #(unk_10D21BE90 - 0x10D21B988); obj
+  INS ea=0x109E72BE8 size=0x4 mnemonic=BL target=0x109FDCF54 text=BL              ___cxa_atexit
+  INS ea=0x109E72BEC size=0x4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x109E72BF0 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72BF4 size=0x4 mnemonic=B target=0x107C0752C text=B               sub_107C0752C
+  INS ea=0x109E72BF8 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72BFC size=0x4 mnemonic=B target=0x107C07524 text=B               sub_107C07524
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x109E72BC4 text=ADRL            X5, sub_1013B4F40
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_109E72C00 start=0x109E72C00 end=0x109E72C64 size=0x64
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=22
+  INSTRUCTIONS_DECODED=22
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x109E72C00 size=0x4 mnemonic=STP text=STP             X20, X19, [SP,#-0x10+var_10]!
+  INS ea=0x109E72C04 size=0x4 mnemonic=STP text=STP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72C08 size=0x4 mnemonic=ADD text=ADD             X29, SP, #0x10
+  INS ea=0x109E72C0C size=0x8 mnemonic=ADRL text=ADRL            X19, byte_10D21B988
+  INS ea=0x109E72C14 size=0x4 mnemonic=BL target=0x107C07528 text=BL              sub_107C07528
+  INS ea=0x109E72C18 size=0x4 mnemonic=CBZ target=0x109E72C5C text=CBZ             W0, loc_109E72C5C
+  INS ea=0x109E72C1C size=0x4 mnemonic=BL target=0x107C0738C text=BL              sub_107C0738C
+  INS ea=0x109E72C20 size=0x8 mnemonic=ADRL text=ADRL            X1, aF_1018; "F"
+  INS ea=0x109E72C28 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013B4F40
+  INS ea=0x109E72C30 size=0x4 mnemonic=ADD text=ADD             X0, X19, #(unk_10D21BE90 - 0x10D21B988)
+  INS ea=0x109E72C34 size=0x4 mnemonic=ADD text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B988)
+  INS ea=0x109E72C38 size=0x4 mnemonic=MOV text=MOV             W2, #0x80
+  INS ea=0x109E72C3C size=0x4 mnemonic=MOV text=MOV             W3, #0x8081
+  INS ea=0x109E72C40 size=0x4 mnemonic=BL target=0x107C07530 text=BL              sub_107C07530
+  INS ea=0x109E72C44 size=0x4 mnemonic=BL target=0x107C07514 text=BL              sub_107C07514
+  INS ea=0x109E72C48 size=0x4 mnemonic=ADD text=ADD             X1, X19, #(unk_10D21BE90 - 0x10D21B988); obj
+  INS ea=0x109E72C4C size=0x4 mnemonic=BL target=0x109FDCF54 text=BL              ___cxa_atexit
+  INS ea=0x109E72C50 size=0x4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x109E72C54 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72C58 size=0x4 mnemonic=B target=0x107C0752C text=B               sub_107C0752C
+  INS ea=0x109E72C5C size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72C60 size=0x4 mnemonic=B target=0x107C07524 text=B               sub_107C07524
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x109E72C28 text=ADRL            X5, sub_1013B4F40
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_109E72D74 start=0x109E72D74 end=0x109E72DD8 size=0x64
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=22
+  INSTRUCTIONS_DECODED=22
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x109E72D74 size=0x4 mnemonic=STP text=STP             X20, X19, [SP,#-0x10+var_10]!
+  INS ea=0x109E72D78 size=0x4 mnemonic=STP text=STP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72D7C size=0x4 mnemonic=ADD text=ADD             X29, SP, #0x10
+  INS ea=0x109E72D80 size=0x8 mnemonic=ADRL text=ADRL            X19, byte_10D21B9A0
+  INS ea=0x109E72D88 size=0x4 mnemonic=BL target=0x107C07528 text=BL              sub_107C07528
+  INS ea=0x109E72D8C size=0x4 mnemonic=CBZ target=0x109E72DD0 text=CBZ             W0, loc_109E72DD0
+  INS ea=0x109E72D90 size=0x4 mnemonic=BL target=0x107C0738C text=BL              sub_107C0738C
+  INS ea=0x109E72D94 size=0x8 mnemonic=ADRL text=ADRL            X1, aF_1609; "F"
+  INS ea=0x109E72D9C size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013B52B8
+  INS ea=0x109E72DA4 size=0x4 mnemonic=ADD text=ADD             X0, X19, #(unk_10D21BF50 - 0x10D21B9A0)
+  INS ea=0x109E72DA8 size=0x4 mnemonic=ADD text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B9A0)
+  INS ea=0x109E72DAC size=0x4 mnemonic=MOV text=MOV             W2, #0x800
+  INS ea=0x109E72DB0 size=0x4 mnemonic=MOV text=MOV             W3, #0x8801
+  INS ea=0x109E72DB4 size=0x4 mnemonic=BL target=0x107C07530 text=BL              sub_107C07530
+  INS ea=0x109E72DB8 size=0x4 mnemonic=BL target=0x107C07514 text=BL              sub_107C07514
+  INS ea=0x109E72DBC size=0x4 mnemonic=ADD text=ADD             X1, X19, #(unk_10D21BF50 - 0x10D21B9A0); obj
+  INS ea=0x109E72DC0 size=0x4 mnemonic=BL target=0x109FDCF54 text=BL              ___cxa_atexit
+  INS ea=0x109E72DC4 size=0x4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x109E72DC8 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72DCC size=0x4 mnemonic=B target=0x107C0752C text=B               sub_107C0752C
+  INS ea=0x109E72DD0 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72DD4 size=0x4 mnemonic=B target=0x107C07524 text=B               sub_107C07524
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x109E72D9C text=ADRL            X5, sub_1013B52B8
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_109E72DD8 start=0x109E72DD8 end=0x109E72E3C size=0x64
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=22
+  INSTRUCTIONS_DECODED=22
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x109E72DD8 size=0x4 mnemonic=STP text=STP             X20, X19, [SP,#-0x10+var_10]!
+  INS ea=0x109E72DDC size=0x4 mnemonic=STP text=STP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72DE0 size=0x4 mnemonic=ADD text=ADD             X29, SP, #0x10
+  INS ea=0x109E72DE4 size=0x8 mnemonic=ADRL text=ADRL            X19, byte_10D21B9A0
+  INS ea=0x109E72DEC size=0x4 mnemonic=BL target=0x107C07528 text=BL              sub_107C07528
+  INS ea=0x109E72DF0 size=0x4 mnemonic=CBZ target=0x109E72E34 text=CBZ             W0, loc_109E72E34
+  INS ea=0x109E72DF4 size=0x4 mnemonic=BL target=0x107C0738C text=BL              sub_107C0738C
+  INS ea=0x109E72DF8 size=0x8 mnemonic=ADRL text=ADRL            X1, aF_1609; "F"
+  INS ea=0x109E72E00 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013B52B8
+  INS ea=0x109E72E08 size=0x4 mnemonic=ADD text=ADD             X0, X19, #(unk_10D21BF50 - 0x10D21B9A0)
+  INS ea=0x109E72E0C size=0x4 mnemonic=ADD text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B9A0)
+  INS ea=0x109E72E10 size=0x4 mnemonic=MOV text=MOV             W2, #0x800
+  INS ea=0x109E72E14 size=0x4 mnemonic=MOV text=MOV             W3, #0x8801
+  INS ea=0x109E72E18 size=0x4 mnemonic=BL target=0x107C07530 text=BL              sub_107C07530
+  INS ea=0x109E72E1C size=0x4 mnemonic=BL target=0x107C07514 text=BL              sub_107C07514
+  INS ea=0x109E72E20 size=0x4 mnemonic=ADD text=ADD             X1, X19, #(unk_10D21BF50 - 0x10D21B9A0); obj
+  INS ea=0x109E72E24 size=0x4 mnemonic=BL target=0x109FDCF54 text=BL              ___cxa_atexit
+  INS ea=0x109E72E28 size=0x4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x109E72E2C size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72E30 size=0x4 mnemonic=B target=0x107C0752C text=B               sub_107C0752C
+  INS ea=0x109E72E34 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72E38 size=0x4 mnemonic=B target=0x107C07524 text=B               sub_107C07524
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x109E72E00 text=ADRL            X5, sub_1013B52B8
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_109E72E3C start=0x109E72E3C end=0x109E72EA0 size=0x64
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=22
+  INSTRUCTIONS_DECODED=22
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x109E72E3C size=0x4 mnemonic=STP text=STP             X20, X19, [SP,#-0x10+var_10]!
+  INS ea=0x109E72E40 size=0x4 mnemonic=STP text=STP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72E44 size=0x4 mnemonic=ADD text=ADD             X29, SP, #0x10
+  INS ea=0x109E72E48 size=0x8 mnemonic=ADRL text=ADRL            X19, byte_10D21B9A8
+  INS ea=0x109E72E50 size=0x4 mnemonic=BL target=0x107C07528 text=BL              sub_107C07528
+  INS ea=0x109E72E54 size=0x4 mnemonic=CBZ target=0x109E72E98 text=CBZ             W0, loc_109E72E98
+  INS ea=0x109E72E58 size=0x4 mnemonic=BL target=0x107C0738C text=BL              sub_107C0738C
+  INS ea=0x109E72E5C size=0x8 mnemonic=ADRL text=ADRL            X1, aF_1610; "F"
+  INS ea=0x109E72E64 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013B53E0
+  INS ea=0x109E72E6C size=0x4 mnemonic=ADD text=ADD             X0, X19, #(unk_10D21BF90 - 0x10D21B9A8)
+  INS ea=0x109E72E70 size=0x4 mnemonic=ADD text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B9A8)
+  INS ea=0x109E72E74 size=0x4 mnemonic=MOV text=MOV             W2, #0x200
+  INS ea=0x109E72E78 size=0x4 mnemonic=MOV text=MOV             W3, #0x8201
+  INS ea=0x109E72E7C size=0x4 mnemonic=BL target=0x107C07530 text=BL              sub_107C07530
+  INS ea=0x109E72E80 size=0x4 mnemonic=BL target=0x107C07514 text=BL              sub_107C07514
+  INS ea=0x109E72E84 size=0x4 mnemonic=ADD text=ADD             X1, X19, #(unk_10D21BF90 - 0x10D21B9A8); obj
+  INS ea=0x109E72E88 size=0x4 mnemonic=BL target=0x109FDCF54 text=BL              ___cxa_atexit
+  INS ea=0x109E72E8C size=0x4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x109E72E90 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72E94 size=0x4 mnemonic=B target=0x107C0752C text=B               sub_107C0752C
+  INS ea=0x109E72E98 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72E9C size=0x4 mnemonic=B target=0x107C07524 text=B               sub_107C07524
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x109E72E64 text=ADRL            X5, sub_1013B53E0
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_109E72EA0 start=0x109E72EA0 end=0x109E72F04 size=0x64
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=22
+  INSTRUCTIONS_DECODED=22
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x109E72EA0 size=0x4 mnemonic=STP text=STP             X20, X19, [SP,#-0x10+var_10]!
+  INS ea=0x109E72EA4 size=0x4 mnemonic=STP text=STP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72EA8 size=0x4 mnemonic=ADD text=ADD             X29, SP, #0x10
+  INS ea=0x109E72EAC size=0x8 mnemonic=ADRL text=ADRL            X19, byte_10D21B9A8
+  INS ea=0x109E72EB4 size=0x4 mnemonic=BL target=0x107C07528 text=BL              sub_107C07528
+  INS ea=0x109E72EB8 size=0x4 mnemonic=CBZ target=0x109E72EFC text=CBZ             W0, loc_109E72EFC
+  INS ea=0x109E72EBC size=0x4 mnemonic=BL target=0x107C0738C text=BL              sub_107C0738C
+  INS ea=0x109E72EC0 size=0x8 mnemonic=ADRL text=ADRL            X1, aF_1610; "F"
+  INS ea=0x109E72EC8 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013B53E0
+  INS ea=0x109E72ED0 size=0x4 mnemonic=ADD text=ADD             X0, X19, #(unk_10D21BF90 - 0x10D21B9A8)
+  INS ea=0x109E72ED4 size=0x4 mnemonic=ADD text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B9A8)
+  INS ea=0x109E72ED8 size=0x4 mnemonic=MOV text=MOV             W2, #0x200
+  INS ea=0x109E72EDC size=0x4 mnemonic=MOV text=MOV             W3, #0x8201
+  INS ea=0x109E72EE0 size=0x4 mnemonic=BL target=0x107C07530 text=BL              sub_107C07530
+  INS ea=0x109E72EE4 size=0x4 mnemonic=BL target=0x107C07514 text=BL              sub_107C07514
+  INS ea=0x109E72EE8 size=0x4 mnemonic=ADD text=ADD             X1, X19, #(unk_10D21BF90 - 0x10D21B9A8); obj
+  INS ea=0x109E72EEC size=0x4 mnemonic=BL target=0x109FDCF54 text=BL              ___cxa_atexit
+  INS ea=0x109E72EF0 size=0x4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x109E72EF4 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72EF8 size=0x4 mnemonic=B target=0x107C0752C text=B               sub_107C0752C
+  INS ea=0x109E72EFC size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72F00 size=0x4 mnemonic=B target=0x107C07524 text=B               sub_107C07524
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x109E72EC8 text=ADRL            X5, sub_1013B53E0
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_109E72F04 start=0x109E72F04 end=0x109E72F68 size=0x64
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=22
+  INSTRUCTIONS_DECODED=22
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x109E72F04 size=0x4 mnemonic=STP text=STP             X20, X19, [SP,#-0x10+var_10]!
+  INS ea=0x109E72F08 size=0x4 mnemonic=STP text=STP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72F0C size=0x4 mnemonic=ADD text=ADD             X29, SP, #0x10
+  INS ea=0x109E72F10 size=0x8 mnemonic=ADRL text=ADRL            X19, byte_10D21B9B0
+  INS ea=0x109E72F18 size=0x4 mnemonic=BL target=0x107C07528 text=BL              sub_107C07528
+  INS ea=0x109E72F1C size=0x4 mnemonic=CBZ target=0x109E72F60 text=CBZ             W0, loc_109E72F60
+  INS ea=0x109E72F20 size=0x4 mnemonic=BL target=0x107C0738C text=BL              sub_107C0738C
+  INS ea=0x109E72F24 size=0x8 mnemonic=ADRL text=ADRL            X1, aF_1611; "F"
+  INS ea=0x109E72F2C size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013B5508
+  INS ea=0x109E72F34 size=0x4 mnemonic=ADD text=ADD             X0, X19, #(unk_10D21BFD0 - 0x10D21B9B0)
+  INS ea=0x109E72F38 size=0x4 mnemonic=ADD text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B9B0)
+  INS ea=0x109E72F3C size=0x4 mnemonic=MOV text=MOV             W2, #0x100
+  INS ea=0x109E72F40 size=0x4 mnemonic=MOV text=MOV             W3, #0x8101
+  INS ea=0x109E72F44 size=0x4 mnemonic=BL target=0x107C07530 text=BL              sub_107C07530
+  INS ea=0x109E72F48 size=0x4 mnemonic=BL target=0x107C07514 text=BL              sub_107C07514
+  INS ea=0x109E72F4C size=0x4 mnemonic=ADD text=ADD             X1, X19, #(unk_10D21BFD0 - 0x10D21B9B0); obj
+  INS ea=0x109E72F50 size=0x4 mnemonic=BL target=0x109FDCF54 text=BL              ___cxa_atexit
+  INS ea=0x109E72F54 size=0x4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x109E72F58 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72F5C size=0x4 mnemonic=B target=0x107C0752C text=B               sub_107C0752C
+  INS ea=0x109E72F60 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72F64 size=0x4 mnemonic=B target=0x107C07524 text=B               sub_107C07524
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x109E72F2C text=ADRL            X5, sub_1013B5508
+  STORE_INSTRUCTIONS=0
+
+OWNER_FUNCTION name=sub_109E72F68 start=0x109E72F68 end=0x109E72FCC size=0x64
+  DISASSEMBLY_STATUS=OK
+  INSTRUCTIONS_TOTAL=22
+  INSTRUCTIONS_DECODED=22
+  DECODE_ERRORS=0
+  TRUNCATED=NO
+  INS ea=0x109E72F68 size=0x4 mnemonic=STP text=STP             X20, X19, [SP,#-0x10+var_10]!
+  INS ea=0x109E72F6C size=0x4 mnemonic=STP text=STP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72F70 size=0x4 mnemonic=ADD text=ADD             X29, SP, #0x10
+  INS ea=0x109E72F74 size=0x8 mnemonic=ADRL text=ADRL            X19, byte_10D21B9B0
+  INS ea=0x109E72F7C size=0x4 mnemonic=BL target=0x107C07528 text=BL              sub_107C07528
+  INS ea=0x109E72F80 size=0x4 mnemonic=CBZ target=0x109E72FC4 text=CBZ             W0, loc_109E72FC4
+  INS ea=0x109E72F84 size=0x4 mnemonic=BL target=0x107C0738C text=BL              sub_107C0738C
+  INS ea=0x109E72F88 size=0x8 mnemonic=ADRL text=ADRL            X1, aF_1611; "F"
+  INS ea=0x109E72F90 size=0x8 mnemonic=ADRL text=ADRL            X5, sub_1013B5508
+  INS ea=0x109E72F98 size=0x4 mnemonic=ADD text=ADD             X0, X19, #(unk_10D21BFD0 - 0x10D21B9B0)
+  INS ea=0x109E72F9C size=0x4 mnemonic=ADD text=ADD             X4, X19, #(unk_10D21BDD0 - 0x10D21B9B0)
+  INS ea=0x109E72FA0 size=0x4 mnemonic=MOV text=MOV             W2, #0x100
+  INS ea=0x109E72FA4 size=0x4 mnemonic=MOV text=MOV             W3, #0x8101
+  INS ea=0x109E72FA8 size=0x4 mnemonic=BL target=0x107C07530 text=BL              sub_107C07530
+  INS ea=0x109E72FAC size=0x4 mnemonic=BL target=0x107C07514 text=BL              sub_107C07514
+  INS ea=0x109E72FB0 size=0x4 mnemonic=ADD text=ADD             X1, X19, #(unk_10D21BFD0 - 0x10D21B9B0); obj
+  INS ea=0x109E72FB4 size=0x4 mnemonic=BL target=0x109FDCF54 text=BL              ___cxa_atexit
+  INS ea=0x109E72FB8 size=0x4 mnemonic=MOV text=MOV             X0, X19
+  INS ea=0x109E72FBC size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72FC0 size=0x4 mnemonic=B target=0x107C0752C text=B               sub_107C0752C
+  INS ea=0x109E72FC4 size=0x4 mnemonic=LDP text=LDP             X29, X30, [SP,#0x10+var_s0]
+  INS ea=0x109E72FC8 size=0x4 mnemonic=B target=0x107C07524 text=B               sub_107C07524
+  X5_W5_INSTRUCTIONS=1
+  X5_USE ea=0x109E72F90 text=ADRL            X5, sub_1013B5508
+  STORE_INSTRUCTIONS=0
+
+D. ALL DIRECT CONTROL TRANSFERS AFTER EACH ADRL X5 REFERENCE
+No transfer is selected as 'the helper'. Every decoded direct B, BL, B., CBZ, CBNZ, TBZ and TBNZ target after each ADRL is listed.
+Register-indirect transfers such as BR/BLR remain visible in the owner disassembly and are not assigned a guessed destination.
+TRANSFER xref_class=EnumProperty xref_from=0x10132AEE4 owner=0x10132AED8 site=0x10132AEFC mnemonic=B target=0x1012D9708 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=FProperty_RegisterTypeDescriptor start=0x1012D9708 end=0x1012D97E8 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=FieldPathProperty xref_from=0x10132AE3C owner=0x10132AE30 site=0x10132AE54 mnemonic=B target=0x1012D9708 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=FProperty_RegisterTypeDescriptor start=0x1012D9708 end=0x1012D97E8 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=ArrayProperty xref_from=0x10139C718 owner=0x10139C710 site=0x10139C734 mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=BoolProperty xref_from=0x1013ED13C owner=0x1013ED130 site=0x1013ED154 mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=ByteProperty xref_from=0x109E7231C owner=0x109E722F4 site=0x109E72334 mnemonic=BL target=0x107C07530 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07530
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07530 start=0x107C07530 end=0x107C07534 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=ByteProperty xref_from=0x109E7231C owner=0x109E722F4 site=0x109E72338 mnemonic=BL target=0x107C07514 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07514
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07514 start=0x107C07514 end=0x107C07518 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=ByteProperty xref_from=0x109E7231C owner=0x109E722F4 site=0x109E72340 mnemonic=BL target=0x109FDCF54 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              ___cxa_atexit
+  TARGET_SEGMENT=__stubs start=0x109FD9FF0 end=0x109FDF380 perm=0x5 executable=YES
+  TARGET_FUNCTION=___cxa_atexit start=0x109FDCF54 end=0x109FDCF60 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=ByteProperty xref_from=0x109E7231C owner=0x109E722F4 site=0x109E7234C mnemonic=B target=0x107C0752C relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C0752C
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C0752C start=0x107C0752C end=0x107C07530 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=ByteProperty xref_from=0x109E7231C owner=0x109E722F4 site=0x109E72354 mnemonic=B target=0x107C07524 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C07524
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07524 start=0x107C07524 end=0x107C07528 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=ByteProperty xref_from=0x109E72380 owner=0x109E72358 site=0x109E72398 mnemonic=BL target=0x107C07530 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07530
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07530 start=0x107C07530 end=0x107C07534 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=ByteProperty xref_from=0x109E72380 owner=0x109E72358 site=0x109E7239C mnemonic=BL target=0x107C07514 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07514
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07514 start=0x107C07514 end=0x107C07518 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=ByteProperty xref_from=0x109E72380 owner=0x109E72358 site=0x109E723A4 mnemonic=BL target=0x109FDCF54 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              ___cxa_atexit
+  TARGET_SEGMENT=__stubs start=0x109FD9FF0 end=0x109FDF380 perm=0x5 executable=YES
+  TARGET_FUNCTION=___cxa_atexit start=0x109FDCF54 end=0x109FDCF60 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=ByteProperty xref_from=0x109E72380 owner=0x109E72358 site=0x109E723B0 mnemonic=B target=0x107C0752C relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C0752C
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C0752C start=0x107C0752C end=0x107C07530 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=ByteProperty xref_from=0x109E72380 owner=0x109E72358 site=0x109E723B8 mnemonic=B target=0x107C07524 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C07524
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07524 start=0x107C07524 end=0x107C07528 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=ClassProperty xref_from=0x1013ED3E0 owner=0x1013ED3D8 site=0x1013ED3FC mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=DelegateProperty xref_from=0x1013ED3BC owner=0x1013ED3B0 site=0x1013ED3D4 mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=InterfaceProperty xref_from=0x1013ED430 owner=0x1013ED424 site=0x1013ED444 mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=LazyObjectProperty xref_from=0x1013ED394 owner=0x1013ED388 site=0x1013ED3AC mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=MapProperty xref_from=0x1013ED254 owner=0x1013ED248 site=0x1013ED26C mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=MulticastInlineDelegateProperty xref_from=0x1013ED10C owner=0x1013ED104 site=0x1013ED12C mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=MulticastSparseDelegateProperty xref_from=0x1013ED0E0 owner=0x1013ED0D8 site=0x1013ED100 mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=NameProperty xref_from=0x1013ED40C owner=0x1013ED400 site=0x1013ED420 mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=Int8Property xref_from=0x109E72A74 owner=0x109E72A4C site=0x109E72A8C mnemonic=BL target=0x107C07530 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07530
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07530 start=0x107C07530 end=0x107C07534 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=Int8Property xref_from=0x109E72A74 owner=0x109E72A4C site=0x109E72A90 mnemonic=BL target=0x107C07514 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07514
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07514 start=0x107C07514 end=0x107C07518 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=Int8Property xref_from=0x109E72A74 owner=0x109E72A4C site=0x109E72A98 mnemonic=BL target=0x109FDCF54 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              ___cxa_atexit
+  TARGET_SEGMENT=__stubs start=0x109FD9FF0 end=0x109FDF380 perm=0x5 executable=YES
+  TARGET_FUNCTION=___cxa_atexit start=0x109FDCF54 end=0x109FDCF60 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=Int8Property xref_from=0x109E72A74 owner=0x109E72A4C site=0x109E72AA4 mnemonic=B target=0x107C0752C relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C0752C
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C0752C start=0x107C0752C end=0x107C07530 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=Int8Property xref_from=0x109E72A74 owner=0x109E72A4C site=0x109E72AAC mnemonic=B target=0x107C07524 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C07524
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07524 start=0x107C07524 end=0x107C07528 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=Int8Property xref_from=0x109E72AD8 owner=0x109E72AB0 site=0x109E72AF0 mnemonic=BL target=0x107C07530 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07530
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07530 start=0x107C07530 end=0x107C07534 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=Int8Property xref_from=0x109E72AD8 owner=0x109E72AB0 site=0x109E72AF4 mnemonic=BL target=0x107C07514 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07514
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07514 start=0x107C07514 end=0x107C07518 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=Int8Property xref_from=0x109E72AD8 owner=0x109E72AB0 site=0x109E72AFC mnemonic=BL target=0x109FDCF54 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              ___cxa_atexit
+  TARGET_SEGMENT=__stubs start=0x109FD9FF0 end=0x109FDF380 perm=0x5 executable=YES
+  TARGET_FUNCTION=___cxa_atexit start=0x109FDCF54 end=0x109FDCF60 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=Int8Property xref_from=0x109E72AD8 owner=0x109E72AB0 site=0x109E72B08 mnemonic=B target=0x107C0752C relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C0752C
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C0752C start=0x107C0752C end=0x107C07530 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=Int8Property xref_from=0x109E72AD8 owner=0x109E72AB0 site=0x109E72B10 mnemonic=B target=0x107C07524 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C07524
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07524 start=0x107C07524 end=0x107C07528 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=Int16Property xref_from=0x1013ED228 owner=0x1013ED220 site=0x1013ED244 mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=IntProperty xref_from=0x109E72BC4 owner=0x109E72B9C site=0x109E72BDC mnemonic=BL target=0x107C07530 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07530
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07530 start=0x107C07530 end=0x107C07534 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=IntProperty xref_from=0x109E72BC4 owner=0x109E72B9C site=0x109E72BE0 mnemonic=BL target=0x107C07514 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07514
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07514 start=0x107C07514 end=0x107C07518 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=IntProperty xref_from=0x109E72BC4 owner=0x109E72B9C site=0x109E72BE8 mnemonic=BL target=0x109FDCF54 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              ___cxa_atexit
+  TARGET_SEGMENT=__stubs start=0x109FD9FF0 end=0x109FDF380 perm=0x5 executable=YES
+  TARGET_FUNCTION=___cxa_atexit start=0x109FDCF54 end=0x109FDCF60 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=IntProperty xref_from=0x109E72BC4 owner=0x109E72B9C site=0x109E72BF4 mnemonic=B target=0x107C0752C relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C0752C
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C0752C start=0x107C0752C end=0x107C07530 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=IntProperty xref_from=0x109E72BC4 owner=0x109E72B9C site=0x109E72BFC mnemonic=B target=0x107C07524 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C07524
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07524 start=0x107C07524 end=0x107C07528 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=IntProperty xref_from=0x109E72C28 owner=0x109E72C00 site=0x109E72C40 mnemonic=BL target=0x107C07530 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07530
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07530 start=0x107C07530 end=0x107C07534 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=IntProperty xref_from=0x109E72C28 owner=0x109E72C00 site=0x109E72C44 mnemonic=BL target=0x107C07514 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07514
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07514 start=0x107C07514 end=0x107C07518 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=IntProperty xref_from=0x109E72C28 owner=0x109E72C00 site=0x109E72C4C mnemonic=BL target=0x109FDCF54 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              ___cxa_atexit
+  TARGET_SEGMENT=__stubs start=0x109FD9FF0 end=0x109FDF380 perm=0x5 executable=YES
+  TARGET_FUNCTION=___cxa_atexit start=0x109FDCF54 end=0x109FDCF60 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=IntProperty xref_from=0x109E72C28 owner=0x109E72C00 site=0x109E72C58 mnemonic=B target=0x107C0752C relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C0752C
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C0752C start=0x107C0752C end=0x107C07530 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=IntProperty xref_from=0x109E72C28 owner=0x109E72C00 site=0x109E72C60 mnemonic=B target=0x107C07524 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C07524
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07524 start=0x107C07524 end=0x107C07528 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=Int64Property xref_from=0x1013ED200 owner=0x1013ED1F8 site=0x1013ED21C mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=UInt16Property xref_from=0x1013ED1D8 owner=0x1013ED1D0 site=0x1013ED1F4 mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=UInt32Property xref_from=0x109E72D9C owner=0x109E72D74 site=0x109E72DB4 mnemonic=BL target=0x107C07530 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07530
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07530 start=0x107C07530 end=0x107C07534 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=UInt32Property xref_from=0x109E72D9C owner=0x109E72D74 site=0x109E72DB8 mnemonic=BL target=0x107C07514 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07514
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07514 start=0x107C07514 end=0x107C07518 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=UInt32Property xref_from=0x109E72D9C owner=0x109E72D74 site=0x109E72DC0 mnemonic=BL target=0x109FDCF54 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              ___cxa_atexit
+  TARGET_SEGMENT=__stubs start=0x109FD9FF0 end=0x109FDF380 perm=0x5 executable=YES
+  TARGET_FUNCTION=___cxa_atexit start=0x109FDCF54 end=0x109FDCF60 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=UInt32Property xref_from=0x109E72D9C owner=0x109E72D74 site=0x109E72DCC mnemonic=B target=0x107C0752C relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C0752C
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C0752C start=0x107C0752C end=0x107C07530 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=UInt32Property xref_from=0x109E72D9C owner=0x109E72D74 site=0x109E72DD4 mnemonic=B target=0x107C07524 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C07524
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07524 start=0x107C07524 end=0x107C07528 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=UInt32Property xref_from=0x109E72E00 owner=0x109E72DD8 site=0x109E72E18 mnemonic=BL target=0x107C07530 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07530
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07530 start=0x107C07530 end=0x107C07534 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=UInt32Property xref_from=0x109E72E00 owner=0x109E72DD8 site=0x109E72E1C mnemonic=BL target=0x107C07514 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07514
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07514 start=0x107C07514 end=0x107C07518 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=UInt32Property xref_from=0x109E72E00 owner=0x109E72DD8 site=0x109E72E24 mnemonic=BL target=0x109FDCF54 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              ___cxa_atexit
+  TARGET_SEGMENT=__stubs start=0x109FD9FF0 end=0x109FDF380 perm=0x5 executable=YES
+  TARGET_FUNCTION=___cxa_atexit start=0x109FDCF54 end=0x109FDCF60 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=UInt32Property xref_from=0x109E72E00 owner=0x109E72DD8 site=0x109E72E30 mnemonic=B target=0x107C0752C relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C0752C
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C0752C start=0x107C0752C end=0x107C07530 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=UInt32Property xref_from=0x109E72E00 owner=0x109E72DD8 site=0x109E72E38 mnemonic=B target=0x107C07524 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C07524
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07524 start=0x107C07524 end=0x107C07528 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=UInt64Property xref_from=0x109E72E64 owner=0x109E72E3C site=0x109E72E7C mnemonic=BL target=0x107C07530 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07530
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07530 start=0x107C07530 end=0x107C07534 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=UInt64Property xref_from=0x109E72E64 owner=0x109E72E3C site=0x109E72E80 mnemonic=BL target=0x107C07514 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07514
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07514 start=0x107C07514 end=0x107C07518 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=UInt64Property xref_from=0x109E72E64 owner=0x109E72E3C site=0x109E72E88 mnemonic=BL target=0x109FDCF54 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              ___cxa_atexit
+  TARGET_SEGMENT=__stubs start=0x109FD9FF0 end=0x109FDF380 perm=0x5 executable=YES
+  TARGET_FUNCTION=___cxa_atexit start=0x109FDCF54 end=0x109FDCF60 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=UInt64Property xref_from=0x109E72E64 owner=0x109E72E3C site=0x109E72E94 mnemonic=B target=0x107C0752C relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C0752C
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C0752C start=0x107C0752C end=0x107C07530 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=UInt64Property xref_from=0x109E72E64 owner=0x109E72E3C site=0x109E72E9C mnemonic=B target=0x107C07524 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C07524
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07524 start=0x107C07524 end=0x107C07528 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=UInt64Property xref_from=0x109E72EC8 owner=0x109E72EA0 site=0x109E72EE0 mnemonic=BL target=0x107C07530 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07530
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07530 start=0x107C07530 end=0x107C07534 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=UInt64Property xref_from=0x109E72EC8 owner=0x109E72EA0 site=0x109E72EE4 mnemonic=BL target=0x107C07514 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07514
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07514 start=0x107C07514 end=0x107C07518 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=UInt64Property xref_from=0x109E72EC8 owner=0x109E72EA0 site=0x109E72EEC mnemonic=BL target=0x109FDCF54 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              ___cxa_atexit
+  TARGET_SEGMENT=__stubs start=0x109FD9FF0 end=0x109FDF380 perm=0x5 executable=YES
+  TARGET_FUNCTION=___cxa_atexit start=0x109FDCF54 end=0x109FDCF60 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=UInt64Property xref_from=0x109E72EC8 owner=0x109E72EA0 site=0x109E72EF8 mnemonic=B target=0x107C0752C relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C0752C
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C0752C start=0x107C0752C end=0x107C07530 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=UInt64Property xref_from=0x109E72EC8 owner=0x109E72EA0 site=0x109E72F00 mnemonic=B target=0x107C07524 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C07524
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07524 start=0x107C07524 end=0x107C07528 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=FloatProperty xref_from=0x109E72F2C owner=0x109E72F04 site=0x109E72F44 mnemonic=BL target=0x107C07530 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07530
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07530 start=0x107C07530 end=0x107C07534 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=FloatProperty xref_from=0x109E72F2C owner=0x109E72F04 site=0x109E72F48 mnemonic=BL target=0x107C07514 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07514
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07514 start=0x107C07514 end=0x107C07518 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=FloatProperty xref_from=0x109E72F2C owner=0x109E72F04 site=0x109E72F50 mnemonic=BL target=0x109FDCF54 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              ___cxa_atexit
+  TARGET_SEGMENT=__stubs start=0x109FD9FF0 end=0x109FDF380 perm=0x5 executable=YES
+  TARGET_FUNCTION=___cxa_atexit start=0x109FDCF54 end=0x109FDCF60 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=FloatProperty xref_from=0x109E72F2C owner=0x109E72F04 site=0x109E72F5C mnemonic=B target=0x107C0752C relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C0752C
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C0752C start=0x107C0752C end=0x107C07530 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=FloatProperty xref_from=0x109E72F2C owner=0x109E72F04 site=0x109E72F64 mnemonic=B target=0x107C07524 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C07524
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07524 start=0x107C07524 end=0x107C07528 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=FloatProperty xref_from=0x109E72F90 owner=0x109E72F68 site=0x109E72FA8 mnemonic=BL target=0x107C07530 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07530
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07530 start=0x107C07530 end=0x107C07534 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=FloatProperty xref_from=0x109E72F90 owner=0x109E72F68 site=0x109E72FAC mnemonic=BL target=0x107C07514 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              sub_107C07514
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07514 start=0x107C07514 end=0x107C07518 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=FloatProperty xref_from=0x109E72F90 owner=0x109E72F68 site=0x109E72FB4 mnemonic=BL target=0x109FDCF54 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=BL              ___cxa_atexit
+  TARGET_SEGMENT=__stubs start=0x109FD9FF0 end=0x109FDF380 perm=0x5 executable=YES
+  TARGET_FUNCTION=___cxa_atexit start=0x109FDCF54 end=0x109FDCF60 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=FloatProperty xref_from=0x109E72F90 owner=0x109E72F68 site=0x109E72FC0 mnemonic=B target=0x107C0752C relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C0752C
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C0752C start=0x107C0752C end=0x107C07530 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=FloatProperty xref_from=0x109E72F90 owner=0x109E72F68 site=0x109E72FC8 mnemonic=B target=0x107C07524 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               sub_107C07524
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=sub_107C07524 start=0x107C07524 end=0x107C07528 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=DoubleProperty xref_from=0x1013ED1AC owner=0x1013ED1A4 site=0x1013ED1CC mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=ObjectProperty xref_from=0x1013ED27C owner=0x1013ED270 site=0x1013ED294 mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=OptionalProperty xref_from=0x1013ED2A4 owner=0x1013ED298 site=0x1013ED2BC mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=SetProperty xref_from=0x1013ED2CC owner=0x1013ED2C0 site=0x1013ED2E4 mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=SoftClassProperty xref_from=0x1013ED180 owner=0x1013ED178 site=0x1013ED1A0 mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=SoftObjectProperty xref_from=0x1013ED31C owner=0x1013ED310 site=0x1013ED334 mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=StructProperty xref_from=0x1013ED344 owner=0x1013ED338 site=0x1013ED35C mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=WeakObjectProperty xref_from=0x1013ED2F4 owner=0x1013ED2E8 site=0x1013ED30C mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=StrProperty xref_from=0x10143A7A0 owner=0x10143A794 site=0x10143A7B4 mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+TRANSFER xref_class=TextProperty xref_from=0x10143A778 owner=0x10143A76C site=0x10143A790 mnemonic=B target=0x1012D6800 relation=OUTSIDE_OWNER_FUNCTION
+  DISASM=B               j_FProperty_RegisterTypeDescriptor
+  TARGET_SEGMENT=__text start=0x100004000 end=0x109FD9FF0 perm=0x5 executable=YES
+  TARGET_FUNCTION=j_FProperty_RegisterTypeDescriptor start=0x1012D6800 end=0x1012D6804 relation=EXACT_FUNCTION_START
+
+FINAL SUMMARY
+CP77_STATUS=COMPLETE
+CP76_REPORT_HASH_MATCH=YES
+CP75_REPORT_HASH_MATCH=YES
+IDA_INPUT_IDENTITY_MATCH=YES
+TARGETS_TOTAL=31
+XREFS_TOTAL=39
+XREFS_ADRL_X5=37
+XREFS_REGISTRATION_TAIL=25
+XREFS_STATIC_INIT=12
+XREFS_DIRECT_CALL=2
+OWNER_FUNCTIONS_TOTAL=38
+OWNER_FUNCTION_ERRORS_OR_TRUNCATIONS=0
+DIRECT_TRANSFER_ROWS_TOTAL=85
+DIRECT_TRANSFER_TARGETS_UNIQUE=7
+TRANSFER_TARGETS_EXECUTABLE_SEGMENT=7
+TRANSFER_TARGETS_EXACT_FUNCTION_START=7
+TRANSFER_TARGETS_INSIDE_FUNCTION=0
+TRANSFER_TARGETS_WITHOUT_FUNCTION=0
+IDB_MODIFIED=NO
+RENAMES=0 COMMENTS=0 PATCHES=0 TYPES=0 ENUMS=0 STRUCTURES=0 SEGMENTS=0 FLAGS=0 FUNCTIONS_CREATED=0 XREFS_CREATED=0 DATA_ITEMS_CREATED=0
+CORE_READ=NO SQLITE_READ=NO LIVE_PROCESS_ACCESS=NO DEBUGGER_USED=NO FRIDA_USED=NO GAME_MEMORY_WRITTEN=NO
+CONSTRUCTFN_IDENTIFIED=NO
+FPropertyLayoutValidated=NO
+STAGE_2=OPEN
+STAGE_3_UFUNCTION=BLOCKED
