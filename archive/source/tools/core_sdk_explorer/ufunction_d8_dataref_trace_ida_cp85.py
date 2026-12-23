@@ -296,9 +296,10 @@ def inspect_data_ref(source_ea, data_refs):
     add(f"CONTAINING_FUNCTION_END=0x{parent['end']:X}")
     add(f"CONTAINING_FUNCTION_NAME={parent['name']!r}")
     add(f"SOURCE_IS_FUNCTION_ENTRY={parent['start'] == source_ea}")
-    emit_context(parent, source_ea)
+    context_ok = emit_context(parent, source_ea)
+    add(f"LOCAL_CONTEXT_RESOLVED={context_ok}")
     emit_function_body(parent, f"source_0x{source_ea:X}")
-    return parent
+    return (parent, context_ok)
 
 def run():
     identity_gate()
