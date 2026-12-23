@@ -9451,3 +9451,58 @@ These 924 values are therefore outside the corresponding allocated FProperty obj
 - Remaining Stage-2 issues are the generic common-header meanings (+0x34 and +0x40 are zero; ArrayDim/RepIndex hypotheses were falsified; +0x44 Offset_Internal remains a strongly supported candidate), the 22 Parm+ConstParm+ReferenceParm rows without OutParm, and member-name promotion boundaries for Bool/Byte/Struct/FieldPath payloads.
 - Next work should update the existing offline FField/FProperty layout/export model using these already archived results, not collect more individual function addresses. No additional IDA handoff is needed for the callback branch.
 - Keep FPropertyLayoutValidated=NO until the integrated schema and remaining common-header contracts are reconciled. Stage 2 stays OPEN; Stage 3/UFunction stays BLOCKED.
+
+## CP80 prepared — unified offline FField/FProperty layout integration from CP37/CP38 — 2026-12-23
+
+**Status: PREPARED_NOT_RUN.** This is the first integrated consumer for the Stage-2 canonical and nested populations after CP79. Source is committed and read back; no local py_compile, self-test, SQLite read, full integration, or archive run has yet been performed. Do not mark Stage 2 closed until the user-run report passes all gates.
+
+### Scope and exact inputs
+
+- Source: archive/source/tools/core_sdk_explorer/fproperty_layout_integration_cp80.py.
+- Immutable source commit: 7b9c4e0f8d0824633ac7a1669ee4eceb268e6abe.
+- Source Git blob: a5b8381c27fd4fd6710240e436d8a3a52c446d68.
+- The source readback from main returned the exact blob above.
+- CP37 input: ~/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite, 998,715,392 bytes, SHA-256 20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0.
+- CP38 input: ~/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite, 53,800,960 bytes, SHA-256 17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd.
+- CP37 sidecar provenance in the CP38 manifest is checked against its actual 64-character SHA-256 9b078f0c0a47219d079cbbeb06cfbbb248d43e216acbae96e6b964adad2bd673; it is not confused with the CP37 SQLite hash.
+- CP37/CP38 schemas, declared column types, manifests, exact record counts, database byte sizes, SHA-256 and PRAGMA quick_check are checked before model construction.
+- Both input databases are opened via SQLite mode=ro with PRAGMA query_only=ON. No input DB writes, core reads, new capture, live process, debugger, Frida, IDA or game-memory writes.
+
+### What the single integration pass constructs and verifies
+
+The model merges the 132,274 CP37 canonical FFields with the 10,784 CP38 nested FFields (143,058 unique addresses), all 234,149 CP37 property references, all 10,784 CP38 parent/slot relations, and the 31-class allocation-size table proven by CP75.
+
+For every canonical and nested FField the consumer reconciles raw header bytes with producer fields: vtable, FFieldClass descriptor, tagged Owner representation, Next, FName pair, +0x28 flags, common scalar bytes and descriptor identity. It checks all 31 classes against one distinct FFieldClass descriptor each, canonical Owner resolution, canonical Next targets/owner consistency, nested tag-0 Owner pointing to the exact parent FField, and the corresponding CP38 relation-row parent/name/class identities.
+
+For references it checks CP37 source FField and Owner identity, exact relation-kind populations (10,784 nested / 163,847 property-link / 59,518 UObject-type references), both directions of equality between CP37 nested references and CP38 relation rows, FField target resolution, and that every captured reference qword lies inside the concrete allocation size of its source class.
+
+For CP70 it re-reads all 18 residual groups from CP37 raw extension bytes and requires the expected 924 nonzero rows and 924 unique values. It independently requires all equivalent CP38 nested slots to remain NULL. The result labels these qwords OUTSIDE_OBJECT_EXTENT; they are not exported as unresolved in-object members.
+
+The model retains raw subclass payload bytes only within each class's allocation boundary. The saved CP37/CP38 extension window ends at +0x90, so MapProperty's 0xA0 allocation has a 0x60-byte captured payload window against a 0x70-byte post-header allocation extent; its payload is explicitly marked PARTIAL_CAPTURE, not represented as fully captured. Other classes are classified by their actual captured extent.
+
+### Model outputs on a successful run
+
+- Local queryable SQLite: ~/SilverPalace_SDK_FField_Layout_Model_CP80_<tag>.sqlite.
+- Compressed JSONL model archived under archive/data/.
+- Full integration report, terminal log and finalization receipt archived under archive/reports/probes/.
+- Model tables: layout_manifest, property_class_layout, ffield_layout, property_reference, nested_relation, member_semantics, residual_extent_audit.
+- Expected row totals: 143,058 FFields, 31 class layouts, 234,149 property references, 10,784 nested relations, and 18 residual-extent groups.
+- Archive uploads are verified by Git blob and byte-for-byte readback. The repo guard preserves the existing root state (including the known byte-identical root CP77 duplicate if it is still present), j.txt blob 14e89f27bdb478bc3e0357b42366823d5b2cc785, and an untruncated recursive tree.
+
+### Semantic boundaries and gate
+
+- +0x34 and +0x40 remain explicit UNKNOWN_ZERO slots; the falsified ArrayDim/RepIndex names are not revived and the slots are not called padding.
+- +0x44 remains an Offset_Internal candidate, not an exact-build member-name promotion.
+- +0x38 remains EPropertyFlags-compatible; the 22 Parm+ConstParm+ReferenceParm parameter-context cases remain visible for Stage 3.
+- Bool/Byte/Struct/FieldPath payload names remain at their existing confidence levels; exact-build member declarations are not invented.
+- The one StructProperty 200-vs-208 extent exception remains visible.
+- GETFIELDSIZE_IDENTIFIED=NO remains separate from the constructor-derived 31-class object allocation sizes.
+- Only if all CP80 database, byte-level, reference-parity, allocation-bound, residual and model-integrity checks pass will the emitted result set FPropertyLayoutValidated=YES, with FPropertySemanticCompleteness=PARTIAL_WITH_EXPLICIT_UNKNOWN_FIELDS. The stage3/UFunction gate is then unblocked; this prepared entry does not itself close Stage 2.
+
+### One user-side execution
+
+The single command downloads the immutable source, verifies its Git blob, compiles it, runs its embedded self-tests, performs the read-only integration, builds the local SQLite + JSONL model and archives the verified outputs:
+
+    curl -fsSL 'https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/7b9c4e0f8d0824633ac7a1669ee4eceb268e6abe/archive/source/tools/core_sdk_explorer/fproperty_layout_integration_cp80.py' -o /tmp/sp_cp80_layout_integration.py && test "$(git hash-object /tmp/sp_cp80_layout_integration.py)" = 'a5b8381c27fd4fd6710240e436d8a3a52c446d68' && python3 -m py_compile /tmp/sp_cp80_layout_integration.py && python3 /tmp/sp_cp80_layout_integration.py
+
+Execution status at preparation: SOURCE_COMMITTED_AND_READ_BACK=YES; PY_COMPILE=NOT_RUN; SELF_TESTS=NOT_RUN; INTEGRATION_TESTED=NOT_RUN; FPropertyLayoutValidated=NO; Stage 2 remains OPEN pending the real CP80 result.
