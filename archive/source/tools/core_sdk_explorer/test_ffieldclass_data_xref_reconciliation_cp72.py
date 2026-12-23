@@ -236,6 +236,12 @@ def test_exact_input_contract_and_windows():
     assert len(groups) >= 3
     assert all(group["end"] > group["start"] for group in groups)
 
+    synthetic = [
+        {"cell_ea": 0x1000, "segment": {"name": "__const", "start": 0x1000, "end": 0x1100}},
+        {"cell_ea": 0x1100, "segment": {"name": "__const", "start": 0x1100, "end": 0x1200}},
+    ]
+    assert len(module.build_window_groups(synthetic)) == 2
+
     by_ea = {ea: name for name, ea in expected_strings.items()}
     module.REPORT = []
     targets = module.inspect_window_groups(groups, by_ea)
