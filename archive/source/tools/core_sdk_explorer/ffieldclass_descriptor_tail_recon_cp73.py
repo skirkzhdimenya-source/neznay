@@ -109,12 +109,15 @@ REPORT = [
     f"DEPENDENCY_COMMIT={DEPENDENCY_COMMIT}",
     f"EXPECTED_DESCRIPTOR_COUNT={len(DESCRIPTORS)}",
 ]
+BASE_REPORT = tuple(REPORT)
 
 def fail(message: str) -> None:
     raise RuntimeError(message)
 
 
 def validate_descriptor_matrix(rows=DESCRIPTORS) -> None:
+    if tuple(rows) != DESCRIPTORS:
+        fail("Descriptor matrix differs from the exact pinned CP69 producer list")
     if len(rows) != 31:
         fail(f"Descriptor matrix count mismatch: {len(rows)} != 31")
     names = [name for name, _ in rows]
@@ -342,6 +345,8 @@ def copy_to_clipboard(report_text: str) -> str:
 
 def run(report_path: Path | None = None, clipboard: bool = True) -> tuple[str, str]:
     validate_descriptor_matrix()
+    REPORT[:] = BASE_REPORT
+    REPORT[4] = f"CP73_TAG={RUN_TAG}"
     output = Path(report_path) if report_path else DEFAULT_OUTPUT
     if output.exists():
         fail(f"Refusing to overwrite existing report: {output}")
@@ -484,7 +489,7 @@ def main(argv=None) -> int:
         print(f"REPORT_PATH={output}")
         print(f"REPORT_BYTES={output.stat().st_size}")
         print(f"CLIPBOARD_STATUS={clipboard_status}")
-        return 0
+        return 0 if "CP73_STATUS=COMPLETE" in report_text else 2
     except Exception as exc:
         failure = "\n".join(REPORT + [
             "",
