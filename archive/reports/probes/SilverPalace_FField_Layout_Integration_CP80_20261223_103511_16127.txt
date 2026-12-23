@@ -1,0 +1,15 @@
+REPOSITORY_BEFORE_ROOT_ENTRIES=['SilverPalace_FFieldClass_Registration_Callback_Flow_CP77_20261223_090620_63079.txt', 'archive', 'j.txt']
+REPOSITORY_BEFORE_J_TXT_BLOB=14e89f27bdb478bc3e0357b42366823d5b2cc785
+REPOSITORY_BEFORE_TREE_ENTRIES=723
+REPOSITORY_BEFORE_TREE_TRUNCATED=false
+REPOSITORY_BEFORE_INVARIANTS=PASS
+SELF_TESTS=PASS
+SELF_TESTS_SCOPE=CONSTANTS_OWNER_TAGGING_SCALAR_BYTES_AND_BOUNDARY_CLASSIFICATION
+CP37_IDENTITY={'path': '/Users/denisrazuvaev/SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite', 'bytes': 998715392, 'sha256': '20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0', 'quick_check': 'ok'}
+CP38_IDENTITY={'path': '/Users/denisrazuvaev/SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite', 'bytes': 53800960, 'sha256': '17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd', 'quick_check': 'ok'}
+CP80_STATUS=FAILED
+ERROR=RuntimeError: Property-reference FField target orphans: 174631
+FPropertyLayoutValidated=NO
+CORE_READS=NO
+IDA_ACCESS=NO
+LIVE_PROCESS_ACCESS=NO
