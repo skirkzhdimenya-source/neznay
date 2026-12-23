@@ -9165,3 +9165,40 @@ Status:
 - `UNIT_TESTED=NOT_RUN_AFTER_PATH_FIX`
 - `INTEGRATION_TESTED=FAILED_DURING_TEST_MODULE_IMPORT; IDA_TARGET_INSPECTION_NOT_RUN`
 - `CONSTRUCTFN_IDENTIFIED=NO`; `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
+
+
+## CP75 real IDA Pro 9.4 run completed — 2026-12-23
+
+Actual run:
+- CP75 tag: `20261223_080201_63079`.
+- Report: `archive/reports/probes/SilverPalace_FFieldClass_ConstructFn_IDA_Association_CP75_20261223_080201_63079.txt`.
+- Report commit: `8957746fd0a1e9a6a76c5b8787559b80fde27f0f`; blob `c9c6328064827cb86fdf4b1417df4eb665301ede`; 175,983 bytes; SHA-256 `7196c9b2812839a3a561945838170ebc75c7ee79bf4f0ecfe63be6bca2127514`.
+- Terminal log: `archive/reports/probes/SilverPalace_FFieldClass_ConstructFn_IDA_Association_CP75_Terminal_20261223_080201_63079.txt`; commit `ae308bbf10a46571b764af5f2244890078dd0327`; blob `d8fbfd69aa1488e10c7d9f1ae07cdc83fdbae5a5`; 176,306 bytes; SHA-256 `7062556ec1c35d46dff482e497c1c8c66b01594183900028d379d76b2af2875f`.
+- Finalization receipt: `archive/reports/probes/SilverPalace_FFieldClass_ConstructFn_IDA_Association_CP75_Finalization_20261223_080201_63079.txt`; blob `8609a4a24d9faef1a4de113cde41663ac853faf6`.
+- Report and terminal log archive/readback status: `UPLOADED_AND_VERIFIED`; archive receipts include unchanged `j.txt` blob `14e89f27bdb478bc3e0357b42366823d5b2cc785`.
+
+Input identity and address association:
+- Active IDA input path, size 223,521,760 bytes, SHA-256 `978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b`, and imagebase `0x100000000` all matched the pinned executable identity.
+- `TARGET_TRANSLATION_MATCHED=31/31`.
+- `TARGET_BYTE_MATCHED=31/31`: each 16-byte IDA window exactly matched the corresponding CP74 report window.
+- `TARGET_EXECUTABLE_SEGMENT=31/31`.
+- `EXACT_FUNCTION_START=31`; `INSIDE_EXISTING_FUNCTION=0`; `NO_DEFINED_FUNCTION=0`.
+- `FUNCTION_DISASSEMBLY_COMPLETE=31`; `FUNCTION_DISASSEMBLY_TRUNCATED=0`; no decode errors in any recorded body.
+- Actual IDA names for FieldPathProperty and ArrayProperty were `FFieldPathProperty_CreateRegistrationDescriptor` at `0x1012DB9E4` and `FArrayProperty_CreateRegistrationDescriptor` at `0x10137B0E8`. Other targets retained their existing generic `sub_<EA>` names. The report shows a common call pattern across the family, including calls to `sub_100FEB818`, `sub_1012D9F9C` and `sub_1012DCEBC`, plus type-specific callees.
+- These results establish all 31 candidate address associations and existing function-entry boundaries for this IDA input. They do **not** by themselves establish that the member at +0x30 is semantically `ConstructFn`; registration-descriptor function names/call paths require careful semantic interpretation. Do not rename or apply semantic labels.
+- `CONSTRUCTFN_IDENTIFIED=NO`; `FPropertyLayoutValidated=NO`; `GETFIELDSIZE_IDENTIFIED=NO`; Stage 2 remains OPEN; Stage 3/UFunction remains BLOCKED.
+
+Read-only boundary:
+- `IDA_ACCESSED=YES`; `IDB_MODIFIED=NO`.
+- All counters remain zero: renames, comments, patches, types, structures, segments, flags and functions created.
+- No core, SQLite, live process, debugger or game-memory write access occurred.
+
+## CP75 IDA-visible SystemExit(0) suppression — 2026-12-23
+
+The successful IDA execution surfaced a Python `SystemExit: 0` traceback solely because the module entrypoint used `raise SystemExit(main())`. IDA's `IDAPython_ExecScript` displays the caught `SystemExit` object as a traceback even when the exit code is zero. This is noisy UI output, not a probe failure; the archived CP75 report above proves the run completed.
+
+Correction to avoid this on future runs:
+- CP75 source now ends with a plain `main()` call instead of `raise SystemExit(main())`; the IDA runner no longer receives the normal-exit exception.
+- Added the missing `sys` import used by the failure-report path's stderr messages.
+- Updated source commit: `e5abd7b56a6eeb6f22245050c1fe605811ed789e`; Git blob `c5c0678e7ef5c047515b1df559b2bb288455f7d9`.
+- This is a source/UI cleanup only. It does not change the already completed CP75 observations or the IDB. Do not rerun CP75 merely to suppress the old benign message.
