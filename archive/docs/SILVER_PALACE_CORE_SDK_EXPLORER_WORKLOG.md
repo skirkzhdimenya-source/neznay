@@ -10266,3 +10266,46 @@ The console output was supplied in chat. The local CSV/report bytes were not upl
 - CP86 is complete for the pinned CP32/CP39 input pair and both population controls.
 - UFunction Stage 3 remains open until the callable-only `ReturnValueOffset` closure is formally reconciled using CP84 + CP84R1. Keep `RETURN_VALUE_OFFSET_VALIDATED=NO` until that closure is documented.
 - Do not begin Stage 4 yet. CP85 and CP85R1 remain deferred/not run.
+
+
+## CP84R2 prepared — callable-only ReturnValueOffset validation (2026-12-23)
+
+**Status: source and guide published; 19/19 self-tests pass; actual local integration run pending. Do not mark ReturnValueOffset validated yet.**
+
+### Immutable source and guide
+
+- Source: `archive/source/tools/core_sdk_explorer/ufunction_return_value_offset_callable_validation_cp84r2.py.gz`
+- Source Git blob: `b2f9d8dae853f59226f4cbbdf69dcd968a45027a`
+- Gzip: 11,988 bytes; SHA-256 `8ce1408cf5ecd1983bb435a140aa0f8ab7333aa62feb0cb7620d0335ba7d2758`.
+- Expanded Python: 49,052 bytes; SHA-256 `8c0966baedcc04059baefb299d7becfd2f40194fbcc7c9cf0ad4feac3fce6c7b`.
+- Local `py_compile`: PASS.
+- Built-in `--self-test`: 19/19 PASS, with standalone exit before opening project inputs.
+- Guide: `archive/docs/SILVER_PALACE_SDK_UFUNCTION_RETURN_VALUE_OFFSET_CALLABLE_CP84R2.md`
+- Guide blob: `39a2655ccbff70d46351b6b508c355d477f0aedc`.
+- Source and guide publication commit: `9a2976edb8539726125c6cca8a2fc151b0e6c050`; both exact file blobs were fetched from `main` after publication.
+
+### Actual-input contract reconnaissance received
+
+The user ran a read-only contract probe against the three expected local inputs. All sizes and SHA-256 values matched before and after the read:
+
+- CP80: 257,830,912 bytes; SHA-256 `292fdf60b64be0f7998992ac9139986e00a29309974af5e9cdaad327d93cd97e`.
+- CP32: 15,191,073 bytes; SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`.
+- CP39: 3,129,643 bytes; SHA-256 `bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987`.
+
+CP80 `ffield_layout` contains 143,058 rows: 132,274 `CANONICAL` and 10,784 `NESTED`. Exact schema, table set and table populations matched the contract. CP32 contained 23,141 UFUNCTION raw headers; exactly five had `ObjectFlags & 0x10`, matching the CP84R1 CDO set. CP39 contained 23,141 UFunction header records and 53,057 direct child-field records. The read-only probe ended with `CP84R2_INPUT_CONTRACT_RECON=COMPLETE`, SQLite writes 0, core/IDA/live-process reads NO.
+
+### Validation algorithm
+
+CP42's inspected helper requires both `CPF_Parm=0x80` and `CPF_ReturnParm=0x400`; CP84R2 therefore uses the exact predicate `(PropertyFlags & 0x480) == 0x480`, not CP41's historical bit-10-only grouping.
+
+For each of 23,083 callable canonical UFunctions, CP84R2 checks direct canonical ChildProperties first, then the nearest CP32 SuperStruct ancestor first. Exactly one qualifying field must match raw UFunction `+0xB8`; a no-return case is accepted only if the complete resolved chain has no qualifying field and raw `+0xB8=0xFFFF`. Multiple matches, offset mismatches, unresolved/cyclic ancestry and non-sentinel/no-return cases remain review-required.
+
+The five CDOs are excluded by raw ObjectFlags bit 0x10, not by their names. All 53,057 CP39 direct-child rows are rejoined to CP80 canonical fields with identity, owner, flags, offset, chain-order and population checks.
+
+### Safety and next action
+
+- CP80 SQLite is opened read-only; all three inputs are fingerprinted again after analysis.
+- No core, IDA, live process, debugger, game memory or CP37/CP38 access.
+- No semantic overlay, SDK rewrite, IDB rename or modification.
+- CSV and report are written under the canonical local archive and uploaded to GitHub with Git blob and byte-identical raw readback verification.
+- Actual CP84R2 Mac integration has **not** yet run. Keep `RETURN_VALUE_OFFSET_VALIDATED=NO`, CP84's historical status unchanged, Stage 3 open, and Stage 4 closed until the actual output is reviewed.
