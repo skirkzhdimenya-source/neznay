@@ -329,7 +329,7 @@ def collect_owner_stubs(cp32_types, cp39_headers):
                 f"Reason={item['Reason']}"
             )
         lines.append("CP86_INVALID_OUTER_CASES_END")
-        fail("\\n".join(lines))
+        fail("\n".join(lines))
 
     return owners
 
