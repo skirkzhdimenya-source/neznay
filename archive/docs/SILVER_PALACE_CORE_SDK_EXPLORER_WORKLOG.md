@@ -9356,3 +9356,42 @@ Repository state at this CP77 preparation append:
 - CP75 and CP76 reports remain the authoritative inputs and are already archived in the repository; local copies in `/tmp` are conveniences, not the only copies.
 - `CONSTRUCTFN_IDENTIFIED=NO`; `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
 - Next action: one corrected CP77 run in the existing IDA database, then inspect its one archived full report before deciding which destination functions warrant a separate probe.
+
+## CP78 real IDA consumption report reviewed; CP79 read-side consumer probe prepared — 2026-12-23
+
+### CP78 actual run
+
+- User confirmed CP78 ran successfully; the archived report is archive/reports/probes/SilverPalace_FFieldClass_Register_Descriptor_Consumption_CP78_20261223_091657_63079.txt.
+- Archive commit: 01478f5043d3072fc847d1101c0075e853ddf0c8; Git blob: d0db07eb2b4f04eae493aa9461813462450b3acc; size: 29,643 bytes.
+- Producer source: archive/source/tools/core_sdk_explorer/ffieldclass_register_descriptor_consumption_cp78.py; final source blob 1d79025e278474d8aa92231e76ac949eb910c899.
+- Input executable identity matched the prior runs: 223,521,760 bytes; SHA-256 978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b; imagebase 0x100000000.
+- CP78 status COMPLETE; 7 CP77 transfer targets and 2 CP77 direct-call targets inspected; 9 functions total; both direct-call sites verified; no IDB mutations.
+
+### Confirmed write-side result
+
+- In FProperty_RegisterTypeDescriptor at 0x1012D9708, the live instruction at 0x1012D972C is STR X5, [X0,#0x30].
+- The decompiler expresses the same operation as *(_QWORD *)(a1 + 48) = a6. The function retains X0 as the record base; therefore the sixth argument X5 is stored at offset +0x30 from that record base.
+- The same routine initializes fields at offsets +0x00, +0x08, +0x10, +0x18, +0x20, +0x28, +0x30, and +0x38, then appends the record through qword_10D21A500 and passes it into a routine using qword_10D21A840.
+- CP78 also resolves the CP77 thunks: 0x107C07514 -> 0x1013ED0C4, 0x107C07524 -> 0x1013ED158, 0x107C0752C -> 0x1013ED168, and 0x107C07530 -> 0x1013ED170. Only the thunk bodies were inspected; the underlying destinations remain unexplored.
+- The two direct-call targets remain separate: Int64Property at 0x1013B5068 and SetProperty at 0x1013C20A8. Their constructor-like bodies were inspected, but their semantics are not being promoted from their CP75 labels.
+
+### Interpretation boundary
+
+- Confirmed: a callback value supplied in X5 is written to offset +0x30 of the record passed in X0 to FProperty_RegisterTypeDescriptor.
+- Not yet confirmed: that this registration record is the exact FFieldClass object represented by the CP74/CP75 targets, or that its member's semantic name is ConstructFn.
+- Keep CONSTRUCTFN_IDENTIFIED=NO, FPropertyLayoutValidated=NO, Stage 2 OPEN, and Stage 3/UFunction BLOCKED pending read-side evidence and object-identity confirmation.
+
+### CP79 next probe
+
+- Contract: archive/docs/CP79_REGISTRATION_DESCRIPTOR_CALLBACK_CONSUMPTION_CONTRACT.md; blob 0f50c56c0576ee65630b07ce172d0caa535cb003.
+- Source: archive/source/tools/core_sdk_explorer/ffieldclass_descriptor_callback_consumers_cp79.py; final source blob a083f16d9bf1db2223b100105deffa6b91fc2247; source commit a3661d1ccae6a1f568a1133b1a6999a34a1138f0.
+- CP79 is read-only reconnaissance from the single pinned CP78 report. It verifies the exact live ADRL anchors for qword_10D21A508 at 0x1012D975C, qword_10D21A500 at 0x1012D977C, and qword_10D21A840 at 0x1012D97B0, then enumerates their xrefs and owner-function bodies.
+- It records all visible memory operands using offset +0x30 and all BR/BLR sites. Co-occurrence in one function is not treated as proof that the loaded value is passed to the indirect call.
+- No tests or GitHub Actions workflow were added. The user-side run is intended to create one CP79 report only; no terminal log, receipt, JSON, or temporary directory is created. If the pinned CP78 /tmp copy is absent, its GitHub copy is streamed into memory.
+- CP79 has not yet been run in IDA.
+
+### Repository state at this append
+
+- Root entries remain SilverPalace_FFieldClass_Registration_Callback_Flow_CP77_20261223_090620_63079.txt, archive, and j.txt. The root CP77 report is a byte-identical duplicate of its archived copy and is left untouched.
+- j.txt remains blob 14e89f27bdb478bc3e0357b42366823d5b2cc785.
+- Recursive tree: 719 entries, truncated=false.
