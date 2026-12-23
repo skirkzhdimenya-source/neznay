@@ -9136,3 +9136,32 @@ Repository state after correction commits:
 - HEAD `2363dd94625527a188b6778cfe33fe604e38da4b`.
 - Root entries remain exactly `archive`, `j.txt`; recursive tree 699 entries, `truncated=false`.
 - `j.txt` remains unchanged, Git blob `14e89f27bdb478bc3e0357b42366823d5b2cc785`.
+
+
+## CP75 local preflight test bootstrap failure and correction — 2026-12-23
+
+Second invocation attempt used the corrected CP75 consumer and updated unit-test file from `/tmp`, with `CP75_CP74_REPORT` explicitly set to the downloaded CP74 report. CP75's 5-case self-test passed. The unit-test module then failed during import, before unittest discovery:
+
+- Error: `IndexError: 4` at `Path(__file__).resolve().parents[4]`.
+- Cause: `os.environ.get("CP75_CP74_REPORT", expensive_default)` evaluates `expensive_default` before calling `get`, even when the environment override exists. Because the test file was intentionally downloaded to `/tmp`, it has fewer than five parents.
+- This is a test bootstrap/path-resolution error, not a CP75 IDA-probe or CP74 input failure.
+
+Correction:
+- Updated `archive/source/tools/core_sdk_explorer/test_ffieldclass_constructfn_ida_association_cp75.py`.
+- New source commit: `07aa38fe8df74ccac518022eb60fcafd4749da89`.
+- New Git blob: `f61b0e98aa4f141cc94f3cd89a3d3d66444fc1fe`.
+- `resolve_cp74_report_path()` now checks the explicit environment override first; only when absent does it try the in-repository path, and when the test file is outside the repository it falls back to the canonical CP74 report filename under `/tmp`.
+- The CP75 consumer source and IDA behavior were not changed by this correction.
+
+Validation:
+- New test source readback confirms the eager-default expression is removed.
+- Isolated regression checks for explicit environment override and `/tmp` fallback both passed in the Python runtime available in this assistant environment.
+- Full `py_compile` and 12-test unittest suite have **not** been executed against the downloaded complete files in this environment; the earlier suite never reached test discovery. Do not mark the suite passed until the updated test file is run.
+- CP75's own 5-case self-test passed in the user's Terminal before this test-import failure.
+- No new IDA run has occurred; no target addresses have been checked.
+
+Status:
+- `SYNTAX_TESTED=NOT_VERIFIED_FOR_UPDATED_TEST_FILE`
+- `UNIT_TESTED=NOT_RUN_AFTER_PATH_FIX`
+- `INTEGRATION_TESTED=FAILED_DURING_TEST_MODULE_IMPORT; IDA_TARGET_INSPECTION_NOT_RUN`
+- `CONSTRUCTFN_IDENTIFIED=NO`; `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
