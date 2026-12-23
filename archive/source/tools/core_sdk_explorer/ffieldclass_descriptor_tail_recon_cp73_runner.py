@@ -413,7 +413,7 @@ def main_run():
             )
         )
 
-    all_sources = [SOURCE_FILE, TEST_FILE, *dependency_paths]
+    all_sources = [pathlib.Path(__file__).resolve(), SOURCE_FILE, TEST_FILE, *dependency_paths]
     rc, _ = run_capture(
         "PY_COMPILE",
         [sys.executable, "-m", "py_compile", *map(str, all_sources)],
