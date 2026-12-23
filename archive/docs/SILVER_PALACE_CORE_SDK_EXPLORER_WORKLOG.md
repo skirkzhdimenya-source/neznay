@@ -10309,3 +10309,57 @@ The five CDOs are excluded by raw ObjectFlags bit 0x10, not by their names. All 
 - No semantic overlay, SDK rewrite, IDB rename or modification.
 - CSV and report are written under the canonical local archive and uploaded to GitHub with Git blob and byte-identical raw readback verification.
 - Actual CP84R2 Mac integration has **not** yet run. Keep `RETURN_VALUE_OFFSET_VALIDATED=NO`, CP84's historical status unchanged, Stage 3 open, and Stage 4 closed until the actual output is reviewed.
+
+
+## CP84R2 — actual callable-only ReturnValueOffset validation PASS (2026-12-23)
+
+The user ran the immutable CP84R2 source against the actual locally archived CP32, CP39 and CP80 inputs. The 19/19 embedded self-tests passed; gzip size, gzip SHA-256, Git blob, expanded source size/SHA-256 and `py_compile` gates all passed before execution.
+
+### Actual input and join controls
+
+- CP32: 15,191,073 bytes; SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`.
+- CP39: 3,129,643 bytes; SHA-256 `bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987`.
+- CP80: 257,830,912 bytes; SHA-256 `292fdf60b64be0f7998992ac9139986e00a29309974af5e9cdaad327d93cd97e`; quick_check `ok`.
+- CP32 actual record counts: 40,639 sdk_type, 32,726 sdk_chain, 53 sdk_alias, 132,274 sdk_field, plus one manifest.
+- CP39 actual record counts: 23,141 UFunction header candidates, 53,057 direct child-field candidates, plus one manifest.
+- All 53,057 CP39 direct-child rows joined exactly to CP80 canonical field rows; 0 join mismatches.
+- CP32 had 23,141 UFunction rows; five were excluded by raw `ObjectFlags & 0x10`, leaving 23,083 callable canonical functions after also separating 53 aliases.
+
+### Validation algorithm and full-population result
+
+- Exact predicate: `(PropertyFlags & 0x480) == 0x480` (CPF_Parm | CPF_ReturnParm), based on the already inspected CP42 helper.
+- Search order: direct ChildProperties, then CP32 SuperStruct ancestors nearest-first.
+- A no-return result is valid only when no qualifying field exists anywhere in the resolved chain and raw UFunction `+0xB8 == 0xFFFF`.
+- Direct qualifying Return fields: 9,882 functions; each matched raw `+0xB8`.
+- No qualifying Return field in the chain plus the sentinel: 13,201 functions.
+- `CALLABLE_RESULT_COUNTS={"NO_RETURN_SENTINEL":13201,"OFFSET_MATCH":9882}`; rows 23,083; all other/error categories 0.
+- Final flags: `RETURN_VALUE_OFFSET_VALIDATED=YES`, `CP84R2_STATUS=PASS`, `CP84R2_FINAL_STATUS=PASS`.
+
+### Archived output and safety
+
+- CSV: `archive/data/SilverPalace_UFunction_ReturnValueOffset_Callable_CP84R2_20261223_200921.csv`; 3,191,010 bytes; SHA-256 `bed0130e7b83f9ea047f66b7765a6422751cc93b1f0a9994da659636db62a0d9`; Git blob `7bf079d3cbfd4d4ce0c162557df324727fa4602f`; commit `20ab3954ec582bfb18c856508fb1aa468f46a091`.
+- Report: `archive/reports/probes/SilverPalace_UFunction_ReturnValueOffset_Callable_CP84R2_20261223_200921.txt`; Git blob `007101498fdd43714b6fc918bd0289c2d54fd1a2`; commit `fccde6e6527280dd58438aac25446c58ddd2e894`.
+- Both files were fetched independently from current GitHub `main`; returned blobs match the run output. `CP84R2_GITHUB_ARCHIVE=VERIFIED`.
+- CP80 SQLite was read-only; SQLite writes 0. No core, IDA, live process, debugger or game memory was read or modified. Inputs remained unchanged.
+
+### Formal roadmap status
+
+- CP86's actual full-input run passed both canonical population controls: 19,327 native and 3,756 non-native; all 23,083 callable canonical UFunctions were accounted for, with 53 aliases and five CDO excluded separately.
+- CP84R2 now formally closes the callable-only ReturnValueOffset requirement over the same 23,083 callable canonical UFunctions: 9,882 exact offset matches + 13,201 valid no-return sentinels = 23,083; zero unresolved result categories.
+- **UFunction Stage 3 is COMPLETE.** The authoritative callable-only status is `RETURN_VALUE_OFFSET_VALIDATED=YES`. Historical CP84/CP84R1 entries above remain historical snapshots; this CP84R2 result supersedes their previous open/pending status.
+- CP85 and CP85R1 remain `NOT RUN / DEFERRED`; they are not blockers for the completed address map or ReturnValueOffset closure.
+
+## Stage 4 — UClass / UStruct / UEnum metadata (2026-12-23)
+
+**Status: contract-first input reconnaissance. No Stage 4 consumer or new core probe has been implemented in this entry.**
+
+Goal per the main roadmap: establish build-specific class/struct sizes and PropertiesSize, inheritance, complete field lists and enum values/required relationships. Reuse already validated structural and FField evidence; do not copy offsets from a generic Unreal version.
+
+Known existing sources to reconcile before implementation:
+
+- CP32 canonical SDK currently contains 40,639 `sdk_type` rows in exactly three source categories: UCLASS 8,542; USCRIPTSTRUCT 8,956; UFUNCTION 23,141. It also contains 132,274 sdk_field rows, 32,726 sdk_chain rows and 53 aliases. Its producer preserves source metadata while canonicalizing SuperStruct, ChildProperties chains and fields. It is not, by itself, a full UEnum metadata/value export.
+- CP80 is a SQLite FField layout/model database. The actual CP84R2 run verified 143,058 `ffield_layout` rows and associated tables; CP80 is evidence for field layout/model semantics, not an enum-value table or a class PropertiesSize export by assertion.
+- Historical CP9/CP10 structural scans selected 3,243 UEnum-category objects alongside UClass/UScriptStruct/UFunction. That is object-header/slot evidence only; do not treat it as an enum-name/value inventory without reading the exact report and producer contract.
+- Previously validated SuperStruct, ChildProperties and FField.Next graphs are reusable. Do not repeat their broad core scans unless a missing field is demonstrated by the Stage 4 contract audit.
+
+Next bounded action: inspect the exact producer(s) and schemas for CP32, CP80 and the historical UEnum selection/export; inventory which raw UClass/UStruct/UEnum fields and enum names/values are already preserved in existing saved inputs. Then run a read-only local input audit against the exact pinned files. Only after the input contract is documented may a Stage 4 analyzer/exporter be designed. Keep unresolved fields explicitly candidate/unavailable, and keep IDA/core/live-process access out unless the contract proves a necessary missing source.
