@@ -9009,3 +9009,63 @@ CP74 preflight:
 - Temporary `.github/workflows/cp74-preflight.yml` was deleted after the preflight. Final repository root was verified as exactly `archive` and `j.txt`; recursive tree is complete (`truncated=false`); `j.txt` remains blob `14e89f27bdb478bc3e0357b42366823d5b2cc785`.
 
 CP74 remains prepared but not yet run against the real core. Its output must be inspected before accepting the +0x20 parent hypothesis or assigning any role to +0x30. Stage 2 remains OPEN; Stage 3/UFunction remains BLOCKED.
+
+
+## CP74 actual FFieldClass parent-target / code-target result — 2026-12-23
+
+User executed CP74 against the existing `~/sp.multikey.core`. The real-core probe completed with zero core read failures.
+
+Pinned actual CP74 report:
+- Path: `archive/reports/probes/SilverPalace_FFieldClass_Parent_Target_Callback_CP74_20261223_072435_54913.txt`.
+- Report commit: `646e7fe5d3624638b3f196177851e044e538e5c8`.
+- Git blob: `af0991118b72746588bfc4f0b77c88f443dd64d5`.
+- Bytes: 17,985; SHA-256: `f5b119b2c3512042ef2914bd75ae7bd6c50d3604a4c9e7cfc6fa5ce823cb4cf4`.
+- Terminal log path: `archive/reports/probes/SilverPalace_FFieldClass_Parent_Target_Callback_CP74_Terminal_20261223_072435_54913.txt`; Git blob `90e5a73f875e7a3ce448c3569ff1c5b9b36556dc`; SHA-256 `2f47b6b21fbe9acd7ca38fced904963d9474c51598ec708dd2e61d191273c6d2`.
+- Finalization receipt path: `archive/reports/probes/SilverPalace_FFieldClass_Parent_Target_Callback_CP74_Finalization_20261223_072435_54913.txt`; Git blob `07f8259a7e12570bada5691cdde8cdc793c5d0ce`; SHA-256 `7bd6000357ede599b6f925cc9e874a05ea40fab61962fc207edad3c055a574d9`.
+- CP74_STATUS=COMPLETE; 6/6 parent targets and 31/31 code targets read; all 31 code targets are in the same executable core segment (segment 0, initprot 0x5, VM_PROT_EXECUTE=YES); zero core read failures; 81,403 read requests/successes; 4,232,417 bytes returned.
+- Existing core 11,733,532,672 bytes; slide 0x4D0000; 9,736 segments; UObject reciprocal checks 40,673/40,673; FName controls 2/2; exact archived CP6 registry input verified.
+- No new core capture, process attach, live memory, debugger, game memory write, IDA or SQLite access.
+
+### CP74 decoded +0x20 target topology
+
+All six raw targets decoded successfully:
+
+| Runtime VA | Decoded FFieldClass name | Source descriptor count |
+|---|---|---:|
+| `0x10D6EB710` | `Property` | 13 |
+| `0x10D6EB790` | `ObjectPropertyBase` | 4 |
+| `0x10D6EBDD0` | `NumericProperty` | 10 |
+| `0x10D6EBCD0` | `MulticastDelegateProperty` | 2 |
+| `0x10D6EC090` | `ObjectProperty` | 1 |
+| `0x10D6EC190` | `SoftObjectProperty` | 1 |
+
+All 31 descriptors now show a coherent property-class hierarchy:
+- EnumProperty, FieldPathProperty, ArrayProperty, BoolProperty, DelegateProperty, InterfaceProperty, MapProperty, NameProperty, OptionalProperty, SetProperty, StructProperty, StrProperty and TextProperty point to Property.
+- ByteProperty, Int8/Int16/Int32/Int64, UInt16/UInt32/UInt64, FloatProperty and DoubleProperty point to NumericProperty.
+- ObjectProperty, LazyObjectProperty, SoftObjectProperty and WeakObjectProperty point to ObjectPropertyBase.
+- MulticastInlineDelegateProperty and MulticastSparseDelegateProperty point to MulticastDelegateProperty.
+- ClassProperty -> ObjectProperty.
+- SoftClassProperty -> SoftObjectProperty.
+
+This is strong build-specific evidence that the descriptor qword at +0x20 is the FFieldClass superclass link. It agrees with Epic's documented FFieldClass API, which exposes a SuperClass member and constructor parameter. The CP74 raw report itself did not assign the semantic name; record the interpretation as a high-confidence validated hypothesis until a direct binary-use/constructor check closes it.
+
+### CP74 decoded +0x30 targets
+
+- All 31 +0x30 values are distinct runtime VAs.
+- All 31 are uniquely file-backed in the same executable core segment: index 0, VM range `0x1004D0000..0x10BA50000`, file-backed size `0xB580000`, maxprot/initprot `0x5`.
+- First 16 bytes form two repeated AArch64-looking prologue patterns: 25 targets have `ff8301d1fa6701a9f85f02a9f65703a9`; 6 have `ff0301d1f65701a9f44f02a9fd7b03a9`.
+- Segment execute permission plus distinct targets plus repeated entry-like prologues strongly supports that +0x30 is a function-pointer field. With +0x20 now strongly established as SuperClass and the Epic FFieldClass API documenting a ConstructFn member/constructor parameter, +0x30 is a high-confidence ConstructFn candidate.
+- Do not mark `CONSTRUCTFN_IDENTIFIED=YES` until the 31 target addresses are individually mapped to the exact loaded IDA image, their first bytes match, and the function bodies/call paths are reviewed for FField construction behavior.
+
+### CP74 report provenance correction
+
+The CP74 runner used by the user pinned consumer commit `72f8a8b0182cc946d430254c8f107c9644a00d56`, blob `3dc5bd9c1d291ff5e5fc003aecc357c179866d15`. Its report printed the stale `CONTRACT_BLOB=ba04a90b83f0b78ac47cf08e86dfc482ca06e1c1` (the CP73 contract blob), rather than the actual CP74 contract blob `a85619911d603bb6c337801fe7dbc30562c2c671`.
+
+This is a metadata/provenance defect only:
+- The corrected consumer commit `28d4c383031e6b46d9c7d1f84bf7bbc0814803df`, blob `1b109b33f1d7c2a8f419e6ebab674529bff975c0`, differs from the actually executed consumer only by this one literal contract-blob string. A byte-for-byte normalized comparison confirmed there are no other source changes.
+- The actual CP73 report commit/blob/SHA, actual core size, registry SHA/blob, 31 source rows, six target values, all 31 +0x30 target addresses and all expected tests are independently pinned and validated.
+- Do not alter the original archived CP74 report or pretend the printed contract blob is correct. The report remains valid evidence for its raw observations; its one contract provenance line is flagged as stale.
+- Corrected CP74 runner commit `714760d923ba1cb7492c4d40ccc99054a2c00adb`, blob `7e5676aa24fabadc2f09b475580d73cc04d90b8f`, now pins the corrected consumer commit/blob and correct CP74 contract blob.
+- No rerun is necessary solely to change this non-behavioral header constant.
+
+CP74 did not validate the object layout/ConstructFn implementation, GetFieldSize, allocation size or full FProperty layout. Status remains: FIELDCLASS_REGISTRY_IDENTIFIED=NO; CONSTRUCTFN_IDENTIFIED=NO; ALLOCATION_SIZE_IDENTIFIED=NO; GETFIELDSIZE_IDENTIFIED=NO; FPropertyLayoutValidated=NO; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
