@@ -1,0 +1,19 @@
+SILVER PALACE CP73 FINALIZATION RECEIPT
+CP73_TAG=20261223_053211_16842
+CP73_STATUS=FAILED
+PROBE_EXIT_STATUS=1
+SYNTAX_TESTED=YES
+UNIT_TESTED=YES
+MOCK_INTEGRATION_TESTED=YES
+REAL_CORE_INTEGRATION=COMPLETED
+PRE_ARCHIVE={"j_txt_blob": "14e89f27bdb478bc3e0357b42366823d5b2cc785", "root_entries": ["archive", "j.txt"], "tree_entries": 679, "tree_truncated": false}
+POST_REPORT_AND_LOG={"j_txt_blob": "14e89f27bdb478bc3e0357b42366823d5b2cc785", "root_entries": ["archive", "j.txt"], "tree_entries": 681, "tree_truncated": false}
+ARCHIVED_FILE={"blob": "2f857745b5b3b8ac1e65fc9455d59a85a2f758e0", "bytes": 2942, "commit": "1a738180e72c89b04010820199da4c908a1cbcac", "path": "archive/reports/probes/SilverPalace_FFieldClass_Descriptor_Tail_CP73_20261223_053211_16842.txt", "readback": "VERIFIED", "sha256": "367ac3a863b0f08f376ace0d7e0b991bfba77307aeba0d85e8aa141a194630df"}
+ARCHIVED_FILE={"blob": "b3ce4ef317d3736007617b4c45bea9132ab0dbed", "bytes": 14929, "commit": "366b2ef51c803a00b874228e07ac04cf314f941f", "path": "archive/reports/probes/SilverPalace_FFieldClass_Descriptor_Tail_CP73_Terminal_20261223_053211_16842.txt", "readback": "VERIFIED", "sha256": "97b3e7ccd25c736e0257a8d5fbea08537ca59ca4d0f4de36be77c429926c5c03"}
+FIELDCLASS_REGISTRY_IDENTIFIED=NO
+CONSTRUCTFN_IDENTIFIED=NO
+ALLOCATION_SIZE_IDENTIFIED=NO
+GETFIELDSIZE_IDENTIFIED=NO
+FPropertyLayoutValidated=NO
+STAGE_2=OPEN
+STAGE_3_UFUNCTION=BLOCKED
