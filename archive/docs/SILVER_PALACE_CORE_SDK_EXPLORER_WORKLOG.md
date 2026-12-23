@@ -9575,7 +9575,7 @@ Until that exact run passes every database, identity, relationship, payload, all
 
 ## CP81: CP37/CP38 read-only SQLite contract reconnaissance prepared — 2026-12-23
 
-**Status: SOURCE_PREPARED_NOT_RUN.** CP80's second user-side execution exposed a producer-schema mismatch: CP38 writes only its three nested tables, while canonical `sdk_field` belongs to CP37. The cross-database consumer correction is committed as CP80 source commit `2aea19a63cd1e5c6e8beff1d8d7062a0e67fe970` / blob `67a2bf5220c077e1098e9706ff3c939e1f87f197`, but has not yet been run against the user's actual databases. Before another CP80 run, the mandatory contract-first protocol requires a read-only reconnaissance pass over those saved SQLite files.
+**Status: SOURCE_COMMITTED; CP81 USER-SIDE RECONNAISSANCE COMPLETE (2026-12-23).** At preparation time, CP80's second user-side execution had exposed a producer-schema mismatch: CP38 writes only its three nested tables, while canonical `sdk_field` belongs to CP37. The cross-database consumer correction is committed as CP80 source commit `2aea19a63cd1e5c6e8beff1d8d7062a0e67fe970` / blob `67a2bf5220c077e1098e9706ff3c939e1f87f197`. The required read-only CP81 pass has now completed against the user's exact saved CP37/CP38 files; actual findings and the next gate are recorded below.
 
 ### Producer chain confirmed from repository source
 
@@ -9609,4 +9609,44 @@ Until that exact run passes every database, identity, relationship, payload, all
 curl -fsSL 'https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/b03e74610f81986cf9915ff1895429eb25a0025b/archive/source/tools/core_sdk_explorer/cp37_cp38_sqlite_recon_cp81.py' -o /tmp/sp_cp81_recon.py && test "$(git hash-object /tmp/sp_cp81_recon.py)" = '8a39302efbaea452a95c821d9d9bf2a9b7503923' && python3 -m py_compile /tmp/sp_cp81_recon.py && python3 /tmp/sp_cp81_recon.py
 ```
 
-Execution status: source GitHub readback PASS; source `py_compile` and user-local SQLite reconnaissance NOT RUN; actual metadata/slot distributions UNKNOWN until CP81's real output is reviewed. This is a prerequisite reconnaissance step, not the CP80 integration result. Keep `FPropertyLayoutValidated=NO`, Stage 2 OPEN, and Stage 3/UFunction BLOCKED. Do not retry CP80 or advance to Stage 3 before reviewing CP81's actual data-derived contract.
+Execution status at preparation time: source GitHub readback PASS; user-local SQLite reconnaissance not yet run. This historical preparation status was superseded by the completed user-side run below. CP81 is a prerequisite reconnaissance step, not the CP80 integration result.
+
+
+## CP81 actual user-side execution — CP37/CP38 SQLite contract verified — 2026-12-23
+
+**Result: CP81_STATUS=COMPLETE; PROBE_EXIT_STATUS=0; GITHUB_ARCHIVE_STATUS=SUCCESS.** The user ran the exact immutable CP81 source against the existing local databases. The execution report, terminal log and finalization receipt were archived and byte-for-byte GitHub readback verified. This closes only the CP81 reconnaissance task; it does not mark CP80 complete.
+
+### Input identity and physical schema
+
+- CP37: 998,715,392 bytes; SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`; `quick_check=ok`; query_only=1.
+- CP38: 53,800,960 bytes; SHA-256 `17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd`; `quick_check=ok`; query_only=1.
+- CP37 tables and rows: `sdk_type=40,639`, `sdk_field=132,274`, `sdk_property_ref=234,149`, `sdk_manifest=1`.
+- CP38 physical schema is exactly its producer's three tables: `sdk_nested_manifest=1`, `sdk_nested_ffield=10,784`, `sdk_nested_ffield_relation=10,784`. No `sdk_field` table exists in CP38; canonical fields are in CP37.
+- CP37 manifest schema is `silver-palace-core-sdk-property-refs/1`; CP38 manifest schema is `silver-palace-core-sdk-nested-ffield/1`. CP38's `cp37_sha256` records the compressed CP37 sidecar hash `9b078f0c0a47219d079cbbeb06cfbbb248d43e216acbae96e6b964adad2bd673`, not the CP37 SQLite hash.
+- CP37 contains all 31 ConstructFn property classes; CP38 contains the expected 23-class nested subset.
+
+### Actual JSON contract consumed by CP80
+
+- All 132,274 CP37 canonical `source_metadata_json` roots are objects. CP80's required fields are present: raw 0x30-byte header hex, class descriptor string, flags, candidate scalar object, raw 0x60-byte extension hex, extension status and extension window count. The scalar object uses exactly `+0x30_u32`, `+0x34_u32`, `+0x38_u64`, `+0x40_u32`, `+0x44_i32`; the first, second, fourth and fifth values are integers, while the 64-bit +0x38 value is a hexadecimal string. `field_flags_0x28_raw` is a hexadecimal string in CP37.
+- All 10,784 CP38 nested metadata roots are objects and all CP80-consumed keys are present. The scalar object uses exactly `+0x30_i32`, `+0x34_i32`, `+0x38_u64_raw`, `+0x40_u32`, `+0x44_i32`; the 64-bit +0x38 value is a hexadecimal string. `field_flags_0x28_raw` is an integer in CP38; CP80's `parse_uint` explicitly accepts either integer or string representations.
+- Both databases report extension read status `OK` and 96-byte extension windows throughout the captured populations.
+- Every CP38 row has exactly nine `pointer_slots_raw` records, at `+0x48` through `+0x88) in 8-byte steps: 97,056 records total. Every item has exactly the keys `address`, `offset`, `status`, and `uobject`. Addresses are strings; `uobject` is either null or an object with `class_name`, `class_type`, `index`, `name`, `outer_name`, and `va`. Status counts are FILE_BACKED=7,602, NULL=89,358, UNMAPPED=96; 406 FILE_BACKED slots have no UObject metadata, so status and UObject presence remain distinct.
+- The 31 CP37 and 23 CP38 distinct class sets match the CP80 class-map key sets. CP80 remains responsible for checking the exact per-class histograms during integration.
+
+### Relationship and reference contract
+
+- CP37 relation populations: `NESTED_FFIELD_CHILD=10,784`, `PROPERTY_LINK_CANDIDATE=163,847`, `REGISTRY_TYPE_REFERENCE=59,518`.
+- CP38 nested relation validation status is `FFIELD_SIGNATURE_AND_OWNER_TAG0_PARENT_VERIFIED` for all 10,784 rows. The expected-name rule is false for 1,690 MapProperty entries; this is a recorded rule outcome, not a row-integrity failure.
+- All ten cross-database checks are zero: canonical Next orphans/owner mismatches, canonical Owner orphans, CP37↔CP38 nested-reference parity differences, nested-parent orphans, nested relation identity mismatches, property-reference FField target orphans, source orphans, and source identity mismatches.
+- CP37 `evidence_basis_json` is a JSON list of strings, not an object. CP80's `copy_refs` accepts and verifies that list form.
+
+### CP80 consumer review and next gate
+
+The immutable CP80 source at commit `2aea19a63cd1e5c6e8beff1d8d7062a0e67fe970` / blob `67a2bf5220c077e1098e9706ff3c939e1f87f197` was statically compared with the completed CP81 report. Its producer-key names and scalar-key variants match the observed CP37/CP38 contract; `parse_uint` supports CP37's string and CP38's integer flags; CP38 pointer-slot iteration checks the exact nine-offset set and compares every saved address to the raw extension bytes. No additional consumer patch is justified by CP81's observed schema. This static review does not equal a real CP80 run.
+
+- CP81 report: `archive/reports/probes/SilverPalace_CP37_CP38_SQLite_Recon_CP81_20261223_114509_37964.txt`; Git blob `a0169672f7986799a7701157f04172ce1af32b7b`; 221,446 bytes.
+- CP81 terminal log: `archive/reports/probes/SilverPalace_CP37_CP38_SQLite_Recon_CP81_Terminal_20261223_114509_37964.txt`; Git blob `1cddcdafa4e2274c5affb66ff701975fd10c4f85`; 219,019 bytes.
+- CP81 receipt: `archive/reports/probes/SilverPalace_CP37_CP38_SQLite_Recon_CP81_Finalization_20261223_114509_37964.txt`; Git blob `8998a8540ee7f32ccd1e6073f40e01e43794c6a6`; 1,270 bytes.
+- Repository guards passed: root entries preserved; `j.txt` blob remains `14e89f27bdb478bc3e0357b42366823d5b2cc785`; recursive tree is untruncated (728 entries at finalization).
+- **Next action:** execute the pinned CP80 integration source against the actual local CP37/CP38 files. No further CP81 rerun is needed.
+- **Stage gate unchanged:** `CP80_INTEGRATION_STATUS=NOT_RUN`; `FPropertyLayoutValidated=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED. `GETFIELDSIZE_IDENTIFIED=NO` remains separate from ConstructFn allocation sizes.
