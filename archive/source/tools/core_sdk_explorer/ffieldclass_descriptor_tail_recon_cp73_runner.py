@@ -14,16 +14,16 @@ import traceback
 
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
-SOURCE_COMMIT = "b5e03bfed528dcd822bdd53f5e0bb01212d49f7a"
+SOURCE_COMMIT = "c810a6532ad185e184db1ca63281848aae67621e"
 SOURCE_PATH = "archive/source/tools/core_sdk_explorer/ffieldclass_descriptor_tail_recon_cp73.py"
-SOURCE_BLOB = "3afc831569c448a65083c00485e1841bb3dfa911"
+SOURCE_BLOB = "8713220ed332255f339ece0d3f75af91e9c25668"
 TEST_COMMIT = "8aa46868c42f151d6aa0bd81f57d10a1c560c0ce"
 TEST_PATH = "archive/source/tools/core_sdk_explorer/test_ffieldclass_descriptor_tail_recon_cp73.py"
 TEST_BLOB = "21e8640a4fde1bca9ab90de9ef2c68357a2bf284"
-EVIDENCE_COMMIT = "489aa61a897fa0720050e4f32dd7b94cdcd55c07"
+EVIDENCE_COMMIT = "8a277894a5ac4db7c384875276ae7b50723613af"
 EVIDENCE_FILES = [
     ("CP73_CONTRACT", "archive/docs/CP73_FFIELDCLASS_DESCRIPTOR_TAIL_RECON_CONTRACT.md",
-     "208ac3419486d8af0a226b0c01b94d1bf3f6f475"),
+     "ba04a90b83f0b78ac47cf08e86dfc482ca06e1c1"),
     ("CP69_INVENTORY", "archive/reports/probes/SilverPalace_FProperty_GetFieldSize_VTable_Recon_CP69_20261222_171315_19005.txt",
      "0a0421f7c5f6f00abf53602a5b66517cc3e003c2"),
     ("CP15_REPORT", "archive/reports/probes/SilverPalace_FField_Full_Chain_Validation_20261220_122450.txt",
@@ -38,6 +38,12 @@ DEPENDENCIES = [
     ("ffield_full_chain_validation_probe.py", "a7d8212da067a503290b2f38f96cb7b2656da1ae"),
 ]
 EXPECTED_J_BLOB = "14e89f27bdb478bc3e0357b42366823d5b2cc785"
+REGISTRY_LOCAL_PATH = pathlib.Path("/tmp/SilverPalace_UObject_Registry_20261220.jsonl.gz")
+REGISTRY_ARCHIVE_COMMIT = "92013e72c32d1b0b3019f35b95677de80eb7f8b0"
+REGISTRY_ARCHIVE_PATH = "archive/data/SilverPalace_UObject_Registry_20261220.jsonl.gz"
+REGISTRY_ARCHIVE_BLOB = "6fb7d26285cf26c56af9b535167f11fe40437300"
+REGISTRY_EXPECTED_BYTES = 61_276_873
+REGISTRY_EXPECTED_SHA256 = "ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672"
 TAG = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}"
 TMP = pathlib.Path(tempfile.gettempdir())
 WORK = pathlib.Path(tempfile.mkdtemp(prefix=f"sp_cp73_{TAG}_"))
@@ -234,6 +240,98 @@ def archive_file(path, label):
     return item
 
 
+
+def file_hashes(path):
+    path = pathlib.Path(path)
+    size = path.stat().st_size
+    sha256_digest = hashlib.sha256()
+    git_digest = hashlib.sha1()
+    git_digest.update(b"blob " + str(size).encode("ascii") + b"\0")
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            sha256_digest.update(chunk)
+            git_digest.update(chunk)
+    return size, sha256_digest.hexdigest(), git_digest.hexdigest()
+
+
+def verify_registry_dataset(path):
+    path = pathlib.Path(path)
+    if not path.is_file():
+        raise RuntimeError(f"Registry dataset is missing: {path}")
+    size, sha256_value, git_blob = file_hashes(path)
+    emit(f"REGISTRY_LOCAL_PATH={path}")
+    emit(f"REGISTRY_BYTES={size}")
+    emit(f"REGISTRY_SHA256={sha256_value}")
+    emit(f"REGISTRY_GIT_BLOB={git_blob}")
+    if size != REGISTRY_EXPECTED_BYTES:
+        raise RuntimeError(
+            f"Registry byte-size mismatch: {size} != {REGISTRY_EXPECTED_BYTES}"
+        )
+    if sha256_value != REGISTRY_EXPECTED_SHA256:
+        raise RuntimeError(
+            f"Registry SHA-256 mismatch: {sha256_value} != {REGISTRY_EXPECTED_SHA256}"
+        )
+    if git_blob != REGISTRY_ARCHIVE_BLOB:
+        raise RuntimeError(
+            f"Registry Git blob mismatch: {git_blob} != {REGISTRY_ARCHIVE_BLOB}"
+        )
+    emit("REGISTRY_INPUT_VERIFIED=YES")
+    return {
+        "path": str(path),
+        "bytes": size,
+        "sha256": sha256_value,
+        "git_blob": git_blob,
+        "source_commit": REGISTRY_ARCHIVE_COMMIT,
+        "source_path": REGISTRY_ARCHIVE_PATH,
+    }
+
+
+def ensure_registry_dataset():
+    target = REGISTRY_LOCAL_PATH
+    if target.exists():
+        emit("REGISTRY_STAGING=EXISTING_FILE_CHECK")
+        return verify_registry_dataset(target)
+
+    target.parent.mkdir(parents=True, exist_ok=True)
+    fd, temp_name = tempfile.mkstemp(
+        prefix="SilverPalace_UObject_Registry_CP73_",
+        suffix=".partial",
+        dir=str(target.parent),
+    )
+    os.close(fd)
+    temporary = pathlib.Path(temp_name)
+    url = (
+        f"https://raw.githubusercontent.com/{REPO}/"
+        f"{REGISTRY_ARCHIVE_COMMIT}/{REGISTRY_ARCHIVE_PATH}"
+    )
+    emit(f"REGISTRY_ARCHIVE_COMMIT={REGISTRY_ARCHIVE_COMMIT}")
+    emit(f"REGISTRY_ARCHIVE_PATH={REGISTRY_ARCHIVE_PATH}")
+    emit(f"REGISTRY_ARCHIVE_BLOB_EXPECTED={REGISTRY_ARCHIVE_BLOB}")
+    try:
+        rc, _ = run_capture(
+            "DOWNLOAD_REGISTRY_DATASET",
+            [
+                "curl", "--fail", "--location", "--silent", "--show-error",
+                "--retry", "2", "--connect-timeout", "20",
+                url, "--output", str(temporary),
+            ],
+        )
+        if rc:
+            raise RuntimeError("Unable to download the exact archived CP6 registry gzip")
+        verify_registry_dataset(temporary)
+        try:
+            os.link(temporary, target)
+        except FileExistsError:
+            raise RuntimeError(
+                f"Registry path appeared during download; refusing to overwrite: {target}"
+            )
+        return verify_registry_dataset(target)
+    finally:
+        try:
+            temporary.unlink()
+        except FileNotFoundError:
+            pass
+
 def write_diagnostic_report(reason):
     if REPORT.exists():
         return
@@ -277,7 +375,7 @@ def main_run():
     emit("IDA_ACCESS=NO")
     emit("SQLITE_ACCESS=NO")
     emit("GAME_MEMORY_WRITE=NO")
-    emit(f"CONTRACT_BLOB=208ac3419486d8af0a226b0c01b94d1bf3f6f475")
+    emit(f"CONTRACT_BLOB=ba04a90b83f0b78ac47cf08e86dfc482ca06e1c1")
 
     auth_rc, _ = run_capture("GITHUB_AUTH", ["gh", "auth", "status"])
     if auth_rc:
@@ -344,6 +442,13 @@ def main_run():
     emit("MOCK_INTEGRATION_TESTED=YES")
     emit("REAL_CORE_INTEGRATION=ABOUT_TO_RUN")
 
+    registry = ensure_registry_dataset()
+    emit("REGISTRY_STAGING=VERIFIED")
+    emit(f"REGISTRY_STAGED_FROM_COMMIT={registry['source_commit']}")
+    emit(f"REGISTRY_STAGED_FROM_PATH={registry['source_path']}")
+    emit(f"REGISTRY_STAGED_GIT_BLOB={registry['git_blob']}")
+    emit("REAL_CORE_INTEGRATION=ABOUT_TO_RUN")
+
     rc, _ = run_capture(
         "CP73_REAL_CORE_PROBE",
         [
@@ -398,7 +503,7 @@ def main_run():
         "SYNTAX_TESTED=YES",
         "UNIT_TESTED=YES",
         "MOCK_INTEGRATION_TESTED=YES",
-        "REAL_CORE_INTEGRATION=COMPLETED",
+        "REAL_CORE_INTEGRATION=ATTEMPTED",
         f"PRE_ARCHIVE={json.dumps(before_archive, sort_keys=True)}",
         f"POST_REPORT_AND_LOG={json.dumps(after_report_log, sort_keys=True)}",
     ]
