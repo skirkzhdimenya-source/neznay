@@ -198,7 +198,7 @@ def emit_target_refs_from(ea):
             refs = sorted(set(int(x) for x in fn(int(ea), 0) if x != idc.BADADDR))
             add(f"{label}_COUNT={len(refs)}")
             for target in refs[:24]:
-                add(f"{label[:-1]} target=0x{target:X} name={safe_name(target)!r} segment={segment_name(target)!r}")
+                add(f"{label}_TARGET target=0x{target:X} name={safe_name(target)!r} segment={segment_name(target)!r}")
         except Exception as exc:
             add(f"{label}_STATUS=ERROR:{type(exc).__name__}:{exc}")
 
@@ -278,7 +278,7 @@ def emit_function_body(info, label):
     for ea in indirect_sites[:24]:
         add(f"INDIRECT_CALL ea=0x{ea:X} insn={insn(ea)}")
 
-def inspect_data_ref(source_ea, target_info, data_refs):
+def inspect_data_ref(source_ea, data_refs):
     add("")
     add(f"DATA_REFERENCE_SOURCE=0x{source_ea:X}")
     add(f"DATA_REFERENCE_SOURCE_SEGMENT={segment_name(source_ea)!r}")
@@ -329,7 +329,7 @@ def run():
 
     parent_functions = {}
     for source_ea in EXPECTED_DATA_REFS:
-        parent = inspect_data_ref(source_ea, target, actual)
+        parent = inspect_data_ref(source_ea, actual)
         if parent is not None:
             parent_functions[parent["start"]] = parent
 
@@ -351,7 +351,10 @@ def run():
     add("UFunctionFuncMemberNamePromoted=NO")
     add("NativeFuncClassificationValidated=NO")
     add("ReturnValueOffsetValidated=NO")
-    if actual == expected and len(parent_functions) == 2:
+    resolved_source_count = sum(1 for ea in EXPECTED_DATA_REFS if function_info(ea) is not None)
+    add(f"RESOLVED_SOURCE_FUNCTION_COUNT={resolved_source_count}/{len(EXPECTED_DATA_REFS)}")
+    add(f"UNIQUE_CONTAINING_FUNCTION_COUNT={len(parent_functions)}")
+    if actual == expected and resolved_source_count == len(EXPECTED_DATA_REFS):
         add("CP85_STATUS=READ_ONLY_STATIC_IDA_TRACE_COMPLETE")
     else:
         add("CP85_STATUS=READ_ONLY_STATIC_IDA_TRACE_REVIEW_REQUIRED")
