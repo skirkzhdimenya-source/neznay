@@ -228,7 +228,7 @@ def decode_function(start):
         text = idc.generate_disasm_line(ea, 0) or "<no-disassembly>"
         item = {"ea": ea, "size": size, "mnem": mnem, "text": text}
         items.append(item)
-        if mnem in ("BL", "BLRAA", "BLRAB", "BLRAAZ", "BLRABZ"):
+        if mnem in ("BL", "BLR", "BLRAA", "BLRAB", "BLRAAZ", "BLRABZ"):
             try:
                 targets = sorted(set(int(x) for x in idautils.CodeRefsFrom(ea, False)))
             except Exception:
