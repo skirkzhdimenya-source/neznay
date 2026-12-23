@@ -374,6 +374,9 @@ def inspect_target_xrefs(row: dict) -> dict:
             "current_function": current_fn,
             "status": "TARGET_FUNCTION_BOUNDARY_MISMATCH",
             "xrefs_returned": 0,
+            "xrefs_code_returned": 0,
+            "xrefs_data_returned": 0,
+            "xrefs_unknown_returned": 0,
             "xrefs": [],
             "error": None,
         }
@@ -389,6 +392,9 @@ def inspect_target_xrefs(row: dict) -> dict:
             "current_function": current_fn,
             "status": "XREF_ENUMERATION_ERROR",
             "xrefs_returned": 0,
+            "xrefs_code_returned": 0,
+            "xrefs_data_returned": 0,
+            "xrefs_unknown_returned": 0,
             "xrefs": [],
             "error": f"{type(exc).__name__}: {exc}",
         }
@@ -398,6 +404,13 @@ def inspect_target_xrefs(row: dict) -> dict:
         int(getattr(x, "type", -1)),
         int(getattr(x, "to", target_ea)),
     ))
+    all_categories = [
+        classify_xref_type(xref_type_name(int(getattr(xref, "type", -1))))
+        for xref in refs
+    ]
+    code_returned = sum(category == "CODE" for category in all_categories)
+    data_returned = sum(category == "DATA" for category in all_categories)
+    unknown_returned = sum(category == "UNKNOWN" for category in all_categories)
     emitted = []
     for xref in refs[:MAX_XREFS_PER_TARGET]:
         frm = int(xref.frm)
@@ -448,6 +461,9 @@ def inspect_target_xrefs(row: dict) -> dict:
         "current_function": current_fn,
         "status": "OK",
         "xrefs_returned": len(refs),
+        "xrefs_code_returned": code_returned,
+        "xrefs_data_returned": data_returned,
+        "xrefs_unknown_returned": unknown_returned,
         "xrefs_emitted": len(emitted),
         "xrefs_omitted": max(0, len(refs) - len(emitted)),
         "xrefs": emitted,
@@ -471,6 +487,9 @@ def append_target_report(lines: list[str], result: dict) -> None:
         f"  CURRENT_IDA_FUNCTION={current_text}",
         f"  TARGET_XREF_STATUS={result['status']}",
         f"  XREFS_RETURNED={result['xrefs_returned']}",
+        f"  XREFS_CODE_RETURNED={result['xrefs_code_returned']}",
+        f"  XREFS_DATA_RETURNED={result['xrefs_data_returned']}",
+        f"  XREFS_UNKNOWN_RETURNED={result['xrefs_unknown_returned']}",
     ])
     if result["error"]:
         lines.append(f"  XREF_ERROR={result['error']}")
@@ -686,15 +705,9 @@ def finalize_archive(report_text: str, identity: dict, summary: dict, results: l
     )
 
     xrefs_total = sum(r["xrefs_returned"] for r in results)
-    code_total = sum(
-        x["category"] == "CODE" for r in results for x in r["xrefs"]
-    )
-    data_total = sum(
-        x["category"] == "DATA" for r in results for x in r["xrefs"]
-    )
-    unknown_total = sum(
-        x["category"] == "UNKNOWN" for r in results for x in r["xrefs"]
-    )
+    code_total = sum(r["xrefs_code_returned"] for r in results)
+    data_total = sum(r["xrefs_data_returned"] for r in results)
+    unknown_total = sum(r["xrefs_unknown_returned"] for r in results)
     data_pointer_matches = sum(
         x["source_qword"].get("equals_target") is True
         for r in results for x in r["xrefs"]
@@ -837,12 +850,8 @@ def main() -> None:
         report_text, identity, summary, results = run_probe()
         archive_status = finalize_archive(report_text, identity, summary, results)
         xrefs_total = sum(r["xrefs_returned"] for r in results)
-        code_total = sum(
-            x["category"] == "CODE" for r in results for x in r["xrefs"]
-        )
-        data_total = sum(
-            x["category"] == "DATA" for r in results for x in r["xrefs"]
-        )
+        code_total = sum(r["xrefs_code_returned"] for r in results)
+        data_total = sum(r["xrefs_data_returned"] for r in results)
         print(
             "CP76 completed: "
             f"status={archive_status['status']} "
