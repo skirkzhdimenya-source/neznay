@@ -5,6 +5,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import traceback
@@ -130,7 +131,7 @@ def parse_cp75_report(report_path: Path) -> tuple[list[dict], dict]:
         if item not in lines:
             fail(f"CP75 required summary control is missing: {item}")
 
-    header_re = __import__("re").compile(
+    header_re = re.compile(
         r"^TARGET class=(\S+) runtime_va=(0x[0-9A-Fa-f]+) ida_ea=(0x[0-9A-Fa-f]+)$"
     )
     rows = []
@@ -730,6 +731,8 @@ def finalize_archive(report_text: str, identity: dict, summary: dict, results: l
         f"DATA_XREFS={data_total}",
         f"UNKNOWN_XREFS={unknown_total}",
         f"TARGETS_WITH_DATA_POINTER_MATCH={sum(any(x['source_qword'].get('equals_target') is True for x in r['xrefs']) for r in results)}",
+        "DATA_POINTER_MATCH_SCOPE=EMITTED_XREF_ROWS_ONLY; OMITTED_XREFS_NOT_QWORD_READ",
+        f"DATA_POINTER_MATCH_ROWS={data_pointer_matches}",
         "IDB_MODIFIED=NO",
         "RENAMES=0 COMMENTS=0 PATCHES=0 TYPES=0 ENUMS=0 STRUCTURES=0 SEGMENTS=0 FLAGS=0 FUNCTIONS_CREATED=0 XREFS_CREATED=0 DATA_ITEMS_CREATED=0",
         "CORE_READ=NO SQLITE_READ=NO LIVE_PROCESS_ACCESS=NO DEBUGGER_USED=NO FRIDA_USED=NO GAME_MEMORY_WRITTEN=NO",
@@ -816,6 +819,7 @@ def run_probe(report_path: Path = CP75_LOCAL_REPORT) -> tuple[str, dict, dict, l
         f"UNKNOWN_XREFS={unknown_total}",
         f"TARGETS_WITH_DATA_POINTER_MATCH={targets_with_data_match}",
         f"DATA_POINTER_MATCH_ROWS={data_pointer_matches}",
+        "DATA_POINTER_MATCH_SCOPE=EMITTED_XREF_ROWS_ONLY; OMITTED_XREFS_NOT_QWORD_READ",
         f"EXPANDED_CONTEXT_FUNCTIONS={len(EXPANDED_CONTEXT_FUNCTIONS)}",
         f"TARGET_XREF_ENUMERATION_ERRORS={enumeration_errors}",
         f"CP76_STATUS={status}",
@@ -884,10 +888,36 @@ def main() -> None:
             "archive/reports/probes/" + failure_path.name,
             failure_bytes,
         )
+        failure_log = TMP / f"SilverPalace_FFieldClass_ConstructFn_Incoming_Xrefs_CP76_FAILURE_Terminal_{TAG}.txt"
+        failure_log.write_text(failure + "\n", encoding="utf-8")
+        log_archive = archive_with_gh(
+            "archive/reports/probes/" + failure_log.name,
+            failure_log.read_bytes(),
+        )
+        failure_receipt = TMP / f"SilverPalace_FFieldClass_ConstructFn_Incoming_Xrefs_CP76_FAILURE_Finalization_{TAG}.txt"
+        receipt_text = "\n".join([
+            "SILVER PALACE CP76 FAILURE FINALIZATION RECEIPT",
+            f"CP76_TAG={TAG}",
+            "CP76_STATUS=FAILED",
+            "IDB_MODIFIED=NO",
+            f"FAILURE_REPORT_ARCHIVE={json.dumps(failure_archive, sort_keys=True)}",
+            f"FAILURE_LOG_ARCHIVE={json.dumps(log_archive, sort_keys=True)}",
+            "CONSTRUCTFN_IDENTIFIED=NO",
+            "FPropertyLayoutValidated=NO",
+            "STAGE_2=OPEN",
+            "STAGE_3_UFUNCTION=BLOCKED",
+        ]) + "\n"
+        failure_receipt.write_text(receipt_text, encoding="utf-8")
+        receipt_archive = archive_with_gh(
+            "archive/reports/probes/" + failure_receipt.name,
+            receipt_text.encode("utf-8"),
+        )
         print(
             f"CP76 failed: {type(exc).__name__}: {exc}; "
             f"failure_report={failure_path.name}; "
-            f"archive={failure_archive.get('status')}"
+            f"archive={failure_archive.get('status')}; "
+            f"log={log_archive.get('status')}; "
+            f"receipt={receipt_archive.get('status')}"
         )
 
 
