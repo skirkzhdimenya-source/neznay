@@ -373,7 +373,7 @@ def self_test():
             ],
         }
         sample.append(classify_row(row))
-    assert len(sample) == 3
+    assert len(sample) == 4
     assert sample[0]["native_bit_candidate"] is True
     assert sample[0]["d8_bucket"] == "MAIN_IMAGE_EXEC"
     assert sample[1]["native_bit_candidate"] is True
