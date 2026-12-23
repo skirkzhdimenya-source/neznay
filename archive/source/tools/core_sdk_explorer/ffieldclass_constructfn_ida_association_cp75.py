@@ -580,7 +580,8 @@ def finalize_archive(report_text: str, identity: dict, summary: dict, results: l
     if OUTPUT.exists() or TERMINAL_LOG.exists() or RECEIPT.exists():
         fail("Refusing to overwrite an existing CP75 output/log/receipt")
     report_bytes = report_text.encode("utf-8")
-    OUTPUT.write_bytes(report_bytes)
+    with OUTPUT.open("xb") as handle:
+        handle.write(report_bytes)
     clipboard_status = copy_clipboard(report_text)
 
     EVENTS.extend([
@@ -637,7 +638,7 @@ def finalize_archive(report_text: str, identity: dict, summary: dict, results: l
     print(f"CP75_RECEIPT_ARCHIVE={receipt_archive.get('status')}")
 
 
-def run_probe(report_path: Path = CP74_LOCAL_REPORT) -> str:
+def run_probe(report_path: Path = CP74_LOCAL_REPORT) -> tuple[str, dict, dict, list[dict]]:
     if not IDA_API_AVAILABLE:
         fail("IDA Python APIs are unavailable; run this script from the existing IDA database")
     rows, cp74_summary = parse_cp74_report(report_path)
@@ -724,7 +725,7 @@ def run_probe(report_path: Path = CP74_LOCAL_REPORT) -> str:
         "DEBUGGER_USED=NO",
         "GAME_MEMORY_WRITTEN=NO",
     ])
-    return "\n".join(lines) + "\n"
+    return "\n".join(lines) + "\n", identity, cp74_summary, results
 
 
 def self_test() -> None:
@@ -732,10 +733,10 @@ def self_test() -> None:
         fail("Unexpected slide constant")
     if len(EXPECTED_CLASSES) != 31 or len(set(EXPECTED_CLASSES)) != 31:
         fail("Expected 31 unique descriptor classes")
-    if CP74_REPORT_GIT_BLOB != git_blob_sha(
-        b"CP74_REPORT_MOCK"
-    ) and CP74_REPORT_BYTES <= 0:
-        fail("CP74 pinned report controls invalid")
+    if CP74_REPORT_BYTES != 17_985 or len(CP74_REPORT_SHA256) != 64:
+        fail("CP74 report byte/hash controls invalid")
+    if len(CP74_REPORT_GIT_BLOB) != 40 or len(CONTRACT_BLOB) != 40:
+        fail("CP75 Git blob constants invalid")
     sample = 0x1017A6654
     if sample - EXPECTED_CORE_SLIDE != 0x1012D6654:
         fail("Candidate EA translation self-test failed")
@@ -755,18 +756,9 @@ def main(argv=None) -> int:
         return 0
     try:
         REPORT[:] = []
-        report_text = run_probe(args.cp74_report)
-        if OUTPUT.exists():
-            fail(f"Refusing to overwrite report: {OUTPUT}")
-        OUTPUT.write_text(report_text, encoding="utf-8")
-        clipboard = copy_clipboard(report_text)
-        print(report_text, end="")
-        print(f"CP75_REPORT_LOCAL={OUTPUT}")
-        print(f"CP75_CLIPBOARD_STATUS={clipboard}")
-        rows, summary = parse_cp74_report(args.cp74_report)
-        identity = input_identity()
-        results = [inspect_target(row) for row in rows]
+        report_text, identity, summary, results = run_probe(args.cp74_report)
         finalize_archive(report_text, identity, summary, results)
+        print(report_text, end="")
         return 0
     except Exception as exc:
         failure = "\n".join([
