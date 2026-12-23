@@ -28,6 +28,10 @@ class FakeSegment:
         self.initprot = 5 if executable else 3
 
     @property
+    def vm_end(self):
+        return self.vmaddr + self.vmsize
+
+    @property
     def file_vm_end(self):
         return self.vmaddr + self.filesize
 
