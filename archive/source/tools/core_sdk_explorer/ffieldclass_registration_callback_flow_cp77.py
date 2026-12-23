@@ -12,7 +12,6 @@ import subprocess
 from pathlib import Path
 
 try:
-    import ida_bytes
     import ida_funcs
     import ida_idaapi
     import ida_nalt
@@ -21,7 +20,6 @@ try:
     import idc
     IDA_API_AVAILABLE = True
 except Exception:
-    ida_bytes = None
     ida_funcs = None
     ida_idaapi = None
     ida_nalt = None
@@ -30,19 +28,12 @@ except Exception:
     idc = None
     IDA_API_AVAILABLE = False
 
-try:
-    import ida_hexrays
-    HEXRAYS_AVAILABLE = True
-except Exception:
-    ida_hexrays = None
-    HEXRAYS_AVAILABLE = False
-
 REPO = "skirkzhdimenya-source/neznay"
 BRANCH = "main"
 J_TXT_BLOB = "14e89f27bdb478bc3e0357b42366823d5b2cc785"
 
 CONTRACT_PATH = "archive/docs/CP77_FFIELDCLASS_REGISTRATION_CALLBACK_FLOW_CONTRACT.md"
-CONTRACT_BLOB = "e95530a9525d44be1b0892f76ba5c19810f9b863"
+CONTRACT_BLOB = "5920ec761375af3f052c440ed84e9ff3641975a7"
 
 CP76_REPORT_PATH = (
     "archive/reports/probes/"
@@ -74,21 +65,10 @@ EXPECTED_IMAGEBASE = 0x100000000
 IDA_EXECUTE_PERMISSION = 0x4
 
 MAX_OWNER_INSTRUCTIONS = 1024
-MAX_HELPER_INSTRUCTIONS = 1024
-MAX_HELPER_XREF_ROWS = 128
-MAX_PSEUDOCODE_CHARS = 20_000
-MAX_HELPER_TARGETS = 24
 
 TAG = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}"
 TMP = Path("/tmp")
 OUTPUT = TMP / f"SilverPalace_FFieldClass_Registration_Callback_Flow_CP77_{TAG}.txt"
-
-EVENTS: list[str] = []
-
-
-def record(value: str) -> None:
-    EVENTS.append(str(value))
-
 
 def fail(message: str) -> None:
     raise RuntimeError(message)
@@ -612,104 +592,7 @@ def disassemble_function(info: dict, max_instructions: int) -> dict:
     }
 
 
-def local_context(start: int, end: int, center: int, before: int = 6, after: int = 12) -> list[dict]:
-    addresses = []
-    cursor = center
-    for _ in range(before):
-        try:
-            prev = int(idc.prev_head(cursor, start))
-        except Exception:
-            break
-        if prev == cursor or prev < start or prev >= end:
-            break
-        addresses.append(prev)
-        cursor = prev
-    addresses.reverse()
-    addresses.append(center)
-    cursor = center
-    for _ in range(after):
-        try:
-            nxt = int(idc.next_head(cursor, end))
-        except Exception:
-            break
-        if nxt == cursor or nxt < start or nxt >= end:
-            break
-        addresses.append(nxt)
-        cursor = nxt
-    result = []
-    for ea in addresses:
-        try:
-            result.append({
-                "ea": ea,
-                "text": idc.generate_disasm_line(ea, 0) or "<no-disassembly>",
-            })
-        except Exception as exc:
-            result.append({"ea": ea, "text": f"<disassembly-error:{type(exc).__name__}>"})
-    return result
-
-
-def decompile_function(ea: int) -> tuple[str, str]:
-    if not HEXRAYS_AVAILABLE:
-        return "UNAVAILABLE", ""
-    try:
-        if hasattr(ida_hexrays, "init_hexrays_plugin") and not ida_hexrays.init_hexrays_plugin():
-            return "PLUGIN_UNAVAILABLE", ""
-        fn = ida_funcs.get_func(int(ea))
-        if fn is None:
-            return "NO_FUNCTION", ""
-        cfunc = ida_hexrays.decompile(fn)
-        if cfunc is None:
-            return "NO_PSEUDOCODE", ""
-        content = str(cfunc)
-        if len(content) > MAX_PSEUDOCODE_CHARS:
-            return "TRUNCATED", content[:MAX_PSEUDOCODE_CHARS]
-        return "OK", content
-    except Exception as exc:
-        return f"ERROR:{type(exc).__name__}", ""
-
-
-def helper_xrefs(ea: int) -> dict:
-    try:
-        refs = list(idautils.XrefsTo(int(ea), 0))
-    except Exception as exc:
-        return {"status": f"ERROR:{type(exc).__name__}", "total": 0, "rows": []}
-    counts = collections.Counter()
-    rows = []
-    for ref in refs:
-        source = int(getattr(ref, "frm", 0))
-        type_code = int(getattr(ref, "type", -1))
-        try:
-            type_name = str(idautils.XrefTypeName(type_code))
-        except Exception:
-            type_name = f"UNKNOWN_{type_code}"
-        category = "CODE" if type_name.startswith("Code_") else (
-            "DATA" if type_name.startswith("Data_") else "UNKNOWN"
-        )
-        counts[category] += 1
-        if len(rows) < MAX_HELPER_XREF_ROWS:
-            owner = function_info(source)
-            rows.append({
-                "from": source,
-                "type": type_name,
-                "category": category,
-                "owner": owner,
-                "disasm": idc.generate_disasm_line(source, 0) or "<no-disassembly>",
-            })
-    return {
-        "status": "OK",
-        "total": len(refs),
-        "code": counts["CODE"],
-        "data": counts["DATA"],
-        "unknown": counts["UNKNOWN"],
-        "emitted": len(rows),
-        "omitted": max(0, len(refs) - len(rows)),
-        "rows": rows,
-    }
-
-
-def format_function_block(lines: list[str], label: str, info: dict, dump: dict,
-                          pseudocode: tuple[str, str] | None = None,
-                          xrefs: dict | None = None) -> None:
+def format_function_block(lines: list[str], label: str, info: dict, dump: dict) -> None:
     lines.extend([
         "",
         f"{label} name={info['name']} start=0x{info['start']:X} "
@@ -728,7 +611,7 @@ def format_function_block(lines: list[str], label: str, info: dict, dump: dict,
         )
     x5_items = [
         item for item in dump.get("instructions", [])
-        if re.search(r"\b[WX]5\b", item["text"])
+        if re.search(r"\\b[WX]5\\b", item["text"])
     ]
     store_items = [
         item for item in dump.get("instructions", [])
@@ -740,31 +623,6 @@ def format_function_block(lines: list[str], label: str, info: dict, dump: dict,
     lines.append(f"  STORE_INSTRUCTIONS={len(store_items)}")
     for item in store_items:
         lines.append(f"  STORE ea=0x{item['ea']:X} text={item['text']}")
-    if xrefs is not None:
-        lines.append(
-            f"  INCOMING_XREFS status={xrefs['status']} total={xrefs['total']} "
-            f"code={xrefs.get('code', 0)} data={xrefs.get('data', 0)} "
-            f"unknown={xrefs.get('unknown', 0)} emitted={xrefs.get('emitted', 0)} "
-            f"omitted={xrefs.get('omitted', 0)}"
-        )
-        for item in xrefs.get("rows", []):
-            owner = item["owner"]
-            owner_text = "NONE" if owner is None else (
-                f"{owner['name']}@0x{owner['start']:X}"
-            )
-            lines.append(
-                f"  HELPER_XREF from=0x{item['from']:X} type={item['type']} "
-                f"category={item['category']} owner={owner_text} "
-                f"disasm={item['disasm']}"
-            )
-    if pseudocode is not None:
-        status, content = pseudocode
-        lines.append(f"  DECOMPILATION_STATUS={status}")
-        if content:
-            lines.append("  PSEUDOCODE_BEGIN")
-            lines.extend("  " + line for line in content.splitlines())
-            lines.append("  PSEUDOCODE_END")
-
 
 def build_report(identity: dict, cp75_meta: dict, cp76_meta: dict,
                   xrefs: list[dict], verified: list[dict],
@@ -879,12 +737,6 @@ def build_report(identity: dict, cp75_meta: dict, cp76_meta: dict,
     target_without_functions = sum(
         info["function"] is None for _, info in target_values
     )
-
-    lines.extend(["", "E. ANALYSIS EVENTS"])
-    if EVENTS:
-        lines.extend(f"EVENT {event}" for event in EVENTS)
-    else:
-        lines.append("EVENTS=NONE")
 
     lines.extend([
         "",
