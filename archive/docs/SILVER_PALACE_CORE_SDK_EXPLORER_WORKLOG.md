@@ -9069,3 +9069,37 @@ This is a metadata/provenance defect only:
 - No rerun is necessary solely to change this non-behavioral header constant.
 
 CP74 did not validate the object layout/ConstructFn implementation, GetFieldSize, allocation size or full FProperty layout. Status remains: FIELDCLASS_REGISTRY_IDENTIFIED=NO; CONSTRUCTFN_IDENTIFIED=NO; ALLOCATION_SIZE_IDENTIFIED=NO; GETFIELDSIZE_IDENTIFIED=NO; FPropertyLayoutValidated=NO; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
+
+
+## CP75 IDA association of FFieldClass +0x30 targets prepared — 2026-12-23
+
+CP75 exact input contract:
+- `archive/docs/CP75_IDA_CONSTRUCTFN_TARGET_ASSOCIATION_CONTRACT.md`.
+- Commit `02d26139dd76fa3e131ca13e32484c63a6366280`; Git blob `769615f661f0a562b6ced93fc4d4dd16645b0d11`.
+- It pins the exact CP74 report, exact 31 target runtime VAs and 16-byte windows, CP71 executable fingerprint and imagebase, and the per-address candidate translation formula. The translation is not accepted unless IDA segment/bytes independently match.
+- CP71 exact input fingerprint used by the current IDA database: file size 223,521,760; SHA-256 `978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b`; imagebase `0x100000000`.
+- CP74 runtime code targets lie in core segment 0 at `0x1004D0000`, with execute permission and slide `0x4D0000`. Static candidate EA is runtime VA minus `0x4D0000`; each of 31 candidate EAs must independently match the exact CP74 16-byte window in IDA.
+
+CP75 consumer:
+- `archive/source/tools/core_sdk_explorer/ffieldclass_constructfn_ida_association_cp75.py`.
+- Final source commit `7690522f08762d36b367802ddb72d54b9a9e330c`; Git blob `bed1abe264aec3cf24383c7a94a9273190145400`.
+- Parses and verifies the exact CP74 report byte count, SHA-256 and Git blob; validates 31 unique targets and exact segment metadata before accessing IDA.
+- Independently validates the active IDA input path, executable size/SHA-256 and imagebase before per-target inspection.
+- For every target, performs a read-only segment lookup, execute-permission check, exact 16-byte byte comparison, code-flag observation and existing function-boundary lookup.
+- Distinguishes EXACT_FUNCTION_START, INSIDE_EXISTING_FUNCTION and NO_DEFINED_FUNCTION. It does not create missing functions or alter any IDB item.
+- Existing functions are disassembled with 160-instruction / 0x600-byte caps; direct/indirect call sites are recorded.
+- Report, complete terminal transcript and finalization receipt are automatically archived with Git blob/readback and root/unchanged-`j.txt`/recursive-tree checks. Failure reports and logs are also archived best-effort.
+- CP75 explicitly records the CP74 stale contract-blob metadata issue without modifying the original report.
+
+CP75 tests:
+- `archive/source/tools/core_sdk_explorer/test_ffieldclass_constructfn_ida_association_cp75.py`.
+- Final commit `da433b12083798b19af7d4265b2fcf514446c69b`; Git blob `4c89be4c2be87ee24b0a5c963132b0e36f336bfa`.
+- 12 tests passed: actual CP74 archived report integrity and matrix; candidate translation; missing/tampered report; exact function start and call site; existing-function interior vs exact start; no defined function; non-executable segment; byte mismatch; 16-byte segment boundary; instruction cap; no IDB mutation APIs.
+
+CP75 preflight:
+- Final run `51277008151`, workflow `CP75 IDA association preflight`, SUCCESS on Python 3.11.18.
+- `py_compile=PASS`; CP75 self-test 5/5; unit/mock suite 12/12.
+- The final run occurred after adding full report contents to the terminal log and best-effort archival of failure outputs.
+- Preflight did not import/run a real IDA database and did not modify any database. It validates syntax, parser, target matrix, mock IDA function lookup, byte comparisons, bounded disassembly/call-site reporting and no-write constraints only.
+
+Temporary workflow `.github/workflows/cp75-preflight.yml` is to be removed after preflight. CP75 remains prepared but **not yet run in the user's existing IDA database**. Do not mark +0x30 as ConstructFn solely from executable-segment membership/prologue bytes. Require exact 31/31 IDA byte matches and inspect the resulting function boundaries/call paths before promoting the semantic label. `CONSTRUCTFN_IDENTIFIED=NO`; Stage 2 OPEN; Stage 3/UFunction BLOCKED.
