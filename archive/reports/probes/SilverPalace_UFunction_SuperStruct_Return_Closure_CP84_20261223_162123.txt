@@ -1,0 +1,133 @@
+SILVER PALACE UFUNCTION SUPERSTRUCT / RETURN-PROPERTY CLOSURE — CP84
+====================================================================
+Purpose: full CP39-to-CP80 direct-child join and focused five-case SuperStruct ancestry audit.
+No core read, IDA access, live-process access, or SQLite write is performed.
+CP80 is opened with SQLite mode=ro and PRAGMA query_only=ON.
+The five +0xB8 cases are independently derived with CP41's bit-10 candidate rule from raw CP39 +0xB8 bytes and CP80 canonical direct-child PropertyFlags; CP41 report is a pinned aggregate cross-check only.
+Ancestor search follows CP42 helper behavior: nearest SuperStruct first; accept only fields with BOTH CPF_Parm (0x80) and CPF_ReturnParm (0x400); stop at the first qualifying ancestor.
+
+CP32_COMMIT=c73856e5baf28eb62b34c62811a8b89d87e7482c BYTES=15191073 SHA256=a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478 GIT_BLOB=8d90ba2217e911cb7416ca0c815a93bc12446e81
+CP39_COMMIT=227bc1eebcf827c2245ac8a361b5b6a4e98c9282 BYTES=3129643 SHA256=bb2348f0571d318fcea8a740965bd8e207fe670b4b29a5dae1a9e1deee061987 GIT_BLOB=f0c7e3624f91a6c9765b9d6f9ce0908acbe33ce5
+CP41_REPORT_COMMIT=a9b2f09a81a32ba967f2dd93ba2a07a77f7eb851 BYTES=31604 SHA256=eb0ad80804944c2b93fb21031382538d8c77d5ca8f658c1807b87e2bc51dc35e GIT_BLOB=acea566b2118a562230d3fdc02be55b07daf7a5a
+CP80_SQLITE=/Users/denisrazuvaev/SilverPalace_SDK_FField_Layout_Model_CP80_20261223_124229_60625.sqlite BYTES=257830912 SHA256=292fdf60b64be0f7998992ac9139986e00a29309974af5e9cdaad327d93cd97e
+CP32_RECORD_COUNTS={'sdk_manifest': 1, 'sdk_type': 40639, 'sdk_chain': 32726, 'sdk_alias': 53, 'sdk_field': 132274}
+CP39_RECORD_COUNTS={'sdk_ufunction_header_survey_manifest': 1, 'sdk_ufunction_header_candidate': 23141, 'sdk_ufunction_child_field_candidate': 53057}
+CP41_B8_BASELINE={'NO_BIT10_FIELD_FFFF': 13201, 'MATCH_UNIQUE': 9882, 'NO_BIT10_FIELD_NON_SENTINEL': 5}
+CP80_POPULATION_COUNTS={'CANONICAL': 132274, 'NESTED': 10784}
+
+CP39 -> CP80 FULL DIRECT-CHILD JOIN
+ROWS=53057 UNIQUE_FIELD_REFS=53057
+EXACT_MATCHES=53057
+MISMATCH_ROWS=0
+MISMATCH_CATEGORIES={'EXACT_MATCH': 53057}
+PER_FUNCTION_DIRECT_COUNT_ERRORS=[]
+PER_FUNCTION_ORDINAL_ERRORS=[]
+
+INDEPENDENT +0xB8 / CPF_ReturnParm POPULATION DERIVATION
+DERIVED_COUNTS={'NO_BIT10_FIELD_FFFF': 13201, 'MATCH_UNIQUE': 9882, 'NO_BIT10_FIELD_NON_SENTINEL': 5}
+B8_EXCEPTION={"address": 32356917392, "b8": 0, "direct_child_count": 0, "direct_return_fields": [], "name": "Default__LuaFunction", "object_class": "LuaFunction", "status": "NO_BIT10_FIELD_NON_SENTINEL"}
+B8_EXCEPTION={"address": 32388942864, "b8": 0, "direct_child_count": 0, "direct_return_fields": [], "name": "Default__Function", "object_class": "Function", "status": "NO_BIT10_FIELD_NON_SENTINEL"}
+B8_EXCEPTION={"address": 32388943120, "b8": 0, "direct_child_count": 0, "direct_return_fields": [], "name": "Default__DelegateFunction", "object_class": "DelegateFunction", "status": "NO_BIT10_FIELD_NON_SENTINEL"}
+B8_EXCEPTION={"address": 32391884048, "b8": 0, "direct_child_count": 0, "direct_return_fields": [], "name": "Default__SparseDelegateFunction", "object_class": "SparseDelegateFunction", "status": "NO_BIT10_FIELD_NON_SENTINEL"}
+B8_EXCEPTION={"address": 32391912976, "b8": 0, "direct_child_count": 0, "direct_return_fields": [], "name": "Default__LinkerPlaceholderFunction", "object_class": "LinkerPlaceholderFunction", "status": "NO_BIT10_FIELD_NON_SENTINEL"}
+
+FIVE NON-SENTINEL / NO-DIRECT-RETURN CASES — SUPERSTRUCT TRACE
+{
+  "chain_stop_reason": "NULL_SUPERSTRUCT",
+  "classification": "NO_INHERITED_RETURN_FOUND",
+  "direct_return_fields": [],
+  "first_ancestor_with_return": null,
+  "function": {
+    "address": "0x7889F6090",
+    "b8_hex": "0x0000",
+    "b8_raw_u16": 0,
+    "canonical_type_ref": "0x7889F6090",
+    "name": "Default__LuaFunction",
+    "object_class": "LuaFunction",
+    "super_struct_ref": null
+  },
+  "offset_matching_return_fields": [],
+  "return_fields_at_first_ancestor": [],
+  "superstruct_chain_examined": []
+}
+{
+  "chain_stop_reason": "NULL_SUPERSTRUCT",
+  "classification": "NO_INHERITED_RETURN_FOUND",
+  "direct_return_fields": [],
+  "first_ancestor_with_return": null,
+  "function": {
+    "address": "0x78A880C10",
+    "b8_hex": "0x0000",
+    "b8_raw_u16": 0,
+    "canonical_type_ref": "0x78A880C10",
+    "name": "Default__Function",
+    "object_class": "Function",
+    "super_struct_ref": null
+  },
+  "offset_matching_return_fields": [],
+  "return_fields_at_first_ancestor": [],
+  "superstruct_chain_examined": []
+}
+{
+  "chain_stop_reason": "NULL_SUPERSTRUCT",
+  "classification": "NO_INHERITED_RETURN_FOUND",
+  "direct_return_fields": [],
+  "first_ancestor_with_return": null,
+  "function": {
+    "address": "0x78A880D10",
+    "b8_hex": "0x0000",
+    "b8_raw_u16": 0,
+    "canonical_type_ref": "0x78A880D10",
+    "name": "Default__DelegateFunction",
+    "object_class": "DelegateFunction",
+    "super_struct_ref": null
+  },
+  "offset_matching_return_fields": [],
+  "return_fields_at_first_ancestor": [],
+  "superstruct_chain_examined": []
+}
+{
+  "chain_stop_reason": "NULL_SUPERSTRUCT",
+  "classification": "NO_INHERITED_RETURN_FOUND",
+  "direct_return_fields": [],
+  "first_ancestor_with_return": null,
+  "function": {
+    "address": "0x78AB4ED10",
+    "b8_hex": "0x0000",
+    "b8_raw_u16": 0,
+    "canonical_type_ref": "0x78AB4ED10",
+    "name": "Default__SparseDelegateFunction",
+    "object_class": "SparseDelegateFunction",
+    "super_struct_ref": null
+  },
+  "offset_matching_return_fields": [],
+  "return_fields_at_first_ancestor": [],
+  "superstruct_chain_examined": []
+}
+{
+  "chain_stop_reason": "NULL_SUPERSTRUCT",
+  "classification": "NO_INHERITED_RETURN_FOUND",
+  "direct_return_fields": [],
+  "first_ancestor_with_return": null,
+  "function": {
+    "address": "0x78AB55E10",
+    "b8_hex": "0x0000",
+    "b8_raw_u16": 0,
+    "canonical_type_ref": "0x78AB55E10",
+    "name": "Default__LinkerPlaceholderFunction",
+    "object_class": "LinkerPlaceholderFunction",
+    "super_struct_ref": null
+  },
+  "offset_matching_return_fields": [],
+  "return_fields_at_first_ancestor": [],
+  "superstruct_chain_examined": []
+}
+
+FULL_CP39_CP80_JOIN=PASS
+CP41_B8_BASELINE_REPRODUCED=YES
+FIVE_CASE_COUNT=5
+FIVE_CASE_INHERITED_RETURN_AUDIT=REVIEW_REQUIRED
+RETURN_VALUE_OFFSET_VALIDATED=NO
+CP84_STATUS=COMPLETE_REVIEW_REQUIRED
+GETFIELDSIZE_IDENTIFIED=NO (independent question).
+No UFunction semantic overlay or SDK export was written.
