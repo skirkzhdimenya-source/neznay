@@ -500,8 +500,6 @@ def append_call_graph(candidate_starts):
     for start in candidate_starts[:MAX_CANDIDATE_FUNCTIONS]:
         result = append_function_body("STRING_XREF_OWNER", start, include_pseudo=True)
         body_results[start] = result
-    if len(candidate_starts) > MAX_CANDIDATE_FUNCTIONS:
-        add("CANDIDATE_FUNCTIONS_OMITTED=%d" % (len(candidate_starts) - MAX_CANDIDATE_FUNCTIONS))
         for call in result.get("calls", []):
             target = call.get("target")
             if target is None:
@@ -509,6 +507,8 @@ def append_call_graph(candidate_starts):
             info = call.get("function")
             if info is not None:
                 all_callees[info["start"]] = info
+    if len(candidate_starts) > MAX_CANDIDATE_FUNCTIONS:
+        add("CANDIDATE_FUNCTIONS_OMITTED=%d" % (len(candidate_starts) - MAX_CANDIDATE_FUNCTIONS))
     add("")
     add("DIRECT_CALLEE_INVENTORY count=%d" % len(all_callees))
     selected_callees = sorted(all_callees.items())[:MAX_CALLEE_FUNCTIONS]
