@@ -9876,3 +9876,32 @@ Stage 3 begins with the mandatory read-only contract scout. The implementation a
 CP83 only checks the already-saved CP80 SQLite contract and CP39 JSONL gzip contract, produces actual schema/type/NULL/JSON examples and sample cross-lookups, and archives its report/terminal/receipt with exact readback. CP80 is opened with `mode=ro` and `PRAGMA query_only=ON`; its size/SHA are checked before/after; neither CP80 SQLite nor CP37/CP38 is uploaded. It performs no core reads, live process access, debugger/Frida/IDA, UFunction offset calculations, CPF flag interpretation, FunctionFlags/Func/dispatch promotion, or SQLite writes. It does not resolve the five historical +0xB8 exceptions. `GETFIELDSIZE_IDENTIFIED=NO` stays independent.
 
 The real user-side CP83 reconnaissance remains the first actual-input gate. Its success status is `STAGE_3_RECON_STATUS=COMPLETE_NOT_CONSUMER_READY`. Inspect the report and freeze the exact contract before writing CP84. Preserve the 22 genuine `ConstParm+Parm+ReferenceParm` UFunction parameter cases separately from the 119 generated/local-like ArrayProperty rows without Parm/OutParm. Do not rerun CP39/CP40/CP41/CP42 or CP37/CP38.
+
+
+## CP83 actual-input failure and contract correction — 2026-12-23
+
+The first user-side CP83 run was executed against the actual saved CP80 database. It passed `CP83_SELF_TESTS=29/29`, repository invariants, the pinned CP39 download/hash/blob checks, and all CP80 checks: exact size/SHA, `quick_check=ok`, expected seven-table counts, expected schema/index inventory, SQLite read-only mode, and exact CP80 producer contract. It then failed during CP39 child-field row validation:
+
+- Exact failure: `CP39 child flags_38_raw_candidate has unexpected type STRING at 0x75FAEC3D0`.
+- Failure report: `archive/reports/probes/SilverPalace_UFunction_Input_Contract_Recon_CP83_FAILURE_20261223_155125_084697.txt`; Git blob `1f714d55b8e6be796826aa3a070bbb9958d98eae`; 1,622 bytes.
+- Failure terminal: `archive/reports/probes/SilverPalace_UFunction_Input_Contract_Recon_CP83_FAILURE_Terminal_20261223_155125_084697.txt`; Git blob `40243507f2dd9a1fa29784f7e90de13b592c3a7e`; 1,602 bytes.
+- The failure is an over-strict CP83 assertion, not a CP80 integrity/schema failure. CP80 was opened read-only and its producer contract passed.
+
+### Confirmed producer reason
+
+Pinned CP39 producer `archive/source/tools/core_sdk_explorer/reflection_catalog_ufunction_header_parameter_survey_cp39.py` at commit `ed2461b07306cdefb7b067458ac12e9cd0027b37`, blob `d602f2c9d4dc0067b30ff53117270535b4f7c079`, defines `field_candidate()` by parsing `+0x30_u32` and `+0x44_i32` into numeric candidates while preserving `raw_candidate_values`. Its child-field emitter assigns `flags_38_raw_candidate` directly from `candidate["raw_candidate_values"].get("+0x38_u64")` (producer lines 801–804). Therefore a raw STRING is valid and must be preserved unchanged; this field is not the parsed numeric candidate. `element_size_candidate` and `offset_internal_candidate` remain NULL/INTEGER-only.
+
+### Corrected CP83 source
+
+The CP83 validator now permits `flags_38_raw_candidate` to be NULL, INTEGER, or STRING, preserving its original JSON type. It still rejects BOOL, FLOAT, ARRAY, and OBJECT. The two parsed numeric candidate fields remain NULL/INTEGER-only. Five deterministic checks cover accepted string/integer/NULL and rejected unsupported types; local revised suite reports `CP83_SELF_TESTS=35/35 PASS`.
+
+- Authoritative source: `archive/source/tools/core_sdk_explorer/ufunction_input_contract_recon_cp83.py`.
+- Git blob: `0c69d875bb5b821a585cba6b2fa58ac9e566e27f`; size 74,992 bytes.
+- The old gzip artifact and earlier stale raw-source attempt were removed/replaced; use the raw source path above.
+- Corrected contract document: `archive/docs/SILVER_PALACE_SDK_UFUNCTION_INPUT_CONTRACT_RECON_CP83.md`; latest document blob `12dd5bea791ca76f359cf9d4eead073c161e0618`.
+
+### Current gate
+
+CP83 is **not complete**. The first run's failure evidence is preserved, and the corrected source is committed. The user must run the corrected pinned source once from `/tmp`. Its success remains `STAGE_3_RECON_STATUS=COMPLETE_NOT_CONSUMER_READY`; only after inspecting its actual report, terminal and receipt may the CP39/CP80 input contract be frozen and CP84 designed. Do not start UFunction semantic analysis, re-run CP39/CP40/CP41/CP42, or revisit Stage 2. All transient CP83 downloads and generated artifacts stay under `/tmp`.
+
+Repository invariants were rechecked after the source correction: root CP77 blob and archived CP77 blob both remain `c628dec75007983065035ddc8c4024a05e53d310`; `j.txt` remains `2ede57ccf837a6f5d1c573ad6671acf51645057a`; root entries remain exactly the three established entries; recursive tree is non-truncated.
