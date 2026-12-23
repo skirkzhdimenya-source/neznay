@@ -195,7 +195,7 @@ def emit_target_refs_from(ea):
         ("CODE_REFS_FROM", idautils.CodeRefsFrom),
     ):
         try:
-            refs = sorted(set(int(x) for x in fn(int(ea), 0) if x != idc.BADADDR))
+            refs = sorted(set(int(x) for x in fn(int(ea), 0)))
             add(f"{label}_COUNT={len(refs)}")
             for target in refs[:24]:
                 add(f"{label}_TARGET target=0x{target:X} name={safe_name(target)!r} segment={segment_name(target)!r}")
@@ -208,7 +208,7 @@ def emit_context(info, source_ea):
         index = rows.index(int(source_ea))
     except ValueError:
         add(f"LOCAL_CONTEXT_STATUS=SOURCE_NOT_IN_FUNCTION_ITEMS ea=0x{source_ea:X}")
-        return
+        return False
     left = max(0, index - MAX_CONTEXT_BEFORE)
     right = min(len(rows), index + MAX_CONTEXT_AFTER + 1)
     add(
@@ -221,6 +221,7 @@ def emit_context(info, source_ea):
     emit_operand_details(source_ea)
     emit_xrefs_from(source_ea)
     emit_target_refs_from(source_ea)
+    return True
 
 def emit_function_body(info, label):
     rows = heads(info)
@@ -328,10 +329,16 @@ def run():
         add(f"EXPECTED_DATA_REF ea=0x{ea:X} present={ea in actual} segment={segment_name(ea)!r}")
 
     parent_functions = {}
+    resolved_source_count = 0
+    context_source_count = 0
     for source_ea in EXPECTED_DATA_REFS:
-        parent = inspect_data_ref(source_ea, actual)
-        if parent is not None:
+        resolved = inspect_data_ref(source_ea, actual)
+        if resolved is not None:
+            parent, context_ok = resolved
             parent_functions[parent["start"]] = parent
+            resolved_source_count += 1
+            if context_ok:
+                context_source_count += 1
 
     add("")
     add("CP85_INTERPRETATION_LIMITS")
@@ -351,10 +358,14 @@ def run():
     add("UFunctionFuncMemberNamePromoted=NO")
     add("NativeFuncClassificationValidated=NO")
     add("ReturnValueOffsetValidated=NO")
-    resolved_source_count = sum(1 for ea in EXPECTED_DATA_REFS if function_info(ea) is not None)
     add(f"RESOLVED_SOURCE_FUNCTION_COUNT={resolved_source_count}/{len(EXPECTED_DATA_REFS)}")
+    add(f"LOCAL_CONTEXT_RESOLVED_COUNT={context_source_count}/{len(EXPECTED_DATA_REFS)}")
     add(f"UNIQUE_CONTAINING_FUNCTION_COUNT={len(parent_functions)}")
-    if actual == expected and resolved_source_count == len(EXPECTED_DATA_REFS):
+    if (
+        actual == expected
+        and resolved_source_count == len(EXPECTED_DATA_REFS)
+        and context_source_count == len(EXPECTED_DATA_REFS)
+    ):
         add("CP85_STATUS=READ_ONLY_STATIC_IDA_TRACE_COMPLETE")
     else:
         add("CP85_STATUS=READ_ONLY_STATIC_IDA_TRACE_REVIEW_REQUIRED")
