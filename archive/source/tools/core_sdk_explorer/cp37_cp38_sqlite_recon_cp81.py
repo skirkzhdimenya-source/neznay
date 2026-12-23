@@ -291,7 +291,8 @@ def inspect_cp38_pointer_slots(db: sqlite3.Connection) -> None:
         row_offsets = [item.get("offset") for item in slots if isinstance(item, dict)]
         row_offset_set = tuple(sorted(x for x in row_offsets if isinstance(x, str)))
         per_row_slot_sets[row_offset_set] += 1
-        if len(row_offsets) != 9 or set(row_offsets) != {f"+0x{x:X}" for x in range(0x48, 0x90, 8)}:
+        string_offsets = {x for x in row_offsets if isinstance(x, str)}
+        if len(row_offsets) != 9 or len(string_offsets) != len(row_offsets) or string_offsets != {f"+0x{x:X}" for x in range(0x48, 0x90, 8)}:
             if len(incomplete_rows) < 20:
                 incomplete_rows.append({
                     "field_address": row["address"],
