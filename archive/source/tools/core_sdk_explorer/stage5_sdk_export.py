@@ -152,7 +152,7 @@ def open_inputs(profile: dict[str, Any]) -> tuple[dict[str, sqlite3.Connection],
             row = databases["cp80"].execute("SELECT * FROM layout_manifest WHERE singleton=1").fetchone()
             if row:
                 manifest = dict(row)
-        for key in ("cp39_jsonl_gz", "cp84_callable_csv", "cp96_jsonl_gz"):
+        for key in ("cp32_jsonl_gz", "cp39_jsonl_gz", "cp84_callable_csv", "cp96_jsonl_gz"):
             if not Path(paths[key]).expanduser().is_file():
                 fail(f"{key.upper()}_NOT_FOUND={paths[key]}")
         return databases, manifest
@@ -602,6 +602,108 @@ def classify_canonical_callable_group(function: dict[str, Any]) -> str:
     return f"OTHER::{object_class}::{outer_class}"
 
 
+def build_function_alias_record(
+    alias_row: dict[str, Any],
+    types: dict[str, dict[str, Any]],
+    type_address_by_va: dict[int, str],
+    callable_addresses: set[int],
+) -> dict[str, Any]:
+    alias_va = parse_address(alias_row.get("alias_type_ref"))
+    canonical_va = parse_address(alias_row.get("canonical_type_ref"))
+    chain_va = parse_address(alias_row.get("shared_chain_ref"))
+    alias_outer_va = parse_address(alias_row.get("alias_outer_ref"))
+    if None in {alias_va, canonical_va, chain_va, alias_outer_va}:
+        fail(f"CP32_ALIAS_ADDRESS_INVALID={alias_row!r}")
+
+    alias_address = type_address_by_va.get(alias_va)
+    canonical_address = type_address_by_va.get(canonical_va)
+    alias_type = types.get(alias_address) if alias_address else None
+    canonical_type = types.get(canonical_address) if canonical_address else None
+    if alias_type is None or canonical_type is None:
+        fail(
+            "CP32_ALIAS_TYPE_NOT_IN_CP37 "
+            f"alias={alias_row.get('alias_type_ref')} canonical={alias_row.get('canonical_type_ref')}"
+        )
+
+    if (
+        alias_type.get("source_category") != "UFUNCTION"
+        or alias_type.get("object_class") != "LuaFunction"
+        or canonical_type.get("source_category") != "UFUNCTION"
+        or canonical_type.get("object_class") != "Function"
+        or alias_row.get("alias_kind") != "LUA_OVERRIDES_SHARED_FUNCTION_CHAIN"
+        or alias_row.get("alias_outer_class") != "LuaOverridesClass"
+        or not str(alias_row.get("alias_outer_name") or "").startswith("LUA_OVERRIDES_")
+        or alias_va in callable_addresses
+        or canonical_va not in callable_addresses
+        or alias_type.get("name") != canonical_type.get("name")
+    ):
+        fail(
+            "CP32_ALIAS_RELATION_CONTRACT_MISMATCH "
+            f"alias={alias_row.get('alias_type_ref')} canonical={alias_row.get('canonical_type_ref')}"
+        )
+
+    canonical_metadata = canonical_type.get("metadata", {})
+    canonical_outer = (
+        canonical_metadata.get("outer")
+        if isinstance(canonical_metadata, dict) and isinstance(canonical_metadata.get("outer"), dict)
+        else {}
+    )
+    return {
+        "address": alias_address,
+        "name": alias_type.get("name"),
+        "object_class": alias_type.get("object_class"),
+        "alias_of": canonical_address,
+        "canonical_type_ref": canonical_address,
+        "shared_chain_ref": alias_row.get("shared_chain_ref"),
+        "alias_kind": alias_row.get("alias_kind"),
+        "owner_ref": alias_row.get("alias_outer_ref"),
+        "owner_name": alias_row.get("alias_outer_name"),
+        "owner_object_class": alias_row.get("alias_outer_class"),
+        "alias_group": "LUA_OVERRIDES",
+        "canonical_target_is_callable": True,
+        "canonical_owner_ref": canonical_outer.get("address"),
+        "canonical_owner_name": canonical_outer.get("name"),
+        "canonical_owner_object_class": canonical_outer.get("object_class"),
+        "status": "CP32_CANONICAL_ALIAS; EXPORTED_SEPARATELY_NOT_COUNTED_AS_CALLABLE",
+    }
+
+
+def load_function_aliases(
+    cp32_path: Path,
+    types: dict[str, dict[str, Any]],
+    type_address_by_va: dict[int, str],
+    callable_addresses: set[int],
+) -> list[dict[str, Any]]:
+    if not cp32_path.is_file():
+        fail(f"CP32_CANONICAL_EXPORT_NOT_FOUND={cp32_path}")
+    aliases: list[dict[str, Any]] = []
+    seen_alias_addresses: set[int] = set()
+    with gzip.open(cp32_path, "rt", encoding="utf-8") as handle:
+        for line_no, line in enumerate(handle, 1):
+            if not line.strip():
+                continue
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError as error:
+                fail(f"CP32_JSON_INVALID line={line_no} error={error}")
+            if not isinstance(row, dict):
+                fail(f"CP32_ROW_NOT_OBJECT line={line_no}")
+            if row.get("record_type") != "sdk_alias":
+                continue
+            alias_va = parse_address(row.get("alias_type_ref"))
+            if alias_va is None or alias_va in seen_alias_addresses:
+                fail(f"CP32_ALIAS_DUPLICATE_OR_INVALID_ADDRESS line={line_no}")
+            seen_alias_addresses.add(alias_va)
+            aliases.append(
+                build_function_alias_record(row, types, type_address_by_va, callable_addresses)
+            )
+
+    if len(aliases) != 53:
+        fail(f"CP32_LUA_OVERRIDES_ALIAS_COUNT_MISMATCH={len(aliases)}")
+    aliases.sort(key=lambda item: (str(item.get("name") or ""), str(item.get("address") or "")))
+    return aliases
+
+
 def assign_function_owner(
     function: dict[str, Any],
     types: dict[str, dict[str, Any]],
@@ -625,6 +727,7 @@ def load_functions(
     types: dict[str, dict[str, Any]],
     cp39_path: Path,
     cp84_callable_path: Path,
+    cp32_alias_path: Path,
     runtime_slide: int,
 ) -> tuple[
     dict[str, list[dict[str, Any]]],
@@ -768,51 +871,12 @@ def load_functions(
         for function in all_functions
         if parse_address(function.get("address")) is not None
     }
-    function_aliases = []
-    for address, row in types.items():
-        if row.get("source_category") != "UFUNCTION":
-            continue
-        metadata = row.get("metadata", {})
-        if not isinstance(metadata, dict):
-            continue
-        canonical_ref = metadata.get("canonical_type_ref")
-        alias_ref = metadata.get("alias_of")
-        address_va = parse_address(address)
-        target_ref = alias_ref
-        if not target_ref and canonical_ref:
-            target_va = parse_address(canonical_ref)
-            if target_va is not None and target_va != address_va:
-                target_ref = canonical_ref
-        target_va = parse_address(target_ref)
-        if target_va is None or target_va == address_va:
-            continue
-        outer = metadata.get("outer") if isinstance(metadata.get("outer"), dict) else {}
-        function_aliases.append({
-            "address": address,
-            "name": row.get("name"),
-            "object_class": row.get("object_class"),
-            "alias_of": type_address_by_va.get(target_va, target_ref),
-            "alias_kind": "LUA_OVERRIDES_SHARED_FUNCTION_CHAIN",
-            "owner_ref": outer.get("address"),
-            "owner_name": outer.get("name"),
-            "owner_object_class": outer.get("object_class"),
-            "alias_group": "LUA_OVERRIDES" if outer.get("object_class") == "LuaOverridesClass" else "OTHER_ALIAS",
-            "canonical_target_is_callable": target_va in callable_addresses,
-        })
-
-    if len(function_aliases) != 53:
-        fail(f"CP32_LUA_OVERRIDES_ALIAS_COUNT_MISMATCH={len(function_aliases)}")
-    for alias in function_aliases:
-        target_type = types.get(alias.get("alias_of"))
-        target_va = parse_address(alias.get("alias_of"))
-        if (
-            alias.get("object_class") != "LuaFunction"
-            or alias.get("owner_object_class") != "LuaOverridesClass"
-            or alias.get("alias_group") != "LUA_OVERRIDES"
-            or target_type is None
-            or target_type.get("source_category") != "UFUNCTION"
-        ):
-            fail(f"CP32_LUA_OVERRIDES_ALIAS_CONTRACT_MISMATCH={alias.get('address')}")
+    function_aliases = load_function_aliases(
+        cp32_alias_path,
+        types,
+        type_address_by_va,
+        callable_addresses,
+    )
 
     annotate_function_target_roles({"__CANONICAL_CALLABLES__": all_functions})
     for items in by_owner.values():
@@ -1787,6 +1851,7 @@ def run_export(args: argparse.Namespace) -> None:
             types,
             Path(required_paths["cp39_jsonl_gz"]).expanduser(),
             Path(required_paths["cp84_callable_csv"]).expanduser(),
+            Path(required_paths["cp32_jsonl_gz"]).expanduser(),
             slide,
         )
         required_enum_names = collect_required_enum_names(selected_type_rows, fields_by_owner)
@@ -2326,6 +2391,48 @@ def main() -> None:
             "owner_object_class": "ControlRigBlueprintGeneratedClass",
         }) != "BLUEPRINT":
             fail("SELF_TEST_BLUEPRINT_GENERATED_SUBCLASS_GROUP_FAILED")
+
+        alias_fixture_types = {
+            "0x100": {
+                "address": "0x100",
+                "name": "OnTest",
+                "source_category": "UFUNCTION",
+                "object_class": "LuaFunction",
+            },
+            "0x200": {
+                "address": "0x200",
+                "name": "OnTest",
+                "source_category": "UFUNCTION",
+                "object_class": "Function",
+                "metadata": {"outer": {
+                    "address": "0x300",
+                    "name": "BP_Test_C",
+                    "object_class": "BlueprintGeneratedClass",
+                }},
+            },
+        }
+        alias_fixture = build_function_alias_record(
+            {
+                "record_type": "sdk_alias",
+                "alias_type_ref": "0x100",
+                "canonical_type_ref": "0x200",
+                "shared_chain_ref": "0x400",
+                "alias_kind": "LUA_OVERRIDES_SHARED_FUNCTION_CHAIN",
+                "alias_outer_ref": "0x500",
+                "alias_outer_name": "LUA_OVERRIDES_BP_Test_C",
+                "alias_outer_class": "LuaOverridesClass",
+            },
+            alias_fixture_types,
+            {0x100: "0x100", 0x200: "0x200"},
+            {0x200},
+        )
+        if (
+            alias_fixture.get("object_class") != "LuaFunction"
+            or alias_fixture.get("alias_of") != "0x200"
+            or alias_fixture.get("owner_object_class") != "LuaOverridesClass"
+            or not alias_fixture.get("canonical_target_is_callable")
+        ):
+            fail("SELF_TEST_CP32_LUA_OVERRIDE_ALIAS_FAILED")
 
         required_enum_test = collect_required_enum_names(
             [{"address": "0x1"}],
