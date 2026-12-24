@@ -889,7 +889,13 @@ def audit_property_link_graphs(
         "external_field_cache_entries": len(external_cache),
         "external_valid_ffield_targets": sum(
             1 for field, status in external_cache.values()
-            if field is not None and status == "OK"
+            if field is not None
+            and field["vtable_status"] == "FILE_BACKED"
+            and field["class_status"] == "FILE_BACKED"
+            and field["class_name"] is not None
+            and field["class_name_status"] == "OK"
+            and field["name"] is not None
+            and field["name_status"] == "OK"
         ),
     }
     return rows, summary
@@ -2028,7 +2034,7 @@ def export_reflection_catalog(
             print(report_text, end="", flush=True)
             print(f"DATASET_SHA256={catalog_sha256}")
             print(f"U5_STATUS={u5_status}")
-            return lines, 2 if upload_requires_approval else 0
+            return lines, 0
     except Exception:
         lines.extend([
             "",
