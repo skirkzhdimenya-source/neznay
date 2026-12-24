@@ -465,8 +465,50 @@ def build_enum_rows_from_inventory(
     limit: int | None,
     required_names: list[str] | None,
 ) -> tuple[list[dict[str, Any]], list[str], list[str]]:
-    return stage5.build_enum_rows(enum_path, limit, required_names)
+    rows = stage5.read_jsonl_gzip(enum_path, "U6_UENUM_INVENTORY")
+    enums = [
+        row for row in rows
+        if row.get("record_type") == "uenum"
+        and isinstance(row.get("enum"), str)
+        and isinstance(row.get("entries"), list)
+    ]
+    enums.sort(key=lambda row: (
+        str(row.get("enum") or "").casefold(),
+        str(row.get("object_va") or ""),
+    ))
+    by_name: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    for row in enums:
+        by_name[str(row["enum"]).casefold()].append(row)
 
+    ambiguous_all = sorted(
+        (name for name, matches in by_name.items() if len(matches) > 1),
+        key=str.casefold,
+    )
+    if limit is None:
+        selected = [
+            matches[0]
+            for name, matches in sorted(by_name.items())
+            if len(matches) == 1
+        ]
+        missing = []
+        ambiguous = ambiguous_all
+    else:
+        missing = []
+        ambiguous = []
+        selected = []
+        for name in sorted(set(required_names or []), key=str.casefold):
+            matches = by_name.get(name.casefold(), [])
+            if not matches:
+                missing.append(name)
+            elif len(matches) > 1:
+                ambiguous.append(name)
+            else:
+                selected.append(matches[0])
+    selected.sort(key=lambda row: (
+        str(row.get("enum") or "").casefold(),
+        str(row.get("object_va") or ""),
+    ))
+    return selected, missing, ambiguous
 
 def validate_catalog(
     path: Path,
@@ -653,6 +695,7 @@ def validate_enum_inventory(
     rows = []
     indices = set()
     names = set()
+    object_addresses = set()
     pair_entries = 0
     class_counts: collections.Counter[str] = collections.Counter()
     cpp_status_counts: collections.Counter[str] = collections.Counter()
@@ -676,12 +719,16 @@ def validate_enum_inventory(
             enum_class = row.get("class")
             if enum_class not in {"Enum", "UserDefinedEnum"}:
                 fail(f"UENUM_INVENTORY_INVALID_CLASS={enum_class!r}")
-            if not isinstance(enum_name, str) or not enum_name or enum_name in names:
-                fail(f"UENUM_INVENTORY_DUPLICATE_OR_INVALID_NAME={enum_name!r}")
+            object_address = normalize_address(row.get("object_va"))
+            if not isinstance(enum_name, str) or not enum_name:
+                fail(f"UENUM_INVENTORY_INVALID_NAME={enum_name!r}")
             if not isinstance(index, int) or index in indices:
                 fail(f"UENUM_INVENTORY_DUPLICATE_OR_INVALID_REGISTRY_INDEX={index!r}")
-            names.add(enum_name)
+            if not object_address or object_address in object_addresses:
+                fail(f"UENUM_INVENTORY_DUPLICATE_OR_INVALID_OBJECT_ADDRESS={object_address!r}")
+            names.add(enum_name.casefold())
             indices.add(index)
+            object_addresses.add(object_address)
             class_counts[enum_class] += 1
             cpp_type_status = row.get("cpp_type_status")
             pair_status = row.get("pair_array_status")
@@ -788,7 +835,10 @@ def validate_enum_inventory(
         "registry_sha256": registry.get("sha256"),
         "records": len(rows),
         "entries": pair_entries,
-        "unique_names": len(names),
+        "unique_names_casefold": len(names),
+        "duplicate_enum_name_rows": len(rows) - len(names),
+        "unique_registry_indices": len(indices),
+        "unique_object_addresses": len(object_addresses),
         "cpp_type_status_counts": observed_summary["cpp_type_status_counts"],
         "pair_array_status_counts": observed_summary["pair_array_status_counts"],
         "pair_array_invalid_rows": [],
@@ -1109,9 +1159,9 @@ def validate_output_readback(
                 if not parameter.get("u5_source_evidence"):
                     fail(f"SDK_JSON_FUNCTION_PARAMETER_SOURCE_EVIDENCE_MISSING={parameter_address}")
                 parameter_occurrences += 1
-    enum_names = [item.get("name") for item in payload.get("enums", [])]
+    enum_names = [str(item.get("name") or "").casefold() for item in payload.get("enums", [])]
     if len(enum_names) != len(set(enum_names)):
-        fail("SDK_JSON_DUPLICATE_ENUM_NAME")
+        fail("SDK_JSON_DUPLICATE_ENUM_NAME_CASEFOLD")
     if any(not isinstance(item.get("entries"), list) for item in payload.get("enums", [])):
         fail("SDK_JSON_ENUM_ENTRIES_MISSING")
     detached_functions = payload.get("detached_functions", [])
@@ -1335,7 +1385,7 @@ def export_sdk(
         "detached_functions": detached_records,
         "function_aliases": alias_records,
         "enums": rendered_enum_records,
-        "enum_inventory_rows": selected_enums,
+        "enum_inventory_rows": enum_rows,
         "required_enum_names": required_enum_names,
         "missing_enum_names": missing_enum_names,
         "ambiguous_enum_names": ambiguous_enum_names,
@@ -1451,6 +1501,8 @@ def export_sdk(
         "",
         "UENUM INVENTORY",
         f"UENUM_OBJECTS={enum_summary['records']}",
+        f"UENUM_UNIQUE_NAMES={enum_summary['unique_names_casefold']}",
+        f"UENUM_DUPLICATE_NAME_ROWS={enum_summary['duplicate_enum_name_rows']}",
         f"UENUM_PAIR_ENTRIES={enum_summary['entries']}",
         f"UENUM_PAIR_ARRAY_INVALID_ROWS={len(enum_summary['pair_array_invalid_rows'])}",
         f"UENUM_CPP_TYPE_STATUS_COUNTS={enum_summary['cpp_type_status_counts']}",
