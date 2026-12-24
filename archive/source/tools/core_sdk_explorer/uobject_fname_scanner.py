@@ -681,13 +681,13 @@ def confirm_array_candidate(
 
 
 def load_scanner_hints(profile: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any], list[dict[str, Any]]]:
-    hints = profile.get("scanner_hints")
+    hints = profile.get("scanner_hints", {})
     if not isinstance(hints, dict):
-        fail("selected build profile has no scanner_hints object")
-    array_hint = hints.get("uobject_array")
-    fname_hint = hints.get("fname_pool")
+        fail("profile scanner_hints must be an object")
+    array_hint = hints.get("uobject_array", {})
+    fname_hint = hints.get("fname_pool", {})
     if not isinstance(array_hint, dict) or not isinstance(fname_hint, dict):
-        fail("profile scanner_hints must contain uobject_array and fname_pool objects")
+        fail("profile uobject_array and fname_pool hints must be objects")
     controls = array_hint.get("control_anchors", [])
     if not isinstance(controls, list):
         fail("control_anchors must be an array")
