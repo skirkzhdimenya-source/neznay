@@ -1,0 +1,77 @@
+SILVER PALACE UENUM TArray<FName,int64> RECONNAISSANCE — CP92
+==================================================================
+Tests the candidate UEnum layout: FString CppType at +0x30; TArray<TPair<FName,int64>> Names at +0x40; ECppForm candidate at +0x50.
+This is a target-core validation probe, not a generic-offset assumption. The +0x48 word is parsed as Num/Max, not as a pointer.
+CORE_PATH=/Users/denisrazuvaev/sp.multikey.core
+CORE_BYTES=11733532672
+CORE_SEGMENTS=9736
+EMBEDDED_MAIN_IMAGE_SLIDE=0x4D0000
+UOBJECT_ARRAY_RUNTIME_ADDRESS=0x10DA05EB8
+UOBJECT_ARRAY_HEADER=(32400439216, 0, 1048576, 379591, 16, 6)
+UENUM_REGISTRY_ROWS=3243
+UENUM_OBJECT_HEADER_AND_ITEM_VERIFIED=3243/3243
+UENUM_TAIL_READ_BASE=+0x30
+UENUM_TAIL_READ_BYTES=0x30
+UENUM_TAIL_READ_RANGE=+0x30..+0x5F
+UENUM_TAIL_READ_FAILURES={}
+FNAME_CURRENT_BLOCK=174
+FNAME_CURRENT_CURSOR=0x9348
+FNAME_DECODER_SOURCE=uobject_registry_full_export.resolve_name
+CPP_TYPE_CANDIDATE_OFFSET=+0x30
+CPP_TYPE_CANDIDATE_SHAPE=<data:u64,num:u32,max:u32>
+CPP_TYPE_STATUS_COUNTS={'DECODED_UTF16': 3231, 'NULL_DATA_POINTER': 12}
+CPP_TYPE_EXACT_OBJECT_NAME_MATCHES=2983/3243
+NAMES_ARRAY_CANDIDATE_OFFSET=+0x40
+NAMES_ARRAY_CANDIDATE_SHAPE=<data:u64,num:u32,max:u32>
+NAMES_ARRAY_NUM_COUNTS={4: 915, 3: 733, 5: 512, 6: 330, 7: 195, 8: 117, 9: 78, 10: 47, 11: 43, 2: 36, 12: 29, 13: 27, 14: 22, 18: 19, 15: 18, 16: 15, 17: 12, 23: 7, 21: 6, 20: 6, 26: 6, 22: 5, 19: 5, 29: 5}
+NAMES_ARRAY_MAX_COUNTS={21: 829, 20: 670, 22: 449, 24: 290, 25: 157, 27: 92, 4: 88, 28: 69, 5: 64, 3: 63, 29: 45, 6: 41, 7: 40, 18: 40, 31: 34, 33: 26, 8: 26, 32: 25, 35: 19, 36: 13, 40: 12, 39: 12, 38: 11, 9: 10}
+CPP_FORM_CANDIDATE_OFFSET=+0x50
+CPP_FORM_COUNTS={'EnumClass': 2658, 'Regular': 327, 'Namespaced': 258}
+CPP_FORM_INVALID_ROWS=0
+PAIR_ARRAY_STATUS_COUNTS={'ALL_PAIR_NAMES_VALID': 3241, 'EMPTY_ARRAY': 2}
+PAIR_ARRAY_CLASS_STATUS_COUNTS={'Enum': {'ALL_PAIR_NAMES_VALID': 3231, 'EMPTY_ARRAY': 1}, 'UserDefinedEnum': {'EMPTY_ARRAY': 1, 'ALL_PAIR_NAMES_VALID': 10}}
+PAIR_ARRAY_READ_ROWS=3241/3243
+PAIR_ARRAY_ALL_NAMES_VALID_ROWS=3241/3243
+PAIR_ARRAY_TOTAL_ENTRIES_READ=20434
+PAIR_ENTRY_NAME_DECODE_STATUS_COUNTS={'OK': 20434}
+ROWS_ALL_VALUES_INT32=3237/3241
+ROWS_ALL_VALUES_ABS_LE_1M=3236/3241
+ROWS_VALUES_SEQUENTIAL_ZERO_BASED=3015/3241
+ROWS_VALUES_ALL_POWERS_OF_TWO=1/3241
+UNIQUE_NAMES_ARRAY_DATA_POINTERS=3242
+COMMON_NAMES_ARRAY_DATA_POINTERS=[('0x0', 2, {0: 2}), ('0x78AE00C10', 1, {4: 1}), ('0x78AE02110', 1, {4: 1}), ('0x7908DDA50', 1, {7: 1}), ('0x78AE02410', 1, {5: 1}), ('0x78AE02590', 1, {4: 1}), ('0x78AE02710', 1, {4: 1}), ('0x7908DD6D0', 1, {7: 1}), ('0x7909AB810', 1, {23: 1}), ('0x78BD36F90', 1, {13: 1}), ('0x78E074290', 1, {8: 1}), ('0x7908DD510', 1, {7: 1}), ('0x78AE02890', 1, {4: 1}), ('0x7908DDDD0', 1, {7: 1}), ('0x78A810C10', 1, {21: 1}), ('0x78E074150', 1, {7: 1}), ('0x7908DE310', 1, {6: 1}), ('0x791008B50', 1, {9: 1}), ('0x78AE02B90', 1, {5: 1}), ('0x7908DE4D0', 1, {7: 1})]
+CP91_CORRECTION
+CP91 MASK_LOW3_ALIGNMENT_DIAGNOSTIC_ONLY passed 7 to clear_low_bits(pointer, bit_count); this clears seven low bits, not three. CP92 does not reuse that mode.
+CP91 +0x48 TaggedValues interpretation is superseded as a candidate: the same 64-bit word is parsed here as TArray Num/Max.
+NAMES_EXPORT_PATH=/Users/denisrazuvaev/SilverPalace_Core_SDK_Archive/archive/data/SilverPalace_UEnum_TArray_FName_Int64_CP92_20261224_095534_38797.jsonl.gz
+NAMES_EXPORT_BYTES=454544
+NAMES_EXPORT_SHA256=5c0251d4f821cd9772cdabd6e35e4feedbd8096a2def2c3e4734b4fe1fd1fd04
+NAMES_EXPORT_GIT_BLOB=1a3c79bbfc2738107dc1f4f7ff04489e3b83509c
+
+SELECTED_ENUM_DETAILS
+SELECTED_ENUM={"all_values_abs_le_1m": true, "all_values_int32": true, "class": "Enum", "cpp_form": "EnumClass", "cpp_form_raw": 2, "cpp_type": "EComponentPhysicsStateChange", "cpp_type_exact_object_name_match": true, "cpp_type_status": "DECODED_UTF16", "entries": [{"entry_id": 662214, "fname_number_raw": 0, "index": 0, "name": "EComponentPhysicsStateChange::Created", "name_status": "OK", "value_hex": "0x0000000000000000", "value_signed": 0}, {"entry_id": 662234, "fname_number_raw": 0, "index": 1, "name": "EComponentPhysicsStateChange::Destroyed", "name_status": "OK", "value_hex": "0x0000000000000001", "value_signed": 1}, {"entry_id": 662273, "fname_number_raw": 0, "index": 2, "name": "EComponentPhysicsStateChange::EComponentPhysicsStateChange_MAX", "name_status": "OK", "value_hex": "0x0000000000000002", "value_signed": 2}], "enum": "EComponentPhysicsStateChange", "enum_display_name_fn_candidate_raw": "0x0", "enum_flags_candidate_raw": 0, "is_cdo": false, "names_array_alignment_mod_8": 0, "names_array_data": "0x78AE03A90", "names_array_max": 20, "names_array_num": 3, "names_array_pointer_status": "FILE_BACKED", "object_flags": 65, "object_va": "0x78A539410", "pair_array_status": "ALL_PAIR_NAMES_VALID", "pair_name_status_counts": {"OK": 3}, "pair_names_valid": true, "registry_index": 8626, "value_count": 3, "value_duplicate_occurrences": 0, "value_max": 2, "value_min": 0, "value_unique_count": 3, "values_all_powers_of_two": false, "values_sequential_zero_based": true}
+SELECTED_ENUM={"all_values_abs_le_1m": true, "all_values_int32": true, "class": "Enum", "cpp_form": "EnumClass", "cpp_form_raw": 2, "cpp_type": "EConstraintType", "cpp_type_exact_object_name_match": true, "cpp_type_status": "DECODED_UTF16", "entries": [{"entry_id": 666679, "fname_number_raw": 0, "index": 0, "name": "EConstraintType::Transform", "name_status": "OK", "value_hex": "0x0000000000000000", "value_signed": 0}, {"entry_id": 666693, "fname_number_raw": 0, "index": 1, "name": "EConstraintType::Aim", "name_status": "OK", "value_hex": "0x0000000000000001", "value_signed": 1}, {"entry_id": 666704, "fname_number_raw": 0, "index": 2, "name": "EConstraintType::MAX", "name_status": "OK", "value_hex": "0x0000000000000002", "value_signed": 2}], "enum": "EConstraintType", "enum_display_name_fn_candidate_raw": "0x0", "enum_flags_candidate_raw": 0, "is_cdo": false, "names_array_alignment_mod_8": 0, "names_array_data": "0x78CA44BA0", "names_array_max": 3, "names_array_num": 3, "names_array_pointer_status": "FILE_BACKED", "object_flags": 65, "object_va": "0x78BD50B50", "pair_array_status": "ALL_PAIR_NAMES_VALID", "pair_name_status_counts": {"OK": 3}, "pair_names_valid": true, "registry_index": 8689, "value_count": 3, "value_duplicate_occurrences": 0, "value_max": 2, "value_min": 0, "value_unique_count": 3, "values_all_powers_of_two": false, "values_sequential_zero_based": true}
+SELECTED_ENUM={"all_values_abs_le_1m": true, "all_values_int32": true, "class": "Enum", "cpp_form": "Namespaced", "cpp_form_raw": 1, "cpp_type": "EControlRigDrawHierarchyMode::Type", "cpp_type_exact_object_name_match": false, "cpp_type_status": "DECODED_UTF16", "entries": [{"entry_id": 1107013, "fname_number_raw": 0, "index": 0, "name": "EControlRigDrawHierarchyMode::Axes", "name_status": "OK", "value_hex": "0x0000000000000000", "value_signed": 0}, {"entry_id": 1107031, "fname_number_raw": 0, "index": 1, "name": "EControlRigDrawHierarchyMode::Max", "name_status": "OK", "value_hex": "0x0000000000000001", "value_signed": 1}], "enum": "EControlRigDrawHierarchyMode", "enum_display_name_fn_candidate_raw": "0x0", "enum_flags_candidate_raw": 0, "is_cdo": false, "names_array_alignment_mod_8": 0, "names_array_data": "0x78DD28DD0", "names_array_max": 2, "names_array_num": 2, "names_array_pointer_status": "FILE_BACKED", "object_flags": 65, "object_va": "0x78A7570D0", "pair_array_status": "ALL_PAIR_NAMES_VALID", "pair_name_status_counts": {"OK": 2}, "pair_names_valid": true, "registry_index": 13009, "value_count": 2, "value_duplicate_occurrences": 0, "value_max": 1, "value_min": 0, "value_unique_count": 2, "values_all_powers_of_two": false, "values_sequential_zero_based": true}
+SELECTED_ENUM={"all_values_abs_le_1m": true, "all_values_int32": true, "class": "Enum", "cpp_form": "Regular", "cpp_form_raw": 0, "cpp_type": "EPhysBodyOp", "cpp_type_exact_object_name_match": true, "cpp_type_status": "DECODED_UTF16", "entries": [{"entry_id": 742876, "fname_number_raw": 0, "index": 0, "name": "PBO_None", "name_status": "OK", "value_hex": "0x0000000000000000", "value_signed": 0}, {"entry_id": 742881, "fname_number_raw": 0, "index": 1, "name": "PBO_Term", "name_status": "OK", "value_hex": "0x0000000000000001", "value_signed": 1}, {"entry_id": 742886, "fname_number_raw": 0, "index": 2, "name": "PBO_MAX", "name_status": "OK", "value_hex": "0x0000000000000002", "value_signed": 2}], "enum": "EPhysBodyOp", "enum_display_name_fn_candidate_raw": "0x0", "enum_flags_candidate_raw": 0, "is_cdo": false, "names_array_alignment_mod_8": 0, "names_array_data": "0x78CB59050", "names_array_max": 3, "names_array_num": 3, "names_array_pointer_status": "FILE_BACKED", "object_flags": 65, "object_va": "0x78A5E6E50", "pair_array_status": "ALL_PAIR_NAMES_VALID", "pair_name_status_counts": {"OK": 3}, "pair_names_valid": true, "registry_index": 9988, "value_count": 3, "value_duplicate_occurrences": 0, "value_max": 2, "value_min": 0, "value_unique_count": 3, "values_all_powers_of_two": false, "values_sequential_zero_based": true}
+SELECTED_ENUM={"all_values_abs_le_1m": true, "all_values_int32": true, "class": "Enum", "cpp_form": "EnumClass", "cpp_form_raw": 2, "cpp_type": "EStreamingSourcePriority", "cpp_type_exact_object_name_match": true, "cpp_type_status": "DECODED_UTF16", "entries": [{"entry_id": 778280, "fname_number_raw": 0, "index": 0, "name": "EStreamingSourcePriority::Highest", "name_status": "OK", "value_hex": "0x0000000000000000", "value_signed": 0}, {"entry_id": 778298, "fname_number_raw": 0, "index": 1, "name": "EStreamingSourcePriority::High", "name_status": "OK", "value_hex": "0x0000000000000040", "value_signed": 64}, {"entry_id": 778314, "fname_number_raw": 0, "index": 2, "name": "EStreamingSourcePriority::Normal", "name_status": "OK", "value_hex": "0x0000000000000080", "value_signed": 128}, {"entry_id": 778331, "fname_number_raw": 0, "index": 3, "name": "EStreamingSourcePriority::Low", "name_status": "OK", "value_hex": "0x00000000000000C0", "value_signed": 192}, {"entry_id": 778347, "fname_number_raw": 0, "index": 4, "name": "EStreamingSourcePriority::Lowest", "name_status": "OK", "value_hex": "0x00000000000000FF", "value_signed": 255}, {"entry_id": 778364, "fname_number_raw": 0, "index": 5, "name": "EStreamingSourcePriority::Default", "name_status": "OK", "value_hex": "0x0000000000000080", "value_signed": 128}, {"entry_id": 778398, "fname_number_raw": 0, "index": 6, "name": "EStreamingSourcePriority::EStreamingSourcePriority_MAX", "name_status": "OK", "value_hex": "0x0000000000000100", "value_signed": 256}], "enum": "EStreamingSourcePriority", "enum_display_name_fn_candidate_raw": "0x0", "enum_flags_candidate_raw": 0, "is_cdo": false, "names_array_alignment_mod_8": 0, "names_array_data": "0x791081890", "names_array_max": 25, "names_array_num": 7, "names_array_pointer_status": "FILE_BACKED", "object_flags": 65, "object_va": "0x78A605E10", "pair_array_status": "ALL_PAIR_NAMES_VALID", "pair_name_status_counts": {"OK": 7}, "pair_names_valid": true, "registry_index": 10268, "value_count": 7, "value_duplicate_occurrences": 1, "value_max": 256, "value_min": 0, "value_unique_count": 6, "values_all_powers_of_two": false, "values_sequential_zero_based": false}
+CPP_FORM_AND_CPP_TYPE_SHAPE_MATCHES=3231/3231
+
+SAFETY_AND_LIMITS
+CORE_OPEN_MODE=O_RDONLY
+CORE_MMAP_ACCESS=ACCESS_READ
+CORE_MODIFIED=NO
+NEW_CORE_CAPTURE=NO
+PROCESS_ATTACHED=NO
+LIVE_PROCESS_MEMORY_READ=NO
+GAME_MEMORY_WRITTEN=NO
+IDA_OPENED=NO
+IDA_MODIFIED=NO
+SQLITE_OPENED=NO
+REGISTRY_DATASET_MODIFIED=NO
+UOBJECT_ALLOCATION_EXTENT=NOT_VALIDATED
+TARRAY_TPAIR_MEMBER_NAME=UNPROMOTED_CANDIDATE
+CPP_FORM_MEMBER_NAME=UNPROMOTED_CANDIDATE
+ENUM_NUMERIC_VALUES=RAW_INT64_READS_ONLY_NOT_SEMANTICALLY_PROMOTED
+REGISTRY_BYTES_AFTER=61276873
+REGISTRY_SHA256_AFTER=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
+CP92_STATUS=RECONNAISSANCE_COMPLETE
