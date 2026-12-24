@@ -1,0 +1,10 @@
+SILVER PALACE BUILD IDENTITY
+EXPECTED_BUILD=1.0.0.41
+PAKS_ROOT=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks
+
+TARGET_BUILD_DIRECTORIES
+/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001
+
+RUNNING_PROCESSES
+ 8633 /Users/denisrazu /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+OPEN_TARGET_PAK_FILES
