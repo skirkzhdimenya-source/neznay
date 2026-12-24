@@ -1,0 +1,91 @@
+SILVER PALACE CORE HEADER AND SEGMENT PROBE
+============================================
+Purpose=Read-only structural validation of the 1.0.0.41 full Mach-O core
+CoreAccess=read-only mmap
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+CoreModified=NO
+IDAChanged=NO
+CorePath=/Users/denisrazuvaev/sp.multikey_1.0.0.41_full.core
+CoreBytes=11599642624
+MachMagic=0xFEEDFACF
+CPUType=0x100000C
+CPUSubtype=0
+FileType=4 (MH_CORE)
+LoadCommands=679
+LoadCommandBytes=62952
+SegmentCommands=617
+FileBackedSegments=617
+VMSIZEOnlySegments=0
+TotalVMSIZEBytes=11599200256
+TotalFileBackedBytes=11599200256
+FileBackedVAOverlapPairs=0
+VirtualRangeOverlapPairs=0
+FileBackedVAGaps=346
+VirtualGaps=346
+LC_UUID_Count=0
+LC_NOTE_Count=3
+
+LOAD_COMMAND_COUNTS
+  LC_THREAD=59
+  LC_SEGMENT_64=617
+  LC_NOTE=3
+
+NOTE_COMMANDS
+  owner='addrable bits' offset=0xF610 size=0x10
+  owner='process metadata' offset=0xF620 size=0x51F
+  owner='all image infos' offset=0xFB40 size=0x5BBEB
+
+SEGMENT_NAME_COUNTS
+  <anonymous>=617
+
+LARGEST_FILE_BACKED_SEGMENTS
+  index=595 name=<anonymous> vm=0x994000000 vmsize=0x8A400000 fileoff=0x21AF50000 filesize=0x8A400000 initprot=0x3
+  index=253 name=<anonymous> vm=0x22A7C8000 vmsize=0x6C890000 fileoff=0x118570000 filesize=0x6C890000 initprot=0x5
+  index=242 name=<anonymous> vm=0x187A78000 vmsize=0x65884000 fileoff=0x79820000 filesize=0x65884000 initprot=0x5
+  index=99 name=<anonymous> vm=0x13732C000 vmsize=0x2E134000 fileoff=0x3681C000 filesize=0x2E134000 initprot=0x1
+  index=261 name=<anonymous> vm=0x2A9950000 vmsize=0x2481C000 fileoff=0x1936F8000 filesize=0x2481C000 initprot=0x1
+  index=252 name=<anonymous> vm=0x206AD4000 vmsize=0x23CF4000 fileoff=0xF487C000 filesize=0x23CF4000 initprot=0x1
+  index=490 name=<anonymous> vm=0x31EF08000 vmsize=0x1F120000 fileoff=0x1F0B9C000 filesize=0x1F120000 initprot=0x3
+  index=268 name=<anonymous> vm=0x2DDB08000 vmsize=0xF084000 fileoff=0x1C38B0000 filesize=0xF084000 initprot=0x1
+  index=70 name=<anonymous> vm=0x127ED0000 vmsize=0xCD4C000 fileoff=0x273C0000 filesize=0xCD4C000 initprot=0x3
+  index=0 name=<anonymous> vm=0x10075C000 vmsize=0xB580000 fileoff=0x6C000 filesize=0xB580000 initprot=0x5
+  index=278 name=<anonymous> vm=0x308120000 vmsize=0xAC88000 fileoff=0x1DAA54000 filesize=0xAC88000 initprot=0x3
+  index=262 name=<anonymous> vm=0x2CE16C000 vmsize=0xA458000 fileoff=0x1B7F14000 filesize=0xA458000 initprot=0x5
+  index=67 name=<anonymous> vm=0x11E604000 vmsize=0x98C0000 fileoff=0x1DAF4000 filesize=0x98C0000 initprot=0x1
+  index=247 name=<anonymous> vm=0x1F5674000 vmsize=0x7B90000 fileoff=0xE541C000 filesize=0x7B90000 initprot=0x1
+  index=250 name=<anonymous> vm=0x1FF210000 vmsize=0x78C0000 fileoff=0xECFB8000 filesize=0x78C0000 initprot=0x1
+  index=255 name=<anonymous> vm=0x29BC84000 vmsize=0x5F54000 fileoff=0x187A2C000 filesize=0x5F54000 initprot=0x3
+  index=256 name=<anonymous> vm=0x2A1BD8000 vmsize=0x567C000 fileoff=0x18D980000 filesize=0x567C000 initprot=0x1
+  index=35 name=<anonymous> vm=0x10F3BC000 vmsize=0x4204000 fileoff=0xE8B0000 filesize=0x4204000 initprot=0x3
+  index=232 name=<anonymous> vm=0x179280000 vmsize=0x3A44000 fileoff=0x72AA0000 filesize=0x3A44000 initprot=0x1
+  index=500 name=<anonymous> vm=0x3420FC000 vmsize=0x38DC000 fileoff=0x213CC8000 filesize=0x38DC000 initprot=0x3
+  index=269 name=<anonymous> vm=0x300000000 vmsize=0x3618000 fileoff=0x1D2934000 filesize=0x3618000 initprot=0x1
+  index=613 name=<anonymous> vm=0xCE1400000 vmsize=0x3618000 fileoff=0x2AE194000 filesize=0x3618000 initprot=0x3
+  index=51 name=<anonymous> vm=0x1176A0000 vmsize=0x2E98000 fileoff=0x16B94000 filesize=0x2E98000 initprot=0x1
+  index=121 name=<anonymous> vm=0x1688F0000 vmsize=0x2DB4000 fileoff=0x67DBC000 filesize=0x2DB4000 initprot=0x3
+  index=254 name=<anonymous> vm=0x297058000 vmsize=0x2C2C000 fileoff=0x184E00000 filesize=0x2C2C000 initprot=0x1
+  index=244 name=<anonymous> vm=0x1F1620000 vmsize=0x2814000 fileoff=0xE13C8000 filesize=0x2814000 initprot=0x3
+  index=180 name=<anonymous> vm=0x1716F0000 vmsize=0x26E4000 fileoff=0x6B43C000 filesize=0x26E4000 initprot=0x3
+  index=243 name=<anonymous> vm=0x1ED2FC000 vmsize=0x2324000 fileoff=0xDF0A4000 filesize=0x2324000 initprot=0x1
+  index=36 name=<anonymous> vm=0x1135C0000 vmsize=0x2250000 fileoff=0x12AB4000 filesize=0x2250000 initprot=0x1
+  index=274 name=<anonymous> vm=0x3058DC000 vmsize=0x1F94000 fileoff=0x1D8210000 filesize=0x1F94000 initprot=0x3
+  index=495 name=<anonymous> vm=0x33E2A0000 vmsize=0x1F6C000 fileoff=0x20FF04000 filesize=0x1F6C000 initprot=0x3
+  index=497 name=<anonymous> vm=0x340248000 vmsize=0x1D3C000 fileoff=0x211E78000 filesize=0x1D3C000 initprot=0x3
+  index=270 name=<anonymous> vm=0x303618000 vmsize=0x1C08000 fileoff=0x1D5F4C000 filesize=0x1C08000 initprot=0x3
+  index=1 name=<anonymous> vm=0x10BCDC000 vmsize=0x19D0000 fileoff=0xB5EC000 filesize=0x19D0000 initprot=0x1
+  index=239 name=<anonymous> vm=0x17DD4C000 vmsize=0x1984000 fileoff=0x7756C000 filesize=0x1984000 initprot=0x3
+  index=466 name=<anonymous> vm=0x3187A4000 vmsize=0x18F8000 fileoff=0x1EA6A8000 filesize=0x18F8000 initprot=0x3
+  index=246 name=<anonymous> vm=0x1F3E58000 vmsize=0x181C000 fileoff=0xE3C00000 filesize=0x181C000 initprot=0x3
+  index=596 name=<anonymous> vm=0xCD2000000 vmsize=0x16FC000 fileoff=0x2A5350000 filesize=0x16FC000 initprot=0x3
+  index=485 name=<anonymous> vm=0x31CB70000 vmsize=0x1640000 fileoff=0x1EE91C000 filesize=0x1640000 initprot=0x3
+  index=223 name=<anonymous> vm=0x177770000 vmsize=0x1578000 fileoff=0x70FA0000 filesize=0x1578000 initprot=0x3
+
+BUILD_DISCOVERY
+ImageIdentity=NOT_YET_ESTABLISHED
+RuntimeSlide=NOT_YET_ESTABLISHED
+UObjectArrayGlobals=NOT_SCANNED
+FNameGlobals=NOT_SCANNED
+SDKExport=NOT_RUN
+STATUS=COMPLETE
