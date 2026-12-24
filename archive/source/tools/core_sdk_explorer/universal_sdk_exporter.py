@@ -17,6 +17,7 @@ from typing import Any
 
 import build_detector
 import stage5_sdk_export as stage5
+import universal_uenum_inventory as uenum_inventory
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 DATASET_DIR = PROJECT_ROOT / "archive" / "data"
@@ -732,6 +733,36 @@ def validate_enum_inventory(
             object_address = normalize_address(row.get("object_va"))
             if not isinstance(enum_name, str) or not enum_name:
                 fail(f"UENUM_INVENTORY_INVALID_NAME={enum_name!r}")
+            if row.get("registry_item_verification") != "VERIFIED":
+                fail(f"UENUM_INVENTORY_REGISTRY_RECIPROCITY_MISSING={enum_name}")
+            try:
+                header_raw = bytes.fromhex(row.get("registry_object_header_raw_hex") or "")
+                item_raw = bytes.fromhex(row.get("fuobject_item_raw_hex") or "")
+            except ValueError:
+                fail(f"UENUM_INVENTORY_REGISTRY_RAW_BYTES_INVALID={enum_name}")
+            if len(header_raw) != 0x28:
+                fail(f"UENUM_INVENTORY_REGISTRY_HEADER_SIZE_INVALID={enum_name}")
+            item_stride = row.get("item_stride")
+            item_pointer_offset = row.get("item_pointer_offset")
+            if not isinstance(item_stride, int) or len(item_raw) != item_stride:
+                fail(f"UENUM_INVENTORY_FUOBJECT_ITEM_SIZE_INVALID={enum_name}")
+            if not isinstance(item_pointer_offset, int) or item_pointer_offset < 0 or item_pointer_offset + 8 > item_stride:
+                fail(f"UENUM_INVENTORY_FUOBJECT_POINTER_OFFSET_INVALID={enum_name}")
+            try:
+                class_address = int(str(row.get("class_va")), 16)
+                object_va = int(str(row.get("object_va")), 16)
+            except ValueError:
+                fail(f"UENUM_INVENTORY_OBJECT_POINTER_FORMAT_INVALID={enum_name}")
+            if struct.unpack_from("<i", header_raw, 0x0C)[0] != index:
+                fail(f"UENUM_INVENTORY_REGISTRY_HEADER_INDEX_MISMATCH={enum_name}")
+            if struct.unpack_from("<Q", header_raw, 0x10)[0] != class_address:
+                fail(f"UENUM_INVENTORY_REGISTRY_HEADER_CLASS_MISMATCH={enum_name}")
+            if struct.unpack_from("<I", header_raw, 0x18)[0] != row.get("fname_entry_id"):
+                fail(f"UENUM_INVENTORY_REGISTRY_HEADER_FNAME_ID_MISMATCH={enum_name}")
+            if struct.unpack_from("<I", header_raw, 0x1C)[0] != row.get("fname_number_raw"):
+                fail(f"UENUM_INVENTORY_REGISTRY_HEADER_FNAME_NUMBER_MISMATCH={enum_name}")
+            if struct.unpack_from("<Q", item_raw, item_pointer_offset)[0] != object_va:
+                fail(f"UENUM_INVENTORY_FUOBJECT_POINTER_MISMATCH={enum_name}")
             if not isinstance(index, int) or index in indices:
                 fail(f"UENUM_INVENTORY_DUPLICATE_OR_INVALID_REGISTRY_INDEX={index!r}")
             if not object_address or object_address in object_addresses:
@@ -778,6 +809,14 @@ def validate_enum_inventory(
                         fail(f"UENUM_INVENTORY_PAIR_INDEX_MISMATCH={enum_name}:{entry_index}")
                     if entry.get("name_status") != "OK":
                         fail(f"UENUM_INVENTORY_PAIR_NAME_STATUS_MISMATCH={enum_name}:{entry_index}")
+                    raw_fname_hex = entry.get("fname_raw_entry_hex")
+                    if not isinstance(raw_fname_hex, str) or not raw_fname_hex:
+                        fail(f"UENUM_INVENTORY_RAW_FNAME_ENTRY_MISSING={enum_name}:{entry_index}")
+                    decoded_fname = uenum_inventory.decode_raw_fname_entry(raw_fname_hex)
+                    if decoded_fname.get("status") != "OK":
+                        fail(f"UENUM_INVENTORY_RAW_FNAME_ENTRY_INVALID={enum_name}:{entry_index}")
+                    if decoded_fname.get("value") != entry.get("name"):
+                        fail(f"UENUM_INVENTORY_RAW_FNAME_NAME_MISMATCH={enum_name}:{entry_index}")
                     base_name = entry.get("name")
                     entry_id = entry.get("entry_id")
                     number = entry.get("fname_number_raw")
@@ -829,10 +868,28 @@ def validate_enum_inventory(
         fail("UENUM_INVENTORY_SOURCE_CORE_NOT_READ_ONLY")
     if inventory_core.get("bytes") != catalog_core.get("bytes"):
         fail("UENUM_INVENTORY_SOURCE_CORE_SIZE_MISMATCH")
+    if inventory_core.get("mtime_ns") != catalog_core.get("mtime_ns"):
+        fail("UENUM_INVENTORY_SOURCE_CORE_MTIME_MISMATCH")
+    inventory_core_path = Path(str(inventory_core.get("resolved_path") or inventory_core.get("path") or "")).expanduser()
+    catalog_core_path = Path(str(catalog_core.get("path") or "")).expanduser()
+    if not inventory_core_path.is_absolute() or not catalog_core_path.is_absolute():
+        fail("UENUM_INVENTORY_SOURCE_CORE_PATH_NOT_ABSOLUTE")
+    if inventory_core_path.resolve() != catalog_core_path.resolve():
+        fail("UENUM_INVENTORY_SOURCE_CORE_PATH_MISMATCH")
     if validation_summary.get("registry_header_and_item_verified") != len(rows):
         fail("UENUM_INVENTORY_REGISTRY_RECIPROCITY_COUNT_MISMATCH")
     if validation_summary.get("core_read_failures") != 0:
         fail("UENUM_INVENTORY_CORE_READ_FAILURES_NOT_ZERO")
+    for key in ("fuobject_item_stride", "fuobject_item_pointer_offset", "registry_chunk_size"):
+        value = validation_summary.get(key)
+        if not isinstance(value, int) or value <= 0:
+            fail(f"UENUM_INVENTORY_FUOBJECT_LAYOUT_MISSING_{key}")
+    if any(
+        row.get("item_stride") != validation_summary.get("fuobject_item_stride")
+        or row.get("item_pointer_offset") != validation_summary.get("fuobject_item_pointer_offset")
+        for row in rows
+    ):
+        fail("UENUM_INVENTORY_FUOBJECT_LAYOUT_ROW_MISMATCH")
     if identity.get("content_build_version") != build_version:
         fail("UENUM_INVENTORY_BUILD_VERSION_MISMATCH")
     if identity.get("profile_id") != profile.get("profile_id"):
