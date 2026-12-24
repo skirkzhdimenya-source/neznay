@@ -138,6 +138,10 @@ def field_bound_status(offset, element_size, array_dim, properties_size):
     return ("PASS" if end <= properties_size else "FAIL"), end
 
 
+def is_anonymous_field_name(value):
+    return value is None or value == "None"
+
+
 def next_chain_audit(field_rows):
     by_address = {row["address"]: row for row in field_rows}
     targets = {row["next_field_ref"] for row in field_rows if row["next_field_ref"] is not None}
@@ -177,8 +181,12 @@ def self_test():
     require(field_bound_status(8, 4, 3, 19) == ("FAIL", 20), "strict bound FAIL")
     require(field_bound_status(0, 4, 1, None) == ("INSUFFICIENT_DATA", None),
             "strict bound missing size")
-    require(all(value in (None, "None") for value in (None, "None")),
-            "anonymous FName sentinel compatibility")
+    require(
+        is_anonymous_field_name(None)
+        and is_anonymous_field_name("None")
+        and not is_anonymous_field_name("NamedField"),
+        "anonymous FName sentinel compatibility"
+    )
     chain = next_chain_audit([
         {"address": "A", "next_field_ref": "B"},
         {"address": "B", "next_field_ref": None},
@@ -260,9 +268,9 @@ def main():
         ), f"CP80 manifest mismatch: {tuple(m80) if m80 else None!r}")
 
         required_columns = {
-            "CP37.sdk_type": {"address","name","object_class","source_category",
+            "CP37.sdk_type": {"address","name","object_class","source_category","super_struct_ref",
                               "properties_size_candidate","source_metadata_json"},
-            "CP37.sdk_field": {"address","field_name","field_class","owner_type_ref",
+            "CP37.sdk_field": {"address","field_name","field_class","owner_type_ref","next_field_ref",
                                "element_size_candidate","offset_internal_candidate","source_metadata_json"},
             "CP38.sdk_nested_ffield": {"address","field_class","owner_parent_field_ref",
                                        "owner_tag","source_metadata_json"},
@@ -477,7 +485,7 @@ def main():
                 "properties_size_one": collector_type["properties_size"] == 1,
                 "field_count_30": len(collector_fields) == 30,
                 "class_histogram": dict(sorted(class_counts.items())) == PROPERTY_COLLECTOR_CLASSES,
-                "all_names_none": all(field["name"] in (None, "None") for field in collector_fields),
+                "all_names_none": all(is_anonymous_field_name(field["name"]) for field in collector_fields),
                 "all_offset_zero": all(field["offset"] == 0 for field in collector_fields),
                 "all_element_sizes_positive": all(
                     isinstance(field["element_size"], int) and field["element_size"] > 0
