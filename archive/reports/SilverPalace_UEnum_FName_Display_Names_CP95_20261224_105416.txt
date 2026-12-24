@@ -1,0 +1,237 @@
+SILVER PALACE UENUM FNAME DISPLAY-NAME RECONSTRUCTION — CP95
+==============================================================
+INPUT_PATH=/Users/denisrazuvaev/neznay/archive/data/SilverPalace_UEnum_TArray_FName_Int64_CP92_20261224_095534_38797.jsonl_1a3c79bbfc2738107dc1f4f7ff04489e3b83509c.gz
+INPUT_BYTES=454544
+INPUT_SHA256=5c0251d4f821cd9772cdabd6e35e4feedbd8096a2def2c3e4734b4fe1fd1fd04
+OFFICIAL_UNREAL_REFERENCE=https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Core/FMemoryImageName
+DOCUMENTED_NUMBER_RULE=INTERNAL_NUMBER_IS_ONE_MORE_THAN_DISPLAY_NUMBER
+DISPLAY_RULE=NUMBER_0_NO_SUFFIX; NUMBER_N_SUFFIX_IS_N_MINUS_1
+JSONL_ROWS=3243
+UENUM_CLASS_COUNTS={'Enum': 3232, 'UserDefinedEnum': 11}
+PAIR_ARRAY_STATUS_COUNTS={'ALL_PAIR_NAMES_VALID': 3241, 'EMPTY_ARRAY': 2}
+PAIR_ROWS=3241
+FNAME_ENTRIES=20434
+RENDERED_NAME_CANDIDATES=20434
+FNAME_NUMBER_ZERO=20264
+FNAME_NUMBER_NONZERO=170
+FNAME_NUMBER_RAW_COUNTS={0: 20264, 1: 11, 2: 27, 3: 14, 4: 8, 5: 11, 6: 8, 7: 7, 8: 7, 9: 10, 10: 7, 11: 5, 12: 1, 13: 1, 14: 1, 15: 1, 16: 2, 17: 6, 18: 1, 21: 1, 31: 1, 33: 3, 61: 2, 65: 6, 73: 1, 81: 1, 97: 2, 129: 5, 256: 1, 257: 5, 513: 5, 1025: 4, 2049: 3, 4097: 2}
+RENDERED_NAME_COLLISION_GROUPS=0
+EXACT_FNAME_IDENTITY_DUPLICATE_GROUPS=0
+BASE_NAME_REPEAT_GROUPS=26
+
+NUMBER_TO_SUFFIX_EXAMPLES
+Number=0 -> base name unchanged
+Number=1 -> suffix _0
+Number=2 -> suffix _1
+Number=3 -> suffix _2
+Number=257 -> suffix _256
+Number=4097 -> suffix _4096
+
+NONZERO_NUMBER_RENDERED_NAMES
+ACLRotationFormat: 2 numbered entries
+  'ACLRF_Quat' + Number=129 -> 'ACLRF_Quat_128'; entry_id=0x0010ECDE; value=0
+  'ACLRF_QuatDropW' + Number=97 -> 'ACLRF_QuatDropW_96'; entry_id=0x0010ECE4; value=1
+ACLVectorFormat: 1 numbered entries
+  'ACLVF_Vector3' + Number=97 -> 'ACLVF_Vector3_96'; entry_id=0x0010ED09; value=0
+AkChannelConfiguration: 17 numbered entries
+  'AkChannelConfiguration::Ak_1' + Number=1 -> 'AkChannelConfiguration::Ak_1_0'; entry_id=0x000BF97D; value=5
+  'AkChannelConfiguration::Ak_2' + Number=1 -> 'AkChannelConfiguration::Ak_2_0'; entry_id=0x000BF98C; value=6
+  'AkChannelConfiguration::Ak_2' + Number=2 -> 'AkChannelConfiguration::Ak_2_1'; entry_id=0x000BF98C; value=7
+  'AkChannelConfiguration::Ak_3' + Number=1 -> 'AkChannelConfiguration::Ak_3_0'; entry_id=0x000BF99B; value=8
+  'AkChannelConfiguration::Ak_3' + Number=2 -> 'AkChannelConfiguration::Ak_3_1'; entry_id=0x000BF99B; value=9
+  'AkChannelConfiguration::Ak_4' + Number=1 -> 'AkChannelConfiguration::Ak_4_0'; entry_id=0x000BF9AA; value=10
+  'AkChannelConfiguration::Ak_4' + Number=2 -> 'AkChannelConfiguration::Ak_4_1'; entry_id=0x000BF9AA; value=11
+  'AkChannelConfiguration::Ak_5' + Number=1 -> 'AkChannelConfiguration::Ak_5_0'; entry_id=0x000BF9B9; value=12
+  'AkChannelConfiguration::Ak_5' + Number=2 -> 'AkChannelConfiguration::Ak_5_1'; entry_id=0x000BF9B9; value=13
+  'AkChannelConfiguration::Ak_7' + Number=2 -> 'AkChannelConfiguration::Ak_7_1'; entry_id=0x000BF9C8; value=14
+  'AkChannelConfiguration::Ak_5_1' + Number=3 -> 'AkChannelConfiguration::Ak_5_1_2'; entry_id=0x000BF9D7; value=15
+  'AkChannelConfiguration::Ak_7_1' + Number=3 -> 'AkChannelConfiguration::Ak_7_1_2'; entry_id=0x000BF9E7; value=16
+  'AkChannelConfiguration::Ak_7_1' + Number=5 -> 'AkChannelConfiguration::Ak_7_1_4'; entry_id=0x000BF9E7; value=17
+  'AkChannelConfiguration::Ak_Auro_9' + Number=2 -> 'AkChannelConfiguration::Ak_Auro_9_1'; entry_id=0x000BF9F7; value=18
+  'AkChannelConfiguration::Ak_Auro_10' + Number=2 -> 'AkChannelConfiguration::Ak_Auro_10_1'; entry_id=0x000BFA09; value=19
+  'AkChannelConfiguration::Ak_Auro_11' + Number=2 -> 'AkChannelConfiguration::Ak_Auro_11_1'; entry_id=0x000BFA1B; value=20
+  'AkChannelConfiguration::Ak_Auro_13' + Number=2 -> 'AkChannelConfiguration::Ak_Auro_13_1'; entry_id=0x000BFA2D; value=21
+ECameraContextSwitchFlag: 1 numbered entries
+  'ECameraContextSwitchFlag::ECSF_IN_STRAFE' + Number=3 -> 'ECameraContextSwitchFlag::ECSF_IN_STRAFE_2'; entry_id=0x000D8A52; value=2
+EDatasmithImportLightmapMax: 7 numbered entries
+  'EDatasmithImportLightmapMax::LIGHTMAP' + Number=65 -> 'EDatasmithImportLightmapMax::LIGHTMAP_64'; entry_id=0x00101129; value=0
+  'EDatasmithImportLightmapMax::LIGHTMAP' + Number=129 -> 'EDatasmithImportLightmapMax::LIGHTMAP_128'; entry_id=0x00101129; value=1
+  'EDatasmithImportLightmapMax::LIGHTMAP' + Number=257 -> 'EDatasmithImportLightmapMax::LIGHTMAP_256'; entry_id=0x00101129; value=2
+  'EDatasmithImportLightmapMax::LIGHTMAP' + Number=513 -> 'EDatasmithImportLightmapMax::LIGHTMAP_512'; entry_id=0x00101129; value=3
+  'EDatasmithImportLightmapMax::LIGHTMAP' + Number=1025 -> 'EDatasmithImportLightmapMax::LIGHTMAP_1024'; entry_id=0x00101129; value=4
+  'EDatasmithImportLightmapMax::LIGHTMAP' + Number=2049 -> 'EDatasmithImportLightmapMax::LIGHTMAP_2048'; entry_id=0x00101129; value=5
+  'EDatasmithImportLightmapMax::LIGHTMAP' + Number=4097 -> 'EDatasmithImportLightmapMax::LIGHTMAP_4096'; entry_id=0x00101129; value=6
+EDatasmithImportLightmapMin: 6 numbered entries
+  'EDatasmithImportLightmapMin::LIGHTMAP' + Number=17 -> 'EDatasmithImportLightmapMin::LIGHTMAP_16'; entry_id=0x001010DF; value=0
+  'EDatasmithImportLightmapMin::LIGHTMAP' + Number=33 -> 'EDatasmithImportLightmapMin::LIGHTMAP_32'; entry_id=0x001010DF; value=1
+  'EDatasmithImportLightmapMin::LIGHTMAP' + Number=65 -> 'EDatasmithImportLightmapMin::LIGHTMAP_64'; entry_id=0x001010DF; value=2
+  'EDatasmithImportLightmapMin::LIGHTMAP' + Number=129 -> 'EDatasmithImportLightmapMin::LIGHTMAP_128'; entry_id=0x001010DF; value=3
+  'EDatasmithImportLightmapMin::LIGHTMAP' + Number=257 -> 'EDatasmithImportLightmapMin::LIGHTMAP_256'; entry_id=0x001010DF; value=4
+  'EDatasmithImportLightmapMin::LIGHTMAP' + Number=513 -> 'EDatasmithImportLightmapMin::LIGHTMAP_512'; entry_id=0x001010DF; value=5
+EIOSMetalShaderStandard: 3 numbered entries
+  'EIOSMetalShaderStandard::IOSMetalSLStandard_2' + Number=5 -> 'EIOSMetalShaderStandard::IOSMetalSLStandard_2_4'; entry_id=0x000BE31C; value=7
+  'EIOSMetalShaderStandard::IOSMetalSLStandard_3' + Number=1 -> 'EIOSMetalShaderStandard::IOSMetalSLStandard_3_0'; entry_id=0x000BE334; value=8
+  'EIOSMetalShaderStandard::IOSMetalSLStandard_3' + Number=2 -> 'EIOSMetalShaderStandard::IOSMetalSLStandard_3_1'; entry_id=0x000BE334; value=9
+EIOSVersion: 4 numbered entries
+  'EIOSVersion::IOS' + Number=16 -> 'EIOSVersion::IOS_15'; entry_id=0x000BE2CC; value=15
+  'EIOSVersion::IOS' + Number=17 -> 'EIOSVersion::IOS_16'; entry_id=0x000BE2CC; value=16
+  'EIOSVersion::IOS' + Number=18 -> 'EIOSVersion::IOS_17'; entry_id=0x000BE2CC; value=17
+  'EIOSVersion::IOS_26' + Number=6 -> 'EIOSVersion::IOS_26_5'; entry_id=0x000BE2D5; value=26
+EKawaiiPhysicsCollisionLimitGroup: 7 numbered entries
+  'EKawaiiPhysicsCollisionLimitGroup::Custom' + Number=11 -> 'EKawaiiPhysicsCollisionLimitGroup::Custom_10'; entry_id=0x000BE6AB; value=512
+  'EKawaiiPhysicsCollisionLimitGroup::Custom' + Number=12 -> 'EKawaiiPhysicsCollisionLimitGroup::Custom_11'; entry_id=0x000BE6AB; value=1024
+  'EKawaiiPhysicsCollisionLimitGroup::Custom' + Number=13 -> 'EKawaiiPhysicsCollisionLimitGroup::Custom_12'; entry_id=0x000BE6AB; value=2048
+  'EKawaiiPhysicsCollisionLimitGroup::Custom' + Number=14 -> 'EKawaiiPhysicsCollisionLimitGroup::Custom_13'; entry_id=0x000BE6AB; value=4096
+  'EKawaiiPhysicsCollisionLimitGroup::Custom' + Number=15 -> 'EKawaiiPhysicsCollisionLimitGroup::Custom_14'; entry_id=0x000BE6AB; value=8192
+  'EKawaiiPhysicsCollisionLimitGroup::Custom' + Number=16 -> 'EKawaiiPhysicsCollisionLimitGroup::Custom_15'; entry_id=0x000BE6AB; value=16384
+  'EKawaiiPhysicsCollisionLimitGroup::Custom' + Number=17 -> 'EKawaiiPhysicsCollisionLimitGroup::Custom_16'; entry_id=0x000BE6AB; value=32768
+ELogicKey: 10 numbered entries
+  'ELogicKey::LK_Key' + Number=2 -> 'ELogicKey::LK_Key_1'; entry_id=0x000DC1A9; value=29
+  'ELogicKey::LK_Key' + Number=3 -> 'ELogicKey::LK_Key_2'; entry_id=0x000DC1A9; value=30
+  'ELogicKey::LK_Key' + Number=4 -> 'ELogicKey::LK_Key_3'; entry_id=0x000DC1A9; value=31
+  'ELogicKey::LK_Key' + Number=5 -> 'ELogicKey::LK_Key_4'; entry_id=0x000DC1A9; value=32
+  'ELogicKey::LK_Key' + Number=6 -> 'ELogicKey::LK_Key_5'; entry_id=0x000DC1A9; value=33
+  'ELogicKey::LK_Key' + Number=7 -> 'ELogicKey::LK_Key_6'; entry_id=0x000DC1A9; value=34
+  'ELogicKey::LK_Key' + Number=8 -> 'ELogicKey::LK_Key_7'; entry_id=0x000DC1A9; value=35
+  'ELogicKey::LK_Key' + Number=9 -> 'ELogicKey::LK_Key_8'; entry_id=0x000DC1A9; value=36
+  'ELogicKey::LK_Key' + Number=10 -> 'ELogicKey::LK_Key_9'; entry_id=0x000DC1A9; value=37
+  'ELogicKey::LK_Key' + Number=1 -> 'ELogicKey::LK_Key_0'; entry_id=0x000DC1A9; value=38
+EMediaSoundComponentFFTSize: 4 numbered entries
+  'EMediaSoundComponentFFTSize::Min' + Number=65 -> 'EMediaSoundComponentFFTSize::Min_64'; entry_id=0x000AF337; value=0
+  'EMediaSoundComponentFFTSize::Small' + Number=257 -> 'EMediaSoundComponentFFTSize::Small_256'; entry_id=0x000AF348; value=1
+  'EMediaSoundComponentFFTSize::Medium' + Number=513 -> 'EMediaSoundComponentFFTSize::Medium_512'; entry_id=0x000AF35A; value=2
+  'EMediaSoundComponentFFTSize::Large' + Number=1025 -> 'EMediaSoundComponentFFTSize::Large_1024'; entry_id=0x000AF36D; value=3
+ENDISkelMesh_GpuUniformSamplingFormat: 2 numbered entries
+  'ENDISkelMesh_GpuUniformSamplingFormat::Limited_24' + Number=9 -> 'ENDISkelMesh_GpuUniformSamplingFormat::Limited_24_8'; entry_id=0x000CA44A; value=1
+  'ENDISkelMesh_GpuUniformSamplingFormat::Limited_23' + Number=10 -> 'ENDISkelMesh_GpuUniformSamplingFormat::Limited_23_9'; entry_id=0x000CA464; value=2
+ENPCIdleStateLite: 10 numbered entries
+  'ENPCIdleStateLite::StandIdle' + Number=2 -> 'ENPCIdleStateLite::StandIdle_1'; entry_id=0x000ED6D1; value=1
+  'ENPCIdleStateLite::StandIdle' + Number=3 -> 'ENPCIdleStateLite::StandIdle_2'; entry_id=0x000ED6D1; value=2
+  'ENPCIdleStateLite::StandIdle' + Number=4 -> 'ENPCIdleStateLite::StandIdle_3'; entry_id=0x000ED6D1; value=3
+  'ENPCIdleStateLite::StandIdle' + Number=5 -> 'ENPCIdleStateLite::StandIdle_4'; entry_id=0x000ED6D1; value=4
+  'ENPCIdleStateLite::StandIdle' + Number=6 -> 'ENPCIdleStateLite::StandIdle_5'; entry_id=0x000ED6D1; value=5
+  'ENPCIdleStateLite::StandIdle' + Number=7 -> 'ENPCIdleStateLite::StandIdle_6'; entry_id=0x000ED6D1; value=6
+  'ENPCIdleStateLite::StandIdle' + Number=8 -> 'ENPCIdleStateLite::StandIdle_7'; entry_id=0x000ED6D1; value=7
+  'ENPCIdleStateLite::StandIdle' + Number=9 -> 'ENPCIdleStateLite::StandIdle_8'; entry_id=0x000ED6D1; value=8
+  'ENPCIdleStateLite::StandIdle' + Number=10 -> 'ENPCIdleStateLite::StandIdle_9'; entry_id=0x000ED6D1; value=9
+  'ENPCIdleStateLite::StandIdle' + Number=11 -> 'ENPCIdleStateLite::StandIdle_10'; entry_id=0x000ED6D1; value=10
+ENPCState: 26 numbered entries
+  'ENPCState::eNPC_Walk_TypeB_Diff' + Number=2 -> 'ENPCState::eNPC_Walk_TypeB_Diff_1'; entry_id=0x000E5C25; value=7
+  'ENPCState::eNPC_Flee' + Number=2 -> 'ENPCState::eNPC_Flee_1'; entry_id=0x000E5C89; value=14
+  'ENPCState::eNPC_Dodge_FR' + Number=2 -> 'ENPCState::eNPC_Dodge_FR_1'; entry_id=0x000E5C94; value=15
+  'ENPCState::eNPC_Dodge_FL' + Number=2 -> 'ENPCState::eNPC_Dodge_FL_1'; entry_id=0x000E5CA1; value=16
+  'ENPCState::eNPC_Dodge_BR' + Number=2 -> 'ENPCState::eNPC_Dodge_BR_1'; entry_id=0x000E5CAE; value=17
+  'ENPCState::eNPC_Dodge_BL' + Number=2 -> 'ENPCState::eNPC_Dodge_BL_1'; entry_id=0x000E5CBB; value=18
+  'ENPCState::eNPC_StandIdle' + Number=2 -> 'ENPCState::eNPC_StandIdle_1'; entry_id=0x000E5E67; value=43
+  'ENPCState::eNPC_StandIdle' + Number=3 -> 'ENPCState::eNPC_StandIdle_2'; entry_id=0x000E5E67; value=44
+  'ENPCState::eNPC_StandIdle' + Number=4 -> 'ENPCState::eNPC_StandIdle_3'; entry_id=0x000E5E67; value=45
+  'ENPCState::eNPC_StandIdle' + Number=5 -> 'ENPCState::eNPC_StandIdle_4'; entry_id=0x000E5E67; value=46
+  'ENPCState::eNPC_StandIdle' + Number=6 -> 'ENPCState::eNPC_StandIdle_5'; entry_id=0x000E5E67; value=47
+  'ENPCState::eNPC_StandIdle' + Number=7 -> 'ENPCState::eNPC_StandIdle_6'; entry_id=0x000E5E67; value=48
+  'ENPCState::eNPC_StandIdle' + Number=8 -> 'ENPCState::eNPC_StandIdle_7'; entry_id=0x000E5E67; value=49
+  'ENPCState::eNPC_StandIdle' + Number=9 -> 'ENPCState::eNPC_StandIdle_8'; entry_id=0x000E5E67; value=50
+  'ENPCState::eNPC_StandIdle' + Number=10 -> 'ENPCState::eNPC_StandIdle_9'; entry_id=0x000E5E67; value=51
+  'ENPCState::eNPC_StandIdle' + Number=11 -> 'ENPCState::eNPC_StandIdle_10'; entry_id=0x000E5E67; value=52
+  'ENPCState::eNPC_SpecialIdle' + Number=2 -> 'ENPCState::eNPC_SpecialIdle_1'; entry_id=0x000E5F3A; value=69
+  'ENPCState::eNPC_SpecialIdle' + Number=3 -> 'ENPCState::eNPC_SpecialIdle_2'; entry_id=0x000E5F3A; value=70
+  'ENPCState::eNPC_SpecialIdle' + Number=4 -> 'ENPCState::eNPC_SpecialIdle_3'; entry_id=0x000E5F3A; value=71
+  'ENPCState::eNPC_SpecialIdle' + Number=5 -> 'ENPCState::eNPC_SpecialIdle_4'; entry_id=0x000E5F3A; value=72
+  'ENPCState::eNPC_SpecialIdle' + Number=6 -> 'ENPCState::eNPC_SpecialIdle_5'; entry_id=0x000E5F3A; value=73
+  'ENPCState::eNPC_SpecialIdle' + Number=7 -> 'ENPCState::eNPC_SpecialIdle_6'; entry_id=0x000E5F3A; value=74
+  'ENPCState::eNPC_SpecialIdle' + Number=8 -> 'ENPCState::eNPC_SpecialIdle_7'; entry_id=0x000E5F3A; value=75
+  'ENPCState::eNPC_SpecialIdle' + Number=9 -> 'ENPCState::eNPC_SpecialIdle_8'; entry_id=0x000E5F3A; value=76
+  'ENPCState::eNPC_SpecialIdle' + Number=10 -> 'ENPCState::eNPC_SpecialIdle_9'; entry_id=0x000E5F3A; value=77
+  'ENPCState::eNPC_SpecialIdle' + Number=11 -> 'ENPCState::eNPC_SpecialIdle_10'; entry_id=0x000E5F3A; value=78
+ENiagaraDistributionLookupValueMode: 1 numbered entries
+  'ENiagaraDistributionLookupValueMode::ParticlesNormalizedAge_SP' + Number=11 -> 'ENiagaraDistributionLookupValueMode::ParticlesNormalizedAge_SP_10'; entry_id=0x000CBA59; value=2
+EPixelFormat: 3 numbered entries
+  'PF_PLATFORM_HDR' + Number=1 -> 'PF_PLATFORM_HDR_0'; entry_id=0x000A2103; value=64
+  'PF_PLATFORM_HDR' + Number=2 -> 'PF_PLATFORM_HDR_1'; entry_id=0x000A2103; value=65
+  'PF_PLATFORM_HDR' + Number=3 -> 'PF_PLATFORM_HDR_2'; entry_id=0x000A2103; value=66
+EPowerUsageFrameRateLock: 3 numbered entries
+  'EPowerUsageFrameRateLock::PUFRL' + Number=21 -> 'EPowerUsageFrameRateLock::PUFRL_20'; entry_id=0x000BE284; value=20
+  'EPowerUsageFrameRateLock::PUFRL' + Number=31 -> 'EPowerUsageFrameRateLock::PUFRL_30'; entry_id=0x000BE284; value=30
+  'EPowerUsageFrameRateLock::PUFRL' + Number=61 -> 'EPowerUsageFrameRateLock::PUFRL_60'; entry_id=0x000BE284; value=60
+ERayTracingGroupCullingPriority: 6 numbered entries
+  'ERayTracingGroupCullingPriority::CP' + Number=2 -> 'ERayTracingGroupCullingPriority::CP_1'; entry_id=0x000AA2D2; value=1
+  'ERayTracingGroupCullingPriority::CP' + Number=3 -> 'ERayTracingGroupCullingPriority::CP_2'; entry_id=0x000AA2D2; value=2
+  'ERayTracingGroupCullingPriority::CP' + Number=4 -> 'ERayTracingGroupCullingPriority::CP_3'; entry_id=0x000AA2D2; value=3
+  'ERayTracingGroupCullingPriority::CP' + Number=6 -> 'ERayTracingGroupCullingPriority::CP_5'; entry_id=0x000AA2D2; value=5
+  'ERayTracingGroupCullingPriority::CP' + Number=7 -> 'ERayTracingGroupCullingPriority::CP_6'; entry_id=0x000AA2D2; value=6
+  'ERayTracingGroupCullingPriority::CP' + Number=8 -> 'ERayTracingGroupCullingPriority::CP_7'; entry_id=0x000AA2D2; value=7
+ERendererStencilMask: 9 numbered entries
+  'ERendererStencilMask::ERSM' + Number=256 -> 'ERendererStencilMask::ERSM_255'; entry_id=0x000AA05E; value=1
+  'ERendererStencilMask::ERSM' + Number=2 -> 'ERendererStencilMask::ERSM_1'; entry_id=0x000AA05E; value=2
+  'ERendererStencilMask::ERSM' + Number=3 -> 'ERendererStencilMask::ERSM_2'; entry_id=0x000AA05E; value=3
+  'ERendererStencilMask::ERSM' + Number=5 -> 'ERendererStencilMask::ERSM_4'; entry_id=0x000AA05E; value=4
+  'ERendererStencilMask::ERSM' + Number=9 -> 'ERendererStencilMask::ERSM_8'; entry_id=0x000AA05E; value=5
+  'ERendererStencilMask::ERSM' + Number=17 -> 'ERendererStencilMask::ERSM_16'; entry_id=0x000AA05E; value=6
+  'ERendererStencilMask::ERSM' + Number=33 -> 'ERendererStencilMask::ERSM_32'; entry_id=0x000AA05E; value=7
+  'ERendererStencilMask::ERSM' + Number=65 -> 'ERendererStencilMask::ERSM_64'; entry_id=0x000AA05E; value=8
+  'ERendererStencilMask::ERSM' + Number=129 -> 'ERendererStencilMask::ERSM_128'; entry_id=0x000AA05E; value=9
+ESPMoveActionPriority: 10 numbered entries
+  'ESPMoveActionPriority::MA_Priority' + Number=1 -> 'ESPMoveActionPriority::MA_Priority_0'; entry_id=0x000EDA54; value=0
+  'ESPMoveActionPriority::MA_Priority' + Number=2 -> 'ESPMoveActionPriority::MA_Priority_1'; entry_id=0x000EDA54; value=1
+  'ESPMoveActionPriority::MA_Priority' + Number=3 -> 'ESPMoveActionPriority::MA_Priority_2'; entry_id=0x000EDA54; value=2
+  'ESPMoveActionPriority::MA_Priority' + Number=4 -> 'ESPMoveActionPriority::MA_Priority_3'; entry_id=0x000EDA54; value=3
+  'ESPMoveActionPriority::MA_Priority' + Number=5 -> 'ESPMoveActionPriority::MA_Priority_4'; entry_id=0x000EDA54; value=4
+  'ESPMoveActionPriority::MA_Priority' + Number=6 -> 'ESPMoveActionPriority::MA_Priority_5'; entry_id=0x000EDA54; value=5
+  'ESPMoveActionPriority::MA_Priority' + Number=7 -> 'ESPMoveActionPriority::MA_Priority_6'; entry_id=0x000EDA54; value=6
+  'ESPMoveActionPriority::MA_Priority' + Number=8 -> 'ESPMoveActionPriority::MA_Priority_7'; entry_id=0x000EDA54; value=7
+  'ESPMoveActionPriority::MA_Priority' + Number=9 -> 'ESPMoveActionPriority::MA_Priority_8'; entry_id=0x000EDA54; value=8
+  'ESPMoveActionPriority::MA_Priority' + Number=10 -> 'ESPMoveActionPriority::MA_Priority_9'; entry_id=0x000EDA54; value=9
+ESPOnHitPartGroup: 10 numbered entries
+  'ESPOnHitPartGroup::EOnHitGroup' + Number=2 -> 'ESPOnHitPartGroup::EOnHitGroup_1'; entry_id=0x000E312C; value=1
+  'ESPOnHitPartGroup::EOnHitGroup' + Number=3 -> 'ESPOnHitPartGroup::EOnHitGroup_2'; entry_id=0x000E312C; value=2
+  'ESPOnHitPartGroup::EOnHitGroup' + Number=4 -> 'ESPOnHitPartGroup::EOnHitGroup_3'; entry_id=0x000E312C; value=3
+  'ESPOnHitPartGroup::EOnHitGroup' + Number=5 -> 'ESPOnHitPartGroup::EOnHitGroup_4'; entry_id=0x000E312C; value=4
+  'ESPOnHitPartGroup::EOnHitGroup' + Number=6 -> 'ESPOnHitPartGroup::EOnHitGroup_5'; entry_id=0x000E312C; value=5
+  'ESPOnHitPartGroup::EOnHitGroup' + Number=7 -> 'ESPOnHitPartGroup::EOnHitGroup_6'; entry_id=0x000E312C; value=6
+  'ESPOnHitPartGroup::EOnHitGroup' + Number=8 -> 'ESPOnHitPartGroup::EOnHitGroup_7'; entry_id=0x000E312C; value=7
+  'ESPOnHitPartGroup::EOnHitGroup' + Number=9 -> 'ESPOnHitPartGroup::EOnHitGroup_8'; entry_id=0x000E312C; value=8
+  'ESPOnHitPartGroup::EOnHitGroup' + Number=10 -> 'ESPOnHitPartGroup::EOnHitGroup_9'; entry_id=0x000E312C; value=9
+  'ESPOnHitPartGroup::EOnHitGroup' + Number=1 -> 'ESPOnHitPartGroup::EOnHitGroup_0'; entry_id=0x000E312C; value=10
+ESlatePostRT: 5 numbered entries
+  'ESlatePostRT::ESlatePostRT' + Number=1 -> 'ESlatePostRT::ESlatePostRT_0'; entry_id=0x000A35A3; value=1
+  'ESlatePostRT::ESlatePostRT' + Number=2 -> 'ESlatePostRT::ESlatePostRT_1'; entry_id=0x000A35A3; value=2
+  'ESlatePostRT::ESlatePostRT' + Number=3 -> 'ESlatePostRT::ESlatePostRT_2'; entry_id=0x000A35A3; value=4
+  'ESlatePostRT::ESlatePostRT' + Number=4 -> 'ESlatePostRT::ESlatePostRT_3'; entry_id=0x000A35A3; value=8
+  'ESlatePostRT::ESlatePostRT' + Number=5 -> 'ESlatePostRT::ESlatePostRT_4'; entry_id=0x000A35A3; value=16
+ESoundWaveFFTSize: 5 numbered entries
+  'ESoundWaveFFTSize::VerySmall' + Number=65 -> 'ESoundWaveFFTSize::VerySmall_64'; entry_id=0x000B5BCD; value=0
+  'ESoundWaveFFTSize::Small' + Number=257 -> 'ESoundWaveFFTSize::Small_256'; entry_id=0x000B5BDC; value=1
+  'ESoundWaveFFTSize::Medium' + Number=513 -> 'ESoundWaveFFTSize::Medium_512'; entry_id=0x000B5BE9; value=2
+  'ESoundWaveFFTSize::Large' + Number=1025 -> 'ESoundWaveFFTSize::Large_1024'; entry_id=0x000B5BF7; value=3
+  'ESoundWaveFFTSize::VeryLarge' + Number=2049 -> 'ESoundWaveFFTSize::VeryLarge_2048'; entry_id=0x000B5C04; value=4
+ETextureRenderTargetSampleCount: 4 numbered entries
+  'ETextureRenderTargetSampleCount::RTSC' + Number=2 -> 'ETextureRenderTargetSampleCount::RTSC_1'; entry_id=0x000BD505; value=0
+  'ETextureRenderTargetSampleCount::RTSC' + Number=3 -> 'ETextureRenderTargetSampleCount::RTSC_2'; entry_id=0x000BD505; value=1
+  'ETextureRenderTargetSampleCount::RTSC' + Number=5 -> 'ETextureRenderTargetSampleCount::RTSC_4'; entry_id=0x000BD505; value=2
+  'ETextureRenderTargetSampleCount::RTSC' + Number=9 -> 'ETextureRenderTargetSampleCount::RTSC_8'; entry_id=0x000BD505; value=3
+EWaveTableBitDepth: 1 numbered entries
+  'EWaveTableBitDepth::PCM' + Number=17 -> 'EWaveTableBitDepth::PCM_16'; entry_id=0x000C1B4A; value=0
+EWaveTableResolution: 10 numbered entries
+  'EWaveTableResolution::Res' + Number=9 -> 'EWaveTableResolution::Res_8'; entry_id=0x000C1BB1; value=3
+  'EWaveTableResolution::Res' + Number=17 -> 'EWaveTableResolution::Res_16'; entry_id=0x000C1BB1; value=4
+  'EWaveTableResolution::Res' + Number=33 -> 'EWaveTableResolution::Res_32'; entry_id=0x000C1BB1; value=5
+  'EWaveTableResolution::Res' + Number=65 -> 'EWaveTableResolution::Res_64'; entry_id=0x000C1BB1; value=6
+  'EWaveTableResolution::Res' + Number=129 -> 'EWaveTableResolution::Res_128'; entry_id=0x000C1BB1; value=7
+  'EWaveTableResolution::Res' + Number=257 -> 'EWaveTableResolution::Res_256'; entry_id=0x000C1BB1; value=8
+  'EWaveTableResolution::Res' + Number=513 -> 'EWaveTableResolution::Res_512'; entry_id=0x000C1BB1; value=9
+  'EWaveTableResolution::Res' + Number=1025 -> 'EWaveTableResolution::Res_1024'; entry_id=0x000C1BB1; value=10
+  'EWaveTableResolution::Res' + Number=2049 -> 'EWaveTableResolution::Res_2048'; entry_id=0x000C1BB1; value=11
+  'EWaveTableResolution::Res' + Number=4097 -> 'EWaveTableResolution::Res_4096'; entry_id=0x000C1BB1; value=12
+E_SPCommonUserWidget_Shape: 3 numbered entries
+  'E_SPCommonUserWidget_Shape::Circle' + Number=61 -> 'E_SPCommonUserWidget_Shape::Circle_60'; entry_id=0x000E7C95; value=1
+  'E_SPCommonUserWidget_Shape::Circle' + Number=73 -> 'E_SPCommonUserWidget_Shape::Circle_72'; entry_id=0x000E7C95; value=2
+  'E_SPCommonUserWidget_Shape::Circle' + Number=81 -> 'E_SPCommonUserWidget_Shape::Circle_80'; entry_id=0x000E7C95; value=3
+
+RENDERED_NAME_COLLISIONS
+
+LIMITS
+The script reads only the existing CP92 JSONL export.
+It does not open or modify the core dump, SQLite, IDA or a live process.
+The suffix conversion follows the documented Unreal FName internal-number rule.
+The raw target values and CP92 memory observations are preserved unchanged.
+This reconstructs FName display candidates; it does not prove unrelated UEnum member semantics.
+CP95_STATUS=PASS
