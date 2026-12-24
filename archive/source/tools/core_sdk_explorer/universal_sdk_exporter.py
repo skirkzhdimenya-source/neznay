@@ -460,25 +460,23 @@ def attach_function_parameters(
     return record
 
 
-def build_enum_rows_from_inventory(
-    enum_path: Path,
+def select_unambiguous_enum_rows(
+    enums: list[dict[str, Any]],
     limit: int | None,
     required_names: list[str] | None,
 ) -> tuple[list[dict[str, Any]], list[str], list[str]]:
-    rows = stage5.read_jsonl_gzip(enum_path, "U6_UENUM_INVENTORY")
-    enums = [
-        row for row in rows
-        if row.get("record_type") == "uenum"
-        and isinstance(row.get("enum"), str)
-        and isinstance(row.get("entries"), list)
-    ]
-    enums.sort(key=lambda row: (
-        str(row.get("enum") or "").casefold(),
-        str(row.get("object_va") or ""),
-    ))
+    enums = sorted(
+        enums,
+        key=lambda row: (
+            str(row.get("enum") or "").casefold(),
+            str(row.get("object_va") or ""),
+        ),
+    )
     by_name: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
     for row in enums:
-        by_name[str(row["enum"]).casefold()].append(row)
+        name = row.get("enum")
+        if isinstance(name, str) and name:
+            by_name[name.casefold()].append(row)
 
     ambiguous_all = sorted(
         (name for name, matches in by_name.items() if len(matches) > 1),
@@ -511,6 +509,21 @@ def build_enum_rows_from_inventory(
         str(row.get("object_va") or ""),
     ))
     return selected, missing, ambiguous
+
+
+def build_enum_rows_from_inventory(
+    enum_path: Path,
+    limit: int | None,
+    required_names: list[str] | None,
+) -> tuple[list[dict[str, Any]], list[str], list[str]]:
+    rows = stage5.read_jsonl_gzip(enum_path, "U6_UENUM_INVENTORY")
+    enums = [
+        row for row in rows
+        if row.get("record_type") == "uenum"
+        and isinstance(row.get("enum"), str)
+        and isinstance(row.get("entries"), list)
+    ]
+    return select_unambiguous_enum_rows(enums, limit, required_names)
 
 def validate_catalog(
     path: Path,
@@ -1142,7 +1155,11 @@ def validate_output_readback(
     type_addresses = [item.get("address") for item in types]
     if len(type_addresses) != len(set(type_addresses)):
         fail("SDK_JSON_DUPLICATE_TYPE_ADDRESS")
-    type_address_set = set(type_addresses)
+    type_address_set = {
+        normalize_address(address)
+        for address in type_addresses
+        if normalize_address(address)
+    }
     field_memberships: set[tuple[str, str]] = set()
     field_addresses: set[str] = set()
     field_occurrences = 0
@@ -1754,6 +1771,29 @@ def self_test() -> None:
         fail("SELF_TEST_STRUCT_REFERENCE_KIND_FAILED")
     if pointer_target_kind("ByteProperty", "+0x70", {"object_class": "Enum"}) != "UENUM":
         fail("SELF_TEST_ENUM_REFERENCE_KIND_FAILED")
+    enum_fixture_rows = [
+        {"enum": "EConflict", "object_va": "0x10", "entries": []},
+        {"enum": "econflict", "object_va": "0x20", "entries": []},
+        {"enum": "EUnique", "object_va": "0x30", "entries": []},
+    ]
+    selected_preview, missing_preview, ambiguous_preview = select_unambiguous_enum_rows(
+        enum_fixture_rows, 8, ["EConflict", "EMissing", "EUnique"]
+    )
+    if (
+        [row["enum"] for row in selected_preview] != ["EUnique"]
+        or missing_preview != ["EMissing"]
+        or ambiguous_preview != ["EConflict"]
+    ):
+        fail("SELF_TEST_ENUM_NAME_AMBIGUITY_GATE_FAILED")
+    selected_full, missing_full, ambiguous_full = select_unambiguous_enum_rows(
+        enum_fixture_rows, None, ["EConflict", "EMissing", "EUnique"]
+    )
+    if (
+        [row["enum"] for row in selected_full] != ["EUnique"]
+        or missing_full != ["EMissing"]
+        or ambiguous_full != ["EConflict"]
+    ):
+        fail("SELF_TEST_ENUM_FULL_NAME_AMBIGUITY_GATE_FAILED")
     sample_field = {
         "address": "0x200",
         "name": "Items",
@@ -1850,6 +1890,7 @@ def self_test() -> None:
     print("U6_SELF_TEST_ADDRESS_NORMALIZATION=PASS")
     print("U6_SELF_TEST_FNAME_DISPLAY_CANDIDATE=PASS")
     print("U6_SELF_TEST_REFERENCE_KIND_GATES=PASS")
+    print("U6_SELF_TEST_ENUM_NAME_AMBIGUITY_GATE=PASS")
     print("U6_SELF_TEST_NESTED_RELATION_CONVERSION=PASS")
     print("U6_SELF_TEST_NESTED_BYTE_ENUM_SLOT=PASS")
     print("U6_SELF_TEST_UNKNOWN_LAYOUT_STATUS=PASS")
