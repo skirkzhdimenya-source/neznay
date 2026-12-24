@@ -895,90 +895,52 @@ def audit_property_link_graphs(
     return rows, summary
 
 
-def collect_super_struct_relationships(
+def collect_registry_reference_candidates(
     space: Any,
     objects: dict[int, dict[str, Any]],
-    groups: dict[str, list[dict[str, Any]]],
-    raw_type_headers: dict[int, bytes],
-) -> tuple[dict[int, dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
-    chains: dict[int, dict[str, Any]] = {}
-    relations: list[dict[str, Any]] = []
-    status_counts: collections.Counter[str] = collections.Counter()
-    max_depth = 256
-
-    for category in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION"):
-        for node in groups[category]:
-            raw = raw_type_headers.get(node["va"])
-            if raw is None or len(raw) < 0x48:
-                chains[node["va"]] = {"addresses": [], "status": "TYPE_HEADER_UNAVAILABLE"}
-                status_counts["TYPE_HEADER_UNAVAILABLE"] += 1
+    primary_fields: dict[int, dict[str, Any]],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    rows: list[dict[str, Any]] = []
+    slot_counts: dict[str, collections.Counter[str]] = collections.defaultdict(collections.Counter)
+    for address in sorted(primary_fields):
+        record = primary_fields[address]
+        field = record["field"]
+        field_class = field["class_name"]
+        for offset in REGISTRY_POINTER_SLOTS.get(field_class, ()):
+            pointer = record["ext"].get(f"ptr_{offset:02X}".lower())
+            if not pointer:
+                slot_counts[f"{field_class}|+0x{offset:X}"]["NULL"] += 1
                 continue
-            direct_super = struct.unpack_from("<Q", raw, 0x40)[0]
-            chain_addresses: list[int] = []
-            if direct_super == 0:
-                status = "NULL_ROOT"
-            elif direct_super not in objects:
-                status = "SUPER_NOT_IN_UOBJECT_REGISTRY"
+            if pointer in objects:
+                target = objects[pointer]
+                status = "UOBJECT_REGISTRY_MATCH"
+                target_name = target["name"]
+                target_class = target["class_type"]
             else:
-                status = "DEPTH_LIMIT"
-                current = direct_super
-                visited = {node["va"]}
-                for _ in range(max_depth):
-                    if current in visited:
-                        status = "CYCLE"
-                        break
-                    parent_node = objects.get(current)
-                    if parent_node is None:
-                        status = "SUPER_NOT_IN_UOBJECT_REGISTRY"
-                        break
-                    visited.add(current)
-                    chain_addresses.append(current)
-                    parent_raw, parent_read = registry_exporter.read_exact(
-                        space, current + 0x40, 8
-                    )
-                    if parent_raw is None:
-                        status = "SUPER_READ_" + parent_read.status
-                        break
-                    next_super = struct.unpack("<Q", parent_raw)[0]
-                    if next_super == 0:
-                        status = "NULL_ROOT"
-                        break
-                    current = next_super
-
-            chains[node["va"]] = {
-                "direct_super": direct_super,
-                "addresses": chain_addresses,
-                "status": status,
-            }
-            status_counts[status] += 1
-            if direct_super:
-                parent = objects.get(direct_super)
-                relations.append({
-                    "record_type": "reflected_type_relation",
-                    "relation_kind": "SUPER_STRUCT",
-                    "source_type_ref": hexptr(node["va"]),
-                    "source_type_name": node["name"],
-                    "source_type_class": node["class_type"],
-                    "target_type_ref": hexptr(direct_super),
-                    "target_type_name": parent["name"] if parent else None,
-                    "target_type_class": parent["class_type"] if parent else None,
-                    "target_status": (
-                        "UOBJECT_REGISTRY_MATCH" if parent else scanner.classify(space, direct_super)
-                    ),
-                    "direct": True,
-                    "chain_status": status,
-                })
-
-    return chains, relations, {
-        "chain_status_counts": dict(status_counts),
-        "super_relation_rows": len(relations),
-        "max_chain_depth": max(
-            (len(value["addresses"]) for value in chains.values()), default=0
-        ),
+                status = scanner.classify(space, pointer)
+                target_name = None
+                target_class = None
+            slot_counts[f"{field_class}|+0x{offset:X}"][status] += 1
+            rows.append({
+                "record_type": "reflected_pointer_candidate",
+                "candidate_role": "REGISTRY_TYPE_REFERENCE_CANDIDATE",
+                "semantic_status": "CANDIDATE_NOT_PROMOTED",
+                "source_field_ref": hexptr(address),
+                "source_field_name": field["name"],
+                "source_field_class": field_class,
+                "slot_offset": f"+0x{offset:X}",
+                "target_address": hexptr(pointer),
+                "target_status": status,
+                "target_object_name": target_name,
+                "target_object_class": target_class,
+            })
+    return rows, {
+        "candidate_rows": len(rows),
+        "slot_counts": {key: dict(value) for key, value in sorted(slot_counts.items())},
     }
 
 
-def object_stub(objects: dict[int, dict[str, Any]], address: int) -> dict[str, Any] | None:
+def collect_super_struct_relationships(def object_stub(objects: dict[int, dict[str, Any]], address: int) -> dict[str, Any] | None:
     if not address:
         return None
     node = objects.get(address)
@@ -1593,10 +1555,59 @@ def self_test() -> None:
         "catalog_record_index": 2,
     }
     checked = validate_catalog_rows([manifest, type_row, field_row])
-    if checked["types"] != 1 or checked["fields"] != 1:
+    manifest["record_counts"].update({
+        "reflected_type_relation": 1,
+        "reflected_field_relation": 1,
+        "reflected_pointer_candidate": 1,
+    })
+    type_relation = {
+        "record_type": "reflected_type_relation",
+        "relation_kind": "SUPER_STRUCT",
+        "source_type_ref": "0x100",
+        "target_type_ref": "0x100",
+        "catalog_record_index": 3,
+    }
+    field_relation = {
+        "record_type": "reflected_field_relation",
+        "relation_kind": "NESTED_FFIELD_CHILD",
+        "source_field_ref": "0x200",
+        "target_field_ref": "0x200",
+        "target_materialized": True,
+        "catalog_record_index": 4,
+    }
+    pointer_candidate = {
+        "record_type": "reflected_pointer_candidate",
+        "candidate_role": "FPROPERTY_LINK_CANDIDATE",
+        "source_field_ref": "0x200",
+        "catalog_record_index": 5,
+    }
+    checked = validate_catalog_rows([
+        manifest, type_row, field_row, type_relation, field_relation, pointer_candidate
+    ])
+    if (
+        checked["types"] != 1
+        or checked["fields"] != 1
+        or checked["type_relations"] != 1
+        or checked["field_relations"] != 1
+        or checked["pointer_candidates"] != 1
+    ):
         fail("catalog semantic integrity self-test failed")
+    if nested_name_rule("MapProperty", 0x70, "Value", "Value_Key") != (True, "Value_Key"):
+        fail("MapProperty key-name rule self-test failed")
+    if nested_name_rule("MapProperty", 0x78, "Value", "Value_Value") != (True, "Value_Value"):
+        fail("MapProperty value-name rule self-test failed")
+    if nested_name_rule("ArrayProperty", 0x78, "Elements", "Elements") != (True, "Elements"):
+        fail("ArrayProperty element-name rule self-test failed")
+    if nested_name_rule("MapProperty", 0x70, "Value", "Wrong") != (False, "Value_Key"):
+        fail("nested-name mismatch self-test failed")
+    cycles, _ = count_graph_cycles({1: 2, 2: 1, 3: 4})
+    if cycles != 1:
+        fail("property link graph cycle self-test failed")
 
     print("U5_SELF_TEST_CLASSIFIER_EXACT_ALLOWLIST=PASS")
+    print("U5_SELF_TEST_NESTED_NAME_RULES=PASS")
+    print("U5_SELF_TEST_PROPERTY_LINK_GRAPH_CYCLE=PASS")
+    print("U5_SELF_TEST_RELATION_RECORDS=PASS")
     print("U5_SELF_TEST_SUFFIX_ONLY_CLASS_EXCLUSION=PASS")
     print("U5_SELF_TEST_POINTER_PARSER=PASS")
     print("U5_SELF_TEST_FNAME_STATUS=PASS")
@@ -1671,10 +1682,11 @@ def export_reflection_catalog(
         "UNKNOWN_SCALAR_AND_POINTER_MEANINGS=RAW_CANDIDATES",
         "UCLASS_CLASSIFIER=EXPLICIT_ALLOWLIST_NO_SUFFIX_FALLBACK",
         "HISTORICAL_CP27_CLASSIFIER_DIFFERENCE=PRE_2026_12_21_SUFFIX_FALLBACK_INCLUDED",
-        "REFLECTION_SCOPE=TYPE_OBJECTS_AND_PRIMARY_CHILDPROPERTIES_FFIELD_CHAINS",
-        "NESTED_FFIELD_MATERIALIZATION=NOT_YET_IMPLEMENTED",
-        "PROPERTY_LINK_GRAPH_AUDIT=NOT_YET_IMPLEMENTED",
-        "U5_ACCEPTANCE=NOT_CLAIMED",
+        "REFLECTION_SCOPE=TYPE_OBJECTS_PRIMARY_NESTED_FFIELDS_AND_RELATION_CANDIDATES",
+        "NESTED_FFIELD_MATERIALIZATION=IMPLEMENTED_OWNER_TAG0_AND_NAME_RULE_CHECKS",
+        "PROPERTY_LINK_GRAPH_AUDIT=IMPLEMENTED_AS_CANDIDATE_GRAPHS",
+        "SUPER_STRUCT_TRAVERSAL=IMPLEMENTED",
+        "U5_ACCEPTANCE=NOT_CLAIMED_PENDING_DUAL_CORE_RUN",
     ]
 
     try:
@@ -1690,13 +1702,30 @@ def export_reflection_catalog(
             )
             validate_registry_identity(profile, registry_path, registry_meta, array["num_elements"])
             registry_verification, raw_type_headers = verify_registry_type_objects(space, array, groups)
-            fields, chains, field_summary = collect_fields(space, objects, groups, fname)
+            primary_fields, chains, field_summary = collect_fields(space, objects, groups, fname)
+            nested_fields, nested_relations, nested_summary = materialize_nested_fields(
+                space, objects, primary_fields, fname
+            )
+            all_fields = dict(primary_fields)
+            all_fields.update(nested_fields)
+            link_rows, link_summary = audit_property_link_graphs(
+                space, objects, primary_fields, all_fields, fname
+            )
+            registry_pointer_rows, registry_pointer_summary = collect_registry_reference_candidates(
+                space, objects, primary_fields
+            )
+            pointer_rows = link_rows + registry_pointer_rows
+            super_chains, type_relations, super_summary = collect_super_struct_relationships(
+                space, objects, groups, raw_type_headers
+            )
 
             path_cache: dict[int, tuple[str, str]] = {}
-            type_counts = {key: len(groups[key]) for key in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION")}
+            type_counts = {
+                key: len(groups[key]) for key in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION")
+            }
             chain_counts = collections.Counter(info["status"] for info in chains.values())
             field_partial_count = sum(
-                1 for record in fields.values()
+                1 for record in all_fields.values()
                 if record["raw_extension"] is None
                 or record["field"]["name"] is None
                 or record["field"]["class_name"] is None
@@ -1708,9 +1737,9 @@ def export_reflection_catalog(
                     type_partial_count += 1
                     continue
                 if any(
-                    fields[address]["raw_extension"] is None
-                    or fields[address]["field"]["name"] is None
-                    or fields[address]["field"]["class_name"] is None
+                    all_fields[address]["raw_extension"] is None
+                    or all_fields[address]["field"]["name"] is None
+                    or all_fields[address]["field"]["class_name"] is None
                     for address in chain["addresses"]
                 ):
                     type_partial_count += 1
@@ -1744,17 +1773,26 @@ def export_reflection_catalog(
                 },
                 "record_counts": {
                     "reflected_type": sum(type_counts.values()),
-                    "reflected_field": len(fields),
+                    "reflected_field": len(all_fields),
+                    "reflected_type_relation": len(type_relations),
+                    "reflected_field_relation": len(nested_relations),
+                    "reflected_pointer_candidate": len(pointer_rows),
                 },
                 "validation_summary": {
                     "registry_type_objects": registry_verification,
-                    "field_scan": field_summary,
+                    "primary_field_scan": field_summary,
+                    "nested_field_scan": nested_summary,
+                    "property_link_graph_audit": link_summary,
+                    "registry_pointer_candidates": registry_pointer_summary,
+                    "super_struct_audit": super_summary,
                     "chain_status_counts": dict(chain_counts),
                     "partial_rows": all_partial,
                 },
                 "confidence_policy": (
                     "Observed relationships are serialized with evidence and raw bytes. "
-                    "Unproven scalar, pointer and layout meanings remain candidates."
+                    "Nested owner/name rules are separately validated. Link slots and registry "
+                    "references remain candidates; scalar, pointer and layout meanings are not "
+                    "promoted without additional evidence."
                 ),
             }
 
@@ -1766,22 +1804,36 @@ def export_reflection_catalog(
                             node,
                             raw_type_headers.get(node["va"]),
                             objects,
-                            fields,
+                            primary_fields,
                             chains,
+                            super_chains,
                             path_cache,
                         )
                         row["source_category"] = category
                         row["chain_status"] = chain_status
                         row["chain_complete"] = chain_status in ("NULL_HEAD", "NULL_TERMINATED")
                         yield row
-                for address in sorted(fields):
+                for address in sorted(all_fields):
                     yield serialize_field(
-                        address, fields[address], objects, fields, space, path_cache
+                        address, all_fields[address], objects, all_fields, space, path_cache
                     )
+                for relation in type_relations:
+                    yield relation
+                for relation in nested_relations:
+                    yield relation
+                for candidate in pointer_rows:
+                    yield candidate
 
             output_partial = Path(str(output_path) + ".partial")
+            expected_records = (
+                1
+                + sum(type_counts.values())
+                + len(all_fields)
+                + len(type_relations)
+                + len(nested_relations)
+                + len(pointer_rows)
+            )
             written_records = write_catalog(output_partial, iter_catalog_rows())
-            expected_records = 1 + sum(type_counts.values()) + len(fields)
             if written_records != expected_records:
                 fail(f"Catalog write count mismatch: {written_records} != {expected_records}")
             readback = verify_catalog_gzip(output_partial, expected_records)
@@ -1792,7 +1844,7 @@ def export_reflection_catalog(
 
             integrity_status = "PASS"
             completeness_status = "PASS" if readback["partial_rows"] == 0 else "PARTIAL"
-            u5_status = "BASELINE_ONLY"
+            u5_status = "IMPLEMENTED_PENDING_DUAL_CORE_VALIDATION"
             upload_requires_approval = catalog_bytes > MAX_GIT_DATASET_BYTES_WITHOUT_APPROVAL
 
             lines.extend([
@@ -1824,28 +1876,46 @@ def export_reflection_catalog(
                 f"USCRIPTSTRUCT_RECORDS={type_counts['USCRIPTSTRUCT']}",
                 f"UFUNCTION_RECORDS={type_counts['UFUNCTION']}",
                 f"REFLECTED_TYPE_RECORDS={sum(type_counts.values())}",
-                f"UNIQUE_FFIELD_RECORDS={len(fields)}",
+                f"PRIMARY_FFIELD_RECORDS={len(primary_fields)}",
+                f"NESTED_FFIELD_RECORDS={len(nested_fields)}",
+                f"TOTAL_REFLECTED_FIELD_RECORDS={len(all_fields)}",
                 f"FIELD_HEAD_COUNTS={field_summary['head_counts']!r}",
                 f"FIELD_CHAIN_STATUS_COUNTS={field_summary['chain_status_counts']!r}",
+                f"FIELD_OWNER_RELATION_COUNTS={field_summary['owner_relation_counts']!r}",
+                f"NESTED_RELATION_COUNTS={nested_summary['slot_counts']!r}",
+                f"NESTED_RELATION_ROWS={len(nested_relations)}",
+                f"NESTED_OWNER_PARENT_MISMATCHES={nested_summary['owner_parent_mismatches']}",
+                f"NESTED_NAME_RULE_MISMATCHES={nested_summary['name_rule_mismatches']}",
+                f"NESTED_MULTIPLE_PARENT_TARGETS={nested_summary['multiple_parent_targets']}",
+                f"PROPERTY_LINK_SLOT_COUNTS={link_summary['slot_counts']!r}",
+                f"PROPERTY_LINK_GRAPH_CYCLES={link_summary['graph_cycles']!r}",
+                f"PROPERTY_LINK_CANDIDATE_ROWS={len(link_rows)}",
+                f"REGISTRY_POINTER_CANDIDATE_ROWS={len(registry_pointer_rows)}",
+                f"SUPER_STRUCT_STATUS_COUNTS={super_summary['chain_status_counts']!r}",
+                f"SUPER_STRUCT_RELATION_ROWS={len(type_relations)}",
                 f"FNAME_CACHE_ENTRIES={field_summary['fname_cache_entries']}",
                 f"FFIELDCLASS_DESCRIPTOR_ENTRIES={field_summary['fieldclass_descriptor_entries']}",
-                f"FIELDS_WITH_EXTENSION_READ_FAILURE={field_summary['fields_with_extension_read_failure']}",
-                f"FIELDS_WITH_NAME_DECODE_FAILURE={field_summary['fields_with_name_decode_failure']}",
-                f"FIELDS_WITH_CLASS_DECODE_FAILURE={field_summary['fields_with_class_decode_failure']}",
+                f"FIELDS_WITH_EXTENSION_READ_FAILURE={field_summary['fields_with_extension_read_failure'] + sum(1 for value in nested_fields.values() if value['raw_extension'] is None)}",
+                f"FIELDS_WITH_NAME_DECODE_FAILURE={field_summary['fields_with_name_decode_failure'] + sum(1 for value in nested_fields.values() if value['field']['name'] is None)}",
+                f"FIELDS_WITH_CLASS_DECODE_FAILURE={field_summary['fields_with_class_decode_failure'] + sum(1 for value in nested_fields.values() if value['field']['class_name'] is None)}",
                 "",
                 "CATALOG VALIDATION",
                 f"CATALOG_RECORDS={readback['records']}",
                 f"CATALOG_TYPES={readback['types']}",
                 f"CATALOG_FIELDS={readback['fields']}",
+                f"CATALOG_TYPE_RELATIONS={readback['type_relations']}",
+                f"CATALOG_FIELD_RELATIONS={readback['field_relations']}",
+                f"CATALOG_POINTER_CANDIDATES={readback['pointer_candidates']}",
                 f"CATALOG_PARTIAL_ROWS={readback['partial_rows']}",
                 f"UNIQUE_TYPE_ADDRESSES={readback['unique_type_addresses']}",
                 f"UNIQUE_FIELD_ADDRESSES={readback['unique_field_addresses']}",
                 "CATALOG_JSONL_GZIP_READBACK=PASS",
-                f"BASELINE_CATALOG_INTEGRITY={integrity_status}",
+                f"SEMANTIC_INTEGRITY={integrity_status}",
                 f"CATALOG_COMPLETENESS={completeness_status}",
-                "NESTED_FFIELD_MATERIALIZATION=NOT_YET_IMPLEMENTED",
-                "PROPERTY_LINK_GRAPH_AUDIT=NOT_YET_IMPLEMENTED",
-                "U5_ACCEPTANCE=NOT_CLAIMED",
+                "NESTED_FFIELD_MATERIALIZATION=IMPLEMENTED",
+                "PROPERTY_LINK_GRAPH_AUDIT=IMPLEMENTED_CANDIDATES_ONLY",
+                "SUPER_STRUCT_TRAVERSAL=IMPLEMENTED",
+                "U5_ACCEPTANCE=NOT_CLAIMED_PENDING_DUAL_CORE_RUN",
                 f"CATALOG_BYTES={catalog_bytes}",
                 f"CATALOG_SHA256={catalog_sha256}",
                 f"DATASET_UPLOAD_REQUIRES_APPROVAL={int(upload_requires_approval)}",
