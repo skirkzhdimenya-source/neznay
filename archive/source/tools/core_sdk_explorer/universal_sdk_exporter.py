@@ -1425,6 +1425,18 @@ def validate_output_readback(
     }
     if not rendered_enum_addresses.issubset(enum_object_addresses):
         fail("SDK_JSON_RENDERED_ENUM_NOT_IN_RAW_INVENTORY")
+    enum_inventory_summary = enum_identity
+    observed_enum_counts = {
+        "records": len(raw_enum_rows),
+        "entries": raw_enum_entry_count,
+        "unique_names_casefold": len(enum_row_names),
+        "duplicate_enum_name_rows": len(raw_enum_rows) - len(enum_row_names),
+        "unique_registry_indices": len(enum_registry_indices),
+        "unique_object_addresses": len(enum_object_addresses),
+    }
+    for key, observed in observed_enum_counts.items():
+        if enum_inventory_summary.get(key) != observed:
+            fail(f"SDK_JSON_RAW_UENUM_SUMMARY_MISMATCH_{key}")
     detached_functions = payload.get("detached_functions", [])
     all_function_records = [
         function
