@@ -10816,3 +10816,16 @@ Use CP88's exact CP1/CP3/CP6 producers and the same pinned core/registry fingerp
 - CP91 correction: CP91's mode named MASK_LOW3 passed 7 as the clear_low_bits bit_count, clearing seven low bits rather than three. The historical CP91 report/log are immutable; the mode's results must not be used as evidence for a 3-bit mask. CP92 does not reuse that mode.
 - CP92 performs O_RDONLY / ACCESS_READ on the existing core, validates all 3,243 UEnum headers and reciprocal item pointers, emits a full JSONL.gz UEnum/pair inventory, and archives report, export, terminal log, receipt and worklog with Git blob/byte readback and manifest checks.
 - No numeric value semantics, member names, UObject allocation extent, or generic engine offsets are promoted by compile/self-test or a successful process exit alone.
+
+## CP92 — UEnum TArray<FName,int64> reconnaissance (20261224_095534_38797)
+
+- CP92 source: `archive/source/tools/core_sdk_explorer/uenum_tarray_fname_int64_recon_cp92.py`; Git blob `37c1f95850ac174bcd375683c64734d501cffdd5`; immutable source commit `a597ac4c5efccc3886cbe6ffbf554aa21ffbc9ee`.
+- CP92 runner: `archive/source/tools/core_sdk_explorer/cp92_execute_archive.sh`; Git blob `c2ef8c3e8709713a99522d5dceeb1257e1657069`.
+- CP92 analysis status: `PASS`; process exit code `0`.
+- The probe reads the existing core with O_RDONLY / ACCESS_READ, verifies all 3,243 UEnum headers and reciprocal item pointers, parses the candidate FString at +0x30, TArray header at +0x40, ECppForm candidate at +0x50, and bounded TPair<FName,int64> records.
+- CP91 correction: its mode labelled MASK_LOW3 passed 7 as bit_count, clearing seven low bits rather than three. This historical result is not rewritten; CP92 does not reuse that faulty mask.
+- CP91 +0x48 TaggedValues interpretation is superseded as a candidate. The same 64-bit word is now parsed as the TArray Num/Max pair; the +0x50 word is tested as ECppForm.
+- CP92 report: `archive/reports/probes/SilverPalace_UEnum_TArray_FName_Int64_Recon_CP92_20261224_095534_38797_7499e2348852436e95c9fa4697972fcf138a741b.txt`; bytes `11925`; SHA-256 `3f90daa236d71ccb33c291a6c5ed1af2153d44214fd205d0e119f0d5beaf117b`; Git blob `7499e2348852436e95c9fa4697972fcf138a741b`.
+- CP92 JSONL export: `archive/data/SilverPalace_UEnum_TArray_FName_Int64_CP92_20261224_095534_38797.jsonl_1a3c79bbfc2738107dc1f4f7ff04489e3b83509c.gz`; bytes `454544`; SHA-256 `5c0251d4f821cd9772cdabd6e35e4feedbd8096a2def2c3e4734b4fe1fd1fd04`; Git blob `1a3c79bbfc2738107dc1f4f7ff04489e3b83509c`.
+- Numeric values remain raw int64 observations until pair-name validity, cardinality, and numeric plausibility are checked; no SDK member names or UObject allocation extent are promoted by execution status alone.
+- No core, Registry, SQLite, live process, or IDA data is written or modified.
