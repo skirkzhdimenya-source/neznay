@@ -475,6 +475,7 @@ def export_registry(
                 fail("Core Reader address space disappeared during export")
             lines.extend([
                 f"CORE_BYTES={core.file_size}",
+                f"CORE_MTIME_NS={core.initial_stat.st_mtime_ns if core.initial_stat else 0}",
                 f"MAIN_EXECUTABLE_UUID={image['uuid']}",
                 f"MAIN_EXECUTABLE_SLIDE=0x{image['slide']:X}",
                 "BINARY_IDENTITY_STATUS=PASS",
@@ -760,14 +761,15 @@ def self_test() -> None:
         fail("SELF_TEST_JSON_SERIALIZATION_FAILED")
     with tempfile.TemporaryDirectory() as temporary:
         path = Path(temporary) / "registry.jsonl.gz"
-        with gzip.GzipFile(
-            filename="",
-            fileobj=path.open("wb"),
-            mode="wb",
-            compresslevel=GZIP_LEVEL,
-            mtime=0,
-        ) as compressed:
-            compressed.write(encoded.encode("utf-8"))
+        with path.open("wb") as raw_file:
+            with gzip.GzipFile(
+                filename="",
+                fileobj=raw_file,
+                mode="wb",
+                compresslevel=GZIP_LEVEL,
+                mtime=0,
+            ) as compressed:
+                compressed.write(encoded.encode("utf-8"))
         count, status_counts, error_rows = verify_jsonl_gzip(path, 1)
         if count != 1 or status_counts["NULL_ITEM"] != 1 or error_rows != 0:
             fail("SELF_TEST_GZIP_JSONL_READBACK_FAILED")
