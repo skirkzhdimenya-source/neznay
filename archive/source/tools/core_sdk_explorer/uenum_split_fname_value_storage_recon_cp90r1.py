@@ -231,6 +231,7 @@ def run_self_test():
         "ptr_b_raw": 0x2000,
         "count": 2,
         "aux_raw": 0xA5A5,
+        "record_bytes": 24,
     }, "SELF_TEST_LAYOUT_A_FAILED")
 
     struct.pack_into("<QQII", sample, 0x20, 0x3000, 0x4000, 2, 0x55AA)
