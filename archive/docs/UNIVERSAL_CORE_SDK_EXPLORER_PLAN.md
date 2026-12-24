@@ -4,7 +4,7 @@
 - **Дата фиксации:** 2026-12-24
 - **Репозиторий:** skirkzhdimenya-source/neznay
 - **Основная ветка:** main
-- **Статус:** U0 завершён; U1 выполняется — универсальный Core Reader добавлен, ожидается регрессия на core .31 и .41
+- **Статус:** U0 завершён; U1 выполняется — универсальный Core Reader добавлен. Первый прогон прошёл self-test, выявил несовпадение optional all-image-info note на старом core; обработка исправлена, регрессия .31/.41 ожидается.
 - **Главный принцип:** один универсальный движок для всех сборок Silver Palace; различия сборок описываются профилями и, только при доказанной необходимости, небольшими адаптерами.
 
 ---
@@ -384,7 +384,7 @@
 | Этап | Результат | Статус на дату фиксации |
 |---|---|---|
 | U0 | Инвентаризация и архитектурный контракт | Завершён; [результаты U0](UNIVERSAL_CORE_SDK_EXPLORER_U0_INVENTORY.md) |
-| U1 | Универсальный Core Reader | В работе: [core_reader.py](../source/tools/core_sdk_explorer/core_reader.py) создан; регрессионный прогон .31/.41 ожидается |
+| U1 | Универсальный Core Reader | В работе: [core_reader.py](../source/tools/core_sdk_explorer/core_reader.py); optional all-image-info note больше не должен обрывать разбор core; требуется повторный прогон .31/.41 |
 | U2 | Build Detector / Profile Manager | Не начат |
 | U3 | UObject/FName Scanner | Не начат |
 | U4 | Universal UObject Registry Exporter | Не начат |
