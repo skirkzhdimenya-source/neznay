@@ -98,7 +98,7 @@ def decode_pair_array(raw, count, resolver):
         and all(
             isinstance(item["name"], str)
             and bool(item["name"])
-            and all(ch.isprintable() or ch in "\\t\\r\\n" for ch in item["name"])
+            and all(ch.isprintable() or ch in "\t\r\n" for ch in item["name"])
             for item in entries
         )
     )
@@ -127,7 +127,7 @@ def decode_cpp_form(value):
     return CPP_FORM_NAMES.get(value, "INVALID")
 
 def git_blob_bytes(raw):
-    return hashlib.sha1(f"blob {len(raw)}\\0".encode("ascii") + raw).hexdigest()
+    return hashlib.sha1(f"blob {len(raw)}\0".encode("ascii") + raw).hexdigest()
 
 def write_gzip_jsonl(path, records):
     with path.open("xb") as raw_file:
@@ -138,7 +138,7 @@ def write_gzip_jsonl(path, records):
                     ensure_ascii=False,
                     sort_keys=True,
                     separators=(",", ":"),
-                ).encode("utf-8") + b"\\n"
+                ).encode("utf-8") + b"\n"
                 compressed.write(line)
 
 def run_self_test():
@@ -514,8 +514,8 @@ def run():
     finally:
         os.close(fd)
 
-    report_text = "\\n".join(report) + "\\n"
-    with REPORT_PATH.open("x", encoding="utf-8", newline="\\n") as handle:
+    report_text = "\n".join(report) + "\\n"
+    with REPORT_PATH.open("x", encoding="utf-8", newline="\n") as handle:
         handle.write(report_text)
 
     print(report_text, end="")
@@ -551,8 +551,8 @@ def main():
             "REGISTRY_DATASET_MODIFIED=NO",
         ]
         if REPORT_DIR.is_dir() and not REPORT_PATH.exists():
-            REPORT_PATH.write_text("\\n".join(failure) + "\\n", encoding="utf-8")
-        print("\\n".join(failure), file=sys.stderr, flush=True)
+            REPORT_PATH.write_text("\n".join(failure) + "\\n", encoding="utf-8")
+        print("\n".join(failure), file=sys.stderr, flush=True)
         if REPORT_PATH.exists():
             print(f"CP92_REPORT_PATH={REPORT_PATH}", file=sys.stderr)
         raise SystemExit(1)
