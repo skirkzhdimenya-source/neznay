@@ -940,7 +940,90 @@ def collect_registry_reference_candidates(
     }
 
 
-def collect_super_struct_relationships(def object_stub(objects: dict[int, dict[str, Any]], address: int) -> dict[str, Any] | None:
+def collect_super_struct_relationships(
+    space: Any,
+    objects: dict[int, dict[str, Any]],
+    groups: dict[str, list[dict[str, Any]]],
+    raw_type_headers: dict[int, bytes],
+) -> tuple[dict[int, dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+    chains: dict[int, dict[str, Any]] = {}
+    relations: list[dict[str, Any]] = []
+    status_counts: collections.Counter[str] = collections.Counter()
+    max_depth = 256
+
+    for category in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION"):
+        for node in groups[category]:
+            raw = raw_type_headers.get(node["va"])
+            if raw is None or len(raw) < 0x48:
+                chains[node["va"]] = {"addresses": [], "status": "TYPE_HEADER_UNAVAILABLE"}
+                status_counts["TYPE_HEADER_UNAVAILABLE"] += 1
+                continue
+            direct_super = struct.unpack_from("<Q", raw, 0x40)[0]
+            chain_addresses: list[int] = []
+            if direct_super == 0:
+                status = "NULL_ROOT"
+            elif direct_super not in objects:
+                status = "SUPER_NOT_IN_UOBJECT_REGISTRY"
+            else:
+                status = "DEPTH_LIMIT"
+                current = direct_super
+                visited = {node["va"]}
+                for _ in range(max_depth):
+                    if current in visited:
+                        status = "CYCLE"
+                        break
+                    parent_node = objects.get(current)
+                    if parent_node is None:
+                        status = "SUPER_NOT_IN_UOBJECT_REGISTRY"
+                        break
+                    visited.add(current)
+                    chain_addresses.append(current)
+                    parent_raw, parent_read = registry_exporter.read_exact(
+                        space, current + 0x40, 8
+                    )
+                    if parent_raw is None:
+                        status = "SUPER_READ_" + parent_read.status
+                        break
+                    next_super = struct.unpack("<Q", parent_raw)[0]
+                    if next_super == 0:
+                        status = "NULL_ROOT"
+                        break
+                    current = next_super
+
+            chains[node["va"]] = {
+                "direct_super": direct_super,
+                "addresses": chain_addresses,
+                "status": status,
+            }
+            status_counts[status] += 1
+            if direct_super:
+                parent = objects.get(direct_super)
+                relations.append({
+                    "record_type": "reflected_type_relation",
+                    "relation_kind": "SUPER_STRUCT",
+                    "source_type_ref": hexptr(node["va"]),
+                    "source_type_name": node["name"],
+                    "source_type_class": node["class_type"],
+                    "target_type_ref": hexptr(direct_super),
+                    "target_type_name": parent["name"] if parent else None,
+                    "target_type_class": parent["class_type"] if parent else None,
+                    "target_status": (
+                        "UOBJECT_REGISTRY_MATCH" if parent else scanner.classify(space, direct_super)
+                    ),
+                    "direct": True,
+                    "chain_status": status,
+                })
+
+    return chains, relations, {
+        "chain_status_counts": dict(status_counts),
+        "super_relation_rows": len(relations),
+        "max_chain_depth": max(
+            (len(value["addresses"]) for value in chains.values()), default=0
+        ),
+    }
+
+
+def object_stub(objects: dict[int, dict[str, Any]], address: int) -> dict[str, Any] | None:
     if not address:
         return None
     node = objects.get(address)
@@ -1554,7 +1637,6 @@ def self_test() -> None:
         "row_status": "OK",
         "catalog_record_index": 2,
     }
-    checked = validate_catalog_rows([manifest, type_row, field_row])
     manifest["record_counts"].update({
         "reflected_type_relation": 1,
         "reflected_field_relation": 1,
