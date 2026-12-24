@@ -47,6 +47,13 @@ RECEIPT="$R/SilverPalace_UEnum_Split_FName_Value_Recon_CP90R1_"$TAG"_finalizatio
 TRANSCRIPT="$W/transcript.txt"
 exec > >(tee "$TRANSCRIPT") 2>&1
 
+for artifact in "$REPORT" "$LOG" "$RECEIPT"; do
+    if [[ -e "$artifact" || -L "$artifact" ]]; then
+        echo "REFUSING_ARTIFACT_OVERWRITE=$artifact" >&2
+        exit 1
+    fi
+done
+
 blob() {
     local n
     n="$(wc -c < "$1" | tr -d '[:space:]')"
