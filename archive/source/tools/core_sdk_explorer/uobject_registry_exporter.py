@@ -598,6 +598,7 @@ def export_registry(
             dataset_sha256 = sha256_file(dataset_partial)
             compressed_bytes = dataset_partial.stat().st_size
             golden_sha256 = sha256_file(golden_dataset) if golden_dataset else None
+            core.verify_unchanged()
             if golden_dataset and dataset_sha256 == golden_sha256:
                 dataset_partial.unlink()
                 reused_golden = True
@@ -606,7 +607,6 @@ def export_registry(
             else:
                 os.replace(dataset_partial, dataset_path)
 
-            core.verify_unchanged()
             run_status = (
                 "COMPLETE" if error_rows == 0 and exception_rows == 0
                 else "COMPLETE_WITH_RECORDED_ERRORS"
