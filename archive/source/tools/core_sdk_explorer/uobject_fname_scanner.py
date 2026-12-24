@@ -960,7 +960,7 @@ def self_test() -> None:
         fail("SELF_TEST_FNAME_ZERO_LENGTH_REJECTED_FAILED")
     if decode_fname_entry_bytes(b"\xff\xff", 2)["status"] != "OUT_OF_BOUNDS":
         fail("SELF_TEST_FNAME_BOUNDS_REJECTION_FAILED")
-    if ((0x0005B152 >> 16), (0x0005B152 & 0xFFFF) * 2) != (5, 0x62A4):
+    if ((0x0005B152 >> 16), (0x0005B152 & 0xFFFF) * 2) != (5, 0x162A4):
         fail("SELF_TEST_FNAME_ID_SPLIT_FAILED")
     best = {"stride": 24, "pointer_offset": 0, "attempted": 89, "full_valid": 89, "index_matches": 89, "class_headers_valid": 89, "fname_decoded": 89, "validated_chunks": 6}
     second = {"stride": 48, "pointer_offset": 0, "attempted": 89, "full_valid": 6, "index_matches": 6, "class_headers_valid": 69, "fname_decoded": 69, "validated_chunks": 6}
