@@ -4,7 +4,7 @@
 - **Дата фиксации:** 2026-12-24
 - **Репозиторий:** skirkzhdimenya-source/neznay
 - **Основная ветка:** main
-- **Статус:** U0–U6 завершены и приняты в пределах dual-build проверки универсального exporter на эталонных core 1.0.0.31 и 1.0.0.41. Реализация U7 CLI опубликована; runtime dual-core pipeline и финальная приёмка ещё не выполнены. `STAGE5_SDK_EXPORT_AUTHORIZED=NO`.
+- **Статус:** U0–U6 завершены и приняты в пределах dual-build проверки универсального exporter на эталонных core 1.0.0.31 и 1.0.0.41. U7 CLI опубликован; первый runtime dual-core regression дошёл до U6 SDK, но выявил чрезмерно строгую привязку fixture к gzip bytes для run-scoped Catalog и отдельный дефект копирования Artifact Manifest. Исправления опубликованы; повторная runtime-проверка и финальная приёмка U7 ожидаются. `STAGE5_SDK_EXPORT_AUTHORIZED=NO`.
 - **Главный принцип:** один универсальный движок для всех сборок Silver Palace; различия сборок описываются профилями и, только при доказанной необходимости, небольшими адаптерами.
 
 ---
@@ -440,7 +440,7 @@ Universal SDK Preview/Full:
 
 U6 принят как универсальный dual-build exporter/reconstruction stage. Это **не** разрешение финального Stage 5 SDK Export: `STAGE5_SDK_EXPORT_AUTHORIZED=NO` сохраняется до завершения U7.
 
-### Реализация U7 опубликована — runtime ещё не запускался
+### Реализация U7 опубликована — первый runtime regression диагностирован
 
 Единый CLI entrypoint: `archive/source/tools/core_sdk_explorer/universal_core_sdk_explorer.py`; пользовательская документация: `archive/source/tools/core_sdk_explorer/README.md`.
 
@@ -459,11 +459,11 @@ CLI последовательно вызывает U1 Core Reader, U2 Build Det
 
 Ограничения безопасности: existing core только read-only; нет нового capture, process attach/live-memory read, game writes, IDA changes или SQLite. `ACTIVE_PROFILE` не переключается. U7 вызывает только U6 reconstruction Preview; Full/Preview U6 результаты не становятся compiler-ready SDK. Namespace/suffix collision policy не реализована, `GENERATED_HEADER_COMPILER_VALIDATION=NOT_RUN`, unknown/candidate semantics не повышаются. `STAGE5_SDK_EXPORT_AUTHORIZED=NO`.
 
-**Текущий статус:** исходник и документация опубликованы на `main`, но ни self-test suite U7 на Mac, ни runtime regression `.31`/`.41`, ни архивирование фактических U7 outputs ещё не подтверждены. Не считать U7 PASS.
+**Текущий статус:** 24.12.2026 выполнен первый полный runtime regression `20261224_214745_82527`. В обеих сборках U1, U2, U3, U4, U5 и U6_ENUM завершились PASS; U7 self-test suite также PASS. U6 SDK остановился на `U5_CATALOG_FIXTURE_SIZE_MISMATCH`: run-scoped Catalog имеет иной сжатый размер, чем исторический canonical golden input (`.31`: 36 753 873 vs 36 753 885 bytes; `.41`: 36 352 915 vs 36 352 898 bytes). Это не доказывает различие decompressed payload; U6 ранее содержал глубокую проверку схемы/строк/связей и same-core identity, но ошибочно применял exact gzip pin ко всем путям этой build version. Исправление ограничивает exact byte/SHA pin только canonical golden path и сохраняет все semantic/provenance checks для regenerated Catalog. Отдельно исправлено копирование U7 Artifact Manifest в local mirror перед readback. Первый запуск не считается PASS; исправления ещё не прошли пользовательский self-test/runtime test.
 
 ### Следующий разрешённый шаг
 
-Запустить стандартный self-test suite и один полный `--regression` для `.31` и `.41`; изучить оба набора stage reports и aggregate, проверить неизменность core и local mirror, сохранить terminal log/finalization receipt, выполнить GitHub push и blob/byte readback. Исправлять только конкретные проваленные gates. U7 принимать отдельно по фактическому выводу; только после этой приёмки можно обсуждать разрешение Stage 5 SDK Export.
+Сначала выполнить диагностический `--only-stage U6_SDK` отдельно для `.31` и `.41`, используя уже созданные в run `20261224_214745_82527` U5 Catalog и U6 UEnum Inventory; это проверит исправленную fixture policy и U7 архивирование без повторного чтения core через U1–U5. Затем проверить self-test/runtime результаты и при необходимости выполнить полный dual-core `--regression` для финальной U7 acceptance. Сохранить terminal logs, receipts, local mirror, GitHub push и blob/byte readback. Не принимать U7 до PASS обеих сборок и всех архивных/core immutability gates. Без отдельного решения пользователя Stage 5 SDK Export не запускать.
 ---
 
 ## 8. Критерий окончания всего плана
