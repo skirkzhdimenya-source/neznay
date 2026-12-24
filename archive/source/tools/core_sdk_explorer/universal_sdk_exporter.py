@@ -1470,6 +1470,7 @@ def export_sdk(
         f"// Profile: {profile.get('profile_id')}",
         f"// Mode: {mode}; output is a reconstruction artifact, not a compiler-validated Unreal SDK.",
         "// Unknown member semantics, offsets, UFunction ABI and enum underlying types remain candidates or unknown.",
+        "// UEnum declarations below are comment-only candidates; no underlying type is established.",
         "#pragma once",
     ]
     type_records = []
@@ -1584,6 +1585,7 @@ def export_sdk(
             "enum_numeric_values": "RAW_SIGNED_INT64_OBSERVATIONS_ONLY",
             "enum_underlying_type": "UNKNOWN",
             "enum_cpp_form": "CANDIDATE",
+            "uenum_header_declarations": "COMMENTED_CANDIDATES_ONLY_NOT_ACTIVE",
             "enum_flags_plus_0x54": "UNKNOWN_CANDIDATE",
             "enum_display_name_function_plus_0x58": "UNKNOWN_CANDIDATE",
             "ufunction_flags": UNKNOWN_FUNCTION_STATUS,
@@ -1599,6 +1601,7 @@ def export_sdk(
             "PropertiesSize +0x58 and Offset_Internal +0x44 remain candidates, not confirmed allocation/member layout.",
             "ArrayDim +0x2C is not exported by the U5 Catalog.",
             "UEnum values are raw signed int64 observations; C++ underlying type and enum flag semantics remain unknown.",
+            "UEnum C++ forms are emitted as comment-only candidates in HPP; active enum declarations are withheld until underlying types are proven.",
             "The generated header is not compiler-validated against Unreal headers or the target SDK.",
             "STAGE5_SDK_EXPORT_AUTHORIZED remains NO; this is a U6 reconstruction/validation artifact.",
         ],
@@ -1704,6 +1707,7 @@ def export_sdk(
         f"UFUNCTION_ABI=NOT_RECONSTRUCTED",
         f"REQUIRED_ENUM_NAMES={len(required_enum_names)}",
         f"RENDERED_ENUMS={len(rendered_enum_records)}",
+        "UENUM_HEADER_DECLARATIONS=COMMENTED_CANDIDATES_ONLY_NOT_ACTIVE",
         f"MISSING_ENUM_NAMES={missing_enum_names}",
         f"AMBIGUOUS_ENUM_NAMES={ambiguous_enum_names}",
         f"RETAINED_TYPE_RELATION_ROWS={len(type_relations_for_export)}",
