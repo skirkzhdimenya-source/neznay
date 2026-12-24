@@ -465,12 +465,20 @@ def verify_inventory(path: Path, expected_count: int, build_version: str) -> dic
             class_va = int(row.get("class_va", "0"), 16)
             if struct.unpack_from("<i", header_raw, 0x0C)[0] != registry_index:
                 fail(f"UENUM_INVENTORY_REGISTRY_HEADER_INDEX_MISMATCH={name!r}")
+            if struct.unpack_from("<I", header_raw, 0x08)[0] != row.get("object_flags"):
+                fail(f"UENUM_INVENTORY_REGISTRY_HEADER_FLAGS_MISMATCH={name!r}")
             if struct.unpack_from("<Q", header_raw, 0x10)[0] != class_va:
                 fail(f"UENUM_INVENTORY_REGISTRY_HEADER_CLASS_MISMATCH={name!r}")
             if struct.unpack_from("<I", header_raw, 0x18)[0] != row.get("fname_entry_id"):
                 fail(f"UENUM_INVENTORY_REGISTRY_HEADER_FNAME_ID_MISMATCH={name!r}")
             if struct.unpack_from("<I", header_raw, 0x1C)[0] != row.get("fname_number_raw"):
                 fail(f"UENUM_INVENTORY_REGISTRY_HEADER_FNAME_NUMBER_MISMATCH={name!r}")
+            try:
+                outer_va = int(str(row.get("outer_va") or "0"), 16)
+            except ValueError:
+                fail(f"UENUM_INVENTORY_OUTER_POINTER_INVALID={name!r}")
+            if struct.unpack_from("<Q", header_raw, 0x20)[0] != outer_va:
+                fail(f"UENUM_INVENTORY_REGISTRY_HEADER_OUTER_MISMATCH={name!r}")
             if struct.unpack_from("<Q", item_raw, item_pointer_offset)[0] != object_va:
                 fail(f"UENUM_INVENTORY_FUOBJECT_POINTER_MISMATCH={name!r}")
             if not isinstance(name, str) or not name:
