@@ -384,7 +384,7 @@
 | Этап | Результат | Статус на дату фиксации |
 |---|---|---|
 | U0 | Инвентаризация и архитектурный контракт | Завершён; [результаты U0](UNIVERSAL_CORE_SDK_EXPLORER_U0_INVENTORY.md) |
-| U1 | Универсальный Core Reader | В работе: [core_reader.py](../source/tools/core_sdk_explorer/core_reader.py); парсер `all image infos` проверяет абсолютные file offsets по границам всего core; внешний-offset self-test добавлен; реальный прогон .31/.41 ожидается |
+| U1 | Универсальный Core Reader | В работе: обе all-image-info notes успешно разобраны на .31/.41; .41 дала 18 executing images и 36/36 успешных чтений. На .31 флаг currently_executing=0 для всех 1164 записей, поэтому Reader дополнен проверкой file-backed image headers независимо от этого флага; финальная регрессия ожидается. |
 | U2 | Build Detector / Profile Manager | Не начат |
 | U3 | UObject/FName Scanner | Не начат |
 | U4 | Universal UObject Registry Exporter | Не начат |
