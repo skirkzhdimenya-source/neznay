@@ -27,5 +27,20 @@
   "limitations": [
     "The embedded executable identity is shared with the 1.0.0.31 reference core.",
     "The content build version cannot be inferred from this Mach-O core identity alone; an external build-version marker is mandatory."
-  ]
+  ],
+  "scanner_hints": {
+    "uobject_array": {
+      "runtime_va": 4526251704,
+      "chunk_size": 65536,
+      "item_stride": 24,
+      "pointer_offset": 0,
+      "control_anchors": []
+    },
+    "fname_pool": {
+      "registry_runtime_va": 4522810880,
+      "allocator_offset": 192,
+      "blocks_offset": 208,
+      "block_size": 131072
+    }
+  }
 }
