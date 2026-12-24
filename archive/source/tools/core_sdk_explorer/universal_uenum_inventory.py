@@ -329,9 +329,19 @@ def read_enum_record(
     registry_row = node["row"]
     object_value = registry_row["object"]
     fname_number_raw = int(object_value.get("fname_word1_raw", 0))
+    enum_fname = registry_exporter.resolve_name(
+        space, fname, int(object_value.get("fname_entry_id", -1)), name_cache
+    )
+    if enum_fname.get("decode_status") != "OK" or enum_fname.get("base_name") != node["name"]:
+        fail(f"UENUM_OBJECT_FNAME_CORE_MISMATCH index={node['index']}")
     return {
         "record_type": "uenum",
         "enum": node["name"],
+        "enum_display_name_candidate": render_fname_display_name_candidate(node["name"], fname_number_raw),
+        "enum_fname_decode_status": enum_fname.get("decode_status"),
+        "enum_fname_raw_entry_hex": enum_fname.get("raw_entry_hex"),
+        "enum_fname_block_index": enum_fname.get("block_index"),
+        "enum_fname_offset_bytes": enum_fname.get("offset_bytes"),
         "class": node["class_type"],
         "registry_index": node["index"],
         "object_va": f"0x{node['va']:X}",
@@ -434,6 +444,15 @@ def verify_inventory(path: Path, expected_count: int, build_version: str) -> dic
             name = row.get("enum")
             registry_index = row.get("registry_index")
             object_address = row.get("object_va")
+            enum_fname_hex = row.get("enum_fname_raw_entry_hex")
+            if row.get("enum_fname_decode_status") != "OK" or not isinstance(enum_fname_hex, str):
+                fail(f"UENUM_INVENTORY_OBJECT_FNAME_EVIDENCE_MISSING={name!r}")
+            enum_fname = decode_raw_fname_entry(enum_fname_hex)
+            if enum_fname.get("status") != "OK" or enum_fname.get("value") != name:
+                fail(f"UENUM_INVENTORY_OBJECT_FNAME_RAW_MISMATCH={name!r}")
+            expected_enum_display = render_fname_display_name_candidate(name, row.get("fname_number_raw", -1))
+            if row.get("enum_display_name_candidate") != expected_enum_display:
+                fail(f"UENUM_INVENTORY_OBJECT_FNAME_DISPLAY_CANDIDATE_MISMATCH={name!r}")
             enum_class = row.get("class")
             cpp_type_status = row.get("cpp_type_status")
             pair_status = row.get("pair_array_status")
