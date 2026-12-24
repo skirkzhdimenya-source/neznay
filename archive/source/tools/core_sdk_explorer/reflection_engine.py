@@ -1232,6 +1232,23 @@ def serialize_field(
     owner = field["owner_pointer"]
     owner_node = objects.get(owner)
     owner_path = object_path(owner_node, objects, path_cache)[0] if owner_node else None
+    discovery_kind = record.get("discovery_kind", "PRIMARY_CHILDPROPERTIES")
+    source_references = []
+    for source_address in record.get("source_refs", ()):
+        if discovery_kind == "NESTED_REFERENCE":
+            source_references.append({
+                "kind": "PARENT_FFIELD",
+                "address": hexptr(source_address),
+            })
+        else:
+            source_node = objects.get(source_address)
+            source_references.append({
+                "kind": "UOBJECT_CHILDPROPERTIES_SOURCE",
+                "address": hexptr(source_address),
+                "registry_index": source_node["index"] if source_node else None,
+                "name": source_node["name"] if source_node else None,
+                "object_class": source_node["class_type"] if source_node else None,
+            })
     extension = record["ext"]
     scalar_map = {
         "value_30": "+0x30_i32",
@@ -1262,6 +1279,7 @@ def serialize_field(
         "address": hexptr(address),
         "discovery_kind": record.get("discovery_kind", "PRIMARY_CHILDPROPERTIES"),
         "source_category": record.get("category"),
+        "source_references": source_references,
         "parent_field_ref": hexptr(record.get("nested_parent")),
         "nested_slot_offset": (
             f"+0x{record['nested_slot_offset']:X}"
@@ -1375,6 +1393,9 @@ def validate_catalog_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
         source = row.get("source_field_ref")
         if source not in fields:
             fail(f"Pointer candidate source is not exported: {source!r}")
+        target = row.get("target_address")
+        if row.get("target_in_exported_field_set") and target not in fields:
+            fail(f"Pointer candidate target is not exported: {target!r}")
 
     manifest_counts = rows[0].get("record_counts", {})
     expected_counts = {
@@ -1408,6 +1429,7 @@ def verify_catalog_gzip(path: Path, expected_records: int) -> dict[str, Any]:
     field_relation_sources: list[str] = []
     materialized_nested_targets: list[str] = []
     pointer_candidate_sources: list[str] = []
+    pointer_candidate_targets: list[str] = []
     relation_counts: collections.Counter[str] = collections.Counter()
     partial_rows = 0
     record_count = 0
@@ -1473,6 +1495,11 @@ def verify_catalog_gzip(path: Path, expected_records: int) -> dict[str, Any]:
                 if not isinstance(source, str):
                     fail("Pointer candidate has no source address")
                 pointer_candidate_sources.append(source)
+                target = row.get("target_address")
+                if row.get("target_in_exported_field_set"):
+                    if not isinstance(target, str):
+                        fail("Exported-field pointer candidate has no target address")
+                    pointer_candidate_targets.append(target)
                 relation_counts["reflected_pointer_candidate"] += 1
             else:
                 fail(f"Unexpected catalog record type: {record_type!r}")
@@ -1493,6 +1520,8 @@ def verify_catalog_gzip(path: Path, expected_records: int) -> dict[str, Any]:
         fail("Materialized nested relationship points outside the field catalog")
     if any(source not in field_addresses for source in pointer_candidate_sources):
         fail("Pointer candidate source is outside the field catalog")
+    if any(target not in field_addresses for target in pointer_candidate_targets):
+        fail("Pointer candidate claims an exported-field target outside the catalog")
 
     counts = manifest.get("record_counts", {})
     observed_counts = {
@@ -1680,6 +1709,8 @@ def self_test() -> None:
         "record_type": "reflected_pointer_candidate",
         "candidate_role": "FPROPERTY_LINK_CANDIDATE",
         "source_field_ref": "0x200",
+        "target_address": "0x200",
+        "target_in_exported_field_set": True,
         "catalog_record_index": 5,
     }
     checked = validate_catalog_rows([
