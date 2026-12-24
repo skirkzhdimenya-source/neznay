@@ -2101,7 +2101,17 @@ def self_test() -> None:
         fail("SELF_TEST_FUNCTION_ALIAS_EVIDENCE_FAILED")
     parameter_source = {
         "address": "0x500",
-        "u5_source_evidence": {"source_references": [{"kind": "PARENT_FFIELD", "address": "0x400"}]},
+        "discovery_kind": "PRIMARY_CHILDPROPERTIES",
+        "source_category": "UFUNCTION",
+        "source_references": [{
+            "kind": "UOBJECT_CHILDPROPERTIES_SOURCE",
+            "address": "0x400",
+            "registry_index": 1,
+            "name": "DoThing",
+            "object_class": "Function",
+        }],
+        "parent_field_ref": None,
+        "owner": {"address": "0x400", "tag": 1},
     }
     parameter_record = {"parameters": [{"name": "Value"}]}
     attach_function_record_evidence(
@@ -2111,9 +2121,22 @@ def self_test() -> None:
     )
     if (
         parameter_record["parameters"][0].get("field_address") != "0x500"
-        or not parameter_record["parameters"][0].get("u5_source_evidence")
+        or parameter_record["parameters"][0].get("u5_source_evidence", {}).get("source_references", [{}])[0].get("address") != "0x400"
     ):
         fail("SELF_TEST_DETACHED_PARAMETER_SOURCE_EVIDENCE_FAILED")
+    nested_source_evidence = make_u5_field_evidence({
+        "address": "0x300",
+        "discovery_kind": "NESTED_REFERENCE",
+        "source_references": [{"kind": "PARENT_FFIELD", "address": "0x200"}],
+        "parent_field_ref": "0x200",
+        "nested_slot_offset": "+0x78",
+        "owner": {"address": "0x200", "tag": 0},
+    })
+    if (
+        nested_source_evidence.get("parent_field_ref") != "0x200"
+        or nested_source_evidence.get("source_references", [{}])[0].get("address") != "0x200"
+    ):
+        fail("SELF_TEST_NESTED_FIELD_SOURCE_EVIDENCE_FAILED")
     print("U6_SELF_TEST_ADDRESS_NORMALIZATION=PASS")
     print("U6_SELF_TEST_FNAME_DISPLAY_CANDIDATE=PASS")
     print("U6_SELF_TEST_REFERENCE_KIND_GATES=PASS")
@@ -2123,6 +2146,7 @@ def self_test() -> None:
     print("U6_SELF_TEST_UNKNOWN_LAYOUT_STATUS=PASS")
     print("U6_SELF_TEST_FUNCTION_ALIAS_EVIDENCE=PASS")
     print("U6_SELF_TEST_DETACHED_PARAMETER_SOURCE_EVIDENCE=PASS")
+    print("U6_SELF_TEST_NESTED_FIELD_SOURCE_EVIDENCE=PASS")
     print("U6_SELF_TEST=PASS")
 
 
