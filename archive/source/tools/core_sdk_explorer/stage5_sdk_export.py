@@ -957,6 +957,16 @@ def choose_types(types: dict[str, dict[str, Any]], fields_by_owner: dict[str, li
     return [item[2] for item in candidates[:limit]]
 
 
+def choose_all_types(types: dict[str, dict[str, Any]], category: str) -> list[dict[str, Any]]:
+    selected = [
+        row for row in types.values()
+        if row.get("source_category") == category
+        and (category != "UCLASS" or row.get("object_class") == "Class")
+    ]
+    selected.sort(key=lambda row: (str(row.get("name") or "").casefold(), str(row.get("address") or "")))
+    return selected
+
+
 def add_parent_chain(selected: list[dict[str, Any]], types: dict[str, dict[str, Any]]) -> tuple[list[dict[str, Any]], set[str]]:
     ordered: list[dict[str, Any]] = []
     included: set[str] = set()
@@ -987,7 +997,7 @@ def add_parent_chain(selected: list[dict[str, Any]], types: dict[str, dict[str, 
 
 def build_enum_rows(
     path: Path,
-    limit: int,
+    limit: int | None,
     required_names: list[str] | None = None,
 ) -> tuple[list[dict[str, Any]], list[str], list[str]]:
     rows = read_jsonl_gzip(path, "CP96")
@@ -997,23 +1007,22 @@ def build_enum_rows(
     ]
     enums.sort(key=lambda row: row["enum"].casefold())
     if required_names is None:
-        return enums[:limit], [], []
+        return (enums if limit is None else enums[:limit]), [], []
 
     by_name: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
     for row in enums:
         by_name[str(row["enum"]).casefold()].append(row)
 
-    selected = []
     missing = []
     ambiguous = []
     for name in sorted(set(required_names), key=str.casefold):
         matches = by_name.get(name.casefold(), [])
-        if len(matches) == 1:
-            selected.append(matches[0])
-        elif not matches:
+        if not matches:
             missing.append(name)
-        else:
+        elif len(matches) > 1:
             ambiguous.append(name)
+    required_folded = {name.casefold() for name in required_names}
+    selected = enums if limit is None else [row for row in enums if row["enum"].casefold() in required_folded]
     return selected, missing, ambiguous
 
 
@@ -1271,7 +1280,12 @@ def render_function(function: dict[str, Any], parameter_fields: list[dict[str, A
     return declaration, record
 
 
-def render_type(type_row: dict[str, Any], fields: list[dict[str, Any]], functions: list[dict[str, Any]], fields_by_owner: dict[str, list[dict[str, Any]]], types: dict[str, dict[str, Any]], profile: dict[str, Any], root: bool) -> tuple[list[str], dict[str, Any]]:
+def render_type(
+    type_row: dict[str, Any], fields: list[dict[str, Any]], functions: list[dict[str, Any]],
+    fields_by_owner: dict[str, list[dict[str, Any]]], types: dict[str, dict[str, Any]],
+    profile: dict[str, Any], root: bool, full_export: bool = False,
+    excluded_member_note: str | None = None, excluded_field_count: int = 0,
+) -> tuple[list[str], dict[str, Any]]:
     category = type_row.get("source_category")
     is_struct = category == "USCRIPTSTRUCT"
     keyword = "struct" if is_struct else "class"
@@ -1281,7 +1295,8 @@ def render_type(type_row: dict[str, Any], fields: list[dict[str, Any]], function
     size = parse_int_candidate(type_row.get("properties_size_candidate"))
     lines = []
     if root:
-        lines.append(f"// PREVIEW ROOT: {type_row.get('name')} ({type_row.get('address')})")
+        root_label = "FULL EXPORT TYPE" if full_export else "PREVIEW ROOT"
+        lines.append(f"// {root_label}: {type_row.get('name')} ({type_row.get('address')})")
     else:
         lines.append(f"// INHERITANCE DEPENDENCY: {type_row.get('name')} ({type_row.get('address')})")
     head = f"{keyword} {name}"
@@ -1296,7 +1311,9 @@ def render_type(type_row: dict[str, Any], fields: list[dict[str, Any]], function
     lines.append(f"    // Type address = {type_row.get('address')}; source category = {category}; object class = {type_row.get('object_class')}.")
     if type_row.get("super_struct_ref") and parent is None:
         lines.append(f"    // SUPER STRUCT UNRESOLVED: {type_row.get('super_struct_ref')}; base declaration intentionally omitted.")
-    if not fields:
+    if excluded_member_note:
+        lines.append(f"    // {comment_text(excluded_member_note)}")
+    elif not fields:
         lines.append("    // No local FField rows found for this owner in CP37.")
     field_records = []
     for row in fields:
@@ -1320,7 +1337,10 @@ def render_type(type_row: dict[str, Any], fields: list[dict[str, Any]], function
         "super_struct_name": parent.get("name") if parent else None,
         "properties_size_candidate": size,
         "properties_size_status": "CANDIDATE_NOT_PROMOTED",
-        "is_preview_root": root,
+        "is_export_root": root,
+        "is_preview_root": root and not full_export,
+        "member_render_status": "OMITTED_KNOWN_SYNTHETIC_EXCEPTION" if excluded_member_note else "RENDERED",
+        "excluded_field_count": excluded_field_count,
         "fields": field_records,
         "functions": function_records,
     }
@@ -1439,8 +1459,12 @@ def run_export(args: argparse.Namespace) -> None:
         model = load_model(databases)
         types = model["types"]
         fields_by_owner = model["fields_by_owner"]
-        class_roots = choose_types(types, fields_by_owner, "UCLASS", args.limit_classes, args.max_fields, args.profile, args.class_names)
-        struct_roots = choose_types(types, fields_by_owner, "USCRIPTSTRUCT", args.limit_structs, args.max_fields, args.profile, args.struct_names)
+        if args.full:
+            class_roots = choose_all_types(types, "UCLASS")
+            struct_roots = choose_all_types(types, "USCRIPTSTRUCT")
+        else:
+            class_roots = choose_types(types, fields_by_owner, "UCLASS", args.limit_classes, args.max_fields, args.profile, args.class_names)
+            struct_roots = choose_types(types, fields_by_owner, "USCRIPTSTRUCT", args.limit_structs, args.max_fields, args.profile, args.struct_names)
         class_types, class_root_refs = add_parent_chain(class_roots, types)
         struct_types, struct_root_refs = add_parent_chain(struct_roots, types)
         selected_type_rows = []
@@ -1465,7 +1489,7 @@ def run_export(args: argparse.Namespace) -> None:
         required_enum_names = collect_required_enum_names(selected_type_rows, fields_by_owner)
         enum_rows, missing_enum_names, ambiguous_enum_names = build_enum_rows(
             Path(required_paths["cp96_jsonl_gz"]).expanduser(),
-            args.limit_enums,
+            None if args.full else args.limit_enums,
             required_enum_names,
         )
 
@@ -1492,21 +1516,34 @@ def run_export(args: argparse.Namespace) -> None:
                     "reason": exception["reason"],
                 })
 
+        known_exceptions_by_address = {record["address"]: record for record in known_exception_records}
         generated = [
-            "// Silver Palace SDK preview",
+            "// Silver Palace SDK full export" if args.full else "// Silver Palace SDK preview",
             f"// Target build: {profile['build_version']}",
-            "// Generated from saved reflection metadata. This is a reviewable reconstruction, not a fully confirmed compiler header.",
-            "// UNKNOWN/CANDIDATE labels are intentional and must not be silently promoted.",
-            "// Known CP101 synthetic owner exceptions are not rendered as ordinary storage fields.",
+            "// Generated from saved reflection metadata; UNKNOWN/CANDIDATE labels are intentional.",
+            "// This header is a reconstruction artifact, not yet a compiler-validated SDK.",
+            "// Known CP101 synthetic owner exceptions are retained as types but omitted from storage members.",
             "#pragma once",
             "",
         ]
         type_records = []
         all_root_refs = class_root_refs | struct_root_refs
         for row in selected_type_rows:
-            fields = fields_by_owner.get(row["address"], [])
+            raw_fields = fields_by_owner.get(row["address"], [])
+            exception = known_exceptions_by_address.get(row["address"])
+            fields = [] if exception else raw_fields
+            excluded_note = (
+                f"CP101 known synthetic owner exception: {exception['field_count']} synthetic linked FFields omitted from ordinary storage members."
+                if exception else None
+            )
             funcs = functions_by_owner.get(row["address"], []) if row["source_category"] == "UCLASS" else []
-            lines, record = render_type(row, fields, funcs, fields_by_owner, types, profile, row["address"] in all_root_refs)
+            lines, record = render_type(
+                row, fields, funcs, fields_by_owner, types, profile,
+                row["address"] in all_root_refs,
+                full_export=args.full,
+                excluded_member_note=excluded_note,
+                excluded_field_count=len(raw_fields) if exception else 0,
+            )
             generated.extend(lines)
             generated.append("")
             type_records.append(record)
@@ -1514,11 +1551,12 @@ def run_export(args: argparse.Namespace) -> None:
         generated.extend(enum_lines)
 
         tag = dt.datetime.now().astimezone().strftime("%Y%m%d_%H%M%S")
-        out_base = f"SilverPalace_SDK_Preview_{profile['build_version']}_{tag}"
+        artifact_kind = "Full" if args.full else "Preview"
+        out_base = f"SilverPalace_SDK_{artifact_kind}_{profile['build_version']}_{tag}"
         output_dir = Path(args.output_dir).expanduser() if args.output_dir else Path(config.REPORT_DIR)
         output_dir.mkdir(parents=True, exist_ok=True)
-        header_path = output_dir / f"{out_base}.hpp"
-        json_path = output_dir / f"{out_base}.json"
+        header_path = output_dir / (f"{out_base}.hpp.gz" if args.full else f"{out_base}.hpp")
+        json_path = output_dir / (f"{out_base}.json.gz" if args.full else f"{out_base}.json")
         report_path = output_dir / f"{out_base}.txt"
         for path in (header_path, json_path, report_path):
             if path.exists():
@@ -1533,9 +1571,19 @@ def run_export(args: argparse.Namespace) -> None:
             for function in type_record.get("functions", [])
         ]
         function_parameter_summary = summarize_function_parameters(rendered_functions)
+        known_follow_up_items = [
+            "Confirm PropertiesSize +0x58 before treating it as a definitive allocation extent.",
+            "Promote Offset_Internal +0x44 and ArrayDim +0x2C only after target-build semantic validation.",
+            "Confirm UEnum underlying integer types and review duplicate enumerator aliases.",
+            "Decode function parameter return/out/const roles and reconstruct callable signatures and ABI.",
+            "Complete FProperty physical-layout validation for compiler-accurate member layout.",
+            "Review recursively nested container-child descriptors and extension-read gaps.",
+            "Add compiler validation and any needed forward declarations for the generated header.",
+        ]
         data = {
             "target_build": profile["build_version"],
-            "preview": True,
+            "export_mode": "FULL_SDK" if args.full else "REVIEW_PREVIEW",
+            "preview": not args.full,
             "types": type_records,
             "enums": enum_records,
             "required_enum_names": required_enum_names,
@@ -1547,6 +1595,7 @@ def run_export(args: argparse.Namespace) -> None:
             "bool_property_summary": bool_property_summary,
             "function_exec_target_summary": function_exec_target_summary,
             "function_parameter_summary": function_parameter_summary,
+            "known_follow_up_items": known_follow_up_items,
             "notes": [
                 "PropertiesSize +0x58 is a candidate, not confirmed allocation extent.",
                 "Offset_Internal +0x44 is supported but not promoted to confirmed target-build member identity.",
@@ -1554,7 +1603,7 @@ def run_export(args: argparse.Namespace) -> None:
                 "FProperty physical layout is not claimed as fully validated.",
                 "BoolProperty +0x70 descriptors are decoded by the CP65 full-population rule; Offset_Internal remains a candidate.",
                 "Nested BoolProperty descriptors are decoded from CP38 extension bytes when the extension read succeeds; nested child offsets are not promoted to class storage offsets.",
-                "Function exec-target pointer group sizes are measured across the full CP37 UFUNCTION population; summary member counts are limited to the selected preview functions.",
+                "Function exec-target pointer group sizes are measured across the full CP37 UFUNCTION population; summary member counts are limited to this export's included owners.",
                 "ClassProperty MetaClass candidates use the validated CP37 registry reference at +0x78 when unique.",
                 "Enum underlying type remains unknown; signed int64 values are preserved verbatim.",
                 "Function +0xD8 values are executable targets supported by the CP39 sidecar; a shared non-native target is not an individual C++ function body.",
@@ -1566,11 +1615,19 @@ def run_export(args: argparse.Namespace) -> None:
                 "offsets": profile.get("offsets"),
             },
         }
-        header_path.write_text("\n".join(generated) + "\n", encoding="utf-8")
-        json_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if args.full:
+            with gzip.open(header_path, "wt", encoding="utf-8", compresslevel=6) as handle:
+                handle.write("\n".join(generated) + "\n")
+            with gzip.open(json_path, "wt", encoding="utf-8", compresslevel=6) as handle:
+                json.dump(data, handle, ensure_ascii=False, indent=2)
+                handle.write("\n")
+        else:
+            header_path.write_text("\n".join(generated) + "\n", encoding="utf-8")
+            json_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
         report_lines = [
-            "SILVER PALACE SDK STAGE 5 — FIRST PREVIEW",
+            "SILVER PALACE SDK STAGE 5 — FULL EXPORT" if args.full else "SILVER PALACE SDK STAGE 5 — FIRST PREVIEW",
+            f"EXPORT_MODE={'FULL_SDK' if args.full else 'REVIEW_PREVIEW'}",
             f"TARGET_BUILD={profile['build_version']}",
             "INPUTS_OPENED_READ_ONLY=YES",
             "INPUT_SQLITE_WRITES=0",
@@ -1578,17 +1635,17 @@ def run_export(args: argparse.Namespace) -> None:
             f"CP37_FIELDS={model['field_rows']}",
             f"CP38_NESTED_FIELDS={len(model['nested_by_address'])}",
             f"CP80_FIELD_LAYOUT_ROWS={len(model['layouts'])}",
-            f"PREVIEW_CLASS_ROOTS={len(class_roots)}",
-            f"PREVIEW_CLASS_NAMES={class_names}",
-            f"PREVIEW_STRUCT_ROOTS={len(struct_roots)}",
-            f"PREVIEW_STRUCT_NAMES={struct_names}",
-            f"TYPES_INCLUDING_PARENT_AND_REFERENCED_DEPENDENCIES={len(type_records)}",
+            f"EXPORTED_UCLASS_TYPES={len(class_roots)}",
+            f"EXPORTED_USCRIPTSTRUCT_TYPES={len(struct_roots)}",
+            f"EXPORTED_TYPES_TOTAL={len(type_records)}",
+            f"EXPORTED_FIELDS={sum(len(record['fields']) for record in type_records)}",
+            f"EXCLUDED_KNOWN_SYNTHETIC_FIELDS={sum(record.get('excluded_field_count', 0) for record in type_records)}",
             f"FUNCTIONS_FOR_INCLUDED_TYPES={len(selected_functions)}",
             f"FUNCTION_PARAMETER_SUMMARY={function_parameter_summary}",
             f"FUNCTION_EXEC_TARGET_SUMMARY={function_exec_target_summary}",
             f"BOOL_PROPERTY_SUMMARY={bool_property_summary}",
-            f"ENUMS_PREVIEWED={len(enum_records)}",
-            f"ENUM_ENTRIES_PREVIEWED={sum(len(x['entries']) for x in enum_records)}",
+            f"ENUMS_EXPORTED={len(enum_records)}",
+            f"ENUM_ENTRIES_EXPORTED={sum(len(x['entries']) for x in enum_records)}",
             f"ENUMS_REQUIRED_BY_REFERENCES={required_enum_names}",
             f"ENUMS_MISSING_FROM_CP96={missing_enum_names}",
             f"ENUMS_AMBIGUOUS_IN_CP96={ambiguous_enum_names}",
@@ -1612,7 +1669,8 @@ def run_export(args: argparse.Namespace) -> None:
             "Function +0xD8 executable targets are emitted only when the CP39 sidecar agrees; shared non-native pointers are explicitly grouped.",
             "Function parameters contain type candidates and raw +0x38 property flags; return/out/const roles remain unconfirmed.",
             "BoolProperty descriptors are decoded under the CP65 rule; physical offsets remain candidates.",
-            "This run is intentionally limited to a small review sample; it is not the full SDK export.",
+            "", "KNOWN_FOLLOW_UP_ITEMS",
+            *[f"{index + 1}. {item}" for index, item in enumerate(known_follow_up_items)],
         ]
         report_path.write_text("\n".join(report_lines) + "\n", encoding="utf-8")
         print("\n".join(report_lines))
@@ -1624,6 +1682,7 @@ def run_export(args: argparse.Namespace) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="First practical Silver Palace SDK exporter")
     parser.add_argument("--profile", default=config.ACTIVE_PROFILE)
+    parser.add_argument("--full", action="store_true", help="Export all UCLASS, USCRIPTSTRUCT, UFUNCTION and CP96 UENUM records.")
     parser.add_argument("--limit-classes", type=int, default=config.DEFAULT_LIMIT_CLASSES)
     parser.add_argument("--limit-structs", type=int, default=config.DEFAULT_LIMIT_STRUCTS)
     parser.add_argument("--class-names", nargs="+", default=None)
