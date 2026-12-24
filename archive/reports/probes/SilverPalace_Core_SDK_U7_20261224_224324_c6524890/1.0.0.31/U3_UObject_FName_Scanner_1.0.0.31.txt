@@ -1,0 +1,116 @@
+SILVER PALACE UNIVERSAL UObject/FName SCANNER — U3
+==================================================
+RUN_LOCAL_TIME=2026-12-24T22:43:24+01:00
+CORE_PATH=/Users/denisrazuvaev/sp.multikey.core
+CONTENT_BUILD_VERSION_INPUT=1.0.0.31
+CONTENT_BUILD_VERSION_SOURCE=CLI_SUPPLIED_NOT_READ_FROM_CORE
+CORE_BYTES=11733532672
+MAIN_EXECUTABLE_UUID=149022eb5fdb350f8818f8ab7ae9daa0
+MAIN_EXECUTABLE_SLIDE=0x4D0000
+BINARY_IDENTITY_STATUS=PASS
+PROFILE_STATUS=SELECTED_WITH_EXTERNAL_VERSION
+SELECTED_PROFILE_ID=silverpalace-content-1.0.0.31
+SELECTED_CONTENT_BUILD_VERSION=1.0.0.31
+UOBJECT_ARRAY_HINT_VA=4523581112
+FNAME_REGISTRY_HINT_VA=4520140288
+FNAME_CANDIDATE_SOURCE=CONFIRMED_FROM_HINT
+FNAME_REGISTRY_VA=0x10D6BDE00
+FNAME_ALLOCATOR_VA=0x10D6BDEC0
+FNAME_CURRENT_BLOCK=174
+FNAME_CURRENT_CURSOR=0x9348
+FNAME_INITIALIZED_BLOCKS=175
+FNAME_BLOCK_SIZE=0x20000
+FNAME_BLOCKS_FULL_RANGE_READABLE=175/175
+FNAME_UNIQUE_BLOCK_POINTERS=1
+FNAME_ID_ZERO='None'
+FNAME_BLOCK_ZERO_PREFIX_ENTRIES=24
+FNAME_ACTIVE_BLOCK_ENTRIES=660
+FNAME_ACTIVE_BLOCK_CURSOR_END=0x9348
+FNAME_ACTIVE_CURSOR_EXACT=1
+FNAME_LOOKAHEAD_NONNULL=0
+FNAME_STATUS=CONFIRMED
+FNAME_CANDIDATE_ATTEMPT=HINT:0x10D6BDE00
+FNAME_PREFIX_ENTRY index=0 offset=0x0 wide=0 value='None'
+FNAME_PREFIX_ENTRY index=1 offset=0x6 wide=0 value='ByteProperty'
+FNAME_PREFIX_ENTRY index=2 offset=0x14 wide=0 value='IntProperty'
+FNAME_PREFIX_ENTRY index=3 offset=0x22 wide=0 value='BoolProperty'
+FNAME_PREFIX_ENTRY index=4 offset=0x30 wide=0 value='FloatProperty'
+FNAME_PREFIX_ENTRY index=5 offset=0x40 wide=0 value='ObjectProperty'
+FNAME_PREFIX_ENTRY index=6 offset=0x50 wide=0 value='NameProperty'
+FNAME_PREFIX_ENTRY index=7 offset=0x5E wide=0 value='DelegateProperty'
+FNAME_PREFIX_ENTRY index=8 offset=0x70 wide=0 value='DoubleProperty'
+FNAME_PREFIX_ENTRY index=9 offset=0x80 wide=0 value='ArrayProperty'
+FNAME_PREFIX_ENTRY index=10 offset=0x90 wide=0 value='StructProperty'
+FNAME_PREFIX_ENTRY index=11 offset=0xA0 wide=0 value='VectorProperty'
+UOBJECT_ARRAY_CANDIDATE_SOURCE=CONFIRMED_FROM_HINT
+UOBJECT_ARRAY_HEADER_VA=0x10DA05EB8
+UOBJECT_CHUNK_TABLE_VA=0x78B3777B0
+UOBJECT_MAX_ELEMENTS=1048576
+UOBJECT_NUM_ELEMENTS=379591
+UOBJECT_MAX_CHUNKS=16
+UOBJECT_NUM_CHUNKS=6
+UOBJECT_CHUNK_SIZE=65536
+UOBJECT_ACTIVE_CHUNKS_FILE_BACKED=6/6
+UOBJECT_INACTIVE_CHUNKS_NULL=1
+UOBJECT_ITEM_STRIDE=0x18
+UOBJECT_ITEM_POINTER_OFFSET=0x0
+UOBJECT_SAMPLE_ATTEMPTS=108
+UOBJECT_SAMPLE_FULL_VALID=107
+UOBJECT_SAMPLE_INDEX_MATCHES=107
+UOBJECT_SAMPLE_FNAME_DECODES=107
+UOBJECT_SAMPLE_VALIDATED_CHUNKS=6/6
+UOBJECT_LAYOUT_RANKING_COUNT=26
+UOBJECT_ARRAY_STATUS=CONFIRMED
+UOBJECT_ARRAY_CANDIDATE_ATTEMPT=HINT:0x10DA05EB8
+CONTROL_ANCHORS_PRESENT=4
+CONTROL_ANCHORS_CONFIRMED=4
+CONTROL_ANCHORS_STATUS=CONFIRMED
+CONTROL_ANCHOR name=MapType1 object=0x7849BA590 expected_index=372937 observed_index=372937 status=CONFIRMED
+CONTROL_ANCHOR name=MapType2 object=0x786B23850 expected_index=290643 observed_index=290643 status=CONFIRMED
+CONTROL_ANCHOR name=MapType3 object=0x7692CD190 expected_index=291017 observed_index=291017 status=CONFIRMED
+CONTROL_ANCHOR name=UnconfiguredMapType0 object=0x788B10B50 expected_index=45911 observed_index=45911 status=CONFIRMED
+ITEM_LAYOUT_RANK rank=1 stride=0x18 pointer_offset=0x0 attempted=108 index_matches=107 full_valid=107 chunks=6
+ITEM_LAYOUT_RANK rank=2 stride=0x8 pointer_offset=0x0 attempted=108 index_matches=6 full_valid=6 chunks=6
+ITEM_LAYOUT_RANK rank=3 stride=0x10 pointer_offset=0x0 attempted=108 index_matches=6 full_valid=6 chunks=6
+ITEM_LAYOUT_RANK rank=4 stride=0x10 pointer_offset=0x8 attempted=108 index_matches=6 full_valid=6 chunks=6
+ITEM_LAYOUT_RANK rank=5 stride=0x20 pointer_offset=0x0 attempted=108 index_matches=6 full_valid=6 chunks=6
+ITEM_LAYOUT_RANK rank=6 stride=0x28 pointer_offset=0x0 attempted=108 index_matches=6 full_valid=6 chunks=6
+ITEM_LAYOUT_RANK rank=7 stride=0x30 pointer_offset=0x0 attempted=108 index_matches=6 full_valid=6 chunks=6
+ITEM_LAYOUT_RANK rank=8 stride=0x38 pointer_offset=0x0 attempted=108 index_matches=6 full_valid=6 chunks=6
+VALIDATED_OBJECT index=0 chunk=0 object=0x78B377850 name='/Script/CoreUObject' class=0x78C3EA810 class_index=18 vtable_exec_slots=4
+VALIDATED_OBJECT index=1 chunk=0 object=0x78CE62810 name='Object' class=0x78C3EA410 class_index=19 vtable_exec_slots=4
+VALIDATED_OBJECT index=2 chunk=0 object=0x78B377990 name='/Script/Engine' class=0x78C3EA810 class_index=18 vtable_exec_slots=4
+VALIDATED_OBJECT index=3 chunk=0 object=0x78CE62C10 name='Actor' class=0x78C3EA410 class_index=19 vtable_exec_slots=4
+VALIDATED_OBJECT index=7 chunk=0 object=0x78C3E8410 name='Field' class=0x78C3EA410 class_index=19 vtable_exec_slots=4
+VALIDATED_OBJECT index=15 chunk=0 object=0x78C3E9810 name='TextBuffer' class=0x78C3EA410 class_index=19 vtable_exec_slots=4
+VALIDATED_OBJECT index=31 chunk=0 object=0x78C3ED810 name='LinkerPlaceholderExportObject' class=0x78C3EA410 class_index=19 vtable_exec_slots=4
+VALIDATED_OBJECT index=127 chunk=0 object=0x78B842410 name='NetAnalyticsAggregatorConfig' class=0x78C3EA410 class_index=19 vtable_exec_slots=4
+VALIDATED_OBJECT index=1023 chunk=0 object=0x78B94D410 name='ExternalDataLayerAsset' class=0x78C3EA410 class_index=19 vtable_exec_slots=4
+VALIDATED_OBJECT index=4095 chunk=0 object=0x78B4BD010 name='SPAffixExpressionAction_OverrideDamageInfoScalar' class=0x78C3EA410 class_index=19 vtable_exec_slots=4
+VALIDATED_OBJECT index=16383 chunk=0 object=0x791205270 name='SPCameraTransitionLerpHelper' class=0x78C263C10 class_index=9 vtable_exec_slots=4
+VALIDATED_OBJECT index=32767 chunk=0 object=0x7890B6A10 name='GetMouseWorldDirection' class=0x78C3EAC10 class_index=20 vtable_exec_slots=4
+VALIDATED_OBJECT index=45909 chunk=0 object=0x791996710 name='Default__SPMapGrid' class=0x78B5A6410 class_index=4932 vtable_exec_slots=4
+VALIDATED_OBJECT index=45910 chunk=0 object=0x788B10A10 name='Default__SPMapMiniGrid' class=0x78B5A6810 class_index=4933 vtable_exec_slots=4
+VALIDATED_OBJECT index=45911 chunk=0 object=0x788B10B50 name='Default__SPMapStatus' class=0x78B5A6C10 class_index=4934 vtable_exec_slots=4
+VALIDATED_OBJECT index=45912 chunk=0 object=0x791996890 name='Default__SPMapSystem' class=0x78B5A7010 class_index=4935 vtable_exec_slots=4
+VALIDATED_OBJECT index=45913 chunk=0 object=0x788B18390 name='Default__SPMapView' class=0x78B5A7410 class_index=4936 vtable_exec_slots=4
+VALIDATED_OBJECT index=49151 chunk=0 object=0x788513B70 name='Default__AbilityTask' class=0x78B0A1810 class_index=7671 vtable_exec_slots=4
+VALIDATED_OBJECT index=65534 chunk=0 object=0x78754EF10 name='MovieScene2DTransformTrack' class=0x78B8F6010 class_index=715 vtable_exec_slots=4
+VALIDATED_OBJECT index=65535 chunk=0 object=0x79542E810 name='MovieScene2DTransformSection' class=0x78B8F5C10 class_index=714 vtable_exec_slots=4
+VALIDATED_OBJECT index=65536 chunk=1 object=0x7950BD210 name='EaseInFunction' class=0x78B89A410 class_index=404 vtable_exec_slots=4
+VALIDATED_OBJECT index=65537 chunk=1 object=0x7950BD270 name='EaseOutFunction' class=0x78B89A410 class_index=404 vtable_exec_slots=4
+VALIDATED_OBJECT index=65538 chunk=1 object=0x78754F010 name='MovieScene2DTransformTrack' class=0x78B8F6010 class_index=715 vtable_exec_slots=4
+VALIDATED_OBJECT index=65539 chunk=1 object=0x79542F210 name='MovieScene2DTransformSection' class=0x78B8F5C10 class_index=714 vtable_exec_slots=4
+CORE_READ_REQUESTS=6183
+CORE_READ_SUCCESSES=6183
+CORE_READ_FAILURES=0
+CORE_BYTES_READ=28722162
+CORE_ACCESS=READ_ONLY_MMAP
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+GAME_MEMORY_WRITTEN=NO
+CORE_MODIFIED=NO
+CORE_FILE_METADATA_UNCHANGED=YES
+FULL_UOBJECT_REGISTRY_EXPORT=NOT_RUN
+STAGE5_EXPORT_AUTHORIZED=NO
+U3_STATUS=PASS
