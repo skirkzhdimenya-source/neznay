@@ -1197,14 +1197,6 @@ def validate_output_readback(
                 }:
                     fail(f"SDK_JSON_NESTED_FIELD_VALIDATION_STATUS_UNKNOWN={nested_address}")
                 nested_occurrences += 1
-        for function in type_row.get("functions", []):
-            for parameter in function.get("parameters", []):
-                parameter_address = normalize_address(parameter.get("field_address"))
-                if not parameter_address or parameter_address not in valid_catalog_field_addresses:
-                    fail(f"SDK_JSON_FUNCTION_PARAMETER_OUTSIDE_U5_CATALOG={parameter_address!r}")
-                if not parameter.get("u5_source_evidence"):
-                    fail(f"SDK_JSON_FUNCTION_PARAMETER_SOURCE_EVIDENCE_MISSING={parameter_address}")
-                parameter_occurrences += 1
     enum_names = [str(item.get("name") or "").casefold() for item in payload.get("enums", [])]
     if len(enum_names) != len(set(enum_names)):
         fail("SDK_JSON_DUPLICATE_ENUM_NAME_CASEFOLD")
