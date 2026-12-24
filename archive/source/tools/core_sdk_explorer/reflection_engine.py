@@ -347,7 +347,9 @@ def verify_registry_type_objects(
             if chunk_index >= len(array["chunks"]):
                 fail(f"{category} index {node['index']} points outside active chunks")
             item_address = array["chunks"][chunk_index] + local_index * array["item_stride"]
-            item_raw, item_result = registry_exporter.read_exact(space, item_address, 8)
+            item_raw, item_result = registry_exporter.read_exact(
+                space, item_address, array["item_stride"]
+            )
             if item_raw is None:
                 fail(f"{category} FUObjectItem read failed at index {node['index']}: {item_result.status}")
             object_pointer = struct.unpack_from("<Q", item_raw, array["item_pointer_offset"])[0]
@@ -1089,6 +1091,10 @@ def export_reflection_catalog(
         "RUNTIME_MONKEY_PATCHING=NO",
         "CAPTURE_SPECIFIC_EXPECTED_COUNTS_IN_ENGINE=NO",
         "UNKNOWN_SCALAR_AND_POINTER_MEANINGS=RAW_CANDIDATES",
+        "REFLECTION_SCOPE=TYPE_OBJECTS_AND_PRIMARY_CHILDPROPERTIES_FFIELD_CHAINS",
+        "NESTED_FFIELD_MATERIALIZATION=NOT_YET_IMPLEMENTED",
+        "PROPERTY_LINK_GRAPH_AUDIT=NOT_YET_IMPLEMENTED",
+        "U5_ACCEPTANCE=NOT_CLAIMED",
     ]
 
     try:
@@ -1206,7 +1212,7 @@ def export_reflection_catalog(
 
             integrity_status = "PASS"
             completeness_status = "PASS" if readback["partial_rows"] == 0 else "PARTIAL"
-            u5_status = "PASS" if completeness_status == "PASS" else "PARTIAL"
+            u5_status = "BASELINE_ONLY"
             upload_requires_approval = catalog_bytes > MAX_GIT_DATASET_BYTES_WITHOUT_APPROVAL
 
             lines.extend([
@@ -1255,8 +1261,11 @@ def export_reflection_catalog(
                 f"UNIQUE_TYPE_ADDRESSES={readback['unique_type_addresses']}",
                 f"UNIQUE_FIELD_ADDRESSES={readback['unique_field_addresses']}",
                 "CATALOG_JSONL_GZIP_READBACK=PASS",
-                f"SEMANTIC_INTEGRITY={integrity_status}",
+                f"BASELINE_CATALOG_INTEGRITY={integrity_status}",
                 f"CATALOG_COMPLETENESS={completeness_status}",
+                "NESTED_FFIELD_MATERIALIZATION=NOT_YET_IMPLEMENTED",
+                "PROPERTY_LINK_GRAPH_AUDIT=NOT_YET_IMPLEMENTED",
+                "U5_ACCEPTANCE=NOT_CLAIMED",
                 f"CATALOG_BYTES={catalog_bytes}",
                 f"CATALOG_SHA256={catalog_sha256}",
                 f"DATASET_UPLOAD_REQUIRES_APPROVAL={int(upload_requires_approval)}",
