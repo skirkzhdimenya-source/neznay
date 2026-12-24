@@ -1613,7 +1613,8 @@ def export_sdk(
                 len(function.get("parameters", []))
                 for type_record in type_records
                 for function in type_record.get("functions", [])
-            ) + sum(len(function.get("parameters", [])) for function in detached_records),
+            ) + sum(len(function.get("parameters", [])) for function in detached_records)
+                + sum(len(function.get("parameters", [])) for function in alias_records),
             "parameter_roles_status": "NOT_DECODED_FROM_RAW_PROPERTY_FLAGS",
             "function_abi_status": "NOT_RECONSTRUCTED",
         },
