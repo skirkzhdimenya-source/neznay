@@ -10915,3 +10915,18 @@ Code/documentation commits on main:
 Acceptance state remains: U7 NOT ACCEPTED; first runtime regression FAILED at U6 SDK; Artifact Manifest fix and fixture policy require user-run validation. No new core capture, process attach, live-memory read, game write, IDA change, SQLite access, or ACTIVE_PROFILE switch. Existing cores remain read-only. `STAGE5_SDK_EXPORT_AUTHORIZED=NO`.
 
 Next step: after preserving/pushing the first run's staged reports, run `--only-stage U6_SDK` for `.31` and `.41` using the already-generated catalog and UEnum inventory inputs from this run. This isolates both fixes without repeating U1–U5 core scans. If successful, rerun full dual-core U7 regression for acceptance.
+
+
+## U7 U6_SDK stage-only diagnostics — both reference builds PASS (2026-12-24)
+
+After the fixture-scope and manifest-mirror fixes, the first-run U5 Catalog and U6 UEnum Inventory files were reused; no U1–U5 rescan was performed. Both standalone `--only-stage U6_SDK` runs completed with `U6_RUN_STATUS=PASS`, `JSON_SCHEMA_AND_POPULATION_READBACK=PASS`, `HEADER_READBACK=PASS`, unresolved type dependencies=0, `U7_PIPELINE_STATUS=PASS`, `CORE_FILE_METADATA_UNCHANGED=YES`, and `LOCAL_ARCHIVE_READBACK=PASS`.
+
+`.31` run `20261224_223838_U6SDK31`: 815 selected types, 6,575 fields, 2,290 member functions, 322 rendered enums; 3,243 raw UEnum rows and 20,434 entries; unresolved dependencies=0. Preview header SHA-256 `7ed3e7fefe96609f9086f190f2d4276444baf19273d6a17bdb8f2aea76fceb5d`; JSON SHA-256 `ec8beb82473743c97f8a2d3b58db11607b7350f8aaae1215fe14cdeea23d863d`. Identifier audit: 18 field collision groups.
+
+`.41` run `20261224_223838_U6SDK41`: 816 selected types, 6,583 fields, 2,290 member functions, 321 rendered enums; 3,243 raw UEnum rows and 20,434 entries; unresolved dependencies=0. Preview header SHA-256 `ce6b4f483214969e2c322385607c8fffd56e5e5cb46876206c412db1df97cb23`; JSON SHA-256 `069e2e9cf284f4d3e8321a322c167390b235728bb53cbaaf2faa5f003ca31c29`. Identifier audit: 1 type and 30 field collision groups.
+
+Each run's archive contains its aggregate report, Artifact Manifest, finalization receipt, terminal log, three SDK output artifacts (HPP, gzip-wrapped Preview JSON, report), and 18 source/document dependencies. GitHub commit `b2907c6fcb3b6460b4bb4f35289e41efd883efe2` contains the first-run diagnostic archive and both stage-only archives. Terminal readback verified Git blobs for 22 first-run artifacts and 14 stage-only artifacts. The stage-only acceptance marker `U7_STAGE_ONLY_DUAL_BUILD_DIAGNOSTIC=PASS` was emitted; GitHub main head was verified as `b2907c6fcb3b6460b4bb4f35289e41efd883efe2`.
+
+These are diagnostic U6_SDK PASS results only. The full U7 orchestration across U1–U6 for both cores remains pending; do not mark U7 accepted. Collision policy and compiler validation remain unresolved/NOT_RUN. Existing core metadata was unchanged; no new core capture, process attach, live-memory read, game write, IDA change, SQLite access, or ACTIVE_PROFILE switch. `STAGE5_SDK_EXPORT_AUTHORIZED=NO`.
+
+Next step: run the full dual-core U7 `--regression` with current main and inspect both cases plus aggregate/archive readback.
