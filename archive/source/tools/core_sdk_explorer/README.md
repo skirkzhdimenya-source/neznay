@@ -39,6 +39,8 @@ The run creates unique folders:
 
 Every stage has an individual report. The aggregate report lists each case, stage status, report path, SDK Preview hashes, read-only constraints, and known limitations.
 
+The U6 exporter enforces the pinned byte count and SHA-256 only when the input path is the canonical golden U5 Catalog for that build. A newly generated run-scoped Catalog is not expected to reproduce an old gzip byte stream across Python/zlib versions; it is instead subjected to the full catalog schema, row, relationship, Registry, and same-core identity validation. The report records `U5_CATALOG_FIXTURE_VALIDATION` so the applicable gate is explicit.
+
 The Preview JSON can exceed the 50 MiB individual GitHub file limit. The runner preserves its original bytes in the local mirror, writes a deterministic gzip copy for GitHub, verifies decompressed byte count and SHA-256, then removes only the oversized uncompressed repository copy. Other oversized data artifacts are preserved in the local mirror and marked LOCAL_ONLY_OVERSIZE. No source core is copied into the archive.
 
 After the run, archive the terminal log and a finalization receipt in the report folder and in the matching local mirror. Inspect the aggregate before accepting the U7 run. The user's Terminal wrapper is responsible for adding and pushing the run's source-independent output folder, terminal log, and receipt to main.
