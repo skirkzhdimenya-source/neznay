@@ -265,8 +265,11 @@ def verify_enum_registry_item(
         "registry_index": node["index"],
         "item_va": f"0x{item_va:X}",
         "object_va": f"0x{node['va']:X}",
+        "class_va": f"0x{node['class_va']:X}",
         "raw_header_hex": raw.hex(),
         "item_raw_hex": item_raw.hex(),
+        "item_stride": array["item_stride"],
+        "item_pointer_offset": array["item_pointer_offset"],
     }
 
 
@@ -295,6 +298,7 @@ def read_enum_record(
         "class": node["class_type"],
         "registry_index": node["index"],
         "object_va": f"0x{node['va']:X}",
+        "class_va": f"0x{node['class_va']:X}",
         "outer_va": f"0x{node['outer_va']:X}" if node["outer_va"] else None,
         "object_flags": int(object_value.get("object_flags", 0)),
         "fname_entry_id": int(object_value.get("fname_entry_id", -1)),
@@ -594,6 +598,8 @@ def export_inventory(
                     "runtime_slide": image["slide"],
                 },
                 "source_core": {
+                    "path": str(core_path.expanduser()),
+                    "resolved_path": str(core_path.expanduser().resolve()),
                     "bytes": core.file_size,
                     "mtime_ns": core.initial_stat.st_mtime_ns if core.initial_stat else None,
                     "read_only": True,
@@ -608,6 +614,9 @@ def export_inventory(
                 },
                 "validation_summary": {
                     "registry_header_and_item_verified": verified,
+                    "fuobject_item_stride": array["item_stride"],
+                    "fuobject_item_pointer_offset": array["item_pointer_offset"],
+                    "registry_chunk_size": array["chunk_size"],
                     "class_counts": dict(sorted(class_counts.items())),
                     "cpp_type_status_counts": dict(sorted(cpp_status_counts.items())),
                     "pair_array_status_counts": dict(sorted(pair_status_counts.items())),
