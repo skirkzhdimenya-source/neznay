@@ -685,10 +685,6 @@ def run_case(
             record["active_stage"] = "PROFILE_PREFLIGHT"
             fail(f"BUILD_PROFILE_NOT_UNIQUE version={version}")
 
-        if only_stage not in ("U1", "U2") and profile is None:
-            record["active_stage"] = "PROFILE_PREFLIGHT"
-            fail(f"BUILD_PROFILE_NOT_UNIQUE version={version}")
-
         if only_stage in (None, "U3"):
             record["active_stage"] = "U3"
             lines, values, summary = run_u3(core_path, version, profiles_dir)
