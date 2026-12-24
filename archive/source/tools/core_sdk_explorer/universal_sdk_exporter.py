@@ -204,10 +204,20 @@ def build_legacy_field(
                 "name_rule_expected": relation.get("name_rule_expected"),
                 "name_rule_match": relation.get("name_rule_match"),
                 "name_rule_anomaly": actual_status == "OWNER_VALID_NAME_RULE_MISMATCH",
-                "child_metadata": {
-                    "pointer_slots_raw": build_nested_pointer_slots(target_row),
+                "child_metadata": (
+                    {}
+                    if target_row.get("field_class") == "BoolProperty"
+                    else {
+                        "pointer_slots_raw": build_nested_pointer_slots(target_row),
+                        "candidate_pointer_values": target_row.get("candidate_pointer_values", {}),
+                        "candidate_scalar_values": target_row.get("candidate_scalar_values", {}),
+                        "raw_extension_0x30_to_0x8F_hex": target_row.get("raw_extension_0x30_to_0x8F_hex"),
+                        "extension_read_status": target_row.get("extension_read_status"),
+                        "nested_validation": target_row.get("nested_validation"),
+                    }
+                ),
+                "u5_source_evidence": {
                     "candidate_pointer_values": target_row.get("candidate_pointer_values", {}),
-                    "candidate_scalar_values": target_row.get("candidate_scalar_values", {}),
                     "raw_extension_0x30_to_0x8F_hex": target_row.get("raw_extension_0x30_to_0x8F_hex"),
                     "extension_read_status": target_row.get("extension_read_status"),
                     "nested_validation": target_row.get("nested_validation"),
@@ -244,16 +254,20 @@ def build_legacy_field(
         "value_34_raw": scalar.get("+0x34_i32"),
         "flags_38_raw_candidate": scalar.get("+0x38_u64"),
         "value_40_raw": scalar.get("+0x40_u32"),
-        "metadata": {
-            "candidate_pointer_values": source.get("candidate_pointer_values", {}),
-            "candidate_scalar_values": scalar,
-            "raw_field_header_hex": source.get("raw_field_header_hex"),
-            "raw_extension_0x30_to_0x8F_hex": raw_extension,
-            "extension_read_status": source.get("extension_read_status"),
-            "extension_read_window_bytes": source.get("extension_read_window_bytes"),
-            "extension_extent_note": source.get("extension_extent_note"),
-            "nested_validation": source.get("nested_validation"),
-        },
+        "metadata": (
+            {}
+            if source.get("field_class") == "BoolProperty"
+            else {
+                "candidate_pointer_values": source.get("candidate_pointer_values", {}),
+                "candidate_scalar_values": scalar,
+                "raw_field_header_hex": source.get("raw_field_header_hex"),
+                "raw_extension_0x30_to_0x8F_hex": raw_extension,
+                "extension_read_status": source.get("extension_read_status"),
+                "extension_read_window_bytes": source.get("extension_read_window_bytes"),
+                "extension_extent_note": source.get("extension_extent_note"),
+                "nested_validation": source.get("nested_validation"),
+            }
+        ),
         "references": references,
         "nested": nested_rows,
         "u5_source_evidence": {
@@ -532,7 +546,9 @@ def validate_catalog(
         fail("U5_CATALOG_REGISTRY_SHA256_MISMATCH")
     if registry.get("bytes") != expected_registry.get("bytes"):
         fail("U5_CATALOG_REGISTRY_BYTES_MISMATCH")
-    if registry.get("path") != expected_registry.get("path"):
+    expected_registry_path = (PROJECT_ROOT / str(expected_registry.get("path", ""))).resolve()
+    observed_registry_path = Path(str(registry.get("path", ""))).expanduser().resolve()
+    if observed_registry_path != expected_registry_path:
         fail("U5_CATALOG_REGISTRY_PATH_MISMATCH")
 
     advertised = manifest.get("record_counts") or {}
@@ -869,6 +885,23 @@ def render_type_block(
     add_field_evidence_to_rendered_records(
         record, fields_for_render, fields_by_address, fields_by_address
     )
+    function_models = {
+        normalize_address(function.get("address")): function
+        for function in functions
+    }
+    for function_record in record.get("functions", []):
+        function_address = normalize_address(function_record.get("address"))
+        function_model = function_models.get(function_address)
+        if function_model is None:
+            continue
+        parameter_models = fields_by_owner.get(
+            function_model.get("parameter_source_ref") or function_address, []
+        )
+        for parameter, field_model in zip(
+            function_record.get("parameters", []), parameter_models
+        ):
+            parameter["field_address"] = field_model.get("address")
+            parameter["u5_source_evidence"] = field_model.get("u5_source_evidence")
     record["u5_source_evidence"] = type_row.get("u5_source_evidence")
     record["known_synthetic_exception"] = (
         {
@@ -1105,29 +1138,17 @@ def export_sdk(
     for type_row in selected_types:
         fields = fields_by_owner.get(type_row["address"], [])
         functions = functions_by_owner.get(type_row["address"], [])
-        lines, record = stage5.render_type(
+        lines, record = render_type_block(
             type_row,
             fields,
             functions,
             fields_by_owner,
             reflected_types,
-            {"build_version": build_version},
-            type_row["address"] in class_root_addresses | struct_root_addresses,
-            full_export=full_export,
+            class_root_addresses | struct_root_addresses,
+            build_version,
+            full_export,
+            fields_by_address,
         )
-        lines = [line.replace("in CP37", "in the U5 Reflection Catalog") for line in lines]
-        add_field_evidence_to_rendered_records(
-            record, fields, fields_by_address, fields_by_address
-        )
-        record["u5_source_evidence"] = type_row.get("u5_source_evidence")
-        record["known_synthetic_exception"] = None
-        exception_note, excluded_count = known_synthetic_exception(type_row, fields, build_version)
-        if exception_note:
-            record["known_synthetic_exception"] = {
-                "status": "PROFILE_SCOPED_EXCEPTION",
-                "reason": exception_note,
-                "excluded_field_count": excluded_count,
-            }
         type_records.append(record)
         header_lines.extend(lines)
 
@@ -1149,6 +1170,10 @@ def export_sdk(
 
     enum_lines, rendered_enum_records = stage5.render_enums(selected_enums)
     header_lines.extend(enum_lines)
+    header_lines = [
+        line.replace("ElementSize +0x30=", "Raw i32 candidate +0x30=")
+        for line in header_lines
+    ]
     header_text = "\n".join(header_lines) + "\n"
     json_payload = {
         "schema": SDK_SCHEMA,
@@ -1165,7 +1190,7 @@ def export_sdk(
             "build_identity": manifest.get("build_identity"),
         },
         "catalog_record_counts": catalog_summary["record_counts"],
-        "uemum_inventory_record_count": len(enum_rows),
+        "uenum_inventory_record_count": len(enum_rows),
         "type_category_counts_total": catalog_summary["category_counts"],
         "selected_type_count": len(type_records),
         "selected_class_roots": len(class_roots),
