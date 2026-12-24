@@ -25,7 +25,7 @@ PROFILES_DIR = Path(__file__).resolve().parent / "build_profiles"
 CATALOG_SCHEMA = "silverpalace_reflection_catalog/v1"
 UENUM_SCHEMA = "silverpalace_uenum_inventory/v1"
 SDK_SCHEMA = "silver-palace-core-sdk-u6/1"
-U5_CATALOG_PINS = {
+U5_CATALOG_DEFAULTS = {
     "1.0.0.31": {
         "path": "archive/data/SilverPalace_Reflection_Catalog_U5_1.0.0.31_20261224_191028_829206.jsonl.gz",
         "bytes": 36753885,
@@ -469,16 +469,12 @@ def validate_catalog(
     build_version: str,
     profile: dict[str, Any],
 ) -> tuple[dict[str, Any], dict[str, dict[str, Any]], dict[str, dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
-    pin = U5_CATALOG_PINS.get(build_version)
-    if pin is None:
-        fail(f"NO_U5_CATALOG_PIN_FOR_BUILD={build_version}")
     if not path.is_file():
         fail(f"U5_CATALOG_MISSING={path}")
-    if path.stat().st_size != pin["bytes"]:
-        fail(f"U5_CATALOG_SIZE_MISMATCH={path.stat().st_size}!={pin['bytes']}")
+    catalog_bytes = path.stat().st_size
+    if catalog_bytes <= 0:
+        fail("U5_CATALOG_EMPTY")
     digest = sha256_file(path)
-    if digest != pin["sha256"]:
-        fail(f"U5_CATALOG_SHA256_MISMATCH={digest}!={pin['sha256']}")
 
     manifest = None
     type_rows: dict[str, dict[str, Any]] = {}
@@ -595,7 +591,7 @@ def validate_catalog(
     ))
     summary = {
         "path": str(path),
-        "bytes": path.stat().st_size,
+        "bytes": catalog_bytes,
         "sha256": digest,
         "schema": CATALOG_SCHEMA,
         "profile_id": identity.get("profile_id"),
@@ -1077,8 +1073,6 @@ def export_sdk(
     output_dir: Path,
 ) -> list[str]:
     started = time.perf_counter()
-    if build_version not in U5_CATALOG_PINS:
-        fail(f"UNSUPPORTED_U6_BUILD={build_version}")
     profiles = build_detector.load_profiles(PROFILES_DIR)
     profile = next(
         (item for item in profiles if item.get("content_build_version") == build_version),
@@ -1528,10 +1522,13 @@ def main() -> int:
             return 0
     if args.build_version is None or args.enum_inventory is None:
         parser.error("--build-version and --enum-inventory are required unless --self-test is used")
-    pin = U5_CATALOG_PINS.get(args.build_version)
-    if pin is None:
-        parser.error(f"unsupported --build-version {args.build_version}")
-    catalog_path = args.catalog or (PROJECT_ROOT / pin["path"])
+    pin = U5_CATALOG_DEFAULTS.get(args.build_version)
+    if args.catalog is not None:
+        catalog_path = args.catalog
+    elif pin is not None:
+        catalog_path = PROJECT_ROOT / pin["path"]
+    else:
+        parser.error("--catalog is required for builds without a pinned U5 fixture")
     try:
         export_sdk(
             args.build_version,
