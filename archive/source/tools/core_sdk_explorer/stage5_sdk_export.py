@@ -536,7 +536,7 @@ def annotate_function_target_roles(by_owner: dict[str, list[dict[str, Any]]]) ->
                 role = "NOT_ESTABLISHED"
             function["func_exec_target_role_candidate"] = role
             function["func_exec_target_pointer_group_count"] = group_size
-            function["func_exec_target_pointer_group_scope"] = "CP37_FULL_UFUNCTION_POPULATION"
+            function["func_exec_target_pointer_group_scope"] = "CP84_CANONICAL_CALLABLE_POPULATION"
 
 
 CANONICAL_CALLABLE_EXPECTED_COUNT = 23_083
@@ -1816,6 +1816,11 @@ def run_export(args: argparse.Namespace) -> None:
             for fn in owner
             if fn.get("owner_ref") in seen
         ] + detached_to_render
+        if args.full and len(selected_functions) != CANONICAL_CALLABLE_EXPECTED_COUNT:
+            fail(
+                "FULL_CANONICAL_CALLABLE_POPULATION_MISMATCH "
+                f"actual={len(selected_functions)} expected={CANONICAL_CALLABLE_EXPECTED_COUNT}"
+            )
         aliases_to_export = function_aliases if args.full else []
         bool_property_summary = summarize_bool_properties(type_records)
         function_exec_target_summary = summarize_function_exec_targets(selected_functions)
@@ -1869,7 +1874,7 @@ def run_export(args: argparse.Namespace) -> None:
                 "FProperty physical layout is not claimed as fully validated.",
                 "BoolProperty +0x70 descriptors are decoded by the CP65 full-population rule; Offset_Internal remains a candidate.",
                 "Nested BoolProperty descriptors are decoded from CP38 extension bytes when the extension read succeeds; nested child offsets are not promoted to class storage offsets.",
-                "Function exec-target pointer group sizes are measured across the full CP37 UFUNCTION population; summary member counts are limited to this export's included owners.",
+                "Function exec-target pointer groups are measured across the CP84R2 canonical callable population for this export.",
                 "ClassProperty MetaClass candidates use the validated CP37 registry reference at +0x78 when unique.",
                 "Enum underlying type remains unknown; signed int64 values are preserved verbatim.",
                 "Canonical callable objects are selected from the CP84R2 CANONICAL_CALLABLE inventory; Outer ownership is preserved for Blueprint, AnimBlueprint, Package delegates, and LuaOverridesClass.",
