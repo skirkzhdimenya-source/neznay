@@ -1146,6 +1146,7 @@ def main() -> int:
 
         manifest_record_before = file_record(manifest_path)
         mirror_manifest = mirror_root / manifest_path.relative_to(PROJECT_ROOT)
+        copy_verified(manifest_path, mirror_manifest)
         require_file_hash(
             mirror_manifest,
             manifest_record_before["bytes"],
