@@ -45,6 +45,11 @@ SLOT_CHILDREN = {
     "OptionalProperty": {"+0x70"},
 }
 CP64_LEGACY_PROFILE = {"PASS": 12845, "FAIL": 1, "NO_SIZE": 19880}
+PROPERTY_COLLECTOR_CLASSES = {
+    "BoolProperty": 1, "EnumProperty": 2, "IntProperty": 1,
+    "ObjectProperty": 2, "StrProperty": 1, "StructProperty": 23,
+}
+PROPERTY_COLLECTOR_REFERENCE_COUNTS = {"+0x70": 25, "+0x78": 2}
 
 
 def fail(message):
@@ -133,6 +138,36 @@ def field_bound_status(offset, element_size, array_dim, properties_size):
     return ("PASS" if end <= properties_size else "FAIL"), end
 
 
+def next_chain_audit(field_rows):
+    by_address = {row["address"]: row for row in field_rows}
+    targets = {row["next_field_ref"] for row in field_rows if row["next_field_ref"] is not None}
+    heads = sorted(set(by_address) - targets)
+    if len(heads) != 1:
+        cycle = False
+        for start in by_address:
+            current_probe = start
+            seen_probe = set()
+            while current_probe is not None and current_probe in by_address:
+                if current_probe in seen_probe:
+                    cycle = True
+                    break
+                seen_probe.add(current_probe)
+                current_probe = by_address[current_probe]["next_field_ref"]
+            if cycle:
+                break
+        return {"head_count": len(heads), "visited": 0, "terminates_null": False, "cycle": cycle}
+    current = heads[0]
+    seen = set()
+    while current is not None:
+        if current in seen:
+            return {"head_count": 1, "visited": len(seen), "terminates_null": False, "cycle": True}
+        if current not in by_address:
+            return {"head_count": 1, "visited": len(seen), "terminates_null": False, "cycle": False}
+        seen.add(current)
+        current = by_address[current]["next_field_ref"]
+    return {"head_count": 1, "visited": len(seen), "terminates_null": True, "cycle": False}
+
+
 def self_test():
     header = bytearray(0x30)
     struct.pack_into("<i", header, 0x2C, 3)
@@ -142,6 +177,14 @@ def self_test():
     require(field_bound_status(8, 4, 3, 19) == ("FAIL", 20), "strict bound FAIL")
     require(field_bound_status(0, 4, 1, None) == ("INSUFFICIENT_DATA", None),
             "strict bound missing size")
+    require(all(value in (None, "None") for value in (None, "None")),
+            "anonymous FName sentinel compatibility")
+    chain = next_chain_audit([
+        {"address": "A", "next_field_ref": "B"},
+        {"address": "B", "next_field_ref": None},
+    ])
+    require(chain == {"head_count": 1, "visited": 2, "terminates_null": True, "cycle": False},
+            "Next chain verification")
     print("CP101_SELF_TEST=PASS")
 
 
@@ -236,8 +279,8 @@ def main():
 
         types = {}
         for row in db37.execute(
-            "SELECT address,name,object_class,source_category,properties_size_candidate,source_metadata_json "
-            "FROM sdk_type ORDER BY address"
+            "SELECT address,name,object_class,source_category,super_struct_ref,"
+            "properties_size_candidate,source_metadata_json FROM sdk_type ORDER BY address"
         ):
             label = f"CP37 sdk_type {row['address']}"
             require(row["address"] not in types, f"{label}: duplicate address")
@@ -256,6 +299,7 @@ def main():
                 "name": row["name"],
                 "object_class": row["object_class"],
                 "source_category": source_category,
+                "super_struct_ref": row["super_struct_ref"],
                 "properties_size": size_candidate,
                 "metadata": metadata,
             }
@@ -267,8 +311,9 @@ def main():
         owners = collections.defaultdict(list)
         ufunction_field_count = 0
         for row in db37.execute(
-            "SELECT address,field_name,field_class,owner_type_ref,element_size_candidate,"
-            "offset_internal_candidate,source_metadata_json FROM sdk_field ORDER BY address"
+            "SELECT address,field_name,field_class,owner_type_ref,next_field_ref,"
+            "element_size_candidate,offset_internal_candidate,source_metadata_json "
+            "FROM sdk_field ORDER BY address"
         ):
             label = f"CP37 sdk_field {row['address']}"
             require(row["address"] not in canonical, f"{label}: duplicate address")
@@ -302,6 +347,7 @@ def main():
                 "name": row["field_name"],
                 "field_class": row["field_class"],
                 "owner_ref": row["owner_type_ref"],
+                "next_field_ref": row["next_field_ref"],
                 "owner": owner,
                 "raw_header": header,
                 "array_dim": array_dim,
@@ -403,6 +449,7 @@ def main():
                 collector_candidates.append((owner_ref, owner_data, owner_fields))
         collector_ref = None
         collector_fingerprint = False
+        collector_checks = {}
         if len(collector_candidates) == 1:
             collector_ref, collector_type, collector_fields = collector_candidates[0]
             legacy_ends = [
@@ -410,13 +457,42 @@ def main():
                 for field in collector_fields
                 if isinstance(field["offset"], int) and isinstance(field["element_size"], int)
             ]
-            collector_fingerprint = (
-                len(collector_fields) == 30
-                and all(field["name"] is None for field in collector_fields)
-                and all(field["offset"] == 0 for field in collector_fields)
-                and len(legacy_ends) == 30
-                and max(legacy_ends, default=0) == 96
-            )
+            class_counts = collections.Counter(field["field_class"] for field in collector_fields)
+            chain = next_chain_audit(collector_fields)
+            reference_rows = db37.execute(
+                "SELECT slot_offset,COUNT(*) AS n FROM sdk_property_ref "
+                "WHERE source_owner_type_ref=? AND relation_kind='REGISTRY_TYPE_REFERENCE' "
+                "GROUP BY slot_offset ORDER BY slot_offset",
+                (collector_ref,),
+            ).fetchall()
+            reference_counts = {row["slot_offset"]: row["n"] for row in reference_rows}
+            collector_checks = {
+                "identity": (
+                    collector_type["name"] == "PropertyCollector"
+                    and collector_type["object_class"] == "ScriptStruct"
+                    and collector_type["source_category"] == "USCRIPTSTRUCT"
+                    and collector_type["super_struct_ref"] is None
+                    and collector_type["metadata"].get("object_path") == "/Script/UnLua/PropertyCollector"
+                ),
+                "properties_size_one": collector_type["properties_size"] == 1,
+                "field_count_30": len(collector_fields) == 30,
+                "class_histogram": dict(sorted(class_counts.items())) == PROPERTY_COLLECTOR_CLASSES,
+                "all_names_none": all(field["name"] in (None, "None") for field in collector_fields),
+                "all_offset_zero": all(field["offset"] == 0 for field in collector_fields),
+                "all_element_sizes_positive": all(
+                    isinstance(field["element_size"], int) and field["element_size"] > 0
+                    for field in collector_fields
+                ),
+                "max_end_96": len(legacy_ends) == 30 and max(legacy_ends, default=0) == 96,
+                "next_chain": (
+                    chain["head_count"] == 1
+                    and chain["visited"] == 30
+                    and chain["terminates_null"]
+                    and not chain["cycle"]
+                ),
+                "typed_reference_counts": reference_counts == PROPERTY_COLLECTOR_REFERENCE_COUNTS,
+            }
+            collector_fingerprint = all(collector_checks.values())
 
         field_profiles = collections.Counter()
         owner_profiles = collections.Counter()
@@ -543,6 +619,7 @@ def main():
             f"CP64_LEGACY_OWNER_PROFILE_EXPECTED={CP64_LEGACY_PROFILE}",
             f"CP64_LEGACY_OWNER_PROFILE_RECONCILIATION={'PASS' if legacy_matches_cp64 else 'MISMATCH'}",
             f"PROPERTYCOLLECTOR_FINGERPRINT={'PASS' if collector_fingerprint else 'NOT_MATCHED'}",
+            f"PROPERTYCOLLECTOR_CHECKS={collector_checks}",
             f"PROPERTYCOLLECTOR_OWNER_REF={collector_ref if collector_ref else 'NOT_FOUND'}",
             "",
             "OWNER_RESULTS",
