@@ -194,7 +194,10 @@ def assert_identity(
     observed_uuid = values.get("MAIN_EXECUTABLE_UUID", values.get("EXECUTABLE_UUID", "")).lower()
     if observed_uuid != expected_uuid:
         fail(f"{stage}_EXECUTABLE_UUID_MISMATCH expected={expected_uuid} observed={observed_uuid}")
-    slide = values.get("MAIN_EXECUTABLE_SLIDE", values.get("RUNTIME_SLIDE"))
+    slide = values.get(
+        "MAIN_EXECUTABLE_SLIDE",
+        values.get("MAIN_EXECUTABLE_RUNTIME_SLIDE", values.get("RUNTIME_SLIDE")),
+    )
     if not slide:
         fail(f"{stage}_RUNTIME_SLIDE_MISSING")
     if expected_slide is not None and slide.lower() != expected_slide.lower():
@@ -895,6 +898,19 @@ def u7_self_test() -> None:
             pass
         else:
             fail(f"U7_SELF_TEST_INVALID_CASE_ACCEPTED={invalid!r}")
+    synthetic_profile = {
+        "content_build_version": "1.0.0.31",
+        "profile_id": "U7_SELF_TEST_PROFILE",
+        "binary_identity": {"uuid": "149022eb5fdb350f8818f8ab7ae9daa0"},
+    }
+    synthetic_u2 = {
+        "SELECTED_CONTENT_BUILD_VERSION": "1.0.0.31",
+        "SELECTED_PROFILE_ID": "U7_SELF_TEST_PROFILE",
+        "MAIN_EXECUTABLE_UUID": "149022eb5fdb350f8818f8ab7ae9daa0",
+        "MAIN_EXECUTABLE_RUNTIME_SLIDE": "0x75C000",
+    }
+    if assert_identity("U2_SELF_TEST", synthetic_u2, synthetic_profile, None) != "0x75C000":
+        fail("U7_SELF_TEST_U2_RUNTIME_SLIDE_FIELD_FAILED")
     try:
         validate_case_set(
             [("1.0.0.31", Path("/a")), ("1.0.0.31", Path("/b"))],
@@ -917,6 +933,7 @@ def u7_self_test() -> None:
         fail("U7_SELF_TEST_INCOMPLETE_REGRESSION_NOT_REJECTED")
     print("U7_ORCHESTRATOR_REPORT_PARSER_SELF_TEST=PASS")
     print("U7_ORCHESTRATOR_CASE_PARSER_SELF_TEST=PASS")
+    print("U7_ORCHESTRATOR_U2_RUNTIME_SLIDE_SELF_TEST=PASS")
     print("U7_ORCHESTRATOR_CASE_VALIDATION_SELF_TEST=PASS")
 
 
