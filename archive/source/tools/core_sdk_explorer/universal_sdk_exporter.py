@@ -1377,7 +1377,10 @@ def validate_output_readback(
         fail("SDK_JSON_REFLECTION_CATALOG_IDENTITY_READBACK_MISMATCH")
     if enum_identity.get("sha256") != expected_enum_sha256:
         fail("SDK_JSON_UENUM_INVENTORY_IDENTITY_READBACK_MISMATCH")
-    if catalog_identity.get("registry_sha256") != registry_identity.get("sha256"):
+    if (
+        catalog_identity.get("registry_sha256") != registry_identity.get("sha256")
+        or enum_identity.get("registry_sha256") != registry_identity.get("sha256")
+    ):
         fail("SDK_JSON_REGISTRY_IDENTITY_READBACK_MISMATCH")
     types = payload.get("types", [])
     type_addresses = [item.get("address") for item in types]
@@ -1601,6 +1604,27 @@ def validate_output_readback(
             if function_address not in source_addresses:
                 fail(f"SDK_JSON_FUNCTION_PARAMETER_SOURCE_OWNER_MISMATCH={function_address}:{parameter_address}")
             parameter_occurrences += 1
+    if payload.get("selected_type_count") != len(types):
+        fail("SDK_JSON_TYPE_POPULATION_SUMMARY_MISMATCH")
+    if payload.get("field_count") != field_occurrences:
+        fail("SDK_JSON_FIELD_POPULATION_SUMMARY_MISMATCH")
+    if payload.get("uenum_inventory_record_count") != len(raw_enum_rows):
+        fail("SDK_JSON_UENUM_POPULATION_SUMMARY_MISMATCH")
+    if payload.get("unresolved_type_dependencies") and (
+        len(payload.get("unresolved_type_dependencies")) != payload.get("unresolved_type_dependency_count", len(payload.get("unresolved_type_dependencies")))
+    ):
+        fail("SDK_JSON_UNRESOLVED_DEPENDENCY_SUMMARY_MISMATCH")
+    function_summary = payload.get("function_export_summary") or {}
+    if (
+        function_summary.get("rendered_member_functions")
+        != sum(len(item.get("functions", [])) for item in types)
+        or function_summary.get("rendered_detached_functions") != len(detached_functions)
+        or function_summary.get("rendered_alias_records") != len(payload.get("function_aliases", []))
+    ):
+        fail("SDK_JSON_FUNCTION_POPULATION_SUMMARY_MISMATCH")
+    parameter_summary = payload.get("function_parameter_summary") or {}
+    if parameter_summary.get("parameter_record_count") != parameter_occurrences:
+        fail("SDK_JSON_FUNCTION_PARAMETER_SUMMARY_MISMATCH")
     return {
         "types": len(types),
         "fields": field_occurrences,
