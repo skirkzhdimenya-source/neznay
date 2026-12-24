@@ -2064,11 +2064,19 @@ def export_sdk(
     )
     if not header_readback.startswith("// SILVER PALACE UNIVERSAL SDK EXPORTER — U6\n"):
         fail("SDK_HEADER_READBACK_SIGNATURE_MISMATCH")
+    expected_header_audit = (
+        "// C++ IDENTIFIER COLLISION AUDIT",
+        f"// Types: {identifier_audit['type_identifier_collision_count']}",
+        f"// Fields: {identifier_audit['field_identifier_collision_count']}",
+        f"// Functions: {identifier_audit['function_identifier_collision_count']}",
+        f"// Enums: {identifier_audit['enum_identifier_collision_count']}",
+    )
     if (
         f"// Target build: {build_version}" not in header_readback
         or f"// Profile: {profile.get('profile_id')}" not in header_readback
         or "#pragma once" not in header_readback
         or "UEnum declarations below are comment-only candidates" not in header_readback
+        or any(line not in header_readback for line in expected_header_audit)
     ):
         fail("SDK_HEADER_READBACK_CONTENT_OR_CONFIDENCE_MISMATCH")
     if sha256_file(header_path) != header_sha256 or sha256_file(json_path) != json_sha256:
