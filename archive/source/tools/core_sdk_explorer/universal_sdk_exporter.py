@@ -1304,6 +1304,36 @@ def validate_output_readback(
     field_occurrences = 0
     nested_occurrences = 0
     parameter_occurrences = 0
+
+    def validate_nested_records(parent_address: str, nested_records: list[dict[str, Any]]) -> None:
+        nonlocal nested_occurrences
+        for nested in nested_records:
+            nested_address = normalize_address(
+                nested.get("nested_field_ref") or nested.get("address")
+            )
+            if not nested_address or nested_address not in valid_catalog_field_addresses:
+                fail(f"SDK_JSON_NESTED_FIELD_OUTSIDE_U5_CATALOG={nested_address!r}")
+            if nested.get("owner_tag") != 0 or nested.get("owner_parent_match") is not True:
+                fail(f"SDK_JSON_NESTED_FIELD_OWNER_GATE_MISMATCH={nested_address}")
+            if nested.get("u5_validation_status") not in {
+                "OWNER_TAG0_PARENT_AND_NAME_VALIDATED",
+                "OWNER_VALID_NAME_RULE_MISMATCH",
+            }:
+                fail(f"SDK_JSON_NESTED_FIELD_VALIDATION_STATUS_UNKNOWN={nested_address}")
+            nested_evidence = nested.get("u5_source_evidence") or {}
+            nested_parent = normalize_address(nested_evidence.get("parent_field_ref"))
+            nested_sources = {
+                normalize_address(source.get("address"))
+                for source in nested_evidence.get("source_references", [])
+                if isinstance(source, dict) and source.get("kind") == "PARENT_FFIELD"
+            }
+            if nested_parent != parent_address or parent_address not in nested_sources:
+                fail(f"SDK_JSON_NESTED_FIELD_PARENT_SOURCE_EVIDENCE_MISMATCH={parent_address}:{nested_address}")
+            nested_occurrences += 1
+            children = nested.get("nested_children", [])
+            if children:
+                validate_nested_records(nested_address, children)
+
     for type_row in types:
         owner_address = normalize_address(type_row.get("address"))
         for field in type_row.get("fields", []):
@@ -1327,29 +1357,7 @@ def validate_output_readback(
             }
             if owner_address not in source_addresses:
                 fail(f"SDK_JSON_FIELD_SOURCE_REFERENCE_MISSING={owner_address}:{field_address}")
-            for nested in field.get("nested_fields", []):
-                nested_address = normalize_address(
-                    nested.get("nested_field_ref") or nested.get("address")
-                )
-                if not nested_address or nested_address not in valid_catalog_field_addresses:
-                    fail(f"SDK_JSON_NESTED_FIELD_OUTSIDE_U5_CATALOG={nested_address!r}")
-                if nested.get("owner_tag") != 0 or nested.get("owner_parent_match") is not True:
-                    fail(f"SDK_JSON_NESTED_FIELD_OWNER_GATE_MISMATCH={nested_address}")
-                if nested.get("u5_validation_status") not in {
-                    "OWNER_TAG0_PARENT_AND_NAME_VALIDATED",
-                    "OWNER_VALID_NAME_RULE_MISMATCH",
-                }:
-                    fail(f"SDK_JSON_NESTED_FIELD_VALIDATION_STATUS_UNKNOWN={nested_address}")
-                nested_evidence = nested.get("u5_source_evidence") or {}
-                nested_parent = normalize_address(nested_evidence.get("parent_field_ref"))
-                nested_sources = {
-                    normalize_address(source.get("address"))
-                    for source in nested_evidence.get("source_references", [])
-                    if isinstance(source, dict) and source.get("kind") == "PARENT_FFIELD"
-                }
-                if nested_parent != field_address or field_address not in nested_sources:
-                    fail(f"SDK_JSON_NESTED_FIELD_PARENT_SOURCE_EVIDENCE_MISMATCH={field_address}:{nested_address}")
-                nested_occurrences += 1
+            validate_nested_records(field_address, field.get("nested_fields", []))
     enum_names = [str(item.get("name") or "").casefold() for item in payload.get("enums", [])]
     if len(enum_names) != len(set(enum_names)):
         fail("SDK_JSON_DUPLICATE_ENUM_NAME_CASEFOLD")
