@@ -10775,3 +10775,15 @@ Use CP88's exact CP1/CP3/CP6 producers and the same pinned core/registry fingerp
 - Emit representative raw bytes and target memory bytes for EStreamingSourcePriority, EConstraintType, EComponentPhysicsStateChange, EControlRigDrawHierarchyMode and UserDefinedEnum cases.
 - Do not use `ALL_NAMES_VALID` as a full-pair success state; keep values storage UNKNOWN unless the numeric array is independently supported.
 - No semantic member promotion from generic UE documentation alone.
+
+
+## CP91 — UEnum CppType and FNameData field reconnaissance prepared (2026-12-24)
+
+- Source: `archive/source/tools/core_sdk_explorer/uenum_cpp_type_fname_data_recon_cp91.py`; immutable commit `85aa2456709b0a1545e863ba344b049dcc93faa8`; Git blob `dbefc5d80fb35a1a3cdf55a47cf34d12f7723332`.
+- Runner: `archive/source/tools/core_sdk_explorer/cp91_execute_archive.sh`; execution status `NOT_RUN` until the user runs the pinned Mac command.
+- CP91 reads only the existing core with O_RDONLY / ACCESS_READ and the established CP88 CP1/CP3/CP6 producers. It rechecks all 3,243 UEnum headers/items and the existing registry fingerprint.
+- Candidate CppType FString header is read at +0x30 as `data:u64,num:u32,max:u32`; the UTF-16 content/terminator and exact owning-name match are recorded separately.
+- Candidate FNameData at +0x40 is read as `TaggedNames:u64,TaggedValues:u64,NumValues:u32`. The probe preserves raw pointers and separately tests raw, documented low-bit-0 masking, and low-3 alignment-only diagnostic masking. Low-3 is not assumed to be a target-build rule.
+- Both FName and int64 arrays are read independently. The report distinguishes full name decoding, pointer mapping/alignment, and raw numeric contents. Reading bytes as int64 alone is not semantic proof.
+- CP90R1 archival supplement is part of the CP91 runner because the original run's finalization receipt was absent from the current GitHub tree; its historical report/log are retained unchanged.
+- `UENUM_VALUES_STORAGE=UNKNOWN` and all target member names/offsets remain unpromoted pending CP91 evidence.
