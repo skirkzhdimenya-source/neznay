@@ -10829,3 +10829,5 @@ Use CP88's exact CP1/CP3/CP6 producers and the same pinned core/registry fingerp
 - CP92 JSONL export: `archive/data/SilverPalace_UEnum_TArray_FName_Int64_CP92_20261224_095534_38797.jsonl_1a3c79bbfc2738107dc1f4f7ff04489e3b83509c.gz`; bytes `454544`; SHA-256 `5c0251d4f821cd9772cdabd6e35e4feedbd8096a2def2c3e4734b4fe1fd1fd04`; Git blob `1a3c79bbfc2738107dc1f4f7ff04489e3b83509c`.
 - Numeric values remain raw int64 observations until pair-name validity, cardinality, and numeric plausibility are checked; no SDK member names or UObject allocation extent are promoted by execution status alone.
 - No core, Registry, SQLite, live process, or IDA data is written or modified.
+
+- CP92 local mirror status: `VERIFIED`; the mirror utility verified exact Git blobs, byte counts and SHA-256 readback for the selected CP artifacts. The final runner pass rechecks the report, export, terminal log, receipt, source, runner and this worklog in MANIFEST.json.
