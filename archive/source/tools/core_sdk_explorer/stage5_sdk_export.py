@@ -2124,6 +2124,61 @@ def main() -> None:
         if parameter_test_record["parameters"][0].get("property_header_candidates", {}).get("property_flags_0x38_raw_candidate") != "0x80":
             fail("SELF_TEST_FUNCTION_PARAMETER_FLAGS_PRESERVATION_FAILED")
 
+        callable_owner_types = {
+            "0x10": {"address": "0x10", "source_category": "UCLASS", "object_class": "BlueprintGeneratedClass"},
+            "0x20": {"address": "0x20", "source_category": "UCLASS", "object_class": "AnimBlueprintGeneratedClass"},
+        }
+        callable_owner_index = {0x10: "0x10", 0x20: "0x20"}
+        callable_by_owner = collections.defaultdict(list)
+        detached_callable_test = []
+        assign_function_owner(
+            {"address": "0x100", "owner_ref": "0x10"},
+            callable_owner_types, callable_owner_index, callable_by_owner, detached_callable_test,
+        )
+        assign_function_owner(
+            {"address": "0x200", "owner_ref": "0x20"},
+            callable_owner_types, callable_owner_index, callable_by_owner, detached_callable_test,
+        )
+        assign_function_owner(
+            {"address": "0x300", "owner_ref": "0x30", "owner_object_class": "Package"},
+            callable_owner_types, callable_owner_index, callable_by_owner, detached_callable_test,
+        )
+        if (
+            len(callable_by_owner["0x10"]) != 1
+            or len(callable_by_owner["0x20"]) != 1
+            or len(detached_callable_test) != 1
+            or detached_callable_test[0].get("render_scope") != "DETACHED_OUTER"
+        ):
+            fail("SELF_TEST_FUNCTION_OUTER_OWNERSHIP_ROUTING_FAILED")
+
+        generated_owner_fixture = {
+            "0x10": {"address": "0x10", "name": "BP_Test_C", "source_category": "UCLASS", "object_class": "BlueprintGeneratedClass"},
+            "0x20": {"address": "0x20", "name": "ABP_Test_C", "source_category": "UCLASS", "object_class": "AnimBlueprintGeneratedClass"},
+            "0x30": {"address": "0x30", "name": "Native_Test", "source_category": "UCLASS", "object_class": "Class"},
+        }
+        selected_generated_owners = choose_all_types(generated_owner_fixture, "UCLASS")
+        if {row["name"] for row in selected_generated_owners} != {"BP_Test_C", "ABP_Test_C", "Native_Test"}:
+            fail("SELF_TEST_GENERATED_UCLASS_INCLUSION_FAILED")
+
+        function_group_test = summarize_function_export(
+            [
+                {"object_class": "Function", "owner_object_class": "BlueprintGeneratedClass", "render_scope": "UCLASS_MEMBER"},
+                {"object_class": "Function", "owner_object_class": "AnimBlueprintGeneratedClass", "render_scope": "UCLASS_MEMBER"},
+                {"object_class": "DelegateFunction", "owner_object_class": "Package", "render_scope": "DETACHED_OUTER"},
+                {"object_class": "SparseDelegateFunction", "owner_object_class": "Package", "render_scope": "DETACHED_OUTER"},
+                {"object_class": "LuaFunction", "owner_object_class": "LuaOverridesClass", "render_scope": "UCLASS_MEMBER"},
+            ],
+            [{"object_class": "DelegateFunction"}],
+            [{"object_class": "LuaFunction", "alias_of": "0x1"}],
+        )
+        if function_group_test.get("canonical_callable_group_counts") != {
+            "ANIM_BLUEPRINT": 1,
+            "BLUEPRINT": 1,
+            "LUA_OVERRIDES": 1,
+            "PACKAGE_DELEGATE": 2,
+        }:
+            fail("SELF_TEST_CANONICAL_CALLABLE_GROUP_SUMMARY_FAILED")
+
         required_enum_test = collect_required_enum_names(
             [{"address": "0x1"}],
             {"0x1": [{
