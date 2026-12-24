@@ -255,7 +255,7 @@ def analyze(rows: list[dict]) -> list[str]:
             f"PAIR_ENTRY_TOTAL_MISMATCH={total_entries}")
     require(sum(array_status_counts.values()) == EXPECTED_ROWS,
             "ARRAY_STATUS_ROW_TOTAL_MISMATCH")
-    require(array_status_counts == {
+    require(dict(array_status_counts) == {
         "ALL_PAIR_NAMES_VALID": EXPECTED_PAIR_ROWS,
         "EMPTY_ARRAY": EXPECTED_ROWS - EXPECTED_PAIR_ROWS,
     }, f"PAIR_STATUS_CONTRACT_CHANGED={dict(array_status_counts)}")
