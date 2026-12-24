@@ -12,8 +12,8 @@ mkdir -p "$S" "$D" "$R"
 
 WORKLOG_REL="archive/docs/SILVER_PALACE_CORE_SDK_EXPLORER_WORKLOG.md"
 WORKLOG="$A/$WORKLOG_REL"
-WORKLOG_REV="0327cf922943d5c2b4606f4012b7a17ce9bfc339"
-WORKLOG_BLOB="7cd83449261a01b37918aa90def67e7b30a47b78"
+WORKLOG_REV="2f8486632abb48068ea7c1c35feb85f4562362b1"
+WORKLOG_BLOB="ffe1f566f9e858e2f49e261c5c06a4e1eee76026"
 
 SOURCE_REL="archive/source/tools/core_sdk_explorer/uenum_cpp_type_fname_data_recon_cp91.py"
 SOURCE_REV="85aa2456709b0a1545e863ba344b049dcc93faa8"
@@ -206,7 +206,7 @@ if [[ -f "$WORKLOG" ]]; then
     LOCAL_WORKLOG_BLOB="$(blob "$WORKLOG")"
     if [[ "$LOCAL_WORKLOG_BLOB" = "$WORKLOG_BLOB" ]]; then
         cmp -s "$WORKLOG" "$W/worklog_base.md"
-    elif [[ "$LOCAL_WORKLOG_BLOB" = "357b73bb151008cde7ba983c7de46ac69a0fe5a1" || "$LOCAL_WORKLOG_BLOB" = "dc02322cc181811762415bb6b84cf3e6f19c9ded" || "$LOCAL_WORKLOG_BLOB" = "41ef37cf6d513b23e932391bd5046c03a5edaec0" || "$LOCAL_WORKLOG_BLOB" = "555f09c07d097b211e1118bccdac33df987639a5" ]]; then
+    elif [[ "$LOCAL_WORKLOG_BLOB" = "7cd83449261a01b37918aa90def67e7b30a47b78" || "$LOCAL_WORKLOG_BLOB" = "357b73bb151008cde7ba983c7de46ac69a0fe5a1" || "$LOCAL_WORKLOG_BLOB" = "dc02322cc181811762415bb6b84cf3e6f19c9ded" || "$LOCAL_WORKLOG_BLOB" = "41ef37cf6d513b23e932391bd5046c03a5edaec0" || "$LOCAL_WORKLOG_BLOB" = "555f09c07d097b211e1118bccdac33df987639a5" ]]; then
         cp "$W/worklog_base.md" "$WORKLOG"
     else
         echo "LOCAL_WORKLOG_CONFLICT=$LOCAL_WORKLOG_BLOB" >&2
