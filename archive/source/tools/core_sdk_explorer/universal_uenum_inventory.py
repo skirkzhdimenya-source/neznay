@@ -115,6 +115,40 @@ def decode_cpp_type(
     return result
 
 
+def decode_raw_fname_entry(raw_hex: str) -> dict[str, Any]:
+    try:
+        raw = bytes.fromhex(raw_hex)
+    except ValueError:
+        return {"status": "INVALID_HEX"}
+    if len(raw) < 2:
+        return {"status": "SHORT_HEADER"}
+    header = int.from_bytes(raw[:2], "little")
+    wide = bool(header & 1)
+    length = header >> 6
+    payload = raw[2:]
+    expected_size = length * (2 if wide else 1)
+    if length <= 0 or len(payload) != expected_size:
+        return {
+            "status": "SIZE_MISMATCH",
+            "header": header,
+            "wide": wide,
+            "length": length,
+            "payload_bytes": len(payload),
+            "expected_payload_bytes": expected_size,
+        }
+    try:
+        value = payload.decode("utf-16le" if wide else "utf-8", errors="strict")
+    except UnicodeDecodeError:
+        return {"status": "DECODE_FAILED", "header": header}
+    return {
+        "status": "OK",
+        "header": header,
+        "wide": wide,
+        "length": length,
+        "value": value,
+    }
+
+
 def decode_pair_array(
     raw: bytes,
     count: int,
@@ -455,20 +489,10 @@ def verify_inventory(path: Path, expected_count: int, build_version: str) -> dic
                     fname_raw_hex = entry.get("fname_raw_entry_hex")
                     if not isinstance(fname_raw_hex, str) or not fname_raw_hex:
                         fail(f"UENUM_INVENTORY_RAW_FNAME_ENTRY_MISSING={name}:{entry_index}")
-                    try:
-                        fname_raw = bytes.fromhex(fname_raw_hex)
-                        if len(fname_raw) < 2:
-                            fail(f"UENUM_INVENTORY_RAW_FNAME_ENTRY_SHORT={name}:{entry_index}")
-                        fname_header = int.from_bytes(fname_raw[:2], "little")
-                        fname_wide = bool(fname_header & 1)
-                        fname_length = fname_header >> 6
-                        fname_payload = fname_raw[2:]
-                        if len(fname_payload) != fname_length * (2 if fname_wide else 1):
-                            fail(f"UENUM_INVENTORY_RAW_FNAME_LENGTH_MISMATCH={name}:{entry_index}")
-                        fname_decoded = fname_payload.decode("utf-16le" if fname_wide else "utf-8", errors="strict")
-                    except (ValueError, UnicodeDecodeError):
+                    fname_decoded = decode_raw_fname_entry(fname_raw_hex)
+                    if fname_decoded.get("status") != "OK":
                         fail(f"UENUM_INVENTORY_RAW_FNAME_ENTRY_INVALID={name}:{entry_index}")
-                    if fname_decoded != entry.get("name"):
+                    if fname_decoded.get("value") != entry.get("name"):
                         fail(f"UENUM_INVENTORY_RAW_FNAME_NAME_MISMATCH={name}:{entry_index}")
                     raw_hex = entry.get("raw_pair_bytes_hex")
                     if not isinstance(raw_hex, str) or len(raw_hex) != 32:
