@@ -199,8 +199,15 @@ def parse_all_image_infos(data):
 
 
 def image_segment_for(image, address, size=1):
-    for segment in image["segments"]:
-        if segment["vmaddr"] <= address and address + size <= segment["vmaddr"] + (1 << 64) - 1:
+    ordered = sorted(image["segments"], key=lambda segment: segment["vmaddr"])
+    for index, segment in enumerate(ordered):
+        start = segment["vmaddr"]
+        end = ordered[index + 1]["vmaddr"] if index + 1 < len(ordered) else None
+        if address < start:
+            continue
+        if end is not None and address + size > end:
+            continue
+        if end is None or address < end:
             return segment["name"]
     return None
 
