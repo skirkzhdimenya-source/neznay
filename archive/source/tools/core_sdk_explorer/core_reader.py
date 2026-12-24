@@ -606,6 +606,25 @@ def parse_embedded_image_identity(space: CoreAddressSpace, image: dict[str, Any]
     }
 
 
+def select_image_header_candidates(
+    space: CoreAddressSpace,
+    images: list[dict[str, Any]],
+) -> list[tuple[dict[str, Any], str]]:
+    candidates: list[tuple[dict[str, Any], str]] = []
+    seen_addresses: set[int] = set()
+    for image in images:
+        address = image["load_address"]
+        mapping_status, _ = space.classify(address)
+        executing = image["currently_executing"] == 1
+        if not executing and mapping_status != "FILE_BACKED":
+            continue
+        if address in seen_addresses:
+            continue
+        seen_addresses.add(address)
+        candidates.append((image, mapping_status))
+    return candidates
+
+
 class CoreFile:
     def __init__(self, path: str | os.PathLike[str]):
         self.path = Path(path).expanduser()
@@ -637,20 +656,25 @@ class CoreFile:
                 self.data, self.parsed["notes"]
             )
             if self.image_infos["status"] == "OK":
-                for image in self.image_infos["entries"]:
-                    if image["currently_executing"] != 1:
-                        continue
+                candidates = select_image_header_candidates(
+                    self.address_space, self.image_infos["entries"]
+                )
+                for image, mapping_status in candidates:
+                    executing = image["currently_executing"] == 1
                     try:
                         identity = parse_embedded_image_identity(self.address_space, image)
                         identity["image_index"] = image["index"]
-                        identity["currently_executing"] = True
+                        identity["currently_executing"] = executing
+                        identity["header_mapping_status"] = mapping_status
+                        identity["identity_status"] = "PASS"
                         self.embedded_images.append(identity)
                     except (CoreFormatError, KeyError) as exc:
                         self.embedded_images.append({
                             "image_index": image["index"],
                             "path": image.get("path"),
                             "uuid": image.get("uuid"),
-                            "currently_executing": True,
+                            "currently_executing": executing,
+                            "header_mapping_status": mapping_status,
                             "identity_status": "UNRESOLVED",
                             "error": str(exc),
                         })
@@ -711,17 +735,24 @@ def inspect_core(path: str | os.PathLike[str]) -> list[str]:
             f"ALL_IMAGE_INFOS_COUNT={core.image_infos.get('image_count', 0)}",
             f"ALL_IMAGE_INFOS_NOTE_COUNT={core.image_infos.get('note_count', 0)}",
             *([f"ALL_IMAGE_INFOS_ERROR={core.image_infos['error']}"] if core.image_infos.get("error") else []),
-            f"EXECUTING_IMAGE_COUNT={sum(1 for item in core.embedded_images if item.get('currently_executing'))}",
+            f"EXECUTING_IMAGE_COUNT={sum(1 for item in core.image_infos.get('entries', []) if item.get('currently_executing') == 1)}",
+            f"IMAGE_HEADER_PROBE_CANDIDATE_COUNT={len(core.embedded_images)}",
+            f"IMAGE_IDENTITY_PASS_COUNT={sum(1 for item in core.embedded_images if item.get('identity_status') == 'PASS')}",
+            f"IMAGE_IDENTITY_UNRESOLVED_COUNT={sum(1 for item in core.embedded_images if item.get('identity_status') == 'UNRESOLVED')}",
         ])
         for image in core.embedded_images:
             if image.get("identity_status") == "UNRESOLVED":
                 lines.append(
-                    f"EXECUTING_IMAGE index={image['image_index']} status=UNRESOLVED "
+                    f"IMAGE_IDENTITY index={image['image_index']} status=UNRESOLVED "
+                    f"currently_executing={int(image['currently_executing'])} "
+                    f"header_mapping={image['header_mapping_status']} "
                     f"uuid={image.get('uuid')} error={image.get('error')}"
                 )
             else:
                 lines.append(
-                    f"EXECUTING_IMAGE index={image['image_index']} status=PASS "
+                    f"IMAGE_IDENTITY index={image['image_index']} status=PASS "
+                    f"currently_executing={int(image['currently_executing'])} "
+                    f"header_mapping={image['header_mapping_status']} "
                     f"uuid={image['uuid']} preferred_text=0x{image['preferred_text_base']:X} "
                     f"runtime_text=0x{image['runtime_text_base']:X} slide=0x{image['slide']:X} "
                     f"path={image.get('path')}"
@@ -873,11 +904,20 @@ def self_test() -> None:
     if optional_infos["status"] != "UNSUPPORTED" or optional_infos["entries"]:
         fail("SELF_TEST_IMAGE_INFOS_OUT_OF_FILE_OFFSET_REJECTED_FAILED")
 
+    selected = select_image_header_candidates(space, [
+        {"index": 0, "load_address": 0x1000, "currently_executing": 0},
+        {"index": 1, "load_address": 0x2000, "currently_executing": 0},
+        {"index": 2, "load_address": 0x2000, "currently_executing": 1},
+    ])
+    if [image["index"] for image, _ in selected] != [0, 2]:
+        fail("SELF_TEST_IMAGE_HEADER_SELECTION_IGNORES_EXECUTING_FLAG_FAILED")
+
     print("CORE_READER_MACHO_SELF_TEST=PASS")
     print("CORE_READER_ADDRESS_SPACE_SELF_TEST=PASS")
     print("CORE_READER_BOUNDS_SELF_TEST=PASS")
     print("CORE_READER_IMAGE_INFOS_OPTIONAL_SELF_TEST=PASS")
     print("CORE_READER_IMAGE_INFOS_ABSOLUTE_OFFSETS_SELF_TEST=PASS")
+    print("CORE_READER_IMAGE_HEADER_SELECTION_SELF_TEST=PASS")
 
 
 def main() -> None:
