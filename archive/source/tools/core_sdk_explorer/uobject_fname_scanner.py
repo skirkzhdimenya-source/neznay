@@ -1007,7 +1007,7 @@ def main() -> None:
         return
     if args.core is None or args.build_version is None:
         parser.error("--core and --build-version are required unless --self-test is used")
-    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
     report_path = args.report or (
         REPORT_ROOT / f"SilverPalace_UObject_FName_Scanner_U3_{args.build_version}_{stamp}.txt"
     )
