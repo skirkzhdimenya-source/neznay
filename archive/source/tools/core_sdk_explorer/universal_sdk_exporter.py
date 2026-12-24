@@ -1202,6 +1202,68 @@ def validate_output_readback(
         fail("SDK_JSON_DUPLICATE_ENUM_NAME_CASEFOLD")
     if any(not isinstance(item.get("entries"), list) for item in payload.get("enums", [])):
         fail("SDK_JSON_ENUM_ENTRIES_MISSING")
+    raw_enum_rows = payload.get("enum_inventory_rows", [])
+    if not isinstance(raw_enum_rows, list) or len(raw_enum_rows) != payload.get("uenum_inventory_record_count"):
+        fail("SDK_JSON_RAW_UENUM_INVENTORY_COUNT_MISMATCH")
+    enum_registry_indices = set()
+    enum_object_addresses = set()
+    raw_enum_entry_count = 0
+    enum_row_names = set()
+    for enum_row in raw_enum_rows:
+        enum_name = enum_row.get("enum")
+        enum_index = enum_row.get("registry_index")
+        enum_address = normalize_address(enum_row.get("object_va"))
+        if not isinstance(enum_name, str) or not enum_name:
+            fail("SDK_JSON_RAW_UENUM_NAME_INVALID")
+        if not isinstance(enum_index, int) or enum_index in enum_registry_indices:
+            fail(f"SDK_JSON_RAW_UENUM_REGISTRY_INDEX_DUPLICATE={enum_index!r}")
+        if not enum_address or enum_address in enum_object_addresses:
+            fail(f"SDK_JSON_RAW_UENUM_OBJECT_ADDRESS_DUPLICATE={enum_address!r}")
+        if enum_row.get("registry_item_verification") != "VERIFIED":
+            fail(f"SDK_JSON_RAW_UENUM_REGISTRY_RECIPROCITY_MISSING={enum_name}")
+        if not isinstance(enum_row.get("registry_object_header_raw_hex"), str) or len(enum_row["registry_object_header_raw_hex"]) != 80:
+            fail(f"SDK_JSON_RAW_UENUM_OBJECT_HEADER_MISSING={enum_name}")
+        if not isinstance(enum_row.get("fuobject_item_raw_hex"), str):
+            fail(f"SDK_JSON_RAW_UENUM_FUOBJECTITEM_MISSING={enum_name}")
+        enum_registry_indices.add(enum_index)
+        enum_object_addresses.add(enum_address)
+        enum_row_names.add(enum_name.casefold())
+        entries = enum_row.get("entries")
+        if not isinstance(entries, list):
+            fail(f"SDK_JSON_RAW_UENUM_ENTRIES_MISSING={enum_name}")
+        pair_status = enum_row.get("pair_array_status")
+        if pair_status == "ALL_PAIR_NAMES_VALID":
+            if len(entries) != enum_row.get("names_array_num"):
+                fail(f"SDK_JSON_RAW_UENUM_ENTRY_COUNT_MISMATCH={enum_name}")
+            for entry_index, entry in enumerate(entries):
+                raw_hex = entry.get("raw_pair_bytes_hex")
+                if entry.get("index") != entry_index or not isinstance(raw_hex, str) or len(raw_hex) != 32:
+                    fail(f"SDK_JSON_RAW_UENUM_ENTRY_RAW_MISSING={enum_name}:{entry_index}")
+                raw_pair = bytes.fromhex(raw_hex)
+                entry_id = entry.get("entry_id")
+                number = entry.get("fname_number_raw")
+                value = entry.get("value_signed")
+                if (
+                    not isinstance(entry_id, int)
+                    or not isinstance(number, int)
+                    or not isinstance(value, int)
+                    or int.from_bytes(raw_pair[:4], "little") != entry_id
+                    or int.from_bytes(raw_pair[4:8], "little") != number
+                    or int.from_bytes(raw_pair[8:16], "little", signed=True) != value
+                ):
+                    fail(f"SDK_JSON_RAW_UENUM_ENTRY_DECODE_MISMATCH={enum_name}:{entry_index}")
+            raw_enum_entry_count += len(entries)
+        elif pair_status == "EMPTY_ARRAY":
+            if enum_row.get("names_array_num") != 0 or entries:
+                fail(f"SDK_JSON_RAW_UENUM_EMPTY_ARRAY_INVALID={enum_name}")
+        else:
+            fail(f"SDK_JSON_RAW_UENUM_PAIR_STATUS_INVALID={enum_name}:{pair_status}")
+    rendered_enum_addresses = {
+        normalize_address(item.get("address"))
+        for item in payload.get("enums", [])
+    }
+    if not rendered_enum_addresses.issubset(enum_object_addresses):
+        fail("SDK_JSON_RENDERED_ENUM_NOT_IN_RAW_INVENTORY")
     detached_functions = payload.get("detached_functions", [])
     all_function_records = [
         function
@@ -1256,6 +1318,10 @@ def validate_output_readback(
         "nested_field_memberships": nested_occurrences,
         "function_parameter_memberships": parameter_occurrences,
         "enums": len(enum_names),
+        "raw_enum_objects": len(raw_enum_rows),
+        "raw_enum_entries": raw_enum_entry_count,
+        "raw_enum_unique_names_casefold": len(enum_row_names),
+        "raw_enum_duplicate_name_rows": len(raw_enum_rows) - len(enum_row_names),
         "functions": sum(len(item.get("functions", [])) for item in types)
             + len(detached_functions),
         "aliases": len(payload.get("function_aliases", [])),
@@ -1622,8 +1688,11 @@ def export_sdk(
     )
     if not header_readback.startswith("// SILVER PALACE UNIVERSAL SDK EXPORTER — U6\n"):
         fail("SDK_HEADER_READBACK_SIGNATURE_MISMATCH")
-    if not header_readback.startswith("// SILVER PALACE UNIVERSAL SDK EXPORTER — U6\n") or "#pragma once" not in header_readback:
-        fail("SDK_HEADER_READBACK_CONTENT_MISMATCH")
+    if (
+        "#pragma once" not in header_readback
+        or "UEnum declarations below are comment-only candidates" not in header_readback
+    ):
+        fail("SDK_HEADER_READBACK_CONTENT_OR_CONFIDENCE_MISMATCH")
     input_core_identity = manifest.get("source_core", {})
     summary = {
         "catalog": catalog_summary,
