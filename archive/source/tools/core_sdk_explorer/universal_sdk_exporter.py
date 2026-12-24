@@ -1610,10 +1610,10 @@ def validate_output_readback(
         fail("SDK_JSON_FIELD_POPULATION_SUMMARY_MISMATCH")
     if payload.get("uenum_inventory_record_count") != len(raw_enum_rows):
         fail("SDK_JSON_UENUM_POPULATION_SUMMARY_MISMATCH")
-    if payload.get("unresolved_type_dependencies") and (
-        len(payload.get("unresolved_type_dependencies")) != payload.get("unresolved_type_dependency_count", len(payload.get("unresolved_type_dependencies")))
-    ):
+    if payload.get("unresolved_type_dependency_count") != len(payload.get("unresolved_type_dependencies", [])):
         fail("SDK_JSON_UNRESOLVED_DEPENDENCY_SUMMARY_MISMATCH")
+    if payload.get("selected_enum_count") != len(payload.get("enums", [])):
+        fail("SDK_JSON_ENUM_POPULATION_SUMMARY_MISMATCH")
     function_summary = payload.get("function_export_summary") or {}
     if (
         function_summary.get("rendered_member_functions")
@@ -2016,7 +2016,9 @@ def export_sdk(
         "selected_class_roots": len(class_roots),
         "selected_struct_roots": len(struct_roots),
         "dependency_type_count": len(dependency_rows),
+        "unresolved_type_dependency_count": len(unresolved_dependencies),
         "field_count": sum(len(item.get("fields", [])) for item in type_records),
+        "selected_enum_count": len(rendered_enum_records),
         "function_export_summary": {
             **function_summary,
             "rendered_member_functions": sum(len(item.get("functions", [])) for item in type_records),
