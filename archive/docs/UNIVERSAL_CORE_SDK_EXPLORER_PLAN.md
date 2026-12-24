@@ -4,7 +4,7 @@
 - **Дата фиксации:** 2026-12-24
 - **Репозиторий:** skirkzhdimenya-source/neznay
 - **Основная ветка:** main
-- **Статус:** U0–U6 завершены и приняты в пределах dual-build проверки универсального exporter на эталонных core 1.0.0.31 и 1.0.0.41. U7 CLI опубликован; первый runtime dual-core regression дошёл до U6 SDK, но выявил чрезмерно строгую привязку fixture к gzip bytes для run-scoped Catalog и отдельный дефект копирования Artifact Manifest. Исправления опубликованы; повторная runtime-проверка и финальная приёмка U7 ожидаются. `STAGE5_SDK_EXPORT_AUTHORIZED=NO`.
+- **Статус:** U0–U6 завершены и приняты в пределах dual-build проверки универсального exporter на эталонных core 1.0.0.31 и 1.0.0.41. U7 исправлен после первого regression; отдельные `--only-stage U6_SDK` запуски на обеих сборках PASS, включая JSON/HPP readback и локальную архивацию. Полный dual-core U7 regression и финальная приёмка ещё ожидаются. `STAGE5_SDK_EXPORT_AUTHORIZED=NO`.
 - **Главный принцип:** один универсальный движок для всех сборок Silver Palace; различия сборок описываются профилями и, только при доказанной необходимости, небольшими адаптерами.
 
 ---
@@ -461,9 +461,13 @@ CLI последовательно вызывает U1 Core Reader, U2 Build Det
 
 **Текущий статус:** 24.12.2026 выполнен первый полный runtime regression `20261224_214745_82527`. В обеих сборках U1, U2, U3, U4, U5 и U6_ENUM завершились PASS; U7 self-test suite также PASS. U6 SDK остановился на `U5_CATALOG_FIXTURE_SIZE_MISMATCH`: run-scoped Catalog имеет иной сжатый размер, чем исторический canonical golden input (`.31`: 36 753 873 vs 36 753 885 bytes; `.41`: 36 352 915 vs 36 352 898 bytes). Это не доказывает различие decompressed payload; U6 ранее содержал глубокую проверку схемы/строк/связей и same-core identity, но ошибочно применял exact gzip pin ко всем путям этой build version. Исправление ограничивает exact byte/SHA pin только canonical golden path и сохраняет все semantic/provenance checks для regenerated Catalog. Отдельно исправлено копирование U7 Artifact Manifest в local mirror перед readback. Первый запуск не считается PASS; исправления ещё не прошли пользовательский self-test/runtime test.
 
+Затем выполнены изолированные диагностические прогоны `--only-stage U6_SDK` на уже сохранённых U5 Catalog/U6 UEnum Inventory из первого запуска: `.31` — run `20261224_223838_U6SDK31`, `.41` — run `20261224_223838_U6SDK41`. На обеих сборках `U6_RUN_STATUS=PASS`, `JSON_SCHEMA_AND_POPULATION_READBACK=PASS`, `HEADER_READBACK=PASS`, unresolved dependencies=0, `U7_PIPELINE_STATUS=PASS`, `CORE_FILE_METADATA_UNCHANGED=YES`, `LOCAL_ARCHIVE_READBACK=PASS`. `.31`: 815 типов, 6 575 полей, 2 290 member functions, 322 enum. `.41`: 816 типов, 6 583 поля, 2 290 member functions, 321 enum. Все 3 243 raw UEnum objects / 20 434 entries на каждой версии прошли U6 inventory cross-check; C++ identifier collisions по-прежнему явно зарегистрированы (Preview `.31`: 18 field groups; `.41`: 1 type и 30 field groups), compiler validation не выполнялась. Обе диагностические папки, отчёты, finalization receipts и terminal logs опубликованы; пользовательский Terminal подтвердил Git blob readback всех 14 объектов stage-only commit. Это закрывает U6_SDK diagnostic gate, но stage-only не заменяет полный U7 regression и не является U7 acceptance.
+
+
 ### Следующий разрешённый шаг
 
-Сначала выполнить диагностический `--only-stage U6_SDK` отдельно для `.31` и `.41`, используя уже созданные в run `20261224_214745_82527` U5 Catalog и U6 UEnum Inventory; это проверит исправленную fixture policy и U7 архивирование без повторного чтения core через U1–U5. Затем проверить self-test/runtime результаты и при необходимости выполнить полный dual-core `--regression` для финальной U7 acceptance. Сохранить terminal logs, receipts, local mirror, GitHub push и blob/byte readback. Не принимать U7 до PASS обеих сборок и всех архивных/core immutability gates. Без отдельного решения пользователя Stage 5 SDK Export не запускать.
+Выполнить один полный `--regression` для `.31` и `.41` с текущей версией main. Проверить self-tests, все U1–U6 этапы на обеих сборках, aggregate, SDK Preview readback, неизменность core, локальные mirrors, terminal logs и finalization receipts. Не принимать U7 до PASS обеих сборок и всех архивных/core immutability gates. Stage 5 SDK Export не запускать без отдельного решения пользователя.
+
 ---
 
 ## 8. Критерий окончания всего плана
