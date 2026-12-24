@@ -420,7 +420,14 @@ def nested_field_cpp_type(nested: dict[str, Any], depth: int = 0) -> tuple[str, 
         return wrappers[field_class].format(target_name), note
 
     if field_class in {"ClassProperty", "SoftClassProperty"}:
-        return ("UClass*" if field_class == "ClassProperty" else "TSoftClassPtr<UObject>"), "nested class property meta-type retained as generic"
+        target = nested_type_target(nested, "+0x78", {"Class"})
+        if field_class == "ClassProperty":
+            if target:
+                return f"TSubclassOf<{cpp_ident(target, 'UObject')}>", f"nested class reference={target}"
+            return "UClass*", "nested class property meta-type retained as generic"
+        target_name = cpp_ident(target, "UObject") if target else "UObject"
+        note = f"nested class reference={target}" if target else "nested class reference not resolved"
+        return f"TSoftClassPtr<{target_name}>", note
 
     if field_class == "InterfaceProperty":
         target = nested_type_target(nested, "+0x70", {"Class"})
@@ -682,7 +689,11 @@ def add_parent_chain(selected: list[dict[str, Any]], types: dict[str, dict[str, 
     return ordered, roots
 
 
-def build_enum_rows(path: Path, limit: int, required_names: list[str] | None = None) -> tuple[list[dict[str, Any]], list[str]]:
+def build_enum_rows(
+    path: Path,
+    limit: int,
+    required_names: list[str] | None = None,
+) -> tuple[list[dict[str, Any]], list[str], list[str]]:
     rows = read_jsonl_gzip(path, "CP96")
     enums = [
         row for row in rows
@@ -690,7 +701,7 @@ def build_enum_rows(path: Path, limit: int, required_names: list[str] | None = N
     ]
     enums.sort(key=lambda row: row["enum"].casefold())
     if required_names is None:
-        return enums[:limit], []
+        return enums[:limit], [], []
 
     by_name: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
     for row in enums:
@@ -698,6 +709,7 @@ def build_enum_rows(path: Path, limit: int, required_names: list[str] | None = N
 
     selected = []
     missing = []
+    ambiguous = []
     for name in sorted(set(required_names), key=str.casefold):
         matches = by_name.get(name.casefold(), [])
         if len(matches) == 1:
@@ -705,8 +717,9 @@ def build_enum_rows(path: Path, limit: int, required_names: list[str] | None = N
         elif not matches:
             missing.append(name)
         else:
-            missing.append(name)
-    return selected, missing
+            ambiguous.append(name)
+    return selected, missing, ambiguous
+
 
 
 def collect_required_enum_names(type_rows: list[dict[str, Any]], fields_by_owner: dict[str, list[dict[str, Any]]]) -> list[str]:
@@ -728,22 +741,30 @@ def _normalized_type_address(value: Any) -> str | None:
     return f"0x{parsed:X}" if parsed is not None else None
 
 
-def collect_struct_dependency_rows(type_rows: list[dict[str, Any]], fields_by_owner: dict[str, list[dict[str, Any]]], types: dict[str, dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+def collect_referenced_type_rows(
+    type_rows: list[dict[str, Any]],
+    fields_by_owner: dict[str, list[dict[str, Any]]],
+    types: dict[str, dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     by_address = {
         _normalized_type_address(row.get("address")): row
         for row in types.values()
         if _normalized_type_address(row.get("address")) is not None
     }
-    by_name: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    by_name: dict[str, dict[str, list[dict[str, Any]]]] = collections.defaultdict(
+        lambda: collections.defaultdict(list)
+    )
     for row in types.values():
-        if row.get("source_category") == "USCRIPTSTRUCT":
-            by_name[str(row.get("name") or "").casefold()].append(row)
+        category = row.get("source_category")
+        name = str(row.get("name") or "").casefold()
+        if category in {"UCLASS", "USCRIPTSTRUCT"} and name:
+            by_name[category][name].append(row)
 
     included = {row.get("address") for row in type_rows}
     pending = list(type_rows)
     processed = set()
-    dependencies = []
-    unresolved = []
+    dependencies: list[dict[str, Any]] = []
+    unresolved: list[dict[str, Any]] = []
     unresolved_seen = set()
 
     while pending:
@@ -753,44 +774,48 @@ def collect_struct_dependency_rows(type_rows: list[dict[str, Any]], fields_by_ow
             continue
         processed.add(owner_address)
 
-        candidates = []
+        candidates: list[tuple[Any, Any, str, Any]] = []
         for field in fields_by_owner.get(owner_address, []):
-            if field.get("field_class") == "StructProperty":
-                for ref in field.get("references", []):
-                    if ref.get("target_kind") == "USCRIPTSTRUCT" and ref.get("target_name"):
-                        candidates.append((ref.get("target_address"), ref.get("target_name"), field.get("field_name")))
+            field_name = field.get("field_name")
+
+            for ref in field.get("references", []):
+                category = ref.get("target_kind")
+                name = ref.get("target_name")
+                if category in {"UCLASS", "USCRIPTSTRUCT"} and name and str(name) != "Class":
+                    candidates.append((ref.get("target_address"), name, category, field_name))
 
             for child in iter_nested_tree(field.get("nested", [])):
-                if child.get("nested_field_class") == "StructProperty":
-                    target = nested_type_target(child, "+0x70", {"ScriptStruct"})
-                    if target:
-                        pointer = next(
-                            (record for record in nested_pointer_records(child)
-                             if record.get("offset") == "+0x70"
-                             and record.get("kind") == "ScriptStruct"
-                             and record.get("name") == target),
-                            {},
-                        )
-                        candidates.append((pointer.get("va"), target, field.get("field_name")))
+                for pointer in nested_pointer_records(child):
+                    name = pointer.get("name")
+                    kind = pointer.get("kind")
+                    if not name or name == "Class":
+                        continue
+                    if kind == "Class":
+                        candidates.append((pointer.get("va"), name, "UCLASS", field_name))
+                    elif kind == "ScriptStruct":
+                        candidates.append((pointer.get("va"), name, "USCRIPTSTRUCT", field_name))
 
-        for address, name, field_name in candidates:
+        for address, name, category, field_name in candidates:
             address_key = _normalized_type_address(address)
             target_row = by_address.get(address_key) if address_key else None
+            if target_row is not None and target_row.get("source_category") != category:
+                target_row = None
             if target_row is None:
-                matches = by_name.get(str(name).casefold(), [])
+                matches = by_name.get(category, {}).get(str(name).casefold(), [])
                 target_row = matches[0] if len(matches) == 1 else None
+
             if target_row is None:
-                key = (owner.get("name"), field_name, str(name), str(address))
+                key = (owner.get("name"), field_name, category, str(name), str(address))
                 if key not in unresolved_seen:
                     unresolved_seen.add(key)
                     unresolved.append({
                         "owner_type": owner.get("name"),
                         "field_name": field_name,
+                        "target_category": category,
                         "target_name": name,
                         "target_address": address,
+                        "status": "UNRESOLVED_OR_AMBIGUOUS",
                     })
-                continue
-            if target_row.get("source_category") != "USCRIPTSTRUCT":
                 continue
 
             chain, _ = add_parent_chain([target_row], types)
@@ -803,7 +828,6 @@ def collect_struct_dependency_rows(type_rows: list[dict[str, Any]], fields_by_ow
                 pending.append(dependency)
 
     return dependencies, unresolved
-
 
 
 
@@ -1056,7 +1080,7 @@ def run_export(args: argparse.Namespace) -> None:
                 seen.add(row["address"])
                 selected_type_rows.append(row)
 
-        dependency_type_rows, unresolved_struct_dependencies = collect_struct_dependency_rows(
+        dependency_type_rows, unresolved_type_dependencies = collect_referenced_type_rows(
             selected_type_rows, fields_by_owner, types
         )
         for row in dependency_type_rows:
@@ -1069,7 +1093,7 @@ def run_export(args: argparse.Namespace) -> None:
             fail(f"RUNTIME_SLIDE_NOT_CONFIGURED={args.profile}")
         functions_by_owner = load_functions(types, Path(required_paths["cp39_jsonl_gz"]).expanduser(), slide)
         required_enum_names = collect_required_enum_names(selected_type_rows, fields_by_owner)
-        enum_rows, missing_enum_names = build_enum_rows(
+        enum_rows, missing_enum_names, ambiguous_enum_names = build_enum_rows(
             Path(required_paths["cp96_jsonl_gz"]).expanduser(),
             args.limit_enums,
             required_enum_names,
@@ -1138,8 +1162,9 @@ def run_export(args: argparse.Namespace) -> None:
             "enums": enum_records,
             "required_enum_names": required_enum_names,
             "missing_enum_names": missing_enum_names,
-            "struct_dependency_count": len(dependency_type_rows),
-            "unresolved_struct_dependencies": unresolved_struct_dependencies,
+            "ambiguous_enum_names": ambiguous_enum_names,
+            "referenced_type_dependency_count": len(dependency_type_rows),
+            "unresolved_type_dependencies": unresolved_type_dependencies,
             "known_synthetic_owner_exceptions": known_exception_records,
             "notes": [
                 "PropertiesSize +0x58 is a candidate, not confirmed allocation extent.",
@@ -1171,14 +1196,15 @@ def run_export(args: argparse.Namespace) -> None:
             f"PREVIEW_CLASS_NAMES={class_names}",
             f"PREVIEW_STRUCT_ROOTS={len(struct_roots)}",
             f"PREVIEW_STRUCT_NAMES={struct_names}",
-            f"TYPES_INCLUDING_PARENT_DEPENDENCIES={len(type_records)}",
+            f"TYPES_INCLUDING_PARENT_AND_REFERENCED_DEPENDENCIES={len(type_records)}",
             f"FUNCTIONS_FOR_INCLUDED_TYPES={len(selected_functions)}",
             f"ENUMS_PREVIEWED={len(enum_records)}",
             f"ENUM_ENTRIES_PREVIEWED={sum(len(x['entries']) for x in enum_records)}",
             f"ENUMS_REQUIRED_BY_REFERENCES={required_enum_names}",
             f"ENUMS_MISSING_FROM_CP96={missing_enum_names}",
-            f"STRUCT_DEPENDENCIES_ADDED={len(dependency_type_rows)}",
-            f"STRUCT_DEPENDENCIES_UNRESOLVED={unresolved_struct_dependencies}",
+            f"ENUMS_AMBIGUOUS_IN_CP96={ambiguous_enum_names}",
+            f"REFERENCED_TYPE_DEPENDENCIES_ADDED={len(dependency_type_rows)}",
+            f"REFERENCED_TYPE_DEPENDENCIES_UNRESOLVED={unresolved_type_dependencies}",
             f"KNOWN_SYNTHETIC_EXCEPTIONS_EXCLUDED_FROM_MEMBER_RENDERING={known_exception_records}",
             f"IMAGE_PREFERRED_BASE={fmt_address(profile['image'].get('preferred_base'))}",
             f"RUNTIME_SLIDE={fmt_address(slide)}",
@@ -1338,13 +1364,22 @@ def main() -> None:
             }],
             "0x2": [],
         }
-        dependency_rows, unresolved_rows = collect_struct_dependency_rows(
-            [dependency_types["0x1"]], dependency_fields, dependency_types
+        dependency_types["0x3"] = {
+            "address": "0x3", "name": "ReferencedComponent",
+            "source_category": "UCLASS", "super_struct_ref": None,
+        }
+        dependency_fields["0x1"][0]["references"].append({
+            "target_kind": "UCLASS",
+            "target_name": "ReferencedComponent",
+            "target_address": "0x3",
+        })
+        dependency_rows, unresolved_rows = collect_referenced_type_rows(
+            [dependency_types["0x1"]], dependency_types, dependency_fields
         )
-        if [row["name"] for row in dependency_rows] != ["Dependency"] or unresolved_rows:
-            fail("SELF_TEST_STRUCT_DEPENDENCY_CLOSURE_FAILED")
+        if [row["name"] for row in dependency_rows] != ["Dependency", "ReferencedComponent"] or unresolved_rows:
+            fail("SELF_TEST_REFERENCED_TYPE_DEPENDENCY_CLOSURE_FAILED")
 
-        print("STAGE5_CONTAINER_AND_DEPENDENCY_TESTS=PASS")
+        print("STAGE5_CONTAINER_ENUM_AND_TYPE_DEPENDENCY_TESTS=PASS")
         print("STAGE5_SELF_TEST=PASS")
         return
 
