@@ -10787,3 +10787,16 @@ Use CP88's exact CP1/CP3/CP6 producers and the same pinned core/registry fingerp
 - Both FName and int64 arrays are read independently. The report distinguishes full name decoding, pointer mapping/alignment, and raw numeric contents. Reading bytes as int64 alone is not semantic proof.
 - CP90R1 archival supplement is part of the CP91 runner because the original run's finalization receipt was absent from the current GitHub tree; its historical report/log are retained unchanged.
 - `UENUM_VALUES_STORAGE=UNKNOWN` and all target member names/offsets remain unpromoted pending CP91 evidence.
+
+## CP90R1 archival supplement and CP91 execution (20261224_093430_30406)
+
+- CP90R1 report and terminal log were verified from GitHub and synchronized locally with exact Git blob and byte checks. The original finalization receipt was absent from the current GitHub tree; this runner added a clearly labelled archival supplement without rewriting historical artifacts.
+- CP90R1 remains execution PASS only. Its name-decode hits do not validate numeric values. The +0x30 candidate is consistent with a CppType FString; +0x40 is tested separately by CP91.
+- CP90R1 supplement: `archive/reports/probes/SilverPalace_UEnum_CP90R1_Archival_Supplement_20261224_093430_30406_bb7047b39de195d76024fd189ead05680c7e1c7e.txt`; bytes `1447`; SHA-256 `f782a72bf90b602977c5ca045af6d04c50a830b71ecc7ff34fe6a6189a71ed92`; Git blob `bb7047b39de195d76024fd189ead05680c7e1c7e`.
+- CP91 source: `archive/source/tools/core_sdk_explorer/uenum_cpp_type_fname_data_recon_cp91.py`; Git blob `dbefc5d80fb35a1a3cdf55a47cf34d12f7723332`; immutable source commit `85aa2456709b0a1545e863ba344b049dcc93faa8`.
+- CP91 status: `PASS`; exit code `0`.
+- CP91 report: `archive/reports/probes/SilverPalace_UEnum_CppType_FNameData_Recon_CP91_20261224_093430_30406_bcda21e842c214248f36d308c087deac442091ab.txt`; bytes `53137`; SHA-256 `a48e026ad9c737ce6f75453bc10165548944005895c20707c509cda7a48dce30`; Git blob `bcda21e842c214248f36d308c087deac442091ab`.
+- CP91 finalization receipt: `archive/reports/probes/SilverPalace_UEnum_CppType_FNameData_Recon_CP91_20261224_093430_30406_finalization_cda50ad933d5c267b231ffa2f0230d6925917adf.txt`; bytes `2909`; SHA-256 `32432e968659b12838d953b61c027dd6a3191316394fef50f5e984722e9d32b3`; Git blob `cda50ad933d5c267b231ffa2f0230d6925917adf`.
+- CP91 terminal log: `archive/reports/probes/SilverPalace_UEnum_CppType_FNameData_Recon_CP91_20261224_093430_30406_terminal_e9dfb6b1500df9a815674726bf0d96f74404a90f.txt`; bytes `58294`; SHA-256 `8f4cfef9dc3fe434642a20cd500de810ce983d77eaff44d3cbf1b1588997c100`; Git blob `e9dfb6b1500df9a815674726bf0d96f74404a90f`.
+- All CP91 core access was O_RDONLY / ACCESS_READ; no new capture, process attach, live read, game write, IDA or SQLite access.
+- `UENUM_VALUES_STORAGE` remains `UNKNOWN` unless CP91 independently supports the numeric array.
