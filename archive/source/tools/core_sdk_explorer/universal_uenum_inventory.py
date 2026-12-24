@@ -139,6 +139,9 @@ def decode_pair_array(
             "fname_number_raw": number,
             "name_status": name_status,
             "name": name,
+            "fname_block_index": decoded.get("block_index"),
+            "fname_offset_bytes": decoded.get("offset_bytes"),
+            "fname_raw_entry_hex": decoded.get("raw_entry_hex"),
             "value_signed": value,
             "value_hex": f"0x{(value & 0xFFFFFFFFFFFFFFFF):016X}",
             "raw_pair_bytes_hex": raw[index * 16:(index + 1) * 16].hex(),
@@ -409,6 +412,33 @@ def verify_inventory(path: Path, expected_count: int, build_version: str) -> dic
             class_counts[enum_class] += 1
             cpp_status_counts[cpp_type_status] += 1
             pair_status_counts[pair_status] += 1
+            if row.get("registry_item_verification") != "VERIFIED":
+                fail(f"UENUM_INVENTORY_REGISTRY_RECIPROCITY_MISSING={name!r}")
+            try:
+                header_raw = bytes.fromhex(row.get("registry_object_header_raw_hex") or "")
+                item_raw = bytes.fromhex(row.get("fuobject_item_raw_hex") or "")
+            except ValueError:
+                fail(f"UENUM_INVENTORY_REGISTRY_RAW_BYTES_INVALID={name!r}")
+            if len(header_raw) != scanner.OBJECT_HEADER_SIZE:
+                fail(f"UENUM_INVENTORY_REGISTRY_HEADER_SIZE_INVALID={name!r}")
+            item_stride = row.get("item_stride")
+            item_pointer_offset = row.get("item_pointer_offset")
+            if not isinstance(item_stride, int) or len(item_raw) != item_stride:
+                fail(f"UENUM_INVENTORY_FUOBJECT_ITEM_SIZE_INVALID={name!r}")
+            if not isinstance(item_pointer_offset, int) or item_pointer_offset < 0 or item_pointer_offset + 8 > item_stride:
+                fail(f"UENUM_INVENTORY_FUOBJECT_POINTER_OFFSET_INVALID={name!r}")
+            object_va = int(object_address, 16) if isinstance(object_address, str) else -1
+            class_va = int(row.get("class_va", "0"), 16)
+            if struct.unpack_from("<i", header_raw, 0x0C)[0] != registry_index:
+                fail(f"UENUM_INVENTORY_REGISTRY_HEADER_INDEX_MISMATCH={name!r}")
+            if struct.unpack_from("<Q", header_raw, 0x10)[0] != class_va:
+                fail(f"UENUM_INVENTORY_REGISTRY_HEADER_CLASS_MISMATCH={name!r}")
+            if struct.unpack_from("<I", header_raw, 0x18)[0] != row.get("fname_entry_id"):
+                fail(f"UENUM_INVENTORY_REGISTRY_HEADER_FNAME_ID_MISMATCH={name!r}")
+            if struct.unpack_from("<I", header_raw, 0x1C)[0] != row.get("fname_number_raw"):
+                fail(f"UENUM_INVENTORY_REGISTRY_HEADER_FNAME_NUMBER_MISMATCH={name!r}")
+            if struct.unpack_from("<Q", item_raw, item_pointer_offset)[0] != object_va:
+                fail(f"UENUM_INVENTORY_FUOBJECT_POINTER_MISMATCH={name!r}")
             if not isinstance(name, str) or not name:
                 fail(f"UENUM_INVENTORY_INVALID_NAME={name!r}")
             if not isinstance(registry_index, int) or registry_index in registry_indices:
@@ -422,6 +452,24 @@ def verify_inventory(path: Path, expected_count: int, build_version: str) -> dic
                 for entry_index, entry in enumerate(entries):
                     if entry.get("index") != entry_index or not isinstance(entry.get("value_signed"), int):
                         fail(f"UENUM_INVENTORY_ENTRY_INVALID={name}:{entry_index}")
+                    fname_raw_hex = entry.get("fname_raw_entry_hex")
+                    if not isinstance(fname_raw_hex, str) or not fname_raw_hex:
+                        fail(f"UENUM_INVENTORY_RAW_FNAME_ENTRY_MISSING={name}:{entry_index}")
+                    try:
+                        fname_raw = bytes.fromhex(fname_raw_hex)
+                        if len(fname_raw) < 2:
+                            fail(f"UENUM_INVENTORY_RAW_FNAME_ENTRY_SHORT={name}:{entry_index}")
+                        fname_header = int.from_bytes(fname_raw[:2], "little")
+                        fname_wide = bool(fname_header & 1)
+                        fname_length = fname_header >> 6
+                        fname_payload = fname_raw[2:]
+                        if len(fname_payload) != fname_length * (2 if fname_wide else 1):
+                            fail(f"UENUM_INVENTORY_RAW_FNAME_LENGTH_MISMATCH={name}:{entry_index}")
+                        fname_decoded = fname_payload.decode("utf-16le" if fname_wide else "utf-8", errors="strict")
+                    except (ValueError, UnicodeDecodeError):
+                        fail(f"UENUM_INVENTORY_RAW_FNAME_ENTRY_INVALID={name}:{entry_index}")
+                    if fname_decoded != entry.get("name"):
+                        fail(f"UENUM_INVENTORY_RAW_FNAME_NAME_MISMATCH={name}:{entry_index}")
                     raw_hex = entry.get("raw_pair_bytes_hex")
                     if not isinstance(raw_hex, str) or len(raw_hex) != 32:
                         fail(f"UENUM_INVENTORY_RAW_PAIR_MISSING={name}:{entry_index}")
@@ -465,6 +513,9 @@ def verify_inventory(path: Path, expected_count: int, build_version: str) -> dic
     summary = manifest.get("validation_summary") or {}
     for key, observed in (
         ("registry_header_and_item_verified", row_count),
+        ("fuobject_item_stride", summary.get("fuobject_item_stride")),
+        ("fuobject_item_pointer_offset", summary.get("fuobject_item_pointer_offset")),
+        ("registry_chunk_size", summary.get("registry_chunk_size")),
         ("class_counts", dict(sorted(class_counts.items()))),
         ("cpp_type_status_counts", dict(sorted(cpp_status_counts.items()))),
         ("pair_array_status_counts", dict(sorted(pair_status_counts.items()))),
