@@ -609,11 +609,23 @@ def verify_inventory(path: Path, expected_count: int, build_version: str) -> dic
     if manifest.get("record_counts", {}).get("entries") != entry_count:
         fail("UENUM_INVENTORY_MANIFEST_ENTRY_COUNT_MISMATCH")
     summary = manifest.get("validation_summary") or {}
+    item_stride = summary.get("fuobject_item_stride")
+    item_pointer_offset = summary.get("fuobject_item_pointer_offset")
+    chunk_size = summary.get("registry_chunk_size")
+    if not valid_fuobject_layout(item_stride, item_pointer_offset, chunk_size):
+        fail("UENUM_INVENTORY_MANIFEST_FUOBJECT_LAYOUT_INVALID")
+    if any(
+        row.get("item_stride") != item_stride
+        or row.get("item_pointer_offset") != item_pointer_offset
+        or row.get("registry_chunk_size") != chunk_size
+        for row in rows
+    ):
+        fail("UENUM_INVENTORY_ROW_FUOBJECT_LAYOUT_MISMATCH")
     for key, observed in (
         ("registry_header_and_item_verified", row_count),
-        ("fuobject_item_stride", summary.get("fuobject_item_stride")),
-        ("fuobject_item_pointer_offset", summary.get("fuobject_item_pointer_offset")),
-        ("registry_chunk_size", summary.get("registry_chunk_size")),
+        ("fuobject_item_stride", item_stride),
+        ("fuobject_item_pointer_offset", item_pointer_offset),
+        ("registry_chunk_size", chunk_size),
         ("class_counts", dict(sorted(class_counts.items()))),
         ("cpp_type_status_counts", dict(sorted(cpp_status_counts.items()))),
         ("pair_array_status_counts", dict(sorted(pair_status_counts.items()))),
@@ -760,6 +772,9 @@ def export_inventory(
                 row["registry_item_verification"] = "VERIFIED"
                 row["registry_object_header_raw_hex"] = registry_verification["raw_header_hex"]
                 row["fuobject_item_raw_hex"] = registry_verification["item_raw_hex"]
+                row["item_stride"] = array["item_stride"]
+                row["item_pointer_offset"] = array["item_pointer_offset"]
+                row["registry_chunk_size"] = array["chunk_size"]
                 rows.append(row)
                 class_counts[node["class_type"]] += 1
                 cpp_status_counts[row["cpp_type_status"]] += 1
