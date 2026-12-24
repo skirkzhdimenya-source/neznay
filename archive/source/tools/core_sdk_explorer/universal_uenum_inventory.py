@@ -367,6 +367,9 @@ def verify_inventory(path: Path, expected_count: int, build_version: str) -> dic
     names = set()
     registry_indices = set()
     object_addresses = set()
+    class_counts: collections.Counter[str] = collections.Counter()
+    cpp_status_counts: collections.Counter[str] = collections.Counter()
+    pair_status_counts: collections.Counter[str] = collections.Counter()
     entry_count = 0
     row_count = 0
     with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
@@ -390,6 +393,18 @@ def verify_inventory(path: Path, expected_count: int, build_version: str) -> dic
             name = row.get("enum")
             registry_index = row.get("registry_index")
             object_address = row.get("object_va")
+            enum_class = row.get("class")
+            cpp_type_status = row.get("cpp_type_status")
+            pair_status = row.get("pair_array_status")
+            if enum_class not in UENUM_CLASS_NAMES:
+                fail(f"UENUM_INVENTORY_INVALID_CLASS={enum_class!r}")
+            if not isinstance(cpp_type_status, str) or not cpp_type_status:
+                fail(f"UENUM_INVENTORY_CPP_TYPE_STATUS_MISSING={name!r}")
+            if pair_status not in {"ALL_PAIR_NAMES_VALID", "EMPTY_ARRAY"}:
+                fail(f"UENUM_INVENTORY_PAIR_ARRAY_NOT_VALID={name}:{pair_status}")
+            class_counts[enum_class] += 1
+            cpp_status_counts[cpp_type_status] += 1
+            pair_status_counts[pair_status] += 1
             if not isinstance(name, str) or not name:
                 fail(f"UENUM_INVENTORY_INVALID_NAME={name!r}")
             if not isinstance(registry_index, int) or registry_index in registry_indices:
@@ -406,6 +421,27 @@ def verify_inventory(path: Path, expected_count: int, build_version: str) -> dic
                     raw_hex = entry.get("raw_pair_bytes_hex")
                     if not isinstance(raw_hex, str) or len(raw_hex) != 32:
                         fail(f"UENUM_INVENTORY_RAW_PAIR_MISSING={name}:{entry_index}")
+                    try:
+                        raw_pair = bytes.fromhex(raw_hex)
+                    except ValueError:
+                        fail(f"UENUM_INVENTORY_RAW_PAIR_HEX_INVALID={name}:{entry_index}")
+                    entry_id = entry.get("entry_id")
+                    number = entry.get("fname_number_raw")
+                    value = entry.get("value_signed")
+                    if not isinstance(entry_id, int) or not isinstance(number, int) or not isinstance(value, int):
+                        fail(f"UENUM_INVENTORY_RAW_PAIR_VALUES_INVALID={name}:{entry_index}")
+                    if (
+                        int.from_bytes(raw_pair[0:4], "little") != entry_id
+                        or int.from_bytes(raw_pair[4:8], "little") != number
+                        or int.from_bytes(raw_pair[8:16], "little", signed=True) != value
+                    ):
+                        fail(f"UENUM_INVENTORY_RAW_PAIR_DECODE_MISMATCH={name}:{entry_index}")
+                    if entry.get("value_hex") != f"0x{(value & 0xFFFFFFFFFFFFFFFF):016X}":
+                        fail(f"UENUM_INVENTORY_VALUE_HEX_MISMATCH={name}:{entry_index}")
+                    if entry.get("fname_display_name_candidate") != render_fname_display_name_candidate(
+                        entry.get("name") or "", number
+                    ):
+                        fail(f"UENUM_INVENTORY_FNAME_DISPLAY_CANDIDATE_MISMATCH={name}:{entry_index}")
                 entry_count += len(entries)
             elif row.get("pair_array_status") == "EMPTY_ARRAY":
                 if row.get("names_array_num") != 0 or row.get("entries"):
@@ -422,6 +458,16 @@ def verify_inventory(path: Path, expected_count: int, build_version: str) -> dic
         fail("UENUM_INVENTORY_MANIFEST_COUNT_MISMATCH")
     if manifest.get("record_counts", {}).get("entries") != entry_count:
         fail("UENUM_INVENTORY_MANIFEST_ENTRY_COUNT_MISMATCH")
+    summary = manifest.get("validation_summary") or {}
+    for key, observed in (
+        ("registry_header_and_item_verified", row_count),
+        ("class_counts", dict(sorted(class_counts.items()))),
+        ("cpp_type_status_counts", dict(sorted(cpp_status_counts.items()))),
+        ("pair_array_status_counts", dict(sorted(pair_status_counts.items()))),
+        ("core_read_failures", 0),
+    ):
+        if summary.get(key) != observed:
+            fail(f"UENUM_INVENTORY_MANIFEST_SUMMARY_MISMATCH_{key}")
     return {
         "records": row_count,
         "entries": entry_count,
@@ -518,9 +564,12 @@ def export_inventory(
             pair_entries = 0
             read_failures_before = space.read_failures
             for node in enum_nodes:
-                verify_enum_registry_item(space, node, array)
+                registry_verification = verify_enum_registry_item(space, node, array)
                 verified += 1
                 row = read_enum_record(space, node, fname, name_cache)
+                row["registry_item_verification"] = "VERIFIED"
+                row["registry_object_header_raw_hex"] = registry_verification["raw_header_hex"]
+                row["fuobject_item_raw_hex"] = registry_verification["item_raw_hex"]
                 rows.append(row)
                 class_counts[node["class_type"]] += 1
                 cpp_status_counts[row["cpp_type_status"]] += 1
