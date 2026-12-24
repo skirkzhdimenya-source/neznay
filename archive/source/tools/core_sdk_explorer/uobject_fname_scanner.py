@@ -803,8 +803,6 @@ def validate_control_anchors(space: Any, controls: list[dict[str, Any]], num_ele
             "observed_internal_index": None if header is None else header["internal_index"],
             "status": "CONFIRMED" if valid else "REJECTED",
         })
-    if controls and any(item["status"] != "CONFIRMED" for item in results):
-        fail("one or more profile control anchors failed independent object-header validation")
     return results
 
 
@@ -894,6 +892,11 @@ def scan_core(core_path: Path, build_version: str, profiles_dir: Path) -> tuple[
         ])
         for attempt in array_attempts:
             lines.append(f"UOBJECT_ARRAY_CANDIDATE_ATTEMPT={attempt}")
+        lines.extend([
+            f"CONTROL_ANCHORS_PRESENT={len(control_results)}",
+            f"CONTROL_ANCHORS_CONFIRMED={sum(1 for item in control_results if item['status'] == 'CONFIRMED')}",
+            f"CONTROL_ANCHORS_STATUS={'CONFIRMED' if control_results and all(item['status'] == 'CONFIRMED' for item in control_results) else ('PARTIAL' if control_results else 'NOT_SUPPLIED')}",
+        ])
         for control in control_results:
             lines.append(
                 f"CONTROL_ANCHOR name={control['name']} object=0x{control['object_va']:X} "
