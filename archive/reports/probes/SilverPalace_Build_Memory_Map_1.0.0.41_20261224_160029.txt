@@ -1,0 +1,12 @@
+SILVER PALACE BUILD MEMORY MAP
+EXPECTED_BUILD=1.0.0.41
+
+APP_BUNDLE_VERSION
+1001.0.1
+1
+
+PROCESS_AND_MEMORY_MAPPINGS
+ 8633 Thu Dec 24 13:15:20 2026     /Users/denisrazu /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+OPEN_VERSION_FILES
+MAPPED_VERSION_FILES
+NO_VERSION_PATH_IN_VMMAP_OUTPUT
