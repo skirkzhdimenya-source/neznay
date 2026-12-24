@@ -211,6 +211,13 @@ def load_model(databases: dict[str, sqlite3.Connection]) -> dict[str, Any]:
         row["child_metadata"] = child.get("metadata", {})
         nested_by_parent[row["parent_field_ref"]].append(row)
 
+    for relations in nested_by_parent.values():
+        for relation in relations:
+            relation["nested_children"] = sorted(
+                nested_by_parent.get(relation["nested_field_ref"], []),
+                key=lambda x: str(x.get("slot_offset")),
+            )
+
     fields_by_owner: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
     field_rows = 0
     for raw in db37.execute("SELECT * FROM sdk_field"):
@@ -323,15 +330,169 @@ def load_functions(types: dict[str, dict[str, Any]], cp39_path: Path, runtime_sl
     return by_owner
 
 
+def nested_pointer_records(nested: dict[str, Any]) -> list[dict[str, Any]]:
+    metadata = nested.get("child_metadata") or {}
+    records = []
+    for slot in metadata.get("pointer_slots_raw", []):
+        if not isinstance(slot, dict):
+            continue
+        uobject = slot.get("uobject")
+        if isinstance(uobject, dict) and uobject.get("name"):
+            records.append({
+                "offset": slot.get("offset"),
+                "kind": uobject.get("class_type") or uobject.get("class_name"),
+                "name": uobject.get("name"),
+                "va": uobject.get("va"),
+            })
+    for candidate in metadata.get("registry_type_reference_candidates", []):
+        if not isinstance(candidate, dict):
+            continue
+        uobject = candidate.get("uobject")
+        if isinstance(uobject, dict) and uobject.get("name"):
+            record = {
+                "offset": candidate.get("offset"),
+                "kind": uobject.get("class_type") or uobject.get("class_name"),
+                "name": uobject.get("name"),
+                "va": uobject.get("va"),
+            }
+            if record not in records:
+                records.append(record)
+    return records
+
+
+def nested_type_target(nested: dict[str, Any], offset: str, kinds: set[str]) -> str | None:
+    matches = {
+        str(record["name"])
+        for record in nested_pointer_records(nested)
+        if record.get("offset") == offset and record.get("kind") in kinds and record.get("name")
+    }
+    return next(iter(matches)) if len(matches) == 1 else None
+
+
+def nested_field_cpp_type(nested: dict[str, Any], depth: int = 0) -> tuple[str, str]:
+    if depth > 16:
+        return "UNKNOWN_TYPE", "nested FField recursion depth exceeded"
+    field_class = str(nested.get("nested_field_class") or "UNKNOWN_FIELD_CLASS")
+    validation = nested.get("validation_status")
+    if validation != "FFIELD_SIGNATURE_AND_OWNER_TAG0_PARENT_VERIFIED":
+        return "UNKNOWN_TYPE", f"nested FField relation not validated: {validation}"
+
+    native = {
+        "BoolProperty": "bool",
+        "Int8Property": "int8_t",
+        "Int16Property": "int16_t",
+        "IntProperty": "int32_t",
+        "Int64Property": "int64_t",
+        "UInt16Property": "uint16_t",
+        "UInt32Property": "uint32_t",
+        "UInt64Property": "uint64_t",
+        "FloatProperty": "float",
+        "DoubleProperty": "double",
+        "NameProperty": "FName",
+        "StrProperty": "FString",
+        "TextProperty": "FText",
+    }
+    if field_class in native:
+        return native[field_class], ""
+
+    if field_class in {"ByteProperty", "EnumProperty"}:
+        target = nested_type_target(nested, "+0x78", {"Enum"})
+        if target:
+            return cpp_ident(target, "UNKNOWN_ENUM"), f"nested enum reference={target}"
+        return "uint8_t", "nested enum type not resolved"
+
+    if field_class == "StructProperty":
+        target = nested_type_target(nested, "+0x70", {"ScriptStruct"})
+        if target:
+            return cpp_ident(target, "UNKNOWN_STRUCT"), f"nested struct reference={target}"
+        return "UNKNOWN_STRUCT", "nested struct type not resolved"
+
+    if field_class in {"ObjectProperty", "WeakObjectProperty", "SoftObjectProperty", "LazyObjectProperty"}:
+        target = nested_type_target(nested, "+0x70", {"Class"})
+        target_name = cpp_ident(target, "UObject") if target else "UObject"
+        wrappers = {
+            "ObjectProperty": "{0}*",
+            "WeakObjectProperty": "TWeakObjectPtr<{0}>",
+            "SoftObjectProperty": "TSoftObjectPtr<{0}>",
+            "LazyObjectProperty": "TLazyObjectPtr<{0}>",
+        }
+        note = f"nested class reference={target}" if target else "nested class reference not resolved"
+        return wrappers[field_class].format(target_name), note
+
+    if field_class in {"ClassProperty", "SoftClassProperty"}:
+        return ("UClass*" if field_class == "ClassProperty" else "TSoftClassPtr<UObject>"), "nested class property meta-type retained as generic"
+
+    if field_class == "InterfaceProperty":
+        target = nested_type_target(nested, "+0x70", {"Class"})
+        if target:
+            return f"TScriptInterface<I{cpp_ident(target, 'UNKNOWN_INTERFACE')}>", f"nested interface reference={target}"
+        return "TScriptInterface<IUNKNOWN>", "nested interface reference not resolved"
+
+    nested_children = nested.get("nested_children", [])
+    nested_by_slot = {
+        str(child.get("slot_offset")): child
+        for child in nested_children
+    }
+
+    def resolve_slot(slot: str) -> tuple[str, str]:
+        child = nested_by_slot.get(slot)
+        if child is None:
+            return "UNKNOWN_ELEMENT", f"nested child at {slot} not found"
+        return nested_field_cpp_type(child, depth + 1)
+
+    if field_class == "ArrayProperty":
+        element, detail = resolve_slot("+0x78")
+        return f"TArray<{element}>", detail
+    if field_class == "SetProperty":
+        element, detail = resolve_slot("+0x70")
+        return f"TSet<{element}>", detail
+    if field_class == "MapProperty":
+        key_type, key_note = resolve_slot("+0x70")
+        value_type, value_note = resolve_slot("+0x78")
+        details = "; ".join(x for x in (key_note, value_note) if x)
+        return f"TMap<{key_type}, {value_type}>", details
+    if field_class == "OptionalProperty":
+        value_type, detail = resolve_slot("+0x70")
+        return f"TOptional<{value_type}>", detail
+
+    if field_class == "MulticastInlineDelegateProperty":
+        return "FMulticastScriptDelegate", ""
+    if field_class == "MulticastSparseDelegateProperty":
+        return "FMulticastSparseDelegate", ""
+    if field_class == "DelegateProperty":
+        return "FScriptDelegate", ""
+    if field_class == "FieldPathProperty":
+        return "FFieldPath", ""
+    return "UNKNOWN_TYPE", f"nested field type mapping unknown for {field_class}"
+
+
+def iter_nested_tree(nested_rows: list[dict[str, Any]], seen: set[str] | None = None, depth: int = 0):
+    if seen is None:
+        seen = set()
+    if depth > 16:
+        return
+    for nested in nested_rows:
+        identity = str(nested.get("nested_field_ref") or nested.get("address") or id(nested))
+        if identity in seen:
+            continue
+        seen.add(identity)
+        yield nested
+        yield from iter_nested_tree(nested.get("nested_children", []), seen, depth + 1)
+
+
 def field_cpp_type(row: dict[str, Any]) -> tuple[str, str]:
     field_class = str(row.get("field_class") or "UNKNOWN_FIELD_CLASS")
     refs = row.get("references", [])
     valid_refs = [
         ref for ref in refs
-        if ref.get("target_name") and ref.get("target_kind") in {"UCLASS", "USCRIPTSTRUCT", "UENUM"}
+        if ref.get("target_name")
+        and ref.get("target_kind") in {"UCLASS", "USCRIPTSTRUCT", "UENUM"}
     ]
-    target = valid_refs[0].get("target_name") if valid_refs else None
-    mapping = {
+    target_ref = valid_refs[0] if valid_refs else None
+    target = target_ref.get("target_name") if target_ref else None
+    target_kind = target_ref.get("target_kind") if target_ref else None
+
+    native = {
         "BoolProperty": "bool",
         "ByteProperty": "uint8_t",
         "Int8Property": "int8_t",
@@ -346,32 +507,76 @@ def field_cpp_type(row: dict[str, Any]) -> tuple[str, str]:
         "NameProperty": "FName",
         "StrProperty": "FString",
         "TextProperty": "FText",
-        "ObjectProperty": f"{cpp_ident(target, 'UObject')}*" if target else "UObject*",
-        "ClassProperty": f"UClass*",
-        "StructProperty": f"{cpp_ident(target, 'UNKNOWN_STRUCT')}" if target else "UNKNOWN_STRUCT",
-        "EnumProperty": f"{cpp_ident(target, 'uint8_t')}" if target else "uint8_t",
-        "ArrayProperty": "TArray<UNKNOWN_ELEMENT>",
-        "MapProperty": "TMap<UNKNOWN_KEY, UNKNOWN_VALUE>",
-        "SetProperty": "TSet<UNKNOWN_ELEMENT>",
-        "OptionalProperty": "TOptional<UNKNOWN_VALUE>",
-        "SoftObjectProperty": "TSoftObjectPtr<UObject>",
-        "SoftClassProperty": "TSoftClassPtr<UObject>",
-        "WeakObjectProperty": "TWeakObjectPtr<UObject>",
-        "LazyObjectProperty": "TLazyObjectPtr<UObject>",
-        "InterfaceProperty": "TScriptInterface<IUNKNOWN>",
-        "DelegateProperty": "FScriptDelegate",
-        "MulticastInlineDelegateProperty": "FMulticastScriptDelegate",
-        "MulticastSparseDelegateProperty": "FMulticastSparseDelegate",
-        "FieldPathProperty": "FFieldPath",
     }
-    resolved = field_class in mapping
-    note = "" if resolved else f"field type mapping unknown for {field_class}"
-    if target:
-        ref = valid_refs[0]
-        note = (note + "; " if note else "") + f"target={target} ({ref.get('target_kind')}, {ref.get('target_export_status')})"
-    elif field_class in {"ObjectProperty", "ClassProperty", "StructProperty", "EnumProperty"}:
-        note = (note + "; " if note else "") + "target type not resolved"
-    return mapping.get(field_class, "UNKNOWN_TYPE"), note
+    if field_class in native:
+        if field_class == "ByteProperty" and target_kind == "UENUM":
+            return cpp_ident(target, "uint8_t"), f"enum reference={target} ({target_ref.get('target_export_status')})"
+        return native[field_class], ""
+
+    if field_class == "ObjectProperty":
+        return (f"{cpp_ident(target, 'UObject')}*" if target else "UObject*",
+                f"target={target} ({target_kind}, {target_ref.get('target_export_status')})" if target_ref else "target class not resolved")
+    if field_class == "ClassProperty":
+        return "UClass*", "class meta-type retained as generic"
+    if field_class == "StructProperty":
+        return (cpp_ident(target, "UNKNOWN_STRUCT") if target and target_kind == "USCRIPTSTRUCT" else "UNKNOWN_STRUCT",
+                f"target={target} ({target_kind}, {target_ref.get('target_export_status')})" if target_ref else "target struct not resolved")
+    if field_class == "EnumProperty":
+        return (cpp_ident(target, "uint8_t") if target and target_kind == "UENUM" else "uint8_t",
+                f"target={target} ({target_kind}, {target_ref.get('target_export_status')})" if target_ref else "target enum not resolved")
+    if field_class in {"SoftObjectProperty", "SoftClassProperty", "WeakObjectProperty", "LazyObjectProperty"}:
+        target_name = cpp_ident(target, "UObject") if target and target_kind == "UCLASS" else "UObject"
+        wrappers = {
+            "SoftObjectProperty": "TSoftObjectPtr",
+            "SoftClassProperty": "TSoftClassPtr",
+            "WeakObjectProperty": "TWeakObjectPtr",
+            "LazyObjectProperty": "TLazyObjectPtr",
+        }
+        return f"{wrappers[field_class]}<{target_name}>", (
+            f"target={target} ({target_kind}, {target_ref.get('target_export_status')})"
+            if target_ref else "target class not resolved"
+        )
+    if field_class == "InterfaceProperty":
+        return (f"TScriptInterface<I{cpp_ident(target, 'UNKNOWN_INTERFACE')}>" if target else "TScriptInterface<IUNKNOWN>",
+                f"target={target} ({target_kind}, {target_ref.get('target_export_status')})" if target_ref else "target interface not resolved")
+
+    nested_by_slot = {
+        str(child.get("slot_offset")): child
+        for child in row.get("nested", [])
+    }
+
+    def resolve_slot(slot: str) -> tuple[str, str]:
+        child = nested_by_slot.get(slot)
+        if child is None:
+            return "UNKNOWN_ELEMENT", f"nested child at {slot} not found"
+        return nested_field_cpp_type(child)
+
+    if field_class == "ArrayProperty":
+        element, detail = resolve_slot("+0x78")
+        return f"TArray<{element}>", detail
+    if field_class == "SetProperty":
+        element, detail = resolve_slot("+0x70")
+        return f"TSet<{element}>", detail
+    if field_class == "MapProperty":
+        key_type, key_note = resolve_slot("+0x70")
+        value_type, value_note = resolve_slot("+0x78")
+        details = "; ".join(x for x in (key_note, value_note) if x)
+        return f"TMap<{key_type}, {value_type}>", details
+    if field_class == "OptionalProperty":
+        value_type, detail = resolve_slot("+0x70")
+        return f"TOptional<{value_type}>", detail
+
+    if field_class == "MulticastInlineDelegateProperty":
+        return "FMulticastScriptDelegate", ""
+    if field_class == "MulticastSparseDelegateProperty":
+        return "FMulticastSparseDelegate", ""
+    if field_class == "DelegateProperty":
+        return "FScriptDelegate", ""
+    if field_class == "FieldPathProperty":
+        return "FFieldPath", ""
+    return "UNKNOWN_TYPE", f"field type mapping unknown for {field_class}"
+
+
 
 
 def choose_types(types: dict[str, dict[str, Any]], fields_by_owner: dict[str, list[dict[str, Any]]], category: str, limit: int, max_fields: int, profile_name: str, requested_names: list[str] | None = None) -> list[dict[str, Any]]:
@@ -477,11 +682,129 @@ def add_parent_chain(selected: list[dict[str, Any]], types: dict[str, dict[str, 
     return ordered, roots
 
 
-def build_enum_rows(path: Path, limit: int) -> list[dict[str, Any]]:
+def build_enum_rows(path: Path, limit: int, required_names: list[str] | None = None) -> tuple[list[dict[str, Any]], list[str]]:
     rows = read_jsonl_gzip(path, "CP96")
-    enums = [row for row in rows if isinstance(row.get("enum"), str) and isinstance(row.get("entries"), list)]
+    enums = [
+        row for row in rows
+        if isinstance(row.get("enum"), str) and isinstance(row.get("entries"), list)
+    ]
     enums.sort(key=lambda row: row["enum"].casefold())
-    return enums[:limit]
+    if required_names is None:
+        return enums[:limit], []
+
+    by_name: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    for row in enums:
+        by_name[str(row["enum"]).casefold()].append(row)
+
+    selected = []
+    missing = []
+    for name in sorted(set(required_names), key=str.casefold):
+        matches = by_name.get(name.casefold(), [])
+        if len(matches) == 1:
+            selected.append(matches[0])
+        elif not matches:
+            missing.append(name)
+        else:
+            missing.append(name)
+    return selected, missing
+
+
+def collect_required_enum_names(type_rows: list[dict[str, Any]], fields_by_owner: dict[str, list[dict[str, Any]]]) -> list[str]:
+    names = set()
+    for type_row in type_rows:
+        for field in fields_by_owner.get(type_row.get("address"), []):
+            for ref in field.get("references", []):
+                if ref.get("target_kind") == "UENUM" and ref.get("target_name"):
+                    names.add(str(ref["target_name"]))
+            for child in iter_nested_tree(field.get("nested", [])):
+                for target in nested_pointer_records(child):
+                    if target.get("kind") == "Enum" and target.get("name"):
+                        names.add(str(target["name"]))
+    return sorted(names, key=str.casefold)
+
+
+def _normalized_type_address(value: Any) -> str | None:
+    parsed = parse_address(value)
+    return f"0x{parsed:X}" if parsed is not None else None
+
+
+def collect_struct_dependency_rows(type_rows: list[dict[str, Any]], fields_by_owner: dict[str, list[dict[str, Any]]], types: dict[str, dict[str, Any]]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    by_address = {
+        _normalized_type_address(row.get("address")): row
+        for row in types.values()
+        if _normalized_type_address(row.get("address")) is not None
+    }
+    by_name: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    for row in types.values():
+        if row.get("source_category") == "USCRIPTSTRUCT":
+            by_name[str(row.get("name") or "").casefold()].append(row)
+
+    included = {row.get("address") for row in type_rows}
+    pending = list(type_rows)
+    processed = set()
+    dependencies = []
+    unresolved = []
+    unresolved_seen = set()
+
+    while pending:
+        owner = pending.pop(0)
+        owner_address = owner.get("address")
+        if owner_address in processed:
+            continue
+        processed.add(owner_address)
+
+        candidates = []
+        for field in fields_by_owner.get(owner_address, []):
+            if field.get("field_class") == "StructProperty":
+                for ref in field.get("references", []):
+                    if ref.get("target_kind") == "USCRIPTSTRUCT" and ref.get("target_name"):
+                        candidates.append((ref.get("target_address"), ref.get("target_name"), field.get("field_name")))
+
+            for child in iter_nested_tree(field.get("nested", [])):
+                if child.get("nested_field_class") == "StructProperty":
+                    target = nested_type_target(child, "+0x70", {"ScriptStruct"})
+                    if target:
+                        pointer = next(
+                            (record for record in nested_pointer_records(child)
+                             if record.get("offset") == "+0x70"
+                             and record.get("kind") == "ScriptStruct"
+                             and record.get("name") == target),
+                            {},
+                        )
+                        candidates.append((pointer.get("va"), target, field.get("field_name")))
+
+        for address, name, field_name in candidates:
+            address_key = _normalized_type_address(address)
+            target_row = by_address.get(address_key) if address_key else None
+            if target_row is None:
+                matches = by_name.get(str(name).casefold(), [])
+                target_row = matches[0] if len(matches) == 1 else None
+            if target_row is None:
+                key = (owner.get("name"), field_name, str(name), str(address))
+                if key not in unresolved_seen:
+                    unresolved_seen.add(key)
+                    unresolved.append({
+                        "owner_type": owner.get("name"),
+                        "field_name": field_name,
+                        "target_name": name,
+                        "target_address": address,
+                    })
+                continue
+            if target_row.get("source_category") != "USCRIPTSTRUCT":
+                continue
+
+            chain, _ = add_parent_chain([target_row], types)
+            for dependency in chain:
+                dependency_address = dependency.get("address")
+                if dependency_address in included:
+                    continue
+                included.add(dependency_address)
+                dependencies.append(dependency)
+                pending.append(dependency)
+
+    return dependencies, unresolved
+
+
 
 
 def render_field(row: dict[str, Any]) -> tuple[str, dict[str, Any]]:
@@ -733,11 +1056,24 @@ def run_export(args: argparse.Namespace) -> None:
                 seen.add(row["address"])
                 selected_type_rows.append(row)
 
+        dependency_type_rows, unresolved_struct_dependencies = collect_struct_dependency_rows(
+            selected_type_rows, fields_by_owner, types
+        )
+        for row in dependency_type_rows:
+            if row["address"] not in seen:
+                seen.add(row["address"])
+                selected_type_rows.append(row)
+
         slide = profile.get("image", {}).get("runtime_slide")
         if not isinstance(slide, int):
             fail(f"RUNTIME_SLIDE_NOT_CONFIGURED={args.profile}")
         functions_by_owner = load_functions(types, Path(required_paths["cp39_jsonl_gz"]).expanduser(), slide)
-        enum_rows = build_enum_rows(Path(required_paths["cp96_jsonl_gz"]).expanduser(), args.limit_enums)
+        required_enum_names = collect_required_enum_names(selected_type_rows, fields_by_owner)
+        enum_rows, missing_enum_names = build_enum_rows(
+            Path(required_paths["cp96_jsonl_gz"]).expanduser(),
+            args.limit_enums,
+            required_enum_names,
+        )
 
         class_names = [r.get("name") for r in class_roots]
         struct_names = [r.get("name") for r in struct_roots]
@@ -800,6 +1136,10 @@ def run_export(args: argparse.Namespace) -> None:
             "preview": True,
             "types": type_records,
             "enums": enum_records,
+            "required_enum_names": required_enum_names,
+            "missing_enum_names": missing_enum_names,
+            "struct_dependency_count": len(dependency_type_rows),
+            "unresolved_struct_dependencies": unresolved_struct_dependencies,
             "known_synthetic_owner_exceptions": known_exception_records,
             "notes": [
                 "PropertiesSize +0x58 is a candidate, not confirmed allocation extent.",
@@ -835,6 +1175,10 @@ def run_export(args: argparse.Namespace) -> None:
             f"FUNCTIONS_FOR_INCLUDED_TYPES={len(selected_functions)}",
             f"ENUMS_PREVIEWED={len(enum_records)}",
             f"ENUM_ENTRIES_PREVIEWED={sum(len(x['entries']) for x in enum_records)}",
+            f"ENUMS_REQUIRED_BY_REFERENCES={required_enum_names}",
+            f"ENUMS_MISSING_FROM_CP96={missing_enum_names}",
+            f"STRUCT_DEPENDENCIES_ADDED={len(dependency_type_rows)}",
+            f"STRUCT_DEPENDENCIES_UNRESOLVED={unresolved_struct_dependencies}",
             f"KNOWN_SYNTHETIC_EXCEPTIONS_EXCLUDED_FROM_MEMBER_RENDERING={known_exception_records}",
             f"IMAGE_PREFERRED_BASE={fmt_address(profile['image'].get('preferred_base'))}",
             f"RUNTIME_SLIDE={fmt_address(slide)}",
@@ -890,6 +1234,117 @@ def main() -> None:
             fail("SELF_TEST_PARENT_ORDER_FAILED")
         if json_value('[{"status":"ok"}]', "self-test") != [{"status": "ok"}]:
             fail("SELF_TEST_JSON_LIST_FAILED")
+
+        valid_nested_status = "FFIELD_SIGNATURE_AND_OWNER_TAG0_PARENT_VERIFIED"
+        array_fixture = {
+            "field_class": "ArrayProperty",
+            "nested": [{
+                "slot_offset": "+0x78",
+                "nested_field_class": "IntProperty",
+                "validation_status": valid_nested_status,
+                "child_metadata": {"pointer_slots_raw": []},
+                "nested_children": [],
+            }],
+        }
+        if field_cpp_type(array_fixture)[0] != "TArray<int32_t>":
+            fail("SELF_TEST_NESTED_ARRAY_TYPE_FAILED")
+
+        map_fixture = {
+            "field_class": "MapProperty",
+            "nested": [
+                {
+                    "slot_offset": "+0x70",
+                    "nested_field_class": "IntProperty",
+                    "validation_status": valid_nested_status,
+                    "child_metadata": {"pointer_slots_raw": []},
+                    "nested_children": [],
+                },
+                {
+                    "slot_offset": "+0x78",
+                    "nested_field_class": "StructProperty",
+                    "validation_status": valid_nested_status,
+                    "child_metadata": {
+                        "pointer_slots_raw": [{
+                            "offset": "+0x70",
+                            "uobject": {"class_type": "ScriptStruct", "name": "SPTestRow", "va": "0x2"},
+                        }]
+                    },
+                    "nested_children": [],
+                },
+            ],
+        }
+        if field_cpp_type(map_fixture)[0] != "TMap<int32_t, SPTestRow>":
+            fail("SELF_TEST_NESTED_MAP_TYPE_FAILED")
+
+        set_fixture = {
+            "field_class": "SetProperty",
+            "nested": [{
+                "slot_offset": "+0x70",
+                "nested_field_class": "EnumProperty",
+                "validation_status": valid_nested_status,
+                "child_metadata": {
+                    "pointer_slots_raw": [{
+                        "offset": "+0x78",
+                        "uobject": {"class_type": "Enum", "name": "ESPTest"},
+                    }]
+                },
+                "nested_children": [],
+            }],
+        }
+        if field_cpp_type(set_fixture)[0] != "TSet<ESPTest>":
+            fail("SELF_TEST_NESTED_SET_ENUM_TYPE_FAILED")
+
+        direct_enum_fixture = {
+            "field_class": "EnumProperty",
+            "references": [{
+                "target_kind": "UENUM",
+                "target_name": "ESPTest",
+                "target_export_status": "UOBJECT_REGISTRY_STUB_ONLY",
+            }],
+        }
+        if field_cpp_type(direct_enum_fixture)[0] != "ESPTest":
+            fail("SELF_TEST_DIRECT_ENUM_TYPE_FAILED")
+
+        required_enum_test = collect_required_enum_names(
+            [{"address": "0x1"}],
+            {"0x1": [{
+                "references": direct_enum_fixture["references"],
+                "nested": [],
+            }]},
+        )
+        if required_enum_test != ["ESPTest"]:
+            fail("SELF_TEST_REQUIRED_ENUM_DISCOVERY_FAILED")
+
+        dependency_types = {
+            "0x1": {
+                "address": "0x1", "name": "Owner",
+                "source_category": "USCRIPTSTRUCT", "super_struct_ref": None,
+            },
+            "0x2": {
+                "address": "0x2", "name": "Dependency",
+                "source_category": "USCRIPTSTRUCT", "super_struct_ref": None,
+            },
+        }
+        dependency_fields = {
+            "0x1": [{
+                "field_class": "StructProperty",
+                "field_name": "NestedValue",
+                "references": [{
+                    "target_kind": "USCRIPTSTRUCT",
+                    "target_name": "Dependency",
+                    "target_address": "0x2",
+                }],
+                "nested": [],
+            }],
+            "0x2": [],
+        }
+        dependency_rows, unresolved_rows = collect_struct_dependency_rows(
+            [dependency_types["0x1"]], dependency_fields, dependency_types
+        )
+        if [row["name"] for row in dependency_rows] != ["Dependency"] or unresolved_rows:
+            fail("SELF_TEST_STRUCT_DEPENDENCY_CLOSURE_FAILED")
+
+        print("STAGE5_CONTAINER_AND_DEPENDENCY_TESTS=PASS")
         print("STAGE5_SELF_TEST=PASS")
         return
 
