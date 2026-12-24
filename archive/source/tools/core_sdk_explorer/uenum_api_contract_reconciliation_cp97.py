@@ -215,12 +215,14 @@ def main() -> None:
                     f"DISPLAY_NAME_MISMATCH={enum_name}:{entry_index}")
             require(entry.get("fname_display_suffix_candidate") == expected_suffix,
                     f"DISPLAY_SUFFIX_MISMATCH={enum_name}:{entry_index}")
-            require(expected_name not in rendered_names,
-                    f"GLOBAL_RENDERED_NAME_COLLISION={expected_name}")
-            rendered_names.add(expected_name)
-            require((entry_id, number) not in fname_identities,
-                    f"GLOBAL_FNAME_IDENTITY_DUPLICATE={entry_id}:{number}")
-            fname_identities.add((entry_id, number))
+            rendered_identity = (enum_name, expected_name)
+            require(rendered_identity not in rendered_names,
+                    f"ENUM_RENDERED_NAME_COLLISION={enum_name}:{expected_name}")
+            rendered_names.add(rendered_identity)
+            fname_identity = (enum_name, entry_id, number)
+            require(fname_identity not in fname_identities,
+                    f"ENUM_FNAME_IDENTITY_DUPLICATE={enum_name}:{entry_id}:{number}")
+            fname_identities.add(fname_identity)
 
             fname_number_counts[number] += 1
             if number:
