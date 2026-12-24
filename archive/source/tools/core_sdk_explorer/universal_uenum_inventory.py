@@ -461,6 +461,7 @@ def verify_inventory(path: Path, expected_count: int, build_version: str) -> dic
     class_counts: collections.Counter[str] = collections.Counter()
     cpp_status_counts: collections.Counter[str] = collections.Counter()
     pair_status_counts: collections.Counter[str] = collections.Counter()
+    row_layouts: list[tuple[Any, Any, Any]] = []
     entry_count = 0
     row_count = 0
     with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
@@ -481,6 +482,11 @@ def verify_inventory(path: Path, expected_count: int, build_version: str) -> dic
                 continue
             if row.get("record_type") != "uenum":
                 fail(f"UENUM_INVENTORY_UNEXPECTED_RECORD_TYPE index={expected_index}")
+            row_layouts.append((
+                row.get("item_stride"),
+                row.get("item_pointer_offset"),
+                row.get("registry_chunk_size"),
+            ))
             name = row.get("enum")
             registry_index = row.get("registry_index")
             object_address = row.get("object_va")
@@ -626,12 +632,7 @@ def verify_inventory(path: Path, expected_count: int, build_version: str) -> dic
     chunk_size = summary.get("registry_chunk_size")
     if not valid_fuobject_layout(item_stride, item_pointer_offset, chunk_size):
         fail("UENUM_INVENTORY_MANIFEST_FUOBJECT_LAYOUT_INVALID")
-    if any(
-        row.get("item_stride") != item_stride
-        or row.get("item_pointer_offset") != item_pointer_offset
-        or row.get("registry_chunk_size") != chunk_size
-        for row in rows
-    ):
+    if any(layout != (item_stride, item_pointer_offset, chunk_size) for layout in row_layouts):
         fail("UENUM_INVENTORY_ROW_FUOBJECT_LAYOUT_MISMATCH")
     for key, observed in (
         ("registry_header_and_item_verified", row_count),
