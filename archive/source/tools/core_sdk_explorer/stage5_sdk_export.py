@@ -1001,10 +1001,11 @@ def nested_field_cpp_type(nested: dict[str, Any], depth: int = 0) -> tuple[str, 
         return native[field_class], ""
 
     if field_class in {"ByteProperty", "EnumProperty"}:
-        target = nested_type_target(nested, "+0x78", {"Enum"})
+        enum_slot = "+0x70" if field_class == "ByteProperty" else "+0x78"
+        target = nested_type_target(nested, enum_slot, {"Enum", "UserDefinedEnum"})
         if target:
-            return cpp_ident(target, "UNKNOWN_ENUM"), f"nested enum reference={target}"
-        return "uint8_t", "nested enum type not resolved"
+            return cpp_ident(target, "UNKNOWN_ENUM"), f"nested enum reference candidate at {enum_slot}={target}"
+        return "uint8_t", f"nested enum type not resolved at candidate slot {enum_slot}"
 
     if field_class == "StructProperty":
         target = nested_type_target(nested, "+0x70", {"ScriptStruct"})
