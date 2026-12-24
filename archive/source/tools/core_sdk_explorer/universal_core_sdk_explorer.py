@@ -33,6 +33,7 @@ MAX_GITHUB_FILE_BYTES = 50 * 1024 * 1024
 RUN_ID_PATTERN = re.compile(r"^[A-Za-z0-9._-]{1,80}$")
 STAGE_CHOICES = ("U1", "U2", "U3", "U4", "U5", "U6_ENUM", "U6_SDK")
 SOURCE_DEPENDENCIES = (
+    "universal_core_sdk_explorer.py",
     "core_reader.py",
     "build_detector.py",
     "uobject_fname_scanner.py",
@@ -407,9 +408,10 @@ def archive_outputs(
             )
             data_file.unlink()
 
-    for data_file in sorted(data_root.rglob("*")) if data_root.exists() else []:
-        if data_file.is_file() and data_file.stat().st_size > MAX_GITHUB_FILE_BYTES:
-            fail(f"GITHUB_ARTIFACT_OVER_50_MIB={data_file}")
+    for checked_root in (data_root, report_root):
+        for data_file in sorted(checked_root.rglob("*")) if checked_root.exists() else []:
+            if data_file.is_file() and data_file.stat().st_size > MAX_GITHUB_FILE_BYTES:
+                fail(f"GITHUB_ARTIFACT_OVER_50_MIB={data_file}")
 
     manifest_path = report_root / f"SilverPalace_Core_SDK_U7_{run_id}_Artifact_Manifest.txt"
     write_lines(manifest_path, artifact_lines)
@@ -427,6 +429,7 @@ def run_u1(core_path: Path) -> tuple[list[str], dict[str, str]]:
     values = parse_key_values(lines)
     require_value(values, "STATUS", "PARSED", "U1")
     require_value(values, "FILE_TYPE", "4", "U1")
+    require_value(values, "CPU_TYPE", "0x100000C", "U1")
     require_value(values, "ALL_IMAGE_INFOS_STATUS", "OK", "U1")
     require_value(values, "CORE_ACCESS", "READ_ONLY_MMAP", "U1")
     require_value(values, "CORE_MODIFIED", "NO", "U1")
@@ -437,8 +440,6 @@ def run_u2(core_path: Path, version: str, profiles_dir: Path) -> tuple[list[str]
     lines, status = build_detector.inspect_core(core_path, profiles_dir, version)
     lines = lines + [f"U2_STATUS={status}"]
     values = parse_key_values(lines)
-    if status != "SELECTED_WITH_EXTERNAL_VERSION":
-        raise StageRejected(f"U2_PROFILE_REJECTED status={status} reason={values.get('PROFILE_REASON')}")
     require_value(values, "CONTENT_BUILD_VERSION_SOURCE", "CLI_SUPPLIED_NOT_READ_FROM_CORE", "U2")
     require_value(values, "PROFILE_SELECTION_AUTHORIZES_STAGE5_EXPORT", "NO", "U2")
     return lines, values
@@ -617,14 +618,14 @@ def run_case(
         "artifacts": [],
     }
 
-    def save_stage(stage: str, lines: list[str], values: dict[str, str], report_path: Path) -> None:
+    def save_stage(stage: str, lines: list[str], values: dict[str, str], report_path: Path, stage_status: str = "PASS") -> None:
         if stage in ("U4", "U5", "U6_ENUM", "U6_SDK"):
             if not report_path.is_file():
                 fail(f"{stage}_REPORT_NOT_FOUND={report_path}")
         else:
             write_lines(report_path, lines)
         record["stages"][stage] = {
-            "status": "PASS",
+            "status": stage_status,
             "report": str(report_path),
             "key_values": values,
         }
@@ -647,8 +648,17 @@ def run_case(
 
         if only_stage in (None, "U2"):
             lines, values = run_u2(core_path, version, profiles_dir)
+            u2_status = values.get("U2_STATUS")
+            u2_report = report_dir / f"U2_Build_Detector_{version}.txt"
+            save_stage(
+                "U2", lines, values, u2_report,
+                "PASS" if u2_status == "SELECTED_WITH_EXTERNAL_VERSION" else "REJECTED",
+            )
+            if u2_status != "SELECTED_WITH_EXTERNAL_VERSION":
+                raise StageRejected(
+                    f"U2_PROFILE_REJECTED status={u2_status} reason={values.get('PROFILE_REASON')}"
+                )
             slide = values["MAIN_EXECUTABLE_RUNTIME_SLIDE"]
-            save_stage("U2", lines, values, report_dir / f"U2_Build_Detector_{version}.txt")
             if only_stage == "U2":
                 record["runtime_slide"] = slide
                 record["status"] = "PASS"
@@ -659,7 +669,7 @@ def run_case(
 
         if only_stage in (None, "U3"):
             lines, values, summary = run_u3(core_path, version, profiles_dir)
-            assert_identity("U3", values, profile, slide)
+            slide = assert_identity("U3", values, profile, slide)
             require_value(values, "CONTENT_BUILD_VERSION_SOURCE", "CLI_SUPPLIED_NOT_READ_FROM_CORE", "U3")
             save_stage("U3", lines, values, report_dir / f"U3_UObject_FName_Scanner_{version}.txt")
             if only_stage == "U3":
@@ -676,7 +686,7 @@ def run_case(
             lines, values, registry_path = run_u4(
                 core_path, version, profiles_dir, profile, staging_path, u4_report
             )
-            assert_identity("U4", values, profile, slide)
+            slide = assert_identity("U4", values, profile, slide)
             assert_core_path(values, core_path, "U4")
             if normalize_path(values.get("DATASET_PATH", "")) != normalize_path(golden):
                 fail("U4_DID_NOT_REUSE_CANONICAL_GOLDEN_REGISTRY")
@@ -700,7 +710,7 @@ def run_case(
             lines, values, catalog_path = run_u5(
                 core_path, version, profiles_dir, registry_path, catalog_path, u5_report
             )
-            assert_identity("U5", values, profile, slide)
+            slide = assert_identity("U5", values, profile, slide)
             assert_core_path(values, core_path, "U5")
             require_value(values, "REGISTRY_PATH", normalize_path(registry_path), "U5")
             save_stage("U5", lines, values, u5_report)
@@ -719,7 +729,7 @@ def run_case(
             lines, values, enum_path = run_u6_enum(
                 core_path, version, profiles_dir, enum_path, enum_report
             )
-            assert_identity("U6_ENUM", values, profile, slide)
+            slide = assert_identity("U6_ENUM", values, profile, slide)
             assert_core_path(values, core_path, "U6_ENUM")
             require_value(values, "REGISTRY_SHA256", str(profile["registry_dataset"]["sha256"]), "U6_ENUM")
             save_stage("U6_ENUM", lines, values, enum_report)
@@ -742,8 +752,13 @@ def run_case(
             require_value(values, "PROFILE_ID", str(profile["profile_id"]), "U6_SDK")
             require_value(values, "TARGET_BUILD", version, "U6_SDK")
             require_value(values, "EXECUTABLE_UUID", str(profile["binary_identity"]["uuid"]), "U6_SDK")
-            if values.get("RUNTIME_SLIDE", "").lower() != str(slide).lower():
-                fail(f"U6_SDK_RUNTIME_SLIDE_MISMATCH expected={slide} observed={values.get('RUNTIME_SLIDE')}")
+            sdk_slide = values.get("RUNTIME_SLIDE", "")
+            if not sdk_slide:
+                fail("U6_SDK_RUNTIME_SLIDE_MISSING")
+            if slide is None:
+                slide = sdk_slide
+            elif sdk_slide.lower() != slide.lower():
+                fail(f"U6_SDK_RUNTIME_SLIDE_MISMATCH expected={slide} observed={sdk_slide}")
             assert_core_path(values, core_path, "U6_SDK")
             require_value(values, "CORE_BYTES", str(before[2]), "U6_SDK")
             require_value(values, "CORE_MTIME_NS", str(before[3]), "U6_SDK")
@@ -972,7 +987,6 @@ def main() -> int:
                 )
 
         aggregate_path = report_root / f"SilverPalace_Core_SDK_U7_{run_id}_Aggregate.txt"
-        write_lines(aggregate_path, report_lines)
         mirror_root, manifest_path, archive_lines = archive_outputs(
             run_id,
             data_root,
@@ -995,7 +1009,6 @@ def main() -> int:
             "STAGE5_SDK_EXPORT_AUTHORIZED=NO",
             f"U7_PIPELINE_STATUS={'PASS' if pipeline_pass else 'FAILED'}",
         ]
-        aggregate_path.unlink()
         write_lines(aggregate_path, final_lines)
 
         # The aggregate and manifest are also copied into the verified local mirror.
