@@ -1,0 +1,61 @@
+SILVER PALACE ALL IMAGE INFOS PROBE
+===================================
+Purpose=Decode the LLDB Mach-O core LC_NOTE all image infos inventory
+CORE_PATH=/Users/denisrazuvaev/sp.multikey_1.0.0.41_full.core
+CORE_BYTES=11599642624
+LC_NOTE_COMMAND_INDEX=2
+LC_NOTE_FILE_OFFSET=0xFB40
+LC_NOTE_SIZE=0x5BBEB
+ALL_IMAGE_INFOS_VERSION=1
+IMAGE_COUNT=1145
+IMAGE_ENTRY_SIZE=48
+IMAGE_ENTRIES_FILE_OFFSET=0xFB58
+IMAGE_ENTRIES_END=0x1D208
+IMAGE_PATHS_UNAVAILABLE=0
+TOTAL_IMAGE_SEGMENTS=7214
+IMAGES_CURRENTLY_EXECUTING=18
+EXPECTED_MAIN_UUID=149022eb5fdb350f8818f8ab7ae9daa0
+EXPECTED_MAIN_BASENAME=SilverPalaceClient
+MAIN_UUID_MATCH_COUNT=1
+MAIN_PATH_MATCH_COUNT=1
+MAIN_EXACT_MATCH_COUNT=1
+
+MAIN_EXECUTABLE
+IMAGE_INDEX=0
+PATH=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+UUID=149022eb5fdb350f8818f8ab7ae9daa0
+LOAD_ADDRESS=0x10075C000
+SEGMENT_COUNT=4
+CURRENTLY_EXECUTING=1
+SEGMENT_ARRAY_FILE_OFFSET=0x1D208
+TEXT_SEGMENT_COUNT=1
+TEXT_RUNTIME_ADDRESS=0x10075C000
+PREFERRED_TEXT_BASE=0x100000000
+COMPUTED_RUNTIME_SLIDE=0x75C000
+EXPECTED_RUNTIME_HEADER=0x10075C000
+EXPECTED_RUNTIME_SLIDE=0x75C000
+MAIN_SEGMENTS:
+  SEGMENT name=__TEXT vmaddr=0x10075C000
+  SEGMENT name=__DATA_CONST vmaddr=0x10BCDC000
+  SEGMENT name=__DATA vmaddr=0x10D6AC000
+  SEGMENT name=__LINKEDIT vmaddr=0x10DD3C000
+
+SILVER_PALACE_PATHS
+  /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/Frameworks/Interpose.framework/Interpose
+  /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/PlugIns/AKInterface.bundle/Contents/MacOS/AKInterface
+  /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+
+INVENTORY_SUMMARY
+UNIQUE_BASENAMES=1141
+IMAGES_WITH_PATHS=1145
+IMAGES_WITHOUT_PATHS=0
+CORE_FILE_METADATA_UNCHANGED=1
+CORE_OPEN_MODE=O_RDONLY
+CORE_MAPPING_MODE=ACCESS_READ
+CoreModified=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
+MAIN_IMAGE_IDENTITY_CROSSCHECK=PASS
+STATUS=PASS
