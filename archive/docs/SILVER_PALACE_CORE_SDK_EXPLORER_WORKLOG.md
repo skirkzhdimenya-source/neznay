@@ -10845,3 +10845,24 @@ Use CP88's exact CP1/CP3/CP6 producers and the same pinned core/registry fingerp
 - CP92 archival recovery terminal log: `archive/reports/probes/SilverPalace_UEnum_TArray_FName_Int64_CP92_20261224_095534_38797_archival_recovery_terminal_20261224_100632_43119_f80305ba6ee9c297fbc8439b6e0ee475bc68b3a5.txt`; Git blob `f80305ba6ee9c297fbc8439b6e0ee475bc68b3a5`; SHA-256 `04181efc7ffc559c678381dba55ef21f03883ea6a902ada5ff0a6ed5f632c33b`.
 - CP92 archival recovery receipt (separate from the missing original receipt): `archive/reports/probes/SilverPalace_UEnum_TArray_FName_Int64_CP92_20261224_095534_38797_archival_recovery_receipt_20261224_100632_43119_ba498a896d6c2be5f72cd163740ea3badc1bd690.txt`; Git blob `ba498a896d6c2be5f72cd163740ea3badc1bd690`; SHA-256 `2ad0f2265664578decff128bef2b52eebe7228b5258cfd9968aed88989b05df2`.
 - Recovery artifacts are being mirrored and verified; original CP92 archival status remains INCOMPLETE.
+
+
+## Stage 4 metadata readiness closure — CP99 (2026-12-24)
+
+Decision: `TECHNICAL_READINESS_CLOSED_FOR_PRACTICAL_SDK_EXPORT_WITH_EXPLICIT_LIMITATIONS`.
+
+- CP91–CP99 established the practical UEnum export contract over 3,243 rows / 20,434 members. CP99 passed; 3,241 arrays are nonempty, two are empty; CP92→CP96 reconciliation is lossless. The 16-byte pair decoder contract is accepted for practical export, with the explicit limit that only five separately retained CP91 raw windows cross-check the +0x40 TArray header; raw pair slices were not retained for an independent re-decode of every pair.
+- FName display names follow Number=0 → no suffix; Number=N>0 → suffix N-1. All 20,434 display candidates and FName identity pairs are unique within their enum. Exact EnumName:: scope is not required for all members: 18,122 are exact-scoped, 2,311 unqualified, one sentinel/bound.
+- Preserve signed int64 values unchanged. Observed: 226 rows nonsequential; 31 rows with duplicate numeric values (51 duplicate occurrences); 12 negative values; 35 values outside int32 across four rows.
+- CP64 candidate owner-bound evidence remains bounded: PASS=12,845; PropertyCollector exception=1; NO_SIZE=19,880 (all UFUNCTION). The 79,187 field rows in passing bounds are within the candidate PropertiesSize. PropertyCollector has 30 synthetic children, candidate max end 96 against PropertiesSize candidate 1.
+- Do not promote +0x44 to confirmed target-build Offset_Internal or +0x58 to confirmed allocation extent. `FPropertyLayoutValidated=NO` remains in force. Do not infer UFunction ParmsSize, exact UObject allocation extent, or a target engine version.
+- UEnum +0x54/+0x58/+0x60 and UnderlyingType remain unknown/candidates because they are not required for practical export.
+- Technical readiness gate is closed for a first practical SDK export. Next phase must define the exact consumer input/output contract and produce deterministic, read-only exports while preserving raw values and uncertainty metadata.
+
+Archival boundaries:
+- CP99 report was committed in `cc3f045ff85a2eaf65924f84a18e993db254d998`; GitHub report blob `d6c0def0fd5a2ddb79d94cbf11da55c7f051aa31`.
+- A normalized CP99 Chat Receipt is stored at `archive/reports/probes/SilverPalace_UEnum_Export_Readiness_CP99_Chat_Receipt_20261224_112730.txt`; it is not the raw shell log or automated finalization receipt.
+- CP99 local mirror remains pending. CP92's missing original terminal log and original finalization receipt remain an explicitly open archival gap; recovery artifacts do not rewrite that history.
+- Do not mark the full archival workflow complete until the local mirror and manifest readback are verified.
+
+Closure detail: `archive/docs/SILVER_PALACE_STAGE4_METADATA_READINESS_CLOSURE_CP99_20261224.md`.
