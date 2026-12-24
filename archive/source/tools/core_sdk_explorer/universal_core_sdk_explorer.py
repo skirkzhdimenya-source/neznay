@@ -434,6 +434,7 @@ def run_u1(core_path: Path) -> tuple[list[str], dict[str, str]]:
     require_value(values, "ALL_IMAGE_INFOS_STATUS", "OK", "U1")
     require_value(values, "CORE_ACCESS", "READ_ONLY_MMAP", "U1")
     require_value(values, "CORE_MODIFIED", "NO", "U1")
+    require_value(values, "CORE_BYTES", str(Path(values["CORE_PATH"]).stat().st_size), "U1")
     return lines, values
 
 
@@ -684,6 +685,10 @@ def run_case(
             record["active_stage"] = "PROFILE_PREFLIGHT"
             fail(f"BUILD_PROFILE_NOT_UNIQUE version={version}")
 
+        if only_stage not in ("U1", "U2") and profile is None:
+            record["active_stage"] = "PROFILE_PREFLIGHT"
+            fail(f"BUILD_PROFILE_NOT_UNIQUE version={version}")
+
         if only_stage in (None, "U3"):
             record["active_stage"] = "U3"
             lines, values, summary = run_u3(core_path, version, profiles_dir)
@@ -698,9 +703,6 @@ def run_case(
                 record["status"] = "PASS"
                 verify_stat_identity(core_path, before)
                 return record
-
-        if profile is None:
-            fail(f"BUILD_PROFILE_NOT_UNIQUE version={version}")
 
         registry_path = None
         if only_stage in (None, "U4"):
