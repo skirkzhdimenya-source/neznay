@@ -596,13 +596,28 @@ def validate_catalog(
         fail("U5_CATALOG_MANIFEST_MISSING")
     identity = manifest.get("build_identity") or {}
     registry = manifest.get("source_registry") or {}
+    source_core = manifest.get("source_core") or {}
     expected_registry = profile.get("registry_dataset") or {}
+    if source_core.get("read_only") is not True or not isinstance(source_core.get("bytes"), int) or source_core["bytes"] <= 0:
+        fail("U5_CATALOG_SOURCE_CORE_IDENTITY_INVALID")
     if identity.get("content_build_version") != build_version:
         fail("U5_CATALOG_BUILD_VERSION_MISMATCH")
     if identity.get("profile_id") != profile.get("profile_id"):
         fail("U5_CATALOG_PROFILE_ID_MISMATCH")
     if identity.get("executable_uuid") != profile.get("binary_identity", {}).get("uuid"):
         fail("U5_CATALOG_EXECUTABLE_UUID_MISMATCH")
+    expected_text_base = build_detector.parse_integer(
+        profile.get("binary_identity", {}).get("preferred_text_base"),
+        "profile preferred_text_base",
+    )
+    if identity.get("preferred_text_base") != expected_text_base:
+        fail("U5_CATALOG_PREFERRED_TEXT_BASE_MISMATCH")
+    if not isinstance(identity.get("runtime_slide"), int) or identity["runtime_slide"] < 0:
+        fail("U5_CATALOG_RUNTIME_SLIDE_INVALID")
+    if registry.get("schema") != expected_registry.get("schema"):
+        fail("U5_CATALOG_REGISTRY_SCHEMA_MISMATCH")
+    if expected_registry.get("content_build_version") != build_version:
+        fail("U5_PROFILE_REGISTRY_BUILD_VERSION_MISMATCH")
     if registry.get("sha256") != expected_registry.get("sha256"):
         fail("U5_CATALOG_REGISTRY_SHA256_MISMATCH")
     if registry.get("bytes") != expected_registry.get("bytes"):
@@ -686,6 +701,7 @@ def validate_catalog(
         "schema": CATALOG_SCHEMA,
         "profile_id": identity.get("profile_id"),
         "content_build_version": identity.get("content_build_version"),
+        "source_core": source_core,
         "registry_sha256": registry.get("sha256"),
         "record_counts": count_checks,
         "category_counts": category_counts,
@@ -884,7 +900,7 @@ def validate_enum_inventory(
     catalog_identity = catalog_manifest.get("build_identity") or {}
     catalog_registry = catalog_manifest.get("source_registry") or {}
     catalog_core = catalog_manifest.get("source_core") or {}
-    if inventory_core.get("read_only") is not True:
+    if inventory_core.get("read_only") is not True or catalog_core.get("read_only") is not True:
         fail("UENUM_INVENTORY_SOURCE_CORE_NOT_READ_ONLY")
     if inventory_core.get("bytes") != catalog_core.get("bytes"):
         fail("UENUM_INVENTORY_SOURCE_CORE_SIZE_MISMATCH")
@@ -915,6 +931,15 @@ def validate_enum_inventory(
         fail("UENUM_INVENTORY_BUILD_VERSION_MISMATCH")
     if identity.get("profile_id") != profile.get("profile_id"):
         fail("UENUM_INVENTORY_PROFILE_ID_MISMATCH")
+    expected_text_base = build_detector.parse_integer(
+        profile.get("binary_identity", {}).get("preferred_text_base"),
+        "profile preferred_text_base",
+    )
+    if (
+        identity.get("preferred_text_base") != expected_text_base
+        or catalog_identity.get("preferred_text_base") != expected_text_base
+    ):
+        fail("UENUM_INVENTORY_PREFERRED_TEXT_BASE_MISMATCH")
     if identity.get("executable_uuid") != catalog_identity.get("executable_uuid"):
         fail("UENUM_INVENTORY_EXECUTABLE_UUID_MISMATCH")
     if identity.get("runtime_slide") != catalog_identity.get("runtime_slide"):
@@ -1780,6 +1805,7 @@ def export_sdk(
             "reflection_catalog": catalog_summary,
             "uenum_inventory": enum_summary,
             "registry": manifest.get("source_registry"),
+            "source_core": manifest.get("source_core"),
             "build_identity": manifest.get("build_identity"),
         },
         "catalog_record_counts": catalog_summary["record_counts"],
@@ -1927,7 +1953,11 @@ def export_sdk(
         f"UENUM_INVENTORY_SHA256={enum_summary['sha256']}",
         f"UENUM_INVENTORY_SCHEMA={enum_summary['schema']}",
         f"REGISTRY_SHA256={catalog_summary['registry_sha256']}",
+        f"CORE_PATH={input_core_identity.get('path')}",
         f"CORE_BYTES={input_core_identity.get('bytes')}",
+        f"CORE_MTIME_NS={input_core_identity.get('mtime_ns')}",
+        f"UENUM_CORE_PATH={(enum_manifest.get('source_core') or {}).get('resolved_path')}",
+        f"UENUM_CORE_MTIME_NS={(enum_manifest.get('source_core') or {}).get('mtime_ns')}",
         f"EXECUTABLE_UUID={manifest['build_identity'].get('executable_uuid')}",
         f"RUNTIME_SLIDE=0x{manifest['build_identity'].get('runtime_slide', 0):X}",
         "",
