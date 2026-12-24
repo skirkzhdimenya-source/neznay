@@ -413,6 +413,34 @@ def write_inventory(path: Path, manifest: dict[str, Any], rows: list[dict[str, A
     return count
 
 
+def enum_tail_matches_record(row: dict[str, Any]) -> bool:
+    try:
+        raw = bytes.fromhex(row.get("raw_enum_tail_0x30_to_0x5F_hex") or "")
+        if len(raw) != 0x30:
+            return False
+        cpp_pointer, cpp_num, cpp_max = struct.unpack_from("<QII", raw, 0)
+        names_pointer, names_num, names_max = struct.unpack_from("<QII", raw, 0x10)
+        cpp_form_raw, enum_flags_raw = struct.unpack_from("<II", raw, 0x20)
+        display_pointer = struct.unpack_from("<Q", raw, 0x28)[0]
+        cpp_header = row.get("cpp_type_header") or {}
+        names_header = row.get("names_array_header") or {}
+        return (
+            cpp_header.get("data") == f"0x{cpp_pointer:X}"
+            and cpp_header.get("num") == cpp_num
+            and cpp_header.get("max") == cpp_max
+            and names_header.get("data") == f"0x{names_pointer:X}"
+            and names_header.get("num") == names_num
+            and names_header.get("max") == names_max
+            and row.get("names_array_num") == names_num
+            and row.get("names_array_max") == names_max
+            and row.get("cpp_form_raw") == cpp_form_raw
+            and row.get("enum_flags_candidate_raw") == enum_flags_raw
+            and row.get("enum_display_name_fn_candidate_raw") == f"0x{display_pointer:X}"
+        )
+    except (TypeError, ValueError, struct.error):
+        return False
+
+
 def verify_inventory(path: Path, expected_count: int, build_version: str) -> dict[str, Any]:
     manifest = None
     names = set()
@@ -467,6 +495,8 @@ def verify_inventory(path: Path, expected_count: int, build_version: str) -> dic
             pair_status_counts[pair_status] += 1
             if row.get("registry_item_verification") != "VERIFIED":
                 fail(f"UENUM_INVENTORY_REGISTRY_RECIPROCITY_MISSING={name!r}")
+            if not enum_tail_matches_record(row):
+                fail(f"UENUM_INVENTORY_RAW_TAIL_FIELD_MISMATCH={name!r}")
             try:
                 header_raw = bytes.fromhex(row.get("registry_object_header_raw_hex") or "")
                 item_raw = bytes.fromhex(row.get("fuobject_item_raw_hex") or "")
