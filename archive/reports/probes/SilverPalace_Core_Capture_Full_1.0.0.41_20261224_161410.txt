@@ -1,0 +1,9 @@
+SILVER PALACE FULL CORE CAPTURE
+EXPECTED_BUILD=1.0.0.41
+CAPTURE_STYLE=full
+PROCESS=65387 Thu Dec 24 16:02:27 2026     /Users/denisrazu /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+CORE_PATH=/Users/denisrazuvaev/sp.multikey_1.0.0.41_full.core
+CORE_BYTES=11599642624
+CORE_TYPE=Mach-O 64-bit core arm64
+PARTIAL_CORE_PRESERVED=/Users/denisrazuvaev/sp.multikey_1.0.0.41.core
+OLD_1.0.0.31_CORE_PRESERVED=/Users/denisrazuvaev/sp.multikey.core
