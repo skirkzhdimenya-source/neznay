@@ -212,27 +212,19 @@ def parse_all_image_infos(data: Any, notes: list[dict[str, Any]]) -> dict[str, A
     if not matching:
         return {"status": "NOT_PRESENT", "entries": [], "image_count": 0}
     if len(matching) != 1:
-        return {"status": "AMBIGUOUS", "entries": [], "image_count": 0}
-
-def parse_optional_image_infos(data: Any, notes: list[dict[str, Any]]) -> dict[str, Any]:
-    try:
-        return parse_all_image_infos(data, notes)
-    except CoreFormatError as exc:
-        matching = [note for note in notes if note["owner"] == "all image infos"]
         return {
-            "status": "UNSUPPORTED",
+            "status": "AMBIGUOUS",
             "entries": [],
             "image_count": 0,
             "note_count": len(matching),
-            "error": str(exc),
-            "notes": matching,
         }
-
 
     note = matching[0]
     note_offset = note["offset"]
     note_size = note["size"]
     note_end = note_offset + note_size
+    if note_offset < 0 or note_size < 0 or note_end > len(data):
+        fail("all image infos note range is outside the core file")
     if note_size < ALL_IMAGE_INFOS_HEADER.size:
         fail("all image infos note is shorter than its header")
     version, image_count, entries_offset, entry_size, unused = (
@@ -247,9 +239,14 @@ def parse_optional_image_infos(data: Any, notes: list[dict[str, Any]]) -> dict[s
     expected_entries_offset = note_offset + ALL_IMAGE_INFOS_HEADER.size
     if entries_offset != expected_entries_offset:
         fail("Unexpected all image infos entries_fileoff")
-    entries_end = entries_offset + image_count * entry_size
-    if entries_end > note_end:
-        fail("Image-entry array extends beyond all image infos note")
+    entries_bytes = image_count * entry_size
+    if entries_bytes > note_end - entries_offset:
+        fail(
+            "Image-entry array extends beyond all image infos note: "
+            f"count={image_count} entry_size={entry_size} "
+            f"entries_offset=0x{entries_offset:X} note_end=0x{note_end:X}"
+        )
+    entries_end = entries_offset + entries_bytes
 
     entries: list[dict[str, Any]] = []
     total_segments = 0
@@ -264,10 +261,10 @@ def parse_optional_image_infos(data: Any, notes: list[dict[str, Any]]) -> dict[s
 
         path = None
         if filepath_offset != U64_MAX:
-            if filepath_offset < entries_offset or filepath_offset >= note_end:
+            if filepath_offset < entries_end or filepath_offset >= note_end:
                 fail(f"Image {index} path offset is outside note payload")
             path_end = min(note_end, filepath_offset + MAX_PATH_BYTES)
-            terminator = data.find(b"\0", filepath_offset, path_end)
+            terminator = data.find(b"\\0", filepath_offset, path_end)
             if terminator < 0:
                 fail(f"Image {index} path is not terminated within bounds")
             path = bytes(data[filepath_offset:terminator]).decode("utf-8", errors="replace")
@@ -279,7 +276,10 @@ def parse_optional_image_infos(data: Any, notes: list[dict[str, Any]]) -> dict[s
             segment_bytes = segment_count * SEGMENT_VMADDR.size
             if segment_array_offset == U64_MAX:
                 fail(f"Image {index} has segments but no segment-array offset")
-            if segment_array_offset < entries_end or segment_array_offset + segment_bytes > note_end:
+            if (
+                segment_array_offset < entries_end
+                or segment_array_offset + segment_bytes > note_end
+            ):
                 fail(f"Image {index} segment array is outside note payload")
             for segment_index in range(segment_count):
                 segment_offset = segment_array_offset + segment_index * SEGMENT_VMADDR.size
@@ -314,7 +314,23 @@ def parse_optional_image_infos(data: Any, notes: list[dict[str, Any]]) -> dict[s
         "total_segments": total_segments,
         "paths_unavailable": paths_unavailable,
         "entries": entries,
+        "note_count": 1,
     }
+
+
+def parse_optional_image_infos(data: Any, notes: list[dict[str, Any]]) -> dict[str, Any]:
+    try:
+        return parse_all_image_infos(data, notes)
+    except CoreFormatError as exc:
+        matching = [note for note in notes if note["owner"] == "all image infos"]
+        return {
+            "status": "UNSUPPORTED",
+            "entries": [],
+            "image_count": 0,
+            "note_count": len(matching),
+            "error": str(exc),
+            "notes": matching,
+        }
 
 
 def build_ranges(segments: list[Segment], file_backed: bool) -> list[AddressRange]:
