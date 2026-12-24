@@ -1374,7 +1374,7 @@ def main() -> None:
             "target_address": "0x3",
         })
         dependency_rows, unresolved_rows = collect_referenced_type_rows(
-            [dependency_types["0x1"]], dependency_types, dependency_fields
+            [dependency_types["0x1"]], dependency_fields, dependency_types
         )
         if [row["name"] for row in dependency_rows] != ["Dependency", "ReferencedComponent"] or unresolved_rows:
             fail("SELF_TEST_REFERENCED_TYPE_DEPENDENCY_CLOSURE_FAILED")
