@@ -256,6 +256,244 @@ def parse_int_candidate(value: Any) -> int | None:
         return None
 
 
+
+
+def parse_integer_candidate(value: Any) -> int | None:
+    if value is None or isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, str):
+        text = value.strip()
+        if not text:
+            return None
+        try:
+            return int(text, 0)
+        except ValueError:
+            try:
+                return int(text, 10)
+            except ValueError:
+                return None
+    return None
+
+
+def decode_bool_property_descriptor(metadata: dict[str, Any]) -> dict[str, Any]:
+    values = metadata.get("candidate_pointer_values")
+    if not isinstance(values, dict):
+        return {"status": "MISSING_CANDIDATE_POINTER_VALUES"}
+    raw_value = values.get("+0x70")
+    raw_qword = parse_integer_candidate(raw_value)
+    if raw_qword is None or raw_qword < 0 or raw_qword > 0xFFFFFFFFFFFFFFFF:
+        return {
+            "raw_qword_0x70_candidate": raw_value,
+            "status": "MISSING_OR_INVALID_RAW_QWORD",
+        }
+
+    raw = raw_qword.to_bytes(8, "little", signed=False)
+    descriptor = raw[:4]
+    field_size, byte_offset, byte_mask, field_mask = descriptor
+    descriptor_hex = descriptor.hex().upper()
+    if not 1 <= field_size <= 8:
+        status = "INVALID_FIELD_SIZE"
+        kind = "UNKNOWN"
+    elif not 0 <= byte_offset <= 7:
+        status = "INVALID_BYTE_OFFSET"
+        kind = "UNKNOWN"
+    elif byte_mask <= 0 or (byte_mask & (byte_mask - 1)) != 0:
+        status = "INVALID_BYTE_MASK"
+        kind = "UNKNOWN"
+    elif field_mask == 0xFF and byte_mask == 1:
+        status = "CP65_RULE_MATCH"
+        kind = "NATIVE_BOOL"
+    elif field_mask == byte_mask:
+        status = "CP65_RULE_MATCH"
+        kind = "BITFIELD"
+    else:
+        status = "INVALID_FIELD_MASK"
+        kind = "UNKNOWN"
+
+    return {
+        "raw_qword_0x70_candidate": raw_qword,
+        "descriptor_bytes_hex": descriptor_hex,
+        "field_size": field_size,
+        "byte_offset": byte_offset,
+        "byte_mask": byte_mask,
+        "field_mask": field_mask,
+        "kind": kind,
+        "status": status,
+        "semantic_basis": "CP65 full-population BoolProperty descriptor rule",
+        "offset_internal_status": "CANDIDATE_NOT_PROMOTED",
+    }
+
+
+def property_header_candidates(row: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "value_0x34_raw_candidate": row.get("value_34_raw"),
+        "property_flags_0x38_raw_candidate": row.get("flags_38_raw_candidate"),
+        "value_0x40_raw_candidate": row.get("value_40_raw"),
+        "status": "RAW_CANDIDATES_NOT_SEMANTICALLY_PROMOTED",
+    }
+
+
+def summarize_bool_properties(type_records: list[dict[str, Any]]) -> dict[str, Any]:
+    records = [
+        field
+        for type_record in type_records
+        for field in type_record.get("fields", [])
+        if field.get("field_class") == "BoolProperty"
+    ]
+    kind_counts = collections.Counter()
+    status_counts = collections.Counter()
+    groups: dict[tuple[Any, Any], list[dict[str, Any]]] = collections.defaultdict(list)
+    for field in records:
+        descriptor = field.get("bool_property_descriptor") or {}
+        kind_counts[str(descriptor.get("kind") or "UNKNOWN")] += 1
+        status_counts[str(descriptor.get("status") or "NOT_EXPORTED")] += 1
+        owner = field.get("owner_type_ref")
+        offset = field.get("offset_internal_candidate")
+        if owner is not None and offset is not None and descriptor.get("status") == "CP65_RULE_MATCH":
+            groups[(owner, offset)].append(field)
+
+    byte_mask_overlap_pairs = 0
+    effective_mask_overlap_pairs = 0
+    multi_groups = []
+    for (owner, offset), members in groups.items():
+        if len(members) < 2:
+            continue
+        byte_masks = [
+            int((field.get("bool_property_descriptor") or {}).get("byte_mask") or 0)
+            for field in members
+        ]
+        field_masks = [
+            int((field.get("bool_property_descriptor") or {}).get("field_mask") or 0)
+            for field in members
+        ]
+        for index, mask in enumerate(byte_masks):
+            for other in byte_masks[index + 1:]:
+                if mask & other:
+                    byte_mask_overlap_pairs += 1
+        for index, mask in enumerate(field_masks):
+            for other in field_masks[index + 1:]:
+                if mask & other:
+                    effective_mask_overlap_pairs += 1
+        if len(multi_groups) < 20:
+            multi_groups.append({
+                "owner_type_ref": owner,
+                "offset_internal_candidate": offset,
+                "fields": [
+                    {
+                        "name": field.get("name"),
+                        "byte_mask": (field.get("bool_property_descriptor") or {}).get("byte_mask"),
+                        "field_mask": (field.get("bool_property_descriptor") or {}).get("field_mask"),
+                        "kind": (field.get("bool_property_descriptor") or {}).get("kind"),
+                    }
+                    for field in members
+                ],
+            })
+
+    return {
+        "bool_property_count": len(records),
+        "descriptor_kind_counts": dict(sorted(kind_counts.items())),
+        "descriptor_status_counts": dict(sorted(status_counts.items())),
+        "owner_offset_groups_with_verified_descriptors": len(groups),
+        "multi_member_owner_offset_groups": sum(1 for members in groups.values() if len(members) > 1),
+        "byte_mask_overlap_pairs_in_preview": byte_mask_overlap_pairs,
+        "effective_field_mask_overlap_pairs_in_preview": effective_mask_overlap_pairs,
+        "multi_member_group_samples": multi_groups,
+        "offset_internal_status": "CANDIDATE_NOT_PROMOTED",
+    }
+
+
+def summarize_function_exec_targets(functions: list[dict[str, Any]]) -> dict[str, Any]:
+    role_counts = collections.Counter(
+        str(function.get("func_exec_target_role_candidate") or "UNKNOWN")
+        for function in functions
+    )
+    by_pointer: dict[int, list[dict[str, Any]]] = collections.defaultdict(list)
+    for function in functions:
+        pointer = function.get("implementation_runtime_va_candidate")
+        if isinstance(pointer, int) and pointer > 0:
+            by_pointer[pointer].append(function)
+    shared_groups = []
+    for pointer, members in sorted(by_pointer.items()):
+        if len(members) < 2:
+            continue
+        shared_groups.append({
+            "runtime_va": fmt_address(pointer),
+            "ida_ea_candidate": fmt_address(members[0].get("implementation_ida_ea_candidate")),
+            "member_count": len(members),
+            "func_native_counts": dict(collections.Counter(
+                str(member.get("func_native_candidate"))
+                for member in members
+            )),
+            "target_classifications": sorted({
+                str(member.get("native_target_classification"))
+                for member in members
+            }),
+            "sample_functions": [
+                f"{member.get('owner_name')}::{member.get('name')}"
+                for member in members[:20]
+            ],
+        })
+    return {
+        "function_count": len(functions),
+        "exec_target_role_counts": dict(sorted(role_counts.items())),
+        "shared_exec_target_groups": shared_groups,
+    }
+
+
+def summarize_function_parameters(functions: list[dict[str, Any]]) -> dict[str, Any]:
+    parameters = [
+        parameter
+        for function in functions
+        for parameter in function.get("parameters", [])
+    ]
+    return {
+        "parameter_record_count": len(parameters),
+        "parameter_type_unknown_count": sum(
+            1 for parameter in parameters
+            if not parameter.get("cpp_type_candidate")
+            or "UNKNOWN" in str(parameter.get("cpp_type_candidate"))
+        ),
+        "return_value_name_candidates": sum(
+            1 for parameter in parameters
+            if parameter.get("name") == "ReturnValue"
+        ),
+        "parameter_role_status": "NOT_DECODED_FROM_RAW_PROPERTY_FLAGS",
+    }
+
+
+def annotate_function_target_roles(by_owner: dict[str, list[dict[str, Any]]]) -> None:
+    by_pointer: dict[int, list[dict[str, Any]]] = collections.defaultdict(list)
+    for owner_functions in by_owner.values():
+        for function in owner_functions:
+            pointer = function.get("implementation_runtime_va_candidate")
+            if isinstance(pointer, int) and pointer > 0:
+                by_pointer[pointer].append(function)
+
+    for owner_functions in by_owner.values():
+        for function in owner_functions:
+            pointer = function.get("implementation_runtime_va_candidate")
+            group_size = len(by_pointer.get(pointer, [])) if isinstance(pointer, int) else 0
+            native_flag = function.get("func_native_candidate")
+            if native_flag is True:
+                role = (
+                    "SHARED_NATIVE_EXEC_TARGET_CANDIDATE"
+                    if group_size > 1 else "UNIQUE_NATIVE_EXEC_TARGET_CANDIDATE"
+                )
+            elif native_flag is False:
+                role = (
+                    "SHARED_NON_NATIVE_EXEC_TARGET_CANDIDATE"
+                    if group_size > 1 else "NON_NATIVE_EXEC_TARGET_CANDIDATE"
+                )
+            elif pointer:
+                role = "EXEC_TARGET_NATIVE_FLAG_UNKNOWN"
+            else:
+                role = "NOT_ESTABLISHED"
+            function["func_exec_target_role_candidate"] = role
+            function["func_exec_target_pointer_group_count"] = group_size
+
+
 def load_functions(types: dict[str, dict[str, Any]], cp39_path: Path, runtime_slide: int) -> dict[str, list[dict[str, Any]]]:
     cp39_rows = read_jsonl_gzip(cp39_path, "CP39")
     headers = {
@@ -327,6 +565,7 @@ def load_functions(types: dict[str, dict[str, Any]], cp39_path: Path, runtime_sl
         by_owner[owner_ref].append(item)
     for items in by_owner.values():
         items.sort(key=lambda x: (str(x.get("name") or ""), str(x.get("address") or "")))
+    annotate_function_target_roles(by_owner)
     return by_owner
 
 
@@ -524,7 +763,20 @@ def field_cpp_type(row: dict[str, Any]) -> tuple[str, str]:
         return (f"{cpp_ident(target, 'UObject')}*" if target else "UObject*",
                 f"target={target} ({target_kind}, {target_ref.get('target_export_status')})" if target_ref else "target class not resolved")
     if field_class == "ClassProperty":
-        return "UClass*", "class meta-type retained as generic"
+        meta_targets = {
+            str(ref.get("target_name"))
+            for ref in refs
+            if ref.get("slot_offset") == "+0x78"
+            and ref.get("target_kind") == "UCLASS"
+            and ref.get("target_name")
+        }
+        if len(meta_targets) == 1:
+            meta_target = next(iter(meta_targets))
+            return (
+                f"TSubclassOf<{cpp_ident(meta_target, 'UObject')}>",
+                f"ClassProperty MetaClass reference at +0x78={meta_target}",
+            )
+        return "UClass*", "ClassProperty MetaClass at +0x78 not uniquely resolved; generic UClass retained"
     if field_class == "StructProperty":
         return (cpp_ident(target, "UNKNOWN_STRUCT") if target and target_kind == "USCRIPTSTRUCT" else "UNKNOWN_STRUCT",
                 f"target={target} ({target_kind}, {target_ref.get('target_export_status')})" if target_ref else "target struct not resolved")
@@ -840,12 +1092,42 @@ def render_field(row: dict[str, Any]) -> tuple[str, dict[str, Any]]:
     field_type, type_note = field_cpp_type(row)
     address = row.get("address")
     field_name = row.get("field_name")
+    field_class = row.get("field_class")
     name = cpp_ident(field_name, f"Unnamed_{str(address)[-6:]}")
     notes = [f"FField={address}"]
     notes.append(f"Offset_Internal candidate +0x44={hex(offset) if offset is not None else 'UNKNOWN'}")
     notes.append(f"ElementSize +0x30={hex(element_size) if element_size is not None else 'UNKNOWN'}")
     notes.append(f"ArrayDim +0x2C={array_dim if array_dim is not None else 'UNKNOWN'} [{array_status}]")
     notes.append(f"FField allocation size={hex(layout.get('allocation_size')) if layout.get('allocation_size') else 'UNKNOWN'}")
+    header_candidates = property_header_candidates(row)
+    bool_descriptor = None
+    if field_class == "BoolProperty":
+        bool_descriptor = decode_bool_property_descriptor(row.get("metadata", {}))
+        bool_descriptor["element_size_candidate"] = element_size
+        bool_descriptor["element_size_matches_field_size"] = (
+            bool_descriptor.get("field_size") == element_size
+            if bool_descriptor.get("field_size") is not None and element_size is not None
+            else None
+        )
+        if bool_descriptor["status"] == "CP65_RULE_MATCH" and bool_descriptor["element_size_matches_field_size"] is False:
+            bool_descriptor["status"] = "ELEMENT_SIZE_MISMATCH"
+        notes.append(
+            "BoolProperty descriptor +0x70="
+            f"{bool_descriptor.get('descriptor_bytes_hex', 'UNKNOWN')} "
+            f"kind={bool_descriptor.get('kind', 'UNKNOWN')} "
+            f"FieldSize={bool_descriptor.get('field_size', 'UNKNOWN')} "
+            f"ByteOffset={bool_descriptor.get('byte_offset', 'UNKNOWN')} "
+            f"ByteMask={bool_descriptor.get('byte_mask', 'UNKNOWN')} "
+            f"FieldMask={bool_descriptor.get('field_mask', 'UNKNOWN')} "
+            f"status={bool_descriptor.get('status')}"
+        )
+    notes.append(
+        "raw property header candidates +0x34/+0x38/+0x40="
+        f"{header_candidates['value_0x34_raw_candidate']!r}/"
+        f"{header_candidates['property_flags_0x38_raw_candidate']!r}/"
+        f"{header_candidates['value_0x40_raw_candidate']!r} "
+        f"[{header_candidates['status']}]"
+    )
     if field_name in (None, "", "None"):
         notes.append(f"original field name={field_name!r}")
     if type_note:
@@ -859,7 +1141,7 @@ def render_field(row: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         "address": address,
         "name": field_name,
         "cpp_name_candidate": name,
-        "field_class": row.get("field_class"),
+        "field_class": field_class,
         "cpp_type_candidate": field_type,
         "owner_type_ref": row.get("owner_type_ref"),
         "offset_internal_candidate": offset,
@@ -867,9 +1149,12 @@ def render_field(row: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         "array_dim_candidate": array_dim,
         "array_dim_status": array_status,
         "ffield_allocation_size": layout.get("allocation_size"),
+        "property_header_candidates": header_candidates,
         "references": row.get("references", []),
         "nested_fields": nested,
     }
+    if bool_descriptor is not None:
+        record["bool_property_descriptor"] = bool_descriptor
     return declaration, record
 
 
@@ -878,21 +1163,30 @@ def render_function(function: dict[str, Any], parameter_fields: list[dict[str, A
     params = []
     for row in parameter_fields:
         layout = row.get("layout", {})
+        parameter_type, parameter_type_note = field_cpp_type(row)
         params.append({
             "name": row.get("field_name"),
             "field_class": row.get("field_class"),
+            "cpp_type_candidate": parameter_type,
+            "cpp_type_note_candidate": parameter_type_note or None,
             "offset_internal_candidate": parse_int_candidate(layout.get("offset_0x44_raw_candidate")),
+            "element_size_candidate": parse_int_candidate(layout.get("element_size_0x30")),
+            "array_dim_candidate": layout.get("array_dim_candidate"),
+            "property_header_candidates": property_header_candidates(row),
         })
     comment = [
         f"UFunction object={function.get('address')}",
         f"FUNC_Native={function.get('func_native_candidate')}",
         f"raw +0xD8={fmt_address(function.get('func_pointer_raw_candidate'))}",
-        f"implementation runtime VA={fmt_address(function.get('implementation_runtime_va_candidate'))}",
+        f"exec target runtime VA candidate={fmt_address(function.get('implementation_runtime_va_candidate'))}",
         f"IDA EA candidate={fmt_address(function.get('implementation_ida_ea_candidate'))}",
         f"target={function.get('native_target_classification')}",
+        f"exec target role candidate={function.get('func_exec_target_role_candidate')}",
+        f"exec target pointer group size={function.get('func_exec_target_pointer_group_count')}",
         f"+0xD8 sidecar={function.get('d8_sidecar_consistency')}",
         f"address status={function.get('implementation_address_status')}",
-        f"parameters={len(params)}",
+        f"parameter records={len(params)}; typed candidates are stored in JSON",
+        "placeholder only: return/out/const roles and callable ABI are not reconstructed",
     ]
     if function.get("alias_of"):
         comment.append(f"alias_of={function.get('alias_of')}")
@@ -1155,6 +1449,9 @@ def run_export(args: argparse.Namespace) -> None:
                 fail(f"REFUSING_TO_OVERWRITE={path}")
 
         selected_functions = [fn for owner in functions_by_owner.values() for fn in owner if fn.get("owner_ref") in seen]
+        bool_property_summary = summarize_bool_properties(type_records)
+        function_exec_target_summary = summarize_function_exec_targets(selected_functions)
+        function_parameter_summary = summarize_function_parameters(selected_functions)
         data = {
             "target_build": profile["build_version"],
             "preview": True,
@@ -1166,13 +1463,19 @@ def run_export(args: argparse.Namespace) -> None:
             "referenced_type_dependency_count": len(dependency_type_rows),
             "unresolved_type_dependencies": unresolved_type_dependencies,
             "known_synthetic_owner_exceptions": known_exception_records,
+            "bool_property_summary": bool_property_summary,
+            "function_exec_target_summary": function_exec_target_summary,
+            "function_parameter_summary": function_parameter_summary,
             "notes": [
                 "PropertiesSize +0x58 is a candidate, not confirmed allocation extent.",
                 "Offset_Internal +0x44 is supported but not promoted to confirmed target-build member identity.",
                 "ArrayDim +0x2C is supported but not promoted; raw header value is preserved as a candidate.",
                 "FProperty physical layout is not claimed as fully validated.",
+                "BoolProperty +0x70 descriptors are decoded by the CP65 full-population rule; Offset_Internal remains a candidate.",
+                "ClassProperty MetaClass candidates use the validated CP37 registry reference at +0x78 when unique.",
                 "Enum underlying type remains unknown; signed int64 values are preserved verbatim.",
-                "Function implementation addresses are emitted only when CP39 +0xD8 sidecar agrees and classifies as MAIN_IMAGE_EXEC:__TEXT.",
+                "Function +0xD8 values are executable targets supported by the CP39 sidecar; a shared non-native target is not an individual C++ function body.",
+                "Function parameter types and +0x38 property flags are candidates only; return/out/const roles and ABI are not reconstructed.",
             ],
             "config": {
                 "image": profile.get("image"),
@@ -1198,6 +1501,9 @@ def run_export(args: argparse.Namespace) -> None:
             f"PREVIEW_STRUCT_NAMES={struct_names}",
             f"TYPES_INCLUDING_PARENT_AND_REFERENCED_DEPENDENCIES={len(type_records)}",
             f"FUNCTIONS_FOR_INCLUDED_TYPES={len(selected_functions)}",
+            f"FUNCTION_PARAMETER_SUMMARY={function_parameter_summary}",
+            f"FUNCTION_EXEC_TARGET_SUMMARY={function_exec_target_summary}",
+            f"BOOL_PROPERTY_SUMMARY={bool_property_summary}",
             f"ENUMS_PREVIEWED={len(enum_records)}",
             f"ENUM_ENTRIES_PREVIEWED={sum(len(x['entries']) for x in enum_records)}",
             f"ENUMS_REQUIRED_BY_REFERENCES={required_enum_names}",
@@ -1214,12 +1520,15 @@ def run_export(args: argparse.Namespace) -> None:
             f"CP80_FPROPERTY_LAYOUT_VALIDATED={layout_manifest.get('fproperty_layout_validated', 'UNKNOWN')}",
             f"HEADER_OUTPUT={header_path}",
             f"JSON_OUTPUT={json_path}",
+            f"REPORT_OUTPUT={report_path}",
             "", "LIMITATIONS",
             "PropertiesSize +0x58: candidate only.",
             "Offset_Internal +0x44: supported candidate, not promoted.",
             "ArrayDim +0x2C: supported candidate, not promoted.",
             "Enum underlying type: UNKNOWN; values retained as signed int64.",
-            "Function implementation addresses are emitted only when CP39 +0xD8 sidecar agrees and classifies as MAIN_IMAGE_EXEC:__TEXT.",
+            "Function +0xD8 executable targets are emitted only when the CP39 sidecar agrees; shared non-native pointers are explicitly grouped.",
+            "Function parameters contain type candidates and raw +0x38 property flags; return/out/const roles remain unconfirmed.",
+            "BoolProperty descriptors are decoded under the CP65 rule; physical offsets remain candidates.",
             "This run is intentionally limited to a small review sample; it is not the full SDK export.",
         ]
         report_path.write_text("\n".join(report_lines) + "\n", encoding="utf-8")
@@ -1330,6 +1639,91 @@ def main() -> None:
         }
         if field_cpp_type(direct_enum_fixture)[0] != "ESPTest":
             fail("SELF_TEST_DIRECT_ENUM_TYPE_FAILED")
+
+        class_property_fixture = {
+            "field_class": "ClassProperty",
+            "references": [
+                {"slot_offset": "+0x70", "target_kind": "UCLASS", "target_name": "Class"},
+                {"slot_offset": "+0x78", "target_kind": "UCLASS", "target_name": "Controller"},
+            ],
+        }
+        if field_cpp_type(class_property_fixture)[0] != "TSubclassOf<Controller>":
+            fail("SELF_TEST_CLASS_PROPERTY_METACLASS_FAILED")
+
+        native_bool_descriptor = decode_bool_property_descriptor({
+            "candidate_pointer_values": {"+0x70": "0xFF010001"}
+        })
+        if (
+            native_bool_descriptor.get("kind") != "NATIVE_BOOL"
+            or native_bool_descriptor.get("descriptor_bytes_hex") != "010001FF"
+            or native_bool_descriptor.get("status") != "CP65_RULE_MATCH"
+        ):
+            fail("SELF_TEST_NATIVE_BOOL_DESCRIPTOR_FAILED")
+
+        bitfield_bool_descriptor = decode_bool_property_descriptor({
+            "candidate_pointer_values": {"+0x70": "0x04040001"}
+        })
+        if (
+            bitfield_bool_descriptor.get("kind") != "BITFIELD"
+            or bitfield_bool_descriptor.get("descriptor_bytes_hex") != "01000404"
+            or bitfield_bool_descriptor.get("status") != "CP65_RULE_MATCH"
+        ):
+            fail("SELF_TEST_BITFIELD_BOOL_DESCRIPTOR_FAILED")
+
+        invalid_bool_descriptor = decode_bool_property_descriptor({
+            "candidate_pointer_values": {"+0x70": "0x00000000"}
+        })
+        if invalid_bool_descriptor.get("status") == "CP65_RULE_MATCH":
+            fail("SELF_TEST_INVALID_BOOL_DESCRIPTOR_ACCEPTED")
+
+        function_target_fixture = {
+            "Owner": [
+                {"implementation_runtime_va_candidate": 0x100, "func_native_candidate": False},
+                {"implementation_runtime_va_candidate": 0x100, "func_native_candidate": False},
+                {"implementation_runtime_va_candidate": 0x200, "func_native_candidate": True},
+            ]
+        }
+        annotate_function_target_roles(function_target_fixture)
+        target_roles = [item["func_exec_target_role_candidate"] for item in function_target_fixture["Owner"]]
+        if target_roles != [
+            "SHARED_NON_NATIVE_EXEC_TARGET_CANDIDATE",
+            "SHARED_NON_NATIVE_EXEC_TARGET_CANDIDATE",
+            "UNIQUE_NATIVE_EXEC_TARGET_CANDIDATE",
+        ]:
+            fail("SELF_TEST_FUNCTION_EXEC_TARGET_ROLE_FAILED")
+
+        parameter_fixture = {
+            "address": "0x3",
+            "field_name": "EntryPoint",
+            "field_class": "IntProperty",
+            "flags_38_raw_candidate": "0x80",
+            "layout": {
+                "offset_0x44_raw_candidate": 0,
+                "element_size_0x30": 4,
+                "array_dim_candidate": 1,
+            },
+            "references": [],
+            "nested": [],
+        }
+        _, parameter_test_record = render_function(
+            {
+                "address": "0x4",
+                "name": "ExecuteTest",
+                "func_native_candidate": True,
+                "implementation_runtime_va_candidate": 0x300,
+                "implementation_ida_ea_candidate": 0x200,
+                "native_target_classification": "MAIN_IMAGE_EXEC:__TEXT",
+                "func_exec_target_role_candidate": "UNIQUE_NATIVE_EXEC_TARGET_CANDIDATE",
+                "func_exec_target_pointer_group_count": 1,
+                "d8_sidecar_consistency": "MATCH",
+                "implementation_address_status": "SUPPORTED_BY_CP39_SIDECAR_AND_EXEC_SEGMENT",
+            },
+            [parameter_fixture],
+        )
+        if parameter_test_record["parameters"][0].get("cpp_type_candidate") != "int32_t":
+            fail("SELF_TEST_FUNCTION_PARAMETER_TYPE_FAILED")
+        if parameter_test_record["parameters"][0].get("property_header_candidates", {}).get("property_flags_0x38_raw_candidate") != "0x80":
+            fail("SELF_TEST_FUNCTION_PARAMETER_FLAGS_PRESERVATION_FAILED")
 
         required_enum_test = collect_required_enum_names(
             [{"address": "0x1"}],
