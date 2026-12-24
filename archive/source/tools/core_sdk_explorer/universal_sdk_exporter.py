@@ -533,8 +533,10 @@ def validate_catalog(
     if registry.get("bytes") != expected_registry.get("bytes"):
         fail("U5_CATALOG_REGISTRY_BYTES_MISMATCH")
     expected_registry_path = (PROJECT_ROOT / str(expected_registry.get("path", ""))).resolve()
-    observed_registry_path = Path(str(registry.get("path", ""))).expanduser().resolve()
-    if observed_registry_path != expected_registry_path:
+    observed_registry_path = Path(str(registry.get("path", ""))).expanduser()
+    if not observed_registry_path.is_absolute():
+        observed_registry_path = PROJECT_ROOT / observed_registry_path
+    if observed_registry_path.resolve() != expected_registry_path:
         fail("U5_CATALOG_REGISTRY_PATH_MISMATCH")
 
     advertised = manifest.get("record_counts") or {}
@@ -583,6 +585,19 @@ def validate_catalog(
         if field_row.get("discovery_kind") == "NESTED_REFERENCE":
             if normalize_address(field_row.get("parent_field_ref")) not in field_rows:
                 fail(f"U5_CATALOG_NESTED_PARENT_MISSING={field_address}")
+        for source in field_row.get("source_references", []):
+            source_address = normalize_address(source.get("address"))
+            if source.get("kind") == "UOBJECT_CHILDPROPERTIES_SOURCE" and source_address not in type_rows:
+                fail(f"U5_CATALOG_FIELD_SOURCE_TYPE_MISSING={field_address}:{source_address}")
+            if source.get("kind") == "PARENT_FFIELD" and source_address not in field_rows:
+                fail(f"U5_CATALOG_FIELD_PARENT_SOURCE_MISSING={field_address}:{source_address}")
+    for candidate in pointer_candidates:
+        source_address = normalize_address(candidate.get("source_field_ref"))
+        if source_address not in field_rows:
+            fail(f"U5_CATALOG_POINTER_CANDIDATE_SOURCE_MISSING={source_address}")
+        target_address = normalize_address(candidate.get("target_address"))
+        if candidate.get("target_in_exported_field_set") and target_address not in field_rows:
+            fail(f"U5_CATALOG_POINTER_CANDIDATE_TARGET_MISSING={target_address}")
     if len(set(child_field_refs)) == 0:
         fail("U5_CATALOG_CHILD_FIELD_POPULATION_EMPTY")
 
@@ -688,6 +703,15 @@ def validate_enum_inventory(
         fail("UENUM_INVENTORY_EXECUTABLE_UUID_MISMATCH")
     if identity.get("runtime_slide") != catalog_identity.get("runtime_slide"):
         fail("UENUM_INVENTORY_RUNTIME_SLIDE_MISMATCH")
+    expected_registry_path = (
+        PROJECT_ROOT / str(profile.get("registry_dataset", {}).get("path", ""))
+    ).resolve()
+    for source_registry in (registry, catalog_registry):
+        observed_path = Path(str(source_registry.get("path", ""))).expanduser()
+        if not observed_path.is_absolute():
+            observed_path = PROJECT_ROOT / observed_path
+        if observed_path.resolve() != expected_registry_path:
+            fail("UENUM_INVENTORY_REGISTRY_PATH_MISMATCH")
     if registry.get("sha256") != catalog_registry.get("sha256") or registry.get("bytes") != catalog_registry.get("bytes"):
         fail("UENUM_INVENTORY_REGISTRY_IDENTITY_MISMATCH")
     advertised = manifest.get("record_counts") or {}
