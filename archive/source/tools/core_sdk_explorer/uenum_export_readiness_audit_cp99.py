@@ -208,8 +208,6 @@ def main() -> None:
             require(pair_status == "EMPTY_ARRAY",
                     f"ROW_{row_index}_EMPTY_ARRAY_STATUS={pair_status}")
             require(entries == [], f"ROW_{row_index}_EMPTY_ARRAY_HAS_ENTRIES")
-            require(int(data_pointer, 16) == 0,
-                    f"ROW_{row_index}_EMPTY_ARRAY_DATA_POINTER_NOT_NULL")
             continue
 
         require(pair_status == "ALL_PAIR_NAMES_VALID",
@@ -379,6 +377,7 @@ def main() -> None:
         f"UNIQUE_FNAME_IDENTITY_PAIRS_WITHIN_ENUM={fname_identity_count}",
         "ALL_NONEMPTY_ARRAYS_HAVE_VALID_FNAME_NAMES=YES",
         "ALL_NONEMPTY_TARRAY_DATA_POINTERS_NONZERO_AND_8_BYTE_ALIGNED=YES",
+        "EMPTY_ARRAY_DATA_POINTERS=RETAINED_WITHOUT_ASSUMING_NULL",
         "ALL_TARRAY_NUM_VALUES_EQUAL_DECODED_ENTRY_COUNTS=YES",
         "",
         "MEMBER_NAME_PREFIX_AUDIT",
