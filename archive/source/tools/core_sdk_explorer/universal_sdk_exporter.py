@@ -1095,7 +1095,10 @@ def enrich_function_model(
     for function in canonical:
         function["canonical_callable_group"] = function_group(function)
         owner_ref = normalize_address(function.get("owner_ref"))
-        if owner_ref in reflected_types and reflected_types[owner_ref].get("source_category") == "UCLASS":
+        if (
+            owner_ref in reflected_types
+            and reflected_types[owner_ref].get("source_category") in {"UCLASS", "USCRIPTSTRUCT"}
+        ):
             functions_by_owner[owner_ref].append(function)
         else:
             detached.append(function)
@@ -1117,7 +1120,7 @@ def enrich_function_model(
             str(item.get("canonical_callable_group") or "UNKNOWN") for item in canonical
         ).items())),
         "render_scope_counts": {
-            "UCLASS_MEMBER": sum(len(values) for values in functions_by_owner.values()),
+            "TYPE_MEMBER_UCLASS_OR_USCRIPTSTRUCT": sum(len(values) for values in functions_by_owner.values()),
             "DETACHED_OUTER": len(detached),
         },
         "alias_status": "EXACT_NAME_AND_CHILDPROPERTIES_ADDRESS_SEQUENCE_ONLY",
