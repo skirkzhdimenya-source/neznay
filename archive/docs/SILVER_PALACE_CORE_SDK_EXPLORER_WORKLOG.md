@@ -10734,3 +10734,15 @@ The original CP90 source remains immutable and is retained for comparison. CP90R
 - All object-relative offsets and tag-bit interpretations remain unpromoted candidates. The bounded read window is not a UObject allocation extent.
 - Runner: `archive/source/tools/core_sdk_explorer/cp90r1_execute_archive.sh`; execution will open only the existing core with `O_RDONLY` and `ACCESS_READ`, verify the existing registry input, and archive source, dependencies, report, terminal log and receipt locally and in GitHub. It also refreshes the local CP artifact `MANIFEST.json`.
 - `CP90R1_EXECUTION_STATUS=NOT_RUN`; actual core results must come from the user's Mac.
+
+## CP90R1 — split UEnum FName/value reconnaissance execution (20261224_091942_24788)
+
+- Source: `archive/source/tools/core_sdk_explorer/uenum_split_fname_value_storage_recon_cp90r1.py`; Git blob `1688ab9f6d04f645714f4ca8334c3d33f5023b90`; immutable source commit `059e3af01d9da8f0b901d9ff449b4d95a2d80e95`.
+- Status: `PASS`; exit code `0`.
+- Tests two 20-byte field footprints (`ptr,ptr,count` and `ptr,count,ptr`) and two 24-byte variants, with raw and low-bit-0-cleared pointer interpretations. All offsets remain candidates.
+- Valid-row ratios use each candidate's evaluated-row denominator; cleared-pointer candidates report their tagged-row count.
+- CP88 result and exact CP1/CP3/CP6/CP88 sources were re-read and verified.
+- Report: `archive/reports/probes/SilverPalace_UEnum_Split_FName_Value_Recon_CP90R1_20261224_091942_24788_ddc78005ea67dd5bb512423c576215e16d62d54e.txt`; bytes `271427`; SHA-256 `d3277164d7f15f3e5b4db74d04fd45a95bafff259761a3f2044879e49e288c5a`; Git blob `ddc78005ea67dd5bb512423c576215e16d62d54e`.
+- Terminal log: `archive/reports/probes/SilverPalace_UEnum_Split_FName_Value_Recon_CP90R1_20261224_091942_24788_terminal_02b40231b77bd10da509b98aaab7908eb83b2ea6.txt`; bytes `275041`; SHA-256 `19f5e190c44cc39d83e1aeeb5f7eaf60b74be8210e6988d2187d2916ba38c3d8`; Git blob `02b40231b77bd10da509b98aaab7908eb83b2ea6`.
+- Core opened O_RDONLY / ACCESS_READ; no new capture, process attach, live read, game write, IDA, or SQLite.
+- Member offsets and target-build semantics remain unpromoted.
