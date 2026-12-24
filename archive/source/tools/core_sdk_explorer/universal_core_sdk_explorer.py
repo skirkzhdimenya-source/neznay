@@ -11,6 +11,7 @@ import shutil
 import stat
 import sys
 import time
+import traceback
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -637,18 +638,23 @@ def run_case(
         profiles = build_detector.load_profiles(profiles_dir)
         profile = None
         if only_stage not in ("U1", "U2"):
-            profile = profile_for_version(profiles, version)
-            validate_profile_input(profile, version)
+            matches = [item for item in profiles if item.get("content_build_version") == version]
+            profile = matches[0] if len(matches) == 1 else None
+            if profile is not None:
+                validate_profile_input(profile, version)
 
         if only_stage in (None, "U1"):
+            record["active_stage"] = "U1"
             lines, values = run_u1(core_path)
             save_stage("U1", lines, values, report_dir / f"U1_Core_Reader_{version}.txt")
+            record.pop("active_stage", None)
         if only_stage == "U1":
             record["status"] = "PASS"
             verify_stat_identity(core_path, before)
             return record
 
         if only_stage in (None, "U2"):
+            record["active_stage"] = "U2"
             lines, values = run_u2(core_path, version, profiles_dir)
             u2_status = values.get("U2_STATUS")
             u2_report = report_dir / f"U2_Build_Detector_{version}.txt"
@@ -661,6 +667,7 @@ def run_case(
                     f"U2_PROFILE_REJECTED status={u2_status} reason={values.get('PROFILE_REASON')}"
                 )
             slide = values["MAIN_EXECUTABLE_RUNTIME_SLIDE"]
+            record.pop("active_stage", None)
             if only_stage == "U2":
                 record["runtime_slide"] = slide
                 record["status"] = "PASS"
@@ -670,18 +677,24 @@ def run_case(
             slide = None
 
         if only_stage in (None, "U3"):
+            record["active_stage"] = "U3"
             lines, values, summary = run_u3(core_path, version, profiles_dir)
             slide = assert_identity("U3", values, profile, slide)
             require_value(values, "CONTENT_BUILD_VERSION_SOURCE", "CLI_SUPPLIED_NOT_READ_FROM_CORE", "U3")
             save_stage("U3", lines, values, report_dir / f"U3_UObject_FName_Scanner_{version}.txt")
+            record.pop("active_stage", None)
             if only_stage == "U3":
                 record["runtime_slide"] = slide
                 record["status"] = "PASS"
                 verify_stat_identity(core_path, before)
                 return record
 
+        if profile is None:
+            fail(f"BUILD_PROFILE_NOT_UNIQUE version={version}")
+
         registry_path = None
         if only_stage in (None, "U4"):
+            record["active_stage"] = "U4"
             golden = (PROJECT_ROOT / profile["registry_dataset"]["path"]).resolve()
             staging_path = data_dir / "staging" / f"U4_Registry_Recheck_{version}.jsonl.gz"
             u4_report = report_dir / f"U4_Registry_Recheck_{version}.txt"
@@ -695,6 +708,7 @@ def run_case(
             if normalize_path(values.get("DATASET_PATH", "")) != normalize_path(golden):
                 fail("U4_DID_NOT_REUSE_CANONICAL_GOLDEN_REGISTRY")
             save_stage("U4", lines, values, u4_report)
+            record.pop("active_stage", None)
             record["artifacts"].append(file_record(golden))
             if only_stage == "U4":
                 record["runtime_slide"] = slide
@@ -707,6 +721,7 @@ def run_case(
             ).resolve()
 
         if only_stage in (None, "U5"):
+            record["active_stage"] = "U5"
             if registry_path is None:
                 fail("U5_REGISTRY_INPUT_MISSING")
             catalog_path = data_dir / f"SilverPalace_Reflection_Catalog_U5_{version}.jsonl.gz"
@@ -720,6 +735,7 @@ def run_case(
             require_value(values, "CORE_MTIME_NS", str(before[3]), "U5")
             require_value(values, "REGISTRY_PATH", normalize_path(registry_path), "U5")
             save_stage("U5", lines, values, u5_report)
+            record.pop("active_stage", None)
             record["artifacts"].append(file_record(catalog_path))
             if only_stage == "U5":
                 record["runtime_slide"] = slide
@@ -730,6 +746,7 @@ def run_case(
             catalog_path = catalog_input.expanduser() if catalog_input else None
 
         if only_stage in (None, "U6_ENUM"):
+            record["active_stage"] = "U6_ENUM"
             enum_path = data_dir / f"SilverPalace_UEnum_Inventory_U6_{version}.jsonl.gz"
             enum_report = report_dir / f"U6_UEnum_Inventory_{version}.txt"
             lines, values, enum_path = run_u6_enum(
@@ -740,6 +757,7 @@ def run_case(
             require_value(values, "CORE_BYTES", str(before[2]), "U6_ENUM")
             require_value(values, "REGISTRY_SHA256", str(profile["registry_dataset"]["sha256"]), "U6_ENUM")
             save_stage("U6_ENUM", lines, values, enum_report)
+            record.pop("active_stage", None)
             record["artifacts"].append(file_record(enum_path))
             if only_stage == "U6_ENUM":
                 record["runtime_slide"] = slide
@@ -750,6 +768,7 @@ def run_case(
             enum_path = enum_input.expanduser() if enum_input else None
 
         if only_stage in (None, "U6_SDK"):
+            record["active_stage"] = "U6_SDK"
             if catalog_path is None or enum_path is None:
                 fail("U6_SDK_REQUIRES_CATALOG_AND_ENUM_INVENTORY")
             sdk_dir = data_dir / "U6_SDK_Preview"
@@ -775,6 +794,7 @@ def run_case(
             save_stage("U6_SDK", lines, values, sdk_paths["REPORT_PATH"])
             for key, path in sdk_paths.items():
                 record["artifacts"].append(file_record(path))
+            record.pop("active_stage", None)
             record["sdk_summary"] = {
                 "header": file_record(sdk_paths["HEADER_PATH"]),
                 "json": file_record(sdk_paths["JSON_PATH"]),
@@ -797,6 +817,26 @@ def run_case(
         except Exception as stat_exc:
             record["core_unchanged"] = False
             record["core_stat_error"] = str(stat_exc)
+        active_stage = record.get("active_stage")
+        if active_stage and active_stage not in record["stages"]:
+            failure_path = report_dir / f"{active_stage}_Failure_{version}.txt"
+            if not failure_path.exists():
+                write_lines(failure_path, [
+                    f"SILVER PALACE U7 {active_stage} FAILURE",
+                    f"BUILD_VERSION={version}",
+                    f"CORE_PATH={normalize_path(core_path)}",
+                    f"ERROR={record['error']}",
+                    "TRACEBACK:",
+                    traceback.format_exc().rstrip(),
+                    f"CORE_FILE_UNCHANGED={'YES' if record.get('core_unchanged') else 'NO'}",
+                ])
+            record["stages"][active_stage] = {
+                "status": "FAILED",
+                "report": str(failure_path),
+                "error": record["error"],
+            }
+            record["failure_report"] = str(failure_path)
+        record.pop("active_stage", None)
         return record
 
 
@@ -983,6 +1023,8 @@ def main() -> int:
             ])
             if item.get("error"):
                 report_lines.append(f"CASE_ERROR={item['build_version']} {item['error']}")
+            if item.get("failure_report"):
+                report_lines.append(f"CASE_FAILURE_REPORT={item['build_version']} {item['failure_report']}")
             for stage, detail in item.get("stages", {}).items():
                 report_lines.append(
                     f"STAGE build={item['build_version']} name={stage} status={detail['status']} "
