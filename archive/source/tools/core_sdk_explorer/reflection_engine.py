@@ -1230,6 +1230,15 @@ def serialize_field(
 ) -> dict[str, Any]:
     field = record["field"]
     owner = field["owner_pointer"]
+    next_pointer = field["next"]
+    if next_pointer == 0:
+        next_target_status = "NULL"
+    elif next_pointer in fields:
+        next_target_status = "EXPORTED_FFIELD"
+    elif next_pointer in objects:
+        next_target_status = "UOBJECT_REGISTRY_MATCH"
+    else:
+        next_target_status = scanner.classify(space, next_pointer)
     owner_node = objects.get(owner)
     owner_path = object_path(owner_node, objects, path_cache)[0] if owner_node else None
     discovery_kind = record.get("discovery_kind", "PRIMARY_CHILDPROPERTIES")
@@ -1296,7 +1305,18 @@ def serialize_field(
             "object": object_stub(objects, owner),
             "object_path": owner_path,
         },
-        "next": hexptr(field["next"]),
+        "next": hexptr(next_pointer),
+        "next_target_status": next_target_status,
+        "next_target": (
+            {
+                "address": hexptr(next_pointer),
+                "name": fields[next_pointer]["field"]["name"],
+                "field_class": fields[next_pointer]["field"]["class_name"],
+            }
+            if next_target_status == "EXPORTED_FFIELD" else
+            object_stub(objects, next_pointer)
+            if next_target_status == "UOBJECT_REGISTRY_MATCH" else None
+        ),
         "field_flags_0x28_raw": hex(field["flags"]),
         "candidate_scalar_values": scalar_candidates,
         "candidate_pointer_values": pointer_candidates,
@@ -1389,6 +1409,10 @@ def validate_catalog_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
         target = row.get("target_field_ref")
         if row.get("target_materialized") and target not in fields:
             fail(f"Materialized nested target is not exported: {target!r}")
+    for address, row in fields.items():
+        next_pointer = row.get("next")
+        if row.get("next_target_status") == "EXPORTED_FFIELD" and next_pointer not in fields:
+            fail(f"FField Next target is not exported: {address} -> {next_pointer}")
     for row in pointer_candidates:
         source = row.get("source_field_ref")
         if source not in fields:
@@ -1430,6 +1454,7 @@ def verify_catalog_gzip(path: Path, expected_records: int) -> dict[str, Any]:
     materialized_nested_targets: list[str] = []
     pointer_candidate_sources: list[str] = []
     pointer_candidate_targets: list[str] = []
+    next_field_targets: list[tuple[str, str]] = []
     relation_counts: collections.Counter[str] = collections.Counter()
     partial_rows = 0
     record_count = 0
@@ -1472,6 +1497,11 @@ def verify_catalog_gzip(path: Path, expected_records: int) -> dict[str, Any]:
                 if not isinstance(address, str) or address in field_addresses:
                     fail(f"Missing or duplicate reflected field address: {address!r}")
                 field_addresses.add(address)
+                if row.get("next_target_status") == "EXPORTED_FFIELD":
+                    next_pointer = row.get("next")
+                    if not isinstance(next_pointer, str):
+                        fail(f"FField Next target address missing at {address}")
+                    next_field_targets.append((address, next_pointer))
                 partial_rows += int(row.get("row_status") != "OK")
             elif record_type == "reflected_type_relation":
                 source = row.get("source_type_ref")
@@ -1522,6 +1552,9 @@ def verify_catalog_gzip(path: Path, expected_records: int) -> dict[str, Any]:
         fail("Pointer candidate source is outside the field catalog")
     if any(target not in field_addresses for target in pointer_candidate_targets):
         fail("Pointer candidate claims an exported-field target outside the catalog")
+    for source, target in next_field_targets:
+        if target not in field_addresses:
+            fail(f"FField Next target is outside the catalog: {source} -> {target}")
 
     counts = manifest.get("record_counts", {})
     observed_counts = {
