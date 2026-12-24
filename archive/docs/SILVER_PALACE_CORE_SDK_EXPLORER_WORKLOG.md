@@ -10866,3 +10866,34 @@ Archival boundaries:
 - Do not mark the full archival workflow complete until the local mirror and manifest readback are verified.
 
 Closure detail: `archive/docs/SILVER_PALACE_STAGE4_METADATA_READINESS_CLOSURE_CP99_20261224.md`.
+
+## U7 — единый Core SDK Explorer CLI опубликован (2026-12-24; runtime NOT RUN)
+
+Реализация единого входа опубликована в `archive/source/tools/core_sdk_explorer/universal_core_sdk_explorer.py`; руководство — `archive/source/tools/core_sdk_explorer/README.md`. Текущее состояние — implementation published, not runtime accepted. Ни один U7 self-test suite или core pipeline через новый CLI ещё не был запущен на Mac в рамках этой записи.
+
+### Реализация
+
+- Единый CLI оркестрирует U1 Core Reader → U2 Build Detector → U3 UObject/FName Scanner → U4 Registry revalidation → U5 Reflection Catalog → U6 UEnum Inventory → U6 SDK Preview.
+- Полный двухсборочный regression требует ровно пары `1.0.0.31` и `1.0.0.41`, переданных отдельными явными внешними build markers и core paths. UUID и slide не используются для угадывания content build.
+- Stage-only diagnostic режим использует те же profile and identity contracts.
+- U4 повторно выполняет registry export против build profile golden Registry. Продолжение разрешено только при `DATASET_REUSED_GOLDEN=1`, `GOLDEN_DATASET_BYTE_MATCH=1`, `DATASET_JSONL_READBACK=PASS`, `RECORD_COUNT_MATCH=1`, точных registry SHA/record counts, нулевых row errors/partial rows/core read failures.
+- U5 и U6 сверяют source identity и читают только same-core datasets. Дополнительные gates проверяют UEnum header/FUObjectItem population, duplicate names, pair counts, JSON/HPP readback, file SHA-256 и output sizes.
+- Общий aggregate report показывает per-build/per-stage statuses и report paths. Ошибка stage прекращает дальнейшие стадии этого build и оставляет failure report; уже успешно пройденные этапы сохраняются.
+- Все стандартные module self-tests вызываются до core scan (если пользователь явно не указал `--skip-self-tests`). Aggregate фиксирует, был ли self-test suite выполнен или пропущен.
+- Выходы имеют уникальный run directory под `archive/data/` и `archive/reports/probes/`. Raw SDK Preview JSON сохраняется в исходном виде в local mirror; для GitHub публикуется gzip copy только после decompressed byte count и SHA-256 roundtrip. Oversized files не коммитятся отдельными файлами >50 MiB.
+- Локальный run archive включает generated reports/artifacts, source dependencies, build profiles, U7 README, plan, repository rules, reliability protocol и worklog. Terminal log и finalization receipt должны быть добавлены пользовательским Terminal wrapper.
+- Source/plan/README commits: U7 entrypoint source series, latest hardened source commit `b797a8ab7a40f32353905103ca64228a8bc445ab`; README commit `9960020b9b9f7dcdf0b558910ccd205a7f2fa424`; plan update commit `ee4a0e94dc1307729040c67140e696df7628a517`.
+- Root repository structure cleanup: `.gitignore` moved byte-identically to `archive/.gitignore`; root FField callback report duplicate was removed after exact matching canonical report at `archive/reports/probes/` was verified. `j.txt` was not modified.
+
+### Safety/acceptance state
+
+- All core reads remain delegated to existing U1–U6 modules; intended access is read-only mmap and the orchestrator records the full core filesystem stat identity before/after each build.
+- No new core capture, process attach/live-memory read, game memory write, IDA modification, SQLite access, or ACTIVE_PROFILE switch is performed.
+- U7 runs U6 reconstruction Preview only. It does not call final Stage 5 SDK exporter.
+- `GENERATED_HEADER_COMPILER_VALIDATION=NOT_RUN`; C++ namespace/suffix collision policy remains unimplemented; UEnum/UFunction/property unknown/candidate semantics remain unchanged.
+- `STAGE5_SDK_EXPORT_AUTHORIZED=NO`.
+- Runtime self-tests, `.31` full pipeline, `.41` full pipeline, terminal log, finalization receipt, local archive verification and GitHub blob/byte readback are all pending. Do not record U7 PASS before actual user-run output is inspected.
+
+### Next bounded step
+
+After `git pull --ff-only` in `~/neznay`, run the unified CLI with the two existing core files and `--regression`. Save complete stdout/stderr as terminal log, add a finalization receipt to the U7 report directory and the corresponding local mirror, audit repository root entries and unchanged `j.txt`, commit/push only the relevant U7 source/documentation/report/artifact paths, then independently verify GitHub tree, blob SHAs and byte readbacks. Accept U7 only if both build cases, all self-tests, stage readbacks, core immutability and archive checks pass. No Stage 5 SDK export until a separate U7 acceptance decision.
