@@ -478,20 +478,20 @@ def select_unambiguous_enum_rows(
         if isinstance(name, str) and name:
             by_name[name.casefold()].append(row)
 
-    ambiguous_all = sorted(
-        (name for name, matches in by_name.items() if len(matches) > 1),
-        key=str.casefold,
-    )
-    required = sorted(set(required_names or []), key=str.casefold)
+    ambiguous_by_key = {
+        name: str(matches[0].get("enum") or name)
+        for name, matches in by_name.items()
+        if len(matches) > 1
+    }
+    required_by_key: dict[str, str] = {}
+    for name in required_names or []:
+        required_by_key.setdefault(name.casefold(), name)
+    required = sorted(required_by_key.values(), key=str.casefold)
     missing = [name for name in required if not by_name.get(name.casefold())]
-    ambiguous_required = [
-        name for name in required
-        if len(by_name.get(name.casefold(), [])) > 1
-    ]
-    ambiguous = sorted(
-        set(ambiguous_all) | set(ambiguous_required),
-        key=str.casefold,
-    )
+    for name in required:
+        if len(by_name.get(name.casefold(), [])) > 1:
+            ambiguous_by_key[name.casefold()] = name
+    ambiguous = sorted(ambiguous_by_key.values(), key=str.casefold)
     if limit is None:
         selected = [
             matches[0]
