@@ -802,6 +802,17 @@ def validate_enum_inventory(
                 fail(f"UENUM_INVENTORY_DUPLICATE_OR_INVALID_REGISTRY_INDEX={index!r}")
             if not object_address or object_address in object_addresses:
                 fail(f"UENUM_INVENTORY_DUPLICATE_OR_INVALID_OBJECT_ADDRESS={object_address!r}")
+            object_fname_hex = row.get("enum_fname_raw_entry_hex")
+            if row.get("enum_fname_decode_status") != "OK" or not isinstance(object_fname_hex, str):
+                fail(f"UENUM_INVENTORY_OBJECT_FNAME_EVIDENCE_MISSING={enum_name}")
+            object_fname = uenum_inventory.decode_raw_fname_entry(object_fname_hex)
+            if object_fname.get("status") != "OK" or object_fname.get("value") != enum_name:
+                fail(f"UENUM_INVENTORY_OBJECT_FNAME_RAW_MISMATCH={enum_name}")
+            expected_object_display = expected_fname_display_name_candidate(
+                enum_name, row.get("fname_number_raw", -1)
+            )
+            if row.get("enum_display_name_candidate") != expected_object_display:
+                fail(f"UENUM_INVENTORY_OBJECT_FNAME_DISPLAY_CANDIDATE_MISMATCH={enum_name}")
             names.add(enum_name.casefold())
             indices.add(index)
             object_addresses.add(object_address)
@@ -1454,6 +1465,17 @@ def validate_output_readback(
         enum_address = normalize_address(enum_row.get("object_va"))
         if not isinstance(enum_name, str) or not enum_name:
             fail("SDK_JSON_RAW_UENUM_NAME_INVALID")
+        object_fname_hex = enum_row.get("enum_fname_raw_entry_hex")
+        if enum_row.get("enum_fname_decode_status") != "OK" or not isinstance(object_fname_hex, str):
+            fail(f"SDK_JSON_RAW_UENUM_OBJECT_FNAME_MISSING={enum_name}")
+        object_fname = uenum_inventory.decode_raw_fname_entry(object_fname_hex)
+        if object_fname.get("status") != "OK" or object_fname.get("value") != enum_name:
+            fail(f"SDK_JSON_RAW_UENUM_OBJECT_FNAME_MISMATCH={enum_name}")
+        expected_object_display = expected_fname_display_name_candidate(
+            enum_name, enum_row.get("fname_number_raw", -1)
+        )
+        if enum_row.get("enum_display_name_candidate") != expected_object_display:
+            fail(f"SDK_JSON_RAW_UENUM_OBJECT_FNAME_DISPLAY_MISMATCH={enum_name}")
         if not isinstance(enum_index, int) or enum_index in enum_registry_indices:
             fail(f"SDK_JSON_RAW_UENUM_REGISTRY_INDEX_DUPLICATE={enum_index!r}")
         if not enum_address or enum_address in enum_object_addresses:
