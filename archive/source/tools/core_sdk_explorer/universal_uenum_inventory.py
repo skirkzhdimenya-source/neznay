@@ -366,6 +366,7 @@ def verify_inventory(path: Path, expected_count: int, build_version: str) -> dic
     manifest = None
     names = set()
     registry_indices = set()
+    object_addresses = set()
     entry_count = 0
     row_count = 0
     with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
@@ -388,10 +389,13 @@ def verify_inventory(path: Path, expected_count: int, build_version: str) -> dic
                 fail(f"UENUM_INVENTORY_UNEXPECTED_RECORD_TYPE index={expected_index}")
             name = row.get("enum")
             registry_index = row.get("registry_index")
-            if not isinstance(name, str) or not name or name in names:
-                fail(f"UENUM_INVENTORY_DUPLICATE_OR_INVALID_NAME={name!r}")
+            object_address = row.get("object_va")
+            if not isinstance(name, str) or not name:
+                fail(f"UENUM_INVENTORY_INVALID_NAME={name!r}")
             if not isinstance(registry_index, int) or registry_index in registry_indices:
                 fail(f"UENUM_INVENTORY_DUPLICATE_OR_INVALID_INDEX={registry_index!r}")
+            if not isinstance(object_address, str) or not object_address or object_address in object_addresses:
+                fail(f"UENUM_INVENTORY_DUPLICATE_OR_INVALID_OBJECT_ADDRESS={object_address!r}")
             if row.get("pair_array_status") == "ALL_PAIR_NAMES_VALID":
                 entries = row.get("entries")
                 if not isinstance(entries, list) or len(entries) != row.get("names_array_num"):
@@ -408,8 +412,9 @@ def verify_inventory(path: Path, expected_count: int, build_version: str) -> dic
                     fail(f"UENUM_INVENTORY_EMPTY_ARRAY_CONTRACT={name}")
             else:
                 fail(f"UENUM_INVENTORY_PAIR_ARRAY_NOT_VALID={name}:{row.get('pair_array_status')}")
-            names.add(name)
+            names.add(name.casefold())
             registry_indices.add(registry_index)
+            object_addresses.add(object_address)
             row_count += 1
     if row_count != expected_count:
         fail(f"UENUM_INVENTORY_ROW_COUNT_MISMATCH={row_count}!={expected_count}")
@@ -420,8 +425,10 @@ def verify_inventory(path: Path, expected_count: int, build_version: str) -> dic
     return {
         "records": row_count,
         "entries": entry_count,
-        "unique_names": len(names),
+        "unique_names_casefold": len(names),
         "unique_registry_indices": len(registry_indices),
+        "unique_object_addresses": len(object_addresses),
+        "duplicate_enum_name_rows": row_count - len(names),
     }
 
 
