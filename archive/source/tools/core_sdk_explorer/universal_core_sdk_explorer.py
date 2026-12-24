@@ -96,6 +96,22 @@ def require_zero(values: dict[str, str], key: str, stage: str) -> None:
         fail(f"{stage}_{key}_NONZERO observed={number}")
 
 
+def require_read_only_contract(values: dict[str, str], stage: str) -> None:
+    if values.get("CORE_ACCESS") != "READ_ONLY_MMAP" and values.get("INPUTS_OPENED_READ_ONLY") != "YES":
+        fail(f"{stage}_READ_ONLY_ACCESS_NOT_CONFIRMED")
+    for key in (
+        "PROCESS_ATTACHED",
+        "LIVE_MEMORY_READ",
+        "GAME_MEMORY_WRITTEN",
+        "CORE_MODIFIED",
+        "NEW_CORE_CAPTURE",
+        "IDA_CHANGED",
+        "SQLITE_OPENED",
+    ):
+        if key in values:
+            require_value(values, key, "NO", stage)
+
+
 def normalize_path(value: str | Path) -> str:
     return str(Path(value).expanduser().resolve())
 
@@ -438,6 +454,7 @@ def run_u1(core_path: Path) -> tuple[list[str], dict[str, str]]:
     require_value(values, "ALL_IMAGE_INFOS_STATUS", "OK", "U1")
     require_value(values, "CORE_ACCESS", "READ_ONLY_MMAP", "U1")
     require_value(values, "CORE_MODIFIED", "NO", "U1")
+    require_read_only_contract(values, "U1")
     require_value(values, "CORE_BYTES", str(Path(values["CORE_PATH"]).stat().st_size), "U1")
     return lines, values
 
@@ -448,6 +465,7 @@ def run_u2(core_path: Path, version: str, profiles_dir: Path) -> tuple[list[str]
     values = parse_key_values(lines)
     require_value(values, "CONTENT_BUILD_VERSION_SOURCE", "CLI_SUPPLIED_NOT_READ_FROM_CORE", "U2")
     require_value(values, "PROFILE_SELECTION_AUTHORIZES_STAGE5_EXPORT", "NO", "U2")
+    require_read_only_contract(values, "U2")
     return lines, values
 
 
@@ -458,6 +476,7 @@ def run_u3(core_path: Path, version: str, profiles_dir: Path) -> tuple[list[str]
     require_value(values, "FNAME_STATUS", "CONFIRMED", "U3")
     require_value(values, "UOBJECT_ARRAY_STATUS", "CONFIRMED", "U3")
     require_zero(values, "CORE_READ_FAILURES", "U3")
+    require_read_only_contract(values, "U3")
     if summary.get("content_build_version") != version:
         fail(f"U3_SUMMARY_BUILD_VERSION_MISMATCH expected={version} observed={summary.get('content_build_version')}")
     return lines, values, summary
@@ -497,6 +516,7 @@ def run_u4(
     require_zero(values, "ROW_ERROR_COUNT", "U4")
     require_zero(values, "PARTIAL_ROWS", "U4")
     require_zero(values, "CORE_READ_FAILURES", "U4")
+    require_read_only_contract(values, "U4")
     require_value(values, "DATASET_SHA256", str(registry["sha256"]), "U4")
     require_value(values, "RECORDS_WRITTEN", str(registry["records"]), "U4")
     require_value(values, "SELECTED_PROFILE_ID", str(profile["profile_id"]), "U4")
@@ -527,6 +547,7 @@ def run_u5(
     require_value(values, "CATALOG_COMPLETENESS", "PASS", "U5")
     require_zero(values, "CATALOG_PARTIAL_ROWS", "U5")
     require_zero(values, "CORE_READ_FAILURES", "U5")
+    require_read_only_contract(values, "U5")
     if values.get("CATALOG_SHA256") != sha256_file(output_path):
         fail("U5_CATALOG_SHA256_REPORT_READBACK_MISMATCH")
     require_value(values, "CATALOG_BYTES", str(output_path.stat().st_size), "U5")
@@ -552,8 +573,13 @@ def run_u6_enum(
     require_value(values, "GZIP_JSONL_READBACK", "PASS", "U6_ENUM")
     require_value(values, "SEMANTIC_LIMITS_PRESERVED", "YES", "U6_ENUM")
     require_zero(values, "CORE_READ_FAILURES", "U6_ENUM")
+    require_read_only_contract(values, "U6_ENUM")
     rows = int(values.get("UENUM_OBJECTS", "-1"))
     require_value(values, "INVENTORY_RECORDS", str(rows + 1), "U6_ENUM")
+    require_value(values, "READBACK_UENUM_ROWS", str(rows), "U6_ENUM")
+    require_value(values, "UNIQUE_REGISTRY_INDICES", str(rows), "U6_ENUM")
+    require_value(values, "UNIQUE_OBJECT_ADDRESSES", str(rows), "U6_ENUM")
+    require_value(values, "UNIQUE_ENUM_NAMES_CASEFOLD", str(rows), "U6_ENUM")
     require_value(values, "UENUM_OBJECT_HEADER_AND_ITEM_VERIFIED", f"{rows}/{rows}", "U6_ENUM")
     require_zero(values, "DUPLICATE_ENUM_NAME_ROWS", "U6_ENUM")
     try:
@@ -596,6 +622,7 @@ def run_u6_sdk(
     require_zero(values, "UNRESOLVED_TYPE_DEPENDENCIES", "U6_SDK")
     require_zero(values, "UENUM_DUPLICATE_NAME_ROWS", "U6_SDK")
     require_zero(values, "UENUM_PAIR_ARRAY_INVALID_ROWS", "U6_SDK")
+    require_read_only_contract(values, "U6_SDK")
     paths: dict[str, Path] = {}
     for key in ("HEADER_PATH", "JSON_PATH", "REPORT_PATH"):
         value = values.get(key)
