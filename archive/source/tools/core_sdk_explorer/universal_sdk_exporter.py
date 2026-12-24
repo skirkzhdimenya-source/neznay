@@ -880,13 +880,22 @@ def validate_enum_inventory(
         fail("UENUM_INVENTORY_REGISTRY_RECIPROCITY_COUNT_MISMATCH")
     if validation_summary.get("core_read_failures") != 0:
         fail("UENUM_INVENTORY_CORE_READ_FAILURES_NOT_ZERO")
-    for key in ("fuobject_item_stride", "fuobject_item_pointer_offset", "registry_chunk_size"):
-        value = validation_summary.get(key)
-        if not isinstance(value, int) or value <= 0:
-            fail(f"UENUM_INVENTORY_FUOBJECT_LAYOUT_MISSING_{key}")
+    item_stride = validation_summary.get("fuobject_item_stride")
+    item_pointer_offset = validation_summary.get("fuobject_item_pointer_offset")
+    chunk_size = validation_summary.get("registry_chunk_size")
+    if not isinstance(item_stride, int) or item_stride <= 0:
+        fail("UENUM_INVENTORY_FUOBJECT_LAYOUT_MISSING_fuobject_item_stride")
+    if (
+        not isinstance(item_pointer_offset, int)
+        or item_pointer_offset < 0
+        or item_pointer_offset + 8 > item_stride
+    ):
+        fail("UENUM_INVENTORY_FUOBJECT_LAYOUT_INVALID_fuobject_item_pointer_offset")
+    if not isinstance(chunk_size, int) or chunk_size <= 0:
+        fail("UENUM_INVENTORY_FUOBJECT_LAYOUT_MISSING_registry_chunk_size")
     if any(
-        row.get("item_stride") != validation_summary.get("fuobject_item_stride")
-        or row.get("item_pointer_offset") != validation_summary.get("fuobject_item_pointer_offset")
+        row.get("item_stride") != item_stride
+        or row.get("item_pointer_offset") != item_pointer_offset
         for row in rows
     ):
         fail("UENUM_INVENTORY_FUOBJECT_LAYOUT_ROW_MISMATCH")
