@@ -1,0 +1,60 @@
+SILVER PALACE UENUM LEGACY TARRAY VS FNAMEDATA RECONCILIATION — CP98
+=====================================================================
+CP91_REPORT=/Users/denisrazuvaev/neznay/archive/reports/probes/SilverPalace_UEnum_CppType_FNameData_Recon_CP91_20261224_093430_30406_bcda21e842c214248f36d308c087deac442091ab.txt
+CP91_REPORT_BYTES=53137
+CP92_EXPORT=/Users/denisrazuvaev/neznay/archive/data/SilverPalace_UEnum_TArray_FName_Int64_CP92_20261224_095534_38797.jsonl_1a3c79bbfc2738107dc1f4f7ff04489e3b83509c.gz
+CP92_BYTES=454544
+CP92_SHA256=5c0251d4f821cd9772cdabd6e35e4feedbd8096a2def2c3e4734b4fe1fd1fd04
+CP96_INVENTORY=/Users/denisrazuvaev/neznay/archive/data/SilverPalace_UEnum_Complete_Inventory_CP96_20261224_110011.jsonl.gz
+CP96_BYTES=566332
+CP96_SHA256=5c7b2c5e2809e2da0cc5870c0f1ba20dd3c11df7a55bda85f1e081d274431ca1
+
+RAW_WINDOW_CROSS_VALIDATION
+CP91_RAW_WINDOW_BYTES=0x40_FROM_UENUM_PLUS_0x30_THROUGH_PLUS_0x6F
+CP91_PLUS_0x40_HEADER=CONFIRMED_TARRAY_DATA_NUM_MAX_FOR_ALL_FIVE_SAMPLES
+CP91_PLUS_0x50=ECppForm_RAW_FOR_ALL_FIVE_SAMPLES
+CP91_PLUS_0x54=ENUM_FLAGS_RAW_CANDIDATE_FOR_ALL_FIVE_SAMPLES
+CP91_PLUS_0x58=DISPLAY_NAME_FUNCTION_POINTER_CANDIDATE_FOR_ALL_FIVE_SAMPLES
+CP91_PLUS_0x60=OPAQUE_U64_NOT_INTERPRETED
+VERIFIED_SAMPLE_COUNT=5
+SELECTED_CLASS_COUNTS={'Enum': 5}
+
+VERIFIED_SAMPLES
+EComponentPhysicsStateChange: data=0x78AE03A90 num=3 max=20 cpp_form=2 enum_flags_raw=0 display_fn=0x0 plus_0x60=0x66A4
+EConstraintType: data=0x78CA44BA0 num=3 max=3 cpp_form=2 enum_flags_raw=0 display_fn=0x0 plus_0x60=0x10BC
+EControlRigDrawHierarchyMode: data=0x78DD28DD0 num=2 max=2 cpp_form=1 enum_flags_raw=0 display_fn=0x0 plus_0x60=0x264B5
+EPhysBodyOp: data=0x78CB59050 num=3 max=3 cpp_form=0 enum_flags_raw=0 display_fn=0x0 plus_0x60=0x66A4
+EStreamingSourcePriority: data=0x791081890 num=7 max=25 cpp_form=2 enum_flags_raw=0 display_fn=0x0 plus_0x60=0x66A4
+
+CP91_FNAMEDATA_CANDIDATE_REASSESSMENT
+CP91 interpreted the qword at +0x48 as TaggedValues and the dword at +0x50 as NumValues.
+The raw bytes instead decode at +0x48 as TArray Num/Max, while +0x50 matches ECppForm.
+The CP91 candidate therefore misidentified adjacent legacy TArray and ECppForm fields as FNameData members.
+This directly explains the repeated unmapped pseudo-pointers such as 0x1400000003 and 0x3000000003.
+CP91_FNAME_DATA_HEADER_INTERPRETATION=REJECTED_FOR_THE_FIVE_RAW_SAMPLES
+CP92_TARRAY_HEADER_INTERPRETATION=CROSS_VALIDATED_AGAINST_CP91_RAW_BYTES_FOR_FIVE_SAMPLES
+
+VERSIONED_UNREAL_API_CONTEXT
+UE57_FNAMEDATA_API=https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UEnum/FNameData?application_version=5.7
+UE58_FNAMEDATA_API=https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UEnum/FNameData?application_version=5.8
+UE58_FNAMEDATA_INITIALIZE_API=https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UEnum/FNameData/Initialize?application_version=5.8
+UE57_STORAGE_CHANGE_ISSUE=https://issues.unrealengine.com/issue/UE-358577
+UE57_PLUS_FNAMEDATA_DOCUMENTS_TAGGEDNAMES_TAGGEDVALUES_AND_NUMVALUES_AS_SEPARATE_STORAGE.
+UE57_ISSUE_TRACKER_STATES_ENUM_MEMBER_NAME_STORAGE_CHANGED_IN_UE_5_7.
+FNAMEDATA_INITIALIZE_ACCEPTS_TARRAY_TPAIR_AS_INPUT; THIS DOES_NOT_MEAN_TPAIR_IS_THE_FINAL_IN_MEMORY_STORAGE.
+THE_CP91_RAW_WINDOWS_MATCH_THE_LEGACY_TARRAY_HEADER_PATTERN, NOT THE_SPLIT_TAGGED_POINTER_HEADER.
+THIS_IS_COMPATIBILITY_EVIDENCE_FOR_A_LEGACY_LAYOUT, NOT AN_EXACT_ENGINE_VERSION IDENTIFICATION.
+
+UNDERLYING_TYPE_SCOPE
+UE58_EUNDERLYINGTYPE_API=https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UEnum/EUnderlyingType?application_version=5.8
+EUNDERLYINGTYPE_DOCUMENTED_VALUES_ARE_SMALL_ENUM_DISCRIMINANTS: int8,int16,int32,int64,uint8,uint16,uint32,uint64.
+CP91_PLUS_0x60_VALUES_ARE_RETAINED_AS_OPAQUE_RAW_WORDS; THEY ARE NOT PROMOTED TO EUnderlyingType.
+CP92 DID NOT READ UENUM MEMORY AT OR AFTER +0x60.
+THE_TARGET_ENGINE_VERSION_AND_UNDERLYING_TYPE_FIELD_LOCATION_REMAIN_UNKNOWN.
+
+LIMITS
+This reconciliation reads only the committed CP91 report and CP92/CP96 exports.
+It does not open or modify the core dump, SQLite, IDA, or a live process.
+It does not reinterpret any raw enum int64 value.
+It does not assign a type or field name to +0x60.
+CP98_STATUS=PASS
