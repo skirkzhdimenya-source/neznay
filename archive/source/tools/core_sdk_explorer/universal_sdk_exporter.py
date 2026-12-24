@@ -532,6 +532,25 @@ def build_enum_rows_from_inventory(
     ]
     return select_unambiguous_enum_rows(enums, include_all_unique, required_names)
 
+def catalog_fixture_validation(
+    path: Path,
+    build_version: str,
+    catalog_bytes: int,
+    digest: str,
+) -> str:
+    fixture = U5_CATALOG_DEFAULTS.get(build_version)
+    if fixture is None:
+        return "NO_PINNED_GOLDEN_FIXTURE"
+    canonical_path = (PROJECT_ROOT / fixture["path"]).resolve()
+    if path.expanduser().resolve() != canonical_path:
+        return "REBUILT_DATASET_SEMANTIC_VALIDATION"
+    if catalog_bytes != fixture["bytes"]:
+        fail(f"U5_CATALOG_FIXTURE_SIZE_MISMATCH={catalog_bytes}!={fixture['bytes']}")
+    if digest != fixture["sha256"]:
+        fail(f"U5_CATALOG_FIXTURE_SHA256_MISMATCH={digest}!={fixture['sha256']}")
+    return "CANONICAL_GOLDEN_BYTE_MATCH"
+
+
 def validate_catalog(
     path: Path,
     build_version: str,
@@ -543,12 +562,9 @@ def validate_catalog(
     if catalog_bytes <= 0:
         fail("U5_CATALOG_EMPTY")
     digest = sha256_file(path)
-    fixture = U5_CATALOG_DEFAULTS.get(build_version)
-    if fixture:
-        if catalog_bytes != fixture["bytes"]:
-            fail(f"U5_CATALOG_FIXTURE_SIZE_MISMATCH={catalog_bytes}!={fixture['bytes']}")
-        if digest != fixture["sha256"]:
-            fail(f"U5_CATALOG_FIXTURE_SHA256_MISMATCH={digest}!={fixture['sha256']}")
+    fixture_validation = catalog_fixture_validation(
+        path, build_version, catalog_bytes, digest
+    )
 
     manifest = None
     type_rows: dict[str, dict[str, Any]] = {}
@@ -697,6 +713,7 @@ def validate_catalog(
         "path": str(path),
         "bytes": catalog_bytes,
         "sha256": digest,
+        "fixture_validation": fixture_validation,
         "schema": CATALOG_SCHEMA,
         "profile_id": identity.get("profile_id"),
         "content_build_version": identity.get("content_build_version"),
@@ -2190,6 +2207,7 @@ def export_sdk(
         f"U5_CATALOG_PATH={catalog_summary['path']}",
         f"U5_CATALOG_BYTES={catalog_summary['bytes']}",
         f"U5_CATALOG_SHA256={catalog_summary['sha256']}",
+        f"U5_CATALOG_FIXTURE_VALIDATION={catalog_summary['fixture_validation']}",
         f"U5_CATALOG_SCHEMA={catalog_summary['schema']}",
         f"UENUM_INVENTORY_PATH={enum_summary['path']}",
         f"UENUM_INVENTORY_BYTES={enum_summary['bytes']}",
@@ -2290,6 +2308,41 @@ def export_sdk(
 
 
 def self_test() -> None:
+    golden_fixture = U5_CATALOG_DEFAULTS["1.0.0.31"]
+    golden_path = PROJECT_ROOT / golden_fixture["path"]
+    if catalog_fixture_validation(
+        golden_path,
+        "1.0.0.31",
+        golden_fixture["bytes"],
+        golden_fixture["sha256"],
+    ) != "CANONICAL_GOLDEN_BYTE_MATCH":
+        fail("SELF_TEST_CANONICAL_CATALOG_FIXTURE_GATE_FAILED")
+    rebuilt_path = PROJECT_ROOT / "archive" / "data" / "U6_CATALOG_FIXTURE_SELF_TEST.jsonl.gz"
+    if catalog_fixture_validation(
+        rebuilt_path,
+        "1.0.0.31",
+        1,
+        "0" * 64,
+    ) != "REBUILT_DATASET_SEMANTIC_VALIDATION":
+        fail("SELF_TEST_REBUILT_CATALOG_FIXTURE_SCOPE_FAILED")
+    if catalog_fixture_validation(
+        rebuilt_path,
+        "9.9.9.9",
+        1,
+        "0" * 64,
+    ) != "NO_PINNED_GOLDEN_FIXTURE":
+        fail("SELF_TEST_UNKNOWN_BUILD_FIXTURE_SCOPE_FAILED")
+    try:
+        catalog_fixture_validation(
+            golden_path,
+            "1.0.0.31",
+            golden_fixture["bytes"] + 1,
+            golden_fixture["sha256"],
+        )
+    except ExportError:
+        pass
+    else:
+        fail("SELF_TEST_CANONICAL_CATALOG_SIZE_PIN_NOT_ENFORCED")
     if normalize_address("0x10") != "0x10" or normalize_address(16) != "0x10":
         fail("SELF_TEST_ADDRESS_NORMALIZATION_FAILED")
     if not valid_fuobject_layout(0x18, 0, 65536):
@@ -2497,6 +2550,7 @@ def self_test() -> None:
         or nested_source_evidence.get("source_references", [{}])[0].get("address") != "0x200"
     ):
         fail("SELF_TEST_NESTED_FIELD_SOURCE_EVIDENCE_FAILED")
+    print("U6_SELF_TEST_CATALOG_GOLDEN_FIXTURE_PATH_SCOPE=PASS")
     print("U6_SELF_TEST_ADDRESS_NORMALIZATION=PASS")
     print("U6_SELF_TEST_FUOBJECT_LAYOUT_ZERO_POINTER_OFFSET=PASS")
     print("U6_SELF_TEST_FNAME_DISPLAY_CANDIDATE=PASS")
