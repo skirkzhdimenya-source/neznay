@@ -890,7 +890,29 @@ def validate_enum_inventory(
 
 
 def make_u5_field_evidence(field: dict[str, Any]) -> dict[str, Any]:
-    return field.get("u5_source_evidence", {})
+    nested = field.get("u5_source_evidence")
+    if isinstance(nested, dict) and nested:
+        return nested
+    keys = (
+        "discovery_kind",
+        "source_category",
+        "source_references",
+        "parent_field_ref",
+        "nested_slot_offset",
+        "owner",
+        "next",
+        "next_target_status",
+        "field_flags_0x28_raw",
+        "candidate_pointer_values",
+        "candidate_pointer_targets",
+        "raw_field_header_hex",
+        "raw_extension_0x30_to_0x8F_hex",
+        "extension_read_status",
+        "extension_read_window_bytes",
+        "extension_extent_note",
+        "nested_validation",
+    )
+    return {key: field.get(key) for key in keys}
 
 
 def add_field_evidence_to_rendered_records(
