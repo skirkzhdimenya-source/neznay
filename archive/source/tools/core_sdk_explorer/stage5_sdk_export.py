@@ -1663,7 +1663,12 @@ def run_export(args: argparse.Namespace) -> None:
         slide = profile.get("image", {}).get("runtime_slide")
         if not isinstance(slide, int):
             fail(f"RUNTIME_SLIDE_NOT_CONFIGURED={args.profile}")
-        functions_by_owner = load_functions(types, Path(required_paths["cp39_jsonl_gz"]).expanduser(), slide)
+        functions_by_owner, detached_functions, function_aliases, all_functions = load_functions(
+            types,
+            Path(required_paths["cp39_jsonl_gz"]).expanduser(),
+            Path(required_paths["cp84_callable_csv"]).expanduser(),
+            slide,
+        )
         required_enum_names = collect_required_enum_names(selected_type_rows, fields_by_owner)
         enum_rows, missing_enum_names, ambiguous_enum_names = build_enum_rows(
             Path(required_paths["cp96_jsonl_gz"]).expanduser(),
@@ -1725,6 +1730,24 @@ def run_export(args: argparse.Namespace) -> None:
             generated.extend(lines)
             generated.append("")
             type_records.append(record)
+        detached_to_render = detached_functions if args.full else []
+        detached_lines, detached_function_records = render_detached_functions(
+            detached_to_render, fields_by_owner
+        )
+        generated.extend(detached_lines)
+        if args.full and function_aliases:
+            generated.extend([
+                "",
+                "// LUA OVERRIDES FUNCTION ALIASES",
+                "// Alias relationships share the canonical Function ChildProperties chain; they are not extra FField owners.",
+            ])
+            for alias in function_aliases:
+                generated.append(
+                    "// " + comment_text(
+                        f"{alias.get('name')} [{alias.get('address')}] -> {alias.get('alias_of')} "
+                        f"Outer={alias.get('owner_name')} [{alias.get('owner_object_class')}]"
+                    )
+                )
         enum_lines, enum_records = render_enums(enum_rows)
         generated.extend(enum_lines)
 
@@ -1740,7 +1763,14 @@ def run_export(args: argparse.Namespace) -> None:
             if path.exists():
                 fail(f"REFUSING_TO_OVERWRITE={path}")
 
-        selected_functions = [fn for owner in functions_by_owner.values() for fn in owner if fn.get("owner_ref") in seen]
+        detached_to_render = detached_functions if args.full else []
+        selected_functions = [
+            fn
+            for owner in functions_by_owner.values()
+            for fn in owner
+            if fn.get("owner_ref") in seen
+        ] + detached_to_render
+        aliases_to_export = function_aliases if args.full else []
         bool_property_summary = summarize_bool_properties(type_records)
         function_exec_target_summary = summarize_function_exec_targets(selected_functions)
         rendered_functions = [
@@ -1748,7 +1778,16 @@ def run_export(args: argparse.Namespace) -> None:
             for type_record in type_records
             for function in type_record.get("functions", [])
         ]
+        rendered_functions.extend(detached_function_records)
+        if len(rendered_functions) != len(selected_functions):
+            fail(
+                "RENDERED_CANONICAL_CALLABLE_COUNT_MISMATCH "
+                f"rendered={len(rendered_functions)} selected={len(selected_functions)}"
+            )
         function_parameter_summary = summarize_function_parameters(rendered_functions)
+        function_export_summary = summarize_function_export(
+            selected_functions, detached_to_render, aliases_to_export
+        )
         known_follow_up_items = [
             "Confirm PropertiesSize +0x58 before treating it as a definitive allocation extent.",
             "Promote Offset_Internal +0x44 and ArrayDim +0x2C only after target-build semantic validation.",
@@ -1773,6 +1812,9 @@ def run_export(args: argparse.Namespace) -> None:
             "bool_property_summary": bool_property_summary,
             "function_exec_target_summary": function_exec_target_summary,
             "function_parameter_summary": function_parameter_summary,
+            "function_export_summary": function_export_summary,
+            "detached_functions": detached_function_records,
+            "function_aliases": aliases_to_export,
             "known_follow_up_items": known_follow_up_items,
             "notes": [
                 "PropertiesSize +0x58 is a candidate, not confirmed allocation extent.",
@@ -1784,6 +1826,9 @@ def run_export(args: argparse.Namespace) -> None:
                 "Function exec-target pointer group sizes are measured across the full CP37 UFUNCTION population; summary member counts are limited to this export's included owners.",
                 "ClassProperty MetaClass candidates use the validated CP37 registry reference at +0x78 when unique.",
                 "Enum underlying type remains unknown; signed int64 values are preserved verbatim.",
+                "Canonical callable objects are selected from the CP84R2 CANONICAL_CALLABLE inventory; Outer ownership is preserved for Blueprint, AnimBlueprint, Package delegates, and LuaOverridesClass.",
+                "Detached Package-level callable declarations are unique inventory placeholders; they do not assert a reconstructed C++ ABI or delegate macro form.",
+                "LuaOverridesClass shared-chain aliases are retained in function_aliases and are not counted as duplicate FField owners.",
                 "Function +0xD8 values are executable targets supported by the CP39 sidecar; a shared non-native target is not an individual C++ function body.",
                 "Function parameter types and +0x38 property flags are candidates only; return/out/const roles and ABI are not reconstructed.",
             ],
@@ -1819,6 +1864,8 @@ def run_export(args: argparse.Namespace) -> None:
             f"EXPORTED_FIELDS={sum(len(record['fields']) for record in type_records)}",
             f"EXCLUDED_KNOWN_SYNTHETIC_FIELDS={sum(record.get('excluded_field_count', 0) for record in type_records)}",
             f"FUNCTIONS_FOR_INCLUDED_TYPES={len(selected_functions)}",
+            f"CANONICAL_CALLABLES_EXPORTED={function_export_summary['canonical_callable_count']}",
+            f"FUNCTION_EXPORT_SUMMARY={function_export_summary}",
             f"FUNCTION_PARAMETER_SUMMARY={function_parameter_summary}",
             f"FUNCTION_EXEC_TARGET_SUMMARY={function_exec_target_summary}",
             f"BOOL_PROPERTY_SUMMARY={bool_property_summary}",
