@@ -447,9 +447,9 @@ U6 принят как универсальный dual-build exporter/reconstruc
 Полный двухсборочный запуск:
 
 ```bash
-python3 archive/source/tools/core_sdk_explorer/universal_core_sdk_explorer.py \\
-  --case "1.0.0.31=~/sp.multikey.core" \\
-  --case "1.0.0.41=~/sp.multikey_1.0.0.41_full.core" \\
+python3 archive/source/tools/core_sdk_explorer/universal_core_sdk_explorer.py \
+  --case "1.0.0.31=~/sp.multikey.core" \
+  --case "1.0.0.41=~/sp.multikey_1.0.0.41_full.core" \
   --regression
 ```
 
