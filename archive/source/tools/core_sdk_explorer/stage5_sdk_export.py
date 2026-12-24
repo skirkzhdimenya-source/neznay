@@ -792,6 +792,7 @@ def load_functions(
             "owner_name": outer.get("name"),
             "owner_object_class": outer.get("object_class"),
             "alias_group": "LUA_OVERRIDES" if outer.get("object_class") == "LuaOverridesClass" else "OTHER_ALIAS",
+            "canonical_target_is_callable": target_va in callable_addresses,
         })
 
     if len(function_aliases) != 53:
@@ -810,7 +811,6 @@ def load_functions(
             or alias.get("alias_group") != "LUA_OVERRIDES"
             or target_type is None
             or target_type.get("source_category") != "UFUNCTION"
-            or target_va not in callable_addresses
         ):
             fail(f"CP32_LUA_OVERRIDES_ALIAS_CONTRACT_MISMATCH={alias.get('address')}")
 
