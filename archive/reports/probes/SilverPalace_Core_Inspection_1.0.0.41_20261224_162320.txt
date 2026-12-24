@@ -1,0 +1,57 @@
+SILVER PALACE CORE BUILD INSPECTION
+===================================
+Purpose: read-only validation of the 1.0.0.41 full core and embedded main executable image.
+EXPECTED_BUILD=1.0.0.41
+BUILD_VERSION_INDEPENDENTLY_PROVEN_BY_CORE_HEADER=NO
+CORE_PATH=/Users/denisrazuvaev/sp.multikey_1.0.0.41_full.core
+CORE_BYTES=11599642624
+MACH_MAGIC=0xFEEDFACF
+MACH_CPU_TYPE=0x0100000C
+MACH_FILE_TYPE=4
+MACH_LOAD_COMMANDS=679
+MACH_LOAD_COMMAND_BYTES=62952
+CORE_SEGMENT_COUNT=617
+CORE_FILE_BACKED_SEGMENTS=617
+CORE_VMSIZE_BYTES=11599200256
+CORE_FILE_BACKED_BYTES=11599200256
+CORE_VIRTUAL_OVERLAP_COUNT=0
+CORE_FILE_BACKED_OVERLAP_COUNT=0
+LARGEST_CORE_SEGMENTS:
+SEGMENT index=595 name=<anonymous> vmaddr=0x994000000 vmsize=0x8A400000 fileoff=0x21AF50000 filesize=0x8A400000 initprot=0x3
+SEGMENT index=253 name=<anonymous> vmaddr=0x22A7C8000 vmsize=0x6C890000 fileoff=0x118570000 filesize=0x6C890000 initprot=0x5
+SEGMENT index=242 name=<anonymous> vmaddr=0x187A78000 vmsize=0x65884000 fileoff=0x79820000 filesize=0x65884000 initprot=0x5
+SEGMENT index=99 name=<anonymous> vmaddr=0x13732C000 vmsize=0x2E134000 fileoff=0x3681C000 filesize=0x2E134000 initprot=0x1
+SEGMENT index=261 name=<anonymous> vmaddr=0x2A9950000 vmsize=0x2481C000 fileoff=0x1936F8000 filesize=0x2481C000 initprot=0x1
+SEGMENT index=252 name=<anonymous> vmaddr=0x206AD4000 vmsize=0x23CF4000 fileoff=0xF487C000 filesize=0x23CF4000 initprot=0x1
+SEGMENT index=490 name=<anonymous> vmaddr=0x31EF08000 vmsize=0x1F120000 fileoff=0x1F0B9C000 filesize=0x1F120000 initprot=0x3
+SEGMENT index=268 name=<anonymous> vmaddr=0x2DDB08000 vmsize=0xF084000 fileoff=0x1C38B0000 filesize=0xF084000 initprot=0x1
+SEGMENT index=70 name=<anonymous> vmaddr=0x127ED0000 vmsize=0xCD4C000 fileoff=0x273C0000 filesize=0xCD4C000 initprot=0x3
+SEGMENT index=0 name=<anonymous> vmaddr=0x10075C000 vmsize=0xB580000 fileoff=0x6C000 filesize=0xB580000 initprot=0x5
+SEGMENT index=278 name=<anonymous> vmaddr=0x308120000 vmsize=0xAC88000 fileoff=0x1DAA54000 filesize=0xAC88000 initprot=0x3
+SEGMENT index=262 name=<anonymous> vmaddr=0x2CE16C000 vmsize=0xA458000 fileoff=0x1B7F14000 filesize=0xA458000 initprot=0x5
+EMBEDDED_MAIN_IMAGE_MATCHES=1
+MAIN_IMAGE_0_CORE_SEGMENT=0
+MAIN_IMAGE_0_FILE_OFFSET=0x6C000
+MAIN_IMAGE_0_RUNTIME_HEADER=0x10075C000
+MAIN_IMAGE_0_PREFERRED_TEXT=0x100000000
+MAIN_IMAGE_0_SLIDE=0x75C000
+MAIN_IMAGE_0_LOAD_COMMANDS=101
+MAIN_IMAGE_0_UUID=149022eb5fdb350f8818f8ab7ae9daa0
+MAIN_IMAGE_0_BUILD_VERSION platform=6 minimum=11.0.0 sdk=14.0.0
+
+READ STATISTICS
+ReadRequests=0
+ReadSuccesses=0
+ReadFailures=0
+BytesReturned=0
+CORE_FILE_METADATA_UNCHANGED=1
+CORE_OPEN_MODE=O_RDONLY
+CORE_MAPPING_MODE=ACCESS_READ
+CoreModified=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
+ElapsedSeconds=0.193
+MAIN_IMAGE_DISCOVERY=UNIQUE
+STATUS=PASS
