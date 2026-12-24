@@ -1263,6 +1263,10 @@ def validate_output_readback(
     path: Path,
     expected_build: str,
     expected_mode: str,
+    expected_profile_id: str,
+    expected_catalog_sha256: str,
+    expected_enum_sha256: str,
+    valid_catalog_type_addresses: set[str],
     valid_catalog_field_addresses: set[str],
 ) -> dict[str, Any]:
     payload = read_json_output(path)
@@ -1270,8 +1274,20 @@ def validate_output_readback(
         fail("SDK_JSON_SCHEMA_READBACK_MISMATCH")
     if payload.get("target_build") != expected_build:
         fail("SDK_JSON_BUILD_READBACK_MISMATCH")
+    if payload.get("profile_id") != expected_profile_id:
+        fail("SDK_JSON_PROFILE_READBACK_MISMATCH")
     if payload.get("export_mode") != expected_mode:
         fail("SDK_JSON_MODE_READBACK_MISMATCH")
+    input_identity = payload.get("input_identity") or {}
+    catalog_identity = input_identity.get("reflection_catalog") or {}
+    enum_identity = input_identity.get("uenum_inventory") or {}
+    registry_identity = input_identity.get("registry") or {}
+    if catalog_identity.get("sha256") != expected_catalog_sha256:
+        fail("SDK_JSON_REFLECTION_CATALOG_IDENTITY_READBACK_MISMATCH")
+    if enum_identity.get("sha256") != expected_enum_sha256:
+        fail("SDK_JSON_UENUM_INVENTORY_IDENTITY_READBACK_MISMATCH")
+    if catalog_identity.get("registry_sha256") != registry_identity.get("sha256"):
+        fail("SDK_JSON_REGISTRY_IDENTITY_READBACK_MISMATCH")
     types = payload.get("types", [])
     type_addresses = [item.get("address") for item in types]
     if len(type_addresses) != len(set(type_addresses)):
@@ -1281,6 +1297,8 @@ def validate_output_readback(
         for address in type_addresses
         if normalize_address(address)
     }
+    if not type_address_set.issubset(valid_catalog_type_addresses):
+        fail("SDK_JSON_TYPE_OUTSIDE_U5_CATALOG")
     field_memberships: set[tuple[str, str]] = set()
     field_addresses: set[str] = set()
     field_occurrences = 0
@@ -1895,7 +1913,14 @@ def export_sdk(
     header_sha256 = sha256_file(header_path)
     json_sha256 = sha256_file(json_path)
     readback = validate_output_readback(
-        json_path, build_version, mode, set(source_fields)
+        json_path,
+        build_version,
+        mode,
+        profile["profile_id"],
+        catalog_summary["sha256"],
+        enum_summary["sha256"],
+        set(source_types),
+        set(source_fields),
     )
     header_readback = (
         gzip.open(header_path, "rt", encoding="utf-8").read()
@@ -1905,10 +1930,14 @@ def export_sdk(
     if not header_readback.startswith("// SILVER PALACE UNIVERSAL SDK EXPORTER — U6\n"):
         fail("SDK_HEADER_READBACK_SIGNATURE_MISMATCH")
     if (
-        "#pragma once" not in header_readback
+        f"// Target build: {build_version}" not in header_readback
+        or f"// Profile: {profile.get('profile_id')}" not in header_readback
+        or "#pragma once" not in header_readback
         or "UEnum declarations below are comment-only candidates" not in header_readback
     ):
         fail("SDK_HEADER_READBACK_CONTENT_OR_CONFIDENCE_MISMATCH")
+    if sha256_file(header_path) != header_sha256 or sha256_file(json_path) != json_sha256:
+        fail("SDK_OUTPUT_HASH_CHANGED_AFTER_WRITE")
     input_core_identity = manifest.get("source_core", {})
     summary = {
         "catalog": catalog_summary,
@@ -2028,7 +2057,9 @@ def export_sdk(
         "GENERATED_HEADER_COMPILER_VALIDATION=NOT_RUN",
         "STAGE5_SDK_EXPORT_AUTHORIZED=NO",
         "",
-        "U6_STATUS=IMPLEMENTED_PENDING_DUAL_BUILD_VALIDATION",
+        "U6_RUN_STATUS=PASS",
+        "U6_DUAL_BUILD_ACCEPTANCE=PENDING_OTHER_BUILD_AND_ARCHIVE_READBACK",
+        "STAGE5_SDK_EXPORT_AUTHORIZED=NO",
         f"ELAPSED_SECONDS={time.perf_counter() - started:.3f}",
         f"REPORT_PATH={report_path}",
     ]
