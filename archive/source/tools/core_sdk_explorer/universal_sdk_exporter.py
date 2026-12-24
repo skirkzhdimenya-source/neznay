@@ -1683,7 +1683,6 @@ def export_sdk(
     full_export: bool,
     limit_classes: int,
     limit_structs: int,
-    limit_enums: int | None,
     max_fields: int,
     class_names: list[str] | None,
     struct_names: list[str] | None,
@@ -1860,7 +1859,7 @@ def export_sdk(
     )
     selected_enums, missing_enum_names, ambiguous_enum_names = build_enum_rows_from_inventory(
         enum_path,
-        None if full_export else limit_enums,
+        None if full_export else 0,
         required_enum_names,
     )
 
@@ -2453,7 +2452,6 @@ def main() -> int:
     parser.add_argument("--full", action="store_true")
     parser.add_argument("--limit-classes", type=int, default=5)
     parser.add_argument("--limit-structs", type=int, default=5)
-    parser.add_argument("--limit-enums", type=int, default=8)
     parser.add_argument("--max-fields", type=int, default=80)
     parser.add_argument("--class-names", nargs="*")
     parser.add_argument("--struct-names", nargs="*")
@@ -2480,7 +2478,6 @@ def main() -> int:
             args.full,
             args.limit_classes,
             args.limit_structs,
-            args.limit_enums,
             args.max_fields,
             args.class_names,
             args.struct_names,
