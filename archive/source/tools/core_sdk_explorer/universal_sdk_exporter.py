@@ -1467,11 +1467,75 @@ def export_sdk(
     class_types, class_root_addresses = stage5.add_parent_chain(class_roots, reflected_types)
     struct_types, struct_root_addresses = stage5.add_parent_chain(struct_roots, reflected_types)
     selected_type_map = {row["address"]: row for row in class_types + struct_types}
-    dependency_rows, unresolved_dependencies = stage5.collect_referenced_type_rows(
-        list(selected_type_map.values()), fields_by_owner, reflected_types
+    dependency_by_address: dict[str, dict[str, Any]] = {}
+    unresolved_by_key: dict[tuple[str, str, str, str, str], dict[str, Any]] = {}
+
+    while True:
+        selected_addresses = set(selected_type_map)
+        selected_function_models = [
+            function
+            for owner in selected_addresses
+            for function in functions_by_owner.get(owner, [])
+        ]
+        if full_export:
+            selected_function_models.extend(detached_functions)
+        selected_function_models.extend(
+            function
+            for function in function_aliases
+            if full_export or normalize_address(function.get("owner_ref")) in selected_addresses
+        )
+        selected_function_addresses = {
+            normalize_address(function.get("address"))
+            for function in selected_function_models
+            if normalize_address(function.get("address"))
+        }
+        selected_function_source_rows = [
+            source_types[address]
+            for address in sorted(selected_function_addresses)
+            if address in source_types
+        ]
+        dependency_scan_rows = list(selected_type_map.values()) + selected_function_source_rows
+        new_dependencies, unresolved_rows = stage5.collect_referenced_type_rows(
+            dependency_scan_rows, fields_by_owner, reflected_types
+        )
+        unresolved_by_key = {
+            (
+                str(row.get("owner_type")),
+                str(row.get("field_name")),
+                str(row.get("target_category")),
+                str(row.get("target_name")),
+                str(row.get("target_address")),
+            ): row
+            for row in unresolved_rows
+        }
+        added = 0
+        for dependency in new_dependencies:
+            address = normalize_address(dependency.get("address"))
+            if address and address not in selected_type_map:
+                selected_type_map[address] = dependency
+                dependency_by_address[address] = dependency
+                added += 1
+        if added == 0:
+            break
+
+    dependency_rows = sorted(
+        dependency_by_address.values(),
+        key=lambda row: (
+            0 if row.get("source_category") == "UCLASS" else 1,
+            str(row.get("name") or "").casefold(),
+            str(row.get("address") or ""),
+        ),
     )
-    for dependency in dependency_rows:
-        selected_type_map[dependency["address"]] = dependency
+    unresolved_dependencies = sorted(
+        unresolved_by_key.values(),
+        key=lambda row: (
+            str(row.get("owner_type") or "").casefold(),
+            str(row.get("field_name") or "").casefold(),
+            str(row.get("target_category") or ""),
+            str(row.get("target_name") or "").casefold(),
+            str(row.get("target_address") or ""),
+        ),
+    )
     selected_types = sorted(
         selected_type_map.values(),
         key=lambda row: (
@@ -1481,8 +1545,30 @@ def export_sdk(
         ),
     )
     selected_addresses = set(selected_type_map)
+    selected_function_models = [
+        function
+        for owner in selected_addresses
+        for function in functions_by_owner.get(owner, [])
+    ]
+    if full_export:
+        selected_function_models.extend(detached_functions)
+    selected_function_models.extend(
+        function
+        for function in function_aliases
+        if full_export or normalize_address(function.get("owner_ref")) in selected_addresses
+    )
+    selected_function_addresses = {
+        normalize_address(function.get("address"))
+        for function in selected_function_models
+        if normalize_address(function.get("address"))
+    }
+    selected_function_source_rows = [
+        source_types[address]
+        for address in sorted(selected_function_addresses)
+        if address in source_types
+    ]
     required_enum_names = stage5.collect_required_enum_names(
-        selected_types, fields_by_owner
+        selected_types + selected_function_source_rows, fields_by_owner
     )
     selected_enums, missing_enum_names, ambiguous_enum_names = build_enum_rows_from_inventory(
         enum_path,
@@ -1499,24 +1585,7 @@ def export_sdk(
         field_relations,
         full_export,
     )
-    selected_function_addresses = {
-        normalize_address(function.get("address"))
-        for owner in selected_addresses
-        for function in functions_by_owner.get(owner, [])
-    }
-    if full_export:
-        selected_function_addresses.update(
-            normalize_address(function.get("address"))
-            for function in detached_functions
-        )
-    selected_function_addresses.update(
-        normalize_address(function.get("address"))
-        for function in function_aliases
-        if full_export or normalize_address(function.get("owner_ref")) in selected_addresses
-    )
-    relation_source_types = selected_addresses | {
-        address for address in selected_function_addresses if address
-    }
+    relation_source_types = selected_addresses | selected_function_addresses
     type_relations_for_export = [
         row for row in type_relations
         if full_export or normalize_address(row.get("source_type_ref")) in relation_source_types
