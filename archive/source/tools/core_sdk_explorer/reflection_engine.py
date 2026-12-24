@@ -959,6 +959,10 @@ def collect_registry_reference_candidates(
     }
 
 
+def super_struct_null_status(*, direct_pointer_present: bool) -> str:
+    return "NULL_TERMINATED" if direct_pointer_present else "NO_DIRECT_SUPER"
+
+
 def collect_super_struct_relationships(
     space: Any,
     objects: dict[int, dict[str, Any]],
@@ -980,7 +984,7 @@ def collect_super_struct_relationships(
             direct_super = struct.unpack_from("<Q", raw, 0x40)[0]
             chain_addresses: list[int] = []
             if direct_super == 0:
-                status = "NULL_ROOT"
+                status = super_struct_null_status(direct_pointer_present=False)
             elif direct_super not in objects:
                 status = "SUPER_NOT_IN_UOBJECT_REGISTRY"
             else:
@@ -1005,7 +1009,7 @@ def collect_super_struct_relationships(
                         break
                     next_super = struct.unpack("<Q", parent_raw)[0]
                     if next_super == 0:
-                        status = "NULL_ROOT"
+                        status = super_struct_null_status(direct_pointer_present=True)
                         break
                     current = next_super
 
@@ -1812,6 +1816,13 @@ def self_test() -> None:
     if cycles != 1:
         fail("property link graph cycle self-test failed")
 
+    if (
+        super_struct_null_status(direct_pointer_present=False) != "NO_DIRECT_SUPER"
+        or super_struct_null_status(direct_pointer_present=True) != "NULL_TERMINATED"
+    ):
+        fail("SuperStruct null-status semantics self-test failed")
+
+    print("U5_SELF_TEST_SUPER_STRUCT_STATUS_SEMANTICS=PASS")
     print("U5_SELF_TEST_CLASSIFIER_EXACT_ALLOWLIST=PASS")
     print("U5_SELF_TEST_NESTED_NAME_RULES=PASS")
     print("U5_SELF_TEST_PROPERTY_LINK_GRAPH_CYCLE=PASS")
