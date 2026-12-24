@@ -10800,3 +10800,15 @@ Use CP88's exact CP1/CP3/CP6 producers and the same pinned core/registry fingerp
 - CP91 terminal log: `archive/reports/probes/SilverPalace_UEnum_CppType_FNameData_Recon_CP91_20261224_093430_30406_terminal_e9dfb6b1500df9a815674726bf0d96f74404a90f.txt`; bytes `58294`; SHA-256 `8f4cfef9dc3fe434642a20cd500de810ce983d77eaff44d3cbf1b1588997c100`; Git blob `e9dfb6b1500df9a815674726bf0d96f74404a90f`.
 - All CP91 core access was O_RDONLY / ACCESS_READ; no new capture, process attach, live read, game write, IDA or SQLite access.
 - `UENUM_VALUES_STORAGE` remains `UNKNOWN` unless CP91 independently supports the numeric array.
+
+
+## CP92 — UEnum TArray<FName,int64> reconnaissance prepared (2026-12-24; NOT RUN)
+
+- Source: `archive/source/tools/core_sdk_explorer/uenum_tarray_fname_int64_recon_cp92.py`; immutable source commit `a597ac4c5efccc3886cbe6ffbf554aa21ffbc9ee`; Git blob `37c1f95850ac174bcd375683c64734d501cffdd5`.
+- Runner: `archive/source/tools/core_sdk_explorer/cp92_execute_archive.sh`; immutable runner commit `455441a1986ff6a551fd6479b48d1f0770d97fd6`; Git blob `f3ecb2eddee80aba79ced42758a8955e4824d461`.
+- Status at preparation: source and runner published; source compile, self-test and core scan have NOT been run in the user's Mac environment.
+- CP92 revisits the UEnum tail as: candidate FString CppType at +0x30; candidate TArray header (Data, Num, Max) at +0x40; candidate ECppForm at +0x50; candidate EnumFlags at +0x54. It reads TPair<FName,int64> records as 16-byte entries and resolves FName identifiers through the exact CP6 name-pool decoder.
+- Motivation: CP91's apparent +0x48 TaggedValues values consistently decompose into a low 32-bit Num and high 32-bit Max, while +0x50 contains small values 0/1/2. This is a strong TArray/ECppForm hypothesis, not yet a target-build fact until CP92 reads mapped data and validates pair names/cardinality.
+- CP91 correction: CP91's mode named MASK_LOW3 passed 7 as the clear_low_bits bit_count, clearing seven low bits rather than three. The historical CP91 report/log are immutable; the mode's results must not be used as evidence for a 3-bit mask. CP92 does not reuse that mode.
+- CP92 performs O_RDONLY / ACCESS_READ on the existing core, validates all 3,243 UEnum headers and reciprocal item pointers, emits a full JSONL.gz UEnum/pair inventory, and archives report, export, terminal log, receipt and worklog with Git blob/byte readback and manifest checks.
+- No numeric value semantics, member names, UObject allocation extent, or generic engine offsets are promoted by compile/self-test or a successful process exit alone.
