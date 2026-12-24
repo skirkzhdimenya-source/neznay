@@ -51,6 +51,18 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def valid_fuobject_layout(stride: Any, pointer_offset: Any, chunk_size: Any) -> bool:
+    return (
+        isinstance(stride, int)
+        and stride > 0
+        and isinstance(pointer_offset, int)
+        and pointer_offset >= 0
+        and pointer_offset + 8 <= stride
+        and isinstance(chunk_size, int)
+        and chunk_size > 0
+    )
+
+
 def parse_tarray_header(raw: bytes, offset: int = 0) -> dict[str, int] | None:
     if offset < 0 or offset + 16 > len(raw):
         return None
@@ -666,6 +678,10 @@ def self_test() -> None:
         fail("SELF_TEST_RAW_WIDE_FNAME_ENTRY_FAILED")
     if decode_raw_fname_entry("40004100").get("status") != "SIZE_MISMATCH":
         fail("SELF_TEST_RAW_FNAME_ENTRY_SIZE_GUARD_FAILED")
+    if not valid_fuobject_layout(0x18, 0, 65536):
+        fail("SELF_TEST_FUOBJECT_LAYOUT_ZERO_OFFSET_FAILED")
+    if valid_fuobject_layout(0x18, 0x14, 65536):
+        fail("SELF_TEST_FUOBJECT_LAYOUT_BOUNDS_FAILED")
     raw = struct.pack("<IIqIIq", 7, 0, 0, 8, 1, -1)
     decoded = decode_pair_array(raw, 2, lambda entry_id: {
         "decode_status": "OK",
@@ -706,6 +722,7 @@ def self_test() -> None:
     print("UENUM_U6_SELF_TEST_TARRAY_HEADER=PASS")
     print("UENUM_U6_SELF_TEST_FNAME_NUMBER_CANDIDATE=PASS")
     print("UENUM_U6_SELF_TEST_RAW_FNAME_ENTRY=PASS")
+    print("UENUM_U6_SELF_TEST_FUOBJECT_LAYOUT_ZERO_OFFSET=PASS")
     print("UENUM_U6_SELF_TEST_SIGNED_INT64_AND_RAW_PAIR=PASS")
     print("UENUM_U6_SELF_TEST_PAIR_SIZE_GUARD=PASS")
     print("UENUM_U6_SELF_TEST_RAW_ENUM_TAIL=PASS")
