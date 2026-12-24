@@ -585,6 +585,23 @@ def load_canonical_callable_inventory(path: Path) -> list[dict[str, str]]:
     return rows
 
 
+def classify_canonical_callable_group(function: dict[str, Any]) -> str:
+    object_class = str(function.get("object_class") or "UNKNOWN")
+    outer_class = str(function.get("owner_object_class") or "NO_OUTER")
+
+    if "AnimBlueprint" in outer_class:
+        return "ANIM_BLUEPRINT"
+    if "Blueprint" in outer_class:
+        return "BLUEPRINT"
+    if outer_class == "Package" and object_class in {"DelegateFunction", "SparseDelegateFunction"}:
+        return "PACKAGE_DELEGATE"
+    if outer_class == "LuaOverridesClass":
+        return "LUA_OVERRIDES"
+    if outer_class == "Class":
+        return "NATIVE_UCLASS"
+    return f"OTHER::{object_class}::{outer_class}"
+
+
 def assign_function_owner(
     function: dict[str, Any],
     types: dict[str, dict[str, Any]],
@@ -736,6 +753,7 @@ def load_functions(
             ),
             "header_available": isinstance(header, dict),
         }
+        item["canonical_callable_group"] = classify_canonical_callable_group(item)
         assign_function_owner(item, types, type_address_by_va, by_owner, detached)
         all_functions.append(item)
 
@@ -773,7 +791,28 @@ def load_functions(
             "owner_ref": outer.get("address"),
             "owner_name": outer.get("name"),
             "owner_object_class": outer.get("object_class"),
+            "alias_group": "LUA_OVERRIDES" if outer.get("object_class") == "LuaOverridesClass" else "OTHER_ALIAS",
         })
+
+    if len(function_aliases) != 53:
+        fail(f"CP32_LUA_OVERRIDES_ALIAS_COUNT_MISMATCH={len(function_aliases)}")
+    callable_addresses = {
+        parse_address(function.get("address"))
+        for function in all_functions
+        if parse_address(function.get("address")) is not None
+    }
+    for alias in function_aliases:
+        target_type = types.get(alias.get("alias_of"))
+        target_va = parse_address(alias.get("alias_of"))
+        if (
+            alias.get("object_class") != "LuaFunction"
+            or alias.get("owner_object_class") != "LuaOverridesClass"
+            or alias.get("alias_group") != "LUA_OVERRIDES"
+            or target_type is None
+            or target_type.get("source_category") != "UFUNCTION"
+            or target_va not in callable_addresses
+        ):
+            fail(f"CP32_LUA_OVERRIDES_ALIAS_CONTRACT_MISMATCH={alias.get('address')}")
 
     annotate_function_target_roles({"__CANONICAL_CALLABLES__": all_functions})
     for items in by_owner.values():
@@ -794,39 +833,37 @@ def summarize_function_export(
     outer_class_counts = collections.Counter(
         str(function.get("owner_object_class") or "NO_OUTER") for function in functions
     )
-    group_counts = collections.Counter()
-    for function in functions:
-        object_class = function.get("object_class")
-        outer_class = function.get("owner_object_class")
-        if outer_class == "AnimBlueprintGeneratedClass":
-            group = "ANIM_BLUEPRINT"
-        elif outer_class in {"BlueprintGeneratedClass", "WidgetBlueprintGeneratedClass"}:
-            group = "BLUEPRINT"
-        elif outer_class == "Package" and object_class in {"DelegateFunction", "SparseDelegateFunction"}:
-            group = "PACKAGE_DELEGATE"
-        elif outer_class == "LuaOverridesClass" or object_class == "LuaFunction":
-            group = "LUA_OVERRIDES"
-        elif outer_class == "Class":
-            group = "NATIVE_UCLASS"
-        else:
-            group = f"OTHER::{object_class or 'UNKNOWN'}::{outer_class or 'NO_OUTER'}"
-        group_counts[group] += 1
-
-    attached = sum(1 for function in functions if function.get("render_scope") == "UCLASS_MEMBER")
-    detached_count = len(detached_functions)
+    group_counts = collections.Counter(
+        classify_canonical_callable_group(function) for function in functions
+    )
+    detached_group_counts = collections.Counter(
+        classify_canonical_callable_group(function) for function in detached_functions
+    )
+    render_scope_counts = collections.Counter(
+        str(function.get("render_scope") or "UNKNOWN") for function in functions
+    )
+    alias_object_class_counts = collections.Counter(
+        str(alias.get("object_class") or "UNKNOWN") for alias in function_aliases
+    )
+    alias_outer_class_counts = collections.Counter(
+        str(alias.get("owner_object_class") or "NO_OUTER") for alias in function_aliases
+    )
     return {
         "canonical_callable_count": len(functions),
         "canonical_callable_object_class_counts": dict(sorted(object_class_counts.items())),
         "outer_object_class_counts": dict(sorted(outer_class_counts.items())),
         "canonical_callable_group_counts": dict(sorted(group_counts.items())),
-        "attached_uclass_member_count": attached,
-        "detached_canonical_callable_count": detached_count,
+        "render_scope_counts": dict(sorted(render_scope_counts.items())),
+        "attached_uclass_member_count": render_scope_counts.get("UCLASS_MEMBER", 0),
+        "detached_canonical_callable_count": len(detached_functions),
+        "detached_canonical_callable_group_counts": dict(sorted(detached_group_counts.items())),
         "function_alias_relation_count": len(function_aliases),
-        "function_alias_object_class_counts": dict(sorted(collections.Counter(
-            str(alias.get("object_class") or "UNKNOWN") for alias in function_aliases
-        ).items())),
+        "function_alias_object_class_counts": dict(sorted(alias_object_class_counts.items())),
+        "function_alias_outer_object_class_counts": dict(sorted(alias_outer_class_counts.items())),
+        "function_alias_expected_count": 53,
         "callable_inventory_source": "CP84R2_ROLE_CANONICAL_CALLABLE",
     }
+
 
 def nested_type_target(nested: dict[str, Any], offset: str, kinds: set[str]) -> str | None:
     matches = {
@@ -1494,6 +1531,7 @@ def render_detached_functions(
             "    // "
             + comment_text(
                 f"UFunction={function.get('address')}; object_class={function.get('object_class')}; "
+                f"group={function.get('canonical_callable_group')}; "
                 f"Outer={function.get('owner_name')} [{function.get('owner_object_class')}] "
                 f"@ {function.get('owner_ref')}; parameter source={function.get('parameter_source_ref')}"
             )
@@ -1816,11 +1854,24 @@ def run_export(args: argparse.Namespace) -> None:
             for fn in owner
             if fn.get("owner_ref") in seen
         ] + detached_to_render
-        if args.full and len(selected_functions) != CANONICAL_CALLABLE_EXPECTED_COUNT:
-            fail(
-                "FULL_CANONICAL_CALLABLE_POPULATION_MISMATCH "
-                f"actual={len(selected_functions)} expected={CANONICAL_CALLABLE_EXPECTED_COUNT}"
-            )
+        if args.full:
+            selected_addresses = {
+                parse_address(function.get("address"))
+                for function in selected_functions
+            }
+            all_function_addresses = {
+                parse_address(function.get("address"))
+                for function in all_functions
+            }
+            if (
+                len(selected_functions) != CANONICAL_CALLABLE_EXPECTED_COUNT
+                or selected_addresses != all_function_addresses
+            ):
+                fail(
+                    "FULL_CANONICAL_CALLABLE_POPULATION_MISMATCH "
+                    f"selected={len(selected_functions)} all={len(all_functions)} "
+                    f"expected={CANONICAL_CALLABLE_EXPECTED_COUNT}"
+                )
         aliases_to_export = function_aliases if args.full else []
         bool_property_summary = summarize_bool_properties(type_records)
         function_exec_target_summary = summarize_function_exec_targets(selected_functions)
@@ -2229,6 +2280,16 @@ def main() -> None:
             "PACKAGE_DELEGATE": 2,
         }:
             fail("SELF_TEST_CANONICAL_CALLABLE_GROUP_SUMMARY_FAILED")
+        if classify_canonical_callable_group({
+            "object_class": "LuaFunction",
+            "owner_object_class": "Class",
+        }) != "NATIVE_UCLASS":
+            fail("SELF_TEST_LUAFUNCTION_NOT_OVERRIDDEN_BY_OBJECT_CLASS")
+        if classify_canonical_callable_group({
+            "object_class": "Function",
+            "owner_object_class": "ControlRigBlueprintGeneratedClass",
+        }) != "BLUEPRINT":
+            fail("SELF_TEST_BLUEPRINT_GENERATED_SUBCLASS_GROUP_FAILED")
 
         required_enum_test = collect_required_enum_names(
             [{"address": "0x1"}],
