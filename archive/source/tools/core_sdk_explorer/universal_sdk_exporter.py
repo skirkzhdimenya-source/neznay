@@ -83,6 +83,10 @@ def normalize_address(value: Any) -> str | None:
     return None
 
 
+def expected_fname_display_name_candidate(base_name: str, number: int) -> str:
+    return base_name if number == 0 else f"{base_name}_{number - 1}"
+
+
 def pointer_target_kind(field_class: str, offset: str, target: dict[str, Any] | None) -> str | None:
     expected = REFERENCE_KIND_BY_CLASS_SLOT.get(field_class, {}).get(offset)
     if expected is None:
@@ -718,7 +722,7 @@ def validate_enum_inventory(
                     expected_hex = f"0x{(value & 0xFFFFFFFFFFFFFFFF):016X}"
                     if entry.get("value_hex") != expected_hex:
                         fail(f"UENUM_INVENTORY_PAIR_VALUE_HEX_MISMATCH={enum_name}:{entry_index}")
-                    expected_display = stage5.render_fname_display_name_candidate(base_name, number)
+                    expected_display = expected_fname_display_name_candidate(base_name, number)
                     if entry.get("fname_display_name_candidate") != expected_display:
                         fail(f"UENUM_INVENTORY_DISPLAY_NAME_CANDIDATE_MISMATCH={enum_name}:{entry_index}")
                 pair_entries += len(entries)
@@ -785,15 +789,6 @@ def validate_enum_inventory(
     }
     return manifest, rows, summary
 
-def validate_relation_graph(type_relations: list[dict[str, Any]]) -> dict[str, Any]:
-    edges = {}
-    for relation in type_relations:
-        source = normalize_address(relation.get("source_type_ref"))
-        target = normalize_address(relation.get("target_type_ref"))
-        if source and target:
-            edges[int(source, 16)] = int(target, 16)
-    cycles, examples = stage5.count_graph_cycles(edges)
-    return {"nodes": len(edges), "cycles": cycles, "examples": examples}
 
 
 def make_u5_field_evidence(field: dict[str, Any]) -> dict[str, Any]:
@@ -1510,6 +1505,10 @@ def export_sdk(
 def self_test() -> None:
     if normalize_address("0x10") != "0x10" or normalize_address(16) != "0x10":
         fail("SELF_TEST_ADDRESS_NORMALIZATION_FAILED")
+    if expected_fname_display_name_candidate("Alpha", 0) != "Alpha":
+        fail("SELF_TEST_FNAME_DISPLAY_ZERO_FAILED")
+    if expected_fname_display_name_candidate("Alpha", 1) != "Alpha_0":
+        fail("SELF_TEST_FNAME_DISPLAY_SUFFIX_FAILED")
     if pointer_target_kind("StructProperty", "+0x70", {"object_class": "ScriptStruct"}) != "USCRIPTSTRUCT":
         fail("SELF_TEST_STRUCT_REFERENCE_KIND_FAILED")
     if pointer_target_kind("ByteProperty", "+0x70", {"object_class": "Enum"}) != "UENUM":
@@ -1590,6 +1589,7 @@ def self_test() -> None:
     ):
         fail("SELF_TEST_DETACHED_PARAMETER_SOURCE_EVIDENCE_FAILED")
     print("U6_SELF_TEST_ADDRESS_NORMALIZATION=PASS")
+    print("U6_SELF_TEST_FNAME_DISPLAY_CANDIDATE=PASS")
     print("U6_SELF_TEST_REFERENCE_KIND_GATES=PASS")
     print("U6_SELF_TEST_NESTED_RELATION_CONVERSION=PASS")
     print("U6_SELF_TEST_UNKNOWN_LAYOUT_STATUS=PASS")
