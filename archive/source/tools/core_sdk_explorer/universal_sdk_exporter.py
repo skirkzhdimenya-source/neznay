@@ -732,8 +732,29 @@ def validate_enum_inventory(
             class_counts[enum_class] += 1
             cpp_type_status = row.get("cpp_type_status")
             pair_status = row.get("pair_array_status")
+            cpp_header = row.get("cpp_type_header") or {}
+            cpp_num = cpp_header.get("num")
             if not isinstance(cpp_type_status, str) or not cpp_type_status:
                 fail(f"UENUM_INVENTORY_CPP_TYPE_STATUS_MISSING={enum_name}")
+            if cpp_type_status == "DECODED_UTF16":
+                raw_cpp = row.get("cpp_type_raw_hex")
+                if not isinstance(cpp_num, int) or cpp_num <= 0 or not isinstance(raw_cpp, str):
+                    fail(f"UENUM_INVENTORY_CPP_TYPE_RAW_MISSING={enum_name}")
+                try:
+                    cpp_bytes = bytes.fromhex(raw_cpp)
+                    cpp_decoded = cpp_bytes.decode("utf-16le", errors="strict")
+                except (ValueError, UnicodeDecodeError):
+                    fail(f"UENUM_INVENTORY_CPP_TYPE_RAW_INVALID={enum_name}")
+                if len(cpp_bytes) != cpp_num * 2 or not cpp_decoded.endswith("\x00"):
+                    fail(f"UENUM_INVENTORY_CPP_TYPE_RAW_LENGTH_OR_TERMINATOR_MISMATCH={enum_name}")
+                if cpp_decoded[:-1] != row.get("cpp_type"):
+                    fail(f"UENUM_INVENTORY_CPP_TYPE_TEXT_MISMATCH={enum_name}")
+            elif row.get("cpp_type") is not None:
+                fail(f"UENUM_INVENTORY_CPP_TYPE_STATUS_VALUE_MISMATCH={enum_name}")
+            cpp_form_raw = row.get("cpp_form_raw")
+            expected_cpp_form = {0: "Regular", 1: "Namespaced", 2: "EnumClass"}.get(cpp_form_raw)
+            if row.get("cpp_form") != expected_cpp_form:
+                fail(f"UENUM_INVENTORY_CPP_FORM_RAW_MISMATCH={enum_name}")
             cpp_status_counts[cpp_type_status] += 1
             pair_status_counts[str(pair_status)] += 1
             entries = row.get("entries")
@@ -789,8 +810,19 @@ def validate_enum_inventory(
         fail("UENUM_INVENTORY_MANIFEST_MISSING")
     identity = manifest.get("build_identity") or {}
     registry = manifest.get("source_registry") or {}
+    inventory_core = manifest.get("source_core") or {}
+    validation_summary = manifest.get("validation_summary") or {}
     catalog_identity = catalog_manifest.get("build_identity") or {}
     catalog_registry = catalog_manifest.get("source_registry") or {}
+    catalog_core = catalog_manifest.get("source_core") or {}
+    if inventory_core.get("read_only") is not True:
+        fail("UENUM_INVENTORY_SOURCE_CORE_NOT_READ_ONLY")
+    if inventory_core.get("bytes") != catalog_core.get("bytes"):
+        fail("UENUM_INVENTORY_SOURCE_CORE_SIZE_MISMATCH")
+    if validation_summary.get("registry_header_and_item_verified") != len(rows):
+        fail("UENUM_INVENTORY_REGISTRY_RECIPROCITY_COUNT_MISMATCH")
+    if validation_summary.get("core_read_failures") != 0:
+        fail("UENUM_INVENTORY_CORE_READ_FAILURES_NOT_ZERO")
     if identity.get("content_build_version") != build_version:
         fail("UENUM_INVENTORY_BUILD_VERSION_MISMATCH")
     if identity.get("profile_id") != profile.get("profile_id"):
