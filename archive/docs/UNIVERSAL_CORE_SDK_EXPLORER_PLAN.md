@@ -392,7 +392,7 @@
 |---|---|---|
 | U0 | Инвентаризация и архитектурный контракт | Завершён; [результаты U0](UNIVERSAL_CORE_SDK_EXPLORER_U0_INVENTORY.md) |
 | U1 | Универсальный Core Reader | **ЗАВЕРШЁН.** Один и тот же `core_reader.py` без смены исходников проверен на .31 и .41. `all image infos`: 1164/1164 и 1145/1145 записей. Embedded image identity: 1164/1164 и 1145/1145 PASS, unresolved=0. VA reads: 2328/2328 и 2290/2290 PASS, failures=0. Оба core открыты read-only; metadata unchanged. [Финальный регрессионный отчёт](../reports/probes/SilverPalace_Core_Reader_U1_20261224_174702.txt). Поддерживаемая область: ARM64 Mach-O `MH_CORE` и распознанный формат LLDB `all image infos` v1; неизвестные варианты должны завершаться явным unsupported/error, а не угадываться. |
-| U2 | Build Detector / Profile Manager | В работе: добавлены универсальный `build_detector.py` и декларативные JSON-профили .31/.41. Подтверждено, что Mach-O identity у обеих сборок совпадает; content version требует внешний marker. Self-tests и реальные проверки двух core ещё ожидаются. |
+| U2 | Build Detector / Profile Manager | В работе: универсальный detector и JSON-профили .31/.41 добавлены. Первый self-test выявил ошибку классификации несовпадающего бинарника; порядок проверок исправлен в `cf01c35`, тесты расширены (shared binary, external marker required, unknown/invalid version, binary mismatch, unknown binary, duplicate profile). Требуется повторный self-test и две реальные проверки core. |
 | U3 | UObject/FName Scanner | Не начат |
 | U4 | Universal UObject Registry Exporter | Не начат |
 | U5 | Universal Reflection Engine/Exporter | Не начат |
