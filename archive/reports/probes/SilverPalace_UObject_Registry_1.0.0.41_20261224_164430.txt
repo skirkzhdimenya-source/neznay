@@ -1,0 +1,121 @@
+SILVER PALACE 1.0.0.41 FULL UObject REGISTRY EXPORT
+===================================================
+Every NumElements index is emitted once to gzip JSONL, including NULL and error rows.
+FName word 0 is treated as the validated entry ID; FName word 1 is preserved raw without interpretation.
+Object and class names are base FNameEntry strings only; no numeric suffix is synthesized.
+Outer is preserved as an address/status link for later hierarchy reconstruction.
+Only the 1.0.0.41 full core and globals proven by its read-only registry validation are used.
+Mode: read-only mmap; no process attach, live memory, game write or IDA operation.
+Core=/Users/denisrazuvaev/sp.multikey_1.0.0.41_full.core
+CoreBytes=11599642624
+MachFileType=4
+MachCPUType=0x100000C
+SegmentCount=617
+EmbeddedMainImageMatches=1
+EmbeddedImageRuntimeHeader=0x10075C000
+EmbeddedImagePreferredText=0x100000000
+ComputedSlide=0x75C000
+AllImageInfosCount=1145
+MainImagePath=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+MainImageUUID=149022eb5fdb350f8818f8ab7ae9daa0
+MainImageCurrentlyExecuting=1
+RuntimeArrayAddress=0x10DC91EB8
+ARRAY_HEADER=0x9BAB961D0,0x0,0x100000,0x5E01B,0x10,0x6
+OBJECT_CHUNK index=0 pointer=0x9BAC00020 status=FILE_BACKED
+OBJECT_CHUNK index=1 pointer=0x9C1000020 status=FILE_BACKED
+OBJECT_CHUNK index=2 pointer=0x9C9E48020 status=FILE_BACKED
+OBJECT_CHUNK index=3 pointer=0x9DD4B0020 status=FILE_BACKED
+OBJECT_CHUNK index=4 pointer=0x9F9C00020 status=FILE_BACKED
+OBJECT_CHUNK index=5 pointer=0xA0B578020 status=FILE_BACKED
+OBJECT_CHUNK index=6 pointer=0x0 status=NULL
+OBJECT_CHUNK index=7 pointer=0x0 status=NULL
+OBJECT_CHUNK index=8 pointer=0x0 status=NULL
+OBJECT_CHUNK index=9 pointer=0x0 status=NULL
+OBJECT_CHUNK index=10 pointer=0x0 status=NULL
+OBJECT_CHUNK index=11 pointer=0x0 status=NULL
+OBJECT_CHUNK index=12 pointer=0x0 status=NULL
+OBJECT_CHUNK index=13 pointer=0x0 status=NULL
+OBJECT_CHUNK index=14 pointer=0x0 status=NULL
+OBJECT_CHUNK index=15 pointer=0x0 status=NULL
+NameRegistryVA=0x10D949E00
+AllocatorVA=0x10D949EC0
+CurrentBlock=163
+CurrentByteCursor=0x1372A
+NameBlocksInitialized=164 unique=1
+NameBlockLookaheadNonzero=0 values=[]
+
+NEW BUILD FNAME ENTRY CROSS-CHECKS
+KNOWN_NAME id=0 expected='None' actual='None' status=OK match=1
+KNOWN_NAME id=531 expected='Actor' actual='Actor' status=OK match=1
+KnownFNameChecks=2/2
+DatasetPartialPath=archive/data/SilverPalace_UObject_Registry_1.0.0.41_20261224_164430.jsonl.gz.partial
+DatasetFinalPath=archive/data/SilverPalace_UObject_Registry_1.0.0.41_20261224_164430.jsonl.gz
+NumElementsToExport=385051
+ChunkSize=65536
+ItemStride=0x18
+JSONLCompression=gzip level=1 mtime=0
+EveryRegistryIndexEmitted=YES
+
+EXPORT SUMMARY
+BuildVersion=1.0.0.41
+UObjectArrayPreferredVA=0x10D535EB8
+UObjectArrayRuntimeVA=0x10DC91EB8
+FNameRegistryRuntimeVA=0x10D949E00
+FNameAllocatorRuntimeVA=0x10D949EC0
+FNameCurrentBlock=163
+FNameCurrentCursor=0x1372A
+RecordsWritten=385051
+ExpectedRecords=385051
+RecordCountMatches=1
+DatasetJSONLReadbackRecords=385051
+DatasetJSONLReadback=PASS
+ErrorRows=0
+OKRows=372254
+NullItems=12797
+PartialRows=0
+InternalIndexMismatchRows=0
+ObjectPointerInvalidRows=0
+ObjectHeaderReadFailedRows=0
+ItemReadFailedRows=0
+RowExceptionCount=0
+ObjectNamesDecoded=372254
+ClassNamesDecoded=372254
+UniqueObjectNameEntryIds=131483
+UniqueClassNameEntryIds=8466
+ClassHeaderCacheEntries=8468
+FNameEntryCacheEntries=131483
+ControlObjectsVerified=4/4
+ControlObjectSource=1.0.0.41 validation sample
+CompressedDatasetBytes=59368776
+DatasetSHA256=95418040d2582bf6aeed4e301f30648a2c7741d8e1e27c4de71168ebf4ad8872
+
+ERROR_CODE_COUNTS
+
+PER_CHUNK_STATUS_COUNTS
+CHUNK index=0 OK=65536
+CHUNK index=1 NULL_ITEM=35 OK=65501
+CHUNK index=2 NULL_ITEM=280 OK=65256
+CHUNK index=3 NULL_ITEM=5714 OK=59822
+CHUNK index=4 NULL_ITEM=4320 OK=61216
+CHUNK index=5 NULL_ITEM=2448 OK=54923
+
+READ STATISTICS
+CORE_FILE_METADATA_UNCHANGED=1
+ReadRequests=1037382
+ReadSuccesses=1037382
+ReadFailures=0
+BytesReturned=30194066
+CoreAccess=read-only
+CoreModified=NO
+NewCoreCapture=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
+Dataset=archive/data/SilverPalace_UObject_Registry_1.0.0.41_20261224_164430.jsonl.gz
+DatasetExists=1
+DatasetBytes=59368776
+DatasetSHA256=95418040d2582bf6aeed4e301f30648a2c7741d8e1e27c4de71168ebf4ad8872
+
+RUN_STATUS=COMPLETE
+ElapsedSeconds=17.614
