@@ -514,7 +514,7 @@ def run():
     finally:
         os.close(fd)
 
-    report_text = "\n".join(report) + "\\n"
+    report_text = "\n".join(report) + "\n"
     with REPORT_PATH.open("x", encoding="utf-8", newline="\n") as handle:
         handle.write(report_text)
 
@@ -551,7 +551,7 @@ def main():
             "REGISTRY_DATASET_MODIFIED=NO",
         ]
         if REPORT_DIR.is_dir() and not REPORT_PATH.exists():
-            REPORT_PATH.write_text("\n".join(failure) + "\\n", encoding="utf-8")
+            REPORT_PATH.write_text("\n".join(failure) + "\n", encoding="utf-8")
         print("\n".join(failure), file=sys.stderr, flush=True)
         if REPORT_PATH.exists():
             print(f"CP92_REPORT_PATH={REPORT_PATH}", file=sys.stderr)
