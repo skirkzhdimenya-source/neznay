@@ -327,8 +327,9 @@ def verify_registry_type_objects(
     space: Any,
     array: dict[str, Any],
     groups: dict[str, list[dict[str, Any]]],
-) -> dict[str, Any]:
+) -> tuple[dict[str, Any], dict[int, bytes]]:
     verified = collections.Counter()
+    raw_headers: dict[int, bytes] = {}
     for category in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION"):
         for node in groups[category]:
             raw, result = registry_exporter.read_exact(space, node["va"], TYPE_HEADER_SIZE)
@@ -353,12 +354,13 @@ def verify_registry_type_objects(
             if object_pointer != node["va"]:
                 fail(f"{category} FUObjectItem reciprocity mismatch at index {node['index']}")
             verified[category] += 1
+            raw_headers[node["va"]] = raw
 
     expected = {key: len(groups[key]) for key in groups}
     observed = dict(verified)
     if observed != expected:
         fail(f"Reflected UObject verification incomplete: {observed!r} != {expected!r}")
-    return {"verified": observed, "selected": expected}
+    return {"verified": observed, "selected": expected}, raw_headers
 
 
 def collect_fields(
@@ -818,7 +820,13 @@ def validate_catalog_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 
 def verify_catalog_gzip(path: Path, expected_records: int) -> dict[str, Any]:
-    rows: list[dict[str, Any]] = []
+    manifest: dict[str, Any] | None = None
+    type_addresses: set[str] = set()
+    field_addresses: set[str] = set()
+    child_references: list[str] = []
+    partial_rows = 0
+    record_count = 0
+
     with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
         for expected_index, line in enumerate(handle):
             if not line.endswith("\n"):
@@ -828,14 +836,98 @@ def verify_catalog_gzip(path: Path, expected_records: int) -> dict[str, Any]:
                 fail(f"Catalog JSONL row {expected_index} is not an object")
             if row.get("catalog_record_index") != expected_index:
                 fail(f"Catalog JSONL index mismatch at {expected_index}")
-            rows.append(row)
-    if len(rows) != expected_records:
-        fail(f"Catalog readback mismatch: {len(rows)} != {expected_records}")
-    return validate_catalog_rows(rows)
+            record_type = row.get("record_type")
+            if expected_index == 0:
+                if record_type != "reflection_catalog_manifest":
+                    fail("Catalog manifest is not the first record")
+                if row.get("catalog_schema") != ENGINE_SCHEMA:
+                    fail("Catalog schema identifier mismatch")
+                manifest = row
+            elif record_type == "reflected_type":
+                address = row.get("address")
+                if not isinstance(address, str) or address in type_addresses:
+                    fail(f"Missing or duplicate reflected type address: {address!r}")
+                if not isinstance(row.get("registry_index"), int):
+                    fail(f"Reflected type has no registry index: {address}")
+                child = row.get("child_properties")
+                if not isinstance(child, dict):
+                    fail(f"Reflected type has no ChildProperties object: {address}")
+                addresses = child.get("field_addresses")
+                if not isinstance(addresses, list) or child.get("field_count") != len(addresses):
+                    fail(f"ChildProperties field count mismatch: {address}")
+                if any(not isinstance(value, str) for value in addresses):
+                    fail(f"ChildProperties contains a malformed field address: {address}")
+                child_references.extend(addresses)
+                type_addresses.add(address)
+                partial_rows += int(row.get("row_status") != "OK")
+            elif record_type == "reflected_field":
+                address = row.get("address")
+                if not isinstance(address, str) or address in field_addresses:
+                    fail(f"Missing or duplicate reflected field address: {address!r}")
+                field_addresses.add(address)
+                partial_rows += int(row.get("row_status") != "OK")
+            else:
+                fail(f"Unexpected catalog record type: {record_type!r}")
+            record_count += 1
+
+    if record_count != expected_records:
+        fail(f"Catalog readback mismatch: {record_count} != {expected_records}")
+    if manifest is None:
+        fail("Catalog manifest is missing")
+    unresolved = [value for value in child_references if value not in field_addresses]
+    if unresolved:
+        fail(f"ChildProperties references {len(unresolved)} fields outside the catalog")
+    counts = manifest.get("record_counts", {})
+    if counts.get("reflected_type") != len(type_addresses):
+        fail("Manifest reflected_type count mismatch")
+    if counts.get("reflected_field") != len(field_addresses):
+        fail("Manifest reflected_field count mismatch")
+    return {
+        "records": record_count,
+        "types": len(type_addresses),
+        "fields": len(field_addresses),
+        "partial_rows": partial_rows,
+        "unique_type_addresses": len(type_addresses),
+        "unique_field_addresses": len(field_addresses),
+    }
 
 
-def write_catalog(path: Path, rows: list[dict[str, Any]]) -> None:
+def validate_registry_identity(
+    profile: dict[str, Any],
+    registry_path: Path,
+    metadata: dict[str, Any],
+    expected_records: int,
+) -> None:
+    expected = profile.get("registry_dataset")
+    if not isinstance(expected, dict):
+        fail("Selected build profile has no registry_dataset identity")
+    if expected.get("content_build_version") != profile.get("content_build_version"):
+        fail("Registry dataset build marker differs from selected core profile")
+    if expected.get("schema") != REGISTRY_SCHEMA:
+        fail("Registry dataset schema differs from the supported U4 schema")
+    expected_path = (PROJECT_ROOT / str(expected.get("path", ""))).resolve()
+    if registry_path.expanduser().resolve() != expected_path:
+        fail(f"Registry dataset path does not match the selected profile: {expected_path}")
+    comparisons = {
+        "bytes": metadata["bytes"],
+        "sha256": metadata["sha256"],
+        "records": metadata["records"],
+        "objects": metadata["objects"],
+        "null_items": metadata["null_items"],
+    }
+    for key, observed in comparisons.items():
+        if expected.get(key) != observed:
+            fail(
+                f"Registry dataset {key} mismatch for {profile['content_build_version']}: "
+                f"observed={observed!r} expected={expected.get(key)!r}"
+            )
+    if metadata["records"] != expected_records:
+        fail("Registry dataset record count does not match the current UObject Array")
+
+
+def write_catalog(path: Path, rows: Any) -> int:
     path.parent.mkdir(parents=True, exist_ok=True)
+    count = 0
     with path.open("xb") as raw_file:
         with gzip.GzipFile(
             fileobj=raw_file,
@@ -850,6 +942,8 @@ def write_catalog(path: Path, rows: list[dict[str, Any]]) -> None:
                     json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n"
                 ).encode("utf-8")
                 compressed.write(encoded)
+                count += 1
+    return count
 
 
 def self_test() -> None:
@@ -1008,40 +1102,34 @@ def export_reflection_catalog(
             objects, groups, registry_meta = load_registry_dataset(
                 registry_path, array["num_elements"]
             )
-            registry_verification = verify_registry_type_objects(space, array, groups)
+            validate_registry_identity(profile, registry_path, registry_meta, array["num_elements"])
+            registry_verification, raw_type_headers = verify_registry_type_objects(space, array, groups)
             fields, chains, field_summary = collect_fields(space, objects, groups, fname)
 
             path_cache: dict[int, tuple[str, str]] = {}
-            type_rows: list[dict[str, Any]] = []
-            type_counts: collections.Counter[str] = collections.Counter()
-            chain_counts: collections.Counter[str] = collections.Counter()
-            for category in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION"):
-                for node in sorted(groups[category], key=lambda item: item["index"]):
-                    raw, result = registry_exporter.read_exact(space, node["va"], TYPE_HEADER_SIZE)
-                    row, chain_status = serialize_type(
-                        node,
-                        raw,
-                        objects,
-                        fields,
-                        chains,
-                        path_cache,
-                    )
-                    row["source_category"] = category
-                    row["chain_status"] = chain_status
-                    row["chain_complete"] = chain_status in ("NULL_HEAD", "NULL_TERMINATED")
-                    type_counts[category] += 1
-                    chain_counts[chain_status] += 1
-                    type_rows.append(row)
-
-            field_rows = []
-            for address in sorted(fields):
-                field_rows.append(
-                    serialize_field(address, fields[address], objects, fields, space, path_cache)
-                )
-
-            all_partial = sum(
-                1 for row in type_rows + field_rows if row["row_status"] != "OK"
+            type_counts = {key: len(groups[key]) for key in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION")}
+            chain_counts = collections.Counter(info["status"] for info in chains.values())
+            field_partial_count = sum(
+                1 for record in fields.values()
+                if record["raw_extension"] is None
+                or record["field"]["name"] is None
+                or record["field"]["class_name"] is None
             )
+            type_partial_count = 0
+            for node in groups["UCLASS"] + groups["USCRIPTSTRUCT"] + groups["UFUNCTION"]:
+                chain = chains[node["va"]]
+                if raw_type_headers.get(node["va"]) is None or chain["status"] not in ("NULL_HEAD", "NULL_TERMINATED"):
+                    type_partial_count += 1
+                    continue
+                if any(
+                    fields[address]["raw_extension"] is None
+                    or fields[address]["field"]["name"] is None
+                    or fields[address]["field"]["class_name"] is None
+                    for address in chain["addresses"]
+                ):
+                    type_partial_count += 1
+            all_partial = type_partial_count + field_partial_count
+
             manifest = {
                 "record_type": "reflection_catalog_manifest",
                 "catalog_schema": ENGINE_SCHEMA,
@@ -1053,7 +1141,7 @@ def export_reflection_catalog(
                     "content_build_version": profile["content_build_version"],
                     "content_build_version_source": "CLI_SUPPLIED_NOT_READ_FROM_CORE",
                     "executable_uuid": image["uuid"],
-                    "executable_basename": image["basename"],
+                    "executable_basename": Path(image.get("path") or "").name,
                     "preferred_text_base": image["preferred_text_base"],
                     "runtime_slide": image["slide"],
                 },
@@ -1066,10 +1154,11 @@ def export_reflection_catalog(
                 "source_registry": {
                     **registry_meta,
                     "schema": REGISTRY_SCHEMA,
+                    "build_version_source": "SELECTED_PROFILE_DATASET_IDENTITY",
                 },
                 "record_counts": {
-                    "reflected_type": len(type_rows),
-                    "reflected_field": len(field_rows),
+                    "reflected_type": sum(type_counts.values()),
+                    "reflected_field": len(fields),
                 },
                 "validation_summary": {
                     "registry_type_objects": registry_verification,
@@ -1082,10 +1171,33 @@ def export_reflection_catalog(
                     "Unproven scalar, pointer and layout meanings remain candidates."
                 ),
             }
-            rows: list[dict[str, Any]] = [manifest] + type_rows + field_rows
+
+            def iter_catalog_rows():
+                yield manifest
+                for category in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION"):
+                    for node in sorted(groups[category], key=lambda item: item["index"]):
+                        row, chain_status = serialize_type(
+                            node,
+                            raw_type_headers.get(node["va"]),
+                            objects,
+                            fields,
+                            chains,
+                            path_cache,
+                        )
+                        row["source_category"] = category
+                        row["chain_status"] = chain_status
+                        row["chain_complete"] = chain_status in ("NULL_HEAD", "NULL_TERMINATED")
+                        yield row
+                for address in sorted(fields):
+                    yield serialize_field(
+                        address, fields[address], objects, fields, space, path_cache
+                    )
+
             output_partial = Path(str(output_path) + ".partial")
-            write_catalog(output_partial, rows)
-            expected_records = len(rows)
+            written_records = write_catalog(output_partial, iter_catalog_rows())
+            expected_records = 1 + sum(type_counts.values()) + len(fields)
+            if written_records != expected_records:
+                fail(f"Catalog write count mismatch: {written_records} != {expected_records}")
             readback = verify_catalog_gzip(output_partial, expected_records)
             catalog_sha256 = registry_exporter.sha256_file(output_partial)
             catalog_bytes = output_partial.stat().st_size
@@ -1125,8 +1237,8 @@ def export_reflection_catalog(
                 f"UCLASS_RECORDS={type_counts['UCLASS']}",
                 f"USCRIPTSTRUCT_RECORDS={type_counts['USCRIPTSTRUCT']}",
                 f"UFUNCTION_RECORDS={type_counts['UFUNCTION']}",
-                f"REFLECTED_TYPE_RECORDS={len(type_rows)}",
-                f"UNIQUE_FFIELD_RECORDS={len(field_rows)}",
+                f"REFLECTED_TYPE_RECORDS={sum(type_counts.values())}",
+                f"UNIQUE_FFIELD_RECORDS={len(fields)}",
                 f"FIELD_HEAD_COUNTS={field_summary['head_counts']!r}",
                 f"FIELD_CHAIN_STATUS_COUNTS={field_summary['chain_status_counts']!r}",
                 f"FNAME_CACHE_ENTRIES={field_summary['fname_cache_entries']}",
