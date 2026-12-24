@@ -1554,6 +1554,11 @@ def validate_output_readback(
         or relationship_summary.get("pointer_candidate_records") != len(pointer_candidate_rows)
     ):
         fail("SDK_JSON_RELATIONSHIP_READBACK_COUNT_MISMATCH")
+    expected_identifier_audit = audit_cpp_identifier_collisions(
+        types, payload.get("enums", [])
+    )
+    if payload.get("cpp_identifier_audit") != expected_identifier_audit:
+        fail("SDK_JSON_CPP_IDENTIFIER_AUDIT_MISMATCH")
     for function in all_function_records:
         function_address = normalize_address(function.get("address"))
         for parameter in function.get("parameters", []):
@@ -1590,6 +1595,7 @@ def validate_output_readback(
         "type_relationships": len(payload.get("inheritance_relations", [])),
         "field_relationships": len(payload.get("nested_field_relationships", [])),
         "pointer_candidates": len(pointer_candidate_rows),
+        "cpp_identifier_collisions": expected_identifier_audit,
     }
 
 
@@ -2336,6 +2342,38 @@ def self_test() -> None:
         "parent_field_ref": None,
         "owner": {"address": "0x400", "tag": 1},
     }
+    collision_audit = audit_cpp_identifier_collisions(
+        [
+            {
+                "name": "My-Type",
+                "address": "0xA",
+                "source_category": "UCLASS",
+                "fields": [
+                    {"name": "Field-A", "address": "0xA1", "cpp_name_candidate": "Field_A"},
+                    {"name": "Field_A", "address": "0xA2", "cpp_name_candidate": "Field_A"},
+                ],
+                "functions": [
+                    {"name": "Run-It", "address": "0xA3"},
+                    {"name": "Run It", "address": "0xA4"},
+                ],
+            },
+            {
+                "name": "My Type",
+                "address": "0xB",
+                "source_category": "USCRIPTSTRUCT",
+                "fields": [],
+                "functions": [],
+            },
+        ],
+        [{"name": "E-Mode"}, {"name": "E_Mode"}],
+    )
+    if (
+        collision_audit["type_identifier_collision_count"] != 1
+        or collision_audit["field_identifier_collision_count"] != 1
+        or collision_audit["function_identifier_collision_count"] != 1
+        or collision_audit["enum_identifier_collision_count"] != 1
+    ):
+        fail("SELF_TEST_CPP_IDENTIFIER_COLLISION_AUDIT_FAILED")
     parameter_record = {"parameters": [{"name": "Value"}]}
     attach_function_record_evidence(
         parameter_record,
@@ -2371,6 +2409,7 @@ def self_test() -> None:
     print("U6_SELF_TEST_FUNCTION_ALIAS_EVIDENCE=PASS")
     print("U6_SELF_TEST_DETACHED_PARAMETER_SOURCE_EVIDENCE=PASS")
     print("U6_SELF_TEST_NESTED_FIELD_SOURCE_EVIDENCE=PASS")
+    print("U6_SELF_TEST_CPP_IDENTIFIER_COLLISION_AUDIT=PASS")
     print("U6_SELF_TEST=PASS")
 
 
