@@ -26,6 +26,7 @@ REPORT_PARTIAL = Path(str(REPORT) + ".partial")
 
 EXPECTED_CORE_BYTES = 11_599_642_624
 EXPECTED_MAIN_UUID = "149022eb5fdb350f8818f8ab7ae9daa0"
+EXPECTED_RUNTIME_SLIDE = 0x75C000
 PREFERRED_ARRAY_ADDRESS = 0x10D535EB8
 HISTORICAL_RUNTIME_ARRAY_ADDRESS = 0x10DC91EB8
 EXPECTED_ARRAY_HEADER = (0x9BAB961D0, 0, 0x100000, 385_051, 16, 6)
@@ -499,10 +500,21 @@ def run_self_test():
         fail(f"Self-test narrow name failed: {narrow_result!r}")
     if wide_result["decode_status"] != "OK" or wide_result["base_name"] != wide_text:
         fail(f"Self-test wide name failed: {wide_result!r}")
+    if PREFERRED_ARRAY_ADDRESS + EXPECTED_RUNTIME_SLIDE != HISTORICAL_RUNTIME_ARRAY_ADDRESS:
+        fail("1.0.0.41 UObject array slide translation self-test failed")
+    if EXPECTED_ARRAY_HEADER[2] != EXPECTED_ARRAY_HEADER[4] * CHUNK_SIZE:
+        fail("1.0.0.41 UObject array capacity self-test failed")
+    if (EXPECTED_ARRAY_HEADER[3] + CHUNK_SIZE - 1) // CHUNK_SIZE != EXPECTED_ARRAY_HEADER[5]:
+        fail("1.0.0.41 UObject active chunk count self-test failed")
+    if NAME_REGISTRY + 0xC0 != ALLOCATOR or ALLOCATOR + BLOCKS_OFFSET != NAME_REGISTRY + 0xD0:
+        fail("1.0.0.41 FName allocator address self-test failed")
+    if len(CONTROL_OBJECTS) != 4 or set(CONTROL_OBJECTS) != {0, 1, 2, 3}:
+        fail("1.0.0.41 sample control set self-test failed")
     print("SELF_TEST=PASS")
     print("NARROW_NAME=SPMapStatus")
     print(f"WIDE_NAME={wide_text}")
     print("FNAME_NAME_CACHE=PASS")
+    print("BUILD_1_0_0_41_PROFILE_SELF_TEST=PASS")
 
 
 def write_report(status, started, extra_lines=None):
@@ -573,7 +585,12 @@ def run_export():
             if len(images) != 1:
                 fail(f"Expected exactly one embedded main image, found {len(images)}")
             _, image = images[0]
-            main_image_info, image_count = verify_main_image_infos(data, image["slide"])
+            if image["slide"] != EXPECTED_RUNTIME_SLIDE:
+                fail(
+                    f"Main image slide mismatch: expected=0x{EXPECTED_RUNTIME_SLIDE:X} "
+                    f"actual=0x{image['slide']:X}"
+                )
+            main_image_info, image_count = verify_main_image_infos(data, EXPECTED_RUNTIME_SLIDE)
             runtime_array = PREFERRED_ARRAY_ADDRESS + image["slide"]
             REPORT_LINES.extend([
                 f"EmbeddedImageRuntimeHeader=0x{image['runtime_header']:X}",
