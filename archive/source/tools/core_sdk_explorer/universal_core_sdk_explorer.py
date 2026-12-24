@@ -1091,15 +1091,33 @@ def main() -> int:
         ]
         write_lines(aggregate_path, final_lines)
 
-        # The aggregate and manifest are also copied into the verified local mirror.
-        copy_verified(
-            aggregate_path,
-            mirror_root / aggregate_path.relative_to(PROJECT_ROOT),
+        # The aggregate is recorded in the manifest and both files are verified in the local mirror.
+        aggregate_record = file_record(aggregate_path)
+        mirror_aggregate = mirror_root / aggregate_path.relative_to(PROJECT_ROOT)
+        copy_verified(aggregate_path, mirror_aggregate)
+
+        manifest_record_before = file_record(manifest_path)
+        mirror_manifest = mirror_root / manifest_path.relative_to(PROJECT_ROOT)
+        require_file_hash(
+            mirror_manifest,
+            manifest_record_before["bytes"],
+            manifest_record_before["sha256"],
+            "U7_LOCAL_MANIFEST_BEFORE_UPDATE",
         )
-        copy_verified(
-            manifest_path,
-            mirror_root / manifest_path.relative_to(PROJECT_ROOT),
-        )
+        with manifest_path.open("a", encoding="utf-8", newline="\n") as handle:
+            handle.write(
+                f"AGGREGATE_REPORT repo={aggregate_path.relative_to(PROJECT_ROOT)} "
+                f"bytes={aggregate_record['bytes']} sha256={aggregate_record['sha256']} "
+                f"mirror={mirror_aggregate}\n"
+            )
+        shutil.copy2(manifest_path, mirror_manifest)
+        manifest_record_after = file_record(manifest_path)
+        mirror_manifest_record = file_record(mirror_manifest)
+        if (
+            manifest_record_after["bytes"] != mirror_manifest_record["bytes"]
+            or manifest_record_after["sha256"] != mirror_manifest_record["sha256"]
+        ):
+            fail("U7_LOCAL_MANIFEST_FINAL_READBACK_MISMATCH")
 
         print("\n".join(final_lines), flush=True)
         print(f"U7_OUTPUT_DATA_ROOT={data_root}")
