@@ -936,6 +936,7 @@ def validate_enum_inventory(
     if any(
         row.get("item_stride") != item_stride
         or row.get("item_pointer_offset") != item_pointer_offset
+        or row.get("registry_chunk_size") != chunk_size
         for row in rows
     ):
         fail("UENUM_INVENTORY_FUOBJECT_LAYOUT_ROW_MISMATCH")
