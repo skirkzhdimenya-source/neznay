@@ -22,6 +22,7 @@ INPUTS = {
 }
 CP32_SHA = "a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478"
 CP37_SHA = INPUTS["CP37"][2]
+CP37_SOURCE_GZ_SHA = "9b078f0c0a47219d079cbbeb06cfbbb248d43e216acbae96e6b964adad2bd673"
 CP37_SCHEMA = "silver-palace-core-sdk-property-refs/1"
 CP38_SCHEMA = "silver-palace-core-sdk-nested-ffield/1"
 
@@ -202,7 +203,7 @@ def main():
             "FROM sdk_nested_manifest WHERE singleton=1"
         ).fetchone()
         require(tuple(m38) == (
-            CP38_SCHEMA, CP32_SHA, CP37_SHA, 10784, 10784
+            CP38_SCHEMA, CP32_SHA, CP37_SOURCE_GZ_SHA, 10784, 10784
         ), f"CP38 manifest mismatch: {tuple(m38)!r}")
 
         m80 = db80.execute(
@@ -302,6 +303,7 @@ def main():
                 "field_class": row["field_class"],
                 "owner_ref": row["owner_type_ref"],
                 "owner": owner,
+                "raw_header": header,
                 "array_dim": array_dim,
                 "element_size": element_size,
                 "offset": offset,
@@ -334,12 +336,7 @@ def main():
 
         canonical_header_matches = 0
         for address, record in canonical.items():
-            source_metadata = parse_json_object(
-                db37.execute("SELECT source_metadata_json FROM sdk_field WHERE address=?",
-                             (address,)).fetchone()[0],
-                f"CP37 raw readback {address}"
-            )
-            header = bytes.fromhex(source_metadata["raw_field_header_hex"])
+            header = record["raw_header"]
             model = cp80_rows.get(address)
             require(model is not None, f"CP80 canonical row missing for {address}")
             require(model["population"] == "CANONICAL" and model["source_table"] == "sdk_field",
@@ -393,17 +390,17 @@ def main():
         require(cp80_populations == {"CANONICAL": 132274, "NESTED": 10784},
                 f"CP80 population mismatch: {dict(cp80_populations)!r}")
 
-        collector_candidates = [
-            (owner_ref, owner_data, fields)
-            for owner_ref, owner_data in (
-                (ref, types[ref]) for ref, fields in owners.items()
-            )
-            if owner_data["name"] == "PropertyCollector"
-            and owner_data["object_class"] == "ScriptStruct"
-            and owner_data["source_category"] == "USCRIPTSTRUCT"
-            and owner_data["properties_size"] == 1
-            and owner_data["metadata"].get("object_path") == "/Script/UnLua/PropertyCollector"
-        ]
+        collector_candidates = []
+        for owner_ref, owner_fields in owners.items():
+            owner_data = types[owner_ref]
+            if (
+                owner_data["name"] == "PropertyCollector"
+                and owner_data["object_class"] == "ScriptStruct"
+                and owner_data["source_category"] == "USCRIPTSTRUCT"
+                and owner_data["properties_size"] == 1
+                and owner_data["metadata"].get("object_path") == "/Script/UnLua/PropertyCollector"
+            ):
+                collector_candidates.append((owner_ref, owner_data, owner_fields))
         collector_ref = None
         collector_fingerprint = False
         if len(collector_candidates) == 1:
