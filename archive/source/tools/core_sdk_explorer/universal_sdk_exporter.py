@@ -2404,6 +2404,28 @@ def self_test() -> None:
     canonical, aliases = detect_function_aliases(synthetic_functions, alias_type_rows)
     if len(canonical) != 1 or len(aliases) != 1 or aliases[0].get("alias_of") != "0x400":
         fail("SELF_TEST_FUNCTION_ALIAS_EVIDENCE_FAILED")
+    struct_function_rows = {
+        "0x800": {
+            "address": "0x800",
+            "name": "StructCallable",
+            "source_category": "UFUNCTION",
+            "object_class": "Function",
+            "outer": {"address": "0x900", "name": "FExample", "object_class": "ScriptStruct"},
+            "child_properties": {"field_addresses": []},
+        },
+    }
+    struct_function_types = {
+        "0x900": {
+            "address": "0x900",
+            "name": "FExample",
+            "source_category": "USCRIPTSTRUCT",
+        },
+    }
+    struct_functions_by_owner, struct_detached, struct_aliases, _ = enrich_function_model(
+        struct_function_rows, {}, struct_function_types
+    )
+    if len(struct_functions_by_owner.get("0x900", [])) != 1 or struct_detached or struct_aliases:
+        fail("SELF_TEST_USCRIPTSTRUCT_OWNED_UFUNCTION_SCOPE_FAILED")
     parameter_source = {
         "address": "0x500",
         "discovery_kind": "PRIMARY_CHILDPROPERTIES",
@@ -2483,6 +2505,7 @@ def self_test() -> None:
     print("U6_SELF_TEST_NESTED_BYTE_ENUM_SLOT=PASS")
     print("U6_SELF_TEST_UNKNOWN_LAYOUT_STATUS=PASS")
     print("U6_SELF_TEST_FUNCTION_ALIAS_EVIDENCE=PASS")
+    print("U6_SELF_TEST_USCRIPTSTRUCT_OWNED_UFUNCTION_SCOPE=PASS")
     print("U6_SELF_TEST_DETACHED_PARAMETER_SOURCE_EVIDENCE=PASS")
     print("U6_SELF_TEST_NESTED_FIELD_SOURCE_EVIDENCE=PASS")
     print("U6_SELF_TEST_CPP_IDENTIFIER_COLLISION_AUDIT=PASS")
