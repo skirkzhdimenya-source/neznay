@@ -1933,7 +1933,6 @@ def export_sdk(
             .replace("ElementSize +0x30=", "Raw i32 candidate +0x30=")
         for line in header_lines
     ]
-    header_text = "\n".join(header_lines) + "\n"
     identifier_audit = audit_cpp_identifier_collisions(
         type_records, rendered_enum_records
     )
@@ -1946,6 +1945,7 @@ def export_sdk(
         f"// Enums: {identifier_audit['enum_identifier_collision_count']}",
         "// Collisions are reported, not silently renamed; HPP is a reconstruction artifact.",
     ])
+    header_text = "\n".join(header_lines) + "\n"
     json_payload = {
         "schema": SDK_SCHEMA,
         "schema_version": 1,
