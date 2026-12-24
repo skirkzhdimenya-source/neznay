@@ -1463,6 +1463,8 @@ def export_sdk(
 
     header_bytes = write_text_output(header_path, header_text, compressed=False)
     json_bytes = write_json_output(json_path, json_payload, compressed=full_export)
+    header_sha256 = sha256_file(header_path)
+    json_sha256 = sha256_file(json_path)
     readback = validate_output_readback(
         json_path, build_version, mode, set(source_fields)
     )
@@ -1561,9 +1563,11 @@ def export_sdk(
         "OUTPUT READBACK",
         f"HEADER_PATH={header_path}",
         f"HEADER_BYTES={header_bytes}",
+        f"HEADER_SHA256={header_sha256}",
         f"HEADER_READBACK=PASS",
         f"JSON_PATH={json_path}",
         f"JSON_BYTES={json_bytes}",
+        f"JSON_SHA256={json_sha256}",
         f"JSON_READBACK={readback}",
         "JSON_SCHEMA_AND_POPULATION_READBACK=PASS",
         "",
