@@ -10697,3 +10697,26 @@ No CP89 report was written because the exception occurs before the report file i
 ### Next bounded step
 
 - CP90: read-only, PropertyCollector-only audit against the exact CP37 SQLite file. Emit all 30 sdk_field rows, complete parsed source_metadata keys, raw 0x60-byte field extension bytes, per-field ElementSize/Offset candidates, and any sdk_property_ref relationships for that owner. Reconcile max field end 96 and +0x58 candidate 1 without assuming ArrayDim or promoting +0x44. Inspect the exact producer/model contracts before adding any CP90 decoder. Keep +0x58 unvalidated until this exception and the member-offset/array-dimension contract are explained.
+
+
+## CP89R1 follow-up correction and next UEnum approach (2026-12-24)
+
+The CP89R1 output lists PropertyCollector as the sole direct-field bound exception, but **a separate CP90 PropertyCollector re-audit is not required**. The complete evidence already exists and was inspected after CP89R1:
+
+- CP53 preserved all 30 PropertyCollector field rows, the complete null-terminated chain and typed-reference samples; the object is `/Script/UnLua/PropertyCollector`, a USCRIPTSTRUCT with candidate size 1 and max candidate field end 96.
+- CP56 independently rechecked the 30-field class histogram, all names None, all offsets zero, 25 typed refs at +0x70 and two at +0x78. It matched an upstream UnLua empty `USTRUCT(noexport)` marker/synthetic-owner pattern. The exact UnLua commit shipped by Silver Palace remains unverified, so this is a strong structural explanation rather than source-identity proof.
+- CP64 rechecked the same fingerprint and classified the single row as the expected synthetic-owner exception. The exact owner profile is PASS 12,845 / FAIL 1 / NO_SIZE 19,880, with the single FAIL excluded from ordinary storage bounds because those 30 FFields are synthetic descriptors rather than ordinary struct storage members.
+- CP89R1 reproduces the same exact one-row exception. Its report omitted the complete 30-row listing, but CP53 already archived it and CP56/CP64 independently revalidated it. No duplicate scan is warranted.
+
+This consolidates the size evidence: +0x58 is a strongly supported size-like candidate, consistent with the raw producer provenance, parent monotonicity on all 12,033 UClass/UStruct edges, all applicable direct field lower bounds except the known synthetic owner, and CP56's 12/12 targeted alignment formulas. It still remains `SUPPORTED_NOT_PROMOTED`, not a confirmed exact member name or allocation extent. Keep `PLUS_0X58_PROPERTIES_SIZE_VALIDATED=NO`; keep +0x5C an alignment candidate only; do not use +0x58 as a UObject allocation boundary.
+
+### CP90 — alternate UEnum split FName/value storage reconnaissance (prepared next; not run)
+
+CP88 tested only a single `TArray<TPair<FName,int64>>` candidate at +0x30 and NUL-terminated string buffers at +0x40. It verified all 3,243 UEnum headers/items, but found zero fully valid pair arrays; 186 string decodes were not equal to the owning enum object names and contained nonsensical samples. This rejects those two tested interpretations, not every possible UEnum storage model.
+
+A separate Epic reference model describes `UEnum::FNameData` with two tagged pointers, `TaggedNames` and `TaggedValues`, and a shared `NumValues`; the public API exposes separate `GetNames()` and `GetValues()` views. Another public UE 5.3 API signature accepts `TArray<TPair<FName,int64>>` for `SetEnums`. These references show that both paired and split-array forms exist across UE versions; they do not establish which form or offset Silver Palace uses:
+- UE 5.8 FNameData reference: https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UEnum/FNameData?application_version=5.8
+- UE 5.8 Initialize overloads: https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UEnum/FNameData/Initialize?application_version=5.8
+- UE 5.3 SetEnums pair-array signature: https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UObject/UEnum/SetEnums?application_version=5.3
+
+CP90's bounded test should scan only a small, explicit early UEnum tail window for candidate records containing two tagged data pointers plus a shared count (including alternative field orderings), test the raw pointer and low-bit-cleared interpretation without discarding the tag bit, and separately read an array of 8-byte FName values plus an array of int64 values. Every candidate must pass pointer mapping, bounds, equal count, complete CP6 FName decoding, and per-class accounting. All tested object-relative offsets remain candidates; no UE offset from public docs is copied into the game model. Preserve no-hit results and counterexamples. Use the existing CP1/CP3/CP6 producers and same core/registry fingerprints, O_RDONLY + ACCESS_READ only.
