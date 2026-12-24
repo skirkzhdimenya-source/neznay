@@ -1,0 +1,121 @@
+SILVER PALACE UENUM CP92 EXPORT AUDIT — CP93
+============================================
+INPUT_PATH=/Users/denisrazuvaev/neznay/archive/data/SilverPalace_UEnum_TArray_FName_Int64_CP92_20261224_095534_38797.jsonl_1a3c79bbfc2738107dc1f4f7ff04489e3b83509c.gz
+INPUT_BYTES=454544
+INPUT_SHA256=5c0251d4f821cd9772cdabd6e35e4feedbd8096a2def2c3e4734b4fe1fd1fd04
+JSONL_ROWS=3243
+UENUM_CLASS_COUNTS={'Enum': 3232, 'UserDefinedEnum': 11}
+CPP_FORM_COUNTS={'EnumClass': 2658, 'Regular': 327, 'Namespaced': 258}
+CPP_TYPE_STATUS_COUNTS={'DECODED_UTF16': 3231, 'NULL_DATA_POINTER': 12}
+CPP_TYPE_EXACT_OBJECT_NAME_MATCHES=2983/3231
+CPP_FORM_AND_CPP_TYPE_SHAPE_MATCHES=3231/3231
+PAIR_ARRAY_STATUS_COUNTS={'ALL_PAIR_NAMES_VALID': 3241, 'EMPTY_ARRAY': 2}
+PAIR_ENTRIES_VALIDATED=20434
+TARRAY_NUM_COUNTS={4: 915, 3: 733, 5: 512, 6: 330, 7: 195, 8: 117, 9: 78, 10: 47, 11: 43, 2: 36, 12: 29, 13: 27, 14: 22, 18: 19, 15: 18, 16: 15, 17: 12, 23: 7, 21: 6, 20: 6, 26: 6, 22: 5, 19: 5, 29: 5}
+TARRAY_MAX_COUNTS={21: 829, 20: 670, 22: 449, 24: 290, 25: 157, 27: 92, 4: 88, 28: 69, 5: 64, 3: 63, 29: 45, 6: 41, 7: 40, 18: 40, 31: 34, 33: 26, 8: 26, 32: 25, 35: 19, 36: 13, 40: 12, 39: 12, 38: 11, 9: 10}
+FNAME_NUMBER_RAW_COUNTS={0: 20264, 1: 11, 2: 27, 3: 14, 4: 8, 5: 11, 256: 1, 9: 10, 17: 6, 33: 3, 65: 6, 129: 5, 6: 8, 7: 7, 8: 7, 257: 5, 513: 5, 1025: 4, 2049: 3, 21: 1, 31: 1, 61: 2, 16: 2, 18: 1, 11: 5, 12: 1, 13: 1, 14: 1, 15: 1, 4097: 2, 10: 7, 73: 1, 81: 1, 97: 2}
+FNAME_NUMBER_NONZERO_ENTRIES=170
+ENUM_FLAGS_CANDIDATE_RAW_COUNTS={0: 3239, 1: 4}
+DISPLAY_NAME_FN_CANDIDATE_RAW_COUNTS={0: 3243}
+DUPLICATE_ENUM_OBJECT_NAMES=0
+ROWS_ALL_VALUES_INT32=3237/3241
+ROWS_ALL_VALUES_ABS_LE_1M=3236/3241
+ROWS_WITH_NEGATIVE_VALUES=12
+TOTAL_NEGATIVE_VALUES=12
+ROWS_WITH_VALUES_OUTSIDE_INT32=4
+TOTAL_VALUES_OUTSIDE_INT32=35
+ROWS_WITH_ABS_VALUE_OVER_1M=5
+ROWS_VALUES_SEQUENTIAL_ZERO_BASED=3015/3241
+ROWS_VALUES_ALL_POSITIVE_POWERS_OF_TWO=1/3241
+ROWS_WITH_DUPLICATE_NUMERIC_VALUES=31
+DUPLICATE_NUMERIC_VALUE_OCCURRENCES=51
+DUPLICATE_ENTRY_NAME_OCCURRENCES=116
+BITFLAG_PATTERN_CANDIDATES_NONZERO_POWER_VALUES=['EAutomationEventType', 'ERangeBoundTypes', 'ELocalizedTextSourceCategory', 'ETextGender', 'EDataLayerRuntimeState', 'ETeleportType', 'EMoveComponentAction', 'EPropertyAccessChangeNotifyMode', 'EDataValidationResult', 'EPropertyBagContainerType', 'EConsoleForGamepadLabels', 'EButtonTouchMethod', 'EButtonPressMethod', 'ENavigationGenesis', 'EWidgetPixelSnapping', 'ESlateDebuggingFocusEvent', 'EFontLoadingPolicy', 'ETextShapingMethod', 'EConsumeMouseWheel', 'ECheckBoxState', 'ETextOverflowPolicy', 'ETextTransformPolicy', 'EVirtualKeyboardDismissAction', 'ETableViewMode', 'EScrollWhenFocusChanges', 'ECustomizedToolMenuVisibility', 'EMultipleKeyBindingIndex', 'EStretchDirection', 'EProbeGIQuality', 'EFourPlayerSplitScreenType', 'ChaosDeformableSimSpace', 'ESetMaskConditionType', 'EFieldResolutionType', 'EFieldOutputType', 'EGenerateConvexMethod', 'EProximityContactMethod', 'EPhysicsType', 'ESleepFamily', 'EAngularConstraintMotion', 'EConstraintPlasticityType']
+NUMERIC_SEMANTICS=RAW_INT64_OBSERVATIONS_ONLY
+FNAME_NUMBER_SEMANTICS=RAW_SECOND_FNAME_WORD_ONLY
+ENUM_FLAGS_OFFSET_SEMANTICS=UNCONFIRMED_CANDIDATE
+TARRAY_TPAIR_LAYOUT=CP92_MEMORY_READ_CORROBORATED_NOT_INDEPENDENTLY_REPROBED
+
+OUTLIER_ENUMS_OUTSIDE_INT32
+ESkeletalMeshAsyncProperties: min=-1 max=576460752303423489
+EHardwareDeviceSupportedFeatures: min=0 max=2147483648
+ESPInputStateForPlayControl: min=0 max=4294967296
+EPCGHiGenGrid: min=0 max=2147483649
+
+ENUMS_WITH_ABS_VALUE_OVER_1M
+ESkeletalMeshAsyncProperties: min=-1 max=576460752303423489
+EHardwareDeviceSupportedFeatures: min=0 max=2147483648
+ESPInputStateForPlayControl: min=0 max=4294967296
+EPCGDataType: min=0 max=1073741824
+EPCGHiGenGrid: min=0 max=2147483649
+
+ENUMS_WITH_NEGATIVE_VALUES
+EContentBundleStatus: min=-1 max=4
+ESkeletalMeshAsyncProperties: min=-1 max=576460752303423489
+EWwiseItemType: min=-1 max=24
+EManaSoundTracks: min=-1 max=3
+EUINavigationDirection: min=-1 max=27
+EUINavigationInputKey: min=-1 max=27
+EHoudiniRampInterpolationType: min=-1 max=7
+EHoudiniCurveType: min=-1 max=4
+EHoudiniCurveMethod: min=-1 max=3
+EHoudiniCurveBreakpointParameterization: min=-1 max=3
+EAttribStorageType: min=-1 max=5
+EAttribOwner: min=-1 max=4
+
+ENUMS_WITH_DUPLICATE_NUMERIC_VALUES
+EAxisList: duplicate_occurrences=2 entries=13
+EDKWSIterativeDepth: duplicate_occurrences=1 entries=8
+EMovieSceneSequenceFlags: duplicate_occurrences=1 entries=6
+EAudioMixerChannelType: duplicate_occurrences=1 entries=22
+EBlendableLocation: duplicate_occurrences=3 entries=12
+EBlendMode: duplicate_occurrences=2 entries=11
+ENavigationDataResolution: duplicate_occurrences=1 entries=5
+EPingType: duplicate_occurrences=2 entries=7
+ETextureSourceFormat: duplicate_occurrences=2 entries=15
+EPrimaryAssetCookRule: duplicate_occurrences=2 entries=9
+EStreamingSourcePriority: duplicate_occurrences=1 entries=7
+EIOSVersion: duplicate_occurrences=1 entries=6
+EAkCurveInterpolation: duplicate_occurrences=1 entries=13
+EWwiseItemType: duplicate_occurrences=3 entries=29
+EWaveTableResolution: duplicate_occurrences=1 entries=14
+EAtomSpeaker: duplicate_occurrences=1 entries=20
+ENiagaraGpuComputeTickStage: duplicate_occurrences=2 entries=6
+ENiagaraStatelessFeatureMask: duplicate_occurrences=1 entries=6
+EDragPanelInputMode: duplicate_occurrences=1 entries=7
+ESPMoveActionPriority: duplicate_occurrences=3 entries=14
+ESPLEStreamingSourcePriority: duplicate_occurrences=1 entries=7
+EToolSide: duplicate_occurrences=1 entries=4
+ETextureImportFloatingPointFormat: duplicate_occurrences=1 entries=5
+EHoudiniAttributes: duplicate_occurrences=2 entries=15
+EPCGHiGenGrid: duplicate_occurrences=2 entries=15
+EDeterminismLevel: duplicate_occurrences=2 entries=8
+ERigVMOpCode: duplicate_occurrences=2 entries=107
+ERigElementType: duplicate_occurrences=3 entries=15
+EGameplayEffectVersion: duplicate_occurrences=1 entries=5
+ESmartObjectEntrancePriority: duplicate_occurrences=2 entries=11
+ESmartObjectClaimPriority: duplicate_occurrences=2 entries=8
+
+SELECTED_ENUMS
+EComponentPhysicsStateChange: cpp_form=EnumClass cpp_type='EComponentPhysicsStateChange' entries=3 duplicates=0
+  VALUES=[0, 1, 2]
+  NAMES=['EComponentPhysicsStateChange::Created', 'EComponentPhysicsStateChange::Destroyed', 'EComponentPhysicsStateChange::EComponentPhysicsStateChange_MAX']
+EConstraintType: cpp_form=EnumClass cpp_type='EConstraintType' entries=3 duplicates=0
+  VALUES=[0, 1, 2]
+  NAMES=['EConstraintType::Transform', 'EConstraintType::Aim', 'EConstraintType::MAX']
+EControlRigDrawHierarchyMode: cpp_form=Namespaced cpp_type='EControlRigDrawHierarchyMode::Type' entries=2 duplicates=0
+  VALUES=[0, 1]
+  NAMES=['EControlRigDrawHierarchyMode::Axes', 'EControlRigDrawHierarchyMode::Max']
+EPhysBodyOp: cpp_form=Regular cpp_type='EPhysBodyOp' entries=3 duplicates=0
+  VALUES=[0, 1, 2]
+  NAMES=['PBO_None', 'PBO_Term', 'PBO_MAX']
+EStreamingSourcePriority: cpp_form=EnumClass cpp_type='EStreamingSourcePriority' entries=7 duplicates=1
+  VALUES=[0, 64, 128, 192, 255, 128, 256]
+  NAMES=['EStreamingSourcePriority::Highest', 'EStreamingSourcePriority::High', 'EStreamingSourcePriority::Normal', 'EStreamingSourcePriority::Low', 'EStreamingSourcePriority::Lowest', 'EStreamingSourcePriority::Default', 'EStreamingSourcePriority::EStreamingSourcePriority_MAX']
+
+LIMITS
+This script reads only the committed CP92 JSONL export.
+It does not open the core dump, SQLite databases, IDA or a live process.
+It does not modify the CP92 export or any source database.
+This audit checks export consistency and value patterns; it does not prove SDK member names or enum-value semantics.
+CP93_STATUS=PASS
