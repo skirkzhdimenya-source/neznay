@@ -1,0 +1,33 @@
+SILVER PALACE SDK STAGE 5 — FIRST PREVIEW
+TARGET_BUILD=1.0.0.31
+INPUTS_OPENED_READ_ONLY=YES
+INPUT_SQLITE_WRITES=0
+CP37_TYPES=40639
+CP37_FIELDS=132274
+CP38_NESTED_FIELDS=10784
+CP80_FIELD_LAYOUT_ROWS=143058
+PREVIEW_CLASS_ROOTS=5
+PREVIEW_CLASS_NAMES=['SPLockpickingActor', 'SPBattleFieldSystem', 'SPBattleMonsterSystem', 'SPAttackSystem', 'SPPawnAvatarComponent']
+PREVIEW_STRUCT_ROOTS=5
+PREVIEW_STRUCT_NAMES=['SPSpecialMoveConfig', 'SPDamageEvent', 'SPBattleEvent_AttributeMutation', 'SPBattleMonsterRow', 'SPBattleMonsterInstanceData']
+TYPES_INCLUDING_PARENT_DEPENDENCIES=18
+FUNCTIONS_FOR_INCLUDED_TYPES=389
+ENUMS_PREVIEWED=8
+ENUM_ENTRIES_PREVIEWED=59
+KNOWN_SYNTHETIC_EXCEPTIONS_EXCLUDED_FROM_MEMBER_RENDERING=[{'address': '0x79136B9D0', 'name': 'PropertyCollector', 'category': 'USCRIPTSTRUCT', 'properties_size_candidate': 1, 'field_count': 30, 'status': 'CP101_KNOWN_EXCEPTION', 'reason': '30 synthetic unnamed linked FFields; not ordinary storage members.'}]
+IMAGE_PREFERRED_BASE=0x100000000
+RUNTIME_SLIDE=0x4D0000
+UOBJECT_ARRAY_PREFERRED_VA=0x10D535EB8
+UOBJECT_ARRAY_RUNTIME_VA=0x10DA05EB8
+FNAME_NAME_REGISTRY_RUNTIME_VA=0x10D6BDE00
+CP80_FPROPERTY_LAYOUT_VALIDATED=1
+HEADER_OUTPUT=/Users/denisrazuvaev/neznay/archive/reports/SilverPalace_SDK_Preview_1.0.0.31_20261224_131948.hpp
+JSON_OUTPUT=/Users/denisrazuvaev/neznay/archive/reports/SilverPalace_SDK_Preview_1.0.0.31_20261224_131948.json
+
+LIMITATIONS
+PropertiesSize +0x58: candidate only.
+Offset_Internal +0x44: supported candidate, not promoted.
+ArrayDim +0x2C: supported candidate, not promoted.
+Enum underlying type: UNKNOWN; values retained as signed int64.
+Function implementation addresses are emitted only when CP39 +0xD8 sidecar agrees and classifies as MAIN_IMAGE_EXEC:__TEXT.
+This run is intentionally limited to a small review sample; it is not the full SDK export.
