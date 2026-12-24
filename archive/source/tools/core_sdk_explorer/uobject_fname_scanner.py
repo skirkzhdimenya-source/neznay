@@ -987,6 +987,18 @@ def self_test() -> None:
         fname_hint = profile["scanner_hints"].get("fname_pool", {})
         if not array_hint.get("runtime_va") or not fname_hint.get("registry_runtime_va"):
             fail(f"SELF_TEST_PROFILE_HINT_VALUES_FAILED_{version}")
+        if (
+            parse_integer(array_hint.get("chunk_size"), "chunk_size") != 65536
+            or parse_integer(array_hint.get("item_stride"), "item_stride") != 24
+            or parse_integer(array_hint.get("pointer_offset"), "pointer_offset") != 0
+            or parse_integer(fname_hint.get("allocator_offset"), "allocator_offset") != 0xC0
+            or parse_integer(fname_hint.get("blocks_offset"), "blocks_offset") != 0xD0
+            or parse_integer(fname_hint.get("block_size"), "block_size") != 0x20000
+        ):
+            fail(f"SELF_TEST_PROFILE_LAYOUT_HINTS_FAILED_{version}")
+    empty_array, empty_fname, empty_controls = load_scanner_hints({"profile_id": "no-hints"})
+    if empty_array or empty_fname or empty_controls:
+        fail("SELF_TEST_OPTIONAL_HINTS_FAILED")
     print("U3_SELF_TEST_FNAME_NARROW_DECODE=PASS")
     print("U3_SELF_TEST_FNAME_WIDE_DECODE=PASS")
     print("U3_SELF_TEST_FNAME_ZERO_LENGTH_REJECTION=PASS")
@@ -995,6 +1007,8 @@ def self_test() -> None:
     print("U3_SELF_TEST_UNIQUE_LAYOUT_SELECTION=PASS")
     print("U3_SELF_TEST_AMBIGUOUS_LAYOUT_REJECTION=PASS")
     print("U3_SELF_TEST_BOTH_PROFILE_HINTS=PASS")
+    print("U3_SELF_TEST_PROFILE_LAYOUT_HINTS=PASS")
+    print("U3_SELF_TEST_OPTIONAL_HINTS=PASS")
 
 
 def main() -> None:
