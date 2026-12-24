@@ -12,6 +12,16 @@
     "preferred_text_base": 4294967296,
     "path_suffix": "/com.elementagames.silverpalace.apple.app/SilverPalaceClient"
   },
+  "registry_dataset": {
+    "content_build_version": "1.0.0.41",
+    "schema": "uobject_registry_entry/v1",
+    "path": "archive/data/SilverPalace_UObject_Registry_1.0.0.41_20261224_164430.jsonl.gz",
+    "bytes": 59368776,
+    "sha256": "95418040d2582bf6aeed4e301f30648a2c7741d8e1e27c4de71168ebf4ad8872",
+    "records": 385051,
+    "objects": 372254,
+    "null_items": 12797
+  },
   "evidence": [
     {
       "kind": "archived_build_identity_probe",
