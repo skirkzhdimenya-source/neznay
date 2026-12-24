@@ -1,0 +1,21 @@
+SILVER PALACE BUILD IDENTITY
+EXPECTED_BUILD=1.0.0.41
+VERSION_DIR=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001
+
+VERSION_CONTAINER_FILES
+/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_28_p.ucas
+/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_28_p.utoc
+/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk19d-artrescharresboss-iosclient_28_p.utoc
+/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk21-artreseffectres-iosclient_28_p.ucas
+/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_28_p.ucas
+/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk39-artressplit01-iosclient_28_p.ucas
+/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk39-artressplit01-iosclient_28_p.utoc
+/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk19d-artrescharresboss-iosclient_28_p.ucas
+/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk21-artreseffectres-iosclient_28_p.utoc
+/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_28_p.utoc
+/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk31-artresenvres-iosclient_28_p.utoc
+/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk41-audio-iosclient_28_p.utoc
+
+RUNNING_PROCESSES
+ 8633 /Users/denisrazu /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+OPEN_VERSION_FILES
