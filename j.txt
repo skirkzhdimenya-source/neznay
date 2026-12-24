@@ -1,4 +1,4 @@
-Last login: Thu Dec 24 12:07:21 on ttys000
+Last login: Thu Dec 24 12:07:57 on ttys000
 denisrazuvaev@MacBook-Pro ~ % cd ~/neznay
 git pull
 
@@ -7,18 +7,18 @@ python3 -m py_compile archive/source/tools/core_sdk_explorer/stage4_arraydim_bou
 python3 archive/source/tools/core_sdk_explorer/stage4_arraydim_bounds_audit_cp101.py --self-test
 
 python3 archive/source/tools/core_sdk_explorer/stage4_arraydim_bounds_audit_cp101.py
-remote: Enumerating objects: 19, done.
-remote: Counting objects: 100% (19/19), done.
-remote: Compressing objects: 100% (14/14), done.
-remote: Total 14 (delta 9), reused 0 (delta 0), pack-reused 0 (from 0)
-Unpacking objects: 100% (14/14), 9.73 KiB | 906.00 KiB/s, done.
+remote: Enumerating objects: 24, done.
+remote: Counting objects: 100% (24/24), done.
+remote: Compressing objects: 100% (17/17), done.
+remote: Total 17 (delta 11), reused 0 (delta 0), pack-reused 0 (from 0)
+Unpacking objects: 100% (17/17), 260.47 KiB | 2.77 MiB/s, done.
 From https://github.com/skirkzhdimenya-source/neznay
-   c5e6746..f55c352  main       -> origin/main
-Updating c5e6746..f55c352
+   f55c352..b159525  main       -> origin/main
+Updating f55c352..b159525
 Fast-forward
- .../stage4_arraydim_bounds_audit_cp101.py          | 655 +++++++++++++++++++++
- 1 file changed, 655 insertions(+)
- create mode 100644 archive/source/tools/core_sdk_explorer/stage4_arraydim_bounds_audit_cp101.py
+ .../stage4_arraydim_bounds_audit_cp101.py          |   111 +-
+ j.txt                                              | 14915 ++++++++++++++++---
+ 2 files changed, 13121 insertions(+), 1905 deletions(-)
 CP101_SELF_TEST=PASS
 SILVER PALACE FPROPERTY ARRAYDIM AND STRICT OWNER-BOUNDS AUDIT — CP101
 ======================================================================
@@ -63,21 +63,22 @@ CP80_POPULATIONS={'CANONICAL': 132274, 'NESTED': 10784}
 RAW_HEADER_RECONCILIATION_STATUS=PASS
 
 STRICT_OWNER_BOUNDS
-STRICT_FORMULA_FIELD_PROFILE={'PASS': 79190, 'FAIL': 27}
-STRICT_FORMULA_EVALUATED_FIELDS=79217
-STRICT_FORMULA_PASS_FIELDS=79190
-STRICT_FORMULA_FAIL_FIELDS=27
+STRICT_FORMULA_FIELD_PROFILE={'PASS': 79187, 'KNOWN_EXCEPTION': 30}
+STRICT_FORMULA_EVALUATED_FIELDS=79187
+STRICT_FORMULA_PASS_FIELDS=79187
+STRICT_FORMULA_FAIL_FIELDS=0
 STRICT_FORMULA_INSUFFICIENT_FIELDS=0
-STRICT_OWNER_PROFILE={'PASS': 12845, 'FAIL': 1}
+STRICT_OWNER_PROFILE={'PASS': 12845, 'KNOWN_EXCEPTION': 1}
 UFUNCTION_OWNER_GROUPS_NO_PROPERTIES_SIZE=19880
 CP64_LEGACY_OWNER_PROFILE_RECOMPUTED={'PASS': 12845, 'FAIL': 1, 'NO_SIZE': 19880}
 CP64_LEGACY_OWNER_PROFILE_EXPECTED={'PASS': 12845, 'FAIL': 1, 'NO_SIZE': 19880}
 CP64_LEGACY_OWNER_PROFILE_RECONCILIATION=PASS
-PROPERTYCOLLECTOR_FINGERPRINT=NOT_MATCHED
+PROPERTYCOLLECTOR_FINGERPRINT=PASS
+PROPERTYCOLLECTOR_CHECKS={'identity': True, 'properties_size_one': True, 'field_count_30': True, 'class_histogram': True, 'all_names_none': True, 'all_offset_zero': True, 'all_element_sizes_positive': True, 'max_end_96': True, 'next_chain': True, 'typed_reference_counts': True}
 PROPERTYCOLLECTOR_OWNER_REF=0x79136B9D0
 
 OWNER_RESULTS
-OWNER {"field_count":30,"legacy_max":96,"name":"PropertyCollector","object_class":"ScriptStruct","owner_ref":"0x79136B9D0","properties_size":1,"source_category":"USCRIPTSTRUCT","status":"FAIL","strict_max":96}
+OWNER {"field_count":30,"legacy_max":96,"name":"PropertyCollector","object_class":"ScriptStruct","owner_ref":"0x79136B9D0","properties_size":1,"source_category":"USCRIPTSTRUCT","status":"KNOWN_EXCEPTION","strict_max":96}
 OWNER {"field_count":1,"legacy_max":68,"name":"AASVB_CharacterStateBlend","object_class":"Class","owner_ref":"0x78BBEC810","properties_size":72,"source_category":"UCLASS","status":"PASS","strict_max":68}
 OWNER {"field_count":1,"legacy_max":68,"name":"AASVB_SetEmotionPose","object_class":"Class","owner_ref":"0x78B5BE010","properties_size":72,"source_category":"UCLASS","status":"PASS","strict_max":68}
 OWNER {"field_count":2,"legacy_max":72,"name":"AASVB_SetLocomotionState","object_class":"Class","owner_ref":"0x78BBEFC10","properties_size":72,"source_category":"UCLASS","status":"PASS","strict_max":72}
@@ -13006,7 +13007,6 @@ STATIC_ARRAY {"array_dim":32,"element_size":16,"field":"Tags","field_class":"Str
 STATIC_ARRAY {"array_dim":61,"element_size":16,"field":"StyleColors","field_class":"StructProperty","offset":0,"owner":"StyleColorList","owner_ref":"0x7911638F0","properties_size_candidate":1952,"status":"PASS","strict_end":976}
 
 UNEXPECTED_STRICT_BOUND_FAILURES
-STRICT_FAIL_OWNER {"field_count":30,"legacy_max":96,"name":"PropertyCollector","object_class":"ScriptStruct","owner_ref":"0x79136B9D0","properties_size":1,"source_category":"USCRIPTSTRUCT","status":"FAIL","strict_max":96}
 
 KNOWN_EXCEPTION_PRESERVATION
 PROPERTYCOLLECTOR=30 synthetic unnamed fields; PropertiesSize candidate=1; all offsets=0; legacy max end=96; excluded from ordinary storage-member verdict only when the exact fingerprint matches.
@@ -13023,8 +13023,8 @@ USCRIPTSTRUCT_TARGETS_USE_THEIR_OWN_CP37_CANONICAL_OWNER_GROUPS=YES
 FINAL_DECISION
 NONPOSITIVE_CANONICAL_ARRAYDIM_ROWS=0
 NONPOSITIVE_NESTED_ARRAYDIM_ROWS=0
-STRICT_OWNER_BOUNDS_STATUS=FAIL
-ARRAYDIM_PLUS_0x2C_STATUS=NOT_ESTABLISHED
+STRICT_OWNER_BOUNDS_STATUS=PASS_WITH_KNOWN_EXCEPTION
+ARRAYDIM_PLUS_0x2C_STATUS=SUPPORTED_NOT_PROMOTED
 PROPERTIES_SIZE_SEMANTIC_STATUS=+0x58 remains the captured PropertiesSize candidate; CP87/CP64 do not claim independent target-build member-name proof.
 ARRAYDIM_PROMOTION_LIMIT=ABI tail-padding model, default-one distribution, non-default dimensions, raw-header reconciliation and strict bounds support +0x2C; this audit alone does not claim a target-build disassembly/member-name proof.
 CORE_READ=NO
@@ -13034,7 +13034,7 @@ SQLITE_WRITES=0
 INPUTS_MODIFIED=NO
 
 CP101_STATUS=PASS_DIAGNOSTIC_COMPLETE
-REPORT_PATH=archive/reports/SilverPalace_FProperty_ArrayDim_Strict_Bounds_CP101_20261224_120804.txt
-REPORT_BYTES=2785758
-REPORT_SHA256=4a8609d798921d3a2713e61213e9fc408fd20e75122dcffd53203a7fc3f4a172
+REPORT_PATH=archive/reports/SilverPalace_FProperty_ArrayDim_Strict_Bounds_CP101_20261224_121531.txt
+REPORT_BYTES=2785868
+REPORT_SHA256=5e7f58df6eefaf1e8accd18c57e4493c3778fe715714defba44d4921aaf24e0c
 denisrazuvaev@MacBook-Pro neznay % 
