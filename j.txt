@@ -2987,3 +2987,32 @@ EXAMPLE_18=0x10218C95C sub_10218C95C -> MeshDescriptionBase::execCreateTriangleW
 EXAMPLE_19=0x10218CC50 sub_10218CC50 -> MeshDescriptionBase::execCreateVertex
 EXAMPLE_20=0x10218CCD8 sub_10218CCD8 -> MeshDescriptionBase::execCreateVertexInstance
 IDB_CHANGED=NO
+SILVER PALACE STAGE 5 IDA FUNCTION RENAME
+MODE=APPLY
+JSON=SilverPalace_SDK_Full_1.0.0.31_20261224_144353.json.gz
+IMAGEBASE=0x100000000 RUNTIME_SLIDE=0x4D0000
+CANONICAL_FUNCTIONS=23083 UNIQUE_NATIVE_TARGETS=19249 SHARED_TARGET_FUNCTIONS=3834
+WOULD_RENAME=19222 ALREADY_NAMED=27 NO_EXACT_FUNCTION=0
+OTHER_SKIPS=0
+EXAMPLE_01=0x10161AF64 sub_10161AF64 -> SharedImageConstRefBlueprintFns::execGetHeight
+EXAMPLE_02=0x10161B0D0 sub_10161B0D0 -> SharedImageConstRefBlueprintFns::execGetPixelLinearColor
+EXAMPLE_03=0x10161B3B8 sub_10161B3B8 -> SharedImageConstRefBlueprintFns::execGetPixelValue
+EXAMPLE_04=0x10161BAD4 sub_10161BAD4 -> SharedImageConstRefBlueprintFns::execGetSize
+EXAMPLE_05=0x10161BC28 sub_10161BC28 -> SharedImageConstRefBlueprintFns::execGetWidth
+EXAMPLE_06=0x10161BD94 sub_10161BD94 -> SharedImageConstRefBlueprintFns::execIsValid
+EXAMPLE_07=0x101AACB14 sub_101AACB14 -> GameMapsSettings::execGetGameMapsSettings
+EXAMPLE_08=0x101AACC54 sub_101AACC54 -> GameMapsSettings::execGetSkipAssigningGamepadToPlayer1
+EXAMPLE_09=0x101AACCC0 sub_101AACCC0 -> GameMapsSettings::execSetSkipAssigningGamepadToPlayer1
+EXAMPLE_10=0x10218B780 sub_10218B780 -> MeshDescriptionBase::execComputePolygonTriangulation
+EXAMPLE_11=0x10218B944 sub_10218B944 -> MeshDescriptionBase::execCreateEdge
+EXAMPLE_12=0x10218BC3C sub_10218BC3C -> MeshDescriptionBase::execCreateEdgeWithID
+EXAMPLE_13=0x10218BF70 sub_10218BF70 -> MeshDescriptionBase::execCreatePolygon
+EXAMPLE_14=0x10218C1E8 sub_10218C1E8 -> MeshDescriptionBase::execCreatePolygonGroup
+EXAMPLE_15=0x10218C270 sub_10218C270 -> MeshDescriptionBase::execCreatePolygonGroupWithID
+EXAMPLE_16=0x10218C3AC sub_10218C3AC -> MeshDescriptionBase::execCreatePolygonWithID
+EXAMPLE_17=0x10218C6E4 sub_10218C6E4 -> MeshDescriptionBase::execCreateTriangle
+EXAMPLE_18=0x10218C95C sub_10218C95C -> MeshDescriptionBase::execCreateTriangleWithID
+EXAMPLE_19=0x10218CC50 sub_10218CC50 -> MeshDescriptionBase::execCreateVertex
+EXAMPLE_20=0x10218CCD8 sub_10218CCD8 -> MeshDescriptionBase::execCreateVertexInstance
+RENAMED=19222 RENAME_FAILED=0
+IDB_CHANGED=YES
