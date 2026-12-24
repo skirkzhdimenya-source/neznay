@@ -346,6 +346,11 @@ def main() -> None:
             f"(data=0x{data:X}, num={num}, max={maximum})"
         )
 
+    prefix_by_form_summary = {
+        f"{form}|{kind}": count
+        for (form, kind), count in sorted(prefix_by_form.items())
+    }
+
     REPORT_DIR.mkdir(parents=True, exist_ok=True)
     tag = datetime.now().astimezone().strftime("%Y%m%d_%H%M%S")
     report_path = REPORT_DIR / f"SilverPalace_UEnum_Export_Readiness_CP99_{tag}.txt"
@@ -382,7 +387,7 @@ def main() -> None:
         "",
         "MEMBER_NAME_PREFIX_AUDIT",
         f"PREFIX_CLASS_COUNTS={dict(sorted(prefix_counts.items()))}",
-        f"PREFIX_BY_CPP_FORM={dict(sorted(((f'{form}|{kind}', count) for (form, kind), count in prefix_by_form.items()))}",
+        f"PREFIX_BY_CPP_FORM={prefix_by_form_summary}",
         "The exact EnumName:: prefix is measured, not required for every member.",
         "Unqualified names and common sentinels such as None are retained, not treated as corruption.",
         "PREFIX_NONMATCH_EXAMPLES",
