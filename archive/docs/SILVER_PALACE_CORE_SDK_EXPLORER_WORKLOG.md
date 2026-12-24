@@ -10638,3 +10638,62 @@ No CP89 report was written because the exception occurs before the report file i
 - Corrective orchestration requirement: Git blob SHA-1 must be computed with the native shell stream `{ printf 'blob %s\\0' "$bytes"; cat "$file"; } | shasum -a 1`, without Python or the Git CLI. Python discovery must be separate and explicit, and no analyzer invocation may begin until the interpreter has been resolved.
 - CP89R1 source remains published at blob `7cf3bd959b5d3d9055700b3858c16dfe8feebb74`. Static review confirms `analyze_hierarchy()` returns `missing_parent` and `run()` unpacks it. One output-only typo remains in the added self-test label (`CP89R1R1_SELF_TEST`); the tested behavior checks the returned cross-category mismatch and is unaffected.
 - No CP89R1 syntax, self-test, integration, or production status is claimed. No +0x58 semantic conclusion is accepted.
+
+
+## CP89R1 — actual CP37 UClass/UStruct +0x58 size-semantics reconnaissance PASS (2026-12-24)
+
+**Status: read-only reconnaissance PASS; `+0x58` remains a candidate and is NOT promoted to `PropertiesSize`.**
+
+### Immutable source and validation
+
+- Corrected source: `archive/source/tools/core_sdk_explorer/class_struct_size_semantics_recon_cp89r1.py`.
+- Source blob: `7cf3bd959b5d3d9055700b3858c16dfe8feebb74`; publication commit `da060fe3025437d0b7864106f5ec2428257682ab`.
+- The original CP89 failed because `missing_parent` was local to `analyze_hierarchy()` but was not returned/unpacked. That exact failure was preserved in the 739-byte user log and archived. Failure log Git blob `b1563ff066d527f3720cef2caca6fc9c0d0d7058`; SHA-256 `58bb69bcea096ea5fe545c7ca4fd2900981409f26cd32f1d171720d340bc3c33`. A separate failure receipt was also uploaded and byte-readback verified.
+- CP89R1 fix: return `missing_parent` from `analyze_hierarchy()` and unpack it in `run()`; the added cross-category mismatch self-test exercises this return contract.
+- User-side Python 3.15.2: `py_compile=PASS`; six self-test cases PASS. Console label has a cosmetic duplicated suffix (`CP89R1R1_SELF_TEST`); the tests themselves passed and the report/analysis completed.
+- The actual CP37 database was read-only, `quick_check=ok`, `PRAGMA query_only=1`; exact input bytes/SHA remained unchanged after the scan.
+
+### Pinned input identity and populations
+
+- CP37 SQLite: 998,715,392 bytes; SHA-256 `20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0`.
+- CP37 manifest identifies CP32 SHA-256 `a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478`, 15,191,073 bytes, 234,149 property references.
+- Tables: 40,639 sdk_type; 132,274 sdk_field; 234,149 sdk_property_ref. Required indexes and schema matched.
+- Types: UCLASS 8,542; USCRIPTSTRUCT 8,956; UFUNCTION 23,141. The UCLASS/USCRIPTSTRUCT subset is 17,498 rows.
+
+### Actual structural and scalar results
+
+- All 17,498 type records preserved the same producer note: the captured raw type-header window is 0x60 bytes and is NOT a claimed full UObject allocation extent.
+- Raw +0x58 candidate: UCLASS 8,542 rows, 477 unique values, min 0, max 448,384, zero 7; USCRIPTSTRUCT 8,956 rows, 308 unique values, min 0, max 14,960, zero 4.
+- Raw +0x5C values are a separate unpromoted DWORD; top distributions include 8: 13,690; 16: 2,003; 4: 1,430; 1: 326; 2: 38; 0: 11.
+- SuperStruct parent categories: UCLASS roots 8 and UCLASS→UCLASS edges 8,534; USCRIPTSTRUCT roots 5,457 and USCRIPTSTRUCT→USCRIPTSTRUCT edges 3,499. Total same-category edges 12,033; cycles 0; category mismatches 0.
+- Direct FField rows: UCLASS 39,102; USCRIPTSTRUCT 40,115; UFUNCTION 53,057. All 79,217 UCLASS/USCRIPTSTRUCT fields had positive ElementSize candidate and nonnegative Offset_Internal candidate under the current raw scalar checks; no invalid scalar rows were reported.
+- Direct-owner single-element bound outcomes over 17,498 types: 12,845 candidates cover the maximum direct single-element field end; 4,652 have no direct fields; 1 fails the bound.
+- The sole failure is `PropertyCollector`, address `0x79136B9D0`, category USCRIPTSTRUCT: +0x58 candidate 1, maximum computed direct field end 96, direct field count 30. This exception is retained, not suppressed.
+- The current report's representative PropertyCollector row is `None / StructProperty / Offset 0 / ElementSize 40 / end 40`; it is not the maximum field end. The complete 30-row owner list was not emitted by CP89R1 and requires a bounded follow-up.
+
+### Inheritance and lower-bound results
+
+- Immediate parent candidate monotonicity on 12,033 edges: child > parent 8,844; child = parent 3,189; child < parent 0.
+- Inherited maximum candidate coverage: all 12,033 edges/child rows cover their maximum ancestor candidate; 5,465 roots have no ancestor candidate.
+- Inherited single-element direct-field bound: 7,334 children cover maximum ancestor single-element field end; 10,164 rows have no ancestor field end; zero below-bound failures.
+- These are consistency/lower-bound relationships, not proof of member names or complete allocation extent.
+
+### Semantic decision
+
+- `+0x58` is strongly consistent with a size-like field across the observed population: no child candidate is smaller than its same-category parent, and every type with direct fields except PropertyCollector covers the computed single-element field end.
+- This remains correlation evidence only. CP37's `properties_size_candidate` is a direct copy of the CP32 raw +0x58 DWORD, not an independently measured semantic field. The producer's raw read window is not a full allocation bound. CP37 does not expose a typed ArrayDim field; CP87 found no ArrayDim-like source metadata keys. +0x44 is still only an Offset_Internal candidate despite the useful ElementSize evidence.
+- Therefore `PLUS_0X58_PROPERTIES_SIZE_VALIDATED=NO` remains authoritative. Do not use +0x58 for object-allocation boundaries or SDK semantic naming yet.
+
+### Archived artifacts and repository invariants
+
+- Report: `archive/reports/probes/SilverPalace_Class_Struct_Size_Semantics_Recon_CP89R1_20261224_083139_8378_30610d1c0d86a60f8075b773f50746e1f980cdce.txt`; 8,510 bytes; SHA-256 `915c39f2b928462e60c28657f8e40091674a16303b15e1bb5da19a38d45cd843`; Git blob `30610d1c0d86a60f8075b773f50746e1f980cdce`; GitHub byte readback verified.
+- Full terminal log: `archive/reports/probes/SilverPalace_Class_Struct_Size_Semantics_Recon_CP89R1_20261224_083139_8378_terminal_91e8381b22edfd0d60bff56213735f859234e42c.txt`; 9,180 bytes; SHA-256 `9206f57440ea4e6ba456a1d61d2edcab9f75c9c84842ce0394bdee289e19c522`; Git blob `91e8381b22edfd0d60bff56213735f859234e42c`; GitHub byte readback verified.
+- Finalization receipt: `archive/reports/probes/SilverPalace_Class_Struct_Size_Semantics_Recon_CP89R1_20261224_083139_8378_finalization_875b06119c053971c2fa3f67af725198c37d7996.txt`; 2,804 bytes; SHA-256 `c770b020189438551cd0025f4a11641bf5c2992665b11f8414db06c91bce72cc`; Git blob `875b06119c053971c2fa3f67af725198c37d7996`; GitHub byte readback verified.
+- Earlier CP89 failed log and failure receipt were also archived, without overwriting prior objects. The source and execution/archive runner were preserved.
+- CP88 report, terminal log, and receipt were reverified by byte-identical readback at the start of this run.
+- User's runner final output: repository root entries unchanged; `j.txt` blob unchanged at `2ede57ccf837a6f5d1c573ad6671acf51645057a`; recursive tree count 778; `truncated=false`.
+- No core, new capture, live process, IDA, or game memory was accessed. CP37 input remained unchanged.
+
+### Next bounded step
+
+- CP90: read-only, PropertyCollector-only audit against the exact CP37 SQLite file. Emit all 30 sdk_field rows, complete parsed source_metadata keys, raw 0x60-byte field extension bytes, per-field ElementSize/Offset candidates, and any sdk_property_ref relationships for that owner. Reconcile max field end 96 and +0x58 candidate 1 without assuming ArrayDim or promoting +0x44. Inspect the exact producer/model contracts before adding any CP90 decoder. Keep +0x58 unvalidated until this exception and the member-offset/array-dimension contract are explained.
