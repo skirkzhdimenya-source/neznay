@@ -10720,3 +10720,17 @@ A separate Epic reference model describes `UEnum::FNameData` with two tagged poi
 - UE 5.3 SetEnums pair-array signature: https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UObject/UEnum/SetEnums?application_version=5.3
 
 CP90's bounded test should scan only a small, explicit early UEnum tail window for candidate records containing two tagged data pointers plus a shared count (including alternative field orderings), test the raw pointer and low-bit-cleared interpretation without discarding the tag bit, and separately read an array of 8-byte FName values plus an array of int64 values. Every candidate must pass pointer mapping, bounds, equal count, complete CP6 FName decoding, and per-class accounting. All tested object-relative offsets remain candidates; no UE offset from public docs is copied into the game model. Preserve no-hit results and counterexamples. Use the existing CP1/CP3/CP6 producers and same core/registry fingerprints, O_RDONLY + ACCESS_READ only.
+
+
+## CP90R1 — corrected split UEnum FName/value source prepared (2026-12-24)
+
+The original CP90 source remains immutable and is retained for comparison. CP90R1 is the corrected successor and is prepared but has **not yet been run against the local core**.
+
+- Source: `archive/source/tools/core_sdk_explorer/uenum_split_fname_value_storage_recon_cp90r1.py`; immutable commit `059e3af01d9da8f0b901d9ff449b4d95a2d80e95`; Git blob `1688ab9f6d04f645714f4ca8334c3d33f5023b90`.
+- Candidate record shapes: two packed 20-byte field footprints (`ptr,ptr,count`; `ptr,count,ptr`) plus two 24-byte layouts with an additional raw DWORD. The two orientations of names/value pointers are tested.
+- Candidate-specific denominators are based on the rows actually evaluated. Low-bit-cleared attempts are counted as evaluations, not mislabeled as registry rows.
+- A split-array candidate is rejected as `SHARED_ARRAY_POINTER` when its two decoded pointers are identical.
+- The probe preserves the raw pointer values, tests the raw interpretation and the low-bit-0-cleared candidate, requires file-backed pointers, a bounded shared count, distinct arrays and complete CP6 FName decoding. FName elements and int64 values are read with 8-byte strides.
+- All object-relative offsets and tag-bit interpretations remain unpromoted candidates. The bounded read window is not a UObject allocation extent.
+- Runner: `archive/source/tools/core_sdk_explorer/cp90r1_execute_archive.sh`; execution will open only the existing core with `O_RDONLY` and `ACCESS_READ`, verify the existing registry input, and archive source, dependencies, report, terminal log and receipt locally and in GitHub. It also refreshes the local CP artifact `MANIFEST.json`.
+- `CP90R1_EXECUTION_STATUS=NOT_RUN`; actual core results must come from the user's Mac.
