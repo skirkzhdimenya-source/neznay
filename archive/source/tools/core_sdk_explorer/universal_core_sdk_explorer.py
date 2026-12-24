@@ -35,6 +35,7 @@ RUN_ID_PATTERN = re.compile(r"^[A-Za-z0-9._-]{1,80}$")
 STAGE_CHOICES = ("U1", "U2", "U3", "U4", "U5", "U6_ENUM", "U6_SDK")
 SOURCE_DEPENDENCIES = (
     "universal_core_sdk_explorer.py",
+    "README.md",
     "core_reader.py",
     "build_detector.py",
     "uobject_fname_scanner.py",
