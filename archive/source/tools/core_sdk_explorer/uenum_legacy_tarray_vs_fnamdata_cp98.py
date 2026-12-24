@@ -186,7 +186,7 @@ def main() -> None:
         old_cp91_num_values = cp91.get("fname_data", {}).get("num_values")
         require(old_cp91_num_values == cpp_form_raw,
                 f"{name}_CP91_NUMVALUES_NOT_CPPFORM")
-        require(old_cp91.get("fname_data", {}).get("tagged_values_raw") == f"0x{(maximum << 32) | num:X}",
+        require(cp91.get("fname_data", {}).get("tagged_values_raw") == f"0x{(maximum << 32) | num:X}",
                 f"{name}_CP91_TAGGEDVALUES_NOT_NUMMAX")
 
         opaque_tail_counts[f"0x{opaque_plus60:X}"] += 1
