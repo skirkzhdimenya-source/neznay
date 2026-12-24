@@ -10746,3 +10746,32 @@ The original CP90 source remains immutable and is retained for comparison. CP90R
 - Terminal log: `archive/reports/probes/SilverPalace_UEnum_Split_FName_Value_Recon_CP90R1_20261224_091942_24788_terminal_02b40231b77bd10da509b98aaab7908eb83b2ea6.txt`; bytes `275041`; SHA-256 `19f5e190c44cc39d83e1aeeb5f7eaf60b74be8210e6988d2187d2916ba38c3d8`; Git blob `02b40231b77bd10da509b98aaab7908eb83b2ea6`.
 - Core opened O_RDONLY / ACCESS_READ; no new capture, process attach, live read, game write, IDA, or SQLite.
 - Member offsets and target-build semantics remain unpromoted.
+
+
+## CP90R1 interpretation review and CP91 target (2026-12-24)
+
+The user's actual CP90R1 run is confirmed in the archived report and terminal log (tag `20261224_091942_24788`). The script's execution status is PASS, but the tested UEnum name/value storage model is **not validated**.
+
+### Correct interpretation of the 118 candidate results
+
+- All 3,243 UEnum headers and reciprocal UObject item pointers passed; 282,618 candidate evaluations completed.
+- The predicate named `ALL_NAMES_VALID` checks only that every FName in the proposed name array decodes. It does not validate the paired int64 values or prove that either candidate pointer is a values array.
+- Candidate 1 (`+0x40, PTR_COUNT_PTR_20, A_NAMES_B_VALUES, RAW`) reported 653/3,243 `ALL_NAMES_VALID` rows, but it is a packed 20-byte interpretation that reads the low DWORD of the second 64-bit field as the count and overlaps the following field when synthesizing the second pointer. Its apparent 653 hits are not valid pair evidence.
+- Candidate 2/3 (`+0x40, PTR_PTR_COUNT_20/AUX`) are the natural two-pointer-plus-count field order, but their reported samples reuse values pointer `0x300000003` across unrelated enums and decode the same implausible int64 sequence (for example `0x60002000142`, `0x615ee20000001000`). After the documented low-bit-0 mask the pointer is still not 8-byte aligned. No values array is confirmed.
+- Candidate 4–6 low-bit-cleared variants likewise produce implausible repeated numeric contents; low-bit masking alone does not validate the target pointer.
+- Candidate 9 (`+0x30, PTR_COUNT_AUX_PTR, B_NAMES_A_VALUES`) treats the +0x30 data pointer as an int64 values array and the +0x40 FName pointer as a name array. Its sample for `EStreamingSourcePriority` has count 25 and the candidate “values” decode as UTF-16 text. This is consistent with the first 16 bytes at +0x30 being a CppType FString header (data pointer, Num, Max), while +0x40 begins the following FName storage. This is a strong structural lead, not yet promoted to a confirmed target member contract.
+- Therefore: `CP90R1_EXECUTION=PASS`; `UENUM_NAME_VALUE_PAIRS_VALIDATED=NO`; `UENUM_VALUES_STORAGE=UNKNOWN`.
+
+### Archival completion gap
+
+The recursive main tree at review time contains the CP90R1 source, runner, report and terminal log, but no CP90R1 finalization receipt. The archived worklog records the run; local receipt and final MANIFEST readback were not proven by the shared terminal evidence. A subsequent finalizer must backfill the exact report/log/source/dependencies locally, create and archive a distinct completion receipt, run the existing mirror utility, and verify the resulting local manifest. Do not rewrite the historical report or terminal log.
+
+### CP91 — bounded UEnum CppType/FNameData field validation
+
+Use CP88's exact CP1/CP3/CP6 producers and the same pinned core/registry fingerprints. Read only the existing core with O_RDONLY + ACCESS_READ. For every verified UEnum:
+- Decode the candidate FString header at +0x30 (data pointer, Num, Max), test UTF-16 content/terminator and compare its decoded type string to the owning enum name.
+- Inspect the candidate FNameData record at +0x40 as raw words: TaggedNames, TaggedValues, NumValues. Preserve raw pointer bits; separately report raw, documented bit-0-cleared and alignment-only low-3-cleared diagnostic addresses. The latter is not an assumed UE mask.
+- Validate pointer mapping, pointer alignment, bounded count, FName decode and the raw int64 value bytes as separate results. Compare pointer reuse across unrelated enums to detect sentinel/false pointers.
+- Emit representative raw bytes and target memory bytes for EStreamingSourcePriority, EConstraintType, EComponentPhysicsStateChange, EControlRigDrawHierarchyMode and UserDefinedEnum cases.
+- Do not use `ALL_NAMES_VALID` as a full-pair success state; keep values storage UNKNOWN unless the numeric array is independently supported.
+- No semantic member promotion from generic UE documentation alone.
