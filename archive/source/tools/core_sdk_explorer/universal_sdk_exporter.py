@@ -223,7 +223,7 @@ def build_legacy_field(
                         "nested_validation": target_row.get("nested_validation"),
                     }
                 ),
-                "u5_source_evidence": target_row.get("u5_source_evidence", {}),
+                "u5_source_evidence": make_u5_field_evidence(target_row),
                 "nested_children": [],
             }
             nested_child["nested_children"] = build_legacy_field(
