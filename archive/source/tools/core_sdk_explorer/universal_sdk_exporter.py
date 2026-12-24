@@ -545,7 +545,7 @@ def validate_catalog(
         fail("U5_CATALOG_EMPTY")
     digest = sha256_file(path)
     fixture = U5_CATALOG_DEFAULTS.get(build_version)
-    if fixture and path.resolve() == (PROJECT_ROOT / fixture["path"]).resolve():
+    if fixture:
         if catalog_bytes != fixture["bytes"]:
             fail(f"U5_CATALOG_FIXTURE_SIZE_MISMATCH={catalog_bytes}!={fixture['bytes']}")
         if digest != fixture["sha256"]:
