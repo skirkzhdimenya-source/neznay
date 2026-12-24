@@ -654,11 +654,32 @@ def self_test() -> None:
     invalid = decode_pair_array(raw[:-1], 2, lambda entry_id: {"decode_status": "OK", "base_name": "A"})
     if invalid["status"] != "SIZE_MISMATCH":
         fail("SELF_TEST_PAIR_SIZE_GUARD_FAILED")
+    tail = bytearray(0x30)
+    struct.pack_into("<QII", tail, 0x00, 0x1000, 2, 4)
+    struct.pack_into("<QII", tail, 0x10, 0x2000, 3, 5)
+    struct.pack_into("<II", tail, 0x20, 2, 0x1234)
+    struct.pack_into("<Q", tail, 0x28, 0x3000)
+    tail_row = {
+        "raw_enum_tail_0x30_to_0x5F_hex": tail.hex(),
+        "cpp_type_header": {"data": "0x1000", "num": 2, "max": 4},
+        "names_array_header": {"data": "0x2000", "num": 3, "max": 5},
+        "names_array_num": 3,
+        "names_array_max": 5,
+        "cpp_form_raw": 2,
+        "enum_flags_candidate_raw": 0x1234,
+        "enum_display_name_function_candidate_raw": "0x3000",
+    }
+    if not enum_tail_matches_record(tail_row):
+        fail("SELF_TEST_RAW_ENUM_TAIL_CONSISTENCY_FAILED")
+    tail_row["names_array_num"] = 4
+    if enum_tail_matches_record(tail_row):
+        fail("SELF_TEST_RAW_ENUM_TAIL_MISMATCH_GUARD_FAILED")
     print("UENUM_U6_SELF_TEST_TARRAY_HEADER=PASS")
     print("UENUM_U6_SELF_TEST_FNAME_NUMBER_CANDIDATE=PASS")
     print("UENUM_U6_SELF_TEST_RAW_FNAME_ENTRY=PASS")
     print("UENUM_U6_SELF_TEST_SIGNED_INT64_AND_RAW_PAIR=PASS")
     print("UENUM_U6_SELF_TEST_PAIR_SIZE_GUARD=PASS")
+    print("UENUM_U6_SELF_TEST_RAW_ENUM_TAIL=PASS")
     print("UENUM_U6_SELF_TEST=PASS")
 
 
