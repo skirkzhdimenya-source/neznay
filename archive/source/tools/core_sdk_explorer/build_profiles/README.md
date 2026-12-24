@@ -40,6 +40,21 @@ A selected profile authorizes its values only as hints for U3. U3 must still
 validate every UObject/FName candidate structurally. U2 selection does not
 authorize Stage 5 export.
 
+## U3 scanner hints
+
+A profile may include a `scanner_hints` object with optional
+`uobject_array` and `fname_pool` candidates. These values identify places
+to inspect; they are never accepted as proof. U3 validates the array header,
+chunk table, item stride and pointer offset through reciprocal UObject
+`InternalIndex`, class/vtable and FName checks. It validates Name Pool
+allocator state, every initialized block range, the active cursor boundary,
+and decoded entries before returning a confirmed result.
+
+Hints are optional. If a candidate is absent or fails, U3 performs a bounded
+search in the embedded executable's file-backed data segments. Multiple
+confirmed candidates are rejected as ambiguous; no candidate is promoted
+without independent structural evidence.
+
 ## Adding a future content build
 
 Add one new JSON profile following the existing schema. Do not copy or rename
