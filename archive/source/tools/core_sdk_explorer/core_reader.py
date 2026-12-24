@@ -213,6 +213,22 @@ def parse_all_image_infos(data: Any, notes: list[dict[str, Any]]) -> dict[str, A
         return {"status": "NOT_PRESENT", "entries": [], "image_count": 0}
     if len(matching) != 1:
         return {"status": "AMBIGUOUS", "entries": [], "image_count": 0}
+
+def parse_optional_image_infos(data: Any, notes: list[dict[str, Any]]) -> dict[str, Any]:
+    try:
+        return parse_all_image_infos(data, notes)
+    except CoreFormatError as exc:
+        matching = [note for note in notes if note["owner"] == "all image infos"]
+        return {
+            "status": "UNSUPPORTED",
+            "entries": [],
+            "image_count": 0,
+            "note_count": len(matching),
+            "error": str(exc),
+            "notes": matching,
+        }
+
+
     note = matching[0]
     note_offset = note["offset"]
     note_size = note["size"]
@@ -595,7 +611,7 @@ class CoreFile:
             self.address_space = CoreAddressSpace(
                 self.data, self.parsed["segments"], self.file_size
             )
-            self.image_infos = parse_all_image_infos(
+            self.image_infos = parse_optional_image_infos(
                 self.data, self.parsed["notes"]
             )
             if self.image_infos["status"] == "OK":
@@ -671,6 +687,8 @@ def inspect_core(path: str | os.PathLike[str]) -> list[str]:
             f"FILE_BACKED_GAPS={len(interval_gaps(space.file_ranges))}",
             f"ALL_IMAGE_INFOS_STATUS={core.image_infos['status']}",
             f"ALL_IMAGE_INFOS_COUNT={core.image_infos.get('image_count', 0)}",
+            f"ALL_IMAGE_INFOS_NOTE_COUNT={core.image_infos.get('note_count', 0)}",
+            *([f"ALL_IMAGE_INFOS_ERROR={core.image_infos['error']}"] if core.image_infos.get("error") else []),
             f"EXECUTING_IMAGE_COUNT={sum(1 for item in core.embedded_images if item.get('currently_executing'))}",
         ])
         for image in core.embedded_images:
@@ -696,7 +714,7 @@ def inspect_core(path: str | os.PathLike[str]) -> list[str]:
             "LIVE_MEMORY_READ=NO",
             "GAME_MEMORY_WRITTEN=NO",
             "CORE_MODIFIED=NO",
-            "STATUS=PARSED",
+            "STATUS=" + ("PARSED" if core.image_infos["status"] in ("OK", "NOT_PRESENT") else "PARSED_WITH_OPTIONAL_NOTE_WARNING"),
         ])
     return lines
 
@@ -763,9 +781,39 @@ def self_test() -> None:
     else:
         fail("SELF_TEST_OVERFLOW_SEGMENT_ACCEPTED")
 
+    valid_note_offset = 0x40
+    valid_note = bytearray(0x100)
+    struct.pack_into(
+        "<IIQII", valid_note, valid_note_offset,
+        1, 0, valid_note_offset + ALL_IMAGE_INFOS_HEADER.size,
+        IMAGE_ENTRY.size, 0,
+    )
+    valid_infos = parse_optional_image_infos(valid_note, [{
+        "owner": "all image infos",
+        "offset": valid_note_offset,
+        "size": ALL_IMAGE_INFOS_HEADER.size,
+    }])
+    if valid_infos["status"] != "OK" or valid_infos["image_count"] != 0:
+        fail("SELF_TEST_VALID_IMAGE_INFOS_FAILED")
+
+    invalid_note = bytearray(0x100)
+    struct.pack_into(
+        "<IIQII", invalid_note, valid_note_offset,
+        1, 2, valid_note_offset + ALL_IMAGE_INFOS_HEADER.size,
+        IMAGE_ENTRY.size, 0,
+    )
+    optional_infos = parse_optional_image_infos(invalid_note, [{
+        "owner": "all image infos",
+        "offset": valid_note_offset,
+        "size": ALL_IMAGE_INFOS_HEADER.size,
+    }])
+    if optional_infos["status"] != "UNSUPPORTED" or optional_infos["entries"]:
+        fail("SELF_TEST_OPTIONAL_IMAGE_INFOS_FAILURE_HANDLING_FAILED")
+
     print("CORE_READER_MACHO_SELF_TEST=PASS")
     print("CORE_READER_ADDRESS_SPACE_SELF_TEST=PASS")
     print("CORE_READER_BOUNDS_SELF_TEST=PASS")
+    print("CORE_READER_IMAGE_INFOS_OPTIONAL_SELF_TEST=PASS")
 
 
 def main() -> None:
