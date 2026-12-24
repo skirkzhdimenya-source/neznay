@@ -190,8 +190,18 @@ sync_file "$MIRROR_REL" "$MIRROR_REV" "$MIRROR_BLOB"
 
 RUNNER_BLOB="$(blob "$0")"
 if [[ -f "$A/$RUNNER_REL" ]]; then
-    test "$(blob "$A/$RUNNER_REL")" = "$RUNNER_BLOB"
-    cmp -s "$0" "$A/$RUNNER_REL"
+    LOCAL_RUNNER_BLOB="$(blob "$A/$RUNNER_REL")"
+    if [[ "$LOCAL_RUNNER_BLOB" = "$RUNNER_BLOB" ]]; then
+        cmp -s "$0" "$A/$RUNNER_REL"
+    elif [[ "$LOCAL_RUNNER_BLOB" = "f3ecb2eddee80aba79ced42758a8955e4824d461" ]]; then
+        cp "$0" "$A/$RUNNER_REL"
+        cmp -s "$0" "$A/$RUNNER_REL"
+        test "$(blob "$A/$RUNNER_REL")" = "$RUNNER_BLOB"
+        echo "LOCAL_RUNNER_UPGRADE=KNOWN_CP92_PREVIOUS_BLOB_TO_PINNED_CURRENT"
+    else
+        echo "LOCAL_RUNNER_CONFLICT=$LOCAL_RUNNER_BLOB" >&2
+        exit 1
+    fi
 else
     cp "$0" "$A/$RUNNER_REL"
 fi
