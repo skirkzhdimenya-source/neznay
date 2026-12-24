@@ -1,0 +1,27 @@
+=== CP92 ARCHIVAL RECOVERY — NO CORE SCAN ===
+github.com
+  ✓ Logged in to github.com account skirkzhdimenya-source (keyring)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+GITHUB_BYTE_READBACK=VERIFIED:archive/reports/probes/SilverPalace_UEnum_TArray_FName_Int64_Recon_CP92_20261224_095534_38797_7499e2348852436e95c9fa4697972fcf138a741b.txt
+GITHUB_BYTE_READBACK=VERIFIED:archive/data/SilverPalace_UEnum_TArray_FName_Int64_CP92_20261224_095534_38797.jsonl_1a3c79bbfc2738107dc1f4f7ff04489e3b83509c.gz
+GITHUB_BYTE_READBACK=VERIFIED:archive/source/tools/core_sdk_explorer/uenum_tarray_fname_int64_recon_cp92.py
+GITHUB_BYTE_READBACK=VERIFIED:archive/source/tools/core_sdk_explorer/cp92_execute_archive.sh
+GITHUB_BYTE_READBACK=VERIFIED:archive/source/tools/core_sdk_explorer/mirror_cp_artifacts_from_github.py
+CP92_ORIGINAL_TERMINAL_LOG=ABSENT_LOCAL_AND_GITHUB
+CP92_ORIGINAL_FINALIZATION_RECEIPT=ABSENT_LOCAL_AND_GITHUB
+CP92_ANALYSIS_REPORT=VERIFIED
+CP92_JSONL_EXPORT=VERIFIED
+MAIN_HEAD_BEFORE=e62d50f19ca11bfd3155d349a0625e8bcc4521b0
+RECURSIVE_TREE_TRUNCATED=false
+MANIFEST_ARTIFACT_COUNT_BEFORE=480
+GITHUB_BYTE_READBACK=VERIFIED:archive/reports/probes/SilverPalace_UEnum_TArray_FName_Int64_CP92_20261224_095534_38797_archival_gap_20261224_100632_43119_825c131d2aa8f95c0f25ac187ba30f0003beaede.txt
+ARCHIVED=archive/reports/probes/SilverPalace_UEnum_TArray_FName_Int64_CP92_20261224_095534_38797_archival_gap_20261224_100632_43119_825c131d2aa8f95c0f25ac187ba30f0003beaede.txt BYTES=2333 SHA256=b6d50e01fb4b65e3110f5dd36fd1746d41ae9b1c58e0195f607ad80f52abf083 GIT_BLOB=825c131d2aa8f95c0f25ac187ba30f0003beaede
+=== CORRECT WORKLOG STATUS ===
+WORKLOG_COMMIT=e15126264244d35cc7f61bb05ce60df1b32bed25
+WORKLOG_BLOB=e48379336ed83fe2ea31314629626ea9ba525435
+WORKLOG_RAW_READBACK=VERIFIED
+=== SNAPSHOT RECOVERY TERMINAL LOG ===
+RECOVERY_TERMINAL_LOG_SNAPSHOT=BEGIN
