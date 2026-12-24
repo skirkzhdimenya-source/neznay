@@ -1196,6 +1196,15 @@ def validate_output_readback(
                     "OWNER_VALID_NAME_RULE_MISMATCH",
                 }:
                     fail(f"SDK_JSON_NESTED_FIELD_VALIDATION_STATUS_UNKNOWN={nested_address}")
+                nested_evidence = nested.get("u5_source_evidence") or {}
+                nested_parent = normalize_address(nested_evidence.get("parent_field_ref"))
+                nested_sources = {
+                    normalize_address(source.get("address"))
+                    for source in nested_evidence.get("source_references", [])
+                    if isinstance(source, dict) and source.get("kind") == "PARENT_FFIELD"
+                }
+                if nested_parent != field_address or field_address not in nested_sources:
+                    fail(f"SDK_JSON_NESTED_FIELD_PARENT_SOURCE_EVIDENCE_MISMATCH={field_address}:{nested_address}")
                 nested_occurrences += 1
     enum_names = [str(item.get("name") or "").casefold() for item in payload.get("enums", [])]
     if len(enum_names) != len(set(enum_names)):
@@ -1303,12 +1312,21 @@ def validate_output_readback(
     ):
         fail("SDK_JSON_RELATIONSHIP_READBACK_COUNT_MISMATCH")
     for function in all_function_records:
+        function_address = normalize_address(function.get("address"))
         for parameter in function.get("parameters", []):
             parameter_address = normalize_address(parameter.get("field_address"))
             if not parameter_address or parameter_address not in valid_catalog_field_addresses:
                 fail(f"SDK_JSON_FUNCTION_PARAMETER_OUTSIDE_U5_CATALOG={parameter_address!r}")
-            if not parameter.get("u5_source_evidence"):
+            evidence = parameter.get("u5_source_evidence")
+            if not evidence:
                 fail(f"SDK_JSON_FUNCTION_PARAMETER_SOURCE_EVIDENCE_MISSING={parameter_address}")
+            source_addresses = {
+                normalize_address(source.get("address"))
+                for source in evidence.get("source_references", [])
+                if isinstance(source, dict) and source.get("kind") == "UOBJECT_CHILDPROPERTIES_SOURCE"
+            }
+            if function_address not in source_addresses:
+                fail(f"SDK_JSON_FUNCTION_PARAMETER_SOURCE_OWNER_MISMATCH={function_address}:{parameter_address}")
             parameter_occurrences += 1
     return {
         "types": len(types),
