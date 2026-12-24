@@ -90,6 +90,8 @@ def clean_fixed(raw: bytes) -> str:
 
 
 def _validate_command_area(data: Any, file_size: int) -> tuple[tuple[int, ...], int, int]:
+    if file_size < 0 or len(data) != file_size:
+        fail("Mapped data length does not match the declared core file size")
     if file_size < MACH_HEADER_64.size:
         fail("Core is smaller than mach_header_64")
     header = MACH_HEADER_64.unpack_from(data, 0)
@@ -753,7 +755,7 @@ def self_test() -> None:
         fail("SELF_TEST_INVALID_MAGIC_ACCEPTED")
 
     invalid_range = bytearray(data)
-    struct.pack_into("<Q", invalid_range, MACH_HEADER_64.size + 16, U64_MAX)
+    struct.pack_into("<Q", invalid_range, MACH_HEADER_64.size + 24, U64_MAX)
     try:
         parse_macho_core(invalid_range, len(invalid_range))
     except CoreFormatError:
