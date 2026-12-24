@@ -977,6 +977,7 @@ def validate_enum_inventory(
         "schema": UENUM_SCHEMA,
         "profile_id": identity.get("profile_id"),
         "content_build_version": identity.get("content_build_version"),
+        "source_core": inventory_core,
         "registry_sha256": registry.get("sha256"),
         "records": len(rows),
         "entries": pair_entries,
