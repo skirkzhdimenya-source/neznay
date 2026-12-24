@@ -10830,4 +10830,14 @@ Use CP88's exact CP1/CP3/CP6 producers and the same pinned core/registry fingerp
 - Numeric values remain raw int64 observations until pair-name validity, cardinality, and numeric plausibility are checked; no SDK member names or UObject allocation extent are promoted by execution status alone.
 - No core, Registry, SQLite, live process, or IDA data is written or modified.
 
-- CP92 local mirror status: `VERIFIED`; the mirror utility verified exact Git blobs, byte counts and SHA-256 readback for the selected CP artifacts. The final runner pass rechecks the report, export, terminal log, receipt, source, runner and this worklog in MANIFEST.json.
+- CP92 local mirror status: `VERIFIED`; the mirror utility verified exact Git blobs, byte counts and SHA-256 readback for the selected CP artifacts. A later archival audit did not find the original CP92 terminal log or finalization receipt in the local archive or current GitHub tree. The earlier statement about the final runner pass rechecking those files was premature; see the CP92 archival-gap supplement.
+
+
+## CP92 archival gap correction (20261224_095534_38797)
+
+- The original CP92 analysis report and JSONL export remain verified in the local archive and GitHub.
+- The original CP92 terminal log and original finalization receipt were not found locally or in the audited GitHub tree.
+- The exact point at which the original runner stopped is unknown; no terminal log or receipt is reconstructed.
+- Archival-gap supplement: `archive/reports/probes/SilverPalace_UEnum_TArray_FName_Int64_CP92_20261224_095534_38797_archival_gap_20261224_100632_43119_825c131d2aa8f95c0f25ac187ba30f0003beaede.txt`; Git blob `825c131d2aa8f95c0f25ac187ba30f0003beaede`; SHA-256 `b6d50e01fb4b65e3110f5dd36fd1746d41ae9b1c58e0195f607ad80f52abf083`.
+- CP92 analysis result remains PASS; CP92 archival status is INCOMPLETE until the original run log and receipt are recovered.
+- No core scan, new capture, live attach, memory write, IDA operation or SQLite access was performed during this recovery.
