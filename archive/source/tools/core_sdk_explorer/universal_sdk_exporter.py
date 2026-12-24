@@ -1,0 +1,1488 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import collections
+import copy
+import gzip
+import hashlib
+import json
+import os
+import sys
+import time
+import traceback
+from datetime import datetime
+from pathlib import Path
+from typing import Any
+
+import build_detector
+import stage5_sdk_export as stage5
+
+PROJECT_ROOT = Path(__file__).resolve().parents[4]
+DATASET_DIR = PROJECT_ROOT / "archive" / "data"
+REPORT_DIR = PROJECT_ROOT / "archive" / "reports" / "probes"
+PROFILES_DIR = Path(__file__).resolve().parent / "build_profiles"
+CATALOG_SCHEMA = "silverpalace_reflection_catalog/v1"
+UENUM_SCHEMA = "silverpalace_uenum_inventory/v1"
+SDK_SCHEMA = "silver-palace-core-sdk-u6/1"
+U5_CATALOG_PINS = {
+    "1.0.0.31": {
+        "path": "archive/data/SilverPalace_Reflection_Catalog_U5_1.0.0.31_20261224_191028_829206.jsonl.gz",
+        "bytes": 36753885,
+        "sha256": "6026b5d0adbf9ecf08c1d8bb948a0278a2ca1f87e1b7e960b6106114fb0d7292",
+    },
+    "1.0.0.41": {
+        "path": "archive/data/SilverPalace_Reflection_Catalog_U5_1.0.0.41_20261224_191115_107510.jsonl.gz",
+        "bytes": 36352898,
+        "sha256": "5300368debbe137164f9fda3c3eec4f8c7fc737407f147e8d6a4c1fc7df43399",
+    },
+}
+REFERENCE_KIND_BY_CLASS_SLOT = {
+    "StructProperty": {"+0x70": "USCRIPTSTRUCT"},
+    "ObjectProperty": {"+0x70": "UCLASS"},
+    "ClassProperty": {"+0x70": "UCLASS", "+0x78": "UCLASS"},
+    "ByteProperty": {"+0x70": "UENUM"},
+    "EnumProperty": {"+0x78": "UENUM"},
+    "SoftObjectProperty": {"+0x70": "UCLASS"},
+    "SoftClassProperty": {"+0x70": "UCLASS"},
+    "WeakObjectProperty": {"+0x70": "UCLASS"},
+    "LazyObjectProperty": {"+0x70": "UCLASS"},
+    "InterfaceProperty": {"+0x70": "UCLASS"},
+    "DelegateProperty": {"+0x70": "UFUNCTION"},
+    "MulticastInlineDelegateProperty": {"+0x70": "UFUNCTION"},
+    "MulticastSparseDelegateProperty": {"+0x70": "UFUNCTION"},
+}
+NESTED_VALIDATION_FOR_RENDERER = "FFIELD_SIGNATURE_AND_OWNER_TAG0_PARENT_VERIFIED"
+UNKNOWN_FUNCTION_STATUS = "NOT_CAPTURED_IN_U5_CATALOG"
+
+
+class ExportError(RuntimeError):
+    pass
+
+
+def fail(message: str) -> None:
+    raise ExportError(message)
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def normalize_address(value: Any) -> str | None:
+    if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
+        return f"0x{value:X}"
+    if isinstance(value, str):
+        try:
+            return f"0x{int(value, 16):X}"
+        except ValueError:
+            return None
+    return None
+
+
+def pointer_target_kind(field_class: str, offset: str, target: dict[str, Any] | None) -> str | None:
+    expected = REFERENCE_KIND_BY_CLASS_SLOT.get(field_class, {}).get(offset)
+    if expected is None:
+        return None
+    if not isinstance(target, dict):
+        return expected
+    target_class = target.get("object_class")
+    if expected == "UCLASS" and target_class == "Class":
+        return expected
+    if expected == "USCRIPTSTRUCT" and target_class == "ScriptStruct":
+        return expected
+    if expected == "UENUM" and target_class in {"Enum", "UserDefinedEnum"}:
+        return expected
+    if expected == "UFUNCTION" and target_class in {"Function", "DelegateFunction", "SparseDelegateFunction", "LuaFunction"}:
+        return expected
+    return None
+
+
+def build_reference_rows(field_row: dict[str, Any]) -> list[dict[str, Any]]:
+    result = []
+    field_class = str(field_row.get("field_class") or "UNKNOWN_FIELD_CLASS")
+    for candidate in field_row.get("candidate_pointer_targets", []):
+        if not isinstance(candidate, dict):
+            continue
+        target = candidate.get("target")
+        if not isinstance(target, dict):
+            target = None
+        offset = str(candidate.get("offset") or "")
+        kind = pointer_target_kind(field_class, offset, target)
+        target_address = target.get("address") if target else candidate.get("pointer")
+        target_name = target.get("name") if target else None
+        target_status = candidate.get("target_status")
+        if kind is None and target_status == "UOBJECT_REGISTRY_MATCH":
+            target_class = target.get("object_class") if target else None
+            if target_class == "Class":
+                kind = "UCLASS"
+            elif target_class == "ScriptStruct":
+                kind = "USCRIPTSTRUCT"
+            elif target_class in {"Enum", "UserDefinedEnum"}:
+                kind = "UENUM"
+            elif target_class in {"Function", "DelegateFunction", "SparseDelegateFunction", "LuaFunction"}:
+                kind = "UFUNCTION"
+        result.append({
+            "slot_offset": offset,
+            "target_address": normalize_address(target_address),
+            "target_name": target_name,
+            "target_kind": kind,
+            "target_object_class": target.get("object_class") if target else None,
+            "target_status": target_status,
+            "target_export_status": (
+                "UOBJECT_REGISTRY_MATCH_CANDIDATE_NOT_PROMOTED"
+                if target_status == "UOBJECT_REGISTRY_MATCH"
+                else "UNRESOLVED_CANDIDATE"
+            ),
+            "candidate_roles": candidate.get("roles", []),
+            "semantic_status": "CANDIDATE_NOT_PROMOTED",
+        })
+    result.sort(key=lambda item: (item["slot_offset"], item["target_address"] or ""))
+    return result
+
+
+def build_nested_pointer_slots(field_row: dict[str, Any]) -> list[dict[str, Any]]:
+    result = []
+    for candidate in field_row.get("candidate_pointer_targets", []):
+        if not isinstance(candidate, dict):
+            continue
+        target = candidate.get("target")
+        if not isinstance(target, dict) or not target.get("object_class") or not target.get("name"):
+            continue
+        result.append({
+            "offset": candidate.get("offset"),
+            "status": candidate.get("target_status"),
+            "uobject": {
+                "class_type": target.get("object_class"),
+                "name": target.get("name"),
+                "va": target.get("address"),
+            },
+        })
+    return result
+
+
+def build_legacy_field(
+    source: dict[str, Any],
+    owner_type_address: str,
+    nested_by_parent: dict[str, list[dict[str, Any]]],
+    raw_fields_by_address: dict[str, dict[str, Any]],
+    recursion_stack: set[str] | None = None,
+) -> dict[str, Any]:
+    scalar = source.get("candidate_scalar_values", {})
+    if not isinstance(scalar, dict):
+        scalar = {}
+    address = source["address"]
+    if recursion_stack is None:
+        recursion_stack = set()
+    nested_rows = []
+    if address not in recursion_stack:
+        next_stack = set(recursion_stack)
+        next_stack.add(address)
+        for relation in sorted(
+            nested_by_parent.get(address, []),
+            key=lambda row: (str(row.get("slot_offset")), str(row.get("target_field_ref"))),
+        ):
+            target_address = normalize_address(relation.get("target_field_ref"))
+            target_row = raw_fields_by_address.get(target_address or "")
+            if not relation.get("target_materialized") or not relation.get("owner_parent_match") or relation.get("owner_tag") != 0:
+                continue
+            if target_row is None or target_address in next_stack:
+                continue
+            actual_status = relation.get("validation_status")
+            nested_child = {
+                "nested_field_ref": target_address,
+                "nested_field_name": target_row.get("name") or relation.get("target_field_name"),
+                "nested_field_class": target_row.get("field_class") or relation.get("target_field_class"),
+                "slot_offset": relation.get("slot_offset"),
+                "validation_status": NESTED_VALIDATION_FOR_RENDERER,
+                "u5_validation_status": actual_status,
+                "owner_tag": relation.get("owner_tag"),
+                "owner_parent_match": relation.get("owner_parent_match"),
+                "name_rule_expected": relation.get("name_rule_expected"),
+                "name_rule_match": relation.get("name_rule_match"),
+                "name_rule_anomaly": actual_status == "OWNER_VALID_NAME_RULE_MISMATCH",
+                "child_metadata": {
+                    "pointer_slots_raw": build_nested_pointer_slots(target_row),
+                    "candidate_pointer_values": target_row.get("candidate_pointer_values", {}),
+                    "candidate_scalar_values": target_row.get("candidate_scalar_values", {}),
+                    "raw_extension_0x30_to_0x8F_hex": target_row.get("raw_extension_0x30_to_0x8F_hex"),
+                    "extension_read_status": target_row.get("extension_read_status"),
+                    "nested_validation": target_row.get("nested_validation"),
+                },
+                "nested_children": [],
+            }
+            nested_child["nested_children"] = build_legacy_field(
+                target_row,
+                owner_type_address,
+                nested_by_parent,
+                raw_fields_by_address,
+                next_stack,
+            )["nested"]
+            nested_rows.append(nested_child)
+
+    references = build_reference_rows(source)
+    raw_extension = source.get("raw_extension_0x30_to_0x8F_hex")
+    return {
+        "address": address,
+        "field_name": source.get("name"),
+        "field_class": source.get("field_class"),
+        "owner_type_ref": owner_type_address,
+        "owner_field_ref": source.get("owner", {}).get("address"),
+        "owner_tag": source.get("owner", {}).get("tag"),
+        "next_field_ref": source.get("next"),
+        "source_references": source.get("source_references", []),
+        "layout": {
+            "offset_0x44_raw_candidate": scalar.get("+0x44_i32"),
+            "element_size_0x30": scalar.get("+0x30_i32"),
+            "array_dim_candidate": None,
+            "array_dim_status": "NOT_EXPORTED_BY_U5_CATALOG",
+            "allocation_size": None,
+        },
+        "value_34_raw": scalar.get("+0x34_i32"),
+        "flags_38_raw_candidate": scalar.get("+0x38_u64"),
+        "value_40_raw": scalar.get("+0x40_u32"),
+        "metadata": {
+            "candidate_pointer_values": source.get("candidate_pointer_values", {}),
+            "candidate_scalar_values": scalar,
+            "raw_field_header_hex": source.get("raw_field_header_hex"),
+            "raw_extension_0x30_to_0x8F_hex": raw_extension,
+            "extension_read_status": source.get("extension_read_status"),
+            "extension_read_window_bytes": source.get("extension_read_window_bytes"),
+            "extension_extent_note": source.get("extension_extent_note"),
+            "nested_validation": source.get("nested_validation"),
+        },
+        "references": references,
+        "nested": nested_rows,
+        "u5_source_evidence": {
+            "discovery_kind": source.get("discovery_kind"),
+            "source_category": source.get("source_category"),
+            "owner": source.get("owner"),
+            "source_references": source.get("source_references", []),
+            "parent_field_ref": source.get("parent_field_ref"),
+            "nested_slot_offset": source.get("nested_slot_offset"),
+            "next": source.get("next"),
+            "next_target_status": source.get("next_target_status"),
+            "field_flags_0x28_raw": source.get("field_flags_0x28_raw"),
+            "candidate_pointer_values": source.get("candidate_pointer_values", {}),
+            "candidate_pointer_targets": source.get("candidate_pointer_targets", []),
+            "raw_field_header_hex": source.get("raw_field_header_hex"),
+            "raw_extension_0x30_to_0x8F_hex": raw_extension,
+            "extension_read_status": source.get("extension_read_status"),
+            "extension_extent_note": source.get("extension_extent_note"),
+            "nested_validation": source.get("nested_validation"),
+        },
+    }
+
+
+def build_field_models(
+    field_rows: dict[str, dict[str, Any]],
+    type_rows: dict[str, dict[str, Any]],
+    field_relations: list[dict[str, Any]],
+) -> tuple[dict[str, list[dict[str, Any]]], dict[str, dict[str, Any]], dict[str, list[dict[str, Any]]]]:
+    nested_by_parent: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    for relation in field_relations:
+        if relation.get("relation_kind") == "NESTED_FFIELD_CHILD":
+            source = normalize_address(relation.get("source_field_ref"))
+            if source:
+                nested_by_parent[source].append(relation)
+    legacy_by_source: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    legacy_by_address: dict[str, dict[str, Any]] = {}
+    for type_address, type_row in type_rows.items():
+        child = type_row.get("child_properties") or {}
+        addresses = child.get("field_addresses", [])
+        legacy_rows = []
+        for address_value in addresses:
+            address = normalize_address(address_value)
+            source = field_rows.get(address or "")
+            if source is None:
+                fail(f"TYPE_CHILD_FIELD_MISSING={type_address}:{address}")
+            legacy = build_legacy_field(
+                source, type_address, nested_by_parent, field_rows
+            )
+            legacy_rows.append(legacy)
+            legacy_by_address.setdefault(address, legacy)
+        legacy_by_source[type_address] = legacy_rows
+    return dict(legacy_by_source), legacy_by_address, dict(nested_by_parent)
+
+
+def source_type_record(row: dict[str, Any]) -> dict[str, Any]:
+    outer = row.get("outer") if isinstance(row.get("outer"), dict) else {}
+    parent = row.get("super_struct") if isinstance(row.get("super_struct"), dict) else {}
+    return {
+        "address": normalize_address(row.get("address")),
+        "registry_index": row.get("registry_index"),
+        "name": row.get("name"),
+        "source_category": row.get("source_category"),
+        "object_class": row.get("object_class"),
+        "outer": outer,
+        "object_path": row.get("object_path"),
+        "super_struct_ref": normalize_address(parent.get("address")),
+        "super_struct_name": parent.get("name"),
+        "properties_size_candidate": row.get("owner_dword_0x58_candidate"),
+        "child_properties": row.get("child_properties"),
+        "u5_source_evidence": {
+            "raw_header_hex": row.get("raw_header_hex"),
+            "raw_header_read_window_bytes": row.get("raw_header_read_window_bytes"),
+            "raw_header_status": row.get("raw_header_status"),
+            "outer_path_status": row.get("outer_path_status"),
+            "super_struct_chain": row.get("super_struct_chain"),
+            "base_chain_raw_pointer_candidate": row.get("base_chain_raw_pointer_candidate"),
+            "class_children_head_candidate": row.get("class_children_head_candidate"),
+            "owner_dword_0x58_candidate": row.get("owner_dword_0x58_candidate"),
+            "owner_dword_0x5C_candidate": row.get("owner_dword_0x5C_candidate"),
+            "raw_qword_0x28_candidate": row.get("raw_qword_0x28_candidate"),
+            "child_properties": row.get("child_properties"),
+            "chain_status": row.get("chain_status"),
+            "chain_complete": row.get("chain_complete"),
+        },
+    }
+
+
+def function_group(function_row: dict[str, Any]) -> str:
+    outer_class = function_row.get("owner_object_class")
+    if outer_class == "LuaOverridesClass":
+        return "LUA_OVERRIDES"
+    if outer_class == "Package":
+        return "PACKAGE_OUTER"
+    if isinstance(outer_class, str) and "AnimBlueprint" in outer_class:
+        return "ANIM_BLUEPRINT"
+    if isinstance(outer_class, str) and "Blueprint" in outer_class:
+        return "BLUEPRINT"
+    if outer_class == "Class":
+        return "NATIVE_UCLASS"
+    return "OTHER_OUTER"
+
+
+def make_function_record(row: dict[str, Any]) -> dict[str, Any]:
+    outer = row.get("outer") if isinstance(row.get("outer"), dict) else {}
+    return {
+        "address": normalize_address(row.get("address")),
+        "name": row.get("name"),
+        "object_class": row.get("object_class"),
+        "owner_ref": normalize_address(outer.get("address")),
+        "owner_name": outer.get("name"),
+        "owner_object_class": outer.get("object_class"),
+        "parameter_source_ref": normalize_address(row.get("address")),
+        "canonical_callable_role": "REFLECTED_UFUNCTION_OBJECT",
+        "canonical_callable_group": None,
+        "func_native_candidate": None,
+        "func_exec_target_role_candidate": "NOT_ESTABLISHED",
+        "func_exec_target_pointer_group_count": None,
+        "implementation_runtime_va_candidate": None,
+        "implementation_ida_ea_candidate": None,
+        "native_target_classification": UNKNOWN_FUNCTION_STATUS,
+        "d8_sidecar_consistency": UNKNOWN_FUNCTION_STATUS,
+        "implementation_address_status": UNKNOWN_FUNCTION_STATUS,
+        "parameter_semantics_status": "NOT_DECODED_FROM_RAW_PROPERTY_FLAGS",
+        "u5_source_evidence": {
+            "registry_index": row.get("registry_index"),
+            "raw_header_hex": row.get("raw_header_hex"),
+            "raw_header_read_window_bytes": row.get("raw_header_read_window_bytes"),
+            "child_properties": row.get("child_properties"),
+            "super_struct": row.get("super_struct"),
+            "outer": outer,
+            "object_path": row.get("object_path"),
+        },
+    }
+
+
+def detect_function_aliases(
+    functions: list[dict[str, Any]],
+    source_type_rows: dict[str, dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    canonical_by_signature: dict[tuple[str, tuple[str, ...]], list[dict[str, Any]]] = collections.defaultdict(list)
+    source_by_address = {normalize_address(row.get("address")): row for row in source_type_rows.values()}
+    for function in functions:
+        source = source_by_address.get(function["address"])
+        if source is None:
+            continue
+        child = source.get("child_properties") or {}
+        field_addresses = tuple(normalize_address(value) for value in child.get("field_addresses", []))
+        if not field_addresses:
+            continue
+        outer = source.get("outer") if isinstance(source.get("outer"), dict) else {}
+        if function.get("object_class") != "LuaFunction" and outer.get("object_class") != "LuaOverridesClass":
+            canonical_by_signature[(str(function.get("name")), field_addresses)].append(function)
+    canonical = []
+    aliases = []
+    for function in functions:
+        source = source_by_address.get(function["address"])
+        outer = source.get("outer") if isinstance(source and source.get("outer"), dict) else {}
+        child = source.get("child_properties") if source else {}
+        field_addresses = tuple(
+            normalize_address(value)
+            for value in (child or {}).get("field_addresses", [])
+        )
+        match = []
+        if (
+            function.get("object_class") == "LuaFunction"
+            and outer.get("object_class") == "LuaOverridesClass"
+            and field_addresses
+        ):
+            match = canonical_by_signature.get((str(function.get("name")), field_addresses), [])
+        if len(match) == 1:
+            function["canonical_callable_role"] = "LUA_OVERRIDE_ALIAS_CANDIDATE"
+            function["canonical_callable_group"] = "LUA_OVERRIDES"
+            function["alias_of"] = match[0]["address"]
+            function["alias_validation_status"] = "IDENTICAL_NAME_AND_CHILDPROPERTIES_ADDRESS_SEQUENCE"
+            aliases.append(function)
+        else:
+            function["canonical_callable_group"] = function_group(function)
+            if function.get("object_class") == "LuaFunction" and outer.get("object_class") == "LuaOverridesClass":
+                function["alias_validation_status"] = (
+                    "NO_UNIQUE_IDENTICAL_CANONICAL_CHAIN_MATCH"
+                )
+            canonical.append(function)
+    return canonical, aliases
+
+
+def attach_function_parameters(
+    function: dict[str, Any],
+    fields_by_owner: dict[str, list[dict[str, Any]]],
+) -> dict[str, Any]:
+    parameters = fields_by_owner.get(function.get("parameter_source_ref") or function.get("address"), [])
+    _, record = stage5.render_function(function, parameters)
+    for parameter, field in zip(record.get("parameters", []), parameters):
+        parameter["field_address"] = field.get("address")
+        parameter["u5_source_evidence"] = field.get("u5_source_evidence")
+    record["u5_function_evidence"] = function.get("u5_source_evidence")
+    return record
+
+
+def build_enum_rows_from_inventory(
+    enum_path: Path,
+    limit: int | None,
+    required_names: list[str] | None,
+) -> tuple[list[dict[str, Any]], list[str], list[str]]:
+    return stage5.build_enum_rows(enum_path, limit, required_names)
+
+
+def validate_catalog(
+    path: Path,
+    build_version: str,
+    profile: dict[str, Any],
+) -> tuple[dict[str, Any], dict[str, dict[str, Any]], dict[str, dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+    pin = U5_CATALOG_PINS.get(build_version)
+    if pin is None:
+        fail(f"NO_U5_CATALOG_PIN_FOR_BUILD={build_version}")
+    if not path.is_file():
+        fail(f"U5_CATALOG_MISSING={path}")
+    if path.stat().st_size != pin["bytes"]:
+        fail(f"U5_CATALOG_SIZE_MISMATCH={path.stat().st_size}!={pin['bytes']}")
+    digest = sha256_file(path)
+    if digest != pin["sha256"]:
+        fail(f"U5_CATALOG_SHA256_MISMATCH={digest}!={pin['sha256']}")
+
+    manifest = None
+    type_rows: dict[str, dict[str, Any]] = {}
+    field_rows: dict[str, dict[str, Any]] = {}
+    type_relations = []
+    field_relations = []
+    pointer_candidates = []
+    counts: collections.Counter[str] = collections.Counter()
+    partial_rows = 0
+    with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
+        for expected_index, line in enumerate(handle):
+            if not line.endswith("\n"):
+                fail(f"U5_CATALOG_MISSING_NEWLINE={expected_index}")
+            row = json.loads(line)
+            if not isinstance(row, dict) or row.get("catalog_record_index") != expected_index:
+                fail(f"U5_CATALOG_RECORD_INDEX_MISMATCH={expected_index}")
+            record_type = row.get("record_type")
+            counts[str(record_type)] += 1
+            if expected_index == 0:
+                if record_type != "reflection_catalog_manifest" or row.get("catalog_schema") != CATALOG_SCHEMA:
+                    fail("U5_CATALOG_MANIFEST_OR_SCHEMA_MISMATCH")
+                manifest = row
+            elif record_type == "reflected_type":
+                address = normalize_address(row.get("address"))
+                if not address or address in type_rows:
+                    fail(f"U5_CATALOG_DUPLICATE_OR_INVALID_TYPE={address!r}")
+                type_rows[address] = row
+                partial_rows += int(row.get("row_status") != "OK")
+            elif record_type == "reflected_field":
+                address = normalize_address(row.get("address"))
+                if not address or address in field_rows:
+                    fail(f"U5_CATALOG_DUPLICATE_OR_INVALID_FIELD={address!r}")
+                field_rows[address] = row
+                partial_rows += int(row.get("row_status") != "OK")
+            elif record_type == "reflected_type_relation":
+                type_relations.append(row)
+            elif record_type == "reflected_field_relation":
+                field_relations.append(row)
+            elif record_type == "reflected_pointer_candidate":
+                pointer_candidates.append(row)
+            else:
+                fail(f"U5_CATALOG_UNKNOWN_RECORD_TYPE={record_type!r}")
+    if manifest is None:
+        fail("U5_CATALOG_MANIFEST_MISSING")
+    identity = manifest.get("build_identity") or {}
+    registry = manifest.get("source_registry") or {}
+    expected_registry = profile.get("registry_dataset") or {}
+    if identity.get("content_build_version") != build_version:
+        fail("U5_CATALOG_BUILD_VERSION_MISMATCH")
+    if identity.get("profile_id") != profile.get("profile_id"):
+        fail("U5_CATALOG_PROFILE_ID_MISMATCH")
+    if identity.get("executable_uuid") != profile.get("binary_identity", {}).get("uuid"):
+        fail("U5_CATALOG_EXECUTABLE_UUID_MISMATCH")
+    if registry.get("sha256") != expected_registry.get("sha256"):
+        fail("U5_CATALOG_REGISTRY_SHA256_MISMATCH")
+    if registry.get("bytes") != expected_registry.get("bytes"):
+        fail("U5_CATALOG_REGISTRY_BYTES_MISMATCH")
+    if registry.get("path") != expected_registry.get("path"):
+        fail("U5_CATALOG_REGISTRY_PATH_MISMATCH")
+
+    advertised = manifest.get("record_counts") or {}
+    count_checks = {
+        "reflected_type": len(type_rows),
+        "reflected_field": len(field_rows),
+        "reflected_type_relation": len(type_relations),
+        "reflected_field_relation": len(field_relations),
+        "reflected_pointer_candidate": len(pointer_candidates),
+    }
+    for key, observed in count_checks.items():
+        if advertised.get(key) != observed:
+            fail(f"U5_CATALOG_MANIFEST_COUNT_MISMATCH_{key}={advertised.get(key)!r}!={observed}")
+    if partial_rows:
+        fail(f"U5_CATALOG_HAS_PARTIAL_ROWS={partial_rows}")
+
+    child_field_refs = []
+    for address, row in type_rows.items():
+        if row.get("source_category") not in {"UCLASS", "USCRIPTSTRUCT", "UFUNCTION"}:
+            fail(f"U5_CATALOG_INVALID_TYPE_CATEGORY={address}")
+        child = row.get("child_properties")
+        if not isinstance(child, dict) or not isinstance(child.get("field_addresses"), list):
+            fail(f"U5_CATALOG_CHILD_PROPERTIES_MISSING={address}")
+        for field_address in child["field_addresses"]:
+            normalized = normalize_address(field_address)
+            if normalized not in field_rows:
+                fail(f"U5_CATALOG_CHILD_FIELD_MISSING={address}:{field_address}")
+            child_field_refs.append(normalized)
+    if any(not isinstance(row.get("source_type_ref"), str) or normalize_address(row.get("source_type_ref")) not in type_rows for row in type_relations):
+        fail("U5_CATALOG_TYPE_RELATION_SOURCE_MISSING")
+    for relation in field_relations:
+        source = normalize_address(relation.get("source_field_ref"))
+        target = normalize_address(relation.get("target_field_ref"))
+        if source not in field_rows:
+            fail(f"U5_CATALOG_FIELD_RELATION_SOURCE_MISSING={source}")
+        if relation.get("target_materialized") and target not in field_rows:
+            fail(f"U5_CATALOG_MATERIALIZED_NESTED_TARGET_MISSING={target}")
+        if relation.get("target_materialized") and (
+            relation.get("owner_tag") != 0 or relation.get("owner_parent_match") is not True
+        ):
+            fail(f"U5_CATALOG_NESTED_OWNER_GATE_MISMATCH={source}:{target}")
+    for field_address, field_row in field_rows.items():
+        if field_row.get("next_target_status") == "EXPORTED_FFIELD":
+            if normalize_address(field_row.get("next")) not in field_rows:
+                fail(f"U5_CATALOG_NEXT_TARGET_MISSING={field_address}")
+        if field_row.get("discovery_kind") == "NESTED_REFERENCE":
+            if normalize_address(field_row.get("parent_field_ref")) not in field_rows:
+                fail(f"U5_CATALOG_NESTED_PARENT_MISSING={field_address}")
+    if len(set(child_field_refs)) == 0:
+        fail("U5_CATALOG_CHILD_FIELD_POPULATION_EMPTY")
+
+    category_counts = dict(collections.Counter(
+        str(row.get("source_category")) for row in type_rows.values()
+    ))
+    summary = {
+        "path": str(path),
+        "bytes": path.stat().st_size,
+        "sha256": digest,
+        "schema": CATALOG_SCHEMA,
+        "profile_id": identity.get("profile_id"),
+        "content_build_version": identity.get("content_build_version"),
+        "registry_sha256": registry.get("sha256"),
+        "record_counts": count_checks,
+        "category_counts": category_counts,
+        "child_field_references": len(child_field_refs),
+        "unique_child_field_references": len(set(child_field_refs)),
+        "partial_rows": partial_rows,
+        "nested_name_rule_anomalies": sum(
+            1 for row in field_relations
+            if row.get("validation_status") == "OWNER_VALID_NAME_RULE_MISMATCH"
+        ),
+        "property_link_candidate_rows": sum(
+            1 for row in pointer_candidates if row.get("candidate_role") == "FPROPERTY_LINK_CANDIDATE"
+        ),
+        "registry_pointer_candidate_rows": sum(
+            1 for row in pointer_candidates if row.get("candidate_role") == "REGISTRY_TYPE_REFERENCE_CANDIDATE"
+        ),
+    }
+    return manifest, type_rows, field_rows, type_relations, field_relations, pointer_candidates, summary
+
+
+def validate_enum_inventory(
+    path: Path,
+    build_version: str,
+    catalog_manifest: dict[str, Any],
+    profile: dict[str, Any],
+) -> tuple[dict[str, Any], list[dict[str, Any]], dict[str, Any]]:
+    if not path.is_file():
+        fail(f"UENUM_INVENTORY_MISSING={path}")
+    manifest = None
+    rows = []
+    indices = set()
+    names = set()
+    pair_entries = 0
+    pair_invalid = []
+    with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
+        for expected_index, line in enumerate(handle):
+            if not line.endswith("\n"):
+                fail(f"UENUM_INVENTORY_MISSING_NEWLINE={expected_index}")
+            row = json.loads(line)
+            if row.get("catalog_record_index") != expected_index:
+                fail(f"UENUM_INVENTORY_INDEX_MISMATCH={expected_index}")
+            if expected_index == 0:
+                if row.get("record_type") != "uenum_inventory_manifest" or row.get("schema") != UENUM_SCHEMA:
+                    fail("UENUM_INVENTORY_MANIFEST_OR_SCHEMA_MISMATCH")
+                manifest = row
+                continue
+            if row.get("record_type") != "uenum":
+                fail(f"UENUM_INVENTORY_UNKNOWN_RECORD_TYPE={row.get('record_type')!r}")
+            enum_name = row.get("enum")
+            index = row.get("registry_index")
+            if not isinstance(enum_name, str) or not enum_name or enum_name in names:
+                fail(f"UENUM_INVENTORY_DUPLICATE_OR_INVALID_NAME={enum_name!r}")
+            if not isinstance(index, int) or index in indices:
+                fail(f"UENUM_INVENTORY_DUPLICATE_OR_INVALID_REGISTRY_INDEX={index!r}")
+            names.add(enum_name)
+            indices.add(index)
+            entries = row.get("entries")
+            if not isinstance(entries, list):
+                fail(f"UENUM_INVENTORY_ENTRIES_NOT_LIST={enum_name}")
+            if row.get("pair_array_status") == "ALL_PAIR_NAMES_VALID":
+                if len(entries) != row.get("names_array_num"):
+                    fail(f"UENUM_INVENTORY_ENTRY_COUNT_MISMATCH={enum_name}")
+                for entry_index, entry in enumerate(entries):
+                    if entry.get("index") != entry_index or not isinstance(entry.get("value_signed"), int):
+                        fail(f"UENUM_INVENTORY_BAD_PAIR_ENTRY={enum_name}:{entry_index}")
+                    if not isinstance(entry.get("raw_pair_bytes_hex"), str) or len(entry["raw_pair_bytes_hex"]) != 32:
+                        fail(f"UENUM_INVENTORY_RAW_PAIR_BYTES_MISSING={enum_name}:{entry_index}")
+                pair_entries += len(entries)
+            elif row.get("pair_array_status") == "EMPTY_ARRAY":
+                if row.get("names_array_num") != 0 or entries:
+                    fail(f"UENUM_INVENTORY_EMPTY_ARRAY_CONTRACT={enum_name}")
+            else:
+                pair_invalid.append({
+                    "enum": enum_name,
+                    "status": row.get("pair_array_status"),
+                    "names_array_num": row.get("names_array_num"),
+                })
+            rows.append(row)
+    if manifest is None:
+        fail("UENUM_INVENTORY_MANIFEST_MISSING")
+    identity = manifest.get("build_identity") or {}
+    registry = manifest.get("source_registry") or {}
+    catalog_identity = catalog_manifest.get("build_identity") or {}
+    catalog_registry = catalog_manifest.get("source_registry") or {}
+    if identity.get("content_build_version") != build_version:
+        fail("UENUM_INVENTORY_BUILD_VERSION_MISMATCH")
+    if identity.get("profile_id") != profile.get("profile_id"):
+        fail("UENUM_INVENTORY_PROFILE_ID_MISMATCH")
+    if identity.get("executable_uuid") != catalog_identity.get("executable_uuid"):
+        fail("UENUM_INVENTORY_EXECUTABLE_UUID_MISMATCH")
+    if identity.get("runtime_slide") != catalog_identity.get("runtime_slide"):
+        fail("UENUM_INVENTORY_RUNTIME_SLIDE_MISMATCH")
+    if registry.get("sha256") != catalog_registry.get("sha256") or registry.get("bytes") != catalog_registry.get("bytes"):
+        fail("UENUM_INVENTORY_REGISTRY_IDENTITY_MISMATCH")
+    advertised = manifest.get("record_counts") or {}
+    if advertised.get("uenum") != len(rows) or advertised.get("entries") != pair_entries:
+        fail("UENUM_INVENTORY_MANIFEST_COUNTS_MISMATCH")
+    summary = {
+        "path": str(path),
+        "bytes": path.stat().st_size,
+        "sha256": sha256_file(path),
+        "schema": UENUM_SCHEMA,
+        "profile_id": identity.get("profile_id"),
+        "content_build_version": identity.get("content_build_version"),
+        "registry_sha256": registry.get("sha256"),
+        "records": len(rows),
+        "entries": pair_entries,
+        "unique_names": len(names),
+        "pair_array_invalid_rows": pair_invalid,
+        "cpp_type_status_counts": manifest.get("validation_summary", {}).get("cpp_type_status_counts", {}),
+        "pair_array_status_counts": manifest.get("validation_summary", {}).get("pair_array_status_counts", {}),
+    }
+    return manifest, rows, summary
+
+
+def validate_relation_graph(type_relations: list[dict[str, Any]]) -> dict[str, Any]:
+    edges = {}
+    for relation in type_relations:
+        source = normalize_address(relation.get("source_type_ref"))
+        target = normalize_address(relation.get("target_type_ref"))
+        if source and target:
+            edges[int(source, 16)] = int(target, 16)
+    cycles, examples = stage5.count_graph_cycles(edges)
+    return {"nodes": len(edges), "cycles": cycles, "examples": examples}
+
+
+def make_u5_field_evidence(field: dict[str, Any]) -> dict[str, Any]:
+    return field.get("u5_source_evidence", {})
+
+
+def add_field_evidence_to_rendered_records(
+    type_record: dict[str, Any],
+    source_fields: list[dict[str, Any]],
+    fields_by_address: dict[str, dict[str, Any]],
+    parameter_fields_by_address: dict[str, dict[str, Any]],
+) -> None:
+    source_by_address = {
+        normalize_address(field.get("address")): field
+        for field in source_fields
+    }
+    for field_record in type_record.get("fields", []):
+        address = normalize_address(field_record.get("address"))
+        source = source_by_address.get(address)
+        if source:
+            field_record["u5_source_evidence"] = make_u5_field_evidence(source)
+    for function in type_record.get("functions", []):
+        for parameter in function.get("parameters", []):
+            address = normalize_address(parameter.get("field_address"))
+            source = parameter_fields_by_address.get(address or "")
+            if source:
+                parameter["u5_source_evidence"] = make_u5_field_evidence(source)
+    for field_record in type_record.get("fields", []):
+        for nested_record in field_record.get("nested_fields", []):
+            target_address = normalize_address(nested_record.get("address") or nested_record.get("nested_field_ref"))
+            source = fields_by_address.get(target_address or "")
+            if source:
+                nested_record["u5_source_evidence"] = make_u5_field_evidence(source)
+
+
+def known_synthetic_exception(
+    type_row: dict[str, Any],
+    fields: list[dict[str, Any]],
+    build_version: str,
+) -> tuple[str | None, int]:
+    exception = stage5.config.KNOWN_SYNTHETIC_OWNER_EXCEPTIONS.get(str(type_row.get("name") or ""))
+    if not exception:
+        return None, 0
+    if build_version not in exception.get("profiles", []):
+        return None, 0
+    if exception.get("category") != type_row.get("source_category"):
+        return None, 0
+    if len(fields) != exception.get("expected_field_count"):
+        return None, 0
+    if type_row.get("properties_size_candidate") != exception.get("expected_properties_size_candidate"):
+        return None, 0
+    return exception.get("reason"), len(fields)
+
+
+def enrich_function_model(
+    source_type_rows: dict[str, dict[str, Any]],
+    fields_by_owner: dict[str, list[dict[str, Any]]],
+    reflected_types: dict[str, dict[str, Any]],
+) -> tuple[dict[str, list[dict[str, Any]]], list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+    functions = [
+        make_function_record(row)
+        for row in source_type_rows.values()
+        if row.get("source_category") == "UFUNCTION"
+    ]
+    canonical, aliases = detect_function_aliases(functions, source_type_rows)
+    functions_by_owner: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    detached = []
+    for function in canonical:
+        function["canonical_callable_group"] = function_group(function)
+        owner_ref = normalize_address(function.get("owner_ref"))
+        if owner_ref in reflected_types and reflected_types[owner_ref].get("source_category") == "UCLASS":
+            functions_by_owner[owner_ref].append(function)
+        else:
+            detached.append(function)
+    for owner in functions_by_owner:
+        functions_by_owner[owner].sort(
+            key=lambda item: (str(item.get("name") or "").casefold(), str(item.get("address") or ""))
+        )
+    detached.sort(key=lambda item: (str(item.get("name") or "").casefold(), str(item.get("address") or "")))
+    aliases.sort(key=lambda item: (str(item.get("name") or "").casefold(), str(item.get("address") or "")))
+    summary = {
+        "reflected_ufunction_objects": len(functions),
+        "canonical_callable_objects": len(canonical),
+        "lua_override_alias_candidates": len(aliases),
+        "detached_canonical_callables": len(detached),
+        "canonical_outer_class_counts": dict(sorted(collections.Counter(
+            str(item.get("owner_object_class") or "UNKNOWN") for item in canonical
+        ).items())),
+        "canonical_callable_group_counts": dict(sorted(collections.Counter(
+            str(item.get("canonical_callable_group") or "UNKNOWN") for item in canonical
+        ).items())),
+        "render_scope_counts": {
+            "UCLASS_MEMBER": sum(len(values) for values in functions_by_owner.values()),
+            "DETACHED_OUTER": len(detached),
+        },
+        "alias_status": "EXACT_NAME_AND_CHILDPROPERTIES_ADDRESS_SEQUENCE_ONLY",
+        "function_flags_status": UNKNOWN_FUNCTION_STATUS,
+        "parameter_roles_status": "NOT_DECODED_FROM_RAW_PROPERTY_FLAGS",
+        "function_abi_status": "NOT_RECONSTRUCTED",
+        "d8_pointer_member_semantics": "NOT_CAPTURED_IN_U5_CATALOG",
+    }
+    return dict(functions_by_owner), detached, aliases, summary
+
+
+def attach_function_record_evidence(
+    record: dict[str, Any],
+    function: dict[str, Any],
+    fields_by_owner: dict[str, list[dict[str, Any]]],
+) -> None:
+    source_fields = fields_by_owner.get(function.get("parameter_source_ref") or function.get("address"), [])
+    source_by_address = {normalize_address(row.get("address")): row for row in source_fields}
+    for parameter in record.get("parameters", []):
+        address = normalize_address(parameter.get("field_address"))
+        source = source_by_address.get(address)
+        if source:
+            parameter["u5_source_evidence"] = make_u5_field_evidence(source)
+    record["u5_function_evidence"] = function.get("u5_source_evidence")
+
+
+def render_type_block(
+    type_row: dict[str, Any],
+    all_fields_for_type: list[dict[str, Any]],
+    functions: list[dict[str, Any]],
+    fields_by_owner: dict[str, list[dict[str, Any]]],
+    types: dict[str, dict[str, Any]],
+    root_addresses: set[str],
+    build_version: str,
+    full_export: bool,
+    fields_by_address: dict[str, dict[str, Any]],
+) -> tuple[list[str], dict[str, Any]]:
+    exception_note, excluded_count = known_synthetic_exception(type_row, all_fields_for_type, build_version)
+    fields_for_render = [] if exception_note else all_fields_for_type
+    lines, record = stage5.render_type(
+        type_row,
+        fields_for_render,
+        functions,
+        fields_by_owner,
+        types,
+        {"build_version": build_version},
+        type_row.get("address") in root_addresses,
+        full_export=full_export,
+        excluded_member_note=exception_note,
+        excluded_field_count=excluded_count,
+    )
+    lines = [
+        line.replace("in CP37", "in the U5 Reflection Catalog")
+        for line in lines
+    ]
+    add_field_evidence_to_rendered_records(
+        record, fields_for_render, fields_by_address, fields_by_address
+    )
+    record["u5_source_evidence"] = type_row.get("u5_source_evidence")
+    record["known_synthetic_exception"] = (
+        {
+            "status": "PROFILE_SCOPED_EXCEPTION",
+            "reason": exception_note,
+            "excluded_field_count": excluded_count,
+        }
+        if exception_note else None
+    )
+    return lines, record
+
+
+def build_function_records(
+    owners: list[dict[str, Any]],
+    functions_by_owner: dict[str, list[dict[str, Any]]],
+    fields_by_owner: dict[str, list[dict[str, Any]]],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    records = []
+    for owner in owners:
+        for function in functions_by_owner.get(owner.get("address"), []):
+            record = attach_function_parameters(function, fields_by_owner)
+            attach_function_record_evidence(record, function, fields_by_owner)
+            records.append(record)
+    summary = {
+        "rendered_function_records": len(records),
+        "parameter_record_count": sum(len(item.get("parameters", [])) for item in records),
+    }
+    return records, summary
+
+
+def write_json_output(path: Path, payload: dict[str, Any], compressed: bool) -> int:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if compressed:
+        with path.open("xb") as raw_file:
+            with gzip.GzipFile(
+                fileobj=raw_file,
+                mode="wb",
+                compresslevel=1,
+                mtime=0,
+                filename="",
+            ) as handle:
+                handle.write((json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8"))
+    else:
+        path.write_text(
+            json.dumps(payload, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
+            encoding="utf-8",
+            newline="\n",
+        )
+    return path.stat().st_size
+
+
+def write_text_output(path: Path, text: str, compressed: bool) -> int:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    raw = text.encode("utf-8")
+    if compressed:
+        with path.open("xb") as raw_file:
+            with gzip.GzipFile(
+                fileobj=raw_file,
+                mode="wb",
+                compresslevel=1,
+                mtime=0,
+                filename="",
+            ) as handle:
+                handle.write(raw)
+    else:
+        path.write_bytes(raw)
+    return path.stat().st_size
+
+
+def read_json_output(path: Path) -> dict[str, Any]:
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8") as handle:
+            value = json.load(handle)
+    else:
+        with path.open("r", encoding="utf-8") as handle:
+            value = json.load(handle)
+    if not isinstance(value, dict):
+        fail("SDK_JSON_READBACK_NOT_OBJECT")
+    return value
+
+
+def validate_output_readback(
+    path: Path,
+    expected_build: str,
+    expected_mode: str,
+) -> dict[str, Any]:
+    payload = read_json_output(path)
+    if payload.get("schema") != SDK_SCHEMA:
+        fail("SDK_JSON_SCHEMA_READBACK_MISMATCH")
+    if payload.get("target_build") != expected_build:
+        fail("SDK_JSON_BUILD_READBACK_MISMATCH")
+    if payload.get("export_mode") != expected_mode:
+        fail("SDK_JSON_MODE_READBACK_MISMATCH")
+    types = payload.get("types", [])
+    type_addresses = [item.get("address") for item in types]
+    if len(type_addresses) != len(set(type_addresses)):
+        fail("SDK_JSON_DUPLICATE_TYPE_ADDRESS")
+    field_addresses = [
+        field.get("address")
+        for type_row in types
+        for field in type_row.get("fields", [])
+    ]
+    if len(field_addresses) != len(set(field_addresses)):
+        fail("SDK_JSON_DUPLICATE_RENDERED_FIELD_ADDRESS")
+    enum_names = [item.get("name") for item in payload.get("enums", [])]
+    if len(enum_names) != len(set(enum_names)):
+        fail("SDK_JSON_DUPLICATE_ENUM_NAME")
+    if any(not isinstance(item.get("entries"), list) for item in payload.get("enums", [])):
+        fail("SDK_JSON_ENUM_ENTRIES_MISSING")
+    return {
+        "types": len(types),
+        "fields": len(field_addresses),
+        "enums": len(enum_names),
+        "functions": sum(len(item.get("functions", [])) for item in types)
+            + len(payload.get("detached_functions", [])),
+        "aliases": len(payload.get("function_aliases", [])),
+        "unresolved_dependencies": len(payload.get("unresolved_type_dependencies", [])),
+    }
+
+
+def export_sdk(
+    build_version: str,
+    catalog_path: Path,
+    enum_path: Path,
+    full_export: bool,
+    limit_classes: int,
+    limit_structs: int,
+    limit_enums: int | None,
+    max_fields: int,
+    class_names: list[str] | None,
+    struct_names: list[str] | None,
+    output_dir: Path,
+) -> list[str]:
+    started = time.perf_counter()
+    if build_version not in U5_CATALOG_PINS:
+        fail(f"UNSUPPORTED_U6_BUILD={build_version}")
+    profiles = build_detector.load_profiles(PROFILES_DIR)
+    profile = next(
+        (item for item in profiles if item.get("content_build_version") == build_version),
+        None,
+    )
+    if profile is None:
+        fail(f"BUILD_PROFILE_NOT_FOUND={build_version}")
+    manifest, source_types, source_fields, type_relations, field_relations, pointer_candidates, catalog_summary = validate_catalog(
+        catalog_path, build_version, profile
+    )
+    enum_manifest, enum_rows, enum_summary = validate_enum_inventory(
+        enum_path, build_version, manifest, profile
+    )
+    stamp = datetime.now().astimezone().strftime("%Y%m%d_%H%M%S_%f")
+    mode = "FULL" if full_export else "PREVIEW"
+    suffix = "Full" if full_export else "Preview"
+    header_path = output_dir / f"SilverPalace_SDK_U6_{suffix}_{build_version}_{stamp}.hpp"
+    json_path = output_dir / (
+        f"SilverPalace_SDK_U6_{suffix}_{build_version}_{stamp}.json.gz"
+        if full_export else f"SilverPalace_SDK_U6_{suffix}_{build_version}_{stamp}.json"
+    )
+    report_path = output_dir / f"SilverPalace_SDK_U6_{suffix}_{build_version}_{stamp}.txt"
+    for path in (header_path, json_path, report_path):
+        if path.exists():
+            fail(f"REFUSING_TO_OVERWRITE={path}")
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    reflected_types = {
+        address: source_type_record(row)
+        for address, row in source_types.items()
+    }
+    for address, type_row in reflected_types.items():
+        if not type_row["address"]:
+            fail(f"U5_TYPE_ADDRESS_INVALID={address}")
+    fields_by_owner, legacy_fields_by_address, nested_by_parent = build_field_models(
+        source_fields, reflected_types, field_relations
+    )
+    fields_by_address = {
+        address: build_legacy_field(
+            row,
+            normalize_address((row.get("source_references") or [{}])[0].get("address")) or "0x0",
+            nested_by_parent,
+            source_fields,
+        )
+        for address, row in source_fields.items()
+    }
+    functions_by_owner, detached_functions, function_aliases, function_summary = enrich_function_model(
+        source_types, fields_by_owner, reflected_types
+    )
+
+    if full_export:
+        class_roots = stage5.choose_all_types(reflected_types, "UCLASS")
+        struct_roots = stage5.choose_all_types(reflected_types, "USCRIPTSTRUCT")
+    else:
+        class_roots = stage5.choose_types(
+            reflected_types, fields_by_owner, "UCLASS", limit_classes, max_fields,
+            build_version, class_names,
+        )
+        struct_roots = stage5.choose_types(
+            reflected_types, fields_by_owner, "USCRIPTSTRUCT", limit_structs, max_fields,
+            build_version, struct_names,
+        )
+    class_types, class_root_addresses = stage5.add_parent_chain(class_roots, reflected_types)
+    struct_types, struct_root_addresses = stage5.add_parent_chain(struct_roots, reflected_types)
+    selected_type_map = {row["address"]: row for row in class_types + struct_types}
+    dependency_rows, unresolved_dependencies = stage5.collect_referenced_type_rows(
+        list(selected_type_map.values()), fields_by_owner, reflected_types
+    )
+    for dependency in dependency_rows:
+        selected_type_map[dependency["address"]] = dependency
+    selected_types = sorted(
+        selected_type_map.values(),
+        key=lambda row: (
+            0 if row.get("source_category") == "UCLASS" else 1,
+            str(row.get("name") or "").casefold(),
+            str(row.get("address") or ""),
+        ),
+    )
+    selected_addresses = set(selected_type_map)
+    required_enum_names = stage5.collect_required_enum_names(
+        selected_types, fields_by_owner
+    )
+    selected_enums, missing_enum_names, ambiguous_enum_names = build_enum_rows_from_inventory(
+        enum_path,
+        None if full_export else limit_enums,
+        required_enum_names,
+    )
+
+    header_lines = [
+        "// SILVER PALACE UNIVERSAL SDK EXPORTER — U6",
+        f"// Target build: {build_version}",
+        f"// Profile: {profile.get('profile_id')}",
+        f"// Mode: {mode}; output is a reconstruction artifact, not a compiler-validated Unreal SDK.",
+        "// Unknown member semantics, offsets, UFunction ABI and enum underlying types remain candidates or unknown.",
+        "#pragma once",
+    ]
+    type_records = []
+    for type_row in selected_types:
+        fields = fields_by_owner.get(type_row["address"], [])
+        functions = functions_by_owner.get(type_row["address"], [])
+        lines, record = stage5.render_type(
+            type_row,
+            fields,
+            functions,
+            fields_by_owner,
+            reflected_types,
+            {"build_version": build_version},
+            type_row["address"] in class_root_addresses | struct_root_addresses,
+            full_export=full_export,
+        )
+        lines = [line.replace("in CP37", "in the U5 Reflection Catalog") for line in lines]
+        add_field_evidence_to_rendered_records(
+            record, fields, fields_by_address, fields_by_address
+        )
+        record["u5_source_evidence"] = type_row.get("u5_source_evidence")
+        record["known_synthetic_exception"] = None
+        exception_note, excluded_count = known_synthetic_exception(type_row, fields, build_version)
+        if exception_note:
+            record["known_synthetic_exception"] = {
+                "status": "PROFILE_SCOPED_EXCEPTION",
+                "reason": exception_note,
+                "excluded_field_count": excluded_count,
+            }
+        type_records.append(record)
+        header_lines.extend(lines)
+
+    detached_lines, detached_records = stage5.render_detached_functions(
+        detached_functions if full_export else [],
+        fields_by_owner,
+    )
+    for function, record in zip(
+        (detached_functions if full_export else []), detached_records
+    ):
+        attach_function_record_evidence(record, function, fields_by_owner)
+    header_lines.extend(detached_lines)
+
+    alias_records = []
+    for alias in function_aliases:
+        if full_export or normalize_address(alias.get("owner_ref")) in selected_addresses:
+            alias_records.append(attach_function_parameters(alias, fields_by_owner))
+            attach_function_record_evidence(alias_records[-1], alias, fields_by_owner)
+
+    enum_lines, rendered_enum_records = stage5.render_enums(selected_enums)
+    header_lines.extend(enum_lines)
+    header_text = "\n".join(header_lines) + "\n"
+    json_payload = {
+        "schema": SDK_SCHEMA,
+        "schema_version": 1,
+        "generator": "universal_sdk_exporter.py",
+        "generator_version": 1,
+        "target_build": build_version,
+        "profile_id": profile.get("profile_id"),
+        "export_mode": mode,
+        "input_identity": {
+            "reflection_catalog": catalog_summary,
+            "uenum_inventory": enum_summary,
+            "registry": manifest.get("source_registry"),
+            "build_identity": manifest.get("build_identity"),
+        },
+        "catalog_record_counts": catalog_summary["record_counts"],
+        "uemum_inventory_record_count": len(enum_rows),
+        "type_category_counts_total": catalog_summary["category_counts"],
+        "selected_type_count": len(type_records),
+        "selected_class_roots": len(class_roots),
+        "selected_struct_roots": len(struct_roots),
+        "dependency_type_count": len(dependency_rows),
+        "field_count": sum(len(item.get("fields", [])) for item in type_records),
+        "function_export_summary": {
+            **function_summary,
+            "rendered_member_functions": sum(len(item.get("functions", [])) for item in type_records),
+            "rendered_detached_functions": len(detached_records),
+            "rendered_alias_records": len(alias_records),
+        },
+        "function_parameter_summary": {
+            "parameter_record_count": sum(
+                len(function.get("parameters", []))
+                for type_record in type_records
+                for function in type_record.get("functions", [])
+            ) + sum(len(function.get("parameters", [])) for function in detached_records),
+            "parameter_roles_status": "NOT_DECODED_FROM_RAW_PROPERTY_FLAGS",
+            "function_abi_status": "NOT_RECONSTRUCTED",
+        },
+        "types": type_records,
+        "detached_functions": detached_records,
+        "function_aliases": alias_records,
+        "enums": rendered_enum_records,
+        "enum_inventory_rows": selected_enums,
+        "required_enum_names": required_enum_names,
+        "missing_enum_names": missing_enum_names,
+        "ambiguous_enum_names": ambiguous_enum_names,
+        "unresolved_type_dependencies": unresolved_dependencies,
+        "inheritance_relations": type_relations,
+        "nested_field_relationships": field_relations,
+        "known_synthetic_exceptions": [
+            item["known_synthetic_exception"]
+            | {"type_name": item["name"], "type_address": item["address"]}
+            for item in type_records if item.get("known_synthetic_exception")
+        ],
+        "confidence_statuses": {
+            "properties_size_0x58": "CANDIDATE_NOT_PROMOTED",
+            "offset_internal_0x44": "CANDIDATE_NOT_PROMOTED",
+            "array_dim_0x2C": "NOT_EXPORTED_BY_U5_CATALOG",
+            "element_size_0x30": "U5_RAW_I32_CANDIDATE",
+            "bool_property_descriptor": "RAW_CANDIDATES_ONLY_NOT_REDECODED_BY_U6",
+            "property_reference_slots": "CANDIDATE_NOT_PROMOTED",
+            "nested_map_name_anomalies": "PRESERVED_AS_RELATIONSHIP_ANOMALIES",
+            "enum_numeric_values": "RAW_SIGNED_INT64_OBSERVATIONS_ONLY",
+            "enum_underlying_type": "UNKNOWN",
+            "enum_cpp_form": "CANDIDATE",
+            "enum_flags_plus_0x54": "UNKNOWN_CANDIDATE",
+            "enum_display_name_function_plus_0x58": "UNKNOWN_CANDIDATE",
+            "ufunction_flags": UNKNOWN_FUNCTION_STATUS,
+            "ufunction_plus_0xD8_member_semantics": UNKNOWN_FUNCTION_STATUS,
+            "ufunction_parameter_roles": "NOT_DECODED_FROM_RAW_PROPERTY_FLAGS",
+            "ufunction_abi": "NOT_RECONSTRUCTED",
+        },
+        "limitations": [
+            "The U5 Reflection Catalog is the sole reflected type/FField source; no CP37/CP38/CP80 SQLite databases are opened.",
+            "The UEnum inventory is read from the same content build and matching Registry identity as the Reflection Catalog.",
+            "UFunction declarations are void placeholders; return/out/const roles and callable ABI are not reconstructed.",
+            "Unknown scalar/pointer meanings and FProperty reference offsets remain candidates unless independently validated.",
+            "PropertiesSize +0x58 and Offset_Internal +0x44 remain candidates, not confirmed allocation/member layout.",
+            "ArrayDim +0x2C is not exported by the U5 Catalog.",
+            "UEnum values are raw signed int64 observations; C++ underlying type and enum flag semantics remain unknown.",
+            "The generated header is not compiler-validated against Unreal headers or the target SDK.",
+            "STAGE5_SDK_EXPORT_AUTHORIZED remains NO; this is a U6 reconstruction/validation artifact.",
+        ],
+        "export_authorization": "U6_RECONSTRUCTION_TEST_NOT_FINAL_STAGE5_SDK_AUTHORIZATION",
+    }
+
+    header_bytes = write_text_output(header_path, header_text, compressed=False)
+    json_bytes = write_json_output(json_path, json_payload, compressed=full_export)
+    readback = validate_output_readback(json_path, build_version, mode)
+    header_readback = (
+        gzip.open(header_path, "rt", encoding="utf-8").read()
+        if header_path.suffix == ".gz"
+        else header_path.read_text(encoding="utf-8")
+    )
+    if not header_readback.startswith("// SILVER PALACE UNIVERSAL SDK EXPORTER — U6\n"):
+        fail("SDK_HEADER_READBACK_SIGNATURE_MISMATCH")
+    if not header_readback.startswith("// SILVER PALACE UNIVERSAL SDK EXPORTER — U6\n") or "#pragma once" not in header_readback:
+        fail("SDK_HEADER_READBACK_CONTENT_MISMATCH")
+    input_core_identity = manifest.get("source_core", {})
+    summary = {
+        "catalog": catalog_summary,
+        "uenum_inventory": enum_summary,
+        "catalog_type_counts": catalog_summary["category_counts"],
+        "selected_types": len(type_records),
+        "selected_fields": readback["fields"],
+        "selected_functions": readback["functions"],
+        "function_aliases": readback["aliases"],
+        "selected_enums": len(rendered_enum_records),
+        "enum_entries": sum(len(item.get("entries", [])) for item in rendered_enum_records),
+        "unresolved_type_dependencies": len(unresolved_dependencies),
+        "missing_enum_names": len(missing_enum_names),
+        "ambiguous_enum_names": len(ambiguous_enum_names),
+        "nested_name_rule_anomalies": catalog_summary["nested_name_rule_anomalies"],
+        "property_link_candidate_rows": catalog_summary["property_link_candidate_rows"],
+        "registry_pointer_candidate_rows": catalog_summary["registry_pointer_candidate_rows"],
+    }
+    report_lines = [
+        "SILVER PALACE UNIVERSAL SDK EXPORTER — U6",
+        "========================================",
+        f"RUN_LOCAL_TIME={datetime.now().astimezone().isoformat(timespec='seconds')}",
+        f"TARGET_BUILD={build_version}",
+        f"PROFILE_ID={profile.get('profile_id')}",
+        f"EXPORT_MODE={mode}",
+        "SDK_OUTPUT_KIND=U6_RECONSTRUCTION_TEST_NOT_FINAL_STAGE5_SDK",
+        "INPUTS_OPENED_READ_ONLY=YES",
+        "SQLITE_OPENED=NO",
+        "CP37_REQUIRED=NO",
+        "CP38_REQUIRED=NO",
+        "CP80_REQUIRED=NO",
+        "",
+        "INPUT IDENTITY",
+        f"U5_CATALOG_PATH={catalog_summary['path']}",
+        f"U5_CATALOG_BYTES={catalog_summary['bytes']}",
+        f"U5_CATALOG_SHA256={catalog_summary['sha256']}",
+        f"U5_CATALOG_SCHEMA={catalog_summary['schema']}",
+        f"UENUM_INVENTORY_PATH={enum_summary['path']}",
+        f"UENUM_INVENTORY_BYTES={enum_summary['bytes']}",
+        f"UENUM_INVENTORY_SHA256={enum_summary['sha256']}",
+        f"UENUM_INVENTORY_SCHEMA={enum_summary['schema']}",
+        f"REGISTRY_SHA256={catalog_summary['registry_sha256']}",
+        f"CORE_BYTES={input_core_identity.get('bytes')}",
+        f"EXECUTABLE_UUID={manifest['build_identity'].get('executable_uuid')}",
+        f"RUNTIME_SLIDE=0x{manifest['build_identity'].get('runtime_slide', 0):X}",
+        "",
+        "REFLECTION CATALOG",
+        f"CATALOG_TYPE_COUNTS={catalog_summary['category_counts']}",
+        f"CATALOG_RECORD_COUNTS={catalog_summary['record_counts']}",
+        f"CHILD_FIELD_REFERENCES={catalog_summary['child_field_references']}",
+        f"UNIQUE_CHILD_FIELD_REFERENCES={catalog_summary['unique_child_field_references']}",
+        f"CATALOG_PARTIAL_ROWS={catalog_summary['partial_rows']}",
+        f"NESTED_NAME_RULE_ANOMALIES={catalog_summary['nested_name_rule_anomalies']}",
+        f"PROPERTY_LINK_CANDIDATE_ROWS={catalog_summary['property_link_candidate_rows']}",
+        f"REGISTRY_POINTER_CANDIDATE_ROWS={catalog_summary['registry_pointer_candidate_rows']}",
+        "",
+        "UENUM INVENTORY",
+        f"UENUM_OBJECTS={enum_summary['records']}",
+        f"UENUM_PAIR_ENTRIES={enum_summary['entries']}",
+        f"UENUM_PAIR_ARRAY_INVALID_ROWS={len(enum_summary['pair_array_invalid_rows'])}",
+        f"UENUM_CPP_TYPE_STATUS_COUNTS={enum_summary['cpp_type_status_counts']}",
+        f"UENUM_PAIR_ARRAY_STATUS_COUNTS={enum_summary['pair_array_status_counts']}",
+        "",
+        "SDK OUTPUT",
+        f"SELECTED_CLASS_ROOTS={len(class_roots)}",
+        f"SELECTED_STRUCT_ROOTS={len(struct_roots)}",
+        f"SELECTED_TYPES={len(type_records)}",
+        f"DEPENDENCY_TYPES={len(dependency_rows)}",
+        f"UNRESOLVED_TYPE_DEPENDENCIES={len(unresolved_dependencies)}",
+        f"RENDERED_FIELDS={readback['fields']}",
+        f"RENDERED_MEMBER_FUNCTIONS={sum(len(item.get('functions', [])) for item in type_records)}",
+        f"RENDERED_DETACHED_FUNCTIONS={len(detached_records)}",
+        f"FUNCTION_ALIAS_CANDIDATES={len(alias_records)}",
+        f"UFUNCTION_INVENTORY_SUMMARY={function_summary}",
+        f"UFUNCTION_PARAMETER_ROLES=NOT_DECODED_FROM_RAW_PROPERTY_FLAGS",
+        f"UFUNCTION_ABI=NOT_RECONSTRUCTED",
+        f"REQUIRED_ENUM_NAMES={len(required_enum_names)}",
+        f"RENDERED_ENUMS={len(rendered_enum_records)}",
+        f"MISSING_ENUM_NAMES={missing_enum_names}",
+        f"AMBIGUOUS_ENUM_NAMES={ambiguous_enum_names}",
+        "",
+        "OUTPUT READBACK",
+        f"HEADER_PATH={header_path}",
+        f"HEADER_BYTES={header_bytes}",
+        f"HEADER_READBACK=PASS",
+        f"JSON_PATH={json_path}",
+        f"JSON_BYTES={json_bytes}",
+        f"JSON_READBACK={readback}",
+        "JSON_SCHEMA_AND_POPULATION_READBACK=PASS",
+        "",
+        "CONFIDENCE / LIMITATIONS",
+        "BOOL_PROPERTY_DESCRIPTOR=RAW_CANDIDATES_ONLY_NOT_REDECODED_BY_U6",
+        "PROPERTIES_SIZE_0x58=CANDIDATE_NOT_PROMOTED",
+        "OFFSET_INTERNAL_0x44=CANDIDATE_NOT_PROMOTED",
+        "ARRAY_DIM_0x2C=NOT_EXPORTED_BY_U5_CATALOG",
+        "ENUM_UNDERLYING_TYPE=UNKNOWN",
+        "ENUM_NUMERIC_VALUES=RAW_SIGNED_INT64_OBSERVATIONS_ONLY",
+        "UFUNCTION_PLUS_0xD8_MEMBER_SEMANTICS=NOT_CAPTURED_IN_U5_CATALOG",
+        "PARAMETER_RETURN_OUT_CONST_ROLES=NOT_DECODED",
+        "FUNCTION_ABI=NOT_RECONSTRUCTED",
+        "GENERATED_HEADER_COMPILER_VALIDATION=NOT_RUN",
+        "STAGE5_SDK_EXPORT_AUTHORIZED=NO",
+        "",
+        "U6_STATUS=IMPLEMENTED_PENDING_DUAL_BUILD_VALIDATION",
+        f"ELAPSED_SECONDS={time.perf_counter() - started:.3f}",
+        f"REPORT_PATH={report_path}",
+    ]
+    report_path.write_text("\n".join(report_lines) + "\n", encoding="utf-8", newline="\n")
+    print("\n".join(report_lines))
+    print(f"HEADER_PATH={header_path}")
+    print(f"JSON_PATH={json_path}")
+    print(f"REPORT_PATH={report_path}")
+    return report_lines
+
+
+def self_test() -> None:
+    if normalize_address("0x10") != "0x10" or normalize_address(16) != "0x10":
+        fail("SELF_TEST_ADDRESS_NORMALIZATION_FAILED")
+    if pointer_target_kind("StructProperty", "+0x70", {"object_class": "ScriptStruct"}) != "USCRIPTSTRUCT":
+        fail("SELF_TEST_STRUCT_REFERENCE_KIND_FAILED")
+    if pointer_target_kind("ByteProperty", "+0x70", {"object_class": "Enum"}) != "UENUM":
+        fail("SELF_TEST_ENUM_REFERENCE_KIND_FAILED")
+    sample_field = {
+        "address": "0x200",
+        "name": "Items",
+        "field_class": "ArrayProperty",
+        "candidate_scalar_values": {"+0x30_i32": 8, "+0x44_i32": 16},
+        "candidate_pointer_values": {"+0x78": "0x300"},
+        "candidate_pointer_targets": [],
+        "raw_field_header_hex": "00",
+        "raw_extension_0x30_to_0x8F_hex": "00",
+        "extension_read_status": "OK",
+        "source_references": [],
+        "owner": {"address": "0x100", "tag": 1},
+        "next": "0x0",
+    }
+    nested_by_parent = {
+        "0x200": [{
+            "relation_kind": "NESTED_FFIELD_CHILD",
+            "source_field_ref": "0x200",
+            "target_field_ref": "0x300",
+            "target_materialized": True,
+            "target_field_name": "Items",
+            "target_field_class": "IntProperty",
+            "slot_offset": "+0x78",
+            "owner_tag": 0,
+            "owner_parent_match": True,
+            "name_rule_match": True,
+            "validation_status": "OWNER_TAG0_PARENT_AND_NAME_VALIDATED",
+        }]
+    }
+    raw_fields = {
+        "0x200": sample_field,
+        "0x300": {
+            **sample_field,
+            "address": "0x300",
+            "name": "Items",
+            "field_class": "IntProperty",
+            "owner": {"address": "0x200", "tag": 0},
+        },
+    }
+    converted = build_legacy_field(sample_field, "0x100", nested_by_parent, raw_fields)
+    if len(converted["nested"]) != 1 or converted["nested"][0]["validation_status"] != NESTED_VALIDATION_FOR_RENDERER:
+        fail("SELF_TEST_NESTED_FIELD_RELATION_CONVERSION_FAILED")
+    if converted["layout"]["array_dim_status"] != "NOT_EXPORTED_BY_U5_CATALOG":
+        fail("SELF_TEST_UNEXPORTED_ARRAY_DIM_STATUS_FAILED")
+    alias_type_rows = {
+        "0x400": {
+            "address": "0x400", "name": "DoThing", "source_category": "UFUNCTION",
+            "object_class": "Function", "outer": {"address": "0x100", "object_class": "Class"},
+            "child_properties": {"field_addresses": ["0x500"]},
+        },
+        "0x401": {
+            "address": "0x401", "name": "DoThing", "source_category": "UFUNCTION",
+            "object_class": "LuaFunction", "outer": {"address": "0x600", "object_class": "LuaOverridesClass"},
+            "child_properties": {"field_addresses": ["0x500"]},
+        },
+    }
+    synthetic_functions = [make_function_record(row) for row in alias_type_rows.values()]
+    canonical, aliases = detect_function_aliases(synthetic_functions, alias_type_rows)
+    if len(canonical) != 1 or len(aliases) != 1 or aliases[0].get("alias_of") != "0x400":
+        fail("SELF_TEST_FUNCTION_ALIAS_EVIDENCE_FAILED")
+    print("U6_SELF_TEST_ADDRESS_NORMALIZATION=PASS")
+    print("U6_SELF_TEST_REFERENCE_KIND_GATES=PASS")
+    print("U6_SELF_TEST_NESTED_RELATION_CONVERSION=PASS")
+    print("U6_SELF_TEST_UNKNOWN_LAYOUT_STATUS=PASS")
+    print("U6_SELF_TEST_FUNCTION_ALIAS_EVIDENCE=PASS")
+    print("U6_SELF_TEST=PASS")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Build-specific Universal SDK exporter using the U5 Reflection Catalog and matched UEnum inventory"
+    )
+    parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--build-version")
+    parser.add_argument("--catalog", type=Path)
+    parser.add_argument("--enum-inventory", type=Path)
+    parser.add_argument("--full", action="store_true")
+    parser.add_argument("--limit-classes", type=int, default=5)
+    parser.add_argument("--limit-structs", type=int, default=5)
+    parser.add_argument("--limit-enums", type=int, default=8)
+    parser.add_argument("--max-fields", type=int, default=80)
+    parser.add_argument("--class-names", nargs="*")
+    parser.add_argument("--struct-names", nargs="*")
+    parser.add_argument("--output-dir", type=Path, default=REPORT_DIR)
+    args = parser.parse_args()
+    if args.self_test:
+        self_test()
+        if args.build_version is None:
+            return 0
+    if args.build_version is None or args.enum_inventory is None:
+        parser.error("--build-version and --enum-inventory are required unless --self-test is used")
+    pin = U5_CATALOG_PINS.get(args.build_version)
+    if pin is None:
+        parser.error(f"unsupported --build-version {args.build_version}")
+    catalog_path = args.catalog or (PROJECT_ROOT / pin["path"])
+    try:
+        export_sdk(
+            args.build_version,
+            catalog_path.expanduser(),
+            args.enum_inventory.expanduser(),
+            args.full,
+            args.limit_classes,
+            args.limit_structs,
+            args.limit_enums,
+            args.max_fields,
+            args.class_names,
+            args.struct_names,
+            args.output_dir.expanduser(),
+        )
+    except Exception as exc:
+        print(f"U6_EXPORT_ERROR={type(exc).__name__}: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
