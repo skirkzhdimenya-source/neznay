@@ -688,7 +688,7 @@ def materialize_nested_fields(
                 "nested_owner_match": owner_match,
                 "nested_name_match": name_match,
             }
-            if signature_ok:
+            if signature_ok and owner_match:
                 nested_fields[pointer] = nested_record
 
             relation.update({
@@ -699,7 +699,7 @@ def materialize_nested_fields(
                 "owner_parent_match": owner_match,
                 "name_rule_expected": expected_name,
                 "name_rule_match": name_match,
-                "target_materialized": bool(signature_ok),
+                "target_materialized": bool(signature_ok and owner_match),
             })
             if not signature_ok:
                 relation["validation_status"] = "FIELD_SIGNATURE_INCOMPLETE"
