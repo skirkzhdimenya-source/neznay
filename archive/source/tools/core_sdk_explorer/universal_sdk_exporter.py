@@ -1204,6 +1204,38 @@ def validate_output_readback(
         for type_row in types
         for function in type_row.get("functions", [])
     ] + detached_functions + payload.get("function_aliases", [])
+    function_addresses = {
+        normalize_address(function.get("address"))
+        for function in all_function_records
+        if normalize_address(function.get("address"))
+    }
+    allowed_type_relation_sources = type_address_set | function_addresses
+    for relation in payload.get("inheritance_relations", []):
+        source = normalize_address(relation.get("source_type_ref"))
+        if source not in allowed_type_relation_sources:
+            fail(f"SDK_JSON_TYPE_RELATION_SOURCE_OUTSIDE_SELECTED_SET={source}")
+    for relation in payload.get("nested_field_relationships", []):
+        source = normalize_address(relation.get("source_field_ref"))
+        target = normalize_address(relation.get("target_field_ref"))
+        if not source or source not in valid_catalog_field_addresses:
+            fail(f"SDK_JSON_FIELD_RELATION_SOURCE_OUTSIDE_U5_CATALOG={source}")
+        if relation.get("target_materialized") and target not in valid_catalog_field_addresses:
+            fail(f"SDK_JSON_FIELD_RELATION_TARGET_OUTSIDE_U5_CATALOG={target}")
+    pointer_candidate_rows = payload.get("u5_pointer_candidate_records", [])
+    for candidate in pointer_candidate_rows:
+        source = normalize_address(candidate.get("source_field_ref"))
+        target = normalize_address(candidate.get("target_address"))
+        if not source or source not in valid_catalog_field_addresses:
+            fail(f"SDK_JSON_POINTER_CANDIDATE_SOURCE_OUTSIDE_U5_CATALOG={source}")
+        if candidate.get("target_in_exported_field_set") and target not in valid_catalog_field_addresses:
+            fail(f"SDK_JSON_POINTER_CANDIDATE_TARGET_OUTSIDE_U5_CATALOG={target}")
+    relationship_summary = payload.get("u5_relationship_readback") or {}
+    if (
+        relationship_summary.get("type_relation_records") != len(payload.get("inheritance_relations", []))
+        or relationship_summary.get("field_relation_records") != len(payload.get("nested_field_relationships", []))
+        or relationship_summary.get("pointer_candidate_records") != len(pointer_candidate_rows)
+    ):
+        fail("SDK_JSON_RELATIONSHIP_READBACK_COUNT_MISMATCH")
     for function in all_function_records:
         for parameter in function.get("parameters", []):
             parameter_address = normalize_address(parameter.get("field_address"))
@@ -1224,6 +1256,9 @@ def validate_output_readback(
             + len(detached_functions),
         "aliases": len(payload.get("function_aliases", [])),
         "unresolved_dependencies": len(payload.get("unresolved_type_dependencies", [])),
+        "type_relationships": len(payload.get("inheritance_relations", [])),
+        "field_relationships": len(payload.get("nested_field_relationships", [])),
+        "pointer_candidates": len(pointer_candidate_rows),
     }
 
 
