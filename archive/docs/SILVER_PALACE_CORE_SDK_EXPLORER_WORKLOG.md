@@ -10897,3 +10897,21 @@ Closure detail: `archive/docs/SILVER_PALACE_STAGE4_METADATA_READINESS_CLOSURE_CP
 ### Next bounded step
 
 After `git pull --ff-only` in `~/neznay`, run the unified CLI with the two existing core files and `--regression`. Save complete stdout/stderr as terminal log, add a finalization receipt to the U7 report directory and the corresponding local mirror, audit repository root entries and unchanged `j.txt`, commit/push only the relevant U7 source/documentation/report/artifact paths, then independently verify GitHub tree, blob SHAs and byte readbacks. Accept U7 only if both build cases, all self-tests, stage readbacks, core immutability and archive checks pass. No Stage 5 SDK export until a separate U7 acceptance decision.
+
+
+## U7 runtime regression — first attempt and corrective changes (2026-12-24)
+
+User-run attempt: run ID `20261224_214745_82527`, Python 3.15.2, existing cores only. U7 self-test suite PASS. Both cases completed U1/U2/U3/U4/U5/U6_ENUM with PASS. U4 exact golden Registry byte-match passed; U5 catalogs passed gzip readback, semantic integrity, completeness, zero partial rows and zero core read failures. U6 UEnum inventory passed for each build: 3,243 records, 3,243/3,243 raw UObject header + FUObjectItem verification, 20,434 pair entries, zero duplicate names and zero core read failures.
+
+U6 SDK failed for both builds because `universal_sdk_exporter.validate_catalog()` applied the canonical golden catalog's compressed byte count/SHA pins to every catalog path for that build. The generated run-scoped `.31` catalog was 36,753,873 bytes vs the canonical fixture's 36,753,885; `.41` was 36,352,915 vs 36,352,898. The failure establishes a gzip artifact mismatch, not a decoded-record or source-core mismatch. The same validator subsequently performs full JSONL schema/index/population checks, type/field relationship referential checks, Registry identity, core read-only identity, and UEnum cross-input same-core checks. Corrective policy: exact byte/SHA pin only for the exact canonical golden catalog path; noncanonical rebuilt catalogs proceed through all existing semantic/provenance checks. Report now emits `U5_CATALOG_FIXTURE_VALIDATION`; self-test covers canonical pin enforcement, regenerated-path scope, and unpinned future build behavior. No size/hash check was removed for canonical golden inputs.
+
+Independent U7 archive defect: `archive_outputs()` wrote the Artifact Manifest after copying the generated report tree into the local mirror. Finalization then attempted a mirror readback before ever copying the new manifest. Added an explicit verified copy before the initial mirror readback; after aggregate append, the existing copy and byte/SHA readback remain.
+
+Code/documentation commits on main:
+- `1c28be03ef40caffc3c6f993bc885a9f0824ce2a` — scope U5 catalog exact-byte fixture pin to canonical golden path; preserve full semantic validation for regenerated paths; add self-tests and report marker.
+- `8360a68607e1b05350d3c06b3ae7195fafb0b082` — copy U7 Artifact Manifest into local mirror before initial readback.
+- README documents fixture policy; plan records first runtime diagnostics and next stage-only U6 SDK checks.
+
+Acceptance state remains: U7 NOT ACCEPTED; first runtime regression FAILED at U6 SDK; Artifact Manifest fix and fixture policy require user-run validation. No new core capture, process attach, live-memory read, game write, IDA change, SQLite access, or ACTIVE_PROFILE switch. Existing cores remain read-only. `STAGE5_SDK_EXPORT_AUTHORIZED=NO`.
+
+Next step: after preserving/pushing the first run's staged reports, run `--only-stage U6_SDK` for `.31` and `.41` using the already-generated catalog and UEnum inventory inputs from this run. This isolates both fixes without repeating U1–U5 core scans. If successful, rerun full dual-core U7 regression for acceptance.
