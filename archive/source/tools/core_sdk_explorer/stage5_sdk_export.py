@@ -1406,6 +1406,8 @@ def render_function(function: dict[str, Any], parameter_fields: list[dict[str, A
         f"target={function.get('native_target_classification')}",
         f"exec target role candidate={function.get('func_exec_target_role_candidate')}",
         f"exec target pointer group size across CP37 population={function.get('func_exec_target_pointer_group_count')}",
+        f"canonical callable role={function.get('canonical_callable_role')}; object class={function.get('object_class')}",
+        f"Outer={function.get('owner_name')} [{function.get('owner_object_class')}] @ {function.get('owner_ref')}",
         f"+0xD8 sidecar={function.get('d8_sidecar_consistency')}",
         f"address status={function.get('implementation_address_status')}",
         f"parameter records={len(params)}; typed candidates are stored in JSON",
@@ -1417,6 +1419,44 @@ def render_function(function: dict[str, Any], parameter_fields: list[dict[str, A
     record = {**function, "parameters": params}
     return declaration, record
 
+
+
+def render_detached_functions(
+    functions: list[dict[str, Any]],
+    fields_by_owner: dict[str, list[dict[str, Any]]],
+) -> tuple[list[str], list[dict[str, Any]]]:
+    if not functions:
+        return [], []
+    lines = [
+        "",
+        "// DETACHED CANONICAL UFUNCTION INVENTORY",
+        "// Unique placeholders preserve canonical callable objects whose Outer is not an exported UCLASS.",
+        "// These are inventory stubs; callable ABI and delegate macro forms remain unconfirmed.",
+        "namespace SPDetachedCallables {",
+    ]
+    records = []
+    for function in functions:
+        parameter_fields = fields_by_owner.get(
+            function.get("parameter_source_ref") or function.get("address"), []
+        )
+        _, record = render_function(function, parameter_fields)
+        address_va = parse_address(function.get("address"))
+        suffix = f"{address_va & 0xFFFFFF:06X}" if address_va is not None else "UNKNOWN"
+        name = cpp_ident(function.get("name"), "UnknownCallable")
+        unique_name = f"{name}_UObject_{suffix}"
+        lines.append(
+            "    // "
+            + comment_text(
+                f"UFunction={function.get('address')}; object_class={function.get('object_class')}; "
+                f"Outer={function.get('owner_name')} [{function.get('owner_object_class')}] "
+                f"@ {function.get('owner_ref')}; parameter source={function.get('parameter_source_ref')}"
+            )
+        )
+        lines.append(f"    void {unique_name}();")
+        record["detached_cpp_declaration_candidate"] = unique_name
+        records.append(record)
+    lines.append("}")
+    return lines, records
 
 def render_type(
     type_row: dict[str, Any], fields: list[dict[str, Any]], functions: list[dict[str, Any]],
@@ -1460,7 +1500,7 @@ def render_type(
         field_records.append(record)
     function_records = []
     for function in functions:
-        param_fields = fields_by_owner.get(function.get("address"), [])
+        param_fields = fields_by_owner.get(function.get("parameter_source_ref") or function.get("address"), [])
         declaration, record = render_function(function, param_fields)
         lines.append(declaration)
         function_records.append(record)
