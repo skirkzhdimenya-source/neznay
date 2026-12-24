@@ -182,6 +182,8 @@ def evaluate_candidate(space, row, raw_tail, start, layout, orientation, pointer
         return {**base, "status": "NULL_NAMES_POINTER"}
     if values_ptr == 0:
         return {**base, "status": "NULL_VALUES_POINTER"}
+    if names_ptr == values_ptr:
+        return {**base, "status": "SHARED_ARRAY_POINTER"}
 
     names_status = cp88.pointer_status(space, names_ptr)
     values_status = cp88.pointer_status(space, values_ptr)
