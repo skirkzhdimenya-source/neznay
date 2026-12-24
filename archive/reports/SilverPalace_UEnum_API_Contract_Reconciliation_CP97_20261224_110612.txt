@@ -1,0 +1,126 @@
+SILVER PALACE UENUM API CONTRACT RECONCILIATION — CP97
+======================================================
+CP92_INPUT=/Users/denisrazuvaev/neznay/archive/data/SilverPalace_UEnum_TArray_FName_Int64_CP92_20261224_095534_38797.jsonl_1a3c79bbfc2738107dc1f4f7ff04489e3b83509c.gz
+CP92_BYTES=454544
+CP92_SHA256=5c0251d4f821cd9772cdabd6e35e4feedbd8096a2def2c3e4734b4fe1fd1fd04
+CP96_INPUT=/Users/denisrazuvaev/neznay/archive/data/SilverPalace_UEnum_Complete_Inventory_CP96_20261224_110011.jsonl.gz
+CP96_BYTES=566332
+CP96_SHA256=5c7b2c5e2809e2da0cc5870c0f1ba20dd3c11df7a55bda85f1e081d274431ca1
+
+LOSSLESS_RECONCILIATION
+CP92_ROWS=3243
+CP96_ROWS=3243
+ORIGINAL_TOP_LEVEL_ROWS_PRESERVED=3243
+ORIGINAL_ENTRY_RECORDS_PRESERVED=20434
+RENDERED_NAME_CANDIDATES_VERIFIED=20434
+UNIQUE_FNAME_IDENTITY_PAIRS=20434
+FNAME_NUMBER_NONZERO=170
+
+OFFICIAL_API_CONTRACT_MATRIX
+NAMES_ARRAY_TYPE_AND_CONCEPT=CORROBORATED_BY_UEnum_SetEnums_SIGNATURE
+NAMES_ARRAY_SIGNATURE=TArray<TPair<FName,int64>>& InNames
+REFERENCE_SET_ENUMS=https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UEnum/SetEnums?lang=en-US
+CPP_FORM_TYPE_AND_MEANING=CORROBORATED_BY_ECppForm_AND_GetCppForm
+CPP_FORM_ENUM_VALUES=Regular,Namespaced,EnumClass
+REFERENCE_CPP_FORM=https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UEnum/ECppForm?lang=en-US
+ENUM_FLAGS_TYPE_AND_CONCEPT=CORROBORATED_BY_EEnumFlags_AND_SetEnums
+ENUM_FLAGS_DOCUMENTED_VALUES=0x1 Flags; 0x2 NewerVersionExists
+REFERENCE_ENUM_FLAGS=https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/EEnumFlags
+INT64_VALUE_SEMANTICS=CORROBORATED_AS_ENUM_VALUE_NOT_ARRAY_INDEX
+INDEX_AND_VALUE_MAY_DIFFER; ENUMS_MAY_BE_SPARSE
+REFERENCE_INDEX_BY_VALUE=https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UEnum/GetIndexByValue
+BITFIELD_RENDERING=DOCUMENTED_FOR_UENUM_FLAGS; DOES_NOT_PROVE_ANY_TARGET_ENUM_IS_A_BITFIELD
+REFERENCE_BITFIELD_STRING=https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UEnum/GetValueOrBitfieldAsString?lang=en-US
+FNAME_NUMBER_DISPLAY_RULE=DOCUMENTED_INTERNAL_NUMBER_IS_ONE_MORE_THAN_DISPLAY_SUFFIX
+REFERENCE_FNAME_NUMBER=https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/FMemoryImageName
+AUTHORED_NAME_LOOKUP_API=DOCUMENTED; DOES_NOT_IDENTIFY_TARGET_DISPLAY_NAME_FUNCTION_POINTER
+REFERENCE_AUTHORED_NAME=https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UEnum/GetAuthoredNameStringByIndex?lang=en-US
+
+TARGET_MEMORY_LAYOUT_CONFIDENCE
+UENUM_NAMES_ARRAY_AT_PLUS_0x40=MEMORY_CANDIDATE; TYPE_AND_ELEMENT_CONTRACT_API_CORROBORATED
+UENUM_CPP_FORM_AT_PLUS_0x50=MEMORY_CANDIDATE; SEMANTIC_TYPE_API_CORROBORATED
+UENUM_ENUM_FLAGS_AT_PLUS_0x54=MEMORY_CANDIDATE; SEMANTIC_TYPE_API_CORROBORATED
+UENUM_CPP_TYPE_FSTRING_AT_PLUS_0x30=CP92_CP91_MEMORY_CANDIDATE; NOT_PROMOTED_BY_THE_API_CONTRACT_CHECK
+UENUM_DISPLAY_NAME_FN_AT_PLUS_0x58=UNCONFIRMED_MEMORY_CANDIDATE
+UENUM_TPAIR_ELEMENT_BYTE_LAYOUT=NOT_PROVEN_BY_API_SIGNATURE
+FNAME_SECOND_WORD_AS_TARGET_FNAME_NUMBER=DISPLAY_RULE_CORROBORATED; TARGET_WORD_OFFSET_STILL_MEMORY_CANDIDATE
+UOBJECT_ALLOCATION_EXTENT=NOT_VALIDATED
+
+UNDERLYING_TYPE_FOLLOWUP
+UE_5_8_SETENUMS_OVERLOAD_INCLUDES_EUnderlyingType
+REFERENCE_SET_ENUMS_OVERLOAD=https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/CoreUObject/UEnum/SetEnums?lang=en-US
+CP92_READ_RANGE=+0x30..+0x5F
+CP92_DID_NOT_READ_UENUM_BYTES_AT_OR_AFTER_PLUS_0x60
+UNDERLYING_TYPE_TARGET_OFFSET_AND_PRESENCE=UNKNOWN_NOT_INFERRED
+API_VERSION_CAUTION=UE_5_8_DOCUMENTATION_IS_A_CONTRACT_REFERENCE_NOT_PROOF_OF_TARGET_ENGINE_VERSION
+
+OBSERVED_INVENTORY_COUNTS
+UENUM_CLASS_COUNTS={'Enum': 3232, 'UserDefinedEnum': 11}
+CPP_FORM_COUNTS={'EnumClass': 2658, 'Namespaced': 258, 'Regular': 327}
+CPP_TYPE_STATUS_COUNTS={'DECODED_UTF16': 3231, 'NULL_DATA_POINTER': 12}
+PAIR_ARRAY_STATUS_COUNTS={'ALL_PAIR_NAMES_VALID': 3241, 'EMPTY_ARRAY': 2}
+FNAME_NUMBER_RAW_COUNTS={0: 20264, 1: 11, 2: 27, 3: 14, 4: 8, 5: 11, 6: 8, 7: 7, 8: 7, 9: 10, 10: 7, 11: 5, 12: 1, 13: 1, 14: 1, 15: 1, 16: 2, 17: 6, 18: 1, 21: 1, 31: 1, 33: 3, 61: 2, 65: 6, 73: 1, 81: 1, 97: 2, 129: 5, 256: 1, 257: 5, 513: 5, 1025: 4, 2049: 3, 4097: 2}
+ENUM_FLAGS_CANDIDATE_RAW_COUNTS={0: 3239, 1: 4}
+DISPLAY_NAME_FN_CANDIDATE_RAW_COUNTS={'0x0': 3243}
+ROWS_WITH_NONSEQUENTIAL_ENUM_VALUES=226
+ROWS_WITH_DUPLICATE_ENUM_VALUES=31
+DUPLICATE_ENUM_VALUE_OCCURRENCES=51
+ROWS_WITH_NEGATIVE_VALUES=12
+NEGATIVE_VALUES=12
+ROWS_WITH_VALUES_OUTSIDE_INT32=4
+VALUES_OUTSIDE_INT32=35
+ROWS_ALL_VALUES_POSITIVE_POWERS_OF_TWO=1
+ENUMS_WITH_ENUM_FLAGS_CANDIDATE_RAW_ONE=['EKawaiiPhysicsCollisionLimitGroup', 'ECharacterBodyState', 'ESPBattleShoutSpecialState', 'ESPMoveActionGenre']
+EMPTY_ARRAY_ENUMS=['Default__Enum', 'Default__UserDefinedEnum']
+
+NUMBERED_FNAME_EXAMPLES
+EPixelFormat: 'PF_PLATFORM_HDR' + Number=1 -> 'PF_PLATFORM_HDR_0'
+EPixelFormat: 'PF_PLATFORM_HDR' + Number=2 -> 'PF_PLATFORM_HDR_1'
+EPixelFormat: 'PF_PLATFORM_HDR' + Number=3 -> 'PF_PLATFORM_HDR_2'
+ESlatePostRT: 'ESlatePostRT::ESlatePostRT' + Number=1 -> 'ESlatePostRT::ESlatePostRT_0'
+ESlatePostRT: 'ESlatePostRT::ESlatePostRT' + Number=2 -> 'ESlatePostRT::ESlatePostRT_1'
+ESlatePostRT: 'ESlatePostRT::ESlatePostRT' + Number=3 -> 'ESlatePostRT::ESlatePostRT_2'
+ESlatePostRT: 'ESlatePostRT::ESlatePostRT' + Number=4 -> 'ESlatePostRT::ESlatePostRT_3'
+ESlatePostRT: 'ESlatePostRT::ESlatePostRT' + Number=5 -> 'ESlatePostRT::ESlatePostRT_4'
+ERendererStencilMask: 'ERendererStencilMask::ERSM' + Number=256 -> 'ERendererStencilMask::ERSM_255'
+ERendererStencilMask: 'ERendererStencilMask::ERSM' + Number=2 -> 'ERendererStencilMask::ERSM_1'
+ERendererStencilMask: 'ERendererStencilMask::ERSM' + Number=3 -> 'ERendererStencilMask::ERSM_2'
+ERendererStencilMask: 'ERendererStencilMask::ERSM' + Number=5 -> 'ERendererStencilMask::ERSM_4'
+ERendererStencilMask: 'ERendererStencilMask::ERSM' + Number=9 -> 'ERendererStencilMask::ERSM_8'
+ERendererStencilMask: 'ERendererStencilMask::ERSM' + Number=17 -> 'ERendererStencilMask::ERSM_16'
+ERendererStencilMask: 'ERendererStencilMask::ERSM' + Number=33 -> 'ERendererStencilMask::ERSM_32'
+ERendererStencilMask: 'ERendererStencilMask::ERSM' + Number=65 -> 'ERendererStencilMask::ERSM_64'
+ERendererStencilMask: 'ERendererStencilMask::ERSM' + Number=129 -> 'ERendererStencilMask::ERSM_128'
+ERayTracingGroupCullingPriority: 'ERayTracingGroupCullingPriority::CP' + Number=2 -> 'ERayTracingGroupCullingPriority::CP_1'
+ERayTracingGroupCullingPriority: 'ERayTracingGroupCullingPriority::CP' + Number=3 -> 'ERayTracingGroupCullingPriority::CP_2'
+ERayTracingGroupCullingPriority: 'ERayTracingGroupCullingPriority::CP' + Number=4 -> 'ERayTracingGroupCullingPriority::CP_3'
+ERayTracingGroupCullingPriority: 'ERayTracingGroupCullingPriority::CP' + Number=6 -> 'ERayTracingGroupCullingPriority::CP_5'
+ERayTracingGroupCullingPriority: 'ERayTracingGroupCullingPriority::CP' + Number=7 -> 'ERayTracingGroupCullingPriority::CP_6'
+ERayTracingGroupCullingPriority: 'ERayTracingGroupCullingPriority::CP' + Number=8 -> 'ERayTracingGroupCullingPriority::CP_7'
+EMediaSoundComponentFFTSize: 'EMediaSoundComponentFFTSize::Min' + Number=65 -> 'EMediaSoundComponentFFTSize::Min_64'
+EMediaSoundComponentFFTSize: 'EMediaSoundComponentFFTSize::Small' + Number=257 -> 'EMediaSoundComponentFFTSize::Small_256'
+EMediaSoundComponentFFTSize: 'EMediaSoundComponentFFTSize::Medium' + Number=513 -> 'EMediaSoundComponentFFTSize::Medium_512'
+EMediaSoundComponentFFTSize: 'EMediaSoundComponentFFTSize::Large' + Number=1025 -> 'EMediaSoundComponentFFTSize::Large_1024'
+ESoundWaveFFTSize: 'ESoundWaveFFTSize::VerySmall' + Number=65 -> 'ESoundWaveFFTSize::VerySmall_64'
+ESoundWaveFFTSize: 'ESoundWaveFFTSize::Small' + Number=257 -> 'ESoundWaveFFTSize::Small_256'
+ESoundWaveFFTSize: 'ESoundWaveFFTSize::Medium' + Number=513 -> 'ESoundWaveFFTSize::Medium_512'
+ESoundWaveFFTSize: 'ESoundWaveFFTSize::Large' + Number=1025 -> 'ESoundWaveFFTSize::Large_1024'
+ESoundWaveFFTSize: 'ESoundWaveFFTSize::VeryLarge' + Number=2049 -> 'ESoundWaveFFTSize::VeryLarge_2048'
+ETextureRenderTargetSampleCount: 'ETextureRenderTargetSampleCount::RTSC' + Number=2 -> 'ETextureRenderTargetSampleCount::RTSC_1'
+ETextureRenderTargetSampleCount: 'ETextureRenderTargetSampleCount::RTSC' + Number=3 -> 'ETextureRenderTargetSampleCount::RTSC_2'
+ETextureRenderTargetSampleCount: 'ETextureRenderTargetSampleCount::RTSC' + Number=5 -> 'ETextureRenderTargetSampleCount::RTSC_4'
+ETextureRenderTargetSampleCount: 'ETextureRenderTargetSampleCount::RTSC' + Number=9 -> 'ETextureRenderTargetSampleCount::RTSC_8'
+EPowerUsageFrameRateLock: 'EPowerUsageFrameRateLock::PUFRL' + Number=21 -> 'EPowerUsageFrameRateLock::PUFRL_20'
+EPowerUsageFrameRateLock: 'EPowerUsageFrameRateLock::PUFRL' + Number=31 -> 'EPowerUsageFrameRateLock::PUFRL_30'
+EPowerUsageFrameRateLock: 'EPowerUsageFrameRateLock::PUFRL' + Number=61 -> 'EPowerUsageFrameRateLock::PUFRL_60'
+EIOSVersion: 'EIOSVersion::IOS' + Number=16 -> 'EIOSVersion::IOS_15'
+
+CONCLUSIONS
+The TArray<TPair<FName,int64>> and ECppForm semantics are independently supported by official Unreal API declarations.
+The official API supports treating the second TPair component as an int64 enum value; it explicitly warns that enum value and array index may differ.
+The EEnumFlags concept is documented, but CP92's +0x54 raw word remains an offset candidate until target binary or memory use confirms it.
+The display-name FName suffix conversion is documented, but CP97 still treats its target-memory source word as a candidate.
+CP97 does not infer a target UEnum member offset from API argument order.
+No target engine version, UObject extent, field offset beyond +0x5F, or display-name function pointer is promoted.
+No core dump, SQLite database, live process, or IDA database is opened or modified.
+CP97_STATUS=PASS
