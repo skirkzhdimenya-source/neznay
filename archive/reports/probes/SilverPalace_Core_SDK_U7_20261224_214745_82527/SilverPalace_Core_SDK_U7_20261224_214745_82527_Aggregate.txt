@@ -1,0 +1,63 @@
+SILVER PALACE UNIVERSAL CORE SDK EXPLORER — U7 AGGREGATE
+========================================================
+RUN_LOCAL_TIME=2026-12-24T21:50:23+01:00
+RUN_ID=20261224_214745_82527
+PIPELINE_MODE=REGRESSION
+ONLY_STAGE=NONE
+CASE_COUNT=2
+CASE_PASS_COUNT=0
+CASE_FAIL_COUNT=2
+U7_PIPELINE_STATUS=FAILED
+SELF_TEST_SUITE_STATUS=PASS
+U7_SDK_STAGE=U6_RECONSTRUCTION_PREVIEW
+GENERATED_HEADER_COMPILER_VALIDATION=NOT_RUN
+STAGE5_SDK_EXPORT_AUTHORIZED=NO
+CORE_ACCESS=READ_ONLY_MMAP
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+GAME_MEMORY_WRITTEN=NO
+CORE_MODIFIED=NO
+NEW_CORE_CAPTURE=NO
+IDA_CHANGED=NO
+SQLITE_OPENED=NO
+ACTIVE_PROFILE_CHANGED=NO
+CORE_FILE_METADATA_UNCHANGED=YES
+
+CASE RESULTS
+CASE build=1.0.0.31 status=FAILED core=/Users/denisrazuvaev/sp.multikey.core slide=UNKNOWN
+CASE_ERROR=1.0.0.31 ExportError: U5_CATALOG_FIXTURE_SIZE_MISMATCH=36753873!=36753885
+CASE_FAILURE_REPORT=1.0.0.31 /Users/denisrazuvaev/neznay/archive/reports/probes/SilverPalace_Core_SDK_U7_20261224_214745_82527/1.0.0.31/U6_SDK_Failure_1.0.0.31.txt
+STAGE build=1.0.0.31 name=U1 status=PASS report=/Users/denisrazuvaev/neznay/archive/reports/probes/SilverPalace_Core_SDK_U7_20261224_214745_82527/1.0.0.31/U1_Core_Reader_1.0.0.31.txt
+STAGE build=1.0.0.31 name=U2 status=PASS report=/Users/denisrazuvaev/neznay/archive/reports/probes/SilverPalace_Core_SDK_U7_20261224_214745_82527/1.0.0.31/U2_Build_Detector_1.0.0.31.txt
+STAGE build=1.0.0.31 name=U3 status=PASS report=/Users/denisrazuvaev/neznay/archive/reports/probes/SilverPalace_Core_SDK_U7_20261224_214745_82527/1.0.0.31/U3_UObject_FName_Scanner_1.0.0.31.txt
+STAGE build=1.0.0.31 name=U4 status=PASS report=/Users/denisrazuvaev/neznay/archive/reports/probes/SilverPalace_Core_SDK_U7_20261224_214745_82527/1.0.0.31/U4_Registry_Recheck_1.0.0.31.txt
+STAGE build=1.0.0.31 name=U5 status=PASS report=/Users/denisrazuvaev/neznay/archive/reports/probes/SilverPalace_Core_SDK_U7_20261224_214745_82527/1.0.0.31/U5_Reflection_Catalog_1.0.0.31.txt
+STAGE build=1.0.0.31 name=U6_ENUM status=PASS report=/Users/denisrazuvaev/neznay/archive/reports/probes/SilverPalace_Core_SDK_U7_20261224_214745_82527/1.0.0.31/U6_UEnum_Inventory_1.0.0.31.txt
+STAGE build=1.0.0.31 name=U6_SDK status=FAILED report=/Users/denisrazuvaev/neznay/archive/reports/probes/SilverPalace_Core_SDK_U7_20261224_214745_82527/1.0.0.31/U6_SDK_Failure_1.0.0.31.txt
+CASE build=1.0.0.41 status=FAILED core=/Users/denisrazuvaev/sp.multikey_1.0.0.41_full.core slide=UNKNOWN
+CASE_ERROR=1.0.0.41 ExportError: U5_CATALOG_FIXTURE_SIZE_MISMATCH=36352915!=36352898
+CASE_FAILURE_REPORT=1.0.0.41 /Users/denisrazuvaev/neznay/archive/reports/probes/SilverPalace_Core_SDK_U7_20261224_214745_82527/1.0.0.41/U6_SDK_Failure_1.0.0.41.txt
+STAGE build=1.0.0.41 name=U1 status=PASS report=/Users/denisrazuvaev/neznay/archive/reports/probes/SilverPalace_Core_SDK_U7_20261224_214745_82527/1.0.0.41/U1_Core_Reader_1.0.0.41.txt
+STAGE build=1.0.0.41 name=U2 status=PASS report=/Users/denisrazuvaev/neznay/archive/reports/probes/SilverPalace_Core_SDK_U7_20261224_214745_82527/1.0.0.41/U2_Build_Detector_1.0.0.41.txt
+STAGE build=1.0.0.41 name=U3 status=PASS report=/Users/denisrazuvaev/neznay/archive/reports/probes/SilverPalace_Core_SDK_U7_20261224_214745_82527/1.0.0.41/U3_UObject_FName_Scanner_1.0.0.41.txt
+STAGE build=1.0.0.41 name=U4 status=PASS report=/Users/denisrazuvaev/neznay/archive/reports/probes/SilverPalace_Core_SDK_U7_20261224_214745_82527/1.0.0.41/U4_Registry_Recheck_1.0.0.41.txt
+STAGE build=1.0.0.41 name=U5 status=PASS report=/Users/denisrazuvaev/neznay/archive/reports/probes/SilverPalace_Core_SDK_U7_20261224_214745_82527/1.0.0.41/U5_Reflection_Catalog_1.0.0.41.txt
+STAGE build=1.0.0.41 name=U6_ENUM status=PASS report=/Users/denisrazuvaev/neznay/archive/reports/probes/SilverPalace_Core_SDK_U7_20261224_214745_82527/1.0.0.41/U6_UEnum_Inventory_1.0.0.41.txt
+STAGE build=1.0.0.41 name=U6_SDK status=FAILED report=/Users/denisrazuvaev/neznay/archive/reports/probes/SilverPalace_Core_SDK_U7_20261224_214745_82527/1.0.0.41/U6_SDK_Failure_1.0.0.41.txt
+
+ARCHIVE
+LOCAL_ARCHIVE_ROOT=/Users/denisrazuvaev/SilverPalace_Core_SDK_Archive/U7_20261224_214745_82527
+ARTIFACT_MANIFEST=/Users/denisrazuvaev/neznay/archive/reports/probes/SilverPalace_Core_SDK_U7_20261224_214745_82527/SilverPalace_Core_SDK_U7_20261224_214745_82527_Artifact_Manifest.txt
+LOCAL_GENERATED_FILES=18
+LOCAL_DEPENDENCY_FILES=18
+LOCAL_ARCHIVE_READBACK=PASS
+GITHUB_ARCHIVE_STATUS=PENDING_USER_GIT_PUSH
+INDIVIDUAL_GITHUB_FILE_LIMIT_BYTES=52428800
+
+KNOWN LIMITATIONS
+U6 output is a reconstruction preview, not final Stage 5 SDK.
+C++ identifier collisions remain recorded; namespace/suffix policy is not implemented.
+Generated header compiler validation was not run.
+Unknown UEnum/UFunction/property semantics remain raw or candidate as in U6.
+STAGE5_SDK_EXPORT_AUTHORIZED=NO
+U7_PIPELINE_STATUS=FAILED

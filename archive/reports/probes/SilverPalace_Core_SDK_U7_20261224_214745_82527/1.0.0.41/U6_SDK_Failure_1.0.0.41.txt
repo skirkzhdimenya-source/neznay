@@ -1,0 +1,33 @@
+SILVER PALACE U7 U6_SDK FAILURE
+BUILD_VERSION=1.0.0.41
+CORE_PATH=/Users/denisrazuvaev/sp.multikey_1.0.0.41_full.core
+ERROR=ExportError: U5_CATALOG_FIXTURE_SIZE_MISMATCH=36352915!=36352898
+TRACEBACK:
+Traceback (most recent call last):
+  File "/Users/denisrazuvaev/neznay/archive/source/tools/core_sdk_explorer/universal_core_sdk_explorer.py", line 830, in run_case
+    lines, values, sdk_paths = run_u6_sdk(
+                               ~~~~~~~~~~^
+        version, catalog_path, enum_path, sdk_dir
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/denisrazuvaev/neznay/archive/source/tools/core_sdk_explorer/universal_core_sdk_explorer.py", line 603, in run_u6_sdk
+    lines = universal_sdk_exporter.export_sdk(
+        version,
+    ...<8 lines>...
+        output_dir,
+    )
+  File "/Users/denisrazuvaev/neznay/archive/source/tools/core_sdk_explorer/universal_sdk_exporter.py", line 1746, in export_sdk
+    manifest, source_types, source_fields, type_relations, field_relations, pointer_candidates, catalog_summary = validate_catalog(
+                                                                                                                  ~~~~~~~~~~~~~~~~^
+        catalog_path, build_version, profile
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/denisrazuvaev/neznay/archive/source/tools/core_sdk_explorer/universal_sdk_exporter.py", line 549, in validate_catalog
+    fail(f"U5_CATALOG_FIXTURE_SIZE_MISMATCH={catalog_bytes}!={fixture['bytes']}")
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/denisrazuvaev/neznay/archive/source/tools/core_sdk_explorer/universal_sdk_exporter.py", line 64, in fail
+    raise ExportError(message)
+universal_sdk_exporter.ExportError: U5_CATALOG_FIXTURE_SIZE_MISMATCH=36352915!=36352898
+CORE_FILE_UNCHANGED=YES
