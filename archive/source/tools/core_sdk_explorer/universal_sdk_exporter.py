@@ -757,6 +757,8 @@ def validate_enum_inventory(
             enum_class = row.get("class")
             if enum_class not in {"Enum", "UserDefinedEnum"}:
                 fail(f"UENUM_INVENTORY_INVALID_CLASS={enum_class!r}")
+            if not uenum_inventory.enum_tail_matches_record(row):
+                fail(f"UENUM_INVENTORY_RAW_TAIL_FIELD_MISMATCH={row.get('enum')!r}")
             object_address = normalize_address(row.get("object_va"))
             if not isinstance(enum_name, str) or not enum_name:
                 fail(f"UENUM_INVENTORY_INVALID_NAME={enum_name!r}")
@@ -1482,6 +1484,8 @@ def validate_output_readback(
             fail(f"SDK_JSON_RAW_UENUM_OBJECT_ADDRESS_DUPLICATE={enum_address!r}")
         if enum_row.get("registry_item_verification") != "VERIFIED":
             fail(f"SDK_JSON_RAW_UENUM_REGISTRY_RECIPROCITY_MISSING={enum_name}")
+        if not uenum_inventory.enum_tail_matches_record(enum_row):
+            fail(f"SDK_JSON_RAW_UENUM_TAIL_FIELD_MISMATCH={enum_name}")
         if not isinstance(enum_row.get("registry_object_header_raw_hex"), str) or len(enum_row["registry_object_header_raw_hex"]) != 80:
             fail(f"SDK_JSON_RAW_UENUM_OBJECT_HEADER_MISSING={enum_name}")
         if not isinstance(enum_row.get("fuobject_item_raw_hex"), str):
