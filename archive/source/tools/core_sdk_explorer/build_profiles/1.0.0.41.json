@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "profile_id": "silverpalace-content-1.0.0.41",
+  "application_id": "com.elementagames.silverpalace.apple",
+  "content_build_version": "1.0.0.41",
+  "version_marker_policy": "EXTERNAL_MARKER_REQUIRED",
+  "binary_identity": {
+    "executable_basename": "SilverPalaceClient",
+    "uuid": "149022eb5fdb350f8818f8ab7ae9daa0",
+    "cpu_type": 268435468,
+    "file_type": 2,
+    "preferred_text_base": 4294967296,
+    "path_suffix": "/com.elementagames.silverpalace.apple.app/SilverPalaceClient"
+  },
+  "evidence": [
+    {
+      "kind": "archived_build_identity_probe",
+      "path": "archive/reports/probes/SilverPalace_Build_Identity_1.0.0.41_20261224_155935.txt",
+      "detail": "The captured environment recorded the Normal-1.0.0.41-001 content directory; this is external content-build evidence, not a value embedded in the Mach-O core."
+    },
+    {
+      "kind": "core_reader_regression",
+      "path": "archive/reports/probes/SilverPalace_Core_Reader_U1_20261224_174702.txt",
+      "detail": "Embedded SilverPalaceClient UUID, ARM64 identity and preferred text base validated from the 1.0.0.41 reference core."
+    }
+  ],
+  "limitations": [
+    "The embedded executable identity is shared with the 1.0.0.31 reference core.",
+    "The content build version cannot be inferred from this Mach-O core identity alone; an external build-version marker is mandatory."
+  ]
+}
