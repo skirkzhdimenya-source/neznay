@@ -521,6 +521,7 @@ def run_u5(
     require_zero(values, "CORE_READ_FAILURES", "U5")
     if values.get("CATALOG_SHA256") != sha256_file(output_path):
         fail("U5_CATALOG_SHA256_REPORT_READBACK_MISMATCH")
+    require_value(values, "CATALOG_BYTES", str(output_path.stat().st_size), "U5")
     return lines, values, output_path
 
 
@@ -545,6 +546,7 @@ def run_u6_enum(
     require_zero(values, "CORE_READ_FAILURES", "U6_ENUM")
     if values.get("INVENTORY_SHA256") != sha256_file(output_path):
         fail("U6_ENUM_SHA256_REPORT_READBACK_MISMATCH")
+    require_value(values, "INVENTORY_BYTES", str(output_path.stat().st_size), "U6_ENUM")
     return lines, values, output_path
 
 
@@ -688,6 +690,8 @@ def run_case(
             )
             slide = assert_identity("U4", values, profile, slide)
             assert_core_path(values, core_path, "U4")
+            require_value(values, "CORE_BYTES", str(before[2]), "U4")
+            require_value(values, "CORE_MTIME_NS", str(before[3]), "U4")
             if normalize_path(values.get("DATASET_PATH", "")) != normalize_path(golden):
                 fail("U4_DID_NOT_REUSE_CANONICAL_GOLDEN_REGISTRY")
             save_stage("U4", lines, values, u4_report)
@@ -712,6 +716,8 @@ def run_case(
             )
             slide = assert_identity("U5", values, profile, slide)
             assert_core_path(values, core_path, "U5")
+            require_value(values, "CORE_BYTES", str(before[2]), "U5")
+            require_value(values, "CORE_MTIME_NS", str(before[3]), "U5")
             require_value(values, "REGISTRY_PATH", normalize_path(registry_path), "U5")
             save_stage("U5", lines, values, u5_report)
             record["artifacts"].append(file_record(catalog_path))
@@ -731,6 +737,7 @@ def run_case(
             )
             slide = assert_identity("U6_ENUM", values, profile, slide)
             assert_core_path(values, core_path, "U6_ENUM")
+            require_value(values, "CORE_BYTES", str(before[2]), "U6_ENUM")
             require_value(values, "REGISTRY_SHA256", str(profile["registry_dataset"]["sha256"]), "U6_ENUM")
             save_stage("U6_ENUM", lines, values, enum_report)
             record["artifacts"].append(file_record(enum_path))
@@ -762,6 +769,9 @@ def run_case(
             assert_core_path(values, core_path, "U6_SDK")
             require_value(values, "CORE_BYTES", str(before[2]), "U6_SDK")
             require_value(values, "CORE_MTIME_NS", str(before[3]), "U6_SDK")
+            require_value(values, "U5_CATALOG_SHA256", sha256_file(catalog_path), "U6_SDK")
+            require_value(values, "UENUM_INVENTORY_SHA256", sha256_file(enum_path), "U6_SDK")
+            require_value(values, "REGISTRY_SHA256", str(profile["registry_dataset"]["sha256"]), "U6_SDK")
             save_stage("U6_SDK", lines, values, sdk_paths["REPORT_PATH"])
             for key, path in sdk_paths.items():
                 record["artifacts"].append(file_record(path))
@@ -787,7 +797,7 @@ def run_case(
         except Exception as stat_exc:
             record["core_unchanged"] = False
             record["core_stat_error"] = str(stat_exc)
-        raise
+        return record
 
 
 def validate_case_set(cases: list[tuple[str, Path]], regression: bool, only_stage: str | None) -> None:
