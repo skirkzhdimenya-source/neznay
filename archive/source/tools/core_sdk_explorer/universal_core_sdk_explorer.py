@@ -637,11 +637,10 @@ def run_case(
     try:
         profiles = build_detector.load_profiles(profiles_dir)
         profile = None
-        if only_stage not in ("U1", "U2"):
-            matches = [item for item in profiles if item.get("content_build_version") == version]
-            profile = matches[0] if len(matches) == 1 else None
-            if profile is not None:
-                validate_profile_input(profile, version)
+        matches = [item for item in profiles if item.get("content_build_version") == version]
+        profile = matches[0] if len(matches) == 1 else None
+        if profile is not None:
+            validate_profile_input(profile, version)
 
         if only_stage in (None, "U1"):
             record["active_stage"] = "U1"
@@ -666,7 +665,12 @@ def run_case(
                 raise StageRejected(
                     f"U2_PROFILE_REJECTED status={u2_status} reason={values.get('PROFILE_REASON')}"
                 )
-            slide = values["MAIN_EXECUTABLE_RUNTIME_SLIDE"]
+            if profile is None:
+                raise StageRejected(f"U2_SELECTED_PROFILE_NOT_PRESENT_IN_PROFILE_DIRECTORY version={version}")
+            slide = assert_identity("U2", values, profile, None)
+            assert_core_path(values, core_path, "U2")
+            require_value(values, "CORE_BYTES", str(before[2]), "U2")
+            require_value(values, "CORE_MTIME_NS", str(before[3]), "U2")
             record.pop("active_stage", None)
             if only_stage == "U2":
                 record["runtime_slide"] = slide
@@ -676,10 +680,16 @@ def run_case(
         else:
             slide = None
 
+        if only_stage not in ("U1", "U2") and profile is None:
+            record["active_stage"] = "PROFILE_PREFLIGHT"
+            fail(f"BUILD_PROFILE_NOT_UNIQUE version={version}")
+
         if only_stage in (None, "U3"):
             record["active_stage"] = "U3"
             lines, values, summary = run_u3(core_path, version, profiles_dir)
             slide = assert_identity("U3", values, profile, slide)
+            assert_core_path(values, core_path, "U3")
+            require_value(values, "CORE_BYTES", str(before[2]), "U3")
             require_value(values, "CONTENT_BUILD_VERSION_SOURCE", "CLI_SUPPLIED_NOT_READ_FROM_CORE", "U3")
             save_stage("U3", lines, values, report_dir / f"U3_UObject_FName_Scanner_{version}.txt")
             record.pop("active_stage", None)
