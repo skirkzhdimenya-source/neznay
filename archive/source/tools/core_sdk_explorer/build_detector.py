@@ -9,14 +9,14 @@ import time
 from pathlib import Path
 from typing import Any
 
-from core_reader import CoreFile, CoreFormatError
+from core_reader import CoreFile
 
 PROJECT_ROOT = Path(__file__).resolve().parents[4]
 DEFAULT_PROFILES_DIR = Path(__file__).resolve().parent / "build_profiles"
 REPORT_DIR = PROJECT_ROOT / "archive" / "reports" / "probes"
 MAIN_IMAGE_BASENAME = "SilverPalaceClient"
 PROFILE_SCHEMA_VERSION = 1
-VERSION_PATTERN = re.compile(r"^\\d+(?:\\.\\d+){2,3}$")
+VERSION_PATTERN = re.compile(r"^\d+(?:\.\d+){2,3}$")
 
 
 class BuildDetectionError(ValueError):
@@ -352,7 +352,7 @@ def self_test() -> None:
     print("BUILD_DETECTOR_UNKNOWN_BINARY_REJECTION_SELF_TEST=PASS")
 
 
-def inspect_core(core_path: Path, profiles_dir: Path, requested_version: str | None) -> list[str]:
+def inspect_core(core_path: Path, profiles_dir: Path, requested_version: str | None) -> tuple[list[str], str]:
     profiles = load_profiles(profiles_dir)
     with CoreFile(core_path) as core:
         if core.image_infos.get("status") != "OK":
