@@ -854,12 +854,9 @@ def attach_function_record_evidence(
     fields_by_owner: dict[str, list[dict[str, Any]]],
 ) -> None:
     source_fields = fields_by_owner.get(function.get("parameter_source_ref") or function.get("address"), [])
-    source_by_address = {normalize_address(row.get("address")): row for row in source_fields}
-    for parameter in record.get("parameters", []):
-        address = normalize_address(parameter.get("field_address"))
-        source = source_by_address.get(address)
-        if source:
-            parameter["u5_source_evidence"] = make_u5_field_evidence(source)
+    for parameter, source in zip(record.get("parameters", []), source_fields):
+        parameter["field_address"] = source.get("address")
+        parameter["u5_source_evidence"] = make_u5_field_evidence(source)
     record["u5_function_evidence"] = function.get("u5_source_evidence")
 
 
@@ -1045,6 +1042,13 @@ def validate_output_readback(
                 )
                 if not nested_address or nested_address not in valid_catalog_field_addresses:
                     fail(f"SDK_JSON_NESTED_FIELD_OUTSIDE_U5_CATALOG={nested_address!r}")
+                if nested.get("owner_tag") != 0 or nested.get("owner_parent_match") is not True:
+                    fail(f"SDK_JSON_NESTED_FIELD_OWNER_GATE_MISMATCH={nested_address}")
+                if nested.get("u5_validation_status") not in {
+                    "OWNER_TAG0_PARENT_AND_NAME_VALIDATED",
+                    "OWNER_VALID_NAME_RULE_MISMATCH",
+                }:
+                    fail(f"SDK_JSON_NESTED_FIELD_VALIDATION_STATUS_UNKNOWN={nested_address}")
                 nested_occurrences += 1
         for function in type_row.get("functions", []):
             for parameter in function.get("parameters", []):
@@ -1515,11 +1519,27 @@ def self_test() -> None:
     canonical, aliases = detect_function_aliases(synthetic_functions, alias_type_rows)
     if len(canonical) != 1 or len(aliases) != 1 or aliases[0].get("alias_of") != "0x400":
         fail("SELF_TEST_FUNCTION_ALIAS_EVIDENCE_FAILED")
+    parameter_source = {
+        "address": "0x500",
+        "u5_source_evidence": {"source_references": [{"kind": "PARENT_FFIELD", "address": "0x400"}]},
+    }
+    parameter_record = {"parameters": [{"name": "Value"}]}
+    attach_function_record_evidence(
+        parameter_record,
+        {"parameter_source_ref": "0x400", "u5_source_evidence": {"raw_header_hex": "00"}},
+        {"0x400": [parameter_source]},
+    )
+    if (
+        parameter_record["parameters"][0].get("field_address") != "0x500"
+        or not parameter_record["parameters"][0].get("u5_source_evidence")
+    ):
+        fail("SELF_TEST_DETACHED_PARAMETER_SOURCE_EVIDENCE_FAILED")
     print("U6_SELF_TEST_ADDRESS_NORMALIZATION=PASS")
     print("U6_SELF_TEST_REFERENCE_KIND_GATES=PASS")
     print("U6_SELF_TEST_NESTED_RELATION_CONVERSION=PASS")
     print("U6_SELF_TEST_UNKNOWN_LAYOUT_STATUS=PASS")
     print("U6_SELF_TEST_FUNCTION_ALIAS_EVIDENCE=PASS")
+    print("U6_SELF_TEST_DETACHED_PARAMETER_SOURCE_EVIDENCE=PASS")
     print("U6_SELF_TEST=PASS")
 
 
