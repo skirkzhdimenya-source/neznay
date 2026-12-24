@@ -222,11 +222,13 @@ def parse_all_image_infos(data: Any, notes: list[dict[str, Any]]) -> dict[str, A
     note = matching[0]
     note_offset = note["offset"]
     note_size = note["size"]
+    file_size = len(data)
     note_end = note_offset + note_size
-    if note_offset < 0 or note_size < 0 or note_end > len(data):
+    if note_offset < 0 or note_size < 0 or note_end > file_size:
         fail("all image infos note range is outside the core file")
     if note_size < ALL_IMAGE_INFOS_HEADER.size:
         fail("all image infos note is shorter than its header")
+
     version, image_count, entries_offset, entry_size, unused = (
         ALL_IMAGE_INFOS_HEADER.unpack_from(data, note_offset)
     )
@@ -236,15 +238,18 @@ def parse_all_image_infos(data: Any, notes: list[dict[str, Any]]) -> dict[str, A
         fail(f"Implausible image count: {image_count}")
     if entry_size != IMAGE_ENTRY.size:
         fail(f"Unexpected image_entry size: {entry_size}")
+
+    # LC_NOTE stores the header; the offsets in this header and in each
+    # image_entry are absolute file offsets into the complete core file.
     expected_entries_offset = note_offset + ALL_IMAGE_INFOS_HEADER.size
     if entries_offset != expected_entries_offset:
         fail("Unexpected all image infos entries_fileoff")
     entries_bytes = image_count * entry_size
-    if entries_bytes > note_end - entries_offset:
+    if entries_offset > file_size or entries_bytes > file_size - entries_offset:
         fail(
-            "Image-entry array extends beyond all image infos note: "
+            "Image-entry array extends beyond core file: "
             f"count={image_count} entry_size={entry_size} "
-            f"entries_offset=0x{entries_offset:X} note_end=0x{note_end:X}"
+            f"entries_offset=0x{entries_offset:X} file_size=0x{file_size:X}"
         )
     entries_end = entries_offset + entries_bytes
 
@@ -261,12 +266,12 @@ def parse_all_image_infos(data: Any, notes: list[dict[str, Any]]) -> dict[str, A
 
         path = None
         if filepath_offset != U64_MAX:
-            if filepath_offset < entries_end or filepath_offset >= note_end:
-                fail(f"Image {index} path offset is outside note payload")
-            path_end = min(note_end, filepath_offset + MAX_PATH_BYTES)
-            terminator = data.find(b"\\0", filepath_offset, path_end)
+            if filepath_offset < entries_end or filepath_offset >= file_size:
+                fail(f"Image {index} path offset is outside core file")
+            path_end = min(file_size, filepath_offset + MAX_PATH_BYTES)
+            terminator = data.find(b"\0", filepath_offset, path_end)
             if terminator < 0:
-                fail(f"Image {index} path is not terminated within bounds")
+                fail(f"Image {index} path is not terminated within core-file bounds")
             path = bytes(data[filepath_offset:terminator]).decode("utf-8", errors="replace")
         else:
             paths_unavailable += 1
@@ -278,9 +283,10 @@ def parse_all_image_infos(data: Any, notes: list[dict[str, Any]]) -> dict[str, A
                 fail(f"Image {index} has segments but no segment-array offset")
             if (
                 segment_array_offset < entries_end
-                or segment_array_offset + segment_bytes > note_end
+                or segment_array_offset > file_size
+                or segment_bytes > file_size - segment_array_offset
             ):
-                fail(f"Image {index} segment array is outside note payload")
+                fail(f"Image {index} segment array is outside core-file bounds")
             for segment_index in range(segment_count):
                 segment_offset = segment_array_offset + segment_index * SEGMENT_VMADDR.size
                 name_raw, vmaddr, segment_unused = SEGMENT_VMADDR.unpack_from(data, segment_offset)
@@ -290,8 +296,8 @@ def parse_all_image_infos(data: Any, notes: list[dict[str, Any]]) -> dict[str, A
                     "unused": segment_unused,
                 })
         elif segment_array_offset not in (0, U64_MAX):
-            if segment_array_offset < entries_end or segment_array_offset > note_end:
-                fail(f"Image {index} empty segment-array offset is outside the note")
+            if segment_array_offset < entries_end or segment_array_offset > file_size:
+                fail(f"Image {index} empty segment-array offset is outside core file")
 
         if executing not in (0, 1):
             fail(f"Image {index} has non-boolean currently_executing={executing}")
@@ -316,7 +322,6 @@ def parse_all_image_infos(data: Any, notes: list[dict[str, Any]]) -> dict[str, A
         "entries": entries,
         "note_count": 1,
     }
-
 
 def parse_optional_image_infos(data: Any, notes: list[dict[str, Any]]) -> dict[str, Any]:
     try:
@@ -798,38 +803,80 @@ def self_test() -> None:
         fail("SELF_TEST_OVERFLOW_SEGMENT_ACCEPTED")
 
     valid_note_offset = 0x40
-    valid_note = bytearray(0x100)
+    empty_note = bytearray(0x100)
     struct.pack_into(
-        "<IIQII", valid_note, valid_note_offset,
+        "<IIQII", empty_note, valid_note_offset,
         1, 0, valid_note_offset + ALL_IMAGE_INFOS_HEADER.size,
         IMAGE_ENTRY.size, 0,
     )
-    valid_infos = parse_optional_image_infos(valid_note, [{
+    empty_infos = parse_optional_image_infos(empty_note, [{
         "owner": "all image infos",
         "offset": valid_note_offset,
         "size": ALL_IMAGE_INFOS_HEADER.size,
     }])
-    if valid_infos["status"] != "OK" or valid_infos["image_count"] != 0:
-        fail("SELF_TEST_VALID_IMAGE_INFOS_FAILED")
+    if empty_infos["status"] != "OK" or empty_infos["image_count"] != 0:
+        fail("SELF_TEST_EMPTY_IMAGE_INFOS_FAILED")
 
-    invalid_note = bytearray(0x100)
+    external_payload = bytearray(0x240)
+    entries_offset = valid_note_offset + ALL_IMAGE_INFOS_HEADER.size
+    segment_array_offset = 0x100
+    filepath_offset = 0x180
     struct.pack_into(
-        "<IIQII", invalid_note, valid_note_offset,
-        1, 2, valid_note_offset + ALL_IMAGE_INFOS_HEADER.size,
-        IMAGE_ENTRY.size, 0,
+        "<IIQII", external_payload, valid_note_offset,
+        1, 1, entries_offset, IMAGE_ENTRY.size, 0,
     )
-    optional_infos = parse_optional_image_infos(invalid_note, [{
+    external_payload[entries_offset:entries_offset + IMAGE_ENTRY.size] = IMAGE_ENTRY.pack(
+        filepath_offset,
+        bytes(range(16)),
+        0x1000,
+        segment_array_offset,
+        1,
+        1,
+    )
+    external_payload[segment_array_offset:segment_array_offset + SEGMENT_VMADDR.size] = (
+        SEGMENT_VMADDR.pack(b"__TEXT".ljust(16, b"\0"), 0x1000, 0)
+    )
+    test_path = b"/tmp/core-reader-test-image\0"
+    external_payload[filepath_offset:filepath_offset + len(test_path)] = test_path
+    external_infos = parse_optional_image_infos(external_payload, [{
+        "owner": "all image infos",
+        "offset": valid_note_offset,
+        "size": ALL_IMAGE_INFOS_HEADER.size,
+    }])
+    if (
+        external_infos["status"] != "OK"
+        or external_infos["image_count"] != 1
+        or external_infos["entries"][0]["path"] != "/tmp/core-reader-test-image"
+        or external_infos["entries"][0]["segments"][0]["name"] != "__TEXT"
+    ):
+        fail("SELF_TEST_IMAGE_INFOS_ABSOLUTE_FILE_OFFSETS_FAILED")
+
+    invalid_offsets = bytearray(0x100)
+    struct.pack_into(
+        "<IIQII", invalid_offsets, valid_note_offset,
+        1, 1, entries_offset, IMAGE_ENTRY.size, 0,
+    )
+    invalid_offsets[entries_offset:entries_offset + IMAGE_ENTRY.size] = IMAGE_ENTRY.pack(
+        len(invalid_offsets),
+        bytes(16),
+        0x1000,
+        U64_MAX,
+        0,
+        1,
+    )
+    optional_infos = parse_optional_image_infos(invalid_offsets, [{
         "owner": "all image infos",
         "offset": valid_note_offset,
         "size": ALL_IMAGE_INFOS_HEADER.size,
     }])
     if optional_infos["status"] != "UNSUPPORTED" or optional_infos["entries"]:
-        fail("SELF_TEST_OPTIONAL_IMAGE_INFOS_FAILURE_HANDLING_FAILED")
+        fail("SELF_TEST_IMAGE_INFOS_OUT_OF_FILE_OFFSET_REJECTED_FAILED")
 
     print("CORE_READER_MACHO_SELF_TEST=PASS")
     print("CORE_READER_ADDRESS_SPACE_SELF_TEST=PASS")
     print("CORE_READER_BOUNDS_SELF_TEST=PASS")
     print("CORE_READER_IMAGE_INFOS_OPTIONAL_SELF_TEST=PASS")
+    print("CORE_READER_IMAGE_INFOS_ABSOLUTE_OFFSETS_SELF_TEST=PASS")
 
 
 def main() -> None:
