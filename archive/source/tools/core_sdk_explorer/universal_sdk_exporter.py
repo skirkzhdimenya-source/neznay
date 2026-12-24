@@ -115,16 +115,6 @@ def build_reference_rows(field_row: dict[str, Any]) -> list[dict[str, Any]]:
         target_address = target.get("address") if target else candidate.get("pointer")
         target_name = target.get("name") if target else None
         target_status = candidate.get("target_status")
-        if kind is None and target_status == "UOBJECT_REGISTRY_MATCH":
-            target_class = target.get("object_class") if target else None
-            if target_class == "Class":
-                kind = "UCLASS"
-            elif target_class == "ScriptStruct":
-                kind = "USCRIPTSTRUCT"
-            elif target_class in {"Enum", "UserDefinedEnum"}:
-                kind = "UENUM"
-            elif target_class in {"Function", "DelegateFunction", "SparseDelegateFunction", "LuaFunction"}:
-                kind = "UFUNCTION"
         result.append({
             "slot_offset": offset,
             "target_address": normalize_address(target_address),
@@ -987,6 +977,7 @@ def validate_output_readback(
     path: Path,
     expected_build: str,
     expected_mode: str,
+    valid_catalog_field_addresses: set[str],
 ) -> dict[str, Any]:
     payload = read_json_output(path)
     if payload.get("schema") != SDK_SCHEMA:
@@ -999,24 +990,74 @@ def validate_output_readback(
     type_addresses = [item.get("address") for item in types]
     if len(type_addresses) != len(set(type_addresses)):
         fail("SDK_JSON_DUPLICATE_TYPE_ADDRESS")
-    field_addresses = [
-        field.get("address")
-        for type_row in types
-        for field in type_row.get("fields", [])
-    ]
-    if len(field_addresses) != len(set(field_addresses)):
-        fail("SDK_JSON_DUPLICATE_RENDERED_FIELD_ADDRESS")
+    type_address_set = set(type_addresses)
+    field_memberships: set[tuple[str, str]] = set()
+    field_addresses: set[str] = set()
+    field_occurrences = 0
+    nested_occurrences = 0
+    parameter_occurrences = 0
+    for type_row in types:
+        owner_address = normalize_address(type_row.get("address"))
+        for field in type_row.get("fields", []):
+            field_address = normalize_address(field.get("address"))
+            if not field_address or field_address not in valid_catalog_field_addresses:
+                fail(f"SDK_JSON_FIELD_OUTSIDE_U5_CATALOG={field_address!r}")
+            if normalize_address(field.get("owner_type_ref")) != owner_address:
+                fail(f"SDK_JSON_FIELD_OWNER_MISMATCH={owner_address}:{field_address}")
+            membership = (owner_address or "", field_address)
+            if membership in field_memberships:
+                fail(f"SDK_JSON_DUPLICATE_FIELD_MEMBERSHIP={membership!r}")
+            field_memberships.add(membership)
+            field_addresses.add(field_address)
+            field_occurrences += 1
+            evidence = field.get("u5_source_evidence") or {}
+            source_refs = evidence.get("source_references") or []
+            source_addresses = {
+                normalize_address(source.get("address"))
+                for source in source_refs
+                if isinstance(source, dict)
+            }
+            if owner_address not in source_addresses:
+                fail(f"SDK_JSON_FIELD_SOURCE_REFERENCE_MISSING={owner_address}:{field_address}")
+            for nested in field.get("nested_fields", []):
+                nested_address = normalize_address(
+                    nested.get("nested_field_ref") or nested.get("address")
+                )
+                if not nested_address or nested_address not in valid_catalog_field_addresses:
+                    fail(f"SDK_JSON_NESTED_FIELD_OUTSIDE_U5_CATALOG={nested_address!r}")
+                nested_occurrences += 1
+        for function in type_row.get("functions", []):
+            for parameter in function.get("parameters", []):
+                parameter_address = normalize_address(parameter.get("field_address"))
+                if not parameter_address or parameter_address not in valid_catalog_field_addresses:
+                    fail(f"SDK_JSON_FUNCTION_PARAMETER_OUTSIDE_U5_CATALOG={parameter_address!r}")
+                if not parameter.get("u5_source_evidence"):
+                    fail(f"SDK_JSON_FUNCTION_PARAMETER_SOURCE_EVIDENCE_MISSING={parameter_address}")
+                parameter_occurrences += 1
     enum_names = [item.get("name") for item in payload.get("enums", [])]
     if len(enum_names) != len(set(enum_names)):
         fail("SDK_JSON_DUPLICATE_ENUM_NAME")
     if any(not isinstance(item.get("entries"), list) for item in payload.get("enums", [])):
         fail("SDK_JSON_ENUM_ENTRIES_MISSING")
+    detached_functions = payload.get("detached_functions", [])
+    for function in detached_functions:
+        for parameter in function.get("parameters", []):
+            parameter_address = normalize_address(parameter.get("field_address"))
+            if not parameter_address or parameter_address not in valid_catalog_field_addresses:
+                fail(f"SDK_JSON_DETACHED_PARAMETER_OUTSIDE_U5_CATALOG={parameter_address!r}")
+            if not parameter.get("u5_source_evidence"):
+                fail(f"SDK_JSON_DETACHED_PARAMETER_SOURCE_EVIDENCE_MISSING={parameter_address}")
+            parameter_occurrences += 1
     return {
         "types": len(types),
-        "fields": len(field_addresses),
+        "fields": field_occurrences,
+        "unique_field_addresses": len(field_addresses),
+        "shared_field_membership_occurrences": field_occurrences - len(field_addresses),
+        "nested_field_memberships": nested_occurrences,
+        "function_parameter_memberships": parameter_occurrences,
         "enums": len(enum_names),
         "functions": sum(len(item.get("functions", [])) for item in types)
-            + len(payload.get("detached_functions", [])),
+            + len(detached_functions),
         "aliases": len(payload.get("function_aliases", [])),
         "unresolved_dependencies": len(payload.get("unresolved_type_dependencies", [])),
     }
@@ -1262,7 +1303,9 @@ def export_sdk(
 
     header_bytes = write_text_output(header_path, header_text, compressed=False)
     json_bytes = write_json_output(json_path, json_payload, compressed=full_export)
-    readback = validate_output_readback(json_path, build_version, mode)
+    readback = validate_output_readback(
+        json_path, build_version, mode, set(source_fields)
+    )
     header_readback = (
         gzip.open(header_path, "rt", encoding="utf-8").read()
         if header_path.suffix == ".gz"
