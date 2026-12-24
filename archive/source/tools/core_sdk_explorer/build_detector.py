@@ -111,25 +111,28 @@ def load_profiles(directory: Path) -> list[dict[str, Any]]:
     return profiles
 
 
-def image_matches_profile(image: dict[str, Any], profile: dict[str, Any]) -> bool:
+def profile_match_details(
+    image: dict[str, Any],
+    profile: dict[str, Any],
+) -> dict[str, bool]:
     identity = profile["binary_identity"]
     path = image.get("path") or ""
-    if Path(path).name != identity["executable_basename"]:
-        return False
-    if str(image.get("uuid", "")).lower() != identity["uuid"].lower():
-        return False
-    if image.get("cpu") != parse_integer(identity["cpu_type"], "cpu_type"):
-        return False
-    if image.get("filetype") != parse_integer(identity["file_type"], "file_type"):
-        return False
-    if image.get("preferred_text_base") != parse_integer(
-        identity["preferred_text_base"], "preferred_text_base"
-    ):
-        return False
     path_suffix = identity.get("path_suffix")
-    if path_suffix and not path.endswith(path_suffix):
-        return False
-    return image.get("identity_status") == "PASS"
+    return {
+        "executable_basename": Path(path).name == identity["executable_basename"],
+        "uuid": str(image.get("uuid", "")).lower() == identity["uuid"].lower(),
+        "cpu_type": image.get("cpu") == parse_integer(identity["cpu_type"], "cpu_type"),
+        "file_type": image.get("filetype") == parse_integer(identity["file_type"], "file_type"),
+        "preferred_text_base": image.get("preferred_text_base") == parse_integer(
+            identity["preferred_text_base"], "preferred_text_base"
+        ),
+        "path_suffix": not path_suffix or path.endswith(path_suffix),
+        "identity_status": image.get("identity_status") == "PASS",
+    }
+
+
+def image_matches_profile(image: dict[str, Any], profile: dict[str, Any]) -> bool:
+    return all(profile_match_details(image, profile).values())
 
 
 def resolve_profile(
@@ -271,6 +274,15 @@ def build_report(
             f"PROFILE_CANDIDATE id={candidate['profile_id']} "
             f"content_build={candidate['content_build_version']}"
         )
+    for candidate in profiles:
+        details = profile_match_details(image, candidate)
+        failed = [key for key, matched in details.items() if not matched]
+        lines.append(
+            f"PROFILE_MATCH id={candidate['profile_id']} "
+            f"content_build={candidate['content_build_version']} "
+            f"matches={'YES' if not failed else 'NO'} "
+            f"failed_fields={','.join(failed) if failed else 'NONE'}"
+        )
     if selected is not None:
         lines.extend([
             f"SELECTED_PROFILE_ID={selected['profile_id']}",
@@ -311,6 +323,47 @@ def _synthetic_profile(version: str, uuid: str = "149022eb5fdb350f8818f8ab7ae9da
 
 
 def self_test() -> None:
+    real_profiles = load_profiles(DEFAULT_PROFILES_DIR)
+    real_by_version = {
+        profile["content_build_version"]: profile for profile in real_profiles
+    }
+    for required_version in ("1.0.0.31", "1.0.0.41"):
+        if required_version not in real_by_version:
+            fail(f"SELF_TEST_REAL_PROFILE_MISSING_{required_version.replace('.', '_')}")
+        cpu_type = parse_integer(
+            real_by_version[required_version]["binary_identity"]["cpu_type"],
+            "cpu_type",
+        )
+        if cpu_type != 0x0100000C:
+            fail(f"SELF_TEST_REAL_PROFILE_ARM64_CPU_TYPE_FAILED_{required_version}")
+
+    real_image = {
+        "path": "/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient",
+        "uuid": "149022eb5fdb350f8818f8ab7ae9daa0",
+        "cpu": 0x0100000C,
+        "filetype": 2,
+        "preferred_text_base": 0x100000000,
+        "identity_status": "PASS",
+    }
+    for required_version in ("1.0.0.31", "1.0.0.41"):
+        if not image_matches_profile(real_image, real_by_version[required_version]):
+            details = profile_match_details(real_image, real_by_version[required_version])
+            failed = ",".join(key for key, matched in details.items() if not matched)
+            fail(f"SELF_TEST_REAL_PROFILE_MATCH_FAILED_{required_version}: {failed}")
+
+    real_selection_31 = resolve_profile(real_profiles, real_image, "1.0.0.31")
+    real_selection_41 = resolve_profile(real_profiles, real_image, "1.0.0.41")
+    if (
+        real_selection_31["status"] != "SELECTED_WITH_EXTERNAL_VERSION"
+        or real_selection_31["selected"]["profile_id"] != real_by_version["1.0.0.31"]["profile_id"]
+    ):
+        fail("SELF_TEST_REAL_PROFILE_SELECTION_31_FAILED")
+    if (
+        real_selection_41["status"] != "SELECTED_WITH_EXTERNAL_VERSION"
+        or real_selection_41["selected"]["profile_id"] != real_by_version["1.0.0.41"]["profile_id"]
+    ):
+        fail("SELF_TEST_REAL_PROFILE_SELECTION_41_FAILED")
+
     profile_31 = _synthetic_profile("1.0.0.31")
     profile_41 = _synthetic_profile("1.0.0.41")
     profiles = [profile_31, profile_41]
@@ -370,6 +423,8 @@ def self_test() -> None:
     if duplicate["status"] != "AMBIGUOUS_PROFILE" or duplicate["selected"] is not None:
         fail("SELF_TEST_AMBIGUOUS_PROFILE_REJECTED_FAILED")
 
+    print("BUILD_DETECTOR_REAL_PROFILE_DATA_SELF_TEST=PASS")
+    print("BUILD_DETECTOR_REAL_PROFILE_SELECTION_SELF_TEST=PASS")
     print("BUILD_DETECTOR_BINARY_IDENTITY_SELF_TEST=PASS")
     print("BUILD_DETECTOR_SAME_BINARY_AMBIGUITY_SELF_TEST=PASS")
     print("BUILD_DETECTOR_EXPLICIT_VERSION_SELECTION_SELF_TEST=PASS")
