@@ -239,8 +239,9 @@ def parse_all_image_infos(data: Any, notes: list[dict[str, Any]]) -> dict[str, A
     if entry_size != IMAGE_ENTRY.size:
         fail(f"Unexpected image_entry size: {entry_size}")
 
-    # LC_NOTE stores the header; the offsets in this header and in each
-    # image_entry are absolute file offsets into the complete core file.
+    # LLDB's all-image-infos format stores absolute core-file offsets in the
+    # header and image entries. Validate referenced records against the whole
+    # core file, not merely against the LC_NOTE range.
     expected_entries_offset = note_offset + ALL_IMAGE_INFOS_HEADER.size
     if entries_offset != expected_entries_offset:
         fail("Unexpected all image infos entries_fileoff")
