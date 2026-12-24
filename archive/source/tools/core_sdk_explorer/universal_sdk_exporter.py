@@ -210,12 +210,7 @@ def build_legacy_field(
                         "nested_validation": target_row.get("nested_validation"),
                     }
                 ),
-                "u5_source_evidence": {
-                    "candidate_pointer_values": target_row.get("candidate_pointer_values", {}),
-                    "raw_extension_0x30_to_0x8F_hex": target_row.get("raw_extension_0x30_to_0x8F_hex"),
-                    "extension_read_status": target_row.get("extension_read_status"),
-                    "nested_validation": target_row.get("nested_validation"),
-                },
+                "u5_source_evidence": target_row.get("u5_source_evidence", {}),
                 "nested_children": [],
             }
             nested_child["nested_children"] = build_legacy_field(
