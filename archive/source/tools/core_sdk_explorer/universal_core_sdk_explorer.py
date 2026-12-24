@@ -486,6 +486,8 @@ def run_u4(
     values = parse_key_values(lines)
     require_value(values, "RUN_STATUS", "COMPLETE", "U4")
     require_value(values, "U4_STATUS", "PASS", "U4")
+    require_value(values, "DATASET_JSONL_READBACK", "PASS", "U4")
+    require_value(values, "RECORD_COUNT_MATCH", "1", "U4")
     require_value(values, "DATASET_REUSED_GOLDEN", "1", "U4")
     require_value(values, "GOLDEN_DATASET_BYTE_MATCH", "1", "U4")
     require_zero(values, "ROW_ERROR_COUNT", "U4")
@@ -546,6 +548,16 @@ def run_u6_enum(
     require_value(values, "GZIP_JSONL_READBACK", "PASS", "U6_ENUM")
     require_value(values, "SEMANTIC_LIMITS_PRESERVED", "YES", "U6_ENUM")
     require_zero(values, "CORE_READ_FAILURES", "U6_ENUM")
+    rows = int(values.get("UENUM_OBJECTS", "-1"))
+    require_value(values, "INVENTORY_RECORDS", str(rows + 1), "U6_ENUM")
+    require_value(values, "UENUM_OBJECT_HEADER_AND_ITEM_VERIFIED", f"{rows}/{rows}", "U6_ENUM")
+    require_zero(values, "DUPLICATE_ENUM_NAME_ROWS", "U6_ENUM")
+    try:
+        int(values["READBACK_ENTRIES"])
+        int(values["PAIR_ENTRIES_EXPORTED"])
+    except (KeyError, ValueError):
+        fail("U6_ENUM_PAIR_ENTRY_COUNTS_MISSING_OR_INVALID")
+    require_value(values, "PAIR_ENTRIES_EXPORTED", values["READBACK_ENTRIES"], "U6_ENUM")
     if values.get("INVENTORY_SHA256") != sha256_file(output_path):
         fail("U6_ENUM_SHA256_REPORT_READBACK_MISMATCH")
     require_value(values, "INVENTORY_BYTES", str(output_path.stat().st_size), "U6_ENUM")
@@ -578,6 +590,8 @@ def run_u6_sdk(
     require_value(values, "GENERATED_HEADER_COMPILER_VALIDATION", "NOT_RUN", "U6_SDK")
     require_value(values, "STAGE5_SDK_EXPORT_AUTHORIZED", "NO", "U6_SDK")
     require_zero(values, "UNRESOLVED_TYPE_DEPENDENCIES", "U6_SDK")
+    require_zero(values, "UENUM_DUPLICATE_NAME_ROWS", "U6_SDK")
+    require_zero(values, "UENUM_PAIR_ARRAY_INVALID_ROWS", "U6_SDK")
     paths: dict[str, Path] = {}
     for key in ("HEADER_PATH", "JSON_PATH", "REPORT_PATH"):
         value = values.get(key)
@@ -590,6 +604,8 @@ def run_u6_sdk(
         fail("U6_SDK_HEADER_SHA256_READBACK_MISMATCH")
     if values.get("JSON_SHA256") != sha256_file(paths["JSON_PATH"]):
         fail("U6_SDK_JSON_SHA256_READBACK_MISMATCH")
+    require_value(values, "HEADER_BYTES", str(paths["HEADER_PATH"].stat().st_size), "U6_SDK")
+    require_value(values, "JSON_BYTES", str(paths["JSON_PATH"].stat().st_size), "U6_SDK")
     return lines, values, paths
 
 
@@ -958,8 +974,10 @@ def main() -> int:
             root.mkdir(parents=True, exist_ok=False)
 
         profiles_dir = args.profiles_dir.expanduser().resolve()
+        self_test_status = "SKIPPED"
         if not args.skip_self_tests:
             run_all_self_tests()
+            self_test_status = "PASS"
 
         records: list[dict[str, Any]] = []
         for version, core_path in cases:
@@ -1006,6 +1024,7 @@ def main() -> int:
             f"CASE_PASS_COUNT={passed}",
             f"CASE_FAIL_COUNT={len(cases) - passed}",
             f"U7_PIPELINE_STATUS={'PASS' if pipeline_pass else 'FAILED'}",
+            f"SELF_TEST_SUITE_STATUS={self_test_status}",
             "U7_SDK_STAGE=U6_RECONSTRUCTION_PREVIEW",
             "GENERATED_HEADER_COMPILER_VALIDATION=NOT_RUN",
             "STAGE5_SDK_EXPORT_AUTHORIZED=NO",
