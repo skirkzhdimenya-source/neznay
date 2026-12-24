@@ -180,25 +180,32 @@
 
 ## U2. Универсальный Build Detector и Profile Manager
 
-**Цель:** автоматически определять сборку и безопасно выбирать конфигурацию.
+**Цель:** отдельно определять идентичность исполняемого бинарника и версию контентной сборки, безопасно выбирать профиль без догадок.
+
+**Подтверждённое ограничение:** эталонные core .31 и .41 содержат один и тот же основной Mach-O образ `SilverPalaceClient`: UUID `149022eb5fdb350f8818f8ab7ae9daa0`, ARM64, preferred `__TEXT` base `0x100000000` и одинаковое имя/путь исполняемого файла. Их runtime slides `0x4D0000` и `0x75C000` различаются как capture-time mapping, но не являются надёжными маркерами версии контента. Следовательно, из одного core нельзя достоверно отличить content build .31 от .41.
 
 Работы:
 
-1. Извлекать identity основного исполняемого образа: UUID, путь, preferred base и runtime mapping.
-2. Использовать UUID и другие надёжные признаки для сопоставления с известными профилями.
-3. Хранить версию приложения как дополнительную метаинформацию, а не как единственное доказательство identity бинарника.
-4. Проверять совместимость профиля с core до использования его значений.
-5. Различать состояния: известная сборка, неизвестная сборка, неоднозначная identity, несовместимый профиль.
-6. Для неизвестной сборки запускать только ограниченный read-only discovery workflow.
-7. Запрещать автоматическое применение профиля другой сборки при несовпадении identity.
-8. Выдавать отчёт о причине выбора или отказа от профиля.
+1. Извлекать identity основного исполняемого образа из Core Reader: UUID, путь/имя, CPU type, file type, preferred base и runtime mapping.
+2. Сопоставлять binary identity с декларативными JSON-профилями.
+3. Разделять binary family и content build version; не считать одинаковый Mach-O UUID доказательством одинаковой версии контента.
+4. Требовать внешний content-build marker, если несколько content profiles имеют одну и ту же binary identity. Для начального интерфейса marker передаётся явно и отчёт помечает его как CLI-supplied, not read from core.
+5. Не использовать core filename, file size, capture timestamp, image count или runtime slide как самостоятельный идентификатор content build.
+6. Различать состояния: binary identity known/unknown, content version required, selected, unknown content build, profile/binary mismatch и ambiguous profile.
+7. Запрещать применение профиля при неизвестной/неоднозначной identity или несовпадающем binary identity.
+8. Загружать профили как данные; добавление будущего content build должно требовать новый JSON-файл, а не копию detector.
+9. Выдавать отчёт с причиной выбора/отказа, источником version marker и явным ограничением, что CLI marker не извлечён из core.
+10. Выбранный профиль на U2 разрешает передавать его значения в U3 только как hints; структурное подтверждение выполняется самим U3. U2 не разрешает Stage 5 export.
 
 **Приёмка U2:**
 
-- 1.0.0.31 и 1.0.0.41 распознаются по подтверждённым признакам;
-- несовпадающий профиль отвергается;
-- неизвестная identity не получает профиль по догадке;
-- профиль загружается как данные, без версионных ветвей в универсальном коде.
+- .31 и .41 имеют подтверждённый executable identity и обнаруживаются как одна binary family;
+- без внешнего content marker detector возвращает `CONTENT_VERSION_REQUIRED` и не выбирает ни один content profile;
+- явный marker .31/.41 выбирает ровно соответствующий профиль при совпадении binary identity;
+- marker неизвестной версии отклоняется;
+- профиль известной версии с другим binary identity отклоняется;
+- JSON profile set валидируется; версия не зашита в ветвления универсального detector;
+- отчёт честно указывает источник marker и не утверждает, что версия контента была извлечена из Mach-O.
 
 ## U3. Универсальный UObject/FName Scanner
 
@@ -385,7 +392,7 @@
 |---|---|---|
 | U0 | Инвентаризация и архитектурный контракт | Завершён; [результаты U0](UNIVERSAL_CORE_SDK_EXPLORER_U0_INVENTORY.md) |
 | U1 | Универсальный Core Reader | **ЗАВЕРШЁН.** Один и тот же `core_reader.py` без смены исходников проверен на .31 и .41. `all image infos`: 1164/1164 и 1145/1145 записей. Embedded image identity: 1164/1164 и 1145/1145 PASS, unresolved=0. VA reads: 2328/2328 и 2290/2290 PASS, failures=0. Оба core открыты read-only; metadata unchanged. [Финальный регрессионный отчёт](../reports/probes/SilverPalace_Core_Reader_U1_20261224_174702.txt). Поддерживаемая область: ARM64 Mach-O `MH_CORE` и распознанный формат LLDB `all image infos` v1; неизвестные варианты должны завершаться явным unsupported/error, а не угадываться. |
-| U2 | Build Detector / Profile Manager | Не начат |
+| U2 | Build Detector / Profile Manager | В работе: добавлены универсальный `build_detector.py` и декларативные JSON-профили .31/.41. Подтверждено, что Mach-O identity у обеих сборок совпадает; content version требует внешний marker. Self-tests и реальные проверки двух core ещё ожидаются. |
 | U3 | UObject/FName Scanner | Не начат |
 | U4 | Universal UObject Registry Exporter | Не начат |
 | U5 | Universal Reflection Engine/Exporter | Не начат |
