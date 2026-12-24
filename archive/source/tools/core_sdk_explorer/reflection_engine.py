@@ -949,6 +949,22 @@ def write_catalog(path: Path, rows: Any) -> int:
 
 
 def self_test() -> None:
+    classifier_cases = {
+        "Class": "UCLASS",
+        "BlueprintGeneratedClass": "UCLASS",
+        "ScriptStruct": "USCRIPTSTRUCT",
+        "Function": "UFUNCTION",
+        "SoundClass": None,
+        "BlackboardKeyType_Class": None,
+        "LuaOverridesClass": None,
+        "LinkerPlaceholderClass": None,
+        "StaticMesh": None,
+    }
+    for class_name, expected in classifier_cases.items():
+        observed = classify_source(class_name)
+        if observed != expected:
+            fail(f"classifier self-test failed: {class_name!r} => {observed!r}, expected {expected!r}")
+
     if parse_pointer("0x20", "test") != 0x20 or parse_pointer(12, "test") != 12:
         fail("pointer parser self-test failed")
     if safe_name({"status": "OK", "value": "Actor"}) != "Actor":
@@ -1020,6 +1036,8 @@ def self_test() -> None:
     if checked["types"] != 1 or checked["fields"] != 1:
         fail("catalog semantic integrity self-test failed")
 
+    print("U5_SELF_TEST_CLASSIFIER_EXACT_ALLOWLIST=PASS")
+    print("U5_SELF_TEST_SUFFIX_ONLY_CLASS_EXCLUSION=PASS")
     print("U5_SELF_TEST_POINTER_PARSER=PASS")
     print("U5_SELF_TEST_FNAME_STATUS=PASS")
     print("U5_SELF_TEST_FFIELD_EXTENSION=PASS")
@@ -1091,6 +1109,8 @@ def export_reflection_catalog(
         "RUNTIME_MONKEY_PATCHING=NO",
         "CAPTURE_SPECIFIC_EXPECTED_COUNTS_IN_ENGINE=NO",
         "UNKNOWN_SCALAR_AND_POINTER_MEANINGS=RAW_CANDIDATES",
+        "UCLASS_CLASSIFIER=EXPLICIT_ALLOWLIST_NO_SUFFIX_FALLBACK",
+        "HISTORICAL_CP27_CLASSIFIER_DIFFERENCE=PRE_2026_12_21_SUFFIX_FALLBACK_INCLUDED",
         "REFLECTION_SCOPE=TYPE_OBJECTS_AND_PRIMARY_CHILDPROPERTIES_FFIELD_CHAINS",
         "NESTED_FFIELD_MATERIALIZATION=NOT_YET_IMPLEMENTED",
         "PROPERTY_LINK_GRAPH_AUDIT=NOT_YET_IMPLEMENTED",
