@@ -15,6 +15,7 @@ BUILD_PROFILES = {
             "cp38_db": Path.home() / "SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite",
             "cp80_db": Path.home() / "SilverPalace_SDK_FField_Layout_Model_CP80_20261223_124229_60625.sqlite",
             "cp39_jsonl_gz": DATA_DIR / "SilverPalace_SDK_UFunction_Header_Survey_CP39_20261221_103305.jsonl.gz",
+            "cp84_callable_csv": DATA_DIR / "SilverPalace_UFunction_ReturnValueOffset_Callable_CP84R2_20261223_200921.csv",
             "cp96_jsonl_gz": DATA_DIR / "SilverPalace_UEnum_Complete_Inventory_CP96_20261224_110011.jsonl.gz",
         },
         "image": {
@@ -57,6 +58,7 @@ BUILD_PROFILES = {
             "cp38_db": None,
             "cp80_db": None,
             "cp39_jsonl_gz": None,
+            "cp84_callable_csv": None,
             "cp96_jsonl_gz": None,
         },
         "image": {"preferred_base": None, "runtime_slide": None},
