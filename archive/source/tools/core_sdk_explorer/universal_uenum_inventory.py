@@ -570,20 +570,36 @@ def self_test() -> None:
         fail("SELF_TEST_FNAME_NUMBER_ONE_FAILED")
     if render_fname_display_name_candidate("Alpha", 257) != "Alpha_256":
         fail("SELF_TEST_FNAME_NUMBER_257_FAILED")
+    if decode_raw_fname_entry("400041") != {
+        "status": "OK", "header": 0x40, "wide": False, "length": 1, "value": "A"
+    }:
+        fail("SELF_TEST_RAW_NARROW_FNAME_ENTRY_FAILED")
+    if decode_raw_fname_entry("41004200") != {
+        "status": "OK", "header": 0x41, "wide": True, "length": 1, "value": "B"
+    }:
+        fail("SELF_TEST_RAW_WIDE_FNAME_ENTRY_FAILED")
+    if decode_raw_fname_entry("40004100").get("status") != "SIZE_MISMATCH":
+        fail("SELF_TEST_RAW_FNAME_ENTRY_SIZE_GUARD_FAILED")
     raw = struct.pack("<IIqIIq", 7, 0, 0, 8, 1, -1)
     decoded = decode_pair_array(raw, 2, lambda entry_id: {
         "decode_status": "OK",
         "base_name": {7: "A", 8: "B"}[entry_id],
+        "raw_entry_hex": {7: "400041", 8: "400042"}[entry_id],
+        "block_index": 0,
+        "offset_bytes": entry_id * 2,
     })
     if not decoded["all_names_valid"] or [x["value_signed"] for x in decoded["entries"]] != [0, -1]:
         fail("SELF_TEST_PAIR_DECODER_FAILED")
     if any(len(x["raw_pair_bytes_hex"]) != 32 for x in decoded["entries"]):
         fail("SELF_TEST_RAW_PAIR_PRESERVATION_FAILED")
+    if any(not x.get("fname_raw_entry_hex") for x in decoded["entries"]):
+        fail("SELF_TEST_RAW_FNAME_PRESERVATION_FAILED")
     invalid = decode_pair_array(raw[:-1], 2, lambda entry_id: {"decode_status": "OK", "base_name": "A"})
     if invalid["status"] != "SIZE_MISMATCH":
         fail("SELF_TEST_PAIR_SIZE_GUARD_FAILED")
     print("UENUM_U6_SELF_TEST_TARRAY_HEADER=PASS")
     print("UENUM_U6_SELF_TEST_FNAME_NUMBER_CANDIDATE=PASS")
+    print("UENUM_U6_SELF_TEST_RAW_FNAME_ENTRY=PASS")
     print("UENUM_U6_SELF_TEST_SIGNED_INT64_AND_RAW_PAIR=PASS")
     print("UENUM_U6_SELF_TEST_PAIR_SIZE_GUARD=PASS")
     print("UENUM_U6_SELF_TEST=PASS")
