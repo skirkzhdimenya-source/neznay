@@ -187,14 +187,14 @@ if [[ -z "$PYTHON_BIN" ]]; then
     RC=127
 else
     set +e
-    {
+    (
         echo "PYTHON=$PYTHON_BIN"
-        "$PYTHON_BIN" --version
-        PYTHONPYCACHEPREFIX="$W/pycache" "$PYTHON_BIN" -m py_compile "$A/$SOURCE_REL"
-        echo "CP90R1_PY_COMPILE=PASS"
-        "$PYTHON_BIN" "$A/$SOURCE_REL" --self-test
+        "$PYTHON_BIN" --version &&
+        PYTHONPYCACHEPREFIX="$W/pycache" "$PYTHON_BIN" -m py_compile "$A/$SOURCE_REL" &&
+        echo "CP90R1_PY_COMPILE=PASS" &&
+        "$PYTHON_BIN" "$A/$SOURCE_REL" --self-test &&
         SP_REPORT_TAG="$TAG" "$PYTHON_BIN" "$A/$SOURCE_REL"
-    } > "$W/analysis.log" 2>&1
+    ) > "$W/analysis.log" 2>&1
     RC=$?
     set -e
 fi
