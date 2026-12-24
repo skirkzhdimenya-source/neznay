@@ -10841,3 +10841,7 @@ Use CP88's exact CP1/CP3/CP6 producers and the same pinned core/registry fingerp
 - Archival-gap supplement: `archive/reports/probes/SilverPalace_UEnum_TArray_FName_Int64_CP92_20261224_095534_38797_archival_gap_20261224_100632_43119_825c131d2aa8f95c0f25ac187ba30f0003beaede.txt`; Git blob `825c131d2aa8f95c0f25ac187ba30f0003beaede`; SHA-256 `b6d50e01fb4b65e3110f5dd36fd1746d41ae9b1c58e0195f607ad80f52abf083`.
 - CP92 analysis result remains PASS; CP92 archival status is INCOMPLETE until the original run log and receipt are recovered.
 - No core scan, new capture, live attach, memory write, IDA operation or SQLite access was performed during this recovery.
+
+- CP92 archival recovery terminal log: `archive/reports/probes/SilverPalace_UEnum_TArray_FName_Int64_CP92_20261224_095534_38797_archival_recovery_terminal_20261224_100632_43119_f80305ba6ee9c297fbc8439b6e0ee475bc68b3a5.txt`; Git blob `f80305ba6ee9c297fbc8439b6e0ee475bc68b3a5`; SHA-256 `04181efc7ffc559c678381dba55ef21f03883ea6a902ada5ff0a6ed5f632c33b`.
+- CP92 archival recovery receipt (separate from the missing original receipt): `archive/reports/probes/SilverPalace_UEnum_TArray_FName_Int64_CP92_20261224_095534_38797_archival_recovery_receipt_20261224_100632_43119_ba498a896d6c2be5f72cd163740ea3badc1bd690.txt`; Git blob `ba498a896d6c2be5f72cd163740ea3badc1bd690`; SHA-256 `2ad0f2265664578decff128bef2b52eebe7228b5258cfd9968aed88989b05df2`.
+- Recovery artifacts are being mirrored and verified; original CP92 archival status remains INCOMPLETE.
