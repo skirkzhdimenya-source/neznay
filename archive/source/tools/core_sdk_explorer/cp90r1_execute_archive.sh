@@ -10,8 +10,8 @@ trap 'rm -rf "$W"' EXIT
 mkdir -p "$R" "$S" "$D"
 WORKLOG_REL="archive/docs/SILVER_PALACE_CORE_SDK_EXPLORER_WORKLOG.md"
 WORKLOG="$A/$WORKLOG_REL"
-WORKLOG_REV="6a695d1c8a90e44d7f52dbe72b422a1b1b806599"
-WORKLOG_BLOB="41ef37cf6d513b23e932391bd5046c03a5edaec0"
+WORKLOG_REV="01dc4d433178807ae42469a0c7db7a6c1755ea9f"
+WORKLOG_BLOB="357b73bb151008cde7ba983c7de46ac69a0fe5a1"
 SOURCE_REL="archive/source/tools/core_sdk_explorer/uenum_split_fname_value_storage_recon_cp90r1.py"
 SOURCE_REV="059e3af01d9da8f0b901d9ff449b4d95a2d80e95"
 SOURCE_BLOB="1688ab9f6d04f645714f4ca8334c3d33f5023b90"
@@ -162,7 +162,7 @@ test "$(blob "$W/worklog_base.md")" = "$WORKLOG_BLOB"
 if [[ -f "$WORKLOG" ]]; then
     WB="$(blob "$WORKLOG")"
     if [[ "$WB" = "$WORKLOG_BLOB" ]]; then cmp -s "$WORKLOG" "$W/worklog_base.md"
-    elif [[ "$WB" = "ba6d531678e4f7b168583505bcec9cd9304cd792" || "$WB" = "555f09c07d097b211e1118bccdac33df987639a5" ]]; then cp "$W/worklog_base.md" "$WORKLOG"
+    elif [[ "$WB" = "41ef37cf6d513b23e932391bd5046c03a5edaec0" || "$WB" = "ba6d531678e4f7b168583505bcec9cd9304cd792" || "$WB" = "555f09c07d097b211e1118bccdac33df987639a5" ]]; then cp "$W/worklog_base.md" "$WORKLOG"
     else echo "LOCAL_WORKLOG_CONFLICT=$WB" >&2; exit 1
     fi
 else
