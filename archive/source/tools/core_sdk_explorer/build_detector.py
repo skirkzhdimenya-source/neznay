@@ -140,15 +140,15 @@ def resolve_profile(
     binary_candidates = [
         profile for profile in profiles if image_matches_profile(image, profile)
     ]
-    if not binary_candidates:
-        return {
-            "status": "UNKNOWN_BINARY_IDENTITY",
-            "selected": None,
-            "binary_candidates": [],
-            "reason": "No profile matches the embedded executable identity.",
-        }
 
     if requested_version is None:
+        if not binary_candidates:
+            return {
+                "status": "UNKNOWN_BINARY_IDENTITY",
+                "selected": None,
+                "binary_candidates": [],
+                "reason": "No profile matches the embedded executable identity.",
+            }
         return {
             "status": "CONTENT_VERSION_REQUIRED",
             "selected": None,
@@ -178,12 +178,19 @@ def resolve_profile(
             "binary_candidates": binary_candidates,
             "reason": f"No profile is registered for content build {requested_version}.",
         }
+    if len(requested_profiles) != 1:
+        return {
+            "status": "AMBIGUOUS_PROFILE",
+            "selected": None,
+            "binary_candidates": binary_candidates,
+            "reason": (
+                f"More than one profile is registered for content build "
+                f"{requested_version}."
+            ),
+        }
 
-    compatible = [
-        profile for profile in binary_candidates
-        if profile["content_build_version"] == requested_version
-    ]
-    if not compatible:
+    selected_profile = requested_profiles[0]
+    if not image_matches_profile(image, selected_profile):
         return {
             "status": "PROFILE_BINARY_MISMATCH",
             "selected": None,
@@ -193,17 +200,10 @@ def resolve_profile(
                 "does not match this core."
             ),
         }
-    if len(compatible) != 1:
-        return {
-            "status": "AMBIGUOUS_PROFILE",
-            "selected": None,
-            "binary_candidates": binary_candidates,
-            "reason": "More than one profile matches the requested build version.",
-        }
 
     return {
         "status": "SELECTED_WITH_EXTERNAL_VERSION",
-        "selected": compatible[0],
+        "selected": selected_profile,
         "binary_candidates": binary_candidates,
         "reason": (
             "Executable identity matches and the caller supplied a registered "
@@ -313,6 +313,7 @@ def _synthetic_profile(version: str, uuid: str = "149022eb5fdb350f8818f8ab7ae9da
 def self_test() -> None:
     profile_31 = _synthetic_profile("1.0.0.31")
     profile_41 = _synthetic_profile("1.0.0.41")
+    profiles = [profile_31, profile_41]
     image = {
         "path": "/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient",
         "uuid": "149022eb5fdb350f8818f8ab7ae9daa0",
@@ -322,38 +323,62 @@ def self_test() -> None:
         "identity_status": "PASS",
     }
 
-    ambiguous = resolve_profile([profile_31, profile_41], image, None)
+    ambiguous = resolve_profile(profiles, image, None)
     if ambiguous["status"] != "CONTENT_VERSION_REQUIRED" or ambiguous["selected"] is not None:
         fail("SELF_TEST_SAME_BINARY_REQUIRES_CONTENT_VERSION_FAILED")
+    if len(ambiguous["binary_candidates"]) != 2:
+        fail("SELF_TEST_SHARED_BINARY_CANDIDATE_COUNT_FAILED")
 
-    selected_31 = resolve_profile([profile_31, profile_41], image, "1.0.0.31")
-    if selected_31["status"] != "SELECTED_WITH_EXTERNAL_VERSION" or selected_31["selected"]["profile_id"] != profile_31["profile_id"]:
+    selected_31 = resolve_profile(profiles, image, "1.0.0.31")
+    if (
+        selected_31["status"] != "SELECTED_WITH_EXTERNAL_VERSION"
+        or selected_31["selected"]["profile_id"] != profile_31["profile_id"]
+    ):
         fail("SELF_TEST_EXPLICIT_31_PROFILE_SELECTION_FAILED")
 
-    selected_41 = resolve_profile([profile_31, profile_41], image, "1.0.0.41")
-    if selected_41["status"] != "SELECTED_WITH_EXTERNAL_VERSION" or selected_41["selected"]["profile_id"] != profile_41["profile_id"]:
+    selected_41 = resolve_profile(profiles, image, "1.0.0.41")
+    if (
+        selected_41["status"] != "SELECTED_WITH_EXTERNAL_VERSION"
+        or selected_41["selected"]["profile_id"] != profile_41["profile_id"]
+    ):
         fail("SELF_TEST_EXPLICIT_41_PROFILE_SELECTION_FAILED")
 
-    unknown = resolve_profile([profile_31, profile_41], image, "1.0.0.44")
+    unknown = resolve_profile(profiles, image, "1.0.0.44")
     if unknown["status"] != "UNKNOWN_CONTENT_BUILD" or unknown["selected"] is not None:
         fail("SELF_TEST_UNKNOWN_CONTENT_BUILD_REJECTED_FAILED")
 
+    invalid_version = resolve_profile(profiles, image, "not-a-version")
+    if (
+        invalid_version["status"] != "INVALID_EXTERNAL_BUILD_VERSION"
+        or invalid_version["selected"] is not None
+    ):
+        fail("SELF_TEST_INVALID_CONTENT_VERSION_REJECTED_FAILED")
+
     wrong_binary = dict(image)
     wrong_binary["uuid"] = "00000000000000000000000000000000"
-    mismatch = resolve_profile([profile_31, profile_41], wrong_binary, "1.0.0.41")
+    mismatch = resolve_profile(profiles, wrong_binary, "1.0.0.41")
     if mismatch["status"] != "PROFILE_BINARY_MISMATCH" or mismatch["selected"] is not None:
         fail("SELF_TEST_PROFILE_BINARY_MISMATCH_REJECTED_FAILED")
 
-    unknown_binary = resolve_profile([profile_31, profile_41], wrong_binary, None)
+    unknown_binary = resolve_profile(profiles, wrong_binary, None)
     if unknown_binary["status"] != "UNKNOWN_BINARY_IDENTITY" or unknown_binary["selected"] is not None:
         fail("SELF_TEST_UNKNOWN_BINARY_REJECTED_FAILED")
+
+    duplicate_version = dict(profile_41)
+    duplicate_version["profile_id"] = "duplicate-test-profile"
+    duplicate = resolve_profile([profile_31, profile_41, duplicate_version], image, "1.0.0.41")
+    if duplicate["status"] != "AMBIGUOUS_PROFILE" or duplicate["selected"] is not None:
+        fail("SELF_TEST_AMBIGUOUS_PROFILE_REJECTED_FAILED")
 
     print("BUILD_DETECTOR_BINARY_IDENTITY_SELF_TEST=PASS")
     print("BUILD_DETECTOR_SAME_BINARY_AMBIGUITY_SELF_TEST=PASS")
     print("BUILD_DETECTOR_EXPLICIT_VERSION_SELECTION_SELF_TEST=PASS")
     print("BUILD_DETECTOR_UNKNOWN_VERSION_REJECTION_SELF_TEST=PASS")
+    print("BUILD_DETECTOR_INVALID_VERSION_REJECTION_SELF_TEST=PASS")
     print("BUILD_DETECTOR_BINARY_MISMATCH_REJECTION_SELF_TEST=PASS")
     print("BUILD_DETECTOR_UNKNOWN_BINARY_REJECTION_SELF_TEST=PASS")
+    print("BUILD_DETECTOR_AMBIGUOUS_PROFILE_REJECTION_SELF_TEST=PASS")
+
 
 
 def inspect_core(core_path: Path, profiles_dir: Path, requested_version: str | None) -> tuple[list[str], str]:
