@@ -1,0 +1,87 @@
+SILVER PALACE UENUM COMPLETE INVENTORY — CP96
+==============================================
+INPUT_PATH=/Users/denisrazuvaev/neznay/archive/data/SilverPalace_UEnum_TArray_FName_Int64_CP92_20261224_095534_38797.jsonl_1a3c79bbfc2738107dc1f4f7ff04489e3b83509c.gz
+INPUT_BYTES=454544
+INPUT_SHA256=5c0251d4f821cd9772cdabd6e35e4feedbd8096a2def2c3e4734b4fe1fd1fd04
+OFFICIAL_FNAME_NUMBER_REFERENCE=https://dev.epicgames.com/documentation/en-us/unreal-engine/API/Runtime/Core/FMemoryImageName
+RECONSTRUCTION_RULE=Number=0 keeps base name; Number>0 appends '_' + (Number-1)
+RECONSTRUCTED_NAME_FIELD=entries[].fname_display_name_candidate
+RECONSTRUCTED_SUFFIX_FIELD=entries[].fname_display_suffix_candidate
+RECONSTRUCTION_CONFIDENCE=FNAME_DISPLAY_CANDIDATE_NOT_INDEPENDENT_LAYOUT_PROOF
+
+JSONL_ROWS=3243
+UENUM_CLASS_COUNTS={'Enum': 3232, 'UserDefinedEnum': 11}
+CPP_FORM_CANDIDATE_COUNTS={'EnumClass': 2658, 'Namespaced': 258, 'Regular': 327}
+CPP_TYPE_STATUS_COUNTS={'DECODED_UTF16': 3231, 'NULL_DATA_POINTER': 12}
+PAIR_ARRAY_STATUS_COUNTS={'ALL_PAIR_NAMES_VALID': 3241, 'EMPTY_ARRAY': 2}
+PAIR_ROWS=3241
+FNAME_ENTRIES=20434
+FNAME_NUMBER_ZERO=20264
+FNAME_NUMBER_NONZERO=170
+FNAME_NUMBER_RAW_COUNTS={0: 20264, 1: 11, 2: 27, 3: 14, 4: 8, 5: 11, 6: 8, 7: 7, 8: 7, 9: 10, 10: 7, 11: 5, 12: 1, 13: 1, 14: 1, 15: 1, 16: 2, 17: 6, 18: 1, 21: 1, 31: 1, 33: 3, 61: 2, 65: 6, 73: 1, 81: 1, 97: 2, 129: 5, 256: 1, 257: 5, 513: 5, 1025: 4, 2049: 3, 4097: 2}
+RENDERED_NAME_COLLISION_GROUPS=0
+EXACT_FNAME_IDENTITY_DUPLICATE_GROUPS=0
+BASE_NAME_REPEAT_GROUPS=26
+BASE_NAME_REPEAT_ENTRIES=142
+
+EMPTY_ARRAY_ENUMS
+Default__Enum class=Enum registry_index=7953
+Default__UserDefinedEnum class=UserDefinedEnum registry_index=41971
+
+RAW_NUMERIC_VALUE_AUDIT
+ROWS_WITH_DUPLICATE_NUMERIC_VALUES=31
+DUPLICATE_NUMERIC_VALUE_OCCURRENCES=51
+ROWS_WITH_NEGATIVE_VALUES=12
+NEGATIVE_VALUES=12
+ROWS_WITH_VALUES_OUTSIDE_INT32=4
+VALUES_OUTSIDE_INT32=35
+
+CANDIDATE_RAW_FIELDS
+ENUM_FLAGS_CANDIDATE_RAW_COUNTS={0: 3239, 1: 4}
+DISPLAY_NAME_FN_CANDIDATE_RAW_COUNTS={'0x0': 3243}
+
+BASE_NAME_REUSE_EXAMPLES
+EPixelFormat: 'PF_PLATFORM_HDR'; entry_id=0x000A2103; raw_numbers=[1, 2, 3]; reconstructed=['PF_PLATFORM_HDR_0', 'PF_PLATFORM_HDR_1', 'PF_PLATFORM_HDR_2']
+ESlatePostRT: 'ESlatePostRT::ESlatePostRT'; entry_id=0x000A35A3; raw_numbers=[1, 2, 3, 4, 5]; reconstructed=['ESlatePostRT::ESlatePostRT_0', 'ESlatePostRT::ESlatePostRT_1', 'ESlatePostRT::ESlatePostRT_2', 'ESlatePostRT::ESlatePostRT_3', 'ESlatePostRT::ESlatePostRT_4']
+ERendererStencilMask: 'ERendererStencilMask::ERSM'; entry_id=0x000AA05E; raw_numbers=[2, 3, 5, 9, 17, 33, 65, 129, 256]; reconstructed=['ERendererStencilMask::ERSM_255', 'ERendererStencilMask::ERSM_1', 'ERendererStencilMask::ERSM_2', 'ERendererStencilMask::ERSM_4', 'ERendererStencilMask::ERSM_8', 'ERendererStencilMask::ERSM_16', 'ERendererStencilMask::ERSM_32', 'ERendererStencilMask::ERSM_64', 'ERendererStencilMask::ERSM_128']
+ERayTracingGroupCullingPriority: 'ERayTracingGroupCullingPriority::CP'; entry_id=0x000AA2D2; raw_numbers=[2, 3, 4, 6, 7, 8]; reconstructed=['ERayTracingGroupCullingPriority::CP_1', 'ERayTracingGroupCullingPriority::CP_2', 'ERayTracingGroupCullingPriority::CP_3', 'ERayTracingGroupCullingPriority::CP_5', 'ERayTracingGroupCullingPriority::CP_6', 'ERayTracingGroupCullingPriority::CP_7']
+ETextureRenderTargetSampleCount: 'ETextureRenderTargetSampleCount::RTSC'; entry_id=0x000BD505; raw_numbers=[2, 3, 5, 9]; reconstructed=['ETextureRenderTargetSampleCount::RTSC_1', 'ETextureRenderTargetSampleCount::RTSC_2', 'ETextureRenderTargetSampleCount::RTSC_4', 'ETextureRenderTargetSampleCount::RTSC_8']
+EPowerUsageFrameRateLock: 'EPowerUsageFrameRateLock::PUFRL'; entry_id=0x000BE284; raw_numbers=[21, 31, 61]; reconstructed=['EPowerUsageFrameRateLock::PUFRL_20', 'EPowerUsageFrameRateLock::PUFRL_30', 'EPowerUsageFrameRateLock::PUFRL_60']
+EIOSVersion: 'EIOSVersion::IOS'; entry_id=0x000BE2CC; raw_numbers=[16, 17, 18]; reconstructed=['EIOSVersion::IOS_15', 'EIOSVersion::IOS_16', 'EIOSVersion::IOS_17']
+EIOSMetalShaderStandard: 'EIOSMetalShaderStandard::IOSMetalSLStandard_3'; entry_id=0x000BE334; raw_numbers=[1, 2]; reconstructed=['EIOSMetalShaderStandard::IOSMetalSLStandard_3_0', 'EIOSMetalShaderStandard::IOSMetalSLStandard_3_1']
+EKawaiiPhysicsCollisionLimitGroup: 'EKawaiiPhysicsCollisionLimitGroup::Custom'; entry_id=0x000BE6AB; raw_numbers=[11, 12, 13, 14, 15, 16, 17]; reconstructed=['EKawaiiPhysicsCollisionLimitGroup::Custom_10', 'EKawaiiPhysicsCollisionLimitGroup::Custom_11', 'EKawaiiPhysicsCollisionLimitGroup::Custom_12', 'EKawaiiPhysicsCollisionLimitGroup::Custom_13', 'EKawaiiPhysicsCollisionLimitGroup::Custom_14', 'EKawaiiPhysicsCollisionLimitGroup::Custom_15', 'EKawaiiPhysicsCollisionLimitGroup::Custom_16']
+AkChannelConfiguration: 'AkChannelConfiguration::Ak_2'; entry_id=0x000BF98C; raw_numbers=[1, 2]; reconstructed=['AkChannelConfiguration::Ak_2_0', 'AkChannelConfiguration::Ak_2_1']
+AkChannelConfiguration: 'AkChannelConfiguration::Ak_3'; entry_id=0x000BF99B; raw_numbers=[1, 2]; reconstructed=['AkChannelConfiguration::Ak_3_0', 'AkChannelConfiguration::Ak_3_1']
+AkChannelConfiguration: 'AkChannelConfiguration::Ak_4'; entry_id=0x000BF9AA; raw_numbers=[1, 2]; reconstructed=['AkChannelConfiguration::Ak_4_0', 'AkChannelConfiguration::Ak_4_1']
+AkChannelConfiguration: 'AkChannelConfiguration::Ak_5'; entry_id=0x000BF9B9; raw_numbers=[1, 2]; reconstructed=['AkChannelConfiguration::Ak_5_0', 'AkChannelConfiguration::Ak_5_1']
+AkChannelConfiguration: 'AkChannelConfiguration::Ak_7_1'; entry_id=0x000BF9E7; raw_numbers=[3, 5]; reconstructed=['AkChannelConfiguration::Ak_7_1_2', 'AkChannelConfiguration::Ak_7_1_4']
+EWaveTableResolution: 'EWaveTableResolution::Res'; entry_id=0x000C1BB1; raw_numbers=[9, 17, 33, 65, 129, 257, 513, 1025, 2049, 4097]; reconstructed=['EWaveTableResolution::Res_8', 'EWaveTableResolution::Res_16', 'EWaveTableResolution::Res_32', 'EWaveTableResolution::Res_64', 'EWaveTableResolution::Res_128', 'EWaveTableResolution::Res_256', 'EWaveTableResolution::Res_512', 'EWaveTableResolution::Res_1024', 'EWaveTableResolution::Res_2048', 'EWaveTableResolution::Res_4096']
+ECameraContextSwitchFlag: 'ECameraContextSwitchFlag::ECSF_IN_STRAFE'; entry_id=0x000D8A52; raw_numbers=[0, 3]; reconstructed=['ECameraContextSwitchFlag::ECSF_IN_STRAFE', 'ECameraContextSwitchFlag::ECSF_IN_STRAFE_2']
+ELogicKey: 'ELogicKey::LK_Key'; entry_id=0x000DC1A9; raw_numbers=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; reconstructed=['ELogicKey::LK_Key_1', 'ELogicKey::LK_Key_2', 'ELogicKey::LK_Key_3', 'ELogicKey::LK_Key_4', 'ELogicKey::LK_Key_5', 'ELogicKey::LK_Key_6', 'ELogicKey::LK_Key_7', 'ELogicKey::LK_Key_8', 'ELogicKey::LK_Key_9', 'ELogicKey::LK_Key_0']
+ESPOnHitPartGroup: 'ESPOnHitPartGroup::EOnHitGroup'; entry_id=0x000E312C; raw_numbers=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; reconstructed=['ESPOnHitPartGroup::EOnHitGroup_1', 'ESPOnHitPartGroup::EOnHitGroup_2', 'ESPOnHitPartGroup::EOnHitGroup_3', 'ESPOnHitPartGroup::EOnHitGroup_4', 'ESPOnHitPartGroup::EOnHitGroup_5', 'ESPOnHitPartGroup::EOnHitGroup_6', 'ESPOnHitPartGroup::EOnHitGroup_7', 'ESPOnHitPartGroup::EOnHitGroup_8', 'ESPOnHitPartGroup::EOnHitGroup_9', 'ESPOnHitPartGroup::EOnHitGroup_0']
+ENPCState: 'ENPCState::eNPC_Flee'; entry_id=0x000E5C89; raw_numbers=[0, 2]; reconstructed=['ENPCState::eNPC_Flee', 'ENPCState::eNPC_Flee_1']
+ENPCState: 'ENPCState::eNPC_StandIdle'; entry_id=0x000E5E67; raw_numbers=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11]; reconstructed=['ENPCState::eNPC_StandIdle_1', 'ENPCState::eNPC_StandIdle_2', 'ENPCState::eNPC_StandIdle_3', 'ENPCState::eNPC_StandIdle_4', 'ENPCState::eNPC_StandIdle_5', 'ENPCState::eNPC_StandIdle_6', 'ENPCState::eNPC_StandIdle_7', 'ENPCState::eNPC_StandIdle_8', 'ENPCState::eNPC_StandIdle_9', 'ENPCState::eNPC_StandIdle_10']
+ENPCState: 'ENPCState::eNPC_SpecialIdle'; entry_id=0x000E5F3A; raw_numbers=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11]; reconstructed=['ENPCState::eNPC_SpecialIdle_1', 'ENPCState::eNPC_SpecialIdle_2', 'ENPCState::eNPC_SpecialIdle_3', 'ENPCState::eNPC_SpecialIdle_4', 'ENPCState::eNPC_SpecialIdle_5', 'ENPCState::eNPC_SpecialIdle_6', 'ENPCState::eNPC_SpecialIdle_7', 'ENPCState::eNPC_SpecialIdle_8', 'ENPCState::eNPC_SpecialIdle_9', 'ENPCState::eNPC_SpecialIdle_10']
+E_SPCommonUserWidget_Shape: 'E_SPCommonUserWidget_Shape::Circle'; entry_id=0x000E7C95; raw_numbers=[61, 73, 81]; reconstructed=['E_SPCommonUserWidget_Shape::Circle_60', 'E_SPCommonUserWidget_Shape::Circle_72', 'E_SPCommonUserWidget_Shape::Circle_80']
+ENPCIdleStateLite: 'ENPCIdleStateLite::StandIdle'; entry_id=0x000ED6D1; raw_numbers=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11]; reconstructed=['ENPCIdleStateLite::StandIdle_1', 'ENPCIdleStateLite::StandIdle_2', 'ENPCIdleStateLite::StandIdle_3', 'ENPCIdleStateLite::StandIdle_4', 'ENPCIdleStateLite::StandIdle_5', 'ENPCIdleStateLite::StandIdle_6', 'ENPCIdleStateLite::StandIdle_7', 'ENPCIdleStateLite::StandIdle_8', 'ENPCIdleStateLite::StandIdle_9', 'ENPCIdleStateLite::StandIdle_10']
+ESPMoveActionPriority: 'ESPMoveActionPriority::MA_Priority'; entry_id=0x000EDA54; raw_numbers=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; reconstructed=['ESPMoveActionPriority::MA_Priority_0', 'ESPMoveActionPriority::MA_Priority_1', 'ESPMoveActionPriority::MA_Priority_2', 'ESPMoveActionPriority::MA_Priority_3', 'ESPMoveActionPriority::MA_Priority_4', 'ESPMoveActionPriority::MA_Priority_5', 'ESPMoveActionPriority::MA_Priority_6', 'ESPMoveActionPriority::MA_Priority_7', 'ESPMoveActionPriority::MA_Priority_8', 'ESPMoveActionPriority::MA_Priority_9']
+EDatasmithImportLightmapMin: 'EDatasmithImportLightmapMin::LIGHTMAP'; entry_id=0x001010DF; raw_numbers=[17, 33, 65, 129, 257, 513]; reconstructed=['EDatasmithImportLightmapMin::LIGHTMAP_16', 'EDatasmithImportLightmapMin::LIGHTMAP_32', 'EDatasmithImportLightmapMin::LIGHTMAP_64', 'EDatasmithImportLightmapMin::LIGHTMAP_128', 'EDatasmithImportLightmapMin::LIGHTMAP_256', 'EDatasmithImportLightmapMin::LIGHTMAP_512']
+EDatasmithImportLightmapMax: 'EDatasmithImportLightmapMax::LIGHTMAP'; entry_id=0x00101129; raw_numbers=[65, 129, 257, 513, 1025, 2049, 4097]; reconstructed=['EDatasmithImportLightmapMax::LIGHTMAP_64', 'EDatasmithImportLightmapMax::LIGHTMAP_128', 'EDatasmithImportLightmapMax::LIGHTMAP_256', 'EDatasmithImportLightmapMax::LIGHTMAP_512', 'EDatasmithImportLightmapMax::LIGHTMAP_1024', 'EDatasmithImportLightmapMax::LIGHTMAP_2048', 'EDatasmithImportLightmapMax::LIGHTMAP_4096']
+
+INVENTORY_OUTPUT
+OUTPUT_ROWS=3243
+OUTPUT_ENTRY_RECORDS=20434
+OUTPUT_PATH=/Users/denisrazuvaev/neznay/archive/data/SilverPalace_UEnum_Complete_Inventory_CP96_20261224_110011.jsonl.gz
+OUTPUT_BYTES=566332
+OUTPUT_SHA256=5c7b2c5e2809e2da0cc5870c0f1ba20dd3c11df7a55bda85f1e081d274431ca1
+
+PRESERVATION_AND_LIMITS
+All CP92 top-level fields and original entry fields are preserved in the derived inventory.
+The original CP92 export is read-only and is not modified.
+Only two derived entry fields are added: fname_display_name_candidate and fname_display_suffix_candidate.
+The FName internal-number interpretation remains a display-name candidate for this target.
+Raw signed int64 enum values are preserved unchanged and are not assigned new semantics.
+cpp_form, enum_flags, display-name function and TArray<TPair<FName,int64>> member identities remain candidates where not independently proven.
+No UObject allocation extent is established by this offline reconciliation.
+No core dump, SQLite database, live process, or IDA database is opened or modified.
+CP96_STATUS=PASS
