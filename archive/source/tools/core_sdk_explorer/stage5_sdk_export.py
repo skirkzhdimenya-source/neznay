@@ -865,6 +865,42 @@ def summarize_function_export(
     }
 
 
+def nested_pointer_records(nested: dict[str, Any]) -> list[dict[str, Any]]:
+    metadata = nested.get("child_metadata")
+    if not isinstance(metadata, dict):
+        metadata = nested.get("metadata")
+    if not isinstance(metadata, dict):
+        return []
+
+    slots = metadata.get("pointer_slots_raw")
+    if not isinstance(slots, list):
+        return []
+
+    records = []
+    for slot in slots:
+        if not isinstance(slot, dict):
+            continue
+        uobject = slot.get("uobject")
+        if not isinstance(uobject, dict):
+            continue
+
+        kind = uobject.get("class_type")
+        name = uobject.get("name")
+        if not isinstance(kind, str) or not kind:
+            continue
+        if not isinstance(name, str) or not name:
+            continue
+
+        records.append({
+            "offset": slot.get("offset"),
+            "kind": kind,
+            "name": name,
+            "va": uobject.get("va") or slot.get("address"),
+            "status": slot.get("status"),
+        })
+    return records
+
+
 def nested_type_target(nested: dict[str, Any], offset: str, kinds: set[str]) -> str | None:
     matches = {
         str(record["name"])
