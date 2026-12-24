@@ -1451,7 +1451,12 @@ def run_export(args: argparse.Namespace) -> None:
         selected_functions = [fn for owner in functions_by_owner.values() for fn in owner if fn.get("owner_ref") in seen]
         bool_property_summary = summarize_bool_properties(type_records)
         function_exec_target_summary = summarize_function_exec_targets(selected_functions)
-        function_parameter_summary = summarize_function_parameters(selected_functions)
+        rendered_functions = [
+            function
+            for type_record in type_records
+            for function in type_record.get("functions", [])
+        ]
+        function_parameter_summary = summarize_function_parameters(rendered_functions)
         data = {
             "target_build": profile["build_version"],
             "preview": True,
