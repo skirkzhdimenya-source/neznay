@@ -213,10 +213,6 @@ def analyze(rows: list[dict]) -> list[str]:
 
         if duplicate_values:
             rows_with_duplicate_values.append((enum_name, duplicate_values, len(values)))
-        if duplicate_names:
-            rows_with_duplicate_names = True
-        else:
-            rows_with_duplicate_names = False
         if row_non_int32:
             rows_with_non_int32.append((enum_name, min(values), max(values)))
         if row_over_1m:
@@ -257,7 +253,7 @@ def analyze(rows: list[dict]) -> list[str]:
 
     require(total_entries == EXPECTED_PAIR_ENTRIES,
             f"PAIR_ENTRY_TOTAL_MISMATCH={total_entries}")
-    require(sum(1 for value in array_status_counts.values()) == EXPECTED_ROWS,
+    require(sum(array_status_counts.values()) == EXPECTED_ROWS,
             "ARRAY_STATUS_ROW_TOTAL_MISMATCH")
     require(array_status_counts == {
         "ALL_PAIR_NAMES_VALID": EXPECTED_PAIR_ROWS,
