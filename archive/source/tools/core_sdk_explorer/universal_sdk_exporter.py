@@ -1557,6 +1557,24 @@ def self_test() -> None:
         fail("SELF_TEST_NESTED_FIELD_RELATION_CONVERSION_FAILED")
     if converted["layout"]["array_dim_status"] != "NOT_EXPORTED_BY_U5_CATALOG":
         fail("SELF_TEST_UNEXPORTED_ARRAY_DIM_STATUS_FAILED")
+    nested_byte_enum = {
+        "nested_field_class": "ByteProperty",
+        "validation_status": NESTED_VALIDATION_FOR_RENDERER,
+        "child_metadata": {
+            "pointer_slots_raw": [{
+                "offset": "+0x70",
+                "status": "UOBJECT_REGISTRY_MATCH",
+                "uobject": {
+                    "class_type": "UserDefinedEnum",
+                    "name": "EByteMode",
+                    "va": "0x700",
+                },
+            }],
+        },
+    }
+    nested_byte_type, nested_byte_note = stage5.nested_field_cpp_type(nested_byte_enum)
+    if nested_byte_type != "EByteMode" or "+0x70" not in nested_byte_note:
+        fail("SELF_TEST_NESTED_BYTE_ENUM_SLOT_FAILED")
     alias_type_rows = {
         "0x400": {
             "address": "0x400", "name": "DoThing", "source_category": "UFUNCTION",
@@ -1592,6 +1610,7 @@ def self_test() -> None:
     print("U6_SELF_TEST_FNAME_DISPLAY_CANDIDATE=PASS")
     print("U6_SELF_TEST_REFERENCE_KIND_GATES=PASS")
     print("U6_SELF_TEST_NESTED_RELATION_CONVERSION=PASS")
+    print("U6_SELF_TEST_NESTED_BYTE_ENUM_SLOT=PASS")
     print("U6_SELF_TEST_UNKNOWN_LAYOUT_STATUS=PASS")
     print("U6_SELF_TEST_FUNCTION_ALIAS_EVIDENCE=PASS")
     print("U6_SELF_TEST_DETACHED_PARAMETER_SOURCE_EVIDENCE=PASS")
