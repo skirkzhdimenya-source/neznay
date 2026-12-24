@@ -1413,6 +1413,16 @@ def validate_catalog_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
         next_pointer = row.get("next")
         if row.get("next_target_status") == "EXPORTED_FFIELD" and next_pointer not in fields:
             fail(f"FField Next target is not exported: {address} -> {next_pointer}")
+        if row.get("discovery_kind") == "NESTED_REFERENCE":
+            parent = row.get("parent_field_ref")
+            if parent not in fields:
+                fail(f"Nested FField parent is not exported: {address} -> {parent}")
+        for source in row.get("source_references", ()):
+            source_address = source.get("address")
+            if source.get("kind") == "UOBJECT_CHILDPROPERTIES_SOURCE" and source_address not in types:
+                fail(f"FField ChildProperties source is not exported: {address} -> {source_address}")
+            if source.get("kind") == "PARENT_FFIELD" and source_address not in fields:
+                fail(f"Nested FField source is not exported: {address} -> {source_address}")
     for row in pointer_candidates:
         source = row.get("source_field_ref")
         if source not in fields:
@@ -1455,6 +1465,9 @@ def verify_catalog_gzip(path: Path, expected_records: int) -> dict[str, Any]:
     pointer_candidate_sources: list[str] = []
     pointer_candidate_targets: list[str] = []
     next_field_targets: list[tuple[str, str]] = []
+    nested_parent_targets: list[tuple[str, str]] = []
+    uobject_source_refs: list[tuple[str, str]] = []
+    parent_ffield_source_refs: list[tuple[str, str]] = []
     relation_counts: collections.Counter[str] = collections.Counter()
     partial_rows = 0
     record_count = 0
@@ -1502,6 +1515,21 @@ def verify_catalog_gzip(path: Path, expected_records: int) -> dict[str, Any]:
                     if not isinstance(next_pointer, str):
                         fail(f"FField Next target address missing at {address}")
                     next_field_targets.append((address, next_pointer))
+                if row.get("discovery_kind") == "NESTED_REFERENCE":
+                    parent = row.get("parent_field_ref")
+                    if not isinstance(parent, str):
+                        fail(f"Nested FField parent address missing at {address}")
+                    nested_parent_targets.append((address, parent))
+                for source in row.get("source_references", ()):
+                    source_address = source.get("address")
+                    if source.get("kind") == "UOBJECT_CHILDPROPERTIES_SOURCE":
+                        if not isinstance(source_address, str):
+                            fail(f"UObject source address missing for FField {address}")
+                        uobject_source_refs.append((address, source_address))
+                    elif source.get("kind") == "PARENT_FFIELD":
+                        if not isinstance(source_address, str):
+                            fail(f"Parent FField source address missing for {address}")
+                        parent_ffield_source_refs.append((address, source_address))
                 partial_rows += int(row.get("row_status") != "OK")
             elif record_type == "reflected_type_relation":
                 source = row.get("source_type_ref")
@@ -1555,6 +1583,15 @@ def verify_catalog_gzip(path: Path, expected_records: int) -> dict[str, Any]:
     for source, target in next_field_targets:
         if target not in field_addresses:
             fail(f"FField Next target is outside the catalog: {source} -> {target}")
+    for source, parent in nested_parent_targets:
+        if parent not in field_addresses:
+            fail(f"Nested FField parent is outside the catalog: {source} -> {parent}")
+    for source, owner_type in uobject_source_refs:
+        if owner_type not in type_addresses:
+            fail(f"FField ChildProperties source is outside the type catalog: {source} -> {owner_type}")
+    for source, parent_field in parent_ffield_source_refs:
+        if parent_field not in field_addresses:
+            fail(f"Nested FField source is outside the field catalog: {source} -> {parent_field}")
 
     counts = manifest.get("record_counts", {})
     observed_counts = {
@@ -1715,6 +1752,12 @@ def self_test() -> None:
     field_row = {
         "record_type": "reflected_field",
         "address": "0x200",
+        "next": "0x200",
+        "next_target_status": "EXPORTED_FFIELD",
+        "source_references": [{
+            "kind": "UOBJECT_CHILDPROPERTIES_SOURCE",
+            "address": "0x100",
+        }],
         "row_status": "OK",
         "catalog_record_index": 2,
     }
