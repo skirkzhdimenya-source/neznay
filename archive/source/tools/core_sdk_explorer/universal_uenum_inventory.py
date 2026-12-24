@@ -497,6 +497,23 @@ def verify_inventory(path: Path, expected_count: int, build_version: str) -> dic
                 fail(f"UENUM_INVENTORY_REGISTRY_RECIPROCITY_MISSING={name!r}")
             if not enum_tail_matches_record(row):
                 fail(f"UENUM_INVENTORY_RAW_TAIL_FIELD_MISMATCH={name!r}")
+            cpp_header = row.get("cpp_type_header") or {}
+            cpp_num = cpp_header.get("num")
+            if cpp_type_status == "DECODED_UTF16":
+                try:
+                    cpp_raw = bytes.fromhex(row.get("cpp_type_raw_hex") or "")
+                    cpp_text = cpp_raw.decode("utf-16le", errors="strict")
+                except (ValueError, UnicodeDecodeError):
+                    fail(f"UENUM_INVENTORY_CPP_TYPE_RAW_INVALID={name!r}")
+                if (
+                    not isinstance(cpp_num, int)
+                    or len(cpp_raw) != cpp_num * 2
+                    or not cpp_text.endswith("\x00")
+                    or cpp_text[:-1] != row.get("cpp_type")
+                ):
+                    fail(f"UENUM_INVENTORY_CPP_TYPE_RAW_MISMATCH={name!r}")
+            elif row.get("cpp_type") is not None or row.get("cpp_type_raw_hex") is not None:
+                fail(f"UENUM_INVENTORY_CPP_TYPE_STATUS_VALUE_MISMATCH={name!r}")
             try:
                 header_raw = bytes.fromhex(row.get("registry_object_header_raw_hex") or "")
                 item_raw = bytes.fromhex(row.get("fuobject_item_raw_hex") or "")
