@@ -1227,6 +1227,62 @@ def validate_output_readback(
     }
 
 
+def collect_selected_source_field_addresses(
+    selected_type_addresses: set[str],
+    functions_by_owner: dict[str, list[dict[str, Any]]],
+    detached_functions: list[dict[str, Any]],
+    function_aliases: list[dict[str, Any]],
+    source_types: dict[str, dict[str, Any]],
+    field_relations: list[dict[str, Any]],
+    full_export: bool,
+) -> set[str]:
+    selected_fields: set[str] = set()
+
+    def add_child_fields(type_address: str) -> None:
+        source_type = source_types.get(normalize_address(type_address) or "")
+        if source_type is None:
+            return
+        child = source_type.get("child_properties") or {}
+        for address in child.get("field_addresses", []):
+            normalized = normalize_address(address)
+            if normalized:
+                selected_fields.add(normalized)
+
+    for address in selected_type_addresses:
+        add_child_fields(address)
+
+    selected_functions = [
+        function
+        for owner in selected_type_addresses
+        for function in functions_by_owner.get(owner, [])
+    ]
+    if full_export:
+        selected_functions.extend(detached_functions)
+    selected_functions.extend(
+        function for function in function_aliases
+        if full_export or normalize_address(function.get("owner_ref")) in selected_type_addresses
+    )
+    for function in selected_functions:
+        function_address = normalize_address(function.get("address"))
+        if function_address:
+            add_child_fields(function_address)
+
+    nested_by_parent: dict[str, list[str]] = collections.defaultdict(list)
+    for relation in field_relations:
+        source = normalize_address(relation.get("source_field_ref"))
+        target = normalize_address(relation.get("target_field_ref"))
+        if source and target and relation.get("target_materialized"):
+            nested_by_parent[source].append(target)
+    pending = list(selected_fields)
+    while pending:
+        source = pending.pop()
+        for target in nested_by_parent.get(source, []):
+            if target not in selected_fields:
+                selected_fields.add(target)
+                pending.append(target)
+    return selected_fields
+
+
 def export_sdk(
     build_version: str,
     catalog_path: Path,
@@ -1329,6 +1385,46 @@ def export_sdk(
         required_enum_names,
     )
 
+    selected_source_field_addresses = collect_selected_source_field_addresses(
+        selected_addresses,
+        functions_by_owner,
+        detached_functions,
+        function_aliases,
+        source_types,
+        field_relations,
+        full_export,
+    )
+    selected_function_addresses = {
+        normalize_address(function.get("address"))
+        for owner in selected_addresses
+        for function in functions_by_owner.get(owner, [])
+    }
+    if full_export:
+        selected_function_addresses.update(
+            normalize_address(function.get("address"))
+            for function in detached_functions
+        )
+    selected_function_addresses.update(
+        normalize_address(function.get("address"))
+        for function in function_aliases
+        if full_export or normalize_address(function.get("owner_ref")) in selected_addresses
+    )
+    relation_source_types = selected_addresses | {
+        address for address in selected_function_addresses if address
+    }
+    type_relations_for_export = [
+        row for row in type_relations
+        if full_export or normalize_address(row.get("source_type_ref")) in relation_source_types
+    ]
+    field_relations_for_export = [
+        row for row in field_relations
+        if full_export or normalize_address(row.get("source_field_ref")) in selected_source_field_addresses
+    ]
+    pointer_candidates_for_export = [
+        row for row in pointer_candidates
+        if full_export or normalize_address(row.get("source_field_ref")) in selected_source_field_addresses
+    ]
+
     header_lines = [
         "// SILVER PALACE UNIVERSAL SDK EXPORTER — U6",
         f"// Target build: {build_version}",
@@ -1424,8 +1520,15 @@ def export_sdk(
         "missing_enum_names": missing_enum_names,
         "ambiguous_enum_names": ambiguous_enum_names,
         "unresolved_type_dependencies": unresolved_dependencies,
-        "inheritance_relations": type_relations,
-        "nested_field_relationships": field_relations,
+        "inheritance_relations": type_relations_for_export,
+        "nested_field_relationships": field_relations_for_export,
+        "u5_pointer_candidate_records": pointer_candidates_for_export,
+        "u5_relationship_readback": {
+            "type_relation_records": len(type_relations_for_export),
+            "field_relation_records": len(field_relations_for_export),
+            "pointer_candidate_records": len(pointer_candidates_for_export),
+            "selected_source_field_addresses": len(selected_source_field_addresses),
+        },
         "known_synthetic_exceptions": [
             item["known_synthetic_exception"]
             | {"type_name": item["name"], "type_address": item["address"]}
@@ -1493,6 +1596,9 @@ def export_sdk(
         "unresolved_type_dependencies": len(unresolved_dependencies),
         "missing_enum_names": len(missing_enum_names),
         "ambiguous_enum_names": len(ambiguous_enum_names),
+        "retained_type_relation_rows": len(type_relations_for_export),
+        "retained_field_relation_rows": len(field_relations_for_export),
+        "retained_pointer_candidate_rows": len(pointer_candidates_for_export),
         "nested_name_rule_anomalies": catalog_summary["nested_name_rule_anomalies"],
         "property_link_candidate_rows": catalog_summary["property_link_candidate_rows"],
         "registry_pointer_candidate_rows": catalog_summary["registry_pointer_candidate_rows"],
@@ -1561,6 +1667,10 @@ def export_sdk(
         f"RENDERED_ENUMS={len(rendered_enum_records)}",
         f"MISSING_ENUM_NAMES={missing_enum_names}",
         f"AMBIGUOUS_ENUM_NAMES={ambiguous_enum_names}",
+        f"RETAINED_TYPE_RELATION_ROWS={len(type_relations_for_export)}",
+        f"RETAINED_FIELD_RELATION_ROWS={len(field_relations_for_export)}",
+        f"RETAINED_POINTER_CANDIDATE_ROWS={len(pointer_candidates_for_export)}",
+        f"SELECTED_SOURCE_FIELD_ADDRESSES={len(selected_source_field_addresses)}",
         "",
         "OUTPUT READBACK",
         f"HEADER_PATH={header_path}",
