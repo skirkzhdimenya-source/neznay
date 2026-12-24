@@ -10806,8 +10806,10 @@ Use CP88's exact CP1/CP3/CP6 producers and the same pinned core/registry fingerp
 
 - CP92 runner sync correction: worklog base and readbacks use raw.githubusercontent.com pinned to the exact Git commit, while GitHub Contents API is used only for blob metadata. This avoids dependence on the Contents API's handling of the >1 MB worklog payload.
 
+- CP92 runner also recognizes the exact preceding local runner blob `f3ecb2eddee80aba79ced42758a8955e4824d461` and upgrades only that known version to the current pinned runner; any other differing local runner blob remains a hard conflict.
+
 - Source: `archive/source/tools/core_sdk_explorer/uenum_tarray_fname_int64_recon_cp92.py`; immutable source commit `a597ac4c5efccc3886cbe6ffbf554aa21ffbc9ee`; Git blob `37c1f95850ac174bcd375683c64734d501cffdd5`.
-- Runner: `archive/source/tools/core_sdk_explorer/cp92_execute_archive.sh`; immutable runner commit `3680c9fd616d0f95e8df67b2bb4370e919118bc8`; Git blob `e59a3ad687ad8aa2f0fd71811a01d73e5a4be6c5`.
+- Runner: `archive/source/tools/core_sdk_explorer/cp92_execute_archive.sh`; immutable runner commit `ba9b77ee53697a07eeb647aedae0a3df418cf832`; Git blob `c2ef8c3e8709713a99522d5dceeb1257e1657069`.
 - Status at preparation: source and runner published; source compile, self-test and core scan have NOT been run in the user's Mac environment.
 - CP92 revisits the UEnum tail as: candidate FString CppType at +0x30; candidate TArray header (Data, Num, Max) at +0x40; candidate ECppForm at +0x50; candidate EnumFlags at +0x54. It reads TPair<FName,int64> records as 16-byte entries and resolves FName identifiers through the exact CP6 name-pool decoder.
 - Motivation: CP91's apparent +0x48 TaggedValues values consistently decompose into a low 32-bit Num and high 32-bit Max, while +0x50 contains small values 0/1/2. This is a strong TArray/ECppForm hypothesis, not yet a target-build fact until CP92 reads mapped data and validates pair names/cardinality.
