@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import csv
 import datetime as dt
 import gzip
 import json
@@ -151,7 +152,7 @@ def open_inputs(profile: dict[str, Any]) -> tuple[dict[str, sqlite3.Connection],
             row = databases["cp80"].execute("SELECT * FROM layout_manifest WHERE singleton=1").fetchone()
             if row:
                 manifest = dict(row)
-        for key in ("cp39_jsonl_gz", "cp96_jsonl_gz"):
+        for key in ("cp39_jsonl_gz", "cp84_callable_csv", "cp96_jsonl_gz"):
             if not Path(paths[key]).expanduser().is_file():
                 fail(f"{key.upper()}_NOT_FOUND={paths[key]}")
         return databases, manifest
@@ -538,25 +539,148 @@ def annotate_function_target_roles(by_owner: dict[str, list[dict[str, Any]]]) ->
             function["func_exec_target_pointer_group_scope"] = "CP37_FULL_UFUNCTION_POPULATION"
 
 
-def load_functions(types: dict[str, dict[str, Any]], cp39_path: Path, runtime_slide: int) -> dict[str, list[dict[str, Any]]]:
+CANONICAL_CALLABLE_EXPECTED_COUNT = 23_083
+CANONICAL_CALLABLE_EXPECTED_OBJECT_CLASS_COUNTS = {
+    "Function": 22_360,
+    "DelegateFunction": 666,
+    "SparseDelegateFunction": 42,
+    "LuaFunction": 15,
+}
+
+
+def load_canonical_callable_inventory(path: Path) -> list[dict[str, str]]:
+    if not path.is_file():
+        fail(f"CP84_CANONICAL_CALLABLE_INVENTORY_NOT_FOUND={path}")
+    rows: list[dict[str, str]] = []
+    seen_addresses: set[int] = set()
+    with path.open("r", encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        required = {"UFunctionVA", "Name", "ObjectClass", "Role"}
+        if not reader.fieldnames or not required.issubset(set(reader.fieldnames)):
+            fail(f"CP84_CALLABLE_CSV_SCHEMA_MISMATCH={reader.fieldnames}")
+        for row in reader:
+            if row.get("Role") != "CANONICAL_CALLABLE":
+                continue
+            address = parse_address(row.get("UFunctionVA"))
+            if address is None:
+                fail(f"CP84_CANONICAL_CALLABLE_ADDRESS_INVALID={row.get('UFunctionVA')}")
+            if address in seen_addresses:
+                fail(f"CP84_CANONICAL_CALLABLE_DUPLICATE_ADDRESS={row.get('UFunctionVA')}")
+            seen_addresses.add(address)
+            rows.append(dict(row))
+
+    object_class_counts = collections.Counter(row.get("ObjectClass") or "UNKNOWN" for row in rows)
+    if len(rows) != CANONICAL_CALLABLE_EXPECTED_COUNT:
+        fail(
+            "CP84_CANONICAL_CALLABLE_COUNT_MISMATCH "
+            f"actual={len(rows)} expected={CANONICAL_CALLABLE_EXPECTED_COUNT}"
+        )
+    if dict(object_class_counts) != CANONICAL_CALLABLE_EXPECTED_OBJECT_CLASS_COUNTS:
+        fail(
+            "CP84_CANONICAL_CALLABLE_OBJECT_CLASS_COUNTS_MISMATCH "
+            f"actual={dict(object_class_counts)} "
+            f"expected={CANONICAL_CALLABLE_EXPECTED_OBJECT_CLASS_COUNTS}"
+        )
+    rows.sort(key=lambda row: parse_address(row.get("UFunctionVA")) or 0)
+    return rows
+
+
+def assign_function_owner(
+    function: dict[str, Any],
+    types: dict[str, dict[str, Any]],
+    type_address_by_va: dict[int, str],
+    by_owner: dict[str, list[dict[str, Any]]],
+    detached: list[dict[str, Any]],
+) -> None:
+    owner_va = parse_address(function.get("owner_ref"))
+    owner_key = type_address_by_va.get(owner_va) if owner_va is not None else None
+    owner_type = types.get(owner_key) if owner_key is not None else None
+    if owner_type and owner_type.get("source_category") == "UCLASS":
+        function["owner_ref"] = owner_key
+        function["render_scope"] = "UCLASS_MEMBER"
+        by_owner[owner_key].append(function)
+    else:
+        function["render_scope"] = "DETACHED_OUTER"
+        detached.append(function)
+
+
+def load_functions(
+    types: dict[str, dict[str, Any]],
+    cp39_path: Path,
+    cp84_callable_path: Path,
+    runtime_slide: int,
+) -> tuple[
+    dict[str, list[dict[str, Any]]],
+    list[dict[str, Any]],
+    list[dict[str, Any]],
+    list[dict[str, Any]],
+]:
     cp39_rows = read_jsonl_gzip(cp39_path, "CP39")
     headers = {
-        row.get("address"): row
+        parsed: row
         for row in cp39_rows
-        if row.get("record_type") == "sdk_ufunction_header_candidate" and row.get("address")
+        if row.get("record_type") == "sdk_ufunction_header_candidate"
+        and row.get("address")
+        and (parsed := parse_address(row.get("address"))) is not None
     }
-    by_owner: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+
+    ufunctions_by_va: dict[int, tuple[str, dict[str, Any]]] = {}
+    type_address_by_va = {
+        parsed: address
+        for address in types
+        if (parsed := parse_address(address)) is not None
+    }
     for address, row in types.items():
         if row.get("source_category") != "UFUNCTION":
             continue
+        parsed = parse_address(address)
+        if parsed is None:
+            continue
+        if parsed in ufunctions_by_va:
+            fail(f"CP37_DUPLICATE_UFUNCTION_ADDRESS={address}")
+        ufunctions_by_va[parsed] = (address, row)
+
+    callable_rows = load_canonical_callable_inventory(cp84_callable_path)
+    by_owner: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    detached: list[dict[str, Any]] = []
+    all_functions: list[dict[str, Any]] = []
+    missing_cp37: list[str] = []
+
+    for callable_row in callable_rows:
+        address_va = parse_address(callable_row.get("UFunctionVA"))
+        source_pair = ufunctions_by_va.get(address_va) if address_va is not None else None
+        if source_pair is None:
+            missing_cp37.append(str(callable_row.get("UFunctionVA")))
+            continue
+
+        address, row = source_pair
+        expected_object_class = callable_row.get("ObjectClass")
+        if expected_object_class and row.get("object_class") != expected_object_class:
+            fail(
+                "CP84_CP37_UFUNCTION_OBJECT_CLASS_MISMATCH "
+                f"address={address} cp84={expected_object_class} cp37={row.get('object_class')}"
+            )
+
         metadata = row.get("metadata", {})
         outer = metadata.get("outer") if isinstance(metadata, dict) else None
         if not isinstance(outer, dict):
-            continue
+            outer = {}
         owner_ref = outer.get("address")
-        if not owner_ref:
-            continue
-        header = headers.get(address)
+        owner_name = outer.get("name")
+        owner_object_class = outer.get("object_class")
+
+        canonical_ref = metadata.get("canonical_type_ref")
+        alias_ref = metadata.get("alias_of")
+        if not alias_ref and canonical_ref:
+            canonical_va = parse_address(canonical_ref)
+            if canonical_va is not None and canonical_va != address_va:
+                alias_ref = canonical_ref
+        parameter_source_ref = address
+        alias_va = parse_address(alias_ref)
+        if alias_va is not None:
+            parameter_source_ref = type_address_by_va.get(alias_va, alias_ref)
+
+        header = headers.get(address_va)
         flags = None
         func = None
         classification = "HEADER_MISSING"
@@ -585,14 +709,20 @@ def load_functions(types: dict[str, dict[str, Any]], cp39_path: Path, runtime_sl
         pointer_executable = classification == "MAIN_IMAGE_EXEC:__TEXT"
         implementation_va = func if func and pointer_consistent and pointer_executable else None
         ida_ea = None if implementation_va is None or implementation_va < runtime_slide else implementation_va - runtime_slide
+
         item = {
             "address": address,
             "name": row.get("name"),
             "object_class": row.get("object_class"),
             "owner_ref": owner_ref,
-            "owner_name": outer.get("name"),
-            "alias_of": metadata.get("alias_of"),
-            "canonical_type_ref": metadata.get("canonical_type_ref"),
+            "owner_name": owner_name,
+            "owner_object_class": owner_object_class,
+            "alias_of": alias_ref,
+            "canonical_type_ref": canonical_ref,
+            "alias_kind": "LUA_OVERRIDES_SHARED_FUNCTION_CHAIN" if alias_ref else None,
+            "parameter_source_ref": parameter_source_ref,
+            "canonical_callable_role": callable_row.get("Role"),
+            "callable_inventory": dict(callable_row),
             "function_flags_raw": flags,
             "func_native_candidate": native_flag,
             "func_pointer_raw_candidate": func,
@@ -606,42 +736,51 @@ def load_functions(types: dict[str, dict[str, Any]], cp39_path: Path, runtime_sl
             ),
             "header_available": isinstance(header, dict),
         }
-        by_owner[owner_ref].append(item)
+        assign_function_owner(item, types, type_address_by_va, by_owner, detached)
+        all_functions.append(item)
+
+    if missing_cp37:
+        fail(
+            "CP84_CANONICAL_CALLABLES_MISSING_FROM_CP37 "
+            f"count={len(missing_cp37)} examples={missing_cp37[:12]}"
+        )
+
+    function_aliases = []
+    for address, row in types.items():
+        if row.get("source_category") != "UFUNCTION":
+            continue
+        metadata = row.get("metadata", {})
+        if not isinstance(metadata, dict):
+            continue
+        canonical_ref = metadata.get("canonical_type_ref")
+        alias_ref = metadata.get("alias_of")
+        address_va = parse_address(address)
+        target_ref = alias_ref
+        if not target_ref and canonical_ref:
+            target_va = parse_address(canonical_ref)
+            if target_va is not None and target_va != address_va:
+                target_ref = canonical_ref
+        target_va = parse_address(target_ref)
+        if target_va is None or target_va == address_va:
+            continue
+        outer = metadata.get("outer") if isinstance(metadata.get("outer"), dict) else {}
+        function_aliases.append({
+            "address": address,
+            "name": row.get("name"),
+            "object_class": row.get("object_class"),
+            "alias_of": type_address_by_va.get(target_va, target_ref),
+            "alias_kind": "LUA_OVERRIDES_SHARED_FUNCTION_CHAIN",
+            "owner_ref": outer.get("address"),
+            "owner_name": outer.get("name"),
+            "owner_object_class": outer.get("object_class"),
+        })
+
+    annotate_function_target_roles({"__CANONICAL_CALLABLES__": all_functions})
     for items in by_owner.values():
         items.sort(key=lambda x: (str(x.get("name") or ""), str(x.get("address") or "")))
-    annotate_function_target_roles(by_owner)
-    return by_owner
-
-
-def nested_pointer_records(nested: dict[str, Any]) -> list[dict[str, Any]]:
-    metadata = nested.get("child_metadata") or {}
-    records = []
-    for slot in metadata.get("pointer_slots_raw", []):
-        if not isinstance(slot, dict):
-            continue
-        uobject = slot.get("uobject")
-        if isinstance(uobject, dict) and uobject.get("name"):
-            records.append({
-                "offset": slot.get("offset"),
-                "kind": uobject.get("class_type") or uobject.get("class_name"),
-                "name": uobject.get("name"),
-                "va": uobject.get("va"),
-            })
-    for candidate in metadata.get("registry_type_reference_candidates", []):
-        if not isinstance(candidate, dict):
-            continue
-        uobject = candidate.get("uobject")
-        if isinstance(uobject, dict) and uobject.get("name"):
-            record = {
-                "offset": candidate.get("offset"),
-                "kind": uobject.get("class_type") or uobject.get("class_name"),
-                "name": uobject.get("name"),
-                "va": uobject.get("va"),
-            }
-            if record not in records:
-                records.append(record)
-    return records
-
+    detached.sort(key=lambda x: (str(x.get("owner_name") or ""), str(x.get("name") or ""), str(x.get("address") or "")))
+    function_aliases.sort(key=lambda x: (str(x.get("name") or ""), str(x.get("address") or "")))
+    return by_owner, detached, function_aliases, all_functions
 
 def nested_type_target(nested: dict[str, Any], offset: str, kinds: set[str]) -> str | None:
     matches = {
@@ -961,7 +1100,6 @@ def choose_all_types(types: dict[str, dict[str, Any]], category: str) -> list[di
     selected = [
         row for row in types.values()
         if row.get("source_category") == category
-        and (category != "UCLASS" or row.get("object_class") == "Class")
     ]
     selected.sort(key=lambda row: (str(row.get("name") or "").casefold(), str(row.get("address") or "")))
     return selected
