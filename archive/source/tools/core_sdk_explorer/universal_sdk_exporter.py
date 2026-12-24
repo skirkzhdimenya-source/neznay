@@ -88,6 +88,18 @@ def expected_fname_display_name_candidate(base_name: str, number: int) -> str:
     return base_name if number == 0 else f"{base_name}_{number - 1}"
 
 
+def valid_fuobject_layout(stride: Any, pointer_offset: Any, chunk_size: Any) -> bool:
+    return (
+        isinstance(stride, int)
+        and stride > 0
+        and isinstance(pointer_offset, int)
+        and pointer_offset >= 0
+        and pointer_offset + 8 <= stride
+        and isinstance(chunk_size, int)
+        and chunk_size > 0
+    )
+
+
 def pointer_target_kind(field_class: str, offset: str, target: dict[str, Any] | None) -> str | None:
     expected = REFERENCE_KIND_BY_CLASS_SLOT.get(field_class, {}).get(offset)
     if expected is None:
@@ -883,16 +895,8 @@ def validate_enum_inventory(
     item_stride = validation_summary.get("fuobject_item_stride")
     item_pointer_offset = validation_summary.get("fuobject_item_pointer_offset")
     chunk_size = validation_summary.get("registry_chunk_size")
-    if not isinstance(item_stride, int) or item_stride <= 0:
-        fail("UENUM_INVENTORY_FUOBJECT_LAYOUT_MISSING_fuobject_item_stride")
-    if (
-        not isinstance(item_pointer_offset, int)
-        or item_pointer_offset < 0
-        or item_pointer_offset + 8 > item_stride
-    ):
-        fail("UENUM_INVENTORY_FUOBJECT_LAYOUT_INVALID_fuobject_item_pointer_offset")
-    if not isinstance(chunk_size, int) or chunk_size <= 0:
-        fail("UENUM_INVENTORY_FUOBJECT_LAYOUT_MISSING_registry_chunk_size")
+    if not valid_fuobject_layout(item_stride, item_pointer_offset, chunk_size):
+        fail("UENUM_INVENTORY_FUOBJECT_LAYOUT_INVALID")
     if any(
         row.get("item_stride") != item_stride
         or row.get("item_pointer_offset") != item_pointer_offset
@@ -1999,6 +2003,10 @@ def export_sdk(
 def self_test() -> None:
     if normalize_address("0x10") != "0x10" or normalize_address(16) != "0x10":
         fail("SELF_TEST_ADDRESS_NORMALIZATION_FAILED")
+    if not valid_fuobject_layout(0x18, 0, 65536):
+        fail("SELF_TEST_FUOBJECT_LAYOUT_ZERO_POINTER_OFFSET_FAILED")
+    if valid_fuobject_layout(0x18, 0x14, 65536):
+        fail("SELF_TEST_FUOBJECT_LAYOUT_OUT_OF_BOUNDS_OFFSET_FAILED")
     if expected_fname_display_name_candidate("Alpha", 0) != "Alpha":
         fail("SELF_TEST_FNAME_DISPLAY_ZERO_FAILED")
     if expected_fname_display_name_candidate("Alpha", 1) != "Alpha_0":
@@ -2147,6 +2155,7 @@ def self_test() -> None:
     ):
         fail("SELF_TEST_NESTED_FIELD_SOURCE_EVIDENCE_FAILED")
     print("U6_SELF_TEST_ADDRESS_NORMALIZATION=PASS")
+    print("U6_SELF_TEST_FUOBJECT_LAYOUT_ZERO_POINTER_OFFSET=PASS")
     print("U6_SELF_TEST_FNAME_DISPLAY_CANDIDATE=PASS")
     print("U6_SELF_TEST_REFERENCE_KIND_GATES=PASS")
     print("U6_SELF_TEST_ENUM_NAME_AMBIGUITY_GATE=PASS")
