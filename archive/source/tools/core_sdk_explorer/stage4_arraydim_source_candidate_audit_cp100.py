@@ -221,6 +221,7 @@ def main():
     cp37_metadata_keys = collections.Counter()
     cp37_arraydim_key_paths = collections.Counter()
     cp37_tail_by_class = collections.defaultdict(collections.Counter)
+    cp37_source_rows = {}
 
     for row in db37.execute(
         "SELECT address,field_class,value_34_raw,source_metadata_json FROM sdk_field ORDER BY address"
@@ -236,6 +237,9 @@ def main():
         value, raw_hex = tail_value(raw, label)
         bump(cp37_header_tail, (value, raw_hex))
         bump(cp37_tail_by_class[row["field_class"]], (value, raw_hex))
+        if row["address"] in cp37_source_rows:
+            fail(f"{label}: duplicate canonical source address")
+        cp37_source_rows[row["address"]] = (row["field_class"], raw[0x2C:0x30], row["value_34_raw"])
         bump(cp37_classes, row["field_class"])
         bump(cp37_plus34, row["value_34_raw"])
         scalar = metadata.get("candidate_scalar_values")
@@ -255,6 +259,7 @@ def main():
     cp38_parent_classes = collections.Counter()
     cp38_arraydim_key_paths = collections.Counter()
     cp38_tail_by_class = collections.defaultdict(collections.Counter)
+    cp38_source_rows = {}
 
     relation_rows = db38.execute("""
         SELECT r.parent_field_ref,r.slot_offset,r.parent_field_class,
@@ -304,15 +309,20 @@ def main():
         raw_plus34 = int.from_bytes(extension[4:8], "little", signed=True)
         if raw_plus34 != scalar["+0x34_i32"]:
             fail(f"{label}: +0x34 differs between raw extension and producer JSON")
+        if row["address"] in cp38_source_rows:
+            fail(f"{label}: duplicate nested source address")
+        cp38_source_rows[row["address"]] = (row["field_class"], raw[0x2C:0x30], scalar["+0x34_i32"])
         bump(cp38_plus34, scalar["+0x34_i32"])
 
     cp80_tail = collections.Counter()
     cp80_tail_by_population_class = collections.defaultdict(collections.Counter)
     cp80_plus34 = collections.Counter()
     cp80_raw_header_mismatches = 0
+    cp80_source_mismatches = 0
+    cp80_seen = {"CANONICAL": set(), "NESTED": set()}
     cp80_rows = 0
     for row in db80.execute("""
-        SELECT address,population,field_class,unknown_0x34_raw,
+        SELECT address,population,source_table,field_class,unknown_0x34_raw,
                raw_field_header_hex,unknown_header_tail_0x2C_raw_hex
         FROM ffield_layout ORDER BY address
     """):
@@ -327,6 +337,18 @@ def main():
         actual_tail = raw_header[0x2C:0x30]
         if actual_tail != stored_tail:
             cp80_raw_header_mismatches += 1
+        source_map = {"CANONICAL": cp37_source_rows, "NESTED": cp38_source_rows}
+        expected_table = {"CANONICAL": "sdk_field", "NESTED": "sdk_nested_ffield"}
+        if row["population"] not in source_map or row["source_table"] != expected_table.get(row["population"]):
+            fail(f"{label}: CP80 population/source_table mismatch")
+        if row["address"] in cp80_seen[row["population"]]:
+            fail(f"{label}: duplicate CP80 address within population")
+        cp80_seen[row["population"]].add(row["address"])
+        source = source_map[row["population"]].get(row["address"])
+        if source is None:
+            cp80_source_mismatches += 1
+        elif source != (row["field_class"], actual_tail, row["unknown_0x34_raw"]):
+            cp80_source_mismatches += 1
         value = int.from_bytes(actual_tail, "little", signed=False)
         bump(cp80_tail, (value, actual_tail.hex()))
         bump(cp80_tail_by_population_class[(row["population"], row["field_class"])],
@@ -337,6 +359,12 @@ def main():
         fail(f"CP80 raw header rows mismatch: {cp80_rows}")
     if cp80_raw_header_mismatches:
         fail(f"CP80 +0x2C SQL/raw-header mismatches: {cp80_raw_header_mismatches}")
+    if cp80_source_mismatches:
+        fail(f"CP80 source/raw reconciliation mismatches: {cp80_source_mismatches}")
+    if cp80_seen["CANONICAL"] != set(cp37_source_rows):
+        fail("CP80 canonical address population differs from CP37")
+    if cp80_seen["NESTED"] != set(cp38_source_rows):
+        fail("CP80 nested address population differs from CP38")
 
     report.extend([
         "",
@@ -363,6 +391,10 @@ def main():
         f"CP80_PLUS_0x2C_DISTINCT_VALUES={len(cp80_tail)}",
         f"CP80_PLUS_0x2C_VALUE_COUNTS={dict(sorted(cp80_tail.items()))}",
         f"CP80_PLUS_0x2C_RAW_HEADER_MISMATCHES={cp80_raw_header_mismatches}",
+        f"CP80_SOURCE_ROW_MISMATCHES={cp80_source_mismatches}",
+        f"CP80_CANONICAL_CP37_ADDRESS_READBACK={len(cp80_seen['CANONICAL'])}/132274",
+        f"CP80_NESTED_CP38_ADDRESS_READBACK={len(cp80_seen['NESTED'])}/10784",
+        "CP80_CP37_CP38_RAW_HEADER_AND_PLUS34_RECONCILIATION=PASS",
         f"CP37_PLUS_0x2C_BY_FFIELD_CLASS={dict((key, dict(sorted(value.items()))) for key, value in sorted(cp37_tail_by_class.items()))}",
         f"CP38_PLUS_0x2C_BY_NESTED_FFIELD_CLASS={dict((key, dict(sorted(value.items()))) for key, value in sorted(cp38_tail_by_class.items()))}",
         f"CP80_PLUS_0x2C_BY_POPULATION_AND_CLASS={dict((key, dict(sorted(value.items()))) for key, value in sorted(cp80_tail_by_population_class.items()))}",
