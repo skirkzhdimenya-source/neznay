@@ -1129,7 +1129,7 @@ def render_type_block(
         excluded_field_count=excluded_count,
     )
     lines = [
-        line.replace("in CP37", "in the U5 Reflection Catalog")
+        line.replace("CP37", "the U5 Reflection Catalog")
         for line in lines
     ]
     add_field_evidence_to_rendered_records(
@@ -1763,7 +1763,8 @@ def export_sdk(
     enum_lines, rendered_enum_records = stage5.render_enums(selected_enums)
     header_lines.extend(enum_lines)
     header_lines = [
-        line.replace("ElementSize +0x30=", "Raw i32 candidate +0x30=")
+        line.replace("CP37", "the U5 Reflection Catalog")
+            .replace("ElementSize +0x30=", "Raw i32 candidate +0x30=")
         for line in header_lines
     ]
     header_text = "\n".join(header_lines) + "\n"
