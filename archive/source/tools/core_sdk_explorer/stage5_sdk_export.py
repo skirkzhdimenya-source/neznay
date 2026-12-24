@@ -763,6 +763,11 @@ def load_functions(
             f"count={len(missing_cp37)} examples={missing_cp37[:12]}"
         )
 
+    callable_addresses = {
+        parse_address(function.get("address"))
+        for function in all_functions
+        if parse_address(function.get("address")) is not None
+    }
     function_aliases = []
     for address, row in types.items():
         if row.get("source_category") != "UFUNCTION":
@@ -797,11 +802,6 @@ def load_functions(
 
     if len(function_aliases) != 53:
         fail(f"CP32_LUA_OVERRIDES_ALIAS_COUNT_MISMATCH={len(function_aliases)}")
-    callable_addresses = {
-        parse_address(function.get("address"))
-        for function in all_functions
-        if parse_address(function.get("address")) is not None
-    }
     for alias in function_aliases:
         target_type = types.get(alias.get("alias_of"))
         target_va = parse_address(alias.get("alias_of"))
