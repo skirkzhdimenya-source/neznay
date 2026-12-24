@@ -725,11 +725,24 @@ def materialize_nested_fields(
                 relation["target_materialized"] = False
                 nested_fields.pop(target, None)
 
+    nested_class_histogram: collections.Counter[str] = collections.Counter()
+    future_nested_candidates: collections.Counter[str] = collections.Counter()
+    for nested_address, record in nested_fields.items():
+        field_class = record["field"]["class_name"] or "UNRESOLVED"
+        nested_class_histogram[field_class] += 1
+        for offset in NESTED_PROPERTY_SLOTS.get(field_class, ()):
+            pointer = record["ext"].get(f"ptr_{offset:02X}".lower())
+            if pointer:
+                future_nested_candidates[f"{field_class}|+0x{offset:X}"] += 1
+
     summary = {
         "nested_field_count": len(nested_fields),
         "relation_count": len(relations),
         "slot_counts": {key: dict(value) for key, value in sorted(slot_counts.items())},
         "class_counts": {key: dict(value) for key, value in sorted(class_slot_counts.items())},
+        "nested_field_class_histogram": dict(sorted(nested_class_histogram.items())),
+        "future_nested_child_candidates": dict(sorted(future_nested_candidates.items())),
+        "future_nested_child_candidate_count": sum(future_nested_candidates.values()),
         "unique_target_addresses": len(target_sources),
         "multiple_parent_targets": len(multi_parent_targets),
         "owner_parent_mismatches": sum(
@@ -1975,6 +1988,10 @@ def export_reflection_catalog(
                 f"NESTED_OWNER_PARENT_MISMATCHES={nested_summary['owner_parent_mismatches']}",
                 f"NESTED_NAME_RULE_MISMATCHES={nested_summary['name_rule_mismatches']}",
                 f"NESTED_MULTIPLE_PARENT_TARGETS={nested_summary['multiple_parent_targets']}",
+                f"NESTED_FFIELD_CLASS_HISTOGRAM={nested_summary['nested_field_class_histogram']!r}",
+                f"FUTURE_NESTED_CHILD_CANDIDATES={nested_summary['future_nested_child_candidates']!r}",
+                f"FUTURE_NESTED_CHILD_CANDIDATE_COUNT={nested_summary['future_nested_child_candidate_count']}",
+                f"NESTED_UNRESOLVED_RELATIONS={nested_summary['unresolved_relations']}",
                 f"PROPERTY_LINK_SLOT_COUNTS={link_summary['slot_counts']!r}",
                 f"PROPERTY_LINK_GRAPH_CYCLES={link_summary['graph_cycles']!r}",
                 f"PROPERTY_LINK_CANDIDATE_ROWS={len(link_rows)}",
