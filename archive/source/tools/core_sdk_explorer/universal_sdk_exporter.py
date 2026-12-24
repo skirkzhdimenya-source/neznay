@@ -767,12 +767,20 @@ def validate_enum_inventory(
                 fail(f"UENUM_INVENTORY_OBJECT_POINTER_FORMAT_INVALID={enum_name}")
             if struct.unpack_from("<i", header_raw, 0x0C)[0] != index:
                 fail(f"UENUM_INVENTORY_REGISTRY_HEADER_INDEX_MISMATCH={enum_name}")
+            if struct.unpack_from("<I", header_raw, 0x08)[0] != row.get("object_flags"):
+                fail(f"UENUM_INVENTORY_REGISTRY_HEADER_FLAGS_MISMATCH={enum_name}")
             if struct.unpack_from("<Q", header_raw, 0x10)[0] != class_address:
                 fail(f"UENUM_INVENTORY_REGISTRY_HEADER_CLASS_MISMATCH={enum_name}")
             if struct.unpack_from("<I", header_raw, 0x18)[0] != row.get("fname_entry_id"):
                 fail(f"UENUM_INVENTORY_REGISTRY_HEADER_FNAME_ID_MISMATCH={enum_name}")
             if struct.unpack_from("<I", header_raw, 0x1C)[0] != row.get("fname_number_raw"):
                 fail(f"UENUM_INVENTORY_REGISTRY_HEADER_FNAME_NUMBER_MISMATCH={enum_name}")
+            try:
+                outer_address = int(str(row.get("outer_va") or "0"), 16)
+            except ValueError:
+                fail(f"UENUM_INVENTORY_OUTER_POINTER_FORMAT_INVALID={enum_name}")
+            if struct.unpack_from("<Q", header_raw, 0x20)[0] != outer_address:
+                fail(f"UENUM_INVENTORY_REGISTRY_HEADER_OUTER_MISMATCH={enum_name}")
             if struct.unpack_from("<Q", item_raw, item_pointer_offset)[0] != object_va:
                 fail(f"UENUM_INVENTORY_FUOBJECT_POINTER_MISMATCH={enum_name}")
             if not isinstance(index, int) or index in indices:
