@@ -1190,6 +1190,85 @@ def render_type_block(
     return lines, record
 
 
+def audit_cpp_identifier_collisions(
+    type_records: list[dict[str, Any]],
+    enum_records: list[dict[str, Any]],
+) -> dict[str, Any]:
+    type_groups: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+    field_groups: dict[tuple[str, str], list[dict[str, Any]]] = collections.defaultdict(list)
+    function_groups: dict[tuple[str, str], list[dict[str, Any]]] = collections.defaultdict(list)
+    enum_groups: dict[str, list[dict[str, Any]]] = collections.defaultdict(list)
+
+    for type_row in type_records:
+        identifier = type_row.get("cpp_name_candidate") or stage5.cpp_ident(
+            type_row.get("name"), "UNKNOWN_TYPE"
+        )
+        type_groups[identifier].append({
+            "name": type_row.get("name"),
+            "address": type_row.get("address"),
+            "source_category": type_row.get("source_category"),
+        })
+        owner = normalize_address(type_row.get("address")) or ""
+        for field in type_row.get("fields", []):
+            field_identifier = field.get("cpp_name_candidate") or stage5.cpp_ident(
+                field.get("name"), "UNKNOWN_FIELD"
+            )
+            field_groups[(owner, field_identifier)].append({
+                "name": field.get("name"),
+                "address": field.get("address"),
+            })
+        for function in type_row.get("functions", []):
+            function_identifier = stage5.cpp_ident(
+                function.get("name"), "UNKNOWN_FUNCTION"
+            )
+            function_groups[(owner, function_identifier)].append({
+                "name": function.get("name"),
+                "address": function.get("address"),
+            })
+    for enum in enum_records:
+        identifier = stage5.cpp_ident(enum.get("name"), "UNKNOWN_ENUM")
+        enum_groups[identifier].append({
+            "name": enum.get("name"),
+            "address": enum.get("address"),
+        })
+
+    type_collisions = [
+        {"cpp_identifier": identifier, "objects": values}
+        for identifier, values in sorted(type_groups.items())
+        if len(values) > 1
+    ]
+    field_collisions = [
+        {"owner_address": owner, "cpp_identifier": identifier, "fields": values}
+        for (owner, identifier), values in sorted(field_groups.items())
+        if len(values) > 1
+    ]
+    function_collisions = [
+        {"owner_address": owner, "cpp_identifier": identifier, "functions": values}
+        for (owner, identifier), values in sorted(function_groups.items())
+        if len(values) > 1
+    ]
+    enum_collisions = [
+        {"cpp_identifier": identifier, "enums": values}
+        for identifier, values in sorted(enum_groups.items())
+        if len(values) > 1
+    ]
+    return {
+        "type_identifier_collision_groups": type_collisions,
+        "field_identifier_collision_groups": field_collisions,
+        "function_identifier_collision_groups": function_collisions,
+        "enum_identifier_collision_groups": enum_collisions,
+        "type_identifier_collision_count": len(type_collisions),
+        "field_identifier_collision_count": len(field_collisions),
+        "function_identifier_collision_count": len(function_collisions),
+        "enum_identifier_collision_count": len(enum_collisions),
+        "status": (
+            "COLLISIONS_PRESENT_REQUIRES_NAMESPACE_OR_SUFFIX_POLICY"
+            if any((type_collisions, field_collisions, function_collisions, enum_collisions))
+            else "NO_COLLISIONS_IN_EXPORTED_SCOPE"
+        ),
+    }
+
+
 def build_function_records(
     owners: list[dict[str, Any]],
     functions_by_owner: dict[str, list[dict[str, Any]]],
@@ -1849,6 +1928,18 @@ def export_sdk(
         for line in header_lines
     ]
     header_text = "\n".join(header_lines) + "\n"
+    identifier_audit = audit_cpp_identifier_collisions(
+        type_records, rendered_enum_records
+    )
+    header_lines.extend([
+        "",
+        "// C++ IDENTIFIER COLLISION AUDIT",
+        f"// Types: {identifier_audit['type_identifier_collision_count']}",
+        f"// Fields: {identifier_audit['field_identifier_collision_count']}",
+        f"// Functions: {identifier_audit['function_identifier_collision_count']}",
+        f"// Enums: {identifier_audit['enum_identifier_collision_count']}",
+        "// Collisions are reported, not silently renamed; HPP is a reconstruction artifact.",
+    ])
     json_payload = {
         "schema": SDK_SCHEMA,
         "schema_version": 1,
@@ -1906,6 +1997,7 @@ def export_sdk(
             "pointer_candidate_records": len(pointer_candidates_for_export),
             "selected_source_field_addresses": len(selected_source_field_addresses),
         },
+        "cpp_identifier_audit": identifier_audit,
         "known_synthetic_exceptions": [
             item["known_synthetic_exception"]
             | {"type_name": item["name"], "type_address": item["address"]}
@@ -1992,6 +2084,7 @@ def export_sdk(
         "retained_type_relation_rows": len(type_relations_for_export),
         "retained_field_relation_rows": len(field_relations_for_export),
         "retained_pointer_candidate_rows": len(pointer_candidates_for_export),
+        "cpp_identifier_audit": identifier_audit,
         "nested_name_rule_anomalies": catalog_summary["nested_name_rule_anomalies"],
         "property_link_candidate_rows": catalog_summary["property_link_candidate_rows"],
         "registry_pointer_candidate_rows": catalog_summary["registry_pointer_candidate_rows"],
@@ -2069,6 +2162,11 @@ def export_sdk(
         f"RETAINED_FIELD_RELATION_ROWS={len(field_relations_for_export)}",
         f"RETAINED_POINTER_CANDIDATE_ROWS={len(pointer_candidates_for_export)}",
         f"SELECTED_SOURCE_FIELD_ADDRESSES={len(selected_source_field_addresses)}",
+        f"CPP_TYPE_IDENTIFIER_COLLISIONS={identifier_audit['type_identifier_collision_count']}",
+        f"CPP_FIELD_IDENTIFIER_COLLISIONS={identifier_audit['field_identifier_collision_count']}",
+        f"CPP_FUNCTION_IDENTIFIER_COLLISIONS={identifier_audit['function_identifier_collision_count']}",
+        f"CPP_ENUM_IDENTIFIER_COLLISIONS={identifier_audit['enum_identifier_collision_count']}",
+        f"CPP_IDENTIFIER_AUDIT_STATUS={identifier_audit['status']}",
         "",
         "OUTPUT READBACK",
         f"HEADER_PATH={header_path}",
