@@ -1,0 +1,83 @@
+SILVER PALACE UNIVERSAL CORE READER — U1
+========================================
+RUN_LOCAL_TIME=2026-12-24 17:44:26 +0100
+CORE_COUNT=2
+
+[CORE_0]
+CORE_PATH=/Users/denisrazuvaev/sp.multikey.core
+CORE_BYTES=11733532672
+CORE_MTIME_NS=1797579623114551911
+MACH_MAGIC=0xFEEDFACF
+CPU_TYPE=0x100000C
+FILE_TYPE=4
+LOAD_COMMANDS=9804
+SEGMENT_COUNT=9736
+FILE_BACKED_SEGMENTS=9736
+VMSIZE_ONLY_SEGMENTS=0
+VIRTUAL_OVERLAP_RANGES=0
+FILE_BACKED_OVERLAP_RANGES=0
+VIRTUAL_GAPS=529
+FILE_BACKED_GAPS=529
+ALL_IMAGE_INFOS_STATUS=OK
+ALL_IMAGE_INFOS_COUNT=1164
+ALL_IMAGE_INFOS_NOTE_COUNT=1
+EXECUTING_IMAGE_COUNT=0
+READ_REQUESTS=0
+READ_SUCCESSES=0
+READ_FAILURES=0
+BYTES_RETURNED=0
+CORE_ACCESS=READ_ONLY_MMAP
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+GAME_MEMORY_WRITTEN=NO
+CORE_MODIFIED=NO
+STATUS=PARSED
+
+[CORE_1]
+CORE_PATH=/Users/denisrazuvaev/sp.multikey_1.0.0.41_full.core
+CORE_BYTES=11599642624
+CORE_MTIME_NS=1798125447057859436
+MACH_MAGIC=0xFEEDFACF
+CPU_TYPE=0x100000C
+FILE_TYPE=4
+LOAD_COMMANDS=679
+SEGMENT_COUNT=617
+FILE_BACKED_SEGMENTS=617
+VMSIZE_ONLY_SEGMENTS=0
+VIRTUAL_OVERLAP_RANGES=0
+FILE_BACKED_OVERLAP_RANGES=0
+VIRTUAL_GAPS=346
+FILE_BACKED_GAPS=346
+ALL_IMAGE_INFOS_STATUS=OK
+ALL_IMAGE_INFOS_COUNT=1145
+ALL_IMAGE_INFOS_NOTE_COUNT=1
+EXECUTING_IMAGE_COUNT=18
+EXECUTING_IMAGE index=0 status=PASS uuid=149022eb5fdb350f8818f8ab7ae9daa0 preferred_text=0x100000000 runtime_text=0x10075C000 slide=0x75C000 path=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+EXECUTING_IMAGE index=13 status=PASS uuid=4f33683c18c839a1800b2e3bd43bcc13 preferred_text=0x1804EB000 runtime_text=0x187F63000 slide=0x7A78000 path=/usr/lib/system/libsystem_pthread.dylib
+EXECUTING_IMAGE index=15 status=PASS uuid=f071efe4299f3089acc40025b8ffb52a preferred_text=0x180335000 runtime_text=0x187DAD000 slide=0x7A78000 path=/usr/lib/system/libdispatch.dylib
+EXECUTING_IMAGE index=18 status=PASS uuid=a237ef81b68b37baa16592c965529534 preferred_text=0x180114000 runtime_text=0x187B8C000 slide=0x7A78000 path=/usr/lib/dyld
+EXECUTING_IMAGE index=19 status=PASS uuid=694b78811bf33d0f8f19b50ae4e8ef8a preferred_text=0x180380000 runtime_text=0x187DF8000 slide=0x7A78000 path=/usr/lib/system/libsystem_c.dylib
+EXECUTING_IMAGE index=20 status=PASS uuid=cc1cf985bc653725809f4c1e36b8f4ba preferred_text=0x1804AD000 runtime_text=0x187F25000 slide=0x7A78000 path=/usr/lib/system/libsystem_kernel.dylib
+EXECUTING_IMAGE index=22 status=PASS uuid=5013c0f884a93b569febc353816a750f preferred_text=0x180401000 runtime_text=0x187E79000 slide=0x7A78000 path=/usr/lib/libc++.1.dylib
+EXECUTING_IMAGE index=31 status=PASS uuid=04e3598bf2263250b3b2ce938dd4db7e preferred_text=0x180531000 runtime_text=0x187FA9000 slide=0x7A78000 path=/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+EXECUTING_IMAGE index=34 status=PASS uuid=c71ae01da53538c084c67e23cc4cda3e preferred_text=0x0 runtime_text=0x11D3A0000 slide=0x11D3A0000 path=/System/Library/Extensions/AGXMetalG14X.bundle/Contents/MacOS/AGXMetalG14X
+EXECUTING_IMAGE index=71 status=PASS uuid=96293549e28137138abf886f0f966951 preferred_text=0x18684A000 runtime_text=0x18E2C2000 slide=0x7A78000 path=/System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork
+EXECUTING_IMAGE index=78 status=PASS uuid=242b3e7e7a9433da9d5bc6739557ceb9 preferred_text=0x18363D000 runtime_text=0x18B0B5000 slide=0x7A78000 path=/System/Library/Frameworks/CoreAudio.framework/Versions/A/CoreAudio
+EXECUTING_IMAGE index=100 status=PASS uuid=47e7113096083d99acebdf5638bc08df preferred_text=0x18CE3A000 runtime_text=0x1948B2000 slide=0x7A78000 path=/System/Library/PrivateFrameworks/caulk.framework/Versions/A/caulk
+EXECUTING_IMAGE index=106 status=PASS uuid=9bf032d428683d21b382fcaf3e19bbf6 preferred_text=0x0 runtime_text=0x10E930000 slide=0x10E930000 path=/Users/denisrazuvaev/Library/Frameworks/PlayTools.framework/Versions/A/PlayTools
+EXECUTING_IMAGE index=125 status=PASS uuid=8716490eacc236888c2f5ca42b4c9da9 preferred_text=0x18D2D6000 runtime_text=0x194D4E000 slide=0x7A78000 path=/System/Library/Frameworks/Carbon.framework/Versions/A/Frameworks/HIToolbox.framework/Versions/A/HIToolbox
+EXECUTING_IMAGE index=332 status=PASS uuid=49dd529f17083767997b1a4639a07536 preferred_text=0x181D9E000 runtime_text=0x189816000 slide=0x7A78000 path=/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+EXECUTING_IMAGE index=386 status=PASS uuid=469d5e920b8934d083484a5a4a67618b preferred_text=0x19E90C000 runtime_text=0x1A6384000 slide=0x7A78000 path=/System/Library/PrivateFrameworks/UIKitMacHelper.framework/Versions/A/UIKitMacHelper
+EXECUTING_IMAGE index=388 status=PASS uuid=cf57a4fc4be33d95b543d744e8718b26 preferred_text=0x1849A3000 runtime_text=0x18C41B000 slide=0x7A78000 path=/System/Library/Frameworks/AppKit.framework/Versions/C/AppKit
+EXECUTING_IMAGE index=955 status=PASS uuid=38b29031f6e1303eaac7e247a14dd7fd preferred_text=0x1B8E48000 runtime_text=0x1C08C0000 slide=0x7A78000 path=/System/iOSSupport/System/Library/PrivateFrameworks/UIKitCore.framework/Versions/A/UIKitCore
+READ_REQUESTS=36
+READ_SUCCESSES=36
+READ_FAILURES=0
+BYTES_RETURNED=116872
+CORE_ACCESS=READ_ONLY_MMAP
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+GAME_MEMORY_WRITTEN=NO
+CORE_MODIFIED=NO
+STATUS=PARSED
+
