@@ -843,6 +843,10 @@ def run_case(
             assert_core_path(values, core_path, "U6_SDK")
             require_value(values, "CORE_BYTES", str(before[2]), "U6_SDK")
             require_value(values, "CORE_MTIME_NS", str(before[3]), "U6_SDK")
+            if normalize_path(values.get("U5_CATALOG_PATH", "")) != normalize_path(catalog_path):
+                fail("U6_SDK_CATALOG_PATH_MISMATCH")
+            if normalize_path(values.get("UENUM_INVENTORY_PATH", "")) != normalize_path(enum_path):
+                fail("U6_SDK_UENUM_INVENTORY_PATH_MISMATCH")
             require_value(values, "U5_CATALOG_SHA256", sha256_file(catalog_path), "U6_SDK")
             require_value(values, "UENUM_INVENTORY_SHA256", sha256_file(enum_path), "U6_SDK")
             require_value(values, "REGISTRY_SHA256", str(profile["registry_dataset"]["sha256"]), "U6_SDK")
