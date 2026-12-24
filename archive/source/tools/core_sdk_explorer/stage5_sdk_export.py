@@ -279,13 +279,32 @@ def parse_integer_candidate(value: Any) -> int | None:
 
 def decode_bool_property_descriptor(metadata: dict[str, Any]) -> dict[str, Any]:
     values = metadata.get("candidate_pointer_values")
-    if not isinstance(values, dict):
-        return {"status": "MISSING_CANDIDATE_POINTER_VALUES"}
-    raw_value = values.get("+0x70")
-    raw_qword = parse_integer_candidate(raw_value)
+    source = "CP37_CANDIDATE_POINTER_VALUES"
+    raw_value = None
+
+    if isinstance(values, dict):
+        raw_value = values.get("+0x70")
+        raw_qword = parse_integer_candidate(raw_value)
+    else:
+        extension_hex = metadata.get("raw_extension_0x30_to_0x8F_hex")
+        if metadata.get("extension_read_status") != "OK" or not isinstance(extension_hex, str):
+            return {"status": "MISSING_CP37_POINTER_VALUES_AND_CP38_EXTENSION"}
+        try:
+            extension = bytes.fromhex(extension_hex)
+        except ValueError:
+            return {"status": "INVALID_CP38_EXTENSION_HEX"}
+        if len(extension) < 0x48:
+            return {
+                "extension_length": len(extension),
+                "status": "CP38_EXTENSION_TOO_SHORT_FOR_PLUS_0X70",
+            }
+        raw_qword = int.from_bytes(extension[0x40:0x48], "little", signed=False)
+        source = "CP38_NESTED_EXTENSION_BYTES"
+
     if raw_qword is None or raw_qword < 0 or raw_qword > 0xFFFFFFFFFFFFFFFF:
         return {
             "raw_qword_0x70_candidate": raw_value,
+            "source": source,
             "status": "MISSING_OR_INVALID_RAW_QWORD",
         }
 
@@ -321,8 +340,13 @@ def decode_bool_property_descriptor(metadata: dict[str, Any]) -> dict[str, Any]:
         "field_mask": field_mask,
         "kind": kind,
         "status": status,
+        "source": source,
         "semantic_basis": "CP65 full-population BoolProperty descriptor rule",
-        "offset_internal_status": "CANDIDATE_NOT_PROMOTED",
+        "offset_internal_status": (
+            "NOT_INTERPRETED_FOR_NESTED_PROPERTY"
+            if source == "CP38_NESTED_EXTENSION_BYTES"
+            else "CANDIDATE_NOT_PROMOTED"
+        ),
     }
 
 
@@ -342,6 +366,21 @@ def summarize_bool_properties(type_records: list[dict[str, Any]]) -> dict[str, A
         for field in type_record.get("fields", [])
         if field.get("field_class") == "BoolProperty"
     ]
+    nested_records = [
+        child
+        for type_record in type_records
+        for field in type_record.get("fields", [])
+        for child in field.get("nested_fields", [])
+        if child.get("nested_field_class") == "BoolProperty"
+    ]
+    nested_kind_counts = collections.Counter(
+        str((child.get("bool_property_descriptor") or {}).get("kind") or "UNKNOWN")
+        for child in nested_records
+    )
+    nested_status_counts = collections.Counter(
+        str((child.get("bool_property_descriptor") or {}).get("status") or "NOT_EXPORTED")
+        for child in nested_records
+    )
     kind_counts = collections.Counter()
     status_counts = collections.Counter()
     groups: dict[tuple[Any, Any], list[dict[str, Any]]] = collections.defaultdict(list)
@@ -393,6 +432,10 @@ def summarize_bool_properties(type_records: list[dict[str, Any]]) -> dict[str, A
 
     return {
         "bool_property_count": len(records),
+        "nested_bool_property_count": len(nested_records),
+        "total_bool_property_descriptor_count": len(records) + len(nested_records),
+        "nested_descriptor_kind_counts": dict(sorted(nested_kind_counts.items())),
+        "nested_descriptor_status_counts": dict(sorted(nested_status_counts.items())),
         "descriptor_kind_counts": dict(sorted(kind_counts.items())),
         "descriptor_status_counts": dict(sorted(status_counts.items())),
         "owner_offset_groups_with_verified_descriptors": len(groups),
@@ -492,6 +535,7 @@ def annotate_function_target_roles(by_owner: dict[str, list[dict[str, Any]]]) ->
                 role = "NOT_ESTABLISHED"
             function["func_exec_target_role_candidate"] = role
             function["func_exec_target_pointer_group_count"] = group_size
+            function["func_exec_target_pointer_group_scope"] = "CP37_FULL_UFUNCTION_POPULATION"
 
 
 def load_functions(types: dict[str, dict[str, Any]], cp39_path: Path, runtime_slide: int) -> dict[str, list[dict[str, Any]]]:
@@ -1132,10 +1176,42 @@ def render_field(row: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         notes.append(f"original field name={field_name!r}")
     if type_note:
         notes.append(type_note)
-    nested = row.get("nested", [])
-    for child in nested:
+    nested = []
+    for child in row.get("nested", []):
+        child_record = dict(child)
         child_name = child.get("nested_field_name")
-        notes.append(f"nested +{child.get('slot_offset')}={child_name} ({child.get('nested_field_class')}); {child.get('validation_status')}")
+        child_class = child.get("nested_field_class")
+        notes.append(f"nested +{child.get('slot_offset')}={child_name} ({child_class}); {child.get('validation_status')}")
+        if child_class == "BoolProperty":
+            child_metadata = child.get("child_metadata", {})
+            nested_bool_descriptor = decode_bool_property_descriptor(child_metadata)
+            scalar_values = child_metadata.get("candidate_scalar_values", {})
+            nested_element_size = parse_integer_candidate(
+                scalar_values.get("+0x30_i32") if isinstance(scalar_values, dict) else None
+            )
+            nested_bool_descriptor["element_size_candidate"] = nested_element_size
+            nested_bool_descriptor["element_size_matches_field_size"] = (
+                nested_bool_descriptor.get("field_size") == nested_element_size
+                if nested_bool_descriptor.get("field_size") is not None and nested_element_size is not None
+                else None
+            )
+            if (
+                nested_bool_descriptor.get("status") == "CP65_RULE_MATCH"
+                and nested_bool_descriptor["element_size_matches_field_size"] is False
+            ):
+                nested_bool_descriptor["status"] = "ELEMENT_SIZE_MISMATCH"
+            child_record["bool_property_descriptor"] = nested_bool_descriptor
+            notes.append(
+                "nested BoolProperty descriptor +0x70="
+                f"{nested_bool_descriptor.get('descriptor_bytes_hex', 'UNKNOWN')} "
+                f"kind={nested_bool_descriptor.get('kind', 'UNKNOWN')} "
+                f"FieldSize={nested_bool_descriptor.get('field_size', 'UNKNOWN')} "
+                f"ByteOffset={nested_bool_descriptor.get('byte_offset', 'UNKNOWN')} "
+                f"ByteMask={nested_bool_descriptor.get('byte_mask', 'UNKNOWN')} "
+                f"FieldMask={nested_bool_descriptor.get('field_mask', 'UNKNOWN')} "
+                f"status={nested_bool_descriptor.get('status')}; not a class storage member"
+            )
+        nested.append(child_record)
     declaration = f"    {field_type} {name}; // " + "; ".join(comment_text(x) for x in notes)
     record = {
         "address": address,
@@ -1182,7 +1258,7 @@ def render_function(function: dict[str, Any], parameter_fields: list[dict[str, A
         f"IDA EA candidate={fmt_address(function.get('implementation_ida_ea_candidate'))}",
         f"target={function.get('native_target_classification')}",
         f"exec target role candidate={function.get('func_exec_target_role_candidate')}",
-        f"exec target pointer group size={function.get('func_exec_target_pointer_group_count')}",
+        f"exec target pointer group size across CP37 population={function.get('func_exec_target_pointer_group_count')}",
         f"+0xD8 sidecar={function.get('d8_sidecar_consistency')}",
         f"address status={function.get('implementation_address_status')}",
         f"parameter records={len(params)}; typed candidates are stored in JSON",
@@ -1477,6 +1553,8 @@ def run_export(args: argparse.Namespace) -> None:
                 "ArrayDim +0x2C is supported but not promoted; raw header value is preserved as a candidate.",
                 "FProperty physical layout is not claimed as fully validated.",
                 "BoolProperty +0x70 descriptors are decoded by the CP65 full-population rule; Offset_Internal remains a candidate.",
+                "Nested BoolProperty descriptors are decoded from CP38 extension bytes when the extension read succeeds; nested child offsets are not promoted to class storage offsets.",
+                "Function exec-target pointer group sizes are measured across the full CP37 UFUNCTION population; summary member counts are limited to the selected preview functions.",
                 "ClassProperty MetaClass candidates use the validated CP37 registry reference at +0x78 when unique.",
                 "Enum underlying type remains unknown; signed int64 values are preserved verbatim.",
                 "Function +0xD8 values are executable targets supported by the CP39 sidecar; a shared non-native target is not an individual C++ function body.",
@@ -1680,6 +1758,38 @@ def main() -> None:
         })
         if invalid_bool_descriptor.get("status") == "CP65_RULE_MATCH":
             fail("SELF_TEST_INVALID_BOOL_DESCRIPTOR_ACCEPTED")
+
+        nested_bool_raw = bytearray(0x60)
+        nested_bool_raw[0x40:0x48] = bytes([1, 0, 1, 255, 0, 0, 0, 0])
+        nested_bool_metadata = {
+            "extension_read_status": "OK",
+            "raw_extension_0x30_to_0x8F_hex": nested_bool_raw.hex(),
+            "candidate_scalar_values": {"+0x30_i32": 1},
+        }
+        nested_bool_field_fixture = {
+            "address": "0xTEST",
+            "field_name": "Container",
+            "field_class": "IntProperty",
+            "layout": {},
+            "nested": [{
+                "nested_field_name": "Container_Value",
+                "nested_field_class": "BoolProperty",
+                "slot_offset": "+0x78",
+                "validation_status": "SELF_TEST",
+                "child_metadata": nested_bool_metadata,
+            }],
+        }
+        _, nested_bool_record = render_field(nested_bool_field_fixture)
+        nested_bool_result = nested_bool_record["nested_fields"][0]["bool_property_descriptor"]
+        nested_bool_summary = summarize_bool_properties([{"fields": [nested_bool_record]}])
+        if (
+            nested_bool_result.get("source") != "CP38_NESTED_EXTENSION_BYTES"
+            or nested_bool_result.get("kind") != "NATIVE_BOOL"
+            or nested_bool_result.get("status") != "CP65_RULE_MATCH"
+            or nested_bool_summary.get("nested_bool_property_count") != 1
+            or nested_bool_summary.get("nested_descriptor_kind_counts") != {"NATIVE_BOOL": 1}
+        ):
+            fail("SELF_TEST_NESTED_BOOL_DESCRIPTOR_FAILED")
 
         function_target_fixture = {
             "Owner": [
