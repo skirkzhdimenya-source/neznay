@@ -375,67 +375,79 @@ def collect_fields(
     descriptor_cache: dict[int, dict[str, Any]] = {}
     fields: dict[int, dict[str, Any]] = {}
     chains: dict[int, dict[str, Any]] = {}
-    head_groups: dict[tuple[str, int], list[dict[str, Any]]] = collections.defaultdict(list)
-    head_counts: dict[str, collections.Counter[str]] = {
-        key: collections.Counter() for key in groups
+    head_counts = {
+        key: collections.Counter() for key in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION")
+    }
+    chain_status_counts = {
+        key: collections.Counter() for key in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION")
+    }
+    owner_relation_counts = {
+        key: collections.Counter() for key in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION")
     }
 
     for category in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION"):
         for node in groups[category]:
-            raw, result = registry_exporter.read_exact(space, node["va"] + 0x50, 8)
+            source_address = node["va"]
+            raw, result = registry_exporter.read_exact(
+                space, source_address + 0x50, 8
+            )
             if raw is None:
-                chains[node["va"]] = {
+                status = "HEAD_READ_" + result.status
+                chains[source_address] = {
                     "head": None,
                     "addresses": [],
-                    "status": "HEAD_READ_" + result.status,
+                    "status": status,
+                    "owner_matches": 0,
+                    "owner_mismatches": 0,
                 }
-                head_counts[category]["HEAD_READ_FAILED"] += 1
+                head_counts[category]["READ_FAILED"] += 1
+                chain_status_counts[category][status] += 1
                 continue
+
             head = struct.unpack("<Q", raw)[0]
             if not head:
-                chains[node["va"]] = {
+                chains[source_address] = {
                     "head": 0,
                     "addresses": [],
                     "status": "NULL_HEAD",
+                    "owner_matches": 0,
+                    "owner_mismatches": 0,
                 }
                 head_counts[category]["NULL_HEAD"] += 1
+                chain_status_counts[category]["NULL_HEAD"] += 1
                 continue
-            pointer_status = scanner.classify(space, head)
-            if pointer_status != "FILE_BACKED":
-                chains[node["va"]] = {
+
+            head_status = scanner.classify(space, head)
+            if head_status != "FILE_BACKED":
+                status = "HEAD_" + head_status
+                chains[source_address] = {
                     "head": head,
                     "addresses": [],
-                    "status": "HEAD_" + pointer_status,
+                    "status": status,
+                    "owner_matches": 0,
+                    "owner_mismatches": 0,
                 }
-                head_counts[category]["HEAD_" + pointer_status] += 1
+                head_counts[category][status] += 1
+                chain_status_counts[category][status] += 1
                 continue
             if head in objects:
-                chains[node["va"]] = {
+                chains[source_address] = {
                     "head": head,
                     "addresses": [],
                     "status": "HEAD_IS_UOBJECT",
+                    "owner_matches": 0,
+                    "owner_mismatches": 0,
                 }
                 head_counts[category]["HEAD_IS_UOBJECT"] += 1
+                chain_status_counts[category]["HEAD_IS_UOBJECT"] += 1
                 continue
-            head_groups[(category, head)].append(node)
-            head_counts[category]["FILE_BACKED_HEAD"] += 1
 
-    chain_counts: collections.Counter[str] = collections.Counter()
-    for (category, head), sources in sorted(
-        head_groups.items(), key=lambda item: (item[0][0], item[0][1])
-    ):
-        source = sources[0]
-        first, first_status = read_field(
-            space, head, objects, fname, name_cache, descriptor_cache
-        )
-        if first is None:
-            status = first_status
-            addresses: list[int] = []
-        else:
-            owner = first["owner_pointer"]
+            head_counts[category]["FILE_BACKED_HEAD"] += 1
             current = head
             visited: set[int] = set()
-            addresses = []
+            addresses: list[int] = []
+            owner_matches = 0
+            owner_mismatches = 0
             status = "DEPTH_LIMIT"
 
             for _ in range(MAX_FIELD_CHAIN_DEPTH):
@@ -443,31 +455,47 @@ def collect_fields(
                     status = "CYCLE"
                     break
                 visited.add(current)
-                if current in fields:
-                    status = "SHARED_FIELD_NODE"
+                if current in objects:
+                    status = "TARGET_IS_UOBJECT"
                     break
 
-                field, field_status = read_field(
-                    space, current, objects, fname, name_cache, descriptor_cache
-                )
-                if field is None:
-                    status = field_status
-                    break
+                record = fields.get(current)
+                if record is None:
+                    field, field_status = read_field(
+                        space, current, objects, fname, name_cache, descriptor_cache
+                    )
+                    if field is None:
+                        status = field_status
+                        break
+                    extension_raw, extension_result = registry_exporter.read_exact(
+                        space, current + FFIELD_HEADER_SIZE, FFIELD_EXTENSION_SIZE
+                    )
+                    extension = unpack_extension(extension_raw) if extension_raw is not None else {}
+                    record = {
+                        "field": field,
+                        "ext": extension,
+                        "raw_extension": extension_raw,
+                        "extension_status": (
+                            "OK" if extension_raw is not None else extension_result.status
+                        ),
+                        "owner": field["owner_pointer"],
+                        "category": category,
+                        "head": head,
+                        "discovery_kind": "PRIMARY_CHILDPROPERTIES",
+                        "source_refs": [],
+                    }
+                    fields[current] = record
+                if source_address not in record["source_refs"]:
+                    record["source_refs"].append(source_address)
 
-                extension_raw, extension_result = registry_exporter.read_exact(
-                    space, current + FFIELD_HEADER_SIZE, FFIELD_EXTENSION_SIZE
-                )
-                extension = unpack_extension(extension_raw) if extension_raw is not None else {}
-                fields[current] = {
-                    "field": field,
-                    "ext": extension,
-                    "raw_extension": extension_raw,
-                    "extension_status": "OK" if extension_raw is not None else extension_result.status,
-                    "owner": field["owner_pointer"],
-                    "category": category,
-                    "head": head,
-                }
                 addresses.append(current)
+                field = record["field"]
+                if field["owner_tag"] == 1 and field["owner_pointer"] == source_address:
+                    owner_matches += 1
+                    owner_relation_counts[category]["OWNER_TAG1_MATCH_SOURCE"] += 1
+                else:
+                    owner_mismatches += 1
+                    owner_relation_counts[category]["OWNER_MISMATCH_OR_OTHER_TAG"] += 1
 
                 if field["next"] == 0:
                     status = "NULL_TERMINATED"
@@ -477,22 +505,19 @@ def collect_fields(
                     break
                 current = field["next"]
 
-        chain_counts[status] += 1
-        for source_node in sources:
-            chains[source_node["va"]] = {
+            chains[source_address] = {
                 "head": head,
-                "addresses": list(addresses),
+                "addresses": addresses,
                 "status": status,
+                "owner_matches": owner_matches,
+                "owner_mismatches": owner_mismatches,
             }
-
-    for node in groups["UCLASS"] + groups["USCRIPTSTRUCT"] + groups["UFUNCTION"]:
-        info = chains.get(node["va"])
-        if info is None:
-            chains[node["va"]] = {"head": None, "addresses": [], "status": "NOT_SCANNED"}
+            chain_status_counts[category][status] += 1
 
     summary = {
         "head_counts": {key: dict(value) for key, value in head_counts.items()},
-        "chain_status_counts": dict(chain_counts),
+        "chain_status_counts": {key: dict(value) for key, value in chain_status_counts.items()},
+        "owner_relation_counts": {key: dict(value) for key, value in owner_relation_counts.items()},
         "unique_field_nodes": len(fields),
         "fname_cache_entries": len(name_cache),
         "fieldclass_descriptor_entries": len(descriptor_cache),
@@ -507,6 +532,450 @@ def collect_fields(
         ),
     }
     return fields, chains, summary
+
+
+def nested_name_rule(
+    field_class: str | None,
+    offset: int,
+    parent_name: str | None,
+    child_name: str | None,
+) -> tuple[bool | None, str | None]:
+    if not parent_name or not child_name:
+        return None, None
+    if field_class == "MapProperty":
+        suffix = "_Key" if offset == 0x70 else "_Value"
+        expected = parent_name + suffix
+    else:
+        expected = parent_name
+    return child_name == expected, expected
+
+
+def materialize_nested_fields(
+    space: Any,
+    objects: dict[int, dict[str, Any]],
+    primary_fields: dict[int, dict[str, Any]],
+    fname: dict[str, Any],
+) -> tuple[dict[int, dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+    nested_fields: dict[int, dict[str, Any]] = {}
+    relations: list[dict[str, Any]] = []
+    name_cache: dict[int, dict[str, Any]] = {}
+    descriptor_cache: dict[int, dict[str, Any]] = {}
+    target_sources: dict[int, set[int]] = collections.defaultdict(set)
+    slot_counts: dict[str, collections.Counter[str]] = collections.defaultdict(collections.Counter)
+    class_slot_counts: dict[str, collections.Counter[str]] = collections.defaultdict(collections.Counter)
+
+    for parent_address in sorted(primary_fields):
+        parent_record = primary_fields[parent_address]
+        parent = parent_record["field"]
+        field_class = parent["class_name"]
+        for offset in NESTED_PROPERTY_SLOTS.get(field_class, ()):
+            key = f"{field_class}|+0x{offset:X}"
+            pointer = parent_record["ext"].get(f"ptr_{offset:02X}".lower())
+            if not pointer:
+                slot_counts[key]["NULL"] += 1
+                class_slot_counts[field_class]["NULL"] += 1
+                continue
+
+            slot_counts[key]["NON_NULL"] += 1
+            class_slot_counts[field_class]["NON_NULL"] += 1
+            target_sources[pointer].add(parent_address)
+            relation: dict[str, Any] = {
+                "record_type": "reflected_field_relation",
+                "relation_kind": "NESTED_FFIELD_CHILD",
+                "source_field_ref": hexptr(parent_address),
+                "source_field_name": parent["name"],
+                "source_field_class": field_class,
+                "target_field_ref": hexptr(pointer),
+                "slot_offset": f"+0x{offset:X}",
+                "target_status": "UNRESOLVED",
+                "target_field_name": None,
+                "target_field_class": None,
+                "owner_tag": None,
+                "owner_parent_match": None,
+                "name_rule_expected": None,
+                "name_rule_match": None,
+                "validation_status": "CANDIDATE",
+                "target_materialized": False,
+            }
+
+            target_record = primary_fields.get(pointer) or nested_fields.get(pointer)
+            if target_record is not None:
+                target_field = target_record["field"]
+                relation.update({
+                    "target_status": "ALREADY_EXPORTED_FFIELD",
+                    "target_field_name": target_field["name"],
+                    "target_field_class": target_field["class_name"],
+                    "owner_tag": target_field["owner_tag"],
+                    "owner_parent_match": (
+                        target_field["owner_tag"] == 0
+                        and target_field["owner_pointer"] == parent_address
+                    ),
+                    "target_materialized": True,
+                })
+                name_match, expected_name = nested_name_rule(
+                    field_class, offset, parent["name"], target_field["name"]
+                )
+                relation["name_rule_expected"] = expected_name
+                relation["name_rule_match"] = name_match
+                relation["validation_status"] = (
+                    "TARGET_ALREADY_EXPORTED_AND_OWNER_NAME_VALIDATED"
+                    if relation["owner_parent_match"] and name_match
+                    else "TARGET_ALREADY_EXPORTED_RELATION_ANOMALY"
+                )
+                slot_counts[key][relation["validation_status"]] += 1
+                relations.append(relation)
+                continue
+
+            pointer_status = scanner.classify(space, pointer)
+            if pointer_status != "FILE_BACKED":
+                relation["target_status"] = pointer_status
+                relation["validation_status"] = "TARGET_" + pointer_status
+                slot_counts[key][relation["validation_status"]] += 1
+                relations.append(relation)
+                continue
+            if pointer in objects:
+                relation["target_status"] = "TARGET_IS_UOBJECT"
+                relation["validation_status"] = "TARGET_IS_UOBJECT"
+                slot_counts[key]["TARGET_IS_UOBJECT"] += 1
+                relations.append(relation)
+                continue
+
+            field, field_status = read_field(
+                space, pointer, objects, fname, name_cache, descriptor_cache
+            )
+            if field is None:
+                relation["target_status"] = field_status
+                relation["validation_status"] = field_status
+                slot_counts[key][field_status] += 1
+                relations.append(relation)
+                continue
+
+            signature_ok = (
+                field["vtable_status"] == "FILE_BACKED"
+                and field["class_status"] == "FILE_BACKED"
+                and field["class_name"] is not None
+                and field["class_name_status"] == "OK"
+                and field["name"] is not None
+                and field["name_status"] == "OK"
+            )
+            owner_match = (
+                field["owner_tag"] == 0
+                and field["owner_pointer"] == parent_address
+                and field["owner_pointer_status"] == "FILE_BACKED"
+            )
+            name_match, expected_name = nested_name_rule(
+                field_class, offset, parent["name"], field["name"]
+            )
+            extension_raw, extension_result = registry_exporter.read_exact(
+                space, pointer + FFIELD_HEADER_SIZE, FFIELD_EXTENSION_SIZE
+            )
+            extension = unpack_extension(extension_raw) if extension_raw is not None else {}
+            nested_record = {
+                "field": field,
+                "ext": extension,
+                "raw_extension": extension_raw,
+                "extension_status": (
+                    "OK" if extension_raw is not None else extension_result.status
+                ),
+                "owner": field["owner_pointer"],
+                "category": parent_record["category"],
+                "head": None,
+                "discovery_kind": "NESTED_REFERENCE",
+                "source_refs": [parent_address],
+                "nested_parent": parent_address,
+                "nested_slot_offset": offset,
+                "nested_signature_ok": signature_ok,
+                "nested_owner_match": owner_match,
+                "nested_name_match": name_match,
+            }
+            if signature_ok:
+                nested_fields[pointer] = nested_record
+
+            relation.update({
+                "target_status": "VALID_EXTERNAL_FFIELD" if signature_ok else "FIELD_SIGNATURE_INCOMPLETE",
+                "target_field_name": field["name"],
+                "target_field_class": field["class_name"],
+                "owner_tag": field["owner_tag"],
+                "owner_parent_match": owner_match,
+                "name_rule_expected": expected_name,
+                "name_rule_match": name_match,
+                "target_materialized": bool(signature_ok),
+            })
+            if not signature_ok:
+                relation["validation_status"] = "FIELD_SIGNATURE_INCOMPLETE"
+            elif not owner_match:
+                relation["validation_status"] = "OWNER_TAG0_PARENT_MISMATCH"
+            elif name_match is False:
+                relation["validation_status"] = "OWNER_VALID_NAME_RULE_MISMATCH"
+            elif name_match is None:
+                relation["validation_status"] = "OWNER_VALID_NAME_UNRESOLVED"
+            else:
+                relation["validation_status"] = "OWNER_TAG0_PARENT_AND_NAME_VALIDATED"
+            slot_counts[key][relation["validation_status"]] += 1
+            relations.append(relation)
+
+    multi_parent_targets = {
+        address for address, parents in target_sources.items() if len(parents) > 1
+    }
+    if multi_parent_targets:
+        for relation in relations:
+            target = parse_pointer(relation["target_field_ref"], "nested target")
+            if target in multi_parent_targets:
+                relation["validation_status"] = "MULTIPLE_PARENT_REFERENCES"
+                relation["target_materialized"] = False
+                nested_fields.pop(target, None)
+
+    summary = {
+        "nested_field_count": len(nested_fields),
+        "relation_count": len(relations),
+        "slot_counts": {key: dict(value) for key, value in sorted(slot_counts.items())},
+        "class_counts": {key: dict(value) for key, value in sorted(class_slot_counts.items())},
+        "unique_target_addresses": len(target_sources),
+        "multiple_parent_targets": len(multi_parent_targets),
+        "owner_parent_mismatches": sum(
+            1 for row in relations if row.get("owner_parent_match") is False
+        ),
+        "name_rule_mismatches": sum(
+            1 for row in relations if row.get("name_rule_match") is False
+        ),
+        "unresolved_relations": sum(
+            1 for row in relations
+            if row["validation_status"] not in (
+                "OWNER_TAG0_PARENT_AND_NAME_VALIDATED",
+                "TARGET_ALREADY_EXPORTED_AND_OWNER_NAME_VALIDATED",
+            )
+        ),
+    }
+    return nested_fields, relations, summary
+
+
+def count_graph_cycles(edges: dict[int, int]) -> tuple[int, list[list[int]]]:
+    done: set[int] = set()
+    cycles = 0
+    examples: list[list[int]] = []
+    for start in edges:
+        if start in done:
+            continue
+        path: list[int] = []
+        position: dict[int, int] = {}
+        current = start
+        while current in edges and current not in done:
+            if current in position:
+                cycles += 1
+                if len(examples) < 8:
+                    examples.append(path[position[current]:] + [current])
+                break
+            position[current] = len(path)
+            path.append(current)
+            current = edges[current]
+        done.update(path)
+    return cycles, examples
+
+
+def audit_property_link_graphs(
+    space: Any,
+    objects: dict[int, dict[str, Any]],
+    primary_fields: dict[int, dict[str, Any]],
+    all_fields: dict[int, dict[str, Any]],
+    fname: dict[str, Any],
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    name_cache: dict[int, dict[str, Any]] = {}
+    descriptor_cache: dict[int, dict[str, Any]] = {}
+    external_cache: dict[int, tuple[dict[str, Any] | None, str]] = {}
+    rows: list[dict[str, Any]] = []
+    slot_counts: dict[str, collections.Counter[str]] = {
+        f"+0x{offset:X}": collections.Counter() for offset in LINK_SLOTS
+    }
+    graph_edges: dict[int, dict[int, int]] = {
+        f"+0x{offset:X}": {} for offset in LINK_SLOTS
+    }
+
+    for parent_address in sorted(primary_fields):
+        parent_record = primary_fields[parent_address]
+        parent = parent_record["field"]
+        owner = parent["owner_pointer"]
+        for offset in LINK_SLOTS:
+            slot = f"+0x{offset:X}"
+            pointer = parent_record["ext"].get(f"ptr_{offset:02X}".lower())
+            if not pointer:
+                slot_counts[slot]["NULL"] += 1
+                continue
+
+            pointer_state = scanner.classify(space, pointer)
+            candidate: dict[str, Any] | None = None
+            target_status = "TARGET_" + pointer_state
+            if pointer in all_fields:
+                candidate = all_fields[pointer]["field"]
+                target_status = (
+                    "KNOWN_PRIMARY_CHILDPROPERTY"
+                    if pointer in primary_fields
+                    else "KNOWN_NESTED_FFIELD"
+                )
+            elif pointer in objects:
+                target_status = "TARGET_IS_UOBJECT"
+            elif pointer_state == "FILE_BACKED":
+                cached = external_cache.get(pointer)
+                if cached is None:
+                    cached = read_field(
+                        space, pointer, objects, fname, name_cache, descriptor_cache
+                    )
+                    external_cache[pointer] = cached
+                candidate, candidate_status = cached
+                if candidate is None:
+                    target_status = candidate_status
+                elif (
+                    candidate["vtable_status"] == "FILE_BACKED"
+                    and candidate["class_status"] == "FILE_BACKED"
+                    and candidate["class_name"] is not None
+                    and candidate["class_name_status"] == "OK"
+                    and candidate["name"] is not None
+                    and candidate["name_status"] == "OK"
+                ):
+                    target_status = "VALID_EXTERNAL_FFIELD"
+                else:
+                    target_status = "FIELD_SIGNATURE_INCOMPLETE"
+
+            owner_relation = "UNRESOLVED"
+            if candidate is not None:
+                target_owner = candidate["owner_pointer"]
+                target_tag = candidate["owner_tag"]
+                if target_tag == 1 and target_owner == owner:
+                    owner_relation = "OWNER_TAG1_SAME_UOBJECT"
+                elif target_tag == 1:
+                    owner_relation = "OWNER_TAG1_DIFFERENT_UOBJECT"
+                elif target_tag == 0 and target_owner == parent_address:
+                    owner_relation = "OWNER_TAG0_IS_PARENT_FFIELD"
+                else:
+                    owner_relation = "OWNER_TAG0_OTHER_FFIELD"
+
+            slot_counts[slot][target_status] += 1
+            if candidate is not None:
+                slot_counts[slot][owner_relation] += 1
+            if pointer in primary_fields:
+                graph_edges[slot][parent_address] = pointer
+
+            rows.append({
+                "record_type": "reflected_pointer_candidate",
+                "candidate_role": "FPROPERTY_LINK_CANDIDATE",
+                "semantic_status": "CANDIDATE_NOT_PROMOTED",
+                "source_field_ref": hexptr(parent_address),
+                "source_field_name": parent["name"],
+                "source_field_class": parent["class_name"],
+                "slot_offset": slot,
+                "target_address": hexptr(pointer),
+                "target_status": target_status,
+                "target_field_name": candidate["name"] if candidate else None,
+                "target_field_class": candidate["class_name"] if candidate else None,
+                "target_owner_tag": candidate["owner_tag"] if candidate else None,
+                "target_owner": hexptr(candidate["owner_pointer"]) if candidate else None,
+                "owner_relation": owner_relation,
+                "target_in_primary_childproperties_set": pointer in primary_fields,
+                "target_in_exported_field_set": pointer in all_fields,
+                "equals_ffield_next": pointer == parent["next"],
+            })
+
+    cycle_summary = {}
+    for slot, edges in graph_edges.items():
+        cycles, examples = count_graph_cycles(edges)
+        cycle_summary[slot] = {
+            "nodes": len(edges),
+            "cycles": cycles,
+            "examples": [[hexptr(value) for value in cycle] for cycle in examples],
+        }
+    summary = {
+        "slot_counts": {key: dict(value) for key, value in slot_counts.items()},
+        "graph_cycles": cycle_summary,
+        "candidate_rows": len(rows),
+        "external_field_cache_entries": len(external_cache),
+        "external_valid_ffield_targets": sum(
+            1 for field, status in external_cache.values()
+            if field is not None and status == "OK"
+        ),
+    }
+    return rows, summary
+
+
+def collect_super_struct_relationships(
+    space: Any,
+    objects: dict[int, dict[str, Any]],
+    groups: dict[str, list[dict[str, Any]]],
+    raw_type_headers: dict[int, bytes],
+) -> tuple[dict[int, dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+    chains: dict[int, dict[str, Any]] = {}
+    relations: list[dict[str, Any]] = []
+    status_counts: collections.Counter[str] = collections.Counter()
+    max_depth = 256
+
+    for category in ("UCLASS", "USCRIPTSTRUCT", "UFUNCTION"):
+        for node in groups[category]:
+            raw = raw_type_headers.get(node["va"])
+            if raw is None or len(raw) < 0x48:
+                chains[node["va"]] = {"addresses": [], "status": "TYPE_HEADER_UNAVAILABLE"}
+                status_counts["TYPE_HEADER_UNAVAILABLE"] += 1
+                continue
+            direct_super = struct.unpack_from("<Q", raw, 0x40)[0]
+            chain_addresses: list[int] = []
+            if direct_super == 0:
+                status = "NULL_ROOT"
+            elif direct_super not in objects:
+                status = "SUPER_NOT_IN_UOBJECT_REGISTRY"
+            else:
+                status = "DEPTH_LIMIT"
+                current = direct_super
+                visited = {node["va"]}
+                for _ in range(max_depth):
+                    if current in visited:
+                        status = "CYCLE"
+                        break
+                    parent_node = objects.get(current)
+                    if parent_node is None:
+                        status = "SUPER_NOT_IN_UOBJECT_REGISTRY"
+                        break
+                    visited.add(current)
+                    chain_addresses.append(current)
+                    parent_raw, parent_read = registry_exporter.read_exact(
+                        space, current + 0x40, 8
+                    )
+                    if parent_raw is None:
+                        status = "SUPER_READ_" + parent_read.status
+                        break
+                    next_super = struct.unpack("<Q", parent_raw)[0]
+                    if next_super == 0:
+                        status = "NULL_ROOT"
+                        break
+                    current = next_super
+
+            chains[node["va"]] = {
+                "direct_super": direct_super,
+                "addresses": chain_addresses,
+                "status": status,
+            }
+            status_counts[status] += 1
+            if direct_super:
+                parent = objects.get(direct_super)
+                relations.append({
+                    "record_type": "reflected_type_relation",
+                    "relation_kind": "SUPER_STRUCT",
+                    "source_type_ref": hexptr(node["va"]),
+                    "source_type_name": node["name"],
+                    "source_type_class": node["class_type"],
+                    "target_type_ref": hexptr(direct_super),
+                    "target_type_name": parent["name"] if parent else None,
+                    "target_type_class": parent["class_type"] if parent else None,
+                    "target_status": (
+                        "UOBJECT_REGISTRY_MATCH" if parent else scanner.classify(space, direct_super)
+                    ),
+                    "direct": True,
+                    "chain_status": status,
+                })
+
+    return chains, relations, {
+        "chain_status_counts": dict(status_counts),
+        "super_relation_rows": len(relations),
+        "max_chain_depth": max(
+            (len(value["addresses"]) for value in chains.values()), default=0
+        ),
+    }
 
 
 def object_stub(objects: dict[int, dict[str, Any]], address: int) -> dict[str, Any] | None:
