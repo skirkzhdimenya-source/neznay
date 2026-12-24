@@ -151,6 +151,14 @@ def main():
 
     db37, db38, db80 = databases["CP37"], databases["CP38"], databases["CP80"]
 
+    cp37_uri = "file:" + str(CP37.resolve()).replace("?", "%3F") + "?mode=ro"
+    db38.execute("ATTACH DATABASE ? AS cp37", (cp37_uri,))
+    attached = {row["name"]: row["file"] for row in db38.execute("PRAGMA database_list")}
+    if attached.get("cp37") != str(CP37.resolve()):
+        fail(f"CP37 was not attached at the pinned read-only path: {attached!r}")
+    if db38.execute("PRAGMA query_only").fetchone()[0] != 1:
+        fail("CP38 cross-database connection lost query_only mode")
+
     for label, db, expected in (
         ("CP37", db37, EXPECTED_COUNTS["CP37"]),
         ("CP38", db38, EXPECTED_COUNTS["CP38"]),
@@ -201,6 +209,7 @@ def main():
     ):
         fail("CP80 manifest does not match the pinned CP37/CP38 inputs")
     report.append("CP37_CP38_CP80_MANIFEST_PROVENANCE=PASS")
+    report.append("CP37_ATTACHED_TO_CP38=READ_ONLY")
 
     required_37 = {"address","field_name","field_class","owner_type_ref","element_size_candidate",
                    "value_34_raw","offset_internal_candidate","source_metadata_json"}
@@ -267,7 +276,7 @@ def main():
                parent.field_class AS actual_parent_field_class
         FROM sdk_nested_ffield_relation AS r
         JOIN sdk_nested_ffield AS n ON n.address=r.nested_field_ref
-        JOIN sdk_field AS parent ON parent.address=r.parent_field_ref
+        JOIN cp37.sdk_field AS parent ON parent.address=r.parent_field_ref
         ORDER BY n.address
     """).fetchall()
     if len(relation_rows) != 10784:
