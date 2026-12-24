@@ -286,40 +286,60 @@ def inspect_candidate(space, image, candidate, slide, lines):
 
 
 def self_test():
-    note_offset = 0x40
-    path = b"/probe/SilverPalaceClient\0"
-    note_size = ALL_IMAGE_INFOS_HEADER.size + IMAGE_ENTRY.size + IMAGE_SEGMENT.size + len(path)
-    data = bytearray(note_offset + note_size)
+    core_size = 0x1000
+    note_offset = 0x400
+    path = b"/probe/SilverPalaceClient\\0"
     entries_offset = note_offset + ALL_IMAGE_INFOS_HEADER.size
     segment_offset = entries_offset + IMAGE_ENTRY.size
     path_offset = segment_offset + IMAGE_SEGMENT.size
-    ALL_IMAGE_INFOS_HEADER.pack_into(data, note_offset, 1, 1, entries_offset, IMAGE_ENTRY.size, 0)
+    note_size = path_offset + len(path) - note_offset
+    segment_command_size = core_reader.SEGMENT_COMMAND_64.size
+    note_command_size = NOTE_COMMAND_64.size
+    load_command_bytes = segment_command_size + note_command_size
+    data = bytearray(core_size)
+
+    core_reader.MACH_HEADER_64.pack_into(
+        data, 0, core_reader.MH_MAGIC_64, CPU_TYPE_ARM64, 0,
+        MH_CORE, 2, load_command_bytes, 0, 0
+    )
+    core_reader.SEGMENT_COMMAND_64.pack_into(
+        data, core_reader.MACH_HEADER_64.size,
+        core_reader.LC_SEGMENT_64, segment_command_size,
+        b"__TEXT", 0x1000, 0x1000, 0x200, 0x800, 7, 5, 0, 0
+    )
+    note_command_offset = core_reader.MACH_HEADER_64.size + segment_command_size
+    NOTE_COMMAND_64.pack_into(
+        data, note_command_offset, LC_NOTE, note_command_size,
+        b"all image infos", note_offset, note_size
+    )
+
+    ALL_IMAGE_INFOS_HEADER.pack_into(
+        data, note_offset, 1, 1, entries_offset, IMAGE_ENTRY.size, 0
+    )
     IMAGE_ENTRY.pack_into(
-        data, entries_offset, path_offset, bytes.fromhex(EXPECTED_MAIN_UUID),
-        0x10075C000, segment_offset, 1, 1
+        data, entries_offset, path_offset,
+        bytes.fromhex(EXPECTED_MAIN_UUID), 0x10075C000,
+        segment_offset, 1, 1
     )
     IMAGE_SEGMENT.pack_into(data, segment_offset, b"__TEXT", 0x10075C000, 0)
     data[path_offset:path_offset + len(path)] = path
-    end = note_offset + note_size
-    parsed = (
-        1,
-        IMAGE_ENTRY.size,
-        entries_offset,
-        entries_offset + IMAGE_ENTRY.size,
-    )
-    if parsed[1] != 48 or end != len(data):
-        fail("Self-test fixture layout mismatch")
-    entry = IMAGE_ENTRY.unpack_from(data, entries_offset)
-    segment = IMAGE_SEGMENT.unpack_from(data, segment_offset)
-    if entry[1].hex() != EXPECTED_MAIN_UUID or entry[2] != 0x10075C000:
-        fail("Self-test UUID/load address mismatch")
-    if clean_fixed(segment[0]) != "__TEXT" or segment[1] - PREFERRED_TEXT_BASE != EXPECTED_SLIDE:
-        fail("Self-test __TEXT/slide mismatch")
+
+    parsed = parse_all_image_infos(data)
+    if parsed["image_count"] != 1 or len(parsed["entries"]) != 1:
+        fail("Self-test image inventory count mismatch")
+    main = parsed["main"]
+    if main["path"] != "/probe/SilverPalaceClient":
+        fail("Self-test main image path mismatch")
+    if main["uuid"] != EXPECTED_MAIN_UUID or main["executing"] != 1:
+        fail("Self-test UUID/executing flag mismatch")
+    if parsed["slide"] != EXPECTED_SLIDE:
+        fail("Self-test main image slide mismatch")
     if OLD_FNAME_REGISTRY_PREFERRED_VA + OLD_BUILD_SLIDE != OLD_FNAME_REGISTRY_RUNTIME_VA:
         fail("Self-test historical FName VA conversion mismatch")
     if OLD_UOBJECT_ARRAY_PREFERRED_VA + EXPECTED_SLIDE != 0x10DC91EB8:
         fail("Self-test UObject candidate conversion mismatch")
     print("BUILD_IDENTITY_AND_SLIDE_SELF_TEST=PASS")
+    print("ALL_IMAGE_INFOS_NOTE_PARSER_SELF_TEST=PASS")
     print("PREFERRED_VA_TRANSLATION_SELF_TEST=PASS")
 
 
