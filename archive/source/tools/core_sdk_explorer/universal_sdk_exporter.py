@@ -644,13 +644,15 @@ def validate_enum_inventory(
     indices = set()
     names = set()
     pair_entries = 0
-    pair_invalid = []
+    class_counts: collections.Counter[str] = collections.Counter()
+    cpp_status_counts: collections.Counter[str] = collections.Counter()
+    pair_status_counts: collections.Counter[str] = collections.Counter()
     with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
         for expected_index, line in enumerate(handle):
             if not line.endswith("\n"):
                 fail(f"UENUM_INVENTORY_MISSING_NEWLINE={expected_index}")
             row = json.loads(line)
-            if row.get("catalog_record_index") != expected_index:
+            if not isinstance(row, dict) or row.get("catalog_record_index") != expected_index:
                 fail(f"UENUM_INVENTORY_INDEX_MISMATCH={expected_index}")
             if expected_index == 0:
                 if row.get("record_type") != "uenum_inventory_manifest" or row.get("schema") != UENUM_SCHEMA:
@@ -661,33 +663,70 @@ def validate_enum_inventory(
                 fail(f"UENUM_INVENTORY_UNKNOWN_RECORD_TYPE={row.get('record_type')!r}")
             enum_name = row.get("enum")
             index = row.get("registry_index")
+            enum_class = row.get("class")
+            if enum_class not in {"Enum", "UserDefinedEnum"}:
+                fail(f"UENUM_INVENTORY_INVALID_CLASS={enum_class!r}")
             if not isinstance(enum_name, str) or not enum_name or enum_name in names:
                 fail(f"UENUM_INVENTORY_DUPLICATE_OR_INVALID_NAME={enum_name!r}")
             if not isinstance(index, int) or index in indices:
                 fail(f"UENUM_INVENTORY_DUPLICATE_OR_INVALID_REGISTRY_INDEX={index!r}")
             names.add(enum_name)
             indices.add(index)
+            class_counts[enum_class] += 1
+            cpp_type_status = row.get("cpp_type_status")
+            pair_status = row.get("pair_array_status")
+            if not isinstance(cpp_type_status, str) or not cpp_type_status:
+                fail(f"UENUM_INVENTORY_CPP_TYPE_STATUS_MISSING={enum_name}")
+            cpp_status_counts[cpp_type_status] += 1
+            pair_status_counts[str(pair_status)] += 1
             entries = row.get("entries")
             if not isinstance(entries, list):
                 fail(f"UENUM_INVENTORY_ENTRIES_NOT_LIST={enum_name}")
-            if row.get("pair_array_status") == "ALL_PAIR_NAMES_VALID":
+            if pair_status == "ALL_PAIR_NAMES_VALID":
                 if len(entries) != row.get("names_array_num"):
                     fail(f"UENUM_INVENTORY_ENTRY_COUNT_MISMATCH={enum_name}")
                 for entry_index, entry in enumerate(entries):
-                    if entry.get("index") != entry_index or not isinstance(entry.get("value_signed"), int):
-                        fail(f"UENUM_INVENTORY_BAD_PAIR_ENTRY={enum_name}:{entry_index}")
-                    if not isinstance(entry.get("raw_pair_bytes_hex"), str) or len(entry["raw_pair_bytes_hex"]) != 32:
+                    if entry.get("index") != entry_index:
+                        fail(f"UENUM_INVENTORY_PAIR_INDEX_MISMATCH={enum_name}:{entry_index}")
+                    if entry.get("name_status") != "OK":
+                        fail(f"UENUM_INVENTORY_PAIR_NAME_STATUS_MISMATCH={enum_name}:{entry_index}")
+                    base_name = entry.get("name")
+                    entry_id = entry.get("entry_id")
+                    number = entry.get("fname_number_raw")
+                    value = entry.get("value_signed")
+                    if not isinstance(base_name, str) or not base_name:
+                        fail(f"UENUM_INVENTORY_PAIR_NAME_INVALID={enum_name}:{entry_index}")
+                    if not isinstance(entry_id, int) or not 0 <= entry_id <= 0xFFFFFFFF:
+                        fail(f"UENUM_INVENTORY_PAIR_ENTRY_ID_INVALID={enum_name}:{entry_index}")
+                    if not isinstance(number, int) or not 0 <= number <= 0xFFFFFFFF:
+                        fail(f"UENUM_INVENTORY_PAIR_NUMBER_INVALID={enum_name}:{entry_index}")
+                    if not isinstance(value, int):
+                        fail(f"UENUM_INVENTORY_PAIR_VALUE_INVALID={enum_name}:{entry_index}")
+                    raw_hex = entry.get("raw_pair_bytes_hex")
+                    if not isinstance(raw_hex, str) or len(raw_hex) != 32:
                         fail(f"UENUM_INVENTORY_RAW_PAIR_BYTES_MISSING={enum_name}:{entry_index}")
+                    try:
+                        raw_pair = bytes.fromhex(raw_hex)
+                    except ValueError:
+                        fail(f"UENUM_INVENTORY_RAW_PAIR_HEX_INVALID={enum_name}:{entry_index}")
+                    if (
+                        int.from_bytes(raw_pair[0:4], "little") != entry_id
+                        or int.from_bytes(raw_pair[4:8], "little") != number
+                        or int.from_bytes(raw_pair[8:16], "little", signed=True) != value
+                    ):
+                        fail(f"UENUM_INVENTORY_RAW_PAIR_DECODE_MISMATCH={enum_name}:{entry_index}")
+                    expected_hex = f"0x{(value & 0xFFFFFFFFFFFFFFFF):016X}"
+                    if entry.get("value_hex") != expected_hex:
+                        fail(f"UENUM_INVENTORY_PAIR_VALUE_HEX_MISMATCH={enum_name}:{entry_index}")
+                    expected_display = stage5.render_fname_display_name_candidate(base_name, number)
+                    if entry.get("fname_display_name_candidate") != expected_display:
+                        fail(f"UENUM_INVENTORY_DISPLAY_NAME_CANDIDATE_MISMATCH={enum_name}:{entry_index}")
                 pair_entries += len(entries)
-            elif row.get("pair_array_status") == "EMPTY_ARRAY":
+            elif pair_status == "EMPTY_ARRAY":
                 if row.get("names_array_num") != 0 or entries:
                     fail(f"UENUM_INVENTORY_EMPTY_ARRAY_CONTRACT={enum_name}")
             else:
-                pair_invalid.append({
-                    "enum": enum_name,
-                    "status": row.get("pair_array_status"),
-                    "names_array_num": row.get("names_array_num"),
-                })
+                fail(f"UENUM_INVENTORY_PAIR_ARRAY_NOT_VALID={enum_name}:{pair_status}")
             rows.append(row)
     if manifest is None:
         fail("UENUM_INVENTORY_MANIFEST_MISSING")
@@ -712,11 +751,23 @@ def validate_enum_inventory(
             observed_path = PROJECT_ROOT / observed_path
         if observed_path.resolve() != expected_registry_path:
             fail("UENUM_INVENTORY_REGISTRY_PATH_MISMATCH")
-    if registry.get("sha256") != catalog_registry.get("sha256") or registry.get("bytes") != catalog_registry.get("bytes"):
+    if (
+        registry.get("sha256") != catalog_registry.get("sha256")
+        or registry.get("bytes") != catalog_registry.get("bytes")
+    ):
         fail("UENUM_INVENTORY_REGISTRY_IDENTITY_MISMATCH")
     advertised = manifest.get("record_counts") or {}
     if advertised.get("uenum") != len(rows) or advertised.get("entries") != pair_entries:
         fail("UENUM_INVENTORY_MANIFEST_COUNTS_MISMATCH")
+    observed_summary = {
+        "class_counts": dict(sorted(class_counts.items())),
+        "cpp_type_status_counts": dict(sorted(cpp_status_counts.items())),
+        "pair_array_status_counts": dict(sorted(pair_status_counts.items())),
+    }
+    manifest_summary = manifest.get("validation_summary") or {}
+    for key, observed in observed_summary.items():
+        if manifest_summary.get(key) != observed:
+            fail(f"UENUM_INVENTORY_SUMMARY_MISMATCH_{key}")
     summary = {
         "path": str(path),
         "bytes": path.stat().st_size,
@@ -728,12 +779,11 @@ def validate_enum_inventory(
         "records": len(rows),
         "entries": pair_entries,
         "unique_names": len(names),
-        "pair_array_invalid_rows": pair_invalid,
-        "cpp_type_status_counts": manifest.get("validation_summary", {}).get("cpp_type_status_counts", {}),
-        "pair_array_status_counts": manifest.get("validation_summary", {}).get("pair_array_status_counts", {}),
+        "cpp_type_status_counts": observed_summary["cpp_type_status_counts"],
+        "pair_array_status_counts": observed_summary["pair_array_status_counts"],
+        "pair_array_invalid_rows": [],
     }
     return manifest, rows, summary
-
 
 def validate_relation_graph(type_relations: list[dict[str, Any]]) -> dict[str, Any]:
     edges = {}
@@ -1064,13 +1114,18 @@ def validate_output_readback(
     if any(not isinstance(item.get("entries"), list) for item in payload.get("enums", [])):
         fail("SDK_JSON_ENUM_ENTRIES_MISSING")
     detached_functions = payload.get("detached_functions", [])
-    for function in detached_functions:
+    all_function_records = [
+        function
+        for type_row in types
+        for function in type_row.get("functions", [])
+    ] + detached_functions + payload.get("function_aliases", [])
+    for function in all_function_records:
         for parameter in function.get("parameters", []):
             parameter_address = normalize_address(parameter.get("field_address"))
             if not parameter_address or parameter_address not in valid_catalog_field_addresses:
-                fail(f"SDK_JSON_DETACHED_PARAMETER_OUTSIDE_U5_CATALOG={parameter_address!r}")
+                fail(f"SDK_JSON_FUNCTION_PARAMETER_OUTSIDE_U5_CATALOG={parameter_address!r}")
             if not parameter.get("u5_source_evidence"):
-                fail(f"SDK_JSON_DETACHED_PARAMETER_SOURCE_EVIDENCE_MISSING={parameter_address}")
+                fail(f"SDK_JSON_FUNCTION_PARAMETER_SOURCE_EVIDENCE_MISSING={parameter_address}")
             parameter_occurrences += 1
     return {
         "types": len(types),
