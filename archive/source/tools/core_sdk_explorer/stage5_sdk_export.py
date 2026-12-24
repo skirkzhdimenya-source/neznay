@@ -1358,7 +1358,7 @@ def collect_required_enum_names(type_rows: list[dict[str, Any]], fields_by_owner
                     names.add(str(ref["target_name"]))
             for child in iter_nested_tree(field.get("nested", [])):
                 for target in nested_pointer_records(child):
-                    if target.get("kind") == "Enum" and target.get("name"):
+                    if target.get("kind") in {"Enum", "UserDefinedEnum"} and target.get("name"):
                         names.add(str(target["name"]))
     return sorted(names, key=str.casefold)
 
