@@ -174,6 +174,11 @@ def main() -> None:
         cp96 = cp96_by_name[enum_name]
         require(strip_cp96_derivations(cp96) == cp92,
                 f"ROW_{row_index}_CP96_NOT_LOSSLESS")
+        cp96_entries = cp96.get("entries")
+        require(isinstance(cp96_entries, list),
+                f"ROW_{row_index}_CP96_ENTRIES_NOT_LIST")
+        require(len(cp96_entries) == len(cp92.get("entries", [])),
+                f"ROW_{row_index}_CP96_ENTRY_COUNT_MISMATCH")
         lossless_rows += 1
 
         class_name = cp92.get("class")
@@ -246,9 +251,10 @@ def main() -> None:
             require(entry.get("value_hex") == expected_hex,
                     f"ROW_{row_index}_ENTRY_{entry_index}_VALUE_HEX")
             expected_display = rendered_name(base_name, number)
-            require(entry.get("fname_display_name_candidate") == expected_display,
+            cp96_entry = cp96_entries[entry_index]
+            require(cp96_entry.get("fname_display_name_candidate") == expected_display,
                     f"ROW_{row_index}_ENTRY_{entry_index}_DISPLAY_NAME")
-            require(entry.get("fname_display_suffix_candidate")
+            require(cp96_entry.get("fname_display_suffix_candidate")
                     == (None if number == 0 else number - 1),
                     f"ROW_{row_index}_ENTRY_{entry_index}_DISPLAY_SUFFIX")
 
