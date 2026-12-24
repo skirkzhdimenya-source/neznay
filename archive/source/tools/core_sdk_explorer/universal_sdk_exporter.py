@@ -469,7 +469,7 @@ def attach_function_parameters(
 
 def select_unambiguous_enum_rows(
     enums: list[dict[str, Any]],
-    limit: int | None,
+    include_all_unique: bool,
     required_names: list[str] | None,
 ) -> tuple[list[dict[str, Any]], list[str], list[str]]:
     enums = sorted(
@@ -499,7 +499,7 @@ def select_unambiguous_enum_rows(
         if len(by_name.get(name.casefold(), [])) > 1:
             ambiguous_by_key[name.casefold()] = name
     ambiguous = sorted(ambiguous_by_key.values(), key=str.casefold)
-    if limit is None:
+    if include_all_unique:
         selected = [
             matches[0]
             for name, matches in sorted(by_name.items())
@@ -520,7 +520,7 @@ def select_unambiguous_enum_rows(
 
 def build_enum_rows_from_inventory(
     enum_path: Path,
-    limit: int | None,
+    include_all_unique: bool,
     required_names: list[str] | None,
 ) -> tuple[list[dict[str, Any]], list[str], list[str]]:
     rows = stage5.read_jsonl_gzip(enum_path, "U6_UENUM_INVENTORY")
@@ -530,7 +530,7 @@ def build_enum_rows_from_inventory(
         and isinstance(row.get("enum"), str)
         and isinstance(row.get("entries"), list)
     ]
-    return select_unambiguous_enum_rows(enums, limit, required_names)
+    return select_unambiguous_enum_rows(enums, include_all_unique, required_names)
 
 def validate_catalog(
     path: Path,
@@ -1905,7 +1905,7 @@ def export_sdk(
     )
     selected_enums, missing_enum_names, ambiguous_enum_names = build_enum_rows_from_inventory(
         enum_path,
-        None if full_export else 0,
+        full_export,
         required_enum_names,
     )
 
@@ -2309,7 +2309,7 @@ def self_test() -> None:
         {"enum": "EUnique", "object_va": "0x30", "entries": []},
     ]
     selected_preview, missing_preview, ambiguous_preview = select_unambiguous_enum_rows(
-        enum_fixture_rows, 8, ["EConflict", "EMissing", "EUnique"]
+        enum_fixture_rows, False, ["EConflict", "EMissing", "EUnique"]
     )
     if (
         [row["enum"] for row in selected_preview] != ["EUnique"]
@@ -2318,7 +2318,7 @@ def self_test() -> None:
     ):
         fail("SELF_TEST_ENUM_NAME_AMBIGUITY_GATE_FAILED")
     selected_full, missing_full, ambiguous_full = select_unambiguous_enum_rows(
-        enum_fixture_rows, None, ["EConflict", "EMissing", "EUnique"]
+        enum_fixture_rows, True, ["EConflict", "EMissing", "EUnique"]
     )
     if (
         [row["enum"] for row in selected_full] != ["EUnique"]
