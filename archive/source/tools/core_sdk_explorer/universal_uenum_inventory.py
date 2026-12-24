@@ -712,7 +712,7 @@ def self_test() -> None:
         "names_array_max": 5,
         "cpp_form_raw": 2,
         "enum_flags_candidate_raw": 0x1234,
-        "enum_display_name_function_candidate_raw": "0x3000",
+        "enum_display_name_fn_candidate_raw": "0x3000",
     }
     if not enum_tail_matches_record(tail_row):
         fail("SELF_TEST_RAW_ENUM_TAIL_CONSISTENCY_FAILED")
