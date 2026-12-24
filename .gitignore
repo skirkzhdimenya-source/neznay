@@ -1,0 +1,9 @@
+*.db
+*.db3
+*.sqlite
+*.sqlite3
+*.db-*
+*.sqlite-*
+*.mdb
+*.accdb
+.DS_Store
