@@ -1,0 +1,107 @@
+SILVER PALACE UNIVERSAL SDK EXPORTER — U6
+========================================
+RUN_LOCAL_TIME=2026-12-24T20:43:00+01:00
+TARGET_BUILD=1.0.0.31
+PROFILE_ID=silverpalace-content-1.0.0.31
+EXPORT_MODE=PREVIEW
+SDK_OUTPUT_KIND=U6_RECONSTRUCTION_TEST_NOT_FINAL_STAGE5_SDK
+INPUTS_OPENED_READ_ONLY=YES
+SQLITE_OPENED=NO
+CP37_REQUIRED=NO
+CP38_REQUIRED=NO
+CP80_REQUIRED=NO
+
+INPUT IDENTITY
+U5_CATALOG_PATH=/Users/denisrazuvaev/neznay/archive/data/SilverPalace_Reflection_Catalog_U5_1.0.0.31_20261224_191028_829206.jsonl.gz
+U5_CATALOG_BYTES=36753885
+U5_CATALOG_SHA256=6026b5d0adbf9ecf08c1d8bb948a0278a2ca1f87e1b7e960b6106114fb0d7292
+U5_CATALOG_SCHEMA=silverpalace_reflection_catalog/v1
+UENUM_INVENTORY_PATH=archive/data/SilverPalace_UEnum_Inventory_U6_1.0.0.31_20261224_202250.jsonl.gz
+UENUM_INVENTORY_BYTES=1998524
+UENUM_INVENTORY_SHA256=82c788590f3df09dcad8203c74737d5ac59d785f79ca153a101bb55a47ebe361
+UENUM_INVENTORY_SCHEMA=silverpalace_uenum_inventory/v1
+REGISTRY_SHA256=ea5174a7343b93d6474b95ac1312194990d1e915b993d64722bdeab49d608672
+CORE_PATH=/Users/denisrazuvaev/sp.multikey.core
+CORE_BYTES=11733532672
+CORE_MTIME_NS=1797579623114551911
+UENUM_CORE_PATH=/Users/denisrazuvaev/sp.multikey.core
+UENUM_CORE_MTIME_NS=1797579623114551911
+EXECUTABLE_UUID=149022eb5fdb350f8818f8ab7ae9daa0
+RUNTIME_SLIDE=0x4D0000
+
+REFLECTION CATALOG
+CATALOG_TYPE_COUNTS={'UCLASS': 8542, 'USCRIPTSTRUCT': 8956, 'UFUNCTION': 23141}
+CATALOG_RECORD_COUNTS={'reflected_type': 40639, 'reflected_field': 143058, 'reflected_type_relation': 12557, 'reflected_field_relation': 10784, 'reflected_pointer_candidate': 223365}
+CHILD_FIELD_REFERENCES=132413
+UNIQUE_CHILD_FIELD_REFERENCES=132274
+CATALOG_PARTIAL_ROWS=0
+NESTED_NAME_RULE_ANOMALIES=1690
+PROPERTY_LINK_CANDIDATE_ROWS=163847
+REGISTRY_POINTER_CANDIDATE_ROWS=59518
+
+UENUM INVENTORY
+UENUM_OBJECTS=3243
+UENUM_UNIQUE_NAMES=3243
+UENUM_DUPLICATE_NAME_ROWS=0
+UENUM_PAIR_ENTRIES=20434
+UENUM_PAIR_ARRAY_INVALID_ROWS=0
+UENUM_CPP_TYPE_STATUS_COUNTS={'DECODED_UTF16': 3231, 'NULL_DATA_POINTER': 12}
+UENUM_PAIR_ARRAY_STATUS_COUNTS={'ALL_PAIR_NAMES_VALID': 3241, 'EMPTY_ARRAY': 2}
+
+SDK OUTPUT
+SELECTED_CLASS_ROOTS=5
+SELECTED_STRUCT_ROOTS=5
+SELECTED_TYPES=815
+DEPENDENCY_TYPES=795
+UNRESOLVED_TYPE_DEPENDENCIES=0
+RENDERED_FIELDS=6575
+RENDERED_MEMBER_FUNCTIONS=2290
+RENDERED_DETACHED_FUNCTIONS=0
+FUNCTION_ALIAS_CANDIDATES=0
+UFUNCTION_INVENTORY_SUMMARY={'reflected_ufunction_objects': 23141, 'canonical_callable_objects': 23088, 'lua_override_alias_candidates': 53, 'detached_canonical_callables': 677, 'canonical_outer_class_counts': {'AnimBlueprintGeneratedClass': 367, 'BlueprintGeneratedClass': 794, 'Class': 19792, 'LuaOverridesClass': 83, 'Package': 594, 'WidgetBlueprintGeneratedClass': 1458}, 'canonical_callable_group_counts': {'ANIM_BLUEPRINT': 367, 'BLUEPRINT': 2252, 'LUA_OVERRIDES': 83, 'NATIVE_UCLASS': 19792, 'PACKAGE_OUTER': 594}, 'render_scope_counts': {'TYPE_MEMBER_UCLASS_OR_USCRIPTSTRUCT': 22411, 'DETACHED_OUTER': 677}, 'alias_status': 'EXACT_NAME_AND_CHILDPROPERTIES_ADDRESS_SEQUENCE_ONLY', 'function_flags_status': 'NOT_CAPTURED_IN_U5_CATALOG', 'parameter_roles_status': 'NOT_DECODED_FROM_RAW_PROPERTY_FLAGS', 'function_abi_status': 'NOT_RECONSTRUCTED', 'd8_pointer_member_semantics': 'NOT_CAPTURED_IN_U5_CATALOG'}
+UFUNCTION_PARAMETER_ROLES=NOT_DECODED_FROM_RAW_PROPERTY_FLAGS
+UFUNCTION_ABI=NOT_RECONSTRUCTED
+REQUIRED_ENUM_NAMES=322
+RENDERED_ENUMS=322
+UENUM_HEADER_DECLARATIONS=COMMENTED_CANDIDATES_ONLY_NOT_ACTIVE
+MISSING_ENUM_NAMES=[]
+AMBIGUOUS_ENUM_NAMES=[]
+RETAINED_TYPE_RELATION_ROWS=390
+RETAINED_FIELD_RELATION_ROWS=665
+RETAINED_POINTER_CANDIDATE_ROWS=13331
+SELECTED_SOURCE_FIELD_ADDRESSES=11412
+CPP_TYPE_IDENTIFIER_COLLISIONS=0
+CPP_FIELD_IDENTIFIER_COLLISIONS=18
+CPP_FUNCTION_IDENTIFIER_COLLISIONS=0
+CPP_ENUM_IDENTIFIER_COLLISIONS=0
+CPP_IDENTIFIER_AUDIT_STATUS=COLLISIONS_PRESENT_REQUIRES_NAMESPACE_OR_SUFFIX_POLICY
+
+OUTPUT READBACK
+HEADER_PATH=/Users/denisrazuvaev/neznay/archive/reports/probes/SilverPalace_SDK_U6_Preview_1.0.0.31_20261224_204242_772814.hpp
+HEADER_BYTES=4812449
+HEADER_SHA256=7ed3e7fefe96609f9086f190f2d4276444baf19273d6a17bdb8f2aea76fceb5d
+HEADER_READBACK=PASS
+JSON_PATH=/Users/denisrazuvaev/neznay/archive/reports/probes/SilverPalace_SDK_U6_Preview_1.0.0.31_20261224_204242_772814.json
+JSON_BYTES=103207047
+JSON_SHA256=13051c4483210f9c5b0970eeebdf1c59beb784bc65dc7f6ca44b3558bb8040ad
+JSON_READBACK={'types': 815, 'fields': 6575, 'unique_field_addresses': 6575, 'shared_field_membership_occurrences': 0, 'nested_field_memberships': 517, 'function_parameter_memberships': 4172, 'enums': 322, 'raw_enum_objects': 3243, 'raw_enum_entries': 20434, 'raw_enum_unique_names_casefold': 3243, 'raw_enum_duplicate_name_rows': 0, 'functions': 2290, 'aliases': 0, 'unresolved_dependencies': 0, 'type_relationships': 390, 'field_relationships': 665, 'pointer_candidates': 13331, 'cpp_identifier_collisions': {'type_identifier_collision_groups': [], 'field_identifier_collision_groups': [{'owner_address': '0x7B914B730', 'cpp_identifier': 'AnimGraphNode_BlendListByBool', 'fields': [{'name': 'AnimGraphNode_BlendListByBool', 'address': '0x7692AC8D0'}, {'name': 'AnimGraphNode_BlendListByBool', 'address': '0x7692AD370'}, {'name': 'AnimGraphNode_BlendListByBool', 'address': '0x7692AD910'}]}, {'owner_address': '0x7B914B730', 'cpp_identifier': 'AnimGraphNode_LayeredBoneBlend', 'fields': [{'name': 'AnimGraphNode_LayeredBoneBlend', 'address': '0x7692AC6F0'}, {'name': 'AnimGraphNode_LayeredBoneBlend', 'address': '0x7692AC970'}]}, {'owner_address': '0x7B914B730', 'cpp_identifier': 'AnimGraphNode_LinkedAnimLayer', 'fields': [{'name': 'AnimGraphNode_LinkedAnimLayer', 'address': '0x7692AD050'}, {'name': 'AnimGraphNode_LinkedAnimLayer', 'address': '0x7692AD0F0'}]}, {'owner_address': '0x7B914B730', 'cpp_identifier': 'AnimGraphNode_LinkedInputPose', 'fields': [{'name': 'AnimGraphNode_LinkedInputPose', 'address': '0x7692AC650'}, {'name': 'AnimGraphNode_LinkedInputPose', 'address': '0x7692ACE70'}, {'name': 'AnimGraphNode_LinkedInputPose', 'address': '0x7692ACF10'}, {'name': 'AnimGraphNode_LinkedInputPose', 'address': '0x7692AD5F0'}, {'name': 'AnimGraphNode_LinkedInputPose', 'address': '0x7692AD730'}, {'name': 'AnimGraphNode_LinkedInputPose', 'address': '0x7692AD870'}]}, {'owner_address': '0x7B914B730', 'cpp_identifier': 'AnimGraphNode_Root', 'fields': [{'name': 'AnimGraphNode_Root', 'address': '0x7692ACBF0'}, {'name': 'AnimGraphNode_Root', 'address': '0x7692ACDD0'}, {'name': 'AnimGraphNode_Root', 'address': '0x7692ACFB0'}, {'name': 'AnimGraphNode_Root', 'address': '0x7692AD690'}, {'name': 'AnimGraphNode_Root', 'address': '0x7692AD7D0'}, {'name': 'AnimGraphNode_Root', 'address': '0x7692ADA50'}, {'name': 'AnimGraphNode_Root', 'address': '0x7692ADFF0'}]}, {'owner_address': '0x7B914B730', 'cpp_identifier': 'AnimGraphNode_RotationOffsetBlendSpace', 'fields': [{'name': 'AnimGraphNode_RotationOffsetBlendSpace', 'address': '0x7692ACAB0'}, {'name': 'AnimGraphNode_RotationOffsetBlendSpace', 'address': '0x7692ACB50'}]}, {'owner_address': '0x7B914B730', 'cpp_identifier': 'AnimGraphNode_SaveCachedPose', 'fields': [{'name': 'AnimGraphNode_SaveCachedPose', 'address': '0x7692AC790'}, {'name': 'AnimGraphNode_SaveCachedPose', 'address': '0x7692AD2D0'}, {'name': 'AnimGraphNode_SaveCachedPose', 'address': '0x7692AD9B0'}]}, {'owner_address': '0x7B914B730', 'cpp_identifier': 'AnimGraphNode_TwoBoneIK', 'fields': [{'name': 'AnimGraphNode_TwoBoneIK', 'address': '0x7692ADD70'}, {'name': 'AnimGraphNode_TwoBoneIK', 'address': '0x7692ADE10'}, {'name': 'AnimGraphNode_TwoBoneIK', 'address': '0x7692ADEB0'}, {'name': 'AnimGraphNode_TwoBoneIK', 'address': '0x7692ADF50'}]}, {'owner_address': '0x7B914B730', 'cpp_identifier': 'AnimGraphNode_UseCachedPose', 'fields': [{'name': 'AnimGraphNode_UseCachedPose', 'address': '0x7692AC830'}, {'name': 'AnimGraphNode_UseCachedPose', 'address': '0x7692ACA10'}, {'name': 'AnimGraphNode_UseCachedPose', 'address': '0x7692ACC90'}, {'name': 'AnimGraphNode_UseCachedPose', 'address': '0x7692ACD30'}, {'name': 'AnimGraphNode_UseCachedPose', 'address': '0x7692AD190'}, {'name': 'AnimGraphNode_UseCachedPose', 'address': '0x7692AD230'}, {'name': 'AnimGraphNode_UseCachedPose', 'address': '0x7692ADAF0'}, {'name': 'AnimGraphNode_UseCachedPose', 'address': '0x7692ADC30'}]}, {'owner_address': '0x7B914B730', 'cpp_identifier': 'BoolProperty', 'fields': [{'name': '__BoolProperty', 'address': '0x7692A7710'}, {'name': '__BoolProperty', 'address': '0x7692A7D50'}]}, {'owner_address': '0x7B914B730', 'cpp_identifier': 'ByteProperty', 'fields': [{'name': '__ByteProperty', 'address': '0x7692A7670'}, {'name': '__ByteProperty', 'address': '0x7692A7990'}]}, {'owner_address': '0x7B914B730', 'cpp_identifier': 'EnumProperty', 'fields': [{'name': '__EnumProperty', 'address': '0x7692A7850'}, {'name': '__EnumProperty', 'address': '0x7692A7DF0'}, {'name': '__EnumProperty', 'address': '0x7692A7F30'}]}, {'owner_address': '0x7B914B730', 'cpp_identifier': 'FloatProperty', 'fields': [{'name': '__FloatProperty', 'address': '0x7692A7350'}, {'name': '__FloatProperty', 'address': '0x7692A75D0'}]}, {'owner_address': '0x7B914B730', 'cpp_identifier': 'NameProperty', 'fields': [{'name': '__NameProperty', 'address': '0x7692A73F0'}, {'name': '__NameProperty', 'address': '0x7692A7490'}, {'name': '__NameProperty', 'address': '0x7692A7530'}, {'name': '__NameProperty', 'address': '0x7692A7A30'}, {'name': '__NameProperty', 'address': '0x7692A7AD0'}, {'name': '__NameProperty', 'address': '0x7692A7B70'}, {'name': '__NameProperty', 'address': '0x7692AC1F0'}, {'name': '__NameProperty', 'address': '0x7692AC290'}, {'name': '__NameProperty', 'address': '0x7692AC3D0'}, {'name': '__NameProperty', 'address': '0x7692AC470'}]}, {'owner_address': '0x7CD7C6150', 'cpp_identifier': 'AnimSequenceBase', 'fields': [{'name': '__AnimSequenceBase', 'address': '0x770A0A1D0'}, {'name': '__AnimSequenceBase', 'address': '0x770A0A270'}, {'name': '__AnimSequenceBase', 'address': '0x770A0B210'}, {'name': '__AnimSequenceBase', 'address': '0x770A0B670'}]}, {'owner_address': '0x7CD7C6150', 'cpp_identifier': 'BoolProperty', 'fields': [{'name': '__BoolProperty', 'address': '0x770A0A810'}, {'name': '__BoolProperty', 'address': '0x770A0AC70'}, {'name': '__BoolProperty', 'address': '0x770A0B0D0'}, {'name': '__BoolProperty', 'address': '0x770A0BAD0'}, {'name': '__BoolProperty', 'address': '0x770A0C0B0'}, {'name': '__BoolProperty', 'address': '0x770A0C150'}, {'name': '__BoolProperty', 'address': '0x770A0C5B0'}, {'name': '__BoolProperty', 'address': '0x770A0C8D0'}, {'name': '__BoolProperty', 'address': '0x770A0C970'}]}, {'owner_address': '0x7CD7C6150', 'cpp_identifier': 'ByteProperty', 'fields': [{'name': '__ByteProperty', 'address': '0x770A0B530'}, {'name': '__ByteProperty', 'address': '0x770A0B990'}]}, {'owner_address': '0x7CD7C6150', 'cpp_identifier': 'FloatProperty', 'fields': [{'name': '__FloatProperty', 'address': '0x770A0A310'}, {'name': '__FloatProperty', 'address': '0x770A0A3B0'}, {'name': '__FloatProperty', 'address': '0x770A0A450'}, {'name': '__FloatProperty', 'address': '0x770A0A4F0'}, {'name': '__FloatProperty', 'address': '0x770A0A590'}, {'name': '__FloatProperty', 'address': '0x770A0A630'}, {'name': '__FloatProperty', 'address': '0x770A0A6D0'}, {'name': '__FloatProperty', 'address': '0x770A0A770'}, {'name': '__FloatProperty', 'address': '0x770A0A8B0'}, {'name': '__FloatProperty', 'address': '0x770A0A950'}, {'name': '__FloatProperty', 'address': '0x770A0A9F0'}, {'name': '__FloatProperty', 'address': '0x770A0AA90'}, {'name': '__FloatProperty', 'address': '0x770A0AB30'}, {'name': '__FloatProperty', 'address': '0x770A0ABD0'}, {'name': '__FloatProperty', 'address': '0x770A0AD10'}, {'name': '__FloatProperty', 'address': '0x770A0ADB0'}, {'name': '__FloatProperty', 'address': '0x770A0AE50'}, {'name': '__FloatProperty', 'address': '0x770A0AEF0'}, {'name': '__FloatProperty', 'address': '0x770A0AF90'}, {'name': '__FloatProperty', 'address': '0x770A0B030'}, {'name': '__FloatProperty', 'address': '0x770A0B170'}, {'name': '__FloatProperty', 'address': '0x770A0B2B0'}, {'name': '__FloatProperty', 'address': '0x770A0B350'}, {'name': '__FloatProperty', 'address': '0x770A0B3F0'}, {'name': '__FloatProperty', 'address': '0x770A0B490'}, {'name': '__FloatProperty', 'address': '0x770A0B5D0'}, {'name': '__FloatProperty', 'address': '0x770A0B710'}, {'name': '__FloatProperty', 'address': '0x770A0B7B0'}, {'name': '__FloatProperty', 'address': '0x770A0B850'}, {'name': '__FloatProperty', 'address': '0x770A0B8F0'}, {'name': '__FloatProperty', 'address': '0x770A0BA30'}, {'name': '__FloatProperty', 'address': '0x770A0BB70'}, {'name': '__FloatProperty', 'address': '0x770A0BC10'}, {'name': '__FloatProperty', 'address': '0x770A0BCB0'}, {'name': '__FloatProperty', 'address': '0x770A0BD50'}, {'name': '__FloatProperty', 'address': '0x770A0BDF0'}, {'name': '__FloatProperty', 'address': '0x770A0BE90'}, {'name': '__FloatProperty', 'address': '0x770A0BF30'}, {'name': '__FloatProperty', 'address': '0x770A0C010'}, {'name': '__FloatProperty', 'address': '0x770A0C1F0'}, {'name': '__FloatProperty', 'address': '0x770A0C290'}, {'name': '__FloatProperty', 'address': '0x770A0C330'}, {'name': '__FloatProperty', 'address': '0x770A0C3D0'}, {'name': '__FloatProperty', 'address': '0x770A0C470'}, {'name': '__FloatProperty', 'address': '0x770A0C510'}, {'name': '__FloatProperty', 'address': '0x770A0C650'}, {'name': '__FloatProperty', 'address': '0x770A0C6F0'}, {'name': '__FloatProperty', 'address': '0x770A0C790'}, {'name': '__FloatProperty', 'address': '0x770A0C830'}, {'name': '__FloatProperty', 'address': '0x770A0CA10'}, {'name': '__FloatProperty', 'address': '0x770A0CAB0'}, {'name': '__FloatProperty', 'address': '0x770A0CB50'}, {'name': '__FloatProperty', 'address': '0x770A0CBF0'}, {'name': '__FloatProperty', 'address': '0x770A0CC90'}, {'name': '__FloatProperty', 'address': '0x770A0CD30'}]}], 'function_identifier_collision_groups': [], 'enum_identifier_collision_groups': [], 'type_identifier_collision_count': 0, 'field_identifier_collision_count': 18, 'function_identifier_collision_count': 0, 'enum_identifier_collision_count': 0, 'status': 'COLLISIONS_PRESENT_REQUIRES_NAMESPACE_OR_SUFFIX_POLICY'}}
+JSON_SCHEMA_AND_POPULATION_READBACK=PASS
+
+CONFIDENCE / LIMITATIONS
+BOOL_PROPERTY_DESCRIPTOR=RAW_CANDIDATES_ONLY_NOT_REDECODED_BY_U6
+PROPERTIES_SIZE_0x58=CANDIDATE_NOT_PROMOTED
+OFFSET_INTERNAL_0x44=CANDIDATE_NOT_PROMOTED
+ARRAY_DIM_0x2C=NOT_EXPORTED_BY_U5_CATALOG
+ENUM_UNDERLYING_TYPE=UNKNOWN
+ENUM_NUMERIC_VALUES=RAW_SIGNED_INT64_OBSERVATIONS_ONLY
+UFUNCTION_PLUS_0xD8_MEMBER_SEMANTICS=NOT_CAPTURED_IN_U5_CATALOG
+PARAMETER_RETURN_OUT_CONST_ROLES=NOT_DECODED
+FUNCTION_ABI=NOT_RECONSTRUCTED
+GENERATED_HEADER_COMPILER_VALIDATION=NOT_RUN
+STAGE5_SDK_EXPORT_AUTHORIZED=NO
+
+U6_RUN_STATUS=PASS
+U6_DUAL_BUILD_ACCEPTANCE=PENDING_OTHER_BUILD_AND_ARCHIVE_READBACK
+STAGE5_SDK_EXPORT_AUTHORIZED=NO
+ELAPSED_SECONDS=23.942
+REPORT_PATH=/Users/denisrazuvaev/neznay/archive/reports/probes/SilverPalace_SDK_U6_Preview_1.0.0.31_20261224_204242_772814.txt
