@@ -782,6 +782,52 @@ def load_functions(
     function_aliases.sort(key=lambda x: (str(x.get("name") or ""), str(x.get("address") or "")))
     return by_owner, detached, function_aliases, all_functions
 
+
+def summarize_function_export(
+    functions: list[dict[str, Any]],
+    detached_functions: list[dict[str, Any]],
+    function_aliases: list[dict[str, Any]],
+) -> dict[str, Any]:
+    object_class_counts = collections.Counter(
+        str(function.get("object_class") or "UNKNOWN") for function in functions
+    )
+    outer_class_counts = collections.Counter(
+        str(function.get("owner_object_class") or "NO_OUTER") for function in functions
+    )
+    group_counts = collections.Counter()
+    for function in functions:
+        object_class = function.get("object_class")
+        outer_class = function.get("owner_object_class")
+        if outer_class == "AnimBlueprintGeneratedClass":
+            group = "ANIM_BLUEPRINT"
+        elif outer_class in {"BlueprintGeneratedClass", "WidgetBlueprintGeneratedClass"}:
+            group = "BLUEPRINT"
+        elif outer_class == "Package" and object_class in {"DelegateFunction", "SparseDelegateFunction"}:
+            group = "PACKAGE_DELEGATE"
+        elif outer_class == "LuaOverridesClass" or object_class == "LuaFunction":
+            group = "LUA_OVERRIDES"
+        elif outer_class == "Class":
+            group = "NATIVE_UCLASS"
+        else:
+            group = f"OTHER::{object_class or 'UNKNOWN'}::{outer_class or 'NO_OUTER'}"
+        group_counts[group] += 1
+
+    attached = sum(1 for function in functions if function.get("render_scope") == "UCLASS_MEMBER")
+    detached_count = len(detached_functions)
+    return {
+        "canonical_callable_count": len(functions),
+        "canonical_callable_object_class_counts": dict(sorted(object_class_counts.items())),
+        "outer_object_class_counts": dict(sorted(outer_class_counts.items())),
+        "canonical_callable_group_counts": dict(sorted(group_counts.items())),
+        "attached_uclass_member_count": attached,
+        "detached_canonical_callable_count": detached_count,
+        "function_alias_relation_count": len(function_aliases),
+        "function_alias_object_class_counts": dict(sorted(collections.Counter(
+            str(alias.get("object_class") or "UNKNOWN") for alias in function_aliases
+        ).items())),
+        "callable_inventory_source": "CP84R2_ROLE_CANONICAL_CALLABLE",
+    }
+
 def nested_type_target(nested: dict[str, Any], offset: str, kinds: set[str]) -> str | None:
     matches = {
         str(record["name"])
