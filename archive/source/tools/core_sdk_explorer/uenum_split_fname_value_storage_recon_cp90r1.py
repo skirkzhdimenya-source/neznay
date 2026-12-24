@@ -403,12 +403,12 @@ def run():
                                         "cdo_status_counts": collections.defaultdict(collections.Counter),
                                         "valid_rows": 0,
                                         "evaluated_rows": 0,
-                                        "tagged_rows": 0,
+                                        "clear_low_bit_evaluations": 0,
                                     }
                                 bucket = stats[key]
                                 bucket["evaluated_rows"] += 1
                                 if pointer_mode == "CLEAR_LOW_BIT0":
-                                    bucket["tagged_rows"] += 1
+                                    bucket["clear_low_bit_evaluations"] += 1
                                 bucket["status_counts"][item["status"]] += 1
                                 bucket["class_status_counts"][row["class_name"]][item["status"]] += 1
                                 class_key = "CDO" if row["object_flags"] & 0x10 else "NON_CDO"
@@ -502,7 +502,7 @@ def run():
                     f"CANDIDATE_{index}_KEY=(+0x{start:X},{layout},{orientation},{pointer_mode})",
                     f"CANDIDATE_{index}_VALID_ENUM_ROWS={bucket['valid_rows']}/{bucket['evaluated_rows']}",
                     f"CANDIDATE_{index}_EVALUATED_ROWS={bucket['evaluated_rows']}",
-                    f"CANDIDATE_{index}_LOW_BIT_TAG_ROWS={bucket['tagged_rows']}",
+                    f"CANDIDATE_{index}_CLEAR_LOW_BIT_EVALUATIONS={bucket['clear_low_bit_evaluations']}",
                     f"CANDIDATE_{index}_ALL_VERIFIED_UENUM_ROWS={len(verified_rows)}",
                     f"CANDIDATE_{index}_STATUS_COUNTS={dict(bucket['status_counts'])!r}",
                     f"CANDIDATE_{index}_CLASS_STATUS_COUNTS={ {k: dict(v) for k,v in bucket['class_status_counts'].items()}!r}",
