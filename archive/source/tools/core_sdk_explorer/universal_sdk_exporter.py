@@ -484,26 +484,28 @@ def build_enum_rows_from_inventory(
         (name for name, matches in by_name.items() if len(matches) > 1),
         key=str.casefold,
     )
+    required = sorted(set(required_names or []), key=str.casefold)
+    missing = [name for name in required if not by_name.get(name.casefold())]
+    ambiguous_required = [
+        name for name in required
+        if len(by_name.get(name.casefold(), [])) > 1
+    ]
+    ambiguous = sorted(
+        set(ambiguous_all) | set(ambiguous_required),
+        key=str.casefold,
+    )
     if limit is None:
         selected = [
             matches[0]
             for name, matches in sorted(by_name.items())
             if len(matches) == 1
         ]
-        missing = []
-        ambiguous = ambiguous_all
     else:
-        missing = []
-        ambiguous = []
-        selected = []
-        for name in sorted(set(required_names or []), key=str.casefold):
-            matches = by_name.get(name.casefold(), [])
-            if not matches:
-                missing.append(name)
-            elif len(matches) > 1:
-                ambiguous.append(name)
-            else:
-                selected.append(matches[0])
+        selected = [
+            by_name[name.casefold()][0]
+            for name in required
+            if len(by_name.get(name.casefold(), [])) == 1
+        ]
     selected.sort(key=lambda row: (
         str(row.get("enum") or "").casefold(),
         str(row.get("object_va") or ""),
