@@ -1818,11 +1818,28 @@ def export_sdk(
         attach_function_record_evidence(record, function, fields_by_owner)
     header_lines.extend(detached_lines)
 
+    selected_alias_models = [
+        alias for alias in function_aliases
+        if full_export or normalize_address(alias.get("owner_ref")) in selected_addresses
+    ]
     alias_records = []
-    for alias in function_aliases:
-        if full_export or normalize_address(alias.get("owner_ref")) in selected_addresses:
-            alias_records.append(attach_function_parameters(alias, fields_by_owner))
-            attach_function_record_evidence(alias_records[-1], alias, fields_by_owner)
+    for alias in selected_alias_models:
+        alias_records.append(attach_function_parameters(alias, fields_by_owner))
+        attach_function_record_evidence(alias_records[-1], alias, fields_by_owner)
+    if selected_alias_models:
+        header_lines.extend([
+            "",
+            "// LUA OVERRIDE UFUNCTION ALIAS CANDIDATES",
+            "// These records are preserved as aliases; no duplicate callable declaration is emitted.",
+        ])
+        for alias in selected_alias_models:
+            header_lines.append(
+                "// "
+                + stage5.comment_text(
+                    f"Lua override alias candidate {alias.get('name')} @ {alias.get('address')} "
+                    f"alias_of={alias.get('alias_of')}; validation={alias.get('alias_validation_status')}"
+                )
+            )
 
     enum_lines, rendered_enum_records = stage5.render_enums(selected_enums)
     header_lines.extend(enum_lines)
