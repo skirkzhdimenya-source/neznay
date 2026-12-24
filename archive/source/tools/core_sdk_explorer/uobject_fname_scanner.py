@@ -958,7 +958,7 @@ def self_test() -> None:
         fail("SELF_TEST_FNAME_WIDE_DECODE_FAILED")
     if decode_fname_entry_bytes(b"\x00\x00", 2)["status"] != "INVALID_LENGTH":
         fail("SELF_TEST_FNAME_ZERO_LENGTH_REJECTED_FAILED")
-    if decode_fname_entry_bytes(b"\xff\xff", 2)["status"] != "OUT_OF_BOUNDS":
+    if decode_fname_entry_bytes(struct.pack("<H", 2 << 6) + b"A", 3)["status"] != "OUT_OF_BOUNDS":
         fail("SELF_TEST_FNAME_BOUNDS_REJECTION_FAILED")
     if ((0x0005B152 >> 16), (0x0005B152 & 0xFFFF) * 2) != (5, 0x162A4):
         fail("SELF_TEST_FNAME_ID_SPLIT_FAILED")
