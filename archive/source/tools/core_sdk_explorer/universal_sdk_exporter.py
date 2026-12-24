@@ -1377,6 +1377,21 @@ def validate_output_readback(
         fail("SDK_JSON_REFLECTION_CATALOG_IDENTITY_READBACK_MISMATCH")
     if enum_identity.get("sha256") != expected_enum_sha256:
         fail("SDK_JSON_UENUM_INVENTORY_IDENTITY_READBACK_MISMATCH")
+    catalog_core = catalog_identity.get("source_core") or {}
+    enum_core = enum_identity.get("source_core") or {}
+    try:
+        catalog_core_path = Path(str(catalog_core.get("path") or "")).expanduser().resolve()
+        enum_core_path = Path(str(enum_core.get("resolved_path") or enum_core.get("path") or "")).expanduser().resolve()
+    except (OSError, RuntimeError):
+        fail("SDK_JSON_SOURCE_CORE_PATH_READBACK_INVALID")
+    if (
+        catalog_core.get("read_only") is not True
+        or enum_core.get("read_only") is not True
+        or catalog_core_path != enum_core_path
+        or catalog_core.get("bytes") != enum_core.get("bytes")
+        or catalog_core.get("mtime_ns") != enum_core.get("mtime_ns")
+    ):
+        fail("SDK_JSON_SOURCE_CORE_IDENTITY_READBACK_MISMATCH")
     if (
         catalog_identity.get("registry_sha256") != registry_identity.get("sha256")
         or enum_identity.get("registry_sha256") != registry_identity.get("sha256")
