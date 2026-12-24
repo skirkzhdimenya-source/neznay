@@ -52,6 +52,10 @@ def validate_profile(profile: Any, source: Path) -> dict[str, Any]:
         fail(f"Missing profile_id in {source}")
     if not isinstance(build_version, str) or not VERSION_PATTERN.fullmatch(build_version):
         fail(f"Invalid content_build_version in {source}")
+    if profile.get("version_marker_policy") != "EXTERNAL_MARKER_REQUIRED":
+        fail(f"Profile must require an external content-version marker: {source}")
+    if not isinstance(profile.get("application_id"), str) or not profile["application_id"].strip():
+        fail(f"Missing application_id in {source}")
     if not isinstance(identity, dict):
         fail(f"Missing binary_identity object in {source}")
 
