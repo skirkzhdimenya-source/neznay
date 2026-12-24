@@ -15,7 +15,7 @@ CP80 = HOME / "SilverPalace_SDK_FField_Layout_Model_CP80_20261223_124229_60625.s
 
 INPUTS = {
     "CP37": (CP37, 998715392, "20ee889bd23dc36defddd5d37cb9d9f66ea2eeadb23d49e796c9bd949bafc3d0"),
-    "CP38": (CP38, 53800960, "17fb9412c030d3d2940f00ae5dddef712d6f6db6dc91044a70d147bed9540bd"),
+    "CP38": (CP38, 53800960, "17fb9412c030d3d2940f00ae5dddef712d26f6db6dc91044a70d147bed9540bd"),
     "CP80": (CP80, 257830912, "292fdf60b64be0f7998992ac9139986e00a29309974af5e9cdaad327d93cd97e"),
 }
 
@@ -34,7 +34,6 @@ EXPECTED_COUNTS = {
 CP32_SHA = "a2b7526b53b03c497dd2538e65c09ad53362883c933219f14fdc842308e39478"
 CP37_SCHEMA = "silver-palace-core-sdk-property-refs/1"
 CP38_SCHEMA = "silver-palace-core-sdk-nested-ffield/1"
-CP80_SCHEMA = "silver-palace-ffield-layout-model/1"
 REPORT_DIR = Path("archive/reports")
 
 def fail(message):
@@ -220,6 +219,7 @@ def main():
     cp37_plus34 = collections.Counter()
     cp37_classes = collections.Counter()
     cp37_metadata_keys = collections.Counter()
+    cp37_arraydim_key_paths = collections.Counter()
     cp37_tail_by_class = collections.defaultdict(collections.Counter)
 
     for row in db37.execute(
@@ -229,6 +229,7 @@ def main():
         metadata = parse_metadata(row["source_metadata_json"], label)
         keys = collect_arraydim_keys(metadata)
         cp37_arraydim_rows += int(bool(keys))
+        cp37_arraydim_key_paths.update(keys)
         for key in metadata:
             cp37_metadata_keys[key] += 1
         raw = raw_field_header(metadata, label)
@@ -238,22 +239,30 @@ def main():
         bump(cp37_classes, row["field_class"])
         bump(cp37_plus34, row["value_34_raw"])
         scalar = metadata.get("candidate_scalar_values")
+        extension_hex = metadata.get("raw_extension_0x30_to_0x8F_hex")
         if not isinstance(scalar, dict) or "+0x34_u32" not in scalar:
             fail(f"{label}: producer +0x34_u32 scalar missing")
-        if scalar["+0x34_u32"] != row["value_34_raw"]:
-            fail(f"{label}: raw +0x34 differs between SQL and producer JSON")
+        if not isinstance(extension_hex, str) or len(extension_hex) != 192:
+            fail(f"{label}: raw extension is not the producer's 0x60-byte window")
+        extension = bytes.fromhex(extension_hex)
+        raw_plus34 = int.from_bytes(extension[4:8], "little", signed=False)
+        if scalar["+0x34_u32"] != row["value_34_raw"] or raw_plus34 != row["value_34_raw"]:
+            fail(f"{label}: +0x34 differs across raw extension, producer JSON, and SQLite")
 
     cp38_arraydim_rows = 0
     cp38_header_tail = collections.Counter()
     cp38_plus34 = collections.Counter()
     cp38_parent_classes = collections.Counter()
+    cp38_arraydim_key_paths = collections.Counter()
     cp38_tail_by_class = collections.defaultdict(collections.Counter)
 
     relation_rows = db38.execute("""
         SELECT r.parent_field_ref,r.slot_offset,r.parent_field_class,
-               n.address,n.field_class,n.source_metadata_json
+               n.address,n.field_class,n.owner_parent_field_ref,n.owner_tag,n.source_metadata_json,
+               parent.field_class AS actual_parent_field_class
         FROM sdk_nested_ffield_relation AS r
         JOIN sdk_nested_ffield AS n ON n.address=r.nested_field_ref
+        JOIN sdk_field AS parent ON parent.address=r.parent_field_ref
         ORDER BY n.address
     """).fetchall()
     if len(relation_rows) != 10784:
@@ -263,14 +272,38 @@ def main():
         metadata = parse_metadata(row["source_metadata_json"], label)
         keys = collect_arraydim_keys(metadata)
         cp38_arraydim_rows += int(bool(keys))
+        cp38_arraydim_key_paths.update(keys)
+        if row["owner_tag"] != 0 or metadata.get("owner_tag") != 0:
+            fail(f"{label}: nested FField Owner tag is not zero")
+        if row["owner_parent_field_ref"] != row["parent_field_ref"]:
+            fail(f"{label}: nested Owner does not match relation parent")
+        if metadata.get("owner_parent_field_ref") != row["parent_field_ref"]:
+            fail(f"{label}: nested source metadata Owner does not match relation parent")
+        if row["parent_field_class"] != row["actual_parent_field_class"]:
+            fail(f"{label}: relation parent class disagrees with CP37 sdk_field")
+        expected_slots = {
+            "ArrayProperty": {"+0x78"},
+            "MapProperty": {"+0x70", "+0x78"},
+            "SetProperty": {"+0x70"},
+            "OptionalProperty": {"+0x70"},
+        }
+        if row["slot_offset"] not in expected_slots.get(row["parent_field_class"], set()):
+            fail(f"{label}: unrecognized nested child slot {row['parent_field_class']} {row['slot_offset']}")
         raw = raw_field_header(metadata, label)
         value, raw_hex = tail_value(raw, label)
         bump(cp38_header_tail, (value, raw_hex))
         bump(cp38_tail_by_class[row["field_class"]], (value, raw_hex))
         bump(cp38_parent_classes, (row["parent_field_class"], row["slot_offset"], row["field_class"]))
         scalar = metadata.get("candidate_scalar_values")
+        extension_hex = metadata.get("raw_extension_0x30_to_0x8F_hex")
         if not isinstance(scalar, dict) or "+0x34_i32" not in scalar:
             fail(f"{label}: producer +0x34_i32 scalar missing")
+        if not isinstance(extension_hex, str) or len(extension_hex) != 192:
+            fail(f"{label}: raw extension is not the producer's 0x60-byte window")
+        extension = bytes.fromhex(extension_hex)
+        raw_plus34 = int.from_bytes(extension[4:8], "little", signed=True)
+        if raw_plus34 != scalar["+0x34_i32"]:
+            fail(f"{label}: +0x34 differs between raw extension and producer JSON")
         bump(cp38_plus34, scalar["+0x34_i32"])
 
     cp80_tail = collections.Counter()
@@ -318,6 +351,8 @@ def main():
         f"CP37_PLUS_0x34_VALUE_COUNTS={dict(sorted(cp37_plus34.items(), key=lambda item: str(item[0])))}",
         f"CP38_PLUS_0x34_VALUE_COUNTS={dict(sorted(cp38_plus34.items(), key=lambda item: str(item[0])))}",
         f"CP80_PLUS_0x34_VALUE_COUNTS={dict(sorted(cp80_plus34.items(), key=lambda item: str(item[0])))}",
+        f"CP37_ARRAYDIM_KEY_PATHS={dict(sorted(cp37_arraydim_key_paths.items()))}",
+        f"CP38_ARRAYDIM_KEY_PATHS={dict(sorted(cp38_arraydim_key_paths.items()))}",
         "CP63_CP80_INTERPRETATION=+0x34_IS_UNKNOWN_ZERO; DO_NOT_RELABEL_AS_ARRAYDIM",
         "",
         "UNCLASSIFIED_FFIELD_HEADER_TAIL_PLUS_0x2C",
@@ -328,6 +363,9 @@ def main():
         f"CP80_PLUS_0x2C_DISTINCT_VALUES={len(cp80_tail)}",
         f"CP80_PLUS_0x2C_VALUE_COUNTS={dict(sorted(cp80_tail.items()))}",
         f"CP80_PLUS_0x2C_RAW_HEADER_MISMATCHES={cp80_raw_header_mismatches}",
+        f"CP37_PLUS_0x2C_BY_FFIELD_CLASS={dict((key, dict(sorted(value.items()))) for key, value in sorted(cp37_tail_by_class.items()))}",
+        f"CP38_PLUS_0x2C_BY_NESTED_FFIELD_CLASS={dict((key, dict(sorted(value.items()))) for key, value in sorted(cp38_tail_by_class.items()))}",
+        f"CP80_PLUS_0x2C_BY_POPULATION_AND_CLASS={dict((key, dict(sorted(value.items()))) for key, value in sorted(cp80_tail_by_population_class.items()))}",
         "PLUS_0x2C_SEMANTIC_STATUS=UNKNOWN_RAW; NO_ARRAYDIM_PROMOTION",
         "",
         "NESTED_FFIELD_PARENT_CONTEXT",
@@ -339,6 +377,8 @@ def main():
         "STRICT_BOUND_FORMULA",
         "REQUIRED=Offset_Internal + ElementSize * ArrayDim <= PropertiesSize",
         "CP64_LEGACY_FORMULA=Offset_Internal + ElementSize",
+        "CP64_SCOPE=CP37_CANONICAL_FIELDS_ONLY; NESTED_CP38_ROWS_NOT_BOUNDED_AGAINST_OUTER_TYPES",
+        "CP49_SCOPE=12_NON_EQUAL_STRUCTPROPERTY_TARGET_TYPES; CHILD_OFFSET_PLUS_ELEMENTSIZE_ONLY",
         "STRICT_ARRAYDIM_RESULT=INSUFFICIENT_DATA_UNLESS_AN_INDEPENDENT_ARRAYDIM_SOURCE_IS_ESTABLISHED",
         "NO_ARRAYDIM_DEFAULT_OR_GUESS=YES",
         "CORE_READ=NO",
@@ -355,7 +395,7 @@ def main():
         fail(f"refusing existing report path: {report_path}")
     report.extend([
         "",
-        "CP100_STATUS=PASS_SOURCE_AUDIT_COMPLETE",
+        "CP100_STATUS=PASS_DIAGNOSTIC_COMPLETE",
         "CP100_DECISION=ARRAYDIM_NOT_EXPOSED_BY_CP37_CP38_PRODUCERS; +0x34_FALSIFIED; +0x2C_REMAINS_UNKNOWN_RAW",
         f"REPORT_PATH={report_path}",
     ])
