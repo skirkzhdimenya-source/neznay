@@ -288,7 +288,7 @@ def inspect_candidate(space, image, candidate, slide, lines):
 def self_test():
     core_size = 0x1000
     note_offset = 0x400
-    path = b"/probe/SilverPalaceClient\\0"
+    path = b"/probe/SilverPalaceClient\0"
     entries_offset = note_offset + ALL_IMAGE_INFOS_HEADER.size
     segment_offset = entries_offset + IMAGE_ENTRY.size
     path_offset = segment_offset + IMAGE_SEGMENT.size
