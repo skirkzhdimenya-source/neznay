@@ -338,12 +338,17 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
-def verify_jsonl_gzip(path: Path, expected_records: int) -> tuple[int, Counter[str], int]:
+def verify_jsonl_gzip(
+    path: Path,
+    expected_records: int,
+    start_index: int = 0,
+) -> tuple[int, Counter[str], int]:
     record_count = 0
     status_counts: Counter[str] = Counter()
     error_count = 0
     with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
-        for expected_index, line in enumerate(handle):
+        for line_offset, line in enumerate(handle):
+            expected_index = start_index + line_offset
             if not line.endswith("\n"):
                 fail(f"JSONL record {expected_index} has no terminating newline")
             record = json.loads(line)
@@ -771,7 +776,9 @@ def self_test() -> None:
                 mtime=0,
             ) as compressed:
                 compressed.write(encoded.encode("utf-8"))
-        count, status_counts, error_rows = verify_jsonl_gzip(path, 1)
+        count, status_counts, error_rows = verify_jsonl_gzip(
+            path, 1, start_index=object_index
+        )
         if count != 1 or status_counts["NULL_ITEM"] != 1 or error_rows != 0:
             fail("SELF_TEST_GZIP_JSONL_READBACK_FAILED")
     if DATASET_SCHEMA != "uobject_registry_entry/v1":
