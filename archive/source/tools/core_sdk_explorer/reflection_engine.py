@@ -1083,6 +1083,7 @@ def serialize_type(
     objects: dict[int, dict[str, Any]],
     fields: dict[int, dict[str, Any]],
     chains: dict[int, dict[str, Any]],
+    super_chains: dict[int, dict[str, Any]],
     path_cache: dict[int, tuple[str, str]],
 ) -> tuple[dict[str, Any], str]:
     address = node["va"]
@@ -1105,23 +1106,14 @@ def serialize_type(
     function_next_candidate = struct.unpack_from("<Q", raw, 0x28)[0]
     chain = chains[address]
     chain_addresses = chain["addresses"]
-    owner_matches = 0
-    owner_mismatches = 0
-    field_partial = 0
-    for field_address in chain_addresses:
-        record = fields[field_address]
-        field = record["field"]
-        if field["owner_pointer"] == address and field["owner_tag"] == 1:
-            owner_matches += 1
-        else:
-            owner_mismatches += 1
-        field_partial += int(
-            record["raw_extension"] is None
-            or field["name"] is None
-            or field["class_name"] is None
-        )
-
+    field_partial = sum(
+        1 for field_address in chain_addresses
+        if fields[field_address]["raw_extension"] is None
+        or fields[field_address]["field"]["name"] is None
+        or fields[field_address]["field"]["class_name"] is None
+    )
     path, path_status = object_path(node, objects, path_cache)
+    super_info = super_chains.get(address, {"addresses": [], "status": "NOT_SCANNED"})
     row_status = (
         "OK"
         if chain["status"] in ("NULL_HEAD", "NULL_TERMINATED") and field_partial == 0
@@ -1138,12 +1130,16 @@ def serialize_type(
         "object_path": path,
         "outer_path_status": path_status,
         "super_struct": object_stub(objects, super_pointer),
+        "super_struct_chain": {
+            "status": super_info["status"],
+            "addresses": [hexptr(value) for value in super_info["addresses"]],
+        },
         "child_properties": {
             "head": hexptr(child_head),
             "chain_status": chain["status"],
             "field_count": len(chain_addresses),
-            "owner_tag1_and_owner_match": owner_matches,
-            "owner_mismatch_or_other_tag": owner_mismatches,
+            "owner_tag1_and_owner_match": chain["owner_matches"],
+            "owner_mismatch_or_other_tag": chain["owner_mismatches"],
             "field_addresses": [hexptr(value) for value in chain_addresses],
         },
         "base_chain_raw_pointer_candidate": hexptr(base_chain_pointer),
@@ -1197,9 +1193,16 @@ def serialize_field(
         and field["class_name"] is not None
         else "PARTIAL"
     )
-    return {
+    row = {
         "record_type": "reflected_field",
         "address": hexptr(address),
+        "discovery_kind": record.get("discovery_kind", "PRIMARY_CHILDPROPERTIES"),
+        "source_category": record.get("category"),
+        "parent_field_ref": hexptr(record.get("nested_parent")),
+        "nested_slot_offset": (
+            f"+0x{record['nested_slot_offset']:X}"
+            if record.get("nested_slot_offset") is not None else None
+        ),
         "name": field["name"],
         "name_entry_id": field["name_id"],
         "name_number_raw": field["name_number"],
@@ -1225,9 +1228,18 @@ def serialize_field(
             "Allocation extent is not independently validated; bytes are retained as a raw candidate window."
         ),
         "extension_read_status": record["extension_status"],
+        "nested_validation": (
+            {
+                "signature_ok": record.get("nested_signature_ok"),
+                "owner_tag0_parent_match": record.get("nested_owner_match"),
+                "name_rule_match": record.get("nested_name_match"),
+            }
+            if record.get("discovery_kind") == "NESTED_REFERENCE" else None
+        ),
         "childproperties_source_category": record["category"],
         "row_status": row_status,
     }
+    return row
 
 
 def validate_catalog_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
@@ -1239,6 +1251,9 @@ def validate_catalog_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
     indices = set()
     types: dict[str, dict[str, Any]] = {}
     fields: dict[str, dict[str, Any]] = {}
+    type_relations = []
+    field_relations = []
+    pointer_candidates = []
     for expected_index, row in enumerate(rows):
         if row.get("catalog_record_index") != expected_index:
             fail(f"Catalog record index mismatch at {expected_index}")
@@ -1261,6 +1276,12 @@ def validate_catalog_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
             if not isinstance(address, str) or address in fields:
                 fail(f"Missing or duplicate reflected field address: {address!r}")
             fields[address] = row
+        elif record_type == "reflected_type_relation":
+            type_relations.append(row)
+        elif record_type == "reflected_field_relation":
+            field_relations.append(row)
+        elif record_type == "reflected_pointer_candidate":
+            pointer_candidates.append(row)
         else:
             fail(f"Unexpected catalog record type: {record_type!r}")
 
@@ -1275,15 +1296,39 @@ def validate_catalog_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
             if field_address not in fields:
                 fail(f"ChildProperties points outside exported field set: {address} -> {field_address}")
 
+    for row in type_relations:
+        source = row.get("source_type_ref")
+        if source not in types:
+            fail(f"Type relationship source is not exported: {source!r}")
+    for row in field_relations:
+        source = row.get("source_field_ref")
+        if source not in fields:
+            fail(f"Field relationship source is not exported: {source!r}")
+        target = row.get("target_field_ref")
+        if row.get("target_materialized") and target not in fields:
+            fail(f"Materialized nested target is not exported: {target!r}")
+    for row in pointer_candidates:
+        source = row.get("source_field_ref")
+        if source not in fields:
+            fail(f"Pointer candidate source is not exported: {source!r}")
+
     manifest_counts = rows[0].get("record_counts", {})
-    if manifest_counts.get("reflected_type") != len(types):
-        fail("Manifest reflected_type count mismatch")
-    if manifest_counts.get("reflected_field") != len(fields):
-        fail("Manifest reflected_field count mismatch")
+    expected_counts = {
+        "reflected_type": len(types),
+        "reflected_field": len(fields),
+        "reflected_type_relation": len(type_relations),
+        "reflected_field_relation": len(field_relations),
+        "reflected_pointer_candidate": len(pointer_candidates),
+    }
+    if any(manifest_counts.get(key) != value for key, value in expected_counts.items()):
+        fail("Manifest record counts differ from observed catalog records")
     return {
         "records": len(rows),
         "types": len(types),
         "fields": len(fields),
+        "type_relations": len(type_relations),
+        "field_relations": len(field_relations),
+        "pointer_candidates": len(pointer_candidates),
         "partial_rows": sum(1 for row in rows[1:] if row.get("row_status") != "OK"),
         "unique_type_addresses": len(types),
         "unique_field_addresses": len(fields),
@@ -1295,6 +1340,11 @@ def verify_catalog_gzip(path: Path, expected_records: int) -> dict[str, Any]:
     type_addresses: set[str] = set()
     field_addresses: set[str] = set()
     child_references: list[str] = []
+    type_relation_sources: list[str] = []
+    field_relation_sources: list[str] = []
+    materialized_nested_targets: list[str] = []
+    pointer_candidate_sources: list[str] = []
+    relation_counts: collections.Counter[str] = collections.Counter()
     partial_rows = 0
     record_count = 0
 
@@ -1337,6 +1387,29 @@ def verify_catalog_gzip(path: Path, expected_records: int) -> dict[str, Any]:
                     fail(f"Missing or duplicate reflected field address: {address!r}")
                 field_addresses.add(address)
                 partial_rows += int(row.get("row_status") != "OK")
+            elif record_type == "reflected_type_relation":
+                source = row.get("source_type_ref")
+                if not isinstance(source, str):
+                    fail("Type relationship has no source address")
+                type_relation_sources.append(source)
+                relation_counts["reflected_type_relation"] += 1
+            elif record_type == "reflected_field_relation":
+                source = row.get("source_field_ref")
+                if not isinstance(source, str):
+                    fail("Field relationship has no source address")
+                field_relation_sources.append(source)
+                if row.get("target_materialized"):
+                    target = row.get("target_field_ref")
+                    if not isinstance(target, str):
+                        fail("Materialized field relationship has no target address")
+                    materialized_nested_targets.append(target)
+                relation_counts["reflected_field_relation"] += 1
+            elif record_type == "reflected_pointer_candidate":
+                source = row.get("source_field_ref")
+                if not isinstance(source, str):
+                    fail("Pointer candidate has no source address")
+                pointer_candidate_sources.append(source)
+                relation_counts["reflected_pointer_candidate"] += 1
             else:
                 fail(f"Unexpected catalog record type: {record_type!r}")
             record_count += 1
@@ -1348,15 +1421,33 @@ def verify_catalog_gzip(path: Path, expected_records: int) -> dict[str, Any]:
     unresolved = [value for value in child_references if value not in field_addresses]
     if unresolved:
         fail(f"ChildProperties references {len(unresolved)} fields outside the catalog")
+    if any(source not in type_addresses for source in type_relation_sources):
+        fail("Type relationship contains a source outside the type catalog")
+    if any(source not in field_addresses for source in field_relation_sources):
+        fail("Field relationship contains a source outside the field catalog")
+    if any(target not in field_addresses for target in materialized_nested_targets):
+        fail("Materialized nested relationship points outside the field catalog")
+    if any(source not in field_addresses for source in pointer_candidate_sources):
+        fail("Pointer candidate source is outside the field catalog")
+
     counts = manifest.get("record_counts", {})
-    if counts.get("reflected_type") != len(type_addresses):
-        fail("Manifest reflected_type count mismatch")
-    if counts.get("reflected_field") != len(field_addresses):
-        fail("Manifest reflected_field count mismatch")
+    observed_counts = {
+        "reflected_type": len(type_addresses),
+        "reflected_field": len(field_addresses),
+        "reflected_type_relation": relation_counts["reflected_type_relation"],
+        "reflected_field_relation": relation_counts["reflected_field_relation"],
+        "reflected_pointer_candidate": relation_counts["reflected_pointer_candidate"],
+    }
+    for key, observed in observed_counts.items():
+        if counts.get(key) != observed:
+            fail(f"Manifest {key} count mismatch: {counts.get(key)!r} != {observed}")
     return {
         "records": record_count,
         "types": len(type_addresses),
         "fields": len(field_addresses),
+        "type_relations": relation_counts["reflected_type_relation"],
+        "field_relations": relation_counts["reflected_field_relation"],
+        "pointer_candidates": relation_counts["reflected_pointer_candidate"],
         "partial_rows": partial_rows,
         "unique_type_addresses": len(type_addresses),
         "unique_field_addresses": len(field_addresses),
