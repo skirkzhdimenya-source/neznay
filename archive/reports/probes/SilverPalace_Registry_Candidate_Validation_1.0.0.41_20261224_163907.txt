@@ -1,0 +1,369 @@
+SILVER PALACE 1.0.0.41 OBJECT ARRAY AND FNAME CANDIDATE VALIDATION
+====================================================================
+Purpose=Validate new-build UObject array/chunk/item and FName pool candidates without historical UObject controls.
+CORE_PATH=/Users/denisrazuvaev/sp.multikey_1.0.0.41_full.core
+CORE_BYTES=11599642624
+ALL_IMAGE_INFOS_COUNT=1145
+MAIN_IMAGE_PATH=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+MAIN_IMAGE_UUID=149022eb5fdb350f8818f8ab7ae9daa0
+MAIN_IMAGE_SLIDE=0x75C000
+OLD_CONTROL_OBJECTS_USED=NO
+OLD_OBJECT_COUNT_USED=NO
+OLD_FNAME_ENTRY_IDS_USED=NO
+OLD_SQLITE_INPUTS_OPENED=NO
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+
+FNAME_ALLOCATOR_CANDIDATE
+FNAME_REGISTRY_CANDIDATE=0x10D949E00
+FNAME_ALLOCATOR_CANDIDATE=0x10D949EC0
+FNAME_ALLOCATOR_RAW=000000004b4c5752a30000002a370100100006b70900000010c003b809000000
+FNAME_CURRENT_BLOCK=163
+FNAME_CURRENT_CURSOR=0x1372A
+FNAME_INITIALIZED_BLOCKS=164
+FNAME_UNIQUE_BLOCK_POINTERS=1
+FNAME_ALIGNED_BLOCK_POINTERS=1
+FNAME_ALL_BLOCK_POINTERS_FILE_BACKED=1
+FNAME_FULL_BLOCK_RANGES_FILE_BACKED=164/164
+FNAME_LOOKAHEAD_SLOTS=8
+FNAME_LOOKAHEAD_ALL_NULL=1
+FNAME_ID_ZERO_STATUS=OK
+FNAME_ID_ZERO_DECODED='None'
+FNAME_ID_ZERO_HEADER=0x011E
+FNAME_BLOCK_SIZE_CANDIDATE=0x20000
+FNAME_ALLOCATOR_STRUCTURE_CANDIDATE=PASS
+FNAME_NONE_ENTRY_CROSSCHECK=PASS
+FNAME_BLOCK_POINTERS
+  BLOCK index=0 pointer=0x9B7060010 status=FILE_BACKED full_range=1
+  BLOCK index=1 pointer=0x9B803C010 status=FILE_BACKED full_range=1
+  BLOCK index=2 pointer=0x9B7120010 status=FILE_BACKED full_range=1
+  BLOCK index=3 pointer=0x9B83C0010 status=FILE_BACKED full_range=1
+  BLOCK index=4 pointer=0x9B824C010 status=FILE_BACKED full_range=1
+  BLOCK index=5 pointer=0x9B8294010 status=FILE_BACKED full_range=1
+  BLOCK index=6 pointer=0x9B8270010 status=FILE_BACKED full_range=1
+  BLOCK index=7 pointer=0x9B82B8010 status=FILE_BACKED full_range=1
+  BLOCK index=8 pointer=0x9BA240010 status=FILE_BACKED full_range=1
+  BLOCK index=9 pointer=0x9B8C0C010 status=FILE_BACKED full_range=1
+  BLOCK index=10 pointer=0x9BAF9C010 status=FILE_BACKED full_range=1
+  BLOCK index=11 pointer=0x9BAFC0010 status=FILE_BACKED full_range=1
+  BLOCK index=12 pointer=0x9BBCF4010 status=FILE_BACKED full_range=1
+  BLOCK index=13 pointer=0x9BBD18010 status=FILE_BACKED full_range=1
+  BLOCK index=14 pointer=0x9BBCC8010 status=FILE_BACKED full_range=1
+  BLOCK index=15 pointer=0x9BBDEC010 status=FILE_BACKED full_range=1
+  BLOCK index=16 pointer=0x9BBDC8010 status=FILE_BACKED full_range=1
+  BLOCK index=17 pointer=0x9BBE40010 status=FILE_BACKED full_range=1
+  BLOCK index=18 pointer=0x9BBE64010 status=FILE_BACKED full_range=1
+  BLOCK index=19 pointer=0x9BBDA4010 status=FILE_BACKED full_range=1
+  BLOCK index=20 pointer=0x9BBF64010 status=FILE_BACKED full_range=1
+  BLOCK index=21 pointer=0x9BB2F8010 status=FILE_BACKED full_range=1
+  BLOCK index=22 pointer=0x9BBF88010 status=FILE_BACKED full_range=1
+  BLOCK index=23 pointer=0x9BBFAC010 status=FILE_BACKED full_range=1
+  BLOCK index=24 pointer=0x9BBD50010 status=FILE_BACKED full_range=1
+  BLOCK index=25 pointer=0x9B8F6C010 status=FILE_BACKED full_range=1
+  BLOCK index=26 pointer=0x9B831C010 status=FILE_BACKED full_range=1
+  BLOCK index=27 pointer=0x9BBEF0010 status=FILE_BACKED full_range=1
+  BLOCK index=28 pointer=0x9BCE1C010 status=FILE_BACKED full_range=1
+  BLOCK index=29 pointer=0x9BE50C010 status=FILE_BACKED full_range=1
+  BLOCK index=30 pointer=0x9BFEA4010 status=FILE_BACKED full_range=1
+  BLOCK index=31 pointer=0x9BFEC8010 status=FILE_BACKED full_range=1
+  BLOCK index=32 pointer=0x9BFEEC010 status=FILE_BACKED full_range=1
+  BLOCK index=33 pointer=0x9B9B64010 status=FILE_BACKED full_range=1
+  BLOCK index=34 pointer=0x9B9B88010 status=FILE_BACKED full_range=1
+  BLOCK index=35 pointer=0x9B9BAC010 status=FILE_BACKED full_range=1
+  BLOCK index=36 pointer=0x9B9BD0010 status=FILE_BACKED full_range=1
+  BLOCK index=37 pointer=0x9B9968010 status=FILE_BACKED full_range=1
+  BLOCK index=38 pointer=0x9B998C010 status=FILE_BACKED full_range=1
+  BLOCK index=39 pointer=0x9B99B0010 status=FILE_BACKED full_range=1
+  BLOCK index=40 pointer=0x9B99D4010 status=FILE_BACKED full_range=1
+  BLOCK index=41 pointer=0x9B99F8010 status=FILE_BACKED full_range=1
+  BLOCK index=42 pointer=0x9B9000010 status=FILE_BACKED full_range=1
+  BLOCK index=43 pointer=0x9B9024010 status=FILE_BACKED full_range=1
+  BLOCK index=44 pointer=0x9B9048010 status=FILE_BACKED full_range=1
+  BLOCK index=45 pointer=0x9B906C010 status=FILE_BACKED full_range=1
+  BLOCK index=46 pointer=0x9B9090010 status=FILE_BACKED full_range=1
+  BLOCK index=47 pointer=0x9BFCE0010 status=FILE_BACKED full_range=1
+  BLOCK index=48 pointer=0x9C29FC010 status=FILE_BACKED full_range=1
+  BLOCK index=49 pointer=0x9CAF0C010 status=FILE_BACKED full_range=1
+  BLOCK index=50 pointer=0x9BE72C010 status=FILE_BACKED full_range=1
+  BLOCK index=51 pointer=0x9CA3B4010 status=FILE_BACKED full_range=1
+  BLOCK index=52 pointer=0x9C21E8010 status=FILE_BACKED full_range=1
+  BLOCK index=53 pointer=0x9BBF14010 status=FILE_BACKED full_range=1
+  BLOCK index=54 pointer=0x9C2A40010 status=FILE_BACKED full_range=1
+  BLOCK index=55 pointer=0x9DE7CC010 status=FILE_BACKED full_range=1
+  BLOCK index=56 pointer=0x9C0000010 status=FILE_BACKED full_range=1
+  BLOCK index=57 pointer=0x9BA120010 status=FILE_BACKED full_range=1
+  BLOCK index=58 pointer=0x9BA144010 status=FILE_BACKED full_range=1
+  BLOCK index=59 pointer=0x9DF46C010 status=FILE_BACKED full_range=1
+  BLOCK index=60 pointer=0x9DF490010 status=FILE_BACKED full_range=1
+  BLOCK index=61 pointer=0x9DF4B4010 status=FILE_BACKED full_range=1
+  BLOCK index=62 pointer=0x9E1054010 status=FILE_BACKED full_range=1
+  BLOCK index=63 pointer=0x9E1078010 status=FILE_BACKED full_range=1
+  BLOCK index=64 pointer=0x9E109C010 status=FILE_BACKED full_range=1
+  BLOCK index=65 pointer=0x9E10C0010 status=FILE_BACKED full_range=1
+  BLOCK index=66 pointer=0x9E10E4010 status=FILE_BACKED full_range=1
+  BLOCK index=67 pointer=0x9E1108010 status=FILE_BACKED full_range=1
+  BLOCK index=68 pointer=0x9E112C010 status=FILE_BACKED full_range=1
+  BLOCK index=69 pointer=0x9E1150010 status=FILE_BACKED full_range=1
+  BLOCK index=70 pointer=0x9E1174010 status=FILE_BACKED full_range=1
+  BLOCK index=71 pointer=0x9E1198010 status=FILE_BACKED full_range=1
+  BLOCK index=72 pointer=0x9E11BC010 status=FILE_BACKED full_range=1
+  BLOCK index=73 pointer=0x9E11E0010 status=FILE_BACKED full_range=1
+  BLOCK index=74 pointer=0x9E1204010 status=FILE_BACKED full_range=1
+  BLOCK index=75 pointer=0x9E1228010 status=FILE_BACKED full_range=1
+  BLOCK index=76 pointer=0x9E124C010 status=FILE_BACKED full_range=1
+  BLOCK index=77 pointer=0x9E1270010 status=FILE_BACKED full_range=1
+  BLOCK index=78 pointer=0x9BE400010 status=FILE_BACKED full_range=1
+  BLOCK index=79 pointer=0x9C6084010 status=FILE_BACKED full_range=1
+  BLOCK index=80 pointer=0x9E1294010 status=FILE_BACKED full_range=1
+  BLOCK index=81 pointer=0x9E12B8010 status=FILE_BACKED full_range=1
+  BLOCK index=82 pointer=0x9BE66C010 status=FILE_BACKED full_range=1
+  BLOCK index=83 pointer=0x9CAACC010 status=FILE_BACKED full_range=1
+  BLOCK index=84 pointer=0x9CAAF0010 status=FILE_BACKED full_range=1
+  BLOCK index=85 pointer=0x9CAB14010 status=FILE_BACKED full_range=1
+  BLOCK index=86 pointer=0x9C6734010 status=FILE_BACKED full_range=1
+  BLOCK index=87 pointer=0x9C6758010 status=FILE_BACKED full_range=1
+  BLOCK index=88 pointer=0x9C677C010 status=FILE_BACKED full_range=1
+  BLOCK index=89 pointer=0x9C67A0010 status=FILE_BACKED full_range=1
+  BLOCK index=90 pointer=0x9C9714010 status=FILE_BACKED full_range=1
+  BLOCK index=91 pointer=0x9C9738010 status=FILE_BACKED full_range=1
+  BLOCK index=92 pointer=0x9C975C010 status=FILE_BACKED full_range=1
+  BLOCK index=93 pointer=0x9C9780010 status=FILE_BACKED full_range=1
+  BLOCK index=94 pointer=0x9E12DC010 status=FILE_BACKED full_range=1
+  BLOCK index=95 pointer=0x9E1300010 status=FILE_BACKED full_range=1
+  BLOCK index=96 pointer=0x9E1324010 status=FILE_BACKED full_range=1
+  BLOCK index=97 pointer=0x9E1348010 status=FILE_BACKED full_range=1
+  BLOCK index=98 pointer=0x9E136C010 status=FILE_BACKED full_range=1
+  BLOCK index=99 pointer=0x9E1390010 status=FILE_BACKED full_range=1
+  BLOCK index=100 pointer=0x9C281C010 status=FILE_BACKED full_range=1
+  BLOCK index=101 pointer=0x9CB150010 status=FILE_BACKED full_range=1
+  BLOCK index=102 pointer=0x9DCE90010 status=FILE_BACKED full_range=1
+  BLOCK index=103 pointer=0x9CB2A0010 status=FILE_BACKED full_range=1
+  BLOCK index=104 pointer=0x9B7228010 status=FILE_BACKED full_range=1
+  BLOCK index=105 pointer=0x9DEED4010 status=FILE_BACKED full_range=1
+  BLOCK index=106 pointer=0x9CAF50010 status=FILE_BACKED full_range=1
+  BLOCK index=107 pointer=0x9BE5D0010 status=FILE_BACKED full_range=1
+  BLOCK index=108 pointer=0x9C77A8010 status=FILE_BACKED full_range=1
+  BLOCK index=109 pointer=0x9CA844010 status=FILE_BACKED full_range=1
+  BLOCK index=110 pointer=0x9C97CC010 status=FILE_BACKED full_range=1
+  BLOCK index=111 pointer=0x9C87C0010 status=FILE_BACKED full_range=1
+  BLOCK index=112 pointer=0x9C9C28010 status=FILE_BACKED full_range=1
+  BLOCK index=113 pointer=0x9C9C70010 status=FILE_BACKED full_range=1
+  BLOCK index=114 pointer=0x9C9C4C010 status=FILE_BACKED full_range=1
+  BLOCK index=115 pointer=0x9C9DF4010 status=FILE_BACKED full_range=1
+  BLOCK index=116 pointer=0x9C77D8010 status=FILE_BACKED full_range=1
+  BLOCK index=117 pointer=0x9C9400010 status=FILE_BACKED full_range=1
+  BLOCK index=118 pointer=0x9E0320010 status=FILE_BACKED full_range=1
+  BLOCK index=119 pointer=0x9CFDD0010 status=FILE_BACKED full_range=1
+  BLOCK index=120 pointer=0x9CA214010 status=FILE_BACKED full_range=1
+  BLOCK index=121 pointer=0x9C2088010 status=FILE_BACKED full_range=1
+  BLOCK index=122 pointer=0x9E0D38010 status=FILE_BACKED full_range=1
+  BLOCK index=123 pointer=0x9F9FC4010 status=FILE_BACKED full_range=1
+  BLOCK index=124 pointer=0x9E071C010 status=FILE_BACKED full_range=1
+  BLOCK index=125 pointer=0x9E0740010 status=FILE_BACKED full_range=1
+  BLOCK index=126 pointer=0x9E0764010 status=FILE_BACKED full_range=1
+  BLOCK index=127 pointer=0x9F9B9C010 status=FILE_BACKED full_range=1
+  BLOCK index=128 pointer=0x9F9BC0010 status=FILE_BACKED full_range=1
+  BLOCK index=129 pointer=0x9E08B8010 status=FILE_BACKED full_range=1
+  BLOCK index=130 pointer=0x9E08DC010 status=FILE_BACKED full_range=1
+  BLOCK index=131 pointer=0x9E0900010 status=FILE_BACKED full_range=1
+  BLOCK index=132 pointer=0x9E0924010 status=FILE_BACKED full_range=1
+  BLOCK index=133 pointer=0x9C8718010 status=FILE_BACKED full_range=1
+  BLOCK index=134 pointer=0x9F9B68010 status=FILE_BACKED full_range=1
+  BLOCK index=135 pointer=0x9F9B44010 status=FILE_BACKED full_range=1
+  BLOCK index=136 pointer=0x9C3CB0010 status=FILE_BACKED full_range=1
+  BLOCK index=137 pointer=0x9FE9C4010 status=FILE_BACKED full_range=1
+  BLOCK index=138 pointer=0x9C74D8010 status=FILE_BACKED full_range=1
+  BLOCK index=139 pointer=0x9C8F28010 status=FILE_BACKED full_range=1
+  BLOCK index=140 pointer=0x9F78B0010 status=FILE_BACKED full_range=1
+  BLOCK index=141 pointer=0xA06540010 status=FILE_BACKED full_range=1
+  BLOCK index=142 pointer=0x9C8D90010 status=FILE_BACKED full_range=1
+  BLOCK index=143 pointer=0x9C5BC0010 status=FILE_BACKED full_range=1
+  BLOCK index=144 pointer=0x9C938C010 status=FILE_BACKED full_range=1
+  BLOCK index=145 pointer=0x9B8E64010 status=FILE_BACKED full_range=1
+  BLOCK index=146 pointer=0xA0CFD8010 status=FILE_BACKED full_range=1
+  BLOCK index=147 pointer=0x9F9864010 status=FILE_BACKED full_range=1
+  BLOCK index=148 pointer=0x9DEBDC010 status=FILE_BACKED full_range=1
+  BLOCK index=149 pointer=0x9F9830010 status=FILE_BACKED full_range=1
+  BLOCK index=150 pointer=0xA0F384010 status=FILE_BACKED full_range=1
+  BLOCK index=151 pointer=0x9C89CC010 status=FILE_BACKED full_range=1
+  BLOCK index=152 pointer=0xA0D488010 status=FILE_BACKED full_range=1
+  BLOCK index=153 pointer=0xA07A9C010 status=FILE_BACKED full_range=1
+  BLOCK index=154 pointer=0xA13608010 status=FILE_BACKED full_range=1
+  BLOCK index=155 pointer=0xA0F544010 status=FILE_BACKED full_range=1
+  BLOCK index=156 pointer=0xA0A16C010 status=FILE_BACKED full_range=1
+  BLOCK index=157 pointer=0xA07BDC010 status=FILE_BACKED full_range=1
+  BLOCK index=158 pointer=0xA17800010 status=FILE_BACKED full_range=1
+  BLOCK index=159 pointer=0xA11174010 status=FILE_BACKED full_range=1
+  BLOCK index=160 pointer=0xA0F9FC010 status=FILE_BACKED full_range=1
+  BLOCK index=161 pointer=0xA0A100010 status=FILE_BACKED full_range=1
+  BLOCK index=162 pointer=0x9CA444010 status=FILE_BACKED full_range=1
+  BLOCK index=163 pointer=0xA1C57C010 status=FILE_BACKED full_range=1
+FNAME_LOOKAHEAD
+  SLOT index=164 pointer=0x0
+  SLOT index=165 pointer=0x0
+  SLOT index=166 pointer=0x0
+  SLOT index=167 pointer=0x0
+  SLOT index=168 pointer=0x0
+  SLOT index=169 pointer=0x0
+  SLOT index=170 pointer=0x0
+  SLOT index=171 pointer=0x0
+
+FNAME_BLOCK_ZERO_INITIAL_ENTRIES
+  ENTRY index=0 offset=0x0 header=0x011E wide=0 length=4 name='None'
+  ENTRY index=1 offset=0x6 header=0x0310 wide=0 length=12 name='ByteProperty'
+  ENTRY index=2 offset=0x14 header=0x02C0 wide=0 length=11 name='IntProperty'
+  ENTRY index=3 offset=0x22 header=0x0334 wide=0 length=12 name='BoolProperty'
+  ENTRY index=4 offset=0x30 header=0x0376 wide=0 length=13 name='FloatProperty'
+  ENTRY index=5 offset=0x40 header=0x03B2 wide=0 length=14 name='ObjectProperty'
+  ENTRY index=6 offset=0x50 header=0x0304 wide=0 length=12 name='NameProperty'
+  ENTRY index=7 offset=0x5E header=0x042C wide=0 length=16 name='DelegateProperty'
+  ENTRY index=8 offset=0x70 header=0x0388 wide=0 length=14 name='DoubleProperty'
+  ENTRY index=9 offset=0x80 header=0x036E wide=0 length=13 name='ArrayProperty'
+  ENTRY index=10 offset=0x90 header=0x03A2 wide=0 length=14 name='StructProperty'
+  ENTRY index=11 offset=0xA0 header=0x0396 wide=0 length=14 name='VectorProperty'
+  ENTRY index=12 offset=0xB0 header=0x03CE wide=0 length=15 name='RotatorProperty'
+  ENTRY index=13 offset=0xC2 header=0x02E2 wide=0 length=11 name='StrProperty'
+  ENTRY index=14 offset=0xD0 header=0x030C wide=0 length=12 name='TextProperty'
+  ENTRY index=15 offset=0xDE header=0x044E wide=0 length=17 name='InterfaceProperty'
+  ENTRY index=16 offset=0xF2 header=0x0640 wide=0 length=25 name='MulticastDelegateProperty'
+  ENTRY index=17 offset=0x10E header=0x04B0 wide=0 length=18 name='LazyObjectProperty'
+  ENTRY index=18 offset=0x122 header=0x0484 wide=0 length=18 name='SoftObjectProperty'
+  ENTRY index=19 offset=0x136 header=0x036C wide=0 length=13 name='Int64Property'
+  ENTRY index=20 offset=0x146 header=0x0356 wide=0 length=13 name='Int32Property'
+  ENTRY index=21 offset=0x156 header=0x0348 wide=0 length=13 name='Int16Property'
+  ENTRY index=22 offset=0x166 header=0x032A wide=0 length=12 name='Int8Property'
+  ENTRY index=23 offset=0x174 header=0x0388 wide=0 length=14 name='UInt64Property'
+
+UOBJECT_ARRAY_HEADER_CANDIDATE
+UOBJECT_ARRAY_HEADER_VA=0x10DC91EB8
+ARRAY_HEADER_RAW=d061b9ba090000000000000000000000000010001be005001000000006000000
+OBJECTS_POINTER=0x9BAB961D0
+PREALLOCATED_OBJECTS=0x0
+MAX_ELEMENTS=1048576
+NUM_ELEMENTS=385051
+MAX_CHUNKS=16
+NUM_CHUNKS=6
+EXPECTED_ARRAY_HEADER_MATCH=1
+INFERRED_CHUNK_SIZE=65536
+CHUNK_CAPACITY_ARITHMETIC=PASS
+PREALLOCATED_POINTER_NULL=1
+CHUNK_TABLE_VA=0x9BAB961D0
+CHUNK_TABLE_SLOTS=16
+ACTIVE_CHUNK_POINTERS=6
+ACTIVE_CHUNKS_UNIQUE=1
+ACTIVE_CHUNKS_ALL_FILE_BACKED=1
+INACTIVE_CHUNKS_ALL_NULL=1
+CHUNK_POINTERS
+  CHUNK index=0 pointer=0x9BAC00020 status=FILE_BACKED
+  CHUNK index=1 pointer=0x9C1000020 status=FILE_BACKED
+  CHUNK index=2 pointer=0x9C9E48020 status=FILE_BACKED
+  CHUNK index=3 pointer=0x9DD4B0020 status=FILE_BACKED
+  CHUNK index=4 pointer=0x9F9C00020 status=FILE_BACKED
+  CHUNK index=5 pointer=0xA0B578020 status=FILE_BACKED
+  CHUNK index=6 pointer=0x0 status=NULL
+  CHUNK index=7 pointer=0x0 status=NULL
+  CHUNK index=8 pointer=0x0 status=NULL
+  CHUNK index=9 pointer=0x0 status=NULL
+  CHUNK index=10 pointer=0x0 status=NULL
+  CHUNK index=11 pointer=0x0 status=NULL
+  CHUNK index=12 pointer=0x0 status=NULL
+  CHUNK index=13 pointer=0x0 status=NULL
+  CHUNK index=14 pointer=0x0 status=NULL
+  CHUNK index=15 pointer=0x0 status=NULL
+
+ITEM_LAYOUT_CANDIDATE_RANKING
+  RANK=1 stride=0x18 pointer_offset=0x0 attempted=89 object_readable=89 index_matches=89 vtable_mapped=89 vtable_exec_slots=356 class_headers=89 fname_decoded=89 full_valid=89 chunk_matches=[0:15,1:15,2:15,3:15,4:15,5:14]
+  RANK=2 stride=0x30 pointer_offset=0x0 attempted=89 object_readable=69 index_matches=6 vtable_mapped=69 vtable_exec_slots=276 class_headers=69 fname_decoded=69 full_valid=6 chunk_matches=[0:1,1:1,2:1,3:1,4:1,5:1]
+  RANK=3 stride=0x10 pointer_offset=0x0 attempted=89 object_readable=41 index_matches=6 vtable_mapped=41 vtable_exec_slots=164 class_headers=41 fname_decoded=41 full_valid=6 chunk_matches=[0:1,1:1,2:1,3:1,4:1,5:1]
+  RANK=4 stride=0x8 pointer_offset=0x0 attempted=89 object_readable=40 index_matches=6 vtable_mapped=40 vtable_exec_slots=160 class_headers=40 fname_decoded=40 full_valid=6 chunk_matches=[0:1,1:1,2:1,3:1,4:1,5:1]
+  RANK=5 stride=0x20 pointer_offset=0x0 attempted=89 object_readable=37 index_matches=6 vtable_mapped=36 vtable_exec_slots=144 class_headers=36 fname_decoded=37 full_valid=6 chunk_matches=[0:1,1:1,2:1,3:1,4:1,5:1]
+  RANK=6 stride=0x40 pointer_offset=0x0 attempted=89 object_readable=37 index_matches=6 vtable_mapped=36 vtable_exec_slots=144 class_headers=36 fname_decoded=37 full_valid=6 chunk_matches=[0:1,1:1,2:1,3:1,4:1,5:1]
+  RANK=7 stride=0x38 pointer_offset=0x0 attempted=89 object_readable=36 index_matches=6 vtable_mapped=36 vtable_exec_slots=144 class_headers=36 fname_decoded=36 full_valid=6 chunk_matches=[0:1,1:1,2:1,3:1,4:1,5:1]
+  RANK=8 stride=0x28 pointer_offset=0x0 attempted=89 object_readable=35 index_matches=6 vtable_mapped=35 vtable_exec_slots=140 class_headers=35 fname_decoded=35 full_valid=6 chunk_matches=[0:1,1:1,2:1,3:1,4:1,5:1]
+  RANK=9 stride=0x10 pointer_offset=0x8 attempted=89 object_readable=31 index_matches=6 vtable_mapped=31 vtable_exec_slots=124 class_headers=31 fname_decoded=31 full_valid=6 chunk_matches=[0:1,1:1,2:1,3:1,4:1,5:1]
+  RANK=10 stride=0x30 pointer_offset=0x18 attempted=89 object_readable=70 index_matches=0 vtable_mapped=69 vtable_exec_slots=276 class_headers=69 fname_decoded=70 full_valid=0 chunk_matches=[]
+  RANK=11 stride=0x38 pointer_offset=0x18 attempted=89 object_readable=36 index_matches=0 vtable_mapped=36 vtable_exec_slots=144 class_headers=36 fname_decoded=36 full_valid=0 chunk_matches=[]
+  RANK=12 stride=0x40 pointer_offset=0x18 attempted=89 object_readable=36 index_matches=0 vtable_mapped=36 vtable_exec_slots=144 class_headers=36 fname_decoded=36 full_valid=0 chunk_matches=[]
+  RANK=13 stride=0x20 pointer_offset=0x18 attempted=89 object_readable=35 index_matches=0 vtable_mapped=35 vtable_exec_slots=140 class_headers=35 fname_decoded=35 full_valid=0 chunk_matches=[]
+  RANK=14 stride=0x28 pointer_offset=0x18 attempted=89 object_readable=34 index_matches=0 vtable_mapped=34 vtable_exec_slots=136 class_headers=34 fname_decoded=34 full_valid=0 chunk_matches=[]
+  RANK=15 stride=0x20 pointer_offset=0x10 attempted=89 object_readable=32 index_matches=0 vtable_mapped=31 vtable_exec_slots=120 class_headers=31 fname_decoded=32 full_valid=0 chunk_matches=[]
+  RANK=16 stride=0x28 pointer_offset=0x8 attempted=89 object_readable=30 index_matches=0 vtable_mapped=30 vtable_exec_slots=120 class_headers=30 fname_decoded=30 full_valid=0 chunk_matches=[]
+  RANK=17 stride=0x38 pointer_offset=0x10 attempted=89 object_readable=24 index_matches=0 vtable_mapped=24 vtable_exec_slots=96 class_headers=24 fname_decoded=24 full_valid=0 chunk_matches=[]
+  RANK=18 stride=0x40 pointer_offset=0x8 attempted=89 object_readable=24 index_matches=0 vtable_mapped=24 vtable_exec_slots=96 class_headers=24 fname_decoded=24 full_valid=0 chunk_matches=[]
+  RANK=19 stride=0x20 pointer_offset=0x8 attempted=89 object_readable=11 index_matches=0 vtable_mapped=11 vtable_exec_slots=44 class_headers=11 fname_decoded=11 full_valid=0 chunk_matches=[]
+  RANK=20 stride=0x40 pointer_offset=0x10 attempted=89 object_readable=7 index_matches=0 vtable_mapped=7 vtable_exec_slots=24 class_headers=7 fname_decoded=7 full_valid=0 chunk_matches=[]
+
+BEST_ITEM_LAYOUT_CANDIDATE
+CHUNK_SIZE=65536
+ITEM_STRIDE=0x18
+OBJECT_POINTER_OFFSET=0x0
+SAMPLED_OBJECTS=89
+OBJECT_INDEX_MATCHES=89
+FNAME_DECODES=89
+CLASS_HEADERS_VALID=89
+VTABLE_EXECUTABLE_SLOTS_TOTAL=356
+FULL_VALID_SAMPLES=89
+VALIDATED_CHUNK_COUNT=6
+LAYOUT_UNIQUE_BY_SAMPLE=YES
+VALIDATED_OBJECT_SAMPLES
+  chunk=0 index=0 object=0x9BAB96270 vtable=0x10BD8FD18 vtable_exec_slots=4 flags=0x1 class=0x9B9C0E810 class_index=18 fname_id=2224 fname_number_raw=0x00000000 name='/Script/CoreUObject' outer=0x0
+  chunk=0 index=1 object=0x10EFFC970 vtable=0x10BD850F0 vtable_exec_slots=4 flags=0x43 class=0x9B9C0E410 class_index=19 fname_id=523 fname_number_raw=0x00000000 name='Object' outer=0x9BAB96270
+  chunk=0 index=2 object=0x9BAB96310 vtable=0x10BD8FD18 vtable_exec_slots=4 flags=0x1 class=0x9B9C0E810 class_index=18 fname_id=26276 fname_number_raw=0x00000000 name='/Script/Engine' outer=0x0
+  chunk=0 index=3 object=0x9B7B70810 vtable=0x10BD850F0 vtable_exec_slots=4 flags=0x43 class=0x9B9C0E410 class_index=19 fname_id=531 fname_number_raw=0x00000000 name='Actor' outer=0x9BAB96310
+  chunk=0 index=7 object=0x9B9C0C410 vtable=0x10BD850F0 vtable_exec_slots=4 flags=0x43 class=0x9B9C0E410 class_index=19 fname_id=183269 fname_number_raw=0x00000000 name='Field' outer=0x9BAB96270
+  chunk=0 index=15 object=0x9B9C0D810 vtable=0x10BD850F0 vtable_exec_slots=4 flags=0x43 class=0x9B9C0E410 class_index=19 fname_id=188662 fname_number_raw=0x00000000 name='TextBuffer' outer=0x9BAB96270
+  chunk=0 index=31 object=0x9B9C11810 vtable=0x10BD850F0 vtable_exec_slots=4 flags=0x43 class=0x9B9C0E410 class_index=19 fname_id=188787 fname_number_raw=0x00000000 name='LinkerPlaceholderExportObject' outer=0x9BAB96270
+  chunk=0 index=127 object=0x9B9C26410 vtable=0x10BD850F0 vtable_exec_slots=4 flags=0x43 class=0x9B9C0E410 class_index=19 fname_id=189476 fname_number_raw=0x00000000 name='NetAnalyticsAggregatorConfig' outer=0x9BAB96B30
+  chunk=0 index=1023 object=0x9B9D14010 vtable=0x10BD850F0 vtable_exec_slots=4 flags=0x43 class=0x9B9C0E410 class_index=19 fname_id=224489 fname_number_raw=0x00000000 name='ExternalDataLayerAsset' outer=0x9BAB96310
+  chunk=0 index=4095 object=0x9BA45C010 vtable=0x10BD850F0 vtable_exec_slots=4 flags=0x43 class=0x9B9C0E410 class_index=19 fname_id=341365 fname_number_raw=0x00000000 name='SPAffixExpressionAction_OverrideDamageInfoScalar' outer=0x9BABFAC70
+  chunk=0 index=16383 object=0x9B52DCB70 vtable=0x10BD84A40 vtable_exec_slots=4 flags=0x41 class=0x9B7B70C10 class_index=9 fname_id=74655 fname_number_raw=0x00000000 name='SPCameraTransitionLerpHelper' outer=0x9BABFAC70
+  chunk=0 index=32767 object=0x9B4828B10 vtable=0x10BD85540 vtable_exec_slots=4 flags=0x41 class=0x9B9C0EC10 class_index=20 fname_id=353473 fname_number_raw=0x00000000 name='GetMouseWorldDirection' outer=0x9BA4CC410
+  chunk=0 index=49151 object=0x9BDD98B50 vtable=0x10D5006E8 vtable_exec_slots=4 flags=0x1000031 class=0x9BA81C010 class_index=7671 fname_id=1765740 fname_number_raw=0x00000000 name='Default__AbilityTask' outer=0x9BAB963B0
+  chunk=0 index=65534 object=0x9B4178C10 vtable=0x10BFB92C8 vtable_exec_slots=4 flags=0x280008 class=0x9B9CCCC10 class_index=776 fname_id=213996 fname_number_raw=0x00000001 name='HorizontalBox' outer=0x9B4162AD0
+  chunk=0 index=65535 object=0x9C04A4190 vtable=0x10BFB9AE0 vtable_exec_slots=4 flags=0x280008 class=0x9B9CCD010 class_index=777 fname_id=214017 fname_number_raw=0x00000001 name='HorizontalBoxSlot' outer=0x9B4178C10
+  chunk=1 index=65536 object=0x9C04A4210 vtable=0x10BFB9AE0 vtable_exec_slots=4 flags=0x280008 class=0x9B9CCD010 class_index=777 fname_id=214017 fname_number_raw=0x00000003 name='HorizontalBoxSlot' outer=0x9B4178C10
+  chunk=1 index=65537 object=0x9C04A4290 vtable=0x10BFB9AE0 vtable_exec_slots=4 flags=0x280008 class=0x9B9CCD010 class_index=777 fname_id=214017 fname_number_raw=0x00000008 name='HorizontalBoxSlot' outer=0x9B4178C10
+  chunk=1 index=65538 object=0x9C0901510 vtable=0x10BFBAB18 vtable_exec_slots=4 flags=0x280008 class=0x9B9CCD410 class_index=778 fname_id=3051170 fname_number_raw=0x00000000 name='Img_BtnBg' outer=0x9B4162AD0
+  chunk=1 index=65539 object=0x9C0901810 vtable=0x10BFBAB18 vtable_exec_slots=4 flags=0x280008 class=0x9B9CCD410 class_index=778 fname_id=3051404 fname_number_raw=0x00000000 name='Img_BtnLine' outer=0x9B4162AD0
+  chunk=1 index=65543 object=0x9C04A4310 vtable=0x10BFC3800 vtable_exec_slots=4 flags=0x280008 class=0x9B9CD0010 class_index=789 fname_id=214406 fname_number_raw=0x00000001 name='OverlaySlot' outer=0x9B4179010
+  chunk=1 index=65551 object=0x9C0924510 vtable=0x10CBB20C8 vtable_exec_slots=4 flags=0x280008 class=0x9C08CF610 class_index=65296 fname_id=3051066 fname_number_raw=0x00000000 name='Key_Console' outer=0x9B4162AD0
+  chunk=1 index=65567 object=0x9B4179810 vtable=0x10BFE8A10 vtable_exec_slots=4 flags=0x280008 class=0x9B9CE1010 class_index=825 fname_id=216425 fname_number_raw=0x00000002 name='WrapBox' outer=0x9B4163010
+  chunk=1 index=65663 object=0x9BFACB4F0 vtable=0x10BEE8E68 vtable_exec_slots=4 flags=0x2C0009 class=0x9B9C69C10 class_index=404 fname_id=1645926 fname_number_raw=0x00000000 name='EaseInFunction' outer=0x9C08EE310
+  chunk=1 index=66559 object=0x9ABA67110 vtable=0x10C47DA20 vtable_exec_slots=4 flags=0x280000 class=0x9B9E6A010 class_index=2230 fname_id=3633032 fname_number_raw=0x00000000 name='5G89PAQGM4AKYL1SUVPYZPZK9' outer=0x9C0830790
+  chunk=1 index=69631 object=0x9AB1FCE10 vtable=0x10C47DA20 vtable_exec_slots=4 flags=0x280000 class=0x9B9E6A010 class_index=2230 fname_id=4868575 fname_number_raw=0x00000000 name='A5YY5KCZI5HLP83WGHZ1OZIV0' outer=0x9C0830790
+  chunk=1 index=81919 object=0x9D8F881D0 vtable=0x10C4420F8 vtable_exec_slots=4 flags=0x280003 class=0x9B9D21C10 class_index=1076 fname_id=3192395 fname_number_raw=0x00000000 name='T_Common_WorldMark_DarkBg' outer=0x9D99B21D0
+  chunk=1 index=98303 object=0x9AB660210 vtable=0x10C478E08 vtable_exec_slots=4 flags=0x280000 class=0x9B9E67C10 class_index=2221 fname_id=4947673 fname_number_raw=0x00000000 name='WorldPartitionLevelStreaming_ABFL4C0X68C5TBACEUTD8IL4J' outer=0x9ACD71810
+  chunk=1 index=114687 object=0x9ABA80D10 vtable=0x10C47DA20 vtable_exec_slots=4 flags=0x280000 class=0x9B9E6A010 class_index=2230 fname_id=5650336 fname_number_raw=0x00000000 name='5THK39PNK5S5NC7JDDWC6T6ME' outer=0x9C0830790
+  chunk=1 index=131070 object=0x9ECD3B410 vtable=0x10C42FB78 vtable_exec_slots=4 flags=0x2380008 class=0x9B9E4EC10 class_index=2137 fname_id=6600191 fname_number_raw=0x00000005 name='SM_PCG_GroundShapeActor1277_AA5186Q2JQG80HMTTL6L3R' outer=0x9A9D6A110
+  chunk=1 index=131071 object=0x9C15BFB90 vtable=0x10C3C5290 vtable_exec_slots=4 flags=0x280008 class=0x9B9E37C10 class_index=2045 fname_id=271431 fname_number_raw=0x00000001 name='BodySetup' outer=0x9ECD3B410
+  chunk=2 index=131072 object=0x9ECD3B810 vtable=0x10C42FB78 vtable_exec_slots=4 flags=0x2380008 class=0x9B9E4EC10 class_index=2137 fname_id=6600217 fname_number_raw=0x00000004 name='SM_PCG_GroundShapeActor1329_SHR2EC68OYNLNDO9AWUN3X' outer=0x9A9D6A110
+  chunk=2 index=131073 object=0x9C1913110 vtable=0x10C3C5290 vtable_exec_slots=4 flags=0x280008 class=0x9B9E37C10 class_index=2045 fname_id=271431 fname_number_raw=0x00000001 name='BodySetup' outer=0x9ECD3B810
+  chunk=2 index=131074 object=0x9ECD3BC10 vtable=0x10C42FB78 vtable_exec_slots=4 flags=0x2380008 class=0x9B9E4EC10 class_index=2137 fname_id=6600243 fname_number_raw=0x00000002 name='SM_PCG_GroundShapeActor268_0UH8T5WDHBUWGEHRWRBIV0' outer=0x9A9D6A110
+  chunk=2 index=131075 object=0x9BF880010 vtable=0x10C3C5290 vtable_exec_slots=4 flags=0x280008 class=0x9B9E37C10 class_index=2045 fname_id=271431 fname_number_raw=0x00000001 name='BodySetup' outer=0x9ECD3BC10
+  chunk=2 index=131079 object=0x9BF880710 vtable=0x10C3C5290 vtable_exec_slots=4 flags=0x280008 class=0x9B9E37C10 class_index=2045 fname_id=271431 fname_number_raw=0x00000001 name='BodySetup' outer=0x9ED09C410
+  chunk=2 index=131087 object=0x9BF881510 vtable=0x10C3C5290 vtable_exec_slots=4 flags=0x280008 class=0x9B9E37C10 class_index=2045 fname_id=271431 fname_number_raw=0x00000001 name='BodySetup' outer=0x9ED09D410
+  chunk=2 index=131103 object=0x9ED098510 vtable=0x10BEC09D0 vtable_exec_slots=4 flags=0x0 class=0x9B9C57810 class_index=328 fname_id=198329 fname_number_raw=0x7FFF8E24 name='LandscapeInfoMap' outer=0x9BB4283D0
+  chunk=2 index=131199 object=0x9ED09A4F0 vtable=0x10BD8FD18 vtable_exec_slots=4 flags=0x80001 class=0x9B9C0E810 class_index=18 fname_id=6603229 fname_number_raw=0x00000000 name='/Game/ArtRes/EnvRes/GenericAsset/Building/Stair/Gen_BLDN_Stair_Base/Meshes/SM_Gen_BLDN_Stair_Base_B_Wall_Stone_03' outer=0x0
+  chunk=2 index=132095 object=0x9ED591C10 vtable=0x10C39C5D0 vtable_exec_slots=4 flags=0x28000B class=0x9B9C52010 class_index=307 fname_id=6623854 fname_number_raw=0x00000000 name='MI_Gen_BLDN_Station_BusStop_A_Merge_Metal_01_LOD2_02' outer=0x9ED2E6B30
+  chunk=2 index=135167 object=0x9D9DAD890 vtable=0x10C3C5290 vtable_exec_slots=4 flags=0x280008 class=0x9B9E37C10 class_index=2045 fname_id=271431 fname_number_raw=0x00000001 name='BodySetup' outer=0x9EDE86410
+
+VALIDATION_SUMMARY
+FNAME_ALLOCATOR_VALIDATION=PASS
+UOBJECT_ARRAY_HEADER_VALIDATION=PASS
+UOBJECT_ITEM_LAYOUT_VALIDATION=UNIQUE_MULTI_CHUNK_INTERNALINDEX_AND_CLASS_FNAME_VALIDATION
+CORE_FILE_METADATA_UNCHANGED=1
+ReadRequests=4629
+ReadSuccesses=4629
+ReadFailures=0
+BytesReturned=73066
+CORE_OPEN_MODE=O_RDONLY
+CORE_MAPPING_MODE=ACCESS_READ
+CoreModified=NO
+ProcessAttached=NO
+LiveMemoryRead=NO
+GameMemoryWritten=NO
+IDAChanged=NO
+SQLiteOpened=NO
+FULL_UOBJECT_REGISTRY_EXPORT=NOT_RUN
+STAGE5_CONFIG_CHANGED=NO
+STATUS=PASS
