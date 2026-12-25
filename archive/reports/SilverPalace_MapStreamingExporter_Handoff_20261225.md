@@ -147,3 +147,38 @@ The user supplied lines 1–85 verbatim in chat. Key exact facts from that sourc
 - Lines 74 onward read the embedded Default key from the game binary.
 
 The previous diagnosis is now directly confirmed by the user's actual source excerpt: the 343-entry file is valid for this exporter; do not change the AES file. The next code edit should update only the AES validation logic and the stale line-29 description. Structural validation should count 343 unique GUIDs and explicitly separate 342 nonzero/named GUIDs from exactly one all-zero GUID. Retain the uniqueness check and reject malformed or duplicate rows. Do not silently drop the zero-GUID entry.
+
+
+## Successful s_CSM_M_MapStreaming bytecode export (2026-12-25 17:47)
+
+The user ran the corrected exporter successfully. Output directory:
+`~/SilverPalaceMapInventory/map_image_probe/s_CSM_M_MapStreaming_export_20261225_174748`
+
+Exact exported file:
+`AppBundle_Script_Release_SilverPalace_Content_ScriptBytecode_MOBILE_s_CSM_M_MapStreaming.luac`
+
+Verified:
+- Virtual asset path: `SilverPalace/Content/ScriptBytecode/MOBILE/s_CSM_M_MapStreaming.luac`
+- Source: AppBundle Script Release PAK.
+- File size: 4,742 bytes (about 4.6 KiB).
+- `file` identifies it as Lua bytecode, version 5.4.
+- SHA-256: `c858a68484db0851a11960cb067515438d651ac3ef962148e8bddc3d5a29cbc7`.
+- Default key validation: PASS.
+- Script-like files scanned: 7,293.
+- Saved files: 1.
+- Read errors: 0.
+- Export report: `MapUiLuaModuleProbe_Report.txt` in the output directory.
+- Report's target entry: `SAVED: AppBundle Script Release | SilverPalace/Content/ScriptBytecode/MOBILE/s_CSM_M_MapStreaming.luac | ext=luac | bytes=4742 | reason=path`.
+
+Note for interpreting probe report: it displays `Initial mounts: 0`, `VFS mounted by named GUID keys: 4`, `Extern zero-GUID Default-key validation: PASS`, `VFS mounted by zero-GUID Default key: 0`, and `Mounted VFS: 4`, while the Script Release reader's Files count is 7,293 and the target file was successfully read/saved. Preserve these as raw report facts; do not make unsupported claims about which individual VFS mount counters include the Script Release PAK. The file's exact virtual path, source, byte length, Lua 5.4 type and SHA are confirmed.
+
+## Decompilation status
+
+The user's Mac currently has `luac` at `/opt/homebrew/bin/luac`, but no `luadec`, `luadec51`, `unluac`, or `luac5.1` executable on PATH. The existing local V8 analysis directory is:
+`~/SilverPalaceMapInventory/map_image_probe/lua_bytecode_analysis_20261225_v8/`
+It contains `decompiler_build.log`, plus previous outputs:
+- `s_BW_CO_WorldCollectionSystem.luac.decompiled.lua`
+- `s_CSM_M_Map.luac.decompiled.lua`
+- `DataEnumTypeConfig.luac.decompiled.lua`
+
+The decompiler used for those Lua 5.4 outputs has not yet been identified in this turn. Next inspect the existing `decompiler_build.log` and V8 directory metadata/commands, then reuse the same already-built decompiler on the new 4,742-byte module. Do not substitute stock `luac` (it compiles/validates bytecode; it does not decompile) and do not rebuild before identifying the working command. The new module has not yet been decompiled.
