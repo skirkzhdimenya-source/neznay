@@ -126,7 +126,7 @@ var externReader = provider.MountedVfs
 
 var defaultKeyValidation = "EMBEDDED_KEY_UNAVAILABLE";
 var mountedByDefaultKey = 0;
-if (defaultKey is not null)
+if (defaultKey is FAesKey validDefaultKey)
 {
     if (externReader is null)
     {
@@ -136,10 +136,10 @@ if (defaultKey is not null)
     {
         defaultKeyValidation = "EXTERN_METADATA_MISMATCH";
     }
-    else if (externReader.TestAesKey(defaultKey))
+    else if (externReader.TestAesKey(validDefaultKey))
     {
         defaultKeyValidation = "PASS";
-        mountedByDefaultKey = provider.SubmitKey(zeroGuid, defaultKey);
+        mountedByDefaultKey = provider.SubmitKey(zeroGuid, validDefaultKey);
         provider.Mount();
     }
     else
