@@ -678,3 +678,8 @@ Added V12:
 - It verifies the exact V11 chunk SHA-256, invokes the already-built pinned Lua 5.4 decompiler, and writes full disassembly and decompiled Lua text to a standalone report. It only reads the exported chunk and local decompiler executable.
 
 Next: run V12, then inspect WorldMapData query traversal, grid-building and viewport predicates to confirm whether IsNeedRefreshTag is the only semantic visibility gate.
+
+
+## V12 path correction — 2026-12-25
+
+First V12 run stopped before disassembly because its hard-coded decompiler directory was `lua-decompiler-feef024` (7-character prefix), while V8 created `lua-decompiler-feef0240` using the pinned commit's first eight characters. Corrected V12 to use the exact V8 directory. No input or game files were changed; the failed attempt did not produce an analysis report.
