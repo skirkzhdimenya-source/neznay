@@ -375,3 +375,25 @@ Implementation candidate:
 - Validate after build: bulk count/candidates/added in log, distant target markers render on BigMap, mini-map remains unchanged, and completed objects remain absent.
 
 No patch built/tested yet. Treat this as an implementation candidate; actual runtime behavior must be verified.
+
+
+## 2026-12-25 18:16 — candidate BigMap all-world collection marker patch prepared
+
+Created a new handoff source in SpMap (new file only; no existing SpMap files read or modified):
+- `handoff/SPBigMapPatch_V4_2_TRACE_BULK_20261225.mm`
+- SpMap commit: `0cd8f699bd0de27957a8842c030b862031610923`.
+
+Implementation:
+- Retains the V4.2 target-only BigMap filter and private all-level zoom override.
+- Retains the Map.SetTagData trace for target TagType 41 / IconID 101033 and the OTHER/BIGMAP_BULK phases.
+- Extends the `luaL_loadbufferx` interception to also wrap `s_BW_CO_CollectionUISystem`.
+- On `OnSetMapTagNotify(self,true,{})`, enumerates `WorldCollectionSystem.WorldCollectObjTable`; for each ID it calls stock `GetMiniMapTagData(id,true)`, selects only TagType 41 + MapIconID 101033, and calls stock `SetCollectionObjectMapTag(id)` under per-record pcall. Logs totals/candidates/setCalls/errors.
+- Preserves non-target stock behavior for `bSetAll=false`.
+- Wraps `OnRemoveMapTagNotify` to suppress removal of target chest tags only while `MapSystem.bInBigMap == true`; non-target IDs still flow through the original remove handler.
+- Completed-status removal remains untouched: `WorldCollectionSystem:OnStaticStatusChanged` calls `CollectionUISystem:RemoveCollectionObjectMapTag` directly. The bulk enumeration's `GetMiniMapTagData(...,true)` also preserves the stock completed-status exclusion.
+
+This is a candidate source and is not yet locally built or runtime-tested. Do not claim success until the Mac build and in-game test confirm:
+1. `COLLECTION_CHUNK` and `COLLECTION_BULK_PATCH_APPLIED` logs.
+2. `COLLECTION_BIGMAP_BULK total=... targetCandidates=... setCalls=...`.
+3. Map hook logs `SOURCE phase=BIGMAP_BULK`.
+4. Distant targets render on BigMap; MiniMap remains locally scoped; completed items stay absent.
