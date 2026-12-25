@@ -23,7 +23,6 @@ var reportsRoot = Path.Combine(home, "neznay", "archive", "reports");
 
 RequireDirectory(appPaks, "PlayCover app Paks");
 RequireDirectory(downloadPaks, "PersistentDownloadDir Paks");
-RequireFile(binaryPath, "SilverPalaceClient executable");
 RequireFile(aesFile, "neznay AES key map");
 
 if (Directory.Exists(outputRoot) && Directory.EnumerateFileSystemEntries(outputRoot).Any())
@@ -54,13 +53,32 @@ if (aesMatches.Length != 343 || allGuidsUnique != 343 || zeroEntries.Length != 1
 const ulong defaultKeyVirtualAddress = 0x10A8249F8;
 const int defaultKeyLength = 32;
 var zeroGuid = new FGuid(0);
-var defaultKeyBytes = ReadStaticKey(binaryPath, defaultKeyVirtualAddress, defaultKeyLength);
-if (defaultKeyBytes.Length != defaultKeyLength || defaultKeyBytes.All(value => value == 0))
-    throw new InvalidDataException("Embedded Default key material is empty or invalid.");
-var defaultKeyHex = Convert.ToHexString(defaultKeyBytes);
-var defaultKeyFingerprint = Convert.ToHexString(SHA256.HashData(defaultKeyBytes));
-CryptographicOperations.ZeroMemory(defaultKeyBytes);
-var defaultKey = new FAesKey(defaultKeyHex);
+FAesKey? defaultKey = null;
+var defaultKeyReadStatus = "NOT_ATTEMPTED";
+var defaultKeyFingerprint = "UNAVAILABLE";
+try
+{
+    RequireFile(binaryPath, "SilverPalaceClient executable");
+    var defaultKeyBytes = ReadStaticKey(binaryPath, defaultKeyVirtualAddress, defaultKeyLength);
+    try
+    {
+        if (defaultKeyBytes.Length != defaultKeyLength || defaultKeyBytes.All(value => value == 0))
+            throw new InvalidDataException("Embedded Default key material is empty or invalid.");
+
+        var defaultKeyHex = Convert.ToHexString(defaultKeyBytes);
+        defaultKeyFingerprint = Convert.ToHexString(SHA256.HashData(defaultKeyBytes));
+        defaultKey = new FAesKey(defaultKeyHex);
+        defaultKeyReadStatus = "PASS";
+    }
+    finally
+    {
+        CryptographicOperations.ZeroMemory(defaultKeyBytes);
+    }
+}
+catch (Exception exception)
+{
+    defaultKeyReadStatus = "FAIL_" + exception.GetType().Name + ": " + exception.Message;
+}
 
 var externPath = Path.GetFullPath(Path.Combine(appPaks, "pakchunk0-extern-iosclient.utoc"));
 RequireFile(externPath, "Extern UTOC");
@@ -106,11 +124,15 @@ var externReader = provider.MountedVfs
     .OfType<IoStoreReader>()
     .SingleOrDefault(reader => Path.GetFullPath(reader.Path).Equals(externPath, StringComparison.OrdinalIgnoreCase));
 
-var defaultKeyValidation = "EXTERN_READER_NOT_FOUND";
+var defaultKeyValidation = "EMBEDDED_KEY_UNAVAILABLE";
 var mountedByDefaultKey = 0;
-if (externReader is not null)
+if (defaultKey is not null)
 {
-    if (!externReader.IsEncrypted || externReader.EncryptionKeyGuid != zeroGuid || !externReader.HasDirectoryIndex)
+    if (externReader is null)
+    {
+        defaultKeyValidation = "EXTERN_READER_NOT_FOUND";
+    }
+    else if (!externReader.IsEncrypted || externReader.EncryptionKeyGuid != zeroGuid || !externReader.HasDirectoryIndex)
     {
         defaultKeyValidation = "EXTERN_METADATA_MISMATCH";
     }
@@ -142,6 +164,7 @@ Add("AES file: " + aesFile);
 Add("AES mappings: total=343, named_nonzero=342, zero_GUID_row_present_but_not_used=1; validation=PASS");
 Add("Named-key source: neznay/archive/data/AES_Key.txt");
 Add("Default-key source: current installed SilverPalaceClient at VA 0x" + defaultKeyVirtualAddress.ToString("X"));
+Add("Default-key extraction: " + defaultKeyReadStatus);
 Add("Default-key SHA-256 fingerprint: " + defaultKeyFingerprint);
 Add("Extern zero-GUID Default-key validation: " + defaultKeyValidation);
 Add("Initial VFS mounts: " + initialMounts);
@@ -233,6 +256,7 @@ File.WriteAllText(reportPath, report.ToString(), new UTF8Encoding(false));
 
 Console.WriteLine("Lua bytecode export complete.");
 Console.WriteLine("AES named mappings: PASS (342 unique non-zero GUIDs)");
+Console.WriteLine("Embedded Default key extraction: " + defaultKeyReadStatus);
 Console.WriteLine("Embedded Default key validation: " + defaultKeyValidation);
 Console.WriteLine("Script Release PAK candidates: " + scriptSources.Count);
 Console.WriteLine("Files exported: " + exported);
