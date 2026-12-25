@@ -258,3 +258,22 @@ Diagnostic interpretation:
 - The current objective is to determine whether the collection system can enumerate the full world set or only currently instantiated/streamed objects, without assuming that a remembered/seen-object cache is necessary until the source API is understood.
 ### Better BigMap state field confirmed in s_CSM_M_Map
 The map-system source initializes `self.bInBigMap = false` in `OnConstruct` and exposes `IsInBigMap()` returning that field. Therefore a `SetTagData` probe can log `self.bInBigMap` directly as the actual map-open state, while still logging `self.bNeedSetTagInMiniMap` separately as an unrelated/raw flag. To guarantee samples from both states, keep separate bounded counters keyed by `tostring(self.bInBigMap)` (e.g. at most 8 traces for false and 8 for true). This is better than a single global cap that could fill during nearby-object events before the user opens BigMap.
+## Critical confirmation: BigMap bulk broadcast is real (2026-12-25)
+
+Earlier uncertainty about `Broadcast(true, {})` is resolved by the full decompiled `s_CSM_M_Map:BuildBigMapSystemData()` at lines 1116–1128 in `SilverPalace_sCSM_M_MapDecompiledV10_20261225_160241.txt`.
+
+The exact sequence is:
+1. `self:SetNeedQueue(false)`.
+2. `self:SetNeedSetTagInMiniMap(false)`.
+3. `self:HandleAllQueueTag()`.
+4. Iterate `pairs(self.ParentSubModule.SetTagNotifyMap)`; for every non-nil delegate call `Delegate:Broadcast(true, {})`.
+5. `self:SetNeedSetTagInMiniMap(true)`.
+6. Broadcast `Delegate_OnOpenBigMap`.
+7. `self:BuildMapGrid()`.
+8. Clear `bChangeUpdate`, set queue true, then set `self.bInBigMap = true`.
+
+Thus the user's hypothesis is confirmed: there is a dedicated bulk enumeration/request pass to every SetTagNotifyMap delegate when building BigMap data. Important sequencing correction: during the `Broadcast(true, {})` callbacks, `bInBigMap` is still false, because it is only assigned true after all delegates have run and after `BuildMapGrid`. However `bNeedSetTagInMiniMap == false` and `bNeedQueue == false` are true during this bulk callback phase. In `SetTagData`, `bNeedSetTagInMiniMap` also controls whether `TagParam.bStreaming = true` is added, so preserve/log it as a raw flag rather than treating it as generic UI-open state. For this specific `BuildBigMapSystemData` pass, the pair `bNeedSetTagInMiniMap=false` and `bNeedQueue=false` identifies the bulk request window.
+
+Suggested tracing probe should log all of these fields separately: `self.bInBigMap`, `self.bNeedSetTagInMiniMap`, `self.bNeedQueue`, optional `param.SystemIndex`, `param.bStreaming`, and `debug.traceback('', 2)`. Use a separate bounded trace counter keyed by the bulk phase (`bNeedSetTagInMiniMap == false and bNeedQueue == false`) vs other calls, so nearby activity cannot consume the bulk-phase log quota. `param.SystemIndex` remains optional; the traceback is the primary caller-identification evidence.
+
+Probe interpretation is now precise: a `SetTagData` call in the bulk phase proves a delegate responded to `Broadcast(true,{})` with matching icon records. No such call for the target icon means that handler did not submit those chest tags through `SetTagData` in this pass; it may be returning nothing, enumerating another object set, or using another route. Next inspect individual registered `SetTagNotifyMap` listeners, especially `s_BW_CO_WorldCollectionSystem`, and correlate their callback tracebacks.
