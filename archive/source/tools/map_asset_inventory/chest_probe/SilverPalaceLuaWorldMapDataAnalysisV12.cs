@@ -7,7 +7,7 @@ var input = Path.Combine(home, "SilverPalaceMapInventory", "map_image_probe",
     "lua_map_dependency_extract_20261225_v11", "ZeroDefault_00000000000000000000000000000000",
     "AppBundle_ScriptRelease", "lt_Common_Map_WorldMapData.luac");
 var decompilerRoot = Path.Combine(home, "SilverPalaceMapInventory", "tools",
-    "lua-decompiler-feef024");
+    "lua-decompiler-feef0240");
 var cliPath = Path.Combine(decompilerRoot, "target", "release", "cli");
 var outputRoot = Path.Combine(home, "SilverPalaceMapInventory", "map_image_probe",
     "lua_worldmapdata_analysis_20261225_v12");
