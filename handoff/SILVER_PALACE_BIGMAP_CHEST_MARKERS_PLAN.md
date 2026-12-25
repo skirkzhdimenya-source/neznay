@@ -434,3 +434,43 @@ Added V6 diagnostic/exporter:
 V6 reads the custom footer, decodes the index fields, patches only the in-memory CUE4Parse reader metadata, and tests both AES candidates against the decrypted index mount-point bytes. If a candidate validates, it attempts to mount and export the three target Lua chunks to a separate V6 output directory. It never writes to the PAKs or prints AES key values.
 
 Next action: run V6 from `~/neznay` after pulling `main`; use its per-PAK AES validation and mount/export summary to decide which key, if any, is valid.
+
+
+## Progress update — 2026-12-25 15:40 — Script Release PAK footer XOR identified
+
+V3 report: `archive/reports/SilverPalace_LuaContainerDiagnosticsV3_20261225_153544.txt` (commit `f522547`).
+
+- All 30 readers registered: 29 Script Release PAK candidates plus the app-bundle Extern reader.
+- All 30 remained unloaded and reported the zero GUID as their required key.
+- The AES map's zero-GUID row and the embedded candidate did not mount the Extern reader.
+- This result did not yet establish that the candidate keys were wrong; the PAK reader's parsed index ranges had not been validated.
+
+V4 report: `archive/reports/SilverPalace_LuaPakDefaultKeyDiagnosticsV4_20261225_153843.txt` (commit `a68509b`).
+
+- Both candidate keys returned no per-PAK passes, but every call to `TestAesKey()` encountered `ArgumentOutOfRangeException`.
+- Therefore the V4 per-PAK results are inconclusive: `TestAesKey()` first reads bytes using the reader's parsed index offset and size, and those values were not yet known to be valid.
+
+V5 report: `archive/reports/SilverPalace_LuaPakFooterDiagnosticsV5_20261225_154022.txt` (commit `c63ca52`).
+
+- All 29 candidates contain the standard PAK magic `0x5A6F12E1` and version 11.
+- The footer stores `IndexOffset` and `IndexSize` as 64-bit values XOR-masked with the same constant: `0x8B3C9F2A5E1D7046`.
+- Independent decoding of each footer from its raw bytes produced valid index ranges for all 29/29 PAKs.
+- Applying that XOR mask to the CUE4Parse-parsed values recovers the raw footer's decoded offset and size exactly for every candidate.
+- CUE4Parse's generic `FPakInfo` parser does not currently apply a Silver Palace-specific decode for these two fields. Its resulting negative values explain the V4 `ArgumentOutOfRangeException` and invalidate the earlier key-test conclusion.
+- The mask is a confirmed file-format transform, not evidence that either AES candidate is correct. Default-key validity remains unresolved.
+
+V6 implementation added:
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaPakNormalizedFooterDiagnosticsV6.cs`
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaPakNormalizedFooterDiagnosticsV6.csproj`
+
+V6 behavior:
+- Reads the same 29 PAK candidates and verifies their version-11 footer.
+- Makes separate local copies under `~/SilverPalaceMapInventory/map_image_probe/lua_bytecode_extract_20261225_v6/NormalizedPaks/`.
+- Applies the confirmed XOR decoding only to the 16 footer bytes containing IndexOffset and IndexSize in those copies; original app/download PAKs are read-only and unchanged.
+- Registers normalized copies with CUE4Parse, verifies that its parsed offsets and index hash match the decoded raw footer, and reruns the two candidate-key checks against valid index ranges.
+- If a candidate validates, attempts to mount only matching copies and export the three target Lua chunks.
+- Does not print or store AES key values.
+
+V6 is committed to `main` (source fix commit `7c548db`; initial source commit `072326a`; project commit `d2d8560`). It has not yet been run on the Mac; build/runtime results and actual key validation are pending.
+
+Next action: run V6 from `~/neznay` after `git pull --ff-only`, then inspect its report. Do not treat either previous V3/V4 key failure as definitive until this corrected test completes.
