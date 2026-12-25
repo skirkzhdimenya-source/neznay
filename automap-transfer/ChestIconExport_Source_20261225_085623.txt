@@ -1,0 +1,309 @@
+PROJECT=/Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/ChestIconExport_20261225
+SOURCE=/Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/ChestIconExport_20261225/Program.cs
+CSPROJ=/Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/ChestIconExport_20261225/ChestIconExport.csproj
+
+===== CSPROJ =====
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../CUE4Parse/CUE4Parse/CUE4Parse.csproj" />
+    <ProjectReference Include="../../../CUE4Parse/CUE4Parse-Conversion/CUE4Parse-Conversion.csproj" />
+  </ItemGroup>
+</Project>
+
+===== PROGRAM.CS =====
+using System.Buffers.Binary;
+using System.Security.Cryptography;
+using System.Text;
+using CUE4Parse.Encryption.Aes;
+using CUE4Parse.FileProvider;
+using CUE4Parse.FileProvider.Objects;
+using CUE4Parse.UE4.Assets.Exports.Texture;
+using CUE4Parse.UE4.IO;
+using CUE4Parse.UE4.IO.Objects;
+using CUE4Parse.UE4.Objects.Core.Misc;
+using CUE4Parse.UE4.Versions;
+using CUE4Parse_Conversion;
+using CUE4Parse_Conversion.Options;
+
+var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+var app = Path.Combine(home, "Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app");
+var binary = Path.Combine(app, "SilverPalaceClient");
+var documents = Path.Combine(home, "Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace");
+var pakRoot = Path.Combine(documents, "PersistentDownloadDir/Paks");
+var pakFolder = Path.Combine(pakRoot, "Normal-1.0.0.1-003");
+var globalUtoc = Path.Combine(app, "cookeddata/silverpalace/content/paks/global.utoc");
+var spritesUtoc = Path.Combine(pakFolder, "pakchunk1-loaduisprites-iosclient.utoc");
+var externUtoc = Path.Combine(app, "cookeddata/silverpalace/content/paks/pakchunk0-extern-iosclient.utoc");
+var outputRoot = Path.GetFullPath(args[0]);
+var zeroGuid = new FGuid(0);
+const ulong defaultKeyAddress = 0x10A8249F8;
+
+var targets = new[]
+{
+    "/UI/Common/Atlas/Sprites/CommonSubModule/AbyssEntranceUI/T_AbyssEntranceUI_TreasureChest.uasset",
+    "/UI/Common/Atlas/Sprites/CommonSubModule/Achievement/T_Achievement_Icon_Chest.uasset"
+};
+
+RequireFile(binary);
+RequireFile(globalUtoc);
+RequireFile(Path.ChangeExtension(globalUtoc, ".ucas"));
+RequireFile(spritesUtoc);
+RequireFile(Path.ChangeExtension(spritesUtoc, ".ucas"));
+RequireFile(externUtoc);
+RequireFile(Path.ChangeExtension(externUtoc, ".ucas"));
+
+var provider = new DefaultFileProvider(
+    pakRoot,
+    SearchOption.TopDirectoryOnly,
+    new VersionContainer(EGame.GAME_SilverPalace),
+    StringComparer.OrdinalIgnoreCase);
+
+provider.Initialize();
+provider.ReadScriptData = true;
+provider.RegisterVfs(globalUtoc);
+provider.RegisterVfs(spritesUtoc);
+provider.RegisterVfs(externUtoc);
+
+var initialMounts = provider.Mount();
+
+var readersBeforeKey = provider.MountedVfs
+    .Concat(provider.UnloadedVfs)
+    .OfType<IoStoreReader>()
+    .ToArray();
+
+IoStoreReader FindReader(string path)
+{
+    var fullPath = Path.GetFullPath(path);
+    var matches = readersBeforeKey
+        .Where(reader => Path.GetFullPath(reader.Path).Equals(fullPath, StringComparison.OrdinalIgnoreCase))
+        .ToArray();
+
+    if (matches.Length != 1)
+        throw new InvalidOperationException("Expected one reader for " + path + ", found " + matches.Length);
+
+    return matches[0];
+}
+
+var externReader = FindReader(externUtoc);
+var spritesReader = FindReader(spritesUtoc);
+
+foreach (var entry in new[] { (Name: "Extern", Reader: externReader), (Name: "Sprites", Reader: spritesReader) })
+{
+    if (!entry.Reader.IsEncrypted ||
+        entry.Reader.EncryptionKeyGuid != zeroGuid ||
+        !entry.Reader.HasDirectoryIndex)
+        throw new InvalidOperationException(entry.Name + " container does not match the expected zero-GUID encrypted container.");
+}
+
+var keyBytes = ReadStaticKey(binary, defaultKeyAddress, 32);
+
+if (keyBytes.Length != 32 || keyBytes.All(value => value == 0))
+    throw new InvalidDataException("Embedded Default Key is empty.");
+
+var keyHex = Convert.ToHexString(keyBytes);
+var fingerprint = Convert.ToHexString(SHA256.HashData(keyBytes));
+CryptographicOperations.ZeroMemory(keyBytes);
+
+if (!externReader.TestAesKey(new FAesKey(keyHex)))
+    throw new InvalidOperationException("Default Key validation failed against Extern.");
+
+if (!spritesReader.TestAesKey(new FAesKey(keyHex)))
+    throw new InvalidOperationException("Default Key validation failed against UI sprites.");
+
+Console.WriteLine("EXTERN_DEFAULT_KEY_VALIDATION=PASS");
+Console.WriteLine("SPRITES_DEFAULT_KEY_VALIDATION=PASS");
+Console.WriteLine("DEFAULT_KEY_FINGERPRINT=" + fingerprint);
+
+var mountedByDefaultKey = provider.SubmitKey(zeroGuid, new FAesKey(keyHex));
+provider.Mount();
+
+var mountedSpriteReaders = provider.MountedVfs
+    .OfType<IoStoreReader>()
+    .Where(reader => Path.GetFullPath(reader.Path).Equals(
+        Path.GetFullPath(spritesUtoc),
+        StringComparison.OrdinalIgnoreCase))
+    .ToArray();
+
+if (mountedSpriteReaders.Length != 1)
+    throw new InvalidOperationException("UI sprite container was not mounted exactly once.");
+
+var spriteReader = mountedSpriteReaders[0];
+var selectedFiles = new List<(string Target, GameFile File)>();
+
+foreach (var target in targets)
+{
+    var matches = spriteReader.Files.Values
+        .Where(file => file.Path.Replace('\\', '/').EndsWith(target, StringComparison.OrdinalIgnoreCase))
+        .ToArray();
+
+    if (matches.Length != 1)
+        throw new InvalidOperationException("Expected one package for " + target + ", found " + matches.Length);
+
+    if (!matches[0].IsUePackage)
+        throw new InvalidDataException("Target is not a UE package: " + matches[0].Path);
+
+    selectedFiles.Add((target, matches[0]));
+    Console.WriteLine("TARGET_FOUND=" + matches[0].Path);
+}
+
+Directory.CreateDirectory(outputRoot);
+
+var report = new StringBuilder();
+report.AppendLine("SILVER PALACE CHEST ICON EXPORT");
+report.AppendLine("Default Key validation: PASS");
+report.AppendLine("Extern validation: PASS");
+report.AppendLine("Sprites validation: PASS");
+report.AppendLine("Initial mounts: " + initialMounts);
+report.AppendLine("Default-key mounts: " + mountedByDefaultKey);
+report.AppendLine("Sprites UTOC: " + spritesUtoc);
+report.AppendLine();
+
+var textures = new List<(string Target, UTexture2D Texture)>();
+
+foreach (var selected in selectedFiles)
+{
+    var package = provider.LoadPackage(selected.File);
+    var exports = package.GetExports().OfType<UTexture2D>().ToArray();
+
+    report.AppendLine("PACKAGE: " + selected.File.Path);
+    report.AppendLine("PACKAGE_NAME: " + package.Name);
+    report.AppendLine("TEXTURES: " + exports.Length);
+
+    foreach (var texture in exports)
+    {
+        report.AppendLine(
+            "TEXTURE: " + texture.Name +
+            " | width=" + texture.PlatformData.SizeX +
+            " | height=" + texture.PlatformData.SizeY +
+            " | format=" + texture.Format);
+
+        textures.Add((selected.Target, texture));
+    }
+
+    if (exports.Length == 0)
+        throw new InvalidDataException("No Texture2D exports in " + selected.File.Path);
+}
+
+var session = new ExportSession();
+
+foreach (var item in textures)
+    session.Add(item.Texture);
+
+var results = await session.RunAsync(outputRoot, new ExportOptions(exportMaterials: false));
+var successful = results.Count(result => result.Success);
+
+foreach (var result in results)
+{
+    report.AppendLine("EXPORT_RESULT: " + result.Success + " | " + result.ObjectPath);
+
+    if (result.DiskFilePaths is not null)
+        foreach (var path in result.DiskFilePaths)
+            report.AppendLine("EXPORTED_FILE: " + path);
+
+    if (result.Error is not null)
+        report.AppendLine("EXPORT_ERROR: " + result.Error);
+}
+
+var pngFiles = Directory.GetFiles(outputRoot, "*.png", SearchOption.AllDirectories);
+
+report.AppendLine();
+report.AppendLine("TARGET_PACKAGES: " + selectedFiles.Count);
+report.AppendLine("TEXTURE_EXPORTS: " + textures.Count);
+report.AppendLine("SUCCESSFUL_PNG_EXPORTS: " + successful);
+report.AppendLine("PNG_FILES_ON_DISK: " + pngFiles.Length);
+
+foreach (var path in pngFiles)
+    report.AppendLine("PNG: " + path);
+
+File.WriteAllText(
+    Path.Combine(outputRoot, "ChestIconExport_Report.txt"),
+    report.ToString(),
+    new UTF8Encoding(false));
+
+Console.WriteLine("TARGET_PACKAGES=" + selectedFiles.Count);
+Console.WriteLine("TEXTURE_EXPORTS=" + textures.Count);
+Console.WriteLine("SUCCESSFUL_PNG_EXPORTS=" + successful);
+Console.WriteLine("PNG_FILES_ON_DISK=" + pngFiles.Length);
+Console.WriteLine("OUTPUT=" + outputRoot);
+Console.WriteLine("REPORT=" + Path.Combine(outputRoot, "ChestIconExport_Report.txt"));
+
+foreach (var path in pngFiles)
+    Console.WriteLine("PNG=" + path);
+
+if (successful == 0 || pngFiles.Length == 0)
+    throw new InvalidOperationException("No PNG files were successfully exported.");
+
+static long ResolveMachOFileOffset(string path, ulong address, int length)
+{
+    using var stream = File.OpenRead(path);
+    using var reader = new BinaryReader(stream);
+
+    var header = reader.ReadBytes(32);
+    if (header.Length != 32 || BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(0, 4)) != 0xFEEDFACF)
+        throw new InvalidDataException("Expected little-endian 64-bit Mach-O.");
+
+    var commandCount = BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(16, 4));
+    var commandBytes = BinaryPrimitives.ReadUInt32LittleEndian(header.AsSpan(20, 4));
+    var position = 32L;
+
+    if (position + commandBytes > stream.Length)
+        throw new InvalidDataException("Mach-O load commands exceed file size.");
+
+    for (uint i = 0; i < commandCount; i++)
+    {
+        stream.Position = position;
+        var prefix = reader.ReadBytes(8);
+
+        if (prefix.Length != 8)
+            throw new InvalidDataException("Truncated Mach-O command.");
+
+        var command = BinaryPrimitives.ReadUInt32LittleEndian(prefix.AsSpan(0, 4));
+        var size = BinaryPrimitives.ReadUInt32LittleEndian(prefix.AsSpan(4, 4));
+
+        if (size < 8 || position + size > stream.Length)
+            throw new InvalidDataException("Invalid Mach-O command size.");
+
+        if (command == 0x19 && size >= 72)
+        {
+            stream.Position = position;
+            var segment = reader.ReadBytes(72);
+            var vmAddress = BinaryPrimitives.ReadUInt64LittleEndian(segment.AsSpan(24, 8));
+            var vmSize = BinaryPrimitives.ReadUInt64LittleEndian(segment.AsSpan(32, 8));
+            var fileOffset = BinaryPrimitives.ReadUInt64LittleEndian(segment.AsSpan(40, 8));
+            var fileSize = BinaryPrimitives.ReadUInt64LittleEndian(segment.AsSpan(48, 8));
+            var end = checked(address + (ulong)length);
+
+            if (address >= vmAddress &&
+                end <= checked(vmAddress + fileSize) &&
+                end <= checked(vmAddress + vmSize) &&
+                fileOffset + address - vmAddress + (ulong)length <= (ulong)stream.Length)
+                return checked((long)(fileOffset + address - vmAddress));
+        }
+
+        position += size;
+    }
+
+    throw new InvalidDataException("Mach-O address not found: 0x" + address.ToString("X"));
+}
+
+static byte[] ReadStaticKey(string path, ulong address, int length)
+{
+    var offset = ResolveMachOFileOffset(path, address, length);
+    using var stream = File.OpenRead(path);
+    stream.Position = offset;
+    var bytes = new byte[length];
+    stream.ReadExactly(bytes);
+    return bytes;
+}
+
+static void RequireFile(string path)
+{
+    if (!File.Exists(path))
+        throw new FileNotFoundException("Required file not found", path);
+}
