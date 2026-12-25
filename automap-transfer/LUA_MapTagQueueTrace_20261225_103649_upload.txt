@@ -1,0 +1,416 @@
+SILVER PALACE MAP TAG QUEUE TRACE
+MODE=READ_ONLY
+TIMESTAMP=2026-12-25T10:36:49.118849+01:00
+SOURCE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/map_lua_priority/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_s_CSM_M_Map.luac
+SOURCE_SHA256=4bc50a04488c027221887b98cc726de7a6842061ee6d31ecc85992db4208f3ac
+LUAC_VERSION=Lua 5.4.9  Copyright (C) 1994-2026 Lua.org, PUC-Rio
+FUNCTIONS_FOUND=6
+FUNCTIONS_MISSING=NONE
+
+========================================================================
+METHOD=SetTagDataDirect
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\s_CSM_M_Map.lua:616,637> (36 instructions at 0xc5b408a00)
+5 params, 12 slots, 1 upvalue, 7 locals, 14 constants, 0 functions
+	1	[623]	GETFIELD 	5 0 0	; "TagType2Config"
+	2	[623]	GETTABLE 	5 5 2
+	3	[623]	TEST     	5 1
+	4	[623]	JMP      	7	; to 12
+	5	[624]	GETTABUP 	5 0 1	; _ENV "_SP"
+	6	[624]	GETFIELD 	5 5 2	; "Logger"
+	7	[624]	GETFIELD 	5 5 3	; "LogError"
+	8	[624]	LOADK    	6 4	; "s_CSM_M_Map SetTagData TagType: %d not exist"
+	9	[624]	MOVE     	7 2
+	10	[624]	CALL     	5 3 1	; 2 in 0 out
+	11	[626]	RETURN0  	
+	12	[628]	SETFIELD 	0 5 6k	; "bNeedUpdate" true
+	13	[629]	SELF     	5 0 7k	; "GetOrCreateWorldMapData"
+	14	[629]	MOVE     	7 1
+	15	[629]	CALL     	5 3 2	; 2 in 1 out
+	16	[630]	SELF     	6 5 8k	; "SetMapTagData"
+	17	[630]	GETFIELD 	8 0 0	; "TagType2Config"
+	18	[630]	GETTABLE 	8 8 2
+	19	[630]	GETFIELD 	8 8 9	; "LayerType"
+	20	[630]	MOVE     	9 2
+	21	[630]	MOVE     	10 3
+	22	[630]	MOVE     	11 4
+	23	[630]	CALL     	6 6 2	; 5 in 1 out
+	24	[631]	TEST     	6 0
+	25	[631]	JMP      	7	; to 33
+	26	[632]	SETFIELD 	0 10 6k	; "bChangeUpdate" true
+	27	[633]	GETFIELD 	7 0 11	; "Delegate_MapTagSet"
+	28	[633]	SELF     	7 7 12k	; "Broadcast"
+	29	[633]	MOVE     	9 1
+	30	[633]	MOVE     	10 2
+	31	[633]	MOVE     	11 3
+	32	[633]	CALL     	7 5 1	; 4 in 0 out
+	33	[635]	SELF     	7 0 13k	; "RecoverTagParam"
+	34	[635]	MOVE     	9 4
+	35	[635]	CALL     	7 3 1	; 2 in 0 out
+	36	[637]	RETURN0  	
+constants (14) for 0xc5b408a00:
+	0	S	"TagType2Config"
+	1	S	"_SP"
+	2	S	"Logger"
+	3	S	"LogError"
+	4	S	"s_CSM_M_Map SetTagData TagType: %d not exist"
+	5	S	"bNeedUpdate"
+	6	B	true
+	7	S	"GetOrCreateWorldMapData"
+	8	S	"SetMapTagData"
+	9	S	"LayerType"
+	10	S	"bChangeUpdate"
+	11	S	"Delegate_MapTagSet"
+	12	S	"Broadcast"
+	13	S	"RecoverTagParam"
+locals (7) for 0xc5b408a00:
+	0	self	1	37
+	1	MapID	1	37
+	2	TagType	1	37
+	3	TagID	1	37
+	4	TagParam	1	37
+	5	MapData	16	37
+	6	bSetSucc	24	37
+upvalues (1) for 0xc5b408a00:
+	0	_ENV	0	0
+
+========================================================================
+METHOD=HandleAllQueueTag
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\s_CSM_M_Map.lua:1068,1075> (21 instructions at 0xc5b409f00)
+1 param, 8 slots, 0 upvalues, 9 locals, 4 constants, 0 functions
+	1	[1069]	LOADI    	1 1
+	2	[1069]	GETFIELD 	2 0 0	; "TagQueue"
+	3	[1069]	SELF     	2 2 1k	; "Length"
+	4	[1069]	CALL     	2 2 2	; 1 in 1 out
+	5	[1069]	LOADI    	3 1
+	6	[1069]	FORPREP  	1 3	; exit to 11
+	7	[1070]	SELF     	5 0 2k	; "HandleDequeueTag"
+	8	[1070]	GETFIELD 	7 0 0	; "TagQueue"
+	9	[1070]	CALL     	5 3 1	; 2 in 0 out
+	10	[1069]	FORLOOP  	1 4	; to 7
+	11	[1072]	LOADI    	1 1
+	12	[1072]	GETFIELD 	2 0 3	; "TagWhitelistQueue"
+	13	[1072]	SELF     	2 2 1k	; "Length"
+	14	[1072]	CALL     	2 2 2	; 1 in 1 out
+	15	[1072]	LOADI    	3 1
+	16	[1072]	FORPREP  	1 3	; exit to 21
+	17	[1073]	SELF     	5 0 2k	; "HandleDequeueTag"
+	18	[1073]	GETFIELD 	7 0 3	; "TagWhitelistQueue"
+	19	[1073]	CALL     	5 3 1	; 2 in 0 out
+	20	[1072]	FORLOOP  	1 4	; to 17
+	21	[1075]	RETURN0  	
+constants (4) for 0xc5b409f00:
+	0	S	"TagQueue"
+	1	S	"Length"
+	2	S	"HandleDequeueTag"
+	3	S	"TagWhitelistQueue"
+locals (9) for 0xc5b409f00:
+	0	self	1	22
+	1	(for state)	6	11
+	2	(for state)	6	11
+	3	(for state)	6	11
+	4	i	7	10
+	5	(for state)	16	21
+	6	(for state)	16	21
+	7	(for state)	16	21
+	8	i	17	20
+upvalues (0) for 0xc5b409f00:
+
+========================================================================
+METHOD=HandleDequeueTag
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\s_CSM_M_Map.lua:1077,1101> (58 instructions at 0xc5b409f80)
+2 params, 10 slots, 1 upvalue, 4 locals, 24 constants, 0 functions
+	1	[1078]	SELF     	2 1 0k	; "Dequeue"
+	2	[1078]	CALL     	2 2 2	; 1 in 1 out
+	3	[1079]	TEST     	2 0
+	4	[1079]	JMP      	53	; to 58
+	5	[1080]	SETFIELD 	0 1 2k	; "bNeedUpdate" true
+	6	[1081]	GETFIELD 	3 0 3	; "TagQueueCache"
+	7	[1081]	GETTABLE 	3 3 2
+	8	[1082]	TEST     	3 0
+	9	[1082]	JMP      	42	; to 52
+	10	[1083]	GETFIELD 	4 0 3	; "TagQueueCache"
+	11	[1083]	SETTABLE 	4 2 4k	; nil
+	12	[1084]	GETFIELD 	4 3 5	; "bRemove"
+	13	[1084]	EQK      	4 2 0	; true
+	14	[1084]	JMP      	7	; to 22
+	15	[1085]	SELF     	4 0 6k	; "RemoveTagDataDirect"
+	16	[1086]	GETFIELD 	6 3 7	; "MapID"
+	17	[1086]	GETFIELD 	7 3 8	; "TagType"
+	18	[1086]	GETFIELD 	8 3 9	; "TagID"
+	19	[1086]	GETFIELD 	9 3 10	; "bRemoveTrack"
+	20	[1085]	CALL     	4 6 1	; 5 in 0 out
+	21	[1086]	JMP      	25	; to 47
+	22	[1088]	SELF     	4 0 11k	; "SetTagDataDirect"
+	23	[1089]	GETFIELD 	6 3 7	; "MapID"
+	24	[1089]	GETFIELD 	7 3 8	; "TagType"
+	25	[1089]	GETFIELD 	8 3 9	; "TagID"
+	26	[1089]	GETFIELD 	9 3 12	; "TagParam"
+	27	[1088]	CALL     	4 6 1	; 5 in 0 out
+	28	[1090]	GETFIELD 	4 3 13	; "bNeedTrack"
+	29	[1090]	EQK      	4 2 0	; true
+	30	[1090]	JMP      	7	; to 38
+	31	[1091]	SELF     	4 0 14k	; "SetTrackTagDirect"
+	32	[1091]	GETFIELD 	6 3 15	; "TrackType"
+	33	[1091]	GETFIELD 	7 3 7	; "MapID"
+	34	[1091]	GETFIELD 	8 3 8	; "TagType"
+	35	[1091]	GETFIELD 	9 3 9	; "TagID"
+	36	[1091]	CALL     	4 6 1	; 5 in 0 out
+	37	[1091]	JMP      	9	; to 47
+	38	[1092]	GETFIELD 	4 3 13	; "bNeedTrack"
+	39	[1092]	EQK      	4 16 0	; false
+	40	[1092]	JMP      	6	; to 47
+	41	[1093]	SELF     	4 0 17k	; "InternalRemoveTrackTag"
+	42	[1093]	GETFIELD 	6 3 7	; "MapID"
+	43	[1093]	GETFIELD 	7 3 8	; "TagType"
+	44	[1093]	GETFIELD 	8 3 9	; "TagID"
+	45	[1093]	LOADTRUE 	9
+	46	[1093]	CALL     	4 6 1	; 5 in 0 out
+	47	[1096]	GETFIELD 	4 0 18	; "QueueItemPool"
+	48	[1096]	SELF     	4 4 19k	; "PushObject"
+	49	[1096]	MOVE     	6 3
+	50	[1096]	CALL     	4 3 1	; 2 in 0 out
+	51	[1096]	JMP      	6	; to 58
+	52	[1098]	GETTABUP 	4 0 20	; _ENV "_SP"
+	53	[1098]	GETFIELD 	4 4 21	; "Logger"
+	54	[1098]	GETFIELD 	4 4 22	; "LogWarn"
+	55	[1098]	LOADK    	5 23	; "s_CSM_M_Map OnCoreTick TagSign: %s not exist in TagQueueCache"
+	56	[1098]	MOVE     	6 2
+	57	[1098]	CALL     	4 3 1	; 2 in 0 out
+	58	[1101]	RETURN0  	
+constants (24) for 0xc5b409f80:
+	0	S	"Dequeue"
+	1	S	"bNeedUpdate"
+	2	B	true
+	3	S	"TagQueueCache"
+	4	N	nil
+	5	S	"bRemove"
+	6	S	"RemoveTagDataDirect"
+	7	S	"MapID"
+	8	S	"TagType"
+	9	S	"TagID"
+	10	S	"bRemoveTrack"
+	11	S	"SetTagDataDirect"
+	12	S	"TagParam"
+	13	S	"bNeedTrack"
+	14	S	"SetTrackTagDirect"
+	15	S	"TrackType"
+	16	B	false
+	17	S	"InternalRemoveTrackTag"
+	18	S	"QueueItemPool"
+	19	S	"PushObject"
+	20	S	"_SP"
+	21	S	"Logger"
+	22	S	"LogWarn"
+	23	S	"s_CSM_M_Map OnCoreTick TagSign: %s not exist in TagQueueCache"
+locals (4) for 0xc5b409f80:
+	0	self	1	59
+	1	TagQueue	1	59
+	2	TagSign	3	59
+	3	CacheItem	8	58
+upvalues (1) for 0xc5b409f80:
+	0	_ENV	0	0
+
+========================================================================
+METHOD=GetTagInfoWrap
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\s_CSM_M_Map.lua:1118,1137> (33 instructions at 0xc5b40a180)
+3 params, 11 slots, 0 upvalues, 8 locals, 8 constants, 0 functions
+	1	[1120]	SELF     	3 0 0k	; "IsNeedRefreshTag"
+	2	[1120]	MOVE     	5 1
+	3	[1120]	MOVE     	6 2
+	4	[1120]	CALL     	3 4 2	; 3 in 1 out
+	5	[1120]	TEST     	3 1
+	6	[1120]	JMP      	2	; to 9
+	7	[1122]	LOADNIL  	3 0	; 1 out
+	8	[1122]	RETURN1  	3
+	9	[1125]	LOADI    	3 0
+	10	[1125]	LOADI    	4 0
+	11	[1126]	GETFIELD 	5 2 1	; "bNeedShowRange"
+	12	[1126]	TEST     	5 0
+	13	[1126]	JMP      	12	; to 26
+	14	[1127]	SELF     	5 0 2k	; "IsNeedShowTagRange"
+	15	[1127]	MOVE     	7 2
+	16	[1127]	CALL     	5 3 3	; 2 in 2 out
+	17	[1128]	TEST     	5 0
+	18	[1128]	JMP      	6	; to 25
+	19	[1129]	SELF     	7 1 3k	; "SizeWorldToMap"
+	20	[1129]	GETFIELD 	9 2 4	; "SizeX"
+	21	[1129]	GETFIELD 	10 2 5	; "SizeY"
+	22	[1129]	CALL     	7 4 3	; 3 in 2 out
+	23	[1129]	MOVE     	4 8
+	24	[1129]	MOVE     	3 7
+	25	[1131]	SETFIELD 	2 6 6	; "bNeedCloseTrack"
+	26	[1134]	SELF     	5 0 7k	; "MakeTagInfoWrap"
+	27	[1134]	MOVE     	7 1
+	28	[1134]	MOVE     	8 2
+	29	[1134]	MOVE     	9 3
+	30	[1134]	MOVE     	10 4
+	31	[1134]	CALL     	5 6 2	; 5 in 1 out
+	32	[1136]	RETURN1  	5
+	33	[1137]	RETURN0  	
+constants (8) for 0xc5b40a180:
+	0	S	"IsNeedRefreshTag"
+	1	S	"bNeedShowRange"
+	2	S	"IsNeedShowTagRange"
+	3	S	"SizeWorldToMap"
+	4	S	"SizeX"
+	5	S	"SizeY"
+	6	S	"bNeedCloseTrack"
+	7	S	"MakeTagInfoWrap"
+locals (8) for 0xc5b40a180:
+	0	self	1	34
+	1	MapStatus	1	34
+	2	TagInfo	1	34
+	3	RangeMapSizeX	11	34
+	4	RangeMapSizeY	11	34
+	5	bInRange	17	26
+	6	bNeedCloseTrack	17	26
+	7	TagInfoWrap	32	34
+upvalues (0) for 0xc5b40a180:
+
+========================================================================
+METHOD=MakeTagInfoWrap
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\s_CSM_M_Map.lua:1141,1151> (33 instructions at 0xc5b40a300)
+5 params, 10 slots, 1 upvalue, 6 locals, 13 constants, 0 functions
+	1	[1142]	GETFIELD 	5 0 0	; "TagWrapCacheMapTypeRecord"
+	2	[1142]	GETFIELD 	6 1 1	; "MapType"
+	3	[1142]	GETTABLE 	5 5 6
+	4	[1142]	GETFIELD 	6 2 2	; "TagSign"
+	5	[1142]	GETTABLE 	5 5 6
+	6	[1143]	TEST     	5 1
+	7	[1143]	JMP      	9	; to 17
+	8	[1144]	GETFIELD 	6 0 3	; "TagWrapPool"
+	9	[1144]	SELF     	6 6 4k	; "PopObject"
+	10	[1144]	CALL     	6 2 2	; 1 in 1 out
+	11	[1144]	MOVE     	5 6
+	12	[1145]	GETFIELD 	6 0 0	; "TagWrapCacheMapTypeRecord"
+	13	[1145]	GETFIELD 	7 1 1	; "MapType"
+	14	[1145]	GETTABLE 	6 6 7
+	15	[1145]	GETFIELD 	7 2 2	; "TagSign"
+	16	[1145]	SETTABLE 	6 7 5
+	17	[1147]	SETFIELD 	5 5 2	; "TagInfo"
+	18	[1148]	SELF     	6 1 8k	; "PosWorldToMap"
+	19	[1148]	GETFIELD 	8 2 9	; "LocationX"
+	20	[1148]	GETFIELD 	9 2 10	; "LocationY"
+	21	[1148]	CALL     	6 4 3	; 3 in 2 out
+	22	[1148]	SETFIELD 	5 7 7	; "MapPosY"
+	23	[1148]	SETFIELD 	5 6 6	; "MapPosX"
+	24	[1149]	GETUPVAL 	6 0	; MathCeil
+	25	[1149]	MOVE     	7 3
+	26	[1149]	CALL     	6 2 2	; 1 in 1 out
+	27	[1149]	GETUPVAL 	7 0	; MathCeil
+	28	[1149]	MOVE     	8 4
+	29	[1149]	CALL     	7 2 2	; 1 in 1 out
+	30	[1149]	SETFIELD 	5 12 7	; "RangeY"
+	31	[1149]	SETFIELD 	5 11 6	; "RangeX"
+	32	[1150]	RETURN1  	5
+	33	[1151]	RETURN0  	
+constants (13) for 0xc5b40a300:
+	0	S	"TagWrapCacheMapTypeRecord"
+	1	S	"MapType"
+	2	S	"TagSign"
+	3	S	"TagWrapPool"
+	4	S	"PopObject"
+	5	S	"TagInfo"
+	6	S	"MapPosX"
+	7	S	"MapPosY"
+	8	S	"PosWorldToMap"
+	9	S	"LocationX"
+	10	S	"LocationY"
+	11	S	"RangeX"
+	12	S	"RangeY"
+locals (6) for 0xc5b40a300:
+	0	self	1	34
+	1	MapStatus	1	34
+	2	TagInfo	1	34
+	3	RangeMapSizeX	1	34
+	4	RangeMapSizeY	1	34
+	5	TagInfoWrap	6	34
+upvalues (1) for 0xc5b40a300:
+	0	MathCeil	1	8
+
+========================================================================
+METHOD=IsNeedRefreshTag
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\s_CSM_M_Map.lua:1172,1190> (53 instructions at 0xc5b40a400)
+3 params, 6 slots, 3 upvalues, 4 locals, 14 constants, 0 functions
+	1	[1173]	SELF     	3 2 0k	; "IsLocationValid"
+	2	[1173]	CALL     	3 2 2	; 1 in 1 out
+	3	[1173]	TEST     	3 0
+	4	[1173]	JMP      	6	; to 11
+	5	[1173]	GETFIELD 	3 0 1	; "MapTagUnlock"
+	6	[1173]	SELF     	3 3 2k	; "IsTagUnlockCanShow"
+	7	[1173]	MOVE     	5 2
+	8	[1173]	CALL     	3 3 2	; 2 in 1 out
+	9	[1173]	TEST     	3 1
+	10	[1173]	JMP      	2	; to 13
+	11	[1174]	LOADFALSE	3
+	12	[1174]	RETURN1  	3
+	13	[1176]	GETFIELD 	3 0 3	; "TagType2Config"
+	14	[1176]	GETFIELD 	4 2 4	; "TagType"
+	15	[1176]	GETTABLE 	3 3 4
+	16	[1177]	GETFIELD 	4 3 5	; "ShowInBigMap"
+	17	[1177]	TEST     	4 1
+	18	[1177]	JMP      	6	; to 25
+	19	[1177]	GETFIELD 	4 1 6	; "MapType"
+	20	[1177]	GETUPVAL 	5 0	; BigMapEnum
+	21	[1177]	EQ       	4 5 0
+	22	[1177]	JMP      	2	; to 25
+	23	[1178]	LOADFALSE	4
+	24	[1178]	RETURN1  	4
+	25	[1180]	GETFIELD 	4 3 7	; "ShowInMiniMap"
+	26	[1180]	TEST     	4 1
+	27	[1180]	JMP      	6	; to 34
+	28	[1180]	GETFIELD 	4 1 6	; "MapType"
+	29	[1180]	GETUPVAL 	5 1	; MiniMapEnum
+	30	[1180]	EQ       	4 5 0
+	31	[1180]	JMP      	2	; to 34
+	32	[1181]	LOADFALSE	4
+	33	[1181]	RETURN1  	4
+	34	[1184]	GETFIELD 	4 1 6	; "MapType"
+	35	[1184]	GETUPVAL 	5 1	; MiniMapEnum
+	36	[1184]	EQ       	4 5 0
+	37	[1184]	JMP      	13	; to 51
+	38	[1185]	GETFIELD 	4 2 4	; "TagType"
+	39	[1185]	GETTABUP 	5 2 8	; _ENV "_SP"
+	40	[1185]	GETFIELD 	5 5 9	; "DataManager"
+	41	[1185]	GETFIELD 	5 5 10	; "DataEnumTypeConfig"
+	42	[1185]	GETFIELD 	5 5 11	; "MapTagType"
+	43	[1185]	GETFIELD 	5 5 12	; "CoreCollectionTrack"
+	44	[1185]	EQ       	4 5 0
+	45	[1185]	JMP      	5	; to 51
+	46	[1186]	GETFIELD 	4 2 13	; "bTrack"
+	47	[1186]	TEST     	4 1
+	48	[1186]	JMP      	2	; to 51
+	49	[1187]	LOADFALSE	4
+	50	[1187]	RETURN1  	4
+	51	[1189]	LOADTRUE 	4
+	52	[1189]	RETURN1  	4
+	53	[1190]	RETURN0  	
+constants (14) for 0xc5b40a400:
+	0	S	"IsLocationValid"
+	1	S	"MapTagUnlock"
+	2	S	"IsTagUnlockCanShow"
+	3	S	"TagType2Config"
+	4	S	"TagType"
+	5	S	"ShowInBigMap"
+	6	S	"MapType"
+	7	S	"ShowInMiniMap"
+	8	S	"_SP"
+	9	S	"DataManager"
+	10	S	"DataEnumTypeConfig"
+	11	S	"MapTagType"
+	12	S	"CoreCollectionTrack"
+	13	S	"bTrack"
+locals (4) for 0xc5b40a400:
+	0	self	1	54
+	1	MapStatus	1	54
+	2	TagInfo	1	54
+	3	TagCfg	16	54
+upvalues (3) for 0xc5b40a400:
+	0	BigMapEnum	1	7
+	1	MiniMapEnum	1	6
+	2	_ENV	0	0
+
+GAME_FILES_MODIFIED=False
+GAME_MEMORY_MODIFIED=False
+RESULT=MAP_TAG_QUEUE_CALL_CHAIN
+RUN_STATUS=PASS
