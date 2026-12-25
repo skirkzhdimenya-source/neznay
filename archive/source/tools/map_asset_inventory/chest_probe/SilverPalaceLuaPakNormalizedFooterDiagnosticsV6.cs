@@ -218,7 +218,7 @@ foreach (var source in prepared)
     }
 
     var info = reader.Info;
-    var footerHashMatches = Convert.ToHexString(info.IndexHash.Hash) == source.IndexHash;
+    var footerHashMatches = info.IndexHash.ToString() == source.IndexHash;
     var infoMatches = info.IndexOffset >= 0 &&
                       info.IndexSize >= 0 &&
                       (ulong)info.IndexOffset == source.IndexOffset &&
