@@ -576,3 +576,15 @@ Added V8 local analysis:
 - If Git and Cargo are available, it clones/builds the pinned tool and attempts disassembly plus decompilation to a separate analysis directory. Inputs remain the V7 exports; no original game files are modified.
 
 Next action: run V8 from `~/neznay` after pulling `main`; inspect its decompiler output/errors and compare the embedded/default key fingerprints.
+
+
+## V8 compile correction — 2026-12-25
+
+The first user-side V8 build stopped at CS1929 on the Lua signature check because the inline collection expression in `Span<byte>.SequenceEqual([...])` did not infer byte element type on the user's compiler.
+
+Fixed in commit `897de9798a82b2c21064f9750745c5385ae57284`:
+- Declare `ReadOnlySpan<byte> luacSignature = [0x1B, 0x4C, 0x75, 0x61]`.
+- Compare with `SequenceEqual(luacSignature)`.
+- No other analysis logic or source assets changed.
+
+Next: pull `main` and rerun V8. The local Rust clone/build was never reached in the failed run.
