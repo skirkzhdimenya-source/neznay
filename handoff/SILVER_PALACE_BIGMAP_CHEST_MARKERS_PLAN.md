@@ -166,9 +166,21 @@ The marker scan searches for ASCII strings only. It did not find `101033` in the
 4. Trace `IsNeedRefreshTag` and the `ShowInBigMap` condition in `s_CSM_M_Map.luac`; then connect the TagType/IconID data path to the collection-system chunk.
 5. Only after identifying format and call path decide whether to use decompiled logic for analysis or a native runtime exception. No Lua buffer rewriting or code injection at this stage.
 
-## Current next action
+## Latest extraction inventory — 2026-12-25 15:02
 
-Inspect the existing `SilverPalaceMapInventory` CUE4Parse/sptool workflow and export the three exact `ScriptBytecode/MOBILE` chunks without changing any game files.
+A read-only filesystem scan was run. No loose copies of the three target `.luac` files were found in the app, game Documents, `SilverPalaceMapInventory`, or `neznay`. This is expected: runtime paths identify chunks inside mounted Pak/IoStore containers, not loose files.
+
+The scan found the existing exporter project:
+`~/SilverPalaceMapInventory/chest_probe/MapLuaModuleExport.csproj`
+along with related map/UI CUE4Parse exporter projects. Do not write a replacement exporter until the existing source and CLI are inspected.
+
+Current installed content visible in the inventory:
+- `PersistentDownloadDir/Paks/Normal-1.0.0.35-001` is present.
+- `PersistentDownloadDir/Paks/Base-1.0.0.34-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_21_p.pak` is present.
+- The app bundle also contains `cookeddata/silverpalace/content/paks/pakchunk0_scriptrelease-iosclient.pak` and matching base/logic/table data containers.
+- Several older patch directories are also present. The exporter must use the active key list/mount rules and avoid silently selecting an old chunk copy.
+
+Next action: inspect `MapLuaModuleExport.csproj`, its source files and argument parsing. Then reuse its established AES/VFS mounting workflow to export exactly the three runtime chunk paths. Preserve the active archives unchanged and report each extracted file's source container, size, first 32 bytes and SHA-256.
 
 ## Progress update — 2026-12-25 14:31
 
