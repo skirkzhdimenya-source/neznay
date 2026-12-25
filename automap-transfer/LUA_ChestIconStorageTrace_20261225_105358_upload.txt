@@ -1,0 +1,423 @@
+SILVER PALACE CHEST ICON STORAGE TRACE
+MODE=READ_ONLY
+TIMESTAMP=2026-12-25T10:53:59.873793+01:00
+ROOT=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe
+LUA_FILES_VISITED=7302
+CANDIDATES_FOUND=2
+METHODS_REQUESTED=CreateLayer;GetLayer;GetOrCreateWorldMapData;GetTagInfoWrap;IsNeedRefreshTag;QueryLayerMiniMapTagData;QueryLayerTagsData;SetLayerTagData;SetMapTagData;SetTagData;SetTagDataDirect
+
+============================================================================
+CANDIDATE=1
+FILE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_Common_Map_MapLayerBase.luac
+SIZE=6675
+SHA256=70c4c1b9e00b54ef025b957995a314e00553d283e47db29bc053b8bc91a85588
+MATCH_TERMS=SetLayerTagData;QueryLayerTagsData;QueryLayerMiniMapTagData
+LUAC_RETURN_CODE=0
+MATCHED_METHODS=3
+
+--- METHOD=SetLayerTagData
+FUNCTION_PTR=0x104d644f0
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\lt_Common_Map_MapLayerBase.lua:36,56> (49 instructions at 0x104d644f0)
+4 params, 12 slots, 0 upvalues, 6 locals, 12 constants, 0 functions
+	1	[37]	GETFIELD 	4 3 0	; "TagSign"
+	2	[38]	LOADNIL  	5 0	; 1 out
+	3	[39]	GETFIELD 	6 0 1	; "LayerTags"
+	4	[39]	GETTABLE 	6 6 4
+	5	[39]	EQK      	6 2 0	; nil
+	6	[39]	JMP      	18	; to 25
+	7	[40]	SELF     	6 0 3k	; "MakeTagInfo"
+	8	[40]	GETFIELD 	8 0 4	; "MapID"
+	9	[40]	MOVE     	9 1
+	10	[40]	MOVE     	10 2
+	11	[40]	MOVE     	11 4
+	12	[40]	CALL     	6 6 2	; 5 in 1 out
+	13	[40]	MOVE     	5 6
+	14	[41]	GETFIELD 	6 0 1	; "LayerTags"
+	15	[41]	GETFIELD 	7 5 0	; "TagSign"
+	16	[41]	SETTABLE 	6 7 5
+	17	[42]	SELF     	6 5 5k	; "UpdateParam"
+	18	[42]	GETFIELD 	8 0 6	; "MapSys"
+	19	[42]	MOVE     	9 3
+	20	[42]	CALL     	6 4 1	; 3 in 0 out
+	21	[43]	SELF     	6 0 7k	; "OnAddToLayer"
+	22	[43]	MOVE     	8 5
+	23	[43]	CALL     	6 3 1	; 2 in 0 out
+	24	[43]	JMP      	10	; to 35
+	25	[45]	GETFIELD 	6 0 1	; "LayerTags"
+	26	[45]	GETTABLE 	5 6 4
+	27	[46]	SELF     	6 0 8k	; "CheckNeedRefreshMiniGrid"
+	28	[46]	MOVE     	8 5
+	29	[46]	MOVE     	9 3
+	30	[46]	CALL     	6 4 1	; 3 in 0 out
+	31	[47]	SELF     	6 5 5k	; "UpdateParam"
+	32	[47]	GETFIELD 	8 0 6	; "MapSys"
+	33	[47]	MOVE     	9 3
+	34	[47]	CALL     	6 4 1	; 3 in 0 out
+	35	[49]	GETFIELD 	6 0 9	; "MiniMapTags"
+	36	[49]	GETFIELD 	7 5 0	; "TagSign"
+	37	[49]	GETTABLE 	6 6 7
+	38	[49]	TEST     	6 1
+	39	[49]	JMP      	4	; to 44
+	40	[51]	SELF     	6 0 10k	; "TryAddTagToMiniMap"
+	41	[51]	MOVE     	8 5
+	42	[51]	CALL     	6 3 1	; 2 in 0 out
+	43	[51]	JMP      	3	; to 47
+	44	[53]	SELF     	6 0 11k	; "UpdateTagInMiniMap"
+	45	[53]	MOVE     	8 5
+	46	[53]	CALL     	6 3 1	; 2 in 0 out
+	47	[55]	LOADTRUE 	6
+	48	[55]	RETURN1  	6
+	49	[56]	RETURN0  	
+constants (12) for 0x104d644f0:
+	0	S	"TagSign"
+	1	S	"LayerTags"
+	2	N	nil
+	3	S	"MakeTagInfo"
+	4	S	"MapID"
+	5	S	"UpdateParam"
+	6	S	"MapSys"
+	7	S	"OnAddToLayer"
+	8	S	"CheckNeedRefreshMiniGrid"
+	9	S	"MiniMapTags"
+	10	S	"TryAddTagToMiniMap"
+	11	S	"UpdateTagInMiniMap"
+locals (6) for 0x104d644f0:
+	0	self	1	50
+	1	TagType	1	50
+	2	TagID	1	50
+	3	TagParam	1	50
+	4	TagSign	2	50
+	5	TagInfo	3	50
+upvalues (0) for 0x104d644f0:
+
+--- METHOD=QueryLayerTagsData
+FUNCTION_PTR=0xb27010000
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\lt_Common_Map_MapLayerBase.lua:185,205> (51 instructions at 0xb27010000)
+7 params, 17 slots, 2 upvalues, 14 locals, 15 constants, 0 functions
+	1	[187]	GETFIELD 	7 0 0	; "ZoomLevel2GridID"
+	2	[187]	GETTABLE 	7 7 1
+	3	[188]	TEST     	7 1
+	4	[188]	JMP      	8	; to 13
+	5	[189]	GETTABUP 	8 0 1	; _ENV "_SP"
+	6	[189]	GETFIELD 	8 8 2	; "Logger"
+	7	[189]	GETFIELD 	8 8 3	; "LogError"
+	8	[189]	LOADK    	9 4	; "lt_Common_Map_MapLayerBase:QueryLayerTagsData no GridID, LayerType: %q, ZoomLevel: %q"
+	9	[189]	GETFIELD 	10 0 5	; "LayerType"
+	10	[189]	MOVE     	11 1
+	11	[189]	CALL     	8 4 1	; 3 in 0 out
+	12	[191]	RETURN0  	
+	13	[193]	GETFIELD 	8 0 6	; "MapSys"
+	14	[193]	GETFIELD 	8 8 7	; "CppMapSystem"
+	15	[193]	SELF     	8 8 8k	; "QueryTagsData"
+	16	[193]	MOVE     	10 7
+	17	[193]	MOVE     	11 2
+	18	[193]	MOVE     	12 3
+	19	[193]	MOVE     	13 4
+	20	[193]	MOVE     	14 5
+	21	[193]	CALL     	8 7 1	; 6 in 0 out
+	22	[194]	GETFIELD 	8 0 6	; "MapSys"
+	23	[194]	GETFIELD 	8 8 7	; "CppMapSystem"
+	24	[194]	GETFIELD 	8 8 9	; "QueryTagUIDsResult"
+	25	[195]	LOADNIL  	9 0	; 1 out
+	26	[196]	GETTABUP 	10 0 1	; _ENV "_SP"
+	27	[196]	GETFIELD 	10 10 10	; "SPUtil"
+	28	[196]	GETFIELD 	10 10 11	; "ResetTable"
+	29	[196]	GETUPVAL 	11 1	; RecordQueryTagUIDMap
+	30	[196]	CALL     	10 2 1	; 1 in 0 out
+	31	[197]	LOADI    	10 1
+	32	[197]	SELF     	11 8 12k	; "Num"
+	33	[197]	CALL     	11 2 2	; 1 in 1 out
+	34	[197]	LOADI    	12 1
+	35	[197]	FORPREP  	10 14	; exit to 51
+	36	[198]	SELF     	14 8 13k	; "Get"
+	37	[198]	MOVE     	16 13
+	38	[198]	CALL     	14 3 2	; 2 in 1 out
+	39	[198]	MOVE     	9 14
+	40	[199]	GETUPVAL 	14 1	; RecordQueryTagUIDMap
+	41	[199]	GETTABLE 	14 14 9
+	42	[199]	TEST     	14 1
+	43	[199]	JMP      	6	; to 50
+	44	[200]	GETUPVAL 	14 1	; RecordQueryTagUIDMap
+	45	[200]	SETTABLE 	14 9 14k	; true
+	46	[201]	LEN      	14 6
+	47	[201]	ADDI     	14 14 1
+	48	[201]	MMBINI   	14 1 6 0	; __add
+	49	[201]	SETTABLE 	6 14 9
+	50	[197]	FORLOOP  	10 15	; to 36
+	51	[205]	RETURN0  	
+constants (15) for 0xb27010000:
+	0	S	"ZoomLevel2GridID"
+	1	S	"_SP"
+	2	S	"Logger"
+	3	S	"LogError"
+	4	S	"lt_Common_Map_MapLayerBase:QueryLayerTagsData no GridID, LayerType: %q, ZoomLevel: %q"
+	5	S	"LayerType"
+	6	S	"MapSys"
+	7	S	"CppMapSystem"
+	8	S	"QueryTagsData"
+	9	S	"QueryTagUIDsResult"
+	10	S	"SPUtil"
+	11	S	"ResetTable"
+	12	S	"Num"
+	13	S	"Get"
+	14	B	true
+locals (14) for 0xb27010000:
+	0	self	1	52
+	1	CurZoomLevel	1	52
+	2	PosX	1	52
+	3	PosY	1	52
+	4	SizeX	1	52
+	5	SizeY	1	52
+	6	OutTagUIDList	1	52
+	7	GridID	3	52
+	8	TagUIDs	25	52
+	9	TagUID	26	52
+	10	(for state)	35	51
+	11	(for state)	35	51
+	12	(for state)	35	51
+	13	i	36	50
+upvalues (2) for 0xb27010000:
+	0	_ENV	0	0
+	1	RecordQueryTagUIDMap	1	2
+
+--- METHOD=QueryLayerMiniMapTagData
+FUNCTION_PTR=0xb27010080
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\lt_Common_Map_MapLayerBase.lua:207,225> (54 instructions at 0xb27010080)
+6 params, 15 slots, 2 upvalues, 18 locals, 13 constants, 0 functions
+	1	[208]	GETFIELD 	6 0 0	; "MiniGridID"
+	2	[208]	TEST     	6 0
+	3	[208]	JMP      	39	; to 43
+	4	[209]	GETFIELD 	6 0 1	; "MapSys"
+	5	[209]	GETFIELD 	6 6 2	; "CppMapSystem"
+	6	[209]	SELF     	6 6 3k	; "QueryMapMiniGridTagsData"
+	7	[209]	GETFIELD 	8 0 0	; "MiniGridID"
+	8	[209]	MOVE     	9 1
+	9	[209]	MOVE     	10 2
+	10	[209]	MOVE     	11 3
+	11	[209]	MOVE     	12 4
+	12	[209]	CALL     	6 7 1	; 6 in 0 out
+	13	[210]	GETFIELD 	6 0 1	; "MapSys"
+	14	[210]	GETFIELD 	6 6 2	; "CppMapSystem"
+	15	[210]	GETFIELD 	6 6 4	; "QueryTagUIDsResult"
+	16	[211]	LOADNIL  	7 0	; 1 out
+	17	[212]	GETTABUP 	8 0 5	; _ENV "_SP"
+	18	[212]	GETFIELD 	8 8 6	; "SPUtil"
+	19	[212]	GETFIELD 	8 8 7	; "ResetTable"
+	20	[212]	GETUPVAL 	9 1	; RecordQueryTagUIDMap
+	21	[212]	CALL     	8 2 1	; 1 in 0 out
+	22	[213]	LOADI    	8 1
+	23	[213]	SELF     	9 6 8k	; "Num"
+	24	[213]	CALL     	9 2 2	; 1 in 1 out
+	25	[213]	LOADI    	10 1
+	26	[213]	FORPREP  	8 14	; exit to 42
+	27	[214]	SELF     	12 6 9k	; "Get"
+	28	[214]	MOVE     	14 11
+	29	[214]	CALL     	12 3 2	; 2 in 1 out
+	30	[214]	MOVE     	7 12
+	31	[215]	GETUPVAL 	12 1	; RecordQueryTagUIDMap
+	32	[215]	GETTABLE 	12 12 7
+	33	[215]	TEST     	12 1
+	34	[215]	JMP      	6	; to 41
+	35	[216]	GETUPVAL 	12 1	; RecordQueryTagUIDMap
+	36	[216]	SETTABLE 	12 7 10k	; true
+	37	[217]	LEN      	12 5
+	38	[217]	ADDI     	12 12 1
+	39	[217]	MMBINI   	12 1 6 0	; __add
+	40	[217]	SETTABLE 	5 12 7
+	41	[213]	FORLOOP  	8 15	; to 27
+	42	[219]	JMP      	11	; to 54
+	43	[221]	GETTABUP 	6 0 11	; _ENV "pairs"
+	44	[221]	GETFIELD 	7 0 12	; "MiniMapTags"
+	45	[221]	CALL     	6 2 5	; 1 in 4 out
+	46	[221]	TFORPREP 	6 4	; to 51
+	47	[222]	LEN      	12 5
+	48	[222]	ADDI     	12 12 1
+	49	[222]	MMBINI   	12 1 6 0	; __add
+	50	[222]	SETTABLE 	5 12 10
+	51	[221]	TFORCALL 	6 2
+	52	[221]	TFORLOOP 	6 6	; to 47
+	53	[223]	CLOSE    	6
+	54	[225]	RETURN   	6 1 0k	; 0 out
+constants (13) for 0xb27010080:
+	0	S	"MiniGridID"
+	1	S	"MapSys"
+	2	S	"CppMapSystem"
+	3	S	"QueryMapMiniGridTagsData"
+	4	S	"QueryTagUIDsResult"
+	5	S	"_SP"
+	6	S	"SPUtil"
+	7	S	"ResetTable"
+	8	S	"Num"
+	9	S	"Get"
+	10	B	true
+	11	S	"pairs"
+	12	S	"MiniMapTags"
+locals (18) for 0xb27010080:
+	0	self	1	55
+	1	PosX	1	55
+	2	PosY	1	55
+	3	SizeX	1	55
+	4	SizeY	1	55
+	5	OutTagUIDList	1	55
+	6	TagUIDs	16	42
+	7	TagUID	17	42
+	8	(for state)	26	42
+	9	(for state)	26	42
+	10	(for state)	26	42
+	11	i	27	41
+	12	(for state)	46	53
+	13	(for state)	46	53
+	14	(for state)	46	53
+	15	(for state)	46	53
+	16	TagUID	47	51
+	17	_	47	51
+upvalues (2) for 0xb27010080:
+	0	_ENV	0	0
+	1	RecordQueryTagUIDMap	1	2
+
+============================================================================
+CANDIDATE=2
+FILE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_Common_Map_WorldMapData.luac
+SIZE=4896
+SHA256=0912967e4e1978ef2987c63da2ce1e44df8865d057eb0807dd68ddcab0222d8b
+MATCH_TERMS=SetLayerTagData;QueryLayerTagsData;QueryLayerMiniMapTagData
+LUAC_RETURN_CODE=0
+MATCHED_METHODS=3
+
+--- METHOD=GetLayer
+FUNCTION_PTR=0x100dfffb0
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\lt_Common_Map_WorldMapData.lua:24,26> (4 instructions at 0x100dfffb0)
+2 params, 3 slots, 0 upvalues, 2 locals, 1 constant, 0 functions
+	1	[25]	GETFIELD 	2 0 0	; "LayerData"
+	2	[25]	GETTABLE 	2 2 1
+	3	[25]	RETURN1  	2
+	4	[26]	RETURN0  	
+constants (1) for 0x100dfffb0:
+	0	S	"LayerData"
+locals (2) for 0x100dfffb0:
+	0	self	1	5
+	1	LayerType	1	5
+upvalues (0) for 0x100dfffb0:
+
+--- METHOD=CreateLayer
+FUNCTION_PTR=0x100e000b0
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\lt_Common_Map_WorldMapData.lua:29,38> (20 instructions at 0x100e000b0)
+2 params, 6 slots, 2 upvalues, 3 locals, 2 constants, 0 functions
+	1	[30]	LOADNIL  	2 0	; 1 out
+	2	[32]	GETUPVAL 	3 0	; LayerClassMap
+	3	[32]	GETTABLE 	3 3 1
+	4	[32]	TEST     	3 0
+	5	[32]	JMP      	8	; to 14
+	6	[33]	GETUPVAL 	3 0	; LayerClassMap
+	7	[33]	GETTABLE 	3 3 1
+	8	[33]	GETFIELD 	3 3 0	; "New"
+	9	[33]	GETFIELD 	4 0 1	; "MapID"
+	10	[33]	MOVE     	5 1
+	11	[33]	CALL     	3 3 2	; 2 in 1 out
+	12	[33]	MOVE     	2 3
+	13	[33]	JMP      	5	; to 19
+	14	[35]	GETTABUP 	3 1 0	; DefaultLayerClass "New"
+	15	[35]	GETFIELD 	4 0 1	; "MapID"
+	16	[35]	MOVE     	5 1
+	17	[35]	CALL     	3 3 2	; 2 in 1 out
+	18	[35]	MOVE     	2 3
+	19	[37]	RETURN1  	2
+	20	[38]	RETURN0  	
+constants (2) for 0x100e000b0:
+	0	S	"New"
+	1	S	"MapID"
+locals (3) for 0x100e000b0:
+	0	self	1	21
+	1	LayerType	1	21
+	2	LayerObj	2	21
+upvalues (2) for 0x100e000b0:
+	0	LayerClassMap	1	1
+	1	DefaultLayerClass	1	2
+
+--- METHOD=SetMapTagData
+FUNCTION_PTR=0x100e002c0
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\lt_Common_Map_WorldMapData.lua:40,57> (54 instructions at 0x100e002c0)
+5 params, 12 slots, 1 upvalue, 5 locals, 14 constants, 0 functions
+	1	[41]	GETFIELD 	5 0 0	; "MapSys"
+	2	[41]	GETFIELD 	5 5 1	; "LayerType2Config"
+	3	[41]	GETTABLE 	5 5 1
+	4	[41]	TEST     	5 1
+	5	[41]	JMP      	15	; to 21
+	6	[42]	GETTABUP 	5 0 2	; _ENV "_SP"
+	7	[42]	GETFIELD 	5 5 3	; "Logger"
+	8	[42]	GETFIELD 	5 5 4	; "LogError"
+	9	[43]	LOADK    	6 5	; "lt_Common_Map_WorldMapData SetMapTagData LayerType: %d not exist, TagType: %d, TagID: %d, TagParam: %s"
+	10	[44]	MOVE     	7 1
+	11	[44]	MOVE     	8 2
+	12	[44]	MOVE     	9 3
+	13	[44]	GETTABUP 	10 0 2	; _ENV "_SP"
+	14	[44]	GETFIELD 	10 10 6	; "SPUtil"
+	15	[44]	GETFIELD 	10 10 7	; "print_r_dump"
+	16	[44]	MOVE     	11 4
+	17	[44]	CALL     	10 2 0	; 1 in all out
+	18	[42]	CALL     	5 0 1	; all in 0 out
+	19	[45]	LOADFALSE	5
+	20	[45]	RETURN1  	5
+	21	[47]	GETFIELD 	5 0 8	; "LayerData"
+	22	[47]	GETTABLE 	5 5 1
+	23	[47]	TEST     	5 1
+	24	[47]	JMP      	21	; to 46
+	25	[48]	GETFIELD 	5 0 0	; "MapSys"
+	26	[48]	SELF     	5 5 9k	; "CanSetTagWhenLimitLayer"
+	27	[48]	MOVE     	7 2
+	28	[48]	CALL     	5 3 2	; 2 in 1 out
+	29	[48]	TEST     	5 1
+	30	[48]	JMP      	10	; to 41
+	31	[49]	GETTABUP 	5 0 2	; _ENV "_SP"
+	32	[49]	GETFIELD 	5 5 3	; "Logger"
+	33	[49]	GETFIELD 	5 5 10	; "LogFormat"
+	34	[50]	LOADK    	6 11	; "lt_Common_Map_WorldMapData SetMapTagData LayerType cannot create, LayerType: %d, TagType: %d, TagID: %d"
+	35	[51]	MOVE     	7 1
+	36	[51]	MOVE     	8 2
+	37	[51]	MOVE     	9 3
+	38	[49]	CALL     	5 5 1	; 4 in 0 out
+	39	[52]	LOADFALSE	5
+	40	[52]	RETURN1  	5
+	41	[54]	GETFIELD 	5 0 8	; "LayerData"
+	42	[54]	SELF     	6 0 12k	; "CreateLayer"
+	43	[54]	MOVE     	8 1
+	44	[54]	CALL     	6 3 2	; 2 in 1 out
+	45	[54]	SETTABLE 	5 1 6
+	46	[56]	GETFIELD 	5 0 8	; "LayerData"
+	47	[56]	GETTABLE 	5 5 1
+	48	[56]	SELF     	5 5 13k	; "SetLayerTagData"
+	49	[56]	MOVE     	7 2
+	50	[56]	MOVE     	8 3
+	51	[56]	MOVE     	9 4
+	52	[56]	TAILCALL 	5 5 0	; 4 in
+	53	[56]	RETURN   	5 0 0	; all out
+	54	[57]	RETURN0  	
+constants (14) for 0x100e002c0:
+	0	S	"MapSys"
+	1	S	"LayerType2Config"
+	2	S	"_SP"
+	3	S	"Logger"
+	4	S	"LogError"
+	5	S	"lt_Common_Map_WorldMapData SetMapTagData LayerType: %d not exist, TagType: %d, TagID: %d, TagParam: %s"
+	6	S	"SPUtil"
+	7	S	"print_r_dump"
+	8	S	"LayerData"
+	9	S	"CanSetTagWhenLimitLayer"
+	10	S	"LogFormat"
+	11	S	"lt_Common_Map_WorldMapData SetMapTagData LayerType cannot create, LayerType: %d, TagType: %d, TagID: %d"
+	12	S	"CreateLayer"
+	13	S	"SetLayerTagData"
+locals (5) for 0x100e002c0:
+	0	self	1	55
+	1	LayerType	1	55
+	2	TagType	1	55
+	3	TagID	1	55
+	4	TagParam	1	55
+upvalues (1) for 0x100e002c0:
+	0	_ENV	0	0
+
+WALK_ERRORS=0
+GAME_FILES_MODIFIED=False
+GAME_MEMORY_MODIFIED=False
+RESULT=CHEST_ICON_STORAGE_TRACE
+RUN_STATUS=PASS
