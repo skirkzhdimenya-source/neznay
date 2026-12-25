@@ -203,3 +203,19 @@ Next step: check that exact binary exists and execute `--help` to obtain the rea
 `~/SilverPalaceMapInventory/map_image_probe/s_CSM_M_MapStreaming_export_20261225_174748/AppBundle_Script_Release_SilverPalace_Content_ScriptBytecode_MOBILE_s_CSM_M_MapStreaming.luac`
 
 The module is Lua bytecode 5.4, 4,742 bytes, SHA-256 `c858a68484db0851a11960cb067515438d651ac3ef962148e8bddc3d5a29cbc7`. Its decompilation is not yet complete.
+## Existing decompiler CLI usage confirmed by the user (2026-12-25 17:50)
+
+Executable exists and runs at:
+`~/SilverPalaceMapInventory/tools/lua-decompiler-feef0240/target/release/cli`
+
+User ran `cli --help`; its exact usage is:
+`cli [OPTIONS] <INPUT_FILE> <OUTPUT_FILE>`
+
+Relevant options:
+- `--disassemble`
+- `--decompile`
+- `--dump-cfg`
+- `--deobfuscate` — decompile, then run all deobfuscation passes.
+- `--flatten` — CFG linearization for JMP-spaghetti binaries; can be combined with `--deobfuscate`.
+
+Next operation: reuse the already built executable with `--deobfuscate` against the confirmed `s_CSM_M_MapStreaming.luac` file; write to a new `.decompiled.lua` path. No Cargo rebuild. After success, record output byte count/line count and inspect the decompiled module for streaming, world partition, collection and map-tag APIs.
