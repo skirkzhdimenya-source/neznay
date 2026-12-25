@@ -1,8 +1,8 @@
 # Разделение репозиториев Silver Palace
 
-Дата: 2026-12-25
+Дата обновления: 2026-12-25
 
-Это правило является обязательной границей для всех последующих работ.
+Это обязательные правила размещения материалов и доступа к репозиториям.
 
 ## `skirkzhdimenya-source/neznay` — знания об оригинальной игре
 
@@ -30,6 +30,32 @@
 - диагностические варианты dylib, тесты, логи и отчёты о поведении модификации;
 - планы, handoff-документы и история реализации модификации.
 
+`SpMap` — полноценный репозиторий реализации и одновременно канал передачи файлов между ChatGPT и Mac пользователя. Это не write-only хранилище.
+
+## Доступ к содержимому SpMap
+
+Чтение и исследование `SpMap` разрешены. ChatGPT может:
+
+- просматривать дерево и структуру репозитория;
+- читать существующие файлы, в том числе исходники `.mm`, `.h`, скрипты сборки и отчёты;
+- выполнять поиск по файлам и анализировать их содержимое;
+- просматривать ветки, коммиты и историю изменений;
+- сравнивать версии и использовать уже сохранённые исходники без повторной загрузки от пользователя.
+
+Не просить пользователя повторно прикреплять файл, если он уже сохранён в `SpMap` и его можно прочитать оттуда.
+
+Разрешение на чтение само по себе не означает разрешение перезаписывать или удалять существующие материалы. По умолчанию новые артефакты и версии создаются под новыми путями/именами. Для изменения или удаления существующего файла требуется отдельное явное разрешение пользователя.
+
+## Обязательное сохранение исходников .mm
+
+Каждый новый или изменённый исходный файл Objective-C++ с расширением `.mm` из рабочей папки `~/SilverPalaceBigMapDylib/Bridge` обязательно сохранять в приватный репозиторий `skirkzhdimenya-source/SpMap`.
+
+- Каждый запуск снимка сохраняется в новой уникальной папке.
+- Не перезаписывать предыдущие снимки `.mm`.
+- В снимок включать все файлы `.mm`, находящиеся в Bridge на момент запуска команды, включая вложенные каталоги.
+- После загрузки сообщать число сохранённых файлов, путь снимка и commit SHA.
+- Перед анализом сначала использовать уже сохранённые в `SpMap` исходники; повторная загрузка от пользователя не нужна.
+
 ## Правило для материалов, которые затрагивают обе стороны
 
 Разделять такой материал на две независимые части:
@@ -42,16 +68,8 @@
 
 Перед добавлением новых файлов проверять, что выбран правильный репозиторий. При очистке сначала перенести и проверить целевую копию, затем удалить исходный смешанный/неподходящий файл. Не удалять игровые исследовательские данные только потому, что в названии встречается BigMap, Map или HUD.
 
+## Явное исключение — старый standalone macOS HUD
 
-## Explicit legacy exception — standalone macOS HUD
+Старый самостоятельный macOS HUD-проект Silver Palace остаётся в `neznay` по прямому решению пользователя. Это отдельная legacy-утилита, а не часть текущей BigMap dylib. В `neznay` остаются старые Swift/AppKit HUD, read-only C live-position reader, launch/stop/root helpers, README и исторические диагностические отчёты. Не переносить эти legacy-файлы в `SpMap` при очистке.
 
-The pre-existing standalone macOS Silver Palace HUD project remains in `neznay` by explicit user decision. This includes the legacy Swift/AppKit HUD, its read-only C live-position reader, launch/stop helpers, README and historical diagnostic feedback/reports.
-
-This is a preserved separate legacy utility, not part of the current BigMap dylib implementation. Do not move it to `SpMap` during repository cleanup. The V4.3 in-game BigMap Controller and all dylib-integrated UI remain in `SpMap`.
-
-
-## Explicit legacy HUD exception
-
-The older standalone macOS HUD is intentionally retained in `neznay` as a separate legacy utility, even though it is not game knowledge and is not part of the current dylib implementation. Keep its Swift HUD, read-only C position reader, launcher/root helpers and their historical diagnostics in `neznay`. Do not move these legacy files to `SpMap`.
-
-This exception does not apply to the new in-game BigMap Controller: its implementation, source, build and test artifacts belong exclusively in `SpMap`.
+Это исключение не распространяется на новый HUD/контроллер, интегрированный с BigMap dylib: его исходники, реализация, сборка и тестирование относятся к `SpMap`.
