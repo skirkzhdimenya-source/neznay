@@ -1,0 +1,1813 @@
+SILVER PALACE COLLECTION UI LUA DISASSEMBLY
+MODE=READ_ONLY
+TIMESTAMP=2026-12-25T10:32:29.168758+01:00
+FILE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_s_BW_CO_CollectionUISystem.luac
+FILE_SIZE=14599
+FILE_SHA256=c3eeb1dc1527f73a267e788e714b251b4f79a94c20a1b03df2ed45c2727c34f1
+LUAC_PATH=/opt/homebrew/opt/lua@5.4/bin/luac
+LUAC_VERSION=Lua 5.4.9  Copyright (C) 1994-2026 Lua.org, PUC-Rio
+DISASSEMBLY_RETURN_CODE=0
+DISASSEMBLY_STDERR=
+DISASSEMBLY_BEGIN
+
+main <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:0,0> (76 instructions at 0x103653420)
+0+ params, 6 slots, 1 upvalue, 5 locals, 38 constants, 30 functions
+	1	[1]	VARARGPREP	0
+	2	[2]	GETTABUP 	0 0 0	; _ENV "_SP"
+	3	[2]	GETFIELD 	0 0 1	; "MakeClass"
+	4	[2]	GETTABUP 	1 0 0	; _ENV "_SP"
+	5	[2]	GETFIELD 	1 1 2	; "CommonDefine"
+	6	[2]	GETFIELD 	1 1 3	; "LuaFilePath"
+	7	[2]	GETFIELD 	1 1 4	; "SubModuleSystemBase"
+	8	[2]	CALL     	0 2 2	; 1 in 1 out
+	9	[4]	LOADK    	1 5	; "[CollectionObjSystem][UI]"
+	10	[7]	GETTABUP 	2 0 6	; _ENV "require"
+	11	[7]	LOADK    	3 7	; "Module/MainModule_BigWorld/SM_BW_CollectionObject/SMC_BW_CollectionObject"
+	12	[7]	CALL     	2 2 2	; 1 in 1 out
+	13	[8]	GETTABUP 	3 0 6	; _ENV "require"
+	14	[8]	LOADK    	4 8	; "Module/MainModule_BigWorld/SM_BW_CollectionObject/ModuleSystem/lt_BW_CO_CollectionUtil"
+	15	[8]	CALL     	3 2 2	; 1 in 1 out
+	16	[12]	CLOSURE  	4 0	; 0x103654360
+	17	[19]	CLOSURE  	5 1	; 0x103654490
+	18	[14]	SETFIELD 	0 9 5	; "OnConstruct"
+	19	[23]	CLOSURE  	5 2	; 0x103654680
+	20	[21]	SETFIELD 	0 10 5	; "OnInitialize"
+	21	[30]	CLOSURE  	5 3	; 0x103654780
+	22	[25]	SETFIELD 	0 11 5	; "OnClear"
+	23	[37]	CLOSURE  	5 4	; 0x1036548e0
+	24	[32]	SETFIELD 	0 12 5	; "OnUnInitialize"
+	25	[49]	CLOSURE  	5 5	; 0x103654a00
+	26	[41]	SETFIELD 	0 13 5	; "Construct_MiniMap"
+	27	[65]	CLOSURE  	5 6	; 0x103654c40
+	28	[51]	SETFIELD 	0 14 5	; "Initialize_MiniMap"
+	29	[83]	CLOSURE  	5 7	; 0x103655140
+	30	[67]	SETFIELD 	0 15 5	; "UnInitialize_MiniMap"
+	31	[146]	CLOSURE  	5 8	; 0x1036553b0
+	32	[88]	SETFIELD 	0 16 5	; "GetMiniMapTagData"
+	33	[166]	CLOSURE  	5 9	; 0x103652b80
+	34	[148]	SETFIELD 	0 17 5	; "SetCollectionObjectMapTag"
+	35	[175]	CLOSURE  	5 10	; 0x103652d00
+	36	[168]	SETFIELD 	0 18 5	; "RemoveCollectionObjectMapTag"
+	37	[186]	CLOSURE  	5 11	; 0x103656280
+	38	[177]	SETFIELD 	0 19 5	; "ClearMiniMapTags"
+	39	[199]	CLOSURE  	5 12	; 0x1036564b0
+	40	[190]	SETFIELD 	0 20 5	; "OnSetMapTagNotify"
+	41	[207]	CLOSURE  	5 13	; 0xa09404000
+	42	[202]	SETFIELD 	0 21 5	; "OnRemoveMapTagNotify"
+	43	[213]	CLOSURE  	5 14	; 0xa09404100
+	44	[211]	SETFIELD 	0 22 5	; "GetCollectionSystem"
+	45	[234]	CLOSURE  	5 15	; 0xa09404180
+	46	[217]	SETFIELD 	0 23 5	; "TryOpenRedeemRewardUI"
+	47	[241]	CLOSURE  	5 16	; 0xa09404200
+	48	[236]	SETFIELD 	0 24 5	; "RegisterSceneWidgetCompID"
+	49	[251]	CLOSURE  	5 17	; 0xa09404280
+	50	[243]	SETFIELD 	0 25 5	; "UnregisterSceneWidgetCompID"
+	51	[297]	CLOSURE  	5 18	; 0xa09404300
+	52	[255]	SETFIELD 	0 26 5	; "OnCollectionObjectCreated"
+	53	[319]	CLOSURE  	5 19	; 0xa09404400
+	54	[300]	SETFIELD 	0 27 5	; "OnCollectionObjectDestroyed"
+	55	[331]	CLOSURE  	5 20	; 0xa09404500
+	56	[321]	SETFIELD 	0 28 5	; "GetObjectHandleByWidgetCompID"
+	57	[357]	CLOSURE  	5 21	; 0xa09404580
+	58	[333]	SETFIELD 	0 29 5	; "GetIconInfoByComponentID"
+	59	[428]	CLOSURE  	5 22	; 0xa09404600
+	60	[363]	SETFIELD 	0 30 5	; "OpenRedeemRewardUI"
+	61	[444]	CLOSURE  	5 23	; 0xa09404880
+	62	[430]	SETFIELD 	0 31 5	; "ShowExposeAwardGiveUpPopup"
+	63	[454]	CLOSURE  	5 24	; 0xa09404900
+	64	[446]	SETFIELD 	0 32 5	; "CancelPopupOnConfirmClick"
+	65	[457]	CLOSURE  	5 25	; 0xa09404980
+	66	[456]	SETFIELD 	0 33 5	; "CancelPopupOnClickCancel"
+	67	[470]	CLOSURE  	5 26	; 0xa09404a00
+	68	[459]	SETFIELD 	0 34 5	; "CancelAndDeleteCollection"
+	69	[476]	CLOSURE  	5 27	; 0xa09404a80
+	70	[474]	SETFIELD 	0 35 5	; "Log"
+	71	[480]	CLOSURE  	5 28	; 0xa09404b00
+	72	[478]	SETFIELD 	0 36 5	; "LogWarn"
+	73	[484]	CLOSURE  	5 29	; 0xa09404b80
+	74	[482]	SETFIELD 	0 37 5	; "LogError"
+	75	[488]	RETURN   	0 2 1k	; 1 out
+	76	[488]	RETURN   	5 1 1k	; 0 out
+constants (38) for 0x103653420:
+	0	S	"_SP"
+	1	S	"MakeClass"
+	2	S	"CommonDefine"
+	3	S	"LuaFilePath"
+	4	S	"SubModuleSystemBase"
+	5	S	"[CollectionObjSystem][UI]"
+	6	S	"require"
+	7	S	"Module/MainModule_BigWorld/SM_BW_CollectionObject/SMC_BW_CollectionObject"
+	8	S	"Module/MainModule_BigWorld/SM_BW_CollectionObject/ModuleSystem/lt_BW_CO_CollectionUtil"
+	9	S	"OnConstruct"
+	10	S	"OnInitialize"
+	11	S	"OnClear"
+	12	S	"OnUnInitialize"
+	13	S	"Construct_MiniMap"
+	14	S	"Initialize_MiniMap"
+	15	S	"UnInitialize_MiniMap"
+	16	S	"GetMiniMapTagData"
+	17	S	"SetCollectionObjectMapTag"
+	18	S	"RemoveCollectionObjectMapTag"
+	19	S	"ClearMiniMapTags"
+	20	S	"OnSetMapTagNotify"
+	21	S	"OnRemoveMapTagNotify"
+	22	S	"GetCollectionSystem"
+	23	S	"TryOpenRedeemRewardUI"
+	24	S	"RegisterSceneWidgetCompID"
+	25	S	"UnregisterSceneWidgetCompID"
+	26	S	"OnCollectionObjectCreated"
+	27	S	"OnCollectionObjectDestroyed"
+	28	S	"GetObjectHandleByWidgetCompID"
+	29	S	"GetIconInfoByComponentID"
+	30	S	"OpenRedeemRewardUI"
+	31	S	"ShowExposeAwardGiveUpPopup"
+	32	S	"CancelPopupOnConfirmClick"
+	33	S	"CancelPopupOnClickCancel"
+	34	S	"CancelAndDeleteCollection"
+	35	S	"Log"
+	36	S	"LogWarn"
+	37	S	"LogError"
+locals (5) for 0x103653420:
+	0	s_BW_CO_CollectionUISystem	9	77
+	1	LogPrefixStr	10	77
+	2	SubModuleConfig	13	77
+	3	Util	16	77
+	4	IsEmptyIconValue	17	77
+upvalues (1) for 0x103653420:
+	0	_ENV	1	0
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:10,12> (10 instructions at 0x103654360)
+1 param, 2 slots, 0 upvalues, 1 local, 2 constants, 0 functions
+	1	[11]	EQK      	0 0 1	; nil
+	2	[11]	JMP      	5	; to 8
+	3	[11]	EQK      	0 1 1	; ""
+	4	[11]	JMP      	3	; to 8
+	5	[11]	EQI      	0 0 1
+	6	[11]	JMP      	1	; to 8
+	7	[11]	LFALSESKIP	1
+	8	[11]	LOADTRUE 	1
+	9	[11]	RETURN1  	1
+	10	[12]	RETURN0  	
+constants (2) for 0x103654360:
+	0	N	nil
+	1	S	""
+locals (1) for 0x103654360:
+	0	Value	1	11
+upvalues (0) for 0x103654360:
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:14,19> (10 instructions at 0x103654490)
+1 param, 3 slots, 0 upvalues, 1 local, 5 constants, 0 functions
+	1	[15]	NEWTABLE 	1 0 0	; 0
+	2	[15]	EXTRAARG 	0
+	3	[15]	SETFIELD 	0 0 1	; "SceneWidgetCompIDToServerID"
+	4	[16]	NEWTABLE 	1 0 0	; 0
+	5	[16]	EXTRAARG 	0
+	6	[16]	SETFIELD 	0 1 1	; "ServerIDToSceneWidgetCompID"
+	7	[17]	SETFIELD 	0 2 3k	; "RedeemRewardUIHandler" nil
+	8	[18]	SELF     	1 0 4k	; "Construct_MiniMap"
+	9	[18]	CALL     	1 2 1	; 1 in 0 out
+	10	[19]	RETURN0  	
+constants (5) for 0x103654490:
+	0	S	"SceneWidgetCompIDToServerID"
+	1	S	"ServerIDToSceneWidgetCompID"
+	2	S	"RedeemRewardUIHandler"
+	3	N	nil
+	4	S	"Construct_MiniMap"
+locals (1) for 0x103654490:
+	0	self	1	11
+upvalues (0) for 0x103654490:
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:21,23> (3 instructions at 0x103654680)
+2 params, 4 slots, 0 upvalues, 2 locals, 1 constant, 0 functions
+	1	[22]	SELF     	2 0 0k	; "Initialize_MiniMap"
+	2	[22]	CALL     	2 2 1	; 1 in 0 out
+	3	[23]	RETURN0  	
+constants (1) for 0x103654680:
+	0	S	"Initialize_MiniMap"
+locals (2) for 0x103654680:
+	0	self	1	4
+	1	WaitingList	1	4
+upvalues (0) for 0x103654680:
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:25,30> (10 instructions at 0x103654780)
+2 params, 4 slots, 0 upvalues, 2 locals, 5 constants, 0 functions
+	1	[26]	SELF     	2 0 0k	; "ClearMiniMapTags"
+	2	[26]	CALL     	2 2 1	; 1 in 0 out
+	3	[27]	NEWTABLE 	2 0 0	; 0
+	4	[27]	EXTRAARG 	0
+	5	[27]	SETFIELD 	0 1 2	; "SceneWidgetCompIDToServerID"
+	6	[28]	NEWTABLE 	2 0 0	; 0
+	7	[28]	EXTRAARG 	0
+	8	[28]	SETFIELD 	0 2 2	; "ServerIDToSceneWidgetCompID"
+	9	[29]	SETFIELD 	0 3 4k	; "RedeemRewardUIHandler" nil
+	10	[30]	RETURN0  	
+constants (5) for 0x103654780:
+	0	S	"ClearMiniMapTags"
+	1	S	"SceneWidgetCompIDToServerID"
+	2	S	"ServerIDToSceneWidgetCompID"
+	3	S	"RedeemRewardUIHandler"
+	4	N	nil
+locals (2) for 0x103654780:
+	0	self	1	11
+	1	waitingList	1	11
+upvalues (0) for 0x103654780:
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:32,37> (10 instructions at 0x1036548e0)
+1 param, 3 slots, 0 upvalues, 1 local, 5 constants, 0 functions
+	1	[33]	SELF     	1 0 0k	; "UnInitialize_MiniMap"
+	2	[33]	CALL     	1 2 1	; 1 in 0 out
+	3	[34]	NEWTABLE 	1 0 0	; 0
+	4	[34]	EXTRAARG 	0
+	5	[34]	SETFIELD 	0 1 1	; "SceneWidgetCompIDToServerID"
+	6	[35]	NEWTABLE 	1 0 0	; 0
+	7	[35]	EXTRAARG 	0
+	8	[35]	SETFIELD 	0 2 1	; "ServerIDToSceneWidgetCompID"
+	9	[36]	SETFIELD 	0 3 4k	; "RedeemRewardUIHandler" nil
+	10	[37]	RETURN0  	
+constants (5) for 0x1036548e0:
+	0	S	"UnInitialize_MiniMap"
+	1	S	"SceneWidgetCompIDToServerID"
+	2	S	"ServerIDToSceneWidgetCompID"
+	3	S	"RedeemRewardUIHandler"
+	4	N	nil
+locals (1) for 0x1036548e0:
+	0	self	1	11
+upvalues (0) for 0x1036548e0:
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:41,49> (10 instructions at 0x103654a00)
+1 param, 2 slots, 0 upvalues, 1 local, 8 constants, 0 functions
+	1	[42]	NEWTABLE 	1 0 0	; 0
+	2	[42]	EXTRAARG 	0
+	3	[42]	SETFIELD 	0 0 1	; "MiniMapTagData"
+	4	[43]	SETFIELD 	0 1 2k	; "MapModule" nil
+	5	[44]	SETFIELD 	0 3 2k	; "MapSystem" nil
+	6	[45]	SETFIELD 	0 4 2k	; "WorldRegionModule" nil
+	7	[46]	SETFIELD 	0 5 2k	; "WorldCollectionSystem" nil
+	8	[47]	SETFIELD 	0 6 2k	; "MapSetTagBindID" nil
+	9	[48]	SETFIELD 	0 7 2k	; "MapRemoveTagBindID" nil
+	10	[49]	RETURN0  	
+constants (8) for 0x103654a00:
+	0	S	"MiniMapTagData"
+	1	S	"MapModule"
+	2	N	nil
+	3	S	"MapSystem"
+	4	S	"WorldRegionModule"
+	5	S	"WorldCollectionSystem"
+	6	S	"MapSetTagBindID"
+	7	S	"MapRemoveTagBindID"
+locals (1) for 0x103654a00:
+	0	self	1	11
+upvalues (0) for 0x103654a00:
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:51,65> (57 instructions at 0x103654c40)
+1 param, 6 slots, 1 upvalue, 1 local, 25 constants, 0 functions
+	1	[52]	GETTABUP 	1 0 1	; _ENV "UE"
+	2	[52]	GETFIELD 	1 1 2	; "ESPLESystemType"
+	3	[52]	GETFIELD 	1 1 3	; "CollectionObjectEditMode"
+	4	[52]	SETFIELD 	0 0 1	; "SystemIndex"
+	5	[53]	GETFIELD 	1 0 5	; "ParentSubModule"
+	6	[53]	SELF     	1 1 6k	; "GetOtherSubModule"
+	7	[53]	LOADK    	3 7	; "MapSubModule"
+	8	[53]	CALL     	1 3 2	; 2 in 1 out
+	9	[53]	SETFIELD 	0 4 1	; "MapModule"
+	10	[54]	GETFIELD 	1 0 4	; "MapModule"
+	11	[54]	TEST     	1 0
+	12	[54]	JMP      	5	; to 18
+	13	[54]	GETFIELD 	1 0 4	; "MapModule"
+	14	[54]	GETFIELD 	1 1 9	; "SubSystems"
+	15	[54]	GETFIELD 	1 1 10	; "Map"
+	16	[54]	TEST     	1 1
+	17	[54]	JMP      	1	; to 19
+	18	[54]	LOADNIL  	1 0	; 1 out
+	19	[54]	SETFIELD 	0 8 1	; "MapSystem"
+	20	[55]	GETFIELD 	1 0 5	; "ParentSubModule"
+	21	[55]	GETFIELD 	1 1 12	; "MainModule"
+	22	[55]	SELF     	1 1 13k	; "GetSubModule"
+	23	[55]	LOADK    	3 11	; "WorldRegionModule"
+	24	[55]	CALL     	1 3 2	; 2 in 1 out
+	25	[55]	SETFIELD 	0 11 1	; "WorldRegionModule"
+	26	[56]	SELF     	1 0 15k	; "GetSubModuleOtherSystem"
+	27	[56]	LOADK    	3 14	; "WorldCollectionSystem"
+	28	[56]	CALL     	1 3 2	; 2 in 1 out
+	29	[56]	SETFIELD 	0 14 1	; "WorldCollectionSystem"
+	30	[58]	GETFIELD 	1 0 4	; "MapModule"
+	31	[58]	EQK      	1 16 1	; nil
+	32	[58]	JMP      	6	; to 39
+	33	[58]	GETFIELD 	1 0 8	; "MapSystem"
+	34	[58]	EQK      	1 16 1	; nil
+	35	[58]	JMP      	3	; to 39
+	36	[58]	GETFIELD 	1 0 11	; "WorldRegionModule"
+	37	[58]	EQK      	1 16 0	; nil
+	38	[58]	JMP      	4	; to 43
+	39	[59]	SELF     	1 0 17k	; "LogWarn"
+	40	[59]	LOADK    	3 18	; "Initialize_MiniMap failed, map dependencies are not ready"
+	41	[59]	CALL     	1 3 1	; 2 in 0 out
+	42	[60]	RETURN0  	
+	43	[63]	GETFIELD 	1 0 4	; "MapModule"
+	44	[63]	SELF     	1 1 20k	; "RegisterSystemSetTagNotify"
+	45	[63]	GETFIELD 	3 0 0	; "SystemIndex"
+	46	[63]	MOVE     	4 0
+	47	[63]	GETFIELD 	5 0 21	; "OnSetMapTagNotify"
+	48	[63]	CALL     	1 5 2	; 4 in 1 out
+	49	[63]	SETFIELD 	0 19 1	; "MapSetTagBindID"
+	50	[64]	GETFIELD 	1 0 4	; "MapModule"
+	51	[64]	SELF     	1 1 23k	; "RegisterSystemRemoveTagNotify"
+	52	[64]	GETFIELD 	3 0 0	; "SystemIndex"
+	53	[64]	MOVE     	4 0
+	54	[64]	GETFIELD 	5 0 24	; "OnRemoveMapTagNotify"
+	55	[64]	CALL     	1 5 2	; 4 in 1 out
+	56	[64]	SETFIELD 	0 22 1	; "MapRemoveTagBindID"
+	57	[65]	RETURN0  	
+constants (25) for 0x103654c40:
+	0	S	"SystemIndex"
+	1	S	"UE"
+	2	S	"ESPLESystemType"
+	3	S	"CollectionObjectEditMode"
+	4	S	"MapModule"
+	5	S	"ParentSubModule"
+	6	S	"GetOtherSubModule"
+	7	S	"MapSubModule"
+	8	S	"MapSystem"
+	9	S	"SubSystems"
+	10	S	"Map"
+	11	S	"WorldRegionModule"
+	12	S	"MainModule"
+	13	S	"GetSubModule"
+	14	S	"WorldCollectionSystem"
+	15	S	"GetSubModuleOtherSystem"
+	16	N	nil
+	17	S	"LogWarn"
+	18	S	"Initialize_MiniMap failed, map dependencies are not ready"
+	19	S	"MapSetTagBindID"
+	20	S	"RegisterSystemSetTagNotify"
+	21	S	"OnSetMapTagNotify"
+	22	S	"MapRemoveTagBindID"
+	23	S	"RegisterSystemRemoveTagNotify"
+	24	S	"OnRemoveMapTagNotify"
+locals (1) for 0x103654c40:
+	0	self	1	58
+upvalues (1) for 0x103654c40:
+	0	_ENV	0	0
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:67,83> (31 instructions at 0x103655140)
+1 param, 5 slots, 0 upvalues, 1 local, 11 constants, 0 functions
+	1	[68]	SELF     	1 0 0k	; "ClearMiniMapTags"
+	2	[68]	CALL     	1 2 1	; 1 in 0 out
+	3	[70]	GETFIELD 	1 0 1	; "MapModule"
+	4	[70]	EQK      	1 2 1	; nil
+	5	[70]	JMP      	9	; to 15
+	6	[70]	GETFIELD 	1 0 3	; "MapSetTagBindID"
+	7	[70]	EQK      	1 2 1	; nil
+	8	[70]	JMP      	6	; to 15
+	9	[71]	GETFIELD 	1 0 1	; "MapModule"
+	10	[71]	SELF     	1 1 4k	; "UnRegisterSystemSetTagNotify"
+	11	[71]	GETFIELD 	3 0 5	; "SystemIndex"
+	12	[71]	GETFIELD 	4 0 3	; "MapSetTagBindID"
+	13	[71]	CALL     	1 4 1	; 3 in 0 out
+	14	[72]	SETFIELD 	0 3 2k	; "MapSetTagBindID" nil
+	15	[74]	GETFIELD 	1 0 1	; "MapModule"
+	16	[74]	EQK      	1 2 1	; nil
+	17	[74]	JMP      	9	; to 27
+	18	[74]	GETFIELD 	1 0 6	; "MapRemoveTagBindID"
+	19	[74]	EQK      	1 2 1	; nil
+	20	[74]	JMP      	6	; to 27
+	21	[75]	GETFIELD 	1 0 1	; "MapModule"
+	22	[75]	SELF     	1 1 7k	; "UnRegisterSystemRemoveTagNotify"
+	23	[75]	GETFIELD 	3 0 5	; "SystemIndex"
+	24	[75]	GETFIELD 	4 0 6	; "MapRemoveTagBindID"
+	25	[75]	CALL     	1 4 1	; 3 in 0 out
+	26	[76]	SETFIELD 	0 6 2k	; "MapRemoveTagBindID" nil
+	27	[79]	SETFIELD 	0 1 2k	; "MapModule" nil
+	28	[80]	SETFIELD 	0 8 2k	; "MapSystem" nil
+	29	[81]	SETFIELD 	0 9 2k	; "WorldRegionModule" nil
+	30	[82]	SETFIELD 	0 10 2k	; "WorldCollectionSystem" nil
+	31	[83]	RETURN0  	
+constants (11) for 0x103655140:
+	0	S	"ClearMiniMapTags"
+	1	S	"MapModule"
+	2	N	nil
+	3	S	"MapSetTagBindID"
+	4	S	"UnRegisterSystemSetTagNotify"
+	5	S	"SystemIndex"
+	6	S	"MapRemoveTagBindID"
+	7	S	"UnRegisterSystemRemoveTagNotify"
+	8	S	"MapSystem"
+	9	S	"WorldRegionModule"
+	10	S	"WorldCollectionSystem"
+locals (1) for 0x103655140:
+	0	self	1	32
+upvalues (0) for 0x103655140:
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:88,146> (107 instructions at 0x1036553b0)
+3 params, 16 slots, 2 upvalues, 14 locals, 28 constants, 0 functions
+	1	[89]	EQK      	1 0 0	; nil
+	2	[89]	JMP      	2	; to 5
+	3	[90]	LOADNIL  	3 0	; 1 out
+	4	[90]	RETURN1  	3
+	5	[93]	GETFIELD 	3 0 1	; "WorldCollectionSystem"
+	6	[93]	TEST     	3 1
+	7	[93]	JMP      	3	; to 11
+	8	[93]	SELF     	3 0 2k	; "GetSubModuleOtherSystem"
+	9	[93]	LOADK    	5 1	; "WorldCollectionSystem"
+	10	[93]	CALL     	3 3 2	; 2 in 1 out
+	11	[94]	EQK      	3 0 0	; nil
+	12	[94]	JMP      	2	; to 15
+	13	[95]	LOADNIL  	4 0	; 1 out
+	14	[95]	RETURN1  	4
+	15	[97]	SETFIELD 	0 1 3	; "WorldCollectionSystem"
+	16	[99]	SELF     	4 3 3k	; "GetStaticItemInfo"
+	17	[99]	MOVE     	6 1
+	18	[99]	CALL     	4 3 2	; 2 in 1 out
+	19	[100]	EQK      	4 0 0	; nil
+	20	[100]	JMP      	2	; to 23
+	21	[101]	LOADNIL  	5 0	; 1 out
+	22	[101]	RETURN1  	5
+	23	[103]	EQK      	2 4 1	; false
+	24	[103]	JMP      	7	; to 32
+	25	[103]	GETTABUP 	5 0 5	; Util "IsCompletedStatus"
+	26	[103]	GETFIELD 	6 4 6	; "status"
+	27	[103]	CALL     	5 2 2	; 1 in 1 out
+	28	[103]	TEST     	5 0
+	29	[103]	JMP      	2	; to 32
+	30	[104]	LOADNIL  	5 0	; 1 out
+	31	[104]	RETURN1  	5
+	32	[107]	GETFIELD 	5 3 7	; "WorldCollectObjTable"
+	33	[108]	GETFIELD 	6 3 8	; "CollectionObjectTable"
+	34	[109]	EQK      	5 0 1	; nil
+	35	[109]	JMP      	2	; to 38
+	36	[109]	EQK      	6 0 0	; nil
+	37	[109]	JMP      	2	; to 40
+	38	[110]	LOADNIL  	7 0	; 1 out
+	39	[110]	RETURN1  	7
+	40	[113]	GETTABLE 	7 5 1
+	41	[114]	EQK      	7 0 0	; nil
+	42	[114]	JMP      	2	; to 45
+	43	[115]	LOADNIL  	8 0	; 1 out
+	44	[115]	RETURN1  	8
+	45	[117]	GETFIELD 	8 7 9	; "TemplateID"
+	46	[117]	GETTABLE 	8 6 8
+	47	[118]	EQK      	8 0 1	; nil
+	48	[118]	JMP      	3	; to 52
+	49	[118]	GETFIELD 	9 8 10	; "IconID"
+	50	[118]	EQK      	9 0 0	; nil
+	51	[118]	JMP      	2	; to 54
+	52	[119]	LOADNIL  	9 0	; 1 out
+	53	[119]	RETURN1  	9
+	54	[122]	GETTABUP 	9 1 11	; _ENV "_SP"
+	55	[122]	GETFIELD 	9 9 12	; "DataManager"
+	56	[122]	GETFIELD 	9 9 13	; "DBConfig"
+	57	[122]	GETFIELD 	9 9 14	; "TableType"
+	58	[122]	GETFIELD 	9 9 15	; "C_CollectionObjectIconInfo"
+	59	[123]	GETTABUP 	10 1 11	; _ENV "_SP"
+	60	[123]	GETFIELD 	10 10 12	; "DataManager"
+	61	[123]	SELF     	10 10 16k	; "GetTableRowByID"
+	62	[123]	MOVE     	12 9
+	63	[123]	GETFIELD 	13 8 10	; "IconID"
+	64	[123]	CALL     	10 4 2	; 3 in 1 out
+	65	[124]	EQK      	10 0 1	; nil
+	66	[124]	JMP      	6	; to 73
+	67	[124]	GETFIELD 	11 10 17	; "TagType"
+	68	[124]	EQK      	11 0 1	; nil
+	69	[124]	JMP      	3	; to 73
+	70	[124]	GETFIELD 	11 10 18	; "MapIconID"
+	71	[124]	EQK      	11 0 0	; nil
+	72	[124]	JMP      	2	; to 75
+	73	[125]	LOADNIL  	11 0	; 1 out
+	74	[125]	RETURN1  	11
+	75	[128]	GETFIELD 	11 7 19	; "ClientBlockID"
+	76	[129]	GETFIELD 	12 0 20	; "WorldRegionModule"
+	77	[129]	TEST     	12 0
+	78	[129]	JMP      	6	; to 85
+	79	[129]	GETFIELD 	12 0 20	; "WorldRegionModule"
+	80	[129]	SELF     	12 12 21k	; "GetWorldID"
+	81	[129]	MOVE     	14 11
+	82	[129]	CALL     	12 3 2	; 2 in 1 out
+	83	[129]	TEST     	12 1
+	84	[129]	JMP      	1	; to 86
+	85	[129]	LOADNIL  	12 0	; 1 out
+	86	[130]	EQK      	12 0 0	; nil
+	87	[130]	JMP      	2	; to 90
+	88	[131]	LOADNIL  	13 0	; 1 out
+	89	[131]	RETURN1  	13
+	90	[134]	GETFIELD 	13 4 22	; "location"
+	91	[135]	EQK      	13 0 0	; nil
+	92	[135]	JMP      	2	; to 95
+	93	[136]	LOADNIL  	14 0	; 1 out
+	94	[136]	RETURN1  	14
+	95	[138]	NEWTABLE 	14 4 0	; 0
+	96	[138]	EXTRAARG 	0
+	97	[139]	SETFIELD 	14 23 12	; "WorldID"
+	98	[140]	GETFIELD 	15 10 17	; "TagType"
+	99	[140]	SETFIELD 	14 17 15	; "TagType"
+	100	[141]	GETFIELD 	15 7 25	; "ID"
+	101	[141]	SETFIELD 	14 24 15	; "TagID"
+	102	[142]	SETFIELD 	14 26 11	; "BlockID"
+	103	[143]	SETFIELD 	14 27 13	; "Location"
+	104	[144]	GETFIELD 	15 10 18	; "MapIconID"
+	105	[144]	SETFIELD 	14 18 15	; "MapIconID"
+	106	[145]	RETURN1  	14
+	107	[146]	RETURN0  	
+constants (28) for 0x1036553b0:
+	0	N	nil
+	1	S	"WorldCollectionSystem"
+	2	S	"GetSubModuleOtherSystem"
+	3	S	"GetStaticItemInfo"
+	4	B	false
+	5	S	"IsCompletedStatus"
+	6	S	"status"
+	7	S	"WorldCollectObjTable"
+	8	S	"CollectionObjectTable"
+	9	S	"TemplateID"
+	10	S	"IconID"
+	11	S	"_SP"
+	12	S	"DataManager"
+	13	S	"DBConfig"
+	14	S	"TableType"
+	15	S	"C_CollectionObjectIconInfo"
+	16	S	"GetTableRowByID"
+	17	S	"TagType"
+	18	S	"MapIconID"
+	19	S	"ClientBlockID"
+	20	S	"WorldRegionModule"
+	21	S	"GetWorldID"
+	22	S	"location"
+	23	S	"WorldID"
+	24	S	"TagID"
+	25	S	"ID"
+	26	S	"BlockID"
+	27	S	"Location"
+locals (14) for 0x1036553b0:
+	0	self	1	108
+	1	InCollectionID	1	108
+	2	bCheckStatus	1	108
+	3	WorldCollectionSystem	11	108
+	4	StaticItemInfo	19	108
+	5	WorldCollectObjTable	33	108
+	6	CollectionObjectTable	34	108
+	7	WorldData	41	108
+	8	CollectionConfig	47	108
+	9	CollectionObjectIconInfoTable	59	108
+	10	IconConfig	65	108
+	11	BlockID	76	108
+	12	WorldID	86	108
+	13	Location	91	108
+upvalues (2) for 0x1036553b0:
+	0	Util	1	3
+	1	_ENV	0	0
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:148,166> (48 instructions at 0x103652b80)
+2 params, 10 slots, 0 upvalues, 4 locals, 22 constants, 0 functions
+	1	[149]	SELF     	2 0 0k	; "GetMiniMapTagData"
+	2	[149]	MOVE     	4 1
+	3	[149]	LOADTRUE 	5
+	4	[149]	CALL     	2 4 2	; 3 in 1 out
+	5	[150]	EQK      	2 1 1	; nil
+	6	[150]	JMP      	6	; to 13
+	7	[150]	GETFIELD 	3 0 2	; "MapModule"
+	8	[150]	EQK      	3 1 1	; nil
+	9	[150]	JMP      	3	; to 13
+	10	[150]	GETFIELD 	3 0 3	; "MapSystem"
+	11	[150]	EQK      	3 1 0	; nil
+	12	[150]	JMP      	1	; to 14
+	13	[151]	RETURN0  	
+	14	[154]	GETFIELD 	3 0 3	; "MapSystem"
+	15	[154]	SELF     	3 3 4k	; "GetTagParam"
+	16	[154]	CALL     	3 2 2	; 1 in 1 out
+	17	[155]	GETFIELD 	4 0 5	; "SystemIndex"
+	18	[155]	SETFIELD 	3 5 4	; "SystemIndex"
+	19	[156]	GETFIELD 	4 2 7	; "Location"
+	20	[156]	GETFIELD 	4 4 8	; "x"
+	21	[156]	SETFIELD 	3 6 4	; "LocationX"
+	22	[157]	GETFIELD 	4 2 7	; "Location"
+	23	[157]	GETFIELD 	4 4 10	; "y"
+	24	[157]	SETFIELD 	3 9 4	; "LocationY"
+	25	[158]	GETFIELD 	4 2 7	; "Location"
+	26	[158]	GETFIELD 	4 4 12	; "z"
+	27	[158]	SETFIELD 	3 11 4	; "LocationZ"
+	28	[159]	GETFIELD 	4 2 14	; "BlockID"
+	29	[159]	SETFIELD 	3 13 4	; "SubRegionID"
+	30	[160]	GETFIELD 	4 2 16	; "MapIconID"
+	31	[160]	SETFIELD 	3 15 4	; "IconID"
+	32	[161]	GETFIELD 	4 0 2	; "MapModule"
+	33	[161]	SELF     	4 4 17k	; "SetTagData"
+	34	[161]	GETFIELD 	6 2 18	; "WorldID"
+	35	[161]	GETFIELD 	7 2 19	; "TagType"
+	36	[161]	GETFIELD 	8 2 20	; "TagID"
+	37	[161]	MOVE     	9 3
+	38	[161]	CALL     	4 6 1	; 5 in 0 out
+	39	[162]	GETFIELD 	4 0 21	; "MiniMapTagData"
+	40	[162]	GETFIELD 	5 2 20	; "TagID"
+	41	[162]	NEWTABLE 	6 2 0	; 0
+	42	[162]	EXTRAARG 	0
+	43	[163]	GETFIELD 	7 2 18	; "WorldID"
+	44	[163]	SETFIELD 	6 18 7	; "WorldID"
+	45	[164]	GETFIELD 	7 2 19	; "TagType"
+	46	[164]	SETFIELD 	6 19 7	; "TagType"
+	47	[165]	SETTABLE 	4 5 6
+	48	[166]	RETURN0  	
+constants (22) for 0x103652b80:
+	0	S	"GetMiniMapTagData"
+	1	N	nil
+	2	S	"MapModule"
+	3	S	"MapSystem"
+	4	S	"GetTagParam"
+	5	S	"SystemIndex"
+	6	S	"LocationX"
+	7	S	"Location"
+	8	S	"x"
+	9	S	"LocationY"
+	10	S	"y"
+	11	S	"LocationZ"
+	12	S	"z"
+	13	S	"SubRegionID"
+	14	S	"BlockID"
+	15	S	"IconID"
+	16	S	"MapIconID"
+	17	S	"SetTagData"
+	18	S	"WorldID"
+	19	S	"TagType"
+	20	S	"TagID"
+	21	S	"MiniMapTagData"
+locals (4) for 0x103652b80:
+	0	self	1	49
+	1	InCollectionID	1	49
+	2	TagData	5	49
+	3	Param	17	49
+upvalues (0) for 0x103652b80:
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:168,175> (22 instructions at 0x103652d00)
+2 params, 9 slots, 0 upvalues, 4 locals, 7 constants, 0 functions
+	1	[169]	GETFIELD 	2 0 0	; "MiniMapTagData"
+	2	[169]	GETTABLE 	2 2 1
+	3	[170]	TESTSET  	3 2 1
+	4	[170]	JMP      	4	; to 9
+	5	[170]	SELF     	3 0 1k	; "GetMiniMapTagData"
+	6	[170]	MOVE     	5 1
+	7	[170]	LOADFALSE	6
+	8	[170]	CALL     	3 4 2	; 3 in 1 out
+	9	[171]	EQK      	3 2 1	; nil
+	10	[171]	JMP      	9	; to 20
+	11	[171]	GETFIELD 	4 0 3	; "MapModule"
+	12	[171]	EQK      	4 2 1	; nil
+	13	[171]	JMP      	6	; to 20
+	14	[172]	GETFIELD 	4 0 3	; "MapModule"
+	15	[172]	SELF     	4 4 4k	; "RemoveTagData"
+	16	[172]	GETFIELD 	6 3 5	; "WorldID"
+	17	[172]	GETFIELD 	7 3 6	; "TagType"
+	18	[172]	MOVE     	8 1
+	19	[172]	CALL     	4 5 1	; 4 in 0 out
+	20	[174]	GETFIELD 	4 0 0	; "MiniMapTagData"
+	21	[174]	SETTABLE 	4 1 2k	; nil
+	22	[175]	RETURN0  	
+constants (7) for 0x103652d00:
+	0	S	"MiniMapTagData"
+	1	S	"GetMiniMapTagData"
+	2	N	nil
+	3	S	"MapModule"
+	4	S	"RemoveTagData"
+	5	S	"WorldID"
+	6	S	"TagType"
+locals (4) for 0x103652d00:
+	0	self	1	23
+	1	InCollectionID	1	23
+	2	CachedTagData	3	23
+	3	TagData	9	23
+upvalues (0) for 0x103652d00:
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:177,186> (28 instructions at 0x103656280)
+1 param, 11 slots, 1 upvalue, 14 locals, 6 constants, 0 functions
+	1	[178]	NEWTABLE 	1 0 0	; 0
+	2	[178]	EXTRAARG 	0
+	3	[179]	GETTABUP 	2 0 0	; _ENV "pairs"
+	4	[179]	GETFIELD 	3 0 1	; "MiniMapTagData"
+	5	[179]	CALL     	2 2 5	; 1 in 4 out
+	6	[179]	TFORPREP 	2 5	; to 12
+	7	[180]	GETTABUP 	8 0 2	; _ENV "table"
+	8	[180]	GETFIELD 	8 8 3	; "insert"
+	9	[180]	MOVE     	9 1
+	10	[180]	MOVE     	10 6
+	11	[180]	CALL     	8 3 1	; 2 in 0 out
+	12	[179]	TFORCALL 	2 2
+	13	[179]	TFORLOOP 	2 7	; to 7
+	14	[181]	CLOSE    	2
+	15	[182]	GETTABUP 	2 0 4	; _ENV "ipairs"
+	16	[182]	MOVE     	3 1
+	17	[182]	CALL     	2 2 5	; 1 in 4 out
+	18	[182]	TFORPREP 	2 3	; to 22
+	19	[183]	SELF     	8 0 5k	; "RemoveCollectionObjectMapTag"
+	20	[183]	MOVE     	10 7
+	21	[183]	CALL     	8 3 1	; 2 in 0 out
+	22	[182]	TFORCALL 	2 2
+	23	[182]	TFORLOOP 	2 5	; to 19
+	24	[184]	CLOSE    	2
+	25	[185]	NEWTABLE 	2 0 0	; 0
+	26	[185]	EXTRAARG 	0
+	27	[185]	SETFIELD 	0 1 2	; "MiniMapTagData"
+	28	[186]	RETURN   	2 1 0k	; 0 out
+constants (6) for 0x103656280:
+	0	S	"pairs"
+	1	S	"MiniMapTagData"
+	2	S	"table"
+	3	S	"insert"
+	4	S	"ipairs"
+	5	S	"RemoveCollectionObjectMapTag"
+locals (14) for 0x103656280:
+	0	self	1	29
+	1	CollectionIDs	3	29
+	2	(for state)	6	14
+	3	(for state)	6	14
+	4	(for state)	6	14
+	5	(for state)	6	14
+	6	CollectionID	7	12
+	7	_	7	12
+	8	(for state)	18	24
+	9	(for state)	18	24
+	10	(for state)	18	24
+	11	(for state)	18	24
+	12	_	19	22
+	13	CollectionID	19	22
+upvalues (1) for 0x103656280:
+	0	_ENV	0	0
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:190,199> (17 instructions at 0x1036564b0)
+3 params, 12 slots, 1 upvalue, 9 locals, 3 constants, 0 functions
+	1	[193]	EQK      	1 0 1	; false
+	2	[193]	JMP      	1	; to 4
+	3	[194]	RETURN   	3 1 0k	; 0 out
+	4	[196]	GETTABUP 	3 0 1	; _ENV "ipairs"
+	5	[196]	TESTSET  	4 2 1
+	6	[196]	JMP      	2	; to 9
+	7	[196]	NEWTABLE 	4 0 0	; 0
+	8	[196]	EXTRAARG 	0
+	9	[196]	CALL     	3 2 5	; 1 in 4 out
+	10	[196]	TFORPREP 	3 3	; to 14
+	11	[197]	SELF     	9 0 2k	; "SetCollectionObjectMapTag"
+	12	[197]	MOVE     	11 8
+	13	[197]	CALL     	9 3 1	; 2 in 0 out
+	14	[196]	TFORCALL 	3 2
+	15	[196]	TFORLOOP 	3 5	; to 11
+	16	[198]	CLOSE    	3
+	17	[199]	RETURN   	3 1 0k	; 0 out
+constants (3) for 0x1036564b0:
+	0	B	false
+	1	S	"ipairs"
+	2	S	"SetCollectionObjectMapTag"
+locals (9) for 0x1036564b0:
+	0	self	1	18
+	1	bSetAll	1	18
+	2	InstanceIDs	1	18
+	3	(for state)	10	16
+	4	(for state)	10	16
+	5	(for state)	10	16
+	6	(for state)	10	16
+	7	_	11	14
+	8	InstanceID	11	14
+upvalues (1) for 0x1036564b0:
+	0	_ENV	0	0
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:202,207> (14 instructions at 0xa09404000)
+2 params, 11 slots, 1 upvalue, 8 locals, 2 constants, 0 functions
+	1	[204]	GETTABUP 	2 0 0	; _ENV "ipairs"
+	2	[204]	TESTSET  	3 1 1
+	3	[204]	JMP      	2	; to 6
+	4	[204]	NEWTABLE 	3 0 0	; 0
+	5	[204]	EXTRAARG 	0
+	6	[204]	CALL     	2 2 5	; 1 in 4 out
+	7	[204]	TFORPREP 	2 3	; to 11
+	8	[205]	SELF     	8 0 1k	; "RemoveCollectionObjectMapTag"
+	9	[205]	MOVE     	10 7
+	10	[205]	CALL     	8 3 1	; 2 in 0 out
+	11	[204]	TFORCALL 	2 2
+	12	[204]	TFORLOOP 	2 5	; to 8
+	13	[206]	CLOSE    	2
+	14	[207]	RETURN   	2 1 0k	; 0 out
+constants (2) for 0xa09404000:
+	0	S	"ipairs"
+	1	S	"RemoveCollectionObjectMapTag"
+locals (8) for 0xa09404000:
+	0	self	1	15
+	1	InstanceIDs	1	15
+	2	(for state)	7	13
+	3	(for state)	7	13
+	4	(for state)	7	13
+	5	(for state)	7	13
+	6	_	8	11
+	7	InstanceID	8	11
+upvalues (1) for 0xa09404000:
+	0	_ENV	0	0
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:211,213> (5 instructions at 0xa09404100)
+1 param, 4 slots, 0 upvalues, 1 local, 2 constants, 0 functions
+	1	[212]	SELF     	1 0 0k	; "GetSubModuleOtherSystem"
+	2	[212]	LOADK    	3 1	; "CollectionSystem"
+	3	[212]	TAILCALL 	1 3 0	; 2 in
+	4	[212]	RETURN   	1 0 0	; all out
+	5	[213]	RETURN0  	
+constants (2) for 0xa09404100:
+	0	S	"GetSubModuleOtherSystem"
+	1	S	"CollectionSystem"
+locals (1) for 0xa09404100:
+	0	self	1	6
+upvalues (0) for 0xa09404100:
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:217,234> (43 instructions at 0xa09404180)
+2 params, 9 slots, 2 upvalues, 4 locals, 15 constants, 0 functions
+	1	[218]	EQK      	1 0 0	; nil
+	2	[218]	JMP      	2	; to 5
+	3	[219]	LOADFALSE	2
+	4	[219]	RETURN1  	2
+	5	[221]	GETFIELD 	2 1 1	; "FromType"
+	6	[221]	GETTABUP 	3 0 2	; SubModuleConfig "EnmCollectionFromType"
+	7	[221]	GETFIELD 	3 3 3	; "ECOLLECT_FROM_BATTLE"
+	8	[221]	EQ       	2 3 0
+	9	[221]	JMP      	3	; to 13
+	10	[221]	GETFIELD 	2 1 4	; "FromID"
+	11	[221]	EQK      	2 0 0	; nil
+	12	[221]	JMP      	2	; to 15
+	13	[222]	LOADFALSE	2
+	14	[222]	RETURN1  	2
+	15	[225]	GETTABUP 	2 1 5	; _ENV "_SP"
+	16	[225]	GETFIELD 	2 2 6	; "DataManager"
+	17	[225]	GETFIELD 	2 2 7	; "DBConfig"
+	18	[225]	GETFIELD 	2 2 8	; "TableType"
+	19	[225]	GETFIELD 	2 2 9	; "P_CollectionTable"
+	20	[226]	GETTABUP 	3 1 5	; _ENV "_SP"
+	21	[226]	GETFIELD 	3 3 6	; "DataManager"
+	22	[226]	SELF     	3 3 10k	; "GetTableRowByID"
+	23	[226]	MOVE     	5 2
+	24	[226]	GETFIELD 	6 1 11	; "TemplateID"
+	25	[226]	CALL     	3 4 2	; 3 in 1 out
+	26	[227]	EQK      	3 0 1	; nil
+	27	[227]	JMP      	6	; to 34
+	28	[227]	GETFIELD 	4 3 12	; "StaminaCost"
+	29	[227]	EQK      	4 0 1	; nil
+	30	[227]	JMP      	3	; to 34
+	31	[228]	GETFIELD 	4 3 12	; "StaminaCost"
+	32	[228]	LEI      	4 0 0
+	33	[228]	JMP      	2	; to 36
+	34	[229]	LOADFALSE	4
+	35	[229]	RETURN1  	4
+	36	[232]	SELF     	4 0 13k	; "OpenRedeemRewardUI"
+	37	[232]	MOVE     	6 1
+	38	[232]	GETFIELD 	7 3 12	; "StaminaCost"
+	39	[232]	GETFIELD 	8 3 14	; "StaminaType"
+	40	[232]	CALL     	4 5 1	; 4 in 0 out
+	41	[233]	LOADTRUE 	4
+	42	[233]	RETURN1  	4
+	43	[234]	RETURN0  	
+constants (15) for 0xa09404180:
+	0	N	nil
+	1	S	"FromType"
+	2	S	"EnmCollectionFromType"
+	3	S	"ECOLLECT_FROM_BATTLE"
+	4	S	"FromID"
+	5	S	"_SP"
+	6	S	"DataManager"
+	7	S	"DBConfig"
+	8	S	"TableType"
+	9	S	"P_CollectionTable"
+	10	S	"GetTableRowByID"
+	11	S	"TemplateID"
+	12	S	"StaminaCost"
+	13	S	"OpenRedeemRewardUI"
+	14	S	"StaminaType"
+locals (4) for 0xa09404180:
+	0	self	1	44
+	1	InCollectionObject	1	44
+	2	CollectionObjectTable	20	44
+	3	CollectionObjectConfig	26	44
+upvalues (2) for 0xa09404180:
+	0	SubModuleConfig	1	2
+	1	_ENV	0	0
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:236,241> (9 instructions at 0xa09404200)
+3 params, 4 slots, 0 upvalues, 3 locals, 3 constants, 0 functions
+	1	[237]	EQK      	1 0 1	; nil
+	2	[237]	JMP      	6	; to 9
+	3	[237]	EQK      	2 0 1	; nil
+	4	[237]	JMP      	4	; to 9
+	5	[238]	GETFIELD 	3 0 1	; "SceneWidgetCompIDToServerID"
+	6	[238]	SETTABLE 	3 1 2
+	7	[239]	GETFIELD 	3 0 2	; "ServerIDToSceneWidgetCompID"
+	8	[239]	SETTABLE 	3 2 1
+	9	[241]	RETURN0  	
+constants (3) for 0xa09404200:
+	0	N	nil
+	1	S	"SceneWidgetCompIDToServerID"
+	2	S	"ServerIDToSceneWidgetCompID"
+locals (3) for 0xa09404200:
+	0	self	1	10
+	1	SceneWidgetCompID	1	10
+	2	ServerID	1	10
+upvalues (0) for 0xa09404200:
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:243,251> (15 instructions at 0xa09404280)
+2 params, 4 slots, 0 upvalues, 3 locals, 3 constants, 0 functions
+	1	[244]	EQK      	1 0 1	; nil
+	2	[244]	JMP      	12	; to 15
+	3	[245]	GETFIELD 	2 0 1	; "SceneWidgetCompIDToServerID"
+	4	[245]	GETTABLE 	2 2 1
+	5	[246]	GETFIELD 	3 0 1	; "SceneWidgetCompIDToServerID"
+	6	[246]	SETTABLE 	3 1 0k	; nil
+	7	[247]	EQK      	2 0 1	; nil
+	8	[247]	JMP      	6	; to 15
+	9	[247]	GETFIELD 	3 0 2	; "ServerIDToSceneWidgetCompID"
+	10	[247]	GETTABLE 	3 3 2
+	11	[247]	EQ       	3 1 0
+	12	[247]	JMP      	2	; to 15
+	13	[248]	GETFIELD 	3 0 2	; "ServerIDToSceneWidgetCompID"
+	14	[248]	SETTABLE 	3 2 0k	; nil
+	15	[251]	RETURN0  	
+constants (3) for 0xa09404280:
+	0	N	nil
+	1	S	"SceneWidgetCompIDToServerID"
+	2	S	"ServerIDToSceneWidgetCompID"
+locals (3) for 0xa09404280:
+	0	self	1	16
+	1	SceneWidgetCompID	1	16
+	2	ServerID	5	15
+upvalues (0) for 0xa09404280:
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:255,297> (94 instructions at 0xa09404300)
+3 params, 13 slots, 3 upvalues, 8 locals, 31 constants, 0 functions
+	1	[256]	EQK      	1 0 1	; nil
+	2	[256]	JMP      	3	; to 6
+	3	[256]	GETFIELD 	3 1 1	; "HasIcon"
+	4	[256]	TEST     	3 1
+	5	[256]	JMP      	3	; to 9
+	6	[257]	EQK      	1 0 1	; nil
+	7	[257]	JMP      	0	; to 8
+	8	[260]	RETURN0  	
+	9	[263]	GETTABUP 	3 0 2	; _ENV "_SP"
+	10	[263]	GETFIELD 	3 3 3	; "DataManager"
+	11	[263]	SELF     	3 3 4k	; "GetTableRowByID"
+	12	[263]	GETTABUP 	5 0 2	; _ENV "_SP"
+	13	[263]	GETFIELD 	5 5 3	; "DataManager"
+	14	[263]	GETFIELD 	5 5 5	; "DBConfig"
+	15	[263]	GETFIELD 	5 5 6	; "TableType"
+	16	[263]	GETFIELD 	5 5 7	; "P_CollectionTable"
+	17	[263]	GETFIELD 	6 1 8	; "TemplateID"
+	18	[263]	CALL     	3 4 2	; 3 in 1 out
+	19	[264]	EQK      	3 0 1	; nil
+	20	[264]	JMP      	3	; to 24
+	21	[264]	GETFIELD 	4 3 9	; "IconID"
+	22	[264]	EQK      	4 0 0	; nil
+	23	[264]	JMP      	1	; to 25
+	24	[266]	RETURN0  	
+	25	[269]	GETTABUP 	4 0 2	; _ENV "_SP"
+	26	[269]	GETFIELD 	4 4 3	; "DataManager"
+	27	[269]	SELF     	4 4 4k	; "GetTableRowByID"
+	28	[269]	GETTABUP 	6 0 2	; _ENV "_SP"
+	29	[269]	GETFIELD 	6 6 3	; "DataManager"
+	30	[269]	GETFIELD 	6 6 5	; "DBConfig"
+	31	[269]	GETFIELD 	6 6 6	; "TableType"
+	32	[269]	GETFIELD 	6 6 10	; "C_CollectionObjectIconInfo"
+	33	[269]	GETFIELD 	7 3 9	; "IconID"
+	34	[269]	CALL     	4 4 2	; 3 in 1 out
+	35	[270]	EQK      	4 0 0	; nil
+	36	[270]	JMP      	1	; to 38
+	37	[272]	RETURN0  	
+	38	[275]	GETUPVAL 	5 1	; IsEmptyIconValue
+	39	[275]	GETFIELD 	6 4 11	; "IconNameID"
+	40	[275]	CALL     	5 2 2	; 1 in 1 out
+	41	[275]	TEST     	5 0
+	42	[275]	JMP      	11	; to 54
+	43	[275]	GETUPVAL 	5 1	; IsEmptyIconValue
+	44	[275]	GETFIELD 	6 4 12	; "IconFuncNameID"
+	45	[275]	CALL     	5 2 2	; 1 in 1 out
+	46	[275]	TEST     	5 0
+	47	[275]	JMP      	6	; to 54
+	48	[275]	GETUPVAL 	5 1	; IsEmptyIconValue
+	49	[275]	GETFIELD 	6 4 13	; "IconPath"
+	50	[275]	CALL     	5 2 2	; 1 in 1 out
+	51	[275]	TEST     	5 0
+	52	[275]	JMP      	1	; to 54
+	53	[277]	RETURN0  	
+	54	[280]	SELF     	5 0 14k	; "GetCollectionSystem"
+	55	[280]	CALL     	5 2 2	; 1 in 1 out
+	56	[281]	EQK      	5 0 1	; nil
+	57	[281]	JMP      	3	; to 61
+	58	[281]	GETFIELD 	6 5 15	; "ParentSubModule"
+	59	[281]	EQK      	6 0 0	; nil
+	60	[281]	JMP      	1	; to 62
+	61	[282]	RETURN0  	
+	62	[284]	GETFIELD 	6 5 15	; "ParentSubModule"
+	63	[284]	GETFIELD 	6 6 16	; "MainModule"
+	64	[284]	SELF     	6 6 17k	; "GetSubModule"
+	65	[284]	LOADK    	8 18	; "SceneWidgetManager"
+	66	[284]	CALL     	6 3 2	; 2 in 1 out
+	67	[285]	EQK      	6 0 0	; nil
+	68	[285]	JMP      	4	; to 73
+	69	[286]	SELF     	7 0 19k	; "LogError"
+	70	[286]	LOADK    	9 20	; "[CreateSceneIcon]SceneWidgetManager is nil"
+	71	[286]	CALL     	7 3 1	; 2 in 0 out
+	72	[287]	RETURN0  	
+	73	[290]	SELF     	7 6 21k	; "CreateSceneWidget"
+	74	[290]	GETTABUP 	9 2 22	; SubModuleConfig "SceneWidgetConfigID"
+	75	[290]	GETTABUP 	10 0 23	; _ENV "UE"
+	76	[290]	GETFIELD 	10 10 24	; "ESPActorType"
+	77	[290]	GETFIELD 	10 10 25	; "e_at_Interacting"
+	78	[290]	MOVE     	11 2
+	79	[290]	CALL     	7 5 2	; 4 in 1 out
+	80	[291]	EQK      	7 0 0	; nil
+	81	[291]	JMP      	8	; to 90
+	82	[292]	SELF     	8 0 19k	; "LogError"
+	83	[292]	GETTABUP 	10 0 26	; _ENV "string"
+	84	[292]	GETFIELD 	10 10 27	; "format"
+	85	[292]	LOADK    	11 28	; "[CreateSceneIcon]CreateSceneWidget failed, ID:%d"
+	86	[292]	GETFIELD 	12 1 29	; "ServerID"
+	87	[292]	CALL     	10 3 0	; 2 in all out
+	88	[292]	CALL     	8 0 1	; all in 0 out
+	89	[293]	RETURN0  	
+	90	[296]	SELF     	8 0 30k	; "RegisterSceneWidgetCompID"
+	91	[296]	MOVE     	10 7
+	92	[296]	GETFIELD 	11 1 29	; "ServerID"
+	93	[296]	CALL     	8 4 1	; 3 in 0 out
+	94	[297]	RETURN0  	
+constants (31) for 0xa09404300:
+	0	N	nil
+	1	S	"HasIcon"
+	2	S	"_SP"
+	3	S	"DataManager"
+	4	S	"GetTableRowByID"
+	5	S	"DBConfig"
+	6	S	"TableType"
+	7	S	"P_CollectionTable"
+	8	S	"TemplateID"
+	9	S	"IconID"
+	10	S	"C_CollectionObjectIconInfo"
+	11	S	"IconNameID"
+	12	S	"IconFuncNameID"
+	13	S	"IconPath"
+	14	S	"GetCollectionSystem"
+	15	S	"ParentSubModule"
+	16	S	"MainModule"
+	17	S	"GetSubModule"
+	18	S	"SceneWidgetManager"
+	19	S	"LogError"
+	20	S	"[CreateSceneIcon]SceneWidgetManager is nil"
+	21	S	"CreateSceneWidget"
+	22	S	"SceneWidgetConfigID"
+	23	S	"UE"
+	24	S	"ESPActorType"
+	25	S	"e_at_Interacting"
+	26	S	"string"
+	27	S	"format"
+	28	S	"[CreateSceneIcon]CreateSceneWidget failed, ID:%d"
+	29	S	"ServerID"
+	30	S	"RegisterSceneWidgetCompID"
+locals (8) for 0xa09404300:
+	0	self	1	95
+	1	CollectionObject	1	95
+	2	InteractingObjectInstanceID	1	95
+	3	CollectionObjectConfig	19	95
+	4	IconConfig	35	95
+	5	CollectionSystem	56	95
+	6	SceneWidgetSubModule	67	95
+	7	SceneWidgetCompID	80	95
+upvalues (3) for 0xa09404300:
+	0	_ENV	0	0
+	1	IsEmptyIconValue	1	4
+	2	SubModuleConfig	1	2
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:300,319> (30 instructions at 0xa09404400)
+2 params, 8 slots, 0 upvalues, 5 locals, 10 constants, 0 functions
+	1	[301]	EQK      	1 0 0	; nil
+	2	[301]	JMP      	1	; to 4
+	3	[302]	RETURN0  	
+	4	[305]	GETFIELD 	2 0 1	; "ServerIDToSceneWidgetCompID"
+	5	[305]	GETFIELD 	3 1 2	; "ServerID"
+	6	[305]	GETTABLE 	2 2 3
+	7	[306]	EQK      	2 0 0	; nil
+	8	[306]	JMP      	1	; to 10
+	9	[307]	RETURN0  	
+	10	[310]	SELF     	3 0 3k	; "GetCollectionSystem"
+	11	[310]	CALL     	3 2 2	; 1 in 1 out
+	12	[311]	EQK      	3 0 1	; nil
+	13	[311]	JMP      	13	; to 27
+	14	[311]	GETFIELD 	4 3 4	; "ParentSubModule"
+	15	[311]	EQK      	4 0 1	; nil
+	16	[311]	JMP      	10	; to 27
+	17	[312]	GETFIELD 	4 3 4	; "ParentSubModule"
+	18	[312]	GETFIELD 	4 4 5	; "MainModule"
+	19	[312]	SELF     	4 4 6k	; "GetSubModule"
+	20	[312]	LOADK    	6 7	; "SceneWidgetManager"
+	21	[312]	CALL     	4 3 2	; 2 in 1 out
+	22	[313]	EQK      	4 0 1	; nil
+	23	[313]	JMP      	3	; to 27
+	24	[314]	SELF     	5 4 8k	; "RequestDestroySceneWidget"
+	25	[314]	MOVE     	7 2
+	26	[314]	CALL     	5 3 1	; 2 in 0 out
+	27	[318]	SELF     	4 0 9k	; "UnregisterSceneWidgetCompID"
+	28	[318]	MOVE     	6 2
+	29	[318]	CALL     	4 3 1	; 2 in 0 out
+	30	[319]	RETURN0  	
+constants (10) for 0xa09404400:
+	0	N	nil
+	1	S	"ServerIDToSceneWidgetCompID"
+	2	S	"ServerID"
+	3	S	"GetCollectionSystem"
+	4	S	"ParentSubModule"
+	5	S	"MainModule"
+	6	S	"GetSubModule"
+	7	S	"SceneWidgetManager"
+	8	S	"RequestDestroySceneWidget"
+	9	S	"UnregisterSceneWidgetCompID"
+locals (5) for 0xa09404400:
+	0	self	1	31
+	1	CollectionObject	1	31
+	2	SceneWidgetCompID	7	31
+	3	CollectionSystem	12	31
+	4	SceneWidgetSubModule	22	27
+upvalues (0) for 0xa09404400:
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:321,331> (19 instructions at 0xa09404500)
+2 params, 7 slots, 0 upvalues, 5 locals, 5 constants, 0 functions
+	1	[322]	GETFIELD 	2 0 0	; "SceneWidgetCompIDToServerID"
+	2	[322]	GETTABLE 	2 2 1
+	3	[323]	EQK      	2 1 1	; nil
+	4	[323]	JMP      	12	; to 17
+	5	[324]	SELF     	3 0 2k	; "GetCollectionSystem"
+	6	[324]	CALL     	3 2 2	; 1 in 1 out
+	7	[325]	SELF     	4 3 3k	; "GetCollectionObjByUUID"
+	8	[325]	MOVE     	6 2
+	9	[325]	CALL     	4 3 2	; 2 in 1 out
+	10	[326]	EQK      	4 1 1	; nil
+	11	[326]	JMP      	5	; to 17
+	12	[326]	GETFIELD 	5 4 4	; "InteractingObjectHandle"
+	13	[326]	EQK      	5 1 1	; nil
+	14	[326]	JMP      	2	; to 17
+	15	[327]	GETFIELD 	5 4 4	; "InteractingObjectHandle"
+	16	[327]	RETURN1  	5
+	17	[330]	LOADNIL  	3 0	; 1 out
+	18	[330]	RETURN1  	3
+	19	[331]	RETURN0  	
+constants (5) for 0xa09404500:
+	0	S	"SceneWidgetCompIDToServerID"
+	1	N	nil
+	2	S	"GetCollectionSystem"
+	3	S	"GetCollectionObjByUUID"
+	4	S	"InteractingObjectHandle"
+locals (5) for 0xa09404500:
+	0	self	1	20
+	1	SceneWidgetCompID	1	20
+	2	ServerID	3	20
+	3	CollectionSystem	7	17
+	4	instance	10	17
+upvalues (0) for 0xa09404500:
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:333,357> (53 instructions at 0xa09404580)
+2 params, 12 slots, 1 upvalue, 9 locals, 19 constants, 0 functions
+	1	[334]	GETFIELD 	2 0 0	; "SceneWidgetCompIDToServerID"
+	2	[334]	GETTABLE 	2 2 1
+	3	[335]	EQK      	2 1 1	; nil
+	4	[335]	JMP      	46	; to 51
+	5	[336]	SELF     	3 0 2k	; "GetCollectionSystem"
+	6	[336]	CALL     	3 2 2	; 1 in 1 out
+	7	[337]	SELF     	4 3 3k	; "GetCollectionObjByUUID"
+	8	[337]	MOVE     	6 2
+	9	[337]	CALL     	4 3 2	; 2 in 1 out
+	10	[338]	EQK      	4 1 1	; nil
+	11	[338]	JMP      	39	; to 51
+	12	[339]	GETTABUP 	5 0 4	; _ENV "_SP"
+	13	[339]	GETFIELD 	5 5 5	; "DataManager"
+	14	[339]	GETFIELD 	5 5 6	; "DBConfig"
+	15	[339]	GETFIELD 	5 5 7	; "TableType"
+	16	[339]	GETFIELD 	5 5 8	; "P_CollectionTable"
+	17	[340]	GETTABUP 	6 0 4	; _ENV "_SP"
+	18	[340]	GETFIELD 	6 6 5	; "DataManager"
+	19	[340]	SELF     	6 6 9k	; "GetTableRowByID"
+	20	[340]	MOVE     	8 5
+	21	[340]	GETFIELD 	9 4 10	; "TemplateID"
+	22	[340]	CALL     	6 4 2	; 3 in 1 out
+	23	[341]	EQK      	6 1 1	; nil
+	24	[341]	JMP      	26	; to 51
+	25	[342]	GETTABUP 	7 0 4	; _ENV "_SP"
+	26	[342]	GETFIELD 	7 7 5	; "DataManager"
+	27	[342]	GETFIELD 	7 7 6	; "DBConfig"
+	28	[342]	GETFIELD 	7 7 7	; "TableType"
+	29	[342]	GETFIELD 	7 7 11	; "C_CollectionObjectIconInfo"
+	30	[343]	GETTABUP 	8 0 4	; _ENV "_SP"
+	31	[343]	GETFIELD 	8 8 5	; "DataManager"
+	32	[343]	SELF     	8 8 9k	; "GetTableRowByID"
+	33	[343]	MOVE     	10 7
+	34	[343]	GETFIELD 	11 6 12	; "IconID"
+	35	[343]	CALL     	8 4 2	; 3 in 1 out
+	36	[344]	EQK      	8 1 1	; nil
+	37	[344]	JMP      	13	; to 51
+	38	[345]	NEWTABLE 	9 4 0	; 0
+	39	[345]	EXTRAARG 	0
+	40	[346]	GETFIELD 	10 8 14	; "ID"
+	41	[346]	SETFIELD 	9 13 10	; "IconType"
+	42	[347]	GETFIELD 	10 8 15	; "IconPath"
+	43	[347]	SETFIELD 	9 15 10	; "IconPath"
+	44	[348]	GETFIELD 	10 8 16	; "IconNameID"
+	45	[348]	SETFIELD 	9 16 10	; "IconNameID"
+	46	[349]	GETFIELD 	10 8 17	; "IconFuncNameID"
+	47	[349]	SETFIELD 	9 17 10	; "IconFuncNameID"
+	48	[350]	GETFIELD 	10 8 18	; "IconOffset"
+	49	[350]	SETFIELD 	9 18 10	; "IconOffset"
+	50	[351]	RETURN1  	9
+	51	[356]	LOADNIL  	3 0	; 1 out
+	52	[356]	RETURN1  	3
+	53	[357]	RETURN0  	
+constants (19) for 0xa09404580:
+	0	S	"SceneWidgetCompIDToServerID"
+	1	N	nil
+	2	S	"GetCollectionSystem"
+	3	S	"GetCollectionObjByUUID"
+	4	S	"_SP"
+	5	S	"DataManager"
+	6	S	"DBConfig"
+	7	S	"TableType"
+	8	S	"P_CollectionTable"
+	9	S	"GetTableRowByID"
+	10	S	"TemplateID"
+	11	S	"C_CollectionObjectIconInfo"
+	12	S	"IconID"
+	13	S	"IconType"
+	14	S	"ID"
+	15	S	"IconPath"
+	16	S	"IconNameID"
+	17	S	"IconFuncNameID"
+	18	S	"IconOffset"
+locals (9) for 0xa09404580:
+	0	self	1	54
+	1	SceneWidgetCompID	1	54
+	2	ServerID	3	54
+	3	CollectionSystem	7	51
+	4	instance	10	51
+	5	CollectionObjectTable	17	51
+	6	CollectionObjectConfig	23	51
+	7	CollectionObjectIconInfoTable	30	51
+	8	CollectionObjectIconConfig	36	51
+upvalues (1) for 0xa09404580:
+	0	_ENV	0	0
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:363,428> (154 instructions at 0xa09404600)
+4 params, 24 slots, 2 upvalues, 31 locals, 52 constants, 3 functions
+	1	[364]	TEST     	1 1
+	2	[364]	JMP      	4	; to 7
+	3	[365]	SELF     	4 0 0k	; "LogWarn"
+	4	[365]	LOADK    	6 1	; "s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - InCollectionObject is nil"
+	5	[365]	CALL     	4 3 1	; 2 in 0 out
+	6	[366]	RETURN   	4 1 0k	; 0 out
+	7	[368]	TEST     	2 1
+	8	[368]	JMP      	4	; to 13
+	9	[369]	SELF     	4 0 0k	; "LogWarn"
+	10	[369]	LOADK    	6 2	; "s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - InStaminaCost is nil"
+	11	[369]	CALL     	4 3 1	; 2 in 0 out
+	12	[370]	RETURN   	4 1 0k	; 0 out
+	13	[372]	TEST     	3 1
+	14	[372]	JMP      	5	; to 20
+	15	[372]	GETTABUP 	4 0 3	; _ENV "_SP"
+	16	[372]	GETFIELD 	4 4 4	; "DataManager"
+	17	[372]	GETFIELD 	4 4 5	; "DataEnumTypeConfig"
+	18	[372]	GETFIELD 	4 4 6	; "StaminaType"
+	19	[372]	GETFIELD 	3 4 7	; "Common"
+	20	[374]	GETFIELD 	4 1 8	; "FromID"
+	21	[374]	TEST     	4 1
+	22	[374]	JMP      	4	; to 27
+	23	[375]	SELF     	4 0 9k	; "Log"
+	24	[375]	LOADK    	6 10	; "s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - InCollectionObject.FromID is nil"
+	25	[375]	CALL     	4 3 1	; 2 in 0 out
+	26	[376]	RETURN   	4 1 0k	; 0 out
+	27	[379]	NEWTABLE 	4 0 0	; 0
+	28	[379]	EXTRAARG 	0
+	29	[380]	GETTABUP 	5 0 3	; _ENV "_SP"
+	30	[380]	GETFIELD 	5 5 4	; "DataManager"
+	31	[380]	GETFIELD 	5 5 11	; "DBConfig"
+	32	[380]	GETFIELD 	5 5 12	; "TableType"
+	33	[380]	GETFIELD 	5 5 13	; "P_CollectionTable"
+	34	[381]	GETTABUP 	6 0 3	; _ENV "_SP"
+	35	[381]	GETFIELD 	6 6 4	; "DataManager"
+	36	[381]	SELF     	6 6 14k	; "GetTableRowByID"
+	37	[381]	MOVE     	8 5
+	38	[381]	GETFIELD 	9 1 15	; "TemplateID"
+	39	[381]	CALL     	6 4 2	; 3 in 1 out
+	40	[382]	EQK      	6 16 1	; nil
+	41	[382]	JMP      	50	; to 92
+	42	[382]	GETFIELD 	7 6 17	; "DropID"
+	43	[382]	EQK      	7 16 1	; nil
+	44	[382]	JMP      	47	; to 92
+	45	[383]	GETTABUP 	7 0 18	; _ENV "pairs"
+	46	[383]	GETFIELD 	8 6 17	; "DropID"
+	47	[383]	CALL     	7 2 5	; 1 in 4 out
+	48	[383]	TFORPREP 	7 40	; to 89
+	49	[384]	GETTABUP 	13 0 3	; _ENV "_SP"
+	50	[384]	GETFIELD 	13 13 19	; "UIManager"
+	51	[384]	GETFIELD 	13 13 20	; "UIFunctionLibrary"
+	52	[384]	SELF     	13 13 21k	; "GetDropRewardShow"
+	53	[384]	MOVE     	15 12
+	54	[384]	CALL     	13 3 2	; 2 in 1 out
+	55	[384]	TEST     	13 1
+	56	[384]	JMP      	2	; to 59
+	57	[384]	NEWTABLE 	13 0 0	; 0
+	58	[384]	EXTRAARG 	0
+	59	[385]	GETTABUP 	14 0 18	; _ENV "pairs"
+	60	[385]	MOVE     	15 13
+	61	[385]	CALL     	14 2 5	; 1 in 4 out
+	62	[385]	TFORPREP 	14 23	; to 86
+	63	[386]	GETTABUP 	20 0 3	; _ENV "_SP"
+	64	[386]	GETFIELD 	20 20 22	; "SPUtil"
+	65	[386]	GETFIELD 	20 20 23	; "split"
+	66	[386]	MOVE     	21 19
+	67	[386]	LOADK    	22 24	; "="
+	68	[386]	CALL     	20 3 2	; 2 in 1 out
+	69	[387]	GETTABUP 	21 0 25	; _ENV "tonumber"
+	70	[387]	GETI     	22 20 1
+	71	[387]	CALL     	21 2 2	; 1 in 1 out
+	72	[388]	GETTABUP 	22 0 25	; _ENV "tonumber"
+	73	[388]	GETI     	23 20 2
+	74	[388]	CALL     	22 2 2	; 1 in 1 out
+	75	[389]	EQK      	21 16 1	; nil
+	76	[389]	JMP      	9	; to 86
+	77	[389]	EQK      	22 16 1	; nil
+	78	[389]	JMP      	7	; to 86
+	79	[390]	GETTABLE 	23 4 21
+	80	[390]	TEST     	23 1
+	81	[390]	JMP      	1	; to 83
+	82	[390]	LOADI    	23 0
+	83	[390]	ADD      	23 23 22
+	84	[390]	MMBIN    	23 22 6	; __add
+	85	[390]	SETTABLE 	4 21 23
+	86	[385]	TFORCALL 	14 2
+	87	[385]	TFORLOOP 	14 25	; to 63
+	88	[392]	CLOSE    	14
+	89	[383]	TFORCALL 	7 2
+	90	[383]	TFORLOOP 	7 42	; to 49
+	91	[393]	CLOSE    	7
+	92	[396]	SELF     	7 0 26k	; "GetCollectionSystem"
+	93	[396]	CALL     	7 2 2	; 1 in 1 out
+	94	[398]	NEWTABLE 	8 0 0	; 0
+	95	[398]	EXTRAARG 	0
+	96	[399]	SETFIELD 	8 27 28k	; "ExchangeRewardTransID" 1020000014
+	97	[400]	SETFIELD 	8 29 30k	; "TitleTransID" 1020000011
+	98	[401]	GETTABUP 	9 1 32	; SubModuleConfig "RedeemDescTransID"
+	99	[401]	GETTABLE 	9 9 3
+	100	[401]	TEST     	9 1
+	101	[401]	JMP      	7	; to 109
+	102	[401]	GETTABUP 	9 1 32	; SubModuleConfig "RedeemDescTransID"
+	103	[401]	GETTABUP 	10 0 3	; _ENV "_SP"
+	104	[401]	GETFIELD 	10 10 4	; "DataManager"
+	105	[401]	GETFIELD 	10 10 5	; "DataEnumTypeConfig"
+	106	[401]	GETFIELD 	10 10 6	; "StaminaType"
+	107	[401]	GETFIELD 	10 10 7	; "Common"
+	108	[401]	GETTABLE 	9 9 10
+	109	[401]	SETFIELD 	8 31 9	; "DescTransID"
+	110	[402]	SETFIELD 	8 33 34k	; "CancelTransID" 1020000013
+	111	[403]	SETFIELD 	8 6 3	; "StaminaType"
+	112	[404]	SETFIELD 	8 35 2	; "CostStaminaNum"
+	113	[405]	SETFIELD 	8 36 37k	; "DontExitWhenClickCancelButton" true
+	114	[406]	NEWTABLE 	9 0 0	; 0
+	115	[406]	EXTRAARG 	0
+	116	[406]	SETFIELD 	8 38 9	; "RewardList"
+	117	[407]	GETTABUP 	9 0 18	; _ENV "pairs"
+	118	[407]	MOVE     	10 4
+	119	[407]	CALL     	9 2 5	; 1 in 4 out
+	120	[407]	TFORPREP 	9 10	; to 131
+	121	[408]	GETFIELD 	15 8 38	; "RewardList"
+	122	[408]	GETFIELD 	16 8 38	; "RewardList"
+	123	[408]	LEN      	16 16
+	124	[408]	ADDI     	16 16 1
+	125	[408]	MMBINI   	16 1 6 0	; __add
+	126	[408]	NEWTABLE 	17 2 0	; 0
+	127	[408]	EXTRAARG 	0
+	128	[408]	SETFIELD 	17 39 13	; "item_id"
+	129	[408]	SETFIELD 	17 40 14	; "item_amount"
+	130	[408]	SETTABLE 	15 16 17
+	131	[407]	TFORCALL 	9 2
+	132	[407]	TFORLOOP 	9 12	; to 121
+	133	[409]	CLOSE    	9
+	134	[418]	CLOSURE  	9 0	; 0xa09404680
+	135	[418]	SETFIELD 	8 41 9	; "OnConfirmExchangeDelegate"
+	136	[422]	CLOSURE  	9 1	; 0xa09404780
+	137	[422]	SETFIELD 	8 42 9	; "OnCancelExchangeDelegate"
+	138	[426]	CLOSURE  	9 2	; 0xa09404800
+	139	[426]	SETFIELD 	8 43 9	; "OnCloseExchangeDelegate"
+	140	[427]	GETTABUP 	9 0 45	; _ENV "_SP"
+	141	[427]	GETFIELD 	9 9 46	; "SystemFunctionController"
+	142	[427]	SELF     	9 9 47k	; "SwitchMutexGroup"
+	143	[427]	LOADK    	11 48	; "RedeemRewardUI"
+	144	[427]	GETTABUP 	12 0 45	; _ENV "_SP"
+	145	[427]	GETFIELD 	12 12 46	; "SystemFunctionController"
+	146	[427]	GETFIELD 	12 12 49	; "Config"
+	147	[427]	GETFIELD 	12 12 50	; "SwitchReason"
+	148	[427]	GETFIELD 	12 12 51	; "SystemLogic"
+	149	[427]	LOADK    	13 48	; "RedeemRewardUI"
+	150	[427]	MOVE     	14 8
+	151	[427]	LOADFALSE	15
+	152	[427]	CALL     	9 7 2	; 6 in 1 out
+	153	[427]	SETFIELD 	0 44 9	; "RedeemRewardUIHandler"
+	154	[428]	RETURN   	9 1 0k	; 0 out
+constants (52) for 0xa09404600:
+	0	S	"LogWarn"
+	1	S	"s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - InCollectionObject is nil"
+	2	S	"s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - InStaminaCost is nil"
+	3	S	"_SP"
+	4	S	"DataManager"
+	5	S	"DataEnumTypeConfig"
+	6	S	"StaminaType"
+	7	S	"Common"
+	8	S	"FromID"
+	9	S	"Log"
+	10	S	"s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - InCollectionObject.FromID is nil"
+	11	S	"DBConfig"
+	12	S	"TableType"
+	13	S	"P_CollectionTable"
+	14	S	"GetTableRowByID"
+	15	S	"TemplateID"
+	16	N	nil
+	17	S	"DropID"
+	18	S	"pairs"
+	19	S	"UIManager"
+	20	S	"UIFunctionLibrary"
+	21	S	"GetDropRewardShow"
+	22	S	"SPUtil"
+	23	S	"split"
+	24	S	"="
+	25	S	"tonumber"
+	26	S	"GetCollectionSystem"
+	27	S	"ExchangeRewardTransID"
+	28	I	1020000014
+	29	S	"TitleTransID"
+	30	I	1020000011
+	31	S	"DescTransID"
+	32	S	"RedeemDescTransID"
+	33	S	"CancelTransID"
+	34	I	1020000013
+	35	S	"CostStaminaNum"
+	36	S	"DontExitWhenClickCancelButton"
+	37	B	true
+	38	S	"RewardList"
+	39	S	"item_id"
+	40	S	"item_amount"
+	41	S	"OnConfirmExchangeDelegate"
+	42	S	"OnCancelExchangeDelegate"
+	43	S	"OnCloseExchangeDelegate"
+	44	S	"RedeemRewardUIHandler"
+	45	S	"_SP"
+	46	S	"SystemFunctionController"
+	47	S	"SwitchMutexGroup"
+	48	S	"RedeemRewardUI"
+	49	S	"Config"
+	50	S	"SwitchReason"
+	51	S	"SystemLogic"
+locals (31) for 0xa09404600:
+	0	self	1	155
+	1	InCollectionObject	1	155
+	2	InStaminaCost	1	155
+	3	InStaminaType	1	155
+	4	RewardShow	29	155
+	5	CollectionObjectTable	34	155
+	6	CollectionObjectConfig	40	155
+	7	(for state)	48	91
+	8	(for state)	48	91
+	9	(for state)	48	91
+	10	(for state)	48	91
+	11	_	49	89
+	12	DropID	49	89
+	13	DropRewardShow	59	89
+	14	(for state)	62	88
+	15	(for state)	62	88
+	16	(for state)	62	88
+	17	(for state)	62	88
+	18	_	63	86
+	19	RewardData	63	86
+	20	ItemData	69	86
+	21	ItemID	72	86
+	22	ItemCount	75	86
+	23	CollectionSystem	94	155
+	24	Args	96	155
+	25	(for state)	120	133
+	26	(for state)	120	133
+	27	(for state)	120	133
+	28	(for state)	120	133
+	29	ItemID	121	131
+	30	ItemCount	121	131
+upvalues (2) for 0xa09404600:
+	0	_ENV	0	0
+	1	SubModuleConfig	1	2
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:410,418> (18 instructions at 0xa09404680)
+1 param, 4 slots, 4 upvalues, 1 local, 8 constants, 0 functions
+	1	[411]	GETTABUP 	1 0 0	; _ENV "_SP"
+	2	[411]	GETFIELD 	1 1 1	; "Logger"
+	3	[411]	GETFIELD 	1 1 2	; "Log"
+	4	[411]	LOADK    	2 3	; "s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - Confirm Redeem Reward"
+	5	[411]	CALL     	1 2 1	; 1 in 0 out
+	6	[413]	GETUPVAL 	1 1	; CollectionSystem
+	7	[413]	EQK      	1 4 0	; nil
+	8	[413]	JMP      	5	; to 14
+	9	[414]	GETUPVAL 	1 2	; self
+	10	[414]	SELF     	1 1 5k	; "LogWarn"
+	11	[414]	LOADK    	3 6	; "s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - CollectionSystem is nil"
+	12	[414]	CALL     	1 3 1	; 2 in 0 out
+	13	[415]	RETURN0  	
+	14	[417]	GETUPVAL 	1 1	; CollectionSystem
+	15	[417]	SELF     	1 1 7k	; "Send_CS_COLLECTION_OPERATE_Req"
+	16	[417]	GETUPVAL 	3 3	; InCollectionObject
+	17	[417]	CALL     	1 3 1	; 2 in 0 out
+	18	[418]	RETURN0  	
+constants (8) for 0xa09404680:
+	0	S	"_SP"
+	1	S	"Logger"
+	2	S	"Log"
+	3	S	"s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - Confirm Redeem Reward"
+	4	N	nil
+	5	S	"LogWarn"
+	6	S	"s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - CollectionSystem is nil"
+	7	S	"Send_CS_COLLECTION_OPERATE_Req"
+locals (1) for 0xa09404680:
+	0	Rate	1	19
+upvalues (4) for 0xa09404680:
+	0	_ENV	0	0
+	1	CollectionSystem	1	7
+	2	self	1	0
+	3	InCollectionObject	1	1
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:419,422> (10 instructions at 0xa09404780)
+0 params, 3 slots, 3 upvalues, 0 locals, 5 constants, 0 functions
+	1	[420]	GETTABUP 	0 0 0	; _ENV "_SP"
+	2	[420]	GETFIELD 	0 0 1	; "Logger"
+	3	[420]	GETFIELD 	0 0 2	; "Log"
+	4	[420]	LOADK    	1 3	; "s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - Cancel Redeem Reward"
+	5	[420]	CALL     	0 2 1	; 1 in 0 out
+	6	[421]	GETUPVAL 	0 1	; self
+	7	[421]	SELF     	0 0 4k	; "ShowExposeAwardGiveUpPopup"
+	8	[421]	GETUPVAL 	2 2	; InCollectionObject
+	9	[421]	CALL     	0 3 1	; 2 in 0 out
+	10	[422]	RETURN0  	
+constants (5) for 0xa09404780:
+	0	S	"_SP"
+	1	S	"Logger"
+	2	S	"Log"
+	3	S	"s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - Cancel Redeem Reward"
+	4	S	"ShowExposeAwardGiveUpPopup"
+locals (0) for 0xa09404780:
+upvalues (3) for 0xa09404780:
+	0	_ENV	0	0
+	1	self	1	0
+	2	InCollectionObject	1	1
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:423,426> (9 instructions at 0xa09404800)
+0 params, 2 slots, 2 upvalues, 0 locals, 5 constants, 0 functions
+	1	[424]	GETTABUP 	0 0 0	; _ENV "_SP"
+	2	[424]	GETFIELD 	0 0 1	; "Logger"
+	3	[424]	GETFIELD 	0 0 2	; "Log"
+	4	[424]	LOADK    	1 3	; "s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - Close Redeem Reward"
+	5	[424]	CALL     	0 2 1	; 1 in 0 out
+	6	[425]	GETUPVAL 	0 1	; InCollectionObject
+	7	[425]	SELF     	0 0 4k	; "ResetOnOperateFailed"
+	8	[425]	CALL     	0 2 1	; 1 in 0 out
+	9	[426]	RETURN0  	
+constants (5) for 0xa09404800:
+	0	S	"_SP"
+	1	S	"Logger"
+	2	S	"Log"
+	3	S	"s_BW_CO_CollectionUISystem:OpenRedeemRewardUI - Close Redeem Reward"
+	4	S	"ResetOnOperateFailed"
+locals (0) for 0xa09404800:
+upvalues (2) for 0xa09404800:
+	0	_ENV	0	0
+	1	InCollectionObject	1	1
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:430,444> (35 instructions at 0xa09404880)
+2 params, 8 slots, 1 upvalue, 5 locals, 19 constants, 0 functions
+	1	[431]	SELF     	2 0 0k	; "GetOtherSubModule"
+	2	[431]	LOADK    	4 1	; "Popup"
+	3	[431]	CALL     	2 3 2	; 2 in 1 out
+	4	[432]	EQK      	2 2 0	; nil
+	5	[432]	JMP      	1	; to 7
+	6	[432]	RETURN0  	
+	7	[433]	SELF     	3 2 3k	; "GetSubModuleSystem"
+	8	[433]	LOADK    	5 4	; "PopupSystem"
+	9	[433]	CALL     	3 3 2	; 2 in 1 out
+	10	[434]	NEWTABLE 	4 0 0	; 0
+	11	[434]	EXTRAARG 	0
+	12	[435]	GETTABUP 	5 0 6	; _ENV "_SP"
+	13	[435]	GETFIELD 	5 5 7	; "MultiLanguageManager"
+	14	[435]	SELF     	5 5 8k	; "GetLanguageTransData"
+	15	[435]	LOADK    	7 9	; 1000100014
+	16	[435]	CALL     	5 3 2	; 2 in 1 out
+	17	[435]	SETFIELD 	4 5 5	; "title"
+	18	[436]	GETTABUP 	5 0 6	; _ENV "_SP"
+	19	[436]	GETFIELD 	5 5 7	; "MultiLanguageManager"
+	20	[436]	SELF     	5 5 8k	; "GetLanguageTransData"
+	21	[436]	LOADK    	7 11	; 1020000016
+	22	[436]	CALL     	5 3 2	; 2 in 1 out
+	23	[436]	SETFIELD 	4 10 5	; "content"
+	24	[437]	SETFIELD 	4 12 1	; "dates"
+	25	[438]	GETFIELD 	5 0 14	; "CancelPopupOnConfirmClick"
+	26	[438]	SETFIELD 	4 13 5	; "confirmCallBack"
+	27	[439]	GETFIELD 	5 0 16	; "CancelPopupOnClickCancel"
+	28	[439]	SETFIELD 	4 15 5	; "cancelCallBack"
+	29	[440]	SETFIELD 	4 17 0	; "luaObject"
+	30	[441]	EQK      	3 2 1	; nil
+	31	[441]	JMP      	3	; to 35
+	32	[442]	SELF     	5 3 18k	; "OnOpenDialog"
+	33	[442]	MOVE     	7 4
+	34	[442]	CALL     	5 3 1	; 2 in 0 out
+	35	[444]	RETURN0  	
+constants (19) for 0xa09404880:
+	0	S	"GetOtherSubModule"
+	1	S	"Popup"
+	2	N	nil
+	3	S	"GetSubModuleSystem"
+	4	S	"PopupSystem"
+	5	S	"title"
+	6	S	"_SP"
+	7	S	"MultiLanguageManager"
+	8	S	"GetLanguageTransData"
+	9	I	1000100014
+	10	S	"content"
+	11	I	1020000016
+	12	S	"dates"
+	13	S	"confirmCallBack"
+	14	S	"CancelPopupOnConfirmClick"
+	15	S	"cancelCallBack"
+	16	S	"CancelPopupOnClickCancel"
+	17	S	"luaObject"
+	18	S	"OnOpenDialog"
+locals (5) for 0xa09404880:
+	0	self	1	36
+	1	InCollectionObject	1	36
+	2	PopupModule	4	36
+	3	Popup	10	36
+	4	args	12	36
+upvalues (1) for 0xa09404880:
+	0	_ENV	0	0
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:446,454> (16 instructions at 0xa09404900)
+2 params, 5 slots, 0 upvalues, 2 locals, 5 constants, 0 functions
+	1	[447]	GETFIELD 	2 0 0	; "RedeemRewardUIHandler"
+	2	[447]	TEST     	2 0
+	3	[447]	JMP      	12	; to 16
+	4	[448]	TEST     	1 0
+	5	[448]	JMP      	6	; to 12
+	6	[448]	GETFIELD 	2 1 1	; "ServerID"
+	7	[448]	TEST     	2 0
+	8	[448]	JMP      	3	; to 12
+	9	[449]	SELF     	2 0 2k	; "CancelAndDeleteCollection"
+	10	[449]	GETFIELD 	4 1 1	; "ServerID"
+	11	[449]	CALL     	2 3 1	; 2 in 0 out
+	12	[451]	GETFIELD 	2 0 0	; "RedeemRewardUIHandler"
+	13	[451]	SELF     	2 2 3k	; "OnSystemExit"
+	14	[451]	CALL     	2 2 1	; 1 in 0 out
+	15	[452]	SETFIELD 	0 0 4k	; "RedeemRewardUIHandler" nil
+	16	[454]	RETURN0  	
+constants (5) for 0xa09404900:
+	0	S	"RedeemRewardUIHandler"
+	1	S	"ServerID"
+	2	S	"CancelAndDeleteCollection"
+	3	S	"OnSystemExit"
+	4	N	nil
+locals (2) for 0xa09404900:
+	0	self	1	17
+	1	InCollectionObject	1	17
+upvalues (0) for 0xa09404900:
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:456,457> (1 instruction at 0xa09404980)
+2 params, 2 slots, 0 upvalues, 2 locals, 0 constants, 0 functions
+	1	[457]	RETURN0  	
+constants (0) for 0xa09404980:
+locals (2) for 0xa09404980:
+	0	self	1	2
+	1	InCollectionObject	1	2
+upvalues (0) for 0xa09404980:
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:459,470> (35 instructions at 0xa09404a00)
+2 params, 11 slots, 1 upvalue, 4 locals, 14 constants, 0 functions
+	1	[460]	SELF     	2 0 0k	; "GetCollectionSystem"
+	2	[460]	CALL     	2 2 2	; 1 in 1 out
+	3	[461]	SELF     	3 2 1k	; "GetCollectionObjByUUID"
+	4	[461]	MOVE     	5 1
+	5	[461]	CALL     	3 3 2	; 2 in 1 out
+	6	[462]	EQK      	3 2 0	; nil
+	7	[462]	JMP      	10	; to 18
+	8	[463]	SELF     	4 0 3k	; "LogError"
+	9	[463]	GETTABUP 	6 0 4	; _ENV "string"
+	10	[463]	GETFIELD 	6 6 5	; "format"
+	11	[463]	LOADK    	7 6	; "CancelAndDeleteCollection Error Not Find Object %s"
+	12	[463]	GETTABUP 	8 0 7	; _ENV "tostring"
+	13	[463]	MOVE     	9 1
+	14	[463]	CALL     	8 2 0	; 1 in all out
+	15	[463]	CALL     	6 0 0	; all in all out
+	16	[463]	CALL     	4 0 1	; all in 0 out
+	17	[464]	RETURN0  	
+	18	[467]	SELF     	4 0 8k	; "Log"
+	19	[467]	GETTABUP 	6 0 4	; _ENV "string"
+	20	[467]	GETFIELD 	6 6 5	; "format"
+	21	[467]	LOADK    	7 9	; "CancelAndDeleteCollection uuid : %s templateID : %s"
+	22	[467]	GETTABUP 	8 0 7	; _ENV "tostring"
+	23	[467]	MOVE     	9 1
+	24	[467]	CALL     	8 2 2	; 1 in 1 out
+	25	[467]	GETTABUP 	9 0 7	; _ENV "tostring"
+	26	[467]	GETFIELD 	10 3 10	; "TemplateID"
+	27	[467]	CALL     	9 2 0	; 1 in all out
+	28	[467]	CALL     	6 0 0	; all in all out
+	29	[467]	CALL     	4 0 1	; all in 0 out
+	30	[468]	GETFIELD 	4 3 11	; "Delegate_OnEnterOperateState"
+	31	[468]	SELF     	4 4 12k	; "UnBind"
+	32	[468]	CALL     	4 2 1	; 1 in 0 out
+	33	[469]	SELF     	4 3 13k	; "OnSimulationCompleted"
+	34	[469]	CALL     	4 2 1	; 1 in 0 out
+	35	[470]	RETURN0  	
+constants (14) for 0xa09404a00:
+	0	S	"GetCollectionSystem"
+	1	S	"GetCollectionObjByUUID"
+	2	N	nil
+	3	S	"LogError"
+	4	S	"string"
+	5	S	"format"
+	6	S	"CancelAndDeleteCollection Error Not Find Object %s"
+	7	S	"tostring"
+	8	S	"Log"
+	9	S	"CancelAndDeleteCollection uuid : %s templateID : %s"
+	10	S	"TemplateID"
+	11	S	"Delegate_OnEnterOperateState"
+	12	S	"UnBind"
+	13	S	"OnSimulationCompleted"
+locals (4) for 0xa09404a00:
+	0	self	1	36
+	1	InCollectionUUID	1	36
+	2	CollectionSystem	3	36
+	3	CollectionObject	6	36
+upvalues (1) for 0xa09404a00:
+	0	_ENV	0	0
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:474,476> (9 instructions at 0xa09404a80)
+2 params, 6 slots, 2 upvalues, 2 locals, 4 constants, 0 functions
+	1	[475]	GETTABUP 	2 0 0	; _ENV "_SP"
+	2	[475]	GETFIELD 	2 2 1	; "Logger"
+	3	[475]	GETFIELD 	2 2 2	; "LogWithGFrameNumber"
+	4	[475]	GETUPVAL 	3 1	; LogPrefixStr
+	5	[475]	LOADK    	4 3	; " "
+	6	[475]	MOVE     	5 1
+	7	[475]	CONCAT   	3 3
+	8	[475]	CALL     	2 2 1	; 1 in 0 out
+	9	[476]	RETURN0  	
+constants (4) for 0xa09404a80:
+	0	S	"_SP"
+	1	S	"Logger"
+	2	S	"LogWithGFrameNumber"
+	3	S	" "
+locals (2) for 0xa09404a80:
+	0	self	1	10
+	1	LogString	1	10
+upvalues (2) for 0xa09404a80:
+	0	_ENV	0	0
+	1	LogPrefixStr	1	1
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:478,480> (9 instructions at 0xa09404b00)
+2 params, 6 slots, 2 upvalues, 2 locals, 4 constants, 0 functions
+	1	[479]	GETTABUP 	2 0 0	; _ENV "_SP"
+	2	[479]	GETFIELD 	2 2 1	; "Logger"
+	3	[479]	GETFIELD 	2 2 2	; "LogWarn"
+	4	[479]	GETUPVAL 	3 1	; LogPrefixStr
+	5	[479]	LOADK    	4 3	; " "
+	6	[479]	MOVE     	5 1
+	7	[479]	CONCAT   	3 3
+	8	[479]	CALL     	2 2 1	; 1 in 0 out
+	9	[480]	RETURN0  	
+constants (4) for 0xa09404b00:
+	0	S	"_SP"
+	1	S	"Logger"
+	2	S	"LogWarn"
+	3	S	" "
+locals (2) for 0xa09404b00:
+	0	self	1	10
+	1	LogString	1	10
+upvalues (2) for 0xa09404b00:
+	0	_ENV	0	0
+	1	LogPrefixStr	1	1
+
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_CollectionObject\ModuleSystem\s_BW_CO_CollectionUISystem.lua:482,484> (9 instructions at 0xa09404b80)
+2 params, 6 slots, 2 upvalues, 2 locals, 4 constants, 0 functions
+	1	[483]	GETTABUP 	2 0 0	; _ENV "_SP"
+	2	[483]	GETFIELD 	2 2 1	; "Logger"
+	3	[483]	GETFIELD 	2 2 2	; "LogError"
+	4	[483]	GETUPVAL 	3 1	; LogPrefixStr
+	5	[483]	LOADK    	4 3	; " "
+	6	[483]	MOVE     	5 1
+	7	[483]	CONCAT   	3 3
+	8	[483]	CALL     	2 2 1	; 1 in 0 out
+	9	[484]	RETURN0  	
+constants (4) for 0xa09404b80:
+	0	S	"_SP"
+	1	S	"Logger"
+	2	S	"LogError"
+	3	S	" "
+locals (2) for 0xa09404b80:
+	0	self	1	10
+	1	LogString	1	10
+upvalues (2) for 0xa09404b80:
+	0	_ENV	0	0
+	1	LogPrefixStr	1	1
+
+DISASSEMBLY_END
+WALK_ERRORS=0
+GAME_FILES_MODIFIED=False
+GAME_MEMORY_MODIFIED=False
+RESULT=LUA54_BYTECODE_LISTING
+RUN_STATUS=PASS
