@@ -1,0 +1,880 @@
+RUN_STATUS=PASS
+LOCAL_PROJECT=/Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/ChestWorldReferenceAudit_Fixed_20261225_092810
+SILVER PALACE CHEST WORLD REFERENCE AUDIT - FIXED
+TARGET_TEXTURE=T_Navigation_Regional_Box
+DEFAULT_KEY_VALIDATION=PASS
+DEFAULT_KEY_FINGERPRINT=CEFEE79F9788A6A967ADF4CF77C838E3CFD5811B2D0E51BF864971435C6B131B
+INITIAL_MOUNTS=0
+DEFAULT_KEY_MOUNTS=2
+
+TABLE_ROW_COUNTS
+----------------
+TABLE_ROWS: c_collectionobjecticoninfo.data | Count=3
+TABLE_ROWS: c_mapicontable.data | Count=186
+TABLE_ROWS: c_mapicon.data | Count=27
+TABLE_ROWS: c_maptagtable.data | Count=44
+TABLE_ROWS: p_collectiontable.data | Count=431
+TABLE_ROWS: p_worldcollectobjtable.data | Count=3532
+TABLE_ROWS: c_worldcollectclientdata.data | Count=3532
+
+ALL_COLLECTION_ICON_INFO_ROWS
+-----------------------------
+ICON_INFO: ID=1 | IconNameID=1830500053 | IconFuncNameID=1930100009 | TagType=41 | MapIconID=1 | IconPath=/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Box.T_Navigation_Regional_Box
+ICON_INFO: ID=2 | IconNameID= | IconFuncNameID= | TagType=41 | MapIconID=72 | IconPath=
+ICON_INFO: ID=3 | IconNameID= | IconFuncNameID= | TagType=41 | MapIconID=101033 | IconPath=
+
+MAP_ICON_TABLE_REFERENCE_CHECK
+------------------------------
+MAP_ICON_TABLE_ROWS=186
+MAP_ICON_TABLE_ROW: ID=1 | IconPath=/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Shop_Buff.T_Navigation_Shop_Buff | TopIconPath=/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_Shop_Buff.T_Navigation_Hud_Shop_Buff
+MAP_ICON_TABLE_ROW: ID=101033 | IconPath=/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Box.T_Navigation_Regional_Box | TopIconPath=/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_Regional_Box.T_Navigation_Hud_Regional_Box
+C_MAPICON_ROWS=27
+C_MAPICON: ID=1 | IconPath=/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Shop_Buff.T_Navigation_Shop_Buff
+
+TARGET_TAG_CONFIGURATION
+------------------------
+MAP_TAG: ID=41 | TagType=41 | LayerType=2 | ZoomType=5 | ShowInBigMap=False | ShowInMiniMap=True
+
+COLLECTION_TABLE_ROWS_USING_REGIONAL_ICON
+-----------------------------------------
+TOTAL_COLLECTION_ROWS=431
+ROWS_USING_ICON_INFO_ID=9
+COLLECTION_ICON_LINK: ID=200 | UUID=5001 | CollectionType=1 | IconID=3 | CollectionCategory=1
+COLLECTION_ICON_LINK: ID=201 | UUID=5002 | CollectionType=1 | IconID=3 | CollectionCategory=2
+COLLECTION_ICON_LINK: ID=202 | UUID=5003 | CollectionType=1 | IconID=3 | CollectionCategory=3
+COLLECTION_ICON_LINK: ID=204 | UUID=5003 | CollectionType=1 | IconID=1 | CollectionCategory=
+COLLECTION_ICON_LINK: ID=205 | UUID=110015 | CollectionType=1 | IconID=1 | CollectionCategory=
+COLLECTION_ICON_LINK: ID=206 | UUID=110016 | CollectionType=1 | IconID=1 | CollectionCategory=
+COLLECTION_ICON_LINK: ID=304 | UUID=5006 | CollectionType=1 | IconID=3 | CollectionCategory=
+COLLECTION_ICON_LINK: ID=3002 | UUID=101104037 | CollectionType=0 | IconID=2 | CollectionCategory=
+COLLECTION_ICON_LINK: ID=6204 | UUID=6204 | CollectionType=1 | IconID=3 | CollectionCategory=
+
+COLLECTION_TYPE_VALUES
+---------------------
+COLLECTION_TYPE_FREQ: Value=0 | Count=324
+COLLECTION_TYPE_FREQ: Value=1 | Count=107
+
+WORLD_COLLECT_TYPE_VALUES
+-------------------------
+WORLD_COLLECT_TYPE_FREQ: Value=0 | Count=3012
+WORLD_COLLECT_TYPE_FREQ: Value=1 | Count=520
+
+WORLD_TABLE_TEMPLATE_ID_DISTRIBUTION
+------------------------------------
+TOTAL_WORLD_ROWS=3532
+UNIQUE_TEMPLATE_IDS=145
+WORLD_TEMPLATE_FREQ: TemplateID=2020016 | Count=403
+WORLD_TEMPLATE_FREQ: TemplateID=200 | Count=221
+WORLD_TEMPLATE_FREQ: TemplateID=2020017 | Count=176
+WORLD_TEMPLATE_FREQ: TemplateID=3002 | Count=148
+WORLD_TEMPLATE_FREQ: TemplateID=2020002 | Count=122
+WORLD_TEMPLATE_FREQ: TemplateID=2020011 | Count=114
+WORLD_TEMPLATE_FREQ: TemplateID=2020010 | Count=110
+WORLD_TEMPLATE_FREQ: TemplateID=2020018 | Count=101
+WORLD_TEMPLATE_FREQ: TemplateID=2020021 | Count=94
+WORLD_TEMPLATE_FREQ: TemplateID=2020005 | Count=91
+WORLD_TEMPLATE_FREQ: TemplateID=2020003 | Count=86
+WORLD_TEMPLATE_FREQ: TemplateID=201 | Count=85
+WORLD_TEMPLATE_FREQ: TemplateID=2020008 | Count=84
+WORLD_TEMPLATE_FREQ: TemplateID=2020006 | Count=82
+WORLD_TEMPLATE_FREQ: TemplateID=2020009 | Count=80
+WORLD_TEMPLATE_FREQ: TemplateID=2020022 | Count=80
+WORLD_TEMPLATE_FREQ: TemplateID=1010201 | Count=77
+WORLD_TEMPLATE_FREQ: TemplateID=2020001 | Count=76
+WORLD_TEMPLATE_FREQ: TemplateID=2020004 | Count=76
+WORLD_TEMPLATE_FREQ: TemplateID=1010301 | Count=74
+WORLD_TEMPLATE_FREQ: TemplateID=2020007 | Count=74
+WORLD_TEMPLATE_FREQ: TemplateID=2020028 | Count=72
+WORLD_TEMPLATE_FREQ: TemplateID=2020012 | Count=68
+WORLD_TEMPLATE_FREQ: TemplateID=301 | Count=64
+WORLD_TEMPLATE_FREQ: TemplateID=1010403 | Count=61
+WORLD_TEMPLATE_FREQ: TemplateID=1010101 | Count=57
+WORLD_TEMPLATE_FREQ: TemplateID=2020019 | Count=57
+WORLD_TEMPLATE_FREQ: TemplateID=2020024 | Count=54
+WORLD_TEMPLATE_FREQ: TemplateID=203 | Count=49
+WORLD_TEMPLATE_FREQ: TemplateID=2020013 | Count=49
+WORLD_TEMPLATE_FREQ: TemplateID=2020026 | Count=45
+WORLD_TEMPLATE_FREQ: TemplateID=20003 | Count=38
+WORLD_TEMPLATE_FREQ: TemplateID=202 | Count=36
+WORLD_TEMPLATE_FREQ: TemplateID=2020023 | Count=36
+WORLD_TEMPLATE_FREQ: TemplateID=2020025 | Count=34
+WORLD_TEMPLATE_FREQ: TemplateID=2020027 | Count=33
+WORLD_TEMPLATE_FREQ: TemplateID=302 | Count=30
+WORLD_TEMPLATE_FREQ: TemplateID=1010102 | Count=30
+WORLD_TEMPLATE_FREQ: TemplateID=2020014 | Count=29
+WORLD_TEMPLATE_FREQ: TemplateID=20000 | Count=25
+WORLD_TEMPLATE_FREQ: TemplateID=2020020 | Count=23
+WORLD_TEMPLATE_FREQ: TemplateID=304 | Count=22
+WORLD_TEMPLATE_FREQ: TemplateID=20001 | Count=17
+WORLD_TEMPLATE_FREQ: TemplateID=1010402 | Count=15
+WORLD_TEMPLATE_FREQ: TemplateID=2020015 | Count=14
+WORLD_TEMPLATE_FREQ: TemplateID=6204 | Count=13
+WORLD_TEMPLATE_FREQ: TemplateID=1010401 | Count=5
+WORLD_TEMPLATE_FREQ: TemplateID=6203 | Count=3
+WORLD_TEMPLATE_FREQ: TemplateID=20002 | Count=2
+WORLD_TEMPLATE_FREQ: TemplateID=1010103 | Count=2
+WORLD_TEMPLATE_FREQ: TemplateID=40000 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40001 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40002 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40003 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40011 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40013 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40018 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40022 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40023 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40051 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40052 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40053 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40054 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40058 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40059 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40060 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40061 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40062 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40073 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40074 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40075 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40077 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40078 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40082 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40083 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40084 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40090 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40091 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40092 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40093 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40094 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40095 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40096 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40097 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40099 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40100 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40104 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40108 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40109 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40113 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40115 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40118 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40125 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40126 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40127 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40128 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40131 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40132 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40133 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40134 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40135 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40136 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40140 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=40141 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=50001 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=50002 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=50003 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010101 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010204 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010205 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010206 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010208 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010209 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010211 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010212 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010213 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010214 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010215 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010216 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010217 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010218 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010219 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010220 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010221 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010304 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010306 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010307 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010310 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010312 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010313 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010314 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010315 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010316 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010317 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010318 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010319 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010320 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010321 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010322 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010323 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010324 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010325 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010326 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010327 | Count=1
+WORLD_TEMPLATE_FREQ: TemplateID=2010328 | Count=1
+
+WORLD_TEMPLATE_ID_MATCHES_COLLECTION_ID
+----------------------------------------
+MATCHED_WORLD_ROWS=3532
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101 | TemplateID=20000 | CollectionID=20000 | CollectionUUID=101104001 | CollectionIconID= | CollectType=0 | X=134617 | Y=56991 | Z=32019 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=102 | TemplateID=20001 | CollectionID=20001 | CollectionUUID=101104002 | CollectionIconID= | CollectType=0 | X=134545 | Y=56988 | Z=32018 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103 | TemplateID=20002 | CollectionID=20002 | CollectionUUID=101104003 | CollectionIconID= | CollectType=0 | X=134482 | Y=56983 | Z=32078 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104 | TemplateID=20003 | CollectionID=20003 | CollectionUUID=101104004 | CollectionIconID= | CollectType=0 | X=134392 | Y=56997 | Z=32020 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40000 | TemplateID=40000 | CollectionID=40000 | CollectionUUID=101104028 | CollectionIconID= | CollectType=0 | X=132427 | Y=40296 | Z=33642 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40001 | TemplateID=40001 | CollectionID=40001 | CollectionUUID=101104033 | CollectionIconID= | CollectType=0 | X=130633 | Y=45670 | Z=33588 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40002 | TemplateID=40002 | CollectionID=40002 | CollectionUUID=101104032 | CollectionIconID= | CollectType=0 | X=126933 | Y=47117 | Z=34719 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40003 | TemplateID=40003 | CollectionID=40003 | CollectionUUID=101104034 | CollectionIconID= | CollectType=0 | X=135909 | Y=42901 | Z=32194 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40077 | TemplateID=40077 | CollectionID=40077 | CollectionUUID=101104033 | CollectionIconID= | CollectType=0 | X=150134 | Y=87739 | Z=32212 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40078 | TemplateID=40078 | CollectionID=40078 | CollectionUUID=101104030 | CollectionIconID= | CollectType=0 | X=152655 | Y=85390 | Z=32225 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40082 | TemplateID=40082 | CollectionID=40082 | CollectionUUID=101104028 | CollectionIconID= | CollectType=0 | X=101386 | Y=85813 | Z=32542 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40083 | TemplateID=40083 | CollectionID=40083 | CollectionUUID=101104030 | CollectionIconID= | CollectType=0 | X=104443 | Y=90637 | Z=32478 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40084 | TemplateID=40084 | CollectionID=40084 | CollectionUUID=101104033 | CollectionIconID= | CollectType=0 | X=89653 | Y=16463 | Z=35460 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40090 | TemplateID=40090 | CollectionID=40090 | CollectionUUID=101104034 | CollectionIconID= | CollectType=0 | X=184253 | Y=54520 | Z=32517 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40091 | TemplateID=40091 | CollectionID=40091 | CollectionUUID=101104030 | CollectionIconID= | CollectType=0 | X=179338 | Y=51262 | Z=32215 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40092 | TemplateID=40092 | CollectionID=40092 | CollectionUUID=101104031 | CollectionIconID= | CollectType=0 | X=181327 | Y=54694 | Z=32816 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40093 | TemplateID=40093 | CollectionID=40093 | CollectionUUID=101104030 | CollectionIconID= | CollectType=0 | X=188372 | Y=53879 | Z=32379 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40094 | TemplateID=40094 | CollectionID=40094 | CollectionUUID=101104032 | CollectionIconID= | CollectType=0 | X=191531 | Y=56550 | Z=32551 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40095 | TemplateID=40095 | CollectionID=40095 | CollectionUUID=101104031 | CollectionIconID= | CollectType=0 | X=187389 | Y=59198 | Z=33859 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40096 | TemplateID=40096 | CollectionID=40096 | CollectionUUID=101104028 | CollectionIconID= | CollectType=0 | X=162517 | Y=38828 | Z=32227 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40097 | TemplateID=40097 | CollectionID=40097 | CollectionUUID=101104030 | CollectionIconID= | CollectType=0 | X=189442 | Y=32938 | Z=32275 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40099 | TemplateID=40099 | CollectionID=40099 | CollectionUUID=101104045 | CollectionIconID= | CollectType=0 | X=150357 | Y=85750 | Z=32360 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40100 | TemplateID=40100 | CollectionID=40100 | CollectionUUID=101104029 | CollectionIconID= | CollectType=0 | X=39124 | Y=88030 | Z=33965 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40104 | TemplateID=40104 | CollectionID=40104 | CollectionUUID=101104045 | CollectionIconID= | CollectType=0 | X=37167 | Y=105378 | Z=33655 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40108 | TemplateID=40108 | CollectionID=40108 | CollectionUUID=101104028 | CollectionIconID= | CollectType=0 | X=89471 | Y=69905 | Z=33073 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40109 | TemplateID=40109 | CollectionID=40109 | CollectionUUID=101104030 | CollectionIconID= | CollectType=0 | X=87217 | Y=69773 | Z=33122 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40113 | TemplateID=40113 | CollectionID=40113 | CollectionUUID=101104045 | CollectionIconID= | CollectType=0 | X=97262 | Y=58700 | Z=33445 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40115 | TemplateID=40115 | CollectionID=40115 | CollectionUUID=101104031 | CollectionIconID= | CollectType=0 | X=98589 | Y=52266 | Z=33265 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40118 | TemplateID=40118 | CollectionID=40118 | CollectionUUID=101104029 | CollectionIconID= | CollectType=0 | X=61505 | Y=124179 | Z=32996 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40127 | TemplateID=40127 | CollectionID=40127 | CollectionUUID=101104028 | CollectionIconID= | CollectType=0 | X=74114 | Y=32372 | Z=34978 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40128 | TemplateID=40128 | CollectionID=40128 | CollectionUUID=101104029 | CollectionIconID= | CollectType=0 | X=72457 | Y=37019 | Z=36136 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40131 | TemplateID=40131 | CollectionID=40131 | CollectionUUID=101104029 | CollectionIconID= | CollectType=0 | X=45321 | Y=34201 | Z=42701 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40132 | TemplateID=40132 | CollectionID=40132 | CollectionUUID=101104031 | CollectionIconID= | CollectType=0 | X=80760 | Y=115673 | Z=30497 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40133 | TemplateID=40133 | CollectionID=40133 | CollectionUUID=101104033 | CollectionIconID= | CollectType=0 | X=160910 | Y=36481 | Z=29808 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40134 | TemplateID=40134 | CollectionID=40134 | CollectionUUID=101104033 | CollectionIconID= | CollectType=0 | X=159259 | Y=42036 | Z=30452 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40135 | TemplateID=40135 | CollectionID=40135 | CollectionUUID=101104033 | CollectionIconID= | CollectType=0 | X=109212 | Y=85094 | Z=30872 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=40136 | TemplateID=40136 | CollectionID=40136 | CollectionUUID=101104031 | CollectionIconID= | CollectType=0 | X=95380 | Y=110131 | Z=26269 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=50001 | TemplateID=50001 | CollectionID=50001 | CollectionUUID=101104116 | CollectionIconID= | CollectType=0 | X=51924 | Y=48109 | Z=34257 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=50002 | TemplateID=50002 | CollectionID=50002 | CollectionUUID=101104117 | CollectionIconID= | CollectType=0 | X=61977 | Y=57280 | Z=34676 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=50003 | TemplateID=50003 | CollectionID=50003 | CollectionUUID=101104118 | CollectionIconID= | CollectType=0 | X=67143 | Y=65339 | Z=43160 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100001 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=76316 | Y=118208 | Z=32443 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100002 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=99458 | Y=117529 | Z=32419 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100003 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=40638 | Y=115970 | Z=33011 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100004 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=71982 | Y=124574 | Z=39930 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100005 | TemplateID=202 | CollectionID=202 | CollectionUUID=5003 | CollectionIconID=3 | CollectType=1 | X=84695 | Y=129938 | Z=38706 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100006 | TemplateID=202 | CollectionID=202 | CollectionUUID=5003 | CollectionIconID=3 | CollectType=1 | X=74257 | Y=125183 | Z=41243 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100014 | TemplateID=301 | CollectionID=301 | CollectionUUID=6003 | CollectionIconID= | CollectType=1 | X=85984 | Y=131854 | Z=33436 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100016 | TemplateID=301 | CollectionID=301 | CollectionUUID=6003 | CollectionIconID= | CollectType=1 | X=80207 | Y=125475 | Z=33436 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100018 | TemplateID=301 | CollectionID=301 | CollectionUUID=6003 | CollectionIconID= | CollectType=1 | X=57489 | Y=122895 | Z=32991 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100020 | TemplateID=301 | CollectionID=301 | CollectionUUID=6003 | CollectionIconID= | CollectType=1 | X=67830 | Y=129973 | Z=33439 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100021 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=98364 | Y=121398 | Z=32981 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100024 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=91059 | Y=123019 | Z=33926 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100026 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=87514 | Y=123112 | Z=34221 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100037 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=76486 | Y=124572 | Z=33446 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100048 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=46164 | Y=122111 | Z=36304 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100049 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=51748 | Y=123017 | Z=34493 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100050 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=57251 | Y=113234 | Z=33578 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100051 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=48341 | Y=118301 | Z=37356 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100052 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=69435 | Y=123911 | Z=37422 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100053 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=82187 | Y=128128 | Z=38097 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100054 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=86574 | Y=122977 | Z=33666 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100055 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=94032 | Y=122367 | Z=32648 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100056 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=97561 | Y=129948 | Z=33727 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100057 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=84216 | Y=116928 | Z=32742 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100058 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=94015 | Y=129348 | Z=33473 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100059 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=60287 | Y=123725 | Z=33969 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100060 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=45955 | Y=124707 | Z=33034 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100061 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=73333 | Y=127657 | Z=33494 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100062 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=76386 | Y=119383 | Z=35939 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100063 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=52330 | Y=119980 | Z=33590 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100077 | TemplateID=1010201 | CollectionID=1010201 | CollectionUUID=101104004 | CollectionIconID= | CollectType=0 | X=88176 | Y=128004 | Z=35599 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100078 | TemplateID=1010201 | CollectionID=1010201 | CollectionUUID=101104004 | CollectionIconID= | CollectType=0 | X=86862 | Y=126026 | Z=35768 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100079 | TemplateID=1010201 | CollectionID=1010201 | CollectionUUID=101104004 | CollectionIconID= | CollectType=0 | X=91000 | Y=131137 | Z=33540 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100080 | TemplateID=1010201 | CollectionID=1010201 | CollectionUUID=101104004 | CollectionIconID= | CollectType=0 | X=89170 | Y=127090 | Z=33700 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100086 | TemplateID=1010201 | CollectionID=1010201 | CollectionUUID=101104004 | CollectionIconID= | CollectType=0 | X=87355 | Y=128230 | Z=35598 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100091 | TemplateID=1010301 | CollectionID=1010301 | CollectionUUID=101104005 | CollectionIconID= | CollectType=0 | X=42189 | Y=118077 | Z=33817 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100092 | TemplateID=1010301 | CollectionID=1010301 | CollectionUUID=101104005 | CollectionIconID= | CollectType=0 | X=42250 | Y=118069 | Z=33765 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100093 | TemplateID=1010301 | CollectionID=1010301 | CollectionUUID=101104005 | CollectionIconID= | CollectType=0 | X=42241 | Y=117903 | Z=33752 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100106 | TemplateID=1010301 | CollectionID=1010301 | CollectionUUID=101104005 | CollectionIconID= | CollectType=0 | X=80013 | Y=123880 | Z=33771 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100107 | TemplateID=1010301 | CollectionID=1010301 | CollectionUUID=101104005 | CollectionIconID= | CollectType=0 | X=80007 | Y=123991 | Z=33814 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100122 | TemplateID=1010403 | CollectionID=1010403 | CollectionUUID=101104023 | CollectionIconID= | CollectType=0 | X=66275 | Y=116552 | Z=35398 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100123 | TemplateID=1010403 | CollectionID=1010403 | CollectionUUID=101104023 | CollectionIconID= | CollectType=0 | X=64229 | Y=117644 | Z=35544 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100126 | TemplateID=1010403 | CollectionID=1010403 | CollectionUUID=101104023 | CollectionIconID= | CollectType=0 | X=66610 | Y=118471 | Z=35563 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100127 | TemplateID=1010403 | CollectionID=1010403 | CollectionUUID=101104023 | CollectionIconID= | CollectType=0 | X=65546 | Y=118080 | Z=35572 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100128 | TemplateID=1010403 | CollectionID=1010403 | CollectionUUID=101104023 | CollectionIconID= | CollectType=0 | X=66848 | Y=116676 | Z=35561 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100130 | TemplateID=2010214 | CollectionID=2010214 | CollectionUUID=101104083 | CollectionIconID= | CollectType=0 | X=74066 | Y=130002 | Z=34493 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100131 | TemplateID=2010312 | CollectionID=2010312 | CollectionUUID=101104056 | CollectionIconID= | CollectType=0 | X=87571 | Y=119647 | Z=33696 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100133 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=77664 | Y=120937 | Z=36432 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100134 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=51217 | Y=112945 | Z=34752 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=100135 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=67498 | Y=116982 | Z=33097 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101003 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=151096 | Y=67191 | Z=34599 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101004 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=150029 | Y=71969 | Z=33752 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101005 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=144129 | Y=84336 | Z=33902 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101007 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=141463 | Y=96479 | Z=33028 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101008 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=139053 | Y=92265 | Z=32922 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101019 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=138136 | Y=97689 | Z=32872 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101022 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=152436 | Y=72879 | Z=32711 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101046 | TemplateID=2010101 | CollectionID=2010101 | CollectionUUID=101104010 | CollectionIconID= | CollectType=0 | X=62709 | Y=94968 | Z=36103 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101104 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=79564 | Y=113413 | Z=33033 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101105 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=102116 | Y=101536 | Z=32926 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101106 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=104503 | Y=88699 | Z=34526 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101107 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=93689 | Y=83752 | Z=33108 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101108 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=70953 | Y=102228 | Z=34829 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101109 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=93531 | Y=105349 | Z=35067 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101151 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=84940 | Y=105911 | Z=28783 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101152 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=76634 | Y=105291 | Z=29777 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101153 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=82640 | Y=113477 | Z=29905 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101154 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=84544 | Y=102352 | Z=27138 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101200 | TemplateID=202 | CollectionID=202 | CollectionUUID=5003 | CollectionIconID=3 | CollectType=1 | X=83244 | Y=83681 | Z=38854 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101201 | TemplateID=202 | CollectionID=202 | CollectionUUID=5003 | CollectionIconID=3 | CollectType=1 | X=102075 | Y=98243 | Z=38212 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101202 | TemplateID=202 | CollectionID=202 | CollectionUUID=5003 | CollectionIconID=3 | CollectType=1 | X=78759 | Y=107065 | Z=36485 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101203 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=69474 | Y=92770 | Z=36053 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101204 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=98625 | Y=102467 | Z=35577 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101205 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=67350 | Y=113027 | Z=32993 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101300 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=61632 | Y=99055 | Z=35436 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101308 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=104690 | Y=83606 | Z=34633 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101310 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=96698 | Y=98560 | Z=35955 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101312 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=80368 | Y=110268 | Z=32782 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101313 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=89959 | Y=92476 | Z=32281 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101314 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=93973 | Y=79975 | Z=32121 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101320 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=69993 | Y=104348 | Z=32992 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101321 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=71872 | Y=110129 | Z=35633 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101325 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=80779 | Y=90919 | Z=32281 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101333 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=83672 | Y=82927 | Z=33365 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101335 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=72005 | Y=105331 | Z=32443 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101337 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=100249 | Y=105323 | Z=34621 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101341 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=68044 | Y=110349 | Z=35650 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101342 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=66861 | Y=85142 | Z=34217 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101350 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=83040 | Y=111779 | Z=30695 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101351 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=78291 | Y=113688 | Z=30772 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101352 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=84927 | Y=105712 | Z=27687 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101353 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=84356 | Y=108344 | Z=28227 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101354 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=85532 | Y=105323 | Z=28761 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101401 | TemplateID=301 | CollectionID=301 | CollectionUUID=6003 | CollectionIconID= | CollectType=1 | X=86172 | Y=107808 | Z=32108 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101402 | TemplateID=301 | CollectionID=301 | CollectionUUID=6003 | CollectionIconID= | CollectType=1 | X=74379 | Y=100934 | Z=32110 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101406 | TemplateID=301 | CollectionID=301 | CollectionUUID=6003 | CollectionIconID= | CollectType=1 | X=91177 | Y=78453 | Z=32109 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101407 | TemplateID=301 | CollectionID=301 | CollectionUUID=6003 | CollectionIconID= | CollectType=1 | X=106826 | Y=90740 | Z=32430 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101409 | TemplateID=301 | CollectionID=301 | CollectionUUID=6003 | CollectionIconID= | CollectType=1 | X=87843 | Y=115560 | Z=32429 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101412 | TemplateID=301 | CollectionID=301 | CollectionUUID=6003 | CollectionIconID= | CollectType=1 | X=58964 | Y=92931 | Z=32990 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101413 | TemplateID=301 | CollectionID=301 | CollectionUUID=6003 | CollectionIconID= | CollectType=1 | X=81950 | Y=85760 | Z=32110 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101500 | TemplateID=304 | CollectionID=304 | CollectionUUID=5006 | CollectionIconID=3 | CollectType=1 | X=88724 | Y=111810 | Z=36032 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101501 | TemplateID=2010217 | CollectionID=2010217 | CollectionUUID=101104086 | CollectionIconID= | CollectType=0 | X=88064 | Y=82172 | Z=33786 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101502 | TemplateID=2010218 | CollectionID=2010218 | CollectionUUID=101104087 | CollectionIconID= | CollectType=0 | X=95354 | Y=106458 | Z=34413 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101505 | TemplateID=304 | CollectionID=304 | CollectionUUID=5006 | CollectionIconID=3 | CollectType=1 | X=104667 | Y=83573 | Z=33824 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=101506 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=71201 | Y=88893 | Z=35651 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=102000 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=137367 | Y=54016 | Z=33230 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=102001 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=138807 | Y=46735 | Z=34414 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=102009 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=150844 | Y=42380 | Z=34861 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=102024 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=154705 | Y=43027 | Z=34402 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=102025 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=137525 | Y=54289 | Z=33228 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=102026 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=148930 | Y=41071 | Z=33490 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=102027 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=150831 | Y=51237 | Z=35093 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=102037 | TemplateID=1010201 | CollectionID=1010201 | CollectionUUID=101104004 | CollectionIconID= | CollectType=0 | X=156349 | Y=45928 | Z=32342 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=102041 | TemplateID=1010101 | CollectionID=1010101 | CollectionUUID=101104001 | CollectionIconID= | CollectType=0 | X=142557 | Y=41290 | Z=32124 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=102043 | TemplateID=1010201 | CollectionID=1010201 | CollectionUUID=101104004 | CollectionIconID= | CollectType=0 | X=146941 | Y=42190 | Z=32593 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=102044 | TemplateID=1010201 | CollectionID=1010201 | CollectionUUID=101104004 | CollectionIconID= | CollectType=0 | X=142389 | Y=43892 | Z=32400 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=102050 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=140955 | Y=40140 | Z=34305 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=102062 | TemplateID=304 | CollectionID=304 | CollectionUUID=5006 | CollectionIconID=3 | CollectType=1 | X=118365 | Y=97355 | Z=32530 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103000 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=157639 | Y=15295 | Z=32741 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103001 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=119616 | Y=7448 | Z=38433 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103003 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=148972 | Y=17946 | Z=32232 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103005 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=119185 | Y=6402 | Z=38433 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103006 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=120296 | Y=6488 | Z=38433 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103010 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=145604 | Y=29549 | Z=32820 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103012 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=129525 | Y=16482 | Z=32760 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103013 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=143642 | Y=16220 | Z=31651 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103014 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=155745 | Y=27397 | Z=34313 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103015 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=128466 | Y=15965 | Z=32732 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103016 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=134270 | Y=15682 | Z=33693 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103022 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=139513 | Y=34305 | Z=33616 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103025 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=147801 | Y=10530 | Z=30662 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103026 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=126466 | Y=10474 | Z=31428 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103029 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=138834 | Y=28130 | Z=32178 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103030 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=149856 | Y=28211 | Z=34327 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103035 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=114521 | Y=19587 | Z=32883 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103039 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=121608 | Y=17208 | Z=32927 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103040 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=123080 | Y=25919 | Z=34110 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103041 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=121827 | Y=30296 | Z=34032 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103042 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=110073 | Y=29195 | Z=33328 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103045 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=116192 | Y=30984 | Z=31688 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103047 | TemplateID=202 | CollectionID=202 | CollectionUUID=5003 | CollectionIconID=3 | CollectType=1 | X=129059 | Y=31624 | Z=36754 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103057 | TemplateID=302 | CollectionID=302 | CollectionUUID=101104036 | CollectionIconID= | CollectType=1 | X=124892 | Y=18981 | Z=34544 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103059 | TemplateID=302 | CollectionID=302 | CollectionUUID=101104036 | CollectionIconID= | CollectType=1 | X=145974 | Y=16351 | Z=32762 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103060 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=138921 | Y=18877 | Z=34273 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103061 | TemplateID=202 | CollectionID=202 | CollectionUUID=5003 | CollectionIconID=3 | CollectType=1 | X=143356 | Y=20944 | Z=33296 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103062 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=138879 | Y=16197 | Z=32794 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103063 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=128305 | Y=18349 | Z=32888 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103064 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=155124 | Y=20769 | Z=33843 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103067 | TemplateID=302 | CollectionID=302 | CollectionUUID=101104036 | CollectionIconID= | CollectType=1 | X=132366 | Y=36104 | Z=35809 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=103068 | TemplateID=304 | CollectionID=304 | CollectionUUID=5006 | CollectionIconID=3 | CollectType=1 | X=109907 | Y=22277 | Z=33774 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104004 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=144797 | Y=60055 | Z=36992 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104009 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=125151 | Y=53971 | Z=33515 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104010 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=137239 | Y=54519 | Z=33230 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104016 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=124345 | Y=39627 | Z=35474 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104018 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=139060 | Y=51186 | Z=33985 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104025 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=131010 | Y=61283 | Z=33520 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104030 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=135934 | Y=39638 | Z=34013 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104032 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=107000 | Y=43730 | Z=34248 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104039 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=119377 | Y=40794 | Z=31576 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104040 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=139319 | Y=67898 | Z=32702 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104041 | TemplateID=2010321 | CollectionID=2010321 | CollectionUUID=101104065 | CollectionIconID= | CollectType=0 | X=116437 | Y=57569 | Z=33255 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104044 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=112906 | Y=62903 | Z=33572 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104049 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=118171 | Y=53794 | Z=33191 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104052 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=122528 | Y=37250 | Z=34113 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104055 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=124664 | Y=37783 | Z=32156 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104056 | TemplateID=2010206 | CollectionID=2010206 | CollectionUUID=101104075 | CollectionIconID= | CollectType=0 | X=131154 | Y=45457 | Z=33620 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104058 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=146529 | Y=62865 | Z=31164 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104064 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=130305 | Y=40265 | Z=34774 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104073 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=145331 | Y=59768 | Z=36991 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104077 | TemplateID=304 | CollectionID=304 | CollectionUUID=5006 | CollectionIconID=3 | CollectType=1 | X=117308 | Y=55703 | Z=32532 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104079 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=117420 | Y=47293 | Z=33135 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104081 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=145021 | Y=59346 | Z=36992 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104083 | TemplateID=2010320 | CollectionID=2010320 | CollectionUUID=101104064 | CollectionIconID= | CollectType=0 | X=137056 | Y=61574 | Z=33478 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104084 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=135866 | Y=46866 | Z=34352 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104089 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=109331 | Y=64286 | Z=34037 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104090 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=143543 | Y=57099 | Z=31385 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104091 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=109255 | Y=38476 | Z=36972 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104095 | TemplateID=202 | CollectionID=202 | CollectionUUID=5003 | CollectionIconID=3 | CollectType=1 | X=108770 | Y=38970 | Z=36969 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104096 | TemplateID=202 | CollectionID=202 | CollectionUUID=5003 | CollectionIconID=3 | CollectType=1 | X=120525 | Y=51972 | Z=36527 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104098 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=125219 | Y=51601 | Z=33752 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104103 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=111952 | Y=44251 | Z=34781 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104104 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=112083 | Y=59624 | Z=34030 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104105 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=145987 | Y=41133 | Z=33710 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104106 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=139201 | Y=70012 | Z=33205 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104203 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=116881 | Y=64509 | Z=33622 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104207 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=108898 | Y=55872 | Z=34634 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=104208 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=108899 | Y=55852 | Z=34634 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105000 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=130749 | Y=78862 | Z=32746 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105004 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=131860 | Y=79220 | Z=32108 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105007 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=128385 | Y=89605 | Z=34228 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105014 | TemplateID=202 | CollectionID=202 | CollectionUUID=5003 | CollectionIconID=3 | CollectType=1 | X=119959 | Y=86706 | Z=33113 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105019 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=130166 | Y=71682 | Z=34059 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105022 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=126152 | Y=69969 | Z=33610 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105024 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=127155 | Y=76736 | Z=32108 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105034 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=115765 | Y=86390 | Z=35107 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105035 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=113117 | Y=85571 | Z=32329 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105036 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=111615 | Y=90670 | Z=32771 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105037 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=124560 | Y=78313 | Z=35518 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105039 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=125684 | Y=77978 | Z=35518 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105042 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=111741 | Y=84036 | Z=35121 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105043 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=120935 | Y=73893 | Z=33507 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105044 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=130604 | Y=88936 | Z=35039 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105045 | TemplateID=2010211 | CollectionID=2010211 | CollectionUUID=101104080 | CollectionIconID= | CollectType=0 | X=130720 | Y=86202 | Z=33963 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105046 | TemplateID=2010212 | CollectionID=2010212 | CollectionUUID=101104081 | CollectionIconID= | CollectType=0 | X=111431 | Y=83739 | Z=33947 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105047 | TemplateID=2010322 | CollectionID=2010322 | CollectionUUID=101104066 | CollectionIconID= | CollectType=0 | X=127175 | Y=89939 | Z=34062 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105048 | TemplateID=304 | CollectionID=304 | CollectionUUID=5006 | CollectionIconID=3 | CollectType=1 | X=119859 | Y=88772 | Z=35027 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105049 | TemplateID=304 | CollectionID=304 | CollectionUUID=5006 | CollectionIconID=3 | CollectType=1 | X=119447 | Y=87366 | Z=32464 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105051 | TemplateID=304 | CollectionID=304 | CollectionUUID=5006 | CollectionIconID=3 | CollectType=1 | X=117088 | Y=76531 | Z=34057 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105052 | TemplateID=304 | CollectionID=304 | CollectionUUID=5006 | CollectionIconID=3 | CollectType=1 | X=127028 | Y=69881 | Z=33615 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105053 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=111378 | Y=83437 | Z=33819 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105500 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=96954 | Y=98820 | Z=25822 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105501 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=101530 | Y=90958 | Z=26594 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=105502 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=106702 | Y=91721 | Z=26876 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106003 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=174180 | Y=18668 | Z=30977 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106004 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=169913 | Y=19355 | Z=31333 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106005 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=166858 | Y=56622 | Z=32423 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106006 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=177746 | Y=51856 | Z=34035 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106007 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=169180 | Y=18491 | Z=31069 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106008 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=165204 | Y=19987 | Z=32445 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106009 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=166994 | Y=18207 | Z=31580 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106010 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=166286 | Y=22307 | Z=32709 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106012 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=173077 | Y=22884 | Z=36587 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106014 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=183049 | Y=17333 | Z=33777 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106017 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=197293 | Y=26120 | Z=33319 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106018 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=195297 | Y=24131 | Z=33911 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106019 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=193347 | Y=21443 | Z=32714 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106023 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=172611 | Y=22915 | Z=36587 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106030 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=165675 | Y=51852 | Z=32387 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106032 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=171522 | Y=67179 | Z=34885 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106033 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=170680 | Y=61924 | Z=32200 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106036 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=179699 | Y=68792 | Z=34246 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106037 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=181192 | Y=67994 | Z=34845 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106038 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=182911 | Y=65932 | Z=34388 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106039 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=186277 | Y=65914 | Z=34401 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106040 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=178120 | Y=59748 | Z=32423 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106041 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=163518 | Y=20307 | Z=33216 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106042 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=176099 | Y=17514 | Z=32521 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106045 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=172847 | Y=22957 | Z=36587 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106046 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=181498 | Y=50086 | Z=32719 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106049 | TemplateID=304 | CollectionID=304 | CollectionUUID=5006 | CollectionIconID=3 | CollectType=1 | X=175640 | Y=22983 | Z=32705 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106056 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=198321 | Y=30013 | Z=32117 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106057 | TemplateID=202 | CollectionID=202 | CollectionUUID=5003 | CollectionIconID=3 | CollectType=1 | X=177272 | Y=67100 | Z=38570 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106058 | TemplateID=202 | CollectionID=202 | CollectionUUID=5003 | CollectionIconID=3 | CollectType=1 | X=199844 | Y=30069 | Z=35876 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106060 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=171667 | Y=56567 | Z=32717 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106061 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=176600 | Y=63031 | Z=33149 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106066 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=189848 | Y=21420 | Z=32940 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106068 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=161165 | Y=30791 | Z=28621 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106069 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=160383 | Y=25911 | Z=29519 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106070 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=160975 | Y=26447 | Z=28894 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106071 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=157855 | Y=42073 | Z=30542 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=106072 | TemplateID=202 | CollectionID=202 | CollectionUUID=5003 | CollectionIconID=3 | CollectType=1 | X=160690 | Y=38044 | Z=29533 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107001 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=93266 | Y=75170 | Z=35411 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107002 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=64925 | Y=63229 | Z=43150 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107004 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=84322 | Y=67763 | Z=32150 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107005 | TemplateID=202 | CollectionID=202 | CollectionUUID=5003 | CollectionIconID=3 | CollectType=1 | X=67642 | Y=67145 | Z=33742 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107006 | TemplateID=301 | CollectionID=301 | CollectionUUID=6003 | CollectionIconID= | CollectType=1 | X=103272 | Y=76806 | Z=32111 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107009 | TemplateID=301 | CollectionID=301 | CollectionUUID=6003 | CollectionIconID= | CollectType=1 | X=98136 | Y=68900 | Z=32120 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107011 | TemplateID=301 | CollectionID=301 | CollectionUUID=6003 | CollectionIconID= | CollectType=1 | X=77377 | Y=57845 | Z=33143 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107012 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=96961 | Y=71546 | Z=35880 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107013 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=93976 | Y=70016 | Z=36776 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107015 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=80268 | Y=62711 | Z=34243 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107016 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=73932 | Y=73271 | Z=33019 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107017 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=75327 | Y=72133 | Z=35945 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107019 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=83954 | Y=59403 | Z=33994 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107020 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=64384 | Y=74142 | Z=34017 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107021 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=68764 | Y=78374 | Z=34258 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107025 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=75252 | Y=66788 | Z=33350 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107026 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=85832 | Y=75213 | Z=32197 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107027 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=69897 | Y=65952 | Z=34202 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107030 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=63590 | Y=66466 | Z=38321 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107031 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=68377 | Y=63109 | Z=38315 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107033 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=71810 | Y=73151 | Z=33892 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107034 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=94061 | Y=69654 | Z=36950 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107035 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=81034 | Y=65562 | Z=32353 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107036 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=75803 | Y=72247 | Z=36563 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107037 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=74893 | Y=59586 | Z=37634 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107038 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=83164 | Y=57853 | Z=33039 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107039 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=66585 | Y=65621 | Z=43400 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107040 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=88336 | Y=74095 | Z=32538 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107041 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=72715 | Y=63174 | Z=33411 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107042 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=100639 | Y=73394 | Z=32291 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107044 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=103472 | Y=71300 | Z=32473 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107045 | TemplateID=2010216 | CollectionID=2010216 | CollectionUUID=101104085 | CollectionIconID= | CollectType=0 | X=87953 | Y=69880 | Z=33023 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107046 | TemplateID=2010310 | CollectionID=2010310 | CollectionUUID=101104054 | CollectionIconID= | CollectType=0 | X=81942 | Y=66155 | Z=32918 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107048 | TemplateID=304 | CollectionID=304 | CollectionUUID=5006 | CollectionIconID=3 | CollectType=1 | X=81135 | Y=66905 | Z=32704 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107049 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=91885 | Y=68343 | Z=33289 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107050 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=96170 | Y=75503 | Z=35502 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107051 | TemplateID=3002 | CollectionID=3002 | CollectionUUID=101104037 | CollectionIconID=2 | CollectType=0 | X=72985 | Y=74842 | Z=34180 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=107052 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=73398 | Y=59387 | Z=35203 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108001 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=67287 | Y=36427 | Z=35973 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108002 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=52439 | Y=38876 | Z=38881 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108003 | TemplateID=202 | CollectionID=202 | CollectionUUID=5003 | CollectionIconID=3 | CollectType=1 | X=68692 | Y=38870 | Z=40874 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108004 | TemplateID=202 | CollectionID=202 | CollectionUUID=5003 | CollectionIconID=3 | CollectType=1 | X=61311 | Y=13623 | Z=37945 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108005 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=65502 | Y=20773 | Z=37377 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108006 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=66092 | Y=18224 | Z=36648 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108007 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=43621 | Y=28530 | Z=43396 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108008 | TemplateID=304 | CollectionID=304 | CollectionUUID=5006 | CollectionIconID=3 | CollectType=1 | X=57155 | Y=53010 | Z=36306 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108009 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=41065 | Y=21617 | Z=39799 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108011 | TemplateID=304 | CollectionID=304 | CollectionUUID=5006 | CollectionIconID=3 | CollectType=1 | X=62690 | Y=47072 | Z=35320 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108012 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=56520 | Y=61984 | Z=35207 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108013 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=42560 | Y=31975 | Z=42595 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108014 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=50375 | Y=22737 | Z=39802 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108015 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=62752 | Y=43243 | Z=38825 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108018 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=51595 | Y=47946 | Z=38524 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108020 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=66269 | Y=33413 | Z=37426 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108024 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=44621 | Y=35417 | Z=40103 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108025 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=43680 | Y=27668 | Z=40103 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108026 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=47591 | Y=44181 | Z=39427 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108032 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=60900 | Y=33813 | Z=37621 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108042 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=67521 | Y=18761 | Z=37562 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108053 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=53862 | Y=32835 | Z=36313 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108060 | TemplateID=301 | CollectionID=301 | CollectionUUID=6003 | CollectionIconID= | CollectType=1 | X=75662 | Y=32091 | Z=34934 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108063 | TemplateID=301 | CollectionID=301 | CollectionUUID=6003 | CollectionIconID= | CollectType=1 | X=56158 | Y=45645 | Z=37023 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108065 | TemplateID=301 | CollectionID=301 | CollectionUUID=6003 | CollectionIconID= | CollectType=1 | X=58433 | Y=26540 | Z=36907 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108066 | TemplateID=301 | CollectionID=301 | CollectionUUID=6003 | CollectionIconID= | CollectType=1 | X=46727 | Y=37129 | Z=38151 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108068 | TemplateID=301 | CollectionID=301 | CollectionUUID=6003 | CollectionIconID= | CollectType=1 | X=57067 | Y=62760 | Z=33823 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108069 | TemplateID=301 | CollectionID=301 | CollectionUUID=6003 | CollectionIconID= | CollectType=1 | X=65882 | Y=25657 | Z=36080 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108070 | TemplateID=2010317 | CollectionID=2010317 | CollectionUUID=101104061 | CollectionIconID= | CollectType=0 | X=68966 | Y=51190 | Z=35060 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108071 | TemplateID=2010318 | CollectionID=2010318 | CollectionUUID=101104062 | CollectionIconID= | CollectType=0 | X=58822 | Y=38429 | Z=37649 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108072 | TemplateID=2010209 | CollectionID=2010209 | CollectionUUID=101104078 | CollectionIconID= | CollectType=0 | X=66946 | Y=20791 | Z=37460 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=108073 | TemplateID=304 | CollectionID=304 | CollectionUUID=5006 | CollectionIconID=3 | CollectType=1 | X=71236 | Y=45262 | Z=35175 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109000 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=163470 | Y=70727 | Z=33880 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109006 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=146706 | Y=94702 | Z=35127 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109010 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=155608 | Y=99866 | Z=36125 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109011 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=159229 | Y=94207 | Z=35936 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109014 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=150550 | Y=80354 | Z=32702 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109015 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=152810 | Y=87255 | Z=34639 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109016 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=138279 | Y=90581 | Z=36782 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109017 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=161665 | Y=68832 | Z=33158 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109019 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=144910 | Y=106236 | Z=32918 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109020 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=140497 | Y=113638 | Z=35693 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109034 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=161875 | Y=73947 | Z=32920 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109035 | TemplateID=203 | CollectionID=203 | CollectionUUID=5002 | CollectionIconID= | CollectType=1 | X=154861 | Y=95439 | Z=34775 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109039 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=151270 | Y=72782 | Z=32104 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109040 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=157731 | Y=65498 | Z=33302 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109042 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=144617 | Y=79837 | Z=32705 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109043 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=142831 | Y=76596 | Z=34498 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109049 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=138248 | Y=90953 | Z=36785 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109052 | TemplateID=202 | CollectionID=202 | CollectionUUID=5003 | CollectionIconID=3 | CollectType=1 | X=165045 | Y=73986 | Z=39200 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109053 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=154018 | Y=82737 | Z=32222 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109054 | TemplateID=202 | CollectionID=202 | CollectionUUID=5003 | CollectionIconID=3 | CollectType=1 | X=149848 | Y=84894 | Z=37019 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109057 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=147475 | Y=88299 | Z=32111 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109058 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=160164 | Y=97068 | Z=36388 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109059 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=133556 | Y=90346 | Z=29000 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109062 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=140409 | Y=89123 | Z=28427 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109064 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=162293 | Y=61563 | Z=33755 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109065 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=142039 | Y=87796 | Z=28984 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109067 | TemplateID=304 | CollectionID=304 | CollectionUUID=5006 | CollectionIconID=3 | CollectType=1 | X=164095 | Y=75675 | Z=34240 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109071 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=136514 | Y=95460 | Z=28812 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109075 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=144477 | Y=92629 | Z=28425 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109076 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=136393 | Y=88936 | Z=29079 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=109077 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=163072 | Y=86766 | Z=34802 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=110005 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=104182 | Y=19253 | Z=33300 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=110006 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=83504 | Y=49994 | Z=34332 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=110007 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=91793 | Y=53388 | Z=33239 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=110101 | TemplateID=202 | CollectionID=202 | CollectionUUID=5003 | CollectionIconID=3 | CollectType=1 | X=92553 | Y=16387 | Z=39130 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=110102 | TemplateID=202 | CollectionID=202 | CollectionUUID=5003 | CollectionIconID=3 | CollectType=1 | X=86332 | Y=50074 | Z=36380 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=110103 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=70985 | Y=24072 | Z=37875 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=110107 | TemplateID=201 | CollectionID=201 | CollectionUUID=5002 | CollectionIconID=3 | CollectType=1 | X=83180 | Y=37198 | Z=36554 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_ID: WORLD_ID=110108 | TemplateID=200 | CollectionID=200 | CollectionUUID=5001 | CollectionIconID=3 | CollectType=1 | X=94520 | Y=44831 | Z=38010 | ClientDataFound=True | InitialState=0 | ObjectParamHex=
+
+WORLD_TEMPLATE_ID_MATCHES_COLLECTION_UUID
+------------------------------------------
+MATCHED_WORLD_ROWS=16
+WORLD_TEMPLATE_MATCH_UUID: WORLD_ID=100135 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=67498 | Y=116982 | Z=33097 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_UUID: WORLD_ID=101506 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=71201 | Y=88893 | Z=35651 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_UUID: WORLD_ID=103012 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=129525 | Y=16482 | Z=32760 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_UUID: WORLD_ID=104207 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=108898 | Y=55872 | Z=34634 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_UUID: WORLD_ID=104208 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=108899 | Y=55852 | Z=34634 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_UUID: WORLD_ID=105053 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=111378 | Y=83437 | Z=33819 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_UUID: WORLD_ID=106019 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=193347 | Y=21443 | Z=32714 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_UUID: WORLD_ID=107052 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=73398 | Y=59387 | Z=35203 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_UUID: WORLD_ID=108020 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=66269 | Y=33413 | Z=37426 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_UUID: WORLD_ID=109077 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=163072 | Y=86766 | Z=34802 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_UUID: WORLD_ID=111059 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=35808 | Y=96120 | Z=36044 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_UUID: WORLD_ID=111060 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=55843 | Y=99091 | Z=30576 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_UUID: WORLD_ID=112716 | TemplateID=6204 | CollectionID=6204 | CollectionUUID=6204 | CollectionIconID=3 | CollectType=1 | X=107435 | Y=121716 | Z=34140 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_UUID: WORLD_ID=620300 | TemplateID=6203 | CollectionID=6203 | CollectionUUID=6203 | CollectionIconID= | CollectType=0 | X=120968 | Y=30782 | Z=34032 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_UUID: WORLD_ID=620301 | TemplateID=6203 | CollectionID=6203 | CollectionUUID=6203 | CollectionIconID= | CollectType=0 | X=136887 | Y=54351 | Z=33307 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+WORLD_TEMPLATE_MATCH_UUID: WORLD_ID=620303 | TemplateID=6203 | CollectionID=6203 | CollectionUUID=6203 | CollectionIconID= | CollectType=0 | X=83522 | Y=49708 | Z=34331 | ClientDataFound=True | InitialState=1002 | ObjectParamHex=
+
+WORLD_DISTRIBUTION_ID_TO_CLIENT_DATA_ID
+--------------------------------------
+WORLD_ROWS=3532
+CLIENT_ROWS=3532
+WORLD_ID_MATCHES_CLIENT_ID=3532
+WORLD_ID_MISSING_CLIENT_DATA=0
+CLIENT_ID_MISSING_WORLD=0
+WORLD_AND_CLIENT_ID_SETS_EQUAL=TRUE,TRUE
+
+RELATED_TABLEDATA_SCHEMA_CANDIDATES
+-----------------------------------
+RELATED_TABLE_COUNT=74
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_blindboxconstconfig.data
+TABLE_SCHEMA: syntax = "proto2";message C_BlindBoxConstConfig{    /** 唯一自增ID */    optional uint32 ID = 1;    /** 键 */    optional bytes Key = 2;    /** 值 */    optional bytes Value = 3;}message C_BlindBoxConstConfig_ARRAY {    repeated C_BlindBoxConstConfig items = 1;}
+TABLE_CANDIDATE_ROWS=9
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_blindboxconsttable.data
+TABLE_SCHEMA: syntax = "proto2";message C_BlindBoxConstTable{    /** 唯一自增ID */    optional uint32 ID = 1;    /** 键 */    optional bytes Key = 2;    /** 值 */    optional bytes Value = 3;}message C_BlindBoxConstTable_ARRAY {    repeated C_BlindBoxConstTable items = 1;}
+TABLE_CANDIDATE_ROWS=6
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_blindboxprobabilitytable.data
+TABLE_SCHEMA: syntax = "proto2";message C_BlindBoxProbabilityTable{    /** 奖池ID（P_BlindBoxDropTable） */    optional uint32 ID = 1;    /** 概率配置 */    repeated bytes WeightList = 2;}message C_BlindBoxProbabilityTable_ARRAY {    repeated C_BlindBoxProbabilityTable items = 1;}
+TABLE_CANDIDATE_ROWS=10
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_blindboxtable.data
+TABLE_SCHEMA: syntax = "proto2";message C_BlindBoxTable{    /** P_BlindBoxDropTable表ID */    optional uint32 ID = 1;    /** 关联活动ID */    optional uint32 Activity_ID = 2;    /** 是否首页预览奖品 */    optional bool Show_Case = 3;    /** 预览视频资源路径 */    optional bytes ShowCase_Video = 4;    /** 大奖展示视频资源路径 */    optional bytes Reward_Video = 5;    /** 音频ID */    repeated uint32 Audio_ID = 6;}message C_BlindBoxTable_ARRAY {    repeated C_BlindBoxTable items = 1;}
+TABLE_CANDIDATE_ROWS=2
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_blindboxweighttable.data
+TABLE_SCHEMA: syntax = "proto2";message C_BlindBoxWeightTable{    /** 奖池ID（P_BlindBoxDropTable） */    optional uint32 ID = 1;    /** 权重(1) */    optional uint32 WeightParam1 = 2;    /** 权重(2-10) */    optional uint32 WeightParam2 = 3;    /** 奖品数量 */    optional uint32 IemNum = 4;}message C_BlindBoxWeightTable_ARRAY {    repeated C_BlindBoxWeightTable items = 1;}
+TABLE_CANDIDATE_ROWS=10
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_caseinspectobjectuitable.data
+TABLE_SCHEMA: syntax = "proto2";message C_CaseInspectObjectUITable{    /** 交互物ID */    optional uint32 ID = 1;    /** 物件标题 */    optional uint32 ObjectTitle = 2;}message C_CaseInspectObjectUITable_ARRAY {    repeated C_CaseInspectObjectUITable items = 1;}
+TABLE_CANDIDATE_ROWS=3
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_1.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_1{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;    /** 线索类型 */    optional int32 Type = 3;}message C_CI_ObjectUI_1_ARRAY {    repeated C_CI_ObjectUI_1 items = 1;}
+TABLE_CANDIDATE_ROWS=3
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_10.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_10{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_10_ARRAY {    repeated C_CI_ObjectUI_10 items = 1;}
+TABLE_CANDIDATE_ROWS=3
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_11.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_11{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_11_ARRAY {    repeated C_CI_ObjectUI_11 items = 1;}
+TABLE_CANDIDATE_ROWS=1
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_12.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_12{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_12_ARRAY {    repeated C_CI_ObjectUI_12 items = 1;}
+TABLE_CANDIDATE_ROWS=3
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_13.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_13{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_13_ARRAY {    repeated C_CI_ObjectUI_13 items = 1;}
+TABLE_CANDIDATE_ROWS=2
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_14.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_14{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_14_ARRAY {    repeated C_CI_ObjectUI_14 items = 1;}
+TABLE_CANDIDATE_ROWS=3
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_15.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_15{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_15_ARRAY {    repeated C_CI_ObjectUI_15 items = 1;}
+TABLE_CANDIDATE_ROWS=3
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_16.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_16{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_16_ARRAY {    repeated C_CI_ObjectUI_16 items = 1;}
+TABLE_CANDIDATE_ROWS=3
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_17.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_17{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_17_ARRAY {    repeated C_CI_ObjectUI_17 items = 1;}
+TABLE_CANDIDATE_ROWS=5
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_18.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_18{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_18_ARRAY {    repeated C_CI_ObjectUI_18 items = 1;}
+TABLE_CANDIDATE_ROWS=4
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_19.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_19{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_19_ARRAY {    repeated C_CI_ObjectUI_19 items = 1;}
+TABLE_CANDIDATE_ROWS=3
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_1991.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_1991{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_1991_ARRAY {    repeated C_CI_ObjectUI_1991 items = 1;}
+TABLE_CANDIDATE_ROWS=3
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_1999.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_1999{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_1999_ARRAY {    repeated C_CI_ObjectUI_1999 items = 1;}
+TABLE_CANDIDATE_ROWS=3
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_2.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_2{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_2_ARRAY {    repeated C_CI_ObjectUI_2 items = 1;}
+TABLE_CANDIDATE_ROWS=5
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_20.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_20{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_20_ARRAY {    repeated C_CI_ObjectUI_20 items = 1;}
+TABLE_CANDIDATE_ROWS=3
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_21.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_21{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_21_ARRAY {    repeated C_CI_ObjectUI_21 items = 1;}
+TABLE_CANDIDATE_ROWS=5
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_22.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_22{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_22_ARRAY {    repeated C_CI_ObjectUI_22 items = 1;}
+TABLE_CANDIDATE_ROWS=2
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_23.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_23{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_23_ARRAY {    repeated C_CI_ObjectUI_23 items = 1;}
+TABLE_CANDIDATE_ROWS=3
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_24.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_24{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_24_ARRAY {    repeated C_CI_ObjectUI_24 items = 1;}
+TABLE_CANDIDATE_ROWS=1
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_25.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_25{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_25_ARRAY {    repeated C_CI_ObjectUI_25 items = 1;}
+TABLE_CANDIDATE_ROWS=1
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_26.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_26{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_26_ARRAY {    repeated C_CI_ObjectUI_26 items = 1;}
+TABLE_CANDIDATE_ROWS=6
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_27.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_27{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_27_ARRAY {    repeated C_CI_ObjectUI_27 items = 1;}
+TABLE_CANDIDATE_ROWS=5
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_28.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_28{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_28_ARRAY {    repeated C_CI_ObjectUI_28 items = 1;}
+TABLE_CANDIDATE_ROWS=1
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_29.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_29{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_29_ARRAY {    repeated C_CI_ObjectUI_29 items = 1;}
+TABLE_CANDIDATE_ROWS=1
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_2999.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_2999{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_2999_ARRAY {    repeated C_CI_ObjectUI_2999 items = 1;}
+TABLE_CANDIDATE_ROWS=3
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_3.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_3{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_3_ARRAY {    repeated C_CI_ObjectUI_3 items = 1;}
+TABLE_CANDIDATE_ROWS=3
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_30.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_30{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_30_ARRAY {    repeated C_CI_ObjectUI_30 items = 1;}
+TABLE_CANDIDATE_ROWS=1
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_31.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_31{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_31_ARRAY {    repeated C_CI_ObjectUI_31 items = 1;}
+TABLE_CANDIDATE_ROWS=1
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_32.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_32{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_32_ARRAY {    repeated C_CI_ObjectUI_32 items = 1;}
+TABLE_CANDIDATE_ROWS=1
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_33.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_33{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_33_ARRAY {    repeated C_CI_ObjectUI_33 items = 1;}
+TABLE_CANDIDATE_ROWS=1
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_34.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_34{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_34_ARRAY {    repeated C_CI_ObjectUI_34 items = 1;}
+TABLE_CANDIDATE_ROWS=1
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_35.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_35{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_35_ARRAY {    repeated C_CI_ObjectUI_35 items = 1;}
+TABLE_CANDIDATE_ROWS=3
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_4.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_4{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_4_ARRAY {    repeated C_CI_ObjectUI_4 items = 1;}
+TABLE_CANDIDATE_ROWS=3
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_5.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_5{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_5_ARRAY {    repeated C_CI_ObjectUI_5 items = 1;}
+TABLE_CANDIDATE_ROWS=4
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_6.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_6{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_6_ARRAY {    repeated C_CI_ObjectUI_6 items = 1;}
+TABLE_CANDIDATE_ROWS=1
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_7.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_7{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_7_ARRAY {    repeated C_CI_ObjectUI_7 items = 1;}
+TABLE_CANDIDATE_ROWS=1
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_8.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_8{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_8_ARRAY {    repeated C_CI_ObjectUI_8 items = 1;}
+TABLE_CANDIDATE_ROWS=3
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_9.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_9{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_9_ARRAY {    repeated C_CI_ObjectUI_9 items = 1;}
+TABLE_CANDIDATE_ROWS=3
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_ci_objectui_999.data
+TABLE_SCHEMA: syntax = "proto2";message C_CI_ObjectUI_999{    /** 物件ID */    optional int32 ID = 1;    /** 物件标题 */    optional int32 ObjectDesc = 2;}message C_CI_ObjectUI_999_ARRAY {    repeated C_CI_ObjectUI_999 items = 1;}
+TABLE_CANDIDATE_ROWS=3
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_collectionbookcontenttable.data
+TABLE_SCHEMA: syntax = "proto2";message C_CollectionBookContentTable{    /** BookUIID */    optional uint32 ID = 1;    /** UI类型 */    optional int32 BookUIType = 2;    /** 文字组 */    repeated uint32 BookTextGroup = 3;    /** 图片组 */    repeated uint32 BookPictureGroup = 4;    /** 物品ID */    optional uint32 ItemID = 5;    /** 是否显示【已收入记忆宫殿】提示 */    optional bool ShowCompendiumTip = 6;}message C_CollectionBookContentTable_ARRAY {    repeated C_CollectionBookContentTable items = 1;}
+TABLE_CANDIDATE_ROWS=288
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_collectionbookimagegrouptable.data
+TABLE_SCHEMA: syntax = "proto2";message C_CollectionBookImageGroupTable{    /** 图片ID */    optional uint32 ID = 1;    /** 资产路径 */    optional bytes BookImagePath = 2;    /** 图片所在位置 */    optional int32 BookImagePositionID = 3;}message C_CollectionBookImageGroupTable_ARRAY {    repeated C_CollectionBookImageGroupTable items = 1;}
+TABLE_CANDIDATE_ROWS=30
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_collectionbooktextgrouptable.data
+TABLE_SCHEMA: syntax = "proto2";message C_CollectionBookTextGroupTable{    /** 文字ID */    optional uint32 ID = 1;    /** 文本内容ID */    optional uint64 BookTextID = 2;    /** 文本所在位置 */    optional int32 BookTextPositionID = 3;}message C_CollectionBookTextGroupTable_ARRAY {    repeated C_CollectionBookTextGroupTable items = 1;}
+TABLE_CANDIDATE_ROWS=552
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_collectionenrichmentarea.data
+TABLE_SCHEMA: syntax = "proto2";message C_CollectionEnrichmentArea{message StringList_C_CollectionEnrichmentArea {repeated bytes items = 1;}    /** 富集区ID */    optional uint32 ID = 1;    /** 标题名称 */    optional uint64 TitleNameID = 2;    /** 描述名称 */    optional uint64 DescNameID = 3;    /** C_MapTagIcon中的ID */    optional uint32 MapIconID = 4;    /** 富集区直径范围（cm） */    optional uint32 AreaDiameter = 5;    /** 富集区中心位置 */    optional StringList_C_CollectionEnrichmentArea Location = 6;}message C_CollectionEnrichmentArea_ARRAY {    repeated C_CollectionEnrichmentArea items = 1;}
+TABLE_CANDIDATE_ROWS=36
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_collectionobjecticoninfo.data
+TABLE_SCHEMA: syntax = "proto2";message C_CollectionObjectIconInfo{message StringList_C_CollectionObjectIconInfo {repeated bytes items = 1;}    /** 信息ID */    optional uint32 ID = 1;    /** 图标名称 */    optional uint64 IconNameID = 2;    /** 图标功能名称 */    optional uint64 IconFuncNameID = 3;    /** 图标偏移 */    optional StringList_C_CollectionObjectIconInfo IconOffset = 4;    /** 图标资源路径 */    optional bytes IconPath = 5;    /** 地图所属TagType */    optional int32 TagType = 6;    /** 地图图标ID(C_MapIconTable) */    optional uint32 MapIconID = 7;}message C_CollectionObjectIconInfo_ARRAY {    repeated C_CollectionObjectIconInfo items = 1;}
+TABLE_CANDIDATE_ROWS=3
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_collectsystemconst.data
+TABLE_SCHEMA: syntax = "proto2";message C_CollectSystemConst{    /** 主KEY */    optional uint32 ID = 1;    /** 采集物销毁状态 */    optional uint32 DestroyStateID = 2;    /** 采集物未解锁状态 */    optional uint32 ServerLockStateID = 3;    /** 采集物已解锁状态(可交互) */    optional uint32 ServerUnlockedStateID = 4;    /** 服务器解锁采集物LogicEvent */    optional bytes ServerUnlockLogicEvent = 5;    /** 采集物入战锁定状态 */    optional uint32 LockStateID = 6;    /** 入战锁定LogicEvent */    optional bytes LockLogicEvent = 7;    /** 出战解锁LogicEvent */    optional bytes UnlockLogicEvent = 8;    /** 采集未销毁重上线初始状态 */    optional uint32 OperatedInitialStateID = 9;    /** 已交互状态(发包) */    optional uint32 OperatedStateID = 10;    /** 飞行状态 */    optional uint32 FlyStateID = 11;    /** 飞行时间 */    optional double FlyTime = 12;    /** 战斗掉落物掉落结束后自动交互Event */    optional bytes AutoOperateLogicEvent = 13;    /** 开始飞行LogicEvent */    optional bytes FlyLogicEvent = 14;    /** 交互成功LogicEvent */    optional bytes CollectSuccessLogicEvent = 15;    /** 交互失败LogicEvent */    optional bytes RestartOnCollectFailedKey = 16;    /** 战斗掉落自动拾取飞行范围(cm) */    optional uint32 AutoCollectRange = 17;    /** 战斗掉落自动拾取飞行数量 */    optional uint32 AutoCollectNum = 18;    /** 超出上限提示文本ID */    optional uint32 ExceedLimitTipsID = 19;    /** 预加载采集物资源 */    optional bytes PreloadAssetPath = 20;    /** 开启撬锁玩法StateID */    optional uint32 StartLockPickingStateID = 21;    /** 自动退出交互状态 */    optional uint32 ExitInteractiveState = 22;}message C_CollectSystemConst_ARRAY {    repeated C_CollectSystemConst items = 1;}
+TABLE_CANDIDATE_ROWS=1
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_interactingobjectconstconfig.data
+TABLE_SCHEMA: syntax = "proto2";message C_InteractingObjectConstConfig{    /** 注释：ID */    optional uint32 ID = 1;    /** Key */    optional bytes Key = 2;    /** Value */    optional bytes Value = 3;}message C_InteractingObjectConstConfig_ARRAY {    repeated C_InteractingObjectConstConfig items = 1;}
+TABLE_CANDIDATE_ROWS=34
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_interactingobjectentrytable.data
+TABLE_SCHEMA: syntax = "proto2";message C_InteractingObjectEntryTable{    /** 交互物UUID */    optional uint32 ID = 1;    /** 交互物State类型ID */    optional uint32 StateLoaderTypeID = 2;    /** 交互物ActorID */    optional uint32 InteractingActorTypeID = 3;    /** 交互物重量类型 */    optional int32 HeavyType = 4;}message C_InteractingObjectEntryTable_ARRAY {    repeated C_InteractingObjectEntryTable items = 1;}
+TABLE_CANDIDATE_ROWS=1948
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_interactingobjectentrytableqd.data
+TABLE_SCHEMA: syntax = "proto2";message C_InteractingObjectEntryTableQD{    /** 交互物UUID */    optional uint32 ID = 1;    /** 交互物State类型ID */    optional uint32 StateLoaderTypeID = 2;    /** 交互物ActorID */    optional uint32 InteractingActorTypeID = 3;    /** 交互物重量类型 */    optional int32 HeavyType = 4;}message C_InteractingObjectEntryTableQD_ARRAY {    repeated C_InteractingObjectEntryTableQD items = 1;}
+TABLE_CANDIDATE_ROWS=3704
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_interactingobjecttypetable.data
+TABLE_SCHEMA: syntax = "proto2";message C_InteractingObjectTypeTable{    /** 交互物类型ID */    optional uint32 ID = 1;    /** StateLoader蓝图路径 */    optional bytes StateLoaderPath = 2;}message C_InteractingObjectTypeTable_ARRAY {    repeated C_InteractingObjectTypeTable items = 1;}
+TABLE_CANDIDATE_ROWS=785
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_interactingobjecttypetableqd.data
+TABLE_SCHEMA: syntax = "proto2";message C_InteractingObjectTypeTableQD{    /** 交互物类型ID */    optional uint32 ID = 1;    /** StateLoader蓝图路径 */    optional bytes StateLoaderPath = 2;}message C_InteractingObjectTypeTableQD_ARRAY {    repeated C_InteractingObjectTypeTableQD items = 1;}
+TABLE_CANDIDATE_ROWS=1287
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_mailboxtemplatetable.data
+TABLE_SCHEMA: syntax = "proto2";message C_MailBoxTemplateTable{    /** 模板ID */    optional uint64 ID = 1;    /** 交互物实例ID */    optional uint32 InteractingEntityID = 2;    /** 大世界状态的显隐配置 */    repeated int32 HideStates = 3;    /** NPC信息ID(P_FunctionalNPCInfo) */    optional uint32 NPCInfoID = 4;    /** 交互时是否需要面对玩家（大于0则会自动转向） */    optional uint32 FaceToPlayer = 5;    /** 交互时是否需要玩家面对NPC（大于0则会自动转向） */    optional uint32 PlayerFaceToNPC = 6;    /** 交互前是否需要切到主角（大于0则会自动切主角） */    optional uint32 ChangeMainRole = 7;    /** 交互前是否需要移动相机 */    optional uint32 MoveCamera = 8;    /** 碰撞高度（大于0则会生成碰撞） */    optional int32 CollisionHeight = 9;    /** 碰撞半径（大于0则会生成碰撞） */    optional int32 CollisionRadius = 10;    /** 交互物目标内置状态 */    optional int32 TargetState1 = 11;    /** 功能类型：        - 播放剧情        - 拉起商店系统        - 激活机关    */    optional int32 FunctionType1 = 12;    /** 参数1 */    optional int64 Param11 = 13;    /** 参数2 */    optional int64 Param12 = 14;    /** 交互物目标内置状态 */    optional int32 TargetState2 = 15;    /** 功能类型：        - 播放剧情        - 拉起商店系统        - 激活机关    */    optional int32 FunctionType2 = 16;    /** 参数1 */    optional int64 Param21 = 17;    /** 参数2 */    optional int64 Param22 = 18;    /** 交互物目标内置状态 */    optional int32 TargetState3 = 19;    /** 功能类型：        - 播放剧情        - 拉起商店系统        - 激活机关    */    optional int32 FunctionType3 = 20;    /** 参数1 */    optional int64 Param31 = 21;    /** 参数2 */    optional int64 Param32 = 22;    /** 交互物目标内置状态 */    optional int32 TargetState4 = 23;    /** 功能类型：        - 播放剧情        - 拉起商店系统        - 激活机关    */    optional int32 FunctionType4 = 24;    /** 参数1 */    optional int64 Param41 = 25;    /** 参数2 */    optional int64 Param42 = 26;}message C_MailBoxTemplateTable_ARRAY {    repeated C_MailBoxTemplateTable items = 1;}
+TABLE_CANDIDATE_ROWS=1
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_observecollectionparamtable.data
+TABLE_SCHEMA: syntax = "proto2";message C_ObserveCollectionParamTable{    /** 配置ID对应枚举ObserveCollectionState */    optional uint32 ID = 1;    /** 资产ID对应C_MapIconTable的IconID */    optional uint32 IconPathID = 2;}message C_ObserveCollectionParamTable_ARRAY {    repeated C_ObserveCollectionParamTable items = 1;}
+TABLE_CANDIDATE_ROWS=3
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_passiveobject.data
+TABLE_SCHEMA: syntax = "proto2";message C_PassiveObject{message StringList_C_PassiveObject {repeated bytes items = 1;}    /** 被动交互物ID */    optional uint64 ID = 1;    /** 位置坐标 */    optional StringList_C_PassiveObject Position = 2;    /** 旋转 */    optional StringList_C_PassiveObject Rotation = 3;    /** 被动交互物模板ID */    optional uint64 TemplateID = 4;}message C_PassiveObject_ARRAY {    repeated C_PassiveObject items = 1;}
+TABLE_CANDIDATE_ROWS=4
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_passiveobjecttemplate.data
+TABLE_SCHEMA: syntax = "proto2";message C_PassiveObjectTemplate{    /** 被动交互物模板ID */    optional uint64 ID = 1;    /** 交互物ID */    optional uint32 InteractingEntityID = 2;    /** 被动交互物的类型 */    optional int32 Type = 3;    /** 描述 */    optional bytes Description = 4;}message C_PassiveObjectTemplate_ARRAY {    repeated C_PassiveObjectTemplate items = 1;}
+TABLE_CANDIDATE_ROWS=33
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_puzzleinteractingobjecttable.data
+TABLE_SCHEMA: syntax = "proto2";message C_PuzzleInteractingObjectTable{    /** 交互物实例ID */    optional uint32 ID = 1;    /** 相对位置坐标 */    optional bytes RelativeLocation = 2;    /** 相对旋转 */    optional bytes RelativeRotation = 3;}message C_PuzzleInteractingObjectTable_ARRAY {    repeated C_PuzzleInteractingObjectTable items = 1;}
+TABLE_CANDIDATE_ROWS=14
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/c_worldcollectclientdata.data
+TABLE_SCHEMA: syntax = "proto2";message C_WorldCollectClientData{    /** 大世界分布ID */    optional uint32 ID = 1;    /** 采集物初始状态 */    optional uint32 InitialState = 2;    /** 采集物通用参数 */    optional bytes ObjectParam = 3;}message C_WorldCollectClientData_ARRAY {    repeated C_WorldCollectClientData items = 1;}
+TABLE_CANDIDATE_ROWS=3532
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/p_battleendcollectiontable.data
+TABLE_SCHEMA: syntax = "proto2";message P_BattleEndCollectionTable{    /** 逻辑关卡id */    optional uint32 ID = 1;    /** 掉落ID列表(#分割) */    optional bytes DropIds = 2;    /** 采集物ID列表(#分割) */    optional bytes CollectionIds = 3;    /** 掉落半径 */    optional double Radius = 4;}message P_BattleEndCollectionTable_ARRAY {    repeated P_BattleEndCollectionTable items = 1;}
+TABLE_CANDIDATE_ROWS=30
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/p_blindboxconsttable.data
+TABLE_SCHEMA: syntax = "proto2";message P_BlindBoxConstTable{    /** 唯一自增ID */    optional uint32 ID = 1;    /** 键 */    optional bytes Key = 2;    /** 值 */    optional bytes Value = 3;}message P_BlindBoxConstTable_ARRAY {    repeated P_BlindBoxConstTable items = 1;}
+TABLE_CANDIDATE_ROWS=1
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/p_blindboxdroptable.data
+TABLE_SCHEMA: syntax = "proto2";message P_BlindBoxDropTable{    /** 奖池ID */    optional uint32 ID = 1;    /** 盲盒ID */    optional uint32 Blind_Box_ID = 2;    /** 道具ID */    optional uint32 Item_ID = 3;    /** 道具数量 */    optional uint32 Item_Count = 4;    /** 各抽权重数组 */    repeated uint32 Pull_Weights = 5;    /** 奖品档位：TierType_Gold 金(大) TierType_Purple 紫(中) TierType_Blue蓝(小) */    optional int32 Tier_Type = 6;}message P_BlindBoxDropTable_ARRAY {    repeated P_BlindBoxDropTable items = 1;}
+TABLE_CANDIDATE_ROWS=10
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/p_blindboxtable.data
+TABLE_SCHEMA: syntax = "proto2";message P_BlindBoxTable{    /** 唯一ID */    optional uint32 ID = 1;    /** 盲盒ID */    optional uint32 Blind_Box_ID = 2;    /** 关联活动id */    optional uint32 Activity_ID = 3;    /** 抽奖次数 */    optional uint32 Pull_Count = 4;    /** 各次抽取消耗的盲盒币数组 */    repeated uint32 Coin_Costs = 5;}message P_BlindBoxTable_ARRAY {    repeated P_BlindBoxTable items = 1;}
+TABLE_CANDIDATE_ROWS=1
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/p_collectiondroptable.data
+TABLE_SCHEMA: syntax = "proto2";message P_CollectionDropTable{    /** 唯一Key */    optional uint32 ID = 1;    /** 采集物随机掉落ID */    optional uint32 CollectionDropID = 2;    /** 分组 */    optional uint32 GroupID = 3;    /** 采集物ID */    optional uint32 CollectionID = 4;    /** 随机权重 */    optional uint32 Weight = 5;}message P_CollectionDropTable_ARRAY {    repeated P_CollectionDropTable items = 1;}
+TABLE_CANDIDATE_ROWS=16
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/p_collectionrewardlimittable.data
+TABLE_SCHEMA: syntax = "proto2";message P_CollectionRewardLimitTable{    /** 限次配置ID */    optional uint32 ID = 1;    /** 限次数量 */    optional uint32 RewardLimit = 2;    /** 限次刷新配置（重置周期） */    optional uint32 RewardLimitRefreshConfigID = 3;}message P_CollectionRewardLimitTable_ARRAY {    repeated P_CollectionRewardLimitTable items = 1;}
+TABLE_CANDIDATE_ROWS=5
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/p_collectionsubregionmapping.data
+TABLE_SCHEMA: syntax = "proto2";message P_CollectionSubRegionMapping{    /** (对应P_MapDataTable的ID） */    optional uint64 ID = 1;    /**  */    repeated uint64 SubRegionList = 2;}message P_CollectionSubRegionMapping_ARRAY {    repeated P_CollectionSubRegionMapping items = 1;}
+TABLE_CANDIDATE_ROWS=1
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/p_collectiontable.data
+TABLE_SCHEMA: syntax = "proto2";message P_CollectionTable{    /** 宝箱ID */    optional uint32 ID = 1;    /** 采集物类型 */    optional uint32 CollectionType = 2;    /** 交互物UUID */    optional uint32 UUID = 3;    /** 掉落包ID(可填数组) */    repeated uint32 DropID = 4;    /** 刷新配置 */    optional uint32 RefreshConfigID = 5;    /** 奖励限次配置 */    optional uint32 RewardLimitID = 6;    /** 采集物随机掉落ID */    optional uint32 CollectionDropID = 7;    /** 是否自动销毁 */    optional bool AutoDestroy = 8;    /** 动态采集物自动采集时间秒（邮件形式） */    optional uint32 AutoCollectTime = 9;    /** 掉落角度 */    optional double angle = 10;    /** 掉落半径 */    optional double radius = 11;    /** 雷达类型 */    optional uint32 RadarID = 12;    /** 掉落核心收集品ID */    optional uint32 DropCoreCollectionID = 13;    /** 是否映射进入通缉令 */    optional bool WantedPosterUsed = 14;    /** 奖励等级（控制客户端表现） */    optional bytes RewardLevel = 15;    /** 采集回复能量值 */    repeated uint32 LiquidValue = 16;    /** 采集回复全队血量 */    repeated uint32 HealthTeamValue = 17;    /** 采集回复当前角色血量 */    optional uint32 HealthCurValue = 18;    /** 表格C_CollectionObjectIconInfo中的ID */    optional uint32 IconID = 19;    /** 体力类型（取自P_StaminaExchangeTable.xlsx的StaminaType） */    optional int32 StaminaType = 20;    /** 体力消耗 */    optional uint32 StaminaCost = 21;    /** 是否为空中采集物 */    optional bool IsSkyCollection = 22;    /** 类型 */    optional int32 CollectionCategory = 23;}message P_CollectionTable_ARRAY {    repeated P_CollectionTable items = 1;}
+TABLE_CANDIDATE_ROWS=431
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/p_ductinstanceobject.data
+TABLE_SCHEMA: syntax = "proto2";message P_DuctInstanceObject{message StringList_P_DuctInstanceObject {repeated bytes items = 1;}    /** 风道实例唯一ID */    optional uint64 ID = 1;    /** 位置坐标 */    optional StringList_P_DuctInstanceObject Location = 2;    /** 旋转 */    optional StringList_P_DuctInstanceObject Rotation = 3;    /** 风道类型 */    optional uint32 DuctType = 4;    /** 子区域ID */    optional uint64 SubRegionID = 5;    /** 子区域解锁度 */    optional uint32 TaskCompletion = 6;    /** 安全度 */    optional uint32 SecurityLevel = 7;    /** 交互物实例ID */    optional uint32 InteractingEntityID = 8;    /** 图标类型 */    optional uint32 DuctMapTagType = 9;    /** 解锁消耗货币ID */    optional uint32 CostID = 10;    /** 消耗货币数量 */    optional uint32 CostCount = 11;    /** 关联传送点ID */    optional uint64 TeleportPointID = 12;}message P_DuctInstanceObject_ARRAY {    repeated P_DuctInstanceObject items = 1;}
+TABLE_CANDIDATE_ROWS=213
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/p_homedecorationcontainerslot.data
+TABLE_SCHEMA: syntax = "proto2";message P_HomeDecorationContainerSlot{    /** 槽位规则唯一 ID */    optional uint32 ID = 1;    /** 所属 C_HomeDecorationSoftTable.ID */    optional uint32 SoftConfigID = 2;    /** 容器内槽位序号 */    optional uint32 SlotIndex = 3;    /** 该槽位限定的物品尺寸类型 */    optional int32 SizeType = 4;    /** 该槽位允许的挂载类型，多个值使用#分隔 */    repeated int32 MountTypes = 5;}message P_HomeDecorationContainerSlot_ARRAY {    repeated P_HomeDecorationContainerSlot items = 1;}
+TABLE_CANDIDATE_ROWS=6
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/p_observecollectiontable.data
+TABLE_SCHEMA: syntax = "proto2";message P_ObserveCollectionTable{    /** 收集类信息模板ID */    optional uint32 ID = 1;    /** 类型 */    optional int32 ObserveCollectionType = 2;    /** 解锁条件：城区记忆等级组IDP_UrbanMemoryLeveleGroupTable */    optional uint64 UrbanMemoryLevelGroupID = 3;    /** 奖励 */    repeated bytes RewardItem = 4;    /** 观察后获得的城区记忆经验 */    repeated uint32 ObserveExp = 5;    /** 所属区域IDC_RegionData */    optional uint64 RegionID = 6;    /** 所属子区域IDC_SubRegionData */    optional uint64 SubregionID = 7;}message P_ObserveCollectionTable_ARRAY {    repeated P_ObserveCollectionTable items = 1;}
+TABLE_CANDIDATE_ROWS=150
+TABLE_CANDIDATE: SilverPalace/Content/TableData/Binary/Client/p_worldcollectobjtable.data
+TABLE_SCHEMA: syntax = "proto2";message P_WorldCollectObjTable{    /** 大世界分布ID */    optional uint32 ID = 1;    /** 所在地图区块ID(后期程序优化使用) */    optional uint64 BlockID = 2;    /** 采集物模板ID */    optional uint32 TemplateID = 3;    /** 收集物类型 */    optional uint32 CollectType = 4;    /** 坐标X */    optional double PosX = 5;    /** 坐标Y */    optional double PosY = 6;    /** 坐标Z */    optional double PosZ = 7;    /** 朝向 */    optional double Direction = 8;    /** 朝向 */    optional double Pitch = 9;    /** 朝向 */    optional double Roll = 10;    /** 解锁条件 */    optional int32 CollectUnlockType = 11;    /** 解锁条件参数 */    repeated uint64 UnlockParam = 12;    /** 富集区ID */    optional uint32 EnrichmentAreaID = 13;    /** 原始地图区块ID */    optional uint64 ClientBlockID = 14;}message P_WorldCollectObjTable_ARRAY {    repeated P_WorldCollectObjTable items = 1;}
+TABLE_CANDIDATE_ROWS=3532
+
+SUMMARY
+-------
+REGIONAL_ICON_INFO_IDS=1,2,3
+TARGET_ICON_INFO_IDS=1
+COLLECTIONS_USING_REGIONAL_ICON=200,201,202,204,205,206,304,3002,6204
+WORLD_MATCHES_BY_COLLECTION_ID=3532
+WORLD_MATCHES_BY_COLLECTION_UUID=16
+WORLD_ID_TO_CLIENT_ID_MATCHES=3532
+WORLD_ID_SET_EQUALS_CLIENT_ID_SET=True
+RESULT=AUDIT_COMPLETED
