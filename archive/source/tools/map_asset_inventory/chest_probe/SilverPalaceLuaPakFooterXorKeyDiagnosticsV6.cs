@@ -104,7 +104,8 @@ Add("AES mapping validation: PASS (342 named GUIDs + 1 zero-GUID row; values nev
 Add("Sources: " + sources.Count);
 Add("Embedded candidate extraction: " + embeddedKeyStatus);
 Add("Footer layout: zero GUID + encrypted flag + PAK magic + version + encoded offset + encoded size + hash");
-Add("Index field transform: decoded value = encoded value XOR 0x" + indexFieldsXorMask.ToString("X16"));
+Add("Observed CUE4Parse field relation: reader.Info.IndexOffset/IndexSize = raw footer fields XOR 0x" + indexFieldsXorMask.ToString("X16"));
+Add("Normalization rule: use raw footer IndexOffset/IndexSize directly (do not XOR them again).");
 Add("");
 
 var footerValidCount = 0;
@@ -119,14 +120,15 @@ foreach (var source in sources)
 
         var encodedOffsetAsParsed = unchecked((ulong)reader.Info.IndexOffset);
         var encodedSizeAsParsed = unchecked((ulong)reader.Info.IndexSize);
-        var transformMatches = encodedOffsetAsParsed == footer.EncodedIndexOffset &&
-                               encodedSizeAsParsed == footer.EncodedIndexSize;
+        var cue4ParseXorRelationMatches =
+            encodedOffsetAsParsed == (footer.EncodedIndexOffset ^ indexFieldsXorMask) &&
+            encodedSizeAsParsed == (footer.EncodedIndexSize ^ indexFieldsXorMask);
 
-        var decodedOffset = footer.EncodedIndexOffset ^ indexFieldsXorMask;
-        var decodedSize = footer.EncodedIndexSize ^ indexFieldsXorMask;
-        var rangeValid = decodedOffset <= (ulong)fileInfo.Length &&
-                         decodedSize <= (ulong)fileInfo.Length - decodedOffset;
-        var aligned = decodedSize > 0 && decodedSize % (ulong)CUE4Parse.Encryption.Aes.Aes.ALIGN == 0;
+        var normalizedOffset = footer.EncodedIndexOffset;
+        var normalizedSize = footer.EncodedIndexSize;
+        var rangeValid = normalizedOffset <= (ulong)fileInfo.Length &&
+                         normalizedSize <= (ulong)fileInfo.Length - normalizedOffset;
+        var aligned = normalizedSize > 0 && normalizedSize % (ulong)CUE4Parse.Encryption.Aes.Aes.ALIGN == 0;
         var hashMatches = reader.Info.IndexHash.ToString().Equals(footer.IndexHash, StringComparison.OrdinalIgnoreCase);
 
         Add("  FileBytes: " + fileInfo.Length);
@@ -134,24 +136,26 @@ foreach (var source in sources)
         Add("  EncryptedIndex: " + footer.EncryptedIndex);
         Add("  Magic: 0x" + footer.Magic.ToString("X8"));
         Add("  Version: " + footer.Version);
-        Add("  CUE4ParseEncodedFieldsMatch: " + transformMatches);
-        Add("  IndexOffset: " + decodedOffset);
-        Add("  IndexSize: " + decodedSize);
+        Add("  CUE4ParseFieldsFollowObservedXorRelation: " + cue4ParseXorRelationMatches);
+        Add("  CUE4ParseRawFieldsEqualFooter: " +
+            (encodedOffsetAsParsed == normalizedOffset && encodedSizeAsParsed == normalizedSize));
+        Add("  RawFooterIndexOffset: " + normalizedOffset);
+        Add("  RawFooterIndexSize: " + normalizedSize);
         Add("  IndexRangeInsideFile: " + rangeValid);
         Add("  IndexSizeAesAligned: " + aligned);
         Add("  IndexHashMatches: " + hashMatches);
 
         if (!footer.GuidIsZero || !footer.EncryptedIndex || footer.Magic != pakMagic ||
-            footer.Version != expectedVersion || !transformMatches || !rangeValid || !aligned || !hashMatches)
+            footer.Version != expectedVersion || !cue4ParseXorRelationMatches || !rangeValid || !aligned || !hashMatches)
         {
             Add("  FooterValidation: FAIL");
             Add("");
             continue;
         }
 
-        PatchIndexFields(reader, checked((long)decodedOffset), checked((long)decodedSize));
-        Add("  InMemoryCUE4ParseIndexFieldsPatched: " +
-            (reader.Info.IndexOffset == (long)decodedOffset && reader.Info.IndexSize == (long)decodedSize));
+        PatchIndexFields(reader, checked((long)normalizedOffset), checked((long)normalizedSize));
+        Add("  InMemoryCUE4ParseIndexFieldsPatchedToRawFooterValues: " +
+            (reader.Info.IndexOffset == (long)normalizedOffset && reader.Info.IndexSize == (long)normalizedSize));
         footerValidCount++;
     }
     catch (Exception exception)
@@ -210,18 +214,18 @@ foreach (var candidate in candidates)
         try
         {
             var footer = ReadFooter(source.Path);
-            var decodedOffset = footer.EncodedIndexOffset ^ indexFieldsXorMask;
-            var decodedSize = footer.EncodedIndexSize ^ indexFieldsXorMask;
-            if (decodedOffset > (ulong)reader.Length ||
-                decodedSize > (ulong)reader.Length - decodedOffset ||
-                decodedOffset > long.MaxValue ||
-                decodedSize > long.MaxValue)
+            var normalizedOffset = footer.EncodedIndexOffset;
+            var normalizedSize = footer.EncodedIndexSize;
+            if (normalizedOffset > (ulong)reader.Length ||
+                normalizedSize > (ulong)reader.Length - normalizedOffset ||
+                normalizedOffset > long.MaxValue ||
+                normalizedSize > long.MaxValue)
             {
                 Add("  INVALID_RANGE: " + source.Name);
                 continue;
             }
 
-            PatchIndexFields(reader, (long)decodedOffset, (long)decodedSize);
+            PatchIndexFields(reader, (long)normalizedOffset, (long)normalizedSize);
             if (reader.TestAesKey(candidate.Key))
             {
                 passCount++;
