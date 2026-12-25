@@ -131,9 +131,44 @@ Test that:
 - Save IDA reports as `IDA_*.txt` under `~/SilverPalaceMapInventory/ida_map_recon/`.
 - Transfer reports only with `~/SilverPalaceMapInventory/ida_scripts/send_ida_report.sh`; never request manual report commits.
 
+## Progress update — 2026-12-25 15:00 — runtime Lua bytecode discovery
+
+A read-only diagnostic hook was built into a separate PlayCover Custom Plugin candidate and successfully loaded in `SilverPalaceClient`.
+
+Plugin file used:
+`libSPBigMapBridgeLuaProbeCandidateV3.dylib`
+
+Confirmed runtime hook line:
+- `HOOK_INSTALLED` for executable symbol `luaL_loadbufferx` at runtime address `0x103bd83a4`.
+- Hook passes original arguments unchanged; `buffer_changes=NONE`.
+- Loader calls show `mode=(null)` in the observed path.
+- All sampled named script loads have the Lua bytecode signature `\x1bLua` and are logged as `LUA_BYTECODE`.
+- This establishes the active runtime path loads compiled Lua chunks from `../../../SilverPalace/Content/ScriptBytecode/MOBILE/*.luac`; it does not by itself prove the source files in the Paks are all stored only as bytecode.
+
+High-value chunks identified by scanning buffer strings:
+- `DataEnumTypeConfig.luac`, 127,323 bytes: markers `CollectionObject`, `MapTag`, `TagType`.
+- `s_CSM_M_Map.luac`, 39,206 bytes: `ShowInBigMap`, `MapTag`, `TagType`. This is the highest-priority script for the BigMap visibility filter.
+- `s_BW_CO_WorldCollectionSystem.luac`, 29,278 bytes: `CollectionObject`, `MapTag`.
+- `s_BW_CO_CollectionUISystem.luac`, 14,599 bytes: `CollectionObject`, `MapTag`, `TagType`.
+- `SM_Common_Map.luac`, 7,999 bytes: `MapTag`, `TagType`.
+- `lt_Common_Map_TrackBase.luac`, 2,791 bytes: `TagType`.
+- `lt_Common_Map_NetTrack.luac`, 986 bytes: `TagType`.
+- `s_CSM_MUI_MapUI.luac`, 13,044 bytes: `MapTag`, `TagType`.
+- Additional related chunks: `SMC_Common_Map.luac`, `SL_Common_Map.luac`, `lt_Common_MapUI_MapViewMgr.luac`, `SM_BW_CollectionObject.luac`, `SMC_BW_CollectionObject.luac`, `s_BW_CO_CollectionSystem.luac`, `s_BW_CO_DynamicCollectionSystem.luac`, `s_BW_CO_EnrichmentAreaTrack.luac`.
+
+The marker scan searches for ASCII strings only. It did not find `101033` in the sampled buffers; this is inconclusive because the value may be stored as a binary integer or be supplied from config data. The log subsystem now explicitly marks metadata as public so chunk names and marker results are readable.
+
+### Next work — extract and identify bytecode format
+
+1. Locate and export the exact runtime chunks from the existing mounted game VFS/Paks, initially `s_CSM_M_Map.luac`, `DataEnumTypeConfig.luac`, and `s_BW_CO_WorldCollectionSystem.luac`. Do not modify source game Paks or the installed app.
+2. Identify the Lua bytecode version/header and relevant compiler flags using the actual first bytes and loader behaviour. Do not assume stock Lua or compatibility with `unluac` until verified.
+3. Test read-only disassembly/decompilation on copies of the three extracted chunks. Preserve hashes and original bytes.
+4. Trace `IsNeedRefreshTag` and the `ShowInBigMap` condition in `s_CSM_M_Map.luac`; then connect the TagType/IconID data path to the collection-system chunk.
+5. Only after identifying format and call path decide whether to use decompiled logic for analysis or a native runtime exception. No Lua buffer rewriting or code injection at this stage.
+
 ## Current next action
 
-Run the focused IDA probe that searches BigMap-related strings/xrefs and scans for calls through locator virtual slot `+0x2C0`. Use its results to choose the exact BigMap open/refresh function for the next trace.
+Inspect the existing `SilverPalaceMapInventory` CUE4Parse/sptool workflow and export the three exact `ScriptBytecode/MOBILE` chunks without changing any game files.
 
 ## Progress update — 2026-12-25 14:31
 
