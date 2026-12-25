@@ -134,3 +134,21 @@ Test that:
 ## Current next action
 
 Run the focused IDA probe that searches BigMap-related strings/xrefs and scans for calls through locator virtual slot `+0x2C0`. Use its results to choose the exact BigMap open/refresh function for the next trace.
+
+## Progress update — 2026-12-25 14:31
+
+The BigMap/locator discovery report was transferred successfully:
+`automap-transfer/IDA_BigMapLocatorPathDiscovery_20261225_142209_upload_20261225_143149_4169.txt`
+(`RUN_STATUS=PASS`; report SHA-256 `94411110d68c2de489bbf2084ad99f579704543d4e60c65ca17c7659e18c7012`).
+
+New native UI leads:
+- `SMapTagPanel` string at `0x10A41E536`; source path identifies `SPMapTagPanel/MapTagPanel.cpp`.
+- Its initializer is `sub_106B7E3F4` at `0x106B7E3F4`, size `0x4F4`.
+- `MapTagPanelSlot` string is referenced from that initializer.
+- `UMapTagPanel` registration/binding helper is `sub_106BAD950` at `0x106BAD950`; it binds `AddTagChildWidget` to `sub_106B7D030` and `RemoveTagChildWidget` to `sub_106B7D6B0`.
+- `ESPSystemSubFunctionType::BigMapPanel` string exists at `0x10A3F8AFE`, but currently only has a data reference. This is not yet a traced BigMap open function.
+- The previous wide locator scan reported 1883 possible matches, but its matching logic was broad and noisy. Treat that count as non-authoritative; the next script performs a stricter register-matched `LDR [vtable+0x2C0]` → `BLR` scan.
+
+Current next action: run `handoff/ida/20261225_smaptagpanel_bigmap_ui_trace.py`. It traces the native map-tag panel functions and their callers, enumerates map-related widget/class strings, and applies the stricter locator virtual-dispatch scan.
+
+Interpretation guardrail: `SMapTagPanel` is confirmed to be a map-tag UI component, but it is not yet proven to be the BigMap root or the code that filters `ShowInBigMap`.
