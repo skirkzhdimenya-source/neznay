@@ -603,3 +603,31 @@ Fixed V8 in commit `b8e5bbdb79b09118a5298ed080a11e038a7399d8`:
 - No dependencies or analysis outputs changed.
 
 Next: pull and rerun V8. If Cargo still is not found, Rust's Cargo toolchain is not installed at the standard macOS paths or in PATH; report that explicitly rather than attempting an implicit install.
+
+
+## Rust installed; Lua 5.4 decompiler successful — 2026-12-25 16:01
+
+Rust stable was installed on the user's Mac via rustup:
+- rustc `1.101.0`
+- cargo `1.101.0`
+- aarch64-apple-darwin.
+
+V8 successful report:
+`archive/reports/SilverPalace_Lua54BytecodeAnalysisV8_20261225_160122.txt`
+(commit `f470fb6`).
+
+Confirmed:
+- Cargo clone/fetch/checkout succeeded at pinned `jte/lua-decompiler` commit `feef0240126d8b0e34db0dff4c63608ccb2aa265`.
+- Cargo Release build succeeded.
+- All three target Lua 5.4 chunks parsed and disassembled/decompiled successfully (exit code 0, stdout Done.).
+- `s_CSM_M_Map.luac` output: 46,390 bytes / 1,253 lines; SHA-256 `6C67FD60A1792D72BAA67DEC47F4C6DF27550DF262B27EE3AF1E9E0E062F7F9E`.
+- `s_BW_CO_WorldCollectionSystem.luac` output: 37,946 bytes / 962 lines; SHA-256 `7AA90816468E1EC1BEB30C629712A01C1F8D682D55827DDED011159E2E876C37`.
+- `DataEnumTypeConfig.luac` output: 111,996 bytes / 4,970 lines; SHA-256 `C3D334C94DFC1B199C60411AF6CC0A55CD2AF2558C6B0C0616514B2B93173E68`.
+- Embedded key equals zero-GUID AES row bytewise: True.
+
+V10 source exporter added:
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceMapModuleSourceExportV10.cs`
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceMapModuleSourceExportV10.csproj`
+- It packages the full decompiled `s_CSM_M_Map` module into a report under `archive/reports`, preserving source hash/length metadata. Static output is explicitly marked as decompiler output, not original Lua source.
+
+Next: user runs V10 and pushes its report. Analyze the decompiled map module; locate `IsNeedRefreshTag`, `ShowInBigMap`, TagType config lookups, and refresh/update flow. Use other two decompiled modules only if cross-module call chains require them.
