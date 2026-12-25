@@ -1,0 +1,715 @@
+SILVER PALACE Lua WorldMapData ANALYSIS V12
+===========================================
+Generated: 2026-12-25 16:08:43 +01:00
+Input: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_map_dependency_extract_20261225_v11/ZeroDefault_00000000000000000000000000000000/AppBundle_ScriptRelease/lt_Common_Map_WorldMapData.luac
+InputBytes: 4896
+InputSHA256: 0912967E4E1978EF2987C63DA2CE1E44DF8865D057EB0807DD68DDCAB0222D8B
+First32: 1B4C7561540019930D0A1A0A0408087856000000000000000000000028774001
+Decompiler: jte/lua-decompiler, pinned build from V8
+CLI: /Users/denisrazuvaev/SilverPalaceMapInventory/tools/lua-decompiler-feef0240/target/release/cli
+Purpose: inspect WorldMapData query/iteration path for BigMap tags.
+Note: static decompiler output, not original Lua source.
+
+DISASSEMBLY
+-----------
+ExitCode: 0
+Stdout: Done.
+Stderr: 
+OutputBytes: 24101
+OutputLines: 535
+OutputSHA256: 7F09D00AA133C2F52234ECC1D00C77FC0A70A94D53C38124F8C5C634811DFC51
+
+===== BEGIN WORLD MAP DATA DISASSEMBLY =====
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       1
+; Max Stack Size:  7
+; #Constants:      19
+;   K0 = "_SP"
+;   K1 = "MakeClass"
+;   K2 = "/Module/CommonSubModule/SubModule_Map/ModuleSystem/lt_Common_Map_MapLayerBase"
+;   K3 = "SPUtil"
+;   K4 = "ResetTable"
+;   K5 = "DataManager"
+;   K6 = "DataEnumTypeConfig"
+;   K7 = "MapLayerType"
+;   K8 = "Monster"
+;   K9 = "OnConstruct"
+;   K10 = "GetLayer"
+;   K11 = "CreateLayer"
+;   K12 = "SetMapTagData"
+;   K13 = "RemoveMapTagData"
+;   K14 = "BuildWorldMapGrid"
+;   K15 = "RemoveAllMapGrid"
+;   K16 = "QueryWorldMapTagsData"
+;   K17 = "QueryWorldMiniMapTagsData"
+;   K18 = "QueryWorldMonsterTagsData"
+
+    0 [-]: VARARGPREP 0            ; adjust varargs
+    1 [-]: NEWTABLE   0 0 0        ; R0 := {}
+    2 [-]: EXTRAARG   0            ; 
+    3 [-]: NEWTABLE   1 0 0        ; R1 := {}
+    4 [-]: EXTRAARG   0            ; 
+    5 [-]: GETTABUP   2 0 0        ; R2 := U0["_SP"]
+    6 [-]: GETFIELD   2 2 1        ; R2 := R2["MakeClass"]
+    7 [-]: LOADK      3 2          ; R3 := "/Module/CommonSubModule/SubModule_Map/ModuleSystem/lt_Common_Map_MapLayerBase"
+    8 [-]: CALL       2 2 2        ; R2(1 args, 1 results)
+    9 [-]: NEWTABLE   3 0 0        ; R3 := {}
+   10 [-]: EXTRAARG   0            ; 
+   11 [-]: GETTABUP   4 0 0        ; R4 := U0["_SP"]
+   12 [-]: GETFIELD   4 4 3        ; R4 := R4["SPUtil"]
+   13 [-]: GETFIELD   4 4 4        ; R4 := R4["ResetTable"]
+   14 [-]: GETTABUP   5 0 0        ; R5 := U0["_SP"]
+   15 [-]: GETFIELD   5 5 5        ; R5 := R5["DataManager"]
+   16 [-]: GETFIELD   5 5 6        ; R5 := R5["DataEnumTypeConfig"]
+   17 [-]: GETFIELD   5 5 7        ; R5 := R5["MapLayerType"]
+   18 [-]: GETFIELD   5 5 8        ; R5 := R5["Monster"]
+   19 [-]: CLOSURE    6 0          ; R6 := closure(Function #0_0)
+   20 [-]: SETFIELD   0 9 6        ; R0["OnConstruct"] := R6
+   21 [-]: CLOSURE    6 1          ; R6 := closure(Function #0_1)
+   22 [-]: SETFIELD   0 10 6       ; R0["GetLayer"] := R6
+   23 [-]: CLOSURE    6 2          ; R6 := closure(Function #0_2)
+   24 [-]: SETFIELD   0 11 6       ; R0["CreateLayer"] := R6
+   25 [-]: CLOSURE    6 3          ; R6 := closure(Function #0_3)
+   26 [-]: SETFIELD   0 12 6       ; R0["SetMapTagData"] := R6
+   27 [-]: CLOSURE    6 4          ; R6 := closure(Function #0_4)
+   28 [-]: SETFIELD   0 13 6       ; R0["RemoveMapTagData"] := R6
+   29 [-]: CLOSURE    6 5          ; R6 := closure(Function #0_5)
+   30 [-]: SETFIELD   0 14 6       ; R0["BuildWorldMapGrid"] := R6
+   31 [-]: CLOSURE    6 6          ; R6 := closure(Function #0_6)
+   32 [-]: SETFIELD   0 15 6       ; R0["RemoveAllMapGrid"] := R6
+   33 [-]: CLOSURE    6 7          ; R6 := closure(Function #0_7)
+   34 [-]: SETFIELD   0 16 6       ; R0["QueryWorldMapTagsData"] := R6
+   35 [-]: CLOSURE    6 8          ; R6 := closure(Function #0_8)
+   36 [-]: SETFIELD   0 17 6       ; R0["QueryWorldMiniMapTagsData"] := R6
+   37 [-]: CLOSURE    6 9          ; R6 := closure(Function #0_9)
+   38 [-]: SETFIELD   0 18 6       ; R0["QueryWorldMonsterTagsData"] := R6
+   39 [-]: RETURN     0 2 1        ; return R0 (1 values)
+   40 [-]: RETURN     6 1 1        ; return R6 (0 values)
+
+; Function:        0_0
+; Defined at line: 13
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      10
+;   K0 = "MapID"
+;   K1 = "LayerData"
+;   K2 = "MapSys"
+;   K3 = "_SP"
+;   K4 = "ModuleManager"
+;   K5 = "CurrentModule"
+;   K6 = "SubModules"
+;   K7 = "MapSubModule"
+;   K8 = "SubSystems"
+;   K9 = "Map"
+
+    0 [-]: SETFIELD   0 0 1        ; R0["MapID"] := R1
+    1 [-]: NEWTABLE   2 0 0        ; R2 := {}
+    2 [-]: EXTRAARG   0            ; 
+    3 [-]: SETFIELD   0 1 2        ; R0["LayerData"] := R2
+    4 [-]: GETTABUP   2 0 3        ; R2 := U0["_SP"]
+    5 [-]: GETFIELD   2 2 4        ; R2 := R2["ModuleManager"]
+    6 [-]: GETFIELD   2 2 5        ; R2 := R2["CurrentModule"]
+    7 [-]: GETFIELD   2 2 6        ; R2 := R2["SubModules"]
+    8 [-]: GETFIELD   2 2 7        ; R2 := R2["MapSubModule"]
+    9 [-]: GETFIELD   2 2 8        ; R2 := R2["SubSystems"]
+   10 [-]: GETFIELD   2 2 9        ; R2 := R2["Map"]
+   11 [-]: SETFIELD   0 2 2        ; R0["MapSys"] := R2
+   12 [-]: RETURN0                 ; return
+
+; Function:        0_1
+; Defined at line: 24
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      1
+;   K0 = "LayerData"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["LayerData"]
+    1 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+    2 [-]: RETURN1    2            ; return R2
+    3 [-]: RETURN0                 ; return
+
+; Function:        0_2
+; Defined at line: 29
+; #Upvalues:       2
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      2
+;   K0 = "New"
+;   K1 = "MapID"
+
+    0 [-]: LOADNIL    2 0          ; R2 to R2 := nil
+    1 [-]: GETUPVAL   3 0          ; R3 := U0
+    2 [-]: GETTABLE   3 3 1        ; R3 := R3[R1]
+    3 [-]: TEST       3 0          ; if not R3 == false then goto 5
+    4 [-]: JMP        8            ; goto 13
+    5 [-]: GETUPVAL   3 0          ; R3 := U0
+    6 [-]: GETTABLE   3 3 1        ; R3 := R3[R1]
+    7 [-]: GETFIELD   3 3 0        ; R3 := R3["New"]
+    8 [-]: GETFIELD   4 0 1        ; R4 := R0["MapID"]
+    9 [-]: MOVE       5 1          ; R5 := R1
+   10 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+   11 [-]: MOVE       2 3          ; R2 := R3
+   12 [-]: JMP        5            ; goto 18
+   13 [-]: GETTABUP   3 1 0        ; R3 := U1["New"]
+   14 [-]: GETFIELD   4 0 1        ; R4 := R0["MapID"]
+   15 [-]: MOVE       5 1          ; R5 := R1
+   16 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+   17 [-]: MOVE       2 3          ; R2 := R3
+   18 [-]: RETURN1    2            ; return R2
+   19 [-]: RETURN0                 ; return
+
+; Function:        0_3
+; Defined at line: 40
+; #Upvalues:       1
+; #Parameters:     5
+; Is_vararg:       0
+; Max Stack Size:  12
+; #Constants:      14
+;   K0 = "MapSys"
+;   K1 = "LayerType2Config"
+;   K2 = "_SP"
+;   K3 = "Logger"
+;   K4 = "LogError"
+;   K5 = "lt_Common_Map_WorldMapData SetMapTagData LayerType: %d not exist, TagType: %d, TagID: %d, TagParam: %s"
+;   K6 = "SPUtil"
+;   K7 = "print_r_dump"
+;   K8 = "LayerData"
+;   K9 = "CanSetTagWhenLimitLayer"
+;   K10 = "LogFormat"
+;   K11 = "lt_Common_Map_WorldMapData SetMapTagData LayerType cannot create, LayerType: %d, TagType: %d, TagID: %d"
+;   K12 = "CreateLayer"
+;   K13 = "SetLayerTagData"
+
+    0 [-]: GETFIELD   5 0 0        ; R5 := R0["MapSys"]
+    1 [-]: GETFIELD   5 5 1        ; R5 := R5["LayerType2Config"]
+    2 [-]: GETTABLE   5 5 1        ; R5 := R5[R1]
+    3 [-]: TEST       5 1          ; if not R5 == true then goto 5
+    4 [-]: JMP        15           ; goto 20
+    5 [-]: GETTABUP   5 0 2        ; R5 := U0["_SP"]
+    6 [-]: GETFIELD   5 5 3        ; R5 := R5["Logger"]
+    7 [-]: GETFIELD   5 5 4        ; R5 := R5["LogError"]
+    8 [-]: LOADK      6 5          ; R6 := "lt_Common_Map_WorldMapData SetMapTagData LayerType: %d not exist, TagType: %d, TagID: %d, TagParam: %s"
+    9 [-]: MOVE       7 1          ; R7 := R1
+   10 [-]: MOVE       8 2          ; R8 := R2
+   11 [-]: MOVE       9 3          ; R9 := R3
+   12 [-]: GETTABUP   10 0 2       ; R10 := U0["_SP"]
+   13 [-]: GETFIELD   10 10 6      ; R10 := R10["SPUtil"]
+   14 [-]: GETFIELD   10 10 7      ; R10 := R10["print_r_dump"]
+   15 [-]: MOVE       11 4         ; R11 := R4
+   16 [-]: CALL       10 2 0       ; R10(1 args, all results)
+   17 [-]: CALL       5 0 1        ; R5(... args, 0 results)
+   18 [-]: LOADFALSE  5            ; R5 := false
+   19 [-]: RETURN1    5            ; return R5
+   20 [-]: GETFIELD   5 0 8        ; R5 := R0["LayerData"]
+   21 [-]: GETTABLE   5 5 1        ; R5 := R5[R1]
+   22 [-]: TEST       5 1          ; if not R5 == true then goto 24
+   23 [-]: JMP        21           ; goto 45
+   24 [-]: GETFIELD   5 0 0        ; R5 := R0["MapSys"]
+   25 [-]: SELF       5 5 9k       ; R6 := R5; R5 := R5["CanSetTagWhenLimitLayer"]
+   26 [-]: MOVE       7 2          ; R7 := R2
+   27 [-]: CALL       5 3 2        ; R5(2 args, 1 results)
+   28 [-]: TEST       5 1          ; if not R5 == true then goto 30
+   29 [-]: JMP        10           ; goto 40
+   30 [-]: GETTABUP   5 0 2        ; R5 := U0["_SP"]
+   31 [-]: GETFIELD   5 5 3        ; R5 := R5["Logger"]
+   32 [-]: GETFIELD   5 5 10       ; R5 := R5["LogFormat"]
+   33 [-]: LOADK      6 11         ; R6 := "lt_Common_Map_WorldMapData SetMapTagData LayerType cannot create, LayerType: %d, TagType: %d, TagID: %d"
+   34 [-]: MOVE       7 1          ; R7 := R1
+   35 [-]: MOVE       8 2          ; R8 := R2
+   36 [-]: MOVE       9 3          ; R9 := R3
+   37 [-]: CALL       5 5 1        ; R5(4 args, 0 results)
+   38 [-]: LOADFALSE  5            ; R5 := false
+   39 [-]: RETURN1    5            ; return R5
+   40 [-]: GETFIELD   5 0 8        ; R5 := R0["LayerData"]
+   41 [-]: SELF       6 0 12k      ; R7 := R0; R6 := R0["CreateLayer"]
+   42 [-]: MOVE       8 1          ; R8 := R1
+   43 [-]: CALL       6 3 2        ; R6(2 args, 1 results)
+   44 [-]: SETTABLE   5 1 6        ; R5[R1] := R6
+   45 [-]: GETFIELD   5 0 8        ; R5 := R0["LayerData"]
+   46 [-]: GETTABLE   5 5 1        ; R5 := R5[R1]
+   47 [-]: SELF       5 5 13k      ; R6 := R5; R5 := R5["SetLayerTagData"]
+   48 [-]: MOVE       7 2          ; R7 := R2
+   49 [-]: MOVE       8 3          ; R8 := R3
+   50 [-]: MOVE       9 4          ; R9 := R4
+   51 [-]: TAILCALL   5 5 0        ; return R5(4 args, all results)
+   52 [-]: RETURN     5 0 0        ; return R5 (... values)
+   53 [-]: RETURN0                 ; return
+
+; Function:        0_4
+; Defined at line: 60
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      2
+;   K0 = "LayerData"
+;   K1 = "RemoveLayerTagData"
+
+    0 [-]: GETFIELD   3 0 0        ; R3 := R0["LayerData"]
+    1 [-]: GETTABLE   3 3 1        ; R3 := R3[R1]
+    2 [-]: TEST       3 1          ; if not R3 == true then goto 4
+    3 [-]: JMP        2            ; goto 6
+    4 [-]: LOADFALSE  4            ; R4 := false
+    5 [-]: RETURN1    4            ; return R4
+    6 [-]: SELF       4 3 1k       ; R5 := R3; R4 := R3["RemoveLayerTagData"]
+    7 [-]: MOVE       6 2          ; R6 := R2
+    8 [-]: TAILCALL   4 3 0        ; return R4(2 args, all results)
+    9 [-]: RETURN     4 0 0        ; return R4 (... values)
+   10 [-]: RETURN0                 ; return
+
+; Function:        0_5
+; Defined at line: 68
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  9
+; #Constants:      3
+;   K0 = "pairs"
+;   K1 = "LayerData"
+;   K2 = "BuildLayerGrids"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["pairs"]
+    1 [-]: GETFIELD   2 0 1        ; R2 := R0["LayerData"]
+    2 [-]: CALL       1 2 5        ; R1(1 args, 4 results)
+    3 [-]: TFORPREP   1 2          ; goto 6
+    4 [-]: SELF       7 6 2k       ; R8 := R6; R7 := R6["BuildLayerGrids"]
+    5 [-]: CALL       7 2 1        ; R7(1 args, 0 results)
+    6 [-]: TFORCALL   1 2          ; R5 to R6 := R1(R2, R3)
+    7 [-]: TFORLOOP   1 4          ; if R5 ~= nil then R3 := R5; goto 4
+    8 [-]: CLOSE      1            ; close upvalues and to-be-closed variables >= R1
+    9 [-]: RETURN     1 1 0        ; return R1 (0 values)
+
+; Function:        0_6
+; Defined at line: 74
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  9
+; #Constants:      3
+;   K0 = "pairs"
+;   K1 = "LayerData"
+;   K2 = "RemoveAllGrid"
+
+    0 [-]: GETTABUP   1 0 0        ; R1 := U0["pairs"]
+    1 [-]: GETFIELD   2 0 1        ; R2 := R0["LayerData"]
+    2 [-]: CALL       1 2 5        ; R1(1 args, 4 results)
+    3 [-]: TFORPREP   1 2          ; goto 6
+    4 [-]: SELF       7 6 2k       ; R8 := R6; R7 := R6["RemoveAllGrid"]
+    5 [-]: CALL       7 2 1        ; R7(1 args, 0 results)
+    6 [-]: TFORCALL   1 2          ; R5 to R6 := R1(R2, R3)
+    7 [-]: TFORLOOP   1 4          ; if R5 ~= nil then R3 := R5; goto 4
+    8 [-]: CLOSE      1            ; close upvalues and to-be-closed variables >= R1
+    9 [-]: RETURN     1 1 0        ; return R1 (0 values)
+
+; Function:        0_7
+; Defined at line: 80
+; #Upvalues:       3
+; #Parameters:     7
+; Is_vararg:       0
+; Max Stack Size:  26
+; #Constants:      10
+;   K0 = "MapSys"
+;   K1 = "GetCurZoomLevel"
+;   K2 = "CurFilterType"
+;   K3 = "pairs"
+;   K4 = "CurFilterLayerMap"
+;   K5 = "LayerData"
+;   K6 = "QueryLayerTagsData"
+;   K7 = "ipairs"
+;   K8 = "TagUniqueMap"
+;   K9 = "GetTagInfoWrap"
+
+    0 [-]: GETFIELD   7 0 0        ; R7 := R0["MapSys"]
+    1 [-]: SELF       8 1 1k       ; R9 := R1; R8 := R1["GetCurZoomLevel"]
+    2 [-]: CALL       8 2 2        ; R8(1 args, 1 results)
+    3 [-]: LOADNIL    9 2          ; R9 to R11 := nil
+    4 [-]: GETUPVAL   12 0         ; R12 := U0
+    5 [-]: GETUPVAL   13 1         ; R13 := U1
+    6 [-]: CALL       12 2 1       ; R12(1 args, 0 results)
+    7 [-]: GETFIELD   12 7 2       ; R12 := R7["CurFilterType"]
+    8 [-]: TEST       12 0         ; if not R12 == false then goto 10
+    9 [-]: JMP        20           ; goto 30
+   10 [-]: GETTABUP   12 2 3       ; R12 := U2["pairs"]
+   11 [-]: GETFIELD   13 7 4       ; R13 := R7["CurFilterLayerMap"]
+   12 [-]: CALL       12 2 5       ; R12(1 args, 4 results)
+   13 [-]: TFORPREP   12 12        ; goto 26
+   14 [-]: GETFIELD   18 0 5       ; R18 := R0["LayerData"]
+   15 [-]: GETTABLE   9 18 16      ; R9 := R18[R16]
+   16 [-]: TEST       9 0          ; if not R9 == false then goto 18
+   17 [-]: JMP        8            ; goto 26
+   18 [-]: SELF       18 9 6k      ; R19 := R9; R18 := R9["QueryLayerTagsData"]
+   19 [-]: MOVE       20 8         ; R20 := R8
+   20 [-]: MOVE       21 2         ; R21 := R2
+   21 [-]: MOVE       22 3         ; R22 := R3
+   22 [-]: MOVE       23 4         ; R23 := R4
+   23 [-]: MOVE       24 5         ; R24 := R5
+   24 [-]: GETUPVAL   25 1         ; R25 := U1
+   25 [-]: CALL       18 8 1       ; R18(7 args, 0 results)
+   26 [-]: TFORCALL   12 2         ; R16 to R17 := R12(R13, R14)
+   27 [-]: TFORLOOP   12 14        ; if R16 ~= nil then R14 := R16; goto 14
+   28 [-]: CLOSE      12           ; close upvalues and to-be-closed variables >= R12
+   29 [-]: JMP        15           ; goto 45
+   30 [-]: GETTABUP   12 2 3       ; R12 := U2["pairs"]
+   31 [-]: GETFIELD   13 0 5       ; R13 := R0["LayerData"]
+   32 [-]: CALL       12 2 5       ; R12(1 args, 4 results)
+   33 [-]: TFORPREP   12 8         ; goto 42
+   34 [-]: SELF       18 17 6k     ; R19 := R17; R18 := R17["QueryLayerTagsData"]
+   35 [-]: MOVE       20 8         ; R20 := R8
+   36 [-]: MOVE       21 2         ; R21 := R2
+   37 [-]: MOVE       22 3         ; R22 := R3
+   38 [-]: MOVE       23 4         ; R23 := R4
+   39 [-]: MOVE       24 5         ; R24 := R5
+   40 [-]: GETUPVAL   25 1         ; R25 := U1
+   41 [-]: CALL       18 8 1       ; R18(7 args, 0 results)
+   42 [-]: TFORCALL   12 2         ; R16 to R17 := R12(R13, R14)
+   43 [-]: TFORLOOP   12 10        ; if R16 ~= nil then R14 := R16; goto 34
+   44 [-]: CLOSE      12           ; close upvalues and to-be-closed variables >= R12
+   45 [-]: GETTABUP   12 2 7       ; R12 := U2["ipairs"]
+   46 [-]: GETUPVAL   13 1         ; R13 := U1
+   47 [-]: CALL       12 2 5       ; R12(1 args, 4 results)
+   48 [-]: TFORPREP   12 15        ; goto 64
+   49 [-]: GETFIELD   18 7 8       ; R18 := R7["TagUniqueMap"]
+   50 [-]: GETTABLE   10 18 17     ; R10 := R18[R17]
+   51 [-]: TEST       10 0         ; if not R10 == false then goto 53
+   52 [-]: JMP        11           ; goto 64
+   53 [-]: SELF       18 7 9k      ; R19 := R7; R18 := R7["GetTagInfoWrap"]
+   54 [-]: MOVE       20 1         ; R20 := R1
+   55 [-]: MOVE       21 10        ; R21 := R10
+   56 [-]: CALL       18 4 2       ; R18(3 args, 1 results)
+   57 [-]: MOVE       11 18        ; R11 := R18
+   58 [-]: TEST       11 0         ; if not R11 == false then goto 60
+   59 [-]: JMP        4            ; goto 64
+   60 [-]: LEN        18 6         ; R18 := #R6
+   61 [-]: ADDI       18 18 1      ; R18 := R18 + 1
+   62 [-]: MMBINI     18 1 6       ; metamethod 6 of R18, 1
+   63 [-]: SETTABLE   6 18 11      ; R6[R18] := R11
+   64 [-]: TFORCALL   12 2         ; R16 to R17 := R12(R13, R14)
+   65 [-]: TFORLOOP   12 17        ; if R16 ~= nil then R14 := R16; goto 49
+   66 [-]: CLOSE      12           ; close upvalues and to-be-closed variables >= R12
+   67 [-]: RETURN     12 1 0       ; return R12 (0 values)
+
+; Function:        0_8
+; Defined at line: 112
+; #Upvalues:       3
+; #Parameters:     7
+; Is_vararg:       0
+; Max Stack Size:  31
+; #Constants:      15
+;   K0 = "MapSys"
+;   K1 = "GetBounds"
+;   K2 = "CurFilterType"
+;   K3 = "pairs"
+;   K4 = "CurFilterLayerMap"
+;   K5 = "LayerData"
+;   K6 = "QueryLayerMiniMapTagData"
+;   K7 = "ipairs"
+;   K8 = "TagUniqueMap"
+;   K9 = "IsBoundsInteract"
+;   K10 = "MinX"
+;   K11 = "MinY"
+;   K12 = "MaxX"
+;   K13 = "MaxY"
+;   K14 = "GetTagInfoWrap"
+
+    0 [-]: GETFIELD   7 0 0        ; R7 := R0["MapSys"]
+    1 [-]: SELF       8 7 1k       ; R9 := R7; R8 := R7["GetBounds"]
+    2 [-]: MOVE       10 2         ; R10 := R2
+    3 [-]: MOVE       11 3         ; R11 := R3
+    4 [-]: MOVE       12 4         ; R12 := R4
+    5 [-]: MOVE       13 5         ; R13 := R5
+    6 [-]: CALL       8 6 5        ; R8(5 args, 4 results)
+    7 [-]: LOADNIL    12 2         ; R12 to R14 := nil
+    8 [-]: GETUPVAL   15 0         ; R15 := U0
+    9 [-]: GETUPVAL   16 1         ; R16 := U1
+   10 [-]: CALL       15 2 1       ; R15(1 args, 0 results)
+   11 [-]: GETFIELD   15 7 2       ; R15 := R7["CurFilterType"]
+   12 [-]: TEST       15 0         ; if not R15 == false then goto 14
+   13 [-]: JMP        19           ; goto 33
+   14 [-]: GETTABUP   15 2 3       ; R15 := U2["pairs"]
+   15 [-]: GETFIELD   16 7 4       ; R16 := R7["CurFilterLayerMap"]
+   16 [-]: CALL       15 2 5       ; R15(1 args, 4 results)
+   17 [-]: TFORPREP   15 11        ; goto 29
+   18 [-]: GETFIELD   21 0 5       ; R21 := R0["LayerData"]
+   19 [-]: GETTABLE   12 21 19     ; R12 := R21[R19]
+   20 [-]: TEST       12 0         ; if not R12 == false then goto 22
+   21 [-]: JMP        7            ; goto 29
+   22 [-]: SELF       21 12 6k     ; R22 := R12; R21 := R12["QueryLayerMiniMapTagData"]
+   23 [-]: MOVE       23 2         ; R23 := R2
+   24 [-]: MOVE       24 3         ; R24 := R3
+   25 [-]: MOVE       25 4         ; R25 := R4
+   26 [-]: MOVE       26 5         ; R26 := R5
+   27 [-]: GETUPVAL   27 1         ; R27 := U1
+   28 [-]: CALL       21 7 1       ; R21(6 args, 0 results)
+   29 [-]: TFORCALL   15 2         ; R19 to R20 := R15(R16, R17)
+   30 [-]: TFORLOOP   15 13        ; if R19 ~= nil then R17 := R19; goto 18
+   31 [-]: CLOSE      15           ; close upvalues and to-be-closed variables >= R15
+   32 [-]: JMP        14           ; goto 47
+   33 [-]: GETTABUP   15 2 3       ; R15 := U2["pairs"]
+   34 [-]: GETFIELD   16 0 5       ; R16 := R0["LayerData"]
+   35 [-]: CALL       15 2 5       ; R15(1 args, 4 results)
+   36 [-]: TFORPREP   15 7         ; goto 44
+   37 [-]: SELF       21 20 6k     ; R22 := R20; R21 := R20["QueryLayerMiniMapTagData"]
+   38 [-]: MOVE       23 2         ; R23 := R2
+   39 [-]: MOVE       24 3         ; R24 := R3
+   40 [-]: MOVE       25 4         ; R25 := R4
+   41 [-]: MOVE       26 5         ; R26 := R5
+   42 [-]: GETUPVAL   27 1         ; R27 := U1
+   43 [-]: CALL       21 7 1       ; R21(6 args, 0 results)
+   44 [-]: TFORCALL   15 2         ; R19 to R20 := R15(R16, R17)
+   45 [-]: TFORLOOP   15 9         ; if R19 ~= nil then R17 := R19; goto 37
+   46 [-]: CLOSE      15           ; close upvalues and to-be-closed variables >= R15
+   47 [-]: GETTABUP   15 2 7       ; R15 := U2["ipairs"]
+   48 [-]: GETUPVAL   16 1         ; R16 := U1
+   49 [-]: CALL       15 2 5       ; R15(1 args, 4 results)
+   50 [-]: TFORPREP   15 28        ; goto 79
+   51 [-]: GETFIELD   21 0 0       ; R21 := R0["MapSys"]
+   52 [-]: GETFIELD   21 21 8      ; R21 := R21["TagUniqueMap"]
+   53 [-]: GETTABLE   13 21 20     ; R13 := R21[R20]
+   54 [-]: TEST       13 0         ; if not R13 == false then goto 56
+   55 [-]: JMP        23           ; goto 79
+   56 [-]: SELF       21 7 9k      ; R22 := R7; R21 := R7["IsBoundsInteract"]
+   57 [-]: GETFIELD   23 13 10     ; R23 := R13["MinX"]
+   58 [-]: GETFIELD   24 13 11     ; R24 := R13["MinY"]
+   59 [-]: GETFIELD   25 13 12     ; R25 := R13["MaxX"]
+   60 [-]: GETFIELD   26 13 13     ; R26 := R13["MaxY"]
+   61 [-]: MOVE       27 8         ; R27 := R8
+   62 [-]: MOVE       28 9         ; R28 := R9
+   63 [-]: MOVE       29 10        ; R29 := R10
+   64 [-]: MOVE       30 11        ; R30 := R11
+   65 [-]: CALL       21 10 2      ; R21(9 args, 1 results)
+   66 [-]: TEST       21 0         ; if not R21 == false then goto 68
+   67 [-]: JMP        11           ; goto 79
+   68 [-]: SELF       21 7 14k     ; R22 := R7; R21 := R7["GetTagInfoWrap"]
+   69 [-]: MOVE       23 1         ; R23 := R1
+   70 [-]: MOVE       24 13        ; R24 := R13
+   71 [-]: CALL       21 4 2       ; R21(3 args, 1 results)
+   72 [-]: MOVE       14 21        ; R14 := R21
+   73 [-]: TEST       14 0         ; if not R14 == false then goto 75
+   74 [-]: JMP        4            ; goto 79
+   75 [-]: LEN        21 6         ; R21 := #R6
+   76 [-]: ADDI       21 21 1      ; R21 := R21 + 1
+   77 [-]: MMBINI     21 1 6       ; metamethod 6 of R21, 1
+   78 [-]: SETTABLE   6 21 14      ; R6[R21] := R14
+   79 [-]: TFORCALL   15 2         ; R19 to R20 := R15(R16, R17)
+   80 [-]: TFORLOOP   15 30        ; if R19 ~= nil then R17 := R19; goto 51
+   81 [-]: CLOSE      15           ; close upvalues and to-be-closed variables >= R15
+   82 [-]: RETURN     15 1 0       ; return R15 (0 values)
+
+; Function:        0_9
+; Defined at line: 148
+; #Upvalues:       4
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  17
+; #Constants:      6
+;   K0 = "MapSys"
+;   K1 = "LayerData"
+;   K2 = "QueryBattleRadarTagData"
+;   K3 = "ipairs"
+;   K4 = "TagUniqueMap"
+;   K5 = "GetTagInfoWrap"
+
+    0 [-]: GETFIELD   3 0 0        ; R3 := R0["MapSys"]
+    1 [-]: LOADNIL    4 2          ; R4 to R6 := nil
+    2 [-]: GETUPVAL   7 0          ; R7 := U0
+    3 [-]: GETUPVAL   8 1          ; R8 := U1
+    4 [-]: CALL       7 2 1        ; R7(1 args, 0 results)
+    5 [-]: GETFIELD   7 0 1        ; R7 := R0["LayerData"]
+    6 [-]: GETUPVAL   8 2          ; R8 := U2
+    7 [-]: GETTABLE   4 7 8        ; R4 := R7[R8]
+    8 [-]: TEST       4 0          ; if not R4 == false then goto 10
+    9 [-]: JMP        3            ; goto 13
+   10 [-]: SELF       7 4 2k       ; R8 := R4; R7 := R4["QueryBattleRadarTagData"]
+   11 [-]: GETUPVAL   9 1          ; R9 := U1
+   12 [-]: CALL       7 3 1        ; R7(2 args, 0 results)
+   13 [-]: GETTABUP   7 3 3        ; R7 := U3["ipairs"]
+   14 [-]: GETUPVAL   8 1          ; R8 := U1
+   15 [-]: CALL       7 2 5        ; R7(1 args, 4 results)
+   16 [-]: TFORPREP   7 16         ; goto 33
+   17 [-]: GETFIELD   13 0 0       ; R13 := R0["MapSys"]
+   18 [-]: GETFIELD   13 13 4      ; R13 := R13["TagUniqueMap"]
+   19 [-]: GETTABLE   5 13 12      ; R5 := R13[R12]
+   20 [-]: TEST       5 0          ; if not R5 == false then goto 22
+   21 [-]: JMP        11           ; goto 33
+   22 [-]: SELF       13 3 5k      ; R14 := R3; R13 := R3["GetTagInfoWrap"]
+   23 [-]: MOVE       15 1         ; R15 := R1
+   24 [-]: MOVE       16 5         ; R16 := R5
+   25 [-]: CALL       13 4 2       ; R13(3 args, 1 results)
+   26 [-]: MOVE       6 13         ; R6 := R13
+   27 [-]: TEST       6 0          ; if not R6 == false then goto 29
+   28 [-]: JMP        4            ; goto 33
+   29 [-]: LEN        13 2         ; R13 := #R2
+   30 [-]: ADDI       13 13 1      ; R13 := R13 + 1
+   31 [-]: MMBINI     13 1 6       ; metamethod 6 of R13, 1
+   32 [-]: SETTABLE   2 13 6       ; R2[R13] := R6
+   33 [-]: TFORCALL   7 2          ; R11 to R12 := R7(R8, R9)
+   34 [-]: TFORLOOP   7 18         ; if R11 ~= nil then R9 := R11; goto 17
+   35 [-]: CLOSE      7            ; close upvalues and to-be-closed variables >= R7
+   36 [-]: RETURN     7 1 0        ; return R7 (0 values)
+
+===== END WORLD MAP DATA DISASSEMBLY =====
+
+DECOMPILATION
+-------------
+ExitCode: 0
+Stdout: Done.
+Stderr: 
+OutputBytes: 5158
+OutputLines: 136
+OutputSHA256: 452FB2291EAA552411DA08CE4216A0B24BB82528FE96D6A51FF6AC0E52CC5143
+
+===== BEGIN WORLD MAP DATA LUA =====
+local lt_Common_Map_WorldMapData = {}
+local LayerClassMap = {}
+local DefaultLayerClass = _SP.MakeClass("/Module/CommonSubModule/SubModule_Map/ModuleSystem/lt_Common_Map_MapLayerBase")
+local QueryTagUIDList = {}
+local ResetTable = _SP.SPUtil.ResetTable
+local MonsterLayerType = _SP.DataManager.DataEnumTypeConfig.MapLayerType.Monster
+function lt_Common_Map_WorldMapData:OnConstruct(MapID)
+  self.MapID = MapID
+  self.LayerData = {}
+  self.MapSys = _SP.ModuleManager.CurrentModule.SubModules.MapSubModule.SubSystems.Map
+end
+function lt_Common_Map_WorldMapData:GetLayer(LayerType)
+  return self.LayerData[LayerType]
+end
+function lt_Common_Map_WorldMapData:CreateLayer(LayerType)
+  local LayerObj = nil
+  local LayerObj_2
+  if LayerClassMap[LayerType] then
+    LayerObj_2 = LayerClassMap[LayerType].New(self.MapID, LayerType)
+  else
+    LayerObj_2 = DefaultLayerClass.New(self.MapID, LayerType)
+  end
+  return LayerObj_2
+end
+function lt_Common_Map_WorldMapData:SetMapTagData(LayerType, TagType, TagID, TagParam)
+  if self.MapSys.LayerType2Config[LayerType] then
+    if self.LayerData[LayerType] then
+      return self.LayerData[LayerType]:SetLayerTagData(TagType, TagID, TagParam)
+    end
+    if self.MapSys:CanSetTagWhenLimitLayer(TagType) then
+      self.LayerData[LayerType] = self:CreateLayer(LayerType)
+      return self.LayerData[LayerType]:SetLayerTagData(TagType, TagID, TagParam)
+    end
+    _SP.Logger.LogFormat("lt_Common_Map_WorldMapData SetMapTagData LayerType cannot create, LayerType: %d, TagType: %d, TagID: %d", LayerType, TagType, TagID)
+    return false
+  end
+  _SP.Logger.LogError("lt_Common_Map_WorldMapData SetMapTagData LayerType: %d not exist, TagType: %d, TagID: %d, TagParam: %s", LayerType, TagType, TagID, _SP.SPUtil.print_r_dump(TagParam))
+  return false
+end
+function lt_Common_Map_WorldMapData:RemoveMapTagData(LayerType, TagSign)
+  local Layer = self.LayerData[LayerType]
+  if Layer then
+    return Layer:RemoveLayerTagData(TagSign)
+  end
+  return false
+end
+function lt_Common_Map_WorldMapData:BuildWorldMapGrid()
+  for _k0, Layer in pairs(self.LayerData) do
+    Layer:BuildLayerGrids()
+  end
+end
+function lt_Common_Map_WorldMapData:RemoveAllMapGrid()
+  for _k0, Layer in pairs(self.LayerData) do
+    Layer:RemoveAllGrid()
+  end
+end
+function lt_Common_Map_WorldMapData:QueryWorldMapTagsData(MapStatus, PosX, PosY, SizeX, SizeY, OutTagInfoWrapList)
+  local MapSys = self.MapSys
+  local CurZoomLevel = MapStatus:GetCurZoomLevel()
+  local Layer = nil
+  local TagInfo = nil
+  local TagWrap = nil
+  ResetTable(QueryTagUIDList)
+  if MapSys.CurFilterType then
+    for LayerType, _v0 in pairs(MapSys.CurFilterLayerMap) do
+      local Layer_2 = self.LayerData[LayerType]
+      if Layer_2 then
+        Layer_2:QueryLayerTagsData(CurZoomLevel, PosX, PosY, SizeX, SizeY, QueryTagUIDList)
+      end
+    end
+  else
+    for _k0, InLayer in pairs(self.LayerData) do
+      InLayer:QueryLayerTagsData(CurZoomLevel, PosX, PosY, SizeX, SizeY, QueryTagUIDList)
+    end
+  end
+  for _k1, TagUID in ipairs(QueryTagUIDList) do
+    local TagInfo_2 = MapSys.TagUniqueMap[TagUID]
+    if TagInfo_2 then
+      local TagWrap_2 = MapSys:GetTagInfoWrap(MapStatus, TagInfo_2)
+      if TagWrap_2 then
+        OutTagInfoWrapList[#OutTagInfoWrapList + 1] = TagWrap_2
+      end
+    end
+  end
+end
+function lt_Common_Map_WorldMapData:QueryWorldMiniMapTagsData(MapStatus, PosX, PosY, SizeX, SizeY, OutTagInfoWrapList)
+  local MapSys = self.MapSys
+  local MinX, MinY, MaxX, MaxY = MapSys:GetBounds(PosX, PosY, SizeX, SizeY)
+  local Layer = nil
+  local TagInfo = nil
+  local TagWrap = nil
+  ResetTable(QueryTagUIDList)
+  if MapSys.CurFilterType then
+    for LayerType, _v0 in pairs(MapSys.CurFilterLayerMap) do
+      local Layer_2 = self.LayerData[LayerType]
+      if Layer_2 then
+        Layer_2:QueryLayerMiniMapTagData(PosX, PosY, SizeX, SizeY, QueryTagUIDList)
+      end
+    end
+  else
+    for _k0, InLayer in pairs(self.LayerData) do
+      InLayer:QueryLayerMiniMapTagData(PosX, PosY, SizeX, SizeY, QueryTagUIDList)
+    end
+  end
+  for _k1, TagUID in ipairs(QueryTagUIDList) do
+    local TagInfo_2 = self.MapSys.TagUniqueMap[TagUID]
+    if TagInfo_2 then
+      if MapSys:IsBoundsInteract(TagInfo_2.MinX, TagInfo_2.MinY, TagInfo_2.MaxX, TagInfo_2.MaxY, MinX, MinY, MaxX, MaxY) then
+        local TagWrap_2 = MapSys:GetTagInfoWrap(MapStatus, TagInfo_2)
+        if TagWrap_2 then
+          OutTagInfoWrapList[#OutTagInfoWrapList + 1] = TagWrap_2
+        end
+      end
+    end
+  end
+end
+function lt_Common_Map_WorldMapData:QueryWorldMonsterTagsData(MapStatus, OutTagInfoWrapList)
+  local MapSys = self.MapSys
+  local Layer = nil
+  local TagInfo = nil
+  local TagWrap = nil
+  ResetTable(QueryTagUIDList)
+  local Layer_2 = self.LayerData[MonsterLayerType]
+  if Layer_2 then
+    Layer_2:QueryBattleRadarTagData(QueryTagUIDList)
+  end
+  for _k0, TagUID in ipairs(QueryTagUIDList) do
+    local TagInfo_2 = self.MapSys.TagUniqueMap[TagUID]
+    if TagInfo_2 then
+      local TagWrap_2 = MapSys:GetTagInfoWrap(MapStatus, TagInfo_2)
+      if TagWrap_2 then
+        OutTagInfoWrapList[#OutTagInfoWrapList + 1] = TagWrap_2
+      end
+    end
+  end
+end
+return lt_Common_Map_WorldMapData
+===== END WORLD MAP DATA LUA =====
+
+SUMMARY
+-------
+InputHashVerified: True
+DisassemblySuccess: True
+DecompilationSuccess: True
+OutputDirectory: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_worldmapdata_analysis_20261225_v12
+END OF REPORT
