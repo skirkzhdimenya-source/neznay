@@ -286,6 +286,14 @@ static async Task<(int ExitCode, string Stdout, string Stderr)> RunProcess(
         RedirectStandardError = true,
         UseShellExecute = false
     };
+    var executableDirectory = Path.GetDirectoryName(Path.GetFullPath(fileName));
+    if (!string.IsNullOrEmpty(executableDirectory))
+    {
+        var currentPath = info.Environment.TryGetValue("PATH", out var pathValue)
+            ? pathValue ?? ""
+            : "";
+        info.Environment["PATH"] = executableDirectory + Path.PathSeparator + currentPath;
+    }
     foreach (var argument in arguments)
         info.ArgumentList.Add(argument);
 
@@ -306,8 +314,16 @@ static string OneLine(string value) =>
 
 static string? FindExecutable(string name)
 {
+    var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+    var directories = new List<string>
+    {
+        Path.Combine(home, ".cargo", "bin"),
+        "/opt/homebrew/bin",
+        "/usr/local/bin"
+    };
     var path = Environment.GetEnvironmentVariable("PATH") ?? "";
-    foreach (var directory in path.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries))
+    directories.AddRange(path.Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries));
+    foreach (var directory in directories.Distinct(StringComparer.OrdinalIgnoreCase))
     {
         var candidate = Path.Combine(directory, name);
         if (File.Exists(candidate))
