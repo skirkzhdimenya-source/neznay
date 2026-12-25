@@ -1,0 +1,1267 @@
+SILVER PALACE s_CSM_M_Map DECOMPILED SOURCE V10
+===============================================
+Generated: 2026-12-25 16:02:41 +01:00
+Source module: s_CSM_M_Map.luac
+Decompiler: jte/lua-decompiler
+Decompiler pinned commit: feef0240126d8b0e34db0dff4c63608ccb2aa265
+Input bytecode SHA256: 4BC50A04488C027221887B98CC726DE7A6842061EE6D31ECC85992DB4208F3AC
+Decompiled bytes: 46390
+Decompiled lines: 1252
+Decompiled SHA256: 6C67FD60A1792D72BAA67DEC47F4C6DF27550DF262B27EE3AF1E9E0E062F7F9E
+Purpose: inspect BigMap tag filtering and refresh flow. This is static decompiler output, not original Lua source.
+
+===== BEGIN s_CSM_M_Map.decompiled.lua =====
+local s_CSM_M_Map = _SP.MakeClass(_SP.CommonDefine.LuaFilePath.SubModuleSystemBase)
+local TagParamTemplate = {}
+local TagQueueItemTemplate = {}
+local TagInfoWrapTemplate = {
+  MapPosX = 0,
+  MapPosY = 0,
+  RangeX = 0,
+  RangeY = 0,
+}
+local WorldDataClass = _SP.MakeClass("/Module/CommonSubModule/SubModule_Map/ModuleSystem/lt_Common_Map_WorldMapData")
+local TickHandleNum = 1
+local MiniMapEnum = _SP.DataManager.DataEnumTypeConfig.MapType.MiniMap
+local BigMapEnum = _SP.DataManager.DataEnumTypeConfig.MapType.BigMap
+local MathCeil = math.ceil
+local ResetTable = _SP.SPUtil.ResetTable
+local PlayerLocX = 0
+local PlayerLocY = 0
+local PlayerLocZ = 0
+local DeltaX = 0
+local DeltaY = 0
+local DeltaZ = 0
+local RangeDistance = 0
+local function ConvertStrToColor(StrValue)
+  if StrValue then
+    if StrValue == "" then
+      _SP.Logger.LogError("ConvertStrToColor StrValue is nil or empty")
+      return UE.FLinearColor(1, 1, 1, 1)
+    end
+    local NumList = _SP.SPUtil.split(StrValue, "#")
+    local R = tonumber(NumList[1])
+    local G = tonumber(NumList[2])
+    local B = tonumber(NumList[3])
+    local A = tonumber(NumList[4])
+    if R then
+      if G then
+        if B then
+          if A then
+            return UE.FLinearColor(R, G, B, A)
+          end
+          _SP.Logger.LogError("ConvertStrToColor StrValue: %s is invalid", StrValue)
+          return UE.FLinearColor(1, 1, 1, 1)
+        end
+        _SP.Logger.LogError("ConvertStrToColor StrValue: %s is invalid", StrValue)
+        return UE.FLinearColor(1, 1, 1, 1)
+      end
+      _SP.Logger.LogError("ConvertStrToColor StrValue: %s is invalid", StrValue)
+      return UE.FLinearColor(1, 1, 1, 1)
+    end
+    _SP.Logger.LogError("ConvertStrToColor StrValue: %s is invalid", StrValue)
+    return UE.FLinearColor(1, 1, 1, 1)
+  end
+  _SP.Logger.LogError("ConvertStrToColor StrValue is nil or empty")
+  return UE.FLinearColor(1, 1, 1, 1)
+end
+function s_CSM_M_Map:OnConstruct()
+  self.Delegate_MapTagSet = _SP.DeclarationUtil.LuaMultiCastDelegate()
+  self.Delegate_MapTagRemove = _SP.DeclarationUtil.LuaMultiCastDelegate()
+  self.Delegate_TrackTagSet = _SP.DeclarationUtil.LuaMultiCastDelegate()
+  self.Delegate_TrackTagRemove = _SP.DeclarationUtil.LuaMultiCastDelegate()
+  self.Delegate_MapDataUpdated = _SP.DeclarationUtil.LuaMultiCastDelegate()
+  self.Delegate_MapFilterUpdate = _SP.DeclarationUtil.LuaMultiCastDelegate()
+  self.AllTrackTagRspEventID = _SP.NetWork:RegisterNetHandler(_SP.MsgInfo.MsgType.SC_MAP_GET_ALL_TARGETS.cmd, self, self.OnAllTrackTagRsp)
+  self.TrackTagRspEventID = _SP.NetWork:RegisterNetHandler(_SP.MsgInfo.MsgType.SC_MAP_TRACK_TARGET.cmd, self, self.OnTrackTagRsp)
+  self.CancelTrackTagRspEventID = _SP.NetWork:RegisterNetHandler(_SP.MsgInfo.MsgType.SC_MAP_CANCEL_TRACK_TARGET.cmd, self, self.OnCancelTrackTagRsp)
+  self.CacheNetTrackTagList = {}
+  self.TagUniqueMap = {}
+  self.bInBigMap = false
+  self.bNeedQueue = false
+  self.TagQueueCache = {}
+  self.TagQueue = _SP.BaseType.LuaQueue:new()
+  self.TagWhitelistQueue = _SP.BaseType.LuaQueue:new()
+  self.bNeedSetTagInMiniMap = true
+  self.MonsterTagMap = {}
+  self.CurUserSetFilterType = _SP.DataManager.DataEnumTypeConfig.MapFilterType.Default
+  self.CurFilterType = _SP.DataManager.DataEnumTypeConfig.MapFilterType.Default
+  self.CurFilterLayerMap = {}
+  self.MapTileTable = {}
+  self.MapTileExtraTable = {}
+  self.TileID2SubRegionIDTable = {}
+  self.SubRegionExtraTileTable = {}
+  self.SubRegionID2InfoConfig = {}
+  self.bNeedUpdate = false
+  self.bChangeUpdate = false
+  self.TagParamPool = _SP.BaseType.SimpleObjectPool:new(TagParamTemplate)
+  self.TagParamPool:Prepare(1)
+  self.TagWrapPool = _SP.BaseType.SimpleObjectPool:new(TagInfoWrapTemplate)
+  self.TagWrapPool:Prepare(35)
+  self.QueueItemPool = _SP.BaseType.SimpleObjectPool:new(TagQueueItemTemplate)
+  self.QueueItemPool:Prepare(10)
+  self:InitTempMembers()
+end
+function s_CSM_M_Map:OnInitializeNetworkData(WaitingList)
+  self.MapStream = self:GetSubModuleOtherSystem("MapStreaming")
+  self.TagSignCache = self:GetSubModuleOtherSystem("TagSignCache")
+  self.MapTagUnlock = self:GetSubModuleOtherSystem("MapTagUnlock")
+  self.KeyConfigTable = {}
+  self:InitKeyConfigTable()
+  self:InitKeyConfigs()
+  self.WorldMaps = {}
+  self.MapStatusData = {}
+  self.TagType2Config = {}
+  self:InitMapTagTable()
+  self.LayerType2Config = {}
+  self:InitLayerTypeConfig()
+  self.OrderType2Config = {}
+  self:InitOrderTypeConfig()
+  self.ZoomType2Config = {}
+  self:InitZoomTypeConfig()
+  self.FilterType2Config = {}
+  self:InitFilterTypeConfig()
+  self:InitUserMapLayerFilter()
+  self.ZoomLevelScales = {}
+  self.ZoomLevel2Config = {}
+  self:InitZoomLevels()
+  self.MapLayerLimitMap = {}
+  self.CurModuleTypeLayerMap = nil
+  self.bNeedLimitLayer = false
+  self:InitMapLayerLimitMap()
+  self.TagWrapCacheMapTypeRecord = {}
+  self:InitTagWrapCacheMapTypeRecord()
+  self:InitTrackHandle()
+  self.NetDataWaitingHandle = nil
+  self:ReqTrackTagNetData(WaitingList)
+  self.RoleManagerModule = self:GetOtherSubModule("RoleManager")
+  if not self.RoleManagerModule then
+    _SP.Logger.LogError("s_CSM_M_Map:OnInitializeNetworkData RoleManagerModule is nil")
+  end
+  self.CppMapSystem = UE.USPGameSystemManager.Get(_SP.OwningGameInstance):GetGameSystem(UE.USPMapSystem.StaticClass())
+  if not self.CppMapSystem then
+    _SP.Logger.LogError("s_CSM_M_Map:OnInitializeNetworkData CppMapSystem is nil")
+  end
+end
+function s_CSM_M_Map:InitKeyConfigs()
+  self.TrackTagMaxNum = self:GetConfigByKey("TrackTagMaxNum", tonumber)
+  self.MoveRate = self:GetConfigByKey("MoveRate", tonumber)
+  self.ScaleRate = self:GetConfigByKey("ScaleRate", tonumber)
+  self.LongAxisRatio = self:GetConfigByKey("LongAxisRatio", tonumber)
+  self.MinorAxisRatio = self:GetConfigByKey("MinorAxisRatio", tonumber)
+  self.RectLengthRatio = self:GetConfigByKey("RectLengthRatio", tonumber)
+  self.RectWidthRatio = self:GetConfigByKey("RectWidthRatio", tonumber)
+  self.InterpTime = self:GetConfigByKey("InterpTime", tonumber)
+  self.IndoorBigMapZoomInterpTime = self:GetConfigByKey("IndoorBigMapZoomInterpTime", tonumber)
+  self.IndoorMiniMapZoomInterpTime = self:GetConfigByKey("IndoorMiniMapZoomInterpTime", tonumber)
+  self.ClickDetectRadius = self:GetConfigByKey("ClickDetectRadius", tonumber)
+  self.IndoorViewRatio = self:GetConfigByKey("IndoorViewRatio", tonumber)
+  self.PinchZoomDelta = self:GetConfigByKey("PinchZoomDelta", tonumber)
+  self.DuctUnlockColor = self:GetConfigByKey("DuctUnlockColor", ConvertStrToColor)
+  self.DuctLockColor = self:GetConfigByKey("DuctLockColor", ConvertStrToColor)
+  self.FocusCheckRange = math.floor(_SP.DataManager:GetTablePairValue(_SP.DataManager.DBConfig.TableType.C_ClientGlobalConfig, "MapFocusCheckRange"))
+  self.FocusSpeed = math.floor(_SP.DataManager:GetTablePairValue(_SP.DataManager.DBConfig.TableType.C_ClientGlobalConfig, "MapFocusMoveSpeed"))
+end
+function s_CSM_M_Map:InitTempMembers()
+  self.PlayerLocation = UE.FVector(0, 0, 0)
+  self.TempTrackPairList = {}
+end
+function s_CSM_M_Map:InitTrackHandle()
+  local TrackMaxNumMap = {
+    [_SP.DataManager.DataEnumTypeConfig.MapTrackType.MapTag] = self.TrackTagMaxNum,
+    [_SP.DataManager.DataEnumTypeConfig.MapTrackType.Task] = 5,
+  }
+  self.TrackHandleMap = {}
+  for _k0, V in pairs(_SP.DataManager.DataEnumTypeConfig.MapTrackType) do
+    local Class = self.SubModuleConfig.TrackType2Class[V]
+    local MaxNum = TrackMaxNumMap[V] or 3
+    if Class then
+      self.TrackHandleMap[V] = Class.New(self, MaxNum)
+    else
+      _SP.Logger.LogWarn("s_CSM_M_Map:InitTrackHandle TrackType not have Class, TrackType: %d", V)
+    end
+  end
+end
+function s_CSM_M_Map:OnInitialize()
+  self.WorldRegionModule = self:GetOtherSubModule("WorldRegionModule")
+  if self.WorldRegionModule then
+    local WorldID = self.WorldRegionModule:GetCurrentWorldID()
+    self:InitMapImageTile(WorldID)
+    self:InitMapRegionInfo(WorldID)
+    self:InitMapRegionTable(_SP.DataManager.DataEnumTypeConfig.MapTagType.Region, _SP.DataManager.DBConfig.TableType.C_RegionData, self.WorldRegionModule, self.WorldRegionModule.GetWorldIDByRegionID)
+    self:InitMapRegionTable(_SP.DataManager.DataEnumTypeConfig.MapTagType.SubRegion, _SP.DataManager.DBConfig.TableType.C_SubRegionData, self.WorldRegionModule, self.WorldRegionModule.GetWorldID)
+  else
+    _SP.Logger.LogWarn("s_CSM_M_Map:OnInitialize WorldRegionModule is nil")
+  end
+end
+function s_CSM_M_Map:OnUnInitialize()
+  _SP.NetWork:UnRegisterNetHandler(self.AllTrackTagRspEventID)
+  _SP.NetWork:UnRegisterNetHandler(self.TrackTagRspEventID)
+  _SP.NetWork:UnRegisterNetHandler(self.CancelTrackTagRspEventID)
+  self.CppMapSystem:DestroyAllMapGrid()
+  self.CppMapSystem:DestroyAllMapMiniGrid()
+end
+function s_CSM_M_Map:OnActive(WaitingList)
+  self:HandleCacheNetTrackTagList()
+  self.bNeedQueue = true
+end
+function s_CSM_M_Map:InitLayerTypeConfig()
+  local Tables = _SP.DataManager:GetTable(_SP.DataManager.DBConfig.TableType.C_MapLayer)
+  for _k0, Table in pairs(Tables) do
+    self.LayerType2Config[Table.LayerType] = Table
+  end
+end
+function s_CSM_M_Map:InitOrderTypeConfig()
+  local Tables = _SP.DataManager:GetTable(_SP.DataManager.DBConfig.TableType.C_MapOrderType)
+  for _k0, Table in pairs(Tables) do
+    self.OrderType2Config[Table.OrderType] = Table
+  end
+end
+function s_CSM_M_Map:InitZoomTypeConfig()
+  local Tables = _SP.DataManager:GetTable(_SP.DataManager.DBConfig.TableType.C_MapZoomType)
+  for _k1, Table in pairs(Tables) do
+    local ZoomTypeConfigTable = {
+      ZoomType = Table.ZoomType,
+      ZoomLevels = Table.ZoomLevels,
+    }
+    self.ZoomType2Config[Table.ZoomType] = ZoomTypeConfigTable
+    ZoomTypeConfigTable.ZoomLevelMap = {}
+    for _k0, Level in ipairs(Table.ZoomLevels) do
+      ZoomTypeConfigTable.ZoomLevelMap[Level] = true
+    end
+  end
+end
+function s_CSM_M_Map:InitFilterTypeConfig()
+  local Tables = _SP.DataManager:GetTable(_SP.DataManager.DBConfig.TableType.C_MapFilter)
+  for _k0, Table in pairs(Tables) do
+    self.FilterType2Config[Table.FilterType] = Table
+  end
+end
+function s_CSM_M_Map:InitZoomLevels()
+  local Tables = _SP.DataManager:GetTable(_SP.DataManager.DBConfig.TableType.C_MapZoomLevel)
+  local LevelScales = {}
+  local JumpScales = {}
+  for ID, Table in pairs(Tables) do
+    self.ZoomLevel2Config[ID] = Table
+    LevelScales[#LevelScales + 1] = Table.ZoomScaleMin
+    JumpScales[#JumpScales + 1] = Table.JumpScale
+  end
+  table.sort(LevelScales)
+  table.sort(JumpScales)
+  self.ZoomLevelScales = LevelScales
+  self.JumpScales = JumpScales
+end
+function s_CSM_M_Map:InitMapLayerLimitMap()
+  local LimitCfgTable = _SP.DataManager:GetTable(_SP.DataManager.DBConfig.TableType.C_MapLayerLimit)
+  for _k1, LimitCfg in pairs(LimitCfgTable) do
+    if not self.MapLayerLimitMap[LimitCfg.ModuleType] then
+      self.MapLayerLimitMap[LimitCfg.ModuleType] = {}
+    end
+    local LayerTypeTable = self.MapLayerLimitMap[LimitCfg.ModuleType]
+    for _k0, LayerType in pairs(LimitCfg.LayerList) do
+      if not LayerTypeTable[LayerType] then
+        LayerTypeTable[LayerType] = true
+      end
+    end
+  end
+  local ModuleType = _SP.ModuleManager.CurrentModule.ModuleType
+  if self.MapLayerLimitMap[ModuleType] then
+    self.bNeedLimitLayer = true
+    self.CurModuleTypeLayerMap = self.MapLayerLimitMap[ModuleType]
+  end
+end
+function s_CSM_M_Map:InitTagWrapCacheMapTypeRecord()
+  for _k0, MapType in pairs(_SP.DataManager.DataEnumTypeConfig.MapType) do
+    self.TagWrapCacheMapTypeRecord[MapType] = {}
+  end
+end
+function s_CSM_M_Map:InitMapTagTable()
+  local TagTables = _SP.DataManager:GetTable(_SP.DataManager.DBConfig.TableType.C_MapTagTable)
+  for _k0, TagTable in pairs(TagTables) do
+    self.TagType2Config[TagTable.TagType] = TagTable
+  end
+end
+function s_CSM_M_Map:InitMapRegionTable(TagType, TableType, LuaObj, GetWorldIDFunc)
+  local TagTables = _SP.DataManager:GetTable(TableType)
+  for _k0, TagTable in pairs(TagTables) do
+    local CfgWorldLocation = TagTable.WorldLocation
+    if CfgWorldLocation then
+      local WorldID = GetWorldIDFunc(LuaObj, TagTable.ID)
+      if WorldID then
+        local Param = self:GetTagParam()
+        Param.LocationX = CfgWorldLocation.x
+        Param.LocationY = CfgWorldLocation.y
+        Param.LocationZ = CfgWorldLocation.z
+        Param.IconPath = TagTable.IconPath
+        Param.NameID = TagTable.NameID
+        self:SetTagData(WorldID, TagType, TagTable.ID, Param)
+      end
+    end
+  end
+end
+function s_CSM_M_Map:InitKeyConfigTable()
+  local ConfigTable = _SP.DataManager:GetTable(_SP.DataManager.DBConfig.TableType.C_MapConfigTable)
+  for k, v in pairs(ConfigTable) do
+    self.KeyConfigTable[k] = v
+  end
+  local ConfigTable_2 = _SP.DataManager:GetTable(_SP.DataManager.DBConfig.TableType.P_MapConfigTable)
+  for k_2, v_2 in pairs(ConfigTable_2) do
+    self.KeyConfigTable[k_2] = v_2
+  end
+end
+function s_CSM_M_Map:ReqTrackTagNetData(WaitingList)
+  local NetMode = _SP.NetWork:IsNetMode()
+  if NetMode then
+    _SP.NetWork:SendPak(_SP.MsgInfo.MsgType.CS_MAP_GET_ALL_TARGETS, {}, false)
+    if WaitingList then
+      self.NetDataWaitingHandle = WaitingList:RegisterWaitingList("MapTrackTagData_NetWorkData")
+    end
+    return
+  end
+end
+function s_CSM_M_Map:OnAllTrackTagRsp(MsgInfo)
+  _SP.Logger.Log("s_CSM_M_Map:OnAllTrackTagRsp")
+  if MsgInfo.result == 0 then
+    if MsgInfo.tracked_target_list then
+      self.CacheNetTrackTagList = {}
+      for _k0, TrackInfo in pairs(MsgInfo.tracked_target_list) do
+        _SP.Logger.LogFormat("s_CSM_M_Map OnAllTrackTagRsp MapID: %d, TagType: %d, TagID: %d", TrackInfo.map_id, TrackInfo.tag_type, TrackInfo.tag_id)
+        self.CacheNetTrackTagList[#self.CacheNetTrackTagList + 1] = {
+          MapID = TrackInfo.map_id,
+          TagType = TrackInfo.tag_type,
+          TagID = TrackInfo.tag_id,
+        }
+      end
+      self:EndWaitingHandle()
+      return
+    end
+    _SP.Logger.Log("s_CSM_M_Map:OnAllTrackTagRsp is nil")
+    self:EndWaitingHandle()
+    return
+  end
+  _SP.Logger.LogError("s_CSM_M_Map:OnAllTrackTagRsp result = %d", MsgInfo.result)
+  self:EndWaitingHandle()
+end
+function s_CSM_M_Map:HandleCacheNetTrackTagList()
+  for _k0, TrackTagPair in pairs(self.CacheNetTrackTagList) do
+    self:HandleNetTrackTag(TrackTagPair)
+  end
+  self.CacheNetTrackTagList = {}
+end
+function s_CSM_M_Map:HandleNetTrackTag(TrackTagPair)
+  if self:CanSetTagWhenLimitLayer(TrackTagPair.TagType) then
+    if self:CanTrackTag(TrackTagPair.MapID, TrackTagPair.TagType, TrackTagPair.TagID, false) then
+      self:InternalSetTrackTag(_SP.DataManager.DataEnumTypeConfig.MapTrackType.MapTag, TrackTagPair.MapID, TrackTagPair.TagType, TrackTagPair.TagID, false)
+      return
+    end
+    _SP.Logger.LogFormat("s_CSM_M_Map HandleCacheNetTrackTagList TrackTag has not exist MapID: %d, TagType: %d, TagID: %d", TrackTagPair.MapID, TrackTagPair.TagType, TrackTagPair.TagID)
+    return
+  end
+  return false
+end
+function s_CSM_M_Map:EndWaitingHandle()
+  if self.NetDataWaitingHandle then
+    self.NetDataWaitingHandle:OnWaitingOver()
+    self.NetDataWaitingHandle = nil
+  end
+end
+function s_CSM_M_Map:OnTrackTagRsp(MsgInfo)
+  if MsgInfo.result == 0 then
+    _SP.Logger.Log("s_CSM_M_Map:OnTrackTagRsp")
+    return
+  end
+  _SP.Logger.LogError("s_CSM_M_Map:OnTrackTagRsp result = %d", MsgInfo.result)
+end
+function s_CSM_M_Map:OnCancelTrackTagRsp(MsgInfo)
+  if MsgInfo.result == 0 then
+    _SP.Logger.Log("s_CSM_M_Map:OnCancelTrackTagRsp")
+    return
+  end
+  _SP.Logger.LogError("s_CSM_M_Map:OnCancelTrackTagRsp result = %d", MsgInfo.result)
+end
+function s_CSM_M_Map:SetTagData(MapID, TagType, TagID, TagParam)
+  local TagSign = self.TagSignCache:GetTagSign(MapID, TagType, TagID)
+  TagParam.TagSign = TagSign
+  if self.bNeedSetTagInMiniMap then
+    TagParam.bStreaming = true
+  end
+  if self.bNeedQueue == false then
+    self:SetTagDataDirect(MapID, TagType, TagID, TagParam)
+    self.TagQueueCache[TagSign] = nil
+    return
+  end
+  local CacheItem = self.TagQueueCache[TagSign]
+  if CacheItem then
+    CacheItem.bRemove = false
+    if CacheItem.TagParam then
+      _SP.SPUtil.MergeTable(CacheItem.TagParam, TagParam)
+    else
+      CacheItem.TagParam = TagParam
+    end
+  else
+    local CacheItem_2 = self.QueueItemPool:PopObject()
+    CacheItem_2.MapID = MapID
+    CacheItem_2.TagType = TagType
+    CacheItem_2.TagID = TagID
+    CacheItem_2.TagParam = TagParam
+    CacheItem_2.bRemove = false
+    self.TagQueueCache[TagSign] = CacheItem_2
+    if TagParam.bUpdateInWhitelist then
+      self.TagWhitelistQueue:Enqueue(TagSign)
+    else
+      self.TagQueue:Enqueue(TagSign)
+    end
+  end
+end
+function s_CSM_M_Map:RemoveTagData(MapID, TagType, TagID, bRemoveTrack)
+  local TagSign = self.TagSignCache:GetTagSign(MapID, TagType, TagID)
+  if self.bNeedQueue == false then
+    self:RemoveTagDataDirect(MapID, TagType, TagID, bRemoveTrack)
+    self.TagQueueCache[TagSign] = nil
+    return
+  end
+  local CacheItem = self.TagQueueCache[TagSign]
+  if CacheItem then
+    CacheItem.bRemove = true
+    CacheItem.bRemoveTrack = bRemoveTrack
+  else
+    local CacheItem_2 = self.QueueItemPool:PopObject()
+    CacheItem_2.MapID = MapID
+    CacheItem_2.TagType = TagType
+    CacheItem_2.TagID = TagID
+    CacheItem_2.bRemoveTrack = bRemoveTrack
+    CacheItem_2.bRemove = true
+    self.TagQueueCache[TagSign] = CacheItem_2
+    local TagInfo = self:GetTagData(MapID, TagType, TagID)
+    if TagInfo then
+      if TagInfo.bUpdateInWhitelist then
+        self.TagWhitelistQueue:Enqueue(TagSign)
+      else
+        self.TagQueue:Enqueue(TagSign)
+      end
+    else
+      self.TagQueue:Enqueue(TagSign)
+    end
+  end
+end
+function s_CSM_M_Map:SetTagDataDirect(MapID, TagType, TagID, TagParam)
+  if self.TagType2Config[TagType] then
+    self.bNeedUpdate = true
+    local MapData = self:GetOrCreateWorldMapData(MapID)
+    local bSetSucc = MapData:SetMapTagData(self.TagType2Config[TagType].LayerType, TagType, TagID, TagParam)
+    if bSetSucc then
+      self.bChangeUpdate = true
+      self.Delegate_MapTagSet:Broadcast(MapID, TagType, TagID)
+    end
+    self:RecoverTagParam(TagParam)
+    return
+  end
+  _SP.Logger.LogError("s_CSM_M_Map SetTagData TagType: %d not exist", TagType)
+end
+function s_CSM_M_Map:RemoveTagDataDirect(MapID, TagType, TagID, bRemoveTrack)
+  if self.TagType2Config[TagType] then
+    local TagSign = self.TagSignCache:QueryTagSign(MapID, TagType, TagID)
+    if TagSign then
+      local MapData = self.WorldMaps[MapID]
+      if MapData then
+        local bRemoveSucc
+        if bRemoveTrack == false then
+          if self:IsTrackTag(MapID, TagType, TagID) then
+            return
+          end
+          self.bNeedUpdate = true
+          bRemoveSucc = MapData:RemoveMapTagData(self.TagType2Config[TagType].LayerType, TagSign)
+          if bRemoveSucc then
+            self.bChangeUpdate = true
+            if self:IsTrackTag(MapID, TagType, TagID) then
+              self:RemoveTrackTag(MapID, TagType, TagID)
+            end
+            self.Delegate_MapTagRemove:Broadcast(MapID, TagType, TagID)
+          end
+          return
+        end
+        if bRemoveTrack == nil then
+          if self:IsTrackTag(MapID, TagType, TagID) then
+            return
+          end
+          self.bNeedUpdate = true
+          bRemoveSucc = MapData:RemoveMapTagData(self.TagType2Config[TagType].LayerType, TagSign)
+          if bRemoveSucc then
+            self.bChangeUpdate = true
+            if self:IsTrackTag(MapID, TagType, TagID) then
+              self:RemoveTrackTag(MapID, TagType, TagID)
+            end
+            self.Delegate_MapTagRemove:Broadcast(MapID, TagType, TagID)
+          end
+          return
+        end
+        self.bNeedUpdate = true
+        bRemoveSucc = MapData:RemoveMapTagData(self.TagType2Config[TagType].LayerType, TagSign)
+        if bRemoveSucc then
+          self.bChangeUpdate = true
+          if self:IsTrackTag(MapID, TagType, TagID) then
+            self:RemoveTrackTag(MapID, TagType, TagID)
+          end
+          self.Delegate_MapTagRemove:Broadcast(MapID, TagType, TagID)
+        end
+        return
+      end
+      return
+    end
+    return
+  end
+end
+function s_CSM_M_Map:GetOrCreateWorldMapData(MapID)
+  if not self.WorldMaps[MapID] then
+    self.WorldMaps[MapID] = WorldDataClass.New(MapID)
+  end
+  return self.WorldMaps[MapID]
+end
+function s_CSM_M_Map:GetMapConfig(MapCfgID)
+  local MapTables = _SP.DataManager:GetTable(_SP.DataManager.DBConfig.TableType.C_MapTable)
+  return MapTables[MapCfgID]
+end
+function s_CSM_M_Map:GetMapCfgIDByMapID(MapID)
+  local MapDataRows = _SP.DataManager:GetTable(_SP.DataManager.DBConfig.TableType.C_WorldData)
+  if MapDataRows[MapID] then
+    return MapDataRows[MapID].MapCfgID
+  end
+  return nil
+end
+function s_CSM_M_Map:GetMapConfigByMapID(MapID)
+  local MapCfgID = self:GetMapCfgIDByMapID(MapID)
+  if MapCfgID == nil then
+    return nil
+  end
+  local MapCfg = self:GetMapConfig(MapCfgID)
+  if MapCfg then
+    return MapCfg
+  end
+  _SP.Logger.LogError("s_CSM_M_Map GetMapConfigByMapID MapCfgID: %d not exist", MapCfgID)
+  return nil
+end
+function s_CSM_M_Map:MakeMapStatus(MapID, MapType, MapConfig)
+  return self.SubModuleConfig.MapStatusClass.New(self, MapID, MapType, MapConfig)
+end
+function s_CSM_M_Map:GetTagData(MapID, TagType, TagID)
+  if self.TagType2Config[TagType] then
+    if self.WorldMaps[MapID] then
+      local TagSign = self.TagSignCache:QueryTagSign(MapID, TagType, TagID)
+      if TagSign then
+        return self.TagUniqueMap[TagSign]
+      end
+      return nil
+    end
+    return nil
+  end
+  _SP.Logger.LogError("s_CSM_M_Map GetTagData TagType: %d not exist", TagType)
+  return nil
+end
+function s_CSM_M_Map:GetMapStatus(MapType)
+  return self.MapStatusData[MapType]
+end
+function s_CSM_M_Map:CreateMapStatus(MapID, MapType, MapConfig)
+  self.MapStatusData[MapType] = self:MakeMapStatus(MapID, MapType, MapConfig)
+  return self.MapStatusData[MapType]
+end
+function s_CSM_M_Map:QueryBigMapTagData(WorldID, MapType, MapPos, ViewSize, OutTagInfoWrapList)
+  local CurMapStatus = self:GetMapStatus(MapType)
+  if CurMapStatus then
+    self:UpdatePlayerLocation()
+    local PosX, PosY, ViewX, ViewY = self:GetWorldPosAndSizeFromMap(CurMapStatus, MapPos.X, MapPos.Y, ViewSize.X, ViewSize.Y)
+    self:GetOrCreateWorldMapData(WorldID):QueryWorldMapTagsData(CurMapStatus, PosX, PosY, ViewX, ViewY, OutTagInfoWrapList)
+    return OutTagInfoWrapList
+  end
+  _SP.Logger.LogError("s_CSM_M_Map QueryTagsDataByMapPos MapStatus is not exist, WorldID: %d, MapType: %d", WorldID, MapType)
+end
+function s_CSM_M_Map:QueryMiniMapTagData(MapID, MapType, MapPos, ViewSize, OutTagInfoWrapList)
+  local CurMapStatus = self:GetMapStatus(MapType)
+  if CurMapStatus then
+    self:UpdatePlayerLocation()
+    local PosX, PosY, ViewX, ViewY = self:GetWorldPosAndSizeFromMap(CurMapStatus, MapPos.X, MapPos.Y, ViewSize.X, ViewSize.Y)
+    self:GetOrCreateWorldMapData(MapID):QueryWorldMiniMapTagsData(CurMapStatus, PosX, PosY, ViewX, ViewY, OutTagInfoWrapList)
+    return OutTagInfoWrapList
+  end
+  _SP.Logger.LogError("s_CSM_M_Map RefreshTagDataByMapPos MapStatus is not exist, MapID: %d, MapType: %d", MapID, MapType)
+end
+function s_CSM_M_Map:QueryMonsterTagData(MapID, MapType, OutTagInfoWrapList)
+  local CurMapStatus = self:GetMapStatus(MapType)
+  if CurMapStatus then
+    self:GetOrCreateWorldMapData(MapID):QueryWorldMonsterTagsData(CurMapStatus, OutTagInfoWrapList)
+    return OutTagInfoWrapList
+  end
+  _SP.Logger.LogError("s_CSM_M_Map RefreshTagDataByMapPos MapStatus is not exist, MapID: %d, MapType: %d", MapID, MapType)
+end
+function s_CSM_M_Map:BuildMapGrid()
+  for _k0, MapData in pairs(self.WorldMaps) do
+    MapData:BuildWorldMapGrid()
+  end
+end
+function s_CSM_M_Map:RemoveAllMapGrid()
+  for _k0, MapData in pairs(self.WorldMaps) do
+    MapData:RemoveAllMapGrid()
+  end
+end
+function s_CSM_M_Map:GetConfigByKey(Key, ConvFunc)
+  local Value = self.KeyConfigTable[Key]
+  if ConvFunc then
+    return ConvFunc(Value)
+  end
+  return Value
+end
+function s_CSM_M_Map:SetTrackTag(TrackType, MapID, TagType, TagID)
+  local TagSign = self.TagSignCache:GetTagSign(MapID, TagType, TagID)
+  local TagInfo = self:GetTagData(MapID, TagType, TagID)
+  if TagInfo then
+    self:SetTrackTagDirect(TrackType, MapID, TagType, TagID)
+    return
+  end
+  local CacheItem = self.TagQueueCache[TagSign]
+  if CacheItem then
+    CacheItem.TrackType = TrackType
+    CacheItem.bNeedTrack = true
+    return
+  end
+  self:SetTrackTagDirect(TrackType, MapID, TagType, TagID)
+end
+function s_CSM_M_Map:SetTrackTagDirect(TrackType, MapID, TagType, TagID)
+  self.bNeedUpdate = true
+  if self:CanTrackTag(MapID, TagType, TagID, true) then
+    local HandleObj = self.TrackHandleMap[TrackType]
+    if HandleObj then
+      HandleObj:SetTrackTag(MapID, TagType, TagID, true)
+      self.MapTagUnlock:SetTagLockWhitelist(MapID, TagType, TagID)
+      return
+    end
+    _SP.Logger.LogError("s_CSM_M_Map SetTrackTag TrackType not exist, TrackType: %d", TrackType)
+    return
+  end
+end
+function s_CSM_M_Map:CanTrackTag(MapID, TagType, TagID, bLog)
+  if self:GetMapCfgIDByMapID(MapID) then
+    if self:CanSetTagWhenLimitLayer(TagType) then
+      if self:GetTagData(MapID, TagType, TagID) then
+        if self:IsTrackTag(MapID, TagType, TagID) then
+          return false
+        end
+        return true
+      end
+      if bLog then
+        _SP.Logger.LogWarn("s_CSM_M_Map CheckTrackTag TagData not exist, MapID: %d, TagType: %d, TagID: %d", MapID, TagType, TagID)
+      end
+      return false
+    end
+    return false
+  end
+  return false
+end
+function s_CSM_M_Map:InternalSetTrackTag(TrackType, MapID, TagType, TagID, bNet)
+  local HandleObj = self.TrackHandleMap[TrackType]
+  if HandleObj then
+    HandleObj:SetTrackTag(MapID, TagType, TagID, bNet)
+    return
+  end
+  _SP.Logger.LogError("s_CSM_M_Map InternalSetTrackTag TrackType not exist, TrackType: %d", TrackType)
+end
+function s_CSM_M_Map:RemoveTrackTag(MapID, TagType, TagID)
+  local TagSign = self.TagSignCache:GetTagSign(MapID, TagType, TagID)
+  local TagInfo = self:GetTagData(MapID, TagType, TagID)
+  if TagInfo then
+    self:InternalRemoveTrackTag(MapID, TagType, TagID, true)
+    return
+  end
+  local CacheItem = self.TagQueueCache[TagSign]
+  if CacheItem then
+    CacheItem.bNeedTrack = false
+    return
+  end
+  self:InternalRemoveTrackTag(MapID, TagType, TagID, true)
+end
+function s_CSM_M_Map:InternalRemoveTrackTag(MapID, TagType, TagID, bNet)
+  self.bNeedUpdate = true
+  for _k0, HandleObj in pairs(self.TrackHandleMap) do
+    if HandleObj:IsTrackTag(MapID, TagType, TagID) then
+      HandleObj:RemoveTrackTag(MapID, TagType, TagID, bNet)
+    end
+  end
+end
+function s_CSM_M_Map:QueryTrackTagsData(MapType, OutTagInfoWrapList)
+  local MapStatus = self:GetMapStatus(MapType)
+  if MapStatus then
+    self:UpdatePlayerLocation()
+    ResetTable(self.TempTrackPairList)
+    for _k0, HandleObj in pairs(self.TrackHandleMap) do
+      HandleObj:GetTrackTags(self.TempTrackPairList)
+    end
+    local TagInfoWrap = nil
+    local TagInfo = nil
+    for _k1, TagPair in pairs(self.TempTrackPairList) do
+      local TagInfo_2 = self:GetTagData(TagPair.MapID, TagPair.TagType, TagPair.TagID)
+      if TagInfo_2 then
+        local TagInfoWrap_2 = self:GetTagInfoWrap(MapStatus, TagInfo_2, self.PlayerLocation)
+        if TagInfoWrap_2 then
+          OutTagInfoWrapList[#OutTagInfoWrapList + 1] = TagInfoWrap_2
+        end
+      end
+    end
+    return OutTagInfoWrapList
+  end
+  _SP.Logger.LogError("s_CSM_M_Map RefreshTrackTagsData MapStatus is not exist, MapType: %d", MapType)
+  return OutTagInfoWrapList
+end
+function s_CSM_M_Map:UpdatePlayerLocation()
+  local _v0, _v1, _v2 = self.RoleManagerModule:GetCharacterLocation()
+  PlayerLocZ = _v2
+  PlayerLocY = _v1
+  PlayerLocX = _v0
+end
+function s_CSM_M_Map:IsTrackTag(MapID, TagType, TagID)
+  local TagInfo = self:GetTagData(MapID, TagType, TagID)
+  if TagInfo then
+    return TagInfo.bTrack == true
+  end
+  for _k0, HandleObj in pairs(self.TrackHandleMap) do
+    if HandleObj:IsTrackTag(MapID, TagType, TagID) then
+      return true
+    end
+  end
+  return false
+end
+function s_CSM_M_Map:IsNeedCloseTrack(MapID, TagType, TagID)
+  local TagInfo = self:GetTagData(MapID, TagType, TagID)
+  if TagInfo then
+    return TagInfo.bNeedCloseTrack or false
+  end
+  return true
+end
+function s_CSM_M_Map:GetLayerConfig(LayerType)
+  return self.LayerType2Config[LayerType]
+end
+function s_CSM_M_Map:GetTagTypeConfig(TagType)
+  return self.TagType2Config[TagType]
+end
+function s_CSM_M_Map:GetOrderByTagType(TagType)
+  local TagCfg = self.TagType2Config[TagType]
+  return self.OrderType2Config[TagCfg.OrderType].ShowZOrder
+end
+function s_CSM_M_Map:GetOrderByOrderType(OrderType)
+  return self.OrderType2Config[OrderType].ShowZOrder
+end
+function s_CSM_M_Map:GetZoomCfgByTagType(TagType)
+  local TagCfg = self.TagType2Config[TagType]
+  return self.ZoomType2Config[TagCfg.ZoomType]
+end
+function s_CSM_M_Map:GetTagInfoByUnique(TagSign)
+  return self.TagUniqueMap[TagSign]
+end
+function s_CSM_M_Map:RemoveTagByUnique(TagSign)
+  if self.TagUniqueMap[TagSign] then
+    local TagInfo = self.TagUniqueMap[TagSign]
+    self:RemoveTagData(TagInfo.MapID, TagInfo.TagType, TagInfo.TagID)
+    return
+  end
+end
+function s_CSM_M_Map:RemoveAllNoStreamingTagData()
+  local FixedStreamIndex = self.SubModuleConfig.FixedSystemIndex
+  local RemoveList = {}
+  for _k0, TagInfo in pairs(self.TagUniqueMap) do
+    if TagInfo.SystemIndex ~= FixedStreamIndex then
+      if not TagInfo.bStreaming then
+        RemoveList[#RemoveList + 1] = TagInfo
+      end
+    end
+  end
+  for _k1, TagInfo_2 in ipairs(RemoveList) do
+    self:RemoveTagData(TagInfo_2.MapID, TagInfo_2.TagType, TagInfo_2.TagID, false)
+  end
+end
+function s_CSM_M_Map:EnableMiniMapStream(MiniMapWorldSize)
+  self.MapStream:EnableMiniMapStreaming(MiniMapWorldSize)
+end
+function s_CSM_M_Map:OnCoreTick(DeltaTime)
+  if not self.bInBigMap then
+    for _i0 = 1, TickHandleNum do
+      self:HandleDequeueTag(self.TagQueue)
+    end
+  end
+  if 0 < self.TagWhitelistQueue:Length() then
+    local Num = self.bInBigMap and self.TagWhitelistQueue:Length() or 1
+    for _i1 = 1, Num do
+      self:HandleDequeueTag(self.TagWhitelistQueue)
+    end
+  end
+  if self.bNeedUpdate then
+    self.bNeedUpdate = false
+    self.Delegate_MapDataUpdated:Broadcast()
+  end
+  if self.bChangeUpdate then
+    self.bChangeUpdate = false
+    self:RebuildBigMapGrid()
+  end
+end
+function s_CSM_M_Map:HandleAllQueueTag()
+  for _i0 = 1, self.TagQueue:Length() do
+    self:HandleDequeueTag(self.TagQueue)
+  end
+  for _i1 = 1, self.TagWhitelistQueue:Length() do
+    self:HandleDequeueTag(self.TagWhitelistQueue)
+  end
+end
+function s_CSM_M_Map:HandleDequeueTag(TagQueue)
+  local TagSign = TagQueue:Dequeue()
+  if TagSign then
+    self.bNeedUpdate = true
+    local CacheItem = self.TagQueueCache[TagSign]
+    if CacheItem then
+      self.TagQueueCache[TagSign] = nil
+      if CacheItem.bRemove == true then
+        self:RemoveTagDataDirect(CacheItem.MapID, CacheItem.TagType, CacheItem.TagID, CacheItem.bRemoveTrack)
+      else
+        self:SetTagDataDirect(CacheItem.MapID, CacheItem.TagType, CacheItem.TagID, CacheItem.TagParam)
+        if CacheItem.bNeedTrack == true then
+          self:SetTrackTagDirect(CacheItem.TrackType, CacheItem.MapID, CacheItem.TagType, CacheItem.TagID)
+        elseif CacheItem.bNeedTrack == false then
+          self:InternalRemoveTrackTag(CacheItem.MapID, CacheItem.TagType, CacheItem.TagID, true)
+        end
+      end
+      self.QueueItemPool:PushObject(CacheItem)
+    else
+      _SP.Logger.LogWarn("s_CSM_M_Map OnCoreTick TagSign: %s not exist in TagQueueCache", TagSign)
+    end
+  end
+end
+function s_CSM_M_Map:IsInBigMap()
+  return self.bInBigMap
+end
+function s_CSM_M_Map:SetNeedQueue(bNeedQueue)
+  self.bNeedQueue = bNeedQueue
+end
+function s_CSM_M_Map:SetNeedSetTagInMiniMap(bNeed)
+  self.bNeedSetTagInMiniMap = bNeed
+end
+function s_CSM_M_Map:GetTagInfoWrap(MapStatus, TagInfo)
+  if self:IsNeedRefreshTag(MapStatus, TagInfo) then
+    local RangeMapSizeX = 0
+    local RangeMapSizeY = 0
+    if TagInfo.bNeedShowRange then
+      local bInRange, bNeedCloseTrack = self:IsNeedShowTagRange(TagInfo)
+      if bInRange then
+        local _v0, _v1 = MapStatus:SizeWorldToMap(TagInfo.SizeX, TagInfo.SizeY)
+        RangeMapSizeY = _v1
+        RangeMapSizeX = _v0
+      end
+      TagInfo.bNeedCloseTrack = bNeedCloseTrack
+    end
+    local TagInfoWrap = self:MakeTagInfoWrap(MapStatus, TagInfo, RangeMapSizeX, RangeMapSizeY)
+    return TagInfoWrap
+  end
+  return nil
+end
+function s_CSM_M_Map:MakeTagInfoWrap(MapStatus, TagInfo, RangeMapSizeX, RangeMapSizeY)
+  local TagInfoWrap = self.TagWrapCacheMapTypeRecord[MapStatus.MapType][TagInfo.TagSign]
+  if not TagInfoWrap then
+    TagInfoWrap = self.TagWrapPool:PopObject()
+    self.TagWrapCacheMapTypeRecord[MapStatus.MapType][TagInfo.TagSign] = TagInfoWrap
+  end
+  TagInfoWrap.TagInfo = TagInfo
+  local _v0, _v1 = MapStatus:PosWorldToMap(TagInfo.LocationX, TagInfo.LocationY)
+  TagInfoWrap.MapPosY = _v1
+  TagInfoWrap.MapPosX = _v0
+  local _v2 = MathCeil(RangeMapSizeX)
+  TagInfoWrap.RangeY = MathCeil(RangeMapSizeY)
+  TagInfoWrap.RangeX = _v2
+  return TagInfoWrap
+end
+function s_CSM_M_Map:IsNeedShowTagRange(TagInfo)
+  local TargetDistanceSqr, bInRange, bNeedCloseTrack
+  if self.TagType2Config[TagInfo.TagType].bTrackShowRange == 1 then
+    if TagInfo.bTrack then
+      RangeDistance = TagInfo.RangeShowDistance
+      DeltaX = PlayerLocX - TagInfo.LocationX
+      DeltaY = PlayerLocY - TagInfo.LocationY
+      DeltaZ = PlayerLocZ - TagInfo.LocationZ
+      TargetDistanceSqr = DeltaX * DeltaX + DeltaY * DeltaY + DeltaZ * DeltaZ
+      bInRange = RangeDistance <= 0 and true or TargetDistanceSqr <= RangeDistance * RangeDistance
+      RangeDistance = TagInfo.CloseTrackDistance
+      bNeedCloseTrack = TargetDistanceSqr <= RangeDistance * RangeDistance
+      return bInRange, bNeedCloseTrack
+    end
+    return false
+  end
+  RangeDistance = TagInfo.RangeShowDistance
+  DeltaX = PlayerLocX - TagInfo.LocationX
+  DeltaY = PlayerLocY - TagInfo.LocationY
+  DeltaZ = PlayerLocZ - TagInfo.LocationZ
+  TargetDistanceSqr = DeltaX * DeltaX + DeltaY * DeltaY + DeltaZ * DeltaZ
+  bInRange = RangeDistance <= 0 and true or TargetDistanceSqr <= RangeDistance * RangeDistance
+  RangeDistance = TagInfo.CloseTrackDistance
+  bNeedCloseTrack = TargetDistanceSqr <= RangeDistance * RangeDistance
+  return bInRange, bNeedCloseTrack
+end
+function s_CSM_M_Map:IsNeedRefreshTag(MapStatus, TagInfo)
+  if TagInfo:IsLocationValid() then
+    if self.MapTagUnlock:IsTagUnlockCanShow(TagInfo) then
+      local TagCfg = self.TagType2Config[TagInfo.TagType]
+      if TagCfg.ShowInBigMap then
+        if TagCfg.ShowInMiniMap then
+          if MapStatus.MapType == MiniMapEnum then
+            if TagInfo.TagType == _SP.DataManager.DataEnumTypeConfig.MapTagType.CoreCollectionTrack then
+              if TagInfo.bTrack then
+                return true
+              end
+              return false
+            end
+            return true
+          end
+          return true
+        end
+        if MapStatus.MapType == MiniMapEnum then
+          return false
+        end
+        if MapStatus.MapType == MiniMapEnum then
+          if TagInfo.TagType == _SP.DataManager.DataEnumTypeConfig.MapTagType.CoreCollectionTrack then
+            if TagInfo.bTrack then
+              return true
+            end
+            return false
+          end
+          return true
+        end
+        return true
+      end
+      if MapStatus.MapType == BigMapEnum then
+        return false
+      end
+      if TagCfg.ShowInMiniMap then
+        if MapStatus.MapType == MiniMapEnum then
+          if TagInfo.TagType == _SP.DataManager.DataEnumTypeConfig.MapTagType.CoreCollectionTrack then
+            if TagInfo.bTrack then
+              return true
+            end
+            return false
+          end
+          return true
+        end
+        return true
+      end
+      if MapStatus.MapType == MiniMapEnum then
+        return false
+      end
+      if MapStatus.MapType == MiniMapEnum then
+        if TagInfo.TagType == _SP.DataManager.DataEnumTypeConfig.MapTagType.CoreCollectionTrack then
+          if TagInfo.bTrack then
+            return true
+          end
+          return false
+        end
+        return true
+      end
+      return true
+    end
+    return false
+  end
+  return false
+end
+function s_CSM_M_Map:GetWorldPosAndSizeFromMap(CurMapStatus, MapPosX, MapPosY, ViewSizeX, ViewSizeY)
+  local ViewX, ViewY = CurMapStatus:SizeMapToWorld(ViewSizeX, ViewSizeY)
+  local ViewY_2 = ViewY * 1.1
+  local ViewX_2 = ViewX * 1.1
+  local PosX, PosY = CurMapStatus:PosMapToWorld(MapPosX, MapPosY)
+  return PosX, PosY, ViewX_2, ViewY_2
+end
+function s_CSM_M_Map:GetBounds(PosX, PosY, SizeX, SizeY)
+  if PosX then
+    if PosY then
+      DeltaX = SizeX * 0.5
+      DeltaY = SizeY * 0.5
+      return PosX - DeltaX, PosY - DeltaY, PosX + DeltaX, PosY + DeltaY
+    end
+    return 0, 0, 0, 0
+  end
+  return 0, 0, 0, 0
+end
+function s_CSM_M_Map:IsBoundsInteract(MinX, MinY, MaxX, MaxY, OtherMinX, OtherMinY, OtherMaxX, OtherMaxY)
+  local _v0
+  if MaxX < OtherMinX then
+    _v0 = false
+  elseif OtherMaxX < MinX then
+    _v0 = false
+  elseif MaxY < OtherMinY then
+    _v0 = false
+  else
+    _v0 = not (OtherMaxY < MinY)
+  end
+  return _v0
+end
+function s_CSM_M_Map:CanSetTagWhenLimitLayer(TagType)
+  if self.TagType2Config[TagType] then
+    local LayerType = self.TagType2Config[TagType].LayerType
+    if self.bNeedLimitLayer then
+      if self.CurModuleTypeLayerMap[LayerType] then
+        return true
+      end
+      return false
+    end
+    return true
+  end
+  return false
+end
+function s_CSM_M_Map:SetUserMapLayerFilter(FilterType)
+  self.CurUserSetFilterType = FilterType
+  self:SetMapLayerFilter(FilterType)
+  _SP.SystemFunctionController:SetSystemParam(_SP.SystemFunctionController.Config.SystemParamKey.UserMapFilterType, FilterType)
+end
+function s_CSM_M_Map:ResetUserMapLayerFilter()
+  self.CurUserSetFilterType = nil
+  self:ResetMapLayerFilter()
+  _SP.SystemFunctionController:SetSystemParam(_SP.SystemFunctionController.Config.SystemParamKey.UserMapFilterType, nil)
+end
+function s_CSM_M_Map:InitUserMapLayerFilter()
+  local FilterType = _SP.SystemFunctionController:GetSystemParam(_SP.SystemFunctionController.Config.SystemParamKey.UserMapFilterType)
+  if FilterType then
+    self:SetUserMapLayerFilter(FilterType)
+  else
+    self:ResetUserMapLayerFilter()
+  end
+end
+function s_CSM_M_Map:GetUserMapLayerFilter()
+  return self.CurUserSetFilterType
+end
+function s_CSM_M_Map:SetMapLayerFilter(FilterType)
+  local FilterCfg = self.FilterType2Config[FilterType]
+  if FilterCfg then
+    self.CurFilterType = FilterType
+    _SP.SPUtil.ResetTable(self.CurFilterLayerMap)
+    for _k0, LayerType in ipairs(FilterCfg.FilterLayerList) do
+      self.CurFilterLayerMap[LayerType] = true
+    end
+    self.bNeedUpdate = true
+    self.Delegate_MapFilterUpdate:Broadcast(self.CurFilterType)
+    return
+  end
+  _SP.Logger.LogWarn("s_CSM_M_Map:SetMapLayerFilter FilterType not exist, FilterType: %d", FilterType)
+end
+function s_CSM_M_Map:ResetMapLayerFilter()
+  if self.CurUserSetFilterType then
+    self:SetMapLayerFilter(self.CurUserSetFilterType)
+    return
+  end
+  self:SetMapLayerFilter(_SP.DataManager.DataEnumTypeConfig.MapFilterType.Default)
+end
+function s_CSM_M_Map:GetMapLayerFilterType()
+  return self.CurFilterType
+end
+function s_CSM_M_Map:SetTagDataByNPCInfo(WorldID, SystemNameIndex, NPCID, Position, NPCInfo, SubRegionID)
+  if NPCInfo then
+    if NPCInfo.TagType then
+      if NPCInfo.IconOffset then
+        local Param = self:GetTagParam()
+        Param.SystemIndex = SystemNameIndex
+        Param.LocationX = Position.x + NPCInfo.IconOffset.x
+        Param.LocationY = Position.y + NPCInfo.IconOffset.y
+        Param.LocationZ = Position.z + NPCInfo.IconOffset.z * 0.5
+        Param.SubRegionID = SubRegionID
+        Param.IconID = NPCInfo.IconID
+        Param.FloorID = NPCInfo.FloorID
+        Param.UnlockCondition = NPCInfo.UnlockCondition
+        self:SetTagData(WorldID, NPCInfo.TagType, NPCID, Param)
+        return
+      end
+      _SP.Logger.LogWarn("s_CSM_M_Map:SetTagDataByNPCInfo, Config error, NPCInfo.IconOffset is nil, NPCID = %q", NPCID)
+      return
+    end
+    return
+  end
+end
+function s_CSM_M_Map:GetTagParam()
+  local Obj = self.TagParamPool:PopObject()
+  Obj._pool_create = true
+  return Obj
+end
+function s_CSM_M_Map:RecoverTagParam(TagParam)
+  if TagParam._pool_create then
+    self.TagParamPool:PushObject(TagParam)
+    return
+  end
+end
+function s_CSM_M_Map:GetCacheTagInfoWrap(MapType, TagSign)
+  if self.TagWrapCacheMapTypeRecord[MapType] then
+    return self.TagWrapCacheMapTypeRecord[MapType][TagSign]
+  end
+  return nil
+end
+function s_CSM_M_Map:ReleaseTagWrapCache(MapType, TagInfo)
+  if self.TagWrapCacheMapTypeRecord[MapType] then
+    local TagInfoWrap = self.TagWrapCacheMapTypeRecord[MapType][TagInfo.TagSign]
+    if TagInfoWrap then
+      self.TagWrapCacheMapTypeRecord[MapType][TagInfo.TagSign] = nil
+      self.TagWrapPool:PushObject(TagInfoWrap)
+      return
+    end
+    return
+  end
+end
+function s_CSM_M_Map:ReleaseTagWrapCacheByMapType(MapType)
+  if self.TagWrapCacheMapTypeRecord[MapType] then
+    for _k0, TagInfoWrap in pairs(self.TagWrapCacheMapTypeRecord[MapType]) do
+      local TagInfo = TagInfoWrap.TagInfo
+      self.TagWrapCacheMapTypeRecord[MapType][TagInfo.TagSign] = nil
+      self.TagWrapPool:PushObject(TagInfoWrap)
+    end
+    return
+  end
+end
+function s_CSM_M_Map:BuildBigMapSystemData()
+  self:SetNeedQueue(false)
+  self:SetNeedSetTagInMiniMap(false)
+  self:HandleAllQueueTag()
+  for _k0, Delegate in pairs(self.ParentSubModule.SetTagNotifyMap) do
+    if Delegate then
+      Delegate:Broadcast(true, {})
+    end
+  end
+  self:SetNeedSetTagInMiniMap(true)
+  self.ParentSubModule.Delegate_OnOpenBigMap:Broadcast()
+  self:BuildMapGrid()
+  self.bChangeUpdate = false
+  self:SetNeedQueue(true)
+  self.bInBigMap = true
+end
+function s_CSM_M_Map:ReleaseBigMapSystemData()
+  self:SetNeedQueue(false)
+  self:HandleAllQueueTag()
+  self:RemoveAllNoStreamingTagData()
+  self:RemoveAllMapGrid()
+  self.ParentSubModule.Delegate_OnCloseBigMap:Broadcast()
+  self:SetNeedQueue(true)
+  self.bInBigMap = false
+end
+function s_CSM_M_Map:RebuildBigMapGrid()
+  if self.bInBigMap then
+    _SP.Logger.LogWithGFrameNumber("s_CSM_M_Map:RebuildBigMapGrid")
+    self:RemoveAllMapGrid()
+    self:BuildMapGrid()
+    return
+  end
+end
+function s_CSM_M_Map:InitMapImageTile(WorldID)
+  if self.WorldRegionModule then
+    local MapCfg = self:GetMapConfigByMapID(WorldID)
+    if MapCfg then
+      local SheetName = MapCfg.TileSheetName
+      if SheetName then
+        if SheetName == "" then
+          return
+        end
+        local TileCfgTable = _SP.DataManager:GetTable(_SP.DataManager.DBConfig.TableType[SheetName])
+        if TileCfgTable then
+          local ColName = "ID_"
+          local ColIDName = nil
+          local TileTable = {}
+          local ExtraTileTable = {}
+          self.MapTileTable[MapCfg.ID] = TileTable
+          self.MapTileExtraTable[MapCfg.ID] = ExtraTileTable
+          for i = 0, MapCfg.TileRowNum - 1 do
+            for j = 0, MapCfg.TileColNum - 1 do
+              local ColIDName_2 = ColName .. j
+              local TileIDList = TileCfgTable[i][ColIDName_2]
+              if not TileTable[i] then
+                TileTable[i] = {}
+              end
+              if TileIDList then
+                if TileIDList[1] then
+                  TileTable[i][j] = TileIDList[1]
+                else
+                  TileTable[i][j] = 0
+                end
+              else
+                TileTable[i][j] = 0
+              end
+              if TileIDList then
+                if TileIDList[2] then
+                  if not ExtraTileTable[i] then
+                    ExtraTileTable[i] = {}
+                  end
+                  ExtraTileTable[i][j] = TileIDList[2]
+                end
+              end
+            end
+          end
+          return
+        end
+        _SP.Logger.LogCfgError(SheetName, nil, nil, "s_CSM_M_Map InitMapImageTile TileCfgTable not exist, SheetName: %s, MapCfgID: %d", SheetName, MapCfg.ID)
+        return
+      end
+      return
+    end
+    return
+  end
+end
+function s_CSM_M_Map:InitMapRegionInfo(WorldID)
+  if self.WorldRegionModule then
+    local MapCfg = self:GetMapConfigByMapID(WorldID)
+    if MapCfg then
+      local SheetName = MapCfg.RegionSheetName
+      if SheetName then
+        if SheetName == "" then
+          return
+        end
+        local RegionCfgTable = _SP.DataManager:GetTable(_SP.DataManager.DBConfig.TableType[SheetName])
+        if RegionCfgTable then
+          local TileSubregionMap = {}
+          self.TileID2SubRegionIDTable[MapCfg.ID] = TileSubregionMap
+          local SubRegionExtraTileMap = {}
+          self.SubRegionExtraTileTable[MapCfg.ID] = SubRegionExtraTileMap
+          for SubRegionID, RegionCfg in pairs(RegionCfgTable) do
+            self.SubRegionID2InfoConfig[SubRegionID] = RegionCfg
+            if RegionCfg.TileIDList then
+              for _k0, TileID in ipairs(RegionCfg.TileIDList) do
+                if not TileSubregionMap[TileID] then
+                  TileSubregionMap[TileID] = {}
+                end
+                TileSubregionMap[TileID][SubRegionID] = true
+              end
+            else
+              _SP.Logger.LogWarn("s_CSM_M_Map InitMapRegionInfo RegionCfg TileIDList is nil, SubRegionID: %d", SubRegionID)
+            end
+            if RegionCfg.ExtraTileIDList then
+              SubRegionExtraTileMap[SubRegionID] = {}
+              for _k1, TileID_2 in ipairs(RegionCfg.ExtraTileIDList) do
+                SubRegionExtraTileMap[SubRegionID][TileID_2] = true
+              end
+            end
+          end
+          return
+        end
+        _SP.Logger.LogCfgError(SheetName, nil, nil, "s_CSM_M_Map InitMapRegionInfo RegionCfgTable not exist, SheetName: %s, MapCfgID: %d", SheetName, MapCfg.ID)
+        return
+      end
+      return
+    end
+    return
+  end
+end
+function s_CSM_M_Map:GetMapTileTable(MapCfgID)
+  return self.MapTileTable[MapCfgID]
+end
+function s_CSM_M_Map:GetMapTileExtraTable(MapCfgID)
+  return self.MapTileExtraTable[MapCfgID]
+end
+function s_CSM_M_Map:GetTileSubregionIDTable(MapCfgID)
+  return self.TileID2SubRegionIDTable[MapCfgID]
+end
+function s_CSM_M_Map:GetSubRegionExtraTileTable(MapCfgID)
+  return self.SubRegionExtraTileTable[MapCfgID]
+end
+function s_CSM_M_Map:UpdateTagLocationInTrack(MapID, TagType, TagID, X, Y, Z)
+  local TagInfo = self:GetTagData(MapID, TagType, TagID)
+  if TagInfo then
+    TagInfo.LocationX = X
+    TagInfo.LocationY = Y
+    TagInfo.LocationZ = Z
+    self.bNeedUpdate = true
+    return
+  end
+end
+return s_CSM_M_Map
+===== END s_CSM_M_Map.decompiled.lua =====
