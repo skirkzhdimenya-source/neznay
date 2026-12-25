@@ -1,0 +1,281 @@
+SILVER PALACE CURRENT MACH-O IDENTITY
+SDK_CATALOG_CONTEXT=1.0.0.41
+MODE=READ_ONLY
+TIMESTAMP_LOCAL=2026-12-25T10:03:01.614863+01:00
+
+RUNNING_PROCESS_COUNT=1
+
+PROCESS_1_PID=67060
+PROCESS_COMMAND=/Users/denisrazu /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+PROC_PIDPATH=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+LSOF_EXECUTABLE_CANDIDATES=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+BINARY_PATH=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+BINARY_SIZE=223521760
+BINARY_MTIME=2026-12-19T07:34:05.261651+01:00
+BINARY_SHA256=978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b
+FILE=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient: Mach-O 64-bit executable arm64
+DWARFDUMP_UUID_BEGIN
+UUID: 149022EB-5FDB-350F-8818-F8AB7AE9DAA0 (arm64) /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+DWARFDUMP_UUID_END
+MACHO_LOAD_COMMANDS_BEGIN
+  segname __TEXT
+   vmaddr 0x0000000100000000
+   vmsize 0x000000000b580000
+  fileoff 0
+ filesize 190316544
+  maxprot 0x00000005
+ initprot 0x00000005
+   segname __TEXT
+      addr 0x0000000100004000
+      size 0x0000000009fd5ff0
+    offset 16384
+     align 2^6 (64)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x0000000109fd9ff0
+      size 0x000000000000537c
+    offset 167616496
+     align 2^2 (4)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x0000000109fdf380
+      size 0x0000000000059bc0
+    offset 167637888
+     align 2^5 (32)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010a038f40
+      size 0x000000000005d928
+    offset 168005440
+     align 2^2 (4)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010a096868
+      size 0x000000000004e918
+    offset 168388712
+     align 2^3 (8)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010a0e5180
+      size 0x000000000000aa2e
+    offset 168710528
+     align 2^4 (16)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010a0efbb0
+      size 0x0000000000097f85
+    offset 168754096
+     align 2^4 (16)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010a187b40
+      size 0x000000000036c599
+    offset 169376576
+     align 2^4 (16)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010a4f4100
+      size 0x0000000000339013
+    offset 172966144
+     align 2^8 (256)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010a82d114
+      size 0x000000000003b748
+    offset 176345364
+     align 2^2 (4)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010a868860
+      size 0x0000000000016b6a
+    offset 176588896
+     align 2^4 (16)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010a87f3ca
+      size 0x0000000000906eac
+    offset 176681930
+     align 2^1 (2)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010b186276
+      size 0x00000000000062e0
+    offset 186147446
+     align 2^1 (2)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010b18c558
+      size 0x0000000000002774
+    offset 186172760
+     align 2^2 (4)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010b18eccc
+      size 0x00000000000061ec
+    offset 186182860
+     align 2^2 (4)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010b194ec0
+      size 0x0000000000006992
+    offset 186207936
+     align 2^4 (16)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010b19b854
+      size 0x00000000000068a4
+    offset 186234964
+     align 2^2 (4)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010b1a20f8
+      size 0x0000000000000740
+    offset 186261752
+     align 2^2 (4)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010b1a2838
+      size 0x000000000000093c
+    offset 186263608
+     align 2^2 (4)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010b1a3174
+      size 0x0000000000000ce0
+    offset 186265972
+     align 2^2 (4)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010b1a3e54
+      size 0x00000000000000ec
+    offset 186269268
+     align 2^2 (4)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010b1a3f40
+      size 0x0000000000000124
+    offset 186269504
+     align 2^2 (4)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010b1a4064
+      size 0x0000000000000100
+    offset 186269796
+     align 2^2 (4)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010b1a4164
+      size 0x000000000000035c
+    offset 186270052
+     align 2^2 (4)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010b1a44c0
+      size 0x000000000000009c
+    offset 186270912
+     align 2^2 (4)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010b1a455c
+      size 0x0000000000000020
+    offset 186271068
+     align 2^2 (4)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010b1a457c
+      size 0x00000000003cab50
+    offset 186271100
+     align 2^2 (4)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010b56f0d0
+      size 0x0000000000009fb8
+    offset 190247120
+     align 2^3 (8)
+    reloff 0
+    nreloc 0
+   segname __TEXT
+      addr 0x000000010b57c000
+      size 0x0000000000000295
+    offset 190300160
+     align 2^14 (16384)
+    reloff 0
+    nreloc 0
+     cmd LC_UUID
+ cmdsize 24
+    uuid 149022EB-5FDB-350F-8818-F8AB7AE9DAA0
+Load command 11
+      cmd LC_SOURCE_VERSION
+  cmdsize 16
+  version 0.0
+      cmd LC_BUILD_VERSION
+  cmdsize 24
+ platform 6
+    minos 11.0
+      sdk 14.0
+   ntools 0
+Load command 100
+MACHO_LOAD_COMMANDS_END
+BUNDLE_INFO_PLIST=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/Info.plist
+CFBundleIdentifier=com.elementagames.silverpalace.apple
+CFBundleName=Silver Palace
+CFBundleExecutable=SilverPalaceClient
+CFBundleShortVersionString=1001.0.1
+CFBundleVersion=1
+MinimumOSVersion=11
+CODESIGN_BEGIN
+Executable=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+Identifier=com.elementagames.silverpalace.apple
+Format=app bundle with Mach-O thin (arm64)
+CodeDirectory v=20400 size=436029 flags=0x2(adhoc) hashes=13615+7 location=embedded
+VersionPlatform=6
+VersionMin=720896
+VersionSDK=917504
+Hash type=sha256 size=32
+CandidateCDHash sha256=98074d4edda46674d34109b285afddf4f42140cd
+CandidateCDHashFull sha256=98074d4edda46674d34109b285afddf4f42140cdad8508b3f326f582cb0901df
+Hash choices=sha256
+CMSDigest=98074d4edda46674d34109b285afddf4f42140cdad8508b3f326f582cb0901df
+CMSDigestType=2
+Executable Segment base=0
+Executable Segment limit=190316544
+Executable Segment flags=0x1
+Page size=16384
+CDHash=98074d4edda46674d34109b285afddf4f42140cd
+Signature=adhoc
+Info.plist entries=57
+TeamIdentifier=not set
+Sealed Resources version=2 rules=10 files=258
+Internal requirements count=0 size=12
+CODESIGN_END
+
+GAME_MEMORY_MODIFIED=False
+RESULT=MACHO_IDENTITY_EXTRACTED
+RUN_STATUS=PASS
