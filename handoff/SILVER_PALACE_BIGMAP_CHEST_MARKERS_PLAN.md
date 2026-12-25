@@ -530,3 +530,49 @@ Run after pulling `main`:
 `dotnet run --project archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaPakAllKeyValidationV7.csproj --configuration Release`
 
 The V7 report will list only matching key GUIDs / candidate types, mount results, and exported asset metadata; no AES key bytes are written to the report.
+
+
+## Script Release PAKs mounted and Lua modules exported — 2026-12-25 15:51
+
+V7 report:
+`archive/reports/SilverPalace_LuaPakAllKeyValidationV7_20261225_155142.txt`
+(commit `4798c52`).
+
+Confirmed:
+- Custom footer validation: 29/29 PAKs.
+- All 29 PAKs mounted successfully after assigning the raw footer IndexOffset/IndexSize in the in-memory CUE4Parse reader.
+- V7 tested all 342 named AES GUID keys plus the zero-GUID row and executable-embedded candidate against each PAK.
+- No named-key candidate appears among the successful matches.
+- Every PAK reports `AES_KEY_MATCH_COUNT: 2`; the first logged match is the zero-GUID Default candidate. Because V7 tests named candidates first, then zero-GUID, then embedded candidate, and stops logging after the first successful mount, the second match is the embedded candidate. V7's early break means it does not explicitly write that second match to the report; compare the two candidate byte arrays by fingerprint/equality in V8.
+- The zero-GUID candidate mounted all 29 PAKs.
+
+Exports from the app-bundle Script Release PAK:
+- `DataEnumTypeConfig.luac` — 127,323 bytes; SHA-256 `F52BB8FBFC1F11140DA5CBD115F07E34E018E789A4746D55AD55EA18B40E4C7E`.
+- `s_BW_CO_WorldCollectionSystem.luac` — 29,278 bytes; SHA-256 `E167EB0B83FF31B036FB8AECD358160AE4CE20936E148A5608BE29325B6FE1B1`.
+- `s_CSM_M_Map.luac` — 39,206 bytes; SHA-256 `4BC50A04488C027221887B98CC726DE7A6842061EE6D31ECC85992DB4208F3AC`.
+
+An additional older copy of `s_CSM_M_Map.luac` was exported from `Base-1.0.0.10-Script_Release-001`:
+- 39,206 bytes; SHA-256 `3F0FABE15286696BB9C3B3F6876ADB106ED7DFDBC2F4D755FE5EC538ED793C89`.
+- Its hash differs from the app-bundle copy; preserve it as a historical comparison only. The runtime-authoritative copy should still be confirmed against a live `luaL_loadbufferx` observation if needed.
+
+All three app-bundle chunks share the same 32-byte header:
+`1B4C7561540019930D0A1A0A0408087856000000000000000000000028774001`.
+
+Header interpretation matches the standard Lua 5.4 binary chunk format:
+- signature `\x1bLua`, version byte `0x54`, official format byte `0`;
+- `LUAC_DATA` signature `19 93 0D 0A 1A 0A`;
+- instruction/integer/number widths `4/8/8`;
+- endian-check integer `0x5678`;
+- float-check number `370.5`;
+- main closure upvalue count `1`.
+
+This identifies the standard Lua 5.4 chunk header, but bytecode semantics must still be checked with a compatible 5.4 disassembler; do not assume there are no custom VM/opcode changes solely from the header.
+
+Added V8 local analysis:
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLua54BytecodeAnalysisV8.cs`
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLua54BytecodeAnalysisV8.csproj`
+- Rust decompiler dependency is pinned to `jte/lua-decompiler` commit `feef0240126d8b0e34db0dff4c63608ccb2aa265`, with Cargo `--locked`.
+- V8 checks all three standard headers, compares the embedded Default candidate with the zero-GUID AES row using constant-time byte comparison, and records only SHA-256 fingerprints (never key material).
+- If Git and Cargo are available, it clones/builds the pinned tool and attempts disassembly plus decompilation to a separate analysis directory. Inputs remain the V7 exports; no original game files are modified.
+
+Next action: run V8 from `~/neznay` after pulling `main`; inspect its decompiler output/errors and compare the embedded/default key fingerprints.
