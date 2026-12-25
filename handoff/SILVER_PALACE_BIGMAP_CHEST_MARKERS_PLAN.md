@@ -505,3 +505,28 @@ Updated V6 implementation (commit `4c69674836ce16c8ee6c16be13b1d6374e1ffd8a`):
 - Repeats the candidate AES index tests and attempts mount/export.
 
 No PAK files or game assets were changed. The raw-footer analysis establishes correct index ranges, not yet a correct AES key; the next V6 rerun is still needed to test the two candidates.
+
+
+## V6 corrected footer validation and AES candidate result — 2026-12-25 15:49
+
+Report: `archive/reports/SilverPalace_LuaPakFooterXorKeyDiagnosticsV6_20261225_154912.txt` (commit `5a7fc7f`).
+
+Observed after correcting V6's XOR direction:
+- Custom footer validation succeeded for all 29/29 PAK candidates.
+- The raw footer Offset/Size ranges are valid and AES-block-aligned.
+- CUE4Parse's parsed IndexOffset/IndexSize match the raw footer values XOR `0x8B3C9F2A5E1D7046`; the in-memory normalization now assigns the raw footer values directly.
+- Both the zero-GUID row from `AES_Key.txt` and the embedded candidate extracted from executable VA `0x10A8249F8` returned `AES_INDEX_INVALID` for all 29 PAKs.
+- Neither candidate mounted a PAK or exported Lua files.
+
+This is now a valid negative result for these two candidates, but it does not establish that the 342 named AES keys are wrong. V6 only tested the zero-GUID and embedded candidates.
+
+Added V7:
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaPakAllKeyValidationV7.cs`
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaPakAllKeyValidationV7.csproj`
+
+V7 tests all 342 named AES keys from `AES_Key.txt`, plus the zero-GUID row and the embedded candidate, against every one of the 29 PAK index ranges after normalizing the raw footer fields in memory. It does not print key values. If a candidate validates, it attempts to mount that PAK and export the three target Lua modules to a dedicated V7 directory.
+
+Run after pulling `main`:
+`dotnet run --project archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaPakAllKeyValidationV7.csproj --configuration Release`
+
+The V7 report will list only matching key GUIDs / candidate types, mount results, and exported asset metadata; no AES key bytes are written to the report.
