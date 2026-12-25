@@ -105,7 +105,6 @@ Do not use one undifferentiated memory/analysis document for unrelated project a
 ### Active worklog registry
 
 - Silver Palace map and HUD: [SILVER_PALACE_MAP_WORKLOG.md](SILVER_PALACE_MAP_WORKLOG.md)
-- Silver Palace AutoMap: [SILVER_PALACE_AUTOMAP_WORKLOG.md](SILVER_PALACE_AUTOMAP_WORKLOG.md)
 - Silver Palace Core / SDK Explorer: [SILVER_PALACE_CORE_SDK_EXPLORER_WORKLOG.md](SILVER_PALACE_CORE_SDK_EXPLORER_WORKLOG.md)
 
 
