@@ -1,9 +1,10 @@
 # IDA Pro 9.4 / IDAPython 3
-# Static-only probe for references to Lua state constructors.
-# Does not rename, patch, debug, or modify the IDB.
+# Static-only xref report for Lua state constructor functions.
+# Output is written to ~/SilverPalaceMapInventory/ida_map_recon/IDA_*.txt
+# so ~/SilverPalaceMapInventory/ida_scripts/send_ida_report.sh can transfer it.
+# No renames, patches, debugger, runtime memory reads, or Lua API calls.
 
 import datetime
-import json
 import os
 import traceback
 
@@ -18,330 +19,227 @@ import idautils
 import idc
 
 TARGETS = (
-    {
-        "name": "luaL_newstate",
-        "ea": 0x100D68C80,
-        "purpose": "Lua auxiliary library state constructor",
-    },
-    {
-        "name": "lua_newstate",
-        "ea": 0x100D83B88,
-        "purpose": "Lua core state constructor",
-    },
+    ("luaL_newstate", 0x100D68C80, "Lua auxiliary library state constructor"),
+    ("lua_newstate", 0x100D83B88, "Lua core state constructor"),
 )
 
-REPORT_DIR = os.path.expanduser("~/neznay/archive/reports")
-REPORT_PREFIX = "20261225_lua_state_constructor_xrefs"
+REPORT_DIR = os.path.expanduser("~/SilverPalaceMapInventory/ida_map_recon")
 
 
-def ea_text(ea):
+def fmt_ea(ea):
     if ea is None or ea == idaapi.BADADDR:
-        return None
+        return "NONE"
     return "0x%X" % ea
 
 
-def clean_disasm(ea):
+def disasm(ea):
     try:
-        text = idc.generate_disasm_line(ea, 0)
-        return ida_lines.tag_remove(text or "")
+        return ida_lines.tag_remove(idc.generate_disasm_line(ea, 0) or "")
     except Exception:
         return ""
 
 
-def get_function_info(ea):
+def function_info(ea):
     func = ida_funcs.get_func(ea)
     if func is None:
         return {
-            "start_ea": None,
-            "end_ea": None,
-            "name": None,
-            "size": None,
+            "start": "NONE",
+            "end": "NONE",
+            "name": idc.get_func_name(ea) or "NO_FUNCTION",
+            "size": 0,
         }
     return {
-        "start_ea": ea_text(func.start_ea),
-        "end_ea": ea_text(func.end_ea),
+        "start": fmt_ea(func.start_ea),
+        "end": fmt_ea(func.end_ea),
         "name": ida_name.get_name(func.start_ea) or idc.get_func_name(func.start_ea),
         "size": int(func.end_ea - func.start_ea),
+        "start_ea": func.start_ea,
+        "end_ea": func.end_ea,
     }
 
 
-def instruction_context(site_ea, func_start, func_end, before=5, after=3):
-    previous = []
-    cursor = site_ea
+def context_lines(site, start, end, before=5, after=4):
+    prev = []
+    cursor = site
     for _ in range(before):
-        prev_ea = ida_bytes.prev_head(cursor, func_start)
-        if prev_ea == idaapi.BADADDR or prev_ea >= cursor or prev_ea < func_start:
+        ea = ida_bytes.prev_head(cursor, start)
+        if ea == idaapi.BADADDR or ea >= cursor or ea < start:
             break
-        previous.append(prev_ea)
-        cursor = prev_ea
-    previous.reverse()
+        prev.append(ea)
+        cursor = ea
+    prev.reverse()
 
     following = []
-    cursor = site_ea
+    cursor = site
     for _ in range(after):
-        next_ea = ida_bytes.next_head(cursor, func_end)
-        if next_ea == idaapi.BADADDR or next_ea <= cursor or next_ea >= func_end:
+        ea = ida_bytes.next_head(cursor, end)
+        if ea == idaapi.BADADDR or ea <= cursor or ea >= end:
             break
-        following.append(next_ea)
-        cursor = next_ea
+        following.append(ea)
+        cursor = ea
 
-    return [
-        {
-            "ea": ea_text(ea),
-            "is_site": ea == site_ea,
-            "disasm": clean_disasm(ea),
-        }
-        for ea in previous + [site_ea] + following
-    ]
+    result = []
+    for ea in prev + [site] + following:
+        marker = "=>" if ea == site else "  "
+        result.append("%s %s  %s" % (marker, fmt_ea(ea), disasm(ea)))
+    return result
 
 
-def collect_target(target):
-    ea = target["ea"]
-    loaded = bool(ida_bytes.is_loaded(ea))
-    try:
-        segment_name = idc.get_segm_name(ea) or None
-    except Exception:
-        segment_name = None
-
-    xrefs = []
-    for xref in idautils.XrefsTo(ea, 0):
-        frm = int(xref.frm)
-        func = ida_funcs.get_func(frm)
-        if func is None:
-            caller_key = "NO_FUNCTION@%X" % frm
-            caller_info = get_function_info(frm)
-            context = [
-                {
-                    "ea": ea_text(frm),
-                    "is_site": True,
-                    "disasm": clean_disasm(frm),
-                }
-            ]
-        else:
-            caller_key = "%X" % func.start_ea
-            caller_info = get_function_info(frm)
-            context = instruction_context(frm, func.start_ea, func.end_ea)
-
-        try:
-            is_code = bool(xref.iscode)
-        except Exception:
-            is_code = None
-
-        xrefs.append(
-            {
-                "from_ea": ea_text(frm),
-                "xref_type": int(xref.type),
-                "is_code": is_code,
-                "caller_key": caller_key,
-                "caller_function": caller_info,
-                "site_disasm": clean_disasm(frm),
-                "context": context,
-            }
-        )
-
-    xrefs.sort(
-        key=lambda item: (
-            item["caller_key"],
-            int(item["from_ea"], 16) if item["from_ea"] else 0,
-        )
-    )
-
-    callers = {}
-    for item in xrefs:
-        key = item["caller_key"]
-        if key not in callers:
-            callers[key] = {
-                "caller_function": item["caller_function"],
-                "xref_count": 0,
-                "sites": [],
-            }
-        callers[key]["xref_count"] += 1
-        callers[key]["sites"].append(
-            {
-                "from_ea": item["from_ea"],
-                "xref_type": item["xref_type"],
-                "is_code": item["is_code"],
-                "site_disasm": item["site_disasm"],
-                "context": item["context"],
-            }
-        )
-
-    return {
-        "name": target["name"],
-        "purpose": target["purpose"],
-        "ea": ea_text(ea),
-        "loaded": loaded,
-        "ida_symbol_name": ida_name.get_name(ea) or None,
-        "segment": segment_name,
-        "target_function": get_function_info(ea),
-        "xref_count": len(xrefs),
-        "caller_function_count": len(callers),
-        "callers": callers,
-        "xrefs": xrefs,
+def collect(target_name, target_ea, purpose):
+    item = {
+        "name": target_name,
+        "ea": target_ea,
+        "purpose": purpose,
+        "loaded": bool(ida_bytes.is_loaded(target_ea)),
+        "symbol": ida_name.get_name(target_ea) or "NONE",
+        "function": function_info(target_ea),
+        "xrefs": [],
     }
 
+    for xr in idautils.XrefsTo(target_ea, 0):
+        frm = int(xr.frm)
+        caller = function_info(frm)
+        func = ida_funcs.get_func(frm)
+        if func is not None:
+            context = context_lines(frm, func.start_ea, func.end_ea)
+            caller_key = func.start_ea
+        else:
+            context = ["=> %s  %s" % (fmt_ea(frm), disasm(frm))]
+            caller_key = frm
 
-def markdown_report(report):
+        item["xrefs"].append({
+            "from": frm,
+            "xref_type": int(xr.type),
+            "is_code": bool(xr.iscode),
+            "caller_key": caller_key,
+            "caller": caller,
+            "disasm": disasm(frm),
+            "context": context,
+        })
+
+    item["xrefs"].sort(key=lambda x: (x["caller_key"], x["from"]))
+    return item
+
+
+def write_report(report):
+    os.makedirs(REPORT_DIR, exist_ok=True)
+    stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    path = os.path.join(REPORT_DIR, "IDA_LuaStateConstructorXrefs_%s.txt" % stamp)
+
     lines = [
-        "# Lua state constructor Xrefs",
+        "SILVER PALACE LUA STATE CONSTRUCTOR XREF REPORT",
+        "MODE=READ_ONLY_STATIC_IDA_DATABASE",
+        "TIMESTAMP=" + datetime.datetime.now().astimezone().isoformat(),
+        "PURPOSE=Find static callers of luaL_newstate and lua_newstate.",
         "",
-        "- Generated: " + report["generated_local"],
-        "- IDA version: " + str(report["ida_version"]),
-        "- Input file: " + str(report["input_file"]),
-        "- Image base: " + str(report["image_base"]),
-        "- Analysis type: static IDB Xrefs only",
-        "- IDB modified: NO",
-        "- Runtime/debugger used: NO",
+        "INPUT_PATH=" + str(ida_nalt.get_input_file_path()),
+        "IDA_VERSION=" + str(idaapi.get_kernel_version()),
+        "IDA_IMAGEBASE=" + fmt_ea(ida_nalt.get_imagebase()),
+        "IDB_MODIFIED=NO",
+        "PROCESS_ATTACHED=NO",
+        "LIVE_MEMORY_READ=NO",
+        "LUA_API_CALLED=NO",
         "",
-        "## Summary",
-        "",
-        "| Target | EA | Loaded | Xrefs | Caller functions |",
-        "|---|---:|:---:|---:|---:|",
     ]
 
-    for item in report["targets"]:
-        lines.append(
-            "| %s | %s | %s | %d | %d |"
+    for item in report:
+        lines.extend([
+            "TARGET name=%s ea=%s loaded=%s symbol=%s"
             % (
                 item["name"],
-                item["ea"],
-                "yes" if item["loaded"] else "no",
-                item["xref_count"],
-                item["caller_function_count"],
-            )
-        )
+                fmt_ea(item["ea"]),
+                int(item["loaded"]),
+                item["symbol"],
+            ),
+            "  PURPOSE=" + item["purpose"],
+            "  FUNCTION start=%s end=%s size=0x%X name=%s"
+            % (
+                item["function"]["start"],
+                item["function"]["end"],
+                item["function"]["size"],
+                item["function"]["name"],
+            ),
+            "  XREF_COUNT=%d" % len(item["xrefs"]),
+        ])
 
-    for item in report["targets"]:
-        lines.extend(
-            [
+        unique_callers = {}
+        for xr in item["xrefs"]:
+            unique_callers[xr["caller_key"]] = xr["caller"]
+        lines.append("  UNIQUE_CALLER_FUNCTIONS=%d" % len(unique_callers))
+
+        for index, xr in enumerate(item["xrefs"], 1):
+            lines.extend([
                 "",
-                "## %s (%s)" % (item["name"], item["ea"]),
-                "",
-                "- Purpose: " + item["purpose"],
-                "- IDA symbol: " + str(item["ida_symbol_name"]),
-                "- Segment: " + str(item["segment"]),
-                "- Target function: " + str(item["target_function"]),
-                "- Xrefs: %d" % item["xref_count"],
-                "- Caller functions: %d" % item["caller_function_count"],
-            ]
-        )
+                "  XREF[%d] from=%s type=%d iscode=%s"
+                % (
+                    index,
+                    fmt_ea(xr["from"]),
+                    xr["xref_type"],
+                    int(xr["is_code"]),
+                ),
+                "    CALLER start=%s end=%s size=0x%X name=%s"
+                % (
+                    xr["caller"]["start"],
+                    xr["caller"]["end"],
+                    xr["caller"]["size"],
+                    xr["caller"]["name"],
+                ),
+                "    DISASM=" + xr["disasm"],
+                "    CONTEXT:",
+            ])
+            lines.extend(["      " + line for line in xr["context"]])
 
-        if not item["callers"]:
-            lines.extend(["", "No XrefsTo entries found."])
-            continue
+        lines.extend(["", "END_TARGET", ""])
 
-        for caller_key, caller in sorted(item["callers"].items()):
-            info = caller["caller_function"]
-            lines.extend(
-                [
-                    "",
-                    "### Caller " + caller_key,
-                    "",
-                    "- Function: " + str(info["name"]),
-                    "- Range: %s .. %s" % (
-                        str(info["start_ea"]),
-                        str(info["end_ea"]),
-                    ),
-                    "- Size: " + str(info["size"]),
-                    "- Xref sites: %d" % caller["xref_count"],
-                ]
-            )
+    lines.extend([
+        "SUMMARY",
+        "TARGET_COUNT=%d" % len(report),
+        "TOTAL_XREFS=%d" % sum(len(x["xrefs"]) for x in report),
+        "TOTAL_UNIQUE_CALLER_FUNCTIONS=%d"
+        % sum(len(set(xr["caller_key"] for xr in x["xrefs"])) for x in report),
+        "FUNCTION_RENAMES=0",
+        "COMMENTS_ADDED=0",
+        "BYTES_PATCHED=0",
+        "TYPE_INFO_CHANGED=NO",
+        "PROCESS_ATTACHED=NO",
+        "LIVE_MEMORY_READ=NO",
+        "LUA_API_CALLED=NO",
+        "RUN_STATUS=PASS",
+        "",
+    ])
 
-            for site in caller["sites"]:
-                lines.extend(
-                    [
-                        "",
-                        "- Site %s, xref_type=%s, is_code=%s: %s"
-                        % (
-                            site["from_ea"],
-                            site["xref_type"],
-                            site["is_code"],
-                            site["site_disasm"],
-                        ),
-                        "",
-                        "    EA       DISASSEMBLY",
-                    ]
-                )
-                for instruction in site["context"]:
-                    marker = " => " if instruction["is_site"] else "    "
-                    lines.append(
-                        marker
-                        + str(instruction["ea"])
-                        + "  "
-                        + instruction["disasm"]
-                    )
-
-    lines.extend(
-        [
-            "",
-            "## Interpretation limits",
-            "",
-            "An Xref identifies a static reference site, not proof that the call executes.",
-            "A caller may be a wrapper, test, or secondary VM.",
-            "This report does not identify a live lua_State pointer or a safe Lua thread.",
-            "",
-        ]
-    )
-    return "\n".join(lines)
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write("\n".join(lines))
+    return path, len(lines)
 
 
 def main():
-    os.makedirs(REPORT_DIR, exist_ok=True)
-
-    image_base = ida_nalt.get_imagebase()
-    report = {
-        "schema": 1,
-        "generated_local": datetime.datetime.now().astimezone().isoformat(),
-        "ida_version": idaapi.get_kernel_version(),
-        "input_file": ida_nalt.get_input_file_path(),
-        "image_base": ea_text(image_base),
-        "targets": [],
-        "safety": {
-            "static_only": True,
-            "idb_modified": False,
-            "debugger_used": False,
-            "runtime_memory_read": False,
-            "lua_api_called": False,
-        },
-    }
-
-    for target in TARGETS:
-        report["targets"].append(collect_target(target))
-
-    timestamp = datetime.datetime.now().strftime("%H%M%S")
-    stem = "%s_%s" % (REPORT_PREFIX, timestamp)
-    json_path = os.path.join(REPORT_DIR, stem + ".json")
-    md_path = os.path.join(REPORT_DIR, stem + ".md")
-
-    with open(json_path, "w", encoding="utf-8") as handle:
-        json.dump(report, handle, ensure_ascii=False, indent=2)
-        handle.write("\n")
-
-    with open(md_path, "w", encoding="utf-8") as handle:
-        handle.write(markdown_report(report))
+    report = [collect(name, ea, purpose) for name, ea, purpose in TARGETS]
+    output_path, line_count = write_report(report)
 
     print("")
     print("=== LUA STATE CONSTRUCTOR XREF PROBE ===")
-    print("IDA_VERSION=%s" % report["ida_version"])
-    print("INPUT_FILE=%s" % report["input_file"])
-    print("IMAGE_BASE=%s" % report["image_base"])
-    for item in report["targets"]:
+    print("INPUT_PATH=%s" % ida_nalt.get_input_file_path())
+    print("IDA_IMAGEBASE=%s" % fmt_ea(ida_nalt.get_imagebase()))
+    for item in report:
+        callers = set(xr["caller_key"] for xr in item["xrefs"])
         print(
             "TARGET=%s EA=%s LOADED=%s XREFS=%d CALLER_FUNCTIONS=%d"
             % (
                 item["name"],
-                item["ea"],
+                fmt_ea(item["ea"]),
                 item["loaded"],
-                item["xref_count"],
-                item["caller_function_count"],
+                len(item["xrefs"]),
+                len(callers),
             )
         )
-    print("REPORT_JSON=%s" % json_path)
-    print("REPORT_MD=%s" % md_path)
+    print("REPORT_DIR=%s" % REPORT_DIR)
+    print("REPORT_TXT=%s" % output_path)
+    print("REPORT_LINES=%d" % line_count)
     print("IDB_MODIFIED=NO")
     print("LUA_API_CALLED=NO")
     print("=== PROBE COMPLETE ===")
-    ida_kernwin.msg("Lua state constructor Xrefs saved: %s\n" % md_path)
+    ida_kernwin.msg("Lua constructor Xref report saved: %s\n" % output_path)
 
 
 try:
