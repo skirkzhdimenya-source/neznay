@@ -296,3 +296,30 @@ Instrumentation inserted inside the existing Lua WRAP immediately before `cls.__
 - Emits `SOURCE_TRACE_INSTALLED`, `SOURCE_TRACE_INSTALL_FAILED`, `SOURCE_TRACE_ALREADY_INSTALLED`, and `PATCH_APPLIED_V4_2_TRACE` log markers. Constructor and hook install logs identify `version=4.2_TRACE`.
 
 Static source checks passed for correct insertion order, idempotent install guard, both bulk flags, independent quotas, protected traceback and original setter forwarding. The modified dylib has **not** yet been built or runtime-tested. User must fetch the new file using their authorized GitHub CLI flow, back up the existing `SPBigMapPatch_V4_2.mm`, replace it, then run the existing `build_SPBigMapPatch_V4_2.sh`. Keep the stable V4.2 dylib/source backup for rollback.
+
+## 2026-12-25 18:10 — runtime traceback identifies actual collection tag producer
+
+The V4.2_TRACE dylib loaded successfully:
+- constructor: `version=4.2_TRACE`
+- `luaL_loadbufferx` hook installed in `SilverPalaceClient`
+- `s_CSM_M_Map` chunk wrapped; `SOURCE_TRACE_INSTALLED`
+- zoom override active: four levels, old ZoomType 5, private ZoomType -41001.
+
+Runtime trace for target TagType 41 / IconID 101033:
+- all four sampled ordinary calls have `systemIndex=6`, `mapId=100`.
+- stack path identifies `Module/MainModule_BigWorld/SM_BW_CollectionObject/ModuleSystem/s_BW_CO_CollectionUISystem.lua`.
+- producer call chain: `s_BW_CO_CollectionUISystem.SetCollectionObjectMapTag` at Lua source line 161 -> `SM_Common_Map.SetTagData` line 234 -> wrapped `s_CSM_M_Map.SetTagData`.
+- sample tag IDs: 104004, 104073, 104081, 304003.
+- `TARGET_TAG_SHOWN` logged at 18:09:20.
+- no `BIGMAP_BULK` call observed in this captured session; do not conclude yet that the system ignores bulk broadcasts until tracing its callback registration and full handler.
+
+Next exact module to export/decompile: `SilverPalace/Content/ScriptBytecode/MOBILE/s_BW_CO_CollectionUISystem.luac` from AppBundle Script Release. Do not spend time on `s_BW_CO_WorldCollectionSystem` yet; it is not the producer revealed by this traceback.
+
+Immediate analysis target after export:
+1. `OnConstruct` / `OnInitializeNetworkData` / event registration.
+2. handlers that receive collection-object add/remove or InstanceSystem broadcasts.
+3. `SetCollectionObjectMapTag`, especially its SystemIndex assignment (6).
+4. callback for `SetTagNotifyMap[6]` and behavior when called with `(true, {})`.
+5. any full-world object registry/table that can enumerate distant collection objects without requiring local instance streaming.
+
+Do not modify marker behavior or global config. Keep the existing filtering guard TagType=41 AND IconID=101033. Do not assume missing BIGMAP_BULK samples prove the handler does not support bulk requests.
