@@ -332,3 +332,34 @@ Expected next decision from the report:
 - Compare where each target appears, package revisions, uncompressed sizes, hashes and headers.
 - If the same module appears in the app-bundle PAK and a downloaded patch PAK, treat the patch/container precedence as unresolved until verified against runtime observations; do not assume the highest version directory is active.
 - Only after this inventory should we choose the authoritative module copy and inspect Lua bytecode format/disassembly.
+
+
+## First Lua extraction attempt failed at Default-key validation — 2026-12-25
+
+User ran the initial `SilverPalaceLuaBytecodeExtract.csproj` and it stopped at:
+`Zero-GUID key from neznay/archive/data/AES_Key.txt failed Extern UTOC validation.`
+
+Interpretation:
+- The 342 non-zero named GUID mappings passed the file-format/count/uniqueness checks, but this run did not establish that all 342 keys mount the downloaded Script Release archives.
+- The zero-GUID row in `archive/data/AES_Key.txt` does not validate against the currently installed app-bundle `pakchunk0-extern-iosclient.utoc`.
+- Do not silently substitute or assume that row is current. The earlier exporter and `DefaultKeyProbe.cs` use a separate known method: read 32 bytes from the installed `SilverPalaceClient` at Mach-O VA `0x10A8249F8`, then validate those bytes against the exact Extern UTOC before calling `SubmitKey`.
+- The MSB3246 warning appeared during build, but the process compiled/launched and reached the explicit runtime AES validation exception; it is not the reported stopping condition.
+
+Added V2 files:
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaBytecodeExtractV2.cs`
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaBytecodeExtractV2.csproj`
+
+V2 changes:
+- Named GUID keys are still read from `~/neznay/archive/data/AES_Key.txt`, with exactly 342 unique non-zero GUIDs required.
+- The zero-GUID row is counted for file integrity but is not used as the Default key.
+- V2 attempts to read the Default key from the currently installed app executable at VA `0x10A8249F8`.
+- It validates that candidate against the exact app-bundle Extern UTOC.
+- If embedded Default-key extraction or Extern validation fails, V2 records the failure and continues with named-key Script Release PAK mounting rather than aborting before the useful export attempt.
+- The three target Lua chunks are exported independently wherever a source reader is mounted.
+- New output directory: `~/SilverPalaceMapInventory/map_image_probe/lua_bytecode_extract_20261225_v2/`.
+- New report filename prefix: `SilverPalace_LuaBytecodeExportV2_`.
+
+Run after `git pull --ff-only` from `~/neznay`:
+`dotnet run --project archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaBytecodeExtractV2.csproj --configuration Release`
+
+If the embedded Default key fails too, report the failure details and proceed using whichever Script Release containers mount with named keys. Do not retry V1 or treat the zero-GUID row as verified.
