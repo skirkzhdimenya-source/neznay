@@ -363,3 +363,44 @@ Run after `git pull --ff-only` from `~/neznay`:
 `dotnet run --project archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaBytecodeExtractV2.csproj --configuration Release`
 
 If the embedded Default key fails too, report the failure details and proceed using whichever Script Release containers mount with named keys. Do not retry V1 or treat the zero-GUID row as verified.
+
+
+## V2 Script Release inventory result — 2026-12-25 15:30
+
+Report: `archive/reports/SilverPalace_LuaBytecodeExportV2_20261225_153003.txt` (commit `952e8a4`).
+
+Observed:
+- AES file passed validation: 342 unique non-zero GUID mappings, with the separate zero-GUID row deliberately unused.
+- Embedded key bytes were read from current installed executable at VA `0x10A8249F8`, but their SHA-256 fingerprint is `CEFEE79F9788A6A967ADF4CF77C838E3CFD5811B2D0E51BF864971435C6B131B`; that candidate failed exact Extern UTOC validation.
+- Provider reported `Initial VFS mounts=0` and `Mounted by named GUID keys=0`.
+- 29 Script Release PAK candidates were found, but V2 exported no Lua files and marked all 29 as not mounted.
+- V2 did not report `UnloadedVfs`, registered-reader inventory, VFS registration errors, or required GUIDs. Therefore its `NOT_MOUNTED` status cannot distinguish registration/parser failure from registered-but-encrypted readers.
+
+A review of CUE4Parse's current `AbstractVfsFileProvider` implementation confirms:
+- `RegisterVfs(string)` attempts to construct a PAK or IoStore reader and stores successfully parsed readers in `UnloadedVfs`.
+- Registration exceptions are caught internally and emitted through CUE4Parse logging, rather than propagated to the caller.
+- `Mount()` intentionally skips encrypted readers until a key is submitted.
+- `SubmitKeys()` only attempts readers whose `EncryptionKeyGuid` matches one of the submitted GUIDs.
+Thus the missing diagnostics are essential; do not conclude that all 342 keys are wrong or that the PAK files are invalid based on V2 alone.
+
+Added V3 diagnostics:
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaContainerDiagnosticsV3.cs`
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaContainerDiagnosticsV3.csproj`
+
+V3 records:
+- Exact container file existence, sizes, SHA-256 and first 32 bytes.
+- CUE4Parse registration events and captured registration log messages.
+- Every registered reader in both `MountedVfs` and `UnloadedVfs`, with reader type, path, encryption status, directory-index status, encryption GUID, and whether that GUID exists in the AES map.
+- Required GUIDs and the subset matched by the 342 named mappings.
+- Number of matching keys submitted, resulting mount counts, and the same exact Extern Default-key validation status.
+- It exports target Lua files only if an appropriate source reader actually mounts.
+
+Run from `~/neznay`:
+`dotnet run --project archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaContainerDiagnosticsV3.csproj --configuration Release`
+
+Expected next action:
+- Inspect the registered reader list and captured CUE4Parse logs first.
+- If VFS registration failed, address the reported parser/format failure.
+- If readers are registered but their GUIDs are absent from the AES map, recover only the missing keys from an appropriate verified source.
+- If GUIDs match but the readers do not mount, distinguish wrong-key failures from missing/invalid directory indexes.
+- Do not retry V1/V2, alter existing archives, or assume the embedded Default-key VA is still current.
