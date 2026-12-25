@@ -323,3 +323,33 @@ Immediate analysis target after export:
 5. any full-world object registry/table that can enumerate distant collection objects without requiring local instance streaming.
 
 Do not modify marker behavior or global config. Keep the existing filtering guard TagType=41 AND IconID=101033. Do not assume missing BIGMAP_BULK samples prove the handler does not support bulk requests.
+
+
+## 2026-12-25 18:13 — confirmed BigMap omission in CollectionUISystem
+
+Transferred and reviewed:
+- Bytecode: `s_BW_CO_CollectionUISystem.luac`, 14 KB, SHA-256 `c3eeb1dc1527f73a267e788e714b251b4f79a94c20a1b03df2ed45c2727c34f1`.
+- Decompiled source: 541 lines / 22,701 bytes, SHA-256 `4b28c2389e6b938c9621ffa2fecee099774008124d0c861c6c986e317f369b96`.
+- Runtime-confirmed `SystemIndex=6` equals `UE.ESPLESystemType.CollectionObjectEditMode`.
+
+Confirmed source:
+- `Initialize_MiniMap` registers `OnSetMapTagNotify` as the SetTag notify callback for this system index and `OnRemoveMapTagNotify` for removal.
+- `OnSetMapTagNotify(self,bSetAll,InstanceIDs)` only processes IDs when `bSetAll == false`; it loops `InstanceIDs` and calls `SetCollectionObjectMapTag(InstanceID)`.
+- For `bSetAll == true`, the function has no else branch and returns without adding any tags. This is the direct cause of the missing full-map collection tags.
+- `SetCollectionObjectMapTag` calls `GetMiniMapTagData(id,true)`, obtains Map tag params, sets `SystemIndex`, XYZ, `SubRegionID`, `IconID`, then calls `MapModule:SetTagData(WorldID,TagType,TagID,Param)`.
+- `GetMiniMapTagData` obtains records from `WorldCollectionSystem.WorldCollectObjTable[id]` and `CollectionObjectTable[WorldData.TemplateID]`; fetches `StaticItemInfo = WorldCollectionSystem:GetStaticItemInfo(id)`; gets `WorldID` from `WorldRegionModule:GetWorldID(WorldData.ClientBlockID)`; uses `StaticItemInfo.location`. With `bCheckStatus=true`, it excludes completed status via `Util.IsCompletedStatus`.
+- `Initialize_MiniMap` also sets `WorldCollectionSystem = self:GetSubModuleOtherSystem("WorldCollectionSystem")`.
+- The table appears usable to enumerate more than the nearby event payload, but confirm its population/coverage by inspecting the producer's WorldCollectionSystem module before applying a full enumeration patch.
+
+Source module paths:
+- `SilverPalace/Content/ScriptBytecode/MOBILE/s_BW_CO_CollectionUISystem.luac`
+- `SilverPalace/Content/ScriptBytecode/MOBILE/s_BW_CO_WorldCollectionSystem.luac`
+
+Proposed safe patch after validating WorldCollectObjTable population:
+- Wrap `s_BW_CO_CollectionUISystem.OnSetMapTagNotify`.
+- Preserve original behavior for `bSetAll == false`.
+- For `bSetAll == true`, enumerate `self.WorldCollectionSystem.WorldCollectObjTable` (or lazily resolve WorldCollectionSystem), then call the original `SetCollectionObjectMapTag(self,id)` for each ID. Per-item protection/counting may be needed after checking table values and expected size.
+- Avoid changing TagType 41 globally or relaxing status/location/unlock checks; retain existing IconID 101033 target filter and the stock `GetMiniMapTagData` validity/completion checks.
+- Do not ship this enumeration patch until WorldCollectionSystem confirms the table is a world-wide registry and does not contain only currently spawned/nearby instances.
+
+Next investigation: inspect `s_BW_CO_WorldCollectionSystem` for initialization and population of `WorldCollectObjTable`, lifecycle of add/remove entries, and whether `GetStaticItemInfo` has the full static world-location map.
