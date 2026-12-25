@@ -353,3 +353,25 @@ Proposed safe patch after validating WorldCollectObjTable population:
 - Do not ship this enumeration patch until WorldCollectionSystem confirms the table is a world-wide registry and does not contain only currently spawned/nearby instances.
 
 Next investigation: inspect `s_BW_CO_WorldCollectionSystem` for initialization and population of `WorldCollectObjTable`, lifecycle of add/remove entries, and whether `GetStaticItemInfo` has the full static world-location map.
+
+
+## 2026-12-25 18:14 — verified WorldCollectObjTable is static registry, not spawned actors
+
+Reviewed transferred `s_BW_CO_WorldCollectionSystem.decompiled.lua` (SpMap handoff commit `53e697963a09251f5adfa53c35b8e615ad48c366`).
+
+Confirmed:
+- In `OnInitialize`, `WorldCollectObjTable = CollectionSystem.WorldCollectObjTable` and `WorldClientDataTable = CollectionSystem.WorldClientDataTable`.
+- `InitStaticServerItemMap()` iterates every key in `WorldCollectObjTable`, calls `BuildStaticItemInfo(StaticID)`, and stores every valid entry in `StaticServerItemMap[StaticID]`.
+- `BuildStaticItemInfo` builds an item record from static table rows: template ID, block ID, XYZ, rotation, initial lock/collect status and ID. This is independent of actor/instance spawning.
+- `GetStaticItemInfo(StaticID)` reads this static registry.
+- Separate local actor streaming is driven by `ActiveCollectionInstanceIDs`, `OnInstanceStateChanged`, `PendingCalcDistanceIds`, `NearLoadRadius`, and `OnStaticItemUpdate()`, which only schedules nearby object creation/activation.
+- Therefore `WorldCollectObjTable` is the available static dataset for world collection objects, while `CollectionObjList` / `ActiveCollectionInstanceIDs` describe spawned/active instances. The full-map marker enumeration must iterate `WorldCollectObjTable`, not `CollectionObjList`.
+
+Implementation candidate:
+- On `CollectionUISystem.OnSetMapTagNotify(self,true,{})`, enumerate `self.WorldCollectionSystem.WorldCollectObjTable`.
+- For each static ID, call `GetMiniMapTagData(id,true)` and accept only `TagType == 41` and `MapIconID == 101033`; then call the original `SetCollectionObjectMapTag(id)`. This reuses the game's status/location/world/block checks and map tag construction; completed objects remain excluded.
+- Wrap `OnRemoveMapTagNotify` so streamed-out target chest tags are not removed while `self.MapSystem.bInBigMap == true`; continue passing all non-target removals to the original handler. This avoids the mini-map instance stream removing the newly enumerated all-world targets while BigMap is open. Completed-status removal is a separate direct call through `WorldCollectionSystem:RemoveCollectionObjectMapTag` and must remain unmodified.
+- Add counters and pcall isolation per record; log table entries, target candidates, successfully set markers, and errors. Keep the existing Map.lua filter limited to TagType 41 + IconID 101033; do not change global TagType behavior.
+- Validate after build: bulk count/candidates/added in log, distant target markers render on BigMap, mini-map remains unchanged, and completed objects remain absent.
+
+No patch built/tested yet. Treat this as an implementation candidate; actual runtime behavior must be verified.
