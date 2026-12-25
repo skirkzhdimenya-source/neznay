@@ -588,3 +588,18 @@ Fixed in commit `897de9798a82b2c21064f9750745c5385ae57284`:
 - No other analysis logic or source assets changed.
 
 Next: pull `main` and rerun V8. The local Rust clone/build was never reached in the failed run.
+
+
+## V8 Cargo path discovery correction — 2026-12-25 15:57
+
+V8 report `archive/reports/SilverPalace_Lua54BytecodeAnalysisV8_20261225_155722.txt` confirms:
+- All three Lua chunks pass the standard Lua 5.4 header checks.
+- Embedded key SHA-256 fingerprint exactly equals the zero-GUID row fingerprint; bytewise comparison is `True`.
+- Decompiler build was skipped because `git` was found at `/opt/homebrew/bin/git` but `cargo` was not present in the process PATH.
+
+Fixed V8 in commit `b8e5bbdb79b09118a5298ed080a11e038a7399d8`:
+- `FindExecutable` now searches `~/.cargo/bin`, `/opt/homebrew/bin`, and `/usr/local/bin` before PATH.
+- `RunProcess` prepends the chosen executable's directory to the child PATH, so invoking Cargo by absolute path also lets it find sibling Rust tools such as rustc and rustup.
+- No dependencies or analysis outputs changed.
+
+Next: pull and rerun V8. If Cargo still is not found, Rust's Cargo toolchain is not installed at the standard macOS paths or in PATH; report that explicitly rather than attempting an implicit install.
