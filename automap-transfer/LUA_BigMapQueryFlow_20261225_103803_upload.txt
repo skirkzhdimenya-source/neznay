@@ -1,0 +1,342 @@
+SILVER PALACE BIG MAP QUERY FLOW
+MODE=READ_ONLY
+TIMESTAMP=2026-12-25T10:38:03.552896+01:00
+SOURCE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/map_lua_priority/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_s_CSM_M_Map.luac
+SOURCE_SHA256=4bc50a04488c027221887b98cc726de7a6842061ee6d31ecc85992db4208f3ac
+LUAC_VERSION=Lua 5.4.9  Copyright (C) 1994-2026 Lua.org, PUC-Rio
+FUNCTIONS_FOUND=6
+FUNCTIONS_MISSING=NONE
+
+========================================================================
+METHOD=InitMapTagTable
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\s_CSM_M_Map.lua:406,411> (20 instructions at 0xadf010200)
+1 param, 10 slots, 1 upvalue, 8 locals, 9 constants, 0 functions
+	1	[407]	GETTABUP 	1 0 0	; _ENV "_SP"
+	2	[407]	GETFIELD 	1 1 1	; "DataManager"
+	3	[407]	SELF     	1 1 2k	; "GetTable"
+	4	[407]	GETTABUP 	3 0 0	; _ENV "_SP"
+	5	[407]	GETFIELD 	3 3 1	; "DataManager"
+	6	[407]	GETFIELD 	3 3 3	; "DBConfig"
+	7	[407]	GETFIELD 	3 3 4	; "TableType"
+	8	[407]	GETFIELD 	3 3 5	; "C_MapTagTable"
+	9	[407]	CALL     	1 3 2	; 2 in 1 out
+	10	[408]	GETTABUP 	2 0 6	; _ENV "pairs"
+	11	[408]	MOVE     	3 1
+	12	[408]	CALL     	2 2 5	; 1 in 4 out
+	13	[408]	TFORPREP 	2 3	; to 17
+	14	[409]	GETFIELD 	8 0 7	; "TagType2Config"
+	15	[409]	GETFIELD 	9 7 8	; "TagType"
+	16	[409]	SETTABLE 	8 9 7
+	17	[408]	TFORCALL 	2 2
+	18	[408]	TFORLOOP 	2 5	; to 14
+	19	[410]	CLOSE    	2
+	20	[411]	RETURN   	2 1 0k	; 0 out
+constants (9) for 0xadf010200:
+	0	S	"_SP"
+	1	S	"DataManager"
+	2	S	"GetTable"
+	3	S	"DBConfig"
+	4	S	"TableType"
+	5	S	"C_MapTagTable"
+	6	S	"pairs"
+	7	S	"TagType2Config"
+	8	S	"TagType"
+locals (8) for 0xadf010200:
+	0	self	1	21
+	1	TagTables	10	21
+	2	(for state)	13	19
+	3	(for state)	13	19
+	4	(for state)	13	19
+	5	(for state)	13	19
+	6	_	14	17
+	7	TagTable	14	17
+upvalues (1) for 0xadf010200:
+	0	_ENV	0	0
+
+========================================================================
+METHOD=GetTagData
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\s_CSM_M_Map.lua:723,736> (32 instructions at 0xadf010e00)
+4 params, 9 slots, 1 upvalue, 5 locals, 9 constants, 0 functions
+	1	[724]	GETFIELD 	4 0 0	; "TagType2Config"
+	2	[724]	GETTABLE 	4 4 2
+	3	[724]	TEST     	4 1
+	4	[724]	JMP      	8	; to 13
+	5	[725]	GETTABUP 	4 0 1	; _ENV "_SP"
+	6	[725]	GETFIELD 	4 4 2	; "Logger"
+	7	[725]	GETFIELD 	4 4 3	; "LogError"
+	8	[725]	LOADK    	5 4	; "s_CSM_M_Map GetTagData TagType: %d not exist"
+	9	[725]	MOVE     	6 2
+	10	[725]	CALL     	4 3 1	; 2 in 0 out
+	11	[726]	LOADNIL  	4 0	; 1 out
+	12	[726]	RETURN1  	4
+	13	[728]	GETFIELD 	4 0 5	; "WorldMaps"
+	14	[728]	GETTABLE 	4 4 1
+	15	[728]	TEST     	4 1
+	16	[728]	JMP      	2	; to 19
+	17	[729]	LOADNIL  	4 0	; 1 out
+	18	[729]	RETURN1  	4
+	19	[731]	GETFIELD 	4 0 6	; "TagSignCache"
+	20	[731]	SELF     	4 4 7k	; "QueryTagSign"
+	21	[731]	MOVE     	6 1
+	22	[731]	MOVE     	7 2
+	23	[731]	MOVE     	8 3
+	24	[731]	CALL     	4 5 2	; 4 in 1 out
+	25	[732]	TEST     	4 1
+	26	[732]	JMP      	2	; to 29
+	27	[733]	LOADNIL  	5 0	; 1 out
+	28	[733]	RETURN1  	5
+	29	[735]	GETFIELD 	5 0 8	; "TagUniqueMap"
+	30	[735]	GETTABLE 	5 5 4
+	31	[735]	RETURN1  	5
+	32	[736]	RETURN0  	
+constants (9) for 0xadf010e00:
+	0	S	"TagType2Config"
+	1	S	"_SP"
+	2	S	"Logger"
+	3	S	"LogError"
+	4	S	"s_CSM_M_Map GetTagData TagType: %d not exist"
+	5	S	"WorldMaps"
+	6	S	"TagSignCache"
+	7	S	"QueryTagSign"
+	8	S	"TagUniqueMap"
+locals (5) for 0xadf010e00:
+	0	self	1	33
+	1	MapID	1	33
+	2	TagType	1	33
+	3	TagID	1	33
+	4	TagSign	25	33
+upvalues (1) for 0xadf010e00:
+	0	_ENV	0	0
+
+========================================================================
+METHOD=QueryBigMapTagData
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\s_CSM_M_Map.lua:750,766> (35 instructions at 0xadf011000)
+6 params, 19 slots, 1 upvalue, 11 locals, 11 constants, 0 functions
+	1	[752]	SELF     	6 0 0k	; "GetMapStatus"
+	2	[752]	MOVE     	8 2
+	3	[752]	CALL     	6 3 2	; 2 in 1 out
+	4	[753]	TEST     	6 1
+	5	[753]	JMP      	8	; to 14
+	6	[754]	GETTABUP 	7 0 1	; _ENV "_SP"
+	7	[754]	GETFIELD 	7 7 2	; "Logger"
+	8	[754]	GETFIELD 	7 7 3	; "LogError"
+	9	[755]	LOADK    	8 4	; "s_CSM_M_Map QueryTagsDataByMapPos MapStatus is not exist, WorldID: %d, MapType: %d"
+	10	[755]	MOVE     	9 1
+	11	[755]	MOVE     	10 2
+	12	[754]	CALL     	7 4 1	; 3 in 0 out
+	13	[757]	RETURN0  	
+	14	[759]	SELF     	7 0 5k	; "UpdatePlayerLocation"
+	15	[759]	CALL     	7 2 1	; 1 in 0 out
+	16	[760]	SELF     	7 0 6k	; "GetWorldPosAndSizeFromMap"
+	17	[760]	MOVE     	9 6
+	18	[760]	GETFIELD 	10 3 7	; "X"
+	19	[760]	GETFIELD 	11 3 8	; "Y"
+	20	[760]	GETFIELD 	12 4 7	; "X"
+	21	[760]	GETFIELD 	13 4 8	; "Y"
+	22	[760]	CALL     	7 7 5	; 6 in 4 out
+	23	[762]	SELF     	11 0 9k	; "GetOrCreateWorldMapData"
+	24	[762]	MOVE     	13 1
+	25	[762]	CALL     	11 3 2	; 2 in 1 out
+	26	[762]	SELF     	11 11 10k	; "QueryWorldMapTagsData"
+	27	[763]	MOVE     	13 6
+	28	[763]	MOVE     	14 7
+	29	[763]	MOVE     	15 8
+	30	[763]	MOVE     	16 9
+	31	[763]	MOVE     	17 10
+	32	[763]	MOVE     	18 5
+	33	[762]	CALL     	11 8 1	; 7 in 0 out
+	34	[765]	RETURN1  	5
+	35	[766]	RETURN0  	
+constants (11) for 0xadf011000:
+	0	S	"GetMapStatus"
+	1	S	"_SP"
+	2	S	"Logger"
+	3	S	"LogError"
+	4	S	"s_CSM_M_Map QueryTagsDataByMapPos MapStatus is not exist, WorldID: %d, MapType: %d"
+	5	S	"UpdatePlayerLocation"
+	6	S	"GetWorldPosAndSizeFromMap"
+	7	S	"X"
+	8	S	"Y"
+	9	S	"GetOrCreateWorldMapData"
+	10	S	"QueryWorldMapTagsData"
+locals (11) for 0xadf011000:
+	0	self	1	36
+	1	WorldID	1	36
+	2	MapType	1	36
+	3	MapPos	1	36
+	4	ViewSize	1	36
+	5	OutTagInfoWrapList	1	36
+	6	CurMapStatus	4	36
+	7	PosX	23	36
+	8	PosY	23	36
+	9	ViewX	23	36
+	10	ViewY	23	36
+upvalues (1) for 0xadf011000:
+	0	_ENV	0	0
+
+========================================================================
+METHOD=QueryMiniMapTagData
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\s_CSM_M_Map.lua:768,786> (35 instructions at 0xadf011080)
+6 params, 19 slots, 1 upvalue, 11 locals, 11 constants, 0 functions
+	1	[770]	SELF     	6 0 0k	; "GetMapStatus"
+	2	[770]	MOVE     	8 2
+	3	[770]	CALL     	6 3 2	; 2 in 1 out
+	4	[771]	TEST     	6 1
+	5	[771]	JMP      	8	; to 14
+	6	[772]	GETTABUP 	7 0 1	; _ENV "_SP"
+	7	[772]	GETFIELD 	7 7 2	; "Logger"
+	8	[772]	GETFIELD 	7 7 3	; "LogError"
+	9	[773]	LOADK    	8 4	; "s_CSM_M_Map RefreshTagDataByMapPos MapStatus is not exist, MapID: %d, MapType: %d"
+	10	[773]	MOVE     	9 1
+	11	[773]	MOVE     	10 2
+	12	[772]	CALL     	7 4 1	; 3 in 0 out
+	13	[775]	RETURN0  	
+	14	[778]	SELF     	7 0 5k	; "UpdatePlayerLocation"
+	15	[778]	CALL     	7 2 1	; 1 in 0 out
+	16	[779]	SELF     	7 0 6k	; "GetWorldPosAndSizeFromMap"
+	17	[779]	MOVE     	9 6
+	18	[779]	GETFIELD 	10 3 7	; "X"
+	19	[779]	GETFIELD 	11 3 8	; "Y"
+	20	[779]	GETFIELD 	12 4 7	; "X"
+	21	[779]	GETFIELD 	13 4 8	; "Y"
+	22	[779]	CALL     	7 7 5	; 6 in 4 out
+	23	[781]	SELF     	11 0 9k	; "GetOrCreateWorldMapData"
+	24	[781]	MOVE     	13 1
+	25	[781]	CALL     	11 3 2	; 2 in 1 out
+	26	[781]	SELF     	11 11 10k	; "QueryWorldMiniMapTagsData"
+	27	[782]	MOVE     	13 6
+	28	[782]	MOVE     	14 7
+	29	[782]	MOVE     	15 8
+	30	[782]	MOVE     	16 9
+	31	[782]	MOVE     	17 10
+	32	[782]	MOVE     	18 5
+	33	[781]	CALL     	11 8 1	; 7 in 0 out
+	34	[785]	RETURN1  	5
+	35	[786]	RETURN0  	
+constants (11) for 0xadf011080:
+	0	S	"GetMapStatus"
+	1	S	"_SP"
+	2	S	"Logger"
+	3	S	"LogError"
+	4	S	"s_CSM_M_Map RefreshTagDataByMapPos MapStatus is not exist, MapID: %d, MapType: %d"
+	5	S	"UpdatePlayerLocation"
+	6	S	"GetWorldPosAndSizeFromMap"
+	7	S	"X"
+	8	S	"Y"
+	9	S	"GetOrCreateWorldMapData"
+	10	S	"QueryWorldMiniMapTagsData"
+locals (11) for 0xadf011080:
+	0	self	1	36
+	1	MapID	1	36
+	2	MapType	1	36
+	3	MapPos	1	36
+	4	ViewSize	1	36
+	5	OutTagInfoWrapList	1	36
+	6	CurMapStatus	4	36
+	7	PosX	23	36
+	8	PosY	23	36
+	9	ViewX	23	36
+	10	ViewY	23	36
+upvalues (1) for 0xadf011080:
+	0	_ENV	0	0
+
+========================================================================
+METHOD=BuildMapGrid
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\s_CSM_M_Map.lua:802,806> (10 instructions at 0xadf011180)
+1 param, 9 slots, 1 upvalue, 7 locals, 3 constants, 0 functions
+	1	[803]	GETTABUP 	1 0 0	; _ENV "pairs"
+	2	[803]	GETFIELD 	2 0 1	; "WorldMaps"
+	3	[803]	CALL     	1 2 5	; 1 in 4 out
+	4	[803]	TFORPREP 	1 2	; to 7
+	5	[804]	SELF     	7 6 2k	; "BuildWorldMapGrid"
+	6	[804]	CALL     	7 2 1	; 1 in 0 out
+	7	[803]	TFORCALL 	1 2
+	8	[803]	TFORLOOP 	1 4	; to 5
+	9	[805]	CLOSE    	1
+	10	[806]	RETURN   	1 1 0k	; 0 out
+constants (3) for 0xadf011180:
+	0	S	"pairs"
+	1	S	"WorldMaps"
+	2	S	"BuildWorldMapGrid"
+locals (7) for 0xadf011180:
+	0	self	1	11
+	1	(for state)	4	9
+	2	(for state)	4	9
+	3	(for state)	4	9
+	4	(for state)	4	9
+	5	_	5	7
+	6	MapData	5	7
+upvalues (1) for 0xadf011180:
+	0	_ENV	0	0
+
+========================================================================
+METHOD=BuildBigMapSystemData
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\s_CSM_M_Map.lua:1351,1366> (38 instructions at 0xadf012f80)
+1 param, 11 slots, 1 upvalue, 7 locals, 13 constants, 0 functions
+	1	[1352]	SELF     	1 0 0k	; "SetNeedQueue"
+	2	[1352]	LOADFALSE	3
+	3	[1352]	CALL     	1 3 1	; 2 in 0 out
+	4	[1353]	SELF     	1 0 1k	; "SetNeedSetTagInMiniMap"
+	5	[1353]	LOADFALSE	3
+	6	[1353]	CALL     	1 3 1	; 2 in 0 out
+	7	[1354]	SELF     	1 0 2k	; "HandleAllQueueTag"
+	8	[1354]	CALL     	1 2 1	; 1 in 0 out
+	9	[1355]	GETTABUP 	1 0 3	; _ENV "pairs"
+	10	[1355]	GETFIELD 	2 0 4	; "ParentSubModule"
+	11	[1355]	GETFIELD 	2 2 5	; "SetTagNotifyMap"
+	12	[1355]	CALL     	1 2 5	; 1 in 4 out
+	13	[1355]	TFORPREP 	1 7	; to 21
+	14	[1356]	TEST     	6 0
+	15	[1356]	JMP      	5	; to 21
+	16	[1357]	SELF     	7 6 6k	; "Broadcast"
+	17	[1357]	LOADTRUE 	9
+	18	[1357]	NEWTABLE 	10 0 0	; 0
+	19	[1357]	EXTRAARG 	0
+	20	[1357]	CALL     	7 4 1	; 3 in 0 out
+	21	[1355]	TFORCALL 	1 2
+	22	[1355]	TFORLOOP 	1 9	; to 14
+	23	[1359]	CLOSE    	1
+	24	[1360]	SELF     	1 0 1k	; "SetNeedSetTagInMiniMap"
+	25	[1360]	LOADTRUE 	3
+	26	[1360]	CALL     	1 3 1	; 2 in 0 out
+	27	[1361]	GETFIELD 	1 0 4	; "ParentSubModule"
+	28	[1361]	GETFIELD 	1 1 7	; "Delegate_OnOpenBigMap"
+	29	[1361]	SELF     	1 1 6k	; "Broadcast"
+	30	[1361]	CALL     	1 2 1	; 1 in 0 out
+	31	[1362]	SELF     	1 0 8k	; "BuildMapGrid"
+	32	[1362]	CALL     	1 2 1	; 1 in 0 out
+	33	[1363]	SETFIELD 	0 9 10k	; "bChangeUpdate" false
+	34	[1364]	SELF     	1 0 0k	; "SetNeedQueue"
+	35	[1364]	LOADTRUE 	3
+	36	[1364]	CALL     	1 3 1	; 2 in 0 out
+	37	[1365]	SETFIELD 	0 11 12k	; "bInBigMap" true
+	38	[1366]	RETURN   	1 1 0k	; 0 out
+constants (13) for 0xadf012f80:
+	0	S	"SetNeedQueue"
+	1	S	"SetNeedSetTagInMiniMap"
+	2	S	"HandleAllQueueTag"
+	3	S	"pairs"
+	4	S	"ParentSubModule"
+	5	S	"SetTagNotifyMap"
+	6	S	"Broadcast"
+	7	S	"Delegate_OnOpenBigMap"
+	8	S	"BuildMapGrid"
+	9	S	"bChangeUpdate"
+	10	B	false
+	11	S	"bInBigMap"
+	12	B	true
+locals (7) for 0xadf012f80:
+	0	self	1	39
+	1	(for state)	13	23
+	2	(for state)	13	23
+	3	(for state)	13	23
+	4	(for state)	13	23
+	5	_	14	21
+	6	Delegate	14	21
+upvalues (1) for 0xadf012f80:
+	0	_ENV	0	0
+
+GAME_FILES_MODIFIED=False
+GAME_MEMORY_MODIFIED=False
+RESULT=BIGMAP_QUERY_FLOW
+RUN_STATUS=PASS
