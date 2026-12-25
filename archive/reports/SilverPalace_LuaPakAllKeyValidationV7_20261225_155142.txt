@@ -1,0 +1,463 @@
+SILVER PALACE LUA PAK ALL-KEY INDEX VALIDATION V7
+================================================
+Generated: 2026-12-25 15:51:42 +01:00
+Game enum: GAME_SilverPalace
+CUE4Parse assembly: CUE4Parse, Version=1.2.2.0, Culture=neutral, PublicKeyToken=null
+AES mapping validation: PASS (342 named GUIDs + 1 zero-GUID row; values never printed)
+Sources: 29
+Named AES candidates: 342
+Total AES candidates tested per PAK: 344
+Embedded candidate extraction: READ
+CUE4Parse metadata normalization: raw footer Offset/Size assigned in memory
+Observed parser relation: parsed Info fields = raw footer fields XOR 0x8B3C9F2A5E1D7046
+
+PAK: AppBundle_ScriptRelease
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 18385897
+  RawIndexSize: 130832
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=7293
+  EXPORTED: asset=SilverPalace/Content/ScriptBytecode/MOBILE/DataEnumTypeConfig.luac | uncompressedBytes=127323 | sha256=F52BB8FBFC1F11140DA5CBD115F07E34E018E789A4746D55AD55EA18B40E4C7E | first32=1B4C7561540019930D0A1A0A0408087856000000000000000000000028774001 | output=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_extract_20261225_v7/ZeroDefault_00000000000000000000000000000000/AppBundle_ScriptRelease/DataEnumTypeConfig.luac
+  EXPORTED: asset=SilverPalace/Content/ScriptBytecode/MOBILE/s_BW_CO_WorldCollectionSystem.luac | uncompressedBytes=29278 | sha256=E167EB0B83FF31B036FB8AECD358160AE4CE20936E148A5608BE29325B6FE1B1 | first32=1B4C7561540019930D0A1A0A0408087856000000000000000000000028774001 | output=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_extract_20261225_v7/ZeroDefault_00000000000000000000000000000000/AppBundle_ScriptRelease/s_BW_CO_WorldCollectionSystem.luac
+  EXPORTED: asset=SilverPalace/Content/ScriptBytecode/MOBILE/s_CSM_M_Map.luac | uncompressedBytes=39206 | sha256=4BC50A04488C027221887B98CC726DE7A6842061EE6D31ECC85992DB4208F3AC | first32=1B4C7561540019930D0A1A0A0408087856000000000000000000000028774001 | output=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_extract_20261225_v7/ZeroDefault_00000000000000000000000000000000/AppBundle_ScriptRelease/s_CSM_M_Map.luac
+
+PAK: Download_Base-1.0.0.10-Script_Release-001/pakchunk0_scriptrelease-iosclient_1_P.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 2337481
+  RawIndexSize: 5296
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=253
+  EXPORTED: asset=SilverPalace/Content/ScriptBytecode/MOBILE/s_CSM_M_Map.luac | uncompressedBytes=39206 | sha256=3F0FABE15286696BB9C3B3F6876ADB106ED7DFDBC2F4D755FE5EC538ED793C89 | first32=1B4C7561540019930D0A1A0A0408087856000000000000000000000028774001 | output=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_extract_20261225_v7/ZeroDefault_00000000000000000000000000000000/Download_Base-1.0.0.10-Script_Release-001_pakchunk0_scriptrelease-iosclient_1_P.pak/s_CSM_M_Map.luac
+
+PAK: Download_Base-1.0.0.10-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_1_p.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 118199
+  RawIndexSize: 464
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=15
+
+PAK: Download_Base-1.0.0.12-Script_Release-001/pakchunk0_scriptrelease-iosclient_3_P.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 38276
+  RawIndexSize: 240
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=4
+
+PAK: Download_Base-1.0.0.13-Script_Release-001/pakchunk0_scriptrelease-iosclient_4_P.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 175733
+  RawIndexSize: 448
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=13
+
+PAK: Download_Base-1.0.0.13-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_4_p.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 7369
+  RawIndexSize: 192
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=1
+
+PAK: Download_Base-1.0.0.14-Script_Release-001/pakchunk0_scriptrelease-iosclient_5_P.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 96534
+  RawIndexSize: 288
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=6
+
+PAK: Download_Base-1.0.0.17-Script_Release-001/pakchunk0_scriptrelease-iosclient_7_P.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 735185
+  RawIndexSize: 1648
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=73
+
+PAK: Download_Base-1.0.0.17-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_7_p.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 95046
+  RawIndexSize: 368
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=10
+
+PAK: Download_Base-1.0.0.20-Script_Release-001/pakchunk0_scriptrelease-iosclient_8_P.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 490277
+  RawIndexSize: 1088
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=45
+
+PAK: Download_Base-1.0.0.20-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_8_p.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 10418
+  RawIndexSize: 208
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=2
+
+PAK: Download_Base-1.0.0.21-Script_Release-001/pakchunk0_scriptrelease-iosclient_9_P.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 76820
+  RawIndexSize: 256
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=4
+
+PAK: Download_Base-1.0.0.21-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_9_p.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 6153
+  RawIndexSize: 192
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=1
+
+PAK: Download_Base-1.0.0.25-Script_Release-001/pakchunk0_scriptrelease-iosclient_13_P.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 17129
+  RawIndexSize: 192
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=1
+
+PAK: Download_Base-1.0.0.26-Script_Release-001/pakchunk0_scriptrelease-iosclient_14_P.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 567244
+  RawIndexSize: 3568
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=264
+
+PAK: Download_Base-1.0.0.26-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_14_p.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 6585
+  RawIndexSize: 192
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=1
+
+PAK: Download_Base-1.0.0.27-Script_Release-001/pakchunk0_scriptrelease-iosclient_15_P.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 114735
+  RawIndexSize: 320
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=7
+
+PAK: Download_Base-1.0.0.28-Script_Release-001/pakchunk0_scriptrelease-iosclient_16_P.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 21833
+  RawIndexSize: 192
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=1
+
+PAK: Download_Base-1.0.0.29-Script_Release-001/pakchunk0_scriptrelease-iosclient_17_P.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 55268
+  RawIndexSize: 320
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=8
+
+PAK: Download_Base-1.0.0.29-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_17_p.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 36338
+  RawIndexSize: 208
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=2
+
+PAK: Download_Base-1.0.0.33-Script_Release-001/pakchunk0_scriptrelease-iosclient_20_P.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 4009
+  RawIndexSize: 192
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=1
+
+PAK: Download_Base-1.0.0.33-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_20_p.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 4009
+  RawIndexSize: 192
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=1
+
+PAK: Download_Base-1.0.0.34-Script_Release-001/pakchunk0_scriptrelease-iosclient_21_P.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 64840
+  RawIndexSize: 336
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=8
+
+PAK: Download_Base-1.0.0.34-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_21_p.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 55805
+  RawIndexSize: 272
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=5
+
+PAK: Download_Base-1.0.0.36-Script_Release-001/pakchunk0_scriptrelease-iosclient_23_P.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 5266
+  RawIndexSize: 208
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=2
+
+PAK: Download_Base-1.0.0.37-Script_Release-001/pakchunk0_scriptrelease-iosclient_24_P.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 261214
+  RawIndexSize: 768
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=30
+
+PAK: Download_Base-1.0.0.37-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_24_p.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 4921
+  RawIndexSize: 192
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=1
+
+PAK: Download_Base-1.0.0.38-Script_Release-001/pakchunk0_scriptrelease-iosclient_25_P.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 25017
+  RawIndexSize: 192
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=1
+
+PAK: Download_Base-1.0.0.39-Script_Release-001/pakchunk0_scriptrelease-iosclient_26_P.pak
+  FooterGuidIsZero: True
+  EncryptedIndex: True
+  Magic: 0x5A6F12E1
+  Version: 11
+  RawIndexOffset: 3225
+  RawIndexSize: 192
+  RangeValid: True
+  AesAligned: True
+  IndexHashMatches: True
+  CUE4ParseXorRelationMatches: True
+  AES_KEY_MATCH_COUNT: 2
+  AES_KEY_MATCH: kind=ZeroDefault guid=00000000000000000000000000000000
+  MOUNT_SUCCESS: keyGuid=00000000000000000000000000000000 files=1
+
+SUMMARY
+-------
+Registered source candidates: 29
+Valid custom footers: 29/29
+Named AES keys tested: 342
+Total AES candidates tested per PAK: 344
+Successful PAK mounts: 29
+Lua target files exported: 4
+MATCHING KEY COUNTS (GUIDs only; no key values)
+  ZeroDefault:00000000000000000000000000000000 | matchingPaks=29
+END OF REPORT
