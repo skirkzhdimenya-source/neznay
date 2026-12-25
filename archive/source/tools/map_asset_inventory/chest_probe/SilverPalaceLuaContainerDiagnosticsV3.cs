@@ -75,9 +75,8 @@ var externPath = Path.GetFullPath(Path.Combine(appPaks, "pakchunk0-extern-ioscli
 RequireFile(externPath, "Extern UTOC");
 RequireFile(Path.ChangeExtension(externPath, ".ucas"), "Extern UCAS");
 
-var sourceFiles = new[] { ("Extern_Validation", externPath) }
-    .Concat(scriptSources.Select(source => (source.Name, source.Path)))
-    .ToArray();
+var sourceFiles = new List<(string Name, string Path)> { ("Extern_Validation", externPath) };
+sourceFiles.AddRange(scriptSources.Select(source => (source.Name, source.Path)));
 
 var provider = new DefaultFileProvider(
     downloadPaks,
