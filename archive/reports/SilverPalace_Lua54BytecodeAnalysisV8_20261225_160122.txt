@@ -1,0 +1,132 @@
+SILVER PALACE LUA 5.4 BYTECODE ANALYSIS V8
+=========================================
+Generated: 2026-12-25 16:01:06 +01:00
+Expected Lua bytecode version: 5.4 (header version byte 0x54)
+Decompiler repository: https://github.com/jte/lua-decompiler.git
+Decompiler pinned commit: feef0240126d8b0e34db0dff4c63608ccb2aa265
+Zero-GUID key SHA256 fingerprint: CEFEE79F9788A6A967ADF4CF77C838E3CFD5811B2D0E51BF864971435C6B131B
+Embedded key extraction: READ
+Embedded key SHA256 fingerprint: CEFEE79F9788A6A967ADF4CF77C838E3CFD5811B2D0E51BF864971435C6B131B
+Embedded key bytewise equals zero-GUID row: True
+
+CHUNK: DataEnumTypeConfig.luac
+  Path: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_extract_20261225_v7/ZeroDefault_00000000000000000000000000000000/AppBundle_ScriptRelease/DataEnumTypeConfig.luac
+  FileBytes: 127323
+  SHA256: F52BB8FBFC1F11140DA5CBD115F07E34E018E789A4746D55AD55EA18B40E4C7E
+  First32: 1B4C7561540019930D0A1A0A0408087856000000000000000000000028774001
+  SignatureLua: True
+  VersionByte: 0x54
+  Format: 0
+  LuacDataValid: True
+  InstructionBytes: 4
+  LuaIntegerBytes: 8
+  LuaNumberBytes: 8
+  LuacInteger: 22136
+  LuacNumber: 370.5
+  MainClosureUpvalues: 1
+  Lua54StandardHeaderValid: True
+
+CHUNK: s_BW_CO_WorldCollectionSystem.luac
+  Path: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_extract_20261225_v7/ZeroDefault_00000000000000000000000000000000/AppBundle_ScriptRelease/s_BW_CO_WorldCollectionSystem.luac
+  FileBytes: 29278
+  SHA256: E167EB0B83FF31B036FB8AECD358160AE4CE20936E148A5608BE29325B6FE1B1
+  First32: 1B4C7561540019930D0A1A0A0408087856000000000000000000000028774001
+  SignatureLua: True
+  VersionByte: 0x54
+  Format: 0
+  LuacDataValid: True
+  InstructionBytes: 4
+  LuaIntegerBytes: 8
+  LuaNumberBytes: 8
+  LuacInteger: 22136
+  LuacNumber: 370.5
+  MainClosureUpvalues: 1
+  Lua54StandardHeaderValid: True
+
+CHUNK: s_CSM_M_Map.luac
+  Path: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_extract_20261225_v7/ZeroDefault_00000000000000000000000000000000/AppBundle_ScriptRelease/s_CSM_M_Map.luac
+  FileBytes: 39206
+  SHA256: 4BC50A04488C027221887B98CC726DE7A6842061EE6D31ECC85992DB4208F3AC
+  First32: 1B4C7561540019930D0A1A0A0408087856000000000000000000000028774001
+  SignatureLua: True
+  VersionByte: 0x54
+  Format: 0
+  LuacDataValid: True
+  InstructionBytes: 4
+  LuaIntegerBytes: 8
+  LuaNumberBytes: 8
+  LuacInteger: 22136
+  LuacNumber: 370.5
+  MainClosureUpvalues: 1
+  Lua54StandardHeaderValid: True
+
+TOOLCHAIN
+---------
+Git: /opt/homebrew/bin/git
+Cargo: /Users/denisrazuvaev/.cargo/bin/cargo
+
+Git clone exit code: 0
+Git fetch pinned commit exit code: 0
+Git checkout pinned commit exit code: 0
+Cargo build exit code: 0
+Cargo build log: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_analysis_20261225_v8/decompiler_build.log
+Decompiler CLI: /Users/denisrazuvaev/SilverPalaceMapInventory/tools/lua-decompiler-feef0240/target/release/cli
+DISASSEMBLY: DataEnumTypeConfig.luac
+  ExitCode: 0
+  Stdout: Done.
+  Stderr: 
+  Output: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_analysis_20261225_v8/DataEnumTypeConfig.luac.disassembly.txt
+  OutputBytes: 718692
+  OutputLines: 15986
+  OutputSHA256: EFF6A8BE64E4FBB4BF09F4CA9C644AB185E228EED4940E6F37D0D36412B5D234
+DECOMPILE: DataEnumTypeConfig.luac
+  ExitCode: 0
+  Stdout: Done.
+  Stderr: 
+  Output: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_analysis_20261225_v8/DataEnumTypeConfig.luac.decompiled.lua
+  OutputBytes: 111996
+  OutputLines: 4970
+  OutputSHA256: C3D334C94DFC1B199C60411AF6CC0A55CD2AF2558C6B0C0616514B2B93173E68
+
+DISASSEMBLY: s_BW_CO_WorldCollectionSystem.luac
+  ExitCode: 0
+  Stdout: Done.
+  Stderr: 
+  Output: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_analysis_20261225_v8/s_BW_CO_WorldCollectionSystem.luac.disassembly.txt
+  OutputBytes: 162141
+  OutputLines: 3556
+  OutputSHA256: 568ABBB10E06FC6BAFDE10BD62DA4B36E03EDB9EE6668628F39A47107B8DC7FB
+DECOMPILE: s_BW_CO_WorldCollectionSystem.luac
+  ExitCode: 0
+  Stdout: Done.
+  Stderr: 
+  Output: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_analysis_20261225_v8/s_BW_CO_WorldCollectionSystem.luac.decompiled.lua
+  OutputBytes: 37946
+  OutputLines: 962
+  OutputSHA256: 7AA90816468E1EC1BEB30C629712A01C1F8D682D55827DDED011159E2E876C37
+
+DISASSEMBLY: s_CSM_M_Map.luac
+  ExitCode: 0
+  Stdout: Done.
+  Stderr: 
+  Output: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_analysis_20261225_v8/s_CSM_M_Map.luac.disassembly.txt
+  OutputBytes: 220527
+  OutputLines: 4985
+  OutputSHA256: 79BAD748BB2223DB21F7AFC9596869B1EE1EDBEAD127800EF336BF3ABCD150FF
+DECOMPILE: s_CSM_M_Map.luac
+  ExitCode: 0
+  Stdout: Done.
+  Stderr: 
+  Output: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_analysis_20261225_v8/s_CSM_M_Map.luac.decompiled.lua
+  OutputBytes: 46390
+  OutputLines: 1253
+  OutputSHA256: 6C67FD60A1792D72BAA67DEC47F4C6DF27550DF262B27EE3AF1E9E0E062F7F9E
+
+SUMMARY
+-------
+Lua files found: 3/3
+Standard Lua 5.4 headers valid: 3/3
+Embedded candidate equals zero-GUID AES row: True
+Decompiler built: True
+Analysis output: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_analysis_20261225_v8
+END OF REPORT
