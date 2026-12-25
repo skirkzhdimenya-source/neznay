@@ -474,3 +474,34 @@ V6 behavior:
 V6 is committed to `main` (source fix commit `7c548db`; initial source commit `072326a`; project commit `d2d8560`). It has not yet been run on the Mac; build/runtime results and actual key validation are pending.
 
 Next action: run V6 from `~/neznay` after `git pull --ff-only`, then inspect its report. Do not treat either previous V3/V4 key failure as definitive until this corrected test completes.
+
+
+## Correction to the PAK footer interpretation — 2026-12-25 15:46
+
+The first V6 run returned `Valid custom footers: 0/29`. Reviewing its arithmetic against the raw V5 `Tail320` bytes found that V6 applied the observed XOR relation in the wrong direction.
+
+The raw footer layout starts 221 bytes before EOF:
+- 16-byte zero GUID
+- 1-byte encrypted-index flag
+- 4-byte standard PAK magic
+- 4-byte version
+- 8-byte raw IndexOffset
+- 8-byte raw IndexSize
+- 20-byte index hash
+- trailing compression/padding bytes
+
+The raw footer values themselves are valid. Re-parsing all 29 V5 `Tail320` records independently confirms:
+- Raw `IndexOffset` and `IndexSize` are both positive.
+- Every raw index range is inside its PAK.
+- Every raw index size is AES-block aligned.
+- CUE4Parse's reported `Info.IndexOffset` and `Info.IndexSize` equal the corresponding raw footer values XOR `0x8B3C9F2A5E1D7046` for all 29/29 readers.
+
+Therefore the safe in-memory normalization is to assign the **raw footer values directly** to the CUE4Parse reader's `FPakInfo` fields. Do not XOR the raw footer values again. V6's first run XORed them and so patched the readers with invalid huge values; its `perPakPass=0` is not a valid AES-key test.
+
+Updated V6 implementation (commit `4c69674836ce16c8ee6c16be13b1d6374e1ffd8a`):
+- Compares the CUE4Parse fields against the observed XOR relation as a diagnostic.
+- Validates the raw footer range and AES alignment.
+- Patches only the in-memory `FPakInfo` fields to the raw footer values.
+- Repeats the candidate AES index tests and attempts mount/export.
+
+No PAK files or game assets were changed. The raw-footer analysis establishes correct index ranges, not yet a correct AES key; the next V6 rerun is still needed to test the two candidates.
