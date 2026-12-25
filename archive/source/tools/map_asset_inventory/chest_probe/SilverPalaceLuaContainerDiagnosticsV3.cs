@@ -176,7 +176,7 @@ Add("==================================================");
 Add("Generated: " + DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss zzz"));
 Add("AES file: " + aesFile);
 Add("AES validation: PASS (342 named GUIDs + 1 zero-GUID row; values never printed)");
-Add("Explicit source files requested: " + sourceFiles.Length);
+Add("Explicit source files requested: " + sourceFiles.Count);
 Add("VfsRegistered event count: " + registeredEvents.Count);
 Add("VfsMounted event count: " + mountedEvents.Count);
 Add("Initial VFS mounts: " + initialMounts);
