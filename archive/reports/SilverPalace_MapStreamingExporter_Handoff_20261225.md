@@ -421,3 +421,26 @@ It is based on the working TRACE_BULK patch and adds a wrapper for the `s_BW_CO_
 Target detection is restricted to TagType 41 + MapIconID 101033.
 No removal behavior is changed. Existing BigMap bulk addition and streaming remove preservation are retained.
 Structural string checks passed for all inserted hooks. Mac compilation and runtime are still unverified.
+
+
+## 2026-12-25 18:37 — runtime proof of completion-driven marker removal
+
+User supplied TRACE_REMOVE runtime logs while interacting with a chest. The logs prove the marker removal is game-native completion handling, not the nearby streaming-removal event:
+
+1. `WORLD_TARGET_STATUS_CHANGED id=110115 oldStatus=1 newStatus=3`.
+   Immediately followed by `WORLD_REMOVE_TARGET_TAG id=110115 status=1`.
+   Stack: `s_BW_CO_WorldCollectionSystem.lua:366` inside `OnStaticStatusChanged` (function begins at line 361), called via `s_BW_CO_CollectionSystem.DispatchCollectionItem` line 494.
+   The trace wrapper sees stored status=1 because `OnStaticStatusChanged` calls `RemoveCollectionObjectMapTag` on completed status before assigning the new status to `StaticServerItemMap[StaticID].status`.
+
+2. `WORLD_TARGET_OPERATE_INFO id=110110 oldStatus=1 incomingStatus=3`.
+   Followed by `WORLD_REMOVE_TARGET_TAG id=110110 status=3`.
+   Stack: `s_BW_CO_WorldCollectionSystem.lua:868` inside `OperateCollectionObjectInfo` (function begins at line 850), via `s_BW_CO_CollectionSystem.OnCollectionObectOperateFromServer` line 551.
+   In this route status has already been updated before the removal call.
+
+Both branches invoke stock `RemoveCollectionObjectMapTag` because `Util.IsCompletedStatus(status)` is true. Therefore the marker disappearance after collection is desired native behavior and must be preserved. It is not caused by the temporary suppression of `OnRemoveMapTagNotify` streaming removals.
+
+Important caution: the supplied excerpt contains two distinct IDs (110115 and 110110). Do not attribute both records to the single user-reported chest without further correlation; this may represent two distinct item/status events in the captured interval.
+
+Bulk enumeration remained stable and healthy: `COLLECTION_BIGMAP_BULK total=3531 targetCandidates=469 setCalls=469 dataErrors=0 setErrors=0`. Earlier same session logs showed 471 candidates/setCalls, then 470, then 469. The decrease is consistent with completed targets being excluded by `GetMiniMapTagData(id,true)`.
+
+Conclusion: keep the current completion-based removal untouched. The next cleanup should remove diagnostic-only logging/wrappers while preserving: (a) all-world collection enumeration on BigMap bulk request, (b) target filter TagType 41 + IconID 101033, (c) protection from stream-out deletion only during BigMap, (d) stock completed-status removals. Do not change any status logic.
