@@ -1,0 +1,1095 @@
+SILVER PALACE Lua MapLayerBase ANALYSIS V14
+===========================================
+Generated: 2026-12-25 16:11:04 +01:00
+Input: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_map_layer_base_extract_20261225_v13/ZeroDefault_00000000000000000000000000000000/AppBundle_ScriptRelease/lt_Common_Map_MapLayerBase.luac
+InputBytes: 6675
+InputSHA256: 70C4C1B9E00B54EF025B957995A314E00553D283E47DB29BC053B8BC91A85588
+First32: 1B4C7561540019930D0A1A0A0408087856000000000000000000000028774001
+Decompiler: jte/lua-decompiler, pinned build from V8
+CLI: /Users/denisrazuvaev/SilverPalaceMapInventory/tools/lua-decompiler-feef0240/target/release/cli
+Purpose: inspect QueryLayerTagsData, zoom filtering, grid and viewport selection.
+Note: static decompiler output, not original Lua source.
+
+DISASSEMBLY
+-----------
+ExitCode: 0
+Stdout: Done.
+Stderr: 
+OutputBytes: 36632
+OutputLines: 843
+OutputSHA256: 97BD6E680532DD5F87EDF5BD0324A0B15CE0C8357CD966A8C43817CF8A32E1F6
+
+===== BEGIN MAP LAYER BASE DISASSEMBLY =====
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       1
+; Max Stack Size:  4
+; #Constants:      18
+;   K0 = "_SP"
+;   K1 = "MakeClass"
+;   K2 = "/Module/CommonSubModule/SubModule_Map/ModuleSystem/lt_Common_Map_TagInfo"
+;   K3 = "OnConstruct"
+;   K4 = "MakeTagInfo"
+;   K5 = "SetLayerTagData"
+;   K6 = "CheckNeedRefreshMiniGrid"
+;   K7 = "OnAddToLayer"
+;   K8 = "TryAddTagToMiniMap"
+;   K9 = "UpdateTagInMiniMap"
+;   K10 = "OnRemoveFromLayer"
+;   K11 = "RemoveLayerTagData"
+;   K12 = "HandleTagUnlock"
+;   K13 = "BuildLayerGrids"
+;   K14 = "RemoveAllGrid"
+;   K15 = "QueryLayerTagsData"
+;   K16 = "QueryLayerMiniMapTagData"
+;   K17 = "QueryBattleRadarTagData"
+
+    0 [-]: VARARGPREP 0            ; adjust varargs
+    1 [-]: NEWTABLE   0 0 0        ; R0 := {}
+    2 [-]: EXTRAARG   0            ; 
+    3 [-]: GETTABUP   1 0 0        ; R1 := U0["_SP"]
+    4 [-]: GETFIELD   1 1 1        ; R1 := R1["MakeClass"]
+    5 [-]: LOADK      2 2          ; R2 := "/Module/CommonSubModule/SubModule_Map/ModuleSystem/lt_Common_Map_TagInfo"
+    6 [-]: CALL       1 2 2        ; R1(1 args, 1 results)
+    7 [-]: NEWTABLE   2 0 0        ; R2 := {}
+    8 [-]: EXTRAARG   0            ; 
+    9 [-]: CLOSURE    3 0          ; R3 := closure(Function #0_0)
+   10 [-]: SETFIELD   0 3 3        ; R0["OnConstruct"] := R3
+   11 [-]: CLOSURE    3 1          ; R3 := closure(Function #0_1)
+   12 [-]: SETFIELD   0 4 3        ; R0["MakeTagInfo"] := R3
+   13 [-]: CLOSURE    3 2          ; R3 := closure(Function #0_2)
+   14 [-]: SETFIELD   0 5 3        ; R0["SetLayerTagData"] := R3
+   15 [-]: CLOSURE    3 3          ; R3 := closure(Function #0_3)
+   16 [-]: SETFIELD   0 6 3        ; R0["CheckNeedRefreshMiniGrid"] := R3
+   17 [-]: CLOSURE    3 4          ; R3 := closure(Function #0_4)
+   18 [-]: SETFIELD   0 7 3        ; R0["OnAddToLayer"] := R3
+   19 [-]: CLOSURE    3 5          ; R3 := closure(Function #0_5)
+   20 [-]: SETFIELD   0 8 3        ; R0["TryAddTagToMiniMap"] := R3
+   21 [-]: CLOSURE    3 6          ; R3 := closure(Function #0_6)
+   22 [-]: SETFIELD   0 9 3        ; R0["UpdateTagInMiniMap"] := R3
+   23 [-]: CLOSURE    3 7          ; R3 := closure(Function #0_7)
+   24 [-]: SETFIELD   0 10 3       ; R0["OnRemoveFromLayer"] := R3
+   25 [-]: CLOSURE    3 8          ; R3 := closure(Function #0_8)
+   26 [-]: SETFIELD   0 11 3       ; R0["RemoveLayerTagData"] := R3
+   27 [-]: CLOSURE    3 9          ; R3 := closure(Function #0_9)
+   28 [-]: SETFIELD   0 12 3       ; R0["HandleTagUnlock"] := R3
+   29 [-]: CLOSURE    3 10         ; R3 := closure(Function #0_10)
+   30 [-]: SETFIELD   0 13 3       ; R0["BuildLayerGrids"] := R3
+   31 [-]: CLOSURE    3 11         ; R3 := closure(Function #0_11)
+   32 [-]: SETFIELD   0 14 3       ; R0["RemoveAllGrid"] := R3
+   33 [-]: CLOSURE    3 12         ; R3 := closure(Function #0_12)
+   34 [-]: SETFIELD   0 15 3       ; R0["QueryLayerTagsData"] := R3
+   35 [-]: CLOSURE    3 13         ; R3 := closure(Function #0_13)
+   36 [-]: SETFIELD   0 16 3       ; R0["QueryLayerMiniMapTagData"] := R3
+   37 [-]: CLOSURE    3 14         ; R3 := closure(Function #0_14)
+   38 [-]: SETFIELD   0 17 3       ; R0["QueryBattleRadarTagData"] := R3
+   39 [-]: RETURN     0 2 1        ; return R0 (1 values)
+   40 [-]: RETURN     3 1 1        ; return R3 (0 values)
+
+; Function:        0_0
+; Defined at line: 7
+; #Upvalues:       1
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      21
+;   K0 = "MapSys"
+;   K1 = "_SP"
+;   K2 = "ModuleManager"
+;   K3 = "CurrentModule"
+;   K4 = "SubModules"
+;   K5 = "MapSubModule"
+;   K6 = "SubSystems"
+;   K7 = "Map"
+;   K8 = "MapID"
+;   K9 = "LayerType"
+;   K10 = "ZoomLevel2GridID"
+;   K11 = "LayerTags"
+;   K12 = "MiniMapTags"
+;   K13 = "SubModuleConfig"
+;   K14 = "NoUseMiniGridLayers"
+;   K15 = "CppMapSystem"
+;   K16 = "CreateMapMiniGrid"
+;   K17 = "CellSize"
+;   K18 = 5000
+;   K19 = "MiniGridID"
+;   K20 = "GridID"
+
+    0 [-]: GETTABUP   3 0 1        ; R3 := U0["_SP"]
+    1 [-]: GETFIELD   3 3 2        ; R3 := R3["ModuleManager"]
+    2 [-]: GETFIELD   3 3 3        ; R3 := R3["CurrentModule"]
+    3 [-]: GETFIELD   3 3 4        ; R3 := R3["SubModules"]
+    4 [-]: GETFIELD   3 3 5        ; R3 := R3["MapSubModule"]
+    5 [-]: GETFIELD   3 3 6        ; R3 := R3["SubSystems"]
+    6 [-]: GETFIELD   3 3 7        ; R3 := R3["Map"]
+    7 [-]: SETFIELD   0 0 3        ; R0["MapSys"] := R3
+    8 [-]: SETFIELD   0 8 1        ; R0["MapID"] := R1
+    9 [-]: SETFIELD   0 9 2        ; R0["LayerType"] := R2
+   10 [-]: NEWTABLE   3 0 0        ; R3 := {}
+   11 [-]: EXTRAARG   0            ; 
+   12 [-]: SETFIELD   0 10 3       ; R0["ZoomLevel2GridID"] := R3
+   13 [-]: NEWTABLE   3 0 0        ; R3 := {}
+   14 [-]: EXTRAARG   0            ; 
+   15 [-]: SETFIELD   0 11 3       ; R0["LayerTags"] := R3
+   16 [-]: NEWTABLE   3 0 0        ; R3 := {}
+   17 [-]: EXTRAARG   0            ; 
+   18 [-]: SETFIELD   0 12 3       ; R0["MiniMapTags"] := R3
+   19 [-]: GETFIELD   3 0 0        ; R3 := R0["MapSys"]
+   20 [-]: GETFIELD   3 3 13       ; R3 := R3["SubModuleConfig"]
+   21 [-]: GETFIELD   3 3 14       ; R3 := R3["NoUseMiniGridLayers"]
+   22 [-]: GETFIELD   4 0 9        ; R4 := R0["LayerType"]
+   23 [-]: GETTABLE   3 3 4        ; R3 := R3[R4]
+   24 [-]: TEST       3 1          ; if not R3 == true then goto 26
+   25 [-]: JMP        7            ; goto 33
+   26 [-]: GETFIELD   3 0 0        ; R3 := R0["MapSys"]
+   27 [-]: GETFIELD   3 3 15       ; R3 := R3["CppMapSystem"]
+   28 [-]: SELF       3 3 16k      ; R4 := R3; R3 := R3["CreateMapMiniGrid"]
+   29 [-]: CALL       3 2 2        ; R3(1 args, 1 results)
+   30 [-]: SETFIELD   3 17 18k     ; R3["CellSize"] := 5000
+   31 [-]: GETFIELD   4 3 20       ; R4 := R3["GridID"]
+   32 [-]: SETFIELD   0 19 4       ; R0["MiniGridID"] := R4
+   33 [-]: RETURN0                 ; return
+
+; Function:        0_1
+; Defined at line: 31
+; #Upvalues:       1
+; #Parameters:     5
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      1
+;   K0 = "New"
+
+    0 [-]: GETTABUP   5 0 0        ; R5 := U0["New"]
+    1 [-]: MOVE       6 1          ; R6 := R1
+    2 [-]: MOVE       7 2          ; R7 := R2
+    3 [-]: MOVE       8 3          ; R8 := R3
+    4 [-]: MOVE       9 4          ; R9 := R4
+    5 [-]: TAILCALL   5 5 0        ; return R5(4 args, all results)
+    6 [-]: RETURN     5 0 0        ; return R5 (... values)
+    7 [-]: RETURN0                 ; return
+
+; Function:        0_2
+; Defined at line: 36
+; #Upvalues:       0
+; #Parameters:     4
+; Is_vararg:       0
+; Max Stack Size:  12
+; #Constants:      12
+;   K0 = "TagSign"
+;   K1 = "LayerTags"
+;   K2 = nil
+;   K3 = "MakeTagInfo"
+;   K4 = "MapID"
+;   K5 = "UpdateParam"
+;   K6 = "MapSys"
+;   K7 = "OnAddToLayer"
+;   K8 = "CheckNeedRefreshMiniGrid"
+;   K9 = "MiniMapTags"
+;   K10 = "TryAddTagToMiniMap"
+;   K11 = "UpdateTagInMiniMap"
+
+    0 [-]: GETFIELD   4 3 0        ; R4 := R3["TagSign"]
+    1 [-]: LOADNIL    5 0          ; R5 to R5 := nil
+    2 [-]: GETFIELD   6 0 1        ; R6 := R0["LayerTags"]
+    3 [-]: GETTABLE   6 6 4        ; R6 := R6[R4]
+    4 [-]: EQK        6 2 0        ; if (R6 == nil) ~= false then goto 6
+    5 [-]: JMP        18           ; goto 24
+    6 [-]: SELF       6 0 3k       ; R7 := R0; R6 := R0["MakeTagInfo"]
+    7 [-]: GETFIELD   8 0 4        ; R8 := R0["MapID"]
+    8 [-]: MOVE       9 1          ; R9 := R1
+    9 [-]: MOVE       10 2         ; R10 := R2
+   10 [-]: MOVE       11 4         ; R11 := R4
+   11 [-]: CALL       6 6 2        ; R6(5 args, 1 results)
+   12 [-]: MOVE       5 6          ; R5 := R6
+   13 [-]: GETFIELD   6 0 1        ; R6 := R0["LayerTags"]
+   14 [-]: GETFIELD   7 5 0        ; R7 := R5["TagSign"]
+   15 [-]: SETTABLE   6 7 5        ; R6[R7] := R5
+   16 [-]: SELF       6 5 5k       ; R7 := R5; R6 := R5["UpdateParam"]
+   17 [-]: GETFIELD   8 0 6        ; R8 := R0["MapSys"]
+   18 [-]: MOVE       9 3          ; R9 := R3
+   19 [-]: CALL       6 4 1        ; R6(3 args, 0 results)
+   20 [-]: SELF       6 0 7k       ; R7 := R0; R6 := R0["OnAddToLayer"]
+   21 [-]: MOVE       8 5          ; R8 := R5
+   22 [-]: CALL       6 3 1        ; R6(2 args, 0 results)
+   23 [-]: JMP        10           ; goto 34
+   24 [-]: GETFIELD   6 0 1        ; R6 := R0["LayerTags"]
+   25 [-]: GETTABLE   5 6 4        ; R5 := R6[R4]
+   26 [-]: SELF       6 0 8k       ; R7 := R0; R6 := R0["CheckNeedRefreshMiniGrid"]
+   27 [-]: MOVE       8 5          ; R8 := R5
+   28 [-]: MOVE       9 3          ; R9 := R3
+   29 [-]: CALL       6 4 1        ; R6(3 args, 0 results)
+   30 [-]: SELF       6 5 5k       ; R7 := R5; R6 := R5["UpdateParam"]
+   31 [-]: GETFIELD   8 0 6        ; R8 := R0["MapSys"]
+   32 [-]: MOVE       9 3          ; R9 := R3
+   33 [-]: CALL       6 4 1        ; R6(3 args, 0 results)
+   34 [-]: GETFIELD   6 0 9        ; R6 := R0["MiniMapTags"]
+   35 [-]: GETFIELD   7 5 0        ; R7 := R5["TagSign"]
+   36 [-]: GETTABLE   6 6 7        ; R6 := R6[R7]
+   37 [-]: TEST       6 1          ; if not R6 == true then goto 39
+   38 [-]: JMP        4            ; goto 43
+   39 [-]: SELF       6 0 10k      ; R7 := R0; R6 := R0["TryAddTagToMiniMap"]
+   40 [-]: MOVE       8 5          ; R8 := R5
+   41 [-]: CALL       6 3 1        ; R6(2 args, 0 results)
+   42 [-]: JMP        3            ; goto 46
+   43 [-]: SELF       6 0 11k      ; R7 := R0; R6 := R0["UpdateTagInMiniMap"]
+   44 [-]: MOVE       8 5          ; R8 := R5
+   45 [-]: CALL       6 3 1        ; R6(2 args, 0 results)
+   46 [-]: LOADTRUE   6            ; R6 := true
+   47 [-]: RETURN1    6            ; return R6
+   48 [-]: RETURN0                 ; return
+
+; Function:        0_3
+; Defined at line: 60
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      13
+;   K0 = "MiniGridID"
+;   K1 = "MiniMapTags"
+;   K2 = "TagSign"
+;   K3 = "LocationX"
+;   K4 = "LocationY"
+;   K5 = "SizeX"
+;   K6 = "SizeY"
+;   K7 = "OldLocationX"
+;   K8 = "OldLocationY"
+;   K9 = "OldSizeX"
+;   K10 = "OldSizeY"
+;   K11 = "bNeedUpdateMiniMap"
+;   K12 = true
+
+    0 [-]: GETFIELD   3 0 0        ; R3 := R0["MiniGridID"]
+    1 [-]: TEST       3 1          ; if not R3 == true then goto 3
+    2 [-]: JMP        1            ; goto 4
+    3 [-]: RETURN0                 ; return
+    4 [-]: GETFIELD   3 0 1        ; R3 := R0["MiniMapTags"]
+    5 [-]: GETFIELD   4 1 2        ; R4 := R1["TagSign"]
+    6 [-]: GETTABLE   3 3 4        ; R3 := R3[R4]
+    7 [-]: TEST       3 1          ; if not R3 == true then goto 9
+    8 [-]: JMP        1            ; goto 10
+    9 [-]: RETURN0                 ; return
+   10 [-]: GETFIELD   3 2 3        ; R3 := R2["LocationX"]
+   11 [-]: TEST       3 1          ; if not R3 == true then goto 13
+   12 [-]: JMP        9            ; goto 22
+   13 [-]: GETFIELD   3 2 4        ; R3 := R2["LocationY"]
+   14 [-]: TEST       3 1          ; if not R3 == true then goto 16
+   15 [-]: JMP        6            ; goto 22
+   16 [-]: GETFIELD   3 2 5        ; R3 := R2["SizeX"]
+   17 [-]: TEST       3 1          ; if not R3 == true then goto 19
+   18 [-]: JMP        3            ; goto 22
+   19 [-]: GETFIELD   3 2 6        ; R3 := R2["SizeY"]
+   20 [-]: TEST       3 0          ; if not R3 == false then goto 22
+   21 [-]: JMP        9            ; goto 31
+   22 [-]: GETFIELD   3 1 3        ; R3 := R1["LocationX"]
+   23 [-]: SETFIELD   1 7 3        ; R1["OldLocationX"] := R3
+   24 [-]: GETFIELD   3 1 4        ; R3 := R1["LocationY"]
+   25 [-]: SETFIELD   1 8 3        ; R1["OldLocationY"] := R3
+   26 [-]: GETFIELD   3 1 5        ; R3 := R1["SizeX"]
+   27 [-]: SETFIELD   1 9 3        ; R1["OldSizeX"] := R3
+   28 [-]: GETFIELD   3 1 6        ; R3 := R1["SizeY"]
+   29 [-]: SETFIELD   1 10 3       ; R1["OldSizeY"] := R3
+   30 [-]: SETFIELD   1 11 12k     ; R1["bNeedUpdateMiniMap"] := true
+   31 [-]: RETURN0                 ; return
+
+; Function:        0_4
+; Defined at line: 76
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      6
+;   K0 = "MapSys"
+;   K1 = "TagUniqueMap"
+;   K2 = "TagSign"
+;   K3 = "SubRegionID"
+;   K4 = "UnlockCondition"
+;   K5 = "HandleTagUnlock"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["MapSys"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["TagUniqueMap"]
+    2 [-]: GETFIELD   3 1 2        ; R3 := R1["TagSign"]
+    3 [-]: SETTABLE   2 3 1        ; R2[R3] := R1
+    4 [-]: GETFIELD   2 1 3        ; R2 := R1["SubRegionID"]
+    5 [-]: TEST       2 1          ; if not R2 == true then goto 7
+    6 [-]: JMP        3            ; goto 10
+    7 [-]: GETFIELD   2 1 4        ; R2 := R1["UnlockCondition"]
+    8 [-]: TEST       2 0          ; if not R2 == false then goto 10
+    9 [-]: JMP        3            ; goto 13
+   10 [-]: SELF       2 0 5k       ; R3 := R0; R2 := R0["HandleTagUnlock"]
+   11 [-]: MOVE       4 1          ; R4 := R1
+   12 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+   13 [-]: RETURN0                 ; return
+
+; Function:        0_5
+; Defined at line: 84
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      14
+;   K0 = "MapSys"
+;   K1 = "bNeedSetTagInMiniMap"
+;   K2 = "TagType2Config"
+;   K3 = "TagType"
+;   K4 = "ShowInMiniMap"
+;   K5 = "MiniMapTags"
+;   K6 = "TagSign"
+;   K7 = "MiniGridID"
+;   K8 = "CppMapSystem"
+;   K9 = "SetTagToMapMiniGrid"
+;   K10 = "LocationX"
+;   K11 = "LocationY"
+;   K12 = "SizeX"
+;   K13 = "SizeY"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["MapSys"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["bNeedSetTagInMiniMap"]
+    2 [-]: TEST       2 1          ; if not R2 == true then goto 4
+    3 [-]: JMP        1            ; goto 5
+    4 [-]: RETURN0                 ; return
+    5 [-]: GETFIELD   2 0 0        ; R2 := R0["MapSys"]
+    6 [-]: GETFIELD   2 2 2        ; R2 := R2["TagType2Config"]
+    7 [-]: GETFIELD   3 1 3        ; R3 := R1["TagType"]
+    8 [-]: GETTABLE   2 2 3        ; R2 := R2[R3]
+    9 [-]: GETFIELD   2 2 4        ; R2 := R2["ShowInMiniMap"]
+   10 [-]: TEST       2 1          ; if not R2 == true then goto 12
+   11 [-]: JMP        1            ; goto 13
+   12 [-]: RETURN0                 ; return
+   13 [-]: GETFIELD   2 0 5        ; R2 := R0["MiniMapTags"]
+   14 [-]: GETFIELD   3 1 6        ; R3 := R1["TagSign"]
+   15 [-]: SETTABLE   2 3 1        ; R2[R3] := R1
+   16 [-]: GETFIELD   2 0 7        ; R2 := R0["MiniGridID"]
+   17 [-]: TEST       2 0          ; if not R2 == false then goto 19
+   18 [-]: JMP        10           ; goto 29
+   19 [-]: GETFIELD   2 0 0        ; R2 := R0["MapSys"]
+   20 [-]: GETFIELD   2 2 8        ; R2 := R2["CppMapSystem"]
+   21 [-]: SELF       2 2 9k       ; R3 := R2; R2 := R2["SetTagToMapMiniGrid"]
+   22 [-]: GETFIELD   4 0 7        ; R4 := R0["MiniGridID"]
+   23 [-]: GETFIELD   5 1 6        ; R5 := R1["TagSign"]
+   24 [-]: GETFIELD   6 1 10       ; R6 := R1["LocationX"]
+   25 [-]: GETFIELD   7 1 11       ; R7 := R1["LocationY"]
+   26 [-]: GETFIELD   8 1 12       ; R8 := R1["SizeX"]
+   27 [-]: GETFIELD   9 1 13       ; R9 := R1["SizeY"]
+   28 [-]: CALL       2 8 1        ; R2(7 args, 0 results)
+   29 [-]: RETURN0                 ; return
+
+; Function:        0_6
+; Defined at line: 99
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      17
+;   K0 = "MiniMapTags"
+;   K1 = "TagSign"
+;   K2 = "bNeedUpdateMiniMap"
+;   K3 = "MiniGridID"
+;   K4 = "MapSys"
+;   K5 = "CppMapSystem"
+;   K6 = "RemoveTagFromMiniGrid"
+;   K7 = "OldLocationX"
+;   K8 = "OldLocationY"
+;   K9 = "OldSizeX"
+;   K10 = "OldSizeY"
+;   K11 = "SetTagToMapMiniGrid"
+;   K12 = "LocationX"
+;   K13 = "LocationY"
+;   K14 = "SizeX"
+;   K15 = "SizeY"
+;   K16 = false
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["MiniMapTags"]
+    1 [-]: GETFIELD   3 1 1        ; R3 := R1["TagSign"]
+    2 [-]: GETTABLE   2 2 3        ; R2 := R2[R3]
+    3 [-]: TEST       2 1          ; if not R2 == true then goto 5
+    4 [-]: JMP        1            ; goto 6
+    5 [-]: RETURN0                 ; return
+    6 [-]: GETFIELD   2 1 2        ; R2 := R1["bNeedUpdateMiniMap"]
+    7 [-]: TEST       2 1          ; if not R2 == true then goto 9
+    8 [-]: JMP        1            ; goto 10
+    9 [-]: RETURN0                 ; return
+   10 [-]: GETFIELD   2 0 3        ; R2 := R0["MiniGridID"]
+   11 [-]: TEST       2 0          ; if not R2 == false then goto 13
+   12 [-]: JMP        20           ; goto 33
+   13 [-]: GETFIELD   2 0 4        ; R2 := R0["MapSys"]
+   14 [-]: GETFIELD   2 2 5        ; R2 := R2["CppMapSystem"]
+   15 [-]: SELF       2 2 6k       ; R3 := R2; R2 := R2["RemoveTagFromMiniGrid"]
+   16 [-]: GETFIELD   4 0 3        ; R4 := R0["MiniGridID"]
+   17 [-]: GETFIELD   5 1 1        ; R5 := R1["TagSign"]
+   18 [-]: GETFIELD   6 1 7        ; R6 := R1["OldLocationX"]
+   19 [-]: GETFIELD   7 1 8        ; R7 := R1["OldLocationY"]
+   20 [-]: GETFIELD   8 1 9        ; R8 := R1["OldSizeX"]
+   21 [-]: GETFIELD   9 1 10       ; R9 := R1["OldSizeY"]
+   22 [-]: CALL       2 8 1        ; R2(7 args, 0 results)
+   23 [-]: GETFIELD   2 0 4        ; R2 := R0["MapSys"]
+   24 [-]: GETFIELD   2 2 5        ; R2 := R2["CppMapSystem"]
+   25 [-]: SELF       2 2 11k      ; R3 := R2; R2 := R2["SetTagToMapMiniGrid"]
+   26 [-]: GETFIELD   4 0 3        ; R4 := R0["MiniGridID"]
+   27 [-]: GETFIELD   5 1 1        ; R5 := R1["TagSign"]
+   28 [-]: GETFIELD   6 1 12       ; R6 := R1["LocationX"]
+   29 [-]: GETFIELD   7 1 13       ; R7 := R1["LocationY"]
+   30 [-]: GETFIELD   8 1 14       ; R8 := R1["SizeX"]
+   31 [-]: GETFIELD   9 1 15       ; R9 := R1["SizeY"]
+   32 [-]: CALL       2 8 1        ; R2(7 args, 0 results)
+   33 [-]: SETFIELD   1 2 16k      ; R1["bNeedUpdateMiniMap"] := false
+   34 [-]: RETURN0                 ; return
+
+; Function:        0_7
+; Defined at line: 114
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  10
+; #Constants:      15
+;   K0 = "MiniMapTags"
+;   K1 = "TagSign"
+;   K2 = nil
+;   K3 = "MiniGridID"
+;   K4 = "MapSys"
+;   K5 = "CppMapSystem"
+;   K6 = "RemoveTagFromMiniGrid"
+;   K7 = "LocationX"
+;   K8 = "LocationY"
+;   K9 = "SizeX"
+;   K10 = "SizeY"
+;   K11 = "TagUniqueMap"
+;   K12 = "bUnlock"
+;   K13 = "MapTagUnlock"
+;   K14 = "RemoveTagFromWaitUnlock"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["MiniMapTags"]
+    1 [-]: GETFIELD   3 1 1        ; R3 := R1["TagSign"]
+    2 [-]: GETTABLE   2 2 3        ; R2 := R2[R3]
+    3 [-]: TEST       2 0          ; if not R2 == false then goto 5
+    4 [-]: JMP        16           ; goto 21
+    5 [-]: GETFIELD   2 0 0        ; R2 := R0["MiniMapTags"]
+    6 [-]: GETFIELD   3 1 1        ; R3 := R1["TagSign"]
+    7 [-]: SETTABLE   2 3 2k       ; R2[R3] := nil
+    8 [-]: GETFIELD   2 0 3        ; R2 := R0["MiniGridID"]
+    9 [-]: TEST       2 0          ; if not R2 == false then goto 11
+   10 [-]: JMP        10           ; goto 21
+   11 [-]: GETFIELD   2 0 4        ; R2 := R0["MapSys"]
+   12 [-]: GETFIELD   2 2 5        ; R2 := R2["CppMapSystem"]
+   13 [-]: SELF       2 2 6k       ; R3 := R2; R2 := R2["RemoveTagFromMiniGrid"]
+   14 [-]: GETFIELD   4 0 3        ; R4 := R0["MiniGridID"]
+   15 [-]: GETFIELD   5 1 1        ; R5 := R1["TagSign"]
+   16 [-]: GETFIELD   6 1 7        ; R6 := R1["LocationX"]
+   17 [-]: GETFIELD   7 1 8        ; R7 := R1["LocationY"]
+   18 [-]: GETFIELD   8 1 9        ; R8 := R1["SizeX"]
+   19 [-]: GETFIELD   9 1 10       ; R9 := R1["SizeY"]
+   20 [-]: CALL       2 8 1        ; R2(7 args, 0 results)
+   21 [-]: GETFIELD   2 0 4        ; R2 := R0["MapSys"]
+   22 [-]: GETFIELD   2 2 11       ; R2 := R2["TagUniqueMap"]
+   23 [-]: GETFIELD   3 1 1        ; R3 := R1["TagSign"]
+   24 [-]: GETTABLE   2 2 3        ; R2 := R2[R3]
+   25 [-]: TEST       2 0          ; if not R2 == false then goto 27
+   26 [-]: JMP        4            ; goto 31
+   27 [-]: GETFIELD   2 0 4        ; R2 := R0["MapSys"]
+   28 [-]: GETFIELD   2 2 11       ; R2 := R2["TagUniqueMap"]
+   29 [-]: GETFIELD   3 1 1        ; R3 := R1["TagSign"]
+   30 [-]: SETTABLE   2 3 2k       ; R2[R3] := nil
+   31 [-]: GETFIELD   2 1 12       ; R2 := R1["bUnlock"]
+   32 [-]: TEST       2 1          ; if not R2 == true then goto 34
+   33 [-]: JMP        5            ; goto 39
+   34 [-]: GETFIELD   2 0 4        ; R2 := R0["MapSys"]
+   35 [-]: GETFIELD   2 2 13       ; R2 := R2["MapTagUnlock"]
+   36 [-]: SELF       2 2 14k      ; R3 := R2; R2 := R2["RemoveTagFromWaitUnlock"]
+   37 [-]: MOVE       4 1          ; R4 := R1
+   38 [-]: CALL       2 3 1        ; R2(2 args, 0 results)
+   39 [-]: RETURN0                 ; return
+
+; Function:        0_8
+; Defined at line: 130
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      3
+;   K0 = "LayerTags"
+;   K1 = nil
+;   K2 = "OnRemoveFromLayer"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["LayerTags"]
+    1 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+    2 [-]: TEST       2 1          ; if not R2 == true then goto 4
+    3 [-]: JMP        2            ; goto 6
+    4 [-]: LOADFALSE  2            ; R2 := false
+    5 [-]: RETURN1    2            ; return R2
+    6 [-]: GETFIELD   2 0 0        ; R2 := R0["LayerTags"]
+    7 [-]: GETTABLE   2 2 1        ; R2 := R2[R1]
+    8 [-]: GETFIELD   3 0 0        ; R3 := R0["LayerTags"]
+    9 [-]: SETTABLE   3 1 1k       ; R3[R1] := nil
+   10 [-]: SELF       3 0 2k       ; R4 := R0; R3 := R0["OnRemoveFromLayer"]
+   11 [-]: MOVE       5 2          ; R5 := R2
+   12 [-]: CALL       3 3 1        ; R3(2 args, 0 results)
+   13 [-]: LOADTRUE   3            ; R3 := true
+   14 [-]: RETURN1    3            ; return R3
+   15 [-]: RETURN0                 ; return
+
+; Function:        0_9
+; Defined at line: 142
+; #Upvalues:       0
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  7
+; #Constants:      11
+;   K0 = "MapSys"
+;   K1 = "MapTagUnlock"
+;   K2 = "IsRegionUnlock"
+;   K3 = "TagType"
+;   K4 = "SubRegionID"
+;   K5 = "SetTagToWaitRegionUnlock"
+;   K6 = "bUnlock"
+;   K7 = false
+;   K8 = "IsConditionUnlock"
+;   K9 = "UnlockCondition"
+;   K10 = "SetTagToWaitConditionUnlock"
+
+    0 [-]: GETFIELD   2 0 0        ; R2 := R0["MapSys"]
+    1 [-]: GETFIELD   2 2 1        ; R2 := R2["MapTagUnlock"]
+    2 [-]: SELF       3 2 2k       ; R4 := R2; R3 := R2["IsRegionUnlock"]
+    3 [-]: GETFIELD   5 1 3        ; R5 := R1["TagType"]
+    4 [-]: GETFIELD   6 1 4        ; R6 := R1["SubRegionID"]
+    5 [-]: CALL       3 4 2        ; R3(3 args, 1 results)
+    6 [-]: TEST       3 1          ; if not R3 == true then goto 8
+    7 [-]: JMP        4            ; goto 12
+    8 [-]: SELF       3 2 5k       ; R4 := R2; R3 := R2["SetTagToWaitRegionUnlock"]
+    9 [-]: MOVE       5 1          ; R5 := R1
+   10 [-]: CALL       3 3 1        ; R3(2 args, 0 results)
+   11 [-]: SETFIELD   1 6 7k       ; R1["bUnlock"] := false
+   12 [-]: SELF       3 2 8k       ; R4 := R2; R3 := R2["IsConditionUnlock"]
+   13 [-]: GETFIELD   5 1 9        ; R5 := R1["UnlockCondition"]
+   14 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+   15 [-]: TEST       3 1          ; if not R3 == true then goto 17
+   16 [-]: JMP        4            ; goto 21
+   17 [-]: SELF       3 2 10k      ; R4 := R2; R3 := R2["SetTagToWaitConditionUnlock"]
+   18 [-]: MOVE       5 1          ; R5 := R1
+   19 [-]: CALL       3 3 1        ; R3(2 args, 0 results)
+   20 [-]: SETFIELD   1 6 7k       ; R1["bUnlock"] := false
+   21 [-]: RETURN0                 ; return
+
+; Function:        0_10
+; Defined at line: 154
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  22
+; #Constants:      19
+;   K0 = "MapSys"
+;   K1 = "CppMapSystem"
+;   K2 = "pairs"
+;   K3 = "ZoomLevel2Config"
+;   K4 = "CreateMapGrid"
+;   K5 = "CellSize"
+;   K6 = "MaxDepth"
+;   K7 = "MaxLeafElements"
+;   K8 = "ZoomLevel2GridID"
+;   K9 = "GridID"
+;   K10 = "LayerTags"
+;   K11 = "IsInCurZoomLevel"
+;   K12 = "IsLocationValid"
+;   K13 = "SetTagToGrid"
+;   K14 = "LocationX"
+;   K15 = "LocationY"
+;   K16 = "SizeX"
+;   K17 = "SizeY"
+;   K18 = "BuildMapGrid"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["MapSys"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["CppMapSystem"]
+    2 [-]: GETTABUP   2 0 2        ; R2 := U0["pairs"]
+    3 [-]: GETFIELD   3 0 0        ; R3 := R0["MapSys"]
+    4 [-]: GETFIELD   3 3 3        ; R3 := R3["ZoomLevel2Config"]
+    5 [-]: CALL       2 2 5        ; R2(1 args, 4 results)
+    6 [-]: TFORPREP   2 11         ; goto 18
+    7 [-]: SELF       8 1 4k       ; R9 := R1; R8 := R1["CreateMapGrid"]
+    8 [-]: CALL       8 2 2        ; R8(1 args, 1 results)
+    9 [-]: GETFIELD   9 7 5        ; R9 := R7["CellSize"]
+   10 [-]: SETFIELD   8 5 9        ; R8["CellSize"] := R9
+   11 [-]: GETFIELD   9 7 6        ; R9 := R7["MaxDepth"]
+   12 [-]: SETFIELD   8 6 9        ; R8["MaxDepth"] := R9
+   13 [-]: GETFIELD   9 7 7        ; R9 := R7["MaxLeafElements"]
+   14 [-]: SETFIELD   8 7 9        ; R8["MaxLeafElements"] := R9
+   15 [-]: GETFIELD   9 0 8        ; R9 := R0["ZoomLevel2GridID"]
+   16 [-]: GETFIELD   10 8 9       ; R10 := R8["GridID"]
+   17 [-]: SETTABLE   9 6 10       ; R9[R6] := R10
+   18 [-]: TFORCALL   2 2          ; R6 to R7 := R2(R3, R4)
+   19 [-]: TFORLOOP   2 13         ; if R6 ~= nil then R4 := R6; goto 7
+   20 [-]: CLOSE      2            ; close upvalues and to-be-closed variables >= R2
+   21 [-]: GETTABUP   2 0 2        ; R2 := U0["pairs"]
+   22 [-]: GETFIELD   3 0 10       ; R3 := R0["LayerTags"]
+   23 [-]: CALL       2 2 5        ; R2(1 args, 4 results)
+   24 [-]: TFORPREP   2 25         ; goto 50
+   25 [-]: GETTABUP   8 0 2        ; R8 := U0["pairs"]
+   26 [-]: GETFIELD   9 0 8        ; R9 := R0["ZoomLevel2GridID"]
+   27 [-]: CALL       8 2 5        ; R8(1 args, 4 results)
+   28 [-]: TFORPREP   8 18         ; goto 47
+   29 [-]: SELF       14 7 11k     ; R15 := R7; R14 := R7["IsInCurZoomLevel"]
+   30 [-]: GETFIELD   16 0 0       ; R16 := R0["MapSys"]
+   31 [-]: MOVE       17 12        ; R17 := R12
+   32 [-]: CALL       14 4 2       ; R14(3 args, 1 results)
+   33 [-]: TEST       14 0         ; if not R14 == false then goto 35
+   34 [-]: JMP        12           ; goto 47
+   35 [-]: SELF       14 7 12k     ; R15 := R7; R14 := R7["IsLocationValid"]
+   36 [-]: CALL       14 2 2       ; R14(1 args, 1 results)
+   37 [-]: TEST       14 0         ; if not R14 == false then goto 39
+   38 [-]: JMP        8            ; goto 47
+   39 [-]: SELF       14 1 13k     ; R15 := R1; R14 := R1["SetTagToGrid"]
+   40 [-]: MOVE       16 13        ; R16 := R13
+   41 [-]: MOVE       17 6         ; R17 := R6
+   42 [-]: GETFIELD   18 7 14      ; R18 := R7["LocationX"]
+   43 [-]: GETFIELD   19 7 15      ; R19 := R7["LocationY"]
+   44 [-]: GETFIELD   20 7 16      ; R20 := R7["SizeX"]
+   45 [-]: GETFIELD   21 7 17      ; R21 := R7["SizeY"]
+   46 [-]: CALL       14 8 1       ; R14(7 args, 0 results)
+   47 [-]: TFORCALL   8 2          ; R12 to R13 := R8(R9, R10)
+   48 [-]: TFORLOOP   8 20         ; if R12 ~= nil then R10 := R12; goto 29
+   49 [-]: CLOSE      8            ; close upvalues and to-be-closed variables >= R8
+   50 [-]: TFORCALL   2 2          ; R6 to R7 := R2(R3, R4)
+   51 [-]: TFORLOOP   2 27         ; if R6 ~= nil then R4 := R6; goto 25
+   52 [-]: CLOSE      2            ; close upvalues and to-be-closed variables >= R2
+   53 [-]: GETTABUP   2 0 2        ; R2 := U0["pairs"]
+   54 [-]: GETFIELD   3 0 8        ; R3 := R0["ZoomLevel2GridID"]
+   55 [-]: CALL       2 2 5        ; R2(1 args, 4 results)
+   56 [-]: TFORPREP   2 3          ; goto 60
+   57 [-]: SELF       8 1 18k      ; R9 := R1; R8 := R1["BuildMapGrid"]
+   58 [-]: MOVE       10 7         ; R10 := R7
+   59 [-]: CALL       8 3 1        ; R8(2 args, 0 results)
+   60 [-]: TFORCALL   2 2          ; R6 to R7 := R2(R3, R4)
+   61 [-]: TFORLOOP   2 5          ; if R6 ~= nil then R4 := R6; goto 57
+   62 [-]: CLOSE      2            ; close upvalues and to-be-closed variables >= R2
+   63 [-]: RETURN     2 1 0        ; return R2 (0 values)
+
+; Function:        0_11
+; Defined at line: 180
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  3
+; #Constants:      7
+;   K0 = "MapSys"
+;   K1 = "CppMapSystem"
+;   K2 = "DestroyAllMapGrid"
+;   K3 = "_SP"
+;   K4 = "SPUtil"
+;   K5 = "ResetTable"
+;   K6 = "ZoomLevel2GridID"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["MapSys"]
+    1 [-]: GETFIELD   1 1 1        ; R1 := R1["CppMapSystem"]
+    2 [-]: SELF       1 1 2k       ; R2 := R1; R1 := R1["DestroyAllMapGrid"]
+    3 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    4 [-]: GETTABUP   1 0 3        ; R1 := U0["_SP"]
+    5 [-]: GETFIELD   1 1 4        ; R1 := R1["SPUtil"]
+    6 [-]: GETFIELD   1 1 5        ; R1 := R1["ResetTable"]
+    7 [-]: GETFIELD   2 0 6        ; R2 := R0["ZoomLevel2GridID"]
+    8 [-]: CALL       1 2 1        ; R1(1 args, 0 results)
+    9 [-]: RETURN0                 ; return
+
+; Function:        0_12
+; Defined at line: 185
+; #Upvalues:       2
+; #Parameters:     7
+; Is_vararg:       0
+; Max Stack Size:  17
+; #Constants:      15
+;   K0 = "ZoomLevel2GridID"
+;   K1 = "_SP"
+;   K2 = "Logger"
+;   K3 = "LogError"
+;   K4 = "lt_Common_Map_MapLayerBase:QueryLayerTagsData no GridID, LayerType: %q, ZoomLevel: %q"
+;   K5 = "LayerType"
+;   K6 = "MapSys"
+;   K7 = "CppMapSystem"
+;   K8 = "QueryTagsData"
+;   K9 = "QueryTagUIDsResult"
+;   K10 = "SPUtil"
+;   K11 = "ResetTable"
+;   K12 = "Num"
+;   K13 = "Get"
+;   K14 = true
+
+    0 [-]: GETFIELD   7 0 0        ; R7 := R0["ZoomLevel2GridID"]
+    1 [-]: GETTABLE   7 7 1        ; R7 := R7[R1]
+    2 [-]: TEST       7 1          ; if not R7 == true then goto 4
+    3 [-]: JMP        8            ; goto 12
+    4 [-]: GETTABUP   8 0 1        ; R8 := U0["_SP"]
+    5 [-]: GETFIELD   8 8 2        ; R8 := R8["Logger"]
+    6 [-]: GETFIELD   8 8 3        ; R8 := R8["LogError"]
+    7 [-]: LOADK      9 4          ; R9 := "lt_Common_Map_MapLayerBase:QueryLayerTagsData no GridID, LayerType: %q, ZoomLevel: %q"
+    8 [-]: GETFIELD   10 0 5       ; R10 := R0["LayerType"]
+    9 [-]: MOVE       11 1         ; R11 := R1
+   10 [-]: CALL       8 4 1        ; R8(3 args, 0 results)
+   11 [-]: RETURN0                 ; return
+   12 [-]: GETFIELD   8 0 6        ; R8 := R0["MapSys"]
+   13 [-]: GETFIELD   8 8 7        ; R8 := R8["CppMapSystem"]
+   14 [-]: SELF       8 8 8k       ; R9 := R8; R8 := R8["QueryTagsData"]
+   15 [-]: MOVE       10 7         ; R10 := R7
+   16 [-]: MOVE       11 2         ; R11 := R2
+   17 [-]: MOVE       12 3         ; R12 := R3
+   18 [-]: MOVE       13 4         ; R13 := R4
+   19 [-]: MOVE       14 5         ; R14 := R5
+   20 [-]: CALL       8 7 1        ; R8(6 args, 0 results)
+   21 [-]: GETFIELD   8 0 6        ; R8 := R0["MapSys"]
+   22 [-]: GETFIELD   8 8 7        ; R8 := R8["CppMapSystem"]
+   23 [-]: GETFIELD   8 8 9        ; R8 := R8["QueryTagUIDsResult"]
+   24 [-]: LOADNIL    9 0          ; R9 to R9 := nil
+   25 [-]: GETTABUP   10 0 1       ; R10 := U0["_SP"]
+   26 [-]: GETFIELD   10 10 10     ; R10 := R10["SPUtil"]
+   27 [-]: GETFIELD   10 10 11     ; R10 := R10["ResetTable"]
+   28 [-]: GETUPVAL   11 1         ; R11 := U1
+   29 [-]: CALL       10 2 1       ; R10(1 args, 0 results)
+   30 [-]: LOADI      10 1         ; R10 := 1
+   31 [-]: SELF       11 8 12k     ; R12 := R8; R11 := R8["Num"]
+   32 [-]: CALL       11 2 2       ; R11(1 args, 1 results)
+   33 [-]: LOADI      12 1         ; R12 := 1
+   34 [-]: FORPREP    10 14        ; prepare R10..R13; if no iterations then goto 50
+   35 [-]: SELF       14 8 13k     ; R15 := R8; R14 := R8["Get"]
+   36 [-]: MOVE       16 13        ; R16 := R13
+   37 [-]: CALL       14 3 2       ; R14(2 args, 1 results)
+   38 [-]: MOVE       9 14         ; R9 := R14
+   39 [-]: GETUPVAL   14 1         ; R14 := U1
+   40 [-]: GETTABLE   14 14 9      ; R14 := R14[R9]
+   41 [-]: TEST       14 1         ; if not R14 == true then goto 43
+   42 [-]: JMP        6            ; goto 49
+   43 [-]: GETUPVAL   14 1         ; R14 := U1
+   44 [-]: SETTABLE   14 9 14k     ; R14[R9] := true
+   45 [-]: LEN        14 6         ; R14 := #R6
+   46 [-]: ADDI       14 14 1      ; R14 := R14 + 1
+   47 [-]: MMBINI     14 1 6       ; metamethod 6 of R14, 1
+   48 [-]: SETTABLE   6 14 9       ; R6[R14] := R9
+   49 [-]: FORLOOP    10 15        ; R10 += R12; if loop continues then R13 := R10; goto 35
+   50 [-]: RETURN0                 ; return
+
+; Function:        0_13
+; Defined at line: 207
+; #Upvalues:       2
+; #Parameters:     6
+; Is_vararg:       0
+; Max Stack Size:  15
+; #Constants:      13
+;   K0 = "MiniGridID"
+;   K1 = "MapSys"
+;   K2 = "CppMapSystem"
+;   K3 = "QueryMapMiniGridTagsData"
+;   K4 = "QueryTagUIDsResult"
+;   K5 = "_SP"
+;   K6 = "SPUtil"
+;   K7 = "ResetTable"
+;   K8 = "Num"
+;   K9 = "Get"
+;   K10 = true
+;   K11 = "pairs"
+;   K12 = "MiniMapTags"
+
+    0 [-]: GETFIELD   6 0 0        ; R6 := R0["MiniGridID"]
+    1 [-]: TEST       6 0          ; if not R6 == false then goto 3
+    2 [-]: JMP        39           ; goto 42
+    3 [-]: GETFIELD   6 0 1        ; R6 := R0["MapSys"]
+    4 [-]: GETFIELD   6 6 2        ; R6 := R6["CppMapSystem"]
+    5 [-]: SELF       6 6 3k       ; R7 := R6; R6 := R6["QueryMapMiniGridTagsData"]
+    6 [-]: GETFIELD   8 0 0        ; R8 := R0["MiniGridID"]
+    7 [-]: MOVE       9 1          ; R9 := R1
+    8 [-]: MOVE       10 2         ; R10 := R2
+    9 [-]: MOVE       11 3         ; R11 := R3
+   10 [-]: MOVE       12 4         ; R12 := R4
+   11 [-]: CALL       6 7 1        ; R6(6 args, 0 results)
+   12 [-]: GETFIELD   6 0 1        ; R6 := R0["MapSys"]
+   13 [-]: GETFIELD   6 6 2        ; R6 := R6["CppMapSystem"]
+   14 [-]: GETFIELD   6 6 4        ; R6 := R6["QueryTagUIDsResult"]
+   15 [-]: LOADNIL    7 0          ; R7 to R7 := nil
+   16 [-]: GETTABUP   8 0 5        ; R8 := U0["_SP"]
+   17 [-]: GETFIELD   8 8 6        ; R8 := R8["SPUtil"]
+   18 [-]: GETFIELD   8 8 7        ; R8 := R8["ResetTable"]
+   19 [-]: GETUPVAL   9 1          ; R9 := U1
+   20 [-]: CALL       8 2 1        ; R8(1 args, 0 results)
+   21 [-]: LOADI      8 1          ; R8 := 1
+   22 [-]: SELF       9 6 8k       ; R10 := R6; R9 := R6["Num"]
+   23 [-]: CALL       9 2 2        ; R9(1 args, 1 results)
+   24 [-]: LOADI      10 1         ; R10 := 1
+   25 [-]: FORPREP    8 14         ; prepare R8..R11; if no iterations then goto 41
+   26 [-]: SELF       12 6 9k      ; R13 := R6; R12 := R6["Get"]
+   27 [-]: MOVE       14 11        ; R14 := R11
+   28 [-]: CALL       12 3 2       ; R12(2 args, 1 results)
+   29 [-]: MOVE       7 12         ; R7 := R12
+   30 [-]: GETUPVAL   12 1         ; R12 := U1
+   31 [-]: GETTABLE   12 12 7      ; R12 := R12[R7]
+   32 [-]: TEST       12 1         ; if not R12 == true then goto 34
+   33 [-]: JMP        6            ; goto 40
+   34 [-]: GETUPVAL   12 1         ; R12 := U1
+   35 [-]: SETTABLE   12 7 10k     ; R12[R7] := true
+   36 [-]: LEN        12 5         ; R12 := #R5
+   37 [-]: ADDI       12 12 1      ; R12 := R12 + 1
+   38 [-]: MMBINI     12 1 6       ; metamethod 6 of R12, 1
+   39 [-]: SETTABLE   5 12 7       ; R5[R12] := R7
+   40 [-]: FORLOOP    8 15         ; R8 += R10; if loop continues then R11 := R8; goto 26
+   41 [-]: JMP        11           ; goto 53
+   42 [-]: GETTABUP   6 0 11       ; R6 := U0["pairs"]
+   43 [-]: GETFIELD   7 0 12       ; R7 := R0["MiniMapTags"]
+   44 [-]: CALL       6 2 5        ; R6(1 args, 4 results)
+   45 [-]: TFORPREP   6 4          ; goto 50
+   46 [-]: LEN        12 5         ; R12 := #R5
+   47 [-]: ADDI       12 12 1      ; R12 := R12 + 1
+   48 [-]: MMBINI     12 1 6       ; metamethod 6 of R12, 1
+   49 [-]: SETTABLE   5 12 10      ; R5[R12] := R10
+   50 [-]: TFORCALL   6 2          ; R10 to R11 := R6(R7, R8)
+   51 [-]: TFORLOOP   6 6          ; if R10 ~= nil then R8 := R10; goto 46
+   52 [-]: CLOSE      6            ; close upvalues and to-be-closed variables >= R6
+   53 [-]: RETURN     6 1 0        ; return R6 (0 values)
+
+; Function:        0_14
+; Defined at line: 227
+; #Upvalues:       1
+; #Parameters:     2
+; Is_vararg:       0
+; Max Stack Size:  9
+; #Constants:      2
+;   K0 = "pairs"
+;   K1 = "MiniMapTags"
+
+    0 [-]: GETTABUP   2 0 0        ; R2 := U0["pairs"]
+    1 [-]: GETFIELD   3 0 1        ; R3 := R0["MiniMapTags"]
+    2 [-]: CALL       2 2 5        ; R2(1 args, 4 results)
+    3 [-]: TFORPREP   2 4          ; goto 8
+    4 [-]: LEN        8 1          ; R8 := #R1
+    5 [-]: ADDI       8 8 1        ; R8 := R8 + 1
+    6 [-]: MMBINI     8 1 6        ; metamethod 6 of R8, 1
+    7 [-]: SETTABLE   1 8 6        ; R1[R8] := R6
+    8 [-]: TFORCALL   2 2          ; R6 to R7 := R2(R3, R4)
+    9 [-]: TFORLOOP   2 6          ; if R6 ~= nil then R4 := R6; goto 4
+   10 [-]: CLOSE      2            ; close upvalues and to-be-closed variables >= R2
+   11 [-]: RETURN     2 1 0        ; return R2 (0 values)
+
+===== END MAP LAYER BASE DISASSEMBLY =====
+
+DECOMPILATION
+-------------
+ExitCode: 0
+Stdout: Done.
+Stderr: 
+OutputBytes: 8092
+OutputLines: 208
+OutputSHA256: 9DA702FBCD06D53C26C6C20F011C366ADE63628C834C00B589C25614F7379AA1
+
+===== BEGIN lt_Common_Map_MapLayerBase LUA =====
+local lt_Common_Map_MapLayerBase = {}
+local TagClass = _SP.MakeClass("/Module/CommonSubModule/SubModule_Map/ModuleSystem/lt_Common_Map_TagInfo")
+local RecordQueryTagUIDMap = {}
+function lt_Common_Map_MapLayerBase:OnConstruct(MapID, LayerType)
+  self.MapSys = _SP.ModuleManager.CurrentModule.SubModules.MapSubModule.SubSystems.Map
+  self.MapID = MapID
+  self.LayerType = LayerType
+  self.ZoomLevel2GridID = {}
+  self.LayerTags = {}
+  self.MiniMapTags = {}
+  if not self.MapSys.SubModuleConfig.NoUseMiniGridLayers[self.LayerType] then
+    local MiniGridObj = self.MapSys.CppMapSystem:CreateMapMiniGrid()
+    MiniGridObj.CellSize = 5000
+    self.MiniGridID = MiniGridObj.GridID
+  end
+end
+function lt_Common_Map_MapLayerBase:MakeTagInfo(MapID, TagType, TagID, TagSign)
+  return TagClass.New(MapID, TagType, TagID, TagSign)
+end
+function lt_Common_Map_MapLayerBase:SetLayerTagData(TagType, TagID, TagParam)
+  local TagSign = TagParam.TagSign
+  local TagInfo = nil
+  local TagInfo_2
+  if self.LayerTags[TagSign] == nil then
+    TagInfo_2 = self:MakeTagInfo(self.MapID, TagType, TagID, TagSign)
+    self.LayerTags[TagInfo_2.TagSign] = TagInfo_2
+    TagInfo_2:UpdateParam(self.MapSys, TagParam)
+    self:OnAddToLayer(TagInfo_2)
+  else
+    TagInfo_2 = self.LayerTags[TagSign]
+    self:CheckNeedRefreshMiniGrid(TagInfo_2, TagParam)
+    TagInfo_2:UpdateParam(self.MapSys, TagParam)
+  end
+  if self.MiniMapTags[TagInfo_2.TagSign] then
+    self:UpdateTagInMiniMap(TagInfo_2)
+  else
+    self:TryAddTagToMiniMap(TagInfo_2)
+  end
+  return true
+end
+function lt_Common_Map_MapLayerBase:CheckNeedRefreshMiniGrid(TagInfo, TagParam)
+  if self.MiniGridID then
+    if self.MiniMapTags[TagInfo.TagSign] then
+      if TagParam.LocationX then
+        TagInfo.OldLocationX = TagInfo.LocationX
+        TagInfo.OldLocationY = TagInfo.LocationY
+        TagInfo.OldSizeX = TagInfo.SizeX
+        TagInfo.OldSizeY = TagInfo.SizeY
+        TagInfo.bNeedUpdateMiniMap = true
+      elseif TagParam.LocationY then
+        TagInfo.OldLocationX = TagInfo.LocationX
+        TagInfo.OldLocationY = TagInfo.LocationY
+        TagInfo.OldSizeX = TagInfo.SizeX
+        TagInfo.OldSizeY = TagInfo.SizeY
+        TagInfo.bNeedUpdateMiniMap = true
+      elseif TagParam.SizeX then
+        TagInfo.OldLocationX = TagInfo.LocationX
+        TagInfo.OldLocationY = TagInfo.LocationY
+        TagInfo.OldSizeX = TagInfo.SizeX
+        TagInfo.OldSizeY = TagInfo.SizeY
+        TagInfo.bNeedUpdateMiniMap = true
+      elseif TagParam.SizeY then
+        TagInfo.OldLocationX = TagInfo.LocationX
+        TagInfo.OldLocationY = TagInfo.LocationY
+        TagInfo.OldSizeX = TagInfo.SizeX
+        TagInfo.OldSizeY = TagInfo.SizeY
+        TagInfo.bNeedUpdateMiniMap = true
+      end
+      return
+    end
+    return
+  end
+end
+function lt_Common_Map_MapLayerBase:OnAddToLayer(TagInfo)
+  self.MapSys.TagUniqueMap[TagInfo.TagSign] = TagInfo
+  if TagInfo.SubRegionID then
+    self:HandleTagUnlock(TagInfo)
+  elseif TagInfo.UnlockCondition then
+    self:HandleTagUnlock(TagInfo)
+  end
+end
+function lt_Common_Map_MapLayerBase:TryAddTagToMiniMap(TagInfo)
+  if self.MapSys.bNeedSetTagInMiniMap then
+    if self.MapSys.TagType2Config[TagInfo.TagType].ShowInMiniMap then
+      self.MiniMapTags[TagInfo.TagSign] = TagInfo
+      if self.MiniGridID then
+        self.MapSys.CppMapSystem:SetTagToMapMiniGrid(self.MiniGridID, TagInfo.TagSign, TagInfo.LocationX, TagInfo.LocationY, TagInfo.SizeX, TagInfo.SizeY)
+      end
+      return
+    end
+    return
+  end
+end
+function lt_Common_Map_MapLayerBase:UpdateTagInMiniMap(TagInfo)
+  if self.MiniMapTags[TagInfo.TagSign] then
+    if TagInfo.bNeedUpdateMiniMap then
+      if self.MiniGridID then
+        self.MapSys.CppMapSystem:RemoveTagFromMiniGrid(self.MiniGridID, TagInfo.TagSign, TagInfo.OldLocationX, TagInfo.OldLocationY, TagInfo.OldSizeX, TagInfo.OldSizeY)
+        self.MapSys.CppMapSystem:SetTagToMapMiniGrid(self.MiniGridID, TagInfo.TagSign, TagInfo.LocationX, TagInfo.LocationY, TagInfo.SizeX, TagInfo.SizeY)
+      end
+      TagInfo.bNeedUpdateMiniMap = false
+      return
+    end
+    return
+  end
+end
+function lt_Common_Map_MapLayerBase:OnRemoveFromLayer(TagInfo)
+  if self.MiniMapTags[TagInfo.TagSign] then
+    self.MiniMapTags[TagInfo.TagSign] = nil
+    if self.MiniGridID then
+      self.MapSys.CppMapSystem:RemoveTagFromMiniGrid(self.MiniGridID, TagInfo.TagSign, TagInfo.LocationX, TagInfo.LocationY, TagInfo.SizeX, TagInfo.SizeY)
+    end
+  end
+  if self.MapSys.TagUniqueMap[TagInfo.TagSign] then
+    self.MapSys.TagUniqueMap[TagInfo.TagSign] = nil
+  end
+  if not TagInfo.bUnlock then
+    self.MapSys.MapTagUnlock:RemoveTagFromWaitUnlock(TagInfo)
+  end
+end
+function lt_Common_Map_MapLayerBase:RemoveLayerTagData(TagSign)
+  if self.LayerTags[TagSign] then
+    local TagInfo = self.LayerTags[TagSign]
+    self.LayerTags[TagSign] = nil
+    self:OnRemoveFromLayer(TagInfo)
+    return true
+  end
+  return false
+end
+function lt_Common_Map_MapLayerBase:HandleTagUnlock(TagInfo)
+  local MapTagUnlockSys = self.MapSys.MapTagUnlock
+  if not MapTagUnlockSys:IsRegionUnlock(TagInfo.TagType, TagInfo.SubRegionID) then
+    MapTagUnlockSys:SetTagToWaitRegionUnlock(TagInfo)
+    TagInfo.bUnlock = false
+  end
+  if not MapTagUnlockSys:IsConditionUnlock(TagInfo.UnlockCondition) then
+    MapTagUnlockSys:SetTagToWaitConditionUnlock(TagInfo)
+    TagInfo.bUnlock = false
+  end
+end
+function lt_Common_Map_MapLayerBase:BuildLayerGrids()
+  local CppMapSystem = self.MapSys.CppMapSystem
+  for Level, Cfg in pairs(self.MapSys.ZoomLevel2Config) do
+    local MapGridObj = CppMapSystem:CreateMapGrid()
+    MapGridObj.CellSize = Cfg.CellSize
+    MapGridObj.MaxDepth = Cfg.MaxDepth
+    MapGridObj.MaxLeafElements = Cfg.MaxLeafElements
+    self.ZoomLevel2GridID[Level] = MapGridObj.GridID
+  end
+  for TagUID, TagInfo in pairs(self.LayerTags) do
+    for Level_2, GridID in pairs(self.ZoomLevel2GridID) do
+      if TagInfo:IsInCurZoomLevel(self.MapSys, Level_2) then
+        if TagInfo:IsLocationValid() then
+          CppMapSystem:SetTagToGrid(GridID, TagUID, TagInfo.LocationX, TagInfo.LocationY, TagInfo.SizeX, TagInfo.SizeY)
+        end
+      end
+    end
+  end
+  for _k0, GridID_2 in pairs(self.ZoomLevel2GridID) do
+    CppMapSystem:BuildMapGrid(GridID_2)
+  end
+end
+function lt_Common_Map_MapLayerBase:RemoveAllGrid()
+  self.MapSys.CppMapSystem:DestroyAllMapGrid()
+  _SP.SPUtil.ResetTable(self.ZoomLevel2GridID)
+end
+function lt_Common_Map_MapLayerBase:QueryLayerTagsData(CurZoomLevel, PosX, PosY, SizeX, SizeY, OutTagUIDList)
+  local GridID = self.ZoomLevel2GridID[CurZoomLevel]
+  if GridID then
+    self.MapSys.CppMapSystem:QueryTagsData(GridID, PosX, PosY, SizeX, SizeY)
+    local TagUIDs = self.MapSys.CppMapSystem.QueryTagUIDsResult
+    local TagUID = nil
+    _SP.SPUtil.ResetTable(RecordQueryTagUIDMap)
+    for i = 1, TagUIDs:Num() do
+      local TagUID_2 = TagUIDs:Get(i)
+      if not RecordQueryTagUIDMap[TagUID_2] then
+        RecordQueryTagUIDMap[TagUID_2] = true
+        OutTagUIDList[#OutTagUIDList + 1] = TagUID_2
+      end
+    end
+    return
+  end
+  _SP.Logger.LogError("lt_Common_Map_MapLayerBase:QueryLayerTagsData no GridID, LayerType: %q, ZoomLevel: %q", self.LayerType, CurZoomLevel)
+end
+function lt_Common_Map_MapLayerBase:QueryLayerMiniMapTagData(PosX, PosY, SizeX, SizeY, OutTagUIDList)
+  if self.MiniGridID then
+    self.MapSys.CppMapSystem:QueryMapMiniGridTagsData(self.MiniGridID, PosX, PosY, SizeX, SizeY)
+    local TagUIDs = self.MapSys.CppMapSystem.QueryTagUIDsResult
+    local TagUID = nil
+    _SP.SPUtil.ResetTable(RecordQueryTagUIDMap)
+    for i = 1, TagUIDs:Num() do
+      local TagUID_2 = TagUIDs:Get(i)
+      if not RecordQueryTagUIDMap[TagUID_2] then
+        RecordQueryTagUIDMap[TagUID_2] = true
+        OutTagUIDList[#OutTagUIDList + 1] = TagUID_2
+      end
+    end
+  else
+    for TagUID_3, _v0 in pairs(self.MiniMapTags) do
+      OutTagUIDList[#OutTagUIDList + 1] = TagUID_3
+    end
+  end
+end
+function lt_Common_Map_MapLayerBase:QueryBattleRadarTagData(OutTagUIDList)
+  for TagUID, _v0 in pairs(self.MiniMapTags) do
+    OutTagUIDList[#OutTagUIDList + 1] = TagUID
+  end
+end
+return lt_Common_Map_MapLayerBase
+===== END lt_Common_Map_MapLayerBase LUA =====
+
+SUMMARY
+-------
+InputHashVerified: True
+DisassemblySuccess: True
+DecompilationSuccess: True
+OutputDirectory: /Users/denisrazuvaev/SilverPalaceMapInventory/map_layer_base_analysis_20261225_v14
+END OF REPORT
