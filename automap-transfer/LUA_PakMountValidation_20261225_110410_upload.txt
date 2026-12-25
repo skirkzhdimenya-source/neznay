@@ -1,0 +1,326 @@
+SILVER PALACE PAK MOUNT VALIDATION
+MODE=READ_ONLY
+TIMESTAMP=2026-12-25T11:04:10.625483+01:00
+
+APP_ROOT=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app
+PAK_ROOT=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/cookeddata/silverpalace/content/paks
+EXECUTABLE_SIZE=223521760
+EXECUTABLE_SHA256=978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b
+PAK_DIRECTORY_WRITABLE=True
+CONTAINER_FILES=31
+FILE=global.ucas | SUFFIX=.ucas | SIZE=4647008
+FILE=global.utoc | SUFFIX=.utoc | SIZE=1055
+FILE=pakchunk0-audioandmovie-iosclient.pak | SUFFIX=.pak | SIZE=440459198 | HEADER_HEX=000000000000000040df000000000000f7e40000000000000100000087253973d2d6d713e96a459d0395dd2b80c4bbb80100000049000000000000007adf0000 | TAIL_HEX=000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 | PAK_FOOTER_MAGIC_OFFSETS_FROM_TAIL=[308] | PAK_FOOTER_VERSION=11 | PAK_INDEX_OFFSET=439732721 | PAK_INDEX_SIZE=187632 | PAK_INDEX_RANGE_VALID=True
+FILE=pakchunk0-audioandmovie-iosclient.ucas | SUFFIX=.ucas | SIZE=64
+FILE=pakchunk0-audioandmovie-iosclient.utoc | SUFFIX=.utoc | SIZE=249
+FILE=pakchunk0-chapter0-iosclient.pak | SUFFIX=.pak | SIZE=365 | HEADER_HEX=68c0b81a4bcd17d3b5a8da7c43f82509586a2d80fb6a97e254230d2575d4fe3f2b8ac2217cdf95b714d840e68b3f4529d29f8ff745b4f7214ade62ae8db4d51c | TAIL_HEX=000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 | PAK_FOOTER_MAGIC_OFFSETS_FROM_TAIL=[161] | PAK_FOOTER_VERSION=11 | PAK_INDEX_OFFSET=0 | PAK_INDEX_SIZE=112 | PAK_INDEX_RANGE_VALID=True
+FILE=pakchunk0-chapter0-iosclient.ucas | SUFFIX=.ucas | SIZE=340443136
+FILE=pakchunk0-chapter0-iosclient.utoc | SUFFIX=.utoc | SIZE=1318572
+FILE=pakchunk0-extern-iosclient.pak | SUFFIX=.pak | SIZE=365 | HEADER_HEX=b625866cbb03d0c7f109ccbab9b7e963586a2d80fb6a97e254230d2575d4fe3f2b8ac2217cdf95b714d840e68b3f4529d29f8ff745b4f7214ade62ae8db4d51c | TAIL_HEX=000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 | PAK_FOOTER_MAGIC_OFFSETS_FROM_TAIL=[161] | PAK_FOOTER_VERSION=11 | PAK_INDEX_OFFSET=0 | PAK_INDEX_SIZE=112 | PAK_INDEX_RANGE_VALID=True
+FILE=pakchunk0-extern-iosclient.ucas | SUFFIX=.ucas | SIZE=1127301120
+FILE=pakchunk0-extern-iosclient.utoc | SUFFIX=.utoc | SIZE=4811079
+FILE=pakchunk0-hugin-iosclient.pak | SUFFIX=.pak | SIZE=365 | HEADER_HEX=175d55ce57036f75a9c84e595484e4a4586a2d80fb6a97e254230d2575d4fe3f2b8ac2217cdf95b714d840e68b3f4529d29f8ff745b4f7214ade62ae8db4d51c | TAIL_HEX=000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 | PAK_FOOTER_MAGIC_OFFSETS_FROM_TAIL=[161] | PAK_FOOTER_VERSION=11 | PAK_INDEX_OFFSET=0 | PAK_INDEX_SIZE=112 | PAK_INDEX_RANGE_VALID=True
+FILE=pakchunk0-hugin-iosclient.ucas | SUFFIX=.ucas | SIZE=130596864
+FILE=pakchunk0-hugin-iosclient.utoc | SUFFIX=.utoc | SIZE=458918
+FILE=pakchunk0-logicres-iosclient.pak | SUFFIX=.pak | SIZE=365 | HEADER_HEX=1066a1e9bc2be992a3817a5964f66c60586a2d80fb6a97e254230d2575d4fe3f2b8ac2217cdf95b714d840e68b3f4529d29f8ff745b4f7214ade62ae8db4d51c | TAIL_HEX=000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 | PAK_FOOTER_MAGIC_OFFSETS_FROM_TAIL=[161] | PAK_FOOTER_VERSION=11 | PAK_INDEX_OFFSET=0 | PAK_INDEX_SIZE=112 | PAK_INDEX_RANGE_VALID=True
+FILE=pakchunk0-logicres-iosclient.ucas | SUFFIX=.ucas | SIZE=88801280
+FILE=pakchunk0-logicres-iosclient.utoc | SUFFIX=.utoc | SIZE=3366508
+FILE=pakchunk0-munin-iosclient.pak | SUFFIX=.pak | SIZE=365 | HEADER_HEX=e583e49f30f647853cba89ee1ec338fd586a2d80fb6a97e254230d2575d4fe3f2b8ac2217cdf95b714d840e68b3f4529d29f8ff745b4f7214ade62ae8db4d51c | TAIL_HEX=000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 | PAK_FOOTER_MAGIC_OFFSETS_FROM_TAIL=[161] | PAK_FOOTER_VERSION=11 | PAK_INDEX_OFFSET=0 | PAK_INDEX_SIZE=112 | PAK_INDEX_RANGE_VALID=True
+FILE=pakchunk0-munin-iosclient.ucas | SUFFIX=.ucas | SIZE=131104768
+FILE=pakchunk0-munin-iosclient.utoc | SUFFIX=.utoc | SIZE=606086
+FILE=pakchunk0-project-iosclient.pak | SUFFIX=.pak | SIZE=940396841 | HEADER_HEX=00000000000000004a000000000000004a000000000000000000000032f9498f20e59b4bed3e6643cd00abefde84a0f8010000000085f9d75e6d0575623b8d45 | TAIL_HEX=000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 | PAK_FOOTER_MAGIC_OFFSETS_FROM_TAIL=[308] | PAK_FOOTER_VERSION=11 | PAK_INDEX_OFFSET=938734748 | PAK_INDEX_SIZE=311552 | PAK_INDEX_RANGE_VALID=True
+FILE=pakchunk0-project-iosclient.ucas | SUFFIX=.ucas | SIZE=97701424
+FILE=pakchunk0-project-iosclient.utoc | SUFFIX=.utoc | SIZE=1800732
+FILE=pakchunk0-tabledata-iosclient.pak | SUFFIX=.pak | SIZE=104139406 | HEADER_HEX=000000000000000086010000000000008601000000000000000000001e3dd85c7ad97f3baf55aad0009ade02f43f1ae601000000000b043fbe0fc9f6080eee31 | TAIL_HEX=000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 | PAK_FOOTER_MAGIC_OFFSETS_FROM_TAIL=[308] | PAK_FOOTER_VERSION=11 | PAK_INDEX_OFFSET=98789521 | PAK_INDEX_SIZE=1181984 | PAK_INDEX_RANGE_VALID=True
+FILE=pakchunk0-tabledata-iosclient.ucas | SUFFIX=.ucas | SIZE=64
+FILE=pakchunk0-tabledata-iosclient.utoc | SUFFIX=.utoc | SIZE=249
+FILE=pakchunk0-uijson-iosclient.pak | SUFFIX=.pak | SIZE=6603733 | HEADER_HEX=0000000000000000400c000000000000d9c60000000000000100000091c5c1f9e32dd284c6f676048e09df7b51b0ff93010000004900000000000000800c0000 | TAIL_HEX=000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 | PAK_FOOTER_MAGIC_OFFSETS_FROM_TAIL=[308] | PAK_FOOTER_VERSION=11 | PAK_INDEX_OFFSET=6350456 | PAK_INDEX_SIZE=56688 | PAK_INDEX_RANGE_VALID=True
+FILE=pakchunk0-uijson-iosclient.ucas | SUFFIX=.ucas | SIZE=64
+FILE=pakchunk0-uijson-iosclient.utoc | SUFFIX=.utoc | SIZE=249
+FILE=pakchunk0_scriptrelease-iosclient.pak | SUFFIX=.pak | SIZE=18901094 | HEADER_HEX=00000000000000005005000000000000330a0000000000000100000065c2689791517bd0785bc4e798bdf885f416d37e0100000049000000000000008c050000 | TAIL_HEX=000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 | PAK_FOOTER_MAGIC_OFFSETS_FROM_TAIL=[308] | PAK_FOOTER_VERSION=11 | PAK_INDEX_OFFSET=18385897 | PAK_INDEX_SIZE=130832 | PAK_INDEX_RANGE_VALID=True
+FILE=version.txt | SUFFIX=.txt | SIZE=16
+
+CONTAINER_PAIRING
+STEM=global FILES=.ucas,.utoc
+STEM=pakchunk0-audioandmovie-iosclient FILES=.pak,.ucas,.utoc
+STEM=pakchunk0-chapter0-iosclient FILES=.pak,.ucas,.utoc
+STEM=pakchunk0-extern-iosclient FILES=.pak,.ucas,.utoc
+STEM=pakchunk0-hugin-iosclient FILES=.pak,.ucas,.utoc
+STEM=pakchunk0-logicres-iosclient FILES=.pak,.ucas,.utoc
+STEM=pakchunk0-munin-iosclient FILES=.pak,.ucas,.utoc
+STEM=pakchunk0-project-iosclient FILES=.pak,.ucas,.utoc
+STEM=pakchunk0-tabledata-iosclient FILES=.pak,.ucas,.utoc
+STEM=pakchunk0-uijson-iosclient FILES=.pak,.ucas,.utoc
+STEM=pakchunk0_scriptrelease-iosclient FILES=.pak
+STEM=version FILES=.txt
+
+SCRIPT_RELEASE_PAK=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/cookeddata/silverpalace/content/paks/pakchunk0_scriptrelease-iosclient.pak
+SCRIPT_RELEASE_SHA256=96ab919112abb3e85e703426e102d82897321f8a8bed0bc77e60a29c7f896b4e
+
+GLOBAL_UTOC_SIZE=1055
+GLOBAL_UTOC_SHA256=715a5b1dbac6f243466cbaa43a86136b30c264f7623212c1b89b4f95a51a3227
+GLOBAL_UTOC_PRINTABLE_STRINGS=-==--==--==--==-
+
+EXECUTABLE_PAK_LOADING_STRINGS
+MATCHED_STRINGS=250
+EXE_STRING=APMGPBMessageSignatureProtocol
+EXE_STRING=CDNSignature
+EXE_STRING=T@"NSDecimalNumber",&,N,V_rewardAmount
+EXE_STRING=CDNSignatureFromFields:
+EXE_STRING=T@"NSString",R,N,V_CDNSignature
+EXE_STRING=_CDNSignature
+EXE_STRING=_rewardAmount
+EXE_STRING=exchangeAmount:fromCurrency:toCurrency:shouldReport:
+EXE_STRING=initWithRewardId:rewardName:rewardAmount:isCompletedView:
+EXE_STRING=initWithStatus:data:maxAge:metadata:CDNConfigTTL:CDNToken:CDNSignature:error:
+EXE_STRING=initWithUnsignedInt:
+EXE_STRING=initWithUnsignedLongLong:
+EXE_STRING=instanceMethodSignatureForSelector:
+EXE_STRING=invocationWithMethodSignature:
+EXE_STRING=isConfigurationValidWithConfiguration:CDNSignature:CDNToken:devKey:validationResult:
+EXE_STRING=logProductItem:availability:condition:description:imageLink:link:title:priceAmount:currency:gtin:mpn:brand:parameters:
+EXE_STRING=methodSignatureForSelector:
+EXE_STRING=numberWithUnsignedChar:
+EXE_STRING=numberWithUnsignedInt:
+EXE_STRING=numberWithUnsignedInteger:
+EXE_STRING=numberWithUnsignedLong:
+EXE_STRING=numberWithUnsignedLongLong:
+EXE_STRING=numberWithUnsignedShort:
+EXE_STRING=pakcketWithpayload:
+EXE_STRING=requestRemainPaymentAmount:success:failure:
+EXE_STRING=rewardAmount
+EXE_STRING=sendPayEvaluateTracking:paymentInfo:amountCents:result:error:
+EXE_STRING=setPaymentStatus:orderId:paySource:payCurrency:payAmount:userLevel:payEnvId:payProductDetail:
+EXE_STRING=setRewardAmount:
+EXE_STRING=signatureForData:withCredential:err:
+EXE_STRING=signatureWithMessage:key:platform:version:token:
+EXE_STRING=signatureWithObjCTypes:
+EXE_STRING=unsignedCharValue
+EXE_STRING=unsignedIntValue
+EXE_STRING=unsignedIntegerValue
+EXE_STRING=unsignedIntegerValue:
+EXE_STRING=unsignedLongLongIntForColumn:
+EXE_STRING=unsignedLongLongIntForColumnIndex:
+EXE_STRING=unsignedLongLongValue
+EXE_STRING=unsignedLongValue
+EXE_STRING=unsignedShortValue
+EXE_STRING=af-sdk-signature
+EXE_STRING=Af-Signature
+EXE_STRING=https://%@ars.%@/api/v3.0/ios/validate_signed_subscription?app_id=id%@
+EXE_STRING=https://%@viap.%@/api/v3.0/ios/validate_signed_purchase?app_id=id%@
+EXE_STRING=signature
+EXE_STRING=StoreKit2 signed transaction data is empty
+EXE_STRING=X-TT-Signature
+EXE_STRING=amount
+EXE_STRING=crash_info_signature
+EXE_STRING=int onUnsignedIntegerElement(const char *const, const uint64_t, void *const)
+EXE_STRING=pay_amount_usd
+EXE_STRING=pay_amount
+EXE_STRING=tsum_amount_sr
+EXE_STRING=tsum_amount_ssr
+EXE_STRING=tsum_amount_all
+EXE_STRING=tsum_amount_2
+EXE_STRING=tsum_amount_1
+EXE_STRING=tsum_amount_6
+EXE_STRING=tsum_amount_5
+EXE_STRING=tsum_amount_4
+EXE_STRING=tsum_amount_3
+EXE_STRING=tsum_amount_n
+EXE_STRING=tsum_amount_r
+EXE_STRING=remainPaymentAmount
+EXE_STRING=amount_cents
+EXE_STRING=Anda harus menyetujui {userAgreement} dan {privacyPolicy} sebelum mendaftar. Apakah Anda setuju?
+EXE_STRING=amountCents
+EXE_STRING=fb_product_price_amount
+EXE_STRING=$,amount,price,total
+EXE_STRING=id_token,token_or_nonce,signed_request,graph_domain,user_token_nonce
+EXE_STRING=In order to validate a domain name for self signed certificates, you MUST use pinning.
+EXE_STRING=nullptr != BN_bin2bn(reinterpret_cast<const unsigned char*>(bytes.data()), bytes.size(), bn_.get())
+EXE_STRING=pkcs7-signedData
+EXE_STRING=pkcs7-signedAndEnvelopedData
+EXE_STRING=countersignature
+EXE_STRING=id-smime-mod-ets-eSignature-88
+EXE_STRING=id-smime-mod-ets-eSignature-97
+EXE_STRING=id-smime-aa-signatureType
+EXE_STRING=id-alg-noSignature
+EXE_STRING=rsaSignature
+EXE_STRING=personalSignature
+EXE_STRING=setct-PIDataUnsigned
+EXE_STRING=setct-PIDualSignedTBE
+EXE_STRING=setct-PIUnsignedTBE
+EXE_STRING=ICC or token signature
+EXE_STRING=secure device signature
+EXE_STRING=PKCS #7 SIGNED DATA
+EXE_STRING=Digital Signature
+EXE_STRING=digitalSignature
+EXE_STRING=unable to decrypt certificate's signature
+EXE_STRING=unable to decrypt CRL's signature
+EXE_STRING=certificate signature failure
+EXE_STRING=CRL signature failure
+EXE_STRING=self signed certificate
+EXE_STRING=self signed certificate in certificate chain
+EXE_STRING=key usage does not include digital signature
+EXE_STRING=unsigned
+EXE_STRING=signed char
+EXE_STRING=unsigned char
+EXE_STRING=unsigned short
+EXE_STRING=unsigned int
+EXE_STRING=unsigned long
+EXE_STRING=unsigned long long
+EXE_STRING=unsigned __int128
+EXE_STRING=US/Mountain
+EXE_STRING=unassigned
+EXE_STRING=tailoring relative to an unassigned code point not supported
+EXE_STRING=PNG unsigned integer out of range
+EXE_STRING=q-sign-algorithm=sha1&q-ak=%@&q-sign-time=%@&q-key-time=%@&q-header-list=%@&q-url-param-list=%@&q-signature=%@
+EXE_STRING=TAPMCOSAuthentationCreator signatureForData error, secretID is nil
+EXE_STRING=TAPMCOSAuthentationCreator signatureForData error, secretKey is nil
+EXE_STRING=TAPMCOSAuthentationCreator signatureForData error, urlrequest is nil
+EXE_STRING=APMGPBMessageSignatureProtocol
+EXE_STRING=SignatureAlgorithms
+EXE_STRING=ClientSignatureAlgorithms
+EXE_STRING=bad signature
+EXE_STRING=no certificate assigned
+EXE_STRING=no private key assigned
+EXE_STRING=no shared signature algorithms
+EXE_STRING=no suitable signature algorithm
+EXE_STRING=signature algorithms error
+EXE_STRING=signature for non signing certificate
+EXE_STRING=wrong signature length
+EXE_STRING=wrong signature size
+EXE_STRING=wrong signature type
+EXE_STRING=unknown signature algorithm
+EXE_STRING=signatureAlgorithm
+EXE_STRING=cms_get0_signed
+EXE_STRING=cms_signed_data_init
+EXE_STRING=content type not signed data
+EXE_STRING=not a signed receipt
+EXE_STRING=no matching signature
+EXE_STRING=i2o_SCT_signature
+EXE_STRING=o2i_SCT_signature
+EXE_STRING=SCT_set1_signature
+EXE_STRING=SCT_set_signature_nid
+EXE_STRING=sct invalid signature
+EXE_STRING=unrecognized signature nid
+EXE_STRING=%*sSigned Certificate Timestamp:
+EXE_STRING=%*sSignature :
+EXE_STRING=request not signed
+EXE_STRING=signature failure
+EXE_STRING=do_pkcs7_signed_attrib
+EXE_STRING=PKCS7_add_signature
+EXE_STRING=PKCS7_signatureVerify
+EXE_STRING=invalid signed data type
+EXE_STRING=no signatures on data
+EXE_STRING=pkcs7 add signature error
+EXE_STRING=unsupported signature type
+EXE_STRING=TS_RESP_verify_signature
+EXE_STRING=pkcs7 add signed attr error
+EXE_STRING=Suite B: invalid signature algorithm
+EXE_STRING=CA signature digest algorithm too weak
+EXE_STRING=unsigned overflow
+EXE_STRING=E2007030220:Previous mount process is still working.
+EXE_STRING=accepting self-signed certificate (verify_callback)
+EXE_STRING=FTextLocalizationManager::OnPakFileMounted
+EXE_STRING=./Runtime/Core/Private/Misc/SPBasePakStager.cpp
+EXE_STRING=QuickMountingPaks
+EXE_STRING=SkewAmount
+EXE_STRING=SignedVolume
+EXE_STRING=ConnectionGraphContactAmount
+EXE_STRING=RequireContactAmount
+EXE_STRING=FieldValueChangedDynamicDelegate__DelegateSignature
+EXE_STRING=OnPreChangeDynamic__DelegateSignature
+EXE_STRING=OnChangeDynamic__DelegateSignature
+EXE_STRING=./Runtime/PakFile/Private/FilePackageStore.cpp
+EXE_STRING=./Runtime/PakFile/Private/GenericPlatformIoDispatcher.cpp
+EXE_STRING=./Runtime/PakFile/Private/IoDispatcherFileBackend.cpp
+EXE_STRING=./Runtime/PakFile/Private/IPlatformFilePak.cpp
+EXE_STRING=PakFile_SerilizeTrailer
+EXE_STRING=PakFile_LoadLegacy
+EXE_STRING=PakFile_LoadPrimaryIndex
+EXE_STRING=PakFile_HashPrimaryIndex
+EXE_STRING=PakFile_SerializeEncodedEntries
+EXE_STRING=PakFile_SerializeUnencodedEntries
+EXE_STRING=PakFile_LoadPathHashIndex
+EXE_STRING=PakFile_HashPathHashIndex
+EXE_STRING=PakFile_SerializePathHashIndex
+EXE_STRING=PakFile_SerializePrunedDirectoryIndex
+EXE_STRING=PakFile_LoadDirectoryIndex
+EXE_STRING=PakFile_HashDirectoryIndex
+EXE_STRING=PakFile_SerializeDirectoryIndex
+EXE_STRING=FPakPlatformFile::Initialize
+EXE_STRING=*.pak
+EXE_STRING=Pak_Mount
+EXE_STRING=./Runtime/PakFile/Private/SignedArchiveReader.cpp
+EXE_STRING=Runtime/PakFile/Public/IPlatformFilePak.h
+EXE_STRING=./Runtime/Experimental/IoStoreOnDemand/Private/CoreHttp/LatencyTesting.cpp
+EXE_STRING=./Runtime/Experimental/IoStoreOnDemand/Private/DistributionEndpoints.cpp
+EXE_STRING=./Runtime/Experimental/IoStoreOnDemand/Private/IoStoreOnDemand.cpp
+EXE_STRING=./Runtime/Experimental/IoStoreOnDemand/Private/JournaledCache.cpp
+EXE_STRING=./Runtime/Experimental/IoStoreOnDemand/Private/OnDemandHttpClient.cpp
+EXE_STRING=./Runtime/Experimental/IoStoreOnDemand/Private/OnDemandIoDispatcherBackend.cpp
+EXE_STRING=OnImageWriteComplete__DelegateSignature
+EXE_STRING=/Script/HeadMountedDisplay
+EXE_STRING=EXRSystemFlags::IsHeadMounted
+EXE_STRING=EXRTrackedDeviceType::HeadMountedDisplay
+EXE_STRING=InstancePointDamageSignature__DelegateSignature
+EXE_STRING=InstanceRadialDamageSignature__DelegateSignature
+EXE_STRING=CompiledSignature
+EXE_STRING=TrackSignatureToTrackIdentifier
+EXE_STRING=TrackSignatureToTrackIdentifier_Key
+EXE_STRING=SequenceSignature
+EXE_STRING=SubSectionSignature
+EXE_STRING=OnMovieSceneSequencePlayerEvent__DelegateSignature
+EXE_STRING=Signature
+EXE_STRING=OnChaosPhysicsCollision__DelegateSignature
+EXE_STRING=OnChaosCollisionEvents__DelegateSignature
+EXE_STRING=OnChaosBreakingEvents__DelegateSignature
+EXE_STRING=OnChaosTrailingEvents__DelegateSignature
+EXE_STRING=OnChaosRemovalEvents__DelegateSignature
+EXE_STRING=OnChaosBreakEvent__DelegateSignature
+EXE_STRING=OnChaosRemovalEvent__DelegateSignature
+EXE_STRING=OnChaosCrumblingEvent__DelegateSignature
+EXE_STRING=OnGeometryCollectionFullyDecayedEvent__DelegateSignature
+EXE_STRING=OnGeometryCollectionRootMovedEvent__DelegateSignature
+EXE_STRING=NotifyGeometryCollectionPhysicsStateChange__DelegateSignature
+EXE_STRING=NotifyGeometryCollectionPhysicsLoadingStateChange__DelegateSignature
+EXE_STRING=OnMontagePlayDelegate__DelegateSignature
+EXE_STRING=OnConstraintAddedToSystem__DelegateSignature
+EXE_STRING=OnConstraintRemovedFromSystem__DelegateSignature
+EXE_STRING=OnConstraintAdded__DelegateSignature
+EXE_STRING=OnConstraintRemoved__DelegateSignature
+EXE_STRING=SectionSignature
+EXE_STRING=MovieSceneActorPredictionResult__DelegateSignature
+EXE_STRING=MovieSceneActorPredictionFailure__DelegateSignature
+EXE_STRING=GetText__DelegateSignature
+EXE_STRING=OnWidgetAnimationPlaybackStatusChanged__DelegateSignature
+EXE_STRING=WidgetAnimationDynamicEvent__DelegateSignature
+EXE_STRING=WidgetAnimationDynamicEvents__DelegateSignature
+EXE_STRING=CustomWidgetNavigationDelegate__DelegateSignature
+EXE_STRING=WidgetAnimationResult__DelegateSignature
+EXE_STRING=DownloadImageDelegate__DelegateSignature
+EXE_STRING=OnButtonClickedEvent__DelegateSignature
+EXE_STRING=OnButtonPressedEvent__DelegateSignature
+EXE_STRING=OnButtonReleasedEvent__DelegateSignature
+EXE_STRING=OnButtonHoverEvent__DelegateSignature
+EXE_STRING=OnCheckBoxComponentStateChanged__DelegateSignature
+EXE_STRING=OnSelectionChangedEvent__DelegateSignature
+EXE_STRING=OnOpeningEvent__DelegateSignature
+EXE_STRING=GenerateWidgetEvent__DelegateSignature
+EXE_STRING=OnEditableTextChangedEvent__DelegateSignature
+EXE_STRING=OnEditableTextCommittedEvent__DelegateSignature
+EXE_STRING=OnEditableTextBoxChangedEvent__DelegateSignature
+EXE_STRING=OnEditableTextBoxCommittedEvent__DelegateSignature
+EXE_STRING=OnExpandableAreaExpansionChanged__DelegateSignature
+EXE_STRING=OnKeySelected__DelegateSignature
+EXE_STRING=OnIsSelectingKeyChanged__DelegateSignature
+
+PROJECT_AND_TOOL_DISCOVERY
+TOOL_PROJECT_MATCHES=0
+
+CONFIG_FILES
+CONFIG_MATCHES_FOUND=0
+
+GAME_FILES_MODIFIED=False
+GAME_MEMORY_MODIFIED=False
+RESULT=PAK_MOUNT_VALIDATION
+RUN_STATUS=PASS
