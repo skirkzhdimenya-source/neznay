@@ -236,3 +236,23 @@ Existing `SilverPalace_sCSM_M_MapDecompiledV10_20261225_160241.txt`, function `s
 
 ### Current conclusion / next investigation
 If far-away chests do not appear when the BigMap viewport is moved over their location, the likely issue is earlier than the BigMap query/render pipeline: those objects may not yet be registered in `MapSys.WorldMaps/LayerTags/TagUniqueMap`, may be removed by the collection/world-instance system, or may be assigned a different map/layer/zoom configuration. The next source to inspect is the existing local decompilation of `s_BW_CO_WorldCollectionSystem` at `~/SilverPalaceMapInventory/map_image_probe/lua_bytecode_analysis_20261225_v8/s_BW_CO_WorldCollectionSystem.luac.decompiled.lua`, particularly its collection-object discovery, map tag registration/removal, instance/system registration, and calls to `SetCollectionObjectMapTag` / `SetTagData` / `RemoveTagData`. Do not re-investigate `IsNeedRefreshTag` or `MapLayerBase` from scratch; the evidence above is already confirmed.
+## Proposed SetTagData tracing probe — review notes (2026-12-25)
+
+The suggested instrumentation point is valid: wrapping `s_CSM_M_Map.SetTagData` for `TagType == 41` and `Param.IconID == 101033` should expose the Lua caller stack for the chest/mailbox icon tag writes.
+
+Do not rely on two unverified meanings in the first draft:
+- `TagParam.SystemIndex` is not part of the confirmed `SetTagData(MapID, TagType, TagID, TagParam)` signature and may be absent. Log it only as an optional raw field; the traceback is the primary way to identify the calling system.
+- `self.bNeedSetTagInMiniMap == false` does not prove that BigMap is open. The confirmed Map code only shows that when `bNeedSetTagInMiniMap` is true, `SetTagData` adds `TagParam.bStreaming = true`. Log the raw value as `needMiniMap` and `param.bStreaming`; do not label it `bigMap` until call sites are verified.
+
+Suggested bounded probe (avoid logging every chest forever): capture the first 8–12 matching calls, log mapId/tagId, iconId, optional `param.SystemIndex`, `param.bStreaming`, raw `self.bNeedSetTagInMiniMap`, and `debug.traceback('', 2)`. Do not deduplicate solely by `tostring(param.SystemIndex)`: if it is nil, all calls collapse to one `nil` entry and important later call stacks will be lost.
+
+Also keep the distinction between the confirmed MapStreaming callbacks and any separate BigMap broadcast path:
+- In the decompiled `s_CSM_M_MapStreaming`, `SetDelegateBroadcast(SystemIndex, InstanceIDs)` sets `bNeedTagStreaming = true` and invokes `SetTagNotifyMap[SystemIndex]:Broadcast(false, InstanceIDs)`.
+- `RemoveDelegateBroadcast` invokes `RemoveTagNotifyMap[SystemIndex]:Broadcast(InstanceIDs)` while the same temporary `bNeedTagStreaming` flag is set.
+- No `Broadcast(true, {})` call was found in this module. Such a broadcast may exist elsewhere, but it must be located in the caller/source before using it as a premise.
+
+Diagnostic interpretation:
+- If a matching `SetTagData` traceback appears while approaching/activating a chest, it identifies the system callback that produces currently loaded object's map tag.
+- If opening BigMap produces additional matching SetTagData calls, compare their call stacks and raw flags against the nearby-object calls.
+- If opening BigMap produces no matching calls, that does not alone prove the system cannot enumerate all objects; it may use another API or be invoked through another delegate. Then inspect the exact `SetTagNotifyMap` registrations and `InstanceSystemModule` callback path.
+- The current objective is to determine whether the collection system can enumerate the full world set or only currently instantiated/streamed objects, without assuming that a remembered/seen-object cache is necessary until the source API is understood.
