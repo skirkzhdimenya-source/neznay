@@ -702,3 +702,21 @@ Added V13 exporter for the next dependency:
 - Reuses the verified read-only V7 PAK/footer/key mount path and exports only `lt_Common_Map_MapLayerBase.luac` to a separate V13 output directory.
 
 Next: inspect `QueryLayerTagsData`, zoom visibility, grid indexing and viewport tests to ensure the eventual BigMap exception does not bypass normal map selection behavior.
+
+
+## MapLayerBase dependency export — 2026-12-25 16:10
+
+V13 report: `archive/reports/SilverPalace_LuaMapLayerBaseExportV13_20261225_160944.txt`.
+
+Confirmed:
+- The V13 read-only exporter mounted all 29 candidate Script Release PAKs after validating all 29 custom footers.
+- `lt_Common_Map_MapLayerBase.luac` was found in the app-bundle AppBundle_ScriptRelease PAK.
+- Exported size: 6,675 bytes; SHA-256: `70C4C1B9E00B54EF025B957995A314E00553D283E47DB29BC053B8BC91A85588`.
+- No copies were found in the 28 downloaded Script Release PAK candidates.
+
+Added V14:
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaMapLayerBaseAnalysisV14.cs`
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaMapLayerBaseAnalysisV14.csproj`
+- V14 verifies the V13 chunk hash, then runs the pinned Lua 5.4 disassembler and decompiler and packages both complete outputs in a report.
+
+Next: inspect `QueryLayerTagsData`, zoom visibility, grid indexing and viewport tests. Keep all existing candidate filtering intact when assessing the one-tag BigMap visibility exception.
