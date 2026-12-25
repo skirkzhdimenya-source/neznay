@@ -1,0 +1,2093 @@
+SILVER PALACE MAP CORE FUNCTIONS
+MODE=READ_ONLY
+TIMESTAMP=2026-12-25T10:09:18.236394+01:00
+IDA_INPUT_PATH=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+IDA_IMAGEBASE=0x100000000
+IDA_INPUT_SHA256=978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b
+EXPECTED_SHA256=978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b
+BINARY_IDENTITY_MATCH=True
+HEX_RAYS_AVAILABLE=True
+
+TARGET_FUNCTIONS_FOUND=13
+TARGET_FUNCTIONS_EXPECTED=13
+MISSING_TARGETS=NONE
+
+==============================================================================
+TARGET=USPMapSystem_QueryTagsData
+EA=0x1073fb914
+FUNC_START=0x1073fb914
+FUNC_END=0x1073fbad0
+FUNC_SIZE=444
+CALLER_XREF_COUNT=1
+CALLER REF=0x10615b238 FUNC_START=0x10615b0a4 FUNC=USPMapSystem_Lua_QueryTagsData
+DIRECT_CODE_REFERENCE_COUNT=15
+CALL AT=0x1073fb950 TARGET=0x1073fb968 TARGET_FUNC=0x1073fb914 NAME=USPMapSystem_QueryTagsData
+CALL AT=0x1073fb960 TARGET=0x1073fb984 TARGET_FUNC=0x1073fb914 NAME=USPMapSystem_QueryTagsData
+CALL AT=0x1073fb964 TARGET=0x1073fba8c TARGET_FUNC=0x1073fb914 NAME=USPMapSystem_QueryTagsData
+CALL AT=0x1073fb970 TARGET=0x100f9f2fc TARGET_FUNC=0x100f9f2fc NAME=sub_100F9F2FC
+CALL AT=0x1073fb9c4 TARGET=0x1073fb9d8 TARGET_FUNC=0x1073fb914 NAME=USPMapSystem_QueryTagsData
+CALL AT=0x1073fb9d0 TARGET=0x1073fb9b8 TARGET_FUNC=0x1073fb914 NAME=USPMapSystem_QueryTagsData
+CALL AT=0x1073fb9e8 TARGET=0x1073fb9fc TARGET_FUNC=0x1073fb914 NAME=USPMapSystem_QueryTagsData
+CALL AT=0x1073fb9f4 TARGET=0x1073fb9dc TARGET_FUNC=0x1073fb914 NAME=USPMapSystem_QueryTagsData
+CALL AT=0x1073fba4c TARGET=0x1073f94d0 TARGET_FUNC=0x1073f94d0 NAME=sub_1073F94D0
+CALL AT=0x1073fba58 TARGET=0x1073fba7c TARGET_FUNC=0x1073fb914 NAME=USPMapSystem_QueryTagsData
+CALL AT=0x1073fba6c TARGET=0x1073f9e00 TARGET_FUNC=0x1073f9e00 NAME=sub_1073F9E00
+CALL AT=0x1073fba74 TARGET=0x1073fba60 TARGET_FUNC=0x1073fb914 NAME=USPMapSystem_QueryTagsData
+CALL AT=0x1073fba7c TARGET=0x1073fbab4 TARGET_FUNC=0x1073fb914 NAME=USPMapSystem_QueryTagsData
+CALL AT=0x1073fba84 TARGET=0x100feb898 TARGET_FUNC=0x100feb898 NAME=__ZdlPv_0
+CALL AT=0x1073fbab0 TARGET=0x10106fb24 TARGET_FUNC=0x10106fb24 NAME=sub_10106FB24
+PSEUDOCODE_BEGIN
+// [SPMAP-RE-NAME] CONFIRMED
+// Evidence: Registered by exact name/function-pointer pair QueryTagsData.
+void __fastcall USPMapSystem_QueryTagsData(__int64 a1, unsigned int a2, double a3, double a4, double a5, double a6)
+{
+  int v12; // w8
+  __int64 v13; // x8
+  int v14; // w9
+  __int64 v15; // x8
+  int v16; // w11
+  _DWORD *v17; // x11
+  __int64 v18; // x9
+  __int64 v19; // x21
+  unsigned int *v20; // x20
+  __int64 v21; // x22
+  unsigned int v22; // t1
+  double v23[6]; // [xsp+8h] [xbp-88h] BYREF
+  char v24; // [xsp+38h] [xbp-58h]
+  void *__p; // [xsp+40h] [xbp-50h] BYREF
+  __int64 v26; // [xsp+48h] [xbp-48h]
+
+  v12 = *(_DWORD *)(a1 + 316);
+  *(_DWORD *)(a1 + 312) = 0;
+  if ( v12 < 0 )
+  {
+    sub_100F9F2FC(a1 + 304, 0);
+    if ( *(_DWORD *)(a1 + 144) == *(_DWORD *)(a1 + 188) )
+      goto LABEL_22;
+  }
+  else if ( *(_DWORD *)(a1 + 144) == *(_DWORD *)(a1 + 188) )
+  {
+LABEL_22:
+    if ( (unsigned __int8)byte_10D45AD28 >= 3u )
+      sub_10106FB24(&byte_10D45AD28, &off_10C790278);
+    return;
+  }
+  v13 = a1 + 192;
+  if ( *(_QWORD *)(a1 + 200) != 0 )
+    v13 = *(_QWORD *)(a1 + 200);
+  v14 = *(_DWORD *)(v13 + 4LL * ((*(_DWORD *)(a1 + 208) - 1) & a2));
+  if ( v14 == -1 )
+    goto LABEL_22;
+  v15 = *(_QWORD *)(a1 + 136);
+  v16 = v14;
+  while ( 1 )
+  {
+    v17 = (_DWORD *)(v15 + 24LL * v16);
+    if ( *v17 == a2 )
+      break;
+    v16 = v17[4];
+    if ( v16 == -1 )
+      goto LABEL_22;
+  }
+  while ( 1 )
+  {
+    v18 = v15 + 24LL * v14;
+    if ( *(_DWORD *)v18 == a2 )
+      break;
+    v14 = *(_DWORD *)(v18 + 16);
+    if ( v14 == -1 )
+    {
+      v18 = 0;
+      break;
+    }
+  }
+  v19 = *(_QWORD *)(v18 + 8);
+  if ( v19 == 0 )
+    goto LABEL_22;
+  v23[0] = a3 - a5 * 0.5;
+  v23[1] = a4 - a6 * 0.5;
+  v23[2] = 0.0;
+  v23[3] = a3 + a5 * 0.5;
+  v23[4] = a4 + a6 * 0.5;
+  v23[5] = 0.0;
+  v24 = 1;
+  __p = nullptr;
+  v26 = 0;
+  sub_1073F94D0(v19 + 48, v19 + 48, v23, &__p);
+  v20 = (unsigned int *)__p;
+  if ( (_DWORD)v26 != 0 )
+  {
+    v21 = 4LL * (int)v26;
+    do
+    {
+      v22 = *v20++;
+      sub_1073F9E00(v22, v19 + 232, a1 + 304);
+      v21 -= 4;
+    }
+    while ( v21 != 0 );
+    v20 = (unsigned int *)__p;
+  }
+  if ( v20 != nullptr )
+    operator delete(v20);
+}
+PSEUDOCODE_END
+DISASSEMBLY_BEGIN
+0x1073fb914 SUB             SP, SP, #0xA0
+0x1073fb918 STP             D11, D10, [SP,#0x90+var_40]
+0x1073fb91c STP             D9, D8, [SP,#0x90+var_30]
+0x1073fb920 STP             X22, X21, [SP,#0x90+var_20]
+0x1073fb924 STP             X20, X19, [SP,#0x90+var_10]
+0x1073fb928 STP             X29, X30, [SP,#0x90+var_s0]
+0x1073fb92c ADD             X29, SP, #0x90
+0x1073fb930 MOV             V9.16B, V3.16B
+0x1073fb934 MOV             V11.16B, V2.16B
+0x1073fb938 MOV             V8.16B, V1.16B
+0x1073fb93c MOV             V10.16B, V0.16B
+0x1073fb940 MOV             X20, X1
+0x1073fb944 MOV             X19, X0
+0x1073fb948 LDR             W8, [X0,#0x13C]
+0x1073fb94c STR             WZR, [X0,#0x138]
+0x1073fb950 TBNZ            W8, #0x1F, loc_1073FB968
+0x1073fb954 LDR             W8, [X19,#0x90]
+0x1073fb958 LDR             W9, [X19,#0xBC]
+0x1073fb95c CMP             W8, W9
+0x1073fb960 B.NE            loc_1073FB984
+0x1073fb964 B               loc_1073FBA8C
+0x1073fb968 ADD             X0, X19, #0x130
+0x1073fb96c MOV             W1, #0
+0x1073fb970 BL              sub_100F9F2FC
+0x1073fb974 LDR             W8, [X19,#0x90]
+0x1073fb978 LDR             W9, [X19,#0xBC]
+0x1073fb97c CMP             W8, W9
+0x1073fb980 B.EQ            loc_1073FBA8C
+0x1073fb984 ADD             X8, X19, #0xC0
+0x1073fb988 LDR             X9, [X19,#0xC8]
+0x1073fb98c CMP             X9, #0
+0x1073fb990 CSEL            X8, X8, X9, EQ
+0x1073fb994 LDR             W9, [X19,#0xD0]
+0x1073fb998 SUB             W9, W9, #1
+0x1073fb99c AND             W9, W9, W20
+0x1073fb9a0 LDR             W9, [X8,W9,UXTW#2]
+0x1073fb9a4 CMN             W9, #1
+0x1073fb9a8 B.EQ            loc_1073FBA8C
+0x1073fb9ac LDR             X8, [X19,#0x88]
+0x1073fb9b0 MOV             W10, #0x18
+0x1073fb9b4 MOV             X11, X9
+0x1073fb9b8 SMADDL          X11, W11, W10, X8
+0x1073fb9bc LDR             W12, [X11]
+0x1073fb9c0 CMP             W12, W20
+0x1073fb9c4 B.EQ            loc_1073FB9D8
+0x1073fb9c8 LDR             W11, [X11,#0x10]
+0x1073fb9cc CMN             W11, #1
+0x1073fb9d0 B.NE            loc_1073FB9B8
+0x1073fb9d4 B               loc_1073FBA8C
+0x1073fb9d8 MOV             W10, #0x18
+0x1073fb9dc SMADDL          X9, W9, W10, X8
+0x1073fb9e0 LDR             W11, [X9]
+0x1073fb9e4 CMP             W11, W20
+0x1073fb9e8 B.EQ            loc_1073FB9FC
+0x1073fb9ec LDR             W9, [X9,#0x10]
+0x1073fb9f0 CMN             W9, #1
+0x1073fb9f4 B.NE            loc_1073FB9DC
+0x1073fb9f8 MOV             X9, #0
+0x1073fb9fc LDR             X21, [X9,#8]
+0x1073fba00 CBZ             X21, loc_1073FBA8C
+0x1073fba04 FMOV            D0, #0.5
+0x1073fba08 FMUL            D1, D11, D0
+0x1073fba0c FSUB            D2, D10, D1
+0x1073fba10 FMUL            D0, D9, D0
+0x1073fba14 FSUB            D3, D8, D0
+0x1073fba18 FADD            D1, D10, D1
+0x1073fba1c STP             D2, D3, [SP,#0x90+var_88]
+0x1073fba20 STR             XZR, [SP,#0x90+var_78]
+0x1073fba24 FADD            D0, D8, D0
+0x1073fba28 STP             D1, D0, [SP,#0x90+var_70]
+0x1073fba2c STR             XZR, [SP,#0x90+var_60]
+0x1073fba30 MOV             W8, #1
+0x1073fba34 STRB            W8, [SP,#0x90+var_58]
+0x1073fba38 STP             XZR, XZR, [SP,#0x90+__p]
+0x1073fba3c ADD             X0, X21, #0x30 ; '0'
+0x1073fba40 ADD             X1, X21, #0x30 ; '0'
+0x1073fba44 ADD             X2, SP, #0x90+var_88
+0x1073fba48 ADD             X3, SP, #0x90+__p
+0x1073fba4c BL              sub_1073F94D0
+0x1073fba50 LDR             X20, [SP,#0x90+__p]
+0x1073fba54 LDRSW           X8, [SP,#0x90+var_48]
+0x1073fba58 CBZ             W8, loc_1073FBA7C
+0x1073fba5c LSL             X22, X8, #2
+0x1073fba60 LDR             W0, [X20],#4
+0x1073fba64 ADD             X1, X21, #0xE8
+0x1073fba68 ADD             X2, X19, #0x130
+0x1073fba6c BL              sub_1073F9E00
+0x1073fba70 SUBS            X22, X22, #4
+0x1073fba74 B.NE            loc_1073FBA60
+0x1073fba78 LDR             X20, [SP,#0x90+__p]
+0x1073fba7c CBZ             X20, loc_1073FBAB4
+0x1073fba80 MOV             X0, X20; __p
+0x1073fba84 BL              __ZdlPv_0; operator delete(void *)
+0x1073fba88 B               loc_1073FBAB4
+0x1073fba8c ADRP            X8, #byte_10D45AD28@PAGE
+0x1073fba90 LDRB            W8, [X8,#byte_10D45AD28@PAGEOFF]
+0x1073fba94 CMP             W8, #3
+0x1073fba98 B.CC            loc_1073FBAB4
+0x1073fba9c STR             X20, [SP,#0x90+var_90]
+0x1073fbaa0 ADRL            X0, byte_10D45AD28
+0x1073fbaa8 ADRL            X1, off_10C790278; "USPMapSystem::QueryTagsData: MapGrid %d"...
+0x1073fbab0 BL              sub_10106FB24
+0x1073fbab4 LDP             X29, X30, [SP,#0x90+var_s0]
+0x1073fbab8 LDP             X20, X19, [SP,#0x90+var_10]
+0x1073fbabc LDP             X22, X21, [SP,#0x90+var_20]
+0x1073fbac0 LDP             D9, D8, [SP,#0x90+var_30]
+0x1073fbac4 LDP             D11, D10, [SP,#0x90+var_40]
+0x1073fbac8 ADD             SP, SP, #0xA0
+0x1073fbacc RET
+DISASSEMBLY_INSTRUCTIONS_PRINTED=109
+DISASSEMBLY_END
+
+==============================================================================
+TARGET=USPMapSystem_SetTagToGrid
+EA=0x1073fbad0
+FUNC_START=0x1073fbad0
+FUNC_END=0x1073fbbc4
+FUNC_SIZE=244
+CALLER_XREF_COUNT=1
+CALLER REF=0x10615b6a0 FUNC_START=0x10615b4c4 FUNC=USPMapSystem_Lua_SetTagToGrid
+DIRECT_CODE_REFERENCE_COUNT=8
+CALL AT=0x1073fbae8 TARGET=0x1073fbb90 TARGET_FUNC=0x1073fbad0 NAME=USPMapSystem_SetTagToGrid
+CALL AT=0x1073fbb2c TARGET=0x1073fbb40 TARGET_FUNC=0x1073fbad0 NAME=USPMapSystem_SetTagToGrid
+CALL AT=0x1073fbb38 TARGET=0x1073fbb20 TARGET_FUNC=0x1073fbad0 NAME=USPMapSystem_SetTagToGrid
+CALL AT=0x1073fbb50 TARGET=0x1073fbb64 TARGET_FUNC=0x1073fbad0 NAME=USPMapSystem_SetTagToGrid
+CALL AT=0x1073fbb5c TARGET=0x1073fbb44 TARGET_FUNC=0x1073fbad0 NAME=USPMapSystem_SetTagToGrid
+CALL AT=0x1073fbb8c TARGET=0x1073f961c TARGET_FUNC=0x1073f961c NAME=sub_1073F961C
+CALL AT=0x1073fbb9c TARGET=0x1073fbbb8 TARGET_FUNC=0x1073fbad0 NAME=USPMapSystem_SetTagToGrid
+CALL AT=0x1073fbbb4 TARGET=0x10106fb24 TARGET_FUNC=0x10106fb24 NAME=sub_10106FB24
+PSEUDOCODE_BEGIN
+// [SPMAP-RE-NAME] CONFIRMED
+// Evidence: Registered by exact name/function-pointer pair SetTagToGrid.
+__int64 __fastcall USPMapSystem_SetTagToGrid(__int64 result, unsigned int a2, __int64 a3)
+{
+  __int64 v3; // x8
+  int v4; // w9
+  __int64 v5; // x8
+  int v6; // w11
+  _DWORD *v7; // x11
+  __int64 v8; // x9
+  __int64 v9; // x8
+
+  if ( *(_DWORD *)(result + 144) != *(_DWORD *)(result + 188) )
+  {
+    v3 = result + 192;
+    if ( *(_QWORD *)(result + 200) != 0 )
+      v3 = *(_QWORD *)(result + 200);
+    v4 = *(_DWORD *)(v3 + 4LL * ((*(_DWORD *)(result + 208) - 1) & a2));
+    if ( v4 != -1 )
+    {
+      v5 = *(_QWORD *)(result + 136);
+      v6 = v4;
+      while ( 1 )
+      {
+        v7 = (_DWORD *)(v5 + 24LL * v6);
+        if ( *v7 == a2 )
+          break;
+        v6 = v7[4];
+        if ( v6 == -1 )
+          goto LABEL_14;
+      }
+      while ( 1 )
+      {
+        v8 = v5 + 24LL * v4;
+        if ( *(_DWORD *)v8 == a2 )
+          break;
+        v4 = *(_DWORD *)(v8 + 16);
+        if ( v4 == -1 )
+        {
+          v8 = 0;
+          break;
+        }
+      }
+      v9 = *(_QWORD *)(v8 + 8);
+      if ( v9 != 0 )
+        return sub_1073F961C(a3, *(unsigned int *)(v9 + 144), v9 + 320, v9 + 152, v9 + 232, v9 + 312);
+    }
+  }
+LABEL_14:
+  if ( (unsigned __int8)byte_10D45AD28 >= 3u )
+    return sub_10106FB24(&byte_10D45AD28, off_10C790298);
+  return result;
+}
+PSEUDOCODE_END
+DISASSEMBLY_BEGIN
+0x1073fbad0 SUB             SP, SP, #0x20
+0x1073fbad4 STP             X29, X30, [SP,#0x10+var_s0]
+0x1073fbad8 ADD             X29, SP, #0x10
+0x1073fbadc LDR             W8, [X0,#0x90]
+0x1073fbae0 LDR             W9, [X0,#0xBC]
+0x1073fbae4 CMP             W8, W9
+0x1073fbae8 B.EQ            loc_1073FBB90
+0x1073fbaec ADD             X8, X0, #0xC0
+0x1073fbaf0 LDR             X9, [X0,#0xC8]
+0x1073fbaf4 CMP             X9, #0
+0x1073fbaf8 CSEL            X8, X8, X9, EQ
+0x1073fbafc LDR             W9, [X0,#0xD0]
+0x1073fbb00 SUB             W9, W9, #1
+0x1073fbb04 AND             W9, W9, W1
+0x1073fbb08 LDR             W9, [X8,W9,UXTW#2]
+0x1073fbb0c CMN             W9, #1
+0x1073fbb10 B.EQ            loc_1073FBB90
+0x1073fbb14 LDR             X8, [X0,#0x88]
+0x1073fbb18 MOV             W10, #0x18
+0x1073fbb1c MOV             X11, X9
+0x1073fbb20 SMADDL          X11, W11, W10, X8
+0x1073fbb24 LDR             W12, [X11]
+0x1073fbb28 CMP             W12, W1
+0x1073fbb2c B.EQ            loc_1073FBB40
+0x1073fbb30 LDR             W11, [X11,#0x10]
+0x1073fbb34 CMN             W11, #1
+0x1073fbb38 B.NE            loc_1073FBB20
+0x1073fbb3c B               loc_1073FBB90
+0x1073fbb40 MOV             W10, #0x18
+0x1073fbb44 SMADDL          X9, W9, W10, X8
+0x1073fbb48 LDR             W11, [X9]
+0x1073fbb4c CMP             W11, W1
+0x1073fbb50 B.EQ            loc_1073FBB64
+0x1073fbb54 LDR             W9, [X9,#0x10]
+0x1073fbb58 CMN             W9, #1
+0x1073fbb5c B.NE            loc_1073FBB44
+0x1073fbb60 MOV             X9, #0
+0x1073fbb64 LDR             X8, [X9,#8]
+0x1073fbb68 CBZ             X8, loc_1073FBB90
+0x1073fbb6c LDR             W1, [X8,#0x90]
+0x1073fbb70 MOV             X0, X2
+0x1073fbb74 ADD             X2, X8, #0x140
+0x1073fbb78 ADD             X3, X8, #0x98
+0x1073fbb7c ADD             X4, X8, #0xE8
+0x1073fbb80 ADD             X5, X8, #0x138
+0x1073fbb84 LDP             X29, X30, [SP,#0x10+var_s0]
+0x1073fbb88 ADD             SP, SP, #0x20 ; ' '
+0x1073fbb8c B               sub_1073F961C
+0x1073fbb90 ADRP            X8, #byte_10D45AD28@PAGE
+0x1073fbb94 LDRB            W8, [X8,#byte_10D45AD28@PAGEOFF]
+0x1073fbb98 CMP             W8, #3
+0x1073fbb9c B.CC            loc_1073FBBB8
+0x1073fbba0 STR             X1, [SP,#0x10+var_10]
+0x1073fbba4 ADRL            X0, byte_10D45AD28
+0x1073fbbac ADRL            X1, off_10C790298; "U"
+0x1073fbbb4 BL              sub_10106FB24
+0x1073fbbb8 LDP             X29, X30, [SP,#0x10+var_s0]
+0x1073fbbbc ADD             SP, SP, #0x20 ; ' '
+0x1073fbbc0 RET
+DISASSEMBLY_INSTRUCTIONS_PRINTED=59
+DISASSEMBLY_END
+
+==============================================================================
+TARGET=USPMapSystem_QueryMapMiniGridTagsData
+EA=0x1073fbfe8
+FUNC_START=0x1073fbfe8
+FUNC_END=0x1073fc158
+FUNC_SIZE=368
+CALLER_XREF_COUNT=1
+CALLER REF=0x10615b04c FUNC_START=0x10615aeb8 FUNC=USPMapSystem_Lua_QueryMapMiniGridTagsData
+DIRECT_CODE_REFERENCE_COUNT=9
+CALL AT=0x1073fc020 TARGET=0x1073fc038 TARGET_FUNC=0x1073fbfe8 NAME=USPMapSystem_QueryMapMiniGridTagsData
+CALL AT=0x1073fc030 TARGET=0x1073fc054 TARGET_FUNC=0x1073fbfe8 NAME=USPMapSystem_QueryMapMiniGridTagsData
+CALL AT=0x1073fc034 TARGET=0x1073fc118 TARGET_FUNC=0x1073fbfe8 NAME=USPMapSystem_QueryMapMiniGridTagsData
+CALL AT=0x1073fc040 TARGET=0x100f9f2fc TARGET_FUNC=0x100f9f2fc NAME=sub_100F9F2FC
+CALL AT=0x1073fc090 TARGET=0x1073fc0a4 TARGET_FUNC=0x1073fbfe8 NAME=USPMapSystem_QueryMapMiniGridTagsData
+CALL AT=0x1073fc09c TARGET=0x1073fc084 TARGET_FUNC=0x1073fbfe8 NAME=USPMapSystem_QueryMapMiniGridTagsData
+CALL AT=0x1073fc0fc TARGET=0x1073fa174 TARGET_FUNC=0x1073fa174 NAME=sub_1073FA174
+CALL AT=0x1073fc124 TARGET=0x1073fc100 TARGET_FUNC=0x1073fbfe8 NAME=USPMapSystem_QueryMapMiniGridTagsData
+CALL AT=0x1073fc13c TARGET=0x10106fb24 TARGET_FUNC=0x10106fb24 NAME=sub_10106FB24
+PSEUDOCODE_BEGIN
+// [SPMAP-RE-NAME] CONFIRMED
+// Evidence: Registered by exact name/function-pointer pair QueryMapMiniGridTagsData.
+_DWORD *__fastcall USPMapSystem_QueryMapMiniGridTagsData(
+        _DWORD *result,
+        int a2,
+        double a3,
+        double a4,
+        double a5,
+        double a6)
+{
+  _DWORD *v11; // x19
+  int v12; // w8
+  _DWORD *v13; // x8
+  int v14; // w10
+  __int64 v15; // x10
+  __int64 v16; // x8
+  double v17[6]; // [xsp+8h] [xbp-68h] BYREF
+  char v18; // [xsp+38h] [xbp-38h]
+
+  v11 = result;
+  v12 = result[79];
+  result[78] = 0;
+  if ( v12 < 0 )
+  {
+    result = (_DWORD *)sub_100F9F2FC(result + 76, 0);
+    if ( v11[58] == v11[69] )
+      goto LABEL_15;
+  }
+  else if ( result[58] == result[69] )
+  {
+    goto LABEL_15;
+  }
+  v13 = v11 + 70;
+  if ( *((_QWORD *)v11 + 36) != 0 )
+    v13 = *((_DWORD **)v11 + 36);
+  v14 = v13[(v11[74] - 1) & a2];
+  if ( v14 != -1 )
+  {
+    while ( 1 )
+    {
+      v15 = *((_QWORD *)v11 + 28) + 24LL * v14;
+      if ( *(_DWORD *)v15 == a2 )
+        break;
+      v14 = *(_DWORD *)(v15 + 16);
+      if ( v14 == -1 )
+        goto LABEL_15;
+    }
+    if ( v15 != 0 )
+    {
+      v16 = *(_QWORD *)(v15 + 8);
+      if ( v16 != 0 )
+      {
+        v17[0] = a3 - a5 * 0.5;
+        v17[1] = a4 - a6 * 0.5;
+        v17[2] = 0.0;
+        v17[3] = a3 + a5 * 0.5;
+        v17[4] = a4 + a6 * 0.5;
+        v17[5] = 0.0;
+        v18 = 1;
+        return (_DWORD *)sub_1073FA174(v17, *(unsigned int *)(v16 + 44), v16 + 216, v16 + 48, v16 + 128, v11 + 76);
+      }
+    }
+  }
+LABEL_15:
+  if ( (unsigned __int8)byte_10D45AD28 >= 3u )
+    return (_DWORD *)sub_10106FB24(&byte_10D45AD28, off_10C7902D8);
+  return result;
+}
+PSEUDOCODE_END
+DISASSEMBLY_BEGIN
+0x1073fbfe8 SUB             SP, SP, #0x80
+0x1073fbfec STP             D11, D10, [SP,#0x70+var_30]
+0x1073fbff0 STP             D9, D8, [SP,#0x70+var_20]
+0x1073fbff4 STP             X20, X19, [SP,#0x70+var_10]
+0x1073fbff8 STP             X29, X30, [SP,#0x70+var_s0]
+0x1073fbffc ADD             X29, SP, #0x70
+0x1073fc000 MOV             V9.16B, V3.16B
+0x1073fc004 MOV             V11.16B, V2.16B
+0x1073fc008 MOV             V8.16B, V1.16B
+0x1073fc00c MOV             V10.16B, V0.16B
+0x1073fc010 MOV             X20, X1
+0x1073fc014 MOV             X19, X0
+0x1073fc018 LDR             W8, [X0,#0x13C]
+0x1073fc01c STR             WZR, [X0,#0x138]
+0x1073fc020 TBNZ            W8, #0x1F, loc_1073FC038
+0x1073fc024 LDR             W8, [X19,#0xE8]
+0x1073fc028 LDR             W9, [X19,#0x114]
+0x1073fc02c CMP             W8, W9
+0x1073fc030 B.NE            loc_1073FC054
+0x1073fc034 B               loc_1073FC118
+0x1073fc038 ADD             X0, X19, #0x130
+0x1073fc03c MOV             W1, #0
+0x1073fc040 BL              sub_100F9F2FC
+0x1073fc044 LDR             W8, [X19,#0xE8]
+0x1073fc048 LDR             W9, [X19,#0x114]
+0x1073fc04c CMP             W8, W9
+0x1073fc050 B.EQ            loc_1073FC118
+0x1073fc054 ADD             X8, X19, #0x118
+0x1073fc058 LDR             X9, [X19,#0x120]
+0x1073fc05c CMP             X9, #0
+0x1073fc060 CSEL            X8, X8, X9, EQ
+0x1073fc064 LDR             W9, [X19,#0x128]
+0x1073fc068 SUB             W9, W9, #1
+0x1073fc06c AND             W9, W9, W20
+0x1073fc070 LDR             W10, [X8,W9,UXTW#2]
+0x1073fc074 CMN             W10, #1
+0x1073fc078 B.EQ            loc_1073FC118
+0x1073fc07c LDR             X8, [X19,#0xE0]
+0x1073fc080 MOV             W9, #0x18
+0x1073fc084 SMADDL          X10, W10, W9, X8
+0x1073fc088 LDR             W11, [X10]
+0x1073fc08c CMP             W11, W20
+0x1073fc090 B.EQ            loc_1073FC0A4
+0x1073fc094 LDR             W10, [X10,#0x10]
+0x1073fc098 CMN             W10, #1
+0x1073fc09c B.NE            loc_1073FC084
+0x1073fc0a0 B               loc_1073FC118
+0x1073fc0a4 CBZ             X10, loc_1073FC118
+0x1073fc0a8 LDR             X8, [X10,#8]
+0x1073fc0ac CBZ             X8, loc_1073FC118
+0x1073fc0b0 FMOV            D0, #0.5
+0x1073fc0b4 FMUL            D1, D11, D0
+0x1073fc0b8 FSUB            D2, D10, D1
+0x1073fc0bc FMUL            D0, D9, D0
+0x1073fc0c0 FSUB            D3, D8, D0
+0x1073fc0c4 FADD            D1, D10, D1
+0x1073fc0c8 FADD            D0, D8, D0
+0x1073fc0cc STP             D2, D3, [SP,#0x70+var_68]
+0x1073fc0d0 STR             XZR, [SP,#0x70+var_58]
+0x1073fc0d4 STP             D1, D0, [SP,#0x70+var_50]
+0x1073fc0d8 STR             XZR, [SP,#0x70+var_40]
+0x1073fc0dc MOV             W9, #1
+0x1073fc0e0 STRB            W9, [SP,#0x70+var_38]
+0x1073fc0e4 LDR             W1, [X8,#0x2C]
+0x1073fc0e8 ADD             X0, SP, #0x70+var_68
+0x1073fc0ec ADD             X2, X8, #0xD8
+0x1073fc0f0 ADD             X3, X8, #0x30 ; '0'
+0x1073fc0f4 ADD             X4, X8, #0x80
+0x1073fc0f8 ADD             X5, X19, #0x130
+0x1073fc0fc BL              sub_1073FA174
+0x1073fc100 LDP             X29, X30, [SP,#0x70+var_s0]
+0x1073fc104 LDP             X20, X19, [SP,#0x70+var_10]
+0x1073fc108 LDP             D9, D8, [SP,#0x70+var_20]
+0x1073fc10c LDP             D11, D10, [SP,#0x70+var_30]
+0x1073fc110 ADD             SP, SP, #0x80
+0x1073fc114 RET
+0x1073fc118 ADRP            X8, #byte_10D45AD28@PAGE
+0x1073fc11c LDRB            W8, [X8,#byte_10D45AD28@PAGEOFF]
+0x1073fc120 CMP             W8, #3
+0x1073fc124 B.CC            loc_1073FC100
+0x1073fc128 STR             X20, [SP,#0x70+var_70]
+0x1073fc12c ADRL            X0, byte_10D45AD28
+0x1073fc134 ADRL            X1, off_10C7902D8; "U"
+0x1073fc13c BL              sub_10106FB24
+0x1073fc140 LDP             X29, X30, [SP,#0x70+var_s0]
+0x1073fc144 LDP             X20, X19, [SP,#0x70+var_10]
+0x1073fc148 LDP             D9, D8, [SP,#0x70+var_20]
+0x1073fc14c LDP             D11, D10, [SP,#0x70+var_30]
+0x1073fc150 ADD             SP, SP, #0x80
+0x1073fc154 RET
+DISASSEMBLY_INSTRUCTIONS_PRINTED=90
+DISASSEMBLY_END
+
+==============================================================================
+TARGET=USPMapSystem_SetTagToMapMiniGrid
+EA=0x1073fc158
+FUNC_START=0x1073fc158
+FUNC_END=0x1073fc228
+FUNC_SIZE=208
+CALLER_XREF_COUNT=1
+CALLER REF=0x10615b8d4 FUNC_START=0x10615b6f8 FUNC=USPMapSystem_Lua_SetTagToMapMiniGrid
+DIRECT_CODE_REFERENCE_COUNT=6
+CALL AT=0x1073fc170 TARGET=0x1073fc1f4 TARGET_FUNC=0x1073fc158 NAME=USPMapSystem_SetTagToMapMiniGrid
+CALL AT=0x1073fc1b0 TARGET=0x1073fc1c4 TARGET_FUNC=0x1073fc158 NAME=USPMapSystem_SetTagToMapMiniGrid
+CALL AT=0x1073fc1bc TARGET=0x1073fc1a4 TARGET_FUNC=0x1073fc158 NAME=USPMapSystem_SetTagToMapMiniGrid
+CALL AT=0x1073fc1f0 TARGET=0x1073f961c TARGET_FUNC=0x1073f961c NAME=sub_1073F961C
+CALL AT=0x1073fc200 TARGET=0x1073fc21c TARGET_FUNC=0x1073fc158 NAME=USPMapSystem_SetTagToMapMiniGrid
+CALL AT=0x1073fc218 TARGET=0x10106fb24 TARGET_FUNC=0x10106fb24 NAME=sub_10106FB24
+PSEUDOCODE_BEGIN
+// [SPMAP-RE-NAME] CONFIRMED
+// Evidence: Registered by exact name/function-pointer pair SetTagToMapMiniGrid.
+__int64 __fastcall USPMapSystem_SetTagToMapMiniGrid(__int64 result, unsigned int a2, __int64 a3)
+{
+  __int64 v3; // x8
+  int v4; // w10
+  __int64 v5; // x10
+  __int64 v6; // x8
+
+  if ( *(_DWORD *)(result + 232) != *(_DWORD *)(result + 276) )
+  {
+    v3 = result + 280;
+    if ( *(_QWORD *)(result + 288) != 0 )
+      v3 = *(_QWORD *)(result + 288);
+    v4 = *(_DWORD *)(v3 + 4LL * ((*(_DWORD *)(result + 296) - 1) & a2));
+    if ( v4 != -1 )
+    {
+      while ( 1 )
+      {
+        v5 = *(_QWORD *)(result + 224) + 24LL * v4;
+        if ( *(_DWORD *)v5 == a2 )
+          break;
+        v4 = *(_DWORD *)(v5 + 16);
+        if ( v4 == -1 )
+          goto LABEL_11;
+      }
+      if ( v5 != 0 )
+      {
+        v6 = *(_QWORD *)(v5 + 8);
+        if ( v6 != 0 )
+          return sub_1073F961C(a3, *(unsigned int *)(v6 + 44), v6 + 216, v6 + 48, v6 + 128, v6 + 208);
+      }
+    }
+  }
+LABEL_11:
+  if ( (unsigned __int8)byte_10D45AD28 >= 3u )
+    return sub_10106FB24(&byte_10D45AD28, off_10C7902F8);
+  return result;
+}
+PSEUDOCODE_END
+DISASSEMBLY_BEGIN
+0x1073fc158 SUB             SP, SP, #0x20
+0x1073fc15c STP             X29, X30, [SP,#0x10+var_s0]
+0x1073fc160 ADD             X29, SP, #0x10
+0x1073fc164 LDR             W8, [X0,#0xE8]
+0x1073fc168 LDR             W9, [X0,#0x114]
+0x1073fc16c CMP             W8, W9
+0x1073fc170 B.EQ            loc_1073FC1F4
+0x1073fc174 ADD             X8, X0, #0x118
+0x1073fc178 LDR             X9, [X0,#0x120]
+0x1073fc17c CMP             X9, #0
+0x1073fc180 CSEL            X8, X8, X9, EQ
+0x1073fc184 LDR             W9, [X0,#0x128]
+0x1073fc188 SUB             W9, W9, #1
+0x1073fc18c AND             W9, W9, W1
+0x1073fc190 LDR             W10, [X8,W9,UXTW#2]
+0x1073fc194 CMN             W10, #1
+0x1073fc198 B.EQ            loc_1073FC1F4
+0x1073fc19c LDR             X8, [X0,#0xE0]
+0x1073fc1a0 MOV             W9, #0x18
+0x1073fc1a4 SMADDL          X10, W10, W9, X8
+0x1073fc1a8 LDR             W11, [X10]
+0x1073fc1ac CMP             W11, W1
+0x1073fc1b0 B.EQ            loc_1073FC1C4
+0x1073fc1b4 LDR             W10, [X10,#0x10]
+0x1073fc1b8 CMN             W10, #1
+0x1073fc1bc B.NE            loc_1073FC1A4
+0x1073fc1c0 B               loc_1073FC1F4
+0x1073fc1c4 CBZ             X10, loc_1073FC1F4
+0x1073fc1c8 LDR             X8, [X10,#8]
+0x1073fc1cc CBZ             X8, loc_1073FC1F4
+0x1073fc1d0 LDR             W1, [X8,#0x2C]
+0x1073fc1d4 MOV             X0, X2
+0x1073fc1d8 ADD             X2, X8, #0xD8
+0x1073fc1dc ADD             X3, X8, #0x30 ; '0'
+0x1073fc1e0 ADD             X4, X8, #0x80
+0x1073fc1e4 ADD             X5, X8, #0xD0
+0x1073fc1e8 LDP             X29, X30, [SP,#0x10+var_s0]
+0x1073fc1ec ADD             SP, SP, #0x20 ; ' '
+0x1073fc1f0 B               sub_1073F961C
+0x1073fc1f4 ADRP            X8, #byte_10D45AD28@PAGE
+0x1073fc1f8 LDRB            W8, [X8,#byte_10D45AD28@PAGEOFF]
+0x1073fc1fc CMP             W8, #3
+0x1073fc200 B.CC            loc_1073FC21C
+0x1073fc204 STR             X1, [SP,#0x10+var_10]
+0x1073fc208 ADRL            X0, byte_10D45AD28
+0x1073fc210 ADRL            X1, off_10C7902F8; "U"
+0x1073fc218 BL              sub_10106FB24
+0x1073fc21c LDP             X29, X30, [SP,#0x10+var_s0]
+0x1073fc220 ADD             SP, SP, #0x20 ; ' '
+0x1073fc224 RET
+DISASSEMBLY_INSTRUCTIONS_PRINTED=50
+DISASSEMBLY_END
+
+==============================================================================
+TARGET=USPMapSystem_BuildMapGrid
+EA=0x1073fbbc4
+FUNC_START=0x1073fbbc4
+FUNC_END=0x1073fbca0
+FUNC_SIZE=220
+CALLER_XREF_COUNT=1
+CALLER REF=0x10615a2d4 FUNC_START=0x10615a268 FUNC=SPMapSystem::execBuildMapGrid
+DIRECT_CODE_REFERENCE_COUNT=8
+CALL AT=0x1073fbbdc TARGET=0x1073fbc6c TARGET_FUNC=0x1073fbbc4 NAME=USPMapSystem_BuildMapGrid
+CALL AT=0x1073fbc20 TARGET=0x1073fbc34 TARGET_FUNC=0x1073fbbc4 NAME=USPMapSystem_BuildMapGrid
+CALL AT=0x1073fbc2c TARGET=0x1073fbc14 TARGET_FUNC=0x1073fbbc4 NAME=USPMapSystem_BuildMapGrid
+CALL AT=0x1073fbc44 TARGET=0x1073fbc58 TARGET_FUNC=0x1073fbbc4 NAME=USPMapSystem_BuildMapGrid
+CALL AT=0x1073fbc50 TARGET=0x1073fbc38 TARGET_FUNC=0x1073fbbc4 NAME=USPMapSystem_BuildMapGrid
+CALL AT=0x1073fbc68 TARGET=0x1073f9b20 TARGET_FUNC=0x1073f9b20 NAME=sub_1073F9B20
+CALL AT=0x1073fbc78 TARGET=0x1073fbc94 TARGET_FUNC=0x1073fbbc4 NAME=USPMapSystem_BuildMapGrid
+CALL AT=0x1073fbc90 TARGET=0x10106fb24 TARGET_FUNC=0x10106fb24 NAME=sub_10106FB24
+PSEUDOCODE_BEGIN
+// [SPMAP-RE-NAME] CONFIRMED
+// Evidence: Registered by exact name/function-pointer pair BuildMapGrid.
+__int64 __fastcall USPMapSystem_BuildMapGrid(__int64 result, unsigned int a2)
+{
+  __int64 v2; // x8
+  int v3; // w9
+  __int64 v4; // x8
+  int v5; // w11
+  _DWORD *v6; // x11
+  __int64 v7; // x9
+
+  if ( *(_DWORD *)(result + 144) != *(_DWORD *)(result + 188) )
+  {
+    v2 = result + 192;
+    if ( *(_QWORD *)(result + 200) != 0 )
+      v2 = *(_QWORD *)(result + 200);
+    v3 = *(_DWORD *)(v2 + 4LL * ((*(_DWORD *)(result + 208) - 1) & a2));
+    if ( v3 != -1 )
+    {
+      v4 = *(_QWORD *)(result + 136);
+      v5 = v3;
+      while ( 1 )
+      {
+        v6 = (_DWORD *)(v4 + 24LL * v5);
+        if ( *v6 == a2 )
+          break;
+        v5 = v6[4];
+        if ( v5 == -1 )
+          goto LABEL_14;
+      }
+      while ( 1 )
+      {
+        v7 = v4 + 24LL * v3;
+        if ( *(_DWORD *)v7 == a2 )
+          break;
+        v3 = *(_DWORD *)(v7 + 16);
+        if ( v3 == -1 )
+        {
+          v7 = 0;
+          break;
+        }
+      }
+      result = *(_QWORD *)(v7 + 8);
+      if ( result != 0 )
+        return sub_1073F9B20();
+    }
+  }
+LABEL_14:
+  if ( (unsigned __int8)byte_10D45AD28 >= 3u )
+    return sub_10106FB24(&byte_10D45AD28, off_10C7902B8);
+  return result;
+}
+PSEUDOCODE_END
+DISASSEMBLY_BEGIN
+0x1073fbbc4 SUB             SP, SP, #0x20
+0x1073fbbc8 STP             X29, X30, [SP,#0x10+var_s0]
+0x1073fbbcc ADD             X29, SP, #0x10
+0x1073fbbd0 LDR             W8, [X0,#0x90]
+0x1073fbbd4 LDR             W9, [X0,#0xBC]
+0x1073fbbd8 CMP             W8, W9
+0x1073fbbdc B.EQ            loc_1073FBC6C
+0x1073fbbe0 ADD             X8, X0, #0xC0
+0x1073fbbe4 LDR             X9, [X0,#0xC8]
+0x1073fbbe8 CMP             X9, #0
+0x1073fbbec CSEL            X8, X8, X9, EQ
+0x1073fbbf0 LDR             W9, [X0,#0xD0]
+0x1073fbbf4 SUB             W9, W9, #1
+0x1073fbbf8 AND             W9, W9, W1
+0x1073fbbfc LDR             W9, [X8,W9,UXTW#2]
+0x1073fbc00 CMN             W9, #1
+0x1073fbc04 B.EQ            loc_1073FBC6C
+0x1073fbc08 LDR             X8, [X0,#0x88]
+0x1073fbc0c MOV             W10, #0x18
+0x1073fbc10 MOV             X11, X9
+0x1073fbc14 SMADDL          X11, W11, W10, X8
+0x1073fbc18 LDR             W12, [X11]
+0x1073fbc1c CMP             W12, W1
+0x1073fbc20 B.EQ            loc_1073FBC34
+0x1073fbc24 LDR             W11, [X11,#0x10]
+0x1073fbc28 CMN             W11, #1
+0x1073fbc2c B.NE            loc_1073FBC14
+0x1073fbc30 B               loc_1073FBC6C
+0x1073fbc34 MOV             W10, #0x18
+0x1073fbc38 SMADDL          X9, W9, W10, X8
+0x1073fbc3c LDR             W11, [X9]
+0x1073fbc40 CMP             W11, W1
+0x1073fbc44 B.EQ            loc_1073FBC58
+0x1073fbc48 LDR             W9, [X9,#0x10]
+0x1073fbc4c CMN             W9, #1
+0x1073fbc50 B.NE            loc_1073FBC38
+0x1073fbc54 MOV             X9, #0
+0x1073fbc58 LDR             X0, [X9,#8]
+0x1073fbc5c CBZ             X0, loc_1073FBC6C
+0x1073fbc60 LDP             X29, X30, [SP,#0x10+var_s0]
+0x1073fbc64 ADD             SP, SP, #0x20 ; ' '
+0x1073fbc68 B               sub_1073F9B20
+0x1073fbc6c ADRP            X8, #byte_10D45AD28@PAGE
+0x1073fbc70 LDRB            W8, [X8,#byte_10D45AD28@PAGEOFF]
+0x1073fbc74 CMP             W8, #3
+0x1073fbc78 B.CC            loc_1073FBC94
+0x1073fbc7c STR             X1, [SP,#0x10+var_10]
+0x1073fbc80 ADRL            X0, byte_10D45AD28
+0x1073fbc88 ADRL            X1, off_10C7902B8; "U"
+0x1073fbc90 BL              sub_10106FB24
+0x1073fbc94 LDP             X29, X30, [SP,#0x10+var_s0]
+0x1073fbc98 ADD             SP, SP, #0x20 ; ' '
+0x1073fbc9c RET
+DISASSEMBLY_INSTRUCTIONS_PRINTED=53
+DISASSEMBLY_END
+
+==============================================================================
+TARGET=USPMapSystem_CreateMapGrid
+EA=0x1073fb580
+FUNC_START=0x1073fb580
+FUNC_END=0x1073fb6ec
+FUNC_SIZE=364
+CALLER_XREF_COUNT=1
+CALLER REF=0x10615a79c FUNC_START=0x10615a77c FUNC=SPMapSystem::execCreateMapGrid
+DIRECT_CODE_REFERENCE_COUNT=13
+CALL AT=0x1073fb5b8 TARGET=0x101356400 TARGET_FUNC=0x101356400 NAME=sub_101356400
+CALL AT=0x1073fb5c8 TARGET=0x101418698 TARGET_FUNC=0x101418698 NAME=sub_101418698
+CALL AT=0x1073fb5cc TARGET=0x1061572c4 TARGET_FUNC=0x1061572c4 NAME=SPMapGrid_GetOrRegisterUClass
+CALL AT=0x1073fb5dc TARGET=0x101415854 TARGET_FUNC=0x101415854 NAME=HYP_UObject_InitializeConstructionParams
+CALL AT=0x1073fb5e8 TARGET=0x10141589c TARGET_FUNC=0x10141589c NAME=HYP_UObject_ConstructFromInitializationParams
+CALL AT=0x1073fb5f4 TARGET=0x1073fb614 TARGET_FUNC=0x1073fb580 NAME=USPMapSystem_CreateMapGrid
+CALL AT=0x1073fb628 TARGET=0x1073fb688 TARGET_FUNC=0x1073fb580 NAME=USPMapSystem_CreateMapGrid
+CALL AT=0x1073fb668 TARGET=0x1073fb67c TARGET_FUNC=0x1073fb580 NAME=USPMapSystem_CreateMapGrid
+CALL AT=0x1073fb674 TARGET=0x1073fb65c TARGET_FUNC=0x1073fb580 NAME=USPMapSystem_CreateMapGrid
+CALL AT=0x1073fb684 TARGET=0x1073fb6b4 TARGET_FUNC=0x1073fb580 NAME=USPMapSystem_CreateMapGrid
+CALL AT=0x1073fb69c TARGET=0x107422524 TARGET_FUNC=0x107422524 NAME=sub_107422524
+CALL AT=0x1073fb6d0 TARGET=0x1073fb6e8 TARGET_FUNC=0x1073fb580 NAME=USPMapSystem_CreateMapGrid
+CALL AT=0x1073fb6e8 TARGET=0x109fdd074 TARGET_FUNC=0x109fdd074 NAME=___stack_chk_fail
+PSEUDOCODE_BEGIN
+// [SPMAP-RE-NAME] CONFIRMED
+// Evidence: Registered by exact name/function-pointer pair CreateMapGrid.
+__int64 __fastcall USPMapSystem_CreateMapGrid(__int64 a1)
+{
+  __int64 v2; // x21
+  __int64 v3; // x20
+  __int64 v4; // x0
+  __int64 v5; // x20
+  __int64 *v6; // x0
+  __int64 v7; // x1
+  __int64 v8; // x8
+  int v9; // w10
+  _DWORD *v10; // x10
+  __int64 v11; // x8
+  __int64 result; // x0
+  __int64 v13; // [xsp+8h] [xbp-C8h] BYREF
+  __int64 v14; // [xsp+10h] [xbp-C0h] BYREF
+  _QWORD *v15; // [xsp+18h] [xbp-B8h]
+  __int64 v16; // [xsp+50h] [xbp-80h]
+  __int64 *v17; // [xsp+60h] [xbp-70h]
+  __int64 v18; // [xsp+70h] [xbp-60h] BYREF
+
+  v2 = a1 + 128;
+  ++*(_DWORD *)(a1 + 128);
+  v3 = sub_101356400();
+  sub_101418698(v3);
+  v4 = SPMapGrid_GetOrRegisterUClass();
+  HYP_UObject_InitializeConstructionParams((__int64)&v14, v4);
+  v15 = (_QWORD *)v3;
+  v5 = HYP_UObject_ConstructFromInitializationParams(&v14);
+  if ( v16 != 0 )
+  {
+    if ( v17 != nullptr )
+      v6 = v17;
+    else
+      v6 = &v18;
+    (*(void (__fastcall **)(__int64 *))(*v6 + 16))(v6);
+  }
+  v13 = v5;
+  v7 = *(unsigned int *)(a1 + 128);
+  if ( *(_DWORD *)(a1 + 144) == *(_DWORD *)(a1 + 188) )
+    goto LABEL_15;
+  v8 = a1 + 192;
+  if ( *(_QWORD *)(a1 + 200) != 0 )
+    v8 = *(_QWORD *)(a1 + 200);
+  v9 = *(_DWORD *)(v8 + 4LL * ((*(_DWORD *)(a1 + 208) - 1) & (unsigned int)v7));
+  if ( v9 == -1 )
+    goto LABEL_15;
+  while ( 1 )
+  {
+    v10 = (_DWORD *)(*(_QWORD *)(v2 + 8) + 24LL * v9);
+    if ( *v10 == (_DWORD)v7 )
+      break;
+    v9 = v10[4];
+    if ( v9 == -1 )
+      goto LABEL_15;
+  }
+  if ( v10 == nullptr )
+  {
+LABEL_15:
+    v14 = v2;
+    v15 = &v13;
+    v11 = *(_QWORD *)(v2 + 8) + 24LL * (int)sub_107422524(v2 + 8, v7, &v14, 0) + 8;
+    LODWORD(v7) = *(_DWORD *)v2;
+  }
+  else
+  {
+    v11 = (__int64)(v10 + 2);
+  }
+  result = *(_QWORD *)v11;
+  *(_DWORD *)(*(_QWORD *)v11 + 40LL) = v7;
+  return result;
+}
+PSEUDOCODE_END
+DISASSEMBLY_BEGIN
+0x1073fb580 SUB             SP, SP, #0xE0
+0x1073fb584 STP             X22, X21, [SP,#0xD0+var_20]
+0x1073fb588 STP             X20, X19, [SP,#0xD0+var_10]
+0x1073fb58c STP             X29, X30, [SP,#0xD0+var_s0]
+0x1073fb590 ADD             X29, SP, #0xD0
+0x1073fb594 MOV             X19, X0
+0x1073fb598 ADRP            X8, #___stack_chk_guard_ptr@PAGE
+0x1073fb59c LDR             X8, [X8,#___stack_chk_guard_ptr@PAGEOFF]; /usr/lib/libSystem.B.dylib
+0x1073fb5a0 LDR             X8, [X8]; /usr/lib/libSystem.B.dylib
+0x1073fb5a4 STUR            X8, [X29,#var_28]
+0x1073fb5a8 MOV             X21, X0
+0x1073fb5ac LDR             W8, [X21,#0x80]!
+0x1073fb5b0 ADD             W8, W8, #1
+0x1073fb5b4 STR             W8, [X21]
+0x1073fb5b8 BL              sub_101356400
+0x1073fb5bc MOV             X20, X0
+0x1073fb5c0 ADRL            X1, aNewobjectWithE; "NewObject with empty name can't be used"...
+0x1073fb5c8 BL              sub_101418698
+0x1073fb5cc BL              SPMapGrid_GetOrRegisterUClass
+0x1073fb5d0 MOV             X1, X0
+0x1073fb5d4 ADD             X22, SP, #0xD0+var_C0
+0x1073fb5d8 ADD             X0, SP, #0xD0+var_C0
+0x1073fb5dc BL              HYP_UObject_InitializeConstructionParams
+0x1073fb5e0 STR             X20, [SP,#0xD0+var_B8]
+0x1073fb5e4 ADD             X0, SP, #0xD0+var_C0
+0x1073fb5e8 BL              HYP_UObject_ConstructFromInitializationParams
+0x1073fb5ec MOV             X20, X0
+0x1073fb5f0 LDR             X8, [SP,#0xD0+var_80]
+0x1073fb5f4 CBZ             X8, loc_1073FB614
+0x1073fb5f8 LDR             X8, [SP,#0xD0+var_70]
+0x1073fb5fc ADD             X9, X22, #0x60 ; '`'
+0x1073fb600 CMP             X8, #0
+0x1073fb604 CSEL            X0, X9, X8, EQ
+0x1073fb608 LDR             X8, [X0]
+0x1073fb60c LDR             X8, [X8,#0x10]
+0x1073fb610 BLR             X8
+0x1073fb614 STR             X20, [SP,#0xD0+var_C8]
+0x1073fb618 LDR             W1, [X19,#0x80]
+0x1073fb61c LDR             W8, [X19,#0x90]
+0x1073fb620 LDR             W9, [X19,#0xBC]
+0x1073fb624 CMP             W8, W9
+0x1073fb628 B.EQ            loc_1073FB688
+0x1073fb62c ADD             X8, X19, #0xC0
+0x1073fb630 LDR             X9, [X19,#0xC8]
+0x1073fb634 CMP             X9, #0
+0x1073fb638 CSEL            X8, X8, X9, EQ
+0x1073fb63c LDR             W9, [X19,#0xD0]
+0x1073fb640 SUB             W9, W9, #1
+0x1073fb644 AND             W9, W9, W1
+0x1073fb648 LDR             W10, [X8,W9,UXTW#2]
+0x1073fb64c CMN             W10, #1
+0x1073fb650 B.EQ            loc_1073FB688
+0x1073fb654 LDUR            X8, [X21,#8]
+0x1073fb658 MOV             W9, #0x18
+0x1073fb65c SMADDL          X10, W10, W9, X8
+0x1073fb660 LDR             W11, [X10]
+0x1073fb664 CMP             W11, W1
+0x1073fb668 B.EQ            loc_1073FB67C
+0x1073fb66c LDR             W10, [X10,#0x10]
+0x1073fb670 CMN             W10, #1
+0x1073fb674 B.NE            loc_1073FB65C
+0x1073fb678 B               loc_1073FB688
+0x1073fb67c CBZ             X10, loc_1073FB688
+0x1073fb680 ADD             X8, X10, #8
+0x1073fb684 B               loc_1073FB6B4
+0x1073fb688 ADD             X8, SP, #0xD0+var_C8
+0x1073fb68c STP             X21, X8, [SP,#0xD0+var_C0]
+0x1073fb690 ADD             X0, X21, #8
+0x1073fb694 ADD             X2, SP, #0xD0+var_C0
+0x1073fb698 MOV             X3, #0
+0x1073fb69c BL              sub_107422524
+0x1073fb6a0 LDUR            X8, [X21,#8]
+0x1073fb6a4 MOV             W9, #0x18
+0x1073fb6a8 SMADDL          X8, W0, W9, X8
+0x1073fb6ac ADD             X8, X8, #8
+0x1073fb6b0 LDR             W1, [X21]
+0x1073fb6b4 LDR             X0, [X8]
+0x1073fb6b8 STR             W1, [X0,#0x28]
+0x1073fb6bc LDUR            X8, [X29,#var_28]
+0x1073fb6c0 ADRP            X9, #___stack_chk_guard_ptr@PAGE
+0x1073fb6c4 LDR             X9, [X9,#___stack_chk_guard_ptr@PAGEOFF]; /usr/lib/libSystem.B.dylib
+0x1073fb6c8 LDR             X9, [X9]; /usr/lib/libSystem.B.dylib
+0x1073fb6cc CMP             X9, X8
+0x1073fb6d0 B.NE            loc_1073FB6E8
+0x1073fb6d4 LDP             X29, X30, [SP,#0xD0+var_s0]
+0x1073fb6d8 LDP             X20, X19, [SP,#0xD0+var_10]
+0x1073fb6dc LDP             X22, X21, [SP,#0xD0+var_20]
+0x1073fb6e0 ADD             SP, SP, #0xE0
+0x1073fb6e4 RET
+0x1073fb6e8 BL              ___stack_chk_fail
+DISASSEMBLY_INSTRUCTIONS_PRINTED=90
+DISASSEMBLY_END
+
+==============================================================================
+TARGET=USPMapSystem_CreateMapMiniGrid
+EA=0x1073fbca0
+FUNC_START=0x1073fbca0
+FUNC_END=0x1073fbe0c
+FUNC_SIZE=364
+CALLER_XREF_COUNT=1
+CALLER REF=0x10615a814 FUNC_START=0x10615a7f4 FUNC=SPMapSystem::execCreateMapMiniGrid
+DIRECT_CODE_REFERENCE_COUNT=13
+CALL AT=0x1073fbcd8 TARGET=0x101356400 TARGET_FUNC=0x101356400 NAME=sub_101356400
+CALL AT=0x1073fbce8 TARGET=0x101418698 TARGET_FUNC=0x101418698 NAME=sub_101418698
+CALL AT=0x1073fbcec TARGET=0x106157d48 TARGET_FUNC=0x106157d48 NAME=SPMapMiniGrid_GetOrRegisterUClass
+CALL AT=0x1073fbcfc TARGET=0x101415854 TARGET_FUNC=0x101415854 NAME=HYP_UObject_InitializeConstructionParams
+CALL AT=0x1073fbd08 TARGET=0x10141589c TARGET_FUNC=0x10141589c NAME=HYP_UObject_ConstructFromInitializationParams
+CALL AT=0x1073fbd14 TARGET=0x1073fbd34 TARGET_FUNC=0x1073fbca0 NAME=USPMapSystem_CreateMapMiniGrid
+CALL AT=0x1073fbd48 TARGET=0x1073fbda8 TARGET_FUNC=0x1073fbca0 NAME=USPMapSystem_CreateMapMiniGrid
+CALL AT=0x1073fbd88 TARGET=0x1073fbd9c TARGET_FUNC=0x1073fbca0 NAME=USPMapSystem_CreateMapMiniGrid
+CALL AT=0x1073fbd94 TARGET=0x1073fbd7c TARGET_FUNC=0x1073fbca0 NAME=USPMapSystem_CreateMapMiniGrid
+CALL AT=0x1073fbda4 TARGET=0x1073fbdd4 TARGET_FUNC=0x1073fbca0 NAME=USPMapSystem_CreateMapMiniGrid
+CALL AT=0x1073fbdbc TARGET=0x107422d30 TARGET_FUNC=0x107422d30 NAME=sub_107422D30
+CALL AT=0x1073fbdf0 TARGET=0x1073fbe08 TARGET_FUNC=0x1073fbca0 NAME=USPMapSystem_CreateMapMiniGrid
+CALL AT=0x1073fbe08 TARGET=0x109fdd074 TARGET_FUNC=0x109fdd074 NAME=___stack_chk_fail
+PSEUDOCODE_BEGIN
+// [SPMAP-RE-NAME] CONFIRMED
+// Evidence: Registered by exact name/function-pointer pair CreateMapMiniGrid.
+__int64 __fastcall USPMapSystem_CreateMapMiniGrid(__int64 a1)
+{
+  __int64 v2; // x21
+  __int64 v3; // x20
+  __int64 v4; // x0
+  __int64 v5; // x20
+  __int64 *v6; // x0
+  __int64 v7; // x1
+  __int64 v8; // x8
+  int v9; // w10
+  _DWORD *v10; // x10
+  __int64 v11; // x8
+  __int64 result; // x0
+  __int64 v13; // [xsp+8h] [xbp-C8h] BYREF
+  __int64 v14; // [xsp+10h] [xbp-C0h] BYREF
+  _QWORD *v15; // [xsp+18h] [xbp-B8h]
+  __int64 v16; // [xsp+50h] [xbp-80h]
+  __int64 *v17; // [xsp+60h] [xbp-70h]
+  __int64 v18; // [xsp+70h] [xbp-60h] BYREF
+
+  v2 = a1 + 216;
+  ++*(_DWORD *)(a1 + 216);
+  v3 = sub_101356400();
+  sub_101418698(v3);
+  v4 = SPMapMiniGrid_GetOrRegisterUClass();
+  HYP_UObject_InitializeConstructionParams((__int64)&v14, v4);
+  v15 = (_QWORD *)v3;
+  v5 = HYP_UObject_ConstructFromInitializationParams(&v14);
+  if ( v16 != 0 )
+  {
+    if ( v17 != nullptr )
+      v6 = v17;
+    else
+      v6 = &v18;
+    (*(void (__fastcall **)(__int64 *))(*v6 + 16))(v6);
+  }
+  v13 = v5;
+  v7 = *(unsigned int *)(a1 + 216);
+  if ( *(_DWORD *)(a1 + 232) == *(_DWORD *)(a1 + 276) )
+    goto LABEL_15;
+  v8 = a1 + 280;
+  if ( *(_QWORD *)(a1 + 288) != 0 )
+    v8 = *(_QWORD *)(a1 + 288);
+  v9 = *(_DWORD *)(v8 + 4LL * ((*(_DWORD *)(a1 + 296) - 1) & (unsigned int)v7));
+  if ( v9 == -1 )
+    goto LABEL_15;
+  while ( 1 )
+  {
+    v10 = (_DWORD *)(*(_QWORD *)(v2 + 8) + 24LL * v9);
+    if ( *v10 == (_DWORD)v7 )
+      break;
+    v9 = v10[4];
+    if ( v9 == -1 )
+      goto LABEL_15;
+  }
+  if ( v10 == nullptr )
+  {
+LABEL_15:
+    v14 = v2;
+    v15 = &v13;
+    v11 = *(_QWORD *)(v2 + 8) + 24LL * (int)sub_107422D30(v2 + 8, v7, &v14, 0) + 8;
+    LODWORD(v7) = *(_DWORD *)v2;
+  }
+  else
+  {
+    v11 = (__int64)(v10 + 2);
+  }
+  result = *(_QWORD *)v11;
+  *(_DWORD *)(*(_QWORD *)v11 + 40LL) = v7;
+  return result;
+}
+PSEUDOCODE_END
+DISASSEMBLY_BEGIN
+0x1073fbca0 SUB             SP, SP, #0xE0
+0x1073fbca4 STP             X22, X21, [SP,#0xD0+var_20]
+0x1073fbca8 STP             X20, X19, [SP,#0xD0+var_10]
+0x1073fbcac STP             X29, X30, [SP,#0xD0+var_s0]
+0x1073fbcb0 ADD             X29, SP, #0xD0
+0x1073fbcb4 MOV             X19, X0
+0x1073fbcb8 ADRP            X8, #___stack_chk_guard_ptr@PAGE
+0x1073fbcbc LDR             X8, [X8,#___stack_chk_guard_ptr@PAGEOFF]; /usr/lib/libSystem.B.dylib
+0x1073fbcc0 LDR             X8, [X8]; /usr/lib/libSystem.B.dylib
+0x1073fbcc4 STUR            X8, [X29,#var_28]
+0x1073fbcc8 MOV             X21, X0
+0x1073fbccc LDR             W8, [X21,#0xD8]!
+0x1073fbcd0 ADD             W8, W8, #1
+0x1073fbcd4 STR             W8, [X21]
+0x1073fbcd8 BL              sub_101356400
+0x1073fbcdc MOV             X20, X0
+0x1073fbce0 ADRL            X1, aNewobjectWithE; "NewObject with empty name can't be used"...
+0x1073fbce8 BL              sub_101418698
+0x1073fbcec BL              SPMapMiniGrid_GetOrRegisterUClass
+0x1073fbcf0 MOV             X1, X0
+0x1073fbcf4 ADD             X22, SP, #0xD0+var_C0
+0x1073fbcf8 ADD             X0, SP, #0xD0+var_C0
+0x1073fbcfc BL              HYP_UObject_InitializeConstructionParams
+0x1073fbd00 STR             X20, [SP,#0xD0+var_B8]
+0x1073fbd04 ADD             X0, SP, #0xD0+var_C0
+0x1073fbd08 BL              HYP_UObject_ConstructFromInitializationParams
+0x1073fbd0c MOV             X20, X0
+0x1073fbd10 LDR             X8, [SP,#0xD0+var_80]
+0x1073fbd14 CBZ             X8, loc_1073FBD34
+0x1073fbd18 LDR             X8, [SP,#0xD0+var_70]
+0x1073fbd1c ADD             X9, X22, #0x60 ; '`'
+0x1073fbd20 CMP             X8, #0
+0x1073fbd24 CSEL            X0, X9, X8, EQ
+0x1073fbd28 LDR             X8, [X0]
+0x1073fbd2c LDR             X8, [X8,#0x10]
+0x1073fbd30 BLR             X8
+0x1073fbd34 STR             X20, [SP,#0xD0+var_C8]
+0x1073fbd38 LDR             W1, [X19,#0xD8]
+0x1073fbd3c LDR             W8, [X19,#0xE8]
+0x1073fbd40 LDR             W9, [X19,#0x114]
+0x1073fbd44 CMP             W8, W9
+0x1073fbd48 B.EQ            loc_1073FBDA8
+0x1073fbd4c ADD             X8, X19, #0x118
+0x1073fbd50 LDR             X9, [X19,#0x120]
+0x1073fbd54 CMP             X9, #0
+0x1073fbd58 CSEL            X8, X8, X9, EQ
+0x1073fbd5c LDR             W9, [X19,#0x128]
+0x1073fbd60 SUB             W9, W9, #1
+0x1073fbd64 AND             W9, W9, W1
+0x1073fbd68 LDR             W10, [X8,W9,UXTW#2]
+0x1073fbd6c CMN             W10, #1
+0x1073fbd70 B.EQ            loc_1073FBDA8
+0x1073fbd74 LDUR            X8, [X21,#8]
+0x1073fbd78 MOV             W9, #0x18
+0x1073fbd7c SMADDL          X10, W10, W9, X8
+0x1073fbd80 LDR             W11, [X10]
+0x1073fbd84 CMP             W11, W1
+0x1073fbd88 B.EQ            loc_1073FBD9C
+0x1073fbd8c LDR             W10, [X10,#0x10]
+0x1073fbd90 CMN             W10, #1
+0x1073fbd94 B.NE            loc_1073FBD7C
+0x1073fbd98 B               loc_1073FBDA8
+0x1073fbd9c CBZ             X10, loc_1073FBDA8
+0x1073fbda0 ADD             X8, X10, #8
+0x1073fbda4 B               loc_1073FBDD4
+0x1073fbda8 ADD             X8, SP, #0xD0+var_C8
+0x1073fbdac STP             X21, X8, [SP,#0xD0+var_C0]
+0x1073fbdb0 ADD             X0, X21, #8
+0x1073fbdb4 ADD             X2, SP, #0xD0+var_C0
+0x1073fbdb8 MOV             X3, #0
+0x1073fbdbc BL              sub_107422D30
+0x1073fbdc0 LDUR            X8, [X21,#8]
+0x1073fbdc4 MOV             W9, #0x18
+0x1073fbdc8 SMADDL          X8, W0, W9, X8
+0x1073fbdcc ADD             X8, X8, #8
+0x1073fbdd0 LDR             W1, [X21]
+0x1073fbdd4 LDR             X0, [X8]
+0x1073fbdd8 STR             W1, [X0,#0x28]
+0x1073fbddc LDUR            X8, [X29,#var_28]
+0x1073fbde0 ADRP            X9, #___stack_chk_guard_ptr@PAGE
+0x1073fbde4 LDR             X9, [X9,#___stack_chk_guard_ptr@PAGEOFF]; /usr/lib/libSystem.B.dylib
+0x1073fbde8 LDR             X9, [X9]; /usr/lib/libSystem.B.dylib
+0x1073fbdec CMP             X9, X8
+0x1073fbdf0 B.NE            loc_1073FBE08
+0x1073fbdf4 LDP             X29, X30, [SP,#0xD0+var_s0]
+0x1073fbdf8 LDP             X20, X19, [SP,#0xD0+var_10]
+0x1073fbdfc LDP             X22, X21, [SP,#0xD0+var_20]
+0x1073fbe00 ADD             SP, SP, #0xE0
+0x1073fbe04 RET
+0x1073fbe08 BL              ___stack_chk_fail
+DISASSEMBLY_INSTRUCTIONS_PRINTED=90
+DISASSEMBLY_END
+
+==============================================================================
+TARGET=USPMapSystem_RemoveTagFromMiniGrid
+EA=0x1073fc228
+FUNC_START=0x1073fc228
+FUNC_END=0x1073fc2f0
+FUNC_SIZE=200
+CALLER_XREF_COUNT=1
+CALLER REF=0x10615b46c FUNC_START=0x10615b290 FUNC=USPMapSystem_Lua_RemoveTagFromMiniGrid
+DIRECT_CODE_REFERENCE_COUNT=6
+CALL AT=0x1073fc240 TARGET=0x1073fc2bc TARGET_FUNC=0x1073fc228 NAME=USPMapSystem_RemoveTagFromMiniGrid
+CALL AT=0x1073fc280 TARGET=0x1073fc294 TARGET_FUNC=0x1073fc228 NAME=USPMapSystem_RemoveTagFromMiniGrid
+CALL AT=0x1073fc28c TARGET=0x1073fc274 TARGET_FUNC=0x1073fc228 NAME=USPMapSystem_RemoveTagFromMiniGrid
+CALL AT=0x1073fc2b8 TARGET=0x1073fa310 TARGET_FUNC=0x1073fa310 NAME=sub_1073FA310
+CALL AT=0x1073fc2c8 TARGET=0x1073fc2e4 TARGET_FUNC=0x1073fc228 NAME=USPMapSystem_RemoveTagFromMiniGrid
+CALL AT=0x1073fc2e0 TARGET=0x10106fb24 TARGET_FUNC=0x10106fb24 NAME=sub_10106FB24
+PSEUDOCODE_BEGIN
+// [SPMAP-RE-NAME] CONFIRMED
+// Evidence: Registered by exact name/function-pointer pair RemoveTagFromMiniGrid.
+__int64 __fastcall USPMapSystem_RemoveTagFromMiniGrid(__int64 result, unsigned int a2, __int64 a3)
+{
+  __int64 v3; // x8
+  int v4; // w10
+  __int64 v5; // x10
+  __int64 v6; // x8
+
+  if ( *(_DWORD *)(result + 232) != *(_DWORD *)(result + 276) )
+  {
+    v3 = result + 280;
+    if ( *(_QWORD *)(result + 288) != 0 )
+      v3 = *(_QWORD *)(result + 288);
+    v4 = *(_DWORD *)(v3 + 4LL * ((*(_DWORD *)(result + 296) - 1) & a2));
+    if ( v4 != -1 )
+    {
+      while ( 1 )
+      {
+        v5 = *(_QWORD *)(result + 224) + 24LL * v4;
+        if ( *(_DWORD *)v5 == a2 )
+          break;
+        v4 = *(_DWORD *)(v5 + 16);
+        if ( v4 == -1 )
+          goto LABEL_11;
+      }
+      if ( v5 != 0 )
+      {
+        v6 = *(_QWORD *)(v5 + 8);
+        if ( v6 != 0 )
+          return sub_1073FA310(a3, *(unsigned int *)(v6 + 44), v6 + 48, v6 + 128);
+      }
+    }
+  }
+LABEL_11:
+  if ( (unsigned __int8)byte_10D45AD28 >= 3u )
+    return sub_10106FB24(&byte_10D45AD28, &off_10C790318);
+  return result;
+}
+PSEUDOCODE_END
+DISASSEMBLY_BEGIN
+0x1073fc228 SUB             SP, SP, #0x20
+0x1073fc22c STP             X29, X30, [SP,#0x10+var_s0]
+0x1073fc230 ADD             X29, SP, #0x10
+0x1073fc234 LDR             W8, [X0,#0xE8]
+0x1073fc238 LDR             W9, [X0,#0x114]
+0x1073fc23c CMP             W8, W9
+0x1073fc240 B.EQ            loc_1073FC2BC
+0x1073fc244 ADD             X8, X0, #0x118
+0x1073fc248 LDR             X9, [X0,#0x120]
+0x1073fc24c CMP             X9, #0
+0x1073fc250 CSEL            X8, X8, X9, EQ
+0x1073fc254 LDR             W9, [X0,#0x128]
+0x1073fc258 SUB             W9, W9, #1
+0x1073fc25c AND             W9, W9, W1
+0x1073fc260 LDR             W10, [X8,W9,UXTW#2]
+0x1073fc264 CMN             W10, #1
+0x1073fc268 B.EQ            loc_1073FC2BC
+0x1073fc26c LDR             X8, [X0,#0xE0]
+0x1073fc270 MOV             W9, #0x18
+0x1073fc274 SMADDL          X10, W10, W9, X8
+0x1073fc278 LDR             W11, [X10]
+0x1073fc27c CMP             W11, W1
+0x1073fc280 B.EQ            loc_1073FC294
+0x1073fc284 LDR             W10, [X10,#0x10]
+0x1073fc288 CMN             W10, #1
+0x1073fc28c B.NE            loc_1073FC274
+0x1073fc290 B               loc_1073FC2BC
+0x1073fc294 CBZ             X10, loc_1073FC2BC
+0x1073fc298 LDR             X8, [X10,#8]
+0x1073fc29c CBZ             X8, loc_1073FC2BC
+0x1073fc2a0 LDR             W1, [X8,#0x2C]
+0x1073fc2a4 MOV             X0, X2
+0x1073fc2a8 ADD             X2, X8, #0x30 ; '0'
+0x1073fc2ac ADD             X3, X8, #0x80
+0x1073fc2b0 LDP             X29, X30, [SP,#0x10+var_s0]
+0x1073fc2b4 ADD             SP, SP, #0x20 ; ' '
+0x1073fc2b8 B               sub_1073FA310
+0x1073fc2bc ADRP            X8, #byte_10D45AD28@PAGE
+0x1073fc2c0 LDRB            W8, [X8,#byte_10D45AD28@PAGEOFF]
+0x1073fc2c4 CMP             W8, #3
+0x1073fc2c8 B.CC            loc_1073FC2E4
+0x1073fc2cc STR             X1, [SP,#0x10+var_10]
+0x1073fc2d0 ADRL            X0, byte_10D45AD28
+0x1073fc2d8 ADRL            X1, off_10C790318; "USPMapSystem::RemoveTagFromMiniGrid: Ma"...
+0x1073fc2e0 BL              sub_10106FB24
+0x1073fc2e4 LDP             X29, X30, [SP,#0x10+var_s0]
+0x1073fc2e8 ADD             SP, SP, #0x20 ; ' '
+0x1073fc2ec RET
+DISASSEMBLY_INSTRUCTIONS_PRINTED=48
+DISASSEMBLY_END
+
+==============================================================================
+TARGET=SPMapGrid::execQueryTagUIDs
+EA=0x106156e88
+FUNC_START=0x106156e88
+FUNC_END=0x106156f7c
+FUNC_SIZE=244
+CALLER_XREF_COUNT=0
+DIRECT_CODE_REFERENCE_COUNT=9
+CALL AT=0x106156eb4 TARGET=0x106156ecc TARGET_FUNC=0x106156e88 NAME=SPMapGrid::execQueryTagUIDs
+CALL AT=0x106156ec4 TARGET=0x1013ee720 TARGET_FUNC=0x1013ee720 NAME=sub_1013EE720
+CALL AT=0x106156ec8 TARGET=0x106156ee4 TARGET_FUNC=0x106156e88 NAME=SPMapGrid::execQueryTagUIDs
+CALL AT=0x106156ee0 TARGET=0x1013ee74c TARGET_FUNC=0x1013ee74c NAME=sub_1013EE74C
+CALL AT=0x106156f00 TARGET=0x106156f18 TARGET_FUNC=0x106156e88 NAME=SPMapGrid::execQueryTagUIDs
+CALL AT=0x106156f14 TARGET=0x106156f30 TARGET_FUNC=0x106156e88 NAME=SPMapGrid::execQueryTagUIDs
+CALL AT=0x106156f58 TARGET=0x1073f9d80 TARGET_FUNC=0x1073f9d80 NAME=sub_1073F9D80
+CALL AT=0x106156f60 TARGET=0x106156f68 TARGET_FUNC=0x106156e88 NAME=SPMapGrid::execQueryTagUIDs
+CALL AT=0x106156f64 TARGET=0x100feb898 TARGET_FUNC=0x100feb898 NAME=__ZdlPv_0
+PSEUDOCODE_BEGIN
+void __fastcall SPMapGrid::execQueryTagUIDs(__int64 a1, _QWORD *a2)
+{
+  _QWORD *v4; // x22
+  _BYTE *v5; // x21
+  void **v6; // x2
+  __int64 v7; // x8
+  void *__p[2]; // [xsp+8h] [xbp-68h] BYREF
+  _BYTE v9[56]; // [xsp+18h] [xbp-58h] BYREF
+
+  v9[48] = 0;
+  a2[7] = 0;
+  a2[8] = 0;
+  v4 = a2 + 7;
+  if ( a2[4] != 0 )
+  {
+    sub_1013EE720(a2, a2[3], v9);
+  }
+  else
+  {
+    a2[17] = *(_QWORD *)(a2[17] + 24LL);
+    sub_1013EE74C(a2, v9);
+  }
+  if ( a2[7] != 0 )
+    v5 = (_BYTE *)a2[7];
+  else
+    v5 = v9;
+  __p[0] = nullptr;
+  __p[1] = nullptr;
+  *v4 = 0;
+  v4[1] = 0;
+  if ( a2[4] != 0 )
+  {
+    sub_1013EE720(a2, a2[3], __p);
+  }
+  else
+  {
+    a2[17] = *(_QWORD *)(a2[17] + 24LL);
+    sub_1013EE74C(a2, __p);
+  }
+  if ( a2[7] != 0 )
+    v6 = (void **)a2[7];
+  else
+    v6 = __p;
+  v7 = a2[4];
+  if ( v7 != 0 )
+    ++v7;
+  a2[4] = v7;
+  sub_1073F9D80(a1, v5, v6);
+  if ( __p[0] != nullptr )
+    operator delete(__p[0]);
+}
+PSEUDOCODE_END
+DISASSEMBLY_BEGIN
+0x106156e88 SUB             SP, SP, #0x80
+0x106156e8c STP             X22, X21, [SP,#0x70+var_20]
+0x106156e90 STP             X20, X19, [SP,#0x70+var_10]
+0x106156e94 STP             X29, X30, [SP,#0x70+var_s0]
+0x106156e98 ADD             X29, SP, #0x70
+0x106156e9c MOV             X20, X1
+0x106156ea0 MOV             X19, X0
+0x106156ea4 STRB            WZR, [SP,#0x70+var_28]
+0x106156ea8 MOV             X22, X1
+0x106156eac STP             XZR, XZR, [X22,#0x38]!
+0x106156eb0 LDUR            X8, [X22,#-0x18]
+0x106156eb4 CBZ             X8, loc_106156ECC
+0x106156eb8 LDR             X1, [X20,#0x18]
+0x106156ebc ADD             X2, SP, #0x70+var_58
+0x106156ec0 MOV             X0, X20
+0x106156ec4 BL              sub_1013EE720
+0x106156ec8 B               loc_106156EE4
+0x106156ecc LDR             X2, [X20,#0x88]
+0x106156ed0 LDR             X8, [X2,#0x18]
+0x106156ed4 STR             X8, [X20,#0x88]
+0x106156ed8 ADD             X1, SP, #0x70+var_58
+0x106156edc MOV             X0, X20
+0x106156ee0 BL              sub_1013EE74C
+0x106156ee4 LDR             X8, [X20,#0x38]
+0x106156ee8 CMP             X8, #0
+0x106156eec ADD             X9, SP, #0x70+var_58
+0x106156ef0 CSEL            X21, X9, X8, EQ
+0x106156ef4 STP             XZR, XZR, [SP,#0x70+__p]
+0x106156ef8 STP             XZR, XZR, [X22]
+0x106156efc LDR             X8, [X20,#0x20]
+0x106156f00 CBZ             X8, loc_106156F18
+0x106156f04 LDR             X1, [X20,#0x18]
+0x106156f08 ADD             X2, SP, #0x70+__p
+0x106156f0c MOV             X0, X20
+0x106156f10 BL              sub_1013EE720
+0x106156f14 B               loc_106156F30
+0x106156f18 LDR             X2, [X20,#0x88]
+0x106156f1c LDR             X8, [X2,#0x18]
+0x106156f20 STR             X8, [X20,#0x88]
+0x106156f24 ADD             X1, SP, #0x70+__p
+0x106156f28 MOV             X0, X20
+0x106156f2c BL              sub_1013EE74C
+0x106156f30 LDR             X8, [X20,#0x38]
+0x106156f34 CMP             X8, #0
+0x106156f38 ADD             X9, SP, #0x70+__p
+0x106156f3c CSEL            X2, X9, X8, EQ
+0x106156f40 LDR             X8, [X20,#0x20]
+0x106156f44 CMP             X8, #0
+0x106156f48 CINC            X8, X8, NE
+0x106156f4c STR             X8, [X20,#0x20]
+0x106156f50 MOV             X0, X19
+0x106156f54 MOV             X1, X21
+0x106156f58 BL              sub_1073F9D80
+0x106156f5c LDR             X0, [SP,#0x70+__p]; __p
+0x106156f60 CBZ             X0, loc_106156F68
+0x106156f64 BL              __ZdlPv_0; operator delete(void *)
+0x106156f68 LDP             X29, X30, [SP,#0x70+var_s0]
+0x106156f6c LDP             X20, X19, [SP,#0x70+var_10]
+0x106156f70 LDP             X22, X21, [SP,#0x70+var_20]
+0x106156f74 ADD             SP, SP, #0x80
+0x106156f78 RET
+DISASSEMBLY_INSTRUCTIONS_PRINTED=61
+DISASSEMBLY_END
+
+==============================================================================
+TARGET=SPMapGrid::execSetTagToGrid
+EA=0x106156fc0
+FUNC_START=0x106156fc0
+FUNC_END=0x106157168
+FUNC_SIZE=424
+CALLER_XREF_COUNT=0
+DIRECT_CODE_REFERENCE_COUNT=15
+CALL AT=0x106156fdc TARGET=0x1013b5030 TARGET_FUNC=0x1013b5030 NAME=sub_1013B5030
+CALL AT=0x106156fe4 TARGET=0x10615707c TARGET_FUNC=0x106156fc0 NAME=SPMapGrid::execSetTagToGrid
+CALL AT=0x106156ff4 TARGET=0x1013ee720 TARGET_FUNC=0x1013ee720 NAME=sub_1013EE720
+CALL AT=0x106156ffc TARGET=0x1013b5720 TARGET_FUNC=0x1013b5720 NAME=sub_1013B5720
+CALL AT=0x106157004 TARGET=0x1061570a4 TARGET_FUNC=0x106156fc0 NAME=SPMapGrid::execSetTagToGrid
+CALL AT=0x106157024 TARGET=0x1061570cc TARGET_FUNC=0x106156fc0 NAME=SPMapGrid::execSetTagToGrid
+CALL AT=0x106157044 TARGET=0x1061570f4 TARGET_FUNC=0x106156fc0 NAME=SPMapGrid::execSetTagToGrid
+CALL AT=0x106157064 TARGET=0x10615711c TARGET_FUNC=0x106156fc0 NAME=SPMapGrid::execSetTagToGrid
+CALL AT=0x106157078 TARGET=0x106157134 TARGET_FUNC=0x106156fc0 NAME=SPMapGrid::execSetTagToGrid
+CALL AT=0x106157090 TARGET=0x1013ee74c TARGET_FUNC=0x1013ee74c NAME=sub_1013EE74C
+CALL AT=0x1061570a0 TARGET=0x106157008 TARGET_FUNC=0x106156fc0 NAME=SPMapGrid::execSetTagToGrid
+CALL AT=0x1061570c8 TARGET=0x106157028 TARGET_FUNC=0x106156fc0 NAME=SPMapGrid::execSetTagToGrid
+CALL AT=0x1061570f0 TARGET=0x106157048 TARGET_FUNC=0x106156fc0 NAME=SPMapGrid::execSetTagToGrid
+CALL AT=0x106157118 TARGET=0x106157068 TARGET_FUNC=0x106156fc0 NAME=SPMapGrid::execSetTagToGrid
+CALL AT=0x106157154 TARGET=0x1073f95fc TARGET_FUNC=0x1073f95fc NAME=sub_1073F95FC
+PSEUDOCODE_BEGIN
+__int64 __fastcall SPMapGrid::execSetTagToGrid(__int64 a1, _QWORD *a2)
+{
+  __int64 v4; // x0
+  __int64 v5; // x0
+  __int64 v6; // x0
+  __int64 v7; // x0
+  __int64 v8; // x0
+  __int64 v9; // x0
+  __int64 v10; // x0
+  __int64 v11; // x0
+  __int64 v12; // x8
+  double v14; // [xsp+8h] [xbp-38h] BYREF
+  double v15; // [xsp+10h] [xbp-30h] BYREF
+  double v16; // [xsp+18h] [xbp-28h] BYREF
+  double v17; // [xsp+20h] [xbp-20h] BYREF
+  unsigned int v18; // [xsp+2Ch] [xbp-14h] BYREF
+
+  v18 = 0;
+  sub_1013B5030(a1);
+  if ( a2[4] != 0 )
+  {
+    v4 = sub_1013EE720(a2, a2[3], &v18);
+    v17 = 0.0;
+    sub_1013B5720(v4);
+    if ( a2[4] != 0 )
+      goto LABEL_3;
+  }
+  else
+  {
+    a2[17] = *(_QWORD *)(a2[17] + 24LL);
+    v8 = sub_1013EE74C(a2, &v18);
+    v17 = 0.0;
+    sub_1013B5720(v8);
+    if ( a2[4] != 0 )
+    {
+LABEL_3:
+      v5 = sub_1013EE720(a2, a2[3], &v17);
+      v16 = 0.0;
+      sub_1013B5720(v5);
+      if ( a2[4] != 0 )
+        goto LABEL_4;
+      goto LABEL_9;
+    }
+  }
+  a2[17] = *(_QWORD *)(a2[17] + 24LL);
+  v9 = sub_1013EE74C(a2, &v17);
+  v16 = 0.0;
+  sub_1013B5720(v9);
+  if ( a2[4] != 0 )
+  {
+LABEL_4:
+    v6 = sub_1013EE720(a2, a2[3], &v16);
+    v15 = 0.0;
+    sub_1013B5720(v6);
+    if ( a2[4] != 0 )
+      goto LABEL_5;
+LABEL_10:
+    a2[17] = *(_QWORD *)(a2[17] + 24LL);
+    v11 = sub_1013EE74C(a2, &v15);
+    v14 = 0.0;
+    sub_1013B5720(v11);
+    if ( a2[4] != 0 )
+      goto LABEL_6;
+    goto LABEL_11;
+  }
+LABEL_9:
+  a2[17] = *(_QWORD *)(a2[17] + 24LL);
+  v10 = sub_1013EE74C(a2, &v16);
+  v15 = 0.0;
+  sub_1013B5720(v10);
+  if ( a2[4] == 0 )
+    goto LABEL_10;
+LABEL_5:
+  v7 = sub_1013EE720(a2, a2[3], &v15);
+  v14 = 0.0;
+  sub_1013B5720(v7);
+  if ( a2[4] != 0 )
+  {
+LABEL_6:
+    sub_1013EE720(a2, a2[3], &v14);
+    goto LABEL_12;
+  }
+LABEL_11:
+  a2[17] = *(_QWORD *)(a2[17] + 24LL);
+  sub_1013EE74C(a2, &v14);
+LABEL_12:
+  v12 = a2[4];
+  if ( v12 != 0 )
+    ++v12;
+  a2[4] = v12;
+  return sub_1073F95FC(a1, v18, v17, v16, v15, v14);
+}
+PSEUDOCODE_END
+DISASSEMBLY_BEGIN
+0x106156fc0 SUB             SP, SP, #0x50
+0x106156fc4 STP             X20, X19, [SP,#0x40+var_10]
+0x106156fc8 STP             X29, X30, [SP,#0x40+var_s0]
+0x106156fcc ADD             X29, SP, #0x40
+0x106156fd0 MOV             X20, X1
+0x106156fd4 MOV             X19, X0
+0x106156fd8 STUR            WZR, [X29,#var_14]
+0x106156fdc BL              sub_1013B5030
+0x106156fe0 LDR             X8, [X20,#0x20]
+0x106156fe4 CBZ             X8, loc_10615707C
+0x106156fe8 LDR             X1, [X20,#0x18]
+0x106156fec SUB             X2, X29, #-var_14
+0x106156ff0 MOV             X0, X20
+0x106156ff4 BL              sub_1013EE720
+0x106156ff8 STR             XZR, [SP,#0x40+var_20]
+0x106156ffc BL              sub_1013B5720
+0x106157000 LDR             X8, [X20,#0x20]
+0x106157004 CBZ             X8, loc_1061570A4
+0x106157008 LDR             X1, [X20,#0x18]
+0x10615700c ADD             X2, SP, #0x40+var_20
+0x106157010 MOV             X0, X20
+0x106157014 BL              sub_1013EE720
+0x106157018 STR             XZR, [SP,#0x40+var_28]
+0x10615701c BL              sub_1013B5720
+0x106157020 LDR             X8, [X20,#0x20]
+0x106157024 CBZ             X8, loc_1061570CC
+0x106157028 LDR             X1, [X20,#0x18]
+0x10615702c ADD             X2, SP, #0x40+var_28
+0x106157030 MOV             X0, X20
+0x106157034 BL              sub_1013EE720
+0x106157038 STR             XZR, [SP,#0x40+var_30]
+0x10615703c BL              sub_1013B5720
+0x106157040 LDR             X8, [X20,#0x20]
+0x106157044 CBZ             X8, loc_1061570F4
+0x106157048 LDR             X1, [X20,#0x18]
+0x10615704c ADD             X2, SP, #0x40+var_30
+0x106157050 MOV             X0, X20
+0x106157054 BL              sub_1013EE720
+0x106157058 STR             XZR, [SP,#0x40+var_38]
+0x10615705c BL              sub_1013B5720
+0x106157060 LDR             X8, [X20,#0x20]
+0x106157064 CBZ             X8, loc_10615711C
+0x106157068 LDR             X1, [X20,#0x18]
+0x10615706c ADD             X2, SP, #0x40+var_38
+0x106157070 MOV             X0, X20
+0x106157074 BL              sub_1013EE720
+0x106157078 B               loc_106157134
+0x10615707c LDR             X2, [X20,#0x88]
+0x106157080 LDR             X8, [X2,#0x18]
+0x106157084 STR             X8, [X20,#0x88]
+0x106157088 SUB             X1, X29, #-var_14
+0x10615708c MOV             X0, X20
+0x106157090 BL              sub_1013EE74C
+0x106157094 STR             XZR, [SP,#0x40+var_20]
+0x106157098 BL              sub_1013B5720
+0x10615709c LDR             X8, [X20,#0x20]
+0x1061570a0 CBNZ            X8, loc_106157008
+0x1061570a4 LDR             X2, [X20,#0x88]
+0x1061570a8 LDR             X8, [X2,#0x18]
+0x1061570ac STR             X8, [X20,#0x88]
+0x1061570b0 ADD             X1, SP, #0x40+var_20
+0x1061570b4 MOV             X0, X20
+0x1061570b8 BL              sub_1013EE74C
+0x1061570bc STR             XZR, [SP,#0x40+var_28]
+0x1061570c0 BL              sub_1013B5720
+0x1061570c4 LDR             X8, [X20,#0x20]
+0x1061570c8 CBNZ            X8, loc_106157028
+0x1061570cc LDR             X2, [X20,#0x88]
+0x1061570d0 LDR             X8, [X2,#0x18]
+0x1061570d4 STR             X8, [X20,#0x88]
+0x1061570d8 ADD             X1, SP, #0x40+var_28
+0x1061570dc MOV             X0, X20
+0x1061570e0 BL              sub_1013EE74C
+0x1061570e4 STR             XZR, [SP,#0x40+var_30]
+0x1061570e8 BL              sub_1013B5720
+0x1061570ec LDR             X8, [X20,#0x20]
+0x1061570f0 CBNZ            X8, loc_106157048
+0x1061570f4 LDR             X2, [X20,#0x88]
+0x1061570f8 LDR             X8, [X2,#0x18]
+0x1061570fc STR             X8, [X20,#0x88]
+0x106157100 ADD             X1, SP, #0x40+var_30
+0x106157104 MOV             X0, X20
+0x106157108 BL              sub_1013EE74C
+0x10615710c STR             XZR, [SP,#0x40+var_38]
+0x106157110 BL              sub_1013B5720
+0x106157114 LDR             X8, [X20,#0x20]
+0x106157118 CBNZ            X8, loc_106157068
+0x10615711c LDR             X2, [X20,#0x88]
+0x106157120 LDR             X8, [X2,#0x18]
+0x106157124 STR             X8, [X20,#0x88]
+0x106157128 ADD             X1, SP, #0x40+var_38
+0x10615712c MOV             X0, X20
+0x106157130 BL              sub_1013EE74C
+0x106157134 LDR             X8, [X20,#0x20]
+0x106157138 CMP             X8, #0
+0x10615713c CINC            X8, X8, NE
+0x106157140 STR             X8, [X20,#0x20]
+0x106157144 LDUR            W1, [X29,#var_14]
+0x106157148 LDP             D1, D0, [SP,#0x40+var_28]
+0x10615714c LDP             D3, D2, [SP,#0x40+var_38]
+0x106157150 MOV             X0, X19
+0x106157154 BL              sub_1073F95FC
+0x106157158 LDP             X29, X30, [SP,#0x40+var_s0]
+0x10615715c LDP             X20, X19, [SP,#0x40+var_10]
+0x106157160 ADD             SP, SP, #0x50 ; 'P'
+0x106157164 RET
+DISASSEMBLY_INSTRUCTIONS_PRINTED=106
+DISASSEMBLY_END
+
+==============================================================================
+TARGET=SPMapMiniGrid::execQueryTagUIDs
+EA=0x106157720
+FUNC_START=0x106157720
+FUNC_END=0x106157814
+FUNC_SIZE=244
+CALLER_XREF_COUNT=0
+DIRECT_CODE_REFERENCE_COUNT=9
+CALL AT=0x10615774c TARGET=0x106157764 TARGET_FUNC=0x106157720 NAME=SPMapMiniGrid::execQueryTagUIDs
+CALL AT=0x10615775c TARGET=0x1013ee720 TARGET_FUNC=0x1013ee720 NAME=sub_1013EE720
+CALL AT=0x106157760 TARGET=0x10615777c TARGET_FUNC=0x106157720 NAME=SPMapMiniGrid::execQueryTagUIDs
+CALL AT=0x106157778 TARGET=0x1013ee74c TARGET_FUNC=0x1013ee74c NAME=sub_1013EE74C
+CALL AT=0x106157798 TARGET=0x1061577b0 TARGET_FUNC=0x106157720 NAME=SPMapMiniGrid::execQueryTagUIDs
+CALL AT=0x1061577ac TARGET=0x1061577c8 TARGET_FUNC=0x106157720 NAME=SPMapMiniGrid::execQueryTagUIDs
+CALL AT=0x1061577f0 TARGET=0x1073fa154 TARGET_FUNC=0x1073fa154 NAME=sub_1073FA154
+CALL AT=0x1061577f8 TARGET=0x106157800 TARGET_FUNC=0x106157720 NAME=SPMapMiniGrid::execQueryTagUIDs
+CALL AT=0x1061577fc TARGET=0x100feb898 TARGET_FUNC=0x100feb898 NAME=__ZdlPv_0
+PSEUDOCODE_BEGIN
+void __fastcall SPMapMiniGrid::execQueryTagUIDs(__int64 a1, _QWORD *a2)
+{
+  _QWORD *v4; // x22
+  _BYTE *v5; // x21
+  void **v6; // x2
+  __int64 v7; // x8
+  void *__p[2]; // [xsp+8h] [xbp-68h] BYREF
+  _BYTE v9[56]; // [xsp+18h] [xbp-58h] BYREF
+
+  v9[48] = 0;
+  a2[7] = 0;
+  a2[8] = 0;
+  v4 = a2 + 7;
+  if ( a2[4] != 0 )
+  {
+    sub_1013EE720(a2, a2[3], v9);
+  }
+  else
+  {
+    a2[17] = *(_QWORD *)(a2[17] + 24LL);
+    sub_1013EE74C(a2, v9);
+  }
+  if ( a2[7] != 0 )
+    v5 = (_BYTE *)a2[7];
+  else
+    v5 = v9;
+  __p[0] = nullptr;
+  __p[1] = nullptr;
+  *v4 = 0;
+  v4[1] = 0;
+  if ( a2[4] != 0 )
+  {
+    sub_1013EE720(a2, a2[3], __p);
+  }
+  else
+  {
+    a2[17] = *(_QWORD *)(a2[17] + 24LL);
+    sub_1013EE74C(a2, __p);
+  }
+  if ( a2[7] != 0 )
+    v6 = (void **)a2[7];
+  else
+    v6 = __p;
+  v7 = a2[4];
+  if ( v7 != 0 )
+    ++v7;
+  a2[4] = v7;
+  sub_1073FA154(a1, v5, v6);
+  if ( __p[0] != nullptr )
+    operator delete(__p[0]);
+}
+PSEUDOCODE_END
+DISASSEMBLY_BEGIN
+0x106157720 SUB             SP, SP, #0x80
+0x106157724 STP             X22, X21, [SP,#0x70+var_20]
+0x106157728 STP             X20, X19, [SP,#0x70+var_10]
+0x10615772c STP             X29, X30, [SP,#0x70+var_s0]
+0x106157730 ADD             X29, SP, #0x70
+0x106157734 MOV             X20, X1
+0x106157738 MOV             X19, X0
+0x10615773c STRB            WZR, [SP,#0x70+var_28]
+0x106157740 MOV             X22, X1
+0x106157744 STP             XZR, XZR, [X22,#0x38]!
+0x106157748 LDUR            X8, [X22,#-0x18]
+0x10615774c CBZ             X8, loc_106157764
+0x106157750 LDR             X1, [X20,#0x18]
+0x106157754 ADD             X2, SP, #0x70+var_58
+0x106157758 MOV             X0, X20
+0x10615775c BL              sub_1013EE720
+0x106157760 B               loc_10615777C
+0x106157764 LDR             X2, [X20,#0x88]
+0x106157768 LDR             X8, [X2,#0x18]
+0x10615776c STR             X8, [X20,#0x88]
+0x106157770 ADD             X1, SP, #0x70+var_58
+0x106157774 MOV             X0, X20
+0x106157778 BL              sub_1013EE74C
+0x10615777c LDR             X8, [X20,#0x38]
+0x106157780 CMP             X8, #0
+0x106157784 ADD             X9, SP, #0x70+var_58
+0x106157788 CSEL            X21, X9, X8, EQ
+0x10615778c STP             XZR, XZR, [SP,#0x70+__p]
+0x106157790 STP             XZR, XZR, [X22]
+0x106157794 LDR             X8, [X20,#0x20]
+0x106157798 CBZ             X8, loc_1061577B0
+0x10615779c LDR             X1, [X20,#0x18]
+0x1061577a0 ADD             X2, SP, #0x70+__p
+0x1061577a4 MOV             X0, X20
+0x1061577a8 BL              sub_1013EE720
+0x1061577ac B               loc_1061577C8
+0x1061577b0 LDR             X2, [X20,#0x88]
+0x1061577b4 LDR             X8, [X2,#0x18]
+0x1061577b8 STR             X8, [X20,#0x88]
+0x1061577bc ADD             X1, SP, #0x70+__p
+0x1061577c0 MOV             X0, X20
+0x1061577c4 BL              sub_1013EE74C
+0x1061577c8 LDR             X8, [X20,#0x38]
+0x1061577cc CMP             X8, #0
+0x1061577d0 ADD             X9, SP, #0x70+__p
+0x1061577d4 CSEL            X2, X9, X8, EQ
+0x1061577d8 LDR             X8, [X20,#0x20]
+0x1061577dc CMP             X8, #0
+0x1061577e0 CINC            X8, X8, NE
+0x1061577e4 STR             X8, [X20,#0x20]
+0x1061577e8 MOV             X0, X19
+0x1061577ec MOV             X1, X21
+0x1061577f0 BL              sub_1073FA154
+0x1061577f4 LDR             X0, [SP,#0x70+__p]; __p
+0x1061577f8 CBZ             X0, loc_106157800
+0x1061577fc BL              __ZdlPv_0; operator delete(void *)
+0x106157800 LDP             X29, X30, [SP,#0x70+var_s0]
+0x106157804 LDP             X20, X19, [SP,#0x70+var_10]
+0x106157808 LDP             X22, X21, [SP,#0x70+var_20]
+0x10615780c ADD             SP, SP, #0x80
+0x106157810 RET
+DISASSEMBLY_INSTRUCTIONS_PRINTED=61
+DISASSEMBLY_END
+
+==============================================================================
+TARGET=SPMapMiniGrid::execSetTagToGrid
+EA=0x106157a44
+FUNC_START=0x106157a44
+FUNC_END=0x106157bec
+FUNC_SIZE=424
+CALLER_XREF_COUNT=0
+DIRECT_CODE_REFERENCE_COUNT=15
+CALL AT=0x106157a60 TARGET=0x1013b5030 TARGET_FUNC=0x1013b5030 NAME=sub_1013B5030
+CALL AT=0x106157a68 TARGET=0x106157b00 TARGET_FUNC=0x106157a44 NAME=SPMapMiniGrid::execSetTagToGrid
+CALL AT=0x106157a78 TARGET=0x1013ee720 TARGET_FUNC=0x1013ee720 NAME=sub_1013EE720
+CALL AT=0x106157a80 TARGET=0x1013b5720 TARGET_FUNC=0x1013b5720 NAME=sub_1013B5720
+CALL AT=0x106157a88 TARGET=0x106157b28 TARGET_FUNC=0x106157a44 NAME=SPMapMiniGrid::execSetTagToGrid
+CALL AT=0x106157aa8 TARGET=0x106157b50 TARGET_FUNC=0x106157a44 NAME=SPMapMiniGrid::execSetTagToGrid
+CALL AT=0x106157ac8 TARGET=0x106157b78 TARGET_FUNC=0x106157a44 NAME=SPMapMiniGrid::execSetTagToGrid
+CALL AT=0x106157ae8 TARGET=0x106157ba0 TARGET_FUNC=0x106157a44 NAME=SPMapMiniGrid::execSetTagToGrid
+CALL AT=0x106157afc TARGET=0x106157bb8 TARGET_FUNC=0x106157a44 NAME=SPMapMiniGrid::execSetTagToGrid
+CALL AT=0x106157b14 TARGET=0x1013ee74c TARGET_FUNC=0x1013ee74c NAME=sub_1013EE74C
+CALL AT=0x106157b24 TARGET=0x106157a8c TARGET_FUNC=0x106157a44 NAME=SPMapMiniGrid::execSetTagToGrid
+CALL AT=0x106157b4c TARGET=0x106157aac TARGET_FUNC=0x106157a44 NAME=SPMapMiniGrid::execSetTagToGrid
+CALL AT=0x106157b74 TARGET=0x106157acc TARGET_FUNC=0x106157a44 NAME=SPMapMiniGrid::execSetTagToGrid
+CALL AT=0x106157b9c TARGET=0x106157aec TARGET_FUNC=0x106157a44 NAME=SPMapMiniGrid::execSetTagToGrid
+CALL AT=0x106157bd8 TARGET=0x1073fa12c TARGET_FUNC=0x1073fa12c NAME=sub_1073FA12C
+PSEUDOCODE_BEGIN
+__int64 __fastcall SPMapMiniGrid::execSetTagToGrid(__int64 a1, _QWORD *a2)
+{
+  __int64 v4; // x0
+  __int64 v5; // x0
+  __int64 v6; // x0
+  __int64 v7; // x0
+  __int64 v8; // x0
+  __int64 v9; // x0
+  __int64 v10; // x0
+  __int64 v11; // x0
+  __int64 v12; // x8
+  double v14; // [xsp+8h] [xbp-38h] BYREF
+  double v15; // [xsp+10h] [xbp-30h] BYREF
+  double v16; // [xsp+18h] [xbp-28h] BYREF
+  double v17; // [xsp+20h] [xbp-20h] BYREF
+  unsigned int v18; // [xsp+2Ch] [xbp-14h] BYREF
+
+  v18 = 0;
+  sub_1013B5030(a1);
+  if ( a2[4] != 0 )
+  {
+    v4 = sub_1013EE720(a2, a2[3], &v18);
+    v17 = 0.0;
+    sub_1013B5720(v4);
+    if ( a2[4] != 0 )
+      goto LABEL_3;
+  }
+  else
+  {
+    a2[17] = *(_QWORD *)(a2[17] + 24LL);
+    v8 = sub_1013EE74C(a2, &v18);
+    v17 = 0.0;
+    sub_1013B5720(v8);
+    if ( a2[4] != 0 )
+    {
+LABEL_3:
+      v5 = sub_1013EE720(a2, a2[3], &v17);
+      v16 = 0.0;
+      sub_1013B5720(v5);
+      if ( a2[4] != 0 )
+        goto LABEL_4;
+      goto LABEL_9;
+    }
+  }
+  a2[17] = *(_QWORD *)(a2[17] + 24LL);
+  v9 = sub_1013EE74C(a2, &v17);
+  v16 = 0.0;
+  sub_1013B5720(v9);
+  if ( a2[4] != 0 )
+  {
+LABEL_4:
+    v6 = sub_1013EE720(a2, a2[3], &v16);
+    v15 = 0.0;
+    sub_1013B5720(v6);
+    if ( a2[4] != 0 )
+      goto LABEL_5;
+LABEL_10:
+    a2[17] = *(_QWORD *)(a2[17] + 24LL);
+    v11 = sub_1013EE74C(a2, &v15);
+    v14 = 0.0;
+    sub_1013B5720(v11);
+    if ( a2[4] != 0 )
+      goto LABEL_6;
+    goto LABEL_11;
+  }
+LABEL_9:
+  a2[17] = *(_QWORD *)(a2[17] + 24LL);
+  v10 = sub_1013EE74C(a2, &v16);
+  v15 = 0.0;
+  sub_1013B5720(v10);
+  if ( a2[4] == 0 )
+    goto LABEL_10;
+LABEL_5:
+  v7 = sub_1013EE720(a2, a2[3], &v15);
+  v14 = 0.0;
+  sub_1013B5720(v7);
+  if ( a2[4] != 0 )
+  {
+LABEL_6:
+    sub_1013EE720(a2, a2[3], &v14);
+    goto LABEL_12;
+  }
+LABEL_11:
+  a2[17] = *(_QWORD *)(a2[17] + 24LL);
+  sub_1013EE74C(a2, &v14);
+LABEL_12:
+  v12 = a2[4];
+  if ( v12 != 0 )
+    ++v12;
+  a2[4] = v12;
+  return sub_1073FA12C(a1, v18, v17, v16, v15, v14);
+}
+PSEUDOCODE_END
+DISASSEMBLY_BEGIN
+0x106157a44 SUB             SP, SP, #0x50
+0x106157a48 STP             X20, X19, [SP,#0x40+var_10]
+0x106157a4c STP             X29, X30, [SP,#0x40+var_s0]
+0x106157a50 ADD             X29, SP, #0x40
+0x106157a54 MOV             X20, X1
+0x106157a58 MOV             X19, X0
+0x106157a5c STUR            WZR, [X29,#var_14]
+0x106157a60 BL              sub_1013B5030
+0x106157a64 LDR             X8, [X20,#0x20]
+0x106157a68 CBZ             X8, loc_106157B00
+0x106157a6c LDR             X1, [X20,#0x18]
+0x106157a70 SUB             X2, X29, #-var_14
+0x106157a74 MOV             X0, X20
+0x106157a78 BL              sub_1013EE720
+0x106157a7c STR             XZR, [SP,#0x40+var_20]
+0x106157a80 BL              sub_1013B5720
+0x106157a84 LDR             X8, [X20,#0x20]
+0x106157a88 CBZ             X8, loc_106157B28
+0x106157a8c LDR             X1, [X20,#0x18]
+0x106157a90 ADD             X2, SP, #0x40+var_20
+0x106157a94 MOV             X0, X20
+0x106157a98 BL              sub_1013EE720
+0x106157a9c STR             XZR, [SP,#0x40+var_28]
+0x106157aa0 BL              sub_1013B5720
+0x106157aa4 LDR             X8, [X20,#0x20]
+0x106157aa8 CBZ             X8, loc_106157B50
+0x106157aac LDR             X1, [X20,#0x18]
+0x106157ab0 ADD             X2, SP, #0x40+var_28
+0x106157ab4 MOV             X0, X20
+0x106157ab8 BL              sub_1013EE720
+0x106157abc STR             XZR, [SP,#0x40+var_30]
+0x106157ac0 BL              sub_1013B5720
+0x106157ac4 LDR             X8, [X20,#0x20]
+0x106157ac8 CBZ             X8, loc_106157B78
+0x106157acc LDR             X1, [X20,#0x18]
+0x106157ad0 ADD             X2, SP, #0x40+var_30
+0x106157ad4 MOV             X0, X20
+0x106157ad8 BL              sub_1013EE720
+0x106157adc STR             XZR, [SP,#0x40+var_38]
+0x106157ae0 BL              sub_1013B5720
+0x106157ae4 LDR             X8, [X20,#0x20]
+0x106157ae8 CBZ             X8, loc_106157BA0
+0x106157aec LDR             X1, [X20,#0x18]
+0x106157af0 ADD             X2, SP, #0x40+var_38
+0x106157af4 MOV             X0, X20
+0x106157af8 BL              sub_1013EE720
+0x106157afc B               loc_106157BB8
+0x106157b00 LDR             X2, [X20,#0x88]
+0x106157b04 LDR             X8, [X2,#0x18]
+0x106157b08 STR             X8, [X20,#0x88]
+0x106157b0c SUB             X1, X29, #-var_14
+0x106157b10 MOV             X0, X20
+0x106157b14 BL              sub_1013EE74C
+0x106157b18 STR             XZR, [SP,#0x40+var_20]
+0x106157b1c BL              sub_1013B5720
+0x106157b20 LDR             X8, [X20,#0x20]
+0x106157b24 CBNZ            X8, loc_106157A8C
+0x106157b28 LDR             X2, [X20,#0x88]
+0x106157b2c LDR             X8, [X2,#0x18]
+0x106157b30 STR             X8, [X20,#0x88]
+0x106157b34 ADD             X1, SP, #0x40+var_20
+0x106157b38 MOV             X0, X20
+0x106157b3c BL              sub_1013EE74C
+0x106157b40 STR             XZR, [SP,#0x40+var_28]
+0x106157b44 BL              sub_1013B5720
+0x106157b48 LDR             X8, [X20,#0x20]
+0x106157b4c CBNZ            X8, loc_106157AAC
+0x106157b50 LDR             X2, [X20,#0x88]
+0x106157b54 LDR             X8, [X2,#0x18]
+0x106157b58 STR             X8, [X20,#0x88]
+0x106157b5c ADD             X1, SP, #0x40+var_28
+0x106157b60 MOV             X0, X20
+0x106157b64 BL              sub_1013EE74C
+0x106157b68 STR             XZR, [SP,#0x40+var_30]
+0x106157b6c BL              sub_1013B5720
+0x106157b70 LDR             X8, [X20,#0x20]
+0x106157b74 CBNZ            X8, loc_106157ACC
+0x106157b78 LDR             X2, [X20,#0x88]
+0x106157b7c LDR             X8, [X2,#0x18]
+0x106157b80 STR             X8, [X20,#0x88]
+0x106157b84 ADD             X1, SP, #0x40+var_30
+0x106157b88 MOV             X0, X20
+0x106157b8c BL              sub_1013EE74C
+0x106157b90 STR             XZR, [SP,#0x40+var_38]
+0x106157b94 BL              sub_1013B5720
+0x106157b98 LDR             X8, [X20,#0x20]
+0x106157b9c CBNZ            X8, loc_106157AEC
+0x106157ba0 LDR             X2, [X20,#0x88]
+0x106157ba4 LDR             X8, [X2,#0x18]
+0x106157ba8 STR             X8, [X20,#0x88]
+0x106157bac ADD             X1, SP, #0x40+var_38
+0x106157bb0 MOV             X0, X20
+0x106157bb4 BL              sub_1013EE74C
+0x106157bb8 LDR             X8, [X20,#0x20]
+0x106157bbc CMP             X8, #0
+0x106157bc0 CINC            X8, X8, NE
+0x106157bc4 STR             X8, [X20,#0x20]
+0x106157bc8 LDUR            W1, [X29,#var_14]
+0x106157bcc LDP             D1, D0, [SP,#0x40+var_28]
+0x106157bd0 LDP             D3, D2, [SP,#0x40+var_38]
+0x106157bd4 MOV             X0, X19
+0x106157bd8 BL              sub_1073FA12C
+0x106157bdc LDP             X29, X30, [SP,#0x40+var_s0]
+0x106157be0 LDP             X20, X19, [SP,#0x40+var_10]
+0x106157be4 ADD             SP, SP, #0x50 ; 'P'
+0x106157be8 RET
+DISASSEMBLY_INSTRUCTIONS_PRINTED=106
+DISASSEMBLY_END
+
+==============================================================================
+TARGET=SPMapSystem::execBuildMapGrid
+EA=0x10615a268
+FUNC_START=0x10615a268
+FUNC_END=0x10615a2e8
+FUNC_SIZE=128
+CALLER_XREF_COUNT=0
+DIRECT_CODE_REFERENCE_COUNT=6
+CALL AT=0x10615a284 TARGET=0x1013b5030 TARGET_FUNC=0x1013b5030 NAME=sub_1013B5030
+CALL AT=0x10615a28c TARGET=0x10615a2a4 TARGET_FUNC=0x10615a268 NAME=SPMapSystem::execBuildMapGrid
+CALL AT=0x10615a29c TARGET=0x1013ee720 TARGET_FUNC=0x1013ee720 NAME=sub_1013EE720
+CALL AT=0x10615a2a0 TARGET=0x10615a2bc TARGET_FUNC=0x10615a268 NAME=SPMapSystem::execBuildMapGrid
+CALL AT=0x10615a2b8 TARGET=0x1013ee74c TARGET_FUNC=0x1013ee74c NAME=sub_1013EE74C
+CALL AT=0x10615a2d4 TARGET=0x1073fbbc4 TARGET_FUNC=0x1073fbbc4 NAME=USPMapSystem_BuildMapGrid
+PSEUDOCODE_BEGIN
+__int64 __fastcall SPMapSystem::execBuildMapGrid(__int64 a1, _QWORD *a2)
+{
+  __int64 v4; // x8
+  unsigned int v6; // [xsp+Ch] [xbp-14h] BYREF
+
+  v6 = 0;
+  sub_1013B5030(a1);
+  if ( a2[4] != 0 )
+  {
+    sub_1013EE720(a2, a2[3], &v6);
+  }
+  else
+  {
+    a2[17] = *(_QWORD *)(a2[17] + 24LL);
+    sub_1013EE74C(a2, &v6);
+  }
+  v4 = a2[4];
+  if ( v4 != 0 )
+    ++v4;
+  a2[4] = v4;
+  return USPMapSystem_BuildMapGrid(a1, v6);
+}
+PSEUDOCODE_END
+DISASSEMBLY_BEGIN
+0x10615a268 SUB             SP, SP, #0x30
+0x10615a26c STP             X20, X19, [SP,#0x20+var_10]
+0x10615a270 STP             X29, X30, [SP,#0x20+var_s0]
+0x10615a274 ADD             X29, SP, #0x20
+0x10615a278 MOV             X20, X1
+0x10615a27c MOV             X19, X0
+0x10615a280 STR             WZR, [SP,#0x20+var_14]
+0x10615a284 BL              sub_1013B5030
+0x10615a288 LDR             X8, [X20,#0x20]
+0x10615a28c CBZ             X8, loc_10615A2A4
+0x10615a290 LDR             X1, [X20,#0x18]
+0x10615a294 ADD             X2, SP, #0x20+var_14
+0x10615a298 MOV             X0, X20
+0x10615a29c BL              sub_1013EE720
+0x10615a2a0 B               loc_10615A2BC
+0x10615a2a4 LDR             X2, [X20,#0x88]
+0x10615a2a8 LDR             X8, [X2,#0x18]
+0x10615a2ac STR             X8, [X20,#0x88]
+0x10615a2b0 ADD             X1, SP, #0x20+var_14
+0x10615a2b4 MOV             X0, X20
+0x10615a2b8 BL              sub_1013EE74C
+0x10615a2bc LDR             X8, [X20,#0x20]
+0x10615a2c0 CMP             X8, #0
+0x10615a2c4 CINC            X8, X8, NE
+0x10615a2c8 STR             X8, [X20,#0x20]
+0x10615a2cc LDR             W1, [SP,#0x20+var_14]
+0x10615a2d0 MOV             X0, X19
+0x10615a2d4 BL              USPMapSystem_BuildMapGrid
+0x10615a2d8 LDP             X29, X30, [SP,#0x20+var_s0]
+0x10615a2dc LDP             X20, X19, [SP,#0x20+var_10]
+0x10615a2e0 ADD             SP, SP, #0x30 ; '0'
+0x10615a2e4 RET
+DISASSEMBLY_INSTRUCTIONS_PRINTED=32
+DISASSEMBLY_END
+
+IDA_DATABASE_MODIFIED=False
+GAME_MEMORY_MODIFIED=False
+RESULT=MAP_CORE_FUNCTIONS_EXTRACTED
+RUN_STATUS=PASS
