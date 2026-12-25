@@ -1,0 +1,459 @@
+SILVER PALACE LUA PAK DEFAULT-KEY DIAGNOSTICS V4
+================================================
+Generated: 2026-12-25 15:38:43 +01:00
+AES mapping validation: PASS (342 named GUIDs + 1 zero-GUID row; values never printed)
+Script Release PAK candidates: 29
+PAK readers registered: 29
+Embedded candidate extraction: READ
+Initial provider RequiredKeys: 1
+Initial provider MountedVfs: 0
+Initial provider UnloadedVfs: 29
+
+PER-PAK KEY VALIDATION
+----------------------
+SOURCE: AppBundle_ScriptRelease
+  Path: /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/cookeddata/silverpalace/content/paks/pakchunk0_scriptrelease-iosclient.pak
+  Exists: True
+  FileBytes: 18901094
+  FileSHA256: 96AB919112ABB3E85E703426E102D82897321F8A8BED0BC77E60A29C7F896B4E
+  First32Bytes: 00000000000000005005000000000000330A0000000000000100000065C26897
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.10-Script_Release-001/pakchunk0_scriptrelease-iosclient_1_P.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.10-Script_Release-001/pakchunk0_scriptrelease-iosclient_1_P.pak
+  Exists: True
+  FileBytes: 2356166
+  FileSHA256: BD7AF001986B2248B01521690574020F68FE49C2192D3E255FD2FAF6B320117A
+  First32Bytes: 00000000000000000058000000000000D2DF000000000000010000007EE93EDF
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.10-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_1_p.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.10-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_1_p.pak
+  Exists: True
+  FileBytes: 119636
+  FileSHA256: 6CFD3C23B9A3206E20FFF18C7CFCA96029FA504923ABFC871A0FE5432353F124
+  First32Bytes: 00000000000000000058000000000000D2DF000000000000010000007EE93EDF
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.12-Script_Release-001/pakchunk0_scriptrelease-iosclient_3_P.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.12-Script_Release-001/pakchunk0_scriptrelease-iosclient_3_P.pak
+  Exists: True
+  FileBytes: 38961
+  FileSHA256: 23421191D1F35D2EB0F241AF13C26CBFD45C466EACF7103141849A7206A097B7
+  First32Bytes: 0000000000000000802E000000000000F17900000000000001000000BEB6CD10
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.13-Script_Release-001/pakchunk0_scriptrelease-iosclient_4_P.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.13-Script_Release-001/pakchunk0_scriptrelease-iosclient_4_P.pak
+  Exists: True
+  FileBytes: 177106
+  FileSHA256: 45F8F64DAD49B5F895ABF782611138A00ABE3AA235DF7A46322B1BF5D5B84A70
+  First32Bytes: 0000000000000000E09100000000000004ED01000000000001000000F8B39E51
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.13-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_4_p.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.13-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_4_p.pak
+  Exists: True
+  FileBytes: 7862
+  FileSHA256: 9F7254A268381B4E3727E986E935305BF8BDEAC0243D5A9871D7D3D23CA608A7
+  First32Bytes: 0000000000000000801C000000000000C382000000000000010000007F1076F5
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.14-Script_Release-001/pakchunk0_scriptrelease-iosclient_5_P.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.14-Script_Release-001/pakchunk0_scriptrelease-iosclient_5_P.pak
+  Exists: True
+  FileBytes: 97347
+  FileSHA256: 2139547126E81E4ED0D5019ED933B2A5FF319B10FCAD2DD132F94E8B429DC912
+  First32Bytes: 00000000000000007011000000000000AE230000000000000100000032C0CC68
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.17-Script_Release-001/pakchunk0_scriptrelease-iosclient_7_P.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.17-Script_Release-001/pakchunk0_scriptrelease-iosclient_7_P.pak
+  Exists: True
+  FileBytes: 740766
+  FileSHA256: 74326A95A0B6115A31AEA88E6D8204BD94B79BFC84C10E8339C20DEFCB4DC57F
+  First32Bytes: 0000000000000000E025000000000000FE6B000000000000010000005BDF9766
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.17-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_7_p.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.17-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_7_p.pak
+  Exists: True
+  FileBytes: 96099
+  FileSHA256: 1709C3F30AAC3EF5C8B3ECF77C35058935B98A110FEAA0EA3CD1457C78B4AFC2
+  First32Bytes: 0000000000000000CC00000000000000CC00000000000000000000000FDCA25F
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.20-Script_Release-001/pakchunk0_scriptrelease-iosclient_8_P.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.20-Script_Release-001/pakchunk0_scriptrelease-iosclient_8_P.pak
+  Exists: True
+  FileBytes: 493810
+  FileSHA256: 2A30FBC79D973F37C5AB60F6FBECC68BCD03A674790F6842C99F19A4FCB2B454
+  First32Bytes: 0000000000000000C005000000000000FD0800000000000001000000FA483DF3
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.20-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_8_p.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.20-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_8_p.pak
+  Exists: True
+  FileBytes: 10975
+  FileSHA256: E07FBE4C84AE04D843CC201DB1F3B9EBF9E8C3114777A2E5D169A67D44ED3F01
+  First32Bytes: 0000000000000000C005000000000000FD0800000000000001000000FA483DF3
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.21-Script_Release-001/pakchunk0_scriptrelease-iosclient_9_P.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.21-Script_Release-001/pakchunk0_scriptrelease-iosclient_9_P.pak
+  Exists: True
+  FileBytes: 77537
+  FileSHA256: 27B44CBE6EF01F8DFAA2D50EE3379B9C5AA6F9696F4E4787F569A5B40358942E
+  First32Bytes: 0000000000000000C0170000000000006C3F00000000000001000000B0582851
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.21-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_9_p.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.21-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_9_p.pak
+  Exists: True
+  FileBytes: 6662
+  FileSHA256: 3D7099A9B5D1F1906B95E435E5DC13C689CBBAC17F229CFB123DDA3B500F549D
+  First32Bytes: 0000000000000000C0170000000000006C3F00000000000001000000B0582851
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.25-Script_Release-001/pakchunk0_scriptrelease-iosclient_13_P.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.25-Script_Release-001/pakchunk0_scriptrelease-iosclient_13_P.pak
+  Exists: True
+  FileBytes: 17638
+  FileSHA256: 865FCC60C72207DC20ED7F131591FF9391EB1E591BF73CD149E6749ECA42248D
+  First32Bytes: 0000000000000000A04200000000000020D700000000000001000000DCE6959A
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.26-Script_Release-001/pakchunk0_scriptrelease-iosclient_14_P.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.26-Script_Release-001/pakchunk0_scriptrelease-iosclient_14_P.pak
+  Exists: True
+  FileBytes: 587337
+  FileSHA256: B79F89BFF45465A83B300BA9ADE8CF01DD692D63B74E4090AF315ED303C31A39
+  First32Bytes: 0000000000000000D900000000000000D900000000000000000000004282BC34
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.26-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_14_p.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.26-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_14_p.pak
+  Exists: True
+  FileBytes: 7078
+  FileSHA256: 840C2D32CCD302A90E2A3DC163721C9E25A9BD623D7DBD3E265AEC1D55B196B5
+  First32Bytes: 000000000000000070190000000000003D390000000000000100000017BD5E74
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.27-Script_Release-001/pakchunk0_scriptrelease-iosclient_15_P.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.27-Script_Release-001/pakchunk0_scriptrelease-iosclient_15_P.pak
+  Exists: True
+  FileBytes: 115660
+  FileSHA256: 18E7920FBAFCBB51C5676FC8F3750D9A03DF85EAC27C0AED553EF93A1C1F83F9
+  First32Bytes: 00000000000000009029000000000000556900000000000001000000FA46A5D7
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.28-Script_Release-001/pakchunk0_scriptrelease-iosclient_16_P.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.28-Script_Release-001/pakchunk0_scriptrelease-iosclient_16_P.pak
+  Exists: True
+  FileBytes: 22342
+  FileSHA256: FFBB6B0A3F2434BB5B73268037F9C7D7F184CE2A5844521315FCEFE2A5F413FB
+  First32Bytes: 0000000000000000005500000000000075FE000000000000010000006A3A02A6
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.29-Script_Release-001/pakchunk0_scriptrelease-iosclient_17_P.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.29-Script_Release-001/pakchunk0_scriptrelease-iosclient_17_P.pak
+  Exists: True
+  FileBytes: 56241
+  FileSHA256: E6C69DE7704F94F020B18FF589C0139F87E705A29AFE68153A3EFCBAC90533FA
+  First32Bytes: 0000000000000000D03C0000000000007A9F00000000000001000000A2AF6208
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.29-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_17_p.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.29-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_17_p.pak
+  Exists: True
+  FileBytes: 36879
+  FileSHA256: A3500190A93BFBF72B804A5F09D1CEDFCBAED90FCB106367BFC6AB1A69F2ED95
+  First32Bytes: 0000000000000000900F000000000000D61F00000000000001000000F19076BF
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.33-Script_Release-001/pakchunk0_scriptrelease-iosclient_20_P.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.33-Script_Release-001/pakchunk0_scriptrelease-iosclient_20_P.pak
+  Exists: True
+  FileBytes: 4502
+  FileSHA256: 2F107825F4379C9E2C2D14A5ACEDA6634A4047E6512FB344151406DB5ADDBDAC
+  First32Bytes: 0000000000000000600F000000000000F21E00000000000001000000D19CE192
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.33-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_20_p.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.33-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_20_p.pak
+  Exists: True
+  FileBytes: 4502
+  FileSHA256: 8EB57538DF794CCCDD4D32945837169EAD6A1D64D047AC63553D267EA5CD9108
+  First32Bytes: 0000000000000000600F000000000000F21E00000000000001000000D19CE192
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.34-Script_Release-001/pakchunk0_scriptrelease-iosclient_21_P.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.34-Script_Release-001/pakchunk0_scriptrelease-iosclient_21_P.pak
+  Exists: True
+  FileBytes: 65829
+  FileSHA256: B478BF0593D1BC9DBAC16C86A564B881743AFFCAC05E31B5EF8821612F0EDA76
+  First32Bytes: 0000000000000000300A000000000000621500000000000001000000C0AD32C7
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.34-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_21_p.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.34-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_21_p.pak
+  Exists: True
+  FileBytes: 56554
+  FileSHA256: 969C797427DA1F57341A59B589721F38F85BB3974245B58545ED3462C08E0DEA
+  First32Bytes: 0000000000000000D036000000000000DCAA0000000000000100000074572618
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.36-Script_Release-001/pakchunk0_scriptrelease-iosclient_23_P.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.36-Script_Release-001/pakchunk0_scriptrelease-iosclient_23_P.pak
+  Exists: True
+  FileBytes: 5839
+  FileSHA256: CAD5A7E9281175C46C1579BFCA503377564089EBA94F034B0D717FCA50FFA932
+  First32Bytes: 0000000000000000A00A000000000000FB15000000000000010000007124767F
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.37-Script_Release-001/pakchunk0_scriptrelease-iosclient_24_P.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.37-Script_Release-001/pakchunk0_scriptrelease-iosclient_24_P.pak
+  Exists: True
+  FileBytes: 263739
+  FileSHA256: 2C3134474BEE4C1CAA932D209DBAF4FEE461C5F6C8A3450976CF2B136E40D1D2
+  First32Bytes: 00000000000000007026000000000000156C00000000000001000000E9C3192F
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.37-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_24_p.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.37-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_24_p.pak
+  Exists: True
+  FileBytes: 5430
+  FileSHA256: BE4F6B7348AD2F5785B7B4D2C4ADCB6ADD940530919AA3EB245C1BBED05A3AE8
+  First32Bytes: 0000000000000000F012000000000000C12B0000000000000100000014B2FA33
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.38-Script_Release-001/pakchunk0_scriptrelease-iosclient_25_P.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.38-Script_Release-001/pakchunk0_scriptrelease-iosclient_25_P.pak
+  Exists: True
+  FileBytes: 25542
+  FileSHA256: 797439F52C824F00091D0A9A492FADB2DD49E0CC1D112D0104B4DB7ED92BD35D
+  First32Bytes: 000000000000000060610000000000003B500100000000000100000019089B50
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SOURCE: Download_Base-1.0.0.39-Script_Release-001/pakchunk0_scriptrelease-iosclient_26_P.pak
+  Path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.39-Script_Release-001/pakchunk0_scriptrelease-iosclient_26_P.pak
+  Exists: True
+  FileBytes: 3734
+  FileSHA256: 2B1001D37591EA61AF82C6EC5E4F9BB6DA718A0FE20B71834DA9A4EA04DA3C42
+  First32Bytes: 0000000000000000500C0000000000000F1B000000000000010000003877C359
+  ReaderRegistered: True
+  ReaderType: PakFileReader
+  Encrypted: True
+  EncryptionGUID: 00000000000000000000000000000000
+  HasDirectoryIndex: True
+  FilesBeforeMount: 0
+  Candidate [AES_Key.txt zero-GUID row]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+  Candidate [SilverPalaceClient embedded candidate VA_0x10A8249F8]: ERROR | ArgumentOutOfRangeException: Non-negative number required. (Parameter 'fileOffset')
+
+SUMMARY
+-------
+Registered PAK readers: 29/29
+Candidate result: AES_Key.txt zero-GUID row | perPakPass=0 | mounted=0 | exported=0
+Candidate result: SilverPalaceClient embedded candidate VA_0x10A8249F8 | perPakPass=0 | mounted=0 | exported=0
+Lua target files exported: 0
+CUE4Parse log entries: 0
+
+CUE4PARSE LOG (up to 250 entries)
+--------------------------------
+END OF REPORT
