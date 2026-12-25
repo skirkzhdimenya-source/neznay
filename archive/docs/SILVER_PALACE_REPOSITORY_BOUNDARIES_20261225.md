@@ -41,3 +41,10 @@
 ## Проверка и перенос
 
 Перед добавлением новых файлов проверять, что выбран правильный репозиторий. При очистке сначала перенести и проверить целевую копию, затем удалить исходный смешанный/неподходящий файл. Не удалять игровые исследовательские данные только потому, что в названии встречается BigMap, Map или HUD.
+
+
+## Explicit legacy exception — standalone macOS HUD
+
+The pre-existing standalone macOS Silver Palace HUD project remains in `neznay` by explicit user decision. This includes the legacy Swift/AppKit HUD, its read-only C live-position reader, launch/stop helpers, README and historical diagnostic feedback/reports.
+
+This is a preserved separate legacy utility, not part of the current BigMap dylib implementation. Do not move it to `SpMap` during repository cleanup. The V4.3 in-game BigMap Controller and all dylib-integrated UI remain in `SpMap`.
