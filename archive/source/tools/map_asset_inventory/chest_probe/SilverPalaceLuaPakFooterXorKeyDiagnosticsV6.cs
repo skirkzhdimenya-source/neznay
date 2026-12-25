@@ -28,7 +28,6 @@ if (Directory.Exists(outputRoot) && Directory.EnumerateFileSystemEntries(outputR
     throw new IOException("Output directory is not empty: " + outputRoot);
 
 const ulong indexFieldsXorMask = 0x8B3C9F2A5E1D7046UL;
-const int footerStartDistance = 221;
 const uint pakMagic = 0x5A6F12E1;
 const int expectedVersion = 11;
 
@@ -116,7 +115,7 @@ foreach (var source in sources)
     {
         var footer = ReadFooter(source.Path);
         var fileInfo = new FileInfo(source.Path);
-        var reader = CreateReader(source.Path);
+        using var reader = CreateReader(source.Path);
 
         var encodedOffsetAsParsed = unchecked((ulong)reader.Info.IndexOffset);
         var encodedSizeAsParsed = unchecked((ulong)reader.Info.IndexSize);
@@ -332,6 +331,7 @@ Console.WriteLine("Output: " + outputRoot);
 static (bool GuidIsZero, bool EncryptedIndex, uint Magic, int Version,
     ulong EncodedIndexOffset, ulong EncodedIndexSize, string IndexHash) ReadFooter(string path)
 {
+    const int footerStartDistance = 221;
     using var stream = File.OpenRead(path);
     if (stream.Length < footerStartDistance)
         throw new InvalidDataException("File is shorter than the expected footer.");
