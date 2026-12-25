@@ -277,3 +277,22 @@ Thus the user's hypothesis is confirmed: there is a dedicated bulk enumeration/r
 Suggested tracing probe should log all of these fields separately: `self.bInBigMap`, `self.bNeedSetTagInMiniMap`, `self.bNeedQueue`, optional `param.SystemIndex`, `param.bStreaming`, and `debug.traceback('', 2)`. Use a separate bounded trace counter keyed by the bulk phase (`bNeedSetTagInMiniMap == false and bNeedQueue == false`) vs other calls, so nearby activity cannot consume the bulk-phase log quota. `param.SystemIndex` remains optional; the traceback is the primary caller-identification evidence.
 
 Probe interpretation is now precise: a `SetTagData` call in the bulk phase proves a delegate responded to `Broadcast(true,{})` with matching icon records. No such call for the target icon means that handler did not submit those chest tags through `SetTagData` in this pass; it may be returning nothing, enumerating another object set, or using another route. Next inspect individual registered `SetTagNotifyMap` listeners, especially `s_BW_CO_WorldCollectionSystem`, and correlate their callback tracebacks.
+## V4.2 BigMap source tracing variant prepared (2026-12-25)
+
+User supplied the complete current source from `~/SilverPalaceBigMapDylib/Bridge/SPBigMapPatch_V4_2.mm`. A modified diagnostic copy was prepared without changing the existing stable V4.2 source.
+
+New handoff file (new file only in the dedicated SpMap transfer repository):
+`skirkzhdimenya-source/SpMap:handoff/SPBigMapPatch_V4_2_TRACE_20261225.mm`
+SpMap commit: `527f2f5cb1f0ce54c54f14fd78509284918cef0d`.
+Prepared local artifact: `SPBigMapPatch_V4_2.mm`, 14,021 bytes, SHA-256 `6158df38db29c7bbadf94175975b3b12cd78b7046081f8ab68c762083fa1b6d0`.
+
+Instrumentation inserted inside the existing Lua WRAP immediately before `cls.__spbigmap_v4_2 = true`:
+- Wraps `cls.SetTagData` once, guarded by `__spSourceTraceInstalled`.
+- Filters only `tagType == 41` and `param.IconID == 101033`.
+- Classifies the BigMap bulk request only when both `self.bNeedSetTagInMiniMap == false` and `self.bNeedQueue == false`; all other calls are `OTHER`.
+- Keeps independent maximum 8 trace logs for `OTHER` and 8 for `BIGMAP_BULK`.
+- Logs phase, count, tagId, mapId, optional `param.SystemIndex`, `self.bInBigMap`, `self.bNeedSetTagInMiniMap`, `self.bNeedQueue`, `param.bStreaming`, and a protected `debug.traceback('', 2)` (or an explicit unavailable/error marker).
+- Calls the original SetTagData with the same arguments and returns its original result.
+- Emits `SOURCE_TRACE_INSTALLED`, `SOURCE_TRACE_INSTALL_FAILED`, `SOURCE_TRACE_ALREADY_INSTALLED`, and `PATCH_APPLIED_V4_2_TRACE` log markers. Constructor and hook install logs identify `version=4.2_TRACE`.
+
+Static source checks passed for correct insertion order, idempotent install guard, both bulk flags, independent quotas, protected traceback and original setter forwarding. The modified dylib has **not** yet been built or runtime-tested. User must fetch the new file using their authorized GitHub CLI flow, back up the existing `SPBigMapPatch_V4_2.mm`, replace it, then run the existing `build_SPBigMapPatch_V4_2.sh`. Keep the stable V4.2 dylib/source backup for rollback.
