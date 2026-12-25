@@ -404,3 +404,33 @@ Expected next action:
 - If readers are registered but their GUIDs are absent from the AES map, recover only the missing keys from an appropriate verified source.
 - If GUIDs match but the readers do not mount, distinguish wrong-key failures from missing/invalid directory indexes.
 - Do not retry V1/V2, alter existing archives, or assume the embedded Default-key VA is still current.
+
+
+## Custom Script Release PAK footer decoded — 2026-12-25 15:40
+
+V5 report:
+`archive/reports/SilverPalaceLuaPakFooterDiagnosticsV5_20261225_154022.txt`
+(commit `c63ca52`).
+
+Confirmed across all 29 registered Script Release PAK candidates (including the app-bundle PAK):
+- The standard PAK magic `0x5A6F12E1` is at the same footer-relative position: 204 bytes before EOF.
+- Footer version is 11, GUID is all-zero, and the index is marked encrypted.
+- CUE4Parse correctly recognizes magic, version, GUID, encrypted flag and index hash.
+- CUE4Parse's generic SilverPalace reader treats the two 64-bit index fields as signed encoded values; they therefore appear negative and outside the file.
+- Comparing the raw 64-bit values immediately after the version with CUE4Parse's parsed values shows that **both IndexOffset and IndexSize are XOR-obfuscated with the same constant** for every candidate:
+  `0x8B3C9F2A5E1D7046`.
+- Applying that transform yields positive, AES-block-aligned index sizes and index ranges inside each PAK. The decoded fields also reproduce the expected range pattern across all 29 files.
+- This explains the V4 `ArgumentOutOfRangeException`: `TestAesKey()` was being given an invalid index range because the generic parser does not implement Silver Palace's footer transform. V4's exceptions did **not** establish that either AES candidate was wrong.
+
+Important distinction:
+- The XOR footer transform is a custom format detail, not an AES key and not evidence that the actual AES key has been recovered.
+- The two AES candidates remain unverified: the zero-GUID row from `AES_Key.txt` and the candidate read from the installed executable at VA `0x10A8249F8`.
+- No game files or PAK contents have been modified.
+
+Added V6 diagnostic/exporter:
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaPakFooterXorKeyDiagnosticsV6.cs`
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaPakFooterXorKeyDiagnosticsV6.csproj`
+
+V6 reads the custom footer, decodes the index fields, patches only the in-memory CUE4Parse reader metadata, and tests both AES candidates against the decrypted index mount-point bytes. If a candidate validates, it attempts to mount and export the three target Lua chunks to a separate V6 output directory. It never writes to the PAKs or prints AES key values.
+
+Next action: run V6 from `~/neznay` after pulling `main`; use its per-PAK AES validation and mount/export summary to decide which key, if any, is valid.
