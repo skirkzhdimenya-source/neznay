@@ -1,0 +1,380 @@
+SILVER PALACE Lua TagInfo ANALYSIS V16
+======================================
+Generated: 2026-12-25 16:15:48 +01:00
+Input: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_tag_info_extract_20261225_v15/ZeroDefault_00000000000000000000000000000000/AppBundle_ScriptRelease/lt_Common_Map_TagInfo.luac
+InputBytes: 2056
+InputSHA256: 94D82C0478D7CC58374A7012FF6A62E7994AA3C0F58E721A9C8862491877D677
+LuaHeader: standard Lua 5.4
+Decompiler: jte/lua-decompiler, pinned build feef0240126d8b0e34db0dff4c63608ccb2aa265
+CLI: /Users/denisrazuvaev/SilverPalaceMapInventory/tools/lua-decompiler-feef0240/target/release/cli
+Purpose: inspect TagInfo.UpdateParam, IsLocationValid, IsInCurZoomLevel and related field handling.
+Note: static decompiler output, not original Lua source. No game files or process memory are modified.
+
+DISASSEMBLY
+-----------
+ExitCode: 0
+Stdout: Done.
+Stderr: 
+OutputBytes: 11237
+OutputLines: 268
+OutputSHA256: 8E44C2CFF15818ED4FC88B00FA39F50D9D6674D6683FBC6F122194A2543BB80C
+
+===== BEGIN TAGINFO DISASSEMBLY =====
+; Function:        0
+; Defined at line: 0
+; #Upvalues:       1
+; #Parameters:     0
+; Is_vararg:       1
+; Max Stack Size:  3
+; #Constants:      7
+;   K0 = "math"
+;   K1 = "max"
+;   K2 = "OnConstruct"
+;   K3 = "UpdateParam"
+;   K4 = "UpdateIndoorID"
+;   K5 = "IsInCurZoomLevel"
+;   K6 = "IsLocationValid"
+
+    0 [-]: VARARGPREP 0            ; adjust varargs
+    1 [-]: NEWTABLE   0 0 0        ; R0 := {}
+    2 [-]: EXTRAARG   0            ; 
+    3 [-]: GETTABUP   1 0 0        ; R1 := U0["math"]
+    4 [-]: GETFIELD   1 1 1        ; R1 := R1["max"]
+    5 [-]: CLOSURE    2 0          ; R2 := closure(Function #0_0)
+    6 [-]: SETFIELD   0 2 2        ; R0["OnConstruct"] := R2
+    7 [-]: CLOSURE    2 1          ; R2 := closure(Function #0_1)
+    8 [-]: SETFIELD   0 3 2        ; R0["UpdateParam"] := R2
+    9 [-]: CLOSURE    2 2          ; R2 := closure(Function #0_2)
+   10 [-]: SETFIELD   0 4 2        ; R0["UpdateIndoorID"] := R2
+   11 [-]: CLOSURE    2 3          ; R2 := closure(Function #0_3)
+   12 [-]: SETFIELD   0 5 2        ; R0["IsInCurZoomLevel"] := R2
+   13 [-]: CLOSURE    2 4          ; R2 := closure(Function #0_4)
+   14 [-]: SETFIELD   0 6 2        ; R0["IsLocationValid"] := R2
+   15 [-]: RETURN     0 2 1        ; return R0 (1 values)
+   16 [-]: RETURN     2 1 1        ; return R2 (0 values)
+
+; Function:        0_0
+; Defined at line: 37
+; #Upvalues:       0
+; #Parameters:     5
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      6
+;   K0 = "TagID"
+;   K1 = "TagType"
+;   K2 = "MapID"
+;   K3 = "TagSign"
+;   K4 = "bUnlock"
+;   K5 = true
+
+    0 [-]: SETFIELD   0 0 3        ; R0["TagID"] := R3
+    1 [-]: SETFIELD   0 1 2        ; R0["TagType"] := R2
+    2 [-]: SETFIELD   0 2 1        ; R0["MapID"] := R1
+    3 [-]: SETFIELD   0 3 4        ; R0["TagSign"] := R4
+    4 [-]: SETFIELD   0 4 5k       ; R0["bUnlock"] := true
+    5 [-]: RETURN0                 ; return
+
+; Function:        0_1
+; Defined at line: 47
+; #Upvalues:       2
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  11
+; #Constants:      29
+;   K0 = "pairs"
+;   K1 = "IsLocationValid"
+;   K2 = "_SP"
+;   K3 = "Logger"
+;   K4 = "LogError"
+;   K5 = "lt_Common_Map_TagInfo:UpdateParam Location is invalid! MapID: %q, TagType: %q TagID: %q, X: %q, Y: %q, Z: %q"
+;   K6 = "MapID"
+;   K7 = "TagType"
+;   K8 = "TagID"
+;   K9 = "LocationX"
+;   K10 = "LocationY"
+;   K11 = "LocationZ"
+;   K12 = "SizeX"
+;   K13 = "SizeY"
+;   K14 = "MinX"
+;   K15 = "MinY"
+;   K16 = "MaxX"
+;   K17 = "MaxY"
+;   K18 = "GetBounds"
+;   K19 = "bNeedShowRange"
+;   K20 = "RangeShowDistance"
+;   K21 = nil
+;   K22 = 0.5
+;   K23 = "CloseTrackDistance"
+;   K24 = "SystemIndex"
+;   K25 = "SubModuleConfig"
+;   K26 = "FixedSystemIndex"
+;   K27 = "FloorID"
+;   K28 = "UpdateIndoorID"
+
+    0 [-]: GETTABUP   3 0 0        ; R3 := U0["pairs"]
+    1 [-]: MOVE       4 2          ; R4 := R2
+    2 [-]: CALL       3 2 5        ; R3(1 args, 4 results)
+    3 [-]: TFORPREP   3 1          ; goto 5
+    4 [-]: SETTABLE   0 7 8        ; R0[R7] := R8
+    5 [-]: TFORCALL   3 2          ; R7 to R8 := R3(R4, R5)
+    6 [-]: TFORLOOP   3 3          ; if R7 ~= nil then R5 := R7; goto 4
+    7 [-]: CLOSE      3            ; close upvalues and to-be-closed variables >= R3
+    8 [-]: SELF       3 0 1k       ; R4 := R0; R3 := R0["IsLocationValid"]
+    9 [-]: CALL       3 2 2        ; R3(1 args, 1 results)
+   10 [-]: TEST       3 1          ; if not R3 == true then goto 12
+   11 [-]: JMP        11           ; goto 23
+   12 [-]: GETTABUP   3 0 2        ; R3 := U0["_SP"]
+   13 [-]: GETFIELD   3 3 3        ; R3 := R3["Logger"]
+   14 [-]: GETFIELD   3 3 4        ; R3 := R3["LogError"]
+   15 [-]: LOADK      4 5          ; R4 := "lt_Common_Map_TagInfo:UpdateParam Location is invalid! MapID: %q, TagType: %q TagID: %q, X: %q, Y: %q, Z: %q"
+   16 [-]: GETFIELD   5 0 6        ; R5 := R0["MapID"]
+   17 [-]: GETFIELD   6 0 7        ; R6 := R0["TagType"]
+   18 [-]: GETFIELD   7 0 8        ; R7 := R0["TagID"]
+   19 [-]: GETFIELD   8 0 9        ; R8 := R0["LocationX"]
+   20 [-]: GETFIELD   9 0 10       ; R9 := R0["LocationY"]
+   21 [-]: GETFIELD   10 0 11      ; R10 := R0["LocationZ"]
+   22 [-]: CALL       3 8 1        ; R3(7 args, 0 results)
+   23 [-]: GETUPVAL   3 1          ; R3 := U1
+   24 [-]: GETFIELD   4 0 12       ; R4 := R0["SizeX"]
+   25 [-]: TEST       4 1          ; if not R4 == true then goto 27
+   26 [-]: JMP        1            ; goto 28
+   27 [-]: LOADI      4 1          ; R4 := 1
+   28 [-]: LOADI      5 1          ; R5 := 1
+   29 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+   30 [-]: SETFIELD   0 12 3       ; R0["SizeX"] := R3
+   31 [-]: GETUPVAL   3 1          ; R3 := U1
+   32 [-]: GETFIELD   4 0 13       ; R4 := R0["SizeY"]
+   33 [-]: TEST       4 1          ; if not R4 == true then goto 35
+   34 [-]: JMP        1            ; goto 36
+   35 [-]: LOADI      4 1          ; R4 := 1
+   36 [-]: LOADI      5 1          ; R5 := 1
+   37 [-]: CALL       3 3 2        ; R3(2 args, 1 results)
+   38 [-]: SETFIELD   0 13 3       ; R0["SizeY"] := R3
+   39 [-]: SELF       3 1 18k      ; R4 := R1; R3 := R1["GetBounds"]
+   40 [-]: GETFIELD   5 0 9        ; R5 := R0["LocationX"]
+   41 [-]: GETFIELD   6 0 10       ; R6 := R0["LocationY"]
+   42 [-]: GETFIELD   7 0 12       ; R7 := R0["SizeX"]
+   43 [-]: GETFIELD   8 0 13       ; R8 := R0["SizeY"]
+   44 [-]: CALL       3 6 5        ; R3(5 args, 4 results)
+   45 [-]: SETFIELD   0 17 6       ; R0["MaxY"] := R6
+   46 [-]: SETFIELD   0 16 5       ; R0["MaxX"] := R5
+   47 [-]: SETFIELD   0 15 4       ; R0["MinY"] := R4
+   48 [-]: SETFIELD   0 14 3       ; R0["MinX"] := R3
+   49 [-]: GETFIELD   3 0 19       ; R3 := R0["bNeedShowRange"]
+   50 [-]: TEST       3 0          ; if not R3 == false then goto 52
+   51 [-]: JMP        22           ; goto 74
+   52 [-]: GETFIELD   3 0 20       ; R3 := R0["RangeShowDistance"]
+   53 [-]: EQI        3 127 1      ; if (R3 == 0) ~= true then goto 55
+   54 [-]: JMP        3            ; goto 58
+   55 [-]: GETFIELD   3 0 20       ; R3 := R0["RangeShowDistance"]
+   56 [-]: EQK        3 21 0       ; if (R3 == nil) ~= false then goto 58
+   57 [-]: JMP        4            ; goto 62
+   58 [-]: GETFIELD   3 0 12       ; R3 := R0["SizeX"]
+   59 [-]: MULK       3 3 22       ; R3 := R3 * 0.5
+   60 [-]: MMBINK     3 22 8       ; metamethod 8 of R3, 0.5
+   61 [-]: SETFIELD   0 20 3       ; R0["RangeShowDistance"] := R3
+   62 [-]: GETFIELD   3 0 23       ; R3 := R0["CloseTrackDistance"]
+   63 [-]: TEST       3 1          ; if not R3 == true then goto 65
+   64 [-]: JMP        1            ; goto 66
+   65 [-]: GETFIELD   3 0 20       ; R3 := R0["RangeShowDistance"]
+   66 [-]: SETFIELD   0 23 3       ; R0["CloseTrackDistance"] := R3
+   67 [-]: GETFIELD   3 0 23       ; R3 := R0["CloseTrackDistance"]
+   68 [-]: LEI        3 127 0      ; if (R3 <= 0) ~= false then goto 70
+   69 [-]: JMP        4            ; goto 74
+   70 [-]: GETFIELD   3 0 12       ; R3 := R0["SizeX"]
+   71 [-]: MULK       3 3 22       ; R3 := R3 * 0.5
+   72 [-]: MMBINK     3 22 8       ; metamethod 8 of R3, 0.5
+   73 [-]: SETFIELD   0 23 3       ; R0["CloseTrackDistance"] := R3
+   74 [-]: GETFIELD   3 0 24       ; R3 := R0["SystemIndex"]
+   75 [-]: EQK        3 21 0       ; if (R3 == nil) ~= false then goto 77
+   76 [-]: JMP        3            ; goto 80
+   77 [-]: GETFIELD   3 1 25       ; R3 := R1["SubModuleConfig"]
+   78 [-]: GETFIELD   3 3 26       ; R3 := R3["FixedSystemIndex"]
+   79 [-]: SETFIELD   0 24 3       ; R0["SystemIndex"] := R3
+   80 [-]: GETFIELD   3 0 27       ; R3 := R0["FloorID"]
+   81 [-]: TEST       3 0          ; if not R3 == false then goto 83
+   82 [-]: JMP        2            ; goto 85
+   83 [-]: SELF       3 0 28k      ; R4 := R0; R3 := R0["UpdateIndoorID"]
+   84 [-]: CALL       3 2 1        ; R3(1 args, 0 results)
+   85 [-]: RETURN     3 1 0        ; return R3 (0 values)
+
+; Function:        0_2
+; Defined at line: 76
+; #Upvalues:       1
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  5
+; #Constants:      8
+;   K0 = "FloorID"
+;   K1 = "_SP"
+;   K2 = "ModuleManager"
+;   K3 = "CurrentModule"
+;   K4 = "GetSubModule"
+;   K5 = "IndoorModule"
+;   K6 = "IndoorID"
+;   K7 = "GetIndoorIDByFloorID"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["FloorID"]
+    1 [-]: TEST       1 1          ; if not R1 == true then goto 3
+    2 [-]: JMP        1            ; goto 4
+    3 [-]: RETURN0                 ; return
+    4 [-]: GETTABUP   1 0 1        ; R1 := U0["_SP"]
+    5 [-]: GETFIELD   1 1 2        ; R1 := R1["ModuleManager"]
+    6 [-]: GETFIELD   1 1 3        ; R1 := R1["CurrentModule"]
+    7 [-]: SELF       1 1 4k       ; R2 := R1; R1 := R1["GetSubModule"]
+    8 [-]: LOADK      3 5          ; R3 := "IndoorModule"
+    9 [-]: CALL       1 3 2        ; R1(2 args, 1 results)
+   10 [-]: TEST       1 1          ; if not R1 == true then goto 12
+   11 [-]: JMP        1            ; goto 13
+   12 [-]: RETURN0                 ; return
+   13 [-]: SELF       2 1 7k       ; R3 := R1; R2 := R1["GetIndoorIDByFloorID"]
+   14 [-]: GETFIELD   4 0 0        ; R4 := R0["FloorID"]
+   15 [-]: CALL       2 3 2        ; R2(2 args, 1 results)
+   16 [-]: SETFIELD   0 6 2        ; R0["IndoorID"] := R2
+   17 [-]: RETURN0                 ; return
+
+; Function:        0_3
+; Defined at line: 88
+; #Upvalues:       0
+; #Parameters:     3
+; Is_vararg:       0
+; Max Stack Size:  6
+; #Constants:      6
+;   K0 = "TagType2Config"
+;   K1 = "TagType"
+;   K2 = "ZoomType2Config"
+;   K3 = "ZoomType"
+;   K4 = "ZoomLevelMap"
+;   K5 = true
+
+    0 [-]: GETFIELD   3 1 0        ; R3 := R1["TagType2Config"]
+    1 [-]: GETFIELD   4 0 1        ; R4 := R0["TagType"]
+    2 [-]: GETTABLE   3 3 4        ; R3 := R3[R4]
+    3 [-]: GETFIELD   4 1 2        ; R4 := R1["ZoomType2Config"]
+    4 [-]: GETFIELD   5 3 3        ; R5 := R3["ZoomType"]
+    5 [-]: GETTABLE   4 4 5        ; R4 := R4[R5]
+    6 [-]: GETFIELD   5 4 4        ; R5 := R4["ZoomLevelMap"]
+    7 [-]: GETTABLE   5 5 2        ; R5 := R5[R2]
+    8 [-]: EQK        5 5 1        ; if (R5 == true) ~= true then goto 10
+    9 [-]: JMP        1            ; goto 11
+   10 [-]: LFALSESKIP 5            ; R5 := false; goto 12
+   11 [-]: LOADTRUE   5            ; R5 := true
+   12 [-]: RETURN1    5            ; return R5
+   13 [-]: RETURN0                 ; return
+
+; Function:        0_4
+; Defined at line: 94
+; #Upvalues:       0
+; #Parameters:     1
+; Is_vararg:       0
+; Max Stack Size:  2
+; #Constants:      4
+;   K0 = "LocationX"
+;   K1 = nil
+;   K2 = "LocationY"
+;   K3 = "LocationZ"
+
+    0 [-]: GETFIELD   1 0 0        ; R1 := R0["LocationX"]
+    1 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 3
+    2 [-]: JMP        6            ; goto 9
+    3 [-]: GETFIELD   1 0 2        ; R1 := R0["LocationY"]
+    4 [-]: EQK        1 1 1        ; if (R1 == nil) ~= true then goto 6
+    5 [-]: JMP        3            ; goto 9
+    6 [-]: GETFIELD   1 0 3        ; R1 := R0["LocationZ"]
+    7 [-]: EQK        1 1 0        ; if (R1 == nil) ~= false then goto 9
+    8 [-]: JMP        1            ; goto 10
+    9 [-]: LFALSESKIP 1            ; R1 := false; goto 11
+   10 [-]: LOADTRUE   1            ; R1 := true
+   11 [-]: RETURN1    1            ; return R1
+   12 [-]: RETURN0                 ; return
+
+===== END TAGINFO DISASSEMBLY =====
+
+DECOMPILATION
+-------------
+ExitCode: 0
+Stdout: Done.
+Stderr: 
+OutputBytes: 2234
+OutputLines: 67
+OutputSHA256: 6CC780D67C671BFC3C15B2085290A6640083774FB54AF0E973DE9C757EDCF617
+
+===== BEGIN lt_Common_Map_TagInfo LUA =====
+local lt_Common_Map_TagInfo = {}
+local MathMax = math.max
+function lt_Common_Map_TagInfo:OnConstruct(MapID, TagType, TagID, TagSign)
+  self.TagID = TagID
+  self.TagType = TagType
+  self.MapID = MapID
+  self.TagSign = TagSign
+  self.bUnlock = true
+end
+function lt_Common_Map_TagInfo:UpdateParam(MapSys, Param)
+  for k, v in pairs(Param) do
+    self[k] = v
+  end
+  if not self:IsLocationValid() then
+    _SP.Logger.LogError("lt_Common_Map_TagInfo:UpdateParam Location is invalid! MapID: %q, TagType: %q TagID: %q, X: %q, Y: %q, Z: %q", self.MapID, self.TagType, self.TagID, self.LocationX, self.LocationY, self.LocationZ)
+  end
+  self.SizeX = MathMax(self.SizeX or 1, 1)
+  self.SizeY = MathMax(self.SizeY or 1, 1)
+  local _v0, _v1, _v2, _v3 = MapSys:GetBounds(self.LocationX, self.LocationY, self.SizeX, self.SizeY)
+  self.MaxY = _v3
+  self.MaxX = _v2
+  self.MinY = _v1
+  self.MinX = _v0
+  if self.bNeedShowRange then
+    if self.RangeShowDistance == 0 then
+      self.RangeShowDistance = self.SizeX * 0.5
+    elseif self.RangeShowDistance == nil then
+      self.RangeShowDistance = self.SizeX * 0.5
+    end
+    self.CloseTrackDistance = self.CloseTrackDistance or self.RangeShowDistance
+    if self.CloseTrackDistance <= 0 then
+      self.CloseTrackDistance = self.SizeX * 0.5
+    end
+  end
+  if self.SystemIndex == nil then
+    self.SystemIndex = MapSys.SubModuleConfig.FixedSystemIndex
+  end
+  if self.FloorID then
+    self:UpdateIndoorID()
+  end
+end
+function lt_Common_Map_TagInfo:UpdateIndoorID()
+  if self.FloorID then
+    local IndoorModule = _SP.ModuleManager.CurrentModule:GetSubModule("IndoorModule")
+    if IndoorModule then
+      self.IndoorID = IndoorModule:GetIndoorIDByFloorID(self.FloorID)
+      return
+    end
+    return
+  end
+end
+function lt_Common_Map_TagInfo:IsInCurZoomLevel(MapSys, CurZoomLevel)
+  local TagCfg = MapSys.TagType2Config[self.TagType]
+  local ZoomCfg = MapSys.ZoomType2Config[TagCfg.ZoomType]
+  return ZoomCfg.ZoomLevelMap[CurZoomLevel] == true
+end
+function lt_Common_Map_TagInfo:IsLocationValid()
+  local _v0
+  if self.LocationX == nil then
+    _v0 = false
+  elseif self.LocationY == nil then
+    _v0 = false
+  else
+    _v0 = self.LocationZ ~= nil
+  end
+  return _v0
+end
+return lt_Common_Map_TagInfo
+===== END lt_Common_Map_TagInfo LUA =====
+
+SUMMARY
+-------
+InputHashVerified: True
+Lua54HeaderVerified: True
+DisassemblySuccess: True
+DecompilationSuccess: True
+OutputDirectory: /Users/denisrazuvaev/SilverPalaceMapInventory/lua_tag_info_analysis_20261225_v16
+END OF REPORT
