@@ -660,3 +660,21 @@ Next:
 1. Pull `main` and run V11.
 2. Share the generated `GITHUB_REPORT` commit link.
 3. Decompile and inspect `WorldMapData:QueryWorldMapTagsData` to verify the complete candidate-to-filter path and identify any additional map-grid gate before choosing an integration point.
+
+
+## WorldMapData dependency export — 2026-12-25 16:06
+
+V11 report: `archive/reports/SilverPalace_LuaMapDependencyExportV11_20261225_160608.txt`.
+
+Confirmed:
+- Custom Script Release PAK footer validation passed for 29/29 candidates; all 29 candidates mounted.
+- `lt_Common_Map_WorldMapData.luac` was found in the app-bundle AppBundle_ScriptRelease PAK.
+- Exported size: 4,896 bytes. SHA-256: `0912967E4E1978EF2987C63DA2CE1E44DF8865D057EB0807DD68DDCAB0222D8B`.
+- No copy was found among the 28 downloaded Script Release PAK candidates in this inventory.
+
+Added V12:
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaWorldMapDataAnalysisV12.cs`
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaWorldMapDataAnalysisV12.csproj`
+- It verifies the exact V11 chunk SHA-256, invokes the already-built pinned Lua 5.4 decompiler, and writes full disassembly and decompiled Lua text to a standalone report. It only reads the exported chunk and local decompiler executable.
+
+Next: run V12, then inspect WorldMapData query traversal, grid-building and viewport predicates to confirm whether IsNeedRefreshTag is the only semantic visibility gate.
