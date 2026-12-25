@@ -1,0 +1,76 @@
+SILVER PALACE LUA 5.4 BYTECODE ANALYSIS V8
+=========================================
+Generated: 2026-12-25 15:57:22 +01:00
+Expected Lua bytecode version: 5.4 (header version byte 0x54)
+Decompiler repository: https://github.com/jte/lua-decompiler.git
+Decompiler pinned commit: feef0240126d8b0e34db0dff4c63608ccb2aa265
+Zero-GUID key SHA256 fingerprint: CEFEE79F9788A6A967ADF4CF77C838E3CFD5811B2D0E51BF864971435C6B131B
+Embedded key extraction: READ
+Embedded key SHA256 fingerprint: CEFEE79F9788A6A967ADF4CF77C838E3CFD5811B2D0E51BF864971435C6B131B
+Embedded key bytewise equals zero-GUID row: True
+
+CHUNK: DataEnumTypeConfig.luac
+  Path: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_extract_20261225_v7/ZeroDefault_00000000000000000000000000000000/AppBundle_ScriptRelease/DataEnumTypeConfig.luac
+  FileBytes: 127323
+  SHA256: F52BB8FBFC1F11140DA5CBD115F07E34E018E789A4746D55AD55EA18B40E4C7E
+  First32: 1B4C7561540019930D0A1A0A0408087856000000000000000000000028774001
+  SignatureLua: True
+  VersionByte: 0x54
+  Format: 0
+  LuacDataValid: True
+  InstructionBytes: 4
+  LuaIntegerBytes: 8
+  LuaNumberBytes: 8
+  LuacInteger: 22136
+  LuacNumber: 370.5
+  MainClosureUpvalues: 1
+  Lua54StandardHeaderValid: True
+
+CHUNK: s_BW_CO_WorldCollectionSystem.luac
+  Path: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_extract_20261225_v7/ZeroDefault_00000000000000000000000000000000/AppBundle_ScriptRelease/s_BW_CO_WorldCollectionSystem.luac
+  FileBytes: 29278
+  SHA256: E167EB0B83FF31B036FB8AECD358160AE4CE20936E148A5608BE29325B6FE1B1
+  First32: 1B4C7561540019930D0A1A0A0408087856000000000000000000000028774001
+  SignatureLua: True
+  VersionByte: 0x54
+  Format: 0
+  LuacDataValid: True
+  InstructionBytes: 4
+  LuaIntegerBytes: 8
+  LuaNumberBytes: 8
+  LuacInteger: 22136
+  LuacNumber: 370.5
+  MainClosureUpvalues: 1
+  Lua54StandardHeaderValid: True
+
+CHUNK: s_CSM_M_Map.luac
+  Path: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_extract_20261225_v7/ZeroDefault_00000000000000000000000000000000/AppBundle_ScriptRelease/s_CSM_M_Map.luac
+  FileBytes: 39206
+  SHA256: 4BC50A04488C027221887B98CC726DE7A6842061EE6D31ECC85992DB4208F3AC
+  First32: 1B4C7561540019930D0A1A0A0408087856000000000000000000000028774001
+  SignatureLua: True
+  VersionByte: 0x54
+  Format: 0
+  LuacDataValid: True
+  InstructionBytes: 4
+  LuaIntegerBytes: 8
+  LuaNumberBytes: 8
+  LuacInteger: 22136
+  LuacNumber: 370.5
+  MainClosureUpvalues: 1
+  Lua54StandardHeaderValid: True
+
+TOOLCHAIN
+---------
+Git: /opt/homebrew/bin/git
+Cargo: NOT_FOUND
+
+Decompiler build: SKIPPED (git or cargo is unavailable on PATH)
+SUMMARY
+-------
+Lua files found: 3/3
+Standard Lua 5.4 headers valid: 3/3
+Embedded candidate equals zero-GUID AES row: True
+Decompiler built: False
+Analysis output: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_analysis_20261225_v8
+END OF REPORT
