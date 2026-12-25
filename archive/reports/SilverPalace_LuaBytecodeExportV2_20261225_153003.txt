@@ -1,0 +1,169 @@
+SILVER PALACE LUA BYTECODE EXPORT
+=================================
+Generated: 2026-12-25 15:30:03 +01:00
+AES file: /Users/denisrazuvaev/neznay/archive/data/AES_Key.txt
+AES mappings: total=343, named_nonzero=342, zero_GUID_row_present_but_not_used=1; validation=PASS
+Named-key source: neznay/archive/data/AES_Key.txt
+Default-key source: current installed SilverPalaceClient at VA 0x10A8249F8
+Default-key extraction: PASS
+Default-key SHA-256 fingerprint: CEFEE79F9788A6A967ADF4CF77C838E3CFD5811B2D0E51BF864971435C6B131B
+Extern zero-GUID Default-key validation: FAIL_EMBEDDED_KEY_DID_NOT_VALIDATE
+Initial VFS mounts: 0
+Mounted by named GUID keys: 0
+Mounted by zero-GUID Default key: 0
+Candidate Script Release PAKs: 29
+Targets: DataEnumTypeConfig.luac, s_BW_CO_WorldCollectionSystem.luac, s_CSM_M_Map.luac
+Note: each extracted file is the uncompressed byte sequence returned by CUE4Parse.
+
+SOURCE: AppBundle_ScriptRelease
+  Container: /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/cookeddata/silverpalace/content/paks/pakchunk0_scriptrelease-iosclient.pak
+  Container size: 18901094
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.10-Script_Release-001/pakchunk0_scriptrelease-iosclient_1_P.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.10-Script_Release-001/pakchunk0_scriptrelease-iosclient_1_P.pak
+  Container size: 2356166
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.10-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_1_p.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.10-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_1_p.pak
+  Container size: 119636
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.12-Script_Release-001/pakchunk0_scriptrelease-iosclient_3_P.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.12-Script_Release-001/pakchunk0_scriptrelease-iosclient_3_P.pak
+  Container size: 38961
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.13-Script_Release-001/pakchunk0_scriptrelease-iosclient_4_P.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.13-Script_Release-001/pakchunk0_scriptrelease-iosclient_4_P.pak
+  Container size: 177106
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.13-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_4_p.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.13-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_4_p.pak
+  Container size: 7862
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.14-Script_Release-001/pakchunk0_scriptrelease-iosclient_5_P.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.14-Script_Release-001/pakchunk0_scriptrelease-iosclient_5_P.pak
+  Container size: 97347
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.17-Script_Release-001/pakchunk0_scriptrelease-iosclient_7_P.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.17-Script_Release-001/pakchunk0_scriptrelease-iosclient_7_P.pak
+  Container size: 740766
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.17-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_7_p.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.17-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_7_p.pak
+  Container size: 96099
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.20-Script_Release-001/pakchunk0_scriptrelease-iosclient_8_P.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.20-Script_Release-001/pakchunk0_scriptrelease-iosclient_8_P.pak
+  Container size: 493810
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.20-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_8_p.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.20-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_8_p.pak
+  Container size: 10975
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.21-Script_Release-001/pakchunk0_scriptrelease-iosclient_9_P.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.21-Script_Release-001/pakchunk0_scriptrelease-iosclient_9_P.pak
+  Container size: 77537
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.21-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_9_p.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.21-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_9_p.pak
+  Container size: 6662
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.25-Script_Release-001/pakchunk0_scriptrelease-iosclient_13_P.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.25-Script_Release-001/pakchunk0_scriptrelease-iosclient_13_P.pak
+  Container size: 17638
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.26-Script_Release-001/pakchunk0_scriptrelease-iosclient_14_P.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.26-Script_Release-001/pakchunk0_scriptrelease-iosclient_14_P.pak
+  Container size: 587337
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.26-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_14_p.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.26-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_14_p.pak
+  Container size: 7078
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.27-Script_Release-001/pakchunk0_scriptrelease-iosclient_15_P.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.27-Script_Release-001/pakchunk0_scriptrelease-iosclient_15_P.pak
+  Container size: 115660
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.28-Script_Release-001/pakchunk0_scriptrelease-iosclient_16_P.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.28-Script_Release-001/pakchunk0_scriptrelease-iosclient_16_P.pak
+  Container size: 22342
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.29-Script_Release-001/pakchunk0_scriptrelease-iosclient_17_P.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.29-Script_Release-001/pakchunk0_scriptrelease-iosclient_17_P.pak
+  Container size: 56241
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.29-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_17_p.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.29-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_17_p.pak
+  Container size: 36879
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.33-Script_Release-001/pakchunk0_scriptrelease-iosclient_20_P.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.33-Script_Release-001/pakchunk0_scriptrelease-iosclient_20_P.pak
+  Container size: 4502
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.33-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_20_p.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.33-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_20_p.pak
+  Container size: 4502
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.34-Script_Release-001/pakchunk0_scriptrelease-iosclient_21_P.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.34-Script_Release-001/pakchunk0_scriptrelease-iosclient_21_P.pak
+  Container size: 65829
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.34-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_21_p.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.34-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_21_p.pak
+  Container size: 56554
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.36-Script_Release-001/pakchunk0_scriptrelease-iosclient_23_P.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.36-Script_Release-001/pakchunk0_scriptrelease-iosclient_23_P.pak
+  Container size: 5839
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.37-Script_Release-001/pakchunk0_scriptrelease-iosclient_24_P.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.37-Script_Release-001/pakchunk0_scriptrelease-iosclient_24_P.pak
+  Container size: 263739
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.37-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_24_p.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.37-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_24_p.pak
+  Container size: 5430
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.38-Script_Release-001/pakchunk0_scriptrelease-iosclient_25_P.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.38-Script_Release-001/pakchunk0_scriptrelease-iosclient_25_P.pak
+  Container size: 25542
+  MOUNT_STATUS: NOT_MOUNTED
+
+SOURCE: Download_Base-1.0.0.39-Script_Release-001/pakchunk0_scriptrelease-iosclient_26_P.pak
+  Container: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Base-1.0.0.39-Script_Release-001/pakchunk0_scriptrelease-iosclient_26_P.pak
+  Container size: 3734
+  MOUNT_STATUS: NOT_MOUNTED
+
+SUMMARY
+-------
+Exported files: 0
+Source readers not mounted: 29
+Read errors: 0
+Output directory: /Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_extract_20261225_v2
+END OF REPORT
