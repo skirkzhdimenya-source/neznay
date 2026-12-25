@@ -139,3 +139,30 @@ Decompiled `s_CSM_M_MapStreaming` управляет MiniMap range и событ
 - Различать статический реестр объектов и активные игровые экземпляры.
 - Различать статус, сохранённый до события, и входящий статус callback.
 - Не путать данные о штатном поведении игры с реализацией нашей dylib. Реализация модификации, её исходники, сборки и runtime-тесты описываются в `skirkzhdimenya-source/SpMap`.
+
+
+## 11. Native UI panel and UnLua ownership facts
+
+IDA findings about the original game UI:
+
+- `SMapTagPanel` string at image VA `0x10A41E536`; the initializer candidate is `sub_106B7E3F4` at `0x106B7E3F4`, size `0x4F4`.
+- `UMapTagPanel` registration/binding helper: `sub_106BAD950`; it binds `AddTagChildWidget` to `sub_106B7D030` and `RemoveTagChildWidget` to `sub_106B7D6B0`.
+- `ESPSystemSubFunctionType::BigMapPanel` string exists at `0x10A3F8AFE`, but only a data reference was observed. It is not yet a confirmed BigMap root/open function.
+- These are game-side UI leads. They do not prove that SMapTagPanel is the BigMap root or that its panel is the correct host for a user-created controller.
+
+IDA findings about the original UnLua VM ownership model:
+
+- `sub_104CFE570` constructs an UnLua VM owner, creates a Lua state using `lua_newstate`, and stores the state at owner offset `+0x08`.
+- The owner registers its state in global registry `qword_10D580228` using `sub_104D7DE20`.
+- Registry records are 0x18 bytes: `+0x00 lua_State*`, `+0x08 owner pointer`, `+0x10 chain index`, `+0x14 bucket index`.
+- The owner destructor closes the Lua state and removes it from the registry using `sub_104D7E678`.
+- Reflected locator singleton: `qword_10D57FF18`; `LuaEnvLocator_ByGameInstance`: `qword_10D57FF30`.
+- Base `LuaEnvLocator` vtable slot `+0x2C0` dispatches to `sub_104D03340`; derived `LuaEnvLocator_ByGameInstance` dispatches to `sub_104D0366C`.
+- `sub_104D03340` lazily creates/caches a default owner. `sub_104D0366C` performs context-sensitive lookup/creation and may fall back to `sub_104D03A14`.
+- `sub_104D8A5C8` is one Engine/UnLua path that selects/constructs the configured locator and dispatches through slot `+0x2C0`, then another virtual method at `+0x20`.
+
+Open question: these findings identify VM-owner and locator mechanics, but they do not prove which Lua state services BigMap or which thread/lifetime constraints apply to a particular BigMap callback. Keep those conclusions unconfirmed until the exact BigMap call path is traced.
+
+## 12. Earlier target inventory snapshot
+
+An earlier configuration inventory reported 377 target collection objects: 342 ordinary chests, 22 mailboxes and 13 locked chests. This is a dated inventory snapshot, not the later world-wide runtime count. The later static registry enumeration observed 3,531 total records and 469 current target candidates after completion filtering. Do not mix the two counts as if they were measured from the same data set or point in time.
