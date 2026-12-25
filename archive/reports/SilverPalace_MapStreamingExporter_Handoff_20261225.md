@@ -125,3 +125,25 @@ This is the already-diagnosed 342-vs-343 validation bug. The next code change sh
   - `SilverPalace_LuaWorldMapDataAnalysisV12_20261225_160843.txt`
 
 This handoff is a record of confirmed evidence, mistakes, and next steps—not a claim that `s_CSM_M_MapStreaming` has already been exported.
+
+
+## Exact local exporter source received from the user (2026-12-25 17:44)
+
+Source path:
+`~/SilverPalaceMapInventory/chest_probe/map_streaming_exporter_v1/MapStreamingLuaExport.cs`
+
+The user supplied lines 1–85 verbatim in chat. Key exact facts from that source:
+
+- Lines 22–25: AES argument overrides a default of `/tmp/SilverPalace_AES_Key_All342.txt`; output path is optional argument 2, otherwise `~/SilverPalaceMapInventory/map_image_probe/ui_map_lua_probe`.
+- Lines 33–38: AES parser uses regex `(?m)^([0-9A-Fa-f]{32})\\s*=\\s*([0-9A-Fa-f]{64})\\s*$` and stores every matched GUID/key pair.
+- Line 40: `uniqueGuids` is the count of distinct GUID strings.
+- **Line 41 is the specific bug:** `if (keys.Length != 342 || uniqueGuids != 342)`.
+- Line 42 throws `AES validation failed: entries={keys.Length}, unique GUIDs={uniqueGuids}`.
+- The source therefore rejects the valid 343-row AES mapping before it proceeds to PAK mounting.
+- Line 29's file-check description also incorrectly says `"342-entry AES mapping file"`; update this label so it does not perpetuate the wrong expected total.
+- Lines 44–54 define and validate Project PAK, Script Release PAK, LogicRes UTOC/UCAS and Extern UTOC/UCAS.
+- Lines 64–67 register Project, Script Release, LogicRes and Extern with the provider.
+- Lines 69–72 mount and submit the named AES keys.
+- Lines 74 onward read the embedded Default key from the game binary.
+
+The previous diagnosis is now directly confirmed by the user's actual source excerpt: the 343-entry file is valid for this exporter; do not change the AES file. The next code edit should update only the AES validation logic and the stale line-29 description. Structural validation should count 343 unique GUIDs and explicitly separate 342 nonzero/named GUIDs from exactly one all-zero GUID. Retain the uniqueness check and reject malformed or duplicate rows. Do not silently drop the zero-GUID entry.
