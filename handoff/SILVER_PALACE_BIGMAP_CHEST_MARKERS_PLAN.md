@@ -301,3 +301,34 @@ Important exporter detail:
 - The earlier `automap-transfer/UiAesKeySearch_Report_20261225.txt` scanned only `~/SilverPalaceMapInventory`, `/tmp`, and Downloads; it did not inspect `~/neznay`, so its “not found” result was scoped and is not contradictory.
 
 No AES key material is reproduced in this plan or in the chat.
+
+
+## Lua bytecode extraction implementation added — 2026-12-25
+
+Added a new, non-destructive exporter (existing exporters left unchanged):
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaBytecodeExtract.cs`
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaBytecodeExtract.csproj`
+
+Behavior:
+- Reads `~/neznay/archive/data/AES_Key.txt` directly (no local copy and no key values in output).
+- Validates exactly 343 distinct GUID mappings: 342 non-zero named container keys and one zero-GUID Default key.
+- Validates the zero-GUID key against the installed app's `pakchunk0-extern-iosclient.utoc` before submitting it.
+- Sets `ReadScriptData=true`.
+- Registers the app-bundle `pakchunk0_scriptrelease-iosclient.pak` and every downloaded `*scriptrelease*.pak` under `PersistentDownloadDir/Paks`, including historical/future candidate revisions. This is intentionally an inventory/export pass; it does not assert which candidate is active.
+- Exports only exact target module basenames:
+  - `s_CSM_M_Map.luac`
+  - `DataEnumTypeConfig.luac`
+  - `s_BW_CO_WorldCollectionSystem.luac`
+- When a target is present in multiple containers, keeps each copy under a source-specific output directory for comparison.
+- For each extracted copy records source container path, container size, virtual path, uncompressed byte count, SHA-256, first 32 bytes and output path.
+- Raw extracted files default to `~/SilverPalaceMapInventory/map_image_probe/lua_bytecode_extract_20261225/`.
+- Report defaults to a uniquely timestamped file under `~/neznay/archive/reports/`.
+- Does not modify game files, archives, or the AES map.
+
+Run from `~/neznay` after pulling the latest commit:
+`dotnet run --project archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaBytecodeExtract.csproj --configuration Release`
+
+Expected next decision from the report:
+- Compare where each target appears, package revisions, uncompressed sizes, hashes and headers.
+- If the same module appears in the app-bundle PAK and a downloaded patch PAK, treat the patch/container precedence as unresolved until verified against runtime observations; do not assume the highest version directory is active.
+- Only after this inventory should we choose the authoritative module copy and inspect Lua bytecode format/disassembly.
