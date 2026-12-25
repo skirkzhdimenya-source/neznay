@@ -1,0 +1,127 @@
+# Silver Palace — MapStreaming Lua Exporter Handoff
+
+Date: 2026-12-25 (Europe/Brussels)
+
+## Purpose
+
+Continue the Silver Palace BigMap investigation by locating and decompiling the Lua module `s_CSM_M_MapStreaming`. The user has confirmed that `libSPBigMapPatch_V4_2.dylib` works for chest markers; the remaining issue under investigation is limited/nearby visibility. Do not restart already-confirmed V4.2 validation.
+
+The reason to inspect `s_CSM_M_MapStreaming` is to determine whether it participates in world/collection streaming or map-tag loading. Its presence in the AppBundle PAK has not yet been confirmed or disproved.
+
+## Critical AES fact — do not repeat the 342/343 mistake
+
+The valid AES mapping is **342 named GUIDs plus one zero-GUID row**, for **343 unique GUID entries total**.
+
+Evidence:
+- Existing report: `archive/reports/SilverPalace_LuaPakAllKeyValidationV7_20261225_155142.txt`.
+- That report explicitly says: `AES mapping validation: PASS (342 named GUIDs + 1 zero-GUID row)`.
+- The same report records `Named AES candidates: 342` and `Total AES candidates tested per PAK: 344`. Do not confuse the 343 mapping rows with the 344 candidates tested per PAK; the extra candidate is handled separately by the V7 probe.
+- The current Mac file `~/neznay/archive/data/AES_Key.txt` was counted locally and has 343 entries. This matches the established format.
+- The failed exporter run reported `AES validation failed: entries=343, unique GUIDs=343`. This is a bug in the new exporter's validator/assumption, **not evidence that the AES file is wrong**.
+
+Rules:
+1. Never demand only 342 total entries from this AES mapping.
+2. Validate the structure: 342 named/nonzero GUID entries plus exactly one zero-GUID entry, 343 unique GUIDs total.
+3. Do not delete the zero-GUID row, remove an entry, alter key values, or replace this file to satisfy a mistaken hard-coded count.
+4. Never print or commit AES key values. Counts, GUID category counts, and non-secret fingerprints are sufficient.
+
+## Confirmed local paths and assets
+
+- Repository: `skirkzhdimenya-source/neznay`, branch `main`.
+- Existing AES map: `~/neznay/archive/data/AES_Key.txt` (present; 343 entries).
+- Wrong path previously tried and confirmed absent: `/tmp/SilverPalace_AES_Key_All342.txt`. Do not reuse it.
+- Original exporter source: `~/SilverPalaceMapInventory/chest_probe/MapLuaModuleExport.cs`.
+- Original project: `~/SilverPalaceMapInventory/chest_probe/MapLuaModuleExport.csproj`.
+- AppBundle Script Release PAK:
+  `~/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/cookeddata/silverpalace/content/paks/pakchunk0_scriptrelease-iosclient.pak`.
+- That PAK was locally confirmed to exist (about 18 MB).
+- Existing compiled managed assemblies:
+  `~/SilverPalaceMapInventory/chest_probe/bin/Debug/net11.0/`.
+  This directory already contains `CUE4Parse.dll` and its managed dependency DLLs.
+
+## V7 facts about AppBundle Script Release
+
+The V7 validation report above records:
+- PAK: `AppBundle_ScriptRelease`.
+- Footer GUID is zero; encrypted index; custom PAK footer version 11.
+- Raw index offset: 18,385,897.
+- Raw index size: 130,832.
+- Embedded/default zero-GUID key matched.
+- Mount succeeded with **7,293 files**.
+- V7 also recorded a custom metadata normalization relation:
+  `parsed Info fields = raw footer fields XOR 0x8B3C9F2A5E1D7046`.
+- The report says the CUE4Parse metadata normalization was done in memory; do not modify the source PAK on disk.
+
+The V7 report exported several known Lua assets, including:
+- `SilverPalace/Content/ScriptBytecode/MOBILE/s_CSM_M_Map.luac`
+- `SilverPalace/Content/ScriptBytecode/MOBILE/s_BW_CO_WorldCollectionSystem.luac`
+
+It does **not** establish that `s_CSM_M_MapStreaming` was included in that targeted export. A dedicated path search/export is still required.
+
+## Current attempted exporter state
+
+A separate working copy was created at:
+`~/SilverPalaceMapInventory/chest_probe/map_streaming_exporter_v1/`
+
+Files:
+- `MapStreamingLuaExport.cs` — copy of the original exporter with attempted AppBundle Script Release registration and a path filter for `s_CSM_M_MapStreaming`.
+- `MapStreamingLuaExport.csproj` — separate project file.
+
+Do not overwrite or patch the original `MapLuaModuleExport.cs` or its original `.csproj`.
+
+### Build history and correct approach
+
+An initial project-reference build attempted to rebuild `CUE4Parse-Natives` through CMake and failed in third-party ACL C++ headers with `G6FEDC508`, followed by `MSB3073`. This is unrelated to the Lua exporter source.
+
+The nested project was then changed to reference the already-built managed assemblies using:
+`<Reference Include="$(MSBuildThisFileDirectory)../bin/Debug/net11.0/*.dll" />`
+
+That build succeeded:
+- `MapStreamingLuaExport net11.0 succeeded`
+- Build completed in about 1.3 seconds.
+- No CMake/native rebuild was triggered.
+
+Keep this prebuilt-assembly approach for the small exporter. Do not rebuild CUE4Parse from source or modify third-party ACL/CMake files merely to compile this utility.
+
+### Last runtime result
+
+Running the compiled exporter with:
+`~/neznay/archive/data/AES_Key.txt`
+
+aborted at `MapStreamingLuaExport.cs:line 42` with:
+`AES validation failed: entries=343, unique GUIDs=343`
+
+This is the already-diagnosed 342-vs-343 validation bug. The next code change should fix the validator structurally (342 named GUIDs + exactly one zero GUID), then rerun. Do not change the AES map.
+
+## Next technical steps
+
+1. Inspect line 42 and the AES parser in `map_streaming_exporter_v1/MapStreamingLuaExport.cs`. Fix only the incorrect count/validation assumption. Preserve uniqueness checks and explicitly verify one zero GUID plus 342 named GUIDs.
+2. Build the nested project using its existing managed-DLL references. Do not return to the failing CUE4Parse project reference.
+3. Run the exporter against the existing AppBundle Script Release PAK and the correct AES map.
+4. If mounting then fails, inspect the existing proven implementation in `chest_probe/DefaultKeyProbe.cs` and reproduce the V7 custom-footer normalization **in memory**. The old `MapLuaModuleExport.cs` may not contain the V7 footer normalization logic; do not assume it can mount this custom PAK just because it handled other PAKs.
+5. Search the mounted Script Release reader by path for `s_CSM_M_MapStreaming` and export the matching bytecode unchanged. Record whether the path exists, the exact virtual path, byte length, and SHA-256. Do not claim successful export until the file exists and the hash is recorded.
+6. Only after a successful export, decompile/analyze the module and trace its relation to the “nearby only” visibility issue.
+
+## Process rules to prevent repeated mistakes
+
+- Use confirmed paths from this handoff and existing reports. Do not invent temporary paths such as `/tmp/SilverPalace_AES_Key_All342.txt`.
+- Before proposing a run command, read the actual source/project inputs and verify that every required path exists.
+- Prefer one small, targeted diagnostic or one precise patch. Do not send long brittle shell scripts that perform many speculative text replacements.
+- Never repeat a diagnostic the user has already run or ask for output already supplied.
+- Separate and label outcomes accurately: build success is not runtime success; a mount is not an export; an export is not a successful decompilation.
+- Do not infer the module is absent unless the correct AppBundle PAK is mounted and its complete file index has been searched.
+- Preserve the original exporter and source PAKs. Keep experiments isolated in the nested exporter directory.
+- Keep this task focused on transparent compatibility/reverse-engineering analysis. Do not implement concealment or anti-cheat bypass behavior.
+
+## Related confirmed state
+
+- User-confirmed working artifact: `libSPBigMapPatch_V4_2.dylib`.
+- Relevant existing analysis reports are under `archive/reports/`, particularly:
+  - `SilverPalace_LuaPakAllKeyValidationV7_20261225_155142.txt`
+  - `SilverPalace_sCSM_M_MapDecompiledV10_20261225_160241.txt`
+  - `SilverPalace_LuaMapLayerBaseAnalysisV14_20261225_161104.txt`
+  - `SilverPalace_LuaMapDependencyExportV11_20261225_160608.txt`
+  - `SilverPalace_LuaTagInfoAnalysisV16_20261225_161548.txt`
+  - `SilverPalace_LuaWorldMapDataAnalysisV12_20261225_160843.txt`
+
+This handoff is a record of confirmed evidence, mistakes, and next steps—not a claim that `s_CSM_M_MapStreaming` has already been exported.
