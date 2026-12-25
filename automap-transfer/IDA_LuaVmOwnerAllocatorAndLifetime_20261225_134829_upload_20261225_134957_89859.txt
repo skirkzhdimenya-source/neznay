@@ -1,0 +1,3499 @@
+SILVER PALACE LUA VM OWNER ALLOCATOR AND LIFETIME TRACE
+MODE=READ_ONLY_STATIC_IDA_DATABASE
+TIMESTAMP=2026-12-25T13:48:29.285849+01:00
+PURPOSE=Resolve the allocator callback, constructor return semantics, owner destruction, and adjacent factory dispatch methods.
+
+INPUT_PATH=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+IDA_VERSION=9.4
+IDA_IMAGEBASE=0x100000000
+OWNER_VTABLE=0x10BDCE858
+OWNER_VTABLE_METHOD_COUNT=9
+IDB_MODIFIED=NO
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+LUA_API_CALLED=NO
+
+
+## FUNCTION sub_104CFE570 (0x104CFE570)
+PURPOSE=Owner constructor; creates lua_State at owner+8
+FUNCTION start=0x104CFE570 end=0x104CFF33C size=0xDCC name=sub_104CFE570
+XREF_COUNT=3
+UNIQUE_CALLER_FUNCTIONS=3
+
+XREF from=0x104D033A0 type=17 iscode=1
+CALLER start=0x104D03340 end=0x104D035D4 size=0x294 name=sub_104D03340
+   0x104D03388  MOVI            V0.2S, #1
+   0x104D0338C  MOV             X22, X0
+   0x104D03390  STR             D0, [X22,#8]!
+   0x104D03394  ADRL            X8, off_10BDD7BF0
+   0x104D0339C  STR             X8, [X0],#0x10
+=> 0x104D033A0  BL              sub_104CFE570
+   0x104D033A4  CBZ             X20, loc_104D033B8
+   0x104D033A8  LDXR            W8, [X22]
+   0x104D033AC  ADD             W8, W8, #1
+   0x104D033B0  STXR            W9, W8, [X22]
+   0x104D033B4  CBNZ            W9, loc_104D033A8
+   0x104D033B8  ADD             X23, X20, #0xC
+
+XREF from=0x104D037C0 type=17 iscode=1
+CALLER start=0x104D0366C end=0x104D03A14 size=0x3A8 name=sub_104D0366C
+   0x104D037A8  MOVI            V0.2S, #1
+   0x104D037AC  MOV             X23, X0
+   0x104D037B0  STR             D0, [X23,#8]!
+   0x104D037B4  ADRL            X8, off_10BDD7BF0
+   0x104D037BC  STR             X8, [X0],#0x10
+=> 0x104D037C0  BL              sub_104CFE570
+   0x104D037C4  STP             X0, X21, [X29,#var_48]
+   0x104D037C8  CBZ             X21, loc_104D03828
+   0x104D037CC  ADD             X22, X21, #0xC
+   0x104D037D0  LDXR            W8, [X23]
+   0x104D037D4  ADD             W8, W8, #1
+   0x104D037D8  STXR            W9, W8, [X23]
+
+XREF from=0x104D03A74 type=17 iscode=1
+CALLER start=0x104D03A14 end=0x104D03CA8 size=0x294 name=sub_104D03A14
+   0x104D03A5C  MOVI            V0.2S, #1
+   0x104D03A60  MOV             X22, X0
+   0x104D03A64  STR             D0, [X22,#8]!
+   0x104D03A68  ADRL            X8, off_10BDD7BF0
+   0x104D03A70  STR             X8, [X0],#0x10
+=> 0x104D03A74  BL              sub_104CFE570
+   0x104D03A78  CBZ             X20, loc_104D03A8C
+   0x104D03A7C  LDXR            W8, [X22]
+   0x104D03A80  ADD             W8, W8, #1
+   0x104D03A84  STXR            W9, W8, [X22]
+   0x104D03A88  CBNZ            W9, loc_104D03A7C
+   0x104D03A8C  ADD             X23, X20, #0xC
+
+DECOMPILATION
+__int64 __fastcall sub_104CFE570(__int64 a1)
+{
+  _QWORD *v2; // x24
+  pthread_mutexattr_t *v3; // x21
+  void **v4; // x20
+  __int64 v5; // x22
+  __int64 v6; // x8
+  __int64 v7; // x22
+  __int64 v8; // x8
+  __int64 v9; // x0
+  __int64 v10; // x0
+  int v11; // w8
+  __int64 v12; // x0
+  _QWORD *v13; // x22
+  __int64 v14; // x0
+  void *v15; // x0
+  char *v16; // x22
+  _QWORD *v17; // x0
+  char *v18; // x22
+  __int64 v19; // x0
+  void *v20; // x0
+  char *v21; // x22
+  __int64 v22; // x0
+  char *v23; // x22
+  __int64 v24; // x0
+  __int64 v25; // x0
+  __int64 v26; // x0
+  __int64 v27; // x0
+  __int64 v28; // x0
+  __int64 v29; // x0
+  char *v30; // x0
+  const void *v31; // x22
+  __int64 v32; // x23
+  int v33; // w2
+  void *sig; // x0
+  const void *v35; // x21
+  __int64 v36; // x22
+  int v37; // w2
+  void *v38; // x0
+  __int64 v39; // x20
+  __int64 v40; // x20
+  __int64 v41; // x0
+  __int64 v42; // x0
+  int v43; // w8
+  unsigned __int64 v44; // x20
+  char v45; // w21
+  __int64 v46; // x23
+  __int64 v47; // x0
+  __int64 v48; // x0
+  _QWORD *v49; // x0
+  int v50; // w21
+  int *v51; // x8
+  int v52; // w10
+  __int64 v53; // x23
+  int v54; // w22
+  __int64 v55; // x25
+  int v56; // w8
+  int v57; // w27
+  int v58; // w9
+  __int64 v59; // x0
+  _BYTE *v60; // x11
+  int v61; // w12
+  __int64 v62; // x12
+  int v63; // w9
+  int v64; // w9
+  bool v65; // cc
+  __int64 v66; // x10
+  int v67; // w9
+  __int64 v68; // x10
+  int *v69; // x11
+  int v70; // t1
+  int v71; // w9
+  __int64 v72; // x9
+  unsigned __int8 v73; // w8
+  const void *v74; // x20
+  __int64 v75; // x21
+  __int64 *v76; // x20
+  __int64 v77; // x21
+  __int64 v78; // t1
+  unsigned __int8 v79; // w8
+  const void *v80; // x20
+  __int64 v81; // x21
+  __int64 *v82; // x20
+  __int64 v83; // x21
+  __int64 v84; // t1
+  int v85; // w8
+  unsigned __int64 v86; // x20
+  char v87; // w21
+  __int64 v88; // x23
+  __int64 v89; // x0
+  __int64 v90; // x20
+  int v91; // w8
+  unsigned __int64 v92; // x21
+  char v93; // w22
+  __int64 v94; // x24
+  __int64 v95; // x0
+  void *v96; // x0
+  void *__p; // [xsp+48h] [xbp-C8h] BYREF
+  int v99; // [xsp+50h] [xbp-C0h]
+  int v100; // [xsp+54h] [xbp-BCh]
+  void *__dst; // [xsp+58h] [xbp-B8h] BYREF
+  int v102; // [xsp+60h] [xbp-B0h]
+  int v103; // [xsp+64h] [xbp-ACh]
+  pthread_mutexattr_t v104; // [xsp+68h] [xbp-A8h] BYREF
+  _BYTE v105[16]; // [xsp+78h] [xbp-98h] BYREF
+  void *v106; // [xsp+88h] [xbp-88h]
+  int v107; // [xsp+90h] [xbp-80h]
+  void *v108; // [xsp+A8h] [xbp-68h]
+  int v109; // [xsp+B0h] [xbp-60h]
+
+  *(_QWORD *)(a1 + 8) = 0;
+  v2 = (_QWORD *)(a1 + 8);
+  *(_QWORD *)a1 = off_10BDCE858;
+  *(_QWORD *)(a1 + 48) = 0;
+  *(_OWORD *)(a1 + 16) = 0u;
+  *(_OWORD *)(a1 + 56) = xmmword_10A6220E0;
+  *(_QWORD *)(a1 + 80) = 0;
+  *(_DWORD *)(a1 + 88) = 0;
+  *(_OWORD *)(a1 + 96) = 0u;
+  *(_OWORD *)(a1 + 112) = 0u;
+  *(_BYTE *)(a1 + 128) = 0;
+  pthread_mutexattr_init(&v104);
+  pthread_mutexattr_settype(&v104, 2);
+  pthread_mutex_init((pthread_mutex_t *)(a1 + 144), &v104);
+  pthread_mutexattr_destroy(&v104);
+  *(_QWORD *)(a1 + 208) = off_10BB5C660;
+  *(_WORD *)(a1 + 216) = 0;
+  sub_101219348(a1 + 208);
+  *(_QWORD *)(a1 + 208) = off_10BDD2CA8;
+  *(_QWORD *)(a1 + 256) = 0;
+  *(_OWORD *)(a1 + 224) = 0u;
+  *(_OWORD *)(a1 + 264) = xmmword_10A6220E0;
+  *(_QWORD *)(a1 + 288) = 0;
+  *(_DWORD *)(a1 + 296) = 0;
+  v3 = (pthread_mutexattr_t *)(a1 + 304);
+  sub_100F84164(a1 + 304, L"FObjectReferencer");
+  *(_QWORD *)(a1 + 320) = off_10BB5C660;
+  *(_WORD *)(a1 + 328) = 0;
+  sub_101219348(a1 + 320);
+  *(_QWORD *)(a1 + 320) = off_10BDD2CA8;
+  *(_QWORD *)(a1 + 368) = 0;
+  *(_OWORD *)(a1 + 336) = 0u;
+  *(_OWORD *)(a1 + 376) = xmmword_10A6220E0;
+  *(_QWORD *)(a1 + 400) = 0;
+  v4 = (void **)(a1 + 416);
+  *(_DWORD *)(a1 + 408) = 0;
+  sub_100F84164(a1 + 416, L"FObjectReferencer");
+  *(_QWORD *)(a1 + 536) = 0;
+  *(_OWORD *)(a1 + 432) = 0u;
+  *(_OWORD *)(a1 + 448) = 0u;
+  *(_OWORD *)(a1 + 464) = 0u;
+  *(_OWORD *)(a1 + 480) = 0u;
+  *(_OWORD *)(a1 + 496) = 0u;
+  *(_QWORD *)(a1 + 512) = 0;
+  *(_OWORD *)(a1 + 544) = xmmword_10A6220E0;
+  *(_QWORD *)(a1 + 568) = 0;
+  *(_DWORD *)(a1 + 576) = 0;
+  *(_QWORD *)(a1 + 616) = 0;
+  *(_OWORD *)(a1 + 584) = 0u;
+  *(_OWORD *)(a1 + 624) = xmmword_10A6220E0;
+  *(_QWORD *)(a1 + 648) = 0;
+  *(_DWORD *)(a1 + 656) = 0;
+  *(_OWORD *)(a1 + 664) = 0u;
+  *(_OWORD *)(a1 + 680) = 0u;
+  sub_100F84164(a1 + 696, "E");
+  *(_WORD *)(a1 + 712) = 0;
+  v5 = qword_10D580020;
+  if ( qword_10D580020 != 0 )
+  {
+    v6 = *(_QWORD *)(qword_10D580020 + 272);
+    if ( v6 != 0 )
+      goto LABEL_3;
+  }
+  else
+  {
+    v104.__sig = (__int64)nullsub_1451;
+    sub_1012849E4(
+      L"/Script/UnLua",
+      L"UnLuaSettings",
+      &qword_10D580020,
+      nullsub_22741,
+      96,
+      8,
+      268435462,
+      0,
+      L"UnLuaSettings",
+      sub_104CB36D8,
+      sub_104CB36E4,
+      &v104,
+      sub_1011EB5A8,
+      sub_1011EB5A8);
+    v5 = qword_10D580020;
+    v6 = *(_QWORD *)(qword_10D580020 + 272);
+    if ( v6 != 0 )
+    {
+LABEL_3:
+      v7 = *(_QWORD *)(v6 + 72);
+      if ( v7 != 0 )
+        goto LABEL_4;
+LABEL_8:
+      v8 = 0;
+      goto LABEL_9;
+    }
+  }
+  sub_101299F1C(v5);
+  v7 = *(_QWORD *)(*(_QWORD *)(v5 + 272) + 72LL);
+  if ( v7 == 0 )
+    goto LABEL_8;
+LABEL_4:
+  v8 = *(_QWORD *)(v7 + 272);
+  if ( v8 == 0 )
+  {
+    sub_101299F1C(v7);
+    v8 = *(_QWORD *)(v7 + 272);
+  }
+LABEL_9:
+  *(_QWORD *)(a1 + 136) = v8;
+  v9 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)a1 + 64LL))(a1);
+  v10 = lua_newstate(v9, 0);
+  *(_QWORD *)(a1 + 8) = v10;
+  if ( v10 == 0 )
+    sub_101071CF0(&byte_10D580058, off_10BDCE8A0);
+  __dst = (void *)a1;
+  v104.__sig = (__int64)v2;
+  *(_QWORD *)v104.__opaque = &__dst;
+  sub_104D7DE20(&qword_10D580228, &v104, 0);
+  luaL_openlibs(*(_QWORD *)(a1 + 8));
+  v11 = dword_10D5802C0;
+  if ( dword_10D5802C0 == 0 )
+    goto LABEL_15;
+  v12 = qword_10D5802B8;
+  if ( qword_10D5802B8 != 0 )
+  {
+    v12 = (**(__int64 (__fastcall ***)(__int64))qword_10D5802B8)(qword_10D5802B8);
+    v11 = dword_10D5802C0;
+  }
+  if ( v11 != 2 )
+  {
+LABEL_15:
+    v12 = sub_100F832A0(&qword_10D5802B8, 0, 2, 16);
+    dword_10D5802C0 = 2;
+  }
+  v13 = (_QWORD *)qword_10D5802B8;
+  *(_QWORD *)qword_10D5802B8 = off_10BDD7AF0;
+  v14 = sub_100F8F154(v12);
+  *v13 = &off_10BDD7A70;
+  v13[2] = v14;
+  v13[3] = sub_104CFDE20;
+  sub_104CFF33C(a1, sub_104CFF4A8, 2);
+  sub_104CFF33C(a1, sub_104CFF844, 3);
+  sub_104CFF33C(a1, sub_104CFFCD8, 4);
+  sub_104CFFF60(*(_QWORD *)(a1 + 8));
+  v15 = operator new(0x58u);
+  *(_QWORD *)(a1 + 448) = sub_104D102C0(v15, a1);
+  v16 = (char *)operator new(0xA8u);
+  *((_QWORD *)v16 + 4) = 0;
+  *(_QWORD *)v16 = 0;
+  *((_QWORD *)v16 + 1) = 0;
+  *(_OWORD *)(v16 + 40) = xmmword_10A6220E0;
+  *((_QWORD *)v16 + 8) = 0;
+  *((_DWORD *)v16 + 18) = 0;
+  *((_QWORD *)v16 + 14) = 0;
+  *((_QWORD *)v16 + 10) = 0;
+  *((_QWORD *)v16 + 11) = 0;
+  *(_OWORD *)(v16 + 120) = xmmword_10A6220E0;
+  *((_QWORD *)v16 + 18) = 0;
+  *((_DWORD *)v16 + 38) = 0;
+  *((_QWORD *)v16 + 20) = a1;
+  *(_QWORD *)(a1 + 440) = v16;
+  ((void (*)(void))sub_104D0AD0C)();
+  sub_104D0AD0C(v16, "UClass");
+  v17 = operator new(0x58u);
+  v17[5] = 0;
+  v17[1] = 0;
+  v17[2] = 0;
+  *v17 = a1;
+  *((_OWORD *)v17 + 3) = xmmword_10A6220E0;
+  v17[9] = 0;
+  *((_DWORD *)v17 + 20) = 0;
+  *(_QWORD *)(a1 + 464) = v17;
+  v18 = (char *)operator new(0xB0u);
+  *((_QWORD *)v18 + 4) = 0;
+  *(_QWORD *)v18 = 0;
+  *((_QWORD *)v18 + 1) = 0;
+  *(_OWORD *)(v18 + 40) = xmmword_10A6220E0;
+  *((_QWORD *)v18 + 8) = 0;
+  *((_DWORD *)v18 + 18) = 0;
+  *((_QWORD *)v18 + 14) = 0;
+  *((_QWORD *)v18 + 10) = 0;
+  *((_QWORD *)v18 + 11) = 0;
+  *(_OWORD *)(v18 + 120) = xmmword_10A6220E0;
+  *((_QWORD *)v18 + 18) = 0;
+  *((_DWORD *)v18 + 38) = 0;
+  *((_QWORD *)v18 + 20) = a1;
+  *((_QWORD *)v18 + 21) = 0;
+  v19 = sub_10140F9C0();
+  *((_QWORD *)v18 + 21) = sub_104D0D0C8(v19, v18, sub_104D0D268, 0);
+  *(_QWORD *)(a1 + 456) = v18;
+  v20 = operator new(0x10u);
+  *(_QWORD *)(a1 + 472) = sub_104D0C650(v20, a1);
+  v21 = (char *)operator new(0xC0u);
+  *(_QWORD *)v21 = a1;
+  *((_QWORD *)v21 + 6) = 0;
+  *((_QWORD *)v21 + 2) = 0;
+  *((_QWORD *)v21 + 3) = 0;
+  *(_OWORD *)(v21 + 56) = xmmword_10A6220E0;
+  *((_QWORD *)v21 + 10) = 0;
+  *((_DWORD *)v21 + 22) = 0;
+  *((_OWORD *)v21 + 6) = 0u;
+  *((_OWORD *)v21 + 7) = 0u;
+  *((_OWORD *)v21 + 8) = 0u;
+  *((_OWORD *)v21 + 9) = 0u;
+  *((_OWORD *)v21 + 10) = 0u;
+  *((_OWORD *)v21 + 11) = 0u;
+  v22 = sub_1012989E0();
+  *((_QWORD *)v21 + 1) = sub_101410FDC(v22, L"PropertyCollector", 0, 0, 0);
+  *(_QWORD *)(a1 + 480) = v21;
+  v23 = (char *)operator new(0xA8u);
+  *((_QWORD *)v23 + 4) = 0;
+  *(_QWORD *)v23 = 0;
+  *((_QWORD *)v23 + 1) = 0;
+  *(_OWORD *)(v23 + 40) = xmmword_10A6220E0;
+  *((_QWORD *)v23 + 8) = 0;
+  *((_DWORD *)v23 + 18) = 0;
+  *((_QWORD *)v23 + 14) = 0;
+  *((_QWORD *)v23 + 10) = 0;
+  *((_QWORD *)v23 + 11) = 0;
+  *(_OWORD *)(v23 + 120) = xmmword_10A6220E0;
+  *((_QWORD *)v23 + 18) = 0;
+  *((_DWORD *)v23 + 38) = 0;
+  *((_QWORD *)v23 + 20) = a1;
+  *(_QWORD *)(a1 + 488) = v23;
+  v24 = sub_104CB723C();
+  v25 = sub_10397F1C4(v24);
+  v26 = sub_104CB5B70(v23, v25, sub_104CB505C);
+  v27 = sub_10397F33C(v26);
+  v28 = sub_104CB5B70(v23, v27, sub_104CB5194);
+  v29 = sub_10397F420(v28);
+  sub_104CB5B70(v23, v29, sub_104CB52CC);
+  v30 = (char *)operator new(0xB0u);
+  *(_QWORD *)v30 = a1;
+  *((_DWORD *)v30 + 2) = 0;
+  *((_QWORD *)v30 + 6) = 0;
+  *((_QWORD *)v30 + 2) = 0;
+  *((_QWORD *)v30 + 3) = 0;
+  *(_OWORD *)(v30 + 56) = xmmword_10A6220E0;
+  *((_QWORD *)v30 + 10) = 0;
+  *((_DWORD *)v30 + 22) = 0;
+  *((_QWORD *)v30 + 16) = 0;
+  *((_QWORD *)v30 + 12) = 0;
+  *((_QWORD *)v30 + 13) = 0;
+  *(_OWORD *)(v30 + 136) = xmmword_10A6220E0;
+  *((_QWORD *)v30 + 20) = 0;
+  *((_DWORD *)v30 + 42) = 0;
+  *(_QWORD *)(a1 + 496) = v30;
+  sub_100F83F30((int)&v104, "UnLua_AutoReference");
+  if ( v3 == &v104 )
+  {
+LABEL_20:
+    sig = (void *)v104.__sig;
+    if ( v104.__sig == 0 )
+      goto LABEL_22;
+    goto LABEL_21;
+  }
+  v31 = (const void *)v104.__sig;
+  v32 = *(int *)v104.__opaque;
+  v33 = *(_DWORD *)(a1 + 316);
+  *(_DWORD *)(a1 + 312) = *(_DWORD *)v104.__opaque;
+  if ( (v33 | (unsigned int)v32) != 0 )
+  {
+    sub_100F696E0(v3, v32);
+    if ( (_DWORD)v32 != 0 )
+      memcpy((void *)v3->__sig, v31, 2 * v32);
+    goto LABEL_20;
+  }
+  *(_DWORD *)(a1 + 316) = 0;
+  sig = (void *)v104.__sig;
+  if ( v104.__sig != 0 )
+LABEL_21:
+    operator delete(sig);
+LABEL_22:
+  sub_100F83F30((int)&v104, "UnLua_ManualReference");
+  if ( v4 != (void **)&v104 )
+  {
+    v35 = (const void *)v104.__sig;
+    v36 = *(int *)v104.__opaque;
+    v37 = *(_DWORD *)(a1 + 428);
+    *(_DWORD *)(a1 + 424) = *(_DWORD *)v104.__opaque;
+    if ( (v37 | (unsigned int)v36) == 0 )
+    {
+      *(_DWORD *)(a1 + 428) = 0;
+      v38 = (void *)v104.__sig;
+      if ( v104.__sig == 0 )
+        goto LABEL_28;
+      goto LABEL_27;
+    }
+    sub_100F696E0(v4, v36);
+    if ( (_DWORD)v36 != 0 )
+      memcpy(*v4, v35, 2 * v36);
+  }
+  v38 = (void *)v104.__sig;
+  if ( v104.__sig != 0 )
+LABEL_27:
+    operator delete(v38);
+LABEL_28:
+  lua_pushstring(*v2, "StructMap");
+  v39 = *v2;
+  lua_createtable(*v2, 0, 0);
+  lua_createtable(v39, 0, 0);
+  lua_pushstring(v39, "__mode");
+  lua_pushstring(v39, "v");
+  lua_rawset(v39, 4294967293LL);
+  lua_setmetatable(v39, 4294967294LL);
+  lua_rawset(*v2, 4293966296LL);
+  lua_pushstring(*v2, "ArrayMap");
+  v40 = *v2;
+  lua_createtable(*v2, 0, 0);
+  lua_createtable(v40, 0, 0);
+  lua_pushstring(v40, "__mode");
+  lua_pushstring(v40, "v");
+  lua_rawset(v40, 4294967293LL);
+  lua_setmetatable(v40, 4294967294LL);
+  lua_rawset(*v2, 4293966296LL);
+  if ( dword_10D5802D0 != 0
+    && qword_10D5802C8 != 0
+    && (*(unsigned int (__fastcall **)(__int64))(*(_QWORD *)qword_10D5802C8 + 56LL))(qword_10D5802C8) != 0 )
+  {
+    if ( dword_10D5802D0 != 0 )
+      v41 = qword_10D5802C8;
+    else
+      v41 = 0;
+    v42 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v41 + 96LL))(v41, *v2);
+  }
+  else
+  {
+    v42 = lua_gc(*v2, 10);
+  }
+  v43 = dword_10D5802EC++;
+  v44 = DWORD2(xmmword_10D5802D8);
+  if ( SDWORD2(xmmword_10D5802D8) >= 1 )
+  {
+    v45 = 0;
+LABEL_40:
+    v46 = 16 * v44;
+    do
+    {
+      if ( *(_DWORD *)(xmmword_10D5802D8 + v46 - 8) == 0
+        || (v47 = *(_QWORD *)(xmmword_10D5802D8 + v46 - 16)) == 0
+        || (_DWORD)(v48 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v47 + 104LL))(v47)) == 0 )
+      {
+        v45 = 1;
+        v65 = v44-- > 1;
+        if ( v65 )
+          goto LABEL_40;
+        --dword_10D5802EC;
+        goto LABEL_46;
+      }
+      --v44;
+      v46 -= 16;
+    }
+    while ( v44 + 1 > 1 );
+    --dword_10D5802EC;
+    if ( (v45 & 1) != 0 )
+LABEL_46:
+      v48 = sub_100F9F588(&xmmword_10D5802D8, 0);
+    v49 = sub_104CB699C(&v104, v48);
+    v50 = v107;
+    if ( v107 != 0 )
+      goto LABEL_48;
+LABEL_57:
+    LODWORD(v53) = 0;
+    v56 = 0;
+    v54 = 0;
+    LODWORD(v55) = 1;
+    if ( v50 == 0 )
+      goto LABEL_87;
+    goto LABEL_58;
+  }
+  dword_10D5802EC = v43;
+  v49 = sub_104CB699C(&v104, v42);
+  v50 = v107;
+  if ( v107 == 0 )
+    goto LABEL_57;
+LABEL_48:
+  v51 = (int *)v106;
+  if ( v106 == nullptr )
+    v51 = (int *)v105;
+  v52 = *v51;
+  if ( *v51 != 0 )
+  {
+    LODWORD(v53) = 0;
+    v54 = 0;
+  }
+  else
+  {
+    v71 = v50 - 1;
+    if ( v50 < 1 )
+      v71 = v50 + 30;
+    if ( v50 < 33 )
+      goto LABEL_87;
+    v72 = -(__int64)((v71 >> 5) & (unsigned int)~(v71 >> 31));
+    v54 = 32;
+    v53 = 1;
+    while ( 1 )
+    {
+      v52 = v51[v53];
+      if ( v52 != 0 )
+        break;
+      v54 += 32;
+      ++v53;
+      if ( v72 + v53 == 1 )
+        goto LABEL_87;
+    }
+  }
+  v55 = v52 & (unsigned int)-v52;
+  v56 = v54 - __clz((2 * v55) | 1) + 62;
+  if ( v56 >= v50 )
+    v56 = v50;
+  if ( v56 == v50 )
+    goto LABEL_87;
+LABEL_58:
+  v57 = -1;
+  do
+  {
+    v59 = *(_QWORD *)(v104.__sig + 32LL * v56 + 16);
+    v49 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v59 + 16LL))(v59, *v2);
+    v57 &= ~(_DWORD)v55;
+    if ( v106 != nullptr )
+      v60 = v106;
+    else
+      v60 = v105;
+    v56 = v107;
+    v61 = *(_DWORD *)&v60[4 * (int)v53] & v57;
+    if ( v61 != 0 )
+    {
+LABEL_60:
+      v55 = v61 & (unsigned int)-v61;
+      v58 = v54 - __clz((2 * v55) | 1) + 62;
+      if ( v58 < v107 )
+        v56 = v58;
+    }
+    else
+    {
+      v62 = (int)v53;
+      v63 = v107 - 1;
+      if ( v107 < 1 )
+        v63 = v107 + 30;
+      v64 = v63 >> 5;
+      v54 += 32;
+      v65 = (int)v53 < v64;
+      if ( (int)v53 > v64 )
+        v64 = v53;
+      if ( v65 )
+      {
+        v66 = v64;
+        v67 = v64 + 1;
+        LODWORD(v53) = v53 + 1;
+        v68 = v66 - v62;
+        v69 = (int *)&v60[4 * v62 + 4];
+        do
+        {
+          v70 = *v69++;
+          v61 = v70;
+          if ( v70 != 0 )
+          {
+            v57 = -1;
+            goto LABEL_60;
+          }
+          v54 += 32;
+          LODWORD(v53) = v53 + 1;
+          --v68;
+        }
+        while ( v68 != 0 );
+        v57 = -1;
+        LODWORD(v53) = v67;
+      }
+      else
+      {
+        LODWORD(v53) = v53 + 1;
+      }
+    }
+  }
+  while ( v56 != v50 );
+LABEL_87:
+  v73 = atomic_load((unsigned __int8 *)&byte_10D3DB638);
+  if ( (v73 & 1) == 0 )
+    v49 = (_QWORD *)sub_109F44A58(v49);
+  __dst = nullptr;
+  v74 = (const void *)qword_10D3DB800;
+  v75 = dword_10D3DB808;
+  v102 = dword_10D3DB808;
+  if ( dword_10D3DB808 != 0 )
+  {
+    sub_104D7BFC8(&__dst, dword_10D3DB808, 0);
+    v49 = memcpy(__dst, v74, 8 * v75);
+    if ( v102 != 0 )
+    {
+      v76 = (__int64 *)__dst;
+      v77 = 8LL * v102;
+      do
+      {
+        v78 = *v76++;
+        v49 = (_QWORD *)(*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v78 + 16LL))(v78, *v2);
+        v77 -= 8;
+      }
+      while ( v77 != 0 );
+    }
+  }
+  else
+  {
+    v103 = 0;
+  }
+  v79 = atomic_load((unsigned __int8 *)&byte_10D3DB638);
+  if ( (v79 & 1) == 0 )
+    sub_109F44A7C(v49);
+  __p = nullptr;
+  v80 = (const void *)qword_10D3DB7F0;
+  v81 = dword_10D3DB7F8;
+  v99 = dword_10D3DB7F8;
+  if ( dword_10D3DB7F8 != 0 )
+  {
+    sub_104D7BF54(&__p, dword_10D3DB7F8, 0);
+    memcpy(__p, v80, 8 * v81);
+    if ( v99 != 0 )
+    {
+      v82 = (__int64 *)__p;
+      v83 = 8LL * v99;
+      do
+      {
+        v84 = *v82++;
+        (*(void (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v84 + 16LL))(v84, *v2);
+        v83 -= 8;
+      }
+      while ( v83 != 0 );
+    }
+  }
+  else
+  {
+    v100 = 0;
+  }
+  sub_104D0007C(*(_QWORD *)(a1 + 8));
+  *(_QWORD *)(a1 + 664) = sub_104D452A8(&qword_10D500F48, a1, sub_104D02F34, 0);
+  sub_1013FF8A0(&dword_10D535EA8, a1);
+  *(_BYTE *)(a1 + 712) = 1;
+  v85 = dword_10D58028C++;
+  v86 = DWORD2(xmmword_10D580278);
+  if ( SDWORD2(xmmword_10D580278) < 1 )
+  {
+    dword_10D58028C = v85;
+  }
+  else
+  {
+    v87 = 0;
+LABEL_107:
+    v88 = 16 * v86;
+    do
+    {
+      if ( *(_DWORD *)(xmmword_10D580278 + v88 - 8) == 0
+        || (v89 = *(_QWORD *)(xmmword_10D580278 + v88 - 16)) == 0
+        || (*(unsigned int (__fastcall **)(__int64, __int64))(*(_QWORD *)v89 + 104LL))(v89, a1) == 0 )
+      {
+        v87 = 1;
+        v65 = v86-- > 1;
+        if ( v65 )
+          goto LABEL_107;
+        --dword_10D58028C;
+        goto LABEL_113;
+      }
+      --v86;
+      v88 -= 16;
+    }
+    while ( v86 + 1 > 1 );
+    --dword_10D58028C;
+    if ( (v87 & 1) == 0 )
+      goto LABEL_115;
+LABEL_113:
+    sub_100F9F588(&xmmword_10D580278, 0);
+  }
+LABEL_115:
+  v90 = *v2;
+  v91 = dword_10D580304++;
+  v92 = DWORD2(xmmword_10D5802F0);
+  if ( SDWORD2(xmmword_10D5802F0) < 1 )
+  {
+    dword_10D580304 = v91;
+    v96 = __p;
+    if ( __p != nullptr )
+LABEL_127:
+      operator delete(v96);
+  }
+  else
+  {
+    v93 = 0;
+LABEL_119:
+    v94 = 16 * v92;
+    do
+    {
+      if ( *(_DWORD *)(xmmword_10D5802F0 + v94 - 8) == 0
+        || (v95 = *(_QWORD *)(xmmword_10D5802F0 + v94 - 16)) == 0
+        || (*(unsigned int (__fastcall **)(__int64, __int64))(*(_QWORD *)v95 + 104LL))(v95, v90) == 0 )
+      {
+        v93 = 1;
+        v65 = v92-- > 1;
+        if ( v65 )
+          goto LABEL_119;
+        --dword_10D580304;
+        goto LABEL_125;
+      }
+      --v92;
+      v94 -= 16;
+    }
+    while ( v92 + 1 > 1 );
+    --dword_10D580304;
+    if ( (v93 & 1) != 0 )
+LABEL_125:
+      sub_100F9F588(&xmmword_10D5802F0, 0);
+    v96 = __p;
+    if ( __p != nullptr )
+      goto LABEL_127;
+  }
+  if ( __dst != nullptr )
+    operator delete(__dst);
+  v109 = 0;
+  if ( v108 != nullptr )
+    operator delete(v108);
+  sub_104D4366C(&v104, 0);
+  if ( v106 != nullptr )
+    operator delete(v106);
+  if ( v104.__sig != 0 )
+    operator delete((void *)v104.__sig);
+  return a1;
+}
+
+
+## FUNCTION sub_104D02AC4 (0x104D02AC4)
+PURPOSE=Virtual slot 8 getter returning the allocator callback
+FUNCTION start=0x104D02AC4 end=0x104D02AD0 size=0xC name=sub_104D02AC4
+XREF_COUNT=1
+UNIQUE_CALLER_FUNCTIONS=1
+
+XREF from=0x10BDCE898 type=1 iscode=0
+CALLER start=NONE end=NONE size=0x0 name=NO_FUNCTION
+=> 0x10BDCE898  DCQ sub_104D02AC4
+
+DECOMPILATION
+__int64 (__fastcall *sub_104D02AC4())(int, void *__p)
+{
+  return sub_104D02AD0;
+}
+
+
+## FUNCTION sub_104D02AD0 (0x104D02AD0)
+PURPOSE=Allocator callback returned by owner vtable slot 8
+FUNCTION start=0x104D02AD0 end=0x104D02B0C size=0x3C name=sub_104D02AD0
+XREF_COUNT=1
+UNIQUE_CALLER_FUNCTIONS=1
+
+XREF from=0x104D02AC4 type=1 iscode=0
+CALLER start=0x104D02AC4 end=0x104D02AD0 size=0xC name=sub_104D02AC4
+=> 0x104D02AC4  ADRL            X0, sub_104D02AD0
+   0x104D02ACC  RET
+
+DECOMPILATION
+__int64 __fastcall sub_104D02AD0(int a1, void *__p, __int64 a3, __int64 a4)
+{
+  if ( a4 != 0 )
+  {
+    if ( __p != nullptr )
+      return sub_100FF3C8C(__p, a4, 0);
+    else
+      return sub_100FEB818(a4, 0);
+  }
+  else
+  {
+    operator delete(__p);
+    return 0;
+  }
+}
+
+
+## FUNCTION sub_104D0026C (0x104D0026C)
+PURPOSE=Owner destruction body reached through vtable slot 0
+FUNCTION start=0x104D0026C end=0x104D00990 size=0x724 name=sub_104D0026C
+XREF_COUNT=3
+UNIQUE_CALLER_FUNCTIONS=3
+
+XREF from=0x104D00994 type=19 iscode=1
+CALLER start=0x104D00994 end=0x104D00998 size=0x4 name=sub_104D00994
+=> 0x104D00994  B               sub_104D0026C
+
+XREF from=0x104D009A0 type=17 iscode=1
+CALLER start=0x104D00998 end=0x104D009AC size=0x14 name=sub_104D00998
+   0x104D00998  STP             X29, X30, [SP,#-0x10+var_s0]!
+   0x104D0099C  MOV             X29, SP
+=> 0x104D009A0  BL              sub_104D0026C
+   0x104D009A4  LDP             X29, X30, [SP+var_s0],#0x10
+   0x104D009A8  B               __ZdlPv; operator delete(void *)
+
+XREF from=0x104D80168 type=19 iscode=1
+CALLER start=0x104D80164 end=0x104D8016C size=0x8 name=sub_104D80164
+   0x104D80164  ADD             X0, X0, #0x10
+=> 0x104D80168  B               sub_104D0026C
+
+DECOMPILATION
+__int64 __fastcall sub_104D0026C(__int64 a1)
+{
+  int v2; // w8
+  unsigned __int64 v3; // x20
+  char v4; // w21
+  bool v5; // cc
+  __int64 v6; // x23
+  __int64 v7; // x0
+  __int64 v8; // x20
+  int v9; // w8
+  unsigned __int64 v10; // x21
+  char v11; // w22
+  __int64 v12; // x24
+  __int64 v13; // x0
+  void *v14; // x0
+  __int64 v15; // x20
+  void *v16; // x0
+  void *v17; // x0
+  void *v18; // x0
+  void *v19; // x0
+  __int64 v20; // x20
+  void *v21; // x0
+  void *v22; // x0
+  void *v23; // x0
+  void *v24; // x0
+  void *v25; // x0
+  void *v26; // x0
+  void *v27; // x0
+  __int64 v28; // x20
+  __int64 v29; // x0
+  unsigned __int64 v30; // x8
+  __int64 v31; // x0
+  __int64 v32; // x20
+  int v33; // w8
+  __int64 v34; // x22
+  __int64 v35; // x23
+  __int64 v36; // x24
+  _QWORD *v37; // x9
+  __int64 v38; // x20
+  void **v39; // x20
+  __int64 v40; // x21
+  int v41; // w8
+  __int64 v42; // x23
+  __int64 v43; // x24
+  __int64 v44; // x25
+  _QWORD *v45; // x9
+  __int64 v46; // x21
+  void *v47; // x0
+  void *v48; // x0
+  void **v49; // x20
+  void *v50; // x0
+  void *v51; // x0
+  void *v52; // x0
+  void *v53; // x0
+  void *v54; // x0
+  __int64 *v55; // x20
+  int v56; // w21
+  void *v57; // x0
+  void *v58; // x0
+  void *v59; // x0
+
+  *(_QWORD *)a1 = off_10BDCE858;
+  if ( *(_QWORD *)(a1 + 8) != 0 )
+  {
+    v2 = dword_10D5802A4++;
+    v3 = DWORD2(xmmword_10D580290);
+    if ( SDWORD2(xmmword_10D580290) < 1 )
+    {
+      dword_10D5802A4 = v2;
+    }
+    else
+    {
+      v4 = 0;
+LABEL_6:
+      v6 = 16 * v3;
+      do
+      {
+        if ( *(_DWORD *)(xmmword_10D580290 + v6 - 8) == 0
+          || (v7 = *(_QWORD *)(xmmword_10D580290 + v6 - 16)) == 0
+          || (*(unsigned int (__fastcall **)(__int64, __int64))(*(_QWORD *)v7 + 104LL))(v7, a1) == 0 )
+        {
+          v4 = 1;
+          v5 = v3-- > 1;
+          if ( v5 )
+            goto LABEL_6;
+          --dword_10D5802A4;
+          goto LABEL_12;
+        }
+        --v3;
+        v6 -= 16;
+      }
+      while ( v3 + 1 > 1 );
+      --dword_10D5802A4;
+      if ( (v4 & 1) == 0 )
+        goto LABEL_14;
+LABEL_12:
+      sub_100F9F588(&xmmword_10D580290, 0);
+    }
+LABEL_14:
+    v8 = *(_QWORD *)(a1 + 8);
+    v9 = dword_10D58031C++;
+    v10 = DWORD2(xmmword_10D580308);
+    if ( SDWORD2(xmmword_10D580308) < 1 )
+    {
+      dword_10D58031C = v9;
+    }
+    else
+    {
+      v11 = 0;
+LABEL_18:
+      v12 = 16 * v10;
+      do
+      {
+        if ( *(_DWORD *)(xmmword_10D580308 + v12 - 8) == 0
+          || (v13 = *(_QWORD *)(xmmword_10D580308 + v12 - 16)) == 0
+          || (*(unsigned int (__fastcall **)(__int64, __int64))(*(_QWORD *)v13 + 104LL))(v13, v8) == 0 )
+        {
+          v11 = 1;
+          v5 = v10-- > 1;
+          if ( v5 )
+            goto LABEL_18;
+          --dword_10D58031C;
+          goto LABEL_24;
+        }
+        --v10;
+        v12 -= 16;
+      }
+      while ( v10 + 1 > 1 );
+      --dword_10D58031C;
+      if ( (v11 & 1) == 0 )
+        goto LABEL_26;
+LABEL_24:
+      sub_100F9F588(&xmmword_10D580308, 0);
+    }
+LABEL_26:
+    lua_close(*(_QWORD *)(a1 + 8));
+    sub_104D7E678(&qword_10D580228, *(_QWORD *)(a1 + 8));
+  }
+  if ( *(_QWORD *)(a1 + 440) != 0 )
+  {
+    v14 = (void *)sub_104D0AA40();
+    operator delete(v14);
+  }
+  v15 = *(_QWORD *)(a1 + 448);
+  if ( v15 != 0 )
+  {
+    *(_DWORD *)(v15 + 80) = 0;
+    v16 = *(void **)(v15 + 72);
+    if ( v16 != nullptr )
+      operator delete(v16);
+    *(_DWORD *)(v15 + 16) = 0;
+    if ( *(_DWORD *)(v15 + 20) != 0 )
+      sub_100F9DC5C(v15 + 8, 0);
+    *(_QWORD *)(v15 + 56) = 0xFFFFFFFFLL;
+    *(_DWORD *)(v15 + 48) = 0;
+    if ( *(_DWORD *)(v15 + 52) >= 0x81u )
+    {
+      *(_DWORD *)(v15 + 52) = 128;
+      sub_100F69DD0((void *)(v15 + 24));
+    }
+    v17 = *(void **)(v15 + 40);
+    if ( v17 != nullptr )
+      operator delete(v17);
+    v18 = *(void **)(v15 + 8);
+    if ( v18 != nullptr )
+      operator delete(v18);
+    operator delete((void *)v15);
+  }
+  if ( *(_QWORD *)(a1 + 456) != 0 )
+  {
+    v19 = (void *)sub_104D0D9B4();
+    operator delete(v19);
+  }
+  v20 = *(_QWORD *)(a1 + 464);
+  if ( v20 != 0 )
+  {
+    *(_DWORD *)(v20 + 80) = 0;
+    v21 = *(void **)(v20 + 72);
+    if ( v21 != nullptr )
+      operator delete(v21);
+    sub_104D4479C(v20 + 8, 0);
+    v22 = *(void **)(v20 + 40);
+    if ( v22 != nullptr )
+      operator delete(v22);
+    v23 = *(void **)(v20 + 8);
+    if ( v23 != nullptr )
+      operator delete(v23);
+    operator delete((void *)v20);
+  }
+  v24 = *(void **)(a1 + 472);
+  if ( v24 != nullptr )
+    operator delete(v24);
+  if ( *(_QWORD *)(a1 + 488) != 0 )
+  {
+    v25 = (void *)sub_104D0FC68();
+    operator delete(v25);
+  }
+  if ( *(_QWORD *)(a1 + 480) != 0 )
+  {
+    v26 = (void *)sub_104D449D0();
+    operator delete(v26);
+  }
+  if ( *(_QWORD *)(a1 + 496) != 0 )
+  {
+    v27 = (void *)sub_104D44ECC();
+    operator delete(v27);
+  }
+  if ( (byte_10D501224 & 1) == 0 )
+  {
+    v28 = *(_QWORD *)(a1 + 432);
+    if ( v28 != 0 )
+    {
+      *(_QWORD *)(v28 + 40) = 0;
+      v29 = v28 + 48;
+      if ( *(int *)(v28 + 120) <= 1 )
+      {
+        sub_104D89710(v29);
+        sub_104D17368(v28 + 48, 0);
+      }
+      else
+      {
+        sub_104D17368(v29, 0);
+        *(_DWORD *)(v28 + 120) = 1;
+        sub_104D898DC(v28 + 48);
+      }
+      v30 = *(unsigned int *)(*(_QWORD *)(a1 + 432) + 12LL);
+      if ( (int)v30 >= dword_10D535ECC )
+        v31 = 0;
+      else
+        v31 = *(_QWORD *)(qword_10D535EB8 + 8 * (v30 >> 16))
+            + 24LL * (unsigned __int16)*(_DWORD *)(*(_QWORD *)(a1 + 432) + 12LL);
+      sub_1012DD310(v31, 0x40000000);
+    }
+  }
+  sub_10368C500(a1 + 224, 0);
+  sub_10368C500(a1 + 336, 0);
+  v32 = *(_QWORD *)(a1 + 664);
+  if ( v32 == 0 )
+    goto LABEL_81;
+  v33 = qword_10D500F50;
+  if ( (int)qword_10D500F50 < 1 )
+    goto LABEL_80;
+  v34 = 0;
+  v35 = 0;
+  v36 = qword_10D500F48;
+  while ( 1 )
+  {
+    v37 = (_QWORD *)(v36 + v34);
+    if ( *(_DWORD *)(v36 + v34 + 8) != 0 && *v37 != 0 )
+    {
+      if ( (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*v37 + 64LL))(*v37) == v32 )
+        break;
+      v36 = qword_10D500F48;
+      v33 = qword_10D500F50;
+    }
+    ++v35;
+    v34 += 16;
+    if ( v35 >= v33 )
+      goto LABEL_80;
+  }
+  v38 = v36 + v34;
+  if ( *(_DWORD *)(v36 + v34 + 8) != 0 && *(_QWORD *)v38 != 0 )
+  {
+    (***(void (__fastcall ****)(_QWORD))v38)(*(_QWORD *)v38);
+    sub_100F832A0((__int64 *)(v36 + v34), 0, 0, 16);
+    *(_DWORD *)(v38 + 8) = 0;
+  }
+  sub_100F9F588(&qword_10D500F48, 0);
+LABEL_80:
+  *(_QWORD *)(a1 + 664) = 0;
+LABEL_81:
+  if ( *(_BYTE *)(a1 + 712) == 1 )
+  {
+    sub_1013FF90
+... DECOMPILATION_TRUNCATED ...
+
+## FUNCTION sub_104D009AC (0x104D009AC)
+PURPOSE=Factory helper called after owner creation
+FUNCTION start=0x104D009AC end=0x104D00EB8 size=0x50C name=sub_104D009AC
+XREF_COUNT=3
+UNIQUE_CALLER_FUNCTIONS=3
+
+XREF from=0x104D034F8 type=17 iscode=1
+CALLER start=0x104D03340 end=0x104D035D4 size=0x294 name=sub_104D03340
+   0x104D034E4  LDR             X8, [X21,#0x110]
+   0x104D034E8  CBZ             X8, loc_104D035C4
+   0x104D034EC  ADD             X1, X8, #0x28 ; '('
+   0x104D034F0  ADD             X2, SP, #0xC0+var_90
+   0x104D034F4  MOV             X0, X20
+=> 0x104D034F8  BL              sub_104D009AC
+   0x104D034FC  STR             WZR, [SP,#0xC0+var_50+8]
+   0x104D03500  ADD             X0, SP, #0xC0+var_90
+   0x104D03504  MOV             W1, #0
+   0x104D03508  BL              sub_103F657A8
+   0x104D0350C  LDR             X0, [SP,#0xC0+__p]; __p
+   0x104D03510  CBZ             X0, loc_104D03518
+
+XREF from=0x104D038B4 type=17 iscode=1
+CALLER start=0x104D0366C end=0x104D03A14 size=0x3A8 name=sub_104D0366C
+   0x104D038A0  LDR             X8, [X22,#0x110]
+   0x104D038A4  CBZ             X8, loc_104D03A04
+   0x104D038A8  ADD             X1, X8, #0x28 ; '('
+   0x104D038AC  ADD             X2, SP, #0xE0+var_B0
+   0x104D038B0  MOV             X0, X21
+=> 0x104D038B4  BL              sub_104D009AC
+   0x104D038B8  STR             WZR, [SP,#0xE0+var_70+8]
+   0x104D038BC  ADD             X0, SP, #0xE0+var_B0
+   0x104D038C0  MOV             W1, #0
+   0x104D038C4  BL              sub_103F657A8
+   0x104D038C8  LDR             X0, [SP,#0xE0+__p]; __p
+   0x104D038CC  CBZ             X0, loc_104D038D4
+
+XREF from=0x104D03BCC type=17 iscode=1
+CALLER start=0x104D03A14 end=0x104D03CA8 size=0x294 name=sub_104D03A14
+   0x104D03BB8  LDR             X8, [X21,#0x110]
+   0x104D03BBC  CBZ             X8, loc_104D03C98
+   0x104D03BC0  ADD             X1, X8, #0x28 ; '('
+   0x104D03BC4  ADD             X2, SP, #0xC0+var_90
+   0x104D03BC8  MOV             X0, X20
+=> 0x104D03BCC  BL              sub_104D009AC
+   0x104D03BD0  STR             WZR, [SP,#0xC0+var_50+8]
+   0x104D03BD4  ADD             X0, SP, #0xC0+var_90
+   0x104D03BD8  MOV             W1, #0
+   0x104D03BDC  BL              sub_103F657A8
+   0x104D03BE0  LDR             X0, [SP,#0xC0+__p]; __p
+   0x104D03BE4  CBZ             X0, loc_104D03BEC
+
+DECOMPILATION
+__int64 __fastcall sub_104D009AC(__int64 result, __int64 a2, __int64 a3)
+{
+  __int64 v3; // x24
+  __int64 v5; // x21
+  __int16 *v6; // x22
+  __int64 v7; // x23
+  int v8; // w8
+  int v9; // w0
+  _BYTE *v10; // x8
+  _BYTE *v11; // x0
+  _QWORD *v12; // x21
+  int v13; // w11
+  int *v14; // x8
+  int v15; // w10
+  __int64 v16; // x25
+  int v17; // w28
+  __int64 v18; // x26
+  int v19; // w8
+  int v20; // w19
+  int v21; // w9
+  __int64 v22; // x23
+  const void *v23; // x21
+  __int64 v24; // x22
+  __int64 v25; // x1
+  unsigned __int64 v26; // x8
+  unsigned int v27; // w9
+  unsigned int v28; // w9
+  _DWORD *v29; // x10
+  int v30; // w9
+  __int64 v31; // x9
+  __int64 v32; // x21
+  __int16 *v33; // x22
+  __int64 v34; // x23
+  int v35; // w8
+  unsigned int v36; // w2
+  _BYTE *v37; // x8
+  _BYTE *v38; // x0
+  void *v39; // x0
+  __int64 v40; // x11
+  int v41; // w12
+  __int64 v42; // x12
+  int v43; // w9
+  int v44; // w9
+  bool v45; // cc
+  __int64 v46; // x10
+  int v47; // w9
+  __int64 v48; // x10
+  int *v49; // x11
+  int v50; // t1
+  int v51; // w9
+  __int64 v52; // x9
+  __int64 v53; // [xsp+0h] [xbp-120h]
+  int v54; // [xsp+Ch] [xbp-114h]
+  void *__dst; // [xsp+18h] [xbp-108h] BYREF
+  int v57; // [xsp+20h] [xbp-100h]
+  int v58; // [xsp+24h] [xbp-FCh]
+  __int64 v59; // [xsp+28h] [xbp-F8h]
+  _BYTE v60[128]; // [xsp+30h] [xbp-F0h] BYREF
+  void *__p; // [xsp+B0h] [xbp-70h] BYREF
+  _BYTE *v62; // [xsp+B8h] [xbp-68h]
+  int v63; // [xsp+C0h] [xbp-60h]
+
+  if ( (*(_BYTE *)(result + 713) & 1) == 0 )
+  {
+    v3 = result;
+    if ( *(int *)(a2 + 8) < 2 )
+    {
+LABEL_82:
+      *(_BYTE *)(v3 + 713) = 1;
+      return result;
+    }
+    lua_pushcclosure(*(_QWORD *)(result + 8), sub_104CF9D0C, 0);
+    lua_getglobal(*(_QWORD *)(v3 + 8), "require");
+    v5 = *(_QWORD *)(v3 + 8);
+    if ( *(_DWORD *)(a2 + 8) != 0 )
+      v6 = *(__int16 **)a2;
+    else
+      v6 = &word_10A89FC26;
+    __p = nullptr;
+    v53 = v3;
+    if ( v6 != nullptr )
+    {
+      v7 = 0;
+      do
+        v8 = (unsigned __int16)v6[v7++];
+      while ( v8 != 0 );
+      v9 = sub_100FB2494(0, v6, (unsigned int)(v7 - 1));
+      v10 = nullptr;
+      v63 = v9;
+      if ( (unsigned int)(v9 + 1) >= 0x81 )
+      {
+        sub_100F832A0((__int64 *)&__p, 0, v9 + 1, 1);
+        v10 = __p;
+      }
+      if ( v10 != nullptr )
+        v11 = v10;
+      else
+        v11 = v60;
+      v62 = v11;
+      sub_100FB2AA8();
+      lua_pushstring(v5, v62);
+      if ( __p != nullptr )
+        operator delete(__p);
+    }
+    else
+    {
+      v62 = nullptr;
+      v63 = 0;
+      lua_pushstring(v5, 0);
+    }
+    v12 = (_QWORD *)a3;
+    lua_createtable(*(_QWORD *)(v3 + 8), 0, (unsigned int)(*(_DWORD *)(a3 + 8) - *(_DWORD *)(a3 + 52)));
+    v13 = *(_DWORD *)(a3 + 40);
+    if ( v13 == 0 )
+      goto LABEL_81;
+    v14 = *(int **)(a3 + 32);
+    if ( v14 == nullptr )
+      v14 = (int *)(a3 + 16);
+    v15 = *v14;
+    if ( *v14 != 0 )
+    {
+      LODWORD(v16) = 0;
+      v17 = 0;
+    }
+    else
+    {
+      v51 = v13 - 1;
+      if ( v13 < 1 )
+        v51 = v13 + 30;
+      if ( v13 < 33 )
+        goto LABEL_81;
+      v52 = -(__int64)((v51 >> 5) & (unsigned int)~(v51 >> 31));
+      v17 = 32;
+      v16 = 1;
+      while ( 1 )
+      {
+        v15 = v14[v16];
+        if ( v15 != 0 )
+          break;
+        v17 += 32;
+        ++v16;
+        if ( v52 + v16 == 1 )
+          goto LABEL_81;
+      }
+    }
+    v18 = v15 & (unsigned int)-v15;
+    v19 = v17 - __clz((2 * v18) | 1) + 62;
+    if ( v19 >= v13 )
+      v19 = *(_DWORD *)(a3 + 40);
+    if ( v19 == v13 )
+    {
+LABEL_81:
+      result = lua_pcallk(*(_QWORD *)(v3 + 8), 2, 0xFFFFFFFFLL, 4294967292LL, 0, 0);
+      goto LABEL_82;
+    }
+    v20 = -1;
+    v54 = *(_DWORD *)(a3 + 40);
+    while ( 1 )
+    {
+      v22 = *v12 + 32LL * v19;
+      __dst = nullptr;
+      v23 = *(const void **)v22;
+      v24 = *(int *)(v22 + 8);
+      v57 = v24;
+      if ( (_DWORD)v24 != 0 )
+      {
+        sub_100F696E0(&__dst, v24);
+        memcpy(__dst, v23, 2 * v24);
+      }
+      else
+      {
+        v58 = 0;
+      }
+      v59 = *(_QWORD *)(v22 + 16);
+      v25 = *(_QWORD *)(v3 + 8);
+      if ( (_DWORD)qword_10D580230 == HIDWORD(xmmword_10D580250) )
+        goto LABEL_41;
+      v26 = *(_QWORD *)(*(_QWORD *)(v25 + 24) + 264LL);
+      v27 = -2048144789 * ((v26 >> 4) ^ ((unsigned int)(v26 >> 4) >> 16));
+      v28 = (-1028477387 * (v27 ^ (v27 >> 13))) ^ ((-1028477387 * (v27 ^ (v27 >> 13))) >> 16);
+      v29 = (_DWORD *)qword_10D580268;
+      if ( qword_10D580268 == 0 )
+        v29 = &unk_10D580260;
+      v30 = v29[(dword_10D580270 - 1) & v28];
+      if ( v30 == -1 )
+      {
+LABEL_41:
+        v31 = 0;
+      }
+      else
+      {
+        while ( 1 )
+        {
+          v31 = qword_10D580228 + 24LL * v30;
+          if ( *(_QWORD *)v31 == v26 )
+            break;
+          v30 = *(_DWORD *)(v31 + 16);
+          if ( v30 == -1 )
+            goto LABEL_41;
+        }
+      }
+      sub_104D10164(*(_QWORD *)(*(_QWORD *)(v31 + 8) + 448LL), v25);
+      v32 = *(_QWORD *)(v3 + 8);
+      if ( v57 != 0 )
+        v33 = (__int16 *)__dst;
+      else
+        v33 = &word_10A89FC26;
+      __p = nullptr;
+      if ( v33 == nullptr )
+      {
+        v62 = nullptr;
+        v63 = 0;
+        lua_setfield(v32, 4294967294LL, 0);
+        v39 = __p;
+        if ( __p == nullptr )
+          goto LABEL_57;
+        goto LABEL_56;
+      }
+      v34 = 0;
+      do
+        v35 = (unsigned __int16)v33[v34++];
+      while ( v35 != 0 );
+      v63 = sub_100FB2494(0, v33, (unsigned int)(v34 - 1));
+      v36 = v63 + 1;
+      if ( (unsigned int)(v63 + 1) <= 0x80 )
+      {
+        v37 = __p;
+        if ( __p == nullptr )
+          goto LABEL_52;
+        v36 = 0;
+      }
+      sub_100F832A0((__int64 *)&__p, 0, v36, 1);
+      v37 = __p;
+LABEL_52:
+      if ( v37 != nullptr )
+        v38 = v37;
+      else
+        v38 = v60;
+      v62 = v38;
+      sub_100FB2AA8();
+      v3 = v53;
+      lua_setfield(v32, 4294967294LL, v62);
+      v39 = __p;
+      if ( __p != nullptr )
+LABEL_56:
+        operator delete(v39);
+LABEL_57:
+      v12 = (_QWORD *)a3;
+      if ( __dst != nullptr )
+        operator delete(__dst);
+      v20 &= ~(_DWORD)v18;
+      if ( *(_QWORD *)(a3 + 32) != 0 )
+        v40 = *(_QWORD *)(a3 + 32);
+      else
+        v40 = a3 + 16;
+      v19 = *(_DWORD *)(a3 + 40);
+      v41 = *(_DWORD *)(v40 + 4LL * (int)v16) & v20;
+      if ( v41 != 0 )
+      {
+LABEL_29:
+        v18 = v41 & (unsigned int)-v41;
+        v21 = v17 - __clz((2 * v18) | 1) + 62;
+        if ( v21 < v19 )
+          v19 = v21;
+      }
+      else
+      {
+        
+... DECOMPILATION_TRUNCATED ...
+
+## FUNCTION sub_104D035D4 (0x104D035D4)
+PURPOSE=Factory A adjacent dispatch method
+FUNCTION start=0x104D035D4 end=0x104D035EC size=0x18 name=sub_104D035D4
+XREF_COUNT=1
+UNIQUE_CALLER_FUNCTIONS=1
+
+XREF from=0x10BDCA590 type=1 iscode=0
+CALLER start=NONE end=NONE size=0x0 name=NO_FUNCTION
+=> 0x10BDCA590  DCQ sub_104D035D4
+
+DECOMPILATION
+__int64 __fastcall sub_104D035D4(__int64 a1)
+{
+  __int64 result; // x0
+
+  result = *(_QWORD *)(a1 + 40);
+  if ( result != 0 )
+    return (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)result + 56LL))(result);
+  return result;
+}
+
+
+## FUNCTION sub_104D035EC (0x104D035EC)
+PURPOSE=Factory A adjacent dispatch method
+FUNCTION start=0x104D035EC end=0x104D0366C size=0x80 name=sub_104D035EC
+XREF_COUNT=1
+UNIQUE_CALLER_FUNCTIONS=1
+
+XREF from=0x10BDCA598 type=1 iscode=0
+CALLER start=NONE end=NONE size=0x0 name=NO_FUNCTION
+=> 0x10BDCA598  DCQ sub_104D035EC
+
+DECOMPILATION
+__int64 __fastcall sub_104D035EC(__int64 result)
+{
+  unsigned int *v1; // x19
+  unsigned int *v2; // x8
+  unsigned int v3; // w9
+  unsigned int v4; // w9
+  unsigned int *v5; // x20
+  unsigned int v6; // w8
+  unsigned int v7; // w8
+
+  *(_QWORD *)(result + 40) = 0;
+  v1 = *(unsigned int **)(result + 48);
+  if ( v1 != nullptr )
+  {
+    *(_QWORD *)(result + 48) = 0;
+    v2 = v1 + 2;
+    do
+    {
+      v3 = __ldaxr(v2);
+      v4 = v3 - 1;
+    }
+    while ( __stlxr(v4, v2) != 0 );
+    if ( v4 == 0 )
+    {
+      v5 = v1 + 3;
+      result = (**(__int64 (__fastcall ***)(unsigned int *))v1)(v1);
+      do
+      {
+        v6 = __ldaxr(v5);
+        v7 = v6 - 1;
+      }
+      while ( __stlxr(v7, v5) != 0 );
+      if ( v7 == 0 )
+        return (*(__int64 (__fastcall **)(unsigned int *))(*(_QWORD *)v1 + 16LL))(v1);
+    }
+  }
+  return result;
+}
+
+
+## FUNCTION sub_104D03CA8 (0x104D03CA8)
+PURPOSE=Context factory adjacent dispatch method
+FUNCTION start=0x104D03CA8 end=0x104D03E88 size=0x1E0 name=sub_104D03CA8
+XREF_COUNT=1
+UNIQUE_CALLER_FUNCTIONS=1
+
+XREF from=0x10BDCA8C8 type=1 iscode=0
+CALLER start=NONE end=NONE size=0x0 name=NO_FUNCTION
+=> 0x10BDCA8C8  DCQ sub_104D03CA8
+
+DECOMPILATION
+__int64 __fastcall sub_104D03CA8(__int64 a1)
+{
+  __int64 result; // x0
+  int v3; // w21
+  int *v4; // x8
+  int v5; // w10
+  __int64 v6; // x23
+  int v7; // w22
+  __int64 v8; // x24
+  int v9; // w8
+  int v10; // w26
+  int v11; // w9
+  __int64 v12; // x0
+  __int64 v13; // x11
+  int v14; // w12
+  __int64 v15; // x12
+  int v16; // w9
+  int v17; // w9
+  bool v18; // cc
+  __int64 v19; // x10
+  int v20; // w9
+  __int64 v21; // x10
+  int *v22; // x11
+  int v23; // t1
+  int v24; // w9
+  __int64 v25; // x9
+
+  result = *(_QWORD *)(a1 + 40);
+  if ( result != 0 )
+    result = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)result + 56LL))(result);
+  v3 = *(_DWORD *)(a1 + 96);
+  if ( v3 != 0 )
+  {
+    v4 = *(int **)(a1 + 88);
+    if ( v4 == nullptr )
+      v4 = (int *)(a1 + 72);
+    v5 = *v4;
+    if ( *v4 != 0 )
+    {
+      LODWORD(v6) = 0;
+      v7 = 0;
+    }
+    else
+    {
+      v24 = v3 - 1;
+      if ( v3 < 1 )
+        v24 = v3 + 30;
+      if ( v3 < 33 )
+        return result;
+      v25 = -(__int64)((v24 >> 5) & (unsigned int)~(v24 >> 31));
+      v7 = 32;
+      v6 = 1;
+      while ( 1 )
+      {
+        v5 = v4[v6];
+        if ( v5 != 0 )
+          break;
+        v7 += 32;
+        ++v6;
+        if ( v25 + v6 == 1 )
+          return result;
+      }
+    }
+    v8 = v5 & (unsigned int)-v5;
+    v9 = v7 - __clz((2 * v8) | 1) + 62;
+    if ( v9 >= v3 )
+      v9 = *(_DWORD *)(a1 + 96);
+    if ( v9 != v3 )
+    {
+      v10 = -1;
+      do
+      {
+        v12 = *(_QWORD *)(*(_QWORD *)(a1 + 56) + 32LL * v9 + 8);
+        result = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v12 + 56LL))(v12);
+        v10 &= ~(_DWORD)v8;
+        if ( *(_QWORD *)(a1 + 88) != 0 )
+          v13 = *(_QWORD *)(a1 + 88);
+        else
+          v13 = a1 + 72;
+        v9 = *(_DWORD *)(a1 + 96);
+        v14 = *(_DWORD *)(v13 + 4LL * (int)v6) & v10;
+        if ( v14 != 0 )
+        {
+LABEL_15:
+          v8 = v14 & (unsigned int)-v14;
+          v11 = v7 - __clz((2 * v8) | 1) + 62;
+          if ( v11 < v9 )
+            v9 = v11;
+        }
+        else
+        {
+          v15 = (int)v6;
+          v16 = v9 - 1;
+          if ( v9 < 1 )
+            v16 = v9 + 30;
+          v17 = v16 >> 5;
+          v7 += 32;
+          v18 = (int)v6 < v17;
+          if ( (int)v6 > v17 )
+            v17 = v6;
+          if ( v18 )
+          {
+            v19 = v17;
+            v20 = v17 + 1;
+            LODWORD(v6) = v6 + 1;
+            v21 = v19 - v15;
+            v22 = (int *)(v13 + 4 * v15 + 4);
+            do
+            {
+              v23 = *v22++;
+              v14 = v23;
+              if ( v23 != 0 )
+              {
+                v10 = -1;
+                goto LABEL_15;
+              }
+              v7 += 32;
+              LODWORD(v6) = v6 + 1;
+              --v21;
+            }
+            while ( v21 != 0 );
+            v10 = -1;
+            LODWORD(v6) = v20;
+          }
+          else
+          {
+            LODWORD(v6) = v6 + 1;
+          }
+        }
+      }
+      while ( v9 != v3 );
+    }
+  }
+  return result;
+}
+
+
+## FUNCTION sub_104D03E88 (0x104D03E88)
+PURPOSE=Context factory adjacent dispatch method
+FUNCTION start=0x104D03E88 end=0x104D04168 size=0x2E0 name=sub_104D03E88
+XREF_COUNT=1
+UNIQUE_CALLER_FUNCTIONS=1
+
+XREF from=0x10BDCA8D0 type=1 iscode=0
+CALLER start=NONE end=NONE size=0x0 name=NO_FUNCTION
+=> 0x10BDCA8D0  DCQ sub_104D03E88
+
+DECOMPILATION
+__int64 __fastcall sub_104D03E88(__int64 a1)
+{
+  unsigned int *v2; // x20
+  unsigned int *v3; // x8
+  unsigned int v4; // w9
+  unsigned int v5; // w9
+  unsigned int *v6; // x21
+  unsigned int v7; // w8
+  unsigned int v8; // w8
+  int v9; // w21
+  int *v10; // x8
+  int v11; // w10
+  __int64 v12; // x24
+  int v13; // w23
+  __int64 v14; // x25
+  int v15; // w8
+  int v16; // w27
+  __int64 v17; // x11
+  int v18; // w12
+  int v19; // w9
+  unsigned int *v20; // x20
+  unsigned int *v21; // x8
+  unsigned int v22; // w9
+  unsigned int v23; // w9
+  unsigned int v24; // w9
+  unsigned int *v25; // x28
+  unsigned int v26; // w8
+  unsigned int v27; // w8
+  __int64 v28; // x12
+  int v29; // w9
+  int v30; // w9
+  bool v31; // cc
+  __int64 v32; // x10
+  int v33; // w9
+  __int64 v34; // x10
+  int *v35; // x11
+  int v36; // t1
+  int v37; // w9
+  __int64 v38; // x9
+  __int64 v39; // x0
+
+  *(_QWORD *)(a1 + 40) = 0;
+  v2 = *(unsigned int **)(a1 + 48);
+  if ( v2 != nullptr )
+  {
+    *(_QWORD *)(a1 + 48) = 0;
+    v3 = v2 + 2;
+    do
+    {
+      v4 = __ldaxr(v3);
+      v5 = v4 - 1;
+    }
+    while ( __stlxr(v5, v3) != 0 );
+    if ( v5 == 0 )
+    {
+      v6 = v2 + 3;
+      (**(void (__fastcall ***)(unsigned int *))v2)(v2);
+      do
+      {
+        v7 = __ldaxr(v6);
+        v8 = v7 - 1;
+      }
+      while ( __stlxr(v8, v6) != 0 );
+      if ( v8 == 0 )
+        (*(void (__fastcall **)(unsigned int *))(*(_QWORD *)v2 + 16LL))(v2);
+    }
+  }
+  v9 = *(_DWORD *)(a1 + 96);
+  if ( v9 != 0 )
+  {
+    v10 = *(int **)(a1 + 88);
+    if ( v10 == nullptr )
+      v10 = (int *)(a1 + 72);
+    v11 = *v10;
+    if ( *v10 != 0 )
+    {
+      LODWORD(v12) = 0;
+      v13 = 0;
+LABEL_14:
+      v14 = v11 & (unsigned int)-v11;
+      v15 = v13 - __clz((2 * v14) | 1) + 62;
+      if ( v15 >= v9 )
+        v15 = *(_DWORD *)(a1 + 96);
+      if ( v15 == v9 )
+        goto LABEL_53;
+      v16 = -1;
+      while ( 1 )
+      {
+        v20 = *(unsigned int **)(*(_QWORD *)(a1 + 56) + 32LL * v15 + 16);
+        if ( v20 != nullptr )
+        {
+          v21 = v20 + 2;
+          do
+            v22 = __ldxr(v21);
+          while ( __stxr(v22 + 1, v21) != 0 );
+          do
+          {
+            v23 = __ldaxr(v21);
+            v24 = v23 - 1;
+          }
+          while ( __stlxr(v24, v21) != 0 );
+          if ( v24 == 0 )
+          {
+            v25 = v20 + 3;
+            (**(void (__fastcall ***)(unsigned int *))v20)(v20);
+            do
+            {
+              v26 = __ldaxr(v25);
+              v27 = v26 - 1;
+            }
+            while ( __stlxr(v27, v25) != 0 );
+            if ( v27 == 0 )
+              (*(void (__fastcall **)(unsigned int *))(*(_QWORD *)v20 + 16LL))(v20);
+          }
+        }
+        v16 &= ~(_DWORD)v14;
+        if ( *(_QWORD *)(a1 + 88) != 0 )
+          v17 = *(_QWORD *)(a1 + 88);
+        else
+          v17 = a1 + 72;
+        v15 = *(_DWORD *)(a1 + 96);
+        v18 = *(_DWORD *)(v17 + 4LL * (int)v12) & v16;
+        if ( v18 != 0 )
+          goto LABEL_24;
+        v28 = (int)v12;
+        v29 = v15 - 1;
+        if ( v15 < 1 )
+          v29 = v15 + 30;
+        v30 = v29 >> 5;
+        v13 += 32;
+        v31 = (int)v12 < v30;
+        if ( (int)v12 > v30 )
+          v30 = v12;
+        if ( v31 )
+          break;
+        LODWORD(v12) = v12 + 1;
+LABEL_26:
+        if ( v15 == v9 )
+          goto LABEL_53;
+      }
+      v32 = v30;
+      v33 = v30 + 1;
+      LODWORD(v12) = v12 + 1;
+      v34 = v32 - v28;
+      v35 = (int *)(v17 + 4 * v28 + 4);
+      while ( 1 )
+      {
+        v36 = *v35++;
+        v18 = v36;
+        if ( v36 != 0 )
+          break;
+        v13 += 32;
+        LODWORD(v12) = v12 + 1;
+        if ( --v34 == 0 )
+        {
+          v16 = -1;
+          LODWORD(v12) = v33;
+          goto LABEL_26;
+        }
+      }
+      v16 = -1;
+LABEL_24:
+      v14 = v18 & (unsigned int)-v18;
+      v19 = v13 - __clz((2 * v14) | 1) + 62;
+      if ( v19 < v15 )
+        v15 = v19;
+      goto LABEL_26;
+    }
+    v37 = v9 - 1;
+    if ( v9 < 1 )
+      v37 = v9 + 30;
+    if ( v9 >= 33 )
+    {
+      v38 = -(__int64)((v37 >> 5) & (unsigned int)~(v37 >> 31));
+      v13 = 32;
+      v12 = 1;
+      do
+      {
+        v11 = v10[v12];
+        if ( v11 != 0 )
+          goto LABEL_14;
+        v13 += 32;
+        ++v12;
+      }
+      while ( v38 + v12 != 1 );
+    }
+  }
+LABEL_53:
+  v39 = a1 + 56;
+  if ( *(int *)(a1 + 128) <= 1 )
+  {
+    sub_104D80978(v39);
+    return sub_104D170D8(a1 + 56, 0);
+  }
+  else
+  {
+    sub_104D170D8(v39, 0);
+    *(_DWORD *)(a1 + 128) = 1;
+    return sub_104D80678(a1 + 56);
+  }
+}
+
+
+## FUNCTION sub_104D02318 (0x104D02318)
+PURPOSE=Lua execution helper used by HotReload wrapper
+FUNCTION start=0x104D02318 end=0x104D02620 size=0x308 name=sub_104D02318
+XREF_COUNT=3
+UNIQUE_CALLER_FUNCTIONS=3
+
+XREF from=0x104D026A4 type=17 iscode=1
+CALLER start=0x104D02664 end=0x104D026D0 size=0x6C name=sub_104D02664
+   0x104D02690  MOV             X0, SP; int
+   0x104D02694  BL              sub_100F83F30
+   0x104D02698  ADD             X1, SP, #0x30+var_20
+   0x104D0269C  MOV             X2, SP
+   0x104D026A0  MOV             X0, X19
+=> 0x104D026A4  BL              sub_104D02318
+   0x104D026A8  LDR             X0, [SP,#0x30+__p]; __p
+   0x104D026AC  CBZ             X0, loc_104D026B4
+   0x104D026B0  BL              __ZdlPv_0; operator delete(void *)
+   0x104D026B4  LDR             X0, [SP,#0x30+var_20]; __p
+   0x104D026B8  CBZ             X0, loc_104D026C0
+   0x104D026BC  BL              __ZdlPv_0; operator delete(void *)
+
+XREF from=0x10567930C type=17 iscode=1
+CALLER start=0x10567926C end=0x105679338 size=0xCC name=sub_10567926C
+   0x1056792F8  MOV             X0, SP; int
+   0x1056792FC  BL              sub_100F83F30
+   0x105679300  ADD             X1, SP, #0x50+var_40
+   0x105679304  MOV             X2, SP
+   0x105679308  MOV             X0, X19
+=> 0x10567930C  BL              sub_104D02318
+   0x105679310  LDR             X0, [SP,#0x50+var_50]; __p
+   0x105679314  CBZ             X0, loc_10567931C
+   0x105679318  BL              __ZdlPv_0; operator delete(void *)
+   0x10567931C  LDR             X0, [SP,#0x50+var_40]; __p
+   0x105679320  CBZ             X0, loc_105679328
+   0x105679324  BL              __ZdlPv_0; operator delete(void *)
+
+XREF from=0x1056B5838 type=17 iscode=1
+CALLER start=0x1056B5768 end=0x1056B5864 size=0xFC name=sub_1056B5768
+   0x1056B5824  MOV             X0, SP; int
+   0x1056B5828  BL              sub_100F83F30
+   0x1056B582C  ADD             X1, SP, #0x60+var_50
+   0x1056B5830  MOV             X2, SP
+   0x1056B5834  MOV             X0, X19
+=> 0x1056B5838  BL              sub_104D02318
+   0x1056B583C  LDR             X0, [SP,#0x60+var_60]; __p
+   0x1056B5840  CBZ             X0, loc_1056B5848
+   0x1056B5844  BL              __ZdlPv_0; operator delete(void *)
+   0x1056B5848  LDR             X0, [SP,#0x60+var_50]; __p
+   0x1056B584C  CBZ             X0, loc_1056B5854
+   0x1056B5850  BL              __ZdlPv_0; operator delete(void *)
+
+DECOMPILATION
+__int64 __fastcall sub_104D02318(__int64 a1, __int64 a2, __int64 a3)
+{
+  __int16 *v5; // x21
+  __int64 v6; // x22
+  int v7; // w8
+  int v8; // w0
+  char *v9; // x8
+  char *v10; // x0
+  __int16 *v11; // x20
+  __int64 v12; // x21
+  int v13; // w8
+  char *v14; // x0
+  __int64 v15; // x21
+  _QWORD *v16; // x20
+  __int64 v17; // x21
+  __int64 v18; // x22
+  __int64 v19; // x19
+  int v20; // w8
+  __int64 v21; // x0
+  __int64 v22; // x19
+  int v23; // w0
+  void *v24; // x0
+  char v26; // [xsp+10h] [xbp-170h] BYREF
+  void *__p; // [xsp+90h] [xbp-F0h] BYREF
+  char *v28; // [xsp+98h] [xbp-E8h]
+  int v29; // [xsp+A0h] [xbp-E0h]
+  char v30; // [xsp+A8h] [xbp-D8h] BYREF
+  void *v31; // [xsp+128h] [xbp-58h] BYREF
+  char *v32; // [xsp+130h] [xbp-50h]
+  int v33; // [xsp+138h] [xbp-48h]
+
+  if ( *(_DWORD *)(a2 + 8) != 0 )
+    v5 = *(__int16 **)a2;
+  else
+    v5 = &word_10A89FC26;
+  v31 = nullptr;
+  if ( v5 != nullptr )
+  {
+    v6 = 0;
+    do
+      v7 = (unsigned __int16)v5[v6++];
+    while ( v7 != 0 );
+    v8 = sub_100FB2494(0, v5, (unsigned int)(v6 - 1));
+    v9 = nullptr;
+    v33 = v8;
+    if ( (unsigned int)(v8 + 1) >= 0x81 )
+    {
+      sub_100F832A0((__int64 *)&v31, 0, v8 + 1, 1);
+      v9 = (char *)v31;
+    }
+    if ( v9 != nullptr )
+      v10 = v9;
+    else
+      v10 = &v30;
+    v32 = v10;
+    sub_100FB2AA8();
+    if ( *(_DWORD *)(a3 + 8) != 0 )
+      v11 = *(__int16 **)a3;
+    else
+      v11 = &word_10A89FC26;
+    __p = nullptr;
+    if ( v11 != nullptr )
+    {
+LABEL_16:
+      v12 = 0;
+      do
+        v13 = (unsigned __int16)v11[v12++];
+      while ( v13 != 0 );
+      v29 = sub_100FB2494(0, v11, (unsigned int)(v12 - 1));
+      if ( (unsigned int)(v29 + 1) > 0x80 )
+        sub_100F832A0((__int64 *)&__p, 0, v29 + 1, 1);
+      if ( __p != nullptr )
+        v14 = (char *)__p;
+      else
+        v14 = &v26;
+      v28 = v14;
+      sub_100FB2AA8();
+      if ( byte_10D5801E8 == 1 )
+        goto LABEL_24;
+      goto LABEL_30;
+    }
+  }
+  else
+  {
+    v32 = nullptr;
+    v33 = 0;
+    if ( *(_DWORD *)(a3 + 8) != 0 )
+      v11 = *(__int16 **)a3;
+    else
+      v11 = &word_10A89FC26;
+    __p = nullptr;
+    if ( v11 != nullptr )
+      goto LABEL_16;
+  }
+  v28 = nullptr;
+  v29 = 0;
+  if ( byte_10D5801E8 == 1 )
+  {
+LABEL_24:
+    v15 = *(_QWORD *)(a1 + 496);
+    v16 = operator new(8u);
+    *v16 = v15;
+    ++*(_DWORD *)(v15 + 8);
+    goto LABEL_31;
+  }
+LABEL_30:
+  v16 = nullptr;
+LABEL_31:
+  lua_pushcclosure(*(_QWORD *)(a1 + 8), sub_104CF9D0C, 0);
+  v17 = lua_gettop(*(_QWORD *)(a1 + 8));
+  v18 = *(_QWORD *)(a1 + 8);
+  if ( (unsigned int)luaL_loadbufferx(v18, v32, v33, v28, 0) == 0 )
+  {
+    v20 = lua_pcallk(*(_QWORD *)(a1 + 8), 0, 0xFFFFFFFFLL, v17, 0, 0);
+    v21 = *(_QWORD *)(a1 + 8);
+    if ( v20 != 0 )
+    {
+      v22 = *(_QWORD *)(a1 + 8);
+      v23 = lua_gettop(v21);
+      lua_settop(v22, (unsigned int)(v17 + ~v23 - 1));
+      v19 = 0;
+      if ( v16 == nullptr )
+        goto LABEL_39;
+    }
+    else
+    {
+      lua_rotate(v21, v17, 0xFFFFFFFFLL);
+      lua_settop(*(_QWORD *)(a1 + 8), 4294967294LL);
+      v19 = 1;
+      if ( v16 == nullptr )
+        goto LABEL_39;
+    }
+LABEL_38:
+    v24 = (void *)sub_104CFCD2C(v16);
+    operator delete(v24);
+    goto LABEL_39;
+  }
+  if ( (unsigned __int8)byte_10D580058 >= 3u )
+    sub_10106FB24(&byte_10D580058, off_10BDCE8E0);
+  sub_104CF9D0C(v18);
+  lua_pushnil(v18);
+  lua_rotate(v18, 4294967294LL, 1);
+  lua_settop(*(_QWORD *)(a1 + 8), 4294967294LL);
+  v19 = 0;
+  if ( v16 != nullptr )
+    goto LABEL_38;
+LABEL_39:
+  if ( __p != nullptr )
+    operator delete(__p);
+  if ( v31 != nullptr )
+    operator delete(v31);
+  return v19;
+}
+
+
+## FUNCTION TAIL DISASSEMBLY
+FUNCTION=sub_104CFE570
+LAST_INSTRUCTIONS=100
+0x104CFF1A4  STR             W8, [X9,#dword_10D58028C@PAGEOFF]
+0x104CFF1A8  ADRL            X9, (xmmword_10D5802F0+8)
+0x104CFF1B0  LDR             X20, [X24]
+0x104CFF1B4  LDR             W8, [X9,#(dword_10D580304 - 0x10D5802F8)]
+0x104CFF1B8  ADD             W10, W8, #1
+0x104CFF1BC  STR             W10, [X9,#(dword_10D580304 - 0x10D5802F8)]
+0x104CFF1C0  LDR             W21, [X9]
+0x104CFF1C4  CMP             W21, #1
+0x104CFF1C8  B.LT            loc_104CFF2D4
+0x104CFF1CC  MOV             W22, #0
+0x104CFF1D0  ADRP            X23, #xmmword_10D5802F0@PAGE
+0x104CFF1D4  B               loc_104CFF1E4
+0x104CFF1D8  MOV             W22, #1
+0x104CFF1DC  SUBS            X21, X21, #1
+0x104CFF1E0  B.LS            loc_104CFF314
+0x104CFF1E4  LSL             X24, X21, #4
+0x104CFF1E8  LDR             X8, [X23,#xmmword_10D5802F0@PAGEOFF]
+0x104CFF1EC  ADD             X8, X8, X24
+0x104CFF1F0  LDUR            W9, [X8,#-8]
+0x104CFF1F4  CBZ             W9, loc_104CFF1D8
+0x104CFF1F8  LDUR            X0, [X8,#-0x10]
+0x104CFF1FC  CBZ             X0, loc_104CFF1D8
+0x104CFF200  LDR             X8, [X0]
+0x104CFF204  LDR             X8, [X8,#0x68]
+0x104CFF208  MOV             X1, X20
+0x104CFF20C  BLR             X8
+0x104CFF210  CBZ             W0, loc_104CFF1D8
+0x104CFF214  SUB             X21, X21, #1
+0x104CFF218  ADD             X8, X21, #1
+0x104CFF21C  SUB             X24, X24, #0x10
+0x104CFF220  CMP             X8, #1
+0x104CFF224  B.HI            loc_104CFF1E8
+0x104CFF228  ADRP            X8, #dword_10D580304@PAGE
+0x104CFF22C  LDR             W9, [X8,#dword_10D580304@PAGEOFF]
+0x104CFF230  SUB             W9, W9, #1
+0x104CFF234  STR             W9, [X8,#dword_10D580304@PAGEOFF]
+0x104CFF238  TBZ             W22, #0, loc_104CFF24C
+0x104CFF23C  ADRL            X0, xmmword_10D5802F0
+0x104CFF244  MOV             W1, #0
+0x104CFF248  BL              sub_100F9F588
+0x104CFF24C  LDR             X0, [SP,#0x110+__p]; __p
+0x104CFF250  CBZ             X0, loc_104CFF258
+0x104CFF254  BL              __ZdlPv_0; operator delete(void *)
+0x104CFF258  LDR             X0, [SP,#0x110+__dst]; __p
+0x104CFF25C  CBZ             X0, loc_104CFF264
+0x104CFF260  BL              __ZdlPv_0; operator delete(void *)
+0x104CFF264  STR             WZR, [SP,#0x110+var_60]
+0x104CFF268  LDR             X0, [SP,#0x110+var_68]; __p
+0x104CFF26C  CBZ             X0, loc_104CFF274
+0x104CFF270  BL              __ZdlPv_0; operator delete(void *)
+0x104CFF274  ADD             X0, SP, #0x110+var_A8
+0x104CFF278  MOV             W1, #0
+0x104CFF27C  BL              sub_104D4366C
+0x104CFF280  LDR             X0, [SP,#0x110+var_88]; __p
+0x104CFF284  CBZ             X0, loc_104CFF28C
+0x104CFF288  BL              __ZdlPv_0; operator delete(void *)
+0x104CFF28C  LDR             X0, [SP,#0x110+var_A8]; __p
+0x104CFF290  CBZ             X0, loc_104CFF298
+0x104CFF294  BL              __ZdlPv_0; operator delete(void *)
+0x104CFF298  LDUR            X8, [X29,#var_58]
+0x104CFF29C  ADRP            X9, #___stack_chk_guard_ptr@PAGE
+0x104CFF2A0  LDR             X9, [X9,#___stack_chk_guard_ptr@PAGEOFF]; /usr/lib/libSystem.B.dylib
+0x104CFF2A4  LDR             X9, [X9]; /usr/lib/libSystem.B.dylib
+0x104CFF2A8  CMP             X9, X8
+0x104CFF2AC  B.NE            loc_104CFF338
+0x104CFF2B0  MOV             X0, X19
+0x104CFF2B4  LDP             X29, X30, [SP,#0x110+var_s0]
+0x104CFF2B8  LDP             X20, X19, [SP,#0x110+var_10]
+0x104CFF2BC  LDP             X22, X21, [SP,#0x110+var_20]
+0x104CFF2C0  LDP             X24, X23, [SP,#0x110+var_30]
+0x104CFF2C4  LDP             X26, X25, [SP,#0x110+var_40]
+0x104CFF2C8  LDP             X28, X27, [SP,#0x110+var_50]
+0x104CFF2CC  ADD             SP, SP, #0x120
+0x104CFF2D0  RET
+0x104CFF2D4  ADRP            X9, #dword_10D580304@PAGE
+0x104CFF2D8  STR             W8, [X9,#dword_10D580304@PAGEOFF]
+0x104CFF2DC  LDR             X0, [SP,#0x110+__p]
+0x104CFF2E0  CBNZ            X0, loc_104CFF254
+0x104CFF2E4  B               loc_104CFF258
+0x104CFF2E8  B               loc_104CFEE14
+0x104CFF2EC  ADRP            X8, #dword_10D5802EC@PAGE
+0x104CFF2F0  LDR             W9, [X8,#dword_10D5802EC@PAGEOFF]
+0x104CFF2F4  SUB             W9, W9, #1
+0x104CFF2F8  STR             W9, [X8,#dword_10D5802EC@PAGEOFF]
+0x104CFF2FC  B               loc_104CFEDD0
+0x104CFF300  ADRP            X8, #dword_10D58028C@PAGE
+0x104CFF304  LDR             W9, [X8,#dword_10D58028C@PAGEOFF]
+0x104CFF308  SUB             W9, W9, #1
+0x104CFF30C  STR             W9, [X8,#dword_10D58028C@PAGEOFF]
+0x104CFF310  B               loc_104CFF18C
+0x104CFF314  ADRP            X8, #dword_10D580304@PAGE
+0x104CFF318  LDR             W9, [X8,#dword_10D580304@PAGEOFF]
+0x104CFF31C  SUB             W9, W9, #1
+0x104CFF320  STR             W9, [X8,#dword_10D580304@PAGEOFF]
+0x104CFF324  B               loc_104CFF23C
+0x104CFF328  BL              sub_109F44A58
+0x104CFF32C  B               loc_104CFEFD4
+0x104CFF330  BL              sub_109F44A7C
+0x104CFF334  B               loc_104CFF04C
+0x104CFF338  BL              ___stack_chk_fail
+
+## CONFIRMED OWNER VTABLE BOUNDARY
+VTABLE=0x10BDCE858
+METHOD_COUNT=9
+NOTE=Only the nine entries at indices 0..8 are treated as methods; following qwords are not assumed to be vtable entries.
+SLOT index=0 byte_offset=0x0 ea=0x10BDCE858 value=0x104D00994 target=sub_104D00994 range=0x104D00994..0x104D00998
+SLOT index=1 byte_offset=0x8 ea=0x10BDCE860 value=0x104D00998 target=sub_104D00998 range=0x104D00998..0x104D009AC
+SLOT index=2 byte_offset=0x10 ea=0x10BDCE868 value=0x104D00EB8 target=sub_104D00EB8 range=0x104D00EB8..0x104D01218
+SLOT index=3 byte_offset=0x18 ea=0x10BDCE870 value=0x104D0135C target=sub_104D0135C range=0x104D0135C..0x104D0138C
+SLOT index=4 byte_offset=0x20 ea=0x10BDCE878 value=0x104D01958 target=sub_104D01958 range=0x104D01958..0x104D01D10
+SLOT index=5 byte_offset=0x28 ea=0x10BDCE880 value=0x104D0138C target=sub_104D0138C range=0x104D0138C..0x104D01654
+SLOT index=6 byte_offset=0x30 ea=0x10BDCE888 value=0x104D02620 target=sub_104D02620 range=0x104D02620..0x104D02664
+SLOT index=7 byte_offset=0x38 ea=0x10BDCE890 value=0x104D02664 target=sub_104D02664 range=0x104D02664..0x104D026D0
+SLOT index=8 byte_offset=0x40 ea=0x10BDCE898 value=0x104D02AC4 target=sub_104D02AC4 range=0x104D02AC4..0x104D02AD0
+
+## GLOBAL qword_10D57FF18
+EA=0x10D57FF18
+PURPOSE=Data pointer adjacent to context-factory registration
+LOADED=0 VALUE=UNAVAILABLE
+XREF_COUNT=21
+UNIQUE_CALLER_FUNCTIONS=5
+
+XREF from=0x104CB02DC type=1 iscode=0
+CALLER start=0x104CB02DC end=0x104CB0384 size=0xA8 name=sub_104CB02DC
+=> 0x104CB02DC  ADRP            X8, #qword_10D57FF18@PAGE
+   0x104CB02E0  LDR             X0, [X8,#qword_10D57FF18@PAGEOFF]
+   0x104CB02E4  CBZ             X0, loc_104CB02EC
+   0x104CB02E8  RET
+   0x104CB02EC  SUB             SP, SP, #0x60 ; '`'
+   0x104CB02F0  STP             X20, X19, [SP,#0x60+var_20]
+   0x104CB02F4  STP             X29, X30, [SP,#0x60+var_10]
+
+XREF from=0x104CB02E0 type=3 iscode=0
+CALLER start=0x104CB02DC end=0x104CB0384 size=0xA8 name=sub_104CB02DC
+   0x104CB02DC  ADRP            X8, #qword_10D57FF18@PAGE
+=> 0x104CB02E0  LDR             X0, [X8,#qword_10D57FF18@PAGEOFF]
+   0x104CB02E4  CBZ             X0, loc_104CB02EC
+   0x104CB02E8  RET
+   0x104CB02EC  SUB             SP, SP, #0x60 ; '`'
+   0x104CB02F0  STP             X20, X19, [SP,#0x60+var_20]
+   0x104CB02F4  STP             X29, X30, [SP,#0x60+var_10]
+   0x104CB02F8  ADD             X29, SP, #0x60+var_10
+
+XREF from=0x104CB0348 type=1 iscode=0
+CALLER start=0x104CB02DC end=0x104CB0384 size=0xA8 name=sub_104CB02DC
+   0x104CB0324  ADRL            X8, sub_104CB02A8
+   0x104CB032C  ADRL            X9, aEngine_4; "Engine"
+   0x104CB0334  STP             X9, X8, [SP,#0x60+var_60]
+   0x104CB0338  ADRL            X0, aScriptUnlua_0; "/Script/UnLua"
+   0x104CB0340  ADRL            X1, (aUluaenvlocator+2); "LuaEnvLocator"
+=> 0x104CB0348  ADRL            X19, qword_10D57FF18
+   0x104CB0350  ADRL            X3, nullsub_22735
+   0x104CB0358  MOV             X2, X19
+   0x104CB035C  MOV             W4, #0x38 ; '8'
+   0x104CB0360  MOV             W5, #8
+   0x104CB0364  MOV             W6, #0x10000000
+   0x104CB0368  MOV             X7, #0
+
+XREF from=0x104CB0370 type=3 iscode=0
+CALLER start=0x104CB02DC end=0x104CB0384 size=0xA8 name=sub_104CB02DC
+   0x104CB035C  MOV             W4, #0x38 ; '8'
+   0x104CB0360  MOV             W5, #8
+   0x104CB0364  MOV             W6, #0x10000000
+   0x104CB0368  MOV             X7, #0
+   0x104CB036C  BL              sub_1012849E4
+=> 0x104CB0370  LDR             X0, [X19]
+   0x104CB0374  LDP             X29, X30, [SP,#0x60+var_10]
+   0x104CB0378  LDP             X20, X19, [SP,#0x60+var_20]
+   0x104CB037C  ADD             SP, SP, #0x60 ; '`'
+   0x104CB0380  RET
+
+XREF from=0x104CB0384 type=1 iscode=0
+CALLER start=0x104CB0384 end=0x104CB042C size=0xA8 name=sub_104CB0384
+=> 0x104CB0384  ADRP            X8, #qword_10D57FF18@PAGE
+   0x104CB0388  LDR             X0, [X8,#qword_10D57FF18@PAGEOFF]
+   0x104CB038C  CBZ             X0, loc_104CB0394
+   0x104CB0390  RET
+   0x104CB0394  SUB             SP, SP, #0x60 ; '`'
+   0x104CB0398  STP             X20, X19, [SP,#0x60+var_20]
+   0x104CB039C  STP             X29, X30, [SP,#0x60+var_10]
+
+XREF from=0x104CB0388 type=3 iscode=0
+CALLER start=0x104CB0384 end=0x104CB042C size=0xA8 name=sub_104CB0384
+   0x104CB0384  ADRP            X8, #qword_10D57FF18@PAGE
+=> 0x104CB0388  LDR             X0, [X8,#qword_10D57FF18@PAGEOFF]
+   0x104CB038C  CBZ             X0, loc_104CB0394
+   0x104CB0390  RET
+   0x104CB0394  SUB             SP, SP, #0x60 ; '`'
+   0x104CB0398  STP             X20, X19, [SP,#0x60+var_20]
+   0x104CB039C  STP             X29, X30, [SP,#0x60+var_10]
+   0x104CB03A0  ADD             X29, SP, #0x60+var_10
+
+XREF from=0x104CB03F0 type=1 iscode=0
+CALLER start=0x104CB0384 end=0x104CB042C size=0xA8 name=sub_104CB0384
+   0x104CB03CC  ADRL            X8, sub_104CB02A8
+   0x104CB03D4  ADRL            X9, aEngine_4; "Engine"
+   0x104CB03DC  STP             X9, X8, [SP,#0x60+var_60]
+   0x104CB03E0  ADRL            X0, aScriptUnlua_0; "/Script/UnLua"
+   0x104CB03E8  ADRL            X1, (aUluaenvlocator+2); "LuaEnvLocator"
+=> 0x104CB03F0  ADRL            X19, qword_10D57FF18
+   0x104CB03F8  ADRL            X3, nullsub_22735
+   0x104CB0400  MOV             X2, X19
+   0x104CB0404  MOV             W4, #0x38 ; '8'
+   0x104CB0408  MOV             W5, #8
+   0x104CB040C  MOV             W6, #0x10000000
+   0x104CB0410  MOV             X7, #0
+
+XREF from=0x104CB0418 type=3 iscode=0
+CALLER start=0x104CB0384 end=0x104CB042C size=0xA8 name=sub_104CB0384
+   0x104CB0404  MOV             W4, #0x38 ; '8'
+   0x104CB0408  MOV             W5, #8
+   0x104CB040C  MOV             W6, #0x10000000
+   0x104CB0410  MOV             X7, #0
+   0x104CB0414  BL              sub_1012849E4
+=> 0x104CB0418  LDR             X0, [X19]
+   0x104CB041C  LDP             X29, X30, [SP,#0x60+var_10]
+   0x104CB0420  LDP             X20, X19, [SP,#0x60+var_20]
+   0x104CB0424  ADD             SP, SP, #0x60 ; '`'
+   0x104CB0428  RET
+
+XREF from=0x104D1616C type=1 iscode=0
+CALLER start=0x104D16128 end=0x104D1645C size=0x334 name=sub_104D16128
+   0x104D16158  BL              sub_100F84164
+   0x104D1615C  STR             WZR, [X19,#0x38]
+   0x104D16160  MOV             W8, #0x100
+   0x104D16164  STRH            W8, [X19,#0x3C]
+   0x104D16168  STRB            WZR, [X19,#0x3E]
+=> 0x104D1616C  ADRP            X8, #qword_10D57FF18@PAGE
+   0x104D16170  LDR             X0, [X8,#qword_10D57FF18@PAGEOFF]
+   0x104D16174  CBNZ            X0, loc_104D161F0
+   0x104D16178  ADRP            X8, #nullsub_1451@PAGE
+   0x104D1617C  ADD             X9, X8, #nullsub_1451@PAGEOFF
+   0x104D16180  ADRP            X8, #sub_1011EB5A8@PAGE
+   0x104D16184  ADD             X10, X8, #sub_1011EB5A8@PAGEOFF
+
+XREF from=0x104D16170 type=3 iscode=0
+CALLER start=0x104D16128 end=0x104D1645C size=0x334 name=sub_104D16128
+   0x104D1615C  STR             WZR, [X19,#0x38]
+   0x104D16160  MOV             W8, #0x100
+   0x104D16164  STRH            W8, [X19,#0x3C]
+   0x104D16168  STRB            WZR, [X19,#0x3E]
+   0x104D1616C  ADRP            X8, #qword_10D57FF18@PAGE
+=> 0x104D16170  LDR             X0, [X8,#qword_10D57FF18@PAGEOFF]
+   0x104D16174  CBNZ            X0, loc_104D161F0
+   0x104D16178  ADRP            X8, #nullsub_1451@PAGE
+   0x104D1617C  ADD             X9, X8, #nullsub_1451@PAGEOFF
+   0x104D16180  ADRP            X8, #sub_1011EB5A8@PAGE
+   0x104D16184  ADD             X10, X8, #sub_1011EB5A8@PAGEOFF
+   0x104D16188  STP             X10, X9, [SP,#0x80+var_58]
+
+XREF from=0x104D161C4 type=1 iscode=0
+CALLER start=0x104D16128 end=0x104D1645C size=0x334 name=sub_104D16128
+   0x104D161A4  ADRL            X9, aEngine_4; "Engine"
+   0x104D161AC  STP             X8, X11, [SP,#0x80+var_78]
+   0x104D161B0  STR             X9, [SP,#0x80+var_80]
+   0x104D161B4  ADRL            X0, aScriptUnlua_0; "/Script/UnLua"
+   0x104D161BC  ADRL            X1, (aUluaenvlocator+2); "LuaEnvLocator"
+=> 0x104D161C4  ADRL            X20, qword_10D57FF18
+   0x104D161CC  ADRL            X3, nullsub_22735
+   0x104D161D4  MOV             X2, X20
+   0x104D161D8  MOV             W4, #0x38 ; '8'
+   0x104D161DC  MOV             W5, #8
+   0x104D161E0  MOV             W6, #0x10000000
+   0x104D161E4  MOV             X7, #0
+
+XREF from=0x104D161EC type=3 iscode=0
+CALLER start=0x104D16128 end=0x104D1645C size=0x334 name=sub_104D16128
+   0x104D161D8  MOV             W4, #0x38 ; '8'
+   0x104D161DC  MOV             W5, #8
+   0x104D161E0  MOV             W6, #0x10000000
+   0x104D161E4  MOV             X7, #0
+   0x104D161E8  BL              sub_1012849E4
+=> 0x104D161EC  LDR             X0, [X20]
+   0x104D161F0  STR             X0, [X19,#0x40]
+   0x104D161F4  ADRL            X21, byte_10D5244C8
+   0x104D161FC  CBZ             X0, loc_104D1620C
+   0x104D16200  LDRB            W8, [X21]
+   0x104D16204  TBZ             W8, #0, loc_104D1620C
+   0x104D16208  BL              sub_1012DCEBC
+
+XREF from=0x104D8A684 type=1 iscode=0
+CALLER start=0x104D8A5C8 end=0x104D8AD44 size=0x77C name=sub_104D8A5C8
+   0x104D8A670  LDR             X22, [X8,#qword_10D580020@PAGEOFF]
+   0x104D8A674  CBZ             X22, loc_104D8A988
+   0x104D8A678  LDR             X24, [X22,#0x110]
+   0x104D8A67C  CBZ             X24, loc_104D8AA0C
+   0x104D8A680  LDR             X23, [X24,#0x40]
+=> 0x104D8A684  ADRP            X8, #qword_10D57FF18@PAGE
+   0x104D8A688  LDR             X22, [X8,#qword_10D57FF18@PAGEOFF]
+   0x104D8A68C  CBZ             X23, loc_104D8AA28
+   0x104D8A690  CBNZ            X22, loc_104D8A710
+   0x104D8A694  ADRL            X8, nullsub_1451
+   0x104D8A69C  STR             X8, [SP,#0x130+__p]
+   0x104D8A6A0  ADRL            X8, sub_1011EB5A8
+
+XREF from=0x104D8A688 type=3 iscode=0
+CALLER start=0x104D8A5C8 end=0x104D8AD44 size=0x77C name=sub_104D8A5C8
+   0x104D8A674  CBZ             X22, loc_104D8A988
+   0x104D8A678  LDR             X24, [X22,#0x110]
+   0x104D8A67C  CBZ             X24, loc_104D8AA0C
+   0x104D8A680  LDR             X23, [X24,#0x40]
+   0x104D8A684  ADRP            X8, #qword_10D57FF18@PAGE
+=> 0x104D8A688  LDR             X22, [X8,#qword_10D57FF18@PAGEOFF]
+   0x104D8A68C  CBZ             X23, loc_104D8AA28
+   0x104D8A690  CBNZ            X22, loc_104D8A710
+   0x104D8A694  ADRL            X8, nullsub_1451
+   0x104D8A69C  STR             X8, [SP,#0x130+__p]
+   0x104D8A6A0  ADRL            X8, sub_1011EB5A8
+   0x104D8A6A8  STP             X8, X8, [SP,#0x130+var_110]
+
+XREF from=0x104D8A6E0 type=1 iscode=0
+CALLER start=0x104D8A5C8 end=0x104D8AD44 size=0x77C name=sub_104D8A5C8
+   0x104D8A6BC  ADRL            X8, sub_104CB02A8
+   0x104D8A6C4  ADRL            X9, aEngine_4; "Engine"
+   0x104D8A6CC  STP             X9, X8, [SP,#0x130+var_130]
+   0x104D8A6D0  ADRL            X0, aScriptUnlua_0; "/Script/UnLua"
+   0x104D8A6D8  ADRL            X1, (aUluaenvlocator+2); "LuaEnvLocator"
+=> 0x104D8A6E0  ADRL            X22, qword_10D57FF18
+   0x104D8A6E8  ADRL            X3, nullsub_22735
+   0x104D8A6F0  MOV             X2, X22
+   0x104D8A6F4  MOV             W4, #0x38 ; '8'
+   0x104D8A6F8  MOV             W5, #8
+   0x104D8A6FC  MOV             W6, #0x10000000
+   0x104D8A700  MOV             X7, #0
+
+XREF from=0x104D8A708 type=3 iscode=0
+CALLER start=0x104D8A5C8 end=0x104D8AD44 size=0x77C name=sub_104D8A5C8
+   0x104D8A6F4  MOV             W4, #0x38 ; '8'
+   0x104D8A6F8  MOV             W5, #8
+   0x104D8A6FC  MOV             W6, #0x10000000
+   0x104D8A700  MOV             X7, #0
+   0x104D8A704  BL              sub_1012849E4
+=> 0x104D8A708  LDR             X22, [X22]
+   0x104D8A70C  CBZ             X22, loc_104D8AA2C
+   0x104D8A710  LDRSW           X8, [X22,#0x38]
+   0x104D8A714  LDR             W9, [X23,#0x38]
+   0x104D8A718  CMP             W8, W9
+   0x104D8A71C  B.GT            loc_104D8AAA4
+   0x104D8A720  ADD             X9, X22, #0x30 ; '0'
+
+XREF from=0x104D8AA1C type=1 iscode=0
+CALLER start=0x104D8A5C8 end=0x104D8AD44 size=0x77C name=sub_104D8A5C8
+   0x104D8AA08  CBNZ            X24, loc_104D8A680
+   0x104D8AA0C  MOV             X0, X22
+   0x104D8AA10  BL              sub_101299F1C
+   0x104D8AA14  LDR             X24, [X22,#0x110]
+   0x104D8AA18  LDR             X23, [X24,#0x40]
+=> 0x104D8AA1C  ADRP            X8, #qword_10D57FF18@PAGE
+   0x104D8AA20  LDR             X22, [X8,#qword_10D57FF18@PAGEOFF]
+   0x104D8AA24  CBNZ            X23, loc_104D8A690
+   0x104D8AA28  CBNZ            X22, loc_104D8AAA4
+   0x104D8AA2C  ADRL            X8, nullsub_1451
+   0x104D8AA34  STR             X8, [SP,#0x130+__p]
+   0x104D8AA38  ADRL            X8, sub_1011EB5A8
+
+XREF from=0x104D8AA20 type=3 iscode=0
+CALLER start=0x104D8A5C8 end=0x104D8AD44 size=0x77C name=sub_104D8A5C8
+   0x104D8AA0C  MOV             X0, X22
+   0x104D8AA10  BL              sub_101299F1C
+   0x104D8AA14  LDR             X24, [X22,#0x110]
+   0x104D8AA18  LDR             X23, [X24,#0x40]
+   0x104D8AA1C  ADRP            X8, #qword_10D57FF18@PAGE
+=> 0x104D8AA20  LDR             X22, [X8,#qword_10D57FF18@PAGEOFF]
+   0x104D8AA24  CBNZ            X23, loc_104D8A690
+   0x104D8AA28  CBNZ            X22, loc_104D8AAA4
+   0x104D8AA2C  ADRL            X8, nullsub_1451
+   0x104D8AA34  STR             X8, [SP,#0x130+__p]
+   0x104D8AA38  ADRL            X8, sub_1011EB5A8
+   0x104D8AA40  STP             X8, X8, [SP,#0x130+var_110]
+
+XREF from=0x104D8AA78 type=1 iscode=0
+CALLER start=0x104D8A5C8 end=0x104D8AD44 size=0x77C name=sub_104D8A5C8
+   0x104D8AA54  ADRL            X8, sub_104CB02A8
+   0x104D8AA5C  ADRL            X9, aEngine_4; "Engine"
+   0x104D8AA64  STP             X9, X8, [SP,#0x130+var_130]
+   0x104D8AA68  ADRL            X0, aScriptUnlua_0; "/Script/UnLua"
+   0x104D8AA70  ADRL            X1, (aUluaenvlocator+2); "LuaEnvLocator"
+=> 0x104D8AA78  ADRL            X22, qword_10D57FF18
+   0x104D8AA80  ADRL            X3, nullsub_22735
+   0x104D8AA88  MOV             X2, X22
+   0x104D8AA8C  MOV             W4, #0x38 ; '8'
+   0x104D8AA90  MOV             W5, #8
+   0x104D8AA94  MOV             W6, #0x10000000
+   0x104D8AA98  MOV             X7, #0
+
+XREF from=0x104D8AAA0 type=3 iscode=0
+CALLER start=0x104D8A5C8 end=0x104D8AD44 size=0x77C name=sub_104D8A5C8
+   0x104D8AA8C  MOV             W4, #0x38 ; '8'
+   0x104D8AA90  MOV             W5, #8
+   0x104D8AA94  MOV             W6, #0x10000000
+   0x104D8AA98  MOV             X7, #0
+   0x104D8AA9C  BL              sub_1012849E4
+=> 0x104D8AAA0  LDR             X22, [X22]
+   0x104D8AAA4  BL              sub_101356400
+   0x104D8AAA8  MOV             X23, X0
+   0x104D8AAAC  ADRL            X1, aNewobjectWithE; "NewObject with empty name can't be used"...
+   0x104D8AAB4  BL              sub_101418698
+   0x104D8AAB8  ADD             X25, SP, #0x130+__p
+   0x104D8AABC  ADD             X0, SP, #0x130+__p
+
+XREF from=0x10BDCA8F0 type=1 iscode=0
+CALLER start=NONE end=NONE size=0x0 name=NO_FUNCTION
+=> 0x10BDCA8F0  DCQ qword_10D57FF18
+
+## GLOBAL qword_10D57FF30
+EA=0x10D57FF30
+PURPOSE=Data pointer adjacent to context-factory registration
+LOADED=0 VALUE=UNAVAILABLE
+XREF_COUNT=5
+UNIQUE_CALLER_FUNCTIONS=2
+
+XREF from=0x104CB05E4 type=1 iscode=0
+CALLER start=0x104CB05E4 end=0x104CB0694 size=0xB0 name=sub_104CB05E4
+=> 0x104CB05E4  ADRP            X8, #qword_10D57FF30@PAGE
+   0x104CB05E8  LDR             X0, [X8,#qword_10D57FF30@PAGEOFF]
+   0x104CB05EC  CBZ             X0, loc_104CB05F4
+   0x104CB05F0  RET
+   0x104CB05F4  SUB             SP, SP, #0x60 ; '`'
+   0x104CB05F8  STP             X20, X19, [SP,#0x60+var_20]
+   0x104CB05FC  STP             X29, X30, [SP,#0x60+var_10]
+
+XREF from=0x104CB05E8 type=3 iscode=0
+CALLER start=0x104CB05E4 end=0x104CB0694 size=0xB0 name=sub_104CB05E4
+   0x104CB05E4  ADRP            X8, #qword_10D57FF30@PAGE
+=> 0x104CB05E8  LDR             X0, [X8,#qword_10D57FF30@PAGEOFF]
+   0x104CB05EC  CBZ             X0, loc_104CB05F4
+   0x104CB05F0  RET
+   0x104CB05F4  SUB             SP, SP, #0x60 ; '`'
+   0x104CB05F8  STP             X20, X19, [SP,#0x60+var_20]
+   0x104CB05FC  STP             X29, X30, [SP,#0x60+var_10]
+   0x104CB0600  ADD             X29, SP, #0x60+var_10
+
+XREF from=0x104CB0658 type=1 iscode=0
+CALLER start=0x104CB05E4 end=0x104CB0694 size=0xB0 name=sub_104CB05E4
+   0x104CB0634  ADRL            X8, sub_104CB0594
+   0x104CB063C  ADRL            X9, aEngine_4; "Engine"
+   0x104CB0644  STP             X9, X8, [SP,#0x60+var_60]
+   0x104CB0648  ADRL            X0, aScriptUnlua_0; "/Script/UnLua"
+   0x104CB0650  ADRL            X1, aLuaenvlocatorB; "LuaEnvLocator_ByGameInstance"
+=> 0x104CB0658  ADRL            X19, qword_10D57FF30
+   0x104CB0660  ADRL            X3, nullsub_22736
+   0x104CB0668  MOV             X2, X19
+   0x104CB066C  MOV             W4, #0x88
+   0x104CB0670  MOV             W5, #8
+   0x104CB0674  MOV             W6, #0x10000000
+   0x104CB0678  MOV             X7, #0
+
+XREF from=0x104CB0680 type=3 iscode=0
+CALLER start=0x104CB05E4 end=0x104CB0694 size=0xB0 name=sub_104CB05E4
+   0x104CB066C  MOV             W4, #0x88
+   0x104CB0670  MOV             W5, #8
+   0x104CB0674  MOV             W6, #0x10000000
+   0x104CB0678  MOV             X7, #0
+   0x104CB067C  BL              sub_1012849E4
+=> 0x104CB0680  LDR             X0, [X19]
+   0x104CB0684  LDP             X29, X30, [SP,#0x60+var_10]
+   0x104CB0688  LDP             X20, X19, [SP,#0x60+var_20]
+   0x104CB068C  ADD             SP, SP, #0x60 ; '`'
+   0x104CB0690  RET
+
+XREF from=0x10BDCA918 type=1 iscode=0
+CALLER start=NONE end=NONE size=0x0 name=NO_FUNCTION
+=> 0x10BDCA918  DCQ qword_10D57FF30
+
+## GLOBAL qword_10D580228
+EA=0x10D580228
+PURPOSE=UnLua global registration/context structure
+LOADED=0 VALUE=UNAVAILABLE
+XREF_COUNT=196
+UNIQUE_CALLER_FUNCTIONS=87
+
+XREF from=0x104CB3AAC type=1 iscode=0
+CALLER start=0x104CB392C end=0x104CB3C10 size=0x2E4 name=sub_104CB392C
+   0x104CB3A98  SUB             W10, W10, #1
+   0x104CB3A9C  AND             W9, W10, W9
+   0x104CB3AA0  LDR             W11, [X11,W9,UXTW#2]
+   0x104CB3AA4  CMN             W11, #1
+   0x104CB3AA8  B.EQ            loc_104CB3B14
+=> 0x104CB3AAC  ADRP            X9, #qword_10D580228@PAGE
+   0x104CB3AB0  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CB3AB4  MOV             W10, #0x18
+   0x104CB3AB8  SMADDL          X11, W11, W10, X9
+   0x104CB3ABC  LDR             X12, [X11]
+   0x104CB3AC0  CMP             X12, X8
+   0x104CB3AC4  B.EQ            loc_104CB3B08
+
+XREF from=0x104CB3AB0 type=3 iscode=0
+CALLER start=0x104CB392C end=0x104CB3C10 size=0x2E4 name=sub_104CB392C
+   0x104CB3A9C  AND             W9, W10, W9
+   0x104CB3AA0  LDR             W11, [X11,W9,UXTW#2]
+   0x104CB3AA4  CMN             W11, #1
+   0x104CB3AA8  B.EQ            loc_104CB3B14
+   0x104CB3AAC  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104CB3AB0  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CB3AB4  MOV             W10, #0x18
+   0x104CB3AB8  SMADDL          X11, W11, W10, X9
+   0x104CB3ABC  LDR             X12, [X11]
+   0x104CB3AC0  CMP             X12, X8
+   0x104CB3AC4  B.EQ            loc_104CB3B08
+   0x104CB3AC8  LDR             W11, [X11,#0x10]
+
+XREF from=0x104CB3B94 type=1 iscode=0
+CALLER start=0x104CB392C end=0x104CB3C10 size=0x2E4 name=sub_104CB392C
+   0x104CB3B80  SUB             W10, W10, #1
+   0x104CB3B84  AND             W9, W10, W9
+   0x104CB3B88  LDR             W10, [X11,W9,UXTW#2]
+   0x104CB3B8C  CMN             W10, #1
+   0x104CB3B90  B.EQ            loc_104CB3BBC
+=> 0x104CB3B94  ADRP            X9, #qword_10D580228@PAGE
+   0x104CB3B98  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CB3B9C  MOV             W11, #0x18
+   0x104CB3BA0  SMADDL          X10, W10, W11, X9
+   0x104CB3BA4  LDR             X12, [X10]
+   0x104CB3BA8  CMP             X12, X8
+   0x104CB3BAC  B.EQ            loc_104CB3BC0
+
+XREF from=0x104CB3B98 type=3 iscode=0
+CALLER start=0x104CB392C end=0x104CB3C10 size=0x2E4 name=sub_104CB392C
+   0x104CB3B84  AND             W9, W10, W9
+   0x104CB3B88  LDR             W10, [X11,W9,UXTW#2]
+   0x104CB3B8C  CMN             W10, #1
+   0x104CB3B90  B.EQ            loc_104CB3BBC
+   0x104CB3B94  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104CB3B98  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CB3B9C  MOV             W11, #0x18
+   0x104CB3BA0  SMADDL          X10, W10, W11, X9
+   0x104CB3BA4  LDR             X12, [X10]
+   0x104CB3BA8  CMP             X12, X8
+   0x104CB3BAC  B.EQ            loc_104CB3BC0
+   0x104CB3BB0  LDR             W10, [X10,#0x10]
+
+XREF from=0x104CB3C88 type=1 iscode=0
+CALLER start=0x104CB3C10 end=0x104CB3CC8 size=0xB8 name=sub_104CB3C10
+   0x104CB3C74  SUB             W10, W10, #1
+   0x104CB3C78  AND             W9, W10, W9
+   0x104CB3C7C  LDR             W11, [X11,W9,UXTW#2]
+   0x104CB3C80  CMN             W11, #1
+   0x104CB3C84  B.EQ            loc_104CB3CC0
+=> 0x104CB3C88  ADRP            X9, #qword_10D580228@PAGE
+   0x104CB3C8C  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CB3C90  MOV             W10, #0x18
+   0x104CB3C94  SMADDL          X11, W11, W10, X9
+   0x104CB3C98  LDR             X12, [X11]
+   0x104CB3C9C  CMP             X12, X8
+   0x104CB3CA0  B.EQ            loc_104CB3CB4
+
+XREF from=0x104CB3C8C type=3 iscode=0
+CALLER start=0x104CB3C10 end=0x104CB3CC8 size=0xB8 name=sub_104CB3C10
+   0x104CB3C78  AND             W9, W10, W9
+   0x104CB3C7C  LDR             W11, [X11,W9,UXTW#2]
+   0x104CB3C80  CMN             W11, #1
+   0x104CB3C84  B.EQ            loc_104CB3CC0
+   0x104CB3C88  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104CB3C8C  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CB3C90  MOV             W10, #0x18
+   0x104CB3C94  SMADDL          X11, W11, W10, X9
+   0x104CB3C98  LDR             X12, [X11]
+   0x104CB3C9C  CMP             X12, X8
+   0x104CB3CA0  B.EQ            loc_104CB3CB4
+   0x104CB3CA4  LDR             W11, [X11,#0x10]
+
+XREF from=0x104CB3E90 type=1 iscode=0
+CALLER start=0x104CB3DF0 end=0x104CB3ED4 size=0xE4 name=sub_104CB3DF0
+   0x104CB3E7C  SUB             W10, W10, #1
+   0x104CB3E80  AND             W9, W10, W9
+   0x104CB3E84  LDR             W10, [X11,W9,UXTW#2]
+   0x104CB3E88  CMN             W10, #1
+   0x104CB3E8C  B.EQ            loc_104CB3EB8
+=> 0x104CB3E90  ADRP            X9, #qword_10D580228@PAGE
+   0x104CB3E94  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CB3E98  MOV             W11, #0x18
+   0x104CB3E9C  SMADDL          X10, W10, W11, X9
+   0x104CB3EA0  LDR             X12, [X10]
+   0x104CB3EA4  CMP             X12, X8
+   0x104CB3EA8  B.EQ            loc_104CB3E1C
+
+XREF from=0x104CB3E94 type=3 iscode=0
+CALLER start=0x104CB3DF0 end=0x104CB3ED4 size=0xE4 name=sub_104CB3DF0
+   0x104CB3E80  AND             W9, W10, W9
+   0x104CB3E84  LDR             W10, [X11,W9,UXTW#2]
+   0x104CB3E88  CMN             W10, #1
+   0x104CB3E8C  B.EQ            loc_104CB3EB8
+   0x104CB3E90  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104CB3E94  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CB3E98  MOV             W11, #0x18
+   0x104CB3E9C  SMADDL          X10, W10, W11, X9
+   0x104CB3EA0  LDR             X12, [X10]
+   0x104CB3EA4  CMP             X12, X8
+   0x104CB3EA8  B.EQ            loc_104CB3E1C
+   0x104CB3EAC  LDR             W10, [X10,#0x10]
+
+XREF from=0x104CB4064 type=1 iscode=0
+CALLER start=0x104CB3F7C end=0x104CB42B8 size=0x33C name=sub_104CB3F7C
+   0x104CB4050  SUB             W10, W10, #1
+   0x104CB4054  AND             W9, W10, W9
+   0x104CB4058  LDR             W11, [X11,W9,UXTW#2]
+   0x104CB405C  CMN             W11, #1
+   0x104CB4060  B.EQ            loc_104CB40BC
+=> 0x104CB4064  ADRP            X9, #qword_10D580228@PAGE
+   0x104CB4068  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CB406C  MOV             W10, #0x18
+   0x104CB4070  SMADDL          X11, W11, W10, X9
+   0x104CB4074  LDR             X12, [X11]
+   0x104CB4078  CMP             X12, X8
+   0x104CB407C  B.EQ            loc_104CB40B0
+
+XREF from=0x104CB4068 type=3 iscode=0
+CALLER start=0x104CB3F7C end=0x104CB42B8 size=0x33C name=sub_104CB3F7C
+   0x104CB4054  AND             W9, W10, W9
+   0x104CB4058  LDR             W11, [X11,W9,UXTW#2]
+   0x104CB405C  CMN             W11, #1
+   0x104CB4060  B.EQ            loc_104CB40BC
+   0x104CB4064  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104CB4068  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CB406C  MOV             W10, #0x18
+   0x104CB4070  SMADDL          X11, W11, W10, X9
+   0x104CB4074  LDR             X12, [X11]
+   0x104CB4078  CMP             X12, X8
+   0x104CB407C  B.EQ            loc_104CB40B0
+   0x104CB4080  LDR             W11, [X11,#0x10]
+
+XREF from=0x104CB4694 type=1 iscode=0
+CALLER start=0x104CB45B4 end=0x104CB473C size=0x188 name=sub_104CB45B4
+   0x104CB4680  SUB             W10, W10, #1
+   0x104CB4684  AND             W9, W10, W9
+   0x104CB4688  LDR             W11, [X11,W9,UXTW#2]
+   0x104CB468C  CMN             W11, #1
+   0x104CB4690  B.EQ            loc_104CB46D4
+=> 0x104CB4694  ADRP            X9, #qword_10D580228@PAGE
+   0x104CB4698  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CB469C  MOV             W10, #0x18
+   0x104CB46A0  SMADDL          X11, W11, W10, X9
+   0x104CB46A4  LDR             X12, [X11]
+   0x104CB46A8  CMP             X12, X8
+   0x104CB46AC  B.EQ            loc_104CB46C8
+
+XREF from=0x104CB4698 type=3 iscode=0
+CALLER start=0x104CB45B4 end=0x104CB473C size=0x188 name=sub_104CB45B4
+   0x104CB4684  AND             W9, W10, W9
+   0x104CB4688  LDR             W11, [X11,W9,UXTW#2]
+   0x104CB468C  CMN             W11, #1
+   0x104CB4690  B.EQ            loc_104CB46D4
+   0x104CB4694  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104CB4698  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CB469C  MOV             W10, #0x18
+   0x104CB46A0  SMADDL          X11, W11, W10, X9
+   0x104CB46A4  LDR             X12, [X11]
+   0x104CB46A8  CMP             X12, X8
+   0x104CB46AC  B.EQ            loc_104CB46C8
+   0x104CB46B0  LDR             W11, [X11,#0x10]
+
+XREF from=0x104CB484C type=1 iscode=0
+CALLER start=0x104CB473C end=0x104CB4A24 size=0x2E8 name=sub_104CB473C
+   0x104CB4838  SUB             W10, W10, #1
+   0x104CB483C  AND             W9, W10, W9
+   0x104CB4840  LDR             W11, [X11,W9,UXTW#2]
+   0x104CB4844  CMN             W11, #1
+   0x104CB4848  B.EQ            loc_104CB48C8
+=> 0x104CB484C  ADRP            X9, #qword_10D580228@PAGE
+   0x104CB4850  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CB4854  MOV             W10, #0x18
+   0x104CB4858  SMADDL          X11, W11, W10, X9
+   0x104CB485C  LDR             X12, [X11]
+   0x104CB4860  CMP             X12, X8
+   0x104CB4864  B.EQ            loc_104CB48BC
+
+XREF from=0x104CB4850 type=3 iscode=0
+CALLER start=0x104CB473C end=0x104CB4A24 size=0x2E8 name=sub_104CB473C
+   0x104CB483C  AND             W9, W10, W9
+   0x104CB4840  LDR             W11, [X11,W9,UXTW#2]
+   0x104CB4844  CMN             W11, #1
+   0x104CB4848  B.EQ            loc_104CB48C8
+   0x104CB484C  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104CB4850  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CB4854  MOV             W10, #0x18
+   0x104CB4858  SMADDL          X11, W11, W10, X9
+   0x104CB485C  LDR             X12, [X11]
+   0x104CB4860  CMP             X12, X8
+   0x104CB4864  B.EQ            loc_104CB48BC
+   0x104CB4868  LDR             W11, [X11,#0x10]
+
+XREF from=0x104CB4B3C type=1 iscode=0
+CALLER start=0x104CB4A24 end=0x104CB4D00 size=0x2DC name=sub_104CB4A24
+   0x104CB4B28  SUB             W10, W10, #1
+   0x104CB4B2C  AND             W9, W10, W9
+   0x104CB4B30  LDR             W11, [X11,W9,UXTW#2]
+   0x104CB4B34  CMN             W11, #1
+   0x104CB4B38  B.EQ            loc_104CB4B90
+=> 0x104CB4B3C  ADRP            X9, #qword_10D580228@PAGE
+   0x104CB4B40  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CB4B44  MOV             W10, #0x18
+   0x104CB4B48  SMADDL          X11, W11, W10, X9
+   0x104CB4B4C  LDR             X12, [X11]
+   0x104CB4B50  CMP             X12, X8
+   0x104CB4B54  B.EQ            loc_104CB4B84
+
+XREF from=0x104CB4B40 type=3 iscode=0
+CALLER start=0x104CB4A24 end=0x104CB4D00 size=0x2DC name=sub_104CB4A24
+   0x104CB4B2C  AND             W9, W10, W9
+   0x104CB4B30  LDR             W11, [X11,W9,UXTW#2]
+   0x104CB4B34  CMN             W11, #1
+   0x104CB4B38  B.EQ            loc_104CB4B90
+   0x104CB4B3C  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104CB4B40  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CB4B44  MOV             W10, #0x18
+   0x104CB4B48  SMADDL          X11, W11, W10, X9
+   0x104CB4B4C  LDR             X12, [X11]
+   0x104CB4B50  CMP             X12, X8
+   0x104CB4B54  B.EQ            loc_104CB4B84
+   0x104CB4B58  LDR             W11, [X11,#0x10]
+
+XREF from=0x104CB58A0 type=1 iscode=0
+CALLER start=0x104CB551C end=0x104CB5ABC size=0x5A0 name=sub_104CB551C
+   0x104CB588C  SUB             W10, W10, #1
+   0x104CB5890  AND             W9, W10, W9
+   0x104CB5894  LDR             W10, [X11,W9,UXTW#2]
+   0x104CB5898  CMN             W10, #1
+   0x104CB589C  B.EQ            loc_104CB58C8
+=> 0x104CB58A0  ADRP            X9, #qword_10D580228@PAGE
+   0x104CB58A4  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CB58A8  MOV             W11, #0x18
+   0x104CB58AC  SMADDL          X10, W10, W11, X9
+   0x104CB58B0  LDR             X12, [X10]
+   0x104CB58B4  CMP             X12, X8
+   0x104CB58B8  B.EQ            loc_104CB58CC
+
+XREF from=0x104CB58A4 type=3 iscode=0
+CALLER start=0x104CB551C end=0x104CB5ABC size=0x5A0 name=sub_104CB551C
+   0x104CB5890  AND             W9, W10, W9
+   0x104CB5894  LDR             W10, [X11,W9,UXTW#2]
+   0x104CB5898  CMN             W10, #1
+   0x104CB589C  B.EQ            loc_104CB58C8
+   0x104CB58A0  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104CB58A4  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CB58A8  MOV             W11, #0x18
+   0x104CB58AC  SMADDL          X10, W10, W11, X9
+   0x104CB58B0  LDR             X12, [X10]
+   0x104CB58B4  CMP             X12, X8
+   0x104CB58B8  B.EQ            loc_104CB58CC
+   0x104CB58BC  LDR             W10, [X10,#0x10]
+
+XREF from=0x104CB5988 type=1 iscode=0
+CALLER start=0x104CB551C end=0x104CB5ABC size=0x5A0 name=sub_104CB551C
+   0x104CB5974  SUB             W10, W10, #1
+   0x104CB5978  AND             W9, W10, W9
+   0x104CB597C  LDR             W10, [X11,W9,UXTW#2]
+   0x104CB5980  CMN             W10, #1
+   0x104CB5984  B.EQ            loc_104CB59B0
+=> 0x104CB5988  ADRP            X9, #qword_10D580228@PAGE
+   0x104CB598C  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CB5990  MOV             W11, #0x18
+   0x104CB5994  SMADDL          X10, W10, W11, X9
+   0x104CB5998  LDR             X12, [X10]
+   0x104CB599C  CMP             X12, X8
+   0x104CB59A0  B.EQ            loc_104CB59B4
+
+XREF from=0x104CB598C type=3 iscode=0
+CALLER start=0x104CB551C end=0x104CB5ABC size=0x5A0 name=sub_104CB551C
+   0x104CB5978  AND             W9, W10, W9
+   0x104CB597C  LDR             W10, [X11,W9,UXTW#2]
+   0x104CB5980  CMN             W10, #1
+   0x104CB5984  B.EQ            loc_104CB59B0
+   0x104CB5988  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104CB598C  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CB5990  MOV             W11, #0x18
+   0x104CB5994  SMADDL          X10, W10, W11, X9
+   0x104CB5998  LDR             X12, [X10]
+   0x104CB599C  CMP             X12, X8
+   0x104CB59A0  B.EQ            loc_104CB59B4
+   0x104CB59A4  LDR             W10, [X10,#0x10]
+
+XREF from=0x104CB5B3C type=1 iscode=0
+CALLER start=0x104CB5ABC end=0x104CB5B70 size=0xB4 name=sub_104CB5ABC
+   0x104CB5B28  SUB             W10, W10, #1
+   0x104CB5B2C  AND             W9, W10, W9
+   0x104CB5B30  LDR             W10, [X11,W9,UXTW#2]
+   0x104CB5B34  CMN             W10, #1
+   0x104CB5B38  B.EQ            loc_104CB5B64
+=> 0x104CB5B3C  ADRP            X9, #qword_10D580228@PAGE
+   0x104CB5B40  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CB5B44  MOV             W11, #0x18
+   0x104CB5B48  SMADDL          X10, W10, W11, X9
+   0x104CB5B4C  LDR             X12, [X10]
+   0x104CB5B50  CMP             X12, X8
+   0x104CB5B54  B.EQ            loc_104CB5B68
+
+XREF from=0x104CB5B40 type=3 iscode=0
+CALLER start=0x104CB5ABC end=0x104CB5B70 size=0xB4 name=sub_104CB5ABC
+   0x104CB5B2C  AND             W9, W10, W9
+   0x104CB5B30  LDR             W10, [X11,W9,UXTW#2]
+   0x104CB5B34  CMN             W10, #1
+   0x104CB5B38  B.EQ            loc_104CB5B64
+   0x104CB5B3C  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104CB5B40  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CB5B44  MOV             W11, #0x18
+   0x104CB5B48  SMADDL          X10, W10, W11, X9
+   0x104CB5B4C  LDR             X12, [X10]
+   0x104CB5B50  CMP             X12, X8
+   0x104CB5B54  B.EQ            loc_104CB5B68
+   0x104CB5B58  LDR             W10, [X10,#0x10]
+
+XREF from=0x104CB630C type=1 iscode=0
+CALLER start=0x104CB623C end=0x104CB63A0 size=0x164 name=sub_104CB623C
+   0x104CB62F8  SUB             W10, W10, #1
+   0x104CB62FC  AND             W9, W10, W9
+   0x104CB6300  LDR             W9, [X11,W9,UXTW#2]
+   0x104CB6304  CMN             W9, #1
+   0x104CB6308  B.EQ            loc_104CB6334
+=> 0x104CB630C  ADRP            X10, #qword_10D580228@PAGE
+   0x104CB6310  LDR             X10, [X10,#qword_10D580228@PAGEOFF]
+   0x104CB6314  MOV             W11, #0x18
+   0x104CB6318  SMADDL          X9, W9, W11, X10
+   0x104CB631C  LDR             X12, [X9]
+   0x104CB6320  CMP             X12, X8
+   0x104CB6324  B.EQ            loc_104CB6338
+
+XREF from=0x104CB6310 type=3 iscode=0
+CALLER start=0x104CB623C end=0x104CB63A0 size=0x164 name=sub_104CB623C
+   0x104CB62FC  AND             W9, W10, W9
+   0x104CB6300  LDR             W9, [X11,W9,UXTW#2]
+   0x104CB6304  CMN             W9, #1
+   0x104CB6308  B.EQ            loc_104CB6334
+   0x104CB630C  ADRP            X10, #qword_10D580228@PAGE
+=> 0x104CB6310  LDR             X10, [X10,#qword_10D580228@PAGEOFF]
+   0x104CB6314  MOV             W11, #0x18
+   0x104CB6318  SMADDL          X9, W9, W11, X10
+   0x104CB631C  LDR             X12, [X9]
+   0x104CB6320  CMP             X12, X8
+   0x104CB6324  B.EQ            loc_104CB6338
+   0x104CB6328  LDR             W9, [X9,#0x10]
+
+XREF from=0x104CF69E0 type=1 iscode=0
+CALLER start=0x104CF665C end=0x104CF6C7C size=0x620 name=sub_104CF665C
+   0x104CF69CC  SUB             W10, W10, #1
+   0x104CF69D0  AND             W9, W10, W9
+   0x104CF69D4  LDR             W11, [X11,W9,UXTW#2]
+   0x104CF69D8  CMN             W11, #1
+   0x104CF69DC  B.EQ            loc_104CF6AB0
+=> 0x104CF69E0  ADRP            X9, #qword_10D580228@PAGE
+   0x104CF69E4  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CF69E8  MOV             W10, #0x18
+   0x104CF69EC  SMADDL          X11, W11, W10, X9
+   0x104CF69F0  LDR             X12, [X11]
+   0x104CF69F4  CMP             X12, X8
+   0x104CF69F8  B.EQ            loc_104CF6AA4
+
+XREF from=0x104CF69E4 type=3 iscode=0
+CALLER start=0x104CF665C end=0x104CF6C7C size=0x620 name=sub_104CF665C
+   0x104CF69D0  AND             W9, W10, W9
+   0x104CF69D4  LDR             W11, [X11,W9,UXTW#2]
+   0x104CF69D8  CMN             W11, #1
+   0x104CF69DC  B.EQ            loc_104CF6AB0
+   0x104CF69E0  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104CF69E4  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CF69E8  MOV             W10, #0x18
+   0x104CF69EC  SMADDL          X11, W11, W10, X9
+   0x104CF69F0  LDR             X12, [X11]
+   0x104CF69F4  CMP             X12, X8
+   0x104CF69F8  B.EQ            loc_104CF6AA4
+   0x104CF69FC  LDR             W11, [X11,#0x10]
+
+XREF from=0x104CF6D30 type=1 iscode=0
+CALLER start=0x104CF6C7C end=0x104CF79C8 size=0xD4C name=sub_104CF6C7C
+   0x104CF6D1C  SUB             W11, W11, #1
+   0x104CF6D20  AND             W10, W11, W10
+   0x104CF6D24  LDR             W12, [X12,W10,UXTW#2]
+   0x104CF6D28  CMN             W12, #1
+   0x104CF6D2C  B.EQ            loc_104CF6D6C
+=> 0x104CF6D30  ADRP            X10, #qword_10D580228@PAGE
+   0x104CF6D34  LDR             X10, [X10,#qword_10D580228@PAGEOFF]
+   0x104CF6D38  MOV             W11, #0x18
+   0x104CF6D3C  SMADDL          X12, W12, W11, X10
+   0x104CF6D40  LDR             X13, [X12]
+   0x104CF6D44  CMP             X13, X9
+   0x104CF6D48  B.EQ            loc_104CF6D5C
+
+XREF from=0x104CF6D34 type=3 iscode=0
+CALLER start=0x104CF6C7C end=0x104CF79C8 size=0xD4C name=sub_104CF6C7C
+   0x104CF6D20  AND             W10, W11, W10
+   0x104CF6D24  LDR             W12, [X12,W10,UXTW#2]
+   0x104CF6D28  CMN             W12, #1
+   0x104CF6D2C  B.EQ            loc_104CF6D6C
+   0x104CF6D30  ADRP            X10, #qword_10D580228@PAGE
+=> 0x104CF6D34  LDR             X10, [X10,#qword_10D580228@PAGEOFF]
+   0x104CF6D38  MOV             W11, #0x18
+   0x104CF6D3C  SMADDL          X12, W12, W11, X10
+   0x104CF6D40  LDR             X13, [X12]
+   0x104CF6D44  CMP             X13, X9
+   0x104CF6D48  B.EQ            loc_104CF6D5C
+   0x104CF6D4C  LDR             W12, [X12,#0x10]
+
+XREF from=0x104CF7B60 type=1 iscode=0
+CALLER start=0x104CF7A00 end=0x104CF7D7C size=0x37C name=sub_104CF7A00
+   0x104CF7B4C  SUB             W10, W10, #1
+   0x104CF7B50  AND             W9, W10, W9
+   0x104CF7B54  LDR             W11, [X11,W9,UXTW#2]
+   0x104CF7B58  CMN             W11, #1
+   0x104CF7B5C  B.EQ            loc_104CF7CD0
+=> 0x104CF7B60  ADRP            X9, #qword_10D580228@PAGE
+   0x104CF7B64  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CF7B68  MOV             W10, #0x18
+   0x104CF7B6C  SMADDL          X11, W11, W10, X9
+   0x104CF7B70  LDR             X12, [X11]
+   0x104CF7B74  CMP             X12, X8
+   0x104CF7B78  B.EQ            loc_104CF7CC4
+
+XREF from=0x104CF7B64 type=3 iscode=0
+CALLER start=0x104CF7A00 end=0x104CF7D7C size=0x37C name=sub_104CF7A00
+   0x104CF7B50  AND             W9, W10, W9
+   0x104CF7B54  LDR             W11, [X11,W9,UXTW#2]
+   0x104CF7B58  CMN             W11, #1
+   0x104CF7B5C  B.EQ            loc_104CF7CD0
+   0x104CF7B60  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104CF7B64  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CF7B68  MOV             W10, #0x18
+   0x104CF7B6C  SMADDL          X11, W11, W10, X9
+   0x104CF7B70  LDR             X12, [X11]
+   0x104CF7B74  CMP             X12, X8
+   0x104CF7B78  B.EQ            loc_104CF7CC4
+   0x104CF7B7C  LDR             W11, [X11,#0x10]
+
+XREF from=0x104CF7F98 type=1 iscode=0
+CALLER start=0x104CF7E08 end=0x104CF8208 size=0x400 name=sub_104CF7E08
+   0x104CF7F84  SUB             W10, W10, #1
+   0x104CF7F88  AND             W9, W10, W9
+   0x104CF7F8C  LDR             W11, [X11,W9,UXTW#2]
+   0x104CF7F90  CMN             W11, #1
+   0x104CF7F94  B.EQ            loc_104CF7FD8
+=> 0x104CF7F98  ADRP            X9, #qword_10D580228@PAGE
+   0x104CF7F9C  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CF7FA0  MOV             W10, #0x18
+   0x104CF7FA4  SMADDL          X11, W11, W10, X9
+   0x104CF7FA8  LDR             X12, [X11]
+   0x104CF7FAC  CMP             X12, X8
+   0x104CF7FB0  B.EQ            loc_104CF7FC4
+
+XREF from=0x104CF7F9C type=3 iscode=0
+CALLER start=0x104CF7E08 end=0x104CF8208 size=0x400 name=sub_104CF7E08
+   0x104CF7F88  AND             W9, W10, W9
+   0x104CF7F8C  LDR             W11, [X11,W9,UXTW#2]
+   0x104CF7F90  CMN             W11, #1
+   0x104CF7F94  B.EQ            loc_104CF7FD8
+   0x104CF7F98  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104CF7F9C  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CF7FA0  MOV             W10, #0x18
+   0x104CF7FA4  SMADDL          X11, W11, W10, X9
+   0x104CF7FA8  LDR             X12, [X11]
+   0x104CF7FAC  CMP             X12, X8
+   0x104CF7FB0  B.EQ            loc_104CF7FC4
+   0x104CF7FB4  LDR             W11, [X11,#0x10]
+
+XREF from=0x104CF8E20 type=1 iscode=0
+CALLER start=0x104CF8D2C end=0x104CF900C size=0x2E0 name=sub_104CF8D2C
+   0x104CF8E0C  SUB             W11, W11, #1
+   0x104CF8E10  AND             W9, W11, W9
+   0x104CF8E14  LDR             W10, [X10,W9,UXTW#2]
+   0x104CF8E18  CMN             W10, #1
+   0x104CF8E1C  B.EQ            loc_104CF8E50
+=> 0x104CF8E20  ADRP            X9, #qword_10D580228@PAGE
+   0x104CF8E24  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CF8E28  MOV             W11, #0x18
+   0x104CF8E2C  SMADDL          X10, W10, W11, X9
+   0x104CF8E30  LDR             X12, [X10]
+   0x104CF8E34  CMP             X12, X8
+   0x104CF8E38  B.EQ            loc_104CF8FF8
+
+XREF from=0x104CF8E24 type=3 iscode=0
+CALLER start=0x104CF8D2C end=0x104CF900C size=0x2E0 name=sub_104CF8D2C
+   0x104CF8E10  AND             W9, W11, W9
+   0x104CF8E14  LDR             W10, [X10,W9,UXTW#2]
+   0x104CF8E18  CMN             W10, #1
+   0x104CF8E1C  B.EQ            loc_104CF8E50
+   0x104CF8E20  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104CF8E24  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CF8E28  MOV             W11, #0x18
+   0x104CF8E2C  SMADDL          X10, W10, W11, X9
+   0x104CF8E30  LDR             X12, [X10]
+   0x104CF8E34  CMP             X12, X8
+   0x104CF8E38  B.EQ            loc_104CF8FF8
+   0x104CF8E3C  LDR             W10, [X10,#0x10]
+
+XREF from=0x104CF8F68 type=1 iscode=0
+CALLER start=0x104CF8D2C end=0x104CF900C size=0x2E0 name=sub_104CF8D2C
+   0x104CF8F54  SUB             W11, W11, #1
+   0x104CF8F58  AND             W9, W11, W9
+   0x104CF8F5C  LDR             W9, [X10,W9,UXTW#2]
+   0x104CF8F60  CMN             W9, #1
+   0x104CF8F64  B.EQ            loc_104CF8E98
+=> 0x104CF8F68  ADRP            X10, #qword_10D580228@PAGE
+   0x104CF8F6C  LDR             X10, [X10,#qword_10D580228@PAGEOFF]
+   0x104CF8F70  SMADDL          X9, W9, W24, X10
+   0x104CF8F74  LDR             X11, [X9]
+   0x104CF8F78  CMP             X11, X8
+   0x104CF8F7C  B.EQ            loc_104CF8E9C
+   0x104CF8F80  LDR             W9, [X9,#0x10]
+
+XREF from=0x104CF8F6C type=3 iscode=0
+CALLER start=0x104CF8D2C end=0x104CF900C size=0x2E0 name=sub_104CF8D2C
+   0x104CF8F58  AND             W9, W11, W9
+   0x104CF8F5C  LDR             W9, [X10,W9,UXTW#2]
+   0x104CF8F60  CMN             W9, #1
+   0x104CF8F64  B.EQ            loc_104CF8E98
+   0x104CF8F68  ADRP            X10, #qword_10D580228@PAGE
+=> 0x104CF8F6C  LDR             X10, [X10,#qword_10D580228@PAGEOFF]
+   0x104CF8F70  SMADDL          X9, W9, W24, X10
+   0x104CF8F74  LDR             X11, [X9]
+   0x104CF8F78  CMP             X11, X8
+   0x104CF8F7C  B.EQ            loc_104CF8E9C
+   0x104CF8F80  LDR             W9, [X9,#0x10]
+   0x104CF8F84  CMN             W9, #1
+
+XREF from=0x104CF910C type=1 iscode=0
+CALLER start=0x104CF900C end=0x104CF948C size=0x480 name=sub_104CF900C
+   0x104CF90F8  SUB             W11, W11, #1
+   0x104CF90FC  AND             W9, W11, W9
+   0x104CF9100  LDR             W10, [X10,W9,UXTW#2]
+   0x104CF9104  CMN             W10, #1
+   0x104CF9108  B.EQ            loc_104CF913C
+=> 0x104CF910C  ADRP            X9, #qword_10D580228@PAGE
+   0x104CF9110  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CF9114  MOV             W11, #0x18
+   0x104CF9118  SMADDL          X10, W10, W11, X9
+   0x104CF911C  LDR             X12, [X10]
+   0x104CF9120  CMP             X12, X8
+   0x104CF9124  B.EQ            loc_104CF9410
+
+XREF from=0x104CF9110 type=3 iscode=0
+CALLER start=0x104CF900C end=0x104CF948C size=0x480 name=sub_104CF900C
+   0x104CF90FC  AND             W9, W11, W9
+   0x104CF9100  LDR             W10, [X10,W9,UXTW#2]
+   0x104CF9104  CMN             W10, #1
+   0x104CF9108  B.EQ            loc_104CF913C
+   0x104CF910C  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104CF9110  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CF9114  MOV             W11, #0x18
+   0x104CF9118  SMADDL          X10, W10, W11, X9
+   0x104CF911C  LDR             X12, [X10]
+   0x104CF9120  CMP             X12, X8
+   0x104CF9124  B.EQ            loc_104CF9410
+   0x104CF9128  LDR             W10, [X10,#0x10]
+
+XREF from=0x104CF9250 type=1 iscode=0
+CALLER start=0x104CF900C end=0x104CF948C size=0x480 name=sub_104CF900C
+   0x104CF923C  SUB             W11, W11, #1
+   0x104CF9240  AND             W9, W11, W9
+   0x104CF9244  LDR             W9, [X10,W9,UXTW#2]
+   0x104CF9248  CMN             W9, #1
+   0x104CF924C  B.EQ            loc_104CF9180
+=> 0x104CF9250  ADRP            X10, #qword_10D580228@PAGE
+   0x104CF9254  LDR             X10, [X10,#qword_10D580228@PAGEOFF]
+   0x104CF9258  SMADDL          X9, W9, W25, X10
+   0x104CF925C  LDR             X11, [X9]
+   0x104CF9260  CMP             X11, X8
+   0x104CF9264  B.EQ            loc_104CF9184
+   0x104CF9268  LDR             W9, [X9,#0x10]
+
+XREF from=0x104CF9254 type=3 iscode=0
+CALLER start=0x104CF900C end=0x104CF948C size=0x480 name=sub_104CF900C
+   0x104CF9240  AND             W9, W11, W9
+   0x104CF9244  LDR             W9, [X10,W9,UXTW#2]
+   0x104CF9248  CMN             W9, #1
+   0x104CF924C  B.EQ            loc_104CF9180
+   0x104CF9250  ADRP            X10, #qword_10D580228@PAGE
+=> 0x104CF9254  LDR             X10, [X10,#qword_10D580228@PAGEOFF]
+   0x104CF9258  SMADDL          X9, W9, W25, X10
+   0x104CF925C  LDR             X11, [X9]
+   0x104CF9260  CMP             X11, X8
+   0x104CF9264  B.EQ            loc_104CF9184
+   0x104CF9268  LDR             W9, [X9,#0x10]
+   0x104CF926C  CMN             W9, #1
+
+XREF from=0x104CF9584 type=1 iscode=0
+CALLER start=0x104CF948C end=0x104CF9838 size=0x3AC name=sub_104CF948C
+   0x104CF9570  SUB             W10, W10, #1
+   0x104CF9574  AND             W9, W10, W9
+   0x104CF9578  LDR             W10, [X11,W9,UXTW#2]
+   0x104CF957C  CMN             W10, #1
+   0x104CF9580  B.EQ            loc_104CF95AC
+=> 0x104CF9584  ADRP            X9, #qword_10D580228@PAGE
+   0x104CF9588  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CF958C  MOV             W11, #0x18
+   0x104CF9590  SMADDL          X10, W10, W11, X9
+   0x104CF9594  LDR             X12, [X10]
+   0x104CF9598  CMP             X12, X8
+   0x104CF959C  B.EQ            loc_104CF95B0
+
+XREF from=0x104CF9588 type=3 iscode=0
+CALLER start=0x104CF948C end=0x104CF9838 size=0x3AC name=sub_104CF948C
+   0x104CF9574  AND             W9, W10, W9
+   0x104CF9578  LDR             W10, [X11,W9,UXTW#2]
+   0x104CF957C  CMN             W10, #1
+   0x104CF9580  B.EQ            loc_104CF95AC
+   0x104CF9584  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104CF9588  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CF958C  MOV             W11, #0x18
+   0x104CF9590  SMADDL          X10, W10, W11, X9
+   0x104CF9594  LDR             X12, [X10]
+   0x104CF9598  CMP             X12, X8
+   0x104CF959C  B.EQ            loc_104CF95B0
+   0x104CF95A0  LDR             W10, [X10,#0x10]
+
+XREF from=0x104CF9AC0 type=1 iscode=0
+CALLER start=0x104CF9A10 end=0x104CF9D0C size=0x2FC name=sub_104CF9A10
+   0x104CF9AAC  SUB             W10, W10, #1
+   0x104CF9AB0  AND             W9, W10, W9
+   0x104CF9AB4  LDR             W11, [X11,W9,UXTW#2]
+   0x104CF9AB8  CMN             W11, #1
+   0x104CF9ABC  B.EQ            loc_104CF9B0C
+=> 0x104CF9AC0  ADRP            X9, #qword_10D580228@PAGE
+   0x104CF9AC4  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CF9AC8  MOV             W10, #0x18
+   0x104CF9ACC  SMADDL          X11, W11, W10, X9
+   0x104CF9AD0  LDR             X12, [X11]
+   0x104CF9AD4  CMP             X12, X8
+   0x104CF9AD8  B.EQ            loc_104CF9AEC
+
+XREF from=0x104CF9AC4 type=3 iscode=0
+CALLER start=0x104CF9A10 end=0x104CF9D0C size=0x2FC name=sub_104CF9A10
+   0x104CF9AB0  AND             W9, W10, W9
+   0x104CF9AB4  LDR             W11, [X11,W9,UXTW#2]
+   0x104CF9AB8  CMN             W11, #1
+   0x104CF9ABC  B.EQ            loc_104CF9B0C
+   0x104CF9AC0  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104CF9AC4  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CF9AC8  MOV             W10, #0x18
+   0x104CF9ACC  SMADDL          X11, W11, W10, X9
+   0x104CF9AD0  LDR             X12, [X11]
+   0x104CF9AD4  CMP             X12, X8
+   0x104CF9AD8  B.EQ            loc_104CF9AEC
+   0x104CF9ADC  LDR             W11, [X11,#0x10]
+
+XREF from=0x104CFA198 type=1 iscode=0
+CALLER start=0x104CFA0CC end=0x104CFA228 size=0x15C name=sub_104CFA0CC
+   0x104CFA184  SUB             W10, W10, #1
+   0x104CFA188  AND             W9, W10, W9
+   0x104CFA18C  LDR             W10, [X11,W9,UXTW#2]
+   0x104CFA190  CMN             W10, #1
+   0x104CFA194  B.EQ            loc_104CFA1C0
+=> 0x104CFA198  ADRP            X9, #qword_10D580228@PAGE
+   0x104CFA19C  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CFA1A0  MOV             W11, #0x18
+   0x104CFA1A4  SMADDL          X10, W10, W11, X9
+   0x104CFA1A8  LDR             X12, [X10]
+   0x104CFA1AC  CMP             X12, X8
+   0x104CFA1B0  B.EQ            loc_104CFA1C4
+
+XREF from=0x104CFA19C type=3 iscode=0
+CALLER start=0x104CFA0CC end=0x104CFA228 size=0x15C name=sub_104CFA0CC
+   0x104CFA188  AND             W9, W10, W9
+   0x104CFA18C  LDR             W10, [X11,W9,UXTW#2]
+   0x104CFA190  CMN             W10, #1
+   0x104CFA194  B.EQ            loc_104CFA1C0
+   0x104CFA198  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104CFA19C  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CFA1A0  MOV             W11, #0x18
+   0x104CFA1A4  SMADDL          X10, W10, W11, X9
+   0x104CFA1A8  LDR             X12, [X10]
+   0x104CFA1AC  CMP             X12, X8
+   0x104CFA1B0  B.EQ            loc_104CFA1C4
+   0x104CFA1B4  LDR             W10, [X10,#0x10]
+
+XREF from=0x104CFB210 type=1 iscode=0
+CALLER start=0x104CFB17C end=0x104CFB530 size=0x3B4 name=sub_104CFB17C
+   0x104CFB1FC  SUB             W10, W10, #1
+   0x104CFB200  AND             W9, W10, W9
+   0x104CFB204  LDR             W10, [X11,W9,UXTW#2]
+   0x104CFB208  CMN             W10, #1
+   0x104CFB20C  B.EQ            loc_104CFB238
+=> 0x104CFB210  ADRP            X9, #qword_10D580228@PAGE
+   0x104CFB214  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CFB218  MOV             W11, #0x18
+   0x104CFB21C  SMADDL          X10, W10, W11, X9
+   0x104CFB220  LDR             X12, [X10]
+   0x104CFB224  CMP             X12, X8
+   0x104CFB228  B.EQ            loc_104CFB23C
+
+XREF from=0x104CFB214 type=3 iscode=0
+CALLER start=0x104CFB17C end=0x104CFB530 size=0x3B4 name=sub_104CFB17C
+   0x104CFB200  AND             W9, W10, W9
+   0x104CFB204  LDR             W10, [X11,W9,UXTW#2]
+   0x104CFB208  CMN             W10, #1
+   0x104CFB20C  B.EQ            loc_104CFB238
+   0x104CFB210  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104CFB214  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CFB218  MOV             W11, #0x18
+   0x104CFB21C  SMADDL          X10, W10, W11, X9
+   0x104CFB220  LDR             X12, [X10]
+   0x104CFB224  CMP             X12, X8
+   0x104CFB228  B.EQ            loc_104CFB23C
+   0x104CFB22C  LDR             W10, [X10,#0x10]
+
+XREF from=0x104CFB898 type=1 iscode=0
+CALLER start=0x104CFB7D0 end=0x104CFB8E4 size=0x114 name=sub_104CFB7D0
+   0x104CFB884  SUB             W10, W10, #1
+   0x104CFB888  AND             W9, W10, W9
+   0x104CFB88C  LDR             W10, [X11,W9,UXTW#2]
+   0x104CFB890  CMN             W10, #1
+   0x104CFB894  B.EQ            loc_104CFB8C0
+=> 0x104CFB898  ADRP            X9, #qword_10D580228@PAGE
+   0x104CFB89C  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CFB8A0  MOV             W11, #0x18
+   0x104CFB8A4  SMADDL          X10, W10, W11, X9
+   0x104CFB8A8  LDR             X12, [X10]
+   0x104CFB8AC  CMP             X12, X8
+   0x104CFB8B0  B.EQ            loc_104CFB8C4
+
+XREF from=0x104CFB89C type=3 iscode=0
+CALLER start=0x104CFB7D0 end=0x104CFB8E4 size=0x114 name=sub_104CFB7D0
+   0x104CFB888  AND             W9, W10, W9
+   0x104CFB88C  LDR             W10, [X11,W9,UXTW#2]
+   0x104CFB890  CMN             W10, #1
+   0x104CFB894  B.EQ            loc_104CFB8C0
+   0x104CFB898  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104CFB89C  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104CFB8A0  MOV             W11, #0x18
+   0x104CFB8A4  SMADDL          X10, W10, W11, X9
+   0x104CFB8A8  LDR             X12, [X10]
+   0x104CFB8AC  CMP             X12, X8
+   0x104CFB8B0  B.EQ            loc_104CFB8C4
+   0x104CFB8B4  LDR             W10, [X10,#0x10]
+
+XREF from=0x104CFE818 type=1 iscode=0
+CALLER start=0x104CFE570 end=0x104CFF33C size=0xDCC name=sub_104CFE570
+   0x104CFE800  ADRL            X1, off_10BDCE8A0; "l"
+   0x104CFE808  BL              sub_101071CF0
+   0x104CFE80C  STR             X19, [SP,#0x110+__dst]
+   0x104CFE810  ADD             X8, SP, #0x110+__dst
+   0x104CFE814  STP             X24, X8, [SP,#0x110+var_A8]
+=> 0x104CFE818  ADRL            X0, qword_10D580228
+   0x104CFE820  ADD             X1, SP, #0x110+var_A8
+   0x104CFE824  MOV             X2, #0
+   0x104CFE828  BL              sub_104D7DE20
+   0x104CFE82C  LDR             X0, [X19,#8]
+   0x104CFE830  BL              _luaL_openlibs
+   0x104CFE834  ADRP            X22, #dword_10D5802C0@PAGE
+
+XREF from=0x104D00404 type=1 iscode=0
+CALLER start=0x104D0026C end=0x104D00990 size=0x724 name=sub_104D0026C
+   0x104D003F0  ADRP            X9, #dword_10D58031C@PAGE
+   0x104D003F4  STR             W8, [X9,#dword_10D58031C@PAGEOFF]
+   0x104D003F8  LDR             X0, [X19,#8]
+   0x104D003FC  BL              _lua_close
+   0x104D00400  LDR             X1, [X19,#8]
+=> 0x104D00404  ADRL            X0, qword_10D580228
+   0x104D0040C  BL              sub_104D7E678
+   0x104D00410  LDR             X0, [X19,#0x1B8]
+   0x104D00414  CBZ             X0, loc_104D00420
+   0x104D00418  BL              sub_104D0AA40
+   0x104D0041C  BL              __ZdlPv; operator delete(void *)
+   0x104D00420  LDR             X20, [X19,#0x1C0]
+
+XREF from=0x104D00C80 type=1 iscode=0
+CALLER start=0x104D009AC end=0x104D00EB8 size=0x50C name=sub_104D009AC
+   0x104D00C6C  SUB             W11, W11, #1
+   0x104D00C70  AND             W9, W11, W9
+   0x104D00C74  LDR             W9, [X10,W9,UXTW#2]
+   0x104D00C78  CMN             W9, #1
+   0x104D00C7C  B.EQ            loc_104D00CA4
+=> 0x104D00C80  ADRP            X10, #qword_10D580228@PAGE
+   0x104D00C84  LDR             X10, [X10,#qword_10D580228@PAGEOFF]
+   0x104D00C88  SMADDL          X9, W9, W27, X10
+   0x104D00C8C  LDR             X11, [X9]
+   0x104D00C90  CMP             X11, X8
+   0x104D00C94  B.EQ            loc_104D00CA8
+   0x104D00C98  LDR             W9, [X9,#0x10]
+
+XREF from=0x104D00C84 type=3 iscode=0
+CALLER start=0x104D009AC end=0x104D00EB8 size=0x50C name=sub_104D009AC
+   0x104D00C70  AND             W9, W11, W9
+   0x104D00C74  LDR             W9, [X10,W9,UXTW#2]
+   0x104D00C78  CMN             W9, #1
+   0x104D00C7C  B.EQ            loc_104D00CA4
+   0x104D00C80  ADRP            X10, #qword_10D580228@PAGE
+=> 0x104D00C84  LDR             X10, [X10,#qword_10D580228@PAGEOFF]
+   0x104D00C88  SMADDL          X9, W9, W27, X10
+   0x104D00C8C  LDR             X11, [X9]
+   0x104D00C90  CMP             X11, X8
+   0x104D00C94  B.EQ            loc_104D00CA8
+   0x104D00C98  LDR             W9, [X9,#0x10]
+   0x104D00C9C  CMN             W9, #1
+
+XREF from=0x104D09450 type=1 iscode=0
+CALLER start=0x104D0939C end=0x104D0985C size=0x4C0 name=sub_104D0939C
+   0x104D0943C  SUB             W10, W10, #1
+   0x104D09440  AND             W9, W10, W9
+   0x104D09444  LDR             W9, [X11,W9,UXTW#2]
+   0x104D09448  CMN             W9, #1
+   0x104D0944C  B.EQ            loc_104D094B8
+=> 0x104D09450  ADRP            X10, #qword_10D580228@PAGE
+   0x104D09454  LDR             X10, [X10,#qword_10D580228@PAGEOFF]
+   0x104D09458  MOV             W11, #0x18
+   0x104D0945C  SMADDL          X9, W9, W11, X10
+   0x104D09460  LDR             X12, [X9]
+   0x104D09464  CMP             X12, X8
+   0x104D09468  B.EQ            loc_104D0947C
+
+XREF from=0x104D09454 type=3 iscode=0
+CALLER start=0x104D0939C end=0x104D0985C size=0x4C0 name=sub_104D0939C
+   0x104D09440  AND             W9, W10, W9
+   0x104D09444  LDR             W9, [X11,W9,UXTW#2]
+   0x104D09448  CMN             W9, #1
+   0x104D0944C  B.EQ            loc_104D094B8
+   0x104D09450  ADRP            X10, #qword_10D580228@PAGE
+=> 0x104D09454  LDR             X10, [X10,#qword_10D580228@PAGEOFF]
+   0x104D09458  MOV             W11, #0x18
+   0x104D0945C  SMADDL          X9, W9, W11, X10
+   0x104D09460  LDR             X12, [X9]
+   0x104D09464  CMP             X12, X8
+   0x104D09468  B.EQ            loc_104D0947C
+   0x104D0946C  LDR             W9, [X9,#0x10]
+
+XREF from=0x104D09B2C type=1 iscode=0
+CALLER start=0x104D0985C end=0x104D0A0BC size=0x860 name=sub_104D0985C
+   0x104D09B18  SUB             W11, W11, #1
+   0x104D09B1C  AND             W9, W11, W9
+   0x104D09B20  LDR             W10, [X10,W9,UXTW#2]
+   0x104D09B24  CMN             W10, #1
+   0x104D09B28  B.EQ            loc_104D09B54
+=> 0x104D09B2C  ADRP            X9, #qword_10D580228@PAGE
+   0x104D09B30  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104D09B34  MOV             W12, #0x18
+   0x104D09B38  SMADDL          X10, W10, W12, X9
+   0x104D09B3C  LDR             X11, [X10]
+   0x104D09B40  CMP             X11, X8
+   0x104D09B44  B.EQ            loc_104D09B58
+
+XREF from=0x104D09B30 type=3 iscode=0
+CALLER start=0x104D0985C end=0x104D0A0BC size=0x860 name=sub_104D0985C
+   0x104D09B1C  AND             W9, W11, W9
+   0x104D09B20  LDR             W10, [X10,W9,UXTW#2]
+   0x104D09B24  CMN             W10, #1
+   0x104D09B28  B.EQ            loc_104D09B54
+   0x104D09B2C  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104D09B30  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104D09B34  MOV             W12, #0x18
+   0x104D09B38  SMADDL          X10, W10, W12, X9
+   0x104D09B3C  LDR             X11, [X10]
+   0x104D09B40  CMP             X11, X8
+   0x104D09B44  B.EQ            loc_104D09B58
+   0x104D09B48  LDR             W10, [X10,#0x10]
+
+XREF from=0x104D10598 type=1 iscode=0
+CALLER start=0x104D1050C end=0x104D10690 size=0x184 name=sub_104D1050C
+   0x104D10584  SUB             W10, W10, #1
+   0x104D10588  AND             W9, W10, W9
+   0x104D1058C  LDR             W10, [X11,W9,UXTW#2]
+   0x104D10590  CMN             W10, #1
+   0x104D10594  B.EQ            loc_104D105E0
+=> 0x104D10598  ADRP            X9, #qword_10D580228@PAGE
+   0x104D1059C  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104D105A0  MOV             W11, #0x18
+   0x104D105A4  SMADDL          X10, W10, W11, X9
+   0x104D105A8  LDR             X12, [X10]
+   0x104D105AC  CMP             X12, X8
+   0x104D105B0  B.EQ            loc_104D105C4
+
+XREF from=0x104D1059C type=3 iscode=0
+CALLER start=0x104D1050C end=0x104D10690 size=0x184 name=sub_104D1050C
+   0x104D10588  AND             W9, W10, W9
+   0x104D1058C  LDR             W10, [X11,W9,UXTW#2]
+   0x104D10590  CMN             W10, #1
+   0x104D10594  B.EQ            loc_104D105E0
+   0x104D10598  ADRP            X9, #qword_10D580228@PAGE
+=> 0x104D1059C  LDR             X9, [X9,#qword_10D580228@PAGEOFF]
+   0x104D105A0  MOV             W11, #0x18
+   0x104D105A4  SMADDL          X10, W10, W11, X9
+   0x104D105A8  LDR             X12, [X10]
+   0x104D105AC  CMP             X12, X8
+   0x104D105B0  B.EQ            loc_104D105C4
+   0x104D105B4  LDR             W10, [X10,#0x10]
+XREFS_OMITTED=136
+
+## SUMMARY
+FUNCTION_TARGETS=10
+GLOBAL_TARGETS=3
+OWNER_VTABLE_METHOD_COUNT=9
+FUNCTION_RENAMES=0
+COMMENTS_ADDED=0
+BYTES_PATCHED=0
+TYPE_INFO_CHANGED=NO
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+LUA_API_CALLED=NO
+RUN_STATUS=PASS
