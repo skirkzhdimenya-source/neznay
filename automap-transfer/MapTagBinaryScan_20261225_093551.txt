@@ -1,0 +1,344 @@
+SILVER PALACE MAP TAG BINARY SCAN
+RUN_STATUS=STARTED
+BINARY=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+BINARY_SIZE=223521760
+BINARY_SHA256=978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b
+BUNDLE_VERSION=1001.0.1
+BUNDLE_BUILD=1
+BUNDLE_EXECUTABLE=SilverPalaceClient
+
+RUNNING_PROCESSES
+67060 /Users/denisrazu /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+1675 /opt/homebrew/Ce /opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/Resources/Python.app/Contents/MacOS/Python - /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/Info.plist
+
+MACH_O_HEADER
+CPU_TYPE=0x0100000C
+CPU_SUBTYPE=0x00000000
+LOAD_COMMANDS=101
+MACHO_UUID=149022EB5FDB350F8818F8AB7AE9DAA0
+SEGMENT=__PAGEZERO VM=0x0 VM_SIZE=0x100000000 FILE=0x0 FILE_SIZE=0x0
+SEGMENT=__TEXT VM=0x100000000 VM_SIZE=0xB580000 FILE=0x0 FILE_SIZE=0xB580000
+SEGMENT=__DATA_CONST VM=0x10B580000 VM_SIZE=0x19D0000 FILE=0xB580000 FILE_SIZE=0x19D0000
+SEGMENT=__DATA VM=0x10CF50000 VM_SIZE=0x690000 FILE=0xCF50000 FILE_SIZE=0x1B0000
+SEGMENT=__LINKEDIT VM=0x10D5E0000 VM_SIZE=0x42C000 FILE=0xD100000 FILE_SIZE=0x42ABE0
+
+STRING_MATCHES
+
+TARGET=C_MapTagTable HITS=0
+  NO_MATCH
+
+TARGET=MapTagTable HITS=0
+  NO_MATCH
+
+TARGET=ShowInBigMap HITS=0
+  NO_MATCH
+
+TARGET=ShowInMiniMap HITS=1
+  ENCODING=ASCII FILE_OFFSET=0xA3D272F VM_ADDRESS=0x10A3D272F
+    NEARBY_STRING=SPLERuntimeCellObjectMapping
+    NEARBY_STRING=ESPLERuntimeCellState
+    NEARBY_STRING=SPLERuntimeCellDebugInfo
+    NEARBY_STRING=ESPLERuntimeState
+    NEARBY_STRING=SourceWorldID
+    NEARBY_STRING=bIsDefaultCell
+    NEARBY_STRING=bIsDynamicCell
+    NEARBY_STRING=bIsDefaultCellLoaded
+    NEARBY_STRING=bShowInMiniMap
+    NEARBY_STRING=InstanceBySystemMap
+    NEARBY_STRING=InstanceBySystemMap_Key
+    NEARBY_STRING=UpdateSystemMap
+
+TARGET=ZoomType HITS=0
+  NO_MATCH
+
+TARGET=TagType HITS=25
+  ENCODING=ASCII FILE_OFFSET=0xA36F7A5 VM_ADDRESS=0x10A36F7A5
+    NEARBY_STRING=suleBeginOverlap
+    NEARBY_STRING=OnMyCapsuleEndOverlap
+    NEARBY_STRING=SpawnedBoxes
+    NEARBY_STRING=DuctActorType
+    NEARBY_STRING=DuctStateType
+    NEARBY_STRING=DelayExitTimer
+    NEARBY_STRING=DelayEnterTimer
+    NEARBY_STRING=DuctHeight
+    NEARBY_STRING=DuctRadius
+    NEARBY_STRING=ESPDuctActorType
+    NEARBY_STRING=ESPDuctMapTagType
+    NEARBY_STRING=ESPDuctExitType
+  ENCODING=ASCII FILE_OFFSET=0xA36FF5B VM_ADDRESS=0x10A36FF5B
+    NEARBY_STRING=ompleted
+    NEARBY_STRING=OnScopeClosed
+    NEARBY_STRING=OnOwnerTeardownStarted
+    NEARBY_STRING=UIManager
+    NEARBY_STRING=ESPDuctActorType::SmallVertical
+    NEARBY_STRING=ESPDuctActorType::MediumVertical
+    NEARBY_STRING=ESPDuctActorType::Horizontal
+    NEARBY_STRING=ESPDuctMapTagType::VerticalLowLevel
+    NEARBY_STRING=ESPDuctMapTagType::VerticalMediumLevel
+    NEARBY_STRING=ESPDuctMapTagType::VerticalHighLevel
+    NEARBY_STRING=ESPDuctMapTagType::Horizontal
+    NEARBY_STRING=ESPDuctExitType::Invalid
+  ENCODING=ASCII FILE_OFFSET=0xA36FF7F VM_ADDRESS=0x10A36FF7F
+    NEARBY_STRING=wnStarted
+    NEARBY_STRING=UIManager
+    NEARBY_STRING=ESPDuctActorType::SmallVertical
+    NEARBY_STRING=ESPDuctActorType::MediumVertical
+    NEARBY_STRING=ESPDuctActorType::Horizontal
+    NEARBY_STRING=ESPDuctMapTagType::VerticalLowLevel
+    NEARBY_STRING=ESPDuctMapTagType::VerticalMediumLevel
+    NEARBY_STRING=ESPDuctMapTagType::VerticalHighLevel
+    NEARBY_STRING=ESPDuctMapTagType::Horizontal
+    NEARBY_STRING=ESPDuctExitType::Invalid
+    NEARBY_STRING=ESPDuctExitType::NormalExit
+    NEARBY_STRING=ESPDuctExitType::MidwayExit
+  ENCODING=ASCII FILE_OFFSET=0xA36FFA6 VM_ADDRESS=0x10A36FFA6
+    NEARBY_STRING=mallVertical
+    NEARBY_STRING=ESPDuctActorType::MediumVertical
+    NEARBY_STRING=ESPDuctActorType::Horizontal
+    NEARBY_STRING=ESPDuctMapTagType::VerticalLowLevel
+    NEARBY_STRING=ESPDuctMapTagType::VerticalMediumLevel
+    NEARBY_STRING=ESPDuctMapTagType::VerticalHighLevel
+    NEARBY_STRING=ESPDuctMapTagType::Horizontal
+    NEARBY_STRING=ESPDuctExitType::Invalid
+    NEARBY_STRING=ESPDuctExitType::NormalExit
+    NEARBY_STRING=ESPDuctExitType::MidwayExit
+    NEARBY_STRING=ESPDuctStateType::Invalid
+    NEARBY_STRING=ESPDuctStateType::Active
+  ENCODING=ASCII FILE_OFFSET=0xA36FFCB VM_ADDRESS=0x10A36FFCB
+    NEARBY_STRING=Vertical
+    NEARBY_STRING=ESPDuctActorType::Horizontal
+    NEARBY_STRING=ESPDuctMapTagType::VerticalLowLevel
+    NEARBY_STRING=ESPDuctMapTagType::VerticalMediumLevel
+    NEARBY_STRING=ESPDuctMapTagType::VerticalHighLevel
+    NEARBY_STRING=ESPDuctMapTagType::Horizontal
+    NEARBY_STRING=ESPDuctExitType::Invalid
+    NEARBY_STRING=ESPDuctExitType::NormalExit
+    NEARBY_STRING=ESPDuctExitType::MidwayExit
+    NEARBY_STRING=ESPDuctStateType::Invalid
+    NEARBY_STRING=ESPDuctStateType::Active
+    NEARBY_STRING=ESPDuctStateType::TriggerEnter
+  ENCODING=ASCII FILE_OFFSET=0xA39023B VM_ADDRESS=0x10A39023B
+    NEARBY_STRING=equirement
+    NEARBY_STRING=ESPBattleRoundType
+    NEARBY_STRING=ESPPositionalZoneType
+    NEARBY_STRING=ESPPositionalGridType
+    NEARBY_STRING=ESPMonsterMovePolicy
+    NEARBY_STRING=ESPMoveAroundDirection
+    NEARBY_STRING=EStunProcessType
+    NEARBY_STRING=EMonsterIDType
+    NEARBY_STRING=EForbiddenTagType
+    NEARBY_STRING=ETagTargetType
+    NEARBY_STRING=ESpawnDeviceActiveType
+    NEARBY_STRING=SPMonsterSpawnGroupID
+  ENCODING=ASCII FILE_OFFSET=0xA3929C5 VM_ADDRESS=0x10A3929C5
+    NEARBY_STRING=ESPMoveAroundDirection::Right
+    NEARBY_STRING=EStunProcessType::StrikeOverload
+    NEARBY_STRING=EStunProcessType::ThreePhaseStun
+    NEARBY_STRING=EMonsterIDType::eArche
+    NEARBY_STRING=EMonsterIDType::eInstance
+    NEARBY_STRING=EForbiddenTagType::None
+    NEARBY_STRING=EForbiddenTagType::Skill
+    NEARBY_STRING=EForbiddenTagType::Move
+    NEARBY_STRING=EForbiddenTagType::Input
+    NEARBY_STRING=ETagTargetType::Self
+    NEARBY_STRING=ETagTargetType::Monster
+    NEARBY_STRING=ETagTargetType::Player
+  ENCODING=ASCII FILE_OFFSET=0xA3929DD VM_ADDRESS=0x10A3929DD
+    NEARBY_STRING=ion::Right
+    NEARBY_STRING=EStunProcessType::StrikeOverload
+    NEARBY_STRING=EStunProcessType::ThreePhaseStun
+    NEARBY_STRING=EMonsterIDType::eArche
+    NEARBY_STRING=EMonsterIDType::eInstance
+    NEARBY_STRING=EForbiddenTagType::None
+    NEARBY_STRING=EForbiddenTagType::Skill
+    NEARBY_STRING=EForbiddenTagType::Move
+    NEARBY_STRING=EForbiddenTagType::Input
+    NEARBY_STRING=ETagTargetType::Self
+    NEARBY_STRING=ETagTargetType::Monster
+    NEARBY_STRING=ETagTargetType::Player
+  ENCODING=ASCII FILE_OFFSET=0xA3929F6 VM_ADDRESS=0x10A3929F6
+    NEARBY_STRING=pe::StrikeOverload
+    NEARBY_STRING=EStunProcessType::ThreePhaseStun
+    NEARBY_STRING=EMonsterIDType::eArche
+    NEARBY_STRING=EMonsterIDType::eInstance
+    NEARBY_STRING=EForbiddenTagType::None
+    NEARBY_STRING=EForbiddenTagType::Skill
+    NEARBY_STRING=EForbiddenTagType::Move
+    NEARBY_STRING=EForbiddenTagType::Input
+    NEARBY_STRING=ETagTargetType::Self
+    NEARBY_STRING=ETagTargetType::Monster
+    NEARBY_STRING=ETagTargetType::Player
+    NEARBY_STRING=ESpawnDeviceActiveType::None
+  ENCODING=ASCII FILE_OFFSET=0xA392A0E VM_ADDRESS=0x10A392A0E
+    NEARBY_STRING=ProcessType::ThreePhaseStun
+    NEARBY_STRING=EMonsterIDType::eArche
+    NEARBY_STRING=EMonsterIDType::eInstance
+    NEARBY_STRING=EForbiddenTagType::None
+    NEARBY_STRING=EForbiddenTagType::Skill
+    NEARBY_STRING=EForbiddenTagType::Move
+    NEARBY_STRING=EForbiddenTagType::Input
+    NEARBY_STRING=ETagTargetType::Self
+    NEARBY_STRING=ETagTargetType::Monster
+    NEARBY_STRING=ETagTargetType::Player
+    NEARBY_STRING=ESpawnDeviceActiveType::None
+    NEARBY_STRING=ESpawnDeviceActiveType::FinishSpawnDevice
+  ENCODING=ASCII FILE_OFFSET=0xA4ACE15 VM_ADDRESS=0x10A4ACE15
+    NEARBY_STRING=gCurve
+    NEARBY_STRING=StartZMappingSegments
+    NEARBY_STRING=EndZMappingSegments
+    NEARBY_STRING=ZMappingSimplifyAngleTolerance
+    NEARBY_STRING=EaseInOutExponent
+    NEARBY_STRING=EdgeWidth
+    NEARBY_STRING=SplineSegmentAngle
+    NEARBY_STRING=SplineSegmentAngle_Key
+    NEARBY_STRING=EPCGCustomTagType
+    NEARBY_STRING=EPCGBuildingTagType
+    NEARBY_STRING=EPCGMergeCollisionTagType
+    NEARBY_STRING=ERoofMergeCollisionMode
+  ENCODING=ASCII FILE_OFFSET=0xA4ACE29 VM_ADDRESS=0x10A4ACE29
+    NEARBY_STRING=Segments
+    NEARBY_STRING=EndZMappingSegments
+    NEARBY_STRING=ZMappingSimplifyAngleTolerance
+    NEARBY_STRING=EaseInOutExponent
+    NEARBY_STRING=EdgeWidth
+    NEARBY_STRING=SplineSegmentAngle
+    NEARBY_STRING=SplineSegmentAngle_Key
+    NEARBY_STRING=EPCGCustomTagType
+    NEARBY_STRING=EPCGBuildingTagType
+    NEARBY_STRING=EPCGMergeCollisionTagType
+    NEARBY_STRING=ERoofMergeCollisionMode
+    NEARBY_STRING=EPCGRoadType::Street
+  ENCODING=ASCII FILE_OFFSET=0xA4ACE43 VM_ADDRESS=0x10A4ACE43
+    NEARBY_STRING=ZMappingSimplifyAngleTolerance
+    NEARBY_STRING=EaseInOutExponent
+    NEARBY_STRING=EdgeWidth
+    NEARBY_STRING=SplineSegmentAngle
+    NEARBY_STRING=SplineSegmentAngle_Key
+    NEARBY_STRING=EPCGCustomTagType
+    NEARBY_STRING=EPCGBuildingTagType
+    NEARBY_STRING=EPCGMergeCollisionTagType
+    NEARBY_STRING=ERoofMergeCollisionMode
+    NEARBY_STRING=EPCGRoadType::Street
+    NEARBY_STRING=EPCGRoadType::Sidewalk
+    NEARBY_STRING=EPCGRoadType::OverrideMesh
+  ENCODING=ASCII FILE_OFFSET=0xA4AD171 VM_ADDRESS=0x10A4AD171
+    NEARBY_STRING=ZMappingMode::PowerEase
+    NEARBY_STRING=ESubSplineZMappingMode::SinusoidalEase
+    NEARBY_STRING=ESubSplineZMappingMode::PowerEaseCustomMix
+    NEARBY_STRING=ESubSplineZMappingMode::CustomZMappingCurve
+    NEARBY_STRING=EPCGCustomTagType::Blank
+    NEARBY_STRING=EPCGCustomTagType::SpecialCorner
+    NEARBY_STRING=EPCGCustomTagType::SpecialPillar
+    NEARBY_STRING=EPCGCustomTagType::Non_MergeCollision
+    NEARBY_STRING=EPCGBuildingTagType::None
+    NEARBY_STRING=EPCGBuildingTagType::Indoor
+    NEARBY_STRING=EPCGMergeCollisionTagType::Roof_MergeCollision
+    NEARBY_STRING=ERoofMergeCollisionMode::Cube_SameDir
+  ENCODING=ASCII FILE_OFFSET=0xA4AD18A VM_ADDRESS=0x10A4AD18A
+    NEARBY_STRING=SubSplineZMappingMode::SinusoidalEase
+    NEARBY_STRING=ESubSplineZMappingMode::PowerEaseCustomMix
+    NEARBY_STRING=ESubSplineZMappingMode::CustomZMappingCurve
+    NEARBY_STRING=EPCGCustomTagType::Blank
+    NEARBY_STRING=EPCGCustomTagType::SpecialCorner
+    NEARBY_STRING=EPCGCustomTagType::SpecialPillar
+    NEARBY_STRING=EPCGCustomTagType::Non_MergeCollision
+    NEARBY_STRING=EPCGBuildingTagType::None
+    NEARBY_STRING=EPCGBuildingTagType::Indoor
+    NEARBY_STRING=EPCGMergeCollisionTagType::Roof_MergeCollision
+    NEARBY_STRING=ERoofMergeCollisionMode::Cube_SameDir
+    NEARBY_STRING=ERoofMergeCollisionMode::Cube_SameDir_SameMesh
+  ENCODING=ASCII FILE_OFFSET=0xA4AD1AB VM_ADDRESS=0x10A4AD1AB
+    NEARBY_STRING=ESubSplineZMappingMode::PowerEaseCustomMix
+    NEARBY_STRING=ESubSplineZMappingMode::CustomZMappingCurve
+    NEARBY_STRING=EPCGCustomTagType::Blank
+    NEARBY_STRING=EPCGCustomTagType::SpecialCorner
+    NEARBY_STRING=EPCGCustomTagType::SpecialPillar
+    NEARBY_STRING=EPCGCustomTagType::Non_MergeCollision
+    NEARBY_STRING=EPCGBuildingTagType::None
+    NEARBY_STRING=EPCGBuildingTagType::Indoor
+    NEARBY_STRING=EPCGMergeCollisionTagType::Roof_MergeCollision
+    NEARBY_STRING=ERoofMergeCollisionMode::Cube_SameDir
+    NEARBY_STRING=ERoofMergeCollisionMode::Cube_SameDir_SameMesh
+    NEARBY_STRING=ERoofMergeCollisionMode::Cube
+  ENCODING=ASCII FILE_OFFSET=0xA4AD1CC VM_ADDRESS=0x10A4AD1CC
+    NEARBY_STRING=rEaseCustomMix
+    NEARBY_STRING=ESubSplineZMappingMode::CustomZMappingCurve
+    NEARBY_STRING=EPCGCustomTagType::Blank
+    NEARBY_STRING=EPCGCustomTagType::SpecialCorner
+    NEARBY_STRING=EPCGCustomTagType::SpecialPillar
+    NEARBY_STRING=EPCGCustomTagType::Non_MergeCollision
+    NEARBY_STRING=EPCGBuildingTagType::None
+    NEARBY_STRING=EPCGBuildingTagType::Indoor
+    NEARBY_STRING=EPCGMergeCollisionTagType::Roof_MergeCollision
+    NEARBY_STRING=ERoofMergeCollisionMode::Cube_SameDir
+    NEARBY_STRING=ERoofMergeCollisionMode::Cube_SameDir_SameMesh
+    NEARBY_STRING=ERoofMergeCollisionMode::Cube
+  ENCODING=ASCII FILE_OFFSET=0xA4AD1F4 VM_ADDRESS=0x10A4AD1F4
+    NEARBY_STRING=ustomZMappingCurve
+    NEARBY_STRING=EPCGCustomTagType::Blank
+    NEARBY_STRING=EPCGCustomTagType::SpecialCorner
+    NEARBY_STRING=EPCGCustomTagType::SpecialPillar
+    NEARBY_STRING=EPCGCustomTagType::Non_MergeCollision
+    NEARBY_STRING=EPCGBuildingTagType::None
+    NEARBY_STRING=EPCGBuildingTagType::Indoor
+    NEARBY_STRING=EPCGMergeCollisionTagType::Roof_MergeCollision
+    NEARBY_STRING=ERoofMergeCollisionMode::Cube_SameDir
+    NEARBY_STRING=ERoofMergeCollisionMode::Cube_SameDir_SameMesh
+    NEARBY_STRING=ERoofMergeCollisionMode::Cube
+    NEARBY_STRING=ERoofMergeCollisionMode::None
+  ENCODING=ASCII FILE_OFFSET=0xA4AD20E VM_ADDRESS=0x10A4AD20E
+    NEARBY_STRING=tomTagType::Blank
+    NEARBY_STRING=EPCGCustomTagType::SpecialCorner
+    NEARBY_STRING=EPCGCustomTagType::SpecialPillar
+    NEARBY_STRING=EPCGCustomTagType::Non_MergeCollision
+    NEARBY_STRING=EPCGBuildingTagType::None
+    NEARBY_STRING=EPCGBuildingTagType::Indoor
+    NEARBY_STRING=EPCGMergeCollisionTagType::Roof_MergeCollision
+    NEARBY_STRING=ERoofMergeCollisionMode::Cube_SameDir
+    NEARBY_STRING=ERoofMergeCollisionMode::Cube_SameDir_SameMesh
+    NEARBY_STRING=ERoofMergeCollisionMode::Cube
+    NEARBY_STRING=ERoofMergeCollisionMode::None
+    NEARBY_STRING=PCGDynamicComboBox
+  ENCODING=ASCII FILE_OFFSET=0xA4AD230 VM_ADDRESS=0x10A4AD230
+    NEARBY_STRING=e::SpecialCorner
+    NEARBY_STRING=EPCGCustomTagType::SpecialPillar
+    NEARBY_STRING=EPCGCustomTagType::Non_MergeCollision
+    NEARBY_STRING=EPCGBuildingTagType::None
+    NEARBY_STRING=EPCGBuildingTagType::Indoor
+    NEARBY_STRING=EPCGMergeCollisionTagType::Roof_MergeCollision
+    NEARBY_STRING=ERoofMergeCollisionMode::Cube_SameDir
+    NEARBY_STRING=ERoofMergeCollisionMode::Cube_SameDir_SameMesh
+    NEARBY_STRING=ERoofMergeCollisionMode::Cube
+    NEARBY_STRING=ERoofMergeCollisionMode::None
+    NEARBY_STRING=PCGDynamicComboBox
+    NEARBY_STRING=SelectedFolder
+  ENCODING=UTF16LE FILE_OFFSET=0xADE7B84 VM_ADDRESS=0x10ADE7B84
+  ENCODING=UTF16LE FILE_OFFSET=0xADFA58C VM_ADDRESS=0x10ADFA58C
+  ENCODING=UTF16LE FILE_OFFSET=0xB0D81FA VM_ADDRESS=0x10B0D81FA
+  ENCODING=UTF16LE FILE_OFFSET=0xB0D8222 VM_ADDRESS=0x10B0D8222
+  ENCODING=UTF16LE FILE_OFFSET=0xB0D8256 VM_ADDRESS=0x10B0D8256
+
+TARGET=BuildBigMapSystemData HITS=0
+  NO_MATCH
+
+TARGET=HandleAllQueueTag HITS=0
+  NO_MATCH
+
+TARGET=SetTagNotifyMap HITS=0
+  NO_MATCH
+
+TARGET=GetMiniMapTagData HITS=0
+  NO_MATCH
+
+TARGET=OnSetMapTagNotify HITS=0
+  NO_MATCH
+
+TARGET=VitalCollection HITS=0
+  NO_MATCH
+
+SUMMARY
+TOTAL_STRING_HITS=26
+MEMORY_MODIFIED=False
+GAME_FILES_MODIFIED=False
+RESULT=READ_ONLY_BINARY_SCAN_COMPLETE
+RUN_STATUS=PASS
