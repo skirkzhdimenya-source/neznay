@@ -258,8 +258,9 @@ static (bool SignatureValid, byte Version, byte Format, bool LuacDataValid,
     if (bytes.Length < 32)
         throw new InvalidDataException("Lua chunk is shorter than its 32-byte header.");
 
+    ReadOnlySpan<byte> luacSignature = [0x1B, 0x4C, 0x75, 0x61];
     ReadOnlySpan<byte> luacData = [0x19, 0x93, 0x0D, 0x0A, 0x1A, 0x0A];
-    var signatureValid = bytes.AsSpan(0, 4).SequenceEqual([0x1B, 0x4C, 0x75, 0x61]);
+    var signatureValid = bytes.AsSpan(0, 4).SequenceEqual(luacSignature);
     var dataValid = bytes.AsSpan(6, 6).SequenceEqual(luacData);
     var version = bytes[4];
     var format = bytes[5];
