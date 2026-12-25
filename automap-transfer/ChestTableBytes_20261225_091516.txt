@@ -1,0 +1,737 @@
+RUN_STATUS=PASS
+LOCAL_PROJECT=/Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/ChestTableBytes_20261225_091516
+SILVER PALACE TABLE BINARY CONTEXT DUMP
+DEFAULT_KEY_VALIDATION=PASS
+DEFAULT_KEY_FINGERPRINT=CEFEE79F9788A6A967ADF4CF77C838E3CFD5811B2D0E51BF864971435C6B131B
+INITIAL_MOUNTS=0
+DEFAULT_KEY_MOUNTS=2
+TABLEDATA_FILES=87401
+
+===== FILE: c_collectionobjecticoninfo.data =====
+MATCHING_FILES=1
+PATH=SilverPalace/Content/TableData/Binary/Client/c_collectionobjecticoninfo.data
+SIZE=874
+SHA256=86C4AB0D62FEA8472B602646BACA38CFC57F9555A07A9234B3D554A25CC3ECC3
+FIRST_256_HEX=0AA60573796E746178203D202270726F746F32223B6D65737361676520435F436F6C6C656374696F6E4F626A65637449636F6E496E666F7B6D65737361676520537472696E674C6973745F435F436F6C6C656374696F6E4F626A65637449636F6E496E666F207B7265706561746564206279746573206974656D73203D20313B7D202020202F2A2A20E4BFA1E681AF4944202A2F202020206F7074696F6E616C2075696E743332204944203D20313B202020202F2A2A20E59BBEE6A087E5908DE7A7B0202A2F202020206F7074696F6E616C2075696E7436342049636F6E4E616D654944203D20323B202020202F2A2A20E59BBEE6A087E58A9FE883BDE5908D
+
+PRINTABLE_STRINGS:
+STR=3 | syntax = "proto2";message C_CollectionObjectIconInfo{message StringList_C_CollectionObjectIconInfo {repeated bytes items = 1;}    /** 
+STR=143 | ID */    optional uint32 ID = 1;    /** 
+STR=195 |  */    optional uint64 IconNameID = 2;    /** 
+STR=259 |  */    optional uint64 IconFuncNameID = 3;    /** 
+STR=321 |  */    optional StringList_C_CollectionObjectIconInfo IconOffset = 4;    /** 
+STR=416 |  */    optional bytes IconPath = 5;    /** 
+STR=471 | TagType */    optional int32 TagType = 6;    /** 
+STR=532 | ID(C_MapIconTable) */    optional uint32 MapIconID = 7;}message C_CollectionObjectIconInfo_ARRAY {    repeated C_CollectionObjectIconInfo items = 1;}
+STR=705 | FVector
+STR=720 | 150*Y/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Box.T_Navigation_Regional_Box0)8
+STR=826 | FVector
+STR=835 | 0)8H
+STR=847 | FVector
+STR=856 | 0)8
+STR=864 | IconOffset
+PRINTABLE_STRING_COUNT=15
+MATCHED_STRING_COUNT=5
+MATCHED_STR=3 | syntax = "proto2";message C_CollectionObjectIconInfo{message StringList_C_CollectionObjectIconInfo {repeated bytes items = 1;}    /** 
+MATCHED_STR=321 |  */    optional StringList_C_CollectionObjectIconInfo IconOffset = 4;    /** 
+MATCHED_STR=471 | TagType */    optional int32 TagType = 6;    /** 
+MATCHED_STR=532 | ID(C_MapIconTable) */    optional uint32 MapIconID = 7;}message C_CollectionObjectIconInfo_ARRAY {    repeated C_CollectionObjectIconInfo items = 1;}
+MATCHED_STR=720 | 150*Y/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Box.T_Navigation_Regional_Box0)8
+
+KEYWORD_CONTEXTS:
+CONTEXT_TERM=T_Navigation_Regional_Box | offset=763 | start=699
+CONTEXT_HEX=980722140A0746566563746F720A01300A01300A033135302A592F47616D652F55492F436F6D6D6F6E2F41746C61732F49636F6E2F4E617669676174696F6E2F545F4E617669676174696F6E5F526567696F6E616C5F426F782E545F4E617669676174696F6E5F526567696F6E616C5F426F78302938010A130802220B0A0746566563746F720A00302938480A150803220B0A074656656374
+CONTEXT_ASCII=.."...FVector..0..0..150*Y/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Box.T_Navigation_Regional_Box0)8....."...FVector..0)8H...."...FVect
+CONTEXT_TERM=T_Navigation_Regional_Box | offset=789 | start=725
+CONTEXT_HEX=2F47616D652F55492F436F6D6D6F6E2F41746C61732F49636F6E2F4E617669676174696F6E2F545F4E617669676174696F6E5F526567696F6E616C5F426F782E545F4E617669676174696F6E5F526567696F6E616C5F426F78302938010A130802220B0A0746566563746F720A00302938480A150803220B0A0746566563746F720A00302938A995061A0A49636F6E4F6666736574
+CONTEXT_ASCII=/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Box.T_Navigation_Regional_Box0)8....."...FVector..0)8H...."...FVector..0)8.....IconOffset
+CONTEXT_TERM=Navigation_Regional_Box | offset=765 | start=701
+CONTEXT_HEX=22140A0746566563746F720A01300A01300A033135302A592F47616D652F55492F436F6D6D6F6E2F41746C61732F49636F6E2F4E617669676174696F6E2F545F4E617669676174696F6E5F526567696F6E616C5F426F782E545F4E617669676174696F6E5F526567696F6E616C5F426F78302938010A130802220B0A0746566563746F720A00302938480A150803220B0A074656656374
+CONTEXT_ASCII="...FVector..0..0..150*Y/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Box.T_Navigation_Regional_Box0)8....."...FVector..0)8H...."...FVect
+CONTEXT_TERM=Navigation_Regional_Box | offset=791 | start=727
+CONTEXT_HEX=616D652F55492F436F6D6D6F6E2F41746C61732F49636F6E2F4E617669676174696F6E2F545F4E617669676174696F6E5F526567696F6E616C5F426F782E545F4E617669676174696F6E5F526567696F6E616C5F426F78302938010A130802220B0A0746566563746F720A00302938480A150803220B0A0746566563746F720A00302938A995061A0A49636F6E4F6666736574
+CONTEXT_ASCII=ame/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Box.T_Navigation_Regional_Box0)8....."...FVector..0)8H...."...FVector..0)8.....IconOffset
+CONTEXT_TERM=C_CollectionObjectIconInfo | offset=29 | start=0
+CONTEXT_HEX=0AA60573796E746178203D202270726F746F32223B6D65737361676520435F436F6C6C656374696F6E4F626A65637449636F6E496E666F7B6D65737361676520537472696E674C6973745F435F436F6C6C656374696F6E4F626A65637449636F6E496E666F207B7265706561746564206279746573206974656D73203D20313B7D202020202F2A2A20E4BFA1E681AF4944202A2F202020206F70
+CONTEXT_ASCII=...syntax = "proto2";message C_CollectionObjectIconInfo{message StringList_C_CollectionObjectIconInfo {repeated bytes items = 1;}    /** ......ID */    op
+CONTEXT_TERM=C_CollectionObjectIconInfo | offset=75 | start=11
+CONTEXT_HEX=202270726F746F32223B6D65737361676520435F436F6C6C656374696F6E4F626A65637449636F6E496E666F7B6D65737361676520537472696E674C6973745F435F436F6C6C656374696F6E4F626A65637449636F6E496E666F207B7265706561746564206279746573206974656D73203D20313B7D202020202F2A2A20E4BFA1E681AF4944202A2F202020206F7074696F6E616C2075696E74
+CONTEXT_ASCII= "proto2";message C_CollectionObjectIconInfo{message StringList_C_CollectionObjectIconInfo {repeated bytes items = 1;}    /** ......ID */    optional uint
+CONTEXT_TERM=C_CollectionObjectIconInfo | offset=348 | start=284
+CONTEXT_HEX=6F6E46756E634E616D654944203D20333B202020202F2A2A20E59BBEE6A087E5818FE7A7BB202A2F202020206F7074696F6E616C20537472696E674C6973745F435F436F6C6C656374696F6E4F626A65637449636F6E496E666F2049636F6E4F6666736574203D20343B202020202F2A2A20E59BBEE6A087E8B584E6BA90E8B7AFE5BE84202A2F202020206F7074696F6E616C20627974657320
+CONTEXT_ASCII=onFuncNameID = 3;    /** ............ */    optional StringList_C_CollectionObjectIconInfo IconOffset = 4;    /** .................. */    optional bytes 
+CONTEXT_TERM=C_CollectionObjectIconInfo | offset=596 | start=532
+CONTEXT_HEX=494428435F4D617049636F6E5461626C6529202A2F202020206F7074696F6E616C2075696E743332204D617049636F6E4944203D20373B7D6D65737361676520435F436F6C6C656374696F6E4F626A65637449636F6E496E666F5F4152524159207B20202020726570656174656420435F436F6C6C656374696F6E4F626A65637449636F6E496E666F206974656D73203D20313B7D12B2010A83
+CONTEXT_ASCII=ID(C_MapIconTable) */    optional uint32 MapIconID = 7;}message C_CollectionObjectIconInfo_ARRAY {    repeated C_CollectionObjectIconInfo items = 1;}.....
+CONTEXT_TERM=C_CollectionObjectIconInfo | offset=643 | start=579
+CONTEXT_HEX=6E4944203D20373B7D6D65737361676520435F436F6C6C656374696F6E4F626A65637449636F6E496E666F5F4152524159207B20202020726570656174656420435F436F6C6C656374696F6E4F626A65637449636F6E496E666F206974656D73203D20313B7D12B2010A8301080110D5EDECE80618A9FAAB980722140A0746566563746F720A01300A01300A033135302A592F47616D652F5549
+CONTEXT_ASCII=nID = 7;}message C_CollectionObjectIconInfo_ARRAY {    repeated C_CollectionObjectIconInfo items = 1;}...................."...FVector..0..0..150*Y/Game/UI
+CONTEXT_TERM=MapIconID | offset=573 | start=509
+CONTEXT_HEX=20363B202020202F2A2A20E59CB0E59BBEE59BBEE6A087494428435F4D617049636F6E5461626C6529202A2F202020206F7074696F6E616C2075696E743332204D617049636F6E4944203D20373B7D6D65737361676520435F436F6C6C656374696F6E4F626A65637449636F6E496E666F5F4152524159207B20202020726570656174656420435F43
+CONTEXT_ASCII= 6;    /** ............ID(C_MapIconTable) */    optional uint32 MapIconID = 7;}message C_CollectionObjectIconInfo_ARRAY {    repeated C_C
+CONTEXT_TERM=IconID | offset=576 | start=512
+CONTEXT_HEX=202020202F2A2A20E59CB0E59BBEE59BBEE6A087494428435F4D617049636F6E5461626C6529202A2F202020206F7074696F6E616C2075696E743332204D617049636F6E4944203D20373B7D6D65737361676520435F436F6C6C656374696F6E4F626A65637449636F6E496E666F5F4152524159207B20202020726570656174656420435F43
+CONTEXT_ASCII=    /** ............ID(C_MapIconTable) */    optional uint32 MapIconID = 7;}message C_CollectionObjectIconInfo_ARRAY {    repeated C_C
+CONTEXT_TERM=TagType | offset=471 | start=407
+CONTEXT_HEX=E6BA90E8B7AFE5BE84202A2F202020206F7074696F6E616C2062797465732049636F6E50617468203D20353B202020202F2A2A20E59CB0E59BBEE68980E5B19E54616754797065202A2F202020206F7074696F6E616C20696E7433322054616754797065203D20363B202020202F2A2A20E59CB0E59BBEE59BBEE6A087494428435F4D61704963
+CONTEXT_ASCII=......... */    optional bytes IconPath = 5;    /** ............TagType */    optional int32 TagType = 6;    /** ............ID(C_MapIc
+CONTEXT_TERM=TagType | offset=500 | start=436
+CONTEXT_HEX=732049636F6E50617468203D20353B202020202F2A2A20E59CB0E59BBEE68980E5B19E54616754797065202A2F202020206F7074696F6E616C20696E7433322054616754797065203D20363B202020202F2A2A20E59CB0E59BBEE59BBEE6A087494428435F4D617049636F6E5461626C6529202A2F202020206F7074696F6E616C2075696E7433
+CONTEXT_ASCII=s IconPath = 5;    /** ............TagType */    optional int32 TagType = 6;    /** ............ID(C_MapIconTable) */    optional uint3
+CONTEXT_TERM=MapIcon | offset=537 | start=473
+CONTEXT_HEX=6754797065202A2F202020206F7074696F6E616C20696E7433322054616754797065203D20363B202020202F2A2A20E59CB0E59BBEE59BBEE6A087494428435F4D617049636F6E5461626C6529202A2F202020206F7074696F6E616C2075696E743332204D617049636F6E4944203D20373B7D6D65737361676520435F436F6C6C656374696F6E
+CONTEXT_ASCII=gType */    optional int32 TagType = 6;    /** ............ID(C_MapIconTable) */    optional uint32 MapIconID = 7;}message C_Collection
+CONTEXT_TERM=MapIcon | offset=573 | start=509
+CONTEXT_HEX=20363B202020202F2A2A20E59CB0E59BBEE59BBEE6A087494428435F4D617049636F6E5461626C6529202A2F202020206F7074696F6E616C2075696E743332204D617049636F6E4944203D20373B7D6D65737361676520435F436F6C6C656374696F6E4F626A65637449636F6E496E666F5F4152524159207B2020202072657065617465642043
+CONTEXT_ASCII= 6;    /** ............ID(C_MapIconTable) */    optional uint32 MapIconID = 7;}message C_CollectionObjectIconInfo_ARRAY {    repeated C
+
+===== FILE: c_mapicontable.data =====
+MATCHING_FILES=1
+PATH=SilverPalace/Content/TableData/Binary/Client/c_mapicontable.data
+SIZE=39837
+SHA256=3377B12F6F0493FEE68551CB38ED5F3A0F25F8239F6D43334B47CDC46E137674
+FIRST_256_HEX=0AA30273796E746178203D202270726F746F32223B6D65737361676520435F4D617049636F6E5461626C657B202020202F2A2A2049636F6E4944202A2F202020206F7074696F6E616C2075696E743332204944203D20313B202020202F2A2A20E5BA95E59BBEE9878CE79A84E59BBEE6A087E8B7AFE5BE84202A2F202020206F7074696F6E616C2062797465732049636F6E50617468203D20323B202020202F2A2A20E4B88AE5B1825549E79A84E59BBEE6A087E8B7AFE5BE84202A2F202020206F7074696F6E616C20627974657320546F7049636F6E50617468203D20333B7D6D65737361676520435F4D617049636F6E5461626C655F4152524159207B20
+
+PRINTABLE_STRINGS:
+STR=3 | syntax = "proto2";message C_MapIconTable{    /** IconID */    optional uint32 ID = 1;    /** 
+STR=120 |  */    optional bytes IconPath = 2;    /** 
+STR=186 |  */    optional bytes TopIconPath = 3;}message C_MapIconTable_ARRAY {    repeated C_MapIconTable items = 1;}
+STR=304 | S/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Shop_Buff.T_Navigation_Shop_Buff
+STR=389 | _/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_Shop_Buff.T_Navigation_Hud_Shop_Buff
+STR=491 | W/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Shop_Common.T_Navigation_Shop_Common
+STR=580 | c/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_Shop_Common.T_Navigation_Hud_Shop_Common
+STR=686 | Y/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Shop_Special.T_Navigation_Shop_Special
+STR=777 | e/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_Shop_Special.T_Navigation_Hud_Shop_Special
+STR=885 | O/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Dungeon.T_Navigation_Dungeon
+STR=966 | [/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_Dungeon.T_Navigation_Hud_Dungeon
+STR=1064 | I/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Boss.T_Navigation_Boss
+STR=1139 | U/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_Boss.T_Navigation_Hud_Boss
+STR=1231 | I/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Boss.T_Navigation_Boss
+STR=1306 | U/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_Boss.T_Navigation_Hud_Boss
+STR=1398 | e/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Transmission_Close.T_Navigation_Transmission_Close
+STR=1501 | q/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_Transmission_Close.T_Navigation_Hud_Transmission_Close
+STR=1621 | c/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Transmission_Open.T_Navigation_Transmission_Open
+STR=1722 | o/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_Transmission_Open.T_Navigation_Hud_Transmission_Open
+STR=1840 | I/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Boss.T_Navigation_Boss
+STR=1915 | U/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_Boss.T_Navigation_Hud_Boss
+STR=2007 | g/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_RealEstate_Core_Get.T_Navigation_RealEstate_Core_Get
+STR=2112 | s/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_RealEstate_Core_Get.T_Navigation_Hud_RealEstate_Core_Get
+STR=2234 | u/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_RealEstate_Nearby_NotOwned.T_Navigation_RealEstate_Nearby_NotOwned
+STR=2355 | /Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_RealEstate_Nearby_NotOwned.T_Navigation_Hud_RealEstate_Nearby_NotOwned
+STR=2490 | S/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Clearance.T_Navigation_Clearance
+STR=2575 | _/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_Clearance.T_Navigation_Hud_Clearance
+STR=2677 | a/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Decrypt.T_Navigation_Regional_Decrypt
+STR=2776 | m/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_Regional_Decrypt.T_Navigation_Hud_Regional_Decrypt
+STR=2892 | a/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Explore.T_Navigation_Regional_Explore
+STR=2991 | m/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_Regional_Explore.T_Navigation_Hud_Regional_Explore
+STR=3107 | K/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Horde.T_Navigation_Horde
+STR=3184 | W/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_Horde.T_Navigation_Hud_Horde
+STR=3278 | Y/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Task_Zhuxian.T_Navigation_Task_Zhuxian
+STR=3369 | j/Game/UI/Common/Atlas/Icon/Navigation_Task_Hud/T_Navigation_Task_Hud_Zhuxian.T_Navigation_Task_Hud_Zhuxian
+STR=3482 | k/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Task_Zhuxian_Optional.T_Navigation_Task_Zhuxian_Optional
+STR=3591 | |/Game/UI/Common/Atlas/Icon/Navigation_Task_Hud/T_Navigation_Task_Hud_Zhuxian_Optional.T_Navigation_Task_Hud_Zhuxian_Optional
+STR=3722 | U/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Task_JueSe.T_Navigation_Task_JueSe
+STR=3809 | f/Game/UI/Common/Atlas/Icon/Navigation_Task_Hud/T_Navigation_Task_Hud_Juese.T_Navigation_Task_Hud_Juese
+STR=3918 | Y/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Task_Zhixian.T_Navigation_Task_Zhixian
+STR=4009 | j/Game/UI/Common/Atlas/Icon/Navigation_Task_Hud/T_Navigation_Task_Hud_Zhixian.T_Navigation_Task_Hud_Zhixian
+STR=4122 | Y/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Task_Chaishi.T_Navigation_Task_Chaishi
+STR=4213 | j/Game/UI/Common/Atlas/Icon/Navigation_Task_Hud/T_Navigation_Task_Hud_Chaishi.T_Navigation_Task_Hud_Chaishi
+STR=4326 | U/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Task_Break.T_Navigation_Task_Break
+STR=4413 | f/Game/UI/Common/Atlas/Icon/Navigation_Task_Hud/T_Navigation_Task_Hud_Break.T_Navigation_Task_Hud_Break
+STR=4522 | q/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Shop_ActorVendingMachine.T_Navigation_Shop_ActorVendingMachine
+STR=4637 | }/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_Shop_ActorVendingMachine.T_Navigation_Hud_Shop_ActorVendingMachine
+STR=4769 | ]/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Shop_MemoirBar.T_Navigation_Shop_MemoirBar
+STR=4864 | i/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_Shop_MemoirBar.T_Navigation_Hud_Shop_MemoirBar
+STR=4976 | e/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Shop_VoicepipeCafe.T_Navigation_Shop_VoicepipeCafe
+STR=5079 | q/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_Shop_VoicepipeCafe.T_Navigation_Hud_Shop_VoicepipeCafe
+STR=5199 | S/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_ClueBoard.T_Navigation_ClueBoard
+STR=5284 | _/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_ClueBoard.T_Navigation_Hud_ClueBoard
+STR=5386 | m/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_WantedPoster_Zhandou_1.T_Navigation_WantedPoster_Zhandou_1
+STR=5497 | y/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_WantedPoster_Zhandou_1.T_Navigation_Hud_WantedPoster_Zhandou_1
+STR=5625 | k/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_WantedPoster_Jingying.T_Navigation_WantedPoster_Jingying
+STR=5734 | w/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_WantedPoster_Jingying.T_Navigation_Hud_WantedPoster_Jingying
+STR=5860 | k/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_WantedPoster_Shouling.T_Navigation_WantedPoster_Shouling
+STR=5969 | w/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_WantedPoster_Shouling.T_Navigation_Hud_WantedPoster_Shouling
+STR=6095 | c/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_WantedPoster_Shop.T_Navigation_WantedPoster_Shop
+STR=6196 | o/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_WantedPoster_Shop.T_Navigation_Hud_WantedPoster_Shop
+STR=6314 | i/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_WantedPoster_Shijian.T_Navigation_WantedPoster_Shijian
+STR=6421 | u/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_WantedPoster_Shijian.T_Navigation_Hud_WantedPoster_Shijian
+STR=6545 | m/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_WantedPoster_Zhandou_2.T_Navigation_WantedPoster_Zhandou_2
+STR=6656 | y/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_WantedPoster_Zhandou_2.T_Navigation_Hud_WantedPoster_Zhandou_2
+STR=6784 | e/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_WantedPoster_Horde.T_Navigation_WantedPoster_Horde
+STR=6887 | q/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_WantedPoster_Horde.T_Navigation_Hud_WantedPoster_Horde
+STR=7007 | u/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_WantedPoster_Zhandou_Pinse.T_Navigation_WantedPoster_Zhandou_Pinse
+STR=7128 | /Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_WantedPoster_Zhandou_Pinse.T_Navigation_Hud_WantedPoster_Zhandou_Pinse
+STR=7263 | s/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_WantedPoster_Zhandou_Gray.T_Navigation_WantedPoster_Zhandou_Gray
+STR=7380 | s/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_WantedPoster_Zhandou_Gray.T_Navigation_WantedPoster_Zhandou_Gray
+STR=7502 | u/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_WantedPoster_Jingying_Gray.T_Navigation_WantedPoster_Jingying_Gray
+STR=7621 | u/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_WantedPoster_Jingying_Gray.T_Navigation_WantedPoster_Jingying_Gray
+STR=7745 | u/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_WantedPoster_Shouling_Gray.T_Navigation_WantedPoster_Shouling_Gray
+STR=7864 | u/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_WantedPoster_Shouling_Gray.T_Navigation_WantedPoster_Shouling_Gray
+STR=7988 | m/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_WantedPoster_Shop_Gray.T_Navigation_WantedPoster_Shop_Gray
+STR=8099 | m/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_WantedPoster_Shop_Gray.T_Navigation_WantedPoster_Shop_Gray
+STR=8215 | s/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_WantedPoster_Shijian_Gray.T_Navigation_WantedPoster_Shijian_Gray
+STR=8332 | s/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_WantedPoster_Shijian_Gray.T_Navigation_WantedPoster_Shijian_Gray
+STR=8454 | s/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_WantedPoster_Zhandou_Gray.T_Navigation_WantedPoster_Zhandou_Gray
+PRINTABLE_STRING_COUNT=375
+MATCHED_STRING_COUNT=3
+MATCHED_STR=3 | syntax = "proto2";message C_MapIconTable{    /** IconID */    optional uint32 ID = 1;    /** 
+MATCHED_STR=186 |  */    optional bytes TopIconPath = 3;}message C_MapIconTable_ARRAY {    repeated C_MapIconTable items = 1;}
+MATCHED_STR=35946 | Y/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Box.T_Navigation_Regional_Box
+
+KEYWORD_CONTEXTS:
+CONTEXT_TERM=T_Navigation_Regional_Box | offset=35985 | start=35921
+CONTEXT_HEX=5F4875645F53686F705F4F616B42656C6C0AC60108A9950612592F47616D652F55492F436F6D6D6F6E2F41746C61732F49636F6E2F4E617669676174696F6E2F545F4E617669676174696F6E5F526567696F6E616C5F426F782E545F4E617669676174696F6E5F526567696F6E616C5F426F781A652F47616D652F55492F436F6D6D6F6E2F41746C61732F49636F6E2F4E617669676174696F
+CONTEXT_ASCII=_Hud_Shop_OakBell........Y/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Box.T_Navigation_Regional_Box.e/Game/UI/Common/Atlas/Icon/Navigatio
+CONTEXT_TERM=T_Navigation_Regional_Box | offset=36011 | start=35947
+CONTEXT_HEX=2F47616D652F55492F436F6D6D6F6E2F41746C61732F49636F6E2F4E617669676174696F6E2F545F4E617669676174696F6E5F526567696F6E616C5F426F782E545F4E617669676174696F6E5F526567696F6E616C5F426F781A652F47616D652F55492F436F6D6D6F6E2F41746C61732F49636F6E2F4E617669676174696F6E5F4875642F545F4E617669676174696F6E5F4875645F526567
+CONTEXT_ASCII=/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Box.T_Navigation_Regional_Box.e/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_Reg
+CONTEXT_TERM=Navigation_Regional_Box | offset=35987 | start=35923
+CONTEXT_HEX=75645F53686F705F4F616B42656C6C0AC60108A9950612592F47616D652F55492F436F6D6D6F6E2F41746C61732F49636F6E2F4E617669676174696F6E2F545F4E617669676174696F6E5F526567696F6E616C5F426F782E545F4E617669676174696F6E5F526567696F6E616C5F426F781A652F47616D652F55492F436F6D6D6F6E2F41746C61732F49636F6E2F4E617669676174696F
+CONTEXT_ASCII=ud_Shop_OakBell........Y/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Box.T_Navigation_Regional_Box.e/Game/UI/Common/Atlas/Icon/Navigatio
+CONTEXT_TERM=Navigation_Regional_Box | offset=36013 | start=35949
+CONTEXT_HEX=616D652F55492F436F6D6D6F6E2F41746C61732F49636F6E2F4E617669676174696F6E2F545F4E617669676174696F6E5F526567696F6E616C5F426F782E545F4E617669676174696F6E5F526567696F6E616C5F426F781A652F47616D652F55492F436F6D6D6F6E2F41746C61732F49636F6E2F4E617669676174696F6E5F4875642F545F4E617669676174696F6E5F4875645F526567
+CONTEXT_ASCII=ame/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Box.T_Navigation_Regional_Box.e/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_Reg
+CONTEXT_TERM=IconID | offset=52 | start=0
+CONTEXT_HEX=0AA30273796E746178203D202270726F746F32223B6D65737361676520435F4D617049636F6E5461626C657B202020202F2A2A2049636F6E4944202A2F202020206F7074696F6E616C2075696E743332204944203D20313B202020202F2A2A20E5BA95E59BBEE9878CE79A84E59BBEE6A087E8B7AFE5BE84202A2F202020206F7074696F6E61
+CONTEXT_ASCII=...syntax = "proto2";message C_MapIconTable{    /** IconID */    optional uint32 ID = 1;    /** ........................ */    optiona
+CONTEXT_TERM=MapIcon | offset=31 | start=0
+CONTEXT_HEX=0AA30273796E746178203D202270726F746F32223B6D65737361676520435F4D617049636F6E5461626C657B202020202F2A2A2049636F6E4944202A2F202020206F7074696F6E616C2075696E743332204944203D20313B202020202F2A2A20E5BA95E59BBEE9878CE79A84E59BBEE6A087E8B7AFE5BE84202A2F202020206F7074696F6E616C
+CONTEXT_ASCII=...syntax = "proto2";message C_MapIconTable{    /** IconID */    optional uint32 ID = 1;    /** ........................ */    optional
+CONTEXT_TERM=MapIcon | offset=235 | start=171
+CONTEXT_HEX=E79A84E59BBEE6A087E8B7AFE5BE84202A2F202020206F7074696F6E616C20627974657320546F7049636F6E50617468203D20333B7D6D65737361676520435F4D617049636F6E5461626C655F4152524159207B20202020726570656174656420435F4D617049636F6E5461626C65206974656D73203D20313B7D12F3B4020AB801080112532F
+CONTEXT_ASCII=............... */    optional bytes TopIconPath = 3;}message C_MapIconTable_ARRAY {    repeated C_MapIconTable items = 1;}..........S/
+CONTEXT_TERM=MapIcon | offset=270 | start=206
+CONTEXT_HEX=7320546F7049636F6E50617468203D20333B7D6D65737361676520435F4D617049636F6E5461626C655F4152524159207B20202020726570656174656420435F4D617049636F6E5461626C65206974656D73203D20313B7D12F3B4020AB801080112532F47616D652F55492F436F6D6D6F6E2F41746C61732F49636F6E2F4E617669676174696F
+CONTEXT_ASCII=s TopIconPath = 3;}message C_MapIconTable_ARRAY {    repeated C_MapIconTable items = 1;}..........S/Game/UI/Common/Atlas/Icon/Navigatio
+
+===== FILE: c_mapicon.data =====
+MATCHING_FILES=1
+PATH=SilverPalace/Content/TableData/Binary/Client/c_mapicon.data
+SIZE=2769
+SHA256=FD57BE5D009AAD85AB6D604664E713DB6F72DBE5158AD1A1E0F332F868B79F34
+FIRST_256_HEX=0AC50173796E746178203D202270726F746F32223B6D65737361676520435F4D617049636F6E7B202020202F2A2A20E59BBEE6A0874944202A2F202020206F7074696F6E616C2075696E743332204944203D20313B202020202F2A2A20E59BBEE6A087E8B7AFE5BE84202A2F202020206F7074696F6E616C2062797465732049636F6E50617468203D20323B7D6D65737361676520435F4D617049636F6E5F4152524159207B20202020726570656174656420435F4D617049636F6E206974656D73203D20313B7D1286140A57080112532F47616D652F55492F436F6D6D6F6E2F41746C61732F49636F6E2F4E617669676174696F6E2F545F4E617669676174
+
+PRINTABLE_STRINGS:
+STR=3 | syntax = "proto2";message C_MapIcon{    /** 
+STR=53 | ID */    optional uint32 ID = 1;    /** 
+STR=105 |  */    optional bytes IconPath = 2;}message C_MapIcon_ARRAY {    repeated C_MapIcon items = 1;}
+STR=208 | S/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Shop_Buff.T_Navigation_Shop_Buff
+STR=297 | W/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Shop_Common.T_Navigation_Shop_Common
+STR=390 | Y/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Shop_Special.T_Navigation_Shop_Special
+STR=485 | O/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Dungeon.T_Navigation_Dungeon
+STR=570 | I/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Boss.T_Navigation_Boss
+STR=649 | I/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Boss.T_Navigation_Boss
+STR=728 | e/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Transmission_Close.T_Navigation_Transmission_Close
+STR=835 | c/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Transmission_Open.T_Navigation_Transmission_Open
+STR=940 | I/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Boss.T_Navigation_Boss
+STR=1019 | F/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_RealEstate_Core_Get
+STR=1095 | M/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_RealEstate_Nearby_NotOwned
+STR=1178 | S/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Clearance.T_Navigation_Clearance
+STR=1267 | a/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Decrypt.T_Navigation_Regional_Decrypt
+STR=1370 | a/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Explore.T_Navigation_Regional_Explore
+STR=1473 | K/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Horde.T_Navigation_Horde
+STR=1554 | Y/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Task_Zhuxian.T_Navigation_Task_Zhuxian
+STR=1649 | k/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Task_Zhuxian_Optional.T_Navigation_Task_Zhuxian_Optional
+STR=1762 | U/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Task_JueSe.T_Navigation_Task_JueSe
+STR=1853 | Y/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Task_Chaishi.T_Navigation_Task_Chaishi
+STR=1948 | Y/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Task_Zhixian.T_Navigation_Task_Zhixian
+STR=2043 | U/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Task_Break.T_Navigation_Task_Break
+STR=2134 | q/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Shop_ActorVendingMachine.T_Navigation_Shop_ActorVendingMachine
+STR=2253 | ]/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Shop_MemoirBar.T_Navigation_Shop_MemoirBar
+STR=2352 | e/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Shop_VoicepipeCafe.T_Navigation_Shop_VoicepipeCafe
+STR=2459 | S/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_ClueBoard.T_Navigation_ClueBoard
+STR=2548 | k/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Task_Chaishi_Optional.T_Navigation_Task_Chaishi_Optional
+STR=2661 | k/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Task_Zhixian_Optional.T_Navigation_Task_Zhixian_Optional
+PRINTABLE_STRING_COUNT=30
+MATCHED_STRING_COUNT=2
+MATCHED_STR=3 | syntax = "proto2";message C_MapIcon{    /** 
+MATCHED_STR=105 |  */    optional bytes IconPath = 2;}message C_MapIcon_ARRAY {    repeated C_MapIcon items = 1;}
+
+KEYWORD_CONTEXTS:
+CONTEXT_TERM=MapIcon | offset=31 | start=0
+CONTEXT_HEX=0AC50173796E746178203D202270726F746F32223B6D65737361676520435F4D617049636F6E7B202020202F2A2A20E59BBEE6A0874944202A2F202020206F7074696F6E616C2075696E743332204944203D20313B202020202F2A2A20E59BBEE6A087E8B7AFE5BE84202A2F202020206F7074696F6E616C2062797465732049636F6E50617468
+CONTEXT_ASCII=...syntax = "proto2";message C_MapIcon{    /** ......ID */    optional uint32 ID = 1;    /** ............ */    optional bytes IconPath
+CONTEXT_TERM=MapIcon | offset=151 | start=87
+CONTEXT_HEX=20202F2A2A20E59BBEE6A087E8B7AFE5BE84202A2F202020206F7074696F6E616C2062797465732049636F6E50617468203D20323B7D6D65737361676520435F4D617049636F6E5F4152524159207B20202020726570656174656420435F4D617049636F6E206974656D73203D20313B7D1286140A57080112532F47616D652F55492F436F6D6D
+CONTEXT_ASCII=  /** ............ */    optional bytes IconPath = 2;}message C_MapIcon_ARRAY {    repeated C_MapIcon items = 1;}....W...S/Game/UI/Comm
+CONTEXT_TERM=MapIcon | offset=181 | start=117
+CONTEXT_HEX=6E616C2062797465732049636F6E50617468203D20323B7D6D65737361676520435F4D617049636F6E5F4152524159207B20202020726570656174656420435F4D617049636F6E206974656D73203D20313B7D1286140A57080112532F47616D652F55492F436F6D6D6F6E2F41746C61732F49636F6E2F4E617669676174696F6E2F545F4E6176
+CONTEXT_ASCII=nal bytes IconPath = 2;}message C_MapIcon_ARRAY {    repeated C_MapIcon items = 1;}....W...S/Game/UI/Common/Atlas/Icon/Navigation/T_Nav
+
+===== FILE: c_maptagtable.data =====
+MATCHING_FILES=1
+PATH=SilverPalace/Content/TableData/Binary/Client/c_maptagtable.data
+SIZE=2696
+SHA256=090AA7A046096DB3EA5A763EC1EB19E09C6AEC50433C223490A922076DE373F8
+FIRST_256_HEX=0A8B0973796E746178203D202270726F746F32223B6D65737361676520435F4D61705461675461626C657B202020202F2A2A20E697A0E6848FE4B9894944202A2F202020206F7074696F6E616C2075696E743332204944203D20313B202020202F2A2A20E6A087E7ADBEE7B1BBE59E8B28E4B88DE58FAFE9878DE5A48D29202A2F202020206F7074696F6E616C20696E7433322054616754797065203D20323B202020202F2A2A20E4BFA1E681AFE5B182E7BAA7202A2F202020206F7074696F6E616C20696E743332204C6179657254797065203D20333B202020202F2A2A20E7BCA9E694BEE7B1BBE59E8B202A2F202020206F7074696F6E616C20696E7433
+
+PRINTABLE_STRINGS:
+STR=3 | syntax = "proto2";message C_MapTagTable{    /** 
+STR=60 | ID */    optional uint32 ID = 1;    /** 
+STR=125 | ) */    optional int32 TagType = 2;    /** 
+STR=180 |  */    optional int32 LayerType = 3;    /** 
+STR=236 |  */    optional int32 ZoomType = 4;    /** 
+STR=297 |  */    optional int32 OrderType = 5;    /** Tag
+STR=347 | Icon
+STR=357 |  */    optional int32 TagIconType = 6;    /** Tag
+STR=409 | Tips
+STR=419 |  */    optional int32 TagTipsType = 7;    /** Tag
+STR=483 |  */    optional int32 TagStateType = 8;    /** 
+STR=560 |  */    optional bool bRegionUnlock = 9;    /** 
+STR=634 |  */    optional bool NeedFixRotate = 10;    /** 
+STR=703 |  */    optional bool ShowInBigMap = 11;    /** 
+STR=771 |  */    optional bool ShowInMiniMap = 12;    /** 
+STR=843 |  */    optional float ScaleInBigMap = 13;    /** 
+STR=916 |  */    optional float ScaleInMiniMap = 14;    /** 
+STR=993 |  */    optional uint32 bTrackShowRange = 15;    /** 
+STR=1060 |  */    optional int32 RangeStyle = 16;}message C_MapTagTable_ARRAY {    repeated C_MapTagTable items = 1;}
+STR=1195 | ?u333?
+STR=1327 | ?u333?
+STR=1361 | ?u333?
+STR=1395 | ?u333?
+STR=1500 | u?u333?
+STR=1567 | ?u{
+STR=1638 | u?u333?
+STR=1815 | ?u{
+STR=1914 | u?u{
+STR=2373 | L?x
+STR=2583 | u?u{
+STR=2654 | ?u{
+PRINTABLE_STRING_COUNT=31
+MATCHED_STRING_COUNT=3
+MATCHED_STR=3 | syntax = "proto2";message C_MapTagTable{    /** 
+MATCHED_STR=125 | ) */    optional int32 TagType = 2;    /** 
+MATCHED_STR=1060 |  */    optional int32 RangeStyle = 16;}message C_MapTagTable_ARRAY {    repeated C_MapTagTable items = 1;}
+
+KEYWORD_CONTEXTS:
+CONTEXT_TERM=TagType | offset=148 | start=84
+CONTEXT_HEX=204944203D20313B202020202F2A2A20E6A087E7ADBEE7B1BBE59E8B28E4B88DE58FAFE9878DE5A48D29202A2F202020206F7074696F6E616C20696E7433322054616754797065203D20323B202020202F2A2A20E4BFA1E681AFE5B182E7BAA7202A2F202020206F7074696F6E616C20696E743332204C6179657254797065203D20333B202020
+CONTEXT_ASCII= ID = 1;    /** ............(............) */    optional int32 TagType = 2;    /** ............ */    optional int32 LayerType = 3;   
+CONTEXT_TERM=MapTag | offset=31 | start=0
+CONTEXT_HEX=0A8B0973796E746178203D202270726F746F32223B6D65737361676520435F4D61705461675461626C657B202020202F2A2A20E697A0E6848FE4B9894944202A2F202020206F7074696F6E616C2075696E743332204944203D20313B202020202F2A2A20E6A087E7ADBEE7B1BBE59E8B28E4B88DE58FAFE9878DE5A48D29202A2F202020206F
+CONTEXT_ASCII=...syntax = "proto2";message C_MapTagTable{    /** .........ID */    optional uint32 ID = 1;    /** ............(............) */    o
+CONTEXT_TERM=MapTag | offset=1109 | start=1045
+CONTEXT_HEX=E88C83E59BB4E59C88E6A0B7E5BC8F202A2F202020206F7074696F6E616C20696E7433322052616E67655374796C65203D2031363B7D6D65737361676520435F4D61705461675461626C655F4152524159207B20202020726570656174656420435F4D61705461675461626C65206974656D73203D20313B7D12F70B0A1E0801100118012001
+CONTEXT_ASCII=............... */    optional int32 RangeStyle = 16;}message C_MapTagTable_ARRAY {    repeated C_MapTagTable items = 1;}........... .
+CONTEXT_TERM=MapTag | offset=1143 | start=1079
+CONTEXT_HEX=33322052616E67655374796C65203D2031363B7D6D65737361676520435F4D61705461675461626C655F4152524159207B20202020726570656174656420435F4D61705461675461626C65206974656D73203D20313B7D12F70B0A1E08011001180120012806300148005000580160016D0000803F753333333F0A2008021002180120012806
+CONTEXT_ASCII=32 RangeStyle = 16;}message C_MapTagTable_ARRAY {    repeated C_MapTagTable items = 1;}........... .(.0.H.P.X.`.m...?u333?. ...... .(.
+
+===== FILE: p_collectiontable.data =====
+MATCHING_FILES=1
+PATH=SilverPalace/Content/TableData/Binary/Client/p_collectiontable.data
+SIZE=16990
+SHA256=35ADB6BEDD27E47CA1AAF2C81ACC6D515541C60E5E8BCC2369FF85F048EC0AB0
+FIRST_256_HEX=0AD40D73796E746178203D202270726F746F32223B6D65737361676520505F436F6C6C656374696F6E5461626C657B202020202F2A2A20E5AE9DE7AEB14944202A2F202020206F7074696F6E616C2075696E743332204944203D20313B202020202F2A2A20E98787E99B86E789A9E7B1BBE59E8B202A2F202020206F7074696F6E616C2075696E74333220436F6C6C656374696F6E54797065203D20323B202020202F2A2A20E4BAA4E4BA92E789A955554944202A2F202020206F7074696F6E616C2075696E7433322055554944203D20333B202020202F2A2A20E68E89E890BDE58C85494428E58FAFE5A1ABE695B0E7BB8429202A2F202020207265706561
+
+PRINTABLE_STRINGS:
+STR=3 | syntax = "proto2";message P_CollectionTable{    /** 
+STR=61 | ID */    optional uint32 ID = 1;    /** 
+STR=116 |  */    optional uint32 CollectionType = 2;    /** 
+STR=175 | UUID */    optional uint32 UUID = 3;    /** 
+STR=228 | ID(
+STR=243 | ) */    repeated uint32 DropID = 4;    /** 
+STR=298 |  */    optional uint32 RefreshConfigID = 5;    /** 
+STR=367 |  */    optional uint32 RewardLimitID = 6;    /** 
+STR=437 | ID */    optional uint32 CollectionDropID = 7;    /** 
+STR=509 |  */    optional bool AutoDestroy = 8;    /** 
+STR=608 |  */    optional uint32 AutoCollectTime = 9;    /** 
+STR=671 |  */    optional double angle = 10;    /** 
+STR=725 |  */    optional double radius = 11;    /** 
+STR=780 |  */    optional uint32 RadarID = 12;    /** 
+STR=845 | ID */    optional uint32 DropCoreCollectionID = 13;    /** 
+STR=931 |  */    optional bool WantedPosterUsed = 14;    /** 
+STR=1021 |  */    optional bytes RewardLevel = 15;    /** 
+STR=1089 |  */    repeated uint32 LiquidValue = 16;    /** 
+STR=1161 |  */    repeated uint32 HealthTeamValue = 17;    /** 
+STR=1243 |  */    optional uint32 HealthCurValue = 18;    /** 
+STR=1300 | C_CollectionObjectIconInfo
+STR=1332 | ID */    optional uint32 IconID = 19;    /** 
+STR=1398 | P_StaminaExchangeTable.xlsx
+STR=1428 | StaminaType
+STR=1442 |  */    optional int32 StaminaType = 20;    /** 
+STR=1501 |  */    optional uint32 StaminaCost = 21;    /** 
+STR=1573 |  */    optional bool IsSkyCollection = 22;    /** 
+STR=1629 |  */    optional int32 CollectionCategory = 23;}message P_CollectionTable_ARRAY {    repeated P_CollectionTable items = 1;}
+STR=1780 | F@Y
+STR=1789 | i@`
+STR=1799 | 1#2#3
+STR=1835 | F@Y
+STR=1844 | i@`
+STR=1854 | 1#2#3
+STR=1890 | F@Y
+STR=1899 | i@`
+STR=1909 | 1#2#3
+STR=1944 | F@Y
+STR=1953 | i@`
+STR=1997 | F@Y
+STR=2006 | i@`
+STR=2050 | F@Y
+STR=2059 | i@`
+STR=2103 | F@Y
+STR=2112 | i@`
+STR=2150 | F@Y
+STR=2159 | i@`
+STR=2195 | Hx`
+STR=2234 | Hx`
+STR=2274 | Hx`
+STR=2317 | Hx`
+STR=2360 | Hx`
+STR=2403 | Hx`
+STR=2446 | Hx`
+STR=2489 | Hx`
+STR=2532 | Hx`
+STR=2575 | Hx`
+STR=2618 | Hx`
+STR=2661 | Hx`
+STR=2704 | Hx`
+STR=2747 | Hx`
+STR=2790 | Hx`
+STR=2833 | Hx`
+STR=2876 | Hx`
+STR=2919 | Hx`
+STR=2962 | Hx`
+STR=3005 | Hx`
+STR=3048 | Hx`
+STR=3091 | Hx`
+STR=3134 | Hx`
+STR=3177 | Hx`
+STR=3220 | Hx`
+STR=3263 | Hx`
+STR=3306 | Hx`
+STR=3349 | Hx`
+STR=3392 | Hx`
+STR=3436 | Hx`
+STR=3480 | Hx`
+STR=3524 | Hx`
+STR=3567 | Hx`
+PRINTABLE_STRING_COUNT=160
+MATCHED_STRING_COUNT=4
+MATCHED_STR=3 | syntax = "proto2";message P_CollectionTable{    /** 
+MATCHED_STR=1300 | C_CollectionObjectIconInfo
+MATCHED_STR=1332 | ID */    optional uint32 IconID = 19;    /** 
+MATCHED_STR=1629 |  */    optional int32 CollectionCategory = 23;}message P_CollectionTable_ARRAY {    repeated P_CollectionTable items = 1;}
+
+KEYWORD_CONTEXTS:
+CONTEXT_TERM=C_CollectionObjectIconInfo | offset=1300 | start=1236
+CONTEXT_HEX=B2E8A180E9878F202A2F202020206F7074696F6E616C2075696E743332204865616C746843757256616C7565203D2031383B202020202F2A2A20E8A1A8E6A0BC435F436F6C6C656374696F6E4F626A65637449636F6E496E666FE4B8ADE79A844944202A2F202020206F7074696F6E616C2075696E7433322049636F6E4944203D2031393B202020202F2A2A20E4BD93E58A9BE7B1BBE59E8BEF
+CONTEXT_ASCII=....... */    optional uint32 HealthCurValue = 18;    /** ......C_CollectionObjectIconInfo......ID */    optional uint32 IconID = 19;    /** .............
+CONTEXT_TERM=P_CollectionTable | offset=29 | start=0
+CONTEXT_HEX=0AD40D73796E746178203D202270726F746F32223B6D65737361676520505F436F6C6C656374696F6E5461626C657B202020202F2A2A20E5AE9DE7AEB14944202A2F202020206F7074696F6E616C2075696E743332204944203D20313B202020202F2A2A20E98787E99B86E789A9E7B1BBE59E8B202A2F202020206F7074696F6E616C2075696E74333220436F6C6C6563
+CONTEXT_ASCII=...syntax = "proto2";message P_CollectionTable{    /** ......ID */    optional uint32 ID = 1;    /** ............... */    optional uint32 Collec
+CONTEXT_TERM=P_CollectionTable | offset=1684 | start=1620
+CONTEXT_HEX=2A2A20E7B1BBE59E8B202A2F202020206F7074696F6E616C20696E74333220436F6C6C656374696F6E43617465676F7279203D2032333B7D6D65737361676520505F436F6C6C656374696F6E5461626C655F4152524159207B20202020726570656174656420505F436F6C6C656374696F6E5461626C65206974656D73203D20313B7D1284770A330864100118892720E8
+CONTEXT_ASCII=** ...... */    optional int32 CollectionCategory = 23;}message P_CollectionTable_ARRAY {    repeated P_CollectionTable items = 1;}..w.3.d....' .
+CONTEXT_TERM=P_CollectionTable | offset=1722 | start=1658
+CONTEXT_HEX=696F6E43617465676F7279203D2032333B7D6D65737361676520505F436F6C6C656374696F6E5461626C655F4152524159207B20202020726570656174656420505F436F6C6C656374696F6E5461626C65206974656D73203D20313B7D1284770A330864100118892720E80728E907300140015100000000008046405900000000000069406000680070007A0531233223
+CONTEXT_ASCII=ionCategory = 23;}message P_CollectionTable_ARRAY {    repeated P_CollectionTable items = 1;}..w.3.d....' ..(..0.@.Q......F@Y......i@`.h.p.z.1#2#
+CONTEXT_TERM=IconID | offset=1357 | start=1293
+CONTEXT_HEX=20E8A1A8E6A0BC435F436F6C6C656374696F6E4F626A65637449636F6E496E666FE4B8ADE79A844944202A2F202020206F7074696F6E616C2075696E7433322049636F6E4944203D2031393B202020202F2A2A20E4BD93E58A9BE7B1BBE59E8BEFBC88E58F96E887AA505F5374616D696E6145786368616E67655461626C652E786C7378E79A
+CONTEXT_ASCII= ......C_CollectionObjectIconInfo......ID */    optional uint32 IconID = 19;    /** .....................P_StaminaExchangeTable.xlsx..
+
+===== FILE: p_worldcollectobjtable.data =====
+MATCHING_FILES=1
+PATH=SilverPalace/Content/TableData/Binary/Client/p_worldcollectobjtable.data
+SIZE=294627
+SHA256=3D9AE6BB9812BE5E7BDB17A5747ACFF5D2A552B1A6B9240C1D6E3E838A9D961E
+FIRST_256_HEX=0ABB0773796E746178203D202270726F746F32223B6D65737361676520505F576F726C64436F6C6C6563744F626A5461626C657B202020202F2A2A20E5A4A7E4B896E7958CE58886E5B8834944202A2F202020206F7074696F6E616C2075696E743332204944203D20313B202020202F2A2A20E68980E59CA8E59CB0E59BBEE58CBAE59D97494428E5908EE69C9FE7A88BE5BA8FE4BC98E58C96E4BDBFE794A829202A2F202020206F7074696F6E616C2075696E74363420426C6F636B4944203D20323B202020202F2A2A20E98787E99B86E789A9E6A8A1E69DBF4944202A2F202020206F7074696F6E616C2075696E7433322054656D706C6174654944203D
+
+PRINTABLE_STRINGS:
+STR=3 | syntax = "proto2";message P_WorldCollectObjTable{    /** 
+STR=75 | ID */    optional uint32 ID = 1;    /** 
+STR=133 | ID(
+STR=160 | ) */    optional uint64 BlockID = 2;    /** 
+STR=219 | ID */    optional uint32 TemplateID = 3;    /** 
+STR=282 |  */    optional uint32 CollectType = 4;    /** 
+STR=335 | X */    optional double PosX = 5;    /** 
+STR=382 | Y */    optional double PosY = 6;    /** 
+STR=429 | Z */    optional double PosZ = 7;    /** 
+STR=476 |  */    optional double Direction = 8;    /** 
+STR=527 |  */    optional double Pitch = 9;    /** 
+STR=574 |  */    optional double Roll = 10;    /** 
+STR=627 |  */    optional int32 CollectUnlockType = 11;    /** 
+STR=698 |  */    repeated uint64 UnlockParam = 12;    /** 
+STR=755 | ID */    optional uint32 EnrichmentAreaID = 13;    /** 
+STR=828 | ID */    optional uint64 ClientBlockID = 14;}message P_WorldCollectObjTable_ARRAY {    repeated P_WorldCollectObjTable items = 1;}
+STR=1599 | V@h
+STR=1663 | 9@I
+STR=1827 | C@I
+STR=2255 | V@h
+STR=2319 | D@I
+STR=2401 | ?@I
+STR=2419 | V@h
+STR=2501 | V@h
+STR=2583 | Q@h
+STR=2747 | V@h
+STR=3631 | B@I
+STR=3959 | A@I
+STR=4550 | 0@I
+STR=4719 | "@I
+STR=4800 | V@I
+STR=5043 | Y@I
+STR=5367 | *@I
+STR=6015 | d@I
+STR=6177 | `@I
+STR=6347 | F@I
+STR=6436 | M@I
+STR=6525 | R@I
+STR=6614 | U@I
+STR=6703 | b@I
+STR=6879 | ^@I
+STR=6965 | V@I
+STR=7069 | V@h
+STR=7146 | <@Q
+STR=7719 | M@I
+STR=7805 | [@I
+STR=7977 | [@I
+STR=8144 | @f@I
+STR=8388 | [@I
+STR=8475 | X@I
+STR=8556 | N@I
+STR=8637 | 5@I
+STR=8880 | X@I
+STR=8961 | b@I
+STR=9123 | `f@I
+STR=9469 | R@I
+STR=9549 |  a@I
+STR=9712 | f@I
+STR=9793 | V@I
+STR=9881 | V@I
+STR=9970 | T@I
+STR=10051 | V@I
+STR=10132 | ]@I
+STR=10213 | (@I
+STR=10302 | d@I
+STR=10560 | @d@I
+STR=10642 | G@I
+STR=10804 | a@I
+STR=10965 |  d@I
+STR=11614 | V@I
+STR=11776 | f@I
+STR=12019 | ;@I
+STR=12100 | a@I
+STR=12180 | `d@I
+STR=12668 | >@I
+STR=12912 | F@I
+STR=12999 | [@I
+STR=13161 | M@I
+STR=13241 | @V@I
+STR=13403 | `f@I
+PRINTABLE_STRING_COUNT=1297
+MATCHED_STRING_COUNT=2
+MATCHED_STR=3 | syntax = "proto2";message P_WorldCollectObjTable{    /** 
+MATCHED_STR=828 | ID */    optional uint64 ClientBlockID = 14;}message P_WorldCollectObjTable_ARRAY {    repeated P_WorldCollectObjTable items = 1;}
+
+KEYWORD_CONTEXTS:
+CONTEXT_TERM=WorldCollectObj | offset=31 | start=0
+CONTEXT_HEX=0ABB0773796E746178203D202270726F746F32223B6D65737361676520505F576F726C64436F6C6C6563744F626A5461626C657B202020202F2A2A20E5A4A7E4B896E7958CE58886E5B8834944202A2F202020206F7074696F6E616C2075696E743332204944203D20313B202020202F2A2A20E68980E59CA8E59CB0E59BBEE58CBAE59D97494428E5908EE69C9FE7
+CONTEXT_ASCII=...syntax = "proto2";message P_WorldCollectObjTable{    /** ...............ID */    optional uint32 ID = 1;    /** ..................ID(.......
+CONTEXT_TERM=WorldCollectObj | offset=883 | start=819
+CONTEXT_HEX=E59BBEE58CBAE59D974944202A2F202020206F7074696F6E616C2075696E74363420436C69656E74426C6F636B4944203D2031343B7D6D65737361676520505F576F726C64436F6C6C6563744F626A5461626C655F4152524159207B20202020726570656174656420505F576F726C64436F6C6C6563744F626A5461626C65206974656D73203D20313B7D12A1F611
+CONTEXT_ASCII=.........ID */    optional uint64 ClientBlockID = 14;}message P_WorldCollectObjTable_ARRAY {    repeated P_WorldCollectObjTable items = 1;}....
+CONTEXT_TERM=WorldCollectObj | offset=926 | start=862
+CONTEXT_HEX=636B4944203D2031343B7D6D65737361676520505F576F726C64436F6C6C6563744F626A5461626C655F4152524159207B20202020726570656174656420505F576F726C64436F6C6C6563744F626A5461626C65206974656D73203D20313B7D12A1F6110A4E086510A9A4F7B4FF0518A09C0120002900000000C86E00413100000000E0D3EB403900000000C044DF
+CONTEXT_ASCII=ckID = 14;}message P_WorldCollectObjTable_ARRAY {    repeated P_WorldCollectObjTable items = 1;}.....N.e........... .).....n.A1.......@9.....D.
+
+===== FILE: c_worldcollectclientdata.data =====
+MATCHING_FILES=1
+PATH=SilverPalace/Content/TableData/Binary/Client/c_worldcollectclientdata.data
+SIZE=32195
+SHA256=F573DD82A034CF32E48EEB1E78E60AE9905995FEF10D4FDA6F37F4ED8B0DFC8C
+FIRST_256_HEX=0ACC0273796E746178203D202270726F746F32223B6D65737361676520435F576F726C64436F6C6C656374436C69656E74446174617B202020202F2A2A20E5A4A7E4B896E7958CE58886E5B8834944202A2F202020206F7074696F6E616C2075696E743332204944203D20313B202020202F2A2A20E98787E99B86E789A9E5889DE5A78BE78AB6E68081202A2F202020206F7074696F6E616C2075696E74333220496E697469616C5374617465203D20323B202020202F2A2A20E98787E99B86E789A9E9809AE794A8E58F82E695B0202A2F202020206F7074696F6E616C206279746573204F626A656374506172616D203D20333B7D6D65737361676520435F
+
+PRINTABLE_STRINGS:
+STR=3 | syntax = "proto2";message C_WorldCollectClientData{    /** 
+STR=77 | ID */    optional uint32 ID = 1;    /** 
+STR=138 |  */    optional uint32 InitialState = 2;    /** 
+STR=207 |  */    optional bytes ObjectParam = 3;}message C_WorldCollectClientData_ARRAY {    repeated C_WorldCollectClientData items = 1;}
+STR=10282 | 1143.67
+STR=10300 | 1070.5
+STR=10317 | 812.3
+STR=10333 | 1062.3
+STR=10350 | 798.6
+STR=10366 | 1007
+STR=10381 | 725.5
+STR=10397 | 713.3
+STR=11403 | 720.7
+STR=11419 | 1331.8
+STR=11436 | 1023.5
+STR=11453 | 1417.6
+STR=11470 | 1150.6
+STR=11487 | 1303
+STR=11502 | 825.8
+STR=11518 | 426.1
+STR=11534 | 985
+STR=11548 | 1359.1
+STR=12996 | 1970
+STR=13011 | 1120
+STR=13026 | 1390
+STR=13041 | 1180
+STR=13056 | 520
+STR=13070 | 1520
+STR=13085 | 1140
+STR=13100 | 740
+STR=13114 | 1130
+STR=14740 | 1200
+STR=14755 | 1100
+STR=14770 | 1100
+STR=14785 | 1650
+STR=14800 | 850
+STR=14814 | 650
+STR=14828 | 650
+STR=16581 | 2050
+STR=16596 | 1300
+STR=16611 | 600
+STR=16625 | 1000
+STR=16640 | 950
+STR=18526 | 1200
+STR=18541 | 1850
+STR=18556 | 1750
+STR=18571 | 400
+STR=18585 | 1350
+STR=18600 | 1200
+STR=20190 | 1300
+STR=20205 | 1000
+STR=20220 | 1500
+STR=20235 | 1200
+STR=20250 | 1100
+STR=20265 | 1500
+STR=22053 | 1120
+STR=22068 | 700
+STR=22082 | 850
+STR=22096 | 750
+STR=22110 | 950
+STR=22124 | 700
+STR=23479 | 410
+STR=23493 | 780
+STR=23507 | 1480
+STR=23522 | 1800
+STR=23537 | 800
+STR=24874 | 1300
+STR=24889 | 700
+STR=24903 | 1250
+STR=24918 | 1570
+STR=24933 | 1050
+STR=24948 | 1100
+STR=24963 | 1200
+STR=24978 | 1275
+STR=24993 | 700
+STR=25007 | 900
+STR=25021 | 1400
+STR=29760 | 1235
+STR=29776 | 1000
+STR=29792 | 900
+PRINTABLE_STRING_COUNT=98
+MATCHED_STRING_COUNT=0
+
+KEYWORD_CONTEXTS:
+
+===== FILE: c_collectionenrichmentarea.data =====
+MATCHING_FILES=1
+PATH=SilverPalace/Content/TableData/Binary/Client/c_collectionenrichmentarea.data
+SIZE=2739
+SHA256=CD83C3754BD9BAE76D525B53B469904B183088B8AC1CC675147892754AD664E3
+FIRST_256_HEX=0AF00473796E746178203D202270726F746F32223B6D65737361676520435F436F6C6C656374696F6E456E726963686D656E74417265617B6D65737361676520537472696E674C6973745F435F436F6C6C656374696F6E456E726963686D656E7441726561207B7265706561746564206279746573206974656D73203D20313B7D202020202F2A2A20E5AF8CE99B86E58CBA4944202A2F202020206F7074696F6E616C2075696E743332204944203D20313B202020202F2A2A20E6A087E9A298E5908DE7A7B0202A2F202020206F7074696F6E616C2075696E743634205469746C654E616D654944203D20323B202020202F2A2A20E68F8FE8BFB0E5908DE7A7
+
+PRINTABLE_STRINGS:
+STR=3 | syntax = "proto2";message C_CollectionEnrichmentArea{message StringList_C_CollectionEnrichmentArea {repeated bytes items = 1;}    /** 
+STR=146 | ID */    optional uint32 ID = 1;    /** 
+STR=198 |  */    optional uint64 TitleNameID = 2;    /** 
+STR=257 |  */    optional uint64 DescNameID = 3;    /** C_MapTagIcon
+STR=321 | ID */    optional uint32 MapIconID = 4;    /** 
+STR=397 |  */    optional uint32 AreaDiameter = 5;    /** 
+STR=466 |  */    optional StringList_C_CollectionEnrichmentArea Location = 6;}message C_CollectionEnrichmentArea_ARRAY {    repeated C_CollectionEnrichmentArea items = 1;}
+STR=650 |  y(
+STR=659 | FVector
+STR=668 | 129861
+STR=676 | 18553
+STR=683 | 32040
+STR=708 |  {(
+STR=717 | FVector
+STR=726 | 113722
+STR=734 | 30616
+STR=741 | 33671
+STR=766 |  {(
+STR=775 | FVector
+STR=784 | 144092
+STR=792 | 33899
+STR=799 | 33915
+STR=824 |  {(
+STR=833 | FVector
+STR=842 | 144485
+STR=850 | 26744
+STR=857 | 33032
+STR=882 |  y(
+STR=886 | >2!
+STR=891 | FVector
+STR=900 | 110231.5
+STR=910 | 40063
+STR=917 | 31787
+STR=942 |  y(
+STR=951 | FVector
+STR=960 | 151664.5
+STR=970 | 44397.5
+STR=979 | 32196
+STR=1004 |  |(
+STR=1013 | FVector
+STR=1022 | 132663
+STR=1030 | 64272
+STR=1037 | 33995
+STR=1062 |  y(
+STR=1071 | FVector
+STR=1080 | 97967
+STR=1087 | 27387
+STR=1094 | 33456
+STR=1119 |  y(
+STR=1128 | FVector
+STR=1137 | 87782
+STR=1144 | 39120
+STR=1151 | 33857
+STR=1176 |  y(
+STR=1185 | FVector
+STR=1194 | 90044
+STR=1201 | 24264
+STR=1208 | 34949
+STR=1233 |  y(
+STR=1242 | FVector
+STR=1251 | 99019
+STR=1258 | 43676
+STR=1265 | 33676
+STR=1290 |  z(
+STR=1299 | FVector
+STR=1308 | 91945
+STR=1315 | 60270
+STR=1322 | 33562
+STR=1347 |  y(
+STR=1356 | FVector
+STR=1365 | 49374
+STR=1372 | 27085
+STR=1379 | 38133
+STR=1404 |  {(
+STR=1408 | e2 
+STR=1413 | FVector
+STR=1422 | 55576
+STR=1429 | 37356.5
+STR=1438 | 36617
+STR=1463 |  {(
+PRINTABLE_STRING_COUNT=196
+MATCHED_STRING_COUNT=2
+MATCHED_STR=257 |  */    optional uint64 DescNameID = 3;    /** C_MapTagIcon
+MATCHED_STR=321 | ID */    optional uint32 MapIconID = 4;    /** 
+
+KEYWORD_CONTEXTS:
+CONTEXT_TERM=MapIconID | offset=346 | start=282
+CONTEXT_HEX=73634E616D654944203D20333B202020202F2A2A20435F4D617054616749636F6EE4B8ADE79A844944202A2F202020206F7074696F6E616C2075696E743332204D617049636F6E4944203D20343B202020202F2A2A20E5AF8CE99B86E58CBAE79BB4E5BE84E88C83E59BB4EFBC88636DEFBC89202A2F202020206F7074696F6E616C2075696E743332
+CONTEXT_ASCII=scNameID = 3;    /** C_MapTagIcon......ID */    optional uint32 MapIconID = 4;    /** ........................cm... */    optional uint32
+CONTEXT_TERM=IconID | offset=349 | start=285
+CONTEXT_HEX=616D654944203D20333B202020202F2A2A20435F4D617054616749636F6EE4B8ADE79A844944202A2F202020206F7074696F6E616C2075696E743332204D617049636F6E4944203D20343B202020202F2A2A20E5AF8CE99B86E58CBAE79BB4E5BE84E88C83E59BB4EFBC88636DEFBC89202A2F202020206F7074696F6E616C2075696E743332
+CONTEXT_ASCII=ameID = 3;    /** C_MapTagIcon......ID */    optional uint32 MapIconID = 4;    /** ........................cm... */    optional uint32
+CONTEXT_TERM=MapIcon | offset=346 | start=282
+CONTEXT_HEX=73634E616D654944203D20333B202020202F2A2A20435F4D617054616749636F6EE4B8ADE79A844944202A2F202020206F7074696F6E616C2075696E743332204D617049636F6E4944203D20343B202020202F2A2A20E5AF8CE99B86E58CBAE79BB4E5BE84E88C83E59BB4EFBC88636DEFBC89202A2F202020206F7074696F6E616C2075696E74
+CONTEXT_ASCII=scNameID = 3;    /** C_MapTagIcon......ID */    optional uint32 MapIconID = 4;    /** ........................cm... */    optional uint
+CONTEXT_TERM=MapTag | offset=305 | start=241
+CONTEXT_HEX=2F2A2A20E68F8FE8BFB0E5908DE7A7B0202A2F202020206F7074696F6E616C2075696E74363420446573634E616D654944203D20333B202020202F2A2A20435F4D617054616749636F6EE4B8ADE79A844944202A2F202020206F7074696F6E616C2075696E743332204D617049636F6E4944203D20343B202020202F2A2A20E5AF8CE99B86E5
+CONTEXT_ASCII=/** ............ */    optional uint64 DescNameID = 3;    /** C_MapTagIcon......ID */    optional uint32 MapIconID = 4;    /** .......
+
+RESULT=COMPLETED
