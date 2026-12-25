@@ -397,3 +397,27 @@ This is a candidate source and is not yet locally built or runtime-tested. Do no
 2. `COLLECTION_BIGMAP_BULK total=... targetCandidates=... setCalls=...`.
 3. Map hook logs `SOURCE phase=BIGMAP_BULK`.
 4. Distant targets render on BigMap; MiniMap remains locally scoped; completed items stay absent.
+
+
+## 2026-12-25 18:29 — removal-path trace source prepared
+
+The runtime user observation is that a target chest marker is removed when the chest is opened/collected, while the world-wide BigMap enumeration is active. This is desired behavior and must be preserved.
+
+Known stock removal paths in `s_BW_CO_WorldCollectionSystem`:
+- `OnStaticStatusChanged(StaticID, Status)`: on `Util.IsCompletedStatus(Status)`, directly calls `self:RemoveCollectionObjectMapTag(StaticID)` before it updates `StaticServerItemMap[StaticID].status`; an entry-status trace must inspect the incoming Status parameter, because the central removal wrapper may still see the old stored status.
+- `UpdateCollectionObjectInfo(uuid,itemInfo)`: calls `UpdateServerItemData`, then removes the map tag if the updated item status is completed.
+- `OperateCollectionObjectInfo(uuid,itemInfo)`: updates the static status and removes the tag when completed.
+- `RemoveCollectionObjectMapTag(StaticID)`: delegates to `CollectionUISystem:RemoveCollectionObjectMapTag(StaticID)`, which eventually removes the map tag.
+The marker disappearance strongly suggests one of these completed-status routes, but the exact runtime caller has not yet been captured.
+
+Prepared a new SpMap source (new file only):
+- `handoff/SPBigMapPatch_V4_2_TRACE_REMOVE_20261225.mm`
+- commit `8aef9821bca4d8295b2a3d2a81704b96b2f22259`.
+
+It is based on the working TRACE_BULK patch and adds a wrapper for the `s_BW_CO_WorldCollectionSystem` Lua module. It logs target-only:
+- direct `RemoveCollectionObjectMapTag` calls, ID, stored status, and stack trace;
+- `OnStaticStatusChanged` incoming status alongside old stored status;
+- incoming status in `UpdateCollectionObjectInfo` and `OperateCollectionObjectInfo`.
+Target detection is restricted to TagType 41 + MapIconID 101033.
+No removal behavior is changed. Existing BigMap bulk addition and streaming remove preservation are retained.
+Structural string checks passed for all inserted hooks. Mac compilation and runtime are still unverified.
