@@ -1,0 +1,145 @@
+SILVER PALACE BIG MAP TAG PIPELINE DISASSEMBLY
+MODE=READ_ONLY
+TIMESTAMP=2026-12-25T10:34:33.963311+01:00
+FILE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/map_lua_priority/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_c_UMG_BigMap_Main.luac
+FILE_SIZE=74335
+FILE_SHA256=8296f4f57b26baeb675ad236417730d7db026b6b516031116a4b455175b52b81
+BYTECODE=LUA_5_4
+LUAC_VERSION=Lua 5.4.9  Copyright (C) 1994-2026 Lua.org, PUC-Rio
+DISASSEMBLY_RETURN_CODE=0
+MATCHED_FUNCTION_BLOCKS=2
+
+=== BIG MAP METHOD BINDING ===
+
+=== MATCHED FUNCTION BLOCKS ===
+
+MATCH_BLOCK=1
+MATCH_TERMS=BuildBigMapSystemData
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_BigMap\Controller\c_UMG_BigMap_Main.lua:661,680> (52 instructions at 0x7f0c30800)
+2 params, 11 slots, 0 upvalues, 6 locals, 20 constants, 0 functions
+	1	[662]	GETFIELD 	2 0 0	; "MapViewMgr"
+	2	[662]	TEST     	2 0
+	3	[662]	JMP      	38	; to 42
+	4	[663]	SELF     	2 1 1k	; "RegisterWaitingList"
+	5	[663]	LOADK    	4 2	; "BigMapActive"
+	6	[663]	CALL     	2 3 2	; 2 in 1 out
+	7	[664]	GETFIELD 	3 0 0	; "MapViewMgr"
+	8	[664]	SELF     	3 3 3k	; "SetWaitingHandle"
+	9	[664]	MOVE     	5 2
+	10	[664]	CALL     	3 3 1	; 2 in 0 out
+	11	[665]	GETFIELD 	3 0 4	; "MapSubModule"
+	12	[665]	SELF     	3 3 5k	; "BuildBigMapSystemData"
+	13	[665]	CALL     	3 2 1	; 1 in 0 out
+	14	[667]	GETFIELD 	3 0 6	; "ParentSubModule"
+	15	[667]	GETFIELD 	3 3 7	; "JumpWorldID"
+	16	[667]	GETFIELD 	4 0 6	; "ParentSubModule"
+	17	[667]	GETFIELD 	4 4 8	; "JumpTagType"
+	18	[667]	GETFIELD 	5 0 6	; "ParentSubModule"
+	19	[667]	GETFIELD 	5 5 9	; "JumpTagID"
+	20	[668]	TEST     	3 0
+	21	[668]	JMP      	13	; to 35
+	22	[668]	TEST     	4 0
+	23	[668]	JMP      	11	; to 35
+	24	[668]	TEST     	5 0
+	25	[668]	JMP      	9	; to 35
+	26	[669]	SELF     	6 0 10k	; "TryJumpToTag"
+	27	[669]	MOVE     	8 3
+	28	[669]	MOVE     	9 4
+	29	[669]	MOVE     	10 5
+	30	[669]	CALL     	6 5 2	; 4 in 1 out
+	31	[669]	TEST     	6 0
+	32	[669]	JMP      	9	; to 42
+	33	[670]	SETFIELD 	0 11 12k	; "bNeedSetOffSet" false
+	34	[671]	JMP      	7	; to 42
+	35	[673]	GETFIELD 	6 0 0	; "MapViewMgr"
+	36	[673]	GETFIELD 	6 6 13	; "IndoorUIMgr"
+	37	[673]	SELF     	6 6 14k	; "PreHandleIndoorMapStatus"
+	38	[673]	CALL     	6 2 2	; 1 in 1 out
+	39	[673]	TEST     	6 0
+	40	[673]	JMP      	1	; to 42
+	41	[674]	SETFIELD 	0 11 12k	; "bNeedSetOffSet" false
+	42	[678]	GETFIELD 	2 0 16	; "BigMapSys"
+	43	[678]	GETFIELD 	2 2 17	; "BigMapUpdate"
+	44	[678]	SELF     	2 2 18k	; "Register"
+	45	[678]	MOVE     	4 0
+	46	[678]	GETFIELD 	5 0 17	; "BigMapUpdate"
+	47	[678]	CALL     	2 4 2	; 3 in 1 out
+	48	[678]	SETFIELD 	0 15 2	; "BindID_BigMapUpdate"
+	49	[679]	SELF     	2 0 17k	; "BigMapUpdate"
+	50	[679]	LOADK    	4 19	; 0.1
+	51	[679]	CALL     	2 3 1	; 2 in 0 out
+	52	[680]	RETURN0  	
+constants (20) for 0x7f0c30800:
+	0	S	"MapViewMgr"
+	1	S	"RegisterWaitingList"
+	2	S	"BigMapActive"
+	3	S	"SetWaitingHandle"
+	4	S	"MapSubModule"
+	5	S	"BuildBigMapSystemData"
+	6	S	"ParentSubModule"
+	7	S	"JumpWorldID"
+	8	S	"JumpTagType"
+	9	S	"JumpTagID"
+	10	S	"TryJumpToTag"
+	11	S	"bNeedSetOffSet"
+	12	B	false
+	13	S	"IndoorUIMgr"
+	14	S	"PreHandleIndoorMapStatus"
+	15	S	"BindID_BigMapUpdate"
+	16	S	"BigMapSys"
+	17	S	"BigMapUpdate"
+	18	S	"Register"
+	19	F	0.1
+locals (6) for 0x7f0c30800:
+	0	self	1	53
+	1	WaitingList	1	53
+	2	WaitHandle	7	42
+	3	JumpWorldID	20	42
+	4	JumpTagType	20	42
+	5	JumpTagID	20	42
+upvalues (0) for 0x7f0c30800:
+
+MATCH_BLOCK=2
+MATCH_TERMS=Broadcast
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\MainModule_BigWorld\SM_BW_BigMap\Controller\c_UMG_BigMap_Main.lua:1115,1121> (21 instructions at 0x7f0c31a80)
+2 params, 6 slots, 0 upvalues, 3 locals, 6 constants, 0 functions
+	1	[1116]	TESTSET  	2 1 1
+	2	[1116]	JMP      	10	; to 13
+	3	[1116]	GETFIELD 	2 0 0	; "MapView"
+	4	[1116]	TEST     	2 0
+	5	[1116]	JMP      	7	; to 13
+	6	[1116]	GETFIELD 	2 0 0	; "MapView"
+	7	[1116]	GETFIELD 	2 2 1	; "GetAlpha"
+	8	[1116]	TEST     	2 0
+	9	[1116]	JMP      	3	; to 13
+	10	[1116]	GETFIELD 	2 0 0	; "MapView"
+	11	[1116]	SELF     	2 2 1k	; "GetAlpha"
+	12	[1116]	CALL     	2 2 2	; 1 in 1 out
+	13	[1117]	EQK      	2 2 0	; nil
+	14	[1117]	JMP      	1	; to 16
+	15	[1118]	RETURN0  	
+	16	[1120]	GETFIELD 	3 0 3	; "BigMapSys"
+	17	[1120]	GETFIELD 	3 3 4	; "Delegate_UpdateZoom"
+	18	[1120]	SELF     	3 3 5k	; "Broadcast"
+	19	[1120]	MOVE     	5 2
+	20	[1120]	CALL     	3 3 1	; 2 in 0 out
+	21	[1121]	RETURN0  	
+constants (6) for 0x7f0c31a80:
+	0	S	"MapView"
+	1	S	"GetAlpha"
+	2	N	nil
+	3	S	"BigMapSys"
+	4	S	"Delegate_UpdateZoom"
+	5	S	"Broadcast"
+locals (3) for 0x7f0c31a80:
+	0	self	1	22
+	1	TargetAlpha	1	22
+	2	Alpha	13	22
+upvalues (0) for 0x7f0c31a80:
+
+=== SUMMARY ===
+SEARCH_TERMS=BuildBigMapSystemData;HandleAllQueueTag;SetTagNotifyMap;bNeedSetTagInMiniMap;ShowInBigMap;Broadcast
+GAME_FILES_MODIFIED=False
+GAME_MEMORY_MODIFIED=False
+RESULT=BIGMAP_TAG_PIPELINE_DISASSEMBLED
+RUN_STATUS=PASS
