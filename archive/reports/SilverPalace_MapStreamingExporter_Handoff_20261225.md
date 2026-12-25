@@ -219,3 +219,20 @@ Relevant options:
 - `--flatten` — CFG linearization for JMP-spaghetti binaries; can be combined with `--deobfuscate`.
 
 Next operation: reuse the already built executable with `--deobfuscate` against the confirmed `s_CSM_M_MapStreaming.luac` file; write to a new `.decompiled.lua` path. No Cargo rebuild. After success, record output byte count/line count and inspect the decompiled module for streaming, world partition, collection and map-tag APIs.
+## BigMap visibility path findings after V9 module decompilation (2026-12-25)
+
+### `s_CSM_M_MapStreaming` role
+The V9 decompiled module is a MiniMap streaming coordinator only: it calls `InstanceModule:InitMiniMapRange`, registers `RegisterOnMiniMapInstanceStateChangeEvent`, queues system instance state events, and broadcasts `SetTagNotifyMap` / `RemoveTagNotifyMap` delegates. It does not contain BigMap grid registration or BigMap viewport queries. Do not treat it as the direct BigMap distance limiter.
+
+### BigMap filter
+Existing `SilverPalace_sCSM_M_MapDecompiledV10_20261225_160241.txt`, function `s_CSM_M_Map:IsNeedRefreshTag`, confirms the BigMap path checks `TagInfo:IsLocationValid()`, `MapTagUnlock:IsTagUnlockCanShow(TagInfo)`, and `TagCfg.ShowInBigMap`. The function has no generic player-distance cutoff for BigMap. The distance computation in `IsNeedShowTagRange` is only used when `TagInfo.bNeedShowRange` is set and is for range/track visualization; it does not gate the main TagInfo wrapper.
+
+### BigMap spatial query path
+- `s_CSM_M_Map:GetWorldPosAndSizeFromMap` converts the map viewport to world coordinates and expands view extents by 1.1.
+- `lt_Common_Map_WorldMapData:QueryWorldMapTagsData` asks each eligible LayerData to query at the current zoom and the viewport rectangle; it then resolves TagUID through `MapSys.TagUniqueMap` and calls `GetTagInfoWrap`.
+- `lt_Common_Map_MapLayerBase:BuildLayerGrids` creates one C++ spatial grid per zoom level and inserts every `LayerTags` record that passes `IsInCurZoomLevel` and `IsLocationValid`.
+- `lt_Common_Map_MapLayerBase:QueryLayerTagsData` calls C++ `QueryTagsData(GridID, PosX, PosY, SizeX, SizeY)` for the requested viewport rectangle.
+- Layer filtering is also possible: `WorldMapData` queries only `CurFilterLayerMap` when `MapSys.CurFilterType` is truthy; otherwise it iterates every layer.
+
+### Current conclusion / next investigation
+If far-away chests do not appear when the BigMap viewport is moved over their location, the likely issue is earlier than the BigMap query/render pipeline: those objects may not yet be registered in `MapSys.WorldMaps/LayerTags/TagUniqueMap`, may be removed by the collection/world-instance system, or may be assigned a different map/layer/zoom configuration. The next source to inspect is the existing local decompilation of `s_BW_CO_WorldCollectionSystem` at `~/SilverPalaceMapInventory/map_image_probe/lua_bytecode_analysis_20261225_v8/s_BW_CO_WorldCollectionSystem.luac.decompiled.lua`, particularly its collection-object discovery, map tag registration/removal, instance/system registration, and calls to `SetCollectionObjectMapTag` / `SetTagData` / `RemoveTagData`. Do not re-investigate `IsNeedRefreshTag` or `MapLayerBase` from scratch; the evidence above is already confirmed.
