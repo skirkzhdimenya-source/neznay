@@ -1,0 +1,151 @@
+SILVER PALACE CHEST UPDATE PARAM IMPLEMENTATION TRACE
+MODE=READ_ONLY
+TIMESTAMP=2026-12-25T10:58:33.673084+01:00
+LUA_FILES_SCANNED=7302
+UPDATE_PARAM_CANDIDATES=17
+
+============================================================================
+SOURCE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_Common_Map_TagInfo.luac
+SOURCE_SHA256=94d82c0478d7cc58374a7012ff6a62e7994aa3c0f58e721a9c8862491877d677
+METHOD_BINDINGS=IsInCurZoomLevel;IsLocationValid;OnConstruct;UpdateIndoorID;UpdateParam
+UPDATE_PARAM_FUNCTION_PTR=0x104d5ba60
+--- METHOD=UpdateParam
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\lt_Common_Map_TagInfo.lua:47,74> (86 instructions at 0x104d5ba60)
+3 params, 11 slots, 2 upvalues, 9 locals, 29 constants, 0 functions
+	1	[48]	GETTABUP 	3 0 0	; _ENV "pairs"
+	2	[48]	MOVE     	4 2
+	3	[48]	CALL     	3 2 5	; 1 in 4 out
+	4	[48]	TFORPREP 	3 1	; to 6
+	5	[49]	SETTABLE 	0 7 8
+	6	[48]	TFORCALL 	3 2
+	7	[48]	TFORLOOP 	3 3	; to 5
+	8	[50]	CLOSE    	3
+	9	[51]	SELF     	3 0 1k	; "IsLocationValid"
+	10	[51]	CALL     	3 2 2	; 1 in 1 out
+	11	[51]	TEST     	3 1
+	12	[51]	JMP      	11	; to 24
+	13	[52]	GETTABUP 	3 0 2	; _ENV "_SP"
+	14	[52]	GETFIELD 	3 3 3	; "Logger"
+	15	[52]	GETFIELD 	3 3 4	; "LogError"
+	16	[53]	LOADK    	4 5	; "lt_Common_Map_TagInfo:UpdateParam Location is invalid! MapID: %q, TagType: %q TagID: %q, X: %q, Y: %q, Z: %q"
+	17	[54]	GETFIELD 	5 0 6	; "MapID"
+	18	[54]	GETFIELD 	6 0 7	; "TagType"
+	19	[54]	GETFIELD 	7 0 8	; "TagID"
+	20	[54]	GETFIELD 	8 0 9	; "LocationX"
+	21	[54]	GETFIELD 	9 0 10	; "LocationY"
+	22	[54]	GETFIELD 	10 0 11	; "LocationZ"
+	23	[52]	CALL     	3 8 1	; 7 in 0 out
+	24	[56]	GETUPVAL 	3 1	; MathMax
+	25	[56]	GETFIELD 	4 0 12	; "SizeX"
+	26	[56]	TEST     	4 1
+	27	[56]	JMP      	1	; to 29
+	28	[56]	LOADI    	4 1
+	29	[56]	LOADI    	5 1
+	30	[56]	CALL     	3 3 2	; 2 in 1 out
+	31	[56]	SETFIELD 	0 12 3	; "SizeX"
+	32	[57]	GETUPVAL 	3 1	; MathMax
+	33	[57]	GETFIELD 	4 0 13	; "SizeY"
+	34	[57]	TEST     	4 1
+	35	[57]	JMP      	1	; to 37
+	36	[57]	LOADI    	4 1
+	37	[57]	LOADI    	5 1
+	38	[57]	CALL     	3 3 2	; 2 in 1 out
+	39	[57]	SETFIELD 	0 13 3	; "SizeY"
+	40	[58]	SELF     	3 1 18k	; "GetBounds"
+	41	[58]	GETFIELD 	5 0 9	; "LocationX"
+	42	[58]	GETFIELD 	6 0 10	; "LocationY"
+	43	[58]	GETFIELD 	7 0 12	; "SizeX"
+	44	[58]	GETFIELD 	8 0 13	; "SizeY"
+	45	[58]	CALL     	3 6 5	; 5 in 4 out
+	46	[58]	SETFIELD 	0 17 6	; "MaxY"
+	47	[58]	SETFIELD 	0 16 5	; "MaxX"
+	48	[58]	SETFIELD 	0 15 4	; "MinY"
+	49	[58]	SETFIELD 	0 14 3	; "MinX"
+	50	[59]	GETFIELD 	3 0 19	; "bNeedShowRange"
+	51	[59]	TEST     	3 0
+	52	[59]	JMP      	22	; to 75
+	53	[60]	GETFIELD 	3 0 20	; "RangeShowDistance"
+	54	[60]	EQI      	3 0 1
+	55	[60]	JMP      	3	; to 59
+	56	[60]	GETFIELD 	3 0 20	; "RangeShowDistance"
+	57	[60]	EQK      	3 21 0	; nil
+	58	[60]	JMP      	4	; to 63
+	59	[61]	GETFIELD 	3 0 12	; "SizeX"
+	60	[61]	MULK     	3 3 22	; 0.5
+	61	[61]	MMBINK   	3 22 8 0	; __mul 0.5
+	62	[61]	SETFIELD 	0 20 3	; "RangeShowDistance"
+	63	[63]	GETFIELD 	3 0 23	; "CloseTrackDistance"
+	64	[63]	TEST     	3 1
+	65	[63]	JMP      	1	; to 67
+	66	[63]	GETFIELD 	3 0 20	; "RangeShowDistance"
+	67	[63]	SETFIELD 	0 23 3	; "CloseTrackDistance"
+	68	[64]	GETFIELD 	3 0 23	; "CloseTrackDistance"
+	69	[64]	LEI      	3 0 0
+	70	[64]	JMP      	4	; to 75
+	71	[65]	GETFIELD 	3 0 12	; "SizeX"
+	72	[65]	MULK     	3 3 22	; 0.5
+	73	[65]	MMBINK   	3 22 8 0	; __mul 0.5
+	74	[65]	SETFIELD 	0 23 3	; "CloseTrackDistance"
+	75	[68]	GETFIELD 	3 0 24	; "SystemIndex"
+	76	[68]	EQK      	3 21 0	; nil
+	77	[68]	JMP      	3	; to 81
+	78	[69]	GETFIELD 	3 1 25	; "SubModuleConfig"
+	79	[69]	GETFIELD 	3 3 26	; "FixedSystemIndex"
+	80	[69]	SETFIELD 	0 24 3	; "SystemIndex"
+	81	[71]	GETFIELD 	3 0 27	; "FloorID"
+	82	[71]	TEST     	3 0
+	83	[71]	JMP      	2	; to 86
+	84	[72]	SELF     	3 0 28k	; "UpdateIndoorID"
+	85	[72]	CALL     	3 2 1	; 1 in 0 out
+	86	[74]	RETURN   	3 1 0k	; 0 out
+constants (29) for 0x104d5ba60:
+	0	S	"pairs"
+	1	S	"IsLocationValid"
+	2	S	"_SP"
+	3	S	"Logger"
+	4	S	"LogError"
+	5	S	"lt_Common_Map_TagInfo:UpdateParam Location is invalid! MapID: %q, TagType: %q TagID: %q, X: %q, Y: %q, Z: %q"
+	6	S	"MapID"
+	7	S	"TagType"
+	8	S	"TagID"
+	9	S	"LocationX"
+	10	S	"LocationY"
+	11	S	"LocationZ"
+	12	S	"SizeX"
+	13	S	"SizeY"
+	14	S	"MinX"
+	15	S	"MinY"
+	16	S	"MaxX"
+	17	S	"MaxY"
+	18	S	"GetBounds"
+	19	S	"bNeedShowRange"
+	20	S	"RangeShowDistance"
+	21	N	nil
+	22	F	0.5
+	23	S	"CloseTrackDistance"
+	24	S	"SystemIndex"
+	25	S	"SubModuleConfig"
+	26	S	"FixedSystemIndex"
+	27	S	"FloorID"
+	28	S	"UpdateIndoorID"
+locals (9) for 0x104d5ba60:
+	0	self	1	87
+	1	MapSys	1	87
+	2	Param	1	87
+	3	(for state)	4	8
+	4	(for state)	4	8
+	5	(for state)	4	8
+	6	(for state)	4	8
+	7	k	5	6
+	8	v	5	6
+upvalues (2) for 0x104d5ba60:
+	0	_ENV	0	0
+	1	MathMax	1	1
+
+UPDATE_PARAM_DEFINITIONS=1
+UNMAPPED_DEFINITIONS=0
+DISASSEMBLY_ERRORS=0
+GAME_FILES_MODIFIED=False
+GAME_MEMORY_MODIFIED=False
+RESULT=CHEST_UPDATEPARAM_IMPLEMENTATION_TRACE
+RUN_STATUS=PASS
