@@ -199,3 +199,31 @@ New native UI leads:
 Current next action: run `handoff/ida/20261225_smaptagpanel_bigmap_ui_trace.py`. It traces the native map-tag panel functions and their callers, enumerates map-related widget/class strings, and applies the stricter locator virtual-dispatch scan.
 
 Interpretation guardrail: `SMapTagPanel` is confirmed to be a map-tag UI component, but it is not yet proven to be the BigMap root or the code that filters `ShowInBigMap`.
+
+
+## Progress update — 2026-12-25 15:15 — exporter inspection and active Pak inventory
+
+The read-only exporter inspection completed with `INSPECTION_STATUS=PASS`.
+
+Existing exporter:
+- Project: `~/SilverPalaceMapInventory/chest_probe/MapLuaModuleExport.csproj`
+- Target framework: `.NET 11`
+- It compiles `MapLuaModuleExport.cs` and references the local `CUE4Parse` project.
+- A prior Debug build exists at `chest_probe/bin/Debug/net11.0/MapLuaModuleExport.dll`.
+- The inspection output did **not** include the source body or CLI argument parsing, so invocation syntax, mount roots, key handling, and output path are not yet confirmed. Do not guess its command line or create a replacement exporter.
+
+Active content inventory observed:
+- Current normal content directory: `PersistentDownloadDir/Paks/Normal-1.0.0.35-001`.
+- Latest visible script-release directory: `PersistentDownloadDir/Paks/Base-1.0.0.34-Script_Release-002`, containing `pakchunk0-base-scriptrelease-iosclient_21_p.pak`.
+- The app bundle also contains base script-release content at `cookeddata/silverpalace/content/paks/pakchunk0_scriptrelease-iosclient.pak` and related IoStore containers.
+- Older `Normal-1.0.0.20` through `1.0.0.23` patch directories remain present. Any export must explicitly prioritize the current mount order and avoid silently selecting an older copy.
+- No loose target `.luac` files were found in the searched output directories.
+
+Next action:
+1. Read the actual `MapLuaModuleExport.cs` source, especially argument parsing, provider construction, AES key loading, mount logic, target path matching, and output writing.
+2. Reuse that exporter only after its CLI and archive selection are verified.
+3. Export exactly the three runtime paths: `s_CSM_M_Map.luac`, `DataEnumTypeConfig.luac`, and `s_BW_CO_WorldCollectionSystem.luac`.
+4. Record the source container, uncompressed size, first 32 bytes, bytecode header fields, and SHA-256 for each output.
+5. Keep all exports in a separate analysis directory; do not alter any source PAK/UTOC or installed game assets.
+
+No game files were changed by this inspection.
