@@ -1,0 +1,1556 @@
+SILVER PALACE LUA STATE CONSTRUCTOR XREF REPORT
+MODE=READ_ONLY_STATIC_IDA_DATABASE
+TIMESTAMP=2026-12-25T13:32:34.719385+01:00
+PURPOSE=Find static callers of luaL_newstate and lua_newstate.
+
+INPUT_PATH=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+IDA_VERSION=9.4
+IDA_IMAGEBASE=0x100000000
+IDB_MODIFIED=NO
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+LUA_API_CALLED=NO
+
+TARGET name=luaL_newstate ea=0x100D68C80 loaded=1 symbol=_luaL_newstate
+  PURPOSE=Lua auxiliary library state constructor
+  FUNCTION start=0x100D68C80 end=0x100D68CD8 size=0x58 name=_luaL_newstate
+  XREF_COUNT=98
+  UNIQUE_CALLER_FUNCTIONS=98
+
+  XREF[1] from=0x104CF6358 type=17 iscode=1
+    CALLER start=0x104CF6338 end=0x104CF63B0 size=0x78 name=sub_104CF6338
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104CF6344  ADD             X29, SP, #0x20
+         0x104CF6348  MOV             X19, X0
+         0x104CF634C  ADRP            X21, #byte_10D3DB5AC@PAGE
+         0x104CF6350  LDRB            W8, [X21,#byte_10D3DB5AC@PAGEOFF]
+         0x104CF6354  CBNZ            W8, loc_104CF6388
+      => 0x104CF6358  BL              _luaL_newstate
+         0x104CF635C  MOV             X20, X0
+         0x104CF6360  MOV             X1, #0
+         0x104CF6364  MOV             W2, #0
+         0x104CF6368  BL              _lua_newuserdatauv
+
+  XREF[2] from=0x104CFD220 type=17 iscode=1
+    CALLER start=0x104CFCD2C end=0x104CFD454 size=0x728 name=sub_104CFCD2C
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104CFD20C  B               loc_104CFD31C
+         0x104CFD210  LDUR            X23, [X8,#-0x10]
+         0x104CFD214  ADRP            X8, #byte_10D3DB5AC@PAGE
+         0x104CFD218  LDRB            W8, [X8,#byte_10D3DB5AC@PAGEOFF]
+         0x104CFD21C  CBNZ            W8, loc_104CFD298
+      => 0x104CFD220  BL              _luaL_newstate
+         0x104CFD224  MOV             X27, X22
+         0x104CFD228  MOV             X22, X24
+         0x104CFD22C  MOV             X24, X21
+         0x104CFD230  MOV             X21, X0
+
+  XREF[3] from=0x104D07634 type=17 iscode=1
+    CALLER start=0x104D07324 end=0x104D076BC size=0x398 name=sub_104D07324
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D07620  BFI             X8, X9, #0x20, #0x18 ; ' '
+         0x104D07624  STR             X8, [X19,#0x20]
+         0x104D07628  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D0762C  LDRB            W9, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D07630  CBNZ            W9, loc_104D07668
+      => 0x104D07634  BL              _luaL_newstate
+         0x104D07638  MOV             X20, X0
+         0x104D0763C  MOV             X1, #0
+         0x104D07640  MOV             W2, #0
+         0x104D07644  BL              _lua_newuserdatauv
+
+  XREF[4] from=0x104D136E0 type=17 iscode=1
+    CALLER start=0x104D136B0 end=0x104D13748 size=0x98 name=sub_104D136B0
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D136CC  LDRB            W8, [X21,#byte_10D3DB5AC@PAGEOFF]
+         0x104D136D0  CBNZ            W8, loc_104D1371C
+         0x104D136D4  MOV             X22, X2
+         0x104D136D8  MOV             X23, X1
+         0x104D136DC  MOV             X24, X0
+      => 0x104D136E0  BL              _luaL_newstate
+         0x104D136E4  MOV             X20, X0
+         0x104D136E8  MOV             X1, #0
+         0x104D136EC  MOV             W2, #0
+         0x104D136F0  BL              _lua_newuserdatauv
+
+  XREF[5] from=0x104D20C90 type=17 iscode=1
+    CALLER start=0x104D20BC0 end=0x104D20D4C size=0x18C name=sub_104D20BC0
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D20C7C  LDR             X2, [SP,#0xD0+var_40]
+         0x104D20C80  ADRP            X21, #byte_10D3DB5AC@PAGE
+         0x104D20C84  LDRB            W8, [X21,#byte_10D3DB5AC@PAGEOFF]
+         0x104D20C88  CBNZ            W8, loc_104D20CC4
+         0x104D20C8C  MOV             X22, X2
+      => 0x104D20C90  BL              _luaL_newstate
+         0x104D20C94  MOV             X20, X0
+         0x104D20C98  MOV             X1, #0
+         0x104D20C9C  MOV             W2, #0
+         0x104D20CA0  BL              _lua_newuserdatauv
+
+  XREF[6] from=0x104D25ABC type=17 iscode=1
+    CALLER start=0x104D259EC end=0x104D25B3C size=0x150 name=sub_104D259EC
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D25AA8  LDR             X2, [SP,#0xD0+var_40]
+         0x104D25AAC  ADRP            X21, #byte_10D3DB5AC@PAGE
+         0x104D25AB0  LDRB            W8, [X21,#byte_10D3DB5AC@PAGEOFF]
+         0x104D25AB4  CBNZ            W8, loc_104D25AEC
+         0x104D25AB8  MOV             X22, X2
+      => 0x104D25ABC  BL              _luaL_newstate
+         0x104D25AC0  MOV             X20, X0
+         0x104D25AC4  MOV             X1, #0
+         0x104D25AC8  MOV             W2, #0
+         0x104D25ACC  BL              _lua_newuserdatauv
+
+  XREF[7] from=0x104D25F64 type=17 iscode=1
+    CALLER start=0x104D25E2C end=0x104D260C8 size=0x29C name=sub_104D25E2C
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D25F50  BL              _lua_pushstring
+         0x104D25F54  LDR             X0, [SP,#0xD0+__p]
+         0x104D25F58  CBNZ            X0, loc_104D25F00
+         0x104D25F5C  B               loc_104D25F04
+         0x104D25F60  MOV             X23, X0
+      => 0x104D25F64  BL              _luaL_newstate
+         0x104D25F68  MOV             X21, X0
+         0x104D25F6C  MOV             X1, #0
+         0x104D25F70  MOV             W2, #0
+         0x104D25F74  BL              _lua_newuserdatauv
+
+  XREF[8] from=0x104D2CEB4 type=17 iscode=1
+    CALLER start=0x104D2CDE0 end=0x104D2CFF8 size=0x218 name=sub_104D2CDE0
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D2CEA0  LDR             X2, [SP,#0xD0+var_40]
+         0x104D2CEA4  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D2CEA8  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D2CEAC  CBNZ            W8, loc_104D2CEE8
+         0x104D2CEB0  MOV             X23, X2
+      => 0x104D2CEB4  BL              _luaL_newstate
+         0x104D2CEB8  MOV             X21, X0
+         0x104D2CEBC  MOV             X1, #0
+         0x104D2CEC0  MOV             W2, #0
+         0x104D2CEC4  BL              _lua_newuserdatauv
+
+  XREF[9] from=0x104D2F8B4 type=17 iscode=1
+    CALLER start=0x104D2F7E0 end=0x104D2F974 size=0x194 name=sub_104D2F7E0
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D2F8A0  LDR             X2, [SP,#0xD0+var_40]
+         0x104D2F8A4  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D2F8A8  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D2F8AC  CBNZ            W8, loc_104D2F8E8
+         0x104D2F8B0  MOV             X23, X2
+      => 0x104D2F8B4  BL              _luaL_newstate
+         0x104D2F8B8  MOV             X21, X0
+         0x104D2F8BC  MOV             X1, #0
+         0x104D2F8C0  MOV             W2, #0
+         0x104D2F8C4  BL              _lua_newuserdatauv
+
+  XREF[10] from=0x104D316BC type=17 iscode=1
+    CALLER start=0x104D315E8 end=0x104D31764 size=0x17C name=sub_104D315E8
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D316A8  LDR             X2, [SP,#0xD0+var_40]
+         0x104D316AC  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D316B0  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D316B4  CBNZ            W8, loc_104D316F0
+         0x104D316B8  MOV             X23, X2
+      => 0x104D316BC  BL              _luaL_newstate
+         0x104D316C0  MOV             X21, X0
+         0x104D316C4  MOV             X1, #0
+         0x104D316C8  MOV             W2, #0
+         0x104D316CC  BL              _lua_newuserdatauv
+
+  XREF[11] from=0x104D33144 type=17 iscode=1
+    CALLER start=0x104D33070 end=0x104D331D4 size=0x164 name=sub_104D33070
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D33130  LDR             X2, [SP,#0xD0+var_40]
+         0x104D33134  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D33138  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D3313C  CBNZ            W8, loc_104D33174
+         0x104D33140  MOV             X23, X2
+      => 0x104D33144  BL              _luaL_newstate
+         0x104D33148  MOV             X21, X0
+         0x104D3314C  MOV             X1, #0
+         0x104D33150  MOV             W2, #0
+         0x104D33154  BL              _lua_newuserdatauv
+
+  XREF[12] from=0x104D33CA8 type=17 iscode=1
+    CALLER start=0x104D33BD4 end=0x104D33D48 size=0x174 name=sub_104D33BD4
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D33C94  LDR             X2, [SP,#0xD0+var_40]
+         0x104D33C98  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D33C9C  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D33CA0  CBNZ            W8, loc_104D33CDC
+         0x104D33CA4  MOV             X23, X2
+      => 0x104D33CA8  BL              _luaL_newstate
+         0x104D33CAC  MOV             X21, X0
+         0x104D33CB0  MOV             X1, #0
+         0x104D33CB4  MOV             W2, #0
+         0x104D33CB8  BL              _lua_newuserdatauv
+
+  XREF[13] from=0x104D3481C type=17 iscode=1
+    CALLER start=0x104D34748 end=0x104D348BC size=0x174 name=sub_104D34748
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D34808  LDR             X2, [SP,#0xD0+var_40]
+         0x104D3480C  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D34810  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D34814  CBNZ            W8, loc_104D34850
+         0x104D34818  MOV             X23, X2
+      => 0x104D3481C  BL              _luaL_newstate
+         0x104D34820  MOV             X21, X0
+         0x104D34824  MOV             X1, #0
+         0x104D34828  MOV             W2, #0
+         0x104D3482C  BL              _lua_newuserdatauv
+
+  XREF[14] from=0x104D35390 type=17 iscode=1
+    CALLER start=0x104D352BC end=0x104D35430 size=0x174 name=sub_104D352BC
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D3537C  LDR             X2, [SP,#0xD0+var_40]
+         0x104D35380  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D35384  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D35388  CBNZ            W8, loc_104D353C4
+         0x104D3538C  MOV             X23, X2
+      => 0x104D35390  BL              _luaL_newstate
+         0x104D35394  MOV             X21, X0
+         0x104D35398  MOV             X1, #0
+         0x104D3539C  MOV             W2, #0
+         0x104D353A0  BL              _lua_newuserdatauv
+
+  XREF[15] from=0x104D35F0C type=17 iscode=1
+    CALLER start=0x104D35E38 end=0x104D35F9C size=0x164 name=sub_104D35E38
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D35EF8  LDR             X2, [SP,#0xD0+var_40]
+         0x104D35EFC  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D35F00  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D35F04  CBNZ            W8, loc_104D35F3C
+         0x104D35F08  MOV             X23, X2
+      => 0x104D35F0C  BL              _luaL_newstate
+         0x104D35F10  MOV             X21, X0
+         0x104D35F14  MOV             X1, #0
+         0x104D35F18  MOV             W2, #0
+         0x104D35F1C  BL              _lua_newuserdatauv
+
+  XREF[16] from=0x104D36A70 type=17 iscode=1
+    CALLER start=0x104D3699C end=0x104D36B10 size=0x174 name=sub_104D3699C
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D36A5C  LDR             X2, [SP,#0xD0+var_40]
+         0x104D36A60  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D36A64  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D36A68  CBNZ            W8, loc_104D36AA4
+         0x104D36A6C  MOV             X23, X2
+      => 0x104D36A70  BL              _luaL_newstate
+         0x104D36A74  MOV             X21, X0
+         0x104D36A78  MOV             X1, #0
+         0x104D36A7C  MOV             W2, #0
+         0x104D36A80  BL              _lua_newuserdatauv
+
+  XREF[17] from=0x104D375E4 type=17 iscode=1
+    CALLER start=0x104D37510 end=0x104D37684 size=0x174 name=sub_104D37510
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D375D0  LDR             X2, [SP,#0xD0+var_40]
+         0x104D375D4  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D375D8  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D375DC  CBNZ            W8, loc_104D37618
+         0x104D375E0  MOV             X23, X2
+      => 0x104D375E4  BL              _luaL_newstate
+         0x104D375E8  MOV             X21, X0
+         0x104D375EC  MOV             X1, #0
+         0x104D375F0  MOV             W2, #0
+         0x104D375F4  BL              _lua_newuserdatauv
+
+  XREF[18] from=0x104D38158 type=17 iscode=1
+    CALLER start=0x104D38084 end=0x104D381F8 size=0x174 name=sub_104D38084
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D38144  LDR             X2, [SP,#0xD0+var_40]
+         0x104D38148  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D3814C  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D38150  CBNZ            W8, loc_104D3818C
+         0x104D38154  MOV             X23, X2
+      => 0x104D38158  BL              _luaL_newstate
+         0x104D3815C  MOV             X21, X0
+         0x104D38160  MOV             X1, #0
+         0x104D38164  MOV             W2, #0
+         0x104D38168  BL              _lua_newuserdatauv
+
+  XREF[19] from=0x104D38CD8 type=17 iscode=1
+    CALLER start=0x104D38C04 end=0x104D38D78 size=0x174 name=sub_104D38C04
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D38CC4  LDR             X2, [SP,#0xD0+var_40]
+         0x104D38CC8  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D38CCC  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D38CD0  CBNZ            W8, loc_104D38D0C
+         0x104D38CD4  MOV             X23, X2
+      => 0x104D38CD8  BL              _luaL_newstate
+         0x104D38CDC  MOV             X21, X0
+         0x104D38CE0  MOV             X1, #0
+         0x104D38CE4  MOV             W2, #0
+         0x104D38CE8  BL              _lua_newuserdatauv
+
+  XREF[20] from=0x104D39860 type=17 iscode=1
+    CALLER start=0x104D3978C end=0x104D39900 size=0x174 name=sub_104D3978C
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D3984C  LDR             X2, [SP,#0xD0+var_40]
+         0x104D39850  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D39854  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D39858  CBNZ            W8, loc_104D39894
+         0x104D3985C  MOV             X23, X2
+      => 0x104D39860  BL              _luaL_newstate
+         0x104D39864  MOV             X21, X0
+         0x104D39868  MOV             X1, #0
+         0x104D3986C  MOV             W2, #0
+         0x104D39870  BL              _lua_newuserdatauv
+
+  XREF[21] from=0x104D3A3DC type=17 iscode=1
+    CALLER start=0x104D3A308 end=0x104D3A46C size=0x164 name=sub_104D3A308
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D3A3C8  LDR             X2, [SP,#0xD0+var_40]
+         0x104D3A3CC  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D3A3D0  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D3A3D4  CBNZ            W8, loc_104D3A40C
+         0x104D3A3D8  MOV             X23, X2
+      => 0x104D3A3DC  BL              _luaL_newstate
+         0x104D3A3E0  MOV             X21, X0
+         0x104D3A3E4  MOV             X1, #0
+         0x104D3A3E8  MOV             W2, #0
+         0x104D3A3EC  BL              _lua_newuserdatauv
+
+  XREF[22] from=0x104D3AF58 type=17 iscode=1
+    CALLER start=0x104D3AE84 end=0x104D3AFF8 size=0x174 name=sub_104D3AE84
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D3AF44  LDR             X2, [SP,#0xD0+var_40]
+         0x104D3AF48  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D3AF4C  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D3AF50  CBNZ            W8, loc_104D3AF8C
+         0x104D3AF54  MOV             X23, X2
+      => 0x104D3AF58  BL              _luaL_newstate
+         0x104D3AF5C  MOV             X21, X0
+         0x104D3AF60  MOV             X1, #0
+         0x104D3AF64  MOV             W2, #0
+         0x104D3AF68  BL              _lua_newuserdatauv
+
+  XREF[23] from=0x104D3BF7C type=17 iscode=1
+    CALLER start=0x104D3BEA8 end=0x104D3C064 size=0x1BC name=sub_104D3BEA8
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D3BF68  LDR             X2, [SP,#0xD0+var_40]
+         0x104D3BF6C  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D3BF70  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D3BF74  CBNZ            W8, loc_104D3BFB0
+         0x104D3BF78  MOV             X23, X2
+      => 0x104D3BF7C  BL              _luaL_newstate
+         0x104D3BF80  MOV             X21, X0
+         0x104D3BF84  MOV             X1, #0
+         0x104D3BF88  MOV             W2, #0
+         0x104D3BF8C  BL              _lua_newuserdatauv
+
+  XREF[24] from=0x104D405A8 type=17 iscode=1
+    CALLER start=0x104D404D8 end=0x104D40648 size=0x170 name=sub_104D404D8
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D40594  LDR             X2, [SP,#0xD0+var_40]
+         0x104D40598  ADRP            X21, #byte_10D3DB5AC@PAGE
+         0x104D4059C  LDRB            W8, [X21,#byte_10D3DB5AC@PAGEOFF]
+         0x104D405A0  CBNZ            W8, loc_104D405DC
+         0x104D405A4  MOV             X22, X2
+      => 0x104D405A8  BL              _luaL_newstate
+         0x104D405AC  MOV             X20, X0
+         0x104D405B0  MOV             X1, #0
+         0x104D405B4  MOV             W2, #0
+         0x104D405B8  BL              _lua_newuserdatauv
+
+  XREF[25] from=0x104D46AA8 type=17 iscode=1
+    CALLER start=0x104D46924 end=0x104D46B24 size=0x200 name=sub_104D46924
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D46A94  BL              sub_104D46B24
+         0x104D46A98  MOV             X20, X0
+         0x104D46A9C  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D46AA0  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D46AA4  CBNZ            W8, loc_104D46AD8
+      => 0x104D46AA8  BL              _luaL_newstate
+         0x104D46AAC  MOV             X21, X0
+         0x104D46AB0  MOV             X1, #0
+         0x104D46AB4  MOV             W2, #0
+         0x104D46AB8  BL              _lua_newuserdatauv
+
+  XREF[26] from=0x104D471B8 type=17 iscode=1
+    CALLER start=0x104D46FD0 end=0x104D47260 size=0x290 name=sub_104D46FD0
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D471A4  CMP             W8, #0xFF
+         0x104D471A8  CSEL            W24, W8, W12, CC
+         0x104D471AC  ADRP            X25, #byte_10D3DB5AC@PAGE
+         0x104D471B0  LDRB            W8, [X25,#byte_10D3DB5AC@PAGEOFF]
+         0x104D471B4  CBNZ            W8, loc_104D471E8
+      => 0x104D471B8  BL              _luaL_newstate
+         0x104D471BC  MOV             X20, X0
+         0x104D471C0  MOV             X1, #0
+         0x104D471C4  MOV             W2, #0
+         0x104D471C8  BL              _lua_newuserdatauv
+
+  XREF[27] from=0x104D4728C type=17 iscode=1
+    CALLER start=0x104D47260 end=0x104D4744C size=0x1EC name=sub_104D47260
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D47278  BL              _lua_gettop
+         0x104D4727C  MOV             X21, X0
+         0x104D47280  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D47284  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D47288  CBNZ            W8, loc_104D472BC
+      => 0x104D4728C  BL              _luaL_newstate
+         0x104D47290  MOV             X20, X0
+         0x104D47294  MOV             X1, #0
+         0x104D47298  MOV             W2, #0
+         0x104D4729C  BL              _lua_newuserdatauv
+
+  XREF[28] from=0x104D4914C type=17 iscode=1
+    CALLER start=0x104D4902C end=0x104D49418 size=0x3EC name=sub_104D4902C
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D49138  BL              sub_104D4A500
+         0x104D4913C  MOV             X20, X0
+         0x104D49140  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D49144  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D49148  CBNZ            W8, loc_104D4917C
+      => 0x104D4914C  BL              _luaL_newstate
+         0x104D49150  MOV             X22, X0
+         0x104D49154  MOV             X1, #0
+         0x104D49158  MOV             W2, #0
+         0x104D4915C  BL              _lua_newuserdatauv
+
+  XREF[29] from=0x104D49538 type=17 iscode=1
+    CALLER start=0x104D49418 end=0x104D49800 size=0x3E8 name=sub_104D49418
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D49524  BL              sub_104D4A500
+         0x104D49528  MOV             X20, X0
+         0x104D4952C  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D49530  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D49534  CBNZ            W8, loc_104D49568
+      => 0x104D49538  BL              _luaL_newstate
+         0x104D4953C  MOV             X22, X0
+         0x104D49540  MOV             X1, #0
+         0x104D49544  MOV             W2, #0
+         0x104D49548  BL              _lua_newuserdatauv
+
+  XREF[30] from=0x104D49920 type=17 iscode=1
+    CALLER start=0x104D49800 end=0x104D49BEC size=0x3EC name=sub_104D49800
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D4990C  BL              sub_104D4A500
+         0x104D49910  MOV             X20, X0
+         0x104D49914  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D49918  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D4991C  CBNZ            W8, loc_104D49950
+      => 0x104D49920  BL              _luaL_newstate
+         0x104D49924  MOV             X22, X0
+         0x104D49928  MOV             X1, #0
+         0x104D4992C  MOV             W2, #0
+         0x104D49930  BL              _lua_newuserdatauv
+
+  XREF[31] from=0x104D49D0C type=17 iscode=1
+    CALLER start=0x104D49BEC end=0x104D49FD4 size=0x3E8 name=sub_104D49BEC
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D49CF8  BL              sub_104D4A500
+         0x104D49CFC  MOV             X20, X0
+         0x104D49D00  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D49D04  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D49D08  CBNZ            W8, loc_104D49D3C
+      => 0x104D49D0C  BL              _luaL_newstate
+         0x104D49D10  MOV             X22, X0
+         0x104D49D14  MOV             X1, #0
+         0x104D49D18  MOV             W2, #0
+         0x104D49D1C  BL              _lua_newuserdatauv
+
+  XREF[32] from=0x104D4A33C type=17 iscode=1
+    CALLER start=0x104D4A270 end=0x104D4A3D0 size=0x160 name=sub_104D4A270
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D4A328  CBZ             X20, loc_104D4A3B8
+         0x104D4A32C  ADRP            X21, #byte_10D3DB5AC@PAGE
+         0x104D4A330  LDRB            W8, [X21,#byte_10D3DB5AC@PAGEOFF]
+         0x104D4A334  CBNZ            W8, loc_104D4A370
+         0x104D4A338  MOV             X22, X0
+      => 0x104D4A33C  BL              _luaL_newstate
+         0x104D4A340  MOV             X19, X0
+         0x104D4A344  MOV             X1, #0
+         0x104D4A348  MOV             W2, #0
+         0x104D4A34C  BL              _lua_newuserdatauv
+
+  XREF[33] from=0x104D4A3F8 type=17 iscode=1
+    CALLER start=0x104D4A3D0 end=0x104D4A500 size=0x130 name=sub_104D4A3D0
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D4A3E4  BL              _lua_gettop
+         0x104D4A3E8  MOV             X20, X0
+         0x104D4A3EC  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D4A3F0  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D4A3F4  CBNZ            W8, loc_104D4A428
+      => 0x104D4A3F8  BL              _luaL_newstate
+         0x104D4A3FC  MOV             X21, X0
+         0x104D4A400  MOV             X1, #0
+         0x104D4A404  MOV             W2, #0
+         0x104D4A408  BL              _lua_newuserdatauv
+
+  XREF[34] from=0x104D4BE08 type=17 iscode=1
+    CALLER start=0x104D4BCE8 end=0x104D4C0F0 size=0x408 name=sub_104D4BCE8
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D4BDF4  BL              sub_104D4D260
+         0x104D4BDF8  MOV             X20, X0
+         0x104D4BDFC  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D4BE00  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D4BE04  CBNZ            W8, loc_104D4BE38
+      => 0x104D4BE08  BL              _luaL_newstate
+         0x104D4BE0C  MOV             X22, X0
+         0x104D4BE10  MOV             X1, #0
+         0x104D4BE14  MOV             W2, #0
+         0x104D4BE18  BL              _lua_newuserdatauv
+
+  XREF[35] from=0x104D4C210 type=17 iscode=1
+    CALLER start=0x104D4C0F0 end=0x104D4C4F4 size=0x404 name=sub_104D4C0F0
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D4C1FC  BL              sub_104D4D260
+         0x104D4C200  MOV             X20, X0
+         0x104D4C204  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D4C208  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D4C20C  CBNZ            W8, loc_104D4C240
+      => 0x104D4C210  BL              _luaL_newstate
+         0x104D4C214  MOV             X22, X0
+         0x104D4C218  MOV             X1, #0
+         0x104D4C21C  MOV             W2, #0
+         0x104D4C220  BL              _lua_newuserdatauv
+
+  XREF[36] from=0x104D4C614 type=17 iscode=1
+    CALLER start=0x104D4C4F4 end=0x104D4C8FC size=0x408 name=sub_104D4C4F4
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D4C600  BL              sub_104D4D260
+         0x104D4C604  MOV             X20, X0
+         0x104D4C608  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D4C60C  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D4C610  CBNZ            W8, loc_104D4C644
+      => 0x104D4C614  BL              _luaL_newstate
+         0x104D4C618  MOV             X22, X0
+         0x104D4C61C  MOV             X1, #0
+         0x104D4C620  MOV             W2, #0
+         0x104D4C624  BL              _lua_newuserdatauv
+
+  XREF[37] from=0x104D4CA1C type=17 iscode=1
+    CALLER start=0x104D4C8FC end=0x104D4CD00 size=0x404 name=sub_104D4C8FC
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D4CA08  BL              sub_104D4D260
+         0x104D4CA0C  MOV             X20, X0
+         0x104D4CA10  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D4CA14  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D4CA18  CBNZ            W8, loc_104D4CA4C
+      => 0x104D4CA1C  BL              _luaL_newstate
+         0x104D4CA20  MOV             X22, X0
+         0x104D4CA24  MOV             X1, #0
+         0x104D4CA28  MOV             W2, #0
+         0x104D4CA2C  BL              _lua_newuserdatauv
+
+  XREF[38] from=0x104D4D070 type=17 iscode=1
+    CALLER start=0x104D4CFA4 end=0x104D4D110 size=0x16C name=sub_104D4CFA4
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D4D05C  CBZ             X20, loc_104D4D0F8
+         0x104D4D060  ADRP            X21, #byte_10D3DB5AC@PAGE
+         0x104D4D064  LDRB            W8, [X21,#byte_10D3DB5AC@PAGEOFF]
+         0x104D4D068  CBNZ            W8, loc_104D4D0A4
+         0x104D4D06C  MOV             X22, X0
+      => 0x104D4D070  BL              _luaL_newstate
+         0x104D4D074  MOV             X19, X0
+         0x104D4D078  MOV             X1, #0
+         0x104D4D07C  MOV             W2, #0
+         0x104D4D080  BL              _lua_newuserdatauv
+
+  XREF[39] from=0x104D4D138 type=17 iscode=1
+    CALLER start=0x104D4D110 end=0x104D4D260 size=0x150 name=sub_104D4D110
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D4D124  BL              _lua_gettop
+         0x104D4D128  MOV             X20, X0
+         0x104D4D12C  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D4D130  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D4D134  CBNZ            W8, loc_104D4D168
+      => 0x104D4D138  BL              _luaL_newstate
+         0x104D4D13C  MOV             X21, X0
+         0x104D4D140  MOV             X1, #0
+         0x104D4D144  MOV             W2, #0
+         0x104D4D148  BL              _lua_newuserdatauv
+
+  XREF[40] from=0x104D4E07C type=17 iscode=1
+    CALLER start=0x104D4DEF4 end=0x104D4E0F0 size=0x1FC name=sub_104D4DEF4
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D4E068  BL              sub_104D46DEC
+         0x104D4E06C  MOV             X21, X0
+         0x104D4E070  ADRP            X23, #byte_10D3DB5AC@PAGE
+         0x104D4E074  LDRB            W8, [X23,#byte_10D3DB5AC@PAGEOFF]
+         0x104D4E078  CBNZ            W8, loc_104D4E0AC
+      => 0x104D4E07C  BL              _luaL_newstate
+         0x104D4E080  MOV             X22, X0
+         0x104D4E084  MOV             X1, #0
+         0x104D4E088  MOV             W2, #0
+         0x104D4E08C  BL              _lua_newuserdatauv
+
+  XREF[41] from=0x104D4E730 type=17 iscode=1
+    CALLER start=0x104D4E58C end=0x104D4E7AC size=0x220 name=sub_104D4E58C
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D4E71C  BL              sub_104D46B24
+         0x104D4E720  MOV             X20, X0
+         0x104D4E724  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D4E728  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D4E72C  CBNZ            W8, loc_104D4E760
+      => 0x104D4E730  BL              _luaL_newstate
+         0x104D4E734  MOV             X21, X0
+         0x104D4E738  MOV             X1, #0
+         0x104D4E73C  MOV             W2, #0
+         0x104D4E740  BL              _lua_newuserdatauv
+
+  XREF[42] from=0x104D4F88C type=17 iscode=1
+    CALLER start=0x104D4F76C end=0x104D4FB8C size=0x420 name=sub_104D4F76C
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D4F878  BL              sub_104D46B24
+         0x104D4F87C  MOV             X20, X0
+         0x104D4F880  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D4F884  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D4F888  CBNZ            W8, loc_104D4F8BC
+      => 0x104D4F88C  BL              _luaL_newstate
+         0x104D4F890  MOV             X22, X0
+         0x104D4F894  MOV             X1, #0
+         0x104D4F898  MOV             W2, #0
+         0x104D4F89C  BL              _lua_newuserdatauv
+
+  XREF[43] from=0x104D4FCAC type=17 iscode=1
+    CALLER start=0x104D4FB8C end=0x104D4FFAC size=0x420 name=sub_104D4FB8C
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D4FC98  BL              sub_104D46B24
+         0x104D4FC9C  MOV             X20, X0
+         0x104D4FCA0  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D4FCA4  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D4FCA8  CBNZ            W8, loc_104D4FCDC
+      => 0x104D4FCAC  BL              _luaL_newstate
+         0x104D4FCB0  MOV             X22, X0
+         0x104D4FCB4  MOV             X1, #0
+         0x104D4FCB8  MOV             W2, #0
+         0x104D4FCBC  BL              _lua_newuserdatauv
+
+  XREF[44] from=0x104D500CC type=17 iscode=1
+    CALLER start=0x104D4FFAC end=0x104D503CC size=0x420 name=sub_104D4FFAC
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D500B8  BL              sub_104D46B24
+         0x104D500BC  MOV             X20, X0
+         0x104D500C0  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D500C4  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D500C8  CBNZ            W8, loc_104D500FC
+      => 0x104D500CC  BL              _luaL_newstate
+         0x104D500D0  MOV             X22, X0
+         0x104D500D4  MOV             X1, #0
+         0x104D500D8  MOV             W2, #0
+         0x104D500DC  BL              _lua_newuserdatauv
+
+  XREF[45] from=0x104D504EC type=17 iscode=1
+    CALLER start=0x104D503CC end=0x104D507EC size=0x420 name=sub_104D503CC
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D504D8  BL              sub_104D46B24
+         0x104D504DC  MOV             X20, X0
+         0x104D504E0  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D504E4  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D504E8  CBNZ            W8, loc_104D5051C
+      => 0x104D504EC  BL              _luaL_newstate
+         0x104D504F0  MOV             X22, X0
+         0x104D504F4  MOV             X1, #0
+         0x104D504F8  MOV             W2, #0
+         0x104D504FC  BL              _lua_newuserdatauv
+
+  XREF[46] from=0x104D50AB0 type=17 iscode=1
+    CALLER start=0x104D50A80 end=0x104D50C20 size=0x1A0 name=sub_104D50A80
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D50A9C  BL              _lua_gettop
+         0x104D50AA0  MOV             X21, X0
+         0x104D50AA4  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D50AA8  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D50AAC  CBNZ            W8, loc_104D50AE0
+      => 0x104D50AB0  BL              _luaL_newstate
+         0x104D50AB4  MOV             X20, X0
+         0x104D50AB8  MOV             X1, #0
+         0x104D50ABC  MOV             W2, #0
+         0x104D50AC0  BL              _lua_newuserdatauv
+
+  XREF[47] from=0x104D52AD4 type=17 iscode=1
+    CALLER start=0x104D52938 end=0x104D52B50 size=0x218 name=sub_104D52938
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D52AC0  BL              sub_104D52B50
+         0x104D52AC4  MOV             X20, X0
+         0x104D52AC8  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D52ACC  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D52AD0  CBNZ            W8, loc_104D52B04
+      => 0x104D52AD4  BL              _luaL_newstate
+         0x104D52AD8  MOV             X21, X0
+         0x104D52ADC  MOV             X1, #0
+         0x104D52AE0  MOV             W2, #0
+         0x104D52AE4  BL              _lua_newuserdatauv
+
+  XREF[48] from=0x104D53FF0 type=17 iscode=1
+    CALLER start=0x104D53E6C end=0x104D5406C size=0x200 name=sub_104D53E6C
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D53FDC  BL              sub_104D52B50
+         0x104D53FE0  MOV             X20, X0
+         0x104D53FE4  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D53FE8  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D53FEC  CBNZ            W8, loc_104D54020
+      => 0x104D53FF0  BL              _luaL_newstate
+         0x104D53FF4  MOV             X21, X0
+         0x104D53FF8  MOV             X1, #0
+         0x104D53FFC  MOV             W2, #0
+         0x104D54000  BL              _lua_newuserdatauv
+
+  XREF[49] from=0x104D547C4 type=17 iscode=1
+    CALLER start=0x104D5461C end=0x104D54840 size=0x224 name=sub_104D5461C
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D547B0  BL              sub_104D54840
+         0x104D547B4  MOV             X20, X0
+         0x104D547B8  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D547BC  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D547C0  CBNZ            W8, loc_104D547F4
+      => 0x104D547C4  BL              _luaL_newstate
+         0x104D547C8  MOV             X21, X0
+         0x104D547CC  MOV             X1, #0
+         0x104D547D0  MOV             W2, #0
+         0x104D547D4  BL              _lua_newuserdatauv
+
+  XREF[50] from=0x104D54E44 type=17 iscode=1
+    CALLER start=0x104D54CC4 end=0x104D54EC0 size=0x1FC name=sub_104D54CC4
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D54E30  BL              sub_104D54840
+         0x104D54E34  MOV             X20, X0
+         0x104D54E38  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D54E3C  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D54E40  CBNZ            W8, loc_104D54E74
+      => 0x104D54E44  BL              _luaL_newstate
+         0x104D54E48  MOV             X21, X0
+         0x104D54E4C  MOV             X1, #0
+         0x104D54E50  MOV             W2, #0
+         0x104D54E54  BL              _lua_newuserdatauv
+
+  XREF[51] from=0x104D55720 type=17 iscode=1
+    CALLER start=0x104D55580 end=0x104D557A0 size=0x220 name=sub_104D55580
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D5570C  BL              sub_104D52B50
+         0x104D55710  MOV             X20, X0
+         0x104D55714  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D55718  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D5571C  CBNZ            W8, loc_104D55750
+      => 0x104D55720  BL              _luaL_newstate
+         0x104D55724  MOV             X21, X0
+         0x104D55728  MOV             X1, #0
+         0x104D5572C  MOV             W2, #0
+         0x104D55730  BL              _lua_newuserdatauv
+
+  XREF[52] from=0x104D55D64 type=17 iscode=1
+    CALLER start=0x104D55BE4 end=0x104D55DE0 size=0x1FC name=sub_104D55BE4
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D55D50  BL              sub_104D55DE0
+         0x104D55D54  MOV             X20, X0
+         0x104D55D58  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D55D5C  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D55D60  CBNZ            W8, loc_104D55D94
+      => 0x104D55D64  BL              _luaL_newstate
+         0x104D55D68  MOV             X21, X0
+         0x104D55D6C  MOV             X1, #0
+         0x104D55D70  MOV             W2, #0
+         0x104D55D74  BL              _lua_newuserdatauv
+
+  XREF[53] from=0x104D5651C type=17 iscode=1
+    CALLER start=0x104D5638C end=0x104D5659C size=0x210 name=sub_104D5638C
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D56508  BL              sub_104D52B50
+         0x104D5650C  MOV             X20, X0
+         0x104D56510  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D56514  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D56518  CBNZ            W8, loc_104D5654C
+      => 0x104D5651C  BL              _luaL_newstate
+         0x104D56520  MOV             X21, X0
+         0x104D56524  MOV             X1, #0
+         0x104D56528  MOV             W2, #0
+         0x104D5652C  BL              _lua_newuserdatauv
+
+  XREF[54] from=0x104D56F48 type=17 iscode=1
+    CALLER start=0x104D56D04 end=0x104D56FE0 size=0x2DC name=sub_104D56D04
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D56F34  LDR             X20, [X20]
+         0x104D56F38  CBNZ            X20, loc_104D56EC0
+         0x104D56F3C  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D56F40  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D56F44  CBNZ            W8, loc_104D56F78
+      => 0x104D56F48  BL              _luaL_newstate
+         0x104D56F4C  MOV             X20, X0
+         0x104D56F50  MOV             X1, #0
+         0x104D56F54  MOV             W2, #0
+         0x104D56F58  BL              _lua_newuserdatauv
+
+  XREF[55] from=0x104D57644 type=17 iscode=1
+    CALLER start=0x104D57534 end=0x104D57930 size=0x3FC name=sub_104D57534
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D57630  BL              sub_104D52B50
+         0x104D57634  MOV             X20, X0
+         0x104D57638  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D5763C  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D57640  CBNZ            W8, loc_104D57674
+      => 0x104D57644  BL              _luaL_newstate
+         0x104D57648  MOV             X22, X0
+         0x104D5764C  MOV             X1, #0
+         0x104D57650  MOV             W2, #0
+         0x104D57654  BL              _lua_newuserdatauv
+
+  XREF[56] from=0x104D57C04 type=17 iscode=1
+    CALLER start=0x104D57BD4 end=0x104D57D0C size=0x138 name=sub_104D57BD4
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D57BF0  BL              _lua_gettop
+         0x104D57BF4  MOV             X20, X0
+         0x104D57BF8  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D57BFC  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D57C00  CBNZ            W8, loc_104D57C34
+      => 0x104D57C04  BL              _luaL_newstate
+         0x104D57C08  MOV             X21, X0
+         0x104D57C0C  MOV             X1, #0
+         0x104D57C10  MOV             W2, #0
+         0x104D57C14  BL              _lua_newuserdatauv
+
+  XREF[57] from=0x104D596B8 type=17 iscode=1
+    CALLER start=0x104D59538 end=0x104D59734 size=0x1FC name=sub_104D59538
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D596A4  BL              sub_104D55DE0
+         0x104D596A8  MOV             X20, X0
+         0x104D596AC  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D596B0  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D596B4  CBNZ            W8, loc_104D596E8
+      => 0x104D596B8  BL              _luaL_newstate
+         0x104D596BC  MOV             X21, X0
+         0x104D596C0  MOV             X1, #0
+         0x104D596C4  MOV             W2, #0
+         0x104D596C8  BL              _lua_newuserdatauv
+
+  XREF[58] from=0x104D59E2C type=17 iscode=1
+    CALLER start=0x104D59CA0 end=0x104D59EAC size=0x20C name=sub_104D59CA0
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D59E18  BL              sub_104D54840
+         0x104D59E1C  MOV             X20, X0
+         0x104D59E20  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D59E24  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D59E28  CBNZ            W8, loc_104D59E5C
+      => 0x104D59E2C  BL              _luaL_newstate
+         0x104D59E30  MOV             X21, X0
+         0x104D59E34  MOV             X1, #0
+         0x104D59E38  MOV             W2, #0
+         0x104D59E3C  BL              _lua_newuserdatauv
+
+  XREF[59] from=0x104D5A470 type=17 iscode=1
+    CALLER start=0x104D5A2F0 end=0x104D5A4EC size=0x1FC name=sub_104D5A2F0
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D5A45C  BL              sub_104D54840
+         0x104D5A460  MOV             X20, X0
+         0x104D5A464  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D5A468  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D5A46C  CBNZ            W8, loc_104D5A4A0
+      => 0x104D5A470  BL              _luaL_newstate
+         0x104D5A474  MOV             X21, X0
+         0x104D5A478  MOV             X1, #0
+         0x104D5A47C  MOV             W2, #0
+         0x104D5A480  BL              _lua_newuserdatauv
+
+  XREF[60] from=0x104D5AAB4 type=17 iscode=1
+    CALLER start=0x104D5A930 end=0x104D5AB30 size=0x200 name=sub_104D5A930
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D5AAA0  BL              sub_104D52B50
+         0x104D5AAA4  MOV             X20, X0
+         0x104D5AAA8  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D5AAAC  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D5AAB0  CBNZ            W8, loc_104D5AAE4
+      => 0x104D5AAB4  BL              _luaL_newstate
+         0x104D5AAB8  MOV             X21, X0
+         0x104D5AABC  MOV             X1, #0
+         0x104D5AAC0  MOV             W2, #0
+         0x104D5AAC4  BL              _lua_newuserdatauv
+
+  XREF[61] from=0x104D5B228 type=17 iscode=1
+    CALLER start=0x104D5B09C end=0x104D5B2A8 size=0x20C name=sub_104D5B09C
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D5B214  BL              sub_104D55DE0
+         0x104D5B218  MOV             X20, X0
+         0x104D5B21C  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D5B220  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D5B224  CBNZ            W8, loc_104D5B258
+      => 0x104D5B228  BL              _luaL_newstate
+         0x104D5B22C  MOV             X21, X0
+         0x104D5B230  MOV             X1, #0
+         0x104D5B234  MOV             W2, #0
+         0x104D5B238  BL              _lua_newuserdatauv
+
+  XREF[62] from=0x104D5B8E0 type=17 iscode=1
+    CALLER start=0x104D5B748 end=0x104D5B95C size=0x214 name=sub_104D5B748
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D5B8CC  BL              sub_104D55DE0
+         0x104D5B8D0  MOV             X20, X0
+         0x104D5B8D4  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D5B8D8  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D5B8DC  CBNZ            W8, loc_104D5B910
+      => 0x104D5B8E0  BL              _luaL_newstate
+         0x104D5B8E4  MOV             X21, X0
+         0x104D5B8E8  MOV             X1, #0
+         0x104D5B8EC  MOV             W2, #0
+         0x104D5B8F0  BL              _lua_newuserdatauv
+
+  XREF[63] from=0x104D5BFF4 type=17 iscode=1
+    CALLER start=0x104D5BE5C end=0x104D5C070 size=0x214 name=sub_104D5BE5C
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D5BFE0  BL              sub_104D55DE0
+         0x104D5BFE4  MOV             X20, X0
+         0x104D5BFE8  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D5BFEC  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D5BFF0  CBNZ            W8, loc_104D5C024
+      => 0x104D5BFF4  BL              _luaL_newstate
+         0x104D5BFF8  MOV             X21, X0
+         0x104D5BFFC  MOV             X1, #0
+         0x104D5C000  MOV             W2, #0
+         0x104D5C004  BL              _lua_newuserdatauv
+
+  XREF[64] from=0x104D5C504 type=17 iscode=1
+    CALLER start=0x104D5C4D8 end=0x104D5C62C size=0x154 name=sub_104D5C4D8
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D5C4F0  BL              _lua_gettop
+         0x104D5C4F4  MOV             X20, X0
+         0x104D5C4F8  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D5C4FC  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D5C500  CBNZ            W8, loc_104D5C534
+      => 0x104D5C504  BL              _luaL_newstate
+         0x104D5C508  MOV             X21, X0
+         0x104D5C50C  MOV             X1, #0
+         0x104D5C510  MOV             W2, #0
+         0x104D5C514  BL              _lua_newuserdatauv
+
+  XREF[65] from=0x104D5C840 type=17 iscode=1
+    CALLER start=0x104D5C62C end=0x104D5CAF4 size=0x4C8 name=sub_104D5C62C
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D5C82C  FMUL            V0.2D, V0.2D, V2.2D
+         0x104D5C830  B               loc_104D5CA98
+         0x104D5C834  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D5C838  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D5C83C  CBNZ            W8, loc_104D5C870
+      => 0x104D5C840  BL              _luaL_newstate
+         0x104D5C844  MOV             X21, X0
+         0x104D5C848  MOV             X1, #0
+         0x104D5C84C  MOV             W2, #0
+         0x104D5C850  BL              _lua_newuserdatauv
+
+  XREF[66] from=0x104D5DA84 type=17 iscode=1
+    CALLER start=0x104D5D8EC end=0x104D5DB08 size=0x21C name=sub_104D5D8EC
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D5DA70  BL              sub_104D5DB08
+         0x104D5DA74  MOV             X20, X0
+         0x104D5DA78  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D5DA7C  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D5DA80  CBNZ            W8, loc_104D5DAB4
+      => 0x104D5DA84  BL              _luaL_newstate
+         0x104D5DA88  MOV             X21, X0
+         0x104D5DA8C  MOV             X1, #0
+         0x104D5DA90  MOV             W2, #0
+         0x104D5DA94  BL              _lua_newuserdatauv
+
+  XREF[67] from=0x104D5E240 type=17 iscode=1
+    CALLER start=0x104D5E0B4 end=0x104D5E2C0 size=0x20C name=sub_104D5E0B4
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D5E22C  BL              sub_104D54840
+         0x104D5E230  MOV             X20, X0
+         0x104D5E234  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D5E238  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D5E23C  CBNZ            W8, loc_104D5E270
+      => 0x104D5E240  BL              _luaL_newstate
+         0x104D5E244  MOV             X21, X0
+         0x104D5E248  MOV             X1, #0
+         0x104D5E24C  MOV             W2, #0
+         0x104D5E250  BL              _lua_newuserdatauv
+
+  XREF[68] from=0x104D5E9BC type=17 iscode=1
+    CALLER start=0x104D5E82C end=0x104D5EA3C size=0x210 name=sub_104D5E82C
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D5E9A8  BL              sub_104D52B50
+         0x104D5E9AC  MOV             X20, X0
+         0x104D5E9B0  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D5E9B4  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D5E9B8  CBNZ            W8, loc_104D5E9EC
+      => 0x104D5E9BC  BL              _luaL_newstate
+         0x104D5E9C0  MOV             X21, X0
+         0x104D5E9C4  MOV             X1, #0
+         0x104D5E9C8  MOV             W2, #0
+         0x104D5E9CC  BL              _lua_newuserdatauv
+
+  XREF[69] from=0x104D5F138 type=17 iscode=1
+    CALLER start=0x104D5EFA8 end=0x104D5F1C0 size=0x218 name=sub_104D5EFA8
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D5F124  BL              sub_104D5DB08
+         0x104D5F128  MOV             X20, X0
+         0x104D5F12C  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D5F130  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D5F134  CBNZ            W8, loc_104D5F168
+      => 0x104D5F138  BL              _luaL_newstate
+         0x104D5F13C  MOV             X21, X0
+         0x104D5F140  MOV             X1, #0
+         0x104D5F144  MOV             W2, #0
+         0x104D5F148  BL              _lua_newuserdatauv
+
+  XREF[70] from=0x104D5F794 type=17 iscode=1
+    CALLER start=0x104D5F72C end=0x104D5F81C size=0xF0 name=sub_104D5F72C
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D5F780  BL              sub_104D5DB08
+         0x104D5F784  MOV             X21, X0
+         0x104D5F788  ADRP            X23, #byte_10D3DB5AC@PAGE
+         0x104D5F78C  LDRB            W8, [X23,#byte_10D3DB5AC@PAGEOFF]
+         0x104D5F790  CBNZ            W8, loc_104D5F7C4
+      => 0x104D5F794  BL              _luaL_newstate
+         0x104D5F798  MOV             X22, X0
+         0x104D5F79C  MOV             X1, #0
+         0x104D5F7A0  MOV             W2, #0
+         0x104D5F7A4  BL              _lua_newuserdatauv
+
+  XREF[71] from=0x104D60438 type=17 iscode=1
+    CALLER start=0x104D60328 end=0x104D6073C size=0x414 name=sub_104D60328
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D60424  BL              sub_104D5DB08
+         0x104D60428  MOV             X21, X0
+         0x104D6042C  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D60430  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D60434  CBNZ            W8, loc_104D60468
+      => 0x104D60438  BL              _luaL_newstate
+         0x104D6043C  MOV             X23, X0
+         0x104D60440  MOV             X1, #0
+         0x104D60444  MOV             W2, #0
+         0x104D60448  BL              _lua_newuserdatauv
+
+  XREF[72] from=0x104D609F8 type=17 iscode=1
+    CALLER start=0x104D609D0 end=0x104D60FF0 size=0x620 name=sub_104D609D0
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D609E4  BL              _lua_gettop
+         0x104D609E8  MOV             X20, X0
+         0x104D609EC  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D609F0  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D609F4  CBNZ            W8, loc_104D60A28
+      => 0x104D609F8  BL              _luaL_newstate
+         0x104D609FC  MOV             X21, X0
+         0x104D60A00  MOV             X1, #0
+         0x104D60A04  MOV             W2, #0
+         0x104D60A08  BL              _lua_newuserdatauv
+
+  XREF[73] from=0x104D63078 type=17 iscode=1
+    CALLER start=0x104D62EEC end=0x104D630F8 size=0x20C name=sub_104D62EEC
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D63064  BL              sub_104D54840
+         0x104D63068  MOV             X20, X0
+         0x104D6306C  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D63070  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D63074  CBNZ            W8, loc_104D630A8
+      => 0x104D63078  BL              _luaL_newstate
+         0x104D6307C  MOV             X21, X0
+         0x104D63080  MOV             X1, #0
+         0x104D63084  MOV             W2, #0
+         0x104D63088  BL              _lua_newuserdatauv
+
+  XREF[74] from=0x104D64D44 type=17 iscode=1
+    CALLER start=0x104D64B98 end=0x104D64DC4 size=0x22C name=sub_104D64B98
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D64D30  BL              sub_104D54840
+         0x104D64D34  MOV             X20, X0
+         0x104D64D38  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D64D3C  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D64D40  CBNZ            W8, loc_104D64D74
+      => 0x104D64D44  BL              _luaL_newstate
+         0x104D64D48  MOV             X21, X0
+         0x104D64D4C  MOV             X1, #0
+         0x104D64D50  MOV             W2, #0
+         0x104D64D54  BL              _lua_newuserdatauv
+
+  XREF[75] from=0x104D65388 type=17 iscode=1
+    CALLER start=0x104D65208 end=0x104D65404 size=0x1FC name=sub_104D65208
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D65374  BL              sub_104D55DE0
+         0x104D65378  MOV             X20, X0
+         0x104D6537C  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D65380  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D65384  CBNZ            W8, loc_104D653B8
+      => 0x104D65388  BL              _luaL_newstate
+         0x104D6538C  MOV             X21, X0
+         0x104D65390  MOV             X1, #0
+         0x104D65394  MOV             W2, #0
+         0x104D65398  BL              _lua_newuserdatauv
+
+  XREF[76] from=0x104D659CC type=17 iscode=1
+    CALLER start=0x104D65848 end=0x104D65A48 size=0x200 name=sub_104D65848
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D659B8  BL              sub_104D52B50
+         0x104D659BC  MOV             X20, X0
+         0x104D659C0  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D659C4  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D659C8  CBNZ            W8, loc_104D659FC
+      => 0x104D659CC  BL              _luaL_newstate
+         0x104D659D0  MOV             X21, X0
+         0x104D659D4  MOV             X1, #0
+         0x104D659D8  MOV             W2, #0
+         0x104D659DC  BL              _lua_newuserdatauv
+
+  XREF[77] from=0x104D66C8C type=17 iscode=1
+    CALLER start=0x104D66B6C end=0x104D66F74 size=0x408 name=sub_104D66B6C
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D66C78  BL              sub_104D54840
+         0x104D66C7C  MOV             X20, X0
+         0x104D66C80  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D66C84  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D66C88  CBNZ            W8, loc_104D66CBC
+      => 0x104D66C8C  BL              _luaL_newstate
+         0x104D66C90  MOV             X22, X0
+         0x104D66C94  MOV             X1, #0
+         0x104D66C98  MOV             W2, #0
+         0x104D66C9C  BL              _lua_newuserdatauv
+
+  XREF[78] from=0x104D67094 type=17 iscode=1
+    CALLER start=0x104D66F74 end=0x104D6737C size=0x408 name=sub_104D66F74
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D67080  BL              sub_104D54840
+         0x104D67084  MOV             X20, X0
+         0x104D67088  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D6708C  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D67090  CBNZ            W8, loc_104D670C4
+      => 0x104D67094  BL              _luaL_newstate
+         0x104D67098  MOV             X22, X0
+         0x104D6709C  MOV             X1, #0
+         0x104D670A0  MOV             W2, #0
+         0x104D670A4  BL              _lua_newuserdatauv
+
+  XREF[79] from=0x104D6749C type=17 iscode=1
+    CALLER start=0x104D6737C end=0x104D67784 size=0x408 name=sub_104D6737C
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D67488  BL              sub_104D54840
+         0x104D6748C  MOV             X20, X0
+         0x104D67490  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D67494  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D67498  CBNZ            W8, loc_104D674CC
+      => 0x104D6749C  BL              _luaL_newstate
+         0x104D674A0  MOV             X22, X0
+         0x104D674A4  MOV             X1, #0
+         0x104D674A8  MOV             W2, #0
+         0x104D674AC  BL              _lua_newuserdatauv
+
+  XREF[80] from=0x104D678A4 type=17 iscode=1
+    CALLER start=0x104D67784 end=0x104D67B8C size=0x408 name=sub_104D67784
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D67890  BL              sub_104D54840
+         0x104D67894  MOV             X20, X0
+         0x104D67898  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D6789C  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D678A0  CBNZ            W8, loc_104D678D4
+      => 0x104D678A4  BL              _luaL_newstate
+         0x104D678A8  MOV             X22, X0
+         0x104D678AC  MOV             X1, #0
+         0x104D678B0  MOV             W2, #0
+         0x104D678B4  BL              _lua_newuserdatauv
+
+  XREF[81] from=0x104D67EFC type=17 iscode=1
+    CALLER start=0x104D67E30 end=0x104D67F9C size=0x16C name=sub_104D67E30
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D67EE8  CBZ             X20, loc_104D67F84
+         0x104D67EEC  ADRP            X21, #byte_10D3DB5AC@PAGE
+         0x104D67EF0  LDRB            W8, [X21,#byte_10D3DB5AC@PAGEOFF]
+         0x104D67EF4  CBNZ            W8, loc_104D67F30
+         0x104D67EF8  MOV             X22, X0
+      => 0x104D67EFC  BL              _luaL_newstate
+         0x104D67F00  MOV             X19, X0
+         0x104D67F04  MOV             X1, #0
+         0x104D67F08  MOV             W2, #0
+         0x104D67F0C  BL              _lua_newuserdatauv
+
+  XREF[82] from=0x104D67FC8 type=17 iscode=1
+    CALLER start=0x104D67F9C end=0x104D680E8 size=0x14C name=sub_104D67F9C
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D67FB4  BL              _lua_gettop
+         0x104D67FB8  MOV             X20, X0
+         0x104D67FBC  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D67FC0  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D67FC4  CBNZ            W8, loc_104D67FF8
+      => 0x104D67FC8  BL              _luaL_newstate
+         0x104D67FCC  MOV             X21, X0
+         0x104D67FD0  MOV             X1, #0
+         0x104D67FD4  MOV             W2, #0
+         0x104D67FD8  BL              _lua_newuserdatauv
+
+  XREF[83] from=0x104D6B080 type=17 iscode=1
+    CALLER start=0x104D6AF60 end=0x104D6B34C size=0x3EC name=sub_104D6AF60
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D6B06C  BL              sub_104D69D4C
+         0x104D6B070  MOV             X20, X0
+         0x104D6B074  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D6B078  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D6B07C  CBNZ            W8, loc_104D6B0B0
+      => 0x104D6B080  BL              _luaL_newstate
+         0x104D6B084  MOV             X22, X0
+         0x104D6B088  MOV             X1, #0
+         0x104D6B08C  MOV             W2, #0
+         0x104D6B090  BL              _lua_newuserdatauv
+
+  XREF[84] from=0x104D6B46C type=17 iscode=1
+    CALLER start=0x104D6B34C end=0x104D6B738 size=0x3EC name=sub_104D6B34C
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D6B458  BL              sub_104D69D4C
+         0x104D6B45C  MOV             X20, X0
+         0x104D6B460  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D6B464  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D6B468  CBNZ            W8, loc_104D6B49C
+      => 0x104D6B46C  BL              _luaL_newstate
+         0x104D6B470  MOV             X22, X0
+         0x104D6B474  MOV             X1, #0
+         0x104D6B478  MOV             W2, #0
+         0x104D6B47C  BL              _lua_newuserdatauv
+
+  XREF[85] from=0x104D6B858 type=17 iscode=1
+    CALLER start=0x104D6B738 end=0x104D6BB24 size=0x3EC name=sub_104D6B738
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D6B844  BL              sub_104D69D4C
+         0x104D6B848  MOV             X20, X0
+         0x104D6B84C  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D6B850  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D6B854  CBNZ            W8, loc_104D6B888
+      => 0x104D6B858  BL              _luaL_newstate
+         0x104D6B85C  MOV             X22, X0
+         0x104D6B860  MOV             X1, #0
+         0x104D6B864  MOV             W2, #0
+         0x104D6B868  BL              _lua_newuserdatauv
+
+  XREF[86] from=0x104D6BC44 type=17 iscode=1
+    CALLER start=0x104D6BB24 end=0x104D6BF10 size=0x3EC name=sub_104D6BB24
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D6BC30  BL              sub_104D69D4C
+         0x104D6BC34  MOV             X20, X0
+         0x104D6BC38  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D6BC3C  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D6BC40  CBNZ            W8, loc_104D6BC74
+      => 0x104D6BC44  BL              _luaL_newstate
+         0x104D6BC48  MOV             X22, X0
+         0x104D6BC4C  MOV             X1, #0
+         0x104D6BC50  MOV             W2, #0
+         0x104D6BC54  BL              _lua_newuserdatauv
+
+  XREF[87] from=0x104D6C278 type=17 iscode=1
+    CALLER start=0x104D6C1AC end=0x104D6C30C size=0x160 name=sub_104D6C1AC
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D6C264  CBZ             X20, loc_104D6C2F4
+         0x104D6C268  ADRP            X21, #byte_10D3DB5AC@PAGE
+         0x104D6C26C  LDRB            W8, [X21,#byte_10D3DB5AC@PAGEOFF]
+         0x104D6C270  CBNZ            W8, loc_104D6C2AC
+         0x104D6C274  MOV             X22, X0
+      => 0x104D6C278  BL              _luaL_newstate
+         0x104D6C27C  MOV             X19, X0
+         0x104D6C280  MOV             X1, #0
+         0x104D6C284  MOV             W2, #0
+         0x104D6C288  BL              _lua_newuserdatauv
+
+  XREF[88] from=0x104D6C340 type=17 iscode=1
+    CALLER start=0x104D6C30C end=0x104D6C448 size=0x13C name=sub_104D6C30C
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D6C32C  B.LE            loc_104D6C3CC
+         0x104D6C330  MOV             X20, X0
+         0x104D6C334  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D6C338  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D6C33C  CBNZ            W8, loc_104D6C370
+      => 0x104D6C340  BL              _luaL_newstate
+         0x104D6C344  MOV             X21, X0
+         0x104D6C348  MOV             X1, #0
+         0x104D6C34C  MOV             W2, #0
+         0x104D6C350  BL              _lua_newuserdatauv
+
+  XREF[89] from=0x104D6DAE8 type=17 iscode=1
+    CALLER start=0x104D6D958 end=0x104D6DB68 size=0x210 name=sub_104D6D958
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D6DAD4  BL              sub_104D6DB68
+         0x104D6DAD8  MOV             X20, X0
+         0x104D6DADC  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D6DAE0  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D6DAE4  CBNZ            W8, loc_104D6DB18
+      => 0x104D6DAE8  BL              _luaL_newstate
+         0x104D6DAEC  MOV             X21, X0
+         0x104D6DAF0  MOV             X1, #0
+         0x104D6DAF4  MOV             W2, #0
+         0x104D6DAF8  BL              _lua_newuserdatauv
+
+  XREF[90] from=0x104D6E614 type=17 iscode=1
+    CALLER start=0x104D6E494 end=0x104D6E690 size=0x1FC name=sub_104D6E494
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D6E600  BL              sub_104D55DE0
+         0x104D6E604  MOV             X20, X0
+         0x104D6E608  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D6E60C  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D6E610  CBNZ            W8, loc_104D6E644
+      => 0x104D6E614  BL              _luaL_newstate
+         0x104D6E618  MOV             X21, X0
+         0x104D6E61C  MOV             X1, #0
+         0x104D6E620  MOV             W2, #0
+         0x104D6E624  BL              _lua_newuserdatauv
+
+  XREF[91] from=0x104D6EC58 type=17 iscode=1
+    CALLER start=0x104D6EAD4 end=0x104D6ECD4 size=0x200 name=sub_104D6EAD4
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D6EC44  BL              sub_104D52B50
+         0x104D6EC48  MOV             X20, X0
+         0x104D6EC4C  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D6EC50  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D6EC54  CBNZ            W8, loc_104D6EC88
+      => 0x104D6EC58  BL              _luaL_newstate
+         0x104D6EC5C  MOV             X21, X0
+         0x104D6EC60  MOV             X1, #0
+         0x104D6EC64  MOV             W2, #0
+         0x104D6EC68  BL              _lua_newuserdatauv
+
+  XREF[92] from=0x104D6FDC4 type=17 iscode=1
+    CALLER start=0x104D6FCA4 end=0x104D700D4 size=0x430 name=sub_104D6FCA4
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D6FDB0  BL              sub_104D6DB68
+         0x104D6FDB4  MOV             X20, X0
+         0x104D6FDB8  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D6FDBC  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D6FDC0  CBNZ            W8, loc_104D6FDF4
+      => 0x104D6FDC4  BL              _luaL_newstate
+         0x104D6FDC8  MOV             X22, X0
+         0x104D6FDCC  MOV             X1, #0
+         0x104D6FDD0  MOV             W2, #0
+         0x104D6FDD4  BL              _lua_newuserdatauv
+
+  XREF[93] from=0x104D701F4 type=17 iscode=1
+    CALLER start=0x104D700D4 end=0x104D70504 size=0x430 name=sub_104D700D4
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D701E0  BL              sub_104D6DB68
+         0x104D701E4  MOV             X20, X0
+         0x104D701E8  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D701EC  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D701F0  CBNZ            W8, loc_104D70224
+      => 0x104D701F4  BL              _luaL_newstate
+         0x104D701F8  MOV             X22, X0
+         0x104D701FC  MOV             X1, #0
+         0x104D70200  MOV             W2, #0
+         0x104D70204  BL              _lua_newuserdatauv
+
+  XREF[94] from=0x104D70624 type=17 iscode=1
+    CALLER start=0x104D70504 end=0x104D70934 size=0x430 name=sub_104D70504
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D70610  BL              sub_104D6DB68
+         0x104D70614  MOV             X20, X0
+         0x104D70618  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D7061C  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D70620  CBNZ            W8, loc_104D70654
+      => 0x104D70624  BL              _luaL_newstate
+         0x104D70628  MOV             X22, X0
+         0x104D7062C  MOV             X1, #0
+         0x104D70630  MOV             W2, #0
+         0x104D70634  BL              _lua_newuserdatauv
+
+  XREF[95] from=0x104D70A54 type=17 iscode=1
+    CALLER start=0x104D70934 end=0x104D70D64 size=0x430 name=sub_104D70934
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D70A40  BL              sub_104D6DB68
+         0x104D70A44  MOV             X20, X0
+         0x104D70A48  ADRP            X24, #byte_10D3DB5AC@PAGE
+         0x104D70A4C  LDRB            W8, [X24,#byte_10D3DB5AC@PAGEOFF]
+         0x104D70A50  CBNZ            W8, loc_104D70A84
+      => 0x104D70A54  BL              _luaL_newstate
+         0x104D70A58  MOV             X22, X0
+         0x104D70A5C  MOV             X1, #0
+         0x104D70A60  MOV             W2, #0
+         0x104D70A64  BL              _lua_newuserdatauv
+
+  XREF[96] from=0x104D710D4 type=17 iscode=1
+    CALLER start=0x104D71008 end=0x104D7116C size=0x164 name=sub_104D71008
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D710C0  CBZ             X20, loc_104D71154
+         0x104D710C4  ADRP            X21, #byte_10D3DB5AC@PAGE
+         0x104D710C8  LDRB            W8, [X21,#byte_10D3DB5AC@PAGEOFF]
+         0x104D710CC  CBNZ            W8, loc_104D71108
+         0x104D710D0  MOV             X22, X0
+      => 0x104D710D4  BL              _luaL_newstate
+         0x104D710D8  MOV             X19, X0
+         0x104D710DC  MOV             X1, #0
+         0x104D710E0  MOV             W2, #0
+         0x104D710E4  BL              _lua_newuserdatauv
+
+  XREF[97] from=0x104D7119C type=17 iscode=1
+    CALLER start=0x104D7116C end=0x104D71364 size=0x1F8 name=sub_104D7116C
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D71188  BL              _lua_gettop
+         0x104D7118C  MOV             X21, X0
+         0x104D71190  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D71194  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D71198  CBNZ            W8, loc_104D711CC
+      => 0x104D7119C  BL              _luaL_newstate
+         0x104D711A0  MOV             X20, X0
+         0x104D711A4  MOV             X1, #0
+         0x104D711A8  MOV             W2, #0
+         0x104D711AC  BL              _lua_newuserdatauv
+
+  XREF[98] from=0x104D77530 type=17 iscode=1
+    CALLER start=0x104D77390 end=0x104D77578 size=0x1E8 name=sub_104D77390
+    DISASM=BL              _luaL_newstate
+    CONTEXT:
+         0x104D7751C  CSEL            X8, X10, X9, EQ
+         0x104D77520  LDR             W21, [X8]
+         0x104D77524  ADRP            X22, #byte_10D3DB5AC@PAGE
+         0x104D77528  LDRB            W8, [X22,#byte_10D3DB5AC@PAGEOFF]
+         0x104D7752C  CBNZ            W8, loc_104D77560
+      => 0x104D77530  BL              _luaL_newstate
+         0x104D77534  MOV             X20, X0
+         0x104D77538  MOV             X1, #0
+         0x104D7753C  MOV             W2, #0
+         0x104D77540  BL              _lua_newuserdatauv
+
+END_TARGET
+
+TARGET name=lua_newstate ea=0x100D83B88 loaded=1 symbol=_lua_newstate
+  PURPOSE=Lua core state constructor
+  FUNCTION start=0x100D83B88 end=0x100D83D5C size=0x1D4 name=_lua_newstate
+  XREF_COUNT=3
+  UNIQUE_CALLER_FUNCTIONS=3
+
+  XREF[1] from=0x100D68C98 type=17 iscode=1
+    CALLER start=0x100D68C80 end=0x100D68CD8 size=0x58 name=_luaL_newstate
+    DISASM=BL              _lua_newstate
+    CONTEXT:
+         0x100D68C80  STP             X20, X19, [SP,#-0x10+var_10]!
+         0x100D68C84  STP             X29, X30, [SP,#0x10+var_s0]
+         0x100D68C88  ADD             X29, SP, #0x10
+         0x100D68C8C  ADRL            X0, sub_100D68CD8
+         0x100D68C94  MOV             X1, #0
+      => 0x100D68C98  BL              _lua_newstate
+         0x100D68C9C  MOV             X19, X0
+         0x100D68CA0  CBZ             X0, loc_100D68CC8
+         0x100D68CA4  ADRL            X1, sub_100D68D00
+         0x100D68CAC  MOV             X0, X19
+
+  XREF[2] from=0x100D83C54 type=1 iscode=0
+    CALLER start=0x100D83B88 end=0x100D83D5C size=0x1D4 name=_lua_newstate
+    DISASM=ADRL            X8, _lua_newstate
+    CONTEXT:
+         0x100D83C40  BL              j__time
+         0x100D83C44  MOV             X2, X0
+         0x100D83C48  STR             W2, [SP,#0x60+var_54]
+         0x100D83C4C  ADD             X8, SP, #0x60+var_54
+         0x100D83C50  STP             X19, X8, [SP,#0x60+var_50]
+      => 0x100D83C54  ADRL            X8, _lua_newstate
+         0x100D83C5C  STR             X8, [SP,#0x60+var_40]
+         0x100D83C60  ADD             X0, SP, #0x60+var_50
+         0x100D83C64  MOV             W1, #0x18
+         0x100D83C68  BL              _luaS_hash
+
+  XREF[3] from=0x104CFE7EC type=17 iscode=1
+    CALLER start=0x104CFE570 end=0x104CFF33C size=0xDCC name=sub_104CFE570
+    DISASM=BL              _lua_newstate
+    CONTEXT:
+         0x104CFE7D8  LDR             X8, [X19]
+         0x104CFE7DC  LDR             X8, [X8,#0x40]
+         0x104CFE7E0  MOV             X0, X19
+         0x104CFE7E4  BLR             X8
+         0x104CFE7E8  MOV             X1, #0
+      => 0x104CFE7EC  BL              _lua_newstate
+         0x104CFE7F0  STR             X0, [X19,#8]
+         0x104CFE7F4  CBNZ            X0, loc_104CFE80C
+         0x104CFE7F8  ADRL            X0, byte_10D580058
+         0x104CFE800  ADRL            X1, off_10BDCE8A0; "l"
+
+END_TARGET
+
+SUMMARY
+TARGET_COUNT=2
+TOTAL_XREFS=101
+TOTAL_UNIQUE_CALLER_FUNCTIONS=101
+FUNCTION_RENAMES=0
+COMMENTS_ADDED=0
+BYTES_PATCHED=0
+TYPE_INFO_CHANGED=NO
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+LUA_API_CALLED=NO
+RUN_STATUS=PASS
