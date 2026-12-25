@@ -252,3 +252,31 @@ Next action:
 2. Inventory all Script Release `.pak/.utoc/.ucas` files in the current downloaded Base directory and app bundle, including file type and size.
 3. Inspect the active package/container naming and determine which Script Release source is mounted for this game build.
 4. Only then create a read-only CUE4Parse export path using the existing local CUE4Parse project. Do not invoke the current MapLuaModuleExport with guessed arguments.
+
+
+## Progress update — 2026-12-25 15:16 — Script Release inventory and missing AES map
+
+The corrected inventory helper completed with `INVENTORY_STATUS=PASS`.
+
+Observed facts:
+- No AES mapping file matching the searched names was found under `~/SilverPalaceMapInventory`; `/tmp/SilverPalace_AES_Key_All342.txt` is also absent.
+- The previous MapLuaModuleExport requires that exact 342-entry map by default, so it cannot currently run with its default inputs.
+- App-bundle Script Release PAK exists at `cookeddata/silverpalace/content/paks/pakchunk0_scriptrelease-iosclient.pak`, size 18,901,094 bytes.
+- Downloaded Base Script Release PAKs include:
+  - `Base-1.0.0.34-Script_Release-001/pakchunk0_scriptrelease-iosclient_21_P.pak`, 65,829 bytes.
+  - `Base-1.0.0.34-Script_Release-002/pakchunk0-base-scriptrelease-iosclient_21_p.pak`, 56,554 bytes.
+  - Later directories `Base-1.0.0.36`, `.37`, `.38`, and `.39` also exist, with different chunk revision suffixes.
+- `Base-1.0.0.35-Script_Release` was not present in the inventory.
+- The current normal content directory is `Normal-1.0.0.35-001`.
+
+Interpretation guardrail:
+- Do not assume the .34 Base Script Release PAK is active merely because Normal content is .35.
+- Do not assume the later .36-.39 directories are active either; they may be staged, cached or from a different update stream.
+- `file` output labeling several .pak files as audio index data is not authoritative for Unreal PAK format; CUE4Parse is the relevant parser.
+- No extraction was attempted and no game assets were changed.
+
+Next action:
+1. Search the user's home directory and temporary directories for the existing AES mapping file by filename only; never print key contents.
+2. If found, report path, size, timestamp, line count, and SHA-256 only.
+3. Identify the active Script Release package by checking available game version/build metadata and the container patch sequence, not by guessing from directory names.
+4. Only then export the three target .luac files from the verified active source container(s).
