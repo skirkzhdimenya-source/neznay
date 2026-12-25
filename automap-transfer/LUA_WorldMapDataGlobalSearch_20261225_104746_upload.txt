@@ -1,0 +1,539 @@
+SILVER PALACE WORLD MAP DATA GLOBAL LUA SEARCH
+MODE=READ_ONLY
+TIMESTAMP=2026-12-25T10:47:48.201933+01:00
+ROOT=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe
+LUA_FILES_VISITED=7302
+CANDIDATES_FOUND=4
+METHOD_TERMS=QueryWorldMapTagsData;QueryWorldMiniMapTagsData;QueryWorldMonsterTagsData;GetTagInfoWrap;GetCacheTagInfoWrap
+
+============================================================================
+CANDIDATE=1
+FILE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_Common_Map_WorldMapData.luac
+SIZE=4896
+SHA256=0912967e4e1978ef2987c63da2ce1e44df8865d057eb0807dd68ddcab0222d8b
+FILENAME_MATCH_WORLD_MAP_DATA=True
+METHOD_STRING_MATCHES=QueryWorldMapTagsData;QueryWorldMiniMapTagsData;QueryWorldMonsterTagsData;GetTagInfoWrap
+LUA_MAGIC=STANDARD
+LUAC_RETURN_CODE=0
+
+--- METHOD=QueryWorldMapTagsData
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\lt_Common_Map_WorldMapData.lua:80,110> (68 instructions at 0x1014d09a0)
+7 params, 26 slots, 3 upvalues, 30 locals, 10 constants, 0 functions
+	1	[81]	GETFIELD 	7 0 0	; "MapSys"
+	2	[82]	SELF     	8 1 1k	; "GetCurZoomLevel"
+	3	[82]	CALL     	8 2 2	; 1 in 1 out
+	4	[83]	LOADNIL  	9 2	; 3 out
+	5	[86]	GETUPVAL 	12 0	; ResetTable
+	6	[86]	GETUPVAL 	13 1	; QueryTagUIDList
+	7	[86]	CALL     	12 2 1	; 1 in 0 out
+	8	[88]	GETFIELD 	12 7 2	; "CurFilterType"
+	9	[88]	TEST     	12 0
+	10	[88]	JMP      	20	; to 31
+	11	[89]	GETTABUP 	12 2 3	; _ENV "pairs"
+	12	[89]	GETFIELD 	13 7 4	; "CurFilterLayerMap"
+	13	[89]	CALL     	12 2 5	; 1 in 4 out
+	14	[89]	TFORPREP 	12 12	; to 27
+	15	[90]	GETFIELD 	18 0 5	; "LayerData"
+	16	[90]	GETTABLE 	9 18 16
+	17	[91]	TEST     	9 0
+	18	[91]	JMP      	8	; to 27
+	19	[92]	SELF     	18 9 6k	; "QueryLayerTagsData"
+	20	[92]	MOVE     	20 8
+	21	[92]	MOVE     	21 2
+	22	[92]	MOVE     	22 3
+	23	[92]	MOVE     	23 4
+	24	[92]	MOVE     	24 5
+	25	[92]	GETUPVAL 	25 1	; QueryTagUIDList
+	26	[92]	CALL     	18 8 1	; 7 in 0 out
+	27	[89]	TFORCALL 	12 2
+	28	[89]	TFORLOOP 	12 14	; to 15
+	29	[94]	CLOSE    	12
+	30	[94]	JMP      	15	; to 46
+	31	[96]	GETTABUP 	12 2 3	; _ENV "pairs"
+	32	[96]	GETFIELD 	13 0 5	; "LayerData"
+	33	[96]	CALL     	12 2 5	; 1 in 4 out
+	34	[96]	TFORPREP 	12 8	; to 43
+	35	[97]	SELF     	18 17 6k	; "QueryLayerTagsData"
+	36	[97]	MOVE     	20 8
+	37	[97]	MOVE     	21 2
+	38	[97]	MOVE     	22 3
+	39	[97]	MOVE     	23 4
+	40	[97]	MOVE     	24 5
+	41	[97]	GETUPVAL 	25 1	; QueryTagUIDList
+	42	[97]	CALL     	18 8 1	; 7 in 0 out
+	43	[96]	TFORCALL 	12 2
+	44	[96]	TFORLOOP 	12 10	; to 35
+	45	[98]	CLOSE    	12
+	46	[101]	GETTABUP 	12 2 7	; _ENV "ipairs"
+	47	[101]	GETUPVAL 	13 1	; QueryTagUIDList
+	48	[101]	CALL     	12 2 5	; 1 in 4 out
+	49	[101]	TFORPREP 	12 15	; to 65
+	50	[102]	GETFIELD 	18 7 8	; "TagUniqueMap"
+	51	[102]	GETTABLE 	10 18 17
+	52	[103]	TEST     	10 0
+	53	[103]	JMP      	11	; to 65
+	54	[104]	SELF     	18 7 9k	; "GetTagInfoWrap"
+	55	[104]	MOVE     	20 1
+	56	[104]	MOVE     	21 10
+	57	[104]	CALL     	18 4 2	; 3 in 1 out
+	58	[104]	MOVE     	11 18
+	59	[105]	TEST     	11 0
+	60	[105]	JMP      	4	; to 65
+	61	[106]	LEN      	18 6
+	62	[106]	ADDI     	18 18 1
+	63	[106]	MMBINI   	18 1 6 0	; __add
+	64	[106]	SETTABLE 	6 18 11
+	65	[101]	TFORCALL 	12 2
+	66	[101]	TFORLOOP 	12 17	; to 50
+	67	[109]	CLOSE    	12
+	68	[110]	RETURN   	12 1 0k	; 0 out
+constants (10) for 0x1014d09a0:
+	0	S	"MapSys"
+	1	S	"GetCurZoomLevel"
+	2	S	"CurFilterType"
+	3	S	"pairs"
+	4	S	"CurFilterLayerMap"
+	5	S	"LayerData"
+	6	S	"QueryLayerTagsData"
+	7	S	"ipairs"
+	8	S	"TagUniqueMap"
+	9	S	"GetTagInfoWrap"
+locals (30) for 0x1014d09a0:
+	0	self	1	69
+	1	MapStatus	1	69
+	2	PosX	1	69
+	3	PosY	1	69
+	4	SizeX	1	69
+	5	SizeY	1	69
+	6	OutTagInfoWrapList	1	69
+	7	MapSys	2	69
+	8	CurZoomLevel	4	69
+	9	Layer	5	69
+	10	TagInfo	5	69
+	11	TagWrap	5	69
+	12	(for state)	14	29
+	13	(for state)	14	29
+	14	(for state)	14	29
+	15	(for state)	14	29
+	16	LayerType	15	27
+	17	_	15	27
+	18	(for state)	34	45
+	19	(for state)	34	45
+	20	(for state)	34	45
+	21	(for state)	34	45
+	22	_	35	43
+	23	InLayer	35	43
+	24	(for state)	49	67
+	25	(for state)	49	67
+	26	(for state)	49	67
+	27	(for state)	49	67
+	28	_	50	65
+	29	TagUID	50	65
+upvalues (3) for 0x1014d09a0:
+	0	ResetTable	1	4
+	1	QueryTagUIDList	1	3
+	2	_ENV	0	0
+
+--- METHOD=QueryWorldMiniMapTagsData
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\lt_Common_Map_WorldMapData.lua:112,146> (83 instructions at 0x1014d0e50)
+7 params, 31 slots, 3 upvalues, 33 locals, 15 constants, 0 functions
+	1	[113]	GETFIELD 	7 0 0	; "MapSys"
+	2	[114]	SELF     	8 7 1k	; "GetBounds"
+	3	[114]	MOVE     	10 2
+	4	[114]	MOVE     	11 3
+	5	[114]	MOVE     	12 4
+	6	[114]	MOVE     	13 5
+	7	[114]	CALL     	8 6 5	; 5 in 4 out
+	8	[115]	LOADNIL  	12 2	; 3 out
+	9	[118]	GETUPVAL 	15 0	; ResetTable
+	10	[118]	GETUPVAL 	16 1	; QueryTagUIDList
+	11	[118]	CALL     	15 2 1	; 1 in 0 out
+	12	[120]	GETFIELD 	15 7 2	; "CurFilterType"
+	13	[120]	TEST     	15 0
+	14	[120]	JMP      	19	; to 34
+	15	[121]	GETTABUP 	15 2 3	; _ENV "pairs"
+	16	[121]	GETFIELD 	16 7 4	; "CurFilterLayerMap"
+	17	[121]	CALL     	15 2 5	; 1 in 4 out
+	18	[121]	TFORPREP 	15 11	; to 30
+	19	[122]	GETFIELD 	21 0 5	; "LayerData"
+	20	[122]	GETTABLE 	12 21 19
+	21	[123]	TEST     	12 0
+	22	[123]	JMP      	7	; to 30
+	23	[124]	SELF     	21 12 6k	; "QueryLayerMiniMapTagData"
+	24	[124]	MOVE     	23 2
+	25	[124]	MOVE     	24 3
+	26	[124]	MOVE     	25 4
+	27	[124]	MOVE     	26 5
+	28	[124]	GETUPVAL 	27 1	; QueryTagUIDList
+	29	[124]	CALL     	21 7 1	; 6 in 0 out
+	30	[121]	TFORCALL 	15 2
+	31	[121]	TFORLOOP 	15 13	; to 19
+	32	[126]	CLOSE    	15
+	33	[126]	JMP      	14	; to 48
+	34	[128]	GETTABUP 	15 2 3	; _ENV "pairs"
+	35	[128]	GETFIELD 	16 0 5	; "LayerData"
+	36	[128]	CALL     	15 2 5	; 1 in 4 out
+	37	[128]	TFORPREP 	15 7	; to 45
+	38	[129]	SELF     	21 20 6k	; "QueryLayerMiniMapTagData"
+	39	[129]	MOVE     	23 2
+	40	[129]	MOVE     	24 3
+	41	[129]	MOVE     	25 4
+	42	[129]	MOVE     	26 5
+	43	[129]	GETUPVAL 	27 1	; QueryTagUIDList
+	44	[129]	CALL     	21 7 1	; 6 in 0 out
+	45	[128]	TFORCALL 	15 2
+	46	[128]	TFORLOOP 	15 9	; to 38
+	47	[130]	CLOSE    	15
+	48	[133]	GETTABUP 	15 2 7	; _ENV "ipairs"
+	49	[133]	GETUPVAL 	16 1	; QueryTagUIDList
+	50	[133]	CALL     	15 2 5	; 1 in 4 out
+	51	[133]	TFORPREP 	15 28	; to 80
+	52	[134]	GETFIELD 	21 0 0	; "MapSys"
+	53	[134]	GETFIELD 	21 21 8	; "TagUniqueMap"
+	54	[134]	GETTABLE 	13 21 20
+	55	[135]	TEST     	13 0
+	56	[135]	JMP      	23	; to 80
+	57	[136]	SELF     	21 7 9k	; "IsBoundsInteract"
+	58	[137]	GETFIELD 	23 13 10	; "MinX"
+	59	[137]	GETFIELD 	24 13 11	; "MinY"
+	60	[137]	GETFIELD 	25 13 12	; "MaxX"
+	61	[137]	GETFIELD 	26 13 13	; "MaxY"
+	62	[138]	MOVE     	27 8
+	63	[138]	MOVE     	28 9
+	64	[138]	MOVE     	29 10
+	65	[138]	MOVE     	30 11
+	66	[136]	CALL     	21 10 2	; 9 in 1 out
+	67	[138]	TEST     	21 0
+	68	[138]	JMP      	11	; to 80
+	69	[139]	SELF     	21 7 14k	; "GetTagInfoWrap"
+	70	[139]	MOVE     	23 1
+	71	[139]	MOVE     	24 13
+	72	[139]	CALL     	21 4 2	; 3 in 1 out
+	73	[139]	MOVE     	14 21
+	74	[140]	TEST     	14 0
+	75	[140]	JMP      	4	; to 80
+	76	[141]	LEN      	21 6
+	77	[141]	ADDI     	21 21 1
+	78	[141]	MMBINI   	21 1 6 0	; __add
+	79	[141]	SETTABLE 	6 21 14
+	80	[133]	TFORCALL 	15 2
+	81	[133]	TFORLOOP 	15 30	; to 52
+	82	[145]	CLOSE    	15
+	83	[146]	RETURN   	15 1 0k	; 0 out
+constants (15) for 0x1014d0e50:
+	0	S	"MapSys"
+	1	S	"GetBounds"
+	2	S	"CurFilterType"
+	3	S	"pairs"
+	4	S	"CurFilterLayerMap"
+	5	S	"LayerData"
+	6	S	"QueryLayerMiniMapTagData"
+	7	S	"ipairs"
+	8	S	"TagUniqueMap"
+	9	S	"IsBoundsInteract"
+	10	S	"MinX"
+	11	S	"MinY"
+	12	S	"MaxX"
+	13	S	"MaxY"
+	14	S	"GetTagInfoWrap"
+locals (33) for 0x1014d0e50:
+	0	self	1	84
+	1	MapStatus	1	84
+	2	PosX	1	84
+	3	PosY	1	84
+	4	SizeX	1	84
+	5	SizeY	1	84
+	6	OutTagInfoWrapList	1	84
+	7	MapSys	2	84
+	8	MinX	8	84
+	9	MinY	8	84
+	10	MaxX	8	84
+	11	MaxY	8	84
+	12	Layer	9	84
+	13	TagInfo	9	84
+	14	TagWrap	9	84
+	15	(for state)	18	32
+	16	(for state)	18	32
+	17	(for state)	18	32
+	18	(for state)	18	32
+	19	LayerType	19	30
+	20	_	19	30
+	21	(for state)	37	47
+	22	(for state)	37	47
+	23	(for state)	37	47
+	24	(for state)	37	47
+	25	_	38	45
+	26	InLayer	38	45
+	27	(for state)	51	82
+	28	(for state)	51	82
+	29	(for state)	51	82
+	30	(for state)	51	82
+	31	_	52	80
+	32	TagUID	52	80
+upvalues (3) for 0x1014d0e50:
+	0	ResetTable	1	4
+	1	QueryTagUIDList	1	3
+	2	_ENV	0	0
+
+--- METHOD=QueryWorldMonsterTagsData
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\lt_Common_Map_WorldMapData.lua:148,169> (37 instructions at 0x1014d1470)
+3 params, 17 slots, 4 upvalues, 13 locals, 6 constants, 0 functions
+	1	[149]	GETFIELD 	3 0 0	; "MapSys"
+	2	[150]	LOADNIL  	4 2	; 3 out
+	3	[153]	GETUPVAL 	7 0	; ResetTable
+	4	[153]	GETUPVAL 	8 1	; QueryTagUIDList
+	5	[153]	CALL     	7 2 1	; 1 in 0 out
+	6	[155]	GETFIELD 	7 0 1	; "LayerData"
+	7	[155]	GETUPVAL 	8 2	; MonsterLayerType
+	8	[155]	GETTABLE 	4 7 8
+	9	[156]	TEST     	4 0
+	10	[156]	JMP      	3	; to 14
+	11	[157]	SELF     	7 4 2k	; "QueryBattleRadarTagData"
+	12	[157]	GETUPVAL 	9 1	; QueryTagUIDList
+	13	[157]	CALL     	7 3 1	; 2 in 0 out
+	14	[160]	GETTABUP 	7 3 3	; _ENV "ipairs"
+	15	[160]	GETUPVAL 	8 1	; QueryTagUIDList
+	16	[160]	CALL     	7 2 5	; 1 in 4 out
+	17	[160]	TFORPREP 	7 16	; to 34
+	18	[161]	GETFIELD 	13 0 0	; "MapSys"
+	19	[161]	GETFIELD 	13 13 4	; "TagUniqueMap"
+	20	[161]	GETTABLE 	5 13 12
+	21	[162]	TEST     	5 0
+	22	[162]	JMP      	11	; to 34
+	23	[163]	SELF     	13 3 5k	; "GetTagInfoWrap"
+	24	[163]	MOVE     	15 1
+	25	[163]	MOVE     	16 5
+	26	[163]	CALL     	13 4 2	; 3 in 1 out
+	27	[163]	MOVE     	6 13
+	28	[164]	TEST     	6 0
+	29	[164]	JMP      	4	; to 34
+	30	[165]	LEN      	13 2
+	31	[165]	ADDI     	13 13 1
+	32	[165]	MMBINI   	13 1 6 0	; __add
+	33	[165]	SETTABLE 	2 13 6
+	34	[160]	TFORCALL 	7 2
+	35	[160]	TFORLOOP 	7 18	; to 18
+	36	[168]	CLOSE    	7
+	37	[169]	RETURN   	7 1 0k	; 0 out
+constants (6) for 0x1014d1470:
+	0	S	"MapSys"
+	1	S	"LayerData"
+	2	S	"QueryBattleRadarTagData"
+	3	S	"ipairs"
+	4	S	"TagUniqueMap"
+	5	S	"GetTagInfoWrap"
+locals (13) for 0x1014d1470:
+	0	self	1	38
+	1	MapStatus	1	38
+	2	OutTagInfoWrapList	1	38
+	3	MapSys	2	38
+	4	Layer	3	38
+	5	TagInfo	3	38
+	6	TagWrap	3	38
+	7	(for state)	17	36
+	8	(for state)	17	36
+	9	(for state)	17	36
+	10	(for state)	17	36
+	11	_	18	34
+	12	TagUID	18	34
+upvalues (4) for 0x1014d1470:
+	0	ResetTable	1	4
+	1	QueryTagUIDList	1	3
+	2	MonsterLayerType	1	5
+	3	_ENV	0	0
+TARGET_METHODS_EXTRACTED=3
+
+============================================================================
+CANDIDATE=2
+FILE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/map_lua_priority/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_s_CSM_M_Map.luac
+SIZE=39206
+SHA256=4bc50a04488c027221887b98cc726de7a6842061ee6d31ecc85992db4208f3ac
+FILENAME_MATCH_WORLD_MAP_DATA=False
+METHOD_STRING_MATCHES=QueryWorldMapTagsData;QueryWorldMiniMapTagsData;QueryWorldMonsterTagsData;GetTagInfoWrap;GetCacheTagInfoWrap
+LUA_MAGIC=STANDARD
+LUAC_RETURN_CODE=0
+
+--- METHOD=GetCacheTagInfoWrap
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\s_CSM_M_Map.lua:1321,1326> (11 instructions at 0xc8d012e00)
+3 params, 4 slots, 0 upvalues, 3 locals, 1 constant, 0 functions
+	1	[1322]	GETFIELD 	3 0 0	; "TagWrapCacheMapTypeRecord"
+	2	[1322]	GETTABLE 	3 3 1
+	3	[1322]	TEST     	3 1
+	4	[1322]	JMP      	2	; to 7
+	5	[1323]	LOADNIL  	3 0	; 1 out
+	6	[1323]	RETURN1  	3
+	7	[1325]	GETFIELD 	3 0 0	; "TagWrapCacheMapTypeRecord"
+	8	[1325]	GETTABLE 	3 3 1
+	9	[1325]	GETTABLE 	3 3 2
+	10	[1325]	RETURN1  	3
+	11	[1326]	RETURN0  	
+constants (1) for 0xc8d012e00:
+	0	S	"TagWrapCacheMapTypeRecord"
+locals (3) for 0xc8d012e00:
+	0	self	1	12
+	1	MapType	1	12
+	2	TagSign	1	12
+upvalues (0) for 0xc8d012e00:
+
+--- METHOD=GetTagInfoWrap
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\s_CSM_M_Map.lua:1118,1137> (33 instructions at 0xc8d012180)
+3 params, 11 slots, 0 upvalues, 8 locals, 8 constants, 0 functions
+	1	[1120]	SELF     	3 0 0k	; "IsNeedRefreshTag"
+	2	[1120]	MOVE     	5 1
+	3	[1120]	MOVE     	6 2
+	4	[1120]	CALL     	3 4 2	; 3 in 1 out
+	5	[1120]	TEST     	3 1
+	6	[1120]	JMP      	2	; to 9
+	7	[1122]	LOADNIL  	3 0	; 1 out
+	8	[1122]	RETURN1  	3
+	9	[1125]	LOADI    	3 0
+	10	[1125]	LOADI    	4 0
+	11	[1126]	GETFIELD 	5 2 1	; "bNeedShowRange"
+	12	[1126]	TEST     	5 0
+	13	[1126]	JMP      	12	; to 26
+	14	[1127]	SELF     	5 0 2k	; "IsNeedShowTagRange"
+	15	[1127]	MOVE     	7 2
+	16	[1127]	CALL     	5 3 3	; 2 in 2 out
+	17	[1128]	TEST     	5 0
+	18	[1128]	JMP      	6	; to 25
+	19	[1129]	SELF     	7 1 3k	; "SizeWorldToMap"
+	20	[1129]	GETFIELD 	9 2 4	; "SizeX"
+	21	[1129]	GETFIELD 	10 2 5	; "SizeY"
+	22	[1129]	CALL     	7 4 3	; 3 in 2 out
+	23	[1129]	MOVE     	4 8
+	24	[1129]	MOVE     	3 7
+	25	[1131]	SETFIELD 	2 6 6	; "bNeedCloseTrack"
+	26	[1134]	SELF     	5 0 7k	; "MakeTagInfoWrap"
+	27	[1134]	MOVE     	7 1
+	28	[1134]	MOVE     	8 2
+	29	[1134]	MOVE     	9 3
+	30	[1134]	MOVE     	10 4
+	31	[1134]	CALL     	5 6 2	; 5 in 1 out
+	32	[1136]	RETURN1  	5
+	33	[1137]	RETURN0  	
+constants (8) for 0xc8d012180:
+	0	S	"IsNeedRefreshTag"
+	1	S	"bNeedShowRange"
+	2	S	"IsNeedShowTagRange"
+	3	S	"SizeWorldToMap"
+	4	S	"SizeX"
+	5	S	"SizeY"
+	6	S	"bNeedCloseTrack"
+	7	S	"MakeTagInfoWrap"
+locals (8) for 0xc8d012180:
+	0	self	1	34
+	1	MapStatus	1	34
+	2	TagInfo	1	34
+	3	RangeMapSizeX	11	34
+	4	RangeMapSizeY	11	34
+	5	bInRange	17	26
+	6	bNeedCloseTrack	17	26
+	7	TagInfoWrap	32	34
+upvalues (0) for 0xc8d012180:
+TARGET_METHODS_EXTRACTED=2
+
+============================================================================
+CANDIDATE=3
+FILE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_s_CSM_M_Map.luac
+SIZE=39206
+SHA256=4bc50a04488c027221887b98cc726de7a6842061ee6d31ecc85992db4208f3ac
+FILENAME_MATCH_WORLD_MAP_DATA=False
+METHOD_STRING_MATCHES=QueryWorldMapTagsData;QueryWorldMiniMapTagsData;QueryWorldMonsterTagsData;GetTagInfoWrap;GetCacheTagInfoWrap
+LUA_MAGIC=STANDARD
+LUAC_RETURN_CODE=0
+
+--- METHOD=GetCacheTagInfoWrap
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\s_CSM_M_Map.lua:1321,1326> (11 instructions at 0x9f9012e00)
+3 params, 4 slots, 0 upvalues, 3 locals, 1 constant, 0 functions
+	1	[1322]	GETFIELD 	3 0 0	; "TagWrapCacheMapTypeRecord"
+	2	[1322]	GETTABLE 	3 3 1
+	3	[1322]	TEST     	3 1
+	4	[1322]	JMP      	2	; to 7
+	5	[1323]	LOADNIL  	3 0	; 1 out
+	6	[1323]	RETURN1  	3
+	7	[1325]	GETFIELD 	3 0 0	; "TagWrapCacheMapTypeRecord"
+	8	[1325]	GETTABLE 	3 3 1
+	9	[1325]	GETTABLE 	3 3 2
+	10	[1325]	RETURN1  	3
+	11	[1326]	RETURN0  	
+constants (1) for 0x9f9012e00:
+	0	S	"TagWrapCacheMapTypeRecord"
+locals (3) for 0x9f9012e00:
+	0	self	1	12
+	1	MapType	1	12
+	2	TagSign	1	12
+upvalues (0) for 0x9f9012e00:
+
+--- METHOD=GetTagInfoWrap
+function <G:\IOS_1.0_official_Weekly_Global_Game\Project\Content\ScriptConversion\MOBILE\Module\CommonSubModule\SubModule_Map\ModuleSystem\s_CSM_M_Map.lua:1118,1137> (33 instructions at 0x9f9012180)
+3 params, 11 slots, 0 upvalues, 8 locals, 8 constants, 0 functions
+	1	[1120]	SELF     	3 0 0k	; "IsNeedRefreshTag"
+	2	[1120]	MOVE     	5 1
+	3	[1120]	MOVE     	6 2
+	4	[1120]	CALL     	3 4 2	; 3 in 1 out
+	5	[1120]	TEST     	3 1
+	6	[1120]	JMP      	2	; to 9
+	7	[1122]	LOADNIL  	3 0	; 1 out
+	8	[1122]	RETURN1  	3
+	9	[1125]	LOADI    	3 0
+	10	[1125]	LOADI    	4 0
+	11	[1126]	GETFIELD 	5 2 1	; "bNeedShowRange"
+	12	[1126]	TEST     	5 0
+	13	[1126]	JMP      	12	; to 26
+	14	[1127]	SELF     	5 0 2k	; "IsNeedShowTagRange"
+	15	[1127]	MOVE     	7 2
+	16	[1127]	CALL     	5 3 3	; 2 in 2 out
+	17	[1128]	TEST     	5 0
+	18	[1128]	JMP      	6	; to 25
+	19	[1129]	SELF     	7 1 3k	; "SizeWorldToMap"
+	20	[1129]	GETFIELD 	9 2 4	; "SizeX"
+	21	[1129]	GETFIELD 	10 2 5	; "SizeY"
+	22	[1129]	CALL     	7 4 3	; 3 in 2 out
+	23	[1129]	MOVE     	4 8
+	24	[1129]	MOVE     	3 7
+	25	[1131]	SETFIELD 	2 6 6	; "bNeedCloseTrack"
+	26	[1134]	SELF     	5 0 7k	; "MakeTagInfoWrap"
+	27	[1134]	MOVE     	7 1
+	28	[1134]	MOVE     	8 2
+	29	[1134]	MOVE     	9 3
+	30	[1134]	MOVE     	10 4
+	31	[1134]	CALL     	5 6 2	; 5 in 1 out
+	32	[1136]	RETURN1  	5
+	33	[1137]	RETURN0  	
+constants (8) for 0x9f9012180:
+	0	S	"IsNeedRefreshTag"
+	1	S	"bNeedShowRange"
+	2	S	"IsNeedShowTagRange"
+	3	S	"SizeWorldToMap"
+	4	S	"SizeX"
+	5	S	"SizeY"
+	6	S	"bNeedCloseTrack"
+	7	S	"MakeTagInfoWrap"
+locals (8) for 0x9f9012180:
+	0	self	1	34
+	1	MapStatus	1	34
+	2	TagInfo	1	34
+	3	RangeMapSizeX	11	34
+	4	RangeMapSizeY	11	34
+	5	bInRange	17	26
+	6	bNeedCloseTrack	17	26
+	7	TagInfoWrap	32	34
+upvalues (0) for 0x9f9012180:
+TARGET_METHODS_EXTRACTED=2
+
+============================================================================
+CANDIDATE=4
+FILE=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_Common_MUI_MapDuctMgr.luac
+SIZE=10294
+SHA256=d9186f80c333e7e2457419514f5ea56ce5fab7957e9a058232134cfb01eb07ae
+FILENAME_MATCH_WORLD_MAP_DATA=False
+METHOD_STRING_MATCHES=GetCacheTagInfoWrap
+LUA_MAGIC=STANDARD
+LUAC_RETURN_CODE=0
+TARGET_METHODS_EXTRACTED=0
+
+WALK_ERRORS=0
+GAME_FILES_MODIFIED=False
+GAME_MEMORY_MODIFIED=False
+RESULT=WORLDMAPDATA_GLOBAL_LUA_SEARCH
+RUN_STATUS=PASS
