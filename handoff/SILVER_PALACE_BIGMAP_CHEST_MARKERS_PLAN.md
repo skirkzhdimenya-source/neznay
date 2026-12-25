@@ -683,3 +683,22 @@ Next: run V12, then inspect WorldMapData query traversal, grid-building and view
 ## V12 path correction — 2026-12-25
 
 First V12 run stopped before disassembly because its hard-coded decompiler directory was `lua-decompiler-feef024` (7-character prefix), while V8 created `lua-decompiler-feef0240` using the pinned commit's first eight characters. Corrected V12 to use the exact V8 directory. No input or game files were changed; the failed attempt did not produce an analysis report.
+
+
+## WorldMapData query-path findings — 2026-12-25 16:09
+
+V12 report: `archive/reports/SilverPalace_LuaWorldMapDataAnalysisV12_20261225_160843.txt`.
+
+Confirmed from static Lua 5.4 disassembly/decompilation:
+- `QueryWorldMapTagsData` reads `MapStatus:GetCurZoomLevel()`.
+- It queries either the user-selected `CurFilterLayerMap` layers or all `LayerData` layers via `QueryLayerTagsData(CurZoomLevel, PosX, PosY, SizeX, SizeY, QueryTagUIDList)`.
+- It then resolves each UID through `MapSys.TagUniqueMap`, calls `MapSys:GetTagInfoWrap(MapStatus, TagInfo)`, and appends only non-nil wrappers.
+- This module has no second explicit `ShowInBigMap` or `IconID` visibility rule. The per-tag BigMap policy remains in `IsNeedRefreshTag`; spatial, zoom and optional layer-filter rules precede it.
+- `SetMapTagData` assigns tags to a layer based on the configured LayerType and calls `CanSetTagWhenLimitLayer` when creating a layer.
+
+Added V13 exporter for the next dependency:
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaMapLayerBaseExportV13.cs`
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaMapLayerBaseExportV13.csproj`
+- Reuses the verified read-only V7 PAK/footer/key mount path and exports only `lt_Common_Map_MapLayerBase.luac` to a separate V13 output directory.
+
+Next: inspect `QueryLayerTagsData`, zoom visibility, grid indexing and viewport tests to ensure the eventual BigMap exception does not bypass normal map selection behavior.
