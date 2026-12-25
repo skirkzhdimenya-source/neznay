@@ -227,3 +227,28 @@ Next action:
 5. Keep all exports in a separate analysis directory; do not alter any source PAK/UTOC or installed game assets.
 
 No game files were changed by this inspection.
+
+
+## Progress update — 2026-12-25 15:15 — existing Lua exporter is not yet suitable
+
+The full source of `chest_probe/MapLuaModuleExport.cs` was inspected from the user's terminal output.
+
+Confirmed limitations:
+- The exporter explicitly registers only the app-bundle `pakchunk0-project-iosclient.pak`, `pakchunk0-logicres-iosclient.utoc`, and `pakchunk0-extern-iosclient.utoc`.
+- Its source scan is limited to the Project PAK and LogicRes reader. It does not register the current downloaded Script Release PAK.
+- Its name/content search terms are `UMG_MapView_Bind`, `SubModule_MapUI`, `MapView`, and `MiniMap`; these do not target the three required module names.
+- It excludes only the old path token `1.0.0.33-001`, not a positively selected active Script Release package.
+- It requires `/tmp/SilverPalace_AES_Key_All342.txt` by default. The user's inspection confirmed that exact file is currently absent.
+- The inspection helper then failed at line 41 because its `find` expression was emitted with incorrect shell escaping. No package extraction was attempted and no game files were changed.
+
+Current target package inventory:
+- Downloaded base Script Release directory reported earlier: `Base-1.0.0.34-Script_Release-002`, with `pakchunk0-base-scriptrelease-iosclient_21_p.pak`.
+- App-bundle Script Release PAK also exists: `cookeddata/silverpalace/content/paks/pakchunk0_scriptrelease-iosclient.pak`.
+- Normal content directory reported: `Normal-1.0.0.35-001`.
+- The exact active mount precedence between app-bundle and downloaded Base Script Release still needs verification.
+
+Next action:
+1. Locate the existing 342-entry AES mapping file by filename only; never print key contents.
+2. Inventory all Script Release `.pak/.utoc/.ucas` files in the current downloaded Base directory and app bundle, including file type and size.
+3. Inspect the active package/container naming and determine which Script Release source is mounted for this game build.
+4. Only then create a read-only CUE4Parse export path using the existing local CUE4Parse project. Do not invoke the current MapLuaModuleExport with guessed arguments.
