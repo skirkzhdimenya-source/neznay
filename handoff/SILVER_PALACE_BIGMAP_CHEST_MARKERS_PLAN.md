@@ -280,3 +280,24 @@ Next action:
 2. If found, report path, size, timestamp, line count, and SHA-256 only.
 3. Identify the active Script Release package by checking available game version/build metadata and the container patch sequence, not by guessing from directory names.
 4. Only then export the three target .luac files from the verified active source container(s).
+
+
+## Correction — AES mapping source located in neznay (2026-12-25)
+
+The AES file was already committed in this repository; the previous local search was incorrectly scoped to `~/SilverPalaceMapInventory`, `/tmp` and Downloads and did not search the `~/neznay` checkout.
+
+- Repository path: `archive/data/AES_Key.txt`
+- Expected local checkout path: `~/neznay/archive/data/AES_Key.txt`
+- Tracked file size: 109,028 bytes (Git tree); fetched text: 109,026 bytes.
+- Parsed mappings: 343 total, all 343 GUIDs unique.
+- Exactly one mapping is the all-zero GUID Default key; the remaining 342 are non-zero named container keys.
+- The file header/comments explicitly identify the zero-GUID Default key and describe the remaining named container mappings.
+- This explains the earlier “342 keys” description: it counts non-zero named mappings, not the extra zero-GUID Default entry.
+
+Important exporter detail:
+- The existing `MapLuaModuleExport.cs` parser currently counts all matching rows and hard-fails unless `keys.Length == 342`. Passing `archive/data/AES_Key.txt` unchanged will therefore fail (343 rows).
+- The same exporter separately extracts and validates the zero-GUID Default key from the app executable. The correct parser behavior is to exclude the zero-GUID row from the named-key array (or deliberately treat it as the default and avoid double-submitting it), then validate exactly 342 unique non-zero GUID mappings.
+- Do not copy the key file into `/tmp` merely to make it visible to the exporter. Use the existing path `~/neznay/archive/data/AES_Key.txt` directly as the input path in the future extraction command/project.
+- The earlier `automap-transfer/UiAesKeySearch_Report_20261225.txt` scanned only `~/SilverPalaceMapInventory`, `/tmp`, and Downloads; it did not inspect `~/neznay`, so its “not found” result was scoped and is not contradictory.
+
+No AES key material is reproduced in this plan or in the chat.
