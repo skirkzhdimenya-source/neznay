@@ -1,0 +1,136 @@
+# Silver Palace BigMap — chest and mailbox markers
+
+**Status snapshot:** 2026-12-25  
+**Primary repository:** `skirkzhdimenya-source/neznay`  
+**Working library:** `libSPBigMapBridge.dylib`
+
+## Goal
+
+Show the game's existing regional-box icon on the **native BigMap** for only these collection objects:
+
+`TagType == 41 && IconID == 101033`
+
+The target set is confirmed as 377 objects:
+- 342 ordinary chests;
+- 22 mailboxes;
+- 13 locked chests.
+
+Do not replace the BigMap, create a second map, or alter the existing HUD, coordinate display, or AutoMap. Reuse the game's own icon and leave all other map tags unchanged.
+
+## Why the markers are hidden
+
+Confirmed game data:
+- `C_CollectionObjectIconInfo`, row `ID=3`: `TagType=41`, `MapIconID=101033`.
+- `C_MapIconTable`, row `ID=101033`: `T_Navigation_Regional_Box.png`; HUD counterpart `T_Navigation_Hud_Regional_Box`.
+- `C_MapTagTable`, row `ID=41`: `LayerType=2`, `ZoomType=5`, `OrderType=8`, `TagIconType=10`, `ShowInBigMap=False`, `ShowInMiniMap=True`.
+- `SetCollectionObjectMapTag` assigns `Param.IconID=MapIconID`; Lua `UpdateParam()` copies `Param` into `TagInfo`.
+- The BigMap-side filter `s_CSM_M_Map:IsNeedRefreshTag` consults `TagType2Config[TagType].ShowInBigMap`.
+
+The intended change is therefore narrowly scoped: permit the BigMap display condition only for `TagType=41` and `IconID=101033`, while retaining the original filter for every other tag.
+
+## Current implementation state
+
+### Local bridge
+
+`libSPBigMapBridge.dylib` has been built for arm64 Mac Catalyst and loaded through PlayCover Custom Plugins. Its local Unix-domain control socket is working.
+
+Verified operations:
+- `PING` returns `PONG`.
+- `STATUS` reports the bridge, loaded image count, and discovered Lua API symbols.
+- `RELOAD` reads a test configuration, calculates its FNV-1a64 hash, and increments `reload_count`.
+
+**Important:** this `RELOAD` is only a control/configuration test. It does not reload Lua code, call Lua, modify a game tag, or change BigMap visibility.
+
+Safety state at this snapshot:
+- `LUA_API_CALLED=NO`
+- `GAME_HOOKS=NONE`
+- `GAME_FILES_MODIFIED=NO`
+
+### Lua API discovery
+
+The game executable exports Lua functions resolved by `dlsym(RTLD_DEFAULT, ...)`, including `lua_gettop`, `lua_settop`, `lua_pushcclosure`, `lua_pcallk`, `luaL_loadstring`, `luaL_loadbufferx`, `lua_getglobal`, `lua_getfield`, `lua_tolstring`, `lua_type`, and debug/stack functions.
+
+Finding exported symbols does **not** identify the active VM or make it safe to call them. No Lua API has been called through the bridge.
+
+## Confirmed UnLua ownership model
+
+Static IDA analysis established:
+
+- `sub_104CFE570` constructs an UnLua VM owner. It creates a Lua state using `lua_newstate`, stores the state at owner offset `+0x08`, and opens the Lua libraries.
+- The owner registers its state in the global registry `qword_10D580228` using `sub_104D7DE20`.
+- Registry records are 0x18 bytes: `+0x00 lua_State*`, `+0x08 owner pointer`, `+0x10 chain index`, `+0x14 bucket index`.
+- The owner destructor closes the Lua state and removes it from the registry using `sub_104D7E678`.
+- The reflected `LuaEnvLocator` singleton is at `qword_10D57FF18`; `LuaEnvLocator_ByGameInstance` is at `qword_10D57FF30`.
+
+The latest vtable trace confirms that virtual slot `+0x2C0` differs:
+- Base `LuaEnvLocator` vtable `0x10BDCA2C8`, slot 88 → `sub_104D03340`.
+- `LuaEnvLocator_ByGameInstance` vtable `0x10BDCA600`, slot 88 → `sub_104D0366C`.
+
+Interpretation:
+- `sub_104D03340` lazily creates/caches a default owner.
+- `sub_104D0366C` performs context-sensitive lookup/creation and falls back to `sub_104D03A14` when its context argument is absent or cannot be resolved.
+- `sub_104D8A5C8` is one Engine/UnLua path that selects/constructs the configured locator and dispatches through slot `+0x2C0`, then another virtual method at `+0x20`.
+
+This identifies the locator mechanisms, but **does not prove which Lua state services BigMap**.
+
+## Questions still open
+
+1. Which native/Lua function opens, initializes, or refreshes the native BigMap?
+2. Which GameInstance/world/context object reaches the locator from that BigMap path?
+3. Does that path resolve through `LuaEnvLocator_ByGameInstance` or the base locator?
+4. Which exact owner and `lua_State*` are active for the BigMap operation?
+5. Which thread owns that VM, and what lifecycle/locking constraints apply?
+6. What is the safest, reversible integration point for the one-tag visibility exception?
+
+Do not guess a VM from the count of `luaL_newstate` xrefs or from the existence of an exported Lua symbol.
+
+## Next work — focused investigation
+
+### Stage 1: find the BigMap path
+
+Use read-only static IDA analysis to search executable strings, reflected names, and xrefs related to:
+- BigMap / map open and refresh;
+- `CSM_M_Map`, `IsNeedRefreshTag`, `ShowInBigMap`;
+- `CollectionObject`, `MapTag`, `Regional_Box`.
+
+Record the owning functions and callsites. Trace from the BigMap open/refresh path rather than continuing a general survey of UnLua.
+
+### Stage 2: connect BigMap to the locator
+
+Trace the discovered BigMap functions to the GameInstance/world/context passed into the configured locator. Resolve the relevant virtual dispatch and identify the returned owner. Keep tentative function names prefixed with `HYP_` until confirmed.
+
+### Stage 3: establish runtime safety
+
+Only after static tracing, add a read-only diagnostic to the existing bridge if needed. Determine the actual owner/state, thread, lifetime, and synchronization requirements. Do not execute Lua or install game hooks as part of this discovery step.
+
+### Stage 4: implement the narrow visibility exception
+
+After the VM/context and call path are confirmed, implement the smallest reversible change that permits only:
+
+`TagType == 41 && IconID == 101033`
+
+Preserve native behavior for all other tags. Do not modify the Mach-O game executable, packaged game assets, or unrelated process memory.
+
+### Stage 5: validate
+
+Test that:
+- ordinary chests, mailboxes, and locked chests appear on the native BigMap;
+- their icon is the existing regional-box icon;
+- unrelated tags are unchanged;
+- the existing HUD, coordinates, and AutoMap remain unchanged;
+- the game remains stable when opening/closing the BigMap and changing worlds/contexts.
+
+## Safety and project boundaries
+
+- Keep the plugin transparently loaded through the supported PlayCover Custom Plugins mechanism.
+- Diagnose compatibility and false-positive issues, but do not implement dylib concealment or anti-cheat / integrity-check bypasses.
+- Prefer read-only static analysis and reversible runtime diagnostics.
+- Do not call Lua until the correct VM, thread, lifetime, and synchronization are understood.
+- Do not alter game assets or the game executable.
+- Keep generated IDA scripts under `handoff/ida/`.
+- Save IDA reports as `IDA_*.txt` under `~/SilverPalaceMapInventory/ida_map_recon/`.
+- Transfer reports only with `~/SilverPalaceMapInventory/ida_scripts/send_ida_report.sh`; never request manual report commits.
+
+## Current next action
+
+Run the focused IDA probe that searches BigMap-related strings/xrefs and scans for calls through locator virtual slot `+0x2C0`. Use its results to choose the exact BigMap open/refresh function for the next trace.
