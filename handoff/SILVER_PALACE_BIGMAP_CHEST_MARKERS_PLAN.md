@@ -631,3 +631,32 @@ V10 source exporter added:
 - It packages the full decompiled `s_CSM_M_Map` module into a report under `archive/reports`, preserving source hash/length metadata. Static output is explicitly marked as decompiler output, not original Lua source.
 
 Next: user runs V10 and pushes its report. Analyze the decompiled map module; locate `IsNeedRefreshTag`, `ShowInBigMap`, TagType config lookups, and refresh/update flow. Use other two decompiled modules only if cross-module call chains require them.
+
+
+## Map query-path confirmation — 2026-12-25 16:03
+
+V10 decompiled `s_CSM_M_Map.luac` report:
+`archive/reports/SilverPalace_sCSM_M_MapDecompiledV10_20261225_160241.txt`.
+
+Static call path:
+- `QueryBigMapTagData` obtains the active `MapStatus`, converts the requested map viewport to world coordinates, then calls `WorldMapData:QueryWorldMapTagsData`.
+- `GetTagInfoWrap` calls `IsNeedRefreshTag` before producing a map wrapper.
+- `IsNeedRefreshTag` first requires `TagInfo:IsLocationValid()` and `MapTagUnlock:IsTagUnlockCanShow(TagInfo)`.
+- For `TagType=41`, `TagCfg.ShowInBigMap` is false. On the BigMap branch the function returns false before the tag can become a visible wrapper.
+- `SetTagDataByNPCInfo` copies `NPCInfo.IconID` into `Param.IconID`; this is consistent with the previously confirmed collection-object parameter path. The exact targeted `IconID=101033` predicate must remain per-tag, not a global config toggle.
+
+The narrow logical exception to evaluate later is:
+- Keep location-validity and unlock checks unchanged.
+- When `MapStatus.MapType == BigMapEnum`, allow only `TagInfo.TagType == 41 && TagInfo.IconID == 101033` through the currently false `ShowInBigMap` branch.
+- Leave MiniMap and every other tag's original behavior unchanged.
+
+Added V11 exporter:
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaMapDependencyExportV11.cs`
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaMapDependencyExportV11.csproj`
+- It repeats V7's verified read-only custom-footer normalization and AES/VFS mount path, then exports only `lt_Common_Map_WorldMapData.luac` from every candidate Script Release PAK where present.
+- The exporter writes to a new V11 analysis directory and report; original PAKs and installed game files remain read-only.
+
+Next:
+1. Pull `main` and run V11.
+2. Share the generated `GITHUB_REPORT` commit link.
+3. Decompile and inspect `WorldMapData:QueryWorldMapTagsData` to verify the complete candidate-to-filter path and identify any additional map-grid gate before choosing an integration point.
