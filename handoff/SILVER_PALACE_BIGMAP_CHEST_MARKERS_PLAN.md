@@ -720,3 +720,23 @@ Added V14:
 - V14 verifies the V13 chunk hash, then runs the pinned Lua 5.4 disassembler and decompiler and packages both complete outputs in a report.
 
 Next: inspect `QueryLayerTagsData`, zoom visibility, grid indexing and viewport tests. Keep all existing candidate filtering intact when assessing the one-tag BigMap visibility exception.
+
+
+## MapLayerBase grid/query findings — 2026-12-25 16:11
+
+V14 report: `archive/reports/SilverPalace_LuaMapLayerBaseAnalysisV14_20261225_161104.txt`.
+
+Confirmed from static Lua bytecode analysis:
+- `BuildLayerGrids` creates one C++ map grid for every configured zoom level for each layer.
+- A TagInfo is inserted into a zoom grid only when `TagInfo:IsInCurZoomLevel(MapSys, Level)` and `TagInfo:IsLocationValid()` both return true.
+- `QueryLayerTagsData` selects the grid for the requested current zoom level, calls `CppMapSystem:QueryTagsData(GridID, PosX, PosY, SizeX, SizeY)`, and de-duplicates returned Tag UIDs. It has no `ShowInBigMap` or IconID predicate.
+- User layer filtering occurs above this function in `QueryWorldMapTagsData` through `CurFilterLayerMap`; preserve it.
+- MiniMap visibility is a separate path: `TryAddTagToMiniMap` consults `ShowInMiniMap`, records the tag in `MiniMapTags`, and optionally adds it to the MiniGrid. The BigMap marker change must not alter this path.
+- After grid candidate retrieval, the BigMap path still calls `GetTagInfoWrap` -> `IsNeedRefreshTag`, where the `ShowInBigMap` rejection is applied.
+
+Added V15 exporter for `lt_Common_Map_TagInfo.luac`:
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaTagInfoExportV15.cs`
+- `archive/source/tools/map_asset_inventory/chest_probe/SilverPalaceLuaTagInfoExportV15.csproj`
+- It reuses the already validated read-only V7 PAK mounting and exports only this class to a separate V15 directory.
+
+Next: inspect `UpdateParam`, `IsLocationValid`, and `IsInCurZoomLevel` to verify TagInfo field persistence and the remaining location/zoom predicates.
