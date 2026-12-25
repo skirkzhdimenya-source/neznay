@@ -182,3 +182,24 @@ It contains `decompiler_build.log`, plus previous outputs:
 - `DataEnumTypeConfig.luac.decompiled.lua`
 
 The decompiler used for those Lua 5.4 outputs has not yet been identified in this turn. Next inspect the existing `decompiler_build.log` and V8 directory metadata/commands, then reuse the same already-built decompiler on the new 4,742-byte module. Do not substitute stock `luac` (it compiles/validates bytecode; it does not decompile) and do not rebuild before identifying the working command. The new module has not yet been decompiled.
+
+## Existing Lua 5.4 decompiler build located (2026-12-25 17:48)
+
+The user supplied the complete existing build log from:
+`~/SilverPalaceMapInventory/map_image_probe/lua_bytecode_analysis_20261225_v8/decompiler_build.log`
+
+Confirmed from that log:
+- Rust source tree: `~/SilverPalaceMapInventory/tools/lua-decompiler-feef0240`.
+- CLI Cargo package: `cli v0.1.0`.
+- Build completed successfully: `Finished release profile [optimized] target(s) in 13.30s`.
+- Workspace crates compiled include `lua_ast`, `deobfuscator`, `disassembler`, `decompiler`, `engine`, and `cli`.
+- The build log shows no fatal compiler errors; there are warnings only.
+- The previous `find` searched for executable files under the V8 analysis output folder, not the decompiler source/build folder, so it did not locate the binary.
+
+Likely existing binary path (verify before invoking):
+`~/SilverPalaceMapInventory/tools/lua-decompiler-feef0240/target/release/cli`
+
+Next step: check that exact binary exists and execute `--help` to obtain the real argument syntax. Do not rebuild unless the binary is missing. Do not use the system `luac` as a decompiler. Apply the existing decompiler to the confirmed exported module:
+`~/SilverPalaceMapInventory/map_image_probe/s_CSM_M_MapStreaming_export_20261225_174748/AppBundle_Script_Release_SilverPalace_Content_ScriptBytecode_MOBILE_s_CSM_M_MapStreaming.luac`
+
+The module is Lua bytecode 5.4, 4,742 bytes, SHA-256 `c858a68484db0851a11960cb067515438d651ac3ef962148e8bddc3d5a29cbc7`. Its decompilation is not yet complete.
