@@ -28,7 +28,7 @@ if (Directory.Exists(outputRoot) && Directory.EnumerateFileSystemEntries(outputR
 
 var aesMatches = Regex.Matches(
         File.ReadAllText(aesFile),
-        @"(?m)^([0-9A-Fa-f]{32})\\s*=\\s*([0-9A-Fa-f]{64})\\s*$")
+        @"(?m)^([0-9A-Fa-f]{32})\s*=\s*([0-9A-Fa-f]{64})\s*$")
     .Cast<Match>()
     .Select(match => (Guid: match.Groups[1].Value.ToUpperInvariant(), Key: match.Groups[2].Value.ToUpperInvariant()))
     .ToArray();
@@ -217,7 +217,7 @@ Console.WriteLine("Output: " + outputRoot);
 void Add(string value = "") => report.AppendLine(value);
 
 static string SafeName(string value) =>
-    Regex.Replace(value.Replace('/', '_').Replace('\\\\', '_'), @"[^A-Za-z0-9._-]+", "_");
+    Regex.Replace(value.Replace('/', '_').Replace('\\', '_'), @"[^A-Za-z0-9._-]+", "_");
 
 static void RequireFile(string path, string label)
 {
