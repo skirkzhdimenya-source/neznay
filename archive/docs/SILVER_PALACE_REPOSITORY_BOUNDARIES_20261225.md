@@ -48,3 +48,10 @@
 The pre-existing standalone macOS Silver Palace HUD project remains in `neznay` by explicit user decision. This includes the legacy Swift/AppKit HUD, its read-only C live-position reader, launch/stop helpers, README and historical diagnostic feedback/reports.
 
 This is a preserved separate legacy utility, not part of the current BigMap dylib implementation. Do not move it to `SpMap` during repository cleanup. The V4.3 in-game BigMap Controller and all dylib-integrated UI remain in `SpMap`.
+
+
+## Explicit legacy HUD exception
+
+The older standalone macOS HUD is intentionally retained in `neznay` as a separate legacy utility, even though it is not game knowledge and is not part of the current dylib implementation. Keep its Swift HUD, read-only C position reader, launcher/root helpers and their historical diagnostics in `neznay`. Do not move these legacy files to `SpMap`.
+
+This exception does not apply to the new in-game BigMap Controller: its implementation, source, build and test artifacts belong exclusively in `SpMap`.
