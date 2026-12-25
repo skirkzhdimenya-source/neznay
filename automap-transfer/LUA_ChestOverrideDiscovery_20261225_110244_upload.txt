@@ -1,0 +1,50 @@
+SILVER PALACE LUA OVERRIDE DISCOVERY
+MODE=READ_ONLY
+TIMESTAMP=2026-12-25T11:02:51.098193+01:00
+PAK_ROOTS_FOUND=1
+GAME_EXECUTABLES_FOUND=2
+
+GAME_EXECUTABLE=/Users/denisrazuvaev/Applications/PlayCover/Silver Palace.app/SilverPalaceClient
+EXECUTABLE_SIZE=223521760
+APP_ROOT=/Users/denisrazuvaev/Applications/PlayCover/Silver Palace.app
+BUNDLE_ID=com.elementagames.silverpalace.apple
+BUNDLE_VERSION=1001.0.1
+BUILD_VERSION=1
+
+GAME_EXECUTABLE=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+EXECUTABLE_SIZE=223521760
+APP_ROOT=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app
+BUNDLE_ID=com.elementagames.silverpalace.apple
+BUNDLE_VERSION=1001.0.1
+BUILD_VERSION=1
+
+========================================================================
+PAK_ROOT=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/cookeddata/silverpalace/content/paks
+CONTAINER_FILE_COUNTS={'.utoc': 10, '.pak': 10, '.ucas': 10}
+GLOBAL_UTOC_SIZE=1055
+GLOBAL_UTOC_SHA256=715a5b1dbac6f243466cbaa43a86136b30c264f7623212c1b89b4f95a51a3227
+SCRIPT_CONTAINER_CANDIDATES=1
+
+CONTAINER_FILE=pakchunk0_scriptrelease-iosclient.pak
+CONTAINER_SIZE=18901094
+CONTAINER_SHA256=96ab919112abb3e85e703426e102d82897321f8a8bed0bc77e60a29c7f896b4e
+LOOSE_LUAC_FOUND=0
+
+OVERRIDE_DIRECTORY_CANDIDATES
+OVERRIDE_DIRS_FOUND=0
+
+CONFIG_MOUNT_SETTING_MATCHES
+CONFIG_MATCHES_FOUND=0
+
+AVAILABLE_PACKAGING_TOOLS
+UnrealPak=NOT_FOUND
+IoStoreUtilities=NOT_FOUND
+UnrealEditor-Cmd=NOT_FOUND
+dotnet=/opt/homebrew/bin/dotnet
+sptool=NOT_FOUND
+DOTNET_SDKS=8.0.414 [/usr/local/share/dotnet/sdk] | 11.0.101 [/usr/local/share/dotnet/sdk]
+
+GAME_FILES_MODIFIED=False
+GAME_MEMORY_MODIFIED=False
+RESULT=LUA_OVERRIDE_DISCOVERY
+RUN_STATUS=PASS
