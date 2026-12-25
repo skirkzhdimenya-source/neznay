@@ -1,0 +1,94 @@
+RUN_STATUS=PASS
+LOCAL_PROJECT=/Users/denisrazuvaev/SilverPalaceMapInventory/chest_probe/ChestLinkDecode_Fixed_20261225_092134
+SILVER PALACE CHEST LINK DECODE
+TARGET_TEXTURE=T_Navigation_Regional_Box
+DEFAULT_KEY_VALIDATION=PASS
+DEFAULT_KEY_FINGERPRINT=CEFEE79F9788A6A967ADF4CF77C838E3CFD5811B2D0E51BF864971435C6B131B
+INITIAL_MOUNTS=0
+DEFAULT_KEY_MOUNTS=2
+
+SCHEMA=c_collectionobjecticoninfo.data
+syntax = "proto2";message C_CollectionObjectIconInfo{message StringList_C_CollectionObjectIconInfo {repeated bytes items = 1;}    /** 信息ID */    optional uint32 ID = 1;    /** 图标名称 */    optional uint64 IconNameID = 2;    /** 图标功能名称 */    optional uint64 IconFuncNameID = 3;    /** 图标偏移 */    optional StringList_C_CollectionObjectIconInfo IconOffset = 4;    /** 图标资源路径 */    optional bytes IconPath = 5;    /** 地图所属TagType */    optional int32 TagType = 6;    /** 地图图标ID(C_MapIconTable) */    optional uint32 MapIconID = 7;}message C_CollectionObjectIconInfo_ARRAY {    repeated C_CollectionObjectIconInfo items = 1;}
+ROWS=3
+
+SCHEMA=c_mapicontable.data
+syntax = "proto2";message C_MapIconTable{    /** IconID */    optional uint32 ID = 1;    /** 底图里的图标路径 */    optional bytes IconPath = 2;    /** 上层UI的图标路径 */    optional bytes TopIconPath = 3;}message C_MapIconTable_ARRAY {    repeated C_MapIconTable items = 1;}
+ROWS=186
+
+SCHEMA=c_mapicon.data
+syntax = "proto2";message C_MapIcon{    /** 图标ID */    optional uint32 ID = 1;    /** 图标路径 */    optional bytes IconPath = 2;}message C_MapIcon_ARRAY {    repeated C_MapIcon items = 1;}
+ROWS=27
+
+SCHEMA=c_maptagtable.data
+syntax = "proto2";message C_MapTagTable{    /** 无意义ID */    optional uint32 ID = 1;    /** 标签类型(不可重复) */    optional int32 TagType = 2;    /** 信息层级 */    optional int32 LayerType = 3;    /** 缩放类型 */    optional int32 ZoomType = 4;    /** 显示顺序类型 */    optional int32 OrderType = 5;    /** Tag的Icon类型 */    optional int32 TagIconType = 6;    /** Tag的Tips类型 */    optional int32 TagTipsType = 7;    /** Tag的状态类型 */    optional int32 TagStateType = 8;    /** 是否随子区域解锁显示 */    optional bool bRegionUnlock = 9;    /** 小地图是否旋转修正 */    optional bool NeedFixRotate = 10;    /** 大地图是否显示 */    optional bool ShowInBigMap = 11;    /** 小地图是否显示 */    optional bool ShowInMiniMap = 12;    /** 在大地图上的缩放 */    optional float ScaleInBigMap = 13;    /** 在小地图上的缩放 */    optional float ScaleInMiniMap = 14;    /** 仅追踪时显示范围圈 */    optional uint32 bTrackShowRange = 15;    /** 范围圈样式 */    optional int32 RangeStyle = 16;}message C_MapTagTable_ARRAY {    repeated C_MapTagTable items = 1;}
+ROWS=44
+
+SCHEMA=p_collectiontable.data
+syntax = "proto2";message P_CollectionTable{    /** 宝箱ID */    optional uint32 ID = 1;    /** 采集物类型 */    optional uint32 CollectionType = 2;    /** 交互物UUID */    optional uint32 UUID = 3;    /** 掉落包ID(可填数组) */    repeated uint32 DropID = 4;    /** 刷新配置 */    optional uint32 RefreshConfigID = 5;    /** 奖励限次配置 */    optional uint32 RewardLimitID = 6;    /** 采集物随机掉落ID */    optional uint32 CollectionDropID = 7;    /** 是否自动销毁 */    optional bool AutoDestroy = 8;    /** 动态采集物自动采集时间秒（邮件形式） */    optional uint32 AutoCollectTime = 9;    /** 掉落角度 */    optional double angle = 10;    /** 掉落半径 */    optional double radius = 11;    /** 雷达类型 */    optional uint32 RadarID = 12;    /** 掉落核心收集品ID */    optional uint32 DropCoreCollectionID = 13;    /** 是否映射进入通缉令 */    optional bool WantedPosterUsed = 14;    /** 奖励等级（控制客户端表现） */    optional bytes RewardLevel = 15;    /** 采集回复能量值 */    repeated uint32 LiquidValue = 16;    /** 采集回复全队血量 */    repeated uint32 HealthTeamValue = 17;    /** 采集回复当前角色血量 */    optional uint32 HealthCurValue = 18;    /** 表格C_CollectionObjectIconInfo中的ID */    optional uint32 IconID = 19;    /** 体力类型（取自P_StaminaExchangeTable.xlsx的StaminaType） */    optional int32 StaminaType = 20;    /** 体力消耗 */    optional uint32 StaminaCost = 21;    /** 是否为空中采集物 */    optional bool IsSkyCollection = 22;    /** 类型 */    optional int32 CollectionCategory = 23;}message P_CollectionTable_ARRAY {    repeated P_CollectionTable items = 1;}
+ROWS=431
+
+SCHEMA=p_worldcollectobjtable.data
+syntax = "proto2";message P_WorldCollectObjTable{    /** 大世界分布ID */    optional uint32 ID = 1;    /** 所在地图区块ID(后期程序优化使用) */    optional uint64 BlockID = 2;    /** 采集物模板ID */    optional uint32 TemplateID = 3;    /** 收集物类型 */    optional uint32 CollectType = 4;    /** 坐标X */    optional double PosX = 5;    /** 坐标Y */    optional double PosY = 6;    /** 坐标Z */    optional double PosZ = 7;    /** 朝向 */    optional double Direction = 8;    /** 朝向 */    optional double Pitch = 9;    /** 朝向 */    optional double Roll = 10;    /** 解锁条件 */    optional int32 CollectUnlockType = 11;    /** 解锁条件参数 */    repeated uint64 UnlockParam = 12;    /** 富集区ID */    optional uint32 EnrichmentAreaID = 13;    /** 原始地图区块ID */    optional uint64 ClientBlockID = 14;}message P_WorldCollectObjTable_ARRAY {    repeated P_WorldCollectObjTable items = 1;}
+ROWS=3532
+
+SCHEMA=c_worldcollectclientdata.data
+syntax = "proto2";message C_WorldCollectClientData{    /** 大世界分布ID */    optional uint32 ID = 1;    /** 采集物初始状态 */    optional uint32 InitialState = 2;    /** 采集物通用参数 */    optional bytes ObjectParam = 3;}message C_WorldCollectClientData_ARRAY {    repeated C_WorldCollectClientData items = 1;}
+ROWS=3532
+
+TARGET_COLLECTION_ICON_INFO
+---------------------------
+TOTAL_ICON_INFO_ROWS=3
+TARGET_ROWS=1
+ICON_INFO: ID=1 | IconNameID=1830500053 | IconFuncNameID=1930100009 | TagType=41 | MapIconID=1 | IconPath=/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Box.T_Navigation_Regional_Box
+ICON_OFFSET=FVector || 0 || 0 || 150
+
+TARGET_MAP_ICON_TABLE
+---------------------
+TOTAL_MAP_ICON_TABLE_ROWS=186
+TARGET_ROWS=1
+MAP_ICON_TABLE: ID=101033 | IconPath=/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Box.T_Navigation_Regional_Box | TopIconPath=/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_Regional_Box.T_Navigation_Hud_Regional_Box
+
+COLLECTIONS_LINKED_TO_TARGET_ICON_INFO
+--------------------------------------
+TOTAL_COLLECTION_ROWS=431
+LINKED_COLLECTION_ROWS=3
+COLLECTION: ID=204 | CollectionType=1 | IconID=1 | CollectionCategory= | AutoDestroy=True | AutoCollectTime= | DropID=
+COLLECTION: ID=205 | CollectionType=1 | IconID=1 | CollectionCategory= | AutoDestroy=True | AutoCollectTime=120 | DropID=320031
+COLLECTION: ID=206 | CollectionType=1 | IconID=1 | CollectionCategory= | AutoDestroy=True | AutoCollectTime=120 | DropID=320011
+
+MAP_TAG_SETTINGS_FOR_TARGET_TAG_TYPES
+-------------------------------------
+TOTAL_MAP_TAG_ROWS=44
+MATCHING_TAG_ROWS=1
+MAP_TAG: ID=41 | TagType=41 | LayerType=2 | ZoomType=5 | OrderType=8 | TagIconType=10 | ShowInBigMap=False | ShowInMiniMap=True | ScaleInBigMap=1 | ScaleInMiniMap=0,78 | RangeStyle=
+
+MAP_ICON_ID_RESOLUTION
+----------------------
+TARGET_MAP_ICON_IDS=1
+RESOLVED_MAP_ICON_ROWS=1
+RESOLVED_MAP_ICON: ID=1 | IconPath=/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Shop_Buff.T_Navigation_Shop_Buff | TopIconPath=/Game/UI/Common/Atlas/Icon/Navigation_Hud/T_Navigation_Hud_Shop_Buff.T_Navigation_Hud_Shop_Buff
+
+WORLD_OBJECTS_LINKED_TO_TARGET_COLLECTIONS
+------------------------------------------
+TOTAL_WORLD_COLLECT_ROWS=3532
+LINKED_WORLD_OBJECTS=0
+
+WORLD_CLIENT_DATA_CANDIDATE_MATCHES
+-----------------------------------
+TOTAL_WORLD_CLIENT_ROWS=3532
+CANDIDATE_ID_MATCHES=0
+NOTE=ID equality is reported as a candidate only; the schema does not establish this relation.
+
+C_MAPICON_TABLE_DIRECT_PATH_MATCHES
+-----------------------------------
+TOTAL_C_MAPICON_ROWS=27
+DIRECT_PATH_MATCHES=0
+
+SUMMARY
+-------
+TARGET_ICON_INFO_IDS=1
+TARGET_TAG_TYPES=41
+TARGET_MAP_ICON_IDS=1
+LINKED_COLLECTION_IDS=204,205,206
+LINKED_WORLD_OBJECT_COUNT=0
+RESULT=DECODE_COMPLETED
