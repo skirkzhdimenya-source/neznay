@@ -166,7 +166,7 @@ else
         if (revision.ExitCode != 0 || !revision.Stdout.Trim().Equals(decompilerCommit, StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("Existing decompiler directory is not at the required pinned commit.");
 
-        var build = await RunProcess(cargoPath, ["build", "--release", "-p", "cli"], decompilerPath);
+        var build = await RunProcess(cargoPath, ["build", "--release", "--locked", "-p", "cli"], decompilerPath);
         File.WriteAllText(buildLogPath, CombineOutput(build), new UTF8Encoding(false));
         Add("Cargo build exit code: " + build.ExitCode);
         Add("Cargo build log: " + buildLogPath);
