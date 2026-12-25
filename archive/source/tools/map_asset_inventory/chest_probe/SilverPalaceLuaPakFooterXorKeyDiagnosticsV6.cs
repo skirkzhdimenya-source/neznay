@@ -126,7 +126,7 @@ foreach (var source in sources)
         var decodedSize = footer.EncodedIndexSize ^ indexFieldsXorMask;
         var rangeValid = decodedOffset <= (ulong)fileInfo.Length &&
                          decodedSize <= (ulong)fileInfo.Length - decodedOffset;
-        var aligned = decodedSize > 0 && decodedSize % (ulong)Aes.ALIGN == 0;
+        var aligned = decodedSize > 0 && decodedSize % (ulong)CUE4Parse.Encryption.Aes.Aes.ALIGN == 0;
         var hashMatches = reader.Info.IndexHash.ToString().Equals(footer.IndexHash, StringComparison.OrdinalIgnoreCase);
 
         Add("  FileBytes: " + fileInfo.Length);
