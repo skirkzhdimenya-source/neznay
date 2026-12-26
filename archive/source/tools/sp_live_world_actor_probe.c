@@ -111,11 +111,11 @@ static bool read_remote_string(task_t task, uint64_t address, char *out, size_t 
         size_t chunk = capacity - used - 1;
         if (chunk > 32) chunk = 32;
         if (!read_remote(task, address + used, out + used, chunk)) return false;
-        void *zero = memchr(out + used, '\\0', chunk);
+        void *zero = memchr(out + used, '\0', chunk);
         if (zero != NULL) return true;
         used += chunk;
     }
-    out[capacity - 1] = '\\0';
+    out[capacity - 1] = '\0';
     return false;
 }
 
@@ -223,9 +223,7 @@ static bool find_main_image(task_t task, uint64_t *image_header, uint64_t *text_
 
         char path[1024] = {0};
         uint64_t path_address = (uint64_t)(uintptr_t)image_info.imageFilePath;
-        if (!valid_address(path_address) ||
-            !read_remote(task, path_address, path, sizeof(path) - 1)) continue;
-        path[sizeof(path) - 1] = '\0';
+        if (!read_remote_string(task, path_address, path, sizeof(path))) continue;
         if (strstr(path, "/SilverPalaceClient") == NULL &&
             strcmp(path, "SilverPalaceClient") != 0) continue;
 
