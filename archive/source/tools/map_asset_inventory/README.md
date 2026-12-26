@@ -28,7 +28,7 @@ Download and run from the existing Mac workspace:
     mkdir -p "$HOME/SilverPalaceMapInventory/chest_probe" "$HOME/SilverPalaceMapInventory/world_partition_safe_probe"
     cd "$HOME/SilverPalaceMapInventory/chest_probe"
     curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/7b60ab678330eacedbbb64f275299cc38cce3001/archive/source/tools/map_asset_inventory/chest_probe/WorldPartitionSafeCellProbe.csproj" -o WorldPartitionSafeCellProbe.csproj
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/5e5b4f8483c5b554c1370deb87d87470ad3575a3/archive/source/tools/map_asset_inventory/chest_probe/WorldPartitionSafeCellProbe.cs" -o WorldPartitionSafeCellProbe.cs
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/3b62daa7e06ef5a2e223af719b0bfdf68f83bd11/archive/source/tools/map_asset_inventory/chest_probe/WorldPartitionSafeCellProbe.cs" -o WorldPartitionSafeCellProbe.cs
     test "$(git -C "$HOME/CUE4Parse" rev-parse HEAD)" = "a7e32148515693b0ec6debe4ca69141e2ca8b78c"
     KEY_FILE="$HOME/neznay/archive/data/AES_Key.txt"
     test -f "$KEY_FILE"
