@@ -1,0 +1,11 @@
+
+�syntax = "proto2";message C_EvidenceInstanceTable{message StringList_C_EvidenceInstanceTable {repeated bytes items = 1;}    /** 证物ID */    optional uint64 ID = 1;    /** 绑定案件ID */    optional uint64 CaseID = 2;    /** 绑定机关ID */    optional uint64 PuzzleID = 3;    /** 位置坐标 */    optional StringList_C_EvidenceInstanceTable Position = 4;    /** 旋转量 */    optional StringList_C_EvidenceInstanceTable Rotation = 5;    /** 交互物ID */    optional uint64 InteractingObjectID = 6;}message C_EvidenceInstanceTable_ARRAY {    repeated C_EvidenceInstanceTable items = 1;}B
+@�����"
+FVector
+-480
+-300
+90*
+FRotator
+0
+0
+00���0PositionRotation

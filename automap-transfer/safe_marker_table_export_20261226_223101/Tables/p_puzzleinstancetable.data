@@ -1,0 +1,4 @@
+
+�syntax = "proto2";message P_PuzzleInstanceTable{    /** 解谜玩法实例ID */    optional uint32 ID = 1;    /** 解谜玩法种类 */    optional int32 PuzzleType = 2;    /** 解谜玩法模板ID */    optional int32 PuzzleTemplateID = 3;    /** 玩法所在MapID */    optional uint64 LocatedMapID = 4;    /** 解谜区域坐标 */    optional bytes Location = 5;    /** 解谜区域旋转 */    optional bytes Rotation = 6;}message P_PuzzleInstanceTable_ARRAY {    repeated P_PuzzleInstanceTable items = 1;}�
+K�� �����*!FVector$-14578.10$59379.84$504.142FRotator$0.00$0.00$0.00
+L�� �����*!FVector$-18287.43$46751.85$507.712FRotator$0.00$90.00$0.00

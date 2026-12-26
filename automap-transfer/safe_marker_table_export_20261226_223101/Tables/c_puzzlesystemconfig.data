@@ -1,0 +1,15 @@
+
+ˆsyntax = "proto2";message C_PuzzleSystemConfig{    /** æ³¨é‡Šï¼šID */    optional uint32 ID = 1;    /** Key */    optional bytes Key = 2;    /** Value */    optional bytes Value = 3;}message C_PuzzleSystemConfig_ARRAY {    repeated C_PuzzleSystemConfig items = 1;}Þ
+BoundaryOffset200.0
+BoundaryTipCheckMaxCD1.0
+OutOfRangeTip1510000126.0
+FadeOutBeginState991.0
+FadeOutEndState992.0
+FadeInBeginState993.0
+FadeInEndState994.0
+6LogicEvent_OutOfBoundaryLogicEvent_OutOfBoundary
+8	LogicEvent_ResetTransformLogicEvent_ResetTransform
+0
+ConditionParam_ExtentConditionParam_Extent
+4ConditionParam_LocationConditionParam_Location
+4ConditionParam_RotationConditionParam_Rotation

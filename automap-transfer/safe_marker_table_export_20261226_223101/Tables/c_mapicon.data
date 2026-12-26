@@ -1,0 +1,30 @@
+
+�syntax = "proto2";message C_MapIcon{    /** 图标ID */    optional uint32 ID = 1;    /** 图标路径 */    optional bytes IconPath = 2;}message C_MapIcon_ARRAY {    repeated C_MapIcon items = 1;}�
+WS/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Shop_Buff.T_Navigation_Shop_Buff
+[W/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Shop_Common.T_Navigation_Shop_Common
+]Y/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Shop_Special.T_Navigation_Shop_Special
+SO/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Dungeon.T_Navigation_Dungeon
+MI/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Boss.T_Navigation_Boss
+MI/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Boss.T_Navigation_Boss
+ie/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Transmission_Close.T_Navigation_Transmission_Close
+gc/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Transmission_Open.T_Navigation_Transmission_Open
+M	I/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Boss.T_Navigation_Boss
+J
+F/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_RealEstate_Core_Get
+QM/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_RealEstate_Nearby_NotOwned
+WS/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Clearance.T_Navigation_Clearance
+ea/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Decrypt.T_Navigation_Regional_Decrypt
+ea/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Regional_Explore.T_Navigation_Regional_Explore
+OK/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Horde.T_Navigation_Horde
+]Y/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Task_Zhuxian.T_Navigation_Task_Zhuxian
+ok/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Task_Zhuxian_Optional.T_Navigation_Task_Zhuxian_Optional
+YU/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Task_JueSe.T_Navigation_Task_JueSe
+]Y/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Task_Chaishi.T_Navigation_Task_Chaishi
+]Y/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Task_Zhixian.T_Navigation_Task_Zhixian
+YU/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Task_Break.T_Navigation_Task_Break
+uq/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Shop_ActorVendingMachine.T_Navigation_Shop_ActorVendingMachine
+a]/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Shop_MemoirBar.T_Navigation_Shop_MemoirBar
+ie/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Shop_VoicepipeCafe.T_Navigation_Shop_VoicepipeCafe
+WS/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_ClueBoard.T_Navigation_ClueBoard
+ok/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Task_Chaishi_Optional.T_Navigation_Task_Chaishi_Optional
+ok/Game/UI/Common/Atlas/Icon/Navigation/T_Navigation_Task_Zhixian_Optional.T_Navigation_Task_Zhixian_Optional

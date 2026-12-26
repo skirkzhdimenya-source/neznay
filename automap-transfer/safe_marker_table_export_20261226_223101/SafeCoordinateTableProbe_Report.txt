@@ -1,0 +1,253 @@
+SILVER PALACE SAFE / INTERACTIVE TABLE DATA EXPORT
+==================================================
+Generated: 2026-12-26 22:31:05 +01:00
+Target world position: X=63577 Y=98120 Z=36434
+TableData source: /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/cookeddata/silverpalace/content/paks/pakchunk0-tabledata-iosclient.pak
+Extern source: /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/cookeddata/silverpalace/content/paks/pakchunk0-extern-iosclient.utoc
+AES records: 343 | named=342 | zero-GUID Default=1
+Initial mounts: 0
+Mounted by named keys: 0
+Extern zero-GUID Default-key validation: PASS
+Mounted by zero-GUID Default: 2
+Mounted VFS readers: 2
+TableData indexed files: 87401
+Target table names: 42
+Target table files found: 38
+
+TABLE: c_collectionobjecticoninfo.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_collectionobjecticoninfo.data
+  BYTES: 874
+  SHA256: 86C4AB0D62FEA8472B602646BACA38CFC57F9555A07A9234B3D554A25CC3ECC3
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_collectionobjecticoninfo.data
+
+TABLE: c_evidenceinstancetable.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_evidenceinstancetable.data
+  BYTES: 690
+  SHA256: 25341FA4CB50D944D70277597C5AC4603F6F5CA4308D89114B9A56D5D2D53223
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_evidenceinstancetable.data
+
+TABLE: c_functionalnpc_qd.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_functionalnpc_qd.data
+  BYTES: 862
+  SHA256: 5F59B201D50E39C30AD50E11E487F0E709BFCFE950A5DBBDFBB654790AE37CD6
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_functionalnpc_qd.data
+
+TABLE: c_interactingactortypetable.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_interactingactortypetable.data
+  BYTES: 263473
+  SHA256: 9A34D821EAFADC39BA92FCFA03CC302AADC88CB31C23F584740B285733D82CF6
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_interactingactortypetable.data
+
+TABLE: c_interactingobjectentrytable.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_interactingobjectentrytable.data
+  BYTES: 37238
+  SHA256: 6838207028ABD16B8B0071C69BDD51664CFA9122E0ADCD2044332C87B5BB8E9F
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_interactingobjectentrytable.data
+
+TABLE: c_interactingobjectentrytableqd.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_interactingobjectentrytableqd.data
+  BYTES: 79272
+  SHA256: 49F2313ABC3D4D62F3F2680EF2B44FD0EEF71604A5983045B1887F930A49D8DA
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_interactingobjectentrytableqd.data
+
+TABLE: c_interactingobjecttypetable.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_interactingobjecttypetable.data
+  BYTES: 126498
+  SHA256: 2AE65C51CB7CF795D9ABACFADB221BC9728DDA55CE4443EBC3A5EFD2932ABF5B
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_interactingobjecttypetable.data
+
+TABLE: c_interactingobjecttypetableqd.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_interactingobjecttypetableqd.data
+  BYTES: 198279
+  SHA256: 859A1ABA29AC4E27F8300A59DB9FB79B1FE8E499CDE80E8ACF77313F3395768B
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_interactingobjecttypetableqd.data
+
+TABLE: c_mapicon.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_mapicon.data
+  BYTES: 2769
+  SHA256: FD57BE5D009AAD85AB6D604664E713DB6F72DBE5158AD1A1E0F332F868B79F34
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_mapicon.data
+
+TABLE: c_mapicontable.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_mapicontable.data
+  BYTES: 39837
+  SHA256: 3377B12F6F0493FEE68551CB38ED5F3A0F25F8239F6D43334B47CDC46E137674
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_mapicontable.data
+
+TABLE: c_maptagtable.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_maptagtable.data
+  BYTES: 2696
+  SHA256: 090AA7A046096DB3EA5A763EC1EB19E09C6AEC50433C223490A922076DE373F8
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_maptagtable.data
+
+TABLE: c_passiveobject.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_passiveobject.data
+  BYTES: 801
+  SHA256: 459A8AE83DCF6D8B2E80F8A9E9281DEADB8855A0E1A842ABC71B37C33479C567
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_passiveobject.data
+
+TABLE: c_poiflag.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_poiflag.data
+  BYTES: 1522
+  SHA256: E87504DEC5D801C7265D98F77BD8972999FF5A97361BCF2E5D2773F70423A251
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_poiflag.data
+
+TABLE: c_puzzleactiontable.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_puzzleactiontable.data
+  BYTES: 4560
+  SHA256: 2268FBBCEF8D7863CFCAB51697E19856F40A2D6CF1E275067EF0F381DDE78989
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_puzzleactiontable.data
+
+TABLE: c_puzzleconditiontable.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_puzzleconditiontable.data
+  BYTES: 3583
+  SHA256: 6A39F1501B96FCD1582A0D08CA2B7F18743E5BA05F044FC60BC75ADBC5663EF8
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_puzzleconditiontable.data
+
+TABLE: c_puzzleinteractingobjecttable.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_puzzleinteractingobjecttable.data
+  BYTES: 1290
+  SHA256: 33AF203C5AAE2FB3AD7D976BA3E0479FE44D4F8803E0637FC39D294B3962E7FF
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_puzzleinteractingobjecttable.data
+
+TABLE: c_puzzlepostprocesstable.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_puzzlepostprocesstable.data
+  BYTES: 1847
+  SHA256: 5F812B28CC690F55132198064047EF3A82F211AF0D6CD556E9D78131D0929FFB
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_puzzlepostprocesstable.data
+
+TABLE: c_puzzleruletable.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_puzzleruletable.data
+  BYTES: 881
+  SHA256: 20A1EE20056594059F35C7E97532B9ABBF912651768D2AAECDA756E83741DBC7
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_puzzleruletable.data
+
+TABLE: c_puzzlesystemconfig.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_puzzlesystemconfig.data
+  BYTES: 748
+  SHA256: CF458862C637D603CF358687D741FF5CC998C918995B35DA6C658F5473E6E077
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_puzzlesystemconfig.data
+
+TABLE: c_safetable.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_safetable.data
+  BYTES: 3320
+  SHA256: 18101747EC7D24CF3F9575BABE061117386F39961D22D7932571AAD354664B94
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_safetable.data
+
+TABLE: c_taskpersistenttable_dailytask.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_taskpersistenttable_dailytask.data
+  BYTES: 1631
+  SHA256: EE2C960D76EA3515056D09905C81AEE7ED53004E84200A236FB5528F957AC895
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_taskpersistenttable_dailytask.data
+
+TABLE: c_taskpersistenttable_poiquest.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_taskpersistenttable_poiquest.data
+  BYTES: 80026
+  SHA256: 766F7FF98325C4FA8661617DC07E35FD9344C799E070C01CF8660E79ABD34E79
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_taskpersistenttable_poiquest.data
+
+TABLE: c_taskpersistenttable_questmain.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_taskpersistenttable_questmain.data
+  BYTES: 388584
+  SHA256: CBB112E4DEF41B2DCE961D6DBF76B0920669800E134C5208484F786DC4F9735A
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_taskpersistenttable_questmain.data
+
+TABLE: c_taskpersistenttable_wanted.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_taskpersistenttable_wanted.data
+  BYTES: 2945
+  SHA256: 866C4494B690DED7E18A181A97BB6E756730BDDAFA2DBF56E2E917752990B164
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_taskpersistenttable_wanted.data
+
+TABLE: c_worldcollectclientdata.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/c_worldcollectclientdata.data
+  BYTES: 32195
+  SHA256: F573DD82A034CF32E48EEB1E78E60AE9905995FEF10D4FDA6F37F4ED8B0DFC8C
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/c_worldcollectclientdata.data
+
+TABLE: p_ductinstanceobject.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/p_ductinstanceobject.data
+  BYTES: 22297
+  SHA256: 30FFBD827E4104B5F8D3A294136360BEA00EFBB7E3B3B6B4257C4B14D45337DE
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/p_ductinstanceobject.data
+
+TABLE: p_functionalnpctable.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/p_functionalnpctable.data
+  BYTES: 29906
+  SHA256: CF466924DE2FC2723F4A55B69AB426AF0C9D32811C496C19B4A7F86E4302216B
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/p_functionalnpctable.data
+
+TABLE: p_functionalnpctable_main.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/p_functionalnpctable_main.data
+  BYTES: 38662
+  SHA256: D65BDFF069A1740E0EC9628BBC26D31D68D746C47E97329A4738C5804DF0290D
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/p_functionalnpctable_main.data
+
+TABLE: p_functionalnpctable_qd.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/p_functionalnpctable_qd.data
+  BYTES: 1838
+  SHA256: 2C6AB2379859C1859090C14CD86FBD2C44537B85193024FFB1E7C3C5F05BCC6C
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/p_functionalnpctable_qd.data
+
+TABLE: p_functionalnpc_com.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/p_functionalnpc_com.data
+  BYTES: 27606
+  SHA256: C3A9607CA36AB2214C8B38C12B53DD2573600A625C1729EF96E4147BE8730043
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/p_functionalnpc_com.data
+
+TABLE: p_functionalnpc_com_qd.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/p_functionalnpc_com_qd.data
+  BYTES: 1558
+  SHA256: B0BDFD32BCF00CBD582CEA08A6E6344D0AD795BFDBB557767CAF8BEE95BB2A5F
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/p_functionalnpc_com_qd.data
+
+TABLE: p_puzzleinstancetable.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/p_puzzleinstancetable.data
+  BYTES: 672
+  SHA256: F13B49B0C8A36842C12F8F14A22B94772874745D48BFBA76FB64E0CFB3CB6E5E
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/p_puzzleinstancetable.data
+
+TABLE: p_taskpersistenttable.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/p_taskpersistenttable.data
+  BYTES: 11918
+  SHA256: B5047B36869CAEF71EC181D21B89F1C647400003F420F29D06F7D37A881BDA8C
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/p_taskpersistenttable.data
+
+TABLE: p_taskpersistenttable_dailytask.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/p_taskpersistenttable_dailytask.data
+  BYTES: 1532
+  SHA256: 78AEF487D72D0F27F1D789B0DFDC13D92056AE90B7E5CE2B828FC0F02B2C928A
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/p_taskpersistenttable_dailytask.data
+
+TABLE: p_taskpersistenttable_poiquest.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/p_taskpersistenttable_poiquest.data
+  BYTES: 1921
+  SHA256: 2053EF854A69FD31859EE6F94A06B11B22E113EB6A37B3B5572CB84432B4E9E8
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/p_taskpersistenttable_poiquest.data
+
+TABLE: p_taskpersistenttable_questmain.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/p_taskpersistenttable_questmain.data
+  BYTES: 8191
+  SHA256: D12F80ACDBAFC6ED5AC2CB4DBDD9F8FC76E82A8742E9A4114BB0EABF4A7D74B7
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/p_taskpersistenttable_questmain.data
+
+TABLE: p_taskpersistenttable_wanted.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/p_taskpersistenttable_wanted.data
+  BYTES: 1520
+  SHA256: CE656BD570ABE1220EC1458224FE4203E7C12807CD5D68C018DCD1813A75F0EA
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/p_taskpersistenttable_wanted.data
+
+TABLE: p_worldcollectobjtable.data
+  VFS_PATH: SilverPalace/Content/TableData/Binary/Client/p_worldcollectobjtable.data
+  BYTES: 294627
+  SHA256: 3D9AE6BB9812BE5E7BDB17A5747ACFF5D2A552B1A6B9240C1D6E3E838A9D961E
+  SAVED: /tmp/sp-safe-marker-tables.FXco3L/export/Tables/p_worldcollectobjtable.data
+
+MISSING_TABLE: p_safetable.data
+MISSING_TABLE: p_taskpersistenttable_daily.data
+SUMMARY
+-------
+Requested table names: 42
+Tables found and saved: 38
+Tables missing: 4
+Output directory: /tmp/sp-safe-marker-tables.FXco3L/export
+END OF EXPORT
