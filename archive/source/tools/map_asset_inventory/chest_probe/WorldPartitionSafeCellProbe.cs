@@ -32,6 +32,11 @@ var output = args.Length > 1
     : Path.Combine(home, "SilverPalaceMapInventory", "world_partition_safe_probe",
         "WorldPartitionSafeProbe_" + DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture) + ".txt");
 
+if (!File.Exists(aesFile))
+    throw new FileNotFoundException("Canonical AES mapping file not found.", aesFile);
+if (File.Exists(output))
+    throw new IOException("Refusing to overwrite an existing report: " + output);
+
 var report = new List<string>();
 void Add(string value = "") => report.Add(value);
 
@@ -103,8 +108,6 @@ Add("");
 
 try
 {
-    if (!File.Exists(aesFile))
-        throw new FileNotFoundException("Canonical AES mapping file not found.", aesFile);
     if (malformedLines.Count != 0)
         throw new InvalidDataException("Malformed AES mapping lines: " + string.Join(",", malformedLines.Take(20)));
     if (defaultEntries.Length != 1)
@@ -298,8 +301,9 @@ try
         }
 
         UWorldPartitionRuntimeCellData? data = null;
-        if (cell.RuntimeCellData is not null)
-            cell.RuntimeCellData.TryLoad<UWorldPartitionRuntimeCellData>(out data);
+        if (cell.RuntimeCellData is not null &&
+            cell.RuntimeCellData.TryLoad<UWorldPartitionRuntimeCellData>(out var loadedCellData))
+            data = loadedCellData;
 
         var validBounds = new List<FBox>();
         if (data is not null)
@@ -492,8 +496,10 @@ try
             try
             {
                 var rootIndex = actor.Get<FPackageIndex>("RootComponent");
-                if (rootIndex is not null && !rootIndex.IsNull)
-                    rootIndex.TryLoad<USceneComponent>(out root);
+                if (rootIndex is not null &&
+                    !rootIndex.IsNull &&
+                    rootIndex.TryLoad<USceneComponent>(out var loadedRoot))
+                    root = loadedRoot;
             }
             catch
             {
@@ -615,8 +621,6 @@ catch (Exception exception)
 }
 
 Directory.CreateDirectory(Path.GetDirectoryName(output)!);
-if (File.Exists(output))
-    throw new IOException("Refusing to overwrite an existing report: " + output);
 File.WriteAllText(output, string.Join(Environment.NewLine, report) + Environment.NewLine, new UTF8Encoding(false));
 
 Console.WriteLine("World Partition safe probe finished.");
