@@ -88,13 +88,16 @@ The target is the **physical in-world safe**, not its map/minimap icon. The user
 For physical actor discovery:
 
 - Use the user's already supplied in-game position \`(63577, 98120, 36434)\`; do not ask for it again.
-- Search the actual World Partition cell(s) covering the coordinates, then inspect actor exports, class/Blueprint paths, serialized transforms, components, and interaction references.
 - \`WorldCollectObjTable\` is a collection-object registry, not a complete inventory of all UE world actors. A successful scan with no safe in that table does not mean there is no safe actor in the world.
 - The latest collection diagnostic around the supplied position found only two collection-table objects within a 1,500-unit 3D radius (\`200616041\` / TemplateID \`2020016\`, and \`200617009\` / TemplateID \`2020017\`). Neither is confirmed to be the safe. This is a completed bounded scan; do not repeat it without a reason.
-- The runtime diagnostic did not scan all world actors, World Partition cell exports, or all actor components. The next meaningful source is a real World Partition actor inventory around the coordinates.
+- The runtime diagnostic did not scan all world actors, World Partition cell exports, or all actor components.
 - The expected \`/tmp/SilverPalace_MainMiddleNear/Actors.csv\` was not present in the inspected local outputs, and no generated Actor inventory was found in the inspected neznay tree. \`ReviewActorInventory.py\` only reviews an existing CSV; it does not generate one. Do not tell the user to run the reviewer until its input exists and has been verified.
 - \`SPLockpickingActor\` is only a candidate class from earlier asset exploration, not a confirmed safe class. Keep it as a hypothesis.
 - The previously inspected cell \`C5LWPP9V9I7E9ZNNV0CQWBD0D\` and its actor coordinates are from a different area; do not reuse it as the cell for the current safe.
+- The saved \`DT_WorldSubRegionDataTable\` geometry maps XY \`(63577, 98120)\` to SubRegionID/BlockID \`100001002006\` through \`QueryMapIDByWorldPosition\`. This is a regional mapping, not a World Partition cell identifier and not proof of the safe's actor identity.
+- CUE4Parse API and fixture-test inspection at pinned commit \`a7e32148515693b0ec6debe4ca69141e2ca8b78c\` confirmed the World Partition resolution chain: parent \`UWorld\` → \`ULevel.WorldSettings\` → \`AWorldSettings.WorldPartition\` → \`UWorldPartition.RuntimeHash\` → spatial-grid/runtime-cell references → runtime-cell data bounds and \`LevelStreaming.WorldAsset\`.
+- A focused read-only helper exists at \`archive/source/tools/map_asset_inventory/chest_probe/WorldPartitionSafeCellProbe.cs\` and \`.csproj\`. It reads canonical \`AES_Key.txt\` dynamically (including its single zero-GUID record), validates that Default entry against the exact Extern UTOC, resolves bounded cells for the existing point, and lists real \`ULevel.Actors\` with root-component world positions. It excludes paths containing \`1.0.0.33-001\`, never scans process memory/core, and does not search map icons or MapTag data. Source is committed but still requires build/runtime validation on the user's Mac.
+- The helper selects cells whose recorded bounds contain the target plus up to 12 nearest cells with valid bounds. If no bounded cells are available, it must not substitute arbitrary cells or treat the result as a negative actor search.
 
 Do not use a static asset/path shortlist as proof of a live actor. A valid next step must derive the relevant cell(s) from the current coordinates or a verified World Partition spatial index, generate/inspect actor exports, and show enough actor/component evidence to classify the safe.
 
