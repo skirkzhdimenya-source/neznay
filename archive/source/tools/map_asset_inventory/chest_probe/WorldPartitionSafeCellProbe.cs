@@ -690,11 +690,6 @@ try
             " | UnresolvedIndices=" + unresolvedIndexCount +
             " | Detailed=" + (detailedCell ? "yes" : "no"));
 
-            " | Cell=" + cell.Cell.Name +
-            " | ActorIndices=" + (cellLevel.Actors?.Length ?? 0) +
-            " | LoadableAActors=" + cellActorCount);
-    }
-
     var nearbyActors = actorHits
         .Where(actor => actor.Distance <= actorReportRadius)
         .OrderBy(actor => actor.Distance)
