@@ -106,14 +106,11 @@ static bool read_u32(task_t task, uint64_t address, uint32_t *value) {
 
 static bool read_remote_string(task_t task, uint64_t address, char *out, size_t capacity) {
     if (!valid_address(address) || capacity < 2) return false;
-    size_t used = 0;
-    while (used + 1 < capacity) {
-        size_t chunk = capacity - used - 1;
-        if (chunk > 32) chunk = 32;
-        if (!read_remote(task, address + used, out + used, chunk)) return false;
-        void *zero = memchr(out + used, '\0', chunk);
-        if (zero != NULL) return true;
-        used += chunk;
+    for (size_t used = 0; used + 1 < capacity; used++) {
+        char value = 0;
+        if (!read_remote(task, address + used, &value, 1)) return false;
+        out[used] = value;
+        if (value == '\0') return true;
     }
     out[capacity - 1] = '\0';
     return false;
