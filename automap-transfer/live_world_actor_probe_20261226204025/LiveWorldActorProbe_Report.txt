@@ -1,0 +1,10 @@
+SILVER PALACE LIVE WORLD ACTOR PROBE
+Mode=READ_ONLY | CoreDump=NO | UObjectArrayScan=NO | ProcessWideScan=NO
+UserTarget=(63577.000,98120.000,36434.000)
+Task11264504Spawn=(63085.760,98317.280,36254.210)
+NearRadius=2500.0
+IMAGE path=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient header=0x1004B0000 text_vmaddr=0x100000000 slide=0x4B0000
+RUNTIME_GAMEENGINE_SLOT=0x10DA2B620
+RUNTIME_FNAME_REGISTRY=0x10DB6DE00
+SLIDE=0x4B0000
+FNAME_POOL_VALIDATION_FAILED
