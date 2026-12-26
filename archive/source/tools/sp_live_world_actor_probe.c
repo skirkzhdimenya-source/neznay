@@ -657,6 +657,9 @@ int main(int argc, char **argv) {
     uint64_t levels[MAX_WORLD_LEVELS];
     int level_count = discover_world_levels(task, &pool, world,
                                             levels, MAX_WORLD_LEVELS);
+    if (level_count == 0) {
+        printf("WORLD_LEVELS_ARRAY_NOT_FOUND fallback=PLAYER_LEVEL_ONLY\\n");
+    }
     bool player_level_added = false;
     for (int i = 0; i < level_count; i++) {
         if (levels[i] == player_level) player_level_added = true;
