@@ -1,0 +1,53 @@
+STEELSAFE LUA AUDIT
+INPUT=/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_s_CSM_Safe_SafeSystem.luac
+OUTPUT=/Users/denisrazuvaev/neznay/automap-transfer/safe_system_audit_20261226/s_CSM_Safe_SafeSystem.decompiled.lua
+
+SHA256
+7cd7c5be7bdac4f74d752ed747cb3b61b08232a83ec3c7b98f92941f499edf93  /Users/denisrazuvaev/neznay/automap-transfer/safe_system_audit_20261226/s_CSM_Safe_SafeSystem.decompiled.lua
+
+FUNCTION REFERENCES
+4:  self.CurrentSafeID = nil
+5:  self.CurrentPuzzleInstance = nil
+52:    self.GameplaySystemHandle = GameplaySystemDispatcher:RequestSystemPipeline(_SP.SystemFunctionController.Config.SystemFunctionType.SafeInput)
+53:    self.GameplaySystemHandle:RegistSystemActivePrepare(self, self.OnGameSystemActivePrepare)
+54:    self.GameplaySystemHandle:RegistSystemActiveStart(self, self.OnGameSystemActiveStart)
+141:  self.CurrentSafeID = nil
+142:  self.CurrentPuzzleInstance = nil
+316:      if self.CurrentSafeID ~= nil then
+317:        if PuzzleID == self.CurrentSafeID then
+333:function s_CSM_Safe_SafeSystem:OnGameSystemActivePrepare(Params, OutActivePrepareParams)
+337:function s_CSM_Safe_SafeSystem:OnGameSystemActiveStart(Params)
+341:      self.CurrentSafeID = RealParams.SafeID
+342:      self.CurrentPuzzleInstance = RealParams.PuzzleInstance
+343:      local Config = self:GetSafeConfig(self.CurrentSafeID)
+368:    _SP.Logger.LogError("s_CSM_Safe_SafeSystem:OnGameSystemActiveStart \226\128\148 missing SafeID in params")
+371:  _SP.Logger.LogError("s_CSM_Safe_SafeSystem:OnGameSystemActiveStart \226\128\148 missing SafeID in params")
+379:  local safeID = self.CurrentSafeID
+380:  self.CurrentSafeID = nil
+381:  self.CurrentPuzzleInstance = nil
+402:    if self.CurrentSafeID ~= nil then
+407:            PuzzleModule.SubSystems.PuzzleManager:FinishPuzzleInstance(self.CurrentPuzzleInstance, false)
+408:            PuzzleModule:ActivatePuzzle(self.CurrentSafeID)
+414:      if self.CurrentSafeID ~= nil then
+415:        local config = self:GetSafeConfig(self.CurrentSafeID)
+452:      if self:GetSafeConfig(SafeID) then
+455:          GameplaySystemDispatcher:PushRequest(_SP.SystemFunctionController.Config.SystemFunctionType.SafeInput, {SafeID = SafeID, PuzzleInstance = PuzzleInstance})
+471:      if self:GetSafeConfig(SafeID) then
+474:          GameplaySystemDispatcher:PushRequest(_SP.SystemFunctionController.Config.SystemFunctionType.SafeInput, {SafeID = SafeID, PuzzleInstance = PuzzleInstance})
+485:  if self.CurrentPuzzleInstance then
+486:    if PuzzleID == self.CurrentPuzzleInstance.PuzzleID then
+498:function s_CSM_Safe_SafeSystem:GetSafeConfig(SafeID)
+555:  if self.CurrentSafeID == nil then
+601:  if self.CurrentSafeID == nil then
+613:  local config = self:GetSafeConfig(self.CurrentSafeID)
+615:    local cache = self:GetDigitCache(self.CurrentSafeID)
+622:  local cache = self:GetDigitCache(self.CurrentSafeID)
+630:  local cache = self:GetDigitCache(self.CurrentSafeID)
+638:  local puzzleObject = self:_GetSafePuzzleObject(Config)
+652:  local cache = self:GetDigitCache(self.CurrentSafeID)
+661:  self:CheckPassword(cache)
+663:function s_CSM_Safe_SafeSystem:CheckPassword(cache)
+664:  local Config = self:GetSafeConfig(self.CurrentSafeID)
+699:    if self.CurrentPuzzleInstance then
+700:      local puzzleObjects = self.CurrentPuzzleInstance.PuzzleObjects
+726:function s_CSM_Safe_SafeSystem:_GetSafePuzzleObject(Config)
