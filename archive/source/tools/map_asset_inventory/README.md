@@ -30,8 +30,7 @@ Download and run from the existing Mac workspace:
     test "$(git -C "$HOME/CUE4Parse" rev-parse HEAD)" = "a7e32148515693b0ec6debe4ca69141e2ca8b78c"
     KEY_FILE="$HOME/neznay/archive/data/AES_Key.txt"
     test -f "$KEY_FILE"
-    STAMP="$(date +%Y%m%d_%H%M%S)"
-    REPORT="$HOME/SilverPalaceMapInventory/world_partition_safe_probe/WorldPartitionSafeProbe_\${STAMP}.txt"
+    REPORT="$HOME/SilverPalaceMapInventory/world_partition_safe_probe/WorldPartitionSafeProbe_$(date +%Y%m%d_%H%M%S).txt"
     dotnet run -v:q --project WorldPartitionSafeCellProbe.csproj -- "$KEY_FILE" "$REPORT"
     printf 'REPORT=%s\n' "$REPORT"
 
