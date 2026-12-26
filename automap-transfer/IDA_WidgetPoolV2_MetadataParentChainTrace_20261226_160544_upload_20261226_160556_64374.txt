@@ -1,0 +1,833 @@
+SILVER PALACE WIDGETPOOL V2 METADATA PARENT-CHAIN TRACE
+MODE=READ_ONLY_STATIC_IDA_DATABASE
+TIMESTAMP=2026-12-26T16:05:44.271407+01:00
+PURPOSE=Follow MaxPoolSize and PoolPrimeSize descriptor references into parent arrays and possible UClass registration owners.
+INPUT_PATH=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+IDA_VERSION=9.4
+IDA_IMAGEBASE=0x100000000
+NO_DEBUGGER=YES
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+IDB_MODIFIED=NO
+RENAMES_OR_PATCHES=NO
+
+## SLOT MaxPoolSize A
+SLOT_EA=0x10B9E9458
+SLOT_VALUE=value=0x10A2A05FB name=aMaxpoolsize string='MaxPoolSize' target=NO_FUNCTION
+SLOT_INCOMING_XREFS=1
+PARENT_SLOT=0x10B9E94C8 type=1 owner=NO_FUNCTION
+WINDOW label=MaxPoolSize A parent neighborhood center=0x10B9E94C8 range=0x10B9E9438..0x10B9E9558
+  DATA ea=0x10B9E9438 value=0x10A2A05E6 name=aNamedemitterma string='NamedEmitterMaterial' target=NO_FUNCTION
+  DATA ea=0x10B9E9440 value=0x10B9E9410 name=off_10B9E9410 string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9448 value=0x800100002 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9450 value=0x100000045 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9458 value=0x10A2A05FB name=aMaxpoolsize string='MaxPoolSize' target=NO_FUNCTION
+  DATA ea=0x10B9E9460 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9468 value=0x10040000000001 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9470 value=0x4500000006 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9478 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9480 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9488 value=0x280001 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9490 value=0x10A2A0607 name=aPoolprimesize string='PoolPrimeSize' target=NO_FUNCTION
+  DATA ea=0x10B9E9498 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E94A0 value=0x10040000000001 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E94A8 value=0x4500000006 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E94B0 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E94B8 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E94C0 value=0x2C0001 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E94C8 value=0x10B9E9458 name=off_10B9E9458 string='' target=NO_FUNCTION
+  DATA ea=0x10B9E94D0 value=0x10B9E9490 name=off_10B9E9490 string='' target=NO_FUNCTION
+  DATA ea=0x10B9E94D8 value=0x1011EB380 name=sub_1011EB380 string='' target=sub_1011EB380 [0x1011EB380..0x1011EB3C4] size=0x44
+  DATA ea=0x10B9E94E0 value=0x1039749C4 name=sub_1039749C4 string='H' target=sub_1039749C4 [0x1039749C4..0x103974A08] size=0x44
+  DATA ea=0x10B9E94E8 value=0x1039EDB24 name=sub_1039EDB24 string='' target=sub_1039EDB24 [0x1039EDB24..0x1039EDBD0] size=0xAC
+  DATA ea=0x10B9E94F0 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E94F8 value=0x10A805184 name=unk_10A805184 string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9500 value=0x10B9E94D8 name=off_10B9E94D8 string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9508 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9510 value=0x10B9E94C8 name=off_10B9E94C8 string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9518 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9520 value=0x800A100010002 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9528 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9530 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9538 value=0x1039EDC70 name=sub_1039EDC70 string='' target=sub_1039EDC70 [0x1039EDC70..0x1039EDCCC] size=0x5C
+  DATA ea=0x10B9E9540 value=0x1039EDCCC name=sub_1039EDCCC string='' target=sub_1039EDCCC [0x1039EDCCC..0x1039EDD2C] size=0x60
+  DATA ea=0x10B9E9548 value=0x10120146C name=nullsub_1281 string='' target=nullsub_1281 [0x10120146C..0x101201470] size=0x4
+  DATA ea=0x10B9E9550 value=0x10140C658 name=sub_10140C658 string='' target=sub_10140C658 [0x10140C658..0x10140C7C0] size=0x168
+  DATA ea=0x10B9E9558 value=0x10140D300 name=sub_10140D300 string='' target=sub_10140D300 [0x10140D300..0x10140D308] size=0x8
+TRACE target=0x10B9E94C8 label=MaxPoolSize A parent-slot depth=2
+  XREF_COUNT=1
+  XREF from=0x10B9E9510 type=1 owner=NO_FUNCTION
+TRACE target=0x10B9E9510 label=MaxPoolSize A parent-slot parent-slot depth=1
+  XREF_COUNT=0
+TRACE target=0x10B9E9458 label=MaxPoolSize A parent-value depth=1
+  XREF_COUNT=1
+  XREF from=0x10B9E94C8 type=1 owner=NO_FUNCTION
+TRACE target=0x10B9E94C8 label=MaxPoolSize A parent-value parent-slot depth=0
+  XREF_COUNT=1
+  XREF from=0x10B9E9510 type=1 owner=NO_FUNCTION
+
+## SLOT MaxPoolSize B
+SLOT_EA=0x10C1AFE00
+SLOT_VALUE=value=0x10A2A05FB name=aMaxpoolsize string='MaxPoolSize' target=NO_FUNCTION
+SLOT_INCOMING_XREFS=1
+PARENT_SLOT=0x10C1B0250 type=1 owner=NO_FUNCTION
+WINDOW label=MaxPoolSize B parent neighborhood center=0x10C1B0250 range=0x10C1B01C0..0x10C1B02E0
+  DATA ea=0x10C1B01C0 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B01C8 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B01D0 value=0x10001 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B01D8 value=0x10A37D9FA name=aAssignedvatbyc_0 string='AssignedVATByCrowdID_Key' target=NO_FUNCTION
+  DATA ea=0x10C1B01E0 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B01E8 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B01F0 value=0x4500000003 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B01F8 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0200 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0208 value=0x1 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0210 value=0x10A37D9E5 name=aAssignedvatbyc string='AssignedVATByCrowdID' target=NO_FUNCTION
+  DATA ea=0x10C1B0218 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0220 value=0x40000000000000 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0228 value=0x4500000017 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0230 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0238 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0240 value=0x2700001 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0248 value=0x10C1AFDC0 name=off_10C1AFDC0 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0250 value=0x10C1AFE00 name=off_10C1AFE00 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0258 value=0x10C1AFE38 name=off_10C1AFE38 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0260 value=0x10C1AFE70 name=off_10C1AFE70 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0268 value=0x10C1AFEA8 name=off_10C1AFEA8 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0270 value=0x10C1AFEE8 name=off_10C1AFEE8 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0278 value=0x10C1AFF28 name=off_10C1AFF28 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0280 value=0x10C1AFF60 name=off_10C1AFF60 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0288 value=0x10C1AFF98 name=off_10C1AFF98 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0290 value=0x10C1AFFD0 name=off_10C1AFFD0 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0298 value=0x10C1B0008 name=off_10C1B0008 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B02A0 value=0x10C1B0040 name=off_10C1B0040 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B02A8 value=0x10C1B0080 name=off_10C1B0080 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B02B0 value=0x10C1B00B8 name=off_10C1B00B8 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B02B8 value=0x10C1B00F0 name=off_10C1B00F0 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B02C0 value=0x10C1B0130 name=off_10C1B0130 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B02C8 value=0x10C1B0168 name=off_10C1B0168 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B02D0 value=0x10C1B01A0 name=off_10C1B01A0 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B02D8 value=0x10C1B01D8 name=off_10C1B01D8 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B02E0 value=0x10C1B0210 name=off_10C1B0210 string='' target=NO_FUNCTION
+TRACE target=0x10C1B0250 label=MaxPoolSize B parent-slot depth=2
+  XREF_COUNT=0
+TRACE target=0x10C1AFE00 label=MaxPoolSize B parent-value depth=1
+  XREF_COUNT=1
+  XREF from=0x10C1B0250 type=1 owner=NO_FUNCTION
+TRACE target=0x10C1B0250 label=MaxPoolSize B parent-value parent-slot depth=0
+  XREF_COUNT=0
+
+## SLOT MaxPoolSize C
+SLOT_EA=0x10C1B0B80
+SLOT_VALUE=value=0x10A2A05FB name=aMaxpoolsize string='MaxPoolSize' target=NO_FUNCTION
+SLOT_INCOMING_XREFS=1
+PARENT_SLOT=0x10C1B0C70 type=1 owner=NO_FUNCTION
+WINDOW label=MaxPoolSize C parent neighborhood center=0x10C1B0C70 range=0x10C1B0BE0..0x10C1B0D00
+  DATA ea=0x10C1B0BE0 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0BE8 value=0xC0001 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0BF0 value=0x10A37DAD6 name=aScenariomaxsho string='ScenarioMaxShowCount' target=NO_FUNCTION
+  DATA ea=0x10C1B0BF8 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0C00 value=0x10000000000005 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0C08 value=0x4500000003 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0C10 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0C18 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0C20 value=0x100001 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0C28 value=0x10A37D8FF name=aMaxacquireperf string='MaxAcquirePerFrame' target=NO_FUNCTION
+  DATA ea=0x10C1B0C30 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0C38 value=0x10000000000005 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0C40 value=0x4500000003 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0C48 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0C50 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0C58 value=0x140001 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0C60 value=0x10C1B0B10 name=off_10C1B0B10 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0C68 value=0x10C1B0B48 name=off_10C1B0B48 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0C70 value=0x10C1B0B80 name=off_10C1B0B80 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0C78 value=0x10C1B0BB8 name=off_10C1B0BB8 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0C80 value=0x10C1B0BF0 name=off_10C1B0BF0 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0C88 value=0x10C1B0C28 name=off_10C1B0C28 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0C90 value=0x10607FD14 name=SPGameFramework_GetPackageDescriptor string='\x08' target=SPGameFramework_GetPackageDescriptor [0x10607FD14..0x10607FD58] size=0x44
+  DATA ea=0x10C1B0C98 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0CA0 value=0x105CF2BF8 name=sub_105CF2BF8 string='' target=sub_105CF2BF8 [0x105CF2BF8..0x105CF2C28] size=0x30
+  DATA ea=0x10C1B0CA8 value=0x10A37DAEB name=aNpccrowdperfor string='NPCCrowdPerformanceConfig' target=NO_FUNCTION
+  DATA ea=0x10C1B0CB0 value=0x10C1B0C60 name=off_10C1B0C60 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0CB8 value=0x400180006 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0CC0 value=0x100000045 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0CC8 value=0x10A37DB05 name=aScaleleveltope string='ScaleLevelToPerformanceConfig' target=NO_FUNCTION
+  DATA ea=0x10C1B0CD0 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0CD8 value=0x1 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0CE0 value=0x4500000019 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0CE8 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0CF0 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0CF8 value=0x10001 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B0D00 value=0x105CF2174 name=sub_105CF2174 string='' target=sub_105CF2174 [0x105CF2174..0x105CF21B8] size=0x44
+TRACE target=0x10C1B0C70 label=MaxPoolSize C parent-slot depth=2
+  XREF_COUNT=0
+TRACE target=0x10C1B0B80 label=MaxPoolSize C parent-value depth=1
+  XREF_COUNT=1
+  XREF from=0x10C1B0C70 type=1 owner=NO_FUNCTION
+TRACE target=0x10C1B0C70 label=MaxPoolSize C parent-value parent-slot depth=0
+  XREF_COUNT=0
+
+## SLOT MaxPoolSize D
+SLOT_EA=0x10C1B36C0
+SLOT_VALUE=value=0x10A2A05FB name=aMaxpoolsize string='MaxPoolSize' target=NO_FUNCTION
+SLOT_INCOMING_XREFS=1
+PARENT_SLOT=0x10C1B37B0 type=1 owner=NO_FUNCTION
+WINDOW label=MaxPoolSize D parent neighborhood center=0x10C1B37B0 range=0x10C1B3720..0x10C1B3840
+  DATA ea=0x10C1B3720 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B3728 value=0xC0001 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B3730 value=0x10A37DAD6 name=aScenariomaxsho string='ScenarioMaxShowCount' target=NO_FUNCTION
+  DATA ea=0x10C1B3738 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B3740 value=0x10000000000080 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B3748 value=0x4500000003 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B3750 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B3758 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B3760 value=0x100001 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B3768 value=0x10A37D8FF name=aMaxacquireperf string='MaxAcquirePerFrame' target=NO_FUNCTION
+  DATA ea=0x10C1B3770 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B3778 value=0x10000000000080 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B3780 value=0x4500000003 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B3788 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B3790 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B3798 value=0x140001 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B37A0 value=0x10C1B3650 name=off_10C1B3650 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B37A8 value=0x10C1B3688 name=off_10C1B3688 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B37B0 value=0x10C1B36C0 name=off_10C1B36C0 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B37B8 value=0x10C1B36F8 name=off_10C1B36F8 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B37C0 value=0x10C1B3730 name=off_10C1B3730 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B37C8 value=0x10C1B3768 name=off_10C1B3768 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B37D0 value=0x105CF35C0 name=sub_105CF35C0 string='' target=sub_105CF35C0 [0x105CF35C0..0x105CF3604] size=0x44
+  DATA ea=0x10C1B37D8 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B37E0 value=0x10A37D8E0 name=aSetperformance_0 string='SetPerformanceConfig' target=NO_FUNCTION
+  DATA ea=0x10C1B37E8 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B37F0 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B37F8 value=0x10C1B37A0 name=off_10C1B37A0 string='' target=NO_FUNCTION
+  DATA ea=0x10C1B3800 value=0x4500180006 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B3808 value=0x20401 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B3810 value=0x10A267135 name=aBplaying string='bPlaying' target=NO_FUNCTION
+  DATA ea=0x10C1B3818 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B3820 value=0x10000000000080 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B3828 value=0x450000004C name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B3830 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B3838 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C1B3840 value=0x100010001 name= string='' target=-[AFSDKSKAdNetwork willUpdateConversionValueWithName:values:] [0x10000FFE8..0x10001009C] size=0xB4
+TRACE target=0x10C1B37B0 label=MaxPoolSize D parent-slot depth=2
+  XREF_COUNT=0
+TRACE target=0x10C1B36C0 label=MaxPoolSize D parent-value depth=1
+  XREF_COUNT=1
+  XREF from=0x10C1B37B0 type=1 owner=NO_FUNCTION
+TRACE target=0x10C1B37B0 label=MaxPoolSize D parent-value parent-slot depth=0
+  XREF_COUNT=0
+
+## SLOT MaxPoolSize E
+SLOT_EA=0x10C67DE68
+SLOT_VALUE=value=0x10A2A05FB name=aMaxpoolsize string='MaxPoolSize' target=NO_FUNCTION
+SLOT_INCOMING_XREFS=1
+PARENT_SLOT=0x10C67E2F8 type=1 owner=NO_FUNCTION
+WINDOW label=MaxPoolSize E parent neighborhood center=0x10C67E2F8 range=0x10C67E268..0x10C67E388
+  DATA ea=0x10C67E268 value=0x10C67DA28 name=off_10C67DA28 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E270 value=0x10C67DA68 name=off_10C67DA68 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E278 value=0x10C67DAA8 name=off_10C67DAA8 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E280 value=0x10C67DAE8 name=off_10C67DAE8 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E288 value=0x10C67DB28 name=off_10C67DB28 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E290 value=0x10C67DB60 name=off_10C67DB60 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E298 value=0x10C67DBA0 name=off_10C67DBA0 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E2A0 value=0x10C67DBD8 name=off_10C67DBD8 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E2A8 value=0x10C67DC10 name=off_10C67DC10 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E2B0 value=0x10C67DC48 name=off_10C67DC48 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E2B8 value=0x10C67DC88 name=off_10C67DC88 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E2C0 value=0x10C67DCC0 name=off_10C67DCC0 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E2C8 value=0x10C67DD00 name=off_10C67DD00 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E2D0 value=0x10C67DD38 name=off_10C67DD38 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E2D8 value=0x10C67DD70 name=off_10C67DD70 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E2E0 value=0x10C67DDB0 name=off_10C67DDB0 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E2E8 value=0x10C67DDF0 name=off_10C67DDF0 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E2F0 value=0x10C67DE30 name=off_10C67DE30 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E2F8 value=0x10C67DE68 name=off_10C67DE68 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E300 value=0x10C67DEA0 name=off_10C67DEA0 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E308 value=0x10C67DED8 name=off_10C67DED8 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E310 value=0x10C67DF10 name=off_10C67DF10 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E318 value=0x10C67DF48 name=off_10C67DF48 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E320 value=0x10C67DF80 name=off_10C67DF80 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E328 value=0x10C67DFB8 name=off_10C67DFB8 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E330 value=0x103E7B620 name=sub_103E7B620 string='' target=sub_103E7B620 [0x103E7B620..0x103E7B664] size=0x44
+  DATA ea=0x10C67E338 value=0x10607FD14 name=SPGameFramework_GetPackageDescriptor string='\x08' target=SPGameFramework_GetPackageDescriptor [0x10607FD14..0x10607FD58] size=0x44
+  DATA ea=0x10C67E340 value=0x1064202E8 name=sub_1064202E8 string='ȋ' target=sub_1064202E8 [0x1064202E8..0x106420398] size=0xB0
+  DATA ea=0x10C67E348 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C67E350 value=0x10A8210C7 name=unk_10A8210C7 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E358 value=0x10C67E330 name=off_10C67E330 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E360 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C67E368 value=0x10C67DFF0 name=off_10C67DFF0 string='' target=NO_FUNCTION
+  DATA ea=0x10C67E370 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C67E378 value=0xA000340002 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C67E380 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C67E388 value=0x0 name= string='' target=NO_FUNCTION
+TRACE target=0x10C67E2F8 label=MaxPoolSize E parent-slot depth=2
+  XREF_COUNT=0
+TRACE target=0x10C67DE68 label=MaxPoolSize E parent-value depth=1
+  XREF_COUNT=1
+  XREF from=0x10C67E2F8 type=1 owner=NO_FUNCTION
+TRACE target=0x10C67E2F8 label=MaxPoolSize E parent-value parent-slot depth=0
+  XREF_COUNT=0
+
+## SLOT PoolPrimeSize A
+SLOT_EA=0x10B9E9490
+SLOT_VALUE=value=0x10A2A0607 name=aPoolprimesize string='PoolPrimeSize' target=NO_FUNCTION
+SLOT_INCOMING_XREFS=1
+PARENT_SLOT=0x10B9E94D0 type=1 owner=NO_FUNCTION
+WINDOW label=PoolPrimeSize A parent neighborhood center=0x10B9E94D0 range=0x10B9E9440..0x10B9E9560
+  DATA ea=0x10B9E9440 value=0x10B9E9410 name=off_10B9E9410 string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9448 value=0x800100002 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9450 value=0x100000045 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9458 value=0x10A2A05FB name=aMaxpoolsize string='MaxPoolSize' target=NO_FUNCTION
+  DATA ea=0x10B9E9460 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9468 value=0x10040000000001 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9470 value=0x4500000006 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9478 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9480 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9488 value=0x280001 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9490 value=0x10A2A0607 name=aPoolprimesize string='PoolPrimeSize' target=NO_FUNCTION
+  DATA ea=0x10B9E9498 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E94A0 value=0x10040000000001 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E94A8 value=0x4500000006 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E94B0 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E94B8 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E94C0 value=0x2C0001 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E94C8 value=0x10B9E9458 name=off_10B9E9458 string='' target=NO_FUNCTION
+  DATA ea=0x10B9E94D0 value=0x10B9E9490 name=off_10B9E9490 string='' target=NO_FUNCTION
+  DATA ea=0x10B9E94D8 value=0x1011EB380 name=sub_1011EB380 string='' target=sub_1011EB380 [0x1011EB380..0x1011EB3C4] size=0x44
+  DATA ea=0x10B9E94E0 value=0x1039749C4 name=sub_1039749C4 string='H' target=sub_1039749C4 [0x1039749C4..0x103974A08] size=0x44
+  DATA ea=0x10B9E94E8 value=0x1039EDB24 name=sub_1039EDB24 string='' target=sub_1039EDB24 [0x1039EDB24..0x1039EDBD0] size=0xAC
+  DATA ea=0x10B9E94F0 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E94F8 value=0x10A805184 name=unk_10A805184 string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9500 value=0x10B9E94D8 name=off_10B9E94D8 string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9508 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9510 value=0x10B9E94C8 name=off_10B9E94C8 string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9518 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9520 value=0x800A100010002 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9528 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9530 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10B9E9538 value=0x1039EDC70 name=sub_1039EDC70 string='' target=sub_1039EDC70 [0x1039EDC70..0x1039EDCCC] size=0x5C
+  DATA ea=0x10B9E9540 value=0x1039EDCCC name=sub_1039EDCCC string='' target=sub_1039EDCCC [0x1039EDCCC..0x1039EDD2C] size=0x60
+  DATA ea=0x10B9E9548 value=0x10120146C name=nullsub_1281 string='' target=nullsub_1281 [0x10120146C..0x101201470] size=0x4
+  DATA ea=0x10B9E9550 value=0x10140C658 name=sub_10140C658 string='' target=sub_10140C658 [0x10140C658..0x10140C7C0] size=0x168
+  DATA ea=0x10B9E9558 value=0x10140D300 name=sub_10140D300 string='' target=sub_10140D300 [0x10140D300..0x10140D308] size=0x8
+  DATA ea=0x10B9E9560 value=0x1012011CC name=sub_1012011CC string='' target=sub_1012011CC [0x1012011CC..0x1012011D4] size=0x8
+TRACE target=0x10B9E94D0 label=PoolPrimeSize A parent-slot depth=2
+  XREF_COUNT=0
+TRACE target=0x10B9E9490 label=PoolPrimeSize A parent-value depth=1
+  XREF_COUNT=1
+  XREF from=0x10B9E94D0 type=1 owner=NO_FUNCTION
+TRACE target=0x10B9E94D0 label=PoolPrimeSize A parent-value parent-slot depth=0
+  XREF_COUNT=0
+
+## SLOT PoolPrimeSize B
+SLOT_EA=0x10C3D7120
+SLOT_VALUE=value=0x10A2A0607 name=aPoolprimesize string='PoolPrimeSize' target=NO_FUNCTION
+SLOT_INCOMING_XREFS=1
+PARENT_SLOT=0x10C3D71A8 type=1 owner=NO_FUNCTION
+WINDOW label=PoolPrimeSize B parent neighborhood center=0x10C3D71A8 range=0x10C3D7118..0x10C3D7238
+  DATA ea=0x10C3D7118 value=0x5040001 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C3D7120 value=0x10A2A0607 name=aPoolprimesize string='PoolPrimeSize' target=NO_FUNCTION
+  DATA ea=0x10C3D7128 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C3D7130 value=0x20080000000005 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C3D7138 value=0x4500000003 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C3D7140 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C3D7148 value=0x0 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C3D7150 value=0x5080001 name= string='' target=NO_FUNCTION
+  DATA ea=0x10C3D7158 value=0x10C3D6EB0 name=off_10C3D6EB0 string='' target=NO_FUNCTION
+  DATA ea=0x10C3D7160 value=0x10C3D6EF0 name=off_10C3D6EF0 string='' target=NO_FUNCTION
+  DATA ea=0x10C3D7168 value=0x10C3D6F30 name=off_10C3D6F30 string='' target=NO_FUNCTION
+  DATA ea=0x10C3D7170 value=0x10C3D6F70 name=off_10C3D6F70 string='' target=NO_FUNCTION
+  DATA ea=0x10C3D7178 value=0x10C3D6FA8 name=off_10C3D6FA8 string='' target=NO_FUNCTION
+  DATA ea=0x10C3D7180 value=0x10C3D6FE8 name=off_10C3D6FE8 string='' target=NO_FUNCTION
+  DATA ea=0x10C3D7188 value=0x10C3D7028 name=off_10C3D7028 string='' target=NO_FUNCTION
+  DATA ea=0x10C3D7190 value=0x10C3D7068 name=off_10C3D7068 string='' target=NO_FUNCTION
+  DATA ea=0x10C3D7198 value=0x10C3D70A8 name=off_10C3D70A8 string='' target=NO_FUNCTION
+  DATA ea=0x10C3D71A0 value=0x10C3D70E8 name=off_10C3D70E8 string='' target=NO_FUNCTION
+  DATA ea=0x10C3D71A8 value=0x10C3D7120 name=off_10C3D7120 string='' target=NO_FUNCTION
+  DATA ea=0x10C3D71B0 value=0x10503FFDC name=sub_10503FFDC string='\x08*' target=sub_10503FFDC [0x10503FFDC..0x105040020] size=0x44
+  DATA ea=0x10C3D71B8 value=0x10607FD14 name=SPGameFramework_GetPackageDescriptor string='\x08' target=SPGameFramework_GetPackageDescriptor [0x10607FD14..0x10607FD58] size=0x44
+  DATA ea=0x10C3D71C0 value=0x10601E778 name=sub_10601E778 string='' target=sub_10601E778 [0x10601E778..0x10601E7BC] size=0x44
+  DATA ea=0x10C3D71C8 value=0x10A3BD4BC name=aAddtemporalval string='AddTemporalValue' target=NO_FUNCTION
+  DATA ea=0x10C3D71D0 value=0x10601E928 name=sub_10601E928 string='' target=sub_10601E928 [0x10601E928..0x10601E96C] size=0x44
+  DATA ea=0x10C3D71D8 value=0x10A3BD4EB name=aAddtemporalval_0 string='AddTemporalValueByInherentAttr' target=NO_FUNCTION
+  DATA ea=0x10C3D71E0 value=0x10601EA84 name=sub_10601EA84 string='' target=sub_10601EA84 [0x10601EA84..0x10601EAC8] size=0x44
+  DATA ea=0x10C3D71E8 value=0x10A3BD51B name=aChangealleleme string='ChangeAllElementType' target=NO_FUNCTION
+  DATA ea=0x10C3D71F0 value=0x10601EB48 name=sub_10601EB48 string='' target=sub_10601EB48 [0x10601EB48..0x10601EB8C] size=0x44
+  DATA ea=0x10C3D71F8 value=0x10A3BD530 name=aClearallelemen string='ClearAllElement' target=NO_FUNCTION
+  DATA ea=0x10C3D7200 value=0x10601EBA0 name=sub_10601EBA0 string='' target=sub_10601EBA0 [0x10601EBA0..0x10601EBE4] size=0x44
+  DATA ea=0x10C3D7208 value=0x10A3BD55C name=aDebugGeneratee string='Debug_GenerateElement' target=NO_FUNCTION
+  DATA ea=0x10C3D7210 value=0x10601ECF8 name=sub_10601ECF8 string='' target=sub_10601ECF8 [0x10601ECF8..0x10601ED3C] size=0x44
+  DATA ea=0x10C3D7218 value=0x10A3BD61C name=aDebugGeneratee_0 string='Debug_GenerateElement2' target=NO_FUNCTION
+  DATA ea=0x10C3D7220 value=0x10601F180 name=sub_10601F180 string='' target=sub_10601F180 [0x10601F180..0x10601F1C4] size=0x44
+  DATA ea=0x10C3D7228 value=0x10A3BD633 name=aFilltemporalby string='FillTemporalByPercent' target=NO_FUNCTION
+  DATA ea=0x10C3D7230 value=0x10601F29C name=sub_10601F29C string='' target=sub_10601F29C [0x10601F29C..0x10601F2E0] size=0x44
+  DATA ea=0x10C3D7238 value=0x10A3BD659 name=aGenerateelemen string='GenerateElements' target=NO_FUNCTION
+TRACE target=0x10C3D71A8 label=PoolPrimeSize B parent-slot depth=2
+  XREF_COUNT=0
+TRACE target=0x10C3D7120 label=PoolPrimeSize B parent-value depth=1
+  XREF_COUNT=1
+  XREF from=0x10C3D71A8 type=1 owner=NO_FUNCTION
+TRACE target=0x10C3D71A8 label=PoolPrimeSize B parent-value parent-slot depth=0
+  XREF_COUNT=0
+
+## SELECTED FUNCTION BODIES
+
+====================================================================================
+FUNCTION MaxPoolSize_Adjacent_Callback_Candidate EA=0x10647DD3C
+INFO=sub_10647DD3C [0x10647DD3C..0x10647DDEC] size=0xB0
+HEX_RAYS=__int64 sub_10647DD3C()
+{
+  __int64 v0; // x29
+  __int64 v1; // x30
+  __int64 result; // x0
+  _QWORD v3[5]; // [xsp+38h] [xbp-28h] BYREF
+
+  result = qword_10D59C180;
+  if ( qword_10D59C180 == 0 )
+  {
+    v3[3] = v0;
+    v3[4] = v1;
+    v3[0] = nullsub_1451;
+    sub_1012849E4(
+      (__int64)L"/Script/SPGameFramework",
+      (char *)L"VATSingleAvatarSystem",
+      &qword_10D59C180,
+      (__int64 (__fastcall *)(__int64))sub_10647DB10,
+      88,
+      8,
+      0x10000000,
+      0,
+      (__int64)L"Engine",
+      (__int64)sub_10647DD2C,
+      (__int64)sub_10647DD34,
+      v3,
+      (__int64 (__fastcall *)(__int64))sub_10503FE84,
+      sub_1011EB5A8);
+    return qword_10D59C180;
+  }
+  return result;
+}
+
+CODE_XREFS=0
+
+====================================================================================
+FUNCTION MaxPoolSize_Neighborhood_A_Function_Candidate EA=0x1039EDA30
+INFO=sub_1039EDA30 [0x1039EDA30..0x1039EDA60] size=0x30
+HEX_RAYS=double sub_1039EDA30()
+{
+  _QWORD *v0; // x0
+  double result; // d0
+
+  v0 = operator new(0x10u);
+  v0[1] = 0x800000010LL;
+  *v0 = &off_10B9EAD88;
+  *(_QWORD *)&result = 0x800000010LL;
+  return result;
+}
+
+CODE_XREFS=0
+
+====================================================================================
+FUNCTION PoolPrimeSize_Registration_Helper_Candidate EA=0x1011EB380
+INFO=sub_1011EB380 [0x1011EB380..0x1011EB3C4] size=0x44
+HEX_RAYS=__int64 sub_1011EB380()
+{
+  __int64 result; // x0
+
+  result = qword_10D5039D0;
+  if ( qword_10D5039D0 == 0 )
+  {
+    sub_10141E2F0(&qword_10D5039D0, &off_10B61F830);
+    return qword_10D5039D0;
+  }
+  return result;
+}
+
+CODE_XREFS=13
+CALLER=0x101218F78 sub_101218F40 [0x101218F40..0x10121903C] size=0xFC
+CALLER=0x1012233E4 sub_1012233B4 [0x1012233B4..0x10122349C] size=0xE8
+CALLER=0x10128FA60 sub_10128FA3C [0x10128FA3C..0x10128FB30] size=0xF4
+CALLER=0x1012B4C0C sub_1012B4BDC [0x1012B4BDC..0x1012B4CC8] size=0xEC
+CALLER=0x10132D8F0 sub_10132D8D0 [0x10132D8D0..0x10132DA0C] size=0x13C
+CALLER=0x10132F064 sub_10132F02C [0x10132F02C..0x10132F128] size=0xFC
+CALLER=0x1013542F8 sub_1013542C8 [0x1013542C8..0x1013543B0] size=0xE8
+CALLER=0x101354940 sub_101354910 [0x101354910..0x1013549FC] size=0xEC
+CALLER=0x10135F31C sub_10135F2F8 [0x10135F2F8..0x10135F448] size=0x150
+CALLER=0x10136DD20 sub_10136DCF0 [0x10136DCF0..0x10136DDD8] size=0xE8
+CALLER=0x1013C0FE4 sub_1013C0FB4 [0x1013C0FB4..0x1013C10A0] size=0xEC
+CALLER=0x1013C12F4 sub_1013C12A0 [0x1013C12A0..0x1013C1430] size=0x190
+CALLER=0x104230A38 sub_104230A14 [0x104230A14..0x104230BC8] size=0x1B4
+
+====================================================================================
+FUNCTION WidgetPoolV2_ClassRegistration EA=0x10646410C
+INFO=sub_10646410C [0x10646410C..0x1064641C0] size=0xB4
+HEX_RAYS=void sub_10646410C()
+{
+  __int64 v0; // x0
+  __int64 (__fastcall *v1)(); // [xsp+38h] [xbp-18h] BYREF
+
+  v0 = qword_10D59BFD0;
+  if ( qword_10D59BFD0 == 0 )
+  {
+    v1 = nullsub_1451;
+    sub_1012849E4(
+      (__int64)L"/Script/SPGameFramework",
+      (char *)L"UserWidgetPoolV2Manager",
+      &qword_10D59BFD0,
+      (__int64 (__fastcall *)(__int64))sub_10646410C,
+      504,
+      8,
+      0x10000000,
+      0,
+      (__int64)L"Engine",
+      (__int64)sub_106464310,
+      (__int64)sub_1064643E8,
+      &v1,
+      (__int64 (__fastcall *)(__int64))sub_1011EB5A8,
+      sub_1011EB5A8);
+    v0 = qword_10D59BFD0;
+  }
+  sub_10128F6A4(v0, (__int64)&off_10C6B5140, 19);
+}
+
+CODE_XREFS=0
+
+====================================================================================
+FUNCTION UClass_RegisterNativeType EA=0x1012849E4
+INFO=sub_1012849E4 [0x1012849E4..0x101284BE8] size=0x204
+HEX_RAYS=__int64 __fastcall sub_1012849E4(
+        __int64 a1,
+        char *a2,
+        __int64 *a3,
+        __int64 (__fastcall *a4)(__int64),
+        int a5,
+        int a6,
+        int a7,
+        __int64 a8,
+        __int64 a9,
+        __int64 a10,
+        __int64 a11,
+        _QWORD *a12,
+        __int64 (__fastcall *a13)(__int64),
+        __int64 (*a14)(void))
+{
+  __int64 v20; // x23
+  __int64 v21; // x0
+  __int64 v22; // x24
+  _QWORD *v23; // x22
+  __int64 v24; // x23
+  __int64 v25; // x1
+  __int64 v26; // x0
+  __int64 v30; // [xsp+38h] [xbp-58h] BYREF
+
+  v20 = sub_1014082A8(&dword_10D535C18, 896, 8, 1);
+  *a3 = v20;
+  sub_101185BE8(&v30, a2);
+  sub_101356418(v20, 0, 199);
+  *(_OWORD *)(v20 + 40) = 0u;
+  *(_DWORD *)(v20 + 56) = -1;
+  *(_QWORD *)(v20 + 64) = 0;
+  *(_OWORD *)(v20 + 72) = 0u;
+  *(_DWORD *)(v20 + 88) = a5;
+  *(_DWORD *)(v20 + 92) = a6;
+  *(_OWORD *)(v20 + 96) = 0u;
+  *(_OWORD *)(v20 + 112) = 0u;
+  *(_OWORD *)(v20 + 128) = 0u;
+  *(_OWORD *)(v20 + 144) = 0u;
+  *(_OWORD *)(v20 + 160) = 0u;
+  *(_QWORD *)v20 = off_10B6290F0;
+  *(_QWORD *)(v20 + 176) = a10;
+  *(_QWORD *)(v20 + 184) = a11;
+  *(_QWORD *)(v20 + 192) = *a12;
+  *(_QWORD *)(v20 + 200) = 0;
+  *(_WORD *)(v20 + 208) = 0;
+  *(_DWORD *)(v20 + 212) = a7 | 0x80;
+  *(_QWORD *)(v20 + 216) = a8;
+  *(_QWORD *)(v20 + 328) = 0;
+  *(_OWORD *)(v20 + 224) = 0u;
+  *(_OWORD *)(v20 + 240) = 0u;
+  *(_OWORD *)(v20 + 256) = 0u;
+  *(_OWORD *)(v20 + 272) = 0u;
+  *(_OWORD *)(v20 + 288) = 0u;
+  *(_QWORD *)(v20 + 304) = 0;
+  *(_OWORD *)(v20 + 336) = xmmword_10A6220E0;
+  *(_QWORD *)(v20 + 360) = 0;
+  *(_DWORD *)(v20 + 368) = 0;
+  j__pthread_rwlock_init((pthread_rwlock_t *)(v20 + 376), nullptr);
+  *(_QWORD *)(v20 + 608) = 0;
+  *(_OWORD *)(v20 + 576) = 0u;
+  *(_OWORD *)(v20 + 616) = xmmword_10A6220E0;
+  *(_QWORD *)(v20 + 640) = 0;
+  *(_DWORD *)(v20 + 648) = 0;
+  v21 = j__pthread_rwlock_init((pthread_rwlock_t *)(v20 + 656), nullptr);
+  *(_OWORD *)(v20 + 856) = 0u;
+  *(_OWORD *)(v20 + 872) = 0u;
+  *(_QWORD *)(v20 + 888) = 0;
+  *(_QWORD *)(v20 + 232) = a9;
+  *a3 = v20;
+  v22 = a13(v21);
+  v23 = (_QWORD *)*a3;
+  v24 = a14();
+  if ( (_QWORD *)v22 == v23 )
+    v25 = 0;
+  else
+    v25 = v22;
+  (*(void (__fastcall **)(_QWORD *, __int64))(*v23 + 816LL))(v23, v25);
+  if ( v24 != 0 && (byte_10D5244C8 & 1) != 0 )
+    sub_1012DCEBC(v24);
+  v23[28] = v24;
+  (*(void (__fastcall **)(_QWORD *))(*v23 + 16LL))(v23);
+  v26 = sub_10140CE38(v23, a1, a2);
+  return a4(v26);
+}
+
+CODE_XREFS=17613
+CALLER=0x1011EB368 sub_1011EB2D4 [0x1011EB2D4..0x1011EB380] size=0xAC
+CALLER=0x1011EB49C sub_1011EB408 [0x1011EB408..0x1011EB4B4] size=0xAC
+CALLER=0x1011EB564 sub_1011EB4C4 [0x1011EB4C4..0x1011EB5A8] size=0xE4
+CALLER=0x1011EB63C sub_1011EB5A8 [0x1011EB5A8..0x1011EB654] size=0xAC
+CALLER=0x1011EBCA0 sub_1011EBC08 [0x1011EBC08..0x1011EBCB8] size=0xB0
+CALLER=0x1011EBD68 sub_1011EBCD0 [0x1011EBCD0..0x1011EBD80] size=0xB0
+CALLER=0x1011EBE18 sub_1011EBD80 [0x1011EBD80..0x1011EBE30] size=0xB0
+CALLER=0x1011EC044 sub_1011EBFB0 [0x1011EBFB0..0x1011EC05C] size=0xAC
+CALLER=0x1012185B0 sub_101218514 [0x101218514..0x1012185C8] size=0xB4
+CALLER=0x101218664 sub_1012185C8 [0x1012185C8..0x10121867C] size=0xB4
+CALLER=0x101218FFC sub_101218F40 [0x101218F40..0x10121903C] size=0xFC
+CALLER=0x101219180 sub_1012190EC [0x1012190EC..0x101219198] size=0xAC
+CALLER=0x1012192CC sub_10121921C [0x10121921C..0x101219348] size=0x12C
+CALLER=0x101223464 sub_1012233B4 [0x1012233B4..0x10122349C] size=0xE8
+CALLER=0x101223570 sub_1012234E0 [0x1012234E0..0x101223588] size=0xA8
+CALLER=0x10124CB30 sub_10124CA80 [0x10124CA80..0x10124CBE4] size=0x164
+CALLER=0x10124D614 sub_10124D578 [0x10124D578..0x10124D678] size=0x100
+CALLER=0x101296E8C sub_101296C98 [0x101296C98..0x101296F1C] size=0x284
+CALLER=0x101298BD4 sub_1012989E0 [0x1012989E0..0x101298C64] size=0x284
+CALLER=0x10129C984 sub_10129C790 [0x10129C790..0x10129CA10] size=0x280
+CALLER=0x10129E3B0 sub_10129E134 [0x10129E134..0x10129E444] size=0x310
+CALLER=0x10129E438 sub_10129E134 [0x10129E134..0x10129E444] size=0x310
+CALLER=0x1012B1948 sub_1012B18B0 [0x1012B18B0..0x1012B1960] size=0xB0
+CALLER=0x1012B19FC sub_1012B1960 [0x1012B1960..0x1012B1A14] size=0xB4
+CALLER=0x1012B1C1C sub_1012B1B80 [0x1012B1B80..0x1012B1C34] size=0xB4
+CALLER=0x1012B1DF0 sub_1012B1D54 [0x1012B1D54..0x1012B1E08] size=0xB4
+CALLER=0x1012B4C90 sub_1012B4BDC [0x1012B4BDC..0x1012B4CC8] size=0xEC
+CALLER=0x1012B4D5C sub_1012B4CC8 [0x1012B4CC8..0x1012B4D74] size=0xAC
+CALLER=0x1012B4E6C sub_1012B4DD8 [0x1012B4DD8..0x1012B4E84] size=0xAC
+CALLER=0x1012BA7AC sub_1012BA454 [0x1012BA454..0x1012BA8C8] size=0x474
+CALLER=0x1012D482C sub_1012D4304 [0x1012D4304..0x1012D4CDC] size=0x9D8
+CALLER=0x1012D652C sub_1012D6474 [0x1012D6474..0x1012D6564] size=0xF0
+CALLER=0x1012D65FC sub_1012D6564 [0x1012D6564..0x1012D6614] size=0xB0
+CALLER=0x1012D77DC sub_1012D76C4 [0x1012D76C4..0x1012D7860] size=0x19C
+CALLER=0x1012D9238 sub_1012D9138 [0x1012D9138..0x1012D9524] size=0x3EC
+CALLER=0x101322A34 sub_101322994 [0x101322994..0x101322AB8] size=0x124
+CALLER=0x101326150 sub_1013260AC [0x1013260AC..0x1013261AC] size=0x100
+CALLER=0x10132D974 sub_10132D8D0 [0x10132D8D0..0x10132DA0C] size=0x13C
+CALLER=0x10132DADC sub_10132DA3C [0x10132DA3C..0x10132DB30] size=0xF4
+CALLER=0x10132DBC4 sub_10132DB30 [0x10132DB30..0x10132DBDC] size=0xAC
+CALLER=0x10132E108 sub_10132E04C [0x10132E04C..0x10132E140] size=0xF4
+CALLER=0x10132E210 sub_10132E174 [0x10132E174..0x10132E228] size=0xB4
+CALLER=0x10132F0E8 sub_10132F02C [0x10132F02C..0x10132F128] size=0xFC
+CALLER=0x10132F1BC sub_10132F128 [0x10132F128..0x10132F1D4] size=0xAC
+CALLER=0x10132F2A0 sub_10132F200 [0x10132F200..0x10132F2F0] size=0xF0
+CALLER=0x1013414F8 sub_101341448 [0x101341448..0x101341574] size=0x12C
+CALLER=0x101346AAC sub_101346A04 [0x101346A04..0x101346B2C] size=0x128
+CALLER=0x101347760 sub_101347654 [0x101347654..0x10134795C] size=0x308
+CALLER=0x101353E4C sub_101353D94 [0x101353D94..0x101353E84] size=0xF0
+CALLER=0x101353F1C sub_101353E84 [0x101353E84..0x101353F34] size=0xB0
+CALLER=0x1013540A4 sub_101354000 [0x101354000..0x1013540E8] size=0xE8
+CALLER=0x101354180 sub_1013540E8 [0x1013540E8..0x101354198] size=0xB0
+CALLER=0x101354378 sub_1013542C8 [0x1013542C8..0x1013543B0] size=0xE8
+CALLER=0x101354440 sub_1013543B0 [0x1013543B0..0x101354458] size=0xA8
+CALLER=0x101354558 sub_1013544C8 [0x1013544C8..0x101354570] size=0xA8
+CALLER=0x10135462C sub_101354574 [0x101354574..0x101354664] size=0xF0
+CALLER=0x1013546FC sub_101354664 [0x101354664..0x101354714] size=0xB0
+CALLER=0x1013548A0 sub_101354808 [0x101354808..0x1013548B8] size=0xB0
+CALLER=0x1013549C4 sub_101354910 [0x101354910..0x1013549FC] size=0xEC
+CALLER=0x101354AF0 sub_101354A5C [0x101354A5C..0x101354B08] size=0xAC
+CALLER=0x10135F3A0 sub_10135F2F8 [0x10135F2F8..0x10135F448] size=0x150
+CALLER=0x10135F4DC sub_10135F448 [0x10135F448..0x10135F4F4] size=0xAC
+CALLER=0x10135F5B8 sub_10135F520 [0x10135F520..0x10135F620] size=0x100
+CALLER=0x10135F6B4 sub_10135F620 [0x10135F620..0x10135F6CC] size=0xAC
+CALLER=0x101361BAC sub_101361AE8 [0x101361AE8..0x101361E24] size=0x33C
+CALLER=0x1013620F4 sub_101362030 [0x101362030..0x10136236C] size=0x33C
+CALLER=0x101369520 sub_10136948C [0x10136948C..0x1013695C8] size=0x13C
+CALLER=0x101369664 sub_1013695C8 [0x1013695C8..0x101369784] size=0x1BC
+CALLER=0x1013698C8 sub_101369830 [0x101369830..0x101369960] size=0x130
+CALLER=0x10136DDA0 sub_10136DCF0 [0x10136DCF0..0x10136DDD8] size=0xE8
+CALLER=0x10136DE68 sub_10136DDD8 [0x10136DDD8..0x10136DE80] size=0xA8
+CALLER=0x10136FD4C sub_10136FC68 [0x10136FC68..0x101370588] size=0x920
+CALLER=0x10136FDCC sub_10136FC68 [0x10136FC68..0x101370588] size=0x920
+CALLER=0x10136FFA4 sub_10136FC68 [0x10136FC68..0x101370588] size=0x920
+CALLER=0x101370174 sub_10136FC68 [0x10136FC68..0x101370588] size=0x920
+CALLER=0x101370260 sub_10136FC68 [0x10136FC68..0x101370588] size=0x920
+CALLER=0x1013702E0 sub_10136FC68 [0x10136FC68..0x101370588] size=0x920
+CALLER=0x101370568 sub_10136FC68 [0x10136FC68..0x101370588] size=0x920
+CALLER=0x10137146C sub_1013711C0 [0x1013711C0..0x101373400] size=0x2240
+CALLER=0x1013730F0 sub_1013711C0 [0x1013711C0..0x101373400] size=0x2240
+
+====================================================================================
+FUNCTION UClass_RegisterNativeFunctions EA=0x10128F6A4
+INFO=sub_10128F6A4 [0x10128F6A4..0x10128F7EC] size=0x148
+HEX_RAYS=void __fastcall sub_10128F6A4(__int64 a1, __int64 a2, int a3)
+{
+  int v3; // w19
+  _QWORD *v6; // x22
+  const char *v7; // x23
+  size_t v8; // x0
+  unsigned int v9; // w2
+  char *v10; // x8
+  char *v11; // x0
+  char *v12; // x1
+  __int64 v13; // x24
+  __int64 v14; // x23
+  _QWORD *v15; // x8
+  __int64 v16; // [xsp+0h] [xbp-170h] BYREF
+  void *__p; // [xsp+100h] [xbp-70h] BYREF
+  char *v18; // [xsp+108h] [xbp-68h]
+  int v19; // [xsp+110h] [xbp-60h]
+  __int64 v20; // [xsp+118h] [xbp-58h] BYREF
+
+  if ( a3 != 0 )
+  {
+    v3 = a3;
+    v6 = (_QWORD *)(a1 + 880);
+    while ( 1 )
+    {
+      v7 = *(const char **)a2;
+      __p = nullptr;
+      if ( v7 != nullptr )
+        break;
+      v12 = nullptr;
+      v18 = nullptr;
+      v19 = 0;
+LABEL_14:
+      v13 = *(_QWORD *)(a2 + 8);
+      sub_101185BE8(&v20, v12);
+      v14 = *(int *)(a1 + 888);
+      *(_DWORD *)(a1 + 888) = v14 + 1;
+      if ( (unsigned int)(v14 + 1) > *(_DWORD *)(a1 + 892) )
+        sub_1012AFF24(v6, v14);
+      v15 = (_QWORD *)(*v6 + 16 * v14);
+      *v15 = v20;
+      v15[1] = v13;
+      if ( __p != nullptr )
+        operator delete(__p);
+      a2 += 16;
+      if ( --v3 == 0 )
+        return;
+    }
+    v8 = SDL_strlen_0(v7);
+    v19 = sub_100FB2830(0, v7, v8);
+    v9 = v19 + 1;
+    if ( (unsigned int)(v19 + 1) <= 0x80 )
+    {
+      v10 = (char *)__p;
+      if ( __p == nullptr )
+      {
+LABEL_9:
+        if ( v10 != nullptr )
+          v11 = v10;
+        else
+          v11 = (char *)&v16;
+        v18 = v11;
+        sub_100FB3058();
+        v12 = v18;
+        goto LABEL_14;
+      }
+      v9 = 0;
+    }
+    sub_100F832A0((__int64 *)&__p, 0, v9, 2);
+    v10 = (char *)__p;
+    goto LABEL_9;
+  }
+}
+
+CODE_XREFS=1653
+CALLER=0x10161BF60 sub_10161BEC0 [0x10161BEC0..0x10161BF74] size=0xB4
+CALLER=0x101AACDE8 sub_101AACD44 [0x101AACD44..0x101AACDFC] size=0xB8
+CALLER=0x1021951E0 sub_102195140 [0x102195140..0x1021951F4] size=0xB4
+CALLER=0x1021D0FC8 sub_1021D0F20 [0x1021D0F20..0x1021D0FDC] size=0xBC
+CALLER=0x10220F31C sub_10220F27C [0x10220F27C..0x10220F330] size=0xB4
+CALLER=0x102265F18 sub_102265E6C [0x102265E6C..0x102265F2C] size=0xC0
+CALLER=0x10226EC08 sub_10226EB68 [0x10226EB68..0x10226EC1C] size=0xB4
+CALLER=0x102273284 sub_1022731E4 [0x1022731E4..0x102273298] size=0xB4
+CALLER=0x1022796BC sub_102279618 [0x102279618..0x1022796D0] size=0xB8
+CALLER=0x10227B998 sub_10227B8EC [0x10227B8EC..0x10227B9AC] size=0xC0
+CALLER=0x10227BD70 sub_10227BCC4 [0x10227BCC4..0x10227BD84] size=0xC0
+CALLER=0x10227C148 sub_10227C09C [0x10227C09C..0x10227C15C] size=0xC0
+CALLER=0x102286A64 sub_1022869C4 [0x1022869C4..0x102286A78] size=0xB4
+CALLER=0x10228A31C sub_10228A278 [0x10228A278..0x10228A330] size=0xB8
+CALLER=0x10228DFB8 sub_10228DF0C [0x10228DF0C..0x10228DFCC] size=0xC0
+CALLER=0x10228E9C4 sub_10228E918 [0x10228E918..0x10228E9D8] size=0xC0
+CALLER=0x10228F2DC sub_10228F230 [0x10228F230..0x10228F2F0] size=0xC0
+CALLER=0x10228FB60 sub_10228FAB4 [0x10228FAB4..0x10228FB74] size=0xC0
+CALLER=0x10229120C sub_102291160 [0x102291160..0x102291220] size=0xC0
+CALLER=0x1022D9FE8 sub_1022D9F44 [0x1022D9F44..0x1022D9FFC] size=0xB8
+CALLER=0x1022F2CE8 sub_1022F2C3C [0x1022F2C3C..0x1022F2CFC] size=0xC0
+CALLER=0x1023D3E58 sub_1023D3DB4 [0x1023D3DB4..0x1023D3E6C] size=0xB8
+CALLER=0x1023DE110 sub_1023DE068 [0x1023DE068..0x1023DE124] size=0xBC
+CALLER=0x1023E5430 sub_1023E5388 [0x1023E5388..0x1023E5444] size=0xBC
+CALLER=0x1023E8940 sub_1023E8894 [0x1023E8894..0x1023E8954] size=0xC0
+CALLER=0x1023F1764 sub_1023F16BC [0x1023F16BC..0x1023F1778] size=0xBC
+CALLER=0x10301936C sub_1030192C4 [0x1030192C4..0x103019380] size=0xBC
+CALLER=0x10301C5FC sub_10301C550 [0x10301C550..0x10301C610] size=0xC0
+CALLER=0x10301E1C8 sub_10301E128 [0x10301E128..0x10301E1DC] size=0xB4
+CALLER=0x10302A8A8 sub_10302A7FC [0x10302A7FC..0x10302A8BC] size=0xC0
+CALLER=0x10302B7E0 sub_10302B734 [0x10302B734..0x10302B7F4] size=0xC0
+CALLER=0x10302C978 sub_10302C8CC [0x10302C8CC..0x10302C98C] size=0xC0
+CALLER=0x1030318F8 sub_10303184C [0x10303184C..0x10303190C] size=0xC0
+CALLER=0x1030468A4 sub_1030467F8 [0x1030467F8..0x1030468B8] size=0xC0
+CALLER=0x10306F654 sub_10306F5A8 [0x10306F5A8..0x10306F668] size=0xC0
+CALLER=0x1030AB838 sub_1030AB790 [0x1030AB790..0x1030AB84C] size=0xBC
+CALLER=0x1030C9424 sub_1030C9378 [0x1030C9378..0x1030C9438] size=0xC0
+CALLER=0x1030F8488 sub_1030F83E0 [0x1030F83E0..0x1030F849C] size=0xBC
+CALLER=0x103107E60 sub_103107DB4 [0x103107DB4..0x103107E74] size=0xC0
+CALLER=0x1031A903C sub_1031A8F90 [0x1031A8F90..0x1031A9050] size=0xC0
+CALLER=0x1032077AC sub_103207704 [0x103207704..0x1032077C0] size=0xBC
+CALLER=0x10320A4EC sub_10320A44C [0x10320A44C..0x10320A500] size=0xB4
+CALLER=0x103211110 sub_103211064 [0x103211064..0x103211124] size=0xC0
+CALLER=0x10321438C sub_1032142E0 [0x1032142E0..0x1032143A0] size=0xC0
+CALLER=0x103218CAC sub_103218C08 [0x103218C08..0x103218CC0] size=0xB8
+CALLER=0x10322D99C sub_10322D8F0 [0x10322D8F0..0x10322D9B0] size=0xC0
+CALLER=0x103253504 sub_10325345C [0x10325345C..0x103253518] size=0xBC
+CALLER=0x103253B98 sub_103253AEC [0x103253AEC..0x103253BAC] size=0xC0
+CALLER=0x10325D6C0 sub_10325D614 [0x10325D614..0x10325D6D4] size=0xC0
+CALLER=0x10325F08C sub_10325EFE0 [0x10325EFE0..0x10325F0A0] size=0xC0
+CALLER=0x10325F404 sub_10325F358 [0x10325F358..0x10325F418] size=0xC0
+CALLER=0x10325F81C sub_10325F770 [0x10325F770..0x10325F830] size=0xC0
+CALLER=0x1032601DC sub_103260130 [0x103260130..0x1032601F0] size=0xC0
+CALLER=0x1032606A0 sub_1032605F4 [0x1032605F4..0x1032606B4] size=0xC0
+CALLER=0x103260A4C sub_1032609A0 [0x1032609A0..0x103260A60] size=0xC0
+CALLER=0x103260FAC sub_103260F00 [0x103260F00..0x103260FC0] size=0xC0
+CALLER=0x103261528 sub_10326147C [0x10326147C..0x10326153C] size=0xC0
+CALLER=0x103261AF0 sub_103261A44 [0x103261A44..0x103261B04] size=0xC0
+CALLER=0x10326204C sub_103261FA0 [0x103261FA0..0x103262060] size=0xC0
+CALLER=0x1032624C8 sub_10326241C [0x10326241C..0x1032624DC] size=0xC0
+CALLER=0x1032628D4 sub_103262828 [0x103262828..0x1032628E8] size=0xC0
+CALLER=0x103262CBC sub_103262C10 [0x103262C10..0x103262CD0] size=0xC0
+CALLER=0x103263054 sub_103262FA8 [0x103262FA8..0x103263068] size=0xC0
+CALLER=0x103263508 sub_10326345C [0x10326345C..0x10326351C] size=0xC0
+CALLER=0x1032638D4 sub_103263828 [0x103263828..0x1032638E8] size=0xC0
+CALLER=0x103263C94 sub_103263BE8 [0x103263BE8..0x103263CA8] size=0xC0
+CALLER=0x1032640F4 sub_103264048 [0x103264048..0x103264108] size=0xC0
+CALLER=0x103264410 sub_103264364 [0x103264364..0x103264424] size=0xC0
+CALLER=0x103268C80 sub_103268BD8 [0x103268BD8..0x103268C94] size=0xBC
+CALLER=0x10326C7E8 sub_10326C740 [0x10326C740..0x10326C7FC] size=0xBC
+CALLER=0x10326D2D4 sub_10326D22C [0x10326D22C..0x10326D2E8] size=0xBC
+CALLER=0x10326EEF4 sub_10326EE48 [0x10326EE48..0x10326EF08] size=0xC0
+CALLER=0x103277848 sub_10327779C [0x10327779C..0x10327785C] size=0xC0
+CALLER=0x10327F130 sub_10327F084 [0x10327F084..0x10327F144] size=0xC0
+CALLER=0x1032A1398 sub_1032A12F8 [0x1032A12F8..0x1032A13AC] size=0xB4
+CALLER=0x1032C3F80 sub_1032C3ED8 [0x1032C3ED8..0x1032C3F94] size=0xBC
+CALLER=0x1032C48B0 sub_1032C4808 [0x1032C4808..0x1032C48C4] size=0xBC
+CALLER=0x1032C50AC sub_1032C5000 [0x1032C5000..0x1032C50C0] size=0xC0
+CALLER=0x1032C6C78 sub_1032C6BD0 [0x1032C6BD0..0x1032C6C8C] size=0xBC
+CALLER=0x1032C8258 sub_1032C81B0 [0x1032C81B0..0x1032C826C] size=0xBC
+
+## SUMMARY
+NO_DEBUGGER=YES
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+IDB_MODIFIED=NO
+RENAMES_OR_PATCHES=NO
+RUN_STATUS=PASS
