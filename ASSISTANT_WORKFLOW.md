@@ -47,32 +47,35 @@ Before launching a scan, ask internally: what exact unresolved question will thi
 
 ## 5. AES key handling — canonical sources and settled results
 
-### Nonzero-GUID mappings
+### Canonical GUID-to-key mapping file
 
 The canonical persistent mapping file is:
 
 \`archive/data/AES_Key.txt\`
 
-A GitHub-side format audit on 2026-12-26 found 343 syntactically valid GUID-to-32-byte-key pairs, 343 unique GUIDs, no duplicate GUIDs, and no malformed non-comment records. This is a snapshot of the current file, not a count to hard-code in software.
+A GitHub-side format audit on 2026-12-26 found **343** valid unique GUID-to-32-byte-key records: **342 nonzero GUID entries plus one all-zero GUID (Default) entry**. There were no duplicate GUIDs or malformed non-comment records. This is a snapshot, not a count to hard-code in software.
 
 Rules:
 
 - Always start from the canonical repository file. Preserve every existing mapping; append newly recovered mappings only when actually required.
+- The current file format is \`GUID = 64-hex-character AES-256 key\`; comment lines begin with \`#\`.
 - Do not use a stale temporary input such as \`/tmp/SilverPalace_AES_Key_All342.txt\` as the source of truth.
-- Do not require exactly 342 or 343 entries. A parser must read the current file, validate each GUID and 64-hex-character key, reject malformed or duplicate GUID records, and report counts without printing key bytes.
+- Do not require exactly 342 or 343 entries. Parse all current records dynamically, validate GUID/key lengths and hexadecimal content, reject malformed or duplicate GUID records, and report counts without printing key bytes.
+- Require exactly one zero-GUID record for the current known dataset. Treat that entry as the Default key; do not omit it when loading mappings.
 - If a legacy helper requires a different input format, first inspect and fix its parser or build a deterministic local adapter from the canonical file. Never manually re-enter keys or silently drop entries.
 - Never print, paste into chat, commit to logs, or otherwise expose AES key bytes. Reports may include GUIDs, source-container provenance, mount/validation status, counts, and non-secret fingerprints.
 
-### Zero-GUID Default key
+### Zero-GUID Default key — already present and validated
 
-The zero-GUID Default key is separate from the nonzero-GUID mapping table. The client's provider callback copies a fixed 32-byte value from the installed \`SilverPalaceClient\` Mach-O constant at VA \`0x10A8249F8\`. The dedicated validator tested that value with CUE4Parse \`TestAesKey\` against the exact PlayCover \`pakchunk0-extern-iosclient.utoc\` directory index and the successful result was **PASS**.
+The zero-GUID Default key is **already stored as the zero-GUID record in \`archive/data/AES_Key.txt\`**. It was independently recovered from the installed \`SilverPalaceClient\` Mach-O constant at VA \`0x10A8249F8\`; a dedicated validator successfully checked it with CUE4Parse \`TestAesKey\` against the exact PlayCover \`pakchunk0-extern-iosclient.utoc\` directory index (**PASS**).
 
 Consequences:
 
-- Do not infer that the Default key is missing because the GUID mapping file contains only nonzero GUID entries.
-- Do not brute-force the 343 mappings against zero-GUID readers.
+- Load the Default key from the canonical zero-GUID record. Do not extract it again from the binary unless the binary changes and validation fails.
+- When mounting encrypted IoStore containers, validate the zero-GUID key against the exact known Extern UTOC directory index before submitting it to the provider.
+- The zero-GUID entry is distinct by GUID semantics, but it is not absent from the canonical key file and must be included in the parser.
 - Do not repeat the broad core-memory candidate scan. The provider callback and exact-container validation already resolved this question.
-- If the game binary or target encrypted container changes, revalidate the known source against the new exact container. Do not restart discovery without evidence that the old result no longer applies.
+- If the game binary or target encrypted container changes, revalidate the saved key against the new exact container. Do not restart discovery without evidence that the old result no longer applies.
 
 ### Legacy tool warning
 
