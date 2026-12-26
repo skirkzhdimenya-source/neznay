@@ -2,11 +2,39 @@
 
 > **Current operating procedure:** See [ASSISTANT_WORKFLOW.md](../../../../ASSISTANT_WORKFLOW.md). This file is a historical investigation log; commands below must be checked against the current source before reuse.
 >
-> **Important correction (2026-12-26):** Do not run legacy commands that depend on `/tmp/SilverPalace_AES_Key_All342.txt` or a hard-coded 342-entry key map. The canonical source is [`archive/data/AES_Key.txt`](../../../../archive/data/AES_Key.txt); the current file audit found 343 valid unique GUID:key records. Code must accept the file's current contents dynamically and must never print key bytes. The zero-GUID Default key is separate and has already passed exact-container `TestAesKey` validation using the installed client's embedded constant. Do not repeat the broad core scan.
+> **Important correction (2026-12-26):** Do not run legacy commands that depend on `/tmp/SilverPalace_AES_Key_All342.txt` or a hard-coded 342-entry key map. The canonical source is [`archive/data/AES_Key.txt`](../../../../archive/data/AES_Key.txt); the current file audit found 343 valid unique GUID:key records. Code must accept the file's current contents dynamically and must never print key bytes. The zero-GUID Default key is already present in the canonical file as one of the 343 records (342 nonzero GUIDs + 1 zero GUID) and has passed exact-container `TestAesKey` validation. Treat it as a distinct key role, not a missing external source. Do not repeat the broad core scan.
 >
 > The `ReviewActorInventory.py` helper is a reviewer, not an exporter. It cannot create `Actors.csv`; the previously referenced `/tmp/SilverPalace_MainMiddleNear/Actors.csv` was not present in the inspected local outputs or the inspected GitHub tree on 2026-12-26. Generate and verify the actual World Partition actor inventory before invoking the reviewer.
 
 This directory contains read-only helpers for reviewing previously extracted Silver Palace data. The package inventory project is a historical first-pass tool; its active content root is pinned to one downloaded content directory. Do not use it as the next live-content scan without deliberately retargeting and validating that root.
+
+## Current physical safe: coordinate-based World Partition probe
+
+Target position already supplied by the user: \`(63577, 98120, 36434)\`. The saved \`DT_WorldSubRegionDataTable\` maps its XY to regional ID \`100001002006\`; this is not itself a World Partition cell ID.
+
+The focused probe follows the parent map's actual World Partition runtime hash, selects cells by recorded 3D bounds containing the target plus up to 12 nearest bounded cells, loads their \`LevelStreaming.WorldAsset\` packages, and inspects real \`ULevel.Actors\` root-component positions. It does not search map icons/MapTag, infer actors from \`WorldCollectObjTable\`, inspect process memory, or create/read a core dump.
+
+Source files:
+- \`chest_probe/WorldPartitionSafeCellProbe.cs\`
+- \`chest_probe/WorldPartitionSafeCellProbe.csproj\`
+
+The probe reads \`~/neznay/archive/data/AES_Key.txt\` dynamically. The current file includes one zero-GUID Default row; it validates that row with \`TestAesKey\` against the exact PlayCover Extern UTOC before submitting it to the provider. It does not use \`All342.txt\` and never prints key bytes. It intentionally excludes every container path containing \`1.0.0.33-001\`, matching the current research scope.
+
+Download and run from the existing Mac workspace:
+
+    mkdir -p "$HOME/SilverPalaceMapInventory/chest_probe" "$HOME/SilverPalaceMapInventory/world_partition_safe_probe"
+    cd "$HOME/SilverPalaceMapInventory/chest_probe"
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/53d8841b5b93c91d9563284ee658db6208509ec8/archive/source/tools/map_asset_inventory/chest_probe/WorldPartitionSafeCellProbe.csproj" -o WorldPartitionSafeCellProbe.csproj
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/53d8841b5b93c91d9563284ee658db6208509ec8/archive/source/tools/map_asset_inventory/chest_probe/WorldPartitionSafeCellProbe.cs" -o WorldPartitionSafeCellProbe.cs
+    test "$(git -C "$HOME/CUE4Parse" rev-parse HEAD)" = "a7e32148515693b0ec6debe4ca69141e2ca8b78c"
+    KEY_FILE="$HOME/neznay/archive/data/AES_Key.txt"
+    test -f "$KEY_FILE"
+    STAMP="$(date +%Y%m%d_%H%M%S)"
+    REPORT="$HOME/SilverPalaceMapInventory/world_partition_safe_probe/WorldPartitionSafeProbe_\${STAMP}.txt"
+    dotnet run -v:q --project WorldPartitionSafeCellProbe.csproj -- "$KEY_FILE" "$REPORT"
+    printf 'REPORT=%s\n' "$REPORT"
+
+The helper source has been committed and checked against the pinned CUE4Parse API and fixture tests. It has **not yet been built or run on the user's Mac**. Return the terminal output and the generated report. The output path is timestamped; an existing report is never overwritten.
 
 ## Review the existing World Partition actor inventory
 
@@ -45,24 +73,11 @@ The source-based CUE4Parse projects use the existing local checkout at `~/CUE4Pa
 
 AES key-material policy for this project: the user explicitly requires the saved GUID-to-key mappings to remain in `archive/data/AES_Key.txt`. Preserve all existing mappings and append newly recovered mappings when needed; do not delete, redact, or replace previously saved entries. Routine reports should identify keys by GUID, container provenance, mount status, and non-secret fingerprints rather than dumping key bytes.
 
-## Inspect the TreasureChest actor in its World Partition cell
+## Historical: unrelated TreasureChest actor probe (do not run)
 
 The shortlist identified one high-priority candidate: actor name `SkeletalMeshActor_UAID_10FFE083E33E098C02_1707409925`, label `AN_INT_OPW_TreasureChest_02_Close`, in cell `C5LWPP9V9I7E9ZNNV0CQWBD0D`. Its CSV row classifies it as `SkeletalMeshActor`, so this is not yet proof of an interactive chest.
 
-The focused CUE4Parse probe loads only that cell package after mounting the installed IoStore containers. It excludes every UTOC whose parent path contains `1.0.0.33-001` (including both `Normal` and `BaseSpecial` directories), uses the existing 342-key local file without printing key bytes, and never attaches to the game or creates a core dump.
-
-Run from the existing `~/SilverPalaceMapInventory` folder:
-
-    cd ~/SilverPalaceMapInventory
-    mkdir -p chest_probe
-    cd chest_probe
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/tools/map_asset_inventory/chest_probe/ChestProbe.csproj" -o ChestProbe.csproj
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/tools/map_asset_inventory/chest_probe/Program.cs" -o Program.cs
-    rm -f /tmp/SilverPalace_TreasureChest_Probe.txt
-    dotnet run --project ChestProbe.csproj -- /tmp/SilverPalace_AES_Key_All342.txt /tmp/SilverPalace_TreasureChest_Probe.txt
-    grep -A35 -E 'IMPORT_DETAIL (SkeletalMesh|SkinnedAsset)' /tmp/SilverPalace_TreasureChest_Probe.txt
-
-The report is saved to `/tmp/SilverPalace_TreasureChest_Probe.txt` and copied to the clipboard when `pbcopy` is available. It includes the cell's mounted-container provenance, actor-like exports, the target actor's class/outer/template, its component references, resolved component properties (including the skeletal mesh), and any other chest/interaction-named actors in the same cell. The first run may take a little time because the provider registers and mounts the installed non-.33 UTOCs.
+This investigation concerns a different, distant cell and is retained only as historical evidence. Its old `ChestProbe.csproj` / `Program.cs` workflow is obsolete: it hard-codes an unrelated cell, depends on `/tmp/SilverPalace_AES_Key_All342.txt`, and contains a legacy branch that can repeat the broad core scan. **Do not run the commands or old project in this section.** Use the coordinate-based probe above for the current physical safe.
 
 The result must distinguish a visual chest mesh from a gameplay actor/component that actually owns interaction or puzzle behavior. Do not label the chest as interactable unless the actor/class/component evidence supports that conclusion.
 
