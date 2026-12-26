@@ -1,0 +1,38 @@
+
+¾syntax = "proto2";message C_PassiveObject{message StringList_C_PassiveObject {repeated bytes items = 1;}    /** è¢«åŠ¨äº¤äº’ç‰©ID */    optional uint64 ID = 1;    /** ä½ç½®åæ ‡ */    optional StringList_C_PassiveObject Position = 2;    /** æ—‹è½¬ */    optional StringList_C_PassiveObject Rotation = 3;    /** è¢«åŠ¨äº¤äº’ç‰©æ¨¡æ¿ID */    optional uint64 TemplateID = 4;}message C_PassiveObject_ARRAY {    repeated C_PassiveObject items = 1;}É
+M(
+FVector
+	158490.31
+36346.41
+32224.00
+FRotator
+0.00
+0.00
+0.00 é
+M(
+FVector
+	156564.31
+35688.41
+32227.00
+FRotator
+0.00
+0.00
+0.00 é
+Té™ô(
+FVector
+	164392.94
+32935.81
+32120.00
+FRotator
+0.00
+-56.25
+0.00 î°Í6
+S¹¾¯(
+FVector
+78894.59
+	106786.63
+35205.75
+FRotator
+0.00
+-156.26
+0.00 ëPositionRotation
