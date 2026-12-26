@@ -1,10 +1,16 @@
 # Silver Palace map and actor inventory helpers
 
+> **Current operating procedure:** See [ASSISTANT_WORKFLOW.md](../../../../ASSISTANT_WORKFLOW.md). This file is a historical investigation log; commands below must be checked against the current source before reuse.
+>
+> **Important correction (2026-12-26):** Do not run legacy commands that depend on `/tmp/SilverPalace_AES_Key_All342.txt` or a hard-coded 342-entry key map. The canonical source is [`archive/data/AES_Key.txt`](../../../../archive/data/AES_Key.txt); the current file audit found 343 valid unique GUID:key records. Code must accept the file's current contents dynamically and must never print key bytes. The zero-GUID Default key is separate and has already passed exact-container `TestAesKey` validation using the installed client's embedded constant. Do not repeat the broad core scan.
+>
+> The `ReviewActorInventory.py` helper is a reviewer, not an exporter. It cannot create `Actors.csv`; the previously referenced `/tmp/SilverPalace_MainMiddleNear/Actors.csv` was not present in the inspected local outputs or the inspected GitHub tree on 2026-12-26. Generate and verify the actual World Partition actor inventory before invoking the reviewer.
+
 This directory contains read-only helpers for reviewing previously extracted Silver Palace data. The package inventory project is a historical first-pass tool; its active content root is pinned to one downloaded content directory. Do not use it as the next live-content scan without deliberately retargeting and validating that root.
 
 ## Review the existing World Partition actor inventory
 
-This is the current next step. It reuses the already generated actor CSV and does not reopen game containers, inspect the running process, or create a memory dump.
+This is a downstream review step, not the current next step until its input exists. It reuses an existing actor CSV; it does not generate one, reopen game containers, inspect the running process, or create a memory dump. The expected CSV was not found in the inspected local outputs or GitHub tree on 2026-12-26.
 
 Expected input:
 - \`/tmp/SilverPalace_MainMiddleNear/Actors.csv\`
@@ -456,7 +462,7 @@ curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/39a7c2c
 dotnet run -v:q --project MapUiResourceInventory.csproj
 ```
 
-The helper uses the existing `/tmp/SilverPalace_AES_Key_All342.txt` by default. It writes the report to:
+The initial helper revision used the legacy `/tmp/SilverPalace_AES_Key_All342.txt` by default. This is obsolete; do not recreate that temporary file or run this helper until its current source reads the canonical `archive/data/AES_Key.txt` without a fixed entry-count assumption. It writes the report to:
 
 `~/SilverPalaceMapInventory/map_ui_inventory/MapUiResourceInventory.txt`
 
