@@ -123,6 +123,9 @@ try
 
     var globalUtoc = Path.Combine(playCoverPakRoot, "global.utoc");
     var externUtoc = Path.Combine(playCoverPakRoot, "pakchunk0-extern-iosclient.utoc");
+    var logicResUtoc = Path.Combine(playCoverPakRoot, "pakchunk0-logicres-iosclient.utoc");
+    var tableDataPak = Path.Combine(playCoverPakRoot, "pakchunk0-tabledata-iosclient.pak");
+    var projectPak = Path.Combine(playCoverPakRoot, "pakchunk0-project-iosclient.pak");
 
     var mainWorldUtocs = new[]
     {
@@ -136,7 +139,9 @@ try
         Path.Combine(pakRoot, "Normal-1.0.0.1-011", "pakchunk8ac-mapswpsp_ow_main_four_and_five-iosclient.utoc")
     };
 
-    foreach (var path in new[] { globalUtoc, externUtoc }.Concat(mainWorldUtocs))
+    var supportingContainers = new[] { logicResUtoc, tableDataPak, projectPak };
+
+    foreach (var path in new[] { globalUtoc, externUtoc }.Concat(supportingContainers).Concat(mainWorldUtocs))
     {
         if (!File.Exists(path))
             throw new FileNotFoundException("Required known map container not found.", path);
@@ -148,6 +153,8 @@ try
     Add("KNOWN INPUT CONTAINERS");
     Add("PlayCover global: " + globalUtoc);
     Add("Default-key validation container: " + externUtoc);
+    foreach (var path in supportingContainers)
+        Add("Supporting PlayCover container: " + path);
     foreach (var path in mainWorldUtocs)
         Add("Main World container: " + path);
     Add("");
@@ -162,6 +169,8 @@ try
     provider.ReadScriptData = true;
     provider.RegisterVfs(globalUtoc);
     provider.RegisterVfs(externUtoc);
+    foreach (var path in supportingContainers)
+        provider.RegisterVfs(path);
     foreach (var path in mainWorldUtocs)
         provider.RegisterVfs(path);
 
