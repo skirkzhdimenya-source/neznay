@@ -107,6 +107,8 @@ Add("AES values are never printed.");
 Add("Excluded container version path token: " + excludedVersionToken);
 Add("");
 
+var succeeded = false;
+
 try
 {
     if (malformedLines.Count != 0)
@@ -621,6 +623,7 @@ try
     Add("This report searches only the selected World Partition cell packages and actors listed by their ULevel.Actors arrays.");
     Add("The candidate list is proximity/name triage, not proof that any one actor is the safe.");
     Add("No map/minimap icons, MapTag records, WorldCollectObjTable-only inference, process memory, or core dump was used.");
+    succeeded = true;
 }
 catch (Exception exception)
 {
@@ -633,7 +636,7 @@ catch (Exception exception)
 Directory.CreateDirectory(Path.GetDirectoryName(output)!);
 File.WriteAllText(output, string.Join(Environment.NewLine, report) + Environment.NewLine, new UTF8Encoding(false));
 
-Console.WriteLine("World Partition safe probe finished.");
+Console.WriteLine(succeeded ? "World Partition safe probe completed." : "World Partition safe probe failed.");
 Console.WriteLine("Target: " + Vec(new FVector(targetX, targetY, targetZ)));
 Console.WriteLine("Report lines: " + report.Count);
 Console.WriteLine("Report: " + output);
@@ -656,6 +659,8 @@ catch
 {
     Console.WriteLine("Clipboard copy unavailable");
 }
+
+return succeeded ? 0 : 1;
 
 sealed class CellCandidate
 {
