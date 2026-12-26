@@ -1,0 +1,4 @@
+
+Ôsyntax = "proto2";message C_F_51234_TextTable{    /** ID */    optional uint32 ID = 1;    /** æ–‡æœ¬ */    optional uint32 Text = 2;}message C_F_51234_TextTable_ARRAY {    repeated C_F_51234_TextTable items = 1;}
+Ñç×ã
+Òç×ã

@@ -1,0 +1,88 @@
+
+ésyntax = "proto2";message P_RegionSequenceTable_Dayfair{    /** åºåˆ—ID */    optional uint32 ID = 1;    /** å­åŒºåŸŸå */    optional bytes SubRegionName = 2;    /** ç±»å‹ï¼ˆP_RegionProgressTypeRegistTableï¼‰ */    optional uint32 Type = 3;    /** param1 */    repeated uint64 ParamID = 4;    /** param1 */    optional uint32 ParamNum = 5;    /** å›¾æ ‡ */    optional bytes Icon = 6;}message P_RegionSequenceTable_Dayfair_ARRAY {    repeated P_RegionSequenceTable_Dayfair items = 1;}ò
+<õÛÈ 
+1010500123 ªF(2!T_Navigation_Hud_Regional_Explore
+>­ÚÈ 
+1010500123 Í‘¹(2!T_Navigation_Hud_Regional_Explore
+HåÏË 
+1010500123 µÓ= ¶Ó= ·Ó=(2$T_Navigation_Hud_Regional_Collecting
+@æÏË 
+1010500123 ™Ô=(2$T_Navigation_Hud_Regional_Collecting
+@çÏË 
+1010500123 ıÔ=(2$T_Navigation_Hud_Regional_Collecting
+HèÏË 
+1010500123 áÕ= âÕ= ãÕ=(
+2$T_Navigation_Hud_Regional_Collecting
+@éÏË 
+1010500123 ¡Úz(2$T_Navigation_Hud_Regional_Collecting
+@µÊ 
+1010500123 º(2%T_Navigation_Hud_Regional_LostackPage
+@Ï° 
+1010500124 º(2%T_Navigation_Hud_Regional_LostackPage
+@ñóÆ 
+1010500123 ± s(2#T_Navigation_Hud_Transmission_Close
+@±ï‰ 
+1010500124 ± s(2#T_Navigation_Hud_Transmission_Close
+?™…È 
+1010500123 ³F ´F(2!T_Navigation_Hud_Regional_Decrypt
+Há†È 
+1010500123 ‘Œ¹ ’Œ¹ “Œ¹(2!T_Navigation_Hud_Regional_Decrypt
+FÅ‡È 
+1010500123 ¿F öŒ¹ ÷Œ¹(2!T_Navigation_Hud_Regional_Decrypt
+AáœÉ 
+1010500123 ñ…¹ ò…¹ ó…¹(2T_Navigation_Hud_Clearance
+2Õ É 
+1010500123 å‰¹(2T_Navigation_Hud_Boss
+HÙ€‹ 
+1010500124 ¹¼¸ º¼¸ »¼¸(2!T_Navigation_Hud_Regional_Decrypt
+H¡‚‹ 
+1010500124 ¾¸ ‚¾¸ ƒ¾¸(2!T_Navigation_Hud_Regional_Decrypt
+>Í„‹ 
+1010500124 ­À¸(2!T_Navigation_Hud_Regional_Decrypt
+M…ƒ‹ 
+1010500124 å¾¸ æ¾¸ ç¾¸ è¾¸(2!T_Navigation_Hud_Regional_Decrypt
+P¡˜Œ 
+1010500124 á·¸ â·¸ ã·¸ ä·¸ å·¸ ‡·¸(2T_Navigation_Hud_Clearance
+2•œŒ 
+1010500124 Õ»¸(2T_Navigation_Hud_Boss
+7Ù–Œ 
+1010500124 ™¶¸(2T_Navigation_Hud_Clearance
+7™›É 
+1010500123 ©„¹(2T_Navigation_Hud_Clearance
+Eá¦â‘
+1010500124 ÑÔ= ÖÔ= ×Ô=(2!T_Navigation_Hud_Regional_Message
+â¦â‘
+1010500123 ÔÒ= ÕÒ= ÷Ò= øÒ= ùÒ= úÒ= ûÒ= üÒ= ¢Ó= £Ó= ¤Ó= ¥Ó= ¦Ó= §Ó= ¨Ó= ©Ó= ªÓ= ËÔ=(2!T_Navigation_Hud_Regional_Message
+8½ƒ¸
+1010500124 È(2T_Navigation_Hud_Regional_Box
+A¾ƒ¸
+1010500124 É Ë ° ¼0(
+2T_Navigation_Hud_Regional_Box
+8¿ƒ¸
+1010500124 Ê(2T_Navigation_Hud_Regional_Box
+8Àƒ¸
+1010500124 ­(2T_Navigation_Hud_Regional_Box
+8Áƒ¸
+1010500124 ®(2T_Navigation_Hud_Regional_Box
+MÂƒ¸
+1010500124 å×¸ æ×¸ ç×¸ è×¸(2!T_Navigation_Hud_Regional_Decrypt
+8ÍÑ¸
+1010500123 È(2T_Navigation_Hud_Regional_Box
+AÎÑ¸
+1010500123 É Ë ° ¼0(2T_Navigation_Hud_Regional_Box
+8ÏÑ¸
+1010500123 Ê(2T_Navigation_Hud_Regional_Box
+8ĞÑ¸
+1010500123 ­(2T_Navigation_Hud_Regional_Box
+8ÑÑ¸
+1010500123 ®(2T_Navigation_Hud_Regional_Box
+HÒÑ¸
+1010500123 õ¥¹ ö¥¹ ÷¥¹(2!T_Navigation_Hud_Regional_Decrypt
+>õÙŸ 
+1010500124 ÅÑ¸(2!T_Navigation_Hud_Regional_Explore
+>µŞÜ 
+1010500123 ÕŸ¹(2!T_Navigation_Hud_Regional_Explore
+7ùØ‘ 
+1010500124 Ù‚(2T_Navigation_Hud_Nightmare
+8’Î 
+1010500123 ¢†¹(2T_Navigation_Hud_Stronghold

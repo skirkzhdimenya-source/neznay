@@ -1,0 +1,28 @@
+
+êsyntax = "proto2";message C_C_31236_Light_Night{message StringList_C_C_31236_Light_Night {repeated bytes items = 1;}    /** ID */    optional uint32 ID = 1;    /** ç¯å…‰ä½ç½® */    repeated StringList_C_C_31236_Light_Night LightRelativePositions = 2;    /** ç¯å…‰æ—‹è½¬ */    repeated StringList_C_C_31236_Light_Night LightRelativeRotations = 3;    /** ç¯å…‰ID */    repeated uint32 LightConfigIDs = 4;}message C_C_31236_Light_Night_ARRAY {    repeated C_C_31236_Light_Night items = 1;}i
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+è
+Ğ
+Ù
+é
+ê
+
+
+LightRelativePositionsLightRelativeRotations

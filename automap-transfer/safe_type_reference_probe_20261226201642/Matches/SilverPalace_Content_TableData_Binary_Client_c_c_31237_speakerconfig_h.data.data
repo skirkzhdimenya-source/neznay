@@ -1,0 +1,5 @@
+
+�syntax = "proto2";message C_C_31237_SpeakerConfig_H{    /** ID */    optional uint32 ID = 1;    /** 站位模板说话人索引 */    optional uint32 IDInTemplate = 2;    /** 说话人ID */    optional uint32 SpeakerID = 3;    /**  */    optional uint32 DefaultCameraCurveId = 4;    /** 初始动画状态 */    optional bytes InitAnimState = 5;    /**  */    repeated bytes EmotionWinkStates = 6;}message C_C_31237_SpeakerConfig_H_ARRAY {    repeated C_C_31237_SpeakerConfig_H items = 1;}2
+�*Natural
+�*Natural
+�*Natural

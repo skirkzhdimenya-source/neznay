@@ -1,0 +1,996 @@
+
+×]syntax = "proto2";message C_C_30212_NodeContentTable_H{message StringList_C_C_30212_NodeContentTable_H {repeated bytes items = 1;}    /** ID */    optional uint32 ID = 1;    /** æ–‡æœ¬ID */    optional uint32 TextID = 2;    /** è¯­éŸ³ID */    optional uint32 AudioPlotID = 3;    /** è¯´è¯äººID */    optional uint32 SpeakerID = 4;    /** ç›¸æœºæ›²çº¿ID */    repeated uint32 CameraCurveIDs = 5;    /**  */    repeated uint32 CameraCurvePercentStarts = 6;    /**  */    repeated uint32 CameraCurvePercentEnds = 7;    /**  */    repeated uint32 IsReverses = 8;    /**  */    repeated uint32 CameraSpeedFuncs = 9;    /** å¤šè¯­è¨€è¯­éŸ³ç±»å‹ */    repeated int32 AudioTransTypes = 10;    /** å¤šè¯­è¨€è¯­éŸ³æ—¶é•¿ */    repeated float AudioTransTimes = 11;    /** å†…å®¹æ—¶é•¿ */    optional float ContentTime = 12;    /**  */    optional uint32 ESAudioID = 13;    /** éŸ³æ•ˆID */    repeated uint32 AudioAt2DIDs = 14;    /** éŸ³æ•ˆå»¶æ—¶ */    repeated float AudioAt2DDelayTimes = 15;    /** è¯´è¯äººåå­—ID */    optional uint32 SpeakerName = 16;    /**  */    repeated uint32 BodyAnimationSpeakerIDs = 17;    /**  */    repeated uint32 BodyAnimationTableIndices = 18;    /**  */    repeated uint32 BodyAnimationIsLoops = 19;    /**  */    repeated uint32 AnimationStateSpeakerIDs = 20;    /** è¯´è¯äººåŠ¨ä½œState */    repeated bytes AnimationStates = 21;    /**  */    repeated uint32 AnimActionSpeakerIDs = 22;    /** è¯´è¯äººåŠ¨ä½œAction */    repeated bytes AnimActions = 23;    /**  */    repeated uint32 EmotionSpeakerIDs = 24;    /** è¯´è¯äººè¡¨æƒ… */    repeated bytes Emotions = 25;    /** UIæ ·å¼ */    optional uint32 UIStyle = 26;    /**  */    repeated float BodyAnimationBlendTimes = 27;    /**  */    optional bool bAllLookAtSpeaker = 28;    /**  */    repeated uint32 LookAtPairs = 29;    /**  */    repeated bytes LookAtModeNames = 30;    /**  */    optional StringList_C_C_30212_NodeContentTable_H CharacterPosition = 31;    /**  */    optional StringList_C_C_30212_NodeContentTable_H CharacterRotation = 32;    /**  */    repeated float BodyAnimationDelayTimes = 33;    /**  */    repeated uint32 ShiftedSpeakerIDs = 34;    /**  */    repeated uint32 ShiftedToSlotIDs = 35;    /**  */    repeated float ShiftedTimes = 36;    /**  */    repeated int32 ShiftStartSlotIDs = 37;    /**  */    repeated float ShiftDelayTimes = 38;    /**  */    repeated float AnimationStateDelayTimes = 39;    /**  */    repeated float EmotionDelayTimes = 40;    /**  */    repeated float CameraCurveDelayTimes = 41;    /**  */    repeated float AnimationActionDelayTimes = 42;    /**  */    repeated float BlinkLoopTimes = 43;    /**  */    repeated uint32 EmotionAnimationSpeakerIDs = 44;    /**  */    repeated uint32 EmotionAnimationTableIndices = 45;    /**  */    repeated float EmotionAnimationDelayTimes = 46;    /**  */    repeated int32 PostProcessingProfileNameIDs = 47;    /**  */    repeated uint32 PostProcessingConfigIDs = 48;    /**  */    repeated float PostProcessingDelayTimes = 49;    /**  */    repeated int32 CanceledPostProcessingProfileNameIDs = 50;    /**  */    repeated float CanceledPostProcessingDelayTimes = 51;    /**  */    repeated uint32 CameraPostProcessingConfigIDs = 52;    /**  */    repeated float CameraPostProcessingDelayTimes = 53;    /**  */    optional bool bCancelCameraPostProcessing = 54;    /**  */    optional float CancelCameraPostProcessingDelayTime = 55;    /**  */    repeated bool bPlayMouthAnim = 56;    /**  */    repeated uint32 UIOpenIDs = 57;    /**  */    repeated float UIOpenDelayTimes = 58;    /**  */    repeated uint32 UIWidgets = 59;    /**  */    repeated bytes UIParams = 60;    /**  */    repeated uint32 UICloseIDs = 61;    /**  */    repeated float UICloseDelayTimes = 62;    /**  */    repeated float EmotionAnimationBlendTimes = 63;    /**  */    repeated uint32 ResetPhysicsSpeakerIDs = 64;    /**  */    repeated float ResetPhysicsDelayTimes = 65;    /**  */    repeated int32 ShiftProgressCurveIDs = 66;    /**  */    repeated float BodyAnimationPlayRates = 67;    /**  */    repeated StringList_C_C_30212_NodeContentTable_H BodyAnimationPlayRanges = 68;    /**  */    repeated float AnimActionPlayRates = 69;    /**  */    repeated int32 ActionModes = 70;    /**  */    repeated float AnimActionBlendTimes = 71;    /**  */    optional float ProtectTime = 72;    /**  */    optional uint32 TODPresetID = 73;    /**  */    optional bool bPersistentTOD = 74;    /**  */    repeated uint32 LookAtCurveIDs = 75;    /**  */    repeated uint32 LookAtCurveSpeakerIDs = 76;    /**  */    repeated float LookAtCurveDelayTimes = 77;    /**  */    repeated float EnableCameraShakeDelayTimes = 78;    /**  */    repeated int32 CameraShakeIDs = 79;    /**  */    repeated float CameraShakePlayRates = 80;    /**  */    repeated float OverrideCameraShakeScales = 81;    /**  */    repeated float CameraShakePlayTimes = 82;    /**  */    repeated float DisableCameraShakeDelayTimes = 83;    /** å¼€å¯å¯æ§ç›¸æœºæ—¶é—´ç‚¹ */    repeated float EnableCameraPOVDelayTimes = 84;    /** å…³é—­å¯æ§ç›¸æœºæ—¶é—´ç‚¹ */    repeated float DisableCameraPOVDelayTimes = 85;    /** å¯æ§ç›¸æœºYawèŒƒå›´ */    repeated StringList_C_C_30212_NodeContentTable_H CameraPOVYawLimitRange = 86;    /** å¯æ§ç›¸æœºPitchèŒƒå›´ */    repeated StringList_C_C_30212_NodeContentTable_H CameraPOVPitchLimitRange = 87;    /** å¯æ§ç›¸æœºéœ€è¦éšè—å¤´çš„è§’è‰² */    repeated uint32 CameraPOVSpeakerID = 88;    /**  */    repeated uint32 EmotionActionSpeakerIDs = 89;    /**  */    repeated float EmotionActionDelayTimes = 90;    /**  */    repeated int32 EmotionActionModes = 91;    /**  */    repeated bytes DesiredEmotionActions = 92;    /**  */    repeated float EmotionActionBlendInTimes = 93;    /**  */    repeated float EmotionActionBlendOutTimes = 94;    /**  */    repeated bool EmotionActionLoopWinks = 95;    /**  */    repeated float EmotionActionWinkIntervalTimes = 96;    /**  */    repeated int32 ShiftPositionModes = 97;    /**  */    repeated float TranslateSpeeds = 98;    /**  */    repeated float EmotionActionPlayRates = 99;    /**  */    repeated float EnablePlotItemDelayTimes = 100;    /**  */    repeated int32 PlotItemSpeakerIDs = 101;    /**  */    repeated int32 PlotItemIDs = 102;    /**  */    repeated int32 EnablePlotItemHandles = 103;    /**  */    repeated bytes PlotItemAttachSockets = 104;    /**  */    repeated StringList_C_C_30212_NodeContentTable_H PlotItemAttachOffsetPosition = 105;    /**  */    repeated StringList_C_C_30212_NodeContentTable_H PlotItemAttachOffsetScale = 106;    /**  */    repeated StringList_C_C_30212_NodeContentTable_H PlotItemAttachOffsetRotator = 107;    /**  */    repeated float DisablePlotItemDelayTimes = 108;    /**  */    repeated int32 DisablePlotItemHandles = 109;    /**  */    repeated float EnableNiagaraDelayTimes = 110;    /**  */    repeated int32 EnableNiagaraHandles = 111;    /**  */    repeated uint32 NiagaraSystemIDs = 112;    /**  */    repeated StringList_C_C_30212_NodeContentTable_H NiagaraPositions = 113;    /**  */    repeated StringList_C_C_30212_NodeContentTable_H NiagaraRotations = 114;    /**  */    repeated StringList_C_C_30212_NodeContentTable_H NiagaraScales = 115;    /**  */    repeated int32 NiagaraAttachSpeakerIDs = 116;    /**  */    repeated bytes NiagaraAttachSockets = 117;    /**  */    repeated float DisableNiagaraDelayTimes = 118;    /**  */    repeated uint32 DisableNiagaraHandles = 119;    /** åŠ¨ç”»Actionæˆªæ–­ */    repeated StringList_C_C_30212_NodeContentTable_H AnimActionPlayRanges = 120;    /**  */    optional bool bNotInterruptAnim = 121;    /**  */    repeated int32 AnimActionBlendOutTypes = 122;    /**  */    repeated int32 AnimActionBlendInTypes = 123;    /**  */    repeated bytes AnimActionPreStates = 124;    /**  */    repeated bytes AnimActionCurStates = 125;    /**  */    repeated bytes EmotionActionPreStates = 126;    /**  */    repeated bytes EmotionActionCurStates = 127;    /**  */    optional bool bChangeContentTime = 128;    /**  */    repeated uint32 EmotionAnimationIsLoops = 129;    /**  */    repeated float EmotionAnimationPlayRates = 130;    /**  */    repeated StringList_C_C_30212_NodeContentTable_H EmotionAnimationPlayRanges = 131;    /**  */    repeated uint32 EmotionAnimationBlendInTypes = 132;    /**  */    repeated uint32 EmotionAnimationBlendOutTypes = 133;    /**  */    optional bool bAddStreamingSource = 134;    /**  */    optional bool bHideSkip = 135;    /**  */    optional bool bNotAutoChoose = 136;    /**  */    repeated uint32 CameraPOVType = 137;    /**  */    repeated bool bEnableCameraZoomFOV = 138;    /**  */    repeated uint32 PlayerChooseUnlockTaskInfo = 139;    /**  */    repeated uint32 EmotionActionBlendInTypes = 140;    /**  */    repeated uint32 EmotionActionBlendOutTypes = 141;    /**  */    repeated StringList_C_C_30212_NodeContentTable_H EmotionActionPlayRanges = 142;    /**  */    repeated uint32 EmotionEditIDs = 143;    /**  */    repeated uint32 EmotionEditSpeakerIDs = 144;    /**  */    repeated float EmotionEditDelayTimes = 145;    /**  */    repeated float EmotionEditRangeTimes = 146;    /**  */    repeated uint32 AnimRootCurveIDs = 147;    /**  */    repeated int32 NodeSequenceIDs = 148;    /**  */    repeated float NodeSequenceDelayTimes = 149;    /**  */    repeated StringList_C_C_30212_NodeContentTable_H NodeSequencePositions = 150;    /**  */    repeated StringList_C_C_30212_NodeContentTable_H NodeSequenceRotations = 151;    /**  */    repeated float AnimStateBlendTimes = 152;    /**  */    repeated int32 AnimStateBlendInTypes = 153;    /**  */    repeated float EmotionStateBlendTimes = 154;    /**  */    repeated int32 EmotionStateBlendInTypes = 155;    /**  */    repeated uint32 PupilMoveSpeakerIDs = 156;    /**  */    repeated float PupilMoveAmplitudes = 157;    /**  */    repeated int32 PupilMoveTypes = 158;    /**  */    repeated StringList_C_C_30212_NodeContentTable_H PupilMoveAmplitudeRanges = 159;    /**  */    repeated int32 PupilMoveAmplitudeLevels = 160;    /**  */    repeated int32 PupilModes = 161;    /**  */    repeated StringList_C_C_30212_NodeContentTable_H PupilMoveIntervalRanges = 162;    /**  */    repeated float PupilMoveDelayTimes = 163;    /**  */    repeated bool bPlayEmotionOverrideMouthAnim = 164;    /**  */    repeated uint32 UnloadSpeakerIDs = 165;    /**  */    repeated bool NodeSequenceUnloadOnScenarioEnd = 166;    /**  */    repeated int32 NodeSequenceUnloadIDs = 167;    /**  */    repeated float NodeSequenceUnloadDelayTimes = 168;    /**  */    repeated float EnableWorldActorDelayTimes = 169;    /**  */    repeated bytes EnableWorldActorUOLPaths = 170;    /**  */    repeated float DisableWorldActorDelayTimes = 171;    /**  */    repeated bytes DisableWorldActorUOLPaths = 172;    /**  */    repeated float EnableLevelDelayTimes = 173;    /**  */    repeated int32 EnableLevelIDs = 174;    /**  */    repeated float DisableLevelDelayTimes = 175;    /**  */    repeated int32 DisableLevelIDs = 176;    /**  */    repeated uint32 MIEffectIDs = 177;    /**  */    repeated bytes MIEffectNameIDs = 178;    /**  */    repeated uint32 MIEffectCurveIDs = 179;    /**  */    repeated uint32 MIEffectSpeakerIDs = 180;    /**  */    repeated float MIEffectDelayTimes = 181;    /**  */    repeated float MIEffectRangeTimes = 182;    /**  */    repeated float NiagaraRate = 183;    /**  */    repeated bool bCameraUIInputBlend = 184;    /**  */    repeated float ReleaseLevelDelayTimes = 185;    /**  */    repeated int32 ReleaseLevelIDs = 186;    /**  */    optional uint32 UnlockTextID = 187;    /**  */    repeated int32 ShowCrowdGroupIDs = 188;    /**  */    repeated int32 HideCrowdGroupIDs = 189;    /**  */    repeated int32 DeleteCrowdGroupIDs = 190;    /**  */    repeated bytes EnableWorldActorCityHashes = 191;    /**  */    repeated bytes DisableWorldActorCityHashes = 192;}message C_C_30212_NodeContentTable_H_ARRAY {    repeated C_C_30212_NodeContentTable_H items = 1;}ò
+ Æ(((eww¿@ˆÆˆô˜ ˜  ÆªNaturalChinRest°ÆºNoneÀÆÀôÀ‡ÀˆÀÍÀ¥ÀÚÀ¢ÊThinkÊNaturalÊNaturalÊNaturalÊNaturalÊNaturalÊNaturalÊNaturalĞNİ    İÍÌL?İ    İÍÌL?à ú
+FVector
+ ‚
+FRotator
+         Æô‡ˆÍ¥Ú”•–—ú¢˜˜˜%˜%˜%˜%˜%˜o˜o˜o˜o˜o˜o¥    ¥    ¥    ¥    ¥    ¥    ¥    ¥    ¥    ¥    ¥    ¥    ¥    ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿµ    µ    µ    µ    µ    µ    µ    µ    µ    µ    µ    µ    µ    ½îî>@Å    Å    Å    Å    Å    Å    Å    Å    Í    Í  @@Íš™y@Õîî>@øøø€€€      @@š™y@° ÀÀÀÀÀÀÀÀ€Æ€ô€‡€ˆ€Í€¥€Ú€”€•€–€—€ú€¢                                                    ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÍÌL?333?¢
+	FVector2D
+6.280000
+8.680000¢
+	FVector2D
+0.000000
+4.188333­  €?°½š™™>½¿»û?È*ĞØØàÆàôí    í    ÈÆÈÆÈÆÈôÈôÈ‡ÈˆÈÍÈ¥ÈÚÈ¢Õ    ÕîîN@ÕÍÌ”@Õ    ÕTUe@Õ    Õ    Õ    Õ    Õ    Õ    ØØØØØØØØØØØâNoneâBlinkâBlinkâNoneâBlinkâNoneâNoneâNoneâNoneâNoneâNoneíÍÌL>íš™>íš™>íÍÌL>íš™>íÍÌL>íÍÌL>íÍÌL>íÍÌL>íÍÌL>íÍÌL>õš™™>õš™>õš™>õš™™>õš™>õš™™>õš™™>õš™™>õš™™>õš™™>õš™™>ø ø ø ø ø ø ø ø ø ø ø …   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?ˆˆˆˆˆˆˆˆˆˆˆˆˆ•    •    •    •    •    •    •    •    •    •    •    •    •      €?  €?ÍÌL?  €?  €?  €?  €?  €?  €?  €?  €?Â
+	FVector2D
+0.000000
+0.000000È Ğ Ø âNaturalêNaturalChinRestòNaturalòThinkòThinkòNaturalòNaturalòNaturalòNaturalòNaturalòNaturalòNaturalòNaturalúThinkúThinkúThinkúNaturalúNaturalúNaturalúNaturalúNaturalúNaturalúNaturalúNatural€ ° ¸ À à à à à à à à à à à à è è è è è è è è è è è ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000øø€	Æ€	ô	    	    •	ww¿@•	ww¿@˜	 ˜	 ˜	 ˜	 ˜	 ˜	 ˜	 ˜	 ˜	 ˜	 ˜	 ˜	 ˜	 Å	    È	 Õ	    Õ	    Õ	    Õ	    Õ	    Õ	    Õ	    Õ	    Ø	 Ø	 Ø	 Ø	 Ø	 Ø	 Ø	 Ø	 à	ôí	š™™>ğ	 ú	
+	FVector2D
+0.200000
+0.400000ˆ
+’
+
+	FVector2D
+1.000000
+4.000000
+    
+Ù ô(eff&@€—à ú
+FVector
+ ‚
+FRotator
+ Í    ø€    ° Ğ ØØàÆàôí    í    ÈÆÈôÈôÕúîî>Õuw·?ÕÍÌÌ=ØØØâBlinkâBlinkâBlinkíš™>íš™>íš™>õš™>õš™>õš™>ø ø ø …   ?…   ?…   ?ÍÌL?  €?  €?È òThinkòNaturalòNaturalúThinkúNaturalúNatural€ ° ¸ À à à à è è è ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000øø€	Æ€	ô	    	    •	ff&@•	ff&@
+ß Æ(eÍÌL@à ú
+FVector
+ ‚
+FRotator
+ Í    ø€    ° €ô    Ğ ØØ5àÆàôí    í    ÈÆÈôÈôÕXU•?Õrˆ>Õ  à?ØØØâBlinkâBlinkâBlinkíš™>íš™>íš™>õš™>õš™>õš™>ø ø ø …   ?…   ?…   ?  €?  €?  €?È òThinkòNaturalòNaturalúThinkúNaturalúNatural€ ° ¸ À à à à è è è ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000øø€	Æ€	ô	    	    •	ÍÌL@•	ÍÌL@
+·/ ‡(((	(e""®AˆÆˆÆˆôˆôˆôˆ‡ˆ‡ˆ‡ˆˆˆˆˆˆˆÍˆÍˆ¥ˆ¥ˆÚˆ¢˜ ˜ ˜ ˜ ˜ ˜ ˜ ˜ ˜ ˜ ˜ ˜ ˜ ˜ ˜ ˜ ˜  ÆªNatural°ÆºNoneÀˆÀÍÀ¥ÀÚÊAngerÊAngerÊAngerÊAngerĞNİš™?İ    İ    İš™?İš™?İ    İ    İš™?İš™?İ    İÍÌL?İ    İ    İÍÌL?İ    İÍÌL?İ    İÍÌL?İ    İÓ…H?İÓ…H?İ    İ    İ    İ    İ®c–?İ    İ    İ    İ    İ    İb@İ    İb@à ú
+FVector
+ ‚
+FRotator
+ ‰ˆ4AffNA«ª*AffNAïîœAé@""NAVU­@ŞİMA    uw·?š™)Aš™yA""zAš™)AffNAÍÌpAÆÆôô‡‡ˆˆÍÍ¥¥Ú¢˜˜J˜˜§˜D˜M˜A˜˜˜'˜˜&˜N˜~¥    ¥    ¥    ¥    ¥    ¥    ¥    ¥    ¥    ¥    ¥    ¥    ¥    ¥    ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿµš™)AµffNAµš™)AµffNAµVU­@µ""NAµ    µ""NAµ«ªNAµš™)AµffNAµ33û@µffNAµVU­@½š™)AÅ;‰ˆ<Åš™)AÅ33û@ÅffNAÍVU­@Íš™)AÍffNAÍ    Õš™)Aøøøø€€€€    š™)AffNAVU­@° ÀÀÀÀ€Æ€Æ€ô€ô€‡€‡€ˆ€ˆ€Í€Í€¥€¥€Ú€¢š™)AffNAš™)AffNAVU­@""NA    ""NA«ªNAš™)AffNA33û@ffNAVU­@ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿfff?š™?ÍÌŒ?ÍÌL?  €?š™™?š™?ffæ?333?ÍÌÌ?š™™?š™?ÍÌL?š™?ÍÌL?333?š™?¢
+	FVector2D
+0.000000
+1.455000¢
+	FVector2D
+4.460000
+5.639975¢
+	FVector2D
+0.000000
+2.456667¢
+	FVector2D
+3.333333
+6.500000¢
+	FVector2D
+0.000000
+2.150000¢ 
+	FVector2D
+6.900000
+	10.880000¢
+	FVector2D
+0.000000
+4.030000¢
+	FVector2D
+1.680000
+6.390000¢
+	FVector2D
+0.893333
+4.031650¢
+	FVector2D
+1.495000
+5.041600¢ 
+	FVector2D
+5.650000
+	11.040000¢
+	FVector2D
+0.000000
+1.390000¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.230000
+3.910000¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.010000
+4.033312¢
+	FVector2D
+0.000000
+4.030000­  €?°½   ?½  @?Ğ ØØ#ØØ$Ø)Ø"Ø'Ø%Ø&Ø*Ø(àÆàÆàôà‡à‡àˆàˆàÍà¥àÚà¢íffNAíš™)AíffNAí    íffNAí    í""NAíš™)Aí""*AíffNAíVU­@ÈÆÈÆÈôÈôÈôÈôÈôÈ‡È‡È‡È‡È‡È‡ÈˆÈˆÈˆÈˆÈˆÈˆÈÍÈÍÈ¥È¥ÈÚÈÚÈÚÈÚÈ¢Õš™)AÕDD@AÕÍÌ0AÕ33gAÕ  †AÕww—AÕww©AÕ  ğ@ÕŞİAÕ¼»SAÕ  €AÕ•AÕ  ¬AÕXUÕ?Õ33‹@Õš™aAÕ«ªŠAÕïî¦AÕ;‰ˆ<Õ«ª2AÕš™)AÕŞİEAÕ33û@Õš™mAÕffˆAÕ‰ˆœAÕffNAÕ§AØØØØØØØØØØØØØØØØØØØØØØØØØØØØâBlinkâBlinkâBlinkâBlinkâBlinkâBlinkâBlinkâBlinkâBlinkâBlinkâBlinkâBlinkâBlinkâBlinkâBlinkâBlinkâBlinkâBlinkâNoneâBlinkâNoneâBlinkâNoneâBlinkâBlinkâBlinkâNoneâBlinkíÍÌL>íÍÌL>íš™>íÍÌL>íš™>íš™>íš™>íš™>íš™>íš™>íš™>íš™>íš™>íš™>íš™>íš™>íš™>íš™>íÍÌL>íš™>íÍÌL>íš™>íÍÌL>íš™>íš™>íš™>íÍÌL>íš™>õš™™>õš™™>õš™>õš™™>õš™>õš™>õš™>õš™>õš™>õš™>õš™>õš™>õš™>õš™>õš™>õš™>õš™>õš™>õš™™>õš™>õš™™>õš™>õš™™>õš™>õš™>õš™>õš™™>õš™>ø ø ø ø ø ø ø ø ø ø ø ø ø ø ø ø ø ø ø ø ø ø ø ø ø ø ø ø …   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?ˆˆˆˆˆˆˆˆˆˆˆˆˆˆ•    •    •    •    •    •    •    •    •    •    •    •    •    •      €?  €?  €?  €?  €?  €?  €?  €?  €?  €?  €?  €?  €?  €?  €?  €?  €?  €?  €?  €?  €?  €?  €?  €?  €?  €?  €?  €?Â
+	FVector2D
+0.000000
+0.000000È Ğ Ø âNaturalChinRestêNaturalòThinkòThinkòNaturalòNaturalòNaturalòNaturalòNaturalòNaturalòNaturalòNaturalòNaturalòNaturalòNaturalòAngeròAngeròAngeròAngeròAngeròNaturalòAngeròNaturalòAngeròNaturalòAngeròAngeròAngeròNaturalòNaturalúThinkúThinkúNaturalúNaturalúNaturalúNaturalúNaturalúNaturalúNaturalúNaturalúNaturalúNaturalúNaturalúAngerúAngerúAngerúAngerúAngerúAngerúAngerúAngerúAngerúAngerúAngerúAngerúAngerúAngerúNatural€ ° ¸ À à à à à à à à à à à à à à à à à à à à à à à à à à à à à è è è è è è è è è è è è è è è è è è è è è è è è è è è è ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ø	ø
+øøøøø€	Æ€	ô€	‡€	ˆ€	¥€	Ú€	¢	š™)A	š™)A	    	    	""*A	ffNA	VU­@•	«ª2A•	«ª2A•	""®A•	""®A•	""2A•	ŞİA•	ÍÌ‚A˜	 ˜	 ˜	 ˜	 ˜	 ˜	 ˜	 ˜	 ˜	 ˜	 ˜	 ˜	 ˜	 ˜	 Å	    È	 Õ	    Õ	    Õ	    Õ	    Ø	 Ø	 Ø	 Ø	 à	‡à	ˆà	Úà	¢í	š™™>í	š™™>í	š™™>í	š™™>ğ	 ğ	 ğ	 ğ	 ú	
+	FVector2D
+0.200000
+0.400000ú	
+	FVector2D
+0.200000
+0.400000ú	
+	FVector2D
+0.200000
+0.400000ú	
+	FVector2D
+0.200000
+0.400000ˆ
+ˆ
+ˆ
+ˆ
+’
+
+	FVector2D
+1.000000
+4.000000’
+
+	FVector2D
+1.000000
+4.000000’
+
+	FVector2D
+1.000000
+4.000000’
+
+	FVector2D
+1.000000
+4.000000
+    
+    
+ffNA
+VU­@
+„ ‡(
+(e‘@€Éˆôˆ‡ˆ‡ˆ‡˜ ˜ ˜ ˜ À‡ÊAngerİ    İ    İš™?İ    İ    İÍÌL?İÍÌL?İ    à ú
+FVector
+ ‚
+FRotator
+         ¨ªª?òîî?Æô‡‡ˆÚ˜)˜¯˜M˜Q˜/˜P¥    ¥    ¥    ¥    ¥    ¥    ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿµ    µ    µ    µ¨ªª?µ    µ    Å    Í    Í¨ªª?øø€	€
+    ¨ªª?° À€Æ€ô€‡€‡€ˆ€Ú            ¨ªª?        ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ  €?  €?  €?  €?¢
+	FVector2D
+3.300000
+6.500000¢
+	FVector2D
+0.583333
+1.916667¢
+	FVector2D
+1.616667
+2.850000¢
+	FVector2D
+0.000000
+0.000000Ğ ØØ6Ø+àÆà‡àˆí    í    í    õ¨ªª?ø‘…  €?  €?•ÍÌL@È‡È‡È‡ÈˆÕyw@Õ  €@Õ    Õéî.?ØØØØâBlinkâBlinkâNoneâBlinkíš™>íš™>íÍÌL>íš™>õš™>õš™>õš™™>õš™>ø ø ø ø …   ?…   ?…   ?…   ?ˆˆˆˆˆˆ•    •    •    •    •    •      €?  €?  €?  €?¥¨ªª?¥¨ªª?¥¨ªª?¥¨ªª?¥¨ªª?¨‡¨ˆ¨Í¨¥¨Ú°’P°’P°’P°’P°’P¸¸¸¸¸Âhand_rÂhand_rÂhand_rÂhand_rÂhand_rÊ
+FVector
+-7.77
+2.25
+0.17Ê
+FVector
+-7.77
+2.25
+0.17Ê
+FVector
+-7.77
+2.25
+0.17Ê
+FVector
+-7.77
+2.25
+0.17Ê
+FVector
+-7.77
+2.25
+0.17Ò
+FVector
+1.00
+1.00
+1.00Ò
+FVector
+1.00
+1.00
+1.00Ò
+FVector
+1.00
+1.00
+1.00Ò
+FVector
+1.00
+1.00
+1.00Ò
+FVector
+1.00
+1.00
+1.00Ú
+FRotator
+0.00
+166.00
+0.00Ú
+FRotator
+0.00
+166.00
+0.00Ú
+FRotator
+0.00
+166.00
+0.00Ú
+FRotator
+0.00
+166.00
+0.00Ú
+FRotator
+0.00
+166.00
+0.00È òAngeròAngeròNaturalòAngerúAngerúAngerúAngerúAnger€ ° ¸ À à à à à è è è è ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000øø€	‡€	ˆ	    	    •	‘@•	‘@˜	 ˜	 ˜	 ˜	 ˜	 ˜	 Õ	    Ø	 
+¦ ô(e‡ˆ@ˆôˆ‡ˆˆˆÍˆ¥ˆÚ˜ ˜˜ ˜˜ ˜ÀÆÀÆÀôÊSeriousÊThinkÊSadĞNİ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    à ú
+FVector
+ ‚
+FRotator
+                         Æô‡Í¥Ú˜œ˜›˜V˜T˜U˜¥    ¥    ¥    ¥    ¥    ¥    ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿµ    µ    µ    µ    µ    µ    Å    Åš™?Å    Í    ø€    ° ÀÀÀ €Æ€ô€‡€Í€¥€Ú                        ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ  €?  €?  €?  €?  €?  €?¢
+	FVector2D
+1.650000
+3.783333¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+0.000000Ğ ØàÆí    ÈÆÈôÈÍÈ¥Õš™?Õ    ÕÍÌÌ?ÕÍÌŒ?ØØØØâNoneâBlinkâBlinkâBlinkíÍÌL>íÍÌL>íš™>íš™>õš™™>õš™™>õš™>õš™>ø ø ø ø …   ?…   ?…   ?…   ?ˆˆˆˆˆˆ•    •    •    •    •    •      €?‹‹#?  €?  €?È òSeriousòNaturalòAngeròAngerúThinkúSadúAngerúAnger€ ° ¸ À à à à à è è è è ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000øø€	Æ€	ô	    	    •	‡ˆ@•	‡ˆ@˜	 ˜	 ˜	 ˜	 ˜	 ˜	 Õ	    Õ	    Õ	    Ø	 Ø	 Ø	 
+‹ ô((e#"¢@€—ˆÍˆ¥ˆ¥ˆ¥ˆÚ˜˜ ˜ ˜˜ ÀÆÀôÊWorryÊWorryİ    İ    İ    İ    İ    İ    İ    İ    İ    İ    à ú
+FVector
+ ‚
+FRotator
+         1@±@    Æ˜¥    ¨ÿÿÿÿÿÿÿÿÿµ    Å    Å    Í    Í  @@øø€€      @@° ÀÀ €Æ    ÿÿÿÿÿÿÿÿÿ  €?  €?  €?  €?òyE?¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+2.764155Ğ ØØ/àÆàôí    í    ÈÆÈÆÈÆÈôÈôÈôÈÍÈÍÈ¥È¥Õ‡ˆ@Õ  €@Õ    Õ    ÕADÄ?ÕFDt@ÕJDD?Õ¬ª:@Õlw÷>Õ1@ØØØØØØØØØØâBlinkâBlinkâNoneâNoneâBlinkâBlinkâBlinkâBlinkâBlinkâBlinkíš™>íš™>íÍÌL>íÍÌL>íš™>íš™>íš™>íš™>íš™>íš™>õš™>õš™>õš™™>õš™™>õš™>õš™>õš™>õš™>õš™>õš™>ø ø ø ø ø ø ø ø ø ø …   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?ˆ•      €?  €?  €?  €?¹9?Ú;#?  €?  €?  €?  €?ÈòWorryòWorryòThinkòSadòWorryòWorryòAngeròAngeròAngeròAngerúWorryúWorryúWorryúWorryúWorryúWorryúAngerúAngerúAngerúAnger€ ° ¸ À à à à à à à à à à à è è è è è è è è è è ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.531360ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000øø€	Æ€	ô	    	    •	#"¢@•	#"¢@˜	 Õ	    Õ	    Ø	 Ø	 
+œ
+ Æ(eªªŠ@ˆÆˆ”ˆ—ˆú˜ ˜ ˜ ˜ ĞNİ    İ    İ    İ    İ    İ    İ    İ    à ú
+FVector
+ ‚
+FRotator
+                 ‡ˆÚ”•–—ú˜o˜¢˜¡˜£˜o˜o˜¤˜¨¥    ¥    ¥    ¥    ¥    ¥    ¥    ¥    ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿµ    µ    µ    µ    µ    µ    µ    µ    Í    ø€    ° €‡€ˆ€Ú€”€•€–€—€ú                                ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ  €?ÍÌL?ÍÌL?  €?¢
+	FVector2D
+0.000000
+4.333333¢
+	FVector2D
+1.040000
+4.506667¢
+	FVector2D
+0.000000
+3.466667¢
+	FVector2D
+3.516667
+7.850000Ğ ˆˆˆˆˆˆˆˆ•    •    •    •    •    •    •    •    õ    õ    õ    øøø€€€Š
+FVector
+-89.31
+406.29
+0.00Š
+FVector
+50.54
+237.03
+-0.00Š 
+FVector
+-212.24
+225.69
+0.00’
+FRotator
+0.00
+0.00
+0.00’
+FRotator
+0.00
+0.00
+0.00’
+FRotator
+0.00
+0.00
+0.00š
+FVector
+1.00
+1.00
+1.00š
+FVector
+1.00
+1.00
+1.00š
+FVector
+1.00
+1.00
+1.00 ÿÿÿÿÿÿÿÿÿ ÿÿÿÿÿÿÿÿÿ ÿÿÿÿÿÿÿÿÿªNoneªNoneªNoneµ    µ    µ    ¸¸¸È € ° ¸ À ˜	 ˜	 ˜	˜	 ˜	 ˜	 ˜	˜	 ½   ?½  €?½333?
+»
+		 Æ(eTUE@ˆÆˆÍˆ¥˜ ˜˜ÀÆÀÆÀôÊSeriousÊThinkÊFearlessİ    İ    İ    İ    İ    İ    à ú
+FVector
+ ‚
+FRotator
+             ÆÍ˜²˜X¥    ¥    ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿµ    µ    ÅXU•?Å    ÅAD¤?Í    ø€    ° ÀÀÀ €Æ€Í        ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÍÌL?  €?  €?¢
+	FVector2D
+0.000000
+2.466667¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+0.000000Ğ Ø7Ø2àÆàôí    í    õ    ø‘…  €?  €?•TUE@ÈÆÈÆÈÆÈôÈÍÈÍÈ¥ÕXU•?Õyw@Õ    Õ  @?ÕŸªª>Õff@Õ°ªj?ØØØØØØØâNoneâBlinkâNoneâBlinkâBlinkâBlinkâBlinkíÍÌL>íš™>íÍÌL>íš™>íš™>íš™>íš™>õš™™>õš™>õš™™>õš™>õš™>õš™>õš™>ø ø ø ø ø ø ø …   ?…   ?…   ?…   ?…   ?…   ?…   ?ˆˆ•    •      €?  €?  €?  €?  €?  €?  €?È òThinkòSeriousòWorryòWorryòAngeròAngeròAngerúSeriousúSeriousúThinkúWorryúAngerúAngerúAnger€ ° ¸ À à à à à à à à è è è è è è è ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000øø€	Æ€	ô	    	AD¤?•	TUE@•	ffæ?˜	 ˜	 Õ	    Õ	    Õ	    Ø	 Ø	 Ø	 
+€ ‡(eîîn@€Éˆ‡˜İ    İ    à ú
+FVector
+ ‚
+FRotator
+     Í    ø€    °   €?¢
+	FVector2D
+0.000000
+0.000000Ğ È‡È‡Õ1@Õ¶»{?ØØâBlinkâBlinkíš™>íš™>õš™>õš™>ø ø …   ?…   ?  €?  €?È òAngeròAngerúAngerúAnger€ ° ¸ À à à è è ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ø€	‡	    •	îîn@
+ş Æ((e  à@ˆ‡ˆˆˆÍˆ¥ˆÚ˜˜˜˜˜ ÆªNaturalHugChest°ÆºNoneÀÆÀôÀôÊSeriousÊNaturalÊThinkİ    İ    İ    İ    İ    İ    İ    İ    İ    İ    à ú
+FVector
+ ‚
+FRotator
+                     Æô‡Í¥Ú˜W˜˜\˜[˜]˜Z¥    ¥    ¥    ¥    ¥    ¥    ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿµ    µ    µ    µ    µ    µ    ½    Å    ÅAD¤?Åİİ…@Í  0@Í    Õ    øø€€      0@° ÀÀÀ€Æ€ô€‡€Í€¥€Ú                        ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ  €?ÍÌL?š™?fff?ÍÌL?¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+2.760000¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+2.760000¢
+	FVector2D
+0.000000
+2.760000­  €?°½š™™>½¹{?Ğ ØØ4àÆàôí    í    ÈÆÈÆÈÆÈôÈôÈÍÈÍÈÍÈ¥È¥Õ    ÕXUÕ?Õš™i@ÕAD¤?Õİİ…@Õ‘?ÕÍÌ<@Õ  ¨@ÕFDD@ÕÍÌ¤@ØØØØØØØØØØâNoneâBlinkâBlinkâNoneâNoneâBlinkâBlinkâBlinkâBlinkâBlinkíÍÌL>íš™>íš™>íÍÌL>íÍÌL>íš™>íš™>íš™>íš™>íš™>õš™™>õš™>õš™>õš™™>õš™™>õš™>õš™>õš™>õš™>õš™>ø ø ø ø ø ø ø ø ø ø …   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?…   ?ˆˆˆˆˆˆ•    •    •    •    •    •      €?  €?  €?  €?  €?  €?  €?  €?  €?  €?Â
+	FVector2D
+0.000000
+0.000000È Ğ Ø âNaturalêNaturalHugChestòSeriousòSeriousòSeriousòFearlessòNaturalòAngeròAngeròAngeròAngeròAngerúSeriousúSeriousúSeriousúNaturalúThinkúAngerúAngerúAngerúAngerúAnger€ ° ¸ À à à à à à à à à à à è è è è è è è è è è ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ø€	Æ	    •	  à@˜	 ˜	 ˜	 ˜	 ˜	 ˜	 Å	    È	 Õ	    Õ	    Õ	    Ø	 Ø	 Ø	 
+Ö(e  €?ˆ‡ˆˆ˜ ˜ ĞNİ    İ    İ    İ    à ú
+FVector
+ ‚
+FRotator
+         Æ‡ˆÚ¢˜ ˜­˜“˜‘˜‘¥    ¥  €?¥    ¥  €?¥    ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿµ    µ    µ    µ    µ    Í    ø€    ° €Æ€Ú        ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÍÌL?  €?¢
+	FVector2D
+0.653333
+1.453333¢
+	FVector2D
+1.275000
+2.316667Ğ È‡ÈˆÕÍÌÌ=Õ""?ØØâBlinkâBlinkíš™>íš™>õš™>õš™>ø ø …   ?…   ?ˆˆˆˆˆ•    •    •    •    •      €?  €?õ    ø€ Š
+FVector
+-28.84
+-0.00
+8.62’
+FRotator
+0.00
+0.00
+-0.00š
+FVector
+1.00
+1.00
+1.00 ‡ªhand_rÈ òAngeròAngerúAngerúAnger€ ° ¸ À à à è è ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000˜	˜	˜	˜	˜	½  €?
+Ú ‡(e¨ªÊ?€Éˆ‡ˆˆˆÚ˜˜˜İ    İ    İ    İ    İ    İ    à ú
+FVector
+ ‚
+FRotator
+             ‡ˆÚ˜^˜˜°¥    ¥    ¥    ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿµ    µ    µ    Í    ø€    ° €‡€ˆ€Ú            ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ333?ÍÌL?  €?¢
+	FVector2D
+0.000000
+2.765000¢
+	FVector2D
+0.000000
+2.760000¢
+	FVector2D
+0.000000
+0.000000Ğ Ø9àÆí    È‡ÈÚÕffæ>Õ    ØØâBlinkâBlinkíš™>íš™>õš™>õš™>ø ø …   ?…   ?ˆˆˆ•    •    •      €?  €?È òAngeròAngerúAngerúAnger€ ° ¸ À à à è è ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ø€	‡	    •	¨ªÊ?˜	 ˜	˜	
+¥ Æ((eVUõ@ˆ‡ˆ‡ˆ‡ˆˆˆˆˆˆˆˆˆÍˆÍˆÍˆÍˆ¥ˆ¥ˆ¥ˆ¥ˆÚˆÚˆÚˆ¢ˆ¢ˆ¢ˆ¢˜ ˜ ˜˜ ˜ ˜ ˜˜ ˜ ˜ ˜ ˜˜˜ ˜˜ ˜ ˜ ˜ ˜ ˜ ˜  ÆªNatural°ÆºNoneİ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    İ    à ú
+FVector
+ ‚
+FRotator
+     33“@ÍÌô@    33C@33Ã@ffA      0@  °@  A      0@  °@«ªA    º»[@¼»Û@      0@  °@  AÆô‡‡ˆˆÍÍ¥¥ÚÚ¢˜_˜ƒ˜’˜i˜a˜¦˜l˜g˜c˜f˜d˜e˜¥    ¥    ¥    ¥    ¥    ¥    ¥    ¥    ¥    ¥    ¥    ¥    ¥    ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿµİİ•@µİİ•@µİİ•@µ    µİİ•@µ    µİİ•@µ    µİİ•@µ    µİİ•@µ    µ    ½‡ˆ@Í    Íİİ•@Õ‡ˆ@øø€€    İİ•@° €Æ€ô€‡€‡€ˆ€ˆ€Í€Í€¥€¥€Ú€Ú€¢İİ•@İİ•@İİ•@    İİ•@    İİ•@    İİ•@    İİ•@        ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿš™?š™?š™?fff?fff?fff?fff?  €?  €?  €?  €?  €?  €?  €?  €?ÍÌL?ÍÌL?ÍÌL?  €?  €?  €?  €?¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+1.840000¢
+	FVector2D
+0.000000
+1.110000¢
+	FVector2D
+0.000000
+2.760000¢
+	FVector2D
+0.000000
+2.760000¢
+	FVector2D
+0.000000
+2.760000¢
+	FVector2D
+0.000000
+1.080000¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+2.100000¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+2.183333¢
+	FVector2D
+0.000000
+2.760000¢
+	FVector2D
+0.000000
+2.760000¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+2.100000­  €?°½š™™>½š™™>Ğ ÈÆÈôÈôÈÍÈÍÕDD¼@Õ33£@Õ#"â@Õ   @Õš™Ñ@ØØØØØâBlinkâBlinkâBlinkâBlinkâBlinkíš™>íš™>íš™>íš™>íš™>õš™>õš™>õš™>õš™>õš™>ø ø ø ø ø …   ?…   ?…   ?…   ?…   ?ˆˆˆˆˆˆˆˆˆˆˆˆˆ•    •    •    •    •    •    •    •    •    •    •    •    •      €?  €?  €?  €?  €?Â
+	FVector2D
+0.000000
+0.000000È Ğ Ø âNaturalHugChestêNaturalòSeriousòThinkòThinkòAngeròAngerúSeriousúThinkúThinkúAngerúAnger€ ° ¸ À à à à à à è è è è è ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000˜	 ˜	 ˜	 ˜	 ˜	 ˜	 ˜	 ˜	 ˜	 ˜	 ˜	 ˜	 ˜	Å	    È	 
+¤ Æ(e¨ªê?ˆÆ˜ İ?İ    à ú
+FVector
+ ‚
+FRotator
+   @?‡˜’¥    ¨ÿÿÿÿÿÿÿÿÿµ    Í    ø€    ° €‡    ÿÿÿÿÿÿÿÿÿÍÌŒ?¢
+	FVector2D
+0.000000
+1.191667Ğ ÈÆÈôÈÍÕÛİ?Õš™?Õ    ØØØâBlinkâBlinkâBlinkíš™>íš™>íš™>õš™>õš™>õš™>ø ø ø …   ?…   ?…   ?ˆ•      €?  €?  €?¥òî®?¨Æ°‚O¸Âhand_rÊ
+FVector
+-9.11
+3.06
+0.44Ò
+FVector
+1.00
+1.00
+1.00Ú 
+FRotator
+-11.64
+174.61
+0.16õ%"â?ø€ Š
+FVector
+-34.67
+1.32
+4.14’ 
+FRotator
+0.00
+180.00
+180.00š
+FVector
+1.00
+1.00
+1.00 Æªhand_rÈ òSeriousòThinkòAngerúSeriousúThinkúAnger€ ° ¸ À à à à è è è ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ø€	Æ	    •	¨ªê?˜	 ½  €?
+´ Æ(ewwŸ@ĞNà ú
+FVector
+ ‚
+FRotator
+ Í˜"¥    ¨ÿÿÿÿÿÿÿÿÿµ    Í    ø€    ° €Í    ÿÿÿÿÿÿÿÿÿĞ õ    ø‘…  €?  €?•wwŸ@ˆ•    È € ° ¸ À ˜	 
+Ú ˆ("eİİÕ@€ÊˆˆˆˆˆˆˆÚˆ¢˜ ˜ ˜ ˜˜ÀˆÀˆÀˆÊDoubtÊSurpriseÊAngerİ    İ    İ    İ    İ    İ-"¢>İ    İ    İ    İ    à ú
+FVector
+ ‚
+FRotator
+ ªªŠ@    33ó?        Æˆ—¢˜ ˜“˜o˜‘¥    ¥    ¥    ¥    ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿµ    µ    µ    µ    Å    ÅŸªª>Å  @@Í33ó?øø€€33ó?    ° ÀÀ À€Æ€—€¢            ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ  À?ÍÌÌ=  €?fff?  €?¢
+	FVector2D
+5.300000
+8.825000¢
+	FVector2D
+2.895000
+3.088333¢
+	FVector2D
+2.835000
+5.650000¢
+	FVector2D
+0.000000
+0.000000¢
+	FVector2D
+0.000000
+0.000000Ğ ÈˆÈˆÈˆÈˆÈˆÕŸªª>Õ  @@Õğî®@Õ33ó?Õ  €@ØØØØØâNoneâNoneâBlinkâBlinkâBlinkíÍÌL>íÍÌL>íÍÌL>íš™>íš™>õš™™>õš™™>õš™™>õš™>õš™>ø ø ø ø ø …   ?…   ?…   ?…   ?…   ?ˆˆˆˆ•    •    •    •      €?  €?  €?  €?  €?õ  @õ    õ~ªª=õéî.?õš™™@øøøøø
+€€€€€Š 
+FVector
+-91.23
+485.69
+-0.00Š
+FVector
+103.55
+-53.35
+1.85Š
+FVector
+120.00
+17.00
+42.91Š
+FVector
+72.51
+14.78
+25.33Š
+FVector
+42.05
+161.03
+-0.95’
+FRotator
+0.00
+0.00
+0.00’
+FRotator
+0.00
+0.00
+1.50’ 
+FRotator
+61.00
+55.00
+144.00’!
+FRotator
+31.42
+-169.20
+17.25’
+FRotator
+0.00
+-70.31
+0.00š
+FVector
+1.00
+1.00
+1.00š
+FVector
+1.00
+1.00
+1.00š
+FVector
+1.00
+1.00
+1.00š
+FVector
+1.00
+1.00
+1.00š
+FVector
+1.00
+1.00
+1.00 ÿÿÿÿÿÿÿÿÿ ‡ ‡ ‡ ÿÿÿÿÿÿÿÿÿªNoneªNoneªNoneªNoneªNoneµww§@µww§@µ¬ª:@¸¸	¸ÈòDoubtòSurpriseòAngeròSurpriseòAngerúSurpriseúAngerúAngerúSurpriseúAnger€ ° ¸ À à à à à à è è è è è ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ø€	ˆ	Ÿªª>•	¬ª*@˜	˜	 ˜	 ˜	Õ	    Õ	    Õ	    Ø	 Ø	 Ø	 ½  €?½  €?½  €?½  €?½  €?
+¿(#e  0@ˆÆˆôˆ•ˆ– ˜ ˜ ˜ ˜ ÀôÊSeriousĞNİ    İ    İ    İ    İ    İ    İ    İ    à ú
+FVector
+ ‚
+FRotator
+                 ôÍ¥•–˜±˜—˜™˜l˜c¥    ¥    ¥    ¥    ¥    ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿµ    µ    µ    µ    µ    ÅÍÌL?Í    ø€    ° À€Æ€ô€Í€¥€•€–                        ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ333?  €?  €?333?¢
+	FVector2D
+2.543333
+4.468333¢
+	FVector2D
+0.350000
+3.100000¢
+	FVector2D
+1.716667
+4.466667¢
+	FVector2D
+1.773333
+3.698333Ğ Ø:àÆí    ÈÆÈÆÈôÈôÕš™>Õ33³?ÕÍÌL?ÕÍÌ@ØØØØâBlinkâBlinkâNoneâBlinkíš™>íš™>íÍÌL>íš™>õš™>õš™>õš™™>õš™>ø ø ø ø …   ?…   ?…   ?…   ?ˆˆˆˆˆ•    •    •    •    •      €?  €?  €?  €?å    èõ    õ    õ    øøø€€€Š"
+FVector
+-165.78
+-325.03
+22.06Š 
+FVector
+50.93
+-613.56
+30.30Š 
+FVector
+85.62
+-234.64
+-0.00’
+FRotator
+0.00
+-140.63
+0.00’
+FRotator
+0.00
+0.00
+0.00’
+FRotator
+0.00
+0.00
+0.00š
+FVector
+1.00
+1.00
+1.00š
+FVector
+1.00
+1.00
+1.00š
+FVector
+1.00
+1.00
+1.00 ÿÿÿÿÿÿÿÿÿ ÿÿÿÿÿÿÿÿÿ ÿÿÿÿÿÿÿÿÿªNoneªNoneªNoneµ    µ    ¸¸
+È òSeriousòSeriousòThinkòSeriousúSeriousúSeriousúSeriousúSerious€ ° ¸ À à à à à è è è è ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000˜	˜	˜		˜	˜	Õ	    Ø	 ½  €?½  €?½  €?
+Á(e   @ˆÆˆ‡ˆˆˆÚ
+˜ ˜ ˜ ˜ ĞNİ    İôİ]>İ    İ    İ    İ    İ    İ    à ú
+FVector
+ ‚
+FRotator
+                 ‡ˆÚ˜®˜“˜¬¥   @¥    ¥    ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿ¨ÿÿÿÿÿÿÿÿÿµ    µ    µ    Í    ø€    ° €Æ€ˆ        ÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿÿ  €?ÍÌŒ?   ?  €?¢
+	FVector2D
+0.000000
+0.000000¢ 
+	FVector2D
+4.730000
+	10.596667¢
+	FVector2D
+2.041667
+4.158333¢
+	FVector2D
+0.000000
+2.000000Ğ ˆˆˆ•    •    •    åQ?èõQ?ø€Š 
+FVector
+-91.23
+485.69
+-0.00’
+FRotator
+0.00
+0.00
+0.00š
+FVector
+1.00
+1.00
+1.00 ÿÿÿÿÿÿÿÿÿªNoneµ    µ    ¸¸È€ ° ¸ À ˜	˜	˜	½ÍÌL?
+;ééà ú
+FVector
+ ‚
+FRotator
+ ° Ğ È € ° ¸ À 
+ØĞÀÆÀôÀ‡ÀˆÀÍÀ¥ÀÚÀ”À•À–À—ÀúÀ¢ÊNaturalÊNaturalÊNaturalÊNaturalÊNaturalÊNaturalÊNaturalÊNaturalÊNaturalÊNaturalÊNaturalÊNaturalÊNaturalà ú
+FVector
+ ‚
+FRotator
+ Å    Å    Å    Å    Å    Å    Å    Å    Å    Å    Å    Å    Å    ° À À À À À À À À À À À À À Ğ È € ° ¸ À Õ	    Õ	    Õ	    Õ	    Õ	    Õ	    Õ	    Õ	    Õ	    Õ	    Õ	    Õ	    Õ	    Ø	 Ø	 Ø	 Ø	 Ø	 Ø	 Ø	 Ø	 Ø	 Ø	 Ø	 Ø	 Ø	 
+ºØ(e  €?à ú
+FVector
+ ‚
+FRotator
+ Í    ø€    ° Ğ Ø0Ø1àÆàôí    í    ÈôÈ¥Õ9DÄ>Õ;‰ˆ<ØØâNoneâBlinkíš™>íš™>õš™>õš™>ø ø …  @@…   ?  €?  €?È òWorryòAngerúWorryúAnger€ ° ¸ À à à è è ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000CharacterPositionCharacterRotationBodyAnimationPlayRangesCameraPOVYawLimitRangeCameraPOVPitchLimitRangePlotItemAttachOffsetPositionPlotItemAttachOffsetScalePlotItemAttachOffsetRotatorNiagaraPositionsNiagaraRotationsNiagaraScalesAnimActionPlayRangesEmotionAnimationPlayRangesEmotionActionPlayRangesNodeSequencePositionsNodeSequenceRotationsPupilMoveAmplitudeRangesPupilMoveIntervalRanges

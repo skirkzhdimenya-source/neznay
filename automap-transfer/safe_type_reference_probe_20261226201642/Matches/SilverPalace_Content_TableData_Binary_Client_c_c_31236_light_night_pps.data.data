@@ -1,0 +1,28 @@
+
+�syntax = "proto2";message C_C_31236_Light_Night_PPS{    /** ID */    optional uint32 ID = 1;    /** 后处理类型 */    repeated int32 PostProcessingProfileNameIDs = 2;    /** 后处理ID */    repeated uint32 PostProcessingConfigIDs = 3;    /** 后处理延时 */    repeated float PostProcessingDelayTimes = 4;    /** 取消后处理类型 */    repeated int32 CanceledPostProcessingProfileNameIDs = 5;    /** 取消后处理延时 */    repeated float CanceledPostProcessingDelayTimes = 6;}message C_C_31236_Light_Night_PPS_ARRAY {    repeated C_C_31236_Light_Night_PPS items = 1;}i
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+�
+�
+�
+�
+�

@@ -1,0 +1,10 @@
+
+–syntax = "proto2";message C_C_31235_SpeakerConfig{    /** ID */    optional uint32 ID = 1;    /** ç«™ä½æ¨¡æ¿è¯´è¯äººç´¢å¼• */    optional uint32 IDInTemplate = 2;    /** è¯´è¯äººID */    optional uint32 SpeakerID = 3;    /**  */    optional uint32 DefaultCameraCurveId = 4;    /** åˆå§‹åŠ¨ç”»çŠ¶æ€ */    optional bytes InitAnimState = 5;    /**  */    repeated bytes EmotionWinkStates = 6;    /**  */    optional int32 ForceMinMipLevel = 7;}message C_C_31235_SpeakerConfig_ARRAY {    repeated C_C_31235_SpeakerConfig items = 1;}æ
+*Natural2Think8ÿÿÿÿÿÿÿÿÿ
+Ï*Natural8ÿÿÿÿÿÿÿÿÿ
+ø*Natural8ÿÿÿÿÿÿÿÿÿ
+ú*Natural8ÿÿÿÿÿÿÿÿÿ
+‹*Natural8ÿÿÿÿÿÿÿÿÿ
+÷*Natural8ÿÿÿÿÿÿÿÿÿ
+Å*Natural8ÿÿÿÿÿÿÿÿÿ
+Æ*Natural8ÿÿÿÿÿÿÿÿÿ

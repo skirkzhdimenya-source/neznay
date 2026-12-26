@@ -1,0 +1,79 @@
+
+σsyntax = "proto2";message C_IndoorTable{message StringList_C_IndoorTable {repeated bytes items = 1;}    /** ε®¤ε†…ID(δΈ‰δ½ζ•°) */    optional uint32 ID = 1;    /** ζ¥Όε±‚IDε—θ΅¨ */    repeated uint32 FloorIDList = 2;    /** ι»θ®¤ζΎη¤Ίη„η¬¬ε‡ δΈªζ¥Όε±‚(FloorIDListη„η¬¬ε‡ δΈª) */    optional uint32 DefaultIndex = 3;    /** εε­—ID */    optional uint64 NameID = 4;    /** ε®¤ε†…δΈ­εΏƒεζ ‡ */    optional StringList_C_IndoorTable WorldLocation = 5;    /** ζ‰€ε±εΊεID */    optional int64 MapID = 6;    /** ε®¤ε†…η»„(δΈεη»„ε―δ»¥εζ—¶ζΎη¤Ί) */    optional int32 IndoorGroup = 7;    /** ε‡ε°ε®¤ε†…εδ»…ζΎη¤Ίε“ªδΈªWorldIDε›Ύζ ‡ */    optional int64 ShowIconInWorld = 8;}message C_IndoorTable_ARRAY {    repeated C_IndoorTable items = 1;}“	
+FeχNφNυN Έ„μα*(
+	FVector2D
+132886.753064
+31767.0328560©άΔτ8
+CfΪOΩO Ύ„μα*(
+	FVector2D
+127943.252740
+97421.3607960’δΔτ8
+Cg½PΎP Ώ„μα*(
+	FVector2D
+141237.652881
+83107.7461580βσΔτ8
+2h΅Q ΐ„μα*
+	FVector2D
+43785
+1173500“δΔτ8
+Ei‡R†R…R Α„μα*'
+	FVector2D
+95251.452291
+57748.0407810«άΔτ8
+5jκRιR Β„μα*
+	FVector2D
+118962
+850310‘δΔτ8
+?kΝS Γ„μα*'
+	FVector2D
+53656.664290
+34903.9574590¬άΔτ8
+1l±T Δ„μα*
+	FVector2D
+65741
+183330¬άΔτ8
+2m•U Ε„μα*
+	FVector2D
+157452
+556220ªάΔτ8
+>nωU Ζ„μα*&
+	FVector2D
+-2734.518327
+-256.7385760βσΔτ8
+@oέV Η„μα*(
+	FVector2D
+46515.694514
+119048.2188090“δΔτ8
+?pΑW Θ„μα*'
+	FVector2D
+64477.174046
+106446.664060–δΔτ8
+?q¥X Ι„μα*'
+	FVector2D
+82618.797423
+66199.3671620•δΔτ8
+?r‰Y Κ„μα*'
+	FVector2D
+51050.233526
+48226.2772910¬άΔτ8
+@sξYνY Λ„μα*%
+	FVector2D
+
+51133.2306
+77671.2381380”δΔτ8
+=tΡZÒZΣZΤZ Ò„μα*
+	FVector2D
+82480
+1027100–δΔτ8@g
+4uµ[ Ò„μα*
+	FVector2D
+137400
+900000βσΔτ8@h
+4v™\ Ò„μα*
+	FVector2D
+161840
+322800ασΔτ8@i
+3wύ\ Ò„μα*
+	FVector2D
+88440
+249100«άΔτ8@jWorldLocation

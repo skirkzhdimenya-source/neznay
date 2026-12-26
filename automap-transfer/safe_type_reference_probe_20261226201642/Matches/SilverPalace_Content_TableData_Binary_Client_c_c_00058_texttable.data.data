@@ -1,0 +1,19 @@
+
+æsyntax = "proto2";message C_C_00058_TextTable{    /** ID */    optional uint32 ID = 1;    /** æ–‡æœ¬ï¼ˆä¸´æ—¶å­˜æ”¾ï¼‰ */    optional uint32 Text = 2;}message C_C_00058_TextTable_ARRAY {    repeated C_C_00058_TextTable items = 1;}s
+Æ	
+Ç	
+éÈ	
+êÉ	
+ëÊ	
+Ë	
+Ì	
+Í	
+Î	
+Ï	
+Ð	
+	Ñ	
+
+Ò	
+Ó	
+Ô	
+Õ	

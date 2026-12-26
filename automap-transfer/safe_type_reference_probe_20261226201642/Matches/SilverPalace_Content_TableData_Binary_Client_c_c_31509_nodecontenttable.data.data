@@ -1,0 +1,176 @@
+
+úZsyntax = "proto2";message C_C_31509_NodeContentTable{message StringList_C_C_31509_NodeContentTable {repeated bytes items = 1;}    /** ID */    optional uint32 ID = 1;    /** æ–‡æœ¬ID */    optional uint32 TextID = 2;    /** è¯­éŸ³ID */    optional uint32 AudioPlotID = 3;    /** è¯´è¯äººID */    optional uint32 SpeakerID = 4;    /** ç›¸æœºæ›²çº¿ID */    repeated uint32 CameraCurveIDs = 5;    /**  */    repeated uint32 CameraCurvePercentStarts = 6;    /**  */    repeated uint32 CameraCurvePercentEnds = 7;    /**  */    repeated uint32 IsReverses = 8;    /**  */    repeated uint32 CameraSpeedFuncs = 9;    /** å¤šè¯­è¨€è¯­éŸ³ç±»å‹ */    repeated int32 AudioTransTypes = 10;    /** å¤šè¯­è¨€è¯­éŸ³æ—¶é•¿ */    repeated float AudioTransTimes = 11;    /** å†…å®¹æ—¶é•¿ */    optional float ContentTime = 12;    /** å¤šè¯­è¨€æ˜¯å¦å¯ä¿®æ”¹å†…å®¹æ—¶é•¿ */    optional bool bChangeContentTime = 13;    /**  */    optional uint32 ESAudioID = 14;    /** éŸ³æ•ˆID */    repeated uint32 AudioAt2DIDs = 15;    /** éŸ³æ•ˆå»¶æ—¶ */    repeated float AudioAt2DDelayTimes = 16;    /** è¯´è¯äººåå­—ID */    optional uint32 SpeakerName = 17;    /**  */    repeated uint32 BodyAnimationSpeakerIDs = 18;    /**  */    repeated uint32 BodyAnimationTableIndices = 19;    /**  */    repeated uint32 BodyAnimationIsLoops = 20;    /**  */    repeated uint32 AnimationStateSpeakerIDs = 21;    /** è¯´è¯äººåŠ¨ä½œState */    repeated bytes AnimationStates = 22;    /**  */    repeated uint32 AnimActionSpeakerIDs = 23;    /** è¯´è¯äººåŠ¨ä½œAction */    repeated bytes AnimActions = 24;    /**  */    repeated uint32 EmotionSpeakerIDs = 25;    /** è¯´è¯äººè¡¨æƒ… */    repeated bytes Emotions = 26;    /** UIæ ·å¼ */    optional uint32 UIStyle = 27;    /**  */    repeated float BodyAnimationBlendTimes = 28;    /**  */    optional bool bAllLookAtSpeaker = 29;    /**  */    repeated uint32 LookAtPairs = 30;    /**  */    repeated bytes LookAtModeNames = 31;    /**  */    optional StringList_C_C_31509_NodeContentTable CharacterPosition = 32;    /**  */    optional StringList_C_C_31509_NodeContentTable CharacterRotation = 33;    /**  */    repeated float BodyAnimationDelayTimes = 34;    /**  */    repeated uint32 ShiftedSpeakerIDs = 35;    /**  */    repeated uint32 ShiftedToSlotIDs = 36;    /**  */    repeated float ShiftedTimes = 37;    /**  */    repeated int32 ShiftStartSlotIDs = 38;    /**  */    repeated float ShiftDelayTimes = 39;    /**  */    repeated float AnimationStateDelayTimes = 40;    /**  */    repeated float EmotionDelayTimes = 41;    /**  */    repeated float CameraCurveDelayTimes = 42;    /**  */    repeated float AnimationActionDelayTimes = 43;    /**  */    repeated float BlinkLoopTimes = 44;    /**  */    repeated uint32 EmotionAnimationSpeakerIDs = 45;    /**  */    repeated uint32 EmotionAnimationTableIndices = 46;    /**  */    repeated float EmotionAnimationDelayTimes = 47;    /**  */    repeated int32 PostProcessingProfileNameIDs = 48;    /**  */    repeated uint32 PostProcessingConfigIDs = 49;    /**  */    repeated float PostProcessingDelayTimes = 50;    /**  */    repeated int32 CanceledPostProcessingProfileNameIDs = 51;    /**  */    repeated float CanceledPostProcessingDelayTimes = 52;    /**  */    repeated uint32 CameraPostProcessingConfigIDs = 53;    /**  */    repeated float CameraPostProcessingDelayTimes = 54;    /**  */    optional bool bCancelCameraPostProcessing = 55;    /**  */    optional float CancelCameraPostProcessingDelayTime = 56;    /**  */    repeated bool bPlayMouthAnim = 57;    /**  */    repeated uint32 UIOpenIDs = 58;    /**  */    repeated float UIOpenDelayTimes = 59;    /**  */    repeated uint32 UIWidgets = 60;    /**  */    repeated bytes UIParams = 61;    /**  */    repeated uint32 UICloseIDs = 62;    /**  */    repeated float UICloseDelayTimes = 63;    /**  */    repeated float EmotionAnimationBlendTimes = 64;    /**  */    repeated uint32 ResetPhysicsSpeakerIDs = 65;    /**  */    repeated float ResetPhysicsDelayTimes = 66;    /**  */    repeated int32 ShiftProgressCurveIDs = 67;    /**  */    repeated float BodyAnimationPlayRates = 68;    /**  */    repeated StringList_C_C_31509_NodeContentTable BodyAnimationPlayRanges = 69;    /**  */    repeated float AnimActionPlayRates = 70;    /**  */    repeated int32 ActionModes = 71;    /**  */    repeated float AnimActionBlendTimes = 72;    /**  */    optional float ProtectTime = 73;    /**  */    optional uint32 TODPresetID = 74;    /**  */    optional bool bPersistentTOD = 75;    /**  */    repeated uint32 LookAtCurveIDs = 76;    /**  */    repeated uint32 LookAtCurveSpeakerIDs = 77;    /**  */    repeated float LookAtCurveDelayTimes = 78;    /**  */    repeated float EnableCameraShakeDelayTimes = 79;    /**  */    repeated int32 CameraShakeIDs = 80;    /**  */    repeated float CameraShakePlayRates = 81;    /**  */    repeated float OverrideCameraShakeScales = 82;    /**  */    repeated float CameraShakePlayTimes = 83;    /**  */    repeated float DisableCameraShakeDelayTimes = 84;    /** å¼€å¯å¯æ§ç›¸æœºæ—¶é—´ç‚¹ */    repeated float EnableCameraPOVDelayTimes = 85;    /** å…³é—­å¯æ§ç›¸æœºæ—¶é—´ç‚¹ */    repeated float DisableCameraPOVDelayTimes = 86;    /** å¯æ§ç›¸æœºYawèŒƒå›´ */    repeated StringList_C_C_31509_NodeContentTable CameraPOVYawLimitRange = 87;    /** å¯æ§ç›¸æœºPitchèŒƒå›´ */    repeated StringList_C_C_31509_NodeContentTable CameraPOVPitchLimitRange = 88;    /** å¯æ§ç›¸æœºéœ€è¦éšè—å¤´çš„è§’è‰² */    repeated uint32 CameraPOVSpeakerID = 89;    /**  */    repeated uint32 EmotionActionSpeakerIDs = 90;    /**  */    repeated float EmotionActionDelayTimes = 91;    /**  */    repeated int32 EmotionActionModes = 92;    /**  */    repeated bytes DesiredEmotionActions = 93;    /**  */    repeated float EmotionActionBlendInTimes = 94;    /**  */    repeated float EmotionActionBlendOutTimes = 95;    /**  */    repeated bool EmotionActionLoopWinks = 96;    /**  */    repeated float EmotionActionWinkIntervalTimes = 97;    /**  */    repeated int32 ShiftPositionModes = 98;    /**  */    repeated float TranslateSpeeds = 99;    /**  */    repeated float EmotionActionPlayRates = 100;    /**  */    repeated float EnablePlotItemDelayTimes = 101;    /**  */    repeated int32 PlotItemSpeakerIDs = 102;    /**  */    repeated int32 PlotItemIDs = 103;    /**  */    repeated int32 EnablePlotItemHandles = 104;    /**  */    repeated bytes PlotItemAttachSockets = 105;    /**  */    repeated StringList_C_C_31509_NodeContentTable PlotItemAttachOffsetPosition = 106;    /**  */    repeated StringList_C_C_31509_NodeContentTable PlotItemAttachOffsetScale = 107;    /**  */    repeated StringList_C_C_31509_NodeContentTable PlotItemAttachOffsetRotator = 108;    /**  */    repeated float DisablePlotItemDelayTimes = 109;    /**  */    repeated int32 DisablePlotItemHandles = 110;    /**  */    repeated float EnableNiagaraDelayTimes = 111;    /**  */    repeated int32 EnableNiagaraHandles = 112;    /**  */    repeated uint32 NiagaraSystemIDs = 113;    /**  */    repeated StringList_C_C_31509_NodeContentTable NiagaraPositions = 114;    /**  */    repeated StringList_C_C_31509_NodeContentTable NiagaraRotations = 115;    /**  */    repeated StringList_C_C_31509_NodeContentTable NiagaraScales = 116;    /**  */    repeated int32 NiagaraAttachSpeakerIDs = 117;    /**  */    repeated bytes NiagaraAttachSockets = 118;    /**  */    repeated float DisableNiagaraDelayTimes = 119;    /**  */    repeated uint32 DisableNiagaraHandles = 120;    /** åŠ¨ç”»Actionæˆªæ–­ */    repeated StringList_C_C_31509_NodeContentTable AnimActionPlayRanges = 121;    /**  */    optional bool bNotInterruptAnim = 122;    /**  */    repeated int32 AnimActionBlendOutTypes = 123;    /**  */    repeated int32 AnimActionBlendInTypes = 124;    /**  */    repeated bytes AnimActionPreStates = 125;    /**  */    repeated bytes AnimActionCurStates = 126;    /**  */    repeated bytes EmotionActionPreStates = 127;    /**  */    repeated bytes EmotionActionCurStates = 128;    /**  */    repeated uint32 EmotionAnimationIsLoops = 129;    /**  */    repeated float EmotionAnimationPlayRates = 130;    /**  */    repeated StringList_C_C_31509_NodeContentTable EmotionAnimationPlayRanges = 131;    /**  */    repeated uint32 EmotionAnimationBlendInTypes = 132;    /**  */    repeated uint32 EmotionAnimationBlendOutTypes = 133;    /**  */    optional bool bAddStreamingSource = 134;    /**  */    optional bool bHideSkip = 135;    /**  */    optional bool bNotAutoChoose = 136;    /**  */    repeated uint32 CameraPOVType = 137;    /**  */    repeated bool bEnableCameraZoomFOV = 138;    /**  */    repeated uint32 PlayerChooseUnlockTaskInfo = 139;    /**  */    repeated uint32 EmotionActionBlendInTypes = 140;    /**  */    repeated uint32 EmotionActionBlendOutTypes = 141;    /**  */    repeated StringList_C_C_31509_NodeContentTable EmotionActionPlayRanges = 142;    /**  */    repeated uint32 AnimRootCurveIDs = 143;    /**  */    repeated uint32 EmotionEditIDs = 144;    /**  */    repeated uint32 EmotionEditSpeakerIDs = 145;    /**  */    repeated float EmotionEditDelayTimes = 146;    /**  */    repeated float EmotionEditRangeTimes = 147;    /**  */    repeated int32 NodeSequenceIDs = 148;    /**  */    repeated float NodeSequenceDelayTimes = 149;    /**  */    repeated StringList_C_C_31509_NodeContentTable NodeSequencePositions = 150;    /**  */    repeated StringList_C_C_31509_NodeContentTable NodeSequenceRotations = 151;    /**  */    repeated float AnimStateBlendTimes = 152;    /**  */    repeated int32 AnimStateBlendInTypes = 153;    /**  */    repeated float EmotionStateBlendTimes = 154;    /**  */    repeated int32 EmotionStateBlendInTypes = 155;    /**  */    repeated uint32 PupilMoveSpeakerIDs = 156;    /**  */    repeated float PupilMoveAmplitudes = 157;    /**  */    repeated int32 PupilMoveTypes = 158;    /**  */    repeated StringList_C_C_31509_NodeContentTable PupilMoveAmplitudeRanges = 159;    /**  */    repeated int32 PupilMoveAmplitudeLevels = 160;    /**  */    repeated int32 PupilModes = 161;    /**  */    repeated StringList_C_C_31509_NodeContentTable PupilMoveIntervalRanges = 162;    /**  */    repeated float PupilMoveDelayTimes = 163;    /**  */    repeated bool bPlayEmotionOverrideMouthAnim = 164;    /**  */    repeated uint32 UnloadSpeakerIDs = 165;    /**  */    repeated bool NodeSequenceUnloadOnScenarioEnd = 166;    /**  */    repeated int32 NodeSequenceUnloadIDs = 167;    /**  */    repeated float NodeSequenceUnloadDelayTimes = 168;    /**  */    repeated float EnableWorldActorDelayTimes = 169;    /**  */    repeated bytes EnableWorldActorUOLPaths = 170;    /**  */    repeated float DisableWorldActorDelayTimes = 171;    /**  */    repeated bytes DisableWorldActorUOLPaths = 172;    /**  */    repeated float EnableLevelDelayTimes = 173;    /**  */    repeated int32 EnableLevelIDs = 174;    /**  */    repeated float DisableLevelDelayTimes = 175;    /**  */    repeated int32 DisableLevelIDs = 176;    /**  */    repeated uint32 MIEffectIDs = 177;    /**  */    repeated bytes MIEffectNameIDs = 178;    /**  */    repeated uint32 MIEffectCurveIDs = 179;    /**  */    repeated uint32 MIEffectSpeakerIDs = 180;    /**  */    repeated float MIEffectDelayTimes = 181;    /**  */    repeated float MIEffectRangeTimes = 182;    /**  */    repeated bool bCameraUIInputBlend = 183;    /**  */    repeated float NiagaraRate = 184;    /**  */    repeated float ReleaseLevelDelayTimes = 185;    /**  */    repeated int32 ReleaseLevelIDs = 186;}message C_C_31509_NodeContentTable_ARRAY {    repeated C_C_31509_NodeContentTable items = 1;}È&
+ÿ (e  @@h ˜   ØNå    å    è ‚
+FVector
+ Š
+FRotator
+ •    ˜˜˜˜    ­    ­    ­    ­    °ÿÿÿÿÿÿÿÿÿ°ÿÿÿÿÿÿÿÿÿ°ÿÿÿÿÿÿÿÿÿ°ÿÿÿÿÿÿÿÿÿ½    ½    ½    ½    Õ    €ˆ•    ¸ ˜ÿÿÿÿÿÿÿÿÿ˜ÿÿÿÿÿÿÿÿÿ˜ÿÿÿÿÿÿÿÿÿ˜ÿÿÿÿÿÿÿÿÿ¥  €?ª
+	FVector2D
+0.000000
+0.000000ĞØàèõ                    Ğ ° ¸ À ø ø ø ø 
+¥ (e33Ah ˆ˜   å    å    è ‚
+FVector
+ Š
+FRotator
+ •    Õ    €ˆ•    ¸ ¥ÍÌL>ª
+	FVector2D
+2.350000
+5.576667Ø àèõ    Ğ ° ¸ À 
+t (eªªŠ@h ˆè ‚
+FVector
+ Š
+FRotator
+ Õ    €ˆ•    ¸ Ø àèõ    Ğ ° ¸ À €	ˆ	•	    	ªªŠ@
+Ì(e  €@h ˜  ØNå    åXUµ?è ‚
+FVector
+ Š
+FRotator
+ •    ˜ ­    °ÿÿÿÿÿÿÿÿÿ½    Õ    €ˆ•    ¸ ˜ÿÿÿÿÿÿÿÿÿ¥  €?ª
+	FVector2D
+3.166667
+6.500000Ø     Ğ ° ¸ À ø
+b (effV@h ˆè ‚
+FVector
+ Š
+FRotator
+ Õ    €ˆ•    ¸ Ø àèõ    Ğ ° ¸ À 
+Ì( e   @h ˜  ØNås0s?å    è ‚
+FVector
+ Š
+FRotator
+ •Q?˜ ­    °ÿÿÿÿÿÿÿÿÿ½    Õ    €ˆ•    ¸ ˜ÿÿÿÿÿÿÿÿÿ¥  €?ª
+	FVector2D
+0.000000
+1.683333Ø     Ğ ° ¸ À ø	
+™ (e‰ˆè@h ˆ¨²NaturalChinRest¸ÂNoneè ‚
+FVector
+ Š
+FRotator
+ ˜ ­    °ÿÿÿÿÿÿÿÿÿ½    Å    Õ    İ    €ˆ•    ¸ ˜ÿÿÿÿÿÿÿÿÿµ  €?¸Åš™™>Åš™™>Ø     Ê
+	FVector2D
+0.000000
+0.000000Ğ Ø à êNaturalòNaturalChinRest° ¸ À ø Å	    È	 
+ä		 (eš™I@h ˆ¨²Natural¸ÂNoneÈÒSeriousè ‚
+FVector
+ Š
+FRotator
+ Å‹ˆ¨?Íš™Ù?Õ    İ‹ˆ¨?€ˆ	•    ¸ Èµff¦?¸Åš™™>ÅËÙG?Ø Ğİš™Ù?àêNoneõÍÌL>ıš™™>€    ?¥  €?Ê
+	FVector2D
+0.000000
+0.000000Ğ Ø à êNaturalChinRestòNaturalúNatural‚Serious° ¸ À à è ò
+	FVector2D
+0.000000
+0.000000Å	    È	 Õ	    Ø	 
+˜ (e33³?h ˆè ‚
+FVector
+ Š
+FRotator
+ ˜ ­    °ÿÿÿÿÿÿÿÿÿ½    Õ    €ˆ•    ¸ ˜ÿÿÿÿÿÿÿÿÿØ à
+èõ        Ğ ° ¸ À ø 
+ô ((eš™É@h ˆ˜
+˜    å    å˜nê?å%"Â?å    è ‚
+FVector
+ Š
+FRotator
+ •ªª‚@•‘?˜˜  ­    ­    °ÿÿÿÿÿÿÿÿÿ°ÿÿÿÿÿÿÿÿÿ½ªª‚@½    Õªª‚@Õ    €€ˆˆ•    •ªª‚@¸ ˜ÿÿÿÿÿÿÿÿÿ˜ÿÿÿÿÿÿÿÿÿ¥fff?¥  €?ª
+	FVector2D
+5.266667
+8.640000ª
+	FVector2D
+0.000000
+0.000000Ø àà	èèõ    õªª‚@        Ğ ° ¸ À ø ø
+ª (e  @@h ˆ˜  ÈÈÒSurpriseÒThinkå   ?å    è ‚
+FVector
+ Š
+FRotator
+ •ADÄ?Í    Íff@Õ    €ˆ•    ¸ È È ¥  €?ª
+	FVector2D
+0.000000
+1.466667Ø ĞĞİ    İff@ààêNoneêNoneõš™>õÍÌL>ıš™>ıš™™>€ €    ?   ?¥  €?¥  €?Ğ úSeriousúSurprise‚Surprise‚Think° ¸ À à à è è ò
+	FVector2D
+0.000000
+0.000000ò
+	FVector2D
+0.000000
+0.000000Õ	    Õ	    Ø	 Ø	 
+° (eªªª@h ˆ˜  ¸ÂNoneå    åÍÌ¬?è ‚
+FVector
+ Š
+FRotator
+ •    ˜ ­    °ÿÿÿÿÿÿÿÿÿ½    Õ    İ    €ˆ•    ¸ ˜ÿÿÿÿÿÿÿÿÿ¥  €?ª
+	FVector2D
+2.650000
+6.133333µ  €?¸Å¶‘?Åš™™>Ø     Ê
+	FVector2D
+0.000000
+0.000000Ğ Ø à êNaturalòNatural° ¸ À ø
+å (e  @@h ¨²NaturalChinRest¸ÂNoneÈÒThinkØNè ‚
+FVector
+ Š
+FRotator
+ Å    Í    Õ    İ    €ˆ•    ¸ Èµš™™?¸Åš™™>Åòî?Ø Ğİ    àêNoneõÍÌL>ıš™™>€    ?¥  €?Ê
+	FVector2D
+0.000000
+0.000000Ğ Ø à êNaturalòNaturalChinRestúThink‚Think° ¸ À à è ò
+	FVector2D
+0.000000
+0.000000Å	    È	 Õ	    Ø	 
+Ó e33‹@h ˆ¨²Natural¸ÂNoneè ‚
+FVector
+ Š
+FRotator
+ ÅaUÕ>İaUÕ>€ˆ•    ¸ µ  €?¸Å¹;?ÅÓ…H?Ø Ê
+	FVector2D
+0.000000
+0.000000Ğ Ø à êNaturalChinRestòNatural° ¸ À Å	    È	 
+V (eğî@h ˆè ‚
+FVector
+ Š
+FRotator
+ Õ    €ˆ•    ¸ Ø Ğ ° ¸ À 
+™ (eDDŒ@h ˆ˜  åP©ª?å    è ‚
+FVector
+ Š
+FRotator
+ •33@Õ    €ˆ•    ¸ ¥  €?ª
+	FVector2D
+0.000000
+2.083333Ø Ğ ° ¸ À 
+• (e‰ˆ°@h ˆ˜˜    ÈÒSmileåÍÌL?å    å    å¶±?è ‚
+FVector
+ Š
+FRotator
+ •DD„@•    ˜ ­    °ÿÿÿÿÿÿÿÿÿ½    Íßİ=@Õ    €ˆ•    ¸ È˜ÿÿÿÿÿÿÿÿÿ¥  €?¥  €?ª
+	FVector2D
+0.000000
+1.383333ª
+	FVector2D
+3.066667
+5.450000Ø Ğİßİ=@àêNoneõš™>ıš™>€    ?    ¥  €?Ğ úThink‚Smile° ¸ À à è ò
+	FVector2D
+0.000000
+0.000000øÕ	    Ø	 
+Ï (e!"R@h ˆ˜  å    å    è ‚
+FVector
+ Š
+FRotator
+ •    ˜  ­u!R@°ÿÿÿÿÿÿÿÿÿ½    Õ    €ˆ•    ¸ ˜ÿÿÿÿÿÿÿÿÿ¥ÍÌL?ª
+	FVector2D
+0.870000
+6.056633Ø     Ğ ° ¸ À ø 
+„ eº»[@h ˆè ‚
+FVector
+ Š
+FRotator
+ ˜ ­    °ÿÿÿÿÿÿÿÿÿ½!""@€ˆ•    ¸ ˜ÿÿÿÿÿÿÿÿÿØ     Ğ ° ¸ À ø
+
+V (!e33³@h ˆè ‚
+FVector
+ Š
+FRotator
+ Õ    €ˆ•    ¸ Ø Ğ ° ¸ À 
+³Ğh ÈÈÈÈÒNaturalÒNaturalÒNaturalÒNaturalè ‚
+FVector
+ Š
+FRotator
+ Í    Í    Í    Í    ¸ È È È È Ø Ğ ° ¸ À Õ	    Õ	    Õ	    Õ	    Ø	 Ø	 Ø	 Ø	 CharacterPositionCharacterRotationBodyAnimationPlayRangesCameraPOVYawLimitRangeCameraPOVPitchLimitRangePlotItemAttachOffsetPositionPlotItemAttachOffsetScalePlotItemAttachOffsetRotatorNiagaraPositionsNiagaraRotationsNiagaraScalesAnimActionPlayRangesEmotionAnimationPlayRangesEmotionActionPlayRangesNodeSequencePositionsNodeSequenceRotationsPupilMoveAmplitudeRangesPupilMoveIntervalRanges
