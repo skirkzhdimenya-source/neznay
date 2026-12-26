@@ -689,6 +689,7 @@ try
             " | GenericObjects=" + genericObjectCount +
             " | UnresolvedIndices=" + unresolvedIndexCount +
             " | Detailed=" + (detailedCell ? "yes" : "no"));
+    }
 
     var nearbyActors = actorHits
         .Where(actor => actor.Distance <= actorReportRadius)
