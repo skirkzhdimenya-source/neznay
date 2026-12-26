@@ -1,0 +1,1846 @@
+
+===== grep_files.txt =====
+/Users/denisrazuvaev/SilverPalaceMapInventory/lua_map_recon/LUA_BigMapQueryFlow_20261225_103803.txt
+/Users/denisrazuvaev/SilverPalaceMapInventory/lua_map_recon/LUA_ChestBigMapFilter_20261225_105511.txt
+/Users/denisrazuvaev/SilverPalaceMapInventory/lua_map_recon/LUA_ChestIconStorageTrace_20261225_105358.txt
+/Users/denisrazuvaev/SilverPalaceMapInventory/lua_map_recon/LUA_CollectionBytecodeLocate_20261225_102640.txt
+/Users/denisrazuvaev/SilverPalaceMapInventory/lua_map_recon/LUA_MapSystemOwnerSearch_20261225_103536.txt
+/Users/denisrazuvaev/SilverPalaceMapInventory/lua_map_recon/LUA_MapTagQueueTrace_20261225_103649.txt
+/Users/denisrazuvaev/SilverPalaceMapInventory/lua_map_recon/LUA_WorldMapDataGlobalSearch_20261225_104746.txt
+/Users/denisrazuvaev/SilverPalaceMapInventory/lua_map_recon/LUA_WorldMapTagParam_20261225_105248.txt
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_analysis_20261225_v8/s_CSM_M_Map.luac.decompiled.lua
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_analysis_20261225_v8/s_CSM_M_Map.luac.disassembly.txt
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_extract_20261225_v7/ZeroDefault_00000000000000000000000000000000/AppBundle_ScriptRelease/s_CSM_M_Map.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_bytecode_extract_20261225_v7/ZeroDefault_00000000000000000000000000000000/Download_Base-1.0.0.10-Script_Release-001_pakchunk0_scriptrelease-iosclient_1_P.pak/s_CSM_M_Map.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_map_dependency_extract_20261225_v11/ZeroDefault_00000000000000000000000000000000/AppBundle_ScriptRelease/lt_Common_Map_WorldMapData.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_worldmapdata_analysis_20261225_v12/lt_Common_Map_WorldMapData.decompiled.lua
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/lua_worldmapdata_analysis_20261225_v12/lt_Common_Map_WorldMapData.disassembly.txt
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/map_lua_priority/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_c_UMG_BigMap_Main.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/map_lua_priority/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_c_UMG_MiniMap.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/map_lua_priority/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_Common_MapUI_MapViewMgr.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/map_lua_priority/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_s_CSM_M_Map.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_c_UMG_BigMap_Main.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_c_UMG_BigMap_Task_List.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_c_UMG_MiniMap.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_Common_MUI_IndoorUIMgr.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_Common_MUI_MapDuctMgr.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_Common_MapUI_MapViewMgr.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_Common_Map_WorldMapData.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_MUI_IconState_Base.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_MUI_IconState_Teleport.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_MUI_IconState_UrbanMemory.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_MUI_IconState_WantedNPC.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_MUI_Icon_Base.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_MUI_Icon_CircleRange.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_MUI_Icon_Default.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_MUI_Icon_Indoor.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_MUI_Icon_Landmark.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_MUI_Icon_Monster.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_MUI_Icon_Region.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_MUI_Icon_SubRegion.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_MUI_Icon_ViewIcon.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_MUI_Icon_WantedNPC.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_s_BW_BM_BigMap.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_s_CSM_M_Map.luac
+/Users/denisrazuvaev/SilverPalaceMapInventory/map_image_probe/ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_s_WP_WPM_BigMap.luac
+
+===== lt_Common_MapUI_MapViewMgr.txt =====
+local lt_Common_MapUI_MapViewMgr = {}
+local MiniMapEnum = _SP.DataManager.DataEnumTypeConfig.MapType.MiniMap
+local BigMapEnum = _SP.DataManager.DataEnumTypeConfig.MapType.BigMap
+local ResetTable = _SP.SPUtil.ResetTable
+local SPUILib = UE.USPUIFunctionLibrary
+function lt_Common_MapUI_MapViewMgr:OnConstruct(MapID, MapType, MapView, MapConfig)
+  self.MapSys = _SP.ModuleManager.CurrentModule.SubModules.MapSubModule.SubSystems.Map
+  self.MapUIModule = _SP.ModuleManager.CurrentModule.SubModules.MapUISubModule
+  self.MapUISubModuleConfig = self.MapUIModule.SubModuleConfig
+  self.MapUISys = self.MapUIModule.SubSystems.MapUI
+  self.IconLoader = _SP.UIManager:CreateIconLoader("MapUI")
+  self.MapView = MapView
+  self.MapType = MapType
+  self:UpdateQueryWorldID()
+  self.AssetMapID = MapID
+  self.MapConfig = MapConfig
+  if not self.MapConfig then
+    self.MapConfig = self.MapSys:GetMapConfigByMapID(MapID)
+  end
+  self.MapStatus = self.MapView:InitMap(MapID, MapType, self.MapConfig, self)
+  if MapType == BigMapEnum then
+    self.TagInfoList = {}
+    self.TrackTagList = {}
+  else
+    self.TagInfoList = self.MapUISys.MiniMapTagCache
+    self.TrackTagList = self.MapUISys.MiniMapTrackTagCache
+  end
+  self.bMapViewLastUpdate = false
+  self.TrackTagFlag = {}
+  self.TagWidgetTable = {}
+  self.TrackTagWidgetTable = {}
+  self.TagWrapReleasePendingMap = {}
+  self.LastZoomLevel = nil
+  self.TagParent = nil
+  self.TrackTagParent = nil
+  self.ImgIndoorMask = nil
+  self.IndoorUIMgr = self.MapUISys.SubModuleConfig.IndoorUIMgrClass.New(self, MapType)
+  self.MapTileMgr = self.MapUISys.SubModuleConfig.MapTileMgrClass.New(self, MapView)
+  self.MapDuctMgr = self.MapUISys.SubModuleConfig.MapDuctMgrClass.New(self)
+  self.TagPoolTable = {}
+  local IconPoolsNumTable = self.MapUISys:GetIconTypePoolNumTable(MapType)
+  self.PendingCreatePoolNum = _SP.SPUtil.CountTableNum(IconPoolsNumTable)
+  self.PoolHandleList = self.MapUISys:CreateTagIconPools(IconPoolsNumTable, self, self.SetTagIconPoolHandle)
+  self.TickQueue = _SP.DeclarationUtil.LuaDoublyLinkedList()
+  self.TagDelegate = _SP.DeclarationUtil.LuaMultiCastDelegate()
+  self.TrackTagDelegate = _SP.DeclarationUtil.LuaMultiCastDelegate()
+  self.Delegate_OnWaitingHandleOver = _SP.DeclarationUtil.LuaMultiCastDelegate()
+  self.BindID_MapDataUpdated = self.MapSys.Delegate_MapDataUpdated:Register(self, self.OnMapDataUpdated)
+  self:InitTempMembers()
+end
+function lt_Common_MapUI_MapViewMgr:InitTempMembers()
+  self.UpdateTagList = {}
+  self.RemoveTagList = {}
+  self.TrackUpdateTagList = {}
+  self.TrackRemoveTagTable = {}
+end
+function lt_Common_MapUI_MapViewMgr:OnDestroy()
+  self.IndoorUIMgr:OnDestroy()
+  self.MapTileMgr:OnDestroy()
+  self.MapDuctMgr:OnDestroy()
+  if self.BindID_MapDataUpdated then
+    self.MapSys.Delegate_MapDataUpdated:UnRegister(self.BindID_MapDataUpdated)
+    self.BindID_MapDataUpdated = nil
+  end
+  self:ClearAllTag()
+  if self.PoolHandleList then
+    for _k0, PoolHandle in ipairs(self.PoolHandleList) do
+      _SP.UIManager:DestroyUIPool(PoolHandle)
+    end
+    self.PoolHandleList = nil
+  end
+  self.TagPoolTable = {}
+  if self.MapSys then
+    self.MapSys:ReleaseTagWrapCacheByMapType(self.MapType)
+  end
+  if self.IconLoader then
+    self.IconLoader:UnInitializeIconLoader()
+    self.IconLoader = nil
+  end
+end
+function lt_Common_MapUI_MapViewMgr:ClearAllTag()
+  for _k1, TagWidgetData in pairs(self.TagWidgetTable) do
+    for _k0, TagWidget in pairs(TagWidgetData) do
+      TagWidget:OnPlayOutEnd()
+    end
+  end
+  for _k3, TagWidgetData_2 in pairs(self.TrackTagWidgetTable) do
+    for _k2, TagWidget_2 in pairs(TagWidgetData_2) do
+      TagWidget_2:OnPlayOutEnd()
+    end
+  end
+end
+function lt_Common_MapUI_MapViewMgr:OnMapDataUpdated()
+  self.bMapDataUpdated = true
+end
+function lt_Common_MapUI_MapViewMgr:SetWaitingHandle(WaitHandle)
+  self.WaitHandle = WaitHandle
+end
+function lt_Common_MapUI_MapViewMgr:SetTagIconPoolHandle(UIPoolHandle, TagIconType)
+  if UIPoolHandle then
+    if self.TagPoolTable[TagIconType] then
+      _SP.Logger.LogError("lt_Common_MapUI_MapViewMgr:SetTagIconPoolHandle TagIconType already exist, TagIconType: %q", TagIconType)
+    else
+      self.TagPoolTable[TagIconType] = UIPoolHandle
+      self.PendingCreatePoolNum = self.PendingCreatePoolNum - 1
+      _SP.Logger.LogFormat("lt_Common_MapUI_MapViewMgr:SetTagIconPoolHandle TagIconType PoolHandle Loaded, TagIconType: %q", TagIconType)
+    end
+    return
+  end
+  self.PendingCreatePoolNum = self.PendingCreatePoolNum - 1
+  _SP.Logger.LogError("lt_Common_MapUI_MapViewMgr:SetTagIconPoolHandle UIPoolHandle is nil, TagIconType: %q", TagIconType)
+end
+function lt_Common_MapUI_MapViewMgr:GetTagIconPoolHandle(TagType)
+  local IconType = self:GetTagIconType(TagType)
+  local PoolHandle = self.TagPoolTable[IconType]
+  if PoolHandle then
+    return PoolHandle
+  end
+  _SP.Logger.LogError("lt_Common_MapUI_MapViewMgr:GetTagIconPoolHandle TagIconType not exist, TagIconType: %q", IconType)
+  return nil
+end
+function lt_Common_MapUI_MapViewMgr:OnPoolExpansion(handleID)
+  self.bMapDataUpdated = true
+end
+function lt_Common_MapUI_MapViewMgr:SetTagParent(TagParent, SlotPoolNum)
+  self.TagParent = TagParent
+  local _v0 = self.TagParent
+  _v0:SetSlotPoolNum(SlotPoolNum or 10)
+  SPUILib.SetWidgetPixelSnapping(self.TagParent, false)
+end
+function lt_Common_MapUI_MapViewMgr:SetTrackTagParent(TrackTagParent, SlotPoolNum)
+  self.TrackTagParent = TrackTagParent
+  local _v0 = self.TrackTagParent
+  _v0:SetSlotPoolNum(SlotPoolNum or 5)
+  SPUILib.SetWidgetPixelSnapping(self.TrackTagParent, false)
+end
+function lt_Common_MapUI_MapViewMgr:SetIndoorMaskImage(IndoorMask)
+  self.ImgIndoorMask = IndoorMask
+  if self.TagParent then
+    local Order = self.MapSys:GetOrderByOrderType(_SP.DataManager.DataEnumTypeConfig.MapOrderType.IndoorMask)
+    self.TagParent:AddTagChildWidget(IndoorMask, Order)
+    local Slot = SPUILib.SlotAsMapTagPanelSlot(IndoorMask)
+    local Anchors = Slot:GetAnchors()
+    Anchors.Maximum = UE.FVector2D(1, 1)
+    Slot:SetAnchors(Anchors)
+    Slot:SetOffsets(UE.FMargin(0, 0, 0, 0))
+    self:SetIndoorMaskVisible(false)
+    return
+  end
+  _SP.Logger.LogError("lt_Common_MapUI_MapViewMgr:SetIndoorMaskImage TagParent is nil, please set TagParent first.")
+end
+function lt_Common_MapUI_MapViewMgr:HasTagWidget(TagType, TagID)
+  return self.TagWidgetTable[TagType] and self.TagWidgetTable[TagType][TagID]
+end
+function lt_Common_MapUI_MapViewMgr:IsTrackTag(TagType, TagID)
+  return self.MapSys:IsTrackTag(self.QueryMapID, TagType, TagID)
+end
+function lt_Common_MapUI_MapViewMgr:RefreshMapView(DeltaTime)
+  local bRefreshed = self.MapView:TickRefresh(DeltaTime)
+  self.bMapViewRefreshed = bRefreshed or self.bMapViewRefreshed
+  if self.bMapViewRefreshed then
+    self.bMapViewLastUpdate = true
+  end
+end
+function lt_Common_MapUI_MapViewMgr:Refresh(DeltaTime, MapPos, ViewSize)
+  self.ViewSize = ViewSize
+  if self.bMapViewRefreshed then
+    self.MapView:ArrangeBackground()
+  end
+  for IconObject, _v0 in pairs(self.TickQueue) do
+    IconObject:OnTick(DeltaTime)
+  end
+  self.MapDuctMgr:OnTick(DeltaTime)
+  if 0 < self.PendingCreatePoolNum then
+    return
+  end
+  local bNeedRefreshTag = self.bMapViewRefreshed or self.bMapDataUpdated
+  if self.MapType == BigMapEnum then
+    bNeedRefreshTag = true
+  end
+  if bNeedRefreshTag then
+    self.bMapViewRefreshed = false
+    self.bMapDataUpdated = false
+    self.MapTileMgr:OnRefreshUpdate(MapPos.X, MapPos.Y, ViewSize.X, ViewSize.Y)
+    self:RefreshTrackTag()
+    self:RefreshTagByMapPos(MapPos, ViewSize)
+  end
+  self.IndoorUIMgr:OnTick(DeltaTime, ViewSize, bNeedRefreshTag)
+  self.MapTileMgr:OnTick(DeltaTime)
+  self:HandleTagWrapRelease()
+  self:CheckTagPoolNumAndExpansion()
+  if self.WaitHandle then
+    self:HandleWaiting()
+  end
+end
+function lt_Common_MapUI_MapViewMgr:HandleWaiting()
+  if self.WaitHandle then
+    if self.PendingCreatePoolNum <= 0 then
+      if self.IconLoader:IsAllIconsLoadFinished() then
+        self.WaitHandle:OnWaitingOver()
+        self.WaitHandle = nil
+        self.Delegate_OnWaitingHandleOver:Broadcast()
+      end
+    end
+  end
+end
+function lt_Common_MapUI_MapViewMgr:IsInitFinished()
+  local _v0
+  if self.PendingCreatePoolNum <= 0 then
+    _v0 = self.IconLoader:IsAllIconsLoadFinished()
+  else
+    _v0 = false
+  end
+  return _v0
+end
+function lt_Common_MapUI_MapViewMgr:RefreshTagByMapPos(MapPos, ViewSize)
+  if self.MapType == BigMapEnum then
+    ResetTable(self.TagInfoList)
+    self.MapSys:QueryBigMapTagData(self.QueryMapID, self.MapType, MapPos, ViewSize, self.TagInfoList)
+  end
+  self:RefreshTag()
+end
+function lt_Common_MapUI_MapViewMgr:CheckTagPoolNumAndExpansion()
+  for _k0, PoolHandle in pairs(self.TagPoolTable) do
+    if PoolHandle:IsCreateFinishedAndIdle() then
+      if PoolHandle:GetFreeNum() == 0 then
+        _SP.UIManager:ExpandUIPoolAsync(PoolHandle, 1, self, self.OnPoolExpansion)
+      end
+    end
+  end
+end
+function lt_Common_MapUI_MapViewMgr:GetTagIconType(TagType)
+  local TagTypeCfg = self.MapSys:GetTagTypeConfig(TagType)
+  if TagTypeCfg then
+    return TagTypeCfg.TagIconType
+  end
+  _SP.Logger.LogError("GetTagIconType TagIconType Config not exist, TagType: %q", TagType)
+  return _SP.DataManager.DataEnumTypeConfig.TagIconType.Icon
+end
+function lt_Common_MapUI_MapViewMgr:MakeTagIconObject(TagType, TagInfoWrap)
+  local TagIconType = self:GetTagIconType(TagType)
+  local Class = self.MapUISubModuleConfig.IconType2Class[TagIconType]
+  return Class.New(self, TagType, TagInfoWrap)
+end
+function lt_Common_MapUI_MapViewMgr:TryCreateAndInitTagWidget(TagType, TagID, IconObject)
+  local PoolHandle = self:GetTagIconPoolHandle(TagType)
+  if PoolHandle then
+    local TagWidget = IconObject:TryCreateWidget(PoolHandle)
+    if TagWidget then
+      IconObject.Widget = TagWidget
+      TagWidget:SetVisibility(UE.ESlateVisibility.SelfHitTestInvisible)
+      local bNeedAnim = not self:IsLastTrackTag(TagType, TagID)
+      IconObject:InitWidget(false, bNeedAnim)
+      IconObject:AddToParent(self.TagParent)
+      return true
+    end
+    return false
+  end
+  _SP.Logger.LogWarn("lt_Common_MapUI_MapViewMgr:TryCreateAndInitTagWidget PoolHandle is nil, TagType: %q", TagType)
+  return false
+end
+function lt_Common_MapUI_MapViewMgr:TryCreateAndInitTrackWidget(TagType, TagID, IconObject)
+  local PoolHandle = self:GetTagIconPoolHandle(TagType)
+  if PoolHandle then
+    local TagWidget = IconObject:TryCreateWidget(PoolHandle)
+    if TagWidget then
+      IconObject.Widget = TagWidget
+      IconObject.Handle = PoolHandle
+      SPUILib.SetWidgetVisibility(TagWidget, UE.ESlateVisibility.SelfHitTestInvisible)
+      IconObject:InitWidget(true, false)
+      IconObject:AddToParent(self.TrackTagParent)
+      return true
+    end
+    return false
+  end
+  _SP.Logger.LogWarn("lt_Common_MapUI_MapViewMgr:TryCreateAndInitTrackWidget PoolHandle is nil, TagType: %q", TagType)
+  return false
+end
+function lt_Common_MapUI_MapViewMgr:RefreshTag()
+  ResetTable(self.UpdateTagList)
+  for i = 1, #self.TagInfoList do
+    local TagInfoWrap = self.TagInfoList[i]
+    local TagType = TagInfoWrap.TagInfo.TagType
+    local TagID = TagInfoWrap.TagInfo.TagID
+    local IconObject = self.TagWidgetTable[TagType] and self.TagWidgetTable[TagType][TagID]
+    if self:IsTrackTag(TagType, TagID) then
+      if self.MapType == MiniMapEnum then
+        if 0 < TagInfoWrap.RangeX then
+          if IconObject then
+            IconObject.TagInfoWrap = TagInfoWrap
+            self.UpdateTagList[#self.UpdateTagList + 1] = IconObject
+          else
+            self.UpdateTagList[#self.UpdateTagList + 1] = self:MakeTagIconObject(TagType, TagInfoWrap)
+          end
+        end
+      end
+    elseif IconObject then
+      IconObject.TagInfoWrap = TagInfoWrap
+      self.UpdateTagList[#self.UpdateTagList + 1] = IconObject
+    else
+      self.UpdateTagList[#self.UpdateTagList + 1] = self:MakeTagIconObject(TagType, TagInfoWrap)
+    end
+  end
+  local TagInfoWrap_2 = nil
+  local TagType_2 = nil
+  local TagID_2 = nil
+  for _k0, IconObject_2 in ipairs(self.UpdateTagList) do
+    if not IconObject_2.Widget then
+      local TagInfoWrap_3 = IconObject_2.TagInfoWrap
+      local TagType_3 = TagInfoWrap_3.TagInfo.TagType
+      local TagID_3 = TagInfoWrap_3.TagInfo.TagID
+      self:TryCreateAndInitTagWidget(TagType_3, TagID_3, IconObject_2)
+      IconObject_2.IsValid = true
+      if self.TagWidgetTable[TagType_3] == nil then
+        self.TagWidgetTable[TagType_3] = {}
+      end
+      self.TagWidgetTable[TagType_3][TagID_3] = IconObject_2
+    end
+    if IconObject_2.Widget then
+      IconObject_2.IsValid = true
+      IconObject_2:RefreshWidget(false)
+    end
+  end
+  ResetTable(self.RemoveTagList)
+  for _k2, TypeIconObjectTable in pairs(self.TagWidgetTable) do
+    for _k1, TagWidgetData in pairs(TypeIconObjectTable) do
+      if TagWidgetData.IsValid then
+        TagWidgetData.IsValid = false
+      else
+        self.RemoveTagList[#self.RemoveTagList + 1] = TagWidgetData
+      end
+    end
+  end
+  for _k3, IconObject_3 in ipairs(self.RemoveTagList) do
+    local bNeedAnim = not self:IsTrackTag(IconObject_3.TagInfoWrap.TagInfo.TagType, IconObject_3.TagInfoWrap.TagInfo.TagID)
+    IconObject_3:PlayOut(bNeedAnim)
+  end
+end
+function lt_Common_MapUI_MapViewMgr:RefreshTrackTag()
+  if self.MapType == BigMapEnum then
+    ResetTable(self.TrackTagList)
+    self.MapSys:QueryTrackTagsData(self.MapType, self.TrackTagList)
+  end
+  ResetTable(self.TrackUpdateTagList)
+  for i = 1, #self.TrackTagList do
+    local TagInfoWrap = self.TrackTagList[i]
+    if TagInfoWrap.TagInfo.MapID == self.QueryMapID then
+      local TagType = TagInfoWrap.TagInfo.TagType
+      local TagID = TagInfoWrap.TagInfo.TagID
+      local tagWidgetData = self.TrackTagWidgetTable[TagType] and self.TrackTagWidgetTable[TagType][TagID]
+      if tagWidgetData then
+        tagWidgetData.TagInfoWrap = TagInfoWrap
+        self.TrackUpdateTagList[#self.TrackUpdateTagList + 1] = tagWidgetData
+      else
+        self.TrackUpdateTagList[#self.TrackUpdateTagList + 1] = self:MakeTagIconObject(TagType, TagInfoWrap)
+      end
+    end
+  end
+  local TagInfoWrap_2 = nil
+  local TagType_2 = nil
+  local TagID_2 = nil
+  for _k0, IconObject in ipairs(self.TrackUpdateTagList) do
+    if not IconObject.Widget then
+      local TagInfoWrap_3 = IconObject.TagInfoWrap
+      local TagType_3 = TagInfoWrap_3.TagInfo.TagType
+      local TagID_3 = TagInfoWrap_3.TagInfo.TagID
+      self:TryCreateAndInitTrackWidget(TagType_3, TagID_3, IconObject)
+      IconObject.IsValid = true
+      if self.TrackTagWidgetTable[TagType_3] == nil then
+        self.TrackTagWidgetTable[TagType_3] = {}
+      end
+      self.TrackTagWidgetTable[TagType_3][TagID_3] = IconObject
+    end
+    if IconObject.Widget then
+      IconObject.IsValid = true
+      IconObject:RefreshWidget(true)
+    end
+  end
+  ResetTable(self.TrackRemoveTagTable)
+  for _k2, TypeIconObjectTable in pairs(self.TrackTagWidgetTable) do
+    for _k1, TagWidgetData in pairs(TypeIconObjectTable) do
+      if TagWidgetData.IsValid then
+        TagWidgetData.IsValid = false
+      else
+        self.TrackRemoveTagTable[#self.TrackRemoveTagTable + 1] = TagWidgetData
+      end
+    end
+  end
+  for _k3, TagWidgetData_2 in ipairs(self.TrackRemoveTagTable) do
+    TagWidgetData_2:PlayOut(false)
+  end
+end
+function lt_Common_MapUI_MapViewMgr:HandleTagWrapRelease()
+  if self.MapSys then
+    local TagInfo = nil
+    for TagInfoWrap, _v0 in pairs(self.TagWrapReleasePendingMap) do
+      local TagInfo_2 = TagInfoWrap.TagInfo
+      if not self:GetTagWidget(TagInfo_2.TagType, TagInfo_2.TagID) then
+        if not self:GetTrackTagWidget(TagInfo_2.TagType, TagInfo_2.TagID) then
+          self.MapSys:ReleaseTagWrapCache(self.MapType, TagInfo_2)
+        end
+      end
+      self.TagWrapReleasePendingMap[TagInfoWrap] = nil
+    end
+    return
+  end
+end
+function lt_Common_MapUI_MapViewMgr:IsLastTrackTag(TagType, TagID)
+  if #self.TrackRemoveTagTable == 0 then
+    return false
+  end
+  for _k0, IconObject in ipairs(self.TrackRemoveTagTable) do
+    if IconObject.TagType == TagType then
+      if IconObject.TagInfoWrap.TagInfo.TagID == TagID then
+        return true
+      end
+    end
+  end
+  return false
+end
+function lt_Common_MapUI_MapViewMgr:TagOnClick(ID, TagWidget, TagType, TagID)
+  self.TagDelegate:Broadcast(ID, TagWidget, TagType, TagID)
+end
+function lt_Common_MapUI_MapViewMgr:TrackTagOnClick(ID, TagWidget, TagType, TagID)
+  self.TrackTagDelegate:Broadcast(ID, TagWidget, TagType, TagID)
+end
+function lt_Common_MapUI_MapViewMgr:GetOverlapTag(TagType, TagID)
+  local OverlapTagList = {}
+  local ClickTagInfo = nil
+  if self.TagWidgetTable[TagType] then
+    if self.TagWidgetTable[TagType][TagID] then
+      ClickTagInfo = self.TagWidgetTable[TagType][TagID].TagInfoWrap
+    end
+  end
+  if self.TrackTagWidgetTable[TagType] then
+    if self.TrackTagWidgetTable[TagType][TagID] then
+      ClickTagInfo = self.TrackTagWidgetTable[TagType][TagID].TagInfoWrap
+    end
+  end
+  if ClickTagInfo == nil then
+    return OverlapTagList
+  end
+  return self:GetOverlapTagList(ClickTagInfo.MapPosX, ClickTagInfo.MapPosY, self.MapSys.ClickDetectRadius)
+end
+function lt_Common_MapUI_MapViewMgr:GetOverlapTagOfCenter()
+  local centerPos = self.ViewSize / 2
+  return self:GetOverlapTagList(centerPos.X, centerPos.Y, self.MapSys.FocusCheckRange)
+end
+function lt_Common_MapUI_MapViewMgr:GetOverlapTagList(CheckPosX, CheckPosY, CheckRange)
+  local OverlapTagList = {}
+  local ClickRange = CheckRange
+  for _k1, TypeTable in pairs(self.TrackTagWidgetTable) do
+    for _k0, TagWidget in pairs(TypeTable) do
+      local v = TagWidget.TagInfoWrap
+      local TagTypeCfg = self.MapSys:GetTagTypeConfig(v.TagInfo.TagType)
+      if TagTypeCfg.TagTipsType ~= nil then
+        local distanceX = v.MapPosX - CheckPosX
+        local distanceY = v.MapPosY - CheckPosY
+        local distance = math.sqrt(distanceX * distanceX + distanceY * distanceY)
+        if distance <= ClickRange then
+          if self.TrackTagWidgetTable[v.TagInfo.TagType][v.TagInfo.TagID] then
+            OverlapTagList[#OverlapTagList + 1] = self.TrackTagWidgetTable[v.TagInfo.TagType][v.TagInfo.TagID]
+          end
+        end
+      end
+    end
+  end
+  for _k3, TypeTable_2 in pairs(self.TagWidgetTable) do
+    for _k2, TagWidget_2 in pairs(TypeTable_2) do
+      local v_2 = TagWidget_2.TagInfoWrap
+      if not self:IsTrackTag(v_2.TagInfo.TagType, v_2.TagInfo.TagID) then
+        local TagTypeCfg_2 = self.MapSys:GetTagTypeConfig(v_2.TagInfo.TagType)
+        if TagTypeCfg_2.TagTipsType ~= nil then
+          local distanceX_2 = v_2.MapPosX - CheckPosX
+          local distanceY_2 = v_2.MapPosY - CheckPosY
+          local distance_2 = math.sqrt(distanceX_2 * distanceX_2 + distanceY_2 * distanceY_2)
+          if distance_2 <= ClickRange then
+            if self.TagWidgetTable[v_2.TagInfo.TagType][v_2.TagInfo.TagID] then
+              OverlapTagList[#OverlapTagList + 1] = self.TagWidgetTable[v_2.TagInfo.TagType][v_2.TagInfo.TagID]
+            end
+          end
+        end
+      end
+    end
+  end
+  return OverlapTagList
+end
+function lt_Common_MapUI_MapViewMgr:SetIndoorMaskVisible(bShow)
+  if self.ImgIndoorMask then
+    local Visibility = bShow and UE.ESlateVisibility.SelfHitTestInvisible or UE.ESlateVisibility.Collapsed
+    self.ImgIndoorMask:SetVisibility(Visibility)
+    return
+  end
+  _SP.Logger.LogWarn("lt_Common_MapUI_MapViewMgr:SetIndoorMaskVisible ImgIndoorMask is nil, please set ImgIndoorMask first.")
+end
+function lt_Common_MapUI_MapViewMgr:GetTrackTagWidget(TagType, TagID)
+  if self.TrackTagWidgetTable[TagType] then
+    return self.TrackTagWidgetTable[TagType][TagID]
+  end
+end
+function lt_Common_MapUI_MapViewMgr:SetTrackTagWidget(TagType, TagID, TagWidget)
+  if self.TrackTagWidgetTable[TagType] then
+    self.TrackTagWidgetTable[TagType][TagID] = TagWidget
+    return
+  end
+end
+function lt_Common_MapUI_MapViewMgr:GetTagIconObject(TagType, TagID)
+  local IconObject = self:GetTagWidget(TagType, TagID)
+  if IconObject then
+    return IconObject
+  end
+  return self:GetTrackTagWidget(TagType, TagID)
+end
+function lt_Common_MapUI_MapViewMgr:GetTagWidget(TagType, TagID)
+  if self.TagWidgetTable[TagType] then
+    return self.TagWidgetTable[TagType][TagID]
+  end
+end
+function lt_Common_MapUI_MapViewMgr:SetTagWidget(TagType, TagID, TagWidget)
+  if self.TagWidgetTable[TagType] then
+    self.TagWidgetTable[TagType][TagID] = TagWidget
+    return
+  end
+end
+function lt_Common_MapUI_MapViewMgr:GetTrackTagList()
+  return self.TrackTagList
+end
+function lt_Common_MapUI_MapViewMgr:GetTrackTagAndPlayerIsInEllipse()
+  local roleManager = _SP.ModuleManager.CurrentModule.SubModules.RoleManager
+  if roleManager then
+    local X, Y = roleManager:GetCharacterLocation()
+    local InEllipse = self.MapView:CalcRectIndicator(X, Y)
+    if InEllipse then
+      return true
+    end
+    for _k0, v in ipairs(self.TrackTagList) do
+      local TagInfo = v.TagInfo
+      local InEllipse_2 = self.MapView:CalcRectIndicator(TagInfo.LocationX, TagInfo.LocationY)
+      if InEllipse_2 then
+        return true
+      end
+    end
+    return false
+  end
+  return true
+end
+function lt_Common_MapUI_MapViewMgr:SetTargetRotation(TargetRotation)
+  self.TargetRotation = TargetRotation
+end
+function lt_Common_MapUI_MapViewMgr:GetTargetRotation()
+  return self.TargetRotation
+end
+function lt_Common_MapUI_MapViewMgr:CreateIconState(TagType, IconObject)
+  local TagCfg = self.MapSys:GetTagTypeConfig(TagType)
+  local TagStateType = TagCfg.TagStateType or _SP.DataManager.DataEnumTypeConfig.TagStateType.Default
+  local Class = self.MapUISys.SubModuleConfig.TagState2Class[TagStateType]
+  return Class.New(IconObject)
+end
+function lt_Common_MapUI_MapViewMgr:GetQueryWorldID()
+  return self.QueryMapID
+end
+function lt_Common_MapUI_MapViewMgr:UpdateQueryWorldID(WorldID)
+  if not WorldID then
+    WorldID = self.MapSys.WorldRegionModule:GetCurrentWorldID()
+    if self.MapType == BigMapEnum then
+      WorldID = self:GetBelongWorldID(WorldID)
+    end
+  end
+  self.QueryMapID = WorldID
+  self.bMapDataUpdated = true
+  self.bMapViewLastUpdate = true
+end
+function lt_Common_MapUI_MapViewMgr:UpdateAssetWorldID(WorldID)
+end
+function lt_Common_MapUI_MapViewMgr:GetBelongWorldID(WorldID)
+  local WorldCfg = _SP.DataManager:GetTableRowByID(_SP.DataManager.DBConfig.TableType.C_WorldData, WorldID)
+  if WorldCfg then
+    return WorldCfg.BelongWorldID or WorldID
+  end
+  return WorldID
+end
+return lt_Common_MapUI_MapViewMgr
+===== lt_MUI_Icon_Base.txt =====
+local lt_MUI_Icon_Base = {}
+local TimerType = {
+  In = 1,
+  Out = 2,
+}
+local BigMapEnum = _SP.DataManager.DataEnumTypeConfig.MapType.BigMap
+local MiniMapEnum = _SP.DataManager.DataEnumTypeConfig.MapType.MiniMap
+local BattleRadarEnum = _SP.DataManager.DataEnumTypeConfig.MapType.BattleRadar
+local SPUILib = UE.USPUIFunctionLibrary
+function lt_MUI_Icon_Base:OnConstruct(MapViewMgr, TagType, TagInfoWrap)
+  self.IsValid = false
+  self.TagType = TagType
+  self.TagInfoWrap = TagInfoWrap
+  self.TagInfo = TagInfoWrap.TagInfo
+  self.TagID = self.TagInfo.TagID
+  self.MapViewMgr = MapViewMgr
+  self.MapType = MapViewMgr.MapType
+  self.MapSys = MapViewMgr.MapSys
+  self.WidgetParent = nil
+  self.AccTime = 0
+  self.AnimDuration = nil
+  self.TimerType = nil
+  self.bOut = nil
+end
+function lt_MUI_Icon_Base:InitWidget(bIsTrack, bNeedAnim)
+end
+function lt_MUI_Icon_Base:RefreshWidget(bIsTrack)
+end
+function lt_MUI_Icon_Base:AddToParent(Parent)
+  self.WidgetParent = Parent
+  local OrderWeight = self.MapSys:GetOrderByTagType(self.TagType)
+  Parent:AddTagChildWidget(self.Widget)
+  SPUILib.SetCanvasSlotZOrder(self.Widget, OrderWeight)
+  UE.USPUIFunctionLibrary.SetCanvasSlotPosition(self.Widget, self.TagInfoWrap.MapPosX, self.TagInfoWrap.MapPosY)
+  UE.USPUIFunctionLibrary.SetCanvasSlotAlignment(self.Widget, 0.5, 0.5)
+  UE.USPUIFunctionLibrary.SetCanvasSlotAutoSize(self.Widget, true)
+end
+function lt_MUI_Icon_Base:RemoveFromParent()
+  if self.WidgetParent then
+    self.WidgetParent:RemoveTagChildWidget(self.Widget)
+  else
+    _SP.Logger.LogError("lt_MUI_Icon_Base:RemoveFromParent WidgetParent is nil, TagType: %q", self.TagType)
+  end
+end
+function lt_MUI_Icon_Base:OnDestroy()
+end
+function lt_MUI_Icon_Base:OnIconSelected()
+end
+function lt_MUI_Icon_Base:OnIconUnSelected()
+end
+function lt_MUI_Icon_Base:GetIconImage()
+  if self.Widget then
+    if self.Widget.MiniMap_Icon then
+      return self.Widget.MiniMap_Icon
+    end
+    return nil
+  end
+  return nil
+end
+function lt_MUI_Icon_Base:TryCreateWidget(PoolHandle)
+  if not self.Handle then
+    self.Handle = PoolHandle
+  end
+  local Widget = PoolHandle:Pick(self.MapViewMgr.MapUIModule, nil)
+  if not Widget then
+    if not self.bCreatingWidget then
+      _SP.UIManager:ExpandUIPoolAsync(PoolHandle, 1, self.MapViewMgr, self.MapViewMgr.OnPoolExpansion)
+      self.bCreatingWidget = true
+    end
+  end
+  return Widget
+end
+function lt_MUI_Icon_Base:OnPlayOutEnd()
+  self:ClearAnimTick()
+  if self.Widget then
+    SPUILib.SetWidgetVisibility(self.Widget, UE.ESlateVisibility.Collapsed)
+    self:RemoveFromParent()
+    self.Handle:Push(self.Widget)
+    self:OnDestroy()
+  end
+  self.MapViewMgr.TagWrapReleasePendingMap[self.TagInfoWrap] = true
+end
+function lt_MUI_Icon_Base:OnPlayInEnd()
+  self:ClearAnimTick()
+end
+function lt_MUI_Icon_Base:ClearAnimTick()
+  if self.AnimDuration then
+    self.AccTime = 0
+    self.AnimDuration = nil
+    self:UnRegisterTickEvent()
+    self.TimerType = nil
+  end
+end
+function lt_MUI_Icon_Base:RegisterTickEvent()
+  if not self.BindIDTick then
+    self.BindIDTick = true
+    self.MapViewMgr.TickQueue:add(self, true)
+  end
+end
+function lt_MUI_Icon_Base:UnRegisterTickEvent()
+  if self.BindIDTick then
+    self.MapViewMgr.TickQueue:remove(self)
+    self.BindIDTick = nil
+  end
+end
+function lt_MUI_Icon_Base:PlayIn(bNeedAnim)
+  if self.MapType == BigMapEnum then
+    if bNeedAnim then
+      if self.AnimDuration then
+        if self.TimerType == TimerType.Out then
+          self.Widget:StopAnimation(self.Widget.Tag_Out)
+          self:ClearAnimTick()
+          if self.Widget.Tag_In then
+            self.TimerType = TimerType.In
+            self.AccTime = 0
+            self.AnimDuration = self.Widget.Tag_In:GetEndTime()
+            self.Widget:PlayAnimation(self.Widget.Tag_In)
+            self:RegisterTickEvent()
+          else
+            self:OnPlayInEnd()
+          end
+          return
+        end
+        return
+      end
+      if self.Widget.Tag_In then
+        self.TimerType = TimerType.In
+        self.AccTime = 0
+        self.AnimDuration = self.Widget.Tag_In:GetEndTime()
+        self.Widget:PlayAnimation(self.Widget.Tag_In)
+        self:RegisterTickEvent()
+      else
+        self:OnPlayInEnd()
+      end
+      return
+    end
+    if self.Widget.Tag_Reset then
+      self.Widget:StopAnimation(self.Widget.Tag_Out)
+      self.Widget:PlayAnimation(self.Widget.Tag_Reset)
+    end
+    return
+  end
+  if self.Widget.Tag_Reset then
+    self.Widget:StopAnimation(self.Widget.Tag_Out)
+    self.Widget:PlayAnimation(self.Widget.Tag_Reset)
+  end
+end
+function lt_MUI_Icon_Base:PlayOut(bNeedAnim)
+  if self.bOut then
+    return
+  end
+  self.bOut = true
+  if self.AnimDuration then
+    if self.TimerType == TimerType.In then
+      self.Widget:StopAnimation(self.Widget.Tag_In)
+      self:ClearAnimTick()
+      self:OnStartPlayOut()
+      if bNeedAnim then
+        if self.MapType == BigMapEnum then
+          if self.Widget then
+            if self.Widget.Tag_Out then
+              self.TimerType = TimerType.Out
+              self.AccTime = 0
+              self.AnimDuration = self.Widget.Tag_Out:GetEndTime() + 0.2
+              self.Widget:PlayAnimation(self.Widget.Tag_Out)
+              self:RegisterTickEvent()
+            else
+              self:OnPlayOutEnd()
+            end
+          else
+            self:OnPlayOutEnd()
+          end
+        else
+          self:OnPlayOutEnd()
+        end
+      else
+        self:OnPlayOutEnd()
+      end
+      return
+    end
+    return
+  end
+  self:OnStartPlayOut()
+  if bNeedAnim then
+    if self.MapType == BigMapEnum then
+      if self.Widget then
+        if self.Widget.Tag_Out then
+          self.TimerType = TimerType.Out
+          self.AccTime = 0
+          self.AnimDuration = self.Widget.Tag_Out:GetEndTime() + 0.2
+          self.Widget:PlayAnimation(self.Widget.Tag_Out)
+          self:RegisterTickEvent()
+        else
+          self:OnPlayOutEnd()
+        end
+      else
+        self:OnPlayOutEnd()
+      end
+    else
+      self:OnPlayOutEnd()
+    end
+  else
+    self:OnPlayOutEnd()
+  end
+end
+function lt_MUI_Icon_Base:OnTick(DeltaTime)
+  if self.AnimDuration then
+    if self.TagInfo then
+      local MapPosX, MapPosY = self.MapViewMgr.MapStatus:PosWorldToMap(self.TagInfo.LocationX, self.TagInfo.LocationY)
+      SPUILib.SetCanvasSlotPosition(self.Widget, MapPosX, MapPosY)
+    end
+    self.AccTime = self.AccTime + DeltaTime
+    if self.AnimDuration <= self.AccTime then
+      if self.TimerType == TimerType.In then
+        self:OnPlayInEnd()
+      else
+        self:OnPlayOutEnd()
+      end
+    end
+  end
+end
+function lt_MUI_Icon_Base:OnStartPlayOut()
+end
+return lt_MUI_Icon_Base
+===== lt_MUI_Icon_Default.txt =====
+local lt_MUI_Icon_Default = _SP.MakeClass("Module/CommonSubModule/SubModule_MapUI/ModuleSystem/IconType/lt_MUI_Icon_Base")
+local RangeImagePath = "/Game/UI/Common/Atlas/Icon/BigMap/bg_map_prompt_03.bg_map_prompt_03"
+local CircleImageNameList = {"Img_Circle_1", "Img_Circle_Inner", "Img_Circle_Outer"}
+local MiniMapEnum = _SP.DataManager.DataEnumTypeConfig.MapType.MiniMap
+local BigMapEnum = _SP.DataManager.DataEnumTypeConfig.MapType.BigMap
+local SPUILib = UE.USPUIFunctionLibrary
+function lt_MUI_Icon_Default:InitWidget(bIsTrack, bNeedAnim)
+  self:ResetWidget()
+  self.IconState = self.MapViewMgr:CreateIconState(self.TagType, self)
+  self:HandleIconPath()
+  self:AddIndoorTag()
+  self.bIsTrack = bIsTrack
+  if self.bIsTrack then
+    SPUILib.SetWidgetVisibility(self.Widget.Panel_Track, UE.ESlateVisibility.SelfHitTestInvisible)
+    self.Widget:PlayAnimation(self.Widget.Map_Loop, 0, 0)
+    if self.MapViewMgr.MapType == BigMapEnum then
+      SPUILib.SetWidgetVisibility(self.Widget.Button_Track, UE.ESlateVisibility.Visible)
+      local BindID = _SP.DelegateEntry:RegisterMulticastCPPDelegate(self.Widget.Button_Track.OnClicked, self.MapViewMgr, self.MapViewMgr.TrackTagOnClick, self.Widget, self.TagInfoWrap.TagInfo.TagType, self.TagInfoWrap.TagInfo.TagID)
+      self.BindID = BindID
+    else
+      SPUILib.SetWidgetVisibility(self.Widget.Button_Track, UE.ESlateVisibility.Collapsed)
+    end
+  else
+    SPUILib.SetWidgetVisibility(self.Widget.Panel_Track, UE.ESlateVisibility.Collapsed)
+    if self.MapViewMgr.MapType == BigMapEnum then
+      SPUILib.SetWidgetVisibility(self.Widget.Button_Track, UE.ESlateVisibility.Visible)
+      local BindID_2 = _SP.DelegateEntry:RegisterMulticastCPPDelegate(self.Widget.Button_Track.OnClicked, self.MapViewMgr, self.MapViewMgr.TagOnClick, self.Widget, self.TagInfoWrap.TagInfo.TagType, self.TagInfoWrap.TagInfo.TagID)
+      self.BindID = BindID_2
+    else
+      SPUILib.SetWidgetVisibility(self.Widget.Button_Track, UE.ESlateVisibility.Collapsed)
+    end
+  end
+  self:PlayIn(bNeedAnim)
+  self:HandleScale()
+  if self.MapType == MiniMapEnum then
+    SPUILib.SetRenderTransformAngle(self.Widget, self.MapViewMgr:GetTargetRotation())
+  else
+    SPUILib.SetRenderTransformAngle(self.Widget, 0)
+  end
+end
+function lt_MUI_Icon_Default:RefreshWidget(bIsTrack)
+  if bIsTrack then
+    local InEllipse = self:HandleTrackIndicator()
+    self:HandTrackRangeSize(InEllipse)
+  else
+    self:HandRangeSize()
+    SPUILib.SetCanvasSlotPosition(self.Widget, self.TagInfoWrap.MapPosX, self.TagInfoWrap.MapPosY)
+  end
+end
+function lt_MUI_Icon_Default:OnDestroy()
+  if self.MapType == BigMapEnum then
+    if self.BindID then
+      _SP.DelegateEntry:UnRegisterCppDelegate(self.BindID)
+    end
+  end
+  if self.IconState then
+    self.IconState:OnDestroy()
+  end
+  if self.TagInfoWrap.TagInfo.IndoorID then
+    self.MapViewMgr.IndoorUIMgr:RemoveTagInFloor(self.TagInfoWrap.TagInfo.IndoorID, self)
+  end
+  if self.bIsTrack then
+    self.MapViewMgr:SetTrackTagWidget(self.TagInfoWrap.TagInfo.TagType, self.TagInfoWrap.TagInfo.TagID, nil)
+  else
+    self.MapViewMgr:SetTagWidget(self.TagInfoWrap.TagInfo.TagType, self.TagInfoWrap.TagInfo.TagID, nil)
+  end
+  self.Widget = nil
+end
+function lt_MUI_Icon_Default:ResetWidget()
+  self.Widget.Panel_Select:SetVisibility(UE.ESlateVisibility.Collapsed)
+  self:ResetRange()
+  self:ResetNum()
+end
+function lt_MUI_Icon_Default:ResetNum()
+  if self.Widget then
+    if self.Widget.Panel_Num then
+      SPUILib.SetWidgetVisibility(self.Widget.Panel_Num, UE.ESlateVisibility.Collapsed)
+    end
+    if self.Widget.Txt_Num then
+      self.Widget.Txt_Num:SetText("")
+    end
+    return
+  end
+end
+function lt_MUI_Icon_Default:OnIconSelected()
+  if self.IconState then
+    self.IconState:OnIconSelected()
+  end
+end
+function lt_MUI_Icon_Default:OnIconUnSelected()
+  if self.IconState then
+    self.IconState:OnIconUnSelected()
+  end
+end
+function lt_MUI_Icon_Default:HandleScale()
+  local ScaleValue = 1
+  local ScaleValue_2
+  if self.MapType == BigMapEnum then
+    ScaleValue_2 = self.MapSys:GetTagTypeConfig(self.TagType).ScaleInBigMap
+  else
+    ScaleValue_2 = self.MapSys:GetTagTypeConfig(self.TagType).ScaleInMiniMap
+  end
+  if not ScaleValue_2 then
+    ScaleValue_2 = 1
+  end
+  SPUILib.SetScaleBoxUserSpecifiedScale(self.Widget.IconScaleBox, ScaleValue_2)
+end
+function lt_MUI_Icon_Default:IsCircleRangeStyle()
+  local Cfg = self.MapSys:GetTagTypeConfig(self.TagType)
+  local MapRangeStyle = Cfg and Cfg.RangeStyle or nil or _SP.DataManager.DataEnumTypeConfig.MapRangeStyle.Default
+  return MapRangeStyle ~= _SP.DataManager.DataEnumTypeConfig.MapRangeStyle.Default
+end
+function lt_MUI_Icon_Default:SetRangePanelVisibility(bShow)
+  if self.Widget then
+    if self.Widget.Panel_Range then
+      local Visibility = bShow and UE.ESlateVisibility.SelfHitTestInvisible or UE.ESlateVisibility.Collapsed
+      SPUILib.SetWidgetVisibility(self.Widget.Panel_Range, Visibility)
+      if bShow then
+        local bUseCircle = self:IsCircleRangeStyle()
+        if bUseCircle then
+          self:SetRangeImageVisibility(false)
+          self:SetCircleRangeVisibility(true)
+          if 0 < (self.CacheRangeX or 0) then
+            if 0 < (self.CacheRangeY or 0) then
+              self:SetCircleRangeSize()
+            end
+          end
+        else
+          self:SetCircleRangeVisibility(false)
+          self:SetRangeImageVisibility(true)
+          SPUILib.SetCanvasSlotSize(self.Widget.Image_Range, self.CacheRangeX, self.CacheRangeY)
+        end
+        return
+      end
+      return
+    end
+    return
+  end
+end
+function lt_MUI_Icon_Default:SetCircleRangeVisibility(bShow)
+  if self.Widget then
+    local Visibility = bShow and UE.ESlateVisibility.SelfHitTestInvisible or UE.ESlateVisibility.Collapsed
+    for _k0, ImageName in ipairs(CircleImageNameList) do
+      local ImageWidget = self.Widget[ImageName]
+      if ImageWidget then
+        SPUILib.SetWidgetVisibility(ImageWidget, Visibility)
+      end
+    end
+    return
+  end
+end
+function lt_MUI_Icon_Default:SetRangeImageVisibility(bShow)
+  if self.Widget then
+    if self.Widget.Image_Range then
+      SPUILib.SetWidgetVisibility(self.Widget.Image_Range, bShow and UE.ESlateVisibility.SelfHitTestInvisible or UE.ESlateVisibility.Collapsed)
+      return
+    end
+    return
+  end
+end
+function lt_MUI_Icon_Default:SetCircleRangeSize()
+  if self.Widget then
+    for _k0, ImageName in ipairs(CircleImageNameList) do
+      local ImageWidget = self.Widget[ImageName]
+      if ImageWidget then
+        SPUILib.SetCanvasSlotSize(ImageWidget, self.CacheRangeX, self.CacheRangeY)
+      end
+    end
+    return
+  end
+end
+function lt_MUI_Icon_Default:HandRangeSize()
+  local bNeedShowRange = self.TagInfoWrap.TagInfo.bNeedShowRange
+  if bNeedShowRange == nil then
+    self:ResetRange()
+    self.CacheRangeX = 0
+    self.CacheRangeY = 0
+    return
+  end
+  if bNeedShowRange == false then
+    self:ResetRange()
+    self.CacheRangeX = 0
+    self.CacheRangeY = 0
+    return
+  end
+  local RangeX, RangeY, _v0, _v1, _v2
+  if self.TagInfoWrap.RangeX == 0 then
+    if self.TagInfoWrap.RangeY == 0 then
+      self:ResetRange()
+      self.CacheRangeX = 0
+      self.CacheRangeY = 0
+      return
+    end
+    if not self.CacheRangeX then
+      self.CacheRangeX = 0
+      self.CacheRangeY = 0
+    end
+    RangeX = self.TagInfoWrap.RangeX
+    RangeY = self.TagInfoWrap.RangeY
+    if self.CacheRangeX == RangeX then
+      if self.CacheRangeY == RangeY then
+        return
+      end
+      self.CacheRangeX = RangeX
+      self.CacheRangeY = RangeY
+      self:SetRangePanelVisibility(true)
+      _v0 = SPUILib.SetWidgetVisibility
+      _v1 = self.Widget.Panel_IconWrap
+      _v2 = self.MapType == BigMapEnum and UE.ESlateVisibility.SelfHitTestInvisible or UE.ESlateVisibility.Collapsed
+      _v0(_v1, _v2)
+      self.MapViewMgr.MapUISys:HandleRangeByTagType(self.TagType, self)
+      return
+    end
+    self.CacheRangeX = RangeX
+    self.CacheRangeY = RangeY
+    self:SetRangePanelVisibility(true)
+    _v0 = SPUILib.SetWidgetVisibility
+    _v1 = self.Widget.Panel_IconWrap
+    _v2 = self.MapType == BigMapEnum and UE.ESlateVisibility.SelfHitTestInvisible or UE.ESlateVisibility.Collapsed
+    _v0(_v1, _v2)
+    self.MapViewMgr.MapUISys:HandleRangeByTagType(self.TagType, self)
+    return
+  end
+  if not self.CacheRangeX then
+    self.CacheRangeX = 0
+    self.CacheRangeY = 0
+  end
+  RangeX = self.TagInfoWrap.RangeX
+  RangeY = self.TagInfoWrap.RangeY
+  if self.CacheRangeX == RangeX then
+    if self.CacheRangeY == RangeY then
+      return
+    end
+    self.CacheRangeX = RangeX
+    self.CacheRangeY = RangeY
+    self:SetRangePanelVisibility(true)
+    _v0 = SPUILib.SetWidgetVisibility
+    _v1 = self.Widget.Panel_IconWrap
+    _v2 = self.MapType == BigMapEnum and UE.ESlateVisibility.SelfHitTestInvisible or UE.ESlateVisibility.Collapsed
+    _v0(_v1, _v2)
+    self.MapViewMgr.MapUISys:HandleRangeByTagType(self.TagType, self)
+    return
+  end
+  self.CacheRangeX = RangeX
+  self.CacheRangeY = RangeY
+  self:SetRangePanelVisibility(true)
+  _v0 = SPUILib.SetWidgetVisibility
+  _v1 = self.Widget.Panel_IconWrap
+  _v2 = self.MapType == BigMapEnum and UE.ESlateVisibility.SelfHitTestInvisible or UE.ESlateVisibility.Collapsed
+  _v0(_v1, _v2)
+  self.MapViewMgr.MapUISys:HandleRangeByTagType(self.TagType, self)
+end
+function lt_MUI_Icon_Default:HandTrackRangeSize(InEllipse)
+  local bNeedShowRange = self.TagInfoWrap.TagInfo.bNeedShowRange
+  if bNeedShowRange == nil then
+    self:ResetRange()
+    self.CacheRangeX = 0
+    self.CacheRangeY = 0
+    self.CacheInEllipse = nil
+    self.CacheNeedCloseTrack = nil
+    return
+  end
+  if bNeedShowRange == false then
+    self:ResetRange()
+    self.CacheRangeX = 0
+    self.CacheRangeY = 0
+    self.CacheInEllipse = nil
+    self.CacheNeedCloseTrack = nil
+    return
+  end
+  local RangeX, RangeY, _v0, _v1, _v2
+  if self.TagInfoWrap.RangeX == 0 then
+    if self.TagInfoWrap.RangeY == 0 then
+      self:ResetRange()
+      self.CacheRangeX = 0
+      self.CacheRangeY = 0
+      self.CacheInEllipse = nil
+      self.CacheNeedCloseTrack = nil
+      return
+    end
+    if not self.CacheRangeX then
+      self.CacheRangeX = 0
+      self.CacheRangeY = 0
+      self.CacheInEllipse = nil
+      self.CacheNeedCloseTrack = nil
+    end
+    RangeX = self.TagInfoWrap.RangeX
+    RangeY = self.TagInfoWrap.RangeY
+    if self.CacheRangeX == RangeX then
+      if self.CacheRangeY == RangeY then
+        if self.CacheInEllipse == InEllipse then
+          if self.CacheNeedCloseTrack == self.TagInfo.bNeedCloseTrack then
+            return
+          end
+          self.CacheRangeX = RangeX
+          self.CacheRangeY = RangeY
+          self.CacheInEllipse = InEllipse
+          self.CacheNeedCloseTrack = self.TagInfo.bNeedCloseTrack
+          if self.MapType == BigMapEnum then
+            if InEllipse then
+              self:SetRangePanelVisibility(true)
+              SPUILib.SetWidgetVisibility(self.Widget.Panel_IconWrap, UE.ESlateVisibility.SelfHitTestInvisible)
+            else
+              self:SetRangePanelVisibility(false)
+              SPUILib.SetWidgetVisibility(self.Widget.Panel_IconWrap, UE.ESlateVisibility.SelfHitTestInvisible)
+            end
+          else
+            self:SetRangePanelVisibility(false)
+            _v0 = SPUILib.SetWidgetVisibility
+            _v1 = self.Widget.Panel_IconWrap
+            _v2 = self.TagInfo.bNeedCloseTrack and UE.ESlateVisibility.Collapsed or UE.ESlateVisibility.SelfHitTestInvisible
+            _v0(_v1, _v2)
+          end
+          self.MapViewMgr.MapUISys:HandleRangeByTagType(self.TagType, self)
+          return
+        end
+        self.CacheRangeX = RangeX
+        self.CacheRangeY = RangeY
+        self.CacheInEllipse = InEllipse
+        self.CacheNeedCloseTrack = self.TagInfo.bNeedCloseTrack
+        if self.MapType == BigMapEnum then
+          if InEllipse then
+            self:SetRangePanelVisibility(true)
+            SPUILib.SetWidgetVisibility(self.Widget.Panel_IconWrap, UE.ESlateVisibility.SelfHitTestInvisible)
+          else
+            self:SetRangePanelVisibility(false)
+            SPUILib.SetWidgetVisibility(self.Widget.Panel_IconWrap, UE.ESlateVisibility.SelfHitTestInvisible)
+          end
+        else
+          self:SetRangePanelVisibility(false)
+          _v0 = SPUILib.SetWidgetVisibility
+          _v1 = self.Widget.Panel_IconWrap
+          _v2 = self.TagInfo.bNeedCloseTrack and UE.ESlateVisibility.Collapsed or UE.ESlateVisibility.SelfHitTestInvisible
+          _v0(_v1, _v2)
+        end
+        self.MapViewMgr.MapUISys:HandleRangeByTagType(self.TagType, self)
+        return
+      end
+      self.CacheRangeX = RangeX
+      self.CacheRangeY = RangeY
+      self.CacheInEllipse = InEllipse
+      self.CacheNeedCloseTrack = self.TagInfo.bNeedCloseTrack
+      if self.MapType == BigMapEnum then
+        if InEllipse then
+          self:SetRangePanelVisibility(true)
+          SPUILib.SetWidgetVisibility(self.Widget.Panel_IconWrap, UE.ESlateVisibility.SelfHitTestInvisible)
+        else
+          self:SetRangePanelVisibility(false)
+          SPUILib.SetWidgetVisibility(self.Widget.Panel_IconWrap, UE.ESlateVisibility.SelfHitTestInvisible)
+        end
+      else
+        self:SetRangePanelVisibility(false)
+        _v0 = SPUILib.SetWidgetVisibility
+        _v1 = self.Widget.Panel_IconWrap
+        _v2 = self.TagInfo.bNeedCloseTrack and UE.ESlateVisibility.Collapsed or UE.ESlateVisibility.SelfHitTestInvisible
+        _v0(_v1, _v2)
+      end
+      self.MapViewMgr.MapUISys:HandleRangeByTagType(self.TagType, self)
+      return
+    end
+    self.CacheRangeX = RangeX
+    self.CacheRangeY = RangeY
+    self.CacheInEllipse = InEllipse
+    self.CacheNeedCloseTrack = self.TagInfo.bNeedCloseTrack
+    if self.MapType == BigMapEnum then
+      if InEllipse then
+        self:SetRangePanelVisibility(true)
+        SPUILib.SetWidgetVisibility(self.Widget.Panel_IconWrap, UE.ESlateVisibility.SelfHitTestInvisible)
+      else
+        self:SetRangePanelVisibility(false)
+        SPUILib.SetWidgetVisibility(self.Widget.Panel_IconWrap, UE.ESlateVisibility.SelfHitTestInvisible)
+      end
+    else
+      self:SetRangePanelVisibility(false)
+      _v0 = SPUILib.SetWidgetVisibility
+      _v1 = self.Widget.Panel_IconWrap
+      _v2 = self.TagInfo.bNeedCloseTrack and UE.ESlateVisibility.Collapsed or UE.ESlateVisibility.SelfHitTestInvisible
+      _v0(_v1, _v2)
+    end
+    self.MapViewMgr.MapUISys:HandleRangeByTagType(self.TagType, self)
+    return
+  end
+  if not self.CacheRangeX then
+    self.CacheRangeX = 0
+    self.CacheRangeY = 0
+    self.CacheInEllipse = nil
+    self.CacheNeedCloseTrack = nil
+  end
+  RangeX = self.TagInfoWrap.RangeX
+  RangeY = self.TagInfoWrap.RangeY
+  if self.CacheRangeX == RangeX then
+    if self.CacheRangeY == RangeY then
+      if self.CacheInEllipse == InEllipse then
+        if self.CacheNeedCloseTrack == self.TagInfo.bNeedCloseTrack then
+          return
+        end
+        self.CacheRangeX = RangeX
+        self.CacheRangeY = RangeY
+        self.CacheInEllipse = InEllipse
+        self.CacheNeedCloseTrack = self.TagInfo.bNeedCloseTrack
+        if self.MapType == BigMapEnum then
+          if InEllipse then
+            self:SetRangePanelVisibility(true)
+            SPUILib.SetWidgetVisibility(self.Widget.Panel_IconWrap, UE.ESlateVisibility.SelfHitTestInvisible)
+          else
+            self:SetRangePanelVisibility(false)
+            SPUILib.SetWidgetVisibility(self.Widget.Panel_IconWrap, UE.ESlateVisibility.SelfHitTestInvisible)
+          end
+        else
+          self:SetRangePanelVisibility(false)
+          _v0 = SPUILib.SetWidgetVisibility
+          _v1 = self.Widget.Panel_IconWrap
+          _v2 = self.TagInfo.bNeedCloseTrack and UE.ESlateVisibility.Collapsed or UE.ESlateVisibility.SelfHitTestInvisible
+          _v0(_v1, _v2)
+        end
+        self.MapViewMgr.MapUISys:HandleRangeByTagType(self.TagType, self)
+        return
+      end
+      self.CacheRangeX = RangeX
+      self.CacheRangeY = RangeY
+      self.CacheInEllipse = InEllipse
+      self.CacheNeedCloseTrack = self.TagInfo.bNeedCloseTrack
+      if self.MapType == BigMapEnum then
+        if InEllipse then
+          self:SetRangePanelVisibility(true)
+          SPUILib.SetWidgetVisibility(self.Widget.Panel_IconWrap, UE.ESlateVisibility.SelfHitTestInvisible)
+        else
+          self:SetRangePanelVisibility(false)
+          SPUILib.SetWidgetVisibility(self.Widget.Panel_IconWrap, UE.ESlateVisibility.SelfHitTestInvisible)
+        end
+      else
+        self:SetRangePanelVisibility(false)
+        _v0 = SPUILib.SetWidgetVisibility
+        _v1 = self.Widget.Panel_IconWrap
+        _v2 = self.TagInfo.bNeedCloseTrack and UE.ESlateVisibility.Collapsed or UE.ESlateVisibility.SelfHitTestInvisible
+        _v0(_v1, _v2)
+      end
+      self.MapViewMgr.MapUISys:HandleRangeByTagType(self.TagType, self)
+      return
+    end
+    self.CacheRangeX = RangeX
+    self.CacheRangeY = RangeY
+    self.CacheInEllipse = InEllipse
+    self.CacheNeedCloseTrack = self.TagInfo.bNeedCloseTrack
+    if self.MapType == BigMapEnum then
+      if InEllipse then
+        self:SetRangePanelVisibility(true)
+        SPUILib.SetWidgetVisibility(self.Widget.Panel_IconWrap, UE.ESlateVisibility.SelfHitTestInvisible)
+      else
+        self:SetRangePanelVisibility(false)
+        SPUILib.SetWidgetVisibility(self.Widget.Panel_IconWrap, UE.ESlateVisibility.SelfHitTestInvisible)
+      end
+    else
+      self:SetRangePanelVisibility(false)
+      _v0 = SPUILib.SetWidgetVisibility
+      _v1 = self.Widget.Panel_IconWrap
+      _v2 = self.TagInfo.bNeedCloseTrack and UE.ESlateVisibility.Collapsed or UE.ESlateVisibility.SelfHitTestInvisible
+      _v0(_v1, _v2)
+    end
+    self.MapViewMgr.MapUISys:HandleRangeByTagType(self.TagType, self)
+    return
+  end
+  self.CacheRangeX = RangeX
+  self.CacheRangeY = RangeY
+  self.CacheInEllipse = InEllipse
+  self.CacheNeedCloseTrack = self.TagInfo.bNeedCloseTrack
+  if self.MapType == BigMapEnum then
+    if InEllipse then
+      self:SetRangePanelVisibility(true)
+      SPUILib.SetWidgetVisibility(self.Widget.Panel_IconWrap, UE.ESlateVisibility.SelfHitTestInvisible)
+    else
+      self:SetRangePanelVisibility(false)
+      SPUILib.SetWidgetVisibility(self.Widget.Panel_IconWrap, UE.ESlateVisibility.SelfHitTestInvisible)
+    end
+  else
+    self:SetRangePanelVisibility(false)
+    _v0 = SPUILib.SetWidgetVisibility
+    _v1 = self.Widget.Panel_IconWrap
+    _v2 = self.TagInfo.bNeedCloseTrack and UE.ESlateVisibility.Collapsed or UE.ESlateVisibility.SelfHitTestInvisible
+    _v0(_v1, _v2)
+  end
+  self.MapViewMgr.MapUISys:HandleRangeByTagType(self.TagType, self)
+end
+function lt_MUI_Icon_Default:ResetRange()
+  if self.Widget.Panel_IconWrap then
+    SPUILib.SetWidgetVisibility(self.Widget.Panel_IconWrap, UE.ESlateVisibility.SelfHitTestInvisible)
+  end
+  if self.Widget.Panel_Range then
+    SPUILib.SetWidgetVisibility(self.Widget.Panel_Range, UE.ESlateVisibility.Collapsed)
+  end
+end
+function lt_MUI_Icon_Default:AddIndoorTag()
+  if self.TagInfoWrap.TagInfo.IndoorID then
+    self.MapViewMgr.IndoorUIMgr:AddTagInFloor(self.TagInfoWrap.TagInfo.IndoorID, self)
+  end
+end
+function lt_MUI_Icon_Default:HandleTrackIndicator()
+  local PosX = nil
+  local PosY = nil
+  local TagInfo = self.TagInfoWrap.TagInfo
+  if self.MapType == MiniMapEnum then
+    local _v0, _v1, _v2, _v3 = self.MapViewMgr.MapView:CalcEllipseIndicator(TagInfo.LocationX, TagInfo.LocationY)
+    PosY = _v3
+    PosX = _v2
+    self.TrackTargetAngle = _v1
+    self.TrackInEllipse = _v0
+  elseif self.MapType == BigMapEnum then
+    local _v4, _v5, _v6, _v7 = self.MapViewMgr.MapView:CalcRectIndicator(TagInfo.LocationX, TagInfo.LocationY)
+    self.TrackTargetAngle = _v7
+    PosY = _v6
+    PosX = _v5
+    self.TrackInEllipse = _v4
+  end
+  self.TrackTargetAngle = self.TrackTargetAngle or 0
+  local _v8 = SPUILib.SetWidgetVisibility
+  local _v9 = self.Widget.Panel_Arrow
+  local _v10
+  if self.TrackInEllipse then
+    _v10 = UE.ESlateVisibility.Collapsed or UE.ESlateVisibility.SelfHitTestInvisible
+  else
+    _v10 = self.MapType == MiniMapEnum and UE.ESlateVisibility.Collapsed or UE.ESlateVisibility.SelfHitTestInvisible
+  end
+  _v8(_v9, _v10)
+  SPUILib.SetWidgetVisibility(self.Widget.Panel_Track, UE.ESlateVisibility.SelfHitTestInvisible)
+  if self.TrackInEllipse then
+    SPUILib.SetCanvasSlotPosition(self.Widget, self.TagInfoWrap.MapPosX, self.TagInfoWrap.MapPosY)
+  else
+    SPUILib.SetCanvasSlotPosition(self.Widget, PosX, PosY)
+  end
+  SPUILib.SetRenderTransformAngle(self.Widget.Panel_Arrow, self.TrackTargetAngle - 90)
+  return self.TrackInEllipse
+end
+function lt_MUI_Icon_Default:HandleIconPath()
+  SPUILib.SetWidgetVisibility(self.Widget, UE.ESlateVisibility.Collapsed)
+  self.IconState:InitState()
+end
+function lt_MUI_Icon_Default:OnIconStateIconLoaded()
+  SPUILib.SetWidgetVisibility(self.Widget, UE.ESlateVisibility.SelfHitTestInvisible)
+end
+function lt_MUI_Icon_Default:OnLoadRange(IconObject)
+  self:SetRangeImage(IconObject)
+end
+function lt_MUI_Icon_Default:SetRangeImage(IconObject)
+  if self.Widget then
+    if self.Widget:IsValid() then
+      self.Widget.Image_Range:SetBrushFromTexture(IconObject)
+      SPUILib.SetCanvasSlotSize(self.Widget.Image_Range, self.CacheRangeX, self.CacheRangeY)
+      return
+    end
+    return
+  end
+end
+function lt_MUI_Icon_Default:OnStartPlayOut()
+  if self.IconState then
+    if self.IconState.OnIconStartPlayOut then
+      self.IconState:OnIconStartPlayOut()
+    end
+  end
+end
+return lt_MUI_Icon_Default
+===== lt_MUI_Icon_Indoor.txt =====
+local lt_MUI_Icon_Indoor = _SP.MakeClass("Module/CommonSubModule/SubModule_MapUI/ModuleSystem/IconType/lt_MUI_Icon_Base")
+local SPUILib = UE.USPUIFunctionLibrary
+local ImagePathList = {}
+local CoordXList = {}
+local CoordYList = {}
+function lt_MUI_Icon_Indoor:InitWidget()
+  self:ResetWidget()
+  self.OriginSizeX = nil
+  self.OriginSizeY = nil
+  self.CurNewScaleX = nil
+  self.CurNewScaleY = nil
+  self.CurFloorID = nil
+  self.CurPixelRate = nil
+  self.FloorHandleMap = {}
+  self.LoadingFloorID = nil
+  SPUILib.SetWidgetVisibility(self.Widget, UE.ESlateVisibility.Collapsed)
+  self.MapUIModule = self.MapViewMgr.MapUIModule
+  self.IndoorModule = self.MapSys:GetOtherSubModule("IndoorModule")
+  self.IndoorID = self.TagInfoWrap.TagInfo.TagID
+  self.MapViewMgr.IndoorUIMgr:AddIndoorTag(self.IndoorID, self)
+end
+function lt_MUI_Icon_Indoor:OnDestroy()
+  for FloorID, Handle in pairs(self.FloorHandleMap) do
+    self.MapViewMgr.IconLoader:ReleaseHandle(Handle)
+    self.FloorHandleMap[FloorID] = nil
+  end
+  self.Widget.ImageTileView:ClearTiles()
+  self.MapViewMgr.IndoorUIMgr:RemoveIndoorTag(self.TagInfoWrap.TagInfo.TagID)
+  self.MapViewMgr:SetTagWidget(self.TagInfoWrap.TagInfo.TagType, self.TagInfoWrap.TagInfo.TagID, nil)
+end
+function lt_MUI_Icon_Indoor:RefreshWidget()
+  self:AdjustIndoorImageScale()
+  SPUILib.SetCanvasSlotPosition(self.Widget, self.TagInfoWrap.MapPosX, self.TagInfoWrap.MapPosY)
+end
+function lt_MUI_Icon_Indoor:ResetWidget()
+  self.Widget.ImageTileView:ClearTiles()
+  self.Widget.ImageTileView:SetRenderOpacity(1)
+end
+function lt_MUI_Icon_Indoor:ShowFloor(FloorID)
+  if self.IndoorModule then
+    self:UnSetCurFloor()
+    self.CurFloorID = FloorID
+    self:LoadFloorImages(FloorID)
+    return
+  end
+end
+function lt_MUI_Icon_Indoor:LoadFloorImages(FloorID)
+  if self.LoadingFloorID == FloorID then
+    return
+  end
+  if self.LoadingFloorID then
+    local OldHandle = self.FloorHandleMap[self.LoadingFloorID]
+    if OldHandle then
+      self.MapViewMgr.IconLoader:ReleaseHandle(OldHandle)
+      self.FloorHandleMap[self.LoadingFloorID] = nil
+    end
+    self.LoadingFloorID = nil
+  end
+  _SP.SPUtil.ResetTable(ImagePathList)
+  _SP.SPUtil.ResetTable(CoordXList)
+  _SP.SPUtil.ResetTable(CoordYList)
+  local FloorTileMap = self.IndoorModule:GetFloorTileMap(FloorID)
+  local Handle
+  if FloorTileMap then
+    local FloorCfg = self.IndoorModule:GetFloorCfg(FloorID)
+    local TileImagePath = self.IndoorModule:GetFloorTileImagePath(FloorID)
+    for Row = 0, FloorCfg.TileRowNum - 1 do
+      for Col = 0, FloorCfg.TileColNum - 1 do
+        local TileID = self.IndoorModule:GetFloorTileID(FloorID, Row, Col)
+        if TileID then
+          if TileID ~= 0 then
+            ImagePathList[#ImagePathList + 1] = string.format(TileImagePath, TileID, TileID)
+            CoordXList[#CoordXList + 1] = Col
+            CoordYList[#CoordYList + 1] = Row
+          end
+        end
+      end
+    end
+    if #ImagePathList == 0 then
+      _SP.Logger.LogError("lt_MUI_Icon_Indoor:LoadFloorImages empty tiles, FloorID: %q", FloorID)
+      return
+    end
+    self.LoadingFloorID = FloorID
+    Handle = self.MapViewMgr.IconLoader:LoadIconList(ImagePathList, self, self.OnLoadIndoorImage, FloorID)
+    if Handle then
+      self.FloorHandleMap[FloorID] = Handle
+    else
+      self.LoadingFloorID = nil
+    end
+    return
+  end
+  local ImagePath = self.IndoorModule:GetFloorImagePath(FloorID, self.MapType)
+  if ImagePath then
+    if ImagePath == "" then
+      _SP.Logger.LogError("lt_MUI_Icon_Indoor:LoadFloorImages no ImagePath, FloorID: %q", FloorID)
+      return
+    end
+    local _v0 = ImagePathList
+    local _v1 = CoordXList
+    CoordYList[1] = 0
+    _v1[1] = 0
+    _v0[1] = ImagePath
+    if #ImagePathList == 0 then
+      _SP.Logger.LogError("lt_MUI_Icon_Indoor:LoadFloorImages empty tiles, FloorID: %q", FloorID)
+      return
+    end
+    self.LoadingFloorID = FloorID
+    Handle = self.MapViewMgr.IconLoader:LoadIconList(ImagePathList, self, self.OnLoadIndoorImage, FloorID)
+    if Handle then
+      self.FloorHandleMap[FloorID] = Handle
+    else
+      self.LoadingFloorID = nil
+    end
+    return
+  end
+  _SP.Logger.LogError("lt_MUI_Icon_Indoor:LoadFloorImages no ImagePath, FloorID: %q", FloorID)
+end
+function lt_MUI_Icon_Indoor:UnSetCurFloor()
+  self.CurFloorID = nil
+  self.CurNewScaleY = nil
+  self.CurNewScaleX = nil
+end
+function lt_MUI_Icon_Indoor:AdjustIndoorImageScale()
+  if self.OriginSizeX then
+    if self.CurPixelRate then
+      local MapScale = self.MapViewMgr.MapView:GetScaleValue()
+      local MapPixelRate = self.MapViewMgr.MapView:GetPixelSizeRate()
+      local PixelRateDelta = MapPixelRate / self.CurPixelRate
+      local NewSizeX = self.OriginSizeX * MapScale / PixelRateDelta
+      local NewSizeY = self.OriginSizeY * MapScale / PixelRateDelta
+      local NewScaleX = NewSizeX / self.OriginSizeX
+      local NewScaleY = NewSizeY / self.OriginSizeY
+      if self.CurNewScaleX == NewScaleX then
+        if self.CurNewScaleY == NewScaleY then
+          return
+        end
+        self.CurNewScaleY = NewScaleY
+        self.CurNewScaleX = NewScaleX
+        SPUILib.SetRenderScale(self.Widget.Panel_Icon, NewScaleX, NewScaleY)
+        SPUILib.SetCanvasSlotAutoSize(self.Widget, false)
+        SPUILib.SetCanvasSlotSize(self.Widget, NewSizeX, NewSizeY)
+        return
+      end
+      self.CurNewScaleY = NewScaleY
+      self.CurNewScaleX = NewScaleX
+      SPUILib.SetRenderScale(self.Widget.Panel_Icon, NewScaleX, NewScaleY)
+      SPUILib.SetCanvasSlotAutoSize(self.Widget, false)
+      SPUILib.SetCanvasSlotSize(self.Widget, NewSizeX, NewSizeY)
+      return
+    end
+    return
+  end
+end
+function lt_MUI_Icon_Indoor:OnLoadIndoorImage(IconObjectList, FloorID)
+  if self.LoadingFloorID == FloorID then
+    self.LoadingFloorID = nil
+    if self.CurFloorID == FloorID then
+      local ImageSize = self.IndoorModule:GetFloorImageSize(FloorID, self.MapType)
+      local FloorTileMap = self.IndoorModule:GetFloorTileMap(FloorID)
+      local TileSize = FloorTileMap and self.IndoorModule:GetFloorTileSize(FloorID) or ImageSize
+      local ImageTileView = self.Widget.ImageTileView
+      ImageTileView:ClearTiles()
+      ImageTileView:SetTileSize(TileSize.x, TileSize.y)
+      ImageTileView:SetTotalSize(ImageSize.x, ImageSize.y)
+      for Index = 1, #CoordXList do
+        local IconObject = IconObjectList and IconObjectList[Index]
+        if IconObject then
+          ImageTileView:AddTile(CoordXList[Index], CoordYList[Index], IconObject)
+        else
+          local Col = CoordXList[Index]
+          local Row = CoordYList[Index]
+          local TileID = self.IndoorModule:GetFloorTileID(FloorID, Row, Col)
+          _SP.Logger.LogError("lt_MUI_Icon_Indoor:OnLoadIndoorImage missing tile, FloorID: %q, TileID: %q, Col: %q, Row: %q, Path: %q", FloorID, TileID, Col, Row, ImagePathList[Index])
+        end
+      end
+      local _v0 = ImageSize.x
+      self.OriginSizeY = ImageSize.y
+      self.OriginSizeX = _v0
+      self.CurPixelRate = self.IndoorModule:GetFloorPixelSizeRate(FloorID, self.MapType)
+      self.CurNewScaleY = nil
+      self.CurNewScaleX = nil
+      SPUILib.SetWidgetVisibility(self.Widget, UE.ESlateVisibility.SelfHitTestInvisible)
+      self:AdjustIndoorImageScale()
+      for OldFloorID, Handle in pairs(self.FloorHandleMap) do
+        if OldFloorID ~= FloorID then
+          self.MapViewMgr.IconLoader:ReleaseHandle(Handle)
+          self.FloorHandleMap[OldFloorID] = nil
+        end
+      end
+      self.MapViewMgr.MapUIModule.Delegate_FloorLoadFinish:Broadcast(FloorID)
+      return
+    end
+    return
+  end
+end
+function lt_MUI_Icon_Indoor:PlayFloorIn()
+  if self.bHasFadeIn then
+    return
+  end
+  self.Widget:PlayAnimation(self.Widget.Floor_In)
+  self.bHasFadeIn = true
+end
+function lt_MUI_Icon_Indoor:PlayFloorOut()
+  self.Widget:PlayAnimation(self.Widget.Floor_Out)
+end
+function lt_MUI_Icon_Indoor:LeaveIndoor()
+  self:UnSetCurFloor()
+  self:PlayFloorOut()
+  self.bHasFadeIn = nil
+end
+return lt_MUI_Icon_Indoor
+===== lt_MUI_Icon_Monster.txt =====
+local lt_MUI_Icon_Monster = _SP.MakeClass("Module/CommonSubModule/SubModule_MapUI/ModuleSystem/IconType/lt_MUI_Icon_Base")
+local SPUILib = UE.USPUIFunctionLibrary
+local AttackWarningNone = UE.ESPAttackWarningType.None
+local AttackWarningYellow = UE.ESPAttackWarningType.AttackWarningYellow
+local AttackWarningRed = UE.ESPAttackWarningType.AttackWarningRed
+local TempWarnColor = nil
+local WarnR = nil
+local WarnG = nil
+local WarnB = nil
+local WarnA = nil
+function lt_MUI_Icon_Monster:InitWidget(bIsTrack, bNeedAnim)
+  self.bIsTrack = bIsTrack
+  self.MonsterIconColorMap = self.MapViewMgr.MapUISys:TrySetMonsterIconColors(self.Widget.ImageColor)
+  self.BattleRadarModule = _SP.ModuleManager.CurrentModule:GetSubModule("BattleRadar")
+  self.BattleRadarUIModule = _SP.ModuleManager.CurrentModule:GetSubModule("BattleRadarUI")
+  self.BigMonsterIconScale = self.BattleRadarUIModule:GetBigMonsterIconScale()
+  self.AttackWarningType = AttackWarningNone
+  self.CacheTrackInEllipse = nil
+  self.CacheAtkAlertInEllipse = nil
+  self.CacheAtkAlertType = nil
+  self.CacheAtkAlertAnimName = nil
+  self.CacheAtkAlertAnimLoop = nil
+  self.bAfterStopAnim = false
+  self:HandleScale()
+end
+function lt_MUI_Icon_Monster:RefreshWidget(bIsTrack)
+  if self.bAfterStopAnim then
+    self.bAfterStopAnim = false
+    self:UpdateColorState()
+  end
+  local InEllipse = self:HandleTrackIndicator()
+  local NewAttackWarningType = self.BattleRadarModule:GetMonsterAttackWarningType(self.TagInfoWrap.TagInfo.TagID)
+  if NewAttackWarningType ~= self.AttackWarningType then
+    self.AttackWarningType = NewAttackWarningType
+  end
+  if self.CacheAtkAlertInEllipse == InEllipse then
+    if self.CacheAtkAlertType ~= self.AttackWarningType then
+      self.CacheAtkAlertInEllipse = InEllipse
+      self.CacheAtkAlertType = self.AttackWarningType
+      self:HandleAttackWarningType()
+    end
+  else
+    self.CacheAtkAlertInEllipse = InEllipse
+    self.CacheAtkAlertType = self.AttackWarningType
+    self:HandleAttackWarningType()
+  end
+end
+function lt_MUI_Icon_Monster:OnDestroy()
+  if self.bIsTrack then
+    self.MapViewMgr:SetTrackTagWidget(self.TagType, self.TagID, nil)
+  else
+    self.MapViewMgr:SetTagWidget(self.TagType, self.TagID, nil)
+  end
+  self:StopAttackAlertAni()
+end
+function lt_MUI_Icon_Monster:HandleAttackWarningType()
+  if self.Widget then
+    local bHasAttack = self.AttackWarningType == AttackWarningYellow and true or self.AttackWarningType == AttackWarningRed
+    self:ResetWidgetComponents(self.InEllipse)
+    if self.InEllipse then
+      self:SetImgCircleVisible(bHasAttack)
+      if self.AttackWarningType == AttackWarningYellow then
+        self:PlayAttackAlertAni("Skill_Yellow_In", false)
+        SPUILib.SetCanvasSlotZOrder(self.Widget, 1)
+      elseif self.AttackWarningType == AttackWarningRed then
+        self:PlayAttackAlertAni("Skill_Red_In", false)
+        SPUILib.SetCanvasSlotZOrder(self.Widget, 2)
+      else
+        SPUILib.SetCanvasSlotZOrder(self.Widget, 0)
+        self:StopAttackAlertAni()
+        self.bAfterStopAnim = true
+        self.CacheAtkAlertAnimName = nil
+        self.CacheAtkAlertAnimLoop = nil
+      end
+    else
+      self:SetImgLightVisible(bHasAttack)
+      if self.AttackWarningType == AttackWarningYellow then
+        self:PlayAttackAlertAni("Skill_Yellow_Loop", true)
+        SPUILib.SetCanvasSlotZOrder(self.Widget, 1)
+      elseif self.AttackWarningType == AttackWarningRed then
+        self:PlayAttackAlertAni("Skill_Red_Loop", true)
+        SPUILib.SetCanvasSlotZOrder(self.Widget, 2)
+      else
+        SPUILib.SetCanvasSlotZOrder(self.Widget, 0)
+        self:StopAttackAlertAni()
+        self.bAfterStopAnim = true
+        self.CacheAtkAlertAnimName = nil
+        self.CacheAtkAlertAnimLoop = nil
+      end
+    end
+    if not self.bAfterStopAnim then
+      self:UpdateColorState()
+    end
+    return
+  end
+end
+function lt_MUI_Icon_Monster:UpdateColorState()
+  TempWarnColor = self.MonsterIconColorMap[self.AttackWarningType]
+  if TempWarnColor then
+    local _v0 = TempWarnColor[1]
+    local _v1 = TempWarnColor[2]
+    local _v2 = TempWarnColor[3]
+    WarnA = TempWarnColor[4]
+    WarnB = _v2
+    WarnG = _v1
+    WarnR = _v0
+    SPUILib.SetImageColorAndOpacity(self.Widget.Img_Circle, WarnR, WarnG, WarnB, WarnA)
+    SPUILib.SetImageColorAndOpacity(self.Widget.Img_Point, WarnR, WarnG, WarnB, WarnA)
+    SPUILib.SetImageColorAndOpacity(self.Widget.Img_Light, WarnR, WarnG, WarnB, WarnA)
+    SPUILib.SetImageColorAndOpacity(self.Widget.Img_Line, WarnR, WarnG, WarnB, WarnA)
+  end
+  self:ResetWidgetComponents(self.InEllipse)
+end
+function lt_MUI_Icon_Monster:ResetWidgetComponents(InEllipse)
+  if self.Widget then
+    SPUILib.SetRenderOpacity(self.Widget.Img_Line, InEllipse and 0 or 1)
+    SPUILib.SetRenderOpacity(self.Widget.Img_Point, InEllipse and 1 or 0)
+    SPUILib.SetRenderOpacity(self.Widget.Img_Light, 0)
+    SPUILib.SetRenderOpacity(self.Widget.Img_Circle, 0)
+    return
+  end
+end
+function lt_MUI_Icon_Monster:HandleTrackIndicator()
+  local PosX = nil
+  local PosY = nil
+  local TagInfo = self.TagInfoWrap.TagInfo
+  local _v0, _v1, _v2, _v3 = self.MapViewMgr.MapView:CalcEllipseIndicator(TagInfo.LocationX, TagInfo.LocationY)
+  local PosY_2 = _v3
+  local PosX_2 = _v2
+  self.TargetAngle = _v1
+  self.InEllipse = _v0
+  if self.CacheTrackInEllipse == nil then
+    self.CacheTrackInEllipse = self.InEllipse
+    self:SwitchShowState(self.InEllipse)
+  elseif self.CacheTrackInEllipse ~= self.InEllipse then
+    self.CacheTrackInEllipse = self.InEllipse
+    self:SwitchShowState(self.InEllipse)
+  end
+  if self.InEllipse then
+    SPUILib.SetCanvasSlotPosition(self.Widget, self.TagInfoWrap.MapPosX, self.TagInfoWrap.MapPosY)
+  else
+    self.TargetAngle = self.TargetAngle or 0
+    SPUILib.SetCanvasSlotPosition(self.Widget, PosX_2, PosY_2)
+    SPUILib.SetRenderTransformAngle(self.Widget.Panel_Light, self.TargetAngle + 90)
+  end
+  return self.InEllipse
+end
+function lt_MUI_Icon_Monster:SwitchShowState(InEllipse)
+  if InEllipse then
+    SPUILib.SetRenderOpacity(self.Widget.Panel_Light, 0)
+    SPUILib.SetRenderOpacity(self.Widget.Panel_Point, 1)
+  else
+    SPUILib.SetRenderOpacity(self.Widget.Panel_Light, 1)
+    SPUILib.SetRenderOpacity(self.Widget.Panel_Point, 0)
+  end
+end
+function lt_MUI_Icon_Monster:HandleScale()
+  if self.BattleRadarModule:GetMonsterType(self.TagInfoWrap.TagInfo.TagID) == UE.ESP_MonsterType.Normal then
+    SPUILib.SetRenderScale(self.Widget.Panel_Point, 1, 1)
+    SPUILib.SetRenderScale(self.Widget.Panel_Light, 1, 1)
+  else
+    SPUILib.SetRenderScale(self.Widget.Panel_Point, self.BigMonsterIconScale, self.BigMonsterIconScale)
+    SPUILib.SetRenderScale(self.Widget.Panel_Light, self.BigMonsterIconScale, self.BigMonsterIconScale)
+  end
+end
+function lt_MUI_Icon_Monster:SetImgLightVisible(bVisible)
+  if self.Widget then
+    SPUILib.SetRenderOpacity(self.Widget.Img_Light, bVisible and 1 or 0)
+    return
+  end
+end
+function lt_MUI_Icon_Monster:SetImgCircleVisible(bVisible)
+  if self.Widget then
+    SPUILib.SetRenderOpacity(self.Widget.Img_Circle, bVisible and 1 or 0)
+    return
+  end
+end
+function lt_MUI_Icon_Monster:PlayAttackAlertAni(AnimName, bLoop)
+  if self.Widget then
+    local Anim
+    if self.CacheAtkAlertAnimName == AnimName then
+      if self.CacheAtkAlertAnimLoop == bLoop then
+        return
+      end
+      self.CacheAtkAlertAnimName = AnimName
+      self.CacheAtkAlertAnimLoop = bLoop
+      Anim = self.Widget[AnimName]
+      if Anim then
+        if bLoop then
+          self.Widget:PlayAnimation(Anim, 0, 0)
+        else
+          self.Widget:PlayAnimation(Anim)
+        end
+        return
+      end
+      return
+    end
+    self.CacheAtkAlertAnimName = AnimName
+    self.CacheAtkAlertAnimLoop = bLoop
+    Anim = self.Widget[AnimName]
+    if Anim then
+      if bLoop then
+        self.Widget:PlayAnimation(Anim, 0, 0)
+      else
+        self.Widget:PlayAnimation(Anim)
+      end
+      return
+    end
+    return
+  end
+end
+function lt_MUI_Icon_Monster:StopAttackAlertAni()
+  if self.Widget then
+    self.Widget:StopAllAnimations()
+    return
+  end
+end
+return lt_MUI_Icon_Monster
