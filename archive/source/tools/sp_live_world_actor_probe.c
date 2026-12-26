@@ -167,6 +167,74 @@ static bool read_fname_text(FNamePool *pool, uint32_t entry_id, char *out, size_
     return written > 0;
 }
 
+
+static void probe_fname_allocator_layout(task_t task, uint64_t candidate_base,
+                                         uint32_t offset, const char *source,
+                                         uint32_t *matches) {
+    uint32_t current_block = 0;
+    uint32_t current_cursor = 0;
+    uint64_t first_block = 0;
+
+    uint64_t allocator = candidate_base + offset;
+    if (!read_u32(task, allocator + 8, &current_block) ||
+        !read_u32(task, allocator + 12, &current_cursor) ||
+        !read_u64(task, allocator + 16, &first_block)) return;
+
+    if (current_block >= MAX_FNAME_BLOCKS || current_cursor == 0 ||
+        current_cursor > FNAME_BLOCK_SIZE || !valid_ptr(first_block)) return;
+
+    uint16_t header = 0;
+    bool header_read = read_remote(task, first_block, &header, sizeof(header));
+    uint32_t length = header >> 6;
+    bool wide = (header & 1U) != 0;
+    char first_name[96] = {0};
+    bool name_read = false;
+
+    if (header_read && length > 0 && length <= 64) {
+        uint32_t payload_bytes = length * (wide ? 2U : 1U);
+        uint8_t payload[128] = {0};
+        if (payload_bytes <= sizeof(payload) &&
+            read_remote(task, first_block + 2, payload, payload_bytes)) {
+            size_t written = 0;
+            for (uint32_t i = 0; i < length && written + 1 < sizeof(first_name); i++) {
+                uint32_t ch = wide
+                    ? ((uint32_t)payload[i * 2U] | ((uint32_t)payload[i * 2U + 1U] << 8))
+                    : payload[i];
+                first_name[written++] = (ch >= 32 && ch <= 126) ? (char)ch : '?';
+            }
+            first_name[written] = '\0';
+            name_read = written > 0;
+        }
+    }
+
+    printf("FNAME_LAYOUT_CANDIDATE source=%s base=0x%llX offset=0x%X block=%u cursor=0x%X first_block=0x%llX header_read=%s header=0x%04X first_name=%s none_match=%s\n",
+           source, (unsigned long long)candidate_base, offset,
+           current_block, current_cursor, (unsigned long long)first_block,
+           header_read ? "YES" : "NO", header,
+           name_read ? first_name : "<unreadable>",
+           (name_read && strcmp(first_name, "None") == 0) ? "YES" : "NO");
+    (*matches)++;
+}
+
+static void diagnose_fname_layouts(task_t task, uint64_t registry) {
+    uint64_t indirect = 0;
+    uint32_t matches = 0;
+    bool indirect_read = read_u64(task, registry, &indirect);
+    printf("FNAME_REGISTRY_FIRST_QWORD readable=%s value=0x%llX valid_pointer=%s\n",
+           indirect_read ? "YES" : "NO", (unsigned long long)indirect,
+           (indirect_read && valid_ptr(indirect)) ? "YES" : "NO");
+
+    for (uint32_t offset = 0; offset <= 0x200; offset += 8) {
+        probe_fname_allocator_layout(task, registry, offset, "direct", &matches);
+        if (indirect_read && valid_ptr(indirect)) {
+            probe_fname_allocator_layout(task, indirect, offset, "indirect", &matches);
+        }
+    }
+
+    printf("FNAME_LAYOUT_SCAN matches=%u scanned_offsets=65 indirect_base=%s\n",
+           matches, (indirect_read && valid_ptr(indirect)) ? "YES" : "NO");
+}
+
 static bool init_fname_pool(task_t task, uint64_t registry, FNamePool *pool) {
     uint32_t current_block = 0;
     uint32_t current_cursor = 0;
@@ -640,6 +708,7 @@ int main(int argc, char **argv) {
            (engine_slot_read && valid_ptr(engine_probe)) ? "YES" : "NO");
 
     diagnose_fname_pool(task, fname_registry);
+    diagnose_fname_layouts(task, fname_registry);
 
     FNamePool pool;
     if (!init_fname_pool(task, fname_registry, &pool)) {
