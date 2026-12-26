@@ -408,7 +408,7 @@ try
     var selectedCells = new List<CellCandidate>();
     selectedCells.AddRange(containingCells);
     foreach (var candidate in cells
-        .Where(cell => !selectedCells.Contains(cell))
+        .Where(cell => !double.IsPositiveInfinity(cell.DistanceSquared) && !selectedCells.Contains(cell))
         .OrderBy(cell => cell.DistanceSquared)
         .Take(12))
     {
