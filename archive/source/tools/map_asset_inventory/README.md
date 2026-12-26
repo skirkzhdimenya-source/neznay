@@ -31,10 +31,11 @@ Download and run from the existing Mac workspace:
     KEY_FILE="$HOME/neznay/archive/data/AES_Key.txt"
     test -f "$KEY_FILE"
     REPORT="$HOME/SilverPalaceMapInventory/world_partition_safe_probe/WorldPartitionSafeProbe_$(date +%Y%m%d_%H%M%S).txt"
-    dotnet run -v:q --project WorldPartitionSafeCellProbe.csproj -- "$KEY_FILE" "$REPORT"
+    dotnet build WorldPartitionSafeCellProbe.csproj -v:q -p:CUE4PARSE_SKIP_NATIVE=true
+    dotnet run --no-build --project WorldPartitionSafeCellProbe.csproj -- "$KEY_FILE" "$REPORT"
     printf 'REPORT=%s\n' "$REPORT"
 
-The helper source has been committed and checked against the pinned CUE4Parse API and fixture tests. It has **not yet been built or run on the user's Mac**. Return the terminal output and the generated report. The output path is timestamped; an existing report is never overwritten.
+The project is intentionally built with `CUE4PARSE_SKIP_NATIVE=true`: the CUE4Parse project defines this switch to skip its optional CMake native build. The current cell/actor scan does not decompress ACL animation tracks, so this native library is not needed for this pass. The helper source has been committed and checked against the pinned CUE4Parse API and fixture tests. It has **not yet been built or run on the user's Mac**. Return the terminal output and the generated report. The output path is timestamped; an existing report is never overwritten.
 
 ## Review the existing World Partition actor inventory
 
