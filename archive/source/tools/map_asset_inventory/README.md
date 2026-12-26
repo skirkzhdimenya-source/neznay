@@ -18,15 +18,15 @@ Source files:
 - \`chest_probe/WorldPartitionSafeCellProbe.cs\`
 - \`chest_probe/WorldPartitionSafeCellProbe.csproj\`
 
-The probe reads \`~/neznay/archive/data/AES_Key.txt\` dynamically. The current file includes one zero-GUID Default row; it validates that row with \`TestAesKey\` against the exact PlayCover Extern UTOC before submitting it to the provider. It does not use \`All342.txt\` and never prints key bytes. It intentionally excludes every container path containing \`1.0.0.33-001\`, matching the current research scope.
+The probe reads \`~/neznay/archive/data/AES_Key.txt\` dynamically. The current file includes one zero-GUID Default row; it validates that row with \`TestAesKey\` against the exact PlayCover Extern UTOC before submitting it to the provider. It does not use \`All342.txt\` and never prints key bytes. It registers the eight known Main World map UTOCs plus PlayCover global, Extern, LogicRes, TableData, and Project sources. It intentionally excludes every container path containing \`1.0.0.33-001\`, matching the current research scope.
 
 Download and run from the existing Mac workspace:
 
     set -e
     mkdir -p "$HOME/SilverPalaceMapInventory/chest_probe" "$HOME/SilverPalaceMapInventory/world_partition_safe_probe"
     cd "$HOME/SilverPalaceMapInventory/chest_probe"
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/0dd5e7f0307d03a014fd38bd781c622d959e59ed/archive/source/tools/map_asset_inventory/chest_probe/WorldPartitionSafeCellProbe.csproj" -o WorldPartitionSafeCellProbe.csproj
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/0dd5e7f0307d03a014fd38bd781c622d959e59ed/archive/source/tools/map_asset_inventory/chest_probe/WorldPartitionSafeCellProbe.cs" -o WorldPartitionSafeCellProbe.cs
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/c1a8363f03523dd3d6d705440f18b498295796a0/archive/source/tools/map_asset_inventory/chest_probe/WorldPartitionSafeCellProbe.csproj" -o WorldPartitionSafeCellProbe.csproj
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/c1a8363f03523dd3d6d705440f18b498295796a0/archive/source/tools/map_asset_inventory/chest_probe/WorldPartitionSafeCellProbe.cs" -o WorldPartitionSafeCellProbe.cs
     test "$(git -C "$HOME/CUE4Parse" rev-parse HEAD)" = "a7e32148515693b0ec6debe4ca69141e2ca8b78c"
     KEY_FILE="$HOME/neznay/archive/data/AES_Key.txt"
     test -f "$KEY_FILE"
