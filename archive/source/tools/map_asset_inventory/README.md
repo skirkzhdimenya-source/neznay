@@ -12,7 +12,9 @@ This directory contains read-only helpers for reviewing previously extracted Sil
 
 Target position already supplied by the user: \`(63577, 98120, 36434)\`. The saved \`DT_WorldSubRegionDataTable\` maps its XY to regional ID \`100001002006\`; this is not itself a World Partition cell ID.
 
-The focused probe follows the parent map's actual World Partition runtime hash, selects cells by recorded 3D bounds containing the target plus up to 12 nearest bounded cells, loads their \`LevelStreaming.WorldAsset\` packages, and inspects real \`ULevel.Actors\` root-component positions. It does not search map icons/MapTag, infer actors from \`WorldCollectObjTable\`, inspect process memory, or create/read a core dump.
+The probe follows the parent map's actual World Partition runtime hash, loads selected \`LevelStreaming.WorldAsset\` packages, and inspects \`ULevel.Actors\`. The first run (2026-12-26 19:34) loaded 389 cell worlds and scanned 2,531 \`AActor\` objects, but the two smallest target-containing MainGrid cells exposed a major gap: cell \`4EBJUCKSBGF2VQB4K58V320WV\` had 62 actor indices but only one typed \`AActor\`; cell \`3HXNH23TTOIH1CHV4RP3O2Z8D\` had 30 indices but only two typed \`AActor\` objects. The old probe silently skipped the other entries. It found no confirmed safe. Its nearby candidates were a post-process volume and a generic \`StaticMeshActor9\` whose mesh asset was not yet printed. Three semantic-name hits were Bellboy \`Opendoor\` animation props, not a confirmed safe.
+ 
+The current source revision expands every actor index in small target-containing cells through generic \`UObject\` loading, reports unresolved references and class/export names, tries to read root transforms even from generic objects, and emits \`StaticMesh\` / \`SkeletalMesh\` asset paths. It also tightens name matching to avoid substring false positives such as \`BlockVehicle\` and \`Opendoor\`. This is still a static content probe, not proof of the actor currently streamed in the live game. It does not search map icons/MapTag, infer actors from \`WorldCollectObjTable\`, inspect process memory, or create/read a core dump.
 
 Source files:
 - \`chest_probe/WorldPartitionSafeCellProbe.cs\`
@@ -25,7 +27,7 @@ Download and run from the existing Mac workspace:
     set -e
     mkdir -p "$HOME/SilverPalaceMapInventory/chest_probe" "$HOME/SilverPalaceMapInventory/world_partition_safe_probe"
     cd "$HOME/SilverPalaceMapInventory/chest_probe"
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/7b60ab678330eacedbbb64f275299cc38cce3001/archive/source/tools/map_asset_inventory/chest_probe/WorldPartitionSafeCellProbe.csproj" -o WorldPartitionSafeCellProbe.csproj
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/5e5b4f8483c5b554c1370deb87d87470ad3575a3/archive/source/tools/map_asset_inventory/chest_probe/WorldPartitionSafeCellProbe.csproj" -o WorldPartitionSafeCellProbe.csproj
     curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/7b60ab678330eacedbbb64f275299cc38cce3001/archive/source/tools/map_asset_inventory/chest_probe/WorldPartitionSafeCellProbe.cs" -o WorldPartitionSafeCellProbe.cs
     test "$(git -C "$HOME/CUE4Parse" rev-parse HEAD)" = "a7e32148515693b0ec6debe4ca69141e2ca8b78c"
     KEY_FILE="$HOME/neznay/archive/data/AES_Key.txt"
@@ -35,7 +37,7 @@ Download and run from the existing Mac workspace:
     dotnet run --no-build --project WorldPartitionSafeCellProbe.csproj -- "$KEY_FILE" "$REPORT"
     printf 'REPORT=%s\n' "$REPORT"
 
-The project is intentionally built with `CUE4PARSE_SKIP_NATIVE=true`: the CUE4Parse project defines this switch to skip its optional CMake native build. The current cell/actor scan does not decompress ACL animation tracks, so this native library is not needed for this pass. The helper source has been committed and checked against the pinned CUE4Parse API and fixture tests. It has **not yet been built or run on the user's Mac**. Return the terminal output and the generated report. The output path is timestamped; an existing report is never overwritten.
+The project is intentionally built with \`CUE4PARSE_SKIP_NATIVE=true\`: CUE4Parse defines this switch to skip its optional CMake native build. The scanner does not decompress ACL animation tracks. The current source was checked against the pinned CUE4Parse API; the first revision did build and run on the user's Mac, while this expanded actor-index revision still requires a local build and run. The report is saved to the path shown in terminal output; the helper does not use \`pbcopy\` or the clipboard. Transfer completed reports through \`skirkzhdimenya-source/SpMap\` under \`transfer/world_partition_safe_probe/\`, preserving both raw and filtered reports.
 
 ## Review the existing World Partition actor inventory
 
