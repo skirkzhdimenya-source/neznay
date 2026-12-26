@@ -186,6 +186,50 @@ static bool init_fname_pool(task_t task, uint64_t registry, FNamePool *pool) {
            strcmp(none_name, "None") == 0;
 }
 
+static void diagnose_fname_pool(task_t task, uint64_t registry) {
+    uint32_t current_block = 0;
+    uint32_t current_cursor = 0;
+    uint64_t first_block = 0;
+    uint16_t first_header = 0;
+    bool block_read = read_u32(task, registry + FNAME_ALLOCATOR_OFFSET + 8, &current_block);
+    bool cursor_read = read_u32(task, registry + FNAME_ALLOCATOR_OFFSET + 12, &current_cursor);
+    bool first_block_read = read_u64(task, registry + FNAME_BLOCKS_OFFSET, &first_block);
+    bool header_read = false;
+    bool none_read = false;
+    char first_name[128] = {0};
+
+    if (first_block_read && valid_ptr(first_block)) {
+        header_read = read_remote(task, first_block, &first_header, sizeof(first_header));
+        if (header_read) {
+            uint32_t length = first_header >> 6;
+            bool wide = (first_header & 1U) != 0;
+            uint32_t payload_bytes = length * (wide ? 2U : 1U);
+            if (length > 0 && length <= 64 && payload_bytes <= 128) {
+                uint8_t payload[128] = {0};
+                if (read_remote(task, first_block + 2, payload, payload_bytes)) {
+                    size_t written = 0;
+                    for (uint32_t i = 0; i < length && written + 1 < sizeof(first_name); i++) {
+                        uint32_t ch = wide
+                            ? ((uint32_t)payload[i * 2U] | ((uint32_t)payload[i * 2U + 1U] << 8))
+                            : payload[i];
+                        first_name[written++] = (ch >= 32 && ch <= 126) ? (char)ch : '?';
+                    }
+                    first_name[written] = '\0';
+                    none_read = written > 0;
+                }
+            }
+        }
+    }
+
+    printf("FNAME_DIAG registry=0x%llX allocator_read=%s block=%u cursor=0x%X blocks_read=%s first_block=0x%llX header_read=%s first_header=0x%04X first_name=%s none_match=%s\n",
+           (unsigned long long)registry,
+           block_read ? "YES" : "NO", current_block, current_cursor,
+           first_block_read ? "YES" : "NO", (unsigned long long)first_block,
+           header_read ? "YES" : "NO", first_header,
+           none_read ? first_name : "<unreadable>",
+           (none_read && strcmp(first_name, "None") == 0) ? "YES" : "NO");
+}
+
 static bool read_object_names(FNamePool *pool, uint64_t object,
                               UObjectHeader *header, char *object_name,
                               size_t object_capacity, char *class_name,
@@ -587,6 +631,14 @@ int main(int argc, char **argv) {
     printf("RUNTIME_GAMEENGINE_SLOT=0x%llX\n", (unsigned long long)engine_slot);
     printf("RUNTIME_FNAME_REGISTRY=0x%llX\n", (unsigned long long)fname_registry);
     printf("SLIDE=0x%llX\n", (unsigned long long)slide);
+
+    uint64_t engine_probe = 0;
+    bool engine_slot_read = read_u64(task, engine_slot, &engine_probe);
+    printf("GAMEENGINE_SLOT_CHECK readable=%s value=0x%llX valid_pointer=%s\n",
+           engine_slot_read ? "YES" : "NO", (unsigned long long)engine_probe,
+           (engine_slot_read && valid_ptr(engine_probe)) ? "YES" : "NO");
+
+    diagnose_fname_pool(task, fname_registry);
 
     FNamePool pool;
     if (!init_fname_pool(task, fname_registry, &pool)) {
