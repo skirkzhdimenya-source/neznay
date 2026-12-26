@@ -189,3 +189,39 @@ Unresolved:
 - A per-marker 50% opacity operation is not yet confirmed. The next read-only IDA trace targets the add/remove callbacks, slot pool callback, their callers, and reflected opacity/color methods.
 
 Research script: `handoff/ida/20261226_collected_chest_tag_widget_trace.py`.
+
+## 13. Lua marker-widget path for collected-chest ghosts (2026-12-26)
+
+### Collection status parameter semantics
+
+- `s_BW_CO_CollectionUISystem:GetMiniMapTagData(InCollectionID, bCheckStatus)` reads `StaticItemInfo = WorldCollectionSystem:GetStaticItemInfo(InCollectionID)` and its `status` field.
+- Bytecode control flow confirms that `bCheckStatus == true` performs `Util.IsCompletedStatus(StaticItemInfo.status)` and returns nil for completed objects; `false` skips this completed-status filter. Thus `GetMiniMapTagData(id, false)` is the correct data lookup for a collected marker.
+- The stock `SetCollectionObjectMapTag` calls `GetMiniMapTagData(id, true)`, so simply routing a ghost through the unmodified setter will still filter completed entries. The ghost path must build/submit TagParam itself or use a wrapper with an explicit status-check flag.
+- `GetMiniMapTagData` uses `GetStaticItemInfo` and reads `status` from the returned static item record; this establishes the required status field is part of the static lookup result. Missing-record behavior still needs a runtime counter for far/unloaded targets.
+
+### Data propagation and reuse
+
+- `s_CSM_M_Map:SetTagData` merges new `TagParam` into an existing queued cache item's `TagParam` via `SPUtil.MergeTable`. Any custom marker flag must therefore be explicitly written as both `true` and `false`; omitting it on later ordinary updates can leave a stale value.
+- `lt_Common_Map_TagInfo:UpdateParam` copies every key/value from `TagParam` into the TagInfo instance using `pairs(Param)`. A custom `bSPGhost` field therefore propagates into TagInfo without a native struct change.
+- `s_CSM_M_Map:MakeTagInfoWrap` reuses a wrapper from `TagWrapPool` and writes the current `TagInfo` into `TagInfoWrap.TagInfo`. The wrapper itself is cached by MapType/TagSign.
+
+### Identified Lua UI files
+
+- Main map-view manager: `map_lua_priority/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_Common_MapUI_MapViewMgr.luac`. Its string table names `TryCreateAndInitTagWidget`, `RefreshTag`, `HandleTagWrapRelease`, `GetTagWidget`, `SetTagWidget`, and `TagWidgetTable`; it is the central creation/refresh/pooling path for map tag widgets. This module does not appear in the literal `TagInfoWrap|QueryBigMapTagData` grep list because its strings use the manager/pool method names instead.
+- Base marker widget: `ui_map_script_container_probe_upstream_7d38ec3/ScriptRelease_PAK_SilverPalace_Content_ScriptBytecode_MOBILE_lt_MUI_Icon_Base.luac`. Strings include `TagInfoWrap`, `TagInfo`, `WidgetParent`, `AddTagChildWidget`, `RemoveTagChildWidget`, and widget creation/visibility methods.
+- Likely default marker widget: `..._lt_MUI_Icon_Default.luac`. It extends `lt_MUI_Icon_Base`, receives `TagInfoWrap`, and exposes `RefreshWidget`, `ResetWidget`, `SetTagWidget`, and icon state methods. Confirm the TagIconType-to-class mapping by decompiling MapViewMgr before editing.
+- Other marker classes found by literal TagInfoWrap search: `lt_MUI_Icon_CircleRange`, `lt_MUI_Icon_Indoor`, `lt_MUI_Icon_Landmark`, `lt_MUI_Icon_Monster`, `lt_MUI_Icon_Region`, `lt_MUI_Icon_SubRegion`, `lt_MUI_Icon_ViewIcon`, `lt_MUI_Icon_WantedNPC`, plus `lt_MUI_IconState_Base`, `lt_MUI_IconState_Teleport`, `lt_MUI_IconState_UrbanMemory`, and `lt_MUI_IconState_WantedNPC`.
+- Control/data files found by the same search: `s_CSM_M_Map.luac` (`QueryBigMapTagData`, `GetTagInfoWrap`, `MakeTagInfoWrap`), `lt_Common_Map_WorldMapData.luac`, `lt_Common_MUI_IndoorUIMgr.luac`, and `c_UMG_BigMap_Task_List.luac`.
+- `c_UMG_MiniMap.luac` has `MapViewMgr`, `CanvasPanel_TagPool`, `SetTagParent`, and `BigMapPanel`; `c_UMG_BigMap_Main.luac` calls `BuildBigMapSystemData` and wires MapViewMgr for BigMap. These are controller/host paths, not the marker icon renderer itself.
+
+### Existing opacity API evidence
+
+- `lt_MUI_Icon_Indoor.luac` contains a `SetRenderOpacity` call site (string offset 0x785).
+- `lt_MUI_Icon_Monster.luac` contains `SetImageColorAndOpacity` (0xD02) and `SetRenderOpacity` call sites (0xE93 and 0x11C1). This proves Lua marker widgets can call the opacity APIs, but these are not the target default chest widget.
+- The generic/default marker widget's opacity path has not yet been decompiled. Next step is to decompile `lt_Common_MapUI_MapViewMgr`, `lt_MUI_Icon_Base`, and `lt_MUI_Icon_Default`; use the Indoor/Monster methods only as API-pattern references.
+
+### Literal grep result
+
+The `TagInfoWrap|QueryBigMapTagData` scan returns 18 module filenames (the map module occurs in two scanned source roots): `s_CSM_M_Map`, `c_UMG_BigMap_Task_List`, `lt_Common_Map_WorldMapData`, `lt_Common_MUI_IndoorUIMgr`, `lt_MUI_Icon_Base`, `lt_MUI_Icon_CircleRange`, `lt_MUI_Icon_Default`, `lt_MUI_Icon_Indoor`, `lt_MUI_Icon_Landmark`, `lt_MUI_Icon_Monster`, `lt_MUI_Icon_Region`, `lt_MUI_Icon_SubRegion`, `lt_MUI_Icon_ViewIcon`, `lt_MUI_Icon_WantedNPC`, `lt_MUI_IconState_Base`, `lt_MUI_IconState_Teleport`, `lt_MUI_IconState_UrbanMemory`, and `lt_MUI_IconState_WantedNPC`.
+
+No IDA investigation is currently required for the Lua-side marker opacity path.
