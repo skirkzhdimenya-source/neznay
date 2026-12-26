@@ -221,9 +221,10 @@ static void diagnose_fname_pool(task_t task, uint64_t registry) {
         }
     }
 
-    printf("FNAME_DIAG registry=0x%llX allocator_read=%s block=%u cursor=0x%X blocks_read=%s first_block=0x%llX header_read=%s first_header=0x%04X first_name=%s none_match=%s\n",
+    printf("FNAME_DIAG registry=0x%llX allocator_block_read=%s block=%u allocator_cursor_read=%s cursor=0x%X blocks_read=%s first_block=0x%llX header_read=%s first_header=0x%04X first_name=%s none_match=%s\n",
            (unsigned long long)registry,
-           block_read ? "YES" : "NO", current_block, current_cursor,
+           block_read ? "YES" : "NO", current_block,
+           cursor_read ? "YES" : "NO", current_cursor,
            first_block_read ? "YES" : "NO", (unsigned long long)first_block,
            header_read ? "YES" : "NO", first_header,
            none_read ? first_name : "<unreadable>",
