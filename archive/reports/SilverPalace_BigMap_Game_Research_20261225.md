@@ -166,3 +166,26 @@ Open question: these findings identify VM-owner and locator mechanics, but they 
 ## 12. Earlier target inventory snapshot
 
 An earlier configuration inventory reported 377 target collection objects: 342 ordinary chests, 22 mailboxes and 13 locked chests. This is a dated inventory snapshot, not the later world-wide runtime count. The later static registry enumeration observed 3,531 total records and 469 current target candidates after completion filtering. Do not mix the two counts as if they were measured from the same data set or point in time.
+
+## 12. Collected-chest ghost-marker rendering investigation (2026-12-26)
+
+Confirmed Lua-side facts:
+
+- `lt_Common_Map_TagInfo:UpdateParam` copies every key/value from `Param` into the TagInfo instance using `pairs(Param)`. A custom marker flag can therefore survive the normal TagInfo construction/update path; this alone does not make the renderer use it.
+- `lt_Common_Map_MapLayerBase:SetLayerTagData` creates or updates the TagInfo, stores it in `LayerTags`, registers it in `MapSys.TagUniqueMap`, and updates the MiniMap grid only through the separate `MiniMapTags` path.
+- Collection completion still removes the native map tag through `RemoveCollectionObjectMapTag`; the stock collection path must not be globally suppressed.
+
+Confirmed native UI facts:
+
+- Reflected `/Script/SPGameFramework/MapTagPanel` has `SlotPoolMaxNum` at offset 412 and `SlotPool` at offset 416.
+- Reflected `MapTagPanelSlot` has `LayoutData` at offset 56, `bAutoSize` at 120, `ZOrder` at 124, `TagZOrder` at 128, and a `Parent` property following these fields.
+- `UMapTagPanel` registration binds `AddTagChildWidget` to native callback `sub_106B7D030`, `RemoveTagChildWidget` to `sub_106B7D6B0`, and `SetSlotPoolNum` to `sub_106B7D808`.
+- `UMG_BattleRadarUI_MiniMap_C` exposes `CanvasPanel_TagPool` at offset 904, typed as `MapTagPanel`. This is evidence for the MiniMap widget, not proof that the BigMap uses this exact widget instance/class.
+
+Unresolved:
+
+- The bodies/ABI of `sub_106B7D030`, `sub_106B7D6B0`, and `sub_106B7D808` have not yet been traced in the current IDA report.
+- The current SDK metadata report does not contain a `UMG_BigMap_C` class entry and does not establish the BigMap's concrete `MapTagPanel` owner.
+- A per-marker 50% opacity operation is not yet confirmed. The next read-only IDA trace targets the add/remove callbacks, slot pool callback, their callers, and reflected opacity/color methods.
+
+Research script: `handoff/ida/20261226_collected_chest_tag_widget_trace.py`.
