@@ -1,0 +1,1398 @@
+SILVER PALACE WIDGETPOOL V2 METADATA OWNER RESOLUTION TRACE
+MODE=READ_ONLY_STATIC_IDA_DATABASE
+TIMESTAMP=2026-12-26T16:10:43.980001+01:00
+PURPOSE=Resolve reflected metadata owners by decompiling descriptor callbacks and tracing data references to class registration records.
+INPUT_PATH=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/SilverPalaceClient
+IDA_VERSION=9.4
+IDA_IMAGEBASE=0x100000000
+NO_DEBUGGER=YES
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+IDB_MODIFIED=NO
+RENAMES_OR_PATCHES=NO
+
+====================================================================================
+DATA GROUP NamedEmitterMaterial / MaxPoolSize / PoolPrimeSize
+RANGE=0x10B9E9410..0x10B9E9570 SIZE=0x160
+QWORD ea=0x10B9E9410 value=0x10B9E9398 name=off_10B9E9398 string='' target=NO_FUNCTION
+QWORD ea=0x10B9E9418 value=0x10B9E93D0 name=off_10B9E93D0 string='' target=NO_FUNCTION
+QWORD ea=0x10B9E9420 value=0x1039749C4 name=sub_1039749C4 string='H' target=sub_1039749C4 [0x1039749C4..0x103974A08] size=0x44
+QWORD ea=0x10B9E9428 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10B9E9430 value=0x1039EDA30 name=sub_1039EDA30 string='' target=sub_1039EDA30 [0x1039EDA30..0x1039EDA60] size=0x30
+QWORD ea=0x10B9E9438 value=0x10A2A05E6 name=aNamedemitterma string='NamedEmitterMaterial' target=NO_FUNCTION
+QWORD ea=0x10B9E9440 value=0x10B9E9410 name=off_10B9E9410 string='' target=NO_FUNCTION
+QWORD ea=0x10B9E9448 value=0x800100002 name= string='' target=NO_FUNCTION
+QWORD ea=0x10B9E9450 value=0x100000045 name= string='' target=NO_FUNCTION
+QWORD ea=0x10B9E9458 value=0x10A2A05FB name=aMaxpoolsize string='MaxPoolSize' target=NO_FUNCTION
+QWORD ea=0x10B9E9460 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10B9E9468 value=0x10040000000001 name= string='' target=NO_FUNCTION
+QWORD ea=0x10B9E9470 value=0x4500000006 name= string='' target=NO_FUNCTION
+QWORD ea=0x10B9E9478 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10B9E9480 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10B9E9488 value=0x280001 name= string='' target=NO_FUNCTION
+QWORD ea=0x10B9E9490 value=0x10A2A0607 name=aPoolprimesize string='PoolPrimeSize' target=NO_FUNCTION
+QWORD ea=0x10B9E9498 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10B9E94A0 value=0x10040000000001 name= string='' target=NO_FUNCTION
+QWORD ea=0x10B9E94A8 value=0x4500000006 name= string='' target=NO_FUNCTION
+QWORD ea=0x10B9E94B0 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10B9E94B8 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10B9E94C0 value=0x2C0001 name= string='' target=NO_FUNCTION
+QWORD ea=0x10B9E94C8 value=0x10B9E9458 name=off_10B9E9458 string='' target=NO_FUNCTION
+QWORD ea=0x10B9E94D0 value=0x10B9E9490 name=off_10B9E9490 string='' target=NO_FUNCTION
+QWORD ea=0x10B9E94D8 value=0x1011EB380 name=sub_1011EB380 string='' target=sub_1011EB380 [0x1011EB380..0x1011EB3C4] size=0x44
+QWORD ea=0x10B9E94E0 value=0x1039749C4 name=sub_1039749C4 string='H' target=sub_1039749C4 [0x1039749C4..0x103974A08] size=0x44
+QWORD ea=0x10B9E94E8 value=0x1039EDB24 name=sub_1039EDB24 string='' target=sub_1039EDB24 [0x1039EDB24..0x1039EDBD0] size=0xAC
+QWORD ea=0x10B9E94F0 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10B9E94F8 value=0x10A805184 name=unk_10A805184 string='' target=NO_FUNCTION
+QWORD ea=0x10B9E9500 value=0x10B9E94D8 name=off_10B9E94D8 string='' target=NO_FUNCTION
+QWORD ea=0x10B9E9508 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10B9E9510 value=0x10B9E94C8 name=off_10B9E94C8 string='' target=NO_FUNCTION
+QWORD ea=0x10B9E9518 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10B9E9520 value=0x800A100010002 name= string='' target=NO_FUNCTION
+QWORD ea=0x10B9E9528 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10B9E9530 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10B9E9538 value=0x1039EDC70 name=sub_1039EDC70 string='' target=sub_1039EDC70 [0x1039EDC70..0x1039EDCCC] size=0x5C
+QWORD ea=0x10B9E9540 value=0x1039EDCCC name=sub_1039EDCCC string='' target=sub_1039EDCCC [0x1039EDCCC..0x1039EDD2C] size=0x60
+QWORD ea=0x10B9E9548 value=0x10120146C name=nullsub_1281 string='' target=nullsub_1281 [0x10120146C..0x101201470] size=0x4
+QWORD ea=0x10B9E9550 value=0x10140C658 name=sub_10140C658 string='' target=sub_10140C658 [0x10140C658..0x10140C7C0] size=0x168
+QWORD ea=0x10B9E9558 value=0x10140D300 name=sub_10140D300 string='' target=sub_10140D300 [0x10140D300..0x10140D308] size=0x8
+QWORD ea=0x10B9E9560 value=0x1012011CC name=sub_1012011CC string='' target=sub_1012011CC [0x1012011CC..0x1012011D4] size=0x8
+QWORD ea=0x10B9E9568 value=0x10140F0EC name=sub_10140F0EC string='' target=sub_10140F0EC [0x10140F0EC..0x10140F108] size=0x1C
+XREFS label=NamedEmitterMaterial / MaxPoolSize / PoolPrimeSize anchor target=0x10B9E9410 count=1
+  XREF from=0x10B9E9440 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10B9E9440 value=0x10B9E9410 name=off_10B9E9410 string=''
+XREFS label=NamedEmitterMaterial / MaxPoolSize / PoolPrimeSize anchor target=0x10B9E9418 count=0
+XREFS label=NamedEmitterMaterial / MaxPoolSize / PoolPrimeSize anchor target=0x10B9E9420 count=1
+  XREF from=0x1039EDA10 type=1 owner=sub_1039ED9EC [0x1039ED9EC..0x1039EDA30] size=0x44
+    SOURCE_QWORD ea=0x1039EDA10 value=0x911080219003FFE1 name= string=''
+XREFS label=NamedEmitterMaterial / MaxPoolSize / PoolPrimeSize anchor target=0x10B9E9568 count=0
+
+====================================================================================
+DATA GROUP VATSingleAvatarSystem / MaxPoolSize
+RANGE=0x10C1B01C0..0x10C1B0350 SIZE=0x190
+QWORD ea=0x10C1B01C0 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B01C8 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B01D0 value=0x10001 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B01D8 value=0x10A37D9FA name=aAssignedvatbyc_0 string='AssignedVATByCrowdID_Key' target=NO_FUNCTION
+QWORD ea=0x10C1B01E0 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B01E8 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B01F0 value=0x4500000003 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B01F8 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0200 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0208 value=0x1 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0210 value=0x10A37D9E5 name=aAssignedvatbyc string='AssignedVATByCrowdID' target=NO_FUNCTION
+QWORD ea=0x10C1B0218 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0220 value=0x40000000000000 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0228 value=0x4500000017 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0230 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0238 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0240 value=0x2700001 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0248 value=0x10C1AFDC0 name=off_10C1AFDC0 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0250 value=0x10C1AFE00 name=off_10C1AFE00 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0258 value=0x10C1AFE38 name=off_10C1AFE38 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0260 value=0x10C1AFE70 name=off_10C1AFE70 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0268 value=0x10C1AFEA8 name=off_10C1AFEA8 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0270 value=0x10C1AFEE8 name=off_10C1AFEE8 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0278 value=0x10C1AFF28 name=off_10C1AFF28 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0280 value=0x10C1AFF60 name=off_10C1AFF60 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0288 value=0x10C1AFF98 name=off_10C1AFF98 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0290 value=0x10C1AFFD0 name=off_10C1AFFD0 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0298 value=0x10C1B0008 name=off_10C1B0008 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B02A0 value=0x10C1B0040 name=off_10C1B0040 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B02A8 value=0x10C1B0080 name=off_10C1B0080 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B02B0 value=0x10C1B00B8 name=off_10C1B00B8 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B02B8 value=0x10C1B00F0 name=off_10C1B00F0 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B02C0 value=0x10C1B0130 name=off_10C1B0130 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B02C8 value=0x10C1B0168 name=off_10C1B0168 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B02D0 value=0x10C1B01A0 name=off_10C1B01A0 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B02D8 value=0x10C1B01D8 name=off_10C1B01D8 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B02E0 value=0x10C1B0210 name=off_10C1B0210 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B02E8 value=0x1011EB380 name=sub_1011EB380 string='' target=sub_1011EB380 [0x1011EB380..0x1011EB3C4] size=0x44
+QWORD ea=0x10C1B02F0 value=0x10607FD14 name=SPGameFramework_GetPackageDescriptor string='\x08' target=SPGameFramework_GetPackageDescriptor [0x10607FD14..0x10607FD58] size=0x44
+QWORD ea=0x10C1B02F8 value=0x105CF1A50 name=sub_105CF1A50 string='' target=sub_105CF1A50 [0x105CF1A50..0x105CF1A94] size=0x44
+QWORD ea=0x10C1B0300 value=0x10A37D86B name=aAcquire string='Acquire' target=NO_FUNCTION
+QWORD ea=0x10C1B0308 value=0x105CF1B80 name=sub_105CF1B80 string='' target=sub_105CF1B80 [0x105CF1B80..0x105CF1BC4] size=0x44
+QWORD ea=0x10C1B0310 value=0x10A37D873 name=aCancelacquire string='CancelAcquire' target=NO_FUNCTION
+QWORD ea=0x10C1B0318 value=0x105CF1CB4 name=sub_105CF1CB4 string='' target=sub_105CF1CB4 [0x105CF1CB4..0x105CF1CF8] size=0x44
+QWORD ea=0x10C1B0320 value=0x10A37D892 name=aForcerecycleon string='ForceRecycleOne' target=NO_FUNCTION
+QWORD ea=0x10C1B0328 value=0x105CF1D90 name=sub_105CF1D90 string='' target=sub_105CF1D90 [0x105CF1D90..0x105CF1DD4] size=0x44
+QWORD ea=0x10C1B0330 value=0x10A37D8B2 name=aGetappearancei string='GetAppearanceIDOfInstance' target=NO_FUNCTION
+QWORD ea=0x10C1B0338 value=0x105CF1EA8 name=sub_105CF1EA8 string='' target=sub_105CF1EA8 [0x105CF1EA8..0x105CF1EEC] size=0x44
+QWORD ea=0x10C1B0340 value=0x10A37D8CC name=aGetstats_0 string='GetStats' target=NO_FUNCTION
+QWORD ea=0x10C1B0348 value=0x105CF1F38 name=sub_105CF1F38 string='' target=sub_105CF1F38 [0x105CF1F38..0x105CF1F7C] size=0x44
+XREFS label=VATSingleAvatarSystem / MaxPoolSize anchor target=0x10C1B01C0 count=0
+XREFS label=VATSingleAvatarSystem / MaxPoolSize anchor target=0x10C1B01C8 count=0
+XREFS label=VATSingleAvatarSystem / MaxPoolSize anchor target=0x10C1B01D0 count=0
+XREFS label=VATSingleAvatarSystem / MaxPoolSize anchor target=0x10C1B0348 count=0
+
+====================================================================================
+DATA GROUP NPCCrowdPerformanceConfig / MaxPoolSize
+RANGE=0x10C1B0B10..0x10C1B0D10 SIZE=0x200
+QWORD ea=0x10C1B0B10 value=0x10A37DAB6 name=aVisiblerangera string='VisibleRangeRadius' target=NO_FUNCTION
+QWORD ea=0x10C1B0B18 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0B20 value=0x10000000000005 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0B28 value=0x450000000A name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0B30 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0B38 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0B40 value=0x1 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0B48 value=0x10A32330D name=aCamerafov string='CameraFOV' target=NO_FUNCTION
+QWORD ea=0x10C1B0B50 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0B58 value=0x10000000000005 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0B60 value=0x450000000A name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0B68 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0B70 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0B78 value=0x40001 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0B80 value=0x10A2A05FB name=aMaxpoolsize string='MaxPoolSize' target=NO_FUNCTION
+QWORD ea=0x10C1B0B88 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0B90 value=0x10000000000005 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0B98 value=0x4500000003 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0BA0 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0BA8 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0BB0 value=0x80001 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0BB8 value=0x10A37DAC9 name=aMaxshowcount string='MaxShowCount' target=NO_FUNCTION
+QWORD ea=0x10C1B0BC0 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0BC8 value=0x10000000000005 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0BD0 value=0x4500000003 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0BD8 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0BE0 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0BE8 value=0xC0001 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0BF0 value=0x10A37DAD6 name=aScenariomaxsho string='ScenarioMaxShowCount' target=NO_FUNCTION
+QWORD ea=0x10C1B0BF8 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0C00 value=0x10000000000005 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0C08 value=0x4500000003 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0C10 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0C18 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0C20 value=0x100001 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0C28 value=0x10A37D8FF name=aMaxacquireperf string='MaxAcquirePerFrame' target=NO_FUNCTION
+QWORD ea=0x10C1B0C30 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0C38 value=0x10000000000005 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0C40 value=0x4500000003 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0C48 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0C50 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0C58 value=0x140001 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0C60 value=0x10C1B0B10 name=off_10C1B0B10 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0C68 value=0x10C1B0B48 name=off_10C1B0B48 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0C70 value=0x10C1B0B80 name=off_10C1B0B80 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0C78 value=0x10C1B0BB8 name=off_10C1B0BB8 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0C80 value=0x10C1B0BF0 name=off_10C1B0BF0 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0C88 value=0x10C1B0C28 name=off_10C1B0C28 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0C90 value=0x10607FD14 name=SPGameFramework_GetPackageDescriptor string='\x08' target=SPGameFramework_GetPackageDescriptor [0x10607FD14..0x10607FD58] size=0x44
+QWORD ea=0x10C1B0C98 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0CA0 value=0x105CF2BF8 name=sub_105CF2BF8 string='' target=sub_105CF2BF8 [0x105CF2BF8..0x105CF2C28] size=0x30
+QWORD ea=0x10C1B0CA8 value=0x10A37DAEB name=aNpccrowdperfor string='NPCCrowdPerformanceConfig' target=NO_FUNCTION
+QWORD ea=0x10C1B0CB0 value=0x10C1B0C60 name=off_10C1B0C60 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0CB8 value=0x400180006 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0CC0 value=0x100000045 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0CC8 value=0x10A37DB05 name=aScaleleveltope string='ScaleLevelToPerformanceConfig' target=NO_FUNCTION
+QWORD ea=0x10C1B0CD0 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0CD8 value=0x1 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0CE0 value=0x4500000019 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0CE8 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0CF0 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0CF8 value=0x10001 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B0D00 value=0x105CF2174 name=sub_105CF2174 string='' target=sub_105CF2174 [0x105CF2174..0x105CF21B8] size=0x44
+QWORD ea=0x10C1B0D08 value=0x10A37DB23 name=aScaleleveltope_0 string='ScaleLevelToPerformanceConfig_Key' target=NO_FUNCTION
+XREFS label=NPCCrowdPerformanceConfig / MaxPoolSize anchor target=0x10C1B0B10 count=1
+  XREF from=0x10C1B0C60 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B0C60 value=0x10C1B0B10 name=off_10C1B0B10 string=''
+XREFS label=NPCCrowdPerformanceConfig / MaxPoolSize anchor target=0x10C1B0B18 count=0
+XREFS label=NPCCrowdPerformanceConfig / MaxPoolSize anchor target=0x10C1B0B20 count=0
+XREFS label=NPCCrowdPerformanceConfig / MaxPoolSize anchor target=0x10C1B0D08 count=1
+  XREF from=0x10C1B0D80 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B0D80 value=0x10C1B0D08 name=off_10C1B0D08 string=''
+
+====================================================================================
+DATA GROUP PerformanceConfig / MaxPoolSize
+RANGE=0x10C1B3650..0x10C1B3850 SIZE=0x200
+QWORD ea=0x10C1B3650 value=0x10A37DAB6 name=aVisiblerangera string='VisibleRangeRadius' target=NO_FUNCTION
+QWORD ea=0x10C1B3658 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3660 value=0x10000000000080 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3668 value=0x450000000A name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3670 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3678 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3680 value=0x1 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3688 value=0x10A32330D name=aCamerafov string='CameraFOV' target=NO_FUNCTION
+QWORD ea=0x10C1B3690 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3698 value=0x10000000000080 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B36A0 value=0x450000000A name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B36A8 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B36B0 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B36B8 value=0x40001 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B36C0 value=0x10A2A05FB name=aMaxpoolsize string='MaxPoolSize' target=NO_FUNCTION
+QWORD ea=0x10C1B36C8 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B36D0 value=0x10000000000080 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B36D8 value=0x4500000003 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B36E0 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B36E8 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B36F0 value=0x80001 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B36F8 value=0x10A37DAC9 name=aMaxshowcount string='MaxShowCount' target=NO_FUNCTION
+QWORD ea=0x10C1B3700 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3708 value=0x10000000000080 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3710 value=0x4500000003 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3718 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3720 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3728 value=0xC0001 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3730 value=0x10A37DAD6 name=aScenariomaxsho string='ScenarioMaxShowCount' target=NO_FUNCTION
+QWORD ea=0x10C1B3738 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3740 value=0x10000000000080 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3748 value=0x4500000003 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3750 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3758 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3760 value=0x100001 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3768 value=0x10A37D8FF name=aMaxacquireperf string='MaxAcquirePerFrame' target=NO_FUNCTION
+QWORD ea=0x10C1B3770 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3778 value=0x10000000000080 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3780 value=0x4500000003 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3788 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3790 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3798 value=0x140001 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B37A0 value=0x10C1B3650 name=off_10C1B3650 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B37A8 value=0x10C1B3688 name=off_10C1B3688 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B37B0 value=0x10C1B36C0 name=off_10C1B36C0 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B37B8 value=0x10C1B36F8 name=off_10C1B36F8 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B37C0 value=0x10C1B3730 name=off_10C1B3730 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B37C8 value=0x10C1B3768 name=off_10C1B3768 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B37D0 value=0x105CF35C0 name=sub_105CF35C0 string='' target=sub_105CF35C0 [0x105CF35C0..0x105CF3604] size=0x44
+QWORD ea=0x10C1B37D8 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B37E0 value=0x10A37D8E0 name=aSetperformance_0 string='SetPerformanceConfig' target=NO_FUNCTION
+QWORD ea=0x10C1B37E8 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B37F0 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B37F8 value=0x10C1B37A0 name=off_10C1B37A0 string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3800 value=0x4500180006 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3808 value=0x20401 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3810 value=0x10A267135 name=aBplaying string='bPlaying' target=NO_FUNCTION
+QWORD ea=0x10C1B3818 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3820 value=0x10000000000080 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3828 value=0x450000004C name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3830 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3838 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C1B3840 value=0x100010001 name= string='' target=-[AFSDKSKAdNetwork willUpdateConversionValueWithName:values:] [0x10000FFE8..0x10001009C] size=0xB4
+QWORD ea=0x10C1B3848 value=0x105CF50AC name=sub_105CF50AC string='(' target=sub_105CF50AC [0x105CF50AC..0x105CF50B8] size=0xC
+XREFS label=PerformanceConfig / MaxPoolSize anchor target=0x10C1B3650 count=1
+  XREF from=0x10C1B37A0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B37A0 value=0x10C1B3650 name=off_10C1B3650 string=''
+XREFS label=PerformanceConfig / MaxPoolSize anchor target=0x10C1B3658 count=0
+XREFS label=PerformanceConfig / MaxPoolSize anchor target=0x10C1B3660 count=0
+XREFS label=PerformanceConfig / MaxPoolSize anchor target=0x10C1B3848 count=0
+
+====================================================================================
+DATA GROUP Vehicle metadata / MaxPoolSize
+RANGE=0x10C67E268..0x10C67E3A8 SIZE=0x140
+QWORD ea=0x10C67E268 value=0x10C67DA28 name=off_10C67DA28 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E270 value=0x10C67DA68 name=off_10C67DA68 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E278 value=0x10C67DAA8 name=off_10C67DAA8 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E280 value=0x10C67DAE8 name=off_10C67DAE8 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E288 value=0x10C67DB28 name=off_10C67DB28 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E290 value=0x10C67DB60 name=off_10C67DB60 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E298 value=0x10C67DBA0 name=off_10C67DBA0 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E2A0 value=0x10C67DBD8 name=off_10C67DBD8 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E2A8 value=0x10C67DC10 name=off_10C67DC10 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E2B0 value=0x10C67DC48 name=off_10C67DC48 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E2B8 value=0x10C67DC88 name=off_10C67DC88 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E2C0 value=0x10C67DCC0 name=off_10C67DCC0 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E2C8 value=0x10C67DD00 name=off_10C67DD00 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E2D0 value=0x10C67DD38 name=off_10C67DD38 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E2D8 value=0x10C67DD70 name=off_10C67DD70 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E2E0 value=0x10C67DDB0 name=off_10C67DDB0 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E2E8 value=0x10C67DDF0 name=off_10C67DDF0 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E2F0 value=0x10C67DE30 name=off_10C67DE30 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E2F8 value=0x10C67DE68 name=off_10C67DE68 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E300 value=0x10C67DEA0 name=off_10C67DEA0 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E308 value=0x10C67DED8 name=off_10C67DED8 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E310 value=0x10C67DF10 name=off_10C67DF10 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E318 value=0x10C67DF48 name=off_10C67DF48 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E320 value=0x10C67DF80 name=off_10C67DF80 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E328 value=0x10C67DFB8 name=off_10C67DFB8 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E330 value=0x103E7B620 name=sub_103E7B620 string='' target=sub_103E7B620 [0x103E7B620..0x103E7B664] size=0x44
+QWORD ea=0x10C67E338 value=0x10607FD14 name=SPGameFramework_GetPackageDescriptor string='\x08' target=SPGameFramework_GetPackageDescriptor [0x10607FD14..0x10607FD58] size=0x44
+QWORD ea=0x10C67E340 value=0x1064202E8 name=sub_1064202E8 string='ȋ' target=sub_1064202E8 [0x1064202E8..0x106420398] size=0xB0
+QWORD ea=0x10C67E348 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C67E350 value=0x10A8210C7 name=unk_10A8210C7 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E358 value=0x10C67E330 name=off_10C67E330 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E360 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C67E368 value=0x10C67DFF0 name=off_10C67DFF0 string='' target=NO_FUNCTION
+QWORD ea=0x10C67E370 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C67E378 value=0xA000340002 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C67E380 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C67E388 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C67E390 value=0x1064209A0 name=sub_1064209A0 string='' target=sub_1064209A0 [0x1064209A0..0x1064209A4] size=0x4
+QWORD ea=0x10C67E398 value=0x1064209A4 name=sub_1064209A4 string='' target=sub_1064209A4 [0x1064209A4..0x1064209B8] size=0x14
+QWORD ea=0x10C67E3A0 value=0x10120146C name=nullsub_1281 string='' target=nullsub_1281 [0x10120146C..0x101201470] size=0x4
+XREFS label=Vehicle metadata / MaxPoolSize anchor target=0x10C67E268 count=0
+XREFS label=Vehicle metadata / MaxPoolSize anchor target=0x10C67E270 count=0
+XREFS label=Vehicle metadata / MaxPoolSize anchor target=0x10C67E278 count=0
+XREFS label=Vehicle metadata / MaxPoolSize anchor target=0x10C67E3A0 count=0
+
+====================================================================================
+DATA GROUP Element methods / PoolPrimeSize
+RANGE=0x10C3D70F0..0x10C3D7240 SIZE=0x150
+QWORD ea=0x10C3D70F0 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C3D70F8 value=0x20080000000005 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C3D7100 value=0x4500000003 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C3D7108 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C3D7110 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C3D7118 value=0x5040001 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C3D7120 value=0x10A2A0607 name=aPoolprimesize string='PoolPrimeSize' target=NO_FUNCTION
+QWORD ea=0x10C3D7128 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C3D7130 value=0x20080000000005 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C3D7138 value=0x4500000003 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C3D7140 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C3D7148 value=0x0 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C3D7150 value=0x5080001 name= string='' target=NO_FUNCTION
+QWORD ea=0x10C3D7158 value=0x10C3D6EB0 name=off_10C3D6EB0 string='' target=NO_FUNCTION
+QWORD ea=0x10C3D7160 value=0x10C3D6EF0 name=off_10C3D6EF0 string='' target=NO_FUNCTION
+QWORD ea=0x10C3D7168 value=0x10C3D6F30 name=off_10C3D6F30 string='' target=NO_FUNCTION
+QWORD ea=0x10C3D7170 value=0x10C3D6F70 name=off_10C3D6F70 string='' target=NO_FUNCTION
+QWORD ea=0x10C3D7178 value=0x10C3D6FA8 name=off_10C3D6FA8 string='' target=NO_FUNCTION
+QWORD ea=0x10C3D7180 value=0x10C3D6FE8 name=off_10C3D6FE8 string='' target=NO_FUNCTION
+QWORD ea=0x10C3D7188 value=0x10C3D7028 name=off_10C3D7028 string='' target=NO_FUNCTION
+QWORD ea=0x10C3D7190 value=0x10C3D7068 name=off_10C3D7068 string='' target=NO_FUNCTION
+QWORD ea=0x10C3D7198 value=0x10C3D70A8 name=off_10C3D70A8 string='' target=NO_FUNCTION
+QWORD ea=0x10C3D71A0 value=0x10C3D70E8 name=off_10C3D70E8 string='' target=NO_FUNCTION
+QWORD ea=0x10C3D71A8 value=0x10C3D7120 name=off_10C3D7120 string='' target=NO_FUNCTION
+QWORD ea=0x10C3D71B0 value=0x10503FFDC name=sub_10503FFDC string='\x08*' target=sub_10503FFDC [0x10503FFDC..0x105040020] size=0x44
+QWORD ea=0x10C3D71B8 value=0x10607FD14 name=SPGameFramework_GetPackageDescriptor string='\x08' target=SPGameFramework_GetPackageDescriptor [0x10607FD14..0x10607FD58] size=0x44
+QWORD ea=0x10C3D71C0 value=0x10601E778 name=sub_10601E778 string='' target=sub_10601E778 [0x10601E778..0x10601E7BC] size=0x44
+QWORD ea=0x10C3D71C8 value=0x10A3BD4BC name=aAddtemporalval string='AddTemporalValue' target=NO_FUNCTION
+QWORD ea=0x10C3D71D0 value=0x10601E928 name=sub_10601E928 string='' target=sub_10601E928 [0x10601E928..0x10601E96C] size=0x44
+QWORD ea=0x10C3D71D8 value=0x10A3BD4EB name=aAddtemporalval_0 string='AddTemporalValueByInherentAttr' target=NO_FUNCTION
+QWORD ea=0x10C3D71E0 value=0x10601EA84 name=sub_10601EA84 string='' target=sub_10601EA84 [0x10601EA84..0x10601EAC8] size=0x44
+QWORD ea=0x10C3D71E8 value=0x10A3BD51B name=aChangealleleme string='ChangeAllElementType' target=NO_FUNCTION
+QWORD ea=0x10C3D71F0 value=0x10601EB48 name=sub_10601EB48 string='' target=sub_10601EB48 [0x10601EB48..0x10601EB8C] size=0x44
+QWORD ea=0x10C3D71F8 value=0x10A3BD530 name=aClearallelemen string='ClearAllElement' target=NO_FUNCTION
+QWORD ea=0x10C3D7200 value=0x10601EBA0 name=sub_10601EBA0 string='' target=sub_10601EBA0 [0x10601EBA0..0x10601EBE4] size=0x44
+QWORD ea=0x10C3D7208 value=0x10A3BD55C name=aDebugGeneratee string='Debug_GenerateElement' target=NO_FUNCTION
+QWORD ea=0x10C3D7210 value=0x10601ECF8 name=sub_10601ECF8 string='' target=sub_10601ECF8 [0x10601ECF8..0x10601ED3C] size=0x44
+QWORD ea=0x10C3D7218 value=0x10A3BD61C name=aDebugGeneratee_0 string='Debug_GenerateElement2' target=NO_FUNCTION
+QWORD ea=0x10C3D7220 value=0x10601F180 name=sub_10601F180 string='' target=sub_10601F180 [0x10601F180..0x10601F1C4] size=0x44
+QWORD ea=0x10C3D7228 value=0x10A3BD633 name=aFilltemporalby string='FillTemporalByPercent' target=NO_FUNCTION
+QWORD ea=0x10C3D7230 value=0x10601F29C name=sub_10601F29C string='' target=sub_10601F29C [0x10601F29C..0x10601F2E0] size=0x44
+QWORD ea=0x10C3D7238 value=0x10A3BD659 name=aGenerateelemen string='GenerateElements' target=NO_FUNCTION
+XREFS label=Element methods / PoolPrimeSize anchor target=0x10C3D70F0 count=0
+XREFS label=Element methods / PoolPrimeSize anchor target=0x10C3D70F8 count=0
+XREFS label=Element methods / PoolPrimeSize anchor target=0x10C3D7100 count=0
+XREFS label=Element methods / PoolPrimeSize anchor target=0x10C3D7238 count=0
+
+## STRING MaxPoolSize
+EA=0x10A2A05FB VALUE='MaxPoolSize'
+XREFS label=MaxPoolSize string refs target=0x10A2A05FB count=5
+  XREF from=0x10B9E9458 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10B9E9458 value=0x10A2A05FB name=aMaxpoolsize string='MaxPoolSize'
+  XREF from=0x10C1AFE00 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1AFE00 value=0x10A2A05FB name=aMaxpoolsize string='MaxPoolSize'
+  XREF from=0x10C1B0B80 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B0B80 value=0x10A2A05FB name=aMaxpoolsize string='MaxPoolSize'
+  XREF from=0x10C1B36C0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B36C0 value=0x10A2A05FB name=aMaxpoolsize string='MaxPoolSize'
+  XREF from=0x10C67DE68 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C67DE68 value=0x10A2A05FB name=aMaxpoolsize string='MaxPoolSize'
+
+## STRING PoolPrimeSize
+EA=0x10A2A0607 VALUE='PoolPrimeSize'
+XREFS label=PoolPrimeSize string refs target=0x10A2A0607 count=2
+  XREF from=0x10B9E9490 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10B9E9490 value=0x10A2A0607 name=aPoolprimesize string='PoolPrimeSize'
+  XREF from=0x10C3D7120 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C3D7120 value=0x10A2A0607 name=aPoolprimesize string='PoolPrimeSize'
+
+## STRING NPCCrowdPerformanceConfig
+EA=0x10A37DAEB VALUE='NPCCrowdPerformanceConfig'
+XREFS label=NPCCrowdPerformanceConfig string refs target=0x10A37DAEB count=1
+  XREF from=0x10C1B0CA8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B0CA8 value=0x10A37DAEB name=aNpccrowdperfor string='NPCCrowdPerformanceConfig'
+
+## STRING SetPerformanceConfig
+EA=0x10A37D8E0 VALUE='SetPerformanceConfig'
+XREFS label=SetPerformanceConfig string refs target=0x10A37D8E0 count=12
+  XREF from=0x10C1AFCB0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1AFCB0 value=0x10A37D8E0 name=aSetperformance_0 string='SetPerformanceConfig'
+  XREF from=0x10C1AFDA0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1AFDA0 value=0x10A37D8E0 name=aSetperformance_0 string='SetPerformanceConfig'
+  XREF from=0x10C1B0380 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B0380 value=0x10A37D8E0 name=aSetperformance_0 string='SetPerformanceConfig'
+  XREF from=0x10C1B37E0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B37E0 value=0x10A37D8E0 name=aSetperformance_0 string='SetPerformanceConfig'
+  XREF from=0x10C1B3AA8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B3AA8 value=0x10A37D8E0 name=aSetperformance_0 string='SetPerformanceConfig'
+  XREF from=0x10C1B47D8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B47D8 value=0x10A37D8E0 name=aSetperformance_0 string='SetPerformanceConfig'
+  XREF from=0x10C1B5F98 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B5F98 value=0x10A37D8E0 name=aSetperformance_0 string='SetPerformanceConfig'
+  XREF from=0x10C1B6190 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B6190 value=0x10A37D8E0 name=aSetperformance_0 string='SetPerformanceConfig'
+  XREF from=0x10C1B6340 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B6340 value=0x10A37D8E0 name=aSetperformance_0 string='SetPerformanceConfig'
+  XREF from=0x10C1C2350 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1C2350 value=0x10A37D8E0 name=aSetperformance_0 string='SetPerformanceConfig'
+  XREF from=0x10C1C3C18 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1C3C18 value=0x10A37D8E0 name=aSetperformance_0 string='SetPerformanceConfig'
+  XREF from=0x10C1C4DC8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1C4DC8 value=0x10A37D8E0 name=aSetperformance_0 string='SetPerformanceConfig'
+
+## STRING VehicleConfigRowNameByID
+EA=0x10A4026D6 VALUE='VehicleConfigRowNameByID'
+XREFS label=VehicleConfigRowNameByID string refs target=0x10A4026D6 count=2
+  XREF from=0x10C67DEA0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C67DEA0 value=0x10A4026D6 name=aVehicleconfigr string='VehicleConfigRowNameByID'
+  XREF from=0x10C67DF10 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C67DF10 value=0x10A4026D6 name=aVehicleconfigr string='VehicleConfigRowNameByID'
+
+## CANDIDATE REGISTRATION / CALLBACK FUNCTIONS
+
+====================================================================================
+FUNCTION NamedEmitterMaterial_Callback_A EA=0x1039EDB24
+INFO=sub_1039EDB24 [0x1039EDB24..0x1039EDBD0] size=0xAC
+HEX_RAYS
+__int64 sub_1039EDB24()
+{
+  __int64 v0; // x29
+  __int64 v1; // x30
+  __int64 result; // x0
+  _QWORD v3[5]; // [xsp+38h] [xbp-28h] BYREF
+
+  result = qword_10D568220;
+  if ( qword_10D568220 == 0 )
+  {
+    v3[3] = v0;
+    v3[4] = v1;
+    v3[0] = nullsub_1451;
+    sub_1012849E4(
+      (__int64)"/",
+      (char *)L"FXSystemAsset",
+      &qword_10D568220,
+      (__int64 (__fastcall *)(__int64))nullsub_14307,
+      72,
+      8,
+      268435457,
+      0,
+      (__int64)L"Engine",
+      (__int64)sub_1039EDA64,
+      (__int64)sub_1039EDA70,
+      v3,
+      (__int64 (__fastcall *)(__int64))sub_1011EB5A8,
+      sub_1011EB5A8);
+    return qword_10D568220;
+  }
+  return result;
+}
+
+XREFS label=NamedEmitterMaterial_Callback_A function-entry refs target=0x1039EDB24 count=9
+  XREF from=0x1039EDE80 type=1 owner=sub_1039EDE50 [0x1039EDE50..0x1039EDF0C] size=0xBC
+    SOURCE_QWORD ea=0x1039EDE80 value=0x912C912990000009 name= string=''
+  XREF from=0x1039EDF40 type=1 owner=sub_1039EDF0C [0x1039EDF0C..0x1039EDFBC] size=0xB0
+    SOURCE_QWORD ea=0x1039EDF40 value=0x912C912990000009 name= string=''
+  XREF from=0x1039EE004 type=1 owner=sub_1039EDFD0 [0x1039EDFD0..0x1039EE080] size=0xB0
+    SOURCE_QWORD ea=0x1039EE000 value=0xF0FFFFE99116A108 name= string=''
+  XREF from=0x1054D7FAC type=1 owner=sub_1054D7F78 [0x1054D7F78..0x1054D8028] size=0xB0
+    SOURCE_QWORD ea=0x1054D7FA8 value=0xD0FF28A99116A108 name= string=''
+  XREF from=0x1054D90E8 type=1 owner=sub_1054D9060 [0x1054D9060..0x1054D919C] size=0x13C
+    SOURCE_QWORD ea=0x1054D90E8 value=0x912C912990FF28A9 name= string=''
+  XREF from=0x1054E6F4C type=1 owner=sub_1054E6F18 [0x1054E6F18..0x1054E6FC8] size=0xB0
+    SOURCE_QWORD ea=0x1054E6F48 value=0xF0FF28299116A108 name= string=''
+  XREF from=0x1054E7010 type=1 owner=sub_1054E6FDC [0x1054E6FDC..0x1054E708C] size=0xB0
+    SOURCE_QWORD ea=0x1054E7010 value=0x912C9129D0FF2829 name= string=''
+  XREF from=0x10B9E94E8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10B9E94E8 value=0x1039EDB24 name=sub_1039EDB24 string=''
+  XREF from=0x10B9EA7D8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10B9EA7D8 value=0x1039EDB24 name=sub_1039EDB24 string=''
+CODE_XREF_COUNT=0
+
+====================================================================================
+FUNCTION NamedEmitterMaterial_Callback_B EA=0x1039EDC70
+INFO=sub_1039EDC70 [0x1039EDC70..0x1039EDCCC] size=0x5C
+HEX_RAYS
+__int64 __fastcall sub_1039EDC70(_QWORD *a1)
+{
+  void *v2; // x0
+  __int64 v3; // x0
+  unsigned int *v4; // x8
+  unsigned int v5; // w9
+  unsigned int v6; // w9
+
+  *a1 = off_10B9E9538;
+  v2 = (void *)a1[7];
+  if ( v2 != nullptr )
+    operator delete(v2);
+  v3 = a1[6];
+  if ( v3 != 0 )
+  {
+    v4 = (unsigned int *)(v3 + 56);
+    do
+    {
+      v5 = __ldaxr(v4);
+      v6 = v5 - 1;
+    }
+    while ( __stlxr(v6, v4) != 0 );
+    if ( v6 == 0 )
+      sub_100F63E14(v3);
+  }
+  return sub_10140C634(a1);
+}
+
+XREFS label=NamedEmitterMaterial_Callback_B function-entry refs target=0x1039EDC70 count=1
+  XREF from=0x10B9E9538 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10B9E9538 value=0x1039EDC70 name=sub_1039EDC70 string=''
+CODE_XREF_COUNT=0
+
+====================================================================================
+FUNCTION NamedEmitterMaterial_Callback_C EA=0x1039EDCCC
+INFO=sub_1039EDCCC [0x1039EDCCC..0x1039EDD2C] size=0x60
+HEX_RAYS
+void __fastcall sub_1039EDCCC(_QWORD *a1)
+{
+  void *v2; // x0
+  __int64 v3; // x0
+  unsigned int *v4; // x8
+  unsigned int v5; // w9
+  unsigned int v6; // w9
+  void *v7; // x0
+
+  *a1 = off_10B9E9538;
+  v2 = (void *)a1[7];
+  if ( v2 != nullptr )
+    operator delete(v2);
+  v3 = a1[6];
+  if ( v3 != 0 )
+  {
+    v4 = (unsigned int *)(v3 + 56);
+    do
+    {
+      v5 = __ldaxr(v4);
+      v6 = v5 - 1;
+    }
+    while ( __stlxr(v6, v4) != 0 );
+    if ( v6 == 0 )
+      sub_100F63E14(v3);
+  }
+  v7 = (void *)sub_10140C634(a1);
+  operator delete(v7);
+}
+
+XREFS label=NamedEmitterMaterial_Callback_C function-entry refs target=0x1039EDCCC count=1
+  XREF from=0x10B9E9540 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10B9E9540 value=0x1039EDCCC name=sub_1039EDCCC string=''
+CODE_XREF_COUNT=0
+
+====================================================================================
+FUNCTION NamedEmitterMaterial_ConstructorCandidate EA=0x1039EDA30
+INFO=sub_1039EDA30 [0x1039EDA30..0x1039EDA60] size=0x30
+HEX_RAYS
+double sub_1039EDA30()
+{
+  _QWORD *v0; // x0
+  double result; // d0
+
+  v0 = operator new(0x10u);
+  v0[1] = 0x800000010LL;
+  *v0 = &off_10B9EAD88;
+  *(_QWORD *)&result = 0x800000010LL;
+  return result;
+}
+
+XREFS label=NamedEmitterMaterial_ConstructorCandidate function-entry refs target=0x1039EDA30 count=2
+  XREF from=0x10B9E9430 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10B9E9430 value=0x1039EDA30 name=sub_1039EDA30 string=''
+  XREF from=0x10B9EA878 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10B9EA878 value=0x1039EDA30 name=sub_1039EDA30 string=''
+CODE_XREF_COUNT=0
+
+====================================================================================
+FUNCTION VATSingleAvatarSystem_ClassAccessor EA=0x10647DD3C
+INFO=sub_10647DD3C [0x10647DD3C..0x10647DDEC] size=0xB0
+HEX_RAYS
+__int64 sub_10647DD3C()
+{
+  __int64 v0; // x29
+  __int64 v1; // x30
+  __int64 result; // x0
+  _QWORD v3[5]; // [xsp+38h] [xbp-28h] BYREF
+
+  result = qword_10D59C180;
+  if ( qword_10D59C180 == 0 )
+  {
+    v3[3] = v0;
+    v3[4] = v1;
+    v3[0] = nullsub_1451;
+    sub_1012849E4(
+      (__int64)L"/Script/SPGameFramework",
+      (char *)L"VATSingleAvatarSystem",
+      &qword_10D59C180,
+      (__int64 (__fastcall *)(__int64))sub_10647DB10,
+      88,
+      8,
+      0x10000000,
+      0,
+      (__int64)L"Engine",
+      (__int64)sub_10647DD2C,
+      (__int64)sub_10647DD34,
+      v3,
+      (__int64 (__fastcall *)(__int64))sub_10503FE84,
+      sub_1011EB5A8);
+    return qword_10D59C180;
+  }
+  return result;
+}
+
+XREFS label=VATSingleAvatarSystem_ClassAccessor function-entry refs target=0x10647DD3C count=6
+  XREF from=0x10C1AE9C0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1AE9C0 value=0x10647DD3C name=sub_10647DD3C string=''
+  XREF from=0x10C1AFDF8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1AFDF8 value=0x10647DD3C name=sub_10647DD3C string=''
+  XREF from=0x10C1B3D88 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B3D88 value=0x10647DD3C name=sub_10647DD3C string=''
+  XREF from=0x10C1B90E8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B90E8 value=0x10647DD3C name=sub_10647DD3C string=''
+  XREF from=0x10C1C4100 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1C4100 value=0x10647DD3C name=sub_10647DD3C string=''
+  XREF from=0x10C1D2BB8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1D2BB8 value=0x10647DD3C name=sub_10647DD3C string=''
+CODE_XREF_COUNT=0
+
+====================================================================================
+FUNCTION NPCCrowdPerformanceConfig_RegistrationCandidate EA=0x105CF2BF8
+INFO=sub_105CF2BF8 [0x105CF2BF8..0x105CF2C28] size=0x30
+HEX_RAYS
+double sub_105CF2BF8()
+{
+  _QWORD *v0; // x0
+  double result; // d0
+
+  v0 = operator new(0x10u);
+  v0[1] = 0x400000018LL;
+  *v0 = &off_10C1B5488;
+  *(_QWORD *)&result = 0x400000018LL;
+  return result;
+}
+
+XREFS label=NPCCrowdPerformanceConfig_RegistrationCandidate function-entry refs target=0x105CF2BF8 count=2
+  XREF from=0x10C1B0CA0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B0CA0 value=0x105CF2BF8 name=sub_105CF2BF8 string=''
+  XREF from=0x10C1B1378 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B1378 value=0x105CF2BF8 name=sub_105CF2BF8 string=''
+CODE_XREF_COUNT=0
+
+====================================================================================
+FUNCTION PerformanceConfig_RegistrationCandidate EA=0x105CF35C0
+INFO=sub_105CF35C0 [0x105CF35C0..0x105CF3604] size=0x44
+HEX_RAYS
+__int64 sub_105CF35C0()
+{
+  __int64 result; // x0
+
+  result = qword_10D5918E0;
+  if ( qword_10D5918E0 == 0 )
+  {
+    sub_10141E2F0(&qword_10D5918E0, &off_10C1B4800);
+    return qword_10D5918E0;
+  }
+  return result;
+}
+
+XREFS label=PerformanceConfig_RegistrationCandidate function-entry refs target=0x105CF35C0 count=29
+  XREF from=0x10C1B24B0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B24B0 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B25F8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B25F8 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B2678 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B2678 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B27C8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B27C8 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B2808 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B2808 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B2888 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B2888 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B2908 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B2908 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B2A18 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B2A18 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B2A58 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B2A58 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B2AD8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B2AD8 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B2B58 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B2B58 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B2B98 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B2B98 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B2C60 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B2C60 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B2CA0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B2CA0 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B2CE0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B2CE0 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B2EC0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B2EC0 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B2F40 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B2F40 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B3090 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B3090 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B3158 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B3158 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B3220 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B3220 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B32E8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B32E8 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B3370 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B3370 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B3438 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B3438 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B3590 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B3590 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B3610 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B3610 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B37D0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B37D0 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B3858 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B3858 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B38D8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B38D8 value=0x105CF35C0 name=sub_105CF35C0 string=''
+  XREF from=0x10C1B4B60 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B4B60 value=0x105CF35C0 name=sub_105CF35C0 string=''
+CODE_XREF_COUNT=0
+
+====================================================================================
+FUNCTION NPCConfig_AdjacentCallback EA=0x105CF2174
+INFO=sub_105CF2174 [0x105CF2174..0x105CF21B8] size=0x44
+HEX_RAYS
+__int64 sub_105CF2174()
+{
+  __int64 result; // x0
+
+  result = qword_10D405CA0;
+  if ( qword_10D405CA0 == 0 )
+  {
+    sub_10141DE24((__int64)&qword_10D405CA0, (__int64)&off_10C1B0C90);
+    return qword_10D405CA0;
+  }
+  return result;
+}
+
+XREFS label=NPCConfig_AdjacentCallback function-entry refs target=0x105CF2174 count=5
+  XREF from=0x105CF2BD4 type=1 owner=sub_105CF2BA8 [0x105CF2BA8..0x105CF2BF8] size=0x50
+    SOURCE_QWORD ea=0x105CF2BD0 value=0x90000000AA0003E1 name= string=''
+  XREF from=0x10C1AFC90 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1AFC90 value=0x105CF2174 name=sub_105CF2174 string=''
+  XREF from=0x10C1B0D00 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B0D00 value=0x105CF2174 name=sub_105CF2174 string=''
+  XREF from=0x10C1B40F8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B40F8 value=0x105CF2174 name=sub_105CF2174 string=''
+  XREF from=0x10C1B5F78 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B5F78 value=0x105CF2174 name=sub_105CF2174 string=''
+CODE_XREF_COUNT=0
+
+====================================================================================
+FUNCTION VehicleMetadata_RegistrationCandidate EA=0x1064202E8
+INFO=sub_1064202E8 [0x1064202E8..0x106420398] size=0xB0
+HEX_RAYS
+__int64 sub_1064202E8()
+{
+  __int64 v0; // x29
+  __int64 v1; // x30
+  __int64 result; // x0
+  _QWORD v3[5]; // [xsp+38h] [xbp-28h] BYREF
+
+  result = qword_10D59BA18;
+  if ( qword_10D59BA18 == 0 )
+  {
+    v3[3] = v0;
+    v3[4] = v1;
+    v3[0] = nullsub_1451;
+    sub_1012849E4(
+      (__int64)L"/Script/SPGameFramework",
+      (char *)L"TrafficFlowGlobalConfig",
+      &qword_10D59BA18,
+      (__int64 (__fastcall *)(__int64))nullsub_47303,
+      1240,
+      8,
+      0x10000000,
+      0,
+      (__int64)L"Engine",
+      (__int64)sub_1064202D4,
+      (__int64)sub_1064202E0,
+      v3,
+      (__int64 (__fastcall *)(__int64))sub_1023F3154,
+      sub_1011EB5A8);
+    return qword_10D59BA18;
+  }
+  return result;
+}
+
+XREFS label=VehicleMetadata_RegistrationCandidate function-entry refs target=0x1064202E8 count=2
+  XREF from=0x10C67E340 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C67E340 value=0x1064202E8 name=sub_1064202E8 string='ȋ'
+  XREF from=0x10C67E658 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C67E658 value=0x1064202E8 name=sub_1064202E8 string='ȋ'
+CODE_XREF_COUNT=0
+
+====================================================================================
+FUNCTION VehicleMetadata_CallbackCandidate EA=0x103E7B620
+INFO=sub_103E7B620 [0x103E7B620..0x103E7B664] size=0x44
+HEX_RAYS
+__int64 sub_103E7B620()
+{
+  __int64 result; // x0
+
+  result = qword_10D56BB60;
+  if ( qword_10D56BB60 == 0 )
+  {
+    sub_10141E2F0(&qword_10D56BB60, &off_10BB4FDE0);
+    return qword_10D56BB60;
+  }
+  return result;
+}
+
+XREFS label=VehicleMetadata_CallbackCandidate function-entry refs target=0x103E7B620 count=192
+  XREF from=0x10B70E658 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10B70E658 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10B70FD80 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10B70FD80 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10B710618 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10B710618 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10B7109C0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10B7109C0 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10B710E28 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10B710E28 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BAA81B8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BAA81B8 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BB500F0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BB500F0 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BB50410 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BB50410 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BCB3B90 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BCB3B90 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BCFBC88 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BCFBC88 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BD0FB88 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BD0FB88 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BD47F20 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BD47F20 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BD4EF08 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BD4EF08 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BE17A28 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BE17A28 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BE82F08 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BE82F08 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BE948B8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BE948B8 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BF38A38 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BF38A38 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BF55AA8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BF55AA8 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BF55F88 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BF55F88 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BF5CFA8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BF5CFA8 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BF5E148 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BF5E148 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BF5F3D8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BF5F3D8 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BF5F740 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BF5F740 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BF604F0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BF604F0 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BF61648 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BF61648 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BF61C80 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BF61C80 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BF64678 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BF64678 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BF6DE20 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BF6DE20 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BF6EBE8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BF6EBE8 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BF8A850 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BF8A850 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BF8B878 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BF8B878 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BFAED00 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BFAED00 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10BFBABE8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BFBABE8 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C046510 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C046510 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C05FEA0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C05FEA0 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C0DDCA8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C0DDCA8 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C0E2688 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C0E2688 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C0F8D30 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C0F8D30 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C0F9120 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C0F9120 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C0F9780 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C0F9780 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C0F9B70 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C0F9B70 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C0F9E90 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C0F9E90 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C0FA1B0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C0FA1B0 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C0FAC48 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C0FAC48 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C0FC0F0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C0FC0F0 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C0FC4E0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C0FC4E0 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C0FC9D8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C0FC9D8 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C0FCDC8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C0FCDC8 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C0FD1B8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C0FD1B8 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C0FD560 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C0FD560 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C0FD9D8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C0FD9D8 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C0FDD80 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C0FDD80 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C0FE2B0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C0FE2B0 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C0FFAA8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C0FFAA8 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C100678 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C100678 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C106F08 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C106F08 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C119E28 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C119E28 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C11A3D8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C11A3D8 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C12C760 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C12C760 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C13A6B8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C13A6B8 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C145E60 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C145E60 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C153CC0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C153CC0 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C154940 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C154940 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C154DC8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C154DC8 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C159AC0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C159AC0 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C15D978 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C15D978 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C15E2C0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C15E2C0 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C15F9F0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C15F9F0 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C161440 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C161440 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C161EF0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C161EF0 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C162410 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C162410 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C162A50 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C162A50 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C1631C8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1631C8 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C163978 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C163978 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C163E98 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C163E98 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C1643C8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1643C8 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C164E60 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C164E60 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C166818 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C166818 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C194590 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C194590 value=0x103E7B620 name=sub_103E7B620 string=''
+  XREF from=0x10C19DB80 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C19DB80 value=0x103E7B620 name=sub_103E7B620 string=''
+CODE_XREF_COUNT=0
+
+====================================================================================
+FUNCTION PoolPrimeSizeB_ClassAccessorCandidate EA=0x10503FFDC
+INFO=sub_10503FFDC [0x10503FFDC..0x105040020] size=0x44
+HEX_RAYS
+__int64 sub_10503FFDC()
+{
+  __int64 result; // x0
+
+  result = qword_10D582AB8;
+  if ( qword_10D582AB8 == 0 )
+  {
+    sub_10141E2F0(&qword_10D582AB8, &off_10BE88018);
+    return qword_10D582AB8;
+  }
+  return result;
+}
+
+XREFS label=PoolPrimeSizeB_ClassAccessorCandidate function-entry refs target=0x10503FFDC count=135
+  XREF from=0x10BE840E8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BE840E8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10BE87D58 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BE87D58 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10BE87DD8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BE87DD8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10BE87E18 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BE87E18 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10BE87EA0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BE87EA0 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10BE87F28 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BE87F28 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10BE88370 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10BE88370 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C08D9A0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C08D9A0 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C0E1978 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C0E1978 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C0E6890 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C0E6890 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C0ED0D8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C0ED0D8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C111CE8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C111CE8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C11B410 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C11B410 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C129660 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C129660 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C12E130 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C12E130 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C13BE48 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C13BE48 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C1456B8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1456B8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C15AAF0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C15AAF0 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C171288 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C171288 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C187CE0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C187CE0 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C1932C8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1932C8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C194018 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C194018 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C19FE90 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C19FE90 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C1A4990 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1A4990 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C1A51A8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1A51A8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C1B4630 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1B4630 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C1C4650 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1C4650 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C1CA148 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1CA148 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C1D0DF8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1D0DF8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C1D5A10 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1D5A10 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C1F5F48 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C1F5F48 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C235518 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C235518 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C2485E8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C2485E8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C27F5B8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C27F5B8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C2B0C00 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C2B0C00 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C2D1778 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C2D1778 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C2E6B08 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C2E6B08 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C2E90D8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C2E90D8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C2F2558 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C2F2558 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C30E710 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C30E710 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C3102A8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C3102A8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C313C40 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C313C40 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C3145B8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C3145B8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C318630 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C318630 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C31A6D0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C31A6D0 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C31B768 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C31B768 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C31BFE8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C31BFE8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C325BD8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C325BD8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C32E8F8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C32E8F8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C33CFB0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C33CFB0 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C3457D8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C3457D8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C34DC38 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C34DC38 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C355A88 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C355A88 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C3562D8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C3562D8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C35ABB8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C35ABB8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C365918 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C365918 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C369180 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C369180 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C36C2C0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C36C2C0 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C36E9A8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C36E9A8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C3724F8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C3724F8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C3C2958 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C3C2958 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C3CACD8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C3CACD8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C3D71B0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C3D71B0 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C3DBA80 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C3DBA80 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C3DE3B0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C3DE3B0 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C405470 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C405470 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C4073C8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C4073C8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C40CFD8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C40CFD8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C418018 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C418018 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C41C6B0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C41C6B0 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C42DEE0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C42DEE0 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C4303C0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C4303C0 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C434CC0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C434CC0 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C43B558 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C43B558 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C4584E8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C4584E8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C45D428 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C45D428 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C464EC8 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C464EC8 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C4657B0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C4657B0 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C479178 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C479178 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+  XREF from=0x10C47D038 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C47D038 value=0x10503FFDC name=sub_10503FFDC string='\x08*'
+CODE_XREF_COUNT=0
+
+====================================================================================
+FUNCTION PoolPrimeSizeB_CallbackCandidate EA=0x10601E778
+INFO=sub_10601E778 [0x10601E778..0x10601E7BC] size=0x44
+HEX_RAYS
+__int64 sub_10601E778()
+{
+  __int64 result; // x0
+
+  result = qword_10D41D710;
+  if ( qword_10D41D710 == 0 )
+  {
+    sub_10141D614(&qword_10D41D710, &off_10C3D6160);
+    return qword_10D41D710;
+  }
+  return result;
+}
+
+XREFS label=PoolPrimeSizeB_CallbackCandidate function-entry refs target=0x10601E778 count=1
+  XREF from=0x10C3D71C0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C3D71C0 value=0x10601E778 name=sub_10601E778 string=''
+CODE_XREF_COUNT=0
+
+====================================================================================
+FUNCTION PoolPrimeSizeB_MethodCandidate EA=0x10601E928
+INFO=sub_10601E928 [0x10601E928..0x10601E96C] size=0x44
+HEX_RAYS
+__int64 sub_10601E928()
+{
+  __int64 result; // x0
+
+  result = qword_10D41D718;
+  if ( qword_10D41D718 == 0 )
+  {
+    sub_10141D614(&qword_10D41D718, &off_10C3D6300);
+    return qword_10D41D718;
+  }
+  return result;
+}
+
+XREFS label=PoolPrimeSizeB_MethodCandidate function-entry refs target=0x10601E928 count=1
+  XREF from=0x10C3D71D0 type=1 owner=NO_FUNCTION
+    SOURCE_QWORD ea=0x10C3D71D0 value=0x10601E928 name=sub_10601E928 string=''
+CODE_XREF_COUNT=0
+
+====================================================================================
+FUNCTION WidgetPoolV2_ClassRegistration EA=0x10646410C
+INFO=sub_10646410C [0x10646410C..0x1064641C0] size=0xB4
+HEX_RAYS
+void sub_10646410C()
+{
+  __int64 v0; // x0
+  __int64 (__fastcall *v1)(); // [xsp+38h] [xbp-18h] BYREF
+
+  v0 = qword_10D59BFD0;
+  if ( qword_10D59BFD0 == 0 )
+  {
+    v1 = nullsub_1451;
+    sub_1012849E4(
+      (__int64)L"/Script/SPGameFramework",
+      (char *)L"UserWidgetPoolV2Manager",
+      &qword_10D59BFD0,
+      (__int64 (__fastcall *)(__int64))sub_10646410C,
+      504,
+      8,
+      0x10000000,
+      0,
+      (__int64)L"Engine",
+      (__int64)sub_106464310,
+      (__int64)sub_1064643E8,
+      &v1,
+      (__int64 (__fastcall *)(__int64))sub_1011EB5A8,
+      sub_1011EB5A8);
+    v0 = qword_10D59BFD0;
+  }
+  sub_10128F6A4(v0, (__int64)&off_10C6B5140, 19);
+}
+
+XREFS label=WidgetPoolV2_ClassRegistration function-entry refs target=0x10646410C count=4
+  XREF from=0x10646417C type=1 owner=sub_10646410C [0x10646410C..0x1064641C0] size=0xB4
+    SOURCE_QWORD ea=0x106464178 value=0x90000003913F4273 name= string=''
+  XREF from=0x106464234 type=1 owner=sub_1064641C0 [0x1064641C0..0x106464268] size=0xA8
+    SOURCE_QWORD ea=0x106464230 value=0x90000003913F4273 name= string=''
+  XREF from=0x1064642DC type=1 owner=sub_106464268 [0x106464268..0x106464310] size=0xA8
+    SOURCE_QWORD ea=0x1064642D8 value=0x90000003913F4273 name= string=''
+  XREF from=0x106464464 type=1 owner=sub_1064643F0 [0x1064643F0..0x106464498] size=0xA8
+    SOURCE_QWORD ea=0x106464460 value=0x90000003913F4273 name= string=''
+CODE_XREF_COUNT=0
+
+====================================================================================
+FUNCTION WidgetPoolV2_ClassAccessor EA=0x106464268
+INFO=sub_106464268 [0x106464268..0x106464310] size=0xA8
+HEX_RAYS
+__int64 sub_106464268()
+{
+  __int64 v0; // x29
+  __int64 v1; // x30
+  __int64 result; // x0
+  _QWORD v3[5]; // [xsp+38h] [xbp-28h] BYREF
+
+  result = qword_10D59BFD0;
+  if ( qword_10D59BFD0 == 0 )
+  {
+    v3[3] = v0;
+    v3[4] = v1;
+    v3[0] = nullsub_1451;
+    sub_1012849E4(
+      L"/Script/SPGameFramework",
+      L"UserWidgetPoolV2Manager",
+      &qword_10D59BFD0,
+      sub_10646410C,
+      504,
+      8,
+      0x10000000,
+      0,
+      L"Engine",
+      sub_106464310,
+      sub_1064643E8,
+      v3,
+      sub_1011EB5A8,
+      sub_1011EB5A8);
+    return qword_10D59BFD0;
+  }
+  return result;
+}
+
+XREFS label=WidgetPoolV2_ClassAccessor function-entry refs target=0x106464268 count=3
+  XREF from=0x1079E71FC type=17 owner=sub_1079E6BE0 [0x1079E6BE0..0x1079E7EE0] size=0x1300
+    SOURCE_QWORD ea=0x1079E71F8 value=0x97A9F41B9668C528 name= string=''
+  XREF from=0x107A70398 type=17 owner=sub_107A70328 [0x107A70328..0x107A70524] size=0x1FC
+    SOURCE_QWORD ea=0x107A70398 value=0xF9400AA897A7CFB4 name= string=''
+  XREF from=0x107A70808 type=17 owner=sub_107A70794 [0x107A70794..0x107A709B4] size=0x220
+    SOURCE_QWORD ea=0x107A70808 value=0xF9400A8897A7CE98 name= string=''
+CODE_XREF_COUNT=3
+  CALLER=0x1079E71FC sub_1079E6BE0 [0x1079E6BE0..0x1079E7EE0] size=0x1300
+  CALLER=0x107A70398 sub_107A70328 [0x107A70328..0x107A70524] size=0x1FC
+  CALLER=0x107A70808 sub_107A70794 [0x107A70794..0x107A709B4] size=0x220
+
+====================================================================================
+FUNCTION WidgetPoolV2_InstanceConstructorCallback EA=0x106464310
+INFO=sub_106464310 [0x106464310..0x1064643E8] size=0xD8
+HEX_RAYS
+double __fastcall sub_106464310(_QWORD **a1)
+{
+  __int64 v1; // x19
+  _OWORD *v2; // x20
+  double result; // d0
+
+  v1 = (__int64)*a1;
+  v2 = *a1 + 35;
+  sub_101416798(*a1, (__int64)a1);
+  sub_10476BF0C(v1 + 40);
+  *(_QWORD *)v1 = off_10C6B59C8;
+  *(_QWORD *)(v1 + 48) = 0;
+  *(_QWORD *)(v1 + 56) = 0;
+  *(_QWORD *)(v1 + 40) = off_10C6B5CB0;
+  *(_QWORD *)(v1 + 64) = 0xC80000000ALL;
+  *(_QWORD *)(v1 + 104) = 0;
+  *(_QWORD *)(v1 + 72) = 0;
+  *(_QWORD *)(v1 + 80) = 0;
+  *(_OWORD *)(v1 + 112) = xmmword_10A6220E0;
+  *(_QWORD *)(v1 + 136) = 0;
+  *(_DWORD *)(v1 + 144) = 0;
+  *(_BYTE *)(v1 + 152) = 0;
+  *(_QWORD *)(v1 + 192) = 0;
+  *(_QWORD *)(v1 + 160) = 0;
+  *(_QWORD *)(v1 + 168) = 0;
+  *(_OWORD *)(v1 + 200) = xmmword_10A6220E0;
+  *(_QWORD *)(v1 + 224) = 0;
+  *(_DWORD *)(v1 + 232) = 0;
+  *(_QWORD *)(v1 + 272) = 0;
+  *(_QWORD *)(v1 + 240) = 0;
+  *(_QWORD *)(v1 + 248) = 0;
+  *v2 = xmmword_10A6220E0;
+  *(_QWORD *)(v1 + 304) = 0;
+  *(_DWORD *)(v1 + 312) = 0;
+  *(_QWORD *)(v1 + 352) = 0;
+  *(_QWORD *)(v1 + 320) = 0;
+  *(_QWORD *)(v1 + 328) = 0;
+  v2[5] = xmmword_10A6220E0;
+  *(_QWORD *)(v1 + 384) = 0;
+  *(_DWORD *)(v1 + 392) = 0;
+  *(_QWORD *)(v1 + 432) = 0;
+  *(_QWORD *)(v1 + 400) = 0;
+  *(_QWORD *)(v1 + 408) = 0;
+  v2[10] = xmmword_10A6220E0;
+  *(_QWORD *)(v1 + 464) = 0;
+  *(_DWORD *)(v1 + 472) = 0;
+  *(_QWORD *)(v1 + 480) = 0;
+  *(_QWORD *)(v1 + 488) = 0;
+  *(_DWORD *)(v1 + 496) = 1;
+  *(_BYTE *)(v1 + 500) = 0;
+  *(_QWORD *)&result = 0x8000000000LL;
+  return result;
+}
+
+XREFS label=WidgetPoolV2_InstanceConstructorCallback function-entry refs target=0x106464310 count=4
+  XREF from=0x106464150 type=1 owner=sub_10646410C [0x10646410C..0x1064641C0] size=0xB4
+    SOURCE_QWORD ea=0x106464150 value=0x910C410890000008 name= string=''
+  XREF from=0x106464208 type=1 owner=sub_1064641C0 [0x1064641C0..0x106464268] size=0xA8
+    SOURCE_QWORD ea=0x106464208 value=0x910C410890000008 name= string=''
+  XREF from=0x1064642B0 type=1 owner=sub_106464268 [0x106464268..0x106464310] size=0xA8
+    SOURCE_QWORD ea=0x1064642B0 value=0x910C410890000008 name= string=''
+  XREF from=0x106464438 type=1 owner=sub_1064643F0 [0x1064643F0..0x106464498] size=0xA8
+    SOURCE_QWORD ea=0x106464438 value=0x910C410890000008 name= string=''
+CODE_XREF_COUNT=0
+
+## SUMMARY
+NO_DEBUGGER=YES
+PROCESS_ATTACHED=NO
+LIVE_MEMORY_READ=NO
+IDB_MODIFIED=NO
+RENAMES_OR_PATCHES=NO
+RUN_STATUS=PASS
