@@ -22,6 +22,7 @@ The probe reads \`~/neznay/archive/data/AES_Key.txt\` dynamically. The current f
 
 Download and run from the existing Mac workspace:
 
+    set -e
     mkdir -p "$HOME/SilverPalaceMapInventory/chest_probe" "$HOME/SilverPalaceMapInventory/world_partition_safe_probe"
     cd "$HOME/SilverPalaceMapInventory/chest_probe"
     curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/53d8841b5b93c91d9563284ee658db6208509ec8/archive/source/tools/map_asset_inventory/chest_probe/WorldPartitionSafeCellProbe.csproj" -o WorldPartitionSafeCellProbe.csproj
