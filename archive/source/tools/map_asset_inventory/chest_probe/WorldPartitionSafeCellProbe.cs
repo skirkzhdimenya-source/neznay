@@ -61,8 +61,13 @@ bool IsSamePath(string left, string right)
     }
 }
 
-bool IsCandidateName(string value) =>
-    Regex.IsMatch(value, "(?i)safe|vault|lock|lockpick|keypad|combination|puzzle|interact|container|treasure|chest|door|security|resetbox");
+bool IsCandidateName(string value)
+{
+    var normalized = value.Replace('_', ' ').Replace('-', ' ').Replace('/', ' ');
+    normalized = Regex.Replace(normalized, "([a-z0-9])([A-Z])", "$1 $2");
+    return Regex.IsMatch(normalized,
+        "(?i)(?:^|[^a-z0-9])(?:safe|vault|lock|lockpick|lockpicking|keypad|combination|puzzle|interact|container|treasure|chest|door|security|resetbox)(?:$|[^a-z0-9])");
+}
 
 var keys = new List<(string Guid, string Hex)>();
 var seenGuids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -495,23 +500,83 @@ try
         }
 
         var cellActorCount = 0;
+        var genericObjectCount = 0;
+        var unresolvedIndexCount = 0;
+        var actorIndexCount = cellLevel.Actors?.Length ?? 0;
+        var detailedCell = cell.DistanceSquared <= 0.01 &&
+            cell.Bounds.HasValue &&
+            Math.Max(
+                Math.Max(cell.Bounds.Value.Max.X - cell.Bounds.Value.Min.X, cell.Bounds.Value.Max.Y - cell.Bounds.Value.Min.Y),
+                cell.Bounds.Value.Max.Z - cell.Bounds.Value.Min.Z) <= 15000.0;
+
         foreach (var actorIndex in cellLevel.Actors ?? [])
         {
-            if (actorIndex is null || actorIndex.IsNull ||
-                !actorIndex.TryLoad<AActor>(out var actor))
+            if (actorIndex is null || actorIndex.IsNull)
                 continue;
 
-            actorsScanned++;
-            cellActorCount++;
-
-            USceneComponent? root = null;
+            CUE4Parse.UE4.Assets.Exports.UObject? loadedObject = null;
+            var loadError = "";
             try
             {
-                var rootIndex = actor.Get<FPackageIndex>("RootComponent");
-                if (rootIndex is not null &&
-                    !rootIndex.IsNull &&
-                    rootIndex.TryLoad<USceneComponent>(out var loadedRoot))
-                    root = loadedRoot;
+                loadedObject = actorIndex.Load();
+            }
+            catch (Exception exception)
+            {
+                loadError = exception.GetType().Name + ": " + exception.Message.Replace("\r", " ").Replace("\n", " ");
+            }
+
+            var actor = loadedObject as AActor;
+            if (actor is not null)
+            {
+                actorsScanned++;
+                cellActorCount++;
+            }
+            else if (loadedObject is not null)
+            {
+                genericObjectCount++;
+            }
+            else
+            {
+                unresolvedIndexCount++;
+            }
+
+            var resolvedName = "(unavailable)";
+            var resolvedPath = "(unavailable)";
+            var mappedType = "(unmapped)";
+            try
+            {
+                var resolved = actorIndex.ResolvedObject;
+                if (resolved is not null)
+                {
+                    resolvedName = resolved.Name.Text;
+                    resolvedPath = resolved.GetFullName();
+                }
+
+                mappedType = actorIndex.GetObjectType()?.FullName ?? "(unmapped)";
+            }
+            catch (Exception exception)
+            {
+                if (loadError.Length == 0)
+                    loadError = "Resolve: " + exception.GetType().Name + ": " + exception.Message.Replace("\r", " ").Replace("\n", " ");
+            }
+
+            var className = actor?.Class?.Name.Text ??
+                loadedObject?.Class?.Name.Text ??
+                mappedType;
+            var objectName = actor?.Name ?? loadedObject?.Name ?? resolvedName;
+            var label = actor?.ActorLabel ?? "";
+
+            USceneComponent? root = null;
+            var rootReference = "(none)";
+            try
+            {
+                var rootIndex = loadedObject?.Get<FPackageIndex>("RootComponent");
+                if (rootIndex is not null && !rootIndex.IsNull)
+                {
+                    rootReference = rootIndex.ResolvedObject?.GetFullName() ?? rootIndex.ToString();
+                    if (rootIndex.TryLoad<USceneComponent>(out var loadedRoot))
+                        root = loadedRoot;
+                }
             }
             catch
             {
@@ -529,10 +594,26 @@ try
                 }
             }
 
-            var className = actor.Class?.Name.Text ?? actor.ExportType;
-            var label = actor.ActorLabel ?? "";
-            var combinedName = actor.Name + " " + className + " " + label;
-            var hasSemanticName = IsCandidateName(combinedName);
+            var meshInfo = "(none)";
+            if (root is not null)
+            {
+                foreach (var meshProperty in new[] { "StaticMesh", "SkeletalMesh", "SkinnedAsset" })
+                {
+                    try
+                    {
+                        var meshIndex = root.Get<FPackageIndex>(meshProperty);
+                        if (meshIndex is not null && !meshIndex.IsNull)
+                        {
+                            meshInfo = meshIndex.ResolvedObject?.GetFullName() ?? meshIndex.ToString();
+                            break;
+                        }
+                    }
+                    catch
+                    {
+                    }
+                }
+            }
+
             var distance = location.HasValue
                 ? Math.Sqrt(
                     Math.Pow(location.Value.X - targetX, 2) +
@@ -540,13 +621,16 @@ try
                     Math.Pow(location.Value.Z - targetZ, 2))
                 : double.PositiveInfinity;
 
-            if (distance <= actorReportRadius || hasSemanticName)
+            var hasSemanticName = IsCandidateName(objectName + " " + className + " " + label);
+            var rootInfo = root is null
+                ? rootReference
+                : root.Name + " [" + (root.Class?.Name.Text ?? root.ExportType) + "]";
+            var properties = loadedObject is null
+                ? "(not loaded)"
+                : string.Join(", ", loadedObject.Properties.Select(property => property.Name.Text).Take(100));
+
+            if (actor is not null && (distance <= actorReportRadius || hasSemanticName))
             {
-                var rootInfo = root is null
-                    ? "(no root component)"
-                    : root.Name + " [" + (root.Class?.Name.Text ?? root.ExportType) + "]";
-                var properties = string.Join(", ",
-                    actor.Properties.Select(property => property.Name.Text).Take(100));
                 actorHits.Add(new ActorHit
                 {
                     Id = streamingLevel.WorldAsset + "|" + actor.Name,
@@ -557,13 +641,55 @@ try
                     Location = location,
                     Distance = distance,
                     Root = rootInfo,
+                    Mesh = meshInfo,
                     Properties = properties,
                     SemanticNameMatch = hasSemanticName
                 });
             }
+
+            if (detailedCell)
+            {
+                var distanceText = double.IsPositiveInfinity(distance)
+                    ? "unknown"
+                    : distance.ToString("F2", CultureInfo.InvariantCulture);
+                Add("ACTOR_INDEX_DETAIL " + cell.Cell.Name +
+                    " | Index=" + actorIndex.Index +
+                    " | Name=" + objectName +
+                    " | Class=" + className +
+                    " | MappedType=" + mappedType +
+                    " | LoadedAs=" + (actor is not null ? "AActor" : loadedObject is not null ? "UObject" : "NULL") +
+                    " | ExportType=" + (loadedObject?.ExportType ?? "(none)") +
+                    " | Distance=" + distanceText +
+                    " | Location=" + (location.HasValue ? Vec(location.Value) : "(unavailable)") +
+                    " | Root=" + rootInfo +
+                    " | Mesh=" + meshInfo);
+                Add("  Resolved=" + resolvedPath + " | LoadError=" + (loadError.Length == 0 ? "(none)" : loadError));
+                Add("  Properties=" + properties);
+            }
+            else if (actor is null && (distance <= actorReportRadius || hasSemanticName))
+            {
+                Add("ACTOR_INDEX_NEAR " + cell.Cell.Name +
+                    " | Index=" + actorIndex.Index +
+                    " | Name=" + objectName +
+                    " | Class=" + className +
+                    " | MappedType=" + mappedType +
+                    " | LoadedAs=" + (loadedObject is null ? "NULL" : "UObject") +
+                    " | Distance=" + (double.IsPositiveInfinity(distance) ? "unknown" : distance.ToString("F2", CultureInfo.InvariantCulture)) +
+                    " | Location=" + (location.HasValue ? Vec(location.Value) : "(unavailable)") +
+                    " | Root=" + rootInfo +
+                    " | Mesh=" + meshInfo +
+                    " | LoadError=" + (loadError.Length == 0 ? "(none)" : loadError));
+            }
         }
 
         Add("CELL_ACTORS " + streamingLevel.WorldAsset +
+            " | Cell=" + cell.Cell.Name +
+            " | ActorIndices=" + actorIndexCount +
+            " | LoadableAActors=" + cellActorCount +
+            " | GenericObjects=" + genericObjectCount +
+            " | UnresolvedIndices=" + unresolvedIndexCount +
+            " | Detailed=" + (detailedCell ? "yes" : "no"));
+
             " | Cell=" + cell.Cell.Name +
             " | ActorIndices=" + (cellLevel.Actors?.Length ?? 0) +
             " | LoadableAActors=" + cellActorCount);
@@ -589,6 +715,7 @@ try
     Add("Selected cell packages loaded as UWorld: " + cellWorldsLoaded);
     Add("AActor objects scanned: " + actorsScanned);
     Add("Actors within " + actorReportRadius.ToString("F0", CultureInfo.InvariantCulture) + " units or with semantic name match: " + actorHits.Count);
+    Add("Actor-index diagnostics: generic UObject refs and unresolved refs are included for small target-containing cells.");
     Add("Actor records printed: " + outputActors.Length);
 
     foreach (var actor in outputActors)
@@ -603,6 +730,7 @@ try
             " | Location=" + (actor.Location.HasValue ? Vec(actor.Location.Value) : "(unavailable)"));
         Add("  CellPackage=" + actor.CellPackage);
         Add("  Root=" + actor.Root);
+        Add("  ComponentMesh=" + actor.Mesh);
         Add("  ActorProperties=" + actor.Properties);
     }
 
@@ -641,25 +769,6 @@ Console.WriteLine("Target: " + Vec(new FVector(targetX, targetY, targetZ)));
 Console.WriteLine("Report lines: " + report.Count);
 Console.WriteLine("Report: " + output);
 
-try
-{
-    using var process = new System.Diagnostics.Process();
-    process.StartInfo = new System.Diagnostics.ProcessStartInfo("/usr/bin/pbcopy")
-    {
-        RedirectStandardInput = true,
-        UseShellExecute = false
-    };
-    process.Start();
-    process.StandardInput.Write(File.ReadAllText(output));
-    process.StandardInput.Close();
-    process.WaitForExit();
-    Console.WriteLine("REPORT COPIED TO CLIPBOARD");
-}
-catch
-{
-    Console.WriteLine("Clipboard copy unavailable");
-}
-
 return succeeded ? 0 : 1;
 
 sealed class CellCandidate
@@ -689,6 +798,7 @@ sealed class ActorHit
     public FVector? Location { get; init; }
     public required double Distance { get; init; }
     public required string Root { get; init; }
+    public required string Mesh { get; init; }
     public required string Properties { get; init; }
     public required bool SemanticNameMatch { get; init; }
 }
