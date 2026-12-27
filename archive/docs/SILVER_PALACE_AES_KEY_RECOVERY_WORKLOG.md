@@ -102,3 +102,15 @@ Source: [IDA_IoStore_ConfigSource_Trace_20261227_165705_upload_20261227_170230_1
 - `0x1010CB438` is confirmed as a Base64 decoder by its alphabet-table lookups, symbol validation, and padding/length handling. `0x1010CB598` calculates output size and calls it.
 - `0x1010C31DC` remains unresolved as a provenance source: it lazily initializes and returns a config object, but this trace does not show which file, launch override, or config provider populates it.
 - This trace is static/read-only; its report states no IDB renames/comments, byte patches, process attach, live-memory read, core scan, or AES-key extraction. It does not prove that either remaining GUID appears in the app bundle or that any key is valid.
+
+
+## App-bundle search attempt — failed discovery, no content scanned (2026-12-27 17:18)
+
+User-run result: [SilverPalace_IoStoreOnDemand_AppBundle_FailedRun_20261227_171853_18415_Chat_Transcript.txt](../reports/probes/SilverPalace_IoStoreOnDemand_AppBundle_FailedRun_20261227_171853_18415_Chat_Transcript.txt).
+
+- The first app-bundle probe returned `APP_BUNDLE_COUNT=0` / `APP_BUNDLE_STATUS=NOT_FOUND`. This is a discovery failure only; it is **not** evidence that `IoStoreOnDemand.ini` or the two target GUIDs are absent.
+- No app-bundle content was inspected in this run.
+- The report uploader also failed: zsh reported `base64`, `tr`, and `gh` as unavailable inside `upload_file`. No `REPORT_READBACK` or `TERMINAL_READBACK` was produced. Do not reuse that uploader block; its preflight failed to stop before calling missing commands.
+- The normalized user-pasted terminal result was preserved in neznay. It is not a byte-identical local terminal log.
+- Corrective discovery target: PlayCover's managed application directory is under `~/Library/Containers/io.playcover.PlayCover/Applications/` (with a possible legacy `Data/Applications/` location); the prior scanner did not positively identify the game bundle despite walking a broader root. Candidate identification must accept the game's executable name `SilverPalaceClient` as well as a matching bundle identifier, and must resolve symlinked app aliases.
+- Next run must separate the stages: discover and verify the exact bundle path first; only then scan loose text/config files inside that bundle, excluding Paks/UTOC/UCAS. Use Python's standard library for all file/report handling and the existing local `git` checkout for archival (exact pathspecs only); do not depend on unavailable `base64`, `tr`, or `gh`.
