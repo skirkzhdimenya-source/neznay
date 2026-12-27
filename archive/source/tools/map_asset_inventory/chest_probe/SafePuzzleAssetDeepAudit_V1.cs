@@ -263,6 +263,9 @@ var foundIds = new HashSet<ulong>();
 var missingIds = new List<ulong>();
 var controlCoordinateMatches = false;
 var idsWithMapId = new HashSet<ulong>();
+var rootRotationsFromAsset = 0;
+var rootRotationsFromClassCdo = 0;
+var rootRotationsUnresolved = 0;
 
 void Add(string value = "") => report.AppendLine(value);
 void CsvRow(params string[] values) =>
@@ -429,6 +432,13 @@ foreach (var safeId in safeIds)
                     rotationSource = "CLASS_CDO";
                 }
 
+                if (rotationSource == "ASSET_PROPERTY")
+                    rootRotationsFromAsset++;
+                else if (rotationSource == "CLASS_CDO")
+                    rootRotationsFromClassCdo++;
+                else
+                    rootRotationsUnresolved++;
+
                 var locationText = VectorText(locationToken);
                 var rotationText = RotatorText(rotationToken);
 
@@ -549,6 +559,9 @@ Add("PACKAGE_MATCHES_TOTAL: " + packageMatchCount);
 Add("EXPORTS_SERIALIZED: " + exportCount);
 Add("ASSETS_WITH_MAPID_FIELD: " + idsWithMapId.Count);
 Add("ASSETS_WITHOUT_MAPID_FIELD: " + (foundIds.Count - idsWithMapId.Count));
+Add("ROOT_ROTATIONS_FROM_ASSET: " + rootRotationsFromAsset);
+Add("ROOT_ROTATIONS_FROM_CLASS_CDO: " + rootRotationsFromClassCdo);
+Add("ROOT_ROTATIONS_UNRESOLVED: " + rootRotationsUnresolved);
 Add("CONTROL_COORDINATE_CHECK: " + (controlCoordinateMatches ? "PASS" : "FAIL"));
 if (missingIds.Count > 0)
     Add("NOT_FOUND_IDS: " + string.Join(", ", missingIds));
