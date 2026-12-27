@@ -13,6 +13,58 @@ This document records how the assistant must work with the Silver Palace reverse
 - For IDA reports, use the already established \`~/SilverPalaceMapInventory/ida_scripts/send_ida_report.sh\` transfer helper. Do not invent a replacement or ask the user to commit IDA output manually.
 - BigMap runtime logs belong in \`SpMap/logs/runtime/\` and must be captured with the existing \`tools/capture_bigmap_runtime_log.sh\` helper. Invoke it with \`bash\` because its executable bit is not set. Report a log as saved only after the helper confirms the commit and push.
 
+
+## 1A. Existing local workstation map — read before every task
+
+**Inventory snapshot:** 2026-12-27, approximately 14:10 Europe/Brussels. This is a verified snapshot from the user's read-only terminal output, not a promise that every path will remain unchanged. Before every local operation, verify the exact path and current status. This section exists so future work reuses the established workspace instead of creating another one.
+
+### Canonical repositories and local checkouts
+
+| Local path | Role | Observed state |
+|---|---|---|
+| `~/neznay` | Canonical game-data and game-research repository | Git `main`, HEAD `a451f643ff6f90fab3f7ea97bbb3556002bbefb9`; 501 untracked local files at inventory time. Never mass-stage; stage exact task files only. |
+| `~/SpMap` | Canonical BigMap dylib repository | Git `main`, HEAD `2b220754fc988abc88a7ba5689969eac9ce2f225`; tracked tree clean and zero untracked files at inventory time. |
+| `~/SilverPalaceAutoMap` | Older local checkout of the same SpMap remote; **not** the canonical checkout | HEAD `19094bf6b3a90ab15ef6b950475df8d4aad05624`, 304 commits behind `~/SpMap`; 74 untracked local files, mainly prior Lua decompilation/research outputs. Preserve all 74; do not delete, reset, overwrite, move, or bulk-copy them. |
+| `~/SilverPalaceAutoMap.before_git.20261225_005906` | Pre-Git backup of the older checkout | 972 KB, no root Git repository observed. Preserve; inspect before any reuse. |
+| `~/SilverPalaceBigMapDylib` | Existing BigMap source/build staging workspace, including `Bridge/` and build outputs | 7.6 MB; no root Git repository; nested `Deps/Dobby/.git`. SpMap's canonical source tree is `~/SpMap/src/`; do not recreate or duplicate the Bridge tree for ordinary edits. Existing local build scripts may still depend on Bridge paths, so inspect before changing paths. |
+
+### Existing game-research and reverse-engineering workspaces
+
+| Local path | Existing purpose / known contents | Rule |
+|---|---|---|
+| `~/SilverPalaceMapInventory` | 6.1 GB local game-map inventory and probe workspace. Contains existing `chest_probe/`, Safe Puzzle probes and projects, map/UI exports, Lua decompiler checkout under `tools/lua-decompiler-feef0240/`, and build outputs. | Reuse the relevant existing source/project/output locations. It is not a root Git repo. Do not create another map-inventory or chest-probe workspace. |
+| `~/SilverPalace_IDA` | 3.0 GB IDA database workspace; includes `SilverPalaceClient_renamed.i64`. | Preserve the database and use the established IDA report-transfer helper from this workflow. |
+| `~/SilverPalace_Core_SDK_Archive` | 1.2 GB local SDK archive with U6/U7 archive snapshots and `local-only/` research outputs, audit inputs, logs and SQLite material. | Preserve existing archive versions and local-only evidence. Do not regenerate or replace them without a specific reason. |
+| `~/SilverPalaceHUD` and `~/SilverPalaceHUD-run.sh` | Existing older standalone macOS HUD and its launcher. | Deliberate legacy exception: game-side/legacy HUD material remains in `neznay`; do not confuse it with the newer in-process BigMap HUD in `SpMap`. |
+| `~/CUE4Parse` | Existing CUE4Parse source checkout, pinned for this work to `a7e32148515693b0ec6debe4ca69141e2ca8b78c`. | Preserve the local ACL submodule modification. The 2026-12-27 status showed the ACL submodule at `414689d5cff4286a7898487a46dc5e48005d38da-dirty`; do not reset, clean, update, or replace it casually. |
+| `~/sptool` | Existing local .NET tool project with `Program.cs`, project file and build outputs. | Inspect and reuse before making another exporter or CLI project. |
+| `~/SilverPalace_Map_Tile_Axis_Lua_Probe.py`, `~/SilverPalace_Map_Tile_Layout_Probe.swift`, `~/SilverPalace_Map_Tile_Layout_Probe.txt` | Existing map-axis/layout probe and its output. | Read these before creating any replacement map-layout probe. |
+| `~/sp_live_world_actor_probe` | Existing live-world actor probe source/file. | Inspect before writing another live-world probe. |
+
+### Existing Python environments and key/core utilities
+
+- Existing environments: `~/keyenv` and `~/silverpalace-venv` (Python 3.15.2; PyCryptodome and `Crypto.Cipher.AES` import successfully), and `~/sp-scan-venv-312` (Python 3.12.2; PyCryptodome available). Reuse a suitable existing environment; do not create another venv or install a duplicate dependency without checking these first.
+- Existing home-level key/core scripts include `~/export_verified_keys.py`, `~/findkey.py`, `~/scan_multikey.py`, `~/scan_multikey_all.py`, `~/scan_multikey_targets.py`, and `~/scancore.py`. Inspect the existing script and its current arguments before proposing a replacement. Do not assume its output paths exist.
+- The authoritative current game core for version 1.0.0.41 is `~/sp.multikey_1.0.0.41_full.core` (11,599,642,624 bytes; identity/profile verified for current 1.0.0.41 work). Do not recapture it or substitute another dump. `~/sp.multikey_1.0.0.41.core` (10,956,800 bytes) and `~/sp.multikey.core` (11,733,532,672 bytes, older 2026-12-18 dump) are distinct files, not interchangeable; do not use them for current 1.0.0.41 validation.
+- Four standalone root-level SDK SQLite files were observed: `SilverPalace_SDK_FField_Layout_Model_CP80_20261223_124229_60625.sqlite`, `SilverPalace_SDK_Navigator_CP34_20261221_080718.sqlite`, `SilverPalace_SDK_Nested_FFields_CP38_20261221_095014.sqlite`, and `SilverPalace_SDK_Property_Navigator_CP37_20261221_093301.sqlite`. A filename search under `SilverPalace_Core_SDK_Archive` and `SilverPalaceMapInventory` found no same-name copies at that time. Preserve these files.
+
+### Known malformed path left by an earlier assistant command
+
+The user's home directory contains a malformed literal-shell-expansion directory, observed as:
+
+`~/${TMPDIR:-/tmp}/spbigmap_v43_r3_prepare_20261225T184834Z-12864/`
+
+It contains four files: `SPBigMapGlobalHUD_base.mm`, `SPBigMapGlobalHUD_base.h`, `patch_v43_bulk_hud_integration_v2.py`, and `fix_and_validate_v43_source.py`. The two source files and two scripts had no same-basename matches in the inspected `~/SilverPalaceBigMapDylib` and `~/SpMap` trees. This path is an existing user-data location; preserve it. Do not create more paths with shell-variable fragments, and do not delete or relocate these files unless the user explicitly directs it after review.
+
+### Workspace invariants — mandatory
+
+1. **Do not create new arbitrary folders, temporary worktrees, scratch projects, venvs, or duplicate source trees.** This includes `/tmp` and new top-level directories in the home folder. First inspect the established locations above and reuse the exact existing project, script, environment, and output convention.
+2. A path appearing in an old script or report is not proof that it exists. Check it. If a referenced output is absent, do not silently recreate the old temporary layout; revise the work to use an existing canonical location.
+3. **Do not delete, move, rename, reset, clean, overwrite, or bulk-reorganize any existing user files or directories.** The current task is to continue Safe Puzzle research without cleanup. Preserve the 74 untracked files in `~/SilverPalaceAutoMap`, all archive/IDA/map-inventory data, the malformed path above, the CUE4Parse ACL modification, and all core dumps.
+4. Never run `git add -A` or stage an entire repository to capture local artifacts. `~/neznay` had 501 untracked files in the inventory snapshot; stage only explicitly selected files required by the current task.
+5. Before creating any script or project, search the existing workspace for an equivalent source, helper, build, report, or environment. In particular, reuse `~/SilverPalaceMapInventory/chest_probe/`, `~/SilverPalace_Core_SDK_Archive/local-only/`, `~/CUE4Parse`, and the existing Python environments for applicable safe/key work.
+6. This local inventory is a starting map, not authority to assume current contents. Verify exact paths and status immediately before use; update this document only when verified changes are made.
+
 ## 2. Start every investigation by checking existing knowledge
 
 1. Read the repository's \`AGENTS.md\` when it exists, then read \`REPOSITORY_BOUNDARIES.md\` and the relevant tool/data README. On 2026-12-26 there was no root \`AGENTS.md\` in neznay.
