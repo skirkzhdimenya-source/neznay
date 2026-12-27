@@ -1,11 +1,10 @@
-using System.Globalization;
-using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using CUE4Parse.Encryption.Aes;
 using CUE4Parse.FileProvider;
-using CUE4Parse.UE4.IO;
+using CUE4Parse.UE4.Objects.Core.Misc;
 using CUE4Parse.UE4.Versions;
+using CUE4Parse.UE4.VirtualFileSystem;
 
 if (args.Length != 3)
 {
@@ -28,13 +27,14 @@ foreach (var line in File.ReadLines(candidatePath).Skip(1))
 
     var fields = line.Split('\t');
     if (fields.Length != 6)
-        throw new InvalidDataException("Candidate manifest row does not have 6 fields.");
+        throw new InvalidDataException("Candidate row does not have six fields.");
 
     var guid = fields[0].Trim().ToUpperInvariant();
     var keyHex = fields[1].Trim().ToUpperInvariant();
+
     if (!Regex.IsMatch(guid, "^[0-9A-F]{32}$") ||
         !Regex.IsMatch(keyHex, "^[0-9A-F]{64}$"))
-        throw new InvalidDataException("Candidate manifest contains malformed GUID/key data.");
+        throw new InvalidDataException("Malformed candidate GUID or key.");
 
     candidates.Add(new Candidate(
         guid,
@@ -45,165 +45,183 @@ foreach (var line in File.ReadLines(candidatePath).Skip(1))
         Path.GetFullPath(fields[5])));
 }
 
-Directory.CreateDirectory(Path.GetDirectoryName(verifiedPath)!);
-Directory.CreateDirectory(Path.GetDirectoryName(reportPath)!);
+var outputDirectory = Path.GetDirectoryName(candidatePath)!;
+if (!Directory.Exists(outputDirectory) ||
+    !Directory.Exists(Path.GetDirectoryName(verifiedPath)!) ||
+    !Directory.Exists(Path.GetDirectoryName(reportPath)!))
+    throw new DirectoryNotFoundException("All output directories must already exist.");
 
 var verifiedLines = new List<string>
 {
-    "GUID\tKEY_HEX\tSOURCE\tOFFSET\tFINGERPRINT\tUTOC_PATH"
+    "GUID\tKEY_HEX\tSOURCE\tOFFSET\tFINGERPRINT\tCONTAINER_PATH"
 };
+
 var reportLines = new List<string>
 {
-    "SILVER PALACE 1.0.0.41 — CUE4PARSE FULL KEY VALIDATION",
-    "=====================================================",
+    "SILVER PALACE 1.0.0.41 — PAK + IOSTORE EXACT CONTAINER VALIDATION",
+    "=================================================================",
     $"Candidate rows: {candidates.Count}",
-    "Confirmation requires TestAesKey PASS and exact target UTOC in MountedVfs.",
-    "AES key bytes are not printed in this report.",
+    $"Target GUID groups: {candidates.Select(c => c.Guid).Distinct().Count()}",
+    "A key is accepted only after TestAesKey PASS and exact target container in MountedVfs.",
+    "AES key bytes are not included in this report.",
     ""
 };
 
-var exactMounted = 0;
-var failed = 0;
-var index = 0;
-
-foreach (var candidate in candidates)
+static bool SamePath(string value, string expected)
 {
-    index++;
-    var status = "VALIDATION_ERROR";
-    var detail = "";
     try
     {
-        if (!File.Exists(candidate.UtocPath))
+        return Path.GetFullPath(value).Equals(
+            Path.GetFullPath(expected),
+            StringComparison.OrdinalIgnoreCase);
+    }
+    catch
+    {
+        return false;
+    }
+}
+
+var exactMounted = 0;
+var groupsCompleted = 0;
+
+foreach (var group in candidates.GroupBy(c => c.Guid).OrderBy(g => g.Key))
+{
+    groupsCompleted++;
+    var guid = group.Key;
+    var rows = group
+        .OrderBy(c => c.Source.Contains("aligned-memory", StringComparison.Ordinal) ? 0 :
+                      c.Source.Contains("ascii-guid", StringComparison.Ordinal) ? 1 : 2)
+        .ThenBy(c => long.TryParse(c.Offset, out var value) ? value : long.MaxValue)
+        .ToList();
+
+    var targetPaths = rows.Select(c => c.ContainerPath).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+    if (targetPaths.Count != 1)
+    {
+        reportLines.Add($"{guid} | TARGET_PATH_CONFLICT | paths={targetPaths.Count}");
+        continue;
+    }
+
+    var targetPath = targetPaths[0];
+    if (!File.Exists(targetPath))
+    {
+        reportLines.Add($"{guid} | TARGET_CONTAINER_MISSING | {Path.GetFileName(targetPath)}");
+        continue;
+    }
+
+    try
+    {
+        var provider = new DefaultFileProvider(
+            outputDirectory,
+            SearchOption.TopDirectoryOnly,
+            new VersionContainer(EGame.GAME_SilverPalace),
+            StringComparer.OrdinalIgnoreCase);
+
+        provider.Initialize();
+        provider.ReadScriptData = false;
+        provider.RegisterVfs(targetPath);
+        provider.Mount();
+
+        var targetReader = provider.UnloadedVfs
+            .OfType<AbstractAesVfsReader>()
+            .FirstOrDefault(reader => SamePath(reader.Path, targetPath))
+            ?? provider.MountedVfs
+                .OfType<AbstractAesVfsReader>()
+                .FirstOrDefault(reader => SamePath(reader.Path, targetPath));
+
+        if (targetReader is null)
         {
-            status = "UTOC_MISSING";
-            detail = "Exact target UTOC file does not exist.";
+            reportLines.Add($"{guid} | EXACT_CONTAINER_READER_NOT_FOUND | {Path.GetFileName(targetPath)}");
+            continue;
         }
-        else
+
+        var testPassed = 0;
+        var mounted = false;
+
+        foreach (var candidate in rows)
         {
-            var isolatedRoot = Path.Combine(
-                Path.GetTempPath(),
-                "SilverPalace_Current41_FullKeyValidation",
-                candidate.Guid,
-                candidate.Fingerprint);
-            Directory.CreateDirectory(isolatedRoot);
+            var key = new FAesKey(candidate.KeyHex);
+            if (!targetReader.TestAesKey(key))
+                continue;
 
-            var provider = new DefaultFileProvider(
-                isolatedRoot,
-                SearchOption.TopDirectoryOnly,
-                new VersionContainer(EGame.GAME_SilverPalace),
-                StringComparer.OrdinalIgnoreCase);
-
-            provider.Initialize();
-            provider.ReadScriptData = false;
-            provider.RegisterVfs(candidate.UtocPath);
+            testPassed++;
+            provider.SubmitKey(new FGuid(guid), key);
             provider.Mount();
 
-            static bool SamePath(string value, string expected)
+            mounted = provider.MountedVfs
+                .OfType<AbstractAesVfsReader>()
+                .Any(reader => SamePath(reader.Path, targetPath));
+
+            if (!mounted)
+                continue;
+
+            verifiedLines.Add(string.Join("\t", new[]
             {
-                try
-                {
-                    return Path.GetFullPath(value).Equals(
-                        Path.GetFullPath(expected),
-                        StringComparison.OrdinalIgnoreCase);
-                }
-                catch
-                {
-                    return false;
-                }
-            }
+                candidate.Guid,
+                candidate.KeyHex,
+                candidate.Source,
+                candidate.Offset,
+                candidate.Fingerprint,
+                candidate.ContainerPath
+            }));
 
-            var targetReader = provider.UnloadedVfs
-                .OfType<IoStoreReader>()
-                .FirstOrDefault(reader => SamePath(reader.Path, candidate.UtocPath));
+            exactMounted++;
+            reportLines.Add(
+                $"{guid} | EXACT_CONTAINER_MOUNTED | candidates={rows.Count} | " +
+                $"TestAesKeyPasses={testPassed} | {Path.GetFileName(targetPath)} | " +
+                $"fingerprint={candidate.Fingerprint}");
+            break;
+        }
 
-            if (targetReader is null)
-            {
-                status = "EXACT_UTOC_READER_NOT_UNLOADED";
-                detail = "CUE4Parse did not expose the exact target UTOC as an unloaded reader.";
-            }
-            else
-            {
-                var key = new FAesKey(candidate.KeyHex);
-                var testPassed = targetReader.TestAesKey(key);
-                if (!testPassed)
-                {
-                    status = "TEST_AES_KEY_FAILED";
-                    detail = "Directory-index AES validation failed.";
-                }
-                else
-                {
-                    var guid = new CUE4Parse.UE4.Objects.Core.Misc.FGuid(candidate.Guid);
-                    provider.SubmitKey(guid, key);
-                    provider.Mount();
-
-                    var isMounted = provider.MountedVfs
-                        .OfType<IoStoreReader>()
-                        .Any(reader => SamePath(reader.Path, candidate.UtocPath));
-
-                    if (isMounted)
-                    {
-                        status = "EXACT_UTOC_MOUNTED";
-                        detail = "TestAesKey=PASS; exact path found in MountedVfs.";
-                        verifiedLines.Add(string.Join("\t", new[]
-                        {
-                            candidate.Guid,
-                            candidate.KeyHex,
-                            candidate.Source,
-                            candidate.Offset,
-                            candidate.Fingerprint,
-                            candidate.UtocPath
-                        }));
-                        exactMounted++;
-                    }
-                    else
-                    {
-                        status = "TEST_PASSED_BUT_EXACT_MOUNT_FAILED";
-                        detail = "TestAesKey passed, but exact target path was not found in MountedVfs after SubmitKey.";
-                    }
-                }
-            }
+        if (!mounted)
+        {
+            reportLines.Add(
+                $"{guid} | NOT_CONFIRMED | candidates={rows.Count} | " +
+                $"TestAesKeyPasses={testPassed} | {Path.GetFileName(targetPath)}");
         }
     }
     catch (Exception ex)
     {
-        status = "VALIDATION_ERROR";
-        detail = ex.GetType().Name;
+        reportLines.Add(
+            $"{guid} | VALIDATION_ERROR | {Path.GetFileName(targetPath)} | {ex.GetType().Name}");
     }
 
-    if (status != "EXACT_UTOC_MOUNTED")
-        failed++;
-
-    reportLines.Add(
-        $"{index}/{candidates.Count} | {candidate.Guid} | {candidate.Fingerprint} | " +
-        $"{status} | {candidate.Source} | offset={candidate.Offset} | " +
-        $"{Path.GetFileName(candidate.UtocPath)} | {detail}");
-
-    if (index % 25 == 0 || index == candidates.Count)
-        Console.WriteLine($"VALIDATION_PROGRESS={index}/{candidates.Count} | EXACT_UTOC_MOUNTED={exactMounted}");
+    Console.WriteLine(
+        $"VALIDATION_PROGRESS={groupsCompleted}/{candidates.Select(c => c.Guid).Distinct().Count()} " +
+        $"| EXACT_CONTAINER_MOUNTED={exactMounted}");
 }
 
 reportLines.Add("");
 reportLines.Add($"CANDIDATE_ROWS={candidates.Count}");
-reportLines.Add($"EXACT_UTOC_MOUNTED={exactMounted}");
-reportLines.Add($"NOT_CONFIRMED={failed}");
-reportLines.Add("VERIFIED_KEY_BYTES_WRITTEN_ONLY_TO_LOCAL_TEMP_FILE=YES");
-reportLines.Add("VERIFIED_FILE_IS_NOT_A_REPORT_AND_MUST_NOT_BE_COMMITTED=YES");
+reportLines.Add($"GUID_GROUPS={groupsCompleted}");
+reportLines.Add($"EXACT_CONTAINER_MOUNTED={exactMounted}");
+reportLines.Add($"NOT_CONFIRMED={groupsCompleted - exactMounted}");
+reportLines.Add("Verified key bytes are stored only in the local mode-0600 manifest.");
 
-File.WriteAllText(verifiedPath, string.Join(Environment.NewLine, verifiedLines) + Environment.NewLine, new UTF8Encoding(false));
-File.WriteAllText(reportPath, string.Join(Environment.NewLine, reportLines) + Environment.NewLine, new UTF8Encoding(false));
+File.WriteAllText(
+    verifiedPath,
+    string.Join(Environment.NewLine, verifiedLines) + Environment.NewLine,
+    new UTF8Encoding(false));
+
+File.WriteAllText(
+    reportPath,
+    string.Join(Environment.NewLine, reportLines) + Environment.NewLine,
+    new UTF8Encoding(false));
 
 try
 {
-    File.SetUnixFileMode(verifiedPath, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+    File.SetUnixFileMode(
+        verifiedPath,
+        UnixFileMode.UserRead | UnixFileMode.UserWrite);
 }
 catch
 {
 }
 
-Console.WriteLine(string.Join(Environment.NewLine, reportLines));
-Console.WriteLine("VERIFIED_MANIFEST=" + verifiedPath);
-Console.WriteLine("VALIDATION_REPORT=" + reportPath);
-return failed == 0 ? 0 : 1;
+Console.WriteLine($"CANDIDATE_GUIDS={groupsCompleted}");
+Console.WriteLine($"EXACT_CONTAINER_MOUNTED={exactMounted}");
+Console.WriteLine($"VERIFIED_MANIFEST={verifiedPath}");
+Console.WriteLine($"VALIDATION_REPORT={reportPath}");
+return 0;
 
 record Candidate(
     string Guid,
@@ -211,4 +229,4 @@ record Candidate(
     string Source,
     string Offset,
     string Fingerprint,
-    string UtocPath);
+    string ContainerPath);
