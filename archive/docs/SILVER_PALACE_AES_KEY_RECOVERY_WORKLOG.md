@@ -271,7 +271,7 @@ The probe was run in the persistent IDB and its raw report is archived below. Th
 
 ## iOS command-line source trace — assembly path identified (2026-12-27 17:50)
 
-Source: [IDA_IoStoreCommandLine_Source_Trace_20261227_175016_upload_20261227_175027_29156.txt](../reports/ida/IDA_IoStoreCommandLine_Source_Trace_20261227_175027_29156.txt), blob 393d835a03e1d6494dbca82e50859172bea0623c.
+Source: [IDA_IoStoreCommandLine_Source_Trace_20261227_175016_upload_20261227_175027_29156.txt](../reports/ida/IDA_IoStoreCommandLine_Source_Trace_20261227_175016_upload_20261227_175027_29156.txt), blob 393d835a03e1d6494dbca82e50859172bea0623c.
 
 ### Confirmed findings
 
