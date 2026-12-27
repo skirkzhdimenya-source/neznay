@@ -119,14 +119,14 @@ User-run result: [SilverPalace_IoStoreOnDemand_AppBundle_FailedRun_20261227_1718
 ## Corrected app-bundle config probe prepared (2026-12-27)
 
 Source: [IoStoreAppBundleConfigProbe.py](../source/tools/map_asset_inventory/chest_probe/IoStoreAppBundleConfigProbe.py)
-- Latest source commit: `ee7590dec4ea4137cc3f994092a2c9f684c4b9c4`.
-- Latest source blob: `304ae4d79b4deae0db185233b4873d45296f981f`.
+- Latest source commit: `c2ffdc2bc1a398bcce5649648f9fc1eaea51da5d`.
+- Latest source blob: `c1656ca788bb2a00a82b18e0aadf083a84859765`.
 - Searches PlayCover managed app roots, including `~/Library/Containers/io.playcover.PlayCover/Applications/` and the legacy `Data/Applications/` variants, plus app aliases under `~/Applications` and `/Applications`.
 - Identifies the client using `CFBundleExecutable=SilverPalaceClient`, known bundle identifiers, or a Silver Palace app-bundle name; it no longer requires exact equality with one possibly variant bundle identifier.
 - Scans only loose text/config files inside the selected app bundle; skips `Paks`, `.utoc`, and `.ucas`; rejects files above 8 MiB. It records file path/hash, line, field, and GUID prefix, but always redacts the value after the GUID separator.
 - `--self-test` passed: app discovery with a nonmatching bundle ID but matching executable, symlink deduplication, Cloud GUID extraction, key-value redaction, and Paks exclusion.
 - `python3 -m py_compile` passed. A mocked end-to-end archive simulation using a temporary local repo and bare Git remote passed: exact-path staging, commit, push, remote readback, unchanged `j.txt`, and repository root checks all passed.
-- The helper does not use `gh`, `base64`, or `tr`; it archives its own timestamped report and terminal log using the existing `~/neznay` Git checkout and `git push origin main`.
+- The helper refuses to push if local `main` contains commits absent from `origin/main`, and stages exactly its two generated report files. It does not use `gh`, `base64`, or the `tr` command; it archives its own timestamped report and terminal log using the existing `~/neznay` Git checkout and `git push origin main`.
 - These are assistant-side fixture/simulation checks only. The actual PlayCover bundle has **not** yet been discovered or scanned on the user's Mac.
 
 Next command sequence after syncing `neznay`:
