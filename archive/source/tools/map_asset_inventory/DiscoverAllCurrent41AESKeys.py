@@ -164,16 +164,7 @@ def main_scan():
     base64_tokens_seen = 0
     started = time.time()
 
-    def offer(guid, key, source, offset):
-        if len(key) != 32:
-            return
-        target_path = None
-        for target in targets_by_guid[guid]:
-            if valid_directory_key(key, target):
-                target_path = target["path"]
-                break
-        if target_path is None:
-            return
+    def save_candidate(guid, key, source, offset, target_path):
         key_hex = key.hex().upper()
         identity = (guid, key_hex)
         fingerprint = hashlib.sha256(key).hexdigest()[:16]
@@ -189,6 +180,27 @@ def main_scan():
             }
         else:
             candidates[identity]["sources"].add(source)
+
+    def offer(guid, key, source, offset):
+        if len(key) != 32:
+            return
+        for target in targets_by_guid[guid]:
+            if valid_directory_key(key, target):
+                save_candidate(guid, key, source, offset, target["path"])
+                return
+
+    def offer_global_base64(key, source, offset):
+        if len(key) != 32:
+            return
+        try:
+            cipher = AES.new(key, AES.MODE_ECB)
+        except Exception:
+            return
+        for guid in guids:
+            for target in targets_by_guid[guid]:
+                if valid_directory_plaintext(cipher.decrypt(target["first"])):
+                    save_candidate(guid, key, source, offset, target["path"])
+                    break
 
     print("SILVER PALACE 1.0.0.41 — FULL AES KEY DISCOVERY")
     print("CORE=" + str(CORE))
@@ -272,7 +284,7 @@ def main_scan():
                     if identity not in seen_base64_keys:
                         seen_base64_keys.add(identity)
                         for guid in guids:
-                            offer(guid, decoded, "base64-global", read_start + token_pos)
+                            offer_global_base64(decoded, "base64-global", read_start + token_pos)
 
             for token_match in BASE64_UTF16_RE.finditer(data, max(0, primary_start - 1), base64_end):
                 token_pos = token_match.start()
@@ -287,7 +299,7 @@ def main_scan():
                     if identity not in seen_base64_keys:
                         seen_base64_keys.add(identity)
                         for guid in guids:
-                            offer(guid, decoded, "base64-utf16-global", read_start + token_pos)
+                            offer_global_base64(decoded, "base64-utf16-global", read_start + token_pos)
 
             block_index += 1
             scanned = min(start + primary_length, core_size)
