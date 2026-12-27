@@ -452,3 +452,20 @@ The two exact legacy UTOCs are confirmed present in old versioned PersistentDown
 The existing 1.0.0.41 process core contained both raw GUID patterns next to 32-byte candidates that passed only the narrow first-Directory-Index-block heuristic. The strict subsequent CUE4Parse TestAesKey checks failed, and neither exact UTOC mounted. The core therefore gives evidence that the process memory contained GUID-associated data, but the available reports do not prove that the client opened or consumed either exact container. Do not classify these AES candidates as recovered.
 
 The old 27ab _1_p container is not the 1.0.0.41 27ab _28_p UTOC selected in the existing current-version target list; the latter has a different GUID. The 27bb target's current-version replacement/status has not been established. A definitive follow-up would require checking existing runtime FIoDispatcher/IoStoreReader registration and mount-state data or a focused file-open trace; do not capture another core or repeat the broad scan/audit.
+
+
+## Prepared existing-Core41 runtime IoStore usage probe — 2026-12-27
+
+The next runtime-state check uses the already existing `~/sp.multikey_1.0.0.41_full.core`; it does not capture another core. The static source is the existing IDA report `archive/reports/ida/SilverPalace_Pak_IoStore_Xrefs_IDA.txt`, function `sub_10238D078`.
+
+Confirmed from the disassembly:
+- A reader-side object is allocated with size `0x360`; its `EncryptionKeyGuid` is read from `object + 0xC0`.
+- The mount manager writes 0x40-byte result records: source PAK path FString at `+0x00`, mount-point FString at `+0x10`, PakOrder at `+0x20`, GUID at `+0x24`, and a raw dword copied from reader `+0x2F0` to record `+0x34`.
+- The static code has a `DeferredMissingEncryptionKey` branch that still reaches result-record insertion. Therefore the presence of a manager record proves the game mount manager processed/tracked a PAK path, but it does not alone prove successful IoStore mounting or asset reads.
+- The raw `+0x34` dword and reader fields `+0x2E9`, `+0x2F0` and `+0x351` are not semantically interpreted by the prepared probe.
+
+Prepared read-only source:
+- `archive/source/tools/map_asset_inventory/core_iostore_mount_state_probe_1_0_0_41.py`
+- `archive/source/tools/map_asset_inventory/run_iostore_mount_state_probe_1_0_0_41.sh`
+
+The probe validates the existing core's exact size, mtime, SilverPalaceClient UUID and slide. It searches only writable, file-backed core segments for each target GUID, checks the two structurally derived record/object layouts, decodes only the candidate PAK path and mount point strings, and never reads or prints AES key bytes. It does not attach to the game, read live memory, or write to the core. The runner preserves the probe source/dependency, report, terminal log and finalization receipt in the existing persistent local mirror and GitHub, staging only the exact report artifacts in the local neznay checkout.
