@@ -103,6 +103,7 @@ Do not use one undifferentiated memory/analysis document for unrelated project a
 - A separate worklog is a rolling working-memory document, not a mandatory `_Analysis.md` sidecar for every incoming report. Do not create duplicate summaries when updating the relevant worklog is sufficient.
 
 ### Active worklog registry
+- Silver Palace AES Key Recovery / IoStore On-Demand: [SILVER_PALACE_AES_KEY_RECOVERY_WORKLOG.md](SILVER_PALACE_AES_KEY_RECOVERY_WORKLOG.md)
 
 - Silver Palace map and HUD: [SILVER_PALACE_MAP_WORKLOG.md](SILVER_PALACE_MAP_WORKLOG.md)
 - Silver Palace Core / SDK Explorer: [SILVER_PALACE_CORE_SDK_EXPLORER_WORKLOG.md](SILVER_PALACE_CORE_SDK_EXPLORER_WORKLOG.md)
