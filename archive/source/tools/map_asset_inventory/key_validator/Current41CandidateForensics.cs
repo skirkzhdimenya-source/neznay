@@ -201,7 +201,7 @@ foreach (var candidate in matches)
         {
             var key = new FAesKey(keyBytes);
             var testPassed = reader.TestAesKey(key);
-            using var aes = Aes.Create();
+            using var aes = System.Security.Cryptography.Aes.Create();
             aes.Mode = CipherMode.ECB;
             aes.Padding = PaddingMode.None;
             aes.Key = keyBytes;
